@@ -1,0 +1,326 @@
+{
+  "chart": "timeline",
+  "note": "Part I, chapter 1 follows Jimmy from a torn canopy to the quarters underground. The truck registers air pressure in the scurf fields. Jimmy checks his rental only when the Cloud reconnects. Steps count passages. A night interrupts the return. No calculation of travel time follows from the spacing. The publisher’s account of Honey supplies no moment on this trip.",
+  "sources": ["https://www.everand.com/book/619152565/Bear-Head"],
+  "archetype": "chronicle",
+  "calendar": "Passages in reading order",
+  "cartouche": [700, 43],
+  "scale": {
+    "segments": [
+      { "id": "tether", "t0": 0, "t1": 6, "weight": 6, "mode": "linear", "breakAfter": true },
+      { "id": "field", "t0": 6, "t1": 10, "weight": 4, "mode": "linear", "breakAfter": true },
+      { "id": "city", "t0": 10, "t1": 15, "weight": 5, "mode": "linear" }
+    ],
+    "unit": "passage",
+    "xLeft": 164,
+    "xRight": 1350,
+    "breakGap": 20
+  },
+  "chronology": {
+    "basis": "Part I, chapter 1 follows Jimmy from a torn canopy to the quarters underground. The truck registers air pressure in the scurf fields. Jimmy checks his rental only when the Cloud reconnects.",
+    "uncertainty": "Steps count passages. A night interrupts the return. No calculation of travel time follows from the spacing. The publisher’s account of Honey supplies no moment on this trip.",
+    "refs": [0]
+  },
+  "eras": [
+    { "id": "tether", "label": "Above Hellas", "segment": "tether", "t0": 0, "t1": 6 },
+    { "id": "field", "label": "The next day", "segment": "field", "t0": 6, "t1": 10 },
+    { "id": "city", "label": "Back in range", "segment": "city", "t0": 10, "t1": 15 }
+  ],
+  "tracks": [
+    { "id": "crew", "label": "Crew", "sublabel": "Repair and return", "tint": "#226d68" },
+    { "id": "meter", "label": "Instruments", "sublabel": "Readings and alerts", "tint": "#98472a" },
+    { "id": "body", "label": "Jimmy", "sublabel": "Breath and balance", "tint": "#62447a" }
+  ],
+  "axis": {
+    "ticks": [
+      { "segment": "tether", "t": 3, "label": "Chapter 1 · Canopy", "major": true },
+      { "segment": "field", "t": 8, "label": "Scurf fields", "major": true },
+      { "segment": "city", "t": 12.5, "label": "Dig site to quarters", "major": true }
+    ]
+  },
+  "events": [
+    {
+      "id": "tether",
+      "track": "crew",
+      "name": "A torn canopy",
+      "locator": "Part I · Chapter 1, approach to the anchor",
+      "note": "Jimmy Marten, a construction worker, sees the snapped tether and a tear overhead. Brian cannot raise the local hive.",
+      "kind": "milestone",
+      "segment": "tether",
+      "era": "tether",
+      "major": true,
+      "t": 0.5,
+      "readingOrder": 1,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "crawler",
+      "track": "crew",
+      "name": "The crawler",
+      "locator": "Part I · Chapter 1, cable recovery",
+      "note": "Indra sends a crawler to catch the cable. The crew waits two hours before it can approach safely.",
+      "kind": "milestone",
+      "segment": "tether",
+      "era": "tether",
+      "major": true,
+      "t": 1.5,
+      "readingOrder": 2,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "suit",
+      "track": "meter",
+      "name": "Suit meters",
+      "locator": "Part I · Chapter 1, waiting uphill",
+      "note": "They watch the suit readouts during the wait. Admin can dock pay for waste.",
+      "kind": "milestone",
+      "segment": "tether",
+      "era": "tether",
+      "major": true,
+      "t": 2.5,
+      "readingOrder": 3,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "frozen",
+      "track": "crew",
+      "name": "What failed?",
+      "locator": "Part I · Chapter 1, Brian’s diagnostics",
+      "note": "The old hive has frozen and lost power. Brian cannot tell which came first.",
+      "kind": "discovery",
+      "segment": "tether",
+      "era": "tether",
+      "major": true,
+      "t": 3.5,
+      "readingOrder": 4,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "green",
+      "track": "meter",
+      "name": "Green lights",
+      "locator": "Part I · Chapter 1, starter hive",
+      "note": "Brian reports success after installing the starter hive. The lights do not mean it can already do the work.",
+      "kind": "milestone",
+      "segment": "tether",
+      "era": "tether",
+      "major": true,
+      "t": 4.5,
+      "readingOrder": 5,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "camps",
+      "track": "crew",
+      "name": "Homeward",
+      "locator": "Part I · Chapter 1, return via the camps",
+      "note": "Facing a long trip back through the camps, the crew still disagrees about what killed the hive.",
+      "kind": "milestone",
+      "segment": "tether",
+      "era": "tether",
+      "major": true,
+      "t": 5.5,
+      "readingOrder": 6,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "warning",
+      "track": "meter",
+      "name": "Blue warning",
+      "locator": "Part I · Chapter 1, next day’s displays",
+      "note": "The signal calls for conservation of resources, including the air left in their tanks.",
+      "kind": "milestone",
+      "segment": "field",
+      "era": "field",
+      "major": true,
+      "t": 6.5,
+      "readingOrder": 7,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "helmet",
+      "track": "body",
+      "name": "Helmets off",
+      "locator": "Part I · Chapter 1, Indra leads",
+      "note": "Jimmy follows Indra’s example. Brian keeps his helmet on despite the cost.",
+      "kind": "milestone",
+      "segment": "field",
+      "era": "field",
+      "major": true,
+      "t": 7.5,
+      "readingOrder": 8,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "pressure",
+      "track": "meter",
+      "name": "48 millibars",
+      "locator": "Part I · Chapter 1, truck instruments",
+      "note": "The reading comes from the Loonie, amid scattered patches of scurf. Jimmy takes deep breaths.",
+      "kind": "milestone",
+      "segment": "field",
+      "era": "field",
+      "major": true,
+      "t": 8.5,
+      "readingOrder": 9,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "oxygen",
+      "track": "body",
+      "name": "Thin air",
+      "locator": "Part I · Chapter 1, the scurf field",
+      "note": "The nearly black growth seeded by Bees releases oxygen. Jimmy’s modifications help him cope with the thin air.",
+      "kind": "milestone",
+      "segment": "field",
+      "era": "field",
+      "major": true,
+      "t": 9.5,
+      "readingOrder": 10,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "dig",
+      "track": "crew",
+      "name": "Excavations",
+      "locator": "Part I · Chapter 1, Team Weasel",
+      "note": "The crew rides past the work on the surface level of Hell City.",
+      "kind": "milestone",
+      "segment": "city",
+      "era": "city",
+      "major": true,
+      "t": 10.5,
+      "readingOrder": 11,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "lease",
+      "track": "meter",
+      "name": "17% on loan",
+      "locator": "Part I · Chapter 1, dig site and Cloud ticker",
+      "note": "Jimmy connects to the Cloud and checks the city’s rental of storage and processing power. He chooses to lend the capacity.",
+      "kind": "milestone",
+      "segment": "city",
+      "era": "city",
+      "major": true,
+      "t": 11.5,
+      "readingOrder": 12,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "smuggling",
+      "track": "body",
+      "name": "Other clients",
+      "locator": "Part I · Chapter 1, e-billboards",
+      "note": "Jimmy admits to other deals and mentions the risk of losing pay for moving illicit data.",
+      "kind": "milestone",
+      "segment": "city",
+      "era": "city",
+      "major": true,
+      "t": 12.5,
+      "readingOrder": 13,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "arrival",
+      "track": "crew",
+      "name": "Underground",
+      "locator": "Part I · Chapter 1, entering the city",
+      "note": "The crew takes deep breaths in the denser air of the occupied quarters.",
+      "kind": "milestone",
+      "segment": "city",
+      "era": "city",
+      "major": true,
+      "t": 13.5,
+      "readingOrder": 14,
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "id": "pay",
+      "track": "body",
+      "name": "No pay?",
+      "locator": "Part I · Chapter 1, closing balance check",
+      "note": "Jimmy finds no payday money. His question closes the chapter before he learns the reason.",
+      "kind": "discovery",
+      "segment": "city",
+      "era": "city",
+      "major": true,
+      "t": 14.5,
+      "readingOrder": 15,
+      "books": ["Bear Head"],
+      "refs": [0]
+    }
+  ],
+  "links": [
+    {
+      "from": "warning",
+      "to": "helmet",
+      "label": "A choice",
+      "shortLabel": "A choice",
+      "kind": "causal",
+      "note": "Indra and Jimmy respond to the warning by taking off their helmets. Brian makes a different choice.",
+      "certainty": "inferred",
+      "locator": "Part I · Chapter 1, next day’s displays · Part I · Chapter 1, Indra leads",
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "from": "dig",
+      "to": "lease",
+      "label": "Cloud access",
+      "shortLabel": "Cloud access",
+      "kind": "causal",
+      "note": "The connection returns as the truck crosses the dig site.",
+      "certainty": "inferred",
+      "locator": "Part I · Chapter 1, Team Weasel · Part I · Chapter 1, dig site and Cloud ticker",
+      "books": ["Bear Head"],
+      "refs": [0]
+    },
+    {
+      "from": "smuggling",
+      "to": "pay",
+      "label": "A warning",
+      "shortLabel": "A warning",
+      "kind": "foreshadow",
+      "note": "Jimmy mentions a financial penalty before discovering his empty balance. The order of the passages suggests a question about cause.",
+      "certainty": "inferred",
+      "locator": "Part I · Chapter 1, e-billboards · Part I · Chapter 1, closing balance check",
+      "books": ["Bear Head"],
+      "refs": [0]
+    }
+  ],
+  "annotations": [
+    {
+      "at": [185, 183],
+      "title": "The cost of waiting",
+      "text": "The crawler takes two hours. The suits use resources that the crew may have to pay for.",
+      "width": 232
+    },
+    {
+      "at": [328, 791],
+      "title": "Where is the truck?",
+      "text": "The pressure reading belongs to the fields. The city’s rental appears at the dig site.",
+      "width": 232
+    },
+    {
+      "at": [1011, 184],
+      "title": "A different account",
+      "text": "Jimmy checks his headware in transit. He checks his pay once he is home.",
+      "width": 232
+    }
+  ]
+}

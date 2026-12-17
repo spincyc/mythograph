@@ -1,0 +1,547 @@
+{
+  "chart": "diagram",
+  "note": "Follow Rex and Honey to the people on the same road. Master’s reply rests on Dragon’s separate task. Below, the bars show the share of swarm integrity Bees reports. The open question at the right is her request for replacements.",
+  "sources": ["https://www.everand.com/book/619152484/Dogs-of-War"],
+  "archetype": "board",
+  "cartouche": [700, 110],
+  "subtitle": "Part 1 · Chapters 1 and 2",
+  "spec": [
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [241, 78],
+      "text": "Rex",
+      "size": 40,
+      "tint": "red",
+      "style": "heading"
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [241, 128],
+      "text": "What he smells",
+      "size": 30,
+      "tint": "red",
+      "style": "caption"
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [1159, 78],
+      "text": "Honey",
+      "size": 40,
+      "tint": "teal",
+      "style": "heading"
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [1159, 128],
+      "text": "What she expected",
+      "size": 30,
+      "tint": "teal",
+      "style": "caption"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[65,158], [417,158]],
+      "tint": "red",
+      "weight": 2,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[983,158], [1335,158]],
+      "tint": "teal",
+      "weight": 2,
+      "line": "solid"
+    },
+    {
+      "mark": "card",
+      "books": ["Dogs of War"],
+      "id": "fear",
+      "box": [75, 190, 332, 93],
+      "title": "Fear",
+      "text": "Rex was bred to cause it",
+      "size": 39,
+      "tint": "red",
+      "locator": "Chapter 1 · Rex stands up among the people",
+      "note": "Rex smells terror and takes it as a sign of success. His feedback chip rewards him.",
+      "refs": [0]
+    },
+    {
+      "mark": "card",
+      "books": ["Dogs of War"],
+      "id": "resistance",
+      "box": [993, 190, 332, 93],
+      "title": "Little resistance",
+      "text": "The briefing promised rebel fighters",
+      "size": 33,
+      "tint": "teal",
+      "locator": "Chapter 1 · Honey asks where the others are",
+      "note": "Honey heard a promise of armed resistance. She finds too little to make sense of the briefing.",
+      "refs": [0]
+    },
+    {
+      "mark": "card",
+      "books": ["Dogs of War"],
+      "id": "enemy",
+      "box": [75, 383, 332, 112],
+      "title": "Enemies",
+      "text": "Rex repeats the label",
+      "size": 52,
+      "tint": "red",
+      "locator": "Chapter 1 · Rex answers Honey",
+      "note": "Rex has already seen that most people on the road carry no gun. He repeats the category he began with.",
+      "refs": [0],
+      "weight": 4
+    },
+    {
+      "mark": "card",
+      "books": ["Dogs of War"],
+      "id": "civilians",
+      "box": [993, 383, 332, 112],
+      "title": "Civilians",
+      "text": "Honey questions the camp",
+      "size": 52,
+      "tint": "teal",
+      "locator": "Chapter 1 · Honey’s objection",
+      "note": "Honey asks whether the pack is in the wrong camp. The question comes while the attack continues.",
+      "refs": [0],
+      "weight": 4
+    },
+    {
+      "mark": "link",
+      "books": ["Dogs of War"],
+      "id": "fear-enemy",
+      "from": "fear",
+      "to": "enemy",
+      "name": "Success for Rex",
+      "note": "For Rex, spreading fear fulfils a purpose. His implant rewards him while the enemy label holds.",
+      "tint": "red",
+      "weight": 3,
+      "arrow": "end",
+      "locator": "Chapter 1 · Rex stands up among the people · Chapter 1 · Rex answers Honey",
+      "refs": [0],
+      "label": "Praise",
+      "size": 23,
+      "side": "right"
+    },
+    {
+      "mark": "link",
+      "books": ["Dogs of War"],
+      "id": "resistance-civilians",
+      "from": "resistance",
+      "to": "civilians",
+      "name": "A failed prediction",
+      "note": "Honey compares what she sees against the briefing.",
+      "tint": "teal",
+      "weight": 3,
+      "arrow": "end",
+      "locator": "Chapter 1 · Honey asks where the others are · Chapter 1 · Honey’s objection",
+      "refs": [0],
+      "label": "Doubt",
+      "size": 23,
+      "side": "left"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [
+        [671.2,602.5], [662.9,600.8], [654.7,598.7], [646.6,596.2], [638.7,593.3], [630.9,590], [623.3,586.2],
+        [616,582.2], [608.8,577.7], [601.8,572.9], [595.2,567.7], [588.7,562.2], [582.6,556.4], [576.8,550.3],
+        [571.3,543.8], [566.1,537.2], [561.3,530.2], [556.8,523], [552.8,515.7], [549,508.1], [545.7,500.3],
+        [542.8,492.4], [540.3,484.3], [538.2,476.1], [536.5,467.8]
+      ],
+      "tint": "red",
+      "weight": 4,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [
+        [536.5,410.2], [538.2,401.9], [540.3,393.7], [542.8,385.6], [545.7,377.7], [549,369.9], [552.8,362.3],
+        [556.8,355], [561.3,347.8], [566.1,340.8], [571.3,334.2], [576.8,327.7], [582.6,321.6], [588.7,315.8],
+        [595.2,310.3], [601.8,305.1], [608.8,300.3], [616,295.8], [623.3,291.8], [630.9,288], [638.7,284.7],
+        [646.6,281.8], [654.7,279.3], [662.9,277.2], [671.2,275.5]
+      ],
+      "tint": "red",
+      "weight": 4,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [
+        [668.9,615.3], [660,613.5], [651.2,611.2], [642.5,608.5], [633.9,605.4], [625.5,601.8], [617.3,597.8],
+        [609.4,593.4], [601.6,588.6], [594.2,583.4], [586.9,577.8], [580,571.8], [573.4,565.6], [567.2,559],
+        [561.2,552.1], [555.6,544.8], [550.4,537.4], [545.6,529.6], [541.2,521.7], [537.2,513.5], [533.6,505.1],
+        [530.5,496.5], [527.8,487.8], [525.5,479], [523.7,470.1]
+      ],
+      "tint": "red",
+      "weight": 1.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [
+        [523.7,407.9], [525.5,399], [527.8,390.2], [530.5,381.5], [533.6,372.9], [537.2,364.5], [541.2,356.3],
+        [545.6,348.4], [550.4,340.6], [555.6,333.2], [561.2,325.9], [567.2,319], [573.4,312.4], [580,306.2],
+        [586.9,300.2], [594.2,294.6], [601.6,289.4], [609.4,284.6], [617.3,280.2], [625.5,276.2], [633.9,272.6],
+        [642.5,269.5], [651.2,266.8], [660,264.5], [668.9,262.7]
+      ],
+      "tint": "red",
+      "weight": 1.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[672.7,593.6], [666.8,627.1]],
+      "tint": "red",
+      "weight": 2.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[545.4,466.3], [511.9,472.2]],
+      "tint": "red",
+      "weight": 2.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[545.4,411.7], [511.9,405.8]],
+      "tint": "red",
+      "weight": 2.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[672.7,284.4], [666.8,250.9]],
+      "tint": "red",
+      "weight": 2.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [
+        [728.8,275.5], [737.1,277.2], [745.3,279.3], [753.4,281.8], [761.3,284.7], [769.1,288], [776.7,291.8],
+        [784,295.8], [791.2,300.3], [798.2,305.1], [804.8,310.3], [811.3,315.8], [817.4,321.6], [823.2,327.7],
+        [828.7,334.2], [833.9,340.8], [838.7,347.8], [843.2,355], [847.2,362.3], [851,369.9], [854.3,377.7],
+        [857.2,385.6], [859.7,393.7], [861.8,401.9], [863.5,410.2]
+      ],
+      "tint": "teal",
+      "weight": 4,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [
+        [863.5,467.8], [861.8,476.1], [859.7,484.3], [857.2,492.4], [854.3,500.3], [851,508.1], [847.2,515.7],
+        [843.2,523], [838.7,530.2], [833.9,537.2], [828.7,543.8], [823.2,550.3], [817.4,556.4], [811.3,562.2],
+        [804.8,567.7], [798.2,572.9], [791.2,577.7], [784,582.2], [776.7,586.2], [769.1,590], [761.3,593.3],
+        [753.4,596.2], [745.3,598.7], [737.1,600.8], [728.8,602.5]
+      ],
+      "tint": "teal",
+      "weight": 4,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [
+        [731.1,262.7], [740,264.5], [748.8,266.8], [757.5,269.5], [766.1,272.6], [774.5,276.2], [782.7,280.2],
+        [790.6,284.6], [798.4,289.4], [805.8,294.6], [813.1,300.2], [820,306.2], [826.6,312.4], [832.8,319],
+        [838.8,325.9], [844.4,333.2], [849.6,340.6], [854.4,348.4], [858.8,356.3], [862.8,364.5], [866.4,372.9],
+        [869.5,381.5], [872.2,390.2], [874.5,399], [876.3,407.9]
+      ],
+      "tint": "teal",
+      "weight": 1.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [
+        [876.3,470.1], [874.5,479], [872.2,487.8], [869.5,496.5], [866.4,505.1], [862.8,513.5], [858.8,521.7],
+        [854.4,529.6], [849.6,537.4], [844.4,544.8], [838.8,552.1], [832.8,559], [826.6,565.6], [820,571.8],
+        [813.1,577.8], [805.8,583.4], [798.4,588.6], [790.6,593.4], [782.7,597.8], [774.5,601.8], [766.1,605.4],
+        [757.5,608.5], [748.8,611.2], [740,613.5], [731.1,615.3]
+      ],
+      "tint": "teal",
+      "weight": 1.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[727.3,284.4], [733.2,250.9]],
+      "tint": "teal",
+      "weight": 2.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[854.6,411.7], [888.1,405.8]],
+      "tint": "teal",
+      "weight": 2.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[854.6,466.3], [888.1,472.2]],
+      "tint": "teal",
+      "weight": 2.5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[727.3,593.6], [733.2,627.1]],
+      "tint": "teal",
+      "weight": 2.5,
+      "line": "solid"
+    },
+    {
+      "mark": "card",
+      "books": ["Dogs of War"],
+      "id": "camp",
+      "box": [557, 383, 286, 112],
+      "title": "One camp",
+      "text": "Most on the road have no gun",
+      "size": 46,
+      "tint": "ink",
+      "locator": "Chapter 1 · People running down the road",
+      "note": "Rex can tell that some carry guns and most do not. He also sees larger people turn back to help smaller ones.",
+      "refs": [0],
+      "shape": "plain"
+    },
+    {
+      "mark": "link",
+      "books": ["Dogs of War"],
+      "id": "enemy-camp",
+      "from": "enemy",
+      "to": "camp",
+      "name": "Rex’s judgment",
+      "note": "Rex calls them enemies even as he recognises their fear.",
+      "tint": "red",
+      "weight": 3,
+      "arrow": "end",
+      "locator": "Chapter 1 · Rex answers Honey · Chapter 1 · People running down the road",
+      "refs": [0]
+    },
+    {
+      "mark": "link",
+      "books": ["Dogs of War"],
+      "id": "civilians-camp",
+      "from": "civilians",
+      "to": "camp",
+      "name": "Honey’s judgment",
+      "note": "The same people look like civilians to Honey.",
+      "tint": "teal",
+      "weight": 3,
+      "arrow": "end",
+      "locator": "Chapter 1 · Honey’s objection · Chapter 1 · People running down the road",
+      "refs": [0]
+    },
+    {
+      "mark": "card",
+      "books": ["Dogs of War"],
+      "id": "master",
+      "box": [75, 566, 332, 80],
+      "title": "Master confirms",
+      "text": "Dragon has killed one target",
+      "size": 31,
+      "tint": "red",
+      "locator": "Chapter 1 · Confirmation over the channel",
+      "note": "Dragon had separate orders about one person. Master cites that success to confirm the camp and orders Rex to finish.",
+      "refs": [0]
+    },
+    {
+      "mark": "link",
+      "books": ["Dogs of War"],
+      "id": "master-enemy",
+      "from": "master",
+      "to": "enemy",
+      "name": "Orders renewed",
+      "note": "Master answers the question of place with news of one death. His answer leaves Honey’s objection about the people intact.",
+      "tint": "red",
+      "weight": 5,
+      "arrow": "end",
+      "locator": "Chapter 1 · Confirmation over the channel · Chapter 1 · Rex answers Honey",
+      "refs": [0]
+    },
+    {
+      "mark": "card",
+      "books": ["Dogs of War"],
+      "id": "redacted",
+      "box": [993, 566, 332, 80],
+      "title": "Rex as a liability",
+      "text": "Chapter 2 · Speaker unnamed",
+      "size": 29,
+      "tint": "violet",
+      "locator": "Chapter 2 · Redacted, closing paragraphs",
+      "note": "Rex becomes the object of someone else’s judgment. A second voice recalls seeing him as a problem for public relations. The next heading names Hartnell only for chapter 3.",
+      "refs": [0],
+      "shape": "page"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[57,681], [1343,681]],
+      "tint": "gold",
+      "weight": 2,
+      "line": "solid"
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [225, 756],
+      "text": "Bees reports",
+      "size": 26,
+      "tint": "gold",
+      "style": "heading"
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [225, 800],
+      "text": "Swarm integrity",
+      "size": 34,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [225, 849],
+      "text": "Four readings during the attack",
+      "size": 23,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "rule",
+      "books": ["Dogs of War"],
+      "points": [[423,888], [991,888]],
+      "tint": "gold",
+      "weight": 1,
+      "line": "solid"
+    },
+    {
+      "mark": "shape",
+      "books": ["Dogs of War"],
+      "points": [[436,762.3], [530,762.3], [530,888], [436,888], [436,762.3]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 2,
+      "id": "swarm-99",
+      "name": "99% integrity",
+      "locator": "Chapter 1 · Bees, report 1",
+      "note": "Before the attack. Bees reports 99% integrity. Her figures for venom follow a different measure.",
+      "refs": [0]
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [483, 747.27],
+      "text": "99%",
+      "size": 32,
+      "tint": "gold",
+      "style": "label"
+    },
+    {
+      "mark": "shape",
+      "books": ["Dogs of War"],
+      "points": [[585,785.1], [679,785.1], [679,888], [585,888], [585,785.1]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 2,
+      "id": "swarm-81",
+      "name": "81% integrity",
+      "locator": "Chapter 1 · Bees, report 2",
+      "note": "Units withdraw. Bees reports 81% integrity. Her figures for venom follow a different measure.",
+      "refs": [0]
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [632, 770.13],
+      "text": "81%",
+      "size": 32,
+      "tint": "gold",
+      "style": "label"
+    },
+    {
+      "mark": "shape",
+      "books": ["Dogs of War"],
+      "points": [[734,794], [828,794], [828,888], [734,888], [734,794]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 2,
+      "id": "swarm-74",
+      "name": "74% integrity",
+      "locator": "Chapter 1 · Bees, report 3",
+      "note": "After Honey’s doubt. Bees reports 74% integrity. Her figures for venom follow a different measure.",
+      "refs": [0]
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [781, 779.02],
+      "text": "74%",
+      "size": 32,
+      "tint": "gold",
+      "style": "label"
+    },
+    {
+      "mark": "shape",
+      "books": ["Dogs of War"],
+      "points": [[883,802.9], [977,802.9], [977,888], [883,888], [883,802.9]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 2,
+      "id": "swarm-67",
+      "name": "67% integrity",
+      "locator": "Chapter 1 · Bees, report 4",
+      "note": "A request follows. Bees reports 67% integrity. Her figures for venom follow a different measure.",
+      "refs": [0]
+    },
+    {
+      "mark": "text",
+      "books": ["Dogs of War"],
+      "at": [930, 787.91],
+      "text": "67%",
+      "size": 32,
+      "tint": "gold",
+      "style": "label"
+    },
+    {
+      "mark": "card",
+      "books": ["Dogs of War"],
+      "id": "hatch",
+      "box": [1054, 740, 265, 128],
+      "title": "New bodies?",
+      "text": "Bees asks for faster hatching",
+      "size": 32,
+      "tint": "gold",
+      "locator": "Chapter 1 · Bees, last integrity report",
+      "note": "At 67 percent Bees asks for replacements. The chapter gives no further reading or news of hatching.",
+      "refs": [0],
+      "line": "dashed",
+      "weight": 2.5
+    }
+  ]
+}

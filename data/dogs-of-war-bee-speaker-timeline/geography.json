@@ -1,0 +1,356 @@
+{
+  "chart": "timeline",
+  "note": "Chapter 2 follows Cricket’s repair. Chapter 3 hands the account to Deacon on the road. The eleven years belong to a reply about Deacon’s past. The eleven pups are his count in the cart. Each step locates a passage. Neither narrator says how long the repair took. The preview breaks off before it can establish why the channels failed.",
+  "sources": ["https://www.everand.com/book/871608143/Bee-Speaker"],
+  "archetype": "chronicle",
+  "calendar": "Passages in reading order",
+  "cartouche": [700, 43],
+  "scale": {
+    "segments": [
+      { "id": "cricket", "t0": 0, "t1": 7, "weight": 7, "mode": "linear" },
+      { "id": "deacon", "t0": 7, "t1": 12, "weight": 5, "mode": "linear" },
+      { "id": "silence", "t0": 12, "t1": 16, "weight": 4, "mode": "linear" }
+    ],
+    "unit": "passage",
+    "xLeft": 164,
+    "xRight": 1350,
+    "breakGap": 20
+  },
+  "chronology": {
+    "basis": "Chapter 2 follows Cricket’s repair. Chapter 3 hands the account to Deacon on the road. The eleven years belong to a reply about Deacon’s past. The eleven pups are his count in the cart.",
+    "uncertainty": "Each step locates a passage. Neither narrator says how long the repair took. The preview breaks off before it can establish why the channels failed.",
+    "refs": [0]
+  },
+  "eras": [
+    { "id": "cricket", "label": "Chapter 2 · Cricket", "segment": "cricket", "t0": 0, "t1": 7 },
+    { "id": "deacon", "label": "Chapter 3 · Deacon", "segment": "deacon", "t0": 7, "t1": 12 },
+    { "id": "silence", "label": "Lost contact", "segment": "silence", "t0": 12, "t1": 16 }
+  ],
+  "tracks": [
+    { "id": "road", "label": "On the road", "sublabel": "Wheel and wagon", "tint": "#925226" },
+    { "id": "mind", "label": "Private doubts", "sublabel": "Cricket and Deacon", "tint": "#6f3b72" },
+    { "id": "dog", "label": "Deacon", "sublabel": "Scent and speech", "tint": "#1d6b64" },
+    { "id": "factory", "label": "Factory", "sublabel": "Admin and Bellman", "tint": "#28557f" }
+  ],
+  "axis": {
+    "ticks": [
+      { "segment": "cricket", "t": 3.5, "label": "After Brokebridge", "major": true },
+      { "segment": "deacon", "t": 9.5, "label": "An escort speaks", "major": true },
+      { "segment": "silence", "t": 14, "label": "Chapter 3 · Preview ends", "major": true }
+    ]
+  },
+  "events": [
+    {
+      "id": "rut",
+      "track": "road",
+      "name": "A loose wheel",
+      "locator": "Chapter 2 · Opening rut",
+      "note": "A wheel comes off about two miles from the Factory. The axle has cracked where a metal pin should be.",
+      "kind": "discovery",
+      "segment": "cricket",
+      "era": "cricket",
+      "major": true,
+      "t": 0.5,
+      "readingOrder": 1,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "pups",
+      "track": "mind",
+      "name": "Too exposed",
+      "locator": "Chapter 2 · View of the Factory",
+      "note": "If Cricket goes for help he risks losing the pups to the weather, scavengers or a thief.",
+      "kind": "milestone",
+      "segment": "cricket",
+      "era": "cricket",
+      "major": true,
+      "t": 1.5,
+      "readingOrder": 2,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "pin",
+      "track": "road",
+      "name": "A wedge",
+      "locator": "Chapter 2 · Woodworking tools",
+      "note": "Cricket whittles wood to replace the missing pin. He knows the wedge may widen the split.",
+      "kind": "milestone",
+      "segment": "cricket",
+      "era": "cricket",
+      "major": true,
+      "t": 2.5,
+      "readingOrder": 3,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "stones",
+      "track": "road",
+      "name": "Stones fail",
+      "locator": "Chapter 2 · A makeshift jack",
+      "note": "Cricket cannot lift the cart and reach the wheel together. He tries propping up the load with stones.",
+      "kind": "milestone",
+      "segment": "cricket",
+      "era": "cricket",
+      "major": true,
+      "t": 3.5,
+      "readingOrder": 4,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "lift",
+      "track": "road",
+      "name": "A dog lifts",
+      "locator": "Chapter 2 · The wagon tilts",
+      "note": "A dog holds the wagon up. Now Cricket can put the wheel on the axle and tap the wedge into place.",
+      "kind": "convergence",
+      "segment": "cricket",
+      "era": "cricket",
+      "major": true,
+      "t": 4.5,
+      "readingOrder": 5,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "order",
+      "track": "mind",
+      "name": "An order?",
+      "locator": "Chapter 2 · Cricket thanks the dog",
+      "note": "Cricket wonders whether the Factory sent the dog to help or the dog made that choice.",
+      "kind": "divergence",
+      "certainty": "inferred",
+      "segment": "cricket",
+      "era": "cricket",
+      "major": true,
+      "t": 5.5,
+      "readingOrder": 6,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "steps",
+      "track": "road",
+      "name": "Footsteps",
+      "locator": "Chapter 2 · Wagon handle",
+      "note": "Cricket takes up the handle again and hears the dog follow him.",
+      "kind": "milestone",
+      "segment": "cricket",
+      "era": "cricket",
+      "major": true,
+      "t": 6.5,
+      "readingOrder": 7,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "scent",
+      "track": "dog",
+      "name": "Fear",
+      "locator": "Chapter 3 · Deacon’s opening words",
+      "note": "Deacon can smell what the monk conceals. The scent changes with the distance between them.",
+      "kind": "milestone",
+      "segment": "deacon",
+      "era": "deacon",
+      "major": true,
+      "t": 7.5,
+      "readingOrder": 8,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "years",
+      "track": "factory",
+      "name": "Eleven years",
+      "locator": "Chapter 3 · Factory Admin’s automatic answer",
+      "note": "Deacon asks how long it has been since his first procedures. He distinguishes the automatic answer from the voice that issues orders.",
+      "kind": "milestone",
+      "segment": "deacon",
+      "era": "deacon",
+      "major": true,
+      "t": 8.5,
+      "readingOrder": 9,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "count",
+      "track": "dog",
+      "name": "Eleven pups",
+      "locator": "Chapter 3 · Deacon answers Bellman",
+      "note": "Bellman sees Deacon on a screen. Deacon reports the count, then tries to dismiss the echo of his own eleven years.",
+      "kind": "milestone",
+      "segment": "deacon",
+      "era": "deacon",
+      "major": true,
+      "t": 9.5,
+      "readingOrder": 10,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "survival",
+      "track": "mind",
+      "name": "Who survives?",
+      "locator": "Chapter 3 · The question Deacon avoids",
+      "note": "Deacon knows that some pups will die. He refrains from asking for figures.",
+      "kind": "milestone",
+      "segment": "deacon",
+      "era": "deacon",
+      "major": true,
+      "t": 10.5,
+      "readingOrder": 11,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "praise",
+      "track": "factory",
+      "name": "Praise",
+      "locator": "Chapter 3 · Bellman reassures Deacon",
+      "note": "Bellman tells Deacon he is good. Deacon feels the worries subside.",
+      "kind": "milestone",
+      "segment": "deacon",
+      "era": "deacon",
+      "major": true,
+      "t": 11.5,
+      "readingOrder": 12,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "warning",
+      "track": "factory",
+      "name": "Cut short",
+      "locator": "Chapter 3 · Bellman’s broken warning",
+      "note": "Bellman starts to warn Deacon, then breaks off. The dog stops in his tracks.",
+      "kind": "milestone",
+      "segment": "silence",
+      "era": "silence",
+      "major": true,
+      "t": 12.5,
+      "readingOrder": 13,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "admin",
+      "track": "dog",
+      "name": "No reply",
+      "locator": "Chapter 3 · Calls to Bellman and Admin",
+      "note": "Deacon calls twice and asks Admin to check on Bellman. Admin’s channel is missing too.",
+      "kind": "discovery",
+      "segment": "silence",
+      "era": "silence",
+      "major": true,
+      "t": 13.5,
+      "readingOrder": 14,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "suspicion",
+      "track": "mind",
+      "name": "The monk?",
+      "locator": "Chapter 3 · Search across bands",
+      "note": "Earlier failures happened inside the Factory. Out on the road, Deacon wonders whether Cricket has tricked him. He has no proof.",
+      "kind": "milestone",
+      "certainty": "inferred",
+      "segment": "silence",
+      "era": "silence",
+      "major": true,
+      "t": 14.5,
+      "readingOrder": 15,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "id": "lesson",
+      "track": "dog",
+      "name": "Old lessons",
+      "locator": "Chapter 3 · Recalled instructions before the preview ends",
+      "note": "Deacon remembers instructions to trust the Factory alone if he loses contact. This is a memory of training, even as the channels remain silent.",
+      "kind": "milestone",
+      "segment": "silence",
+      "era": "silence",
+      "major": true,
+      "t": 15.5,
+      "readingOrder": 16,
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    }
+  ],
+  "links": [
+    {
+      "from": "lift",
+      "to": "order",
+      "label": "Who chose?",
+      "shortLabel": "Who chose?",
+      "kind": "causal",
+      "note": "Only after the repair does Cricket voice thanks and consider two accounts of the dog’s help.",
+      "certainty": "inferred",
+      "locator": "Chapter 2 · The wagon tilts · Chapter 2 · Cricket thanks the dog",
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "from": "years",
+      "to": "count",
+      "label": "Eleven twice",
+      "shortLabel": "Eleven twice",
+      "kind": "convergence",
+      "note": "The repeated number strikes Deacon. It gives him no way to predict how many pups will live.",
+      "certainty": "inferred",
+      "locator": "Chapter 3 · Factory Admin’s automatic answer · Chapter 3 · Deacon answers Bellman",
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    },
+    {
+      "from": "warning",
+      "to": "admin",
+      "label": "A second loss",
+      "shortLabel": "A second loss",
+      "kind": "causal",
+      "note": "Bellman’s interruption prompts Deacon to try the other channel.",
+      "certainty": "inferred",
+      "locator": "Chapter 3 · Bellman’s broken warning · Chapter 3 · Calls to Bellman and Admin",
+      "books": ["Bee Speaker"],
+      "refs": [0]
+    }
+  ],
+  "annotations": [
+    {
+      "at": [180, 179],
+      "title": "Two hands needed",
+      "text": "Cricket can raise the load or reach the wheel. The dog makes the repair possible.",
+      "width": 232
+    },
+    {
+      "at": [675, 395],
+      "title": "A coincidence",
+      "text": "The echo of eleven bothers Deacon. He tries to put it out of his mind.",
+      "width": 232
+    },
+    {
+      "at": [314, 625],
+      "title": "A growl",
+      "text": "Cricket hears the dog growl as it holds the wagon. He hears no order.",
+      "width": 232
+    },
+    {
+      "at": [325, 792],
+      "title": "Two kinds of speech",
+      "text": "An automatic reply dates the first procedures. Bellman addresses the dog by name.",
+      "width": 232
+    },
+    {
+      "at": [1090, 181],
+      "title": "The Factory in sight",
+      "text": "Deacon can still see the Factory when he can no longer hear it.",
+      "width": 232
+    }
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "chart": "diagram",
+  "note": "Compare the direction of the signal and the expedition in the synopsis. At the wheel, Cricket knows who lifted the load. Dashed outlines hold the explanations neither narrator can prove. Time since Deacon’s first procedures offers no timetable for the pups.",
+  "sources": ["https://www.everand.com/book/871608143/Bee-Speaker", "https://adriantchaikovsky.com/dogs-of-war-series.html"],
+  "archetype": "board",
+  "cartouche": [245, 111],
+  "subtitle": "Chapter 2 and part of chapter 3",
+  "spec": [
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "earth",
+      "box": [510, 67, 200, 85],
+      "title": "Earth",
+      "text": "A call for help",
+      "size": 33,
+      "tint": "blue",
+      "locator": "Series synopsis · Bee Speaker, distress signal",
+      "note": "Earth sends the appeal. The synopsis does not identify Cricket’s wagon as its cause.",
+      "refs": [1]
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "mars",
+      "box": [1130, 67, 200, 85],
+      "title": "Mars",
+      "text": "Work crews answer",
+      "size": 33,
+      "tint": "blue",
+      "locator": "Series synopsis · Bee Speaker, return mission",
+      "note": "Martian work crews pool resources for an expedition. The cast names Wells as the expedition dog, distinct from Deacon.",
+      "refs": [1, 0]
+    },
+    {
+      "mark": "link",
+      "books": ["Bee Speaker"],
+      "id": "earth-mars",
+      "from": "earth",
+      "to": "mars",
+      "name": "Signal to Mars",
+      "note": "The signal travels from Earth to Mars.",
+      "tint": "blue",
+      "weight": 3,
+      "arrow": "end",
+      "locator": "Series synopsis · Bee Speaker, distress signal · Series synopsis · Bee Speaker, return mission",
+      "refs": [1],
+      "via": [[765,76], [1075,76]],
+      "line": "dotted",
+      "label": "Signal",
+      "size": 23
+    },
+    {
+      "mark": "link",
+      "books": ["Bee Speaker"],
+      "id": "mars-earth",
+      "from": "mars",
+      "to": "earth",
+      "name": "Mission to Earth",
+      "note": "The expedition travels in the other direction. Its dog is Wells.",
+      "tint": "blue",
+      "weight": 3,
+      "arrow": "end",
+      "locator": "Series synopsis · Bee Speaker, return mission · Series synopsis · Bee Speaker, distress signal",
+      "refs": [1, 0],
+      "via": [[1075,144], [765,144]],
+      "label": "Expedition",
+      "size": 23
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[57,203], [1343,203]],
+      "tint": "blue",
+      "weight": 1.4,
+      "line": "solid"
+    },
+    {
+      "mark": "text",
+      "books": ["Bee Speaker"],
+      "at": [245, 258],
+      "text": "Cricket · Chapter 2",
+      "size": 23,
+      "tint": "gold",
+      "style": "heading"
+    },
+    {
+      "mark": "text",
+      "books": ["Bee Speaker"],
+      "at": [1155, 258],
+      "text": "Deacon · Chapter 3",
+      "size": 23,
+      "tint": "teal",
+      "style": "heading"
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "pin",
+      "box": [75, 294, 340, 84],
+      "title": "A missing pin",
+      "text": "Cricket carves a wedge",
+      "size": 31,
+      "tint": "gold",
+      "locator": "Chapter 2 · Examination of the axle",
+      "note": "After a rut jolts the wheel off, Cricket finds a crack in the wood. He can make a temporary pin but cannot hold the cart up and reach the wheel.",
+      "refs": [0]
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "order",
+      "box": [75, 454, 340, 84],
+      "title": "A Factory order?",
+      "text": "One explanation for the lift",
+      "size": 30,
+      "tint": "gold",
+      "locator": "Chapter 2 · After Cricket thanks the dog",
+      "note": "Cricket sees the Factory’s glass eye on the dog. Perhaps the Factory sent him specifically to help.",
+      "refs": [0],
+      "line": "dashed",
+      "weight": 2.4
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "choice",
+      "box": [75, 588, 340, 84],
+      "title": "The dog’s choice?",
+      "text": "Cricket’s other explanation",
+      "size": 30,
+      "tint": "gold",
+      "locator": "Chapter 2 · The alternative Cricket considers",
+      "note": "The Factory might have sent the dog out and left him to decide whether to help. Cricket hears no command.",
+      "refs": [0],
+      "line": "dashed",
+      "weight": 2.4
+    },
+    {
+      "mark": "text",
+      "books": ["Bee Speaker"],
+      "at": [245, 570],
+      "text": "or",
+      "size": 23,
+      "tint": "gold",
+      "style": "caption"
+    },
+    {
+      "mark": "text",
+      "books": ["Bee Speaker"],
+      "at": [245, 422],
+      "text": "Who decided to help?",
+      "size": 26,
+      "tint": "ink",
+      "style": "caption"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [
+        [893,466], [892.4,481.1], [890.6,496.2], [887.7,511.1], [883.6,525.6], [878.3,539.9], [872,553.6],
+        [864.6,566.8], [856.1,579.4], [846.8,591.3], [836.5,602.5], [825.3,612.8], [813.4,622.1], [800.8,630.6],
+        [787.6,638], [773.9,644.3], [759.6,649.6], [745.1,653.7], [730.2,656.6], [715.1,658.4], [700,659],
+        [684.9,658.4], [669.8,656.6], [654.9,653.7], [640.4,649.6], [626.1,644.3], [612.4,638], [599.2,630.6],
+        [586.6,622.1], [574.7,612.8], [563.5,602.5], [553.2,591.3], [543.9,579.4], [535.4,566.8], [528,553.6],
+        [521.7,539.9], [516.4,525.6], [512.3,511.1], [509.4,496.2], [507.6,481.1], [507,466], [507.6,450.9],
+        [509.4,435.8], [512.3,420.9], [516.4,406.4], [521.7,392.1], [528,378.4], [535.4,365.2], [543.9,352.6],
+        [553.2,340.7], [563.5,329.5], [574.7,319.2], [586.6,309.9], [599.2,301.4], [612.4,294], [626.1,287.7],
+        [640.4,282.4], [654.9,278.3], [669.8,275.4], [684.9,273.6], [700,273], [715.1,273.6], [730.2,275.4],
+        [745.1,278.3], [759.6,282.4], [773.9,287.7], [787.6,294], [800.8,301.4], [813.4,309.9], [825.3,319.2],
+        [836.5,329.5], [846.8,340.7], [856.1,352.6], [864.6,365.2], [872,378.4], [878.3,392.1], [883.6,406.4],
+        [887.7,420.9], [890.6,435.8], [892.4,450.9], [893,466]
+      ],
+      "tint": "gold",
+      "weight": 2,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [
+        [903,466], [902.4,481.9], [900.5,497.8], [897.4,513.4], [893.1,528.7], [887.5,543.7], [880.9,558.2],
+        [873.1,572.1], [864.2,585.3], [854.4,597.8], [843.5,609.5], [831.8,620.4], [819.3,630.2], [806.1,639.1],
+        [792.2,646.9], [777.7,653.5], [762.7,659.1], [747.4,663.4], [731.8,666.5], [715.9,668.4], [700,669],
+        [684.1,668.4], [668.2,666.5], [652.6,663.4], [637.3,659.1], [622.3,653.5], [607.8,646.9], [593.9,639.1],
+        [580.7,630.2], [568.2,620.4], [556.5,609.5], [545.6,597.8], [535.8,585.3], [526.9,572.1], [519.1,558.2],
+        [512.5,543.7], [506.9,528.7], [502.6,513.4], [499.5,497.8], [497.6,481.9], [497,466], [497.6,450.1],
+        [499.5,434.2], [502.6,418.6], [506.9,403.3], [512.5,388.3], [519.1,373.8], [526.9,359.9], [535.8,346.7],
+        [545.6,334.2], [556.5,322.5], [568.2,311.6], [580.7,301.8], [593.9,292.9], [607.8,285.1], [622.3,278.5],
+        [637.3,272.9], [652.6,268.6], [668.2,265.5], [684.1,263.6], [700,263], [715.9,263.6], [731.8,265.5],
+        [747.4,268.6], [762.7,272.9], [777.7,278.5], [792.2,285.1], [806.1,292.9], [819.3,301.8], [831.8,311.6],
+        [843.5,322.5], [854.4,334.2], [864.2,346.7], [873.1,359.9], [880.9,373.8], [887.5,388.3], [893.1,403.3],
+        [897.4,418.6], [900.5,434.2], [902.4,450.1], [903,466]
+      ],
+      "tint": "gold",
+      "weight": 6,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [
+        [920,466], [919.3,483.3], [917.3,500.4], [913.9,517.4], [909.2,534], [903.3,550.2], [896,565.9],
+        [887.6,580.9], [878,595.3], [867.3,608.9], [855.6,621.6], [842.9,633.3], [829.3,644], [814.9,653.6],
+        [799.9,662], [784.2,669.3], [768,675.2], [751.4,679.9], [734.4,683.3], [717.3,685.3], [700,686],
+        [682.7,685.3], [665.6,683.3], [648.6,679.9], [632,675.2], [615.8,669.3], [600.1,662], [585.1,653.6],
+        [570.7,644], [557.1,633.3], [544.4,621.6], [532.7,608.9], [522,595.3], [512.4,580.9], [504,565.9],
+        [496.7,550.2], [490.8,534], [486.1,517.4], [482.7,500.4], [480.7,483.3], [480,466], [480.7,448.7],
+        [482.7,431.6], [486.1,414.6], [490.8,398], [496.7,381.8], [504,366.1], [512.4,351.1], [522,336.7],
+        [532.7,323.1], [544.4,310.4], [557.1,298.7], [570.7,288], [585.1,278.4], [600.1,270], [615.8,262.7],
+        [632,256.8], [648.6,252.1], [665.6,248.7], [682.7,246.7], [700,246], [717.3,246.7], [734.4,248.7],
+        [751.4,252.1], [768,256.8], [784.2,262.7], [799.9,270], [814.9,278.4], [829.3,288], [842.9,298.7],
+        [855.6,310.4], [867.3,323.1], [878,336.7], [887.6,351.1], [896,366.1], [903.3,381.8], [909.2,398],
+        [913.9,414.6], [917.3,431.6], [919.3,448.7], [920,466]
+      ],
+      "tint": "gold",
+      "weight": 2,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[843,466], [893,466]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[823.8,537.5], [867.1,562.5]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[771.5,589.8], [796.5,633.1]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[700,609], [700,659]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[628.5,589.8], [603.5,633.1]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[576.2,537.5], [532.9,562.5]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[557,466], [507,466]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[576.2,394.5], [532.9,369.5]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[628.5,342.2], [603.5,298.9]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[700,323], [700,273]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[771.5,342.2], [796.5,298.9]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[823.8,394.5], [867.1,369.5]],
+      "tint": "gold",
+      "weight": 5,
+      "line": "solid"
+    },
+    {
+      "mark": "shape",
+      "books": ["Bee Speaker"],
+      "points": [
+        [843,466], [842.2,480.9], [839.9,495.7], [836,510.2], [830.6,524.2], [823.8,537.5], [815.7,550.1],
+        [806.3,561.7], [795.7,572.3], [784.1,581.7], [771.5,589.8], [758.2,596.6], [744.2,602], [729.7,605.9],
+        [714.9,608.2], [700,609], [685.1,608.2], [670.3,605.9], [655.8,602], [641.8,596.6], [628.5,589.8],
+        [615.9,581.7], [604.3,572.3], [593.7,561.7], [584.3,550.1], [576.2,537.5], [569.4,524.2], [564,510.2],
+        [560.1,495.7], [557.8,480.9], [557,466], [557.8,451.1], [560.1,436.3], [564,421.8], [569.4,407.8],
+        [576.2,394.5], [584.3,381.9], [593.7,370.3], [604.3,359.7], [615.9,350.3], [628.5,342.2], [641.8,335.4],
+        [655.8,330], [670.3,326.1], [685.1,323.8], [700,323], [714.9,323.8], [729.7,326.1], [744.2,330],
+        [758.2,335.4], [771.5,342.2], [784.1,350.3], [795.7,359.7], [806.3,370.3], [815.7,381.9], [823.8,394.5],
+        [830.6,407.8], [836,421.8], [839.9,436.3], [842.2,451.1], [843,466]
+      ],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 3
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "lift",
+      "box": [580, 391, 240, 104],
+      "title": "Deacon lifts",
+      "text": "Cricket fits the wheel",
+      "size": 40,
+      "tint": "ink",
+      "locator": "Chapter 2 · The wagon tilts and the wedge goes in",
+      "note": "Cricket sees the axle rise before he sees the dog. The dog holds the load until the wheel is secure. Cricket takes up the handle and hears the footsteps behind him.",
+      "refs": [0],
+      "shape": "plain"
+    },
+    {
+      "mark": "text",
+      "books": ["Bee Speaker"],
+      "at": [700, 540],
+      "text": "Was it ordered?",
+      "size": 24,
+      "tint": "gold",
+      "style": "caption"
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "fear",
+      "box": [985, 294, 340, 84],
+      "title": "A change of voice",
+      "text": "Deacon smells the monk’s fear",
+      "size": 28,
+      "tint": "teal",
+      "locator": "Chapter 3 · Deacon, opening paragraph",
+      "note": "Cricket hears the escort behind him. The escort now speaks for himself and notices fear that a human observer could miss.",
+      "refs": [0]
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "bellman",
+      "box": [985, 447, 340, 84],
+      "title": "Bellman breaks off",
+      "text": "Deacon calls twice",
+      "size": 30,
+      "tint": "teal",
+      "locator": "Chapter 3 · Bellman’s unfinished warning",
+      "note": "Bellman’s praise calms Deacon. A warning breaks off and Deacon cannot detect Bellman or Factory Admin.",
+      "refs": [0],
+      "weight": 3
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "doubt",
+      "box": [985, 605, 340, 84],
+      "title": "Was it Cricket?",
+      "text": "Deacon’s suspicion",
+      "size": 32,
+      "tint": "teal",
+      "locator": "Chapter 3 · Search across the bands",
+      "note": "Deacon has seen channels fail inside the Factory before. Now he questions his nose and suspects the monk. The preview ends without identifying a cause.",
+      "refs": [0],
+      "line": "dashed",
+      "weight": 2.4
+    },
+    {
+      "mark": "link",
+      "books": ["Bee Speaker"],
+      "id": "bellman-doubt",
+      "from": "bellman",
+      "to": "doubt",
+      "name": "A suspicion",
+      "note": "Loss of contact makes Deacon doubt the evidence of his senses. It does not implicate Cricket.",
+      "tint": "teal",
+      "weight": 3,
+      "arrow": "end",
+      "locator": "Chapter 3 · Bellman’s unfinished warning · Chapter 3 · Search across the bands",
+      "refs": [0],
+      "line": "dashed"
+    },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[57,741], [1343,741]],
+      "tint": "violet",
+      "weight": 1.5,
+      "line": "solid"
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "pups",
+      "box": [58, 773, 292, 111],
+      "title": "Eleven pups",
+      "text": "Deacon reports his count",
+      "size": 36,
+      "tint": "violet",
+      "locator": "Chapter 3 · Reply to Bellman",
+      "note": "Deacon counts eleven pups in the wagon and resists attaching meaning to the coincidence. He never asks for a failure rate.",
+      "refs": [0],
+      "shape": "plain"
+    },
+    {
+      "mark": "card",
+      "books": ["Bee Speaker"],
+      "id": "years",
+      "box": [1050, 773, 292, 111],
+      "title": "Eleven years",
+      "text": "Since his first procedures",
+      "size": 36,
+      "tint": "violet",
+      "locator": "Chapter 3 · Automatic reply from Admin",
+      "note": "Deacon asks how far back his operational life goes. The answer concerns his own past. He distinguishes this automatic response from an order.",
+      "refs": [0],
+      "shape": "plain"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [385, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[775,804], [775,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [409, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[799,804], [799,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [433, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[823,804], [823,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [457, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[847,804], [847,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [481, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[871,804], [871,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [505, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[895,804], [895,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [529, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[919,804], [919,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [553, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[943,804], [943,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [577, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[967,804], [967,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [601, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[991,804], [991,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    { "mark": "dot", "books": ["Bee Speaker"], "at": [625, 821], "r": 8, "tint": "violet", "shape": "ring" },
+    {
+      "mark": "rule",
+      "books": ["Bee Speaker"],
+      "points": [[1015,804], [1015,838]],
+      "tint": "violet",
+      "weight": 3,
+      "line": "solid"
+    },
+    {
+      "mark": "text",
+      "books": ["Bee Speaker"],
+      "at": [700, 830],
+      "text": "and",
+      "size": 27,
+      "tint": "violet",
+      "style": "caption"
+    },
+    {
+      "mark": "text",
+      "books": ["Bee Speaker"],
+      "at": [700, 897],
+      "text": "How many will grow into Bioforms?",
+      "size": 28,
+      "tint": "violet",
+      "style": "caption"
+    }
+  ]
+}
