@@ -553,9 +553,9 @@ Szeth takes the sphere and records a message for Dalinar. The fifth prologue rev
 
 Checks [1 retain · passage](../../research/verification-v7/speculative.md#house-of-leaves-1), [2 qualify · partial](../../research/verification-v7/speculative.md#house-of-leaves-2), [3 retain · partial](../../research/verification-v7/speculative.md#house-of-leaves-3), [4 disputed · passage](../../research/verification-v7/speculative.md#house-of-leaves-4), [5](../../research/verification-v6/speculative.md#house-of-leaves-5)
 
-**How can the widths agree while the bookshelf stands a foot from the wall?**
+**How can the widths agree while the shelf stands at least a foot from the wall?**
 
-Belletto gives Will’s initial excess as ¼ inch and the brothers’ result as 5/16 inch. The chapter guide reports a match with Reston’s meter before the brothers notice the gap beside Audrie’s shelves.
+Will finds the inside ¼ inch wider than the outside. He and Tom then measure 5/16 inch. A chapter guide reports agreement with Reston’s meter. When Tom lifts a novel, the falling books reveal a different gap.
 
 **Records** · Record each trial in disclosure order with observer, instrument, compared surfaces, original units and witness. Keep reported agreement distinct from a precise zero.
 

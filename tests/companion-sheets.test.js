@@ -120,7 +120,20 @@ test("a companion sheet stays out of the thematic catalogue, and every volume on
     "water-margin", "water-margin-kin", "water-margin-land", "water-margin-timeline",
     "winesburg", "winesburg-land", "winesburg-timeline", "written-on-the-dark",
     "written-on-the-dark-kin", "written-on-the-dark-score", "written-on-the-dark-timeline", "ysabel",
-    "ysabel-aix", "ysabel-kin", "ysabel-timeline",
+    "ysabel-aix", "ysabel-kin", "ysabel-timeline", "beyond-this-dark-house",
+    "beyond-this-dark-house-mathers", "chickamauga", "chickamauga-land", "conference-of-the-birds",
+    "conference-of-the-birds-land", "decameron", "decameron-timeline", "diamond-age",
+    "diamond-age-timeline", "hindoo-tales", "hindoo-tales-testimony", "home-world",
+    "home-world-timeline", "house-of-leaves", "house-of-leaves-testimony", "jataka-tales",
+    "jataka-tales-pond", "kojiki", "kojiki-land", "liaisons",
+    "liaisons-timeline", "made-things", "made-things-land", "open-window",
+    "open-window-testimony", "owl-creek", "owl-creek-testimony", "panchatantra",
+    "panchatantra-flight", "papyrus-of-ani", "papyrus-of-ani-judgement", "pedro-paramo",
+    "pedro-paramo-testimony", "pillow-book", "pillow-book-cuckoos", "service-model",
+    "service-model-register", "service-model-schedule", "short-fiction", "short-fiction-bedsides",
+    "signal-man", "signal-man-testimony", "spoon-river", "spoon-river-voices",
+    "story-of-an-hour", "story-of-an-hour-testimony", "thousand-nights", "thousand-nights-timeline",
+    "udolpho", "udolpho-testimony",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {

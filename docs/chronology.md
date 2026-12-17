@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 4,588 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 4,776 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1038 connections, including 185 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1079 connections, including 185 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -155,6 +155,11 @@ The reader’s **Links** view lets you inspect 1038 connections, including 185 j
 | [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 15 | 3 |
 | [Written on the Dark](#written-on-the-dark) | braid | 1 book | 14 | 1 |
 | [Ysabel](#ysabel) | chronicle | 1 book | 19 | 5 |
+| [The Decameron](#decameron) | clock | 1 book | 36 | 6 |
+| [The Diamond Age](#diamond-age) | chronicle | 1 book | 19 | 11 |
+| [The Home and the World](#home-world) | chronicle | 1 book | 36 | 10 |
+| [Les Liaisons dangereuses](#liaisons) | clock | 1 book | 47 | 9 |
+| [The Thousand and One Nights](#thousand-nights) | clock | 1 book | 50 | 5 |
 
 <!-- /guide -->
 
@@ -1596,5 +1601,58 @@ In chapter 5 Entremont is a warning. Gobble’s account supplies the visit. Noth
 A step is a change of attention. Thursday’s full moon supplies no year. The guide gives the search three days, but its two estimates of the rivalry supply no date for the first contest.
 
 [Source 1](<https://brightweavings.com/prologue-to-ysabel/>) · [Source 2](<https://brightweavings.com/books/books/ysabel/>) · [Source 3](<https://brightweavings.com/hsysabel-2/>) · [Source 4](<https://brightweavings.com/index-5/>) · [Source 5](<https://brightweavings.com/ysabelguide/>)
+
+<a id="decameron"></a>
+## [The Decameron](../data/decameron-timeline/geography.json)
+
+Count weekdays from the Tuesday meeting at Santa Maria Novella. The ten leave on Wednesday. After II and VII they set Friday and Saturday aside, so III and VIII both open on Sunday.
+
+At the end of VII the company returns from the lake before Lauretta remembers Friday. Follow the passage order from the return through Filomena’s song to the delay.
+
+Weekdays between these cues follow by counting. Pamfilo’s fifteen days at the close of X include both departure and return. A shared weekday gives no hour. The rival names at X.8 belong to a single telling.
+
+[Source 1](<https://www.gutenberg.org/files/23700/23700-h/23700-h.htm>) · [Source 2](<https://www.gutenberg.org/cache/epub/23700/pg23700.txt>) · [Source 3](<https://it.wikisource.org/wiki/Decameron/Giornata_decima/Novella_ottava>) · [Source 4](<https://www.gutenberg.org/cache/epub/13102/pg13102-images.html#id00671>) · [Source 5](<https://it.wikisource.org/wiki/Decameron/Giornata_decima/Novella_nona>)
+
+<a id="diamond-age"></a>
+## [The Diamond Age](../data/diamond-age-timeline/geography.json)
+
+The sequence follows the chapter guide from Carl’s conversation beside the Thames in chapter 61 to the water in chapter 73. Each step advances one selected passage.
+
+Read up from Princess Nell’s quest in the heading of chapter 71 to the last page in the dormitory. In chapter 73 it is the reader who looks for Miranda.
+
+Carl reports Miranda’s hope of finding Nell. His conversation dates neither her departure nor the length of her search. The two rescues occupy separate steps in the same final chapter.
+
+[Source 1](<https://www.supersummary.com/the-diamond-age/part-2-chapters-61-73-summary/>)
+
+<a id="home-world"></a>
+## [The Home and the World](../data/home-world-timeline/geography.json)
+
+Read chapters VI to XII in Surendranath Tagore’s translation. Each step advances one passage. The lower two rows follow the sums. The narrator’s name stays with each passage.
+
+In Bimala XIX, lines 6871–6885 and 6946–6956, Amulya shows her the notes and describes the exchange he tried to make. In Nikhil XV, lines 7808–7822, the inspector shows Nikhil the notes.
+
+The inspector leaves before Amulya claims he acted alone at lines 7855–7865. That claim conflicts with the first report. The steps give the order in which readers learn things. Time between events remains open.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/7166/pg7166.txt>) · [Source 2](<https://www.gutenberg.org/cache/epub/7166/pg7166-images.html>)
+
+<a id="liaisons"></a>
+## [Les Liaisons dangereuses](../data/liaisons-timeline/geography.json)
+
+The compiler says he usually follows the dates (lines 1293–1308). Compare XVI with XVII or XL with XLI and XLII. The strip counts letters. Unrolled aligns their printed dates from August to January.
+
+LXIV bears 7 September and LXV the ninth. On the ninth Valmont says both were written yesterday and dated today (LXVI, lines 6272–6277 and 6325). His account implies the eighth. The difference remains unresolved.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/52006/pg52006.txt>)
+
+<a id="thousand-nights"></a>
+## [The Thousand and One Nights](../data/thousand-nights-timeline/geography.json)
+
+Columns follow Burton’s night numbers. A dawn marks the innermost unfinished account. Follow the bride across the heading on I p. 337, then go up one row to the broken glass on p. 338.
+
+Night 34 runs across the volume break. Shahrazad introduces Anis al-Jalis on I p. 352. The Wazir’s fear in II p. 6 carries over to Night 35 on p. 7.
+
+A night measures the telling alone. Counting the imagined marriage adds a fifth level to four tellings. The count belongs to this selection and ends at the opening of Night 35.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/51252/pg51252-images.html>) · [Source 2](<https://www.gutenberg.org/cache/epub/51775/pg51775-images.html>)
 
 <!-- /guide -->

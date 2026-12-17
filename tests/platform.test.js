@@ -64,7 +64,7 @@ test("shape and data omissions compile to a complete offline map with no raster 
 
 test("every library plate is complete, repeatable and within the budget for its kind", (t) => {
   const { worlds } = compile();
-  assert.equal(worlds.length, 655);
+  assert.equal(worlds.length, 706);
   const largest = {};
   for (const world of worlds) {
     const svg = renderThumbSVG(world);
@@ -1499,7 +1499,7 @@ test("Genealogy and timeline geometry across collections and companions", () => 
 
 test("the library keeps one entry for a collection and the reader exposes chart-aware display, navigation & companion hooks", (t) => {
   const collection = JSON.parse(fs.readFileSync(path.join(root, "data/collection.json"), "utf8"));
-  assert.equal(collection.maps.length, 655, "collection.json ships 228 sheets across 58 collections and 427 companion sheets");
+  assert.equal(collection.maps.length, 706, "collection.json ships 228 sheets across 58 collections and 478 companion sheets");
 
   const { dir } = fixture(t);
   const model = library({
