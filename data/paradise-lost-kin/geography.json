@@ -1,0 +1,244 @@
+{
+  "chart": "genealogy",
+  "note": "Start with Satan. The line to Sin makes Death his grandson. The first incest mark makes Death his son as well. Sin describes the second union as rape. Sin and Death guard the gates in Book II and build the bridge together in Book X.",
+  "sources": ["https://www.gutenberg.org/cache/epub/26/pg26.txt"],
+  "cartouche": [700, 58],
+  "nodes": [
+    {
+      "id": "satan",
+      "name": "Satan",
+      "epithet": "Father twice over",
+      "kind": "person",
+      "house": "traveller",
+      "w": 246,
+      "h": 94,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "II.737–746, 815–822 · X.384–390",
+      "note": "At first Satan denies knowing either guard. After Sin speaks, he calls her daughter. On his return he acknowledges both his ties to Death.",
+      "refs": [0],
+      "at": [501, 186],
+      "generation": 0
+    },
+    {
+      "id": "sin",
+      "name": "Sin",
+      "epithet": "Daughter of Satan",
+      "kind": "person",
+      "house": "keepers",
+      "w": 246,
+      "h": 94,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "locator": "II.746–779, 871–889",
+      "note": "Sin says she sprang armed from Satan’s head at the rebel assembly. Cast down with the host, she received the key and the charge to keep the gates shut.",
+      "refs": [0],
+      "at": [899, 372],
+      "generation": 1
+    },
+    {
+      "id": "death",
+      "name": "Death",
+      "epithet": "Son and grandson",
+      "kind": "person",
+      "house": "keepers",
+      "w": 246,
+      "h": 94,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "locator": "II.778–805 · X.293–300, 384",
+      "note": "Sin says she bore Satan’s child after the fall from Heaven. Her son turns on her. Later the two guards build together, and Death uses his mace to harden the earth they gather.",
+      "refs": [0],
+      "at": [501, 578],
+      "generation": 2
+    },
+    {
+      "id": "hounds",
+      "name": "Hell-hounds",
+      "epithet": "Children of Sin and Death",
+      "kind": "animal",
+      "house": "hounds",
+      "w": 246,
+      "h": 94,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "II.650–659, 790–805",
+      "note": "Sin says Death raped her and fathered the hounds. They keep returning to her womb, gnaw at her and break out again. Milton gives no fixed number.",
+      "refs": [0],
+      "at": [899, 796],
+      "generation": 3
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["satan", "sin"],
+      "children": ["death"],
+      "kind": "incest",
+      "color": "#923426",
+      "weight": 5,
+      "label": "Father and daughter",
+      "note": "II.763–767, 778–787 · Sin says that she conceived Death by her father in Heaven and bore him in Hell.",
+      "at": [501, 372],
+      "busY": 475
+    },
+    {
+      "partners": ["sin", "death"],
+      "children": ["hounds"],
+      "kind": "incest",
+      "color": "#923426",
+      "weight": 5,
+      "label": "Death rapes Sin",
+      "note": "II.790–805 · Sin names the assault and identifies her own son as the father of the hounds.",
+      "at": [899, 578],
+      "busY": 687
+    }
+  ],
+  "edges": [
+    {
+      "from": "satan",
+      "to": "sin",
+      "kind": "parent",
+      "via": [[899,186]],
+      "label": "Daughter",
+      "note": "II.746–767 · Sin recalls her birth from Satan’s head. She says he saw his own likeness in her."
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "The key",
+      "locator": "II.746–779, 871–889",
+      "note": "At the gates Sin tells her father of her birth and the charge he wants her to break. Sin lifts the portcullis and turns the key. She can open the doors but has no power to shut them again.",
+      "refs": [0],
+      "marks": [
+        { "at": [187, 144], "text": "At the gate", "size": 35, "italic": false },
+        { "at": [187, 192], "text": "Sin recalls her birth.", "size": 21, "italic": true },
+        {
+          "path": "M204 336L219 336L219 440L248 440L248 454L235 454L235 469L248 469L248 488L219 488L219 500L204 500Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "trim"
+        },
+        {
+          "path": "M256 316L255.1 324.8L252.6 333.2L248.4 341L242.8 347.8L236 353.4L228.2 357.6L219.8 360.1L211 361L202.2 360.1L193.8 357.6L186 353.4L179.2 347.8L173.6 341L169.4 333.2L166.9 324.8L166 316L166.9 307.2L169.4 298.8L173.6 291L179.2 284.2L186 278.6L193.8 274.4L202.2 271.9L211 271L219.8 271.9L228.2 274.4L236 278.6L242.8 284.2L248.4 291L252.6 298.8L255.1 307.2Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "trim"
+        },
+        {
+          "path": "M240 316L239.4 321.7L237.8 327.1L235.1 332.1L231.5 336.5L227.1 340.1L222.1 342.8L216.7 344.4L211 345L205.3 344.4L199.9 342.8L194.9 340.1L190.5 336.5L186.9 332.1L184.2 327.1L182.6 321.7L182 316L182.6 310.3L184.2 304.9L186.9 299.9L190.5 295.5L194.9 291.9L199.9 289.2L205.3 287.6L211 287L216.7 287.6L222.1 289.2L227.1 291.9L231.5 295.5L235.1 299.9L237.8 304.9L239.4 310.3Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "paper"
+        },
+        { "path": "M193 368L230 368L230 380L193 380Z", "stroke": "pen", "weight": 1.2, "fill": "trim" },
+        { "path": "M193 419L230 419L230 431L193 431Z", "stroke": "pen", "weight": 1.2, "fill": "trim" },
+        { "at": [210, 554], "text": "Sin opens the way.", "size": 24, "italic": false },
+        { "at": [210, 588], "text": "Her father goes alone.", "size": 22, "italic": true },
+        { "at": [210, 629], "text": "II.871–889", "size": 18, "italic": false }
+      ]
+    },
+    {
+      "name": "The chain",
+      "locator": "X.301–350, 384–390",
+      "note": "Sin and Death secure the bridge with chains and pins at the very spot where Satan first landed. Coming back, he meets them at the edge of Chaos. Satan greets them both as his children.",
+      "refs": [0],
+      "marks": [
+        { "at": [1211, 144], "text": "At the wall", "size": 35, "italic": false },
+        { "at": [1211, 192], "text": "Satan knows his children.", "size": 21, "italic": true },
+        {
+          "path": "M1223 292L1221.5 304.4L1217.3 315.5L1210.6 324.4L1202.3 330L1193 332L1183.7 330L1175.4 324.4L1168.7 315.5L1164.5 304.4L1163 292L1164.5 279.6L1168.7 268.5L1175.4 259.6L1183.7 254L1193 252L1202.3 254L1210.6 259.6L1217.3 268.5L1221.5 279.6Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "trim"
+        },
+        {
+          "path": "M1215 292L1213.9 301L1210.8 309L1205.9 315.5L1199.8 319.6L1193 321L1186.2 319.6L1180.1 315.5L1175.2 309L1172.1 301L1171 292L1172.1 283L1175.2 275L1180.1 268.5L1186.2 264.4L1193 263L1199.8 264.4L1205.9 268.5L1210.8 275L1213.9 283Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "paper"
+        },
+        {
+          "path": "M1205 334L1204.4 346.4L1202.7 357.5L1200.1 366.4L1196.7 372L1193 374L1189.3 372L1185.9 366.4L1183.3 357.5L1181.6 346.4L1181 334L1181.6 321.6L1183.3 310.5L1185.9 301.6L1189.3 296L1193 294L1196.7 296L1200.1 301.6L1202.7 310.5L1204.4 321.6Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "trim"
+        },
+        {
+          "path": "M1197 334L1196.8 343L1196.2 351L1195.4 357.5L1194.2 361.6L1193 363L1191.8 361.6L1190.6 357.5L1189.8 351L1189.2 343L1189 334L1189.2 325L1189.8 317L1190.6 310.5L1191.8 306.4L1193 305L1194.2 306.4L1195.4 310.5L1196.2 317L1196.8 325Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "paper"
+        },
+        {
+          "path": "M1223 376L1221.5 388.4L1217.3 399.5L1210.6 408.4L1202.3 414L1193 416L1183.7 414L1175.4 408.4L1168.7 399.5L1164.5 388.4L1163 376L1164.5 363.6L1168.7 352.5L1175.4 343.6L1183.7 338L1193 336L1202.3 338L1210.6 343.6L1217.3 352.5L1221.5 363.6Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "trim"
+        },
+        {
+          "path": "M1215 376L1213.9 385L1210.8 393L1205.9 399.5L1199.8 403.6L1193 405L1186.2 403.6L1180.1 399.5L1175.2 393L1172.1 385L1171 376L1172.1 367L1175.2 359L1180.1 352.5L1186.2 348.4L1193 347L1199.8 348.4L1205.9 352.5L1210.8 359L1213.9 367Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "paper"
+        },
+        {
+          "path": "M1205 418L1204.4 430.4L1202.7 441.5L1200.1 450.4L1196.7 456L1193 458L1189.3 456L1185.9 450.4L1183.3 441.5L1181.6 430.4L1181 418L1181.6 405.6L1183.3 394.5L1185.9 385.6L1189.3 380L1193 378L1196.7 380L1200.1 385.6L1202.7 394.5L1204.4 405.6Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "trim"
+        },
+        {
+          "path": "M1197 418L1196.8 427L1196.2 435L1195.4 441.5L1194.2 445.6L1193 447L1191.8 445.6L1190.6 441.5L1189.8 435L1189.2 427L1189 418L1189.2 409L1189.8 401L1190.6 394.5L1191.8 390.4L1193 389L1194.2 390.4L1195.4 394.5L1196.2 401L1196.8 409Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "paper"
+        },
+        {
+          "path": "M1223 460L1221.5 472.4L1217.3 483.5L1210.6 492.4L1202.3 498L1193 500L1183.7 498L1175.4 492.4L1168.7 483.5L1164.5 472.4L1163 460L1164.5 447.6L1168.7 436.5L1175.4 427.6L1183.7 422L1193 420L1202.3 422L1210.6 427.6L1217.3 436.5L1221.5 447.6Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "trim"
+        },
+        {
+          "path": "M1215 460L1213.9 469L1210.8 477L1205.9 483.5L1199.8 487.6L1193 489L1186.2 487.6L1180.1 483.5L1175.2 477L1172.1 469L1171 460L1172.1 451L1175.2 443L1180.1 436.5L1186.2 432.4L1193 431L1199.8 432.4L1205.9 436.5L1210.8 443L1213.9 451Z",
+          "stroke": "pen",
+          "weight": 1.2,
+          "fill": "paper"
+        },
+        { "at": [1192, 554], "text": "Both guards build.", "size": 24, "italic": false },
+        { "at": [1192, 588], "text": "Their father returns.", "size": 22, "italic": true },
+        { "at": [1192, 629], "text": "X.301–350", "size": 18, "italic": false }
+      ]
+    },
+    {
+      "name": "Sin’s account of the births",
+      "locator": "II.763–805",
+      "note": "Sin says she bore Death by Satan and the hounds by Death.",
+      "refs": [0],
+      "marks": [
+        { "at": [645, 344], "text": "Father and daughter", "size": 21, "italic": true },
+        { "at": [755, 549], "text": "Death rapes Sin", "size": 21, "italic": true }
+      ]
+    },
+    {
+      "name": "A double address",
+      "locator": "X.384–390",
+      "note": "Satan’s greeting confirms the double kinship that Sin described at the gate.",
+      "refs": [0],
+      "marks": [
+        { "at": [438, 763], "text": "“Son and Grandchild both”", "size": 34, "italic": true },
+        { "at": [438, 813], "text": "Satan greets Death at the bridge.", "size": 23, "italic": false },
+        { "at": [438, 853], "text": "X.384", "size": 18, "italic": false }
+      ]
+    }
+  ],
+  "houses": [
+    { "id": "traveller", "name": "Traveller", "color": "#923426" },
+    { "id": "keepers", "name": "Gatekeepers", "color": "#245e62" },
+    { "id": "hounds", "name": "Hounds", "color": "#79552a" }
+  ]
+}
