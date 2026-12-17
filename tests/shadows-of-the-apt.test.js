@@ -121,3 +121,42 @@ describe("Spoils of War · fiction order", () => {
     assert.match(marks.early.note,/qualifies/);
   });
 });
+
+const { loadReader, checkRoute } = require("./reader-route");
+describe("A Time for Grief · The Last Ironclad", () => {
+  const [pit] = companion("shadows-of-the-apt", "shadows-of-the-apt-ironclad");
+  const marks = byId(pit.geography.spec);
+  test("Tasky stages the Seventh Army but Varmen gives his prisoners the name of the Sixth", () => {
+    checkViews([pit]);
+    assert.deepEqual(pit.books.map(b=>b.title), ["A Time for Grief"]);
+    assert.match(marks.spectacle.note, /Seventh Army/);
+    assert.match(marks.sixth.note, /None .* served in the Sixth/);
+    assert.match(marks.stand.locator, /The Last Ironclad · pp. 22–23/);
+  });
+  test("The charge splits two cities and the Sarnesh can still regroup", () => {
+    checkRoute(loadReader(), pit, "#shadows-of-the-apt-ironclad?item=strike", "strike");
+    assert.match(marks.strike.note, /Sarnesh and Kessen.*towards its own/);
+    assert.match(marks.strike.locator, /p. 20/);
+    assert.match(pit.geography.sources[marks.strike.refs[0]], /the-last-ironclad\.pdf$/);
+    assert.match(marks.regroup.note, /Sarnesh lock shields/);
+  });
+});
+
+describe("For Love of Distant Shores · Cities of Silver", () => {
+  const [lake] = companion("shadows-of-the-apt", "shadows-of-the-apt-limnia");
+  const marks = byId(lake.geography.spec);
+  test("The upright sphere holds air until the beetle rolls it over", () => {
+    checkViews([lake]);
+    assert.deepEqual(lake.books.map(b=>b.title), ["For Love of Distant Shores"]);
+    assert.match(marks.opening.note, /Collier leaves it clear/);
+    assert.match(marks.side.note, /Fosse suspects.*side and the water rushes in/);
+    assert.match(marks.coat.note, /limbs are wet.*head and torso stay dry/);
+  });
+  test("Tarn identifies the breach and Fosse makes the comparison", () => {
+    checkRoute(loadReader(), lake, "#shadows-of-the-apt-limnia?item=breach", "breach");
+    assert.match(marks.breach.note, /Tarn says acid.*Fosse remembers.*she thinks/);
+    assert.match(marks.breach.locator, /Cities of Silver · p. 26/);
+    assert.match(lake.geography.sources[marks.breach.refs[0]], /phinagler-Cities-of-Silver\.pdf$/);
+    assert.match(marks.refuge.note, /Tarn says a water spider/);
+  });
+});

@@ -1,5 +1,5 @@
 // node tools/generators/shadows-of-the-apt.js [data/shadows-of-the-apt[-VIEW]]
-// The ten novels share an atlas. The collection has a dated bracket of its own.
+// The ten novels share an atlas. The collections open on individual stories.
 const assert = require("node:assert/strict");
 const path = require("node:path");
 const { readFileSync } = require("node:fs");
@@ -14,12 +14,27 @@ const { tree } = require("../kit/tree");
 const plates = require("../../data/plates/tchaikovsky.json");
 const group = "shadows-of-the-apt";
 const ids = ["empire-in-black-and-gold","dragonfly-falling","blood-of-the-mantis","salute-the-dark",
-  "the-scarab-path","the-sea-watch","heirs-of-the-blade","the-air-war","war-masters-gate","seal-of-the-worm","apt-spoils-of-war"];
+  "the-scarab-path","the-sea-watch","heirs-of-the-blade","the-air-war","war-masters-gate","seal-of-the-worm","apt-spoils-of-war",
+  "a-time-for-grief","for-love-of-distant-shores"];
 const works = require("../../data/works/tchaikovsky.json");
 const title = v => works.find(w => w.id === ids[v-1]).title;
 const novels = ids.slice(0,10).map((_,i)=>i+1);
 const plate = v => plates[ids[v-1]];
-const source = (v,n=1) => plate(v).sources[n-1][1];
+// Cite the author’s archived web editions independently of the collection reviews.
+// These addresses also let a new reading compile before the volume registers change.
+const webEditions = {
+  12: [
+    "https://web.archive.org/web/20161220071025/http://shadowsoftheapt.com/wp-content/uploads/2011/05/the-last-ironclad.pdf",
+    "https://www.goodreads.com/author_blog_posts/1225285-new-story-as-promised-the-last-ironclad",
+    "https://www.newconpress.co.uk/info/book.asp?id=87",
+  ],
+  13: [
+    "https://web.archive.org/web/20170104123637/http://shadowsoftheapt.com/wp-content/uploads/2011/07/phinagler-Cities-of-Silver.pdf",
+    "https://www.goodreads.com/author_blog_posts/1353820-new-story-cities-of-silver",
+    "https://www.worldswithoutend.com/novel.asp?id=29089",
+  ],
+};
+const source = (v,n=1) => webEditions[v]?.[n-1] ?? plate(v).sources[n-1][1];
 const faq = source(11,5);
 const unique = a => [...new Set(a)];
 const round = a => a.map(p=>p.map(K.round));
@@ -35,6 +50,8 @@ const limits = [
   "The two holds have names and directions. The forest has no recorded name here. Khanaphes comes to Amnon in memory.",
   "Che loses count of time underground. The apparent stars offer no sure way out. Reports from the surface leave the outcome of Seda’s plan open.",
   "Numbers count fiction alone. The contest years date one story. Tchaikovsky’s FAQ allows exceptions to the collection’s broadly early setting.",
+  "The Last Ironclad is the seventh story after the introduction. Pages follow the author’s 2011 web edition. The pit in Helleron stands in for a battlefield east of Sarn. The two places are distinct.",
+  "Cities of Silver opens the collection. Pages follow the author’s 2011 web edition. Fosse never gives the depth of the breach or measures how long the air will last.",
 ];
 function volume(v, routes=[], numbers=[1]) {
   return {title:title(v),sources:numbers.map(n=>source(v,n)),limits:limits[v-1],routes};
@@ -669,3 +686,184 @@ function stories(){
   };
 }
 write(group+"-spoils",stories);
+
+function ironclad(){
+  const v=12, {sources,spec,text,rule,shape,card}=paper();
+  const scene=(id,x,y,w,name,sub,tint,page,note,size=30,edge="plain")=>{
+    const plain=edge==="plain";
+    card(v,id,x,plain?y-10:y,w,name,plain?undefined:sub,tint,"The Last Ironclad · "+page,note,[1],size,edge);
+    if(plain) text(x,y+32,sub,21,tint,"caption");
+  };
+  card(v,"tale",644,74,420,"The Last Ironclad","Seventh story · Helleron","ink","NewCon contents · item 8 and author’s note, 21 May 2011",
+    "The publisher counts the introduction first. Tchaikovsky links this story to Ironclads, the earlier account of Varmen’s soldiers.",[3,2],35);
+  text(644,153,"Where does the Ant line break?",27,"ink","caption");
+  scene("spectacle",1126,98,406,"Malkan’s Folly","Tasky announces the battle.","gold","p. 19 · the audience",
+    "Tasky asks the guests above his pit to imagine the ground east of Sarn. The Wasps play the Seventh Army. Their opponents play the Sarnesh and their allies.",29,"page");
+  rule([[56,193],[1344,193]],"gold",2);
+  text(314,248,"Kessen",37,"teal","title");
+  text(1086,248,"Sarnesh",37,"blue","title");
+  scene("kin",700,239,264,"A limit to thought","Ants share thoughts with kin.","ink","p. 20 · the Ant advance",
+    "The Ants advance together. Varmen sees a weakness wherever one city meets the next. A soldier can reach the minds of kin, but the link stops there.",27);
+
+  // Shields are emblems of the two contingents at the point of impact.
+  // The identical bronze rims and bosses conceal two separate lines of thought.
+  function shield(x,y,turn,tint){
+    const face=(points,c,fill,weight)=>shape(K.turned(points,turn).map(([a,b])=>[a+x,b+y]),c,fill,weight);
+    face(K.box(-58,-88,116,176),"gold","gold",3);
+    face(K.box(-50,-80,100,160),tint,"paper",2);
+    face([[-42,-72],[42,-72],[42,72],[-42,72]],tint,tint,1.7);
+    face([[0,-66],[16,-16],[39,0],[16,16],[0,66],[-16,16],[-39,0],[-16,-16]],tint,"paper",2);
+    face(K.ring(0,0,22,22,22),"gold","gold",2.3);
+    face(K.ring(0,0,13,13,16),"gold","paper",1.6);
+    for(const dx of [-34,34]) for(const dy of [-64,64]) face(K.ring(dx,dy,3),"gold","gold",1.5);
+  }
+  for(const side of [-1,1]){
+    const tint=side===-1?"teal":"blue";
+    for(const [x,y,a] of [[579,402,0],[456,402,0],[322,396,7],[174,385,23]])
+      shield(700+side*x,y,side*a,tint);
+    const mirror=pts=>pts.map(([x,y])=>[700+side*x,y]);
+    rule(mirror([[94,318],[118,298],[153,281]]),tint,3);
+    rule(mirror([[92,340],[115,320],[142,305]]),tint,1.6);
+    rule(mirror([[173,489],[212,517],[273,535],[432,539]]),tint,2.4);
+    shape(mirror([[432,539],[412,529],[414,547]]),tint);
+  }
+
+  // The point of the charge doubles as the central ridge of a Sentinel’s helm.
+  shape([[700,301],[597,532],[636,512],[629,598],[700,629],[771,598],[764,512],[803,532]],"red","red",4);
+  shape([[700,326],[700,479],[630,497]],"red","paper",2.2);
+  shape([[700,326],[770,497],[700,479]],"red","gold",2.2);
+  shape([[636,516],[700,501],[764,516],[758,529],[700,519],[642,529]],"ink","ink",4);
+  rule([[647,547],[652,586],[700,606],[748,586],[753,547]],"red",2);
+  for(const dx of [-25,-13,0,13,25]) rule([[700+dx,551],[700+dx,584-Math.abs(dx)/2]],"red",3.6);
+  scene("strike",700,683,430,"Varmen charges","Between Sarn and Kes","red","p. 20 · the first charge",
+    "The Ants expect the Sentinel to stand fast. He runs at the join between Sarnesh and Kessen. Each group falls back towards its own people and the line breaks.",37,"round");
+  scene("shields",257,612,393,"Matching shields","Bronze faces hide different loyalties.","teal","p. 19 · the Ants enter",
+    "The rectangular shields look like the ones in Beetle picture books. Varmen remembers steel at the battle. He reckons only a third of these Ants come from Sarn.");
+  scene("regroup",1143,612,396,"Shields together","Six Sarnesh close ranks again.","blue","p. 21 · the second charge",
+    "The first charge buys little time. Varmen sees the Sarnesh lock shields and attacks again before the Tarkesh can reinforce them.");
+  text(257,699,"Before the charge",17,"teal","heading");
+  text(1143,699,"After the break",17,"blue","heading");
+  rule([[55,750],[1345,750]],"gold",2);
+  text(268,792,"Behind the scenes",17,"gold","heading");
+  text(700,792,"Under orders",17,"gold","heading");
+  text(1130,792,"Above the pit",17,"gold","heading");
+  scene("palms",268,861,402,"Three raised fists","The brands failed to silence every sting.","ink","p. 17 · Atric’s palm",
+    "Atric shows the coin-shaped brand meant to suppress his sting. When Varmen asks who can still sting, three prisoners keep their hands up.");
+  scene("sixth",700,861,406,"A borrowed army","The stingers take the wings.","ink","pp. 17–18 · Varmen’s orders",
+    "None of the prisoners served in the Sixth. Varmen makes them his Sixth for the fight and tells them to follow if he breaks through the centre.");
+  scene("stand",1130,861,406,"Malkan’s Stand","Varmen gives the battle another name.","red","pp. 22–23 · the audience",
+    "Varmen is the only fighter still standing. He calls the battle Malkan’s Stand and warns of a return. He already knows he will have no part in it.");
+  return {
+    title:title(v),name:"Between two cities",sources,
+    note:"In The Last Ironclad, Tasky gives his patrons a battle in miniature. The red helm marks Varmen’s charge. The arrows follow the Ants as they fall back towards their own people. The shields show which Ants can share thoughts at the break. Their number, decoration and positions are illustrative. Varmen wonders whether Tasky chose the mix of cities to prolong the fight.",
+    geography:{chart:"diagram",archetype:"board",cartouche:[236,103],spec},
+    books:[volume(v,[],[1,2,3])],
+  };
+}
+write(group+"-ironclad",ironclad);
+
+function limnia(){
+  const v=13, {sources,spec,text,rule,shape,card}=paper();
+  const scene=(id,x,y,w,name,tint,page,note,size=30,edge="plain")=>
+    card(v,id,x,y,w,name,undefined,tint,"Cities of Silver · "+page,note,[1],size,edge);
+  const caption=(x,y,s,tint="ink")=>text(x,y,s,22,tint,"caption");
+  card(v,"fosse",694,78,445,"Cities of Silver","Fosse’s account · First novella","blue",
+    "Novella contents and author’s note, 6 July 2011",
+    "Tchaikovsky imagines this tale as a cheap adventure book sold in Collegium. He cautions readers about taking Fosse at her word.",[2,3],35);
+  text(694,152,"What keeps the water out?",28,"ink","caption");
+  text(1143,83,"Lake Limnia",22,"teal","heading");
+  caption(1143,124,"Two openings beneath the air.");
+  rule([[54,192],[1346,192]],"teal",1.8);
+  const sphereX=274, sphereY=446, cityX=931, cityY=425;
+  const arc=(x,y,a,b,start,end)=>K.arc(x,y,a,b,start,end,60);
+  // Collier's air supply runs alongside the cable. The lower arc stays open.
+  for(const dx of [-11,0,11]) rule([[sphereX+dx,201],[sphereX+dx,282]],dx?"gold":"ink",dx?4:3);
+  for(let i=0;i<7;i++) rule([[257,211+i*9],[291,215+i*9]],"gold",1.2);
+  shape(K.box(246,275,56,26),"gold","gold",2.4);
+  const rim=(r)=>arc(sphereX,sphereY,r,r,112,428);
+  for(let i=0;i<3;i++) rule(wave(181-36*i,536+32*i,186+72*i),"blue",i?1.4:3.2);
+  shape([...rim(166),...rim(148).reverse()],"gold","gold",3);
+  for(let a=120;a<423;a+=15){
+    const x=sphereX+157*Math.cos(K.rad(a)),y=sphereY+157*Math.sin(K.rad(a));
+    shape(K.ring(x,y,3.5),"gold","paper",1.3);
+  }
+  // Two sectioned portholes and the forward lean forced by the little seats.
+  for(const side of [-1,1]){
+    const x=sphereX+side*73;
+    shape(K.ring(x,371,27,27,32),"gold","gold",2.5);
+    shape(K.ring(x,371,21,21,24),"blue","blue",2);
+    rule([[x-9,373],[x+3,361]],"blue",2);
+    rule([[x-4,378],[x+7,367]],"blue",1.3);
+    const chair=(x,y)=>[sphereX+side*x,y];
+    shape([chair(144,478),chair(79,478),chair(79,488),chair(141,488)],"gold","gold",2.5);
+    const scale=side<0?7.4:9.4;
+    const rider=F.person(sphereX+side*93,478+5*scale,{scale,pose:"sit",flip:side===1});
+    for(const s of rider.structures) shape(s.points,"ink",s.kind==="interior"?"teal":"ink",1.6);
+    for(const l of rider.lines) rule(l.points,"ink",2);
+    const left=side<0?58:449;
+    for(let i=0;i<8;i++)rule(wave(left,348+i*31,40),"blue",i%2?1:1.8);
+  }
+  text(274,374,"Air",30,"blue");
+  scene("opening",274,650,438,"Collier’s sphere","gold","pp. 4–5 · the first dive",
+    "Fosse asks to have the opening sealed. Collier leaves it clear. The pump sends fresh air down the tubes while water rises just high enough to threaten Phinagler’s sandals.",31);
+  caption(274,693,"The bottom stays open.","gold");
+
+  // A much larger air pocket. Hanging chambers and tunnels follow Fosse’s
+  // description, with a fragment of the city standing for the unseen whole.
+  const dome=(r)=>arc(cityX,cityY,370+r,205+r,97,442);
+  rule(dome(0),"blue",4.5);
+  rule(dome(-7),"teal",1.8);
+  const rows=[
+    [[772,326,83,54],[910,315,81,63],[1056,331,102,63]],
+    [[664,426,63,64],[783,434,92,70],[911,436,76,57],[1049,422,91,57],[1182,415,78,64]],
+  ];
+  for(const [x,y,w,h] of rows.flat()){
+    for(const side of [-1,1]){
+      const dx=x+side*w/2;
+      const top=cityY-198*Math.sqrt(1-((dx-cityX)/363)**2);
+      rule([[dx,top],[x-side*w/4,y+h/2]],"teal",1.2);
+      rule([[dx,top],[dx,y-h/2+4]],"blue",1.5);
+    }
+  }
+  for(const row of rows) for(let i=1;i<row.length;i++){
+    const [a,b]=row[i-1], [x,y]=row[i];
+    shape([[a,b-5],[x,y-5],[x,y+5],[a,b+5]],"teal","paper",1.5);
+  }
+  for(const [x,y,w,h] of rows.flat()){
+    shape([[x-w/2,y-h/2],[x+w/2,y-h/2+4],[x+w/2-3,y+h/2],[x-w/2+6,y+h/2-2]],"teal","paper",2.4);
+    shape(K.box(x-w/3,y-h/3,2*w/3,2*h/3),"teal","teal",1.1);
+    for(let dx=-1; dx<=1; dx++) rule([[x+dx*w/6,y-h/6],[x+dx*w/6,y+h/6]],"blue",2.2);
+  }
+  scene("tethers",931,509,376,"Halls on tethers","teal","p. 14 · view from the hall",
+    "Cables below a vast dome pull the walls taut. Fosse sees travellers passing between the hanging chambers through tubes. Even in the silver light she cannot see the far side.",26);
+  const bilge=arc(cityX,cityY,362,197,38,142);
+  spec.push({mark:"shape",points:round([...bilge,...wave(646,546,570)]),fill:"blue",line:"none"});
+  rule(wave(646,546,570),"blue",1.8);
+  for(let i=0;i<3;i++) rule(wave(689+42*i,562+16*i,484-84*i),"teal",1.3);
+  rule([[886,628],[893,621],[901,632],[908,618]],"blue",3);
+  rule([[981,629],[970,620],[963,630],[958,619]],"blue",3);
+  for(const x of [610,1140]) for(let i=0;i<3;i++) rule(wave(x,604+i*13,105),"blue",1.5);
+  scene("breach",931,668,389,"Breach in Scolaris","blue","p. 26 · in the bilges",
+    "Tarn says acid has eaten through the city wall. Fosse remembers Collier’s sphere. With the hole on the underside, she thinks the air will stay long enough for repairs.",29,"round");
+  caption(931,731,"Fosse thinks the air will hold.","blue");
+
+  rule([[53,758],[1347,758]],"teal",2);
+  scene("side",274,812,415,"The sphere tips","red","pp. 8–9 · the second dive",
+    "Phinagler says the beetle has cut the cable. Fosse suspects the damaged tubes are losing air. Then the beetle tips the sphere onto its side and the water rushes in.");
+  caption(274,859,"The beetle rolls it over.","red");
+  caption(274,893,"Water floods in.","red");
+  scene("coat",707,812,396,"A coat of air","teal","p. 27 · beyond the breach",
+    "Donarvan takes Fosse underwater. Her limbs are wet but her head and torso stay dry. He brings their pockets of air together so she can hear him.");
+  caption(707,859,"Donarvan can speak to Fosse","teal");
+  caption(707,893,"when their pockets touch.","teal");
+  scene("refuge",1137,812,388,"A silk refuge","blue","p. 28 · the water weed",
+    "Fosse mistakes a small bubble for Scolaris in the distance. Tarn says a water spider spun the refuge, and that the builders of Scolaris copied the spiders.");
+  caption(1137,859,"Fosse mistakes it for a city.","blue");
+  caption(1137,893,"A water spider spun it.","blue");
+  return {
+    title:title(v),name:"Air beneath the lake",sources,
+    note:"Fosse recognises the same arrangement twice in Cities of Silver. Look at the opening below the seats, then at the break below the suspended chambers of Scolaris. The drawings compare shapes at different scales. The heights of the water and the arrangement of the rooms are illustrative.",
+    geography:{chart:"diagram",archetype:"board",cartouche:[236,103],spec},books:[volume(v,[],[1,2,3])],
+  };
+}
+write(group+"-limnia",limnia);
