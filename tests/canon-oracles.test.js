@@ -91,6 +91,20 @@ function expectedProjection(sheet, original) {
     p.members = [...p.members, "irian", "kalessin"].sort();
     p.edges = 6;
   }
+  // The sheet now shows every office-holder, Keda's lovers, the earlier earls and the people
+  // of Titus Alone. Flay and Nannie Slagg stand with the other posts, not among the Groans.
+  if (sheet === "gormenghast-genealogy") {
+    const everyone = ids(geography(sheet).nodes).sort();
+    Object.assign(p, {
+      "titus-groan-cone": { members: [...p.members, "braigon", "earlier-earls", "juno", "rantel"].sort(), edges: 10 },
+      "groan-household-panel": {
+        members: ["clarice", "cora", "earlier-earls", "fuchsia", "ger", "sep", "titus"], edges: 4, portals: 3,
+      },
+      "mud-dwellers-panel": { edges: 3 },
+      "office-foster-political": { members: everyone, edges: 5 },
+      "titus-at-seven-era": { members: everyone, edges: 17, unions: 6 },
+    }[p.id]);
+  }
   if (["croaker-annalist-cone", "hadrian-marlowe-cone"].includes(p.id)) p.paradox = false;
   if (sheet === "dracula-timeline") {
     p.events = p.events.flatMap(id => id === "dr-shorthand-read" ? ["dr-mina-reads", "dr-mina-types", id] : [id]);
@@ -114,8 +128,10 @@ function expectedProjection(sheet, original) {
   return p;
 }
 
-// The Black Company chart was redrawn after the review, with every family in it and three more views.
+// Charts redrawn since the review. The Black Company has every family in it and three more views.
+// Gormenghast has its office-holders and the people of Titus Alone.
 const redrawn = {
+  "gormenghast-genealogy": { nodes: 38 },
   "black-company-genealogy": {
     nodes: 59,
     projections: [

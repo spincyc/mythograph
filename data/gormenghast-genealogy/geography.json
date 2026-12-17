@@ -1,101 +1,252 @@
 {
   "chart": "genealogy",
+  "keyLabels": {
+    "substitution": "succession"
+  },
   "cartouche": [
-    256,
+    700,
     36
   ],
   "sources": [
-    "https://www.fadedpage.com/books/20240108/html.php",
-    "https://www.fadedpage.com/books/20241004/html.php",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780749394820/9780749394820-sample.pdf#page=8",
+    "https://en.wikipedia.org/wiki/Gormenghast_(series)",
+    "https://mervynpeake.org/gormenghast/clarice_cora.html",
+    "https://en.wikipedia.org/wiki/Titus_Groan",
+    "https://en.wikipedia.org/wiki/Steerpike",
     "https://kar.kent.ac.uk/66481/1/155IHLLW_PhD_Thesis_Chapters.pdf#page=89",
-    "https://cdn.penguin.co.uk/dam-assets/books/9780749394820/9780749394820-sample.pdf#page=8"
+    "https://cdn.penguin.co.uk/dam-assets/books/9780749394929/9780749394929-sample.pdf",
+    "https://www.ebsco.com/research-starters/literature-and-writing/gormenghast-trilogy-analysis-major-characters",
+    "https://en.wikipedia.org/wiki/Gormenghast_(novel)",
+    "https://en.wikipedia.org/wiki/Titus_Alone",
+    "https://sfbluestocking.com/2018/06/15/lets-read-gormenghast-titus-groan-chapters-32-35/",
+    "https://sfbluestocking.com/2017/07/10/lets-read-gormenghast-titus-groan-chapters-27-31/",
+    "https://www.fadedpage.com/books/20240108/html.php",
+    "https://blog.worldswithoutend.com/?p=7301",
+    "https://www.fadedpage.com/books/20241004/html.php",
+    "https://www.ebsco.com/research-starters/literature-and-writing/gormenghast-trilogy-mervyn-peake",
+    "https://mervynpeake.org/gormenghast/poet.html",
+    "https://mervynpeake.org/gormenghast/irma.html",
+    "https://mervynpeake.org/gormenghast/flay.html",
+    "https://mervynpeake.org/gormenghast/swelter.html",
+    "https://mervynpeake.org/gormenghast/rottcodd.html",
+    "https://mervynpeake.org/gormenghast/pentacost.html",
+    "https://en.wikipedia.org/wiki/Gormenghast_(TV_serial)",
+    "https://cdn.penguin.co.uk/dam-assets/books/9780749394875/9780749394875-sample.pdf",
+    "https://lareviewofbooks.org/article/titus-alone-peake-gormenghast-trilogy-review-essay"
   ],
-  "note": "Separates biological descent from wet-nursing, service and castle office succession across Titus Groan and Gormenghast. The Thing’s paternity and the fate of Barquentine’s wife remain open; Titus Alone’s Outer World households lie outside this sheet.",
+  "note": "The three novels. In Gormenghast few people belong to the ruling family, and most of them belong to a post. Double-headed marks show a post passing to the next holder. Where a post has only one holder here, no successor was found in the sources used. The last row follows Titus into the third novel, where he has companions but no relations.",
   "houses": [
     {
       "id": "groan",
-      "name": "House of Groan",
+      "name": "Groan",
       "color": "#6b3b2a",
-      "note": "Earls of Gormenghast and the twin aunts Cora and Clarice."
+      "note": "The Earls of Gormenghast."
     },
     {
       "id": "dwellers",
       "name": "Bright Carvers",
       "color": "#3b6e58",
-      "note": "Keda’s Mud Dweller household and wet-nursing bond with Titus."
+      "note": "They live in mud huts against the castle wall and carve for a yearly contest."
     },
     {
       "id": "ritual",
       "name": "Masters of Ritual",
       "color": "#7a2e45",
-      "note": "Sourdust and Barquentine share blood and office; Steerpike continues only the office."
+      "note": "They tell the Earl what he must do, every hour of every day."
     },
     {
       "id": "prunesquallor",
-      "name": "Prunesquallor & School",
+      "name": "School and Doctor",
       "color": "#385c7a",
-      "note": "Dr. Prunesquallor, his sister Irma and Headmaster Bellgrove."
+      "note": "The headmasters, the physician and his sister."
     },
     {
       "id": "household",
-      "name": "Castle Staff",
+      "name": "Other posts",
       "color": "#736451",
-      "note": "Nannie Slagg and Mr. Flay serve the Groan household without kinship."
+      "note": "The people who serve, cook, nurse, dust, garden and scrub."
+    },
+    {
+      "id": "outside",
+      "name": "City and factory",
+      "color": "#b0742c",
+      "note": "The people Titus meets once he has left."
+    },
+    {
+      "id": "under-river",
+      "name": "Under-River",
+      "color": "#4b5a78",
+      "note": "Runaways who hide in the tunnels below the city’s river."
     }
   ],
   "bands": [
     {
       "id": "groan-household",
-      "label": "House of Groan · The Seventy-Seventh Line",
+      "label": "The Groans",
       "left": 24,
-      "right": 540,
+      "right": 878,
       "top": 72,
-      "bottom": 912,
+      "bottom": 358,
       "kind": "house",
       "tint": "#6b3b2a"
     },
     {
       "id": "mud-dwellers",
-      "label": "Bright Carvers · Keda’s Household & Fosterage",
-      "left": 558,
-      "right": 980,
+      "label": "The Mud Dwellings",
+      "left": 900,
+      "right": 1376,
       "top": 72,
-      "bottom": 912,
+      "bottom": 358,
       "kind": "realm",
       "tint": "#3b6e58"
     },
     {
-      "id": "castle-offices",
-      "label": "Castle Offices · Ritual & Prunesquallors",
-      "left": 998,
-      "right": 1376,
-      "top": 72,
-      "bottom": 912,
+      "id": "masters-of-ritual",
+      "label": "The Masters of Ritual",
+      "left": 24,
+      "right": 878,
+      "top": 382,
+      "bottom": 546,
       "kind": "house",
       "tint": "#7a2e45"
+    },
+    {
+      "id": "school",
+      "label": "The school and the Doctor",
+      "left": 900,
+      "right": 1376,
+      "top": 382,
+      "bottom": 672,
+      "kind": "house",
+      "tint": "#385c7a"
+    },
+    {
+      "id": "castle-offices",
+      "label": "Other posts in the castle",
+      "left": 24,
+      "right": 878,
+      "top": 566,
+      "bottom": 672,
+      "kind": "house",
+      "tint": "#736451"
+    },
+    {
+      "id": "under-river",
+      "label": "The Under-River",
+      "left": 24,
+      "right": 430,
+      "top": 704,
+      "bottom": 912,
+      "kind": "realm",
+      "tint": "#4b5a78"
+    },
+    {
+      "id": "city",
+      "label": "The city",
+      "left": 450,
+      "right": 1060,
+      "top": 704,
+      "bottom": 912,
+      "kind": "realm",
+      "tint": "#b0742c"
+    },
+    {
+      "id": "factory",
+      "label": "The factory by the lake",
+      "left": 1080,
+      "right": 1376,
+      "top": 704,
+      "bottom": 912,
+      "kind": "realm",
+      "tint": "#b0742c"
+    }
+  ],
+  "annotations": [
+    {
+      "at": [
+        60,
+        284
+      ],
+      "width": 316,
+      "kind": "note",
+      "title": "Who rules Gormenghast?",
+      "text": "The Earl is born to his place, but the Master of Ritual reads out of old books what he must do each day. Nobody remembers what most of it is for."
+    },
+    {
+      "at": [
+        486,
+        484
+      ],
+      "width": 330,
+      "kind": "note",
+      "title": "How Steerpike climbs",
+      "text": "Kitchen boy under Swelter, apprentice to the Doctor, servant to the twins, assistant to Barquentine, Master of Ritual."
+    },
+    {
+      "at": [
+        966,
+        600
+      ],
+      "width": 342,
+      "kind": "note",
+      "title": "The teachers",
+      "text": "Perch-Prism, Opus Fluke, Cutflower, Flannelcat, Mulefire, Shred and Shrivell. Irma asks them all to her party."
+    },
+    {
+      "at": [
+        540,
+        822
+      ],
+      "width": 420,
+      "kind": "note",
+      "title": "Titus among strangers",
+      "text": "He arrives by canoe in a city of glass towers and flying machines. Nobody there has heard of Gormenghast, and he begins to doubt that it was ever real."
     }
   ],
   "nodes": [
     {
+      "id": "earlier-earls",
+      "name": "The Earlier Earls",
+      "at": [
+        490,
+        124
+      ],
+      "kind": "lineage",
+      "house": "groan",
+      "epithet": "Seventy-five of them",
+      "locator": "Gormenghast · Chapter 1, Titus’s inheritance",
+      "era": "Sepulchrave’s Reign",
+      "status": "canonical",
+      "note": "Sepulchrave is the seventy-sixth earl, so seventy-five came before him. The ceremonies that fill his days have come down from them.",
+      "refs": [
+        0,
+        1
+      ],
+      "generation": 0,
+      "eraOrder": 0
+    },
+    {
       "id": "cora",
       "name": "Cora Groan",
       "at": [
-        92,
-        185
+        116,
+        208
       ],
       "kind": "person",
       "house": "groan",
-      "epithet": "Identical twin aunt",
-      "era": "Reign of Sepulchrave",
+      "epithet": "Clarice’s twin",
+      "locator": "Titus Groan · Reintroducing the Twins",
+      "era": "Sepulchrave’s Reign",
       "status": "canonical",
-      "locator": "Gormenghast · Opening retrospective at seven",
-      "note": "Sepulchrave’s twin sister. Separated from Clarice even where itinerary records travel as a pair.",
+      "note": "The Earl’s sisters believe that Gertrude has taken the power they were born to. Steerpike promises it to them, and they set fire to the library for him. Later he shuts them away and they starve.",
       "refs": [
-        1,
+        2,
+        0,
         3,
-        2
+        4,
+        5
       ],
-      "generation": 0,
+      "generation": 1,
       "eraOrder": 0,
       "eraSpan": [
         0,
@@ -107,22 +258,24 @@
       "id": "clarice",
       "name": "Clarice Groan",
       "at": [
-        216,
-        185
+        286,
+        208
       ],
       "kind": "person",
       "house": "groan",
-      "epithet": "Identical twin aunt",
-      "era": "Reign of Sepulchrave",
+      "epithet": "Cora’s twin",
+      "locator": "Gormenghast · The locked rooms",
+      "era": "Sepulchrave’s Reign",
       "status": "canonical",
-      "locator": "Gormenghast · Opening retrospective at seven",
-      "note": "Sepulchrave’s twin sister, imprisoned with Cora by Steerpike after burning the library.",
+      "note": "She and Cora think and speak as one, though Cora believes that she is the cleverer. Steerpike tells the castle that they have killed themselves, and keeps them prisoner for years.",
       "refs": [
+        2,
+        0,
         1,
-        3,
-        2
+        4,
+        5
       ],
-      "generation": 0,
+      "generation": 1,
       "eraOrder": 0,
       "eraSpan": [
         0,
@@ -134,8 +287,8 @@
       "id": "sep",
       "name": "Earl Sepulchrave",
       "at": [
-        342,
-        185
+        490,
+        208
       ],
       "kind": "person",
       "house": "groan",
@@ -143,16 +296,18 @@
       "routeNames": [
         "Earl Sepulchrave"
       ],
-      "era": "Reign of Sepulchrave",
+      "locator": "Titus Groan · The Burning",
+      "era": "Sepulchrave’s Reign",
       "status": "canonical",
       "major": true,
-      "locator": "Gormenghast · Opening retrospective and Countess’s testimony",
-      "note": "Melancholic seventy-sixth Earl, brother to the twins and father of Fuchsia and Titus. Lost to the Tower of Flints after the library fire.",
+      "note": "Reading is his one escape from the daily ceremonies. When his library burns he goes mad and takes himself for an owl. He walks into the Tower of Flints, and the owls kill him.",
       "refs": [
-        1,
-        3
+        0,
+        6,
+        3,
+        7
       ],
-      "generation": 0,
+      "generation": 1,
       "eraOrder": 0,
       "eraSpan": [
         0,
@@ -164,8 +319,8 @@
       "id": "ger",
       "name": "Countess Gertrude",
       "at": [
-        472,
-        185
+        682,
+        208
       ],
       "kind": "person",
       "house": "groan",
@@ -173,16 +328,17 @@
       "routeNames": [
         "Countess Gertrude"
       ],
-      "era": "Reign of Sepulchrave",
+      "locator": "Gormenghast · The flood",
+      "era": "Sepulchrave’s Reign",
       "status": "canonical",
       "major": true,
-      "locator": "Gormenghast · Opening retrospective and five mysteries",
-      "note": "Wife of Earl Sepulchrave and mother of Fuchsia and Titus; rules the castle during Titus’s minority.",
+      "note": "She cares for her white cats and wild birds and hardly sees her children. When Steerpike threatens the castle she wakes up, and it is she who directs the hunt for him.",
       "refs": [
+        0,
         1,
-        3
+        7
       ],
-      "generation": 0,
+      "generation": 1,
       "eraOrder": 0,
       "eraSpan": [
         0,
@@ -194,25 +350,26 @@
       "id": "fuchsia",
       "name": "Fuchsia Groan",
       "at": [
-        220,
-        440
+        584,
+        304
       ],
       "kind": "person",
       "house": "groan",
-      "epithet": "Eldest Groan child",
+      "epithet": "Titus’s elder sister",
       "routeNames": [
         "Fuchsia Groan"
       ],
-      "era": "Titus Groan · Infancy & Fire",
+      "locator": "Gormenghast · The window above the flood",
+      "era": "Titus’s First Year",
       "status": "canonical",
       "major": true,
-      "locator": "Gormenghast · Opening retrospective and Fuchsia’s account of Slagg",
-      "note": "Daughter of Sepulchrave and Gertrude, older sister of Titus and confidante of Nannie Slagg.",
+      "note": "She is fifteen when Titus is born. Steerpike courts her for what she can bring him, until she finds out what he is. During the flood she slips from a window and drowns.",
       "refs": [
         1,
-        3
+        8,
+        7
       ],
-      "generation": 1,
+      "generation": 2,
       "eraOrder": 1,
       "eraSpan": [
         1,
@@ -224,41 +381,42 @@
       "id": "titus",
       "name": "Titus Groan",
       "at": [
-        454,
-        440
+        790,
+        304
       ],
       "kind": "person",
       "house": "groan",
       "epithet": "77th Earl of Groan",
-      "routeNames": [
-        "Titus Groan"
-      ],
-      "era": "Titus Groan · Infancy & Fire",
-      "status": "canonical",
-      "major": true,
-      "locator": "Gormenghast · Opening retrospective at seven",
-      "note": "Born to Sepulchrave and Gertrude and nursed by Keda. Bears the ordinal Titus the Seventy-Seventh by age seven.",
-      "refs": [
-        1,
-        3
-      ],
       "forms": [
         {
           "name": "Titus the Seventy-Seventh",
           "kind": "title",
-          "context": "Gormenghast opens with the child already bearing the hereditary ordinal.",
+          "context": "The second book opens with the title he was given as a baby.",
           "refs": [
-            1,
-            3
+            0
           ],
           "eraOrder": 2
         }
       ],
-      "generation": 1,
+      "routeNames": [
+        "Titus Groan"
+      ],
+      "locator": "Gormenghast · Chapter 1",
+      "era": "Titus’s First Year",
+      "status": "canonical",
+      "major": true,
+      "note": "He becomes earl as a baby and grows up hating the ceremonies. He kills Steerpike, is cheered for it and leaves. At the end of the third book he hears the castle’s guns, knows that it is real, and turns away again.",
+      "refs": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "generation": 2,
       "eraOrder": 1,
       "eraSpan": [
         1,
-        3
+        4
       ],
       "faction": "House of Groan",
       "activeForms": {
@@ -267,102 +425,82 @@
       }
     },
     {
-      "id": "flay",
-      "name": "Mr. Flay",
+      "id": "rantel",
+      "name": "Rantel",
       "at": [
-        152,
-        650
+        995,
+        124
       ],
       "kind": "person",
-      "house": "household",
-      "epithet": "First Servant to the Earl",
+      "house": "dwellers",
+      "epithet": "Keda’s lover",
       "routeNames": [
-        "Mr. Flay"
+        "Rantel"
       ],
-      "era": "Reign of Sepulchrave",
+      "locator": "Titus Groan · Keda and Rantel",
+      "era": "Titus’s First Year",
       "status": "canonical",
-      "locator": "Gormenghast · Opening retrospective at seven",
-      "note": "Personal servant to Earl Sepulchrave, banished by Gertrude and remembered in the woods as the Long Man of the Woods.",
+      "note": "A young carver who loves Keda. When she comes home from the castle he and Braigon fight for her with knives, and both die.",
       "refs": [
-        1,
-        3
-      ],
-      "forms": [
-        {
-          "name": "Long Man of the Woods",
-          "kind": "alias",
-          "context": "The second novel recalls the Earl’s disappearance through Flay in exile.",
-          "refs": [
-            1,
-            3
-          ],
-          "eraOrder": 2
-        }
+        3,
+        10,
+        5
       ],
       "generation": 0,
-      "eraOrder": 0,
-      "eraSpan": [
-        0,
-        2
-      ],
-      "faction": "Castle Staff",
-      "activeForms": {
-        "2": "Long Man of the Woods"
-      }
+      "eraOrder": 1,
+      "faction": "Bright Carvers"
     },
     {
-      "id": "slagg",
-      "name": "Nannie Slagg",
+      "id": "braigon",
+      "name": "Braigon",
       "at": [
-        370,
-        650
+        1145,
+        124
       ],
       "kind": "person",
-      "house": "household",
-      "epithet": "Childhood nurse",
+      "house": "dwellers",
+      "epithet": "Keda’s lover",
       "routeNames": [
-        "Nannie Slagg"
+        "Braigon"
       ],
-      "era": "Reign of Sepulchrave",
+      "locator": "Titus Groan · Knives in the Moon",
+      "era": "Titus’s First Year",
       "status": "canonical",
-      "locator": "Gormenghast · Opening retrospective and recruitment of Keda",
-      "note": "Long-serving nurse to both Fuchsia and Titus; recruits Keda from the Mud Dwellings as Titus’s wet nurse.",
+      "note": "Rantel’s rival. Keda loves them both and cannot stop the fight that kills them.",
       "refs": [
-        0,
-        1,
-        3
+        3,
+        10,
+        5
       ],
       "generation": 0,
-      "eraOrder": 0,
-      "eraSpan": [
-        0,
-        2
-      ],
-      "faction": "Castle Staff"
+      "eraOrder": 1,
+      "faction": "Bright Carvers"
     },
     {
       "id": "keda",
       "name": "Keda",
       "at": [
-        662,
-        185
+        1070,
+        208
       ],
       "kind": "person",
       "house": "dwellers",
-      "epithet": "Wet nurse & foster mother",
+      "epithet": "Titus’s wet nurse",
       "routeNames": [
         "Keda"
       ],
-      "era": "Titus Groan · Infancy & Fire",
+      "locator": "Titus Groan · While the Old Nurse Dozes",
+      "era": "Titus’s First Year",
       "status": "canonical",
       "major": true,
-      "locator": "Titus Groan · Slagg recruits a nurse and Keda’s farewell",
-      "note": "Bright Carver recruited as wet nurse for Titus after her infant son died. Later bears the Thing before dying on the crags.",
+      "note": "Having lost her husband and her baby, she comes into the castle to feed Titus. Later she goes back to her people, carrying the child of one of her two lovers. She takes her own life after the birth.",
       "refs": [
-        0,
-        1
+        11,
+        10,
+        1,
+        3
       ],
-      "generation": 0,
+      "generation": 1,
       "eraOrder": 1,
       "eraSpan": [
         0,
@@ -374,49 +512,74 @@
       "id": "carver",
       "name": "Keda’s First Husband",
       "at": [
-        882,
-        185
+        1262,
+        208
       ],
       "kind": "person",
       "house": "dwellers",
-      "epithet": "Bright Carver",
+      "epithet": "An old carver",
       "aliases": [
         "Keda’s first husband, the carver"
       ],
-      "era": "Reign of Sepulchrave",
+      "locator": "Titus Groan · While the Old Nurse Dozes",
+      "era": "Sepulchrave’s Reign",
       "status": "canonical",
-      "locator": "Titus Groan · Keda remembers her compulsory marriage",
-      "note": "Old Bright Carver married to Keda in a compulsory union before her recruitment into the castle.",
+      "note": "By the custom of the Mud Dwellings Keda is married to a much older man, whom she has not chosen. He is dead before the story starts.",
       "refs": [
-        0
+        11,
+        3
       ],
-      "generation": 0,
+      "generation": 1,
       "eraOrder": 0,
+      "faction": "Bright Carvers"
+    },
+    {
+      "id": "firstborn",
+      "name": "Keda’s Infant Son",
+      "at": [
+        1262,
+        304
+      ],
+      "kind": "person",
+      "house": "dwellers",
+      "epithet": "Died a baby",
+      "locator": "Titus Groan · Mrs Slagg looks for a nurse",
+      "era": "Titus’s First Year",
+      "status": "canonical",
+      "note": "His death is the reason that Keda can feed Titus.",
+      "refs": [
+        3,
+        11,
+        12
+      ],
+      "generation": 2,
+      "eraOrder": 1,
       "faction": "Bright Carvers"
     },
     {
       "id": "thing",
       "name": "The Thing",
       "at": [
-        662,
-        440
+        1070,
+        304
       ],
       "kind": "person",
       "house": "dwellers",
-      "epithet": "Keda’s daughter · father open",
+      "epithet": "Keda’s outcast daughter",
       "routeNames": [
         "The Thing"
       ],
-      "era": "Gormenghast · Titus at Seven",
+      "locator": "Gormenghast · Titus in the forest",
+      "era": "Titus at School",
       "status": "canonical",
       "major": true,
-      "locator": "Gormenghast · Fuchsia and the Mud Dwellers’ account of the Thing",
-      "note": "Keda’s wild forest-raised daughter and Titus’s foster sister through shared nursing. Neither Groan parent is her parent and her father stays unnamed.",
+      "note": "Keda’s people cast her out, and she lives wild in the forest. Titus sees her there and longs for the same freedom. Lightning kills her. Her father is one of Keda’s two lovers, but is not named.",
       "refs": [
         1,
-        2
+        8,
+        5
       ],
-      "generation": 1,
+      "generation": 2,
       "eraOrder": 2,
       "eraSpan": [
         2,
@@ -425,97 +588,30 @@
       "faction": "Bright Carvers"
     },
     {
-      "id": "firstborn",
-      "name": "Keda’s Infant Son",
-      "at": [
-        882,
-        440
-      ],
-      "kind": "person",
-      "house": "dwellers",
-      "epithet": "Died in infancy",
-      "era": "Titus Groan · Infancy & Fire",
-      "status": "canonical",
-      "locator": "Titus Groan · Slagg recruits a nurse among the Dwellers",
-      "note": "Child of Keda and the old carver whose death precedes Keda’s service as wet nurse to Titus.",
-      "refs": [
-        0
-      ],
-      "generation": 1,
-      "eraOrder": 1,
-      "faction": "Bright Carvers"
-    },
-    {
-      "id": "rantel",
-      "name": "Rantel",
-      "at": [
-        668,
-        635
-      ],
-      "kind": "person",
-      "house": "dwellers",
-      "epithet": "Bright Carver suitor",
-      "routeNames": [
-        "Rantel"
-      ],
-      "era": "Titus Groan · Infancy & Fire",
-      "status": "canonical",
-      "locator": "Titus Groan · Keda speaks to Braigon and the rivals duel",
-      "note": "One of Keda’s two Bright Carver suitors who duels Braigon. Attachment does not license a parent edge to the Thing.",
-      "refs": [
-        0
-      ],
-      "generation": 0,
-      "eraOrder": 1,
-      "faction": "Bright Carvers"
-    },
-    {
-      "id": "braigon",
-      "name": "Braigon",
-      "at": [
-        870,
-        635
-      ],
-      "kind": "person",
-      "house": "dwellers",
-      "epithet": "Bright Carver suitor",
-      "routeNames": [
-        "Braigon"
-      ],
-      "era": "Titus Groan · Infancy & Fire",
-      "status": "canonical",
-      "locator": "Titus Groan · Keda speaks to Braigon and the rivals duel",
-      "note": "Rival Bright Carver suitor of Keda who falls in the duel with Rantel. Paternity of the Thing remains open.",
-      "refs": [
-        0
-      ],
-      "generation": 0,
-      "eraOrder": 1,
-      "faction": "Bright Carvers"
-    },
-    {
       "id": "sourdust",
       "name": "Sourdust",
       "at": [
-        1106,
-        165
+        104,
+        446
       ],
       "kind": "person",
       "house": "ritual",
-      "epithet": "Master of Ritual",
+      "epithet": "Dies in the library fire",
       "routeNames": [
         "Sourdust"
       ],
-      "era": "Reign of Sepulchrave",
+      "locator": "Titus Groan · The Burning",
+      "era": "Sepulchrave’s Reign",
       "status": "canonical",
       "major": true,
-      "locator": "Gormenghast · Opening retrospective at seven",
-      "note": "Aged Master of Ritual and father of Barquentine; dies in the burning of the Earl’s library.",
+      "note": "He alone understands the old books that lay down what the Earl must do, hour by hour. The smoke of the burning library kills him.",
       "refs": [
-        1,
-        3
+        0,
+        6,
+        3,
+        7
       ],
-      "generation": 0,
+      "generation": 1,
       "eraOrder": 0,
       "eraSpan": [
         0,
@@ -527,25 +623,26 @@
       "id": "barq",
       "name": "Barquentine",
       "at": [
-        1106,
-        315
+        330,
+        446
       ],
       "kind": "person",
       "house": "ritual",
-      "epithet": "Son & Master of Ritual",
+      "epithet": "Sourdust’s son",
       "routeNames": [
         "Barquentine"
       ],
-      "era": "Titus Groan · Infancy & Fire",
+      "locator": "Gormenghast · Chapter 1",
+      "era": "Titus’s First Year",
       "status": "canonical",
       "major": true,
-      "locator": "Gormenghast · Opening retrospective and Barquentine’s papers",
-      "note": "Sourdust’s son and hereditary successor as Master of Ritual; murdered in the moat by Steerpike.",
+      "note": "One-legged, filthy and past seventy, he has been forgotten in a corner of the castle for sixty years. The post is his by birth. He cares for nothing but the law, and he takes Steerpike as his assistant.",
       "refs": [
-        1,
-        3
+        0,
+        3,
+        13
       ],
-      "generation": 1,
+      "generation": 2,
       "eraOrder": 1,
       "eraSpan": [
         1,
@@ -557,23 +654,23 @@
       "id": "wife",
       "name": "Barquentine’s Wife",
       "at": [
-        1290,
-        315
+        330,
+        512
       ],
       "kind": "person",
       "house": "ritual",
-      "epithet": "Unnamed · fate open",
+      "epithet": "Half forgotten",
       "aliases": [
         "Barquentine’s unnamed wife"
       ],
-      "era": "Titus Groan · Infancy & Fire",
+      "locator": "Gormenghast · Barquentine among his papers",
+      "era": "Titus’s First Year",
       "status": "canonical",
-      "locator": "Gormenghast · Barquentine reminisces over his papers",
-      "note": "Remembered by Barquentine in his private papers; her supposed death rests only on his assumption.",
+      "note": "Barquentine remembers that he once had a wife. He supposes that she is dead.",
       "refs": [
-        1
+        14
       ],
-      "generation": 1,
+      "generation": 2,
       "eraOrder": 1,
       "faction": "Masters of Ritual"
     },
@@ -581,35 +678,39 @@
       "id": "steerpike",
       "name": "Steerpike",
       "at": [
-        1106,
-        468
+        560,
+        446
       ],
       "kind": "person",
       "house": "ritual",
-      "epithet": "Usurping Master of Ritual",
-      "routeNames": [
-        "Steerpike"
-      ],
-      "era": "Titus Groan · Infancy & Fire",
-      "status": "canonical",
-      "major": true,
-      "locator": "Gormenghast · The moat killing and return to duty",
-      "note": "Former kitchen boy who murders Barquentine and assumes the Master of Ritual office without blood kinship.",
-      "refs": [
-        1
-      ],
+      "epithet": "Barquentine’s murderer",
       "forms": [
         {
           "name": "Master of Ritual",
           "kind": "title",
-          "context": "Assumes the office after murdering Barquentine in the moat.",
+          "context": "He takes the post after killing Barquentine.",
           "refs": [
-            1
+            4,
+            8
           ],
           "eraOrder": 2
         }
       ],
-      "generation": 1,
+      "routeNames": [
+        "Steerpike"
+      ],
+      "locator": "Gormenghast · The fire and the moat",
+      "era": "Titus’s First Year",
+      "status": "canonical",
+      "major": true,
+      "note": "He sets Barquentine on fire, and the old man holds on to him until they both fall burning into the moat. Steerpike drowns him there and is given his post. Titus kills him in the flood.",
+      "refs": [
+        4,
+        8,
+        13,
+        15
+      ],
+      "generation": 2,
       "eraOrder": 1,
       "eraSpan": [
         1,
@@ -622,31 +723,84 @@
       }
     },
     {
-      "id": "doctor",
-      "name": "Dr. Prunesquallor",
+      "id": "poet",
+      "name": "The Poet",
       "at": [
-        1102,
-        608
+        790,
+        446
+      ],
+      "kind": "person",
+      "house": "ritual",
+      "epithet": "Chosen in haste",
+      "locator": "Gormenghast · After Steerpike is found out",
+      "era": "The Flood",
+      "status": "canonical",
+      "note": "The only man whose talk the old Earl enjoyed. Once Steerpike is known for a murderer, the Poet is hurriedly made Master of Ritual. No family tie brings him the post.",
+      "refs": [
+        8,
+        0,
+        16
+      ],
+      "generation": 2,
+      "eraOrder": 3,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Masters of Ritual"
+    },
+    {
+      "id": "deadyawn",
+      "name": "Deadyawn",
+      "at": [
+        1010,
+        452
       ],
       "kind": "person",
       "house": "prunesquallor",
-      "epithet": "Castle physician",
+      "epithet": "Headmaster",
       "routeNames": [
-        "Dr. Prunesquallor"
+        "Professor Deadyawn"
       ],
-      "era": "Reign of Sepulchrave",
+      "locator": "Gormenghast · The search for Titus",
+      "era": "Titus at School",
+      "status": "canonical",
+      "note": "He sleeps in a high chair on wheels, pushed by a small man called the Fly. During the search for Titus the Fly slips, and the Headmaster is thrown out on his head.",
+      "refs": [
+        8,
+        13
+      ],
+      "generation": 1,
+      "eraOrder": 2,
+      "faction": "Prunesquallor & School"
+    },
+    {
+      "id": "bell",
+      "name": "Headmaster Bellgrove",
+      "at": [
+        1262,
+        452
+      ],
+      "kind": "person",
+      "house": "prunesquallor",
+      "epithet": "Headmaster after him",
+      "routeNames": [
+        "Headmaster Bellgrove"
+      ],
+      "locator": "Gormenghast · Irma’s party",
+      "era": "Titus at School",
       "status": "canonical",
       "major": true,
-      "locator": "Gormenghast · Opening retrospective and five mysteries",
-      "note": "Castle doctor, brother of Irma and chief investigator alongside Gertrude of Steerpike’s crimes.",
+      "note": "He takes charge of the school as soon as Deadyawn is dead. Kind, weak and half asleep, he is fond of marbles and becomes something like a father to Titus.",
       "refs": [
+        8,
         1,
-        3
+        13
       ],
-      "generation": 0,
-      "eraOrder": 0,
+      "generation": 1,
+      "eraOrder": 2,
       "eraSpan": [
-        0,
+        2,
         3
       ],
       "faction": "Prunesquallor & School"
@@ -655,25 +809,26 @@
       "id": "irma",
       "name": "Irma Prunesquallor",
       "at": [
-        1102,
-        740
+        1262,
+        556
       ],
       "kind": "person",
       "house": "prunesquallor",
-      "epithet": "Doctor’s sister",
+      "epithet": "The Doctor’s sister",
       "routeNames": [
         "Irma Prunesquallor"
       ],
-      "era": "Reign of Sepulchrave",
+      "locator": "Gormenghast · Irma’s party",
+      "era": "Sepulchrave’s Reign",
       "status": "canonical",
       "major": true,
-      "locator": "Gormenghast · Opening retrospective and Bellgrove’s wedding",
-      "note": "Sister of Dr. Prunesquallor who hosts the Professors’ party and marries Headmaster Bellgrove.",
+      "note": "She gives a party for all the teachers in order to find a husband. Only Bellgrove behaves like a gentleman.",
       "refs": [
-        1,
-        3
+        8,
+        17,
+        7
       ],
-      "generation": 0,
+      "generation": 1,
       "eraOrder": 0,
       "eraSpan": [
         0,
@@ -682,32 +837,478 @@
       "faction": "Prunesquallor & School"
     },
     {
-      "id": "bell",
-      "name": "Headmaster Bellgrove",
+      "id": "doctor",
+      "name": "Dr. Prunesquallor",
       "at": [
-        1288,
-        740
+        1010,
+        556
       ],
       "kind": "person",
       "house": "prunesquallor",
-      "epithet": "Irma’s husband",
+      "epithet": "Castle physician",
+      "aliases": [
+        "Alfred Prunesquallor"
+      ],
       "routeNames": [
-        "Headmaster Bellgrove"
+        "Dr. Prunesquallor"
       ],
-      "era": "Gormenghast · Titus at Seven",
+      "locator": "Gormenghast · The sickroom",
+      "era": "Sepulchrave’s Reign",
       "status": "canonical",
-      "locator": "Gormenghast · Bellgrove’s wedding and domestic quarrel",
-      "note": "Elderly Headmaster of the castle school who marries Irma Prunesquallor during the castle’s malaise.",
+      "major": true,
+      "note": "He gives Steerpike his first step up, as an apprentice. Years later he hears what Steerpike says in a fever and begins to suspect him.",
       "refs": [
-        1
+        0,
+        8,
+        1,
+        7
       ],
-      "generation": 0,
-      "eraOrder": 2,
+      "generation": 1,
+      "eraOrder": 0,
       "eraSpan": [
-        2,
+        0,
         3
       ],
       "faction": "Prunesquallor & School"
+    },
+    {
+      "id": "flay",
+      "name": "Mr. Flay",
+      "at": [
+        100,
+        626
+      ],
+      "kind": "person",
+      "house": "household",
+      "epithet": "First Servant",
+      "forms": [
+        {
+          "name": "Long Man of the Woods",
+          "kind": "alias",
+          "context": "He lives in the forest after the Countess sends him away.",
+          "refs": [
+            0
+          ],
+          "eraOrder": 2
+        }
+      ],
+      "routeNames": [
+        "Mr. Flay"
+      ],
+      "locator": "Titus Groan · The Countess’s cat",
+      "era": "Sepulchrave’s Reign",
+      "status": "canonical",
+      "note": "He sleeps at the Earl’s door. The Countess banishes him for throwing one of her cats at Steerpike. Years later he leads Titus and the Doctor to the bodies of the twins, and Steerpike kills him.",
+      "refs": [
+        18,
+        6,
+        3,
+        15
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Castle Staff",
+      "activeForms": {
+        "2": "Long Man of the Woods"
+      }
+    },
+    {
+      "id": "swelter",
+      "name": "Abiatha Swelter",
+      "at": [
+        243,
+        626
+      ],
+      "kind": "person",
+      "house": "household",
+      "epithet": "Chief cook",
+      "routeNames": [
+        "Abiatha Swelter"
+      ],
+      "locator": "Titus Groan · The Hall of Spiders",
+      "era": "Sepulchrave’s Reign",
+      "status": "canonical",
+      "note": "He rules the Great Kitchen, where Steerpike begins as a boy. He hates Flay and goes after him with a cleaver. Flay kills him.",
+      "refs": [
+        19,
+        6,
+        3
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        1
+      ],
+      "faction": "Castle Staff"
+    },
+    {
+      "id": "slagg",
+      "name": "Nannie Slagg",
+      "at": [
+        392,
+        626
+      ],
+      "kind": "person",
+      "house": "household",
+      "epithet": "Nurse to Fuchsia and Titus",
+      "routeNames": [
+        "Nannie Slagg"
+      ],
+      "locator": "Titus Groan · The Mud Dwellings",
+      "era": "Sepulchrave’s Reign",
+      "status": "canonical",
+      "note": "Tiny, old and easily hurt, she loves both children and is the only one who shows it. She goes to the Mud Dwellings to find Titus a wet nurse and comes back with Keda.",
+      "refs": [
+        0,
+        1,
+        3
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        2
+      ],
+      "faction": "Castle Staff"
+    },
+    {
+      "id": "rottcodd",
+      "name": "Rottcodd",
+      "at": [
+        540,
+        626
+      ],
+      "kind": "person",
+      "house": "household",
+      "epithet": "Curator of the carvings",
+      "routeNames": [
+        "Rottcodd"
+      ],
+      "locator": "Titus Groan · The Hall of the Bright Carvings",
+      "era": "Sepulchrave’s Reign",
+      "status": "canonical",
+      "note": "He dusts the carvings in an attic that nobody visits and sleeps in a hammock. The first book opens with Flay telling him that Titus is born.",
+      "refs": [
+        6,
+        20,
+        3
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        3
+      ],
+      "faction": "Castle Staff"
+    },
+    {
+      "id": "pentecost",
+      "name": "Pentecost",
+      "at": [
+        678,
+        626
+      ],
+      "kind": "person",
+      "house": "household",
+      "epithet": "Gardener",
+      "routeNames": [
+        "Pentecost"
+      ],
+      "locator": "Titus Groan · The castle gardens",
+      "era": "Sepulchrave’s Reign",
+      "status": "canonical",
+      "note": "Born in the mud huts among the carvers, he has found a place inside the walls. He changes the flowers in the castle’s vases every day.",
+      "refs": [
+        21,
+        22
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        1
+      ],
+      "faction": "Castle Staff"
+    },
+    {
+      "id": "grey-scrubbers",
+      "name": "The Grey Scrubbers",
+      "at": [
+        812,
+        626
+      ],
+      "kind": "lineage",
+      "house": "household",
+      "epithet": "Eighteen, born to the work",
+      "locator": "Titus Groan · The Great Kitchen",
+      "era": "Sepulchrave’s Reign",
+      "status": "canonical",
+      "note": "Eighteen men scrub the kitchen walls every morning. Like the Mastership of Ritual, the job passes down in families.",
+      "refs": [
+        6,
+        1
+      ],
+      "generation": 1,
+      "eraOrder": 0,
+      "eraSpan": [
+        0,
+        1
+      ],
+      "faction": "Castle Staff"
+    },
+    {
+      "id": "veil",
+      "name": "Veil",
+      "at": [
+        130,
+        762
+      ],
+      "kind": "person",
+      "house": "under-river",
+      "epithet": "Once a prison warden",
+      "routeNames": [
+        "Veil"
+      ],
+      "locator": "Titus Alone · Under the river",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "note": "A former prison warden, now hiding among people who have fled from such places. He is about to kill Titus when Muzzlehatch kills him.",
+      "refs": [
+        9
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "The Under-River"
+    },
+    {
+      "id": "black-rose",
+      "name": "The Black Rose",
+      "at": [
+        290,
+        762
+      ],
+      "kind": "person",
+      "house": "under-river",
+      "epithet": "Veil’s prisoner",
+      "routeNames": [
+        "Black Rose"
+      ],
+      "locator": "Titus Alone · Juno’s house",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "note": "She got out of the camp by agreeing to go with Veil, who mistreats her. Titus fights for her. He and Muzzlehatch carry her to Juno’s house, and she dies there.",
+      "refs": [
+        9
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "The Under-River"
+    },
+    {
+      "id": "crabcalf",
+      "name": "Crabcalf",
+      "at": [
+        96,
+        852
+      ],
+      "kind": "person",
+      "house": "under-river",
+      "epithet": "Wrote one unsold book",
+      "routeNames": [
+        "Crabcalf"
+      ],
+      "locator": "Titus Alone · Under the river",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "note": "He lives among the unsold copies of his only book of poems. With his two friends he leaves the Under-River to look for Titus.",
+      "refs": [
+        9
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "The Under-River"
+    },
+    {
+      "id": "slingshott",
+      "name": "Slingshott",
+      "at": [
+        226,
+        852
+      ],
+      "kind": "person",
+      "house": "under-river",
+      "epithet": "From the salt mines",
+      "routeNames": [
+        "Slingshott"
+      ],
+      "locator": "Titus Alone · Under the river",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "note": "A survivor of a salt mine, who goes with Crabcalf to find Titus.",
+      "refs": [
+        9
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "The Under-River"
+    },
+    {
+      "id": "crack-bell",
+      "name": "Crack-Bell",
+      "at": [
+        344,
+        852
+      ],
+      "kind": "person",
+      "house": "under-river",
+      "epithet": "Their friend",
+      "routeNames": [
+        "Crack-Bell"
+      ],
+      "locator": "Titus Alone · The Black House",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "note": "The third of the friends who follow Titus. At the Black House they help Anchor against the helmeted men.",
+      "refs": [
+        9
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "The Under-River"
+    },
+    {
+      "id": "muzzlehatch",
+      "name": "Muzzlehatch",
+      "at": [
+        560,
+        762
+      ],
+      "kind": "person",
+      "house": "outside",
+      "epithet": "Keeper of a private zoo",
+      "routeNames": [
+        "Muzzlehatch"
+      ],
+      "locator": "Titus Alone · The waterfront",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "major": true,
+      "note": "He finds Titus half dead by the river, takes him home in his car and goes on rescuing him. The scientists kill his animals. He blows up their factory and is killed himself.",
+      "refs": [
+        23,
+        9,
+        7
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "The city"
+    },
+    {
+      "id": "juno",
+      "name": "Juno",
+      "at": [
+        750,
+        762
+      ],
+      "kind": "person",
+      "house": "outside",
+      "epithet": "Titus’s guardian and lover",
+      "routeNames": [
+        "Juno"
+      ],
+      "locator": "Titus Alone · The trial",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "major": true,
+      "note": "Once Muzzlehatch’s lover, she speaks up for Titus in court and takes him in. She is at least twice his age. They are happy for a while, until he grows restless and goes.",
+      "refs": [
+        9,
+        7
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "The city"
+    },
+    {
+      "id": "anchor",
+      "name": "Anchor",
+      "at": [
+        930,
+        762
+      ],
+      "kind": "person",
+      "house": "outside",
+      "epithet": "Juno’s last companion",
+      "routeNames": [
+        "Anchor"
+      ],
+      "locator": "Titus Alone · Juno’s garden",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "note": "A red-haired stranger who has been watching her house. Juno gives him this name, since he will not tell her his own, and leaves the city with him.",
+      "refs": [
+        9
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "The city"
+    },
+    {
+      "id": "scientist",
+      "name": "The Scientist",
+      "at": [
+        1230,
+        762
+      ],
+      "kind": "person",
+      "house": "outside",
+      "epithet": "Runs the factory",
+      "routeNames": [
+        "Cheeta's Father (The Scientist)"
+      ],
+      "locator": "Titus Alone · The Black House",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "note": "Cheeta’s father is a quiet grey man with a factory beside a lake. It smells of death, and the same face looks out of every window. Muzzlehatch comes to kill him and lets him live.",
+      "refs": [
+        9,
+        24
+      ],
+      "generation": 1,
+      "eraOrder": 4,
+      "faction": "The factory"
+    },
+    {
+      "id": "cheeta",
+      "name": "Cheeta",
+      "at": [
+        1230,
+        852
+      ],
+      "kind": "person",
+      "house": "outside",
+      "epithet": "Titus refuses her",
+      "routeNames": [
+        "Cheeta"
+      ],
+      "locator": "Titus Alone · The Black House",
+      "era": "Beyond the Castle",
+      "status": "canonical",
+      "major": true,
+      "note": "She nurses Titus through a fever and hears all his talk of the castle. When he turns her down she stages a cruel copy of Gormenghast to drive him mad.",
+      "refs": [
+        9,
+        24,
+        7
+      ],
+      "generation": 2,
+      "eraOrder": 4,
+      "faction": "The factory"
     }
   ],
   "unions": [
@@ -717,17 +1318,17 @@
         "ger"
       ],
       "at": [
-        407,
-        185
+        584,
+        208
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "label": "Countess names her husband",
+      "label": "Earl and Countess",
       "children": [
         "fuchsia",
         "titus"
       ],
-      "busY": 312
+      "busY": 258
     },
     {
       "partners": [
@@ -735,16 +1336,16 @@
         "carver"
       ],
       "at": [
-        772,
-        185
+        1162,
+        208
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "label": "Compulsory union",
+      "label": "Not her choice",
       "children": [
         "firstborn"
       ],
-      "busY": 312
+      "busY": 258
     },
     {
       "partners": [
@@ -752,69 +1353,137 @@
         "wife"
       ],
       "at": [
-        1202,
-        315
+        330,
+        479
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "label": "Remembered marriage, fate unknown"
+      "label": "Long ago"
     },
     {
       "partners": [
-        "irma",
-        "bell"
+        "bell",
+        "irma"
       ],
       "at": [
-        1192,
-        740
+        1262,
+        504
       ],
       "kind": "marriage",
       "certainty": "canonical",
-      "label": "Wedding after the party"
+      "label": "Married after her party"
+    },
+    {
+      "partners": [
+        "muzzlehatch",
+        "juno"
+      ],
+      "at": [
+        660,
+        762
+      ],
+      "kind": "liaison",
+      "certainty": "canonical",
+      "label": "Lovers once"
+    },
+    {
+      "partners": [
+        "juno",
+        "anchor"
+      ],
+      "at": [
+        848,
+        762
+      ],
+      "kind": "liaison",
+      "certainty": "canonical",
+      "label": "They leave together"
     }
   ],
   "edges": [
     {
+      "from": "earlier-earls",
+      "to": "sep",
+      "kind": "ancestor",
+      "certainty": "canonical",
+      "curve": 0
+    },
+    {
       "from": "cora",
       "to": "clarice",
       "kind": "kin",
-      "layer": "structural",
       "certainty": "canonical",
-      "label": "identical twins"
+      "curve": 0,
+      "label": "Identical twins"
+    },
+    {
+      "from": "sep",
+      "to": "clarice",
+      "kind": "kin",
+      "certainty": "canonical",
+      "curve": 0,
+      "label": "Brother and sister"
     },
     {
       "from": "sep",
       "to": "cora",
       "kind": "kin",
-      "layer": "structural",
       "certainty": "canonical",
-      "label": "siblings",
+      "label": "Brother and sister",
       "via": [
         [
-          342,
-          128
+          468,
+          190
         ],
         [
-          92,
-          128
+          466,
+          172
+        ],
+        [
+          116,
+          172
         ]
       ]
     },
     {
-      "from": "sep",
-      "to": "clarice",
-      "kind": "kin",
-      "layer": "structural",
+      "from": "rantel",
+      "to": "keda",
+      "kind": "liaison",
       "certainty": "canonical",
-      "label": "siblings",
+      "label": "Lovers",
       "via": [
         [
-          326,
-          144
+          995,
+          160
         ],
         [
-          216,
-          144
+          1063,
+          160
+        ],
+        [
+          1064,
+          184
+        ]
+      ]
+    },
+    {
+      "from": "braigon",
+      "to": "keda",
+      "kind": "liaison",
+      "certainty": "canonical",
+      "label": "Lovers",
+      "via": [
+        [
+          1145,
+          160
+        ],
+        [
+          1077,
+          160
+        ],
+        [
+          1076,
+          184
         ]
       ]
     },
@@ -822,25 +1491,27 @@
       "from": "keda",
       "to": "thing",
       "kind": "parent",
-      "layer": "structural",
       "certainty": "canonical",
-      "label": "mother"
+      "label": "Mother"
     },
     {
       "from": "keda",
       "to": "titus",
       "kind": "foster",
-      "layer": "structural",
       "certainty": "canonical",
-      "label": "wet nurse and foster mother",
+      "label": "Feeds him as a baby",
       "via": [
         [
-          616,
-          360
+          900,
+          208
         ],
         [
-          490,
-          360
+          807,
+          208
+        ],
+        [
+          806,
+          272
         ]
       ]
     },
@@ -848,109 +1519,158 @@
       "from": "titus",
       "to": "thing",
       "kind": "kin",
-      "layer": "structural",
       "certainty": "canonical",
-      "label": "foster siblings only"
+      "curve": 0,
+      "label": "Foster sister",
+      "pinLabel": true,
+      "note": "Keda nurses Titus and gives birth to the Thing. They have no parent in common."
     },
     {
       "from": "sourdust",
       "to": "barq",
       "kind": "parent",
-      "layer": "structural",
       "certainty": "canonical",
-      "label": "father and predecessor"
+      "label": "Father and son",
+      "via": [
+        [
+          104,
+          412
+        ],
+        [
+          330,
+          412
+        ]
+      ]
+    },
+    {
+      "from": "sourdust",
+      "to": "barq",
+      "kind": "substitution",
+      "certainty": "canonical",
+      "curve": 0,
+      "label": "By birth",
+      "pinLabel": true,
+      "note": "The post goes from father to son. This spoils Steerpike’s first plan."
     },
     {
       "from": "barq",
       "to": "steerpike",
       "kind": "substitution",
-      "layer": "overlay",
       "certainty": "canonical",
-      "label": "ritual office after murder"
+      "curve": 0,
+      "label": "By murder",
+      "pinLabel": true,
+      "note": "Steerpike has made himself Barquentine’s assistant, so he is ready to replace him."
+    },
+    {
+      "from": "steerpike",
+      "to": "poet",
+      "kind": "substitution",
+      "certainty": "canonical",
+      "curve": 0,
+      "label": "By appointment",
+      "pinLabel": true,
+      "note": "Steerpike is found with the bodies of the twins and goes into hiding. The castle needs a new Master at once."
+    },
+    {
+      "from": "deadyawn",
+      "to": "bell",
+      "kind": "substitution",
+      "certainty": "canonical",
+      "curve": 0,
+      "label": "By accident",
+      "pinLabel": true,
+      "note": "Deadyawn is killed by a fall from his chair."
     },
     {
       "from": "doctor",
       "to": "irma",
       "kind": "kin",
-      "layer": "structural",
       "certainty": "canonical",
-      "label": "siblings"
-    }
-  ],
-  "annotations": [
-    {
-      "at": [
-        42,
-        745
-      ],
-      "width": 480,
-      "title": "Household Service vs. Kinship",
-      "text": "Nannie Slagg cares for Fuchsia and Titus and Mr. Flay serves the Earl without adoption or blood descent. Cora and Clarice remain distinct cards despite a joint travel route.",
-      "kind": "note"
+      "curve": 0,
+      "label": "Brother and sister"
     },
     {
-      "at": [
-        576,
-        730
-      ],
-      "width": 386,
-      "title": "Open Paternity & Foster Siblinghood",
-      "text": "Keda’s wet-nursing makes Titus and the Thing foster siblings only; neither Groan parent is parent to the Thing. Her father remains open: neither the carver nor the dueling rivals Rantel and Braigon license a parent edge.",
-      "kind": "warning"
+      "from": "titus",
+      "to": "juno",
+      "kind": "liaison",
+      "certainty": "canonical",
+      "label": "Guardian, then lover",
+      "via": [
+        [
+          790,
+          370
+        ],
+        [
+          889,
+          370
+        ],
+        [
+          889,
+          688
+        ],
+        [
+          750,
+          688
+        ]
+      ]
     },
     {
-      "at": [
-        1016,
-        792
-      ],
-      "width": 342,
-      "title": "Bloodline vs. Ritual Office",
-      "text": "Sourdust and Barquentine share both descent and office; Steerpike continues only the Master of Ritual office after the moat killing.",
-      "kind": "note"
+      "from": "scientist",
+      "to": "cheeta",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Father"
     }
   ],
   "dynamic": {
     "eras": [
       {
         "id": "seventy-sixth-earl",
-        "label": "Reign of Sepulchrave",
+        "label": "Sepulchrave’s Reign",
         "shortLabel": "76th Earl",
         "order": 0,
-        "note": "Earl Sepulchrave, Countess Gertrude, twin aunts Cora and Clarice, Sourdust and senior castle staff."
+        "note": "The castle as it has always been, up to the birth of an heir."
       },
       {
         "id": "titus-infancy",
-        "label": "Titus Groan · Infancy & Fire",
-        "shortLabel": "Titus Groan",
+        "label": "Titus’s First Year",
+        "shortLabel": "First year",
         "order": 1,
-        "note": "Titus’s birth, Keda’s wet-nursing and rival suitors, the library fire and Barquentine’s succession."
+        "note": "The first book. The library burns and the Earl, the cook, the First Servant and the Master of Ritual are all gone within about a year."
       },
       {
         "id": "titus-at-seven",
-        "label": "Gormenghast · Titus at Seven",
-        "shortLabel": "At Seven",
+        "label": "Titus at School",
+        "shortLabel": "School",
         "order": 2,
-        "note": "Titus bears the Seventy-Seventh ordinal, Flay lives in the woods, Steerpike seizes Ritual and Irma marries Bellgrove."
+        "note": "The second book, from Titus at seven. Steerpike becomes Master of Ritual."
       },
       {
         "id": "flood-and-reckoning",
-        "label": "The Flood & Reckoning",
-        "shortLabel": "Reckoning",
+        "label": "The Flood",
+        "shortLabel": "Flood",
         "order": 3,
-        "note": "The Thing’s death in the storm, Steerpike’s exposure and Titus’s departure from the castle."
+        "note": "Steerpike is found out, the castle floods and Titus rides away."
+      },
+      {
+        "id": "titus-alone",
+        "label": "Beyond the Castle",
+        "shortLabel": "Outside",
+        "order": 4,
+        "note": "The third book, in a modern city where nobody has heard of Gormenghast."
       }
     ],
     "lenses": [
       "all",
       "blood",
-      "political",
-      "ontological"
+      "political"
     ],
     "presets": [
       {
         "id": "titus-groan-cone",
-        "label": "Titus Groan & Foster Line",
-        "note": "The row above Titus includes his parents and aunts. He and the Thing are foster siblings through Keda, even when the Blood & Union lens shows their kin tie.",
+        "label": "Titus and those close to him",
+        "note": "His parents, his sister, Keda who fed him, the Thing, and Juno.",
         "mode": "cone",
         "focusId": "titus",
         "direction": "both",
@@ -960,8 +1680,8 @@
       },
       {
         "id": "groan-household-panel",
-        "label": "House of Groan Panel",
-        "note": "Expands Sepulchrave, Gertrude, the twins Cora and Clarice, Fuchsia, Titus and senior staff.",
+        "label": "The Groans",
+        "note": "The Earl, his wife, his sisters and his children.",
         "mode": "panel",
         "panelId": "groan-household",
         "edgeLens": "all",
@@ -969,8 +1689,8 @@
       },
       {
         "id": "mud-dwellers-panel",
-        "label": "Bright Carvers & Keda’s Three Children",
-        "note": "Distinguishes the carver’s infant, Titus’s fosterage and the Thing with paternity left open.",
+        "label": "Keda and her people",
+        "note": "A husband she did not choose, two lovers, a dead son and a daughter who runs wild.",
         "mode": "panel",
         "panelId": "mud-dwellers",
         "edgeLens": "all",
@@ -978,16 +1698,16 @@
       },
       {
         "id": "office-foster-political",
-        "label": "Offices, Marriages & Fosterage",
-        "note": "Filters to fosterage, castle marriages and Steerpike’s non-biological usurpation of the Ritual office.",
+        "label": "Who gets the post?",
+        "note": "The Mastership of Ritual passes by birth, by murder and then in a hurry. The school changes hands by accident.",
         "mode": "atlas",
         "edgeLens": "political",
         "showForms": true
       },
       {
         "id": "titus-at-seven-era",
-        "label": "Gormenghast · Titus at Seven",
-        "note": "Scrubs to the second novel as Titus assumes his ordinal, Flay becomes Long Man of the Woods and Steerpike holds Ritual.",
+        "label": "Titus at school",
+        "note": "The castle as the second book finds it. Flay is in the woods and Steerpike is on his way up.",
         "mode": "era",
         "eraIndex": 2,
         "eraMode": "cumulative",

@@ -68,9 +68,9 @@ test("The same Catelyn returns as Stoneheart, while Arya has her own disguises",
   const arya = person(g, "arya");
   assert.ok(!arya.aliases.includes("Jeyne Poole"));
   assert.ok(arya.forms.some((f) => f.name === "Cat of the Canals" && f.kind === "disguise"));
-  for (const child of ["robb", "sansa", "arya", "bran", "rickon"]) {
-    for (const parent of ["eddard", "catelyn"]) assert.equal(link(g, parent, child).kind, "parent");
-  }
+  const winterfell = g.unions.find((u) => u.partners.includes("eddard") && u.partners.includes("catelyn"));
+  assert.equal(winterfell.certainty, "canonical");
+  assert.deepEqual(winterfell.children, ["robb", "sansa", "arya", "bran", "rickon"]);
 });
 
 test("Aegon’s exchange remains disputed and the royal children have distinct public parentage", () => {
@@ -81,8 +81,10 @@ test("Aegon’s exchange remains disputed and the royal children have distinct p
   assert.equal(exchange.kind, "identity");
   assert.equal(exchange.certainty, "disputed");
   assert.equal(link(g, "daemon-i", "young-griff").kind, "ancestor");
-  for (const child of ["joffrey", "myrcella", "tommen"]) {
-    assert.equal(link(g, "robert", child).certainty, "false-belief");
-    for (const parent of ["jaime", "cersei"]) assert.equal(link(g, parent, child).certainty, "canonical");
-  }
+  const twins = g.unions.find((u) => u.partners.includes("jaime") && u.partners.includes("cersei"));
+  assert.equal(twins.certainty, "canonical");
+  assert.deepEqual(twins.children, ["joffrey", "myrcella", "tommen"]);
+  for (const child of twins.children) assert.equal(link(g, "robert", child).certainty, "false-belief");
+  const wedding = g.unions.find((u) => u.partners.includes("robert") && u.partners.includes("cersei"));
+  assert.ok(!wedding.children?.length);
 });

@@ -70,9 +70,12 @@ test("Elayne’s twins and Aviendha’s possible children have separate parents 
 
 test("Jon Snow’s proposed parents remain inferences in the book genealogy", () => {
   const g = geography("asoiaf-genealogy");
-  const links = g.edges.filter((e) => e.to === "jon-snow" && e.kind === "secret-parent");
-  assert.deepEqual(links.map((e) => e.from).sort(), ["lyanna", "rhaegar"]);
-  for (const e of links) assert.equal(e.certainty, "inferred");
+  const pairs = g.unions.filter((u) => u.children?.includes("jon-snow"));
+  assert.equal(pairs.length, 1);
+  assert.deepEqual(pairs[0].partners.slice().sort(), ["lyanna", "rhaegar"]);
+  assert.equal(pairs[0].kind, "secret");
+  assert.equal(pairs[0].certainty, "inferred");
+  for (const e of g.edges.filter((e) => e.to === "jon-snow")) assert.notEqual(e.kind, "parent");
   assert.equal(byId(g.nodes, "jon-snow").status, "inferred");
   const history = byId(geography("asoiaf-timeline").events, "asoiaf-summerhall");
   assert.ok(history.books.includes("A Feast for Crows"));
