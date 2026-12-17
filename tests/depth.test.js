@@ -75,6 +75,13 @@ test("citation exclusions respect DNS boundaries, paths and primary author posts
   assert.equal(weakDomain("First edition, book II"), null);
   assert.deepEqual(weakLinks("Preface https://example.org/a with https://reddit.com/b and https://sparknotes.com/c"),
     ["https://reddit.com/b", "https://sparknotes.com/c"]);
+  assert.deepEqual(weakLinks("See (en.wikipedia.org), old.reddit.com/r/books and //SparkNotes.com/novel"),
+    ["en.wikipedia.org", "old.reddit.com/r/books", "//SparkNotes.com/novel"]);
+  assert.deepEqual(weakLinks("goodreads.com/book/show/5 and goodreads.com/author_blog_posts/46"),
+    ["goodreads.com/book/show/5"]);
+  assert.equal(weakDomain("(see notes)"), null);
+  assert.equal(weakLinks("(https://reddit.com)").length, 1);
+  assert.deepEqual(weakLinks("https://example.org/?site=reddit.com, notgradesaver.com, editor@reddit.com, reddit.com.example.io"), []);
 });
 
 test("priority combines capped structural scores, historical bands and explicit stub rules", () => {
