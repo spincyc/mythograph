@@ -27,34 +27,58 @@
   },
   { "from": "Flint’s camp", "to": "Howdah rail", "via": [[1078,584]], "mode": "land", "directed": true },
   { "from": "Howdah rail", "to": "Hill council", "via": [[1224,584]], "mode": "land", "directed": true },
-  { "from": "Sand Lanes line", "to": "Resident’s desk", "via": [[160,771]], "mode": "land", "directed": true },
-  { "from": "Resident’s desk", "to": "Mirror Throne", "via": [[306,771]], "mode": "land", "directed": true },
+  { "from": "Road from Emor", "to": "Sand Lanes line", "via": [[160,745]], "mode": "land", "directed": true },
+  { "from": "Sand Lanes line", "to": "Inscribed arch", "via": [[306,745]], "mode": "land", "directed": true },
   {
-    "from": "Mirror Throne",
-    "to": "Private shrine",
+    "from": "Inscribed arch",
+    "to": "Resident’s desk",
     "directed": true,
     "break": "Follow Dekamran’s claim from the street into court and compare the Resident’s public language with what she and Loret can say behind a closed door."
   },
-  { "from": "Private shrine", "to": "Office letter", "via": [[160,900]], "mode": "land", "directed": true },
-  { "from": "Office letter", "to": "Hus table", "via": [[306,900]], "mode": "land", "directed": true },
-  { "from": "Lodge table", "to": "Salient wardroom", "via": [[619,771]], "mode": "land", "directed": true },
-  { "from": "Salient wardroom", "to": "Lodge roof", "via": [[765,771]], "mode": "land", "directed": true },
+  { "from": "Resident’s desk", "to": "Mirror Throne", "via": [[160,833]], "mode": "land", "directed": true },
+  { "from": "Mirror Throne", "to": "Private shrine", "via": [[306,833]], "mode": "land", "directed": true },
   {
-    "from": "Lodge roof",
-    "to": "Palace audience",
+    "from": "Private shrine",
+    "to": "Monks’ jars",
+    "directed": true,
+    "break": "Follow Dekamran’s claim from the street into court and compare the Resident’s public language with what she and Loret can say behind a closed door."
+  },
+  { "from": "Monks’ jars", "to": "Office letter", "via": [[160,921]], "mode": "land", "directed": true },
+  { "from": "Office letter", "to": "Hus table", "via": [[306,921]], "mode": "land", "directed": true },
+  { "from": "Palace mausoleum", "to": "Lodge table", "via": [[619,745]], "mode": "land", "directed": true },
+  { "from": "Lodge table", "to": "Salient wardroom", "via": [[765,745]], "mode": "land", "directed": true },
+  {
+    "from": "Salient wardroom",
+    "to": "Lodge roof",
     "directed": true,
     "break": "Read across two transfers of power. The Pal officers find themselves answering to Valuations while the aide who fled Slate House acquires ties among the Cotto."
   },
-  { "from": "Palace audience", "to": "Flooded hold", "via": [[619,900]], "mode": "land", "directed": true },
-  { "from": "Flooded hold", "to": "Palace office", "via": [[765,900]], "mode": "land", "directed": true },
-  { "from": "Dockside meeting", "to": "Gil’s cell", "via": [[1078,771]], "mode": "land", "directed": true },
-  { "from": "Gil’s cell", "to": "Prison exit", "via": [[1224,771]], "mode": "land", "directed": true },
+  { "from": "Lodge roof", "to": "Valuation", "via": [[619,833]], "mode": "land", "directed": true },
+  { "from": "Valuation", "to": "Palace audience", "via": [[765,833]], "mode": "land", "directed": true },
+  {
+    "from": "Palace audience",
+    "to": "Flooded hold",
+    "directed": true,
+    "break": "Read across two transfers of power. The Pal officers find themselves answering to Valuations while the aide who fled Slate House acquires ties among the Cotto."
+  },
+  { "from": "Flooded hold", "to": "Gil’s warning", "via": [[619,921]], "mode": "land", "directed": true },
+  { "from": "Gil’s warning", "to": "Palace office", "via": [[765,921]], "mode": "land", "directed": true },
+  { "from": "Dockside meeting", "to": "Gil’s cell", "via": [[1078,745]], "mode": "land", "directed": true },
+  { "from": "Gil’s cell", "to": "Prison exit", "via": [[1224,745]], "mode": "land", "directed": true },
   {
     "from": "Prison exit",
     "to": "Constellar Gardens",
     "directed": true,
     "break": "Follow the two escapes and the return to the place where Gil fought Tarcomir. The final transfer of the jars belongs to Loret’s story at sea."
   },
-  { "from": "Constellar Gardens", "to": "Five paces", "via": [[1078,900]], "mode": "land", "directed": true },
-  { "from": "Five paces", "to": "Cotto deck", "via": [[1224,900]], "mode": "land", "directed": true }
+  { "from": "Constellar Gardens", "to": "Five paces", "via": [[1078,833]], "mode": "land", "directed": true },
+  { "from": "Five paces", "to": "Usrani stores", "via": [[1224,833]], "mode": "land", "directed": true },
+  {
+    "from": "Usrani stores",
+    "to": "Mordant at anchor",
+    "directed": true,
+    "break": "Follow the two escapes and the return to the place where Gil fought Tarcomir. The final transfer of the jars belongs to Loret’s story at sea."
+  },
+  { "from": "Mordant at anchor", "to": "Grove by moonlight", "via": [[1078,921]], "mode": "land", "directed": true },
+  { "from": "Grove by moonlight", "to": "Cotto deck", "via": [[1224,921]], "mode": "land", "directed": true }
 ]

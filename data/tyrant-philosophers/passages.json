@@ -22,34 +22,58 @@
   },
   { "from": "Chaq floor", "to": "Exhibition attic", "via": [[1078,584]], "mode": "land", "directed": true },
   { "from": "Exhibition attic", "to": "Hanging boards", "via": [[1224,584]], "mode": "land", "directed": true },
-  { "from": "Reproach", "to": "Ruined court", "via": [[160,771]], "mode": "land", "directed": true },
-  { "from": "Ruined court", "to": "Gutter street", "via": [[306,771]], "mode": "land", "directed": true },
+  { "from": "Donjon proposal", "to": "Ivarn’s desk", "via": [[160,745]], "mode": "land", "directed": true },
+  { "from": "Ivarn’s desk", "to": "Blackmane’s shop", "via": [[306,745]], "mode": "land", "directed": true },
+  {
+    "from": "Blackmane’s shop",
+    "to": "Reproach",
+    "directed": true,
+    "break": "A Donjon visit might be arranged with papers. Access to the Wood depends on a missing ward. Follow the people who try to get a prisoner, a traveller and a wounded man to safety."
+  },
+  { "from": "Reproach", "to": "Ruined court", "via": [[160,833]], "mode": "land", "directed": true },
+  { "from": "Ruined court", "to": "Gutter street", "via": [[306,833]], "mode": "land", "directed": true },
   {
     "from": "Gutter street",
     "to": "Street crowd",
     "directed": true,
-    "break": "A warning about music goes with Lemya and Ruslav into the Reproach. A different condition follows Ruslav out of the street and into the Donjon."
+    "break": "A Donjon visit might be arranged with papers. Access to the Wood depends on a missing ward. Follow the people who try to get a prisoner, a traveller and a wounded man to safety."
   },
-  { "from": "Street crowd", "to": "Soldiers’ path", "via": [[160,900]], "mode": "land", "directed": true },
-  { "from": "Soldiers’ path", "to": "Donjon cell", "via": [[306,900]], "mode": "land", "directed": true },
-  { "from": "Interrogation", "to": "Scaffold", "via": [[619,771]], "mode": "land", "directed": true },
-  { "from": "Scaffold", "to": "Anchorage cellar", "via": [[765,771]], "mode": "land", "directed": true },
+  { "from": "Street crowd", "to": "Soldiers’ path", "via": [[160,921]], "mode": "land", "directed": true },
+  { "from": "Soldiers’ path", "to": "Donjon cell", "via": [[306,921]], "mode": "land", "directed": true },
+  { "from": "Culvern’s chair", "to": "Interrogation", "via": [[619,745]], "mode": "land", "directed": true },
+  { "from": "Interrogation", "to": "Scaffold", "via": [[765,745]], "mode": "land", "directed": true },
   {
-    "from": "Anchorage cellar",
-    "to": "Cellar debate",
+    "from": "Scaffold",
+    "to": "Anchorage cellar",
     "directed": true,
     "break": "Track what the authorities think they can dispose of. A god can become ammunition, a group of prisoners can become bodies, and a hanged teacher can become a rallying cry."
   },
-  { "from": "Cellar debate", "to": "Gownhall gates", "via": [[619,900]], "mode": "land", "directed": true },
-  { "from": "Gownhall gates", "to": "Painting studio", "via": [[765,900]], "mode": "land", "directed": true },
-  { "from": "Ducal ruins", "to": "Barricade", "via": [[1078,771]], "mode": "land", "directed": true },
-  { "from": "Barricade", "to": "Anchorage bar", "via": [[1224,771]], "mode": "land", "directed": true },
+  { "from": "Anchorage cellar", "to": "Cellar quarrel", "via": [[619,833]], "mode": "land", "directed": true },
+  { "from": "Cellar quarrel", "to": "Cellar debate", "via": [[765,833]], "mode": "land", "directed": true },
   {
-    "from": "Anchorage bar",
-    "to": "Taproom floor",
+    "from": "Cellar debate",
+    "to": "Gownhall gates",
+    "directed": true,
+    "break": "Track what the authorities think they can dispose of. A god can become ammunition, a group of prisoners can become bodies, and a hanged teacher can become a rallying cry."
+  },
+  { "from": "Gownhall gates", "to": "Painting studio", "via": [[619,921]], "mode": "land", "directed": true },
+  { "from": "Painting studio", "to": "Coach beyond the line", "via": [[765,921]], "mode": "land", "directed": true },
+  { "from": "Carriage", "to": "Ducal ruins", "via": [[1078,745]], "mode": "land", "directed": true },
+  { "from": "Ducal ruins", "to": "Broken screen", "via": [[1224,745]], "mode": "land", "directed": true },
+  {
+    "from": "Broken screen",
+    "to": "Workers’ march",
     "directed": true,
     "break": "Follow two kinds of protection through the Rising. Ruslav tries to save people without striking anyone. At the Anchorage Langrice and Yasnic decide who can find shelter."
   },
-  { "from": "Taproom floor", "to": "Shrine promised", "via": [[1078,900]], "mode": "land", "directed": true },
-  { "from": "Shrine promised", "to": "Anchorage return", "via": [[1224,900]], "mode": "land", "directed": true }
+  { "from": "Workers’ march", "to": "Barricade", "via": [[1078,833]], "mode": "land", "directed": true },
+  { "from": "Barricade", "to": "Taproom floor", "via": [[1224,833]], "mode": "land", "directed": true },
+  {
+    "from": "Taproom floor",
+    "to": "Shrine promised",
+    "directed": true,
+    "break": "Follow two kinds of protection through the Rising. Ruslav tries to save people without striking anyone. At the Anchorage Langrice and Yasnic decide who can find shelter."
+  },
+  { "from": "Shrine promised", "to": "Anchorage bar", "via": [[1078,921]], "mode": "land", "directed": true },
+  { "from": "Anchorage bar", "to": "Anchorage return", "via": [[1224,921]], "mode": "land", "directed": true }
 ]

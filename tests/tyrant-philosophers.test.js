@@ -64,9 +64,14 @@ function companionScenes(elevation, timeline, lastChapter, lastEvent) {
     assert.equal(events.at(-1).id, lastEvent);
     assert.equal(events.at(-1).date, "Chapter " + lastChapter);
     assert.equal(new Set(added.map(v => v.locator)).size, added.length);
+    const illustration = scenes.flatMap(r => r.visits);
+    assert.equal(new Set(illustration.map(v => v.place)).size, added.length);
+    for (const v of illustration) assert.deepEqual(elevation.places.settlements[v.place].slice(0, 2),
+      require("../data/" + elevation.id + "/map.json").anchors[v.id.split("/")[1]]);
     for (const [index, route] of routes.entries()) {
       assert.equal(route.name, scenes[index].name);
-      assert.equal(route.visits.length, 6);
+      assert.equal(route.visits.length, index < 2 ? 6 : 9);
+      assert.equal(new Set(scenes[index].stops).size, route.visits.length);
     }
     for (const [i, v] of scenes.flatMap(r => r.visits).entries()) {
       const e = events[i];
@@ -76,6 +81,13 @@ function companionScenes(elevation, timeline, lastChapter, lastEvent) {
       assert.equal(v.place, added[i].label);
       assert.equal(v.note, e.note);
       assert.notEqual(added[i].note, v.note);
+      for (const url of e.refs.map(r => timeline.geography.sources[r])) {
+        if (!url.startsWith("https://books.google.com/")) continue;
+        const p = new URL(url).searchParams;
+        assert.ok(p.get("vq"));
+        assert.match(p.get("pg"), /^PT[0-9]+$/);
+        assert.ok(e.locator.includes(p.get("pg")));
+      }
       assert.deepEqual(v.refs.map(r => elevation.geography.sources[r]), e.refs.map(r => timeline.geography.sources[r]));
       checkRoute(reader, timeline, v.links[0].hash, e.id);
     }
@@ -86,6 +98,13 @@ describe("City of Last Chances", () => {
   const [house, gift, day] = companion(group, group, group + "-gift", group + "-timeline");
   evidence("City of Last Chances", house, gift, day);
   companionScenes(house, day, 49, "landlord");
+  test("Lemya turns back, then the shrine offer precedes the opening of the Wood", () => {
+    const e = indexed(day.geography.events);
+    assert.ok(e.pavise.t < e.shield.t && e.shield.t < e.shrine.t && e.shrine.t < e.passage.t);
+    assert.match(e.shield.locator, /PT440/);
+    assert.match(e.shrine.locator, /PT510/);
+    assert.match(e.passage.locator, /PT520/);
+  });
   test("The student’s gift goes to the fire and the personal blessing goes to her", () => {
     const [cloth, yasnic] = house.books[0].routes;
     assert.deepEqual(cloth.stops, ["Student’s room", "Common room", "Back yard"]);
@@ -118,6 +137,14 @@ describe("House of Open Wounds", () => {
   const [tent, voices, time] = companion(group, group + "-tent", group + "-tent-voices", group + "-tent-timeline");
   evidence("House of Open Wounds", tent, voices, time);
   companionScenes(tent, time, 51, "free");
+  test("A contract, a weapon and the terms given to guests have separate witnesses", () => {
+    const e = indexed(time.geography.events);
+    assert.match(e.letter.locator, /PT488, PT490/);
+    assert.match(e.chain.locator, /PT504/);
+    assert.match(e.toast.locator, /PT593/);
+    assert.ok(e.bearer.t < e.defy.t && e.print.t < e.flight.t && e.flight.t < e.toast.t);
+    assert.match(e.farewell.locator, /PT606/);
+  });
   test("The signal sends the silent man inside and another patient goes to the pipe", () => {
     const [silent, orderly, gut] = tent.books[0].routes;
     assert.equal(silent.visits.at(-1).id, "ribs/inside");
@@ -149,6 +176,11 @@ describe("Pretenders to the Throne of God", () => {
     assert.match(sources[m.camp.refs[0]], /pg=PT31/);
     assert.match(sources[m.niev.refs[0]], /pg=PT41/);
     assert.deepEqual(m.kiffel.refs, [1, 2]);
+    assert.match(m.protest.locator, /PT418/);
+    assert.match(m.audience.locator, /PT471/);
+    assert.match(m.rising.locator, /PT521/);
+    assert.match(m.last.locator, /PT540/);
+    assert.ok(m.last.refs.map(r => sources[r]).every(url => url.startsWith("https://books.google.com/")));
     assert.match(sources[m.easy.refs[0]], /pdf#page=33/);
     assert.match(sources[m.uneasy.refs[0]], /bloomsbury.com\/us/);
     for (const style of Object.keys(siege.styles)) {
@@ -170,6 +202,15 @@ describe("Days of Shattered Faith", () => {
   const [gate, fees, sequence] = companion(group, group + "-gate", group + "-gate-pay", group + "-gate-timeline");
   evidence("Days of Shattered Faith", gate, fees, sequence);
   companionScenes(gate, sequence, 50, "sea");
+  test("Two chapters intervene between the challenge and the offering at sea", () => {
+    const e = indexed(sequence.geography.events);
+    assert.deepEqual([e.word, e.escortjars, e.boarding, e.wagon, e.sea].map(r => r.date),
+      [47, 48, 48, 49, 50].map(n => "Chapter " + n));
+    assert.match(e.boarding.locator, /PT556/);
+    assert.match(e.wagon.locator, /PT570/);
+    assert.match(e.sea.locator, /PT576/);
+    assert.ok(e.word.t < e.boarding.t && e.boarding.t < e.wagon.t && e.wagon.t < e.sea.t);
+  });
   test("The transfer ends at the threshold and the explanation follows at home", () => {
     const [escort] = gate.books[0].routes;
     assert.deepEqual(escort.stops, ["Coregan’s cellar", "Sand Lanes", "Prison threshold"]);
@@ -209,6 +250,14 @@ describe("Lives of Bitter Rain", () => {
   const [hall, sequence] = companion(group, group + "-window", group + "-window-timeline");
   evidence("Lives of Bitter Rain", hall, sequence);
   companionScenes(hall, sequence, 10, "future");
+  test("The first return to Jarokir predates the review of postings", () => {
+    const e = indexed(sequence.geography.events);
+    assert.match(e.file.locator, /PT36/);
+    assert.match(e.port.locator, /PT41/);
+    assert.match(e.general.locator, /PT71/);
+    assert.match(e.record.locator, /PT81/);
+    assert.ok(e.port.t < e.general.t && e.general.t < e.record.t && e.record.t < e.badge.t);
+  });
   test("The fire enters through the door and Angilly gets out through the window", () => {
     const [child, fire] = hall.books[0].routes;
     assert.deepEqual(fire.stops, ["Only door", "Nearest table"]);

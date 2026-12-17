@@ -22,34 +22,58 @@
   },
   { "from": "Alv’s table", "to": "Tent pole", "via": [[1078,584]], "mode": "land", "directed": true },
   { "from": "Tent pole", "to": "Spy’s bedside", "via": [[1224,584]], "mode": "land", "directed": true },
-  { "from": "Battlefield hollow", "to": "Retreat route", "via": [[160,771]], "mode": "land", "directed": true },
-  { "from": "Retreat route", "to": "Gallete camp", "via": [[306,771]], "mode": "land", "directed": true },
+  { "from": "Ollery’s order", "to": "Roadside repair", "via": [[160,745]], "mode": "land", "directed": true },
+  { "from": "Roadside repair", "to": "Battlefield hollow", "via": [[306,745]], "mode": "land", "directed": true },
   {
-    "from": "Gallete camp",
-    "to": "Tribunal",
+    "from": "Battlefield hollow",
+    "to": "Retreat route",
     "directed": true,
     "break": "Trace a single prohibition from the retreat through a military hearing to Lidlet’s experiments with its limits. She and Klimmel have taken the same chance on survival."
   },
-  { "from": "Tribunal", "to": "Camp leave", "via": [[160,900]], "mode": "land", "directed": true },
-  { "from": "Camp leave", "to": "Stadium", "via": [[306,900]], "mode": "land", "directed": true },
-  { "from": "Alv’s classroom", "to": "Demonstration", "via": [[619,771]], "mode": "land", "directed": true },
-  { "from": "Demonstration", "to": "Fireberg ward", "via": [[765,771]], "mode": "land", "directed": true },
+  { "from": "Retreat route", "to": "Gallete camp", "via": [[160,833]], "mode": "land", "directed": true },
+  { "from": "Gallete camp", "to": "Tribunal", "via": [[306,833]], "mode": "land", "directed": true },
+  {
+    "from": "Tribunal",
+    "to": "Bearer detail",
+    "directed": true,
+    "break": "Trace a single prohibition from the retreat through a military hearing to Lidlet’s experiments with its limits. She and Klimmel have taken the same chance on survival."
+  },
+  { "from": "Bearer detail", "to": "Camp leave", "via": [[160,921]], "mode": "land", "directed": true },
+  { "from": "Camp leave", "to": "Stadium", "via": [[306,921]], "mode": "land", "directed": true },
+  { "from": "Alv’s classroom", "to": "Demonstration", "via": [[619,745]], "mode": "land", "directed": true },
+  { "from": "Demonstration", "to": "Fireberg ward", "via": [[765,745]], "mode": "land", "directed": true },
   {
     "from": "Fireberg ward",
     "to": "Foley’s side",
     "directed": true,
     "break": "Alv teaches the limits of an exchange of injuries. Lidlet has to argue over a cure when the priest is absent. Follow the attempt to make the rules usable by ordinary soldiers."
   },
-  { "from": "Foley’s side", "to": "Cosserby’s side", "via": [[619,900]], "mode": "land", "directed": true },
-  { "from": "Cosserby’s side", "to": "Printed terms", "via": [[765,900]], "mode": "land", "directed": true },
-  { "from": "Guard tent", "to": "Prison shed", "via": [[1078,771]], "mode": "land", "directed": true },
-  { "from": "Prison shed", "to": "Camp road", "via": [[1224,771]], "mode": "land", "directed": true },
+  { "from": "Foley’s side", "to": "Packed camp", "via": [[619,833]], "mode": "land", "directed": true },
+  { "from": "Packed camp", "to": "Cosserby’s side", "via": [[765,833]], "mode": "land", "directed": true },
+  {
+    "from": "Cosserby’s side",
+    "to": "Pupils at work",
+    "directed": true,
+    "break": "Alv teaches the limits of an exchange of injuries. Lidlet has to argue over a cure when the priest is absent. Follow the attempt to make the rules usable by ordinary soldiers."
+  },
+  { "from": "Pupils at work", "to": "Printed terms", "via": [[619,921]], "mode": "land", "directed": true },
+  { "from": "Printed terms", "to": "Contract terms", "via": [[765,921]], "mode": "land", "directed": true },
+  { "from": "Observation post", "to": "Jack’s box", "via": [[1078,745]], "mode": "land", "directed": true },
+  { "from": "Jack’s box", "to": "Guard tent", "via": [[1224,745]], "mode": "land", "directed": true },
+  {
+    "from": "Guard tent",
+    "to": "Prison shed",
+    "directed": true,
+    "break": "A claim about the destruction of the gods gives way to a discovery in custody. Follow the escape from camp and the final change of hands at the palace."
+  },
+  { "from": "Prison shed", "to": "Skilby’s report", "via": [[1078,833]], "mode": "land", "directed": true },
+  { "from": "Skilby’s report", "to": "Camp road", "via": [[1224,833]], "mode": "land", "directed": true },
   {
     "from": "Camp road",
     "to": "Wolf Palace",
     "directed": true,
     "break": "A claim about the destruction of the gods gives way to a discovery in custody. Follow the escape from camp and the final change of hands at the palace."
   },
-  { "from": "Wolf Palace", "to": "High casement", "via": [[1078,900]], "mode": "land", "directed": true },
-  { "from": "High casement", "to": "Window room", "via": [[1224,900]], "mode": "land", "directed": true }
+  { "from": "Wolf Palace", "to": "High casement", "via": [[1078,921]], "mode": "land", "directed": true },
+  { "from": "High casement", "to": "Window room", "via": [[1224,921]], "mode": "land", "directed": true }
 ]

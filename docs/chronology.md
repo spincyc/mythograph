@@ -2,7 +2,7 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,982 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,018 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
 The reader’s **Links** view lets you inspect 1480 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
@@ -147,8 +147,8 @@ The reader’s **Links** view lets you inspect 1480 connections, including 249 j
 | [History of the Peloponnesian War](#thucydides) | chronicle | 1 book | 48 | 7 |
 | [Tigana](#tigana) | chronicle | 1 book | 66 | 7 |
 | [Tom Jones](#tom-jones) | chronicle | 1 book | 18 | 4 |
-| [House of Open Wounds](#tyrant-philosophers-tent) | chronicle | 1 book | 49 | 6 |
-| [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 49 | 8 |
+| [House of Open Wounds](#tyrant-philosophers-tent) | chronicle | 1 book | 58 | 6 |
+| [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 58 | 8 |
 | [Under Heaven](#under-heaven) | chronicle | 1 book | 72 | 14 |
 | [The War of the Worlds](#war-worlds) | braid | 1 book | 15 | 2 |
 | [Water Margin](#water-margin) | chronicle | 1 book | 72 | 12 |
@@ -169,8 +169,8 @@ The reader’s **Links** view lets you inspect 1480 connections, including 249 j
 | [Salvation’s Child](#final-architecture-child) | chronicle | 1 book | 74 | 15 |
 | [Tomorrow, the Killing](#low-town-locket) | warp · narrative | 1 book | 62 | 7 |
 | [She Who Waits](#low-town-tin) | chronicle | 1 book | 35 | 7 |
-| [Days of Shattered Faith](#tyrant-philosophers-gate) | chronicle | 1 book | 46 | 7 |
-| [Lives of Bitter Rain](#tyrant-philosophers-window) | chronicle | 1 book | 46 | 6 |
+| [Days of Shattered Faith](#tyrant-philosophers-gate) | chronicle | 1 book | 55 | 7 |
+| [Lives of Bitter Rain](#tyrant-philosophers-window) | chronicle | 1 book | 55 | 6 |
 
 <!-- /guide -->
 
@@ -1536,7 +1536,7 @@ Read the triage line first. Follow a recruit and a survivor through the army’s
 
 Chapter 1, pp. 1–10. Follow the first arrivals into the tent and the grey woman out. The last sound comes from the fighting.
 
-The PDF and OverDrive supply the opening tent, intake of the Maric and the spy. For later chapters the linked Spoilermode entries supply transcribed passages and the surrounding account. Chapter numbers include mosaics.
+The samples cover the arrivals and the spy. PT numbers locate later ebook passages on treatment, the retreat and Caeleen’s contract. A named reader’s account supplies context or the whole scene where no PT number appears. Chapters include mosaics.
 
 [Source 1](<https://www.bloomsbury.com/media/csklqwul/house-of-open-wounds-1st-chapter.pdf>)
 
@@ -1547,7 +1547,7 @@ A student’s embroidered gift burns. A stolen ward, a conditional cure and a po
 
 Chapter 1, pp. 1–10. Follow the request from the small room to the common table. Return at night and follow the student’s gift to the back yard.
 
-The publisher’s PDF and OverDrive follow the opening into chapter four. Later episodes draw on short passages quoted by Spoilermode’s readers and the context they give. Chapter numbers include mosaics.
+The opening samples reach the exhibition. PT numbers locate ebook passages, including the searches for the ward and the fighting around the Gownhall. A named reader’s account supplies context or the whole scene where no PT number appears. Chapters include mosaics.
 
 [Source 1](<https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf>)
 
@@ -1762,7 +1762,7 @@ Gil later enters the House as a visitor, a negotiator and finally a prisoner. Fo
 
 Fresh Off the Boat, Gil’s Best Diplomacy and Gil Behind Bars. The arrest and the cellar lie on either side of the break. The return to Slate House happens between scenes.
 
-OverDrive supplies the opening and chapter headings. Later scenes rely on passages transcribed in the linked Spoilermode entries and context from those accounts. Chapter numbers include mosaics.
+OverDrive gives the first four chapters. The PT numbers locate later ebook passages, including the prison, the assault and the jars. Where a reader’s account is named, it supplies part or all of the scene. Chapters include mosaics.
 
 [Source 1](<https://samples.overdrive.com/?crid=a38fdeca-2674-47b8-8f02-ecbd88c56c89&.epub-sample.overdrive.com>)
 
@@ -1773,7 +1773,7 @@ The bell sounds before Angilly knows to listen. A taper, a reversed inscription 
 
 The door admits the fire. Angilly’s father takes her to a high window. Paragraph 26 gives her later knowledge of his next act.
 
-The paragraph numbers start with the bell. Later scenes follow passages quoted in the linked Spoilermode entries with context from those accounts. The last chapter looks ahead to the duel in Days of Shattered Faith.
+Count paragraphs from the bell. PT numbers locate ebook passages on the raid, postings and succession. A named reader’s account supplies context or the entire scene if no page appears. The ending looks ahead to Gil’s duel.
 
 [Source 1](<https://samples.overdrive.com/?crid=c8bb0b0f-ccb7-4799-8910-65d50281a7fc&.epub-sample.overdrive.com>)
 

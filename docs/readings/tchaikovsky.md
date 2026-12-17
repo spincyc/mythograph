@@ -722,11 +722,11 @@ In two preview passages Kiffel ea Leachan crosses a camp over ruined streets and
 
 **Records** · Record each group’s origin and siege role separately. Link people to offices, witnesses and ordered passages. Keep Devil Jack’s apprenticeship to the Widow under publisher evidence.
 
-**Design** · Set defenders and besiegers in facing columns. Bracket locals with Pal renegades. Repeat the Pal label beside the invading army. Below, draw the camp over broken street lines and mark Kiffel’s crossing. Select Kiffel to pair the crossing at PT31 with Niev’s recognition at PT41. Keep the columns fixed.
+**Design** · Set defenders and besiegers in facing columns. Bracket locals with Pal renegades. Repeat the Pal label beside the invading army. Below, draw the camp over broken street lines and mark Kiffel’s crossing. Select Kiffel to pair the crossing at PT31 with Niev’s recognition at PT41. Read the rows below the tents from Kiff’s struggle with the sword to the Lich Queen’s protest, the unfinished circles behind the militia and the roll of heroes.
 
 **Try it** · Selecting Pal must highlight both columns. Crossing the camp never reassigns Kiffel.
 
-**Encounters and relationships** · Beneath the besieged city, show the dead crab god as both foundation and resource. Haines describes sorcerers drawing magic from its remains. One arrow from the body to the sorcerers captures that dependence without implying a living crab population or a rate of extraction. [Christian P. Haines, Ancillary Review of Books · review, paragraph introducing Eres Ffenegh](https://ancillaryreviewofbooks.org/2026/05/25/fantasys-accumulating-remains-review-of-adrian-tchaikovskys-pretenders-to-the-throne-of-god/)
+**Encounters and relationships** · At the acclamations, neither Kiffel nor Niev is on the roll of heroes. Compare the office Niev recognised at PT41 with the names people hear in public. [Tchaikovsky, Loose and Broken Threads · Google Books PT540 · two names missing from the list of heroes](https://books.google.com/books?id=nt1lEQAAQBAJ&pg=PT540&vq=Kiffel)
 
 <a id="reading-637"></a>
 ### The Grave of Perfection
