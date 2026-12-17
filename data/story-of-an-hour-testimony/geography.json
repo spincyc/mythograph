@@ -1,0 +1,465 @@
+{
+  "chart": "diagram",
+  "note": "Trace Josephine’s name to the keyhole. Louise answers her, but the whisper of freedom has no named listener. Solid links follow direct acts and speech. Open arrows point to addressees. Question marks flag the death report and the doctors’ explanation of Louise’s death. Each numbered step follows a passage, with no time assigned.",
+  "sources": [
+    "https://www.katechopin.org/story-hour/",
+    "https://www.katechopin.org/wp-content/uploads/2014/10/VogueDream.jpg",
+    "https://www.katechopin.org/wp-content/uploads/2014/10/LifeDream.jpg"
+  ],
+  "archetype": "testimony",
+  "kicker": "Kate Chopin · The Story of an Hour",
+  "edition": "Society text · ¶¶1–23",
+  "subtitle": "An answer about illness, whispers of freedom",
+  "spec": {
+    "work": "The Story of an Hour",
+    "title": "Who hears Louise?",
+    "propositions": [
+      {
+        "id": "claim-news",
+        "key": "news",
+        "label": "A name among the dead",
+        "locator": "¶¶1–2",
+        "summary": "A second telegram satisfies Richards. We cannot tell whether the messages came from independent sources.",
+        "refs": [0]
+      },
+      {
+        "id": "claim-freedom",
+        "key": "freedom",
+        "label": "A life of her own",
+        "locator": "¶¶11–16, 19",
+        "summary": "Louise can grieve for Brently and welcome the years she thinks she has ahead.",
+        "refs": [0]
+      },
+      {
+        "id": "claim-illness",
+        "key": "illness",
+        "label": "A fear of illness",
+        "locator": "¶¶17–18",
+        "summary": "Josephine begs for admission. Louise answers her fear of illness.",
+        "refs": [0]
+      },
+      {
+        "id": "claim-return",
+        "key": "return",
+        "label": "Brently comes home",
+        "locator": "¶¶20–22",
+        "summary": "The man listed among the dead opens the door himself.",
+        "refs": [0]
+      },
+      {
+        "id": "claim-joy",
+        "key": "joy",
+        "label": "The doctors’ verdict",
+        "locator": "¶23",
+        "summary": "Chopin gives the doctors the last word. We never hear Louise describe that moment.",
+        "refs": [0]
+      }
+    ],
+    "carriers": [
+      {
+        "id": "list",
+        "label": "The casualty list",
+        "medium": "Office report",
+        "contentKey": "news",
+        "locator": "¶2",
+        "note": "Brently heads the list received at the newspaper office.",
+        "refs": [0]
+      },
+      {
+        "id": "wire",
+        "label": "A second telegram",
+        "medium": "Richards’s check",
+        "contentKey": "news",
+        "locator": "¶2",
+        "note": "Richards trusts the second message. Chopin gives neither its sender nor its wording.",
+        "refs": [0]
+      },
+      {
+        "id": "telling",
+        "label": "Josephine’s hints",
+        "medium": "News at home",
+        "contentKey": "news",
+        "locator": "¶¶1–3",
+        "note": "Josephine tells her sister the news in fragments, with Richards close by.",
+        "refs": [0]
+      },
+      {
+        "id": "alone",
+        "label": "In the room",
+        "medium": "Whisper and prayer",
+        "contentKey": "freedom",
+        "locator": "¶¶11–16, 19",
+        "note": "Louise speaks of freedom, then imagines whole seasons. No listener is named.",
+        "refs": [0]
+      },
+      {
+        "id": "door",
+        "label": "At the keyhole",
+        "medium": "Plea and answer",
+        "contentKey": "illness",
+        "locator": "¶¶17–18",
+        "note": "Josephine asks to come in. Louise tells her to go away and denies making herself ill.",
+        "refs": [0]
+      },
+      {
+        "id": "stairs",
+        "label": "The front door",
+        "medium": "Narrated action",
+        "contentKey": "return",
+        "locator": "¶¶20–22",
+        "note": "The sisters come down together. Brently’s entrance disproves the report.",
+        "refs": [0]
+      },
+      {
+        "id": "opinion",
+        "label": "The doctors’ words",
+        "medium": "Cause they propose",
+        "contentKey": "joy",
+        "locator": "¶23",
+        "note": "The doctors name an emotion. Louise’s final thought goes unrecorded.",
+        "refs": [0]
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "richards",
+        "name": "Richards",
+        "locator": "¶¶2, 20–22",
+        "note": "He checks the news. His later attempt to shield Louise comes too late. In the penultimate sentence Vogue and the Society call the friend Richards. St. Louis Life calls him Richard.",
+        "refs": [0, 1, 2]
+      },
+      {
+        "id": "louise",
+        "name": "Louise",
+        "locator": "¶¶3–19",
+        "note": "She weeps, whispers, answers her sister and imagines how she might live.",
+        "refs": [0]
+      },
+      {
+        "id": "josephine",
+        "name": "Josephine",
+        "locator": "¶¶2, 17–21",
+        "note": "She brings the news, pleads at the door and cries out when Brently returns.",
+        "refs": [0]
+      },
+      {
+        "id": "narrator",
+        "name": "Narrator",
+        "locator": "¶¶20–22",
+        "note": "The narrator tells us how far Brently was from the accident and how little he knew.",
+        "refs": [0]
+      },
+      {
+        "id": "doctors",
+        "name": "Doctors",
+        "locator": "¶23",
+        "note": "Only the doctors attribute Louise’s death to joy.",
+        "refs": [0]
+      }
+    ],
+    "actions": [
+      {
+        "id": "report",
+        "actor": "Richards",
+        "kind": "receive",
+        "carrier": "list",
+        "locator": "¶2",
+        "claim": "At the newspaper office Brently’s name heads the list of those reported dead.",
+        "transmission": "hearsay",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 1
+      },
+      {
+        "id": "check",
+        "actor": "Richards",
+        "kind": "act",
+        "carrier": "wire",
+        "locator": "¶2",
+        "claim": "A second telegram convinces Richards. Its source goes unnamed.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 2
+      },
+      {
+        "id": "break-news",
+        "actor": "Josephine",
+        "kind": "report",
+        "carrier": "telling",
+        "locator": "¶¶1–2",
+        "claim": "Josephine tells Louise of the reported death.",
+        "recipient": "Louise",
+        "transmission": "hearsay",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 3
+      },
+      {
+        "id": "grief",
+        "actor": "Louise",
+        "kind": "hear",
+        "carrier": "telling",
+        "locator": "¶3",
+        "claim": "Louise hears the news, weeps and withdraws alone.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 4
+      },
+      {
+        "id": "whisper",
+        "actor": "Louise",
+        "kind": "act",
+        "carrier": "alone",
+        "locator": "¶¶11–16",
+        "claim": "Louise whispers of freedom. The story names no listener.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 5
+      },
+      {
+        "id": "plea",
+        "actor": "Josephine",
+        "kind": "report",
+        "carrier": "door",
+        "locator": "¶17",
+        "claim": "Josephine begs for admission, afraid that Louise will make herself ill.",
+        "recipient": "Louise",
+        "transmission": "direct",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 6
+      },
+      {
+        "id": "answer",
+        "actor": "Louise",
+        "kind": "report",
+        "carrier": "door",
+        "locator": "¶18",
+        "claim": "Louise denies making herself ill. She says nothing to Josephine about freedom.",
+        "recipient": "Josephine",
+        "transmission": "direct",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 7
+      },
+      {
+        "id": "seasons",
+        "actor": "Louise",
+        "kind": "act",
+        "carrier": "alone",
+        "locator": "¶19",
+        "claim": "She imagines spring and summer, praying for the long life she dreaded yesterday.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 8
+      },
+      {
+        "id": "descent",
+        "actor": "Narrator",
+        "kind": "report",
+        "carrier": "stairs",
+        "locator": "¶20",
+        "claim": "Louise opens the door. The sisters descend to Richards.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 9
+      },
+      {
+        "id": "entrance",
+        "actor": "Narrator",
+        "kind": "report",
+        "carrier": "stairs",
+        "locator": "¶¶21–22",
+        "claim": "Brently enters alive. Richards moves too late to shield Louise’s view.",
+        "transmission": "direct",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 10
+      },
+      {
+        "id": "verdict",
+        "actor": "Doctors",
+        "kind": "report",
+        "carrier": "opinion",
+        "locator": "¶23",
+        "claim": "The doctors blame heart disease and joy. No final thought from Louise confirms their reading.",
+        "transmission": "hearsay",
+        "evidence": "primary",
+        "refs": [0],
+        "order": 11
+      }
+    ],
+    "attributions": [
+      {
+        "id": "mistake",
+        "label": "One report checked",
+        "speaker": "Richards",
+        "carrier": "wire",
+        "status": "excluded",
+        "locator": "¶¶2, 21",
+        "note": "Brently returns alive. The telegram had convinced Richards of a falsehood.",
+        "refs": [0]
+      },
+      {
+        "id": "word",
+        "label": "A change in print",
+        "speaker": "The two printings",
+        "carrier": "alone",
+        "status": "attested",
+        "locator": "¶14 · right columns",
+        "note": "After “live for”, Vogue omits “her”. St. Louis Life and the Society include it. Who made the change remains open.",
+        "refs": [0, 1, 2]
+      },
+      {
+        "id": "reply",
+        "label": "What Josephine hears",
+        "speaker": "Louise",
+        "carrier": "door",
+        "status": "attested",
+        "locator": "¶¶16–19",
+        "note": "Louise answers the plea. Whether Josephine heard the earlier whispers remains open.",
+        "refs": [0]
+      },
+      {
+        "id": "last",
+        "label": "Whose joy?",
+        "speaker": "Doctors",
+        "carrier": "opinion",
+        "status": "inferred",
+        "locator": "¶¶12, 23",
+        "note": "Louise’s earlier joy concerned her freedom. The doctors give joy a second, fatal meaning.",
+        "refs": [0]
+      }
+    ],
+    "colophon": "Choose Josephine to follow her part in the story. Question marks flag the reported death and the doctors’ explanation."
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "clickAction": "trace",
+    "modes": [
+      { "id": "all", "label": "All accounts" },
+      { "id": "firsthand-only", "label": "Direct acts" },
+      { "id": "disputed-highlight", "label": "Reported claims" }
+    ],
+    "lenses": [
+      { "id": "all", "label": "Everyone" },
+      { "id": "richards", "label": "Richards", "group": "Voices" },
+      { "id": "louise", "label": "Louise", "group": "Voices" },
+      { "id": "josephine", "label": "Josephine", "group": "Voices" },
+      { "id": "narrator", "label": "Narrator", "group": "Voices" },
+      { "id": "doctors", "label": "Doctors", "group": "Voices" },
+      { "id": "list", "label": "The casualty list", "group": "Accounts" },
+      { "id": "wire", "label": "A second telegram", "group": "Accounts" },
+      { "id": "telling", "label": "Josephine’s hints", "group": "Accounts" },
+      { "id": "alone", "label": "In the room", "group": "Accounts" },
+      { "id": "door", "label": "At the keyhole", "group": "Accounts" },
+      { "id": "stairs", "label": "The front door", "group": "Accounts" },
+      { "id": "opinion", "label": "The doctors’ words", "group": "Accounts" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "In story order",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "The whole story",
+      "stops": [
+        {
+          "id": "report",
+          "value": 0,
+          "label": "¶2 · Richards",
+          "detail": "At the newspaper office Brently’s name heads the list of those reported dead."
+        },
+        {
+          "id": "check",
+          "value": 1,
+          "label": "¶2 · Richards",
+          "detail": "A second telegram convinces Richards. Its source goes unnamed."
+        },
+        {
+          "id": "break-news",
+          "value": 2,
+          "label": "¶¶1–2 · Josephine",
+          "detail": "Josephine tells Louise of the reported death."
+        },
+        {
+          "id": "grief",
+          "value": 3,
+          "label": "¶3 · Louise",
+          "detail": "Louise hears the news, weeps and withdraws alone."
+        },
+        {
+          "id": "whisper",
+          "value": 4,
+          "label": "¶¶11–16 · Louise",
+          "detail": "Louise whispers of freedom. The story names no listener."
+        },
+        {
+          "id": "plea",
+          "value": 5,
+          "label": "¶17 · Josephine",
+          "detail": "Josephine begs for admission, afraid that Louise will make herself ill."
+        },
+        {
+          "id": "answer",
+          "value": 6,
+          "label": "¶18 · Louise",
+          "detail": "Louise denies making herself ill. She says nothing to Josephine about freedom."
+        },
+        {
+          "id": "seasons",
+          "value": 7,
+          "label": "¶19 · Louise",
+          "detail": "She imagines spring and summer, praying for the long life she dreaded yesterday."
+        },
+        {
+          "id": "descent",
+          "value": 8,
+          "label": "¶20 · Narrator",
+          "detail": "Louise opens the door. The sisters descend to Richards."
+        },
+        {
+          "id": "entrance",
+          "value": 9,
+          "label": "¶¶21–22 · Narrator",
+          "detail": "Brently enters alive. Richards moves too late to shield Louise’s view."
+        },
+        {
+          "id": "verdict",
+          "value": 10,
+          "label": "¶23 · Doctors",
+          "detail": "The doctors blame heart disease and joy. No final thought from Louise confirms their reading."
+        }
+      ]
+    },
+    "presets": [
+      {
+        "id": "through-door",
+        "label": "What crosses the door",
+        "lens": "josephine",
+        "step": 6,
+        "note": "Look for Josephine’s name beside the whispered words. Only the reply addresses her."
+      },
+      {
+        "id": "at-home",
+        "label": "The report fails",
+        "focusId": "entrance",
+        "step": 9,
+        "note": "Brently enters alive, overturning the report of his death."
+      },
+      {
+        "id": "two-claims",
+        "label": "Two explanations",
+        "mode": "disputed-highlight",
+        "note": "The first report proves false. The last explanation has no word from Louise to confirm it."
+      }
+    ]
+  }
+}

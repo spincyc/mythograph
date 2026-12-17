@@ -1,0 +1,110 @@
+{
+  "title": "The Story of an Hour",
+  "sources": [
+    "https://www.katechopin.org/story-hour/",
+    "https://www.katechopin.org/wp-content/uploads/2014/10/VogueDream.jpg",
+    "https://www.katechopin.org/wp-content/uploads/2014/10/LifeDream.jpg"
+  ],
+  "limits": "¶¶3–23 · The upper floor follows from the descent. The view through the window belongs to Louise’s chair. No town or clock time is supplied.",
+  "routes": [
+    {
+      "name": "Louise Mallard",
+      "note": "¶¶3–20 · Follow Louise from her chair to the door. She takes her sister by the waist and they go down together.",
+      "major": true,
+      "refs": [0],
+      "tint": "#247064",
+      "stops": ["The armchair", "The bedroom door", "The landing", "The stairs", "Foot of the stairs"],
+      "visits": [
+        {
+          "id": "sisters/chair",
+          "place": "The armchair",
+          "label": "A private word",
+          "locator": "¶¶3–16 · Printings at ¶14",
+          "note": "Louise sees treetops, hears sparrows and whispers of freedom. In ¶14 she imagines living for herself. After “live for”, Vogue omits “her”. St. Louis Life and the Society include it. Who made the change remains open.",
+          "refs": [0, 1, 2],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=whisper" },
+            { "label": "Compare the printings", "hash": "#story-of-an-hour-testimony?item=word" }
+          ]
+        },
+        {
+          "id": "sisters/answer",
+          "place": "The bedroom door",
+          "label": "Through the door",
+          "locator": "¶¶17–20",
+          "note": "Louise answers Josephine from inside the room. She denies making herself ill. Only after she has pictured the seasons ahead does she rise and open the door.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=answer" }
+          ]
+        },
+        {
+          "id": "sisters/together",
+          "place": "The landing",
+          "label": "The sisters meet",
+          "locator": "¶20",
+          "note": "Louise clasps Josephine around the waist. The landing stands for the head of the stairs. Chopin gives no distance from the bedroom.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=descent" }
+          ]
+        },
+        {
+          "id": "sisters/down",
+          "place": "The stairs",
+          "label": "The descent",
+          "locator": "¶20",
+          "note": "The sisters descend together. Only a paragraph ago Louise was imagining years in which she could decide for herself.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=descent" }
+          ]
+        },
+        {
+          "id": "sisters/foot",
+          "place": "Foot of the stairs",
+          "label": "Richards waits",
+          "locator": "¶¶20–22",
+          "note": "Richards waits at the foot of the stairs. His attempt to block Louise’s view comes too late. In the penultimate sentence Vogue and the Society call the friend Richards. St. Louis Life calls him Richard.",
+          "refs": [0, 1, 2],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=entrance" },
+            { "label": "The friend’s surname", "hash": "#story-of-an-hour-testimony?item=richards" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Brently Mallard",
+      "note": "¶21 · Brently turns his key and steps inside. He had been far from the accident. The short path marks only this crossing.",
+      "major": true,
+      "refs": [0],
+      "tint": "#a63d36",
+      "stops": ["The front door", "Inside"],
+      "visits": [
+        {
+          "id": "brently/key",
+          "place": "The front door",
+          "label": "His own key",
+          "locator": "¶21",
+          "note": "Brently opens the door with a latchkey. He knew nothing of the accident. His appearance overturns the news that Richards had checked so carefully.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=entrance" }
+          ]
+        },
+        {
+          "id": "brently/inside",
+          "place": "Inside",
+          "label": "Josephine cries out",
+          "locator": "¶¶21–23",
+          "note": "Brently stands amazed at Josephine’s cry and Richards’s gesture. The doctors later attribute Louise’s death to joy. Chopin gives no last thought from Louise.",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the accounts", "hash": "#story-of-an-hour-testimony?item=verdict" }
+          ]
+        }
+      ]
+    }
+  ]
+}
