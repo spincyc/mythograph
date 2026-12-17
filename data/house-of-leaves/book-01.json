@@ -1,0 +1,98 @@
+{
+  "title": "House of Leaves",
+  "sources": [
+    "https://insight.randomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780375420528&pPageID=20",
+    "https://www.jessicapressman.com/wp-content/uploads/2012/07/Pressman-House-of-Leaves.pdf#page=5",
+    "https://sites.lafayette.edu/belletts/files/2010/07/House-of-Leaves.pdf#page=7",
+    "https://www.supersummary.com/house-of-leaves/chapters-4-8/",
+    "https://dspace.ut.ee/bitstreams/ba279d81-052d-4f1a-ace1-35abdf63b943/download#page=116"
+  ],
+  "limits": "Only the rulers share a scale. The rooms, books, meter and falling path are schematic. The tape scene comes from the Pantheon preview. Page numbers for the later scenes follow the passages quoted by Pressman, Belletto and Roostma.",
+  "routes": [
+    {
+      "name": "The measurements",
+      "time": "Introduction and chapter IV",
+      "note": "Start in Johnny’s apartment, then follow the comparisons at Ash Tree Lane. Each break changes the observer, the instrument or the surfaces.",
+      "major": true,
+      "refs": [0, 1, 3, 2, 4],
+      "stops": ["Johnny’s room", "Will alone", "Will and Tom", "Reston’s meter", "The gap"],
+      "visits": [
+        {
+          "id": "survey/tapes",
+          "place": "Johnny’s room",
+          "label": "A precaution",
+          "locator": "Introduction, p. xviii",
+          "refs": [0],
+          "note": "Johnny nails measuring tapes to the walls and floor of his own room. The introduction gives no width to carry across to Ash Tree Lane.",
+          "links": [
+            { "label": "What Johnny takes home", "hash": "#house-of-leaves-testimony?item=scraps" }
+          ]
+        },
+        {
+          "id": "survey/first",
+          "place": "Will alone",
+          "label": "Four sixteenths",
+          "locator": "IV, p. 30 · Pressman p. 110",
+          "refs": [1, 3],
+          "note": "A closet appears between two bedrooms. Will measures the house and finds the inside a quarter inch wider than the outside."
+        },
+        {
+          "id": "survey/second",
+          "place": "Will and Tom",
+          "label": "Five sixteenths",
+          "locator": "IV, p. 32 · Belletto p. 105",
+          "refs": [2],
+          "note": "The brothers put the excess at 5/16 inch. Their result differs from Will’s by a single tick. The difference alone cannot establish that the house grew.",
+          "links": [
+            { "label": "Who reports the widths?", "hash": "#house-of-leaves-testimony?item=widths" }
+          ]
+        },
+        {
+          "id": "survey/match",
+          "place": "Reston’s meter",
+          "label": "The widths agree",
+          "locator": "IV, p. 38 and the next trial · Belletto p. 105 and SuperSummary",
+          "refs": [2, 3, 4],
+          "note": "Billy Reston brings a laser distance meter. The chapter guide says the brothers now get matching widths. The sign on the instrument stands for agreement. The guide gives no precise zero."
+        },
+        {
+          "id": "survey/gap",
+          "place": "The gap",
+          "label": "At least a foot",
+          "locator": "IV, p. 40 · Roostma pp. 115–116",
+          "refs": [4, 3],
+          "note": "When Tom takes a novel, books tumble into a gap of at least a foot. The two ends of this span are the shelf edge and the plaster. Neither ruler above measures that distance.",
+          "links": [
+            { "label": "How the books fall", "hash": "#house-of-leaves-testimony?item=fall" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The falling books",
+      "time": "Chapter IV, p. 40",
+      "note": "The books leave the open end of the shelf. Follow them down to see what has failed to stop them.",
+      "major": true,
+      "refs": [1, 3, 4],
+      "stops": ["Audrie’s shelves", "The floor"],
+      "visits": [
+        {
+          "id": "books/shelf",
+          "place": "Audrie’s shelves",
+          "label": "A prop for the door",
+          "locator": "IV, p. 40 · Pressman p. 110",
+          "refs": [1, 3],
+          "note": "Will wants the closet door held open. Tom reaches for the biggest volume on the shelves Audrie helped Karen build."
+        },
+        {
+          "id": "books/floor",
+          "place": "The floor",
+          "label": "The wall fails",
+          "locator": "IV, p. 40 · Roostma pp. 115–116",
+          "refs": [4],
+          "note": "The books lean into one another. The wall stopped them before. This time the last ones go over the edge."
+        }
+      ]
+    }
+  ]
+}

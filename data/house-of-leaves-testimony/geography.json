@@ -1,0 +1,365 @@
+{
+  "chart": "diagram",
+  "note": "The title leaf credits two people. Follow Johnny from the scraps in Zampanò’s room to the word he adds to a heater. Then compare the books in the dark and at the bar. A title can recur even when the story gives no route between copies.",
+  "sources": [
+    "https://insight.randomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780375420528&pPageID=5",
+    "https://insight.randomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780375420528&pPageID=9",
+    "https://insight.randomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780375420528&pPageID=19",
+    "https://insight.randomhouse.com/fullpage.do?pContentType=JPG&pName=fullpage&pISBN=9780375420528&pPageID=20",
+    "https://sites.lafayette.edu/belletts/files/2010/07/House-of-Leaves.pdf#page=4",
+    "https://www.penguinrandomhouse.com/books/36526/house-of-leaves-by-mark-z-danielewski/9780375420528/readers-guide/",
+    "https://sites.lafayette.edu/belletts/files/2010/07/House-of-Leaves.pdf#page=7",
+    "https://dspace.ut.ee/bitstreams/ba279d81-052d-4f1a-ace1-35abdf63b943/download#page=116",
+    "https://www.jessicapressman.com/wp-content/uploads/2012/07/Pressman-House-of-Leaves.pdf#page=6"
+  ],
+  "archetype": "testimony",
+  "kicker": "House of Leaves · Mark Z. Danielewski",
+  "subtitle": "The missing film and the added word",
+  "edition": "Pantheon · ISBN 9780375420528",
+  "spec": {
+    "title": "Who changed the record?",
+    "work": "House of Leaves",
+    "propositions": [
+      {
+        "id": "credits",
+        "key": "edition",
+        "label": "Whose words?",
+        "evidence": "primary",
+        "locator": "Title leaf and foreword, vii",
+        "refs": [0, 1],
+        "summary": "The title leaf divides the work between Zampanò and Johnny. The foreword introduces another voice, the Editors."
+      },
+      {
+        "id": "existence",
+        "key": "documentary",
+        "label": "Was there a film?",
+        "evidence": "disputed",
+        "locator": "Introduction, xix–xx and pp. 6–7",
+        "refs": [4, 6],
+        "summary": "Johnny denies the film exists. On pages 6–7 Zampanò describes its public reception."
+      },
+      {
+        "id": "title",
+        "key": "books",
+        "label": "The same copy?",
+        "evidence": "disputed",
+        "locator": "XX, p. 465 and XXI, p. 513",
+        "refs": [8],
+        "summary": "Will burns pages in the dark. In Flagstaff a musician hands Johnny a book with the same title. A shared title cannot tell us how a book travelled."
+      }
+    ],
+    "carriers": [
+      {
+        "id": "foreword",
+        "contentKey": "edition",
+        "label": "The foreword",
+        "medium": "signed by the Editors",
+        "locator": "p. vii",
+        "refs": [1],
+        "evidence": "primary",
+        "note": "The Editors say a private first edition lacked chapter XXI, appendices II and III and the index. Their account belongs to the fiction."
+      },
+      {
+        "id": "papers",
+        "contentKey": "edition",
+        "label": "Zampanò’s papers",
+        "medium": "scattered fragments",
+        "locator": "Introduction, xvii–xviii",
+        "refs": [2, 3],
+        "evidence": "primary",
+        "note": "Johnny recalls ink on the margins of an envelope and even on a stamp. Some folds have erased whole passages."
+      },
+      {
+        "id": "text",
+        "contentKey": "edition",
+        "label": "Johnny’s typescript",
+        "medium": "commentary with notes",
+        "locator": "Introduction, xvii and p. 12",
+        "refs": [4],
+        "evidence": "secondary",
+        "note": "Belletto describes how Johnny arranges and types the papers. On page 12 he admits changing a word."
+      },
+      {
+        "id": "film",
+        "contentKey": "documentary",
+        "label": "The Navidson Record",
+        "medium": "purported film",
+        "locator": "Introduction, xix–xx and pp. 6–7",
+        "refs": [4, 6],
+        "evidence": "disputed",
+        "note": "Johnny says his search turned up no film. Zampanò writes as if thousands of people had seen it."
+      },
+      {
+        "id": "dark",
+        "contentKey": "books",
+        "label": "Will’s book",
+        "medium": "pages in the dark",
+        "locator": "XX, p. 465",
+        "refs": [8],
+        "evidence": "secondary",
+        "note": "Pressman quotes the title of the book Will burns for light. He is reading House of Leaves."
+      },
+      {
+        "id": "band",
+        "contentKey": "books",
+        "label": "The band’s copy",
+        "medium": "book in Flagstaff",
+        "locator": "XXI, p. 513",
+        "refs": [8],
+        "evidence": "secondary",
+        "note": "The copy Johnny encounters credits Zampanò and names Johnny as annotator. How did the musicians come by it?"
+      }
+    ],
+    "actions": [
+      {
+        "id": "omit",
+        "label": "Omitted chapter",
+        "order": 1,
+        "actor": "The Editors",
+        "kind": "compose",
+        "carrier": "foreword",
+        "evidence": "primary",
+        "transmission": "direct",
+        "locator": "Foreword, vii",
+        "refs": [1],
+        "claim": "The Editors say chapter XXI, both later appendices and the index were missing from a private edition."
+      },
+      {
+        "id": "scraps",
+        "label": "Paper scraps",
+        "order": 2,
+        "actor": "Johnny Truant",
+        "kind": "carry",
+        "carrier": "papers",
+        "evidence": "primary",
+        "transmission": "dispatch",
+        "locator": "Introduction, xvii–xviii",
+        "refs": [2, 3],
+        "claim": "Johnny takes the fragments he found in Zampanò’s apartment home."
+      },
+      {
+        "id": "hours",
+        "label": "Seven hours",
+        "order": 3,
+        "actor": "Johnny Truant",
+        "kind": "read",
+        "carrier": "papers",
+        "evidence": "primary",
+        "transmission": "direct",
+        "locator": "Introduction, xviii",
+        "refs": [3],
+        "claim": "Johnny loses track of time while reading. One evening he looks up to find that seven hours have passed."
+      },
+      {
+        "id": "deny",
+        "label": "Johnny’s search",
+        "order": 4,
+        "actor": "Johnny Truant",
+        "kind": "report",
+        "carrier": "film",
+        "evidence": "secondary",
+        "transmission": "direct",
+        "locator": "Introduction, xix–xx · Belletto p. 103",
+        "refs": [4, 5],
+        "claim": "Johnny says he searched for The Navidson Record and denies that the film exists."
+      },
+      {
+        "id": "public",
+        "label": "A public audience",
+        "order": 5,
+        "actor": "Zampanò",
+        "kind": "report",
+        "carrier": "film",
+        "evidence": "disputed",
+        "transmission": "hearsay",
+        "locator": "pp. 6–7 · Belletto p. 107",
+        "refs": [6],
+        "claim": "Zampanò claims a vast audience for the very film Johnny cannot find."
+      },
+      {
+        "id": "heater",
+        "label": "One added word",
+        "order": 6,
+        "actor": "Johnny Truant",
+        "kind": "transcribe",
+        "carrier": "papers",
+        "evidence": "secondary",
+        "transmission": "copy",
+        "locator": "p. 12 · Belletto p. 102",
+        "refs": [4],
+        "claim": "Johnny admits adding “water” before “heater” after losing hot water at home.",
+        "output": "text"
+      },
+      {
+        "id": "widths",
+        "label": "Two excess widths",
+        "order": 7,
+        "actor": "Zampanò",
+        "kind": "report",
+        "carrier": "text",
+        "evidence": "secondary",
+        "transmission": "hearsay",
+        "locator": "IV, p. 32 · Belletto p. 105",
+        "refs": [6],
+        "claim": "In the commentary, the brothers’ 5/16 inch replaces Will’s ¼ inch."
+      },
+      {
+        "id": "fall",
+        "label": "Books fall",
+        "order": 8,
+        "actor": "Zampanò",
+        "kind": "report",
+        "carrier": "text",
+        "evidence": "secondary",
+        "transmission": "hearsay",
+        "locator": "IV, p. 40 · Roostma pp. 115–116",
+        "refs": [7],
+        "claim": "Tom removes a novel. The falling books reveal at least a foot between the shelf and the wall."
+      },
+      {
+        "id": "burn",
+        "label": "Will reads",
+        "order": 9,
+        "actor": "Will Navidson",
+        "kind": "read",
+        "carrier": "dark",
+        "evidence": "secondary",
+        "transmission": "hearsay",
+        "locator": "XX, p. 465 · Pressman pp. 112–113",
+        "refs": [8],
+        "claim": "The film account has Will reading House of Leaves by the light of its burning pages."
+      },
+      {
+        "id": "credit",
+        "label": "Johnny’s credit",
+        "order": 10,
+        "actor": "Johnny Truant",
+        "kind": "receive",
+        "carrier": "band",
+        "evidence": "secondary",
+        "transmission": "direct",
+        "locator": "XXI, p. 513 · Pressman p. 113",
+        "refs": [8],
+        "claim": "In Flagstaff the musicians hand Johnny a copy of House of Leaves that names him as annotator."
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "editors",
+        "name": "The Editors",
+        "locator": "Foreword, vii and p. 4",
+        "refs": [1, 5],
+        "note": "The Editors describe a predecessor on page vii. According to the publisher’s guide, they also say they have never met Johnny in person."
+      },
+      {
+        "id": "johnny",
+        "name": "Johnny Truant",
+        "locator": "Title leaf, xvii–xviii and p. 12",
+        "refs": [0, 2, 3, 4],
+        "note": "The title gives Johnny the introduction and notes. The papers he takes home already bear marks of revision."
+      },
+      {
+        "id": "zampano",
+        "name": "Zampanò",
+        "locator": "Title leaf and pp. 6–7",
+        "refs": [0, 6],
+        "note": "The title page names Zampanò as author. His claim about the film’s audience rests on his own account."
+      },
+      {
+        "id": "will",
+        "name": "Will Navidson",
+        "locator": "IV, pp. 32 and 40 and XX, p. 465",
+        "refs": [6, 7, 8],
+        "note": "Will measures a house in the purported film. Much later its darkness forces him to burn the pages he is reading."
+      }
+    ],
+    "attributions": [
+      {
+        "id": "byline",
+        "carrier": "papers",
+        "speaker": "Title leaf",
+        "label": "Two credits",
+        "status": "attested",
+        "locator": "Inner title",
+        "refs": [0],
+        "note": "Zampanò gets the byline. Johnny gets the introduction and notes."
+      },
+      {
+        "id": "addition",
+        "carrier": "text",
+        "speaker": "Johnny",
+        "label": "A change to the heater",
+        "status": "attested",
+        "locator": "p. 12",
+        "refs": [4],
+        "note": "Johnny adds “water” before “heater”. His admission stops there."
+      },
+      {
+        "id": "audience",
+        "carrier": "film",
+        "speaker": "Zampanò",
+        "label": "Can Johnny find it?",
+        "status": "disputed",
+        "locator": "xix–xx and pp. 6–7",
+        "refs": [4, 6],
+        "note": "Zampanò describes an audience for a film Johnny says he cannot find."
+      },
+      {
+        "id": "transfer",
+        "carrier": "band",
+        "speaker": "Johnny",
+        "label": "A missing journey",
+        "status": "disputed",
+        "locator": "pp. 465 and 513",
+        "refs": [8],
+        "note": "The titles agree. No one traces a copy from Will to the musicians."
+      }
+    ],
+    "colophon": "Reading order only. The double line follows Johnny’s transcription. No line carries Will’s book to Flagstaff."
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "clickAction": "trace",
+    "modes": [
+      { "id": "all", "label": "All" },
+      { "id": "firsthand-only", "label": "Direct" },
+      { "id": "disputed-highlight", "label": "Reports" },
+      { "id": "channel-trace", "label": "Writing" }
+    ],
+    "lenses": [
+      { "id": "all", "label": "Everyone" },
+      { "id": "editors", "label": "The Editors", "group": "People" },
+      { "id": "johnny", "label": "Johnny Truant", "group": "People" },
+      { "id": "zampano", "label": "Zampanò", "group": "People" },
+      { "id": "will", "label": "Will Navidson", "group": "People" },
+      { "id": "foreword", "label": "The foreword", "group": "Documents" },
+      { "id": "papers", "label": "Zampanò’s papers", "group": "Documents" },
+      { "id": "text", "label": "Johnny’s typescript", "group": "Documents" },
+      { "id": "film", "label": "The Navidson Record", "group": "Documents" },
+      { "id": "dark", "label": "Will’s book", "group": "Documents" },
+      { "id": "band", "label": "The band’s copy", "group": "Documents" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Steps",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All passages",
+      "stops": [
+        { "id": "omit", "value": 0, "label": "Omitted chapter" },
+        { "id": "scraps", "value": 1, "label": "Paper scraps" },
+        { "id": "hours", "value": 2, "label": "Seven hours" },
+        { "id": "deny", "value": 3, "label": "Johnny’s search" },
+        { "id": "public", "value": 4, "label": "A public audience" },
+        { "id": "heater", "value": 5, "label": "One added word" },
+        { "id": "widths", "value": 6, "label": "Two excess widths" },
+        { "id": "fall", "value": 7, "label": "Books fall" },
+        { "id": "burn", "value": 8, "label": "Will reads" },
+        { "id": "credit", "value": 9, "label": "Johnny’s credit" }
+      ]
+    }
+  }
+}
