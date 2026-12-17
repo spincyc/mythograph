@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,120 events and 1577 links each have a locator and at least one source. The 77 genealogies have 2645 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5343 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,170 events and 1583 links each have a locator and at least one source. The 77 genealogies have 2658 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5347 indexed stops.
 
 <!-- /guide -->
 
@@ -140,7 +140,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Around the World in Eighty Days | [chronicle · 28](../data/eighty-days-timeline/geography.json) | — | [itinerary · Two messages for Fogg](../data/eighty-days-itinerary/map.json) | — |
 | Elder Race | [chronicle · 103](../data/elder-race-timeline/geography.json) | — | [board · Who hears?](../data/elder-race-voices/map.json) | — |
 | The Empty Throne | [chronicle · 101](../data/empty-throne-timeline/geography.json) | [31 / 3 / 27](../data/empty-throne-kin/geography.json) | [board · Who gets the last word?](../data/empty-throne-claims/map.json) | — |
-| The Faerie Queene | [warp · narrative · 22](../data/faerie-queene-timeline/geography.json) | [11 / 2 / 7](../data/faerie-queene-kin/geography.json) | [board · At the porch](../data/faerie-queene-endings/map.json) | — |
+| The Faerie Queene | [warp · narrative · 72](../data/faerie-queene-timeline/geography.json) | [24 / 5 / 16](../data/faerie-queene-kin/geography.json) | [board · At the porch](../data/faerie-queene-endings/map.json) | — |
 | The Final Architecture | [chronicle · 101](../data/final-architecture-timeline/geography.json) | — | [board · At the limit of sight](../data/final-architecture-signals/map.json) | — |
 | The Fionavar Tapestry | [warp · narrative · 101](../data/fionavar-timeline/geography.json) | [42 / 4 / 27](../data/fionavar-kin/geography.json) | [board · Out of sight](../data/fionavar-voices/map.json) | — |
 | The Gallic War | [chronicle · 22](../data/gallic-war-timeline/geography.json) | — | [itinerary · The two Gergovias](../data/gallic-war-itinerary/map.json) | — |

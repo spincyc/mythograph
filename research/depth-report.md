@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 363 | 396 | 81 | 164 | 151 | 220 | 149 |
+| Current inventory | 759 | 367 | 392 | 79 | 162 | 151 | 220 | 149 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 204 | 0 | 3 | 0 | 10 | 20 |
+| Current inventory | 200 | 0 | 3 | 0 | 10 | 20 |
 
 ## Family medians
 
@@ -37,11 +37,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 7 | 40 | 0 | 0 | 0 | 15 |
+| genealogy | Current inventory | 77 | 7 | 41 | 0 | 0 | 0 | 15 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
-| elevation | Current inventory | 62 | 9 | 45 | 0 | 0 | 0 | 7 |
+| elevation | Current inventory | 62 | 9 | 46 | 0 | 0 | 0 | 7 |
 | stars | Original cohort | 10 | 84 | 345 | 0 | 0 | 0 | 11 |
 | stars | Cold audit | 17 | 37 | 176 | 0 | 0 | 0 | 8 |
 | stars | Starting inventory | 17 | 37 | 176 | 0 | 0 | 0 | 8 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-343 sheets in 81 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+347 sheets in 82 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -118,6 +118,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `empty-throne-claims` | 0 | 0 | 0 | 48 → 63 | 0 | 7 → 28 | 0 | 0 | 0 | Pass |
 | `empty-throne-kin` | 0 → 8 | 0 → 42 | 0 | 0 | 0 | 15 → 119 | 0 | 0 | 0 | Pass |
 | `empty-throne-timeline` | 5 → 13 | 34 → 104 | 36 → 101 | 0 | 0 | 33 → 170 | 0 | 0 | 0 | Pass |
+| `faerie-queene` | 5 → 9 | 19 → 50 | 0 | 0 | 0 | 6 | 12 → 34 | 282 → 772 | 0 | Pass |
+| `faerie-queene-endings` | 0 | 0 | 0 | 44 → 64 | 0 | 4 | 0 | 0 | 0 | Pass |
+| `faerie-queene-kin` | 3 → 10 | 10 → 47 | 0 | 0 | 0 | 4 → 12 | 0 | 0 | 0 | Pass |
+| `faerie-queene-timeline` | 1 → 9 | 22 → 76 | 22 → 72 | 0 | 0 | 9 → 44 | 0 | 0 | 0 | Pass |
 | `final-architecture` | 6 → 15 | 14 → 64 | 0 | 0 | 0 | 7 → 13 | 8 → 49 | 0 | 2 → 0 | Pass |
 | `final-architecture-signals` | 0 | 0 | 0 | 58 | 0 | 7 → 9 | 0 | 0 | 2 → 0 | Pass |
 | `final-architecture-timeline` | 3 → 13 | 27 → 104 | 27 → 101 | 0 | 0 | 10 → 15 | 0 | 0 | 2 → 0 | Pass |

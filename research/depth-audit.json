@@ -41,9 +41,9 @@
   },
   "counts": {
     "sheets": 759,
-    "pass": 363,
-    "P0": 81,
-    "P1": 164,
+    "pass": 367,
+    "P0": 79,
+    "P1": 162,
     "P2": 151
   },
   "medians": {
@@ -116,7 +116,7 @@
       "genealogy": {
         "sheets": 77,
         "routes": 7,
-        "stops": 40,
+        "stops": 41,
         "events": 0,
         "spec": 0,
         "relief": 0,
@@ -143,7 +143,7 @@
       "elevation": {
         "sheets": 62,
         "routes": 9,
-        "stops": 45,
+        "stops": 46,
         "events": 0,
         "spec": 0,
         "relief": 0,
@@ -542,10 +542,10 @@
     {"sheet":"empty-throne-claims","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":28,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":63,"dirBytes":27052,"claims":28},"weak":[],"group":"empty-throne","origin":"new","status":"pass","priority":"P2","required":{"spec":50,"sources":4},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
     {"sheet":"empty-throne-kin","chart":"genealogy","archetype":"genealogy","metrics":{"routes":8,"stops":42,"passages":0,"sources":119,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":0,"dirBytes":67706,"nodes":31,"unions":3,"houses":5,"edges":27},"weak":[],"group":"empty-throne","origin":"new","status":"pass","priority":"P2","required":{"routes":4,"stops":20,"sources":6,"dirBytes":28672},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
     {"sheet":"empty-throne-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":13,"stops":104,"passages":0,"sources":170,"relief":0,"survey":false,"events":101,"tracks":4,"links":11,"structures":0,"spec":0,"dirBytes":136842},"weak":[],"group":"empty-throne","origin":"new","status":"pass","priority":"P2","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40],"sources":6},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
-    {"sheet":"faerie-queene","chart":"elevation","archetype":"elevation","metrics":{"routes":5,"stops":19,"passages":12,"sources":6,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":282,"spec":0,"dirBytes":84227},"weak":[],"group":"faerie-queene","origin":"new","status":"thin","priority":"P1","required":{"structures":350,"routes":6,"stops":30,"passages":15,"sources":5},"depthScore":0.8144761904761906,"band":"belowP25","deficits":["structures: 282 < 350","routes: 5 < 6","stops: 19 < 30","passages: 12 < 15","dirBytes: 84227 < historical p25 203295"]},
-    {"sheet":"faerie-queene-endings","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":4,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":44,"dirBytes":47054,"claims":11},"weak":[],"group":"faerie-queene","origin":"new","status":"thin","priority":"P1","required":{"spec":50,"sources":4},"depthScore":0.94,"band":"atOrAboveP25","deficits":["spec: 44 < 50"]},
-    {"sheet":"faerie-queene-kin","chart":"genealogy","archetype":"genealogy","metrics":{"routes":3,"stops":10,"passages":0,"sources":4,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":0,"dirBytes":12501,"nodes":11,"unions":2,"houses":4,"edges":7},"weak":[],"group":"faerie-queene","origin":"new","status":"stub","priority":"P0","required":{"routes":4,"stops":20,"sources":6,"dirBytes":28672},"depthScore":0.5881667364211309,"band":"belowP10","deficits":["routes: 3 < 4","stops: 10 < 20","sources: 4 < 6","dirBytes: 12501 < 28672","dirBytes: 12501 < historical p25 40861"]},
-    {"sheet":"faerie-queene-timeline","chart":"timeline","archetype":"timeline:warp","metrics":{"routes":1,"stops":22,"passages":0,"sources":9,"relief":0,"survey":false,"events":22,"tracks":4,"links":2,"structures":0,"spec":0,"dirBytes":22751},"weak":[],"group":"faerie-queene","origin":"new","status":"stub","priority":"P0","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40],"sources":6},"depthScore":0.7671428571428571,"band":"belowP10","deficits":["events: 22 < 28","links: 2 < 4","routes: 1 < 5 and stops: 22 < 40","dirBytes: 22751 < historical p25 53907"]},
+    {"sheet":"faerie-queene","chart":"elevation","archetype":"elevation","metrics":{"routes":9,"stops":50,"passages":34,"sources":6,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":772,"spec":0,"dirBytes":217428},"weak":[],"group":"faerie-queene","origin":"new","status":"pass","priority":"P2","required":{"structures":350,"routes":6,"stops":30,"passages":15,"sources":5},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
+    {"sheet":"faerie-queene-endings","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":4,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":64,"dirBytes":50751,"claims":15},"weak":[],"group":"faerie-queene","origin":"new","status":"pass","priority":"P2","required":{"spec":50,"sources":4},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
+    {"sheet":"faerie-queene-kin","chart":"genealogy","archetype":"genealogy","metrics":{"routes":10,"stops":47,"passages":0,"sources":12,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":0,"dirBytes":45584,"nodes":24,"unions":5,"houses":6,"edges":16},"weak":[],"group":"faerie-queene","origin":"new","status":"pass","priority":"P2","required":{"routes":4,"stops":20,"sources":6,"dirBytes":28672},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
+    {"sheet":"faerie-queene-timeline","chart":"timeline","archetype":"timeline:warp","metrics":{"routes":9,"stops":76,"passages":0,"sources":44,"relief":0,"survey":false,"events":72,"tracks":12,"links":8,"structures":0,"spec":0,"dirBytes":100532},"weak":[],"group":"faerie-queene","origin":"new","status":"pass","priority":"P2","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40],"sources":6},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
     {"sheet":"final-architecture","chart":"stars","archetype":"stars","metrics":{"routes":15,"stops":64,"passages":49,"sources":13,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":0,"dirBytes":64905},"weak":[],"group":"final-architecture","origin":"new","status":"pass","priority":"P2","required":{"routes":10,"stops":45,"passages":15,"sources":6},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
     {"sheet":"final-architecture-signals","chart":"diagram","archetype":"diagram:board","metrics":{"routes":0,"stops":0,"passages":0,"sources":9,"relief":0,"survey":false,"events":0,"tracks":0,"links":0,"structures":0,"spec":58,"dirBytes":24904,"claims":20},"weak":[],"group":"final-architecture","origin":"new","status":"pass","priority":"P2","required":{"spec":50,"sources":4},"depthScore":1,"band":"atOrAboveP25","deficits":[]},
     {"sheet":"final-architecture-timeline","chart":"timeline","archetype":"timeline:chronicle","metrics":{"routes":13,"stops":104,"passages":0,"sources":15,"relief":0,"survey":false,"events":101,"tracks":3,"links":11,"structures":0,"spec":0,"dirBytes":84937},"weak":[],"group":"final-architecture","origin":"new","status":"pass","priority":"P2","required":{"events":28,"tracks":3,"links":4,"routesOrStops":[5,40],"sources":6},"depthScore":1,"band":"atOrAboveP25","deficits":[]},

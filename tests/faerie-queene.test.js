@@ -75,3 +75,31 @@ test("visits lead to cited passages, with separate references for each view", ()
     assert.ok(e.locator && e.refs.length && e.refs.every(i => time.geography.sources[i]));
   }
 });
+
+test("the six books lead to a separate trial and the unfinished prayer", () => {
+  const closes = ["service", "net", "absence", "warrant", "bark", "escape", "moon", "verdict", "rest"];
+  assert.deepEqual(closes, [...closes].sort((a, b) => events.get(a).order - events.get(b).order));
+  assert.equal(time.geography.events.at(-1).locator, "Mutabilitie VIII.1–2 · Unperfite");
+  assert.match(events.get("escape").note, /fate or human fault/);
+  assert.equal(events.get("silence").refs.length, 2);
+  assert.ok(events.get("foundling").t < events.get("belgard").t);
+  assert.ok(events.get("foundling").order > events.get("belgard").order);
+  const visited = new Set(time.books[0].routes.flatMap(route => route.visits.map(v => v.place)));
+  for (const e of events.values()) assert.ok(visited.has(e.name), e.id);
+});
+
+test("the shepherds foster the child of the secretly married pair", () => {
+  assert.deepEqual(kin.geography.unions.find(u => u.children?.includes("pastorella")).partners,
+    ["bellamour", "claribell"]);
+  const foster = kin.geography.edges.filter(e => e.kind === "foster" && e.to === "pastorella");
+  assert.deepEqual(foster.map(e => e.from), ["meliboe", "wife"]);
+  assert.ok(kin.geography.unions.every(u => !u.partners.includes("picteland")));
+});
+
+test("the six couples precede the wounded lady and the lion", () => {
+  const pairs = routes.find(r => r.name === "Six pairs in the masque").visits.slice(3);
+  assert.deepEqual(pairs.map(v => v.locator), ["III.xii.7–9", "III.xii.10–11", "III.xii.12–13",
+    "III.xii.14–15", "III.xii.16–17", "III.xii.18"]);
+  const train = routes.find(r => r.name === "Cupid’s train");
+  assert.deepEqual(train.stops.slice(0, 2), ["The lady", "The lion"]);
+});

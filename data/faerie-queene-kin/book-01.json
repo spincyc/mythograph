@@ -4,27 +4,473 @@
     "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_VI",
     "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-1",
     "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-12",
-    "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_XII#pageindex_590"
+    "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_XII#pageindex_590",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-5",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-6",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-7",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-8",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-9",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-10",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-11",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-12"
   ],
-  "limits": "The rows set blood relations beside the people who care for the children. They give no ages to the gods. III.vi supplies the family story and Amoret’s choice. The marriage comes from IV.i in the revised continuation.",
+  "limits": "The two families illustrate different outcomes of fostering. Each group uses its own generations. The gods have no assigned ages. The wedding comes from IV.i in the revised continuation. No marriage to a suitor or inheritance by Pastorella is assumed.",
   "routes": [
     {
       "name": "Amphisa’s line",
+      "note": "III.vi.4–10, 26–28 · A daughter of Faerie bears twins in the woods. The narrator names each child before he tells us how either came to be.",
       "stops": ["Amphisa", "Chrysogonee", "Belphoebe", "Amoret"],
       "refs": [0],
-      "note": "III.vi.4 · The sisters are twins. Belphoebe is born first."
+      "visits": [
+        {
+          "id": "sisters/amphisa",
+          "place": "Amphisa",
+          "label": "The Faerie grandmother",
+          "locator": "1590 · III.vi.4",
+          "refs": [0],
+          "note": "One stanza gives three generations in quick succession. The phrase about high birth belongs to the account of Amphisa, the twins’ grandmother."
+        },
+        {
+          "id": "sisters/chrysogonee",
+          "place": "Chrysogonee",
+          "label": "Twice asleep",
+          "locator": "1590 · III.vi.5–10, 26–27",
+          "refs": [0],
+          "note": "First sunlight reaches Chrysogonee as she sleeps after bathing. Nine months later sleep overtakes her in the wilderness and she bears the children unawares."
+        },
+        {
+          "id": "sisters/belphoebe",
+          "place": "Belphoebe",
+          "label": "The first child named",
+          "locator": "1590 · III.vi.1–4, 28",
+          "refs": [0],
+          "note": "The question that opens the canto concerns Belphoebe’s grace. Only after tracing her birth does Spenser explain how a goddess gave her a share of her own name."
+        },
+        {
+          "id": "sisters/amoret",
+          "place": "Amoret",
+          "label": "Second in birth",
+          "locator": "1590 · III.vi.4, 28, 51",
+          "refs": [0],
+          "note": "Amoretta shares the inheritance of grace with the elder twin. Venus names her for the love she has lost and takes her far from the nymph who will train her sister."
+        }
+      ]
+    },
+    {
+      "name": "What the nymph teaches",
+      "note": "III.v.25–39, III.vi.28 · A skill passes from the foster mother through her pupil to a stranger hurt in the ford.",
+      "stops": ["Phoebe", "A nymph", "Belphoebe", "Timias"],
+      "refs": [0, 4],
+      "visits": [
+        {
+          "id": "herbs/phoebe",
+          "place": "Phoebe",
+          "label": "The charge",
+          "locator": "1590 · III.vi.27–28",
+          "refs": [0],
+          "note": "Phoebe chooses a nymph to rear the child in maidenhood. The reader has already met that pupil in action, looking after a fallen squire."
+        },
+        {
+          "id": "herbs/nymph",
+          "place": "A nymph",
+          "label": "Knowledge of plants",
+          "locator": "III.v.32, 36",
+          "refs": [4],
+          "note": "Belphoebe calls herself a woodland nymph’s daughter. She knows where to look for a remedy because the nymph who nursed her taught her about herbs."
+        },
+        {
+          "id": "herbs/belphoebe",
+          "place": "Belphoebe",
+          "label": "A scarf for a bandage",
+          "locator": "III.v.31–33",
+          "refs": [4],
+          "note": "A pulse tells the huntress that the squire lives. She pounds a plant between stones, presses out its juice and wraps the wound. The narrator offers several possible plant names."
+        },
+        {
+          "id": "herbs/timias",
+          "place": "Timias",
+          "label": "The patient answers",
+          "locator": "III.v.25–26, 34–38",
+          "refs": [4],
+          "note": "Timias has survived three opponents only to collapse from loss of blood. He wakes to the sight of a bow and a golden quiver beside his rescuer and takes her for a heavenly being."
+        }
+      ]
     },
     {
       "name": "In the garden",
+      "note": "III.vi.28–29, 50–51 · The girl grows up alongside the daughter of the household. Their common education begins after the twins part.",
       "stops": ["Venus", "Psyche", "Amoret", "Pleasure"],
       "refs": [0],
-      "note": "III.vi.28–29, 50–51 · Venus brings the younger twin to the garden. Psyche raises her alongside Pleasure."
+      "visits": [
+        {
+          "id": "garden/venus",
+          "place": "Venus",
+          "label": "Another child to carry",
+          "locator": "1590 · III.vi.11–14, 26–29",
+          "refs": [0],
+          "note": "Venus leaves home in search of a runaway son. Court and city offer complaints about his arrows. A search of the forest brings her a baby instead."
+        },
+        {
+          "id": "garden/psyche",
+          "place": "Psyche",
+          "label": "A trusted foster mother",
+          "locator": "1590 · III.vi.50–51",
+          "refs": [0],
+          "note": "Venus once reviled Psyche. Now she trusts her with the child. The poem shifts from Psyche’s reconciliation with Cupid to her readiness to care for a second girl."
+        },
+        {
+          "id": "garden/amoret",
+          "place": "Amoret",
+          "label": "Lesson in love",
+          "locator": "1590 · III.vi.51–52",
+          "refs": [0],
+          "note": "The lesson prepares Amoret to enter the public world as an example to other women. At Faery court her own conduct promptly wins admirers."
+        },
+        {
+          "id": "garden/pleasure",
+          "place": "Pleasure",
+          "label": "Two sorts of kin",
+          "locator": "1590 · III.vi.50–51",
+          "refs": [0],
+          "note": "Pleasure is Cupid and Psyche’s child. With Psyche’s equal care for the fosterling, the garden gives Amoret a companion who shares her upbringing."
+        }
+      ]
+    },
+    {
+      "name": "The name of Adonis",
+      "note": "III.vi.29, 46–51 · Spenser places succession by changing form and the birth of a child together in the garden.",
+      "stops": ["Adonis", "Venus", "Cupid", "Psyche", "Pleasure"],
+      "refs": [0],
+      "visits": [
+        {
+          "id": "succession/adonis",
+          "place": "Adonis",
+          "label": "Perpetual succession",
+          "locator": "1590 · III.vi.46–48",
+          "refs": [0],
+          "note": "Adonis lies hidden among flowers, according to the account Spenser reports. Mortality need not end his power to generate forms. Change itself keeps that power alive."
+        },
+        {
+          "id": "succession/venus",
+          "place": "Venus",
+          "label": "A place kept safe",
+          "locator": "1590 · III.vi.29, 48",
+          "refs": [0],
+          "note": "The narrator hesitates between possible sites, yet gives the garden its lover’s name. Venus has shut the boar that once hurt Adonis in a cave under the mount."
+        },
+        {
+          "id": "succession/cupid",
+          "place": "Cupid",
+          "label": "When the arrows rest",
+          "locator": "1590 · III.vi.49–50",
+          "refs": [0],
+          "note": "At the end of his visits to the world Cupid lays down his darts to play with Adonis and Psyche. Here the god hunted by his mother appears as a father."
+        },
+        {
+          "id": "succession/psyche",
+          "place": "Psyche",
+          "label": "After exile",
+          "locator": "1590 · III.vi.50",
+          "refs": [0],
+          "note": "Psyche once suffered exclusion at Cupid’s hands. The birth of their daughter follows the account of how they came to live together again."
+        },
+        {
+          "id": "succession/pleasure",
+          "place": "Pleasure",
+          "label": "A child with a public name",
+          "locator": "1590 · III.vi.50–51",
+          "refs": [0],
+          "note": "The narrator twice names the daughter whose influence reaches gods and mortals alike. The next stanza gives her an intimate task as the new infant’s companion."
+        }
+      ]
     },
     {
       "name": "The wedding",
-      "stops": ["Amoret", "Scudamour"],
-      "refs": [0, 3, 2, 1],
-      "note": "III.vi.53, III.xii and IV.i.1–3 · Her choice endures in both endings. Only the revision leads to the account of their wedding."
+      "note": "III.vi.53, III.xii and IV.i.1–4 · Amoret’s choice endures in both endings. Only the revision leads to the account of her wedding.",
+      "stops": ["Amoret", "Scudamour", "Amoret", "Scudamour"],
+      "refs": [0, 3, 2, 1, 5],
+      "visits": [
+        {
+          "id": "wedding/amoret",
+          "place": "Amoret",
+          "label": "A choice at court",
+          "locator": "1590 · III.vi.52–53",
+          "refs": [0],
+          "note": "Many admire her. She binds herself to one knight alone. The close of the episode looks ahead to an enemy who will try to force her to abandon that choice."
+        },
+        {
+          "id": "wedding/scudamour",
+          "place": "Scudamour",
+          "label": "Two answers at the porch",
+          "locator": "1590 · III.xii, leaves 590–591 · Revised III.xii.44–45",
+          "refs": [3, 2],
+          "note": "In the first ending he rises and embraces Amoret. In the revision he fears Britomart dead and has already consulted her squire about going for help."
+        },
+        {
+          "id": "wedding/feast",
+          "place": "Amoret",
+          "label": "A bride for one day",
+          "locator": "IV.i.2–4",
+          "refs": [1],
+          "note": "The new book discloses how Busyran used a performance at the feast to remove the bride. Seven months of captivity separate that day from Britomart’s intervention."
+        },
+        {
+          "id": "wedding/search",
+          "place": "Scudamour",
+          "label": "The question after the duel",
+          "locator": "IV.vi.28, 34–37, 46",
+          "refs": [5],
+          "note": "Jealousy subsides when Scudamour learns who the armoured stranger is. Britomart can tell him about a halt in the shade and waking alone. Together they go in search of his wife."
+        }
+      ]
+    },
+    {
+      "name": "The sisters at the hunt",
+      "note": "IV.vii.23–47, IV.viii.6–22 · Belphoebe questions the squire’s faith. Neither sister speaks of their shared descent.",
+      "stops": ["Amoret", "Timias", "Belphoebe", "Arthur", "Timias", "Amoret"],
+      "refs": [6, 7],
+      "visits": [
+        {
+          "id": "doubt/amoret",
+          "place": "Amoret",
+          "label": "A human shield",
+          "locator": "IV.vii.24–27, 35",
+          "refs": [6],
+          "note": "Her pursuer holds Amoret between himself and Timias’s spear. Some of her hurts come from the very hand trying to rescue her."
+        },
+        {
+          "id": "doubt/timias",
+          "place": "Timias",
+          "label": "An interrupted pursuit",
+          "locator": "IV.vii.29–35",
+          "refs": [6],
+          "note": "As Belphoebe pursues the fleeing captor, Timias turns to the injured woman. He wipes her eyes and kisses them. This is what Belphoebe sees on her return."
+        },
+        {
+          "id": "doubt/belphoebe",
+          "place": "Belphoebe",
+          "label": "One question",
+          "locator": "IV.vii.35–37",
+          "refs": [6],
+          "note": "The arrow that killed the captor nearly serves the huntress again. She stays her hand, challenges Timias’s fidelity and flees before he can explain."
+        },
+        {
+          "id": "doubt/arthur",
+          "place": "Arthur",
+          "label": "A name on the trees",
+          "locator": "IV.vii.42–46",
+          "refs": [6],
+          "note": "Arthur finds a man silently bowing to him in a lonely glade. The prince can read Belphoebe’s name carved on the trees but fails to recognise his squire."
+        },
+        {
+          "id": "doubt/ruby",
+          "place": "Timias",
+          "label": "A ruby and a voice",
+          "locator": "IV.viii.6–12, 16–17",
+          "refs": [7],
+          "note": "A dove carries the heart-shaped jewel back to Belphoebe and draws her after it. She first pities a stranger. When he speaks she relents and receives him again."
+        },
+        {
+          "id": "doubt/remedy",
+          "place": "Amoret",
+          "label": "The prince’s remedy",
+          "locator": "IV.viii.18–22",
+          "refs": [7],
+          "note": "Arthur is still looking for his squire when he finds the wounded Amoret. A few drops restore her strength. He gives the women his mount and walks beside them."
+        }
+      ]
+    },
+    {
+      "name": "Who inherits the islands?",
+      "note": "VI.xii.3–10 · The match arranged by Claribell’s father fails. The estate eventually goes to the couple he locked away.",
+      "stops": ["Lord of Many Isles", "Prince of Picteland", "Claribell", "Bellamour"],
+      "refs": [11],
+      "visits": [
+        {
+          "id": "estate/islands",
+          "place": "Lord of Many Isles",
+          "label": "A neighbouring alliance",
+          "locator": "VI.xii.4",
+          "refs": [11],
+          "note": "Great wealth and power give Claribell’s father the means to propose a marriage abroad. Geography enters his calculation with the proximity of Picteland."
+        },
+        {
+          "id": "estate/picteland",
+          "place": "Prince of Picteland",
+          "label": "The intended prince",
+          "locator": "VI.xii.4–5",
+          "refs": [11],
+          "note": "The account gives no wedding to the prince. Before her father can secure this alliance, Claribell has already given her heart to Bellamour."
+        },
+        {
+          "id": "estate/claribell",
+          "place": "Claribell",
+          "label": "A marriage known to few",
+          "locator": "VI.xii.5–6",
+          "refs": [11],
+          "note": "Once her father discovers the secret, he keeps the spouses apart in a dungeon. Claribell must conceal even the birth of her daughter."
+        },
+        {
+          "id": "estate/bellamour",
+          "place": "Bellamour",
+          "label": "Prisoners become heirs",
+          "locator": "VI.xii.6, 10",
+          "refs": [11],
+          "note": "The narrator cannot say whether gifts or favour won access to his wife. Her father’s death ends the confinement and leaves the whole estate to the couple."
+        }
+      ]
+    },
+    {
+      "name": "Who names the child?",
+      "note": "VI.ix.14–16, VI.xii.6–9, 18 · A child believed to be the shepherd’s daughter has passed between two households.",
+      "stops": ["Claribell", "Melissa", "Meliboe", "Meliboe’s wife", "Pastorella"],
+      "refs": [11, 8],
+      "visits": [
+        {
+          "id": "foundling/claribell",
+          "place": "Claribell",
+          "label": "An order to foster",
+          "locator": "VI.xii.6",
+          "refs": [11],
+          "note": "Fearing what her father will do, Claribell gives the newborn to her handmaid with instructions to arrange for care away from the prison."
+        },
+        {
+          "id": "foundling/melissa",
+          "place": "Melissa",
+          "label": "Behind the bushes",
+          "locator": "VI.xii.7–8, 14–15",
+          "refs": [11],
+          "note": "She opens the bundle, sees a purple mark like an unfolding rose and wraps the infant up again. From cover she watches to see who will answer the cries."
+        },
+        {
+          "id": "foundling/meliboe",
+          "place": "Meliboe",
+          "label": "The shepherd’s mantle",
+          "locator": "VI.ix.14–16 · VI.xii.9",
+          "refs": [8, 11],
+          "note": "The shepherd goes towards the noise, uncovers the baby and carries her home in his mantle. Earlier in the poem the reader knew only that he had found her in the field."
+        },
+        {
+          "id": "foundling/wife",
+          "place": "Meliboe’s wife",
+          "label": "A second naming",
+          "locator": "VI.xii.9, 18",
+          "refs": [11],
+          "note": "The shepherd’s wife nurses and names her. In Melissa’s account Claribell too once named her daughter after the rose. The passage leaves that first name unstated."
+        },
+        {
+          "id": "foundling/pastorella",
+          "place": "Pastorella",
+          "label": "What everyone believes",
+          "locator": "VI.ix.14, 16–18",
+          "refs": [8],
+          "note": "Even the girl thinks herself Meliboe’s daughter. She tends her little flock and waits on the guest her father has invited to the cottage."
+        }
+      ]
+    },
+    {
+      "name": "From rival to guide",
+      "note": "VI.ix–xi · Coridon competes with the stranger for Pastorella, then leads him to the place of her captivity.",
+      "stops": ["Coridon", "Calidore", "Pastorella", "Meliboe", "Coridon", "Calidore"],
+      "refs": [8, 9, 10],
+      "visits": [
+        {
+          "id": "contest/coridon",
+          "place": "Coridon",
+          "label": "Gifts refused",
+          "locator": "VI.ix.38–40",
+          "refs": [8],
+          "note": "The shepherd fears a newcomer will reap the reward of his long courtship. Gifts of little birds and squirrels bring no change in Pastorella’s affections."
+        },
+        {
+          "id": "contest/calidore",
+          "place": "Calidore",
+          "label": "Two garlands",
+          "locator": "VI.ix.41–44",
+          "refs": [8],
+          "note": "He yields the lead in the dance and gives Coridon the flower garland. After throwing his rival in a wrestling match he passes him the oak crown as well."
+        },
+        {
+          "id": "contest/pastorella",
+          "place": "Pastorella",
+          "label": "The tiger",
+          "locator": "VI.x.34–37",
+          "refs": [9],
+          "note": "While they gather strawberries a tiger rushes at her. Coridon turns and runs. Calidore fights with a shepherd’s hook. Pastorella now openly favours him."
+        },
+        {
+          "id": "contest/meliboe",
+          "place": "Meliboe",
+          "label": "The flock and household lost",
+          "locator": "VI.x.39–43 · VI.xi.18",
+          "refs": [9, 10],
+          "note": "The brigands strike while Calidore is hunting. They carry away Meliboe’s people and flocks. Both foster parents die when the captors quarrel."
+        },
+        {
+          "id": "contest/guide",
+          "place": "Coridon",
+          "label": "The way back",
+          "locator": "VI.xi.27–35, 41",
+          "refs": [10],
+          "note": "Having escaped the killing, Coridon reluctantly agrees to guide Calidore. The two men learn together that Coridon was mistaken about Pastorella’s death."
+        },
+        {
+          "id": "contest/flocks",
+          "place": "Calidore",
+          "label": "The flocks restored",
+          "locator": "VI.xi.51",
+          "refs": [10],
+          "note": "Calidore reserves the best spoils for Pastorella and gives Coridon the flocks stolen from Meliboe and his wife. The rival leaves the episode with an unexpected charge."
+        }
+      ]
+    },
+    {
+      "name": "Recognition at Belgard",
+      "note": "VI.xii.11–22 · A host’s kindness turns into a family reunion after the guest who brought the girl has gone.",
+      "stops": ["Calidore", "Melissa", "Pastorella", "Claribell", "Bellamour"],
+      "refs": [11],
+      "visits": [
+        {
+          "id": "rose/calidore",
+          "place": "Calidore",
+          "label": "An old acquaintance",
+          "locator": "VI.xii.3, 11–13",
+          "refs": [11],
+          "note": "Bellamour remembers Calidore’s prowess in the field. Once the visitor sees Pastorella recovering he entrusts her to Claribell and resumes the hunt for the Beast."
+        },
+        {
+          "id": "rose/melissa",
+          "place": "Melissa",
+          "label": "A morning discovery",
+          "locator": "VI.xii.14–17",
+          "refs": [11],
+          "note": "Claribell sets her handmaid to attend the guest. While dressing her, Melissa sees again the same rose she saw before leaving the child in the field."
+        },
+        {
+          "id": "rose/pastorella",
+          "place": "Pastorella",
+          "label": "Other signs",
+          "locator": "VI.xii.18",
+          "refs": [11],
+          "note": "The rose is only the first of Melissa’s proofs. She asks Claribell to consider the girl’s looks, complexion and age together."
+        },
+        {
+          "id": "rose/claribell",
+          "place": "Claribell",
+          "label": "Checking the years",
+          "locator": "VI.xii.19–21",
+          "refs": [11],
+          "note": "An embrace follows the sight of the rose. Claribell then asks about the past, matching the times and circumstances before embracing her daughter again."
+        },
+        {
+          "id": "rose/bellamour",
+          "place": "Bellamour",
+          "label": "Acknowledgement",
+          "locator": "VI.xii.22",
+          "refs": [11],
+          "note": "Claribell runs to report her discovery. Her husband acknowledges Pastorella as his child. The narrator leaves the family together to pick up Calidore’s pursuit."
+        }
+      ]
     }
   ]
 }

@@ -1,17 +1,27 @@
 {
   "chart": "genealogy",
-  "note": "Amoret at the pillar has two family stories. Follow Chrysogonee to both daughters. Then follow the dotted lines to see who raised each child. Psyche’s daughter Pleasure grows up alongside Amoret.",
+  "note": "Above, the sisters grow up apart. A nymph’s knowledge passes to Belphoebe, while Psyche teaches Amoret beside her own daughter. Below, the two accounts of a shepherd’s foundling meet at Belgard. Dotted ties trace care outside the birth family.",
   "sources": [
     "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_VI",
     "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-1",
     "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-12",
-    "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_XII#pageindex_590"
+    "https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_XII#pageindex_590",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-5",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-6",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-7",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-8",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-9",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-10",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-11",
+    "https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-6-12"
   ],
   "houses": [
     { "id": "forest", "name": "Phoebe’s care", "color": "#216361" },
     { "id": "sisters", "name": "Amphisa’s line", "color": "#592d45" },
     { "id": "garden", "name": "Garden of Adonis", "color": "#905621" },
-    { "id": "vow", "name": "Marriage", "color": "#344967" }
+    { "id": "vow", "name": "Marriage", "color": "#344967" },
+    { "id": "islands", "name": "Belgard", "color": "#a3433a" },
+    { "id": "fold", "name": "Shepherds", "color": "#30595d" }
   ],
   "bands": [
     {
@@ -19,8 +29,8 @@
       "label": "Goddesses and grandmother",
       "left": 24,
       "right": 1376,
-      "top": 175,
-      "bottom": 311,
+      "top": 102,
+      "bottom": 200,
       "kind": "generation"
     },
     {
@@ -28,8 +38,8 @@
       "label": "Carers and kin",
       "left": 24,
       "right": 1376,
-      "top": 393,
-      "bottom": 529,
+      "top": 236,
+      "bottom": 334,
       "kind": "generation"
     },
     {
@@ -37,8 +47,35 @@
       "label": "Twins and companions",
       "left": 24,
       "right": 1376,
-      "top": 607,
-      "bottom": 743,
+      "top": 370,
+      "bottom": 468,
+      "kind": "generation"
+    },
+    {
+      "id": "row-3",
+      "label": "The planned match",
+      "left": 24,
+      "right": 1376,
+      "top": 530,
+      "bottom": 628,
+      "kind": "generation"
+    },
+    {
+      "id": "row-4",
+      "label": "Two households",
+      "left": 24,
+      "right": 1376,
+      "top": 665,
+      "bottom": 763,
+      "kind": "generation"
+    },
+    {
+      "id": "row-5",
+      "label": "Daughter and suitors",
+      "left": 24,
+      "right": 1376,
+      "top": 800,
+      "bottom": 898,
       "kind": "generation"
     }
   ],
@@ -47,15 +84,15 @@
       "id": "phoebe",
       "name": "Phoebe",
       "epithet": "Names Belphoebe",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "forest",
       "locator": "1590 · III.vi.26–28",
       "refs": [0],
       "note": "The goddess and Venus find the twins while looking for the missing god of love. Phoebe gives the elder child to a nymph.",
       "kind": "god",
-      "at": [188, 243],
+      "at": [431.5, 151],
       "generation": 0,
       "eraOrders": [1]
     },
@@ -63,15 +100,15 @@
       "id": "amphisa",
       "name": "Amphisa",
       "epithet": "Of Faerie descent",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "sisters",
       "locator": "1590 · III.vi.4",
       "refs": [0],
       "note": "In the midst of Belphoebe’s story Spenser reaches back another generation to name Chrysogonee’s mother.",
       "major": true,
-      "at": [519, 243],
+      "at": [691.5, 151],
       "generation": 0,
       "eraOrders": [0]
     },
@@ -79,46 +116,76 @@
       "id": "venus",
       "name": "Venus",
       "epithet": "Seeks her son",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "garden",
       "locator": "1590 · III.vi.26–29, 50–51",
       "refs": [0],
       "note": "Searching for Cupid, Venus takes the younger twin to the Garden of Adonis. There she gives the infant into Psyche’s care.",
       "kind": "god",
-      "at": [1212, 243],
+      "at": [993.5, 151],
       "generation": 0,
       "eraOrders": [1]
+    },
+    {
+      "id": "adonis",
+      "name": "Adonis",
+      "epithet": "Hidden in flowers",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "garden",
+      "locator": "1590 · III.vi.46–49",
+      "refs": [0],
+      "note": "The voice hesitates over reports that Venus hides her lover here. Adonis can die and yet persist by succession through changing forms. Cupid plays with him when he lays his darts aside.",
+      "at": [1228.5, 151],
+      "generation": 0,
+      "eraOrders": [1]
+    },
+    {
+      "id": "arthur",
+      "name": "Arthur",
+      "epithet": "Seeks his squire",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "forest",
+      "locator": "III.v.12 · IV.vii.42–46",
+      "refs": [4, 6],
+      "note": "The prince knows his squire for his loyalty. When he finds him after a long separation, the wasting effects of grief make Timias unrecognisable even to Arthur.",
+      "at": [171.5, 285],
+      "generation": 1,
+      "eraOrders": [3]
     },
     {
       "id": "nymph",
       "name": "A nymph",
       "epithet": "Belphoebe’s fosterer",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "forest",
       "locator": "1590 · III.vi.28",
       "refs": [0],
       "note": "Phoebe chooses a nymph to raise the child in maidenhood. The stanza leaves her unnamed.",
-      "at": [188, 461],
+      "at": [431.5, 285],
       "generation": 1,
-      "eraOrders": [1]
+      "eraOrders": [1, 3]
     },
     {
       "id": "chrysogonee",
       "name": "Chrysogonee",
       "epithet": "Bears the twins",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "sisters",
       "locator": "1590 · III.vi.4–6, 26–27",
       "refs": [0],
       "note": "Chrysogonee gives birth in her sleep. When the goddesses find her they decide to carry off the infants without waking her.",
       "solid": true,
-      "at": [519, 461],
+      "at": [691.5, 285],
       "generation": 1,
       "eraOrders": [0, 1]
     },
@@ -126,15 +193,15 @@
       "id": "psyche",
       "name": "Psyche",
       "epithet": "Raises two girls",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "garden",
       "locator": "1590 · III.vi.50–51",
       "refs": [0],
       "note": "Psyche shows the child entrusted to her the same care as her own daughter, Pleasure. She makes them companions.",
       "major": true,
-      "at": [958, 461],
+      "at": [993.5, 285],
       "generation": 1,
       "eraOrders": [1]
     },
@@ -142,48 +209,63 @@
       "id": "cupid",
       "name": "Cupid",
       "epithet": "Venus’s son",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "garden",
       "locator": "1590 · III.vi.49–50",
       "refs": [0],
       "note": "The winged boy and Psyche are reconciled. Spenser names their daughter Pleasure.",
       "kind": "god",
-      "at": [1212, 461],
+      "at": [1228.5, 285],
       "generation": 1,
       "eraOrders": [1]
+    },
+    {
+      "id": "timias",
+      "name": "Timias",
+      "epithet": "Arthur’s squire",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "forest",
+      "locator": "III.v.25–39 · IV.vii.23–26, 35–37 · IV.viii.6–17",
+      "refs": [4, 6, 7],
+      "note": "Saved by Belphoebe at the ford, he goes hunting with her. When she sees him nursing Amoret’s wounds she questions his fidelity. Only after a dove carries the ruby back to her does Belphoebe relent.",
+      "at": [176.5, 419],
+      "generation": 2,
+      "eraOrders": [3]
     },
     {
       "id": "belphoebe",
       "name": "Belphoebe",
       "epithet": "Elder twin",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "sisters",
       "locator": "1590 · III.vi.4, 28",
       "refs": [0],
       "note": "The story begins by asking how a child of the forest came by such grace. The answer brings her twin into view.",
       "solid": true,
-      "at": [248.3, 675],
+      "at": [436.5, 419],
       "generation": 2,
-      "eraOrders": [0, 1]
+      "eraOrders": [0, 1, 3]
     },
     {
       "id": "amoret",
       "name": "Amoret",
       "epithet": "Younger twin",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "sisters",
       "locator": "1590 · III.vi.4, 28–29, 51–53",
       "refs": [0],
       "note": "Called Amoretta in the birth story, she grows up beside Pleasure. At court she gives her love to Scudamour.",
       "solid": true,
       "aliases": ["Amoretta"],
-      "at": [579.3, 675],
+      "at": [696.5, 419],
       "generation": 2,
       "eraOrders": [0, 1, 2]
     },
@@ -191,14 +273,14 @@
       "id": "scudamour",
       "name": "Scudamour",
       "epithet": "Amoret’s husband",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "vow",
-      "locator": "1590 · III.vi.53, III.xii · leaves 590–591 · Revised III.xii.44–45, IV.i.1–3",
-      "refs": [0, 3, 2, 1],
+      "locator": "1590 · III.vi.53, III.xii · leaves 590–591 · Revised III.xii.44–45, IV.i.1–3, IV.vi.34–37, 46",
+      "refs": [0, 3, 2, 1, 5],
       "note": "The 1590 ending gives the lovers their embrace. In the revision the knight has gone. Book IV looks back to their wedding and the abduction.",
-      "at": [833.3, 675],
+      "at": [931.5, 419],
       "generation": 2,
       "eraOrders": [2]
     },
@@ -206,16 +288,173 @@
       "id": "pleasure",
       "name": "Pleasure",
       "epithet": "Amoret’s companion",
-      "w": 196,
-      "h": 68,
-      "size": 18,
+      "w": 187,
+      "h": 61,
+      "size": 17,
       "house": "garden",
       "locator": "1590 · III.vi.50–51",
       "refs": [0],
       "note": "Psyche and Cupid’s daughter shares Amoret’s upbringing in the garden. Their common life begins after the twins have parted.",
-      "at": [1164.3, 675],
+      "at": [1191.5, 419],
       "generation": 2,
       "eraOrders": [1]
+    },
+    {
+      "id": "islands",
+      "name": "Lord of Many Isles",
+      "epithet": "Claribell’s father",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "islands",
+      "locator": "VI.xii.4–6, 10",
+      "refs": [11],
+      "note": "The Lord of Many Ilands tries to choose his daughter’s husband and jails the couple when he discovers their secret. His death leaves everything to the two prisoners.",
+      "aliases": ["Lord of Many Ilands"],
+      "major": true,
+      "at": [473.5, 579],
+      "generation": 3,
+      "eraOrders": [5]
+    },
+    {
+      "id": "picteland",
+      "name": "Prince of Picteland",
+      "epithet": "Proposed match",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "islands",
+      "locator": "VI.xii.4–5",
+      "refs": [11],
+      "note": "A neighbouring prince enters the family history only as the bridegroom Claribell’s father intends for her. Claribell already loves Bellamour.",
+      "at": [733.5, 579],
+      "generation": 3,
+      "eraOrders": [5]
+    },
+    {
+      "id": "melissa",
+      "name": "Melissa",
+      "epithet": "Remembers the rose",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "islands",
+      "locator": "VI.xii.6–9, 14–18",
+      "refs": [11],
+      "note": "Trusted with the infant, the handmaid hides near the place where she leaves the child. Years later she sees the same mark while dressing a young visitor and hurries to tell Claribell.",
+      "at": [993.5, 579],
+      "generation": 3,
+      "eraOrders": [5]
+    },
+    {
+      "id": "bellamour",
+      "name": "Bellamour",
+      "epithet": "Lord of Belgard",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "islands",
+      "locator": "VI.xii.3–6, 11, 22",
+      "refs": [11],
+      "note": "He finds means of visiting his wife in prison. Much later his old acquaintance Calidore brings home the child of those visits. Bellamour hears the news from Claribell and acknowledges Pastorella.",
+      "aliases": ["Bellamoure"],
+      "at": [498.5, 714],
+      "generation": 4,
+      "eraOrders": [5]
+    },
+    {
+      "id": "claribell",
+      "name": "Claribell",
+      "epithet": "Mother in prison",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "islands",
+      "locator": "VI.xii.4–8, 18–21",
+      "refs": [11],
+      "note": "She fears that her father would kill her baby. When Melissa brings news of the girl she thought dead, Claribell first sees the mark, then tests the story against the times of remembered events.",
+      "solid": true,
+      "at": [733.5, 714],
+      "generation": 4,
+      "eraOrders": [5]
+    },
+    {
+      "id": "meliboe",
+      "name": "Meliboe",
+      "epithet": "Finds the child",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "fold",
+      "locator": "VI.ix.14–16 · VI.xi.18 · VI.xii.9",
+      "refs": [8, 10, 11],
+      "note": "The old shepherd has no other child. Even Pastorella believes herself his daughter. His death in the brigands’ quarrel leaves the shepherd unable to tell her story.",
+      "aliases": ["Melibœe", "Melibee"],
+      "at": [993.5, 714],
+      "generation": 4,
+      "eraOrders": [4, 5]
+    },
+    {
+      "id": "wife",
+      "name": "Meliboe’s wife",
+      "epithet": "Nurses the foundling",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "fold",
+      "locator": "VI.ix.18 · VI.xi.18, 31 · VI.xii.9",
+      "refs": [8, 10, 11],
+      "note": "The shepherd brings home a child wrapped in his mantle. His wife nurses the girl as her own. Coridon reports the deaths of both foster parents to Calidore.",
+      "at": [1228.5, 714],
+      "generation": 4,
+      "eraOrders": [4, 5]
+    },
+    {
+      "id": "calidore",
+      "name": "Calidore",
+      "epithet": "Leads her home",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "fold",
+      "locator": "VI.x.34–37 · VI.xi.51 · VI.xii.3, 11–13",
+      "refs": [9, 10, 11],
+      "note": "Courting the shepherdess, he saves her from a tiger and later from the brigands. He leaves her with Claribell and resumes his own quest before the handmaid recognises her.",
+      "at": [470.2, 849],
+      "generation": 5,
+      "eraOrders": [4, 5]
+    },
+    {
+      "id": "pastorella",
+      "name": "Pastorella",
+      "epithet": "The rose mark",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "islands",
+      "locator": "VI.ix.14 · VI.xii.7–9, 15–22",
+      "refs": [8, 11],
+      "note": "The narrator tells us that the shepherd found her long before revealing her parentage. A mark shaped like an opening rose carries the memory of her birth from the field to Belgard.",
+      "solid": true,
+      "aliases": ["Pastorell"],
+      "at": [730.2, 849],
+      "generation": 5,
+      "eraOrders": [4, 5]
+    },
+    {
+      "id": "coridon",
+      "name": "Coridon",
+      "epithet": "Rival and guide",
+      "w": 187,
+      "h": 61,
+      "size": 17,
+      "house": "fold",
+      "locator": "VI.ix.38–44 · VI.xi.27, 35–37, 51",
+      "refs": [8, 10],
+      "note": "He resents the stranger competing for Pastorella. After the raid he guides Calidore to the island. Calidore entrusts him with the flocks taken from her foster parents.",
+      "at": [990.2, 849],
+      "generation": 5,
+      "eraOrders": [4]
     }
   ],
   "unions": [
@@ -224,8 +463,8 @@
       "children": ["pleasure"],
       "kind": "liaison",
       "note": "III.vi.50 · The lovers have a daughter named Pleasure.",
-      "at": [1085, 461],
-      "busY": 568
+      "at": [1111, 285],
+      "busY": 352
     },
     {
       "partners": ["amoret", "scudamour"],
@@ -233,7 +472,27 @@
       "weight": 4,
       "color": "#a3433a",
       "note": "IV.i.1–3 · The wedding feast is the occasion for Busyran’s trick.",
-      "at": [706.3, 675]
+      "at": [814, 419]
+    },
+    {
+      "partners": ["venus", "adonis"],
+      "kind": "liaison",
+      "note": "III.vi.46–48 · The garden bears the name of Venus’s beloved. No descent from him to Cupid is asserted here.",
+      "at": [1111, 151]
+    },
+    {
+      "partners": ["bellamour", "claribell"],
+      "children": ["pastorella"],
+      "kind": "secret",
+      "note": "VI.xii.5–6, 22 · The secret marriage precedes imprisonment and the birth of the child.",
+      "at": [616, 714],
+      "busY": 781.5
+    },
+    {
+      "partners": ["meliboe", "wife"],
+      "kind": "marriage",
+      "note": "VI.xii.9 · Both take in the abandoned baby.",
+      "at": [1111, 714]
     }
   ],
   "edges": [
@@ -268,6 +527,7 @@
       "from": "nymph",
       "to": "belphoebe",
       "kind": "foster",
+      "via": [[373,352]],
       "label": "Fosters",
       "pinLabel": true,
       "note": "III.vi.28 · A nymph brings up the elder girl."
@@ -279,6 +539,62 @@
       "label": "Fosters",
       "pinLabel": true,
       "note": "III.vi.51 · Psyche cares for Amoret and her own daughter alike."
+    },
+    {
+      "from": "arthur",
+      "to": "timias",
+      "kind": "bond",
+      "label": "Squire",
+      "pinLabel": true,
+      "note": "IV.vii.42–44 · Timias bows to Arthur even though Arthur fails to know him."
+    },
+    {
+      "from": "timias",
+      "to": "belphoebe",
+      "kind": "bond",
+      "note": "III.v.31–39 · IV.viii.16–17 · The huntress keeps him alive. After their quarrel she restores him to favour."
+    },
+    {
+      "from": "islands",
+      "to": "picteland",
+      "kind": "bond",
+      "note": "VI.xii.4 · Claribell’s father plans to marry his daughter to this neighbour."
+    },
+    {
+      "from": "islands",
+      "to": "claribell",
+      "kind": "parent",
+      "note": "VI.xii.4–5 · The rich lord has his daughter imprisoned."
+    },
+    {
+      "from": "claribell",
+      "to": "melissa",
+      "kind": "bond",
+      "note": "VI.xii.6, 14–17 · Claribell gives her handmaid charge of her baby."
+    },
+    {
+      "from": "meliboe",
+      "to": "pastorella",
+      "kind": "foster",
+      "note": "VI.ix.14–16 · VI.xii.9 · One shepherd finds and brings her home, his wife nurses her as their own."
+    },
+    {
+      "from": "wife",
+      "to": "pastorella",
+      "kind": "foster",
+      "note": "VI.ix.14–16 · VI.xii.9 · One shepherd finds and brings her home, his wife nurses her as their own."
+    },
+    {
+      "from": "calidore",
+      "to": "pastorella",
+      "kind": "bond",
+      "note": "VI.xii.11–13 · He takes leave of his love at Belgard before the recognition."
+    },
+    {
+      "from": "coridon",
+      "to": "pastorella",
+      "kind": "bond",
+      "note": "VI.ix.10, 38–40 · Coridon’s presents fail to win her affections."
     }
   ],
   "vignettes": [
@@ -288,10 +604,8 @@
       "refs": [0],
       "note": "Spenser opens with the forest where Belphoebe grew up, then leads the reader into the Garden of Adonis with Amoret.",
       "marks": [
-        { "at": [212, 75], "text": "The forest", "size": 26, "italic": true },
-        { "at": [212, 107], "text": "III.vi.1, 28", "size": 15, "italic": false },
-        { "at": [1188, 75], "text": "The Garden of Adonis", "size": 26, "italic": true },
-        { "at": [1188, 107], "text": "III.vi.29, 51", "size": 15, "italic": false }
+        { "at": [179, 70], "text": "The forest", "size": 21, "italic": true },
+        { "at": [1206, 70], "text": "The Garden of Adonis", "size": 21, "italic": true }
       ]
     },
     {
@@ -300,11 +614,11 @@
       "refs": [0],
       "note": "The twins share their birth. Amoret and Pleasure grow up together in the garden.",
       "marks": [
-        { "at": [700, 72], "text": "One birth, two households", "size": 37, "italic": false },
+        { "at": [700, 57], "text": "One birth, two households", "size": 30, "italic": false },
         {
-          "at": [700, 114],
-          "text": "Phoebe and Venus find the sleeping mother and take one child apiece.",
-          "size": 21,
+          "at": [700, 84],
+          "text": "III.vi   ·   Phoebe and Venus take one child apiece.",
+          "size": 17,
           "italic": true
         }
       ]
@@ -316,18 +630,49 @@
       "note": "Amoret grows up beside Pleasure, then chooses Scudamour. The later account places her loss at the wedding itself.",
       "marks": [
         {
-          "at": [700, 799],
-          "text": "Amoret grows up with Pleasure, far from her twin.",
-          "size": 24,
-          "italic": false
+          "at": [700, 484],
+          "text": "III.vi–IV.i   ·   Amoret chooses Scudamour. A wedding masque parts the pair.",
+          "size": 16,
+          "italic": true
+        }
+      ]
+    },
+    {
+      "name": "A sign remembered",
+      "locator": "VI.xii.7, 15–20",
+      "refs": [11],
+      "note": "The open petals recall the purple rose on the child’s breast. Melissa saw the mark in the field and sees it again at Belgard.",
+      "marks": [
+        { "at": [183, 581], "text": "A mark like a rose", "size": 21, "italic": true },
+        { "at": [183, 609], "text": "VI.xii.7, 15–20", "size": 14, "italic": false },
+        {
+          "path": "M183 685 C149 653 124 708 150 715 C108 733 166 767 182 739 C203 770 250 729 217 715 C246 686 195 659 183 685 Z",
+          "stroke": "#592d45",
+          "fill": "#d18b94",
+          "weight": 2
         },
         {
-          "at": [700, 839],
-          "text": "At court she chooses Scudamour. A wedding masque parts the bride and groom.",
-          "size": 19,
-          "italic": true
+          "path": "M183 725 C155 695 204 678 206 708 C212 732 160 744 158 711 C156 694 189 690 191 705 C197 724 166 721 176 707",
+          "stroke": "#592d45",
+          "weight": 2
         },
-        { "at": [700, 877], "text": "III.vi.51–53   ·   IV.i.1–3", "size": 14, "italic": false }
+        { "at": [183, 839], "text": "Melissa sees it twice", "size": 18, "italic": false },
+        { "at": [183, 866], "text": "Claribell checks the years", "size": 16, "italic": true }
+      ]
+    },
+    {
+      "name": "The child in the field",
+      "locator": "VI.ix.14 · VI.xii.6–10, 15–22",
+      "refs": [8, 11],
+      "note": "Here the poem lets a child know both sets of parents. The mark remembered by Melissa joins the two accounts of her infancy.",
+      "marks": [
+        { "at": [700, 517], "text": "VI.xii   ·   A daughter returns to Belgard", "size": 23, "italic": false },
+        {
+          "at": [700, 920],
+          "text": "The shepherds have died. Melissa can still testify to the rose she saw on the infant’s breast.",
+          "size": 17,
+          "italic": true
+        }
       ]
     }
   ],
@@ -335,7 +680,10 @@
     "eras": [
       { "id": "birth", "order": 0, "label": "Birth", "dates": "III.vi.4–5" },
       { "id": "care", "order": 1, "label": "Foster care", "dates": "III.vi.26–29, 50–51" },
-      { "id": "court", "order": 2, "label": "Love at court", "dates": "III.vi.52–53" }
+      { "id": "court", "order": 2, "label": "Love at court", "dates": "III.vi.52–53" },
+      { "id": "mistake", "order": 3, "label": "The wounded squire", "dates": "III.v · IV.vii–viii" },
+      { "id": "fields", "order": 4, "label": "The shepherds", "dates": "VI.ix–xi" },
+      { "id": "recognition", "order": 5, "label": "Belgard", "dates": "VI.xii" }
     ]
   }
 }
