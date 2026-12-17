@@ -193,15 +193,18 @@ function directoryBytes(dir) {
 function measureAll(worlds, data) {
   return worlds.map(w => measure(w, directoryBytes(path.join(data, w.id))));
 }
-// Evaluate new maps before writing any shared registers. They have no
-// historical review yet, so this guard uses structural floors directly.
+// The same family p25 and structural floors apply before registration.
+// Keep p25 separate from depthScore so bytes cannot offset a missing layer.
+let registrationLimits;
 function checkNewMap(spec) {
   const [w] = compile({ spec, reliefTier: "none" }).worlds;
-  const { metrics, archetype, weak } = measure(w, directoryBytes(path.dirname(spec)));
-  const required = floors(archetype, metrics);
-  const { failed } = evaluate(metrics, required);
-  failed.push(...integrity(w, metrics, required), ...citationFailures(weak));
-  if (failed.length) throw Error("Depth check failed for " + w.id + " — " + failed.join(", "));
+  const row = measure(w, directoryBytes(path.dirname(spec)));
+  const required = floors(row.archetype, row.metrics);
+  const result = evaluate(row.metrics, required);
+  result.failed.push(...integrity(w, row.metrics, required));
+  registrationLimits ??= thresholds(read(referenceFile).sheets);
+  const { deficits } = classify(row, "new", registrationLimits[row.chart], result);
+  if (deficits.length) throw Error("Depth check failed for " + w.id + " — " + deficits.join(", "));
 }
 // Freeze the original IDs and the file sizes observed in the cold audit.
 // The two snapshots differ: some original directories were edited on main.

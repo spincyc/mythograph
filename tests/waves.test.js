@@ -103,6 +103,11 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   write("data/a/geography.json", { ...geography, sources: [geography.sources[0]],
     spec: geography.spec.map(mark => mark.refs ? { ...mark, refs: [0] } : mark) });
   assert.throws(() => merge(root, [a]), /Depth check failed for a .*sources: 1 < 4/);
+  // Passing the mark and source counts alone cannot admit an undersized board.
+  const spec = geography.spec.slice(0, 60).map(mark => mark.refs ? { ...mark, refs: [0] } : mark);
+  const small = { ...geography, sources: geography.sources.slice(0, 4), spec };
+  fs.writeFileSync(path.join(root, "data/a/geography.json"), JSON.stringify(small));
+  assert.throws(() => merge(root, [a]), /Depth check failed for a — dirBytes: \d+ < historical p25 23148$/);
   write("data/a/geography.json", geography);
   write("patches/a.json", a);
   write("incoming/b.json", b);
