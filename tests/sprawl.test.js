@@ -4,6 +4,16 @@ const { volumePlates } = require("../tools/volume-plates");
 const { plate } = require("../atlas/cartography");
 const companion = require("./companion");
 
+function checkTerrain(view, axis) {
+  const [divider] = view.geography.panels[axis];
+  for (const kind of ["coast", "lakes", "rivers", "ridges"]) {
+    const paths = view.land[kind];
+    assert.ok(paths.length, kind);
+    assert.ok(paths.every(path => path.every(([x, y]) => (axis === "x" ? x : y) <= divider)),
+      view.id + " extends " + kind + " into a sketch");
+  }
+}
+
 function item(view, address) {
   const [hash, query] = address.split("?");
   assert.equal(hash, "#" + view.id);
@@ -18,6 +28,14 @@ describe("The Sprawl trilogy", () => {
   const [board, crossings, time, family] = companion("sprawl", "sprawl", "sprawl-crossings", "sprawl-timeline", "sprawl-kin");
   const { events, links, sources } = time.geography;
   const event = id => events.find(e => e.id === id);
+
+  test("the projected terrain stops above the Chiba street and orbital approach", () => {
+    checkTerrain(crossings, "y");
+    const [x, y] = crossings.places.settlements["New Delhi"];
+    const headwaters = crossings.land.rivers.filter(([[a, b]]) => Math.hypot(a - x, b - y) < 45);
+    assert.ok(headwaters.some(line => line.at(-1)[0] < x), "Indus drains west of Delhi");
+    assert.ok(headwaters.some(line => line.at(-1)[0] > x), "Ganges drains east of Delhi");
+  });
 
   test("the relay opens on Case alone and the laugh has no fourth figure", () => {
     const relay = item(board, "#sprawl?item=relay");
@@ -90,6 +108,12 @@ describe("Burning Chrome", () => {
 
 describe("New Rose Hotel", () => {
   const [capsule, map] = companion("sprawl", "sprawl-hotel", "sprawl-escape");
+  test("the call is at the lakeside and the Japan scenes stay off the western map", () => {
+    checkTerrain(map, "x");
+    const [x, y] = map.places.settlements.Geneva;
+    assert.ok(map.land.lakes.some(lake => lake.some(([a, b]) => Math.hypot(a - x, b - y) < 2)));
+  });
+
   test("the Welshman phones Geneva, Fox meets the narrator and Sandii’s promise stays open", () => {
     assert.match(item(capsule, "#sprawl-hotel?item=call").note, /Welshman.*Vienna.*Geneva/);
     assert.match(item(capsule, "#sprawl-hotel?item=promise").note, /no account/);
