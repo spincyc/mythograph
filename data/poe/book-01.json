@@ -1,0 +1,50 @@
+{
+  "title": "The Murders in the Rue Morgue",
+  "limits": "The sailor describes the climb. The last descent is the narrator’s guess. The ape appears twice to show its swing into the fourth storey. The razor and the bodies show what the neighbours find later.",
+  "sources": ["https://www.gutenberg.org/cache/epub/2147/pg2147.txt"],
+  "routes": [
+    {
+      "name": "The Ourang-Outang",
+      "time": "The sailor’s account and the last paragraph",
+      "note": "A light catches the eye of the escaped Ourang-Outang. It climbs the rod and swings through the window over the bed. The key stays inside the locked door.",
+      "major": true,
+      "tint": "#be781e",
+      "stops": ["The lightning rod", "The shutter", "The back chamber", "The lightning rod"],
+      "visits": [
+        {
+          "id": "ape/ascent",
+          "place": "The lightning rod",
+          "label": "A light upstairs",
+          "locator": "The sailor’s account",
+          "note": "The sailor brings the Ourang-Outang from Borneo to Paris. It runs off with his razor and climbs the lightning rod. He follows until the window is on his left.",
+          "refs": [0]
+        },
+        {
+          "id": "ape/swing",
+          "place": "The shutter",
+          "label": "Two feet to reach",
+          "locator": "Dupin examines the windows",
+          "note": "The rod stands five and a half feet from the casement. The shutter swings back three and a half feet. The ape catches the lattice on its lower half and swings onto the headboard.",
+          "refs": [0]
+        },
+        {
+          "id": "ape/nail",
+          "place": "The back chamber",
+          "label": "The broken nail",
+          "locator": "Dupin examines the bedstead",
+          "note": "Both windows of the locked room were nailed. Dupin finds that one nail is broken, its head resting in the hole. The window opens and a spring catches it shut.",
+          "refs": [0]
+        },
+        {
+          "id": "ape/escape",
+          "place": "The lightning rod",
+          "label": "The way back",
+          "locator": "The Gazette and the narrator’s conclusion",
+          "note": "The ape pushes Camille head first up the chimney and throws Madame L’Espanaye into the yard. The neighbours find the roof trap nailed shut. The narrator thinks the ape escapes down the rod.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
+}

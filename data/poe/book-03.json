@@ -1,0 +1,93 @@
+{
+  "title": "The Fall of the House of Usher",
+  "limits": "The house reflects in the tarn. Its rooms and the turns of the stairs are guesses. Roderick says he can hear Madeline on the stair. His guest sees her at the threshold.",
+  "sources": ["https://www.gutenberg.org/cache/epub/2148/pg2148.txt"],
+  "routes": [
+    {
+      "name": "Madeline and the moon",
+      "major": true,
+      "tint": "#ad7716",
+      "time": "The last night",
+      "note": "Madeline rises from her coffin and falls dead on her brother. As their guest flees, light from the setting moon streams through a crack in the house and reaches him on the causeway.",
+      "refs": [0],
+      "stops": ["The vault", "The staircase", "The narrator’s room", "The fissure", "The causeway"],
+      "visits": [
+        {
+          "id": "usher/burial",
+          "place": "The vault",
+          "label": "A temporary burial",
+          "locator": "Temporary burial",
+          "note": "The guest helps Roderick carry the coffin below his bedroom and set it on trestles. As they look at Madeline’s face, he learns that she and Roderick are twins.",
+          "refs": [0]
+        },
+        {
+          "id": "usher/iron",
+          "place": "The staircase",
+          "label": "The sound of iron",
+          "locator": "The “Mad Trist” and Roderick’s confession",
+          "note": "As the guest reads the “Mad Trist” aloud he hears a strange grating sound. Roderick tells him it comes from the heavy iron door of the vault.",
+          "refs": [0]
+        },
+        {
+          "id": "usher/twins",
+          "place": "The narrator’s room",
+          "label": "The twins",
+          "locator": "End of the reading",
+          "note": "The twins die together in the guest’s room. The guest runs outside into the storm.",
+          "refs": [0]
+        },
+        {
+          "id": "moon/crack",
+          "place": "The fissure",
+          "label": "From roof to tarn",
+          "locator": "Arrival and flight",
+          "note": "At first the guest can barely see a zigzag crack running from the roof to the tarn. Now the setting moon shines through it.",
+          "refs": [0]
+        },
+        {
+          "id": "moon/flight",
+          "place": "The causeway",
+          "label": "A last look back",
+          "locator": "Closing paragraph",
+          "note": "The guest is crossing the short causeway when the light reaches him. As he looks back the fissure opens wide and the house falls into the tarn.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Madeline",
+      "time": "The burial and the seventh or eighth night",
+      "note": "The twins’ guest reads the “Mad Trist” aloud. At the clang of a shield Roderick tells him what they have been hearing. They have buried Madeline alive.",
+      "major": true,
+      "tint": "#b77815",
+      "stops": ["The vault", "The staircase", "The narrator’s room"],
+      "visits": [
+        {
+          "id": "madeline/coffin",
+          "place": "The vault",
+          "label": "Under the guest’s bed",
+          "locator": "Temporary burial",
+          "note": "Usher lays his sister in the vault under the narrator’s room. Copper covers the archway, the iron door and part of the floor. On the seventh or eighth night she comes back up the stairs.",
+          "refs": [0]
+        },
+        {
+          "id": "madeline/steps",
+          "place": "The staircase",
+          "label": "Footsteps",
+          "locator": "The “Mad Trist” and Roderick’s confession",
+          "note": "On his way to Roderick’s studio the guest meets the family physician on a stair. Now Roderick says he hears his sister on the stair. Nobody sees her climb.",
+          "refs": [0]
+        },
+        {
+          "id": "madeline/threshold",
+          "place": "The narrator’s room",
+          "label": "The doors open",
+          "locator": "End of the reading",
+          "note": "The wind throws the doors open. Madeline stands there in her shroud and then falls on her brother. Both die.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
+}

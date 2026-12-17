@@ -1,0 +1,74 @@
+{
+  "title": "The Masque of the Red Death",
+  "limits": "We look south, with east on the left. The steps stand for turns in the passage. The guests stand for a thousand. Prospero appears twice, first giving the order and then falling by the clock.",
+  "sources": ["https://www.gutenberg.org/cache/epub/2148/pg2148.txt"],
+  "routes": [
+    {
+      "name": "The masked figure",
+      "time": "The twelve strokes of midnight and the pursuit",
+      "note": "A stranger in a shroud passes within a yard of Prince Prospero. The guests draw back to the walls. The prince waits until the stranger reaches the violet room, then runs after him.",
+      "major": true,
+      "tint": "#9c6721",
+      "stops": ["Blue room", "Purple room", "Green room", "Orange room", "White room", "Violet room", "Black room"],
+      "visits": [
+        {
+          "id": "masque/command",
+          "place": "Blue room",
+          "label": "The order",
+          "locator": "The eastern room",
+          "note": "Prospero commands his guests to seize the stranger. Everyone hears him through the turns of the rooms. Nobody lays a hand on the figure.",
+          "refs": [0]
+        },
+        {
+          "id": "masque/purple",
+          "place": "Purple room",
+          "label": "Purple hangings",
+          "locator": "The suite and the pursuit",
+          "note": "The stranger walks into the second room at the same measured pace. The purple glass matches the hangings.",
+          "refs": [0]
+        },
+        {
+          "id": "masque/green",
+          "place": "Green room",
+          "label": "Two windows",
+          "locator": "The suite and the pursuit",
+          "note": "The third room is green throughout. On either side a narrow window gives onto a closed corridor.",
+          "refs": [0]
+        },
+        {
+          "id": "masque/orange",
+          "place": "Orange room",
+          "label": "Fire outside",
+          "locator": "The suite and the pursuit",
+          "note": "The stranger crosses into orange light. Outside each pane a brazier burns on a tripod. There are no lamps inside.",
+          "refs": [0]
+        },
+        {
+          "id": "masque/white",
+          "place": "White room",
+          "label": "A turn into white",
+          "locator": "The suite and the pursuit",
+          "note": "White glass lights the fifth room. Every twenty or thirty yards another turn cuts off the view.",
+          "refs": [0]
+        },
+        {
+          "id": "masque/violet",
+          "place": "Violet room",
+          "label": "The prince gives chase",
+          "locator": "The pursuit",
+          "note": "The figure reaches violet before Prospero starts after him. Dagger drawn, the prince runs alone through six rooms.",
+          "refs": [0]
+        },
+        {
+          "id": "masque/clock",
+          "place": "Black room",
+          "label": "An empty shroud",
+          "locator": "By the western wall",
+          "note": "Under scarlet panes the prince drops his dagger and falls on the black velvet carpet. The guests seize the figure by the ebony clock. There is nobody inside.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
+}

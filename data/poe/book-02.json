@@ -1,0 +1,34 @@
+{
+  "title": "The Purloined Letter",
+  "limits": "The two rooms belong to different houses in Paris. The Minister’s letter now bears a woman’s handwriting and a large black seal in place of a small red one. Dupin leaves his gold snuff-box on the writing-table on his first visit. On his return a man he pays fires a musket without a ball. The crowd scatters and the Minister looks out.",
+  "sources": ["https://www.gutenberg.org/cache/epub/2148/pg2148.txt"],
+  "routes": [
+    {
+      "name": "The letter",
+      "time": "Dupin’s two calls and the Prefect’s return",
+      "note": "The police probe chair cushions with long needles. Dupin spots the letter through dark spectacles and puts a copy in its place while the Minister turns to the window.",
+      "major": true,
+      "tint": "#286778",
+      "stops": ["The card-rack", "Dupin’s library"],
+      "visits": [
+        {
+          "id": "letter/seal",
+          "place": "The card-rack",
+          "label": "The black seal",
+          "locator": "Dupin’s first visit to D——",
+          "note": "A dirty blue ribbon hangs from a brass knob under the mantel. Above the visiting cards Dupin sees a letter nearly torn in two. Its folds tell him someone has turned it inside out and added a new address and black seal.",
+          "refs": [0]
+        },
+        {
+          "id": "letter/cheque",
+          "place": "Dupin’s library",
+          "label": "Fifty thousand francs",
+          "locator": "The Prefect’s second visit",
+          "note": "The narrator and Dupin smoke in the little library at 33 Rue Dunôt, Faubourg St. Germain. The Prefect signs a cheque for fifty thousand francs. Dupin hands him the original.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    }
+  ]
+}
