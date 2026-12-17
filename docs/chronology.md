@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 5,977 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,100 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1267 connections, including 226 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1289 connections, including 227 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -68,7 +68,7 @@ The reader’s **Links** view lets you inspect 1267 connections, including 226 j
 | [Inherent Vice](#inherent-vice) | clock | 1 book | 36 | 6 |
 | [A Brightness Long Ago](#a-brightness-long-ago) | warp · narrative | 1 book | 36 | 6 |
 | [A Song for Arbonne](#a-song-for-arbonne) | warp · narrative | 1 book | 85 | 9 |
-| [All the Seas of the World](#all-the-seas-of-the-world) | warp · narrative | 1 book | 36 | 6 |
+| [All the Seas of the World](#all-the-seas-of-the-world) | warp · narrative | 1 book | 91 | 12 |
 | [Anabasis](#anabasis) | chronicle | 1 book | 25 | 4 |
 | [Anathem](#anathem) | warp · narrative | 1 book | 30 | 1 |
 | [Argonautica](#argonautica) | chronicle | 1 book | 55 | 10 |
@@ -86,8 +86,8 @@ The reader’s **Links** view lets you inspect 1267 connections, including 226 j
 | [The Culture · Fellow travellers](#culture) | chronicle | 2 books | 15 | 6 |
 | [The Dandelion Dynasty](#dandelion-dynasty) | chronicle | 4 books | 20 | 9 |
 | [Don Quixote](#don-quixote) | chronicle | 2 parts | 25 | 5 |
-| [The Big U](#early-novels) | chronicle | 1 book | 44 | 11 |
-| [Zodiac](#early-novels-zodiac) | warp · narrative | 1 book | 59 | 7 |
+| [The Big U](#early-novels) | chronicle | 1 book | 80 | 21 |
+| [Zodiac](#early-novels-zodiac) | warp · narrative | 1 book | 79 | 10 |
 | [Echoes of the Fall](#echoes-of-the-fall) | chronicle | 2 books | 23 | 5 |
 | [Around the World in Eighty Days](#eighty-days) | chronicle | 1 book | 28 | 7 |
 | [Elder Race](#elder-race) | chronicle | 2 books | 23 | 7 |
@@ -153,7 +153,7 @@ The reader’s **Links** view lets you inspect 1267 connections, including 226 j
 | [The War of the Worlds](#war-worlds) | braid | 1 book | 15 | 2 |
 | [Water Margin](#water-margin) | chronicle | 1 book | 72 | 12 |
 | [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 15 | 3 |
-| [Written on the Dark](#written-on-the-dark) | braid | 1 book | 57 | 8 |
+| [Written on the Dark](#written-on-the-dark) | braid | 1 book | 69 | 11 |
 | [Ysabel](#ysabel) | chronicle | 1 book | 19 | 5 |
 | [The Decameron](#decameron) | clock | 1 book | 36 | 6 |
 | [The Diamond Age](#diamond-age) | chronicle | 1 book | 19 | 11 |
@@ -691,13 +691,13 @@ Height gives relative order. Childhood memories and the birth accounts share ban
 <a id="all-the-seas-of-the-world"></a>
 ## [All the Seas of the World](../data/all-the-seas-of-the-world-timeline/geography.json)
 
-The order of scenes in the Penguin ebook sample runs across the page. The vertical scale gives successive beats, including two tellings of the departure and of the discovery of the chain.
+Scenes run from left to right in reading order. Height gives a relative sequence, allowing a deep return to the previous year in V. Beyond the summer reunion, Raina’s and Elie’s later lives share a band whose internal order is unknown.
 
-Elie has the lamps lit when the boat is back. The wait for Ghazzali in Abeneven and the five days before the summons belong to different parts of the plan.
+The first spring journey takes the partners north. Fleet preparations continue into winter. The return from Tarouz ends in a summer ride. The chart enlarges the landing and audience to compare repeated moments.
 
-The scale measures sequence. Nadia recalls seeing Rafel on her first day in town. We cannot tell when she first reached her lodgings that day. The timing of Ghazzali’s walk relative to the alarm is approximate.
+The scale gives no elapsed durations. The timing of Ghazzali’s walk against the alarm is uncertain. The parallel encounters in Seressa and actions on the two coasts in XV–XVI follow the telling where there is no common clock.
 
-[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053>) · [Source 2](<https://sno-isle.overdrive.com/media/6510130>)
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053>) · [Source 2](<https://sno-isle.overdrive.com/media/6510130>) · [Source 3](<Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · Ibn Zukar weighs Gurçu’s claims and sees the chain>) · [Source 4](<Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter I · The third morning in the market and the collection bowl>) · [Source 5](<Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The scholar’s son in Almassar and the lesson on empires>) · [Source 6](<Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · From the great temple to the private door in the Palace of the Pearl>) · [Source 7](<Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · Keram’s accession, the audience and the dismissal of the vizier>) · [Source 8](<Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The autograph manuscript and the theft from Khatib>) · [Source 9](<Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The Diamond of the South and Ghazzali’s change of plan>) · [Source 10](<Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The robe, the empty chain and the order to the guards>) · [Source 11](<Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The disused shop and Nadia’s judgment of Ghazzali>) · [Source 12](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter III · The cabin bolt, the fatal dose and the decision to sail on>) · [Source 13](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter IV · Marsena, the brothers’ payment and Gaelle’s account of the boys>) · [Source 14](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter V · The captured diplomat, Lenia’s name and the visit to the Vidals>) · [Source 15](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter VI · The price of the diamond and the attempt to seize Tamir>) · [Source 16](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter VII · The coffin at the port and the manuscript in Rhodias>) · [Source 17](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter VIII · Ricci’s audience and Lenia’s way back to the boat>) · [Source 18](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter IX · The empty shore, Ciotto’s questions and the Daughters of Jad>) · [Source 19](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter X · The spring festival attack in Firenta and the voice in the sanctuary>) · [Source 20](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XI · Leora’s window, Carlo’s gate and the inscriptions in the olive grove>) · [Source 21](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XII · Folco’s commission, Corinna’s letter and Rafel’s request to Sardi>) · [Source 22](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XIII · The Vidal share and the message from Asharias at the hunting lodge>) · [Source 23](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XIV · The fire at the Arsenal and the insurance on the carrack>) · [Source 24](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XV · The departure, two letters for Marsena and the march from Abeneven>) · [Source 25](<Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XVI · The ruins, the harbour tower, the open gates and the summer ride>)
 
 <a id="anabasis"></a>
 ## [Anabasis](../data/anabasis-timeline/geography.json)
@@ -879,7 +879,7 @@ The positions give the sequence of disclosures. They cannot date the events in F
 <a id="early-novels"></a>
 ## [The Big U](../data/early-novels-timeline/geography.json)
 
-The scenes follow the order of telling. The February section reports a January resignation and carries the strike through March. The April account looks back to Virgil’s challenge on March 31.
+The opening account of the stereo wars anticipates mid-September. Bud then starts the semester again at registration. The February section reports a January resignation and carries the strike through March. The April account looks back to Virgil’s challenge on March 31.
 
 Follow Sarah from E12S to the microphone or descend with Virgil. As students learn to bypass the controls that thwart Casimir, they also learn how to empty the building.
 
@@ -892,9 +892,9 @@ Spacing counts passages. The roof description dates no sighting by Casimir. The 
 
 Read left to right. Height gives the period being discussed. The lowest band includes all memories earlier than yesterday, including the 1956 photograph. The first mention of New Jersey is a plan.
 
-Follow the first three drops after New Jersey. The barge takes Taylor back to Alison. A photograph raises a question about old transformers. At Biotronics he puts the two clues together.
+Follow the long drops after New Jersey. The barge recalls the storm. A photograph shows new transformers. By the time Taylor gets to Biotronics he has an idea about the old ones.
 
-Grooten’s story appeared a day before the diversion. Its position just below that trip marks a short recollection. The phone book and the abandoned van send Taylor back to his opening day.
+Grooten’s story predates the diversion by a day. Taylor recalls the red scrap after the second survey. Both short drops stay close to the events they qualify. The phone book and the abandoned van send Taylor back to his opening day.
 
 [Source 1](<https://groveatlantic.com/book/zodiac/>) · [Source 3](<Neal Stephenson, Zodiac (1988) · Chapters 6–8 · the diversion, Tom’s survey and the hardware store>) · [Source 5](<Neal Stephenson, Zodiac (1988) · Chapter 12 · the drilling expedition to Spectacle Island>) · [Source 6](<Neal Stephenson, Zodiac (1988) · Chapters 14–16 · the barge clipping, Tanya’s lab and repeat sampling>) · [Source 8](<Neal Stephenson, Zodiac (1988) · Chapter 20 · the 1956 Globe photograph and the Biotronics meeting>)
 
@@ -1253,7 +1253,7 @@ Satan crosses Chaos without a road in Book II and returns by the causeway in X.4
 
 The steps give order alone. The pause at the lake, creation and Adam’s earliest memory share a broad interval. The poem leaves the relation between human and heavenly days open. Shared heights in Book X group the aftermath without fixing the hour of each scene.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/26/pg26.txt>) · [Source 2](<John Milton, Paradise Lost, Gutenberg 26, I.44–58, 752–798 · Nine equivalents of day and night, then the summons>) · [Source 3](<John Milton, Paradise Lost, Gutenberg 26, II.426–472, 871–889, 959–1055 · The choice of traveller and the forecast inside the flight>) · [Source 4](<John Milton, Paradise Lost, Gutenberg 26, III.57–80, 212–250, 419–431, 723–743 · A view from Heaven, an offer and the descent from the sun>) · [Source 5](<John Milton, Paradise Lost, Gutenberg 26, IV.172–183, 340–346, 555–575, 788–820, 1008–1015 · Uriel’s warning and the night watch>) · [Source 6](<John Milton, Paradise Lost, Gutenberg 26, V.26–95, 219–246, 550–569, 601–615, 896–907 · Eve’s dream and Raphael’s account of revolt>) · [Source 7](<John Milton, Paradise Lost, Gutenberg 26, VI.570–606, 650–667, 710–722, 871–879 · The weapons, the Son’s commission and the descent>) · [Source 8](<John Milton, Paradise Lost, Gutenberg 26, VII.216–243, 581–594 · The compasses and seventh evening>) · [Source 9](<John Milton, Paradise Lost, Gutenberg 26, VIII.250–266, 458–499 · Adam’s memories of his own and Eve’s beginnings>) · [Source 10](<John Milton, Paradise Lost, Gutenberg 26, IX.53–75, 179–191, 374–388, 780–787, 996–1004 · The return, separation and two acts of eating>) · [Source 11](<John Milton, Paradise Lost, Gutenberg 26, X.96–113, 175–209, 230–273, 301–350, 410–420, 504–521, 709–715, 1097–1104 · Sentences, bridge and aftermath>) · [Source 12](<John Milton, Paradise Lost, Gutenberg 26, XI.14–36, 370–380, 429–467, 735–745, 842–867 · The intercession and Michael’s visions>) · [Source 13](<John Milton, Paradise Lost, Gutenberg 26, XII.1–12, 145–155, 320–330, 411–424, 459–465, 575–588, 625–649 · Spoken prophecy and departure>)
+[Source 1](<https://www.gutenberg.org/cache/epub/26/pg26.txt>) · [Source 2](<John Milton, Paradise Lost, Gutenberg 26, I.44–65, 752–798 · Nine equivalents of day and night, then the summons>) · [Source 3](<John Milton, Paradise Lost, Gutenberg 26, II.426–472, 864–889, 959–1055 · The choice of traveller and the forecast inside the flight>) · [Source 4](<John Milton, Paradise Lost, Gutenberg 26, III.57–80, 212–250, 419–431, 688–743 · A view from Heaven, an offer and the descent from the sun>) · [Source 5](<John Milton, Paradise Lost, Gutenberg 26, IV.172–190, 340–350, 555–575, 788–820, 995–1015 · Uriel’s warning and the night watch>) · [Source 6](<John Milton, Paradise Lost, Gutenberg 26, V.26–95, 219–246, 550–578, 601–615, 657–670, 889–907 · Eve’s dream and Raphael’s account of revolt>) · [Source 7](<John Milton, Paradise Lost, Gutenberg 26, VI.570–606, 650–667, 710–722, 871–879 · The weapons, the Son’s commission and the descent>) · [Source 8](<John Milton, Paradise Lost, Gutenberg 26, VII.216–243, 581–594 · The compasses and seventh evening>) · [Source 9](<John Milton, Paradise Lost, Gutenberg 26, VIII.250–266, 458–499 · Adam’s memories of his own and Eve’s beginnings>) · [Source 10](<John Milton, Paradise Lost, Gutenberg 26, IX.53–75, 179–191, 373–388, 780–792, 990–1007 · The return, separation and two acts of eating>) · [Source 11](<John Milton, Paradise Lost, Gutenberg 26, X.96–113, 175–218, 230–273, 301–367, 410–420, 504–521, 709–717, 1090–1104 · Sentences, bridge and aftermath>) · [Source 12](<John Milton, Paradise Lost, Gutenberg 26, XI.14–36, 368–384, 422–467, 735–745, 842–867 · The intercession and Michael’s visions>) · [Source 13](<John Milton, Paradise Lost, Gutenberg 26, XII.1–12, 142–158, 320–334, 411–424, 456–465, 575–590, 625–649 · Spoken prophecy and departure>)
 
 <a id="pilgrims-progress"></a>
 ## [The Pilgrim’s Progress](../data/pilgrims-progress-timeline/geography.json)
@@ -1598,9 +1598,9 @@ Positions follow shifts in attention across three parts. Chapter I aligns the ro
 
 Reading order returns to the third bells and leaps ahead to the fall of Sarantium. The gaps between later scenes can span years. Silvy watches the departure from a distance.
 
-The bells give no clock hour. On page 114 Thierry has begun planning to leave. On page 118 de Vaux urges him to go. Neither passage dates his departure. Publishers Weekly reports the later flight. The account on page 131 places Silvy on the road.
+The bells give no clock hour. Thierry plans to go but stays on p. 114. De Vaux renews his warning on p. 118. Neither passage dates his departure. Page 125 confirms the flight reported by Publishers Weekly.
 
-[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034>) · [Source 3](<https://www.everand.com/book/861423409/Written-on-the-Dark>) · [Source 16](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA114&vq=leave>) · [Source 17](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave>) · [Source 47](<https://www2.publishersweekly.com/978-0-593-95398-3>) · [Source 18](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA131&vq=Marina>) · [Source 35](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA297&vq=Sarantium>) · [Source 43](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=years+before>) · [Source 44](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=Colle+remained>)
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034>) · [Source 3](<https://www.everand.com/book/861423409/Written-on-the-Dark>) · [Source 18](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA114&vq=leave>) · [Source 19](<https://books.google.com/books?id=ULZDEQAAQBAJ&pg=PA114&vq=left+Orane>) · [Source 26](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave>) · [Source 69](<https://www2.publishersweekly.com/978-0-593-95398-3>) · [Source 28](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA125&vq=de+Thunier>) · [Source 45](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA197&vq=Peire>) · [Source 27](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA131&vq=Marina>) · [Source 57](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA297&vq=Sarantium>) · [Source 65](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=years+before>) · [Source 66](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=Colle+remained>)
 
 <a id="ysabel"></a>
 ## [Ysabel](../data/ysabel-timeline/geography.json)

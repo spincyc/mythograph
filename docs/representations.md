@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,977 events and 1267 links each have a locator and at least one source. The 77 genealogies have 2129 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4622 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,100 events and 1289 links each have a locator and at least one source. The 77 genealogies have 2135 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4665 indexed stops.
 
 <!-- /guide -->
 
@@ -116,7 +116,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Inherent Vice | [clock · 36](../data/inherent-vice-timeline/geography.json) | — | [faction-board · Golden Fang Evidence Board](../data/inherent-vice-board/map.json) | **Conspiracy / Board-of-Strings Investigation Network** |
 | A Brightness Long Ago | [warp · narrative · 36](../data/a-brightness-long-ago-timeline/geography.json) | [34 / 4 / 24](../data/a-brightness-long-ago-kin/geography.json) | [board · A servant in shadow](../data/a-brightness-long-ago-stairs/map.json) | — |
 | A Song for Arbonne | [warp · narrative · 85](../data/a-song-for-arbonne-timeline/geography.json) | [19 / 5 / 20](../data/a-song-for-arbonne-kin/geography.json) | [board · Whose voice carries?](../data/a-song-for-arbonne-score/map.json) | — |
-| All the Seas of the World | [warp · narrative · 36](../data/all-the-seas-of-the-world-timeline/geography.json) | [43 / 4 / 32](../data/all-the-seas-of-the-world-kin/geography.json) | [board · Four ashore](../data/all-the-seas-of-the-world-watch/map.json) | — |
+| All the Seas of the World | [warp · narrative · 91](../data/all-the-seas-of-the-world-timeline/geography.json) | [46 / 6 / 37](../data/all-the-seas-of-the-world-kin/geography.json) | [board · Four ashore](../data/all-the-seas-of-the-world-watch/map.json) | — |
 | Anabasis | [chronicle · 25](../data/anabasis-timeline/geography.json) | — | [itinerary · Two ways past Cerasus](../data/anabasis-itinerary/map.json) | — |
 | Anathem | [warp · narrative · 30](../data/anathem-timeline/geography.json) | — | [board · Was Jad aboard?](../data/anathem-witness/map.json) | — |
 | Argonautica | [chronicle · 55](../data/argonautica-timeline/geography.json) | — | [itinerary · Who keeps the Argo ashore?](../data/argonautica-itinerary/map.json) | — |
@@ -134,8 +134,8 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Culture · Fellow travellers | [chronicle · 15](../data/culture-timeline/geography.json) | — | [board · Who takes whom?](../data/culture-companions/map.json) | — |
 | The Dandelion Dynasty | [chronicle · 20](../data/dandelion-dynasty-timeline/geography.json) | [12 / 3 / 2](../data/dandelion-dynasty-kin/geography.json) | [board · Between the verses](../data/dandelion-dynasty-voices/map.json) | — |
 | Don Quixote | [chronicle · 25](../data/don-quixote-timeline/geography.json) | — | [itinerary · How long can a knight stay?](../data/don-quixote-itinerary/map.json) | — |
-| The Big U | [chronicle · 44](../data/early-novels-timeline/geography.json) | — | [board · Eight towers divided](../data/early-novels-towers/map.json) | — |
-| Zodiac | [warp · narrative · 59](../data/early-novels-zodiac-timeline/geography.json) | — | [board · One envelope](../data/early-novels-zodiac-press/map.json) | — |
+| The Big U | [chronicle · 80](../data/early-novels-timeline/geography.json) | — | [board · Eight towers divided](../data/early-novels-towers/map.json) | — |
+| Zodiac | [warp · narrative · 79](../data/early-novels-zodiac-timeline/geography.json) | — | [board · One envelope](../data/early-novels-zodiac-press/map.json) | — |
 | Echoes of the Fall | [chronicle · 23](../data/echoes-of-the-fall-timeline/geography.json) | [8 / 0 / 5](../data/echoes-of-the-fall-kin/geography.json) | [board · A title and a debt](../data/echoes-of-the-fall-steps/map.json) | — |
 | Around the World in Eighty Days | [chronicle · 28](../data/eighty-days-timeline/geography.json) | — | [itinerary · Two messages for Fogg](../data/eighty-days-itinerary/map.json) | — |
 | Elder Race | [chronicle · 23](../data/elder-race-timeline/geography.json) | — | [board · Who hears?](../data/elder-race-voices/map.json) | — |
@@ -201,7 +201,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The War of the Worlds | [braid · 15](../data/war-worlds-timeline/geography.json) | — | [itinerary · Two houses, two waits](../data/war-worlds-itinerary/map.json) | — |
 | Water Margin | [chronicle · 72](../data/water-margin-timeline/geography.json) | [21 / 1 / 15](../data/water-margin-kin/geography.json) | [board · Chair and stone](../data/water-margin/map.json) | — |
 | Winesburg, Ohio | [warp · narrative · 15](../data/winesburg-timeline/geography.json) | — | [board · The bleeding fist](../data/winesburg/map.json) | — |
-| Written on the Dark | [braid · 57](../data/written-on-the-dark-timeline/geography.json) | [33 / 4 / 26](../data/written-on-the-dark-kin/geography.json) | [board · After the laugh](../data/written-on-the-dark-score/map.json) | — |
+| Written on the Dark | [braid · 69](../data/written-on-the-dark-timeline/geography.json) | [36 / 6 / 27](../data/written-on-the-dark-kin/geography.json) | [board · After the laugh](../data/written-on-the-dark-score/map.json) | — |
 | Ysabel | [chronicle · 19](../data/ysabel-timeline/geography.json) | [6 / 0 / 6](../data/ysabel-kin/geography.json) | [board · What a year costs](../data/ysabel/map.json) | — |
 | The Decameron | [clock · 36](../data/decameron-timeline/geography.json) | — | [board · Dioneo’s bargain](../data/decameron/map.json) | — |
 | The Diamond Age | [chronicle · 19](../data/diamond-age-timeline/geography.json) | — | [board · Three Primers](../data/diamond-age/map.json) | — |

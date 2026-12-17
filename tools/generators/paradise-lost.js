@@ -35,15 +35,15 @@ const join = cite("IX.996–1004", "Eve gives Adam the fruit. He eats knowing wh
 // outside before the reader sees any of the stars on its inner face.
 function section() {
   const witnesses = passages(
-    "I.44–58, 280–301, 670–727, 752–798 · The lake, Mammon’s mine, the casting cells and the hall",
-    "II.426–472, 645–649, 871–889, 927–967, 988–1055 · Council, gate and unbridged Chaos",
+    "I.44–58, 280–301, 670–731, 752–798 · The lake, Mammon’s mine, the casting cells and the hall",
+    "II.1–7, 426–472, 570–628, 645–649, 871–889, 927–967, 988–1055 · Council, rivers of Hell, gate and unbridged Chaos",
     "III.419–431, 501–544, 563–575, 637–743 · The shell, retractable stair, sun and Niphates",
     "IV.131–183, 194–246, 539–555, 690–710, 776–820, 861–871 · The garden, cliffs and watch",
-    "V.219–246, 251–301, 356–391, 580–615, 755–767, 896–907 · Raphael’s visit and Abdiel’s dissent",
+    "V.219–246, 247–301, 356–391, 580–615, 755–767, 896–907 · Raphael’s visit and Abdiel’s dissent",
     "VI.1–41, 66–96, 181–199, 833–879 · Battle, breach and nine days falling",
     "VII.192–243, 544–594 · The open gates, creation and the ascent through the stars",
     "VIII.159–170, 229–246, 636–653 · The limits of astronomy, Raphael’s patrol and farewell",
-    "IX.53–75, 179–191, 412–438, 625–653, 780–787 · The submerged river, the roses and the forbidden tree",
+    "IX.53–75, 179–191, 412–438, 575–578, 625–653, 780–787 · The submerged river, the roses and the forbidden tree",
     "X.282–350, 384–422 · Building at the gates and the way back",
     "XI.97–125, 203–225, 357–380 · Michael’s orders and Adam’s ascent",
     "XII.575–608, 624–649 · The return to the bower and the eastward descent");
@@ -57,6 +57,7 @@ function section() {
     mine: [443, 790], cells: [521, 868], mould: [648, 921],
     west: [958, 829], bower: [1024, 820], roses: [1096, 840], hill: [1086, 745],
     life: [1176, 738], stream: [964, 902], spring: [1150, 837], tree: [1206, 829], east: [1275, 820], plain: [1347, 891],
+    fires: [692, 650], ford: [737, 640], ice: [787, 648],
     smoke: [356, 475], rebound: [468, 443], dawn: [700, 269],
   };
   const { council: hall, gate, wall, sun, peak, garden } = anchors;
@@ -65,14 +66,16 @@ function section() {
     north: "Northern towers", field: "The two hosts", mount: "Holy mount", breach: "Crystal wall",
     deep: "The abyss", portal: "Gate of Heaven", stair: "Golden stair",
     waters: "Troubled waves", rim: "World’s bounds",
+    fires: "Fire beds", ford: "Lethe", ice: "Ice",
     mine: "Mammon’s mine", cells: "Casting cells", mould: "The mould",
     west: "West watch", bower: "The bower", roses: "Roses", hill: "Highest hill",
     life: "Tree of life", stream: "Tigris", spring: "Fountain", tree: "Tree of knowledge", east: "Eastern gate", plain: "Plain" };
-  const offsets = { lake: [0, 48], council: [0, 53], gate: [0, 44], void: [60, -32],
+  const offsets = { lake: [0, 48], council: [0, 53], gate: [0, 44], void: [56, -55],
     throne: [49, 54], wall: [-24, -58], sun: [0, 65], peak: [-14, 65], garden: [0, 33],
     north: [0, 27], field: [0, -42], mount: [0, 29], breach: [0, 23],
     deep: [0, 23], portal: [-57, -48], stair: [0, -49],
     waters: [0, 27], rim: [-18, -56],
+    fires: [0, 44], ford: [0, -53], ice: [0, 46],
     mine: [39, 0], cells: [0, 28], mould: [0, 21],
     west: [0, 28], bower: [0, -55], roses: [0, 22], hill: [0, -18],
     life: [0, -9], stream: [18, 20], spring: [0, 43], tree: [8, -60], east: [0, -77], plain: [-4, 24] };
@@ -120,6 +123,8 @@ function section() {
     walk("roses", "tree", [[1113, 822], [1148, 815], [1182, 832]]),
     walk("bower", "hill", [[1043, 802], [1056, 774]]),
     walk("east", "plain", [[1309, 843], [1303, 861], [1322, 881]]),
+    walk("fires", "ford", [[709, 636], [720, 639]]),
+    walk("ford", "ice", [[754, 637], [775, 639]]),
   ];
   const rock = (pts, tint, hatch) => shape(pts, "foundation", tint, hatch);
   const fill = (pts, tint) => shape(pts, "interior", tint);
@@ -157,6 +162,21 @@ function section() {
     K.arch(746, 30, 88, 82, { tint: gold }), K.arch(757, 36, 66, 72, { tint: "#81acb9" }),
     K.arch(766, 46, 48, 79, { tint: cream }),
     [-1, 1].map(d => K.column(790 + d * 37, 60, 10, 53, gold)),
+    // III.505–510 and V.253–256. Jewels on the arch and gold hinges
+    // distinguish Heaven’s self-opening portal from the doors of Hell.
+    arc(790, 64, 29, 23, 184, 356, 8).map(([x, y], i) =>
+      fill([[x - 3, y], [x, y - 4], [x + 3, y], [x, y + 4]], [cream, "#8ad8d3", "#ffd797"][i % 3])),
+    [-1, 1].map(d => {
+      const x = 790 + d * 24;
+      return [
+        fill([[x, 65], [x - 6 * d, 68], [x - 6 * d, 113], [x, 118]], "#c28c49"),
+        times(2, i => {
+          const y = 74 + i * 29;
+          return [shape(box(x - d * 1 - 4, y, 8, 2.5), "metal", gold),
+            fill(K.opening(x - 1.5, y - 3, 3, 8), cream)];
+        }),
+      ];
+    }),
     K.stairs(791, 237, 125, 112, 13, { tint: gold, flip: true, solid: false }),
     fill(ring(916, 237, 23, 8, 24), cream),
   ];
@@ -174,11 +194,11 @@ function section() {
   const chaos = [
     fill(box(0, 125, 1400, 835), "#afa8a3"),
     current(686, 383, 56, 29, 102, 359),
-    current(475, 248, 216, 102, 120, -374), current(207, 647, 219, 133, 65, 400),
+    current(207, 647, 219, 133, 65, 400),
     current(1343, 551, 112, 104, -100, -330),
     current(1340, 223, 114, 90, 65, 368),
     [[62, 549], [206, 593], [232, 621], [615, 474], [754, 482], [688, 505],
-      [279, 589], [275, 540], [409, 206], [545, 252], [628, 192], [735, 237], [1333, 365], [1358, 411],
+      [279, 589], [275, 540], [628, 192], [735, 237], [1333, 365], [1358, 411],
       [1275, 627], [1212, 686], [886, 660]].map(([x, y], i) =>
       rock(K.rough(ring(x, y, 4 + i % 5 * 2, 4 + i % 4, 5), { amp: 2, seed: i }), i % 2 ? slate : "#dfcaa5")),
     K.cloud(340, 604, 82, 20, "#d4b49e"), K.cloud(387, 568, 89, 17, "#be8165"),
@@ -243,9 +263,37 @@ function section() {
     }),
     fill(K.ribbon([[564, 861], [582, 901], [614, 918], [780, 918]], 8), gold),
     times(5, i => fill(box(611 + i * 41, 903, 9, 17), gold)),
+    // I.713–731, 789–798 and II.1–7. Open the central bay to show the
+    // seats of the conclave, the hanging lamps and the smaller crowd.
     fill(box(hall[0] - 104, 782, 208, 72), "#56444a"),
-    times(9, i => K.column(hall[0] - 96 + i * 24, 782, 12, 75, "#e5bb70")),
-    fill([[584, 777], [704, 733], [824, 777]], gold), fill(box(590, 776, 228, 10), "#c59653"),
+    K.arch(682, 789, 44, 65, { tint: "#3c303e" }),
+    F.throne(704, 848, { scale: 1.12, tint: gold, cloth: "#a84031" }),
+    [-1, 1].map(d => {
+      const x = 704 + d * 19;
+      return [
+        shape([[x, 792], [x - d * 5, 800], [x - d * 5, 848], [x, 854]], "metal", "#e0984a"),
+        times(2, i => fill(box(x - 2.5 * d - 1.5, 803 + i * 22, 3, 17), "#8f5331")),
+        times(3, i => {
+          const seat = 704 + d * (36 + i * 24);
+          return [F.throne(seat, 845, { scale: 0.52, steps: 0, cloth: "#893c29", tint: gold }),
+            F.crowd(seat + 1, 853, { w: 16, n: 4, scale: 0.8, tint: "#39292e", seed: i + 4 }),
+            line([[seat, 786], [seat, 799]], 1),
+            F.fire(seat, 808, { scale: 1.55, logs: false }),
+            shape([[seat - 5.5, 807], [seat + 5.5, 807], [seat + 2, 811], [seat - 2, 811]], "metal", gold)];
+        }),
+      ];
+    }),
+    times(9, i => i !== 4 && K.column(hall[0] - 96 + i * 24, 782, 12, 75, "#e5bb70")),
+    fill([[584, 777], [704, 733], [824, 777]], gold),
+    fill([[609, 773], [704, 739], [799, 773]], "#bb7640"),
+    // Fretted roof, cornice, reliefs and golden architrave.
+    times(9, i => {
+      const x = 624 + i * 20, h = 28 - Math.abs(704 - x) * 0.3;
+      return fill([[x - 9, 770], [x, 770 - h], [x + 9, 770], [x, 770 - h / 2]], gold);
+    }),
+    fill(box(590, 776, 228, 10), "#9b602e"),
+    fill(box(586, 774, 236, 3), gold), fill(box(592, 785, 224, 4), gold),
+    times(9, i => shape(ring(608 + i * 24, 781, 6, 3.5, 10), "metal", "#f8cf75")),
     times(3, i => fill(box(594 - i * 8, 856 + i * 6, 220 + i * 16, 6), "#d7b16d")),
   ];
   // Keep a faint engraving of the interrupted effort on the static plate,
@@ -276,15 +324,91 @@ function section() {
       [1121, 824, 42], [1236, 821, 44], [1307, 851, 46], [1324, 887, 52]].map(([x, y, h], i) =>
       F.tree(x, y, { kind: ["pine", "oak", "palm"][i % 3], seed: i * 3, h })),
     F.tree(1176, 826, { h: 97, tint: "#83974a" }), F.tree(1206, 829, { h: 53, seed: 11, tint: "#b48c3e" }),
+    // IV.194–201, 218–222. The black silhouette recalls the
+    // cormorant comparison. Both fruit and leaves grow below it.
+    line([[1140, 747], [1148, 748], [1158, 755]], 1.4),
+    fill([[1150, 745], [1138, 749], [1142, 744], [1141, 736], [1143, 732], [1146, 732], [1151, 735],
+      [1145, 735], [1145, 739], [1151, 740], [1154, 745], [1159, 748]], "#322735"),
+    [[1153, 768], [1167, 749], [1175, 778], [1189, 759], [1198, 769], [1202, 801], [1214, 792]].map(([x, y], i) =>
+      [line([[x, y], [x + 1, y - 8]], 0.9),
+        fill(smooth([[x, y - 4], [x - 5, y - 3], [x - 4, y + 3], [x, y + 5], [x + 4, y + 3], [x + 5, y - 3]], 3, true),
+          i < 5 ? "#f6cf54" : "#d45e3b")]),
     K.arch(1000, 784, 48, 40, { tint: "#60734d" }), K.arch(1009, 796, 30, 27, { tint: "#423f31" }),
     times(6, i => F.tree(1001 + i * 9, 799 - 10 * Math.sin(i * Math.PI / 5),
       { kind: "bush", h: 14, seed: i, tint: i % 2 ? "#627948" : "#758d5b" })),
     times(5, i => F.tree(1063 + i * 12, 828 + Math.min(i, 3) * 4, { kind: "bush", seed: i, h: 18, tint: i % 2 ? "#b9685b" : "#816350" })),
     [-1, 1].map(d => F.rock(1275 + d * 21, 820, { w: 27, h: 55, tint: "#e8dcb7", seed: d + 5 })),
     K.arch(1254, 768, 42, 53, { tint: "#f2e7c7" }), K.arch(1263, 777, 24, 44, { tint: "#958779" }),
+    // IV.690–710, IX.425–431. A floral bed inside the bower, and a
+    // separate bed of rose bushes where Eve props up the flowers.
+    fill(smooth([[1011, 821], [1015, 816], [1020, 817], [1033, 816], [1037, 821]], 4, true), "#e3bb85"),
+    [[1005, 808], [1042, 814], [1063, 810], [1076, 815], [1092, 811], [1100, 821], [1112, 815]].map(([x, y], i) => {
+      const root = i < 2 ? 822 : 823 + i * 2;
+      return [
+        fill(K.ribbon(smooth([[x - 2, root], [x + 2, y + 6], [x, y]], 5), 1.7, 1), "#485e33"),
+        fill([[x, y + 9], [x - 6, y + 5], [x - 3, y + 10], [x + 1, y + 11]], "#91a659"),
+        fill(times(12, j => {
+          const r = j % 2 ? 3 : 5;
+          return [x + r * Math.cos(j * Math.PI / 6), y + r * Math.sin(j * Math.PI / 6)];
+        }), ["#edd0a6", "#aa6a8d", "#c25750", "#eab273"][i % 4]),
+      ];
+    }),
+    // IV.539–554. A guard’s equipment hangs by the alabaster cliff.
+    [-1, 1].map(d => {
+      const x = 1275 + d * 24;
+      return [
+        line([[x - 5 * d, 816], [x + 5 * d, 785]], 1.3),
+        fill([[x + 2 * d, 786], [x + 7 * d, 778], [x + 8 * d, 788]], gold),
+        shape(ring(x, 802, 7, 10, 10), "metal", "#a7bec1"),
+        fill([[x, 795], [x + 4, 802], [x, 809], [x - 4, 802]], gold),
+      ];
+    }),
     fill(K.ribbon([[1275, 820], [1309, 843], [1303, 861], [1322, 881], anchors.plain], 5), cream),
   ];
+  // II.570–628. The explorers head four ways along separate banks. Lethe lies
+  // far from these rivers. Only the second panel shows a single journey.
+  const tributary = (points, tint) => shape(K.ribbon(smooth(points, 5), 4, 10), "water", tint);
+  const farBank = smooth([[752, 554], [759, 575], [737, 593], [750, 610], [745, 628],
+    [732, 647], [751, 665], [740, 683], [747, 698]], 4);
+  const rivers = K.place(group(
+    fill(box(490, 518, 350, 195), "#825737"), fill(box(495, 523, 340, 185), "#f8e8c0"),
+    fill(box(500, 528, 330, 175), "#d1b191"),
+    fill(box(670, 553, 158, 148), "#ac9992"),
+    // The four tributaries converge at the same lake seen below the gates.
+    rock(K.rough([[503, 568], [536, 583], [550, 617], [520, 654], [502, 652]],
+      { amp: 6, seed: 19 }), "#967060"),
+    rock(K.rough([[661, 564], [622, 580], [615, 620], [631, 673], [660, 656]],
+      { amp: 7, seed: 11 }), "#996b56"),
+    tributary([[512, 575], [524, 588], [545, 585], [561, 604], [579, 621]], "#6e5362"),
+    tributary([[652, 575], [630, 598], [616, 595], [609, 611], [587, 621]], "#494955"),
+    tributary([[509, 667], [529, 650], [546, 655], [555, 642], [581, 625]], "#5f8092"),
+    tributary([[657, 663], [636, 665], [621, 643], [603, 641], [585, 626]], "#dc623d"),
+    shape(K.rough(ring(581, 623, 34, 17, 12), { amp: 5, seed: 11 }), "water", "#bf5731", "wave"),
+    times(5, i => F.fire(561 + i * 10, 626 + i % 2 * 4, { scale: [1.7, 2.3, 3.7, 2.4, 1.8][i], logs: false })),
+    F.fire(636, 665, { scale: 2.1, logs: false }),
+    F.cave(521, 631, { w: 29, h: 22, rim: "#704f46", tint: "#473b3d" }),
+    F.cave(643, 637, { w: 24, h: 17, rim: "#704f46", tint: "#473b3d" }),
+    // Beyond the break the same water must be crossed in both directions.
+    fill([...farBank, [828, 698], [828, 554]], "#bfd0d1"),
+    shape(K.ribbon(farBank, 13, 9), "water", "#759baa"),
+    line(K.offset(farBank, -2), 0.5, "guide", 1.6),
+    [[697, 648, 40, 63], [717, 653, 31, 48], [681, 653, 20, 45]].map(([x, y, w, h], i) =>
+      F.rock(x, y, { w, h, tint: "#8a574b", seed: i + 41 })),
+    shape(K.rough([[675, 645], [699, 637], [723, 646], [718, 657], [677, 657]],
+      { amp: 3, seed: 10 }), "water", "#d75532", "wave"),
+    times(5, i => F.fire(681 + i * 9, 649 + i % 2 * 5, { scale: [2.8, 3.3, 4.6, 2.1, 3.4][i], logs: false })),
+    // The narrator likens the accumulated hail to fallen masonry.
+    [[773, 646, 31, 41], [798, 654, 40, 72], [817, 656, 16, 52]].map(([x, y, w, h], i) =>
+      F.rock(x, y, { w, h, tint: "#91b1c2", seed: i + 13 })),
+    rock(K.rough([[758, 645], [775, 636], [790, 641], [801, 632], [825, 640], [825, 657], [761, 657]],
+      { amp: 5, seed: 26 }), "#f6f4df"),
+    [[774, 649], [803, 646], [814, 650], [789, 652]].map(([x, y], i) =>
+      F.rock(x, y, { w: 13, h: i % 2 ? 9 : 13, seed: i + 6, tint: "#d4e1e1" })),
+  ), -8, 12);
   const titles = {
+    "Rivers of Hell": [657, 560, 0, 19, "tier"],
+    "Styx": [524, 583, 0, 16, "chamber"], "Acheron": [617, 583, 0, 16, "chamber"],
+    "Cocytus": [526, 700, 0, 16, "chamber"], "Phlegeton": [615, 700, 0, 16, "chamber"],
     "Heaven": [592, 75, 0, 27, "region"],
     "Chaos": [154, 213, 0, 43, "polity"], "Two crossings": [154, 260, 0, 21, "tier"],
     "II · The forecast": [148, 365, 0, 22, "chamber"], "X · The bridge": [148, 489, 0, 22, "chamber"],
@@ -322,11 +446,11 @@ function section() {
       visit("wall", "return", "Father and children", cite("X.347–353, 384–405", "Satan admires the bridge. He greets Death as both his son and his grandson.")),
       visit("gate", "return", "The empty guard post", back, [event("Down the causeway", "return")]),
     ], "#236467"),
-    route("Gold for Pandemonium", "I.670–727", "Follow the material through three different crews. Mammon leads the miners. The poem gives the smelting and the casting to others.", [
+    route("Gold for Pandemonium", "I.670–798 · II.1–7", "Follow the material through three different crews. Mammon leads the miners. The poem gives the smelting and the casting to others.", [
       visit("mine", "gold", "The hill opened", cite("I.670–690", "A burning summit betrays metal within. Mammon’s brigade opens a wound in the hill and digs out gold.")),
       visit("cells", "gold", "Fire from the lake", cite("I.700–704", "A second company melts and separates the ore. Channels from the lake supply heat beneath the cells.")),
       visit("mould", "gold", "The hollow places", cite("I.705–709", "A third crew makes a mould in the ground. The narrator compares the distribution of molten metal to breath entering organ pipes.")),
-      visit("council", "gold", "The hall rises", cite("I.710–727, 752–758", "A temple-like building rises to music. Its doors open and heralds call the leaders to council."), [event("The summons", "summons")]),
+      visit("council", "gold", "The hall rises", cite("I.710–731, 752–758, 789–798 · II.1–7", "The temple rises to music. Bronze doors swing open below a sculpted frieze. Heralds summon the leaders, who sit on golden seats under hanging lights. The crowd shrinks, but the leaders keep their size."), [event("The summons", "summons")]),
     ], "#925420"),
     route("Abdiel’s refusal", "V.755–907 · VI.1–199", "Abdiel leaves the rebels to stand before the throne. By morning he is marching back toward the army he left behind.", [
       visit("north", "abdiel", "One dissenter", cite("V.755–767, 896–907", "Satan gathers his followers at the towers in the north. Abdiel turns his back on those towers and walks away alone."), [event("Abdiel alone", "refusal")]),
@@ -362,7 +486,7 @@ function section() {
       visit("stream", "mist", "Under the hill", cite("IV.223–235 · IX.53–74", "The Tigris vanishes under the garden. Satan evades the guarded entrance by sinking with the water."), [event("The river passage", "river")]),
       visit("spring", "mist", "Where water rises", cite("IX.71–75, 179–191", "Satan rises in the fountain by the tree of life. Later he enters a sleeping serpent. The poem leaves the animal’s exact hiding place open.")),
       visit("roses", "mist", "Eve alone", cite("IX.412–438", "After searching field, bower and water, the intruder sees Eve supporting drooping flowers with a band of myrtle.")),
-      visit("tree", "mist", "The guide’s destination", cite("IX.625–653, 780–787", "The serpent offers a short way past myrtles and a fountain. Eve follows, recognizes the forbidden tree and eventually takes the fruit."), [item("The first wound", "eat")]),
+      visit("tree", "mist", "The guide’s destination", cite("IX.575–578, 625–653, 780–787", "The serpent describes red and gold fruit and offers a short way past myrtles and a fountain. Eve follows, recognizes the forbidden tree and eventually takes the fruit."), [item("The first wound", "eat")]),
     ], "#873c30"),
     route("Adam leaves the garden", "XI.357–380 · XII.575–649", "Michael’s visions unfold while Adam stays on the hill. The final descent brings him back to Eve before the angel leads them down the cliff.", [
       visit("bower", "exile", "Eve sleeps below", cite("XI.357–369 · XII.606–608", "Michael leaves Eve asleep and asks Adam to follow him. The return identifies the sleeping place as the bower.")),
@@ -371,15 +495,27 @@ function section() {
       visit("east", "exile", "One hand each", cite("XII.624–639", "As the fiery sword approaches, Michael takes a hand of each parent and leads them directly to the gate.")),
       visit("plain", "exile", "The guide disappears", cite("XII.639–649", "Below the cliff the couple look back at the armed entrance. They leave the garden together and continue through Eden."), [event("The final steps", "exit")]),
     ], "#516838"),
+    route("Across Lethe and back", "II.570–621", "While Satan heads for the gates, other bands explore Hell. The narrator pauses their search to describe a punishment that awaits them all.", [
+      visit("fires", "furies", "A punishment in turns", cite("II.570–581, 596–601", "Bands looking for a better home set out along four rivers. The Furies will drag the damned from beds of fire to the ice at regular intervals.")),
+      visit("ford", "furies", "A single drop", cite("II.582–586, 604–609", "Far from the four rivers feeding the lake, Lethe winds slowly. Ferried across, the damned reach for a drop that would erase the memory of misery and of happiness alike.")),
+      visit("ice", "furies", "Cold that burns", cite("II.587–603", "Beyond the water, hail piles up like a ruined building. The prisoners freeze fast in the ice and suffer the effects of burning even here.")),
+      visit("ford", "guard", "The guarded ford", cite("II.604–614", "They must cross Lethe on the way back too. Medusa guards the ford and the water itself retreats from their lips.")),
+      visit("fires", "guard", "No place of rest", cite("II.599–603, 614–621", "The return to the heat makes the contrast sharper. When the narrator resumes the story of the exploring bands, they have seen their fate and found no refuge.")),
+    ], "#6c3b67"),
   ];
   return { ...common, id, name: "Across Chaos", anchors,
-    note: "Start at the lake and follow Satan to the world on its golden chain. The broken trail records a struggle. Select Sin and Death for the bridge in Book X, then follow Satan back. Height separates realms. The lower right frame enlarges the garden on Earth. Its position on the page has no bearing on its height. The gate, the pavilion and the stars are drawn freely from II.645–649, 959–967 and III.563–573. Milton leaves the shape of Heaven open in II.1048.",
-    geography: { chart: "elevation", allEstimated: true, cartouche: [671, 578], sources: witnesses, horizon: 732,
+    note: "Start at the lake and follow Satan to the world on its golden chain. The broken trail records a struggle. Select Sin and Death for the bridge in Book X, then follow Satan back. Height separates realms. The frames above Pandemonium and at lower right enlarge Hell and Eden. Their positions on the page have no bearing on their height. The gate, the pavilion and the stars are drawn freely from II.645–649, 959–967 and III.563–573. Milton leaves the shape of Heaven open in II.1048.",
+    geography: { chart: "elevation", allEstimated: true, cartouche: [457, 194], sources: witnesses, horizon: 732,
       scale: { label: "Realms above and below" } },
-    scene: group(chaos, world, heaven, hell, effort, key, eden), places: { settlements, titles,
-      details: { "The golden chain": { at: [1050, 158], minZoom: 1.6, offset: [23, 3] },
+    scene: group(chaos, world, heaven, hell, effort, key, eden, rivers), places: { settlements, titles,
+      details: {
+        "Hate": { at: [521, 599], minZoom: 1.8, offset: [4, 12] },
+        "Sorrow": { at: [617, 609], minZoom: 1.8, offset: [2, -9] },
+        "Lament": { at: [525, 662], minZoom: 1.8, offset: [-4, -7] },
+        "Fire": { at: [611, 654], minZoom: 1.8, offset: [-7, 14] },
+        "The golden chain": { at: [1050, 158], minZoom: 1.6, offset: [23, 3] },
         "The trees of Eden": { at: [1190, 407], minZoom: 2, offset: [0, -20] } } },
-    passages: paths, books: book("The first journey ends in Eden. The second reaches only the outer wall. Heaven and the garden combine scenes at different times. The crystal wall opens briefly in VI.860–879. The golden stair can be drawn up in III.517–526. The eastern cliff, west watch and two nearby trees follow Book IV. Other distances and paths inside the garden are conjectural. Raphael leaves their motions open in VIII.159–170.", routes) };
+    passages: paths, books: book("The inset draws the four tributaries of the burning lake beside one another. Their courses are conjectural. Beyond the dividing line, the route across distant Lethe recurs at intervals and belongs to the damned as a whole. The first journey ends in Eden. The second reaches only the outer wall. Heaven and the garden combine scenes at different times. The crystal wall opens briefly in VI.860–879. The golden stair can be drawn up in III.517–526. The eastern cliff, west watch and two nearby trees follow Book IV. The bird recalls a comparison in IV.196. The serpent supplies the colours of the forbidden fruit in IX.575–578. Other distances and paths inside the garden are conjectural. Raphael leaves the motions of the heavens open in VIII.159–170.", routes) };
 }
 
 // The two bridge marks share a height. Michael’s flood lies above the
@@ -387,18 +523,18 @@ function section() {
 function chronology() {
   const events = [];
   const witnesses = passages(
-    "I.44–58, 752–798 · Nine equivalents of day and night, then the summons",
-    "II.426–472, 871–889, 959–1055 · The choice of traveller and the forecast inside the flight",
-    "III.57–80, 212–250, 419–431, 723–743 · A view from Heaven, an offer and the descent from the sun",
-    "IV.172–183, 340–346, 555–575, 788–820, 1008–1015 · Uriel’s warning and the night watch",
-    "V.26–95, 219–246, 550–569, 601–615, 896–907 · Eve’s dream and Raphael’s account of revolt",
+    "I.44–65, 752–798 · Nine equivalents of day and night, then the summons",
+    "II.426–472, 864–889, 959–1055 · The choice of traveller and the forecast inside the flight",
+    "III.57–80, 212–250, 419–431, 688–743 · A view from Heaven, an offer and the descent from the sun",
+    "IV.172–190, 340–350, 555–575, 788–820, 995–1015 · Uriel’s warning and the night watch",
+    "V.26–95, 219–246, 550–578, 601–615, 657–670, 889–907 · Eve’s dream and Raphael’s account of revolt",
     "VI.570–606, 650–667, 710–722, 871–879 · The weapons, the Son’s commission and the descent",
     "VII.216–243, 581–594 · The compasses and seventh evening",
     "VIII.250–266, 458–499 · Adam’s memories of his own and Eve’s beginnings",
-    "IX.53–75, 179–191, 374–388, 780–787, 996–1004 · The return, separation and two acts of eating",
-    "X.96–113, 175–209, 230–273, 301–350, 410–420, 504–521, 709–715, 1097–1104 · Sentences, bridge and aftermath",
-    "XI.14–36, 370–380, 429–467, 735–745, 842–867 · The intercession and Michael’s visions",
-    "XII.1–12, 145–155, 320–330, 411–424, 459–465, 575–588, 625–649 · Spoken prophecy and departure");
+    "IX.53–75, 179–191, 373–388, 780–792, 990–1007 · The return, separation and two acts of eating",
+    "X.96–113, 175–218, 230–273, 301–367, 410–420, 504–521, 709–717, 1090–1104 · Sentences, bridge and aftermath",
+    "XI.14–36, 368–384, 422–467, 735–745, 842–867 · The intercession and Michael’s visions",
+    "XII.1–12, 142–158, 320–334, 411–424, 456–465, 575–590, 625–649 · Spoken prophecy and departure");
   const tracks = [
     { id: "poem", label: "Satan and his host", tint: "#934328", kind: "thread" },
     { id: "heaven", label: "Heaven and its messengers", tint: "#3f608b", kind: "realm" },
@@ -485,22 +621,82 @@ function chronology() {
     link("prayer", "incense", "causal", "A prayer heard", "X.1097–1104 · XI.14–36", "The prayer uttered at the place of judgment crosses the book division and reaches the Father through the Son."),
     link("hill", "brothers", "time-jump", "The first vision", "XI.376–380, 422–459", "Adam stands beside Michael in Eden as he watches his as yet unborn children."),
   ];
-  const reading = (name, time, note, keys) => ({
-    name, time, note, refs: [0], major: true, stops: keys.split(" ").map(id => events.find(e => e.id === id).name),
-  });
+  // The curve keeps a single scene marker. Revisiting it along another
+  // reading can change the speaker, detail or analogy worth following.
+  const reading = (key, name, time, note, steps) => {
+    const visits = steps.map(([id, locator, label, note]) => ({
+      id: key + "/" + id, place: events.find(e => e.id === id).name, label, ...cite(locator, note),
+    }));
+    return { name, time, note, refs: [0], major: true, stops: visits.map(v => v.place), visits };
+  };
   const routes = [
     { name: "The telling", major: true, stops: events.map(e => e.name), refs: [0],
       note: "The narrator, Raphael, Adam and Michael carry the poem back and forth across the Fall." },
-    reading("One road, two directions", "I–IV, IX–X", "Keep the narrator’s forecast inside the flight. The travellers only get a road after the Fall.",
-      "lake summons council open directions forecast glimpse landing sun garden river snake scent built return hiss"),
-    reading("The watch over Eden", "III–V, IX", "Uriel’s directions become grounds for alarm. An armed search and a friendly warning both precede Satan’s second entry.",
-      "sun warning sleep watch dream mission question river snake"),
-    reading("Raphael and Adam remember", "V–VIII", "An invitation to tell the war reaches back before the opening. Raphael describes creation from above and Adam remembers waking on Earth.",
-      "question decree refusal guns command fall compass creation waking rib"),
-    reading("The wound and the answer", "III–V, IX–XI", "The Son volunteers before the pair have eaten. He judges them and then presents their prayers. The animal world also changes.",
-      "offer play dream parting eat join sentence war prayer incense"),
-    reading("Sight gives way to speech", "XI–XII", "Keep the listener on the hill while his descendants come and go. The lesson ends with advice for living outside the gate.",
-      "hill brothers flood speech abraham throne rising renewed within exit"),
+    reading("road", "One road, two directions", "I–IV, IX–X", "Keep the narrator’s forecast inside the flight. The travellers only get a road after the Fall.", [
+      ["lake", "I.50–65", "A prisoner looks round", "Satan’s eyes take in a prison like a furnace. The flames make darkness visible and show him the suffering around him."],
+      ["summons", "I.775–798", "Room in the hall", "At a signal the crowd shrinks to fit the building. The leaders who will debate a way out keep their full dimensions in a chamber well inside."],
+      ["council", "II.431–456", "Three obstacles", "Satan names the bars, the danger of ceasing to exist in the void, and whatever waits beyond it. He makes his right to rule depend on facing danger first."],
+      ["open", "II.864–887", "A daughter chooses", "Sin calls her father the source of her being and chooses to obey him. The doors swing wide enough for a whole army. Only her father needs to pass through now."],
+      ["directions", "II.990–1009", "Chaos remembers", "Chaos remembers the noise of the rout. The chain to look for hangs from the very side of Heaven that Satan and his army fell from."],
+      ["forecast", "II.1015–1033", "Two perilous voyages", "The Argo among the rocks and Ulysses steering past a whirlpool help measure Satan’s danger. A few verses later the reader learns how easily other spirits will cross."],
+      ["glimpse", "II.1034–1053", "A damaged ship", "As the noise abates, Satan resembles a ship reaching port with its rigging torn. From this distance he can make out the chain and the towers but cannot tell the shape of Heaven."],
+      ["landing", "III.419–431", "On foot outside", "The lights are inside the shell. Satan walks on the stormy, starless side of the world, exposed to the Chaos he has just crossed."],
+      ["sun", "III.723–743", "A spot in the light", "Reflected light marks Earth for the visitor. Uriel narrows his directions to a spot and a patch of shade. Satan bows and descends in sweeping turns."],
+      ["garden", "IV.172–190", "One bound", "At ground level the undergrowth closes every path. The leap over the wall invites us to see the intruder as a wolf jumping into a sheepfold."],
+      ["river", "IX.67–76", "A place since lost", "The narrator interrupts the return to say this inlet has disappeared. He attributes the change to sin. The river preserves a way in for just this moment in the story."],
+      ["snake", "IX.179–191", "One last threshold", "The mist creeps through thickets and finds a head in the middle of a coil. The entrance Satan uses here is the mouth of a living creature."],
+      ["scent", "X.235–252", "What delay tells Sin", "Why has her father stayed away so long? Sin reasons that failure would have brought him straight back under pursuit. She now feels her own wings growing."],
+      ["built", "X.306–320", "An imperial crossing", "The narrator measures this work against Xerxes joining Europe and Asia. The comparison ends as the builders fasten their hanging rock to the site of the first landing."],
+      ["return", "X.410–420", "Chaos resists", "The planets suffer as the builders pass. Behind them, on either side of Satan’s road, Chaos beats against the bars in vain."],
+      ["hiss", "X.504–521", "The traveller falls again", "First Satan hears the assembly hiss. Then his own legs twist together and he falls on his belly. His forked tongue can only answer in kind."],
+    ]),
+    reading("watch", "The watch over Eden", "III–V, IX", "Uriel’s directions become grounds for alarm. An armed search and a friendly warning both precede Satan’s second entry.", [
+      ["sun", "III.688–703", "A plausible request", "The sharpest eyes in Heaven find the stranger’s curiosity praiseworthy. Why settle for a report of God’s works if you can see them for yourself?"],
+      ["warning", "IV.555–575", "Out of sight", "Uriel travels on a sunbeam to speak to Gabriel. He can describe where the visitor landed and what his face betrayed, but the shade has hidden his later movements."],
+      ["sleep", "IV.798–814", "The lightest touch", "A spear does what the sun’s regent could not do by looking. Ithuriel barely touches the toad and the intruder springs up in his own shape."],
+      ["watch", "IV.995–1015", "A battle averted", "The weights measure the outcomes of leaving and of fighting. The second flies up to the beam. Gabriel can point to the result before either side strikes a blow."],
+      ["dream", "V.39–57", "A familiar voice", "In the dream Eve goes looking for Adam, whose summons she thinks she heard. She comes upon a winged figure whom she takes for a visitor from Heaven."],
+      ["mission", "V.229–245", "What arms cannot stop", "The Father expects force to be resisted. Deceit is the danger that calls for a friend sitting with Adam in the shade and spelling out the enemy’s intentions."],
+      ["question", "V.550–562", "Time for an explanation", "Adam still trusts his own constancy. The news that rebellion was possible in Heaven has shaken him enough to ask for the details. He checks the sun and finds ample time."],
+      ["river", "IX.53–68", "Seven nights out of sight", "Remembering Uriel, Satan keeps pace with the darkness. Three circuits follow the equator and four go from pole to pole. He approaches from the side away from the guard."],
+      ["snake", "IX.181–191", "An unwary host", "The sleeping serpent lies in the grass, feared by none and afraid of nothing. The new intelligence inside it can wait undetected until morning."],
+    ]),
+    reading("memory", "Raphael and Adam remember", "V–VIII", "An invitation to tell the war reaches back before the opening. Raphael describes creation from above and Adam remembers waking on Earth.", [
+      ["question", "V.563–578", "How to describe spirits", "Raphael asks how human senses can grasp invisible deeds. He proposes comparisons with earthly bodies, then wonders how much Earth itself resembles Heaven."],
+      ["decree", "V.601–615", "The cost of refusal", "In the speech Raphael recalls, every order of angel must bow. The Father spells out what disobedience will mean, down to the darkness in which the poem began."],
+      ["refusal", "V.889–907", "Who made the angels?", "Abdiel says Satan will learn who created him when he feels the power that could undo him. He turns his back on the towers and walks through the jeering crowd."],
+      ["guns", "VI.571–594", "Raphael under fire", "Raphael remembers seeing what looked like pillars or felled tree trunks on wheels. It takes the touch of a burning reed to show the watching angels what the openings are for."],
+      ["command", "VI.710–722", "Another set of wheels", "Against the wheeled guns the Father sends a chariot that shakes Heaven to its foundation. The Son can carry the Father’s own weapons into battle."],
+      ["fall", "VI.871–881", "Two closures", "At one end of the descent Hell takes in the whole army and closes over it. At the other, the section of wall that rolled away from Heaven rolls back into place."],
+      ["compass", "VII.216–231", "The wheels stop", "The Word rides deep into Chaos with his escort. The first circular movement after the wheels come to rest traces the circumference of the entire created world."],
+      ["creation", "VII.581–594", "Two places at once", "The Son sits down beside the Father. Raphael pauses to explain how the Father can have accompanied him through creation and remained on the throne."],
+      ["waking", "VIII.250–266", "Where memory begins", "Adam wonders who could remember his own beginning. His first impressions are of lying in the flowers and feeling sunlight dry his skin. Only then does he stand and look round."],
+      ["rib", "VIII.458–485", "Between two wakings", "In the vision Adam watches the wound close and the woman take shape. When she vanishes he wakes to look for her and recognizes the figure he has seen in sleep."],
+    ]),
+    reading("answer", "The wound and the answer", "III–V, IX–XI", "The Son volunteers before the pair have eaten. He judges them and then presents their prayers. The animal world also changes.", [
+      ["offer", "III.228–249", "Who can ask for grace?", "The Son anticipates a debt humans cannot pay and help they cannot even ask for. He offers to die for them, confident the Father will bring him out of the grave."],
+      ["play", "IV.340–350", "A warning in the play", "The elephant twists its trunk to make the pair laugh. Close by, the serpent knots its tail. The narrator can already see a warning in that second performance."],
+      ["dream", "V.74–94", "The taste of a promise", "The dream visitor promises access to Heaven. The smell of the fruit seems irresistible to Eve and a taste appears to carry her above the clouds. She wakes relieved."],
+      ["parting", "IX.373–386", "A calculation of pride", "Eve doubts that so proud an enemy would pick the person he thinks weaker. She reasons that if he does try, her victory will put him to even greater shame."],
+      ["eat", "IX.780–792", "Expectation and taste", "As Nature sighs, Eve notices only the taste. The narrator leaves open how much of her delight she owes to the knowledge she expects to gain."],
+      ["join", "IX.990–1007", "Two kinds of tears", "Eve weeps for joy over Adam’s willingness to share her fate. When he eats, the drops come from the sky. Eve joins him in eating again."],
+      ["sentence", "X.201–218", "The first service", "Adam will have to sweat for bread. Even as the Son postpones his death, he clothes the couple against a change of weather. The narrator recalls the washing of feet."],
+      ["war", "X.709–717", "A change of diet", "Creatures that used to graze begin eating one another. Some flee at the sight of a human, others glare. Adam can see only part of the damage from his hiding place."],
+      ["prayer", "X.1090–1104", "Words put into practice", "Adam imagines their tears watering the ground and their sighs filling the air. Within a few lines the narrator repeats the image as the two do what Adam proposed."],
+      ["incense", "XI.22–36", "A different harvest", "The Son calls those prayers the first fruits of grace. He judges their fragrance sweeter than anything Adam could have grown in Eden before he fell."],
+    ]),
+    reading("sight", "Sight gives way to speech", "XI–XII", "Keep the listener on the hill while his descendants come and go. The lesson ends with advice for living outside the gate.", [
+      ["hill", "XI.368–384", "Two sleepers", "Eve stays asleep below as Adam wakes to foresight. Michael reminds him of the earlier occasion when he slept and she came to life."],
+      ["brothers", "XI.429–455", "Before Adam knows them", "An altar divides the tilled field from the sheepfolds. Adam asks why the man who offered the better sacrifice has suffered. Only then does Michael tell him the men are brothers."],
+      ["flood", "XI.850–862", "Signs of land", "The ark seems fixed on a peak. After the raven, a dove goes out twice. The olive leaf in its bill gives Adam a sign of peace even before dry ground appears."],
+      ["speech", "XII.1–12", "A traveller’s halt", "The pause at the book division resembles a midday rest on a journey. It gives Adam a chance to speak before Michael asks him to listen to the rest."],
+      ["abraham", "XII.142–158", "What Adam can still see", "The vision has ended, yet Michael can point out Carmel, the Jordan and the Nile. His voice supplies the future movements of a family across that landscape."],
+      ["throne", "XII.320–334", "Two royal sons", "The promise looks to the last of kings. Michael returns to the next generation to tell how David’s immediate heir will move the ark from tents to a temple."],
+      ["rising", "XII.411–424", "Who sees the rising?", "The stars of morning will see the Son come from the grave. Adam hears what the deliverer’s death and return will mean for his own release."],
+      ["renewed", "XII.456–465", "A wider Paradise", "The Son resumes his place at the Father’s right hand before returning as judge. For those he receives into bliss, Michael allows either Heaven or a wholly transformed Earth."],
+      ["within", "XII.575–590", "A limit to knowledge", "Knowing every star by name would add nothing essential to the lesson. Michael asks for deeds to match knowledge, then calls Adam down from the summit."],
+      ["exit", "XII.625–649", "A last look back", "The heat of the approaching sword hastens their steps downhill. Only from the plain do they turn to see the armed gate behind them. Their next steps are slow."],
+    ]),
   ];
   return { ...common, id: id + "-timeline", name: "The bridge foretold",
     note: "Read to the right through Milton’s twelve books. Read upward through the events they describe. The first high point gives away the bridge. The poem then returns us to Satan in mid-flight. Follow the second steep turn down to Raphael’s war in Heaven.",
@@ -541,7 +737,7 @@ function readings() {
     "III.419–431 · The bare outside of the world under Satan’s feet",
     "IX.780–787, 996–1004 · Earth responds twice to the taking of the fruit",
     "X.230–281 · Sin feels the attraction and Death smells prey",
-    "X.282–325 · Gathering, fixing and chaining the causeway at the original landing",
+    "X.282–325 · Polar winds, Xerxes, and chaining the causeway at the original landing",
     "X.326–370, 384–422 · Recognition and the division of the travellers",
     "X.466–479, 585–609 · The report in Hell and the arrival of the pair in Paradise");
   const spec = [];
@@ -549,7 +745,7 @@ function readings() {
   const refs = {
     council: [1], claim: [1], prey: [2], shell: [5], gate: [2], launch: [3], rise: [3], smoke: [3], drop: [3], lift: [3], struggle: [3],
     rebound: [3], throne: [3], forecast: [4], light: [4], landing: [4, 5], eat: [6], join: [6],
-    drawn: [7], smell: [7], mole: [8], pins: [8, 9], bridge: [8, 9], traffic: [4, 8], return: [9],
+    drawn: [7], smell: [7], mole: [8], pins: [8], bridge: [8, 9], traffic: [4, 8], return: [9],
     division: [8, 9], report: [10], eden: [10], descent: [9, 10], through: [9, 10],
   };
   const evidence = (id, name, passage) => ({ id, name, books: [title], ...passage, refs: [0, ...refs[id]] });
@@ -577,12 +773,13 @@ function readings() {
   words(700, 256, "The traveller still has to struggle", 31);
   for (const y of [345, 700]) {
     const early = y === 345;
-    const a = early ? open : cite("X.282–300", "Sin and Death drive matter toward the mouth of Hell. Death strikes it with his mace and makes it solid.");
+    const a = early ? open : cite("X.282–300", "Like polar winds packing ice into a sea passage, the builders drive matter together. Death strikes the soil with his mace and stills the rest with his gaze. The two anchor this shore to Hell’s roots with slime.");
     badge(148, y, 23, "square", "gold", early ? "gate" : "mole", early ? "Sin opens the gates" : "The builders start", a);
-    badge(1252, y, 23, "diamond", "teal", early ? "landing" : "pins", early ? "The first landing" : "Chains at the landing", early ? landing : bridge);
+    badge(1252, y, 23, "diamond", "teal", early ? "landing" : "pins", early ? "The first landing" : "Chains at the landing", early ? landing :
+      cite("X.306–320", "Milton compares the work to Xerxes bridging the Hellespont to subdue Greece. The king joins Asia and Europe and lashes the angry waves. Back in Chaos, pins of adamant and chains secure the hanging rock to the world’s bare exterior."));
     words(148, y - 52, "Hell", 28);
     words(1252, y - 52, "Outer wall", 28);
-    words(148, y + 61, early ? "Sin turns the key" : "Death strikes soil", 20, "caption");
+    words(148, y + 61, early ? "Sin turns the key" : "Death hardens the soil", 20, "caption");
     words(1252, y + 61, early ? "Satan lands" : "The chains hold", 20, "caption");
   }
   card(148, 228, 202, "Satan offers prey", "II.817–849", "prey",
@@ -644,7 +841,7 @@ function readings() {
     cite("X.585–609", "Sin reaches Paradise in bodily form. Death follows close behind. Sin assigns him plants and animals as his first food."), "teal");
   add({ mark: "link", from: "mole", to: "report", via: [[49, 700], [49, 792], [137, 792]],
     arrow: "end", weight: 3, tint: "teal", ...evidence("through", "Through the empty gates",
-      cite("X.414–422, 466–479", "Satan passes the abandoned post. The straight road has brought him to Hell, where he reports what the builders have done.")) });
+      cite("X.414–422, 466–479", "Chaos strikes back with waves, but the bars hold. Satan passes the abandoned post. He tells the assembly that a broad road now lies ready for their march.")) });
   add({ mark: "link", from: "pins", to: "eden", via: [[1351, 700], [1351, 792], [1263, 792]],
     arrow: "end", weight: 3, tint: "teal", ...evidence("descent", "Down through the stars",
       cite("X.397–414, 585–590", "Satan directs his children to Paradise. They fly among the constellations as he goes the other way.")) });
@@ -652,7 +849,7 @@ function readings() {
     note: "Read across the broken flight. Between the thrones of Chaos and the first glimmer of light, the narrator jumps forward. The open circle marks that glimpse. The solid one marks the work done in Book X. The teal arrows separate the travellers. Satan goes back to Hell. The builders continue to Eden.",
     geography: { chart: "diagram", sources: witnesses, archetype: "board", cartouche: [700, 102],
       subtitle: "Who can cross, and when?", spec },
-    books: book("The gates and the outer wall stay fixed in both scenes. The broken line follows the changes of movement at II.927–950. Its height leaves the change of units from fathoms to miles unscaled. The arch stands for the whole causeway. The narrator supplies the forecast. Sin credits her father with the design at X.354–370, though she and Death build it.") };
+    books: book("The gates and the outer wall stay fixed in both scenes. The broken line follows the changes of movement at II.927–950. Its height leaves the change of units from fathoms to miles unscaled. The arch stands for the whole causeway. Two comparisons frame its construction. Winds drive ice together until it blocks a passage in X.289–293. Xerxes makes a passage for conquest over the Hellespont in X.306–311. The narrator supplies the forecast. Sin credits her father with the design at X.354–370, though she and Death build it.") };
 }
 
 // Sin’s retrospective and Michael’s lesson have different horizons. The

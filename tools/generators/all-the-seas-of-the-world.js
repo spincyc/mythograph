@@ -13,10 +13,11 @@ const title = "All the Seas of the World";
 const retail = "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053";
 const ebook = "https://sno-isle.overdrive.com/media/6510130";
 const frame = [0, 0, 1400, 960];
-const limits = "Retail units count nonblank lines including the heading and dividers. The Penguin Random House Retail excerpt stops before Abeneven. The longer Penguin ebook sample on OverDrive covers the cast list, Chapters I and II and the opening of III through the killing in the shop. Later events lie outside this reading.";
 const chapters = {
   bay: "I · The dark ship and four passengers on the stony beach",
   split: "I · Al-Siyab’s departure and the disguise on the strand",
+  stake: "I · Dhiyan, the Almassar commission and Nadia’s growing stake in the ship",
+  remit: "I · The rumour about sons, the two children and Rafel’s memory of exile",
   deck: "I · Rafel at the rail and Elie’s order to light the lamps",
   share: "I · Nadia recalls Dhiyan, the ship’s backers and the offer in Almassar",
   exile: "I · The Kindath quarter and the father who buys passage for three",
@@ -32,20 +33,45 @@ const chapters = {
 };
 // Print locators belong in the sheet and book. Only web addresses go to
 // the kit’s top-level URL check. Assign each sheet its own local indices.
-function reading(keys, excerptOnly = false) {
+// The later witness is the Russian translation. Use episode locators
+// rather than page numbers, which vary by device and edition.
+const laterChapters = {
+  III: "The cabin bolt, the fatal dose and the decision to sail on",
+  IV: "Marsena, the brothers’ payment and Gaelle’s account of the boys",
+  V: "The captured diplomat, Lenia’s name and the visit to the Vidals",
+  VI: "The price of the diamond and the attempt to seize Tamir",
+  VII: "The coffin at the port and the manuscript in Rhodias",
+  VIII: "Ricci’s audience and Lenia’s way back to the boat",
+  IX: "The empty shore, Ciotto’s questions and the Daughters of Jad",
+  X: "The spring festival attack in Firenta and the voice in the sanctuary",
+  XI: "Leora’s window, Carlo’s gate and the inscriptions in the olive grove",
+  XII: "Folco’s commission, Corinna’s letter and Rafel’s request to Sardi",
+  XIII: "The Vidal share and the message from Asharias at the hunting lodge",
+  XIV: "The fire at the Arsenal and the insurance on the carrack",
+  XV: "The departure, two letters for Marsena and the march from Abeneven",
+  XVI: "The ruins, the harbour tower, the open gates and the summer ride",
+};
+const laterLimits = "The English samples cover the cast list and the action through the shop in III. For the rest of III through XVI, selections follow N. Kh. Ibragimova’s Russian translation, checked in an unofficial transcription bearing the 2024 Eksmo copyright notice. Names absent from the English sample are transliterations. Retail units count nonblank lines, including dividers and the heading.";
+function reading(keys, excerptOnly = false, later = []) {
   const sources = [retail, ...(!excerptOnly ? [ebook] : []),
     ...keys.map(k => "Guy Gavriel Kay, " + title + " (Berkley, 2022), Chapter " + chapters[k])];
   const byKey = Object.fromEntries(keys.map((k, i) => [k, sources.length - keys.length + i]));
   const refs = keys => keys.split(" ").map(k => byKey[k]);
   const scene = (keys, locator, note) => ({refs: [1, ...refs(keys)], locator, note});
-  return {sources, refs, scene};
+  const byChapter = new Map(later.map(ch => [ch, sources.push(
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter " + ch + " · " + laterChapters[ch]) - 1]));
+  function translated(ch, moment, note) {
+    if (!byChapter.has(ch)) throw Error("Missing chapter " + ch);
+    return {refs:[byChapter.get(ch)], locator:"Chapter " + ch + " · " + moment, note};
+  }
+  return {sources, refs, scene, translated};
 }
 function view(suffix, name, note, routes, reading) {
   const {sources} = reading;
   return {
     id: group + suffix, companion: group, title, name, author: "Guy Gavriel Kay", category: "Fantasy",
     preview: frame, sources: sources.filter(u => u.startsWith("https://")), note, books: [{
-      title, limits: suffix === "-watch" ? "Penguin Random House’s Chapter I excerpt only. Count nonblank lines, including the heading and dividers, as units. The sample ends before anyone reaches Abeneven." : limits,
+      title, limits: suffix === "-watch" ? "Penguin Random House’s Chapter I excerpt only. Count nonblank lines, including the heading and dividers, as units. The sample ends before anyone reaches Abeneven." : laterLimits,
       sources, routes,
     }],
   };
@@ -96,7 +122,9 @@ function lamp(x, y, lit) {
 
 function land() {
   const B = require("../kit/buildings");
-  const edition = reading(["market","family","climb","crown","book","jewel","search","shop"]);
+  const edition = reading(["market","family","climb","crown","book","jewel","search","shop"],false,
+    ["III","IV","V","VI","VII","X","XI","XIV","XV","XVI"]);
+  const atlasRef = edition.sources.push("Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), front matter · Map of Batiara, the Seressine coast and the route inland from the west") - 1;
   const asPoint = p => p.map(K.round);
   const bay = ([x,y]) => asPoint([x * .67, y * .67 + 78]);
   const ship = [271,312], sight = [661,395], beach = [809,572], rower = [403,461];
@@ -104,7 +132,7 @@ function land() {
   const trail = [shift(ship,142,-60),[554,209],[832,196],shift(east,-22,0)];
   const anchors = {
     ship:bay(ship), sight:bay(sight), beach:bay(beach), rower:bay(rower), inland:bay(inland), east:bay(east),
-    port:[818,348], quarter:[769,518], square:[927,567], stall:[855,647], carpet:[1026,649],
+    change:[1111,555], port:[818,348], quarter:[769,518], square:[927,567], stall:[855,647], carpet:[1026,649],
     prayer:[1191,589], lesson:[898,754], small:[1196,748], shop:[1314,820],
     temple:[945,412], gate:[1077,426], grove:[1180,402], fountain:[1294,389], steps:[1311,307],
     door:[1310,224], divan:[1164,222], fire:[1239,156], inner:[1092,152],
@@ -147,7 +175,7 @@ function land() {
     lamp(87, 219, false), lamp(...shift(east, 70, -4), true),
     // A fan of vision with a hard stop at the small boat. No beam from a lamp.
     K.shape([shift(ship, 114, -36), shift(sight, 110, -92), shift(sight, 114, 45), shift(sight, -59, 45)], "interior", "#ecd69d", "diagonal"),
-    F.ship(...ship, {scale: 2.13, flag: null}),
+    F.ship(...ship, {scale: 1.82, flag: null}),
     ripple(shift(ship, 0, 10), 134),
     F.boat(...sight, {crew: 4, scale: 3.75, oars: false}),
     K.shape(K.ribbon([shift(sight, 81, -90), shift(sight, 110, -92), shift(sight, 114, 45), shift(sight, 90, 45)], 7), "roof", "#a5472b"),
@@ -197,12 +225,52 @@ function land() {
     K.times(3,i=>K.shape(K.box(1286,793+i*7,15,5),"roof","#654a42")),
     B.gatehouse(1013,857,{w:46,h:35,shut:false}),
   );
-  const scene = K.group(sea,stone,rocks,city,
+  // Regional inset. The front map gives the relative positions on the
+  // peninsula. Ports on the other shores are schematic. Keep the two
+  // scales separate even at the point where the voyage resumes.
+  const northern = K.rough([[37,654],[86,675],[115,710],[160,694],[181,655],[215,647],[254,667],
+    [248,691],[262,704],[306,721],[313,743],[337,762],[352,765],[368,790],[366,799],
+    [391,811],[420,826],[432,817],[430,807],[453,791],[437,762],[445,741],[427,711],[441,694],
+    [428,668],[453,653],[473,630]],{closed:false,amp:2,seed:34});
+  const southern = K.rough([[37,902],[90,893],[154,869],[191,874],[233,862],[255,864],[278,878],
+    [320,870],[368,875],[413,893],[433,891],[452,877],[476,878],[501,872],[546,877],
+    [568,872],[590,874],[625,869],[652,872]],{closed:false,amp:2,seed:23});
+  const ports = {
+    "Abeneven":[154,869],"Marsena":[115,710],"Sorenica":[391,811],"Patriarch’s port":[337,762],
+    "Rhodias":[413,780],"Firenta":[303,672],"Bischio":[341,699],"Western harbour":[248,691],
+    "Seressa":[453,653],"Eastern landing":[590,874],"Tarouz":[433,891],
+    "Harbour tower":[476,878],"Ruins":[555,903],
+  };
+  const inset = K.group(
+
+    K.shape(K.box(32,625,625,300),"metal","#b3a482"), K.shape(K.box(36,629,617,292),"water","#0b2338"),
+    K.shape([[37,630],...northern],"interior","#36526a"),
+    K.shape([...southern,[652,920],[37,920]],"interior","#36526a"),
+    K.line(northern,1.5,"canal"), K.line(southern,1.5,"canal"),
+    K.shape(K.ring(393,715,5,5,14),"metal","#ddbd74"),
+    K.shape(K.ring(393,715,2.4,2.4,14),"interior","#233e4f"),
+    // Ranges between the two shores and above the western port.
+    [[305,709],[313,714],[321,717],[333,722],[348,727],[353,731],[364,738],
+      [378,746],[393,751],[400,754],[405,764],[389,789],[399,795],[410,802]]
+      .map(([x,y],i)=>K.shape([[x-7,y+4],[x,y-(i%3+5)],[x+7,y+4],[x+2,y]],"roof","#7797a1")),
+    K.line(K.smooth([[258,699],[279,698],[289,700],[303,692],[329,690],[355,686],[379,669]],10),1.5,"canal"),
+    K.arcade(548,890,35,15,3,{open:"#122b3d"}), B.tower(477,878,{w:13,h:16,gate:false,windows:0}),
+    F.ship(121,816,{scale:.73,flag:null}),
+    Object.entries(ports).filter(([k])=>!["Ruins","Harbour tower"].includes(k)).map(([,p])=>[
+      K.shape(K.ring(...p,5.2,5.2,14),"metal","#ddbd74"),
+      K.shape(K.ring(...p,2.4,2.4,12),"interior","#233e4f"),
+    ]),
+  );
+  const scene = K.group(sea,stone,rocks,city,inset,
+    K.wall(1087,525,48,30,{tint:"#ab8c70"}),K.door(1103,533,16,22,{open:true}),
+    K.line([[1015,517],[1037,523],[1073,515]],1.3),
+    K.times(4,i=>K.shape(K.box(1020+i*13,519+(i%2?3:0),10,9+i%2*4),"interior","#cfb795")),
     plan([[634,507],[671,482],[714,471]]),
-    plan([[442,601],[442,872],[1013,872],[1013,859]]));
+    plan([[442,580],[442,606],[698,606],[698,872],[1013,872],[1013,859]]));
   const road = (kind,name,points) => ({kind,name,points,minZoom:1});
   const roads = [
     road("highway","Coast road",[[632,527],[675,502],[718,492],[797,481],[867,515],a.square]),
+    road("lane","The second shop",[a.change,[1071,546],[1050,542],[1023,510],[991,492],[918,485],[875,445],[846,413],a.port]),
     road("street","From the docks",[a.port,[829,397],[846,460],[895,494],a.square]),
     road("street","Ascent to the palace",[a.square,[971,508],[950,470],a.temple,[1008,403],a.gate]),
     road("street","Through the market",[a.lesson,[936,682],a.square,[970,619],a.carpet,[1107,654],a.small,a.shop]),
@@ -228,6 +296,12 @@ function land() {
     id,place,label,...edition.scene(key,"Chapter " + locator,note),
     links:[{label:"Find the scene in the telling",hash:"#"+group+"-timeline?event="+event}],
   });
+  function passage(id,place,label,ch,moment,note,event) {
+    const proof = edition.translated(ch,moment,note);
+    if (["Seressa","Rhodias","Western harbour","Patriarch’s port","Bischio","Firenta","Sorenica"].includes(place)) proof.refs.push(atlasRef);
+    return {id,place,label,...proof,
+      links:[{label:"Find the scene in the telling",hash:"#"+group+"-timeline?event="+event}]};
+  }
   const routes = [
       voyage("Nadia and three men", "Chapter I · units 12–14, 39, 45",
         "Rafel sees the boat leave. Only the reader follows it all the way in.", [
@@ -296,17 +370,62 @@ function land() {
         foot("exit/gate","Palace gate","Out of the palace","climb","II · The return by the same way","This is the limit of the return we can reconstruct from the escort’s way in. Ghazzali’s orders do not establish her next destination.","outside"),
         foot("exit/shop","Boarded shop","Waiting ahead of him","shop","III · Ghazzali opens the low door","The partners had arranged a separate meeting place. Ghazzali finds her there with a change of clothes set out for him.","shop"),
       ]),
+      voyage("The second shop","III · Before the midday bells","Nadia makes another change on her way to the water. Follow the clothes that let her step out of the role of a stranger and be recognized again.",[
+        passage("clothes/shop","Boarded shop","Leaving the body","III","The purse and the door","She leaves Ghazzali behind and takes his purse. A finder might suppose he died for the money.","second-shop"),
+        passage("clothes/change","Second shop","Washing overhead","III","Halfway to the quay","Nadia follows a crooked street and a narrow alley to another rented shop. Here she discards her veil and changes into the clothes of a successful trader.","second-shop"),
+        passage("clothes/quay","Abeneven harbour","Two merchants wave","III","The warehouses and the Wake","Nobody interrupts the last part of the walk. She boards openly with both treasures hidden and gives Rafel the news on deck.","cabin"),
+      ]),
+      voyage("North with the prizes","III–V · The partners’ crossing","The owners can collect their payment in Ferrieres. Finding a buyer for the stone takes them farther, to the house overlooking the port of Sorenica.",[
+        passage("prizes/abeneven","Abeneven","A report behind a bolt","III","The stern cabin","Nadia reveals the diamond and book to her partner aboard the Wake. The city in the inset is the port enlarged above it.","cabin"),
+        passage("prizes/marsena","Marsena","Ahead of the news","IV","The passage to Marsena and the tavern","The quick crossing brings the partners to the brothers who ordered the killing. Here Rafel also hears that his nephews know their uncle’s part in their support.","payment"),
+        passage("prizes/sorenica","Sorenica","The view from the terrace","V","Raina’s view of the quay and her guest","Raina sees a ship hoist the two moons. Soon she is questioning a guest who recognizes a man from Marsena and now gives her name as Lenia Serrana.","name"),
+      ]),
+      voyage("Folco’s gifts","VI–VII · From Sorenica to Rhodias","A sea passage saves time with a body on board. The partners arrive in Rhodias with a very different offering.",[
+        passage("gift/market","Sorenica","The thwarted abduction","VI","The leather seller’s booth","The woman who raised the alarm stands looking at the body of Ziyar. Folco has a use for the remains of so formidable a corsair.","raid"),
+        passage("gift/quay","Patriarch’s port","The official abandons his forms","VII","The deep harbour of Filonico","The coastal voyage ends at a port under the Patriarch’s authority. On learning the commander’s identity, the official arranges horses and a cart for the coffin.","coffin"),
+        passage("gift/palace","Rhodias","The captive’s testimony","VII","The Patriarch’s audience","Here the body goes to the Patriarch. In the same city the captive diplomat identifies the book from Khatib and the partners earn a reward.","witness"),
+      ]),
+      voyage("Lenia in the hills","X–XI · A voice in Bischio","The rescue of Antenami gives Lenia an escort. A voice heard in the sanctuary gives her a reason to travel.",[
+        passage("hills/sanctuary","Firenta","The wounded man","X","The festival of the spring sun","While Rafel bleeds, instructions reach her through a voice she has heard once before. She passes the advice to the men tending him.","voice"),
+        passage("hills/window","Bischio","At the window","XI","The northern approach and the shoemaker’s house","From the road on the hill she looks down on Bischio. In town the voice leads her to a girl sitting in the sunlight with an adult’s book.","window"),
+        passage("hills/ranch","Carlo’s ranch","A brother’s welcome","XI","The road to the gate","Carlo recognizes his sister from a distance. She hears her parents’ names again in the names he has chosen for his children.","brother"),
+      ]),
+      voyage("Elie’s command","XIV–XVI · From the shipyard to the harbour tower","After the fire the city equips the new carrack with fourteen guns. A glimpse of reflected light shows the captain where he can use them.",[
+        passage("captain/yard","Seressa","Fire in the Arsenal","XIV","Rafel sees the fire","The danger extends to the whole shipyard. Among those who help save the partners’ carrack is Skandir, who accepts the offer of a passage on her.","passage"),
+        passage("captain/beach","Eastern landing","A difficult shore","XVI","Elie remembers the reefs","The captain takes the helm himself to put a force of almost two hundred, including Folco, ashore to the east of Tarouz. He trusts his own judgment more than the local charts.","tower"),
+        passage("captain/guns","Harbour tower","A glint through the pines","XVI","The return past the headland","A gun catches the light through the trees. Elie can hit the tower from behind. Its own guns cannot turn to answer him.","tower"),
+        passage("captain/port","Tarouz","The harbour burns","XVI","The powder above the harbour","The tower falls. From the road the landing party hears explosions and sees black smoke above the ships. The first sign of help from the sea reaches the men on foot.","gates"),
+      ]),
+      voyage("Folco and Skandir","XV–XVI · A landing apart from the fleet","Trace Lenia’s crossing and the landward approach. While the ship attacks the harbour from the east, the soldiers face a fugitive ruler and his men.",[
+        passage("command/lagoon","Seressa","Lenia boards","XV","The quay across from the Arsenal","Lenia leaves Rafel behind. Sixty vessels prepare to sail into the lagoon. For this passage she has the company of Skandir.","fleet"),
+        passage("command/beach","Eastern landing","Beyond the harbour","XVI","Folco comes ashore","A small force lands at the ancient city east of Tarouz. Elie takes the ship back towards the fleet while Folco advances on foot.","hilt"),
+        passage("command/stones","Ruins","Zariq without his beard","XVI","The old city by Tarouz","Lenia recognizes the fugitive by his face and his sword. She intervenes when he and Skandir prepare to fight before both companies.","duel"),
+        passage("command/city","Tarouz","Through the open gates","XVI","The road from the east and Folco’s terms","The garrison marches out to face the troops from Ferrieres. Folco’s men attack from behind. His interpreters then carry a promise of safe departure to the townspeople.","mercy"),
+      ]),
+      voyage("The summer ride","XVI · The search for Rafel","Lenia keeps the horse Cerra gives her as she changes escorts. The same horse carries her to the gate where Carlo once had to invite her in.",[
+        passage("summer/port","Seressa","Accounts left with Cerra","XVI","The unloading after Tarouz","The partners’ ship comes back with a share of the spoils. Cerra takes charge of the accounts. Rafel has already gone to Firenta.","quay"),
+        passage("summer/dinner","Firenta","Dinner with Antenami","XVI","The house given for saving a life","Antenami would rather talk about horses than war. He thinks the absent merchant may have gone to Marsena. His family supplies new guards for the ride west.","pursuit"),
+        passage("summer/harbour","Western harbour","The old ship is still there","XVI","The harbour at Basidgio","On the way to the coast Lenia hears Leora again. Finding the Wake at anchor ends the search for a clue to Rafel’s movements.","pursuit"),
+        passage("summer/ranch","Carlo’s ranch","The novice and the foal","XVI","The second arrival at the ranch","Carlo notices how much better she rides. He opens the gate before she reaches it. The man she saw schooling a foal comes towards them in the sunlight.","home"),
+      ]),
   ];
   const step = (from,to,...via) => ({from,to,via,mode:"land"});
+  const sail = (from,to,...via) => ({from,to,via,mode:"sea"});
   const gap = (from,to,why) => ({from,to,break:why});
   return {
-    ...view("", "Beyond the rail", "The ship and boat mark successive moments. Rafel’s view ends at the fan. Rock clusters mark the stony shore. Broken arrows show planned rides. Only the longer ebook sample follows the party into Abeneven. Five pale contours mark the hill above the market. The city and palace are enlarged to show the climb east from the harbour. Relative street positions, buildings and distances are schematic. The blocks pick out the Kindath quarter, two markets and the palace precinct.", routes, edition),
-    geography: {chart:"land", sources:edition.sources, night:true, climate:"none", symbolScale:.65, cartouche:[206,654],compass:[856,114]},
+    ...view("", "Beyond the rail", "The ship and boat mark successive moments. Rafel’s view ends at the fan. Rock clusters mark the stony shore. Broken arrows show planned rides. Follow the two rented shops down to the harbour. Five pale contours mark the hill above the market. The city and palace are enlarged to show the climb east from the harbour. Relative street positions, buildings and distances are schematic. The framed inset changes scale. Batiara follows the front map in the Russian edition. Other coasts, tracks and the position of the ranch are schematic. No direct line between ports establishes a course or distance.", routes, edition),
+    geography: {chart:"land", sources:edition.sources, night:true, climate:"none", symbolScale:.65, cartouche:[211,48],compass:[856,114]},
     scene, anchors,
     land:{coast:[coast],hills,roads,blocks},
     places:{
-      regions:{"The crossing":[0,85,823,552],"Abeneven":[692,20,708,924],"Palace of the Pearl":[992,65,408,433],"Markets":[738,460,660,430]},
+      regions:{"Later journeys":[27,614,635,317],"The crossing":[0,85,823,523],"Abeneven":[692,20,708,924],"Palace of the Pearl":[992,65,408,433],"Markets":[738,460,660,430]},
       settlements:{
+        "Second shop":mark(a.change,0,25),
+        ...Object.fromEntries(Object.entries(ports).map(([name,p],i)=>[name,mark(p,...[
+          [0,25],[-7,-18],[-32,20],[-7,21],[44,2],[0,-16],[1,-12],[-31,29],
+          [-55,1],[0,-18],[-22,20],[42,17],[48,5],
+        ][i])])),
+        "Carlo’s ranch":mark([393,715],0,-14),
         "Silver Wake":mark(a.ship,0,44),"Last glimpse":mark(a.sight,0,-86),
         "Majriti beach":mark(a.beach,-2,43),"Al-Siyab rides off":mark(a.inland,-39,40),
         "One man returns":mark(a.rower,0,43),"East under lights":mark(a.east,-7,40),
@@ -321,12 +440,14 @@ function land() {
         "Fireplace":mark(a.fire,0,20),"Inner door":mark(a.inner,0,25),
       },
       titles:{
-        "Middle Sea":[364,98,0,31,"sea"],"Rafel at the rail":[172,363,0,15,"sea"],"Lights out":[61,314,0,15,"sea"],
+        "Middle Sea":[526,66,0,27,"sea"],"Rafel at the rail":[172,363,0,15,"sea"],"Lights out":[61,314,0,15,"sea"],
         "Four aboard":[443,396,0,15,"warning"],"Majriti coast":[183,543,0,27,"polity"],
         "Nadia and her companion":[595,580,0,16,"plain"],"Coast road":[708,450,-13,15,"plain"],
-        "Dashes show planned rides":[210,835,0,18,"warning"],
-        "Two days south":[554,706,0,18,"warning"],"Two days east":[703,910,0,18,"warning"],
-        "Avoiding villages":[625,805,0,16,"plain"],
+        "Dashes show planned rides":[792,806,0,15,"warning"],
+        "Two days south":[739,700,90,17,"warning"],"Two days east":[847,909,0,17,"warning"],
+        "Avoiding villages":[783,849,0,15,"plain"],
+        "Batiara":[397,676,0,15,"polity"],"Ferrieres":[112,659,0,14,"polity"],
+        "Later journeys":[553,672,0,20,"sea"],"III – XVI":[553,695,0,17,"sea"],
         "Then north":[1091,904,0,18,"warning"],"Landward gates":[995,807,0,15,"plain"],
         "Abeneven":[1168,54,0,31,"polity"],"Palace of the Pearl":[1153,304,0,17,"polity"],
       },
@@ -362,6 +483,22 @@ function land() {
       step("Main market","Smaller market",[970,619],[1031,654],[1107,654]),
       step("Smaller market","Boarded shop",[1254,767]),
       gap("Palace gate","Boarded shop","Nadia is already at the shop when Ghazzali arrives. Her path there is unreported."),
+      step("Boarded shop","Second shop",[1287,756],[1121,688],[1091,615],[1124,584]),
+      step("Second shop","Abeneven harbour",[1071,546],[1050,542],[1023,510],[991,492],[918,485],[875,445],[846,413]),
+      sail("Abeneven","Marsena",[93,843],[71,795],[77,753]),
+      sail("Marsena","Sorenica",[165,725],[217,748],[248,804],[337,827]),
+      sail("Sorenica","Patriarch’s port",[356,816],[315,791]),
+      step("Patriarch’s port","Rhodias",[358,765],[382,782]),
+      step("Firenta","Bischio",[330,682],[337,694]),
+      step("Bischio","Carlo’s ranch",[353,695],[367,693],[387,700]),
+      sail("Seressa","Eastern landing",[469,686],[467,738],[498,786],[546,829]),
+      sail("Eastern landing","Harbour tower",[550,854],[522,846],[486,849]),
+      sail("Harbour tower","Tarouz",[445,854],[423,864]),
+      step("Eastern landing","Ruins",[596,890],[575,898]),
+      step("Ruins","Tarouz",[516,896],[474,904]),
+      step("Seressa","Firenta",[417,643],[381,652],[335,649]),
+      step("Firenta","Western harbour",[288,660],[262,669]),
+      gap("Western harbour","Carlo’s ranch","Lenia leaves the harbour for Carlo’s. He guesses where she left her escort. The account skips straight to her approach."),
     ],
   };
 }
@@ -373,7 +510,7 @@ function timeline() {
   const scenes = [
     ["dark", 1, "Last light out", "12", "The ship’s last lantern goes out. The narrator has chosen a beginning."],
     ["bay", 2, "Into the bay", "13", "The second moon has yet to rise. A shallow bay offers secrecy within reach of Abeneven."],
-    ["boat", 3, "The boat goes down", "14", "Three men and one woman will make the crossing."],
+    ["boat", 3, "Boat lowered", "14", "Three men and one woman will make the crossing."],
     ["land", 5, "Four ashore", "14, 16, 39", "The narrator sends four to the beach. Nadia later accounts for each of the men who came with her.", "main", true],
     ["ride", 6, "Al-Siyab rides off", "16–19", "Nadia watches him leave with the men who met them. The turn towards Abeneven lies ahead."],
     ["row", 7, "One rows back", "39", "Nadia’s thoughts turn from Rafel’s private life to the boat. One man is rowing back alone."],
@@ -383,19 +520,19 @@ function timeline() {
     ["order", 9, "Weigh anchor", "46", "Rafel tells Elie to get the ship under way for the east."],
     ["lit", 10, "Lights again", "46–48", "Elie has the lamps relit. Now it suits them to be seen sailing in the guise of merchants."],
   ];
-  const edition = reading(["court","market","family","climb","crown","book","jewel","search","shop"]);
+  const edition = reading(["court","market","family","climb","crown","book","jewel","search","shop"],false,Object.keys(laterChapters));
   const {sources, scene} = edition;
   const events = scenes.map(([id,t,name,units,note,narrativeRole = "main",major], i) => ({
     id, t, name, order: i + 1, readingOrder: i + 1, segment: "action", orderSegment: "telling",
-    track: "crossing", date: "Unit " + units.split(/[–,]/)[0], narrativeRole, major,
+    track: "crossing", date: major ? "Unit " + units.split(/[–,]/)[0] : undefined, narrativeRole, major,
     kind: major ? "revelation" : "milestone", books: [title], ...cite(units, note),
   }));
   function add(id, t, track, name, key, chapter, moment, detail, narrativeRole = "main", kind = "milestone") {
     const order = events.length + 1;
     events.push({id, name, t, order, readingOrder: order, orderSegment: "telling", segment: "action", track,
-      date: chapter, books: [title], narrativeRole, kind, major: kind !== "milestone",
+      date: kind === "milestone" ? undefined : chapter, books: [title], narrativeRole, kind, major: kind !== "milestone",
       ...(["walk","shelter"].includes(id) && {certainty:"inferred"}),
-      ...scene(key,"Chapter " + chapter + " · " + moment,detail)});
+      ...(key ? scene(key,"Chapter " + chapter + " · " + moment,detail) : edition.translated(chapter,moment,detail))});
   }
   // The same chain is discovered in Chapters I and III. The earlier
   // telling gives the consequence before we have even met the guest in town.
@@ -450,6 +587,122 @@ function timeline() {
   add("death",31,"nadia","Nadia’s verdict","shop","III","The scissors and the change to Nadia’s viewpoint",
     "Nadia kills Ghazzali. In the next passage she weighs his breach of their agreement and the danger of pursuit. The ebook sample ends during that reckoning.", "main","death");
 
+  // The earlier crossing of ibn Rusad and the dated winter dispatch
+  // interrupt the march from the first spring to the second.
+  function next(chapter, id, t, track, name, moment, detail, role, kind) {
+    add(id,t,track,name,null,chapter,moment,detail,role,kind);
+  }
+  next("III","second-shop",31.5,"nadia","A second shop","An alley under the laundry",
+    "Nadia takes Ghazzali’s purse to suggest a robbery. Halfway to the quay she reaches another rented shop. Here she leaves the purse for the man who sheltered her and changes into clothes in which she can trade openly.");
+  next("III","cabin",32,"nadia","The bolted cabin","The stern of the Silver Wake",
+    "After changing again in a second rented shop, Nadia reaches the ship. She tells Rafel of the partial dose and Ghazzali’s death. With the door bolted she shows him both prizes. The book, even more than the diamond, makes his hands shake.");
+  next("III","dose",33,"crossing","Enough poison","Rafel explains his instructions",
+    "Ghazzali had never killed before. Fearing that his nerve would fail, Rafel let him believe it would take the whole vial. By evening Keram is dead despite the guest’s attempt to spare him.","main","revelation");
+  next("III","choice",34,"nadia","Beyond Marsena","The offer to leave her in port",
+    "Rafel has buyers in mind in Batiara. Twice she has stayed behind on such voyages. This time Nadia decides to accompany him even when she learns how close the journey will take her to her old home.");
+  next("IV","payment",35,"court","The employers pay","The brothers in the tavern in Marsena",
+    "The Wake has outrun the news. Zariq and Ziyar ibn Tihon learn of the success from the partners. They leave the disposal of Ghazzali’s share to Rafel.");
+  next("IV","nephews",36,"crossing","An uncle expected","Gaelle on the way to the gate",
+    "Gaelle has finally told the boys where the money comes from. Rafel will see his nephews in the morning. Their father has been missing for years.","main","revelation");
+  next("V","capture",-1,"scholars","Papers at sea","The diplomat leaves Khatib",
+    "Nearly a year earlier, pirates caught a ship bound for Almassar. One read Asharite. Ibn Rusad had little time to sort the dangerous papers from those that might establish his value to a captor.","flashback");
+  next("V","name",37,"nadia","Lenia Serrana","Raina questions her visitor in Sorenica",
+    "Nadia has followed a man she remembers from the tavern in Marsena. Asked about her origins in the Vidal house, she answers with the name of the girl taken from a farm in Batiara.","main","revelation");
+  next("V","refusal",38,"court","Raina declines","Tamir tries on the diamond",
+    "Tamir puts on the stone, but Raina Vidal cannot risk possession. Folco jokes about his wife’s reaction if he lets the opportunity slip. He and the merchant arrange to talk privately.");
+  next("VI","price",39,"crossing","A price for the stone","The walk down the corridor",
+    "Rafel carries the box two doors down to Folco. They agree on a sum that makes both partners wealthy. The sale puts the trophy of a murdered khalif into a commander’s hands.");
+  next("VI","signal",40,"nadia","A silent warning","The leather stall and the hood",
+    "Tamir stops to look at gloves. A voice in Lenia’s mind warns her to turn. She snatches off her hood to signal Folco, draws her knife and faces the attackers.","main","discovery");
+  next("VI","raid",41,"court","Ziyar falls","The market after the attempted abduction",
+    "The raiders never touch Tamir. Among the bodies on the ground lies one of the two men who paid for Keram’s murder. Zariq will have to reckon with the loss of his brother.");
+  next("VII","coffin",42,"court","A coffin ashore","The port official and the cart",
+    "Folco wants to present Ziyar’s body in Rhodias. A port official abandons his paperwork when he learns whose passage he is delaying. He supplies a cart for the coffin and horses for the party.");
+  next("VII","witness",43,"scholars","The book recognized","Ibn Rusad before the High Patriarch",
+    "The captive identifies the copy of Ibn Udad’s work stolen from Khatib. The sight almost brings him to his knees. His testimony secures a reward for the partners who brought the manuscript.","main","convergence");
+  next("VII","surname",44,"nadia","A question of names","Antenami Sardi’s call",
+    "Antenami knows a man who deals in horses and shares Lenia’s surname. She tries to dismiss the possibility of kinship. The question stays with her.");
+  next("VII","exile",45,"scholars","An exile looks down","The scholar in di Vigano’s palace",
+    "A scholar from Sarantium sees his own body after taking his life. Beside the diplomat’s complaints of captivity Kay sets another man’s grief over the loss of an entire city.");
+  next("VIII","alias",46,"crossing","A merchant’s alias","Ricci recalls his father in Seressa",
+    "Rafel tells the acting duke of trading for his murdered father. The name he used in those days is the detail that convinces Ricci. A private memory has opened a door in the council city.");
+  next("VIII","fog",47,"nadia","Voices in the fog","From the tavern to the landing",
+    "Two men follow Lenia towards her boat. She hears strangers challenge them but cannot see the encounter. Her boatman wants to leave before they discover who else is in the fog.");
+  next("IX","apology",48,"court","Cerra apologizes","The adviser’s visit after the reception",
+    "Guidanio Cerra comes to apologize to Lenia. What he regarded as a precaution she experiences as an affront to her ability to look after herself.");
+  next("IX","stranded",41.5,"court","The empty sea","Ayaash watches the water",
+    "Back on the coast after the raid in Sorenica, Farai’s son waits for a galley that will never come. Its crew have chosen flight to the east over reporting Ziyar’s loss in Tarouz.","flashback");
+  next("IX","ciotto",49,"crossing","Ciotto’s questions","The interview after the attack",
+    "Branco Ciotto wants to know what Folco seeks from Seressa. His captive reminds him of the shipbuilding order the city could lose by treating a merchant this way.");
+  next("IX","daughters",49.5,"nadia","A costly retreat","The audience with the Senior Daughter",
+    "While Rafel faces his questioner, Lenia tests another sort of power. She asks what rich families pay for seclusion and prayers. Cerra waits outside to see to the horses.");
+  next("IX","rescue",50,"court","A knock at the door","Folco confronts Ciotto",
+    "Ciotto cannot keep Folco out. An attack on a man of his company gives Folco grounds to expose the councillor before the Twelve. He prescribes a substantial apology to Rafel.");
+  next("X","sardi",51,"court","A sword in Firenta","Spring festival in the sanctuary",
+    "The priest’s warning comes too late for Versano. The conspirators expect a rising against the Sardi once news spreads. With Piero and Antenami alive, the city turns on the plotters instead.");
+  next("X","wound",52,"crossing","In the blade’s path","A throwing knife and a sword",
+    "Lenia’s knife stops a second attacker, but the unarmed man who stepped into his path is already badly wounded. Rafel asks that someone take his parents to Marsena.","main","convergence");
+  next("X","voice",53,"nadia","A second voice","Instructions for the physician",
+    "Lenia repeats advice relayed through the voice she heard in Sorenica. There may still be time to stop the bleeding. Folco urges the physician to try. The messenger says the advice came from another woman.");
+  next("XI","window",54,"nadia","The child at the window","A shoemaker’s family in Bischio",
+    "Seeking the woman who speaks in her mind, Lenia comes upon a little girl with a large book. She hears Leora before the child looks up and greets her aloud.","main","revelation");
+  next("XI","brother",55,"nadia","Carlo at the gate","A rider on the ranch road",
+    "Carlo recognizes his sister after more than twenty years. He tells her when their mother died. His children bear the names of his and Lenia’s parents, Strani and Aura. The gate is still closed when he offers her a home.");
+  next("XI","lessons",56,"nadia","A patient teacher","The horses at Carlo’s ranch",
+    "Carlo begins teaching her to ride better. He has more difficulty taking in the idea that his sister intends to sail to war and use the weapons she has learned to handle.");
+  next("XI","grove",57,"court","Two older graves","Ayaash in the lands of Cassiano",
+    "Ayaash tries to find work among men of his own faith. Afraid of losing their land, two brothers kill him. The names on the nearby graves are the same two names we have just heard from Carlo.");
+  next("XII","commission",58,"court","A commander named","Summer news of the expedition",
+    "The High Patriarch has appointed Folco to command. He can produce documents promising ships and sailors from Seressa. Zariq faces the prospect of an assault without his brother.");
+  next("XII","hunt",59,"nadia","The duchess’s hunt","Corinna questions Lenia",
+    "News of the woman serving Folco travels between Macera and Acorsi. Out hunting, Lenia takes issue with the duchess’s questions even as Leora’s curiosity intrudes on their conversation.");
+  next("XII","searchbrother",60,"crossing","Sardi’s agents","Piero’s desk in Firenta",
+    "Rafel asks Piero to trace his missing brother, who may have changed his name. The search begins in Marsena. Rafel also sends Ghazzali’s family the dead man’s share of the assassination fee.");
+  next("XIII","share",61,"court","Tamir’s share","Raina considers the harvest festival",
+    "Tamir has adopted the worship of Jad in Cassiano. She accepts an offer for her stake in the Vidal businesses. Raina now has to raise the money to bring the whole fortune under her control.");
+  next("XIII","envoy",62,"nadia","News in the corridor","The hunting lodge in Ferrieres",
+    "The envoy tells Lenia that Asharias will send Zariq no help. He asks that the townspeople be spared. She repeats his words as closely as she can to Folco.","main","revelation");
+  next("XIV","fire",63,"crossing","Fire at the Arsenal","Rafel sees flames in Seressa",
+    "Wind threatens to spread a fire from the partners’ new carrack through the shipyard. Rafel raises the alarm and runs to the ship. By the time he can breathe easily again he is soaked.");
+  next("XIV","skandir",64,"court","Skandir’s intervention","The confrontation with Ciotto",
+    "Skandir has saved the vessel. He takes the decision over Ciotto’s fate out of the hands of Seressa. The council must find a new member before the fleet can sail.");
+  next("XIV","passage",65,"crossing","Passage to war","An invitation in the Arsenal",
+    "Rafel invites Skandir to bring his men aboard the very ship he has saved. Later Cerra offers to pay for insurance in exchange for a share in her future trade.");
+  next("XV","fleet",68,"nadia","Sixty vessels","Across from the Arsenal",
+    "Lenia embraces Rafel on the quay and boards the new carrack. Elie takes her out with the fleet. At the first dark landing Rafel stayed with the ship. Now he is the one left on shore.","main","divergence");
+  next("XV","letter",66,"crossing","A demand","The letter after the autumn dreams",
+    "Kay turns back to Rafel’s memories of protecting his little brother. Now he demands letters releasing Gaelle from the marriage and reassuring their parents, and a deposit to support the boys.","flashback");
+  next("XV","answers",67,"crossing","Two replies","A winter return to Seressa",
+    "The messenger brings proof of the bank deposit and two letters for Marsena. There is no letter for Rafel himself.");
+  next("XV","march",69,"court","False numbers","Ibn Zukar sends troops towards Tarouz",
+    "Now khalif in Abeneven, the former vizier reads Gurçu’s favour as licence to act. He sends two thousand men towards Tarouz and lets spies hear of a larger force.");
+  next("XV","free",70,"crossing","Gaelle’s answer","The visit to Marsena",
+    "The money has arrived. Gaelle has no wish to exchange her freedom for another marriage, even to Rafel. She listens as he tries to explain what he fears Lenia wants from the war.");
+  next("XV","legacy",87,"court","Raina’s legacy","A house overlooking the strait",
+    "Kay looks far ahead to Raina’s death in Asharias. The decree allowing the Kindath to settle in the east survives Gurçu and his son. People associate it with the dying woman.","main");
+  next("XVI","beard",69.5,"court","No red beard","Zariq in late winter",
+    "The telling returns to the threatened city. As people flee inland, Zariq orders checks of the walls, guns and provisions. He takes a more personal precaution too, shaving off his red beard.","flashback");
+  next("XVI","ambush",71,"court","West of Abeneven","The Esperañan landing",
+    "Carvajal lands men near the strand where the Wake put four ashore a year earlier. Soldiers from Abeneven wait for his boats to leave before attacking. At sea only a few of his vessels escape.");
+  next("XVI","hilt",72,"nadia","The familiar sword","In the ancient ruins near Tarouz",
+    "Despite the change of clothes and the missing beard, Lenia recognizes Zariq. She has met him twice before, in Almassar and Marsena. Even the hilt of his sword is familiar.","main","discovery");
+  next("XVI","duel",73,"nadia","A duel cut short","The circle of onlookers",
+    "Before Skandir and Zariq can fight their duel, Lenia intervenes. She disables the khalif with her knife. Folco later explains why he wanted Skandir to have the credit and the reward for killing him.");
+  next("XVI","tower",74,"crossing","Above the pines","The view of the harbour tower",
+    "Elie glimpses the tower through the trees. In sheltered water he can turn the carrack, fire from both sides and raise his aim by shifting the crew’s weight. The tower falls.");
+  next("XVI","retirement",87,"crossing","Elie retires","Elie’s last home",
+    "The account of the bombardment gives way to Elie’s later life. He settles in a little house beside the ranch near Bischio and lives to see the next generation take responsibility for the horses.");
+  next("XVI","gates",75,"court","The gates open","The road east of Tarouz",
+    "Back outside Tarouz, Folco and Skandir see the defenders turn west to face the larger force from Ferrieres. Their own men can attack from behind.","flashback");
+  next("XVI","mercy",76,"court","Terms for the city","The message to the townspeople",
+    "Folco sends interpreters to offer safe departure without valuables. Anyone harming the people as they go will answer to him. The conquerors strip the city and take the surviving ships.","main","convergence");
+  next("XVI","quay",77,"nadia","Cerra’s horse","Lenia lands in Seressa",
+    "Cerra, now a partner in the carrack, undertakes to supervise the unloading and the accounts. Lenia accepts a horse from him and goes inland in search of Rafel.");
+  next("XVI","pursuit",78,"nadia","Old ship","From Firenta to the coast",
+    "Antenami thinks Rafel might be in Marsena. Lenia rides to the harbour where the Silver Wake is lying. Finding the old vessel still there, she gives up following clues and turns towards Carlo.");
+  next("XVI","home",79,"nadia","Home at last","The ranch in summer",
+    "This time Carlo opens the gate before Lenia reaches it. The novice she has seen schooling a foal is Rafel. Her business partner has been waiting at the very place she chose for herself.","main","convergence");
+
   const event = id => events.find(e => e.id === id);
   function tour(name, time, note, ids) {
     const stops = ids.split(" ").map(event);
@@ -466,38 +719,62 @@ function timeline() {
       "divan glint purse alone return release chain alarm"),
     tour("An unsanctioned bargain","II–III · The thefts","Follow the shifting value of the prizes from the khalif’s entrance to the argument in the shop.",
       "gem wine volume thefts walk shop proof death"),
+    tour("The two prizes","II–VII · Khatib, Abeneven and Batiara","Follow what becomes of each theft. A commander can afford to buy the stone. Pirates bring a captive west who can identify the manuscript for its new owner.",
+      "volume thefts proof second-shop cabin capture refusal price coffin witness"),
+    tour("A family in Marsena","III–XV · Care and obligation","The line of support for two children runs from a proposed stop in port through a banker’s search and a messenger’s winter journey.",
+      "choice nephews wound searchbrother letter answers free"),
+    tour("A missing commander","IV–XVI · The two rulers of Tarouz","The brothers plan to profit from a death in Abeneven. The loss of one of them in Sorenica alters the succession and the odds of surviving a war.",
+      "dose payment signal raid stranded grove commission envoy march beard ambush hilt duel"),
+    tour("A voice with no face","VI–XVI · Lenia and Leora","The voice first saves Lenia time to react, then carries a stranger’s advice to a wounded man. Follow Lenia’s search for the speaker and the house she finds beyond Bischio.",
+      "signal surname wound voice window brother lessons hunt duel pursuit home"),
+    tour("Building a second ship","VIII–XVI · The Arsenal and its customers","The merchant’s past gives him access to Ricci. A rival tries to exploit the order for the carrack. War tests whether the men who risk money on the ship will see a return.",
+      "alias ciotto rescue fire skandir passage fleet tower quay"),
+    tour("An expedition in pieces","XII–XVI · Three commands","News from the east, a feint in the west and the approach by land and sea give Folco the chance to dictate what happens to the people of Tarouz.",
+      "commission envoy fleet march beard ambush hilt tower gates mercy"),
+    tour("Who can offer protection?","VIII–X · Advisers and guards","Lenia resists covert supervision in Seressa. Ciotto’s men injure an escort. In Firenta the defenders of the Sardi include a man without a weapon.",
+      "fog apology ciotto daughters rescue sardi wound voice"),
+    tour("Lives in exile","V–XV · In other people’s cities","Two scholars describe the cost of displacement from opposite sides of a conquest. The Vidal women face a choice about selling, staying or going east.",
+      "capture name refusal witness exile share legacy"),
+    tour("A place to return to","III–XVI · Lenia’s two arrivals","Compare the two welcomes at Carlo’s gate. In between she chooses a dangerous voyage while other people make their own arrangements for a future on land.",
+      "choice name surname brother lessons fleet free retirement quay pursuit home"),
   ];
   const tick = (t,label,segment = "action") => ({t,label,segment,major:true});
   const link = (from,to,kind,label,evidence) => ({from,to,kind,label,books:[title],...evidence});
   return {
-    ...view("-timeline","The missing diamond",
-      "Read right for the telling and up for the action. First Kay takes us back to the rail. Then he shows the vizier in trouble before Nadia has even met the storyteller in public. The falling lines take us back to the causes.", routes, edition),
+    ...view("-timeline","Two departures",
+      "Read right for the telling and up for the action. Kay gives us the danger at court before the audience, the voyage of a captive long after his capture and a glimpse of old age before the war is over. Select a route to follow one thread across the interruptions.", routes, edition),
     geography: {
-      chart: "timeline", archetype: "warp", sources, calendar: "Part One · Chapters I–III, through the shop", cartouche: [297,50],
+      chart: "timeline", archetype: "warp", sources, calendar: "Chapters I–XVI · One spring to the next summer", cartouche: [297,50],
       chronology: {
-        basis: "The order of scenes in the Penguin ebook sample runs across the page. The vertical scale gives successive beats, including two tellings of the departure and of the discovery of the chain.",
-        uncertainty: "The scale measures sequence. Nadia recalls seeing Rafel on her first day in town. We cannot tell when she first reached her lodgings that day. The timing of Ghazzali’s walk relative to the alarm is approximate.",
-        travel: "Elie has the lamps lit when the boat is back. The wait for Ghazzali in Abeneven and the five days before the summons belong to different parts of the plan.", refs: [0,1],
+        basis: "Scenes run from left to right in reading order. Height gives a relative sequence, allowing a deep return to the previous year in V. Beyond the summer reunion, Raina’s and Elie’s later lives share a band whose internal order is unknown.",
+        uncertainty: "The scale gives no elapsed durations. The timing of Ghazzali’s walk against the alarm is uncertain. The parallel encounters in Seressa and actions on the two coasts in XV–XVI follow the telling where there is no common clock.",
+        travel: "The first spring journey takes the partners north. Fleet preparations continue into winter. The return from Tarouz ends in a summer ride. The chart enlarges the landing and audience to compare repeated moments.", refs: sources.map((_,i)=>i),
       },
       warp: {
-        mode:"narrative",readingScale:{unit:"passage",segments:[{id:"telling",t0:0,t1:events.length+1}]},
-        storyScale:{unit:"moment",segments:[{id:"action",t0:0,t1:32}]},storyLabel:"Order of events",
-        storyTicks: [tick(1,"Dark ship"),tick(5,"Landing"),tick(10,"Lit ship"),tick(14,"Market"),tick(18,"Ascent"),tick(22,"Alone"),tick(27,"Discovery"),tick(31,"Shop")],
+        mode:"narrative",readingScale:{unit:"passage",segments:[{id:"telling",t0:0,t1:events.length+6}]},
+        storyScale:{unit:"moment",segments:[{id:"action",t0:-3,t1:94}]},storyLabel:"Order of events",
+        storyTicks: [tick(-1,"Captivity"),tick(5,"Landing"),tick(14,"Market"),tick(22,"Audience"),tick(31,"Shop"),
+          tick(38,"Sorenica"),tick(46,"Seressa"),tick(54,"Bischio"),tick(61,"Harvest"),tick(68,"Fleet"),tick(74,"Tarouz"),tick(79,"Summer"),tick(87,"Years on")],
       },
-      axis:{label:"Order of telling",ticks:[[3,"I · The boat"],[9,"Rafel"],[12.5,"Ibn Zukar"],[16,"Nadia"],[20,"II · The summons"],[25,"The audience"],[30,"III · The alarm"],[35,"The shop"]].map(([t,label])=>tick(t,label,"telling"))},
+      axis:{label:"Order of telling",ticks:[
+        ["land","I · Landing"],["glint","The chain"],["student","II · Lessons"],["thefts","The thefts"],["death","III · The shop"],
+        ["name","V · Lenia"],["witness","VII · Rhodias"],["ciotto","IX · Seressa"],["window","XI · Leora"],
+        ["envoy","XIII · Envoy"],["fleet","Fleet"],["hilt","Tarouz"],["home","Home"],
+      ].map(([id,label])=>tick(event(id).order,label,"telling"))},
       tracks:[
-        {id:"crossing",label:"The crossing",tint:"#315875",kind:"thread"},
-        {id:"nadia",label:"Nadia",tint:"#963b30",kind:"personal"},
+        {id:"crossing",label:"Rafel and the ships",tint:"#315875",kind:"thread"},
+        {id:"nadia",label:"Nadia / Lenia",tint:"#963b30",kind:"personal"},
         {id:"story",label:"Ghazzali",tint:"#28664e",kind:"personal"},
-        {id:"court",label:"The court",tint:"#764578",kind:"faction"},
+        {id:"court",label:"Courts and war",tint:"#764578",kind:"faction"},
+        {id:"scholars",label:"Exile",tint:"#8a5826",kind:"thread"},
       ],
       events,
       annotations:[
-        {at:[182,278],width:302,title:"The view from the rail",text:"The teller counts four at the beach. Nadia sees one ride away. Only afterwards do we learn that Rafel lost sight of the boat before it landed."},
-        {at:[185,448],width:284,title:"A jump to the palace",text:"At the end of his watch Rafel is still thinking through the plan. The next man we meet already fears for his life. What has the vizier let slip away?"},
-        {at:[672,731],width:308,title:"Enbilcar earns a place",text:"Three mornings into her stay, Nadia gets herself hired in public by a man she has already crossed the sea with. The performance wins her access to the palace."},
-        {at:[1017,492],width:310,title:"Two alternatives",text:"The partners have a second plan if the guards refuse Nadia entrance. Ghazzali makes a further change on his own. Both stolen objects reach the shop, but the khalif is still alive."},
-        {at:[610,127],width:304,title:"One chain, two tellings",text:"A glint of gold in Chapter I becomes evidence in Chapter III. Between the two sightings we learn who wore the diamond and why a guest took it."},
+        {at:[185,201],width:300,title:"One chain, two tellings",text:"A glint of gold in I becomes evidence in III. Between the two sightings we learn who wore the diamond and why a guest took it."},
+        {at:[185,343],width:284,title:"The merchant stays aboard",text:"Nadia sees the rider leave. Only afterwards do we learn that Rafel lost sight of the boat before it landed. Read the fall to the rail as a step back in time."},
+        {at:[584,140],width:293,title:"A captive from the east",text:"The long fall goes back nearly a year. An encounter with pirates puts the right man in Rhodias to authenticate the stolen book."},
+        {at:[817,717],width:305,title:"Two generations of names",text:"Carlo has named his children for his parents. When a stranded raider dies beside two graves, we have just learned to recognize the names on the stones."},
+        {at:[1016,558],width:296,title:"Old age before victory",text:"We know where Elie will spend his last years before we know who will survive the fighting at the gates. Follow the line down from retirement to the road into Tarouz."},
       ],
       links:[
         link("ride","gone","convergence","One departure",cite("16, 39","Nadia counts the absent man again as the rower returns.")),
@@ -506,6 +783,12 @@ function timeline() {
         link("student","summons","foreshadow","Notice at court",scene("family","II · The courtyard discussions","A court visitor attends the lecture before the invitation arrives.")),
         link("gem","wine","causal","A new plan",scene("jewel","II · The sight of the diamond","Ghazzali hopes to reduce the pursuit by sparing the khalif.")),
         link("proof","death","causal","The price",scene("shop","III · The meeting in the empty shop","Ghazzali has made a decision reserved for all the partners. Nadia considers him too dangerous to keep alive.")),
+        link("cabin","dose","causal","The dose explained",edition.translated("III","The bolted cabin","Nadia’s report of a reduced dose prompts Rafel to explain what he had told Ghazzali.")),
+        link("signal","raid","causal","A signal in time",edition.translated("VI","Tamir at the glove stall","The warning gives Lenia time to signal the waiting soldiers before the raiders can reach Tamir.")),
+        link("ciotto","rescue","causal","A wounded escort",edition.translated("IX","Folco at the door","The injury to his escort gives Folco leverage over the councillor who arranged the abduction.")),
+        link("wound","voice","causal","An appeal to try",edition.translated("X","The bleeding in the sanctuary","The severity of the wound brings a message that Lenia must repeat aloud if the physician is to attempt a rescue.")),
+        link("letter","answers","causal","Terms met",edition.translated("XV","Return of the agent","Rafel’s demand specifies exactly what his brother must send back with the courier.")),
+        link("hilt","duel","causal","Identity exposed",edition.translated("XVI","The warriors at the ruins","Lenia identifies the fugitive. Once the leaders know whom they have caught, a duel offers a way to spare the men on both sides.")),
       ],
     },
   };
@@ -514,7 +797,7 @@ function timeline() {
 // A parent named only in a memory is still a parent. A rumour about
 // children stays outside the tree, even if one of the counts agrees.
 function kin() {
-  const edition = reading(["share", "exile", "court", "market", "family", "crown", "book", "jewel", "shop"]);
+  const edition = reading(["share", "exile", "court", "market", "family", "crown", "book", "jewel", "shop"],false,["III","IV","V","VI","X","XI","XII","XIII","XV","XVI"]);
   const {sources, scene} = edition;
   const nodes = [], edges = [], unions = [];
   const card = (id, x, y, name, epithet, house, evidence, options = {}) =>
@@ -522,12 +805,26 @@ function kin() {
   const cast = (section, note) => ({locator: "Principal Characters · " + section, refs: [1], note});
   const group = {kind: "lineage"};
   const lead = {solid: true, major: true};
-  card("brother", 130, 145, "Younger brother", "Born after the expulsion", "home",
-    cite("49–50", "Rafel’s brother had yet to be born when their father paid for three passages across the sea."));
-  card("parents", 358, 145, "Rafel’s parents", "Now in Sillina", "home",
-    scene("exile", "I · Sillina and passage to the Majriti", "His father bargains for berths and a guard. Years later Rafel can still hear his father explaining how hard life will be on the other shore."), group);
-  card("farm", 586, 145, "Nadia’s father", "Farm near Rhodias", "farm",
-    scene("market", "I · Nadia remembers the raid during the tale of Enbilcar", "Corsairs kill him in front of her. She measures the power of the two Patriarchs against their failure to protect her family."));
+  const {translated} = edition;
+  const related = (...claims) => ({
+    refs: [...new Set(claims.flatMap(c => c.refs))], locator: claims.map(c => c.locator).join(" · "),
+    note: claims.map(c => c.note).join(" "),
+  });
+  const small = {size:13, w:126, h:47};
+  card("brother", 248, 256, "Younger brother", "Gaelle’s husband", "home",
+    related(cite("49–50", "He had yet to be born when their father paid for three passages."),
+      translated("XII","Rafel asks Sardi for help","His disappearance has left his wife in doubt about her own status.")), small);
+  card("gaelle",102,256,"Gaelle","Mother in Marsena","home",
+    related(cast("In Ferrieres","Isacar’s sister lives in the port."),
+      translated("IV","At the gate","She tells Rafel that the boys now know their uncle has provided for them.")),small);
+  card("isacar",102,145,"Isacar","Gaelle’s brother","home",cast("In Ferrieres","He is the brother named for Gaelle in the list."),small);
+  unions.push({partners:["gaelle","brother"],children:["children"],at:[175,256],kind:"marriage",
+    note:"IV · Gaelle identifies the boys’ uncle. XII · Rafel’s search names his brother as her missing husband. XV · The letter to him demands a divorce and provision for their children."});
+  card("parents", 248, 145, "Rafel’s parents", "In Sillina at first", "home",
+    scene("exile", "I · Sillina and passage to the Majriti", "His father bargains for berths and a guard. Years later Rafel can still hear his father explaining how hard life will be on the other shore."), {...small,...group});
+  card("farm", 586, 145, "Strani & Aura", "Lenia’s parents", "farm",
+    related(scene("market", "I · The tale of Enbilcar", "Nadia sees the corsairs kill her father."),
+      translated("XI","Carlo names his children and Ayaash finds the graves","Their mother lived four more years. The stones bear the same names as Carlo’s son and daughter.")),group);
   card("scholar", 814, 145, "Ghazzali’s parents", "Asharite exiles", "scholar",
     scene("family book", "II · Childhood in Almassar and the book on the divan", "His parents remember Esperaña. He knows only their prosperity in Almassar. His father taught him the thinkers he now lectures on, even the suspect ones."), group);
   card("old", 1042, 145, "Keram’s father", "Death opens the reign", "pearl",
@@ -535,25 +832,29 @@ function kin() {
   card("rivals", 1270, 145, "Keram’s brothers", "Younger rivals", "pearl",
     scene("crown", "II · Keram’s accession", "Keram has his younger brothers strangled at the beginning of his reign. The scene supplies neither a count nor their names."), group);
 
-  card("elie", 130, 256, "Elie ben Hafai", "Helmsman", "ship",
+  card("elie", 403, 367, "Elie ben Hafai", "Helmsman", "ship",
     {locator: "Principal Characters · Aboard the Silver Wake and Chapter I · unit 46", refs: [0,1],
-      note: "Rafel’s childhood friend knows this shore better than the owner. He has the lights restored on the eastward run."});
-  card("rafel", 358, 256, "Rafel ben Natan", "Merchant from Esperaña", "home",
-    scene("exile share", "I · Buying the Wake, Sillina and the memories on deck", "The boy carried into exile is now the ship’s principal owner. He wants to support his parents and two children before he sells. Neither Sillina nor Marsena is a settled choice."), lead);
-  card("nadia", 586, 256, "Nadia", "Guard and part owner", "farm",
+      note: "Rafel’s childhood friend knows this shore better than the owner. He has the lights restored on the eastward run."},small);
+  card("rafel", 403, 256, "Rafel ben Natan", "Kindath merchant", "home",
+    scene("exile share", "I · Buying the Wake, Sillina and the memories on deck", "The boy carried into exile is now the ship’s principal owner. He wants to support his parents and two children before he sells. Neither Sillina nor Marsena is a settled choice."), {...small,...lead});
+  card("nadia", 586, 256, "Nadia / Lenia", "Guard and part owner", "farm",
     scene("share market shop", "Principal Characters · Aboard the Silver Wake, I · The square, III · The shop", "Her service as Dhiyan’s guard was compulsory. Rafel hid her aboard, then recognized her abilities in the division of profits. She judges Ghazzali by the obligations of a partner."),
-    {...lead, aliases: ["Nadia bint Dhiyan", "Enbilcar"]});
+    {...lead, aliases: ["Nadia bint Dhiyan", "Enbilcar", "Lenia Serrana", "Nadia"]});
   card("ghazzali", 814, 256, "Ghazzali al-Siyab", "Scholar’s son", "scholar",
     scene("family shop", "II · The courtyard classes, III · Return from the palace", "He learned the tales in the market at home. His scholarship came from his father. His undoing is the belief that he can change an agreement alone."), lead);
   card("keram", 1042, 256, "Keram al-Faradi", "Khalif of Abeneven", "pearl",
-    scene("crown book", "II · The private audience", "The khalif who secured sole rule at his accession now sends every attendant out. He has had the original Prologue stolen for himself."), lead);
+    related(scene("crown book", "II · The private audience", "The khalif who secured sole rule at his accession now sends every attendant out."),
+      translated("III","The evening after the poisoning","He dies despite Ghazzali’s attempt to spare him.")),lead);
   card("nisim", 1270, 256, "Nisim ibn Zukar", "Vizier of Abeneven", "pearl",
-    scene("court crown", "I · Imagined dispatch, II · The three glasses", "Keram overrules his vizier’s attempt to stay. Ibn Zukar imagines rivals proposing a new ruler and a new vizier to the very sovereign he hopes to impress."));
+    related(scene("court crown","I · Imagined dispatch, II · The three glasses","Keram overrules his vizier’s attempt to stay. Ibn Zukar imagines rivals proposing a new ruler and a new vizier."),
+      translated("XV","Gurçu’s letter","The former vizier now rules the city himself.")));
 
-  card("backers", 130, 367, "First backers", "Khalif and merchants", "ship",
-    scene("share", "I · Nadia reckons her share", "Almassar’s khalif and older Kindath merchants financed the ship. Rafel bought them out. The khalif still licenses raids and takes a share of the proceeds."), group);
-  card("children", 358, 367, "Two children", "In Rafel’s care", "care",
-    cite("49–50", "Rafel counts two children among those he supports. His recollection leaves both their names and their parentage open."), {...group, major: true});
+  card("backers", 403, 145, "First backers", "Khalif and merchants", "ship",
+    scene("share", "I · Nadia reckons her share", "Almassar’s khalif and older Kindath merchants financed the ship. Rafel bought them out. The khalif still licenses raids and takes a share of the proceeds."), {...small,...group});
+  card("children", 175, 367, "Two children", "Rafel’s nephews", "care",
+    related(cite("49–50", "Rafel’s watch leaves the boys’ parentage open."),
+      translated("IV","Gaelle on the way home","They will see their uncle in the morning."),
+      translated("XV","The bank deposit","Their father finally sends money. Rafel’s care for the boys predates the payment.")), {...group, major: true});
   card("dhiyan", 586, 367, "Dhiyan ibn Anash", "Former enslaver", "farm",
     scene("share shop", "I · Nadia’s escape, III · Guard training recalled", "He bought her, taught her letters and numbers and had her trained to protect him. The name bint Dhiyan can mislead anyone looking for her father."));
   card("employers", 814, 367, "Two patrons", "The commission", "scholar",
@@ -569,12 +870,13 @@ function kin() {
 
   const tie = (from, to, kind, label, note, extra = {}) =>
     edges.push({from, to, kind, label, pinLabel: true, note, ...extra});
-  tie("parents", "rafel", "parent", "Son", "I · On deck Rafel remembers the expulsion.");
+  tie("isacar","gaelle","kin","Siblings","Principal Characters · In Ferrieres.");
+  tie("parents", "rafel", "parent", "Son", "I · On deck Rafel remembers the expulsion.",{pinLabel:false,curve:0});
   tie("parents", "brother", "parent", "Son", "I · The younger boy was born later.", {curve: 0});
   tie("brother", "rafel", "kin", "Brothers", "I · Only the elder brother remembers the crossing.");
   tie("elie", "rafel", "bond", "Friends", "Principal Characters · Aboard the Silver Wake.");
   tie("backers", "rafel", "bond", "Finance", "I · The owners who advanced the stake have been paid off.");
-  tie("rafel", "children", "bond", "Cares for", "I · The two dependants in his thoughts on deck.");
+  tie("rafel", "children", "bond", "Uncle", "I · Two dependants. IV · Gaelle tells Rafel what she told the boys.",{via:[[403,313],[273,313],[273,367]]});
   tie("rafel", "nadia", "bond", "Partners", "I · Her stake has grown to just under a quarter in three years.");
   tie("farm", "nadia", "parent", "Daughter", "I · She sees him killed in the raid.");
   tie("dhiyan", "nadia", "bond", "Enslaves", "I and III · She kills her former owner before joining the ship.");
@@ -590,8 +892,7 @@ function kin() {
   tie("udad", "prologue", "bond", "Writes", "II · The book bears its author’s hand.");
   tie("prologue", "khatib", "bond", "Inscribed", "II · The first copy bears a dedication to Khatib’s ruler.");
 
-  // The cast list gives these households without their later stories.
-  // Keep each local cluster independent even when the surnames match.
+  // Keep the list’s relationships distinct from the ties revealed in later scenes.
   function pair(x, y, section, house, a, b, kind, note) {
     for (const [i, [id, name, role]] of [a,b].entries()) {
       card(id, x + (i ? 85 : -85), y, name, role, house, cast(section, note),
@@ -610,12 +911,22 @@ function kin() {
     "kin", "The brothers fight for Ban Rasca Tripon, the rebel called Skandir.");
   pair(536, 639, "In Sorenica", "vidal", ["raina","Raina Vidal","Widow"], ["ellias","Ellias Vidal","Deceased"],
     "marriage", "Raina, known as the queen of the Kindath, survives her husband Ellias.");
-  card("tamir",451,735,"Tamir","Sister-in-law","vidal",cast("In Sorenica","The list names Tamir as Raina’s sister-in-law without identifying the intermediate relative."),{size:13,w:129,h:47});
+  card("tamir",451,735,"Tamir","Sister-in-law","vidal",related(cast("In Sorenica","The list names Tamir as Raina’s sister-in-law."),translated("V","Raina remembers both marriages","Their husbands were brothers.")),{size:13,w:129,h:47});
   tie("raina","tamir","kin","In-laws","Principal Characters · In Sorenica, the two women are sisters-in-law.");
-  pair(536,831,"In Ferrieres","vidal",["gaelle","Gaelle","Kindath of Marsena"],["isacar","Isacar","Brother"],
-    "kin","Gaelle lives in the port Rafel considers for retirement. The list identifies Isacar as her brother.");
+  card("elder-vidal",621,735,"Elder Vidal","Ellias’s brother","vidal",
+    translated("V","The two widows","Tamir’s husband died of natural causes two years after his younger brother Ellias."),small);
+  tie("ellias","elder-vidal","kin","Brothers","V · Raina remembers the deaths of the brothers.");
+  unions.push({partners:["tamir","elder-vidal"],at:[536,735],kind:"marriage",
+    note:"V · Raina looks back on the death of her husband and then of Tamir’s husband, his elder brother."});
+  card("vidal-sons",451,831,"Raina’s sons","Two young exiles","vidal",
+    translated("V","The widows leave","Raina takes her two young sons and the contents of the household. Tamir goes with them."),{...small,...group});
+  tie("raina","vidal-sons","parent","Sons","V · Her two boys travel with her.",{via:[[374,639],[374,831]],pinLabel:false});
+  card("fortune",621,831,"The Vidal share","A proposed buyout","vidal",
+    translated("XIII","After Tamir’s conversion","Tamir accepts Raina’s offer for her interest in the family business. Raina must raise the funds."),{...small,kind:"artifact"});
+  tie("tamir","fortune","bond","Sale","XIII · Raina’s offer for Tamir’s stake.",{pinLabel:false});
   pair(864,639,"In Bischio","batiara",["carlo","Carlo Serrana","Horse breeder"],["anni","Anni","Wife"],
     "marriage","Anni is married to Carlo. The list describes Strani and Aura as his children.");
+  tie("nadia","carlo","kin","Siblings","V · She gives Raina her own name. XI · Carlo recognizes his sister before she reaches the gate.",{via:[[682,286],[682,555],[706,555],[706,639]],pinLabel:false});
   pair(864,735,"In Bischio","batiara",["strani","Strani","Carlo’s child"],["aura","Aura","Carlo’s child"],
     "kin","Both are children of Carlo Serrana. The entry supplies neither ages nor birth order.");
   for (const child of ["strani","aura"]) tie("carlo",child,"parent","Child","Principal Characters · In Bischio, Carlo’s two children.",{pinLabel:false,curve:0});
@@ -624,16 +935,29 @@ function kin() {
   pair(1192,639,"In Sorenica","batiara",["folco","Folco d’Acorsi","Mercenary lord"],["caterina","Caterina Ripoli","In Acorsi"],
     "marriage","Folco Cino d’Acorsi appears in Sorenica while his wife Caterina is in Acorsi.");
   pair(1192,735,"In Macera","batiara",["arimanno","Arimanno Ripoli","Duke of Macera"],["corinna","Corinna","Wife"],
-    "marriage","The duke’s wife is Corinna. The list supplies no degree of kinship to Caterina.");
+    "marriage","The duke’s wife is Corinna. The heading places the pair at Macera.");
+  tie("caterina","arimanno","kin","Siblings","XII · Corinna sends a letter to her husband’s sister Caterina in Acorsi.",{curve:0});
   pair(1192,831,"In Firenta","batiara",["piero","Piero Sardi","Banker in Firenta"],["sons","Versano & Antenami","Piero’s sons"],
     "parent","The two sons belong to the banker who leads Firenta. The cast list gives no succession order.");
 
+  // These cast entries acquire a second piece of evidence in the narrative.
+  function later(id, chapter, moment, note) {
+    const node = nodes.find(n => n.id === id);
+    Object.assign(node,related(node,translated(chapter,moment,note)));
+  }
+  later("ziyar","VI","The glove stall","His death in the attempt to seize Tamir leaves Zariq without his fellow ruler.");
+  later("zariq","XVI","Recognition at the ruins","Lenia identifies him as one of the men who met the partners in both Almassar and Marsena.");
+  later("sons","X","The attack in the sanctuary","Versano dies. Antenami survives and offers to help move Rafel’s parents.");
+  later("carlo","XI","The ranch gate","He teaches his sister Lenia to ride. The children bear their grandparents’ names.");
+  later("caterina","XII","A letter from Macera","Corinna writes to her husband’s sister in Acorsi, confirming a relationship the list only suggests.");
+  later("nadia","V","In Raina’s house","She gives her name as Lenia Serrana.");
   // Each route follows one question across houses. Cite the turning
   // points separately where a person recurs in a different capacity.
   function trace(name, time, note, steps) {
-    const visits = steps.map(([id, label, detail]) => {
+    const visits = steps.map(([id, label, detail, ch, episode]) => {
       const {name: place, refs, locator} = nodes.find(n => n.id === id);
-      return {id: steps[0][0] + "/" + id, place, refs, locator, label, note: detail};
+      const evidence = ch ? translated(ch, episode, detail) : {refs,locator,note:detail};
+      return {id: steps[0][0] + "/" + id, place, label, ...evidence};
     });
     return {name, time, note, refs: [...new Set(visits.flatMap(v => v.refs))], visits, stops: visits.map(v => v.place)};
   }
@@ -672,6 +996,43 @@ function kin() {
         ["ghazzali","The second theft","The son steals the volume himself and carries it to the meeting with Nadia."],
         ["nadia","A different price","The book and diamond cannot buy her consent to his change of plan. She kills him."],
       ]),
+    trace("The boys in Marsena","IV–XV · The cost of a disappearance",
+      "Gaelle has given her sons one answer. Rafel needs a banker’s help to get an answer from their father.",[
+        ["gaelle","The secret shared","She has decided the boys are old enough to know who supports them.","IV","At the gate"],
+        ["children","An uncle’s visit","For the first time they can greet him knowing he is their father’s brother.","IV","Plans for the morning"],
+        ["rafel","A debt at the sanctuary","Wounded protecting Antenami, Rafel asks for help moving his parents to Marsena.","X","Before the physician treats him"],
+        ["piero","A more difficult request","Piero sends agents to look for the missing man even though he may be using another name.","XII","The conversation at Sardi’s desk"],
+        ["brother","Terms of release","Rafel requires a declaration dissolving the marriage, a letter for their parents and a deposit for the children.","XV","Rafel’s letter"],
+        ["parents","A letter at last","The winter courier brings one of the two replies for them. None is addressed to Rafel.","XV","The courier in Seressa"],
+      ]),
+    trace("Two rival inheritances","III–XVI · From the vizier to the gates of Tarouz",
+      "The assassination serves a family hoping to control two ports. It leaves power in unexpected hands.",[
+        ["keram","Dead by evening","The smaller dose is enough to kill the ruler despite Ghazzali’s attempted reprieve.","III","After the account in the cabin"],
+        ["employers","Payment in full","The men who engaged both parties now let Rafel distribute the proceeds.","IV","The brothers in the tavern"],
+        ["ziyar","A fatal venture","One of the brothers dies in the attempt to seize Tamir Vidal.","VI","After the ambush in Sorenica"],
+        ["gurcu","Support withdrawn","The ambassador tells Lenia that the east will send no help to Zariq.","XIII","The hunting lodge"],
+        ["nisim","The former vizier rules","His new rank confirmed by Gurçu, Ibn Zukar lets spies hear that a great force has left his city.","XV","The march towards Tarouz"],
+        ["zariq","A last disguise","His brother is dead and his city in danger. Lenia recognizes the fugitive ruler despite the missing beard.","XVI","The ruins east of Tarouz"],
+      ]),
+    trace("Names on two stones","V–XVI · A family near Bischio",
+      "The name of a woman who escaped enslavement leads back to a brother and to two different generations of Strani and Aura.",[
+        ["carlo","The horse breeder","He recognizes the woman coming up the road to the ranch.","XI","The first approach to the gate"],
+        ["nadia","The name she gave Raina","In Sorenica she had already named herself Lenia Serrana. Now she can call her brother by his childhood name again.","XI","The siblings reunited at the gate"],
+        ["strani","A son’s name","Carlo gives his boy the name of the father the corsairs killed.","XI","Carlo answers Lenia’s question about his children"],
+        ["aura","A daughter’s name","The girl carries their mother’s name. Carlo can also tell Lenia when their mother died.","XI","The conversation outside the gate"],
+        ["ayaash","A stranger at the graves","Farai’s stranded son dies beside the stones bearing the two names.","XI","The olive grove"],
+        ["farm","Two lives commemorated","The inscriptions name the older Strani and Aura Serrana. Their grandchildren are alive in Bischio.","XI","The inscriptions on the stones"],
+        ["anni","Room for a guest","When Lenia returns from Tarouz, Carlo takes her horse and goes to tell Anni about the extra place needed for dinner.","XVI","The second arrival"],
+      ]),
+    trace("Two Vidal widows","V–XV · Power in the household",
+      "Follow the family fortune through the deaths of the two brothers and Tamir’s decision to leave the business.",[
+        ["ellias","A death in Esperaña","Raina remembers her husband’s execution and the risks of trying to help people leave.","V","The history of the merchants"],
+        ["elder-vidal","A second death","His elder brother dies two years later. Both wives survive.","V","The two widows"],
+        ["vidal-sons","Out of danger","Raina leaves with her sons and her household. Tamir accompanies them.","V","The move to Sorenica"],
+        ["tamir","A change in Cassiano","Her conversion and new life at court surprise Raina.","XIII","The harvest festival"],
+        ["fortune","Control of the business","Raina anticipates sole ownership once she can pay the agreed sum.","XIII","The accepted offer"],
+        ["raina","A longer legacy","In later years the Kindath remember her part in making it possible to settle in Asharias.","XV","The house by the strait"],
+      ]),
   ];
   const text = (x, y, words, size = 16, italic = false) => ({at: [x,y], text: words, size, italic});
   const vignette = (name, unit, note, marks) => ({name, ...cite(unit, note), marks});
@@ -681,9 +1042,9 @@ function kin() {
   const circles = (x, dashed) => ({path: outline(K.ring(x, 465, 12, 12, 24)) + " Z", stroke: "trim", weight: 2,
     ...(dashed ? {dash: [4, 4]} : {fill: "trim"})});
   return {
-    ...view("-kin", "A father’s legacy", "Four fathers stand above the people whose choices meet in Abeneven. Read across the dark cards from a merchant’s partnership to an audience that ends in theft. Below, the cast list supplies other kin and marriages. Matching surnames alone create no ties.", routes, edition),
+    ...view("-kin", "A father’s legacy", "Begin with what Nadia hears on the beach. In Marsena, Gaelle explains where the boys belong. In Bischio, Carlo gives his sister the names of their parents a second time. Follow the family routes to see how later scenes change the meaning of the names.", routes, edition),
     geography: {
-      chart: "genealogy", sources, cartouche: [700, 44], subtitle: "The families behind the crossing",
+      chart: "genealogy", sources, cartouche: [700, 44], subtitle: "The names behind the crossing",
       houses: [
         ["home","Rafel’s family","#305875"], ["ship","Silver Wake","#995339"], ["care","Rafel’s care","#397566"],
         ["farm","Nadia’s story","#92402e"], ["scholar","Almassar","#3c735f"], ["pearl","Abeneven","#784b80"],
@@ -694,14 +1055,14 @@ function kin() {
       bands: [
         {id:"known",left:30,right:1370,top:88,bottom:415,label:"Four households and a ship"},
         {id:"support",left:30,right:458,top:424,bottom:540,label:"Responsibility"},
-        {id:"report",left:467,right:703,top:424,bottom:540,label:"Hearsay"},
-        {id:"cast",left:30,right:1370,top:567,bottom:886,label:"Other households and alliances · Principal Characters"},
+        {id:"report",left:467,right:662,top:424,bottom:540,label:"Hearsay"},
+        {id:"cast",left:30,right:1370,top:567,bottom:886,label:"Allies and rivals"},
       ],
       vignettes: [
         vignette("Into exile","49–50","Only one of the brothers was alive at the time of the crossing.",[
           ...exile(95,46,"pen"), ...exile(135,34,"trim"), ...exile(172,46,"pen"), text(132,523,"Three in exile"),
         ]),
-        vignette("Rafel’s count","49–50","Responsibility alone is certain.",[
+        vignette("Rafel’s count","49–50","The account on deck gives the count. Gaelle supplies the relationship later.",[
           circles(334), circles(375), text(355,510,"Two in his care"),
         ]),
         vignette("What Nadia hears","38","Even the smaller count is hearsay.",[
@@ -719,12 +1080,12 @@ function kin() {
 // offshore sightline and the return bright, with the beach in the gap.
 function board() {
   const spec = [];
-  const edition = reading(["bay","split","deck"],true);
+  const edition = reading(["bay","split","deck","stake","remit"],true);
   const claim = (id, name, units, note) => {
     const evidence = cite(units, note);
     const moments = units.match(/\d+/g).map(Number);
-    for (const [key, low, high] of [["bay",12,14],["split",16,42],["deck",45,48]]) {
-      if (moments.some(i => i >= low && i <= high)) evidence.refs.push(...edition.refs(key));
+    for (const [key, low, high] of [["bay",12,14],["split",16,19],["split",39,42],["deck",45,48],["stake",21,37],["remit",38,38],["remit",49,50]]) {
+      if (moments.some(i => i >= low && i <= high)) evidence.refs.push(...edition.refs(key).filter(i => !evidence.refs.includes(i)));
     }
     return {id, name, books: [title], ...evidence};
   };
@@ -743,36 +1104,45 @@ function board() {
   label([708, 91], "What can Rafel see?", 39, "title");
   label([708, 143], "He sees the boat go. The reader sees it land.", 24);
   card("synopsis", [1042, 65, 287, 95], "ink", "Two in the synopsis", "One is the exiled merchant.", "14, 39, 45",
-    "The publisher’s synopsis puts the merchant ashore. In Chapter I the merchant watches from the ship. Follow the four separate paths below.",
+    "The synopsis pairs a once enslaved woman with a merchant driven from his country. Both fit the partners’ histories. For the crossing, check the count in the opening scene against Nadia’s inventory on the beach and the merchant’s own account at the rail.",
     {shape: "page", locator: "Publisher’s About section · coastal landing and Chapter I · units 14, 39, 45"});
 
-  card("rafel", [109, 245, 186, 78], "red", "Rafel", "At the rail", "45",
-    "The boat disappears in the dark. Rafel trusts Nadia to get ashore, separate the party and reach the city. He sees none of this.", {weight: 3, size: 29});
+  card("rafel", [109, 245, 186, 78], "red", "Rafel", "At the rail", "38, 45, 49–50",
+    "Rafel trusts Nadia to manage the landing. Nadia has heard rumours of two or three sons. From his side we learn of two children he supports and parents driven from Esperaña. That early loss still shapes his plans.", {weight: 3, size: 29});
   spec.push({mark: "dot", at: [534, 284], r: 18, label: "Out of sight", side: "right", size: 28, tint: "red", shape: "cross",
-    ...claim("sight", "Last glimpse offshore", "45", "The boat slips out of sight before anyone lands. This earlier moment comes to us only after the scene on the beach.")});
-  card("fast", [943, 249, 176, 70], "red", "Made fast", "The boat is back.", "46", "The boat comes alongside. Rafel waits until it is secure.");
-  card("east", [1171, 249, 163, 70], "blue", "East", "Elie lights the lamps.", "46–48", "Rafel orders Elie east. The ship can show her lights again on the way to Abeneven.");
-  link("rafel", "sight", "red", "Rafel’s sightline", "45", "The line of vision ends offshore.", {weight: 7, arrow: "none"});
-  link("rafel", "fast", "red", "Waiting aboard", "45–46", "From the loss of the boat to its safe return, Rafel has to rely on the plan.",
+    ...claim("sight", "Last glimpse offshore", "45", "Kay withholds the loss of sight until after the scene on the beach. The very darkness that denies Rafel a view of the landing helps protect his crew. His confidence in Nadia survives the loss of visual contact.")});
+  card("fast", [943, 249, 176, 70], "red", "Made fast", "The boat is back.", "46", "The boat comes alongside. Rafel waits until it is secure. The fastening gives a second point of contact between the two accounts. Nadia saw the man rowing out, while Rafel can now move his own ship without leaving the man behind.");
+  card("east", [1171, 249, 163, 70], "blue", "East", "Elie lights the lamps.", "46–48", "Rafel sets the course. Elie orders the lights on his own initiative. He knows the hazards of this shore better even than the owner, and keeps clear of the rocks on the way to Abeneven.");
+  link("rafel", "sight", "red", "Rafel’s sightline", "45", "Where the heavy stroke ends, we lose what Rafel can attest to from the deck. To find out who actually goes ashore, read down from the four names in the boat.", {weight: 7, arrow: "none"});
+  link("rafel", "fast", "red", "Waiting aboard", "45–46", "From the loss of the boat to its safe return, Rafel has to rely on the plan. The interval above the four paths takes in the parting on the strand. No duration for it can be read from the chart.",
     {onFocus: "rafel", via: [[333, 224], [899, 224]], line: "dotted", weight: 2});
-  link("fast", "east", "red", "The order", "46", "Only after the return does Rafel tell Elie to weigh anchor.");
+  link("fast", "east", "red", "The order", "46", "Only after the return does Rafel tell Elie to weigh anchor. A vessel lying here draws the wrong kinds of attention. A watcher might suspect a smuggling operation or consider the ship an easy prize.");
   label([827, 289], "He waits.", 22);
 
   const paths = [
-    ["rower", "One man", "blue", [847, 635], "He has to take the boat back alone."],
-    ["ghazzali", "Al-Siyab", "orange", [736, 716], "Nadia watches Ghazzali al-Siyab ride off with the men who met them."],
-    ["third", "The third man", "teal", [629, 790], "He is to ride with Nadia. The sample leaves him unnamed."],
-    ["nadia", "Nadia", "teal", [520, 853], "Nadia takes stock of all three men on shore. She disguises herself before they join the road."],
+    ["rower", "One man", "blue", [847, 635], "He takes the boat back alone. The count at sea has dropped from four to one, while one rider has already left the shore and two still have mules waiting.",
+      "We learn who brought the boat back only after the long account of Nadia’s time with Rafel. Her thoughts return to the strand with the rower already on his way out.",
+      "Unit 14 gives no special status to the man who will row back. He lands with the others and counts as one of the three male passengers."],
+    ["ghazzali", "Al-Siyab", "orange", [736, 716], "Nadia watches Ghazzali al-Siyab ride off with the men who met them. She has reservations about his character. The prospect of payment only at the end gives her one reason to expect him to keep his word.",
+      "After a break in the telling, the first passenger we can identify by his movement is the man riding off with his escort. Nadia names him as she watches him go.",
+      "Al-Siyab has joined the enterprise for this particular assignment. The same employers recruited him and the partners. His presence in their boat tells us little about how well they know one another."],
+    ["third", "The third man", "teal", [629, 790], "He is to ride with Nadia. The excerpt leaves him unnamed. Even with the men waiting for the boat, Nadia’s count makes it possible to distinguish a companion who has actually crossed with her.",
+      "Subtract the man who rode inland and the one who is rowing back. That leaves one of the original three men to take the coastal road with Nadia.",
+      "The narrator gives a total before identifying anyone. This passenger’s place in the count depends on the phrase Nadia uses to identify the man still with her on the strand."],
+    ["nadia", "Nadia", "teal", [520, 853], "Nadia is glad to feel land underfoot. Her birthplace lay well inland, beyond what she once thought was the reach of raiders. Twice she has left the ship before a voyage to Batiara, to be picked up again afterwards.",
+      "The change from the teller’s voice to Nadia’s perspective carries us from the ship to the riders. The opening count supplies the landing itself. Her first observation supplies the beginning of the split.",
+      "The only woman in the boat has worked as a guard aboard the Wake since escaping Dhiyan. Her skill with accounts and her usefulness in Jaddite lands help explain how she became a partner."],
   ];
-  for (const [i, [id, name, tint, at, note]] of paths.entries()) {
+  for (const [i, [id, name, tint, at, note, landing, aboard]] of paths.entries()) {
     const y = 429 + i * 44;
+    const units = ["14, 39","14, 16–19, 39","14, 39","14, 16, 21–24, 27, 39–42"][i];
     spec.push(
       {mark: "dot", at: [392, y], r: 10, label: name, side: "left", size: 22, tint,
-        ...claim(id + "-out", name + " aboard", "14, 39", "The narrator counts three men and a woman. Nadia’s account of the split identifies this passenger.")},
-      {mark: "dot", at, r: 12, tint, ...claim(id, name + " ashore", "14, 16, 39–42", note)},
+        ...claim(id + "-out", name + " aboard", ["14, 39","14, 18–19","14, 39","14, 21–24"][i], aboard)},
+      {mark: "dot", at, r: 12, tint, ...claim(id, name + " ashore", units, note)},
     );
     const x = at[0];
-    link(id + "-out", id, tint, name + " lands", "14, 39", note, {
+    link(id + "-out", id, tint, name + " lands", "14, 16, 39", landing, {
       via: [[x - 105, y], [x - 38, y + 34]], weight: 4, arrow: "none",
     });
   }
@@ -786,14 +1156,14 @@ function board() {
   card("pair", [854, 775, 205, 86], "teal", "Still on shore", "Two mules await them.", "39–42",
     "Nadia and the remaining man prepare to ride. She dresses for the journey in the dark.");
   card("detour", [1123, 685, 211, 62], "orange", "By the gates", "South, east, then north", "16–19",
-    "The plan allows two days south and two east. No duration is given for the final turn north to Abeneven.", {line: "dashed"});
+    "The plan allows two days south and two east, avoiding villages. Al-Siyab expects to be on camelback by the turn north. He means to enter through the city’s landward gates. Kay gives no duration for the final leg.", {line: "dashed"});
   card("road", [1123, 775, 211, 86], "teal", "By the coast", "Before daybreak", "39–42",
     "They intend to join the main road before dawn. The sample ends short of their arrival.", {line: "dashed"});
-  link("ghazzali", "ride", "orange", "The waiting men", "16–19", "Al-Siyab leaves the beach with the men Rafel has arranged to meet them.");
-  link("third", "pair", "teal", "The remaining man", "39", "One of the three men remains with Nadia.");
-  link("nadia", "pair", "teal", "Nadia’s disguise", "39–42", "Nadia readies herself for the road.");
-  link("ride", "detour", "orange", "The proposed circuit", "16–19", "The circuit is still ahead of al-Siyab.", {line: "dashed"});
-  link("pair", "road", "teal", "A planned ride", "39–42", "The two expect to take the road to Abeneven.", {line: "dashed"});
+  link("ghazzali", "ride", "orange", "The waiting men", "16–19", "Al-Siyab leaves the beach with men Rafel has arranged to meet them. Nadia has spent three years learning to count on her partner’s preparations. Her first assessment of the landing comes as she watches the escort leave.");
+  link("third", "pair", "teal", "The remaining man", "39", "The man will share the coastal approach. Unit 39 describes his future company on that leg of the journey even as the others’ movements belong to the present or the recent past.");
+  link("nadia", "pair", "teal", "Nadia’s disguise", "32–35, 39–42", "She dressed as a man for the first meeting in Almassar. Now she dresses for the job itself. Her stake approaches a quarter. Rafel reckons this commission could give her the choice to sell and live ashore.");
+  link("ride", "detour", "orange", "The proposed circuit", "16–19", "The circuit separates the new recruit from the two still on the beach. They expect to use the coast road. Al-Siyab’s group will approach the same city from the opposite side.", {line: "dashed"});
+  link("pair", "road", "teal", "A planned ride", "39–42", "The pair will need to pass scrutiny in daylight. This explains the work of dressing on a dim beach when there are still hours to go before ordinary travellers can see them.", {line: "dashed"});
   label([250, 678], "Four land", 34, "title");
   label([250, 719], "One returns to the ship.", 23);
   label([250, 750], "Three stay ashore.", 23);
@@ -803,8 +1173,8 @@ function board() {
     {line:"solid",text:"Al-Siyab",tint:"orange"}, {line:"solid",text:"Pair",tint:"teal"},
     {line:"dashed",text:"Planned rides",tint:"ink"}, {line:"solid",text:"Ship’s lights",tint:"gold"},
   ]});
-  card("veil",[587,861,244,58],"teal","Under a red cap","A mouth veil hides her face.","40–41",
-    "Nadia’s disguise begins on the ship. On the strand she tucks her hair under the cap and puts on the veil. The pair have yet to join the road.",{size:19});
+  card("veil",[587,861,244,58],"teal","Under a red cap","A mouth veil hides her face.","40–42",
+    "Nadia has already bound her breasts aboard. On the strand she tucks her hair under a cap and puts on the veil. Passing for an adolescent boy is familiar. What the partners aim to do in town is new.",{size:19});
   link("nadia","veil","teal","Ready before dawn","40–41","The disguise belongs to the beach scene. Riding to the city still lies ahead.",{arrow:"none"});
   // Compare what the ship shows to anyone observing from land at the
   // beginning and end of Rafel’s watch. This brackets the four paths.
@@ -812,9 +1182,9 @@ function board() {
     "The ship enters a shallow bay under the white moon. The second moon has yet to rise.",{size:22});
   link("bay","rafel","gold","From bay to rail","12–14, 45","The need to escape notice also keeps Rafel from following the boat all the way to shore.");
   label([157,574],"One moon up",18,"caption","gold");
-  card("merchant",[1095,430,220,116],"gold","Lamps lit","The ship now has every reason to be seen.","46–48",
-    "The Silver Wake can approach as a familiar merchant vessel. Rafel’s gifts for the palace form part of that ordinary business.");
-  link("east","merchant","gold","Trading in public","46–48","Elie knows both the coast and the change of appearance the voyage calls for.");
+  card("merchant",[1095,430,220,116],"gold","Lamps lit","The ship now has every reason to be seen.","25–26, 30, 46–48",
+    "Nadia distinguishes the secluded havens where they avoid duties from the large ports where they trade openly. As the owner of a familiar merchant vessel, Rafel can bring both a cargo and gifts for the ruler to Abeneven.");
+  link("east","merchant","gold","Trading in public","46–48","A dark ship slips close enough to shore for a landing. A lighted ship approaches a trading city. The ease with which Elie makes the change fits the little qualification Kay adds to the account of their respectable business.");
   label([1206,574],"Clear of the rocks",18,"caption","gold");
   return {
     ...view("-watch", "Four ashore", "Choose Rafel to follow his watch. The gold arrows show when the ship changes its lights. His line ends offshore. Trace each passenger down to the beach. One comes back, one leaves with the waiting men and two prepare to ride. Dashes lead only to plans. The four paths show the passengers of one boat.", [], edition),

@@ -117,3 +117,35 @@ test("Paradise Lost · the immediate heir and the promised king have different c
   assert.deepEqual(unions.find(u => u.children?.includes("giants")).partners, ["daughters", "hillmen"]);
   assert.deepEqual(unions.find(u => u.children?.includes("sons")).partners, ["builder", "wife"]);
 });
+
+test("Paradise Lost · the five thematic readings reach every scene in the telling", () => {
+  const [telling, ...readings] = time.books[0].routes;
+  const visits = readings.flatMap(r => r.visits);
+  assert.deepEqual(new Set(visits.map(v => v.place)), new Set(telling.stops));
+  assert.equal(new Set(visits.map(v => v.id)).size, visits.length);
+  assert.equal(new Set(visits.map(v => v.note)).size, visits.length);
+  for (const route of readings) {
+    assert.deepEqual(route.visits.map(v => v.place), route.stops);
+    for (const v of route.visits) {
+      assert.match(v.locator, /^[IVX]+\.\d+–\d+/);
+      assert.deepEqual(v.refs, [0]);
+    }
+  }
+  const arrival = visits.find(v => v.id === "road/sun");
+  const warning = visits.find(v => v.id === "watch/sun");
+  assert.equal(arrival.place, warning.place);
+  assert.notEqual(arrival.locator, warning.locator);
+});
+
+test("Paradise Lost · the prisoners cross Lethe in both directions", () => {
+  const reader = loadReader();
+  const outward = reader.findVisit(world, "furies/ford");
+  const home = reader.findVisit(world, "guard/ford");
+  assert.equal(outward.route, home.route);
+  assert.deepEqual(outward.route.stops, ["Fire beds", "Lethe", "Ice", "Lethe", "Fire beds"]);
+  assert.equal(outward.index, 1);
+  assert.equal(home.index, 3);
+  const crossings = world.passages.filter(p => [p.from, p.to].includes("Lethe"));
+  assert.equal(crossings.length, 2);
+  assert.ok(crossings.every(p => !p.directed && !p.break));
+});

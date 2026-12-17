@@ -1,6 +1,6 @@
 {
   "title": "All the Seas of the World",
-  "limits": "Retail units count nonblank lines including the heading and dividers. The Penguin Random House Retail excerpt stops before Abeneven. The longer Penguin ebook sample on OverDrive covers the cast list, Chapters I and II and the opening of III through the killing in the shop. Later events lie outside this reading.",
+  "limits": "The English samples cover the cast list and the action through the shop in III. For the rest of III through XVI, selections follow N. Kh. Ibragimova’s Russian translation, checked in an unofficial transcription bearing the 2024 Eksmo copyright notice. Names absent from the English sample are transliterations. Retail units count nonblank lines, including dividers and the heading.",
   "sources": [
     "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
     "https://sno-isle.overdrive.com/media/6510130",
@@ -11,7 +11,18 @@
     "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The autograph manuscript and the theft from Khatib",
     "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The Diamond of the South and Ghazzali’s change of plan",
     "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The robe, the empty chain and the order to the guards",
-    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The disused shop and Nadia’s judgment of Ghazzali"
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The disused shop and Nadia’s judgment of Ghazzali",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter III · The cabin bolt, the fatal dose and the decision to sail on",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter IV · Marsena, the brothers’ payment and Gaelle’s account of the boys",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter V · The captured diplomat, Lenia’s name and the visit to the Vidals",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter VI · The price of the diamond and the attempt to seize Tamir",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter VII · The coffin at the port and the manuscript in Rhodias",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter X · The spring festival attack in Firenta and the voice in the sanctuary",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XI · Leora’s window, Carlo’s gate and the inscriptions in the olive grove",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XIV · The fire at the Arsenal and the insurance on the carrack",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XV · The departure, two letters for Marsena and the march from Abeneven",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XVI · The ruins, the harbour tower, the open gates and the summer ride",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), front matter · Map of Batiara, the Seressine coast and the route inland from the west"
   ],
   "routes": [
     {
@@ -625,6 +636,346 @@
       "major": true,
       "refs": [1, 4, 9],
       "stops": ["Private door", "Outer stairs", "Lion fountain", "Citrus garden", "Palace gate", "Boarded shop"]
+    },
+    {
+      "name": "The second shop",
+      "time": "III · Before the midday bells",
+      "note": "Nadia makes another change on her way to the water. Follow the clothes that let her step out of the role of a stranger and be recognized again.",
+      "visits": [
+        {
+          "id": "clothes/shop",
+          "place": "Boarded shop",
+          "label": "Leaving the body",
+          "refs": [10],
+          "locator": "Chapter III · The purse and the door",
+          "note": "She leaves Ghazzali behind and takes his purse. A finder might suppose he died for the money.",
+          "links": [
+            {
+              "label": "Find the scene in the telling",
+              "hash": "#all-the-seas-of-the-world-timeline?event=second-shop"
+            }
+          ]
+        },
+        {
+          "id": "clothes/change",
+          "place": "Second shop",
+          "label": "Washing overhead",
+          "refs": [10],
+          "locator": "Chapter III · Halfway to the quay",
+          "note": "Nadia follows a crooked street and a narrow alley to another rented shop. Here she discards her veil and changes into the clothes of a successful trader.",
+          "links": [
+            {
+              "label": "Find the scene in the telling",
+              "hash": "#all-the-seas-of-the-world-timeline?event=second-shop"
+            }
+          ]
+        },
+        {
+          "id": "clothes/quay",
+          "place": "Abeneven harbour",
+          "label": "Two merchants wave",
+          "refs": [10],
+          "locator": "Chapter III · The warehouses and the Wake",
+          "note": "Nobody interrupts the last part of the walk. She boards openly with both treasures hidden and gives Rafel the news on deck.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=cabin" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [10],
+      "stops": ["Boarded shop", "Second shop", "Abeneven harbour"]
+    },
+    {
+      "name": "North with the prizes",
+      "time": "III–V · The partners’ crossing",
+      "note": "The owners can collect their payment in Ferrieres. Finding a buyer for the stone takes them farther, to the house overlooking the port of Sorenica.",
+      "visits": [
+        {
+          "id": "prizes/abeneven",
+          "place": "Abeneven",
+          "label": "A report behind a bolt",
+          "refs": [10],
+          "locator": "Chapter III · The stern cabin",
+          "note": "Nadia reveals the diamond and book to her partner aboard the Wake. The city in the inset is the port enlarged above it.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=cabin" }
+          ]
+        },
+        {
+          "id": "prizes/marsena",
+          "place": "Marsena",
+          "label": "Ahead of the news",
+          "refs": [11],
+          "locator": "Chapter IV · The passage to Marsena and the tavern",
+          "note": "The quick crossing brings the partners to the brothers who ordered the killing. Here Rafel also hears that his nephews know their uncle’s part in their support.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=payment" }
+          ]
+        },
+        {
+          "id": "prizes/sorenica",
+          "place": "Sorenica",
+          "label": "The view from the terrace",
+          "refs": [12, 20],
+          "locator": "Chapter V · Raina’s view of the quay and her guest",
+          "note": "Raina sees a ship hoist the two moons. Soon she is questioning a guest who recognizes a man from Marsena and now gives her name as Lenia Serrana.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=name" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [10, 11, 12, 20],
+      "stops": ["Abeneven", "Marsena", "Sorenica"]
+    },
+    {
+      "name": "Folco’s gifts",
+      "time": "VI–VII · From Sorenica to Rhodias",
+      "note": "A sea passage saves time with a body on board. The partners arrive in Rhodias with a very different offering.",
+      "visits": [
+        {
+          "id": "gift/market",
+          "place": "Sorenica",
+          "label": "The thwarted abduction",
+          "refs": [13, 20],
+          "locator": "Chapter VI · The leather seller’s booth",
+          "note": "The woman who raised the alarm stands looking at the body of Ziyar. Folco has a use for the remains of so formidable a corsair.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=raid" }
+          ]
+        },
+        {
+          "id": "gift/quay",
+          "place": "Patriarch’s port",
+          "label": "The official abandons his forms",
+          "refs": [14, 20],
+          "locator": "Chapter VII · The deep harbour of Filonico",
+          "note": "The coastal voyage ends at a port under the Patriarch’s authority. On learning the commander’s identity, the official arranges horses and a cart for the coffin.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=coffin" }
+          ]
+        },
+        {
+          "id": "gift/palace",
+          "place": "Rhodias",
+          "label": "The captive’s testimony",
+          "refs": [14, 20],
+          "locator": "Chapter VII · The Patriarch’s audience",
+          "note": "Here the body goes to the Patriarch. In the same city the captive diplomat identifies the book from Khatib and the partners earn a reward.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=witness" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [13, 20, 14],
+      "stops": ["Sorenica", "Patriarch’s port", "Rhodias"]
+    },
+    {
+      "name": "Lenia in the hills",
+      "time": "X–XI · A voice in Bischio",
+      "note": "The rescue of Antenami gives Lenia an escort. A voice heard in the sanctuary gives her a reason to travel.",
+      "visits": [
+        {
+          "id": "hills/sanctuary",
+          "place": "Firenta",
+          "label": "The wounded man",
+          "refs": [15, 20],
+          "locator": "Chapter X · The festival of the spring sun",
+          "note": "While Rafel bleeds, instructions reach her through a voice she has heard once before. She passes the advice to the men tending him.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=voice" }
+          ]
+        },
+        {
+          "id": "hills/window",
+          "place": "Bischio",
+          "label": "At the window",
+          "refs": [16, 20],
+          "locator": "Chapter XI · The northern approach and the shoemaker’s house",
+          "note": "From the road on the hill she looks down on Bischio. In town the voice leads her to a girl sitting in the sunlight with an adult’s book.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=window" }
+          ]
+        },
+        {
+          "id": "hills/ranch",
+          "place": "Carlo’s ranch",
+          "label": "A brother’s welcome",
+          "refs": [16],
+          "locator": "Chapter XI · The road to the gate",
+          "note": "Carlo recognizes his sister from a distance. She hears her parents’ names again in the names he has chosen for his children.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=brother" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [15, 20, 16],
+      "stops": ["Firenta", "Bischio", "Carlo’s ranch"]
+    },
+    {
+      "name": "Elie’s command",
+      "time": "XIV–XVI · From the shipyard to the harbour tower",
+      "note": "After the fire the city equips the new carrack with fourteen guns. A glimpse of reflected light shows the captain where he can use them.",
+      "visits": [
+        {
+          "id": "captain/yard",
+          "place": "Seressa",
+          "label": "Fire in the Arsenal",
+          "refs": [17, 20],
+          "locator": "Chapter XIV · Rafel sees the fire",
+          "note": "The danger extends to the whole shipyard. Among those who help save the partners’ carrack is Skandir, who accepts the offer of a passage on her.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=passage" }
+          ]
+        },
+        {
+          "id": "captain/beach",
+          "place": "Eastern landing",
+          "label": "A difficult shore",
+          "refs": [19],
+          "locator": "Chapter XVI · Elie remembers the reefs",
+          "note": "The captain takes the helm himself to put a force of almost two hundred, including Folco, ashore to the east of Tarouz. He trusts his own judgment more than the local charts.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=tower" }
+          ]
+        },
+        {
+          "id": "captain/guns",
+          "place": "Harbour tower",
+          "label": "A glint through the pines",
+          "refs": [19],
+          "locator": "Chapter XVI · The return past the headland",
+          "note": "A gun catches the light through the trees. Elie can hit the tower from behind. Its own guns cannot turn to answer him.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=tower" }
+          ]
+        },
+        {
+          "id": "captain/port",
+          "place": "Tarouz",
+          "label": "The harbour burns",
+          "refs": [19],
+          "locator": "Chapter XVI · The powder above the harbour",
+          "note": "The tower falls. From the road the landing party hears explosions and sees black smoke above the ships. The first sign of help from the sea reaches the men on foot.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=gates" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [17, 20, 19],
+      "stops": ["Seressa", "Eastern landing", "Harbour tower", "Tarouz"]
+    },
+    {
+      "name": "Folco and Skandir",
+      "time": "XV–XVI · A landing apart from the fleet",
+      "note": "Trace Lenia’s crossing and the landward approach. While the ship attacks the harbour from the east, the soldiers face a fugitive ruler and his men.",
+      "visits": [
+        {
+          "id": "command/lagoon",
+          "place": "Seressa",
+          "label": "Lenia boards",
+          "refs": [18, 20],
+          "locator": "Chapter XV · The quay across from the Arsenal",
+          "note": "Lenia leaves Rafel behind. Sixty vessels prepare to sail into the lagoon. For this passage she has the company of Skandir.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=fleet" }
+          ]
+        },
+        {
+          "id": "command/beach",
+          "place": "Eastern landing",
+          "label": "Beyond the harbour",
+          "refs": [19],
+          "locator": "Chapter XVI · Folco comes ashore",
+          "note": "A small force lands at the ancient city east of Tarouz. Elie takes the ship back towards the fleet while Folco advances on foot.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=hilt" }
+          ]
+        },
+        {
+          "id": "command/stones",
+          "place": "Ruins",
+          "label": "Zariq without his beard",
+          "refs": [19],
+          "locator": "Chapter XVI · The old city by Tarouz",
+          "note": "Lenia recognizes the fugitive by his face and his sword. She intervenes when he and Skandir prepare to fight before both companies.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=duel" }
+          ]
+        },
+        {
+          "id": "command/city",
+          "place": "Tarouz",
+          "label": "Through the open gates",
+          "refs": [19],
+          "locator": "Chapter XVI · The road from the east and Folco’s terms",
+          "note": "The garrison marches out to face the troops from Ferrieres. Folco’s men attack from behind. His interpreters then carry a promise of safe departure to the townspeople.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=mercy" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [18, 20, 19],
+      "stops": ["Seressa", "Eastern landing", "Ruins", "Tarouz"]
+    },
+    {
+      "name": "The summer ride",
+      "time": "XVI · The search for Rafel",
+      "note": "Lenia keeps the horse Cerra gives her as she changes escorts. The same horse carries her to the gate where Carlo once had to invite her in.",
+      "visits": [
+        {
+          "id": "summer/port",
+          "place": "Seressa",
+          "label": "Accounts left with Cerra",
+          "refs": [19, 20],
+          "locator": "Chapter XVI · The unloading after Tarouz",
+          "note": "The partners’ ship comes back with a share of the spoils. Cerra takes charge of the accounts. Rafel has already gone to Firenta.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=quay" }
+          ]
+        },
+        {
+          "id": "summer/dinner",
+          "place": "Firenta",
+          "label": "Dinner with Antenami",
+          "refs": [19, 20],
+          "locator": "Chapter XVI · The house given for saving a life",
+          "note": "Antenami would rather talk about horses than war. He thinks the absent merchant may have gone to Marsena. His family supplies new guards for the ride west.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=pursuit" }
+          ]
+        },
+        {
+          "id": "summer/harbour",
+          "place": "Western harbour",
+          "label": "The old ship is still there",
+          "refs": [19, 20],
+          "locator": "Chapter XVI · The harbour at Basidgio",
+          "note": "On the way to the coast Lenia hears Leora again. Finding the Wake at anchor ends the search for a clue to Rafel’s movements.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=pursuit" }
+          ]
+        },
+        {
+          "id": "summer/ranch",
+          "place": "Carlo’s ranch",
+          "label": "The novice and the foal",
+          "refs": [19],
+          "locator": "Chapter XVI · The second arrival at the ranch",
+          "note": "Carlo notices how much better she rides. He opens the gate before she reaches it. The man she saw schooling a foal comes towards them in the sunlight.",
+          "links": [
+            { "label": "Find the scene in the telling", "hash": "#all-the-seas-of-the-world-timeline?event=home" }
+          ]
+        }
+      ],
+      "major": true,
+      "refs": [19, 20],
+      "stops": ["Seressa", "Firenta", "Western harbour", "Carlo’s ranch"]
     }
   ]
 }

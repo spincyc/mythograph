@@ -1,6 +1,6 @@
 {
   "chart": "diagram",
-  "note": "Casimir needs a room. The groups that later occupy the towers need control of a lobby. Read down each color from the letters through the holder to the terms for getting everyone out.",
+  "note": "Select an address above to see who uses it. The colors show who controls the corresponding tower in April. Read down from the letters to the occupants, the terms of departure and the part each tower plays in the struggle.",
   "sources": [
     "https://spl.overdrive.com/media/152631",
     "https://russillosm.com/bigu.html",
@@ -8,13 +8,29 @@
     "Neal Stephenson, The Big U (1984) · April · the partition of the Plex and the sixth-floor lobbies",
     "Neal Stephenson, The Big U (1984) · April · the six flashing towers and the evacuation negotiations",
     "Neal Stephenson, The Big U (1984) · April and May · Virgil’s order, Sarah’s broadcast and the trustees",
-    "Neal Stephenson, The Big U (1984) · November · SUB and TUG in the Student Senate"
+    "Neal Stephenson, The Big U (1984) · November · SUB and TUG in the Student Senate",
+    "Neal Stephenson, The Big U (1984) · September · the assignment codes, the terminal under D and the absent roommate",
+    "Neal Stephenson, The Big U (1984) · September and October · Hyacinth at the vent window and the answer to Casimir",
+    "Neal Stephenson, The Big U (1984) · December · the keg from A24N and the Turnpike crash",
+    "Neal Stephenson, The Big U (1984) · February · the gathering of the hearers in D24E",
+    "Neal Stephenson, The Big U (1984) · April · Fred’s report to Krupp below E Tower and the offer of an escort",
+    "Neal Stephenson, The Big U (1984) · April · Casimir leaves E12S for University Locksmithing below A Tower",
+    "Neal Stephenson, The Big U (1984) · April · Dex tunes in, the wing commissars intervene and Big Wheel lights up",
+    "Neal Stephenson, The Big U (1984) · April · the Science Shop, the Janus 64 and Fred’s recognition of Virgil",
+    "Neal Stephenson, The Big U (1984) · April · Casimir and the trustees negotiate access to the radio and the sign"
   ],
   "archetype": "board",
   "cartouche": [225, 95],
   "subtitle": "A reading of the Plex",
   "spec": [
-    { "mark": "text", "at": [880, 69], "text": "Which tower is D?", "size": 36, "style": "title", "tint": "red" },
+    {
+      "mark": "text",
+      "at": [888, 72],
+      "text": "Who can empty the Plex?",
+      "size": 36,
+      "style": "title",
+      "tint": "red"
+    },
     {
       "mark": "key",
       "at": [468, 119],
@@ -29,43 +45,23 @@
       ]
     },
     { "mark": "rule", "points": [[40,170], [1360,170]], "tint": "ink", "weight": 1.6, "line": "solid" },
+    { "mark": "text", "at": [214, 200], "text": "At registration", "size": 15, "style": "heading", "tint": "ink" },
+    { "mark": "text", "at": [536, 200], "text": "Under the towers", "size": 15, "style": "heading", "tint": "ink" },
+    { "mark": "text", "at": [860, 200], "text": "Across the gap", "size": 15, "style": "heading", "tint": "ink" },
     {
       "mark": "text",
-      "at": [240, 205],
-      "text": "November   ·   under C",
-      "size": 16,
+      "at": [1184, 200],
+      "text": "A window on the sign",
+      "size": 15,
       "style": "heading",
-      "tint": "blue"
-    },
-    {
-      "mark": "text",
-      "at": [699, 205],
-      "text": "September   ·   arrival",
-      "size": 16,
-      "style": "heading",
-      "tint": "red"
-    },
-    { "mark": "text", "at": [1150, 205], "text": "The base", "size": 16, "style": "heading", "tint": "ink" },
-    {
-      "mark": "card",
-      "box": [48, 222, 384, 82],
-      "title": "Administration Bloc",
-      "text": "Krupp’s offices below C",
-      "size": 24,
-      "tint": "blue",
-      "shape": "page",
-      "id": "bloc",
-      "name": "Administration Bloc",
-      "locator": "November · Sarah in Krupp’s anteroom",
-      "note": "September’s list of doors says too little to assign a tower to the Bloc. On her November visit Sarah finds the offices beneath C Tower.",
-      "refs": [2]
+      "tint": "ink"
     },
     {
       "mark": "card",
-      "box": [500, 222, 400, 82],
+      "box": [63, 214, 302, 54],
       "title": "Casimir’s goal",
       "text": "A single in D Tower",
-      "size": 24,
+      "size": 18,
       "tint": "red",
       "shape": "round",
       "id": "goal",
@@ -76,63 +72,153 @@
     },
     {
       "mark": "card",
-      "box": [962, 222, 385, 82],
-      "title": "Eight residences",
-      "text": "Each cross stands for four wings",
-      "size": 24,
-      "tint": "ink",
+      "box": [63, 280, 302, 54],
+      "title": "Sarah’s double",
+      "text": "E12S to herself",
+      "size": 18,
+      "tint": "teal",
+      "shape": "round",
+      "id": "double",
+      "name": "E12S and A Tower",
+      "locator": "First semester · September · the assignment slip and the empty half of the room",
+      "note": "A housing code gives the tower, floor and wing. E12S puts Sarah in E on the twelfth floor, south wing. Her assigned roommate is actually living with her boyfriend in A Tower.",
+      "refs": [7]
+    },
+    {
+      "mark": "card",
+      "box": [385, 214, 302, 54],
+      "title": "Administration Bloc",
+      "text": "Krupp’s offices below C",
+      "size": 18,
+      "tint": "blue",
       "shape": "page",
+      "id": "bloc",
+      "name": "Administration Bloc",
+      "locator": "November · Sarah in Krupp’s anteroom",
+      "note": "September’s list of doors says too little to assign a tower to the Bloc. On her November visit Sarah finds the offices beneath C Tower.",
+      "refs": [2]
+    },
+    {
+      "mark": "card",
+      "box": [385, 280, 302, 54],
+      "title": "University Locksmithing",
+      "text": "A steel door below A",
+      "size": 18,
+      "tint": "gold",
+      "shape": "page",
+      "id": "keys",
+      "name": "The room beneath A",
+      "locator": "April · the back corridor on Casimir’s way to the locksmith",
+      "note": "The locksmith’s room has a barred outside window and a steel door. The narrator explains that a single breach here would require thousands of replacement locks. The site is beneath A, outside the residential wings.",
+      "refs": [12]
+    },
+    {
+      "mark": "card",
+      "box": [709, 214, 302, 54],
+      "title": "A voice from F",
+      "text": "An answer to Casimir",
+      "size": 18,
+      "tint": "teal",
+      "shape": "box",
+      "id": "windows",
+      "name": "F within earshot",
+      "locator": "September · Hyacinth at the window and October · Casimir’s challenge",
+      "note": "Hyacinth opens the vent and calls out toward F. Later, a voice from F answers Casimir. The two encounters place the tower within earshot without identifying a floor or a particular resident there.",
+      "refs": [8]
+    },
+    {
+      "mark": "card",
+      "box": [709, 280, 302, 54],
+      "title": "A24N",
+      "text": "A keg on the Turnpike",
+      "size": 18,
+      "tint": "gold",
+      "shape": "box",
+      "id": "road",
+      "name": "A party reaches the street",
+      "locator": "December · the end-of-semester parties at 11:06",
+      "note": "A keg thrown from A24N bursts on the Turnpike. A twelve-car pileup backs up traffic for an hour. This is a rare link between a named wing and a road around the campus.",
+      "refs": [9]
+    },
+    {
+      "mark": "card",
+      "box": [1033, 214, 302, 54],
+      "title": "D24E",
+      "text": "The hearers meet at sunset",
+      "size": 18,
+      "tint": "red",
+      "shape": "round",
+      "id": "summit",
+      "name": "D before the occupation",
+      "locator": "February · the meeting in the D24E lounge",
+      "note": "Among those who gather are people who hear voices in stereos, the Big Wheel sign, a television test pattern and a washing machine. Dex brings them the fan. The meeting takes place in D before Fred’s occupation.",
+      "refs": [10]
+    },
+    {
+      "mark": "card",
+      "box": [1033, 280, 302, 54],
+      "title": "E13S",
+      "text": "Dex searches the dial",
+      "size": 18,
+      "tint": "teal",
+      "shape": "round",
+      "id": "dial",
+      "name": "An audience in E",
+      "locator": "April · the dark sign and the stereo in E13S",
+      "note": "From his lounge Dex can see the flashes reflected in the dark sign. He searches the radio band for the voice that will explain them. The count he picks up on the campus station matches the flashes.",
+      "refs": [13]
+    },
+    { "mark": "rule", "points": [[43,359], [344,359]], "tint": "ink", "weight": 1, "line": "solid" },
+    { "mark": "rule", "points": [[1056,359], [1357,359]], "tint": "ink", "weight": 1, "line": "solid" },
+    {
+      "mark": "card",
+      "box": [353, 337, 694, 43],
+      "title": "April   ·   Who holds the eight residences?",
+      "text": "Each cross stands for four wings",
+      "size": 19,
+      "tint": "ink",
+      "shape": "plain",
       "id": "eight",
       "name": "How to count the towers",
       "locator": "First semester · September · the Plex in plan",
       "note": "Each side and corner of the base supports a tower. The crosses below count them by holder and give no compass bearings.",
       "refs": [0]
     },
-    { "mark": "rule", "points": [[43,352], [435,352]], "tint": "ink", "weight": 1, "line": "solid" },
-    { "mark": "rule", "points": [[965,352], [1357,352]], "tint": "ink", "weight": 1, "line": "solid" },
-    {
-      "mark": "text",
-      "at": [700, 359],
-      "text": "April   ·   Who holds the towers?",
-      "size": 21,
-      "style": "heading",
-      "tint": "ink"
-    },
-    { "mark": "band", "box": [66, 389, 308, 410], "tint": "blue" },
+    { "mark": "band", "box": [66, 388, 308, 381], "tint": "blue" },
     {
       "mark": "shape",
       "points": [
-        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
-        [-19,-19], [-19,-54]
+        [-16,-45], [16,-45], [16,-16], [45,-16], [45,16], [16,16], [16,45], [-16,45], [-16,16], [-45,16], [-45,-16],
+        [-16,-16], [-16,-45]
       ],
-      "at": [140, 457],
+      "at": [140, 442],
       "tint": "blue",
       "fill": "blue",
       "weight": 2
     },
-    { "mark": "text", "at": [140, 465], "text": "B", "size": 26, "style": "title", "tint": "blue" },
+    { "mark": "text", "at": [140, 451], "text": "B", "size": 26, "style": "title", "tint": "blue" },
     {
       "mark": "shape",
       "points": [
-        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
-        [-19,-19], [-19,-54]
+        [-16,-45], [16,-45], [16,-16], [45,-16], [45,16], [16,16], [16,45], [-16,45], [-16,16], [-45,16], [-45,-16],
+        [-16,-16], [-16,-45]
       ],
-      "at": [300, 457],
+      "at": [300, 442],
       "tint": "blue",
       "fill": "blue",
       "weight": 2
     },
-    { "mark": "text", "at": [300, 465], "text": "C", "size": 26, "style": "title", "tint": "blue" },
+    { "mark": "text", "at": [300, 451], "text": "C", "size": 26, "style": "title", "tint": "blue" },
     {
       "mark": "rule",
-      "points": [[84,523], [84,535], [356,535], [356,523]],
+      "points": [[84,493], [84,503], [356,503], [356,493]],
       "tint": "blue",
       "weight": 2,
       "line": "solid"
     },
     {
       "mark": "card",
-      "box": [72, 551, 296, 74],
+      "box": [72, 514, 296, 59],
       "title": "Administration",
       "text": "Two towers",
       "size": 22,
@@ -159,7 +245,7 @@
     },
     {
       "mark": "card",
-      "box": [72, 662, 296, 74],
+      "box": [72, 607, 296, 61],
       "title": "On request",
       "text": "B and C will clear",
       "size": 21,
@@ -171,30 +257,44 @@
       "note": "The administration is ready to clear its towers on the group’s signal. From the sewer Bud pictures the trustees leaving by helicopter from C.",
       "refs": [4, 5]
     },
-    { "mark": "text", "at": [220, 773], "text": "Flash first", "size": 16, "style": "caption", "tint": "blue" },
-    { "mark": "band", "box": [386, 389, 148, 410], "tint": "red" },
+    { "mark": "rule", "points": [[90,682], [350,682]], "tint": "blue", "weight": 1, "line": "solid" },
+    {
+      "mark": "card",
+      "box": [72, 693, 296, 62],
+      "title": "Escort to C",
+      "text": "Fred’s offer",
+      "size": 18,
+      "tint": "blue",
+      "shape": "plain",
+      "id": "admin-site",
+      "name": "Escort to C",
+      "locator": "April 1 · the meeting beneath E Tower",
+      "note": "With the Cafeteria under fire, Fred offers to get Krupp to C in the armored vehicle. He has already made arrangements with the president’s troops. Their command of a tower matters even while they are still fighting for the corridors.",
+      "refs": [11]
+    },
+    { "mark": "band", "box": [386, 388, 148, 381], "tint": "red" },
     {
       "mark": "shape",
       "points": [
-        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
-        [-19,-19], [-19,-54]
+        [-16,-45], [16,-45], [16,-16], [45,-16], [45,16], [16,16], [16,45], [-16,45], [-16,16], [-45,16], [-45,-16],
+        [-16,-16], [-16,-45]
       ],
-      "at": [460, 457],
+      "at": [460, 442],
       "tint": "red",
       "fill": "red",
       "weight": 2
     },
-    { "mark": "text", "at": [460, 465], "text": "D", "size": 26, "style": "title", "tint": "red" },
+    { "mark": "text", "at": [460, 451], "text": "D", "size": 26, "style": "title", "tint": "red" },
     {
       "mark": "rule",
-      "points": [[404,523], [404,535], [516,535], [516,523]],
+      "points": [[404,493], [404,503], [516,503], [516,493]],
       "tint": "red",
       "weight": 2,
       "line": "solid"
     },
     {
       "mark": "card",
-      "box": [392, 551, 136, 74],
+      "box": [392, 514, 136, 59],
       "title": "GASF",
       "text": "One tower",
       "size": 22,
@@ -221,7 +321,7 @@
     },
     {
       "mark": "card",
-      "box": [392, 662, 136, 74],
+      "box": [392, 607, 136, 61],
       "title": "Virgil",
       "text": "Gives the order",
       "size": 21,
@@ -233,42 +333,56 @@
       "note": "Virgil can order the Grand Army out. He leads the remaining troops upstairs after the preparations in the sewer.",
       "refs": [4, 5]
     },
-    { "mark": "text", "at": [460, 773], "text": "Flash first", "size": 16, "style": "caption", "tint": "red" },
-    { "mark": "band", "box": [546, 389, 308, 410], "tint": "teal" },
+    { "mark": "rule", "points": [[410,682], [510,682]], "tint": "red", "weight": 1, "line": "solid" },
+    {
+      "mark": "card",
+      "box": [392, 693, 136, 62],
+      "title": "Direct lift",
+      "text": "To the Burrows",
+      "size": 18,
+      "tint": "red",
+      "shape": "plain",
+      "id": "gasf-site",
+      "name": "Direct lift",
+      "locator": "April 1 · Fred reports on D Tower",
+      "note": "Fred tells Krupp that his men are securing D and singles out its direct lifts down to the Burrows. September already placed a terminal near the Computing Center on the lowest level beneath D.",
+      "refs": [11, 7]
+    },
+    { "mark": "band", "box": [546, 388, 308, 381], "tint": "teal" },
     {
       "mark": "shape",
       "points": [
-        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
-        [-19,-19], [-19,-54]
+        [-16,-45], [16,-45], [16,-16], [45,-16], [45,16], [16,16], [16,45], [-16,45], [-16,16], [-45,16], [-45,-16],
+        [-16,-16], [-16,-45]
       ],
-      "at": [620, 457],
+      "at": [620, 442],
       "tint": "teal",
       "fill": "teal",
       "weight": 2
     },
-    { "mark": "text", "at": [620, 465], "text": "E", "size": 26, "style": "title", "tint": "teal" },
+    { "mark": "text", "at": [620, 451], "text": "E", "size": 26, "style": "title", "tint": "teal" },
     {
       "mark": "shape",
       "points": [
-        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
-        [-19,-19], [-19,-54]
+        [-16,-45], [16,-45], [16,-16], [45,-16], [45,16], [16,16], [16,45], [-16,45], [-16,16], [-45,16], [-45,-16],
+        [-16,-16], [-16,-45]
       ],
-      "at": [780, 457],
+      "at": [780, 442],
       "tint": "teal",
       "fill": "teal",
       "weight": 2
     },
-    { "mark": "text", "at": [780, 465], "text": "F", "size": 26, "style": "title", "tint": "teal" },
+    { "mark": "text", "at": [780, 451], "text": "F", "size": 26, "style": "title", "tint": "teal" },
     {
       "mark": "rule",
-      "points": [[564,523], [564,535], [836,535], [836,523]],
+      "points": [[564,493], [564,503], [836,503], [836,493]],
       "tint": "teal",
       "weight": 2,
       "line": "solid"
     },
     {
       "mark": "card",
-      "box": [552, 551, 296, 74],
+      "box": [552, 514, 296, 59],
       "title": "SUB Axis",
       "text": "Two towers",
       "size": 22,
@@ -295,7 +409,7 @@
     },
     {
       "mark": "card",
-      "box": [552, 662, 296, 74],
+      "box": [552, 607, 296, 61],
       "title": "Big Wheel",
       "text": "Sarah speaks on the radio",
       "size": 21,
@@ -307,54 +421,68 @@
       "note": "The Axis wants the sign relit. Sarah directs her listeners out of the building toward Big Wheel as Hyacinth arranges for it to go dark.",
       "refs": [4, 5]
     },
-    { "mark": "text", "at": [700, 773], "text": "Join at midnight", "size": 16, "style": "caption", "tint": "teal" },
-    { "mark": "band", "box": [866, 389, 468, 410], "tint": "gold" },
+    { "mark": "rule", "points": [[570,682], [830,682]], "tint": "teal", "weight": 1, "line": "solid" },
+    {
+      "mark": "card",
+      "box": [552, 693, 296, 62],
+      "title": "The second display",
+      "text": "E and F join at midnight",
+      "size": 18,
+      "tint": "teal",
+      "shape": "plain",
+      "id": "axis-site",
+      "name": "The second display",
+      "locator": "April · a second attempt at synchronization",
+      "note": "The six towers are on large circuit breakers. Residents in the other two have to work their own switches. Their first attempt is ragged. Wing commissars shoot out stray lights before the outside sign finally comes back on.",
+      "refs": [13]
+    },
+    { "mark": "band", "box": [866, 388, 468, 381], "tint": "gold" },
     {
       "mark": "shape",
       "points": [
-        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
-        [-19,-19], [-19,-54]
+        [-16,-45], [16,-45], [16,-16], [45,-16], [45,16], [16,16], [16,45], [-16,45], [-16,16], [-45,16], [-45,-16],
+        [-16,-16], [-16,-45]
       ],
-      "at": [940, 457],
+      "at": [940, 442],
       "tint": "gold",
       "fill": "gold",
       "weight": 2
     },
-    { "mark": "text", "at": [940, 465], "text": "A", "size": 26, "style": "title", "tint": "gold" },
+    { "mark": "text", "at": [940, 451], "text": "A", "size": 26, "style": "title", "tint": "gold" },
     {
       "mark": "shape",
       "points": [
-        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
-        [-19,-19], [-19,-54]
+        [-16,-45], [16,-45], [16,-16], [45,-16], [45,16], [16,16], [16,45], [-16,45], [-16,16], [-45,16], [-45,-16],
+        [-16,-16], [-16,-45]
       ],
-      "at": [1100, 457],
+      "at": [1100, 442],
       "tint": "gold",
       "fill": "gold",
       "weight": 2
     },
-    { "mark": "text", "at": [1100, 465], "text": "H", "size": 26, "style": "title", "tint": "gold" },
+    { "mark": "text", "at": [1100, 451], "text": "H", "size": 26, "style": "title", "tint": "gold" },
     {
       "mark": "shape",
       "points": [
-        [-19,-54], [19,-54], [19,-19], [54,-19], [54,19], [19,19], [19,54], [-19,54], [-19,19], [-54,19], [-54,-19],
-        [-19,-19], [-19,-54]
+        [-16,-45], [16,-45], [16,-16], [45,-16], [45,16], [16,16], [16,45], [-16,45], [-16,16], [-45,16], [-45,-16],
+        [-16,-16], [-16,-45]
       ],
-      "at": [1260, 457],
+      "at": [1260, 442],
       "tint": "gold",
       "fill": "gold",
       "weight": 2
     },
-    { "mark": "text", "at": [1260, 465], "text": "G", "size": 26, "style": "title", "tint": "gold" },
+    { "mark": "text", "at": [1260, 451], "text": "G", "size": 26, "style": "title", "tint": "gold" },
     {
       "mark": "rule",
-      "points": [[884,523], [884,535], [1316,535], [1316,523]],
+      "points": [[884,493], [884,503], [1316,503], [1316,493]],
       "tint": "gold",
       "weight": 2,
       "line": "solid"
     },
     {
       "mark": "card",
-      "box": [872, 551, 456, 74],
+      "box": [872, 514, 456, 59],
       "title": "TUG",
       "text": "Three towers",
       "size": 22,
@@ -381,7 +509,7 @@
     },
     {
       "mark": "card",
-      "box": [872, 662, 456, 74],
+      "box": [872, 607, 456, 61],
       "title": "After twelve hours",
       "text": "The loss of water and power",
       "size": 21,
@@ -393,25 +521,39 @@
       "note": "The Temple agrees to evacuate on command after the group cuts electricity and water to its towers for twelve hours.",
       "refs": [4]
     },
-    { "mark": "text", "at": [1100, 773], "text": "Flash first", "size": 16, "style": "caption", "tint": "gold" },
-    { "mark": "rule", "points": [[44,826], [430,826]], "tint": "ink", "weight": 1, "line": "solid" },
-    { "mark": "rule", "points": [[970,826], [1356,826]], "tint": "ink", "weight": 1, "line": "solid" },
+    { "mark": "rule", "points": [[890,682], [1310,682]], "tint": "gold", "weight": 1, "line": "solid" },
+    {
+      "mark": "card",
+      "box": [872, 693, 456, 62],
+      "title": "Three in a row",
+      "text": "A, H and G flash with the first six",
+      "size": 18,
+      "tint": "gold",
+      "shape": "plain",
+      "id": "tug-site",
+      "name": "Three in a row",
+      "locator": "April · Hyacinth’s remark and the first display",
+      "note": "Hyacinth’s joke about winning at tic-tac-toe groups these three letters but gives no orientation for the building. Electrical Control includes all three in the synchronized display even before TUG has consented to leave.",
+      "refs": [3, 4]
+    },
+    { "mark": "rule", "points": [[44,795], [402,795]], "tint": "ink", "weight": 1, "line": "solid" },
+    { "mark": "rule", "points": [[998,795], [1356,795]], "tint": "ink", "weight": 1, "line": "solid" },
     {
       "mark": "text",
-      "at": [700, 832],
-      "text": "The first display   ·   six towers flash",
+      "at": [700, 800],
+      "text": "From a guarded lobby to a cleared exit",
       "size": 17,
       "style": "heading",
       "tint": "ink"
     },
     {
       "mark": "card",
-      "box": [56, 851, 581, 65],
+      "box": [56, 820, 293, 91],
       "title": "A handful of guards",
-      "text": "With the outer stairs blocked, the sixth-floor lobby controls access.",
-      "size": 19,
+      "text": "The sixth-floor lobby",
+      "size": 18,
       "tint": "ink",
-      "shape": "plain",
+      "shape": "page",
       "id": "guards",
       "name": "Why towers can be held",
       "locator": "April · contrast with the base",
@@ -420,17 +562,58 @@
     },
     {
       "mark": "card",
-      "box": [756, 851, 592, 65],
-      "title": "A signal seen from E and F",
-      "text": "The sign goes dark while the other six towers blink in unison.",
-      "size": 19,
+      "box": [384, 820, 293, 91],
+      "title": "The prophet",
+      "text": "Virgil has Fred’s ear",
+      "size": 18,
+      "tint": "red",
+      "shape": "page",
+      "id": "prophet",
+      "name": "Authority in the Burrows",
+      "locator": "April · the Janus 64 and the Science Shop",
+      "note": "Only Virgil can still use the computer. Fred takes that as evidence that Virgil speaks for Shekondar. This explains both the independence of the Science Shop within Fred’s territory and Virgil’s power over the troops.",
+      "refs": [14, 4]
+    },
+    {
+      "mark": "card",
+      "box": [712, 820, 293, 91],
+      "title": "Two requests",
+      "text": "A station and a switch",
+      "size": 18,
+      "tint": "blue",
+      "shape": "page",
+      "id": "switch",
+      "name": "Casimir at the board table",
+      "locator": "April · the last two requests to the trustees",
+      "note": "Casimir asks for control of the radio and for a person who can switch the sign on and off at a telephone signal. Krupp agrees. The volunteers already have access to the tower breakers in Electrical Control.",
+      "refs": [15, 4]
+    },
+    {
+      "mark": "card",
+      "box": [1040, 820, 293, 91],
+      "title": "First display",
+      "text": "Six towers flash together",
+      "size": 18,
       "tint": "teal",
-      "shape": "plain",
+      "shape": "page",
       "id": "signal",
       "name": "The view from the Axis",
       "locator": "April · Dex at the window",
       "note": "The switches in the Burrows make six towers flash. From E and F the effect surrounds the Axis just as the sign outside falls dark.",
       "refs": [4]
+    },
+    {
+      "mark": "link",
+      "from": "switch",
+      "to": "signal",
+      "arrow": "end",
+      "weight": 2,
+      "tint": "teal",
+      "id": "cue",
+      "name": "The radio cue",
+      "locator": "April · the switch operators and the campus station",
+      "note": "The volunteers in the Burrows throw the breakers in time with Sarah’s count. They have an hour to rest before the second attempt, when Dex wants every stereo in his towers tuned to 90.3.",
+      "refs": [13]
     }
   ]
 }

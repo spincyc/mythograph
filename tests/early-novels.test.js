@@ -67,6 +67,18 @@ describe("The Big U", () => {
     assert.equal(events.at(-1).id, "fan");
   });
 
+  test("the fan, the organ and the computer recur across semesters", () => {
+    const { events, links } = timeline.geography;
+    const ids = track => events.filter(e => e.track === track).map(e => e.id);
+    assert.deepEqual(ids("sound").slice(0, 3), ["breaker", "leadwire", "bass"]);
+    assert.deepEqual(ids("sound").slice(-3), ["seek", "chapel", "fugue"]);
+    assert.ok(links.some(l => l.from === "leadwire" && l.to === "cord"));
+    assert.ok(links.some(l => l.from === "erase" && l.to === "prophet"));
+    const sequence = ids("system");
+    assert.equal(sequence[0], "bennett");
+    assert.deepEqual(sequence.slice(-3), ["worm", "erase", "prophet"]);
+  });
+
   test("a later political division leaves September’s plan unlettered", () => {
     const spec = towers.geography.spec;
     assert.equal(spec.filter(m => m.mark === "shape").length, 8);
@@ -74,6 +86,9 @@ describe("The Big U", () => {
     assert.match(spec.find(m => m.id === "bloc").note, /beneath C Tower/);
     assert.deepEqual(spec.filter(m => m.mark === "text" && /^[A-H]$/.test(m.text)).map(m => m.text).sort(),
       [..."ABCDEFGH"]);
+    assert.match(spec.find(m => m.id === "double").note, /E12S/);
+    assert.match(spec.find(m => m.id === "summit").locator, /February .*D24E/);
+    assert.match(spec.find(m => m.id === "gasf-site").note, /Burrows/);
     assert.match(spec.find(m => m.id === "tug").note, /A, H and G/);
     assert.match(spec.find(m => m.id === "axis-exit").note, /midnight/);
     const d = spec.find(m => m.id === "gasf");
@@ -127,11 +142,33 @@ describe("Zodiac", () => {
     assert.deepEqual(stops.slice(-3), ["South Boston piers", "Fort Point Channel", "Summer Street Bridge"]);
   });
 
+  test("all 37 chapters have scenes and Boone’s memory precedes the shipping notice in the telling", () => {
+    const { events } = timeline.geography;
+    const chapters = new Set();
+    for (const event of events) {
+      const match = /^Chapters? (\d+)(?:–(\d+))? · /.exec(event.locator);
+      assert.ok(match, event.id);
+      const [, start, end = start] = match;
+      for (let n = Number(start); n <= Number(end); n++) chapters.add(n);
+    }
+    assert.deepEqual([...chapters], Array.from({ length: 37 }, (_, i) => i + 1));
+    const get = id => events.find(e => e.id === id);
+    assert.ok(get("mud").order < get("watch").order && get("watch").order < get("assay").order);
+    assert.ok(get("news").order < get("banks").order && get("banks").order < get("arrival").order);
+    assert.ok(get("banks").t < get("news").t && get("news").t === get("arrival").t);
+    assert.equal(get("banks").narrativeRole, "flashback");
+  });
+
   test("the photographs go in the envelope with no local attribution", () => {
     const spec = press.geography.spec;
     assert.match(spec.find(m => m.id === "photos").note, /no location/);
     assert.deepEqual(spec.filter(m => m.from === "photos").map(m => m.to), ["packet"]);
     assert.deepEqual(spec.filter(m => m.to === "body").map(m => m.from), ["studies", "release"]);
+    assert.match(spec.find(m => m.id === "film").locator, /Chapter 7/);
+    assert.match(spec.find(m => m.id === "sketch").locator, /Chapter 9/);
+    assert.equal(spec.find(m => m.from === "button" && m.to === "tip").line, "dashed");
+    const beach = map.books[0].routes.flatMap(r => r.visits).find(v => v.place === "Public beach");
+    assert.match(beach.note, /tail move/);
     assert.match(spec.find(m => m.id === "red").locator, /Chapter 6/);
     assert.match(spec.find(m => m.id === "printed").note, /never identifies/);
     checkRoute(loadReader(), press, "#early-novels-zodiac-press?item=packet", "packet");

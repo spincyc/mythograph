@@ -7,7 +7,7 @@
       "major": true,
       "note": "The poet inherits a name in Orane and decides what to call the man who gave it.",
       "stops": ["Rochon Larraigne", "Adelie", "Ambroise Villar", "Thierry Villar", "Silvy Gautier"],
-      "refs": [0, 13, 12, 15],
+      "refs": [0, 22, 21, 24],
       "visits": [
         {
           "id": "name/rochon",
@@ -21,7 +21,7 @@
           "id": "name/mother",
           "place": "Adelie",
           "label": "A child brought to Orane",
-          "refs": [0, 13],
+          "refs": [0, 22],
           "locator": "Chapter I · units 14–15 · p. 38",
           "note": "Adelie brings the child in search of shelter. She sees the hand of Jad in the life that follows."
         },
@@ -29,7 +29,7 @@
           "id": "name/husband",
           "place": "Ambroise Villar",
           "label": "A shared surname",
-          "refs": [13, 0],
+          "refs": [22, 0],
           "locator": "p. 38 · Adelie’s thoughts and Chapter I · unit 47",
           "note": "Ambroise extends his name to mother and son. De Vaux can name the household the poet has tried to leave behind."
         },
@@ -37,7 +37,7 @@
           "id": "name/villar",
           "place": "Thierry Villar",
           "label": "A word for Ambroise",
-          "refs": [12],
+          "refs": [21],
           "locator": "p. 230 · at home",
           "note": "Thierry will honour Rochon and asks Ambroise if he may call him father."
         },
@@ -45,7 +45,7 @@
           "id": "name/silvy",
           "place": "Silvy Gautier",
           "label": "A hope in the east",
-          "refs": [15],
+          "refs": [24],
           "locator": "Epilogue · p. 298",
           "note": "The wish for a child is one reason for the journey east. Silvy and Thierry consult physicians in vain."
         }
@@ -145,22 +145,30 @@
       "name": "A second king in Angland",
       "major": true,
       "note": "The invasion ends with one brother a prisoner and another in possession of his throne.",
-      "stops": ["Jeanette", "Robbin de Vaux", "Hardan V", "Jarl"],
-      "refs": [17, 9, 10],
+      "stops": ["Jeanette", "Lysbet Guerin", "Robbin de Vaux", "Hardan V", "Jarl", "Hardan’s wife"],
+      "refs": [26, 16, 10, 11, 12, 9, 15, 13, 14],
       "visits": [
         {
           "id": "captivity/jeanette",
           "place": "Jeanette",
-          "label": "The Maiden’s last service",
-          "refs": [17],
-          "locator": "p. 194 · the account of the battle",
-          "note": "The story told afterwards credits Jeanette’s death with showing the army where to find the enemy."
+          "label": "The story of the Maiden",
+          "refs": [26, 16],
+          "locator": "pp. 194–195 · two accounts of the meadow",
+          "note": "The story credits the Maiden’s death with showing the army where to find the enemy. By then Jeanette herself has ridden away with her brothers."
+        },
+        {
+          "id": "captivity/lysbet",
+          "place": "Lysbet Guerin",
+          "label": "The woman in armour",
+          "refs": [10, 11, 12],
+          "locator": "p. 197 · the substitution",
+          "note": "The Anglcyn recognize the colours of Jeanette’s hair and eyes in their captive. The woman who dies praying on their pyre is Lysbet Guerin of Cassaude."
         },
         {
           "id": "captivity/vaux",
           "place": "Robbin de Vaux",
           "label": "Command in the field",
-          "refs": [17],
+          "refs": [26],
           "locator": "pp. 192, 194 · the archers",
           "note": "The constable places bowmen by the trees, confounding Hardan’s expectations."
         },
@@ -176,9 +184,17 @@
           "id": "captivity/jarl",
           "place": "Jarl",
           "label": "A brother in no hurry",
-          "refs": [10],
+          "refs": [15],
           "locator": "p. 194 · negotiations",
           "note": "Jarl has styled himself king. He stands to lose the throne if Hardan returns."
+        },
+        {
+          "id": "captivity/queen",
+          "place": "Hardan’s wife",
+          "label": "Jarl decides her future",
+          "refs": [13, 14],
+          "locator": "pp. 194–195 · the Daughters of Jad",
+          "note": "The new king sends his brother’s wife to a distant retreat. The former queen gains authority in that community."
         }
       ]
     },
@@ -187,7 +203,7 @@
       "major": true,
       "note": "A change of office brings the nephew who vouched for the poet back to his side at the bridge.",
       "stops": ["Lambert Maar", "Robbin de Vaux", "Thierry Villar", "Gauvard Colle", "Medor Colle"],
-      "refs": [0, 16, 19, 20],
+      "refs": [0, 25, 28, 29],
       "visits": [
         {
           "id": "office/maar",
@@ -201,7 +217,7 @@
           "id": "office/vaux",
           "place": "Robbin de Vaux",
           "label": "The first provost",
-          "refs": [16],
+          "refs": [25],
           "locator": "Chapter I · the choice of a horse or arrest",
           "note": "He can compel the poet to accompany him. He needs someone who knows the taverns."
         },
@@ -209,7 +225,7 @@
           "id": "office/villar",
           "place": "Thierry Villar",
           "label": "The guest",
-          "refs": [19],
+          "refs": [28],
           "locator": "p. 79 · at the door",
           "note": "Thierry can go in because the senior serjeant vouches for him."
         },
@@ -217,7 +233,7 @@
           "id": "office/gauvard",
           "place": "Gauvard Colle",
           "label": "A choice ahead",
-          "refs": [19],
+          "refs": [28],
           "locator": "pp. 80–82 · Gauvard’s warning",
           "note": "Gauvard knows what his nephew wants to ask. He foresees a decision for de Vaux."
         },
@@ -225,9 +241,85 @@
           "id": "office/medor",
           "place": "Medor Colle",
           "label": "The new provost",
-          "refs": [20],
+          "refs": [29],
           "locator": "p. 289 · the forbidden dagger",
           "note": "With Laurent’s sword drawn, Medor intervenes beside Thierry. It is now Medor who holds the office in Orane."
+        }
+      ]
+    },
+    {
+      "name": "The brothers of Broché",
+      "major": true,
+      "note": "Follow a sister’s message from the road to the king. The account of the fighting looks ahead to two very different futures for her brothers.",
+      "stops": [
+        "Jeanette", "Peire", "Bianca di Rizzetto", "Gauvard Colle", "King Roch", "Lysbet Guerin",
+        "Miller’s daughter", "Eran"
+      ],
+      "refs": [18, 6, 5, 16, 10, 12, 19, 17],
+      "visits": [
+        {
+          "id": "broche/jeanette",
+          "place": "Jeanette",
+          "label": "The first parting",
+          "refs": [18],
+          "locator": "p. 169 · riders for two destinations",
+          "note": "Some riders go on to Chervaux. One rides to Orane. Jeanette, who has had Peire beside her ever since leaving their village, knows she will miss him."
+        },
+        {
+          "id": "broche/peire",
+          "place": "Peire",
+          "label": "His sister’s words",
+          "refs": [18, 6],
+          "locator": "pp. 169–170 · the palace",
+          "note": "Peire is to speak for his sister in Orane. He reaches the queen, though Jeanette herself never learns how he gained admission."
+        },
+        {
+          "id": "broche/bianca",
+          "place": "Bianca di Rizzetto",
+          "label": "A second hearing",
+          "refs": [6],
+          "locator": "p. 170 · the queen’s summons",
+          "note": "The queen wants the one adviser she trusts on questions of the half-world to hear the young man too."
+        },
+        {
+          "id": "broche/gauvard",
+          "place": "Gauvard Colle",
+          "label": "From report to sight",
+          "refs": [6, 5],
+          "locator": "pp. 170, 175 · palace and Chervaux",
+          "note": "Gauvard hears the message in Orane. Later he stands close enough to see Jeanette’s expression change as she goes up to the king."
+        },
+        {
+          "id": "broche/roch",
+          "place": "King Roch",
+          "label": "A welcome",
+          "refs": [5],
+          "locator": "p. 175 · a voice restored",
+          "note": "The message has brought Jeanette within speaking distance of Roch. When the king can answer, the queen and her adviser both weep."
+        },
+        {
+          "id": "broche/lysbet",
+          "place": "Lysbet Guerin",
+          "label": "Away in the dark",
+          "refs": [16, 10, 12],
+          "locator": "pp. 195, 197 · night in the meadow",
+          "note": "Jeanette’s brothers take her away on horseback. Left behind with a helmet and armour, Lysbet gives them the chance to keep their sister alive."
+        },
+        {
+          "id": "broche/mill",
+          "place": "Miller’s daughter",
+          "label": "A household at the mill",
+          "refs": [19, 17],
+          "locator": "p. 197 · their father’s trade",
+          "note": "The brothers learned how a mill works from their father. They find a miller to work for. Peire and the miller’s daughter marry and raise a family at the mill they inherit."
+        },
+        {
+          "id": "broche/eran",
+          "place": "Eran",
+          "label": "The other brother",
+          "refs": [17],
+          "locator": "p. 197 · the ride away",
+          "note": "With Eran the account stops at a departure. He rides away one morning, and the narrator leaves the fate of this branch of the family open."
         }
       ]
     },
@@ -236,13 +328,13 @@
       "major": true,
       "note": "An inheritance in the country alters the distribution of work and the prospects of marriage in town.",
       "stops": ["Eudes’s father", "Eudes", "Silvy Gautier", "Anni"],
-      "refs": [11, 14, 18],
+      "refs": [20, 23, 27],
       "visits": [
         {
           "id": "property/eldest",
           "place": "Eudes’s father",
           "label": "A burial",
-          "refs": [11],
+          "refs": [20],
           "locator": "p. 224 · the family property",
           "note": "The death of his father keeps Eudes away from The Lamb longer than expected."
         },
@@ -250,7 +342,7 @@
           "id": "property/eudes",
           "place": "Eudes",
           "label": "A farm and a mill",
-          "refs": [11],
+          "refs": [20],
           "locator": "p. 224 · the arrangements",
           "note": "He keeps the property, arranging to divide the farm and draw an annual fee for the mill."
         },
@@ -258,7 +350,7 @@
           "id": "property/silvy",
           "place": "Silvy Gautier",
           "label": "In charge for longer",
-          "refs": [14],
+          "refs": [23],
           "locator": "p. 224 · the tavern",
           "note": "Silvy’s temporary management stretches out while Eudes settles his affairs."
         },
@@ -266,7 +358,7 @@
           "id": "property/anni",
           "place": "Anni",
           "label": "A speculative match",
-          "refs": [18],
+          "refs": [27],
           "locator": "p. 224 · a question for Silvy",
           "note": "The news of land makes Anni consider proposing to Eudes. Silvy asks whether he has ever suggested marriage."
         }
@@ -284,7 +376,16 @@
     "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA262&vq=Arnoul",
     "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA262&vq=Guiart",
     "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA170&vq=Girald",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA197&vq=deception",
+    "https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA197&vq=Jeanette",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA197&vq=Cassaude",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA194&vq=retreat",
+    "https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA195&vq=retreat",
     "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA194&vq=ransom",
+    "https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA195&vq=sister",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA197&vq=Peire",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA169&vq=Peire",
+    "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA197&vq=miller",
     "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA224&vq=Eudes",
     "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA230&vq=father",
     "https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA38&vq=Adelie",

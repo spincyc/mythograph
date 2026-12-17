@@ -149,7 +149,7 @@ The [Penguin ebook preview](https://www.everand.com/book/769201134/A-Brightness-
 
 ### All the Seas of the World
 
-The [publisher excerpt](https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053) supports the lookout board through the boat’s return. The [Berkley ebook sample](https://sno-isle.overdrive.com/media/6510130) adds the cast, the first two chapters and part of Chapter III. Nadia is in Abeneven by the end of the sample. Her ride into the city falls between scenes. The regional map and chronology still need the rest of Chapter III and Chapters IV–XVI.
+The [publisher excerpt](https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053) supports the lookout board through the boat’s return. The [Berkley ebook sample](https://sno-isle.overdrive.com/media/6510130) adds the cast, the first two chapters and part of Chapter III. Nadia’s ride into Abeneven falls between scenes. From her change of clothes in the second shop to the reunion in XVI, the regional map and chronology draw on selected passages in each chapter of [Nazira Ibragimova’s translation](https://eksmo.ru/book/vse-morya-mira-ITD1312880/). The Russian transcription is unofficial and unlinked. The later English spellings remain to be checked.
 
 ### A Song for Arbonne
 
@@ -165,7 +165,7 @@ The later routes include the escape from Fezana in chapter 15, the second attack
 
 ### Written on the Dark
 
-The [Ace preview](https://www.everand.com/book/861423409/Written-on-the-Dark) includes Silvy’s third-floor view. Indexed passages support the extended chronology. [Page 114](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA114&vq=leave) dates Thierry’s plans relative to the hearing. [Page 118](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave) gives de Vaux’s advice. The date of departure remains uncertain.
+The [Ace preview](https://www.everand.com/book/861423409/Written-on-the-Dark) includes Silvy’s third-floor view. Later readings use indexed passages. Thierry tells de Vaux he will stay on [page 114](https://books.google.com/books?id=ULZDEQAAQBAJ&pg=PA114&vq=left+Orane). The pursuit at [The White Hart](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA117&vq=doorway) precedes [de Vaux’s advice](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave). [Page 125](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA125&vq=de+Thunier) confirms Thierry has fled. The day of departure and a separate refusal to Medor remain uncertain. The family sheet distinguishes the public account of Jeanette’s death from the [siblings’ escape](https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA195&vq=sister) and [Lysbet’s substitution](https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA197&vq=Cassaude).
 
 ### Under Heaven, River of Stars and Children of Earth and Sky
 
@@ -204,7 +204,6 @@ The depth audit reads this table. Keep each entry until a primary reading suppor
 | Sheets | Primary reading still needed |
 | --- | --- |
 | `a-brightness-long-ago`, `a-brightness-long-ago-timeline` | After the school garden through the rescue, race and later rivalry |
-| `all-the-seas-of-the-world`, `all-the-seas-of-the-world-timeline` | The rest of Chapter III through Chapter XVI |
 | `low-town`, `low-town-timeline` | After Chapter 1, block 35 |
 | `low-town-locket`, `low-town-locket-kin`, `low-town-locket-timeline` | After Chapter 3, paragraph 35 of Tomorrow, the Killing |
 | `low-town-tin-rooms`, `low-town-tin-kin`, `low-town-tin-timeline` | After Chapter 4, paragraph 62 of She Who Waits |

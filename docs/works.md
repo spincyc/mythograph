@@ -433,7 +433,7 @@ A dash under **Basis** marks a reading of the work or a close account of it. The
 | Tigana | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/tigana) | — | [Record](../data/works/kay.json#L233) · [Evidence](readings/kay.md#reading-399) · [Data](../data/plates/kay.json) |
 | Under Heaven | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/under-heaven) | — | [Record](../data/works/kay.json#L251) · [Evidence](readings/kay.md#reading-400) · [Data](../data/plates/kay.json) |
 | Written on the Dark | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/written-on-the-dark) | — | [Record](../data/works/kay.json#L268) · [Evidence](readings/kay.md#reading-401) · [Data](../data/plates/kay.json) |
-| Ysabel | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/ysabel) | — | [Record](../data/works/kay.json#L287) · [Evidence](readings/kay.md#reading-402) · [Data](../data/plates/kay.json) |
+| Ysabel | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/ysabel) | — | [Record](../data/works/kay.json#L350) · [Evidence](readings/kay.md#reading-402) · [Data](../data/plates/kay.json) |
 
 <a id="subject-history"></a>
 ## History & romance

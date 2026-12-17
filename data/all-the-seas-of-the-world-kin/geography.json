@@ -1,6 +1,6 @@
 {
   "chart": "genealogy",
-  "note": "Four fathers stand above the people whose choices meet in Abeneven. Read across the dark cards from a merchant’s partnership to an audience that ends in theft. Below, the cast list supplies other kin and marriages. Matching surnames alone create no ties.",
+  "note": "Begin with what Nadia hears on the beach. In Marsena, Gaelle explains where the boys belong. In Bischio, Carlo gives his sister the names of their parents a second time. Follow the family routes to see how later scenes change the meaning of the names.",
   "sources": [
     "https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053",
     "https://sno-isle.overdrive.com/media/6510130",
@@ -12,10 +12,20 @@
     "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · Keram’s accession, the audience and the dismissal of the vizier",
     "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The autograph manuscript and the theft from Khatib",
     "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter II · The Diamond of the South and Ghazzali’s change of plan",
-    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The disused shop and Nadia’s judgment of Ghazzali"
+    "Guy Gavriel Kay, All the Seas of the World (Berkley, 2022), Chapter III · The disused shop and Nadia’s judgment of Ghazzali",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter III · The cabin bolt, the fatal dose and the decision to sail on",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter IV · Marsena, the brothers’ payment and Gaelle’s account of the boys",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter V · The captured diplomat, Lenia’s name and the visit to the Vidals",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter VI · The price of the diamond and the attempt to seize Tamir",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter X · The spring festival attack in Firenta and the voice in the sanctuary",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XI · Leora’s window, Carlo’s gate and the inscriptions in the olive grove",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XII · Folco’s commission, Corinna’s letter and Rafel’s request to Sardi",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XIII · The Vidal share and the message from Asharias at the hunting lodge",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XV · The departure, two letters for Marsena and the march from Abeneven",
+    "Guy Gavriel Kay, Все моря мира, trans. N. Kh. Ibragimova (Eksmo, ©2024), Chapter XVI · The ruins, the harbour tower, the open gates and the summer ride"
   ],
   "cartouche": [700, 44],
-  "subtitle": "The families behind the crossing",
+  "subtitle": "The names behind the crossing",
   "houses": [
     { "id": "home", "name": "Rafel’s family", "color": "#305875" },
     { "id": "ship", "name": "Silver Wake", "color": "#995339" },
@@ -33,26 +43,52 @@
   "nodes": [
     {
       "id": "brother",
-      "at": [130, 145],
+      "at": [248, 256],
       "name": "Younger brother",
-      "epithet": "Born after the expulsion",
+      "epithet": "Gaelle’s husband",
       "house": "home",
-      "w": 169,
-      "h": 54,
-      "size": 15,
-      "locator": "Chapter I · units 49–50",
-      "refs": [0],
-      "note": "Rafel’s brother had yet to be born when their father paid for three passages across the sea."
+      "w": 126,
+      "h": 47,
+      "size": 13,
+      "refs": [0, 17],
+      "locator": "Chapter I · units 49–50 · Chapter XII · Rafel asks Sardi for help",
+      "note": "He had yet to be born when their father paid for three passages. His disappearance has left his wife in doubt about her own status."
+    },
+    {
+      "id": "gaelle",
+      "at": [102, 256],
+      "name": "Gaelle",
+      "epithet": "Mother in Marsena",
+      "house": "home",
+      "w": 126,
+      "h": 47,
+      "size": 13,
+      "refs": [1, 12],
+      "locator": "Principal Characters · In Ferrieres · Chapter IV · At the gate",
+      "note": "Isacar’s sister lives in the port. She tells Rafel that the boys now know their uncle has provided for them."
+    },
+    {
+      "id": "isacar",
+      "at": [102, 145],
+      "name": "Isacar",
+      "epithet": "Gaelle’s brother",
+      "house": "home",
+      "w": 126,
+      "h": 47,
+      "size": 13,
+      "locator": "Principal Characters · In Ferrieres",
+      "refs": [1],
+      "note": "He is the brother named for Gaelle in the list."
     },
     {
       "id": "parents",
-      "at": [358, 145],
+      "at": [248, 145],
       "name": "Rafel’s parents",
-      "epithet": "Now in Sillina",
+      "epithet": "In Sillina at first",
       "house": "home",
-      "w": 169,
-      "h": 54,
-      "size": 15,
+      "w": 126,
+      "h": 47,
+      "size": 13,
       "refs": [1, 3],
       "locator": "I · Sillina and passage to the Majriti",
       "note": "His father bargains for berths and a guard. Years later Rafel can still hear his father explaining how hard life will be on the other shore.",
@@ -61,15 +97,16 @@
     {
       "id": "farm",
       "at": [586, 145],
-      "name": "Nadia’s father",
-      "epithet": "Farm near Rhodias",
+      "name": "Strani & Aura",
+      "epithet": "Lenia’s parents",
       "house": "farm",
       "w": 169,
       "h": 54,
       "size": 15,
-      "refs": [1, 5],
-      "locator": "I · Nadia remembers the raid during the tale of Enbilcar",
-      "note": "Corsairs kill him in front of her. She measures the power of the two Patriarchs against their failure to protect her family."
+      "refs": [1, 5, 16],
+      "locator": "I · The tale of Enbilcar · Chapter XI · Carlo names his children and Ayaash finds the graves",
+      "note": "Nadia sees the corsairs kill her father. Their mother lived four more years. The stones bear the same names as Carlo’s son and daughter.",
+      "kind": "lineage"
     },
     {
       "id": "scholar",
@@ -114,26 +151,26 @@
     },
     {
       "id": "elie",
-      "at": [130, 256],
+      "at": [403, 367],
       "name": "Elie ben Hafai",
       "epithet": "Helmsman",
       "house": "ship",
-      "w": 169,
-      "h": 54,
-      "size": 15,
+      "w": 126,
+      "h": 47,
+      "size": 13,
       "locator": "Principal Characters · Aboard the Silver Wake and Chapter I · unit 46",
       "refs": [0, 1],
       "note": "Rafel’s childhood friend knows this shore better than the owner. He has the lights restored on the eastward run."
     },
     {
       "id": "rafel",
-      "at": [358, 256],
+      "at": [403, 256],
       "name": "Rafel ben Natan",
-      "epithet": "Merchant from Esperaña",
+      "epithet": "Kindath merchant",
       "house": "home",
-      "w": 169,
-      "h": 54,
-      "size": 15,
+      "w": 126,
+      "h": 47,
+      "size": 13,
       "refs": [1, 3, 2],
       "locator": "I · Buying the Wake, Sillina and the memories on deck",
       "note": "The boy carried into exile is now the ship’s principal owner. He wants to support his parents and two children before he sells. Neither Sillina nor Marsena is a settled choice.",
@@ -143,18 +180,18 @@
     {
       "id": "nadia",
       "at": [586, 256],
-      "name": "Nadia",
+      "name": "Nadia / Lenia",
       "epithet": "Guard and part owner",
       "house": "farm",
       "w": 169,
       "h": 54,
       "size": 15,
-      "refs": [1, 2, 5, 10],
-      "locator": "Principal Characters · Aboard the Silver Wake, I · The square, III · The shop",
-      "note": "Her service as Dhiyan’s guard was compulsory. Rafel hid her aboard, then recognized her abilities in the division of profits. She judges Ghazzali by the obligations of a partner.",
+      "refs": [1, 2, 5, 10, 13],
+      "locator": "Principal Characters · Aboard the Silver Wake, I · The square, III · The shop · Chapter V · In Raina’s house",
+      "note": "Her service as Dhiyan’s guard was compulsory. Rafel hid her aboard, then recognized her abilities in the division of profits. She judges Ghazzali by the obligations of a partner. She gives her name as Lenia Serrana.",
       "solid": true,
       "major": true,
-      "aliases": ["Nadia bint Dhiyan", "Enbilcar"]
+      "aliases": ["Nadia bint Dhiyan", "Enbilcar", "Lenia Serrana", "Nadia"]
     },
     {
       "id": "ghazzali",
@@ -180,9 +217,9 @@
       "w": 169,
       "h": 54,
       "size": 15,
-      "refs": [1, 7, 8],
-      "locator": "II · The private audience",
-      "note": "The khalif who secured sole rule at his accession now sends every attendant out. He has had the original Prologue stolen for himself.",
+      "refs": [1, 7, 8, 11],
+      "locator": "II · The private audience · Chapter III · The evening after the poisoning",
+      "note": "The khalif who secured sole rule at his accession now sends every attendant out. He dies despite Ghazzali’s attempt to spare him.",
       "solid": true,
       "major": true
     },
@@ -195,19 +232,19 @@
       "w": 169,
       "h": 54,
       "size": 15,
-      "refs": [1, 4, 7],
-      "locator": "I · Imagined dispatch, II · The three glasses",
-      "note": "Keram overrules his vizier’s attempt to stay. Ibn Zukar imagines rivals proposing a new ruler and a new vizier to the very sovereign he hopes to impress."
+      "refs": [1, 4, 7, 19],
+      "locator": "I · Imagined dispatch, II · The three glasses · Chapter XV · Gurçu’s letter",
+      "note": "Keram overrules his vizier’s attempt to stay. Ibn Zukar imagines rivals proposing a new ruler and a new vizier. The former vizier now rules the city himself."
     },
     {
       "id": "backers",
-      "at": [130, 367],
+      "at": [403, 145],
       "name": "First backers",
       "epithet": "Khalif and merchants",
       "house": "ship",
-      "w": 169,
-      "h": 54,
-      "size": 15,
+      "w": 126,
+      "h": 47,
+      "size": 13,
       "refs": [1, 2],
       "locator": "I · Nadia reckons her share",
       "note": "Almassar’s khalif and older Kindath merchants financed the ship. Rafel bought them out. The khalif still licenses raids and takes a share of the proceeds.",
@@ -215,16 +252,16 @@
     },
     {
       "id": "children",
-      "at": [358, 367],
+      "at": [175, 367],
       "name": "Two children",
-      "epithet": "In Rafel’s care",
+      "epithet": "Rafel’s nephews",
       "house": "care",
       "w": 169,
       "h": 54,
       "size": 15,
-      "locator": "Chapter I · units 49–50",
-      "refs": [0],
-      "note": "Rafel counts two children among those he supports. His recollection leaves both their names and their parentage open.",
+      "refs": [0, 12, 19],
+      "locator": "Chapter I · units 49–50 · Chapter IV · Gaelle on the way home · Chapter XV · The bank deposit",
+      "note": "Rafel’s watch leaves the boys’ parentage open. They will see their uncle in the morning. Their father finally sends money. Rafel’s care for the boys predates the payment.",
       "kind": "lineage",
       "major": true
     },
@@ -317,9 +354,9 @@
       "w": 129,
       "h": 47,
       "size": 13,
-      "locator": "Principal Characters · In Tarouz",
-      "refs": [1],
-      "note": "Two brothers share both the rule of Tarouz and a reputation as corsairs."
+      "locator": "Principal Characters · In Tarouz · Chapter XVI · Recognition at the ruins",
+      "refs": [1, 20],
+      "note": "Two brothers share both the rule of Tarouz and a reputation as corsairs. Lenia identifies him as one of the men who met the partners in both Almassar and Marsena."
     },
     {
       "id": "ziyar",
@@ -330,9 +367,9 @@
       "w": 129,
       "h": 47,
       "size": 13,
-      "locator": "Principal Characters · In Tarouz",
-      "refs": [1],
-      "note": "Two brothers share both the rule of Tarouz and a reputation as corsairs."
+      "locator": "Principal Characters · In Tarouz · Chapter VI · The glove stall",
+      "refs": [1, 14],
+      "note": "Two brothers share both the rule of Tarouz and a reputation as corsairs. His death in the attempt to seize Tamir leaves Zariq without his fellow ruler."
     },
     {
       "id": "farai",
@@ -421,35 +458,50 @@
       "w": 129,
       "h": 47,
       "size": 13,
-      "locator": "Principal Characters · In Sorenica",
-      "refs": [1],
-      "note": "The list names Tamir as Raina’s sister-in-law without identifying the intermediate relative."
+      "refs": [1, 13],
+      "locator": "Principal Characters · In Sorenica · Chapter V · Raina remembers both marriages",
+      "note": "The list names Tamir as Raina’s sister-in-law. Their husbands were brothers."
     },
     {
-      "id": "gaelle",
+      "id": "elder-vidal",
+      "at": [621, 735],
+      "name": "Elder Vidal",
+      "epithet": "Ellias’s brother",
+      "house": "vidal",
+      "w": 126,
+      "h": 47,
+      "size": 13,
+      "refs": [13],
+      "locator": "Chapter V · The two widows",
+      "note": "Tamir’s husband died of natural causes two years after his younger brother Ellias."
+    },
+    {
+      "id": "vidal-sons",
       "at": [451, 831],
-      "name": "Gaelle",
-      "epithet": "Kindath of Marsena",
+      "name": "Raina’s sons",
+      "epithet": "Two young exiles",
       "house": "vidal",
-      "w": 129,
+      "w": 126,
       "h": 47,
       "size": 13,
-      "locator": "Principal Characters · In Ferrieres",
-      "refs": [1],
-      "note": "Gaelle lives in the port Rafel considers for retirement. The list identifies Isacar as her brother."
+      "refs": [13],
+      "locator": "Chapter V · The widows leave",
+      "note": "Raina takes her two young sons and the contents of the household. Tamir goes with them.",
+      "kind": "lineage"
     },
     {
-      "id": "isacar",
+      "id": "fortune",
       "at": [621, 831],
-      "name": "Isacar",
-      "epithet": "Brother",
+      "name": "The Vidal share",
+      "epithet": "A proposed buyout",
       "house": "vidal",
-      "w": 129,
+      "w": 126,
       "h": 47,
       "size": 13,
-      "locator": "Principal Characters · In Ferrieres",
-      "refs": [1],
-      "note": "Gaelle lives in the port Rafel considers for retirement. The list identifies Isacar as her brother."
+      "refs": [18],
+      "locator": "Chapter XIII · After Tamir’s conversion",
+      "note": "Tamir accepts Raina’s offer for her interest in the family business. Raina must raise the funds.",
+      "kind": "artifact"
     },
     {
       "id": "carlo",
@@ -460,9 +512,9 @@
       "w": 129,
       "h": 47,
       "size": 13,
-      "locator": "Principal Characters · In Bischio",
-      "refs": [1],
-      "note": "Anni is married to Carlo. The list describes Strani and Aura as his children."
+      "locator": "Principal Characters · In Bischio · Chapter XI · The ranch gate",
+      "refs": [1, 16],
+      "note": "Anni is married to Carlo. The list describes Strani and Aura as his children. He teaches his sister Lenia to ride. The children bear their grandparents’ names."
     },
     {
       "id": "anni",
@@ -551,9 +603,9 @@
       "w": 129,
       "h": 47,
       "size": 13,
-      "locator": "Principal Characters · In Sorenica",
-      "refs": [1],
-      "note": "Folco Cino d’Acorsi appears in Sorenica while his wife Caterina is in Acorsi."
+      "locator": "Principal Characters · In Sorenica · Chapter XII · A letter from Macera",
+      "refs": [1, 17],
+      "note": "Folco Cino d’Acorsi appears in Sorenica while his wife Caterina is in Acorsi. Corinna writes to her husband’s sister in Acorsi, confirming a relationship the list only suggests."
     },
     {
       "id": "arimanno",
@@ -566,7 +618,7 @@
       "size": 13,
       "locator": "Principal Characters · In Macera",
       "refs": [1],
-      "note": "The duke’s wife is Corinna. The list supplies no degree of kinship to Caterina."
+      "note": "The duke’s wife is Corinna. The heading places the pair at Macera."
     },
     {
       "id": "corinna",
@@ -579,7 +631,7 @@
       "size": 13,
       "locator": "Principal Characters · In Macera",
       "refs": [1],
-      "note": "The duke’s wife is Corinna. The list supplies no degree of kinship to Caterina."
+      "note": "The duke’s wife is Corinna. The heading places the pair at Macera."
     },
     {
       "id": "piero",
@@ -603,20 +655,29 @@
       "w": 129,
       "h": 47,
       "size": 13,
-      "locator": "Principal Characters · In Firenta",
-      "refs": [1],
-      "note": "The two sons belong to the banker who leads Firenta. The cast list gives no succession order.",
+      "locator": "Principal Characters · In Firenta · Chapter X · The attack in the sanctuary",
+      "refs": [1, 15],
+      "note": "The two sons belong to the banker who leads Firenta. The cast list gives no succession order. Versano dies. Antenami survives and offers to help move Rafel’s parents.",
       "kind": "lineage"
     }
   ],
   "edges": [
     {
+      "from": "isacar",
+      "to": "gaelle",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "Principal Characters · In Ferrieres."
+    },
+    {
       "from": "parents",
       "to": "rafel",
       "kind": "parent",
       "label": "Son",
-      "pinLabel": true,
-      "note": "I · On deck Rafel remembers the expulsion."
+      "pinLabel": false,
+      "note": "I · On deck Rafel remembers the expulsion.",
+      "curve": 0
     },
     {
       "from": "parents",
@@ -655,9 +716,10 @@
       "from": "rafel",
       "to": "children",
       "kind": "bond",
-      "label": "Cares for",
+      "label": "Uncle",
       "pinLabel": true,
-      "note": "I · The two dependants in his thoughts on deck."
+      "note": "I · Two dependants. IV · Gaelle tells Rafel what she told the boys.",
+      "via": [[403,313], [273,313], [273,367]]
     },
     {
       "from": "rafel",
@@ -824,13 +886,38 @@
       "note": "Principal Characters · In Sorenica, the two women are sisters-in-law."
     },
     {
-      "from": "gaelle",
-      "to": "isacar",
+      "from": "ellias",
+      "to": "elder-vidal",
       "kind": "kin",
-      "label": "Kin",
+      "label": "Brothers",
+      "pinLabel": true,
+      "note": "V · Raina remembers the deaths of the brothers."
+    },
+    {
+      "from": "raina",
+      "to": "vidal-sons",
+      "kind": "parent",
+      "label": "Sons",
       "pinLabel": false,
-      "note": "Principal Characters · In Ferrieres · Gaelle lives in the port Rafel considers for retirement. The list identifies Isacar as her brother.",
-      "curve": 0
+      "note": "V · Her two boys travel with her.",
+      "via": [[374,639], [374,831]]
+    },
+    {
+      "from": "tamir",
+      "to": "fortune",
+      "kind": "bond",
+      "label": "Sale",
+      "pinLabel": false,
+      "note": "XIII · Raina’s offer for Tamir’s stake."
+    },
+    {
+      "from": "nadia",
+      "to": "carlo",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": false,
+      "note": "V · She gives Raina her own name. XI · Carlo recognizes his sister before she reaches the gate.",
+      "via": [[682,286], [682,555], [706,555], [706,639]]
     },
     {
       "from": "strani",
@@ -869,6 +956,15 @@
       "curve": 0
     },
     {
+      "from": "caterina",
+      "to": "arimanno",
+      "kind": "kin",
+      "label": "Siblings",
+      "pinLabel": true,
+      "note": "XII · Corinna sends a letter to her husband’s sister Caterina in Acorsi.",
+      "curve": 0
+    },
+    {
       "from": "piero",
       "to": "sons",
       "kind": "parent",
@@ -880,10 +976,23 @@
   ],
   "unions": [
     {
+      "partners": ["gaelle", "brother"],
+      "children": ["children"],
+      "at": [175, 256],
+      "kind": "marriage",
+      "note": "IV · Gaelle identifies the boys’ uncle. XII · Rafel’s search names his brother as her missing husband. XV · The letter to him demands a divorce and provision for their children."
+    },
+    {
       "partners": ["raina", "ellias"],
       "at": [536, 639],
       "kind": "marriage",
       "note": "Principal Characters · In Sorenica · Raina, known as the queen of the Kindath, survives her husband Ellias."
+    },
+    {
+      "partners": ["tamir", "elder-vidal"],
+      "at": [536, 735],
+      "kind": "marriage",
+      "note": "V · Raina looks back on the death of her husband and then of Tamir’s husband, his elder brother."
     },
     {
       "partners": ["carlo", "anni"],
@@ -901,21 +1010,14 @@
       "partners": ["arimanno", "corinna"],
       "at": [1192, 735],
       "kind": "marriage",
-      "note": "Principal Characters · In Macera · The duke’s wife is Corinna. The list supplies no degree of kinship to Caterina."
+      "note": "Principal Characters · In Macera · The duke’s wife is Corinna. The heading places the pair at Macera."
     }
   ],
   "bands": [
     { "id": "known", "left": 30, "right": 1370, "top": 88, "bottom": 415, "label": "Four households and a ship" },
     { "id": "support", "left": 30, "right": 458, "top": 424, "bottom": 540, "label": "Responsibility" },
-    { "id": "report", "left": 467, "right": 703, "top": 424, "bottom": 540, "label": "Hearsay" },
-    {
-      "id": "cast",
-      "left": 30,
-      "right": 1370,
-      "top": 567,
-      "bottom": 886,
-      "label": "Other households and alliances · Principal Characters"
-    }
+    { "id": "report", "left": 467, "right": 662, "top": 424, "bottom": 540, "label": "Hearsay" },
+    { "id": "cast", "left": 30, "right": 1370, "top": 567, "bottom": 886, "label": "Allies and rivals" }
   ],
   "vignettes": [
     {
@@ -946,7 +1048,7 @@
       "name": "Rafel’s count",
       "locator": "Chapter I · units 49–50",
       "refs": [0],
-      "note": "Responsibility alone is certain.",
+      "note": "The account on deck gives the count. Gaelle supplies the relationship later.",
       "marks": [
         {
           "path": "M346 465 L345.6 468.1 L344.4 471 L342.5 473.5 L340 475.4 L337.1 476.6 L334 477 L330.9 476.6 L328 475.4 L325.5 473.5 L323.6 471 L322.4 468.1 L322 465 L322.4 461.9 L323.6 459 L325.5 456.5 L328 454.6 L330.9 453.4 L334 453 L337.1 453.4 L340 454.6 L342.5 456.5 L344.4 459 L345.6 461.9 Z",

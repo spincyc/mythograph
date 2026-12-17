@@ -22,13 +22,27 @@
     "Neal Stephenson, The Big U (1984) · November · Sarah’s appointment with Krupp beneath C Tower",
     "Neal Stephenson, The Big U (1984) · February · Sarah’s January resignation",
     "Neal Stephenson, The Big U (1984) · April · Virgil’s account of the Worm and Janus",
-    "Neal Stephenson, The Big U (1984) · April · the trustees, the switches and Big Wheel"
+    "Neal Stephenson, The Big U (1984) · April · the trustees, the switches and Big Wheel",
+    "Neal Stephenson, The Big U (1984) · The Go Big Red Fan · the room circuit, the Social Lounge and the bass note",
+    "Neal Stephenson, The Big U (1984) · September · Bennett’s dismissal, Montana records and the first night in Virgil’s room",
+    "Neal Stephenson, The Big U (1984) · October · Spike’s arrival and the list of rooms exempt from poison",
+    "Neal Stephenson, The Big U (1984) · October to December · Angel and the cord, the fallen cigar and the Thanksgiving prank",
+    "Neal Stephenson, The Big U (1984) · November · the joint session and the budget graphs in the Megapub",
+    "Neal Stephenson, The Big U (1984) · December · Fred, Consuela and the flooding of the Computing Center",
+    "Neal Stephenson, The Big U (1984) · February · the sign at dusk and Dex’s account of Little Wheel",
+    "Neal Stephenson, The Big U (1984) · February section · the hallway measurement at Bud’s party and the closure announcement",
+    "Neal Stephenson, The Big U (1984) · February section · Klystron and the Grand Army before the expedition",
+    "Neal Stephenson, The Big U (1984) · April · the midnight address to E13S during the March 31 expedition",
+    "Neal Stephenson, The Big U (1984) · April · the fire in C22W and the organist at Greathouse Chapel",
+    "Neal Stephenson, The Big U (1984) · April · Virgil at the waste lift and the consequences of blocking the shaft",
+    "Neal Stephenson, The Big U (1984) · April · the trustees explain the land sale, income from disposal and the loss of Pertinax",
+    "Neal Stephenson, The Big U (1984) · April · the mailroom report, the terms for TUG and the orders to clear the exits"
   ],
   "archetype": "chronicle",
   "cartouche": [700, 44],
   "calendar": "Scenes in reading order",
   "chronology": {
-    "basis": "The scenes follow the order of telling. The February section reports a January resignation and carries the strike through March. The April account looks back to Virgil’s challenge on March 31.",
+    "basis": "The opening account of the stereo wars anticipates mid-September. Bud then starts the semester again at registration. The February section reports a January resignation and carries the strike through March. The April account looks back to Virgil’s challenge on March 31.",
     "travel": "Follow Sarah from E12S to the microphone or descend with Virgil. As students learn to bypass the controls that thwart Casimir, they also learn how to empty the building.",
     "uncertainty": "Spacing counts passages. The roof description dates no sighting by Casimir. The party offers competing explanations for the rats. The narrative gives no continuous route between their habitats.",
     "refs": [0, 1, 9, 10, 18, 19, 20]
@@ -36,36 +50,80 @@
   "tracks": [
     { "id": "building", "label": "Plex", "sublabel": "Shared services", "tint": "#416470", "kind": "thread" },
     { "id": "below", "label": "Below", "sublabel": "Labs and tunnels", "tint": "#73502f", "kind": "thread" },
+    { "id": "system", "label": "Virgil and Fred", "sublabel": "The Janus 64", "tint": "#665782", "kind": "thread" },
     { "id": "student", "label": "Casimir and Bud", "sublabel": "Access", "tint": "#b04b2d", "kind": "thread" },
-    { "id": "council", "label": "Sarah and rivals", "sublabel": "Control", "tint": "#476b46", "kind": "thread" }
+    { "id": "council", "label": "Sarah and rivals", "sublabel": "Control", "tint": "#476b46", "kind": "thread" },
+    { "id": "sound", "label": "Sound and light", "sublabel": "Signals", "tint": "#8e5933", "kind": "thread" }
   ],
   "scale": {
     "unit": "scene",
     "segments": [
-      { "id": "scenes", "mode": "linear", "t0": 0, "t1": 45, "weight": 1 }
+      { "id": "scenes", "mode": "linear", "t0": 0, "t1": 81, "weight": 1 }
     ],
     "xLeft": 159,
     "xRight": 1360
   },
   "axis": {
     "ticks": [
-      { "t": 1, "label": "September", "segment": "scenes", "major": true },
-      { "t": 5, "label": "Outside", "segment": "scenes", "major": true },
-      { "t": 9, "label": "Housing", "segment": "scenes", "major": true },
-      { "t": 12, "label": "Oct.", "segment": "scenes", "major": true },
-      { "t": 14, "label": "Nov.", "segment": "scenes", "major": true },
-      { "t": 16, "label": "Dec.", "segment": "scenes", "major": true },
-      { "t": 20, "label": "January", "segment": "scenes", "major": true },
-      { "t": 23, "label": "February", "segment": "scenes", "major": true },
-      { "t": 27, "label": "March 31", "segment": "scenes", "major": true },
-      { "t": 29, "label": "April", "segment": "scenes", "major": true },
-      { "t": 34, "label": "Division", "segment": "scenes", "major": true },
-      { "t": 36, "label": "Board", "segment": "scenes", "major": true },
-      { "t": 39, "label": "May", "segment": "scenes", "major": true },
-      { "t": 42, "label": "Dawn", "segment": "scenes", "major": true }
+      { "t": 1, "label": "Prologue", "segment": "scenes", "major": true },
+      { "t": 4, "label": "Sept.", "segment": "scenes", "major": true },
+      { "t": 15, "label": "Housing", "segment": "scenes", "major": true },
+      { "t": 18, "label": "Oct.", "segment": "scenes", "major": true },
+      { "t": 24, "label": "Nov.", "segment": "scenes", "major": true },
+      { "t": 28, "label": "Dec.", "segment": "scenes", "major": true },
+      { "t": 36, "label": "Jan.", "segment": "scenes", "major": true },
+      { "t": 39, "label": "Feb.", "segment": "scenes", "major": true },
+      { "t": 47, "label": "Mar. 31", "segment": "scenes", "major": true },
+      { "t": 50, "label": "Apr.", "segment": "scenes", "major": true },
+      { "t": 58, "label": "Division", "segment": "scenes", "major": true },
+      { "t": 67, "label": "Board", "segment": "scenes", "major": true },
+      { "t": 75, "label": "May", "segment": "scenes", "major": true },
+      { "t": 78, "label": "Dawn", "segment": "scenes", "major": true }
     ]
   },
   "events": [
+    {
+      "id": "breaker",
+      "track": "sound",
+      "name": "Two stereos",
+      "locator": "The Go Big Red Fan · the first simultaneous start, mid-September",
+      "note": "Klein and Fenrick reach the room together. Their stereos trip the breaker and neither will leave his post to reset it. A fire drill finally drives both roommates out.",
+      "refs": [21],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 1,
+      "books": ["The Big U"],
+      "t": 1,
+      "segment": "scenes"
+    },
+    {
+      "id": "leadwire",
+      "track": "sound",
+      "name": "A second circuit",
+      "locator": "The Go Big Red Fan · Fenrick’s extension cord",
+      "note": "Fenrick runs a cord fifty feet into the Social Lounge. He can now black out his rival’s stereo without losing his own, but Klein can reach the plug. That leaves them competing on volume.",
+      "refs": [21],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 2,
+      "books": ["The Big U"],
+      "t": 2,
+      "segment": "scenes"
+    },
+    {
+      "id": "bass",
+      "track": "sound",
+      "name": "A bass line",
+      "locator": "The Go Big Red Fan · Klein plays Bach against the guitars",
+      "note": "Bud remembers a bass line coming home to the same low note again and again. A chair can creep across a room while the hallway resonates. He knows the length of that hall and will tell us how he measured it.",
+      "refs": [21],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 3,
+      "books": ["The Big U"],
+      "t": 3,
+      "segment": "scenes"
+    },
     {
       "id": "line",
       "track": "student",
@@ -75,9 +133,9 @@
       "refs": [0],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 1,
+      "readingOrder": 4,
       "books": ["The Big U"],
-      "t": 1,
+      "t": 4,
       "segment": "scenes"
     },
     {
@@ -89,9 +147,9 @@
       "refs": [0],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 2,
+      "readingOrder": 5,
       "books": ["The Big U"],
-      "t": 2,
+      "t": 5,
       "segment": "scenes"
     },
     {
@@ -103,9 +161,9 @@
       "refs": [0],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 3,
+      "readingOrder": 6,
       "books": ["The Big U"],
-      "t": 3,
+      "t": 6,
       "segment": "scenes"
     },
     {
@@ -117,9 +175,9 @@
       "refs": [0],
       "kind": "divergence",
       "major": true,
-      "readingOrder": 4,
+      "readingOrder": 7,
       "books": ["The Big U"],
-      "t": 4,
+      "t": 7,
       "segment": "scenes"
     },
     {
@@ -131,9 +189,9 @@
       "refs": [0],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 5,
+      "readingOrder": 8,
       "books": ["The Big U"],
-      "t": 5,
+      "t": 8,
       "segment": "scenes"
     },
     {
@@ -145,9 +203,9 @@
       "refs": [1],
       "kind": "revelation",
       "major": true,
-      "readingOrder": 6,
+      "readingOrder": 9,
       "books": ["The Big U"],
-      "t": 6,
+      "t": 9,
       "segment": "scenes"
     },
     {
@@ -159,9 +217,9 @@
       "refs": [0],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 7,
+      "readingOrder": 10,
       "books": ["The Big U"],
-      "t": 7,
+      "t": 10,
       "segment": "scenes"
     },
     {
@@ -173,9 +231,51 @@
       "refs": [3],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 8,
+      "readingOrder": 11,
       "books": ["The Big U"],
-      "t": 8,
+      "t": 11,
+      "segment": "scenes"
+    },
+    {
+      "id": "bennett",
+      "track": "system",
+      "name": "A dismissal",
+      "locator": "First semester · September · Virgil’s account of Paul Bennett at the Computing Center",
+      "note": "After discovering a gifted intruder the Center puts him to work. Its precautions on firing him come too late. In Virgil’s story the Worm first makes itself felt about a week after Bennett loses his job.",
+      "refs": [22],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 12,
+      "books": ["The Big U"],
+      "t": 12,
+      "segment": "scenes"
+    },
+    {
+      "id": "alumni",
+      "track": "system",
+      "name": "Montana",
+      "locator": "First semester · September · Bud recalls sitting in on a later session",
+      "note": "The Worm has eaten alumni records indexed under states starting with M. Virgil recovers some Montana entries from an illicit game. The office gets the results on payroll forms, a small salvage from two sorts of disorder.",
+      "refs": [22],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 13,
+      "books": ["The Big U"],
+      "t": 13,
+      "segment": "scenes"
+    },
+    {
+      "id": "empty",
+      "track": "system",
+      "name": "Empty rooms",
+      "locator": "First semester · September · back on the first night of the school year",
+      "note": "The narrator returns from the night of the alumni rescue to Virgil’s first session of the year. He assigns rooms to fictitious residents so that several real rooms around the Plex will be free for his own use.",
+      "refs": [22],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 14,
+      "books": ["The Big U"],
+      "t": 14,
       "segment": "scenes"
     },
     {
@@ -187,9 +287,9 @@
       "refs": [5],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 9,
+      "readingOrder": 15,
       "books": ["The Big U"],
-      "t": 9,
+      "t": 15,
       "segment": "scenes"
     },
     {
@@ -201,9 +301,9 @@
       "refs": [4],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 10,
+      "readingOrder": 16,
       "books": ["The Big U"],
-      "t": 10,
+      "t": 16,
       "segment": "scenes"
     },
     {
@@ -215,9 +315,37 @@
       "refs": [4],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 11,
+      "readingOrder": 17,
       "books": ["The Big U"],
-      "t": 11,
+      "t": 17,
+      "segment": "scenes"
+    },
+    {
+      "id": "kitten",
+      "track": "student",
+      "name": "The library",
+      "locator": "October · Casimir remembers his errand at the serials desk",
+      "note": "A call and a two-week wait bring Casimir to the Library before daybreak. He leaves with what looks like a shipment of microfilm. At the bottom of the box is the kitten he calls Spike.",
+      "refs": [23],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 18,
+      "books": ["The Big U"],
+      "t": 18,
+      "segment": "scenes"
+    },
+    {
+      "id": "tape",
+      "track": "system",
+      "name": "Spike’s room",
+      "locator": "October · the canister in the Science Shop",
+      "note": "Afraid the B-men will poison Spike, Casimir asks Virgil for help. Virgil gives him a tape meant to exempt his room and admits to a longer contest with the Worm. He cannot guarantee the workers will follow the list.",
+      "refs": [23],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 19,
+      "books": ["The Big U"],
+      "t": 19,
       "segment": "scenes"
     },
     {
@@ -229,9 +357,9 @@
       "refs": [5],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 12,
+      "readingOrder": 20,
       "books": ["The Big U"],
-      "t": 12,
+      "t": 20,
       "segment": "scenes"
     },
     {
@@ -243,9 +371,65 @@
       "refs": [6],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 13,
+      "readingOrder": 21,
       "books": ["The Big U"],
-      "t": 13,
+      "t": 21,
+      "segment": "scenes"
+    },
+    {
+      "id": "plot",
+      "track": "below",
+      "name": "An odd result",
+      "locator": "October · the strip of paper in the Science Shop",
+      "note": "The morning after Casimir catches the rats, Virgil checks the machine’s trace against his reference book. He is startled at the amount of poison the rats have survived. The risk to the kitten has become a question about the food supply.",
+      "refs": [6],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 22,
+      "books": ["The Big U"],
+      "t": 22,
+      "segment": "scenes"
+    },
+    {
+      "id": "cord",
+      "track": "sound",
+      "name": "Angel steps in",
+      "locator": "October · the organ tape and the new album",
+      "note": "Klein answers Fenrick’s rock music with a recording of Bach. Angel tears the long cord apart. The circuit serving the wing’s public spaces fails, leaving the end of Klein’s fugue audible down the hall.",
+      "refs": [24],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 23,
+      "books": ["The Big U"],
+      "t": 23,
+      "segment": "scenes"
+    },
+    {
+      "id": "joint",
+      "track": "council",
+      "name": "Two houses",
+      "locator": "November · joint meeting on student funds",
+      "note": "The Student Senate speaks for the residential wings. The Activities Council brings the clubs seeking funds. Sarah has to work with both in a room where the rival blocs of SUB and TUG nearly cancel each other out.",
+      "refs": [25],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 24,
+      "books": ["The Big U"],
+      "t": 24,
+      "segment": "scenes"
+    },
+    {
+      "id": "curves",
+      "track": "system",
+      "name": "Bad graphs",
+      "locator": "November · the Megapub before Sarah’s appointment",
+      "note": "Casimir wants to give Sarah statistical support for the proposed budget. Something else has appeared on his printout. He suspects the Worm but keeps his promise to Virgil and lets Sarah think it is an ordinary error.",
+      "refs": [25],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 25,
+      "books": ["The Big U"],
+      "t": 25,
       "segment": "scenes"
     },
     {
@@ -257,9 +441,37 @@
       "refs": [17],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 14,
+      "readingOrder": 26,
       "books": ["The Big U"],
-      "t": 14,
+      "t": 26,
+      "segment": "scenes"
+    },
+    {
+      "id": "mark",
+      "track": "sound",
+      "name": "A burn mark",
+      "locator": "November · the boundary in the shared room",
+      "note": "A gust from the fan sends a visitor’s cigar over the line dividing the room. The scorch mark is on Fenrick’s side. A quarrel about whose job it is to clean it lasts nearly a week.",
+      "refs": [24],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 27,
+      "books": ["The Big U"],
+      "t": 27,
+      "segment": "scenes"
+    },
+    {
+      "id": "ash",
+      "track": "sound",
+      "name": "Ashes",
+      "locator": "December · Klein’s return from Thanksgiving",
+      "note": "Behind a door sealed with tape, Fenrick has vacated his side and left the fan to blow cigar ash over Klein’s belongings. The room rules offer no remedy. Klein begins planning a retaliation.",
+      "refs": [24],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 28,
+      "books": ["The Big U"],
+      "t": 28,
       "segment": "scenes"
     },
     {
@@ -271,9 +483,9 @@
       "refs": [7, 2],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 15,
+      "readingOrder": 29,
       "books": ["The Big U"],
-      "t": 15,
+      "t": 29,
       "segment": "scenes"
     },
     {
@@ -285,9 +497,9 @@
       "refs": [7],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 16,
+      "readingOrder": 30,
       "books": ["The Big U"],
-      "t": 16,
+      "t": 30,
       "segment": "scenes"
     },
     {
@@ -299,9 +511,9 @@
       "refs": [6],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 17,
+      "readingOrder": 31,
       "books": ["The Big U"],
-      "t": 17,
+      "t": 31,
       "segment": "scenes"
     },
     {
@@ -313,9 +525,9 @@
       "refs": [6],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 18,
+      "readingOrder": 32,
       "books": ["The Big U"],
-      "t": 18,
+      "t": 32,
       "segment": "scenes"
     },
     {
@@ -327,9 +539,37 @@
       "refs": [7],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 19,
+      "readingOrder": 33,
       "books": ["The Big U"],
-      "t": 19,
+      "t": 33,
+      "segment": "scenes"
+    },
+    {
+      "id": "paperdam",
+      "track": "system",
+      "name": "A paper dam",
+      "locator": "December · the flood reaches the Computing Center",
+      "note": "As water closes in on the Janus 64, Fred Fine organizes a chain to pass boxes of printer paper down from the storeroom. The paper soaks up the water while Consuela shuts the drives down.",
+      "refs": [26],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 34,
+      "books": ["The Big U"],
+      "t": 34,
+      "segment": "scenes"
+    },
+    {
+      "id": "third",
+      "track": "system",
+      "name": "A third pipe",
+      "locator": "December · Fred’s return to the storeroom wall",
+      "note": "Fred feels three pipes and cannot account for one that seems idle. The leak dies away. Now the third pipe vibrates and grows cool. Fred reads a portent in the change whose cause the other scenes have already supplied.",
+      "refs": [26],
+      "kind": "discovery",
+      "major": true,
+      "readingOrder": 35,
+      "books": ["The Big U"],
+      "t": 35,
       "segment": "scenes"
     },
     {
@@ -341,9 +581,9 @@
       "refs": [1, 8],
       "kind": "discovery",
       "major": true,
-      "readingOrder": 20,
+      "readingOrder": 36,
       "books": ["The Big U"],
-      "t": 20,
+      "t": 36,
       "segment": "scenes"
     },
     {
@@ -355,9 +595,9 @@
       "refs": [1, 8],
       "kind": "discovery",
       "major": true,
-      "readingOrder": 21,
+      "readingOrder": 37,
       "books": ["The Big U"],
-      "t": 21,
+      "t": 37,
       "segment": "scenes"
     },
     {
@@ -369,9 +609,9 @@
       "refs": [8],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 22,
+      "readingOrder": 38,
       "books": ["The Big U"],
-      "t": 22,
+      "t": 38,
       "segment": "scenes"
     },
     {
@@ -383,9 +623,37 @@
       "refs": [18],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 23,
+      "readingOrder": 39,
       "books": ["The Big U"],
-      "t": 23,
+      "t": 39,
+      "segment": "scenes"
+    },
+    {
+      "id": "sign",
+      "track": "sound",
+      "name": "At dusk",
+      "locator": "February · the history of the Big Wheel sign",
+      "note": "The oil company has moved out of its old building but the sign still comes on at dusk. From the Plex the spokes appear against the sky. The narrator recalls how a view of this spectacle became a point of pride for certain wings.",
+      "refs": [27],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 40,
+      "books": ["The Big U"],
+      "t": 40,
+      "segment": "scenes"
+    },
+    {
+      "id": "little",
+      "track": "sound",
+      "name": "Little Wheel",
+      "locator": "February · the meeting of the hearers",
+      "note": "Dex Fresser carries in a window fan with glowing blades. He says he found it in the steam of a shower room before Christmas. What the reader knows as Fenrick’s fan has become a portable version of the sign.",
+      "refs": [27],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 41,
+      "books": ["The Big U"],
+      "t": 41,
       "segment": "scenes"
     },
     {
@@ -397,9 +665,23 @@
       "refs": [9],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 24,
+      "readingOrder": 42,
       "books": ["The Big U"],
-      "t": 24,
+      "t": 42,
+      "segment": "scenes"
+    },
+    {
+      "id": "measure",
+      "track": "sound",
+      "name": "Half a hall",
+      "locator": "February · Bud’s strike party, after the trip into the hall",
+      "note": "Klein and Bud return with a measurement. Each half of the corridor between the fire doors and the ends is sixty-four feet three inches long. Klein names the note the two halves have in common.",
+      "refs": [28],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 43,
+      "books": ["The Big U"],
+      "t": 43,
       "segment": "scenes"
     },
     {
@@ -411,9 +693,9 @@
       "refs": [9, 2],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 25,
+      "readingOrder": 44,
       "books": ["The Big U"],
-      "t": 25,
+      "t": 44,
       "segment": "scenes"
     },
     {
@@ -425,9 +707,37 @@
       "refs": [9],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 26,
+      "readingOrder": 45,
       "books": ["The Big U"],
-      "t": 26,
+      "t": 45,
+      "segment": "scenes"
+    },
+    {
+      "id": "edict",
+      "track": "council",
+      "name": "Year cut short",
+      "locator": "February section · seventh day of the strike",
+      "note": "The trustees grant credit for unfinished courses and tell everyone to leave by the end of March. Krupp confirms the shutdown on television. Many students take it for a bluff and anyone visibly moving out runs a risk.",
+      "refs": [28],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 46,
+      "books": ["The Big U"],
+      "t": 46,
+      "segment": "scenes"
+    },
+    {
+      "id": "muster",
+      "track": "below",
+      "name": "A real army",
+      "locator": "February section · the gathering before the expedition",
+      "note": "A command over loudspeakers and the appearance of giant rats bring the game into the tunnels in earnest. Klystron asks the assembled players if he has a Grand Army. The reply echoes back four times.",
+      "refs": [29],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 47,
+      "books": ["The Big U"],
+      "t": 47,
       "segment": "scenes"
     },
     {
@@ -439,9 +749,9 @@
       "refs": [10],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 27,
+      "readingOrder": 48,
       "books": ["The Big U"],
-      "t": 27,
+      "t": 48,
       "segment": "scenes"
     },
     {
@@ -453,9 +763,51 @@
       "refs": [10],
       "kind": "discovery",
       "major": true,
-      "readingOrder": 28,
+      "readingOrder": 49,
       "books": ["The Big U"],
-      "t": 28,
+      "t": 49,
+      "segment": "scenes"
+    },
+    {
+      "id": "compact",
+      "track": "sound",
+      "name": "Dex speaks",
+      "locator": "April · back to the E13S party during the expedition",
+      "note": "Dex has the window uncovered and studies Big Wheel. In an amplified address he announces an alliance with SUB. The residents of D Tower figure in his account as a threat to the sign.",
+      "refs": [30],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 50,
+      "books": ["The Big U"],
+      "t": 50,
+      "segment": "scenes"
+    },
+    {
+      "id": "croom",
+      "track": "building",
+      "name": "C22W",
+      "locator": "April · the fire on March 31",
+      "note": "Security is called to a storage room packed with the possessions of Bert Nix. By the time anyone comes the room has caught fire. The narrator first treats the occupant’s death as settled.",
+      "refs": [31],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 51,
+      "books": ["The Big U"],
+      "t": 51,
+      "segment": "scenes"
+    },
+    {
+      "id": "shaft",
+      "track": "below",
+      "name": "Lift blocked",
+      "locator": "April 1 · the platform and the concrete deliveries",
+      "note": "Virgil takes action at the service lift to the waste site. Concrete cuts off the shaft. The occupiers still have the dump and the university above them, but their way out has narrowed to the tunnel.",
+      "refs": [32],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 52,
+      "books": ["The Big U"],
+      "t": 52,
       "segment": "scenes"
     },
     {
@@ -467,9 +819,9 @@
       "refs": [11],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 29,
+      "readingOrder": 53,
       "books": ["The Big U"],
-      "t": 29,
+      "t": 53,
       "segment": "scenes"
     },
     {
@@ -481,9 +833,9 @@
       "refs": [12],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 30,
+      "readingOrder": 54,
       "books": ["The Big U"],
-      "t": 30,
+      "t": 54,
       "segment": "scenes"
     },
     {
@@ -495,9 +847,9 @@
       "refs": [12],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 31,
+      "readingOrder": 55,
       "books": ["The Big U"],
-      "t": 31,
+      "t": 55,
       "segment": "scenes"
     },
     {
@@ -509,9 +861,9 @@
       "refs": [13],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 32,
+      "readingOrder": 56,
       "books": ["The Big U"],
-      "t": 32,
+      "t": 56,
       "segment": "scenes"
     },
     {
@@ -523,9 +875,9 @@
       "refs": [13],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 33,
+      "readingOrder": 57,
       "books": ["The Big U"],
-      "t": 33,
+      "t": 57,
       "segment": "scenes"
     },
     {
@@ -537,23 +889,121 @@
       "refs": [14, 2],
       "kind": "revelation",
       "major": true,
-      "readingOrder": 34,
+      "readingOrder": 58,
       "books": ["The Big U"],
-      "t": 34,
+      "t": 58,
+      "segment": "scenes"
+    },
+    {
+      "id": "batsup",
+      "track": "building",
+      "name": "Five floors",
+      "locator": "April · the displaced residents of E Tower",
+      "note": "Garbage accumulates in shafts and stairwells. Insects come through the broken windows and bats follow the insects. Looking ahead to the end of the crisis, Bud counts the top five floors of E Tower given over to bats.",
+      "refs": [14],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 59,
+      "books": ["The Big U"],
+      "t": 59,
+      "segment": "scenes"
+    },
+    {
+      "id": "shop",
+      "track": "system",
+      "name": "Twenty guests",
+      "locator": "April · living in the Science Shop",
+      "note": "Some twenty people share the laboratory burners and sleep on benches or the floor. Fred tolerates their independence because he believes the computer has singled out Virgil. Bud now explains what happened to the machine.",
+      "refs": [19],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 60,
+      "books": ["The Big U"],
+      "t": 60,
       "segment": "scenes"
     },
     {
       "id": "worm",
-      "track": "below",
+      "track": "system",
       "name": "The Worm",
       "locator": "April · Virgil recalls the March 31 challenge",
       "note": "Virgil remembers a message from the Worm and the next day’s lockout. He used the operator’s station to rejoin the contest.",
       "refs": [19],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 35,
+      "readingOrder": 61,
       "books": ["The Big U"],
-      "t": 35,
+      "t": 61,
+      "segment": "scenes"
+    },
+    {
+      "id": "erase",
+      "track": "system",
+      "name": "No records",
+      "locator": "April · Virgil’s account of the loss of the files",
+      "note": "Payroll, library debts and academic software go together. Virgil explains why the Worm misjudged him. It took him for an employee and counted on him to preserve a working university.",
+      "refs": [19],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 62,
+      "books": ["The Big U"],
+      "t": 62,
+      "segment": "scenes"
+    },
+    {
+      "id": "prophet",
+      "track": "system",
+      "name": "Two rivals",
+      "locator": "April · the Janus 64 after the purge",
+      "note": "Virgil and the Worm share the surviving machine. To Fred, who knows that only Virgil can sign on, this makes Virgil the prophet of Shekondar. The authority of the Science Shop now has an explanation.",
+      "refs": [19],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 63,
+      "books": ["The Big U"],
+      "t": 63,
+      "segment": "scenes"
+    },
+    {
+      "id": "land",
+      "track": "student",
+      "name": "Nine blocks",
+      "locator": "April · at the board table, the sale of the old campus",
+      "note": "Casimir asks how the university came to have a nuclear dump. A trustee recalls selling most of the campus and keeping nine blocks for the Plex. The sale helped pay for the building, but the operating budget still looked precarious.",
+      "refs": [33],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 64,
+      "books": ["The Big U"],
+      "t": 64,
+      "segment": "scenes"
+    },
+    {
+      "id": "rents",
+      "track": "student",
+      "name": "A long income",
+      "locator": "April · the trustees’ case for the waste site",
+      "note": "The trustees describe a business they expected to survive any downturn. They thought governments would keep paying as long as the waste was dangerous. Secrecy, in their account, made it easier to avoid a public argument.",
+      "refs": [33],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 65,
+      "books": ["The Big U"],
+      "t": 65,
+      "segment": "scenes"
+    },
+    {
+      "id": "obit",
+      "track": "student",
+      "name": "Two names",
+      "locator": "April · Casimir cites the obituaries",
+      "note": "Casimir has read that Bert Nix and former president Pertinax Rushforth were the same man. The trustees remember a president who cut programs and lost his job. No one in this conversation challenges the news of his death.",
+      "refs": [33],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 66,
+      "books": ["The Big U"],
+      "t": 66,
       "segment": "scenes"
     },
     {
@@ -565,9 +1015,9 @@
       "refs": [20],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 36,
+      "readingOrder": 67,
       "books": ["The Big U"],
-      "t": 36,
+      "t": 67,
       "segment": "scenes"
     },
     {
@@ -579,9 +1029,23 @@
       "refs": [20],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 37,
+      "readingOrder": 68,
       "books": ["The Big U"],
-      "t": 37,
+      "t": 68,
+      "segment": "scenes"
+    },
+    {
+      "id": "seek",
+      "track": "sound",
+      "name": "A station",
+      "locator": "April · Dex at the stereo in E13S",
+      "note": "Hearing advice from the fan, Dex searches the FM band. He recognizes Sarah’s voice counting the changes in the tower lights. The reflection on the dark face of Big Wheel lets him compare her words and the flashes.",
+      "refs": [20],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 69,
+      "books": ["The Big U"],
+      "t": 69,
       "segment": "scenes"
     },
     {
@@ -593,9 +1057,65 @@
       "refs": [20],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 38,
+      "readingOrder": 70,
       "books": ["The Big U"],
-      "t": 38,
+      "t": 70,
+      "segment": "scenes"
+    },
+    {
+      "id": "report",
+      "track": "council",
+      "name": "On the air",
+      "locator": "April · the television report from the mailroom",
+      "note": "The journalist mocking Sarah’s prediction of a plague of rats has found only a white laboratory animal to display. Before the broadcast can end, giant rats overrun the room. People in the base have new reasons to listen.",
+      "refs": [34],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 71,
+      "books": ["The Big U"],
+      "t": 71,
+      "segment": "scenes"
+    },
+    {
+      "id": "plans",
+      "track": "council",
+      "name": "Exit routes",
+      "locator": "April · after the interruption of services to TUG",
+      "note": "Water and power have been cut to three towers for twelve hours. TUG agrees to go when asked. Sarah uses the next days on the air to insist that the residents plan their routes and remove obstacles at the exits.",
+      "refs": [34],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 72,
+      "books": ["The Big U"],
+      "t": 72,
+      "segment": "scenes"
+    },
+    {
+      "id": "chapel",
+      "track": "sound",
+      "name": "An organist",
+      "locator": "April · Greathouse Chapel, the musician at the console",
+      "note": "Klein, now music director, brings Bud to the chapel to broadcast a performance. Bud recognizes Bert Nix. The man the obituaries called Pertinax says the dead man in the storage room was a security guard named Bill Benson.",
+      "refs": [31],
+      "kind": "revelation",
+      "major": true,
+      "readingOrder": 73,
+      "books": ["The Big U"],
+      "t": 73,
+      "segment": "scenes"
+    },
+    {
+      "id": "fugue",
+      "track": "sound",
+      "name": "A live fugue",
+      "locator": "April · the broadcast booth at Greathouse Chapel",
+      "note": "Pertinax strikes the lowest pedal, then plays the D minor piece that Klein once chose for a duel with Fenrick. Klein takes Bud into the booth. He can now send the music out over the campus station.",
+      "refs": [31],
+      "kind": "milestone",
+      "major": true,
+      "readingOrder": 74,
+      "books": ["The Big U"],
+      "t": 74,
       "segment": "scenes"
     },
     {
@@ -607,9 +1127,9 @@
       "refs": [15],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 39,
+      "readingOrder": 75,
       "books": ["The Big U"],
-      "t": 39,
+      "t": 75,
       "segment": "scenes"
     },
     {
@@ -621,9 +1141,9 @@
       "refs": [15],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 40,
+      "readingOrder": 76,
       "books": ["The Big U"],
-      "t": 40,
+      "t": 76,
       "segment": "scenes"
     },
     {
@@ -635,9 +1155,9 @@
       "refs": [15],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 41,
+      "readingOrder": 77,
       "books": ["The Big U"],
-      "t": 41,
+      "t": 77,
       "segment": "scenes"
     },
     {
@@ -649,9 +1169,9 @@
       "refs": [16],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 42,
+      "readingOrder": 78,
       "books": ["The Big U"],
-      "t": 42,
+      "t": 78,
       "segment": "scenes"
     },
     {
@@ -663,9 +1183,9 @@
       "refs": [16],
       "kind": "apocalypse",
       "major": true,
-      "readingOrder": 43,
+      "readingOrder": 79,
       "books": ["The Big U"],
-      "t": 43,
+      "t": 79,
       "segment": "scenes"
     },
     {
@@ -677,13 +1197,106 @@
       "refs": [16],
       "kind": "milestone",
       "major": true,
-      "readingOrder": 44,
+      "readingOrder": 80,
       "books": ["The Big U"],
-      "t": 44,
+      "t": 80,
       "segment": "scenes"
     }
   ],
   "links": [
+    {
+      "from": "breaker",
+      "to": "leadwire",
+      "kind": "causal",
+      "note": "The blackout prompts Fenrick to find a second supply of power for his stereo.",
+      "books": ["The Big U"],
+      "refs": [21],
+      "locator": "The Go Big Red Fan · the first simultaneous start, mid-September · The Go Big Red Fan · Fenrick’s extension cord"
+    },
+    {
+      "from": "leadwire",
+      "to": "cord",
+      "kind": "causal",
+      "note": "By moving his plug to the lounge Fenrick makes it possible for Angel to silence him while Klein keeps playing.",
+      "books": ["The Big U"],
+      "refs": [21, 24],
+      "locator": "The Go Big Red Fan · Fenrick’s extension cord · October · the organ tape and the new album",
+      "curve": -69
+    },
+    {
+      "from": "mark",
+      "to": "ash",
+      "kind": "causal",
+      "note": "The quarrel over responsibility for a little cigar burn returns on a much larger scale after Thanksgiving.",
+      "books": ["The Big U"],
+      "refs": [24],
+      "locator": "November · the boundary in the shared room · December · Klein’s return from Thanksgiving",
+      "certainty": "inferred"
+    },
+    {
+      "from": "kitten",
+      "to": "tape",
+      "kind": "causal",
+      "note": "The prospect of losing Spike brings Casimir to Virgil for an exception to the building’s normal routine.",
+      "books": ["The Big U"],
+      "refs": [23],
+      "locator": "October · Casimir remembers his errand at the serials desk · October · the canister in the Science Shop"
+    },
+    {
+      "from": "paperdam",
+      "to": "third",
+      "kind": "causal",
+      "note": "Once the machine is safe Fred has time to investigate the pipes behind the stock of paper.",
+      "books": ["The Big U"],
+      "refs": [26],
+      "locator": "December · the flood reaches the Computing Center · December · Fred’s return to the storeroom wall"
+    },
+    {
+      "from": "sign",
+      "to": "little",
+      "kind": "causal",
+      "note": "The hearers are looking for a common voice. Dex offers one they can see on a windowsill even when the sign is out of sight.",
+      "books": ["The Big U"],
+      "refs": [27],
+      "locator": "February · the history of the Big Wheel sign · February · the meeting of the hearers",
+      "certainty": "inferred"
+    },
+    {
+      "from": "worm",
+      "to": "erase",
+      "kind": "causal",
+      "note": "The challenge tells Virgil how the Worm understands his job. He can win room to maneuver by acting outside that role.",
+      "books": ["The Big U"],
+      "refs": [19],
+      "locator": "April · Virgil recalls the March 31 challenge · April · Virgil’s account of the loss of the files"
+    },
+    {
+      "from": "erase",
+      "to": "prophet",
+      "kind": "causal",
+      "note": "The loss of normal access to the computer confirms Fred’s belief in Virgil’s special standing.",
+      "books": ["The Big U"],
+      "refs": [19],
+      "locator": "April · Virgil’s account of the loss of the files · April · the Janus 64 after the purge"
+    },
+    {
+      "from": "land",
+      "to": "rents",
+      "kind": "causal",
+      "note": "The sale solves the problem of capital. The trustees say the need for operating funds brings them to the idea of a long-term dump.",
+      "books": ["The Big U"],
+      "refs": [33],
+      "locator": "April · at the board table, the sale of the old campus · April · the trustees’ case for the waste site"
+    },
+    {
+      "from": "chapel",
+      "to": "fugue",
+      "kind": "causal",
+      "note": "Hearing Pertinax in person convinces Klein that he should put the performance on the air.",
+      "books": ["The Big U"],
+      "refs": [31],
+      "locator": "April · Greathouse Chapel, the musician at the console · April · the broadcast booth at Greathouse Chapel"
+    },
     {
       "from": "crowd",
       "to": "locked",

@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 107 | 652 | 268 | 228 | 156 | 253 | 189 |
+| Current inventory | 759 | 120 | 639 | 261 | 222 | 156 | 253 | 189 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 420 | 21 | 31 | 1 | 41 | 22 |
+| Current inventory | 420 | 21 | 31 | 1 | 30 | 20 |
 
 ## Family medians
 
@@ -29,15 +29,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 10 | 59 | 0 | 0 | 9 | 9 |
+| land | Current inventory | 172 | 10 | 61 | 0 | 0 | 9 | 9 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 5 | 58 | 35 | 0 | 0 | 10 |
+| timeline | Current inventory | 163 | 5 | 60 | 35 | 0 | 0 | 10 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 5 | 27 | 0 | 0 | 0 | 11 |
+| genealogy | Current inventory | 77 | 5 | 28 | 0 | 0 | 0 | 12 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -65,10 +65,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `a-song-for-arbonne-kin` | 0 → 7 | 0 → 44 | 0 | 0 | 0 | 1 → 23 | 0 | 0 | 0 | Pass |
 | `a-song-for-arbonne-score` | 0 | 0 | 0 | 47 → 66 | 0 | 2 → 11 | 0 | 0 | 0 | Pass |
 | `a-song-for-arbonne-timeline` | 1 → 9 | 15 → 107 | 15 → 85 | 0 | 0 | 1 → 47 | 0 | 0 | 0 | Pass |
-| `all-the-seas-of-the-world` | 4 → 10 | 10 → 46 | 0 | 0 | 8 | 1 → 10 | 6 → 30 | 260 → 373 | 0 | P1 |
-| `all-the-seas-of-the-world-kin` | 0 → 4 | 0 → 22 | 0 | 0 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
-| `all-the-seas-of-the-world-timeline` | 1 → 5 | 11 → 46 | 11 → 36 | 0 | 0 | 1 → 11 | 0 | 0 | 0 | P0 |
-| `all-the-seas-of-the-world-watch` | 0 | 0 | 0 | 42 → 51 | 0 | 1 → 4 | 0 | 0 | 0 | P1 |
+| `all-the-seas-of-the-world` | 4 → 17 | 10 → 70 | 0 | 0 | 8 | 1 → 21 | 6 → 46 | 260 → 440 | 0 | Pass |
+| `all-the-seas-of-the-world-kin` | 0 → 8 | 0 → 47 | 0 | 0 | 0 | 1 → 21 | 0 | 0 | 0 | Pass |
+| `all-the-seas-of-the-world-timeline` | 1 → 14 | 11 → 132 | 11 → 91 | 0 | 0 | 1 → 25 | 0 | 0 | 0 | Pass |
+| `all-the-seas-of-the-world-watch` | 0 | 0 | 0 | 42 → 51 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
 | `broken-empire` | 3 → 9 | 9 → 48 | 0 | 0 | 0 → 7 | 6 → 10 | 6 → 39 | 214 → 320 | 0 | P1 |
 | `broken-empire-caravan` | 1 → 8 | 3 → 44 | 0 | 0 | 8 | 1 → 5 | 2 → 36 | 140 → 364 | 0 | P1 |
 | `broken-empire-garden` | 1 → 8 | 7 → 65 | 0 | 0 | 0 | 1 → 5 | 6 → 57 | 214 → 321 | 0 | Pass |
@@ -83,11 +83,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `children-of-earth-and-sky-timeline` | 1 → 8 | 15 → 129 | 15 → 66 | 0 | 0 | 2 → 14 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky-wind` | 0 | 0 | 0 | 32 → 64 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
 | `early-novels` | 1 → 11 | 3 → 79 | 0 | 0 | 0 | 1 → 11 | 2 → 68 | 86 → 106 | 0 | Pass |
-| `early-novels-timeline` | 1 → 7 | 12 → 63 | 12 → 44 | 0 | 0 | 3 → 21 | 0 | 0 | 0 | P0 |
-| `early-novels-towers` | 0 | 0 | 0 | 34 → 57 | 0 | 2 → 7 | 0 | 0 | 0 | P0 |
+| `early-novels-timeline` | 1 → 13 | 12 → 117 | 12 → 80 | 0 | 0 | 3 → 35 | 0 | 0 | 0 | Pass |
+| `early-novels-towers` | 0 | 0 | 0 | 34 → 70 | 0 | 2 → 16 | 0 | 0 | 0 | Pass |
 | `early-novels-zodiac` | 1 → 10 | 5 → 76 | 0 | 0 | 1 | 10 → 21 | 4 → 66 | 61 → 79 | 0 | Pass |
-| `early-novels-zodiac-press` | 0 | 0 | 0 | 32 → 52 | 0 | 1 → 4 | 0 | 0 | 0 | P0 |
-| `early-novels-zodiac-timeline` | 1 → 9 | 17 → 71 | 17 → 59 | 0 | 0 | 1 → 17 | 0 | 0 | 0 | P0 |
+| `early-novels-zodiac-press` | 0 | 0 | 0 | 32 → 59 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |
+| `early-novels-zodiac-timeline` | 1 → 15 | 17 → 120 | 17 → 79 | 0 | 0 | 1 → 23 | 0 | 0 | 0 | Pass |
 | `final-architecture` | 6 → 12 | 14 → 52 | 0 | 0 | 0 | 7 → 11 | 8 → 40 | 0 | 2 → 0 | P1 |
 | `final-architecture-signals` | 0 | 0 | 0 | 58 | 0 | 7 → 8 | 0 | 0 | 2 → 0 | Pass |
 | `final-architecture-timeline` | 3 → 9 | 27 → 69 | 27 → 69 | 0 | 0 | 10 → 12 | 0 | 0 | 2 → 0 | P1 |
@@ -116,10 +116,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `pan-tadeusz` | 0 | 0 | 0 | 71 → 78 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
 | `pan-tadeusz-kin` | 0 → 6 | 0 → 41 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `pan-tadeusz-land` | 2 → 12 | 7 → 70 | 0 | 0 | 0 → 7 | 1 → 13 | 5 → 54 | 153 → 280 | 0 | Pass |
-| `paradise-lost` | 3 → 11 | 13 → 48 | 0 | 0 | 0 | 1 → 13 | 9 → 32 | 295 → 419 | 0 | P1 |
-| `paradise-lost-bridge` | 0 | 0 | 0 | 41 → 58 | 0 | 1 → 11 | 0 | 0 | 0 | P1 |
+| `paradise-lost` | 3 → 12 | 13 → 53 | 0 | 0 | 0 | 1 → 13 | 9 → 34 | 295 → 627 | 0 | Pass |
+| `paradise-lost-bridge` | 0 | 0 | 0 | 41 → 58 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
 | `paradise-lost-kin` | 0 → 6 | 0 → 37 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
-| `paradise-lost-timeline` | 1 → 6 | 28 → 105 | 28 → 50 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | P0 |
+| `paradise-lost-timeline` | 1 → 6 | 28 → 105 | 28 → 50 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `river-of-stars` | 0 | 0 | 0 | 69 → 89 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `river-of-stars-kin` | 2 → 14 | 5 → 80 | 0 | 0 | 0 | 2 → 8 | 0 | 0 | 0 | Pass |
 | `river-of-stars-road` | 1 → 16 | 5 → 89 | 0 | 0 | 1 → 11 | 1 → 6 | 4 → 66 | 288 → 385 | 0 | Pass |
@@ -147,10 +147,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `water-margin-kin` | 0 → 6 | 0 → 44 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `water-margin-land` | 4 → 11 | 16 → 65 | 0 | 0 | 0 → 8 | 1 → 15 | 10 → 52 | 206 | 0 | Pass |
 | `water-margin-timeline` | 2 → 8 | 32 → 104 | 29 → 72 | 0 | 0 | 1 → 26 | 0 | 0 | 0 | Pass |
-| `written-on-the-dark` | 2 → 6 | 5 → 36 | 0 | 0 | 0 | 1 → 12 | 3 → 28 | 294 → 388 | 0 | P1 |
-| `written-on-the-dark-kin` | 0 → 6 | 0 → 27 | 0 | 0 | 0 | 1 → 29 | 0 | 0 | 0 | P1 |
-| `written-on-the-dark-score` | 0 | 0 | 0 | 66 → 72 | 0 | 1 → 4 | 0 | 0 | 0 | P0 |
-| `written-on-the-dark-timeline` | 2 → 7 | 21 → 90 | 14 → 57 | 0 | 0 | 4 → 47 | 0 | 0 | 1 → 0 | Pass |
+| `written-on-the-dark` | 2 → 11 | 5 → 66 | 0 | 0 | 0 | 1 → 51 | 3 → 53 | 294 → 1020 | 0 | Pass |
+| `written-on-the-dark-kin` | 0 → 7 | 0 → 37 | 0 | 0 | 0 | 1 → 38 | 0 | 0 | 0 | Pass |
+| `written-on-the-dark-score` | 0 | 0 | 0 | 66 → 126 | 0 | 1 → 24 | 0 | 0 | 0 | Pass |
+| `written-on-the-dark-timeline` | 2 → 8 | 21 → 107 | 14 → 69 | 0 | 0 | 4 → 70 | 0 | 0 | 1 → 0 | Pass |
 | `broken-empire-solomon` | 0 | 0 | 0 | 102 → 100 | 0 | 1 → 4 | 0 | 0 | 0 | P1 |
 | `final-architecture-child` | 0 | 0 | 0 | 74 | 0 | 2 → 4 | 0 | 0 | 0 | P1 |
 | `final-architecture-child-flight` | 2 → 6 | 4 → 24 | 0 | 0 | 0 | 1 → 7 | 2 → 18 | 0 | 0 | P1 |

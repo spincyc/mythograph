@@ -1,6 +1,6 @@
 {
   "title": "Paradise Lost",
-  "limits": "The first journey ends in Eden. The second reaches only the outer wall. Heaven and the garden combine scenes at different times. The crystal wall opens briefly in VI.860–879. The golden stair can be drawn up in III.517–526. The eastern cliff, west watch and two nearby trees follow Book IV. Other distances and paths inside the garden are conjectural. Raphael leaves their motions open in VIII.159–170.",
+  "limits": "The inset draws the four tributaries of the burning lake beside one another. Their courses are conjectural. Beyond the dividing line, the route across distant Lethe recurs at intervals and belongs to the damned as a whole. The first journey ends in Eden. The second reaches only the outer wall. Heaven and the garden combine scenes at different times. The crystal wall opens briefly in VI.860–879. The golden stair can be drawn up in III.517–526. The eastern cliff, west watch and two nearby trees follow Book IV. The bird recalls a comparison in IV.196. The serpent supplies the colours of the forbidden fruit in IX.575–578. Other distances and paths inside the garden are conjectural. Raphael leaves the motions of the heavens open in VIII.159–170.",
   "sources": ["https://www.gutenberg.org/cache/epub/26/pg26.txt"],
   "routes": [
     {
@@ -180,7 +180,7 @@
     },
     {
       "name": "Gold for Pandemonium",
-      "time": "I.670–727",
+      "time": "I.670–798 · II.1–7",
       "note": "Follow the material through three different crews. Mammon leads the miners. The poem gives the smelting and the casting to others.",
       "visits": [
         {
@@ -211,8 +211,8 @@
           "id": "gold/council",
           "place": "Pandemonium",
           "label": "The hall rises",
-          "locator": "I.710–727, 752–758",
-          "note": "A temple-like building rises to music. Its doors open and heralds call the leaders to council.",
+          "locator": "I.710–731, 752–758, 789–798 · II.1–7",
+          "note": "The temple rises to music. Bronze doors swing open below a sculpted frieze. Heralds summon the leaders, who sit on golden seats under hanging lights. The crowd shrinks, but the leaders keep their size.",
           "refs": [0],
           "links": [
             { "label": "The summons", "hash": "#paradise-lost-timeline?event=summons" }
@@ -499,8 +499,8 @@
           "id": "mist/tree",
           "place": "Tree of knowledge",
           "label": "The guide’s destination",
-          "locator": "IX.625–653, 780–787",
-          "note": "The serpent offers a short way past myrtles and a fountain. Eve follows, recognizes the forbidden tree and eventually takes the fruit.",
+          "locator": "IX.575–578, 625–653, 780–787",
+          "note": "The serpent describes red and gold fruit and offers a short way past myrtles and a fountain. Eve follows, recognizes the forbidden tree and eventually takes the fruit.",
           "refs": [0],
           "links": [
             { "label": "The first wound", "hash": "#paradise-lost-bridge?item=eat" }
@@ -566,6 +566,57 @@
       ],
       "tint": "#516838",
       "stops": ["The bower", "Highest hill", "The bower", "Eastern gate", "Plain"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "Across Lethe and back",
+      "time": "II.570–621",
+      "note": "While Satan heads for the gates, other bands explore Hell. The narrator pauses their search to describe a punishment that awaits them all.",
+      "visits": [
+        {
+          "id": "furies/fires",
+          "place": "Fire beds",
+          "label": "A punishment in turns",
+          "locator": "II.570–581, 596–601",
+          "note": "Bands looking for a better home set out along four rivers. The Furies will drag the damned from beds of fire to the ice at regular intervals.",
+          "refs": [0]
+        },
+        {
+          "id": "furies/ford",
+          "place": "Lethe",
+          "label": "A single drop",
+          "locator": "II.582–586, 604–609",
+          "note": "Far from the four rivers feeding the lake, Lethe winds slowly. Ferried across, the damned reach for a drop that would erase the memory of misery and of happiness alike.",
+          "refs": [0]
+        },
+        {
+          "id": "furies/ice",
+          "place": "Ice",
+          "label": "Cold that burns",
+          "locator": "II.587–603",
+          "note": "Beyond the water, hail piles up like a ruined building. The prisoners freeze fast in the ice and suffer the effects of burning even here.",
+          "refs": [0]
+        },
+        {
+          "id": "guard/ford",
+          "place": "Lethe",
+          "label": "The guarded ford",
+          "locator": "II.604–614",
+          "note": "They must cross Lethe on the way back too. Medusa guards the ford and the water itself retreats from their lips.",
+          "refs": [0]
+        },
+        {
+          "id": "guard/fires",
+          "place": "Fire beds",
+          "label": "No place of rest",
+          "locator": "II.599–603, 614–621",
+          "note": "The return to the heat makes the contrast sharper. When the narrator resumes the story of the exploring bands, they have seen their fate and found no refuge.",
+          "refs": [0]
+        }
+      ],
+      "tint": "#6c3b67",
+      "stops": ["Fire beds", "Lethe", "Ice", "Lethe", "Fire beds"],
       "refs": [0],
       "major": true
     }
