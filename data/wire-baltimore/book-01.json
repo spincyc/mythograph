@@ -1,0 +1,142 @@
+{
+  "title": "Season 1",
+  "unit": "season",
+  "limits": "The Pit and the towers are separate projects. The routes join scenes along likely streets. Cambridge lies beyond this map.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Wire_season_1",
+    "https://thewire.fandom.com/wiki/McCulloh_Homes",
+    "https://thewire.fandom.com/wiki/Wallace",
+    "https://thewire.fandom.com/wiki/Cleaning_Up",
+    "https://warwick.ac.uk/fac/arts/scapvc/film/movie/contents/rhetoric_of_the_wire.pdf#page=3",
+    "https://thewire.fandom.com/wiki/The_Target",
+    "https://thewire.fandom.com/wiki/The_Detail",
+    "https://thewire.fandom.com/wiki/Orlando%27s",
+    "https://thewire.fandom.com/wiki/Franklin_Terrace"
+  ],
+  "routes": [
+    {
+      "name": "Wallace, sent away",
+      "time": "S1E3, S1E10–12",
+      "major": true,
+      "tint": "#886129",
+      "note": "The police send Wallace to stay with his grandmother across the bay. The crickets keep him awake. He misses his friends in the Pit.",
+      "stops": ["The Pit", "Cambridge", "The Pit"],
+      "refs": [0, 1, 2, 3, 4],
+      "visits": [
+        {
+          "id": "wallace/first",
+          "place": "The Pit",
+          "label": "Chess on the low-rises",
+          "locator": "S1E3",
+          "note": "D’Angelo teaches Wallace and Bodie chess in the courtyard of the McCulloh Homes. The block in Upton is estimated.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "wallace/second",
+          "place": "Cambridge",
+          "label": "His grandmother’s house",
+          "locator": "S1E10–11",
+          "note": "Wallace calls Poot from Cambridge. The arrow gives the estimated direction towards the Eastern Shore.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "wallace/third",
+          "place": "The Pit",
+          "label": "Wallace comes home",
+          "locator": "S1E12",
+          "note": "Wallace asks for his old job back. Bodie and Poot shoot him in his apartment. Its position by the Pit is estimated.",
+          "refs": [0, 1, 2, 3, 4]
+        }
+      ]
+    },
+    {
+      "name": "The detail",
+      "time": "S1E1–2, S1E6, S1E12–13",
+      "major": true,
+      "tint": "#886129",
+      "note": "McNulty tells a judge who runs the towers. The police tap payphones in the Pit and get a camera into Avon’s office.",
+      "stops": ["Mitchell Courthouse", "The Pit", "Orlando’s", "Mitchell Courthouse"],
+      "refs": [0, 5, 6, 7, 3],
+      "visits": [
+        {
+          "id": "detail/first",
+          "place": "Mitchell Courthouse",
+          "label": "The basement",
+          "locator": "S1E1–2",
+          "note": "D’Angelo walks free after his trial in the Clarence M. Mitchell Jr. Courthouse. Daniels gets a basement room here for his new detail.",
+          "refs": [0, 5, 6, 7, 3]
+        },
+        {
+          "id": "detail/second",
+          "place": "The Pit",
+          "label": "Listening in",
+          "locator": "S1E6",
+          "note": "The wire goes up on payphones used by the crew at the Pit. Their location is estimated.",
+          "refs": [0, 5, 6, 7, 3]
+        },
+        {
+          "id": "detail/third",
+          "place": "Orlando’s",
+          "label": "Avon’s office",
+          "locator": "S1E12",
+          "note": "Avon runs his business from the back of Orlando’s strip club. Shardene helps the police get a camera inside. The West Baltimore block is estimated.",
+          "refs": [0, 5, 6, 7, 3]
+        },
+        {
+          "id": "detail/fourth",
+          "place": "Mitchell Courthouse",
+          "label": "The pleas",
+          "locator": "S1E13",
+          "note": "Avon and D’Angelo plead guilty. The nephew takes a longer sentence than his uncle.",
+          "refs": [0, 5, 6, 7, 3]
+        }
+      ]
+    },
+    {
+      "name": "D’Angelo’s demotion",
+      "time": "S1E1",
+      "major": true,
+      "tint": "#886129",
+      "note": "D’Angelo comes back to Tower 221 after his acquittal. Stringer sends him down to the Pit.",
+      "stops": ["Franklin Terrace", "The Pit"],
+      "refs": [0, 8, 5, 1],
+      "visits": [
+        {
+          "id": "demotion/first",
+          "place": "Franklin Terrace",
+          "label": "Tower 221",
+          "locator": "S1E1",
+          "note": "D’Angelo expects to have his old job back. The position of the six towers along Fremont Avenue is estimated.",
+          "refs": [0, 8, 5, 1]
+        },
+        {
+          "id": "demotion/second",
+          "place": "The Pit",
+          "label": "Down to the low-rises",
+          "locator": "S1E1",
+          "note": "D’Angelo takes charge of the crew in the Pit. The block in Upton is estimated.",
+          "refs": [0, 8, 5, 1]
+        }
+      ]
+    },
+    {
+      "name": "Bunk takes a call",
+      "time": "S1E1",
+      "major": false,
+      "tint": "#886129",
+      "note": "Bunk answers the call even though it is another squad’s turn. The dead man lies in a vacant house at the Poe Homes.",
+      "stops": ["Poe Homes"],
+      "refs": [0, 5],
+      "visits": [
+        {
+          "id": "bunk/first",
+          "place": "Poe Homes",
+          "label": "Bunk takes a call",
+          "locator": "S1E1",
+          "note": "Bunk answers the call even though it is another squad’s turn. The dead man lies in a vacant house at the Poe Homes.",
+          "refs": [0, 5]
+        }
+      ]
+    }
+  ]
+}

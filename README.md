@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **99 literary and screen collections** contain **274 sheets** with 1,762 named regions and zones. Explore the 118 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 70 analytical diagrams](docs/representations.md).
+The **100 literary and screen collections** contain **275 sheets** with 1,768 named regions and zones. Explore the 119 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 70 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **371 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 781 local records, including 447 geographical selections, 300 timeline selections, 28 genealogy guides and 6 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **376 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 786 local records, including 452 geographical selections, 300 timeline selections, 28 genealogy guides and 6 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -188,7 +188,8 @@ The atlas sheets contain **371 distinct selections** across books, parts, season
 | [Outer Wilds · Twenty-two Minutes](data/outer-wilds/map.json) | Elevation | 1 | 8 | 18 | 0 | 0 | 81 |
 | [Twin Peaks](data/twin-peaks/map.json) | Land | 4 | 7 | 17 | 0 | 1 | 75 |
 | [Ficciones · Labyrinths](data/borges-labyrinths/map.json) | Elevation | 2 | 8 | 20 | 0 | 0 | 87 |
-| **Total** |  | **447** | **1,059** | **8,959** | **1,558** | **1,878** | **30,408** |
+| [The Wire · Baltimore](data/wire-baltimore/map.json) | Urban Survey | 5 | 6 | 20 | 0 | 9 | 81 |
+| **Total** |  | **452** | **1,065** | **8,979** | **1,558** | **1,887** | **30,489** |
 
 <!-- /guide -->
 

@@ -1,0 +1,126 @@
+{
+  "title": "Season 3",
+  "unit": "season",
+  "limits": "The broken line follows the Western District before the 2023 redrawing. Vincent Street is real. The boundaries of the three free zones are unknown.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Wire_season_3",
+    "https://thewire.fandom.com/wiki/Hamsterdam_(location)",
+    "https://thewire.fandom.com/wiki/Hamsterdam",
+    "https://thewire.fandom.com/wiki/Mission_Accomplished",
+    "https://legal-forum.uchicago.edu/print-archive/would-hamsterdam-work-drug-depenalization-wire-and-real-life",
+    "https://www.baltimorepolice.org/find-my-district/western-district",
+    "https://thewire.fandom.com/wiki/Time_After_Time",
+    "https://thewire.fandom.com/wiki/Franklin_Terrace",
+    "https://thewire.fandom.com/wiki/Middle_Ground"
+  ],
+  "routes": [
+    {
+      "name": "Into the free zones",
+      "time": "S3E4, S3E8, S3E10–12",
+      "major": true,
+      "tint": "#675844",
+      "note": "Colvin moves the corners into three zones of empty houses and tells his men to leave them alone. The Western reports an eight per cent fall in crime for the month. The press finds out and the police clear the zones overnight.",
+      "stops": ["West-side corners", "Hamsterdam", "Western District station", "Police headquarters"],
+      "refs": [0, 1, 2, 3, 4, 5],
+      "visits": [
+        {
+          "id": "zones/first",
+          "place": "West-side corners",
+          "label": "Off the corners",
+          "locator": "S3E4",
+          "note": "Colvin wants the dealers away from people’s front steps. The starting corner is estimated.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "zones/second",
+          "place": "Hamsterdam",
+          "label": "Three free zones",
+          "locator": "S3E4, S3E10, S3E12",
+          "note": "Johnny Weeks dies in Hamsterdam. This block of empty houses on Vincent Street is estimated. The other two zones, at warehouses and the old Winchester Homes, are off the plan.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "zones/third",
+          "place": "Western District station",
+          "label": "The Western",
+          "locator": "S3E8, S3E12",
+          "note": "Colvin commands the Western from 1034 North Mount Street. Daniels takes his job when the experiment ends.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "zones/fourth",
+          "place": "Police headquarters",
+          "label": "Comstat",
+          "locator": "S3E3, S3E8",
+          "note": "Rawls makes the district commanders answer for their crime figures. The Western reports an eight per cent fall for the month.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        }
+      ]
+    },
+    {
+      "name": "The towers fall",
+      "time": "S3E1",
+      "major": true,
+      "tint": "#675844",
+      "note": "Royce promises a better future as the towers come down. Dust swallows his audience. Stringer has to find new ground for his crews.",
+      "stops": ["Franklin Terrace", "The funeral home"],
+      "refs": [0, 6, 7],
+      "visits": [
+        {
+          "id": "dust/first",
+          "place": "Franklin Terrace",
+          "label": "Demolition",
+          "locator": "S3E1",
+          "note": "Poot and Bodie remember Tower 221 as they wait for the blast. The cluster on Fremont Avenue is estimated.",
+          "refs": [0, 6, 7]
+        },
+        {
+          "id": "dust/second",
+          "place": "The funeral home",
+          "label": "A meeting at the funeral home",
+          "locator": "S3E1",
+          "note": "Stringer chairs a meeting at the funeral home he uses as an office while Avon is in prison. Its West Baltimore address is estimated.",
+          "refs": [0, 6, 7]
+        }
+      ]
+    },
+    {
+      "name": "Royce weighs his options",
+      "time": "S3E10–12",
+      "major": false,
+      "tint": "#675844",
+      "note": "Royce tries to save the experiment. When the story breaks he wants Burrell to take the blame.",
+      "stops": ["City Hall"],
+      "refs": [0, 3],
+      "visits": [
+        {
+          "id": "royce/first",
+          "place": "City Hall",
+          "label": "Royce weighs his options",
+          "locator": "S3E10–12",
+          "note": "Royce tries to save the experiment. When the story breaks he wants Burrell to take the blame.",
+          "refs": [0, 3]
+        }
+      ]
+    },
+    {
+      "name": "B & B Enterprises",
+      "time": "S3E11",
+      "major": false,
+      "tint": "#675844",
+      "note": "Stringer is meeting his developer when Omar and Brother Mouzone come for him. They trap him upstairs and shoot him. The downtown block is estimated.",
+      "stops": ["Stringer’s building site"],
+      "refs": [0, 8],
+      "visits": [
+        {
+          "id": "stringer/first",
+          "place": "Stringer’s building site",
+          "label": "B & B Enterprises",
+          "locator": "S3E11",
+          "note": "Stringer is meeting his developer when Omar and Brother Mouzone come for him. They trap him upstairs and shoot him. The downtown block is estimated.",
+          "refs": [0, 8]
+        }
+      ]
+    }
+  ]
+}

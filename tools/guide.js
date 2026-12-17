@@ -195,7 +195,10 @@ function directory(works) {
     for (const w of bySubject[id]) {
       if (!records.has(w.id)) throw Error("Missing record in " + file + " for " + w.id);
       const kind = destination(w);
-      const open = kind ? `[${shown[kind]}](https://spincyc.github.io/mythograph/#work/${w.id})` : "—";
+      const reader = "https://spincyc.github.io/mythograph/#";
+      let open = kind ? `[${shown[kind]}](${reader}work/${w.id})` : "—";
+      // Earlier addresses for figures still open the figure. Link its map separately.
+      if (kind === "figure" && w.sheet) open += ` · [Atlas](${reader}${w.sheet})`;
       const basis = { register: "Records", notice: "Notices" }[w.basis] || "—";
       const data = [w.bible ? "bible/threads.json" : "plates/" + id + ".json", ...[figures.get(w.id) || []].flat().map(f => "figures/" + f.file)];
       const sources = [`[Record](../${file}#L${records.get(w.id)})`,

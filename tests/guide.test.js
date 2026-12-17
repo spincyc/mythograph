@@ -23,9 +23,9 @@ test("the public guides agree with the current release, including reviewed shelf
   const count = place => places.filter(p => p === place).length;
   assert.ok(next.readme.includes(`covers ${places.length} works in 32 subjects and 235 research groups. ${places.length - count(null)} have`));
   assert.ok(next.readme.includes(`${count("sheet")} on atlas sheets, ${count("figure")} in figures made for them, ${count("study")} in studies and ${count("bible")} in the Bible reader. The other ${count(null)} `));
-  assert.match(next.readme, /371 distinct selections.*781 local records/);
+  assert.match(next.readme, /376 distinct selections.*786 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
-  assert.match(next.readme, /\*\*8,959\*\*.*\*\*1,878\*\*.*\*\*30,408\*\*/);
+  assert.match(next.readme, /\*\*8,979\*\*.*\*\*1,887\*\*.*\*\*30,489\*\*/);
   assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);
   assert.match(next.readme, /173 itineraries and 425 shorter passage journeys/);
   assert.equal(next.representations.match(/^\| `/gm).length, 15);
@@ -54,6 +54,9 @@ test("the research index gives every work its record, notes and data, and links 
       const open = line.match(/\[([^\]]+)\]\(https:\/\/spincyc\.github\.io\/mythograph\/#work\/([\w-]+)\)/);
       const kind = { figure: "Figure", sheet: "Atlas", study: "Study", bible: "Bible" }[destination(work)];
       assert.deepEqual(open?.slice(1), kind && [kind, work.id], work.id);
+      if (kind === "Figure" && work.sheet) {
+        assert.ok(line.includes(`[Atlas](https://spincyc.github.io/mythograph/#${work.sheet})`), work.id);
+      }
       for (const [, file] of line.matchAll(/\]\(\.\.\/(data\/(?:plates|figures|bible)\/[^)]+)\)/g))
         assert.ok(fs.existsSync(path.join(__dirname, "..", file)), file);
     }

@@ -57,15 +57,23 @@
     const left = small ? 12 : 152, gutter = small ? 12 : 92, gap = small ? 3 : 5;
     const room = w - left - gutter - gap * (seasons.length - 1);
     const total = seasons.flat().length, count = seasons[wide - 1].length;
-    const share = small ? .6 : .46;
-    const sizes = seasons.flatMap((titles, s) => titles.map(() =>
-      s + 1 === wide ? share * room / count : (1 - share) * room / (total - count)));
-    for (const [e, n] of slices) if (n > 2) sizes[e] = Math.max(sizes[e], n * (small ? 10 : 17));
-    const scale = room / sizes.reduce((a, b) => a + b);
+    const share = small ? .6 : .34;
+    // Reserve enough width for consecutive badges in a single episode.
+    // Spread the other episodes over what remains of their share.
+    const sizes = Array(total).fill(0);
+    for (const [e, n] of slices) if (n > 2) sizes[e] = n * 17;
+    const start = seasons.slice(0, wide - 1).flat().length;
+    const enlarged = e => e >= start && e < start + count;
+    for (const big of [true, false]) {
+      const group = sizes.filter((_, e) => enlarged(e) === big);
+      const free = room * (big ? share : 1 - share) - group.reduce((a, b) => a + b, 0);
+      const step = free / group.filter(n => !n).length;
+      sizes.forEach((n, e) => { if (!n && enlarged(e) === big) sizes[e] = step; });
+    }
     const starts = [];
     let x = left;
     seasons.forEach((titles, s) => {
-      titles.forEach(() => { starts.push(x); x += sizes[starts.length - 1] * scale; });
+      titles.forEach(() => { starts.push(x); x += sizes[starts.length - 1]; });
       if (s < seasons.length - 1) x += gap;
     });
     const right = x;
@@ -73,12 +81,12 @@
       if (t >= total) return right;
       const e = Math.floor(t);
       // A bar that ends with an episode stops short of the gap after it.
-      if (closing && e === t) return starts[e - 1] + sizes[e - 1] * scale;
-      return starts[e] + (t - e) * sizes[e] * scale;
+      if (closing && e === t) return starts[e - 1] + sizes[e - 1];
+      return starts[e] + (t - e) * sizes[e];
     };
 
     let ink = "", first = 0;
-    const top = small ? 62 : 64, lane = small ? 22 : 23, bar = small ? 18 : 19;
+    const top = small ? 62 : 64, laneHeight = small ? 22 : 23, bar = small ? 18 : 19;
     let y = top, body = "";
     const line = [];
     groups.forEach(([group, posts], g) => {
@@ -89,32 +97,66 @@
         const lanes = [];
         for (const t of terms) {
           const [a, b] = spans.get(t);
-          let k = lanes.findIndex(end => end <= a + .01);
-          if (k < 0) k = lanes.length;
-          lanes[k] = b;
-          t.lane = k;
+          let lane = lanes.find(l => l.at(-1).end <= a + .01);
+          if (!lane) { lane = []; lanes.push(lane); }
+          const x0 = place(a), x1 = Math.max(x0 + 4, place(b, true));
+          const name = short[t.label], badge = t.how !== "holds";
+          const inner = x1 - x0 - (badge ? 18 : 10);
+          const size = [small ? 11.5 : 12, 10.5].find(n => name.length * n * .61 <= inner);
+          lane.push({ t, end: b, x0, x1, name, badge, size });
         }
+
+        // Try the space after the badge. At a handover reserve a line above
+        // this lane, packing its names from the right so the finale still fits.
         if (small) y += 15;
-        const height = lanes.length * lane, on = chosen.seat === seat;
-        const base = y + height / 2 - 1;
+        let height = 0;
+        for (const track of lanes) {
+          let edge = w - 6;
+          for (let j = track.length - 1; j >= 0; --j) {
+            const m = track[j];
+            if (m.size) continue;
+            const width = m.name.length * 7, after = m.x1 + (m.badge ? 10 : 5);
+            if (after + width <= (track[j + 1]?.x0 ?? w) - 4) m.after = after;
+            else {
+              m.centre = (m.x0 + m.x1) / 2;
+              m.above = Math.min(m.centre, edge - width / 2);
+              edge = m.above - width / 2 - 3;
+            }
+          }
+          const above = track.filter(m => m.above !== undefined);
+          if (above.length) height += 18;
+          edge = left;
+          for (const m of above) {
+            const half = m.name.length * 3.5;
+            m.above = Math.max(edge + half, m.above);
+            edge = m.above + half + 3;
+          }
+          const badges = track.filter(m => m.badge);
+          for (const m of track) m.y = y + height;
+          // In compressed seasons the ends of two short terms can be
+          // closer than the diameter of a badge. Keep both symbols visible.
+          badges.forEach((m, j) => {
+            const before = badges[j - 1]?.x1 ?? -Infinity, next = badges[j + 1]?.x1 ?? Infinity;
+            line.push([m.x1 - 1, m.y + bar / 2, m.t.how, m.t === chosen, Math.min(1, (m.x1 - before) / 15, (next - m.x1) / 15)]);
+          });
+          height += laneHeight;
+        }
+        const on = chosen.seat === seat;
+        const base = (lanes[0][0].y + lanes.at(-1)[0].y + bar) / 2;
         body += small ? text(12, y - 3, seat, 12.5, pine, 220, "start", on)
           : text(14, base + 4, seat, 13, pine, 160, "start", on);
-        // The last holder can be too brief to label inside the bar.
-        const heir = terms.find(t => t.how === "holds");
-        if (small && heir) body += text(w - 12, y - 3, "ends with " + short[heir.label], 11, teal, 190, "end");
-        body += path(`M${left} ${y + bar / 2}H${right}`, rule, 1.5, 'stroke-dasharray="1.5 4"');
-        for (const t of terms) {
-          const [a, b] = spans.get(t), x0 = place(a), x1 = Math.max(x0 + 4, place(b, true));
-          const y0 = y + t.lane * lane, picked = t === chosen, same = t.label === chosen.label;
-          const badge = t.how === "holds" ? 0 : 8;
-          const name = short[t.label], inner = x1 - x0 - badge - 10;
-          const size = [small ? 11.5 : 12, 10.5].find(n => name.length * n * .58 <= inner);
+        body += path(`M${left} ${lanes[0][0].y + bar / 2}H${right}`, rule, 1.5, 'stroke-dasharray="1.5 4"');
+        for (const { t, x0, x1, y: y0, name, size, after, above, centre } of lanes.flat()) {
+          const picked = t === chosen, same = t.label === chosen.label;
           let mark = rect(x0 - 2, y0 - 2, Math.max(14, x1 - x0 + 4), bar + 4, "transparent") +
             rect(x0 + 1, y0, Math.max(3, x1 - x0 - 2), bar, picked ? pine : same ? teal : tints[g], "none", 4);
-          if (size) mark += text(x0 + 9, y0 + bar / 2 + 4.2, name, size, picked || same ? light : pine, 200, "start", picked || same);
-          else if (!small && t.how === "holds") mark += text(x1 + 6, y0 + bar / 2 + 4.2, name, 12, pine, 120, "start", same);
+          if (size) mark += text(x0 + 9, y0 + bar / 2 + 4.2, name, size, same ? light : pine, 200, "start", same);
+          else if (after) mark += rect(after - 1, y0, name.length * 7, bar, light) +
+            text(after, y0 + bar / 2 + 4, name, 10.5, pine, 120, "start", same);
+          else mark += rect(above - name.length * 3.5, y0 - 17, name.length * 7, 12, light) +
+            path(`M${above} ${y0 - 6}L${centre} ${y0}`, teal, .8) +
+            mid(above, y0 - 8, name, 10.5, pine, 120, same);
           body += hit("power", rows, rows.indexOf(t), mark, picked);
-          if (badge) line.push([x1 - 1, y0 + bar / 2, t.how, picked]);
           if (picked) first = [x0, x1];
         }
         y += height + (small ? 5 : 6);
@@ -125,13 +167,13 @@
     // The grid sits behind the bars and the badges on top of them.
     let s = 0;
     for (const [k, titles] of seasons.entries()) {
-      const x0 = starts[s], x1 = starts[s + titles.length - 1] + sizes[s + titles.length - 1] * scale;
+      const x0 = starts[s], x1 = starts[s + titles.length - 1] + sizes[s + titles.length - 1];
       const big = k + 1 === wide;
       ink += rect(x0, top - 4, x1 - x0, bottom - top + 4, big ? "#f1ecdb" : "#f6f2e6") +
         mid((x0 + x1) / 2, top - (big ? 22 : 10), big ? "Season " + (k + 1) : "S" + (k + 1), big ? 13 : 12, big ? pine : teal, 200, big);
       if (big) titles.forEach((_, e) => {
-        const c = starts[s + e] + sizes[s + e] * scale / 2;
-        ink += mid(c, top - 9, e + 1, small ? 9.5 : 11, teal, 40);
+        const c = starts[s + e] + sizes[s + e] / 2;
+        ink += mid(c, top - 9, e + 1, Math.min(small ? 9.5 : 11, sizes[s + e] * .78), teal, 40);
         if (e) ink += path(`M${starts[s + e]} ${top - 4}V${bottom}`, "#e2dcc8", 1);
       });
       s += titles.length;
@@ -145,7 +187,8 @@
       left: path(`M${cx - 3.3} ${cy}h6.2m-2.6 -2.7l2.8 2.7 -2.8 2.7`, light, 1.4),
       closed: path(`M${cx - 3} ${cy}h6`, light, 1.9),
     }[how];
-    const caps = line.sort((a, b) => a[3] - b[3]).map(b => `<g pointer-events="none">${badge(...b)}</g>`).join("");
+    const caps = line.map(([x, y, how, picked, scale]) =>
+      `<g pointer-events="none" transform="translate(${x} ${y}) scale(${scale})">${badge(0, 0, how, picked)}</g>`).join("");
 
     let key = "", kx = small ? 20 : 22, ky = bottom + 18;
     for (const [how, label] of Object.entries(endings)) {

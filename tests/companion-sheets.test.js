@@ -25,7 +25,7 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
     "yggdrasil", "eddas-kin", "gilgamesh", "xibalba",
     "iran-turan", "heike", "obra-dinn", "rashomon",
     "lost", "lost-below", "outer-wilds", "twin-peaks",
-    "borges-labyrinths", "invisible-cities",
+    "borges-labyrinths", "invisible-cities", "wire-baltimore",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {

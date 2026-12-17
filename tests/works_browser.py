@@ -206,6 +206,7 @@ def check(browser, source, width):
         visit("#work/the-wire-season-5")
         expect(get("#volumeDetail h2")).to_have_text("Proposition Joe")
         expect(get("#volumeFigure")).to_contain_text("Season 5 enlarged")
+        expect(get("#volumeFigure [data-point] text")).to_have_count(33)
         get("#volumeSearch").fill("Daniels commissioner S5E10")
         get("#volumeSearch").press("Enter")
         expect(get("#volumeDetail")).to_contain_text("in the same episode")

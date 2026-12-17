@@ -1,0 +1,179 @@
+{
+  "title": "Season 2",
+  "unit": "season",
+  "limits": "The grain pier stands at Locust Point. The inset follows the Patapsco past the container docks to the Key Bridge. The terminal, ship and tide positions are estimated.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Wire_season_2",
+    "https://thewire.fandom.com/wiki/Ebb_Tide",
+    "https://thewire.fandom.com/wiki/Stray_Rounds",
+    "https://thewire.fandom.com/wiki/Port_in_a_Storm",
+    "https://thewire.fandom.com/wiki/Little_Johnny%27s"
+  ],
+  "routes": [
+    {
+      "name": "McNulty’s tides",
+      "time": "S2E1",
+      "major": true,
+      "tint": "#336078",
+      "note": "The county gets the body because it turns up east of the Key Bridge. McNulty works back from the tides and gives the case back to Rawls.",
+      "stops": ["East of the bridge", "West of the bridge", "Police headquarters"],
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "tides/first",
+          "place": "East of the bridge",
+          "label": "Found in county waters",
+          "locator": "S2E1",
+          "note": "McNulty finds a dead woman east of the bridge. Her exact position is estimated.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "tides/second",
+          "place": "West of the bridge",
+          "label": "The tide says west",
+          "locator": "S2E1",
+          "note": "McNulty calculates that she went in on the city side of the bridge. The spot is estimated.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "tides/third",
+          "place": "Police headquarters",
+          "label": "Back to Homicide",
+          "locator": "S2E1",
+          "note": "McNulty sends his report to the county police. Rawls and Landsman know just who has given them the case again.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Bodie’s guns",
+      "time": "S2E9",
+      "major": true,
+      "tint": "#336078",
+      "note": "A stray bullet kills a child in a West Baltimore shootout. Bodie throws the guns over the bridge. The bag lands on a passing barge.",
+      "stops": ["West-side corners", "Hanover Street Bridge"],
+      "refs": [0, 2],
+      "visits": [
+        {
+          "id": "guns/first",
+          "place": "West-side corners",
+          "label": "A stray round",
+          "locator": "S2E9",
+          "note": "Bodie’s crew fights over a corner. The West Baltimore block is estimated.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "guns/second",
+          "place": "Hanover Street Bridge",
+          "label": "The guns come back",
+          "locator": "S2E9",
+          "note": "Bodie wants to sink the evidence in the Middle Branch. Instead the police get the bag of guns.",
+          "refs": [0, 2]
+        }
+      ]
+    },
+    {
+      "name": "The can",
+      "time": "S2E1–3",
+      "major": true,
+      "tint": "#336078",
+      "note": "Beadie Russell finds thirteen dead women in a container. The detectives go to Philadelphia to question the crew.",
+      "stops": ["Container terminal", "Philadelphia"],
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "can/first",
+          "place": "Container terminal",
+          "label": "Thirteen in the can",
+          "locator": "S2E1",
+          "note": "A broken seal catches Russell’s eye. Inside she finds thirteen women who suffocated at sea. The terminal on the north shore is estimated.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "can/second",
+          "place": "Philadelphia",
+          "label": "The next port",
+          "locator": "S2E2–3",
+          "note": "The ship has gone on to Philadelphia. The arrow gives the estimated direction of the city.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Two windows",
+      "time": "S2E1–2",
+      "major": false,
+      "tint": "#336078",
+      "note": "Frank Sobotka’s stained glass goes in before Valchek can put up his own window. Valchek asks for a detail to investigate Frank. The parish in Canton is estimated.",
+      "stops": ["The church with two windows"],
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "windows/first",
+          "place": "The church with two windows",
+          "label": "Two windows",
+          "locator": "S2E1–2",
+          "note": "Frank Sobotka’s stained glass goes in before Valchek can put up his own window. Valchek asks for a detail to investigate Frank. The parish in Canton is estimated.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "The union’s last hope",
+      "time": "S2E1, S2E12",
+      "major": false,
+      "tint": "#336078",
+      "note": "Frank Sobotka smuggles for the Greek to pay for lobbying to reopen this pier. By the end of the season the city has broken ground for flats on it.",
+      "stops": ["The grain pier"],
+      "refs": [0, 1, 3],
+      "visits": [
+        {
+          "id": "pier/first",
+          "place": "The grain pier",
+          "label": "The union’s last hope",
+          "locator": "S2E1, S2E12",
+          "note": "Frank Sobotka smuggles for the Greek to pay for lobbying to reopen this pier. By the end of the season the city has broken ground for flats on it.",
+          "refs": [0, 1, 3]
+        }
+      ]
+    },
+    {
+      "name": "The Greeks",
+      "time": "S2E1",
+      "major": false,
+      "tint": "#336078",
+      "note": "Nick carries word between Frank and the Greeks. The Greek and Vondas meet their partners at Little Johnny’s, at 1912 South Clinton Street.",
+      "stops": ["Little Johnny’s"],
+      "refs": [0, 4, 1],
+      "visits": [
+        {
+          "id": "greeks/first",
+          "place": "Little Johnny’s",
+          "label": "The Greeks",
+          "locator": "S2E1",
+          "note": "Nick carries word between Frank and the Greeks. The Greek and Vondas meet their partners at Little Johnny’s, at 1912 South Clinton Street.",
+          "refs": [0, 4, 1]
+        }
+      ]
+    },
+    {
+      "name": "The men on the quay",
+      "time": "S2E12",
+      "major": false,
+      "tint": "#336078",
+      "note": "The dockers gather as a body comes out of the water. They recognise Frank Sobotka. The place in the harbour is estimated.",
+      "stops": ["Frank Sobotka"],
+      "refs": [0, 3],
+      "visits": [
+        {
+          "id": "frank/first",
+          "place": "Frank Sobotka",
+          "label": "The men on the quay",
+          "locator": "S2E12",
+          "note": "The dockers gather as a body comes out of the water. They recognise Frank Sobotka. The place in the harbour is estimated.",
+          "refs": [0, 3]
+        }
+      ]
+    }
+  ]
+}

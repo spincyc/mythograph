@@ -1,0 +1,115 @@
+{
+  "title": "Season 5",
+  "unit": "season",
+  "limits": "The newsroom stands on North Calvert Street. The route to City Hall follows the story through the institutions that repeat it. Joe’s house and Omar’s last stop are estimated.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Wire_season_5",
+    "https://thewire.fandom.com/wiki/The_Baltimore_Sun",
+    "https://community.middlebury.edu/~jmittell/The_Wire_5x10_-_-30-.pdf",
+    "https://thewire.fandom.com/wiki/Clarifications",
+    "https://thewire.fandom.com/wiki/Joseph_Stewart",
+    "https://thewire.fandom.com/wiki/Little_Johnny%27s"
+  ],
+  "routes": [
+    {
+      "name": "Templeton’s story",
+      "time": "S5E5–10",
+      "major": true,
+      "tint": "#474759",
+      "note": "Templeton makes up a call from the killer. Carcetti takes up the cause of homeless people. Back at the Sun, Gus wants to see the reporter’s notes.",
+      "stops": ["The Baltimore Sun", "City Hall", "The Baltimore Sun"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "templeton/first",
+          "place": "The Baltimore Sun",
+          "label": "In the newsroom",
+          "locator": "S5E5–7",
+          "note": "At 501 North Calvert Street, Templeton claims the killer called him. McNulty obliges with a second call.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "templeton/second",
+          "place": "City Hall",
+          "label": "A cause for the mayor",
+          "locator": "S5E6–7",
+          "note": "Carcetti has succeeded Royce at City Hall. He makes the killings a public argument for helping the homeless.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "templeton/third",
+          "place": "The Baltimore Sun",
+          "label": "An empty notebook",
+          "locator": "S5E10",
+          "note": "Templeton says his notes will bear him out. Alma tells Gus that the pad was blank.",
+          "refs": [0, 1, 2]
+        }
+      ]
+    },
+    {
+      "name": "Omar’s return",
+      "time": "S5E5–8",
+      "major": true,
+      "tint": "#474759",
+      "note": "Omar calls Marlo out in the street. A boy follows him into the store and shoots him.",
+      "stops": ["Marlo’s corners", "The corner store"],
+      "refs": [0, 3],
+      "visits": [
+        {
+          "id": "omar/first",
+          "place": "Marlo’s corners",
+          "label": "Looking for Marlo",
+          "locator": "S5E5–8",
+          "note": "Omar takes the fight to Marlo’s crews. Their West Baltimore corners are estimated.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "omar/second",
+          "place": "The corner store",
+          "label": "A pack of cigarettes",
+          "locator": "S5E8",
+          "note": "Omar barely looks at Kenard when the boy walks in. Kenard shoots him at the counter. The block is estimated.",
+          "refs": [0, 3]
+        }
+      ]
+    },
+    {
+      "name": "Joe at home",
+      "time": "S5E4",
+      "major": false,
+      "tint": "#474759",
+      "note": "Chris shoots Proposition Joe in his front room while Marlo watches. His house on the east side is estimated.",
+      "stops": ["Proposition Joe’s house"],
+      "refs": [0, 4],
+      "visits": [
+        {
+          "id": "joe/first",
+          "place": "Proposition Joe’s house",
+          "label": "Joe at home",
+          "locator": "S5E4",
+          "note": "Chris shoots Proposition Joe in his front room while Marlo watches. His house on the east side is estimated.",
+          "refs": [0, 4]
+        }
+      ]
+    },
+    {
+      "name": "A new bargain",
+      "time": "S5E10",
+      "major": false,
+      "tint": "#474759",
+      "note": "Slim Charles and Fat Face Rick sit down with Vondas. The Greek still has customers at Little Johnny’s.",
+      "stops": ["Little Johnny’s"],
+      "refs": [0, 5, 2],
+      "visits": [
+        {
+          "id": "diner/first",
+          "place": "Little Johnny’s",
+          "label": "A new bargain",
+          "locator": "S5E10",
+          "note": "Slim Charles and Fat Face Rick sit down with Vondas. The Greek still has customers at Little Johnny’s.",
+          "refs": [0, 5, 2]
+        }
+      ]
+    }
+  ]
+}

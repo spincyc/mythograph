@@ -160,14 +160,13 @@ test("--work builds one work with what was drawn for it, and refuses a work with
   for (const [id, figure, sheet] of [
     ["war-and-peace", "war-and-peace", "war-and-peace-roads"],
     ["burnt-njal", "burnt-njal", "njal-burning"],
+    ["the-wire-season-3", "the-wire", "wire-baltimore"],
   ]) {
     const work = select(id);
     assert.deepEqual(work.worlds.map(w => w.id), [sheet], id);
     assert.deepEqual(work.offered.entries.map(e => e.id), [figure], id);
     assert.ok(work.offered.figures[figure].works[id], id);
   }
-  const season = select("the-wire-season-3");
-  assert.deepEqual(season.offered.entries.map(e => e.id), ["the-wire"]);
   assert.throws(() => select("tale-of-genji"), /Nothing is drawn for tale-of-genji/);
   assert.throws(() => select("missing-work"), /Unknown work/);
   assert.equal(library({ ids: ["piranesi"], vectorOnly: true }).offered, undefined);
