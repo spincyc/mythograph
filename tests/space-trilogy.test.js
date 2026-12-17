@@ -1,4 +1,4 @@
-const { test } = require("node:test");
+const { describe, test } = require("node:test");
 const assert = require("node:assert/strict");
 const { renderThumbSVG, plateLimit } = require("../tools/build");
 const { lintCanon } = require("../tools/lint-canon");
@@ -73,5 +73,37 @@ test("Every scene and comparison points into the appropriate novel", () => {
       r.stops.slice(1).forEach((to, j) =>
         assert.ok(sky.passages.some(p => p.from === r.stops[j] && p.to === to)));
     }
+  });
+});
+
+describe("The Dark Tower · an unnumbered fragment", () => {
+  const [tower] = require("./companion")("space-trilogy", "space-trilogy-dark-tower");
+  const { loadReader, checkRoute } = require("./reader-route");
+  const argument = byId(tower.geography.spec);
+
+  test("Orfieu’s chair requires the very particles that the traveller would bring along", () => {
+    for (const id of ["carried", "occupied"]) {
+      assert.equal(argument[id].shape, "diamond");
+      const claim = argument[id + "-claim"];
+      assert.deepEqual([claim.from, claim.to, claim.line], [id, "collision", "dashed"]);
+    }
+    assert.match(argument.collision.note, /same particles.*nose and the chair.*3000/);
+    assert.match(argument.supply.note, /MacPhee.*Earth fast enough/);
+    checkRoute(loadReader(), tower, "#space-trilogy-dark-tower?item=collision", "collision");
+  });
+
+  test("Ransom names a proposed instrument within the six-page excerpt", () => {
+    assert.equal(tower.books.length, 1);
+    assert.match(tower.books[0].limits, /pp. 1–6 only/);
+    assert.deepEqual(tower.books[0].routes, []);
+    assert.match(argument.chronoscope.note, /Ransom.*watching another time/);
+    assert.match(argument.mystics.note, /outside time altogether/);
+    for (const m of Object.values(argument)) {
+      assert.match(m.locator, /^HarperOne · I · pp?\. [1-6](–[1-6])?$/);
+      assert.deepEqual(m.refs, [0]);
+      assert.deepEqual(m.books, [tower.books[0].title]);
+    }
+    assert.ok(Buffer.byteLength(renderThumbSVG(tower)) < plateLimit(tower));
+    checkRoute(loadReader(), tower, "#space-trilogy-dark-tower?item=chronoscope", "chronoscope");
   });
 });

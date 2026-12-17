@@ -1,5 +1,5 @@
-// node tools/generators/space-trilogy.js [data/space-trilogy[-timeline|-signs]]
-// The completed novels only. The fourth orbit meets the foreground at its
+// node tools/generators/space-trilogy.js [data/space-trilogy[-timeline|-signs|-dark-tower]]
+// Three completed novels and a separate fragment. The fourth orbit meets the foreground at its
 // tangent, following the description of the stone at Meldilorn in XVII.
 const fs = require("node:fs");
 const path = require("node:path");
@@ -403,6 +403,150 @@ function signs() {
   };
 }
 
+// Only the opening dispute, preserved separately from the three novels.
+// The two diamonds stand for the same matter under Orfieu’s supposition.
+function darkTower() {
+  const book = records.find(w => w.id === "lewis-the-dark-tower");
+  const excerpt = ["https://www.christianbook.com/the-dark-tower-c-s-lewis/9780062643537/pd/643537"];
+  const spec = [];
+  const add = m => spec.push({ ...m, books: [book.title] });
+  const fact = (id, name, pages, note) =>
+    ({ id, name, locator: "HarperOne · I · " + pages, note, refs: [0] });
+  const draw = (paths, tint, weight, extra = {}) => add({
+    mark: "shape", path: paths.map(pts => "M" + pts.map(p => p.map(round).join(" ")).join("L")).join(""),
+    tint, weight, ...extra,
+  });
+  const close = pts => [...pts, pts[0]];
+  const oval = (x, y, rx, ry = rx) => close(ring(x, y, rx, ry, 60));
+  const words = (at, text, size, tint, style = "label") => add({ mark: "text", at, text, size, tint, style });
+  const heading = (x, y, title, tint, info) =>
+    add({ mark: "card", box: [x - 202, y - 26, 404, 52], title, size: 32, tint, shape: "plain", ...info });
+  const copper = "red", blue = "blue", brass = "gold", sea = "teal";
+  const nose = [425, 386], seat = [975, 386];
+  words([255, 66], "The narrator · p. 3", 19, copper, "heading");
+  heading(255, 109, "Bring your own body", copper,
+    fact("carry", "The traveller’s answer", "pp. 1–3",
+      "In the study, Orfieu asks where the particles of a living body might be five centuries hence. The narrator sees no need for a body waiting at the destination. Why can’t he take his own with him?"));
+  words([1145, 66], "Orfieu · p. 3", 19, blue, "heading");
+  heading(1145, 109, "Suppose there’s a chair", blue,
+    fact("chair", "Orfieu’s chair", "p. 3",
+      "Imagine that in the year 3000 some of the material in the narrator’s nose belongs to a chair. Orfieu needs only the possibility. Nobody has seen that chair."));
+
+  // An imagined profile. The bridge of the nose comes to the left diamond.
+  const profile = [[105, 566], [165, 527], [160, 473], [120, 412], [98, 348], [104, 270],
+    [129, 224], [200, 181], [281, 168], [340, 188], [375, 231], [389, 277], [384, 304],
+    [389, 320], [409, 356], nose, [407, 397], [389, 402], [390, 420], [399, 435],
+    [382, 445], [392, 457], [384, 475], [391, 499], [374, 518], [325, 519], [290, 513],
+    [278, 538], [284, 566]];
+  draw([close(smooth(profile, 7))], copper, 3.6, { fill: "orange",
+    ...fact("nose", "The tip of a nose", "p. 3",
+      "The narrator objects that the matter in his nose keeps changing. Orfieu grants that point. The nose would still have to be made of something on arrival.") });
+  const hair = [[162, 470], [127, 435], [98, 392], [80, 330], [94, 255], [122, 210],
+    [196, 165], [290, 157], [349, 179], [368, 208], [291, 212], [248, 262], [232, 302],
+    [236, 356], [213, 362], [188, 344], [163, 364], [176, 421]];
+  draw([close(smooth(hair, 9, true))], copper, 2.4, { fill: copper });
+  draw(times(9, i => smooth([[116 + 8 * i, 395 - 9 * i], [98 + i * 12, 320 - 5 * i],
+    [119 + i * 14, 246 - 3 * i], [180 + i * 13, 198], [242 + i * 11, 173 + i * 3]], 9)), copper, 1.5);
+  draw([
+    smooth([[210, 369], [196, 345], [166, 351], [159, 384], [177, 416], [202, 420], [210, 403]]),
+    smooth([[174, 379], [181, 364], [198, 373], [186, 394], [194, 400]]),
+    smooth([[294, 302], [330, 283], [359, 289], [376, 299]]),
+    smooth([[307, 324], [337, 310], [358, 312], [372, 319], [350, 332], [318, 327]]),
+    smooth([[320, 339], [344, 342], [361, 335]]),
+    smooth([[361, 380], [354, 391], [366, 403], [389, 402]]),
+    smooth([[369, 397], [376, 393], [388, 396]]),
+    smooth([[343, 448], [360, 444], [373, 446], [386, 444]]),
+    smooth([[213, 456], [244, 490], [290, 513]]),
+    smooth([[181, 516], [228, 538], [258, 563]]),
+  ], copper, 2.5);
+  draw([oval(351, 321, 6, 8)], copper, 5, { fill: copper });
+  draw(times(9, i => [[222 + i * 6, 478 + 5 * i], [195 + i * 6, 510 + 4 * i]]), copper, 1.3);
+
+  // A turned chair, with the front corner of the seat on the other diamond.
+  const leg = (x, y, length) => {
+    const edge = [[13, 0], [13, 18], [8, 31], [14, 45], [14, 56], [9, 67], [6, length - 25],
+      [11, length - 10], [9, length]];
+    const side = sign => edge.map(([a, b]) => [x + a * sign, y + b]);
+    return close([...side(1), ...side(-1).reverse()]);
+  };
+  draw([leg(1225, 337, 157), leg(1046, 348, 144), close(box(1050, 459, 168, 10)),
+    close([[990, 509], [1050, 462], [1050, 473], [990, 522]])], blue, 2.5, { fill: blue });
+  const post = (x, y) => close([[x - 10, y], [x + 10, y], [x - 24, y + 155], [x - 44, y + 155]]);
+  draw([post(1095, 178), post(1290, 178), oval(1095, 168, 14), oval(1290, 168, 14),
+    ...times(6, i => close([[1114 + i * 28, 205], [1123 + i * 28, 205],
+      [1099 + i * 28, 314], [1090 + i * 28, 314]]))], blue, 2.8, { fill: blue });
+  const rail = h => smooth([[1089, h], [1143, h - 8], [1194, h - 15], [1240, h - 8], [1283, h]], 10);
+  draw([close([...rail(194), ...rail(225).reverse()]), close(box(1053, 314, 210, 18)),
+    close(box(987, 502, 200, 10)), close([[1187, 506], [1228, 462], [1232, 471], [1187, 517]]),
+    leg(992, 401, 165), leg(1180, 401, 165)], blue, 2.8, { fill: blue });
+  draw([rail(207), rail(214), ...[992, 1180].flatMap(x => [447, 454, 469, 542].map(y => [[x - 8, y], [x + 8, y]]))], blue, 1.5);
+  draw([close([seat, [1041, 333], [1266, 333], [1266, 353], [1200, 407], [975, 407]])],
+    blue, 3.8, { fill: blue, ...fact("seat", "An occupied place", "pp. 3–4",
+      "Scudamour compares the universe to a college after you have left. All the rooms are occupied again, this time by other people.") });
+  draw([[[975, 386], [1200, 386], [1266, 333]], [[1200, 386], [1200, 407]],
+    ...times(5, i => [[1012 + i * 38, 386], [1078 + i * 38, 333]])], blue, 1.7);
+
+  // Both claims are conditional. Neither arm of the argument is a journey.
+  const centre = [700, 386], radius = 162;
+  draw([oval(...centre, radius), oval(...centre, radius - 9)], copper, 3, { fill: "paper",
+    ...fact("collision", "Two places at once?", "p. 3",
+      "In Orfieu’s example the same particles would have to occupy the traveller’s nose and the chair at the same moment in 3000. His argument depends on ruling out that double use.") });
+  const polar = (r, a) => arc(...centre, r, r, a, a, 1)[0];
+  draw(times(48, i => [polar(radius + 5, i * 7.5), polar(radius + (i % 4 ? 9 : 19), i * 7.5)]), brass, 2);
+  words([700, 307], "The year 3000", 18, brass, "heading");
+  words([700, 372], "One particle", 41, copper);
+  words([700, 425], "Two places?", 41, copper);
+  draw([close([[685, 469], [700, 455], [715, 469], [700, 483]])], copper, 2.5, { fill: copper });
+  for (const [point, id, name, note] of [
+    [nose, "carried", "In the nose", "Taking the present body along would carry its particles into the year 3000."],
+    [seat, "occupied", "In the chair", "By hypothesis, those very particles already form part of the chair in 3000."],
+  ]) {
+    add({ mark: "dot", shape: "diamond", tint: copper, at: point, r: 15, ...fact(id, name, "p. 3", note) });
+    add({ mark: "link", from: id, to: "collision", tint: copper, weight: 3.2, line: "dashed",
+      ...fact(id + "-claim", undefined, "p. 3", note) });
+  }
+  words([255, 616], "The nose needs particles even in 3000.", 23, copper, "caption");
+  words([1145, 616], "The chair needs those very particles.", 23, blue, "caption");
+  heading(700, 597, "Could more matter arrive?", brass,
+    fact("supply", "MacPhee’s challenge", "p. 4",
+      "MacPhee questions the assumption that no new matter enters the universe. Orfieu narrows the claim to the supply reaching Earth fast enough and in just the right arrangement for the journey."));
+  words([700, 644], "MacPhee · p. 4", 17, brass, "heading");
+  draw([[[55, 671], [1345, 671]]], brass, 1.5);
+
+  // The telescope is Orfieu’s analogy. No chronoscope has yet been shown.
+  const rotate = points => turned(points, -23, 700, 794);
+  const tube = (x, y, w, h) => rotate(close(box(x, y, w, h)));
+  draw([tube(520, 783, 26, 22), tube(560, 773, 71, 42), tube(647, 761, 148, 66),
+    tube(508, 777, 12, 34), tube(546, 769, 14, 50), tube(631, 756, 16, 76), tube(795, 754, 17, 80)],
+    sea, 3, { fill: sea, ...fact("telescope", "The astronomer stays on Earth", "p. 5",
+      "To see the stars an observer need never go there. Orfieu wants an instrument that will let him look at another time in much the same way.") });
+  draw([tube(656, 770, 130, 6), tube(569, 781, 54, 4)], sea, 1.6, { fill: "paper" });
+  draw([rotate([[825, 794], [890, 794]])], brass, 2.4, { line: "dotted" });
+  draw([close(times(16, i => {
+    const r = i % 2 ? 5 : i % 4 ? 13 : 23;
+    return arc(900, 709, r, r, i * 22.5, i * 22.5, 1)[0];
+  }))], brass, 2.3, { fill: brass });
+  words([263, 751], "Ransom · p. 5", 19, sea, "heading");
+  heading(263, 803, "A chronoscope", sea,
+    fact("chronoscope", "Ransom finds a name", "p. 5",
+      "Ransom supplies the word for Orfieu’s proposal. The conversation has turned from carrying a body through time to watching another time from here."));
+  words([263, 858], "Look elsewhere in time from here.", 23, sea, "caption");
+  words([1145, 751], "Orfieu · pp. 5–6", 19, sea, "heading");
+  heading(1145, 803, "A false start", sea,
+    fact("mystics", "Why set mysticism aside?", "pp. 5–6",
+      "Orfieu says he first investigated the accounts of mystics. He concluded that their experience would take him outside time altogether. He wanted to see a different time."));
+  words([1145, 858], "The mystic leaves time altogether.", 23, sea, "caption");
+  return {
+    ...common, id: group + "-dark-tower", title: "The Dark Tower", author: book.author,
+    name: "A nose and a chair", sources: excerpt,
+    geography: { chart: "diagram", archetype: "board", cartouche: [700, 107],
+      subtitle: "HarperOne excerpt · Chapter I · pp. 1–6", spec },
+    note: "How could a chair in the year 3000 stop a time traveller? Follow the diamonds to see where Orfieu’s argument puts the same matter twice. Dashes mark his supposition. The profile, chair and telescope illustrate the argument. This excerpt ends before the demonstration.",
+    books: [{ title: book.title, sources: excerpt, routes: [],
+      limits: "HarperOne 2017, chapter I, pp. 1–6 only. The unfinished fragment has no established place in the trilogy." }],
+  };
+}
+
 // writeSheet checks literal coordinates. Intern shared places afterwards,
 // including the same vertices when a visible trail repeats a journey leg.
 function emit(sheet) {
@@ -425,6 +569,7 @@ function emit(sheet) {
   if (bytes >= limit) throw Error(sheet.id + " exceeds its thumbnail budget");
   console.log(sheet.id, bytes, "/", limit);
 }
-const build = { [group]: worlds, [group + "-timeline"]: chronology, [group + "-signs"]: signs };
+const build = { [group]: worlds, [group + "-timeline"]: chronology, [group + "-signs"]: signs,
+  [group + "-dark-tower"]: darkTower };
 if (process.argv[2]) emit(build[path.basename(process.argv[2])]());
 else for (const make of Object.values(build)) emit(make());
