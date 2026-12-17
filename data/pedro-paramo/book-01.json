@@ -1,0 +1,101 @@
+{
+  "title": "Pedro Páramo",
+  "sources": [
+    "https://robertosuazo.com/wp-content/uploads/2024/09/pedro-paramo-by-juan-rulfo.pdf",
+    "https://groveatlantic.com/book/pedro-paramo/"
+  ],
+  "limits": "Pages follow the Spanish CEIA copy. Weatherford’s translation supplies a second reading of the descent only. The guide’s claim of kinship reaches Dorotea through Juan. Whether the guide is Abundio Martínez remains open.",
+  "routes": [
+    {
+      "name": "Juan Preciado",
+      "major": true,
+      "refs": [0, 1],
+      "stops": [
+        "Los Encuentros", "Descent to Comala", "Comala", "Eduviges’s house", "Street of echoes", "Donis’s house",
+        "Plaza", "Shared grave"
+      ],
+      "visits": [
+        {
+          "id": "juan/meeting",
+          "place": "Los Encuentros",
+          "label": "The crossing",
+          "note": "Juan has already begun describing the descent when he remembers meeting the muleteer at the crossing. He waits there before he follows the man downhill.",
+          "locator": "CEIA · pp. 1–3",
+          "refs": [0]
+        },
+        {
+          "id": "juan/kin",
+          "place": "Descent to Comala",
+          "label": "A father in common",
+          "note": "The muleteer slows. Their shoulders nearly touch when he tells Juan that Pedro is his father too. Only then do the crows call overhead.",
+          "locator": "CEIA · pp. 2–3 · Weatherford, opening",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=kinship" }
+          ]
+        },
+        {
+          "id": "juan/town",
+          "place": "Comala",
+          "label": "A name half heard",
+          "note": "The guide names a roadrunner when Juan means the empty town. He says Pedro died years ago. As they part, Juan catches the name Abundio but misses the surname.",
+          "locator": "CEIA · pp. 4–7",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=first-name" }
+          ]
+        },
+        {
+          "id": "juan/lodging",
+          "place": "Eduviges’s house",
+          "label": "The man she knew",
+          "note": "Juan follows the sound of the river to the house by the bridge. Eduviges remembers an Abundio who went deaf and whom she believes dead. Juan says his guide could hear. A cry later fills his room.",
+          "locator": "CEIA · pp. 6–8, 13, 28–29",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=doubt" }
+          ]
+        },
+        {
+          "id": "juan/echoes",
+          "place": "Street of echoes",
+          "label": "A town that answers",
+          "note": "Damiana suggests a trapped echo from Aldrete’s hanging. When they cross Comala, she describes sounds that outlive their makers. Juan goes on hearing voices he cannot place.",
+          "locator": "CEIA · pp. 28–29, 36–41",
+          "refs": [0]
+        },
+        {
+          "id": "juan/shelter",
+          "place": "Donis’s house",
+          "label": "Under half a roof",
+          "note": "Donis and his sister take Juan in. The roads she names offer possible departures. Juan says that when he goes outside, he is looking for air.",
+          "locator": "CEIA · pp. 42–43, 46–47, 53–54",
+          "refs": [0]
+        },
+        {
+          "id": "juan/plaza",
+          "place": "Plaza",
+          "label": "A crowd out of sight",
+          "note": "Dorotea remembers finding Juan here in the morning with Donis. Juan then remembers the pillar and the noise of a market in an empty square. He hears a plea for prayers.",
+          "locator": "CEIA · pp. 54–55",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=found" }
+          ]
+        },
+        {
+          "id": "juan/grave",
+          "place": "Shared grave",
+          "label": "Dorotea hears Juan",
+          "note": "Dorotea questions suffocation. Juan blames the murmurs and reminds her he began by telling her why he came. She died after Juan and says she fits in the hollow of his arms.",
+          "locator": "CEIA · pp. 54–56",
+          "refs": [0],
+          "links": [
+            { "label": "Follow the voices", "hash": "#pedro-paramo-testimony?item=retelling" }
+          ]
+        }
+      ],
+      "note": "CEIA pp. 1–8, 13, 28–29, 36–43, 53–56. The path follows Juan’s steps as he remembers them. His last stop is where he tells the story."
+    }
+  ]
+}

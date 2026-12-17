@@ -1,0 +1,365 @@
+{
+  "chart": "diagram",
+  "note": "Read left to right in order of disclosure. Select the muleteer’s voice to follow the second telling underground. At the house Juan repeats the name for Eduviges. Compare the two readings of Abundio separately from Dorotea’s correction.",
+  "sources": [
+    "https://robertosuazo.com/wp-content/uploads/2024/09/pedro-paramo-by-juan-rulfo.pdf",
+    "https://groveatlantic.com/book/pedro-paramo/"
+  ],
+  "archetype": "testimony",
+  "kicker": "Pedro Páramo · Voices in Comala",
+  "edition": "Juan Rulfo · Biblioteca Estudiantil CEIA",
+  "subtitle": "Juan listens above, Dorotea below",
+  "spec": {
+    "work": "Pedro Páramo",
+    "title": "Who heard the muleteer?",
+    "propositions": [
+      {
+        "id": "father",
+        "key": "kinship",
+        "label": "One father?",
+        "summary": "The muleteer’s claim reaches Juan on the road. Dorotea hears Juan’s account below ground. CEIA pp. 3, 54–56.",
+        "locator": "CEIA · pp. 3, 54–56",
+        "refs": [0]
+      },
+      {
+        "id": "identity",
+        "key": "name",
+        "label": "One Abundio?",
+        "summary": "Juan catches a first name. The reader learns the surname Martínez at the shop. CEIA pp. 6–7, 13, 110.",
+        "locator": "CEIA · pp. 6–7, 13, 110",
+        "refs": [0]
+      },
+      {
+        "id": "cause",
+        "key": "death",
+        "label": "What killed Juan?",
+        "summary": "Dorotea reminds Juan where she found him. He revises his account of the last moments of his life. CEIA pp. 53–55.",
+        "locator": "CEIA · pp. 53–55",
+        "refs": [0]
+      }
+    ],
+    "carriers": [
+      {
+        "id": "road",
+        "label": "The muleteer speaks",
+        "medium": "Road to Comala",
+        "contentKey": "kinship",
+        "color": "#325061",
+        "locator": "CEIA · pp. 2–3 · Weatherford, opening",
+        "refs": [0, 1],
+        "note": "The guide slows down until Juan draws level. He claims Pedro as his father too. The crows call as soon as he says it."
+      },
+      {
+        "id": "grave",
+        "label": "Juan tells the story",
+        "medium": "The shared grave",
+        "contentKey": "kinship",
+        "derivedFrom": "road",
+        "color": "#973f30",
+        "locator": "CEIA · pp. 1, 3, 54–56",
+        "refs": [0],
+        "note": "Dorotea asks what brought him here. Juan reminds her that he began with his search for his father. The answer takes her all the way back to the opening."
+      },
+      {
+        "id": "parting",
+        "label": "Abundio",
+        "medium": "Parting in Comala",
+        "contentKey": "name",
+        "locator": "CEIA · pp. 6–7",
+        "refs": [0],
+        "note": "Juan can still make out a first name as the muleteer goes on. The surname escapes him."
+      },
+      {
+        "id": "told",
+        "label": "Juan names his guide",
+        "medium": "House by the bridge",
+        "contentKey": "name",
+        "derivedFrom": "parting",
+        "locator": "CEIA · p. 13",
+        "refs": [0],
+        "note": "Eduviges hears the first name from Juan when he explains how he came to her house."
+      },
+      {
+        "id": "memory",
+        "label": "Eduviges objects",
+        "medium": "House by the bridge",
+        "contentKey": "name",
+        "locator": "CEIA · p. 13",
+        "refs": [0],
+        "note": "The man she remembers went deaf. When Juan says the guide could hear, Eduviges decides he must be someone else."
+      },
+      {
+        "id": "square",
+        "label": "The empty plaza",
+        "medium": "Two accounts below",
+        "contentKey": "death",
+        "locator": "CEIA · pp. 54–55",
+        "refs": [0],
+        "note": "Dorotea and Donis could carry and bury Juan. Where did they find the strength if there was no air? Juan recalls the murmurs."
+      },
+      {
+        "id": "door",
+        "label": "Abundio Martínez",
+        "medium": "Shop and estate gate",
+        "contentKey": "name",
+        "locator": "CEIA · pp. 110–115",
+        "refs": [0],
+        "note": "The customer at the shop asks for burial money at Pedro’s door. He hears Damiana crying out but cannot tell what she says. Pedro falls after the men lead Martínez away."
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "juan",
+        "name": "Juan Preciado",
+        "locator": "CEIA · pp. 1–7, 54–55",
+        "refs": [0],
+        "note": "The son who goes to find Pedro becomes the teller of the journey. CEIA pp. 1–7, 54–55."
+      },
+      {
+        "id": "eduviges",
+        "name": "Eduviges Dyada",
+        "locator": "CEIA · p. 13",
+        "refs": [0],
+        "note": "Juan tells her the name Abundio. She recalls a deaf man who used to send travellers to her house. CEIA p. 13."
+      },
+      {
+        "id": "dorotea",
+        "name": "Dorotea",
+        "locator": "CEIA · pp. 54–56",
+        "refs": [0],
+        "note": "She helped bury Juan before she died. She hears about his journey from inside the grave they share. CEIA pp. 54–56."
+      },
+      {
+        "id": "martinez",
+        "name": "Abundio Martínez",
+        "locator": "CEIA · pp. 110–113",
+        "refs": [0],
+        "note": "Inés raises her voice at the shop because Martínez is deaf. At Pedro’s door, a cry reaches him without its meaning. CEIA pp. 110–113."
+      }
+    ],
+    "actions": [
+      {
+        "id": "kinship",
+        "order": 1,
+        "actor": "Juan Preciado",
+        "carrier": "road",
+        "kind": "hear",
+        "claim": "The muleteer tells Juan that Pedro is his father too.",
+        "locator": "CEIA · p. 3 · Weatherford, opening",
+        "refs": [0, 1],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "first-name",
+        "order": 2,
+        "actor": "Juan Preciado",
+        "carrier": "parting",
+        "kind": "hear",
+        "claim": "Juan catches only the first name, Abundio.",
+        "locator": "CEIA · pp. 6–7",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "recommendation",
+        "order": 3,
+        "actor": "Eduviges Dyada",
+        "carrier": "told",
+        "kind": "hear",
+        "claim": "Juan tells Eduviges that a muleteer named Abundio sent him to her.",
+        "locator": "CEIA · p. 13",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "doubt",
+        "order": 4,
+        "actor": "Eduviges Dyada",
+        "carrier": "memory",
+        "kind": "report",
+        "claim": "Eduviges thinks the Abundio she knew must be dead. Juan’s guide could hear.",
+        "locator": "CEIA · p. 13",
+        "refs": [0],
+        "evidence": "disputed",
+        "transmission": "hearsay"
+      },
+      {
+        "id": "retelling",
+        "order": 5,
+        "actor": "Dorotea",
+        "carrier": "grave",
+        "kind": "hear",
+        "claim": "Dorotea hears Juan’s story in their grave. She asks if he really died for lack of air.",
+        "locator": "CEIA · pp. 54–56",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "found",
+        "order": 6,
+        "actor": "Dorotea",
+        "carrier": "square",
+        "kind": "report",
+        "claim": "Dorotea tells Juan she found him far from the house and helped Donis carry him.",
+        "locator": "CEIA · pp. 54–55",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "murmurs",
+        "order": 7,
+        "actor": "Dorotea",
+        "carrier": "square",
+        "kind": "hear",
+        "claim": "Juan blames the murmurs. He reminds her that he began by telling her about his father.",
+        "locator": "CEIA · pp. 54–55",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "appeal",
+        "order": 8,
+        "actor": "Abundio Martínez",
+        "carrier": "door",
+        "kind": "report",
+        "claim": "Abundio Martínez tells Inés that Refugio has died. At Pedro’s door he asks for help burying her.",
+        "locator": "CEIA · pp. 110–112",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      },
+      {
+        "id": "cry",
+        "order": 9,
+        "actor": "Abundio Martínez",
+        "carrier": "door",
+        "kind": "hear",
+        "claim": "Martínez hears Damiana’s cries without understanding the words.",
+        "locator": "CEIA · p. 113",
+        "refs": [0],
+        "evidence": "primary",
+        "transmission": "direct"
+      }
+    ],
+    "attributions": [
+      {
+        "id": "listener",
+        "label": "Who hears whom?",
+        "carrier": "grave",
+        "speaker": "Juan",
+        "status": "attested",
+        "locator": "CEIA · pp. 3, 54–56",
+        "refs": [0],
+        "note": "Juan hears the guide. Dorotea hears Juan in their grave. She was never on that road with them."
+      },
+      {
+        "id": "joined",
+        "label": "If the men are one",
+        "carrier": "door",
+        "speaker": "The guide",
+        "status": "disputed",
+        "locator": "CEIA · pp. 3, 7, 13, 110",
+        "refs": [0],
+        "note": "Only if the guide is Martínez does his claim make Martínez a possible half-brother to Juan."
+      },
+      {
+        "id": "apart",
+        "label": "If they are two",
+        "carrier": "memory",
+        "speaker": "Eduviges",
+        "status": "inferred",
+        "locator": "CEIA · pp. 7, 13, 110",
+        "refs": [0],
+        "note": "The shared name leaves the visitor’s father unknown. Eduviges remembers a man who lost his hearing."
+      },
+      {
+        "id": "air",
+        "label": "Enough air to carry him",
+        "carrier": "square",
+        "speaker": "Dorotea",
+        "status": "attested",
+        "locator": "CEIA · pp. 54–55",
+        "refs": [0],
+        "note": "Dorotea questions suffocation. Juan remembers the sound of a crowd in an empty plaza."
+      }
+    ],
+    "colophon": "Juan hears a claim of kinship. Dorotea hears him tell it. The guide’s surname never reaches Juan."
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "clickAction": "trace",
+    "modes": [
+      { "id": "all", "label": "All accounts" },
+      { "id": "firsthand-only", "label": "Firsthand" },
+      { "id": "disputed-highlight", "label": "Doubts" }
+    ],
+    "lenses": [
+      { "id": "all", "label": "All voices" },
+      { "id": "juan", "label": "Juan Preciado", "group": "People" },
+      { "id": "eduviges", "label": "Eduviges Dyada", "group": "People" },
+      { "id": "dorotea", "label": "Dorotea", "group": "People" },
+      { "id": "martinez", "label": "Abundio Martínez", "group": "People" },
+      { "id": "road", "label": "The muleteer speaks", "group": "Voices" },
+      { "id": "grave", "label": "Juan tells the story", "group": "Voices" },
+      { "id": "parting", "label": "Abundio", "group": "Voices" },
+      { "id": "told", "label": "Juan names his guide", "group": "Voices" },
+      { "id": "memory", "label": "Eduviges objects", "group": "Voices" },
+      { "id": "square", "label": "The empty plaza", "group": "Voices" },
+      { "id": "door", "label": "Abundio Martínez", "group": "Voices" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Order of telling",
+      "min": 0,
+      "max": 8,
+      "step": 1,
+      "playable": true,
+      "nullable": true,
+      "nullLabel": "All the voices",
+      "stops": [
+        { "id": "kinship", "value": 0, "label": "A shared father", "detail": "p. 3" },
+        { "id": "first-name", "value": 1, "label": "The surname fades", "detail": "pp. 6–7" },
+        { "id": "recommendation", "value": 2, "label": "The guide’s name", "detail": "p. 13" },
+        { "id": "doubt", "value": 3, "label": "Eduviges doubts it", "detail": "p. 13" },
+        { "id": "retelling", "value": 4, "label": "A listener underground", "detail": "pp. 54–56" },
+        { "id": "found", "value": 5, "label": "The body in the plaza", "detail": "pp. 54–55" },
+        { "id": "murmurs", "value": 6, "label": "Juan changes his story", "detail": "pp. 54–55" },
+        { "id": "appeal", "value": 7, "label": "Money for a burial", "detail": "pp. 110–112" },
+        { "id": "cry", "value": 8, "label": "The sound gets through", "detail": "p. 113" }
+      ]
+    },
+    "presets": [
+      {
+        "id": "two-listeners",
+        "label": "Two listeners",
+        "lens": "road",
+        "note": "Follow the roadside claim into Juan’s account. Only Juan hears the guide speak."
+      },
+      {
+        "id": "one-man",
+        "label": "One Abundio?",
+        "focusId": "joined",
+        "note": "Try giving the guide the final visitor’s surname. The claim of kinship would then extend to Martínez."
+      },
+      {
+        "id": "two-men",
+        "label": "Two Abundios?",
+        "focusId": "apart",
+        "note": "Keep the men apart. The claim belongs to the muleteer alone."
+      },
+      {
+        "id": "correction",
+        "label": "Back to the plaza",
+        "focusId": "found",
+        "step": 5,
+        "note": "Dorotea places the body far from the house. Listen for the change in Juan’s explanation."
+      }
+    ]
+  }
+}
