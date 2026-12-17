@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **84 literary and screen collections** contain **257 sheets** with 1,660 named regions and zones. Explore the 104 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
+The **85 literary and screen collections** contain **258 sheets** with 1,665 named regions and zones. Explore the 105 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **346 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 748 local records, including 418 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **347 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 749 local records, including 419 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -174,7 +174,8 @@ The atlas sheets contain **346 distinct selections** across books, parts, season
 | [Madame Bovary · Yonville and Rouen](data/madame-bovary/map.json) | Urban Survey | 1 | 3 | 6 | 0 | 0 | 30 |
 | [The Red and the Black · Ladders and cells](data/red-and-black/map.json) | Elevation | 1 | 6 | 9 | 0 | 0 | 48 |
 | [Beowulf · Three Halls](data/beowulf/map.json) | Elevation | 1 | 4 | 10 | 0 | 0 | 45 |
-| **Total** |  | **418** | **963** | **8,771** | **1,555** | **1,877** | **29,514** |
+| [The Story of Burnt Njal · The Burning at Bergthorsknoll](data/njal-burning/map.json) | Elevation | 1 | 5 | 6 | 0 | 0 | 36 |
+| **Total** |  | **419** | **968** | **8,777** | **1,555** | **1,877** | **29,550** |
 
 <!-- /guide -->
 

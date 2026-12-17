@@ -160,6 +160,7 @@ test("--work builds one work with what was drawn for it, and refuses a work with
   // In single-work builds these works keep their existing figures alongside the new maps.
   for (const [id, figure, sheet] of [
     ["war-and-peace", "war-and-peace", "war-and-peace-roads"],
+    ["burnt-njal", "burnt-njal", "njal-burning"],
   ]) {
     const work = select(id);
     assert.deepEqual(work.worlds.map(w => w.id), [sheet], id);
