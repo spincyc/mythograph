@@ -73,6 +73,7 @@ A [companion sheet](maps.md#one-map) belongs to a group of works, outside the re
 * [Ladders and cells](../data/red-and-black/map.json) sets Julien’s climbs in *The Red and the Black* on one scale, from the low shutter at Verrières to the prison room up 180 steps.
 * [Four Clearings](../data/rashomon/map.json) follows the dagger through four accounts of a death in *Rashomon* and the woodcutter out of the rain with the baby.
 * [Eight labyrinths](../data/borges-labyrinths/map.json) cuts through the Library of Babel and seven other mazes in Jorge Luis Borges’s *Ficciones* and *Labyrinths*. Choose a collection to follow the stories it contains.
+* [What the Messengers Saw](../data/euripides/map.json) pairs the stages of *The Bacchae* and *Medea*, with the pine on Cithaeron and the burning crown in Corinth behind the doors where the messengers tell their stories.
 
 ## Research data
 

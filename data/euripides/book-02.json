@@ -1,0 +1,139 @@
+{
+  "title": "Medea",
+  "limits": "Greek line numbers follow the Perseus edition of Coleridge’s translation. Gilbert Murray puts the chariot on the roof. The Argo belongs to the Nurse’s memory. Medea announces her plans for burial and refuge before she leaves.",
+  "sources": [
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg003/tlg0006.tlg003.perseus-eng2.xml",
+    "https://www.gutenberg.org/cache/epub/35451/pg35451.txt",
+    "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0006/tlg003/tlg0006.tlg003.perseus-grc2.xml"
+  ],
+  "routes": [
+    {
+      "name": "Medea",
+      "stops": ["Medea’s house", "The chariot of the Sun", "Hera’s precinct", "Athens"],
+      "time": "Lines 1–1419",
+      "note": "From the roof Medea denies Jason the right to bury their sons. She tells him where she means to take them and where she will go herself.",
+      "refs": [0, 1, 2],
+      "major": true,
+      "visits": [
+        {
+          "id": "medea/door",
+          "place": "Medea’s house",
+          "label": "Behind the bolt",
+          "locator": "Lines 1271–1278, 1293–1317",
+          "note": "The chorus hears the boys call for help from inside and does not go in. When Jason’s men break at the door, Medea is already above it.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "medea/sun",
+          "place": "The chariot of the Sun",
+          "label": "Above Jason",
+          "locator": "Lines 1317–1322",
+          "note": "Medea stands beside the bodies of her sons. She says the Sun, her grandfather, gives her this chariot to keep her enemies from reaching her.",
+          "refs": [0, 1, 2]
+        },
+        {
+          "id": "medea/burial",
+          "place": "Hera’s precinct",
+          "label": "The boys’ graves",
+          "locator": "Lines 1377–1381",
+          "note": "Medea says she will bury her sons in Hera’s precinct on the cape. There she can keep enemies from digging up the graves.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "medea/refuge",
+          "place": "Athens",
+          "label": "The land of Erechtheus",
+          "locator": "Lines 1384–1385",
+          "note": "Medea says she will live with Aegeus in Athens. The play ends before she reaches him.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "The gifts",
+      "stops": ["Medea’s house", "Creon’s palace"],
+      "time": "Lines 950–1230",
+      "note": "The boys carry wedding gifts to their father’s bride. A palace servant comes running with news of two deaths.",
+      "refs": [0, 1],
+      "major": true,
+      "visits": [
+        {
+          "id": "gifts/boys",
+          "place": "Medea’s house",
+          "label": "An appeal to the bride",
+          "locator": "Lines 784–789, 946–975",
+          "note": "Medea poisons a fine robe and a gold crown. The two boys set out with Jason and their attendant to offer the gifts and ask to stay in Corinth.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "gifts/crown",
+          "place": "Creon’s palace",
+          "label": "The crown burns",
+          "locator": "Lines 1125–1230",
+          "note": "Creon’s daughter admires herself in the mirror. Fire pours from her crown. When Creon embraces his dead daughter, the robe holds him fast and he dies beside her.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Aegeus",
+      "stops": ["From Delphi", "Medea’s house", "To Troezen"],
+      "time": "Lines 663–758",
+      "note": "Aegeus stops to talk to Medea on his way to Troezen. She offers to help him have children if he will shelter her.",
+      "refs": [0, 1],
+      "major": true,
+      "visits": [
+        {
+          "id": "aegeus/oracle",
+          "place": "From Delphi",
+          "label": "A riddle",
+          "locator": "Lines 663–682",
+          "note": "Aegeus comes from Apollo’s oracle at Delphi. He wants children, and the answer he brings away puzzles him.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "aegeus/oath",
+          "place": "Medea’s house",
+          "label": "A promise of safety",
+          "locator": "Lines 708–758",
+          "note": "At the door Medea asks for refuge in Athens. Aegeus swears to protect her if she gets there on her own.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "aegeus/pittheus",
+          "place": "To Troezen",
+          "label": "A friend to ask",
+          "locator": "Lines 683–687, 752–758",
+          "note": "Aegeus means to consult Pittheus, the king of Troezen. He trusts his friend to understand the oracle.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "The Attendant",
+      "stops": ["Pirene’s spring", "Medea’s house"],
+      "time": "Lines 1–76",
+      "note": "The Attendant brings a rumour to the Nurse. Creon may be about to send Medea and her boys away.",
+      "refs": [0, 1],
+      "major": false,
+      "visits": [
+        {
+          "id": "attendant/spring",
+          "place": "Pirene’s spring",
+          "label": "A game of draughts",
+          "locator": "Lines 67–72",
+          "note": "Old men play draughts by the spring. The Attendant pretends to take no notice when one speaks of exile.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "attendant/news",
+          "place": "Medea’s house",
+          "label": "The Nurse remembers",
+          "locator": "Lines 1–19, 46–76",
+          "note": "The Nurse wishes the Argo had never sailed through the Clashing Rocks. Then Medea would never have followed Jason. The Attendant finds her at the door and repeats the rumour.",
+          "refs": [0, 1]
+        }
+      ]
+    }
+  ]
+}

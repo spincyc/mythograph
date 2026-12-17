@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 420 have something drawn for them in the library: 333 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 274 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 422 have something drawn for them in the library: 335 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 272 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -823,8 +823,8 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | Othello | William Shakespeare | [Atlas](https://spincyc.github.io/mythograph/#work/othello) | — | [Record](../data/works/stage.json#L75) · [Evidence](readings/stage.md#reading-563) · [Data](../data/plates/stage.json) |
 | The Merchant of Venice | William Shakespeare | [Atlas](https://spincyc.github.io/mythograph/#work/merchant-of-venice) | — | [Record](../data/works/stage.json#L93) · [Evidence](readings/stage.md#reading-564) · [Data](../data/plates/stage.json) |
 | A Doll’s House | Henrik Ibsen | [Atlas](https://spincyc.github.io/mythograph/#work/a-dolls-house) | — | [Record](../data/works/stage.json#L112) · [Evidence](readings/stage.md#reading-565) · [Data](../data/plates/stage.json) |
-| The Bacchae | Euripides | — | — | [Record](../data/works/stage.json#L131) · [Evidence](readings/stage.md#reading-566) · [Data](../data/plates/stage.json) |
-| Medea | Euripides | — | — | [Record](../data/works/stage.json#L150) · [Evidence](readings/stage.md#reading-567) · [Data](../data/plates/stage.json) |
+| The Bacchae | Euripides | [Atlas](https://spincyc.github.io/mythograph/#work/the-bacchae) | — | [Record](../data/works/stage.json#L131) · [Evidence](readings/stage.md#reading-566) · [Data](../data/plates/stage.json) |
+| Medea | Euripides | [Atlas](https://spincyc.github.io/mythograph/#work/medea) | — | [Record](../data/works/stage.json#L150) · [Evidence](readings/stage.md#reading-567) · [Data](../data/plates/stage.json) |
 | The Murders in the Rue Morgue | Edgar Allan Poe | — | — | [Record](../data/works/stage.json#L168) · [Evidence](readings/stage.md#reading-568) · [Data](../data/plates/stage.json) |
 | The Purloined Letter | Edgar Allan Poe | — | — | [Record](../data/works/stage.json#L186) · [Evidence](readings/stage.md#reading-569) · [Data](../data/plates/stage.json) |
 | The Fall of the House of Usher | Edgar Allan Poe | — | — | [Record](../data/works/stage.json#L205) · [Evidence](readings/stage.md#reading-570) · [Data](../data/plates/stage.json) |
