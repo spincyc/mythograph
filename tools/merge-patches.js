@@ -1,0 +1,137 @@
+// Serialize a wave's shared edits. Validate ownership and all inputs before
+// writing. Preserve compact array rows and line anchors in the reading guides.
+const fs = require("node:fs");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+const { isDeepStrictEqual: same } = require("node:util");
+
+const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+const json = v => JSON.stringify(v, null, 2) + "\n";
+
+// Plate tables use one physical line per event, stop or relation.
+function plateText(data) {
+  const rows = new Map();
+  const source = JSON.stringify(data, (_, value) => {
+    if (!Array.isArray(value) || value.some(v => typeof v === "object" && v !== null)) return value;
+    const key = "@row-" + rows.size;
+    rows.set(key, "[" + value.map(v => JSON.stringify(v)).join(", ") + "]");
+    return key;
+  }, 2);
+  return source.replace(/"(@row-\d+)"/g, (_, key) => rows.get(key)) + "\n";
+}
+function merge(root, patches) {
+  const files = new Map();
+  function load(file) {
+    if (!files.has(file)) {
+      const source = fs.readFileSync(path.join(root, file), "utf8");
+      files.set(file, { source, data: JSON.parse(source) });
+    }
+    return files.get(file).data;
+  }
+  const changes = new Map();
+  const owners = new Set();
+  const ordered = patches.toSorted((a, b) => a.group < b.group ? -1 : a.group > b.group ? 1 : 0);
+  for (const p of ordered) {
+    const { group, maps = [], works = {}, plates = {}, citations = [], taxonomy } = p;
+    for (const key of Object.keys(p)) if (!["group", "maps", "works", "plates", "citations", "taxonomy"].includes(key))
+      throw Error("Unknown patch key " + key);
+    if (!slug.test(group) || owners.has(group)) throw Error("Invalid or duplicate patch " + group);
+    owners.add(group);
+    const subjects = load("data/works/index.json").subjects;
+    const file = subjects.map(s => "data/works/" + s.file).find(f => load(f).some(w => w.group === group));
+    if (!file) throw Error("Unknown group " + group);
+    const rows = load(file);
+    for (const id of [...Object.keys(works), ...Object.keys(plates)]) {
+      if (!rows.some(w => w.group === group && w.id === id)) throw Error(group + " does not own " + id);
+    }
+    for (const id of Object.keys(works).sort()) {
+      const row = rows.find(w => w.id === id);
+      const patch = works[id];
+      if (Object.keys(patch).some(k => !["sheet", "book", "basis", "question", "opening", "edition", "field", "marks", "heading", "limit", "form"].includes(k)))
+        throw Error("Invalid work patch " + id);
+      if (patch.basis === "direct" && row.basis && (!plates[id] || !patch.field || !patch.opening || !patch.question))
+        throw Error("Missing research for " + id);
+      Object.assign(row, patch);
+      if (row.basis === "direct") delete row.basis;
+      if (row.sheet && (row.basis || !slug.test(row.sheet) || load("data/" + row.sheet + "/map.json").companion !== group))
+        throw Error("Invalid companion for " + id);
+    }
+    for (const id of Object.keys(plates).sort()) load(file.replace("/works/", "/plates/"))[id] = plates[id];
+    for (const id of [...maps].sort()) {
+      if (!slug.test(id)) throw Error("Invalid sheet " + id);
+      const ref = id + "/map.json";
+      const map = load("data/" + ref);
+      if (map.id !== id || (map.companion || taxonomy?.id) !== group) throw Error(group + " does not own " + id);
+      const list = load("data/collection.json").maps;
+      if (!list.includes(ref)) list.push(ref);
+    }
+    if (taxonomy) {
+      if (taxonomy.id !== group) throw Error("Wrong taxonomy owner " + group);
+      const list = load("data/taxonomy.json").collections;
+      const index = list.findIndex(c => c.id === group);
+      if (index < 0) list.push(taxonomy);
+      else list[index] = taxonomy;
+    }
+    for (const c of citations.toSorted((a, b) => a.url.localeCompare(b.url, "en"))) {
+      const list = load("data/citations.json");
+      const old = list.find(r => r.url === c.url);
+      if (old && !same(old, c)) throw Error("Conflicting citation " + c.url);
+      if (!old) list.push(c);
+    }
+  }
+  for (const [file, { data, source }] of files) {
+    const old = JSON.parse(source);
+    if (same(data, old)) continue;
+    let next = file.startsWith("data/plates/") ? plateText(data) : json(data);
+    if (file.startsWith("data/works/")) {
+      next = source;
+      for (const [i, row] of data.entries()) {
+        if (same(row, old[i])) continue;
+        // A new companion normally adds only fields on the identity line.
+        const added = Object.keys(row).filter(key => !Object.hasOwn(old[i], key));
+        if (Object.keys(old[i]).every(k => same(old[i][k], row[k]))) {
+          const key = '"id": "' + row.id + '"';
+          next = next.replace(key, () => key + added.map(k => ', ' + JSON.stringify(k) + ': ' + JSON.stringify(row[k])).join(""));
+        } else {
+          // Locate the exact top-level object, allowing nested arrays and
+          // quoted braces without reformatting neighbouring works.
+          const at = next.indexOf('"id": "' + row.id + '"');
+          const start = next.lastIndexOf("{", at);
+          let end = start;
+          while ((end = next.indexOf("}", end + 1)) >= 0) {
+            try { if (same(JSON.parse(next.slice(start, end + 1)), old[i])) break; } catch {}
+          }
+          if (end < 0) throw Error("Cannot locate " + row.id);
+          next = next.slice(0, start) + JSON.stringify(row, null, 2).replaceAll("\n", "\n  ") + next.slice(end + 1);
+        }
+      }
+    }
+    if (!same(JSON.parse(next), data)) throw Error("Cannot preserve format in " + file);
+    changes.set(file, { source, next });
+  }
+  return changes;
+}
+
+function main(root) {
+  const dir = path.join(root, ".build/patches");
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith(".json")).sort() : [];
+  const changes = merge(root, files.map(file => {
+    const patch = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+    if (file !== patch.group + ".json") throw Error("Wrong patch filename " + file);
+    return patch;
+  }));
+  const written = [];
+  try {
+    for (const [file, { next }] of changes) {
+      fs.writeFileSync(path.join(root, file), next);
+      written.push(file);
+    }
+    execFileSync(process.execPath, ["tools/guide.js"], { cwd: root, stdio: "inherit" });
+  } catch (e) {
+    for (const file of written) fs.writeFileSync(path.join(root, file), changes.get(file).source);
+    throw e;
+  }
+  console.log(files.length, "patches,", changes.size, "changed register files");
+}
+if (require.main === module) main(path.resolve(__dirname, ".."));
+module.exports = { merge };

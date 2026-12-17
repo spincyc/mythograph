@@ -12,7 +12,7 @@ const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 function work(row, where, worlds) {
   const atlas = Object.hasOwn(row, "atlas");
   const bible = Object.hasOwn(row, "bible");
-  const extra = atlas ? ["atlas", "book", "visit"] : bible ? ["bible"] :
+  const extra = atlas ? ["atlas", "book", "visit", "question"] : bible ? ["bible"] :
     ["question", "opening", "form", "heading", "marks", "limit", "basis", "sheet", "book"];
   record(row, where, [...fields, ...extra]);
   const at = where + " " + row.id;
@@ -25,6 +25,7 @@ function work(row, where, worlds) {
   if (row.field.length === 3)
     expect(/^https?:\/\//.test(row.field[2]) && URL.canParse(row.field[2]), at, "invalid field source");
   if (atlas) {
+    if (row.question !== undefined) string(row.question, at + ".question");
     const sheet = worlds.get(row.atlas);
     expect(sheet, at, "unknown atlas " + row.atlas);
     if (row.book !== undefined) {

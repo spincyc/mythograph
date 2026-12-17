@@ -1,0 +1,55 @@
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const path = require("node:path");
+const fs = require("node:fs");
+const { compile } = require("../tools/data");
+const { packets, blocking } = require("../tools/tasks");
+const { merge } = require("../tools/merge-patches");
+
+test("group assignments cover the register and all views exactly once", () => {
+  const model = compile();
+  const jobs = packets(model, [{ sheet: "urth", level: "look", kind: "Small type" }]);
+  assert.equal(jobs.length, 235);
+  assert.equal(jobs.flatMap(j => j.works).length, 694);
+  assert.deepEqual(jobs.flatMap(j => j.existing_sheets).sort(), model.worlds.map(w => w.id).sort());
+  assert.deepEqual(jobs.filter(j => j.waves.includes(1)).map(j => j.group), ["solar-cycle"]);
+  assert.ok(!blocking({ level: "look", kind: "Long caption" }));
+  assert.ok(blocking({ level: "must", kind: "Type over type" }));
+  for (const job of jobs) {
+    const unresolved = job.works.filter(w => w.basis !== "direct").map(w => w.id);
+    assert.equal(job.waves.includes(3), unresolved.length > 0);
+    assert.ok(!job.assigned_visual_complement.flatMap(a => a.works || []).some(id => unresolved.includes(id)));
+    assert.ok(job.research_paths.every(f => fs.existsSync(path.resolve(__dirname, "..", f))));
+  }
+});
+
+test("a wave merges companion addresses in stable order and rejects cross-group writes", t => {
+  const scratch = path.resolve(__dirname, "../.scratch");
+  fs.mkdirSync(scratch, { recursive: true });
+  const root = fs.mkdtempSync(path.join(scratch, "merge-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  function write(file, data) {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    fs.writeFileSync(path.join(root, file), JSON.stringify(data, null, 2) + "\n");
+  }
+  write("data/collection.json", { maps: [] });
+  write("data/works/index.json", { subjects: [{ file: "shelf.json" }] });
+  write("data/works/shelf.json", [{ id: "one", group: "a" }, { id: "two", group: "b", basis: "notice" }]);
+  write("data/plates/shelf.json", {});
+  for (const id of ["a", "b"]) write("data/" + id + "/map.json", { id, companion: id });
+  const a = { group: "a", maps: ["a"], works: { one: { sheet: "a", book: "One" } } };
+  const b = { group: "b", maps: ["b"], works: { two: {
+    sheet: "b", book: "Two", basis: "direct", question: "Where?", opening: "Here.", field: ["Place", "Book Two"],
+  } }, plates: { two: { events: [["Part 1", "Arrival", "They land.", 1]] } } };
+  const changes = merge(root, [b, a]);
+  assert.deepEqual(changes, merge(root, [a, b]));
+  assert.deepEqual(JSON.parse(changes.get("data/collection.json").next).maps, ["a/map.json", "b/map.json"]);
+  assert.ok(!Object.hasOwn(JSON.parse(changes.get("data/works/shelf.json").next)[1], "basis"));
+  assert.throws(() => merge(root, [a, a]), /duplicate/);
+  assert.throws(() => merge(root, [{ ...a, maps: ["b"] }]), /does not own/);
+  assert.throws(() => merge(root, [{ ...b, plates: {} }]), /Missing research/);
+  assert.throws(() => merge(root, [{ ...b, group: "a" }]), /does not own/);
+  assert.throws(() => merge(root, [{ ...a, maps: ["../wrong"] }]), /Invalid sheet/);
+  for (const [file, { next }] of changes) fs.writeFileSync(path.join(root, file), next);
+  assert.equal(merge(root, [a, b]).size, 0);
+});

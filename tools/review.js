@@ -669,13 +669,15 @@ function print(world, findings, all) {
 
 function main() {
   const { values, positionals: ids } = parseArgs({ allowPositionals: true, options: {
-    spec: { type: "string" }, json: { type: "boolean" }, all: { type: "boolean" }, help: { type: "boolean" } } });
+    spec: { type: "string" }, quiet: { type: "boolean" }, json: { type: "boolean" }, all: { type: "boolean" }, help: { type: "boolean" } } });
   if (values.help || !ids.length && !values.spec)
-    return console.log("node tools/review.js SHEET... [--spec FILE] [--json] [--all]\n\nLists what is wrong with a sheet. Exits with 1 when something must be fixed.");
+    return console.log("node tools/review.js SHEET... [--spec FILE] [--json] [--all] [--quiet]\n\nLists what is wrong with a sheet. Exits with 1 when something must be fixed.");
   const { worlds } = compile({ ids, spec: values.spec });
   const results = worlds.map(world => [world, review(world)]);
   if (values.json) console.log(JSON.stringify(results.flatMap(([, f]) => f), null, 2));
-  else for (const [world, findings] of results) print(world, findings, values.all);
+  else for (const [world, findings] of results) {
+    if (!values.quiet || findings.some(f => f.level === "must")) print(world, findings, values.all);
+  }
   if (results.some(([, f]) => f.some(x => x.level === "must"))) process.exitCode = 1;
 }
 
