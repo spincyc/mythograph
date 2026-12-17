@@ -116,8 +116,8 @@ function merge(root, patches) {
   return changes;
 }
 
-function main(root) {
-  const dir = path.join(root, ".build/patches");
+function main(root, patchDir = "patches") {
+  const dir = path.resolve(root, patchDir);
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith(".json")).sort() : [];
   const changes = merge(root, files.map(file => {
     const patch = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
@@ -135,7 +135,8 @@ function main(root) {
     for (const file of written) fs.writeFileSync(path.join(root, file), changes.get(file).source);
     throw e;
   }
+  for (const file of files) fs.unlinkSync(path.join(dir, file));
   console.log(files.length, "patches,", changes.size, "changed register files");
 }
-if (require.main === module) main(path.resolve(__dirname, ".."));
-module.exports = { merge };
+if (require.main === module) main(path.resolve(__dirname, ".."), process.argv[2] || "patches");
+module.exports = { merge, main };

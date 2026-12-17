@@ -4,7 +4,7 @@ const path = require("node:path");
 const fs = require("node:fs");
 const { compile } = require("../tools/data");
 const { packets, blocking } = require("../tools/tasks");
-const { merge } = require("../tools/merge-patches");
+const { merge, main } = require("../tools/merge-patches");
 
 test("group assignments cover the register and all views exactly once", () => {
   const model = compile();
@@ -51,6 +51,20 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   assert.throws(() => merge(root, [{ ...b, plates: { two: { ...b.plates.two, sources: [] } } }]), /Missing research/);
   assert.throws(() => merge(root, [{ ...b, group: "a" }]), /does not own/);
   assert.throws(() => merge(root, [{ ...a, maps: ["../wrong"] }]), /Invalid sheet/);
-  for (const [file, { next }] of changes) fs.writeFileSync(path.join(root, file), next);
+  write("patches/a.json", a);
+  write("incoming/b.json", b);
+  write("patches/notes.txt", "Keep");
+  fs.mkdirSync(path.join(root, "tools"));
+  const guide = path.join(root, "tools/guide.js");
+  fs.writeFileSync(guide, "process.exit(1)");
+  assert.throws(() => main(root), /Command failed/);
+  assert.ok(fs.existsSync(path.join(root, "patches/a.json")));
+  assert.deepEqual(merge(root, [a, b]), changes);
+  fs.writeFileSync(guide, "process.exit(0)");
+  main(root);
+  assert.deepEqual(fs.readdirSync(path.join(root, "patches")), ["notes.txt"]);
+  assert.ok(fs.existsSync(path.join(root, "incoming/b.json")));
+  main(root, "incoming");
+  assert.deepEqual(fs.readdirSync(path.join(root, "incoming")), []);
   assert.equal(merge(root, [a, b]).size, 0);
 });

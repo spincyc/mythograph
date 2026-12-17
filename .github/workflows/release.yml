@@ -58,6 +58,12 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           command -v zstd >/dev/null || (sudo apt-get update && sudo apt-get install -y zstd)
+      - name: Cache sheet checks
+        uses: actions/cache@v4
+        with:
+          path: .build/checks
+          key: checks-${{ hashFiles('Makefile', 'tools/**', 'engine/**', 'data/**', 'atlas/**', 'assets/**') }}
+          restore-keys: checks-
       - name: Verify and build offline bundles
         env:
           PYTHON: python

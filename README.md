@@ -311,7 +311,7 @@ Make tracks the parts and volumes named by each map. The cached worlds in `.buil
 
 Run `make tasks` to review the live collection and write one packet per source group in `.build/tasks/`. Each packet links its reading notes, research and plate tables. The first wave repairs existing drawings, the second draws researched works, and the third checks works known through notices or registers. A group can have works in both later waves. A proposed form needs supporting material. Omit an unsupported view and record the evidence gap.
 
-Assign one group to a fresh worker. Change only its sheet directories, figures or studies, its generator in `tools/generators/`, and its own regression test. Send shared changes through `.build/patches/<group>.json`. For example, a new companion could submit this patch.
+Assign one group to a fresh worker. Change only its sheet directories, figures or studies, its generator in `tools/generators/`, and its own regression test. Commit shared changes in `patches/<group>.json`. For example, a new companion could submit this patch.
 
 ```json
 {
@@ -331,7 +331,7 @@ python3 tools/preview.py iliad-genealogy --reader --select node=hector --all-sty
 
 The Back check applies to linked visits, events, nodes and diagram items. Plain journeys without a visit address can still be previewed with `--select journey=NAME`.
 
-For a new map use `--spec data/<id>/map.json` before registration. Check the question, selection and return in the group’s test. Run `node tools/review.js <id> --all` and `node tools/check.js --id <id>`. When all workers have finished, run `make -j"$(nproc)" merge-patches` once. This applies patches in group order, updates the guides and runs the checks. Remove the applied patch files after reviewing the diff.
+For a new map use `--spec data/<id>/map.json` before registration. Check the question, selection and return in the group’s test. Run `node tools/review.js <id> --all` and `node tools/check.js --id <id>`. When all workers have finished, run `make -j"$(nproc)" merge-patches` once. This applies patches in group order, removes the consumed files after the guides update successfully and runs the checks. Review and commit the updated registers and patch deletions together.
 
 ### Editorial checks and guides
 

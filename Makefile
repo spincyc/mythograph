@@ -69,7 +69,7 @@ $(SITE)/data/$(1).json $(if $(filter $(1),$(LAND_SHEETS)),$(SITE)/relief/$(1).we
 endef
 $(foreach id,$(SHEETS),$(eval $(call sheet,$(id))))
 
-$(sort $(INDEXES)) &: $(JSONS) $(TERRAIN) $(THUMBS) $(REGISTER) $(BUILDER) $(FONTS) $(DEPS) $(JS)
+$(sort $(INDEXES)) &: $(JSONS) $(TERRAIN) $(THUMBS) $(REGISTER) $(BUILDER) $(FONTS) $(DEPS)
 	@$(EMIT) indexes $(STATE) $(SITE)
 $(SHELL_FILES) &: $(sort $(INDEXES)) $(ASSETS) $(FONT_FILES) $(STATIC)
 	@$(EMIT) shell $(SITE) $(STATE)
@@ -78,7 +78,7 @@ $(SITE)/examples/index.html: $(ASSETS) $(EXAMPLES) $(STATIC) $(COMPILER) $(RASTE
 
 dist/mythograph-vector.html: $(ASSETS) $(STATIC) $(WORLDS) $(REGISTER) $(FONTS)
 	@$(EMIT) offline $@
-dist/offline-%.html: $(ASSETS) $(STATIC) $(FONTS) $(RASTER) data/citations.json data/collection.json
+dist/offline-%.html: $(BUILDER) $(COMPILER) $(ASSETS) $(STATIC) $(FONTS) $(RASTER) data/citations.json data/collection.json
 	@$(EMIT) offline $@ $(or $(IDS),$(error Unknown collection $*))
 dist/plates-%.tar.zst: $(BUILD)/worlds/%.json $(RASTER) $(RENDER) tools/package.sh tools/verify.py tools/world.py tools/export.js $(FONTS)
 	@mkdir -p dist
