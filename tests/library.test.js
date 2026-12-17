@@ -14,9 +14,10 @@ const comparisons = require("../data/comparisons.json");
 const { tours } = require("../data/tours.json");
 
 const root = path.join(__dirname, "..");
-const { works, worlds } = compile();
+const corpus = compile();
+const { works, worlds } = corpus;
 const { entries: register, subjects } = works;
-const site = library({ vectorOnly: true });
+const site = library({ vectorOnly: true }, corpus);
 const { offered } = site;
 const sheets = new Map(worlds.map(w => [w.id, w]));
 const withdrawn = register.filter(w => !destination(w));
@@ -145,7 +146,7 @@ test("the built site carries no views, marks or page for a withdrawn work", { ti
 });
 
 test("--work builds one work with what was drawn for it, and refuses a work without a visual", () => {
-  const select = work => library({ work, vectorOnly: true });
+  const select = work => library({ work, vectorOnly: true }, corpus);
   const atlas = select("piranesi");
   assert.deepEqual(atlas.worlds.map(w => w.id), worlds.filter(w => w.title === sheets.get("piranesi").title).map(w => w.id));
   assert.deepEqual(atlas.offered.entries, []);
