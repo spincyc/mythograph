@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,367 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 6,544 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1312 connections, including 231 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1328 connections, including 232 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -85,10 +85,10 @@ The reader’s **Links** view lets you inspect 1312 connections, including 231 j
 | [The Culture · Ships in conversation](#culture-signals) | chronicle | 2 books | 18 | 7 |
 | [The Culture · Fellow travellers](#culture) | chronicle | 2 books | 15 | 6 |
 | [The Dandelion Dynasty](#dandelion-dynasty) | chronicle | 4 books | 20 | 9 |
-| [Don Quixote](#don-quixote) | chronicle | 2 parts | 25 | 5 |
+| [Don Quixote](#don-quixote) | chronicle | 2 parts | 107 | 13 |
 | [The Big U](#early-novels) | chronicle | 1 book | 80 | 21 |
 | [Zodiac](#early-novels-zodiac) | warp · narrative | 1 book | 79 | 10 |
-| [Echoes of the Fall](#echoes-of-the-fall) | chronicle | 2 books | 23 | 5 |
+| [Echoes of the Fall](#echoes-of-the-fall) | chronicle | 2 books | 67 | 9 |
 | [Around the World in Eighty Days](#eighty-days) | chronicle | 1 book | 28 | 7 |
 | [Elder Race](#elder-race) | chronicle | 2 books | 23 | 7 |
 | [The Empty Throne](#empty-throne) | chronicle | 2 books | 36 | 5 |
@@ -164,7 +164,7 @@ The reader’s **Links** view lets you inspect 1312 connections, including 231 j
 | [Bear Head](#dogs-of-war-bear-head) | chronicle | 1 book | 15 | 3 |
 | [Bee Speaker](#dogs-of-war-bee-speaker) | chronicle | 1 book | 16 | 3 |
 | [Dogs of War](#dogs-of-war) | chronicle | 1 book | 16 | 3 |
-| [The Hyena and the Hawk](#echoes-of-the-fall-basin) | chronicle | 1 book | 21 | 2 |
+| [The Hyena and the Hawk](#echoes-of-the-fall-basin) | chronicle | 1 book | 72 | 6 |
 | [The Expert System](#expert-system) | chronicle | 2 books | 27 | 11 |
 | [Salvation’s Child](#final-architecture-child) | chronicle | 1 book | 74 | 15 |
 | [Tomorrow, the Killing](#low-town-locket) | warp · narrative | 1 book | 62 | 7 |
@@ -872,7 +872,7 @@ Each step is a passage in John Ormsby’s translation. I.XXXV interrupts and res
 
 Follow Barcelona from Carrasco’s list of printing centres in II.III to the strand in II.LXI. The rival book is waiting in the printing house in II.LXII.
 
-The positions give the sequence of disclosures. They cannot date the events in Florence against the listeners at the inn. The Saragossa tradition of I.LII has no independent date.
+Positions follow the telling. While Sancho governs, the alternation marks changes of viewpoint, without establishing simultaneity. No date in Florence can be inferred from the time of the reading at the inn. The Saragossa tradition of I.LII has no independent date.
 
 [Source 1](<https://www.gutenberg.org/cache/epub/996/pg996.txt>)
 
@@ -901,9 +901,9 @@ Grooten’s story predates the diversion by a day. Taylor recalls the red scrap 
 <a id="echoes-of-the-fall"></a>
 ## [Echoes of the Fall](../data/echoes-of-the-fall-timeline/geography.json)
 
-Follow the two chapter openings in reading order. Akrit uses the tribute title before the wounded man tries to speak his name. Maniye agrees to hunt with Dog before he invites her to stay.
+Read the hunt and the raid closely, then follow the changes of authority each anticipates. The second book inserts an earlier river passage into the approach through the grass.
 
-The river journey has already ended when Maniye crosses the grass. Only Asmander goes on to consult his prince.
+The Tiger court and the hill of stones interrupt the northern pursuit. After the rock, Maniye returns to the Fords. Later the same route home brings the warband within reach of an unexpected enemy.
 
 Spacing counts selected moments. The cuts mark a change of book and the turn into and out of memory. They give no elapsed time.
 
@@ -1705,9 +1705,9 @@ One step is one passage. The unnamed speaker’s recollection has no date here. 
 <a id="echoes-of-the-fall-basin"></a>
 ## [The Hyena and the Hawk](../data/echoes-of-the-fall-basin-timeline/geography.json)
 
-Read the prologue’s account of the camp first. On the barge, Venat challenges what Asman has heard. On the other side of the Tsotec, Hesprec tests her own first impression of the city.
+The prologue locates a camp. Venat doubts the news on the river and Hesprec questions her first impression of the city. The last chapter returns to Horse territory with a survivor who remembers the place.
 
-The barge casts off. Asman’s disembarkation at Umethret is still a plan. The riders begin their descent without reaching the city in this view.
+The barge and the riders diverge in chapter one. By chapter seven Umethret is a recruiting station. The scouts use the road past Chumatla. The later aerial attack and the journey into the Godsland occupy separate planes.
 
 The spaces count selected moments in reading order. No common clock joins the two journeys. The prologue lists defenders without dating their encounters.
 

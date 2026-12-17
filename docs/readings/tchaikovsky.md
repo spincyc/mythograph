@@ -328,7 +328,7 @@ Checks [3 correct · partial](../../research/verification-v7/tchaikovsky.md#echo
 
 **Why must Dog’s invitation wait when Maniye is already far from home?**
 
-In chapter one, Maniye must bring a Horse man back to her hosts before accepting Dog’s hospitality. Her recollection settles Loud Thunder as the name behind the synopsis variant Lord Thunder. Tecuman’s contest with his twin comes from summaries.
+In chapter one, Maniye must bring a Horse man back to her hosts before accepting Dog’s hospitality. Her recollection settles Loud Thunder as the name behind the synopsis variant Lord Thunder. Chapter four names the royal twins and their separate courts.
 
 **Records** · Record journeys by traveller and leg, messages by custody, invitations by response and obligations by debtor. Keep one Maniye through each Step.
 

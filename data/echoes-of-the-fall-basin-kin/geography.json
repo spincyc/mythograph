@@ -1,9 +1,24 @@
 {
   "chart": "genealogy",
-  "note": "Begin at Asman. His father is dead, his mate holds the throne and her brother is raising troops. Only the vanguard goes aboard with him.",
+  "note": "The two claimants now serve one throne. Follow Tecuman’s levy to the balcony, then see who can still speak to Tecumet through her mask. The dawn and shields recall the departure, before the cost of command becomes clear.",
   "sources": [
     "https://samples.overdrive.com/?crid=27b4a543-7b4e-499c-81f1-67ed5f30e619&.epub-sample.overdrive.com",
-    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT179&vq=Asmander"
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT179&vq=Asmander",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT93&vq=brother",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT284&vq=islands",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT49&vq=Therumit",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT93&vq=peace",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT116&vq=Esumit",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT54&vq=Queen",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT70&vq=Galethea",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT20&vq=father",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT25&vq=Kalameshli",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT11&vq=Tecuman",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT191&vq=battle",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT10&vq=Tecumet",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT74&vq=Venat",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT32&vq=Pale%20Shadow",
+    "https://books.google.com/books?id=llQ7DwAAQBAJ&pg=PT192&vq=north"
   ],
   "cartouche": [700, 54],
   "nodes": [
@@ -12,14 +27,14 @@
       "name": "Asman’s father",
       "epithet": "Venat brings news",
       "house": "river",
-      "w": 260,
-      "h": 102,
+      "w": 206,
+      "h": 71,
       "major": true,
-      "size": 18,
+      "size": 16,
       "locator": "The Hyena and the Hawk · Chapter 1 · news at the docks",
       "note": "Venat has brought word of his death. Asman acknowledges ordering it.",
       "refs": [0],
-      "at": [215, 239],
+      "at": [160, 192],
       "generation": 0
     },
     {
@@ -27,15 +42,15 @@
       "name": "Asman",
       "epithet": "Champion of the River",
       "house": "river",
-      "w": 260,
-      "h": 102,
+      "w": 200,
+      "h": 71,
       "major": true,
-      "size": 18,
+      "size": 16,
       "solid": true,
       "aliases": ["Asmander"],
-      "locator": "The Hyena and the Hawk · Chapter 1 · docks and cabin · Google Books PT179, Shyri’s correction",
-      "note": "The opening calls him newly named. Shyri’s later switch from Asmander to Asman identifies the same man without explaining the change.",
-      "refs": [0, 1],
+      "locator": "The Hyena and the Hawk · Chapter 9 · PT95 · the message for Asman’s wife · Chapter 1, the cabin · Chapter 17, PT179, Shyri’s correction",
+      "note": "Tecuman receives his sister’s husband. A childhood friendship now carries a formal bond and a military obligation. Shyri’s correction at PT179 connects the consort to the older name Asmander.",
+      "refs": [2, 0, 1, 11, 14],
       "forms": [
         {
           "name": "Champion",
@@ -44,7 +59,7 @@
           "context": "Chapter 1 · At the cabin door Asman takes the shape of a lizard that runs on two legs."
         }
       ],
-      "at": [215, 483],
+      "at": [445, 346],
       "generation": 1
     },
     {
@@ -52,15 +67,15 @@
       "name": "Tecumet",
       "epithet": "Kasra",
       "house": "throne",
-      "w": 260,
-      "h": 102,
+      "w": 192,
+      "h": 71,
       "major": true,
-      "size": 18,
+      "size": 16,
       "solid": true,
       "locator": "The Hyena and the Hawk · Chapter 1 · the cabin",
       "note": "The woman in the cabin rules the Sun River Nation. Asman is her mate.",
-      "refs": [0],
-      "at": [700, 483],
+      "refs": [0, 13, 8],
+      "at": [746, 346],
       "generation": 1
     },
     {
@@ -68,20 +83,159 @@
       "name": "Tecuman",
       "epithet": "Sailing for the levy",
       "house": "throne",
-      "w": 260,
-      "h": 102,
+      "w": 188,
+      "h": 71,
       "major": true,
-      "size": 18,
+      "size": 16,
       "locator": "The Hyena and the Hawk · Chapter 1 · rivals for the throne",
       "note": "Her brother once had his own supporters. Hesprec persuaded him to stand down.",
-      "refs": [0],
-      "at": [1185, 483],
+      "refs": [0, 11, 14],
+      "at": [1050, 346],
       "generation": 1
+    },
+    {
+      "id": "venat",
+      "house": "dragon",
+      "name": "Venat",
+      "epithet": "Black Teeth",
+      "at": [160, 346],
+      "generation": 1,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Hyena and the Hawk · Chapter 26 · PT284 · the delegation at camp",
+      "note": "He reports leaving Whale Seat as chief, with little confidence that the office will last another night. A score of boats for the coalition is the dividend of his brief authority.",
+      "refs": [3, 14]
+    },
+    {
+      "id": "matsur",
+      "house": "voice",
+      "name": "Matsur",
+      "epithet": "Prince’s spokesman",
+      "at": [1226, 192],
+      "generation": 1,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Hyena and the Hawk · Chapter 9 · PT93 · reception at Tsokawan",
+      "note": "His welcome carries a list of distinct titles. The personal friend is also the Kasra’s consort and envoy. The prince’s impatience shows how much work it takes to say all that out loud.",
+      "refs": [2]
+    },
+    {
+      "id": "therumit",
+      "house": "voice",
+      "name": "Therumit",
+      "epithet": "The older priestess",
+      "at": [160, 522],
+      "generation": 0,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Hyena and the Hawk · Chapter 5 · PT56 · the written exchange",
+      "note": "The Oldest Kingdom offers a refuge and a lever. She imagines people coming to the Serpent for safety and accepting direction in exchange. Hesprec recognises the price.",
+      "refs": [4, 0]
+    },
+    {
+      "id": "hesprec",
+      "house": "voice",
+      "name": "Hesprec",
+      "epithet": "The mediator",
+      "at": [449, 522],
+      "generation": 1,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Hyena and the Hawk · Chapter 9 · PT93 · Asman watches the siblings’ truce hold",
+      "note": "The Serpent who persuaded the prince to withdraw has another argument on her hands. Can former rivals accept a representative from the people who hold the old Serpent capital?",
+      "refs": [5, 4, 6]
+    },
+    {
+      "id": "esumit",
+      "house": "voice",
+      "name": "Esumit",
+      "epithet": "Chief priestess",
+      "at": [746, 522],
+      "generation": 1,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Hyena and the Hawk · Chapter 11 · PT117 · audience before the Kasra",
+      "note": "Esumit Aras Talien speaks for the ruler and looks after the dispossessed. The arrival of another Serpent with an unconventional ally tests the limits of both responsibilities.",
+      "refs": [6]
+    },
+    {
+      "id": "queen",
+      "house": "shadow",
+      "name": "The queen",
+      "epithet": "Palace in the basin",
+      "at": [1226, 522],
+      "generation": 0,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Hyena and the Hawk · Chapter 5 · PT54 · the audience in the old halls",
+      "note": "The queen offers the visitors the services of her household. Hesprec hears an unspoken request in the welcome. Galethea has to discuss what her ruler leaves unsaid.",
+      "refs": [7]
+    },
+    {
+      "id": "galethea",
+      "house": "shadow",
+      "name": "Galethea",
+      "epithet": "Ambassador",
+      "at": [1013, 632],
+      "generation": 1,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Hyena and the Hawk · Chapter 11 · PT118 · through the River camp",
+      "note": "The ambassador Hesprec escorts among the soldiers has a means of altering their impression of her. That very capacity makes trust a political problem at the audience.",
+      "refs": [8, 15]
+    },
+    {
+      "id": "takes",
+      "house": "wolf",
+      "name": "Kalameshli",
+      "epithet": "Wolf priest",
+      "at": [160, 636],
+      "generation": 0,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Hyena and the Hawk · Chapter 2 · PT20 · the hooks of iron",
+      "note": "The priest has carried the hooks from the north, hoping for the day his daughter will ask for this rite. Maniye comes to him after seeing what the enemy can do to a person’s souls.",
+      "refs": [9, 10]
+    },
+    {
+      "id": "maniye",
+      "house": "wolf",
+      "name": "Maniye",
+      "epithet": "Champion of the north",
+      "at": [449, 636],
+      "generation": 1,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Hyena and the Hawk · Chapter 2 · PT25 · after the blessing",
+      "note": "Maniye expects the old disappointment in her father’s face. Instead she sees pleasure in her achievement, a rare moment when the interests of the father and priest coincide.",
+      "refs": [10, 12, 8, 9, 16]
     }
   ],
   "houses": [
     { "id": "river", "name": "The Champion", "color": "#275d5c" },
-    { "id": "throne", "name": "The Daybreak Throne", "color": "#8c392d" }
+    { "id": "throne", "name": "The Daybreak Throne", "color": "#8c392d" },
+    { "id": "dragon", "name": "Black Teeth", "color": "#695074" },
+    { "id": "voice", "name": "Serpent", "color": "#85581d" },
+    { "id": "shadow", "name": "Pale Shadow", "color": "#3d6474" },
+    { "id": "wolf", "name": "Crown", "color": "#78503d" }
   ],
   "edges": [
     {
@@ -93,23 +247,90 @@
       "note": "Chapter 1 · Venat’s news at the docks."
     },
     {
-      "from": "asman",
-      "to": "tecumet",
-      "kind": "bond",
-      "label": "Consort",
-      "pinLabel": true,
-      "note": "Prologue · the list of defenders. Chapter 1 · Asman’s thoughts aboard the war-barge."
-    },
-    {
       "from": "tecumet",
       "to": "tecuman",
       "kind": "kin",
       "label": "Siblings",
       "pinLabel": true,
       "note": "Chapter 1 · Asman remembers the two parties among the priests."
+    },
+    {
+      "from": "venat",
+      "to": "asman",
+      "kind": "bond",
+      "label": "Comrades",
+      "pinLabel": true,
+      "note": "Chapter 7 · PT74. The Dragon remains with Asman after rewards go to the Black Teeth."
+    },
+    {
+      "from": "matsur",
+      "to": "tecuman",
+      "kind": "bond",
+      "label": "Voice",
+      "pinLabel": true,
+      "note": "Chapter 9 · PT93. Matsur conducts the formal reception on the prince’s behalf."
+    },
+    {
+      "from": "tecumet",
+      "to": "esumit",
+      "kind": "bond",
+      "label": "Voice",
+      "pinLabel": true,
+      "note": "Chapter 1 · Ceremony at Atahlan. The ruler shows herself while the priestess speaks."
+    },
+    {
+      "from": "therumit",
+      "to": "hesprec",
+      "kind": "bond",
+      "label": "Rivals",
+      "pinLabel": true,
+      "note": "Chapter 7 · PT80–82. Their competing obligations divide the two priestesses."
+    },
+    {
+      "from": "hesprec",
+      "to": "esumit",
+      "kind": "bond",
+      "label": "Debate",
+      "pinLabel": true,
+      "note": "Chapter 11 · PT117–119. The two Serpents differ over the risk posed by the visitor."
+    },
+    {
+      "from": "hesprec",
+      "to": "galethea",
+      "kind": "bond",
+      "label": "Escort",
+      "pinLabel": true,
+      "note": "Chapter 11 · PT118. Hesprec accompanies the ambassador through camp.",
+      "via": [[572,632]]
+    },
+    {
+      "from": "queen",
+      "to": "galethea",
+      "kind": "bond",
+      "label": "Envoy",
+      "pinLabel": true,
+      "note": "Chapters 5 and 7 · PT53–54, 70. The envoy discusses the question the queen leaves unspoken."
+    },
+    {
+      "from": "takes",
+      "to": "maniye",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Chapter 2 · PT20–25. The Wolf priest’s daughter asks for a blessing."
     }
   ],
-  "unions": [],
+  "unions": [
+    {
+      "id": "kasra",
+      "kind": "marriage",
+      "partners": ["asman", "tecumet"],
+      "at": [595, 346],
+      "label": "Married",
+      "pinLabel": true,
+      "note": "Chapter 9 · PT95, the Estuary muster. Asman calls the Kasra his wife. Her brother has become his brother by marriage."
+    }
+  ],
   "vignettes": [
     {
       "name": "The order",
@@ -117,8 +338,8 @@
       "note": "Asman has ordered his own father’s death. Few people know of it.",
       "refs": [0],
       "marks": [
-        { "at": [528, 183], "text": "Asman ordered", "size": 29, "italic": true },
-        { "at": [528, 222], "text": "his father’s death.", "size": 29, "italic": true }
+        { "at": [450.7, 167.5], "text": "Asman ordered", "size": 16.2, "italic": true },
+        { "at": [450.7, 189.3], "text": "his father’s death.", "size": 16.2, "italic": true }
       ]
     },
     {
@@ -127,19 +348,39 @@
       "note": "Different groups of priests backed each sibling. Hesprec helped Tecumet take the throne.",
       "refs": [0],
       "marks": [
-        { "at": [1188, 183], "text": "Hesprec persuades", "size": 26, "italic": true },
-        { "at": [1188, 222], "text": "Tecuman to yield.", "size": 26, "italic": true },
+        { "at": [820.3, 167.5], "text": "Hesprec persuades", "size": 15, "italic": true },
+        { "at": [820.3, 189.3], "text": "Tecuman to yield.", "size": 15, "italic": true },
         {
-          "path": "M826 252 L826.4 243.7 L827.7 235.6 L829.9 227.6 L832.8 219.9 L836.6 212.5 L841.1 205.6 L846.3 199.1 L852.1 193.3 L858.6 188.1 L865.5 183.6 L872.9 179.8 L880.6 176.9 L888.6 174.7 L896.7 173.4 L905 173 L913.3 173.4 L921.4 174.7 L929.4 176.9 L937.1 179.8 L944.5 183.6 L951.4 188.1 L957.9 193.3 L963.7 199.1 L968.9 205.6 L973.4 212.5 L977.2 219.9 L980.1 227.6 L982.3 235.6 L983.6 243.7 L984 252 Z",
+          "path": "M617.6 206.1 L617.8 201.5 L618.5 196.9 L619.7 192.5 L621.4 188.1 L623.5 184 L626 180.1 L628.9 176.5 L632.2 173.2 L635.8 170.3 L639.7 167.8 L643.8 165.7 L648.1 164.1 L652.6 162.8 L657.2 162.1 L661.8 161.9 L666.4 162.1 L671 162.8 L675.5 164.1 L679.8 165.7 L683.9 167.8 L687.8 170.3 L691.4 173.2 L694.7 176.5 L697.6 180.1 L700.1 184 L702.2 188.1 L703.9 192.5 L705.1 196.9 L705.8 201.5 L706 206.1 Z",
           "fill": "#edb24b",
           "stroke": "pen",
           "weight": 1.4
         },
-        { "path": "M815 252 L995 252 L995 263 L815 263 Z", "fill": "#a96332", "stroke": "pen", "weight": 1.4 },
-        { "path": "M801 265 L1009 265 L1009 276 L801 276 Z", "fill": "#a96332", "stroke": "pen", "weight": 1.4 },
-        { "path": "M787 278 L1023 278 L1023 289 L787 289 Z", "fill": "#a96332", "stroke": "pen", "weight": 1.4 },
-        { "path": "M773 291 L1037 291 L1037 302 L773 302 Z", "fill": "#a96332", "stroke": "pen", "weight": 1.4 },
-        { "at": [905, 359], "text": "Two rivals for the Daybreak Throne", "size": 29, "italic": true }
+        {
+          "path": "M611.4 206.1 L712.2 206.1 L712.2 212.3 L611.4 212.3 Z",
+          "fill": "#a96332",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M603.6 213.4 L720 213.4 L720 219.6 L603.6 219.6 Z",
+          "fill": "#a96332",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M595.7 220.7 L727.9 220.7 L727.9 226.8 L595.7 226.8 Z",
+          "fill": "#a96332",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        {
+          "path": "M587.9 228 L735.7 228 L735.7 234.1 L587.9 234.1 Z",
+          "fill": "#a96332",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "at": [661.8, 266], "text": "Two rivals for the Daybreak Throne", "size": 16.2, "italic": true }
       ]
     },
     {
@@ -148,34 +389,39 @@
       "note": "The troops on the barge salute Asman with their spears and shields. Their immediate task includes scouting.",
       "refs": [0],
       "marks": [
-        { "path": "M236 722 L268 613 L273 613 L243 722 Z", "fill": "#9c7745", "stroke": "pen", "weight": 1.4 },
-        { "path": "M262 617 L280 584 L280 623 Z", "fill": "#4b4e4a", "stroke": "pen", "weight": 1.4 },
         {
-          "path": "M297 677 L294.9 692.1 L289 705.8 L279.7 716.6 L268 723.6 L255 726 L242 723.6 L230.3 716.6 L221 705.8 L215.1 692.1 L213 677 L215.1 661.9 L221 648.2 L230.3 637.4 L242 630.4 L255 628 L268 630.4 L279.7 637.4 L289 648.2 L294.9 661.9 Z",
+          "path": "M239.4 799.9 L256.7 741 L259.4 741 L243.2 799.9 Z",
+          "fill": "#9c7745",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "path": "M253.5 743.2 L263.2 725.4 L263.2 746.4 Z", "fill": "#4b4e4a", "stroke": "pen", "weight": 1.4 },
+        {
+          "path": "M272.4 775.6 L271.2 783.7 L268.1 791.1 L263 797 L256.7 800.7 L249.7 802 L242.7 800.7 L236.4 797 L231.3 791.1 L228.2 783.7 L227 775.6 L228.2 767.4 L231.3 760 L236.4 754.2 L242.7 750.4 L249.7 749.1 L256.7 750.4 L263 754.2 L268.1 760 L271.2 767.4 Z",
           "fill": "#355d5a",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M283 677 L281.6 687.5 L277.7 697 L271.5 704.5 L263.7 709.3 L255 711 L246.3 709.3 L238.5 704.5 L232.3 697 L228.4 687.5 L227 677 L228.4 666.5 L232.3 657 L238.5 649.5 L246.3 644.7 L255 643 L263.7 644.7 L271.5 649.5 L277.7 657 L281.6 666.5 Z",
+          "path": "M264.8 775.6 L264.1 781.3 L262 786.4 L258.6 790.4 L254.4 793 L249.7 793.9 L245 793 L240.8 790.4 L237.4 786.4 L235.3 781.3 L234.6 775.6 L235.3 769.9 L237.4 764.8 L240.8 760.7 L245 758.1 L249.7 757.2 L254.4 758.1 L258.6 760.7 L262 764.8 L264.1 769.9 Z",
           "fill": "#cd9654",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M268 677 L266.7 682.6 L263.1 687.2 L257.9 689.7 L252.1 689.7 L246.9 687.2 L243.3 682.6 L242 677 L243.3 671.4 L246.9 666.8 L252.1 664.3 L257.9 664.3 L263.1 666.8 L266.7 671.4 Z",
+          "path": "M256.7 775.6 L256 778.6 L254.1 781.1 L251.3 782.4 L248.1 782.4 L245.3 781.1 L243.4 778.6 L242.7 775.6 L243.4 772.6 L245.3 770.1 L248.1 768.7 L251.3 768.7 L254.1 770.1 L256 772.6 Z",
           "fill": "#355d5a",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M74 717 L140 724 L370 724 L461 710 L411 759 L122 759 Z",
+          "path": "M152 797.2 L187.6 801 L311.8 801 L360.9 793.4 L333.9 819.9 L177.9 819.9 Z",
           "fill": "#895332",
           "stroke": "pen",
           "weight": 1.4
         },
-        { "at": [255, 803], "text": "The vanguard", "size": 32, "italic": false },
-        { "at": [255, 847], "text": "Scouts and soldiers cast off.", "size": 25, "italic": true }
+        { "at": [249.7, 843.6], "text": "The vanguard", "size": 17.3, "italic": false },
+        { "at": [249.7, 867.4], "text": "Scouts and soldiers cast off.", "size": 15, "italic": true }
       ]
     },
     {
@@ -184,28 +430,33 @@
       "note": "Asman expects Tecumet to bring half the army. These troops have yet to join him.",
       "refs": [0],
       "marks": [
-        { "path": "M681 739 L713 630 L718 630 L688 739 Z", "fill": "#9c7745", "stroke": "pen", "weight": 1.4 },
-        { "path": "M707 634 L725 601 L725 640 Z", "fill": "#4b4e4a", "stroke": "pen", "weight": 1.4 },
         {
-          "path": "M742 694 L739.9 709.1 L734 722.8 L724.7 733.6 L713 740.6 L700 743 L687 740.6 L675.3 733.6 L666 722.8 L660.1 709.1 L658 694 L660.1 678.9 L666 665.2 L675.3 654.4 L687 647.4 L700 645 L713 647.4 L724.7 654.4 L734 665.2 L739.9 678.9 Z",
+          "path": "M687.7 809.1 L705 750.2 L707.7 750.2 L691.5 809.1 Z",
+          "fill": "#9c7745",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "path": "M701.8 752.4 L711.5 734.5 L711.5 755.6 Z", "fill": "#4b4e4a", "stroke": "pen", "weight": 1.4 },
+        {
+          "path": "M720.7 784.8 L719.5 792.9 L716.4 800.3 L711.3 806.1 L705 809.9 L698 811.2 L691 809.9 L684.7 806.1 L679.6 800.3 L676.5 792.9 L675.3 784.8 L676.5 776.6 L679.6 769.2 L684.7 763.4 L691 759.6 L698 758.3 L705 759.6 L711.3 763.4 L716.4 769.2 L719.5 776.6 Z",
           "fill": "#993f2f",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M728 694 L726.6 704.5 L722.7 714 L716.5 721.5 L708.7 726.3 L700 728 L691.3 726.3 L683.5 721.5 L677.3 714 L673.4 704.5 L672 694 L673.4 683.5 L677.3 674 L683.5 666.5 L691.3 661.7 L700 660 L708.7 661.7 L716.5 666.5 L722.7 674 L726.6 683.5 Z",
+          "path": "M713.1 784.8 L712.4 790.4 L710.3 795.6 L706.9 799.6 L702.7 802.2 L698 803.1 L693.3 802.2 L689.1 799.6 L685.7 795.6 L683.6 790.4 L682.9 784.8 L683.6 779.1 L685.7 774 L689.1 769.9 L693.3 767.3 L698 766.4 L702.7 767.3 L706.9 769.9 L710.3 774 L712.4 779.1 Z",
           "fill": "#cd9654",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M713 694 L711.7 699.6 L708.1 704.2 L702.9 706.7 L697.1 706.7 L691.9 704.2 L688.3 699.6 L687 694 L688.3 688.4 L691.9 683.8 L697.1 681.3 L702.9 681.3 L708.1 683.8 L711.7 688.4 Z",
+          "path": "M705 784.8 L704.3 787.8 L702.4 790.3 L699.6 791.6 L696.4 791.6 L693.6 790.3 L691.7 787.8 L691 784.8 L691.7 781.7 L693.6 779.3 L696.4 777.9 L699.6 777.9 L702.4 779.3 L704.3 781.7 Z",
           "fill": "#993f2f",
           "stroke": "pen",
           "weight": 1.4
         },
-        { "at": [700, 803], "text": "Still to come", "size": 32, "italic": false },
-        { "at": [700, 847], "text": "She is to bring half the army.", "size": 25, "italic": true }
+        { "at": [698, 843.6], "text": "Still to come", "size": 17.3, "italic": false },
+        { "at": [698, 867.4], "text": "She is to bring half the army.", "size": 15, "italic": true }
       ]
     },
     {
@@ -214,47 +465,61 @@
       "note": "Tecuman is already sailing to raise the other half from the Estuary. The two forces have yet to meet.",
       "refs": [0],
       "marks": [
-        { "path": "M1126 722 L1158 613 L1163 613 L1133 722 Z", "fill": "#9c7745", "stroke": "pen", "weight": 1.4 },
-        { "path": "M1152 617 L1170 584 L1170 623 Z", "fill": "#4b4e4a", "stroke": "pen", "weight": 1.4 },
         {
-          "path": "M1187 677 L1184.9 692.1 L1179 705.8 L1169.7 716.6 L1158 723.6 L1145 726 L1132 723.6 L1120.3 716.6 L1111 705.8 L1105.1 692.1 L1103 677 L1105.1 661.9 L1111 648.2 L1120.3 637.4 L1132 630.4 L1145 628 L1158 630.4 L1169.7 637.4 L1179 648.2 L1184.9 661.9 Z",
+          "path": "M1116 799.9 L1133.3 741 L1136 741 L1119.8 799.9 Z",
+          "fill": "#9c7745",
+          "stroke": "pen",
+          "weight": 1.4
+        },
+        { "path": "M1130.1 743.2 L1139.8 725.4 L1139.8 746.4 Z", "fill": "#4b4e4a", "stroke": "pen", "weight": 1.4 },
+        {
+          "path": "M1149 775.6 L1147.8 783.7 L1144.7 791.1 L1139.6 797 L1133.3 800.7 L1126.3 802 L1119.3 800.7 L1113 797 L1107.9 791.1 L1104.8 783.7 L1103.6 775.6 L1104.8 767.4 L1107.9 760 L1113 754.2 L1119.3 750.4 L1126.3 749.1 L1133.3 750.4 L1139.6 754.2 L1144.7 760 L1147.8 767.4 Z",
           "fill": "#993f2f",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M1173 677 L1171.6 687.5 L1167.7 697 L1161.5 704.5 L1153.7 709.3 L1145 711 L1136.3 709.3 L1128.5 704.5 L1122.3 697 L1118.4 687.5 L1117 677 L1118.4 666.5 L1122.3 657 L1128.5 649.5 L1136.3 644.7 L1145 643 L1153.7 644.7 L1161.5 649.5 L1167.7 657 L1171.6 666.5 Z",
+          "path": "M1141.4 775.6 L1140.7 781.3 L1138.6 786.4 L1135.2 790.4 L1131 793 L1126.3 793.9 L1121.6 793 L1117.4 790.4 L1114 786.4 L1111.9 781.3 L1111.2 775.6 L1111.9 769.9 L1114 764.8 L1117.4 760.7 L1121.6 758.1 L1126.3 757.2 L1131 758.1 L1135.2 760.7 L1138.6 764.8 L1140.7 769.9 Z",
           "fill": "#cd9654",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M1158 677 L1156.7 682.6 L1153.1 687.2 L1147.9 689.7 L1142.1 689.7 L1136.9 687.2 L1133.3 682.6 L1132 677 L1133.3 671.4 L1136.9 666.8 L1142.1 664.3 L1147.9 664.3 L1153.1 666.8 L1156.7 671.4 Z",
+          "path": "M1133.3 775.6 L1132.6 778.6 L1130.7 781.1 L1127.9 782.4 L1124.7 782.4 L1121.9 781.1 L1120 778.6 L1119.3 775.6 L1120 772.6 L1121.9 770.1 L1124.7 768.7 L1127.9 768.7 L1130.7 770.1 L1132.6 772.6 Z",
           "fill": "#993f2f",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M945 717 L1011 724 L1241 724 L1332 710 L1282 759 L993 759 Z",
+          "path": "M1018.3 797.2 L1053.9 801 L1178.1 801 L1227.3 793.4 L1200.3 819.9 L1044.2 819.9 Z",
           "fill": "#895332",
           "stroke": "pen",
           "weight": 1.4
         },
-        { "at": [1145, 803], "text": "The Estuary", "size": 32, "italic": false },
-        { "at": [1145, 847], "text": "He sails to raise the rest.", "size": 25, "italic": true }
+        { "at": [1126.3, 843.6], "text": "The Estuary", "size": 17.3, "italic": false },
+        { "at": [1126.3, 867.4], "text": "He sails to raise the rest.", "size": 15, "italic": true }
       ]
     }
   ],
   "bands": [
     {
       "id": "kin",
-      "kind": "house",
-      "label": "Kin at the River",
-      "left": 38,
-      "top": 110,
-      "right": 1362,
-      "bottom": 553
+      "label": "The two families",
+      "left": 34,
+      "top": 104,
+      "right": 1366,
+      "bottom": 425,
+      "kind": "house"
     },
-    { "id": "command", "kind": "house", "label": "The muster", "left": 38, "top": 568, "right": 1362, "bottom": 884 }
+    {
+      "id": "allies",
+      "label": "Who can speak for whom?",
+      "left": 34,
+      "top": 439,
+      "right": 1366,
+      "bottom": 697,
+      "kind": "house"
+    },
+    { "id": "command", "label": "The muster", "left": 34, "top": 710, "right": 1366, "bottom": 898, "kind": "house" }
   ]
 }

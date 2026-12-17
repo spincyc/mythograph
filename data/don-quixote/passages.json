@@ -1,8 +1,22 @@
 [
+  { "from": "La Mancha village", "to": "The first inn", "via": [[531,712], [467,748], [410,739]], "directed": true },
+  { "from": "The first inn", "to": "Andrés’s oaks", "via": [[283,732], [187,757], [147,789]], "directed": true },
+  { "from": "Andrés’s oaks", "to": "The silk merchants", "via": [[142,839], [211,842], [270,864]], "directed": true },
+  {
+    "from": "The silk merchants",
+    "to": "La Mancha village",
+    "via": [[408,863], [477,827], [533,789]],
+    "directed": true
+  },
+  { "from": "La Mancha village", "to": "Windmills", "via": [[559,649], [512,639]], "directed": true },
+  { "from": "Windmills", "to": "The coach road", "via": [[426,604], [396,583]], "directed": true },
+  { "from": "The coach road", "to": "Goatherds’ camp", "via": [[315,585], [269,607]], "directed": true },
+  { "from": "Goatherds’ camp", "to": "Marcela’s rock", "via": [[176,579], [134,595]], "directed": true },
+  { "from": "Marcela’s rock", "to": "The carriers’ meadow", "via": [[122,553], [116,509]], "directed": true },
   {
     "from": "The carriers’ meadow",
     "to": "The inn of the wineskins",
-    "via": [[115,658], [212,549], [229,492], [309,460], [345,437], [345,394]],
+    "via": [[81,391], [137,339], [215,307]],
     "directed": true
   },
   {
@@ -12,33 +26,65 @@
     "break": "I.XVII–XXIII. Flocks, fulling mills and a chain of prisoners intervene before the travellers reach the mountains."
   },
   {
+    "from": "The inn of the wineskins",
+    "to": "The hillock",
+    "via": [[240,303], [286,343], [270,384]],
+    "directed": true
+  },
+  { "from": "The hillock", "to": "Fulling mills", "via": [[351,420], [404,448]], "directed": true },
+  { "from": "Fulling mills", "to": "The chain gang", "via": [[505,435], [566,451]], "directed": true },
+  { "from": "The chain gang", "to": "Sierra Morena", "via": [[643,399], [626,352]], "directed": true },
+  {
     "from": "Sierra Morena",
-    "to": "The spring",
-    "via": [[426,759], [377,681], [453,638], [492,610]],
-    "directed": true
-  },
-  {
-    "from": "The spring",
     "to": "The inn of the wineskins",
-    "via": [[493,537], [527,483], [501,454], [396,453], [351,437], [351,394]],
-    "directed": true
+    "directed": true,
+    "break": "I.XXVI. Sancho finds the high road and comes to the inn next day. His path back to it is unspecified."
   },
   {
-    "from": "Mock Arcadia",
-    "to": "The inn of the rival book",
-    "via": [[1027,809], [991,762], [934,739]],
+    "from": "The inn of the wineskins",
+    "to": "Cardenio’s glen",
+    "via": [[246,302], [369,322], [426,304]],
     "directed": true
   },
+  { "from": "Cardenio’s glen", "to": "Sierra Morena", "via": [[509,270], [544,292]], "directed": true },
+  { "from": "Sierra Morena", "to": "The spring", "via": [[538,337], [489,324]], "directed": true },
+  { "from": "The spring", "to": "The inn of the wineskins", "via": [[339,350], [258,287]], "directed": true },
   {
-    "from": "The inn of the rival book",
-    "to": "Roque’s thicket",
-    "via": [[836,681], [797,614], [842,568], [903,585]],
+    "from": "The inn of the wineskins",
+    "to": "The canon’s road",
+    "via": [[210,306], [183,363], [198,424]],
     "directed": true
   },
+  { "from": "The canon’s road", "to": "Ox pasture", "via": [[174,543], [155,615]], "directed": true },
   {
-    "from": "Roque’s thicket",
-    "to": "Barcelona",
-    "via": [[1051,525], [1141,521], [1164,479], [1140,440]],
+    "from": "Ox pasture",
+    "to": "La Mancha village",
+    "via": [[247,658], [320,682], [424,671], [495,691]],
     "directed": true
-  }
+  },
+  { "from": "La Mancha village", "to": "El Toboso", "via": [[623,765], [681,807], [736,804]], "directed": true },
+  { "from": "El Toboso", "to": "Don Diego’s house", "via": [[821,791], [884,829]], "directed": true },
+  { "from": "Don Diego’s house", "to": "Wedding field", "via": [[998,862], [1045,839]], "directed": true },
+  { "from": "Wedding field", "to": "Montesinos", "via": [[1150,830], [1204,853]], "directed": true },
+  { "from": "Montesinos", "to": "The puppet inn", "via": [[1317,800], [1291,764]], "directed": true },
+  { "from": "The puppet inn", "to": "Elm and beech", "via": [[1251,730], [1212,711]], "directed": true },
+  { "from": "Elm and beech", "to": "The Ebro", "via": [[1139,714], [1080,724]], "directed": true },
+  { "from": "The Ebro", "to": "Hawking meadow", "via": [[997,675], [947,702]], "directed": true },
+  { "from": "Hawking meadow", "to": "The duke’s castle", "via": [[953,671], [1042,639]], "directed": true },
+  { "from": "The duke’s castle", "to": "Barataria", "via": [[1150,595], [1208,554]], "directed": true },
+  { "from": "Barataria", "to": "Ricote’s grove", "via": [[1327,515], [1306,467]], "directed": true },
+  { "from": "Ricote’s grove", "to": "The pit", "via": [[1254,457], [1200,447]], "directed": true },
+  { "from": "The pit", "to": "The duke’s castle", "via": [[1131,504], [1144,540]], "directed": true },
+  { "from": "The duke’s castle", "to": "Mock Arcadia", "via": [[1041,545], [1003,567]], "directed": false },
+  { "from": "Mock Arcadia", "to": "The inn of the rival book", "via": [[915,509], [876,503]], "directed": true },
+  { "from": "The inn of the rival book", "to": "Roque’s thicket", "via": [[913,414], [963,435]], "directed": true },
+  { "from": "Roque’s thicket", "to": "Barcelona", "via": [[1062,357], [1131,337]], "directed": true },
+  {
+    "from": "Barcelona",
+    "to": "Mock Arcadia",
+    "directed": true,
+    "break": "II.LXVI–LXVII. A village dispute on the fifth day precedes a meeting with Tosilos. The pastoral field is recognised farther along."
+  },
+  { "from": "The duke’s castle", "to": "Tarfe’s inn", "via": [[1026,592], [911,625], [858,594]], "directed": true },
+  { "from": "Tarfe’s inn", "to": "La Mancha village", "via": [[759,663], [710,681], [650,663]], "directed": true }
 ]

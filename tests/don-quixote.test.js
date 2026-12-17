@@ -53,11 +53,52 @@ test("Only stated stays have duration, and every reading has a source", () => {
     [["inn", "day", 2], ["diego", "day", 4], ["couple", "day", 3]]);
   assert.equal(new Set(stays.map(s => s.panelId)).size, 3);
   for (const mark of [...events, ...links, ...samples]) {
-    assert.deepEqual(mark.refs, [0]);
+    const cited = (mark.from ? [mark.from,mark.to] : [mark.id]).flatMap(id=>({
+      notebook:[1], errand:[1], cry:[2], blood:[2], wine:[2], guide:[3], "three-days":[3],
+      ebro:[4], arrival:mark.stationId ? [4] : [], pit:[5], rescue:[5],
+      juan:[6], refuse:[6], redirect:[6], refusal:[6], tilt:[6], sea:[7], thicket:[7], strand:[7],
+    })[id] ?? []);
+    assert.deepEqual(mark.refs,[0,...new Set(cited)],mark.locator);
     assert.match(mark.locator, /^II?\.[IVXL]+/);
     assert.deepEqual(mark.books, [map.books[Number(mark.locator.startsWith("II."))].title]);
   }
   for (const view of [map, timeline, itinerary]) {
     assert.ok(Buffer.byteLength(renderThumbSVG(view)) < plateLimit(view));
   }
+});
+
+test("The Spanish passages stay attached to the right book and chapter", () => {
+  const indexes = ["parte1/cap26/cap26_02", "parte1/cap35/default", "parte2/cap22/default",
+    "parte2/cap29/default", "parte2/cap55/default", "parte2/cap59/cap59_03", "parte2/cap61/default"];
+  const primary = "https://www.gutenberg.org/cache/epub/996/pg996.txt";
+  const spanish = indexes.map(key=>"https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/"+key+".htm");
+  for (const view of [map, timeline, itinerary])
+    assert.deepEqual(view.geography.sources,[primary,...spanish]);
+  for (const book of map.books) for (const route of book.routes) {
+    assert.deepEqual(route.stops,route.visits.map(v=>v.place));
+    for (const visit of route.visits) {
+      assert.match(visit.locator,/^II?\.[IVXL]+/);
+      assert.equal(book.sources[visit.refs[0]],primary);
+      for (const n of visit.refs.slice(1)) {
+        const index = spanish.indexOf(book.sources[n]);
+        assert.ok(index >= 0 && visit.locator.split(" · ").includes(
+          ["I.XXVI","I.XXXV","II.XXII","II.XXIX","II.LV","II.LIX","II.LXI"][index]));
+      }
+      for (const link of visit.links) assert.ok(event(link.hash.split("?event=")[1]),link.hash);
+    }
+  }
+});
+
+test("The river clock measures motion and Sancho’s errand stops short of El Toboso", () => {
+  const river = samples.filter(s=>s.panelId==="ebro");
+  assert.deepEqual(river.map(s=>[s.kind,s.unit,s.position,s.stationId]),
+    [["departure","day",0,"trees"],["arrival","day",2,"river"]]);
+  assert.deepEqual(samples.filter(s=>s.travelerId==="sancho").map(s=>s.stationId),["inn","glen"]);
+  assert.deepEqual(samples.filter(s=>s.kind==="report").map(s=>[s.travelerId,s.stationId]),
+    [["curate","tale"],["juan","printed"]]);
+  assert.ok(links.some(l=>l.from==="outside" && l.to==="inside" && l.kind==="divergence"));
+  assert.ok(links.some(l=>l.from==="ricote" && l.to==="pit" && l.kind==="causal"));
+  const government = map.books[1].routes.find(r=>r.stops.includes("Barataria"));
+  assert.deepEqual(government.stops,["The duke’s castle","Barataria","Ricote’s grove","The pit","The duke’s castle"]);
+  assert.equal(map.books[1].routes.at(-1).stops.at(-1),map.books[0].routes[1].stops[0]);
 });

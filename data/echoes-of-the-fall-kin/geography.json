@@ -1,11 +1,30 @@
 {
   "chart": "genealogy",
-  "note": "Akrit’s grandfather built the mound. His daughter inherits two shapes. The next book raises a different question. The publisher calls the royal rivals twins. Chapter one gives two scouts the same name for the trouble they make together.",
+  "note": "The hunt calls Akrit the father. Test that claim against what Maniye learns of Kalameshli and the queen. At the River a son must decide what taking his father’s name will cost. The scouts’ nickname makes a third, quite different kind of pair.",
   "sources": [
     "https://extracts.panmacmillan.com/extract?isbn=9780230770072",
     "https://extracts.panmacmillan.com/extract?isbn=9781509830244",
     "https://adriantchaikovsky.com/echoes-of-the-fall-series.html",
-    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/the-bear-and-the-serpent/9781529091434"
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/the-bear-and-the-serpent/9781529091434",
+    "https://books.google.com/books?id=atoUCwAAQBAJ&pg=PT79&vq=queen",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT41&vq=Tecuman",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT158&vq=Akrit",
+    "https://books.google.com/books?id=atoUCwAAQBAJ&pg=PT502&vq=Broken%20Axe",
+    "https://books.google.com/books?id=atoUCwAAQBAJ&pg=PT19&vq=mound",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT283&vq=Bluegreen",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT279&vq=Asman",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT87&vq=Tecumet",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT70&vq=Venat",
+    "https://books.google.com/books?id=atoUCwAAQBAJ&pg=PT36&vq=mother",
+    "https://books.google.com/books?id=atoUCwAAQBAJ&pg=PT475&vq=I%20am%20your",
+    "https://books.google.com/books?id=atoUCwAAQBAJ&pg=PT23&vq=Kalameshli",
+    "https://books.google.com/books?id=atoUCwAAQBAJ&pg=PT95&vq=Akrit",
+    "https://books.google.com/books?id=atoUCwAAQBAJ&pg=PT512&vq=my%20father",
+    "https://books.google.com/books?id=atoUCwAAQBAJ&pg=PT604&vq=Gives",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT197&vq=Kalameshli",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT256&vq=his%20daughter",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT398&vq=throne",
+    "https://books.google.com/books?id=ubvBDAAAQBAJ&pg=PT84&vq=Tsokawan"
   ],
   "cartouche": [700, 52],
   "houses": [
@@ -13,67 +32,71 @@
     { "id": "tiger", "name": "Tiger", "color": "#aa551f" },
     { "id": "child", "name": "Wolf and Tiger", "color": "#763342" },
     { "id": "prince", "name": "Royal twins", "color": "#845c2b" },
-    { "id": "scouts", "name": "Scouts", "color": "#24665e" }
+    { "id": "scouts", "name": "Scouts", "color": "#24665e" },
+    { "id": "reach", "name": "Bluegreen Reach", "color": "#4c6166" },
+    { "id": "serpent", "name": "Serpent", "color": "#5c583a" },
+    { "id": "dragon", "name": "Dragon", "color": "#7d526a" }
   ],
   "nodes": [
     {
       "id": "builder",
       "name": "The mound builder",
       "epithet": "Akrit’s grandfather",
-      "w": 230,
-      "h": 84,
-      "size": 18,
+      "w": 211,
+      "h": 71,
+      "size": 16,
       "major": true,
       "house": "wolf",
       "locator": "The Tiger and the Wolf · Chapter 1 · the mound’s history",
-      "note": "Maniye’s great-grandfather raised the mound. The loss of the old northern home belongs one generation further back.",
+      "note": "Maniye’s great-grandfather raised the mound. The loss of the old northern home belongs one generation further back. This is her genealogy as the household understands it at the opening. Akrit’s descent from the builder stands when the paternity claim fails.",
       "refs": [0],
-      "at": [197, 218],
+      "at": [166, 204],
       "generation": 0
     },
     {
       "id": "akrit",
       "name": "Akrit Stone River",
-      "epithet": "Chief of the Winter Runners",
-      "w": 230,
-      "h": 84,
-      "size": 18,
+      "epithet": "Father in the first account",
+      "w": 190,
+      "h": 71,
+      "size": 16,
       "major": true,
       "house": "wolf",
       "locator": "The Tiger and the Wolf · Chapter 1 · Akrit at the hunt and Maniye at home",
       "note": "Akrit can impose the title Running Deer on a man in the clearing. At home his own daughter is afraid to face him.",
-      "refs": [0],
-      "at": [197, 445],
+      "refs": [0, 4, 16, 17],
+      "at": [158, 411],
       "generation": 2
     },
     {
       "id": "queen",
-      "name": "The Tiger queen",
-      "epithet": "Maniye’s mother",
-      "w": 230,
-      "h": 84,
-      "size": 18,
+      "name": "Joalpey",
+      "epithet": "The Tiger queen",
+      "w": 190,
+      "h": 71,
+      "size": 16,
       "major": true,
       "house": "tiger",
-      "locator": "The Tiger and the Wolf · Author’s synopsis, opening paragraph",
-      "refs": [2],
-      "note": "The author identifies Maniye’s mother as queen of the Tiger. The descent lines leave the circumstances of the parents’ relationship open.",
-      "at": [607, 445],
-      "generation": 2
+      "locator": "The Tiger and the Wolf · Author’s synopsis, opening paragraph · Chapter 31, PT386",
+      "refs": [2, 4, 7, 13],
+      "note": "The queen is alive. She looks her daughter in the face at last. The name Joalpey belongs to the woman whose supposed death Akrit has made part of his strategy.",
+      "at": [562, 411],
+      "generation": 2,
+      "aliases": ["Strength Under Moonlight"]
     },
     {
       "id": "maniye",
       "name": "Maniye",
       "epithet": "Daughter and Champion",
-      "w": 230,
-      "h": 84,
-      "size": 18,
+      "w": 144,
+      "h": 71,
+      "size": 16,
       "major": true,
       "solid": true,
       "house": "child",
       "locator": "The Tiger and the Wolf · Author’s synopsis · The Bear and the Serpent · Chapter 1, approach and lookout",
-      "note": "In the grass she is a wolf. To climb the rock she takes her mother’s shape. The Champion who appears at the lookout is still Maniye.",
-      "refs": [2, 1],
+      "note": "In the grass she is a wolf. To climb the rock she takes her mother’s shape. The Champion who appears at the lookout is still Maniye. Her Wolf descent survives the discovery that Akrit has no biological claim on her.",
+      "refs": [2, 1, 13, 14, 4, 18, 6],
       "forms": [
         {
           "name": "Wolf",
@@ -94,68 +117,173 @@
           "refs": [1, 2]
         }
       ],
-      "at": [402, 679],
+      "at": [358, 586],
       "generation": 3
     },
     {
       "id": "tecuman",
       "name": "Tecuman",
-      "epithet": "Prince",
-      "w": 192,
-      "h": 80,
-      "size": 18,
+      "epithet": "Twin at Tsokawan",
+      "w": 190,
+      "h": 71,
+      "size": 16,
       "major": true,
       "house": "prince",
       "locator": "The Bear and the Serpent · Pan Macmillan synopsis, struggle for the throne",
-      "refs": [3],
+      "refs": [3, 5, 21],
       "note": "The publisher names the prince Maniye supports. The warband’s task gives him no place at the Lion fire.",
-      "at": [897, 222],
+      "at": [832, 223],
       "generation": 0
     },
     {
       "id": "sister",
-      "name": "His twin sister",
-      "epithet": "Rival claimant",
-      "w": 192,
-      "h": 80,
-      "size": 18,
+      "name": "Tecumet",
+      "epithet": "Twin at Atahlan",
+      "w": 190,
+      "h": 71,
+      "size": 16,
       "major": true,
       "house": "prince",
-      "locator": "The Bear and the Serpent · Pan Macmillan synopsis, struggle for the throne",
-      "refs": [3],
-      "note": "The publisher identifies her as Tecuman’s twin and opponent. Only one can rule.",
-      "at": [1229, 222],
+      "locator": "The Bear and the Serpent · Pan Macmillan synopsis, struggle for the throne · Chapter 4, PT41",
+      "refs": [3, 5],
+      "note": "Asmander remembers Tecumet in possession of the capital. The river divides the seats of the two claimants. It does not divide the office of Kasra.",
+      "at": [1237, 223],
       "generation": 0
     },
     {
       "id": "feeds",
       "name": "Feeds on Rags",
       "epithet": "Raven",
-      "w": 192,
-      "h": 80,
-      "size": 18,
+      "w": 190,
+      "h": 71,
+      "size": 16,
       "major": true,
       "house": "scouts",
       "locator": "The Bear and the Serpent · Chapter 1 · the Raven’s return",
       "note": "Maniye asks where the Twins are. The Raven returns without Sathewe and reports on the Horse prisoner.",
       "refs": [1],
-      "at": [897, 592],
+      "at": [855, 652],
       "generation": 0
     },
     {
       "id": "sathewe",
       "name": "Sathewe",
       "epithet": "Coyote",
-      "w": 192,
-      "h": 80,
-      "size": 18,
+      "w": 190,
+      "h": 71,
+      "size": 16,
       "major": true,
       "house": "scouts",
       "locator": "The Bear and the Serpent · Chapter 1 · the Twins and the cry from the rock",
       "note": "Maniye hears Sathewe just before agreeing to hunt with Dog. She spots her near the fire as she charges.",
       "refs": [1],
-      "at": [1229, 592],
+      "at": [1219, 652],
       "generation": 0
+    },
+    {
+      "id": "takes",
+      "house": "wolf",
+      "name": "Kalameshli",
+      "epithet": "Takes Iron",
+      "at": [358, 411],
+      "generation": 2,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Bear and the Serpent · Chapter 24 · PT256 · the dagger and the argument",
+      "note": "He has denied fathering Maniye even before the Wolf. Now his thought acknowledges that he sired her. What a priest may claim in public and what he wants for his daughter pull him in different directions.",
+      "refs": [6, 15, 7, 19]
+    },
+    {
+      "id": "axe",
+      "house": "wolf",
+      "name": "Broken Axe",
+      "epithet": "Tracker and challenger",
+      "at": [158, 586],
+      "generation": 2,
+      "w": 150,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Tiger and the Wolf · Chapter 46 · PT574 · the challenge",
+      "note": "Sent to recover Maniye after her escape, he finally calls the man who gave that order to single combat. The challenge buys time that the girl can use to bring forth her Champion.",
+      "refs": [7, 6]
+    },
+    {
+      "id": "hesprec",
+      "house": "serpent",
+      "name": "Hesprec",
+      "epithet": "Serpent priest",
+      "at": [563, 586],
+      "generation": 2,
+      "w": 150,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Tiger and the Wolf · Chapter 4 · PT55 · Maniye remembers a stranger’s name",
+      "note": "The captive whose unfamiliar name lodges in Maniye’s mind becomes a companion. A bond first formed around the sacrifice pit outlasts her attempt to find a place with either parent.",
+      "refs": [8, 20, 19]
+    },
+    {
+      "id": "asman",
+      "house": "reach",
+      "name": "Asman",
+      "epithet": "Clan head",
+      "at": [834, 492],
+      "generation": 0,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Bear and the Serpent · Chapter 27 · PT283 · advice for his son",
+      "note": "Old Asman expects his son to take his name one day. His doubts about the boy’s judgement are a particular danger for a clan that joins a fight only when it expects to win.",
+      "refs": [9, 10]
+    },
+    {
+      "id": "son",
+      "house": "reach",
+      "name": "Asmander",
+      "epithet": "Firstborn",
+      "at": [834, 361],
+      "generation": 1,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Bear and the Serpent · Chapter 40 · PT420 · negotiating his father’s retirement",
+      "note": "The son invokes his future seat beside the Kasra as proof that his father’s ambitions for the family have been fulfilled. That success is an argument for handing over power.",
+      "refs": [9, 10, 11, 22]
+    },
+    {
+      "id": "esumit",
+      "house": "serpent",
+      "name": "Esumit",
+      "epithet": "Tecumet’s voice",
+      "at": [1237, 361],
+      "generation": 1,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Bear and the Serpent · Chapter 8 · PT89 · the embassy on the barge",
+      "note": "Esumit addresses the chief of the Bluegreen Reach on the ruler’s behalf. The formal honours offered to an envoy coexist with an unambiguous charge of rebellion against the prince.",
+      "refs": [11]
+    },
+    {
+      "id": "venat",
+      "house": "dragon",
+      "name": "Venat",
+      "epithet": "Pirate in exile",
+      "at": [1237, 492],
+      "generation": 1,
+      "w": 190,
+      "h": 71,
+      "size": 16,
+      "major": true,
+      "locator": "The Bear and the Serpent · Chapter 35 · PT357 · the encounter before the duel",
+      "note": "Venat presses the son about a much earlier order from the father. The question of when Asmander first disobeyed Asman hangs over their fight.",
+      "refs": [12]
     }
   ],
   "edges": [
@@ -171,9 +299,12 @@
       "from": "akrit",
       "to": "maniye",
       "kind": "parent",
-      "label": "Father",
+      "label": "Claimed",
       "pinLabel": true,
-      "note": "The Tiger and the Wolf · Chapter 1, the returning hunters · Maniye dreads her father’s reaction."
+      "note": "The Tiger and the Wolf · Chapter 1 calls Akrit her father. Chapter 47, PT592 and 604, rejects the claim. The Bear and the Serpent · Recap, PT6, identifies Kalameshli.",
+      "certainty": "false-belief",
+      "dotted": true,
+      "via": [[230,490], [315,530]]
     },
     {
       "from": "queen",
@@ -181,7 +312,8 @@
       "kind": "parent",
       "label": "Mother",
       "pinLabel": true,
-      "note": "The Tiger and the Wolf · Author’s synopsis · Maniye takes after both parents."
+      "note": "The Tiger and the Wolf · Author’s synopsis · Maniye takes after both parents.",
+      "via": [[490,490], [403,530]]
     },
     {
       "from": "tecuman",
@@ -198,6 +330,70 @@
       "label": "Partners",
       "pinLabel": true,
       "note": "The Bear and the Serpent · Chapter 1, after the Raven’s report · Their talent for trouble earns them the nickname Twins."
+    },
+    {
+      "from": "takes",
+      "to": "maniye",
+      "kind": "secret-parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "The Bear and the Serpent · Recap, PT6, and chapter 24, PT256. The Wolf priest fathered Maniye."
+    },
+    {
+      "from": "akrit",
+      "to": "axe",
+      "kind": "bond",
+      "label": "Orders",
+      "pinLabel": true,
+      "note": "The Tiger and the Wolf · Chapter 7, PT97. Broken Axe receives the pursuit order."
+    },
+    {
+      "from": "axe",
+      "to": "maniye",
+      "kind": "bond",
+      "label": "Time",
+      "pinLabel": true,
+      "note": "The Bear and the Serpent · Recap, PT7. The duel gives the Champion time to emerge."
+    },
+    {
+      "from": "maniye",
+      "to": "hesprec",
+      "kind": "bond",
+      "label": "Frees",
+      "pinLabel": true,
+      "note": "The Tiger and the Wolf · Chapter 7, PT96. The girl takes the intended sacrifice with her."
+    },
+    {
+      "from": "asman",
+      "to": "son",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "The Bear and the Serpent · Chapter 40, PT420. The firstborn asks his father to retire."
+    },
+    {
+      "from": "son",
+      "to": "tecuman",
+      "kind": "bond",
+      "label": "Ally",
+      "pinLabel": true,
+      "note": "The Bear and the Serpent · Chapter 23, PT249. Asmander offers the prince options beyond the fortress."
+    },
+    {
+      "from": "esumit",
+      "to": "sister",
+      "kind": "bond",
+      "label": "Voice",
+      "pinLabel": true,
+      "note": "The Bear and the Serpent · Chapter 8, PT89. Esumit announces the Kasra’s reply."
+    },
+    {
+      "from": "venat",
+      "to": "asman",
+      "kind": "bond",
+      "label": "Enemies",
+      "pinLabel": true,
+      "note": "The Bear and the Serpent · Chapter 39, PT395–396. The chief accuses Venat of undermining his son."
     }
   ],
   "unions": [],
@@ -208,10 +404,20 @@
       "note": "The mound and the longhouse roof meet at a slope. This outline marks a family memory. It gives no dimensions.",
       "refs": [0],
       "marks": [
-        { "path": "M380 273 L476 210 L619 210 L707 273 Z", "stroke": "pen", "weight": 2, "fill": "#a58d5f" },
-        { "path": "M472 211 L477 173 L608 173 L627 211 Z", "stroke": "pen", "weight": 2, "fill": "#9d6a39" },
-        { "path": "M511 188 L547 188 L547 194 L511 194 Z", "fill": "pen" },
-        { "at": [540, 313], "text": "He raised the mound.", "size": 25, "italic": true }
+        {
+          "path": "M361.6 200.6 L430.7 155.2 L533.7 155.2 L597 200.6 Z",
+          "stroke": "pen",
+          "weight": 2,
+          "fill": "#a58d5f"
+        },
+        {
+          "path": "M427.8 155.9 L431.4 128.6 L525.8 128.6 L539.4 155.9 Z",
+          "stroke": "pen",
+          "weight": 2,
+          "fill": "#9d6a39"
+        },
+        { "path": "M455.9 139.4 L481.8 139.4 L481.8 143.7 L455.9 143.7 Z", "fill": "pen" },
+        { "at": [476.8, 229.4], "text": "He raised the mound.", "size": 18, "italic": true }
       ]
     },
     {
@@ -221,89 +427,88 @@
       "refs": [1],
       "marks": [
         {
-          "path": "M237.3 746.7 L248.6 764.1 L246.6 788.3 L249.5 788.2 L241.9 788.2 L242.3 788 L243.3 765.4 L231.7 750.7 Z",
+          "path": "M240.6 751.6 L249 764.4 L247.5 782.3 L249.6 782.3 L244 782.3 L244.3 782.1 L245 765.4 L236.5 754.5 Z",
           "fill": "#3c4951",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M173.6 750.8 L158.2 768.9 L151.6 792.3 L154.7 791.9 L147 791.9 L147.5 791.3 L153.2 766.5 L168.3 746.5 Z",
+          "path": "M193.5 754.6 L182.1 768 L177.2 785.3 L179.5 785 L173.8 785 L174.2 784.6 L178.4 766.2 L189.5 751.4 Z",
           "fill": "#3c4951",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M222.5 729.4 L234.4 717.5 L239.5 702.2 L242.9 710.7 L248 709 L254.8 717.5 L270.1 722.6 L270.1 728.6 L256.5 731.1 L248 732.8 L242.9 744.7 L237.8 751.5 L234.8 748.8 L233.4 771.1 L225 793.2 L228.1 792.6 L220.5 792.6 L221 791.8 L227.9 770.1 L228 748.6 L219.1 758.3 L197 753.2 L183.4 748.1 L174.4 749.8 L168.5 768.9 L174.6 793.4 L177.6 794.1 L170 794.1 L170.5 794.6 L161.3 769.4 L164.5 747.6 L159.6 741.3 L154.5 734.5 L137.5 715.8 L125.6 712.4 L135.8 722.6 L152.8 727.7 L171.5 727.7 L197 731.1 Z",
+          "path": "M229.7 738.8 L238.5 730 L242.2 718.6 L244.7 724.9 L248.5 723.7 L253.6 730 L264.9 733.7 L264.9 738.2 L254.8 740 L248.5 741.3 L244.7 750.1 L241 755.1 L238.8 753.1 L237.7 769.6 L231.5 786 L233.8 785.5 L228.2 785.5 L228.5 784.9 L233.6 768.9 L233.7 753 L227.1 760.1 L210.8 756.4 L200.7 752.6 L194.1 753.9 L189.7 768 L194.2 786.1 L196.4 786.6 L190.8 786.6 L191.2 787 L184.4 768.4 L186.7 752.2 L183.1 747.6 L179.3 742.5 L166.8 728.7 L157.9 726.2 L165.5 733.7 L178.1 737.5 L191.9 737.5 L210.8 740 Z",
           "fill": "#536670",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M653.4 753 L656.9 751.4 L661.7 749 L666.9 746.8 L671.8 745.4 L675.6 745.6 L678.4 747.2 L682 750.5 L685.7 755 L689.6 759.7 L693.5 764 L697.6 767.2 L704.8 769.7 L711.6 769.4 L717.3 766.7 L720.5 762.1 L722.6 756.4 L724 751.1 L724.9 747.5 L720.4 746.1 L719.2 749.7 L717.7 754.9 L715.8 759.7 L713.8 762.3 L710.3 763.9 L705.9 763.9 L700.5 761.8 L697.9 759.5 L694.6 755.5 L690.9 750.7 L687 745.9 L682.7 741.6 L677.6 738.6 L671.1 738 L664.5 739.5 L658.5 741.8 L653.6 744.1 L650.2 745.4 Z",
+          "path": "M548.5 756.2 L551.1 755 L554.7 753.3 L558.5 751.6 L562.1 750.6 L564.9 750.7 L567 751.9 L569.7 754.4 L572.4 757.7 L575.3 761.2 L578.2 764.4 L581.2 766.7 L586.6 768.6 L591.6 768.4 L595.8 766.4 L598.2 763 L599.7 758.7 L600.8 754.8 L601.4 752.2 L598.1 751.1 L597.2 753.8 L596.1 757.6 L594.7 761.2 L593.2 763.1 L590.6 764.3 L587.4 764.3 L583.4 762.7 L581.4 761 L579 758.1 L576.3 754.5 L573.4 751 L570.2 747.8 L566.4 745.6 L561.6 745.1 L556.7 746.2 L552.3 747.9 L548.7 749.6 L546.1 750.6 Z",
           "fill": "#b9511b",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M662.5 749.2 L650.7 736.2 L616.4 737.4 L578.7 732.6 L558.6 735 L550.4 724.4 L542.1 733.8 L526.8 737.4 L515 749.2 L518.5 758.6 L538.6 761 L559.8 776.3 L551.5 785.7 L538.6 788.1 L538.6 794 L562.2 794 L582.2 770.4 L586.9 788.1 L579.9 794 L596.4 794 L594 772.8 L633 768 L636.5 781 L621.2 786.9 L620 794 L642.4 794 L650.7 770.4 L666 788.1 L662.5 794 L679 794 L661.3 764.5 Z",
+          "path": "M555.3 753.4 L546.5 743.8 L521.1 744.7 L493.2 741.1 L478.4 742.9 L472.3 735.1 L466.2 742 L454.8 744.7 L446.1 753.4 L448.7 760.4 L463.6 762.1 L479.3 773.5 L473.1 780.4 L463.6 782.2 L463.6 786.6 L481 786.6 L495.8 769.1 L499.3 782.2 L494.1 786.6 L506.3 786.6 L504.6 770.9 L533.4 767.3 L536 776.9 L524.7 781.3 L523.8 786.6 L540.4 786.6 L546.5 769.1 L557.8 782.2 L555.3 786.6 L567.5 786.6 L554.4 764.7 Z",
           "fill": "#d5862b",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M566.9 736.2 L559.8 736.2 L566.9 751.5 L565.7 761 L571.6 748 Z",
+          "path": "M484.5 743.8 L479.3 743.8 L484.5 755.1 L483.6 762.1 L488 752.5 Z",
           "fill": "#3c271d",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M579.9 737.4 L572.8 737.4 L579.9 752.7 L578.7 762.1 L584.6 749.2 Z",
+          "path": "M494.1 744.7 L488.9 744.7 L494.1 756 L493.2 763 L497.6 753.4 Z",
           "fill": "#3c271d",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M592.8 738.5 L585.8 738.5 L592.8 753.9 L591.7 763.3 L597.6 750.3 Z",
+          "path": "M503.7 745.5 L498.5 745.5 L503.7 756.9 L502.9 763.8 L507.2 754.2 Z",
           "fill": "#3c271d",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M605.8 739.7 L598.7 739.7 L605.8 755.1 L604.6 764.5 L610.5 751.5 Z",
+          "path": "M513.3 746.4 L508 746.4 L513.3 757.8 L512.4 764.7 L516.8 755.1 Z",
           "fill": "#3c271d",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M618.8 740.9 L611.7 740.9 L618.8 756.2 L617.6 765.7 L623.5 752.7 Z",
+          "path": "M522.9 747.3 L517.7 747.3 L522.9 758.6 L522 765.6 L526.4 756 Z",
           "fill": "#3c271d",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M631.8 742.1 L624.7 742.1 L631.8 757.4 L630.6 766.9 L636.5 753.9 Z",
+          "path": "M532.5 748.2 L527.3 748.2 L532.5 759.5 L531.6 766.5 L536 756.9 Z",
           "fill": "#3c271d",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M644.8 743.3 L637.7 743.3 L644.8 758.6 L643.6 768 L649.5 755.1 Z",
+          "path": "M542.2 749 L536.9 749 L542.2 760.4 L541.3 767.3 L545.6 757.8 Z",
           "fill": "#3c271d",
           "stroke": "pen",
           "weight": 1.4
         },
-        { "at": [197, 837], "text": "Wolf", "size": 26, "italic": false },
-        { "at": [607, 837], "text": "Tiger", "size": 26, "italic": false }
+        { "at": [210.8, 818.4], "text": "Wolf", "size": 19.2, "italic": false },
+        { "at": [514.2, 818.4], "text": "Tiger", "size": 19.2, "italic": false }
       ]
     },
     {
       "name": "Rival heirs",
-      "locator": "The Bear and the Serpent · Pan Macmillan synopsis, struggle for the throne",
-      "refs": [3],
-      "note": "The publisher describes twin claimants and one throne. Neither the namesake scouts nor the rescue at the rock belong to this succession.",
+      "locator": "The Bear and the Serpent · Pan Macmillan synopsis, struggle for the throne · Chapter 4, PT41",
+      "refs": [3, 5],
+      "note": "The two seats in chapter 4 give political form to the rivalry described by the publisher. The partners in the lower panel have only a nickname in common with the royal pair.",
       "marks": [
-        { "at": [1066, 342], "text": "Only one can rule.", "size": 34, "italic": false },
-        { "at": [1066, 392], "text": "The synopsis confirms they are twins.", "size": 23, "italic": true }
+        { "at": [1035, 285], "text": "One throne, two courts", "size": 22, "italic": true }
       ]
     },
     {
@@ -313,60 +518,52 @@
       "refs": [1],
       "marks": [
         {
-          "path": "M816 730.6 L848.4 719.8 L870 712.6 L839.4 658.6 L852 660.4 L859.2 649.6 L873.6 660.4 L886.2 658.6 L915 703.6 L936.6 696.4 L951 700.9 L972.6 711.7 L950.1 716.2 L933 729.7 L909.6 737.8 L911.4 766.6 L898.8 759.4 L889.8 772 L880.8 757.6 L871.8 737.8 L843 739.6 L821.4 746.8 Z",
+          "path": "M848.7 769.3 L872.3 761.5 L888.1 756.2 L865.8 716.8 L875 718.1 L880.2 710.2 L890.7 718.1 L899.9 716.8 L921 749.6 L936.7 744.4 L947.2 747.7 L963 755.5 L946.6 758.8 L934.1 768.7 L917 774.6 L918.3 795.6 L909.1 790.4 L902.6 799.6 L896 789 L889.4 774.6 L868.4 775.9 L852.6 781.2 Z",
           "fill": "#2a211a",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M1192.8 724.4 L1182.5 740.1 L1184.4 761.9 L1181.7 761.8 L1188.6 761.8 L1188.2 761.6 L1187.3 741.3 L1197.8 728 Z",
+          "path": "M1123.7 764.8 L1116.2 776.3 L1117.6 792.2 L1115.6 792.1 L1120.7 792.1 L1120.4 792 L1119.7 777.1 L1127.4 767.4 Z",
           "fill": "#6f4629",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M1250 728.1 L1264 744.4 L1269.8 765.5 L1267.1 765.1 L1274 765.1 L1273.5 764.6 L1268.4 742.2 L1254.8 724.3 Z",
+          "path": "M1165.5 767.5 L1175.7 779.4 L1180 794.8 L1178 794.5 L1183 794.5 L1182.7 794.2 L1178.9 777.8 L1169 764.7 Z",
           "fill": "#6f4629",
           "stroke": "pen",
           "weight": 1.4
         },
         {
-          "path": "M1206.1 708.9 L1195.3 698.2 L1190.8 684.4 L1187.7 692 L1183.1 690.5 L1177 698.2 L1163.2 702.7 L1163.2 708.1 L1175.5 710.4 L1183.1 711.9 L1187.7 722.6 L1192.3 728.8 L1195 726.3 L1196.3 746.4 L1203.8 766.3 L1201 765.8 L1207.9 765.8 L1207.4 765.1 L1201.1 745.5 L1201.1 726.1 L1209.1 734.9 L1229 730.3 L1241.2 725.7 L1249.3 727.2 L1254.7 744.4 L1249.2 766.4 L1246.4 767.1 L1253.3 767.1 L1252.9 767.6 L1261.2 744.9 L1258.3 725.2 L1262.7 719.6 L1267.3 713.5 L1282.6 696.6 L1293.3 693.6 L1284.1 702.7 L1268.8 707.3 L1252 707.3 L1229 710.4 Z",
+          "path": "M1133.5 753.5 L1125.6 745.7 L1122.3 735.6 L1120 741.2 L1116.7 740.1 L1112.2 745.7 L1102.1 749 L1102.1 752.9 L1111.1 754.6 L1116.7 755.7 L1120 763.5 L1123.4 768 L1125.4 766.2 L1126.3 780.9 L1131.8 795.4 L1129.7 795 L1134.8 795 L1134.4 794.5 L1129.8 780.2 L1129.8 766.1 L1135.6 772.5 L1150.2 769.1 L1159.1 765.8 L1165 766.9 L1168.9 779.4 L1164.9 795.5 L1162.9 796 L1167.9 796 L1167.6 796.3 L1173.7 779.8 L1171.6 765.4 L1174.8 761.3 L1178.1 756.9 L1189.3 744.5 L1197.1 742.3 L1190.4 749 L1179.2 752.3 L1167 752.3 L1150.2 754.6 Z",
           "fill": "#9a6139",
           "stroke": "pen",
           "weight": 1.4
         },
-        { "at": [1066, 829], "text": "“The Twins” is a nickname.", "size": 29, "italic": true }
+        { "at": [1031.2, 841.2], "text": "“The Twins” is a nickname.", "size": 21.2, "italic": true }
       ]
     }
   ],
   "bands": [
     {
       "id": "family",
-      "label": "Maniye’s family",
-      "left": 39,
-      "top": 110,
-      "right": 744,
-      "bottom": 879,
+      "label": "Who can claim Maniye?",
+      "left": 34,
+      "top": 108,
+      "right": 690,
+      "bottom": 881,
       "kind": "house"
     },
     {
       "id": "crown",
-      "label": "The succession",
-      "left": 765,
-      "top": 110,
-      "right": 1360,
-      "bottom": 453,
+      "label": "The Daybreak Throne",
+      "left": 702,
+      "top": 108,
+      "right": 1364,
+      "bottom": 566,
       "kind": "house"
     },
-    {
-      "id": "grass",
-      "label": "The scouts in the grass",
-      "left": 765,
-      "top": 478,
-      "right": 1360,
-      "bottom": 879,
-      "kind": "house"
-    }
+    { "id": "grass", "label": "The scouts", "left": 702, "top": 580, "right": 1364, "bottom": 881, "kind": "house" }
   ]
 }

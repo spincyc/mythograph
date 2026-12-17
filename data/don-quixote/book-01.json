@@ -1,13 +1,17 @@
 {
   "title": "Don Quixote · Part I",
-  "sources": ["https://www.gutenberg.org/cache/epub/996/pg996.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+    "https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/parte1/cap26/cap26_02.htm",
+    "https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/parte1/cap35/default.htm"
+  ],
   "unit": "part",
-  "limits": "The first route selects episodes on the second sally. The opening sally and the return home lie outside it. Florence belongs to the manuscript and Micomicon to Dorothea’s performance.",
+  "limits": "The first route selects episodes on the second sally. Follow the other paths for the first departure, Sancho’s undelivered letter and the return by cart. Florence belongs to the manuscript and Micomicon to Dorothea’s performance.",
   "routes": [
     {
       "name": "Back to the same garret",
       "major": true,
-      "refs": [0],
+      "refs": [0, 2],
       "note": "I.XV–XXXV. Rocinante’s approach to the mares leaves both men in need of shelter. On their return they find the same landlord, the same bedchamber and a tale set in Florence.",
       "stops": [
         "The carriers’ meadow", "The inn of the wineskins", "Sierra Morena", "The spring",
@@ -55,10 +59,256 @@
           "label": "A giant in the garret",
           "locator": "I.XXXII · I.XXXV",
           "note": "Don Quixote sleeps in the same garret. Sancho’s cry stops the curate’s reading. The landlord recognises his wine in what Sancho takes for blood. Dorothea promises a county as princess, then joins the listeners asking for the end.",
-          "refs": [0],
+          "refs": [0, 2],
           "links": [
             { "hash": "#don-quixote-timeline?event=cry", "label": "Where the reading stops" }
           ]
+        }
+      ]
+    },
+    {
+      "name": "A knight on borrowed credit",
+      "major": true,
+      "refs": [0],
+      "note": "I.I–V. The keeper’s advice to carry money sends the new knight home. Before he gets there he tries to settle a debt and loses his lance.",
+      "stops": ["La Mancha village", "The first inn", "Andrés’s oaks", "The silk merchants", "La Mancha village"],
+      "visits": [
+        {
+          "id": "princess/naming",
+          "place": "La Mancha village",
+          "label": "Before the back door opens",
+          "locator": "I.I · I.II",
+          "note": "He gives his horse a name, appends La Mancha to his own and chooses a lady. Only after slipping away does he remember he still needs someone to dub him a knight.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/trough",
+          "place": "The first inn",
+          "label": "A watch by the well",
+          "locator": "I.II · I.III",
+          "note": "The innkeeper diverts the vigil to a courtyard. Carriers need the trough for their animals. After two attacks on them, the keeper consults his account book and hurries the ceremony along.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/wages",
+          "place": "Andrés’s oaks",
+          "label": "An order to pay",
+          "locator": "I.IV · 3367–3481",
+          "note": "A mare stands at one oak and a boy at another. Don Quixote reckons Andrés is owed sixty-three reals. The master promises to pay at home and beats the boy again once the knight has gone.",
+          "refs": [0],
+          "links": [
+            { "hash": "#don-quixote-timeline?event=wages", "label": "What Andrés is owed" }
+          ]
+        },
+        {
+          "id": "princess/traders",
+          "place": "The silk merchants",
+          "label": "Proof of beauty",
+          "locator": "I.IV · 3500–3590",
+          "note": "After a fork in the road, merchants bound for Murcia to buy silk want to see Dulcinea before proclaiming her beauty. Rocinante stumbles in the charge. A muleteer breaks up the knight’s lance.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/alonso",
+          "place": "La Mancha village",
+          "label": "A neighbour brings him in",
+          "locator": "I.V · Pedro Alonso’s return",
+          "note": "Pedro Alonso puts him on the ass and secures even the broken lance to Rocinante. The neighbour waits for darkness to bring him into the village.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Following Marcela",
+      "major": true,
+      "refs": [0],
+      "note": "I.VII–XV. Sancho rides out in hope of an island. A meal with goatherds draws the travellers to a burial, then into the woods in pursuit of the woman the mourners blame.",
+      "stops": [
+        "La Mancha village", "Windmills", "The coach road", "Goatherds’ camp", "Marcela’s rock",
+        "The carriers’ meadow"
+      ],
+      "visits": [
+        {
+          "id": "princess/squire",
+          "place": "La Mancha village",
+          "label": "An island for a squire",
+          "locator": "I.VII · second departure",
+          "note": "The knight recruits a neighbour with the prospect of a governorship. They leave by night, Sancho riding his ass with provisions.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/sails",
+          "place": "Windmills",
+          "label": "A sail takes the lance",
+          "locator": "I.VIII · 4361–4405",
+          "note": "Sancho can explain the turning of the stones. Don Quixote insists on giants and charges. A gust breaks the lance and sweeps horse and rider over the plain.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/biscayan",
+          "place": "The coach road",
+          "label": "A duel left hanging",
+          "locator": "I.VIII · I.IX",
+          "note": "On the road towards Puerto Lapice, friars happen to travel ahead of a coach. Quixote reads an abduction into the arrangement. The text breaks off with his sword and the Biscayan’s raised.",
+          "refs": [0],
+          "links": [
+            { "hash": "#don-quixote-timeline?event=cut", "label": "Where the account breaks" }
+          ]
+        },
+        {
+          "id": "princess/supper",
+          "place": "Goatherds’ camp",
+          "label": "News over supper",
+          "locator": "I.XI · I.XII",
+          "note": "After the meal with the goatherds a lad brings word of Chrysostom’s death. His unusual burial request sends a party out to see the funeral.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/marcela",
+          "place": "Marcela’s rock",
+          "label": "A voice above the grave",
+          "locator": "I.XIII · I.XIV",
+          "note": "The grave is being dug by the rock. Marcela speaks from above it, rejecting the idea that another person’s love can oblige her to return it. She walks off into the wood.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/search",
+          "place": "The carriers’ meadow",
+          "label": "A search abandoned",
+          "locator": "I.XV · 6309–6320",
+          "note": "Don Quixote and Sancho spend more than two hours looking for her in the wood. The search ends in the heat at a stream where they let the animals loose and share provisions.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "The road into hiding",
+      "major": true,
+      "refs": [0],
+      "note": "I.XVII–XXIII. A succession of supposed battles ends in a real fear of pursuit. Sancho finally persuades his master to leave the highway.",
+      "stops": ["The inn of the wineskins", "The hillock", "Fulling mills", "The chain gang", "Sierra Morena"],
+      "visits": [
+        {
+          "id": "princess/leave",
+          "place": "The inn of the wineskins",
+          "label": "Over the wall",
+          "locator": "I.XVII · the blanket",
+          "note": "Quixote outside can see the men tossing Sancho inside but cannot get over the wall. Maritornes supplies a drink. Sancho gets away with the debt outstanding.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/sheep",
+          "place": "The hillock",
+          "label": "A view of two armies",
+          "locator": "I.XVIII · 7420–7544",
+          "note": "Dust rising in two directions brings them up the hillock to watch. Sancho stays there as the knight rides down into the sheep and the shepherds reach for their slings.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/din",
+          "place": "Fulling mills",
+          "label": "Six hammers",
+          "locator": "I.XX · 8355–8399",
+          "note": "After a night listening in the dark they go through chestnut trees. At the foot of the rocks, falling water and six hammers working in alternation explain the noise.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/gines",
+          "place": "The chain gang",
+          "label": "A mission refused",
+          "locator": "I.XXII · the freed prisoners",
+          "note": "The knight frees a chain of men bound for the galleys and wants them to present themselves together to Dulcinea. Ginés explains the danger of travelling in a group. Stones follow.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/valise",
+          "place": "Sierra Morena",
+          "label": "Out of reach of the Brotherhood",
+          "locator": "I.XXIII · 9486–9588",
+          "note": "Sancho urges the refuge of the crags. There a torn valise yields gold for the squire and writing for the knight. The search for its owner leads to Cardenio.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Sancho and the missing letter",
+      "major": true,
+      "refs": [0, 1],
+      "note": "I.XXV–XXIX. Follow the messenger as far as the inn and back to his master. His later account of Dulcinea sifting wheat adds no stop in El Toboso.",
+      "stops": ["Sierra Morena", "The inn of the wineskins", "Cardenio’s glen", "Sierra Morena"],
+      "visits": [
+        {
+          "id": "princess/penance",
+          "place": "Sierra Morena",
+          "label": "A letter in a notebook",
+          "locator": "I.XXV · the isolated peak",
+          "note": "A brook runs beneath the peak where the knight will do penance. He writes to Dulcinea and adds an order on his niece for three young asses. Sancho must first see a sample of the penance.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/notebook",
+          "place": "The inn of the wineskins",
+          "label": "A tale from memory",
+          "locator": "I.XXVI · 11040–11148",
+          "note": "The blanket keeps Sancho outside despite his appetite. The curate and barber recognise Rocinante and his rider. Unable to produce the notebook, Sancho mangles the letter in recitation.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "princess/broom",
+          "place": "Cardenio’s glen",
+          "label": "A trail of branches",
+          "locator": "I.XXVII · 11304–11338",
+          "note": "Sancho recognises the broom branches he laid down. He goes ahead while the curate and barber wait in the shade by a rivulet. They hear a man singing.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/answer",
+          "place": "Sierra Morena",
+          "label": "An answer without delivery",
+          "locator": "I.XXIX · 12514–12524",
+          "note": "Back with the party, Sancho reports his master’s refusal to obey the summons he attributed to Dulcinea. The knight wants to earn her favour first. Dorothea can offer him just such a feat.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "The curate’s convoy",
+      "major": true,
+      "refs": [0],
+      "note": "I.XLVI–LII. The men who disguised a rescue as an enchantment must make concessions to the appetites of the oxen and of their passenger.",
+      "stops": ["The inn of the wineskins", "The canon’s road", "Ox pasture", "La Mancha village"],
+      "visits": [
+        {
+          "id": "princess/cage",
+          "place": "The inn of the wineskins",
+          "label": "A cage for the sleeper",
+          "locator": "I.XLVI · the signal to leave",
+          "note": "The curate and barber have a cage made. Disguised companions bind Don Quixote as he sleeps and the barber supplies a prophecy to explain the journey.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/oxen",
+          "place": "The canon’s road",
+          "label": "A canon overtakes the cart",
+          "locator": "I.XLVII · 19907–19968",
+          "note": "Officers flank the cart. The carter proposes a valley for the oxen but the barber knows a better one. A faster party catches up and the canon of Toledo asks about their prisoner.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/pasture",
+          "place": "Ox pasture",
+          "label": "Freedom on parole",
+          "locator": "I.XLVIII · I.XLIX · I.LII",
+          "note": "At pasture the oxen are unyoked. The knight gets out on his word. When he sees white-clad penitents coming down a slope, he mistakes the image in their procession for a woman in distress.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/plaza",
+          "place": "La Mancha village",
+          "label": "An audience in the plaza",
+          "locator": "I.LII · 21422–21455",
+          "note": "After the blow in the procession the knight consents to go back in the cart. The carter makes him comfortable on hay. The village square is full when the procession of oxen and escorts arrives.",
+          "refs": [0]
         }
       ]
     }

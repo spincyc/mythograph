@@ -1,13 +1,20 @@
 {
   "title": "Don Quixote · Part II",
-  "sources": ["https://www.gutenberg.org/cache/epub/996/pg996.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/996/pg996.txt",
+    "https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/parte2/cap22/default.htm",
+    "https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/parte2/cap29/default.htm",
+    "https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/parte2/cap55/default.htm",
+    "https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/parte2/cap59/cap59_03.htm",
+    "https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/parte2/cap61/default.htm"
+  ],
   "unit": "part",
-  "limits": "The second route follows the third sally from the imitation Arcadia. It ends in Barcelona. Saragossa is a rejected destination, and the diagram of the joust represents Don Juan’s report.",
+  "limits": "The opening route reaches Barcelona. Saragossa remains a rejected destination. The other journeys trace the search for Dulcinea, the duke’s reception, Sancho’s separate governorship and the homecoming.",
   "routes": [
     {
       "name": "Around Saragossa",
       "major": true,
-      "refs": [0],
+      "refs": [0, 4, 5],
       "note": "II.LVIII–LXII. First the shepherds know the printed knight. Then two readers introduce a second Don Quixote. The travellers ride away from his exploits, only to meet his book again.",
       "stops": ["Mock Arcadia", "The inn of the rival book", "Roque’s thicket", "Barcelona"],
       "visits": [
@@ -25,7 +32,7 @@
           "label": "The jousts refused",
           "locator": "II.LIX · 38991–39020",
           "note": "Don Juan reports a tilt at Saragossa in the rival book. Don Quixote refuses to match its account. Don Jeronimo suggests Barcelona.",
-          "refs": [0],
+          "refs": [0, 4],
           "links": [
             { "hash": "#don-quixote-timeline?event=refuse", "label": "Who proposed Barcelona?" }
           ]
@@ -36,7 +43,7 @@
           "label": "An uncertain grove",
           "locator": "II.LX · II.LXI",
           "note": "The knight asks for a road that avoids Saragossa. The narrator hesitates between oak and cork trees at the night stop. Roque later leads the pair by hidden paths.",
-          "refs": [0]
+          "refs": [0, 5]
         },
         {
           "id": "detour/barcelona",
@@ -44,10 +51,220 @@
           "label": "A rival in proof",
           "locator": "II.LXI · II.LXII",
           "note": "They reach the strand on Saint John’s Eve. In a Barcelona printing house the knight finds the other author’s second part under correction. The proposed tilting at the ring never takes place.",
-          "refs": [0],
+          "refs": [0, 5],
           "links": [
             { "hash": "#don-quixote-timeline?event=proof", "label": "Back in print" }
           ]
+        }
+      ]
+    },
+    {
+      "name": "From a palace to a cave",
+      "major": true,
+      "refs": [0, 1],
+      "note": "II.VIII–XXIII. First Sancho must show his master a palace he has never seen. By the cave it is Don Quixote who has to describe a world his companions cannot check.",
+      "stops": ["La Mancha village", "El Toboso", "Don Diego’s house", "Wedding field", "Montesinos"],
+      "visits": [
+        {
+          "id": "detour/third",
+          "place": "La Mancha village",
+          "label": "A third departure",
+          "locator": "II.VII · II.VIII",
+          "note": "After bargaining over wages, Sancho leaves with the knight. Carrasco accompanies them a little way. Don Quixote wants his lady’s blessing before any further exploit.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/church",
+          "place": "El Toboso",
+          "label": "The dark mass ahead",
+          "locator": "II.IX · II.X",
+          "note": "A building that might be Dulcinea’s palace proves to be the church. They withdraw before daybreak. Sancho later presents one of three countrywomen on the road as their lady.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/diego",
+          "place": "Don Diego’s house",
+          "label": "A poet in the household",
+          "locator": "II.XVIII · 27051–27064",
+          "note": "Don Diego’s son Lorenzo tests his guest in conversation. After four days the knight presses on, still intending to attend the jousts at Saragossa.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/basilio",
+          "place": "Wedding field",
+          "label": "A bridegroom replaced",
+          "locator": "II.XX · II.XXI",
+          "note": "Camacho provides the banquet. Basilio’s apparent mortal wound wins a wedding to Quiteria before he reveals the trick. Don Quixote stands ready to defend the marriage.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/cave-guide",
+          "place": "Montesinos",
+          "label": "At the lip of the cave",
+          "locator": "II.XXII · II.XXIII",
+          "note": "After three days with the newlyweds a scholar guides the pair. The men above lower the knight by rope. The duration of the visit and the identity of the woman he says he saw below are both in dispute.",
+          "refs": [0, 1],
+          "links": [
+            { "hash": "#don-quixote-timeline?event=inside", "label": "Two reckonings of time" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rescues that cost money",
+      "major": true,
+      "refs": [0, 2],
+      "note": "II.XXIV–XXXI. Master Pedro presents a bill for a rescue on stage. Fishermen lose a boat to another rescue and have a second claim on the travellers’ purse.",
+      "stops": ["Montesinos", "The puppet inn", "Elm and beech", "The Ebro", "Hawking meadow", "The duke’s castle"],
+      "visits": [
+        {
+          "id": "detour/margin",
+          "place": "Montesinos",
+          "label": "An objection in the margin",
+          "locator": "II.XXIV · translator’s preface to the chapter",
+          "note": "The translator reports a marginal doubt by Cide Hamete about the adventure just narrated. The knight asks his guide about a place to spend the night.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/pedro",
+          "place": "The puppet inn",
+          "label": "A sword among puppets",
+          "locator": "II.XXV · II.XXVI",
+          "note": "Master Pedro has a divining ape and a portable theatre. Don Quixote attacks the pursuing figures to save the lovers. The players then value the wreckage piece by piece.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/pain",
+          "place": "Elm and beech",
+          "label": "A sore night",
+          "locator": "II.XXVII · II.XXVIII · 30132–30140",
+          "note": "Sancho’s imitation of an ass brings a beating from men sensitive about braying. He sleeps under a beech, his master under an elm. They set off for the river at dawn.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/bark",
+          "place": "The Ebro",
+          "label": "An oarless craft",
+          "locator": "II.XXIX · 30160–30175, 30337–30356",
+          "note": "Two days after leaving the grove they find a boat tied to a tree. Current draws it towards mill wheels. The millers rescue the would-be rescuers and the fishermen demand payment.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "detour/hawk",
+          "place": "Hawking meadow",
+          "label": "A lady in green",
+          "locator": "II.XXX · the hunting party",
+          "note": "The next day they emerge from a wood to see a hawking party on a meadow. Sancho approaches the lady on the white mount. The duchess already knows the pair from their printed history.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/welcome",
+          "place": "The duke’s castle",
+          "label": "Honours arranged in advance",
+          "locator": "II.XXXI · reception at the castle",
+          "note": "The duke rides ahead to give instructions. Servants know the traveller’s name and provide a ceremonial welcome that seems to establish the reality of his vocation.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Sancho goes to govern",
+      "major": true,
+      "refs": [0, 3],
+      "note": "II.XLIV–LV. The duke lends the name of an island to a walled settlement. The squire leaves on his own account and gets nearer to his master underground than he knows.",
+      "stops": ["The duke’s castle", "Barataria", "Ricote’s grove", "The pit", "The duke’s castle"],
+      "visits": [
+        {
+          "id": "detour/parting",
+          "place": "The duke’s castle",
+          "label": "A squire leaves his master",
+          "locator": "II.XLIV · the departure for office",
+          "note": "The duke’s steward accompanies Sancho to his government. Don Quixote stays behind. Neither companion enjoys the separation as much as the elaborate send-off suggests.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/keys",
+          "place": "Barataria",
+          "label": "Keys, cases and an alarm",
+          "locator": "II.XLV · II.LIII",
+          "note": "The municipality offers keys to a walled town and names the new governor. After hearing suits by day and being trampled between shields during a night alarm, Sancho asks for his ass.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/pilgrim",
+          "place": "Ricote’s grove",
+          "label": "A neighbour among pilgrims",
+          "locator": "II.LIV · 37323–37413",
+          "note": "One of six pilgrims recognises Sancho. It is Ricote, his expelled neighbour. They go off the road for a meal in a grove. Their conversation costs Sancho the remaining daylight for his ride.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/fall",
+          "place": "The pit",
+          "label": "A voice from below",
+          "locator": "II.LV · 37603–37729",
+          "note": "Half a league from the castle, looking for a place to sleep, Sancho falls with Dapple among ruins. A passage brings him to an opening where the knight hears his voice.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "detour/ropes",
+          "place": "The duke’s castle",
+          "label": "A governor’s account",
+          "locator": "II.LV · 37778–37845",
+          "note": "Help fetched from the castle raises Sancho and Dapple. Back before the duke and duchess the former governor reports what he gained from office, including a great deal of hunger.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Home under a vow",
+      "major": true,
+      "refs": [0],
+      "note": "II.LXIV–LXXIV. The White Moon’s terms send the knight back through familiar places. A second inn on the way home brings him face to face with a man from the rival book.",
+      "stops": ["Barcelona", "Mock Arcadia", "The duke’s castle", "Tarfe’s inn", "La Mancha village"],
+      "visits": [
+        {
+          "id": "detour/moon",
+          "place": "Barcelona",
+          "label": "Terms on the strand",
+          "locator": "II.LXIV · II.LXV",
+          "note": "The Knight of the White Moon defeats Don Quixote on the beach and requires a year away from arms. Don Antonio learns privately that the victor is Carrasco.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/pastoral",
+          "place": "Mock Arcadia",
+          "label": "A field recognised",
+          "locator": "II.LXVII · 41200–41213",
+          "note": "Don Quixote recognises the site of the bulls. Remembering the mock Arcadia, he proposes that he and Sancho use their enforced retirement to become shepherds.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/bier",
+          "place": "The duke’s castle",
+          "label": "An unwilling return",
+          "locator": "II.LXVIII · II.LXIX",
+          "note": "Armed men drive the travellers in silence to the same castle. In the court Altisidora lies in state. Another theatrical revival calls for bodily punishment of Sancho.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/certificate",
+          "place": "Tarfe’s inn",
+          "label": "Tarfe gives evidence",
+          "locator": "II.LXXI · II.LXXII",
+          "note": "At an inn with painted hangings Don Quixote hears a name he knows from the rival history. Álvaro Tarfe makes a declaration distinguishing the knights before the alcalde and a notary.",
+          "refs": [0],
+          "links": [
+            { "hash": "#don-quixote-timeline?event=tarfe", "label": "Two knights on paper" }
+          ]
+        },
+        {
+          "id": "detour/hare",
+          "place": "La Mancha village",
+          "label": "From omens to a will",
+          "locator": "II.LXXIII · II.LXXIV",
+          "note": "At the village entrance a quarrel and a hunted hare look like bad signs for Dulcinea. The scheme for a pastoral life survives the arrival. Illness, a will and Alonso Quixano’s death put an end to it.",
+          "refs": [0]
         }
       ]
     }

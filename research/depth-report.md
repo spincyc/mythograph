@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 135 | 624 | 249 | 220 | 155 | 250 | 188 |
+| Current inventory | 759 | 146 | 613 | 239 | 219 | 155 | 250 | 187 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 415 | 21 | 30 | 1 | 26 | 14 |
+| Current inventory | 404 | 19 | 28 | 1 | 26 | 14 |
 
 ## Family medians
 
@@ -29,15 +29,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 10 | 62 | 0 | 0 | 9 | 9 |
+| land | Current inventory | 172 | 11 | 62 | 0 | 0 | 9 | 9 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 6 | 67 | 36 | 0 | 0 | 12 |
+| timeline | Current inventory | 163 | 6 | 69 | 36 | 0 | 0 | 13 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 5 | 32 | 0 | 0 | 0 | 12 |
+| genealogy | Current inventory | 77 | 5 | 34 | 0 | 0 | 0 | 13 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -49,11 +49,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | diagram | Original cohort | 72 | 0 | 0 | 0 | 12 | 0 | 7 |
 | diagram | Cold audit | 268 | 0 | 0 | 0 | 38 | 0 | 3 |
 | diagram | Starting inventory | 268 | 0 | 0 | 0 | 40 | 0 | 3 |
-| diagram | Current inventory | 268 | 0 | 0 | 0 | 46 | 0 | 4 |
+| diagram | Current inventory | 268 | 0 | 0 | 0 | 48 | 0 | 4 |
 
 ## Changed sheets
 
-111 sheets in 24 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+122 sheets in 26 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -82,12 +82,19 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `children-of-earth-and-sky-kin` | 0 → 7 | 0 → 38 | 0 | 0 | 0 | 2 → 15 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky-timeline` | 1 → 8 | 15 → 129 | 15 → 66 | 0 | 0 | 2 → 14 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky-wind` | 0 | 0 | 0 | 32 → 64 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
+| `don-quixote` | 2 → 11 | 9 → 54 | 0 | 0 | 0 → 9 | 1 → 8 | 7 → 43 | 168 → 617 | 0 | Pass |
+| `don-quixote-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 8 | 0 | 0 | 0 | Pass |
+| `don-quixote-timeline` | 2 → 11 | 25 → 115 | 25 → 107 | 0 | 0 | 1 → 8 | 0 | 0 | 0 | Pass |
 | `early-novels` | 1 → 11 | 3 → 79 | 0 | 0 | 0 | 1 → 11 | 2 → 68 | 86 → 106 | 0 | Pass |
 | `early-novels-timeline` | 1 → 13 | 12 → 117 | 12 → 80 | 0 | 0 | 3 → 35 | 0 | 0 | 0 | Pass |
 | `early-novels-towers` | 0 | 0 | 0 | 34 → 70 | 0 | 2 → 16 | 0 | 0 | 0 | Pass |
 | `early-novels-zodiac` | 1 → 10 | 5 → 76 | 0 | 0 | 1 | 10 → 21 | 4 → 66 | 61 → 79 | 0 | Pass |
 | `early-novels-zodiac-press` | 0 | 0 | 0 | 32 → 59 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |
 | `early-novels-zodiac-timeline` | 1 → 15 | 17 → 120 | 17 → 79 | 0 | 0 | 1 → 23 | 0 | 0 | 0 | Pass |
+| `echoes-of-the-fall` | 3 → 10 | 14 → 51 | 0 | 0 | 1 → 6 | 2 → 25 | 11 → 37 | 169 → 175 | 0 | Pass |
+| `echoes-of-the-fall-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 4 → 23 | 0 | 0 | 0 | Pass |
+| `echoes-of-the-fall-steps` | 0 | 0 | 0 | 45 → 62 | 0 | 2 → 7 | 0 | 0 | 0 | Pass |
+| `echoes-of-the-fall-timeline` | 2 → 6 | 23 → 67 | 23 → 67 | 0 | 0 | 2 → 31 | 0 | 0 | 0 | Pass |
 | `final-architecture` | 6 → 15 | 14 → 64 | 0 | 0 | 0 | 7 → 13 | 8 → 49 | 0 | 2 → 0 | Pass |
 | `final-architecture-signals` | 0 | 0 | 0 | 58 | 0 | 7 → 9 | 0 | 0 | 2 → 0 | Pass |
 | `final-architecture-timeline` | 3 → 13 | 27 → 104 | 27 → 101 | 0 | 0 | 10 → 15 | 0 | 0 | 2 → 0 | Pass |
@@ -157,6 +164,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `chickamauga` | 0 | 0 | 0 | 235 → 240 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `chickamauga-land` | 1 → 8 | 12 → 66 | 0 | 0 | 1 | 1 → 7 | 11 → 53 | 361 → 414 | 0 | Pass |
 | `broken-empire-solomon` | 0 | 0 | 0 | 102 → 100 | 0 | 1 → 4 | 0 | 0 | 0 | P1 |
+| `echoes-of-the-fall-basin` | 1 → 9 | 5 → 49 | 0 | 0 | 3 → 7 | 1 → 18 | 4 → 32 | 228 → 244 | 0 | Pass |
+| `echoes-of-the-fall-basin-farewells` | 0 | 0 | 0 | 34 → 56 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `echoes-of-the-fall-basin-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 2 → 17 | 0 | 0 | 0 | Pass |
+| `echoes-of-the-fall-basin-timeline` | 1 → 5 | 21 → 72 | 21 → 72 | 0 | 0 | 1 → 25 | 0 | 0 | 0 | Pass |
 | `final-architecture-child` | 0 | 0 | 0 | 74 → 78 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
 | `final-architecture-child-flight` | 2 → 12 | 4 → 49 | 0 | 0 | 0 | 1 → 12 | 2 → 37 | 0 | 0 | P1 |
 | `final-architecture-child-timeline` | 1 → 9 | 19 → 96 | 19 → 74 | 0 | 0 | 3 → 14 | 0 | 0 | 0 | P1 |

@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,367 events and 1312 links each have a locator and at least one source. The 77 genealogies have 2147 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4686 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 6,544 events and 1328 links each have a locator and at least one source. The 77 genealogies have 2163 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4714 indexed stops.
 
 <!-- /guide -->
 
@@ -133,10 +133,10 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Culture · Ships in conversation | [chronicle · 18](../data/culture-signals-timeline/geography.json) | — | [board · Who sent the all-clear?](../data/culture-signals/map.json) | — |
 | The Culture · Fellow travellers | [chronicle · 15](../data/culture-timeline/geography.json) | — | [board · Who takes whom?](../data/culture-companions/map.json) | — |
 | The Dandelion Dynasty | [chronicle · 20](../data/dandelion-dynasty-timeline/geography.json) | [12 / 3 / 2](../data/dandelion-dynasty-kin/geography.json) | [board · Between the verses](../data/dandelion-dynasty-voices/map.json) | — |
-| Don Quixote | [chronicle · 25](../data/don-quixote-timeline/geography.json) | — | [itinerary · How long can a knight stay?](../data/don-quixote-itinerary/map.json) | — |
+| Don Quixote | [chronicle · 107](../data/don-quixote-timeline/geography.json) | — | [itinerary · How long can a knight stay?](../data/don-quixote-itinerary/map.json) | — |
 | The Big U | [chronicle · 80](../data/early-novels-timeline/geography.json) | — | [board · Eight towers divided](../data/early-novels-towers/map.json) | — |
 | Zodiac | [warp · narrative · 79](../data/early-novels-zodiac-timeline/geography.json) | — | [board · One envelope](../data/early-novels-zodiac-press/map.json) | — |
-| Echoes of the Fall | [chronicle · 23](../data/echoes-of-the-fall-timeline/geography.json) | [8 / 0 / 5](../data/echoes-of-the-fall-kin/geography.json) | [board · A title and a debt](../data/echoes-of-the-fall-steps/map.json) | — |
+| Echoes of the Fall | [chronicle · 67](../data/echoes-of-the-fall-timeline/geography.json) | [15 / 0 / 13](../data/echoes-of-the-fall-kin/geography.json) | [board · A title and a debt](../data/echoes-of-the-fall-steps/map.json) | — |
 | Around the World in Eighty Days | [chronicle · 28](../data/eighty-days-timeline/geography.json) | — | [itinerary · Two messages for Fogg](../data/eighty-days-itinerary/map.json) | — |
 | Elder Race | [chronicle · 23](../data/elder-race-timeline/geography.json) | — | [board · Who hears?](../data/elder-race-voices/map.json) | — |
 | The Empty Throne | [chronicle · 36](../data/empty-throne-timeline/geography.json) | [13 / 0 / 11](../data/empty-throne-kin/geography.json) | [board · Who gets the last word?](../data/empty-throne-claims/map.json) | — |
@@ -212,7 +212,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Bear Head | [chronicle · 15](../data/dogs-of-war-bear-head-timeline/geography.json) | — | [board · Who gets a share?](../data/dogs-of-war-bear-head/map.json) | — |
 | Bee Speaker | [chronicle · 16](../data/dogs-of-war-bee-speaker-timeline/geography.json) | — | [board · Who sent help?](../data/dogs-of-war-bee-speaker/map.json) | — |
 | Dogs of War | [chronicle · 16](../data/dogs-of-war-timeline/geography.json) | — | [board · Who is the enemy?](../data/dogs-of-war/map.json) | — |
-| The Hyena and the Hawk | [chronicle · 21](../data/echoes-of-the-fall-basin-timeline/geography.json) | [4 / 0 / 3](../data/echoes-of-the-fall-basin-kin/geography.json) | [board · Two farewells](../data/echoes-of-the-fall-basin-farewells/map.json) | — |
+| The Hyena and the Hawk | [chronicle · 72](../data/echoes-of-the-fall-basin-timeline/geography.json) | [13 / 1 / 10](../data/echoes-of-the-fall-basin-kin/geography.json) | [board · Two farewells](../data/echoes-of-the-fall-basin-farewells/map.json) | — |
 | The Expert System | [chronicle · 27](../data/expert-system-timeline/geography.json) | — | [board · Who belongs?](../data/expert-system/map.json) | — |
 | Salvation’s Child | [chronicle · 74](../data/final-architecture-child-timeline/geography.json) | — | [board · One page turn](../data/final-architecture-child/map.json) | — |
 | Tomorrow, the Killing | [warp · narrative · 62](../data/low-town-locket-timeline/geography.json) | [15 / 1 / 18](../data/low-town-locket-kin/geography.json) | [board · A promise withheld](../data/low-town-locket/map.json) | — |
