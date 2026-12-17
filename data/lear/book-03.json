@@ -1,0 +1,131 @@
+{
+  "title": "Act 3",
+  "unit": "part",
+  "limits": "The Folger text leaves the shelter unnamed. The farmhouse comes from the scene heading in the Gutenberg edition. Oswald reports thirty-five or thirty-six knights and other men. The drawing takes the higher number of knights.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/3/1/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/3/2/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/3/4/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/3/6/",
+    "https://www.gutenberg.org/cache/epub/1532/pg1532.txt",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/3/7/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/4/2/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/2/3/"
+  ],
+  "routes": [
+    {
+      "name": "Lear",
+      "major": true,
+      "time": "3.1–3.6",
+      "note": "The king stands bareheaded in the rain. Kent brings him to straw, Gloucester to shelter and finally to a litter.",
+      "refs": [0, 1, 2, 3, 4],
+      "stops": ["Open ground", "The hovel", "The farmhouse"],
+      "visits": [
+        {
+          "id": "lear/ground",
+          "place": "Open ground",
+          "label": "The unbonneted king",
+          "note": "Lear challenges the winds and lightning. The Fool stays by him. Kent finds them and offers a little shelter.",
+          "locator": "3.1.8–20 · 3.2.1–8, 65–79",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lear/hovel",
+          "place": "The hovel",
+          "label": "Off with the clothes",
+          "note": "The Fool backs out of the straw in fright. Seeing Poor Tom in his blanket, Lear tears at his own clothes. A torch comes through the rain.",
+          "locator": "3.4.39–49, 71, 109–121",
+          "refs": [2]
+        },
+        {
+          "id": "lear/farm",
+          "place": "The farmhouse",
+          "label": "The trial of a stool",
+          "note": "In the Quarto, Lear puts his daughters on trial and the Fool mistakes a joint stool for Goneril. Lear lies down and asks for the curtains. The Fool last speaks here, at 3.6.90.",
+          "locator": "3.6.1–2, 17–59, 86–90",
+          "refs": [3, 4]
+        }
+      ]
+    },
+    {
+      "name": "Gloucester",
+      "major": true,
+      "time": "3.7",
+      "note": "Gloucester helps Lear to escape. Regan sends Gloucester out of his own gate blind. Cornwall dies of the servant’s wound.",
+      "refs": [5, 6],
+      "stops": ["The upper room"],
+      "visits": [
+        {
+          "id": "gloucester/upper",
+          "place": "The upper room",
+          "label": "Bound to a chair",
+          "note": "Cornwall’s servants bind Gloucester to a chair in his own house. Cornwall puts out one eye with his foot. A servant draws on him and wounds him, Regan stabs the servant from behind, and the other eye goes.",
+          "locator": "3.7.41, 81–114 · 4.2.85–94",
+          "refs": [5, 6]
+        }
+      ]
+    },
+    {
+      "name": "Edgar",
+      "aliases": ["Poor Tom"],
+      "major": true,
+      "time": "3.4–3.6",
+      "note": "Edgar hides under the name of Poor Tom. The king makes him a judge in the trial of his daughters.",
+      "refs": [7, 2, 3, 4],
+      "stops": ["The hovel", "The farmhouse"],
+      "visits": [
+        {
+          "id": "edgar/hovel",
+          "place": "The hovel",
+          "label": "Poor Tom",
+          "note": "Edgar knots his hair and keeps only a blanket round his loins. He meets his father by torchlight without giving himself away.",
+          "locator": "2.3.1–21 · 3.4.39–71, 120–155",
+          "refs": [7, 2]
+        },
+        {
+          "id": "edgar/farm",
+          "place": "The farmhouse",
+          "label": "A judge in a blanket",
+          "note": "Lear sets Tom beside the Fool to judge Goneril. The passage with the joint stool survives only in the Quarto.",
+          "locator": "3.6.17–59, 78–85",
+          "refs": [3, 4]
+        }
+      ]
+    },
+    {
+      "name": "Kent",
+      "aliases": ["Caius"],
+      "major": true,
+      "time": "3.1–3.6",
+      "note": "Kent sees Lear through the storm and takes him up when Gloucester warns of a plot. The litter is ready for Dover.",
+      "refs": [0, 1, 2, 3, 5, 4],
+      "stops": ["Open ground", "The hovel", "The farmhouse"],
+      "visits": [
+        {
+          "id": "kent/ground",
+          "place": "Open ground",
+          "label": "In the rain",
+          "note": "Kent sends a gentleman to Dover to find Cordelia. Then he finds Lear and the Fool in the storm.",
+          "locator": "3.1.34–55 · 3.2.65–79",
+          "refs": [0, 1]
+        },
+        {
+          "id": "kent/hovel",
+          "place": "The hovel",
+          "label": "The walking fire",
+          "note": "Kent urges Lear inside the hovel. The walking fire that frightens the Fool is Gloucester carrying a torch.",
+          "locator": "3.4.1–49, 120–137",
+          "refs": [2]
+        },
+        {
+          "id": "kent/farm",
+          "place": "The farmhouse",
+          "label": "Toward Dover",
+          "note": "Gloucester tells Kent to carry Lear to the litter. Oswald later reports that thirty-five or thirty-six of Lear’s knights meet him at the gate and go with him toward Dover.",
+          "locator": "3.6.86–103 · 3.7.16–21",
+          "refs": [3, 5, 4]
+        }
+      ]
+    }
+  ]
+}

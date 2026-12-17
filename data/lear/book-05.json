@@ -1,0 +1,103 @@
+{
+  "title": "Act 5",
+  "unit": "part",
+  "limits": "The tree stands between two armies. The prison yard, bars and rope stand for the castle, the order to hang Cordelia and the return of Lear with her body.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/5/3/",
+    "https://www.gutenberg.org/cache/epub/1532/pg1532.txt",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/5/2/"
+  ],
+  "routes": [
+    {
+      "name": "Lear",
+      "major": true,
+      "time": "5.3",
+      "note": "Lear thinks he can be happy in prison with Cordelia. He returns carrying her body.",
+      "refs": [0, 1],
+      "stops": ["The prison"],
+      "visits": [
+        {
+          "id": "lear/prison",
+          "place": "The prison",
+          "label": "A feather at her lips",
+          "note": "Edmund tries too late to stop the hanging. Lear holds a feather to Cordelia’s lips, hoping for a breath. The poor fool he mourns is his daughter.",
+          "locator": "5.3.8–20, 290–330, 369–375",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Gloucester",
+      "major": true,
+      "time": "5.2–5.3",
+      "note": "Gloucester waits in the shade during the battle. Edgar later tells how his father dies.",
+      "refs": [2, 0, 1],
+      "stops": ["The tree"],
+      "visits": [
+        {
+          "id": "gloucester/tree",
+          "place": "The tree",
+          "label": "Defeat",
+          "note": "Edgar tells his father that Lear has lost and Cordelia is taken. When Edgar at last names himself, Gloucester dies between joy and grief.",
+          "locator": "5.2.1–13 · 5.3.219–235",
+          "refs": [2, 0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Edgar",
+      "major": true,
+      "time": "5.2",
+      "note": "Edgar leads his father to a tree. He comes back after the fighting to take him away.",
+      "refs": [2, 1],
+      "stops": ["The tree"],
+      "visits": [
+        {
+          "id": "edgar/tree",
+          "place": "The tree",
+          "label": "A pause in the fighting",
+          "note": "Edgar tells Gloucester to wait in the shade and pray. When he returns he takes his father’s hand again.",
+          "locator": "5.2.1–13",
+          "refs": [2, 1]
+        }
+      ]
+    },
+    {
+      "name": "Kent",
+      "aliases": ["Caius"],
+      "major": true,
+      "time": "5.3",
+      "note": "Kent tries to tell Lear who followed him through all his troubles. Lear’s eyes are on Cordelia.",
+      "refs": [0, 1],
+      "stops": ["The prison"],
+      "visits": [
+        {
+          "id": "kent/prison",
+          "place": "The prison",
+          "label": "The name of Caius",
+          "note": "Lear recognizes Kent but believes his servant Caius is dead. Kent tells him they are the same man. How much Lear understands is unclear.",
+          "locator": "5.3.322–355",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Cordelia",
+      "major": true,
+      "time": "5.2–5.3",
+      "note": "Cordelia and her father go to prison together. The order to hang her reaches the captain before the reprieve.",
+      "refs": [2, 0, 1],
+      "stops": ["The prison"],
+      "visits": [
+        {
+          "id": "cordelia/prison",
+          "place": "The prison",
+          "label": "The order and the reprieve",
+          "note": "Edmund sends the captain after the prisoners. He wants Cordelia’s hanging to look like her own act. Lear kills the man who hangs her but cannot save her.",
+          "locator": "5.2.6–8 · 5.3.1–42, 290–330",
+          "refs": [2, 0, 1]
+        }
+      ]
+    }
+  ]
+}

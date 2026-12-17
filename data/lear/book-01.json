@@ -1,0 +1,122 @@
+{
+  "title": "Act 1",
+  "unit": "part",
+  "limits": "Lear asks for the map. The island, its boundaries, the table and the poses of the family are imagined. The two dukes share the coronet after Cordelia loses her third.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/1/1/",
+    "https://www.gutenberg.org/cache/epub/1532/pg1532.txt",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/1/3/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/1/4/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/1/2/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/1/5/"
+  ],
+  "routes": [
+    {
+      "name": "Lear",
+      "major": true,
+      "time": "1.1–1.5",
+      "note": "Lear gives his daughters the land and keeps a hundred knights. His first visit to Goneril ends with a cry for his horses.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["The map", "Albany’s hall"],
+      "visits": [
+        {
+          "id": "lear/map",
+          "place": "The map",
+          "label": "Three shares become two",
+          "note": "Lear expects the richest third to go to Cordelia. When she refuses to flatter him, he divides her share between her sisters and gives Albany and Cornwall the coronet.",
+          "locator": "1.1.38–40, 69, 95–127, 141–155",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lear/albany",
+          "place": "Albany’s hall",
+          "label": "Dinner and a cold welcome",
+          "note": "Goneril tells Oswald to give Lear a cold welcome and writes to Regan. Horns sound as Lear calls for dinner. Lear calls for his horses and protests at losing fifty followers at once.",
+          "locator": "1.3.1–29 · 1.4.8–9, 262, 308, 352–358",
+          "refs": [2, 3, 1]
+        }
+      ]
+    },
+    {
+      "name": "Gloucester",
+      "major": true,
+      "time": "1.2",
+      "note": "Edmund lets Gloucester see him hide a paper. His father insists on reading it.",
+      "refs": [4, 1],
+      "stops": ["Gloucester’s hall"],
+      "visits": [
+        {
+          "id": "gloucester/hall",
+          "place": "Gloucester’s hall",
+          "label": "An incriminating hand",
+          "note": "Edmund pockets a letter he has forged in Edgar’s name. Gloucester reaches for the paper and reads a proposal to share his income while he still lives.",
+          "locator": "1.2.16–61",
+          "refs": [4, 1]
+        }
+      ]
+    },
+    {
+      "name": "Edgar",
+      "major": true,
+      "time": "1.2",
+      "note": "Edmund waits for his brother to enter. He tells Edgar to avoid their father and go armed.",
+      "refs": [4, 1],
+      "stops": ["Gloucester’s hall"],
+      "visits": [
+        {
+          "id": "edgar/hall",
+          "place": "Gloucester’s hall",
+          "label": "Brother against brother",
+          "note": "Edgar accepts Edmund’s advice to keep out of sight. He has no idea who has turned his father against him.",
+          "locator": "1.2.136–192",
+          "refs": [4, 1]
+        }
+      ]
+    },
+    {
+      "name": "Kent",
+      "aliases": ["Caius"],
+      "major": true,
+      "time": "1.1–1.5",
+      "note": "Kent loses his place for contradicting Lear. A change of clothes and voice wins him a new one.",
+      "refs": [0, 1, 3, 5],
+      "stops": ["The court", "Albany’s hall"],
+      "visits": [
+        {
+          "id": "kent/court",
+          "place": "The court",
+          "label": "Banishment",
+          "note": "Kent asks Lear to take back his sentence on Cordelia. Lear orders him out of the kingdom.",
+          "locator": "1.1.158–213",
+          "refs": [0, 1]
+        },
+        {
+          "id": "kent/albany",
+          "place": "Albany’s hall",
+          "label": "A servant’s wages",
+          "note": "Disguised as a servant, Kent trips Oswald and calls him a “base football player”. The Fool offers Kent his coxcomb. Lear entrusts him with a letter to Regan.",
+          "locator": "1.4.1–12, 86–97 · 1.5.1–7",
+          "refs": [3, 5, 1]
+        }
+      ]
+    },
+    {
+      "name": "Cordelia",
+      "major": true,
+      "time": "1.1",
+      "note": "Cordelia refuses to measure her love for Lear. She leaves for France without a dowry.",
+      "refs": [0, 1],
+      "stops": ["The court"],
+      "visits": [
+        {
+          "id": "cordelia/court",
+          "place": "The court",
+          "label": "The landless bride",
+          "note": "Goneril and Regan speak at length. Cordelia says she owes her father the love of a daughter. Burgundy declines to marry her without land, but the King of France takes her as his queen.",
+          "locator": "1.1.59–127, 279–309",
+          "refs": [0, 1]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "title": "Act 4",
+  "unit": "part",
+  "limits": "The Quarto alone gives Kent his conversation with the gentleman in 4.3. The tent follows the Gutenberg heading for 4.7. Pale lines show the cliffs as Edgar describes them. Even ten masts would fall short of his story.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/4/4/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/4/6/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/4/7/",
+    "https://www.gutenberg.org/cache/epub/1532/pg1532.txt",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/4/1/",
+    "https://www.folger.edu/explore/shakespeares-works/king-lear/read/4/3/"
+  ],
+  "routes": [
+    {
+      "name": "Lear",
+      "major": true,
+      "time": "4.4–4.7",
+      "note": "Crowned with weeds, Lear recognizes Gloucester. Next he wakes in a chair to the sound of Cordelia’s voice.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["The field", "The French tent"],
+      "visits": [
+        {
+          "id": "lear/field",
+          "place": "The field",
+          "label": "A crown from the corn",
+          "note": "Cordelia lists fumiter, furrow-weeds, hardocks, hemlock, nettles, cuckooflowers and darnel in Lear’s crown. Blind Gloucester asks to kiss Lear’s hand. Lear knows him by name.",
+          "locator": "4.4.1–8 · 4.6.98–100, 147–148, 195",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lear/tent",
+          "place": "The French tent",
+          "label": "Waking in a chair",
+          "note": "Servants put Lear in fresh clothes and carry him in asleep in a chair. Cordelia asks for his blessing. The Quarto alone has the doctor call for louder music.",
+          "locator": "4.7.15–32, 65–91",
+          "refs": [2, 3]
+        }
+      ]
+    },
+    {
+      "name": "Gloucester",
+      "major": true,
+      "time": "4.1–4.6",
+      "note": "Gloucester asks a stranger to lead him to the cliff at Dover. The stranger is his son.",
+      "refs": [4, 1],
+      "stops": ["The cliff place"],
+      "visits": [
+        {
+          "id": "gloucester/cliff",
+          "place": "The cliff place",
+          "label": "Level ground",
+          "note": "Edgar leads his blind father to level ground and tells him the sea is far below. Gloucester leaps and falls forward on the grass. Edgar, in another voice, tells him he fell from the top and lived.",
+          "locator": "4.1.81–90 · 4.6.1–9, 42–71, 83–89",
+          "refs": [4, 1]
+        }
+      ]
+    },
+    {
+      "name": "Edgar",
+      "aliases": ["Poor Tom"],
+      "major": true,
+      "time": "4.6",
+      "note": "Edgar invents a precipice to save his father from despair. He saves him a second time when Oswald attacks.",
+      "refs": [1],
+      "stops": ["The cliff place", "The field"],
+      "visits": [
+        {
+          "id": "edgar/cliff",
+          "place": "The cliff place",
+          "label": "A fall of ten masts and more",
+          "note": "Edgar describes crows and choughs, a samphire gatherer, tiny fishermen and a ship shrunk to its boat. After the fall he invents a fiend with moon eyes and curling horns.",
+          "locator": "4.6.15–29, 42–43, 67–89",
+          "refs": [1]
+        },
+        {
+          "id": "edgar/field",
+          "place": "The field",
+          "label": "Oswald’s letter",
+          "note": "Edgar kills Oswald and searches his pockets. In a letter to Edmund, Goneril asks him to kill Albany.",
+          "locator": "4.6.246–301",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Kent",
+      "aliases": ["Caius"],
+      "major": true,
+      "time": "4.3, 4.7",
+      "note": "Kent hears how Cordelia received his letters. He asks her to help him keep his disguise.",
+      "refs": [5, 2, 3],
+      "stops": ["The French tent"],
+      "visits": [
+        {
+          "id": "kent/tent",
+          "place": "The French tent",
+          "label": "Kent keeps his disguise",
+          "note": "In 4.3, a scene found only in the Quarto, a gentleman tells Kent that Cordelia wept over his letters. Later in the tent Cordelia recognizes Kent and offers him better clothes.",
+          "locator": "4.3.1–66 · 4.7.1–14",
+          "refs": [5, 2, 3]
+        }
+      ]
+    },
+    {
+      "name": "Cordelia",
+      "major": true,
+      "time": "4.4–4.7",
+      "note": "Cordelia has come back from France. A hundred soldiers go into the corn at her command.",
+      "refs": [0, 2, 3],
+      "stops": ["The French tent"],
+      "visits": [
+        {
+          "id": "cordelia/tent",
+          "place": "The French tent",
+          "label": "The search and the kiss",
+          "note": "Cordelia sends a hundred soldiers to search the tall corn. When her father comes to her in a chair she kisses him and tells him he has no cause to fear her.",
+          "locator": "4.4.1–17 · 4.7.15–34, 65–91",
+          "refs": [0, 2, 3]
+        }
+      ]
+    }
+  ]
+}
