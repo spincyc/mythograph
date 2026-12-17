@@ -259,11 +259,11 @@ Checks [1 qualify · passage](../../research/verification-v7/traditions.md#sundi
 
 **Why does news of the younger son reach the king first?**
 
-In Sisòkò’s performance the Berete child arrives first. Tumu Maniya postpones a meal to announce the Kondé child first. An editorial bridge after line 1070 summarizes Son-Jara’s precedence.
+Sisòkò sings the Berete child’s birth first. The first messengers sit down to eat. The verse sends Tumu Maniya to announce the Kondé child. [Johnson’s editorial bridge on page 155](https://www.scribd.com/document/1009141545/Son-Jara-The-Mande-Epic) supplies the rest. She postpones her meal, delivers the news first and wins recognition for Son-Jara before the Berete messengers speak.
 
 **Records** · Record each birth, messenger, report and act of recognition by telling and passage. Link Doka to Bala Faseke within Johnson’s translation. Fasake occurs only in his guide. The singer resumes addressing Garan after the radio aside.
 
-**Design** · Cross two labeled threads between columns ranked by birth and announcement. Set recognition in a separate editorial margin. Below, align two accounts at victory. In Berkeley’s summary the bard reaches camp beforehand. In Sisòkò’s telling he is carried to safety afterward. Follow either child through the crossing without moving the ranks. Open each mark to distinguish verse from editorial summary.
+**Design** · Cross two labeled threads between columns ranked by birth and announcement. Set the postponed meal, reports and recognition in a separate editorial margin. Below, align two accounts at victory. In Berkeley’s summary the bard reaches camp beforehand. In Sisòkò’s telling he is carried to safety afterward. Follow either child through the crossing without moving the ranks. Open each mark to distinguish verse from editorial summary.
 
 **Try it** · Selecting Son-Jara shows second birth, first announcement and no verse citation for the editor’s conclusion.
 
