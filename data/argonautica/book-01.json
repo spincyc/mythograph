@@ -1,6 +1,6 @@
 {
   "title": "Argonautica",
-  "limits": "R. C. Seaton, Books I, II and IV. The marks identify the ancient site of Pagasae and whole islands. Individual landing points are uncertain. Calliste belongs to an origin story. No stop there or migration to Thrace can be established.",
+  "limits": "R. C. Seaton, Books I–IV. Count paragraphs afresh in each book of Gutenberg 830. Theoi gives the corresponding line numbers. The left panel marks the ancient site of Pagasae and whole islands. Individual landing points are uncertain. Calliste belongs to an origin story. No stop there or migration to Thrace can be established. The right panel shows sequence only. The Ister outlets and the junction of Eridanus and Rhodanus belong to the poem.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/830/pg830.txt",
     "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson",
@@ -12,7 +12,12 @@
     "https://pleiades.stoa.org/places/579844",
     "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson",
     "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson",
-    "https://registry.opendata.aws/terrain-tiles/"
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://dcc.dickinson.edu/apollonius-argonautica/argonautica-iv-625-682",
+    "https://www.theoi.com/Text/ApolloniusRhodius1.html",
+    "https://www.theoi.com/Text/ApolloniusRhodius2.html",
+    "https://www.theoi.com/Text/ApolloniusRhodius3.html",
+    "https://www.theoi.com/Text/ApolloniusRhodius4.html"
   ],
   "routes": [
     {
@@ -91,6 +96,940 @@
       ],
       "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       "note": "I ¶68–71, II ¶47–49, IV ¶102–109. A welcome on Lemnos hides a massacre. A warning before Thynias saves the ship. Pick up the return at Anaphe."
+    },
+    {
+      "name": "The two landings of Jason",
+      "note": "I.910–1152. The new anchor, the king’s welcome and the night return belong to different moorings. A path named after Jason records the crew’s attempt to see farther than their host can tell them.",
+      "refs": [0, 12],
+      "stops": ["Electra · east", "Hellespont", "Fair Haven", "Cyzicus", "Chytus", "Sacred Rock", "Dindymum"],
+      "visits": [
+        {
+          "id": "doliones/east",
+          "place": "Electra · east",
+          "label": "A rite kept secret",
+          "locator": "Book I ¶103",
+          "note": "At Orpheus’s urging the company lands on Electra’s island after leaving Lemnos. Initiation promises safer sailing. The poet breaks off before describing the rites.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "doliones/strait",
+          "place": "Hellespont",
+          "label": "Night passage",
+          "locator": "Book I ¶104",
+          "note": "With Imbros to the south, the crew reaches the Chersonese. Sail and oar take them past Abydus and through the eddies of the Hellespont in the night.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "doliones/haven",
+          "place": "Fair Haven",
+          "label": "A heavier stone",
+          "locator": "Book I ¶105",
+          "note": "The wind brings the ship inside the Propontis. At Tiphys’s suggestion the crew leaves the small anchor by the spring of Artaeie and takes a bigger one.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "doliones/city",
+          "place": "Cyzicus",
+          "label": "An invitation to move",
+          "locator": "Book I ¶106",
+          "note": "Cyzicus asks the guests to row on to the city harbour. He sets a feast before them but cannot answer all their questions about the waters ahead.",
+          "refs": [0, 12],
+          "links": [
+            { "hash": "#argonautica-timeline?event=welcome", "label": "Book I ¶105–106 · chronology" }
+          ]
+        },
+        {
+          "id": "doliones/chytus",
+          "place": "Chytus",
+          "label": "A blocked entrance",
+          "locator": "Book I ¶106–107",
+          "note": "The next move takes the ship to Chytus. As the scouting party climbs, the six-handed Earthborn try to close the entrance with boulders. The climbers turn back to help.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "doliones/rock",
+          "place": "Sacred Rock",
+          "label": "Wrong shore in the dark",
+          "locator": "Book I ¶108",
+          "note": "A change of wind undoes a day’s sailing. The men tie up in haste. The Doliones take the visitors for raiders and Jason kills the king who had fed him.",
+          "refs": [0, 12],
+          "links": [
+            { "hash": "#argonautica-timeline?event=mistake", "label": "Book I ¶108 · chronology" }
+          ]
+        },
+        {
+          "id": "doliones/mount",
+          "place": "Dindymum",
+          "label": "The halcyon’s message",
+          "locator": "Book I ¶109–111",
+          "note": "After twelve days of storms, Mopsus hears a bird over Jason. From the Thracian harbour they climb to the Mother’s altar. A spring breaks out on the summit and the wind falls by dawn.",
+          "refs": [0, 12],
+          "links": [
+            { "hash": "#argonautica-timeline?event=storm", "label": "Book I ¶109 · chronology" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Heracles and the search for Hylas",
+      "note": "I.989–1357. Twice Heracles stays apart from the main company. At Chytus the others return to fight beside him. At Cius they put to sea without him.",
+      "refs": [0, 12],
+      "stops": ["Chytus", "Sacred Rock", "Rhyndaeus", "Cius", "Pine wood", "Pegae"],
+      "visits": [
+        {
+          "id": "heracles/chytus",
+          "place": "Chytus",
+          "label": "The guard by the ship",
+          "locator": "Book I ¶107",
+          "note": "Left with the younger men, Heracles brings down the attackers with his bow while the rest are still on the mountain.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "heracles/rock",
+          "place": "Sacred Rock",
+          "label": "A double killing",
+          "locator": "Book I ¶108",
+          "note": "On the mistaken return Heracles kills Telecles and Megabrontes. Only daylight lets the company recognise the dead.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "heracles/oar",
+          "place": "Rhyndaeus",
+          "label": "One oar breaks",
+          "locator": "Book I ¶112",
+          "note": "The rowers compete to be last to stop. In sight of the river mouth Heracles is still pulling when his oar breaks in two. The sea carries off half.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "heracles/cius",
+          "place": "Cius",
+          "label": "Wood and water",
+          "locator": "Book I ¶113–115",
+          "note": "The Mysians supply the feast at the mouth of Cius. Heracles needs a replacement oar. Hylas leaves separately with a bronze pitcher to fetch water for the meal.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "heracles/pine",
+          "place": "Pine wood",
+          "label": "A tree for an oar",
+          "locator": "Book I ¶114, 116–118",
+          "note": "Heracles wrenches up a pine with soil still on its roots. On his way back he meets Polyphemus, the only man to have heard Hylas cry out.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "heracles/spring",
+          "place": "Pegae",
+          "label": "The missing boy",
+          "locator": "Book I ¶115–118, 126",
+          "note": "A nymph draws Hylas into Pegae as his pitcher fills. Polyphemus searches around the spring. Heracles searches the surrounding country. The narrator traces its continuation to the people of Cius.",
+          "refs": [0, 12],
+          "links": [
+            { "hash": "#argonautica-timeline?event=spring", "label": "Book I ¶113–115 · chronology" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tiphys and the two passages",
+      "note": "I.1273 to the end and II.1–874. Tiphys pilots the Bosporus by skill. At the next strait he must wait on a bird, then on the pull of the crew and Athena’s hand.",
+      "refs": [0, 12, 13],
+      "stops": ["Cius", "Bebrycia", "Bosporus", "Phineus’s shore", "Cyanean Rocks", "Rhebas", "Acheron"],
+      "visits": [
+        {
+          "id": "tiphys/cius",
+          "place": "Cius",
+          "label": "The wind comes first",
+          "locator": "Book I ¶119–127",
+          "note": "Tiphys calls for departure with the morning star. Beyond the headland they realise who is missing. Telamon rushes at the pilot, but Glaucus tells them why they must go on.",
+          "refs": [0, 12],
+          "links": [
+            { "hash": "#argonautica-timeline?event=loss", "label": "Book I ¶116–122 · chronology" }
+          ]
+        },
+        {
+          "id": "tiphys/king",
+          "place": "Bebrycia",
+          "label": "A compulsory fight",
+          "locator": "Book II ¶1–12",
+          "note": "Amycus insists a stranger must box him. Polydeuces accepts and kills him. After fighting off the Bebrycians the company tends its wounded and spends the night awake by the fire.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#argonautica-timeline?event=boxing", "label": "Book II ¶1–9 · chronology" }
+          ]
+        },
+        {
+          "id": "tiphys/wave",
+          "place": "Bosporus",
+          "label": "A wall of water",
+          "locator": "Book II ¶12",
+          "note": "A wave looms over the ship. The poet credits Tiphys’s steering with bringing the crew safely past it. They moor opposite Bithynia the next day.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "tiphys/prophet",
+          "place": "Phineus’s shore",
+          "label": "Food for a seer",
+          "locator": "Book II ¶13–24, 30, 37",
+          "note": "The sons of Boreas chase the Harpies away from Phineus’s food. Iris vows they will never return. The seer can eat and the crew hears how to test the next passage.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#argonautica-timeline?event=promise", "label": "Book II ¶13–21 · chronology" }
+          ]
+        },
+        {
+          "id": "tiphys/gate",
+          "place": "Cyanean Rocks",
+          "label": "The clipped pair",
+          "locator": "Book II ¶37–41",
+          "note": "Euphemus lets the dove go. When she gets through, Tiphys orders the stroke. Athena pushes the ship past. Bird and ship each leave a tip behind.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#argonautica-timeline?event=cross", "label": "Book II ¶39–41 · chronology" }
+          ]
+        },
+        {
+          "id": "tiphys/bank",
+          "place": "Rhebas",
+          "label": "The coast on the right",
+          "locator": "Book II ¶25, 42–47",
+          "note": "They follow the Bithynian coast, passing the Rhebas and Colone. The landmarks set out in Phineus’s forecast now enter the account of the rowing itself.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "tiphys/lycus",
+          "place": "Acheron",
+          "label": "Two mounds",
+          "locator": "Book II ¶47–57",
+          "note": "After the dawn encounter on Thynias the crew reaches the Acherusian haven. A boar kills Idmon and a short illness takes Tiphys after the funeral. Both lie in the land of Lycus.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#argonautica-timeline?event=vacancy", "label": "Book II ¶57 · chronology" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ancaeus takes the helm",
+      "note": "II.851 to the end. The relief pilot leaves with a following wind. Burial, reunion and bad weather interrupt the coastal run. Beyond Ares the new passengers know more than the pilot about the final approach.",
+      "refs": [0, 13],
+      "stops": ["Acheron", "Lyra", "Sinope", "Thermodon", "Isle of Ares", "Philyra", "Caucasus", "Phasis"],
+      "visits": [
+        {
+          "id": "ancaeus/lycus",
+          "place": "Acheron",
+          "label": "One of four volunteers",
+          "locator": "Book II ¶57–62",
+          "note": "Hera stirs the Ancaeus born beside the Imbrasus. He offers to steer before Erginus, Nauplius and Euphemus. On the twelfth day they row out by the Acheron.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#argonautica-timeline?event=replace", "label": "Book II ¶57–62 · chronology" }
+          ]
+        },
+        {
+          "id": "ancaeus/tomb",
+          "place": "Lyra",
+          "label": "A helmet above a mound",
+          "locator": "Book II ¶63",
+          "note": "Persephone briefly lets Sthenelus look out from his grave. Mopsus urges a landing for libations. Orpheus dedicates his lyre, giving the place its name.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "ancaeus/sinope",
+          "place": "Sinope",
+          "label": "More companions",
+          "locator": "Book II ¶64–65",
+          "note": "After rounding Carambis and rowing past Aegialus the heroes land on the shore of Sinope. The sons of Deimachus, separated from Heracles, join them when the wind changes.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "ancaeus/river",
+          "place": "Thermodon",
+          "label": "A battle avoided",
+          "locator": "Book II ¶65–66",
+          "note": "Past the Halys the rough sea forces the ship ashore at the Thermodon. The Amazons are arming when the wind from Zeus lets the rowers get away.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "ancaeus/birds",
+          "place": "Isle of Ares",
+          "label": "Shields as roof tiles",
+          "locator": "Book II ¶67–74",
+          "note": "A bird launches a feather into Oileus’s shoulder. Half the party rows while the other half shields the ship. Their clamour drives the birds away and makes the landing possible.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "ancaeus/philyra",
+          "place": "Philyra",
+          "label": "Another island at dusk",
+          "locator": "Book II ¶86–87",
+          "note": "After the feast with Phrixus’s sons the next evening brings the ship to Philyra’s island. The narrator pauses over the story of Cronos and the birth of Cheiron.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "ancaeus/peak",
+          "place": "Caucasus",
+          "label": "An eagle overhead",
+          "locator": "Book II ¶88",
+          "note": "As the gulf opens, the crew sees the cliffs of Caucasus from offshore. Wings stir the sails. They hear Prometheus scream and see the eagle return.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "ancaeus/ship",
+          "place": "Phasis",
+          "label": "The last stretch by oar",
+          "locator": "Book II ¶88–91",
+          "note": "With Argus guiding them they reach the Phasis at night. They lower the mast, row upstream between Aea and the grove, and anchor among the reeds.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#argonautica-timeline?event=mooring", "label": "Book II ¶88–91 · chronology" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Argus and his brothers",
+      "note": "II.1090–1215 and III.167–194, 471–575, 609–615, 825–827. The son of Phrixus turns back towards the grandfather he has just left. The Argus who built the ship appears earlier, in I ¶18.",
+      "refs": [0, 13, 14],
+      "stops": ["Aea", "Isle of Ares", "Phasis", "Circe’s plain", "Royal court", "Phasis", "Royal court", "Phasis"],
+      "visits": [
+        {
+          "id": "brothers/town",
+          "place": "Aea",
+          "label": "A voyage for an inheritance",
+          "locator": "Book II ¶74, 77",
+          "note": "Argus and his brothers set out from Aea for Orchomenus at their dying father’s request. The journey appears in retrospect as the two companies meet.",
+          "refs": [0, 13]
+        },
+        {
+          "id": "brothers/birds",
+          "place": "Isle of Ares",
+          "label": "Adrift on timbers",
+          "locator": "Book II ¶74–80",
+          "note": "A storm wrecks the Colchian vessel. Four brothers survive on wreckage. Jason learns their descent through Phrixus, recognises kinsmen and clothes them.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#argonautica-timeline?event=cousins", "label": "Book II ¶73–80 · chronology" }
+          ]
+        },
+        {
+          "id": "brothers/ship",
+          "place": "Phasis",
+          "label": "A local guide",
+          "locator": "Book II ¶86–91",
+          "note": "The brothers return east aboard their rescuers’ ship. Argus helps bring the Argo to the river and advises hiding in a backwater.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#argonautica-timeline?event=mooring", "label": "Book II ¶88–91 · chronology" }
+          ]
+        },
+        {
+          "id": "brothers/plain",
+          "place": "Circe’s plain",
+          "label": "The embassy",
+          "locator": "Book III ¶21–22",
+          "note": "Jason takes the brothers with him to speak to Aeetes. Beyond the reeds they pass the trees from which the Colchians hang their dead men.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "brothers/court",
+          "place": "Royal court",
+          "label": "An explanation due",
+          "locator": "Book III ¶23–32",
+          "note": "Chalciope hears Medea’s cry and embraces her sons. Aeetes wants to know why they are back. Argus’s account of the shipwreck and the quest arouses suspicion of a plot.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "brothers/ship-6",
+          "place": "Phasis",
+          "label": "A proposal on the path",
+          "locator": "Book III ¶42–50",
+          "note": "Returning to the ship, Argus suggests seeking help through his mother. When volunteers offer to perform the trial he urges them to wait. A hawk dies on the stern while its prey finds safety in Jason’s lap.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "brothers/court-7",
+          "place": "Royal court",
+          "label": "The second errand",
+          "locator": "Book III ¶53, 55, 65",
+          "note": "Sent back alone, Argus pleads with Chalciope. When she eventually asks Medea to help the stranger she names Argus as the source of the request.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#argonautica-timeline?event=sister", "label": "Book III ¶60–66 · chronology" }
+          ]
+        },
+        {
+          "id": "brothers/ship-8",
+          "place": "Phasis",
+          "label": "Waiting for news",
+          "locator": "Book III ¶67, 71, 74",
+          "note": "Argus leaves his brothers behind to learn Medea’s plans. Back at the ship he hears from them when she sets out, then takes Jason and Mopsus across the plain.",
+          "refs": [0, 14]
+        }
+      ]
+    },
+    {
+      "name": "Jason and the field of Ares",
+      "note": "III.396–421, 912–1062, 1146 to the end. A journey across the plain for a private interview precedes the public crossing by boat to perform the trial.",
+      "refs": [0, 14],
+      "stops": ["Royal court", "Phasis", "Hecate’s shrine", "Phasis", "Offering pit", "Phasis", "Field of Ares"],
+      "visits": [
+        {
+          "id": "contest/court",
+          "place": "Royal court",
+          "label": "One day’s work",
+          "locator": "Book III ¶35–38",
+          "note": "Aeetes names a price. Jason must yoke the bulls, plough, sow dragon’s teeth and defeat the armed crop before nightfall. Refusal would end the negotiation.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#argonautica-timeline?event=terms", "label": "Book III ¶36–38 · chronology" }
+          ]
+        },
+        {
+          "id": "contest/ship",
+          "place": "Phasis",
+          "label": "Other hands offered",
+          "locator": "Book III ¶44–53",
+          "note": "Jason repeats the challenge to his companions. Peleus and others volunteer. Mopsus reads the dove’s escape as a reason to seek the help of Medea instead.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "contest/shrine",
+          "place": "Hecate’s shrine",
+          "label": "How to break the ranks",
+          "locator": "Book III ¶74–82",
+          "note": "Mopsus hears a crow, realises Medea needs privacy and stays behind with Argus. Medea gives Jason a charm and tells him to throw a stone among the earthborn warriors.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#argonautica-timeline?event=pledge", "label": "Book III ¶72–92 · chronology" }
+          ]
+        },
+        {
+          "id": "contest/ship-4",
+          "place": "Phasis",
+          "label": "The king supplies the seed",
+          "locator": "Book III ¶92–93",
+          "note": "Jason shows the charm to a jubilant crew, with Idas sitting apart. Two messengers go for the teeth. Aeetes readily hands them over, expecting Jason to fail.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "contest/pit",
+          "place": "Offering pit",
+          "label": "No backward glance",
+          "locator": "Book III ¶94",
+          "note": "Alone in a meadow Jason bathes and puts on Hypsipyle’s dark robe. He sacrifices a ewe in a pit and retreats without turning at the sound of Hecate’s hounds.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "contest/ship-6",
+          "place": "Phasis",
+          "label": "A sword rebounds",
+          "locator": "Book III ¶94–96",
+          "note": "At dawn Jason treats his weapons with the charm. Even Idas’s sword springs back from the spear. Jason anoints himself and the company rows across to the trial.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "contest/field",
+          "place": "Field of Ares",
+          "label": "A stone among soldiers",
+          "locator": "Book III ¶97–99",
+          "note": "Jason masters the bulls and sows the field. He pauses at the ship for water, then throws a great stone among the new warriors. They turn on each other and Jason cuts down the rest.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#argonautica-timeline?event=trial", "label": "Book III ¶95–99 · chronology" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Medea from court to grove",
+      "note": "III.210–298, 616–827, 828–1162 and IV.1–205. After the return from Hecate’s shrine, a second departure from the palace takes Medea past the city watch and across the claims of her household.",
+      "refs": [0, 14, 15],
+      "stops": [
+        "Royal court", "Medea’s room", "Hecate’s shrine", "Aea", "Medea’s room", "High bank", "Ram’s couch",
+        "Sacred oak", "Ram’s couch"
+      ],
+      "visits": [
+        {
+          "id": "maiden/court",
+          "place": "Royal court",
+          "label": "A priestess at home",
+          "locator": "Book III ¶23–26",
+          "note": "Hera has kept Medea in the palace instead of at Hecate’s temple. When Eros slips past the threshold his arrow finds her looking on as Jason arrives.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#argonautica-timeline?event=eros", "label": "Book III ¶23–26 · chronology" }
+          ]
+        },
+        {
+          "id": "maiden/room",
+          "place": "Medea’s room",
+          "label": "The threshold",
+          "locator": "Book III ¶56–67",
+          "note": "Medea dreams she works the field herself. She tries to go to Chalciope but turns back. A maid brings the sister to her, and the danger to the boys gives the two a reason to act.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#argonautica-timeline?event=dream", "label": "Book III ¶56–57 · chronology" }
+          ]
+        },
+        {
+          "id": "maiden/shrine",
+          "place": "Hecate’s shrine",
+          "label": "The drive out",
+          "locator": "Book III ¶72–73, 79–89",
+          "note": "At dawn Medea takes the drug with her and goes out by mule chariot. She gets the maids to give her space. After surrendering the charm she asks how Jason will remember her.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "maiden/town",
+          "place": "Aea",
+          "label": "The drive back",
+          "locator": "Book III ¶92",
+          "note": "Medea takes the reins almost without noticing the women around her. At home Chalciope questions her about the encounter.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "maiden/room-5",
+          "place": "Medea’s room",
+          "label": "A lock for her mother",
+          "locator": "Book IV ¶2–5",
+          "note": "Fearing discovery, she leaves a lock of hair in place of herself and takes her drugs. Her song draws back the bolts and she runs barefoot through the dark.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "maiden/shore",
+          "place": "High bank",
+          "label": "Three calls",
+          "locator": "Book IV ¶7–10",
+          "note": "Across the water Medea sees the fire and calls to Phrontis three times. He answers three times. The men row over and Jason leaps ashore. She asks for protection and hears his oath.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=flight", "label": "Book IV ¶7–10 · chronology" }
+          ]
+        },
+        {
+          "id": "maiden/ram",
+          "place": "Ram’s couch",
+          "label": "A name older than the ship",
+          "locator": "Book IV ¶10–11",
+          "note": "Medea directs the crew to the grove. With night running out, she and Jason step onto grass named for the resting place of the ram that brought Phrixus.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "maiden/tree",
+          "place": "Sacred oak",
+          "label": "A voice and a branch",
+          "locator": "Book IV ¶12–13",
+          "note": "The serpent hears Medea summon Sleep. When its head stays raised she dips juniper in her brew and sprinkles its eyes. Jason takes the fleece at her word.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=fleece", "label": "Book IV ¶12–13 · chronology" }
+          ]
+        },
+        {
+          "id": "maiden/ram-9",
+          "place": "Ram’s couch",
+          "label": "The walk back",
+          "locator": "Book IV ¶13–16",
+          "note": "Jason carries the heavy hide back to the waiting ship. The men would all touch it, but he covers it with a new mantle, seats Medea aft and cuts the stern lines.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=covered", "label": "Book IV ¶14 · chronology" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Argo escapes the blockade",
+      "note": "IV.183–506. After the Halys a sign replaces the familiar landmarks. The terms of peace separate the question of who owns the fleece from the question of who controls Medea’s future.",
+      "refs": [0, 15],
+      "stops": ["Ram’s couch", "Halys", "Ister", "Brygean isles", "Artemis’s isle", "Electra · west"],
+      "visits": [
+        {
+          "id": "escape/ram",
+          "place": "Ram’s couch",
+          "label": "Armed by the pilot",
+          "locator": "Book IV ¶14–16",
+          "note": "Jason takes his place beside Medea and Ancaeus. He has to cut the cables and the crew has to row the ship clear of the river.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "escape/halys",
+          "place": "Halys",
+          "label": "A change of plan",
+          "locator": "Book IV ¶19–22",
+          "note": "On the third morning Medea calls for a sacrifice to Hecate. Remembering Phineus, the crew listens to Argus describe an alternative river route recorded by his ancestors.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=map", "label": "Book IV ¶20–21 · chronology" }
+          ]
+        },
+        {
+          "id": "escape/ister",
+          "place": "Ister",
+          "label": "A track of light",
+          "locator": "Book IV ¶22–23",
+          "note": "Wind and a gleam lead them away from the course round Carambis. The heroes travel up the Ister towards the upper point of an island in its divided mouth.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=enter", "label": "Book IV ¶22–23 · chronology" }
+          ]
+        },
+        {
+          "id": "escape/isles",
+          "place": "Brygean isles",
+          "label": "Two islands spared",
+          "locator": "Book IV ¶23–24",
+          "note": "The Colchians have closed the ways out to sea but left two islands sacred to Artemis alone. The heroes land on the one without the temple. Both sides negotiate.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "escape/altar",
+          "place": "Artemis’s isle",
+          "label": "Custody or ambush",
+          "locator": "Book IV ¶24–32",
+          "note": "Under the agreement the fleece stays with its winners but Medea must wait for judgment. She protests to Jason. Their plot makes the sanctuary a place to draw her brother ashore.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=brother", "label": "Book IV ¶32 · chronology" }
+          ]
+        },
+        {
+          "id": "escape/west",
+          "place": "Electra · west",
+          "label": "The unguarded passage",
+          "locator": "Book IV ¶33–35",
+          "note": "Medea raises a torch and the Argonauts kill the men aboard the Colchian vessel. Peleus urges them to row out by the other passage that night. They reach the Electra near Eridanus.",
+          "refs": [0, 15]
+        }
+      ]
+    },
+    {
+      "name": "Apsyrtus and the divided fleet",
+      "note": "IV.212–240, 303–349, 421–521. Trace the rival passage through the delta. The prince wins the race but leaves his fleet to meet his sister alone.",
+      "refs": [0, 15],
+      "stops": ["Phasis", "Ister", "Fair mouth", "Brygean isles", "Artemis’s isle"],
+      "visits": [
+        {
+          "id": "pursuit/ship",
+          "place": "Phasis",
+          "label": "A king’s threat",
+          "locator": "Book IV ¶17–18",
+          "note": "Aeetes mobilises his people on the riverbank. His threat against the men if they fail to bring back Medea will outlast their commander.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "pursuit/ister",
+          "place": "Ister",
+          "label": "The fleet divides",
+          "locator": "Book IV ¶23",
+          "note": "One contingent heads back through the Cyanean Rocks. Apsyrtus leads the others towards the river.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "pursuit/fair",
+          "place": "Fair mouth",
+          "label": "The shorter passage",
+          "locator": "Book IV ¶23",
+          "note": "He takes the lower mouth and crosses a neck of land. His force gets ahead of the Argo and reaches the sea first.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "pursuit/isles",
+          "place": "Brygean isles",
+          "label": "A ring of ships",
+          "locator": "Book IV ¶23–24",
+          "note": "The Colchians occupy the neighbouring islands while respecting the two sacred ones. The numerical advantage forces the Argonauts to negotiate.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "pursuit/altar",
+          "place": "Artemis’s isle",
+          "label": "An old gift as bait",
+          "locator": "Book IV ¶30–36",
+          "note": "Among the gifts is a crimson robe once given to Jason by Hypsipyle. The promise of recovering the fleece brings Apsyrtus to his sister. Jason kills him. Fear of Aeetes keeps surviving pursuers abroad.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=brother", "label": "Book IV ¶32 · chronology" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The order to seek Circe",
+      "note": "IV.503–506, 522–752. After a false start from Electra, two voices turn the ship. Its own timber names the person they need. Hera’s shout diverts them from Ocean.",
+      "refs": [0, 15, 11],
+      "stops": [
+        "Electra · west", "Hyllean shore", "Black Corcyra", "Electra · west", "Eridanus", "Rhodanus",
+        "Celtic lakes", "Stoechades", "Aethalia", "Aeaea"
+      ],
+      "visits": [
+        {
+          "id": "west/west",
+          "place": "Electra · west",
+          "label": "The western namesake",
+          "locator": "Book IV ¶35",
+          "note": "A second Electra in the poem stands near the Eridanus. Here the flight from the killing seems to have succeeded.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "west/guide",
+          "place": "Hyllean shore",
+          "label": "A tripod for guidance",
+          "locator": "Book IV ¶37",
+          "note": "Crowded islands make navigation dangerous. The Hylleans help the crew through and receive one of Apollo’s pair of tripods in exchange.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "west/black",
+          "place": "Black Corcyra",
+          "label": "A false prospect of safety",
+          "locator": "Book IV ¶39",
+          "note": "They pass the Liburnian islands and dark wooded Corcyra. Beyond Melite they think they can see the mountains of Thunder. Hera has other plans.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "west/west-4",
+          "place": "Electra · west",
+          "label": "The oak speaks",
+          "locator": "Book IV ¶39–40",
+          "note": "A storm drives them back to Electra. The beam of Dodonian oak announces Zeus’s anger. Castor and Polydeuces pray for a route to Circe.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=command", "label": "Book IV ¶39–40 · chronology" }
+          ]
+        },
+        {
+          "id": "west/steam",
+          "place": "Eridanus",
+          "label": "The wound of Phaethon",
+          "locator": "Book IV ¶40",
+          "note": "The Argo enters the Eridanus under sail. The story of the fall of Phaethon explains the steam still coming from the lake and the mourning along its banks.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=eridanus", "label": "Book IV ¶40 · chronology" }
+          ]
+        },
+        {
+          "id": "west/fork",
+          "place": "Rhodanus",
+          "label": "Opposed directions",
+          "locator": "Book IV ¶41",
+          "note": "The Argo moves from Eridanus into Rhodanus. The current in the poet’s account runs the other way at this imagined confluence. See Dickinson on IV.629.",
+          "refs": [0, 15, 11],
+          "links": [
+            { "hash": "#argonautica-timeline?event=rhodanus", "label": "Book IV ¶41 · chronology" }
+          ]
+        },
+        {
+          "id": "west/lakes",
+          "place": "Celtic lakes",
+          "label": "A turn from Ocean",
+          "locator": "Book IV ¶41",
+          "note": "A branch in the Celtic lakes is taking the men towards a gulf of Ocean. Hera cries out from the Hercynian rock and the crew turns back.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "west/sea",
+          "place": "Stoechades",
+          "label": "The middle mouth",
+          "locator": "Book IV ¶41",
+          "note": "Hidden in mist as they pass the Celts and Ligyans, they regain the sea by the middle outlet. The narrator credits the sons of Zeus with safe arrival at the Stoechades.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "west/beach",
+          "place": "Aethalia",
+          "label": "Pebbles for sweat",
+          "locator": "Book IV ¶41",
+          "note": "On Aethalia the tired men wipe themselves with stones. The poet points to flesh-coloured pebbles, equipment and a harbour bearing the ship’s name.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "west/circe",
+          "place": "Aeaea",
+          "label": "At the hearth",
+          "locator": "Book IV ¶42–46",
+          "note": "Jason brings Medea into Circe’s hall and the two sit by the hearth in silence. The cleansing comes before the account in Colchian. Medea omits her brother’s death.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=circe", "label": "Book IV ¶42–46 · chronology" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thetis and the Phaeacian crossing",
+      "note": "IV.753–1227. Hera sends instructions through Iris. Thetis takes the rudder for the rocks. At Drepane it takes a second messenger to protect the fugitives.",
+      "refs": [0, 15],
+      "stops": ["Aeaea", "Anthemoessa", "Wandering Rocks", "Thrinacia", "Drepane", "Macris’s cave", "Drepane"],
+      "visits": [
+        {
+          "id": "thetis/circe",
+          "place": "Aeaea",
+          "label": "A visit to Peleus",
+          "locator": "Book IV ¶47–54",
+          "note": "Iris visits Thetis, Hephaestus and Aeolus. Thetis gathers her sisters, comes to the beach and appears to Peleus alone. She tells him to have the ship ready at dawn.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "thetis/song",
+          "place": "Anthemoessa",
+          "label": "A man overboard",
+          "locator": "Book IV ¶55",
+          "note": "Orpheus plays against the Sirens. The wind and the wave carry the Argo past, but Butes has jumped. Cypris takes him to safety on the Lilybean height.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=song", "label": "Book IV ¶55 · chronology" }
+          ]
+        },
+        {
+          "id": "thetis/rocks",
+          "place": "Wandering Rocks",
+          "label": "Hands on the rudder",
+          "locator": "Book IV ¶56",
+          "note": "With Scylla and Charybdis in sight, Thetis takes the steering blade. Her sisters pass the ship from hand to hand over the breakers like a ball.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=nereids", "label": "Book IV ¶56 · chronology" }
+          ]
+        },
+        {
+          "id": "thetis/cattle",
+          "place": "Thrinacia",
+          "label": "The swimmers depart",
+          "locator": "Book IV ¶56",
+          "note": "By the pasture of Thrinacia the Nereids dive away. The men hear sheep and cattle through mist and see the white herd with golden horns.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "thetis/writ",
+          "place": "Drepane",
+          "label": "Another Colchian claim",
+          "locator": "Book IV ¶57–67",
+          "note": "A pursuing force wants Medea back. She appeals to Arete. After hearing Alcinous’s condition for surrender, the queen sends a herald to the armed men in the haven of Hyllus.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=refuge", "label": "Book IV ¶57–65 · chronology" }
+          ]
+        },
+        {
+          "id": "thetis/cave",
+          "place": "Macris’s cave",
+          "label": "A bed for one night",
+          "locator": "Book IV ¶68",
+          "note": "The company prepares the bridal bed in the cave of Macris. The fleece becomes its covering. The armed companions and Orpheus attend the wedding.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=wedding", "label": "Book IV ¶66–69 · chronology" }
+          ]
+        },
+        {
+          "id": "thetis/writ-7",
+          "place": "Drepane",
+          "label": "Judgment in daylight",
+          "locator": "Book IV ¶69",
+          "note": "Alcinous comes out with his staff. The marriage stands, the pursuers remain abroad and Arete gives the bride twelve attendants. On the seventh day the ship sails.",
+          "refs": [0, 15]
+        }
+      ]
+    },
+    {
+      "name": "Peleus reads the desert",
+      "note": "IV.1228–1693. Ancaeus sees no navigable channel in the Syrtis. An answer comes first from a horse and then from a stranger with a handful of earth. Return to the map at Anaphe.",
+      "refs": [0, 15],
+      "stops": [
+        "Drepane", "Syrtis", "Tritonian lake", "Rock spring", "Tritonian lake", "Lake outlet", "Argo’s harbour",
+        "Carpathus", "Crete"
+      ],
+      "visits": [
+        {
+          "id": "libya/writ",
+          "place": "Drepane",
+          "label": "Almost home",
+          "locator": "Book IV ¶69–70",
+          "note": "The departing Argo passes the Ambracian gulf and the Echinades. The crew can just make out the land of Pelops when the north wind strikes.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "libya/sand",
+          "place": "Syrtis",
+          "label": "The mother who carried them",
+          "locator": "Book IV ¶70–80",
+          "note": "Nine days and nights of drift end on the shoals. Libya’s three guardians address Jason in a riddle. A horse leaps out of the sea and Peleus recognises their mother in the ship.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=drift", "label": "Book IV ¶70 · chronology" }
+          ]
+        },
+        {
+          "id": "libya/lake",
+          "place": "Tritonian lake",
+          "label": "Ship and cargo",
+          "locator": "Book IV ¶80–81",
+          "note": "Peleus takes the hoofprints as a guide. The men shoulder the ship with its freight for twelve days and nights and wade in to set it down.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=carry", "label": "Book IV ¶81 · chronology" }
+          ]
+        },
+        {
+          "id": "libya/well",
+          "place": "Rock spring",
+          "label": "Aid from an absent man",
+          "locator": "Book IV ¶82–87",
+          "note": "Orpheus appeals to the Hesperides. Aegle directs the men to water where Heracles struck the rock. They set out to find him, but the wind has erased his tracks.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "libya/lake-5",
+          "place": "Tritonian lake",
+          "label": "Two graves and a gift",
+          "locator": "Book IV ¶88–94",
+          "note": "A shepherd kills Canthus, and a snake kills Mopsus. Back afloat the crew cannot find an exit. They offer Apollo’s tripod and a young stranger gives Euphemus earth.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=deaths", "label": "Book IV ¶88–89 · chronology" }
+          ]
+        },
+        {
+          "id": "libya/channel",
+          "place": "Lake outlet",
+          "label": "The dark water",
+          "locator": "Book IV ¶94–97",
+          "note": "Triton points between the lines of white surf. After Jason’s prayer and sacrifice the god takes the keel and guides the Argo out.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=exit", "label": "Book IV ¶97 · chronology" }
+          ]
+        },
+        {
+          "id": "libya/port",
+          "place": "Argo’s harbour",
+          "label": "Altars by the sea",
+          "locator": "Book IV ¶97",
+          "note": "The crew stops for the day at the harbour where the narrator locates altars to Poseidon and Triton. A west wind carries them off at dawn.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "libya/oars",
+          "place": "Carpathus",
+          "label": "Two nights at the oars",
+          "locator": "Book IV ¶97",
+          "note": "The west wind yields to a south wind, then the air falls still. They lower the mast and row through a night, a day and another night to reach Carpathus.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "libya/bronze",
+          "place": "Crete",
+          "label": "The bronze watchman",
+          "locator": "Book IV ¶98–102",
+          "note": "Medea works her spell from outside stone range. As Talos heaves rocks he grazes his vulnerable ankle and falls. The men spend the night, honour Athena and take water before the darkness at sea.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#argonautica-timeline?event=talos", "label": "Book IV ¶98–101 · chronology" }
+          ]
+        }
+      ]
     }
   ]
 }

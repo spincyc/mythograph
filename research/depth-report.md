@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 213 | 546 | 186 | 205 | 155 | 246 | 178 |
+| Current inventory | 759 | 219 | 540 | 181 | 204 | 155 | 246 | 178 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 339 | 9 | 21 | 1 | 18 | 20 |
+| Current inventory | 333 | 9 | 19 | 1 | 18 | 20 |
 
 ## Family medians
 
@@ -29,11 +29,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 13 | 71 | 0 | 0 | 10 | 10 |
+| land | Current inventory | 172 | 13 | 72 | 0 | 0 | 10 | 11 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 8 | 89 | 41 | 0 | 0 | 13 |
+| timeline | Current inventory | 163 | 8 | 93 | 41 | 0 | 0 | 13 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-191 sheets in 46 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+197 sheets in 48 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -69,6 +69,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `all-the-seas-of-the-world-kin` | 0 → 8 | 0 → 47 | 0 | 0 | 0 | 1 → 21 | 0 | 0 | 0 | Pass |
 | `all-the-seas-of-the-world-timeline` | 1 → 14 | 11 → 132 | 11 → 91 | 0 | 0 | 1 → 25 | 0 | 0 | 0 | Pass |
 | `all-the-seas-of-the-world-watch` | 0 | 0 | 0 | 42 → 51 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `argonautica` | 1 → 13 | 6 → 95 | 0 | 0 | 30 | 11 → 16 | 5 → 78 | 51 → 63 | 0 | Pass |
+| `argonautica-itinerary` | 0 | 0 | 0 | 9 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `argonautica-timeline` | 4 → 12 | 28 → 109 | 55 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `baroque-cycle` | 3 → 22 | 8 → 105 | 0 | 0 | 10 | 14 → 27 | 5 → 83 | 49 → 53 | 0 | Pass |
 | `baroque-cycle-kin` | 0 → 8 | 0 → 42 | 0 | 0 | 0 | 3 → 13 | 0 | 0 | 1 → 0 | Pass |
 | `baroque-cycle-reckoning` | 0 | 0 | 0 | 68 → 85 | 0 | 5 → 9 | 0 | 0 | 0 | Pass |
@@ -105,6 +108,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `final-architecture` | 6 → 15 | 14 → 64 | 0 | 0 | 0 | 7 → 13 | 8 → 49 | 0 | 2 → 0 | Pass |
 | `final-architecture-signals` | 0 | 0 | 0 | 58 | 0 | 7 → 9 | 0 | 0 | 2 → 0 | Pass |
 | `final-architecture-timeline` | 3 → 13 | 27 → 104 | 27 → 101 | 0 | 0 | 10 → 15 | 0 | 0 | 2 → 0 | Pass |
+| `golden-ass` | 1 → 12 | 6 → 72 | 0 | 0 | 10 | 9 → 18 | 5 → 60 | 261 → 312 | 0 | Pass |
+| `golden-ass-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `golden-ass-timeline` | 1 → 6 | 22 → 112 | 22 → 95 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
 | `hundred-years` | 0 | 0 | 0 | 80 → 102 | 0 | 4 → 6 | 0 | 0 | 0 | Pass |
 | `hundred-years-kin` | 0 → 6 | 0 → 42 | 0 | 0 | 0 | 15 → 20 | 0 | 0 | 0 | Pass |
 | `hundred-years-macondo` | 2 → 13 | 11 → 102 | 0 | 0 | 0 → 1 | 2 → 20 | 9 → 72 | 151 → 405 | 0 | Pass |

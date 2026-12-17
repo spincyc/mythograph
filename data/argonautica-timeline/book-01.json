@@ -3,13 +3,17 @@
   "limits": "The position of a tale marks its telling. Hypsipyle’s speech is attested but the migration she describes is disputed. The river connection in IV ¶41 belongs to the poem.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/830/pg830.txt",
-    "https://dcc.dickinson.edu/apollonius-argonautica/argonautica-iv-625-682"
+    "https://dcc.dickinson.edu/apollonius-argonautica/argonautica-iv-625-682",
+    "https://www.theoi.com/Text/ApolloniusRhodius1.html",
+    "https://www.theoi.com/Text/ApolloniusRhodius2.html",
+    "https://www.theoi.com/Text/ApolloniusRhodius3.html",
+    "https://www.theoi.com/Text/ApolloniusRhodius4.html"
   ],
   "routes": [
     {
       "name": "What a speaker can do",
       "note": "I ¶72–IV ¶69. Set concealment beside three conditions, then ask what changes after each speech.",
-      "refs": [0],
+      "refs": [0, 2, 3, 4, 5],
       "stops": [
         "Thoas in a chest", "A move to Thrace", "If the dove lives", "A clipped stern", "Aeetes’ bargain",
         "Jason wins the trial", "Off the oak", "If still a maiden", "Arete sends word"
@@ -18,22 +22,558 @@
     {
       "name": "The two pilots",
       "note": "I ¶54–58 and II ¶55–62. A death already foretold and a second loss leave the ship in need of a new pilot.",
-      "refs": [0],
+      "refs": [0, 2, 3],
       "stops": ["Tiphys steers", "Idmon’s forecast", "Idmon dies", "Tiphys dies", "Ancaeus steers"]
     },
     {
       "name": "Against the current",
       "note": "IV ¶20–46. Argus gives a route, the Argo names a destination, and the poet supplies a river junction. Dickinson’s note on IV.629 explains the imagined confluence.",
-      "refs": [0, 1],
+      "refs": [0, 1, 5],
       "stops": ["Argus’s river map", "The Ister", "The Argo speaks", "Eridanus", "Rhodanus", "A brother omitted"]
     },
     {
       "name": "Earth from Libya",
       "note": "IV ¶70–109. The crew must shoulder the ship. A piece of the country they cross reappears between Anaphe and Aegina.",
-      "refs": [0],
+      "refs": [0, 5],
       "stops": [
         "Nine days adrift", "Twelve days on foot", "A clod of earth", "Triton leads them out", "Anaphe",
         "Calliste rises", "The water race", "Pagasae · 2"
+      ]
+    },
+    {
+      "name": "A sister’s request",
+      "note": "II ¶74–80 to IV ¶10. The rescued brothers can reach their mother. She can ask for help where Medea hesitates to offer it. Compare the dream with the version Medea gives her sister. At the river she calls for the youngest brother.",
+      "refs": [0, 3, 4, 5],
+      "stops": [
+        "Phrixus’s sons", "Phasis at night", "The arrow of Eros", "Aeetes’ bargain", "Medea at the plough",
+        "Chalciope asks", "A future together", "Jason wins the trial", "Jason’s oath"
+      ]
+    },
+    {
+      "name": "Hera and the return",
+      "note": "I ¶2 · II ¶57 · III ¶10, 23–26 · IV ¶19, 39–41, 47–56, 69. The slighted goddess prompts a pilot and secures Medea’s help. She can send a favourable wind or force a reversal. At Drepane she works through a queen.",
+      "refs": [0, 2, 3, 4, 5, 1],
+      "stops": [
+        "One sandal", "Ancaeus steers", "The arrow of Eros", "Halys", "The Argo speaks", "Rhodanus",
+        "Wandering Rocks", "Arete sends word"
+      ]
+    },
+    {
+      "name": "The king’s pursuit",
+      "note": "IV ¶17–18, 23, 32–36, 57, 69. Aeetes makes return without his daughter dangerous for his own men. The river fleet disperses after Apsyrtus dies. The Colchians who took the Cyanean passage demand Medea at Drepane but end up asking to stay.",
+      "refs": [0, 5],
+      "stops": [
+        "Jason’s oath", "Hands off", "Halys", "The Ister", "Apsyrtus killed", "The Argo speaks",
+        "A brother omitted", "If still a maiden", "Arete sends word"
+      ]
+    },
+    {
+      "name": "In the telling",
+      "note": "From the oracle about Pelias to the race on Aegina, follow the way a speaker moves between the voyage, older stories and the poet’s present.",
+      "refs": [0, 2, 4, 3, 5],
+      "stops": [
+        "One sandal", "The muster", "A move to Thrace", "Phrixus’s sons", "Medea at the plough",
+        "Argus’s river map", "A brother omitted", "Calliste rises", "The water race"
+      ],
+      "visits": [
+        {
+          "id": "told/sandal",
+          "place": "One sandal",
+          "label": "Hera’s account of the flood",
+          "locator": "Book I ¶2",
+          "note": "At I.5 the Anaurus traps Jason’s sandal in the mud. Pelias sees him arrive at a sacrifice from which he has excluded Hera. At III ¶10 Hera tells Cypris that Jason carried her across the flood.",
+          "refs": [0, 2, 4]
+        },
+        {
+          "id": "told/register",
+          "place": "The muster",
+          "label": "Burials before departure",
+          "locator": "Book I ¶3–37",
+          "note": "Canthus enters the roster already marked for burial with Mopsus in Libya (I ¶14). Idmon knows his own fate and comes anyway (I ¶23). The narrator makes the first prediction. A passenger will speak the second aloud.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "told/cover",
+          "place": "A move to Thrace",
+          "label": "Who can inherit?",
+          "locator": "Book I ¶94–95",
+          "note": "By sending away even the boys in her story, the queen can offer Jason the privileges of Thoas. He leaves the sovereignty to her (I ¶96). Banqueting continues until Heracles demands they resume the quest (I ¶97–100).",
+          "refs": [0, 2]
+        },
+        {
+          "id": "told/cousins",
+          "place": "Phrixus’s sons",
+          "label": "Two men called Argus",
+          "locator": "Book II ¶73–80",
+          "note": "Cytissorus, Phrontis, Melas and Argus had sailed west for their inheritance. Jason recognises paternal kin and clothes them. In II ¶81 he tells Argus about the other Argus, the man who helped Athena build the Argo.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "told/dream",
+          "place": "Medea at the plough",
+          "label": "An objection from the parents",
+          "locator": "Book III ¶56–57",
+          "note": "The dream makes marriage the expedition’s purpose. Her parents object that their challenge was addressed to Jason. Medea’s choice draws a shout that wakes her. At her door she retreats three times before a maid fetches Chalciope (III ¶58).",
+          "refs": [0, 4]
+        },
+        {
+          "id": "told/map",
+          "place": "Argus’s river map",
+          "label": "The gap in the forecast",
+          "locator": "Book IV ¶20–21",
+          "note": "Phineus promised a different route and divine guidance without naming the river (II ¶29). Argus fills the gap with an account of old travellers and the records kept by their descendants. In his account the Ister divides between two seas.",
+          "refs": [0, 5, 3]
+        },
+        {
+          "id": "told/circe",
+          "place": "A brother omitted",
+          "label": "A family likeness",
+          "locator": "Book IV ¶42–46",
+          "note": "Circe has dreamed of blood in her house. She sees the two sit in silence by her hearth. A gleam in Medea’s eyes marks the line of Helios before the girl answers in Colchian.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "told/future",
+          "place": "Calliste rises",
+          "label": "A journey of descendants",
+          "locator": "Book IV ¶103–107",
+          "note": "The dream changes the earth in Euphemus’s hand into a woman who calls herself Triton’s daughter. The island appears after he wakes. The narrator follows his descendants from Lemnos to Sparta and then to Calliste. Their arrival belongs to another generation.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "told/water",
+          "place": "The water race",
+          "label": "Why race?",
+          "locator": "Book IV ¶108",
+          "note": "The breeze and a shortage on board explain why the men compete to return to the ship first. As the account moves into the poet’s present the runners become Myrmidon youths carrying full jars on their shoulders.",
+          "refs": [0, 5]
+        }
+      ]
+    },
+    {
+      "name": "Conditions for a return",
+      "note": "Follow what Idmon can foresee, what Iris guarantees and what kings can impose. Each speaker knows only part of the conditions for getting home.",
+      "refs": [0, 2, 3, 4, 5],
+      "stops": [
+        "Idmon’s forecast", "Iris swears", "If the dove lives", "Aeetes’ bargain", "A future together",
+        "Jason’s oath", "The Argo speaks", "If still a maiden"
+      ],
+      "visits": [
+        {
+          "id": "terms/prediction",
+          "place": "Idmon’s forecast",
+          "label": "Reading the smoke",
+          "locator": "Book I ¶57–58",
+          "note": "Idmon reads a bright flame and dark spirals of smoke over the sacrificed steers (I.425). He places his death on the mainland of Asia but gives no day. What he hopes to leave at home is a good name.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "terms/promise",
+          "place": "Iris swears",
+          "label": "Islands of Turning",
+          "locator": "Book II ¶13–21",
+          "note": "Zetes and Calais chase the Harpies to the Floating Islands. Iris stops the pursuit and swears by Styx. Their turn back gives the islands a second name. Meanwhile Phineus is eating with the company on shore (II ¶22).",
+          "refs": [0, 3]
+        },
+        {
+          "id": "terms/advice",
+          "place": "If the dove lives",
+          "label": "When to pray",
+          "locator": "Book II ¶24",
+          "note": "At II.316 the bird must get through before the rowers commit themselves. Phineus allows time for prayer in advance. After the signal, safety will depend on their hands. His instructions continue along the coast to the guarded oak (II ¶25–26).",
+          "refs": [0, 3]
+        },
+        {
+          "id": "terms/terms",
+          "place": "Aeetes’ bargain",
+          "label": "Another assembly",
+          "locator": "Book III ¶36–38",
+          "note": "At III.396 the king offers his own working day as the measure, from yoking at dawn to killing the armed crop by evening. In assembly he proposes burning ship and crew once the bulls tear Jason apart (III ¶54).",
+          "refs": [0, 4]
+        },
+        {
+          "id": "terms/pledge",
+          "place": "A future together",
+          "label": "The plant on Caucasus",
+          "locator": "Book III ¶72–92",
+          "note": "The root grows from drops of Prometheus’s blood on Caucasus (III.828). Medea limits its protection to one day. Jason cites Ariadne’s help to Theseus and promises a shared bed if Medea comes to Greece (III ¶80–89).",
+          "refs": [0, 4]
+        },
+        {
+          "id": "terms/flight",
+          "place": "Jason’s oath",
+          "label": "A wedding promised elsewhere",
+          "locator": "Book IV ¶7–10",
+          "note": "Phrontis answers three times. Jason and two brothers jump ashore as the boat comes alongside. Jason names Zeus and Hera in an oath placing the wedding in his halls on their return. Medea immediately orders the crew to the grove.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "terms/command",
+          "place": "The Argo speaks",
+          "label": "The voice at the stem",
+          "locator": "Book IV ¶39–40",
+          "note": "Zeus has decided their fate before they know it. Hera sends a storm that carries them back to Electra. The timber that urged departure at I ¶68 now asks Polydeuces and Castor to pray for a way through.",
+          "refs": [0, 5, 2]
+        },
+        {
+          "id": "terms/refuge",
+          "place": "If still a maiden",
+          "label": "What the king fears",
+          "locator": "Book IV ¶57–65",
+          "note": "The men at the harbour promise to resist an unjust decision. In the palace the king fears both the judgment of Zeus and the ability of Aeetes to wage war at a distance. Only Arete hears his solution before he sleeps.",
+          "refs": [0, 5]
+        }
+      ]
+    },
+    {
+      "name": "Who can decide?",
+      "note": "The first choice belongs to the assembled heroes. By the last trials at sea, the company waits to hear what Arete and Medea will do.",
+      "refs": [0, 2, 3, 4, 5],
+      "stops": [
+        "Jason chosen", "Tiphys steers", "Cyzicus · 1", "Amycus", "Apollo at dawn", "Ancaeus steers",
+        "Chalciope asks", "Jason wins the trial", "Orpheus plays", "Arete sends word", "Medea and Talos"
+      ],
+      "visits": [
+        {
+          "id": "choice/choice",
+          "place": "Jason chosen",
+          "label": "The work of a leader",
+          "locator": "Book I ¶47–56",
+          "note": "At I.341 the company shouts for Heracles. He refuses even to let another man stand against the organiser of the expedition. Jason’s first orders put the crew to work hauling the ship down while herdsmen fetch the victims.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "choice/pilot",
+          "place": "Tiphys steers",
+          "label": "The exception to the lot",
+          "locator": "Book I ¶54",
+          "note": "At I.394 two men share each bench. The crew draws lots for most seats but reserves the middle bench and gives the helm to the man who reads changes of weather in the stars and sun (I ¶18).",
+          "refs": [0, 2]
+        },
+        {
+          "id": "choice/welcome",
+          "place": "Cyzicus · 1",
+          "label": "The limits of a host",
+          "locator": "Book I ¶105–106",
+          "note": "A report had instructed the young king to greet heroes peaceably (I.961). He leaves his bride Cleite to entertain them. His knowledge of the Propontis runs out before their questions do. The attack at Chytus interrupts their reconnaissance (I ¶107).",
+          "refs": [0, 2]
+        },
+        {
+          "id": "choice/boxing",
+          "place": "Amycus",
+          "label": "The blow above the ear",
+          "locator": "Book II ¶1–9",
+          "note": "Polydeuces takes a descending blow on his shoulder, slips inside his opponent’s reach and kills Amycus with a blow over the ear. The king’s followers attack. The same victory earns a welcome from their enemies (II ¶52).",
+          "refs": [0, 3]
+        },
+        {
+          "id": "choice/apollo",
+          "place": "Apollo at dawn",
+          "label": "An oath on the island",
+          "locator": "Book II ¶47–49",
+          "note": "At II.669 the island shakes under Apollo’s feet in the half light. Orpheus proposes a new name and a sacrifice. A promise of goat thighs depends on reaching home. The crew’s oath of mutual help follows (II ¶50).",
+          "refs": [0, 3]
+        },
+        {
+          "id": "choice/replace",
+          "place": "Ancaeus steers",
+          "label": "Three more volunteers",
+          "locator": "Book II ¶57–62",
+          "note": "The catalogue paired this son of Poseidon with Erginus as skilled in sea and war (I ¶31). Prompted by Hera, Ancaeus approaches Peleus before volunteering in public. Erginus, Nauplius and Euphemus rise too late. Departure follows on the twelfth day.",
+          "refs": [0, 3, 2]
+        },
+        {
+          "id": "choice/sister",
+          "place": "Chalciope asks",
+          "label": "What Medea tells Chalciope",
+          "locator": "Book III ¶60–66",
+          "note": "Medea tells a version of the dream in which Chalciope’s sons are in danger. She waits for her sister to ask first. Chalciope demands secrecy and names Argus. After the promise, Medea debates whether she can live with her choice (III ¶67–70).",
+          "refs": [0, 4]
+        },
+        {
+          "id": "choice/trial",
+          "place": "Jason wins the trial",
+          "label": "A sword against a spear",
+          "locator": "Book III ¶95–99",
+          "note": "Jason obeys the instructions for Hecate without looking back at her hounds (III ¶94). Even Idas cannot cut the treated spear. After sowing, Jason drinks at the ship, throws the stone Medea prescribed and attacks the men fighting over it.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "choice/song",
+          "place": "Orpheus plays",
+          "label": "What becomes of Butes?",
+          "locator": "Book IV ¶55",
+          "note": "A west wind carries them within hearing of Anthemoessa. The lyre and the ship’s motion save most listeners. Cypris carries the swimmer to the Lilybean height. A life preserved here still means one fewer man returning to Pagasae.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "choice/wedding",
+          "place": "Arete sends word",
+          "label": "A change of wedding plans",
+          "locator": "Book IV ¶66–69",
+          "note": "The messenger finds the crew on guard at the haven of Hyllus. Both lovers had meant to wait for Jason’s home. The narrator credits Hera with prompting Arete. The departing party includes twelve women given by the queen.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "choice/talos",
+          "place": "Medea and Talos",
+          "label": "The ankle of Talos",
+          "locator": "Book IV ¶98–101",
+          "note": "The crew backs out of range. Jason guides Medea along the benches to invoke the powers of death. The bronze guard grazes his ankle on a crag. After a night on Crete the men honour Athena and take water.",
+          "refs": [0, 5]
+        }
+      ]
+    },
+    {
+      "name": "The price of passage",
+      "note": "Follow the survivors as well as the dead. A rescued father, a young woman struck by an arrow and a man who receives a handful of earth all change the future of the expedition.",
+      "refs": [0, 2, 3, 4, 5],
+      "stops": [
+        "Thoas in a chest", "Cyzicus · 2", "Hylas disappears", "Idmon dies", "Tiphys dies", "The arrow of Eros",
+        "Off the oak", "Hands off", "Apsyrtus killed", "Canthus and Mopsus", "A clod of earth"
+      ],
+      "visits": [
+        {
+          "id": "cost/history",
+          "place": "Thoas in a chest",
+          "label": "A second island name",
+          "locator": "Book I ¶72",
+          "note": "The fishermen land the chest on Oenoe. At I.609 the narrator looks ahead to the name Sicinus, then returns to the beach at Myrine. Expecting Thracian raiders, Hypsipyle faces the strangers in the armour of the father she saved.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "cost/mistake",
+          "place": "Cyzicus · 2",
+          "label": "The common mill",
+          "locator": "Book I ¶108",
+          "note": "The Doliones take the arrivals for raiders. Both companies mourn together for three days. Cleite dies too and the nymphs’ tears become a spring bearing her name. The poet links the mourning to a yearly ritual at the common mill.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "cost/spring",
+          "place": "Hylas disappears",
+          "label": "A sound in the spring",
+          "locator": "Book I ¶113–115",
+          "note": "While Heracles uproots a pine for an oar, Hylas takes a pitcher to Pegae. Water striking bronze marks the instant the nymph takes hold of him. Only Polyphemus hears his cry (I ¶116).",
+          "refs": [0, 2]
+        },
+        {
+          "id": "cost/seer",
+          "place": "Idmon dies",
+          "label": "Another name on the tomb",
+          "locator": "Book II ¶52–56",
+          "note": "Idmon dies in his friends’ arms. His burial on the fourth day leaves a mound marked by a wild olive. The poet objects that later inhabitants honour Agamestor where Apollo meant them to worship Idmon (II.835).",
+          "refs": [0, 3]
+        },
+        {
+          "id": "cost/vacancy",
+          "place": "Tiphys dies",
+          "label": "A second mound",
+          "locator": "Book II ¶57",
+          "note": "The illness follows the honours paid to Idmon. A second mound stands by the first. The mariners wrap themselves up on shore and lose interest in food and drink. A second funeral pause threatens to end the voyage.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "cost/eros",
+          "place": "The arrow of Eros",
+          "label": "A toy for a shot",
+          "locator": "Book III ¶23–26",
+          "note": "Hera tells Cypris how Jason helped her when she appeared as an old woman (III ¶10). Cypris promises her son a ball once made for Zeus (III ¶17–20). Eros goes away laughing while Medea feels the first pain.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "cost/fleece",
+          "place": "Off the oak",
+          "label": "The head that stays awake",
+          "locator": "Book IV ¶12–13",
+          "note": "The hiss reaches mothers who gather their infants close. Medea’s song relaxes the coils, but the head stays raised until she sprinkles the eyes with juniper. Light from the heavy hide reddens Jason’s face as he carries it away.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "cost/covered",
+          "place": "Hands off",
+          "label": "A passenger to protect",
+          "locator": "Book IV ¶14",
+          "note": "At dawn the men rise to touch the fleece. Jason throws a new mantle over it and seats Medea by the stern. In the next speech he asks the crew to protect her and credits her advice with their success (IV ¶15).",
+          "refs": [0, 5]
+        },
+        {
+          "id": "cost/brother",
+          "place": "Apsyrtus killed",
+          "label": "The cost of a settlement",
+          "locator": "Book IV ¶32",
+          "note": "The agreement separates the fate of Medea from possession of the fleece (IV ¶24). She helps lure Apsyrtus ashore with gifts and a message (IV ¶29–30). Her veil catches his blood. Her torch signals the attack on his ship (IV ¶33).",
+          "refs": [0, 5]
+        },
+        {
+          "id": "cost/deaths",
+          "place": "Canthus and Mopsus",
+          "label": "The search for Heracles",
+          "locator": "Book IV ¶88–89",
+          "note": "Aegle shows them the spring Heracles opened (IV ¶84–87). Searching for him, Canthus tries to take sheep and dies by a shepherd’s stone. Venom kills Mopsus that day. The armed circuit of his grave recalls Cyzicus (I ¶108).",
+          "refs": [0, 5, 2]
+        },
+        {
+          "id": "cost/clod",
+          "place": "A clod of earth",
+          "label": "The name of the stranger",
+          "locator": "Book IV ¶90–94",
+          "note": "After an aimless day on the lake, Orpheus proposes an offering. They set Apollo’s tripod ashore. A youth calling himself Eurypylus offers earth. Euphemus takes it and asks directions. Dark water between white breakers marks the channel.",
+          "refs": [0, 5]
+        }
+      ]
+    },
+    {
+      "name": "A ship under orders",
+      "note": "From the first cry in Pagasae to the quiet last stretch, trace how the crew relies on other voices for a way out.",
+      "refs": [0, 2, 3, 5, 1],
+      "stops": [
+        "Pagasae · 1",
+        "Oars to Lemnos",
+        "Twelve days ashore",
+        "Two left behind",
+        "A clipped stern",
+        "Phasis at night",
+        "Halys",
+        "The Ister",
+        "Eridanus",
+        "Rhodanus",
+        "Wandering Rocks",
+        "Nine days adrift",
+        "Twelve days on foot",
+        "Triton leads them out",
+        "Anaphe",
+        "Pagasae · 2"
+      ],
+      "visits": [
+        {
+          "id": "passage/launch",
+          "place": "Pagasae · 1",
+          "label": "A father’s farewell",
+          "locator": "Book I ¶68–69",
+          "note": "A cry rises from harbour and ship. Athena fitted a beam from an oak of Dodona into the stem (I.519). From the surf Chiron waves while his wife holds up Achilles for Peleus to see.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "passage/lemnos",
+          "place": "Oars to Lemnos",
+          "label": "Two days at the tomb",
+          "locator": "Book I ¶71",
+          "note": "At the tomb of Dolops a contrary wind makes them put in for two days. They sail on the third (I ¶70). By I.592 the poet measures Athos’s long shadow against the distance a merchantman can travel by noon.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "passage/storm",
+          "place": "Twelve days ashore",
+          "label": "The halcyon at the stern",
+          "locator": "Book I ¶109",
+          "note": "A halcyon hovers over Jason and settles on the stern ornament. Mopsus hears it and urges a climb to the Mother’s shrine. At dawn after the rites the men can row again (I ¶109–111). They race at the oars (I ¶112).",
+          "refs": [0, 2]
+        },
+        {
+          "id": "passage/loss",
+          "place": "Two left behind",
+          "label": "Three separate futures",
+          "locator": "Book I ¶116–122",
+          "note": "Telamon blames Jason and rushes at Tiphys. The sons of Boreas restrain him. Glaucus grips the keel and announces three fates. Heracles has labours to finish, Polyphemus a city to found and Hylas a nymph for a wife.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "passage/cross",
+          "place": "A clipped stern",
+          "label": "A test that works once",
+          "locator": "Book II ¶39–41",
+          "note": "Euphemus brought the bird aboard before they loosed the ropes (II ¶37). Now he releases her into a gap the sea is trying to fill. The first human passage fixes the rocks for future ships, making the test unique.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "passage/mooring",
+          "place": "Phasis at night",
+          "label": "The opposite banks",
+          "locator": "Book II ¶88–91",
+          "note": "The men hear Prometheus and see the eagle return. Rowing upriver, they have Caucasus and Aea to the left and the plain and grove opposite. Jason pours honey and wine. The pilot asks for counsel and Argus recommends the inlet.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "passage/halys",
+          "place": "Halys",
+          "label": "A ritual left untold",
+          "locator": "Book IV ¶19",
+          "note": "Hera wants Medea to reach Greece for the harm she can do to Pelias’s house. On the third morning Medea calls a halt for a sacrifice to Hecate. The poet refuses to describe the preparations.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "passage/enter",
+          "place": "The Ister",
+          "label": "A faster fleet",
+          "locator": "Book IV ¶22–23",
+          "note": "A gleam keeps the ship from rounding Carambis again. Apsyrtus takes the lower, Fair mouth and gains the lead by crossing a neck of land. He cuts off the exits but spares two islands sacred to Artemis.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "passage/eridanus",
+          "place": "Eridanus",
+          "label": "Two accounts of the tears",
+          "locator": "Book IV ¶40",
+          "note": "The smell takes away the men’s appetite by day. At night they hear the daughters of Helios bewail Phaethon. The poet also records a Celtic account in which the tears in the water belong to Apollo.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "passage/rhodanus",
+          "place": "Rhodanus",
+          "label": "A branch towards Ocean",
+          "locator": "Book IV ¶41",
+          "note": "In the Celtic lakes a branch leads towards Ocean. A cry from the Hercynian rock makes them turn. Hera hides them in mist until the middle outlet takes them to sea. On Aethalia beach pebbles recall their exertions.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "passage/nereids",
+          "place": "Wandering Rocks",
+          "label": "A spring day’s work",
+          "locator": "Book IV ¶56",
+          "note": "Thetis takes the rudder. The other Nereids pass the hull like a ball above the breakers. Hephaestus watches and Hera clings to Athena. After a spring day’s labour the noise gives way to the lowing of cattle at Thrinacia.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "passage/drift",
+          "place": "Nine days adrift",
+          "label": "What can a pilot do?",
+          "locator": "Book IV ¶70",
+          "note": "The company left Drepane on the seventh day (IV ¶69). The tide that saves the ship also strands it. As the water drains away Ancaeus offers the helm to anyone who can find a route over foam (IV ¶72).",
+          "refs": [0, 5]
+        },
+        {
+          "id": "passage/carry",
+          "place": "Twelve days on foot",
+          "label": "Repaying a mother",
+          "locator": "Book IV ¶81",
+          "note": "Three guardians of Libya ask Jason to repay his mother (IV ¶73–78). A horse leaps from the sea and Peleus interprets the riddle. The ship carried them in her belly. They must shoulder her and follow the hoofprints (IV ¶79–81).",
+          "refs": [0, 5]
+        },
+        {
+          "id": "passage/exit",
+          "place": "Triton leads them out",
+          "label": "A prayer with three names",
+          "locator": "Book IV ¶97",
+          "note": "The stranger disappears into the lake with the tripod (IV ¶95). Jason’s prayer allows several names (IV ¶96). After the sacrifice the god takes the keel like a trainer running alongside a horse with his hand on its mane.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "passage/light",
+          "place": "Anaphe",
+          "label": "Attendants from Drepane",
+          "locator": "Book IV ¶102",
+          "note": "Are they at sea or in Hades? Apollo’s bow reveals a shelter. The women from Arete laugh when the men offer only water for libations. The poet traces an exchange of jokes at the island festival to that meagre offering.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "passage/end",
+          "place": "Pagasae · 2",
+          "label": "Where the poet stops",
+          "locator": "Book IV ¶109",
+          "note": "The poet asks for his song to grow sweeter each year. He names Attica, Aulis inside Euboea and the Opuntian towns without finding another adventure. The crew step ashore. The reckoning with Pelias lies outside the poem.",
+          "refs": [0, 5]
+        }
       ]
     }
   ]

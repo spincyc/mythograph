@@ -1,6 +1,6 @@
 {
   "title": "The Golden Ass",
-  "limits": "The gate, moon and four scenes illustrate Adlington’s narrative outside the map scale. Poses, clothing and the number of onlookers are imagined. Kenchreai is a likely match. The change of body is plain, the extent of inward reform disputed. The upper coast follows modern Natural Earth land. G. Reger and J. McK. Camp II supply the two Pleiades points, projected under CC BY 3.0. The Raizani and Potamia follow modern geodata.gov.gr lines via ASCSA, simplified under CC BY. Neither locates the river in Book IV. Relief sketches heights sampled from Mapzen Terrain Tiles. Europe terrain data produced using Copernicus data and information funded by the European Union – EU-DEM layers. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",
+  "limits": "The gate, moon and scenes are illustrations. Poses, dress and crowd sizes are imagined. Kenchreai is a likely match. Lucius’s body changes. His inward reform remains disputed. Rows give episode order. Paired slashes leave sea routes open. V denotes Adlington’s unnumbered Marriage of Cupid and Psyches. Latin sections differ. The upper coast follows modern Natural Earth land. G. Reger and J. McK. Camp II supply the two Pleiades points, projected under CC BY 3.0. The Raizani and Potamia follow modern geodata.gov.gr lines via ASCSA, simplified under CC BY. Neither locates the river in Book IV. Relief sketches heights sampled from Mapzen Terrain Tiles. Europe terrain data produced using Copernicus data and information funded by the European Union – EU-DEM layers. Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",
   "routes": [
     {
       "name": "Lucius and the roses",
@@ -66,7 +66,664 @@
         }
       ],
       "stops": ["The stable", "The garden", "The river", "Corinth", "Cenchris", "The procession"],
-      "note": "III.17–XI.47. Read the encounters below from left to right. The only mapped journey is the escape to the coast in X.46, before the final garland."
+      "note": "III.17–XI.47. Read the two pairs of pictures from left to right. The only journey at scale is the escape to the coast in X.46, before the final garland."
+    },
+    {
+      "name": "Lucius in Hipata",
+      "note": "I.1–II.11. A rider walks his horse to give it a rest. By the time he returns from dinner in the dark, he thinks he can defend a stranger’s door with his sword.",
+      "stops": ["Thessaly", "Hipata", "Milo’s house", "Fish market", "Byrrhena’s", "Milo’s gate"],
+      "visits": [
+        {
+          "id": "guest/ride",
+          "place": "Thessaly",
+          "label": "On foot",
+          "locator": "I.1 · L326–347",
+          "note": "After steep ground and heavy fields Lucius dismounts and takes off the bridle. The pause lets him overhear a quarrel. He catches up with the two riders and asks for the story that might shorten the climb.",
+          "refs": [0]
+        },
+        {
+          "id": "guest/hipata",
+          "place": "Hipata",
+          "label": "The bay windows",
+          "locator": "I.6 · L778–798",
+          "note": "The riders part. An old woman points Lucius to windows between the city gate and a lane. She laughs at the title he gives Milo and tells him how little his wealthy host spends on the household.",
+          "refs": [0]
+        },
+        {
+          "id": "guest/letters",
+          "place": "Milo’s house",
+          "label": "A letter admits him",
+          "locator": "I.6 · L774–775, 798–831",
+          "note": "The maid mistakes the visitor for a borrower. Demeas’s letters secure a welcome from Milo, who puts Fotis in charge of the guest room. The name Corinth belongs here to the sender of the introduction.",
+          "refs": [0]
+        },
+        {
+          "id": "guest/fish",
+          "place": "Fish market",
+          "label": "The fish are lost",
+          "locator": "I.7 · L850–893",
+          "note": "Pythias recognizes Lucius and asks what he paid for his fish. His friend’s campaign against high prices destroys the purchase. Lucius has paid for a supper he can no longer eat.",
+          "refs": [0],
+          "links": [
+            { "hash": "#golden-ass-timeline?event=table", "label": "Another lost supper" }
+          ]
+        },
+        {
+          "id": "guest/warning",
+          "place": "Byrrhena’s",
+          "label": "Diana’s hounds",
+          "locator": "II.8 · L977–1019 · Latin 2.4–5",
+          "note": "Carved dogs seem ready to spring at Acteon, the hunter changed into a stag for looking at Diana. Beside that image Byrrhena warns Lucius about Pamphiles. He has already accepted lodging under the magician’s roof.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#golden-ass-timeline?event=owl", "label": "The forbidden sight" }
+          ]
+        },
+        {
+          "id": "guest/sword",
+          "place": "Milo’s gate",
+          "label": "Three intruders",
+          "locator": "II.11 · L1525–1548",
+          "note": "Leaving Byrrhena’s feast after the tale of the watchman, Lucius loses his light. He attacks three figures at Milo’s door and goes to bed convinced that he has killed men. The audience at tomorrow’s trial will see what he struck.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 10],
+      "tint": "#28586a"
+    },
+    {
+      "name": "From trial to plunder",
+      "note": "III.12–VI.23. The crowd sees the skins, Lucius sees the owl and the robbers see a pack animal. The second cave is where they fetch hidden goods after the old woman’s tale.",
+      "stops": ["Theatre", "Guest room", "Village field", "Hillside", "The den", "Loot cave"],
+      "visits": [
+        {
+          "id": "loot/skins",
+          "place": "Theatre",
+          "label": "Only skins",
+          "locator": "III.12–14 · L1575–1599, 1640–1666, 1740–1759",
+          "note": "The crush forces the hearing into the theatre. Lucius recounts how the thieves planned to murder sleepers. Ordered to uncover the dead, he recognizes his sword cuts on three inflated bladders. The spectators leave laughing.",
+          "refs": [0]
+        },
+        {
+          "id": "loot/hair",
+          "place": "Guest room",
+          "label": "Goat hair",
+          "locator": "III.15 · L1819–1827, 1871–1898, 1904–1927",
+          "note": "Fotis explains how the hair she substituted for a young man’s brought the goatskins to the door. Lucius makes seeing her mistress work magic the price of forgiveness. What he knows of the spell comes from Fotis.",
+          "refs": [0]
+        },
+        {
+          "id": "loot/meadow",
+          "place": "Village field",
+          "label": "No grazing",
+          "locator": "IV.18 · L2137–2154",
+          "note": "The thieves unload part of their haul at noon. Released into a meadow, Lucius still cannot eat beside Milo’s ass and his own horse. Their refusal drives him to forage alone, out of sight of the band.",
+          "refs": [0]
+        },
+        {
+          "id": "loot/drop",
+          "place": "Hillside",
+          "label": "A fallen ass",
+          "locator": "IV.19 · L2207–2236",
+          "note": "Lucius plans to collapse near running water. The other ass falls first. The thieves divide its load, mutilate it and throw it into the valley. Lucius abandons his plan before reaching the imagined place of rest.",
+          "refs": [0]
+        },
+        {
+          "id": "loot/den",
+          "place": "The den",
+          "label": "A lookout hut",
+          "locator": "IV.19 · L2236–2258 · Latin 4.6",
+          "note": "Over a low rise the animals finally shed their packs. Lucius describes wooded slopes, thorny hollows and water descending into the valleys. A tower and fenced sheepfolds mark the approach. The robbers tie the animals at the door.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "loot/cache",
+          "place": "Loot cave",
+          "label": "Back for plunder",
+          "locator": "VI.23 · L3755–3772",
+          "note": "After the tale, the strongest thieves drive the animals over hills and valleys to another cave. On the rushed return Lucius falls on a stone. His injured hoof now seems to justify the thieves’ plan to dispose of him.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 11],
+      "tint": "#28586a"
+    },
+    {
+      "name": "Charites rides twice",
+      "note": "VI.23–VII.30. First the captive takes the halter. Later Lepolemus puts her on the same back and conducts her home. The animal’s promised reward turns into hired labour.",
+      "stops": ["Three ways", "Den feast", "Her father’s", "Cave raid", "Keeper’s mill", "Woodlot"],
+      "visits": [
+        {
+          "id": "bride/fork",
+          "place": "Three ways",
+          "label": "A pull to the right",
+          "locator": "VI.23 · L3790–3808, 3836–3850",
+          "note": "The captive frees the halter from the old woman and mounts. Where three ways meet she pulls right for her father’s house. Lucius knows the thieves took that road. They struggle until the returning men spot them in moonlight.",
+          "refs": [0],
+          "links": [
+            { "hash": "#golden-ass-timeline?event=hemus", "label": "Who frees the bride?" }
+          ]
+        },
+        {
+          "id": "bride/hemus",
+          "place": "Den feast",
+          "label": "Hemus unmasked",
+          "locator": "VII.24–26 · L4015–4020, 4100–4108, 4152–4164 · Latin 7.12",
+          "note": "The captive’s pleasure in the recruit first disgusts Lucius. Listening more closely, he recognizes her intended husband Lepolemus under the name Hemus. The others drink and fall asleep. A drug is the ass’s suspicion.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "bride/homecoming",
+          "place": "Her father’s",
+          "label": "A triumphant bray",
+          "locator": "VII.27 · L4176–4186 · Latin 7.13",
+          "note": "Lepolemus sets the girl on Lucius again. As the citizens pour out to see her, Lucius adds a bray loud enough to fill the town. A noise useless for explaining himself can express his joy.",
+          "refs": [0, 14]
+        },
+        {
+          "id": "bride/raid",
+          "place": "Cave raid",
+          "label": "Public treasure",
+          "locator": "VII.27 · L4186–4203",
+          "note": "The return to the den is immediate. Citizens load the treasure, kill the sleeping robbers and deliver the spoils to the treasury. On her wedding day Charites orders barley, hay and oats for the ass. He envies the dogs their feast scraps.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/keeper",
+          "place": "Keeper’s mill",
+          "label": "Barley for sale",
+          "locator": "VII.27 · L4204–4234 · Latin 7.15",
+          "note": "The family grants pasture in place of permanent stabling. Lucius hopes for spring roses. Far from town the horsekeeper’s wife makes him grind, hires him to neighbours and sells his barley. At night she offers bran full of stones.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#golden-ass-itinerary?item=manger", "label": "The second mill" }
+          ]
+        },
+        {
+          "id": "bride/bear",
+          "place": "Woodlot",
+          "label": "The halter snaps",
+          "locator": "VII.28–30 · L4272–4279, 4345–4366, 4385–4428",
+          "note": "Accused by the boy who overloads him, Lucius faces gelding. The boy ties him to an oak. A bear appears and Lucius bolts. The shepherds reclaim him from a passing rider, whom he cannot clear of killing the boy.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 14],
+      "tint": "#28586a"
+    },
+    {
+      "name": "The horsekeeper’s household runs away",
+      "note": "VIII.32–36. News of Charites sends dependants on the road with their possessions. Lucius gives no city name. At the end of the flight the household sells the animal that carried its goods.",
+      "stops": ["Castle", "Hamlets", "Wood", "Lodging", "City stable", "Auction"],
+      "visits": [
+        {
+          "id": "flight/alarm",
+          "place": "Castle",
+          "label": "No safe night",
+          "locator": "VIII.32–33 · L4734–4737, 4749–4776",
+          "note": "After the news of the deaths, the horsekeeper packs the animals. People at a castle advise the party to wait until daylight because of wolves. Fear of being caught proves stronger than the warning.",
+          "refs": [0]
+        },
+        {
+          "id": "flight/dogs",
+          "place": "Hamlets",
+          "label": "Dogs, no wolves",
+          "locator": "VIII.33 · L4777–4814",
+          "note": "Weapons and torches make the column look like a raiding party. There are no wolves in sight. Villagers defending their houses set dogs on the fugitives and shower them with stones until a traveller protests.",
+          "refs": [0]
+        },
+        {
+          "id": "flight/dragon",
+          "place": "Wood",
+          "label": "A missing helper",
+          "locator": "VIII.34 · L4826–4838, 4845–4867",
+          "note": "While the travellers treat their wounds, a companion volunteers to rescue someone from a ditch. A searcher reports a dragon devouring him. Lucius hears that report. The party flees without seeing the missing man again.",
+          "refs": [0]
+        },
+        {
+          "id": "flight/accounts",
+          "place": "Lodging",
+          "label": "Burnt accounts",
+          "locator": "VIII.35 · L4880–4901",
+          "note": "At the next lodging villagers recount a household catastrophe. An overseer’s wife destroyed the records entrusted to him and died with her child. His master exacted punishment. The company leaves as soon as it hears the story.",
+          "refs": [0]
+        },
+        {
+          "id": "flight/fatten",
+          "place": "City stable",
+          "label": "Three days’ feed",
+          "locator": "VIII.36 · L4913–4921 · Latin 8.23",
+          "note": "The shepherds reach a populous city where they hope to avoid discovery. They keep and feed the animals for three days to increase their value. The next sound Lucius singles out is the crier’s horn.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "flight/auction",
+          "place": "Auction",
+          "label": "Seventeen pence",
+          "locator": "VIII.36 · L4919–4928, 4947–4954, 4963–4971",
+          "note": "Buyers probe the ass’s mouth for his age. He bites, the crowd withdraws and the crier later recommends him as harmless. Lucius sells for seventeen pence and goes home with Phelibus. Adlington’s coin names belong to the translation.",
+          "refs": [0],
+          "links": [
+            { "hash": "#golden-ass-itinerary?item=stable", "label": "Before the sale" }
+          ]
+        }
+      ],
+      "refs": [0, 15],
+      "tint": "#28586a"
+    },
+    {
+      "name": "The goddess’s carrier and the baker’s ass",
+      "note": "VIII.36–IX.41. The priests travel with an image and collect food. The village baker who succeeds them owns a working mill. His household and his mill both depend on what their workers are allowed to see.",
+      "stops": ["Britunis’s", "Patron’s house", "Locked room", "Marsh lane", "Bakehouse", "The bin"],
+      "visits": [
+        {
+          "id": "syria/image",
+          "place": "Britunis’s",
+          "label": "Purple robe",
+          "locator": "VIII.36 · L4988–5019",
+          "note": "Phelibus’s company dresses the goddess in purple and sets her on the ass. After several villages the priests perform at Britunis’s house. Even barley given to Lucius goes into the priests’ sack. He must carry his own meal away uneaten.",
+          "refs": [0],
+          "links": [
+            { "hash": "#golden-ass-itinerary?item=barley", "label": "Where the grain goes" }
+          ]
+        },
+        {
+          "id": "syria/cook",
+          "place": "Patron’s house",
+          "label": "Missing venison",
+          "locator": "VIII.36 · L5051–5069",
+          "note": "A patron receives the company. A greyhound has eaten the venison that hung behind the kitchen door, and the cook takes up a desperate suggestion to substitute meat from the visiting ass. Lucius hears the plan before the knife is ready.",
+          "refs": [0]
+        },
+        {
+          "id": "syria/basin",
+          "place": "Locked room",
+          "label": "A test with water",
+          "locator": "IX.37 · L5088–5098, 5112–5141",
+          "note": "Lucius escapes the cook by upsetting a dinner. Shut up under suspicion of madness, he is watched through a crack. A basin of water settles the observers’ doubts when he drinks eagerly. Their test gives him a way out.",
+          "refs": [0]
+        },
+        {
+          "id": "syria/cup",
+          "place": "Marsh lane",
+          "label": "The hidden cup",
+          "locator": "IX.39 · L5241–5265",
+          "note": "Horsemen overtake the priests beyond a lane hemmed in by marshes and ditches. A search turns up a stolen gold cup on the very image Lucius carries. The men are taken back to prison, the cup and goddess to the temple.",
+          "refs": [0]
+        },
+        {
+          "id": "syria/baker",
+          "place": "Bakehouse",
+          "label": "Round the mill",
+          "locator": "IX.39 · L5264–5309 · Latin 9.12–13",
+          "note": "A village baker buys the ass to carry corn. After a fine first day, the mill hands beat him into step. Off the harness he studies the chained workers and the wounds of the other animals. He recognizes a possible future for himself.",
+          "refs": [0, 16]
+        },
+        {
+          "id": "syria/bin",
+          "place": "The bin",
+          "label": "Fingers",
+          "locator": "IX.41 · L5542–5555",
+          "note": "Driven past a hiding place on the way to water, Lucius sees a young man’s fingers at the edge of a bin. One kick forces a cry. The ass exposes his mistress’s lover without a human voice.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 16],
+      "tint": "#28586a"
+    },
+    {
+      "name": "A gardener, a soldier and two brothers",
+      "note": "IX.41–X.46. The gardener loses the ass when its shadow gives it away. The soldier sells before leaving on a Roman errand. The brothers’ employer takes Lucius to Corinth by sea and land. No intervening ports are given.",
+      "stops": ["Herb plot", "Upper room", "Captain’s", "Brothers’ room", "Parlour", "Games"],
+      "visits": [
+        {
+          "id": "show/winter",
+          "place": "Herb plot",
+          "label": "Frost and leaves",
+          "locator": "IX.41–42 · L5612–5621, 5633–5652",
+          "note": "The baker’s daughter sells the estate. A gardener pays fifty pence, loads Lucius with herbs for the village each morning and rides him back. Cold nights and scant food accompany a purchase the gardener himself finds expensive.",
+          "refs": [0]
+        },
+        {
+          "id": "show/shadow",
+          "place": "Upper room",
+          "label": "Shadow",
+          "locator": "IX.43 · L5806–5823, 5845–5859 · Latin 9.42",
+          "note": "After fighting a soldier, the gardener hides in a friend’s chest. Lucius is hauled upstairs. Looking through the window at the commotion, he casts a shadow that gives him away. The renewed search finds his owner too.",
+          "refs": [0, 16],
+          "links": [
+            { "hash": "#golden-ass-itinerary?item=upstairs", "label": "The hiding places" }
+          ]
+        },
+        {
+          "id": "show/arms",
+          "place": "Captain’s",
+          "label": "Arms for show",
+          "locator": "X.44 · L5876–5892",
+          "note": "The soldier leads Lucius away carrying a bright helmet, shield and spear. Lucius remarks on how fierce these make him look to passers-by. After several days in a small town he learns a story about the captain’s household.",
+          "refs": [0]
+        },
+        {
+          "id": "show/brothers",
+          "place": "Brothers’ room",
+          "label": "The best morsels",
+          "locator": "X.45 · L6136–6168 · Latin 10.13–14",
+          "note": "The soldier sells before taking letters to Rome. A pastry baker and a cook buy Lucius together for eleven pence. Allowed to share their room, he starts with small thefts from their provisions and develops a taste for the best portions.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "show/premium",
+          "place": "Parlour",
+          "label": "Four times the cost",
+          "locator": "X.45 · L6196–6230, 6235–6243",
+          "note": "The brothers’ master watches the animal dine and pays four times its cost. A servant trains him to perform. Lucius says he could already do these things, but knows that seeming too clever can be dangerous. His new owner is Thiasus.",
+          "refs": [0]
+        },
+        {
+          "id": "show/arena",
+          "place": "Games",
+          "label": "Spring in Corinth",
+          "locator": "X.46 · L6263–6271, 6445–6457",
+          "note": "After travelling by land and sea with Thiasus, Lucius attracts paying spectators at Corinth. He dreads the coming public exhibition with a condemned woman. Even here the signs of spring give him hope that he can still find roses.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 16, 1],
+      "tint": "#28586a"
+    },
+    {
+      "name": "The initiate goes to Rome",
+      "note": "XI.47–48. After taking the roses Lucius follows the procession back to the beach. Adlington then gives a family visit and a sea journey. The December arrival has no year. His account of initiation withholds particulars.",
+      "stops": ["Ship launch", "Isis’s temple", "His family", "Rome", "Law court", "Old palace"],
+      "visits": [
+        {
+          "id": "service/vessel",
+          "place": "Ship launch",
+          "label": "The ship departs",
+          "locator": "XI.47 · L6868–6892",
+          "note": "Now on foot in human shape, Lucius returns with the procession to the beach where he slept as an ass. The priest purifies a ship. Offerings fill it and the wind takes it out of sight. Lucius goes back with the worshippers.",
+          "refs": [0]
+        },
+        {
+          "id": "service/stoles",
+          "place": "Isis’s temple",
+          "label": "Twelve stoles",
+          "locator": "XI.48 · L7050–7067 · Latin 11.24",
+          "note": "In the morning the initiate stands on a wooden platform before the goddess. A torch, embroidered beasts and a garland with palm leaves help make him resemble the sun. He can describe this part because the public saw it too.",
+          "refs": [0, 17]
+        },
+        {
+          "id": "service/family",
+          "place": "His family",
+          "label": "A leave-taking",
+          "locator": "XI.48 · L7072–7079, 7091–7102",
+          "note": "Lucius prays before leaving and takes leave of his priest. He visits parents and friends before packing for another journey at the goddess’s urging. The translation gives no town for this reunion or embarkation point.",
+          "refs": [0]
+        },
+        {
+          "id": "service/rome",
+          "place": "Rome",
+          "label": "A stranger again",
+          "locator": "XI.48 · L7100–7108 · Latin 11.26",
+          "note": "Adlington gives the arrival in Rome around 12 December. The Latin names the port of Augustus and a carriage for the last stage. Lucius worships at the temple of Isis Campensis, a stranger to the congregation.",
+          "refs": [0, 17]
+        },
+        {
+          "id": "service/fees",
+          "place": "Law court",
+          "label": "A robe for fees",
+          "locator": "XI.48 · L7143–7158",
+          "note": "Having spent much of his money on travel and in Rome, Lucius sells a robe to meet ritual expenses. The priest orders abstinence from animal food. Lucius attends night sacrifices and earns money in court through his Latin.",
+          "refs": [0]
+        },
+        {
+          "id": "service/office",
+          "place": "Old palace",
+          "label": "A shaven head",
+          "locator": "XI.48 · L7178–7194 · Latin 11.30",
+          "note": "After the extended fast, Osiris directs Lucius to advocacy. He exercises office with a shaven head. Adlington places him in an ancient palace. The Latin speaks of an ancient college of priests founded in Sulla’s time.",
+          "refs": [0, 17],
+          "links": [
+            { "hash": "#golden-ass-itinerary?item=advocate", "label": "Fasting in Rome" }
+          ]
+        }
+      ],
+      "refs": [0, 17],
+      "tint": "#28586a"
+    },
+    {
+      "name": "Aristomenus tells the riders of Socrates",
+      "note": "I.2–5. A trader’s story on the road to Hipata. The inn and river belong to his recollection. Lucius hears the account and his fellow traveller rejects it.",
+      "stops": ["Hippata", "Baths", "Inn", "Day road", "Plane tree", "Etolia"],
+      "visits": [
+        {
+          "id": "aristomenus/cheese",
+          "place": "Hippata",
+          "label": "No cheese left",
+          "locator": "I.2 · L399–407 · I.6 · L778–780",
+          "note": "Aristomenus says he went to Hippata to buy cheese for resale. Lupus had cornered the supply a day earlier. Adlington also writes Hipata when Lucius reaches the city. The two spellings belong to successive voices.",
+          "refs": [0]
+        },
+        {
+          "id": "aristomenus/friend",
+          "place": "Baths",
+          "label": "Socrates alive",
+          "locator": "I.2 · L409–443",
+          "note": "At the baths the trader scarcely recognizes Socrates in rags. His family at home believes him lost. Aristomenus gives him a garment and leads him in to be washed before taking him to the inn.",
+          "refs": [0]
+        },
+        {
+          "id": "aristomenus/sponge",
+          "place": "Inn",
+          "label": "Under the bed",
+          "locator": "I.5 · L581–602, 619–632",
+          "note": "The door bursts in and the upturned bed shelters Aristomenus. From underneath he sees two women at his companion’s side. After Meroe strikes, Panthia puts a sponge in the wound and warns it about running water.",
+          "refs": [0]
+        },
+        {
+          "id": "aristomenus/dream",
+          "place": "Day road",
+          "label": "A smooth throat",
+          "locator": "I.5 · L688–722",
+          "note": "Socrates wakes, speaks and walks out of town with the trader. Daylight shows no scar. One man would blame the night’s events on wine while the other recalls dreaming of the pain of the knife.",
+          "refs": [0]
+        },
+        {
+          "id": "aristomenus/stream",
+          "place": "Plane tree",
+          "label": "One drink",
+          "locator": "I.5 · L723–745 · Latin 1.19",
+          "note": "Bread and cheese leave Socrates thirsty. At the stream behind their tree, the sponge falls away as his lips touch water. Aristomenus catches the body by the leg and buries his companion on the bank.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "aristomenus/exile",
+          "place": "Etolia",
+          "label": "A second marriage",
+          "locator": "I.5 · L747–758",
+          "note": "Fearing blame, the trader avoids the main roads and leaves wife and children behind. He says he marries again in Etolia. Back on Lucius’s road the other rider contests the whole story.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 9],
+      "tint": "#ad3836"
+    },
+    {
+      "name": "A robber accounts for three missing men",
+      "note": "IV.19–20. A second band answers the boast of the men who raided Milo. The speaker’s route through Boeotia explains whose company is missing at supper. Lucius remains with the animals.",
+      "stops": ["Thebes", "High window", "Platea", "Hired cave", "House gate", "Roadside tomb"],
+      "visits": [
+        {
+          "id": "raids/nail",
+          "place": "Thebes",
+          "label": "A nailed hand",
+          "locator": "IV.19 · L2278–2299, 2303–2335",
+          "note": "In the robber’s account, Lamathus reaches through a hole to draw the bolt. Chriseros nails the hand to the doorpost and cries fire. The gang frees its captain at the cost of an arm. He dies during the retreat.",
+          "refs": [0]
+        },
+        {
+          "id": "raids/window",
+          "place": "High window",
+          "label": "A fatal glance",
+          "locator": "IV.19 · L2335–2357",
+          "note": "Alcinus tosses loot down to his companions. His victim makes him think he is enriching her neighbours instead. When he leans out to check, she seizes his heels and sends him through the window.",
+          "refs": [0]
+        },
+        {
+          "id": "raids/plataea",
+          "place": "Platea",
+          "label": "A dying menagerie",
+          "locator": "IV.19 · L2359–2389",
+          "note": "The survivors quit Thebes for Platea. Demochares has assembled animals and condemned people for a spectacle, but his costly bears are dying. The opportunity lies in the carcasses now available in the streets.",
+          "refs": [0]
+        },
+        {
+          "id": "raids/skin",
+          "place": "Hired cave",
+          "label": "The bearskin",
+          "locator": "IV.20 · L2404–2424",
+          "note": "Thrasileon volunteers to wear a bearskin fitted with openings for sight and breath. At a cave hired for the scheme the men devise the accompanying letter, a supposed gift from a friend in Thrace.",
+          "refs": [0]
+        },
+        {
+          "id": "raids/watch",
+          "place": "House gate",
+          "label": "The thief watches",
+          "locator": "IV.20 · L2455–2465, 2475–2505",
+          "note": "The counterfeit bear opens the gates to his band. The narrator stays to watch when dogs attack. Although mortally wounded, Thrasileon keeps up the animal cry. The crowd learns what was inside only in daylight.",
+          "refs": [0]
+        },
+        {
+          "id": "raids/cachetomb",
+          "place": "Roadside tomb",
+          "label": "The dead keep faith",
+          "locator": "IV.20 · L2448–2455, 2460–2463, 2510–2519",
+          "note": "The thieves recover the treasure they hid outside the gates. Their speaker credits the dead with guarding it more faithfully than the living could. Back at the den the robbers commemorate their losses and go to sleep.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0],
+      "tint": "#ad3836"
+    },
+    {
+      "name": "The old woman’s Cupid and Psyches",
+      "note": "The title at L2639 stands in fifth position. Adlington’s chapter 22 spans material divided among Latin IV–VI. The old woman speaks to the captive. The ass hears her and wishes he could write.",
+      "stops": ["Rock", "Wood palace", "Ceres’s shrine", "Venus’s house", "Tenarus", "Heaven"],
+      "visits": [
+        {
+          "id": "psyches/wind",
+          "place": "Rock",
+          "label": "Zephyrus",
+          "locator": "V.22 · L2744–2757, 2794–2808",
+          "note": "The king consults Apollo about a match for his youngest daughter. The procession leaves Psyches alone on a rock. The wind carries her down by her clothes, easing the descent until she lies on a bed of flowers.",
+          "refs": [0]
+        },
+        {
+          "id": "psyches/lamp",
+          "place": "Wood palace",
+          "label": "The lamp",
+          "locator": "V.22 · L2810–2825, 3168–3179, 3196–3219 · Latin 5.22–24",
+          "note": "In the palace by the river Psyches raises a lamp over the sleeper and discovers Cupid. A drop of oil burns his shoulder. He flies up, she clings to him and falls, and he reproaches her from a cypress.",
+          "refs": [0, 12]
+        },
+        {
+          "id": "psyches/ceres",
+          "place": "Ceres’s shrine",
+          "label": "Disordered grain",
+          "locator": "V.22 · L3380–3418",
+          "note": "Looking for her husband, Psyches finds a high temple cluttered with sheaves and tools. She puts them in order before appealing to Ceres for shelter. The places named in her prayer do not mark stages of the search.",
+          "refs": [0]
+        },
+        {
+          "id": "psyches/ants",
+          "place": "Venus’s house",
+          "label": "Ants sort the pile",
+          "locator": "V.22 · L3484–3511, 3514–3534",
+          "note": "Venus has the pregnant Psyches beaten and contests the marriage because the pair married in private, across ranks and without parental consent. She presents a heap of mixed seeds to be separated by evening. Ants arrive to undertake the sorting.",
+          "refs": [0]
+        },
+        {
+          "id": "psyches/tenarus",
+          "place": "Tenarus",
+          "label": "The return fare",
+          "locator": "V.22 · L3612–3627, 3653–3669 · Latin 6.20",
+          "note": "A tower teaches a living traveller how to return. By way of Tenarus, Psyches takes two halfpennies and two honeyed sops to Proserpina. Dog and boatman each need paying again on the way out. She returns with a box.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#golden-ass-timeline?event=secret", "label": "Proserpina’s gates" }
+          ]
+        },
+        {
+          "id": "psyches/wedding",
+          "place": "Heaven",
+          "label": "Wedding roses",
+          "locator": "V.22 · L3691–3696, 3719–3738",
+          "note": "Jupiter upholds the union Venus contested and orders Mercury to bring up Psyches. He offers immortality. Roses scent the wedding feast, Venus dances and the tale ends with the birth of Pleasure. The ass still lacks pen and ink.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 12, 13],
+      "tint": "#ad3836"
+    },
+    {
+      "name": "A household messenger reports the hunt",
+      "note": "VIII.32. The speaker at the shepherds’ fire traces a rejected suitor’s access to the couple and Charites’s pursuit of justice. Lucius stays with the shepherds throughout.",
+      "stops": ["Next city", "Hunt", "City streets", "Widow’s room", "Night visit", "Their tomb"],
+      "visits": [
+        {
+          "id": "charites/rival",
+          "place": "Next city",
+          "label": "The rejected suitor",
+          "locator": "VIII.32 · L4506–4544",
+          "note": "A young man arrives at midnight with news from Charites’s household. He goes back to the rejection of Thrasillus, who lives in the next city. Congratulations on her marriage give the disappointed suitor a way back into the family.",
+          "refs": [0]
+        },
+        {
+          "id": "charites/hunt",
+          "place": "Hunt",
+          "label": "A spear wound",
+          "locator": "VIII.32 · L4553–4566, 4573–4594",
+          "note": "Thrasillus cuts the legs of Lepolemus’s horse and drives his spear into the fallen rider. The wound can pass for a boar’s work. Other hunters emerge from cover to find him already playing the part of a mourner.",
+          "refs": [0]
+        },
+        {
+          "id": "charites/grief",
+          "place": "City streets",
+          "label": "The widow runs",
+          "locator": "VIII.32 · L4594–4605",
+          "note": "At the news Charites runs through the streets, drawing a crowd towards the hunt. Friends and parents pull her away from her husband’s body. It returns to the city for burial.",
+          "refs": [0]
+        },
+        {
+          "id": "charites/ghost",
+          "place": "Widow’s room",
+          "label": "The dead man speaks",
+          "locator": "VIII.32 · L4614–4625, 4634–4649",
+          "note": "Charites withdraws and honours an image of her husband shaped like Bacchus. Later, while she sleeps, the dead man appears and identifies the spear of Thrasillus. She conceals what the vision has disclosed.",
+          "refs": [0]
+        },
+        {
+          "id": "charites/nurse",
+          "place": "Night visit",
+          "label": "The nurse’s cup",
+          "locator": "VIII.32 · L4673–4688, 4710–4714 · Latin 8.13",
+          "note": "Thrasillus comes disguised to a midnight meeting. The nurse delays him with talk and a mixed drink. When he sleeps Charites blinds him with a pin from her hair, takes her husband’s sword and runs through the city.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "charites/tomb",
+          "place": "Their tomb",
+          "label": "A double burial",
+          "locator": "VIII.32 · L4714–4737",
+          "note": "At the tomb Charites explains the vision and her revenge before taking her life. Friends bury her beside Lepolemus. Thrasillus seals himself in with the intention of starving. The account ends before his death is confirmed.",
+          "refs": [0],
+          "links": [
+            { "hash": "#golden-ass-timeline?event=nightmare", "label": "The captive’s dream" }
+          ]
+        }
+      ],
+      "refs": [0, 15],
+      "tint": "#ad3836"
     }
   ],
   "sources": [
@@ -78,6 +735,15 @@
     "https://pleiades.stoa.org/places/570347",
     "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece",
     "https://registry.opendata.aws/terrain-tiles/",
-    "https://www.ascsa.edu.gr/uploads/media/hesperia/147578.pdf"
+    "https://www.ascsa.edu.gr/uploads/media/hesperia/147578.pdf",
+    "https://www.thelatinlibrary.com/apuleius/apuleius1.shtml",
+    "https://www.thelatinlibrary.com/apuleius/apuleius2.shtml",
+    "https://www.thelatinlibrary.com/apuleius/apuleius4.shtml",
+    "https://www.thelatinlibrary.com/apuleius/apuleius5.shtml",
+    "https://www.thelatinlibrary.com/apuleius/apuleius6.shtml",
+    "https://www.thelatinlibrary.com/apuleius/apuleius7.shtml",
+    "https://www.thelatinlibrary.com/apuleius/apuleius8.shtml",
+    "https://www.thelatinlibrary.com/apuleius/apuleius9.shtml",
+    "https://www.thelatinlibrary.com/apuleius/apuleius11.shtml"
   ]
 }

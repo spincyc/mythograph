@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,538 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,611 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1421 connections, including 246 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1429 connections, including 246 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -98,7 +98,7 @@ The reader’s **Links** view lets you inspect 1421 connections, including 246 j
 | [The Gallic War](#gallic-war) | chronicle | 1 book | 22 | 4 |
 | [Tristram Shandy](#gatsby-shandy-sterne) | chronicle | 1 book | 29 | 5 |
 | [The Great Gatsby](#gatsby-shandy) | warp · narrative | 1 book | 23 | 4 |
-| [The Golden Ass](#golden-ass) | chronicle | 1 book | 22 | 5 |
+| [The Golden Ass](#golden-ass) | chronicle | 1 book | 95 | 13 |
 | [Gulliver’s Travels](#gulliver) | chronicle | 1 book | 45 | 8 |
 | [Heart of Darkness](#heart-of-darkness) | chronicle | 1 book | 39 | 7 |
 | [Histories](#herodotus) | chronicle | 1 book | 21 | 4 |
@@ -724,13 +724,13 @@ Each step gives relative order. A shared height can hold several moments or riva
 <a id="argonautica"></a>
 ## [Argonautica](../data/argonautica-timeline/geography.json)
 
-The 55 passages follow R. C. Seaton’s telling. Count paragraphs from one after each Book heading in Gutenberg 830, including separate speeches. A memory or prophecy enters where someone tells it.
+The 55 passages follow R. C. Seaton’s telling. Numbers after a dot refer to the line headings in the Theoi text. Count paragraphs from one after each Book heading in Gutenberg 830, including separate speeches. A memory or prophecy enters where someone tells it.
 
 Compare the warning at II ¶24 with the two clipped tips at II ¶39–41. At Drepane trace the private ruling at IV ¶65 through Arete’s message to the wedding and public judgment at IV ¶66–69.
 
 Spacing gives reading order. A year-old massacre at I ¶72 and the later naming of Thera at IV ¶107 fall outside the voyage. No single count of days joins the four books.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/830/pg830.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/830/pg830.txt>) · [Source 3](<https://www.theoi.com/Text/ApolloniusRhodius1.html>) · [Source 4](<https://www.theoi.com/Text/ApolloniusRhodius2.html>) · [Source 5](<https://www.theoi.com/Text/ApolloniusRhodius3.html>) · [Source 6](<https://www.theoi.com/Text/ApolloniusRhodius4.html>)
 
 <a id="baroque-cycle"></a>
 ## [The Baroque Cycle](../data/baroque-cycle-timeline/geography.json)
@@ -1005,13 +1005,13 @@ Heights give a reading of the sequence. Gatsby’s youth is undated. The repeate
 <a id="golden-ass"></a>
 ## [The Golden Ass](../data/golden-ass-timeline/geography.json)
 
-Follow Adlington’s chapter order, from the flowers Fotis brings in II.10 to the silence after the procession in XI.47. Each step gives one action or perception. The last five steps unfold in just a few lines.
+Read in Adlington’s order from the first ride in Thessaly to Lucius’s Roman office. A chapter follows the numeral for each section. V stands for the unnumbered Marriage of Cupid and Psyches. The Latin books divide that story differently.
 
-In III.17 Lucius fears what the robbers would do if they saw him change. In XI.47 Isis promises safe passage. Look for the crowd to move before Lucius takes a bite.
+The plot pauses while people tell stories. The dates marked Tale place the accounts of Aristomenus, the other robbers, the old woman and the household messenger where Lucius hears them. Use the map for each teller’s own sequence.
 
-The space between steps measures no duration. Many masters intervene between IV.18 and X.45. Lucius describes his hands and feet in detail. The degree of inward change remains open.
+Equal steps measure neither years nor days. The stone in the captive’s dream belongs to a different death from the spear wound reported after her marriage. The ritual at Proserpina’s gates is Lucius’s partial account.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/1666/pg1666.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/1666/pg1666.txt>) · [Source 2](<https://www.thelatinlibrary.com/apuleius/apuleius1.shtml>) · [Source 3](<https://www.thelatinlibrary.com/apuleius/apuleius2.shtml>) · [Source 4](<https://www.thelatinlibrary.com/apuleius/apuleius3.shtml>) · [Source 5](<https://www.thelatinlibrary.com/apuleius/apuleius4.shtml>) · [Source 6](<https://www.thelatinlibrary.com/apuleius/apuleius5.shtml>) · [Source 7](<https://www.thelatinlibrary.com/apuleius/apuleius6.shtml>) · [Source 8](<https://www.thelatinlibrary.com/apuleius/apuleius7.shtml>) · [Source 9](<https://www.thelatinlibrary.com/apuleius/apuleius8.shtml>) · [Source 10](<https://www.thelatinlibrary.com/apuleius/apuleius9.shtml>) · [Source 11](<https://www.thelatinlibrary.com/apuleius/apuleius10.shtml>) · [Source 12](<https://www.thelatinlibrary.com/apuleius/apuleius11.shtml>)
 
 <a id="gulliver"></a>
 ## [Gulliver’s Travels](../data/gulliver-timeline/geography.json)

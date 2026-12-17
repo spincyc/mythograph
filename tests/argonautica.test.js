@@ -90,3 +90,38 @@ test("Athos rises before Lemnos, with the terrain confined to the Aegean panel",
     assert.ok(points.length && points.every(([x,y]) => x >= 0 && x <= edge && y >= 0 && y <= 960), layer);
   }
 });
+
+test("The two Electras and the two passages of the Ister stay distinct", () => {
+  const routes = map.books[0].routes;
+  const stops = id => routes.find(r => r.visits[0].id.startsWith(id + "/")).stops;
+  assert.equal(stops("doliones")[0], "Electra · east");
+  assert.deepEqual(stops("west").slice(0, 5),
+    ["Electra · west", "Hyllean shore", "Black Corcyra", "Electra · west", "Eridanus"]);
+  assert.ok(stops("pursuit").includes("Fair mouth"));
+  assert.ok(!stops("escape").includes("Fair mouth"));
+  assert.deepEqual(stops("libya").slice(-4), ["Lake outlet", "Argo’s harbour", "Carpathus", "Crete"]);
+  for (const route of routes) {
+    for (const [i, visit] of route.visits.entries()) {
+      assert.ok(visit.refs.includes(0));
+      assert.match(visit.locator, /[IV]+ ¶\d+/);
+      if (!i) continue;
+      assert.ok(map.passages.some(p => p.from === route.stops[i-1] && p.to === visit.place), visit.id);
+    }
+  }
+});
+
+test("Every chronological strand has a close reading, and the ship crosses to the trial", () => {
+  const visits = timeline.books[0].routes.flatMap(r => r.visits || []);
+  assert.equal(visits.length, events.length);
+  for (const e of events) {
+    const visit = visits.find(v => v.id === e.track + "/" + e.id);
+    assert.equal(visit.place, e.name);
+    assert.equal(visit.locator, e.locator);
+    assert.ok(visit.refs.includes(0));
+  }
+  const trial = samples.filter(s => s.panelId === "task");
+  assert.deepEqual(trial.map(s => s.place), ["Phasis", "Phasis", "Field of Ares"]);
+  assert.ok(trial.every(s => s.locator.startsWith("Book III ¶")));
+  assert.ok(sample("trial").order < sample("covered").order);
+  assert.ok(sample("carry").order < sample("exit").order && sample("exit").order < sample("talos").order);
+});
