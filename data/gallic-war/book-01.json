@@ -1,0 +1,217 @@
+{
+  "title": "The Gallic War",
+  "limits": "Place identifications vary in certainty. The eighth book has its own prefatory speaker. No count for the Boii settled among the Aedui can be recovered by subtraction.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/10657/pg10657.txt",
+    "https://pleiades.stoa.org/places/177528",
+    "https://pleiades.stoa.org/places/177473",
+    "https://pleiades.stoa.org/places/109321",
+    "https://pleiades.stoa.org/places/109126",
+    "https://pleiades.stoa.org/places/108945",
+    "https://pleiades.stoa.org/places/108729",
+    "https://pleiades.stoa.org/places/138281",
+    "https://pleiades.stoa.org/places/138207",
+    "https://pleiades.stoa.org/places/138373",
+    "https://pleiades.stoa.org/places/177434",
+    "https://pleiades.stoa.org/places/177460"
+  ],
+  "routes": [
+    {
+      "name": "The Boii",
+      "time": "I.28–29 and VII.9",
+      "note": "Read the margin from the fifth line of the list to a town whose site remains open. The break takes us from the list back to the grant.",
+      "tint": "#a33c27",
+      "major": true,
+      "refs": [0],
+      "stops": ["Boii", "Land for the Boii", "Gergovia of the Boii"],
+      "visits": [
+        {
+          "id": "boii/list",
+          "place": "Boii",
+          "label": "32,000 at departure",
+          "locator": "I.29 · L1271–1287",
+          "note": "The lists from the Helvetian camp put 32,000 Boii among 368,000 departures. The census counts 110,000 who came home. Neither count tells us how many Boii received land.",
+          "refs": [0],
+          "links": [
+            { "label": "Open the camp lists", "hash": "#gallic-war-timeline?event=list" }
+          ]
+        },
+        {
+          "id": "boii/grant",
+          "place": "Land for the Boii",
+          "label": "The Aedui petition",
+          "locator": "I.28 · L1254–1269",
+          "note": "Caesar grants the Aedui permission to settle the Boii. The Aedui give them land, then later equal rights. Caesar gives no number of settlers.",
+          "refs": [0],
+          "links": [
+            { "label": "The later grant", "hash": "#gallic-war-timeline?event=rights" }
+          ]
+        },
+        {
+          "id": "boii/town",
+          "place": "Gergovia of the Boii",
+          "label": "A town under threat",
+          "locator": "VII.9 · L5806–5810",
+          "note": "Vercingetorix threatens Gergovia of the Boii. Caesar recalls their settlement and calls them tributaries of the Aedui. He gives no new count.",
+          "refs": [0],
+          "links": [
+            { "label": "The Boii in Book VII", "hash": "#gallic-war-timeline?event=town" },
+            { "label": "Vercingetorix arrives", "hash": "#gallic-war-itinerary?item=threat" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Caesar",
+      "time": "I to VIII",
+      "note": "The grain Caesar seeks at Bibracte in I.23 comes back into view in VII.17. Now the Boii are among those he asks for it. The final departure belongs to the continuation.",
+      "tint": "#915923",
+      "major": true,
+      "refs": [0, 1, 2, 11, 3, 4, 5, 6, 7, 8, 9, 10],
+      "stops": [
+        "Genava", "Bibracte", "Samarobriva", "Lutetia", "Durocortorum", "Agendicum", "Genabum", "Avaricum",
+        "Gergovia?", "Alesia", "Bibracte"
+      ],
+      "visits": [
+        {
+          "id": "caesar/geneva",
+          "place": "Genava",
+          "label": "A bridge cut",
+          "locator": "I.7 · L813–818",
+          "note": "Caesar arrives at Geneva after hearing about the Helvetian march. He orders the bridge broken down.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "caesar/grain",
+          "place": "Bibracte",
+          "label": "A turn for grain",
+          "locator": "I.23 · L1157–1163",
+          "note": "Caesar turns toward the Aeduan town to replenish his stores. The mark follows Mont Beuvray. The index at lines 13523–13525 gives Autun, the later Augustodunum.",
+          "refs": [0, 2, 11],
+          "links": [
+            { "label": "Two days to issue grain", "hash": "#gallic-war-timeline?event=grain" }
+          ]
+        },
+        {
+          "id": "caesar/winter",
+          "place": "Samarobriva",
+          "label": "Short harvest",
+          "locator": "V.24 · L4148–4169",
+          "note": "After the council at Samarobriva, poor yields lead Caesar to spread the winter quarters among several peoples.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "caesar/council",
+          "place": "Lutetia",
+          "label": "The council moves",
+          "locator": "VI.3 · L4862–4871",
+          "note": "Caesar moves the council to Lutetia and sets out against the Senones.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "caesar/remi",
+          "place": "Durocortorum",
+          "label": "Among the Remi",
+          "locator": "VI.44 · L5628–5639",
+          "note": "Caesar holds a council here and orders six legions to winter at Agendicum before he leaves for Italy.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "caesar/baggage",
+          "place": "Agendicum",
+          "label": "Two legions stay",
+          "locator": "VII.10 · L5812–5826",
+          "note": "Caesar leaves baggage and two legions behind. He has sent messengers to encourage the Boii to hold out.",
+          "refs": [0, 6],
+          "links": [
+            { "label": "The march begins", "hash": "#gallic-war-itinerary?item=march" }
+          ]
+        },
+        {
+          "id": "caesar/loire",
+          "place": "Genabum",
+          "label": "Over the Loire",
+          "locator": "VII.11 · L5840–5855",
+          "note": "After the siege of Vellaunodunum, Caesar reaches Genabum, burns it and crosses the Loire. VII.12 takes him to Noviodunum on the way to Avaricum.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "caesar/avaricum",
+          "place": "Avaricum",
+          "label": "A call for grain",
+          "locator": "VII.13, 17 · L5883–5887, 5947–5957",
+          "note": "During the siege of Avaricum, Caesar asks the Boii and Aedui for grain. He says the Boii quickly exhaust their small supply. He blames the Aedui for holding back.",
+          "refs": [0, 8],
+          "links": [
+            { "label": "Who supplies Caesar?", "hash": "#gallic-war-timeline?event=corn" }
+          ]
+        },
+        {
+          "id": "caesar/arverni",
+          "place": "Gergovia?",
+          "label": "The Arvernian town",
+          "locator": "VII.34–36 · L6296–6331",
+          "note": "Caesar takes six legions toward Gergovia of the Arverni and assigns four to Labienus. The name recurs, but the town belongs to a different people. The mark gives the tentative Pleiades position.",
+          "refs": [0, 9],
+          "links": [
+            { "label": "The second Gergovia", "hash": "#gallic-war-timeline?event=mountain" }
+          ]
+        },
+        {
+          "id": "caesar/alesia",
+          "place": "Alesia",
+          "label": "Admission refused",
+          "locator": "VII.68, 78–79 · L6955–6966, 7182–7198",
+          "note": "Caesar camps at the town of the Mandubii. Later the defenders expel the hosts and their families. Caesar refuses them admission. Their fate remains open.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "At the Roman works", "hash": "#gallic-war-timeline?event=refusal" }
+          ]
+        },
+        {
+          "id": "caesar/bibracte",
+          "place": "Bibracte",
+          "label": "Winter and departure",
+          "locator": "VII.90 and VIII.2 · L7390–7393, 7446–7453",
+          "note": "Caesar plans to winter at Bibracte. After the change of narrator the continuation describes him leaving that town.",
+          "refs": [0, 2]
+        }
+      ]
+    },
+    {
+      "name": "Labienus",
+      "time": "VII.34 and 57–62",
+      "note": "When the account turns north it picks up the same four legions whose command Caesar gave to Labienus in VII.34.",
+      "tint": "#235877",
+      "major": true,
+      "refs": [0, 6, 4],
+      "stops": ["Agendicum", "Lutetia", "Agendicum"],
+      "visits": [
+        {
+          "id": "labienus/recruits",
+          "place": "Agendicum",
+          "label": "Recruits left behind",
+          "locator": "VII.57 · L6737–6745",
+          "note": "Labienus leaves the new recruits and takes four legions toward Lutetia.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "labienus/seine",
+          "place": "Lutetia",
+          "label": "The island town",
+          "locator": "VII.57–58 · L6737–6765",
+          "note": "A marsh blocks the advance. Labienus takes Melodunum and marches along the Seine toward Lutetia. News of his approach leads the enemy to burn the town.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "labienus/return",
+          "place": "Agendicum",
+          "label": "Back for the baggage",
+          "locator": "VII.62 · L6839–6841",
+          "note": "Labienus returns to the baggage at Agendicum and moves on to join Caesar. This passage gives no town for their meeting.",
+          "refs": [0, 6]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+{
+  "chart": "diagram",
+  "note": "Vercingetorix besieges the Boii. Caesar sets out to help them. When he finally reaches a Gergovia, it belongs to the Arverni. The two days in VII.9 measure a stay. After the break each step gives the next passage, including reports of things that happened earlier.",
+  "sources": ["https://www.gutenberg.org/cache/epub/10657/pg10657.txt"],
+  "archetype": "itinerary",
+  "kicker": "Julius Caesar · The Gallic War",
+  "edition": "Everyman 702 · Book VII",
+  "subtitle": "Who reaches the Boii’s town?",
+  "spec": {
+    "title": "Which Gergovia?",
+    "work": "The Gallic War",
+    "ordinate": "stop-sequence",
+    "stations": [
+      {
+        "id": "arverni",
+        "name": "The Arverni",
+        "sublabel": "After the snow",
+        "note": "VII.8–9 · Caesar breaks through the snow in the Cevennes and surprises the Arverni.",
+        "row": 1
+      },
+      {
+        "id": "vienna",
+        "name": "Vienna",
+        "sublabel": "Cavalry",
+        "note": "VII.9 · Fresh cavalry awaits Caesar here.",
+        "row": 2
+      },
+      {
+        "id": "lingones",
+        "name": "The Lingones",
+        "sublabel": "Winter quarters",
+        "note": "VII.9 · Two legions are wintering here.",
+        "row": 3
+      },
+      {
+        "id": "baggage",
+        "name": "Agendicum",
+        "sublabel": "Two legions",
+        "note": "VII.10 · The baggage stays behind.",
+        "row": 4
+      },
+      {
+        "id": "senones",
+        "name": "Vellaunodunum",
+        "sublabel": "The Senones",
+        "note": "VII.11 · Caesar leaves Trebonius to finish the terms.",
+        "row": 5
+      },
+      {
+        "id": "loire",
+        "name": "Genabum",
+        "sublabel": "The Loire",
+        "note": "VII.11 · Caesar burns Genabum and crosses the river.",
+        "row": 6
+      },
+      {
+        "id": "hostages",
+        "name": "Noviodunum",
+        "sublabel": "Hostages",
+        "note": "VII.12–13 · The townspeople resume the fight before surrendering.",
+        "row": 7
+      },
+      {
+        "id": "avaricum",
+        "name": "Avaricum",
+        "sublabel": "The Bituriges",
+        "note": "VII.17 and 32 · A shortage outside the town gives way to full stores inside.",
+        "row": 8
+      },
+      {
+        "id": "bituriges",
+        "name": "The Bituriges",
+        "sublabel": "The turn back",
+        "note": "VII.9 · Vercingetorix returns to the country of the Bituriges.",
+        "row": 9
+      },
+      {
+        "id": "boii",
+        "name": "Gergovia of the Boii",
+        "sublabel": "First town",
+        "note": "VII.9 · Vercingetorix threatens Gergovia of the Boii. Caesar recalls their settlement and calls them tributaries of the Aedui. He gives no new count.",
+        "row": 10
+      },
+      {
+        "id": "woods",
+        "name": "Camp in the woods",
+        "sublabel": "Scouts",
+        "note": "VII.16 · Vercingetorix watches Caesar’s foraging parties.",
+        "row": 11
+      },
+      {
+        "id": "decetia",
+        "name": "Decetia",
+        "sublabel": "The Aedui",
+        "note": "VII.33 · The dispute over the magistracy takes Caesar to Decetia.",
+        "row": 12
+      },
+      {
+        "id": "allier",
+        "name": "The Allier",
+        "sublabel": "Opposite banks",
+        "note": "VII.34–35 · One commander breaks bridges. The other rebuilds one.",
+        "row": 13
+      },
+      {
+        "id": "mountain",
+        "name": "Arvernian Gergovia",
+        "sublabel": "Second town",
+        "note": "VII.36 · The two armies occupy positions near the mountain town.",
+        "row": 14
+      }
+    ],
+    "travelers": [
+      { "id": "caesar", "name": "Caesar", "color": "#235877" },
+      { "id": "vercingetorix", "name": "Vercingetorix", "color": "#a33c27" }
+    ],
+    "panels": [
+      { "id": "delay", "label": "In Arvernian lands", "unit": "day", "min": 0, "max": 2 },
+      { "id": "first", "label": "VII.9–17 · To the aid of the Boii", "unit": "step", "min": 1, "max": 13 },
+      { "id": "second", "label": "VII.32–36 · Back to the Arverni", "unit": "step", "min": 1, "max": 6 }
+    ],
+    "samples": [
+      {
+        "id": "delay",
+        "travelerId": "caesar",
+        "stationId": "arverni",
+        "panelId": "delay",
+        "clock": "In Arvernian lands",
+        "unit": "day",
+        "order": 1,
+        "position": 0,
+        "kind": "dwell",
+        "label": "Two days",
+        "evidence": "primary",
+        "locator": "VII.8–9 · L5771–5795",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Caesar waits two days among the Arverni, then leaves Brutus in command. His promise to be away at most three days is a separate undertaking.",
+        "end": 2
+      },
+      {
+        "id": "horse",
+        "travelerId": "caesar",
+        "stationId": "vienna",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 2,
+        "position": 1,
+        "kind": "arrival",
+        "label": "Fresh cavalry",
+        "evidence": "primary",
+        "locator": "VII.9 · L5794–5798",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "He marches to Vienna and finds the cavalry he sent on ahead."
+      },
+      {
+        "id": "winter",
+        "travelerId": "caesar",
+        "stationId": "lingones",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 3,
+        "position": 2,
+        "kind": "arrival",
+        "label": "Two legions",
+        "evidence": "primary",
+        "locator": "VII.9 · L5798–5804",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Caesar speeds through Aeduan territory to the winter quarters of two legions among the Lingones."
+      },
+      {
+        "id": "turn",
+        "travelerId": "vercingetorix",
+        "stationId": "bituriges",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 4,
+        "position": 3,
+        "kind": "arrival",
+        "label": "Turn back",
+        "evidence": "primary",
+        "locator": "VII.9 · L5806–5810",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Hearing of Caesar’s concentration of troops, Vercingetorix leads his force back into the country of the Bituriges."
+      },
+      {
+        "id": "threat",
+        "travelerId": "vercingetorix",
+        "stationId": "boii",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 5,
+        "position": 4,
+        "kind": "arrival",
+        "label": "Gergovia",
+        "evidence": "primary",
+        "locator": "VII.9 · L5806–5810",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Vercingetorix threatens Gergovia of the Boii. Caesar recalls their settlement and calls them tributaries of the Aedui. He gives no new count."
+      },
+      {
+        "id": "march",
+        "travelerId": "caesar",
+        "stationId": "baggage",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 6,
+        "position": 5,
+        "kind": "departure",
+        "label": "To help the Boii",
+        "evidence": "primary",
+        "locator": "VII.10 · L5812–5826",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Caesar sends messengers ahead and marches to aid the Boii. He leaves two legions and the baggage at Agendicum. There is no scene of his arrival at their town."
+      },
+      {
+        "id": "ring",
+        "travelerId": "caesar",
+        "stationId": "senones",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 7,
+        "position": 6,
+        "kind": "arrival",
+        "label": "A siege line",
+        "evidence": "primary",
+        "locator": "VII.11 · L5828–5836",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Two days measure the construction of the siege line. Envoys approach on the third day. Trebonius stays to finish negotiations."
+      },
+      {
+        "id": "cross",
+        "travelerId": "caesar",
+        "stationId": "loire",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 8,
+        "position": 7,
+        "kind": "arrival",
+        "label": "Over the Loire",
+        "evidence": "primary",
+        "locator": "VII.11 · L5840–5855",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "It takes two days to reach Genabum. Caesar captures and burns the town, then takes his army over the Loire."
+      },
+      {
+        "id": "withdraw",
+        "travelerId": "vercingetorix",
+        "stationId": "boii",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 9,
+        "position": 8,
+        "kind": "departure",
+        "label": "Siege lifted",
+        "evidence": "primary",
+        "locator": "VII.12 · L5857–5859",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Vercingetorix gives up the siege on hearing that Caesar has arrived. He marches to meet him. The translation supplies the name Gergovia in brackets."
+      },
+      {
+        "id": "envoys",
+        "travelerId": "caesar",
+        "stationId": "hostages",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 10,
+        "position": 9,
+        "kind": "stop",
+        "label": "A surrender",
+        "evidence": "primary",
+        "locator": "VII.12–13 · L5858–5883",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "The townspeople ask for terms, then take courage at the sight of enemy cavalry. After the cavalry is routed the town surrenders."
+      },
+      {
+        "id": "approach",
+        "travelerId": "caesar",
+        "stationId": "avaricum",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 11,
+        "position": 10,
+        "kind": "arrival",
+        "label": "A fertile district",
+        "evidence": "primary",
+        "locator": "VII.13 · L5883–5887",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Caesar turns to Avaricum. He expects the capture of the fortified town to bring the Bituriges under his control."
+      },
+      {
+        "id": "watch",
+        "travelerId": "vercingetorix",
+        "stationId": "woods",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 12,
+        "position": 11,
+        "kind": "arrival",
+        "label": "A camp apart",
+        "evidence": "primary",
+        "locator": "VII.16 · L5936–5944",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Vercingetorix follows Caesar and sets up camp fifteen miles from Avaricum, protected by woods and marshes."
+      },
+      {
+        "id": "shortage",
+        "travelerId": "caesar",
+        "stationId": "avaricum",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 13,
+        "position": 12,
+        "kind": "stop",
+        "label": "A call for grain",
+        "evidence": "primary",
+        "locator": "VII.17 · L5947–5957",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "During the siege of Avaricum, Caesar asks the Boii and Aedui for grain. He says the Boii quickly exhaust their small supply. He blames the Aedui for holding back."
+      },
+      {
+        "id": "capture",
+        "travelerId": "caesar",
+        "stationId": "avaricum",
+        "panelId": "first",
+        "clock": "VII.9–17 · To the aid of the Boii",
+        "unit": "step",
+        "order": 14,
+        "position": 13,
+        "kind": "stop",
+        "label": "The fall",
+        "evidence": "primary",
+        "locator": "VII.28 · L6177–6187",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Caesar describes the killing of women and children. Scarcely 800 of about 40,000 reach Vercingetorix in safety."
+      },
+      {
+        "id": "rest",
+        "travelerId": "caesar",
+        "stationId": "avaricum",
+        "panelId": "second",
+        "clock": "VII.32–36 · Back to the Arverni",
+        "unit": "step",
+        "order": 15,
+        "position": 1,
+        "kind": "stop",
+        "label": "Several days",
+        "evidence": "primary",
+        "locator": "VII.32 · L6246–6252",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Caesar stays at Avaricum and provisions the army. He gives no exact length of stay."
+      },
+      {
+        "id": "judge",
+        "travelerId": "caesar",
+        "stationId": "decetia",
+        "panelId": "second",
+        "clock": "VII.32–36 · Back to the Arverni",
+        "unit": "step",
+        "order": 16,
+        "position": 2,
+        "kind": "arrival",
+        "label": "A dispute",
+        "evidence": "primary",
+        "locator": "VII.33 · L6275–6288",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Caesar summons the Aeduan senate and the rivals for office to Decetia. He orders Cotus to resign."
+      },
+      {
+        "id": "marching",
+        "travelerId": "caesar",
+        "stationId": "allier",
+        "panelId": "second",
+        "clock": "VII.32–36 · Back to the Arverni",
+        "unit": "step",
+        "order": 17,
+        "position": 3,
+        "kind": "arrival",
+        "label": "Six legions",
+        "evidence": "primary",
+        "locator": "VII.34 · L6296–6301",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Caesar takes six legions toward Gergovia of the Arverni and assigns four to Labienus. The name recurs, but the town belongs to a different people."
+      },
+      {
+        "id": "bridges",
+        "travelerId": "vercingetorix",
+        "stationId": "allier",
+        "panelId": "second",
+        "clock": "VII.32–36 · Back to the Arverni",
+        "unit": "step",
+        "order": 18,
+        "position": 4,
+        "kind": "stop",
+        "label": "Bridges broken",
+        "evidence": "primary",
+        "locator": "VII.34–35 · L6301–6309",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Vercingetorix breaks down the bridges. The armies march on opposite banks within sight of each other."
+      },
+      {
+        "id": "hill",
+        "travelerId": "caesar",
+        "stationId": "mountain",
+        "panelId": "second",
+        "clock": "VII.32–36 · Back to the Arverni",
+        "unit": "step",
+        "order": 19,
+        "position": 5,
+        "kind": "arrival",
+        "label": "Five days’ march",
+        "evidence": "primary",
+        "locator": "VII.35–36 · L6317–6331",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "Caesar rebuilds a bridge and crosses. The five days measure the march to the Gergovia of the Arverni. His next concern is grain."
+      },
+      {
+        "id": "height",
+        "travelerId": "vercingetorix",
+        "stationId": "mountain",
+        "panelId": "second",
+        "clock": "VII.32–36 · Back to the Arverni",
+        "unit": "step",
+        "order": 20,
+        "position": 6,
+        "kind": "stop",
+        "label": "High ground",
+        "evidence": "primary",
+        "locator": "VII.36 · L6331–6336",
+        "refs": [0],
+        "books": ["The Gallic War"],
+        "note": "When Caesar surveys the town, Vercingetorix already has his camp on the mountain nearby. The later mention gives no later arrival."
+      }
+    ],
+    "legs": [
+      {
+        "from": "delay",
+        "to": "horse",
+        "locator": "VII.8–9 · L5771–5795 and VII.9 · L5794–5798",
+        "refs": [0],
+        "note": "He marches to Vienna and finds the cavalry he sent on ahead.",
+        "dashed": true
+      },
+      {
+        "from": "horse",
+        "to": "winter",
+        "locator": "VII.9 · L5794–5798 and VII.9 · L5798–5804",
+        "refs": [0],
+        "note": "Caesar speeds through Aeduan territory to the winter quarters of two legions among the Lingones."
+      },
+      {
+        "from": "turn",
+        "to": "threat",
+        "locator": "VII.9 · L5806–5810 and VII.9 · L5806–5810",
+        "refs": [0],
+        "note": "Vercingetorix threatens Gergovia of the Boii. Caesar recalls their settlement and calls them tributaries of the Aedui. He gives no new count."
+      },
+      {
+        "from": "winter",
+        "to": "march",
+        "locator": "VII.9 · L5798–5804 and VII.10 · L5812–5826",
+        "refs": [0],
+        "note": "Caesar sends messengers ahead and marches to aid the Boii. He leaves two legions and the baggage at Agendicum. There is no scene of his arrival at their town.",
+        "dashed": true
+      },
+      {
+        "from": "march",
+        "to": "ring",
+        "locator": "VII.10 · L5812–5826 and VII.11 · L5828–5836",
+        "refs": [0],
+        "note": "Two days measure the construction of the siege line. Envoys approach on the third day. Trebonius stays to finish negotiations."
+      },
+      {
+        "from": "ring",
+        "to": "cross",
+        "locator": "VII.11 · L5828–5836 and VII.11 · L5840–5855",
+        "refs": [0],
+        "note": "It takes two days to reach Genabum. Caesar captures and burns the town, then takes his army over the Loire."
+      },
+      {
+        "from": "threat",
+        "to": "withdraw",
+        "locator": "VII.9 · L5806–5810 and VII.12 · L5857–5859",
+        "refs": [0],
+        "note": "Vercingetorix gives up the siege on hearing that Caesar has arrived. He marches to meet him. The translation supplies the name Gergovia in brackets."
+      },
+      {
+        "from": "cross",
+        "to": "envoys",
+        "locator": "VII.11 · L5840–5855 and VII.12–13 · L5858–5883",
+        "refs": [0],
+        "note": "The townspeople ask for terms, then take courage at the sight of enemy cavalry. After the cavalry is routed the town surrenders."
+      },
+      {
+        "from": "envoys",
+        "to": "approach",
+        "locator": "VII.12–13 · L5858–5883 and VII.13 · L5883–5887",
+        "refs": [0],
+        "note": "Caesar turns to Avaricum. He expects the capture of the fortified town to bring the Bituriges under his control."
+      },
+      {
+        "from": "withdraw",
+        "to": "watch",
+        "locator": "VII.12 · L5857–5859 and VII.16 · L5936–5944",
+        "refs": [0],
+        "note": "Vercingetorix follows Caesar and sets up camp fifteen miles from Avaricum, protected by woods and marshes."
+      },
+      {
+        "from": "approach",
+        "to": "shortage",
+        "locator": "VII.13 · L5883–5887 and VII.17 · L5947–5957",
+        "refs": [0],
+        "note": "During the siege of Avaricum, Caesar asks the Boii and Aedui for grain. He says the Boii quickly exhaust their small supply. He blames the Aedui for holding back."
+      },
+      {
+        "from": "shortage",
+        "to": "capture",
+        "locator": "VII.17 · L5947–5957 and VII.28 · L6177–6187",
+        "refs": [0],
+        "note": "Caesar describes the killing of women and children. Scarcely 800 of about 40,000 reach Vercingetorix in safety."
+      },
+      {
+        "from": "capture",
+        "to": "rest",
+        "locator": "VII.28 · L6177–6187 and VII.32 · L6246–6252",
+        "refs": [0],
+        "note": "Caesar stays at Avaricum and provisions the army. He gives no exact length of stay.",
+        "dashed": true
+      },
+      {
+        "from": "rest",
+        "to": "judge",
+        "locator": "VII.32 · L6246–6252 and VII.33 · L6275–6288",
+        "refs": [0],
+        "note": "Caesar summons the Aeduan senate and the rivals for office to Decetia. He orders Cotus to resign."
+      },
+      {
+        "from": "judge",
+        "to": "marching",
+        "locator": "VII.33 · L6275–6288 and VII.34 · L6296–6301",
+        "refs": [0],
+        "note": "Caesar takes six legions toward Gergovia of the Arverni and assigns four to Labienus. The name recurs, but the town belongs to a different people."
+      },
+      {
+        "from": "watch",
+        "to": "bridges",
+        "locator": "VII.16 · L5936–5944 and VII.34–35 · L6301–6309",
+        "refs": [0],
+        "note": "Vercingetorix breaks down the bridges. The armies march on opposite banks within sight of each other.",
+        "dashed": true
+      },
+      {
+        "from": "marching",
+        "to": "hill",
+        "locator": "VII.34 · L6296–6301 and VII.35–36 · L6317–6331",
+        "refs": [0],
+        "note": "Caesar rebuilds a bridge and crosses. The five days measure the march to the Gergovia of the Arverni. His next concern is grain."
+      },
+      {
+        "from": "bridges",
+        "to": "height",
+        "locator": "VII.34–35 · L6301–6309 and VII.36 · L6331–6336",
+        "refs": [0],
+        "note": "When Caesar surveys the town, Vercingetorix already has his camp on the mountain nearby. The later mention gives no later arrival."
+      }
+    ],
+    "notes": [
+      "VII.9–12 · Vercingetorix besieges the town of the Boii. Caesar sends word and sets out to help.",
+      "VII.34–36 · Caesar reaches a different Gergovia. Five days measure the march from the crossing."
+    ],
+    "colophon": "Only the opening bar measures a stay. Steps follow the telling. A crossing of lines need not mean a meeting."
+  }
+}
