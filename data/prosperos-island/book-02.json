@@ -1,0 +1,96 @@
+{
+  "title": "Act 2",
+  "unit": "part",
+  "series": "The Tempest",
+  "limits": "Alonso sails from Claribel’s wedding in Tunis. His other ships head home to Naples (2.1.72–102, 292–297 and 1.2.276–280). The Bermoothes belong to Ariel’s earlier errand for dew (1.2.270–272). Caliban offers to show Stephano a jay’s nest and filberts (2.2.175–178). The nesting rocks are a guess.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/1/1/",
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/2/1/",
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/1/2/",
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/2/2/",
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/5/1/"
+  ],
+  "routes": [
+    {
+      "name": "The King’s party",
+      "major": true,
+      "tint": "#d79f32",
+      "time": "1.1 · 2.1",
+      "note": "Alonso searches for Ferdinand with Gonzalo and the other courtiers. Sleep gives the King’s brother Sebastian a chance at the crown.",
+      "stops": ["The storm", "The lush meadow"],
+      "visits": [
+        {
+          "id": "court/act-2-storm",
+          "place": "The storm",
+          "label": "The storm",
+          "locator": "1.1.1–62",
+          "note": "The Boatswain fights to keep the ship off the rocks. The passengers hear cries that she is splitting.",
+          "refs": [0]
+        },
+        {
+          "id": "court/act-2-meadow",
+          "place": "The lush meadow",
+          "label": "The lush meadow",
+          "locator": "2.1.55–57, 207–226, 333–352",
+          "note": "Gonzalo sees green grass where Antonio sees tawny ground. When Alonso and Gonzalo sleep, Antonio and Sebastian draw their swords. Ariel sings Gonzalo awake.",
+          "refs": [1]
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "Caliban, before",
+      "major": false,
+      "tint": "#9d5433",
+      "time": "1.2 · 2.2",
+      "note": "Caliban puts down his load of wood and lies flat on the ground. Trinculo comes looking for shelter and finds him there.",
+      "stops": ["Caliban’s rock", "Clowns’ beach"],
+      "visits": [
+        {
+          "id": "caliban/act-2-rock",
+          "place": "Caliban’s rock",
+          "label": "Caliban’s rock",
+          "locator": "1.2.395–410, 435",
+          "note": "Caliban claims the whole island through his mother Sycorax. Now Prospero confines him in a rock.",
+          "refs": [2]
+        },
+        {
+          "id": "caliban/act-2-beach",
+          "place": "Clowns’ beach",
+          "label": "Clowns’ beach",
+          "locator": "2.2.39–43, 116–131",
+          "note": "Trinculo creeps under Caliban’s gaberdine to escape the rain. Stephano thinks he sees a monster with four legs and offers it wine.",
+          "refs": [3]
+        }
+      ],
+      "refs": [2, 3]
+    },
+    {
+      "name": "Ariel",
+      "major": true,
+      "tint": "#e9f0f3",
+      "time": "1.2 · 2.1",
+      "note": "Ariel leaves one group asleep and wakes another. Gonzalo hears a humming and rouses the King.",
+      "stops": ["The deep nook", "The lush meadow"],
+      "visits": [
+        {
+          "id": "ariel/act-2-nook",
+          "place": "The deep nook",
+          "label": "The deep nook",
+          "locator": "1.2.269–275 · 5.1.107–111, 259–290",
+          "note": "Ariel hides the King’s ship in the inlet where Prospero once called him to fetch dew. The mariners sleep under hatches until Act 5. Only the Master and Boatswain come to the cell.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "ariel/act-2-meadow",
+          "place": "The lush meadow",
+          "label": "The lush meadow",
+          "locator": "2.1.55–57, 207–226, 333–352",
+          "note": "Gonzalo sees green grass where Antonio sees tawny ground. When Alonso and Gonzalo sleep, Antonio and Sebastian draw their swords. Ariel sings Gonzalo awake.",
+          "refs": [1]
+        }
+      ],
+      "refs": [1, 2, 4]
+    }
+  ]
+}

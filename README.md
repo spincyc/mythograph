@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 417 have something drawn for them in the library: 330 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 277 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 418 have something drawn for them in the library: 331 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 276 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **106 literary and screen collections** contain **281 sheets** with 1,800 named regions and zones. Explore the 124 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 71 analytical diagrams](docs/representations.md).
+The **107 literary and screen collections** contain **282 sheets** with 1,805 named regions and zones. Explore the 125 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 71 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **394 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 804 local records, including 469 geographical selections, 300 timeline selections, 28 genealogy guides and 7 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **399 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 809 local records, including 474 geographical selections, 300 timeline selections, 28 genealogy guides and 7 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -194,7 +194,8 @@ The atlas sheets contain **394 distinct selections** across books, parts, season
 | [The Castle · The Village](data/castle-village/map.json) | Land | 1 | 6 | 9 | 0 | 1 | 48 |
 | [Macbeth · Birnam Wood to Dunsinane](data/macbeth/map.json) | Land (2-Panel) | 5 | 5 | 20 | 0 | 1 | 78 |
 | [King Lear · Shut Up Your Doors](data/lear/map.json) | Elevation | 5 | 6 | 21 | 0 | 14 | 84 |
-| **Total** |  | **469** | **1,097** | **9,058** | **1,558** | **1,914** | **30,837** |
+| [The Tempest · The Isle Is Full of Noises](data/prosperos-island/map.json) | Land | 5 | 5 | 16 | 0 | 0 | 66 |
+| **Total** |  | **474** | **1,102** | **9,074** | **1,558** | **1,914** | **30,903** |
 
 <!-- /guide -->
 

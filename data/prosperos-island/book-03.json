@@ -1,0 +1,103 @@
+{
+  "title": "Act 3",
+  "unit": "part",
+  "series": "The Tempest",
+  "limits": "Ariel plays his pipe and tabor in 3.2. The plotters follow, but only in 4.1 does Ariel name the obstacles they pass. His silver line follows the telling of events.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/1/2/",
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/3/1/",
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/2/1/",
+    "https://www.folger.edu/explore/shakespeares-works/the-tempest/read/3/3/"
+  ],
+  "routes": [
+    {
+      "name": "Ferdinand",
+      "major": true,
+      "tint": "#377eac",
+      "time": "1.2 · 3.1",
+      "note": "Prospero puts Ferdinand to work outside the cell. Miranda comes to help, thinking her father is busy with his books.",
+      "stops": ["Prospero’s cell", "Ferdinand’s logs"],
+      "visits": [
+        {
+          "id": "ferdinand/act-3-cell",
+          "place": "Prospero’s cell",
+          "label": "Prospero’s cell",
+          "locator": "1.2.23, 192–200, 486–509",
+          "note": "Miranda sees the prince and takes him for a spirit. Her home is a poor cell furnished with books Gonzalo saves from her father’s library.",
+          "refs": [0]
+        },
+        {
+          "id": "ferdinand/act-3-logs",
+          "place": "Ferdinand’s logs",
+          "label": "Ferdinand’s logs",
+          "locator": "3.1.10–37, 100–108",
+          "note": "Miranda offers to carry the logs while Ferdinand rests. He refuses her help but accepts her offer of marriage.",
+          "refs": [1]
+        }
+      ],
+      "refs": [0, 1]
+    },
+    {
+      "name": "The King’s party",
+      "major": true,
+      "tint": "#d79f32",
+      "time": "2.1 · 3.3",
+      "note": "Alonso calls for a further search. Gonzalo tires of the maze, and the company stops to rest just as music starts.",
+      "stops": ["The lush meadow", "Forthrights and meanders", "The banquet"],
+      "visits": [
+        {
+          "id": "court/act-3-meadow",
+          "place": "The lush meadow",
+          "label": "The lush meadow",
+          "locator": "2.1.55–57, 207–226, 333–352",
+          "note": "Gonzalo sees green grass where Antonio sees tawny ground. When Alonso and Gonzalo sleep, Antonio and Sebastian draw their swords. Ariel sings Gonzalo awake.",
+          "refs": [2]
+        },
+        {
+          "id": "court/act-3-maze",
+          "place": "Forthrights and meanders",
+          "label": "Forthrights and meanders",
+          "locator": "3.3.1–7",
+          "note": "Straight stretches give way to turn after turn. Gonzalo begs the King to let him rest.",
+          "refs": [3]
+        },
+        {
+          "id": "court/act-3-table",
+          "place": "The banquet",
+          "label": "The banquet",
+          "locator": "3.3.24–26, 69–96",
+          "note": "Spirits bring in a feast. Ariel swoops down as a harpy, makes the banquet vanish and accuses Alonso, Sebastian and Antonio of turning Prospero out of Milan.",
+          "refs": [3]
+        }
+      ],
+      "refs": [2, 3]
+    },
+    {
+      "name": "Ariel",
+      "major": true,
+      "tint": "#e9f0f3",
+      "time": "2.1 · 3.3",
+      "note": "The spirit who saves the sleepers returns in the shape of a harpy. This time three men reach for their swords.",
+      "stops": ["The lush meadow", "The banquet"],
+      "visits": [
+        {
+          "id": "ariel/act-3-meadow",
+          "place": "The lush meadow",
+          "label": "The lush meadow",
+          "locator": "2.1.55–57, 207–226, 333–352",
+          "note": "Gonzalo sees green grass where Antonio sees tawny ground. When Alonso and Gonzalo sleep, Antonio and Sebastian draw their swords. Ariel sings Gonzalo awake.",
+          "refs": [2]
+        },
+        {
+          "id": "ariel/act-3-table",
+          "place": "The banquet",
+          "label": "The banquet",
+          "locator": "3.3.24–26, 69–96",
+          "note": "Spirits bring in a feast. Ariel swoops down as a harpy, makes the banquet vanish and accuses Alonso, Sebastian and Antonio of turning Prospero out of Milan.",
+          "refs": [3]
+        }
+      ],
+      "refs": [2, 3]
+    }
+  ]
+}
