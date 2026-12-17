@@ -164,3 +164,30 @@ test("anticipation takes no hours off either strip", () => {
   assert.equal(new Set(widths).size, 1);
   assert.equal(marks.filter(m => m.mark === "dot").length, 3);
 });
+
+test("the introduction distinguishes selected anecdotes from the intact cable report", () => {
+  const m = open("-remarks", "cable");
+  const { loadReader, checkRoute } = require("./reader-route");
+  checkRoute(loadReader(), compiled[group + "-remarks"], "#shorter-works-remarks?item=cable", "cable");
+  assert.deepEqual([m.mao.title, m.cable.title], ["Anecdotes only", "Kept intact"]);
+  assert.match(m.cable.note, /says he kept it whole/);
+  assert.deepEqual(m.cable.refs, [0, 1]);
+  assert.deepEqual([m.spew.title, m.caper.title], ["Spew", "The Great Simoleon Caper"]);
+  assert.match(m.essay.note, /Cratchit sits.*walking as he types/);
+  assert.match(m.uk.note, /2010/);
+  assert.match(m.us.note, /2012/);
+});
+
+test("the October announcement revises a forecast and precedes the planned release", () => {
+  const m = open("-graphomane", "october");
+  const { loadReader, checkRoute } = require("./reader-route");
+  checkRoute(loadReader(), compiled[group + "-graphomane"], "#shorter-works-graphomane?item=october", "october");
+  assert.equal(m[m.change.from].title, "September");
+  assert.equal(m[m.change.to].title, "13 October");
+  assert.deepEqual(m.change.refs, [1, 3]);
+  assert.match(m.september.note, /probable/);
+  assert.match(m.october.locator, /^10 October 2026/);
+  assert.match(m.october.note, /still lie ahead/);
+  assert.match(m.appeal.note, /invites volunteers/);
+  assert.match(m.appeal.note, /hope/);
+});

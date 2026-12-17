@@ -198,14 +198,17 @@ const views = [
   ["in-the-beginning-was-the-command-line", "-crossroads", cars],
   ["stephenson-responds-with-wit-and-humor", "-slashdot", interview],
   ["innovation-starvation", "-search", innovation],
+  ["some-remarks", "-remarks", remarks],
   ["why-i-am-a-bad-correspondent", "-mail", writing],
+  ["graphomane", "-graphomane", graphomane],
 ];
 
 function build([key, suffix, draw]) {
   const { title, author, question, limit } = readings.find(w => w.id === key);
   const id = group + suffix;
   const { name, subtitle, spec, note, limits = limit, extraSources = [], cartouche = [241, 114], preferDark, ...more } = draw();
-  const sources = [...plates[key].sources.map(([label, url]) => url || label), ...extraSources];
+  // A newly verified source may already be registered in the plate.
+  const sources = [...new Set([...plates[key].sources.map(([label, url]) => url || label), ...extraSources])];
   return {
     id, name, title, author, category: "Science fiction", companion: group, preview: [0, 0, 1400, 960],
     note: question + " " + note, sources: sources.filter(s => /^https?:/.test(s)),
@@ -609,6 +612,142 @@ function innovation() {
     "Following Tim Harford’s account of Darwin, Stephenson compares an idea to an isolated population. A delay might give the team time to think about the precedent differently. Approval remains uncertain."), "teal", "plain", "Time to rethink the precedent");
   return { name: "Before the search", subtitle: "Hieroglyph Theory · Executing the Big Stuff", spec,
     note: "A robot stands for the image multiple specialists can share. In the imagined meeting either kind of search result can stop work at the red bar. The dotted alternative is a possibility, with no prediction of an award." };
+}
+
+// The facing pages compare editorial decisions, not page counts or the
+// pagination of either edition. Only the two new pieces get a star.
+function remarks() {
+  const { spec, text, line, shape, card } = board();
+  const intro = (id, name, loc, note, refs) => claim(id, name, "UK introduction · " + loc, note, refs);
+  text(891, 89, "Two reports, two decisions", 55, "title");
+  text(891, 144, "Stephenson rereads his work for Wired.", 29, "caption");
+  // A shallow arch across each leaf, a few page edges and a cloth binding.
+  for (const side of [-1, 1]) {
+    for (let i = 3; i >= 0; i--) {
+      const x = 601 + i * 12;
+      const edge = y => K.times(21, k => {
+        const t = k / 20;
+        return [700 + side * t * x, y + 7 * i - t * 25 - Math.sin(Math.PI * t) * 22];
+      });
+      shape([...edge(244 + i * 2), ...edge(736 + i * 3).reverse()], i === 3 ? "teal" : "paper", "ink", i === 3 ? 3 : 1.6);
+    }
+    const x = 700 + side * 310;
+    line([[700 + side * 13, 273], [700 + side * 13, 719]], 1.5, "gold");
+    line([[x - 240, 475], [x + 240, 475]], 1.3, "gold");
+    line([[x - 240, 589], [x + 240, 589]], 1.3, "gold");
+    const star = K.times(16, i => {
+      const a = Math.PI * i / 8, r = i % 2 ? 9 : 21;
+      return [x - 182 + r * Math.cos(a), 634 + r * Math.sin(a)];
+    });
+    shape(star, "gold", "gold", 2.6);
+  }
+  shape([[674, 716], [701, 728], [727, 716], [727, 810], [700, 791], [674, 810]], "red", "red", 2);
+  text(390, 286, "In the Kingdom of Mao Bell", 34, "title");
+  text(1010, 286, "Mother Earth, Mother Board", 34, "title");
+
+  // Scissors interrupt one rule. The other runs from terminal to terminal.
+  for (const sign of [-1, 1]) {
+    const y = 353 + sign * 16;
+    shape(oval(344, y, 17, 12), "paper", "red", 4);
+    shape([[358, y - sign * 3], [388, 353 - sign * 5], [450, 353 - sign * 28],
+      [446, 353 - sign * 19], [390, 353 + sign * 4], [360, y + sign * 5]], "gold", "ink", 2);
+  }
+  shape(oval(390, 353, 5), "paper", "ink", 2);
+  for (const [a, b] of [[160, 309], [468, 620]]) line([[a, 353], [b, 353]], 5, "red", "dashed");
+  line([[780, 353], [1240, 353]], 5, "teal");
+  for (const x of [780, 1240]) shape(oval(x, 353, 9), "gold", "teal", 3);
+
+  card([138, 392, 504, 70], "Anecdotes only", 53, intro("mao", "Mao Bell in pieces", "two Wired reports",
+    "Some old insights now strike Stephenson as obvious or wrong. He rescues anecdotes. Both contents lists flag the selection.", [0, 1]), "red", "box");
+  card([758, 392, 504, 70], "Kept intact", 53, intro("cable", "The cable report survives", "two Wired reports",
+    "Stephenson thinks his later report has aged better and says he kept it whole. The US preview preserves the digression on rubber seeds at Kew.", [0, 1]), "teal", "box");
+  text(390, 511, "Other cuts", 19, "heading", "red");
+  text(1010, 511, "Stories retained", 19, "heading", "teal");
+  card([146, 523, 239, 52], "Slashdot replies", 30, intro("slashdot", "The shorter interview", "Slashdot",
+    "Replies that Stephenson thinks mattered only to the site’s readers eight years earlier disappear from the collected interview."));
+  card([405, 523, 226, 52], "All of Jipi", 30, intro("jipi", "One story goes", "short fiction",
+    "Stephenson finds Jipi and the Paranoid Chip laboured when he rereads it. He omits the story altogether."));
+  for (const [x, w, id, title, item] of [[757, 102, "spew", "Spew", 11], [878, 396, "caper", "The Great Simoleon Caper", 19]]) {
+    card([x, 523, w, 52], title, 31, claim(id, title, "UK introduction · short fiction and US contents · item " + item,
+      "Stephenson names " + title + " as one of two stories to survive his selection. Its place in the contents tells us nothing about cuts within it.", [0, 1]));
+  }
+  card([244, 607, 340, 53], "Arsebestos", 40, claim("essay", "A new essay on sitting",
+    "UK introduction · original pieces and Arsebestos · opening, mailbox and treadmill",
+    "A boy watches Scrooge pace while Cratchit sits. Years later a trip to the mailbox shrinks to a twitch of the fingers. Stephenson ends up walking as he types. Publishers Weekly counts this essay among the new pieces.", [0, 2]));
+  card([857, 607, 365, 53], "One sentence", 40, intro("sentence", "A new beginning", "original pieces",
+    "Stephenson promises an unfinished piece of fiction. In the introduction he withholds its title and says he will leave it at one sentence."));
+  text(700, 848, "Stars mark new writing.", 24, "caption", "gold");
+  for (const [x, country, year, ref] of [[336, "UK", 2010, 0], [1064, "US", 2012, 1]]) {
+    card([x - 232, 788, 464, 54], country + " · 18 contributions", 34,
+      claim(country.toLowerCase(), country + " contents", country + " preview · Arsebestos through Why I Am a Bad Correspondent",
+        "Count each title after the introduction once, including the fragment. The " + country + " list dates the Royal Society piece to " + year + ". The Guardian counts sixteen pieces without explaining the difference.", [ref, 3]));
+    text(x, 882, "Royal Society piece · " + year, 26, "caption");
+  }
+  return { name: "Making the cut", subtitle: "UK and US previews · 2012", spec,
+    limits: "The previews document editorial choices and sample the resulting prose. They cannot establish every cut. The Guardian’s count of sixteen identifies no missing title.",
+    note: "The facing pages compare decisions described in the introduction. The broken rule marks excerpts and the continuous one the author’s claim of a complete reprint. Two stars show what he added. Count titles after the introduction in each preview." };
+}
+
+// A newsletter can give a month, a day or neither. Date the calendars
+// by the post and leave both publication claims in the future tense.
+function graphomane() {
+  const { spec, text, line, shape, card, link } = board();
+  const birthday = (id, name, loc, note) => claim(id, name, "31 October 2025 · " + loc, note, [1]);
+  text(895, 89, "When was D: Heavy Water due?", 58, "title");
+  text(895, 143, "A tentative month becomes a specific date.", 28, "caption");
+
+  text(235, 253, "Writing D", 22, "heading");
+  card([60, 293, 350, 65], "Draft delivered", 39, birthday("draft", "A summer delivery", "D, opening",
+    "Stephenson reports handing in the manuscript during the summer. The post supplies no day of delivery."), "teal", "page");
+  text(235, 398, "Summer 2025", 26, "caption");
+  card([60, 442, 350, 65], "Changes agreed", 39, birthday("changes", "Agreement with Jen Brehl", "D, opening",
+    "The author and his editor agree on changes. Stephenson says they spoke the previous week."), "teal", "page");
+  card([60, 550, 350, 65], "Revision ahead", 37, birthday("revision", "A draft still to come", "D, opening",
+    "He expects to work the changes into a fresh draft over the coming weeks. The post leaves that work ahead of him."), "gold", "plain");
+  link("changes", "revision", birthday("plans", "From agreement to intention", "D, revisions",
+    "The conversation has taken place. The revised text still lies ahead."), "gold", { line: "dotted" });
+
+  for (const [x, post, tint, label] of [[658, "31 October 2025", "gold", "Probable release"], [1131, "10 October 2026", "teal", "Announced release"]]) {
+    for (const shift of [12, 6, 0]) shape(rect(x - 190 + shift, 230 + shift, 380, 327), "paper", "ink", 1.6);
+    shape(rect(x - 190, 230, 380, 88), tint, tint, 2.8);
+    for (const dx of [-135, -90, 90, 135]) {
+      shape(oval(x + dx, 248, 8), "paper", "ink", 2);
+      shape(rect(x + dx - 4, 210, 8, 40), "gold", "ink", 2);
+    }
+    text(x, 294, post + " post", 23, "heading", tint);
+    text(x, 364, label, 25, "caption", tint);
+    line([[x - 140, 459], [x + 140, 459]], 2, tint, x === 658 ? "dashed" : "solid");
+    text(x, 525, "2026", 50, "title", tint);
+  }
+  card([486, 372, 344, 80], "September", 49, birthday("september", "A probable month", "D, opening",
+    "In the birthday update Stephenson offers September 2026 as a probable publication month. He gives no day."));
+  card([959, 372, 344, 80], "13 October", 52, claim("october", "Tuesday, 13 October",
+    "10 October 2026 · D, first paragraph",
+    "Writing from New York, Stephenson now names Tuesday for release of D: Heavy Water and for the start of his book tour. Both still lie ahead as he writes.", [3]));
+  link("september", "october", claim("change", "The date changes",
+    "31 October 2025 · D, opening and 10 October 2026 · D, first paragraph",
+    "The same novel has a different expected publication date in the later post. Neither announcement verifies a completed release.", [1, 3]), "red", { weight: 5, line: "dashed" });
+  card([476, 591, 849, 58], "10 October · Comic Con signing planned", 37, claim("signing", "Signing ahead of publication",
+    "10 October 2026 · D, opening and archive listing",
+    "He plans to sign copies at Comic Con that afternoon, ahead of the Tuesday release. The archive dates this announcement to 10 October.", [2, 3]));
+  line([[61, 680], [1339, 680]], 1.6);
+  text(700, 731, "Whenere", 25, "heading");
+  const stages = [
+    [245, "4 July 2024", "Karen Laur’s idea", claim("laur", "Karen Laur’s part", "4 July 2024 · Whenere, opening",
+      "Stephenson credits Karen Laur with the idea behind Whenere, a project that grew out of Virj. He promises a future interview with her.")],
+    [700, "31 October 2025", "Preparing to test", birthday("testing", "First tests ahead", "Whenere, user testing",
+      "He describes the team putting the system in shape for its first user tests and easing off on pitches.")],
+    [1155, "4 December 2026", "Volunteers wanted", claim("appeal", "A call for testers", "4 December 2026 · Whenere, call to action and closing plans",
+      "Stephenson invites volunteers to write scenes set in Regency England. A contest remains a hope for a later phase.", [4])],
+  ];
+  for (const [x, post, label, evidence] of stages) {
+    text(x, 788, post, 26, "caption");
+    card([x - 174, 813, 348, 75], label, 35, evidence, "ink", "box");
+  }
+  return { name: "Dates in dispatches", subtitle: "Four posts · 2024–26", spec,
+    extraSources: ["https://nealstephenson.substack.com/p/d", "https://nealstephenson.substack.com/p/whenere-seeking-intrepid-play-testers"],
+    limits: "These posts announce a signing and invite testers. They leave attendance, testing results and the promised interview with Karen Laur open.",
+    note: "Each calendar carries the posting date above the expected publication date. The arrow compares announcements. The lower row follows Whenere through three posts, from the original credit to a call for volunteers." };
 }
 
 function writing() {
