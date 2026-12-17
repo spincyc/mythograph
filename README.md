@@ -468,6 +468,8 @@ export PYTHON=python
 
 Packaging and the browser checks below use system Chromium. Install [requirements.txt](requirements.txt) for the additional Playwright tests, including [the smoke test](tools/smoke.py) and [custom engine example](tests/example.py).
 
+The hosted HD zoom layer uses a smaller WebP encoding at the original 5,600 × 3,840 resolution. Print exports keep the original cached relief.
+
 The compiler hashes the terrain geometry, climate profile, [tools/relief.py](tools/relief.py), and [requirements-terrain.txt](requirements-terrain.txt) pins to key `.scratch/relief-cache/`. **Changing ridges, rivers, hills, coastlines, lakes, deserts, marshes, or climate automatically invalidates and regenerates relief** (emitting both 5,600 × 3,840 print WebP and 2,800 × 1,920 web WebP in a single pass). Changing labels, settlements, roads, passages, or journeys reuses the cached relief. A flat chart without ridges, rivers, or hills uses the style's paper color, and `--vector-only` (or `styleOrder` in [engine settings](docs/maps.md#engine-settings)) skips relief rasters entirely.
 
 ```sh

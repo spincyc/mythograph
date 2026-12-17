@@ -1,6 +1,7 @@
 // Generate either a standalone offline reader (--out FILE) or a lazy-loaded
 // multi-asset static site (--site DIR) for fast web deployment (e.g. GitHub Pages).
 // No current time, absolute paths, or filesystem discovery enters generated outputs.
+const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const { gzipSync } = require("node:zlib");
@@ -1591,7 +1592,13 @@ function writeSheet(w, dir, defaults, options = {}) {
         if (hdAsset && hdAsset.ext === "webp") {
           const hdFile = `relief-hd/${w.id}.webp`;
           fs.mkdirSync(path.join(dir, "relief-hd"), { recursive: true });
-          fs.writeFileSync(path.join(dir, hdFile), hdAsset.bytes);
+          // Only the hosted zoom layer needs a tighter byte budget. Use the
+          // verified print master each time to avoid accumulating losses.
+          const hdBytes = options.pack
+            ? execFileSync(options.python || process.env.PYTHON || "python3", [path.join(__dirname, "site-relief.py")],
+              { input: hdAsset.bytes, maxBuffer: 32 * 1024 * 1024 })
+            : hdAsset.bytes;
+          fs.writeFileSync(path.join(dir, hdFile), hdBytes);
           reliefHdUrl = hdFile;
         }
       }

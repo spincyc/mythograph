@@ -64,7 +64,7 @@ $(SITE)/thumbs/%.svg: $(BUILD)/worlds/%.json $(RENDER) $(BUILDER)
 # The terrain engine computes both WebP tiers together and verifies their
 # content-addressed cache. Group the outputs so two jobs never render a pair.
 define sheet
-$(SITE)/data/$(1).json $(if $(filter $(1),$(LAND_SHEETS)),$(SITE)/relief/$(1).webp $(SITE)/relief-hd/$(1).webp) &: $(BUILD)/worlds/$(1).json $(BUILDER) $(if $(filter $(1),$(LAND_SHEETS)),$(RASTER))
+$(SITE)/data/$(1).json $(if $(filter $(1),$(LAND_SHEETS)),$(SITE)/relief/$(1).webp $(SITE)/relief-hd/$(1).webp) &: $(BUILD)/worlds/$(1).json $(BUILDER) $(if $(filter $(1),$(LAND_SHEETS)),$(RASTER) tools/site-relief.py)
 	@$$(EMIT) sheet $$(SITE) $(1) $$(DEFAULT_LAYOUT)
 endef
 $(foreach id,$(SHEETS),$(eval $(call sheet,$(id))))

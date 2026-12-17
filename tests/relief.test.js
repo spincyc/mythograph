@@ -241,6 +241,17 @@ test(
     assert.equal(dimCheck.status, 0, dimCheck.stderr);
     assert.equal(dimCheck.stdout.trim(), "(700, 480) (350, 240)");
 
+    const pack = () => spawnSync(python, [path.join(root, "tools/site-relief.py")], { input: printAsset.bytes });
+    const hd = pack();
+    assert.equal(hd.status, 0, hd.stderr.toString());
+    assert.ok(hd.stdout.length <= printAsset.bytes.length);
+    assert.equal(sha256(pack().stdout), sha256(hd.stdout));
+    const dimensions = spawnSync(python, ["-c",
+      "from PIL import Image; import sys; print(Image.open(sys.stdin.buffer, formats=['WEBP']).size)"],
+      { input: hd.stdout, encoding: "utf8" });
+    assert.equal(dimensions.stdout.trim(), "(700, 480)");
+    assert.equal(sha256(fs.readFileSync(printAsset.file)), printHash);
+
     // Corrupting the cached WebP invalidates the local entry offline.
     fs.writeFileSync(printAsset.file, "corrupt");
     assert.throws(() => getAsset(land, { ...smallOpts, tier: "print", ...offline }), missingPython);
