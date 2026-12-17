@@ -155,7 +155,16 @@ function merge(root, patches) {
             try { if (same(JSON.parse(next.slice(start, end + 1)), old[i])) break; } catch {}
           }
           if (end < 0) throw Error("Cannot locate " + row.id);
-          next = next.slice(0, start) + JSON.stringify(row, null, 2).replaceAll("\n", "\n  ") + next.slice(end + 1);
+          // A revised edition or reading limit should not move the guide's
+          // line anchors or reflow unrelated marks in the same record.
+          let text = next.slice(start, end + 1);
+          for (const [key, value] of Object.entries(row)) {
+            if (value === old[i][key] || typeof value !== "string" || typeof old[i][key] !== "string") continue;
+            const prefix = JSON.stringify(key) + ": ";
+            text = text.replace(prefix + JSON.stringify(old[i][key]), () => prefix + JSON.stringify(value));
+          }
+          if (!same(JSON.parse(text), row)) text = JSON.stringify(row, null, 2).replaceAll("\n", "\n  ");
+          next = next.slice(0, start) + text + next.slice(end + 1);
         }
       }
     }

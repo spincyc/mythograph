@@ -11,6 +11,7 @@ const { packWorks } = require("../tools/works");
 const { works, worlds } = compile();
 const { index, sections } = packWorks(works, { worlds });
 const books = index.entries.map(({ id, subject }) => sections[subject].records[id]);
+const sheetById = new Map(worlds.map(w => [w.id, w]));
 const book = id => books.find(w => w.id === id);
 
 test("volume evidence has exact membership, source bounds and directed movement endpoints", () => {
@@ -43,7 +44,17 @@ test("every work keeps its scope, sources and every recorded scene, leg and rela
       assert.equal(new Set(rows.map(r => r.key)).size, rows.length, w.id);
       for (const r of rows) {
         assert.ok(r.label && r.meta && r.detail && r.refs.length, w.id + " " + view);
-        for (const n of r.refs) assert.match(aid.sources[n - 1].at(-1), /^https?:\/\/|; checked against an unofficial /i, w.id);
+        for (const n of r.refs) {
+          const source = aid.sources[n - 1];
+          if (source.length === 1 && (view === "paths" || view === "chronology")) {
+            // Unlinked edition locators on the sheet must survive packing
+            // exactly, attached to the corresponding event or journey.
+            const owner = view === "paths" ? sheetById.get(r.sheet).books[r.bi] : sheetById.get(aid.timeline).geography;
+            const item = view === "paths" ? owner.routes[r.ri] : owner.events.find(e => e.id === r.event);
+            assert.ok(item.refs.some(i => owner.sources[i] === source[0]), w.id);
+            assert.match(source[0], /; checked against an unofficial |^[^,]+, .+[,·] .+/i, w.id);
+          } else assert.match(source.at(-1), /^https?:\/\/|; checked against an unofficial /i, w.id);
+        }
         if (view === "genealogy") assert.ok(["parent", "union", "kin", "descent", "claim"].includes(r.kind), w.id);
         if (view === "routes") for (const name of [r.a, r.b])
           assert.ok(data.atlas.some(p => p.label === name), w.id + " " + name);
