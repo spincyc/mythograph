@@ -1,0 +1,263 @@
+{
+  "chart": "genealogy",
+  "note": "A bereaved king, a dead sculptor and a father hidden in plain sight. Read from Brandin’s revenge to the two boys he has made afraid to speak. The broken line to Naddo marks his apprenticeship. At the Ring Dive Alessan feels drawn to Rhun. Only the reader gets the explanation.",
+  "sources": [
+    "https://brightweavings.com/tigana/",
+    "https://brightweavings.com/index-5/",
+    "https://brightweavings.com/ambiguities-and-divided-loyalties-focalization-in-guy-gavriel-kays-tigana/",
+    "https://brightweavings.com/webbtigana/"
+  ],
+  "houses": [
+    { "id": "king", "name": "Ygrath", "color": "#963f29" },
+    { "id": "home", "name": "The sculptor’s family", "color": "#235f59" },
+    { "id": "prince", "name": "Tigana", "color": "#315b83" }
+  ],
+  "nodes": [
+    {
+      "id": "brandin",
+      "name": "Brandin",
+      "epithet": "King of Ygrath",
+      "w": 194,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "house": "king",
+      "locator": "Bright Weavings · Reading Passages · Tigana",
+      "refs": [1],
+      "note": "The king wants a realm for his younger son. Stevan’s death turns conquest into personal revenge.",
+      "at": [172, 247],
+      "generation": 0
+    },
+    {
+      "id": "stevan",
+      "name": "Stevan",
+      "epithet": "Killed in battle",
+      "w": 194,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "house": "king",
+      "locator": "Bright Weavings · Reading Passages · Tigana",
+      "refs": [1],
+      "note": "His death prompts Brandin to take the province’s name from it. Its people must call it Lower Corte.",
+      "at": [172, 505],
+      "generation": 1
+    },
+    {
+      "id": "sculptor",
+      "name": "The sculptor",
+      "epithet": "Two statues lost",
+      "w": 194,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "house": "home",
+      "locator": "Chapter 8 · ¶20, 28, 36 · Töyrylä · Communal Viewpoints · Senzio, pp. 675–76",
+      "refs": [0, 2],
+      "note": "Dianora longs for her father while her brother faces the soldiers. The temples survive, but the figures of Morian and Eanna that he made are gone.",
+      "at": [700, 247],
+      "generation": 0
+    },
+    {
+      "id": "dianora",
+      "name": "Dianora",
+      "epithet": "At the window",
+      "w": 194,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "house": "home",
+      "locator": "Chapter 8 · ¶2–3, 7–8, 35–37",
+      "refs": [0],
+      "note": "She makes a cake for her brother’s naming day. Their mother and the apprentice share it. By spring she is watching the boys from her window.",
+      "at": [438, 505],
+      "generation": 1
+    },
+    {
+      "id": "baerd",
+      "name": "Her brother",
+      "epithet": "Three cries",
+      "w": 194,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "house": "home",
+      "locator": "Chapter 8 · ¶34–46 · Webb · The first spring Ember Day",
+      "refs": [0, 3],
+      "note": "The extract never names him. Webb identifies him as Baerd when she pairs the siblings’ actions on a later spring Ember Day.",
+      "forms": [
+        {
+          "name": "Baerd",
+          "kind": "name",
+          "context": "Webb names Dianora’s brother in the account of the spring Ember Days.",
+          "refs": [3]
+        }
+      ],
+      "at": [700, 505],
+      "generation": 1
+    },
+    {
+      "id": "naddo",
+      "name": "Naddo",
+      "epithet": "The former apprentice",
+      "w": 194,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "locator": "Chapter 8 · ¶8, 29–32, 51 · Töyrylä · Communal Viewpoints · Senzio, pp. 675–76",
+      "refs": [0, 2],
+      "note": "The first boy to say Tigana worked under the sculptor. When the two men meet years later, the people in the tavern misread their embrace.",
+      "at": [962, 505],
+      "generation": 1
+    },
+    {
+      "id": "rhun",
+      "name": "Rhun",
+      "epithet": "Brandin’s fool",
+      "w": 194,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "house": "prince",
+      "locator": "Töyrylä · Multiple Focalization · Rhun’s viewpoint · Webb · Three strands of action",
+      "refs": [2, 3],
+      "note": "A late shift into Rhun’s thoughts discloses his identity to readers. As Webb points out, the discovery never reaches his son.",
+      "forms": [
+        {
+          "name": "Valentin",
+          "kind": "identity",
+          "context": "Töyrylä identifies him as the Prince of Tigana and Alessan’s father.",
+          "refs": [2, 3]
+        }
+      ],
+      "at": [1228, 247],
+      "generation": 0
+    },
+    {
+      "id": "alessan",
+      "name": "Alessan",
+      "epithet": "At the Ring Dive",
+      "w": 194,
+      "h": 80,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "house": "prince",
+      "locator": "Töyrylä · Multiple Focalization · p. 661 · Webb · Three strands of action",
+      "refs": [2, 3],
+      "note": "Alessan feels an affinity with the man he sees. He never learns that Rhun is his father.",
+      "at": [1228, 505],
+      "generation": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "brandin",
+      "to": "stevan",
+      "kind": "parent",
+      "label": "Younger son",
+      "pinLabel": true,
+      "note": "Bright Weavings · Reading Passages · Tigana · Younger son"
+    },
+    {
+      "from": "sculptor",
+      "to": "dianora",
+      "kind": "parent",
+      "label": "Daughter",
+      "pinLabel": true,
+      "note": "Chapter 8 · ¶20, 28 · Daughter"
+    },
+    {
+      "from": "sculptor",
+      "to": "baerd",
+      "kind": "parent",
+      "label": "Son",
+      "pinLabel": true,
+      "note": "Töyrylä · Communal Viewpoints · Senzio, pp. 675–76 · Son"
+    },
+    {
+      "from": "sculptor",
+      "to": "naddo",
+      "kind": "bond",
+      "label": "Apprentice",
+      "pinLabel": true,
+      "note": "Töyrylä · Communal Viewpoints · Senzio, pp. 675–76 · Apprentice"
+    },
+    {
+      "from": "rhun",
+      "to": "alessan",
+      "kind": "parent",
+      "label": "Son",
+      "pinLabel": true,
+      "note": "Töyrylä · Multiple Focalization · Rhun’s viewpoint · Webb · Three strands of action · Son"
+    }
+  ],
+  "unions": [],
+  "vignettes": [
+    {
+      "name": "A name imposed",
+      "locator": "Bright Weavings · Reading Passages · Tigana",
+      "refs": [1],
+      "note": "Brandin’s response to his son’s death gives the town the name the soldiers insist on.",
+      "marks": [
+        { "at": [172, 143], "text": "A king’s loss", "size": 29, "italic": false },
+        { "at": [172, 651], "text": "Lower Corte", "size": 36, "italic": false },
+        { "path": "M54 680 L290 680", "weight": 4, "stroke": "trim" },
+        { "at": [172, 742], "text": "A father takes away", "size": 23, "italic": true },
+        { "at": [172, 776], "text": "the name of a province.", "size": 23, "italic": true }
+      ]
+    },
+    {
+      "name": "The name returns",
+      "locator": "Chapter 8 · ¶13–17, 29–32, 44–47",
+      "refs": [0],
+      "note": "Dianora hears the two boys say the old and new names from the window. Only the people of the town keep the old one.",
+      "marks": [
+        { "at": [700, 143], "text": "One household, two boys in the square", "size": 29, "italic": false },
+        { "at": [438, 606], "text": "She listens.", "size": 22, "italic": true },
+        { "at": [700, 606], "text": "He cries out.", "size": 22, "italic": true },
+        { "at": [962, 606], "text": "He speaks first.", "size": 22, "italic": true },
+        { "path": "M547 710 L418 669", "weight": 5, "stroke": "trim" },
+        { "path": "M547 722 L434 722", "weight": 5, "stroke": "trim" },
+        { "path": "M547 734 L418 775", "weight": 5, "stroke": "trim" },
+        { "path": "M853 710 L982 669", "weight": 5, "stroke": "trim" },
+        { "path": "M853 722 L966 722", "weight": 5, "stroke": "trim" },
+        { "path": "M853 734 L982 775", "weight": 5, "stroke": "trim" },
+        { "at": [700, 746], "text": "Tigana", "size": 48, "italic": false },
+        { "at": [700, 830], "text": "Webb calls her brother Baerd.", "size": 26, "italic": false },
+        { "at": [700, 869], "text": "At the window he is still unnamed.", "size": 23, "italic": true }
+      ]
+    },
+    {
+      "name": "A father unseen",
+      "locator": "Töyrylä · Multiple Focalization · Rhun’s viewpoint · Webb · Three strands of action",
+      "refs": [2, 3],
+      "note": "The ending changes what a reader can make of the earlier look at Rhun.",
+      "marks": [
+        { "at": [1228, 143], "text": "A son’s look", "size": 29, "italic": false },
+        {
+          "path": "M1152 660 L1159 649 L1169 639 L1179 631 L1190 624 L1202 619 L1215 616 L1228 615 L1241 616 L1254 619 L1266 624 L1277 631 L1287 639 L1297 649 L1304 660 L1304 656 L1297 667 L1287 677 L1277 685 L1266 692 L1254 697 L1241 700 L1228 701 L1215 700 L1202 697 L1190 692 L1179 685 L1169 677 L1159 667 L1152 656",
+          "weight": 4,
+          "stroke": "trim"
+        },
+        {
+          "path": "M1258 658 L1256 668 L1251 677 L1243 684 L1233 687 L1223 687 L1213 684 L1205 677 L1200 668 L1198 658 L1200 648 L1205 639 L1213 632 L1223 629 L1233 629 L1243 632 L1251 639 L1256 648",
+          "weight": 2,
+          "stroke": "pen",
+          "fill": "pen"
+        },
+        { "at": [1228, 765], "text": "Valentin", "size": 36, "italic": false },
+        { "at": [1228, 816], "text": "The reader knows.", "size": 23, "italic": true },
+        { "at": [1228, 851], "text": "His son never does.", "size": 23, "italic": true }
+      ]
+    }
+  ],
+  "cartouche": [700, 48]
+}

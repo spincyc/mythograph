@@ -1,0 +1,94 @@
+{
+  "title": "Tigana",
+  "routes": [
+    {
+      "name": "Dianora",
+      "time": "Chapter 8 · ¶7–22, 35–37, 52",
+      "major": true,
+      "refs": [0],
+      "tint": "#235f59",
+      "note": "She watches both encounters from the same upstairs room.",
+      "visits": [
+        {
+          "id": "window/ledge",
+          "place": "Dianora’s window",
+          "label": "A place to listen",
+          "locator": "Chapter 8 · ¶7–22, 35–37, 52",
+          "refs": [0],
+          "note": "An open window lets Dianora hear the boys say Lower Corte one morning. She returns to watch as often as they cross this way. On the holiday she sees other faces at other windows.",
+          "links": [
+            { "label": "The morning demand", "hash": "#tigana-timeline?event=town" },
+            { "label": "The afternoon crowd", "hash": "#tigana-timeline?event=watchers" }
+          ]
+        }
+      ],
+      "stops": ["Dianora’s window"]
+    },
+    {
+      "name": "Merchants from Asoli",
+      "time": "Chapter 8 · ¶23–32",
+      "major": true,
+      "refs": [0],
+      "tint": "#865326",
+      "note": "The men approach from below. A soldier calls them into the square.",
+      "visits": [
+        {
+          "id": "asoli/harbour",
+          "place": "Harbour",
+          "label": "Four men uphill",
+          "locator": "Chapter 8 · ¶23–26",
+          "refs": [0],
+          "note": "Four traders climb from the harbour as the soldiers surround the boys. The soldier stops all four."
+        },
+        {
+          "id": "asoli/wager",
+          "place": "The square",
+          "label": "A fortune on offer",
+          "locator": "Chapter 8 · ¶26–32",
+          "refs": [0],
+          "note": "The traders stand before the boys. Twenty gold ygras await the first who can say the old name back. Naddo speaks. No one wins.",
+          "links": [
+            { "label": "The wager", "hash": "#tigana-faces?item=wager" }
+          ]
+        }
+      ],
+      "stops": ["Harbour", "The square"]
+    },
+    {
+      "name": "Dianora’s brother and Naddo",
+      "time": "Chapter 8 · ¶44–52",
+      "major": true,
+      "refs": [0],
+      "tint": "#315b83",
+      "note": "The boys leave together after the beating. Dianora stays upstairs.",
+      "visits": [
+        {
+          "id": "boys/cry",
+          "place": "The square",
+          "label": "Faces around the boys",
+          "locator": "Chapter 8 · ¶44–50",
+          "refs": [0],
+          "note": "Her brother’s cry carries towards the sea and the temples. The soldiers cannot hold the word. They can see what it does to the people at the windows and in the street.",
+          "links": [
+            { "label": "What the soldiers see", "hash": "#tigana-faces?item=see" },
+            { "label": "Who keeps the word?", "hash": "#tigana-faces?item=keep" }
+          ]
+        },
+        {
+          "id": "boys/corner",
+          "place": "Street corner",
+          "label": "The last turn",
+          "locator": "Chapter 8 · ¶50–52",
+          "refs": [0],
+          "note": "Dianora’s brother helps Naddo to his feet. He leads him east towards work. They disappear at the corner. Only now does she leave the window.",
+          "links": [
+            { "label": "Curtains drawn", "hash": "#tigana-timeline?event=curtains" }
+          ]
+        }
+      ],
+      "stops": ["The square", "Street corner"]
+    }
+  ],
+  "sources": ["https://brightweavings.com/tigana/"],
+  "limits": "Count the 52 nonempty paragraphs after the chapter heading in Kay’s extract, including fragments. Dianora’s brother goes unnamed there. A schematic of one district. The shore, street bends, window positions, architecture, spacing and costumes are imagined. Only the four merchants, the two boys and the three temples are counted. The traders are shown on approach and the boys’ route shows their departure. Their arrival at work lies beyond the passage."
+}
