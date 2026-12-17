@@ -15,7 +15,11 @@ const blocking = f => f.level === "must" || severe.has(f.kind);
 const forms = [
   ["land timeline itinerary", "golden-ass martin-fierro roland sundiata anabasis herodotus thucydides gallic-war tacitus marco-polo mandeville ibn-battuta argonautica lusiads os-sertoes don-quixote eighty-days gulliver heart-of-darkness moll-flanders robinson-crusoe simplicissimus tom-jones war-worlds termination-shock reamde-and-fall cryptonomicon"],
   ["stars timeline diagram", "space-trilogy culture locked-tomb seveneves children-of-time final-architecture elder-race"],
-  ["land timeline genealogy diagram", "a-brightness-long-ago all-the-seas-of-the-world children-of-earth-and-sky written-on-the-dark anathem low-town ramayana three-kingdoms malory faerie-queene fionavar sarantine-mosaic tigana under-heaven river-of-stars the-lions-of-al-rassan a-song-for-arbonne the-last-light-of-the-sun sprawl pilgrims-progress orlando-furioso kalevala water-margin terra-ignota hierarchy broken-empire library-trilogy dandelion-dynasty empty-throne stormlight baroque-cycle shadows-of-the-apt echoes-of-the-fall tyrant-philosophers"],
+  ["land timeline genealogy diagram", "a-brightness-long-ago all-the-seas-of-the-world children-of-earth-and-sky written-on-the-dark anathem low-town ramayana three-kingdoms malory faerie-queene fionavar sarantine-mosaic tigana under-heaven river-of-stars the-lions-of-al-rassan a-song-for-arbonne the-last-light-of-the-sun sprawl pilgrims-progress orlando-furioso kalevala water-margin mabinogion ysabel terra-ignota hierarchy broken-empire library-trilogy dandelion-dynasty empty-throne stormlight baroque-cycle shadows-of-the-apt echoes-of-the-fall tyrant-philosophers"],
+  ["land timeline diagram", "bomb-light early-novels paradise-lost snow-crash"],
+  ["board land timeline", "canterbury-tales gatsby-shandy kebra-nagast metamorphoses winesburg"],
+  ["board timeline", "decameron diamond-age dogs-of-war expert-system home-world liaisons thousand-nights"],
+  ["board land", "chickamauga conference-of-the-birds kojiki made-things pillow-book"],
   ["elevation testimony", "pedro-paramo owl-creek hindoo-tales house-of-leaves udolpho open-window story-of-an-hour signal-man"],
   ["board genealogy land", "pan-tadeusz genji red-chamber rizal parallel-lives theban-plays oresteia hundred-years laxdaela things-fall-apart"],
 ];
