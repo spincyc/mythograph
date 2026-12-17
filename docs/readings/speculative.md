@@ -40,13 +40,13 @@ Checks [1](../../research/verification-v6/speculative.md#culture-1)
 
 **Who gets the Mind out of the station, and who else needs rescuing?**
 
-The prologue shows one Mind escaping its doomed hull. Guides supply Horza’s orders after the attack on Sorpen and Balveda’s evacuation of both the damaged Mind and unconscious Horza from Schar’s World.
+One Mind escapes the wreck of its first ship. Xoralundra sends Horza after it. At Schar’s World Balveda brings both the Mind and the unconscious Changer out of the tunnels.
 
 **Records** · Give the factory craft, unnamed hull and Mind separate identities. Link construction, escape, commission and evacuation in reading order, citing each scene and recording who acts on whom.
 
-**Design** · Across four columns, run a single thread for the Mind through a hull outline that breaks at escape. Below, draw Horza’s commission as a dotted pointer to the thread. At the station, a bracket labelled Balveda gathers Horza and the Mind. Toggle guide evidence while keeping the prologue fixed.
+**Design** · Across four columns, run a single thread for the Mind through a hull outline that breaks at escape. Below, draw Horza’s commission as a dotted pointer to the thread. At the station, a bracket labelled Balveda gathers Horza and the Mind. Follow the gap in the Mind’s memory from the evacuation to the appendix.
 
-**Try it** · With guides hidden, the hull ends and one Mind continues. Restoring them adds two evacuees and no copy.
+**Try it** · Locate the break in the Mind’s recollection. What can the appendix tell us about the two evacuees that the Mind cannot?
 
 **Kinds and names** · In Xoralundra’s cabin, contrast the Idiran’s saddle-shaped head with Horza’s thin, yellowing hair. Label the hair as part of the Changer’s impersonation of an elderly minister. A dotted span of several days marks the expected fading of one individual’s disguise, without implying evolutionary change. [Iain M. Banks via BingeBooks · The Hand of God 137, Xoralundra’s cabin · novel excerpt](https://bingebooks.com/book/consider-phlebas)
 
@@ -59,7 +59,7 @@ Checks [2](../../research/verification-v6/speculative.md#culture-2)
 
 **How does the narrator’s last disclosure change Gurgeh’s bargain to go to Azad?**
 
-The opening announces play before the desert encounter between Yay and Gurgeh. A guide supplies the bargain and disclosure. Readers dispute whether the offer to cheat was blackmail or a test.
+A narrator promises a game. On Chiark a drone acquires proof that Gurgeh cheated. Gurgeh makes its reinstatement a condition of his journey to Azad. The signature at the end identifies his travelling companion.
 
 **Records** · Record the travel forecast separately from the journey. Give one drone two names and a narrator role, each keyed to its disclosure in reading order.
 
@@ -78,7 +78,7 @@ Checks [3](../../research/verification-v6/speculative.md#culture-3)
 
 **What does Livueta’s refusal change about the name Zakalwe?**
 
-The young man enters the mosaic hall unnamed. Later in the prologue Cullis calls him Zakalwe. Criticism and a reference account identify the operative as Elethiomel at the late meeting with Livueta.
+The young man enters the mosaic hall unnamed. Later in the prologue Cullis calls him Zakalwe. At their late meeting Livueta identifies the visitor as Elethiomel. Her refusal changes how we read the earlier uses of Zakalwe’s name.
 
 **Records** · Record each use of a name with its speaker and reading position. Keep the operative’s identity distinct from the name he uses and attribute childhood memories individually.
 
@@ -97,7 +97,7 @@ Checks [4 retain · document](../../research/verification-v7/speculative.md#cult
 
 **How can Earth remain a control planet when a visitor wants to stay?**
 
-Banks dates Earth’s discovery to 1977 and explains its role as a control, outweighing a critic’s estimate of 1978. Excerpts in a review place Linter’s choice to stay alongside Sma’s plea for intervention. Only the title novella is covered.
+Banks dates Earth’s discovery to 1977 and explains its role as a control, outweighing a critic’s estimate of 1978. Linter wants to stay, while Sma wants the Culture to intervene. Only the title novella is covered.
 
 **Records** · Link one Earth encounter to the novella, published separately in 1989 and collected in 1991. Give each claim a subject, status and source.
 
@@ -105,13 +105,13 @@ Banks dates Earth’s discovery to 1977 and explains its role as a control, outw
 
 **Try it** · Both editions show one mission. Neither Sma’s plea nor Linter’s bodily changes count as formal contact.
 
-**Development and transformation** · When Linter tells Sma he will stay on Earth, he accepts a shorter life. Draw his return to ordinary ageing after he gives up most enhancements as a change in one life. Leave duration unscaled and avoid implying a species transition. [Joseph Norman · Ageing Culture, pp. 130–131 · literary criticism](https://www.brunel.ac.uk/creative-writing/research/entertext/documents/entertext110/7-entertext-ageing-norman-senescence-rejuvenescence-and-immortality-in-iain-m-banks-culture-series.pdf#page=17)
+**Development and transformation** · At Sandvika, Linter describes giving up his drug glands and immunity to colds. Against these changes show the one request the ship refused. Linter still expects to age more slowly than the people around him. Iain M. Banks, The State of the Art (1989), title novella, §4.3, Ablation, the climb in Oslo, the drug glands and the refusal to alter Linter’s clockspeed; checked against an unofficial English transcription
 
 **Does Sma hear Linter refuse help when he raises his hand?**
 
-**Textual evidence** · The 1989 title novella appeared in the 1991 collection. On p. 129 Linter tells Sma that risk draws him to Earth. On p. 196 she sees a raised hand but misses his words. Norman’s suggestion that he refuses aid goes beyond what Sma can quote. The sequence follows eleven passages quoted by Norman, Roberts and Raymer, with no measure of elapsed time between them. The library sample ends in “A Gift from the Culture” before the title novella begins.
+**Textual evidence** · On p. 129 Linter tells Sma that risk draws him to Earth. On p. 196 she sees a raised hand but misses his words. Norman interprets the gesture as a refusal of aid. In §6.2 Sma hears an objection at the restaurant door. Those later words cannot tell us what she missed in the alley. The timeline places the eleven passages quoted by Norman, Roberts and Raymer in the sequence of the novella. The 1989 title novella appeared in the 1991 collection.
 
-[Joseph S. Norman · Brunel doctoral thesis, p. 141 · Quotes Banks, title novella, p. 129](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=141) · [Joseph S. Norman · Brunel doctoral thesis, p. 142 · Quotes Banks, pp. 196 and 201, and interprets the raised hand](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=142) · [Jude Roberts · Culture-al Subjectivities, pp. 203–206, nn. 305, 308, 310 · Quotes Banks, Orbit 1993, pp. 124, 195–196 and 198](https://www.academia.edu/4271206/Culture_al_Subjectivities_the_constitution_of_the_self_in_Iain_M_Bankss_Culture_texts) · [Miles Raymer · Words and Dirt · Quotes Banks’s title novella, pp. 133, 136–137, 156, 161–162 and 201–202](https://www.words-and-dirt.com/words/review-iain-m-banks-the-state-of-the-art/) · [Joseph S. Norman · Brunel doctoral thesis, p. 165 · Quotes Banks, title novella, p. 153](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=165) · [Joseph S. Norman · Brunel doctoral thesis, p. 254 · Quotes Banks, title novella, p. 161](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=254) · [Iain M. Banks archive · The 1991 collection and Banks on the title novella’s 1977 Earth visit](https://iainbanks.co.uk/the-works/the-state-of-the-art/) · [The Encyclopedia of Science Fiction · Banks bibliography, Culture · 1989 novella and 1991 collection](https://sf-encyclopedia.com/entry/banks_iain_m) · [Free Library of Philadelphia · Orbit sample, pp. 35–36 of 36 · A Gift from the Culture](https://freelibrary.overdrive.com/media/9529592) · [Joseph S. Norman · Ageing Culture, pp. 130–132 · Linter gives up most of his enhancements and faces ordinary ageing](https://www.brunel.ac.uk/creative-writing/research/entertext/documents/entertext110/7-entertext-ageing-norman-senescence-rejuvenescence-and-immortality-in-iain-m-banks-culture-series.pdf#page=17)
+[Joseph S. Norman · Brunel doctoral thesis, p. 141 · Quotes Banks, title novella, p. 129](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=141) · [Joseph S. Norman · Brunel doctoral thesis, p. 142 · Quotes Banks, pp. 196 and 201, and interprets the raised hand](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=142) · [Jude Roberts · Culture-al Subjectivities, pp. 203–206, nn. 305, 308, 310 · Quotes Banks, Orbit 1993, pp. 124, 195–196 and 198](https://www.academia.edu/4271206/Culture_al_Subjectivities_the_constitution_of_the_self_in_Iain_M_Bankss_Culture_texts) · [Miles Raymer · Words and Dirt · Quotes Banks’s title novella, pp. 133, 136–137, 156, 161–162 and 201–202](https://www.words-and-dirt.com/words/review-iain-m-banks-the-state-of-the-art/) · [Joseph S. Norman · Brunel doctoral thesis, p. 165 · Quotes Banks, title novella, p. 153](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=165) · [Joseph S. Norman · Brunel doctoral thesis, p. 254 · Quotes Banks, title novella, p. 161](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=254) · [Iain M. Banks archive · The 1991 collection and Banks on the title novella’s 1977 Earth visit](https://iainbanks.co.uk/the-works/the-state-of-the-art/) · [The Encyclopedia of Science Fiction · Banks bibliography, Culture · 1989 novella and 1991 collection](https://sf-encyclopedia.com/entry/banks_iain_m) · [Free Library of Philadelphia · Orbit sample, pp. 35–36 of 36 · A Gift from the Culture](https://freelibrary.overdrive.com/media/9529592) · [Joseph S. Norman · Ageing Culture, pp. 130–132 · discussion of Linter’s changes](https://www.brunel.ac.uk/creative-writing/research/entertext/documents/entertext110/7-entertext-ageing-norman-senescence-rejuvenescence-and-immortality-in-iain-m-banks-culture-series.pdf#page=17)
 
 <a id="reading-536"></a>
 ### Excession
@@ -126,9 +126,9 @@ In the opening excerpt, Fate Amenable To Change apparently retracts the alarm, c
 
 **Records** · Key signals by sequence and number. Link each claim to its speaker. Preserve x and o addresses separately from inferred direction. Give the Elench scene its own clock.
 
-**Design** · Bracket sequence 1446 inside file 119. Align the repeated addresses across anomaly, danger assessment and retraction. Fork the margin at signal five for both readings. In a separate panel use hatching for the captor’s report of Sisela Ytheleus’s mind-state aboard its ejected twin. Leave survival open. Label Sleeper Service’s later transmission as secondary evidence. Pin signal five while switching between reading and transmission order.
+**Design** · Bracket sequence 1446 inside file 119. Align the repeated addresses across anomaly, danger assessment and retraction. Fork the margin at signal five for both readings. In a separate panel use hatching for the captor’s report of Sisela Ytheleus’s mind-state aboard its ejected twin. Leave survival open. At Phage Rock, Ulver needs a second clearance to open the next transmission. Pin signal five while switching between reading and transmission order.
 
-**Try it** · Collapsing and reopening file 119 preserves five signals and adds no independent witness.
+**Try it** · Count the five signals in file 119. What changes when Ulver opens the restricted continuation?
 
 **Kinds and names** · As Genar-Hofoen admires Fivetide’s uniform, Banks describes Affronters born with six to eleven tentacles. Draw that range beside nine marks for Fivetide at birth, crossing out the limb lost in a duel. The injury belongs to his biography and supplies no evidence of evolutionary change. [WIRED 2.06 · Excession excerpt · Fivetide’s regimental dinner](https://yoz.com/wired/2.06/features/excession.html)
 
@@ -160,7 +160,7 @@ Checks [8](../../research/verification-v6/speculative.md#culture-8)
 
 **What can Kabe see from the canal, and whose voice does he supply?**
 
-Kabe sees three lines of footprints and imagines Hub identifying their maker. Banks recalls Hub recounting the war to Ziller. Kirkus places the concert at the arrival of nova light.
+Kabe sees three lines of footprints and imagines Hub identifying their maker. At the concert Kabe sees Quilan collapse as the light from Junce arrives. Follow Kabe’s observations separately from what he imagines Hub might say.
 
 **Records** · Keep reading order alongside war, morning and evening bands. Redirect the commemoration link from the canal observation to a separate concert record.
 
@@ -179,13 +179,13 @@ Checks [9](../../research/verification-v6/speculative.md#culture-9)
 
 **Who watches Djan when she stops watching the road?**
 
-In the prologue Djan looks west, dismisses the drone display and returns to her father’s binoculars. Turminder Xuss watches her fall asleep. Reviews supply the later journeys on Sursamen.
+Djan dismisses the drone display and returns to her father’s binoculars. Turminder Xuss watches her fall asleep. Beneath the Falls it will be her brother Oramen who goes to see what the engineers have uncovered.
 
 **Records** · Record two ordered observations on the ridge with observer, subject, instrument where known and passage. Give each travelling party a separate journey with its own citations.
 
 **Design** · Repeat the ridge in two frames. Draw a narrow sight line from Djan to the road, then a short one from Xuss to Djan. Below, show Ferbin and Holse leaving Sursamen and Oramen following the army toward the Ninth Level’s Nameless City in separate rows. Select either sight line to reveal its passage cue while both figures stay fixed.
 
-**Try it** · Oramen’s route has no arrival mark. Hiding reviews leaves both observations and no travel arrows.
+**Try it** · Follow Oramen’s march towards the Falls, then open his visit to the chamber. Which encounter gives him a reason to warn his companions?
 
 **Descent and its limits** · When the Iln machine heads for Sursamen’s core, its target is a Xinthian worshipped as the WorldGod. Draw one descent arrow from ancestral parasites to the Aultridia. A sideways bracket identifies the Xinthia as hosts. This account supplies no intermediate forms. [Sara Martín Alegre · The Culture against Patriarchy, section 3, the WorldGod · literary criticism](https://revistes.ub.edu/index.php/452f/article/download/31772/33155#page=13)
 
@@ -198,7 +198,7 @@ Checks [10](../../research/verification-v6/speculative.md#culture-10)
 
 **Whom can Lededje identify before she sees the figures on the gantry?**
 
-In the opening she recognizes Jasken then Veppers by voice. The relationship table records only the first recognition. Nussbaum’s review supplies the later recovery.
+Lededje recognizes Jasken and then Veppers by voice. Her sight line in the fly tower becomes clear a moment later. What survives her death reaches a ship by another channel.
 
 **Records** · Link the fugitive role to Lededje. Nest both recognitions under hearing, followed by sight. Distinguish her two bodies, neural lace, recorded mind and receiving ship.
 
@@ -217,7 +217,7 @@ Checks [11](../../research/verification-v6/speculative.md#culture-11)
 
 **When does the visiting ship at Ablate learn what its passenger carries?**
 
-Exaltation-Parsimony III initially disclaims knowledge of the guest’s message. After the scan it reads the results as a possible confession. Reviews connect the aftermath to Vyr Cossont’s search for evidence about the Book of Truth.
+Exaltation-Parsimony III initially disclaims knowledge of the guest’s message. After the scan it reads the results as a possible confession. Vyr Cossont’s search for evidence about the Book of Truth takes her to memories that QiRia had stored outside his head.
 
 **Records** · Record speaker, addressee, claim and access per exchange. Date the deliberate destruction of the planet two millennia before the meeting, shortly before the supernova. Record the envoy’s destruction separately.
 

@@ -2,62 +2,379 @@
   "title": "The Player of Games",
   "sources": [
     "https://bingebooks.com/book/the-player-of-games",
-    "https://www.supersummary.com/the-player-of-games/summary/",
-    "https://en.wikipedia.org/wiki/The_Player_of_Games",
-    "https://www.reddit.com/r/TheCulture/comments/imat1m",
-    "https://www.reddit.com/r/TheCulture/comments/1funlem"
+    "Iain M. Banks, The Player of Games (1988), 1, Culture Plate, Stricken and the terms put to Worthil; checked against an unofficial English transcription",
+    "Iain M. Banks, The Player of Games (1988), 2, Imperium, passage on Little Rascal and games on Eä; checked against an unofficial English transcription",
+    "Iain M. Banks, The Player of Games (1988), 3, Machina Ex Machina, the fleet, Castle Klaff and the rescue; checked against an unofficial English transcription",
+    "Iain M. Banks, The Player of Games (1988), 4, The Passed Pawn, return across the Lesser Cloud and the narrator’s signatures; checked against an unofficial English transcription"
   ],
-  "limits": "The opening announces a game. SuperSummary supplies the bargain and the final identification. Readers debate the drone’s motive.",
+  "limits": "The signatures identify a drone. Its admission about inventing what it could not see matters especially for accounts of tactics and private motives.",
   "routes": [
     {
       "name": "Gurgeh",
-      "note": "From the bargain on Chiark to the final game and home. SuperSummary traces the ash in his pocket to Echronedal.",
+      "note": "Three principal destinations. Open the shorter journeys to separate the GSVs on the two crossings and the liner that belongs to the Emperor’s party.",
+      "major": true,
+      "stops": ["Chiark", "Eä", "Echronedal", "Chiark"],
+      "refs": [0, 1, 2, 3, 4],
       "visits": [
         {
           "id": "gurgeh/terms",
           "place": "Chiark",
           "label": "The price of travel",
-          "locator": "Opening · Terms of travel in the guide",
-          "refs": [0, 1, 3, 4],
-          "note": "The narrator promises a journey. In the guide Gurgeh sets his condition here. Readers debate whether the drone’s invitation to cheat was blackmail or a test.",
+          "locator": "Opening paragraph and Part 1 · Culture Plate · Conditions in the car to Ikroh",
+          "refs": [0, 1],
+          "note": "The opening promises a journey worth the telling. On Chiark Gurgeh asks for Mawhrin-Skel’s return to service before he will undertake it.",
           "links": [
-            { "label": "Reinstatement", "hash": "#culture-companions?item=bargain" }
+            { "label": "Reinstatement", "hash": "#culture-companions?item=bargain" },
+            { "label": "Reinstatement", "hash": "#culture-timeline?event=bargain" }
           ]
         },
         {
           "id": "gurgeh/ea",
           "place": "Eä",
           "label": "At court",
-          "locator": "Arrival in Azad · Eä",
-          "refs": [1, 2],
-          "note": "The guide brings Gurgeh to Eä in the Empire of Azad. The synopsis places the empire in the Small Magellanic Cloud.",
+          "locator": "Part 2 · Imperium · Approach to Groasnachek over the Labyrinth Prison",
+          "refs": [2],
+          "note": "The name Azad belongs to an empire and to the game by which it awards positions. On Eä even the descent to the capital comes with a lesson from Flere-Imsaho.",
           "links": [
-            { "label": "Flere-Imsaho", "hash": "#culture-companions?item=flere" }
+            { "label": "On Eä", "hash": "#culture-timeline?event=court" }
           ]
         },
         {
           "id": "gurgeh/klaff",
           "place": "Echronedal",
           "label": "The final game",
-          "locator": "Castle Klaff · Incandescence",
-          "refs": [1, 2],
-          "note": "Gurgeh faces the Emperor as the fire approaches the castle."
+          "locator": "Part 3 · Machina Ex Machina · Nicosar on the Board of Form",
+          "refs": [3],
+          "note": "Gurgeh loses ground before he recognizes a model of the Empire in Nicosar’s play. In his own customary dispositions he begins to see a likeness to the Culture.",
+          "links": [
+            { "label": "Castle Klaff", "hash": "#culture-companions?item=final" },
+            { "label": "Castle Klaff", "hash": "#culture-timeline?event=final" }
+          ]
         },
         {
           "id": "gurgeh/return",
           "place": "Chiark",
           "label": "After the journey",
-          "locator": "The return home · Ash and closing voice",
-          "refs": [1],
-          "note": "Gurgeh finds ash from the Fire Planet. The closing narrator claims both names, the drone at home and the one abroad.",
+          "locator": "Part 4 · The Passed Pawn · The cavity and the two signatures",
+          "refs": [4],
+          "note": "Gurgeh finds ash in his pocket at home. Only after that scene does the narrator disclose the connection between the companion in the Empire and the drone whose fate concerned him on Chiark.",
           "links": [
-            { "label": "One narrator", "hash": "#culture-companions?item=teller" }
+            { "label": "One narrator", "hash": "#culture-companions?item=teller" },
+            { "label": "One narrator", "hash": "#culture-timeline?event=teller" }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "name": "An apprenticeship in transit",
+      "note": "Limiting Factor can fit in a Mainbay. The drone that takes up its duties there could fit in Gurgeh’s hands.",
       "major": true,
-      "stops": ["Chiark", "Eä", "Echronedal", "Chiark"],
-      "refs": [0, 1, 3, 4, 2]
+      "stops": ["Chiark", "Limiting Factor", "Little Rascal", "Eä", "Groasnachek"],
+      "refs": [1, 2],
+      "visits": [
+        {
+          "id": "outbound/clouds",
+          "place": "Chiark",
+          "label": "The Lesser Cloud",
+          "locator": "Part 1 · Culture Plate · Worthil’s display at Ikroh",
+          "refs": [1],
+          "note": "Worthil singles out the home of a startling empire. The same game that distributes office there might offer Gurgeh a reason to leave Chiark.",
+          "links": [
+            { "label": "The Lesser Cloud", "hash": "#culture-timeline?event=clouds" }
+          ]
+        },
+        {
+          "id": "outbound/depart",
+          "place": "Limiting Factor",
+          "label": "Limiting Factor",
+          "locator": "Part 1 · Culture Plate · Worthil’s tour before departure",
+          "refs": [1],
+          "note": "Worthil shows Gurgeh what appear to be three great boards aboard a veteran warship. The apparent conversion makes room for a player in training.",
+          "links": [
+            { "label": "Limiting Factor", "hash": "#culture-timeline?event=depart" }
+          ]
+        },
+        {
+          "id": "outbound/rascal",
+          "place": "Little Rascal",
+          "label": "Little Rascal",
+          "locator": "Part 2 · Imperium · The Mainbay and the park above it",
+          "refs": [2],
+          "note": "The GSV carries Gurgeh and his small ship towards the Clouds. He learns Azad for five hundred days and takes breaks flying aircraft over the park.",
+          "links": [
+            { "label": "Little Rascal", "hash": "#culture-timeline?event=rascal" }
+          ]
+        },
+        {
+          "id": "outbound/court",
+          "place": "Eä",
+          "label": "On Eä",
+          "locator": "Part 2 · Imperium · Approach to Groasnachek over the Labyrinth Prison",
+          "refs": [2],
+          "note": "Warships escort Limiting Factor into the system. In the module descending towards the capital, Gurgeh asks about the geometric maze below.",
+          "links": [
+            { "label": "On Eä", "hash": "#culture-timeline?event=court" }
+          ]
+        },
+        {
+          "id": "outbound/night",
+          "place": "Groasnachek",
+          "label": "A walk after dark",
+          "locator": "Part 2 · Imperium · The streets beyond the official tour",
+          "refs": [2],
+          "note": "Flere-Imsaho takes Gurgeh into poor districts. When young apices attack an old man in front of a crowd, the drone tells him this spectacle has no paying audience.",
+          "links": [
+            { "label": "A walk after dark", "hash": "#culture-timeline?event=night" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admission to the final",
+      "note": "A shuttleport frames the stay in Groasnachek. Between visits to it, the player discovers the range of penalties attached to games and wagers.",
+      "major": true,
+      "stops": ["Eä", "Groasnachek", "Games hall", "Groasnachek", "Imperial liner", "Echronedal"],
+      "refs": [2, 3],
+      "visits": [
+        {
+          "id": "contest/court",
+          "place": "Eä",
+          "label": "An imperial escort",
+          "locator": "Part 2 · Imperium · Approach to Groasnachek over the Labyrinth Prison",
+          "refs": [2],
+          "note": "Officers from the two escort vessels ride aboard Limiting Factor on the slow approach. The Culture ship has to offer a plausible performance of technological inferiority.",
+          "links": [
+            { "label": "On Eä", "hash": "#culture-timeline?event=court" }
+          ]
+        },
+        {
+          "id": "contest/bracelet",
+          "place": "Groasnachek",
+          "label": "A miniature world",
+          "locator": "Part 2 · Imperium · The first alliance against Gurgeh",
+          "refs": [2],
+          "note": "Facing a concerted attack, Gurgeh notices the little Orbital at his bedside has a changing day and night. Chamlis’s gift is more elaborate than he thought.",
+          "links": [
+            { "label": "A miniature world", "hash": "#culture-timeline?event=bracelet" }
+          ]
+        },
+        {
+          "id": "contest/bermoiya",
+          "place": "Games hall",
+          "label": "Bermoiya’s stake",
+          "locator": "Part 2 · Imperium · The fourth round and the hospital",
+          "refs": [2],
+          "note": "The reader gets the losing player’s view of the board. Bermoiya sees his position collapse and understands that losing the wager means permanent surgical punishment.",
+          "links": [
+            { "label": "Bermoiya’s stake", "hash": "#culture-timeline?event=bermoiya" }
+          ]
+        },
+        {
+          "id": "contest/shuttleport",
+          "place": "Groasnachek",
+          "label": "The court departs",
+          "locator": "Part 2 · Imperium · Departure from the shuttleport",
+          "refs": [2],
+          "note": "Hamin warns Gurgeh his defeat can be announced regardless of the result. Gurgeh leaves with the imperial party anyway. The Culture module goes back to its ship.",
+          "links": [
+            { "label": "The court departs", "hash": "#culture-timeline?event=liner" }
+          ]
+        },
+        {
+          "id": "contest/klaff",
+          "place": "Imperial liner",
+          "label": "A fleet on the move",
+          "locator": "Part 3 · Machina Ex Machina · Arrival in the Oxygen Season",
+          "refs": [3],
+          "note": "The imperial court travels in company. The appointed season matters enough that the surviving players must cross space to be at one particular fortress on time.",
+          "links": [
+            { "label": "The prow of Klaff", "hash": "#culture-timeline?event=klaff" }
+          ]
+        },
+        {
+          "id": "contest/hunt",
+          "place": "Echronedal",
+          "label": "Yomonul’s rifle",
+          "locator": "Part 3 · Machina Ex Machina · The hunt after the three-player game",
+          "refs": [3],
+          "note": "From the triangular struggle with Yomonul and Traff, Gurgeh comes to a hunt where Yomonul points a rifle at him. Proximity outside the hall can be as dangerous as a wager.",
+          "links": [
+            { "label": "Yomonul’s rifle", "hash": "#culture-timeline?event=hunt" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Flere-Imsaho on duty",
+      "note": "Gurgeh thinks he has secured an inoffensive escort. Look again at the library drone’s conduct after the fire.",
+      "major": true,
+      "stops": ["Little Rascal", "Eä", "Groasnachek", "Imperial liner", "Echronedal", "Castle Klaff", "The balcony"],
+      "refs": [2, 3],
+      "visits": [
+        {
+          "id": "escort/flere",
+          "place": "Little Rascal",
+          "label": "Flere-Imsaho",
+          "locator": "Part 2 · Imperium · The library drone at the skating rink",
+          "refs": [2],
+          "note": "A very small machine arrives claiming diplomatic and library functions. Gurgeh has a troubling sense that he has seen something like its rotating sections before.",
+          "links": [
+            { "label": "Flere-Imsaho", "hash": "#culture-timeline?event=flere" }
+          ]
+        },
+        {
+          "id": "escort/court",
+          "place": "Eä",
+          "label": "The library in use",
+          "locator": "Part 2 · Imperium · Approach to Groasnachek over the Labyrinth Prison",
+          "refs": [2],
+          "note": "Whatever else the drone can do, it can answer questions. It identifies the prison beneath the module and explains how the place where a prisoner enters reflects the offence.",
+          "links": [
+            { "label": "On Eä", "hash": "#culture-timeline?event=court" }
+          ]
+        },
+        {
+          "id": "escort/tent",
+          "place": "Groasnachek",
+          "label": "Outside the tent",
+          "locator": "Part 2 · Imperium · Ram’s game and the attack at the exit",
+          "refs": [2],
+          "note": "An attack interrupts the tournament. Za tells Gurgeh what happened to the attackers. Flere-Imsaho tries to explain its own conspicuously rapid flight.",
+          "links": [
+            { "label": "Outside the tent", "hash": "#culture-timeline?event=tent" }
+          ]
+        },
+        {
+          "id": "escort/liner",
+          "place": "Imperial liner",
+          "label": "Two passengers",
+          "locator": "Part 2 · Imperium · Departure from the shuttleport",
+          "refs": [2],
+          "note": "Both passengers must leave their familiar module behind. The little drone anticipates surveillance during the voyage and at the castle.",
+          "links": [
+            { "label": "The court departs", "hash": "#culture-timeline?event=liner" }
+          ]
+        },
+        {
+          "id": "escort/klaff",
+          "place": "Echronedal",
+          "label": "The prow of Klaff",
+          "locator": "Part 3 · Machina Ex Machina · Arrival in the Oxygen Season",
+          "refs": [3],
+          "note": "Gurgeh reaches Echronedal aboard a liner. The castle stands in the path of the approaching fire. Tradition puts the winner there when it passes.",
+          "links": [
+            { "label": "The prow of Klaff", "hash": "#culture-timeline?event=klaff" }
+          ]
+        },
+        {
+          "id": "escort/shot",
+          "place": "Castle Klaff",
+          "label": "A shot in the hall",
+          "locator": "Part 3 · Machina Ex Machina · The Board of Becoming and the pistol",
+          "refs": [3],
+          "note": "After a massacre in the hall Nicosar aims at Gurgeh. Gurgeh sees his own reflected face. It is the Emperor who falls across the board with a wound in his forehead.",
+          "links": [
+            { "label": "A shot in the hall", "hash": "#culture-timeline?event=shot" }
+          ]
+        },
+        {
+          "id": "escort/field",
+          "place": "The balcony",
+          "label": "The field holds",
+          "locator": "Part 3 · Machina Ex Machina · The fire and the explanation on the balcony",
+          "refs": [3],
+          "note": "A field shelters Gurgeh as fire sweeps through. The supposed library drone says the guards destroyed the water supply and that it personally raised the stakes with Nicosar.",
+          "links": [
+            { "label": "The field holds", "hash": "#culture-timeline?event=field" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The passage back",
+      "note": "The Emperor’s survivors stay on the Fire Planet. A module lifts two visitors out of Klaff, then comes back for other machines and equipment.",
+      "major": true,
+      "stops": ["Castle Klaff", "The balcony", "Echronedal", "Limiting Factor", "So Much For Subtlety", "Chiark", "Ikroh"],
+      "refs": [3, 4],
+      "visits": [
+        {
+          "id": "home/shot",
+          "place": "Castle Klaff",
+          "label": "End of play",
+          "locator": "Part 3 · Machina Ex Machina · The Board of Becoming and the pistol",
+          "refs": [3],
+          "note": "The position on the Board of Becoming has ceased to matter. Through the wreck of a room full of people the fire itself is now coming towards the player.",
+          "links": [
+            { "label": "A shot in the hall", "hash": "#culture-timeline?event=shot" }
+          ]
+        },
+        {
+          "id": "home/field",
+          "place": "The balcony",
+          "label": "A shield against the fire",
+          "locator": "Part 3 · Machina Ex Machina · The fire and the explanation on the balcony",
+          "refs": [3],
+          "note": "Gurgeh wakes among the ashes with his little Orbital bracelet still keeping time. Flere-Imsaho has kept him alive and unconscious until a module can come for them.",
+          "links": [
+            { "label": "The field holds", "hash": "#culture-timeline?event=field" }
+          ]
+        },
+        {
+          "id": "home/module",
+          "place": "Echronedal",
+          "label": "The pickup",
+          "locator": "Part 3 · Machina Ex Machina · The fire and the explanation on the balcony",
+          "refs": [3],
+          "note": "The ship passes overhead while braking and turning. The drone prefers a later flight from the balcony to the hazards of immediate displacement.",
+          "links": [
+            { "label": "The field holds", "hash": "#culture-timeline?event=field" }
+          ]
+        },
+        {
+          "id": "home/wait",
+          "place": "Limiting Factor",
+          "label": "Ten days to reconsider",
+          "locator": "Part 4 · The Passed Pawn · The inward passage across the Lesser Cloud",
+          "refs": [4],
+          "note": "Gurgeh wants to sleep on the way home. The ship gives him time to think. He plays no games and has almost nothing to say.",
+          "links": [
+            { "label": "So Much For Subtlety", "hash": "#culture-timeline?event=sleepers" }
+          ]
+        },
+        {
+          "id": "home/sleepers",
+          "place": "So Much For Subtlety",
+          "label": "So Much For Subtlety",
+          "locator": "Part 4 · The Passed Pawn · The inward passage across the Lesser Cloud",
+          "refs": [4],
+          "note": "The old warship carries a sleeping Gurgeh home with another GSV’s help. It wakes him two days short of Chiark. Ikroh is dark when he returns.",
+          "links": [
+            { "label": "So Much For Subtlety", "hash": "#culture-timeline?event=sleepers" }
+          ]
+        },
+        {
+          "id": "home/plaque",
+          "place": "Chiark",
+          "label": "An empty casing",
+          "locator": "Part 4 · The Passed Pawn · Yay, Chamlis and the plaque at Ikroh",
+          "refs": [4],
+          "note": "Home with his friends, Gurgeh finds Mawhrin-Skel’s lifeless casing mounted on the wall. He handles the object without discovering its most interesting feature.",
+          "links": [
+            { "label": "An empty casing", "hash": "#culture-timeline?event=plaque" }
+          ]
+        },
+        {
+          "id": "home/ash",
+          "place": "Ikroh",
+          "label": "Ash in a pocket",
+          "locator": "Part 4 · The Passed Pawn · The snowy balcony at Ikroh",
+          "refs": [4],
+          "note": "Looking up towards the Clouds, Gurgeh puts his hands in his pockets and finds ash from the Fire Planet in his jacket.",
+          "links": [
+            { "label": "Ash in a pocket", "hash": "#culture-timeline?event=ash" }
+          ]
+        }
+      ]
     }
   ]
 }

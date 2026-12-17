@@ -2,15 +2,235 @@
   "title": "Surface Detail",
   "sources": [
     "https://bingebooks.com/book/surface-detail",
-    "https://strangehorizons.com/wordpress/non-fiction/reviews/surface-detail-by-iain-m-banks/"
+    "https://strangehorizons.com/wordpress/non-fiction/reviews/surface-detail-by-iain-m-banks/",
+    "Iain M. Banks, Surface Detail (2010), Lededje’s recovery, Chayeleze’s manuscript, Quietus, the Disk and Veppers’s contracts; checked against an unofficial English transcription",
+    "Iain M. Banks, Surface Detail (2010), The assault on Espersium, the rescue from Hell, Dramatis Personae and Epilogue; checked against an unofficial English transcription"
   ],
-  "limits": "Lededje identifies the voices in the opening. Abigail Nussbaum’s review describes the transfer at death and the choice made in a new body.",
+  "limits": "Lededje sees the pursuers after hearing them. The lace gives a second body a history. On her return to Sichult the tattoo itself can act on her behalf.",
   "routes": [
     {
       "name": "The two voices",
-      "stops": ["Jasken", "Veppers", "The gantry", "Neural lace", "A new body"],
-      "refs": [0, 1],
-      "note": "Lededje identifies the voices in the opening. Abigail Nussbaum’s review describes the transfer at death and the choice made in a new body."
+      "stops": ["Jasken", "Veppers", "The gantry", "Neural lace", "Asked her name", "A finer pattern"],
+      "note": "Start at the height of the scenery, then follow the escape of a woman who cannot leave the theatre alive.",
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "first/first",
+          "place": "Jasken",
+          "label": "Jasken",
+          "locator": "Opening · Pursuit beside the painted canvas",
+          "note": "The man Lededje hears first will one day put a weapon in her hand. At this point what she needs from him is for him to look in the wrong place.",
+          "refs": [0]
+        },
+        {
+          "id": "first/second",
+          "place": "Veppers",
+          "label": "Veppers",
+          "locator": "Opening · Second voice in the fly tower",
+          "note": "Two men are looking for her. Recognizing the second voice gives Lededje a measure of how little safety a precarious hiding place can offer.",
+          "refs": [0]
+        },
+        {
+          "id": "first/gantry",
+          "place": "The gantry",
+          "label": "The gantry",
+          "locator": "Opening · Line of sight from the canvas",
+          "note": "Reconstruct the theatre from where she stands. The scenery affords a little cover, and at this height a glimpse of the gantry has to be taken looking down.",
+          "refs": [0]
+        },
+        {
+          "id": "first/lace",
+          "place": "Neural lace",
+          "label": "Neural lace",
+          "locator": "Nussbaum on the transfer to a Culture ship",
+          "note": "Follow the memories away from the theatre. A recipient able to give them a new setting will still have to ask for the name of the person to whom they belonged.",
+          "refs": [1]
+        },
+        {
+          "id": "first/sensia",
+          "place": "Asked her name",
+          "label": "Asked her name",
+          "locator": "Recovery · Sensia’s questions to a new arrival",
+          "note": "In the theatre Lededje could identify people on the strength of a few words. Her host has access to an entire personality and must still ask the most basic question.",
+          "refs": [2]
+        },
+        {
+          "id": "first/skin",
+          "place": "A finer pattern",
+          "label": "A finer pattern",
+          "locator": "Recovery · Lededje’s memory of her mother’s skin",
+          "note": "The patterns that proclaim an inherited obligation in public can bear examination at a much finer scale. It will matter what a restored body does and does not carry on its surface.",
+          "refs": [2]
+        }
+      ]
+    },
+    {
+      "name": "A matter for Quietus",
+      "stops": ["A new body", "Whose business?", "A partly burnt page", "A child’s toy"],
+      "note": "One reconstructed life attracts the attention of an agent responsible for the dead. Another life in a Hell becomes harder to reconstruct with every passing year.",
+      "refs": [1, 2],
+      "visits": [
+        {
+          "id": "home/home",
+          "place": "A new body",
+          "label": "A new body",
+          "locator": "Revention · The decision to return · Nussbaum on Lededje’s recovery",
+          "note": "The ship can supply the means of living safely far from the man who killed her. The danger of a second meeting will follow the woman’s choice of destination.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "home/yime",
+          "place": "Whose business?",
+          "label": "Whose business?",
+          "locator": "Quietus · Yime questions the ship about Special Circumstances",
+          "note": "A visitor’s reasons for going to Sichult may be perfectly plain. The reasons another organization might want to send somebody after her are much harder for its own agent to discern.",
+          "refs": [2]
+        },
+        {
+          "id": "home/charred",
+          "place": "A partly burnt page",
+          "label": "A partly burnt page",
+          "locator": "Hell · The Superior’s book of her life",
+          "note": "The record began with the possibility of preserving a self through punishment. It outlasts her ability to recognize in its pages the person she was when she first entered the Hell.",
+          "refs": [2]
+        },
+        {
+          "id": "home/doll",
+          "place": "A child’s toy",
+          "label": "A child’s toy",
+          "locator": "Wreck · Yime trapped against a wall",
+          "note": "Even a ship that knows exactly where to look may need small hands to reach its passenger. Here an old decision against recycling a plaything gives a damaged intelligence a voice.",
+          "refs": [2]
+        }
+      ]
+    },
+    {
+      "name": "Who gives the orders?",
+      "stops": ["A smiling avatar", "A hidden fleet", "A list of targets", "Who gets out?", "Transparent walls"],
+      "note": "Read two conversations about attacks alongside a moment in the life of someone whose world depends on the outcome.",
+      "refs": [2, 3],
+      "visits": [
+        {
+          "id": "fleetnews/fleetnews",
+          "place": "A smiling avatar",
+          "label": "A smiling avatar",
+          "locator": "The Disk · Demeisen and Lededje at the module screen",
+          "note": "The avatar can share information without communicating quite why it excites him. The passenger who hoped to settle a private score finds her transport has an appetite for battle.",
+          "refs": [2]
+        },
+        {
+          "id": "fleetnews/quar",
+          "place": "A hidden fleet",
+          "label": "A hidden fleet",
+          "locator": "The Disk · Quar receives orders near the contact facility",
+          "note": "One scheme to conceal responsibility concerns the attack on a ship. Keep it separate from the question of who wants the installations on Sichult destroyed.",
+          "refs": [2]
+        },
+        {
+          "id": "fleetnews/substrate",
+          "place": "A list of targets",
+          "label": "A list of targets",
+          "locator": "Espersium · Veppers describes the trackways to Bettlescroy",
+          "note": "Follow the direction of the order. The property owner can identify the biological computing material for the admiral precisely because he has been making money from it.",
+          "refs": [2]
+        },
+        {
+          "id": "fleetnews/costs",
+          "place": "Who gets out?",
+          "label": "Who gets out?",
+          "locator": "Espersium · Bettlescroy asks about people on the estate",
+          "note": "The economic calculation includes a replacement cost for the house and a supply of people to hire. His apparent weakness as a target is part of what makes the bargain attractive.",
+          "refs": [2]
+        },
+        {
+          "id": "fleetnews/pod",
+          "place": "Transparent walls",
+          "label": "Transparent walls",
+          "locator": "Hell · Chayeleze reaches out in the pod",
+          "note": "The change of surroundings supplies very little information about what has happened to the equipment running her world. Only a later account can establish what became of her.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "At the water maze",
+      "stops": ["From Jasken", "Through the water", "A stuck trigger", "A spiral of wire", "In Huen’s office"],
+      "note": "The gun changes hands twice. A much less conspicuous weapon has already changed bodies before the chase even begins.",
+      "refs": [3],
+      "visits": [
+        {
+          "id": "weapon/weapon",
+          "place": "From Jasken",
+          "label": "From Jasken",
+          "locator": "Sichult · The handover aboard the flier",
+          "note": "The first voice in the fly tower has become the source of an unexpected gift. Her first question about the gun concerns whether it will work at all.",
+          "refs": [3]
+        },
+        {
+          "id": "weapon/maze",
+          "place": "Through the water",
+          "label": "Through the water",
+          "locator": "Sichult · The crashed flier and the burning tree",
+          "note": "The estate owner knows the channels. For a while Lededje needs only to watch the light from the burning grounds to pick him out against it.",
+          "refs": [3]
+        },
+        {
+          "id": "weapon/frozen",
+          "place": "A stuck trigger",
+          "label": "A stuck trigger",
+          "locator": "Sichult · The knife and the gun at the reeds",
+          "note": "Return to the question Lededje asked when she took the weapon. What appears to be a fault in the gun will need explaining in terms of something much closer to the man holding it.",
+          "refs": [3]
+        },
+        {
+          "id": "weapon/wires",
+          "place": "A spiral of wire",
+          "label": "A spiral of wire",
+          "locator": "Sichult · Death of Veppers · The tattoo comes away",
+          "note": "The design that once made Lededje’s inherited status visible has acquired a counterpart capable of making decisions. Watch it return to the custody of a ship.",
+          "refs": [3]
+        },
+        {
+          "id": "weapon/transfer",
+          "place": "In Huen’s office",
+          "label": "In Huen’s office",
+          "locator": "Sichult · Demeisen explains the earlier transfer",
+          "note": "The explanation sends us back to a moment of contact. The separation of pursuer and pursued on the estate was never quite what it seemed.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Names to keep",
+      "stops": ["Under the trackways", "A Culture name", "A table is ready"],
+      "note": "Compare what the closing register says about Chayeleze and Lededje with the name spoken on the terrace in the Epilogue.",
+      "refs": [3],
+      "visits": [
+        {
+          "id": "residue/residue",
+          "place": "Under the trackways",
+          "label": "Under the trackways",
+          "locator": "Afterwards · Dramatis personae · Chayeleze Hifornsdaughter and Prin",
+          "note": "The performer of apparently endless duties in Hell has survived the campaign against the machinery. After gaining the possibility of leaving, she finds a role for herself within the Virtual.",
+          "refs": [3]
+        },
+        {
+          "id": "residue/full",
+          "place": "A Culture name",
+          "label": "A Culture name",
+          "locator": "Afterwards · Dramatis personae · Lededje’s entry",
+          "note": "A report on the rest of her life supplies a limit to the story of her return. The name she gives herself now retains the name of the estate she has left behind.",
+          "refs": [3]
+        },
+        {
+          "id": "residue/table",
+          "place": "A table is ready",
+          "label": "A table is ready",
+          "locator": "Epilogue · Vatueil watches the sun go down",
+          "note": "One last identification comes by ear. The narrator has already warned that even the name the man prefers to think of as his original was borrowed.",
+          "refs": [3]
+        }
+      ]
     }
   ]
 }

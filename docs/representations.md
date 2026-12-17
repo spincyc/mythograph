@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,170 events and 1583 links each have a locator and at least one source. The 77 genealogies have 2658 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5347 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,388 events and 1604 links each have a locator and at least one source. The 77 genealogies have 2658 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5347 indexed stops.
 
 <!-- /guide -->
 
@@ -128,10 +128,10 @@ The last column preserves additional visual questions for each work. Empty cells
 | Children of Earth and Sky | [warp · narrative · 66](../data/children-of-earth-and-sky-timeline/geography.json) | [31 / 4 / 22](../data/children-of-earth-and-sky-kin/geography.json) | [board · Who notices the wind first?](../data/children-of-earth-and-sky-wind/map.json) | — |
 | Children of Time | [warp · narrative · 35](../data/children-of-time-timeline/geography.json) | — | [board · What gets through?](../data/children-of-time-thresholds/map.json) | — |
 | Cryptonomicon | [chronicle · 90](../data/cryptonomicon-timeline/geography.json) | — | [itinerary · Two arrivals in Tokyo](../data/cryptonomicon-itinerary/map.json) | — |
-| The Culture · Borrowed names | [chronicle · 14](../data/culture-names-timeline/geography.json) | — | [board · Who answers?](../data/culture-names/map.json) | — |
-| The Culture · Watching and listening | [chronicle · 18](../data/culture-senses-timeline/geography.json) | — | [board · Second thoughts](../data/culture-senses/map.json) | — |
-| The Culture · Ships in conversation | [chronicle · 18](../data/culture-signals-timeline/geography.json) | — | [board · Who sent the all-clear?](../data/culture-signals/map.json) | — |
-| The Culture · Fellow travellers | [chronicle · 15](../data/culture-timeline/geography.json) | — | [board · Who takes whom?](../data/culture-companions/map.json) | — |
+| The Culture · Borrowed names | [chronicle · 55](../data/culture-names-timeline/geography.json) | — | [board · Who answers?](../data/culture-names/map.json) | — |
+| The Culture · Watching and listening | [chronicle · 65](../data/culture-senses-timeline/geography.json) | — | [board · Second thoughts](../data/culture-senses/map.json) | — |
+| The Culture · Ships in conversation | [chronicle · 62](../data/culture-signals-timeline/geography.json) | — | [board · Who sent the all-clear?](../data/culture-signals/map.json) | — |
+| The Culture · Fellow travellers | [chronicle · 56](../data/culture-timeline/geography.json) | — | [board · Who takes whom?](../data/culture-companions/map.json) | — |
 | The Dandelion Dynasty | [chronicle · 20](../data/dandelion-dynasty-timeline/geography.json) | [12 / 3 / 2](../data/dandelion-dynasty-kin/geography.json) | [board · Between the verses](../data/dandelion-dynasty-voices/map.json) | — |
 | Don Quixote | [chronicle · 107](../data/don-quixote-timeline/geography.json) | — | [itinerary · How long can a knight stay?](../data/don-quixote-itinerary/map.json) | — |
 | The Big U | [chronicle · 80](../data/early-novels-timeline/geography.json) | — | [board · Eight towers divided](../data/early-novels-towers/map.json) | — |
@@ -208,7 +208,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Home and the World | [chronicle · 36](../data/home-world-timeline/geography.json) | — | [board · Two sums of six thousand](../data/home-world/map.json) | — |
 | Les Liaisons dangereuses | [clock · 47](../data/liaisons-timeline/geography.json) | — | [board · Two letters exposed](../data/liaisons/map.json) | — |
 | The Thousand and One Nights | [clock · 50](../data/thousand-nights-timeline/geography.json) | — | [board · A wedding above a tray](../data/thousand-nights/map.json) | — |
-| The Culture · Linter’s choice | [chronicle · 11](../data/culture-earth-timeline/geography.json) | — | [board · The words Sma misses](../data/culture-earth/map.json) | — |
+| The Culture · Linter’s choice | [chronicle · 56](../data/culture-earth-timeline/geography.json) | — | [board · The words Sma misses](../data/culture-earth/map.json) | — |
 | Bear Head | [chronicle · 15](../data/dogs-of-war-bear-head-timeline/geography.json) | — | [board · Who gets a share?](../data/dogs-of-war-bear-head/map.json) | — |
 | Bee Speaker | [chronicle · 16](../data/dogs-of-war-bee-speaker-timeline/geography.json) | — | [board · Who sent help?](../data/dogs-of-war-bee-speaker/map.json) | — |
 | Dogs of War | [chronicle · 16](../data/dogs-of-war-timeline/geography.json) | — | [board · Who is the enemy?](../data/dogs-of-war/map.json) | — |

@@ -2,20 +2,296 @@
   "title": "Consider Phlebas",
   "sources": [
     "https://bingebooks.com/book/consider-phlebas",
-    "https://www.supersummary.com/consider-phlebas/prologue-interlude-1-summary/",
-    "https://en.wikipedia.org/wiki/Consider_Phlebas",
-    "https://www.supersummary.com/consider-phlebas/chapter-12-epilogue-summary/"
+    "Iain M. Banks, Consider Phlebas (1987), Chapters 1–3, Sorpen, Xoralundra’s cabin and the pirate pickup; checked against an unofficial English transcription",
+    "Iain M. Banks, Consider Phlebas (1987), Chapters 4–8, Marjoin, Vavatch and the escape from the GSV; checked against an unofficial English transcription",
+    "Iain M. Banks, Consider Phlebas (1987), Chapters 9–14, Schar’s World, the Command System and the stretcher; checked against an unofficial English transcription",
+    "Iain M. Banks, Consider Phlebas (1987), Dramatis personae and Epilogue, the refit and Foug’s question; checked against an unofficial English transcription"
   ],
-  "limits": "The prologue gives the fourth planet and the escape. Guides follow Horza from Sorpen to the station. Evacuation leaves open how long each survivor lives.",
+  "limits": "The numbered chapters identify stations and transfers. The last chapter leaves the Mind outside the ship. The appendix confirms the rescue and puts a limit on what the Mind can remember.",
   "routes": [
     {
       "name": "The price of retrieval",
       "stops": [
-        "One new Mind", "The hull breaks", "Fourth planet", "Horza’s orders", "A new recruit", "At the station",
-        "Balveda takes both"
+        "One new Mind", "The hull breaks", "Fourth planet", "A visitor to the cell", "Horza’s orders",
+        "A suit in space", "Kraiklyn’s terms", "The temple raid"
       ],
-      "refs": [0, 1, 2, 3],
-      "note": "The prologue gives the fourth planet and the escape. Guides follow Horza from Sorpen to the station. Evacuation leaves open how long each survivor lives."
+      "note": "The flight of one Mind brings the Idirans to Sorpen for an agent who knows the forbidden world. A different ship takes him to Marjoin.",
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "build/build",
+          "place": "One new Mind",
+          "label": "One new Mind",
+          "locator": "Prologue · Factory craft and its improvised product",
+          "note": "Start with two hulls and one new intelligence. The ship that can assemble other ships has a different job from the small craft that must now run.",
+          "refs": [0]
+        },
+        {
+          "id": "build/burst",
+          "place": "The hull breaks",
+          "label": "The hull breaks",
+          "locator": "Prologue · Warheads at the edge of the strand",
+          "note": "There is a price for carving a way through the blast. The enemy can reconstruct a route from the very pattern which made escape possible.",
+          "refs": [0]
+        },
+        {
+          "id": "build/escape",
+          "place": "Fourth planet",
+          "label": "Fourth planet",
+          "locator": "Prologue · Flight across the shells of energy",
+          "note": "The planet offers an unusual kind of shelter. Access to a Dra’Azon Planet of the Dead is a political problem even for the side that built this Mind.",
+          "refs": [0]
+        },
+        {
+          "id": "build/cell",
+          "place": "A visitor to the cell",
+          "label": "A visitor to the cell",
+          "locator": "Ch. 1 · Sorpen · The Minister and his guest",
+          "note": "Being recognized can be fatal in Horza’s trade. Remember the face that the woman from Special Circumstances sees here when the two next travel under false names.",
+          "refs": [1]
+        },
+        {
+          "id": "build/orders",
+          "place": "Horza’s orders",
+          "label": "Horza’s orders",
+          "locator": "Ch. 2 · Hand of God 137 · Xoralundra’s cabin",
+          "note": "The assignment depends on a previous stay. The former member of the Changer base knows how to approach a world which the belligerents cannot simply occupy.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "build/jettison",
+          "place": "A suit in space",
+          "label": "A suit in space",
+          "locator": "Ch. 2 · The attack on the light cruiser",
+          "note": "The Hand can launch him in time. It cannot decide who will find him first. A delay between ejection and retrieval puts the proposed mission at the mercy of a new captain.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "build/pickup",
+          "place": "Kraiklyn’s terms",
+          "label": "Kraiklyn’s terms",
+          "locator": "Ch. 3 · The pickup and the fight aboard Clear Air Turbulence",
+          "note": "The mission survives outside the command of the people who ordered it. To get anywhere near the fourth planet Horza will have to learn what this crew needs and how it flies.",
+          "refs": [1]
+        },
+        {
+          "id": "build/temple",
+          "place": "The temple raid",
+          "label": "The temple raid",
+          "locator": "Ch. 4 · Temple of Light · Marjoin · Flight through the jungle to the shuttle",
+          "note": "The mercenaries work from incomplete information about their target. Afterwards they can listen from orbit to a much better account than the one on which they risked their lives.",
+          "refs": [2]
+        }
+      ]
+    },
+    {
+      "name": "The last day of Vavatch",
+      "stops": [
+        "Evacuation signal", "Mipp’s shuttle", "The Eaters", "In darkness", "A game of Damage", "Smallbay 27492",
+        "A new recruit", "The ring breaks", "Gravant speaks"
+      ],
+      "note": "The pirate raid and the game of Damage put the ship into new hands just before the Orbital comes apart.",
+      "refs": [2],
+      "visits": [
+        {
+          "id": "alert/alert",
+          "place": "Evacuation signal",
+          "label": "Evacuation signal",
+          "locator": "Ch. 5 · Megaship · The warning at Vavatch",
+          "note": "Horza has used the journey from Marjoin to learn about the ship’s controls. Now a salvage venture takes him out of the vessel whose controls he needs.",
+          "refs": [2]
+        },
+        {
+          "id": "alert/ramp",
+          "place": "Mipp’s shuttle",
+          "label": "Mipp’s shuttle",
+          "locator": "Ch. 5 · Olmedreca · The rising ramp",
+          "note": "Watch the angle of the door. Stopping its motion gives one man a chance to pull himself inside. Turning the craft back for the man below is a different decision.",
+          "refs": [2]
+        },
+        {
+          "id": "alert/island",
+          "place": "The Eaters",
+          "label": "The Eaters",
+          "locator": "Ch. 6 · The beach · Fwi-Song and the captured shuttle",
+          "note": "The flight off the beach looks clumsy for good reason. The Changer has just disabled the very machine that knows how to fly the craft he needs.",
+          "refs": [2]
+        },
+        {
+          "id": "alert/hide",
+          "place": "In darkness",
+          "label": "In darkness",
+          "locator": "Interlude · The Mind surveys the Command System",
+          "note": "This account of the fugitive’s thoughts is especially precious in light of the appendix. A later interview with the repaired Mind could never retrieve this period.",
+          "refs": [2]
+        },
+        {
+          "id": "alert/damage",
+          "place": "A game of Damage",
+          "label": "A game of Damage",
+          "locator": "Ch. 7 · Evanauth · The broadcast and the auditorium",
+          "note": "The announcement does the work of a beacon. It tells a fugitive pilot where the captain is likely to spend his last hours on an intact Vavatch.",
+          "refs": [2]
+        },
+        {
+          "id": "alert/double",
+          "place": "Smallbay 27492",
+          "label": "Smallbay 27492",
+          "locator": "Ch. 7 · The port · The walk to Yalson’s cabin",
+          "note": "The corridor provides a test he has forgotten to rehearse. A lover does not have to see the face approaching her door to have an idea of who is coming.",
+          "refs": [2]
+        },
+        {
+          "id": "alert/recruit",
+          "place": "A new recruit",
+          "label": "A new recruit",
+          "locator": "Ch. 7 · The mess · Gravant, continued in chapter 8",
+          "note": "At the end of the game he had been looking for one man. The person waiting aboard the prize ship changes the meaning of that victory.",
+          "refs": [2]
+        },
+        {
+          "id": "alert/grid",
+          "place": "The ring breaks",
+          "label": "The ring breaks",
+          "locator": "Ch. 8 · The Ends of Invention · Flight from the bay",
+          "note": "Look back from outside and the island, the wreck and the gambling city all belong to a single doomed structure. No change of name can take the crew back there.",
+          "refs": [2]
+        },
+        {
+          "id": "alert/exposed",
+          "place": "Gravant speaks",
+          "label": "Gravant speaks",
+          "locator": "Ch. 8 · The mess after the destruction of Vavatch",
+          "note": "The wrong name in the mess completes the recognition begun by a familiar step. Horza now needs consent from people who know how he acquired the ship.",
+          "refs": [2]
+        }
+      ]
+    },
+    {
+      "name": "Under the ice",
+      "stops": [
+        "Back at the base",
+        "Station four",
+        "Four medjel",
+        "An occupied train",
+        "At the station",
+        "Quayanorl drives",
+        "A hatch blows",
+        "Fresh air",
+        "His own name",
+        "Balveda takes both",
+        "The medical kit",
+        "A gap in memory",
+        "Foug asks"
+      ],
+      "note": "Follow the Changers’ former colleague along the track, then leave the tunnels with Balveda. The appendix supplies the limits of the survivor’s memory.",
+      "refs": [3, 4],
+      "visits": [
+        {
+          "id": "base/base",
+          "place": "Back at the base",
+          "label": "Back at the base",
+          "locator": "Ch. 9 · Schar’s World · Crossing the Quiet Barrier and landing",
+          "note": "The principal advantage he brings to the mission has shrunk to knowledge of the place. His former companions will not be there to explain who else has gone below.",
+          "refs": [3]
+        },
+        {
+          "id": "base/four",
+          "place": "Station four",
+          "label": "Station four",
+          "locator": "Ch. 10 · Batholith · Briefing and descent to the repair station",
+          "note": "An underground defence designed to keep a government mobile has become a search problem. Even a complete inventory of trains would leave one station without one.",
+          "refs": [3]
+        },
+        {
+          "id": "base/five",
+          "place": "Four medjel",
+          "label": "Four medjel",
+          "locator": "Ch. 11 · Stations · The scars on the wall at five",
+          "note": "Their arrangement recalls the bodies above. Someone has had time to tend the dead. What the searchers need to know is where the survivors went.",
+          "refs": [3]
+        },
+        {
+          "id": "base/six",
+          "place": "An occupied train",
+          "label": "An occupied train",
+          "locator": "Ch. 11 · Stations · The light at six and the ambush",
+          "note": "An Idiran aboard the train can still reach the controls. The decision to leave that body behind will bring the wreckage of this encounter after the search party.",
+          "refs": [3]
+        },
+        {
+          "id": "base/station",
+          "place": "At the station",
+          "label": "At the station",
+          "locator": "Ch. 12 · Engines · Restoring power at seven",
+          "note": "Alongside the people working cameras and instruments, listen to the fugitive feeling vibrations. It has lost the use of the very senses its pursuers might most fear.",
+          "refs": [3]
+        },
+        {
+          "id": "base/engine",
+          "place": "Quayanorl drives",
+          "label": "Quayanorl drives",
+          "locator": "Ch. 12 · Engines · The train leaves station six",
+          "note": "Two trains are about to occupy the same stretch of track. The people at the powered controls have lost the view which could have given them time to act.",
+          "refs": [3]
+        },
+        {
+          "id": "base/crash",
+          "place": "A hatch blows",
+          "label": "A hatch blows",
+          "locator": "Ch. 13 · Terminus · The straight into station seven",
+          "note": "Separate the escape from the impact. The Mind is already outside when the trains collide. Unaha-Closp sees the wreck from cover near the ceiling.",
+          "refs": [3]
+        },
+        {
+          "id": "base/drone",
+          "place": "Fresh air",
+          "label": "Fresh air",
+          "locator": "Ch. 13 · Terminus · Unaha-Closp and the control room",
+          "note": "A change of rescuer begins well before the party reaches the surface. Balveda has to be kept alive herself before she can move the others.",
+          "refs": [3]
+        },
+        {
+          "id": "base/name",
+          "place": "His own name",
+          "label": "His own name",
+          "locator": "Ch. 13 · Terminus · Balveda’s answer after the fight",
+          "note": "Once the unwelcome visitor who could spoil a disguise, the woman from the cell is now the one who can tell Horza who he is.",
+          "refs": [3]
+        },
+        {
+          "id": "base/rescue",
+          "place": "Balveda takes both",
+          "label": "Balveda takes both",
+          "locator": "Ch. 14 · Consider Phlebas · Freight capsule and snowfield",
+          "note": "The rescue takes more than one trip. The Mind remains in the cold when the ring from Horza’s hand opens the lift. The appendix confirms that Balveda recovered it.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "base/kit",
+          "place": "The medical kit",
+          "label": "The medical kit",
+          "locator": "Ch. 14 · The hold of Clear Air Turbulence",
+          "note": "What matters here is a break in the intended sequence of tasks. The body on the stretcher claims attention first. An open lift has bought too little time.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "base/repair",
+          "place": "A gap in memory",
+          "label": "A gap in memory",
+          "locator": "Appendix · Dramatis personae · No More Mr Nice Guy",
+          "note": "The rescue is certified by the history at the back of the book. The rescued intelligence cannot supply the missing memories or describe Balveda on the snow.",
+          "refs": [4]
+        },
+        {
+          "id": "base/foug",
+          "place": "Foug asks",
+          "label": "Foug asks",
+          "locator": "Epilogue · A poet and the baggage drone in the Smallbay",
+          "note": "A family connection, an unusual name and a willingness to listen close the circuit. The narrator stops before giving the poet the account she asks for.",
+          "refs": [4]
+        }
+      ]
     }
   ]
 }

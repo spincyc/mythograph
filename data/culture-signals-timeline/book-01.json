@@ -1,16 +1,303 @@
 {
   "title": "Excession",
-  "sources": ["https://bingebooks.com/book/excession"],
-  "limits": "The x and o lines preserve the order of names. The replies suggest a direction for the exchange. No header proves the condition of the Mind.",
+  "sources": [
+    "https://bingebooks.com/book/excession",
+    "Iain M. Banks, Excession (1996), Chapter 1, Outside Context Problem, file 119 and the Elench drone; checked against an unofficial English transcription",
+    "Iain M. Banks, Excession (1996), Chapters 2–10, Phage Rock, the drone, Dajeil, Genar-Hofoen and the reserve fleet; checked against an unofficial English transcription",
+    "Iain M. Banks, Excession (1996), Chapters 11–12, the encounter at the Excession, and the closing first-person report; checked against an unofficial English transcription"
+  ],
+  "limits": "The x and o lines preserve the order of names. The replies suggest a direction for the exchange. No header proves the condition of the Mind. Ulver obtains additional records under a special clearance.",
   "routes": [
     {
       "name": "Five signals in a file",
+      "stops": ["File 119", "Broadcast", "Shorthand", "Anomaly", "Danger?", "All clear", "Subversion?", "A lie?"],
+      "note": "Read only the five reports inside the opening envelope before considering the competing diagnoses of the sender.",
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "file/file",
+          "place": "File 119",
+          "label": "File 119",
+          "locator": "Grey Area file n428857/119 · Opening pair of addresses",
+          "note": "File 119 supplies an occasion for reading an earlier sequence. The act of forwarding gives Grey Area access to the words without making Honest Mistake an eyewitness to the anomaly.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "file/broadcast",
+          "place": "Broadcast",
+          "label": "Broadcast",
+          "locator": "n428855/1446 · Signal 1, skein broadcast",
+          "note": "Start the count inside the file. A wide transmission can be short enough to serve as an alarm before anyone outside the scene has enough information to interpret it.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "file/short",
+          "place": "Shorthand",
+          "label": "Shorthand",
+          "locator": "n428855/1446 · Signal 2, swept beam",
+          "note": "The beam has narrowed. Keep the abbreviation as it stands here and compare it with the name spelled out in the next relay. The reader too must learn the notation.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "file/anomaly",
+          "place": "Anomaly",
+          "label": "Anomaly",
+          "locator": "n428855/1446 · Signal 3, relay",
+          "note": "For the first time in this sequence the addresses can be read without expanding initials. The later translation at Phage Rock supplies a useful check on the direction of communication.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "file/peril",
+          "place": "Danger?",
+          "label": "Danger?",
+          "locator": "n428855/1446 · Signal 4, tight beam",
+          "note": "The ship can take precautions while its estimate of the threat remains provisional. The next item will change the assessment more dramatically than the names in its heading.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "file/clear",
+          "place": "All clear",
+          "label": "All clear",
+          "locator": "n428855/1446 · Signal 5, public retraction",
+          "note": "An all-clear transmitted in public can coexist with a restricted communication. Stop at the end of this enclosure before deciding whether the last report settles the matter.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "file/subverted",
+          "place": "Subversion?",
+          "label": "Subversion?",
+          "locator": "File 119 · Grey Area after the relay",
+          "note": "For Grey Area the important question is who can still speak through this address. The existence of the signal alone cannot answer that question.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "file/lie",
+          "place": "A lie?",
+          "label": "A lie?",
+          "locator": "File 119 · Honest Mistake’s answer",
+          "note": "Honest Mistake can report another judgement without having made it independently. Follow the file to Phage Rock before treating the available record as complete.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "Carriers and clearances",
+      "stops": ["A ship taken", "A twin ejected", "Two cores", "Making repairers", "Clearance granted", "Restricted notice"],
+      "note": "A displaced drone inspects its memories. At Phage Rock a security check opens another version of the record.",
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "seized/seized",
+          "place": "A ship taken",
+          "label": "A ship taken",
+          "locator": "Elench ship · Companionway after the file",
+          "note": "The transition is abrupt. The novel supplies another case in which control of a carrier and survival of an individual intelligence can come apart.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "seized/twin",
+          "place": "A twin ejected",
+          "label": "A twin ejected",
+          "locator": "Displacer · The captor’s account of the twin",
+          "note": "The captor has an interest in what its prisoner believes. The next chapter offers a way to test part of this account from inside a different machine.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "seized/cores",
+          "place": "Two cores",
+          "label": "Two cores",
+          "locator": "Ch. 2 · Not Invented Here · The drifting drone’s self-inspection",
+          "note": "A gap in memory is a diagnostic clue. Read the evidence of a recently fired weapon against what this mind can remember doing in the body it occupies.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "seized/repairers",
+          "place": "Making repairers",
+          "label": "Making repairers",
+          "locator": "Ch. 3 · Uninvited Guests · The stranded machine’s calculations",
+          "note": "The stakes of the transfer become clearer. Saving a state of mind in a working core has delivered a message to a carrier which cannot immediately transmit it.",
+          "refs": [2]
+        },
+        {
+          "id": "seized/unlock",
+          "place": "Clearance granted",
+          "label": "Clearance granted",
+          "locator": "Ch. 3 · Uninvited Guests · Phage Rock · Ulver and Churt Lyne at the screen",
+          "note": "Here is a sixth item in another presentation of the sequence. Nothing has been added to the five Honest Mistake forwarded in the opening file.",
+          "refs": [2]
+        },
+        {
+          "id": "seized/sixth",
+          "place": "Restricted notice",
+          "label": "Restricted notice",
+          "locator": "Ch. 3 · Uninvited Guests · Tracked copy 4 · M32 notice to Ethics Gradient",
+          "note": "The private warning complicates the public retraction. A favourable report from the sender about the sender is still evidence of a different kind from an external inspection.",
+          "refs": [2]
+        }
+      ]
+    },
+    {
+      "name": "The reserve at Pittance",
+      "stops": ["Pittance", "Overdue", "Why Pittance?", "A sudden cargo", "A store taken"],
+      "note": "A missed check-in, a diverted ship and the loss of a store give the intelligence services different reasons for alarm.",
+      "refs": [2],
+      "visits": [
+        {
+          "id": "store/store",
+          "place": "Pittance",
+          "label": "Pittance",
+          "locator": "Ch. 4 · Dependency Principle · Gestra Ishmethit’s watch",
+          "note": "Before anyone issues an order to these ships, look at the routine that keeps them ready. The person closest to the arsenal has remarkably little to do.",
+          "refs": [2]
+        },
+        {
+          "id": "store/absence",
+          "place": "Overdue",
+          "label": "Overdue",
+          "locator": "Ch. 5 · Kiss the Blade · Break Even and the Elench reporting interval",
+          "note": "An absent transmission changes the courses of ships that still have no sight of their missing companion. A planned interval for reporting has become a source of evidence.",
+          "refs": [2]
+        },
+        {
+          "id": "store/why",
+          "place": "Why Pittance?",
+          "label": "Why Pittance?",
+          "locator": "Ch. 6 · Pittance · The exchange about a diversion to the store",
+          "note": "The speakers are working backwards from a peculiar choice of destination. The store can be a practical precaution and a clue to the ambitions of its designers at once.",
+          "refs": [2]
+        },
+        {
+          "id": "store/discharge",
+          "place": "A sudden cargo",
+          "label": "A sudden cargo",
+          "locator": "Ch. 7 · Tier · Yawning Angel at the Orbital",
+          "note": "For the crew receiving the cargo the change is a logistical emergency. For the departing ship the same transfer releases it for a quite different kind of work.",
+          "refs": [2]
+        },
+        {
+          "id": "store/betrayal",
+          "place": "A store taken",
+          "label": "A store taken",
+          "locator": "Ch. 8 · Killing Time · Killing Time’s deduction after the fall of Pittance",
+          "note": "Access to a Culture arsenal is a problem of authentication as well as force. Later the awakened ships will be able to produce records of the signals which persuaded them.",
+          "refs": [2]
+        }
+      ]
+    },
+    {
+      "name": "Obligations aboard",
+      "stops": ["Mutualling", "An accident at sea?", "A false muster", "A compulsory visit", "A last simulation"],
+      "note": "The interrupted pregnancy and the pressure on Genar-Hofoen bring a dispute between former lovers into the last moments before contact.",
+      "refs": [2, 3],
+      "visits": [
+        {
+          "id": "partners/partners",
+          "place": "Mutualling",
+          "label": "Mutualling",
+          "locator": "Ch. 9 · Unacceptable Behaviour · Byr recalls meeting Dajeil on Recent Convert",
+          "note": "The narrated past helps explain why the errand to a particular ship is personally dangerous for the envoy. The promise concerns two pregnancies.",
+          "refs": [2]
+        },
+        {
+          "id": "partners/wound",
+          "place": "An accident at sea?",
+          "label": "An accident at sea?",
+          "locator": "Ch. 9 · Unacceptable Behaviour · Telaturier · The explanation sent to Contact",
+          "note": "Keep Byr’s explanation to Contact distinct from the event the narrative has just disclosed. Even Byr cannot say exactly what Dajeil meant to do.",
+          "refs": [2]
+        },
+        {
+          "id": "partners/muster",
+          "place": "A false muster",
+          "label": "A false muster",
+          "locator": "Ch. 10 · Heavy Messing · Attitude Adjuster under attack",
+          "note": "The Mind both justifies and doubts its own decision. The prospect of being persuaded by other ships haunts the very intelligence that helped deceive the reserve fleet.",
+          "refs": [2]
+        },
+        {
+          "id": "partners/avatar",
+          "place": "A compulsory visit",
+          "label": "A compulsory visit",
+          "locator": "Ch. 10 · Heavy Messing · Amorphia speaks to Genar-Hofoen",
+          "note": "A vessel claiming a stake in reconciliation is prepared to exercise coercion. Byr has to consider what may happen to the ship if he refuses to see her.",
+          "refs": [2]
+        },
+        {
+          "id": "partners/consent",
+          "place": "A last simulation",
+          "label": "A last simulation",
+          "locator": "Ch. 11 · Regarding Gravious · Amorphia aboard Jaundiced Outlook",
+          "note": "Here, as in the small Elench machine, a copy would travel independently of a threatened body. Deciding who can give permission for one is another matter.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "What passes through",
       "stops": [
-        "File 119", "Broadcast", "Shorthand", "Anomaly", "Danger?", "All clear", "Subversion?", "A lie?",
-        "A ship taken", "A twin ejected"
+        "A Mind sent ahead", "The front recedes", "Orders preserved", "Onceman", "Three voices", "A beach for Ren",
+        "A name requested"
       ],
-      "refs": [0],
-      "note": "The x and o lines preserve the order of names. The replies suggest a direction for the exchange. No header proves the condition of the Mind."
+      "note": "Watch for the direction of travel of each mind-state. Three ships exchange impressions before the closing voice requests a name.",
+      "refs": [3],
+      "visits": [
+        {
+          "id": "offer/offer",
+          "place": "A Mind sent ahead",
+          "label": "A Mind sent ahead",
+          "locator": "Ch. 11 · Regarding Gravious · The signal into the advancing front",
+          "note": "A signal prepared to preserve a life is sent towards the very thing about to destroy it. The destination reverses the logic of an ordinary distress call.",
+          "refs": [3]
+        },
+        {
+          "id": "offer/reverse",
+          "place": "The front recedes",
+          "label": "The front recedes",
+          "locator": "Ch. 11 · Regarding Gravious · The apology and the reversing waves",
+          "note": "The shift of attention between avatar and ship ties two events together in time. Causation is another question, even for the Mind which made the gesture.",
+          "refs": [3]
+        },
+        {
+          "id": "offer/logs",
+          "place": "Orders preserved",
+          "label": "Orders preserved",
+          "locator": "Ch. 11 · Regarding Gravious · Surrender report · The records attached by Sleeper Service",
+          "note": "Compare these attachments with file 119. Each additional recipient can now inspect what the reserve ships received, including the very material that had misled them.",
+          "refs": [3]
+        },
+        {
+          "id": "offer/racket",
+          "place": "Onceman",
+          "label": "Onceman",
+          "locator": "Ch. 12 · Faring Well · I · Fivetide on the court",
+          "note": "The name is recognizable across another change of body. The joke works because the friendship can survive a transformation on this scale.",
+          "refs": [3]
+        },
+        {
+          "id": "offer/view",
+          "place": "Three voices",
+          "label": "Three voices",
+          "locator": "Ch. 12 · Faring Well · V · Grey Area, Peace Makes Plenty and Break Even",
+          "note": "Follow the initials out of the file. A reader who began with a second-hand account now speaks from a place the others cannot see.",
+          "refs": [3]
+        },
+        {
+          "id": "offer/ren",
+          "place": "A beach for Ren",
+          "label": "A beach for Ren",
+          "locator": "Ch. 12 · Faring Well · VI · The remade shore and the next destination",
+          "note": "Gestra is present as an image and Zreyn Tramow has been woken from Storage. The four passengers owe their proximity to very different forms of preservation.",
+          "refs": [3]
+        },
+        {
+          "id": "offer/endname",
+          "place": "A name requested",
+          "label": "A name requested",
+          "locator": "Epilogue · The last unpunctuated first-person account",
+          "note": "The last act of identification comes from the other side of the encounter. Even here places in the account resist translation. No Culture correspondent has the final word.",
+          "refs": [3]
+        }
+      ]
     }
   ]
 }

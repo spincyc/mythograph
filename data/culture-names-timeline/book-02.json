@@ -2,21 +2,261 @@
   "title": "Inversions",
   "sources": [
     "https://www.bookbrowse.com/excerpts/index.cfm/book_number/306/page_number/1/inversions",
-    "https://en.wikipedia.org/wiki/Inversions_(novel)",
+    "Iain M. Banks, Inversions (1998), The Doctor chapters, the journal, Nolieti’s body and the last summons; checked against an unofficial English transcription",
     "https://amazingstories.com/2014/02/inversions/",
-    "https://www.reddit.com/r/TheCulture/comments/1nxe8bn",
-    "https://www.reddit.com/r/TheCulture/comments/1wogane/inversions_was_fine_spoilers/"
+    "Iain M. Banks, Inversions (1998), The Bodyguard chapters, UrLeyn’s household and the Lavishia tales; checked against an unofficial English transcription",
+    "Iain M. Banks, Inversions (1998), The closing accounts of Perrund, Vosill’s departure and Oelph’s Epilogue; checked against an unofficial English transcription"
   ],
-  "limits": "The candle and the locked journal belong to chapter one. A review describes the second court. The proposed matches with the cousins come from readers.",
+  "limits": "Oelph marks some of his information as second-hand. DeWar’s tales give a model of disagreement. How closely the two children in his tales resemble the adults remains a question for the reader.",
   "routes": [
     {
       "name": "Oelph’s reach",
       "stops": [
-        "From the workshop", "In the dark", "The moving chain", "A transcript?", "DeWar", "One child?",
-        "Both cousins?"
+        "From the workshop", "In the dark", "The moving chain", "A poker tested", "DeWar", "A sick child",
+        "An ambassador"
       ],
-      "refs": [0, 1, 2, 3, 4],
-      "note": "The candle and the locked journal belong to chapter one. A review describes the second court. The proposed matches with the cousins come from readers."
+      "note": "The apprentice’s duties extend from the workshop to the court. In another country the bodyguard has his own reasons to question visitors.",
+      "refs": [0, 1, 2, 3],
+      "visits": [
+        {
+          "id": "call/call",
+          "place": "From the workshop",
+          "label": "From the workshop",
+          "locator": "Chapter 1 · Third day of planting season",
+          "note": "The report is a form of service. The apprentice is expected to obey his mistress in the workshop and satisfy a different authority when describing her conduct.",
+          "refs": [0]
+        },
+        {
+          "id": "call/candle",
+          "place": "In the dark",
+          "label": "In the dark",
+          "locator": "Chapter 1 · Furniture and candle in the study",
+          "note": "He can reconstruct the room from habit until a piece of furniture is out of place. The same confidence in memory will cause him difficulty in the questioning chamber.",
+          "refs": [0]
+        },
+        {
+          "id": "call/lock",
+          "place": "The moving chain",
+          "label": "The moving chain",
+          "locator": "Chapter 1 · Vosill’s locked journal",
+          "note": "The motion proves that something has just disturbed the chain. Oelph can offer a guess about the language. He cannot yet transcribe the conversation that will appear in a later chapter.",
+          "refs": [0]
+        },
+        {
+          "id": "call/poker",
+          "place": "A poker tested",
+          "label": "A poker tested",
+          "locator": "Ch. 1 · The Doctor · Nolieti’s chamber",
+          "note": "The chamber is introduced as a place where the court wants expert assistance. Later its staff will be in a position to exercise that expertise on her.",
+          "refs": [1]
+        },
+        {
+          "id": "call/dewar",
+          "place": "DeWar",
+          "label": "DeWar",
+          "locator": "Ch. 2 · The Bodyguard · The Protector’s household in Tassasen",
+          "note": "The second household supplies a different position from which to study power. Nearness to a ruler can mean guarding a body against every possible intrusion.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "call/child",
+          "place": "A sick child",
+          "label": "A sick child",
+          "locator": "Ch. 3 · The Doctor · A visit away from court",
+          "note": "Being able to list the places where she goes does not give the spy an uninterrupted view of what she does there. An errand can create a blind spot.",
+          "refs": [1]
+        },
+        {
+          "id": "call/envoy",
+          "place": "An ambassador",
+          "label": "An ambassador",
+          "locator": "Ch. 4 · The Bodyguard · The forbidden search",
+          "note": "The question of privilege survives the violence. DeWar immediately thinks of the possibility that a second assailant is relying on the defenders relaxing their watch.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Documents and fables",
+      "stops": [
+        "A transcript?", "Flying by right", "Sechroom and Hiliti", "Nolieti’s wound", "Unoure’s cell",
+        "Other papers", "Walen on the table"
+      ],
+      "note": "Oelph names two different sources for his insertions. DeWar gives his audience more than one story about the same pair of cousins.",
+      "refs": [1, 3],
+      "visits": [
+        {
+          "id": "transcript/transcript",
+          "place": "A transcript?",
+          "label": "A transcript?",
+          "locator": "Ch. 7 · The Doctor · Adlain and Walen · Oelph’s editorial note",
+          "note": "His claim to have copied a text is distinct from proof of how Vosill could have recorded this conversation. Even his own version has been edited for a reader.",
+          "refs": [1]
+        },
+        {
+          "id": "transcript/flight",
+          "place": "Flying by right",
+          "label": "Flying by right",
+          "locator": "Ch. 8 · The Bodyguard · Perrund asks for more of Lavishia",
+          "note": "Listen for the changing audience. A detail supplied in conversation with a woman of the household will belong to the same world as the sick boy’s bedside entertainment.",
+          "refs": [3]
+        },
+        {
+          "id": "transcript/cousins",
+          "place": "Sechroom and Hiliti",
+          "label": "Sechroom and Hiliti",
+          "locator": "Ch. 10 · The Bodyguard · DeWar at Lattens’ bedside",
+          "note": "The listeners know enough to interrupt. A rescuer who needs to be rescued makes a pointed subject for the man whose profession requires him to act first.",
+          "refs": [3]
+        },
+        {
+          "id": "transcript/slab",
+          "place": "Nolieti’s wound",
+          "label": "Nolieti’s wound",
+          "locator": "Ch. 11 · The Doctor · The examination at Yvenir",
+          "note": "The same marks can support incompatible reconstructions as soon as an examiner supplies a missing piece of furniture. The argument is taking place before the accused can speak.",
+          "refs": [1]
+        },
+        {
+          "id": "transcript/cellknife",
+          "place": "Unoure’s cell",
+          "label": "Unoure’s cell",
+          "locator": "Ch. 11 · The Doctor · The report of the guard",
+          "note": "The report describes a means by which a bound prisoner could have died. It offers the court a closed case while leaving the apprentice and his reader reasons for doubt.",
+          "refs": [1]
+        },
+        {
+          "id": "transcript/papers",
+          "place": "Other papers",
+          "label": "Other papers",
+          "locator": "Ch. 11 · The Doctor · Oelph on his second insertion",
+          "note": "Oelph’s notes about editing are evidence in their own right. The two documents have different origins even if he wants them to sound as though they belong to one story.",
+          "refs": [1]
+        },
+        {
+          "id": "transcript/walen",
+          "place": "Walen on the table",
+          "label": "Walen on the table",
+          "locator": "Ch. 15 · The Doctor · The second examination",
+          "note": "A physician can be of use to the court even after there is no possibility of healing. The death of a man who sought to discredit her also makes neutrality difficult.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "A tale of two departures",
+      "stops": ["The missionary", "One child?", "Both cousins?", "The letter to the front"],
+      "note": "DeWar leaves two possible identifications open. The courts have more immediate reasons to attend to surprising news.",
+      "refs": [3],
+      "visits": [
+        {
+          "id": "missionary/missionary",
+          "place": "The missionary",
+          "label": "The missionary",
+          "locator": "Ch. 16 · The Bodyguard · The story continued for Lattens",
+          "note": "Two incidents involving water give the friends different chances to help each other. The risk of intervention is present inside the fable before it becomes an argument about the adults.",
+          "refs": [3]
+        },
+        {
+          "id": "missionary/cousin",
+          "place": "One child?",
+          "label": "One child?",
+          "locator": "Ch. 16 · The Bodyguard · Hiliti’s departure · A reading of DeWar",
+          "note": "A storyteller can know the feelings of the boy in the story for more than one reason. Keep this possibility open even if the identity of his companion remains unresolved.",
+          "refs": [3]
+        },
+        {
+          "id": "missionary/vosill",
+          "place": "Both cousins?",
+          "label": "Both cousins?",
+          "locator": "Ch. 16 · The Bodyguard · Sechroom’s destination · The question about Haspidus",
+          "note": "This reading uses a geographical clue and the Doctor’s inclination to intervene. Neither Oelph’s journal report nor DeWar’s answer gives an explicit genealogy.",
+          "refs": [3]
+        },
+        {
+          "id": "missionary/message",
+          "place": "The letter to the front",
+          "label": "The letter to the front",
+          "locator": "Ch. 18 · The Bodyguard · News of Lattens’ illness",
+          "note": "A warning about the body of a child can move the commander of an army. For Lattens the message is a reason to feel responsible for something far outside his sickroom.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Who got out alive?",
+      "stops": [
+        "Bonds untied", "An answer in private", "A last request", "The comforter", "Perrund’s account",
+        "An old man revises", "A locked cabin", "Two endings"
+      ],
+      "note": "Follow a missing interval in the questioning chamber and the last encounter by the fountain to Oelph’s conflicting endings.",
+      "refs": [1, 4],
+      "visits": [
+        {
+          "id": "bonds/bonds",
+          "place": "Bonds untied",
+          "label": "Bonds untied",
+          "locator": "Ch. 21 · The Doctor · Haspide · Ralinge’s chamber",
+          "note": "The gap between the last threat and the first sight of her bending over him will occupy the old physician for decades. The implements he can see do not explain the speed of events.",
+          "refs": [1]
+        },
+        {
+          "id": "bonds/explanation",
+          "place": "An answer in private",
+          "label": "An answer in private",
+          "locator": "Ch. 23 · The Doctor · The locked doors beyond the workshop",
+          "note": "The journal was once the object he wished he could open. Now his mistress gives him a direct answer that is no easier to verify than the contents of its locked pages.",
+          "refs": [4]
+        },
+        {
+          "id": "bonds/quay",
+          "place": "A last request",
+          "label": "A last request",
+          "locator": "Ch. 23 · The Doctor · The farewell at the quay",
+          "note": "The chapter frames a parting with a return to earlier events. His willingness to report his own embarrassment helps explain how the spy became a devoted apprentice.",
+          "refs": [4]
+        },
+        {
+          "id": "bonds/cloth",
+          "place": "The comforter",
+          "label": "The comforter",
+          "locator": "Ch. 24 · The Bodyguard · Lattens’ room · DeWar confronts the nurse",
+          "note": "The boy is alive at this visit. Remember the pulse when Perrund describes the message she took to the Protector. The truth of the news matters separately from what he believed.",
+          "refs": [4]
+        },
+        {
+          "id": "bonds/perrund",
+          "place": "Perrund’s account",
+          "label": "Perrund’s account",
+          "locator": "Ch. 24 · The Bodyguard · The sword at the fountain",
+          "note": "The person he was charged to protect is already dead. His last act in this version of the scene is to preserve the life of the woman who says she killed him.",
+          "refs": [4]
+        },
+        {
+          "id": "bonds/doubts",
+          "place": "An old man revises",
+          "label": "An old man revises",
+          "locator": "Epilogue · The chamber reconsidered",
+          "note": "His professional achievements do not make him a more certain observer of that vanished instant. The investigator is now some of the best evidence for the limits of an investigation.",
+          "refs": [4]
+        },
+        {
+          "id": "bonds/cabin",
+          "place": "A locked cabin",
+          "label": "A locked cabin",
+          "locator": "Epilogue · The report from the voyage",
+          "note": "The difficulty of gaining entry echoes the first chapter. Her absence can be reported much more confidently than the means by which she might have left.",
+          "refs": [4]
+        },
+        {
+          "id": "bonds/versions",
+          "place": "Two endings",
+          "label": "Two endings",
+          "locator": "Epilogue · The three-act play and the purported memoir",
+          "note": "Even the source of half the book depends on whether its supposed author survived the scene just read. Oelph prints the alternatives without a means to settle the question.",
+          "refs": [4]
+        }
+      ]
     }
   ]
 }

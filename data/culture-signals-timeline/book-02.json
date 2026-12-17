@@ -2,18 +2,309 @@
   "title": "The Hydrogen Sonata",
   "sources": [
     "https://bingebooks.com/book/the-hydrogen-sonata",
-    "https://www.kirkusreviews.com/book-reviews/iain-m-banks/hydrogen-sonata/?page=11"
+    "Iain M. Banks, The Hydrogen Sonata (2012), Opening, Ablate and the score on Xown; checked against an unofficial English transcription",
+    "https://www.kirkusreviews.com/book-reviews/iain-m-banks/hydrogen-sonata/?page=11",
+    "Iain M. Banks, The Hydrogen Sonata (2012), Cossont’s search, the stored mind-state and QiRia’s testimony; checked against an unofficial English transcription",
+    "Iain M. Banks, The Hydrogen Sonata (2012), The Subliming and the last performance on Xown; checked against an unofficial English transcription"
   ],
-  "limits": "The envoy interprets a scan at Ablate. The guest never speaks independently. The later search follows Kirkus.",
+  "limits": "The first interpretation at Ablate belongs to the envoy. Later testimony concerning the Book of Truth has to survive a chain of copies, intermediaries and omissions.",
   "routes": [
     {
       "name": "A guest under cover",
       "stops": [
         "Two ships", "A world cut up", "A guest aboard", "What message?", "The scan", "A confession?",
-        "Envoy destroyed", "A search for QiRia"
+        "Envoy destroyed"
       ],
+      "note": "Read the two losses at Ablate separately. The envoy can only guess the significance of the passenger after the scan.",
       "refs": [0, 1],
-      "note": "The envoy interprets a scan at Ablate. The guest never speaks independently. The later search follows Kirkus."
+      "visits": [
+        {
+          "id": "meeting/meeting",
+          "place": "Two ships",
+          "label": "Two ships",
+          "locator": "Opening · Ships in the blast shadow",
+          "note": "Two interlocutors share a shelter from the blast. The narrator interrupts the approach to explain why this small region can still accommodate a meeting.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "meeting/planet",
+          "place": "A world cut up",
+          "label": "A world cut up",
+          "locator": "Opening · The surviving fragment",
+          "note": "Do not date the attack on the visitor by the age of the rock. The dome and the remnant have separate histories even before the shooting begins.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "meeting/hail",
+          "place": "A guest aboard",
+          "label": "A guest aboard",
+          "locator": "Ablate · Hail to 8*Churkun and exchange with the captain",
+          "note": "Distinguish the Gzilt ship from a captain in a virtual crew. The question of which being speaks for the vessel becomes acute as the visitor tries to establish standing.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "meeting/shield",
+          "place": "What message?",
+          "label": "What message?",
+          "locator": "Exchange · Shielding and the carrier’s challenge",
+          "note": "The repeated demand for access has teeth. The visitor complains of containment around its communications and interference with its engines when it tries to leave.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "meeting/scan",
+          "place": "The scan",
+          "label": "The scan",
+          "locator": "Exchange · Inspection of the passenger",
+          "note": "The visitor bargains for the right to signal and depart. The inspection comes after assent on those terms, while the more powerful vessel still controls the encounter.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "meeting/confession",
+          "place": "A confession?",
+          "label": "A confession?",
+          "locator": "Exchange · The visitor’s reading of the scan",
+          "note": "A report that sounded ceremonial at first contact can sound incriminating after an inspection. The voice drawing that inference has just learned what its passenger carries.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "meeting/loss",
+          "place": "Envoy destroyed",
+          "label": "Envoy destroyed",
+          "locator": "Ablate · Attack over the crater facility",
+          "note": "Fire goes straight through into the remnant. The dome which marked an oddly empty reception site becomes debris at the very edge of the shadow.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "A very old question",
+      "stops": [
+        "Two more arms", "Staying behind", "A search for QiRia", "A planted text?", "Preferred partner",
+        "Tefwe’s terms", "A bedside voice", "A backdated claim", "Memory in the eyes"
+      ],
+      "note": "Follow the musician to her commission, then compare two ways of asking someone about an event ten millennia past.",
+      "refs": [1, 2, 3],
+      "visits": [
+        {
+          "id": "arms/arms",
+          "place": "Two more arms",
+          "label": "Two more arms",
+          "locator": "Xown · Girdlecity · Cossont tuning the elevenstring",
+          "note": "Even the name understates the difficulty. Hidden resonating strings add to the eleven the player can reach from outside. Wind is a potential collaborator of its own.",
+          "refs": [1]
+        },
+        {
+          "id": "arms/family",
+          "place": "Staying behind",
+          "label": "Staying behind",
+          "locator": "Xown · The nearly empty city · A family with a child",
+          "note": "Keep the family in view as a possibility for the last chapter. Their plans imply that even an astonishingly successful collective departure will leave someone on Xown.",
+          "refs": [1]
+        },
+        {
+          "id": "arms/search",
+          "place": "A search for QiRia",
+          "label": "A search for QiRia",
+          "locator": "Briefing · General Reikl’s request to Lieutenant Commander Cossont",
+          "note": "The musician has military standing and little faith in her own fighting ability. Protection will come first from an assigned machine and then from an unlikely ally.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "arms/allegation",
+          "place": "A planted text?",
+          "label": "A planted text?",
+          "locator": "Briefing · Reikl on the Zihdren faction",
+          "note": "Her explanation fits what the envoy feared. The question has moved from what a scan can reveal to what evidence could possibly survive from the time the text was planted.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "arms/ronte",
+          "place": "Preferred partner",
+          "label": "Preferred partner",
+          "locator": "Committee · Quvarond’s announcement before the Liseiden delegation",
+          "note": "Here the approach of the Subliming is an economic opportunity. Presence at the farewell and privileged access to what will be left behind are separate prizes.",
+          "refs": [3]
+        },
+        {
+          "id": "arms/tefwe",
+          "place": "Tefwe’s terms",
+          "label": "Tefwe’s terms",
+          "locator": "The search · The YC and the lead on Dibaldipen Orbital",
+          "note": "There is a way to search a galaxy at short notice. The cost is uncertainty about who will have a say when several people with the same past have acquired different futures.",
+          "refs": [3]
+        },
+        {
+          "id": "arms/cube",
+          "place": "A bedside voice",
+          "label": "A bedside voice",
+          "locator": "The search · Cossont’s second conversation with the grey cube",
+          "note": "Living through an event does not guarantee a useful account of it. The practical problem is whether the part of his life the inquiry needs has survived the copying.",
+          "refs": [3]
+        },
+        {
+          "id": "arms/recoup",
+          "place": "A backdated claim",
+          "label": "A backdated claim",
+          "locator": "The search · Berdle and Parinherm · The recoupments office",
+          "note": "The advantage of arriving with an avatar extends beyond physical protection. The person who can speak in Cossont’s ear can also arrange what another person reads on a screen.",
+          "refs": [3]
+        },
+        {
+          "id": "arms/eyes",
+          "place": "Memory in the eyes",
+          "label": "Memory in the eyes",
+          "locator": "The search · The cube on the pillow · Ximenyr’s operation",
+          "note": "For the intelligence in the cube the actions of a more recent self are news. Ximenyr on Xown offers a way to recover the organs. The information is another question.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "A pair of eyes",
+      "stops": ["Forces offered", "Water maze", "A shouted route", "Two green orbs"],
+      "note": "A military pursuit through an airborne pleasure palace ends with a fragile container in the hands of a musician.",
+      "refs": [3],
+      "visits": [
+        {
+          "id": "platoons/platoons",
+          "place": "Forces offered",
+          "label": "Forces offered",
+          "locator": "Ch. 21 · S −2 · The captain of 8*Churkun and Agansu",
+          "note": "The order of magnitude matters. The musician’s replacement arms and a small party of protectors have drawn the attention of a force equipped to fight a military engagement.",
+          "refs": [3]
+        },
+        {
+          "id": "platoons/tank",
+          "place": "Water maze",
+          "label": "Water maze",
+          "locator": "Ch. 22 · Equatorial 353 · Ximenyr’s pool",
+          "note": "The same tank looks like entertainment to a guest and a trap to a body that cannot plausibly float. Even compensating with a field could betray a presence.",
+          "refs": [3]
+        },
+        {
+          "id": "platoons/gantries",
+          "place": "A shouted route",
+          "label": "A shouted route",
+          "locator": "Ch. 22 · Berdle at the suspended walkway",
+          "note": "The physical adaptation made for music earns its keep in flight. She can follow the avatar’s directions, then cannot even hear herself call his name.",
+          "refs": [3]
+        },
+        {
+          "id": "platoons/cylinder",
+          "place": "Two green orbs",
+          "label": "Two green orbs",
+          "locator": "Ch. 22 · The adjoining cabin · Top drawer of the chest",
+          "note": "An information search ends in the handling of a small, fragile object. Hearing the end of the suit’s transmission leaves the reader waiting to learn whether either carrier survives.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "What should be told?",
+      "stops": [
+        "Keep both pairs?", "QiRia reports", "A vote to forget", "The failed erasure", "An unnamed successor",
+        "Tell the Gzilt?"
+      ],
+      "note": "A patient listens to a debriefing. The Minds must choose what may be passed on before the Gzilt depart.",
+      "refs": [3, 4],
+      "visits": [
+        {
+          "id": "surgery/surgery",
+          "place": "Keep both pairs?",
+          "label": "Keep both pairs?",
+          "locator": "Ch. 23 · S −0 · The question during surgery",
+          "note": "Coming back to consciousness means recovering an identity as well as a body. Each time she wonders who she is, she is able to remember.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "surgery/experiment",
+          "place": "QiRia reports",
+          "label": "QiRia reports",
+          "locator": "Ch. 23 · The debriefing · A Zihdren experiment",
+          "note": "What began at Ablate as the visitor’s guess at a confession has acquired an account of a responsible party. It reaches Cossont from a reconstructed memory while she lies in a sickbed.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "surgery/veto",
+          "place": "A vote to forget",
+          "label": "A vote to forget",
+          "locator": "Ch. 23 · The negotiating teams at the foundation of the Culture",
+          "note": "The absence of a veto says something about the negotiators’ judgement of relevance. It says little about how the Gzilt would have received the news themselves.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "surgery/retention",
+          "place": "The failed erasure",
+          "label": "The failed erasure",
+          "locator": "Ch. 23 · QiRia on experimental treatment and Ximenyr",
+          "note": "The same interest in prolonging life that kept the secret alive eventually left him living out of habit. Only the approaching Subliming made the information seem dangerous again.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "surgery/avataragain",
+          "place": "An unnamed successor",
+          "label": "An unnamed successor",
+          "locator": "Ch. 23 · Cossont’s bedside · The replacement avatar",
+          "note": "A familiar appearance is ambiguous. The ship can reproduce an outward form while choosing to mark the end of one individual’s service by retiring the name.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "surgery/debate",
+          "place": "Tell the Gzilt?",
+          "label": "Tell the Gzilt?",
+          "locator": "Ch. 23 · Empiricist invites the Minds to respond",
+          "note": "Separate the circulation of evidence among Minds from any public announcement. A finding has been made. Even those convinced of its truth disagree about what it obliges them to do.",
+          "refs": [3, 4]
+        }
+      ]
+    },
+    {
+      "name": "After the countdown",
+      "stops": ["The last minute", "Warib’s call", "Both bows at rest", "Storage opened", "The last sound"],
+      "note": "Look past the moment of collective departure to a deserted terrace where one player can finish a piece of music.",
+      "refs": [4],
+      "visits": [
+        {
+          "id": "crossing/crossing",
+          "place": "The last minute",
+          "label": "The last minute",
+          "locator": "Ch. 24 · Parliament gardens · The countdown",
+          "note": "The likening of the count to election returns belongs to politics in its last moments here. One decision at a time the constituency itself disappears.",
+          "refs": [4]
+        },
+        {
+          "id": "crossing/lastcall",
+          "place": "Warib’s call",
+          "label": "Warib’s call",
+          "locator": "Ch. 24 · The screen before the transition to S +24",
+          "note": "A short private answer cuts across the immense public consensus. The assurance to her mother gives Cossont neither a companion nor a plan for the next day.",
+          "refs": [4]
+        },
+        {
+          "id": "crossing/sonata",
+          "place": "Both bows at rest",
+          "label": "Both bows at rest",
+          "locator": "Ch. 25 · S +24 · Terrace above the plains of Kwaalon",
+          "note": "Finishing the score is a physical achievement. The title anticipated an instrument that did not yet exist. Even now putting it down requires a support and a careful stretch.",
+          "refs": [4]
+        },
+        {
+          "id": "crossing/school",
+          "place": "Storage opened",
+          "label": "Storage opened",
+          "locator": "Ch. 25 · The abandoned school in the Girdlecity",
+          "note": "The scale of departure is borne out by a walk through a familiar place. An empty school on the first evening is different from a building whose sleepers have vanished.",
+          "refs": [4]
+        },
+        {
+          "id": "crossing/hum",
+          "place": "The last sound",
+          "label": "The last sound",
+          "locator": "Ch. 25 · The invitation to Cethyd and the departing flier",
+          "note": "The possible reunion remains in the future. A final sound has no message for its recipient and no deliberate sender. The instrument is still capable of speech without the player.",
+          "refs": [4]
+        }
+      ]
     }
   ]
 }

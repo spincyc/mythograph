@@ -2,16 +2,283 @@
   "title": "Use of Weapons",
   "sources": [
     "https://bingebooks.com/book/use-of-weapons",
-    "https://en.wikipedia.org/wiki/Use_of_Weapons",
-    "https://kobra.uni-kassel.de/server/api/core/bitstreams/8187d86b-6348-4ccc-8962-cb60078fba44/content#page=127"
+    "Iain M. Banks, Use of Weapons (1990), The forward and reverse chapters, Beychae’s recall and the siege of Staberinde; checked against an unofficial English transcription",
+    "Iain M. Banks, Use of Weapons (1990), Final meeting with Livueta, the chair and the Epilogue; checked against an unofficial English transcription"
   ],
-  "limits": "The prologue withholds the name only briefly. Criticism identifies the operative at the late meeting. The two childhood companions remain distinct.",
+  "limits": "The numbered strands run in opposite directions. A memory told from inside the operative’s head need not be a record of what happened to the child whose name he uses.",
   "routes": [
     {
       "name": "The operative’s name",
-      "stops": ["An unnamed man", "A hall of chairs", "Zakalwe", "Finding Livueta", "Two boys", "The chair", "Elethiomel"],
-      "refs": [0, 1, 2],
-      "note": "The prologue withholds the name only briefly. Criticism identifies the operative at the late meeting. The two childhood companions remain distinct."
+      "stops": [
+        "An unnamed man", "A hall of chairs", "Zakalwe", "Beychae wanted", "Sma’s double", "A chair on the beach",
+        "A word from Sma", "The drone objects"
+      ],
+      "note": "Follow the name Cullis uses through the search for the one man Beychae will know.",
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "balcony/balcony",
+          "place": "An unnamed man",
+          "label": "An unnamed man",
+          "locator": "Prologue · Balcony and glass",
+          "note": "The listener hears an exchange between an older and a younger man. Follow the younger one into the hall without importing either of the names the rest of the book will supply.",
+          "refs": [0]
+        },
+        {
+          "id": "balcony/chairs",
+          "place": "A hall of chairs",
+          "label": "A hall of chairs",
+          "locator": "Prologue · Mosaic floor",
+          "note": "A roomful of furniture is an odd place for anonymity to end. Later a single piece of furniture can identify the man more effectively than his papers or any introduction.",
+          "refs": [0]
+        },
+        {
+          "id": "balcony/cullis",
+          "place": "Zakalwe",
+          "label": "Zakalwe",
+          "locator": "Prologue · Cullis addresses the young man",
+          "note": "This is a reliable account of what the other man calls him. That Cullis uses it so easily makes the name a particularly effective means of concealment.",
+          "refs": [0]
+        },
+        {
+          "id": "balcony/beychae",
+          "place": "Beychae wanted",
+          "label": "Beychae wanted",
+          "locator": "Forward · One · Skaffen-Amtiskaw’s briefing",
+          "note": "The easy expedient of substitution is ruled out before the reader knows quite how complicated the identity of the proposed emissary already is.",
+          "refs": [1]
+        },
+        {
+          "id": "balcony/standin",
+          "place": "Sma’s double",
+          "label": "Sma’s double",
+          "locator": "Forward · Two · The tour below the dam",
+          "note": "The planners can replace an agent when all that is needed is a familiar figure in a crowd. Winning a former colleague’s confidence will require a more difficult performance.",
+          "refs": [1]
+        },
+        {
+          "id": "balcony/beach",
+          "place": "A chair on the beach",
+          "label": "A chair on the beach",
+          "locator": "Reverse · XI · The shack in the dunes",
+          "note": "The sea brings him something small enough to ignore. Its persistence on his way back prompts us to keep the object and the story of the four children together.",
+          "refs": [1]
+        },
+        {
+          "id": "balcony/word",
+          "place": "A word from Sma",
+          "label": "A word from Sma",
+          "locator": "Reverse · XI · The view out to sea",
+          "note": "The encounter in the backward strand establishes how much that name has bought before. It does not make the visit in the forward strand their first attempt at reconciliation.",
+          "refs": [1]
+        },
+        {
+          "id": "balcony/doubt",
+          "place": "The drone objects",
+          "label": "The drone objects",
+          "locator": "Forward · Four · The approach to the atoll",
+          "note": "An adviser who doubts the operative’s judgement nonetheless knows something about his inducements. Remember this confidence when the drone finally enters the clinic.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "An old inducement",
+      "stops": ["Finding Livueta", "A dangerous name", "A final assurance", "Mr Staberinde", "Two boys", "The summerhouse"],
+      "note": "A personal condition, a tactical alias and an excursion into the childhood of two boys interrupt the political mission.",
+      "refs": [1],
+      "visits": [
+        {
+          "id": "wage/wage",
+          "place": "Finding Livueta",
+          "label": "Finding Livueta",
+          "locator": "Forward · Five · The agreement on the beach",
+          "note": "The inducement has a history. What he can secure from the Culture is an opportunity to stand in front of someone. Forgiveness lies outside its power.",
+          "refs": [1]
+        },
+        {
+          "id": "wage/bait",
+          "place": "A dangerous name",
+          "label": "A dangerous name",
+          "locator": "Forward · Six · Equipment for the descent",
+          "note": "He counts on a name working in much the same way that Livueta’s has worked on him. The plan needs someone whose past makes the word irresistible.",
+          "refs": [1]
+        },
+        {
+          "id": "wage/capsule",
+          "place": "A final assurance",
+          "label": "A final assurance",
+          "locator": "Forward · Six · From the hangar to the desert",
+          "note": "An unfinished question demonstrates how well Sma understands the contract. From the GSV down to a suit in the dust, every transfer takes him farther from collecting.",
+          "refs": [1]
+        },
+        {
+          "id": "wage/alias",
+          "place": "Mr Staberinde",
+          "label": "Mr Staberinde",
+          "locator": "Forward · Seven · The corner suite above the canyon",
+          "note": "Only a later chapter gives the name its full weight. An alias that seems to promise anonymity in one city can be the most revealing thing he says about himself in another.",
+          "refs": [1]
+        },
+        {
+          "id": "wage/children",
+          "place": "Two boys",
+          "label": "Two boys",
+          "locator": "Reverse · VII · Nursery and garden",
+          "note": "Watch the point of view around the nursery and the water. A familiar place or an affectionate nickname by itself is poor evidence for assigning the operative’s memories to a single child.",
+          "refs": [1]
+        },
+        {
+          "id": "wage/furniture",
+          "place": "The summerhouse",
+          "label": "The summerhouse",
+          "locator": "Reverse · VII · The children learn crafts",
+          "note": "The family once had several makers. Keep the distinction between the sister’s ordinary skilled work and the weapon another child will eventually contrive.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "A war on the way out",
+      "stops": [
+        "The Flower Market", "Still on the planet", "Beychae’s disguise", "Diziet introduces herself",
+        "A smaller war", "The valley trap", "Called off", "The call to the port"
+      ],
+      "note": "Beychae questions the rescue. Sma questions the result on Murssay. Her own first introduction comes in the middle of their adventures.",
+      "refs": [1],
+      "visits": [
+        {
+          "id": "flower/flower",
+          "place": "The Flower Market",
+          "label": "The Flower Market",
+          "locator": "Forward · Nine · Mollen’s gun and the incoming capsule",
+          "note": "From the rescuer’s point of view an assassination has been stopped. To the intended passenger the armed intervention looks very much like madness.",
+          "refs": [1]
+        },
+        {
+          "id": "flower/ground",
+          "place": "Still on the planet",
+          "label": "Still on the planet",
+          "locator": "Forward · Ten · The failed extraction",
+          "note": "At the market a single shot seemed able to solve the problem. Now the danger is keeping a reluctant politician alive on the very world he was meant to leave.",
+          "refs": [1]
+        },
+        {
+          "id": "flower/shave",
+          "place": "Beychae’s disguise",
+          "label": "Beychae’s disguise",
+          "locator": "Forward · Eleven · Beyond the old observatory",
+          "note": "The man whose name the mission needs must travel without its outward marks. His participation is an early return on Sma’s insistence that his commitment matters.",
+          "refs": [1]
+        },
+        {
+          "id": "flower/introduce",
+          "place": "Diziet introduces herself",
+          "label": "Diziet introduces herself",
+          "locator": "Reverse · III · Slippers in the snow",
+          "note": "Their first exchanges turn up after chapters of practiced collaboration. The introduction answers a question about the rescuer while leaving the rescued man’s identity unexamined.",
+          "refs": [1]
+        },
+        {
+          "id": "flower/planetwar",
+          "place": "A smaller war",
+          "label": "A smaller war",
+          "locator": "Forward · Twelve · Beychae explains Murssay",
+          "note": "The title ComMil turns out to have travelled farther than its holder expects. The priests recruit a reputation assembled out of media accounts of his work with Beychae.",
+          "refs": [1]
+        },
+        {
+          "id": "flower/truce",
+          "place": "The valley trap",
+          "label": "The valley trap",
+          "locator": "Forward · Twelve · The passes and Balzeit City",
+          "note": "A map of lost territory had frightened the priests into retreat. He was watching what had become of the enemy’s ability to get reinforcements through the mountains.",
+          "refs": [1]
+        },
+        {
+          "id": "flower/recall",
+          "place": "Called off",
+          "label": "Called off",
+          "locator": "Forward · Twelve · Sma in the shuttered room",
+          "note": "The price of serving someone else’s larger cause comes due just when the outcome on the ground looks most like a success. The victor has made himself an obstacle.",
+          "refs": [1]
+        },
+        {
+          "id": "flower/standdown",
+          "place": "The call to the port",
+          "label": "The call to the port",
+          "locator": "Forward · Thirteen · The citadel under attack",
+          "note": "As explosions shake the citadel, present and remembered voices blur. The absence of a launch is as consequential a decision as any use of force in the preceding campaign.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "The sender and recipient",
+      "stops": [
+        "A ship under siege", "The chair", "The breakout", "The ward", "Elethiomel", "The Great Pavilion",
+        "Another candidate"
+      ],
+      "note": "Follow the backward strand to its last scene and take Livueta’s distinction back to the hall. A fresh prologue begins a new recruitment.",
+      "refs": [1, 2],
+      "visits": [
+        {
+          "id": "siege/siege",
+          "place": "A ship under siege",
+          "label": "A ship under siege",
+          "locator": "Reverse · I · Lights out on the Staberinde",
+          "note": "There are two commands here. Recognizing the ship’s name still leaves a choice between the commander aboard her and the man looking towards her from the other side.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "siege/chair",
+          "place": "The chair",
+          "label": "The chair",
+          "locator": "Reverse · I · Livueta on the stairs and the gift in the hall",
+          "note": "The bones make the construction recognizable to the recipient. The implication for the visitor to the clinic will have to wait until his companion tries to call him by name.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "siege/breakout",
+          "place": "The breakout",
+          "label": "The breakout",
+          "locator": "Reverse · I · Behind the locked doors",
+          "note": "The scene ends while a rescue is still being attempted. Livueta’s later account will supply the fact of her brother’s death and the interval separating it from the clinic.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "siege/clinic",
+          "place": "The ward",
+          "label": "The ward",
+          "locator": "Forward · Fourteen · Sma supports the visitor",
+          "note": "Compare the agreed reward on the beach with the awkwardness of delivering it. The woman they have come to see is at work and has other people waiting.",
+          "refs": [2]
+        },
+        {
+          "id": "siege/refusal",
+          "place": "Elethiomel",
+          "label": "Elethiomel",
+          "locator": "Forward · Fourteen · The drug tray and the operation",
+          "note": "The identification comes from a surviving member of the household as the drone works on the man’s brain. Restoring his health could never restore his right to the name.",
+          "refs": [2]
+        },
+        {
+          "id": "siege/cullisagain",
+          "place": "The Great Pavilion",
+          "label": "The Great Pavilion",
+          "locator": "Epilogue · Royal Park and the two men waiting",
+          "note": "Read the anonymous balcony with the bomb in place. The location chosen for waiting was a mistake. Even two men with that weapon between them must run from ordinary shells.",
+          "refs": [2]
+        },
+        {
+          "id": "siege/escoerea",
+          "place": "Another candidate",
+          "label": "Another candidate",
+          "locator": "Epilogue · States of War · Prologue on the cultivation terrace",
+          "note": "The book can start the business of recruitment over again with a name the reader has no reason yet to distrust. It ends before this candidate answers.",
+          "refs": [2]
+        }
+      ]
     }
   ]
 }

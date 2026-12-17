@@ -2,20 +2,208 @@
   "title": "Look to Windward",
   "sources": [
     "https://bingebooks.com/book/look-to-windward",
+    "Iain M. Banks, Look to Windward (2000), Prologue through Some Ways of Dying, Yoleus, Quilan’s training, Ziller’s exile and Hub’s war; checked against an unofficial English transcription",
     "https://iainbanks.co.uk/the-works/look-to-windward/",
     "https://www.kirkusreviews.com/book-reviews/iain-m-banks/look-to-windward/?page=80",
-    "https://inge.org.uk/banks/cnotes.htm"
+    "https://inge.org.uk/banks/cnotes.htm",
+    "Iain M. Banks, Look to Windward (2000), Expiring Light, Space, Time, Closure and Epilogue, the concert and its aftermath; checked against an unofficial English transcription"
   ],
-  "limits": "Kabe imagines the answer beside the tracks. Banks recalls a separate conversation. Kirkus places the concert when the nova light arrives.",
+  "limits": "One imagined exchange on Masaq’ gives way to testimony from the Mind itself. Past and present alternate for Quilan and for Hub. The concert supplies a meeting point for two very different clocks.",
   "routes": [
     {
       "name": "At the canal",
+      "stops": ["Thunder or guns?", "Far rim", "The interview", "Three trails", "Hub’s imagined reply", "Hub speaks"],
+      "note": "Follow the distinction between what the characters hear and what they want someone else to believe about the sound.",
+      "refs": [1, 0, 4],
+      "visits": [
+        {
+          "id": "storm/storm",
+          "place": "Thunder or guns?",
+          "label": "Thunder or guns?",
+          "locator": "Prologue · The wreck · Worosei beside Quilan",
+          "note": "The reader hears this argument through the one who can still get away. In the opening darkness even a comforting lie requires its teller to guess what made the light.",
+          "refs": [1]
+        },
+        {
+          "id": "storm/snow",
+          "place": "Far rim",
+          "label": "Far rim",
+          "locator": "Chapter 1 · Aquime City on Xaravve",
+          "note": "The light reaching Aquime comes from inhabited land. Seeing across the ring helps to establish where the observers of the forthcoming display will stand.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "storm/morning",
+          "place": "The interview",
+          "label": "The interview",
+          "locator": "Chapter 1 · The morning interview recalled at the canal",
+          "note": "Take one step back with Kabe. His walk takes him away from the interview, yet the prospect of the night to come can put the musician’s words back in his head.",
+          "refs": [0]
+        },
+        {
+          "id": "storm/prints",
+          "place": "Three trails",
+          "label": "Three trails",
+          "locator": "Chapter 1 · Footprints on the canal path",
+          "note": "Kabe the Homomdan walks on three feet. A visible difference between him and most of the local population gives him an idea about what Hub could deduce.",
+          "refs": [0]
+        },
+        {
+          "id": "storm/imagined",
+          "place": "Hub’s imagined reply",
+          "label": "Hub’s imagined reply",
+          "locator": "Chapter 1 · The identification Kabe imagines",
+          "note": "For the moment one speaker supplies both sides of the conversation. Kabe imagines how much Hub could tell about a visitor just from the stride.",
+          "refs": [0]
+        },
+        {
+          "id": "storm/ring",
+          "place": "Hub speaks",
+          "label": "Hub speaks",
+          "locator": "Chapter 1 · Upper ballroom aboard Soliton",
+          "note": "Kabe has a working terminal on his person. The other guest’s problem puts the difference between jewellery and a means of communication quite literally under his nose.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Selective recall",
       "stops": [
-        "Far rim", "The interview", "Three trails", "Hub’s imagined reply", "Hub speaks", "Hub tells Ziller",
-        "Nova light"
+        "A revived admiral", "A hanging scholar", "A prize speech", "News of Worosei", "The return journey",
+        "Terms of service"
       ],
-      "refs": [0, 3, 1, 2],
-      "note": "Kabe imagines the answer beside the tracks. Banks recalls a separate conversation. Kirkus places the concert when the nova light arrives."
+      "note": "The revived admiral has been promised the full story. A succession of returns to Quilan’s past lets us see what the arrangement costs him.",
+      "refs": [1],
+      "visits": [
+        {
+          "id": "huyler/huyler",
+          "place": "A revived admiral",
+          "label": "A revived admiral",
+          "locator": "Quilan · Winter Storm · The briefing in the Soulkeeper",
+          "note": "Who briefs whom? The man who can walk about and answer questions must be able to pass an examination without giving away what his companion knows.",
+          "refs": [1]
+        },
+        {
+          "id": "huyler/glyphs",
+          "place": "A hanging scholar",
+          "label": "A hanging scholar",
+          "locator": "Yoleus · Airsphere · Uagen’s tablet and Interpreter 974 Praf",
+          "note": "The scholar has a live interpreter and a place to work within his subject. Make a note of his companion’s number. Another Praf will greet him in very different circumstances.",
+          "refs": [1]
+        },
+        {
+          "id": "huyler/gifted",
+          "place": "A prize speech",
+          "label": "A prize speech",
+          "locator": "Chel · A Very Attractive System · Ziller’s early career and the embassy",
+          "note": "An audience gathered for an acceptance speech hears the composer repudiate its assumptions. The visit of an emissary to the exile carries the risk of another public scene.",
+          "refs": [1]
+        },
+        {
+          "id": "huyler/bereaved",
+          "place": "News of Worosei",
+          "label": "News of Worosei",
+          "locator": "Hospital · Resistance Is Character-Forming · The loss of Winter Storm",
+          "note": "Hearing the news so late has given Quilan time to imagine himself through his wife’s eyes. In the memory that follows the man who brings it is the one in tears.",
+          "refs": [1]
+        },
+        {
+          "id": "huyler/oneway",
+          "place": "The return journey",
+          "label": "The return journey",
+          "locator": "Youmier · The Seastacks of Youmier · Quilan stops in mid-stride",
+          "note": "The moment comes and goes too quickly for a companion on the walk to understand why he stopped. The conversation about dying takes place where nobody else can hear.",
+          "refs": [1]
+        },
+        {
+          "id": "huyler/puen",
+          "place": "Terms of service",
+          "label": "Terms of service",
+          "locator": "Soulhaven · A Defeat of Echoes · Before the Chelgrian-Puen",
+          "note": "Here the apparent inequality between questioner and respondent is quite explicit. Even without the details of his assignment Quilan has to decide whether he accepts its cost.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Music for two",
+      "stops": ["Hub tells Ziller", "A reserved seat", "Nova light", "A reply from Hub", "Two hands"],
+      "note": "Pair two warships, two themes in a score and the two people who join hands while the audience waits for a star.",
+      "refs": [1, 2, 5, 3],
+      "visits": [
+        {
+          "id": "war/war",
+          "place": "Hub tells Ziller",
+          "label": "Hub tells Ziller",
+          "locator": "The war · Some Ways of Dying · The two warships at the Twin Novae",
+          "note": "The intelligence telling the story possesses first-person memories on both sides of the loss. Even a direct question about its identity now requires some care.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "war/seat",
+          "place": "A reserved seat",
+          "label": "A reserved seat",
+          "locator": "The Bowl · Expiring Light · Remotes follow Quilan to his curl-pad",
+          "note": "The audience has begun to assemble. Knowing exactly where Quilan sits leaves the musician searching for a way to be present without meeting his visitor.",
+          "refs": [5]
+        },
+        {
+          "id": "war/concert",
+          "place": "Nova light",
+          "label": "Nova light",
+          "locator": "Concert · Expiring Light · The two musical lines and the light from Portisia",
+          "note": "Listen for the way the pieces add up. Quilan has time to notice the changing size of the orchestra and the sequence of antagonists before the light of the second nova arrives.",
+          "refs": [3, 5]
+        },
+        {
+          "id": "war/safe",
+          "place": "A reply from Hub",
+          "label": "A reply from Hub",
+          "locator": "Junce · Expiring Light · The exchange about the Displacements",
+          "note": "The cover story involves the composer, who can see whether the visitor takes his seat. Only when the real assignment has failed do we hear from the intended target.",
+          "refs": [5]
+        },
+        {
+          "id": "war/mate",
+          "place": "Two hands",
+          "label": "Two hands",
+          "locator": "Junce · Expiring Light · Quilan’s last question and Kabe’s view",
+          "note": "Both accounts turn on the light of one star. Read the part about the joined hands from inside Quilan and the account of his fall from the next seat.",
+          "refs": [5]
+        }
+      ]
+    },
+    {
+      "name": "Who can be brought back?",
+      "stops": ["Another Praf", "The flock divides", "Two pensions"],
+      "note": "A necklace, weapons in a body and a conversation over coffee give three answers to the question of survival.",
+      "refs": [5],
+      "visits": [
+        {
+          "id": "praf/praf",
+          "place": "Another Praf",
+          "label": "Another Praf",
+          "locator": "Yoleusenive · Space, Time · The necklace and the Grand Cycle",
+          "note": "Uagen has to ask twice about time. What feels to him like a narrow escape has separated him even from the immense creature he once thought of as his home.",
+          "refs": [5]
+        },
+        {
+          "id": "praf/swarm",
+          "place": "The flock divides",
+          "label": "The flock divides",
+          "locator": "Youmier · Closure · The balcony and the two fugitives",
+          "note": "Track a moving target by its behaviour as it crosses the seastacks. The assassin can change scale, divide and put itself together again. The weapons inside the victims remain.",
+          "refs": [5]
+        },
+        {
+          "id": "praf/pensions",
+          "place": "Two pensions",
+          "label": "Two pensions",
+          "locator": "Epilogue · Huyler at the café",
+          "note": "The admiral can answer the question Quilan forgot to ask. He can give the history of his own allegiance at first hand. For the fate of his companions he must rely on others.",
+          "refs": [5]
+        }
+      ]
     }
   ]
 }

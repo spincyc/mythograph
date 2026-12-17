@@ -2,105 +2,453 @@
   "title": "Consider Phlebas",
   "sources": [
     "https://bingebooks.com/book/consider-phlebas",
-    "https://www.supersummary.com/consider-phlebas/prologue-interlude-1-summary/",
-    "https://en.wikipedia.org/wiki/Consider_Phlebas",
-    "https://www.supersummary.com/consider-phlebas/chapter-12-epilogue-summary/"
+    "Iain M. Banks, Consider Phlebas (1987), Chapters 1–3, Sorpen, Xoralundra’s cabin and the pirate pickup; checked against an unofficial English transcription",
+    "Iain M. Banks, Consider Phlebas (1987), Chapters 4–8, Marjoin, Vavatch and the escape from the GSV; checked against an unofficial English transcription",
+    "Iain M. Banks, Consider Phlebas (1987), Chapters 9–14, Schar’s World, the Command System and the stretcher; checked against an unofficial English transcription",
+    "Iain M. Banks, Consider Phlebas (1987), Dramatis personae and Epilogue, the refit and Foug’s question; checked against an unofficial English transcription"
   ],
-  "limits": "The prologue gives the fourth planet and the escape. Guides follow Horza from Sorpen to the station. Evacuation leaves open how long each survivor lives.",
+  "limits": "The numbered chapters identify stations and transfers. The last chapter leaves the Mind outside the ship. The appendix confirms the rescue and puts a limit on what the Mind can remember.",
   "routes": [
     {
       "name": "The Mind",
-      "note": "Prologue. One Mind escapes as the ship that carries it destroys itself.",
+      "note": "A flight so short that its final transmission doubles as a signal of where to look for the survivor.",
+      "major": true,
+      "stops": ["Factory craft", "The exploding ship", "Schar’s World"],
+      "refs": [0],
       "visits": [
         {
           "id": "mind/maker",
           "place": "Factory craft",
           "label": "One Mind",
-          "locator": "Prologue · Factory craft",
+          "locator": "Prologue · Factory craft and its improvised product",
           "refs": [0],
-          "note": "A factory craft makes a vessel around the new intelligence.",
+          "note": "A factory craft builds an escape ship around one Mind. Its inventory of spare parts determines the shape of the vessel.",
           "links": [
-            { "label": "One new Mind", "hash": "#culture-companions?item=build" }
+            { "label": "One new Mind", "hash": "#culture-companions?item=build" },
+            { "label": "One new Mind", "hash": "#culture-timeline?event=build" }
           ]
         },
         {
           "id": "mind/burst",
           "place": "The exploding ship",
           "label": "The ambush",
-          "locator": "Prologue · Edge of the galactic strand",
+          "locator": "Prologue · Warheads at the edge of the strand",
           "refs": [0],
-          "note": "The ship’s own warheads destroy it. They leave the Mind a narrow path of escape."
+          "note": "Interception ends the flight. The ship sets off its own warheads in a calculated pattern. Light carries a record of those detonations to the watching fleet.",
+          "links": [
+            { "label": "The hull breaks", "hash": "#culture-timeline?event=burst" }
+          ]
         },
         {
           "id": "mind/schar",
           "place": "Schar’s World",
           "label": "A cold refuge",
-          "locator": "Prologue · Fourth planet",
+          "locator": "Prologue · Flight across the shells of energy",
           "refs": [0],
-          "note": "The Mind makes for the fourth planet near the Sullen Gulf. Only the order of the orbit is known.",
+          "note": "The Mind threads the blasts and heads for Schar’s World, fourth planet of a yellow dwarf near the Sullen Gulf.",
           "links": [
-            { "label": "Fourth planet", "hash": "#culture-companions?item=escape" }
+            { "label": "Fourth planet", "hash": "#culture-companions?item=escape" },
+            { "label": "Fourth planet", "hash": "#culture-timeline?event=escape" }
           ]
         }
-      ],
-      "major": true,
-      "stops": ["Factory craft", "The exploding ship", "Schar’s World"],
-      "refs": [0]
+      ]
     },
     {
       "name": "Horza",
-      "note": "From the Sorpen rescue to the station. Balveda, once a prisoner, brings out the man sent for the Mind.",
+      "note": "Two rescues interrupt the mission. Balveda, once a prisoner on the Idiran light cruiser, brings out the man sent for the Mind.",
+      "major": true,
+      "stops": ["Sorpen", "Hand of God 137", "Clear Air Turbulence", "Vavatch", "Schar’s World"],
+      "refs": [1, 0, 2, 3, 4],
       "visits": [
         {
           "id": "horza/sorpen",
           "place": "Sorpen",
           "label": "Two agents",
-          "locator": "Chapters 1–2 · The Idiran attack",
-          "refs": [0, 1, 2],
-          "note": "The Idirans recover Horza and take Balveda prisoner."
+          "locator": "Ch. 1 · Sorpen · The Minister and his guest",
+          "refs": [1],
+          "note": "Balveda comes to the cell where Horza is being drowned in waste. Long before either has seen the fugitive, the Culture agent has seen the Changer under sentence of death.",
+          "links": [
+            { "label": "A visitor to the cell", "hash": "#culture-timeline?event=cell" }
+          ]
         },
         {
           "id": "horza/orders",
           "place": "Hand of God 137",
           "label": "The assignment",
-          "locator": "Chapter 2 · Xoralundra’s cabin",
+          "locator": "Ch. 2 · Hand of God 137 · Xoralundra’s cabin",
           "refs": [0, 1],
-          "note": "Horza learns of the Mind’s hiding place. The assignment follows the attack on Sorpen.",
+          "note": "The Idirans extract Horza and take Balveda prisoner. Horza guesses Schar’s World before Xoralundra tells him the Mind intends to shelter in the Command System.",
           "links": [
-            { "label": "Horza’s orders", "hash": "#culture-companions?item=orders" }
+            { "label": "Horza’s orders", "hash": "#culture-companions?item=orders" },
+            { "label": "Horza’s orders", "hash": "#culture-timeline?event=orders" }
           ]
         },
         {
           "id": "horza/cat",
           "place": "Clear Air Turbulence",
           "label": "A pirate crew",
-          "locator": "Attack on the Idiran vessel · The pirate rescue",
-          "refs": [2],
-          "note": "In the synopsis, Horza is picked up by the pirate crew after an attack on his ship."
+          "locator": "Ch. 3 · The pickup and the fight aboard Clear Air Turbulence",
+          "refs": [1],
+          "note": "An effector silences the suit. Horza wakes among mercenaries and fights to earn the space he occupies aboard their ship.",
+          "links": [
+            { "label": "Kraiklyn’s terms", "hash": "#culture-timeline?event=pickup" }
+          ]
         },
         {
           "id": "horza/vavatch",
           "place": "Vavatch",
           "label": "A disguised recruit",
-          "locator": "Evanauth · Return to the ship",
+          "locator": "Ch. 7 · The mess · Gravant, continued in chapter 8",
           "refs": [2],
-          "note": "Horza reaches Evanauth after escaping the island. Back aboard the ship he recognizes Balveda in disguise."
+          "note": "The new woman aboard is Balveda in disguise. Horza recognizes her even as the crew accepts his own claim to be their captain.",
+          "links": [
+            { "label": "A new recruit", "hash": "#culture-timeline?event=recruit" }
+          ]
         },
         {
           "id": "horza/schar",
           "place": "Schar’s World",
           "label": "Two evacuees",
-          "locator": "Chapter 12 · Schar’s World station",
-          "refs": [2, 3],
-          "note": "The guide credits Balveda with getting the damaged Mind and the unconscious Horza out of the station.",
+          "locator": "Ch. 14 · Consider Phlebas · Freight capsule and snowfield",
+          "refs": [3, 4],
+          "note": "Balveda gets the damaged Mind and an unconscious Horza out of the tunnels. The drone supports a makeshift stretcher. She leaves the Mind at the entrance while she crosses the snow.",
           "links": [
-            { "label": "Balveda takes both", "hash": "#culture-companions?item=rescue" }
+            { "label": "Balveda takes both", "hash": "#culture-companions?item=rescue" },
+            { "label": "Balveda takes both", "hash": "#culture-timeline?event=rescue" }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "name": "Kraiklyn’s company",
+      "note": "Follow Horza from the cruiser through the two raids. The company can replace an individual lost in action much more easily than a shuttle.",
       "major": true,
-      "stops": ["Sorpen", "Hand of God 137", "Clear Air Turbulence", "Vavatch", "Schar’s World"],
-      "refs": [0, 1, 2, 3]
+      "stops": ["Hand of God 137", "Clear Air Turbulence", "Marjoin", "Vavatch", "Olmedreca"],
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "company/jettison",
+          "place": "Hand of God 137",
+          "label": "A suit for a lifeboat",
+          "locator": "Ch. 2 · The attack on the light cruiser",
+          "refs": [0, 1],
+          "note": "A Culture attack separates Horza from the ship. The Idirans put him out in a suit with a prospect of later collection.",
+          "links": [
+            { "label": "A suit in space", "hash": "#culture-timeline?event=jettison" }
+          ]
+        },
+        {
+          "id": "company/pickup",
+          "place": "Clear Air Turbulence",
+          "label": "A berth at a price",
+          "locator": "Ch. 3 · The pickup and the fight aboard Clear Air Turbulence",
+          "refs": [1],
+          "note": "Kraiklyn decides who gets to stay in his ship. Winning a fight gives Horza a berth. The cost to the existing crew introduces him to its rules of survival.",
+          "links": [
+            { "label": "Kraiklyn’s terms", "hash": "#culture-timeline?event=pickup" }
+          ]
+        },
+        {
+          "id": "company/temple",
+          "place": "Marjoin",
+          "label": "The temple raid",
+          "locator": "Ch. 4 · Temple of Light · Marjoin · Flight through the jungle to the shuttle",
+          "refs": [2],
+          "note": "The raid on the temple goes wrong. Survivors reach their ship with the shrine still painfully present to them. Radio reports from below help explain the disaster.",
+          "links": [
+            { "label": "The temple raid", "hash": "#culture-timeline?event=temple" }
+          ]
+        },
+        {
+          "id": "company/alert",
+          "place": "Vavatch",
+          "label": "Evacuation signal",
+          "locator": "Ch. 5 · Megaship · The warning at Vavatch",
+          "refs": [2],
+          "note": "The Culture announces the destruction of the Orbital. A deadline for civilians to get out presents Kraiklyn with an opportunity to get in.",
+          "links": [
+            { "label": "Evacuation signal", "hash": "#culture-timeline?event=alert" }
+          ]
+        },
+        {
+          "id": "company/ramp",
+          "place": "Olmedreca",
+          "label": "Mipp’s shuttle",
+          "locator": "Ch. 5 · Olmedreca · The rising ramp",
+          "refs": [2],
+          "note": "A collision threatens the salvage party. Horza clings to the ramp of the ascending shuttle while Lamm calls for it to come back.",
+          "links": [
+            { "label": "Mipp’s shuttle", "hash": "#culture-timeline?event=ramp" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The captain’s ring",
+      "note": "A damaged shuttle, a stolen one and a descent through the port permit the Changer to replace the captain. A crew member hears a discrepancy.",
+      "major": true,
+      "stops": ["Olmedreca", "Eaters’ island", "Evanauth", "Smallbay 27492", "Schar’s World"],
+      "refs": [2, 3],
+      "visits": [
+        {
+          "id": "changer/ramp",
+          "place": "Olmedreca",
+          "label": "On the lip of the ramp",
+          "locator": "Ch. 5 · Olmedreca · The rising ramp",
+          "refs": [2],
+          "note": "Mipp can get the shuttle above the wreck. He can even give Horza time to climb in. Neither success guarantees they can stay airborne long enough to reach the city.",
+          "links": [
+            { "label": "Mipp’s shuttle", "hash": "#culture-timeline?event=ramp" }
+          ]
+        },
+        {
+          "id": "changer/island",
+          "place": "Eaters’ island",
+          "label": "The Eaters",
+          "locator": "Ch. 6 · The beach · Fwi-Song and the captured shuttle",
+          "refs": [2],
+          "note": "Stranded on an island after the crash, Horza falls among the Eaters. He escapes Fwi-Song, shoots out the brain of another shuttle and gets the craft airborne himself.",
+          "links": [
+            { "label": "The Eaters", "hash": "#culture-timeline?event=island" }
+          ]
+        },
+        {
+          "id": "changer/damage",
+          "place": "Evanauth",
+          "label": "A game of Damage",
+          "locator": "Ch. 7 · Evanauth · The broadcast and the auditorium",
+          "refs": [2],
+          "note": "News of the game turns Horza towards Evanauth. In a city on the point of evacuation he can finally locate Kraiklyn, committed to a game played for lives.",
+          "links": [
+            { "label": "A game of Damage", "hash": "#culture-timeline?event=damage" }
+          ]
+        },
+        {
+          "id": "changer/double",
+          "place": "Smallbay 27492",
+          "label": "Smallbay 27492",
+          "locator": "Ch. 7 · The port · The walk to Yalson’s cabin",
+          "refs": [2],
+          "note": "Horza takes the captain’s place. He reaches the ship in its bay with Kraiklyn’s appearance and voice. Yalson nearly recognizes him by the sound of his walk.",
+          "links": [
+            { "label": "Smallbay 27492", "hash": "#culture-timeline?event=double" }
+          ]
+        },
+        {
+          "id": "changer/base",
+          "place": "Schar’s World",
+          "label": "Back at the base",
+          "locator": "Ch. 9 · Schar’s World · Crossing the Quiet Barrier and landing",
+          "refs": [3],
+          "note": "The ship reaches the forbidden world. At the surface base Horza finds the other Changers dead. The refuge he once knew can supply neither guides nor protection.",
+          "links": [
+            { "label": "Back at the base", "hash": "#culture-timeline?event=base" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The company underground",
+      "note": "Nine stations were built to keep the ruling party moving in wartime. The search takes in four of them, linked here in encounter order.",
+      "major": true,
+      "stops": ["Schar’s World", "Station 4", "Station 5", "Station 6", "Station 7", "Control room"],
+      "refs": [3],
+      "visits": [
+        {
+          "id": "descent/base",
+          "place": "Schar’s World",
+          "label": "Former quarters",
+          "locator": "Ch. 9 · Schar’s World · Crossing the Quiet Barrier and landing",
+          "refs": [3],
+          "note": "The mountain base marks a change of vehicle and a change of atmosphere. The mercenaries will have to carry their own air down into the inert gas of the tunnels.",
+          "links": [
+            { "label": "Back at the base", "hash": "#culture-timeline?event=base" }
+          ]
+        },
+        {
+          "id": "descent/four",
+          "place": "Station 4",
+          "label": "Station four",
+          "locator": "Ch. 10 · Batholith · Briefing and descent to the repair station",
+          "refs": [3],
+          "note": "Horza describes nine stations and eight trains. The entrance above station four gives access to a maintenance point. Dust offers evidence of earlier movement.",
+          "links": [
+            { "label": "Station four", "hash": "#culture-timeline?event=four" }
+          ]
+        },
+        {
+          "id": "descent/five",
+          "place": "Station 5",
+          "label": "Four medjel",
+          "locator": "Ch. 11 · Stations · The scars on the wall at five",
+          "refs": [3],
+          "note": "Horza smells traces of burning. The party finds four bodies laid out against the wall and the damage left by a firefight.",
+          "links": [
+            { "label": "Four medjel", "hash": "#culture-timeline?event=five" }
+          ]
+        },
+        {
+          "id": "descent/six",
+          "place": "Station 6",
+          "label": "An occupied train",
+          "locator": "Ch. 11 · Stations · The light at six and the ambush",
+          "refs": [3],
+          "note": "A train fills much of station six. Neisin and Dorolow die in the encounter with the Idirans. The party goes on with Xoxarle a captive and Quayanorl left for dead.",
+          "links": [
+            { "label": "An occupied train", "hash": "#culture-timeline?event=six" }
+          ]
+        },
+        {
+          "id": "descent/station",
+          "place": "Station 7",
+          "label": "At the station",
+          "locator": "Ch. 12 · Engines · Restoring power at seven",
+          "refs": [3],
+          "note": "Power comes back before the searchers can find the Mind. In hiding, it tries to distinguish its pursuers by the rhythms of their steps.",
+          "links": [
+            { "label": "At the station", "hash": "#culture-timeline?event=station" }
+          ]
+        },
+        {
+          "id": "descent/name",
+          "place": "Control room",
+          "label": "His own name",
+          "locator": "Ch. 13 · Terminus · Balveda’s answer after the fight",
+          "refs": [3],
+          "note": "After the fight with Xoxarle the wounded Changer wants to know his name. Balveda can tell him. The injured drone tries to speak too.",
+          "links": [
+            { "label": "His own name", "hash": "#culture-timeline?event=name" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Balveda’s stretcher",
+      "note": "Track a rescue underground, the passage up through the service tubes and the first crossing of the snow. The second evacuation is still pending when the chapter closes.",
+      "major": true,
+      "stops": ["Station 6", "Station 7", "Control room", "Snowfield", "The hold"],
+      "refs": [3, 4],
+      "visits": [
+        {
+          "id": "balveda/engine",
+          "place": "Station 6",
+          "label": "The other train",
+          "locator": "Ch. 12 · Engines · The train leaves station six",
+          "refs": [3],
+          "note": "The wounded Quayanorl works out enough of the controls to start his train down the line towards seven. The camera at six has gone out.",
+          "links": [
+            { "label": "Quayanorl drives", "hash": "#culture-timeline?event=engine" }
+          ]
+        },
+        {
+          "id": "balveda/crash",
+          "place": "Station 7",
+          "label": "A hatch blows",
+          "locator": "Ch. 13 · Terminus · The straight into station seven",
+          "refs": [3],
+          "note": "The Mind breaks out of the train and hits the wall under fire. Wubslin cannot get the train moving fast enough. The one from six ploughs into it.",
+          "links": [
+            { "label": "A hatch blows", "hash": "#culture-timeline?event=crash" }
+          ]
+        },
+        {
+          "id": "balveda/drone",
+          "place": "Control room",
+          "label": "Fresh air",
+          "locator": "Ch. 13 · Terminus · Unaha-Closp and the control room",
+          "refs": [3],
+          "note": "Unaha-Closp helps Balveda out of the fumes. The air is better by the control room, where Xoxarle is still at large. Horza follows him there.",
+          "links": [
+            { "label": "Fresh air", "hash": "#culture-timeline?event=drone" }
+          ]
+        },
+        {
+          "id": "balveda/rescue",
+          "place": "Snowfield",
+          "label": "A stretcher of plastic",
+          "locator": "Ch. 14 · Consider Phlebas · Freight capsule and snowfield",
+          "refs": [3, 4],
+          "note": "Using material salvaged from the wreck, Balveda makes a stretcher that the floating drone can support. The freight capsule saves time on the long underground stage.",
+          "links": [
+            { "label": "Balveda takes both", "hash": "#culture-timeline?event=rescue" }
+          ]
+        },
+        {
+          "id": "balveda/kit",
+          "place": "The hold",
+          "label": "The medical kit",
+          "locator": "Ch. 14 · The hold of Clear Air Turbulence",
+          "refs": [3, 4],
+          "note": "Horza is so still that Balveda goes for the medical kit before returning for the Mind. By the time she gets back to the stretcher he is dead.",
+          "links": [
+            { "label": "The medical kit", "hash": "#culture-timeline?event=kit" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "What the Mind forgets",
+      "note": "The history at the back of the novel corrects any expectation that the survivor can describe the journey. Memory resumes on a different ship.",
+      "major": true,
+      "stops": ["Schar’s World", "Station 7", "Snowfield", "Schar’s World", "No More Mr Nice Guy"],
+      "refs": [2, 3, 4],
+      "visits": [
+        {
+          "id": "memory/hide",
+          "place": "Schar’s World",
+          "label": "In darkness",
+          "locator": "Interlude · The Mind surveys the Command System",
+          "refs": [2],
+          "note": "A shift underground interrupts the island escape. The Mind has surveyed the tunnels and calculated how much memory it can afford to use. It decides to hide and arm itself.",
+          "links": [
+            { "label": "In darkness", "hash": "#culture-timeline?event=hide" }
+          ]
+        },
+        {
+          "id": "memory/crash",
+          "place": "Station 7",
+          "label": "Out of its hiding place",
+          "locator": "Ch. 13 · Terminus · The straight into station seven",
+          "refs": [3],
+          "note": "The drone can watch the collision from the ceiling. The Mind, struck on its way out, lies at the edge of the platform. Two machines have very different views of the wreck.",
+          "links": [
+            { "label": "A hatch blows", "hash": "#culture-timeline?event=crash" }
+          ]
+        },
+        {
+          "id": "memory/rescue",
+          "place": "Snowfield",
+          "label": "At the tunnel mouth",
+          "locator": "Ch. 14 · Consider Phlebas · Freight capsule and snowfield",
+          "refs": [3, 4],
+          "note": "Balveda has to trust a ring, a suit and the drone’s electronics to get past the ship’s automatic defences. She cannot take everything across at once.",
+          "links": [
+            { "label": "Balveda takes both", "hash": "#culture-timeline?event=rescue" }
+          ]
+        },
+        {
+          "id": "memory/departure",
+          "place": "Schar’s World",
+          "label": "A departure reconstructed",
+          "locator": "Appendix · Dramatis personae · No More Mr Nice Guy",
+          "refs": [4],
+          "note": "She goes for medical supplies before fetching the Mind. The chapter ends with the Changer dead. The later history puts Balveda in charge of the departing ship and credits her with the rescue.",
+          "links": [
+            { "label": "A gap in memory", "hash": "#culture-timeline?event=repair" }
+          ]
+        },
+        {
+          "id": "memory/repair",
+          "place": "No More Mr Nice Guy",
+          "label": "A gap in memory",
+          "locator": "Appendix · Dramatis personae · No More Mr Nice Guy",
+          "refs": [4],
+          "note": "The Mind remembers nothing from its entry into the tunnels until its refit aboard the GSV. It carries a chosen name through later changes of ship.",
+          "links": [
+            { "label": "A gap in memory", "hash": "#culture-timeline?event=repair" }
+          ]
+        }
+      ]
     }
   ]
 }

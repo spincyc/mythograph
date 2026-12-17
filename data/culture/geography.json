@@ -1,19 +1,20 @@
 {
   "chart": "stars",
-  "note": "Read across the upper sky to the fourth planet. The Mind and Horza converge there. Balveda must bring both out. Below, follow Gurgeh back to Chiark and open his return to find the drone’s two names. Each half has its own scale. Dashes follow each journey across the sky. Positions, colours and curves are schematic. The rings at Chiark and Vavatch stand for Orbitals.",
+  "note": "Above, follow a Mind to the fourth orbit and the company to the rail line below the ice. Below, compare the ships on Gurgeh’s outward and homeward journeys. Open a visit to read its place in the story. Small points enlarge local episodes, including two views of Klaff. Planets, colours, bearings and travel curves are schematic. The tilted rings stand for Orbitals. Gaps leave unreported transfers open.",
   "sources": [
     "https://bingebooks.com/book/consider-phlebas",
-    "https://www.supersummary.com/consider-phlebas/prologue-interlude-1-summary/",
-    "https://en.wikipedia.org/wiki/Consider_Phlebas",
-    "https://www.supersummary.com/consider-phlebas/chapter-12-epilogue-summary/",
+    "Iain M. Banks, Consider Phlebas (1987), Chapters 1–3, Sorpen, Xoralundra’s cabin and the pirate pickup; checked against an unofficial English transcription",
+    "Iain M. Banks, Consider Phlebas (1987), Chapters 4–8, Marjoin, Vavatch and the escape from the GSV; checked against an unofficial English transcription",
+    "Iain M. Banks, Consider Phlebas (1987), Chapters 9–14, Schar’s World, the Command System and the stretcher; checked against an unofficial English transcription",
+    "Iain M. Banks, Consider Phlebas (1987), Dramatis personae and Epilogue, the refit and Foug’s question; checked against an unofficial English transcription",
     "https://bingebooks.com/book/the-player-of-games",
-    "https://www.supersummary.com/the-player-of-games/summary/",
-    "https://en.wikipedia.org/wiki/The_Player_of_Games",
-    "https://www.reddit.com/r/TheCulture/comments/imat1m",
-    "https://www.reddit.com/r/TheCulture/comments/1funlem"
+    "Iain M. Banks, The Player of Games (1988), 1, Culture Plate, Stricken and the terms put to Worthil; checked against an unofficial English transcription",
+    "Iain M. Banks, The Player of Games (1988), 2, Imperium, passage on Little Rascal and games on Eä; checked against an unofficial English transcription",
+    "Iain M. Banks, The Player of Games (1988), 3, Machina Ex Machina, the fleet, Castle Klaff and the rescue; checked against an unofficial English transcription",
+    "Iain M. Banks, The Player of Games (1988), 4, The Passed Pawn, return across the Lesser Cloud and the narrator’s signatures; checked against an unofficial English transcription"
   ],
   "allEstimated": true,
-  "scale": { "label": "Two journeys · separate schematic scales" },
+  "scale": { "label": "Separate voyages · enlarged local paths" },
   "core": "sun",
   "lanes": [
     {
@@ -21,9 +22,8 @@
       "name": "Factory craft to The exploding ship",
       "points": [
         "maker",
-        [255, 208],
-        [314, 234],
-        [402, 174],
+        [216, 122],
+        [328, 132],
         "burst"
       ]
     },
@@ -32,70 +32,305 @@
       "name": "The exploding ship to Schar’s World",
       "points": [
         "burst",
-        [620, 133],
-        [823, 159],
-        [1064, 207],
+        [543, 133],
+        [744, 182],
+        [931, 172],
+        [1130, 134],
         "schar"
       ]
     },
     {
-      "kind": "corridor",
+      "kind": "hyperlane",
       "name": "Sorpen to Hand of God 137",
       "points": [
         "sorpen",
-        [184, 424],
+        [149, 301],
         "hand"
       ]
     },
     {
-      "kind": "corridor",
+      "kind": "hyperlane",
       "name": "The pirate rescue",
       "points": [
         "hand",
-        [367, 419],
+        [306, 302],
         "cat"
       ]
     },
     {
+      "kind": "hyperlane",
+      "name": "Clear Air Turbulence to Marjoin",
+      "points": [
+        "cat",
+        [413, 279],
+        "marjoin"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Marjoin to Vavatch",
+      "points": [
+        "marjoin",
+        [609, 222],
+        "vavatch"
+      ]
+    },
+    {
       "kind": "corridor",
-      "name": "Vavatch to Schar’s World",
+      "name": "Vavatch to Olmedreca",
       "points": [
         "vavatch",
-        [841, 464],
-        [1069, 428],
-        [1157, 360],
+        [593, 341],
+        "mega"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Olmedreca to Eaters’ island",
+      "points": [
+        "mega",
+        [543, 437],
+        "beach"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Eaters’ island to Evanauth",
+      "points": [
+        "beach",
+        [689, 485],
+        "port"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Evanauth to Smallbay 27492",
+      "points": [
+        "port",
+        [833, 414],
+        "bay"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Smallbay 27492 to Schar’s World",
+      "points": [
+        "bay",
+        [960, 308],
+        [1124, 295],
         "schar"
       ]
     },
     {
-      "kind": "hyperlane",
-      "name": "Chiark to Eä",
+      "kind": "corridor",
+      "name": "Schar’s World to Station 4",
       "points": [
-        "chiark",
-        [358, 691],
-        [589, 654],
-        "ea"
+        "schar",
+        [1309, 275],
+        "four"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Station 4 to Station 5",
+      "points": [
+        "four",
+        [1324, 406],
+        "five"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Station 5 to Station 6",
+      "points": [
+        "five",
+        [1253, 493],
+        "six"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Station 6 to Station 7",
+      "points": [
+        "six",
+        [1116, 507],
+        "seven"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Station 7 to Control room",
+      "points": [
+        "seven",
+        [1019, 437],
+        "room"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Control room to Snowfield",
+      "points": [
+        "room",
+        [1064, 355],
+        "snow"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Snowfield to The hold",
+      "points": [
+        "snow",
+        [1137, 380],
+        "hold"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Station 7 to Snowfield",
+      "points": [
+        "seven",
+        [1096, 390],
+        "snow"
       ]
     },
     {
       "kind": "hyperlane",
-      "name": "Eä to Echronedal",
+      "name": "Chiark to Limiting Factor",
+      "points": [
+        "chiark",
+        [206, 666],
+        "warship"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Limiting Factor to Little Rascal",
+      "points": [
+        "warship",
+        [417, 659],
+        "park"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Little Rascal to Eä",
+      "points": [
+        "park",
+        [578, 728],
+        "ea"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Eä to Groasnachek",
       "points": [
         "ea",
-        [905, 666],
-        [1025, 680],
+        [673, 732],
+        "city"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Groasnachek to Games hall",
+      "points": [
+        "city",
+        [808, 751],
+        "hall"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Games hall to Groasnachek",
+      "points": [
+        "hall",
+        [813, 815],
+        "city"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Groasnachek to Imperial liner",
+      "points": [
+        "city",
+        [844, 715],
+        "liner"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Imperial liner to Echronedal",
+      "points": [
+        "liner",
+        [1033, 624],
+        "fire"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Echronedal to Castle Klaff",
+      "points": [
+        "fire",
+        [1235, 686],
+        "castle"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Castle Klaff to The balcony",
+      "points": [
+        "castle",
+        [1222, 815],
+        "balcony"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "The balcony to Echronedal",
+      "points": [
+        "balcony",
+        [1113, 752],
         "fire"
       ]
     },
     {
       "kind": "hyperlane",
-      "name": "Echronedal to Chiark",
+      "name": "Echronedal to Limiting Factor",
       "points": [
         "fire",
-        [1040, 862],
-        [738, 897],
-        [382, 878],
+        [1024, 719],
+        [909, 701],
+        [749, 614],
+        [528, 579],
+        "warship"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "Limiting Factor to So Much For Subtlety",
+      "points": [
+        "warship",
+        [331, 769],
+        [407, 834],
+        "return"
+      ]
+    },
+    {
+      "kind": "hyperlane",
+      "name": "So Much For Subtlety to Chiark",
+      "points": [
+        "return",
+        [304, 865],
+        [224, 804],
         "chiark"
+      ]
+    },
+    {
+      "kind": "corridor",
+      "name": "Chiark to Ikroh",
+      "points": [
+        "chiark",
+        [131, 784],
+        "ikroh"
       ]
     }
   ],
@@ -104,20 +339,21 @@
     [[1230,20], [1317,175], [1322,322], [1221,444], [1096,524]]
   ],
   "bodies": [
-    { "at": "sun", "name": "Yellow dwarf", "r": 49, "kind": "star", "tint": "#f8bf35" },
-    { "at": "schar", "name": "Schar’s World", "r": 70, "kind": "terrestrial", "tint": "#618eae" },
-    { "at": "sorpen", "name": "Sorpen", "r": 31, "kind": "terrestrial", "tint": "#a37153" },
-    { "at": "ea", "name": "Eä", "r": 43, "kind": "terrestrial", "tint": "#56a7a6" },
-    { "at": "fire", "name": "Echronedal", "r": 61, "kind": "terrestrial", "tint": "#dd643a" }
+    { "at": "sun", "name": "Yellow dwarf", "r": 33, "kind": "star", "tint": "#f8bf35" },
+    { "at": "schar", "name": "Schar’s World", "r": 48, "kind": "terrestrial", "tint": "#618eae" },
+    { "at": "sorpen", "name": "Sorpen", "r": 28, "kind": "terrestrial", "tint": "#a37153" },
+    { "at": "marjoin", "name": "Marjoin", "r": 21, "kind": "terrestrial", "tint": "#7f9855" },
+    { "at": "ea", "name": "Eä", "r": 34, "kind": "terrestrial", "tint": "#56a7a6" },
+    { "at": "fire", "name": "Echronedal", "r": 46, "kind": "terrestrial", "tint": "#dd643a" }
   ],
   "orbits": [
-    { "center": "sun", "rx": 75, "ry": 49.5, "name": "Orbit 1" },
-    { "center": "sun", "rx": 132, "ry": 87.12, "name": "Orbit 2" },
-    { "center": "sun", "rx": 195, "ry": 128.70000000000002, "name": "Orbit 3" },
-    { "center": "sun", "rx": 250, "ry": 165, "name": "Orbit 4" },
-    { "center": "chiark", "rx": 80, "ry": 26, "angle": -16, "kind": "zone" },
-    { "center": "chiark", "rx": 86, "ry": 32, "angle": -16, "kind": "zone" },
-    { "center": "vavatch", "rx": 80, "ry": 26, "angle": -16, "kind": "zone" },
-    { "center": "vavatch", "rx": 86, "ry": 32, "angle": -16, "kind": "zone" }
+    { "center": "sun", "rx": 57, "ry": 34, "name": "Orbit 1" },
+    { "center": "sun", "rx": 102, "ry": 61, "name": "Orbit 2" },
+    { "center": "sun", "rx": 141, "ry": 85, "name": "Orbit 3" },
+    { "center": "sun", "rx": 184, "ry": 110, "name": "Orbit 4" },
+    { "center": "chiark", "rx": 62, "ry": 20, "angle": -16, "kind": "zone" },
+    { "center": "chiark", "rx": 67, "ry": 25, "angle": -16, "kind": "zone" },
+    { "center": "vavatch", "rx": 62, "ry": 20, "angle": -16, "kind": "zone" },
+    { "center": "vavatch", "rx": 67, "ry": 25, "angle": -16, "kind": "zone" }
   ]
 }

@@ -3,44 +3,116 @@
     "from": "Factory craft",
     "to": "The exploding ship",
     "directed": true,
-    "via": [[255,208], [314,234], [402,174]],
+    "via": [[216,122], [328,132]],
     "mode": "starship"
   },
   {
     "from": "The exploding ship",
     "to": "Schar’s World",
     "directed": true,
-    "via": [[620,133], [823,159], [1064,207]],
+    "via": [[543,133], [744,182], [931,172], [1130,134]],
     "mode": "starship"
   },
-  { "from": "Sorpen", "to": "Hand of God 137", "directed": true, "via": [[184,424]], "mode": "starship" },
+  { "from": "Sorpen", "to": "Hand of God 137", "directed": true, "via": [[149,301]], "mode": "starship" },
   {
     "from": "Hand of God 137",
     "to": "Clear Air Turbulence",
     "directed": true,
-    "via": [[367,419]],
+    "via": [[306,302]],
     "mode": "starship"
   },
   {
     "from": "Clear Air Turbulence",
     "to": "Vavatch",
     "directed": true,
-    "break": "The summary skips from the pirate raids to Horza’s captivity on an island."
+    "break": "Horza’s itinerary compresses the raid on Marjoin. Open Kraiklyn’s company for both targets."
   },
   {
     "from": "Vavatch",
     "to": "Schar’s World",
     "directed": true,
-    "via": [[841,464], [1069,428], [1157,360]],
+    "via": [[779,230], [922,266], [1115,267]],
     "mode": "starship"
   },
-  { "from": "Chiark", "to": "Eä", "directed": true, "via": [[358,691], [589,654]], "mode": "starship" },
-  { "from": "Eä", "to": "Echronedal", "directed": true, "via": [[905,666], [1025,680]], "mode": "starship" },
+  { "from": "Clear Air Turbulence", "to": "Marjoin", "directed": true, "via": [[413,279]], "mode": "starship" },
+  { "from": "Marjoin", "to": "Vavatch", "directed": true, "via": [[609,222]], "mode": "starship" },
+  { "from": "Vavatch", "to": "Olmedreca", "directed": true, "via": [[593,341]], "mode": "air" },
+  { "from": "Olmedreca", "to": "Eaters’ island", "directed": true, "via": [[543,437]], "mode": "air" },
+  { "from": "Eaters’ island", "to": "Evanauth", "directed": true, "via": [[689,485]], "mode": "air" },
+  { "from": "Evanauth", "to": "Smallbay 27492", "directed": true, "via": [[833,414]], "mode": "land" },
+  {
+    "from": "Smallbay 27492",
+    "to": "Schar’s World",
+    "directed": true,
+    "via": [[960,308], [1124,295]],
+    "mode": "starship"
+  },
+  { "from": "Schar’s World", "to": "Station 4", "directed": true, "via": [[1309,275]], "mode": "land" },
+  { "from": "Station 4", "to": "Station 5", "directed": true, "via": [[1324,406]], "mode": "land" },
+  { "from": "Station 5", "to": "Station 6", "directed": true, "via": [[1253,493]], "mode": "land" },
+  { "from": "Station 6", "to": "Station 7", "directed": true, "via": [[1116,507]], "mode": "land" },
+  { "from": "Station 7", "to": "Control room", "directed": true, "via": [[1019,437]], "mode": "land" },
+  { "from": "Control room", "to": "Snowfield", "directed": true, "via": [[1064,355]], "mode": "land" },
+  { "from": "Snowfield", "to": "The hold", "directed": true, "via": [[1137,380]], "mode": "land" },
+  {
+    "from": "Schar’s World",
+    "to": "No More Mr Nice Guy",
+    "directed": true,
+    "break": "The history reports the rendezvous and the later refit without a flight plan."
+  },
+  {
+    "from": "Schar’s World",
+    "to": "Station 7",
+    "directed": true,
+    "break": "The fugitive enters the tunnels by warp. Its path to the hiding place is unspecified."
+  },
+  { "from": "Station 7", "to": "Snowfield", "directed": true, "via": [[1096,390]], "mode": "land" },
+  {
+    "from": "Snowfield",
+    "to": "Schar’s World",
+    "directed": true,
+    "break": "Balveda first takes the stretcher to the ship. Her next trip for the Mind is confirmed only in retrospect."
+  },
+  { "from": "Chiark", "to": "Eä", "directed": true, "via": [[263,679], [405,698], [561,631]], "mode": "starship" },
+  { "from": "Eä", "to": "Echronedal", "directed": true, "via": [[808,691], [992,662]], "mode": "starship" },
   {
     "from": "Echronedal",
     "to": "Chiark",
     "directed": true,
-    "via": [[1040,862], [738,897], [382,878]],
+    "via": [[1051,818], [740,902], [388,910]],
     "mode": "starship"
-  }
+  },
+  { "from": "Chiark", "to": "Limiting Factor", "directed": true, "via": [[206,666]], "mode": "starship" },
+  { "from": "Limiting Factor", "to": "Little Rascal", "directed": true, "via": [[417,659]], "mode": "starship" },
+  { "from": "Little Rascal", "to": "Eä", "directed": true, "via": [[578,728]], "mode": "starship" },
+  { "from": "Eä", "to": "Groasnachek", "directed": true, "via": [[673,732]], "mode": "air" },
+  { "from": "Groasnachek", "to": "Games hall", "directed": true, "via": [[808,751]], "mode": "land" },
+  { "from": "Games hall", "to": "Groasnachek", "directed": true, "via": [[813,815]], "mode": "land" },
+  { "from": "Groasnachek", "to": "Imperial liner", "directed": true, "via": [[844,715]], "mode": "starship" },
+  { "from": "Imperial liner", "to": "Echronedal", "directed": true, "via": [[1033,624]], "mode": "starship" },
+  { "from": "Echronedal", "to": "Castle Klaff", "directed": true, "via": [[1235,686]], "mode": "air" },
+  { "from": "Castle Klaff", "to": "The balcony", "directed": true, "via": [[1222,815]], "mode": "land" },
+  { "from": "The balcony", "to": "Echronedal", "directed": true, "via": [[1113,752]], "mode": "air" },
+  {
+    "from": "Echronedal",
+    "to": "Limiting Factor",
+    "directed": true,
+    "via": [[1024,719], [909,701], [749,614], [528,579]],
+    "mode": "starship"
+  },
+  {
+    "from": "Limiting Factor",
+    "to": "So Much For Subtlety",
+    "directed": true,
+    "via": [[331,769], [407,834]],
+    "mode": "starship"
+  },
+  {
+    "from": "So Much For Subtlety",
+    "to": "Chiark",
+    "directed": true,
+    "via": [[304,865], [224,804]],
+    "mode": "starship"
+  },
+  { "from": "Chiark", "to": "Ikroh", "directed": true, "via": [[131,784]], "mode": "air" }
 ]

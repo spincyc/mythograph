@@ -2,20 +2,228 @@
   "title": "Matter",
   "sources": [
     "https://bingebooks.com/book/matter",
-    "https://en.wikipedia.org/wiki/Matter_(novel)",
+    "Iain M. Banks, Matter (2008), Hausk’s death, the regency and the descent to the Falls; checked against an unofficial English transcription",
     "https://www.eyrie.org/~eagle/reviews/books/0-316-00536-3.html",
-    "https://iansales.com/2008/02/25/the-heart-of-matter/"
+    "https://iansales.com/2008/02/25/the-heart-of-matter/",
+    "Iain M. Banks, Matter (2008), The reunion, the excavation, the pursuit through Sursamen and the Epilogue; checked against an unofficial English transcription"
   ],
-  "limits": "The ridge gives two successive lines of sight. Reviews supply separate journeys. Oramen has a destination here and no recorded arrival.",
+  "limits": "The ridge belongs to Djan and Xuss. The two brothers act on different evidence. Ferbin has seen the murder. Oramen can only piece together what the regency means for him.",
   "routes": [
     {
       "name": "The watchers",
-      "stops": [
-        "The display closes", "West by binoculars", "Xuss watches Djan", "Ferbin sees", "Off the Shellworld",
-        "Towards the city"
-      ],
-      "refs": [0, 1, 2, 3],
-      "note": "The ridge gives two successive lines of sight. Reviews supply separate journeys. Oramen has a destination here and no recorded arrival."
+      "stops": ["The display closes", "West by binoculars", "Xuss watches Djan", "A dead prince?", "Ferbin sees"],
+      "note": "Move from the sightline of a daughter to the hiding place of a son. Only one child of the king has seen his murder.",
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "display/display",
+          "place": "The display closes",
+          "label": "The display closes",
+          "locator": "Prologue · Djan dismisses the drone display",
+          "note": "The drone offers a picture on a scale appropriate to its own powers of observation. Djan can get rid of it simply by transferring her attention elsewhere.",
+          "refs": [0]
+        },
+        {
+          "id": "display/road",
+          "place": "West by binoculars",
+          "label": "West by binoculars",
+          "locator": "Prologue · The road seen from the ridge",
+          "note": "The instrument was her father’s. In the scene that follows King Hausk’s fate will become a question of who could see down into a room without being seen from below.",
+          "refs": [0]
+        },
+        {
+          "id": "display/sleep",
+          "place": "Xuss watches Djan",
+          "label": "Xuss watches Djan",
+          "locator": "Prologue · Breathing on the ridge",
+          "note": "At the moment when she shuts out the light, we can still keep watch. The movements of her body are sufficient for the drone to tell when she is asleep.",
+          "refs": [0]
+        },
+        {
+          "id": "display/reported",
+          "place": "A dead prince?",
+          "label": "A dead prince?",
+          "locator": "Ch. 1 · Above the wounded king · News from Cherien ridge",
+          "note": "The prince nearly reveals himself when he hears of the victory. A story about his own death is already in circulation before he has a reason to let people believe in it.",
+          "refs": [1]
+        },
+        {
+          "id": "display/murder",
+          "place": "Ferbin sees",
+          "label": "Ferbin sees",
+          "locator": "Ch. 1 · Hausk on the broken door · The doctor steps back",
+          "note": "The king appeals to the men around him in vain. Ferbin could contradict the official story. At the very moment he might speak up, he finds he cannot move.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "The heirs of Hausk",
+      "stops": ["Until his birthday", "At the cortège", "The rumour", "A child looks down", "Off the Shellworld"],
+      "note": "The surviving princes have different versions of the death. A childhood view of the waterfall anticipates the path of the younger brother.",
+      "refs": [1, 2],
+      "visits": [
+        {
+          "id": "regency/regency",
+          "place": "Until his birthday",
+          "label": "Until his birthday",
+          "locator": "Ch. 2 · Palace · Droffo’s news for Oramen",
+          "note": "Start the regency clock here. It tells Oramen when he can expect to rule and tells anyone who knows how his father died how long the killer has to consolidate his position.",
+          "refs": [1]
+        },
+        {
+          "id": "regency/carriage",
+          "place": "At the cortège",
+          "label": "At the cortège",
+          "locator": "Ch. 2 · Palace · Oramen’s reply near Evingreath",
+          "note": "A reader who has watched the king die has every reason to believe the younger son’s fleeting impression. Oramen himself must allow for the lighting.",
+          "refs": [1]
+        },
+        {
+          "id": "regency/deserter",
+          "place": "The rumour",
+          "label": "The rumour",
+          "locator": "Seltis · The scholar puts aside his glasses",
+          "note": "A report of death and a rumour of cowardice can do different jobs. Having seen too much, Ferbin must now persuade other people to hear him out.",
+          "refs": [1]
+        },
+        {
+          "id": "regency/cataract",
+          "place": "A child looks down",
+          "label": "A child looks down",
+          "locator": "The Falls · Djan’s first sight of the Falls of Hyeng-zhar",
+          "note": "The waterfall is itself an instrument of discovery. As the lip wears away, successive generations can see more of a city whose inhabitants are long gone.",
+          "refs": [1]
+        },
+        {
+          "id": "regency/flee",
+          "place": "Off the Shellworld",
+          "label": "Off the Shellworld",
+          "locator": "Ferbin · Flight with Holse · Allbery on the appeal for help",
+          "note": "Follow a prince and his servant across a boundary their titles do little to explain. On the return the servant will be the one with news to take into politics.",
+          "refs": [2]
+        }
+      ]
+    },
+    {
+      "name": "A divided household",
+      "stops": ["Towards the city", "The platform", "The blue shift", "Four together"],
+      "note": "A railway carries one brother close to the discoveries beneath the Falls. Another brother finds a sister who will accompany him home.",
+      "refs": [3, 1, 4],
+      "visits": [
+        {
+          "id": "towards/towards",
+          "place": "Towards the city",
+          "label": "Towards the city",
+          "locator": "Oramen · Sales on the Ninth Level · The army at Hyeng-zhar",
+          "note": "The road brings the regent’s ward within reach of the excavations. Save the question of what the engineers have actually found for the prince’s inspection.",
+          "refs": [3]
+        },
+        {
+          "id": "towards/railcar",
+          "place": "The platform",
+          "label": "The platform",
+          "locator": "Ninth · Oramen and Poatas under the Falls",
+          "note": "A childhood memory of people in danger at the Falls has given way to a much more immediate problem. The young prince takes an active interest in seeing things for himself.",
+          "refs": [1]
+        },
+        {
+          "id": "towards/sister",
+          "place": "The blue shift",
+          "label": "The blue shift",
+          "locator": "Reunion · Ferbin recognizes Djan Seriy",
+          "note": "A family likeness can be more useful to a man appealing for help than a formal introduction. It remains to be seen how far his sister’s authority extends on their own world.",
+          "refs": [4]
+        },
+        {
+          "id": "towards/descent",
+          "place": "Four together",
+          "label": "Four together",
+          "locator": "Reunion · Djan’s plan over the central display",
+          "note": "Listen for the division of labour. Reaching home will demand local knowledge and personnel on the ground. A better instrument in orbit can search for missing ships.",
+          "refs": [4]
+        }
+      ]
+    },
+    {
+      "name": "What is inside?",
+      "stops": ["Loss and longing", "An ancient voice", "A broken warning", "From the wreckage"],
+      "note": "Follow the change in the object at the excavation from a source of common feeling to a presence capable of speech.",
+      "refs": [4],
+      "visits": [
+        {
+          "id": "stone/stone",
+          "place": "Loss and longing",
+          "label": "Loss and longing",
+          "locator": "The dig · Leratiy and Poatas at the Sarcophagus",
+          "note": "A shared sensation counts as a possible signal at the excavation. The people equipped to dig out the chamber still have no way of telling who might be addressing them.",
+          "refs": [4]
+        },
+        {
+          "id": "stone/involucra",
+          "place": "An ancient voice",
+          "label": "An ancient voice",
+          "locator": "The dig · The voice asks permission to show Oramen more",
+          "note": "Take the introduction as a claim. The uncertainty extends to the intelligence making it, which would like to know why it was kept inside the object.",
+          "refs": [4]
+        },
+        {
+          "id": "stone/garbled",
+          "place": "A broken warning",
+          "label": "A broken warning",
+          "locator": "The dig · Oramen tries to reach Droffo",
+          "note": "The words survive for the reader inside the prince’s head. At the bedside the difference between calling for a friend and ordering a demolition has become almost impossible to hear.",
+          "refs": [4]
+        },
+        {
+          "id": "stone/silver",
+          "place": "From the wreckage",
+          "label": "From the wreckage",
+          "locator": "The dig · The hole through the plaza",
+          "note": "Once it clears the plaza, the scale of the threat changes. A contest over the succession on a single level has given way to a pursuit on which the entire structure depends.",
+          "refs": [4]
+        }
+      ]
+    },
+    {
+      "name": "What the machine sees",
+      "stops": ["Someone must yield", "Ferbin rises", "Near enough", "A letter for Senble"],
+      "note": "A plan to make an enemy look more closely leaves Holse with a possible future in government.",
+      "refs": [4],
+      "visits": [
+        {
+          "id": "surrender/surrender",
+          "place": "Someone must yield",
+          "label": "Someone must yield",
+          "locator": "The Core · Anaplian’s calculation behind the vane",
+          "note": "Djan counts on an enemy capable of looking closely. If the machine destroys every approaching target at a distance, there is no opportunity for the second half of the plan.",
+          "refs": [4]
+        },
+        {
+          "id": "surrender/unarmed",
+          "place": "Ferbin rises",
+          "label": "Ferbin rises",
+          "locator": "The Core · Above the protective vane",
+          "note": "At the beginning he lived because nobody looked up. Here the success of his sister’s idea depends on the machine seeing the figure that has stood up in front of it.",
+          "refs": [4]
+        },
+        {
+          "id": "surrender/reactor",
+          "place": "Near enough",
+          "label": "Near enough",
+          "locator": "The Core · Djan’s last view of the Iln machine",
+          "note": "Stop where Djan’s view stops. The next evidence of what survives comes from quite another setting, a family reunion in the city.",
+          "refs": [4]
+        },
+        {
+          "id": "surrender/lease",
+          "place": "A letter for Senble",
+          "label": "A letter for Senble",
+          "locator": "Epilogue · Holse and Quike in the kitchen",
+          "note": "Life in the city has continued. An improbable politician has come home with expensive gifts and somebody to watch him.",
+          "refs": [4]
+        }
+      ]
     }
   ]
 }

@@ -279,6 +279,15 @@ The readings follow all six endings. The novels, *Johnny Mnemonic* and *New Rose
 
 For *Johnny Mnemonic*, page references follow the numbered transcription. The [collection sample](https://www.everand.com/book/216436426/Burning-Chrome) supplies a second reading of the opening. The [University of Maryland copy of Burning Chrome](https://archive.mith.umd.edu/digitalstorytelling/wp-content/uploads/GibsonW_Burning_Chrome.pdf#page=26) reaches the closing call and posters on p. 220. *New Rose Hotel* uses scene locators throughout, from the opening in the capsule to the returning helicopter.
 
+### The Culture
+
+The readings cover nine novels and the title novella of *The State of the Art*. For all ten, later passages and endings were checked in unofficial English transcriptions. Their citations give the title, part or chapter and scene. The transcriptions remain unlinked. Page references in criticism apply to the editions those writers consulted.
+
+* The appendix to *Consider Phlebas* accounts for the Mind’s lost interval. Part four of *The Player of Games* identifies the narrator. In *Use of Weapons* the later identification changes how we read the earlier address in the hall. In *Inversions*, the epilogue preserves two accounts of Perrund’s fate.
+* [Banks’s account of the Earth visit](https://iainbanks.co.uk/the-works/the-state-of-the-art/) dates it to 1977. In §4.3 the ship refuses to change Linter’s rate of ageing. In §6.2 the audible objection at the restaurant door follows the gesture in the alley. The later words cannot settle [Norman’s reading of the gesture](https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=142).
+* In *Excession*, file 119 and the continuation unlocked on Phage Rock have different permissions. In *Look to Windward*, [Banks’s account of Hub’s recollection](https://iainbanks.co.uk/the-works/look-to-windward/) and the concert scene give different vantage points on the war. In *Matter*, the railway journey and inspection of the Sarcophagus follow the march.
+* In *Surface Detail*, Veppers wants the attack on his estate to look unexpected. His remarks leave open whom he wants blamed. In *The Hydrogen Sonata*, chapters 21–25 distinguish QiRia’s restored testimony from the final performance.
+
 ### Shadows of the Apt
 
 The three series views follow [the ten novels](https://adriantchaikovsky.com/shadows-of-the-apt-series.html) in publication order. The UK opening extracts and indexed passages cover selected episodes through the [final audience in Seal of the Worm](https://books.google.com/books?id=KXCdAwAAQBAJ&pg=PT581&vq=Cheerwell). PT numbers refer to the e-books. The account of Roder’s soldiers in *War Master’s Gate* stops at the loss of their ability to use the snapbows. The passages leave the fate of the rest of the Eighth open.

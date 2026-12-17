@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,170 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,388 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1583 connections, including 262 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1604 connections, including 266 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -80,10 +80,10 @@ The reader’s **Links** view lets you inspect 1583 connections, including 262 j
 | [Children of Earth and Sky](#children-of-earth-and-sky) | warp · narrative | 1 book | 66 | 11 |
 | [Children of Time](#children-of-time) | warp · narrative | 5 books | 35 | 6 |
 | [Cryptonomicon](#cryptonomicon) | chronicle | 1 book | 90 | 10 |
-| [The Culture · Borrowed names](#culture-names) | chronicle | 2 books | 14 | 5 |
-| [The Culture · Watching and listening](#culture-senses) | chronicle | 3 books | 18 | 6 |
-| [The Culture · Ships in conversation](#culture-signals) | chronicle | 2 books | 18 | 7 |
-| [The Culture · Fellow travellers](#culture) | chronicle | 2 books | 15 | 6 |
+| [The Culture · Borrowed names](#culture-names) | chronicle | 2 books | 55 | 5 |
+| [The Culture · Watching and listening](#culture-senses) | chronicle | 3 books | 65 | 11 |
+| [The Culture · Ships in conversation](#culture-signals) | chronicle | 2 books | 62 | 13 |
+| [The Culture · Fellow travellers](#culture) | chronicle | 2 books | 56 | 10 |
 | [The Dandelion Dynasty](#dandelion-dynasty) | chronicle | 4 books | 20 | 9 |
 | [Don Quixote](#don-quixote) | chronicle | 2 parts | 107 | 13 |
 | [The Big U](#early-novels) | chronicle | 1 book | 80 | 21 |
@@ -160,7 +160,7 @@ The reader’s **Links** view lets you inspect 1583 connections, including 262 j
 | [The Home and the World](#home-world) | chronicle | 1 book | 36 | 10 |
 | [Les Liaisons dangereuses](#liaisons) | clock | 1 book | 47 | 9 |
 | [The Thousand and One Nights](#thousand-nights) | clock | 1 book | 50 | 5 |
-| [The Culture · Linter’s choice](#culture-earth) | chronicle | 1 book | 11 | 3 |
+| [The Culture · Linter’s choice](#culture-earth) | chronicle | 1 book | 56 | 9 |
 | [Bear Head](#dogs-of-war-bear-head) | chronicle | 1 book | 15 | 3 |
 | [Bee Speaker](#dogs-of-war-bee-speaker) | chronicle | 1 book | 16 | 3 |
 | [Dogs of War](#dogs-of-war) | chronicle | 1 book | 16 | 3 |
@@ -825,18 +825,18 @@ There is no assigned calendar year for Randy. The route taken by a message or an
 
 Read the name Cullis uses before the older story about the two boys. In the next novel compare what Oelph sees with what readers find in the Lavishia tales.
 
-The childhood scenes belong to the receding thread. The synopsis groups those memories here. The last two readings of Lavishia are alternatives with no chronological priority.
+The childhood scenes belong to the receding thread. Keep the two lives distinct even when the owner of a memory is uncertain. The last two readings of Lavishia are alternatives with no chronological priority.
 
-[Source 1](<https://bingebooks.com/book/use-of-weapons>) · [Source 2](<https://en.wikipedia.org/wiki/Use_of_Weapons>) · [Source 3](<https://kobra.uni-kassel.de/server/api/core/bitstreams/8187d86b-6348-4ccc-8962-cb60078fba44/content#page=127>) · [Source 4](<https://www.bookbrowse.com/excerpts/index.cfm/book_number/306/page_number/1/inversions>) · [Source 5](<https://en.wikipedia.org/wiki/Inversions_(novel)>) · [Source 6](<https://amazingstories.com/2014/02/inversions/>) · [Source 7](<https://www.reddit.com/r/TheCulture/comments/1nxe8bn>) · [Source 8](<https://www.reddit.com/r/TheCulture/comments/1wogane/inversions_was_fine_spoilers/>)
+[Source 1](<https://bingebooks.com/book/use-of-weapons>) · [Source 2](<Iain M. Banks, Use of Weapons (1990), The forward and reverse chapters, Beychae’s recall and the siege of Staberinde; checked against an unofficial English transcription>) · [Source 3](<Iain M. Banks, Use of Weapons (1990), Final meeting with Livueta, the chair and the Epilogue; checked against an unofficial English transcription>) · [Source 4](<https://www.bookbrowse.com/excerpts/index.cfm/book_number/306/page_number/1/inversions>) · [Source 5](<Iain M. Banks, Inversions (1998), The Doctor chapters, the journal, Nolieti’s body and the last summons; checked against an unofficial English transcription>) · [Source 6](<https://amazingstories.com/2014/02/inversions/>) · [Source 7](<Iain M. Banks, Inversions (1998), The Bodyguard chapters, UrLeyn’s household and the Lavishia tales; checked against an unofficial English transcription>) · [Source 8](<Iain M. Banks, Inversions (1998), The closing accounts of Perrund, Vosill’s departure and Oelph’s Epilogue; checked against an unofficial English transcription>)
 
 <a id="culture-senses"></a>
 ## [The Culture · Watching and listening](../data/culture-senses-timeline/geography.json)
 
-Kabe’s recollection interrupts the canal walk. Read the two watches on the ridge in succession, then listen with Lededje before the gantry comes into view.
+Listen with Kabe for the difference between an imagined and a spoken answer. Change observers with the children of Hausk. Follow the changes of body behind each new identification on Sichult.
 
-Each novel begins again. The concert coincides with arriving light. Ferbin’s flight and Oramen’s march follow separate reviews, with no shared timetable.
+Each novel begins again. The concert coincides with arriving light. Ferbin and Oramen follow separate paths through the Shellworld. Their passages do not establish a shared timetable.
 
-[Source 1](<https://bingebooks.com/book/look-to-windward>) · [Source 4](<https://inge.org.uk/banks/cnotes.htm>) · [Source 2](<https://iainbanks.co.uk/the-works/look-to-windward/>) · [Source 3](<https://www.kirkusreviews.com/book-reviews/iain-m-banks/look-to-windward/?page=80>) · [Source 5](<https://bingebooks.com/book/matter>) · [Source 6](<https://en.wikipedia.org/wiki/Matter_(novel)>) · [Source 7](<https://www.eyrie.org/~eagle/reviews/books/0-316-00536-3.html>) · [Source 8](<https://iansales.com/2008/02/25/the-heart-of-matter/>) · [Source 9](<https://bingebooks.com/book/surface-detail>) · [Source 10](<https://strangehorizons.com/wordpress/non-fiction/reviews/surface-detail-by-iain-m-banks/>)
+[Source 2](<Iain M. Banks, Look to Windward (2000), Prologue through Some Ways of Dying, Yoleus, Quilan’s training, Ziller’s exile and Hub’s war; checked against an unofficial English transcription>) · [Source 1](<https://bingebooks.com/book/look-to-windward>) · [Source 5](<https://inge.org.uk/banks/cnotes.htm>) · [Source 3](<https://iainbanks.co.uk/the-works/look-to-windward/>) · [Source 6](<Iain M. Banks, Look to Windward (2000), Expiring Light, Space, Time, Closure and Epilogue, the concert and its aftermath; checked against an unofficial English transcription>) · [Source 4](<https://www.kirkusreviews.com/book-reviews/iain-m-banks/look-to-windward/?page=80>) · [Source 7](<https://bingebooks.com/book/matter>) · [Source 8](<Iain M. Banks, Matter (2008), Hausk’s death, the regency and the descent to the Falls; checked against an unofficial English transcription>) · [Source 9](<https://www.eyrie.org/~eagle/reviews/books/0-316-00536-3.html>) · [Source 10](<https://iansales.com/2008/02/25/the-heart-of-matter/>) · [Source 11](<Iain M. Banks, Matter (2008), The reunion, the excavation, the pursuit through Sursamen and the Epilogue; checked against an unofficial English transcription>) · [Source 12](<https://bingebooks.com/book/surface-detail>) · [Source 13](<https://strangehorizons.com/wordpress/non-fiction/reviews/surface-detail-by-iain-m-banks/>) · [Source 14](<Iain M. Banks, Surface Detail (2010), Lededje’s recovery, Chayeleze’s manuscript, Quietus, the Disk and Veppers’s contracts; checked against an unofficial English transcription>) · [Source 15](<Iain M. Banks, Surface Detail (2010), The assault on Espersium, the rescue from Hell, Dramatis Personae and Epilogue; checked against an unofficial English transcription>)
 
 <a id="culture-signals"></a>
 ## [The Culture · Ships in conversation](../data/culture-signals-timeline/geography.json)
@@ -845,16 +845,16 @@ Begin with file 119. The five earlier signals appear inside it. At Ablate the sh
 
 Read the jumps as turns in the telling. The Elench scene has its own clock. The order of the two novels gives no interval between their events.
 
-[Source 1](<https://bingebooks.com/book/excession>) · [Source 2](<https://bingebooks.com/book/the-hydrogen-sonata>) · [Source 3](<https://www.kirkusreviews.com/book-reviews/iain-m-banks/hydrogen-sonata/?page=11>)
+[Source 1](<https://bingebooks.com/book/excession>) · [Source 2](<Iain M. Banks, Excession (1996), Chapter 1, Outside Context Problem, file 119 and the Elench drone; checked against an unofficial English transcription>) · [Source 3](<Iain M. Banks, Excession (1996), Chapters 2–10, Phage Rock, the drone, Dajeil, Genar-Hofoen and the reserve fleet; checked against an unofficial English transcription>) · [Source 4](<Iain M. Banks, Excession (1996), Chapters 11–12, the encounter at the Excession, and the closing first-person report; checked against an unofficial English transcription>) · [Source 5](<https://bingebooks.com/book/the-hydrogen-sonata>) · [Source 6](<Iain M. Banks, The Hydrogen Sonata (2012), Opening, Ablate and the score on Xown; checked against an unofficial English transcription>) · [Source 7](<https://www.kirkusreviews.com/book-reviews/iain-m-banks/hydrogen-sonata/?page=11>) · [Source 8](<Iain M. Banks, The Hydrogen Sonata (2012), Cossont’s search, the stored mind-state and QiRia’s testimony; checked against an unofficial English transcription>) · [Source 9](<Iain M. Banks, The Hydrogen Sonata (2012), The Subliming and the last performance on Xown; checked against an unofficial English transcription>)
 
 <a id="culture"></a>
 ## [The Culture · Fellow travellers](../data/culture-timeline/geography.json)
 
 Follow the Mind out of the prologue to Balveda’s rescue, then begin again with Gurgeh’s game. The voice at the end of his journey changes the meaning of his terms at home.
 
-The two novels have separate clocks. Spaces count selected passages. The orders, rescue and final identification follow plot guides.
+The two novels have separate clocks. Spaces count selected passages. The appendix looks back on the rescue. The drone admits reconstructing private thoughts.
 
-[Source 1](<https://bingebooks.com/book/consider-phlebas>) · [Source 2](<https://www.supersummary.com/consider-phlebas/prologue-interlude-1-summary/>) · [Source 3](<https://en.wikipedia.org/wiki/Consider_Phlebas>) · [Source 4](<https://www.supersummary.com/consider-phlebas/chapter-12-epilogue-summary/>) · [Source 5](<https://bingebooks.com/book/the-player-of-games>) · [Source 6](<https://www.supersummary.com/the-player-of-games/summary/>) · [Source 7](<https://en.wikipedia.org/wiki/The_Player_of_Games>) · [Source 8](<https://www.reddit.com/r/TheCulture/comments/imat1m>) · [Source 9](<https://www.reddit.com/r/TheCulture/comments/1funlem>)
+[Source 1](<https://bingebooks.com/book/consider-phlebas>) · [Source 2](<Iain M. Banks, Consider Phlebas (1987), Chapters 1–3, Sorpen, Xoralundra’s cabin and the pirate pickup; checked against an unofficial English transcription>) · [Source 3](<Iain M. Banks, Consider Phlebas (1987), Chapters 4–8, Marjoin, Vavatch and the escape from the GSV; checked against an unofficial English transcription>) · [Source 4](<Iain M. Banks, Consider Phlebas (1987), Chapters 9–14, Schar’s World, the Command System and the stretcher; checked against an unofficial English transcription>) · [Source 5](<Iain M. Banks, Consider Phlebas (1987), Dramatis personae and Epilogue, the refit and Foug’s question; checked against an unofficial English transcription>) · [Source 6](<https://bingebooks.com/book/the-player-of-games>) · [Source 7](<Iain M. Banks, The Player of Games (1988), 1, Culture Plate, Stricken and the terms put to Worthil; checked against an unofficial English transcription>) · [Source 8](<Iain M. Banks, The Player of Games (1988), 2, Imperium, passage on Little Rascal and games on Eä; checked against an unofficial English transcription>) · [Source 9](<Iain M. Banks, The Player of Games (1988), 3, Machina Ex Machina, the fleet, Castle Klaff and the rescue; checked against an unofficial English transcription>) · [Source 10](<Iain M. Banks, The Player of Games (1988), 4, The Passed Pawn, return across the Lesser Cloud and the narrator’s signatures; checked against an unofficial English transcription>)
 
 <a id="dandelion-dynasty"></a>
 ## [The Dandelion Dynasty](../data/dandelion-dynasty-timeline/geography.json)
@@ -1669,11 +1669,11 @@ A night measures the telling alone. Counting the imagined marriage adds a fifth 
 <a id="culture-earth"></a>
 ## [The Culture · Linter’s choice](../data/culture-earth-timeline/geography.json)
 
-The numbers mark pages of the title novella quoted by Roberts, Norman and Raymer. Follow Linter’s reasons for staying, Sma’s objections and the Mind’s defence of his freedom.
+Follow Sma’s reconstruction of the visit to Earth. At the restaurant door listen for a second exchange after the words she misses. The section headings belong to the translator.
 
-Each step counts one quoted passage. Gaps between quotations have no measured duration. The hand belongs to Sma’s account. Its possible meaning as a refusal belongs to Norman.
+Intervals have no measured duration. Page numbers follow the cited quotations. Sections follow the title novella. The reading of the raised hand as a refusal remains Norman’s conjecture.
 
-[Source 1](<https://www.academia.edu/4271206/Culture_al_Subjectivities_the_constitution_of_the_self_in_Iain_M_Bankss_Culture_texts>) · [Source 2](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=141>) · [Source 3](<https://www.words-and-dirt.com/words/review-iain-m-banks-the-state-of-the-art/>) · [Source 4](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=165>) · [Source 5](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=254>) · [Source 6](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=142>)
+[Source 7](<Iain M. Banks, The State of the Art (1989), title novella, §1, Excuses and Accusations; checked against an unofficial English transcription>) · [Source 8](<Iain M. Banks, The State of the Art (1989), title novella, §2.1, Well I Was in the Neighbourhood; checked against an unofficial English transcription>) · [Source 9](<Iain M. Banks, The State of the Art (1989), title novella, §2.2–2.3, A Ship with a View and Unwitting Accomplice; checked against an unofficial English transcription>) · [Source 10](<Iain M. Banks, The State of the Art (1989), title novella, §3.1–3.2, Helpless in the Face of Your Beauty; checked against an unofficial English transcription>) · [Source 1](<https://www.academia.edu/4271206/Culture_al_Subjectivities_the_constitution_of_the_self_in_Iain_M_Bankss_Culture_texts>) · [Source 2](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=141>) · [Source 3](<https://www.words-and-dirt.com/words/review-iain-m-banks-the-state-of-the-art/>) · [Source 11](<Iain M. Banks, The State of the Art (1989), title novella, §3.3–4.2, Arrested Development through Happy Idiot Talk; checked against an unofficial English transcription>) · [Source 12](<Iain M. Banks, The State of the Art (1989), title novella, §4.3–4.5, Ablation through Credibility Problem; checked against an unofficial English transcription>) · [Source 4](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=165>) · [Source 5](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=254>) · [Source 13](<Iain M. Banks, The State of the Art (1989), title novella, §5, You Would If You Really Loved Me; checked against an unofficial English transcription>) · [Source 14](<Iain M. Banks, The State of the Art (1989), title novella, §6.1–6.2, Undesirable Alien through The Precise Nature of the Catastrophe; checked against an unofficial English transcription>) · [Source 6](<https://bura.brunel.ac.uk/bitstream/2438/14388/1/FulltextThesis.pdf#page=142>) · [Source 15](<Iain M. Banks, The State of the Art (1989), title novella, §6.3–7, Halation Effect, Dramatic Exit and Perfidy; checked against an unofficial English transcription>)
 
 <a id="dogs-of-war-bear-head"></a>
 ## [Bear Head](../data/dogs-of-war-bear-head-timeline/geography.json)

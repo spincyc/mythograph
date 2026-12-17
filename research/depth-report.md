@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 367 | 392 | 79 | 162 | 151 | 220 | 149 |
+| Current inventory | 759 | 376 | 383 | 73 | 161 | 149 | 214 | 140 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 200 | 0 | 3 | 0 | 10 | 20 |
+| Current inventory | 193 | 0 | 3 | 0 | 10 | 20 |
 
 ## Family medians
 
@@ -33,7 +33,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 9 | 99 | 50 | 0 | 0 | 15 |
+| timeline | Current inventory | 163 | 9 | 99 | 55 | 0 | 0 | 15 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-347 sheets in 82 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+357 sheets in 83 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -98,6 +98,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `cryptonomicon` | 1 → 10 | 7 → 92 | 0 | 0 | 0 → 15 | 4 → 27 | 6 → 80 | 221 → 109 | 3 → 0 | Pass |
 | `cryptonomicon-itinerary` | 0 | 0 | 0 | 10 → 11 | 0 | 2 → 13 | 0 | 0 | 1 → 0 | Pass |
 | `cryptonomicon-timeline` | 1 → 6 | 18 → 108 | 18 → 90 | 0 | 0 | 4 → 23 | 0 | 0 | 3 → 0 | Pass |
+| `culture` | 3 → 12 | 12 → 63 | 0 | 0 | 0 | 9 → 10 | 9 → 42 | 0 | 7 → 0 | Pass |
+| `culture-companions` | 0 | 0 | 0 | 85 | 0 | 7 → 8 | 0 | 0 | 6 → 0 | Pass |
+| `culture-names` | 0 | 0 | 0 | 106 | 0 | 7 → 6 | 0 | 0 | 3 → 0 | Pass |
+| `culture-names-timeline` | 2 → 8 | 14 → 55 | 14 → 55 | 0 | 0 | 8 | 0 | 0 | 4 → 0 | Pass |
+| `culture-senses` | 0 | 0 | 0 | 115 | 0 | 5 → 6 | 0 | 0 | 0 | Pass |
+| `culture-senses-timeline` | 3 → 14 | 18 → 65 | 18 → 65 | 0 | 0 | 10 → 15 | 0 | 0 | 1 → 0 | Pass |
+| `culture-signals` | 0 | 0 | 0 | 52 | 0 | 2 → 4 | 0 | 0 | 0 | Pass |
+| `culture-signals-timeline` | 2 → 10 | 18 → 62 | 18 → 62 | 0 | 0 | 3 → 9 | 0 | 0 | 0 | Pass |
+| `culture-timeline` | 2 → 6 | 15 → 56 | 15 → 56 | 0 | 0 | 9 → 10 | 0 | 0 | 7 → 0 | Pass |
 | `don-quixote` | 2 → 11 | 9 → 54 | 0 | 0 | 0 → 9 | 1 → 8 | 7 → 43 | 168 → 617 | 0 | Pass |
 | `don-quixote-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 8 | 0 | 0 | 0 | Pass |
 | `don-quixote-timeline` | 2 → 11 | 25 → 115 | 25 → 107 | 0 | 0 | 1 → 8 | 0 | 0 | 0 | Pass |
@@ -365,6 +374,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `story-of-an-hour` | 2 → 6 | 7 → 38 | 0 | 0 | 0 | 3 → 5 | 5 → 32 | 157 → 512 | 0 | Pass |
 | `story-of-an-hour-testimony` | 0 | 0 | 0 | 8 | 0 | 3 → 5 | 0 | 0 | 0 | Pass |
 | `broken-empire-solomon` | 0 | 0 | 0 | 102 → 107 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `culture-earth-timeline` | 1 → 6 | 11 → 56 | 11 → 56 | 0 | 0 | 6 → 15 | 0 | 0 | 0 | Pass |
 | `echoes-of-the-fall-basin` | 1 → 9 | 5 → 49 | 0 | 0 | 3 → 7 | 1 → 18 | 4 → 32 | 228 → 244 | 0 | Pass |
 | `echoes-of-the-fall-basin-farewells` | 0 | 0 | 0 | 34 → 56 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
 | `echoes-of-the-fall-basin-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 2 → 17 | 0 | 0 | 0 | Pass |
