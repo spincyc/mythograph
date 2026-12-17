@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 384 | 375 | 68 | 158 | 149 | 214 | 140 |
+| Current inventory | 759 | 388 | 371 | 65 | 157 | 149 | 214 | 140 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 184 | 0 | 2 | 0 | 10 | 21 |
+| Current inventory | 180 | 0 | 2 | 0 | 10 | 21 |
 
 ## Family medians
 
@@ -49,11 +49,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | diagram | Original cohort | 72 | 0 | 0 | 0 | 12 | 0 | 7 |
 | diagram | Cold audit | 268 | 0 | 0 | 0 | 38 | 0 | 3 |
 | diagram | Starting inventory | 268 | 0 | 0 | 0 | 40 | 0 | 3 |
-| diagram | Current inventory | 268 | 0 | 0 | 0 | 61 | 0 | 6 |
+| diagram | Current inventory | 268 | 0 | 0 | 0 | 62 | 0 | 6 |
 
 ## Changed sheets
 
-366 sheets in 85 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+370 sheets in 86 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -286,6 +286,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `stormlight-edgedancer-timeline` | 1 → 6 | 12 → 86 | 12 → 85 | 0 | 0 | 4 → 9 | 0 | 0 | 0 | Pass |
 | `stormlight-kin` | 0 → 11 | 0 → 61 | 0 | 0 | 0 | 6 → 20 | 0 | 0 | 0 | Pass |
 | `stormlight-timeline` | 5 | 30 → 130 | 30 → 130 | 0 | 0 | 9 → 39 | 0 | 0 | 1 → 0 | Pass |
+| `sundiata` | 0 | 0 | 0 | 36 → 66 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `sundiata-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 10 | 0 | 0 | 0 | Pass |
+| `sundiata-land` | 4 → 8 | 20 → 46 | 0 | 0 | 6 | 3 → 11 | 15 → 36 | 132 → 232 | 0 | Pass |
+| `sundiata-timeline` | 2 → 5 | 20 → 78 | 20 → 53 | 0 | 0 | 2 → 13 | 0 | 0 | 0 | Pass |
 | `tacitus` | 0 | 0 | 0 | 78 → 87 | 0 | 8 → 9 | 0 | 0 | 0 | Pass |
 | `tacitus-itinerary` | 0 | 0 | 0 | 10 | 0 | 7 → 11 | 0 | 0 | 0 | Pass |
 | `tacitus-kin` | 0 → 6 | 0 → 38 | 0 | 0 | 0 | 17 → 37 | 0 | 0 | 0 | Pass |

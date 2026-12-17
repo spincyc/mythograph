@@ -145,6 +145,12 @@ The UK contents place Proudfoot between the two Wired reports. The introduction 
 
 The following sheets have their own primary evidence. These notes identify the extent of that evidence and the remaining gaps in narrative coverage.
 
+### The Epic of Sundiata
+
+The timeline follows Fa-Digi Sisòkò’s performance as printed in John William Johnson’s bilingual *Son-Jara* (third edition, 2003). No recording was consulted. Johnson’s note on page 284 places the editorial bridge between lines 1072 and 1073. His [Columbia guide](https://edblogs.columbia.edu/worldepics/project/epic-of-sundiata/) refers to an earlier edition.
+
+The [Pickett translation of Niane](https://mrcampbellrocks.com/wp-content/uploads/2011/06/An-Epic-of-Old-Mali-Full-Text.pdf#page=18) breaks off on printed page 47 in this excerpt. The later chapters through *Eternal Mali* and the Johnson edition were checked in unofficial scans, left unlinked. The [Berkeley teaching outline](https://orias.berkeley.edu/sundiata-plot-summary) supplies a separate account. The inset shows modern geography. Neither the site of the Wagadou levy nor the location of the feast before the battle can be fixed precisely.
+
 ### A Brightness Long Ago
 
 The [Penguin ebook preview](https://www.everand.com/book/769201134/A-Brightness-Long-Ago) ends in Chapter I after Danio recalls the encounter in the school garden. The [paperback map and cast](https://www.penguinrandomhouse.com/books/317337/a-brightness-long-ago-by-guy-gavriel-kay/) support the coast and family relationships. An unofficial, unlinked transcription of [Ibragimova’s Russian translation](https://ast.ru/book/blesk-minuvshikh-dney-849024/) extends the reading through XVII. Coppo recalls the low gate and night ride in II. The two races in V–VII and the delayed news of the siege in XIV–XV have separate entries. The opening was checked against the English excerpt. The full English edition and printed Russian text remain unchecked.

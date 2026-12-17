@@ -1,7 +1,17 @@
 {
   "title": "The Epic of Sundiata",
-  "limits": "Berkeley ORIAS, Sundiata Plot Summary. Only this summary supplies these journeys. Tabon lies west of Djedeba and the pursuit leads north. The main picture shows schematic positions, paths, buildings, objects and bends of the Niger. The pass at Tabon, the valley at Boure and Mount Koulikoro follow the story. Only the inset uses Natural Earth’s modern coast and river course. The two crossing marks distinguish occasions. The wori emblem gives no count of pits or stones. Ghana denotes the host court in the story.",
-  "sources": ["https://orias.berkeley.edu/sundiata-plot-summary"],
+  "limits": "Berkeley ORIAS supplies the upper schematic. Tabon lies west of Djedeba and the pursuit leads north. The bends, tracks, emblems and positions are illustrative. Ghana denotes a court. Only the inset uses Natural Earth’s modern coast and river course. In the separate lower strip, Niane’s chapter sequence includes a meeting with the king of Wagadou on the way back. Diamonds mark scenes, without distances or compass bearings.",
+  "sources": [
+    "https://orias.berkeley.edu/sundiata-plot-summary",
+    "https://mrcampbellrocks.com/wp-content/uploads/2011/06/An-Epic-of-Old-Mali-Full-Text.pdf#page=18",
+    "D. T. Niane, Sundiata, An Epic of Old Mali, trans. G. D. Pickett, Longman, revised edition 2006, History and The Baobab Leaves, pp. 42–47 · the search, the embassy and the burial",
+    "D. T. Niane, Sundiata, An Epic of Old Mali, trans. G. D. Pickett, in Humanities in the Ancient and Pre-Modern World, The Return · gifts of troops, Tabon, Négueboria and Kangigné; checked against an unofficial scan of the anthology",
+    "D. T. Niane, Sundiata, An Epic of Old Mali, trans. G. D. Pickett, in Humanities in the Ancient and Pre-Modern World, The Names of the Heroes and Nana Triban and Balla Fasseke · the gathering and the review at Sibi; checked against an unofficial scan of the anthology",
+    "D. T. Niane, Sundiata, An Epic of Old Mali, trans. G. D. Pickett, in Humanities in the Ancient and Pre-Modern World, Krina · Fakoli’s arrival, the battle, the cave and the capture of Sosso; checked against an unofficial scan of the anthology",
+    "D. T. Niane, Sundiata, An Epic of Old Mali, trans. G. D. Pickett, in Humanities in the Ancient and Pre-Modern World, The Empire · Diaghan, the circuit of Kita and the embassy from Do; checked against an unofficial scan of the anthology",
+    "D. T. Niane, Sundiata, An Epic of Old Mali, trans. G. D. Pickett, in Humanities in the Ancient and Pre-Modern World, Kouroukan Fougan or The Division of the World · the assembly and Fran Kamara’s spear; checked against an unofficial scan of the anthology",
+    "D. T. Niane, Sundiata, An Epic of Old Mali, trans. G. D. Pickett, in Humanities in the Ancient and Pre-Modern World, Niani · the crossing, the welcome and the yearly assemblies; checked against an unofficial scan of the anthology"
+  ],
   "routes": [
     {
       "name": "Sogolon and her children",
@@ -177,11 +187,11 @@
     },
     {
       "name": "Nana Triban and Balla Fasseke",
-      "note": "Helpers · The two arrive together before the final battle.",
+      "note": "Helpers · The two arrive together. The singer alone continues into the scene on the eve of battle.",
       "refs": [0],
       "tint": "#77522c",
       "major": true,
-      "stops": ["Sosso", "Sibi"],
+      "stops": ["Sosso", "Sibi", "Krina"],
       "visits": [
         {
           "id": "escape/leave",
@@ -201,6 +211,17 @@
           "links": [
             { "label": "Compare the tellings", "hash": "#sundiata-timeline?event=camp" }
           ]
+        },
+        {
+          "id": "escape/feast",
+          "place": "Krina",
+          "label": "The bard at the feast",
+          "note": "Berkeley places the song in the Krina episode. The point marks the eve of battle. The summary gives no separate location for the feast.",
+          "locator": "Berkeley ORIAS · Climax/Final Battle ¶1",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the tellings", "hash": "#sundiata-timeline?event=song" }
+          ]
         }
       ]
     },
@@ -210,8 +231,19 @@
       "refs": [0],
       "tint": "#77522c",
       "major": true,
-      "stops": ["Krina", "Mount Koulikoro"],
+      "stops": ["Boure", "Krina", "Mount Koulikoro"],
       "visits": [
+        {
+          "id": "flight/vanish",
+          "place": "Boure",
+          "label": "Two disappearances",
+          "note": "After catching the arrow, Sumanguru vanishes. Sunjata spots him on horseback on a hill. He vanishes again, leaving Sunjata master of the field.",
+          "locator": "Berkeley ORIAS · More Tests ¶4",
+          "refs": [0],
+          "links": [
+            { "label": "Compare the tellings", "hash": "#sundiata-timeline?event=boure" }
+          ]
+        },
         {
           "id": "flight/flee",
           "place": "Krina",
@@ -229,6 +261,286 @@
           "refs": [0],
           "links": [
             { "label": "Compare the tellings", "hash": "#sundiata-timeline?event=cavern" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Niane · From host to ally",
+      "note": "Hospitality on the way out supplies troops on the way back. The muster is a meeting with the king of Wagadou, whose precise location is open.",
+      "tint": "#1b6161",
+      "major": true,
+      "refs": [1, 2, 3],
+      "stops": ["Tabon court", "Wagadou", "Mema court", "The muster", "Tabon pass"],
+      "visits": [
+        {
+          "id": "aid/rest",
+          "place": "Tabon court",
+          "label": "The caravan waits",
+          "refs": [1],
+          "locator": "Niane · Sundiata, trans. Pickett · Exile, pp. 31–32 · the delayed departure",
+          "note": "The king keeps a caravan waiting so Sogolon can rest. His son Fran receives a promise that Sundiata will come back by this way.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=fran" }
+          ]
+        },
+        {
+          "id": "aid/welcome",
+          "place": "Wagadou",
+          "label": "Asylum",
+          "refs": [1],
+          "locator": "Niane · Sundiata, trans. Pickett · Exile, pp. 32–34 · the audience with the king of Ghana",
+          "note": "The king speaks to the traveller in her own language and receives the family. A year later Sogolon’s health gives him reason to seek a new host for her.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=illness" }
+          ]
+        },
+        {
+          "id": "aid/mema",
+          "place": "Mema court",
+          "label": "The viceroy leaves",
+          "refs": [2],
+          "locator": "Niane · Sundiata, trans. Pickett · The Baobab Leaves and The Return, pp. 45–47 · the grant of earth and troops",
+          "note": "The dispute over a grave for Sogolon ends with a grant of land. Tounkara gives the departing Sundiata half his army. The cavalry that Sundiata trained forms his own squadron.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=grave" }
+          ]
+        },
+        {
+          "id": "aid/muster",
+          "place": "The muster",
+          "label": "A meeting on the road",
+          "refs": [3],
+          "locator": "Niane · Sundiata, trans. Pickett · The Return · Soumaba Cissé blesses the weapons",
+          "note": "Warned by a messenger, the king of Wagadou comes out to meet the marchers. He gives half his cavalry. Niane records this encounter before the turn south towards Tabon.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=cavalry" }
+          ]
+        },
+        {
+          "id": "aid/pass",
+          "place": "Tabon pass",
+          "label": "The evening charge",
+          "refs": [3],
+          "locator": "Niane · Sundiata, trans. Pickett · The Return · Manding Bory and the rearguard",
+          "note": "Sosso Balla blocks the valley with men above and below. Manding Bory commands the rear with cavalry from Wagadou. Sundiata attacks before nightfall.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=feast" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Niane · Fran Kamara’s battles",
+      "note": "The young friend is now king. Trace his part in the fighting from the feast at the pass to the deployment at Krina.",
+      "tint": "#8d3526",
+      "major": true,
+      "refs": [3, 4, 5],
+      "stops": ["Tabon pass", "Négueboria", "Kangigné", "Sibi plain", "Krina field"],
+      "visits": [
+        {
+          "id": "fran/arrival",
+          "place": "Tabon pass",
+          "label": "Late for the battle",
+          "refs": [3],
+          "locator": "Niane · Sundiata, trans. Pickett · The Return · the two armies meet",
+          "note": "Fran, now Tabon Wana, arrives after the fighting. He sends food into the valley. At dawn the victors enter Tabon together."
+        },
+        {
+          "id": "fran/archers",
+          "place": "Négueboria",
+          "label": "From hill to valley",
+          "refs": [3],
+          "locator": "Niane · Sundiata, trans. Pickett · The Return · deployments at Négueboria in Bouré",
+          "note": "Fran fights beside Sundiata as the archers of Tabon and Wagadou cover the rear. From the hill Soumaoro can see a gap opening in his centre.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=girls" }
+          ]
+        },
+        {
+          "id": "fran/night",
+          "place": "Kangigné",
+          "label": "A camp under attack",
+          "refs": [3],
+          "locator": "Niane · Sundiata, trans. Pickett · The Return · the night attack and the pursuit beyond Kangigné",
+          "note": "The surprise attack nearly traps Fran. Sundiata breaks the encirclement, then leaves Fran to regroup the troops while he pursues the attackers."
+        },
+        {
+          "id": "fran/tree",
+          "place": "Sibi plain",
+          "label": "The sword stroke",
+          "refs": [4],
+          "locator": "Niane · Sundiata, trans. Pickett · Nana Triban and Balla Fasseke · the military review",
+          "note": "At the challenge of the newly arrived griot, Fran renews his oath and splits a mahogany tree with a single blow. His cousin Kamandjan answers at the mountain.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=cousins" }
+          ]
+        },
+        {
+          "id": "fran/hills",
+          "place": "Krina field",
+          "label": "Towards the hills",
+          "refs": [5],
+          "locator": "Niane · Sundiata, trans. Pickett · Krina · the cavalry checked by Diaghan",
+          "note": "When the cavalry charge meets resistance, Fran extends the line towards the hills with the archers of Wagadou. The fighting spreads across the plain."
+        }
+      ]
+    },
+    {
+      "name": "Niane · Fakoli’s shortcut",
+      "note": "Fakoli’s knowledge of the country helps the allies gain on two riders. The pursuit ends in a capture and a disappearance.",
+      "tint": "#67467b",
+      "major": true,
+      "refs": [5],
+      "stops": ["Krina field", "Bankoumana", "Koulikoro", "Sosso gate"],
+      "visits": [
+        {
+          "id": "pursuit/join",
+          "place": "Krina field",
+          "label": "An ally under pressure",
+          "refs": [5],
+          "locator": "Niane · Sundiata, trans. Pickett · Krina · the appeal to the chiefs and the attack on the left",
+          "note": "After telling the chiefs what his uncle did to his wife, Fakoli joins the alliance. Soumaoro brings his reserves down on his nephew’s smiths. Manding Bory rides for help.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=oath" }
+          ]
+        },
+        {
+          "id": "pursuit/shortcut",
+          "place": "Bankoumana",
+          "label": "A hard choice for tired horses",
+          "refs": [5],
+          "locator": "Niane · Sundiata, trans. Pickett · Krina · the noon halt at Bankoumana",
+          "note": "After a night of riding, Fakoli and Sundiata halt for food and news. Fakoli offers a shortcut up a gully cut by rain. He feeds the tired horses millet during a pause."
+        },
+        {
+          "id": "pursuit/capture",
+          "place": "Koulikoro",
+          "label": "One prisoner",
+          "refs": [5],
+          "locator": "Niane · Sundiata, trans. Pickett · Krina · Bala taken on the mountain",
+          "note": "Fakoli misses his uncle but collides with his cousin Bala. He binds Bala while Sundiata follows Soumaoro on foot to the cave. The pursuers send guards towards the river.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=pursuit" }
+          ]
+        },
+        {
+          "id": "pursuit/gate",
+          "place": "Sosso gate",
+          "label": "A tower taken",
+          "refs": [5],
+          "locator": "Niane · Sundiata, trans. Pickett · Krina · the assault on Sosso’s gate",
+          "note": "Fakoli’s smiths take the tower at the gate while flaming arrows set roofs alight. The allies open the city to the main body of the army."
+        }
+      ]
+    },
+    {
+      "name": "Niane · Sundiata after Sosso",
+      "note": "Follow the main army, then the king’s circuit of the mountain and his return to the Niger. The other columns campaign in Bambougou and the Fouta.",
+      "tint": "#715224",
+      "major": true,
+      "refs": [5, 6, 7, 8],
+      "stops": [
+        "Sosso gate", "Diaghan", "Kita camp", "Boudou", "Kourou-Koto", "Kita", "Do", "Ka-ba glade", "Ka-ba port",
+        "Niani court"
+      ],
+      "visits": [
+        {
+          "id": "settlement/palace",
+          "place": "Sosso gate",
+          "label": "The captive returns as guide",
+          "refs": [5],
+          "locator": "Niane · Sundiata, trans. Pickett · Krina · the ascent to the magic chamber",
+          "note": "Balla Fasseke leads Sundiata through the palace where he was a prisoner. In the chamber the snake and the owls show the collapse of the absent king’s power.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=tower" }
+          ]
+        },
+        {
+          "id": "settlement/diaghan",
+          "place": "Diaghan",
+          "label": "An ally of Sosso holds out",
+          "refs": [6],
+          "locator": "Niane · Sundiata, trans. Pickett · The Empire · the fall of Diaghan",
+          "note": "The king of Diaghan stays loyal to Soumaoro after Krina. His town falls in a morning. The victors shave the young men’s heads and make soldiers of them."
+        },
+        {
+          "id": "settlement/camp",
+          "place": "Kita camp",
+          "label": "East of the town",
+          "refs": [6],
+          "locator": "Niane · Sundiata, trans. Pickett · The Empire · the challenge from the camp",
+          "note": "The army divides. Fakoli fights in Bambougou and Fran in the Fouta. Sundiata camps east of Kita and demands submission. The king trusts in the protection of the mountain."
+        },
+        {
+          "id": "settlement/boudou",
+          "place": "Boudou",
+          "label": "At the sacred stone",
+          "refs": [6],
+          "locator": "Niane · Sundiata, trans. Pickett · The Empire · circuit of Kita Kourou",
+          "note": "After the capture of Kita the army goes round the foot of the mountain. Kamandjan’s people and the people of Boudou eat and dance around a sacred stone."
+        },
+        {
+          "id": "settlement/water",
+          "place": "Kourou-Koto",
+          "label": "A camp on the slope",
+          "refs": [6],
+          "locator": "Niane · Sundiata, trans. Pickett · The Empire · Mansa Kourou and the mountain pool",
+          "note": "The king welcomes the army for the night. At dawn Sundiata goes to a rock with a small company. Only Balla Fasseke accompanies him from there in search of the pool."
+        },
+        {
+          "id": "settlement/kita",
+          "place": "Kita",
+          "label": "The delegations",
+          "refs": [6],
+          "locator": "Niane · Sundiata, trans. Pickett · The Empire · return from Kourou-Koto",
+          "note": "Sundiata returns to town after two days around the mountain. Delegations await him from the lands taken by his other commanders.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=mountain" }
+          ]
+        },
+        {
+          "id": "settlement/mother",
+          "place": "Do",
+          "label": "The buffalo mound",
+          "refs": [6],
+          "locator": "Niane · Sundiata, trans. Pickett · The Empire · Ourantamba and the embassy to Mema",
+          "note": "Sundiata visits the mound where the buffalo fell. From his mother’s country he sends gifts to Mema and calls the commanders together at Ka-ba.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=gifts" }
+          ]
+        },
+        {
+          "id": "settlement/glade",
+          "place": "Ka-ba glade",
+          "label": "Fran’s kingdom restored",
+          "refs": [7],
+          "locator": "Niane · Sundiata, trans. Pickett · Kouroukan Fougan · the spears and the distribution",
+          "note": "Before the assembled peoples Sundiata takes Fran’s spear, returns his kingdom and grants his children a place at court. He recalls how Fran once received him as a guest.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=spear" }
+          ]
+        },
+        {
+          "id": "settlement/port",
+          "place": "Ka-ba port",
+          "label": "A bridge of boats",
+          "refs": [8],
+          "locator": "Niane · Sundiata, trans. Pickett · Niani · the port in the dry season",
+          "note": "The Somono arrange dugouts side by side across the Niger. The army walks over them on the way into old Mali.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=port" }
+          ]
+        },
+        {
+          "id": "settlement/court",
+          "place": "Niani court",
+          "label": "Annual reckoning",
+          "refs": [8],
+          "locator": "Niane · Sundiata, trans. Pickett · Niani · new quarters and the assembly of dignitaries",
+          "note": "The walls come down to make room for new quarters. A year later kings and dignitaries give their accounts. Fakoli flees and taxes from Sosso go directly to Niani.",
+          "links": [
+            { "label": "Follow the hospitality", "hash": "#sundiata-itinerary?item=canoes" }
           ]
         }
       ]

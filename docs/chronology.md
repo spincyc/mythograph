@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,621 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,654 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1627 connections, including 266 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1633 connections, including 266 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -137,7 +137,7 @@ The reader’s **Links** view lets you inspect 1627 connections, including 266 j
 | [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 77 | 12 |
 | [Edgedancer](#stormlight-edgedancer) | chronicle | 1 book | 85 | 13 |
 | [The Stormlight Archive](#stormlight) | chronicle | 5 books | 130 | 18 |
-| [The Epic of Sundiata](#sundiata) | chronicle | 1 book | 20 | 3 |
+| [The Epic of Sundiata](#sundiata) | chronicle | 1 book | 53 | 9 |
 | [Tacitus, Annals](#tacitus) | chronicle | 1 book | 67 | 10 |
 | [Termination Shock](#termination-shock) | braid | 1 book | 70 | 6 |
 | [Terra Ignota](#terra-ignota) | chronicle | 4 books | 15 | 4 |
@@ -1426,13 +1426,13 @@ Within the night only the courtyard exchange joins accounts. The editor pairs ch
 <a id="sundiata"></a>
 ## [The Epic of Sundiata](../data/sundiata-timeline/geography.json)
 
-Compare Berkeley’s Helpers and Climax with lines 2668–2930 of Sisòkò’s Son-Jara in Johnson’s translation. In one account the bard arrives before the battle. In the other, Son-Jara finds him after victory.
+The upper track follows the ORIAS teaching summary. The other tracks follow lines 1647–3083 of Fa-Digi Sisòkò’s performance. Read across all three in the order of the verse, including the recollection of the bracelet.
 
-Follow the name Bala Faseke from captivity to the call to rise. The verse switches back to Doka when Mansa Saman takes him on his shoulders.
+In ORIAS the sister and bard arrive together. In Sisòkò, Sugulun Kulunkan brings the secrets ahead of the victory. Doka, called Bala Faseke in captivity, still needs to be carried away afterward.
 
-Victory aligns the two tellings for comparison. The spaces order episodes within each telling. They imply no common dates or elapsed time. The Radio Mali letter concerns the singer.
+Victory aligns two confrontations for comparison. The spacing orders scenes and implies no common dates. The Radio Mali letter belongs to the performance. Sugulun’s gift is recalled on the return journey.
 
-[Source 1](<https://orias.berkeley.edu/sundiata-plot-summary>) · [Source 2](<https://www.scribd.com/document/1009141545/Son-Jara-The-Mande-Epic>)
+[Source 1](<https://orias.berkeley.edu/sundiata-plot-summary>) · [Source 2](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 187–193 · banishment and the nine queens, 1647–1777; checked against an unofficial scan with OCR>) · [Source 3](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 193–199 · Doka and the Susu balaphone, 1778–1909; checked against an unofficial scan with OCR>) · [Source 4](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 199–215 · the bull, the journey to Mèma and the sigi, 1910–2225; checked against an unofficial scan with OCR>) · [Source 5](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 215–225 · the buyers, the siblings and the letter, 2226–2405; checked against an unofficial scan with OCR>) · [Source 6](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 225–231 · the shea tree and the grant of land, 2405–2537; checked against an unofficial scan with OCR>) · [Source 7](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 233–237 · the bracelet and the three reverses, 2576–2667; checked against an unofficial scan with OCR>) · [Source 8](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 239–245 · Sugulun Kulunkan and Fa-Koli, 2668–2827; checked against an unofficial scan with OCR>) · [Source 9](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 247–249 · the chase to Kulu-Kòrò, 2828–2887; checked against an unofficial scan with OCR>) · [Source 10](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 251–253 · Doka’s rescue and the song of Kaya, 2905–2947; checked against an unofficial scan with OCR>) · [Source 11](<Fa-Digi Sisòkò, Son-Jara, trans. John William Johnson (Indiana University Press, 2003), pp. 253–259 · Tura Magan and the Jolof campaign, 2949–3083; checked against an unofficial scan with OCR>) · [Source 12](<John William Johnson, Annotations to the Text, Son-Jara (Indiana University Press, 2003), pp. 297–298 · the balaphone, the horses, the grave and the ford, notes to 2930–3043; checked against an unofficial scan with OCR>) · [Source 13](<John William Johnson, Annotations to the Text, Son-Jara (Indiana University Press, 2003), p. 295 · the private and public burials, notes to 2451 and 2534; checked against an unofficial scan with OCR>)
 
 <a id="tacitus"></a>
 ## [Tacitus, Annals](../data/tacitus-timeline/geography.json)

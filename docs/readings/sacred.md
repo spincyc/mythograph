@@ -259,13 +259,13 @@ Checks [1 qualify · passage](../../research/verification-v7/traditions.md#sundi
 
 **Why does news of the younger son reach the king first?**
 
-Sisòkò sings the Berete child’s birth first. The first messengers sit down to eat. The verse sends Tumu Maniya to announce the Kondé child. [Johnson’s editorial bridge on page 155](https://www.scribd.com/document/1009141545/Son-Jara-The-Mande-Epic) supplies the rest. She postpones her meal, delivers the news first and wins recognition for Son-Jara before the Berete messengers speak.
+In Sisòkò’s verse Saman Berete’s messengers sit down to eat before the second birth. The second invitation ends at line 1072. Johnson’s bracketed prose on page 155 supplies Tumu Maniya’s decision to postpone her meal, the two reports and the ruling. In lines 1106–1111 the matriarch tells Saman how Fata Magan counted the sons.
 
 **Records** · Record each birth, messenger, report and act of recognition by telling and passage. Link Doka to Bala Faseke within Johnson’s translation. Fasake occurs only in his guide. The singer resumes addressing Garan after the radio aside.
 
-**Design** · Cross two labeled threads between columns ranked by birth and announcement. Set the postponed meal, reports and recognition in a separate editorial margin. Below, align two accounts at victory. In Berkeley’s summary the bard reaches camp beforehand. In Sisòkò’s telling he is carried to safety afterward. Follow either child through the crossing without moving the ranks. Open each mark to distinguish verse from editorial summary.
+**Design** · Cross the two paths between birth and announcement. Brackets separate Johnson’s reconstruction from the verse before and after the pause. At the hut follow the matriarch’s answer, Saman’s objection and the grandmother’s choice of a name. On the timeline compare the bard’s return before victory in Berkeley’s account with his rescue afterwards in Sisòkò’s telling.
 
-**Try it** · Selecting Son-Jara shows second birth, first announcement and no verse citation for the editor’s conclusion.
+**Try it** · Open the bracketed ruling and compare the matriarch’s reply at the hut. Both give Son-Jara precedence, once in editorial prose and once in reported speech.
 
 **Encounters and relationships** · Pair Sogolon’s garden at Niani with the Mema market where Kolonkan recognizes baobab leaves and gnougou. Distinguish gathering from cultivation and sale. Though the narrator describes unfamiliar condiments, Sundiata says locals grow a little gnougou. Unfamiliarity cannot establish a range boundary. [D. T. Niane, translated by G. D. Pickett · The Baobab Leaves, pp. 43–45 · text](https://mrcampbellrocks.com/wp-content/uploads/2011/06/An-Epic-of-Old-Mali-Full-Text.pdf#page=24)
 
