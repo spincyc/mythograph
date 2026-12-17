@@ -1,0 +1,350 @@
+{
+  "chart": "timeline",
+  "note": "Look down the column for XIV. A sailing, a time, a distance and a first sight all have earlier passages to compare. Switch to passage order to separate them.",
+  "sources": ["https://www.gutenberg.org/cache/epub/782/pg782.txt"],
+  "archetype": "chronicle",
+  "tracks": [
+    { "id": "ways", "label": "Which way?", "sublabel": "The guide turns", "tint": "#275879", "kind": "thread" },
+    { "id": "days", "label": "Days", "sublabel": "Travel time", "tint": "#34614d", "kind": "thread" },
+    { "id": "miles", "label": "Miles", "sublabel": "The guide counts", "tint": "#8a5624", "kind": "thread" },
+    { "id": "joy", "label": "Mount Joy", "sublabel": "Samuel’s tomb", "tint": "#9d3828", "kind": "thread" }
+  ],
+  "chronology": {
+    "basis": "The axis follows chapters IV–XIV in the modernized Cotton text. Passage order separates the sailing, the day and a half, the mileage and the view in XIV.",
+    "travel": "Follow Samuel’s tomb. XI names the hill, XII recalls the burial and XIV brings a pilgrim up from Emmaus. The first sight can belong to one approach.",
+    "uncertainty": "The guide offers choices to future pilgrims. The narrative supplies no calendar for these roads. XIII distinguishes kinds of mile on a different journey and leaves the conflict between X and XIV open.",
+    "refs": [0]
+  },
+  "cartouche": [700, 42],
+  "calendar": "Chapters in the Cotton text",
+  "scale": {
+    "unit": "chapter",
+    "xLeft": 157,
+    "xRight": 1354,
+    "segments": [
+      { "id": "chapters", "t0": 3, "t1": 15, "mode": "linear", "weight": 1 }
+    ]
+  },
+  "axis": {
+    "ticks": [
+      { "t": 4, "segment": "chapters", "label": "IV", "major": true },
+      { "t": 5, "segment": "chapters", "label": "V", "major": true },
+      { "t": 6, "segment": "chapters", "label": "VI", "major": true },
+      { "t": 7, "segment": "chapters", "label": "VII", "major": true },
+      { "t": 8, "segment": "chapters", "label": "VIII", "major": true },
+      { "t": 9, "segment": "chapters", "label": "IX", "major": true },
+      { "t": 10, "segment": "chapters", "label": "X", "major": true },
+      { "t": 11, "segment": "chapters", "label": "XI", "major": true },
+      { "t": 12, "segment": "chapters", "label": "XII", "major": true },
+      { "t": 13, "segment": "chapters", "label": "XIII", "major": true },
+      { "t": 14, "segment": "chapters", "label": "XIV", "major": true }
+    ]
+  },
+  "events": [
+    {
+      "id": "fork",
+      "track": "ways",
+      "t": 4,
+      "name": "Land or sea",
+      "kind": "divergence",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 1,
+      "locator": "IV · 805–814",
+      "note": "Out of Constantinople a pilgrim may head overland toward Nyke or take ship for Sylo. The directions branch even before Rhodes.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "bypass",
+      "track": "ways",
+      "t": 5,
+      "name": "Past Rhodes",
+      "kind": "divergence",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 2,
+      "locator": "V · 910–912, 928–931",
+      "note": "Cyprus follows Rhodes, but the guide immediately allows another sailing. A ship can reach Cyprus without calling at Rhodes.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "haven",
+      "track": "days",
+      "t": 5,
+      "name": "A day and a half",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 3,
+      "locator": "V · 985–988",
+      "note": "The longer sailing takes pilgrims nearer to Jerusalem. From Jaffa, the nearest port, they have a day and a half left on land.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "river",
+      "track": "ways",
+      "t": 6,
+      "name": "By the Nile",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 4,
+      "locator": "VI · 1276–1281",
+      "note": "The guide locates the smaller Babylon beside Cairo. This is the Babylon to look for in the instructions for a longer pilgrimage.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "turn",
+      "track": "ways",
+      "t": 8,
+      "name": "The longer way",
+      "kind": "divergence",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 5,
+      "locator": "VIII · 1515–1535",
+      "note": "The guide turns back in his account. Some pilgrims go first to Babylon in Egypt, then to Sinai, saving Jerusalem for last.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "woods",
+      "track": "days",
+      "t": 9,
+      "name": "Half a day",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 6,
+      "locator": "IX · 1848–1855",
+      "note": "The half day through plains and woods covers the five miles from Hebron to Bethlehem.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "south",
+      "track": "miles",
+      "t": 9,
+      "name": "Two miles left",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 7,
+      "locator": "IX · 1928–1937",
+      "note": "The road from Bethlehem to Jerusalem measures two miles. Before reaching the city, the pilgrim passes Rachel’s tomb.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "radius",
+      "track": "miles",
+      "t": 10,
+      "name": "Jaffa · 16 miles",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 8,
+      "locator": "X · 1963–1966",
+      "note": "The city list gives Bethlehem two miles and Hebron seven. The five and two on the southern road add up. The sixteen to Jaffa will prove harder to match.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "church",
+      "track": "ways",
+      "t": 10,
+      "name": "Inside the walls",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 9,
+      "locator": "X · 1983–2003",
+      "note": "The first pilgrimage in Jerusalem leads to the Holy Sepulchre. Too many visitors chipped at the stone. The guide describes a wall and a piece still within reach.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "name",
+      "track": "joy",
+      "t": 11,
+      "name": "How Joy got its name",
+      "kind": "revelation",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 10,
+      "locator": "XI · 2430–2433",
+      "note": "The description looks out from Jerusalem, two miles to the hill where Samuel lies. It then turns our eyes back to the city. The pilgrims’ joy in that first sight names the hill.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "samuel",
+      "track": "joy",
+      "t": 12,
+      "name": "Samuel again",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 11,
+      "locator": "XII · 2683–2688",
+      "note": "On the way from Nazareth the guide recalls Samuel’s birthplace and points back to what he said about the burial on Mount Joy. No new sight of Jerusalem follows.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "units",
+      "track": "miles",
+      "t": 13,
+      "name": "Little and great",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 12,
+      "locator": "XIII · 2960–2966",
+      "note": "For Jericho to Jaffa the guide specifies forty little miles. He distinguishes these from great miles but never assigns the two sorts to the rival figures for Jerusalem.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "direct",
+      "track": "ways",
+      "t": 14,
+      "name": "Via Famagost",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 13,
+      "locator": "XIV · 3124–3146",
+      "note": "For someone pressed for time the guide now spells out a sailing that skips Rhodes. After refreshing supplies at Famagost, the pilgrim may sail straight to Jaffa.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "repeat",
+      "track": "days",
+      "t": 14,
+      "name": "A day and a half again",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 14,
+      "locator": "XIV · 3146–3147",
+      "note": "Jaffa is again the nearest port and Jerusalem is again a day and a half away. This time the sentence goes on.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "miles",
+      "track": "miles",
+      "t": 14,
+      "name": "Jaffa · 36 miles",
+      "kind": "milestone",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 15,
+      "locator": "XIV · 3146–3148",
+      "note": "The rest of the sentence gives thirty-six miles for that day and a half. No explanation follows. The directions move straight on to Rames.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "id": "sight",
+      "track": "joy",
+      "t": 14,
+      "name": "When to look",
+      "kind": "convergence",
+      "major": true,
+      "segment": "chapters",
+      "readingOrder": 16,
+      "locator": "XIV · 3152–3156",
+      "note": "After Emmaus the pilgrims may first see Jerusalem at Samuel’s tomb. The walk into the city comes next.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    }
+  ],
+  "links": [
+    {
+      "from": "bypass",
+      "to": "direct",
+      "kind": "foreshadow",
+      "label": "Without Rhodes",
+      "locator": "V · 928–931 and XIV · 3140–3146",
+      "note": "The option offered in V becomes part of the directions for the shortest journey in XIV.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "from": "haven",
+      "to": "repeat",
+      "kind": "foreshadow",
+      "label": "The same time",
+      "locator": "V · 985–988 and XIV · 3146–3147",
+      "note": "The two passages agree on the time from the port to the city.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "from": "radius",
+      "to": "miles",
+      "kind": "foreshadow",
+      "label": "Two distances",
+      "locator": "X · 1963–1966 and XIV · 3146–3148",
+      "note": "Sixteen belongs to the list and thirty-six to the directions. Both concern Jaffa and Jerusalem.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    },
+    {
+      "from": "name",
+      "to": "sight",
+      "kind": "foreshadow",
+      "label": "The same hill",
+      "locator": "XI · 2430–2433 and XIV · 3152–3156",
+      "note": "Both descriptions place Samuel’s tomb on the hill. The first explains the name. The second tells pilgrims where to look.",
+      "refs": [0],
+      "books": ["The Travels of Sir John Mandeville"]
+    }
+  ],
+  "annotations": [
+    {
+      "at": [957, 180],
+      "width": 257,
+      "title": "Short of time",
+      "text": "For a short journey the guide skips Rhodes. He still allows a stop for provisions in Cyprus."
+    },
+    {
+      "at": [617, 384],
+      "width": 272,
+      "title": "Which stretch of road?",
+      "text": "V counts from Jaffa to Jerusalem. IX counts only the way from Hebron to Bethlehem."
+    },
+    {
+      "at": [460, 591],
+      "width": 280,
+      "title": "The miles that add up",
+      "text": "Five miles to Bethlehem and two to Jerusalem. X gives seven from Hebron."
+    },
+    {
+      "at": [516, 766],
+      "width": 345,
+      "title": "One view from two directions",
+      "kind": "warning",
+      "text": "XI looks out from the city to explain the hill’s name. XIV faces the other way as the pilgrims approach."
+    }
+  ],
+  "dynamic": {
+    "defaultProjection": "story",
+    "projections": ["story", "reading"],
+    "timeUnit": "Chapter",
+    "bookOrder": ["The Travels of Sir John Mandeville"],
+    "presets": [
+      { "id": "chapters", "label": "By chapter", "projection": "story" },
+      { "id": "order", "label": "Passage order", "projection": "reading" },
+      { "id": "hill", "label": "Samuel’s tomb", "projection": "story", "trackIds": ["joy"] },
+      { "id": "measure", "label": "Days and miles", "projection": "story", "trackIds": ["days", "miles"] }
+    ]
+  }
+}

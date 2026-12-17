@@ -1,0 +1,185 @@
+{
+  "title": "The Travels of Sir John Mandeville",
+  "limits": "Cotton version, 1900, V and IX–XIV. The roads join places schematically. The coast is from Natural Earth. Positions use B. Isaac’s Pleiades places (CC BY 3.0) and GeoNames (CC BY 4.0). Qubeibeh and Nabi Samwil are proposals. The illustration imagines the ship, pilgrims and city. The kilometre scale cannot settle the guide’s miles.",
+  "routes": [
+    {
+      "name": "By Ascalon",
+      "time": "V · 1041–1042",
+      "major": true,
+      "tint": "#275879",
+      "note": "Jaffa, then Jerusalem. Which hill comes between them in XIV?",
+      "visits": [
+        {
+          "id": "coast/ascalon",
+          "place": "Ascalon",
+          "label": "After the castle",
+          "locator": "V · 1041–1042",
+          "note": "Pilgrims pass the Castle of Pilgrims on the way to Ascalon. The next name takes them back up the coast.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "coast/jaffa",
+          "place": "Jaffa",
+          "label": "A day and a half",
+          "locator": "V · 985–988, 1041–1042",
+          "note": "Pilgrims can also sail here from Cyprus. Both choices leave the same port ahead of the inland journey.",
+          "links": [
+            { "label": "The time from port", "hash": "#mandeville-timeline?event=haven" }
+          ],
+          "refs": [0, 2]
+        },
+        {
+          "id": "coast/city",
+          "place": "Jerusalem",
+          "label": "A gap in the list",
+          "locator": "V · 1042",
+          "note": "Jerusalem follows Jaffa in a few words. No town between the two earns a name in this sentence.",
+          "links": [
+            { "label": "The view in XIV", "hash": "#mandeville-timeline?event=sight" }
+          ],
+          "refs": [0, 5]
+        }
+      ],
+      "stops": ["Ascalon", "Jaffa", "Jerusalem"],
+      "refs": [0, 1, 2, 5, 12, 13, 14]
+    },
+    {
+      "name": "From Hebron",
+      "time": "IX · 1848–1855, 1928–1937",
+      "major": true,
+      "tint": "#426443",
+      "note": "The five miles to Bethlehem and two more to Jerusalem add up to the seven in the city list.",
+      "visits": [
+        {
+          "id": "south/hebron",
+          "place": "Hebron",
+          "label": "Half a day",
+          "locator": "IX · 1848–1850",
+          "note": "The road crosses plains and woods. The guide allows half a day for five miles.",
+          "links": [
+            { "label": "The guide’s half day", "hash": "#mandeville-timeline?event=woods" }
+          ],
+          "refs": [0, 3]
+        },
+        {
+          "id": "south/bethlehem",
+          "place": "Bethlehem",
+          "label": "Rachel’s tomb",
+          "locator": "IX · 1928–1937",
+          "note": "With two miles left, a tomb on the road calls up Rachel’s last child, her husband and the stones he set over her.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "south/city",
+          "place": "Jerusalem",
+          "label": "Seven in all",
+          "locator": "IX · 1928–1937 and X · 1963–1966",
+          "note": "Look back from Jerusalem. The list gives two miles to Bethlehem and seven to Hebron. Both figures fit the approach.",
+          "links": [
+            { "label": "Check Jaffa too", "hash": "#mandeville-timeline?event=radius" }
+          ],
+          "refs": [0, 5]
+        }
+      ],
+      "stops": ["Hebron", "Bethlehem", "Jerusalem"],
+      "refs": [0, 3, 4, 5, 12, 13, 14]
+    },
+    {
+      "name": "From Port Jaffa",
+      "time": "XIV · 3140–3156",
+      "major": true,
+      "tint": "#9d3828",
+      "note": "Follow the directions for a pilgrim short of time. The view at Samuel’s tomb precedes the last walk.",
+      "visits": [
+        {
+          "id": "port/jaffa",
+          "place": "Jaffa",
+          "label": "Sixteen or thirty-six?",
+          "locator": "V · 985–988, X · 1963–1966 and XIV · 3140–3147",
+          "note": "The city list gives sixteen miles. The directions repeat the day and a half of chapter V and make it thirty-six miles. The guide leaves both figures standing.",
+          "links": [
+            { "label": "Sixteen in the list", "hash": "#mandeville-timeline?event=radius" },
+            { "label": "Thirty-six by road", "hash": "#mandeville-timeline?event=miles" }
+          ],
+          "refs": [0, 2]
+        },
+        {
+          "id": "port/rames",
+          "place": "Rames",
+          "label": "Beyond the port",
+          "locator": "XIV · 3148–3151",
+          "note": "Rames comes a little way beyond Jaffa. A church stands to the south. The map follows the identification with Ramla in the account of the Pelrinages et pardouns de Acre.",
+          "links": [
+            { "label": "Both ways to Rames", "hash": "#mandeville-itinerary?item=rames" }
+          ],
+          "refs": [0, 6, 10]
+        },
+        {
+          "id": "port/dispolis",
+          "place": "Dispolis",
+          "label": "Once called Lidda",
+          "locator": "XIV · 3152–3154",
+          "note": "The earlier name links Dispolis to Lydda. The guide remembers George at the church here.",
+          "links": [
+            { "label": "The longer list", "hash": "#mandeville-itinerary?item=george" }
+          ],
+          "refs": [0, 7]
+        },
+        {
+          "id": "port/emmaus",
+          "place": "Emmaus",
+          "label": "The castle",
+          "locator": "XIV · 3154–3155, 3223–3224",
+          "note": "Both lists include the castle. Qubeibeh is one possible site, following another pilgrim guide that leads on to Samuel’s tomb. Medieval identifications of Emmaus vary.",
+          "links": [
+            { "label": "Compare the lists", "hash": "#mandeville-itinerary?item=castle" }
+          ],
+          "refs": [0, 8, 10]
+        },
+        {
+          "id": "port/joy",
+          "place": "Mount Joy",
+          "label": "The first sight",
+          "locator": "XI · 2430–2433 and XIV · 3154–3156",
+          "note": "In XI the sight of Jerusalem gives the hill its name. In XIV it tells pilgrims what to expect after Emmaus. Both passages put Samuel’s tomb here. That clue suggests Nabi Samwil, though other hills bore the name too.",
+          "links": [
+            { "label": "Why the name fits", "hash": "#mandeville-timeline?event=name" },
+            { "label": "When to look", "hash": "#mandeville-timeline?event=sight" },
+            { "label": "Before arrival", "hash": "#mandeville-itinerary?item=view" }
+          ],
+          "refs": [0, 9, 11]
+        },
+        {
+          "id": "port/city",
+          "place": "Jerusalem",
+          "label": "The last walk",
+          "locator": "XIV · 3155–3156, 3162–3166",
+          "note": "Only now do the pilgrims go on to Jerusalem. The guide has already described its holy places and turns back to offer another road.",
+          "links": [
+            { "label": "The last step", "hash": "#mandeville-itinerary?item=city" }
+          ],
+          "refs": [0, 5]
+        }
+      ],
+      "stops": ["Jaffa", "Rames", "Dispolis", "Emmaus", "Mount Joy", "Jerusalem"],
+      "refs": [0, 2, 6, 10, 7, 8, 9, 11, 5, 12, 13, 14]
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/782/pg782.txt",
+    "https://pleiades.stoa.org/places/687839",
+    "https://pleiades.stoa.org/places/687931",
+    "https://pleiades.stoa.org/places/687915",
+    "https://pleiades.stoa.org/places/687856",
+    "https://pleiades.stoa.org/places/687928",
+    "https://www.geonames.org/293768/",
+    "https://pleiades.stoa.org/places/687953",
+    "https://www.geonames.org/285009/",
+    "https://www.geonames.org/284949/",
+    "https://www.emmaus-nicopolis.org/english/history-of-emmaus/mameluke-period",
+    "https://bibliotekanauki.pl/articles/1623415.pdf#page=8",
+    "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+    "https://creativecommons.org/licenses/by/3.0/",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ]
+}
