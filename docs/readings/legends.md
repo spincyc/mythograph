@@ -219,11 +219,11 @@ Checks [1](../../research/verification-v6/legends.md#heike-1), [2](../../researc
 
 **What does Antoku’s mother add when she tells the story of his death?**
 
-At Ōhara Kenreimon’in recalls Lady Nii asking her to survive and pray. She reads her losses through the six realms. The narrator blames Kiyomori. Koten dates her death to 1191, Sadler’s selection to 1213.
+At Ōhara Kenreimon’in recalls Lady Nii asking her to survive and pray. She reads her losses through the six realms. The narrator blames Kiyomori. Koten dates her death to 1191, the anthology selection to 1213.
 
 **Records** · Key passages by edition, section and unit. Link each telling to its speaker, setting and shared event. Preserve local dates separately from reading order.
 
-**Design** · Run twelve books across the page. Set the Kanjō coda below, with arcs from memories to earlier scenes and the Akashi dream nested inside the interview. Select the loss to align both tellings. Switching to Sadler marks the interview gap at note 11 while keeping the convent bell in place.
+**Design** · Run twelve books across the page. Set the Kanjō coda below, with arcs from memories to earlier scenes and the Akashi dream nested inside the interview. Select the loss to align both tellings. Switching to the anthology marks the interview gap at note 11 while keeping the convent bell in place.
 
 **Try it** · Dan-no-ura shows one death for Antoku and a separate rescue for his mother. The Dragon Palace never becomes a port.
 
