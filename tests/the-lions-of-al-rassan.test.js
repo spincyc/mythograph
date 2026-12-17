@@ -25,6 +25,23 @@ test("Garcia’s charge stops short of the wall and never reaches the southern p
   assert.equal(ride.visits.at(-1).links[0].hash, "#the-lions-of-al-rassan-testimony?item=walls");
 });
 
+test("The Duric and Jaloña frame Valledo in the inset, clear of the level ranch approach", () => {
+  const { coast, lakes, rivers, hills, ridges, roads } = map.land;
+  const [left, top, width, height] = map.places.regions.Valledo;
+  const inside = ([x, y]) => x >= left && x <= left + width && y >= top && y <= top + height;
+  const [grassland] = map.places.titles["Grasslands of Valledo"];
+  assert.equal(coast.length, 0);
+  assert.equal(ridges.length, 0);
+  assert.equal(rivers.length, 1);
+  assert.ok(hills.length > 0);
+  assert.ok(rivers.flat().every(point => inside(point) && point[0] < grassland));
+  assert.ok(hills.flat().every(point => inside(point) && point[0] > grassland));
+  assert.ok(roads[0].points.every(point => !inside(point)));
+  assert.equal(lakes.length, 1);
+  assert.ok(lakes[0].every(point => point[1] > anchors.pool[1] && !inside(point)));
+  assert.match(ride.visits.at(-1).note, /two hollows/);
+});
+
 test("Miranda can question the direction. Only the reader gets the private plan and the order", () => {
   const links = Object.values(marks).filter(m => m.mark === "link");
   assert.deepEqual(links.filter(m => m.to === "walls").map(m => m.from), ["horses", "charge"]);

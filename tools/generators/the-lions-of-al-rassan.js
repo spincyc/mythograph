@@ -63,6 +63,56 @@ function pasture(x, y, scale) {
   ), x, y);
 }
 
+// The two hollows are behind Garcia on level ground (¶33–34). Draw their
+// near lips over the bowmen's legs, keeping the open line of the charge.
+function hollow(x, y, scale, hat) {
+  const rnd = dice(x);
+  return place(group(
+    shape(smooth([[-74, 2], [-33, -15], [13, -13], [42, -16], [76, -5],
+      [52, 12], [7, 18], [-53, 12]], 12, true), "interior", "#79714c"),
+    person(-14, 13, { pose: "kneel", hat, scale, tint: "#24655d" }),
+    line(arc(6, -29, 22, 36, -90, 90, 15), 3),
+    line([[6, -65], [6, 7]], 1.3),
+    shape([[-79, 1], [-42, 4], [2, 9], [39, 6], [82, -6], [50, 10], [22, 15],
+      [2, 20], [-11, 15], [-45, 12]], "metal", "#b4ae6e"),
+    times(13, i => {
+      const x = i * 13 - 79 + rnd(-4, 4), y = 18 - Math.abs(x) / 7 + rnd(0, 10);
+      return line([[x - 5, y - 5], [x, y], [x - 2, y - rnd(6, 13)], [x, y], [x + 4, y - 4]], 1);
+    }),
+    line([[-90, 1], [-66, -12], [-37, -19]], 1),
+    line([[47, -21], [74, -19], [89, -11]], 1),
+    line([[35, 23], [60, 18], [85, 8]], 1),
+  ), x, y);
+}
+
+// A separate strip for the country Garcia pictures on the way north (¶6–7).
+// The text places the grasslands between two features, without bearings.
+function valledo() {
+  const region = panel(44, 766, 947, 921);
+  const [left, top, width, height] = region;
+  const border = (d, weight) => {
+    const corners = box(left + d, top + d, width - d * 2, height - d * 2);
+    return line([...corners, corners[0]], weight);
+  };
+  const duric = [[229, 841], [208, 853], [177, 849], [163, 871], [146, 878],
+    [119, 867], [105, 866], [91, 886], [72, 891], [left, 884]];
+  return {
+    region,
+    rivers: [duric],
+    hills: [[[680, 880], [728, 877], [767, 859], [794, 862], [844, 851], [899, 870]],
+      [[746, 890], [809, 882], [864, 890], [895, 885]]],
+    frame: group(
+      border(0, 2.2), border(5, 0.9),
+      shape(ring(...duric[0], 5), "glass", "#54848b"),
+      // Leave a low silhouette where the vector-only relief style omits hill glyphs.
+      line(smooth([[668, 885], [714, 868], [749, 872], [789, 847], [841, 865], [881, 857], [910, 877]]), 1.3),
+      line(smooth([[702, 891], [741, 880], [776, 884], [807, 874], [859, 883], [888, 881], [922, 893]]), 1.1),
+      times(3, i => horse(432 + i * 63, 904 - (i % 2) * 9,
+        { gait: "gallop", scale: 1.5, tint: ["#754322", "#bc8547", "#594033"][i] })),
+    ),
+  };
+}
+
 function land() {
   const a = {
     wood: [86, 524], pool: [254, 500], pit: [429, 329], edge: [557, 334], halt: [856, 334],
@@ -72,7 +122,7 @@ function land() {
   const country = wood([[6, 112], [105, 91], [145, 139], [224, 112], [243, 152], [317, 130], [383, 177],
     [463, 147], [495, 209], [553, 247], [554, 312], [535, 383], [552, 469], [487, 517], [528, 613],
     [425, 658], [372, 731], [277, 693], [189, 742], [140, 705], [65, 742], [0, 718]],
-    [[405, 340, 94, 89], [249, 570, 105, 79]]);
+    [[405, 340, 94, 89], [249, 570, 105, 79], [254, 457, 52, 28], [84, 573, 57, 30]]);
   const visit = (id, stop, offset, label, paragraphs, note, ...links) => ({
     stop: { at: a[id], offset, major: true, kind: "illustrated" },
     visit: { id: "garcia/" + id, place: stop, label, ...cite(paragraphs, note), ...(links.length && { links }) },
@@ -89,7 +139,7 @@ function land() {
       "The wall comes into view. Garcia takes a fresh mount and orders his men to attack the ranch first. He says the horses can wait. Nothing places Miranda among his listeners.",
       guide("What the reader hears", "testimony", "item=reader")),
     visit("halt", "Wet grass", [0, 54], "The charge stops", "31–38, 45, 51–56, 65–68",
-      "Arrows thin the charge. Garcia reins in here. Only later does he walk towards the wall under guard. When he claims he came for horses, Miranda asks why he rode towards her. She knows the pasture lies south.",
+      "Garcia reins in as arrows thin the charge. Behind him, bowmen rise from two hollows. Only later does he walk towards the wall under guard. He says he came for horses. Miranda asks why he rode towards her when the pasture lies south.",
       guide("Miranda’s question", "testimony", "item=walls")),
   ];
   const bends = [
@@ -101,7 +151,9 @@ function land() {
   const track = [a.wood, ...bends.flatMap((b, i) => [...b, trail[i + 1].stop.at])];
   const scale = 5.9, [hx, hy] = a.halt;
   const pool = [a.pool[0] + 4, a.pool[1] + 85];
+  const { rivers, hills, frame, region } = valledo();
   const scene = group(
+    frame, hollow(590, 141, scale, "hair"), hollow(771, 132, scale, "cap"),
     shape(ribbon(smooth(track), 30, 32), "interior", "#f0dfa5"),
     shape(arrow(track, { tail: 8, neck: 17, head: 45, length: 40 }), "roof", "#a03725"),
     shape(ring(...a.pit, 22, 12), "metal", "#45362d"),
@@ -112,11 +164,11 @@ function land() {
   );
   return {
     ...work, id: companion, name: "The road Garcia chose", anchors: a,
-    note: "Trace Garcia’s charge to its halt in the grass. The pasture lies due south of the wall. That difference gives Miranda her question. Chapter 5, paragraphs 1 and 18–34, give the wood, the pool on the right, the bend, the traps and the halt. Paragraphs 45 and 65–68 distinguish the later walk under guard from the choice he made on horseback. This sketch keeps the directions. Distances, outlines, spacing, colours and the design of the stockade are imagined. Figures show different moments and give no count of the herd.",
+    note: "Trace Garcia’s charge to its halt in the grass. The pasture lies due south of the wall. That difference gives Miranda her question. Chapter 5, paragraphs 1 and 18–34, give the wood, the pool on the right, the bend, the traps and the halt. Garcia looks back and sees bowmen rise from two hollows. Paragraphs 45 and 65–68 distinguish the later walk under guard from the choice he made on horseback. The ranch sketch keeps the directions. The inset shows the wider grasslands between the Duric’s source and the Jaloña foothills (paragraphs 6–7). Its orientation and the river’s course are imagined, as are distances, outlines, spacing, colours and the design of the stockade. Figures show different moments and give no count of the herd.",
     geography: { chart: "land", compass: [1172, 510], cartouche: [261, 80], climate: "none", symbolScale: 1.55 },
     scene,
     land: {
-      coast: [], forests: [country], lakes: [ring(...pool, 85, 43, 18)],
+      coast: [], forests: [country], lakes: [ring(...pool, 85, 43, 18)], rivers, hills,
       roads: [{ name: "Garcia’s approach", points: track, kind: "track" }],
     },
     places: {
@@ -129,9 +181,16 @@ function land() {
         "He came for horses.": [736, 551, 0, 32, "warning"],
         "Miranda’s question": [736, 666, 0, 19, "plain"],
         "Why ride at the wall?": [736, 716, 0, 36, "warning"],
-        "Grasslands of Valledo": [446, 857, 0, 27, "plain"],
+        "Bowmen in two hollows": [681, 54, 0, 21, "plain"],
+        "Source of the Duric": [182, 818, 0, 22, "river"],
+        "Grasslands of Valledo": [495, 846, 0, 28, "plain"],
+        "Regional sketch · not to scale": [495, 806, 0, 17, "plain"],
+        "Jaloña foothills": [798, 818, 0, 22, "plain"],
       },
-      regions: { "Through the wood": panel(0, 48, 586, 777), "Wall and pasture": panel(514, 95, 1400, 950) },
+      regions: {
+        "Through the wood": panel(0, 48, 586, 755), "Wall and pasture": panel(514, 30, 1400, 950),
+        "Valledo": region,
+      },
     },
     passages,
     books: book([{
