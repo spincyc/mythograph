@@ -34,9 +34,9 @@
     "edition": "THOMAS PYNCHON · MASON & DIXON (1752–1786)",
     "ordinate": "stop-sequence",
     "anchors": ["md-eleven-days", "md-transit-1761", "md-stargazers-stone", "md-post-west", "md-winter", "md-dunkard-halt", "md-west", "md-transit-1769", "md-mason-dies", "md-frame-opens"],
-    "colophon": "Ordinal station sequence with explicit calendar & multi-year scale breaks: Mason's 1752 missing-days tale, Ch. 73's westward speculation, and Cherrycoke's struck Darby memory stay segregated from verified survey dwells.",
+    "colophon": "The Six Nations escort sets a limit at the Warrior Path. Cherrycoke imagines the surveyors pressing on across the Mississippi.",
     "notes": [
-      "Britain's Calendar (New Style) Act jumped directly from Sept 2 to Sept 14, 1752—omitting 11 civil dates; Mason's Ch. 56 library detour enters strictly as an unverified retrospective report.",
+      "Under Britain’s Calendar (New Style) Act, September 14 followed September 2 in 1752. In chapter 56, Mason tells Dixon he visited a library during the missing eleven days.",
       "Part I ch. 1 (plates-public-records): Cherrycoke misses Mason's Oct 1786 funeral, earns Christmastide lodging by entertaining Pitt and Pliny, names Darby on the 1766 ridge, and immediately questions that presence.",
       "Historical westward survey halts at Dunkard Creek / Warrior Path (Oct 1767); Ch. 73's extension across the Mississippi is marked strictly as unplaced speculation."
     ],
@@ -76,9 +76,9 @@
         "end": 11,
         "kind": "report",
         "evidence": "inferred",
-        "label": "Sept 2 -> 14, 1752 (Omitted)",
+        "label": "Sept 2 → 14, 1752",
         "locator": "Ch. 56 · Calendar Act 1750 (md-eleven-days, md-lost-eleven-detour)",
-        "note": "Britain jumps directly from Sept 2 to Sept 14, 1752; Mason tells Dixon in winter 1765–66 that he wandered through the omitted 11 days and emerged at Rebekah's kiss (unverified tale)."
+        "note": "In winter quarters in 1765–66, Mason tells Dixon he wandered through the eleven days missing from Britain’s calendar until Rebekah kissed him. The bite mark he offers as proof has vanished."
       },
       {
         "id": "m02-seahorse",
@@ -220,9 +220,9 @@
         "position": 47,
         "kind": "arrival",
         "evidence": "primary",
-        "label": "Warrior Path Halt (Oct 1767)",
-        "locator": "Part II (md-dunkard-halt)",
-        "note": "Historical westward terminus of the Visto at Dunkard Creek / Great Warrior Path before returning east (Baltimore slave keys & Sept 1768 Halifax sailing)."
+        "label": "Warrior Path · Oct 1767",
+        "locator": "Part II · Chs. 69–70 (md-dunkard-halt)",
+        "note": "The Six Nations escort limits the survey at the Warrior Path near Dunkard Creek. In chapter 70 the surveyors negotiate a short extension."
       },
       {
         "id": "m11-imagined-west",
@@ -237,9 +237,9 @@
         "status": "unplaced",
         "uncertain": true,
         "evidence": "disputed",
-        "label": "Imagined Westward Line (Ch. 73)",
+        "label": "Imagined west · Ch. 73",
         "locator": "Part II · Ch. 73 (md-west)",
-        "note": "Cherrycoke's speculative detour imagining Mason and Dixon ignoring the halt and crossing the Mississippi—strictly separated from the Sept 1768 departure."
+        "note": "Cherrycoke imagines Mason and Dixon ignoring the halt and crossing the Mississippi. The surveyors actually sail from Halifax in September 1768."
       },
       {
         "id": "m12-baltimore-halifax",
@@ -309,7 +309,7 @@
     "defaultMode": "all",
     "modes": [
       { "id": "all", "label": "Full Survey & Frame" },
-      { "id": "verified-only", "label": "Verified Stops Only" },
+      { "id": "verified-only", "label": "Surveyors’ stops" },
       { "id": "dwells", "label": "Observatory Dwells" }
     ],
     "scrubber": {
@@ -353,8 +353,8 @@
     "presets": [
       {
         "id": "verified-survey-stations-only",
-        "label": "Verified Stations (Excl. 11 Days & Ch. 73)",
-        "note": "Dims Mason's 1752 missing-days tale and Cherrycoke's imagined Mississippi extension to isolate historically attested survey stations.",
+        "label": "Follow the surveyors",
+        "note": "Follow Mason and Dixon from port to camp. Their stops stand out against Mason’s tale of the missing days and Cherrycoke’s imagined Mississippi crossing.",
         "mode": "verified-only"
       },
       {
