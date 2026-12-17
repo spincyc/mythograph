@@ -3,9 +3,9 @@
   "archetype": "flow",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · OBSERVED ITINERARY & TOWER ASCENT PLATE",
-  "subtitle": "Where an Apparent Itinerary Stops Being Observed — Market Separation, Projected Honeymoon Plans & Ringdom Ascent (Senlin Ascends – The Fall of Babel)",
+  "subtitle": "Senlin’s climb from the Market to Nebos",
   "edition": "JOSIAH BANCROFT (2013–2021)",
-  "note": "Analytical itinerary flow comparing what Thomas Senlin directly observes against what he merely plans or loses from view. Part I (stages 1-6) traces the opening Market passage in Senlin Ascends from the halted train through the stalls, butcher's awning break, clothing bazaar, socks cart split past two roped sisters, and the missing trunk — keeping Marya's last observed position separate from Senlin's and marking Central Station and The Baths strictly as projected intentions. Part II (stages 7-11) tracks how that fracture forces Senlin from the Basement and Parlor through The Baths, New Babel, the Sphinx's Pelphia contract, and the fall of Nebos.",
+  "note": "Senlin waits at the socks cart while Marya walks past two sisters tied together by a rope. He loses sight of her. His search takes him up the Tower, where Ogier’s portrait gives him a clue to her whereabouts.",
   "sources": [
     "https://worldswithoutend.com/novel.asp?ID=27918",
     "https://en.wikipedia.org/wiki/Senlin_Ascends",
@@ -30,7 +30,7 @@
   ],
   "spec": {
     "title": "LOSING SIGHT IN THE MARKET & RINGDOM ASCENT",
-    "colophon": "Limit verified against Senlin Ascends opening excerpt: losing sight of the trunk identifies no thief or trunk route, and The Baths in Part I is strictly an imagined intention, never a shortcut for the witnessed path.",
+    "colophon": "At the cart, Senlin finds the trunk gone. He sees no thief and cannot tell where the trunk went. The Baths are still a honeymoon plan.",
     "calendar": "The Books of Babel · Opening Market Excerpt & Four-Volume Tower Ascent",
     "spanTag": "Market Entry to Summit",
     "spineLabel": "ITINERARY SPINE",
@@ -60,7 +60,7 @@
         "weight": 1.0,
         "eventLabel": "Together",
         "phase": "shared",
-        "metric": 0,
+        "recordLabel": "On foot",
         "major": true,
         "note": "Congestion forces disembarkation short of Central Station; conductor's instruction and Everyman's Guide warn travelers to keep companions in view."
       },
@@ -73,7 +73,7 @@
         "weight": 1.0,
         "eventLabel": "Tracks lost",
         "phase": "shared",
-        "metric": 0,
+        "recordLabel": "Among stalls",
         "major": false,
         "note": "Entering the Market on foot, Senlin loses sight of the railway tracks and his orientation as the dense crowd opens unpredictable gaps."
       },
@@ -86,7 +86,7 @@
         "weight": 1.0,
         "eventLabel": "Tower in sight",
         "phase": "shared",
-        "metric": 0,
+        "recordLabel": "Gap in the awnings",
         "major": true,
         "note": "A break in the awnings restores clear sight of the Tower for both Senlin and Marya; Senlin pictures resting at The Baths later that same day."
       },
@@ -99,7 +99,7 @@
         "weight": 1.0,
         "eventLabel": "Bazaar pause",
         "phase": "fracture",
-        "metric": 0,
+        "recordLabel": "Marya’s hat",
         "major": false,
         "note": "They pause for a possible purchase; a cart, Marya's conspicuous hat, and the crowd expose competing approaches to keeping track of a companion."
       },
@@ -112,7 +112,7 @@
         "weight": 1.02,
         "eventLabel": "Senlin waits",
         "phase": "fracture",
-        "metric": 0,
+        "recordLabel": "Past the sisters",
         "major": true,
         "note": "Senlin proposes to wait with the luggage by the socks cart; Marya steps onward past two older sisters tied together by a rope."
       },
@@ -125,7 +125,7 @@
         "weight": 1.02,
         "eventLabel": "No transfer seen",
         "phase": "fracture",
-        "metric": 0,
+        "recordLabel": "Empty hand",
         "major": true,
         "note": "Reaching down for the trunk handle, Senlin discovers absence alone. No thief or trunk route is witnessed; Marya's path ends beyond observation."
       },
@@ -141,7 +141,7 @@
         "breakLabel": "TOWER ASCENT",
         "eventLabel": "Escape with Edith",
         "phase": "lower",
-        "metric": 2,
+        "recordLabel": "Ringdoms 1–2",
         "major": false,
         "note": "Entering the Tower alone after days outside, Senlin is robbed by Adam in the Basement and escapes the Parlor's hanging cages alongside Edith."
       },
@@ -154,7 +154,7 @@
         "weight": 1.05,
         "eventLabel": "Portrait found",
         "phase": "lower",
-        "metric": 3,
+        "recordLabel": "Ogier’s studio",
         "major": true,
         "note": "Reaching the intended third-level honeymoon destination under changed circumstances: Ogier's disturbed portrait confirms Marya sat for him; Tarrou is made a hod."
       },
@@ -167,7 +167,7 @@
         "weight": 1.05,
         "eventLabel": "Four aboard",
         "phase": "airship",
-        "metric": 4,
+        "recordLabel": "Stone Cloud",
         "major": true,
         "note": "Waking among Goll's people, Senlin unites with Edith, Adam, and Voleta and escapes New Babel aboard the stolen airship Stone Cloud."
       },
@@ -180,7 +180,7 @@
         "weight": 1.05,
         "eventLabel": "Crew divides",
         "phase": "airship",
-        "metric": 6,
+        "recordLabel": "Pelphia · R5",
         "major": false,
         "note": "Sky piracy, Marat's Silk Reef, Byron and the Sphinx's zoetrope vault; Edith commands State of Art while Senlin investigates Pelphia."
       },
@@ -193,7 +193,7 @@
         "weight": 1.08,
         "eventLabel": "Summit",
         "phase": "summit",
-        "metric": 9,
+        "recordLabel": "Above Ringdom 64",
         "major": true,
         "note": "Adam faces trial in Nebos with Ida and Runa; the Brick Layer's hidden work is revealed as the Tower's political order collapses."
       }
@@ -241,7 +241,7 @@
       {
         "id": "plan-baths-lodging",
         "title": "Projected Destination · The Baths (Honeymoon Intention)",
-        "subtitle": "Imagined rest on Tier III — not a witnessed shortcut",
+        "subtitle": "Senlin imagines resting on Tier III",
         "badges": ["Intention Only"],
         "note": "Glimpsing the Tower above the butcher's stall, Senlin imagines lodging peacefully at The Baths later that afternoon. In the opening passage, The Baths exists strictly as an unfulfilled plan.",
         "color": "#6a3a7a",
@@ -307,7 +307,7 @@
       },
       {
         "id": "art-ogier-paintings",
-        "label": "EVIDENCE CHAIN · MARYA'S PORTRAIT & ZOETROPE",
+        "label": "Marya’s portrait and the zoetrope",
         "badgeStage": "the-baths",
         "badgeDx": -20,
         "color": "#286482",
@@ -411,22 +411,12 @@
       }
     ],
     "metricSeries": {
-      "label": "RINGDOM",
-      "unit": "tier",
-      "domain": [0, 10],
-      "ticks": [9, 4, 0],
-      "color": "#8f6b3e",
-      "fillColor": "#dec79c",
+      "label": "STORY STAGES",
       "biomes": [
         { "snapLeft": true, "toStage": "clothing-bazaar", "toDx": -10, "label": "OUTER MARKET", "color": "#e4d8b3" },
         { "fromStage": "clothing-bazaar", "fromDx": -10, "beforeBreak": 0, "label": "BAZAAR BREAK", "color": "#e6c3b6" },
         { "afterBreak": 0, "toStage": "new-babel", "toDx": 28, "label": "LOWER RINGDOMS (I-IV)", "color": "#e8d2a4" },
         { "fromStage": "new-babel", "fromDx": 28, "snapRight": true, "label": "MID-TOWER TO NEBOS", "color": "#d4dde8" }
-      ],
-      "callouts": [
-        { "stage": "train-halt", "value": 0, "label": "Ground Market", "dy": -7, "align": "start" },
-        { "stage": "the-baths", "value": 3, "label": "Tier III Baths", "dy": -7 },
-        { "stage": "nebos-fall", "value": 9, "label": "Summit / Nebos", "dy": 14, "align": "end" }
       ]
     },
     "ledger": {

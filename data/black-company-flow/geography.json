@@ -3,9 +3,9 @@
   "archetype": "flow",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · MERCENARY ATTRITION & ANNALIST CUSTODY PLATE",
-  "subtitle": "From Beryl to Barrowland, Dejagore, Fifteen-Year Stasis & Shivetya's Seat — Company Movements & Whose Past Each Annalist Recovers",
+  "subtitle": "Who survives to keep the Annals?",
   "edition": "GLEN COOK (1984–2000) · BOOKS OF THE NORTH, SOUTH & GLITTERING STONE",
-  "note": "Campaign and annalist-custody plate tracing the last Free Company of Khatovar across Glen Cook's ten-volume cycle (The Black Company to Soldiers Live). Contrasts veteran attrition from Beryl to the Barrowland nadir (~7 survivors), southern recruitment via the Nar and Taglios, the fractured siege of Dejagore/Stormgard/Jaicur, and the fifteen-year ice stasis against the succession of Annalists (Croaker, Lady, Murgen, Sleepy, Croaker/Shivetya). Preserves verified primary limits from order-annalists.json: Murgen's belief that Croaker died at Dejagore belongs strictly to Murgen's siege viewpoint and never adds a death to Croaker's timeline.",
+  "note": "Croaker carries the Annals south with a handful of veterans. At Dejagore, Lady and Murgen each take up the story while Soulcatcher holds Croaker captive. When all three lie frozen on the Glittering Plain, Sleepy writes from the Taglian underground.",
   "sources": [
     "https://us.macmillan.com/books/9781466831124/dreamsofsteel/",
     "https://us.macmillan.com/books/9781429985475/thereturnoftheblackcompany/",
@@ -28,7 +28,7 @@
   ],
   "spec": {
     "title": "THE BLACK COMPANY · ANNALS & ATTRITION FLOW",
-    "colophon": "Verified vs. Dreams of Steel Ch. 1, Bleak Seasons §§1-4, Soldiers Live: Dejagore/Stormgard/Jaicur is one besieged city; Murgen's belief of Croaker's death belongs solely to his siege layer; 4-year loss covers two missing volumes.",
+    "colophon": "Lady writes months later in Dreams of Steel, ch. 1. At the siege of Dejagore, also called Stormgard and Jaicur, Murgen believes Croaker dead. Two lost volumes cover four years (Bleak Seasons, §§1–4). Croaker resumes the Annals in Soldiers Live.",
     "calendar": "Books of the North · Books of the South · Books of the Glittering Stone",
     "spanTag": "Beryl to Glittering Plain",
     "spineLabel": "ANNALS SPINE",
@@ -208,10 +208,10 @@
       },
       {
         "id": "croaker-captivity",
-        "title": "Croaker Alive in Soulcatcher's Captivity",
-        "subtitle": "Contradicts Murgen's siege assumption of Croaker's death",
+        "title": "Soulcatcher holds Croaker captive",
+        "subtitle": "Murgen believes him dead",
         "badges": ["Alive (Captive)"],
-        "note": "Primary rule from order-annalists.json: Murgen claims the Annals believing Croaker died outside Dejagore, yet Croaker survives as Soulcatcher's captive and later escapes to rejoin Lady.",
+        "note": "Inside Dejagore, Murgen takes up the Annals because he thinks Croaker died outside the walls. Croaker survives as Soulcatcher’s captive and later escapes to rejoin Lady.",
         "color": "#2f6b47",
         "waypoints": [
           { "stage": "dejagore-siege", "dx": -16, "yOffset": 46 },
@@ -220,7 +220,7 @@
         ],
         "terminal": { "kind": "saved" },
         "labels": [
-          { "stage": "dejagore-siege", "dx": 10, "yOffset": 40, "text": "Croaker survives in captivity", "italic": true }
+          { "stage": "dejagore-siege", "dx": 56, "yOffset": 38, "text": "Croaker survives in captivity", "italic": true }
         ]
       },
       {
@@ -397,8 +397,8 @@
       ]
     },
     "ledger": {
-      "label": "ANNALIST LEDGER",
-      "sublabel": "Who Holds the Pen",
+      "label": "THE ANNALISTS",
+      "sublabel": "Who holds the pen",
       "phases": [
         {
           "snapLeft": true,
@@ -445,9 +445,9 @@
       ]
     },
     "mirror": {
-      "upperTrack": { "label": "COMPANY CAMPAIGN", "sublabel": "Verified Theater & Force Events", "color": "#286482" },
-      "lowerTrack": { "label": "ANNALIST EPISTEMICS", "sublabel": "Viewpoint Limits & Missing Years", "color": "#9a5a24" },
-      "lowerCardTag": "ANNALIST AUDIT",
+      "upperTrack": { "label": "COMPANY CAMPAIGN", "sublabel": "What the Company faces", "color": "#286482" },
+      "lowerTrack": { "label": "THE ANNALS", "sublabel": "What the writers know", "color": "#9a5a24" },
+      "lowerCardTag": "IN THE ANNALS",
       "relationStyles": {
         "witnessed": { "label": "RECORDED", "icon": "bars", "color": "#286482" },
         "contested": { "label": "FALSE BELIEF", "icon": "swap", "color": "#a63829" },
@@ -490,7 +490,7 @@
           "heading": "IV · Dejagore / Stormgard / Jaicur",
           "upperSource": "Dreams of Steel & Bleak Seasons",
           "upperText": "Croaker is taken captive by Soulcatcher while Lady rebuilds outside and Murgen defends the walls.",
-          "lowerText": "Murgen's claim of the Annals presupposes Croaker's death — a local siege belief, NEVER a death event."
+          "lowerText": "Inside the walls, Murgen believes Croaker dead and takes up the Annals."
         },
         {
           "id": "bc-5",

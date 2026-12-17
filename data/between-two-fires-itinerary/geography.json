@@ -3,9 +3,9 @@
   "archetype": "itinerary",
   "preferDark": false,
   "kicker": "MYTHOGRAPH · MAREY SPACE-TIME ITINERARY · PLATE II",
-  "subtitle": "Christopher Buehlman (2012) · Normandy to Avignon Across Four Local Chapter Clocks, Illusory Stops & Unmeasured Hell",
+  "subtitle": "Christopher Buehlman (2012) · Normandy to Avignon",
   "edition": "Between Two Fires (Chs. 1–43 & Epilogue)",
-  "note": "Marey space-time schedule tracking Thomas de Givras, Delphine, and Father Matthieu Hanicotte southward through plague-stricken 1348 France from the dead Norman village to Avignon's Palais des Papes and back. Four aligned local clock panels separated by explicit breaks keep Normandy road days, Paris sojourn days, Rhône river separation, and Avignon's siege distinct from Bel-phegor's illusory castle mirage and Thomas's unmeasured harrowing of Hell.",
+  "note": "Thomas, Delphine and Father Matthieu seek shelter on the plague road. Bel-phegor’s castle vanishes at dawn. Four stretches of the journey count days. The last two scenes follow Thomas out of Hell and back to the barn without saying how much time passes.",
   "sources": [
     "https://us.macmillan.com/books/9781250439208/betweentwofires/",
     "https://en.wikipedia.org/wiki/Between_Two_Fires_(novel)",
@@ -24,11 +24,11 @@
     { "name": "Avignon & Palais des Papes", "at": [124, 716], "major": true, "note": "Impostor pope, dungeon rescue, Grand Tinel unmasking of Baal-Zebuth, and corpse-cart awakening (Chs. 30–43)." }
   ],
   "spec": {
-    "title": "Between Two Fires — 1348 Plague Road Stops, Dwells & Mirages",
+    "title": "Between Two Fires · Shelter in 1348",
     "work": "Between Two Fires",
     "edition": "Christopher Buehlman (Chs. 1–43)",
     "ordinate": "stop-sequence",
-    "colophon": "Ordinal north-to-south station sequence; no velocity implied. Bel-phegor's illusory castle and unmeasured Hell stay outside confirmed earthly dwell totals.",
+    "colophon": "Rows follow the road south. The bars show how long the travellers stay. The last two steps give the order of events only.",
     "anchors": [
       "data/between-two-fires-timeline/geography.json#btf-normandy-rescue",
       "data/between-two-fires-timeline/geography.json#btf-paris-statues",
@@ -59,7 +59,17 @@
       { "id": "normandy-road", "label": "Normandy–Mantes (Chs. 1–8)", "unit": "day", "min": 0, "max": 8 },
       { "id": "paris-burgundy", "label": "Paris & Burgundy (Chs. 9–21)", "unit": "day", "min": 0, "max": 7 },
       { "id": "rhone-split", "label": "Rhône & Separation (Chs. 22–30)", "unit": "day", "min": 0, "max": 8 },
-      { "id": "avignon-return", "label": "Avignon & Return (Chs. 31–43)", "unit": "day", "min": 0, "max": 13 }
+      { "id": "avignon-return", "label": "Avignon (Chs. 31–40)", "unit": "day", "min": 0, "max": 4 },
+      { "id": "hell-barn", "label": "Return (Chs. 41–43)", "unit": "step", "min": 1, "max": 2 }
+    ],
+    "legs": [
+      {
+        "from": "btf-grand-tinel",
+        "to": "btf-normandy-return",
+        "uncertain": true,
+        "label": "Delphine at the barn again",
+        "note": "After Delphine dies at the Grand Tinel, Thomas finds her alive in Normandy. How she comes to be there remains open (Chs. 39–43)."
+      }
     ],
     "samples": [
       {
@@ -295,7 +305,7 @@
         "place": "Avignon & Palais",
         "travelerId": "thomas",
         "panelId": "avignon-return",
-        "clock": "Avignon & return",
+        "clock": "Avignon",
         "unit": "day",
         "position": 1,
         "end": 3,
@@ -305,7 +315,7 @@
         "note": "Betrayed to the false pope, Thomas is jailed until Delphine frees him and revives the true Clement VI.",
         "evidence": "primary",
         "breakBefore": true,
-        "breakLabel": "AVIGNON / HELL",
+        "breakLabel": "AVIGNON",
         "refs": [3, 4]
       },
       {
@@ -316,7 +326,7 @@
         "place": "Avignon & Palais",
         "travelerId": "delphine",
         "panelId": "avignon-return",
-        "clock": "Avignon & return",
+        "clock": "Avignon",
         "unit": "day",
         "position": 4,
         "kind": "departure",
@@ -333,10 +343,12 @@
         "stationId": "avignon-palais",
         "place": "Avignon & Palais",
         "travelerId": "thomas",
-        "panelId": "avignon-return",
-        "clock": "Avignon & return",
-        "unit": "day",
-        "position": 5,
+        "panelId": "hell-barn",
+        "clock": "Return",
+        "unit": "step",
+        "position": 1,
+        "breakBefore": true,
+        "breakLabel": "TIME UNKNOWN",
         "kind": "report",
         "label": "Hell (unmeasured)",
         "locator": "Chs. 41–43 · harrowing and late-October corpse cart",
@@ -351,14 +363,14 @@
         "stationId": "normandy-barn",
         "place": "Dead Norman Village",
         "travelerId": "delphine",
-        "panelId": "avignon-return",
-        "clock": "Avignon & return",
-        "unit": "day",
-        "position": 12,
-        "kind": "arrival",
+        "panelId": "hell-barn",
+        "clock": "Return",
+        "unit": "step",
+        "position": 2,
+        "kind": "stop",
         "label": "Return to barn",
         "locator": "Ch. 43 · the farm and Parsnip alive",
-        "note": "Thomas reaches the Norman farm again where Delphine wakes beside Parsnip without memory of the road.",
+        "note": "At the barn where they first met in Chapter 1, Thomas knows Delphine’s name. She wakes beside Parsnip without memory of the road.",
         "evidence": "primary",
         "refs": [1, 5]
       }
@@ -367,9 +379,9 @@
   "dynamic": {
     "defaultMode": "all",
     "modes": [
-      { "id": "all", "label": "Full Itinerary" },
-      { "id": "verified-only", "label": "Verified Stops" },
-      { "id": "dwells", "label": "Confirmed Dwells" }
+      { "id": "all", "label": "Full journey" },
+      { "id": "verified-only", "label": "Road stops" },
+      { "id": "dwells", "label": "Measured stays" }
     ],
     "scrubber": {
       "kind": "stage",
@@ -405,20 +417,21 @@
       { "id": "delphine", "label": "Delphine", "group": "Travelers" },
       { "id": "matthieu", "label": "Father Matthieu", "group": "Travelers" },
       { "id": "paris-burgundy", "label": "Paris & Burgundy Panel", "group": "Clock Panels" },
-      { "id": "avignon-return", "label": "Avignon & Return Panel", "group": "Clock Panels" }
+      { "id": "avignon-return", "label": "Avignon", "group": "Clock Panels" },
+      { "id": "hell-barn", "label": "Hell and the barn", "group": "Clock Panels" }
     ],
     "clickAction": "scrub",
     "presets": [
       {
         "id": "confirmed-road-dwells",
-        "label": "Confirmed Plague-Road Dwells",
+        "label": "How long they stay",
         "note": "Shows measured stays along the road. The overnight burial report, Bel-phegor’s castle and the descent into Hell have no measured duration.",
         "mode": "dwells"
       },
       {
         "id": "verified-stops-only",
-        "label": "Verified Landfalls Only",
-        "note": "Dims Bel-phegor's illusory tournament, the uncertain convent separation, and the unmeasured Hell report.",
+        "label": "Where the travellers stop",
+        "note": "The travellers stay at Jehan’s house in Paris. Bel-phegor’s castle vanishes at dawn. The castle, the burial night, the uncertain convent parting and Thomas’s time in Hell fade from view.",
         "mode": "verified-only"
       },
       {
@@ -436,8 +449,8 @@
       },
       {
         "id": "avignon-reckoning-panel",
-        "label": "Avignon Siege & Return (Chs. 31–43)",
-        "note": "Solos Panel IV across the dungeon stay, Grand Tinel unmasking, unmeasured harrowing, and Normandy return.",
+        "label": "Avignon (Chs. 31–40)",
+        "note": "Delphine frees Thomas from the dungeon and shields Clement VI at the Grand Tinel.",
         "lens": "avignon-return"
       }
     ]
