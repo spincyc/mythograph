@@ -70,6 +70,7 @@ test("group by first-ranked hit and follow the visible order with the keyboard",
   const { reader, lookup, matches, nodes, index, control } = palette();
   reader.worlds = [{ id: "ship", title: "The crossing", name: "A chart" }];
   index.t = ["Shore", "Shore crew", "Shore party", "Shore birds"];
+  index.v = 3; // Old indexes store one scalar label per row.
   index.r = [[0, 0, 7], [0, 1, 5], [0, 2, 3], [0, 3, 8]];
   index.c = [["coasts", "Along the shore", 0, "A landing?"]];
   index.d = ["Journeys"];
@@ -113,4 +114,16 @@ test("companion buttons preserve shelf identity including repeated kinds", () =>
   reader.shelfItems = [reader.data];
   reader.renderCompanions();
   assert.equal(group.hidden, true);
+});
+
+test("packed consecutive routes keep their book and stop order across empty paths", async () => {
+  const { reader, lookup, index } = palette();
+  reader.worlds = [{ id: "island", name: "Ferry", title: "Island" }];
+  index.t = ["First book", "Second book", "Empty", "South", "Return", "Landing"];
+  index.r = [[0, [0, 1], 3], [0, [2, 3], 4, 0], [0, 4, 5, 1]];
+  index.g = [[], [5], [5]];
+  const hits = await lookup("Landing");
+  assert.deepEqual(Array.from(hits, h => [h.bookTitle, h.routeName, h.stop]), [
+    ["First book", "South", "Landing"], ["Second book", "Return", "Landing"],
+  ]);
 });

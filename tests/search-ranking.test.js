@@ -5,12 +5,12 @@ const vm = require("node:vm");
 const { compile } = require("../tools/data");
 const { buildCompactSearch, companions } = require("../tools/build");
 
-// Exercise the reader's own folding, v3 decoder, ranking and first-page rendering.
+// Exercise the reader's own folding, v4 decoder, ranking and first-page rendering.
 // Stub the network and the finder controls.
 const { worlds } = compile();
 const comparisons = require("../data/comparisons.json");
 const index = buildCompactSearch(worlds, comparisons);
-assert.equal(index.v, 3);
+assert.equal(index.v, 4);
 const dom = { query: {}, matches: { classList: { remove() {} }, insertAdjacentHTML() {} } };
 const context = vm.createContext({
   Cartography: require("../atlas/render/base"), AtlasLabels: {}, Journeys: {}, AtlasCanvas: {},

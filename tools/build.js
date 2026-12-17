@@ -1195,13 +1195,13 @@ function deduplicateModel(data, comparisons) {
   };
 }
 
-// Compact v3 search index: string table, entity rows, grouped visits and optional person aliases.
+// Compact v4 search index: string table, entity rows, grouped visits and optional person aliases.
 // p: [worldIdx, nodeNameIdx, ...otherNameIndices]
-// entityRows: [worldIdx, labelIdx, typeCode, bookIdx?]
+// entityRows: [worldIdx, labelIdx or consecutive label indices, typeCode, bookIdx?]
 //   typeCode: 0=Map, 1=Collection, 2=Region, 3=Book (bookTitle=label),
 //             4=Traveler (routeName=label), 5=Group (routeName=label), 7=Landmark, 8=Detail,
 //             9=Figure, 10=Event, 11=Diagram Stop
-// groupedVisits: [worldIdx, bookIdx, routeIdx, stopIdx1, stopIdx2, ...]
+// groupedVisits: one array of stop indices per route in entity order, including empty routes.
 // c: [atlas id, title, index into d (domains), question]. No witnesses in the search payload.
 function buildCompactSearch(worlds, comparisons, tours) {
   const entries = [];
@@ -1234,14 +1234,8 @@ function buildCompactSearch(worlds, comparisons, tours) {
         rawR.push([wi, rIdx, route.members ? 5 : 4, bIdx]);
         if (route.aliases?.length) aliasesByRoute.push([wi, bIdx, rIdx, ...route.aliases.map(intern)]);
         const uniqueStops = [...new Set(route.stops)];
-        if (uniqueStops.length) {
-          const gRow = [wi, bIdx, rIdx];
-          for (const stop of uniqueStops) {
-            gRow.push(intern(stop));
-            visited.add(stop);
-          }
-          rawG.push(gRow);
-        }
+        rawG.push(uniqueStops.map(intern));
+        for (const stop of uniqueStops) visited.add(stop);
       }
     }
     const itemChart = item.geography?.chart || "land";
@@ -1268,17 +1262,26 @@ function buildCompactSearch(worlds, comparisons, tours) {
     t[i] = sorted[i].s;
     remap[sorted[i].order] = i;
   }
-  const r = rawR.map((row) =>
-    row.length === 4 ? [row[0], remap[row[1]], row[2], remap[row[3]]] : [row[0], remap[row[1]], row[2]],
-  );
-  const g = rawG.map((row) => {
-    const out = [row[0], remap[row[1]], remap[row[2]]];
-    for (let i = 3; i < row.length; i++) out.push(remap[row[i]]);
-    return out;
-  });
+  // Keep the ranking tie-break (encounter order) while sharing the sheet,
+  // kind and book across consecutive labels. A route already carries every
+  // reference its stops need, so the stop lists need no repeated header.
+  const r = [];
+  for (const [wi, label, type, book] of rawR) {
+    const last = r.at(-1);
+    const owner = book === undefined ? undefined : remap[book];
+    if (last && last[0] === wi && last[2] === type && last[3] === owner) {
+      if (!Array.isArray(last[1])) last[1] = [last[1]];
+      last[1].push(remap[label]);
+    } else {
+      const row = [wi, remap[label], type];
+      if (owner !== undefined) row.push(owner);
+      r.push(row);
+    }
+  }
+  const g = rawG.map(stops => stops.map(i => remap[i]));
   const p = people.map(([wi, ...idx]) => [wi, ...idx.map((i) => remap[i])]);
   const a = aliasesByRoute.map(([wi, ...idx]) => [wi, ...idx.map((i) => remap[i])]);
-  const index = { v: 3, t, r, g, ...(p.length ? { p } : {}), ...(a.length ? { a } : {}) };
+  const index = { v: 4, t, r, g, ...(p.length ? { p } : {}), ...(a.length ? { a } : {}) };
   if (comparisons?.atlases.length) {
     index.d = comparisons.domains;
     index.c = comparisons.atlases.map(({ id, title, domain, question }) =>

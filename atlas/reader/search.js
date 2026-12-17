@@ -88,23 +88,27 @@
         const raw = await resp.json();
         if (raw._gzip) await MR.unpack(raw);
 
-        if (raw && !Array.isArray(raw) && raw.v === 3 && Array.isArray(raw.t) && Array.isArray(raw.r)) {
+        if (raw && !Array.isArray(raw) && (raw.v === 3 || raw.v === 4) && Array.isArray(raw.t) && Array.isArray(raw.r)) {
           const table = raw.t;
           const folded = table.map(fold);
-          const rows = raw.r;
-          for (let i = 0; i < rows.length; i++) {
-            const row = rows[i];
-            const wRef = row[0];
+          const visits = [];
+          let routeIndex = 0;
+          for (const [wRef, labels, typeCode, book] of raw.r) {
             const item = typeof wRef === "number" ? worlds[wRef] : worldsById.get(wRef);
-            if (!item) continue;
-            const lIdx = row[1];
-            const label = table[lIdx] ?? "";
-            const typeCode = row[2];
             const type = typeof typeCode === "number" ? SEARCH_TYPE_CODES[typeCode] || "Detail" : String(typeCode);
-            const bookTitle =
-              typeCode === 3 ? label : row[3] !== undefined && row[3] !== null && row[3] >= 0 ? table[row[3]] : null;
-            const routeName = typeCode === 4 || typeCode === 5 ? label : null;
-            idx.push({ item, label, type, bookTitle, routeName, stop: null, term: folded[lIdx] ?? "" });
+            const route = typeCode === 4 || typeCode === 5;
+            for (const lIdx of Array.isArray(labels) ? labels : [labels]) {
+              const stops = route && raw.v === 4 ? raw.g[routeIndex++] : [];
+              if (!item) continue;
+              const label = table[lIdx] ?? "";
+              const bookTitle = typeCode === 3 ? label : book >= 0 && book != null ? table[book] : null;
+              const routeName = route ? label : null;
+              idx.push({ item, label, type, bookTitle, routeName, stop: null, term: folded[lIdx] ?? "" });
+              for (const sIdx of stops) {
+                const stop = table[sIdx] ?? "";
+                visits.push({ item, label: stop, type: "Visit", bookTitle, routeName, stop, term: folded[sIdx] ?? "" });
+              }
+            }
           }
           if (raw.a?.length) {
             const aliases = new Map(raw.a.map(([wi, book, name, ...idx]) =>
@@ -123,7 +127,9 @@
             comparisons = raw.c.map(([id, title, d, question]) => comparisonHit(id, title, raw.d[d], question));
           }
           if (raw.tours) tours = raw.tours.map(row => tourHit(...row));
-          const groups = Array.isArray(raw.g) ? raw.g : [];
+          // Match standalone ranking by appending stops after all other hits.
+          for (const visit of visits) idx.push(visit);
+          const groups = raw.v === 3 && Array.isArray(raw.g) ? raw.g : [];
           for (let i = 0; i < groups.length; i++) {
             const gRow = groups[i];
             const wRef = gRow[0];

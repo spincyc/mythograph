@@ -323,7 +323,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert {"Foundation", "Mrs Dalloway"} <= set(kinds["city"]), kinds["city"]
         assert kinds["selected"] == ["thumbs/earthsea-timeline.svg", "#earthsea-timeline", "Timeline · 1 of 4 sheets"], kinds["selected"]
 
-        # Test global search (v3 compact search.json, async hydration + O(N) bucketing)
+        # Test global search (v4 compact search.json, async hydration + O(N) bucketing)
         eval_js(cdp, sid, "document.getElementById('searchAll').click()")
         cdp.pump(0.25)
         eval_js(cdp, sid, """(() => {
