@@ -1,0 +1,423 @@
+{
+  "chart": "genealogy",
+  "note": "Alun recognizes Dai on the water. Dai gives no sign of seeing him. The other family meets across a different divide. Thorkell changes sides while his son Bern takes service with the mercenaries. The opposed arrows below Bern show loyalties.",
+  "sources": [
+    "https://brightweavings.com/hslastlight/", "https://brightweavings.com/revlastlight/",
+    "https://www.challengingdestiny.com/reviews/lastlight.htm"
+  ],
+  "cartouche": [700, 54],
+  "houses": [
+    { "id": "owyn", "name": "Owyn’s sons", "color": "#206561" },
+    { "id": "bern", "name": "Bern’s family", "color": "#8b4333" }
+  ],
+  "nodes": [
+    {
+      "id": "owyn",
+      "name": "Owyn",
+      "epithet": "Father of the brothers",
+      "w": 214,
+      "h": 83,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "house": "owyn",
+      "locator": "Kay · Alun’s response to the vision and the closing image · Morgan · after Brynn’s victory",
+      "note": "Kay calls Alun the younger son of Owyn and the man on the mare his brother. Cheryl Morgan names the two young men together as Dai and Alun ab Owyn.",
+      "refs": [0, 1],
+      "at": [362, 216],
+      "generation": 0
+    },
+    {
+      "id": "alun",
+      "name": "Alun",
+      "epithet": "The younger son",
+      "w": 214,
+      "h": 83,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "house": "owyn",
+      "locator": "Kay · the trail junction and the closing image",
+      "note": "At the fork he remembers the afternoon with Dai. At the pool he calls out in vain to the brother he has just recognized.",
+      "refs": [0],
+      "at": [184, 489],
+      "generation": 1
+    },
+    {
+      "id": "dai",
+      "name": "Dai",
+      "epithet": "Beside the queen",
+      "w": 214,
+      "h": 83,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "house": "owyn",
+      "locator": "Kay · the trail junction and the closing image · Morgan · after Brynn’s victory",
+      "note": "The helmet lies beside Dai in the farmyard. The last image calls the rider Alun’s brother. Morgan’s account of the brothers’ cattle raid helps put a name to him.",
+      "refs": [0, 1],
+      "at": [540, 489],
+      "generation": 1
+    },
+    {
+      "id": "thorkell",
+      "name": "Thorkell",
+      "epithet": "In exile",
+      "w": 214,
+      "h": 83,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "house": "bern",
+      "locator": "Schellenberg · Parts 1 and 2",
+      "note": "James Schellenberg identifies the exile as Bern’s father. After the farm attack Thorkell joins the Cyngael.",
+      "refs": [2],
+      "at": [860, 216],
+      "generation": 0
+    },
+    {
+      "id": "frigga",
+      "name": "Frigga",
+      "epithet": "Bern’s mother",
+      "w": 214,
+      "h": 83,
+      "size": 18,
+      "major": true,
+      "solid": false,
+      "house": "bern",
+      "locator": "Schellenberg · discussion of peripheral characters after Part 2",
+      "note": "Schellenberg names Frigga as Bern’s mother. The review gives no grounds for assigning her either man’s allegiance.",
+      "refs": [2],
+      "at": [1216, 216],
+      "generation": 0
+    },
+    {
+      "id": "bern",
+      "name": "Bern",
+      "epithet": "In Jormsvik service",
+      "w": 214,
+      "h": 83,
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "house": "bern",
+      "locator": "Schellenberg · Parts 1 and 2",
+      "note": "In Schellenberg’s account the exile of his father costs Bern his freedom. He escapes Rabady and joins the Jormsvik mercenaries. He meets his father twice on opposing sides.",
+      "refs": [2],
+      "at": [1038, 489],
+      "generation": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "owyn",
+      "to": "alun",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Kay · the vision · Alun is Owyn’s younger son."
+    },
+    {
+      "from": "owyn",
+      "to": "dai",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Morgan · after Brynn’s victory · Dai and Alun bear the same patronymic."
+    },
+    {
+      "from": "alun",
+      "to": "dai",
+      "kind": "kin",
+      "label": "Brothers",
+      "pinLabel": true,
+      "note": "Kay · the trail junction and the closing image · Alun tries to reach his brother."
+    },
+    {
+      "from": "thorkell",
+      "to": "bern",
+      "kind": "parent",
+      "label": "Father",
+      "pinLabel": true,
+      "note": "Schellenberg · Parts 1 and 2 · Exile separates Bern from his father."
+    },
+    {
+      "from": "frigga",
+      "to": "bern",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Schellenberg · peripheral characters · Frigga is Bern’s mother."
+    }
+  ],
+  "unions": [],
+  "vignettes": [
+    {
+      "name": "One brother sees the other",
+      "locator": "Kay · the trail junction and the closing image",
+      "note": "Alun stays in the shallows. Dai passes him. Their positions and colours are symbolic.",
+      "refs": [0],
+      "marks": [
+        {
+          "path": "M145 663 L136 668 L131 690 L134 709 L139 704 L139 687 L143 673 L145 663",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#503e2b"
+        },
+        {
+          "path": "M225 688 L229 710 L226 735 L228 735 L222 735 L222 735 L223 710 L219 689 L225 688",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#604a34"
+        },
+        {
+          "path": "M164 689 L161 709 L163 735 L165 735 L159 735 L159 735 L156 709 L157 688 L164 689",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#604a34"
+        },
+        {
+          "path": "M203 657 L215 643 L224 629 L232 621 L235 614 L239 622 L246 631 L255 644 L256 651 L252 655 L246 652 L240 647 L234 649 L231 659 L227 671 L225 682 L222 687 L222 710 L220 735 L222 735 L216 735 L216 735 L217 710 L215 687 L204 695 L187 698 L170 694 L161 688 L156 709 L156 735 L158 735 L153 735 L153 735 L149 709 L151 686 L145 684 L141 673 L146 661 L158 656 L173 659 L189 661 L203 657",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#856748"
+        },
+        {
+          "path": "M204 657 L215 641 L224 627 L233 618 L231 630 L224 644 L218 656 L210 662 L204 657",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#503e2b"
+        },
+        { "path": "M175 658 L201 656 L203 684 L176 687 L175 658", "weight": 0.9, "stroke": "pen", "fill": "#8d4a32" },
+        {
+          "path": "M185 634 L196 644 L203 647 L202 650 L193 648 L182 638 L185 634",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#773928"
+        },
+        {
+          "path": "M205 648 L204 650 L202 651 L201 649 L201 647 L202 646 L204 647 L205 648",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#ecd3b0"
+        },
+        {
+          "path": "M192 656 L199 668 L196 684 L192 683 L194 669 L186 660 L192 656",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#4a3c30"
+        },
+        {
+          "path": "M191 680 L196 680 L201 682 L201 684 L191 684 L191 680",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#33291f"
+        },
+        {
+          "path": "M192 656 L200 669 L197 685 L193 685 L194 670 L186 660 L192 656",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#4a3c30"
+        },
+        {
+          "path": "M192 681 L197 681 L202 684 L202 686 L192 686 L192 681",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#33291f"
+        },
+        {
+          "path": "M186 632 L181 635 L184 650 L181 668 L197 668 L194 650 L195 634 L191 632 L186 632",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#954732"
+        },
+        { "path": "M187 628 L191 628 L191 634 L187 634 L187 628", "weight": 0.9, "stroke": "pen", "fill": "#ecd3b0" },
+        {
+          "path": "M195 624 L194 628 L192 630 L189 631 L186 630 L184 628 L183 624 L184 621 L186 619 L189 618 L192 619 L194 621 L195 624",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#ecd3b0"
+        },
+        {
+          "path": "M193 620 L189 616 L183 619 L182 626 L184 629 L186 624 L190 622 L193 620",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#5b4330"
+        },
+        {
+          "path": "M196 635 L198 645 L205 647 L205 651 L195 648 L191 636 L196 635",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#954732"
+        },
+        {
+          "path": "M207 649 L206 651 L205 651 L203 650 L203 648 L205 647 L206 647 L207 649",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#ecd3b0"
+        },
+        {
+          "path": "M501 663 L492 668 L487 690 L490 709 L495 704 L495 687 L499 673 L501 663",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#503e2b"
+        },
+        {
+          "path": "M581 685 L592 703 L590 729 L592 729 L586 729 L586 729 L587 705 L575 689 L581 685",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#604a34"
+        },
+        {
+          "path": "M516 689 L501 708 L494 733 L496 733 L490 733 L490 732 L496 706 L511 685 L516 689",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#604a34"
+        },
+        {
+          "path": "M559 657 L571 643 L580 629 L588 621 L591 614 L595 622 L602 631 L611 644 L612 651 L608 655 L602 652 L596 647 L590 649 L587 659 L583 671 L581 682 L578 687 L577 711 L568 734 L570 734 L564 734 L565 733 L571 710 L571 687 L560 695 L543 698 L526 694 L517 688 L511 708 L517 734 L519 735 L513 735 L513 736 L504 709 L507 686 L501 684 L497 673 L502 661 L514 656 L529 659 L545 661 L559 657",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#856748"
+        },
+        {
+          "path": "M560 657 L571 641 L580 627 L589 618 L587 630 L580 644 L574 656 L566 662 L560 657",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#503e2b"
+        },
+        { "path": "M531 658 L557 656 L559 684 L532 687 L531 658", "weight": 0.9, "stroke": "pen", "fill": "#8d4a32" },
+        {
+          "path": "M541 634 L552 644 L559 647 L558 650 L549 648 L538 638 L541 634",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#1c5a58"
+        },
+        {
+          "path": "M561 648 L560 650 L558 651 L557 649 L557 647 L558 646 L560 647 L561 648",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#ecd3b0"
+        },
+        {
+          "path": "M548 656 L555 668 L552 684 L548 683 L550 669 L542 660 L548 656",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#4a3c30"
+        },
+        {
+          "path": "M547 680 L552 680 L557 682 L557 684 L547 684 L547 680",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#33291f"
+        },
+        {
+          "path": "M548 656 L556 669 L553 685 L549 685 L550 670 L542 660 L548 656",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#4a3c30"
+        },
+        {
+          "path": "M548 681 L553 681 L558 684 L558 686 L548 686 L548 681",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#33291f"
+        },
+        {
+          "path": "M542 632 L537 635 L540 650 L537 668 L553 668 L550 650 L551 634 L547 632 L542 632",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#23706e"
+        },
+        { "path": "M543 628 L547 628 L547 634 L543 634 L543 628", "weight": 0.9, "stroke": "pen", "fill": "#ecd3b0" },
+        {
+          "path": "M551 624 L550 628 L548 630 L545 631 L542 630 L540 628 L539 624 L540 621 L542 619 L545 618 L548 619 L550 621 L551 624",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#ecd3b0"
+        },
+        {
+          "path": "M549 620 L545 616 L539 619 L538 626 L540 629 L542 624 L546 622 L549 620",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#5b4330"
+        },
+        {
+          "path": "M552 635 L554 645 L561 647 L561 651 L551 648 L547 636 L552 635",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#23706e"
+        },
+        {
+          "path": "M563 649 L562 651 L561 651 L559 650 L559 648 L561 647 L562 647 L563 649",
+          "weight": 0.9,
+          "stroke": "pen",
+          "fill": "#ecd3b0"
+        },
+        { "path": "M540 540 L556 567 L540 594 L524 567 L540 540", "weight": 2, "stroke": "trim", "fill": "#9c462e" },
+        {
+          "path": "M615 735 L610 737 L597 739 L578 741 L553 743 L522 744 L486 745 L447 746 L405 747 L362 747 L319 747 L277 746 L238 745 L202 744 L171 743 L146 741 L127 739 L114 737 L109 735",
+          "weight": 1.5,
+          "stroke": "trim"
+        },
+        {
+          "path": "M595 745 L590 747 L579 749 L561 751 L538 753 L509 754 L476 755 L440 756 L402 757 L362 757 L322 757 L284 756 L248 755 L215 754 L186 753 L163 751 L145 749 L134 747 L129 745",
+          "weight": 1.5,
+          "stroke": "trim"
+        },
+        {
+          "path": "M575 755 L571 757 L560 759 L544 761 L522 763 L496 764 L466 765 L433 766 L398 767 L362 767 L326 767 L291 766 L258 765 L228 764 L202 763 L180 761 L164 759 L153 757 L149 755",
+          "weight": 1.5,
+          "stroke": "trim"
+        },
+        {
+          "path": "M555 765 L551 767 L542 769 L527 771 L507 773 L484 774 L457 775 L427 776 L395 777 L362 777 L329 777 L297 776 L267 775 L240 774 L217 773 L197 771 L182 769 L173 767 L169 765",
+          "weight": 1.5,
+          "stroke": "trim"
+        },
+        { "at": [184, 819], "text": "Alun calls.", "size": 26, "italic": true },
+        { "at": [540, 819], "text": "Dai rides past.", "size": 26, "italic": true }
+      ]
+    },
+    {
+      "name": "Father and son on opposing sides",
+      "locator": "Schellenberg · Parts 1 and 2",
+      "note": "Schellenberg reports two encounters. The arrows distinguish loyalties and give no direction of travel.",
+      "refs": [2],
+      "marks": [
+        { "at": [1038, 603], "text": "Thorkell joins the Cyngael.", "size": 24, "italic": true },
+        { "path": "M1260 635 L816 635", "weight": 3, "stroke": "trim" },
+        { "path": "M850 623 L816 635 L850 647 L841 635 L850 623", "weight": 2, "stroke": "trim", "fill": "trim" },
+        { "path": "M816 700 L1260 700", "weight": 3, "stroke": "trim" },
+        {
+          "path": "M1226 688 L1260 700 L1226 712 L1235 700 L1226 688",
+          "weight": 2,
+          "stroke": "trim",
+          "fill": "trim"
+        },
+        { "at": [1038, 748], "text": "Bern joins the mercenaries.", "size": 24, "italic": true },
+        { "at": [1038, 819], "text": "They meet twice as opponents.", "size": 26, "italic": false }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "id": "sons",
+      "label": "Owyn and his sons",
+      "left": 42,
+      "right": 682,
+      "top": 118,
+      "bottom": 864,
+      "kind": "house"
+    },
+    {
+      "id": "family",
+      "label": "Bern and his parents",
+      "left": 718,
+      "right": 1358,
+      "top": 118,
+      "bottom": 864,
+      "kind": "house"
+    }
+  ]
+}
