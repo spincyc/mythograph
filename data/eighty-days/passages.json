@@ -1,0 +1,65 @@
+[
+  { "from": "London", "to": "Paris", "via": [[704.2,174.3]], "mode": "land", "directed": true },
+  { "from": "Paris", "to": "Turin", "via": [[718.6,186.2]], "mode": "land", "directed": true },
+  { "from": "Turin", "to": "Brindisi", "via": [[740.7,197.2]], "mode": "land", "directed": true },
+  { "from": "Brindisi", "to": "Suez", "via": [[774,226.8], [814.7,241.6]], "mode": "sea", "directed": true },
+  { "from": "Suez", "to": "Aden", "via": [[840.6,282.3], [859.1,313.8]], "mode": "sea", "directed": true },
+  { "from": "Aden", "to": "Bombay", "via": [[903.5,310.1]], "mode": "sea", "directed": true },
+  { "from": "Bombay", "to": "Allahabad", "via": [[986.2,277.6]], "mode": "land", "directed": true },
+  { "from": "Allahabad", "to": "Benares", "via": [[1005,266.1]], "mode": "land", "directed": true },
+  { "from": "Benares", "to": "Calcutta", "via": [[1017.1,271.4]], "mode": "land", "directed": true },
+  {
+    "from": "Calcutta",
+    "to": "Singapore",
+    "via": [[1033,297.1], [1058.9,337.8], [1073.7,352.6]],
+    "mode": "sea",
+    "directed": true
+  },
+  {
+    "from": "Singapore",
+    "to": "Hong Kong",
+    "via": [[1092.2,345.2], [1114.4,311.9]],
+    "mode": "sea",
+    "directed": true
+  },
+  {
+    "from": "Hong Kong",
+    "to": "Yokohama",
+    "via": [[1140.3,274.9], [1151.4,250.9], [1162.5,245.3], [1184.7,241.6]],
+    "mode": "sea",
+    "directed": true,
+    "names": ["Fogg and Aouda"]
+  },
+  {
+    "from": "Hong Kong",
+    "to": "Yokohama",
+    "via": [[1136.6,286], [1155.1,286], [1192.1,263.8]],
+    "mode": "sea",
+    "directed": true,
+    "names": ["Passepartout"]
+  },
+  { "from": "Yokohama", "to": "180° from Japan", "via": [[1291.3,227.1]], "mode": "sea", "directed": true },
+  {
+    "from": "180° from Japan",
+    "to": "180° towards America",
+    "directed": true,
+    "break": "XXIV · The two edges mark a single crossing. Its latitude is a drawing convention."
+  },
+  { "from": "180° towards America", "to": "San Francisco", "via": [[140.6,222.8]], "mode": "sea", "directed": true },
+  { "from": "San Francisco", "to": "Ogden", "via": [[266.4,213.8]], "mode": "land", "directed": true },
+  { "from": "Ogden", "to": "Medicine Bow", "via": [[296.4,206.2]], "mode": "land", "directed": true },
+  { "from": "Medicine Bow", "to": "Fort Kearney", "via": [[320.4,207.3]], "mode": "land", "directed": true },
+  { "from": "Fort Kearney", "to": "Omaha", "via": [[339.3,208.5]], "mode": "land", "directed": true },
+  { "from": "Omaha", "to": "Chicago", "via": [[360.3,206.3]], "mode": "land", "directed": true },
+  { "from": "Chicago", "to": "New York", "via": [[401,207.3]], "mode": "land", "directed": true },
+  {
+    "from": "New York",
+    "to": "Queenstown",
+    "via": [[470.6,208.3], [540.9,189.8], [618.6,175]],
+    "mode": "sea",
+    "directed": true
+  },
+  { "from": "Queenstown", "to": "Dublin", "via": [[673.1,165.4]], "mode": "land", "directed": true },
+  { "from": "Dublin", "to": "Liverpool", "via": [[682.9,162.5]], "mode": "sea", "directed": true },
+  { "from": "Liverpool", "to": "London", "via": [[694.3,165.9]], "mode": "land", "directed": true }
+]
