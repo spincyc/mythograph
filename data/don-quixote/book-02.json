@@ -1,0 +1,55 @@
+{
+  "title": "Don Quixote · Part II",
+  "sources": ["https://www.gutenberg.org/cache/epub/996/pg996.txt"],
+  "unit": "part",
+  "limits": "The second route follows the third sally from the imitation Arcadia. It ends in Barcelona. Saragossa is a rejected destination, and the diagram of the joust represents Don Juan’s report.",
+  "routes": [
+    {
+      "name": "Around Saragossa",
+      "major": true,
+      "refs": [0],
+      "note": "II.LVIII–LXII. First the shepherds know the printed knight. Then two readers introduce a second Don Quixote. The travellers ride away from his exploits, only to meet his book again.",
+      "stops": ["Mock Arcadia", "The inn of the rival book", "Roque’s thicket", "Barcelona"],
+      "visits": [
+        {
+          "id": "detour/arcadia",
+          "place": "Mock Arcadia",
+          "label": "Readers in disguise",
+          "locator": "II.LVIII",
+          "note": "The would-be shepherds recognise their guests from the history. A challenge on the road ends under a herd of bulls.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/refusal",
+          "place": "The inn of the rival book",
+          "label": "The jousts refused",
+          "locator": "II.LIX · 38991–39020",
+          "note": "Don Juan reports a tilt at Saragossa in the rival book. Don Quixote refuses to match its account. Don Jeronimo suggests Barcelona.",
+          "refs": [0],
+          "links": [
+            { "hash": "#don-quixote-timeline?event=refuse", "label": "Who proposed Barcelona?" }
+          ]
+        },
+        {
+          "id": "detour/roque",
+          "place": "Roque’s thicket",
+          "label": "An uncertain grove",
+          "locator": "II.LX · II.LXI",
+          "note": "The knight asks for a road that avoids Saragossa. The narrator hesitates between oak and cork trees at the night stop. Roque later leads the pair by hidden paths.",
+          "refs": [0]
+        },
+        {
+          "id": "detour/barcelona",
+          "place": "Barcelona",
+          "label": "A rival in proof",
+          "locator": "II.LXI · II.LXII",
+          "note": "They reach the strand on Saint John’s Eve. In a Barcelona printing house the knight finds the other author’s second part under correction. The proposed tilting at the ring never takes place.",
+          "refs": [0],
+          "links": [
+            { "hash": "#don-quixote-timeline?event=proof", "label": "Back in print" }
+          ]
+        }
+      ]
+    }
+  ]
+}

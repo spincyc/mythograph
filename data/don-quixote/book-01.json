@@ -1,0 +1,66 @@
+{
+  "title": "Don Quixote · Part I",
+  "sources": ["https://www.gutenberg.org/cache/epub/996/pg996.txt"],
+  "unit": "part",
+  "limits": "The first route selects episodes on the second sally. The opening sally and the return home lie outside it. Florence belongs to the manuscript and Micomicon to Dorothea’s performance.",
+  "routes": [
+    {
+      "name": "Back to the same garret",
+      "major": true,
+      "refs": [0],
+      "note": "I.XV–XXXV. Rocinante’s approach to the mares leaves both men in need of shelter. On their return they find the same landlord, the same bedchamber and a tale set in Florence.",
+      "stops": [
+        "The carriers’ meadow", "The inn of the wineskins", "Sierra Morena", "The spring",
+        "The inn of the wineskins"
+      ],
+      "visits": [
+        {
+          "id": "princess/mares",
+          "place": "The carriers’ meadow",
+          "label": "A shared pasture",
+          "locator": "I.XV",
+          "note": "The travellers stop by a stream in the heat. Rocinante approaches the carriers’ mares. Both men and their mount take a beating.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/blanket",
+          "place": "The inn of the wineskins",
+          "label": "A debt unpaid",
+          "locator": "I.XVI · I.XVII",
+          "note": "Sancho pays for the night by being tossed in a blanket. His master sees a castle here.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/princess",
+          "place": "Sierra Morena",
+          "label": "A princess appears",
+          "locator": "I.XXIX · I.XXX",
+          "note": "Dorothea agrees to play the princess of Micomicon. The appeal to defeat a giant gives the knight a reason to leave the mountains.",
+          "refs": [0],
+          "links": [
+            { "hash": "#don-quixote-timeline?event=mask", "label": "Dorothea takes the part" }
+          ]
+        },
+        {
+          "id": "princess/andres",
+          "place": "The spring",
+          "label": "A rescue disputed",
+          "locator": "I.XXXI · 13550–13676",
+          "note": "At the spring Andrés tells his supposed rescuer how much worse things went for him after the knight rode away.",
+          "refs": [0]
+        },
+        {
+          "id": "princess/skins",
+          "place": "The inn of the wineskins",
+          "label": "A giant in the garret",
+          "locator": "I.XXXII · I.XXXV",
+          "note": "Don Quixote sleeps in the same garret. Sancho’s cry stops the curate’s reading. The landlord recognises his wine in what Sancho takes for blood. Dorothea promises a county as princess, then joins the listeners asking for the end.",
+          "refs": [0],
+          "links": [
+            { "hash": "#don-quixote-timeline?event=cry", "label": "Where the reading stops" }
+          ]
+        }
+      ]
+    }
+  ]
+}
