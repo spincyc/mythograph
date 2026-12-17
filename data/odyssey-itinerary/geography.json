@@ -358,8 +358,8 @@
     "defaultMode": "all",
     "modes": [
       { "id": "all", "label": "Full Itinerary" },
-      { "id": "verified-only", "label": "Verified Stops" },
-      { "id": "dwells", "label": "Confirmed Dwells" }
+      { "id": "verified-only", "label": "Stops ashore" },
+      { "id": "dwells", "label": "Stays only" }
     ],
     "scrubber": {
       "kind": "stage",
@@ -401,14 +401,14 @@
     "presets": [
       {
         "id": "confirmed-dwells-only",
-        "label": "Confirmed Dwells Only",
-        "note": "Isolates the six verified stays (Aeaea, Thrinacia, Ogygia build, Scheria court, Pylos, Sparta) while excluding offshore sightings and invitations.",
+        "label": "Where they stayed",
+        "note": "Odysseus stays on Aeaea and Thrinacia, builds his raft on Ogygia and visits the court on Scheria. Telemachus stays in Pylos and Sparta.",
         "mode": "dwells"
       },
       {
         "id": "verified-landfalls",
-        "label": "Verified Stops & Landfalls",
-        "note": "Dims the day 18 offshore sighting, the later report of twenty days at sea and the invitations.",
+        "label": "Stops and landfalls",
+        "note": "Odysseus sees Scheria on the eighteenth day, before he lands. Telemachus turns down an invitation to stay longer in Sparta.",
         "mode": "verified-only"
       },
       {
