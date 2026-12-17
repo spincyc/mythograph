@@ -135,19 +135,27 @@ function companionTables(source, timelines, trees, diagrams) {
     "| Collection | Timeline and event count | Genealogy with cards, unions and edges | Analytical diagrams | Other directions |",
     "| --- | --- | --- | --- | --- |",
   ];
-  for (const { id, title, geography: g, books } of timelines) {
-    const units = Object.groupBy(books, b => b.unit || "book");
-    const selections = Object.entries(units).map(([unit, rows]) => plural(rows.length, unit)).join(", ");
-    events.push(row([`[${title}](#${id.replace(/-timeline$/, "")})`, axis(g), selections, g.events.length, g.links.length]));
+  const byTitle = new Map(timelines.map(w => [w.title, w]));
+  const titles = new Set([...byTitle.keys(), ...trees.map(w => w.title), ...diagrams.map(w => w.title)]);
+  for (const title of titles) {
+    const timeline = byTitle.get(title);
+    let when = "—";
+    if (timeline) {
+      const { id, geography: g, books } = timeline;
+      const units = Object.groupBy(books, b => b.unit || "book");
+      const selections = Object.entries(units).map(([unit, rows]) => plural(rows.length, unit)).join(", ");
+      events.push(row([`[${title}](#${id.replace(/-timeline$/, "")})`, axis(g), selections, g.events.length, g.links.length]));
+      when = `[${axis(g)} · ${g.events.length}](../data/${id}/geography.json)`;
+    }
     const tree = trees.find(w => w.title === title);
     const family = tree?.geography;
     const links = diagrams.filter(w => w.title === title).map(w => {
       const name = w.name.startsWith(title + " · ") ? w.name.slice(title.length + 3) : w.name;
       return `[${w.geography.archetype} · ${name}](../data/${w.id}/map.json)`;
     });
-    index.push(row([title, `[${axis(g)} · ${g.events.length}](../data/${id}/geography.json)`,
+    index.push(row([title, when,
       family ? `[${family.nodes.length} / ${family.unions.length} / ${family.edges.length}](../data/${tree.id}/geography.json)` : "—",
-      links.join(" · ") || "—", saved.get(id)?.at(-1) ?? "—"]));
+      links.join(" · ") || "—", saved.get(timeline?.id)?.at(-1) ?? "—"]));
   }
   return { index: index.join("\n"), events: events.join("\n") };
 }
@@ -207,6 +215,7 @@ function generate(docs, model = compile(), bible = collection()) {
   const local = sum(worlds, w => w.books.length);
   const { timeline: timelines, genealogy: trees, diagram: diagrams } = Object.groupBy(worlds, w => w.geography.chart);
   const spatial = worlds.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart));
+  const boardBooks = sum(diagrams, w => w.books.length);
   const cards = trees.flatMap(w => w.geography.nodes);
   const names = sum(cards, n => n.forms?.length ?? 0);
   const table = Object.fromEntries(timelines.map(w => [w.id, w]));
@@ -228,7 +237,7 @@ function generate(docs, model = compile(), bible = collection()) {
     travelers: `Choose **Travelers** to follow Abraham, Paul or David, or follow Israel from Exodus to Josue. The map includes ${b.itineraries} itineraries and ${b.passages} shorter passage journeys. [Link verses](docs/bible.md#linking-your-own-verses) lets you assemble a path from individual verses and ranges of stops across books.`,
     collection: `The **${shelves.length} literary and screen collections** contain **${worlds.length} sheets** with ${number(sum(worlds, regions))} named regions and zones. Explore the ${spatial.length} geographical sheets below, the [${timelines.length} timelines](docs/chronology.md), or the [${trees.length} genealogies and ${diagrams.length} analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **${selections} distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives ${local} local records, including ${sum(spatial, w => w.books.length)} geographical selections, ${sum(timelines, w => w.books.length)} timeline selections and ${sum(trees, w => w.books.length)} genealogy guides. The [${tours.length} guided tours](data/tours.json) contain ${sum(tours, t => t.stops.length)} stops. The [${atlases.length} comparisons](data/comparisons.json) bring together ${sum(atlases, a => a.entries.length)} entries.
+The atlas sheets contain **${selections} distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives ${local} local records, including ${sum(spatial, w => w.books.length)} geographical selections, ${sum(timelines, w => w.books.length)} timeline selections, ${sum(trees, w => w.books.length)} genealogy guides and ${plural(boardBooks, "diagram selection")}. The [${tours.length} guided tours](data/tours.json) contain ${sum(tours, t => t.stops.length)} stops. The [${atlases.length} comparisons](data/comparisons.json) bring together ${sum(atlases, a => a.entries.length)} entries.
 
 ${mapTable(docs.readme, model, spatial)}`,
     companions: `- **Analytical diagrams** use ${types} [visual forms](docs/representations.md#analytical-diagrams) in Folio, Obsidian and Ink. Compare the sound of clocks in *Mrs Dalloway*, the order of witnesses in *Dracula* or the terms of an offer in *The Iliad*.

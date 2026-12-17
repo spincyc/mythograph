@@ -9,7 +9,7 @@ const defaultSpec = path.join(__dirname, "..", "data", "collection.json");
 const idPattern = /^[a-z][a-z0-9-]*$/;
 const visitTargetPattern = /^#([a-z][a-z0-9-]*)\?(event|item)=[a-z][a-z0-9-]*$/;
 const version = (obj, at) => expect(obj?.version === 1, at + ".version", "expected map spec version 1");
-function book(source, at, title, places, chart) {
+function book(source, at, title, places, chart, companion) {
   record(source, at, ["title", "series", "unit", "limits", "sources", "routes"]);
   if (source.unit !== undefined)
     expect(["book", "part", "season", "overview"].includes(source.unit), at + ".unit", "unknown catalogue unit");
@@ -20,7 +20,9 @@ function book(source, at, title, places, chart) {
     sources: sources(source.sources ?? [], at + ".sources"),
     limits: source.limits === undefined ? "" : string(source.limits, at + ".limits"),
   };
-  b.routes = list(source.routes, at + ".routes", 1).map((route, i) => {
+  // A non-spatial companion can identify its volume without inventing a journey.
+  const optional = companion && ["diagram", "genealogy"].includes(chart);
+  b.routes = list(source.routes, at + ".routes", optional ? 0 : 1).map((route, i) => {
     const loc = at + ".routes[" + i + "]";
     record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases", "visits"]);
     const name = string(route.name, loc + ".name");
@@ -149,7 +151,7 @@ function compileMap(input, at, owner, engine, options = {}) {
   });
   const books = list(input.books ?? [], at + ".books").map((value, i) => {
     const [b, loc] = document(owner, value, at + ".books[" + i + "]");
-    return book(b, loc, title, shape.places, shape.geography.chart);
+    return book(b, loc, title, shape.places, shape.geography.chart, companion);
   });
   unique(
     books.map((b) => JSON.stringify([b.series, b.title])),

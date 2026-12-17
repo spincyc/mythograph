@@ -141,7 +141,7 @@ Land features are arrays of shapes. Polygons use at least three vertices and clo
 
 ### Journeys and sources
 
-A book has a `title` and a nonempty `routes` array. Optional fields include `unit` (one of `book`, `part`, `season`, `overview`), `series` (defaults to the library title), `limits` (coverage note) and `sources` (web URLs or printed citations). Give each traveler or group a unique `name` in the book. A route’s optional `aliases` identify names used for that traveler in this volume. An overview includes the complete work and is mutually exclusive with individual parts.
+A book has a `title` and a nonempty `routes` array. On a companion diagram or family tree, use `"routes": []` when the volume has no journey. Optional fields include `unit` (one of `book`, `part`, `season`, `overview`), `series` (defaults to the library title), `limits` (coverage note) and `sources` (web URLs or printed citations). Give each traveler or group a unique `name` in the book. A route’s optional `aliases` identify names used for that traveler in this volume. An overview includes the complete work and is mutually exclusive with individual parts.
 
 Every route contains at least one place name in its `stops` array. A stop must name a settlement or estimate. Repeated stops are return visits. Use a single stop when the journey is unknown. Routes may include a `note` and `time` text. When the book lists sources, include a nonempty `refs` array of distinct zero-based source indices on each route. For a timeline tour whose order is editorial, set `refs` to `[]` explicitly and document each event. Include `members` for a group, with individual or sub-group names from the same book (cycles are rejected). Use an empty array for an unnamed collective.
 

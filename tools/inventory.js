@@ -40,7 +40,9 @@ function assignment(world, index) {
 function shelfIndex(worlds, useReviewed) {
   const shelves = new Map();
   for (const w of worlds) {
-    if (["genealogy", "diagram"].includes(w.geography?.chart)) continue;
+    // The reviewed trees have synthetic guide volumes. On a companion
+    // tree or board the volumes are the actual works, as on a map.
+    if (!w.companion && ["genealogy", "diagram"].includes(w.geography?.chart)) continue;
     if (!shelves.has(w.title)) shelves.set(w.title, new Map());
     const groups = shelves.get(w.title);
     for (const [i, b] of w.books.entries()) {

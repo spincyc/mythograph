@@ -125,7 +125,12 @@ test("the map index partitions every spatial record, preserving stop order, sour
     .map(w => [w.id, w]));
   const seen = new Set();
   for (const w of books.filter(w => w.atlas || w.sheet)) {
-    for (const row of tables(w.aid).paths) {
+    const { paths } = tables(w.aid);
+    if (!w.aid.sheets.some(([id]) => spatial.has(id))) {
+      assert.ok(w.sheet && !paths, w.id);
+      continue;
+    }
+    for (const row of paths) {
       const chart = spatial.get(row.sheet);
       const volume = chart.books[row.bi], trip = volume.routes[row.ri];
       if (w.book) assert.equal(volume.title, w.book);
