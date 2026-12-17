@@ -51,3 +51,38 @@ test("Chickamauga returns to one brook and links both readings from the second v
   assert.deepEqual(visit.links.map(l => l.hash),["#chickamauga?item=drowned","#chickamauga?item=wave"]);
   for (const v of route.visits) for (const {hash} of v.links) checkRoute(reader, board, hash, hash.split("=")[1]);
 });
+
+test("Chickamauga separates the earlier crossing from the last of the procession", () => {
+  const reader = loadReader();
+  const find = id => reader.findVisit(land,id);
+  const {route:tracks} = find("tracks/advance");
+  const {route:wounded} = find("wounded/wood");
+  assert.deepEqual(tracks.visits.filter(v => v.place === "Muddy lowland").map(v => v.id),
+    ["tracks/advance","tracks/retreat"]);
+  assert.equal(tracks.stops.at(-1),walk.stops[7]);
+  assert.match(tracks.visits.at(-1).note,/less severely wounded/);
+  assert.match(tracks.visits.find(v => v.id === "tracks/debris").note,/musket.*49.*rifle.*874/);
+  assert.deepEqual(wounded.stops.slice(-2),["Water’s edge","Shallows"]);
+  assert.ok(!wounded.stops.includes("Home bank"));
+  assert.equal(wounded.visits.at(-1).links[0].hash,"#chickamauga?item=drowned");
+  assert.equal(find("sword/guide").route.visits.at(-1).links[0].hash,"#chickamauga?item=throw");
+});
+
+test("Chickamauga marks changes of scene and sight without sending characters across them", () => {
+  const reader = loadReader();
+  const passages = new Map(land.passages.map(p => [p.from + "/" + p.to,p]));
+  for (const route of land.books[0].routes) {
+    for (const [i,v] of route.visits.entries()) {
+      assert.match(v.locator,/^Chickamauga · ll\. \d+–\d+/);
+      assert.ok(v.refs.includes(0),v.id);
+      if (i) assert.ok(passages.has(route.stops[i-1]+"/"+v.place),v.id);
+      for (const {hash} of v.links) checkRoute(reader,board,hash,hash.split("=")[1]);
+    }
+  }
+  for (const key of ["Treetops/The field","Hedges/Two rocks","Two rocks/Undergrowth",
+    "Undergrowth/Discarded gear","Edge of the heat/Outbuildings","Outbuildings/Burning house"]) {
+    const leg = passages.get(key);
+    assert.ok(leg.break,key);
+    assert.equal(leg.via,undefined,key);
+  }
+});

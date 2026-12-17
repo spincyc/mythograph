@@ -1,6 +1,14 @@
 {
   "title": "Chickamauga",
-  "sources": ["https://www.gutenberg.org/cache/epub/13334/pg13334.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/13334/pg13334.txt",
+    "https://faculty.georgetown.edu/bassr/heath/syllabuild/iguide/bierce.html",
+    "https://archive.org/details/talesofsoldiersc1891bier/page/41/mode/2up",
+    "https://loa-shared.s3.amazonaws.com/static/pdf/Bierce_Chickamauga.pdf",
+    "https://www.biblegateway.com/passage/?search=Job+39&version=KJV",
+    "https://www.biblegateway.com/passage/?search=Exodus+13&version=KJV",
+    "https://rpo.library.utoronto.ca/content/childe-harolds-pilgrimage-canto-third"
+  ],
   "routes": [
     {
       "name": "The boy",
@@ -134,7 +142,583 @@
       ],
       "refs": [0],
       "note": "Follow the boy from his field to the brook and back. The first time he pursues imaginary enemies. The second time he thinks he has an army behind him."
+    },
+    {
+      "name": "The wooden sword",
+      "tint": "#935916",
+      "note": "Follow the toy through its changes of use. In the woods the boy can kill an entire rear guard with it. At the fire it becomes the only fuel he can throw far enough.",
+      "refs": [0, 1, 6, 2, 3],
+      "stops": [
+        "Woods", "The brook", "Path from the bank", "Rabbit path", "Two rocks", "Front of the march", "Home bank",
+        "Edge of the heat", "Burning house"
+      ],
+      "visits": [
+        {
+          "id": "sword/engraving",
+          "place": "Woods",
+          "label": "A lesson in how to stand",
+          "locator": "Chickamauga · ll. 735–745",
+          "note": "The father once marched as a soldier. He still loves pictures of war. Even he might have trouble recognizing his son’s homemade sword, yet the boy can copy the poses of the fighters. Davidson calls attention to how early pictures can teach such lessons.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "Two lessons from an engraving", "hash": "#chickamauga?item=pictures" }
+          ]
+        },
+        {
+          "id": "sword/pursuit",
+          "place": "The brook",
+          "label": "Only the pursuer has to stop",
+          "locator": "Chickamauga · ll. 746–751",
+          "note": "The fleeing army exists in his imagination and slips over without any difficulty. The boy meets the resistance of actual water. Its speed matters even in a shallow channel.",
+          "refs": [0]
+        },
+        {
+          "id": "sword/victory",
+          "place": "Path from the bank",
+          "label": "He should have turned back",
+          "locator": "Chickamauga · ll. 753–765",
+          "note": "Once over the stones he cuts down the last of his imaginary enemy. Here Bierce adapts Byron’s lines on a conqueror who can rule an empire yet cannot govern himself. Compare Childe Harold, canto III, stanza 38, lines 338–342.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "sword/rout",
+          "place": "Rabbit path",
+          "label": "The enemy sits still",
+          "locator": "Chickamauga · ll. 765–771",
+          "note": "The rabbit has only to sit on its haunches with its paws in the air. All the motion belongs to the victorious swordsman as he turns tail. On p. 43 of the Steele volume, the verse and the rabbit share a page.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "sword/companion",
+          "place": "Two rocks",
+          "label": "A companion in his hand",
+          "locator": "Chickamauga · ll. 772–776, 889–892",
+          "note": "He holds the toy for comfort as he sobs. When Bierce returns to the same hand during the battle, a tighter grip is only a possibility. We never learn that the sleeping boy responded to the guns.",
+          "refs": [0],
+          "links": [
+            { "label": "Where the pursuit ends", "hash": "#chickamauga?item=sleep" }
+          ]
+        },
+        {
+          "id": "sword/commander",
+          "place": "Front of the march",
+          "label": "A baton of command",
+          "locator": "Chickamauga · ll. 861–868",
+          "note": "He can overtake the wounded almost at once. Sword in hand, he then slows down to their speed and looks back, as if his job were to keep the company together.",
+          "refs": [0],
+          "links": [
+            { "label": "Who sets the pace?", "hash": "#chickamauga?item=march" }
+          ]
+        },
+        {
+          "id": "sword/guide",
+          "place": "Home bank",
+          "label": "The sword points ahead",
+          "locator": "Chickamauga · ll. 899–902, 909–913, 927–932",
+          "note": "On the home side he faces back across the brook. The cap addresses those behind, the sword points toward the light. The boy can give directions before he knows the destination.",
+          "refs": [0],
+          "links": [
+            { "label": "The gesture at 911", "hash": "#chickamauga?item=wave" }
+          ]
+        },
+        {
+          "id": "sword/fuel",
+          "place": "Edge of the heat",
+          "label": "Light enough to throw",
+          "locator": "Chickamauga · ll. 915–924",
+          "note": "He wants to help the fire along. How far he can throw matters now because the heat keeps him back. Every piece of fuel he gathers proves too heavy.",
+          "refs": [0]
+        },
+        {
+          "id": "sword/end",
+          "place": "Burning house",
+          "label": "The surrender",
+          "locator": "Chickamauga · ll. 923–925, 927–932",
+          "note": "The sword goes into the fire. The narrator closes the boy’s military career here, a paragraph before he can tell whose house he has helped to burn. Compare the two paragraphs on p. 25 of the Library of America edition.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "The last use of the sword", "hash": "#chickamauga?item=throw" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The search for the boy",
+      "tint": "#536439",
+      "note": "The boy calls for his mother. The story follows his flight, looks up into the trees and cuts back to the plantation. No search party reaches the rocks in this account.",
+      "refs": [0, 2],
+      "stops": ["Rabbit path", "Brambles", "Undergrowth", "Two rocks", "Treetops", "The field", "Hedges", "Two rocks"],
+      "visits": [
+        {
+          "id": "search/cry",
+          "place": "Rabbit path",
+          "label": "A call for his mother",
+          "locator": "Chickamauga · ll. 767–770",
+          "note": "The cry that breaks off his pursuit is followed by several more. The narrator can tell us whom he wants even though he forms no words.",
+          "refs": [0]
+        },
+        {
+          "id": "search/hurt",
+          "place": "Brambles",
+          "label": "Too many tears to see",
+          "locator": "Chickamauga · ll. 768–773",
+          "note": "He stumbles and the thorns scratch his skin. The narrator takes us close enough to feel the boy’s heartbeat just as all sense of direction disappears.",
+          "refs": [0]
+        },
+        {
+          "id": "search/lost",
+          "place": "Undergrowth",
+          "label": "Over an hour in the brush",
+          "locator": "Chickamauga · ll. 772–775",
+          "note": "The time belongs to the wandering through tangled growth. Its duration tells us little about distance. He ends up within yards of the very stream he crossed.",
+          "refs": [0]
+        },
+        {
+          "id": "search/bed",
+          "place": "Two rocks",
+          "label": "A very small refuge",
+          "locator": "Chickamauga · ll. 773–776",
+          "note": "A narrow interval between stones takes the place of a bed. Fatigue ends the wandering. He still has the sword in his hand when he falls asleep.",
+          "refs": [0]
+        },
+        {
+          "id": "search/overhead",
+          "place": "Treetops",
+          "label": "The woods above his head",
+          "locator": "Chickamauga · ll. 776–781",
+          "note": "The birds are singing. The barking comes from squirrels running between trees. Drumming partridges enter only as a comparison for a distant rumble. The account gives us no response from the boy.",
+          "refs": [0],
+          "links": [
+            { "label": "Who supplies these sounds?", "hash": "#chickamauga?item=sounds" }
+          ]
+        },
+        {
+          "id": "search/fields",
+          "place": "The field",
+          "label": "A search in progress",
+          "locator": "Chickamauga · ll. 724–725, 781–783",
+          "note": "His departure passed unnoticed. Now Black and white men are searching the plantation fields in alarm. The opening field stands here for that wider search. Bierce gives no boundaries or order of search.",
+          "refs": [0]
+        },
+        {
+          "id": "search/hedges",
+          "place": "Hedges",
+          "label": "At the margins of the fields",
+          "locator": "Chickamauga · ll. 768–770, 781–783",
+          "note": "The search extends to hedges, called hedgerows on p. 44 of the Steele volume. The sentence closes on the distress of the mother he called for. Her precise whereabouts on the farm remain open.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "search/hours",
+          "place": "Two rocks",
+          "label": "The next movement is his",
+          "locator": "Chickamauga · ll. 785–789",
+          "note": "Hours pass before the story comes back to the boy. He gets up cold and rested, his tears over. No news of the search has reached him.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "The boy and the wounded man",
+      "tint": "#735278",
+      "note": "The child goes from inspecting faces to trying a familiar game. Follow his approach, the man’s refusal and the boy’s retreat to the far side of a tree.",
+      "refs": [0, 1],
+      "stops": [
+        "Undergrowth", "Open slope", "Among the men", "The wounded man", "Shelter tree", "Lit grass",
+        "Front of the march"
+      ],
+      "visits": [
+        {
+          "id": "encounter/brush",
+          "place": "Undergrowth",
+          "label": "Out of the brush",
+          "locator": "Chickamauga · ll. 785–790",
+          "note": "On waking he has to force his way out through the growth around him. From the opening the brook is on his right, rising ground on his left. Those directions depend on which way he faces.",
+          "refs": [0]
+        },
+        {
+          "id": "encounter/turn",
+          "place": "Open slope",
+          "label": "He turns his back on the brook",
+          "locator": "Chickamauga · ll. 789–797",
+          "note": "Mist keeps him from crossing back. Facing the enclosing wood, he tries a dog, a pig and finally a bear as names for a moving shape. The bear, too, comes from pictures.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "The guess from a picture", "hash": "#chickamauga?item=bear" }
+          ]
+        },
+        {
+          "id": "encounter/faces",
+          "place": "Among the men",
+          "label": "Close enough to inspect faces",
+          "locator": "Chickamauga · ll. 798–807, 825–835",
+          "note": "The absence of a rabbit’s ears gives him courage. Once he recognizes men he goes from face to face. The white and red remind him of last summer’s circus. The narrator names the wounds as the laughter continues.",
+          "refs": [0],
+          "links": [
+            { "label": "How the child reads the colors", "hash": "#chickamauga?item=clown" }
+          ]
+        },
+        {
+          "id": "encounter/ride",
+          "place": "The wounded man",
+          "label": "He comes up from behind",
+          "locator": "Chickamauga · ll. 836–841",
+          "note": "Davidson reads the attempted ride beside the boy’s memory of riding enslaved people on his father’s plantation. Here his weight forces the man down onto his chest. The man recovers and hurls the child off.",
+          "refs": [0, 1],
+          "links": [
+            { "label": "The plantation game", "hash": "#chickamauga?item=ride" }
+          ]
+        },
+        {
+          "id": "encounter/flight",
+          "place": "Shelter tree",
+          "label": "A fist sends him running",
+          "locator": "Chickamauga · ll. 841–849",
+          "note": "The turn exposes the injury to the man’s jaw. The man gets to his knees and the boy to his feet. When the fist goes up, the boy puts a tree between them. The account leaves the man here.",
+          "refs": [0]
+        },
+        {
+          "id": "encounter/descent",
+          "place": "Lit grass",
+          "label": "Back into the open",
+          "locator": "Chickamauga · ll. 849–863",
+          "note": "What has seemed a silent mass of dark moving shapes now casts great shadows over the grass. The light draws the boy out and downhill in company with the wounded.",
+          "refs": [0]
+        },
+        {
+          "id": "encounter/overtake",
+          "place": "Front of the march",
+          "label": "He walks past the fastest",
+          "locator": "Chickamauga · ll. 846–849, 861–868",
+          "note": "The child who ran from one man can outwalk them all. He keeps turning to look behind him. The narrator can only guess what the new commander is checking for.",
+          "refs": [0],
+          "links": [
+            { "label": "The new commander", "hash": "#chickamauga?item=march" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The wounded reach the water",
+      "tint": "#3a6275",
+      "note": "Follow the procession as a whole. Men pause, pass one another or die along the way. There is no way to pick out the same individual at every stage.",
+      "refs": [0, 2, 3],
+      "stops": ["Dark wood", "Open slope", "Among the men", "Lit grass", "Front of the march", "Water’s edge", "Shallows"],
+      "visits": [
+        {
+          "id": "wounded/wood",
+          "place": "Dark wood",
+          "label": "No end in sight",
+          "locator": "Chickamauga · ll. 804–807, 816–819",
+          "note": "Figures keep coming out of the gloom. From the open ground the wood behind them seems to have an inexhaustible supply. Daylight has already failed as a means of counting.",
+          "refs": [0]
+        },
+        {
+          "id": "wounded/variety",
+          "place": "Open slope",
+          "label": "One direction, many ways of moving",
+          "locator": "Chickamauga · ll. 809–814",
+          "note": "Some men crawl on hands and knees. Some drag their legs using only their hands. Some move on their knees while their arms hang loose. Others fall forward trying to stand. The drawing shows two of these ways of moving.",
+          "refs": [0],
+          "links": [
+            { "label": "Who first identifies the men?", "hash": "#chickamauga?item=men" }
+          ]
+        },
+        {
+          "id": "wounded/pauses",
+          "place": "Among the men",
+          "label": "Who will move again?",
+          "locator": "Chickamauga · ll. 814–826",
+          "note": "Some rest and start again after others pass. A man who never moves again has died. Raised palms resemble a gesture of prayer. At line 825 the narrator qualifies how much of this the child could have seen.",
+          "refs": [0],
+          "links": [
+            { "label": "The imagined observer", "hash": "#chickamauga?item=observer" }
+          ]
+        },
+        {
+          "id": "wounded/shadows",
+          "place": "Lit grass",
+          "label": "A change in the procession",
+          "locator": "Chickamauga · ll. 849–861",
+          "note": "On the slope the narrator compares them to beetles. The Steele text calls the multitude “uncanny” on p. 48. At line 849 of the collected text it is “clumsy”. Firelight now enlarges each awkward motion into a shadow.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "wounded/foremost",
+          "place": "Front of the march",
+          "label": "Passed by a child",
+          "locator": "Chickamauga · ll. 861–871",
+          "note": "The boy gets in front of men already struggling toward water. He must slow down to stay with them. As they advance, the distance still to be covered contracts by their effort.",
+          "refs": [0],
+          "links": [
+            { "label": "A following he imagined", "hash": "#chickamauga?item=march" }
+          ]
+        },
+        {
+          "id": "wounded/brink",
+          "place": "Water’s edge",
+          "label": "First to arrive",
+          "locator": "Chickamauga · ll. 900–904",
+          "note": "By the time the boy looks back from across the water, the strongest at the front have dragged themselves to the edge. They put their faces straight into the current.",
+          "refs": [0]
+        },
+        {
+          "id": "wounded/thirst",
+          "place": "Shallows",
+          "label": "After drinking",
+          "locator": "Chickamauga · ll. 904–911",
+          "note": "Three or four look headless from across the stream. Their thirst satisfied, they have too little strength left to pull back or raise their heads. The explanation runs over the page turn from 24 to 25 in the Library of America edition.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "The explanation at 909", "hash": "#chickamauga?item=drowned" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advance and retreat",
+      "tint": "#735244",
+      "note": "The hoofprints point both ways. Read the later account back into the hours of sleep, then follow the evidence of retreat toward the creek. The soldiers’ units and the field of battle remain unnamed.",
+      "refs": [0, 4, 2],
+      "stops": ["Muddy lowland", "Two rocks", "Undergrowth", "Discarded gear", "Muddy lowland", "The brook"],
+      "visits": [
+        {
+          "id": "tracks/advance",
+          "place": "Muddy lowland",
+          "label": "The first passage",
+          "locator": "Chickamauga · ll. 876–882",
+          "note": "Low ground runs along the creek. Men and horses have trampled it into mud. An experienced eye could read an advance here and, superimposed on it, a movement the other way.",
+          "refs": [0],
+          "links": [
+            { "label": "Who can read the mud?", "hash": "#chickamauga?item=observer" }
+          ]
+        },
+        {
+          "id": "tracks/battalions",
+          "place": "Two rocks",
+          "label": "Through the forest in thousands",
+          "locator": "Chickamauga · ll. 881–886",
+          "note": "The wounded had once advanced with comrades now far away. Battalion after battalion broke up and formed lines again. Men passed on all sides of the sleeper and nearly stepped on him.",
+          "refs": [0],
+          "links": [
+            { "label": "When the troops passed", "hash": "#chickamauga?item=earlier" }
+          ]
+        },
+        {
+          "id": "tracks/battle",
+          "place": "Undergrowth",
+          "label": "A battle almost beside him",
+          "locator": "Chickamauga · ll. 785–789, 886–892",
+          "note": "The narrator names the sounds that fail to wake him, first musketry and cannon, then a phrase from Job 39, verse 25. The warhorse in Job senses battle from far away. The boy sleeps through one close by.",
+          "refs": [0, 4],
+          "links": [
+            { "label": "The guns he did not hear", "hash": "#chickamauga?item=battle" }
+          ]
+        },
+        {
+          "id": "tracks/debris",
+          "place": "Discarded gear",
+          "label": "What the troops left",
+          "locator": "Chickamauga · ll. 870–876",
+          "note": "A rolled blanket, a heavy knapsack and a broken gun mean little to the boy. The narrator reads them as traces of flight. The gun is a musket on p. 49 of the Steele volume and a rifle at line 874 here.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "tracks/retreat",
+          "place": "Muddy lowland",
+          "label": "The second impression",
+          "locator": "Chickamauga · ll. 876–881",
+          "note": "The gear suggests flight. The mud supplies its direction relative to the earlier march. The observer who could put the signs together belongs to the narrator’s example. No guide speaks to the boy here.",
+          "refs": [0]
+        },
+        {
+          "id": "tracks/stones",
+          "place": "The brook",
+          "label": "An earlier crossing by the wounded",
+          "locator": "Chickamauga · ll. 894–904",
+          "note": "The less severely wounded got across before the child. Blood on the projecting stones distinguishes their passage from the later arrival of the men who can only get as far as the water’s edge.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Where the firelight falls",
+      "tint": "#b26821",
+      "note": "Follow the light as the narrator describes its effects. This route traces what comes into view. A glance across the water can span a distance that the wounded cannot cross.",
+      "refs": [0, 5],
+      "stops": [
+        "Belt of trees", "Lit grass", "Among the men", "Burning house", "Mist", "The brook", "Home bank",
+        "The field", "Grass by the ruin"
+      ],
+      "visits": [
+        {
+          "id": "glow/branches",
+          "place": "Belt of trees",
+          "label": "The first red light",
+          "locator": "Chickamauga · ll. 854–856",
+          "note": "The expected deepening of twilight stops. A glow beyond the brook leaves a fine dark pattern of branches and trunks. At first the narrator gives us the screen of trees without naming what burns.",
+          "refs": [0]
+        },
+        {
+          "id": "glow/grass",
+          "place": "Lit grass",
+          "label": "The shadows exaggerate",
+          "locator": "Chickamauga · ll. 856–858, 915–918",
+          "note": "The fire makes a grotesque double of each creeping figure. The men’s shadows seem to mock the effort it costs them to move. The boy will play with his own shadow on the other side.",
+          "refs": [0]
+        },
+        {
+          "id": "glow/buttons",
+          "place": "Among the men",
+          "label": "What the gleam picks out",
+          "locator": "Chickamauga · ll. 829–833, 858–861",
+          "note": "Red now tinges the pallor he associated with clown paint. The stains stand out more clearly. Even small bits of metal and the buttons on the men’s clothes catch the light.",
+          "refs": [0]
+        },
+        {
+          "id": "glow/source",
+          "place": "Burning house",
+          "label": "Light from above",
+          "locator": "Chickamauga · ll. 894–896, 918–919, 932",
+          "note": "Smoke over the fire reflects its light back down. Only later do we learn that a dwelling is burning. We have to wait longer still to learn which dwelling it is.",
+          "refs": [0]
+        },
+        {
+          "id": "glow/mist",
+          "place": "Mist",
+          "label": "The same mist turns gold",
+          "locator": "Chickamauga · ll. 791–794, 894–897",
+          "note": "Earlier a pale strip of mist made the boy turn his back on the brook. In reflected light the winding strip looks golden. The obstacle to the return has changed its appearance.",
+          "refs": [0]
+        },
+        {
+          "id": "glow/color",
+          "place": "The brook",
+          "label": "Two different reds",
+          "locator": "Chickamauga · ll. 897–900",
+          "note": "Reflection explains the red flashes on moving water. A short correction gives the red on the stones a different cause. The narrator names the blood and the men who left it on their way across.",
+          "refs": [0]
+        },
+        {
+          "id": "glow/pillar",
+          "place": "Home bank",
+          "label": "A light to follow",
+          "locator": "Chickamauga · ll. 900–902, 911–913, 918, 932",
+          "note": "The boy points to a light that the narrator compares to the pillar of fire. Compare Exodus 13, verses 20–22. Here a child has appointed himself leader, and the light leads him straight back to a burning house.",
+          "refs": [0, 5],
+          "links": [
+            { "label": "Where the sword points", "hash": "#chickamauga?item=wave" }
+          ]
+        },
+        {
+          "id": "glow/shadow",
+          "place": "The field",
+          "label": "One shadow answers",
+          "locator": "Chickamauga · ll. 915–919",
+          "note": "The illumination makes the trees easy to pass through. In the field he can turn and find a playmate in his shadow. When he looks ahead into the full glare he sees no living creature.",
+          "refs": [0]
+        },
+        {
+          "id": "glow/last",
+          "place": "Grass by the ruin",
+          "label": "Visible in the glare",
+          "locator": "Chickamauga · ll. 919–921, 934–942",
+          "note": "At first the light makes the place look deserted. Only after a half circuit can he see a woman lying in the grass. The same fire that gave him a shadow to play with now shows him her injuries.",
+          "refs": [0],
+          "links": [
+            { "label": "What comes after the discovery", "hash": "#chickamauga?item=deaf" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Half a circuit of the ruin",
+      "tint": "#844354",
+      "note": "The field, the view of the outbuildings and the ground beside the house supply three different kinds of recognition. The boy reaches the fire long before he knows where he is.",
+      "refs": [0, 2],
+      "stops": [
+        "Fence", "The field", "Edge of the heat", "Heavy fuel", "Edge of the heat", "Outbuildings", "Burning house",
+        "Grass by the ruin"
+      ],
+      "visits": [
+        {
+          "id": "home/climb",
+          "place": "Fence",
+          "label": "Out of the trees",
+          "locator": "Chickamauga · ll. 915–917",
+          "note": "He trusts that his followers will come along after him. The fence is the first boundary he has to climb on this side. Beyond it Bierce describes the running of one child alone.",
+          "refs": [0]
+        },
+        {
+          "id": "home/run",
+          "place": "The field",
+          "label": "A field he crosses at a run",
+          "locator": "Chickamauga · ll. 724–725, 917–918, 927–932",
+          "note": "The opening gives us a small field around the home. On his return he crosses a field without a sign of recognition. The two fields share a mark here because of what follows. They may be different fields.",
+          "refs": [0]
+        },
+        {
+          "id": "home/dance",
+          "place": "Edge of the heat",
+          "label": "Another lesson in imitation",
+          "locator": "Chickamauga · ll. 742–745, 918–921",
+          "note": "In the wood he copied the positions of soldiers. At the fire he copies the sway of the flames. The building still has no name beyond its use as a dwelling.",
+          "refs": [0],
+          "links": [
+            { "label": "The earlier poses", "hash": "#chickamauga?item=pictures" }
+          ]
+        },
+        {
+          "id": "home/gather",
+          "place": "Heavy fuel",
+          "label": "Objects too heavy to throw",
+          "locator": "Chickamauga · ll. 921–923",
+          "note": "The search for fuel sends him running about the ruin. The heat sets the distance of the throw. Bierce names no particular piece of fuel, so the scale of this circuit is an illustration.",
+          "refs": [0]
+        },
+        {
+          "id": "home/surrender",
+          "place": "Edge of the heat",
+          "label": "His last throw",
+          "locator": "Chickamauga · ll. 923–925",
+          "note": "When the other objects prove too heavy he gives the fire his sword. The narrator treats this as a surrender to nature. His despair comes from failing to feed the flames.",
+          "refs": [0],
+          "links": [
+            { "label": "The narrator ends his career", "hash": "#chickamauga?item=throw" }
+          ]
+        },
+        {
+          "id": "home/outbuildings",
+          "place": "Outbuildings",
+          "label": "Something he has seen before",
+          "locator": "Chickamauga · ll. 927–929",
+          "note": "A change of position brings some other buildings into view. Familiarity comes first as a dreamlike impression. He stands still to consider it.",
+          "refs": [0]
+        },
+        {
+          "id": "home/turn",
+          "place": "Burning house",
+          "label": "The world swings round",
+          "locator": "Chickamauga · ll. 929–934",
+          "note": "The whole plantation seems to turn, even the wood around it. His sense of direction reverses. The house stays where it has been all along. In the Steele volume, p. 52, both the sword’s destruction and this recognition fall on the same page.",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Recognition at 932", "hash": "#chickamauga?item=home" }
+          ]
+        },
+        {
+          "id": "home/discovery",
+          "place": "Grass by the ruin",
+          "label": "A body in the light",
+          "locator": "Chickamauga · ll. 934–951",
+          "note": "He stumbles halfway round the house. The woman’s hands grip grass. His own hands move in uncertain gestures before the cries. The narrator attributes her injury to a shell and never names her. His lips still tremble as he stands still.",
+          "refs": [0],
+          "links": [
+            { "label": "The final disclosure", "hash": "#chickamauga?item=deaf" }
+          ]
+        }
+      ]
     }
   ],
-  "limits": "Line numbers include the header and blank lines of Project Gutenberg 13334. This illustrated plan joins successive scenes. The bends, trees, buildings and relative sizes are imagined. Bierce names no ford, no compass bearing and no battlefield position. Both crossings use stones, possibly different ones. The apparent turn of the farm at line 932 happens in the boy’s perception."
+  "limits": "Line numbers include the header and blank lines of Project Gutenberg 13334. This illustrated plan joins successive scenes. The bends, trees, buildings and relative sizes are imagined. Bierce names no ford, no compass bearing and no battlefield position. Both crossings use stones, possibly different ones. The smaller labels mark details of the story. A mark for a crowd, a battle or an object gives its relation to nearby landmarks only. The line of sight to the outbuildings implies no visit there. The apparent turn of the farm at line 932 happens in the boy’s perception."
 }

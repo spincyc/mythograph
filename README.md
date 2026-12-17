@@ -301,7 +301,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [Winesburg, Ohio · Light on the snow](data/winesburg-land/map.json) | Urban Survey | 1 | 0 | 4 | 0 | 0 | 15 |
 | [Written on the Dark · Ice in Orane](data/written-on-the-dark/map.json) | Elevation | 1 | 11 | 11 | 0 | 0 | 69 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 2 | 3 | 0 | 0 | 18 |
-| [Chickamauga · The same brook twice](data/chickamauga-land/map.json) | Urban Survey | 1 | 2 | 1 | 0 | 0 | 12 |
+| [Chickamauga · The same brook twice](data/chickamauga-land/map.json) | Urban Survey | 1 | 2 | 8 | 0 | 0 | 33 |
 | [The Conference of the Birds · The seven valleys](data/conference-of-the-birds-land/map.json) | Land | 1 | 3 | 2 | 0 | 0 | 18 |
 | [Hindoo Tales, or The Adventures of Ten Princes · The supposed actress](data/hindoo-tales/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [House of Leaves · Rulers and books](data/house-of-leaves/map.json) | Elevation | 1 | 4 | 2 | 0 | 0 | 21 |
@@ -321,7 +321,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [She Who Waits · By the light of a match](data/low-town-tin-rooms/map.json) | Urban Survey | 1 | 3 | 8 | 0 | 0 | 36 |
 | [Days of Shattered Faith · At the prison doors](data/tyrant-philosophers-gate/map.json) | Elevation | 1 | 0 | 1 | 0 | 0 | 6 |
 | [Lives of Bitter Rain · The high window](data/tyrant-philosophers-window/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
-| **Total** |  | **666** | **1,463** | **9,726** | **1,558** | **1,927** | **34,320** |
+| **Total** |  | **666** | **1,463** | **9,733** | **1,558** | **1,927** | **34,341** |
 
 <!-- /guide -->
 

@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 123 | 636 | 259 | 221 | 156 | 253 | 189 |
+| Current inventory | 759 | 125 | 634 | 258 | 220 | 156 | 253 | 189 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 420 | 21 | 31 | 1 | 29 | 18 |
+| Current inventory | 418 | 21 | 30 | 1 | 29 | 18 |
 
 ## Family medians
 
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-106 sheets in 22 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+108 sheets in 23 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -151,6 +151,8 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `written-on-the-dark-kin` | 0 → 7 | 0 → 37 | 0 | 0 | 0 | 1 → 38 | 0 | 0 | 0 | Pass |
 | `written-on-the-dark-score` | 0 | 0 | 0 | 66 → 126 | 0 | 1 → 24 | 0 | 0 | 0 | Pass |
 | `written-on-the-dark-timeline` | 2 → 8 | 21 → 107 | 14 → 69 | 0 | 0 | 4 → 70 | 0 | 0 | 1 → 0 | Pass |
+| `chickamauga` | 0 | 0 | 0 | 235 → 240 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `chickamauga-land` | 1 → 8 | 12 → 66 | 0 | 0 | 1 | 1 → 7 | 11 → 53 | 361 → 414 | 0 | Pass |
 | `broken-empire-solomon` | 0 | 0 | 0 | 102 → 100 | 0 | 1 → 4 | 0 | 0 | 0 | P1 |
 | `final-architecture-child` | 0 | 0 | 0 | 74 | 0 | 2 → 4 | 0 | 0 | 0 | P1 |
 | `final-architecture-child-flight` | 2 → 6 | 4 → 24 | 0 | 0 | 0 | 1 → 7 | 2 → 18 | 0 | 0 | P1 |
