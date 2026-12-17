@@ -1573,10 +1573,12 @@ function writeCacheFile(file, bytes) {
   }
 }
 
+let encoderBytes;
 function packedRelief(source, options) {
   const script = path.join(__dirname, "site-relief.py");
-  const key = createHash("sha256").update(source).update(fs.readFileSync(script)).digest("hex");
-  const cache = path.join(options.cacheDir ?? path.join(__dirname, "../.build"), "relief-hd-cache");
+  encoderBytes ??= fs.readFileSync(script);
+  const key = createHash("sha256").update(source).update(encoderBytes).digest("hex");
+  const cache = options.siteReliefCacheDir ?? path.join(__dirname, "../.scratch/site-relief-cache");
   const file = path.join(cache, key + ".webp");
   const digest = bytes => createHash("sha256").update(bytes).digest("hex");
   try {

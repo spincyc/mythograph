@@ -12,6 +12,7 @@ Exercises:
 """
 import argparse
 import base64
+import gzip
 import io
 import json
 import mimetypes
@@ -242,6 +243,10 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         })()""")
 
         manifest = json.loads((site_dir / "data" / "manifest.json").read_text(encoding="utf-8"))
+        # Pages packs the world list and styles. Read the same metadata from
+        # disk for our expectations while Chromium loads the original files.
+        if "_gzip" in manifest:
+            manifest.update(json.loads(gzip.decompress(base64.b64decode(manifest.pop("_gzip")))))
         # The index of earlier addresses, the figures and the studies wait until asked for.
         assert not any(p.startswith(("data/links", "data/figures", "data/studies")) for p in cdp.served_paths)
         for entry in manifest["library"]:
@@ -756,16 +761,21 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", type=Path, help="Full site directory (defaults to a temporary vector-only build)")
     parser.add_argument("--shots", type=Path, help="Optional directory to save verification PNGs")
     args = parser.parse_args()
+    if args.site is not None and not (args.site / "index.html").is_file():
+        parser.error("Expected a site containing index.html")
     if args.shots:
         args.shots.mkdir(parents=True, exist_ok=True)
     (REPO / ".scratch").mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=REPO / ".scratch", prefix="cdp-site-") as td:
-        site_dir = Path(td) / "site"
-        # Build vector-only full site for fast zero-Python verification
-        subprocess.run(["node", "tools/build.js", "--vector-only", "--site", str(site_dir)], cwd=REPO, check=True)
-        run_site_checks(site_dir, args.shots)
+    if args.site is not None:
+        run_site_checks(args.site, args.shots)
+    else:
+        with tempfile.TemporaryDirectory(dir=REPO / ".scratch", prefix="cdp-site-") as td:
+            site_dir = Path(td) / "site"
+            subprocess.run(["node", "tools/build.js", "--vector-only", "--site", str(site_dir)], cwd=REPO, check=True)
+            run_site_checks(site_dir, args.shots)
     run_canvas_svg_parity(args.shots)
     print("\nALL LIVE CHROMIUM CDP & CANVAS/SVG PARITY CHECKS PASSED.")
 

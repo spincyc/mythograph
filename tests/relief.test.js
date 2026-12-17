@@ -212,11 +212,12 @@ test(
     const script = path.join(root, "tools/site-relief.py");
     const cacheDir = path.join(dir, "generated");
     const reliefCache = path.join(dir, "assets/relief-cache.json");
+    const siteReliefCacheDir = path.join(dir, "site-relief-cache");
     fs.mkdirSync(cacheDir);
     fs.mkdirSync(path.join(dir, "data"));
     const world = { id: "sample", land };
     function emit(options) {
-      writeSheet(world, dir, {}, { cacheDir, reliefCache, pack: true, skipThumb: true, requireHD: true, ...options });
+      writeSheet(world, dir, {}, { cacheDir, reliefCache, siteReliefCacheDir, pack: true, skipThumb: true, requireHD: true, ...options });
       return fs.readFileSync(path.join(dir, "relief-hd/sample.webp"));
     }
 
@@ -239,7 +240,7 @@ test(
       assert.deepEqual(emit(offline), expected);
 
       const key = sha256(Buffer.concat([source, fs.readFileSync(script)]));
-      const file = path.join(cacheDir, "relief-hd-cache", key + ".webp");
+      const file = path.join(siteReliefCacheDir, key + ".webp");
       assert.deepEqual(fs.readFileSync(file), expected);
       fs.writeFileSync(file, "corrupt");
       assert.throws(() => emit(offline), { code: "ENOENT" });

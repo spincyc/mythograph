@@ -108,4 +108,4 @@ budgets: site
 release-bundles: dist/mythograph-vector.html $(COLLECTIONS:%=dist/offline-%.html)
 plate-packs: $(SHEETS:%=dist/plates-%.tar.zst)
 clean:
-	rm -rf $(BUILD)/assets $(BUILD)/worlds $(BUILD)/checks $(BUILD)/relief-hd-cache $(DEPS) $(STATE) _site dist
+	rm -rf $(BUILD)/assets $(BUILD)/worlds $(BUILD)/checks $(DEPS) $(STATE) _site dist
