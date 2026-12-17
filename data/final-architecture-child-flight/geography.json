@@ -1,0 +1,42 @@
+{
+  "sources": ["https://downthetubes.net/in-review-salvations-child-by-adrian-tchaikovsky/"],
+  "note": "On pages 8–10 the two captioned attacks take us back fifty and thirty-five years from the opening evacuation. Read the curves as waves of flight. The central oval groups the two colonies named together. Positions, sizes and colours are schematic. We know no course for a single ship.",
+  "chart": "stars",
+  "allEstimated": true,
+  "scale": { "label": "Opening preview · pp. 8–10 · schematic" },
+  "core": "outward",
+  "lanes": [
+    {
+      "points": [
+        "loss",
+        [373, 368],
+        [557, 377],
+        "refuge"
+      ],
+      "minZoom": 1
+    },
+    {
+      "points": [
+        "refuge",
+        [887, 580],
+        [1040, 575],
+        "outward"
+      ],
+      "minZoom": 1
+    }
+  ],
+  "arms": [
+    [[55,675], [241,683], [423,560], [566,311], [806,200], [1011,267], [1292,571]],
+    [[337,768], [563,640], [836,681], [1018,853], [1330,850]]
+  ],
+  "orbits": [
+    { "center": "refuge", "rx": 217, "ry": 345, "angle": -13, "kind": "zone" },
+    { "center": "loss", "r": 158, "kind": "zone" },
+    { "center": "outward", "r": 157, "kind": "zone" }
+  ],
+  "bodies": [
+    { "name": "Earth", "at": "loss", "r": 119, "kind": "terrestrial", "tint": "#5884ac" },
+    { "name": "Mars", "at": "mars", "r": 61, "kind": "terrestrial", "tint": "#cf7353" },
+    { "name": "Titan", "at": "titan", "r": 52, "kind": "moon", "tint": "#cf954b" }
+  ]
+}

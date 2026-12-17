@@ -376,7 +376,260 @@ function signals() {
       subtitle:"A wreck, a lens and a plea", spec}};
 }
 
-for (const make of [sky,chronicle,signals]) {
+// The graphic novel has a different author credit and three short, separated
+// previews. Keep its claims apart from the trilogy even where the aliens recur.
+const child = group + "-child";
+const comic = {...shared, title:"Salvation’s Child", author:"Adrian Tchaikovsky and Mike Collins"};
+const [, opening, breach, designs] = urls({id:"salvations-child"});
+const castigar = "https://screenrant.com/salvations-child-adrian-tchaikovsky-graphic-novel-preview/";
+const panels = {
+  siren: ["The siren", "Page 7 · panels 1–2",
+    "One long sound runs over the gutters. It has already begun in the first panel, while the woman’s eyes are still shut.", opening],
+  waking: ["Eyes open", "Page 7 · panels 2–7",
+    "The woman opens her eyes, grabs her pack and joins a crowd in flight. The sound continues across the bottom panel.", opening],
+  loss: ["Earth falls", "Pages 8–9 · upper caption",
+    "Ships lift off in the picture. The caption looks back fifty years to the Architect that reshaped Earth.", opening],
+  refuge: ["A first refuge", "Pages 8–9 · lower caption",
+    "The survivors scatter among colonies in the Solar System. The caption gives no individual ship’s course.", opening],
+  worlds: ["Mars and Titan", "Page 10 · panel 1",
+    "The Architects reach the colonies on Mars and Titan thirty-five years before the opening evacuation. The caption names both worlds together.", opening],
+  outward: ["The nearer stars", "Page 10 · panels 2–5",
+    "People flee to colonies around nearby stars. The picture follows a woman towards a ship. The captions leave the destinations unnamed and the pursuit unexplained.", opening],
+  invitation: ["Two berths?", "Pages 35 and 37 · bar and final panel outside the classroom",
+    "A request for work aboard ship includes a second berth. On page 37 the woman calls Xavi by name and asks how she would like to live on a spaceship.", castigar],
+  contract: ["A liaison", "Pages 38–39 · the introduction and Hermes’s explanation",
+    "Hermes introduces himself as the Castigar ship’s quartermaster. The Parthenon has hired the ship to move refugees. The new job is to talk to them.", castigar],
+  translation: ["A voice for humans", "Pages 39–40 · the captain’s greeting and the first panel on page 40",
+    "The captain’s greeting sounds strange. Hermes explains that the translator turns Castigar visual signals into sounds humans can hear.", castigar],
+  years: ["Three years", "Page 40 · right panel",
+    "A ship rises. The caption looks ahead to three years with the Castigar. It leaves the interval to the next preview open.", castigar],
+  window: ["At the window", "Page 59 · panel 1",
+    "The girl calls to her mother with her hand against the window. Beyond the glass the reader can see stars.", breach],
+  warning: ["The child warns", "Page 59 · panel 2",
+    "The view closes in on the girl’s eyes. She warns that others are coming without naming them. We still cannot see what she fears.", breach],
+  report: ["A breach in unspace", "Page 59 · panel 3",
+    "A crew member wearing a headset reports a major breach in unspace. Behind her, the girl falls backwards. The report names the disturbance alone.", breach],
+  reveal: ["An Architect", "Page 60 · full page",
+    "Four ships look tiny against the jagged form below them. A single shout identifies an Architect. One panel and a page turn separate the warning from this view.", breach],
+  order: ["Xavi’s name", "Page 61 · panel 1",
+    "The crew readies the mass loom. Clarion receives an order to get the civilians off the ship. A woman runs, calling Xavi’s name. The panel gives no destination.", breach],
+  brace: ["Brace for the loom", "Page 61 · panel 2",
+    "The woman holds the child as a crew member warns them to brace for the mass loom. The firing is still to come in this panel.", breach],
+  question: ["An unfinished question", "Page 61 · panel 3",
+    "A crew member tells the mother that her daughter knew of the approach. The question about how she knew breaks off.", breach],
+  sound: ["A burst of sound", "Page 61 · panel 4",
+    "A sound stretches across the orange panel. Three faces contort beneath the lettering. For a moment no one speaks.", breach],
+  again: ["The question returns", "Page 61 · panel 5",
+    "The mother carries her daughter away. The crew member asks again how the girl knew. The preview ends before anyone answers.", breach],
+};
+function excerpt(id, name, sources, limits) {
+  const book = {title:comic.title, limits, sources, routes:[]};
+  const claim = key => {
+    const [name, locator, note, url] = panels[key];
+    assert(sources.includes(url));
+    return {id:key, name, locator, note, refs:[sources.indexOf(url)], books:[book.title]};
+  };
+  return {base:{...comic, id, name, books:[book], sources, note:limits}, book, claim};
+}
+
+function warningBoard() {
+  const {base, claim} = excerpt(child, "One page turn", [breach, designs],
+    "Read down page 59, across the single picture on page 60, then down page 61. The balloons paraphrase the speakers. The lower strip follows what we see. Open the last picture for the family names. Only pages 59–61 of the preview appear here.");
+  const spec = [];
+  const add = mark => spec.push({books:[comic.title], ...mark});
+  const text = (x,y,text,size,tint,style="label") => add({mark:"text", at:[x,y], text, size, tint, style});
+  const rule = (points,tint="ink",weight=1.5) => add({mark:"rule", points, tint, weight});
+  const closed = (pts,tint,weight=1.5) => add({mark:"shape", points:[...pts,pts[0]], tint, fill:tint, weight});
+  const words = (row,x,y,w,title,size,tint) => add({mark:"card", ...row, shape:"plain", title,
+    box:[x-w/2,y-54,w,108], size, tint});
+  const balloon = (id,x,y,title,caption,tint,flip=false) => {
+    // A tail on the lower left or right distinguishes successive speakers.
+    add({mark:"shape", at:[x,y], flip, tint, fill:tint, weight:2.5,
+      path:"M -27 61 Q -78 62 -115 93 L -95 52 C -186 20 -167 -67 0 -67 C 208 -67 206 65 -27 61 Z"});
+    words(claim(id),x,y-10,276,title,29,tint);
+    text(x,y+29,caption,20,tint,"caption");
+  };
+  text(222,85,"Page 59",22,"blue","heading");
+  text(222,135,"First the child",41,"blue");
+  text(1178,85,"Page 61",22,"violet","heading");
+  text(1178,135,"Back to the child",41,"violet");
+  for (const x of [419,981]) {
+    rule([[x,55],[x,718]],"ink",1.1);
+    rule([[x+6,55],[x+6,718]],"ink",1.1);
+  }
+  balloon("window",215,243,"She calls out","To her mother","blue");
+  balloon("warning",232,428,"They are coming","The girl gives a warning","blue");
+  balloon("report",215,613,"A breach","In unspace, says the crew","teal",true);
+
+  // Like a single splash page between two sequences of panels. Each pair of
+  // facets shares a point and an inner edge. No outlines come from the art.
+  text(700,211,"Page 60",22,"red","heading");
+  const facet = (k,rx,ry) => {
+    const angle = Math.PI*k/9;
+    return [round(700+rx*Math.cos(angle)),round(466+ry*Math.sin(angle))];
+  };
+  for (let i=0; i<18; i++) {
+    const root = k => facet(k,163,94);
+    const point = facet(i+0.37, i%2 ? 252 : 211, i%2 ? 208 : 161);
+    closed([root(i),point,root(i+1)],i%3 ? "blue" : "teal",2.2);
+    rule([root(i+.5),point],"blue",1.5);
+  }
+  const rim = Array.from({length:36},(_,i) => facet(i/2,163,94));
+  closed(rim,"red",3);
+  words(claim("reveal"),700,488,250,"An Architect",43,"red");
+  text(700,450,"A shout gives it a name",22,"red","caption");
+  text(700,713,"One panel fills the page",25,"ink","caption");
+
+  balloon("order",1182,243,"Xavi’s name","Her mother calls","violet",true);
+  balloon("question",1165,428,"How did she…","A crew member breaks off","teal");
+  balloon("again",1182,613,"How did she know?","The question returns","teal");
+  rule([[52,752],[1348,752]],"ink",2);
+  const strip = (x,id,title,caption,note,locator,refs=[0]) => {
+    words({id,name:title,note,locator,refs},x,828,328,title,30,"ink");
+    text(x,875,caption,23,"ink","caption");
+  };
+  strip(221,"stars","Stars through glass","The danger stays out of sight",
+    "Both the first and the last panel show part of the window. The reader can see no approaching figure through it.", "Page 59 · panels 1 and 3");
+  strip(700,"ships","Four small ships","Spines fill the space below",
+    "The four ships give a sense of scale. Tchaikovsky compares the spines to crystal peaks in his notes for Collins.", "Page 60 · full page and the creators’ notes on the Architect",[0,1]);
+  strip(1179,"family","Mother and child","She lifts the girl away",
+    "The woman carries the girl away in the last panel. The character notes identify Marta Torino and her daughter Xavienne. Xavi is the name called at the top of the page.", "Page 61 · panels 1 and 5 and the Torino character sketches",[0,1]);
+  return {...base, geography:{chart:"diagram", archetype:"board", preferDark:true,
+    cartouche:[700,95], subtitle:"Comixology preview · pages 59–61", spec}};
+}
+
+// The captions tell a collective history. Both attacks on colonies occupy
+// one caption. The two places belong in the same zone, never on a route
+// from Mars to Titan, or on a personal itinerary assigned to the child.
+function flights() {
+  const {base, book, claim} = excerpt(child+"-flight", "Two flights from home", [opening],
+    "On pages 8–10 the two captioned attacks take us back fifty and thirty-five years from the opening evacuation. Read the curves as waves of flight. The central oval groups the two colonies named together. Positions, sizes and colours are schematic. We know no course for a single ship.");
+  const anchors = {loss:[202,471], refuge:[705,471], outward:[1185,471], mars:[659,246], titan:[759,689]};
+  const visits = (place, key) => {
+    const {name:label, locator, note, refs} = claim(key);
+    return {id:"flight/"+key, place, label, locator, note, refs,
+      links:[{label, hash:"#"+child+"-timeline?event="+key}]};
+  };
+  const passages = [], lanes = [], settlements = {};
+  function wave(name,note,first,last,via) {
+    const stops = [first.place, last.place];
+    book.routes.push({name,note,stops,major:true,visits:[first,last],refs:[0]});
+    passages.push({from:first.place,to:last.place,via,directed:true,mode:"starship"});
+    lanes.push({points:[settlements[first.place].at,...via,settlements[last.place].at],minZoom:1});
+  }
+  const colony = "Solar colonies", stars = "Nearer stars";
+  settlements.Earth = {at:anchors.loss,offset:[0,145],major:true};
+  settlements[colony] = {at:anchors.refuge,offset:[0,35],major:true};
+  settlements[stars] = {at:anchors.outward,offset:[0,40],major:true};
+  wave("Across the Solar System","The survivors flee Earth for colonies in the same system. The caption names no landing site.",
+    visits("Earth","loss"),visits(colony,"refuge"),[[373,368],[557,377]]);
+  wave("Beyond the Solar System","After an attack on two colonies the survivors flee again. No particular star gets a name.",
+    visits(colony,"worlds"),visits(stars,"outward"),[[887,580],[1040,575]]);
+  const titles = {
+    "Fifty years before the alarm":[224,205,0,22,"polity"],
+    "An Architect remakes Earth":[218,253,0,18,"region"],
+    "First flight":[422,327,0,20,"region"],
+    "Thirty-five years before":[714,68,0,22,"polity"],
+    "Two colonies under attack":[714,108,0,18,"region"],
+    "Mars":[659,329,0,24,"polity"],
+    "Titan":[759,768,0,24,"polity"],
+    "Second flight":[962,633,0,20,"region"],
+    "Beyond the Sun":[1179,215,0,23,"polity"],
+    "The pursuit continues":[1179,265,0,18,"region"],
+    "Pages 8–9":[194,770,0,20,"polity"],
+    "The survivors scatter":[194,813,0,19,"region"],
+    "Page 10":[1169,768,0,20,"polity"],
+    "No star gets a name":[1169,813,0,19,"region"],
+    "One evacuation recalls two earlier attacks":[701,890,0,19,"region"]
+  };
+  return {...base,anchors,passages,places:{settlements,titles},
+    geography:{chart:"stars",allEstimated:true,scale:{label:"Opening preview · pp. 8–10 · schematic"},
+      core:anchors.outward,lanes,
+      arms:[[[55,675],[241,683],[423,560],[566,311],[806,200],[1011,267],[1292,571]],
+        [[337,768],[563,640],[836,681],[1018,853],[1330,850]]],
+      orbits:[{center:anchors.refuge,rx:217,ry:345,angle:-13,kind:"zone"},
+        {center:anchors.loss,r:158,kind:"zone"},{center:anchors.outward,r:157,kind:"zone"}],
+      bodies:[{name:"Earth",at:anchors.loss,r:119,kind:"terrestrial",tint:"#5884ac"},
+        {name:"Mars",at:anchors.mars,r:61,kind:"terrestrial",tint:"#cf7353"},
+        {name:"Titan",at:anchors.titan,r:52,kind:"moon",tint:"#cf954b"}]}};
+}
+
+function alarms() {
+  const {base, book, claim} = excerpt(child+"-timeline", "Who sounds the alarm?", [opening,castigar,breach],
+    "The opening siren sounds before a woman opens her eyes. In the later emergency a child speaks before the crew. Follow selected moments in reading order. The breaks skip pages outside the three previews.");
+  const readings = [
+    ["alarm","A public alarm · pp. 7–10",[
+      ["siren","sound","Page 7","milestone"],
+      ["waking","family","Page 7"],
+      ["loss","caption","50 years earlier","apocalypse"],
+      ["refuge","caption","Pages 8–9"],
+      ["worlds","caption","35 years earlier","battle"],
+      ["outward","caption","Page 10"]
+    ]],
+    ["ship","Work aboard ship · pp. 35–40",[
+      ["invitation","family","Pages 35 and 37","milestone"],
+      ["contract","speech","Pages 38–39"],
+      ["translation","sound","Pages 39–40"],
+      ["years","caption","Page 40","milestone"]
+    ]],
+    ["warning","A private warning · pp. 59–61",[
+      ["window","family","Page 59 · 1"],
+      ["warning","family","Page 59 · 2","milestone"],
+      ["report","speech","Page 59 · 3","discovery"],
+      ["reveal","sound","Page 60","revelation"],
+      ["order","family","Page 61 · 1"],
+      ["brace","speech","Page 61 · 2"],
+      ["question","speech","Page 61 · 3"],
+      ["sound","sound","Page 61 · 4"],
+      ["again","speech","Page 61 · 5","milestone"]
+    ]]
+  ];
+  const events = [], segments = [], eras = [], ticks = [];
+  const tick = {siren:"Siren", loss:"Earth", worlds:"Colonies", invitation:"Offer", years:"Launch",
+    warning:"Warning",reveal:"Shout",question:"Question",again:"Again"};
+  for (const [segment,label,rows] of readings) {
+    const t0 = events.length+.5;
+    for (const [key,track,date,kind] of rows) {
+      const t = events.length+1;
+      events.push({...claim(key), t, readingOrder:t, segment, era:segment, track, date,
+        major:!!kind, kind:kind || "milestone", certainty:"canonical"});
+      if (tick[key]) ticks.push({segment,t,label:tick[key],major:true});
+    }
+    const range = {id:segment,t0,t1:events.length+.5};
+    segments.push({...range,mode:"linear",weight:rows.length,breakAfter:segment!=="warning"});
+    eras.push({...range,segment,label});
+  }
+  book.routes.push({name:"Three glimpses", note:base.note, stops:events.map(e=>e.name),refs:[0,1,2]});
+  const tracks = [
+    ["caption","Captions","Past and future","#944027"],
+    ["family","Family","Mother and child","#78345f"],
+    ["sound","Sound","Siren, shout, blast","#255383"],
+    ["speech","Crew","Orders and reports","#246055"]
+  ].map(([id,label,sublabel,tint])=>({id,label,sublabel,tint,kind:"thread"}));
+  const link = (from,to,label,note,kind="foreshadow") => {
+    const a = claim(from), b = claim(to);
+    return {from,to,label,shortLabel:label,note,kind,books:a.books,locator:a.locator+" · "+b.locator,
+      refs:unique([...a.refs,...b.refs]),certainty:kind==="retrograde" ? "canonical" : "inferred"};
+  };
+  const links = [
+    link("siren","loss","A look back","The same alarm carries over the page turn. The caption takes us back to the loss of Earth.","retrograde"),
+    link("warning","reveal","One turn","A breach report comes between the girl’s warning and the picture that names the danger.")
+  ];
+  return {...base,geography:{chart:"timeline",archetype:"chronicle",cartouche:[700,40],calendar:"Order of the panels",
+    chronology:{basis:"The captions on pages 8–10 measure backwards from the opening alarm. Page 40 looks ahead to three years with the Castigar. On pages 59–61 a single page turn separates the warning from the sight of the Architect.",
+      uncertainty:"Spacing counts selected moments. The excerpts leave two gaps and give no date for Xavi’s warning.",refs:[0,1,2]},
+    scale:{unit:"moment",xLeft:161,xRight:1330,breakGap:34,segments},eras,axis:{ticks},tracks,events,links,
+    annotations:[
+      {at:[194,170],width:227,title:"Two past attacks",text:"The captions look back fifty years to Earth and thirty-five to Mars and Titan."},
+      {at:[551,292],width:205,title:"Three years ahead",text:"The stay with the Castigar has a length. The warning has no date."},
+      {at:[825,243],width:220,title:"No captions",text:"The opening captions reach across decades. Pages 59–61 give us voices and a burst of sound."},
+      {at:[1122,416],width:207,title:"Two calls",text:"At the window the girl calls to her mother. After the page turn her mother calls for her."},
+      {at:[289,598],width:204,title:"Across the gutters",text:"The siren carries over from seven separate panels to a single picture across two pages."},
+      {at:[207,801],width:225,title:"A crowd in flight",text:"The captions explain why people are running. We hear no announcement from a crew."}
+    ]}};
+}
+
+for (const make of [sky,chronicle,signals,warningBoard,flights,alarms]) {
   const sheet = make();
   if (process.argv[2] && path.basename(process.argv[2]) !== sheet.id) continue;
   const out = process.argv[2] || path.join(__dirname,"../../data",sheet.id);

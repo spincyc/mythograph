@@ -64,3 +64,48 @@ test("The Assur appeal joins two voices and leaves two possible listeners after 
   assert.equal(events.presence.certainty, "disputed");
   assert.ok(events.plea.t < events.withdrawal.t && events.withdrawal.t < events.presence.t);
 });
+
+require("node:test").describe("Salvation’s Child", () => {
+  const volumes = require("./companion")("final-architecture", "final-architecture-child",
+    "final-architecture-child-flight", "final-architecture-child-timeline");
+  const [board, flight, sequence] = volumes;
+  const claims = byId(board.geography.spec);
+  const moments = byId(sequence.geography.events);
+  const { loadReader, checkRoute } = require("./reader-route");
+
+  test("the warning leads the report by one panel and the sight by a page turn", () => {
+    const reader = loadReader();
+    assert.deepEqual(sequence.geography.events.filter(e => e.segment === "warning").map(e => e.id),
+      ["window","warning","report","reveal","order","brace","question","sound","again"]);
+    for (const key of ["warning","report","reveal","order","question","again"]) {
+      assert.equal(claims[key].locator, moments[key].locator);
+      assert.equal(claims[key].note, moments[key].note);
+      checkRoute(reader, board, "#final-architecture-child?item="+key, key);
+    }
+    assert.match(claims.warning.locator, /59 · panel 2/);
+    assert.match(claims.report.locator, /59 · panel 3/);
+    assert.match(claims.reveal.locator, /60 · full page/);
+    assert.match(claims.order.note, /calling Xavi’s name/);
+    assert.match(claims.family.note, /Marta Torino.*Xavienne/);
+    assert.deepEqual(claims.family.refs, [0,1]);
+    assert.match(claims.again.note, /before anyone answers/);
+    checkRoute(reader, sequence, "#final-architecture-child-timeline?event=warning", "warning");
+  });
+
+  test("the opening counts back from the alarm and never sends a ship from Mars to Titan", () => {
+    assert.deepEqual(lintCanon({worlds:volumes, chapters:{}, comparisons:{atlases:[]}, tours:{tours:[]}}), []);
+    assert.deepEqual(flight.books[0].routes.map(r => r.stops),
+      [["Earth","Solar colonies"],["Solar colonies","Nearer stars"]]);
+    assert.equal(flight.books[0].routes[1].visits[0].links[0].hash, "#final-architecture-child-timeline?event=worlds");
+    assert.equal(moments.loss.date, "50 years earlier");
+    assert.equal(moments.worlds.date, "35 years earlier");
+    assert.equal(moments.worlds.name, "Mars and Titan");
+    assert.ok(moments.siren.t < moments.waking.t && moments.waking.t < moments.loss.t);
+    assert.deepEqual(sequence.geography.scale.segments.map(s=>!!s.breakAfter), [true,true,false]);
+    assert.match(sequence.geography.chronology.uncertainty, /no date for Xavi/);
+    for (const c of [...sequence.geography.events, ...sequence.geography.links]) {
+      assert.ok(c.locator && c.refs.length && c.note);
+      assert.ok(c.refs.every(i => sequence.books[0].sources.includes(sequence.geography.sources[i])));
+    }
+  });
+});
