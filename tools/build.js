@@ -649,14 +649,19 @@ function previewBox(world) {
   return [within(x + (w - width) / 2, width, W), within(y + (h - height) / 2, height, H), Math.round(width), Math.round(height)];
 }
 
+// The most a library plate may weigh, in KiB. Cutaways and star charts carry
+// the most line work. The library loads plates only as they come into view.
+const plateBudget = { land: 48, genealogy: 96, timeline: 96, diagram: 224, stars: 224, elevation: 320 };
+
+// The style a sheet opens in.
+const plateStyle = (world) => world.geography?.preferDark && world.styles.relief ? "relief" : Object.keys(world.styles)[0];
+
 // Charts keep the reader's own drawing, so a plate shows the sheet it opens.
 // Coastlines are simplified, then lettered with the reader's label layout.
 function renderThumbSVG(world) {
   const chart = world.geography?.chart || "land";
   const box = previewBox(world);
-  const styles = Object.keys(world.styles);
-  const style = world.geography?.preferDark && world.styles.relief ? "relief" : styles[0];
-  const plate = map.plate({ ...world, assets: { grain: "", font: "" } }, style);
+  const plate = map.plate({ ...world, assets: { grain: "", font: "" } }, plateStyle(world));
   // Letter maps for a plate about 300 pixels wide. The charts that set their
   // own type are drawn at full size.
   let labels = plate.labelsAt(box, chart === "land" ? box[2] / 660 : chart === "stars" || chart === "elevation" ? box[2] / 900 : 1);
@@ -1716,6 +1721,8 @@ module.exports = {
   buildSite,
   build,
   renderThumbSVG,
+  plateBudget,
+  plateStyle,
   buildCompactSearch,
   minifyCSS,
   minifyJS,

@@ -5,7 +5,7 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { compile, library } = require("../tools/data");
 const { plan, sheets } = require("../tools/export");
-const { renderHTML, renderThumbSVG, buildSite } = require("../tools/build");
+const { renderHTML, renderThumbSVG, plateBudget, buildSite } = require("../tools/build");
 const journeys = require("../atlas/journeys");
 const map = require("../atlas/cartography");
 
@@ -61,10 +61,6 @@ test("shape and data omissions compile to a complete offline map with no raster 
   assert.doesNotMatch(p.ground, /<path d="" id="land"/);
   assert.match(map.svg("", [0, 0, 1, 960], "", 256), /width="1" height="256"/);
 });
-
-// A plate shows the sheet as the reader draws it. Cutaways and star charts carry
-// the most line work. The library loads plates only as they come into view.
-const plateBudget = { land: 48, genealogy: 96, timeline: 96, diagram: 224, stars: 224, elevation: 320 };
 
 test("every library plate is complete, repeatable and within the budget for its kind", (t) => {
   const { worlds } = compile();

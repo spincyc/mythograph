@@ -1,0 +1,690 @@
+// A mechanical art director. It draws each sheet as the library does, measures
+// what was drawn, and lists what a reader would find wrong with it.
+//
+//   node tools/review.js treasure-island dune-genealogy
+//   node tools/review.js --spec my-map.json
+//
+// tools/preview.py shows the picture. Look at it first: this list cannot say
+// whether a sheet is true to its book or good to look at.
+const { parseArgs } = require("node:util");
+const { compile } = require("./data");
+const { renderThumbSVG, plateBudget, plateStyle } = require("./build");
+const { typeWidth } = require("./type");
+const map = require("../atlas/cartography");
+const diagram = require("../atlas/render/diagram");
+
+const [, , W, H] = map.world;
+const MAPS = new Set(["land", "stars", "elevation"]);
+const COLS = 7, ROWS = 5;
+
+// ── What was drawn ─────────────────────────────────────────────────────────
+
+const times = ([a, b, c, d, e, f], [g, h, i, j, k, l]) =>
+  [a * g + c * h, b * g + d * h, a * i + c * j, b * i + d * j, a * k + c * l + e, b * k + d * l + f];
+const put = ([a, b, c, d, e, f], x, y) => [a * x + c * y + e, b * x + d * y + f];
+const extent = pts => [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])),
+  Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))];
+const decode = s => s.replace(/&(lt|gt|quot|amp);/g, (_, k) => ({ lt: "<", gt: ">", quot: '"', amp: "&" })[k]);
+
+function transform(value) {
+  let m = [1, 0, 0, 1, 0, 0];
+  for (const [, name, args] of (value || "").matchAll(/(\w+)\(([^)]*)\)/g)) {
+    const [a, b = 0, c = 0] = args.split(/[\s,]+/).filter(Boolean).map(Number);
+    if (name === "translate") m = times(m, [1, 0, 0, 1, a, b]);
+    if (name === "scale") m = times(m, [a, 0, 0, b || a, 0, 0]);
+    if (name === "rotate") {
+      const r = (a * Math.PI) / 180, cos = Math.cos(r), sin = Math.sin(r);
+      m = times(times(times(m, [1, 0, 0, 1, b, c]), [cos, sin, -sin, cos, 0, 0]), [1, 0, 0, 1, -b, -c]);
+    }
+  }
+  return m;
+}
+
+// The renderers write absolute commands, with a few relative ones in symbols.
+function strokes(d) {
+  const out = [];
+  let pts = null, x = 0, y = 0;
+  const go = (a, b) => pts.push([x = a, y = b]);
+  for (const [, letter, args] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
+    const n = (args.match(/-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g) || []).map(Number);
+    const op = letter.toUpperCase(), rel = letter !== op;
+    const size = { M: 2, L: 2, T: 2, H: 1, V: 1, Q: 4, S: 4, C: 6, A: 7, Z: 0 }[op];
+    if (op === "Z") {
+      if (pts?.length) go(...pts[0]);
+      continue;
+    }
+    for (let i = 0; i + size <= n.length; i += size) {
+      const v = n.slice(i, i + size), ox = rel ? x : 0, oy = rel ? y : 0;
+      if (op === "M" && !i) {
+        x = v[0] + ox;
+        y = v[1] + oy;
+        out.push(pts = [[x, y]]);
+      } else if (!pts) return out;
+      else if (op === "H") go(v[0] + ox, y);
+      else if (op === "V") go(x, v[0] + oy);
+      else if (op === "Q" || op === "C") {
+        const p = [[x, y], ...Array.from({ length: size / 2 }, (_, k) => [v[2 * k] + ox, v[2 * k + 1] + oy])];
+        for (let t = 0.125; t <= 1; t += 0.125) {
+          let q = p;
+          while (q.length > 1) q = q.slice(1).map((b, k) => [q[k][0] + (b[0] - q[k][0]) * t, q[k][1] + (b[1] - q[k][1]) * t]);
+          go(...q[0]);
+        }
+      } else go(v.at(-2) + ox, v.at(-1) + oy);
+    }
+  }
+  return out;
+}
+
+// Every mark on the sheet in the order it was painted, in grid units.
+function marks(svg) {
+  const out = [];
+  const stack = [{ m: [1, 0, 0, 1, 0, 0], opacity: 1, style: {} }];
+  let skip = 0;
+  for (const [, close, name, body, self, content] of svg.matchAll(/<(\/?)([\w:]+)((?:\s[^<>]*?)?)(\/?)>([^<]*)/g)) {
+    const hides = /^(defs|symbol|pattern|clipPath|style|title)$/.test(name);
+    if (skip || hides) {
+      if (hides && !self) skip += close ? -1 : 1;
+      continue;
+    }
+    if (close) {
+      if (name === "g") stack.pop();
+      continue;
+    }
+    const a = {};
+    for (const [, key, value] of body.matchAll(/([\w:-]+)="([^"]*)"/g)) a[key] = value;
+    const top = stack.at(-1);
+    const m = a.transform ? times(top.m, transform(a.transform)) : top.m;
+    const style = { ...top.style, ...a }, opacity = top.opacity * (a.opacity ?? 1);
+    if (name === "g") {
+      for (const k of ["transform", "opacity", "clip-path"]) delete style[k];
+      stack.push({ m, opacity, style });
+      continue;
+    }
+    const num = k => Number(a[k] ?? 0), at = out.length;
+    const solid = style.fill && style.fill !== "none" && !style.fill.startsWith("url(") ? opacity * (style["fill-opacity"] ?? 1) : 0;
+    const line = style.stroke && style.stroke !== "none" ? Number(style["stroke-width"] ?? 1) : 0;
+    if (name === "text" && content.trim()) {
+      const text = decode(content).trim(), size = Number(style["font-size"]), italic = style["font-style"] === "italic";
+      const w = typeWidth(text, size, italic, Number(style["letter-spacing"] || 0)), anchor = style["text-anchor"] || "middle";
+      const x = num("x") - (anchor === "end" ? w : anchor === "start" ? 0 : w / 2);
+      const y = num("y") + (a["dominant-baseline"] === "central" ? 0.3 * size : 0);
+      const y0 = y - 0.64 * size, y1 = y + (/[gjpqy,;()]/.test(text) ? 0.2 : 0.02) * size;
+      const quad = [put(m, x, y0), put(m, x + w, y0), put(m, x + w, y1), put(m, x, y1)];
+      out.push({ kind: "text", at, text, size: size * Math.hypot(m[0], m[1]), quad, box: extent(quad), opacity,
+        upright: !m[1], halo: style["paint-order"] === "stroke" });
+    } else if (name === "rect") {
+      const p = [put(m, num("x"), num("y")), put(m, num("x") + num("width"), num("y") + num("height"))];
+      out.push({ kind: "box", at, box: extent(p), solid, line, opacity });
+    } else if (name === "circle" || name === "ellipse") {
+      const [x, y] = put(m, num("cx"), num("cy")), s = Math.hypot(m[0], m[1]);
+      const rx = num(name === "circle" ? "r" : "rx") * s, ry = num(name === "circle" ? "r" : "ry") * s;
+      out.push({ kind: "disc", at, box: [x - rx, y - ry, x + rx, y + ry], solid, line, opacity });
+    } else if (name === "use") {
+      out.push({ kind: "symbol", at, id: (a.href || "").slice(1), point: put(m, 0, 0), line, opacity });
+    } else if (name === "path" || name === "line") {
+      const d = name === "path" ? a.d || "" : `M${a.x1} ${a.y1}L${a.x2} ${a.y2}`;
+      const lines = strokes(d).map(pts => pts.map(([x, y]) => put(m, x, y)));
+      if (lines.length) out.push({ kind: "path", at, lines, solid, line, opacity });
+    }
+  }
+  return out;
+}
+
+// ── Geometry ───────────────────────────────────────────────────────────────
+
+const corners = ([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const rect = r => [r.x, r.y, r.x + r.w, r.y + r.h];
+const grow = ([x0, y0, x1, y1], n) => [x0 - n, y0 - n, x1 + n, y1 + n];
+const inside = (a, b, slack = 0) =>
+  a[0] >= b[0] - slack && a[1] >= b[1] - slack && a[2] <= b[2] + slack && a[3] <= b[3] + slack;
+const mid = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+const shared = (a, b) => [Math.min(a[2], b[2]) - Math.max(a[0], b[0]), Math.min(a[3], b[3]) - Math.max(a[1], b[1])];
+
+// How far two convex shapes run into each other, or 0 when they are apart.
+function depth(a, b) {
+  let least = Infinity;
+  for (const shape of [a, b]) {
+    for (let i = 0; i < shape.length; i++) {
+      const [x0, y0] = shape[i], [x1, y1] = shape[(i + 1) % shape.length];
+      const n = Math.hypot(x1 - x0, y1 - y0);
+      if (n < 1e-6) continue;
+      const along = pts => pts.map(([x, y]) => (x * (y1 - y0) - y * (x1 - x0)) / n);
+      const p = along(a), q = along(b);
+      least = Math.min(least, Math.min(Math.max(...p), Math.max(...q)) - Math.max(Math.min(...p), Math.min(...q)));
+      if (least <= 0) return 0;
+    }
+  }
+  return least;
+}
+
+// How much of a line lies inside a box, and the middle of that part.
+function passage(pts, [x0, y0, x1, y1]) {
+  let total = 0, at = null;
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1], dx = pts[i][0] - ax, dy = pts[i][1] - ay;
+    let t0 = 0, t1 = 1;
+    for (const [p, q] of [[-dx, ax - x0], [dx, x1 - ax], [-dy, ay - y0], [dy, y1 - ay]]) {
+      if (Math.abs(p) < 1e-9) {
+        if (q < 0) t1 = -1;
+      } else if (p < 0) t0 = Math.max(t0, q / p);
+      else t1 = Math.min(t1, q / p);
+    }
+    const long = (t1 - t0) * Math.hypot(dx, dy);
+    if (t1 <= t0) continue;
+    if (!at || long > at.long) at = { long, x: ax + (dx * (t0 + t1)) / 2, y: ay + (dy * (t0 + t1)) / 2 };
+    total += long;
+  }
+  return { total, at };
+}
+
+function crossing([a, b], [c, d]) {
+  const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1];
+  const den = rx * sy - ry * sx;
+  if (Math.abs(den) < 1e-6) return null;
+  const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
+  return t > 0.001 && t < 0.999 && u > 0.001 && u < 0.999 ? [a[0] + t * rx, a[1] + t * ry] : null;
+}
+
+// ── Findings ───────────────────────────────────────────────────────────────
+
+const quote = s => "“" + (s.length > 60 ? s.slice(0, 57).trimEnd() + "…" : s) + "”";
+const spot = (x, y) => Math.round(x) + "," + Math.round(y);
+const where = box => spot(...mid(box));
+const list = (names, n = 8) => names.slice(0, n).join(", ") + (names.length > n ? " and " + (names.length - n) + " more" : "");
+const count = (n, one, many = one + "s") => n + " " + (n === 1 ? one : many);
+
+// Cards are named by what they hold, whichever form drew them. A diagram's
+// selectable items lend their titles and IDs to the boxes painted for them.
+function cardsOf(world, plate, drawn) {
+  const { geom } = plate;
+  if (geom.nodes) {
+    return geom.nodes.filter(n => !n._hidden && (n.minZoom ?? 1) <= 1)
+      .map(n => ({ name: quote(n.name), id: n.id, box: rect(n._rect) }))
+      .concat(geom.annotations.map(a => ({ note: true, name: "the note " + quote(a.title || a.text), box: [a.at[0], a.at[1], a.at[0] + a.width, a.at[1] + a.h] })));
+  }
+  if (world.geography.chart !== "diagram") return [];
+  const texts = drawn.filter(t => t.kind === "text");
+  const cards = [];
+  for (const b of drawn) {
+    if (b.kind !== "box" || b.solid < 0.5) continue;
+    const w = b.box[2] - b.box[0], h = b.box[3] - b.box[1];
+    if (w < 60 || h < 24 || w * h > (W * H) / 6) continue;
+    // A shadow and an inner rule belong to the card they edge.
+    if (cards.some(c => b.box.every((v, i) => Math.abs(v - c.box[i]) <= 6))) continue;
+    const hit = geom.hits.find(i => i.shape === "rect" && rect(i).every((v, k) => Math.abs(v - b.box[k]) <= 8));
+    const held = texts.filter(t => t.at > b.at && inside(t.box, b.box, 4)).sort((p, q) => q.size - p.size)[0];
+    if (hit || held) cards.push({ name: quote(hit?.title || held.text), id: hit?.id, related: hit?.relatedIds, box: b.box, at: b.at });
+  }
+  return cards;
+}
+
+const called = card => card.name + (card.id ? ` (${card.id})` : "");
+
+function reviewType(world, plate, drawn, cards, add) {
+  const { geography: g, places } = world, isMap = MAPS.has(g.chart);
+  const texts = drawn.filter(t => t.kind === "text" && t.opacity >= 0.35);
+  const kindOf = t => isMap && Object.keys(places.settlements).includes(t.text) ? "place"
+    : isMap && Object.keys(places.titles).some(n => n.toUpperCase() === t.text.toUpperCase()) ? "title" : "";
+  const word = t => ({ place: "the name ", title: "the title " })[kindOf(t)] || "";
+  const holder = t => cards.find(c => inside(t.box, c.box, 6));
+  const naming = t => word(t) + quote(t.text) + (holder(t) && !holder(t).name.includes(t.text) ? " on the card " + called(holder(t)) : "");
+  const glyph = t => [...t.text].length < 2;
+  // The compass and the title plaque letter themselves round a point.
+  const near = (t, p, dx, dy0, dy1) => p && Math.abs(mid(t.box)[0] - p[0]) < dx && mid(t.box)[1] - p[1] > dy0 && mid(t.box)[1] - p[1] < dy1;
+  const fixOf = t => ({ place: "Change its offset in places.settlements, or move the place.",
+    title: "Move or shorten the title in places.titles." })[kindOf(t)] ||
+    (isMap && glyph(t) && near(t, g.compass, 90, -90, 90) ? "Move geography.compass further in." : "") ||
+    (isMap && near(t, g.cartouche, 220, -70, 140) ? "Move geography.cartouche further in." : "");
+
+  const covered = new Set();
+  for (const t of texts) {
+    if (t.halo || !t.upright || glyph(t) || isMap && kindOf(t)) continue;
+    const [x, y] = mid(t.box);
+    const host = drawn.filter(b => b.kind === "box" && b.at < t.at && (b.solid >= 0.3 || b.line && b.opacity >= 0.3) &&
+      b.box[2] - b.box[0] >= 30 && x > b.box[0] && x < b.box[2] && t.box[1] >= b.box[1] - 1 && t.box[3] <= b.box[3] + 1 && y > b.box[1])
+      .at(-1);
+    if (!host) continue;
+    const out = Math.max(host.box[0] - t.box[0], t.box[2] - host.box[2]);
+    if (out <= 2) continue;
+    covered.add(t);
+    add("must", "Type wider than its card", `${naming(t)} at ${where(t.box)} runs ${Math.ceil(out)} units past the edge`,
+      "Shorten it, or widen the card.");
+  }
+  for (const t of texts) {
+    if (glyph(t) || covered.has(t)) continue;
+    for (const b of drawn) {
+      if (b.at <= t.at || (b.kind !== "box" && b.kind !== "disc") || b.solid < 0.75) continue;
+      const [w, h] = shared(t.box, b.box);
+      if (w < 5 || h < 0.45 * (t.box[3] - t.box[1]) || b.box[2] - b.box[0] < 9 || depth(t.quad, corners(b.box)) < 2) continue;
+      const over = texts.filter(o => o.at > b.at && o.at < b.at + 12 && inside(o.box, b.box, 4)).sort((p, q) => q.text.length - p.text.length)[0];
+      if (over?.text === t.text) continue;
+      covered.add(t);
+      add("must", "Type hidden under another shape", `${naming(t)} at ${where(t.box)} lies partly under ${over && !glyph(over) ? quote(over.text) : "a shape"} at ${where(b.box)}`,
+        fixOf(t) || "Move one of the two so that both can be read.");
+      break;
+    }
+  }
+  for (const [i, a] of texts.entries()) {
+    for (const b of texts.slice(i + 1)) {
+      if ((glyph(a) && glyph(b)) || a.text === b.text && Math.hypot(a.box[0] - b.box[0], a.box[1] - b.box[1]) < 3) continue;
+      if (shared(a.box, b.box).some(n => n <= 0) || covered.has(a) || covered.has(b)) continue;
+      const by = depth(a.quad, b.quad);
+      if (by < 2.2) continue;
+      const free = [b, a].filter(t => kindOf(t) === "place").map(t => [t, freeOffset(world, texts, plate, t)]).find(([, o]) => o);
+      add("must", "Type over type", `${naming(a)} at ${where(a.box)} and ${naming(b)} at ${where(b.box)} run into each other`,
+        free ? `Give ${quote(free[0].text)} the offset [${free[1]}], which is clear.` : fixOf(b) || fixOf(a) || "Move one of them, or shorten it.");
+    }
+  }
+
+  // Type that runs over the frame, whose inner rule lies 12 units in. The
+  // corners of a slanted name's box hold no letters.
+  for (const t of texts) {
+    const over = Math.max(12 - t.box[0], 12 - t.box[1], t.box[2] - W + 12, t.box[3] - H + 12);
+    if (over > 1.5 + (t.upright ? 0 : 0.25 * t.size)) {
+      add("must", "Type over the edge of the sheet", `${naming(t)} at ${where(t.box)} runs ${over > 12 ? "past the edge of the sheet" : Math.ceil(over) + " units into the frame"}`,
+        fixOf(t) || "Move it in, or shorten it.");
+      continue;
+    }
+    for (const [axis, i] of [["x", 0], ["y", 1]]) {
+      const line = (g.panels?.[axis] || []).find(v => t.box[i] < v - 2 && t.box[i + 2] > v + 2);
+      if (line !== undefined)
+        add("must", "Type across a panel line", `${naming(t)} at ${where(t.box)} crosses the line at ${axis} ${line}`, fixOf(t) || "Move it into its own panel.");
+    }
+  }
+
+  const small = texts.filter(t => !glyph(t) && t.size < 6.8);
+  if (small.length) add("look", "Small type", `${count(small.length, "line")} under 6.8 units: ${list(small.map(t => `${quote(t.text)} at ${where(t.box)} (${t.size.toFixed(1)})`), 4)}`,
+    "Say less, and set it larger. Nothing under 7 units can be read on a laptop.");
+
+  // Diagrams cut a caption that will not fit.
+  if (g.chart === "diagram") {
+    const own = JSON.stringify(g.spec);
+    for (const t of texts) {
+      if (t.text.endsWith("…") && !own.includes(t.text))
+        add("must", "Type cut short", `${quote(t.text)} at ${where(t.box)}`, "Shorten the wording until all of it shows.");
+    }
+  }
+}
+
+// The nearest offset that is clear of every other name and mark, and that the
+// reader's label placer accepts when it is tried.
+function freeOffset(world, texts, plate, label) {
+  const { settlements } = plate.labelsLayout(map.world, 1);
+  const own = settlements.find(s => s.name === label.text);
+  if (!own?.label) return null;
+  const { fontSize } = own.label, w = typeWidth(own.name, fontSize);
+  const others = texts.filter(t => t !== label).map(t => t.quad);
+  const marksAt = settlements.filter(s => s !== own).map(s => corners([s.x - 7, s.y - 7, s.x + 7, s.y + 7]));
+  const clear = [];
+  for (let dy = -34; dy <= 40; dy += 2) {
+    for (let dx = -30; dx <= 30; dx += 3) {
+      if (Math.abs(dx) < 9 && dy > -9 && dy < 14) continue;
+      const x0 = own.x + dx - (dx < 0 ? w : dx > 0 ? 0 : w / 2), y = own.y + dy;
+      const box = [x0 - 2, y - 0.64 * fontSize - 1, x0 + w + 2, y + 0.2 * fontSize + 1];
+      if (box[0] < 16 || box[1] < 16 || box[2] > W - 16 || box[3] > H - 16) continue;
+      if ([...others, ...marksAt].every(o => !depth(corners(box), o))) clear.push({ dx, dy, far: Math.hypot(dx, dy - 4) });
+    }
+  }
+  for (const { dx, dy } of clear.sort((a, b) => a.far - b.far).slice(0, 6)) {
+    const [x, y, , , ...rest] = world.places.settlements[own.name];
+    const settlements = { ...world.places.settlements, [own.name]: [x, y, dx, dy, ...rest] };
+    const moved = map.plate({ ...world, places: { ...world.places, settlements } }, plateStyle(world)).labelsLayout(map.world, 1);
+    const now = moved.settlements.find(s => s.name === own.name).label;
+    if (now?.ox === dx && now.oy === dy) return dx + ", " + dy;
+  }
+  return null;
+}
+
+function reviewPlaces(world, plate, drawn, add) {
+  const { geography: g, places } = world;
+  if (!MAPS.has(g.chart)) return;
+  const placed = plate.labelsLayout(map.world, 1);
+  const shown = new Map(placed.settlements.map(s => [s.name, s]));
+  for (const [name, [x, y, , , , minZoom]] of Object.entries(places.settlements)) {
+    const s = shown.get(name);
+    if (minZoom > 1 || s?.label) continue;
+    add("must", "Name left off the sheet", `${quote(name)} at ${spot(x, y)} has no room for its name`,
+      s ? "Move the place in from the edge, or shorten the name." : "Move the place in from the edge of the sheet.");
+  }
+  const titles = new Set(placed.titles.map(t => t.name));
+  for (const [name, [x, y]] of Object.entries(places.titles)) {
+    if (!titles.has(name)) add("must", "Name left off the sheet", `the title ${quote(name)} at ${spot(x, y)} does not fit on the sheet`,
+      "Move it in, or give it a smaller size.");
+  }
+  // A name over another place's mark seems to belong to that place.
+  const texts = drawn.filter(t => t.kind === "text");
+  for (const s of placed.settlements) {
+    const r = s.suppressMarker ? s.bodyR * 0.7 : s.fort || s.kind === "capital" ? 5.5 : 3.6;
+    const mark = corners([s.x - r, s.y - r, s.x + r, s.y + r]);
+    for (const t of texts) {
+      if (t.text === s.name || depth(t.quad, mark) < 2.5) continue;
+      const other = shown.has(t.text) ? "the name " : titles.has(t.text) ? "the title " : "";
+      add("must", "Name over another place’s mark", `${other}${quote(t.text)} at ${where(t.box)} covers the mark of ${quote(s.name)} at ${spot(s.x, s.y)}`,
+        "Change the offset of the name, or move one of the places.");
+    }
+  }
+  const plaque = g.cartouche && drawn.find(b => b.kind === "box" && b.solid > 0.7 && inside([...g.cartouche, ...g.cartouche], b.box));
+  for (const s of plaque ? placed.settlements : []) {
+    if (inside([s.x, s.y, s.x, s.y], grow(plaque.box, 4)))
+      add("must", "Place under the title plaque", `${quote(s.name)} at ${spot(s.x, s.y)}`, "Move geography.cartouche to bare ground.");
+  }
+}
+
+function reviewLines(world, plate, drawn, cards, add) {
+  const { geom } = plate, lines = [];
+  const name = id => quote(geom.nodeById.get(id)?.name ?? id);
+  if (geom.nodes) {
+    for (const u of geom.unions) {
+      if (u._hidden) continue;
+      const own = new Set([...u.partnerNodes, ...u.childNodes].map(n => n.id));
+      lines.push({ own, name: "the line joining " + u.partnerNodes.map(n => name(n.id)).join(" and ") + (u.childNodes.length ? " and their children" : ""),
+        parts: [...u.partnerSegs, ...u.childSegs].map(s => s.pts), fix: "Move the card, or change the union’s at or busY." });
+    }
+    for (const e of geom.edges) {
+      if (e._hidden || (e.minZoom ?? 1) > 1) continue;
+      lines.push({ own: new Set([e.from, e.to]), name: `the line from ${name(e.from)} to ${name(e.to)}`, parts: [e.pts],
+        fix: "Move the card, or route the line round it with via." });
+    }
+  } else if (world.geography.chart === "diagram") {
+    const scene = diagram.buildScene(plate.c, world.geography, geom, world);
+    const near = p => cards.filter(c => inside([...p, ...p], grow(c.box, 12))).sort((a, b) => a.box[2] - a.box[0] - b.box[2] + b.box[0]);
+    const end = p => {
+      const own = near(p)[0], mark = geom.hits.find(h => h.shape === "circle" && Math.hypot(h.cx - p[0], h.cy - p[1]) < h.r + 8);
+      return own || (mark ? { name: quote(mark.title), id: mark.id } : null);
+    };
+    const seen = new Set();
+    for (const cmd of scene.cmds) {
+      if (cmd.layer !== "links" || !cmd.stroke || cmd.stroke === "none" || cmd.fill && cmd.fill !== "none") continue;
+      const parts = cmd.op === "line" ? [[[cmd.x1, cmd.y1], [cmd.x2, cmd.y2]]] : cmd.op === "poly" ? [cmd.pts] : cmd.op === "path" ? strokes(cmd.d) : [];
+      for (const pts of parts) {
+        const ends = [pts[0], pts.at(-1)], key = ends.join(" ");
+        if (seen.has(key) || pts.length < 2 || Math.hypot(ends[1][0] - ends[0][0], ends[1][1] - ends[0][1]) < 30) continue;
+        seen.add(key);
+        const joined = ends.map(end), same = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.5;
+        const at = drawn.findLast(d => d.kind === "path" && d.lines.some(l => same(l[0], ends[0]) && same(l.at(-1), ends[1])))?.at ?? 0;
+        lines.push({ own: new Set(ends.flatMap(near)), parts: [pts], at, ends: joined, fix: "Route the line round the card, or move the card.",
+          name: "the line from " + joined.map((c, i) => c ? called(c) : spot(...ends[i])).join(" to ") });
+      }
+    }
+  }
+  // Cells that share an edge make a table, and lines may run along its rows.
+  const cells = cards.filter(a => cards.some(b => a !== b && Math.abs(a.box[1] - b.box[1]) < 1 && Math.min(Math.abs(a.box[0] - b.box[2]), Math.abs(a.box[2] - b.box[0])) < 3));
+  for (const line of lines) {
+    const hit = { must: [], look: [] };
+    for (const card of cards) {
+      if (!card.id && !card.note || cells.includes(card) || line.own.has(card.id) || line.own.has(card)) continue;
+      const through = line.parts.map(p => passage(p, grow(card.box, -3))).sort((a, b) => b.total - a.total)[0];
+      if (through.total < 12) continue;
+      // Lines drawn under a diagram's cards only lose the reader for a moment,
+      // and a card that belongs to both ends is the line's own label.
+      const under = card.at > line.at;
+      if (under && line.ends.every(e => e && card.related?.includes(e.id))) continue;
+      hit[card.note || under ? "look" : "must"].push(`${called(card)} at ${spot(through.at.x, through.at.y)}`);
+    }
+    for (const [level, names] of Object.entries(hit))
+      if (names.length) add(level, "Line through a card", `${line.name} runs through ${list(names)}`, line.fix);
+  }
+  if (!geom.nodes) return;
+  const found = [];
+  for (const [i, a] of lines.entries()) {
+    for (const b of lines.slice(i + 1)) {
+      const at = [];
+      for (const p of a.parts) for (const q of b.parts) for (let j = 1; j < p.length; j++) for (let k = 1; k < q.length; k++) {
+        const x = crossing([p[j - 1], p[j]], [q[k - 1], q[k]]);
+        if (x && !at.some(o => Math.hypot(o[0] - x[0], o[1] - x[1]) < 6)) at.push(x);
+      }
+      for (const x of at) found.push(`${a.name} and ${b.name} at ${spot(...x)}`);
+    }
+  }
+  if (found.length > Math.max(4, lines.length * 0.12))
+    add("look", "Crossing lines", `${count(found.length, "crossing")} among ${lines.length} lines: ${found.slice(0, 4).join("; ")}`,
+      "Put people who are joined side by side, and children under their parents.");
+  return found.length;
+}
+
+function reviewCards(cards, add) {
+  for (const [i, a] of cards.entries()) {
+    for (const b of cards.slice(i + 1)) {
+      if (inside(a.box, b.box, 3) || inside(b.box, a.box, 3) || Math.min(...shared(a.box, b.box)) < 3) continue;
+      add("must", "Cards over each other", `${called(a)} at ${where(a.box)} and ${called(b)} at ${where(b.box)} overlap by ${shared(a.box, b.box).map(Math.round).join(" by ")} units`,
+        "Move one of them, or give both a smaller w.");
+    }
+  }
+}
+
+// Divide the sheet into 35 cells and see what stands in each. The sea, the
+// paper, a tinted panel, the grid and the frame are ground. Anything drawn on
+// them counts.
+function reviewSpace(world, drawn, add) {
+  const { chart } = world.geography;
+  const cell = (x, y) => Math.min(ROWS - 1, Math.max(0, Math.floor((y / H) * ROWS))) * COLS + Math.min(COLS - 1, Math.max(0, Math.floor((x / W) * COLS)));
+  const ink = new Array(COLS * ROWS).fill(0), names = new Array(COLS * ROWS).fill(0);
+  // The frame's corner flourishes reach about 40 units in.
+  const mark = (x, y, n = 1, edge = 44) => {
+    if (x > edge && y > edge && x < W - edge && y < H - edge) ink[cell(x, y)] += n;
+  };
+  const trace = pts => {
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i], long = Math.hypot(bx - ax, by - ay);
+      if (long > 900) continue;
+      for (let s = 0; s < long; s += 12) mark(ax + ((bx - ax) * s) / long, ay + ((by - ay) * s) / long, 0.34);
+    }
+  };
+  for (const d of drawn) {
+    if (d.opacity < 0.2) continue;
+    if (d.kind === "text") {
+      names[cell(...mid(d.box))] += [...d.text].length > 2;
+      for (let x = d.box[0]; x <= d.box[2]; x += 20) mark(x, mid(d.box)[1], 1, 20);
+    } else if (d.kind === "symbol" && d.id !== "land") mark(...d.point);
+    else if (d.kind === "box" || d.kind === "disc") {
+      const w = d.box[2] - d.box[0], h = d.box[3] - d.box[1];
+      if (w * h < 9 || w > 420 || h > 300 || !(d.solid > 0.2 || d.line >= 0.7)) continue;
+      for (let x = d.box[0] + 5; x < d.box[2]; x += 40) for (let y = d.box[1] + 5; y < d.box[3]; y += 40) mark(x, y);
+    } else if (d.kind === "path" && d.line >= 0.7) d.lines.forEach(trace);
+    else if (d.kind === "path" && d.solid > 0.3) {
+      for (const pts of d.lines) {
+        const box = extent(pts);
+        if (box[2] - box[0] < 200 && box[3] - box[1] < 200) mark(...mid(box));
+      }
+    }
+  }
+  for (const key of chart === "land" ? ["coast", "lakes", "rivers", "ridges", "hills"] : []) (world.land[key] || []).forEach(trace);
+  const bare = ink.map(n => n < 1);
+  const empty = bare.filter(Boolean).length;
+  // A bare corner of sea is fine. Four bare cells are a sheet worth a look.
+  if (empty >= 4) {
+    let best = [0];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) for (let r1 = r; r1 < ROWS; r1++) for (let c1 = c; c1 < COLS; c1++) {
+      let clear = true;
+      for (let y = r; y <= r1; y++) for (let x = c; x <= c1; x++) clear &&= bare[y * COLS + x];
+      const n = (r1 - r + 1) * (c1 - c + 1);
+      if (clear && n > best[0]) best = [n, (c * W) / COLS, (r * H) / ROWS, ((c1 + 1) * W) / COLS, ((r1 + 1) * H) / ROWS];
+    }
+    const [, x0, y0, x1, y1] = best.map(Math.round);
+    const half = empty > (COLS * ROWS) / 2, share = half ? "more than half the sheet" : empty > (COLS * ROWS) / 4 ? "more than a quarter of the sheet" : "";
+    add(half ? "must" : "look", "Bare ground",
+      `${empty} of ${COLS * ROWS} cells hold nothing${share ? ", " + share : ""}. The largest bare area runs from ${spot(x0, y0)} to ${spot(x1, y1)}. ` +
+      "Seen as rows of seven cells, with a dot for each bare one: " + Array.from({ length: ROWS }, (_, r) => bare.slice(r * COLS, r * COLS + COLS).map(b => b ? "." : "#").join("")).join(" "),
+      "Enlarge what matters, or spread the sheet into the room. Never fill it with decoration.");
+  }
+  const busy = names.filter(Boolean).sort((a, b) => a - b), usual = busy[busy.length >> 1] || 0;
+  names.forEach((n, i) => {
+    if (MAPS.has(chart) && n >= 10 && n > usual * 3)
+      add("look", "Crowded corner", `${n} names share the cell at ${spot(((i % COLS) + 0.5) * W / COLS, (Math.floor(i / COLS) + 0.5) * H / ROWS)}, where ${usual} is usual`,
+        "Draw that part larger, in a panel of its own, or give the lesser places a minZoom.");
+  });
+}
+
+// ── What it says ───────────────────────────────────────────────────────────
+
+function reviewContent(world, plate, add) {
+  const { geography: g, places, books } = world;
+  const routes = books.flatMap(b => b.routes.map(r => ({ ...r, book: b.title })));
+  const bare = (rows, what) => {
+    for (const row of rows) {
+      const at = row.at ? " at " + spot(...row.at) : "";
+      if (!row.locator && !row.refs?.length)
+        add("must", "No source given", `${what} ${quote(row.name)}${at} has no locator and no refs`, "Say where in the book it comes from, or take it off.");
+      if (!row.note) add("look", "Nothing to read", `${what} ${quote(row.name)}${at} has no note`, "Say in a sentence or two what happens, or who this is.");
+    }
+  };
+  bare(g.nodes || [], "the card");
+  bare(plate.geom.events || [], "the event");
+  if (g.chart === "diagram") {
+    const still = plate.geom.hits.filter(h => !h.note);
+    if (still.length) add("look", "Nothing to read", `${count(still.length, "item")} can be selected and ${still.length === 1 ? "has" : "have"} no note: ${list(still.map(h => quote(h.title)))}`,
+      "Give each a note, or do not make it selectable.");
+  }
+  if (MAPS.has(g.chart)) {
+    for (const r of routes) {
+      const at = `${quote(r.name)} in ${quote(r.book)}`;
+      if (!r.note) add("look", "Nothing to read", `the journey ${at} has no note`, "Say in a sentence or two what happens on the way.");
+    }
+    for (const b of books) {
+      const still = b.routes.filter(r => r.stops.length === 1);
+      if (still.length) add("look", "Journey with one stop", `${still.length} of ${b.routes.length} in ${quote(b.title)}: ${list(still.map(r => r.name))}`,
+        "Find where the traveller goes next, or say in the note why nothing more is known.");
+    }
+    const visited = new Set(routes.flatMap(r => r.stops));
+    const held = new Set(Object.values(places.within));
+    const lone = Object.keys(places.settlements).filter(n => !visited.has(n) && !held.has(n));
+    if (lone.length && routes.length)
+      add("look", "Place no journey visits", `${count(lone.length, "place")}: ${list(lone.map(quote))}`,
+        "Take a traveller there, name it in the sheet’s note, or make it a title or a detail.");
+    const guessed = Object.keys(places.estimates).length, known = Object.keys(places.settlements).length;
+    if (guessed > known && !g.allEstimated)
+      add("look", "Mostly estimates", `${guessed} of ${guessed + known} places are estimates`, "Set allEstimated on the geography, so that the title plaque says so.");
+  }
+  // Only a list that is cited at all can have strays.
+  const refs = value => !value || typeof value !== "object" ? [] : Array.isArray(value) ? value.flatMap(refs)
+    : [...(Array.isArray(value.refs) ? value.refs : []), ...Object.entries(value).flatMap(([k, v]) => k === "refs" || k === "sources" ? [] : refs(v))];
+  for (const [sources, used, name] of [[g.sources, refs(g), "geography.sources"],
+    ...books.map(b => [b.sources, refs(b.routes), "the sources of " + quote(b.title)])]) {
+    const stray = used.length ? (sources || []).map((s, i) => [s, i]).filter(([, i]) => !used.includes(i)) : [];
+    if (stray.length) add("look", "Source never cited", `${count(stray.length, "entry", "entries")} in ${name}: ${list(stray.map(([s, i]) => i + " " + s.slice(0, 70)), 4)}`,
+      "Add its number to the refs of what it supports, or remove it from the end of the list.");
+  }
+}
+
+// Words this project does not use of a book. A work may own one of them, as
+// Babel has its ledgers, so anything in the work’s own titles is allowed.
+const jargon = ("analytical apparatus archetypal archetype archival audit canonical dataset dialectic dichotomy dossier epistemic " +
+  "evidenced heuristic interlocking invariant ledger liminal matrix metadata nexus ontological ontology paradigm provenance regime schema " +
+  "substrate taxonomy tapestry topological topology trajectory typology vector witness").split(" ");
+const aboutData = /\b(?:un)?verified\b|\bdata ?sets?\b|\bmetadata\b|\bevidence (?:chain|tier|level|code|rail|table)|\b(?:canonical|confirmed|disputed|inferred) (?:tie|edge|node|link|status|claim|certainty)|\bthis (?:entry|record|node|edge|event) (?:is|was|has|records|marks|encodes)|\bconfidence (?:level|score|tier)|\b(?:high|low|medium) confidence\b/i;
+const skipKeys = new Set(["id", "kind", "status", "certainty", "sources", "refs", "house", "era", "eras", "archetype", "chart", "segment", "track", "books",
+  "stops", "aliases", "routeNames", "members", "place", "hash", "from", "to", "partners", "children", "capsule", "ratio", "epistemic", "faction", "locator"]);
+const noteKeys = new Set(["note", "text", "limits", "summary", "uncertainty", "basis", "travel", "upperText", "lowerText", "notes", "confirmed", "colophon"]);
+const captionKeys = new Set(["label", "shortLabel", "epithet", "title", "subtitle", "name", "sublabel", "heading", "detail"]);
+
+// Every string a reader can meet, with the thing it belongs to.
+function wording(world) {
+  const out = [];
+  const go = (value, key, owner, book) => {
+    if (typeof value === "string") {
+      if (value.includes(" ") || /[A-Z]/.test(value)) out.push({ text: value, key, owner, book });
+    } else if (Array.isArray(value)) value.forEach(v => go(v, key, owner, book));
+    else if (value && typeof value === "object") {
+      const name = value.name || value.label || value.title || value.text || (value.from && value.from + " to " + value.to) || owner;
+      for (const [k, v] of Object.entries(value)) if (!skipKeys.has(k)) go(v, k, typeof name === "string" ? name : owner, book);
+    }
+  };
+  const { note, ...rest } = world.geography;
+  if (note) go(note, "note", "the sheet");
+  go(rest, "geography", world.name);
+  for (const b of world.books) {
+    go(b.title, "book", b.title);
+    go(b.limits, "limits", b.title);
+    go(b.routes, "routes", b.title, b.title);
+  }
+  for (const key of ["settlements", "titles", "details", "regions"]) for (const name of Object.keys(world.places[key])) go(name, "name", name);
+  return out;
+}
+
+function reviewWords(world, add) {
+  const said = wording(world), words = s => s.trim().split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w));
+  const at = s => s.owner === s.text ? "" : s.owner === "the sheet" ? "the sheet’s note"
+    : `the ${s.key} of ${quote(s.owner)}` + (s.book && s.book !== s.owner ? " in " + quote(s.book) : "");
+  for (const s of said) {
+    const n = words(s.text).length, most = s.owner === "the sheet" || s.key === "limits" ? 150 : 45;
+    if (noteKeys.has(s.key) && n > most) add("look", "Long note", `${at(s) || quote(s.text)} is ${n} words`, `Say it in under ${most} words.`);
+    if (captionKeys.has(s.key) && n > 7) add("look", "Long caption", `${quote(s.text)} is ${n} words`, "Keep it to seven words, and put the rest in the note.");
+    if (aboutData.test(s.text))
+      add("must", "About the data, not the book", `${at(s) || quote(s.text)} says ${quote(s.text.match(aboutData)[0])}`, "Say what happens in the book, or who says so.");
+  }
+  const own = (world.name + " " + world.title + " " + world.books.map(b => b.title).join(" ")).toLowerCase();
+  for (const word of jargon) {
+    if (own.includes(word)) continue;
+    const pattern = new RegExp("\\b" + word + (word.endsWith("y") ? "?(?:ies)?" : "(?:s|es|ed|ing)?") + "\\b", "i");
+    const uses = said.filter(s => pattern.test(s.text));
+    if (uses.length) add("look", "Jargon", `${quote(word)} in ${count(uses.length, "place")}: ${list(uses.map(s => at(s) || quote(s.text)), 3)}`, "Use the plain word a reader of the book would use.");
+  }
+  const straight = said.filter(s => /['"]/.test(s.text.replace(/\d['"]/g, "")));
+  if (straight.length) add("look", "Straight quotes", `${count(straight.length, "text")}: ${list(straight.map(s => at(s) || quote(s.text)), 3)}`, "Use ’ “ ” in place of ' and \".");
+  // A heading takes sentence case. Words that the sheet's own sentences write
+  // small are no proper names, unless the sentences give the pair capitals too.
+  const prose = said.filter(s => noteKeys.has(s.key)).map(s => s.text).join(" ") + " " + world.books.map(b => b.title).join(" ");
+  const small = new Set(prose.match(/(?<![\p{L}’'-])\p{Ll}{4,}/gu) || []);
+  const wrong = said.filter(s => ["title", "label", "heading", "shortLabel"].includes(s.key) && s.text !== s.text.toUpperCase() &&
+    (s.text.match(/\p{Lu}\p{Ll}{3,}(?: (?:& |of |the |and )*\p{Lu}\p{Ll}{3,})+/gu) || []).some(run =>
+      !prose.includes(run) && words(run).filter(w => small.has(w.toLowerCase())).length >= 2));
+  if (wrong.length) add("look", "Capitals in a heading", `${count(wrong.length, "heading")}: ${list(wrong.map(s => quote(s.text)), 5)}`,
+    "Capitalise the first word and proper names only.");
+}
+
+function review(source) {
+  const world = { ...source, assets: { grain: "", font: "" } };
+  const findings = [], id = world.id;
+  const add = (level, kind, what, fix) => findings.push({ sheet: id, level, kind, what, fix });
+  const plate = map.plate(world, plateStyle(world));
+  const drawn = marks(plate.ground + plate.labels);
+  const cards = cardsOf(world, plate, drawn);
+  reviewPlaces(world, plate, drawn, add);
+  reviewType(world, plate, drawn, cards, add);
+  reviewCards(cards, add);
+  reviewLines(world, plate, drawn, cards, add);
+  reviewSpace(world, drawn, add);
+  const bytes = Buffer.byteLength(renderThumbSVG(world)), limit = plateBudget[world.geography.chart] * 1024;
+  if (bytes >= limit) add("must", "Plate too large", `the library plate takes ${bytes.toLocaleString("en")} bytes of ${limit.toLocaleString("en")}`,
+    "Use fewer objects and simpler outlines.");
+  reviewContent(world, plate, add);
+  reviewWords(world, add);
+  return findings;
+}
+
+function print(world, findings, all) {
+  const total = level => findings.filter(f => f.level === level).length;
+  console.log(`\n${world.id} · ${world.name} · ${count(total("must"), "thing")} to fix, ${total("look")} to look at`);
+  for (const [level, heading] of [["must", "MUST FIX"], ["look", "LOOK AT"]]) {
+    const kinds = Map.groupBy(findings.filter(f => f.level === level), f => f.kind);
+    if (kinds.size) console.log("\n" + heading);
+    for (const [kind, rows] of kinds) {
+      const fixes = new Set(rows.map(r => r.fix));
+      console.log(`\n  ${kind}${rows.length > 1 ? " · " + rows.length : ""}${fixes.size === 1 ? "\n  " + rows[0].fix : ""}`);
+      for (const r of all ? rows : rows.slice(0, 12)) console.log("    - " + r.what + (fixes.size > 1 ? ". " + r.fix : ""));
+      if (!all && rows.length > 12) console.log(`    and ${rows.length - 12} more like these (--all lists them)`);
+    }
+  }
+}
+
+function main() {
+  const { values, positionals: ids } = parseArgs({ allowPositionals: true, options: {
+    spec: { type: "string" }, json: { type: "boolean" }, all: { type: "boolean" }, help: { type: "boolean" } } });
+  if (values.help || !ids.length && !values.spec)
+    return console.log("node tools/review.js SHEET... [--spec FILE] [--json] [--all]\n\nLists what is wrong with a sheet. Exits with 1 when something must be fixed.");
+  const { worlds } = compile({ ids, spec: values.spec });
+  const results = worlds.map(world => [world, review(world)]);
+  if (values.json) console.log(JSON.stringify(results.flatMap(([, f]) => f), null, 2));
+  else for (const [world, findings] of results) print(world, findings, values.all);
+  if (results.some(([, f]) => f.some(x => x.level === "must"))) process.exitCode = 1;
+}
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 1;
+  }
+}
+module.exports = { review, marks };

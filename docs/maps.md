@@ -175,6 +175,50 @@ To give a route these addresses, add a `visits` array with one record per stop i
 
 Routes without `visits` still support stepping through stops. Their stop numbers have no public visit URL. The reader shows visit evidence for a route from one book. When it combines the same route across several books, select the individual book to see its visit records.
 
+## Look at it, then check it
+
+A sheet is finished when you have seen it and the review finds nothing to fix. Run both commands from the repository root.
+
+```sh
+python tools/preview.py aeneid
+node tools/review.js aeneid
+```
+
+`tools/preview.py` draws the whole sheet as the library plate shows it and prints the path of the picture, here `.scratch/preview/aeneid.png`. It needs Playwright for Python from `requirements.txt`. Give `--spec FILE` in place of a sheet ID to draw a map of your own. `--crop 500,300,420,288` enlarges that part of the 1400 by 960 grid, and `--width` sets the picture's width in pixels. `--style ink` draws another style.
+
+`--reader` also builds the sheet's collection without relief and opens it in the reader twice: on a desk at 1360 by 900 and on a phone at 390 by 844. Add `--select` to see a selection as well, such as `node=paul_atreides` on a family tree, `event=ID` on a timeline, `item=ID` on a diagram, `visit=ROUTE/VISIT` or `journey=NAME`. The command prints each picture's path and any error the page reports.
+
+`tools/review.js` measures the same drawing and lists what is wrong with it. It sets each line of type in the sheet's own font and checks it against everything drawn on top of it.
+
+```text
+aeneid · The Mediterranean & the Voyage to Latium · 1 thing to fix, 17 to look at
+
+MUST FIX
+
+  Name over another place’s mark
+  Change the offset of the name, or move one of the places.
+    - “LATIUM” at 262,245 covers the mark of “Pallanteum (Future Rome)” at 247,244
+
+LOOK AT
+
+  Place no journey visits
+  Take a traveller there, name it in the sheet’s note, or make it a title or a detail.
+    - 2 places: “Tenedos”, “Lavinium (Prospective)”
+```
+
+Each finding names the element and its position on the grid, then suggests a fix. Fix everything under MUST FIX: anyone looking at the sheet would see it. The command exits with status 1 while any remain. Things under LOOK AT need your judgment. Open the picture, see whether the finding holds, and fix it when it does. `--json` prints the findings for a script. `--all` lists every finding instead of the first twelve of each kind.
+
+| Check | MUST FIX when | LOOK AT when |
+| --- | --- | --- |
+| Type | Type runs into other type, lies under a later shape, runs past its card or into the frame, crosses a panel line or is cut short with an ellipsis. A name covers another place's mark. A place or title has no room for its name. | Type is set under 6.8 units. |
+| Cards and lines | Cards overlap. A line drawn over a card that it does not connect runs through it for 12 units or more. | A line runs under such a card. A family tree's lines cross more than 4 times, and more than 12 times for every 100 lines. |
+| Space | More than half of the 35 cells in a 7 by 5 grid hold only ground: sea, paper, tint, grid lines or the frame. | Four or more cells are bare. Ten or more names share a map cell, over three times the usual number. |
+| Content | A card or event has no `locator` and no `refs`. | A card, event, journey or selectable item has no note. A journey has one stop. No journey visits a place. A source is never cited. Most places are estimates but `allEstimated` is unset. |
+| Words | A note talks about the data, for example "verified" or "high confidence". | A note runs over 45 words, or 150 for the sheet's note and a book's `limits`. A caption runs over 7 words. A heading capitalises common words. Straight quotes or jargon appear. |
+| Size | The library plate reaches its budget, in KiB: land 48, genealogy and timeline 96, diagram and stars 224, elevation 320. | |
+
+The review cannot tell whether a sheet is true to its book or good to look at. Neither can it see type that is hard to read against busy ground. Look at the picture first.
+
 ## Engine settings
 
 The compiler loads [engine/atlas.json](../engine/atlas.json) and the [stock styles](../engine/styles/). An optional `--engine DIR` supplies its own `atlas.json`, additional `styles/*.json`, or both. Settings override defaults by field. Journey settings, elevation settings, and each layout inherit unspecified fields. Arrays and a layout's optional `local` block replace the entire inherited value.
