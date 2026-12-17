@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 378 have something drawn for them in the library: 290 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 316 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 379 have something drawn for them in the library: 291 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 315 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **73 literary and screen collections** contain **246 sheets** with 1,604 named regions and zones. Explore the 93 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
+The **74 literary and screen collections** contain **247 sheets** with 1,608 named regions and zones. Explore the 94 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 67 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **331 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 733 local records, including 403 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **332 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 734 local records, including 404 geographical selections, 300 timeline selections, 28 genealogy guides and 2 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -163,7 +163,8 @@ The atlas sheets contain **331 distinct selections** across books, parts, season
 | [The Last Man · From a Nation to One](data/the-last-man/map.json) | Land | 1 | 7 | 11 | 0 | 0 | 57 |
 | [Frankenstein · The Pursuit to the Ice](data/frankenstein-pursuit/map.json) | Land (2-Panel) | 1 | 6 | 3 | 0 | 0 | 30 |
 | [Anna Karenina · The Line](data/anna-karenina/map.json) | Elevation | 1 | 5 | 7 | 0 | 0 | 39 |
-| **Total** |  | **403** | **907** | **8,685** | **1,549** | **1,877** | **29,055** |
+| [The Brothers Karamazov · One Night in the Garden](data/brothers-karamazov/map.json) | Elevation | 1 | 4 | 5 | 0 | 0 | 30 |
+| **Total** |  | **404** | **911** | **8,690** | **1,549** | **1,877** | **29,085** |
 
 <!-- /guide -->
 
