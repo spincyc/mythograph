@@ -118,7 +118,7 @@ function geometry(spec, file, origin = file, options = {}) {
             ]
           : diagram
             ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic"]
-            : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "symbolScale", "climate", "scale", "survey", "polar"];
+            : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "symbolScale", "climate", "scale", "survey", "polar", "night"];
   record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
@@ -157,6 +157,7 @@ function geometry(spec, file, origin = file, options = {}) {
   if (Object.hasOwn(g, "survey")) {
     geography.survey = boolean(g.survey, at + ".survey");
   }
+  if (Object.hasOwn(g, "night")) geography.night = boolean(g.night, at + ".night");
   if (Object.hasOwn(g, "polar")) {
     geography.polar = boolean(g.polar, at + ".polar");
   }
@@ -2387,7 +2388,7 @@ function geometry(spec, file, origin = file, options = {}) {
   });
   const places = { settlements: {}, estimates: {}, regions: {}, titles: {}, details: {}, within: {} };
   const detailKinds = ["town", "village", "fort", "ruin", "port", "bridge", "pass", "landmark", "station", "battlefield"];
-  const settlementKinds = ["capital", "city", "fortress", "port", "ruin", "temple", "camp", "pass", "battlefield", "landmark", "cross"];
+  const settlementKinds = ["capital", "city", "fortress", "port", "ruin", "temple", "camp", "pass", "battlefield", "landmark", "cross", "illustrated"];
   const hasStop = (name) => Object.hasOwn(places.settlements, name) || Object.hasOwn(places.estimates, name);
   parts("places", Object.keys(places), (key, items, label) => {
     for (const [name, input] of Object.entries(record(items, label))) {

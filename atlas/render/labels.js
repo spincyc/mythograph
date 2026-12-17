@@ -296,7 +296,7 @@ const AtlasLabels = ((base) => {
           kind: kind || "",
           tallIcon,
           mBox,
-          suppressMarker: Boolean(hostBody),
+          suppressMarker: Boolean(hostBody) || (kind === "illustrated" && disp?.terrain !== false),
           bodyR: hostBody ? hostBody.r : 0,
         });
       }
@@ -318,7 +318,10 @@ const AtlasLabels = ((base) => {
 
         let chosen = null;
         if (c.layers.names) {
-          const candidates = [[dx, dy]];
+          // A drawn house grows with the map. Keep its caption outside the
+          // walls as the reader zooms in, even while the type stays small.
+          const fixed = kind === "illustrated" && suppressMarker && scale < 1;
+          const candidates = [fixed ? [dx / scale, dy / scale] : [dx, dy]];
           // Standard cardinal/diagonal fallback offsets (+ headroom lift options above architectural engravings on elevations).
           const fallbacks = c.elevation
             ? [

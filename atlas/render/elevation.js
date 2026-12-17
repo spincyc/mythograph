@@ -463,7 +463,8 @@ const AtlasElevation = ((base, elevObjs) => {
   // Derive its colours from the map so land-only styles work too.
   function landPalette(c) {
     return {
-      ...c, stone: c.landMiddle, stoneShade: c.landEdge, cutaway: c.landCenter,
+      ...c, ...(c.scenePen && { pen: c.scenePen, dark: false }),
+      stone: c.landMiddle, stoneShade: c.landEdge, cutaway: c.landCenter,
       interior: c.paper, accent: c.trim, grid: c.pen,
       layers: { structures: true, hatch: true, lines: true },
     };

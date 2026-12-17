@@ -672,7 +672,9 @@ function renderThumbSVG(world) {
   const plate = map.plate({ ...world, assets: { grain: "", font: "" } }, plateStyle(world));
   // Letter maps for a plate about 300 pixels wide. The charts that set their
   // own type are drawn at full size.
-  let labels = plate.labelsAt(box, chart === "land" ? box[2] / 660 : chart === "stars" || chart === "elevation" ? box[2] / 900 : 1);
+  const illustrated = chart === "land" && Object.values(world.places?.settlements || {}).some(s => s[6] === "illustrated");
+  const scale = chart === "land" && !illustrated ? box[2] / 660 : chart === "stars" || chart === "elevation" ? box[2] / 900 : 1;
+  let labels = plate.labelsAt(box, scale);
   const body = chart === "land" ? renderLand(world, box) : plate.ground;
   // The simplified land marks its own sites.
   if (chart === "land") labels = labels.replace(/<use [^>]*\/>/g, "");
@@ -1055,7 +1057,7 @@ function renderLand(world, [vx, vy, vw, vh]) {
 
   // Two-tier settlements (ringed major capitals + crisp minor pins)
   const allTowns = Object.values(world.places?.settlements || {}).filter(
-    (s) => (s[5] ?? 1) <= 1.5 && s[0] >= vx && s[0] <= vx + vw && s[1] >= vy && s[1] <= vy + vh,
+    (s) => s[6] !== "illustrated" && (s[5] ?? 1) <= 1.5 && s[0] >= vx && s[0] <= vx + vw && s[1] >= vy && s[1] <= vy + vh,
   );
   const majorTowns = allTowns.filter((s) => s[4] === 1).slice(0, 18);
   const minorTowns = (majorTowns.length ? allTowns.filter((s) => s[4] !== 1) : allTowns).slice(0, 14);
@@ -1133,8 +1135,10 @@ function deduplicateModel(data, comparisons) {
 
   const worlds = data.worlds.map((w) => {
     const chart = w.geography?.chart || "land";
-    if (!styles[chart]) styles[chart] = w.styles;
+    const styleKey = w.geography?.night ? "night" : chart;
+    if (!styles[styleKey]) styles[styleKey] = w.styles;
     const { styles: _s, layout: wLayout, journeys: wJourneys, ...rest } = w;
+    if (styleKey !== chart) rest._styleKey = styleKey;
     rest.preview = previewBox(w);
     if (wLayout && JSON.stringify(wLayout) !== defLayout.json) rest.layout = wLayout;
     if (wJourneys && JSON.stringify(wJourneys) !== defJourneys.json) rest.journeys = wJourneys;
@@ -1520,7 +1524,8 @@ function buildSite(data, dir, options = {}) {
 
   for (const w of data.worlds) {
     const chart = w.geography?.chart || "land";
-    if (!styles[chart]) styles[chart] = w.styles;
+    const styleKey = w.geography?.night ? "night" : chart;
+    if (!styles[styleKey]) styles[styleKey] = w.styles;
     const customLayout = w.layout && JSON.stringify(w.layout) !== defLayout.json;
     const customJourneys = w.journeys && JSON.stringify(w.journeys) !== defJourneys.json;
 
@@ -1582,6 +1587,7 @@ function buildSite(data, dir, options = {}) {
       category: w.category,
       chart,
       ...(w.geography?.archetype ? { archetype: w.geography.archetype } : {}),
+      ...(styleKey !== chart ? { _styleKey: styleKey } : {}),
       ...(w.geography?.preferDark ? { preferDark: true } : {}),
       survey: Boolean(w.geography?.survey),
       ...(w.geography?.orbits?.length ? { orbital: true } : {}),

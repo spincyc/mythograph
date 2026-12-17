@@ -177,4 +177,21 @@ function loadStyles(directory = path.join(__dirname, "styles"), baseDir = null) 
   if (!specs.size) throw Error(`No styles found in ${directory}`);
   return styles;
 }
-module.exports = { loadStyles, slug };
+// Moonlight changes the paper and lettering together. Retain a dark outline
+// on the artist’s own fills, and leave Ink, Relief and custom styles alone.
+function nightStyles(styles) {
+  const { parchment } = styles;
+  if (!parchment) return styles;
+  return { ...styles, parchment: {
+    ...parchment, label: "Moonlight", dark: true, scenePen: "#081122",
+    routes: ["#83f4e1", "#b5dfff", "#ff9e92", "#e0baff", "#8bd2ff", "#ffb9df", "#b9e799", "#c6dcff"],
+    weights: { ...parchment.weights, coast: 0.83 },
+    pen: "#deefff", trim: "#a3d4f5", paper: "#0c1a30", sea: "#102742", water: "#84bad8", green: "#a0d3de",
+    oceanCenter: "#0a2038", oceanEdge: "#050e22", shore: "#4683a3", foam: "#90c1e1",
+    landCenter: "#254e70", landMiddle: "#183a5e", landEdge: "#122a4e", wash: "#5b98be",
+    forest: "#203f61", boundary: "#82b6e4", peak: "#6793ae", shadow: "#132b46", bark: "#d6f4ff",
+    snow: "#a8cde3", fade: "#000920", foliage: ["#315677", "#19344f", "#5682a0"],
+    layers: { ...parchment.layers, rays: false, grass: false },
+  } };
+}
+module.exports = { loadStyles, slug, nightStyles };

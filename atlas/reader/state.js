@@ -709,8 +709,9 @@ var _MR = (() => {
     if (!item) return item;
     if (item._url && !item._dataUrl) item._dataUrl = item._url;
     const chart = item.geography?.chart || item.chart || "land";
-    if (!item.styles && MR.styleBank[chart]) {
-      item.styles = MR.styleBank[chart];
+    const styleKey = item._styleKey || chart;
+    if (!item.styles && MR.styleBank[styleKey]) {
+      item.styles = MR.styleBank[styleKey];
     }
     if (!item.layout && MR.defaultLayout) {
       item.layout = MR.defaultLayout;

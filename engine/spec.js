@@ -2,6 +2,7 @@
 // code that understands source file structure. It neither renders nor writes.
 const path = require("node:path");
 const { expect, record, list, string, boolean, unique, readJSON, document } = require("./validation");
+const { nightStyles } = require("./styles");
 const { geometry, box, sources, color } = require("./geography");
 const { loadEngine, WORLD_W, WORLD_H } = require("./config");
 
@@ -177,7 +178,7 @@ function compileMap(input, at, owner, engine, options = {}) {
     preview,
     ...shape,
     books,
-    styles,
+    styles: shape.geography.night ? nightStyles(styles) : styles,
     layout: engine.layouts[layout],
     journeys: engine.journeys,
   };
