@@ -177,18 +177,30 @@ test("timeline hit-testing resolves every timeline’s event markers and labels 
   let total = 0;
   for (const w of lib.worlds) {
     const geom = Cartography.prepareWorld(w);
+    const detail = Math.max(1, ...geom.events.map(ev => ev.minZoom ?? 1));
+    function checkPoint(ev, x, y, point) {
+      const visible = Math.max(1, ev.minZoom ?? 1);
+      // A zoom-only event must neither intercept a click before it is
+      // drawn nor lose its target when other events appear beside it.
+      for (const zoomRatio of new Set([1, visible, detail])) {
+        const hit = AtlasCanvas.hitTest(w, x, y, 1, { networks: true, zoomRatio });
+        const where = `${w.id}/${ev.id} ${point} at ${zoomRatio}×`;
+        if (zoomRatio < visible) {
+          assert.notEqual(hit?.event?.id, ev.id, where + " selected a hidden event");
+        } else {
+          assert.equal(hit?.kind, "tevent", where + " hit kind");
+          assert.equal(hit?.event?.id, ev.id, where + " hit wrong event");
+        }
+      }
+    }
     for (const ev of geom.events) {
       if (!ev.at) continue;
       total++;
-      const mh = AtlasCanvas.hitTest(w, ev.at[0], ev.at[1], 1, { displayOpts: { networks: true } });
-      assert.equal(mh?.kind, "tevent", `${w.id}/${ev.id} marker hit kind`);
-      assert.equal(mh?.event?.id, ev.id, `${w.id}/${ev.id} marker hit wrong event ${mh?.event?.id}`);
+      checkPoint(ev, ev.at[0], ev.at[1], "marker");
       if (ev._labelBox) {
         const cx = (ev._labelBox[0] + ev._labelBox[2]) / 2;
         const cy = (ev._labelBox[1] + ev._labelBox[3]) / 2;
-        const lh = AtlasCanvas.hitTest(w, cx, cy, 1, { displayOpts: { networks: true } });
-        assert.equal(lh?.kind, "tevent", `${w.id}/${ev.id} label hit kind`);
-        assert.equal(lh?.event?.id, ev.id, `${w.id}/${ev.id} label hit wrong event ${lh?.event?.id}`);
+        checkPoint(ev, cx, cy, "label");
       }
     }
   }
