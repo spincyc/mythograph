@@ -5,7 +5,7 @@ const vm = require("node:vm");
 const { compile } = require("../tools/data");
 const { buildCompactSearch, companions } = require("../tools/build");
 
-// Exercise the reader's own folding, v4 decoder, ranking and first-page rendering.
+// Exercise the reader's own folding, v5 decoder, ranking and first-page rendering.
 // Stub the network and the finder controls.
 const { worlds } = compile();
 test("single-use names stay literal while repeated stops, book and alias references share the table", () => {
@@ -26,7 +26,7 @@ test("single-use names stay literal while repeated stops, book and alias referen
 
 const comparisons = require("../data/comparisons.json");
 const index = buildCompactSearch(worlds, comparisons);
-assert.equal(index.v, 4);
+assert.equal(index.v, 5);
 const dom = { query: {}, matches: { classList: { remove() {} }, insertAdjacentHTML() {} } };
 const context = vm.createContext({
   Cartography: require("../atlas/render/base"), AtlasLabels: {}, Journeys: {}, AtlasCanvas: {},
@@ -46,6 +46,19 @@ async function lookup(query) {
   await MR.search();
   return MR.searchMatches;
 }
+
+test("the compact index round-trips every searchable visit in encounter order", async () => {
+  const hits = (await MR.ensureSearchIndex()).filter(hit => hit.type === "Visit");
+  let i = 0;
+  for (const world of worlds) for (const book of world.books) for (const route of book.routes) {
+    for (const stop of new Set(route.stops)) {
+      const hit = hits[i++];
+      assert.deepEqual([hit.item.id, hit.bookTitle, hit.routeName, hit.label, hit.stop],
+        [world.id, book.title, route.name, stop, stop]);
+    }
+  }
+  assert.equal(hits.length, i);
+});
 
 test("exact people, places and works lead the full index and Saul precedes Paul's alias", async () => {
   const [saul, paul] = await lookup("Saul");

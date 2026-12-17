@@ -337,7 +337,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         earthsea = "thumbs/earthsea-timeline.svg" + (".json" if packed_previews else "")
         assert kinds["selected"] == [earthsea, "#earthsea-timeline", "Timeline · 1 of 4 sheets"], kinds["selected"]
 
-        # Test global search (v4 compact search.json, async hydration + O(N) bucketing)
+        # Test global search (compact search.json, async hydration + O(N) bucketing)
         eval_js(cdp, sid, "document.getElementById('searchAll').click()")
         cdp.pump(0.25)
         eval_js(cdp, sid, """(() => {

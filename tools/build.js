@@ -1196,14 +1196,29 @@ function deduplicateModel(data, comparisons) {
   };
 }
 
-// Compact v4 search index: string table, entity rows, grouped visits and optional person aliases.
+// A run of consecutive table references is common in a tour. In v5,
+// numeric lists can use space-separated base-36 IDs with an optional
+// ":additional" count. Keep mixed lists literal, including digit-only names.
+function searchRun(refs) {
+  if (refs.length < 2 || !refs.every(Number.isInteger)) return null;
+  const words = [];
+  for (let i = 0; i < refs.length; i++) {
+    const start = refs[i];
+    while (refs[i + 1] === refs[i] + 1) i++;
+    const extra = refs[i] - start;
+    words.push(start.toString(36) + (extra ? ":" + extra.toString(36) : ""));
+  }
+  return words.join(" ");
+}
+
+// Compact v5 search index: string table, entity rows, grouped visits and optional person aliases.
 // p: [worldIdx, nodeNameIdx, ...otherNameIndices]
-// entityRows: [worldIdx, label or consecutive labels, typeCode, bookIdx?]
+// entityRows: [worldIdx, label or consecutive labels (list or {ids}), typeCode, bookIdx?]
 // A label or stop is a table index, or a literal string when it occurs once.
 //   typeCode: 0=Map, 1=Collection, 2=Region, 3=Book (bookTitle=label),
 //             4=Traveler (routeName=label), 5=Group (routeName=label), 7=Landmark, 8=Detail,
 //             9=Figure, 10=Event, 11=Diagram Stop
-// groupedVisits: one array of stops per route in entity order, including empty routes.
+// groupedVisits: one stop list or encoded run per route, including empty routes.
 // c: [atlas id, title, index into d (domains), question]. No witnesses in the search payload.
 function buildCompactSearch(worlds, comparisons, tours) {
   const entries = [];
@@ -1264,8 +1279,14 @@ function buildCompactSearch(worlds, comparisons, tours) {
     for (const name of names) referenced.add(name);
   }
   const remap = entries.map(e => e.s);
+  // Allocate adjacent IDs in first-visit order. Entity order still
+  // determines ranking and does not depend on the string table.
+  const order = new Set(rawG.flat());
+  for (const [, label] of rawR) order.add(label);
+  for (const name of referenced) order.add(name);
   const t = [];
-  for (const entry of entries.sort((a, b) => b.count - a.count || a.order - b.order)) {
+  for (const id of order) {
+    const entry = entries[id];
     if (entry.count === 1 && !referenced.has(entry.order)) continue;
     remap[entry.order] = t.length;
     t.push(entry.s);
@@ -1286,10 +1307,19 @@ function buildCompactSearch(worlds, comparisons, tours) {
       r.push(row);
     }
   }
-  const g = rawG.map(stops => stops.map(i => remap[i]));
+  for (const row of r) {
+    // A single string here is a literal label, so tag encoded groups.
+    if (!Array.isArray(row[1])) continue;
+    const ids = searchRun(row[1]);
+    if (ids && ids.length + 10 < JSON.stringify(row[1]).length) row[1] = { ids };
+  }
+  const g = rawG.map(stops => {
+    const refs = stops.map(i => remap[i]);
+    return searchRun(refs) ?? refs;
+  });
   const p = people.map(([wi, ...idx]) => [wi, ...idx.map((i) => remap[i])]);
   const a = aliasesByRoute.map(([wi, ...idx]) => [wi, ...idx.map((i) => remap[i])]);
-  const index = { v: 4, t, r, g, ...(p.length ? { p } : {}), ...(a.length ? { a } : {}) };
+  const index = { v: 5, t, r, g, ...(p.length ? { p } : {}), ...(a.length ? { a } : {}) };
   if (comparisons?.atlases.length) {
     index.d = comparisons.domains;
     index.c = comparisons.atlases.map(({ id, title, domain, question }) =>

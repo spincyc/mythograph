@@ -88,9 +88,18 @@
         const raw = await resp.json();
         if (raw._gzip) await MR.unpack(raw);
 
-        if (raw && !Array.isArray(raw) && (raw.v === 3 || raw.v === 4) && Array.isArray(raw.t) && Array.isArray(raw.r)) {
+        if (raw && [3, 4, 5].includes(raw.v) && Array.isArray(raw.t) && Array.isArray(raw.r)) {
           const table = raw.t;
           const folded = table.map(fold);
+          function expand(ids) {
+            const refs = [];
+            for (const word of ids.split(" ")) {
+              const [start, extra = 0] = word.split(":").map(value => parseInt(value, 36));
+              if (!(start >= 0 && extra >= 0 && start + extra < table.length)) throw Error("Invalid search range");
+              for (let i = start; i <= start + extra; i++) refs.push(i);
+            }
+            return refs;
+          }
           const nameOf = ref => typeof ref === "string" ? ref : table[ref] ?? "";
           const termOf = ref => typeof ref === "string" ? fold(ref) : folded[ref] ?? "";
           const visits = [];
@@ -99,8 +108,10 @@
             const item = typeof wRef === "number" ? worlds[wRef] : worldsById.get(wRef);
             const type = typeof typeCode === "number" ? SEARCH_TYPE_CODES[typeCode] || "Detail" : String(typeCode);
             const route = typeCode === 4 || typeCode === 5;
-            for (const lIdx of Array.isArray(labels) ? labels : [labels]) {
-              const stops = route && raw.v === 4 ? raw.g[routeIndex++] : [];
+            const names = labels?.ids ? expand(labels.ids) : Array.isArray(labels) ? labels : [labels];
+            for (const lIdx of names) {
+              const group = route && raw.v >= 4 ? raw.g[routeIndex++] : [];
+              const stops = typeof group === "string" ? expand(group) : group;
               if (!item) continue;
               const label = nameOf(lIdx);
               const bookTitle = typeCode === 3 ? label : book >= 0 && book != null ? table[book] : null;

@@ -116,8 +116,23 @@ test("companion buttons preserve shelf identity including repeated kinds", () =>
   assert.equal(group.hidden, true);
 });
 
+test("search ranges preserve order across base-36 boundaries, empty paths and literal labels", async () => {
+  const { reader, lookup, index } = palette();
+  reader.worlds = [{ id: "crossing", name: "Coast", title: "Coast" }];
+  index.t = Array.from({ length: 42 }, (_, i) => "Name " + i);
+  index.t.splice(35, 5, "Landing A", "Landing B", "Landing C", "Landing D", "Landing E");
+  index.r = [[0, { ids: "2:2" }, 4, 1], [0, "z:1", 4, 1]];
+  index.g = ["z:2 13", [], "12 z", ["Landing F", 36]];
+  const hits = await lookup("Landing");
+  assert.deepEqual(Array.from(hits, h => [h.routeName, h.stop]), [
+    ["Name 2", "Landing A"], ["Name 2", "Landing B"], ["Name 2", "Landing C"], ["Name 2", "Landing E"],
+    ["Name 4", "Landing D"], ["Name 4", "Landing A"], ["z:1", "Landing F"], ["z:1", "Landing B"],
+  ]);
+});
+
 test("packed consecutive routes keep their book and stop order across empty paths", async () => {
   const { reader, lookup, index } = palette();
+  index.v = 4;
   reader.worlds = [{ id: "island", name: "Ferry", title: "Island" }];
   index.t = ["First book", "Second book", "Empty", "South", "Return", "Landing"];
   index.r = [[0, [0, 1], 3], [0, [2, 3], 4, 0], [0, 4, 5, 1]];

@@ -374,10 +374,10 @@ test("site build produces lean lazy-loaded multi-file output cleanly", (t) => {
   assert.equal(sePayload.geography.chart, "stars");
   assert.equal(sePayload.styles, undefined, "lazy world payload must not embed stale styles");
   assert.equal(starManifest.styles.stars.parchment.star, true);
-  const searchV4 = JSON.parse(fs.readFileSync(path.join(starSite, "data/search.json"), "utf8"));
-  assert.equal(searchV4.v, 4);
-  assert.ok(Array.isArray(searchV4.t) && Array.isArray(searchV4.r) && Array.isArray(searchV4.g));
-  assert.ok(searchV4.g.length > 0 && searchV4.g.some(stops => stops.length), "v4 grouped visits pack stops per route");
+  const search = JSON.parse(fs.readFileSync(path.join(starSite, "data/search.json"), "utf8"));
+  assert.equal(search.v, 5);
+  assert.ok(Array.isArray(search.t) && Array.isArray(search.r) && Array.isArray(search.g));
+  assert.ok(search.g.length > 0 && search.g.some(stops => stops.length), "grouped visits pack stops per route");
   const appJs = fs.readFileSync(path.join(starSite, "app.js"), "utf8");
   assert.doesNotMatch(appJs, /hydrateWorld\(await resp\.json\(\)\)/, "must merge lazy payload into item before hydrating styles");
 });
