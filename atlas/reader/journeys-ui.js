@@ -1344,6 +1344,12 @@
     $("visits").innerHTML = items.join("") || "<p class='muted-meta'>No additional notes.</p>";
     el.hidden = false;
     $("visits").scrollTop = 0;
+    const box = hit.geom?.sceneMeta?.geometry?.focusBox;
+    if (box && hit.item?.meta?.clickPatch && hit.item.id === MR.dynamicView?.focusId) {
+      if (window.innerWidth <= 720) setDrawerCollapsed(true);
+      MR.fit(box, false, el);
+      return;
+    }
     const sx = MR.x + pt[0] * MR.scale;
     const sy = MR.y + pt[1] * MR.scale;
     const cw = el.offsetWidth || 280;

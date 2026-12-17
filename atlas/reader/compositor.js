@@ -913,7 +913,7 @@
     if (!MR.raf) MR.raf = requestAnimationFrame(display);
   }
 
-  function targetFor(box) {
+  function targetFor(box, callout) {
     const leftInset = drawerInsetLeft();
     const mobileDrawerH =
       window.innerWidth <= 720 && !MR.dom.drawer.classList.contains("collapsed") && !MR.dom.main.hidden
@@ -928,22 +928,40 @@
     // On phones the open drawer puts the zoom control at the top. With
     // the drawer closed, keep route badges below the Explorer button.
     const toggle = $("drawerToggle");
-    const topInset = mobileDrawerH && MR.hasFamilyTours() ? $("percent").parentElement.offsetHeight :
+    let topInset = mobileDrawerH && MR.hasFamilyTours() ? $("percent").parentElement.offsetHeight :
       window.innerWidth <= 720 && dockHeight && toggle && !toggle.hidden ? toggle.offsetTop + toggle.offsetHeight : 0;
     const pad = MR.viewW < 620 ? 10 : 24;
-    const availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
-    const availH = Math.max(120, MR.viewH - topInset - bottomInset - 2 * pad);
+    let availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
+    let availH = Math.max(120, MR.viewH - topInset - bottomInset - 2 * pad);
     MR.fitted = Math.min(availW / world[2], availH / world[3]);
+    if (callout) {
+      // Place the note beside or below the highlighted path, whichever leaves it larger.
+      if (toggle && !toggle.hidden) topInset = toggle.offsetTop + toggle.offsetHeight;
+      availH = MR.viewH - topInset - bottomInset - 2 * pad - (dynBarH && window.innerWidth <= 960 ? 48 : 0);
+      callout.style.left = "12px";
+      const w = callout.offsetWidth, h = callout.offsetHeight;
+      const beside = Math.min((availW - w - pad) / box[2], availH / box[3]);
+      const below = Math.min(availW / box[2], (availH - h - pad) / box[3]);
+      if (beside > below) {
+        callout.style.left = (MR.viewW - w - pad) + "px";
+        callout.style.top = (topInset + pad + Math.max(0, (availH - h) / 2)) + "px";
+        availW = Math.max(80, availW - w - pad);
+      } else {
+        availH = Math.max(80, availH - h - pad);
+        callout.style.left = (leftInset + pad + (availW - w) / 2) + "px";
+        callout.style.top = (topInset + 2 * pad + availH) + "px";
+      }
+    }
     const s = Math.min(availW / box[2], availH / box[3], 32 * MR.fitted);
     const tx = leftInset + pad + availW / 2 - (box[0] + box[2] / 2) * s;
     const ty = topInset + pad + availH / 2 - (box[1] + box[3] / 2) * s;
     return { x: tx, y: ty, scale: s };
   }
 
-  function fit(box = MR.frame, animate = false) {
-    $("callout").hidden = true;
+  function fit(box = MR.frame, animate = false, callout = null) {
+    $("callout").hidden = !callout;
     MR.focused = box;
-    const tgt = targetFor(box);
+    const tgt = targetFor(box, callout);
     const doAnimate = animate && MR.viewW > 1 && !MR.prefersReducedMotion();
     if (doAnimate) {
       MR.anim = {

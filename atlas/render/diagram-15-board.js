@@ -617,10 +617,19 @@ const AtlasBoard = ((S, registry, late) => {
     frame(scene, c, p.T);
     for (const m of laid.marks) if (m.note) hit(scene, laid, m, p.T, triggers);
     const on = keep && laid.byId.get(view.focusId);
+    const geometry = { kind: "board", archetype: "board" };
+    if (keep && triggers.has(focus)) {
+      // Include the whole path, even when a bend or an unlabelled end has no hit of its own.
+      const points = [...keep].filter(Boolean).flatMap(m => [
+        ...corners(m.box), ...(m.texts || []).flatMap(t => t.quad),
+      ]);
+      const [x, y, w, h] = bounds(points);
+      geometry.focusBox = [x - 62, y - 48, w + 124, h + 96];
+    }
     scene.setMeta({
       dynamicActive: Boolean(keep || books),
       readout: on ? { title: on.name, subtitle: on.locator || "", summary: on.name, metrics: [], note: on.note || "" } : null,
-      geometry: { kind: "board", archetype: "board" },
+      geometry,
     });
   });
 
