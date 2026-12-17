@@ -52,6 +52,17 @@ test("every work keeps its scope, sources and every recorded scene, leg and rela
   }
 });
 
+test("an undated scene uses its locator and keeps its address when a date is supplied", () => {
+  const row = date => tables({ events: [], chronology: [
+    [date, "Another farewell", "He takes leave.", [1], "middle", "XXV · pp. 230–231"],
+  ] }).chronology[0];
+  const event = row(undefined);
+  assert.equal(event.meta, "XXV · pp. 230–231");
+  assert.equal(event.detail, "He takes leave.");
+  assert.deepEqual(row(null), event);
+  assert.equal(row("After the crossing").key, event.key);
+});
+
 test("chronology jumps return to the exact dated witness on the matching shelf", () => {
   const sheets = new Map(worlds.map(w => [w.id, w]));
   for (const w of books.filter(w => w.atlas || (w.sheet && w.aid.timeline))) {

@@ -27,8 +27,10 @@ function tables(aid) {
       { meta: types[kind], label: a + " · " + verb + " · " + b, a, b, kind, verb, detail, refs: [ref] });
   for (const [sheet, bi, ri, title, label, time, detail, refs, stops, breaks] of aid.paths || [])
     add("paths", { sheet, bi, ri, meta: title + " · " + time, label, detail, refs, stops, breaks });
-  for (const [meta, label, note, refs, event, locator, certainty, track] of aid.chronology || [])
-    add("chronology", { meta, label, refs, event, detail: locator + " · " + note, form: certainty, track });
+  // A scene can have a precise position in the telling and no date.
+  for (const [date, label, note, refs, event, locator, certainty, track] of aid.chronology || [])
+    add("chronology", { meta: date || locator, label, refs, event,
+      detail: date ? locator + " · " + note : note, form: certainty, track });
   if (aid.words) {
     const byVerse = new Map();
     for (const [word, hits] of aid.words) for (const [index, cv] of hits) {
