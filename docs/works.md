@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 377 have something drawn for them in the library: 289 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 317 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 378 have something drawn for them in the library: 290 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 316 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -242,7 +242,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Anna Karenina | Leo Tolstoy | — | — | [Record](../data/works/europe.json#L3) · [Evidence](readings/europe.md#reading-364) · [Data](../data/plates/europe.json) |
+| Anna Karenina | Leo Tolstoy | [Atlas](https://spincyc.github.io/mythograph/#work/anna-karenina) | — | [Record](../data/works/europe.json#L3) · [Evidence](readings/europe.md#reading-364) · [Data](../data/plates/europe.json) |
 | The Brothers Karamazov | Fyodor Dostoevsky | — | — | [Record](../data/works/europe.json#L21) · [Evidence](readings/europe.md#reading-365) · [Data](../data/plates/europe.json) |
 | Crime and Punishment | Fyodor Dostoevsky | — | — | [Record](../data/works/europe.json#L40) · [Evidence](readings/europe.md#reading-366) · [Data](../data/plates/europe.json) |
 | Dead Souls | Nikolai Gogol | — | — | [Record](../data/works/europe.json#L58) · [Evidence](readings/europe.md#reading-367) · [Data](../data/plates/europe.json) |
