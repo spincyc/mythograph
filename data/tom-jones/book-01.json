@@ -1,0 +1,190 @@
+{
+  "title": "Tom Jones",
+  "limits": "Town marks use modern GeoNames centres (CC BY 4.0). Upton upon Severn and Stony Stratford are possible identifications. The paths connect episodes schematically. No building or unplaced inn has a measured position. The coach’s lead appears only in Tom’s account in XII.13. The two pursuits occupy the same stretch of time.",
+  "routes": [
+    {
+      "name": "Sophia",
+      "time": "X.5, X.9, XI.2–9, XII.13",
+      "tint": "#9e392c",
+      "note": "After the hearing Fielding goes back to explain how Sophia got to Upton. He follows her to London before letting Tom set out again. Only in Tom’s account do we learn of her lead at two posts.",
+      "major": true,
+      "visits": [
+        {
+          "id": "sophia/bell",
+          "place": "Gloucester",
+          "label": "Eleven at night",
+          "refs": [0, 1],
+          "locator": "Book 10, ch. 9 · lines 19831–19843",
+          "note": "Sophia rests for about two hours while the horses are made ready. She takes the Worcester road and reaches Upton in under four hours.",
+          "links": [
+            { "label": "At the inn", "hash": "#tom-jones-timeline?event=road" },
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=tea" }
+          ]
+        },
+        {
+          "id": "sophia/bed",
+          "place": "Upton upon Severn",
+          "label": "The empty bed",
+          "refs": [0, 2],
+          "locator": "Book 10, ch. 5 · lines 19020–19026 · Book 10, ch. 5 · lines 19069–19083",
+          "note": "Susan finds Tom absent. Sophia pins her name to the muff and pays Susan to put it in his bed. She rides on. Upton upon Severn is a likely identification on the Worcester road.",
+          "links": [
+            { "label": "At the inn", "hash": "#tom-jones-timeline?event=pin" },
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=send" }
+          ]
+        },
+        {
+          "id": "sophia/ahead",
+          "place": "Dunstable",
+          "label": "A few hours ahead",
+          "refs": [0, 6],
+          "locator": "Book 12, ch. 13 · lines 23826–23835",
+          "note": "The first account hurries straight to London. In the second we learn that Sophia left this town a few hours before Tom arrived.",
+          "links": []
+        },
+        {
+          "id": "sophia/relay",
+          "place": "St Albans",
+          "label": "Fresh horses",
+          "refs": [0, 7],
+          "locator": "Book 12, ch. 13 · lines 23837–23843",
+          "note": "Tom expects the coach to stop here for dinner. The peer has arranged dinner in London and a relay of horses here. Tom learns that the coach left two hours ago.",
+          "links": [
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=relay" }
+          ]
+        },
+        {
+          "id": "sophia/london",
+          "place": "London",
+          "label": "The second evening",
+          "refs": [0, 9],
+          "locator": "Book 11, ch. 9 · lines 21562–21568",
+          "note": "The coach carries Sophia to London in two days. The narrator gives those ninety miles to the coach journey alone.",
+          "links": [
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=arrive" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": ["Gloucester", "Upton upon Severn", "Dunstable", "St Albans", "London"]
+    },
+    {
+      "name": "Tom and Partridge",
+      "time": "VIII.8–XIII.11",
+      "tint": "#20587b",
+      "note": "Tom leaves Gloucester before Sophia. By the time he reads the slip at Upton, she is ahead of him. He can follow only after the justice has heard how the muff came to be in his hand.",
+      "major": true,
+      "visits": [
+        {
+          "id": "tom/bell",
+          "place": "Gloucester",
+          "label": "Five strikes",
+          "refs": [0, 1],
+          "locator": "Book 8, ch. 8 · lines 14930–14940 · Book 8, ch. 9 · lines 15125–15135",
+          "note": "Tom and Partridge stop at the Bell and leave Gloucester as the clock strikes five. The visit to the Man of the Hill lies ahead.",
+          "links": []
+        },
+        {
+          "id": "tom/hearing",
+          "place": "Upton upon Severn",
+          "label": "Susan speaks",
+          "refs": [0, 2],
+          "locator": "Book 9, ch. 2 · lines 17341–17348 · Book 10, ch. 6 · lines 19152–19169 · Book 10, ch. 7 · lines 19356–19366 · Book 10, ch. 7 · lines 19368–19382",
+          "note": "At Upton the muff in Tom’s hand looks like theft. Partridge explains where he found it. Susan adds that Sophia sent it. The justice acquits Tom. The narrator leaves Susan’s motive open.",
+          "links": [
+            { "label": "At the inn", "hash": "#tom-jones-timeline?event=susan" },
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=walk" }
+          ]
+        },
+        {
+          "id": "tom/detour",
+          "place": "Coventry",
+          "label": "Eleven miles for six",
+          "refs": [0, 3],
+          "locator": "Book 12, ch. 3 · lines 22054–22058 · Book 12, ch. 13 · lines 23813–23819",
+          "note": "They leave Upton on foot. On the approach to Coventry a wrong turn costs Tom five extra miles. He arrives near noon and gets back into the saddle after two.",
+          "links": [
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=detour" }
+          ]
+        },
+        {
+          "id": "tom/post",
+          "place": "Daventry",
+          "label": "By post",
+          "refs": [0, 4],
+          "locator": "Book 12, ch. 13 · lines 23826–23835",
+          "note": "The narrator speeds up with Tom. Daventry and Stratford go by in a single sentence.",
+          "links": []
+        },
+        {
+          "id": "tom/stratford",
+          "place": "Stony Stratford",
+          "label": "Which Stratford?",
+          "refs": [0, 5],
+          "locator": "Book 12, ch. 13 · lines 23826–23835",
+          "note": "Fielding names only Stratford. The road from Daventry to Dunstable suggests Stony Stratford.",
+          "links": []
+        },
+        {
+          "id": "tom/smith",
+          "place": "Dunstable",
+          "label": "The smith takes time",
+          "refs": [0, 6],
+          "locator": "Book 12, ch. 13 · lines 23826–23835",
+          "note": "Tom arrives a little after noon. Sophia has gone. The smith takes his time shoeing Tom’s next horse.",
+          "links": [
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=smith" }
+          ]
+        },
+        {
+          "id": "tom/dinner",
+          "place": "St Albans",
+          "label": "Who stops for dinner?",
+          "refs": [0, 7],
+          "locator": "Book 12, ch. 13 · lines 23837–23843 · Book 12, ch. 13 · lines 23854–23863 · Book 12, ch. 13 · lines 23982–23986",
+          "note": "Tom expects the coach to stop here for dinner. The peer has arranged dinner in London and a relay of horses here. Tom learns that the coach left two hours ago. Tom and Partridge are the ones who eat here.",
+          "links": [
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=mutton" }
+          ]
+        },
+        {
+          "id": "tom/dusk",
+          "place": "Barnet",
+          "label": "Two miles beyond",
+          "refs": [0, 8],
+          "locator": "Book 12, ch. 14 · lines 23995–24003",
+          "note": "They pass Barnet. About two miles farther on, at dusk, a stranger rides up on a shabby horse.",
+          "links": []
+        },
+        {
+          "id": "tom/gilt",
+          "place": "London",
+          "label": "Her name again",
+          "refs": [0, 9],
+          "locator": "Book 13, ch. 2 · lines 24293–24299 · Book 13, ch. 2 · lines 24370–24376 · Book 12, ch. 4 · lines 22247–22264 · Book 13, ch. 11 · lines 25824–25833",
+          "note": "Tom enters by Gray’s Inn Lane and misses Sophia by about ten minutes at Mrs Fitzpatrick’s door. Later he meets her and returns the pocket-book.",
+          "links": [
+            { "label": "On the road", "hash": "#tom-jones-itinerary?item=restore" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "stops": [
+        "Gloucester", "Upton upon Severn", "Coventry", "Daventry", "Stony Stratford", "Dunstable", "St Albans",
+        "Barnet", "London"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/6593/pg6593.txt",
+    "https://www.geonames.org/2648404/",
+    "https://www.geonames.org/2635080/",
+    "https://www.geonames.org/2652221/",
+    "https://www.geonames.org/2651485/",
+    "https://www.geonames.org/2636795/",
+    "https://www.geonames.org/2650657/",
+    "https://www.geonames.org/2638867/",
+    "https://www.geonames.org/2656295/",
+    "https://www.geonames.org/2643743/"
+  ]
+}

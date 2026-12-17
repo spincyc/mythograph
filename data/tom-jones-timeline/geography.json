@@ -1,0 +1,403 @@
+{
+  "chart": "timeline",
+  "note": "Follow Susan and Partridge from the bedroom to the hearing. One can tell the justice where the muff lay, the other how it got there. Switch to chapter order to see how late Fielding explains Sophia’s arrival.",
+  "sources": ["https://www.gutenberg.org/cache/epub/6593/pg6593.txt"],
+  "archetype": "chronicle",
+  "calendar": "Book X · Upton",
+  "cartouche": [700, 45],
+  "chronology": {
+    "basis": "Each step is an action at Upton in Book X. Partridge’s discovery in chapter 6 explains his first answer in chapter 7. Susan’s answer reaches back to Sophia’s instruction in chapter 5.",
+    "uncertainty": "X.5 gives the order and X.6 puts the muff on the quilt. The moment of delivery goes untold. The narrator offers two reasons for Susan to speak, a love of justice and Tom’s good looks. He leaves the choice open.",
+    "travel": "Chapter 9 takes us back to the ride from Gloucester. It brings Sophia to the same inn where we have already seen her leave in chapter 5.",
+    "refs": [0]
+  },
+  "scale": {
+    "unit": "scene",
+    "xLeft": 165,
+    "xRight": 1365,
+    "segments": [
+      { "id": "upton", "t0": 0, "t1": 19, "mode": "linear", "weight": 1 }
+    ]
+  },
+  "eras": [
+    { "id": "part-0", "segment": "upton", "t0": 0, "t1": 6.5, "label": "The empty bed" },
+    { "id": "part-1", "segment": "upton", "t0": 6.5, "t1": 9.5, "label": "The discovery" },
+    { "id": "part-2", "segment": "upton", "t0": 9.5, "t1": 13.5, "label": "A charge of theft" },
+    { "id": "part-3", "segment": "upton", "t0": 13.5, "t1": 19, "label": "Tom gets a hearing" }
+  ],
+  "axis": {
+    "ticks": [
+      { "t": 1, "label": "X.9", "segment": "upton", "major": true },
+      { "t": 3, "label": "X.5", "segment": "upton", "major": true },
+      { "t": 5, "label": "The order", "segment": "upton", "major": true },
+      { "t": 7, "label": "X.6", "segment": "upton", "major": true },
+      { "t": 10, "label": "X.7", "segment": "upton", "major": true },
+      { "t": 13, "label": "The justice", "segment": "upton", "major": true },
+      { "t": 15, "label": "Susan", "segment": "upton", "major": true },
+      { "t": 18, "label": "The road", "segment": "upton", "major": true }
+    ]
+  },
+  "tracks": [
+    { "id": "sophia", "label": "Sophia", "sublabel": "The sender", "tint": "#9e392c", "kind": "thread" },
+    { "id": "susan", "label": "Susan", "sublabel": "The delivery", "tint": "#286242", "kind": "thread" },
+    { "id": "tom", "label": "Tom", "sublabel": "Possession", "tint": "#20587b", "kind": "thread" },
+    { "id": "partridge", "label": "Partridge", "sublabel": "The discovery", "tint": "#6b4c86", "kind": "thread" },
+    { "id": "hearing", "label": "The hearing", "sublabel": "Theft alleged", "tint": "#87511b", "kind": "thread" }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "t": 2,
+      "track": "sophia",
+      "name": "Call Tom",
+      "date": "X.5",
+      "kind": "milestone",
+      "readingOrder": 1,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 5 · lines 18924–18933",
+      "note": "Mrs Honour tells Sophia that Tom is in the house. Sophia wants to see him at once."
+    },
+    {
+      "id": "empty",
+      "t": 3,
+      "track": "susan",
+      "name": "The bed is empty",
+      "date": "X.5",
+      "kind": "milestone",
+      "readingOrder": 2,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 5 · lines 19020–19026",
+      "note": "At Sophia’s request Susan slips into Tom’s room. She comes back to say that he is out of bed. She cannot tell from the bed where he is."
+    },
+    {
+      "id": "pin",
+      "t": 4,
+      "track": "sophia",
+      "name": "A name in pencil",
+      "date": "X.5",
+      "kind": "milestone",
+      "readingOrder": 3,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 5 · lines 19069–19083",
+      "note": "Sophia pins a slip of paper to her muff. She has written her name in pencil. She pays Susan to put it in Tom’s empty bed and to make sure he sees it by morning."
+    },
+    {
+      "id": "order",
+      "t": 5,
+      "track": "susan",
+      "name": "Into his bed",
+      "date": "X.5",
+      "kind": "milestone",
+      "readingOrder": 4,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 5 · lines 19074–19078",
+      "note": "Susan takes the commission. If Tom overlooks the muff in bed, she must find a way to bring it to his attention in the morning."
+    },
+    {
+      "id": "gone",
+      "t": 6,
+      "track": "sophia",
+      "name": "Back in the saddle",
+      "date": "X.5",
+      "kind": "milestone",
+      "readingOrder": 5,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 5 · lines 19080–19083",
+      "note": "Having paid for her maid’s food and for what she might have eaten herself, Sophia leaves."
+    },
+    {
+      "id": "floor",
+      "t": 8,
+      "track": "partridge",
+      "name": "On the floor",
+      "date": "X.6",
+      "kind": "discovery",
+      "readingOrder": 6,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 6 · lines 19152–19158",
+      "note": "Partridge lifts the muff from the floor and is about to pocket it when Tom asks to see it."
+    },
+    {
+      "id": "quilt",
+      "t": 7,
+      "track": "tom",
+      "name": "Off the quilt",
+      "date": "X.6",
+      "kind": "milestone",
+      "readingOrder": 7,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 6 · lines 19154–19156",
+      "note": "Tom comes back to bed in the dark. His leap sweeps the muff to the floor. Fielding supplies this detail only after Partridge calls attention to it."
+    },
+    {
+      "id": "read",
+      "t": 9,
+      "track": "tom",
+      "name": "Sophia Western",
+      "date": "X.6",
+      "kind": "discovery",
+      "readingOrder": 8,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 6 · lines 19152–19169",
+      "note": "Tom reads the name on the paper. The narrator declines to test whether the muff alone would have been enough. Sophia is already gone."
+    },
+    {
+      "id": "kitchen",
+      "t": 10,
+      "track": "tom",
+      "name": "In his hand",
+      "date": "X.7",
+      "kind": "milestone",
+      "readingOrder": 9,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19280–19283",
+      "note": "Tom walks into the kitchen still carrying the muff. Western is looking for his daughter."
+    },
+    {
+      "id": "supple",
+      "t": 11,
+      "track": "hearing",
+      "name": "Supple knows it",
+      "date": "X.7",
+      "kind": "milestone",
+      "readingOrder": 10,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19292–19304",
+      "note": "Parson Supple has often seen Sophia wear the muff. Western calls on the company to observe that Tom has it."
+    },
+    {
+      "id": "theft",
+      "t": 12,
+      "track": "hearing",
+      "name": "A felony?",
+      "date": "X.7",
+      "kind": "milestone",
+      "readingOrder": 11,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19356–19359",
+      "note": "Fitzpatrick turns a father’s search for his daughter into a charge of theft. Possession will do for proof, he says."
+    },
+    {
+      "id": "commit",
+      "t": 13,
+      "track": "hearing",
+      "name": "Ready to sign",
+      "date": "X.7",
+      "kind": "milestone",
+      "readingOrder": 12,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19356–19366",
+      "note": "Fitzpatrick argues that finding the muff on Tom proves theft. The parson swears it belongs to Mr Western. The justice asks Fitzpatrick to draw up a commitment."
+    },
+    {
+      "id": "found",
+      "t": 14,
+      "track": "partridge",
+      "name": "Where he found it",
+      "date": "X.7",
+      "kind": "revelation",
+      "readingOrder": 13,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 6 · lines 19163–19165 · Book 10, ch. 7 · lines 19368–19370",
+      "note": "Tom wins a hearing. Partridge can account for the discovery. At the bedside he admitted he could not explain how the muff came there."
+    },
+    {
+      "id": "susan",
+      "t": 15,
+      "track": "susan",
+      "name": "Sophia sent it",
+      "date": "X.7",
+      "kind": "revelation",
+      "readingOrder": 14,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19368–19378",
+      "note": "Susan says that Sophia herself gave her the muff and told her to take it to Tom’s room. Partridge could explain where he found it. Only Susan can say who sent it."
+    },
+    {
+      "id": "free",
+      "t": 16,
+      "track": "hearing",
+      "name": "Acquitted",
+      "date": "X.7",
+      "kind": "revelation",
+      "readingOrder": 15,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19374–19382",
+      "note": "Susan’s account reverses the justice’s decision. He acquits Tom. The narrator offers two reasons for Susan to speak, a love of justice and Tom’s good looks. He leaves the choice open."
+    },
+    {
+      "id": "keep",
+      "t": 17,
+      "track": "tom",
+      "name": "He keeps the muff",
+      "date": "X.7",
+      "kind": "milestone",
+      "readingOrder": 16,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19384–19391",
+      "note": "Western rushes off after his daughter and forgets to ask for the muff. Tom keeps it."
+    },
+    {
+      "id": "pursuit",
+      "t": 18,
+      "track": "tom",
+      "name": "After Sophia",
+      "date": "X.7",
+      "kind": "milestone",
+      "readingOrder": 17,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19393–19399",
+      "note": "Tom pays his bill and sets out with Partridge in pursuit of Sophia."
+    },
+    {
+      "id": "road",
+      "t": 1,
+      "track": "sophia",
+      "name": "From Gloucester",
+      "date": "X.9",
+      "kind": "milestone",
+      "readingOrder": 18,
+      "major": true,
+      "books": ["Tom Jones"],
+      "segment": "upton",
+      "refs": [0],
+      "locator": "Book 10, ch. 9 · lines 19831–19843",
+      "note": "After the hearing Fielding explains how Sophia came to Upton. Leaving Gloucester around eleven, she took less than four hours on the Worcester road."
+    }
+  ],
+  "links": [
+    {
+      "from": "order",
+      "to": "susan",
+      "label": "Who sent it",
+      "note": "Susan received her orders directly from Sophia. Repeating them to the justice explains the presence of the muff.",
+      "kind": "causal",
+      "books": ["Tom Jones"],
+      "refs": [0],
+      "locator": "Book 10, ch. 5 · lines 19074–19078 · Book 10, ch. 7 · lines 19368–19378"
+    },
+    {
+      "from": "floor",
+      "to": "found",
+      "label": "Where it lay",
+      "note": "Partridge can describe the discovery he made in Tom’s room.",
+      "kind": "causal",
+      "books": ["Tom Jones"],
+      "refs": [0],
+      "locator": "Book 10, ch. 6 · lines 19152–19158 · Book 10, ch. 6 · lines 19163–19165 · Book 10, ch. 7 · lines 19368–19370"
+    },
+    {
+      "from": "kitchen",
+      "to": "commit",
+      "label": "Possession",
+      "note": "The justice sees the muff in Tom’s hand and asks for a commitment.",
+      "kind": "causal",
+      "books": ["Tom Jones"],
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19280–19283 · Book 10, ch. 7 · lines 19356–19366"
+    },
+    {
+      "from": "susan",
+      "to": "free",
+      "label": "The verdict turns",
+      "note": "The justice reverses his decision on hearing Susan.",
+      "kind": "causal",
+      "books": ["Tom Jones"],
+      "refs": [0],
+      "locator": "Book 10, ch. 7 · lines 19368–19378 · Book 10, ch. 7 · lines 19374–19382"
+    }
+  ],
+  "annotations": [
+    {
+      "at": [852, 206],
+      "width": 326,
+      "title": "Where is Sophia?",
+      "text": "She is already on the road when Tom reads her name. Only after his acquittal does X.9 tell us how she reached Upton."
+    },
+    {
+      "at": [214, 503],
+      "width": 270,
+      "title": "He knows this muff",
+      "text": "In IV.14 Honour tells Sophia that Tom kissed it. In V.4 he sees Sophia rescue it from the fire."
+    },
+    {
+      "at": [331, 664],
+      "width": 236,
+      "title": "An earlier glimpse",
+      "text": "Partridge saw a woman wearing it. He cannot tell Tom how it reached the bedroom. X.6, lines 19163–65."
+    },
+    {
+      "at": [309, 811],
+      "width": 396,
+      "title": "Whose property?",
+      "text": "Supple recognises Sophia’s muff, then swears to her father’s ownership. Neither statement says how Tom came by it. X.7, lines 19292–99 and 19361–66."
+    }
+  ],
+  "dynamic": {
+    "defaultProjection": "story",
+    "projections": ["story", "reading"],
+    "timeUnit": "Action",
+    "bookOrder": ["Tom Jones"],
+    "presets": [
+      { "id": "night", "label": "At Upton", "projection": "story" },
+      { "id": "chapters", "label": "Chapter order", "projection": "reading" },
+      {
+        "id": "answers",
+        "label": "The two accounts",
+        "projection": "story",
+        "trackIds": ["susan", "partridge", "hearing"]
+      }
+    ]
+  }
+}

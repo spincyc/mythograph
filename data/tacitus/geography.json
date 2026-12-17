@@ -1,0 +1,687 @@
+{
+  "chart": "diagram",
+  "note": "Read the two disclosures downwards. Open Trio to follow him into Piso’s trial. The open rings on the paper keep attribution and denial together. The laurels frame the beneficiaries of a prosecution that continues after Libo’s death.",
+  "sources": [
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#27",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#28",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_3#13",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#29",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#30",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#31",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#32",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_3#14"
+  ],
+  "archetype": "board",
+  "cartouche": [250, 108],
+  "subtitle": "A disputed hand and a divided estate",
+  "spec": [
+    {
+      "mark": "text",
+      "at": [914, 84],
+      "text": "Who benefits from Libo’s prosecution?",
+      "style": "title",
+      "size": 40,
+      "tint": "red"
+    },
+    {
+      "mark": "text",
+      "at": [914, 132],
+      "text": "One report reaches Tiberius. Trio takes the other to the consuls.",
+      "style": "caption",
+      "size": 25,
+      "tint": "ink"
+    },
+    { "mark": "rule", "points": [[502,162], [1326,162]], "tint": "red", "weight": 1.25 },
+    {
+      "mark": "text",
+      "at": [250, 220],
+      "text": "II.27–29 · The informants",
+      "style": "heading",
+      "size": 17,
+      "tint": "ink"
+    },
+    {
+      "mark": "card",
+      "id": "catus",
+      "box": [43, 266, 188, 78],
+      "title": "Firmius Catus",
+      "text": "Encourages Libo",
+      "name": "Firmius Catus",
+      "size": 24,
+      "locator": "II.27",
+      "refs": [0],
+      "note": "Tacitus says Libo’s friend Catus encouraged him to consult astrologers and interpreters of dreams, then gathered people to testify.",
+      "shape": "plain"
+    },
+    {
+      "mark": "card",
+      "id": "junius",
+      "box": [273, 266, 188, 78],
+      "title": "Junius",
+      "text": "A second disclosure",
+      "name": "Junius",
+      "size": 24,
+      "locator": "II.28",
+      "refs": [1],
+      "note": "Libo has approached Junius about summoning the dead. Junius goes to Fulcinius Trio.",
+      "shape": "plain"
+    },
+    {
+      "mark": "card",
+      "id": "flaccus",
+      "box": [40, 416, 194, 78],
+      "title": "Flaccus",
+      "text": "An imperial confidant",
+      "name": "Flaccus",
+      "size": 24,
+      "locator": "II.28",
+      "refs": [1],
+      "note": "Flaccus Vescularius, closer to Tiberius than Catus is, carries the accusation to the emperor.",
+      "tint": "teal"
+    },
+    {
+      "mark": "card",
+      "id": "trio",
+      "box": [270, 416, 194, 78],
+      "title": "Fulcinius Trio",
+      "text": "Asks for an inquiry",
+      "name": "Fulcinius Trio",
+      "size": 24,
+      "locator": "II.28, III.13",
+      "refs": [1, 2],
+      "note": "Trio takes Junius’s information to the consuls. Follow him down to the later prosecution of Piso and see where his part ends.",
+      "tint": "blue"
+    },
+    {
+      "mark": "card",
+      "id": "emperor",
+      "box": [40, 572, 194, 86],
+      "title": "Tiberius",
+      "text": "Declines an audience",
+      "name": "Tiberius",
+      "size": 24,
+      "locator": "II.28, II.29",
+      "refs": [1, 3],
+      "note": "Tiberius declines to meet Catus. In the Senate he reads out the charges and the accusers’ names.",
+      "shape": "round",
+      "tint": "teal"
+    },
+    {
+      "mark": "card",
+      "id": "consuls",
+      "box": [270, 572, 194, 86],
+      "title": "The consuls",
+      "text": "The Senate assembles",
+      "name": "The consuls",
+      "size": 24,
+      "locator": "II.28, II.29",
+      "refs": [1, 3],
+      "note": "Trio asks the consuls for a Senate inquiry. Libo comes to the hearing without the advocate he has tried to secure.",
+      "shape": "round",
+      "tint": "blue"
+    },
+    {
+      "mark": "link",
+      "id": "catus-flaccus",
+      "from": "catus",
+      "to": "flaccus",
+      "name": "The first report",
+      "arrow": "end",
+      "weight": 2.8,
+      "locator": "II.28",
+      "refs": [1],
+      "note": "Catus first names the man and his supposed crime through Flaccus.",
+      "tint": "teal"
+    },
+    {
+      "mark": "link",
+      "id": "flaccus-emperor",
+      "from": "flaccus",
+      "to": "emperor",
+      "name": "A messenger retained",
+      "arrow": "end",
+      "weight": 2.8,
+      "locator": "II.28",
+      "refs": [1],
+      "note": "The emperor says Flaccus can go on bringing him information.",
+      "tint": "teal"
+    },
+    {
+      "mark": "link",
+      "id": "junius-trio",
+      "from": "junius",
+      "to": "trio",
+      "name": "Junius speaks",
+      "arrow": "end",
+      "weight": 2.8,
+      "locator": "II.28",
+      "refs": [1],
+      "note": "Junius tells Trio about the approach Libo made to him.",
+      "tint": "blue"
+    },
+    {
+      "mark": "link",
+      "id": "trio-consuls",
+      "from": "trio",
+      "to": "consuls",
+      "name": "Trio demands a hearing",
+      "arrow": "end",
+      "weight": 2.8,
+      "locator": "II.28",
+      "refs": [1],
+      "note": "Trio goes straight to the consuls.",
+      "tint": "blue"
+    },
+    {
+      "mark": "text",
+      "at": [704, 220],
+      "text": "II.30 · The hearing",
+      "style": "heading",
+      "size": 17,
+      "tint": "ink"
+    },
+    {
+      "mark": "shape",
+      "points": [[532,260], [829,260], [873,304], [873,531], [532,531], [532,260]],
+      "tint": "ink",
+      "fill": "paper",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[829,260], [829,304], [873,304]], "tint": "ink", "weight": 2 },
+    {
+      "mark": "card",
+      "id": "paper",
+      "box": [565, 288, 278, 74],
+      "title": "Whose hand?",
+      "text": "Names and mysterious marks",
+      "name": "Whose hand?",
+      "size": 33,
+      "locator": "II.30",
+      "refs": [4],
+      "note": "The paper lists Caesars and senators. Beside the names are marks whose significance the prosecution treats as sinister. The outline here stands for the paper.",
+      "shape": "plain"
+    },
+    { "mark": "rule", "points": [[558,371], [847,371]], "tint": "ink", "weight": 1.25 },
+    {
+      "mark": "dot",
+      "id": "claim",
+      "at": [577, 417],
+      "label": "Vibius names Libo",
+      "r": 13,
+      "shape": "ring",
+      "tint": "red",
+      "size": 25,
+      "locator": "II.30",
+      "refs": [4],
+      "note": "Vibius offers to state the charges. The prosecutor attributes this writing to Libo."
+    },
+    {
+      "mark": "dot",
+      "id": "denial",
+      "at": [577, 482],
+      "label": "Libo denies it",
+      "r": 13,
+      "shape": "ring",
+      "tint": "red",
+      "size": 25,
+      "locator": "II.30",
+      "refs": [4],
+      "note": "Libo denies the handwriting. Tacitus gives no finding that establishes who wrote the paper."
+    },
+    {
+      "mark": "card",
+      "id": "sale",
+      "box": [533, 571, 342, 92],
+      "title": "Tiberius orders a sale",
+      "text": "For questioning under torture",
+      "name": "Tiberius orders a sale",
+      "size": 23,
+      "locator": "II.30",
+      "refs": [4],
+      "note": "A Senate decree protects a master facing death from this use of evidence. Tiberius orders the sale of those enslaved by Libo one by one to a state agent so they can be questioned under torture. Tacitus gives no answers from them.",
+      "tint": "ink"
+    },
+    {
+      "mark": "text",
+      "at": [704, 698],
+      "text": "The hand remains in dispute.",
+      "style": "caption",
+      "size": 23,
+      "tint": "red"
+    },
+    {
+      "mark": "text",
+      "at": [1131, 220],
+      "text": "II.31–32 · After Libo’s death",
+      "style": "heading",
+      "size": 17,
+      "tint": "ink"
+    },
+    {
+      "mark": "card",
+      "id": "death",
+      "box": [938, 252, 386, 76],
+      "title": "The case continues",
+      "text": "Libo has died at home",
+      "name": "The case continues",
+      "size": 28,
+      "locator": "II.31",
+      "refs": [5],
+      "note": "Libo dies by his own hand at home. The prosecution continues in the Senate. Tiberius swears he would have intervened to save him.",
+      "shape": "plain"
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1021.9573838232044,363.59281498740427], [1001.223621657317,374.99954400408006],
+        [982.8437022997028,388.2744626380887], [967.1509949008117,403.17679462370194],
+        [954.4301288124942,419.4362461877479], [944.9118310710523,436.75790855237915],
+        [938.7687415434003,454.8276068969928], [936.1122816398896,473.3175987615254],
+        [936.9906333880908,491.89251853529225], [941.387865522453,510.2154602121149],
+        [949.2242224405472,527.9540880846545], [960.3575707848988,544.7866645441131],
+        [974.5859774127665,560.4078856549845], [991.651371995467,574.534418661047],
+        [1011.2442278161833,586.9100409850735], [1033.0091758674266,597.3102875127088],
+        [1056.551450421434,605.5465218695527], [1081.4440491657897,611.4693578479173],
+        [1107.2354780359963,614.9713689265025]
+      ],
+      "tint": "gold",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[1001,375], [1016,378], [1038,372], [1019,370], [1001,375]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1001,375], [1013,366], [1023,346], [1009,358], [1001,375]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[967,403], [981,402], [999,392], [982,395], [967,403]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[967,403], [976,392], [980,372], [970,386], [967,403]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[945,437], [957,432], [969,419], [955,425], [945,437]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[945,437], [949,425], [947,406], [943,421], [945,437]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[936,473], [945,465], [952,449], [941,460], [936,473]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[936,473], [936,461], [928,446], [929,460], [936,473]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[941,510], [947,499], [947,482], [941,495], [941,510]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[941,510], [937,499], [924,487], [930,501], [941,510]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[960,545], [962,532], [956,514], [955,530], [960,545]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[960,545], [952,535], [934,528], [946,539], [960,545]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[992,575], [989,561], [977,544], [981,561], [992,575]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[992,575], [979,567], [959,566], [974,573], [992,575]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1033,597], [1027,583], [1009,569], [1018,585], [1033,597]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1033,597], [1018,593], [996,597], [1014,601], [1033,597]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1081,611], [1072,598], [1050,587], [1063,602], [1081,611]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1081,611], [1065,610], [1043,619], [1063,619], [1081,611]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [1240.0426161767957,363.59281498740427], [1260.776378342683,374.99954400408006],
+        [1279.156297700297,388.2744626380887], [1294.8490050991884,403.17679462370194],
+        [1307.5698711875057,419.4362461877479], [1317.0881689289477,436.75790855237915],
+        [1323.2312584565996,454.8276068969928], [1325.8877183601103,473.3175987615254],
+        [1325.0093666119092,491.89251853529225], [1320.612134477547,510.2154602121149],
+        [1312.7757775594528,527.9540880846545], [1301.6424292151012,544.7866645441131],
+        [1287.4140225872336,560.4078856549845], [1270.348628004533,574.534418661047],
+        [1250.7557721838166,586.9100409850735], [1228.9908241325734,597.3102875127088],
+        [1205.448549578566,605.5465218695527], [1180.5559508342103,611.4693578479173],
+        [1154.7645219640037,614.9713689265025]
+      ],
+      "tint": "gold",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[1261,375], [1255,361], [1239,346], [1247,363], [1261,375]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1261,375], [1247,370], [1224,372], [1242,377], [1261,375]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1295,403], [1293,389], [1282,372], [1286,389], [1295,403]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1295,403], [1283,395], [1263,392], [1278,401], [1295,403]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1317,437], [1320,424], [1315,406], [1313,422], [1317,437]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1317,437], [1309,427], [1293,419], [1303,430], [1317,437]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1326,473], [1332,463], [1334,446], [1327,459], [1326,473]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1326,473], [1322,462], [1310,449], [1316,463], [1326,473]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1321,510], [1330,503], [1338,487], [1327,497], [1321,510]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1321,510], [1322,498], [1315,482], [1315,497], [1321,510]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1302,545], [1314,541], [1328,528], [1313,534], [1302,545]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1302,545], [1307,533], [1306,514], [1301,529], [1302,545]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1270,575], [1284,575], [1303,566], [1286,567], [1270,575]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1270,575], [1280,564], [1285,544], [1275,558], [1270,575]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1229,597], [1244,601], [1266,597], [1247,593], [1229,597]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1229,597], [1242,589], [1253,569], [1238,581], [1229,597]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1181,611], [1195,619], [1219,619], [1201,611], [1181,611]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "points": [[1181,611], [1196,605], [1212,587], [1194,596], [1181,611]],
+      "tint": "gold",
+      "fill": "gold",
+      "weight": 1
+    },
+    {
+      "mark": "card",
+      "id": "estate",
+      "box": [964.5, 406, 333, 112],
+      "title": "The accusers\nshare Libo’s estate",
+      "name": "The accusers’ reward",
+      "size": 36,
+      "locator": "II.30, II.32",
+      "refs": [4, 6],
+      "note": "The accusers divide Libo’s property. II.30 names Trio, Catus, Fonteius Agrippa and Caius Vibius among them. Tacitus gives no individual shares.",
+      "tint": "red",
+      "weight": 3,
+      "shape": "round"
+    },
+    { "mark": "text", "at": [1131, 553], "text": "Trio · Catus", "style": "label", "size": 22, "tint": "ink" },
+    { "mark": "text", "at": [1131, 582], "text": "Agrippa · Vibius", "style": "label", "size": 22, "tint": "ink" },
+    {
+      "mark": "link",
+      "id": "death-estate",
+      "from": "death",
+      "to": "estate",
+      "name": "A posthumous reward",
+      "arrow": "end",
+      "weight": 5,
+      "locator": "II.31, II.32",
+      "refs": [5, 6],
+      "note": "Proceedings outlive the defendant. The next section opens with the distribution of his wealth.",
+      "tint": "red"
+    },
+    {
+      "mark": "card",
+      "id": "office",
+      "box": [908, 638, 218, 74],
+      "title": "Praetorships",
+      "text": "For senatorial accusers",
+      "name": "Praetorships",
+      "size": 22,
+      "locator": "II.32",
+      "refs": [6],
+      "note": "Accusers of senatorial rank receive praetorships ahead of their turn.",
+      "shape": "plain"
+    },
+    {
+      "mark": "card",
+      "id": "festival",
+      "box": [1145, 638, 206, 74],
+      "title": "13 September",
+      "text": "A motion for a festival",
+      "name": "13 September",
+      "size": 21,
+      "locator": "II.32",
+      "refs": [6],
+      "note": "Gallus Asinius, Papius Mutilus and Lucius Apronius move to make 13 September a festival. The date marks Libo’s death. It gives no date for the division of his property.",
+      "line": "dashed"
+    },
+    { "mark": "rule", "points": [[48,743], [473,743]], "tint": "blue", "weight": 1.25 },
+    { "mark": "rule", "points": [[520,743], [1350,743]], "tint": "blue", "weight": 1.25 },
+    { "mark": "text", "at": [149, 805], "text": "III.13–14", "style": "heading", "size": 18, "tint": "ink" },
+    { "mark": "text", "at": [149, 843], "text": "Piso’s trial", "style": "label", "size": 29, "tint": "ink" },
+    {
+      "mark": "card",
+      "id": "spain",
+      "box": [302, 780, 276, 98],
+      "title": "Trio on Spain",
+      "text": "Intrigue and extortion",
+      "name": "Trio on Spain",
+      "size": 25,
+      "locator": "III.13",
+      "refs": [2],
+      "note": "Against Piso, Fulcinius Trio raises old charges of intrigue and extortion in Spain. Tacitus says the outcome of this part alone could decide neither guilt nor acquittal in the greater matter.",
+      "tint": "blue"
+    },
+    {
+      "mark": "link",
+      "id": "trio-spain",
+      "from": "trio",
+      "to": "spain",
+      "name": "Trio accuses again",
+      "arrow": "end",
+      "weight": 2.8,
+      "locator": "II.28, III.13",
+      "refs": [1, 2],
+      "note": "In the case against Piso, Trio speaks about Spain. The poisoning allegation has other speakers.",
+      "onFocus": "trio",
+      "tint": "blue",
+      "line": "dashed",
+      "bend": "elbow",
+      "via": [[496,455], [496,756], [440,756]]
+    },
+    {
+      "mark": "card",
+      "id": "poison",
+      "box": [637, 780, 344, 98],
+      "title": "Poisoning alleged",
+      "text": "Servaeus, Veranius and Vitellius",
+      "name": "Poisoning alleged",
+      "size": 25,
+      "locator": "III.13",
+      "refs": [2],
+      "note": "Servaeus, Veranius and Vitellius allege that Piso poisoned Germanicus. The charge belongs to these speakers.",
+      "line": "dashed"
+    },
+    {
+      "mark": "card",
+      "id": "doubt",
+      "box": [1078.5, 780, 267, 98],
+      "title": "Weak evidence",
+      "text": "Tacitus on poisoning",
+      "name": "Weak evidence",
+      "size": 25,
+      "locator": "III.14",
+      "refs": [7],
+      "note": "Tacitus finds the case for poisoning weak. He distinguishes it from the attacks on Piso’s conduct that the defence cannot answer.",
+      "shape": "plain"
+    },
+    {
+      "mark": "link",
+      "id": "poison-doubt",
+      "from": "poison",
+      "to": "doubt",
+      "name": "One weak charge",
+      "arrow": "end",
+      "weight": 2,
+      "locator": "III.13, III.14",
+      "refs": [2, 7],
+      "note": "Tacitus finds the case for poisoning weak. He distinguishes it from the attacks on Piso’s conduct that the defence cannot answer."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "title": "Tacitus, Annals",
+  "sources": [
+    "https://pleiades.stoa.org/places/423025",
+    "https://pleiades.stoa.org/places/422852",
+    "https://pleiades.stoa.org/places/432941",
+    "https://pleiades.stoa.org/places/432716",
+    "https://pleiades.stoa.org/places/432981",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#1",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#2",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_1#5",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#29",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#30",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#31",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#32",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#41",
+    "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#50"
+  ],
+  "limits": "I.5, II.29–32, II.41, VI.50 and XI.1–2 follow Wikisource. The arrest gives no intermediate stops. The five Pleiades positions identify settlements only. Rome and Bovillae · L. Quilici and S. Quilici Gigli. Nola, Misenum and Baiae · N. Purcell. CC BY 3.0.",
+  "routes": [
+    {
+      "name": "Asiaticus",
+      "time": "XI.1–2",
+      "tint": "#963730",
+      "note": "Crispinus takes his prisoner from Baiae to Rome. Tacitus gives the endpoints only. In the illustrated margin, Claudius hears Asiaticus without the Senate.",
+      "visits": [
+        {
+          "id": "asiaticus/arrest",
+          "place": "Baiae",
+          "label": "Taken in chains",
+          "locator": "XI.1",
+          "refs": [5, 3],
+          "note": "Claudius sends Crispinus to arrest Asiaticus. A warning about a proposed journey to the armies of Germany has reached the emperor. The destination of the prisoner is Rome. Pleiades · N. Purcell · CC BY 3.0.",
+          "links": []
+        },
+        {
+          "id": "asiaticus/rome",
+          "place": "Rome",
+          "label": "A prisoner in Rome",
+          "locator": "XI.1",
+          "refs": [5, 0],
+          "note": "Crispinus brings Asiaticus to the capital in chains. The line from Baiae gives only the direction of the transfer. Pleiades · L. Quilici, S. Quilici Gigli · CC BY 3.0.",
+          "links": []
+        },
+        {
+          "id": "asiaticus/hearing",
+          "place": "Imperial chamber",
+          "label": "Messalina listens",
+          "locator": "XI.1, XI.2",
+          "refs": [5, 6],
+          "note": "Messalina covets the gardens of Asiaticus. She attends his hearing before Claudius in the emperor’s chamber. He is denied a hearing before the Senate.",
+          "links": [
+            { "label": "The break before Claudius", "hash": "#tacitus-timeline?event=chamber" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Baiae", "Rome", "Imperial chamber"],
+      "refs": [5, 3, 0, 6]
+    },
+    {
+      "name": "Under Tiberius",
+      "time": "I.5, II.29–32, II.41 and VI.50",
+      "tint": "#314d72",
+      "note": "Begin with the news from Nola. Turn to Libo’s hearing in the margin, the statues honouring Augustus and finally news from Misenum. Each change of scene skips passages.",
+      "visits": [
+        {
+          "id": "news/nola",
+          "place": "Nola",
+          "label": "A joint announcement",
+          "locator": "I.5",
+          "refs": [7, 4],
+          "note": "News of Augustus’s death comes together with the announcement of Tiberius’s authority. Tacitus cannot settle whether Tiberius found Augustus alive. Pleiades · N. Purcell · CC BY 3.0.",
+          "links": []
+        },
+        {
+          "id": "libo/hearing",
+          "place": "Senate House",
+          "label": "The emperor reads",
+          "locator": "II.29, II.30, II.31, II.32",
+          "refs": [8, 9, 10, 11],
+          "note": "Tiberius reads out the accusations. Libo contests the handwriting. His accusers divide his property after his death.",
+          "links": [
+            { "label": "Who takes the estate?", "hash": "#tacitus?item=estate" },
+            { "label": "The disputed hand", "hash": "#tacitus?item=denial" }
+          ]
+        },
+        {
+          "id": "news/bovillae",
+          "place": "Bovillae",
+          "label": "Augustus in stone",
+          "locator": "II.41",
+          "refs": [12, 1],
+          "note": "Statues honour Augustus here. Tacitus then turns to the triumph of Germanicus on 26 May. The rivers appear in the procession as images. Pleiades · L. Quilici, S. Quilici Gigli · CC BY 3.0.",
+          "links": [
+            { "label": "The Amisia in the campaign", "hash": "#tacitus-itinerary?item=meeting" }
+          ]
+        },
+        {
+          "id": "news/misenum",
+          "place": "Misenum",
+          "label": "Premature congratulations",
+          "locator": "VI.50",
+          "refs": [13, 2],
+          "note": "On 16 March Caius receives congratulations. Then word comes that Tiberius has rallied. Pleiades · N. Purcell · CC BY 3.0.",
+          "links": [
+            { "label": "The message at Misenum", "hash": "#tacitus-timeline?event=alarm" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Nola", "Senate House", "Bovillae", "Misenum"],
+      "refs": [7, 4, 8, 9, 10, 11, 12, 1, 13, 2]
+    }
+  ]
+}
