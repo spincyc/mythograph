@@ -49,6 +49,24 @@ function post() {
   );
 }
 
+// The hollow behind the tent faces a little green (1970–83). A flat ledge
+// breaks the climb to the lookout into two stages (5503–08, 6778–83).
+function lookout() {
+  const ladder = (x,y) => place(group(
+    [-6,6].map(dx => line([[dx,0],[dx+12,-43]],2.2)),
+    times(6,i => line([[2*i-5,-7*i-3],[2*i+7,-7*i-3]],1.6)),
+  ),x,y);
+  return group(
+    shape([[-101,-32],[-85,-48],[-77,-75],[-52,-77],[-39,-113],[-9,-110],[7,-116],
+      [33,-107],[52,-89],[59,-68],[78,-58],[88,-36],[54,-17],[-63,-16]],"foundation","#b7986d","diagonal"),
+    shape([[-39,-113],[-9,-110],[-16,-81],[-34,-60],[-48,-61],[-37,-89]],"interior","#d4b588"),
+    shape([[7,-116],[33,-107],[52,-89],[59,-68],[78,-58],[88,-36],[54,-17],[40,-58],[23,-73]],"interior","#906d4a"),
+    line([[-77,-75],[-52,-77],[-42,-73]],1.8),
+    line([[26,-91],[31,-79],[44,-70],[49,-49]],1),
+    ladder(-86,-37),ladder(-55,-76),
+  );
+}
+
 // A composite shore. The later canoes lie nearer the creek (7780–83).
 // The crossing, inland detour and landfalls share no geographic scale.
 function shore() {
@@ -59,19 +77,28 @@ function shore() {
     sail:[1310,388], post:[1285,647], wreck:[1214,829], cove:[1046,483],
   };
   const pins = {
-    sands:["The escape", [0,56]], swim:["The crossing",[-40,5]], meeting:["The rescue",[0,32]],
+    sands:["The escape", [0,56]], swim:["The crossing",[0,-26]], meeting:["The rescue",[0,32]],
     cave:["The far cave",[0,32]], canoe:["His father’s canoe",[0,42]], shade:["The Spaniard",[0,22]],
     wall:["Crusoe’s wall",[0,40]], creek:["The creek",[-26,-12]], sail:["Sailcloth tent",[0,30]],
-    post:["First landfall",[0,36]], wreck:["The wreck",[0,55]], cove:["Raft cove",[32,2]],
+    post:["First landfall",[-14,32]], wreck:["The wreck",[0,55]], cove:["Raft cove",[42,2]],
   };
   const settlements = Object.fromEntries(Object.entries(pins).map(([id,[name,offset]]) =>
     [name, { at:anchors[id], kind:"illustrated", offset, major:true }]));
   const { sands, swim, post:foot, cove, canoe } = anchors;
-  const coast = [[0,0],[1400,0],[1400,596],[1360,609],[1329,636],foot,[1233,668],[1201,665],
+  // The fresh brook ends where the tide reaches on 15 July (3375–85).
+  // Its high banks and the hill behind the wall are rolling uplands.
+  const tide = [916,277];
+  const brook = [[935,145],[924,163],[928,183],[907,200],[898,217],[908,233],[901,251],tide];
+  const hills = [
+    [[748,235],[776,243],[806,231],[820,209]],
+    [[980,211],[995,227],[1020,231],[1038,254]],
+    [[1085,182],[1124,156],[1166,140],[1217,145],[1268,161],[1308,195],[1319,240]],
+  ];
+  const coast = [[margin,0],[1400,0],[1400,596],[1360,609],[1329,636],foot,[1233,668],[1201,665],
     [1135,642],[1093,638],[1070,618],[1045,573],[1041,531],[1020,512],cove,[1021,452],
-    [1008,404],[973,375],[965,341],[930,308],[916,277],[918,316],[948,350],[943,386],
+    [1008,404],[973,375],[965,341],[930,308],tide,[918,316],[948,350],[943,386],
     [966,414],[951,435],[938,479],[909,521],swim,[906,596],[880,626],[829,640],canoe,
-    [737,614],[683,639],[642,640],[612,620],sands,[486,626],[margin,624],[margin,960],[0,960]];
+    [737,614],[683,639],[642,640],[612,620],sands,[486,626],[margin,624]];
   const forest = [
     [[478,306],[534,337],[590,314],[654,343],[705,318],[777,328],[836,351],[897,452],[822,489],
      [807,530],[746,519],[754,466],[726,411],[654,392],[597,424],[574,503],[520,523],[489,508]],
@@ -80,6 +107,8 @@ function shore() {
   const forests = [wood(forest[0]), wood(forest[1])];
   const montage = group(
     place(post(), 220, 0),
+    line([[843,281],[908,281]],1,"canal"),
+    line([[901,277],[908,281],[901,285]],1.5,"canal"),
     place(group(
       cave(0,0,{ w:146,h:76,tint:"#937254",rim:"#72543a" }),
       shape([[-31,0],[-28,-24],[-18,-43],[-2,-50],[14,-42],[30,-26],[39,0]],"metal","#392d26"),
@@ -87,6 +116,7 @@ function shore() {
       person(46,0,{pose:"stand",scale:2.7,plain:true})
     ), ...anchors.cave),
     place(group(
+      lookout(),
       tent(0,-4,{scale:2.4}),
       times(18,i => {
         const x = i*9-81, y = 13-Math.pow(x/18,2);
@@ -136,8 +166,8 @@ function shore() {
       "The tide brings the ship closer during the night. Crusoe swims the last part of the way at the ebb.", "salvage"),
     visit("castaway/raft","cove","A raft on the flood","1719–1757, 2416–2424, 6812–6818",
       "The rising tide carries the raft into a cove. The creek reappears when Friday swims it. A later raft overturns within the journal’s range for these trips.", "raft"),
-    visit("castaway/watch","wall","A watch from the hill","6766–6787",
-      "Years later Crusoe sees five canoes and climbs above his dwelling for a better view.", "escape"),
+    visit("castaway/watch","wall","A watch from the hill","1970–1983, 5503–5508, 6766–6787",
+      "Years later Crusoe sees five canoes. Two ladders take him up the rock behind his dwelling. He keeps his head below the crest and watches through his glass.", "escape"),
     visit("castaway/intercept","meeting","Downhill with guns","6824–6849",
       "Crusoe sees a chance to get a servant. He runs down and puts himself between Friday and two pursuers.", "escape"),
     visit("castaway/master","cave","What to call him","6900–6909, 6927–6945",naming,"name"),
@@ -180,11 +210,12 @@ function shore() {
   leg("wreck","cove",[[1149,771],[1036,708],[986,623],[977,551],[995,506]],"sea");
   leg("cove","wall","Chapters IV and XIV · Lines 1742–1757 and 6766–6787. Years separate the first raft and the watch above the wall.");
   leg("wall","meeting",[[1167,335],[1148,410],[1157,503]]);
-  leg("meeting","cave",[[1078,487],[1060,377],[968,244],[858,185],[744,191]]);
+  // Take both inland paths around the end of the brook (3400–03).
+  leg("meeting","cave",[[1078,487],[1060,377],[965,252],[961,132],[904,108],[829,159],[744,191]]);
   leg("sands","swim",[[633,580],[715,593],[813,576]]);
   leg("swim","meeting",[[959,558],[1001,560],[1050,547]],"river");
   leg("cave","canoe","Chapters XIV and XVI · Lines 6936–6945 and 7780–7783. A different party lands nearer the creek some years later.");
-  leg("canoe","wall",[[829,500],[875,395],[862,292],[935,207],[1036,179],[1123,217]]);
+  leg("canoe","wall",[[829,500],[875,395],[862,292],[851,161],[889,69],[972,62],[1066,150],[1086,239],[1141,272]]);
   leg("canoe","shade",[[711,566],[688,532]]);
   leg("canoe","creek",[[832,681],[930,664],[965,589],[968,512]],"sea");
   leg("creek","sail",[[1086,402],[1196,376],[1242,353]]);
@@ -204,6 +235,8 @@ function shore() {
     "IV · V · VII · XIV":[220,929,0,14,"chamber"],
     "Crusoe teaches two names":[671,68,0,23,"chamber"],
     "Friday and Master":[671,103,0,27,"warning"],
+    "Fresh brook":[1015,183,0,18,"river"],
+    "Limit of the tide":[776,287,0,18,"river"],
     "Three subjects, says Crusoe":[1184,54,0,21,"warning"],
     "Friday tends the other two":[1184,84,0,18,"chamber"],
     "Bread and water":[623,718,0,22,"warning"],
@@ -217,10 +250,10 @@ function shore() {
   };
   const route = (name,tint,visits,note) => ({name,tint,visits,note,refs:[0],major:true,stops:visits.map(v=>v.place)});
   return {
-    name:"Was it Friday?", anchors, land:{coast:[coast],forests,roads}, scene:montage, passages,
+    name:"Was it Friday?", anchors, land:{coast:[coast],rivers:[brook],hills,forests,roads}, scene:montage, passages,
     geography:{chart:"land",allEstimated:true,climate:"none",panels:{x:[margin]},cartouche:[635,817]},
     places:{settlements,titles,regions:{"The post":panel(0,0,margin,960),"The creek":panel(margin,0,1400,960)}},
-    note:"The post has two possible sets of cuts. The daily, seventh-day and month marks follow Crusoe’s proportions (2157–2167). The weekly marks shift while the first of the month stays fixed. He leaves Sundays unmarked (2485–2492). " + count + " " + naming + " Follow Friday across the creek, then back to his father and the Spaniard (8016–8107).",
+    note:"The post has two possible sets of cuts. The daily, seventh-day and month marks follow Crusoe’s proportions (2157–2167). The weekly marks shift while the first of the month stays fixed. He leaves Sundays unmarked (2485–2492). " + count + " " + naming + " Follow Friday across the creek, then back to his father and the Spaniard (8016–8107). On 15 July Crusoe follows the creek about two miles to the limit of the tide. Beyond it a freshwater brook barely flows in the dry season (3375–3385, 3400–3403).",
     books:book("Crusoe estimates 9°22′ north and later identifies Trinidad and the Orinoco (2150–2155, 7249–7257). Longitude is unknown. This imagined stretch of shore combines different years. Shapes, paths and distances are schematic. The post enlarges two hypothetical runs of cuts. The first seventh day is unknown.",[
       route("Crusoe",blue,castaway,"Crusoe’s first raft and Friday’s escape share a creek. Chapters III–V and XIV tell the scenes years apart."),
       route("Friday",red,friday,"Friday swims the creek in Chapter XIV. In Chapter XVI he brings two men into it by canoe. Step through the journeys between the tree and the boat."),

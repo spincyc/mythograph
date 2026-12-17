@@ -11,6 +11,19 @@ const event = id => events.find(e => e.id === id);
 const sample = id => samples.find(s => s.id === id);
 const [crusoe, friday] = island.books[0].routes;
 
+test("The freshwater brook reaches the tidal inlet above both landings", () => {
+  const { coast: [shore], rivers: [brook], hills } = island.land;
+  const sites = island.places.settlements;
+  const [x,y] = brook.at(-1);
+  assert.ok(shore.some(([a,b]) => a === x && b === y));
+  assert.ok(brook[0][1] < y && y < sites["The creek"][1]);
+  assert.ok(sites["The crossing"][0] < x && x < sites["Raft cove"][0]);
+  const [wallX,wallY] = sites["Crusoe’s wall"];
+  assert.ok(hills.some(h => h[0][0] < wallX && h.at(-1)[0] > wallX && h.every(([,v]) => v < wallY)));
+  assert.ok([...shore, ...brook, ...hills.flat()].every(([u]) => u >= island.places.regions["The creek"][0]));
+  assert.match(island.geography.note, /3375–3385/);
+});
+
 test("Crusoe’s two possible weeks shift the seventh cuts and keep the month fixed", () => {
   const cuts = island.geography.lines.map(l => l.points)
     .filter(p => p.length === 5 && p[0][0] === p[4][0] && p[0][1] === p[4][1] && p[0][1] < p[1][1] && p[1][1] < p[2][1] && p[1][0] === p[2][0])

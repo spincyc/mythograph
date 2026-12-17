@@ -1,6 +1,6 @@
 {
   "chart": "land",
-  "note": "The post has two possible sets of cuts. The daily, seventh-day and month marks follow Crusoe’s proportions (2157–2167). The weekly marks shift while the first of the month stays fixed. He leaves Sundays unmarked (2485–2492). Crusoe adds up 365 notches. From 30 September 1659 to the next 30 September, 366 days elapse, including 29 February 1660. His first day ashore is day zero in this comparison. Crusoe calls the man Friday in memory of the day he saved him. He teaches Friday to call him Master. Only Crusoe supplies the weekday. Follow Friday across the creek, then back to his father and the Spaniard (8016–8107).",
+  "note": "The post has two possible sets of cuts. The daily, seventh-day and month marks follow Crusoe’s proportions (2157–2167). The weekly marks shift while the first of the month stays fixed. He leaves Sundays unmarked (2485–2492). Crusoe adds up 365 notches. From 30 September 1659 to the next 30 September, 366 days elapse, including 29 February 1660. His first day ashore is day zero in this comparison. Crusoe calls the man Friday in memory of the day he saved him. He teaches Friday to call him Master. Only Crusoe supplies the weekday. Follow Friday across the creek, then back to his father and the Spaniard (8016–8107). On 15 July Crusoe follows the creek about two miles to the limit of the tide. Beyond it a freshwater brook barely flows in the dry season (3375–3385, 3400–3403).",
   "sources": ["https://www.gutenberg.org/cache/epub/521/pg521.txt"],
   "allEstimated": true,
   "climate": "none",
@@ -44,6 +44,25 @@
       "points": [[618,216], [621,192], [631,173], [647,166], [663,174], [679,190], [688,216]],
       "kind": "metal",
       "tint": "#392d26"
+    },
+    {
+      "points": [
+        [1096,234], [1112,218], [1120,191], [1145,189], [1158,153], [1188,156], [1204,150], [1230,159], [1249,177],
+        [1256,198], [1275,208], [1285,230], [1251,249], [1134,250]
+      ],
+      "kind": "foundation",
+      "hatch": "diagonal",
+      "tint": "#b7986d"
+    },
+    {
+      "points": [[1158,153], [1188,156], [1181,185], [1163,206], [1149,205], [1160,177]],
+      "kind": "interior",
+      "tint": "#d4b588"
+    },
+    {
+      "points": [[1204,150], [1230,159], [1249,177], [1256,198], [1275,208], [1285,230], [1251,249], [1237,208], [1220,193]],
+      "kind": "interior",
+      "tint": "#906d4a"
     },
     {
       "points": [[1161,262], [1166.8,244.7], [1197,204.4], [1227.2,244.7], [1233,262]],
@@ -288,6 +307,8 @@
     { "points": [[56,739], [384,739]], "kind": "guide", "weight": 0.6 },
     { "points": [[56,743], [384,743]], "kind": "guide", "weight": 1.7 },
     { "points": [[56,747], [384,747]], "kind": "guide", "weight": 0.6 },
+    { "points": [[843,281], [908,281]], "kind": "canal", "weight": 1 },
+    { "points": [[901,277], [908,281], [901,285]], "kind": "canal", "weight": 1.5 },
     {
       "points": [
         [724.8,181.4], [727.8,178.8], [726.9,174.5], [722.6,174.5], [721.8,178.8], [724.8,181.4], [725,185.8],
@@ -306,6 +327,24 @@
       ],
       "weight": 4.8
     },
+    { "points": [[1120,191], [1145,189], [1155,193]], "weight": 1.8 },
+    { "points": [[1223,175], [1228,187], [1241,196], [1246,217]], "weight": 1 },
+    { "points": [[1105,229], [1117,186]], "weight": 2.2 },
+    { "points": [[1117,229], [1129,186]], "weight": 2.2 },
+    { "points": [[1106,226], [1118,226]], "weight": 1.6 },
+    { "points": [[1108,219], [1120,219]], "weight": 1.6 },
+    { "points": [[1110,212], [1122,212]], "weight": 1.6 },
+    { "points": [[1112,205], [1124,205]], "weight": 1.6 },
+    { "points": [[1114,198], [1126,198]], "weight": 1.6 },
+    { "points": [[1116,191], [1128,191]], "weight": 1.6 },
+    { "points": [[1136,190], [1148,147]], "weight": 2.2 },
+    { "points": [[1148,190], [1160,147]], "weight": 2.2 },
+    { "points": [[1137,187], [1149,187]], "weight": 1.6 },
+    { "points": [[1139,180], [1151,180]], "weight": 1.6 },
+    { "points": [[1141,173], [1153,173]], "weight": 1.6 },
+    { "points": [[1143,166], [1155,166]], "weight": 1.6 },
+    { "points": [[1145,159], [1157,159]], "weight": 1.6 },
+    { "points": [[1147,152], [1159,152]], "weight": 1.6 },
     { "points": [[1197,204.4], [1197,192.4]], "weight": 1.9 },
     { "points": [[1116,256], [1155,270], [1197,274], [1239,270], [1278,256]], "weight": 2.2 },
     { "points": [[1310,330.4], [1310,318.4]], "weight": 1.9 },
