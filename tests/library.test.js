@@ -73,8 +73,8 @@ test("every earlier work address has one place to go", () => {
 });
 
 test("a new sheet, figure or kind of figure joins the library from its data", t => {
-  const before = { subjects, entries: register.filter(w => w.id === "tale-of-genji") };
-  const [genji] = before.entries;
+  const { sheet, book, ...genji } = register.find(w => w.id === "tale-of-genji");
+  const before = { subjects, entries: [genji] };
   assert.equal(curate(before, worlds).links.works[genji.id].title, genji.title);
 
   const record = { view: "tides", file: "genji-tides.json", works: [[genji.id, "Genji"]], note: "A note", sources: [["A", "https://example.org/"]] };
@@ -169,7 +169,7 @@ test("--work builds one work with what was drawn for it, and refuses a work with
     assert.deepEqual(work.offered.entries.map(e => e.id), [figure], id);
     assert.ok(work.offered.figures[figure].works[id], id);
   }
-  assert.throws(() => select("tale-of-genji"), /Nothing is drawn for tale-of-genji/);
+  assert.throws(() => select("kay-editorial-radio-and-screen-credits"), /Nothing is drawn for kay-editorial-radio-and-screen-credits/);
   assert.throws(() => select("missing-work"), /Unknown work/);
   assert.equal(library({ ids: ["piranesi"], vectorOnly: true }).offered, undefined);
   assert.throws(() => library({ work: "piranesi", ids: ["piranesi"] }), /--work requires/);

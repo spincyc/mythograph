@@ -154,7 +154,7 @@ function companionTables(source, timelines, trees, diagrams) {
       return `[${w.geography.archetype} · ${name}](../data/${w.id}/map.json)`;
     });
     index.push(row([title, when,
-      family ? `[${family.nodes.length} / ${family.unions.length} / ${family.edges.length}](../data/${tree.id}/geography.json)` : "—",
+      family ? `[${family.nodes.length} / ${family.unions?.length ?? 0} / ${family.edges?.length ?? 0}](../data/${tree.id}/geography.json)` : "—",
       links.join(" · ") || "—", saved.get(timeline?.id)?.at(-1) ?? "—"]));
   }
   return { index: index.join("\n"), events: events.join("\n") };

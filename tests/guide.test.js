@@ -88,11 +88,13 @@ test("each sheet has its own guide entry, and every timeline has a linked readin
 test("regeneration repairs damaged counts but keeps local map captions and editorial directions", () => {
   const edited = {
     ...docs,
-    readme: docs.readme.replace("28,005", "9").replace("Land (Polar)", "Land (polar view)"),
+    readme: docs.readme.replace(/[\d,]+ named regions/, "9 named regions").replace("Land (Polar)", "Land (polar view)"),
     works: "",
-    representations: docs.representations.replace("2,524 events", "9 events"),
+    representations: docs.representations.replace(/[\d,]+ events/, "9 events"),
     bible: docs.bible.replace("173 itineraries", "9 itineraries"),
   };
+  assert.ok(edited.readme.includes("9 named regions"));
+  assert.notEqual(edited.representations, docs.representations);
   const note = "Silmaril & Rings of Power Provenance Graph";
   edited.representations = edited.representations.replace(note, "Editorial question");
   const result = generate(edited, model, bible);

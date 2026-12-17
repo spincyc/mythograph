@@ -49,7 +49,9 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
 
 test("the seven works lead with their own volume’s journeys and keep their reading", () => {
   const { records } = packWorks(works, { worlds }).sections.pilgrims;
-  for (const r of Object.values(records).filter(r => r.sheet)) {
+  const narnia = Object.values(records).filter(r => r.sheet === sheet.id);
+  assert.equal(narnia.length, 7);
+  for (const r of narnia) {
     const data = tables(r.aid);
     assert.deepEqual(new Set(data.paths.map(p => sheet.books[p.bi].title)), new Set([r.title]));
     assert.ok(data.timeline.length && r.question && !data.chronology, r.id);

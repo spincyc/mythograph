@@ -54,10 +54,11 @@ test("every work keeps its scope, sources and every recorded scene, leg and rela
 
 test("chronology jumps return to the exact dated witness on the matching shelf", () => {
   const sheets = new Map(worlds.map(w => [w.id, w]));
-  for (const w of books.filter(w => w.atlas)) {
+  for (const w of books.filter(w => w.atlas || (w.sheet && w.aid.timeline))) {
     const { timeline, chronology, sources, sheets: list } = w.aid;
-    assert.ok(list.some(([id]) => id === w.atlas));
-    assert.ok(list.every(([id]) => sheets.get(id).title === sheets.get(w.atlas).title));
+    const primary = w.atlas || w.sheet;
+    assert.ok(list.some(([id]) => id === primary));
+    assert.ok(list.every(([id]) => sheets.get(id).title === sheets.get(primary).title));
     const g = sheets.get(timeline).geography;
     const scoped = g.events.filter(e => !w.book || e.books?.includes(w.book)).sort((a, b) => a.t - b.t);
     assert.deepEqual(chronology.map(row => row[4]), scoped.map(e => e.id), w.id);
