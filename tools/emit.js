@@ -48,7 +48,7 @@ switch (op) {
     const hash = createHash("sha256").update(process.version);
     for (const file of args) hash.update(file).update("\0").update(fs.readFileSync(file)).update("\0");
     const key = hash.digest("hex") + "\n";
-    if (fs.existsSync(out) && read(out) === key) {
+    if (args.length && fs.existsSync(out) && read(out) === key) {
       const now = new Date();
       fs.utimesSync(out, now, now);
       break;

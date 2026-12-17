@@ -7,6 +7,7 @@ const { compile } = require("../tools/data");
 const { lintCanon } = require("../tools/lint-canon");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
+const { renderThumbSVG, plateLimit } = require("../tools/build");
 
 const { loadReader, checkRoute } = require("./reader-route");
 const diagram = require("../atlas/render/diagram");
@@ -58,6 +59,7 @@ module.exports = function companion(group, ...ids) {
     assert.deepEqual(lintCanon({ worlds, chapters: {}, comparisons: { atlases: [] }, tours: { tours: [] } }), []);
     for (const w of views) {
       assert.deepEqual(review(w).filter(blocking), [], w.id);
+      assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w), w.id + " thumbnail budget");
       assert.equal(w.title, views[0].title, w.id);
       assert.deepEqual(w.books.map(b => b.title), views[0].books.map(b => b.title), w.id);
     }
