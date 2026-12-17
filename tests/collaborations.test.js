@@ -91,3 +91,47 @@ reading("The Rise and Fall of D.O.D.O.", "#collaborations-crest?item=crest", m =
   assert.match(m.vellum.note, /Two languages/);
   assert.match(m.fragment.note, /Nothing identifies/);
 });
+
+describe("New Found Land: The Long Haul", () => {
+  const { checkRoute, loadReader } = require("./reader-route");
+  const [world] = companion("collaborations", "collaborations-podcast");
+  const { geography: g } = world;
+  const claims = g.spec.filter(m => m.id);
+  const marks = Object.fromEntries(claims.map(m => [m.id, m]));
+  test("every cue belongs to the four-minute sample, and the crash marks its peak", () => {
+    const work = records.find(w => w.id === "new-found-land-the-long-haul");
+    assert.equal(world.title, work.title);
+    assert.equal(world.author, work.author);
+    assert.deepEqual(world.books.map(b => b.title), [work.title]);
+    assert.deepEqual(world.books[0].routes, []);
+    const sample = g.sources.indexOf("https://samples.audible.com/or/orig/001109/or_orig_001109_sample.mp3");
+    assert.ok(sample >= 0);
+    assert.equal(claims.length, 10);
+    for (const m of claims) {
+      assert.match(m.locator, /^Audible sample · \d\d:\d\d–\d\d:\d\d/);
+      assert.ok(m.note && m.refs.includes(sample), m.id);
+      assert.ok(m.refs.every(i => world.books[0].sources.includes(g.sources[i])), m.id);
+    }
+    const bars = g.spec.filter(m => m.mark === "rule" && m.points.length === 2 &&
+      m.points[0][0] === m.points[1][0] && ["teal", "red"].includes(m.tint));
+    const heights = bars.map(m => m.points[1][1] - m.points[0][1]);
+    assert.equal(bars.length, 244);
+    assert.equal(heights.indexOf(Math.max(...heights)), 3 * 60 + 10);
+    assert.match(marks.crash.locator, /03:10/);
+  });
+  test("Scurry disputes the cause and predicts a loss we never hear", () => {
+    assert.match(marks.warning.note, /predicts/);
+    assert.equal(marks.guess.line, "dashed");
+    assert.match(marks.guess.note, /rejects/);
+    assert.match(marks.timeline.note, /another timeline/);
+    assert.match(marks.bamalot.note, /never use that name/);
+    assert.ok(marks.bamalot.refs.length === 3);
+    assert.match(marks.dashcam.note, /cannot tell/);
+    checkRoute(loadReader(), world, "#collaborations-podcast?item=timeline", "timeline");
+    const view = { focusId: "timeline" };
+    for (const style of Object.values(world.styles)) {
+      const scene = diagram.buildScene(style, g, diagram.prepare(g, view), world, { dynamicView: view });
+      assert.equal(scene.meta.readout.note, marks.timeline.note);
+    }
+  });
+});

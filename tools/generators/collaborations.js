@@ -1,5 +1,5 @@
 // node tools/generators/collaborations.js [data/collaborations[-VIEW]]
-// Six independent readings. The three Foreworld questions each belong to
+// Seven independent readings. The three Foreworld questions each belong to
 // a different chapter, with no common clock or continuous road.
 const path = require("node:path");
 const { writeSheet } = require("../kit/write");
@@ -404,6 +404,119 @@ function inventory() {
     note: "What can Stokes learn from the crest before she translates a word about magic? Follow the bracket from the shared stamp to the four objects she describes, then read their claims at right. A common collection could explain the mark. The blank shield is a symbol for an indistinct crest. Stokes’s first count remains a puzzle." };
 }
 
+function podcast() {
+  const { spec, words, line, shape, card } = drawing();
+  const audio = "https://samples.audible.com/or/orig/001109/or_orig_001109_sample.mp3";
+  const heard = (id, when, note) => evidence(id, "Audible sample · " + when, note, [2]);
+  const clock = sec => [Math.floor(sec / 60), sec % 60].map(n => String(n).padStart(2, "0")).join(":");
+  words(928, 90, "What could cost Troy his podcast?", 49);
+  words(928, 143, "Audible sample   ·   Sound level by second", 29, "caption", "teal");
+
+  // One bar per complete second of Audible’s public sample, no audio bundled.
+  // SHA-256 21f28c1176ca2cab7030567b22ccd0b087e8ceb6caf7d1057b5e52f8723f25b0
+  // ffmpeg -i sample.mp3 -ac 1 -ar 44100 -f s16le -
+  // RMS of each successive 44,100 signed samples, scaled to the largest RMS
+  // (3737.42, second starting at 03:10), then rounded to percent.
+  const levels = [
+    41, 82, 74, 81, 63, 76, 62, 62, 58, 38, 67, 58, 40, 60, 91, 66, 42, 62, 72, 50,
+    62, 71, 67, 63, 33, 4, 4, 34, 5, 78, 7, 68, 62, 44, 72, 36, 56, 63, 42, 61,
+    55, 62, 48, 59, 62, 47, 45, 63, 69, 61, 52, 64, 62, 55, 69, 14, 64, 64, 53, 58,
+    49, 35, 75, 32, 58, 67, 56, 45, 33, 42, 75, 44, 70, 43, 51, 62, 44, 60, 58, 47,
+    19, 88, 57, 56, 30, 87, 44, 45, 47, 73, 45, 58, 62, 58, 46, 59, 60, 59, 57, 61,
+    36, 48, 67, 68, 51, 65, 85, 55, 75, 62, 6, 72, 55, 27, 81, 28, 65, 7, 55, 77,
+    61, 46, 67, 68, 78, 57, 41, 73, 48, 15, 23, 80, 49, 32, 61, 50, 66, 45, 22, 69,
+    7, 75, 64, 78, 69, 65, 42, 23, 69, 25, 85, 51, 55, 52, 56, 31, 62, 61, 54, 69,
+    33, 30, 70, 69, 89, 42, 81, 38, 80, 73, 35, 70, 65, 58, 32, 40, 84, 13, 96, 29,
+    50, 62, 60, 75, 57, 59, 41, 67, 83, 28, 100, 92, 66, 69, 76, 56, 79, 65, 59, 63,
+    82, 77, 75, 33, 55, 77, 38, 86, 29, 63, 80, 50, 59, 33, 70, 72, 62, 59, 54, 70,
+    67, 71, 39, 88, 50, 65, 34, 64, 75, 74, 39, 56, 42, 91, 54, 21, 54, 48, 14, 4,
+    2, 3, 2, 3,
+  ];
+  const x = t => 92.5 + t * 5;
+  const y = 397;
+  const peak = levels.indexOf(Math.max(...levels));
+  levels.forEach((level, i) => {
+    const h = level * 0.74;
+    line([[x(i), y - h], [x(i), y + h]], i === peak ? 5 : 3.3, i === peak ? "red" : "teal");
+  });
+  words(57, y + 5, "00:00", 21, "label", "teal");
+  words(1342, y + 5, clock(levels.length), 21, "label", "teal");
+
+  // The stems locate a word or sound in the clip. The callout gives the
+  // longer interval needed to hear both sides of an exchange.
+  function cue(t, cx, upper, w, title, claim, tint = "teal") {
+    const edge = y + (upper ? -1 : 1) * (levels[t] * 0.74 + 9);
+    const end = upper ? 307 : 483;
+    line([[x(t), edge], [x(t), end], [cx, end]], 1.8, tint);
+    shape(oval(x(t), edge, 4), "paper", tint, 2);
+    words(cx, upper ? 295 : 510, clock(t), 25, "label", tint);
+    card([cx - w / 2, upper ? 195 : 517, w, 65], title, 36, claim);
+  }
+  cue(24, 190, true, 273, "Bamalot", evidence("bamalot", "Audible sample · 00:01–00:26 and 01:37–01:51 · GamesBeat, Stephenson on the two splits",
+    "Troy gives his podcast listeners a Gulf Coast of castles. He calls it Bamalot. The magic in Audible’s synopsis suggests Stephenson’s Old Gnarly, but the speakers here never use that name.", [2, 0, 1]));
+  cue(37, 260, false, 340, "Fort Lauderdale", heard("job", "00:31–01:03",
+    "Out of breath in the Florida heat, Troy tells his listeners about the moving job he found online. His customer is Felicia Scurry."));
+  cue(73, 488, true, 306, "A grey Bentley", heard("visitors", "01:09–01:36",
+    "Troy describes a driver in a bowler and a passenger in a pinstripe suit. The clothes strike him as absurd in this weather."));
+  cue(100, 581, false, 286, "The joust", heard("joust", "01:37–01:51",
+    "The suits remind Troy of armoured men he says he saw in Bamalot. He remembers their flushed faces when they took off their helmets."));
+  cue(151, 824, true, 341, "A promise to Troy", heard("promise", "02:11–02:38 and 02:56–03:01",
+    "Scurry promises to show Bamalot to Troy’s family. Even with the two men approaching, he asks again about his children. We hear her assurance and no demonstration."));
+  cue(183, 901, false, 305, "Cover the lens?", heard("dashcam", "03:03–03:09",
+    "Troy asks Scurry to put a hand over the dashcam. She assents. The sound alone cannot tell us what the camera captured."));
+  cue(peak, 1192, false, 222, "The crash", heard("crash", "03:10–03:23",
+    "A crash fills the loudest second in the sample. The pair joke about the damage, and Troy thinks he has a better story for his podcast."), "red");
+  cue(205, 1158, true, 280, "A warning", heard("warning", "03:24–03:47",
+    "Scurry predicts the men will have the podcast taken down by day’s end. She imagines the excuses the host might give. No message arrives in this clip."));
+
+  line([[52, 604], [1348, 604]], 1.6, "ink", "double");
+  // A saloon car and a jousting helm stand for the two explanations.
+  // Neither emblem attempts to reconstruct the impact or the joust.
+  const car = (p, fill = "ink", weight = 2.5) => shape(p, fill, "ink", weight);
+  for (const xx of [85, 266]) car(K.box(xx, 793, 36, 68));
+  car([[75, 760], [100, 742], [124, 688], [145, 681], [242, 681], [263, 688],
+    [287, 742], [312, 760], [312, 829], [75, 829]]);
+  car([[112, 738], [134, 693], [253, 693], [275, 738]], "paper");
+  for (const xx of [137, 154, 214]) line([[xx, 729], [xx + 28, 702]], 1.5, "ink");
+  for (const xx of [93, 294]) line([[xx, 734], [xx, 747]], 5);
+  for (const xx of [64, 292]) car(K.box(xx, 724, 31, 12));
+  for (const xx of [100, 134, 253, 287]) {
+    car(oval(xx, 788, 15), "paper");
+    car(oval(xx, 788, 10), "gold", 1);
+  }
+  car(K.box(159, 750, 69, 67), "paper");
+  for (let xx = 166; xx <= 222; xx += 7) line([[xx, 755], [xx, 812]], 2.5);
+  car(K.box(68, 822, 251, 15), "paper");
+  car(K.box(155, 818, 77, 24), "ink");
+  words(486, 694, "Troy’s guess", 22, "heading", "red");
+  card([329, 724, 314, 95], "Hitting the car?", 41, heard("guess", "03:47–03:50",
+    "Troy asks whether he will lose his podcast because he hit the men’s car. Scurry immediately rejects his explanation."),
+    { shape: "box", line: "dashed", tint: "red", weight: 2 });
+  words(486, 864, "03:47", 26, "caption", "red");
+  line([[682, 652], [682, 890]], 1.5);
+
+  const helm = (pts, fill = "teal", weight = 3) => shape(pts, fill, "teal", weight);
+  helm([[777, 805], [870, 789], [892, 852], [816, 881], [729, 858]]);
+  helm([[751, 753], ...K.arc(832, 740, 83, 85, 174, 364, 24), [903, 799], [854, 830], [777, 817]]);
+  helm([[828, 658], [828, 633], [845, 627], [862, 632], [888, 625], [909, 637],
+    [926, 657], [938, 685], [907, 663], [885, 663], [866, 654], [846, 653], [837, 658]], "gold", 2.5);
+  helm([[732, 749], [847, 708], [867, 789], [790, 838], [746, 806]], "paper");
+  helm([[742, 754], [843, 725], [846, 735], [743, 763]], "teal", 2);
+  for (let i = 0; i < 8; i++) {
+    const xx = 760 + 11 * i;
+    line([[xx, 778 - i * 3], [xx + 4, 800 - i * 2]], 4.5, "teal");
+  }
+  for (const r of [13, 5]) helm(oval(860, 720, r), r === 13 ? "paper" : "gold", 2);
+  words(1150, 680, "Scurry’s answer", 22, "heading", "teal");
+  card([953, 704, 394, 136], "Another\ntimeline", 53, heard("timeline", "03:50–03:55",
+    "Scurry says the men will go after Troy’s podcast because he has seen another timeline. The collision is beside the point."),
+    { shape: "round", tint: "teal", weight: 4 });
+  words(1150, 884, "03:50", 26, "caption", "teal");
+  return { spec, name: "A podcast at risk", cartouche: [264, 108], extra: [audio],
+    note: "What could cost Troy his podcast? Follow the voices in Audible’s four-minute sample. Each bar shows the root mean square sound level for one second relative to the peak bar. The loudest second is the crash. Below, compare Troy’s guess with Scurry’s answer. The car and helmet stand for their explanations.",
+    limits: "The sample ends before anyone takes down the podcast or shows Bamalot to Troy’s family. Scurry says Troy has seen another timeline. Neither speaker names Old Gnarly." };
+}
+
 const views = [
   ["interface", "", signals],
   ["the-cobweb", "-cobweb", county],
@@ -411,6 +524,7 @@ const views = [
   ["mongoliad-book-two", "-cage", prisoner],
   ["mongoliad-book-three", "-journal", journal],
   ["rise-and-fall-of-dodo", "-crest", inventory],
+  ["new-found-land-the-long-haul", "-podcast", podcast],
 ];
 
 function sheet([work, suffix, draw]) {
