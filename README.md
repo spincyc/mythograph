@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 370 have something drawn for them in the library: 282 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 324 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 371 have something drawn for them in the library: 283 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 323 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **65 literary and screen collections** contain **235 sheets** with 1,555 named regions and zones. Explore the 85 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 66 analytical diagrams](docs/representations.md).
+The **66 literary and screen collections** contain **236 sheets** with 1,560 named regions and zones. Explore the 86 geographical sheets below, the [58 timelines](docs/chronology.md), or the [26 genealogies and 66 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **321 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 712 local records, including 385 geographical selections, 300 timeline selections, 26 genealogy guides and 1 diagram selection. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **322 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 713 local records, including 386 geographical selections, 300 timeline selections, 26 genealogy guides and 1 diagram selection. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -155,7 +155,8 @@ The atlas sheets contain **321 distinct selections** across books, parts, season
 | [Sherlock Holmes · Sherlock Holmes’s London](data/sherlock-holmes/map.json) | Urban Survey | 9 | 4 | 54 | 15 | 0 | 177 |
 | [Jane Eyre · Five Houses](data/jane-eyre/map.json) | Elevation | 1 | 6 | 5 | 0 | 0 | 36 |
 | [The Moonstone · The Night of the Birthday](data/the-moonstone/map.json) | Elevation | 1 | 7 | 7 | 0 | 0 | 45 |
-| **Total** |  | **385** | **869** | **8,608** | **1,549** | **1,873** | **28,686** |
+| [Pride and Prejudice · Longbourn to Pemberley](data/pride-and-prejudice/map.json) | Land (3-Panel) | 1 | 5 | 8 | 0 | 0 | 42 |
+| **Total** |  | **386** | **874** | **8,616** | **1,549** | **1,873** | **28,728** |
 
 <!-- /guide -->
 

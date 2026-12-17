@@ -459,19 +459,25 @@ const AtlasElevation = ((base, elevObjs) => {
     return body;
   }
 
-  function elevation(c, geo, precomputed, data, opts = {}) {
-    const geom = precomputed || prepare(geo);
-    const { layers } = c;
-    const hz = geom.horizon;
-    const disp = opts.displayOpts || opts.display || null;
-    const showTerrain = disp ? disp.terrain !== false : true;
-    const showNetworks = disp ? disp.networks !== false : true;
-    const showGrid = disp ? disp.grid !== false && showNetworks : showNetworks;
-    const showBoundaries = disp ? disp.boundaries !== false : true;
-    const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
-    const showVesselOrn = disp ? disp.ornaments !== false && disp.ornament !== false : true;
-    const zoomRatio = opts.zoomRatio ?? 1;
+  // Land maps may carry an engraving across both banks of a river.
+  // Derive its colours from the map so land-only styles work too.
+  function landPalette(c) {
+    return {
+      ...c, stone: c.landMiddle, stoneShade: c.landEdge, cutaway: c.landCenter,
+      interior: c.paper, accent: c.trim, grid: c.pen,
+      layers: { structures: true, hatch: true, lines: true },
+    };
+  }
 
+  function landScene(style, geom, opts) {
+    if (opts.displayOpts?.terrain === false) return "";
+    const c = landPalette(style);
+    const { definitions, structLayer } = structuresMarkup(c, geom, true);
+    return "<defs>" + definitions + "</defs>" + structLayer + linesMarkup(c, geom.lineGeoms, opts.zoomRatio);
+  }
+
+  function structuresMarkup(c, geom, showTerrain) {
+    const { layers } = c;
     const needWave = geom.structures.some((s) => s.hatch === "wave");
     let waterClips = "";
     const waterClipMap = new Map();
@@ -486,13 +492,60 @@ const AtlasElevation = ((base, elevObjs) => {
       });
     }
 
+    // 5. Crisp architectural structures & cross-section hatching
+    let structLayer = "";
+    if (layers.structures && geom.structures.length) {
+      geom.structures.forEach((s, idx) => {
+        const st = structureStyle(c, s.kind, s.tint);
+        structLayer += path(
+          s.d,
+          `fill="${st.fill}" fill-opacity="${st.fillOp}" stroke="${st.stroke}" stroke-width="${st.width}" stroke-linejoin="miter"`,
+        );
+        if (layers.hatch && showTerrain) {
+          const patId = hatchPatternId(s.hatch);
+          if (patId) {
+            structLayer += path(s.d, `fill="url(#${patId})" stroke="none"`);
+          }
+        }
+        if (st.doubleEdge) {
+          structLayer += path(s.d, `fill="none" stroke="${c.trim}" stroke-width=".65" stroke-dasharray="6 3" opacity=".55"`);
+        }
+        if (st.ripples && showTerrain) {
+          const [x0, y0, x1, y1] = s.box;
+          let rip = "";
+          for (let ry = y0 + 4; ry < y1 - 2; ry += 5) {
+            rip += `M${round(x0 + 6)},${round(ry)}H${round(x1 - 6)}`;
+          }
+          const cid = waterClipMap.get(idx);
+          const clipAttr = cid ? ` clip-path="url(#${cid})"` : "";
+          if (rip) structLayer += path(rip, `fill="none" stroke="${c.water}" stroke-width=".5" opacity=".42"${clipAttr}`);
+        }
+      });
+    }
+
+    return { definitions: hatchDefs(c, needWave) + waterClips, structLayer };
+  }
+
+  function elevation(c, geo, precomputed, data, opts = {}) {
+    const geom = precomputed || prepare(geo);
+    const { layers } = c;
+    const hz = geom.horizon;
+    const disp = opts.displayOpts || opts.display || null;
+    const showTerrain = disp ? disp.terrain !== false : true;
+    const showNetworks = disp ? disp.networks !== false : true;
+    const showGrid = disp ? disp.grid !== false && showNetworks : showNetworks;
+    const showBoundaries = disp ? disp.boundaries !== false : true;
+    const showOrnaments = (disp ? disp.ornaments !== false && disp.ornament !== false : true) && !opts.skipOrnaments;
+    const showVesselOrn = disp ? disp.ornaments !== false && disp.ornament !== false : true;
+    const zoomRatio = opts.zoomRatio ?? 1;
+
+    const { definitions, structLayer } = structuresMarkup(c, geom, showTerrain);
     const defs =
       "<defs>" +
       `<linearGradient id="elevSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.skyTop}"/><stop offset="1" stop-color="${c.skyBottom}"/></linearGradient>` +
       `<linearGradient id="elevGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.ground}"/><stop offset="1" stop-color="${c.stoneShade}"/></linearGradient>` +
       `<radialGradient id="elevFade"><stop offset=".7" stop-color="${c.fade}" stop-opacity="0"/><stop offset="1" stop-color="${c.fade}" stop-opacity=".22"/></radialGradient>` +
-      hatchDefs(c, needWave) +
-      waterClips +
+      definitions +
       (layers.texture && data?.assets?.grain
         ? `<pattern id="elevPaper" width="256" height="256" patternUnits="userSpaceOnUse"><image href="${data.assets.grain}" width="256" height="256"/></pattern>`
         : "") +
@@ -558,37 +611,6 @@ const AtlasElevation = ((base, elevObjs) => {
     if (layers.clouds && showTerrain && geom.clouds.length) {
       cloudLayer = geom.clouds.filter((cl) => !cl[3]).map(([cx, cy, sc]) => cloudBank(c, cx, cy, sc)).join("");
       fgCloudLayer = geom.clouds.filter((cl) => cl[3]).map(([cx, cy, sc]) => cloudBank(c, cx, cy, sc)).join("");
-    }
-
-    // 5. Crisp architectural structures & cross-section hatching
-    let structLayer = "";
-    if (layers.structures && geom.structures.length) {
-      geom.structures.forEach((s, idx) => {
-        const st = structureStyle(c, s.kind, s.tint);
-        structLayer += path(
-          s.d,
-          `fill="${st.fill}" fill-opacity="${st.fillOp}" stroke="${st.stroke}" stroke-width="${st.width}" stroke-linejoin="miter"`,
-        );
-        if (layers.hatch && showTerrain) {
-          const patId = hatchPatternId(s.hatch);
-          if (patId) {
-            structLayer += path(s.d, `fill="url(#${patId})" stroke="none"`);
-          }
-        }
-        if (st.doubleEdge) {
-          structLayer += path(s.d, `fill="none" stroke="${c.trim}" stroke-width=".65" stroke-dasharray="6 3" opacity=".55"`);
-        }
-        if (st.ripples && showTerrain) {
-          const [x0, y0, x1, y1] = s.box;
-          let rip = "";
-          for (let ry = y0 + 4; ry < y1 - 2; ry += 5) {
-            rip += `M${round(x0 + 6)},${round(ry)}H${round(x1 - 6)}`;
-          }
-          const cid = waterClipMap.get(idx);
-          const clipAttr = cid ? ` clip-path="url(#${cid})"` : "";
-          if (rip) structLayer += path(rip, `fill="none" stroke="${c.water}" stroke-width=".5" opacity=".42"${clipAttr}`);
-        }
-      });
     }
 
     // 6. Crisp architectural linework (decks, shafts, cables, rails, canals)
@@ -711,6 +733,8 @@ const AtlasElevation = ((base, elevObjs) => {
   }
 
   elevation.prepare = prepare;
+  elevation.landPalette = landPalette;
+  elevation.landScene = landScene;
   elevation.scaleNotes = scaleNotes;
   elevation.ornament = ornament;
   elevation.cartoucheMetrics = cartoucheMetrics;

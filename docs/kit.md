@@ -17,7 +17,9 @@ Each writes `.scratch/kit/<id>/`: the sheet's JSON files and `picture.svg`, the 
 
 ## Parts
 
-A part is `{ structures, lines }`, the two lists of an [elevation chart](maps.md#coordinates-and-geography). The renderer draws every structure first and every line on top, so a line can never be covered. To draw a line that later shapes can hide, use `stroke`. Shapes cover the shapes written before them.
+A part is `{ structures, lines }`, two lists for an [elevation or land chart](maps.md#coordinates-and-geography). The renderer draws every structure first and every line on top, so a line can never be covered. To draw a line that later shapes can hide, use `stroke`. Shapes cover the shapes written before them.
+
+Pass a part as `scene` to `finish` or `writeSheet`. It writes `geography.structures` and `geography.lines`. On land maps the drawing can cross the shore, so a bridge can reach both banks. Ink and dark styles replace the tints with their own colours. The terrain switch hides the drawing. The small land thumbnail omits it.
 
 Every figure and building takes `(x, y, options)`: the middle of the thing and the ground it stands on. All accept `scale`, `flip` and `turn`. At scale 1 a grown person is 16 units tall, and everything else is drawn to match, so give everything on one floor the same scale. Things face right until flipped. Up to scale 1.5 a person is a plain ink silhouette; larger, they are dressed.
 

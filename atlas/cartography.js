@@ -242,6 +242,11 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
                 : chart === "diagram"
                   ? diagram.prepare(data.geography)
                   : terrain.prepare(data, { maxLod: targetLod });
+      if (chart === "land" && (data.geography?.structures?.length || data.geography?.lines?.length)) {
+        const scene = elevation.prepare(data.geography);
+        byChart[chart].scene = scene;
+        byChart[chart].lineGeoms = scene.lineGeoms;
+      }
       byChart[chart]._chart = chart;
     } else if (chart === "land" && targetLod > (byChart[chart]._maxLod ?? 2)) {
       terrain.ensureLod(byChart[chart], targetLod);
@@ -326,7 +331,8 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
               ? timeline(c, data.geography, geom, data, renderOpts)
               : chart === "diagram"
                 ? diagram(c, data.geography, geom, data, renderOpts)
-                : terrain(c, data, marks, geom, renderOpts);
+                : terrain(c, data, marks, geom, renderOpts) +
+                  (geom.scene ? elevation.landScene(c, geom.scene, renderOpts) : "");
 
     const activeBooks = opts.activeBooks || null;
     const dynRenderExtras = {

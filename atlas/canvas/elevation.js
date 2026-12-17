@@ -229,7 +229,6 @@
     const showVesselOrn = disp ? disp.ornaments !== false && disp.ornament !== false : true;
     const showAllLevels = disp && disp.allLevels !== undefined ? Boolean(disp.allLevels) : Boolean(geom.allLevels);
     const activeView = opts.viewBox || view;
-    const p2d = ensurePath2DCache(geom, "elevation");
     const hasLS = "letterSpacing" in ctx;
 
     // 1. Sky & Ground
@@ -354,211 +353,7 @@
       }
     }
 
-    // 5. Crisp architectural structures, cross-section hatching & clipped continuous horizontal water ripples
-    if (layers.structures && geom.structures.length) {
-      const styleFn = elevationMod?.structureStyle || fallbackStructureStyle;
-      ctx.save();
-      ctx.lineJoin = "miter";
-      for (let si = 0; si < geom.structures.length; si++) {
-        const s = geom.structures[si];
-        if (!boxIntersectsView(s.box, activeView, 10)) continue;
-        const st = styleFn(c, s.kind, s.tint);
-        const sp = s.curve ? getPath2D(s.d) : p2d?.structP2D?.[si];
-        if (!sp) {
-          ctx.beginPath();
-          traceStructure(ctx, s);
-        }
-        if (st.fill && st.fill !== "none") {
-          ctx.fillStyle = st.fill;
-          ctx.globalAlpha = st.fillOp ?? 1;
-          if (sp) ctx.fill(sp);
-          else ctx.fill();
-        }
-        if (layers.hatch && showTerrain && opts.showHatch !== false && s.hatch && s.hatch !== "none") {
-          const pat = getHatchPattern(ctx, c, s.hatch, pxPerWorld, false);
-          if (pat) {
-            ctx.fillStyle = pat;
-            ctx.globalAlpha = 1;
-            if (sp) ctx.fill(sp);
-            else ctx.fill();
-          }
-        }
-        if (st.ripples && showTerrain) {
-          // Clipped continuous horizontal water ripples matching AtlasElevation
-          const [x0, y0, x1, y1] = s.box;
-          ctx.save();
-          if (sp) {
-            ctx.clip(sp);
-          } else {
-            ctx.beginPath();
-            traceStructure(ctx, s);
-            ctx.clip();
-          }
-          ctx.strokeStyle = c.water;
-          ctx.lineWidth = 0.5 * strokeScale;
-          ctx.globalAlpha = 0.42;
-          ctx.beginPath();
-          for (let ry = y0 + 4; ry < y1 - 2; ry += 5) {
-            ctx.moveTo(x0 + 6, ry);
-            ctx.lineTo(x1 - 6, ry);
-          }
-          ctx.stroke();
-          ctx.restore();
-          // Restore path if falling back without Path2D
-          if (!sp) {
-            ctx.beginPath();
-            traceStructure(ctx, s);
-          }
-        }
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = st.stroke;
-        ctx.lineWidth = st.width * strokeScale;
-        if (sp) ctx.stroke(sp);
-        else ctx.stroke();
-        if (st.doubleEdge) {
-          ctx.strokeStyle = c.trim;
-          ctx.lineWidth = 0.65 * strokeScale;
-          ctx.setLineDash([6 * strokeScale, 3 * strokeScale]);
-          ctx.globalAlpha = 0.55;
-          if (sp) ctx.stroke(sp);
-          else ctx.stroke();
-          ctx.setLineDash([]);
-        }
-      }
-      ctx.restore();
-    }
-
-    // 5.5. Interior / foreground volumetric clouds
-    if (layers.clouds && showTerrain && geom.clouds.length && elevObjsMod?.drawCloudCanvas) {
-      for (let ci = 0; ci < geom.clouds.length; ci++) {
-        const cl = geom.clouds[ci];
-        if (!cl[3]) continue;
-        const cx = cl[0], cy = cl[1], sc = cl[2] ?? 1;
-        if (!objectInView("cloud", cx, cy, sc, false, activeView)) continue;
-        elevObjsMod.drawCloudCanvas(ctx, c, cx, cy, sc, strokeScale);
-      }
-    }
-
-    // 6. Architectural linework (progressive minZoom reveal)
-    if (layers.lines && showNetworks && geom.lineGeoms.length) {
-      const maxLineZoom = Math.max(1.35, zoomRatio);
-      ctx.save();
-      for (let li = 0; li < geom.lineGeoms.length; li++) {
-        const l = geom.lineGeoms[li];
-        if ((l.minZoom ?? 1) > maxLineZoom) continue;
-        const w = (l.weight ?? (l.kind === "deck" ? 2.2 : l.kind === "wall" ? 1.5 : l.kind === "canal" ? 2.0 : 1.05)) * strokeScale;
-        const alpha = (l.minZoom ?? 1) > 1.35 ? Math.min(1, 0.3 + (zoomRatio - l.minZoom) * 0.65) : 1;
-        const lp = p2d?.lineP2D?.[li];
-        const strokeLine = () => {
-          if (lp) ctx.stroke(lp);
-          else ctx.stroke();
-        };
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        if (l.kind === "deck") {
-          if (!lp) {
-            ctx.beginPath();
-            tracePoly(ctx, l.points, false);
-          }
-          ctx.strokeStyle = c.stoneShade;
-          ctx.lineWidth = w + 2.4 * strokeScale;
-          strokeLine();
-          ctx.strokeStyle = c.pen;
-          ctx.lineWidth = w * 0.72;
-          strokeLine();
-        } else if (l.kind === "shaft") {
-          const half = 2.1 * strokeScale;
-          ctx.strokeStyle = c.dark ? c.accent : c.pen;
-          for (let i = 1; i < l.points.length; i++) {
-            const a = l.points[i - 1], b = l.points[i];
-            const dx = b[0] - a[0], dy = b[1] - a[1];
-            const len = Math.hypot(dx, dy);
-            if (len < 1) continue;
-            const nx = (-dy / len) * half, ny = (dx / len) * half;
-            ctx.lineWidth = w * 0.72;
-            ctx.globalAlpha = alpha * 0.82;
-            ctx.beginPath();
-            ctx.moveTo(a[0] + nx, a[1] + ny);
-            ctx.lineTo(b[0] + nx, b[1] + ny);
-            ctx.moveTo(a[0] - nx, a[1] - ny);
-            ctx.lineTo(b[0] - nx, b[1] - ny);
-            ctx.stroke();
-            const steps = Math.floor(len / 8);
-            ctx.lineWidth = w * 0.52;
-            ctx.globalAlpha = alpha * 0.62;
-            ctx.beginPath();
-            for (let k = 1; k < steps; k++) {
-              const t = k / steps;
-              const rx = a[0] + dx * t, ry = a[1] + dy * t;
-              ctx.moveTo(rx - nx, ry - ny);
-              ctx.lineTo(rx + nx, ry + ny);
-            }
-            ctx.stroke();
-          }
-        } else if (l.kind === "cable") {
-          if (!lp) {
-            ctx.beginPath();
-            tracePoly(ctx, l.points, false);
-          }
-          ctx.strokeStyle = c.dark ? c.accent : c.trim;
-          ctx.lineWidth = w * 0.8;
-          ctx.setLineDash([3 * strokeScale, 2.5 * strokeScale]);
-          ctx.globalAlpha = alpha * 0.78;
-          strokeLine();
-          ctx.setLineDash([]);
-        } else if (l.kind === "canal") {
-          if (!lp) {
-            ctx.beginPath();
-            tracePoly(ctx, l.points, false);
-          }
-          ctx.lineCap = "round";
-          ctx.strokeStyle = c.water;
-          ctx.lineWidth = w + 1.4 * strokeScale;
-          ctx.globalAlpha = alpha * 0.35;
-          strokeLine();
-          ctx.lineWidth = w;
-          ctx.globalAlpha = alpha;
-          strokeLine();
-        } else if (l.kind === "rail") {
-          if (!lp) {
-            ctx.beginPath();
-            tracePoly(ctx, l.points, false);
-          }
-          ctx.strokeStyle = c.pen;
-          ctx.lineWidth = w * 0.85;
-          ctx.globalAlpha = alpha * 0.8;
-          strokeLine();
-          ctx.lineWidth = w * 2.2;
-          ctx.setLineDash([1.2 * strokeScale, 4.5 * strokeScale]);
-          ctx.globalAlpha = alpha * 0.55;
-          strokeLine();
-          ctx.setLineDash([]);
-        } else if (l.kind === "guide") {
-          if (!lp) {
-            ctx.beginPath();
-            tracePoly(ctx, l.points, false);
-          }
-          ctx.strokeStyle = c.grid;
-          ctx.lineWidth = w * 0.7;
-          ctx.setLineDash([5 * strokeScale, 4 * strokeScale]);
-          ctx.globalAlpha = alpha * 0.52;
-          strokeLine();
-          ctx.setLineDash([]);
-        } else {
-          if (!lp) {
-            ctx.beginPath();
-            tracePoly(ctx, l.points, false);
-          }
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-          ctx.strokeStyle = c.pen;
-          ctx.lineWidth = w;
-          strokeLine();
-        }
-        ctx.restore();
-      }
-      ctx.restore();
-    }
+    drawScene(ctx, c, geom, activeView, { zoomRatio, strokeScale, pxPerWorld, showTerrain, showNetworks, showHatch: opts.showHatch });
 
     // 6b. Engraved architectural & mechanical objects (viewport culled + minZoom)
     if (layers.structures && showTerrain && geom.objects?.length && elevObjsMod?.drawObjectCanvas) {
@@ -795,5 +590,216 @@
     }
   }
 
+  function drawScene(ctx, c, geom, activeView, { zoomRatio, strokeScale, pxPerWorld, showTerrain, showNetworks, showHatch }) {
+    const { layers } = c;
+    const p2d = ensurePath2DCache(geom, "elevation");
+    // 5. Crisp architectural structures, cross-section hatching & clipped continuous horizontal water ripples
+    if (layers.structures && geom.structures.length) {
+      const styleFn = elevationMod?.structureStyle || fallbackStructureStyle;
+      ctx.save();
+      ctx.lineJoin = "miter";
+      for (let si = 0; si < geom.structures.length; si++) {
+        const s = geom.structures[si];
+        if (!boxIntersectsView(s.box, activeView, 10)) continue;
+        const st = styleFn(c, s.kind, s.tint);
+        const sp = s.curve ? getPath2D(s.d) : p2d?.structP2D?.[si];
+        if (!sp) {
+          ctx.beginPath();
+          traceStructure(ctx, s);
+        }
+        if (st.fill && st.fill !== "none") {
+          ctx.fillStyle = st.fill;
+          ctx.globalAlpha = st.fillOp ?? 1;
+          if (sp) ctx.fill(sp);
+          else ctx.fill();
+        }
+        if (layers.hatch && showTerrain && showHatch !== false && s.hatch && s.hatch !== "none") {
+          const pat = getHatchPattern(ctx, c, s.hatch, pxPerWorld, false);
+          if (pat) {
+            ctx.fillStyle = pat;
+            ctx.globalAlpha = 1;
+            if (sp) ctx.fill(sp);
+            else ctx.fill();
+          }
+        }
+        if (st.ripples && showTerrain) {
+          // Clipped continuous horizontal water ripples matching AtlasElevation
+          const [x0, y0, x1, y1] = s.box;
+          ctx.save();
+          if (sp) {
+            ctx.clip(sp);
+          } else {
+            ctx.beginPath();
+            traceStructure(ctx, s);
+            ctx.clip();
+          }
+          ctx.strokeStyle = c.water;
+          ctx.lineWidth = 0.5 * strokeScale;
+          ctx.globalAlpha = 0.42;
+          ctx.beginPath();
+          for (let ry = y0 + 4; ry < y1 - 2; ry += 5) {
+            ctx.moveTo(x0 + 6, ry);
+            ctx.lineTo(x1 - 6, ry);
+          }
+          ctx.stroke();
+          ctx.restore();
+          // Restore path if falling back without Path2D
+          if (!sp) {
+            ctx.beginPath();
+            traceStructure(ctx, s);
+          }
+        }
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = st.stroke;
+        ctx.lineWidth = st.width * strokeScale;
+        if (sp) ctx.stroke(sp);
+        else ctx.stroke();
+        if (st.doubleEdge) {
+          ctx.strokeStyle = c.trim;
+          ctx.lineWidth = 0.65 * strokeScale;
+          ctx.setLineDash([6 * strokeScale, 3 * strokeScale]);
+          ctx.globalAlpha = 0.55;
+          if (sp) ctx.stroke(sp);
+          else ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+      ctx.restore();
+    }
+
+    // 5.5. Interior / foreground volumetric clouds
+    if (layers.clouds && showTerrain && geom.clouds.length && elevObjsMod?.drawCloudCanvas) {
+      for (let ci = 0; ci < geom.clouds.length; ci++) {
+        const cl = geom.clouds[ci];
+        if (!cl[3]) continue;
+        const cx = cl[0], cy = cl[1], sc = cl[2] ?? 1;
+        if (!objectInView("cloud", cx, cy, sc, false, activeView)) continue;
+        elevObjsMod.drawCloudCanvas(ctx, c, cx, cy, sc, strokeScale);
+      }
+    }
+
+    // 6. Architectural linework (progressive minZoom reveal)
+    if (layers.lines && showNetworks && geom.lineGeoms.length) {
+      const maxLineZoom = Math.max(1.35, zoomRatio);
+      ctx.save();
+      for (let li = 0; li < geom.lineGeoms.length; li++) {
+        const l = geom.lineGeoms[li];
+        if ((l.minZoom ?? 1) > maxLineZoom) continue;
+        const w = (l.weight ?? (l.kind === "deck" ? 2.2 : l.kind === "wall" ? 1.5 : l.kind === "canal" ? 2.0 : 1.05)) * strokeScale;
+        const alpha = (l.minZoom ?? 1) > 1.35 ? Math.min(1, 0.3 + (zoomRatio - l.minZoom) * 0.65) : 1;
+        const lp = p2d?.lineP2D?.[li];
+        const strokeLine = () => {
+          if (lp) ctx.stroke(lp);
+          else ctx.stroke();
+        };
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (l.kind === "deck") {
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
+          ctx.strokeStyle = c.stoneShade;
+          ctx.lineWidth = w + 2.4 * strokeScale;
+          strokeLine();
+          ctx.strokeStyle = c.pen;
+          ctx.lineWidth = w * 0.72;
+          strokeLine();
+        } else if (l.kind === "shaft") {
+          const half = 2.1 * strokeScale;
+          ctx.strokeStyle = c.dark ? c.accent : c.pen;
+          for (let i = 1; i < l.points.length; i++) {
+            const a = l.points[i - 1], b = l.points[i];
+            const dx = b[0] - a[0], dy = b[1] - a[1];
+            const len = Math.hypot(dx, dy);
+            if (len < 1) continue;
+            const nx = (-dy / len) * half, ny = (dx / len) * half;
+            ctx.lineWidth = w * 0.72;
+            ctx.globalAlpha = alpha * 0.82;
+            ctx.beginPath();
+            ctx.moveTo(a[0] + nx, a[1] + ny);
+            ctx.lineTo(b[0] + nx, b[1] + ny);
+            ctx.moveTo(a[0] - nx, a[1] - ny);
+            ctx.lineTo(b[0] - nx, b[1] - ny);
+            ctx.stroke();
+            const steps = Math.floor(len / 8);
+            ctx.lineWidth = w * 0.52;
+            ctx.globalAlpha = alpha * 0.62;
+            ctx.beginPath();
+            for (let k = 1; k < steps; k++) {
+              const t = k / steps;
+              const rx = a[0] + dx * t, ry = a[1] + dy * t;
+              ctx.moveTo(rx - nx, ry - ny);
+              ctx.lineTo(rx + nx, ry + ny);
+            }
+            ctx.stroke();
+          }
+        } else if (l.kind === "cable") {
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
+          ctx.strokeStyle = c.dark ? c.accent : c.trim;
+          ctx.lineWidth = w * 0.8;
+          ctx.setLineDash([3 * strokeScale, 2.5 * strokeScale]);
+          ctx.globalAlpha = alpha * 0.78;
+          strokeLine();
+          ctx.setLineDash([]);
+        } else if (l.kind === "canal") {
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
+          ctx.lineCap = "round";
+          ctx.strokeStyle = c.water;
+          ctx.lineWidth = w + 1.4 * strokeScale;
+          ctx.globalAlpha = alpha * 0.35;
+          strokeLine();
+          ctx.lineWidth = w;
+          ctx.globalAlpha = alpha;
+          strokeLine();
+        } else if (l.kind === "rail") {
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
+          ctx.strokeStyle = c.pen;
+          ctx.lineWidth = w * 0.85;
+          ctx.globalAlpha = alpha * 0.8;
+          strokeLine();
+          ctx.lineWidth = w * 2.2;
+          ctx.setLineDash([1.2 * strokeScale, 4.5 * strokeScale]);
+          ctx.globalAlpha = alpha * 0.55;
+          strokeLine();
+          ctx.setLineDash([]);
+        } else if (l.kind === "guide") {
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = w * 0.7;
+          ctx.setLineDash([5 * strokeScale, 4 * strokeScale]);
+          ctx.globalAlpha = alpha * 0.52;
+          strokeLine();
+          ctx.setLineDash([]);
+        } else {
+          if (!lp) {
+            ctx.beginPath();
+            tracePoly(ctx, l.points, false);
+          }
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = c.pen;
+          ctx.lineWidth = w;
+          strokeLine();
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+  }
+
+  AC.drawScene = drawScene;
   AC.drawElevationBase = drawElevationBase;
 })(_AtlasCanvasInternals);

@@ -1081,6 +1081,12 @@
       }
     }
 
+    if (geom.scene && showTerrain) {
+      AC.drawScene(ctx, AC.elevationMod.landPalette(c), geom.scene, activeView, {
+        zoomRatio, strokeScale, pxPerWorld, showTerrain, showNetworks: true, showHatch: opts.showHatch,
+      });
+    }
+
     if (geo.panels) drawPanelSeparators(ctx, c, geo.panels, showOrnaments);
 
     if (showOrnaments) {

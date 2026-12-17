@@ -117,7 +117,7 @@ function geometry(spec, file, origin = file, options = {}) {
             ]
           : diagram
             ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic"]
-            : ["compass", "cartouche", "boundaries", "panels", "ships", "symbolScale", "climate", "scale", "survey", "polar"];
+            : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "symbolScale", "climate", "scale", "survey", "polar"];
   record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
