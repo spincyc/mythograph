@@ -275,22 +275,64 @@ function hospitality() {
 }
 write("-itinerary", hospitality);
 
+// Only the inset is projected. No named court, crossing or route from the
+// outline is assigned a modern position. The inset sits above the schematic
+// terrain so the Niger’s two courses cannot be mistaken for branches.
+function nigerInset(paper, water) {
+  const { flat, shores, streams } = require("../kit/map");
+  const { fitProjection } = require("../fit-projection");
+  const bounds = [-20,2,11,21];
+  const p = flat([31,735,204,128], bounds);
+  // Natural Earth v5.1.2, 1:50m. trace(ne_50m_land, bounds, {reach:0.31,
+  // islands:0.5}) and ne_50m_rivers_lake_centerlines with names:["Niger"],
+  // reach:0.18. Join the main stem through the inner delta to one outlet.
+  const coast = [
+    [11,21],[11,2],[9.79,2],[9.69,4.06],[9,4.09],[8.89,4.57],[8.25,4.92],[8.29,4.56],
+    [6.92,4.39],[6.77,4.72],[6.86,4.37],[6.08,4.29],[5.46,5.61],[3.72,6.6],[-2,4.76],
+    [-3.15,5.35],[-4.36,5.3],[-7.54,4.35],[-10.85,6.47],[-12.88,7.86],[-13.69,9.93],
+    [-15.39,11.22],[-15.07,11.6],[-15.5,11.78],[-15.08,11.97],[-15.94,11.79],
+    [-16.78,12.47],[-16.44,12.61],[-16.75,13.43],[-15.43,13.47],[-16.44,13.35],
+    [-17.54,14.76],[-16.57,15.73],[-16.03,17.89],[-16.51,19.36],[-16.21,20.23],[-17.07,21],
+  ];
+  const niger = [
+    [-10.73,9.09],[-10.8,10.29],[-9.66,10.68],[-7.96,12.63],[-6.95,13.32],[-4.41,14.31],
+    [-3.5,16.05],[-3.47,16.16],[-3.22,16.41],[-1.45,17.04],[-0.46,16.96],[0.74,15.41],
+    [0.68,14.99],[2.31,13.3],[2.52,12.55],[4.62,11.04],[4.66,10.61],[4.63,9.86],
+    [4.76,9.18],[6.29,8.71],[6.72,8.14],[6.74,6.2],[6.45,5.36],[6.27,4.99],[6.08,4.29],
+  ];
+  const [mainland] = shores(p,[coast]), [course] = streams(p,[niger]);
+  const controls = [
+    ["upper",niger[0],course[0]], ["bend",niger[9],course[9]],
+    ["mouth",niger.at(-1),course.at(-1)], ["cape",coast[31],mainland[31]],
+  ].map(([id,[lon,lat],at]) => ({ id,lon,lat,at }));
+  const fit = fitProjection({ kind:"equirectangular", controls, tolerance:0.1 });
+  assert.ok(fit.maxResidual < 0.1 && !fit.inversions.length);
+  return group(
+    shape(box(26,701,214,167),"masonry",paper),
+    shape(box(...p.box),"water",water,"wave"),
+    shape(mainland,"masonry",paper),
+    line(course,2.6,"canal"),
+  );
+}
+
 // Berkeley’s two visits to Tabon form the hinge of this schematic.
-// The river is a band between scenes, with a separate mark for each
-// crossing. It has no projected course and the picture has no compass.
 function roads() {
   const { cave, rider } = require("../kit/figures");
   const { tent } = require("../kit/buildings");
   const sources = [berkeley];
+  const mapSources = [...sources,
+    "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+    "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-rivers-lake-centerlines/",
+  ];
   const exile = "#245c66", home = "#9b3121", flight = "#77522c";
   const clay = "#c58d52", bank = "#86acaa", paper = "#f5dfaf", black = "#433126";
   const locations = [
     ["Niani", 1220,700, 0,40],
     ["Outward crossing", 1045,525, 39,-11],
     ["Djedeba", 854,416, -7,40],
-    ["Tabon", 548,415, -119,-26],
+    ["Tabon", 548,415, 0,-57],
     ["Ghana", 166,309, 0,39],
-    ["Mema", 814,125, 58,6],
+    ["Mema", 814,125, -48,-27],
     ["Boure", 176,649, -4,40],
     ["Sibi", 381,799, -2,40],
     ["Krina", 1212,370, -3,38],
@@ -370,8 +412,27 @@ function roads() {
       ["cave","Mount Koulikoro","The cavern",battle,"The pursuit ends at a cavern. Berkeley’s summary leaves Sumanguru hidden there.","cavern"],
     ]),
   ];
-  const river = smooth([[744,26],[801,88],[849,136],[945,249],[986,375],
-    anchors["Outward crossing"],[1034,630],anchors["Home crossing"],[983,785],[971,889],[948,932]],18);
+  // The two banks frame the illustrated crossings. Keep Mema beside the
+  // river (Tests ¶3) and leave the plain around Sibi open (Helpers).
+  const river = smooth([[760,-45],[786,36],[850,125],[942,233],[974,367],
+    anchors["Outward crossing"],[1024,627],anchors["Home crossing"],[980,804],[956,915],[910,1005]],24)
+    .map(point => point.map(Math.round));
+  const banks = ribbon(river,48,38).map(point => point.map(Math.round));
+  const coast = [
+    [[-60,-45],[-60,1005],...banks.slice(river.length)],
+    [[1460,-45],...banks.slice(0,river.length),[1460,1005]],
+  ];
+  // More Tests ¶¶3–4. Two shoulders flank the pass, then low ground
+  // opens between the hills at Boure. The pursuit ends at the cavern.
+  const ridges = [
+    [[278,464],[335,452],[384,467],[439,453],[478,435]],
+    [[568,485],[614,496],[688,485],[749,511]],
+    [[1065,100],[1129,128],[1207,110],[1289,133],[1342,100]],
+  ];
+  const hills = [
+    [[53,647],[90,623],[137,620],[209,566],[262,517]],
+    [[236,655],[275,633],[314,620],[362,602],[403,564]],
+  ];
   const pin = (x,y,r) => group(shape(ring(x,y,r,r,24),"roof",black),shape(ring(x,y,r-5,r-5,24),"interior",paper));
   const at = (name, part) => place(part, ...anchors[name]);
   function crag(x,y,s) {
@@ -394,13 +455,25 @@ function roads() {
     [-73,-31,31,73].map(x=>shape(box(x-10,-89,20,61),"masonry","#c38444")),
     shape([...arc(0,-54,14,15,180,360),[14,-29],[-14,-29]],"roof",black));
   const scene = group(
-    shape(ribbon(river,34,24),"water",bank,"wave"),
-    at("Tabon",group(crag(-115,43,.63),crag(83,95,.95))),
+    nigerInset(paper,bank),
+    // An open gate for asylum, unfinished walls at the return.
+    at("Ghana",group(
+      shape(box(-78,-56,105,30),"masonry",clay,"brick"),
+      [-75,-19,21].map(x => shape([[x-10,-26],[x-6,-69],[x+6,-69],[x+10,-26]],"masonry","#b47940")),
+      shape(box(-11,-53,24,27),"roof",black),
+      shape(box(-15,-59,32,6),"masonry",paper)
+    )),
+    at("Niani",group(
+      shape([[-16,-34],[-16,-57],[22,-57],[22,-72],[58,-72],[58,-49],[88,-49],[88,-34]],"masonry",clay,"brick"),
+      shape(box(28,-56,15,22),"roof",black),
+      times(3,i=>shape(box(59+i*10,-56,9,7),"masonry",clay))
+    )),
+    at("Tabon",group(crag(-135,45,.69),crag(89,86,.76))),
     at("Mount Koulikoro",group(crag(0,-10,1.03),cave(0,-14,{w:78,h:31,rim:clay,tint:black}))),
     at("Djedeba",board),
-    at("Mema",place(leaf,76,-13)),
+    at("Mema",place(leaf,129,-13)),
     at("Sosso",wall),
-    at("Sibi",group(tent(-52,-18,{scale:2.1,stripe:clay}),tent(-115,-18,{scale:1.6,stripe:home}))),
+    at("Sibi",group(tent(-52,-18,{scale:2.1,stripe:clay}),tent(-108,-18,{scale:1.6,stripe:home}))),
     at("Boure",rider(-43,-29,{plain:true,scale:2.7,gait:"gallop"})),
     at("Krina",group(
       shape(arrow([[-10,-54],[84,-121]],{tail:4,neck:5,head:17,length:19}),"roof",black),
@@ -411,38 +484,44 @@ function roads() {
       shape(ring(0,0,29,29,40),"interior",paper))),
     locations.map(([name,x,y])=>pin(x,y,name==="Tabon"?18:11)),
     // A narrow trail leads away from home, a broader one returns.
+    shape(box(26,877,879,49),"masonry",paper),
+    shape(box(1012,877,345,49),"masonry",paper),
     shape(arrow([[63,901],[150,901]],{tail:6,neck:6,head:22,length:14}),"roof",exile),
-    shape(arrow([[379,901],[467,901]],{tail:11,neck:11,head:27,length:14}),"roof",home),
-    shape(arrow([[702,901],[788,901]],{tail:4,neck:4,head:20,length:14}),"roof",flight),
+    [447,465].map(x=>shape(arrow([[355,901],[x,901]],{tail:11,neck:11,head:27,length:14}),"roof",home)),
+    shape(arrow([[673,901],[759,901]],{tail:4,neck:4,head:20,length:14}),"roof",flight),
   );
   const label = (x,y,size=20,kind="plain",angle=0) => [x,y,angle,size,kind];
   const titles = {
     "Berkeley · ORIAS":label(590,71,23,"plain"),
-    "Baobab leaves":label(966,169,16),
+    "The Niger in West Africa":label(133,724,16),
+    "Atlantic":label(70,851,16,"sea"),
+    "Baobab leaves":label(1001,146,17),
     "A caravan":label(334,294,19,"plain",5),
     "The king offers asylum":label(167,390,17),
     "Wori":label(853,278,18),
-    "The pass":label(655,541,18,"range"),
+    "The pass":label(655,543,18,"range"),
     "A promise to Fran Kamara":label(635,599,27,"warning"),
     "He comes back for his friend":label(635,638,19),
-    "An arrow caught":label(151,514,17),
-    "Niger":label(1019,312,23,"river",62),
+    "An arrow caught":label(139,493,18),
+    "in the valley":label(139,517,17),
+    "Niger":label(1028,312,23,"river",67),
     "The spur strikes":label(1221,449,17),
     "The chase":label(1082,246,17,"plain",-43),
     "The bard escapes":label(481,712,18),
-    "The allies meet":label(817,662,17),
+    "The allies meet":label(347,692,17),
+    "Kingdoms returned":label(874,667,17),
     "Rebuilding":label(1221,790,19),
     "Into exile":label(239,909,18),
     "Homeward":label(564,909,18),
-    "Flight":label(865,909,18),
+    "Flight":label(830,909,18),
     "Gaps mark changes of scene":label(1174,908,18),
   };
   return {
     name:"Back to Tabon", sources, routes, anchors, passages, scene,
     note:"Which promise brings Sunjata back to Tabon? Follow the broad arrows from Mema. His first objective is the pass where he can rejoin Fran Kamara. Narrow arrows follow the family out of Niani. Nana Triban and Balla Fasseke escape from Sosso. The chase from Krina ends at the cavern.",
-    limits:"Berkeley ORIAS, Sundiata Plot Summary. Only this summary supplies these journeys. Tabon lies west of Djedeba and the pursuit leads north. All positions, paths, buildings, objects and bends of the Niger are schematic. The two crossing marks distinguish occasions. The wori emblem gives no count of pits or stones. Ghana denotes the host court in the story.",
-    geography:{chart:"land",climate:"none",allEstimated:true,cartouche:[242,69]},
-    land:{coast:[box(0,0,1400,960)]},places:{settlements,titles},
+    limits:"Berkeley ORIAS, Sundiata Plot Summary. Only this summary supplies these journeys. Tabon lies west of Djedeba and the pursuit leads north. The main picture shows schematic positions, paths, buildings, objects and bends of the Niger. The pass at Tabon, the valley at Boure and Mount Koulikoro follow the story. Only the inset uses Natural Earth’s modern coast and river course. The two crossing marks distinguish occasions. The wori emblem gives no count of pits or stones. Ghana denotes the host court in the story.",
+    geography:{chart:"land",sources:mapSources,climate:"none",allEstimated:true,cartouche:[242,69]},
+    land:{coast,rivers:[river],ridges,hills},places:{settlements,titles},
   };
 }
 write("-land", roads);

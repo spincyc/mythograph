@@ -62,6 +62,32 @@ test("Berkeley’s two visits to Tabon keep the promise to Fran apart from the g
   }
 });
 
+test("Only the two Niger crossings lie between the banks, even after rendering", () => {
+  const map = require("../atlas/cartography");
+  const { sharedAssets } = require("../engine/assets");
+  const { geom } = map.plate({ ...land, assets: sharedAssets() }, "parchment");
+  const pins = land.places.settlements;
+  for (const banks of [land.land.coast, geom.coastPolys]) {
+    const bank = ([x,y]) => banks.findIndex(ring => map.contains(ring, x, y));
+    assert.deepEqual(Object.keys(pins).filter(name => bank(pins[name]) === -1).sort(),
+      ["Home crossing","Outward crossing"]);
+    assert.notEqual(bank(pins.Niani), bank(pins.Djedeba));
+    assert.equal(bank(pins.Djedeba), bank(pins["Ka-ba"]));
+  }
+  const { rivers, ridges, hills } = land.land;
+  for (const name of ["Outward crossing","Home crossing"]) {
+    const [x,y] = pins[name];
+    assert.ok(rivers[0].some(([u,v]) => u === x && v === y), name);
+  }
+  const near = (lines, [x,y]) => lines.filter(l => l.some(([u,v]) => Math.hypot(u-x,v-y) < 100));
+  assert.equal(near(ridges,pins.Tabon).length, 2);
+  assert.ok(near(ridges,pins["Mount Koulikoro"]).length);
+  assert.equal(near(hills,pins.Boure).length, 2);
+  assert.match(land.books[0].limits, /Only the inset uses Natural Earth/);
+  assert.deepEqual(land.books[0].sources, ["https://orias.berkeley.edu/sundiata-plot-summary"]);
+  assert.equal(land.geography.sources.filter(url => url.includes("naturalearthdata.com")).length, 2);
+});
+
 test("Niane’s two timed intervals exclude Tabon’s rest and the years to promotion", () => {
   checkRoute(loadReader(), stays, "#sundiata-itinerary?item=fran", "fran");
   const { samples, legs } = stays.geography.spec;
