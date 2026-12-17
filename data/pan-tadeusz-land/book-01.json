@@ -1,0 +1,94 @@
+{
+  "title": "Pan Tadeusz",
+  "routes": [
+    {
+      "name": "The hungry gentry",
+      "tint": "#b78431",
+      "note": "VIII · 6659–6677. Once the Count has taken the family prisoner, the gentry find the doors guarded. The smell of supper ends their search for a fight.",
+      "time": "Book VIII",
+      "major": true,
+      "refs": [0],
+      "stops": ["The mansion", "Farmhouse kitchen"],
+      "visits": [
+        {
+          "id": "raid/mansion",
+          "place": "The mansion",
+          "label": "The doors are guarded",
+          "locator": "Noyes · I · 641–654 and VIII · 6659–6666",
+          "note": "Book I opens with a white mansion among poplars and the gate open to all. In VIII the Count confines the Soplicas inside and posts guards at the doors.",
+          "refs": [0]
+        },
+        {
+          "id": "raid/kitchen",
+          "place": "Farmhouse kitchen",
+          "label": "The raiders want food",
+          "locator": "Noyes · VIII · 6665–6677",
+          "note": "Barred from the mansion, the gentry rush to the farmhouse. At the kitchen they find pots, a dying fire and dogs gnawing scraps. Their cries for food and drink set off a scramble for provisions.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Protazy escapes",
+      "tint": "#a63823",
+      "note": "VIII · 6679–6722. The Warden wants a proclamation the whole company can hear. The official climbs the beams to carry his voice farther and disappears.",
+      "time": "Book VIII",
+      "major": true,
+      "refs": [0],
+      "stops": ["The yard", "Garden fence", "Cabbage patch", "Dark hemp", "Hop patch"],
+      "visits": [
+        {
+          "id": "escape/yard",
+          "place": "The yard",
+          "label": "A sword at his chest",
+          "locator": "Noyes · VIII · 6679–6694",
+          "note": "Gerwazy finds Protazy behind a stove, drags him to the yard and points his broadsword at him. He orders him to proclaim the Count’s possession of the estate and its people.",
+          "refs": [0],
+          "links": [
+            { "label": "What Gerwazy wants proclaimed", "hash": "#pan-tadeusz?item=list" }
+          ]
+        },
+        {
+          "id": "escape/fence",
+          "place": "Garden fence",
+          "label": "A higher platform",
+          "locator": "Noyes · VIII · 6696–6699, 6711–6717",
+          "note": "Protazy objects to force and darkness, then calls for order. He steps onto a pile of beams drying by the fence and vanishes.",
+          "refs": [0],
+          "links": [
+            { "label": "The proclamation breaks off", "hash": "#pan-tadeusz?item=order" }
+          ]
+        },
+        {
+          "id": "escape/cabbage",
+          "place": "Cabbage patch",
+          "label": "A thud",
+          "locator": "Noyes · VIII · 6715–6719",
+          "note": "Those in the yard lose sight of Protazy. They hear him land among the cabbages.",
+          "refs": [0]
+        },
+        {
+          "id": "escape/hemp",
+          "place": "Dark hemp",
+          "label": "A flash of white",
+          "locator": "Noyes · II · 1850–1865 and VIII · 6718–6720",
+          "note": "Book II describes the tall ranks of hemp between the vegetable beds. Now all the onlookers see is the official’s white hat. Bucket shoots at it and misses.",
+          "refs": [0]
+        },
+        {
+          "id": "escape/hops",
+          "place": "Hop patch",
+          "label": "A final protest",
+          "locator": "Noyes · VIII · 6720–6726",
+          "note": "The poles crackle. From the hop patch Protazy shouts his protest. The marshes and stream bed behind him make him certain he can get away. The narrator leaves him here.",
+          "refs": [0],
+          "links": [
+            { "label": "Who finally makes an announcement?", "hash": "#pan-tadeusz?item=priest" }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": ["https://www.gutenberg.org/cache/epub/28240/pg28240.txt"],
+  "limits": "George Rapall Noyes, 1917. Lines count the header and blanks of Gutenberg 28240 in English. Book VIII, lines 6659–6726, with details of the mansion and garden from I and II. Two separate paths show the order of movement on the estate. The paths have no measured scale. The escape stops among the hops. Nothing here places the Count in legal possession."
+}

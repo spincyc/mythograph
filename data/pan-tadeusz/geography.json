@@ -1,0 +1,545 @@
+{
+  "chart": "diagram",
+  "note": "Read down each yard. The proclamation on the left breaks off at the fence. The right branch in dashes follows Gerwazy’s advice to give the villagers noble arms. Follow the dots from the list of possessions to the first toast, then listen for Thaddeus’s reply. The pitchers stand for the passing of mead in Book XII.",
+  "sources": ["https://www.gutenberg.org/cache/epub/28240/pg28240.txt"],
+  "archetype": "board",
+  "cartouche": [700, 100],
+  "subtitle": "Who speaks for the villagers?",
+  "spec": [
+    { "mark": "text", "at": [302, 90], "text": "VIII · The foray", "size": 23, "tint": "red", "style": "heading" },
+    { "mark": "rule", "points": [[113,109], [491,109]], "tint": "red", "weight": 1 },
+    { "mark": "text", "at": [302, 145], "text": "The mansion yard", "size": 29, "tint": "ink", "style": "caption" },
+    { "mark": "text", "at": [1098, 90], "text": "XII · The feast", "size": 23, "tint": "teal", "style": "heading" },
+    { "mark": "rule", "points": [[909,109], [1287,109]], "tint": "teal", "weight": 1 },
+    { "mark": "text", "at": [1098, 145], "text": "The castle yard", "size": 29, "tint": "ink", "style": "caption" },
+    {
+      "mark": "card",
+      "box": [121, 182, 394, 80],
+      "shape": "page",
+      "id": "list",
+      "title": "Gerwazy dictates",
+      "text": "Castle, village, fields and peasants",
+      "size": 32,
+      "locator": "Noyes · VIII · 6679–6694",
+      "note": "Gerwazy drags Protazy into the yard. He points his sword at Protazy’s chest and orders him to tell the gentry what the Count now holds. Gerwazy puts the villagers in the same list as the fields.",
+      "refs": [0],
+      "tint": "red",
+      "weight": 2.5
+    },
+    {
+      "mark": "card",
+      "box": [152, 312, 332, 80],
+      "shape": "plain",
+      "id": "objection",
+      "title": "Protazy objects",
+      "text": "By force and after dark",
+      "size": 32,
+      "locator": "Noyes · VIII · 6696–6704",
+      "note": "Protazy says a proclamation made under these conditions cannot stand. Gerwazy insists he has asked politely and offers to make light with his sword.",
+      "refs": [0]
+    },
+    {
+      "mark": "card",
+      "box": [150.5, 439, 335, 80],
+      "shape": "plain",
+      "id": "order",
+      "title": "“come to order!”",
+      "text": "Protazy climbs the beams and vanishes",
+      "size": 32,
+      "locator": "Noyes · VIII · 6711–6722",
+      "note": "The Apparitor asks for a lantern, calls the company to order and climbs a heap of timber. They hear him land in the cabbages. His next cry comes from the hops, a protest against the seizure.",
+      "refs": [0]
+    },
+    {
+      "mark": "link",
+      "from": "list",
+      "to": "objection",
+      "id": "list-objection",
+      "name": "A refusal on two grounds",
+      "arrow": "end",
+      "weight": 2.5,
+      "tint": "red",
+      "locator": "Noyes · VIII · 6688–6704",
+      "note": "The Warden wants immediate possession for the Count. The Apparitor names the force and the darkness that would invalidate his act.",
+      "refs": [0]
+    },
+    {
+      "mark": "link",
+      "from": "objection",
+      "to": "order",
+      "id": "objection-order",
+      "name": "Only a preamble",
+      "arrow": "end",
+      "weight": 2.5,
+      "tint": "red",
+      "locator": "Noyes · VIII · 6706–6719",
+      "note": "Protazy concedes that the parties can dictate what he proclaims. He gets as far as calling for order.",
+      "refs": [0]
+    },
+    { "mark": "rule", "points": [[318,520], [318,551]], "tint": "red", "weight": 3 },
+    { "mark": "rule", "points": [[292,543], [134,543]], "tint": "ink", "weight": 3 },
+    { "mark": "rule", "points": [[292,558], [134,558]], "tint": "ink", "weight": 3 },
+    {
+      "mark": "shape",
+      "points": [[279,568], [279,537], [284,531], [289,537], [289,568], [279,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[259,568], [259,537], [264,531], [269,537], [269,568], [259,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[239,568], [239,537], [244,531], [249,537], [249,568], [239,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[219,568], [219,537], [224,531], [229,537], [229,568], [219,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[199,568], [199,537], [204,531], [209,537], [209,568], [199,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[179,568], [179,537], [184,531], [189,537], [189,568], [179,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[159,568], [159,537], [164,531], [169,537], [169,568], [159,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[139,568], [139,537], [144,531], [149,537], [149,568], [139,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    { "mark": "rule", "points": [[344,543], [502,543]], "tint": "ink", "weight": 3 },
+    { "mark": "rule", "points": [[344,558], [502,558]], "tint": "ink", "weight": 3 },
+    {
+      "mark": "shape",
+      "points": [[347,568], [347,537], [352,531], [357,537], [357,568], [347,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[367,568], [367,537], [372,531], [377,537], [377,568], [367,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[387,568], [387,537], [392,531], [397,537], [397,568], [387,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[407,568], [407,537], [412,531], [417,537], [417,568], [407,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[427,568], [427,537], [432,531], [437,537], [437,568], [427,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[447,568], [447,537], [452,531], [457,537], [457,568], [447,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[467,568], [467,537], [472,531], [477,537], [477,568], [467,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    {
+      "mark": "shape",
+      "points": [[487,568], [487,537], [492,531], [497,537], [497,568], [487,568]],
+      "fill": "gold",
+      "tint": "ink",
+      "weight": 1.4
+    },
+    { "mark": "dot", "shape": "cross", "at": [318, 553], "r": 10, "tint": "red" },
+    { "mark": "text", "at": [318, 599], "text": "The garden fence", "size": 23, "tint": "red", "style": "caption" },
+    {
+      "mark": "card",
+      "box": [740, 182, 354, 80],
+      "shape": "page",
+      "id": "counsel",
+      "title": "Thaddeus asks",
+      "text": "Freedom and land for the villagers",
+      "size": 32,
+      "locator": "Noyes · XII · 9565–9585",
+      "note": "Thaddeus says many villages should have descended to Sophia. He asks her to give up both authority over the villagers and the land their labour has made fruitful.",
+      "refs": [0],
+      "tint": "teal",
+      "weight": 2.5
+    },
+    {
+      "mark": "card",
+      "box": [767, 312, 300, 80],
+      "shape": "plain",
+      "id": "sophia",
+      "title": "Sophia agrees",
+      "text": "Zosia accepts a smaller income",
+      "size": 32,
+      "locator": "Noyes · XII · 9587–9605",
+      "note": "Thaddeus calls her Sophia. The narrator calls her Zosia. She defers to her future husband, then says that becoming poorer by freeing the villagers will make him dearer to her.",
+      "refs": [0]
+    },
+    {
+      "mark": "card",
+      "box": [1121.5, 312, 217, 80],
+      "shape": "box",
+      "id": "arms",
+      "title": "Gerwazy",
+      "text": "Make the villagers nobles",
+      "size": 27,
+      "locator": "Noyes · XII · 9607–9632",
+      "note": "Gerwazy advises Sophia and Thaddeus to give the villagers their own coats of arms. He says he could then recognise a villager as his equal. We never hear the Diet confirm his plan.",
+      "refs": [0],
+      "tint": "gold",
+      "line": "dashed",
+      "weight": 2
+    },
+    {
+      "mark": "card",
+      "box": [734, 439, 366, 80],
+      "shape": "plain",
+      "id": "priest",
+      "title": "The priest proclaims",
+      "text": "He climbs the table to be heard",
+      "size": 32,
+      "locator": "Noyes · XII · 9653–9673",
+      "note": "After Protazy reads a long poem in praise of the couple, the Judge has the parish priest climb on the table. The priest tells the villagers what Thaddeus has decided.",
+      "refs": [0]
+    },
+    {
+      "mark": "link",
+      "from": "counsel",
+      "to": "sophia",
+      "id": "counsel-sophia",
+      "name": "Who can consent?",
+      "arrow": "end",
+      "weight": 2.5,
+      "tint": "teal",
+      "locator": "Noyes · XII · 9565–9595",
+      "note": "He gives her the decision because she has a claim to the land. She answers as his bride.",
+      "refs": [0]
+    },
+    {
+      "mark": "link",
+      "from": "sophia",
+      "to": "arms",
+      "id": "sophia-arms",
+      "name": "A separate proposal",
+      "arrow": "end",
+      "weight": 2.5,
+      "tint": "gold",
+      "locator": "Noyes · XII · 9607–9632",
+      "note": "As Zosia finishes, Gerwazy approaches with his own condition for equality. He would add noble arms.",
+      "refs": [0],
+      "line": "dashed"
+    },
+    {
+      "mark": "link",
+      "from": "sophia",
+      "to": "priest",
+      "id": "sophia-priest",
+      "name": "From a whisper to the crowd",
+      "arrow": "end",
+      "weight": 2.5,
+      "tint": "teal",
+      "locator": "Noyes · XII · 9561–9569, 9587–9595, 9670–9673",
+      "note": "Thaddeus consults Sophia in private. Once she agrees, the priest carries his decision to the people at their banquet.",
+      "refs": [0]
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [61,715], [61.8,724.6], [64.1,733.7], [67.9,742], [72.9,749.2], [79,754.8], [85.9,758.7], [93.2,760.7],
+        [100.8,760.7], [108.1,758.7], [115,754.8], [121.1,749.2], [126.1,742], [129.9,733.7], [132.2,724.6],
+        [133,715], [132.2,705.4], [129.9,696.3], [126.1,688], [121.1,680.8], [115,675.2], [108.1,671.3],
+        [100.8,669.3], [93.2,669.3], [85.9,671.3], [79,675.2], [72.9,680.8], [67.9,688], [64.1,696.3], [61.8,705.4],
+        [61,715]
+      ],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [71,715], [71.5,721.7], [73,728], [75.4,733.8], [78.6,738.8], [82.5,742.7], [86.9,745.4], [91.6,746.8],
+        [96.4,746.8], [101.1,745.4], [105.5,742.7], [109.4,738.8], [112.6,733.8], [115,728], [116.5,721.7],
+        [117,715], [116.5,708.3], [115,702], [112.6,696.2], [109.4,691.2], [105.5,687.3], [101.1,684.6],
+        [96.4,683.2], [91.6,683.2], [86.9,684.6], [82.5,687.3], [78.6,691.2], [75.4,696.2], [73,702], [71.5,708.3],
+        [71,715]
+      ],
+      "fill": "paper",
+      "tint": "gold",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [155,802], [166,769], [166,746], [153,714], [146,700], [146,679], [166,666], [96,666], [103,684], [102,705],
+        [87,728], [82,754], [88,779], [97,802], [155,802]
+      ],
+      "fill": "gold",
+      "tint": "gold",
+      "weight": 3,
+      "id": "mead",
+      "name": "Mead in the yard",
+      "locator": "Noyes · XII · 9555–9563",
+      "note": "The guests come out of the castle. Pitchers of mead are passing among the villagers as they finish eating. The musicians tune up.",
+      "refs": [0]
+    },
+    {
+      "mark": "shape",
+      "points": [[161,797], [91,797], [91,805], [161,805], [161,797]],
+      "fill": "paper",
+      "tint": "gold",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [96,666], [96.9,667.3], [99.5,668.6], [103.6,669.7], [109.2,670.7], [115.8,671.4], [123.2,671.8], [131,672],
+        [138.8,671.8], [146.2,671.4], [152.8,670.7], [158.4,669.7], [162.5,668.6], [165.1,667.3], [166,666],
+        [165.1,664.7], [162.5,663.4], [158.4,662.3], [152.8,661.3], [146.2,660.6], [138.8,660.2], [131,660],
+        [123.2,660.2], [115.8,660.6], [109.2,661.3], [103.6,662.3], [99.5,663.4], [96.9,664.7], [96,666]
+      ],
+      "fill": "paper",
+      "tint": "gold",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[161,736], [126,741], [88,736]], "tint": "gold", "weight": 2.5 },
+    { "mark": "rule", "points": [[161,767], [126,772], [88,767]], "tint": "gold", "weight": 2.5 },
+    {
+      "mark": "shape",
+      "points": [[156,754], [148,744], [140,754], [148,764], [156,754]],
+      "fill": "paper",
+      "tint": "gold",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[134,754], [126,744], [118,754], [126,764], [134,754]],
+      "fill": "paper",
+      "tint": "gold",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[112,754], [104,744], [96,754], [104,764], [112,754]],
+      "fill": "paper",
+      "tint": "gold",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [1339,715], [1338.2,724.6], [1335.9,733.7], [1332.1,742], [1327.1,749.2], [1321,754.8], [1314.1,758.7],
+        [1306.8,760.7], [1299.2,760.7], [1291.9,758.7], [1285,754.8], [1278.9,749.2], [1273.9,742], [1270.1,733.7],
+        [1267.8,724.6], [1267,715], [1267.8,705.4], [1270.1,696.3], [1273.9,688], [1278.9,680.8], [1285,675.2],
+        [1291.9,671.3], [1299.2,669.3], [1306.8,669.3], [1314.1,671.3], [1321,675.2], [1327.1,680.8], [1332.1,688],
+        [1335.9,696.3], [1338.2,705.4], [1339,715]
+      ],
+      "fill": "gold",
+      "tint": "teal",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [1329,715], [1328.5,721.7], [1327,728], [1324.6,733.8], [1321.4,738.8], [1317.5,742.7], [1313.1,745.4],
+        [1308.4,746.8], [1303.6,746.8], [1298.9,745.4], [1294.5,742.7], [1290.6,738.8], [1287.4,733.8], [1285,728],
+        [1283.5,721.7], [1283,715], [1283.5,708.3], [1285,702], [1287.4,696.2], [1290.6,691.2], [1294.5,687.3],
+        [1298.9,684.6], [1303.6,683.2], [1308.4,683.2], [1313.1,684.6], [1317.5,687.3], [1321.4,691.2],
+        [1324.6,696.2], [1327,702], [1328.5,708.3], [1329,715]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [1245,802], [1234,769], [1234,746], [1247,714], [1254,700], [1254,679], [1234,666], [1304,666], [1297,684],
+        [1298,705], [1313,728], [1318,754], [1312,779], [1303,802], [1245,802]
+      ],
+      "fill": "gold",
+      "tint": "teal",
+      "weight": 3
+    },
+    {
+      "mark": "shape",
+      "points": [[1239,797], [1309,797], [1309,805], [1239,805], [1239,797]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [
+        [1304,666], [1303.1,667.3], [1300.5,668.6], [1296.4,669.7], [1290.8,670.7], [1284.2,671.4], [1276.8,671.8],
+        [1269,672], [1261.2,671.8], [1253.8,671.4], [1247.2,670.7], [1241.6,669.7], [1237.5,668.6], [1234.9,667.3],
+        [1234,666], [1234.9,664.7], [1237.5,663.4], [1241.6,662.3], [1247.2,661.3], [1253.8,660.6], [1261.2,660.2],
+        [1269,660], [1276.8,660.2], [1284.2,660.6], [1290.8,661.3], [1296.4,662.3], [1300.5,663.4], [1303.1,664.7],
+        [1304,666]
+      ],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    { "mark": "rule", "points": [[1239,736], [1274,741], [1312,736]], "tint": "teal", "weight": 2.5 },
+    { "mark": "rule", "points": [[1239,767], [1274,772], [1312,767]], "tint": "teal", "weight": 2.5 },
+    {
+      "mark": "shape",
+      "points": [[1244,754], [1252,744], [1260,754], [1252,764], [1244,754]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[1266,754], [1274,744], [1282,754], [1274,764], [1266,754]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "points": [[1288,754], [1296,744], [1304,754], [1296,764], [1288,754]],
+      "fill": "paper",
+      "tint": "teal",
+      "weight": 2
+    },
+    { "mark": "text", "at": [405, 663], "text": "The villagers", "size": 22, "tint": "gold", "style": "heading" },
+    {
+      "mark": "card",
+      "box": [240, 681, 330, 110],
+      "shape": "round",
+      "id": "villagers",
+      "title": "“our masters!”",
+      "size": 41,
+      "locator": "Noyes · XII · 9670–9681",
+      "note": "Hearing the priest, the villagers rush towards Thaddeus and fall at Sophia’s feet. They give the first toast. Their words still put the young couple above them.",
+      "refs": [0],
+      "name": "The villagers · “our masters!”",
+      "tint": "gold",
+      "weight": 5
+    },
+    { "mark": "text", "at": [995, 663], "text": "Thaddeus", "size": 22, "tint": "teal", "style": "heading" },
+    {
+      "mark": "card",
+      "box": [830, 681, 330, 110],
+      "shape": "round",
+      "id": "equals",
+      "title": "“our equals!”",
+      "size": 41,
+      "locator": "Noyes · XII · 9670–9681",
+      "note": "Thaddeus returns their toast. He calls the villagers fellow citizens and free Poles. He calls them equals without waiting to hear whether they will bear coats of arms.",
+      "refs": [0],
+      "name": "Thaddeus · “our equals!”",
+      "tint": "teal",
+      "weight": 5
+    },
+    {
+      "mark": "link",
+      "from": "list",
+      "to": "villagers",
+      "id": "list-villagers",
+      "name": "From the list to the toast",
+      "arrow": "none",
+      "weight": 3.3,
+      "tint": "gold",
+      "locator": "Noyes · VIII · 6688–6694 and XII · 9670–9678",
+      "note": "Follow the villagers across the two scenes. Gerwazy includes them in his formula of possession. At the feast they speak in their own voices.",
+      "refs": [0],
+      "bend": "elbow",
+      "via": [[62,222], [62,621], [290,621]],
+      "line": "dotted"
+    },
+    {
+      "mark": "link",
+      "from": "priest",
+      "to": "villagers",
+      "id": "priest-villagers",
+      "name": "The villagers hear the news",
+      "arrow": "end",
+      "weight": 3.2,
+      "tint": "teal",
+      "locator": "Noyes · XII · 9670–9681",
+      "note": "The priest speaks to the villagers, who immediately answer with a toast to the couple.",
+      "refs": [0],
+      "bend": "elbow",
+      "via": [[917,570], [554,570]]
+    },
+    {
+      "mark": "link",
+      "from": "villagers",
+      "to": "equals",
+      "id": "villagers-equals",
+      "name": "The toast returned",
+      "arrow": "end",
+      "weight": 5.5,
+      "tint": "teal",
+      "locator": "Noyes · XII · 9670–9681",
+      "note": "The villagers toast their masters first. Thaddeus answers by naming the villagers his equals. Then Dombrowski raises a toast to the common people.",
+      "refs": [0],
+      "label": "in reply",
+      "side": "above",
+      "size": 21
+    },
+    {
+      "mark": "card",
+      "box": [360, 832, 680, 80],
+      "shape": "plain",
+      "id": "commission",
+      "title": "The dance takes precedence",
+      "text": "No time for Buchmann’s proposed legal commission",
+      "size": 30,
+      "locator": "Noyes · XII · 9683–9696",
+      "note": "Buchmann approves of the plan and would appoint a commission first. The dancers have already paired up. No deed transferring the land appears at the feast.",
+      "refs": [0]
+    },
+    { "mark": "rule", "points": [[68,870], [340,870]], "tint": "gold", "weight": 1.5 },
+    { "mark": "rule", "points": [[1060,870], [1332,870]], "tint": "gold", "weight": 1.5 }
+  ]
+}
