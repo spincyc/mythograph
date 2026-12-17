@@ -1,0 +1,305 @@
+{
+  "chart": "timeline",
+  "note": "Chapter 16 brings Cord and Rysn into the chamber. The Dawnshard changes hands before negotiations. Rysn’s proposed account looks back at their swim. The spacing follows scene order. The chapter guide supplies the tunnel and names the destination of the departing ship. PT168 and PT187 locate Rysn’s posture and proposed account in the ebook.",
+  "sources": [
+    "https://www.supersummary.com/dawnshard/chapter-16-epilogue-summary/",
+    "https://books.google.com/books?id=c88HEAAAQBAJ&pg=PT168&vq=mural",
+    "https://books.google.com/books?id=c88HEAAAQBAJ&pg=PT187&vq=mural"
+  ],
+  "archetype": "chronicle",
+  "cartouche": [285, 37],
+  "calendar": "One swim and a secret at the mural",
+  "scale": {
+    "unit": "scene",
+    "xLeft": 165,
+    "xRight": 1362,
+    "breakGap": 18,
+    "segments": [
+      { "id": "swim", "t0": 0, "t1": 4, "weight": 3, "mode": "linear", "breakAfter": false },
+      { "id": "wall", "t0": 4, "t1": 9, "weight": 4, "mode": "linear", "breakAfter": false },
+      { "id": "tell", "t0": 9, "t1": 12, "weight": 2.5, "mode": "linear", "breakAfter": false }
+    ]
+  },
+  "axis": {
+    "ticks": [
+      { "t": 2, "segment": "swim", "major": true, "label": "Chapter 16" },
+      { "t": 6.5, "segment": "wall", "major": true, "label": "At the mural" },
+      { "t": 10.5, "segment": "tell", "major": true, "label": "Through the epilogue" }
+    ]
+  },
+  "eras": [
+    { "id": "swim", "segment": "swim", "label": "The descent", "dates": "Chapter 16", "t0": 0, "t1": 4 },
+    { "id": "wall", "segment": "wall", "label": "The bargain", "dates": "At the mural", "t0": 4, "t1": 9 },
+    {
+      "id": "tell",
+      "segment": "tell",
+      "label": "Leaving Akinah",
+      "dates": "Through the epilogue",
+      "t0": 9,
+      "t1": 12
+    }
+  ],
+  "tracks": [
+    { "id": "pair", "label": "Rysn", "sublabel": "With Cord", "tint": "#265b82", "kind": "thread" },
+    { "id": "power", "label": "Dawnshard", "sublabel": "At the mural", "tint": "#9b4b33", "kind": "thread" },
+    { "id": "tell", "label": "Disclosure", "sublabel": "Plans and terms", "tint": "#2c7370", "kind": "thread" }
+  ],
+  "events": [
+    {
+      "id": "ship",
+      "name": "Over the side",
+      "segment": "swim",
+      "t": 1,
+      "track": "pair",
+      "locator": "Dawnshard · Chapter 16 · Wandersail",
+      "note": "The chapter account takes Cord and Rysn into the water directly from the ship off Akinah.",
+      "kind": "milestone",
+      "books": ["Dawnshard"],
+      "refs": [0],
+      "narrativeRole": "main",
+      "era": "swim",
+      "date": "Chapter 16",
+      "readingOrder": 1,
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "tunnel",
+      "name": "Underwater tunnel",
+      "segment": "swim",
+      "t": 2,
+      "track": "pair",
+      "locator": "Dawnshard · Chapter 16 · submerged approach",
+      "note": "The guide describes their passage through a submerged tunnel. The later account mentions swimming down with Cord.",
+      "kind": "milestone",
+      "books": ["Dawnshard"],
+      "refs": [0, 2],
+      "narrativeRole": "main",
+      "era": "swim",
+      "date": "Chapter 16",
+      "readingOrder": 2,
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "room",
+      "name": "A sun in fragments",
+      "segment": "swim",
+      "t": 3,
+      "track": "power",
+      "locator": "Dawnshard · Chapter 16 · chamber",
+      "note": "The pair surface in a cavern. Another tunnel leads to a chamber with Shardplate, Soulcasters and a mural of a sun breaking into four parts, each in four pieces.",
+      "kind": "discovery",
+      "books": ["Dawnshard"],
+      "refs": [0],
+      "narrativeRole": "main",
+      "era": "swim",
+      "date": "Chapter 16",
+      "readingOrder": 3,
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "transfer",
+      "name": "The Dawnshard passes",
+      "segment": "wall",
+      "t": 5,
+      "track": "power",
+      "locator": "Dawnshard · Chapters 16–19 · mural",
+      "note": "The guide describes the Dawnshard passing from the mural to Rysn. The transfer precedes the bargain.",
+      "kind": "revelation",
+      "books": ["Dawnshard"],
+      "refs": [0],
+      "narrativeRole": "main",
+      "era": "wall",
+      "date": "At the mural",
+      "readingOrder": 4,
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "trade",
+      "name": "Ready to negotiate",
+      "segment": "wall",
+      "t": 6,
+      "track": "pair",
+      "locator": "Dawnshard · Ebook PT168 · mural",
+      "note": "Rysn props herself against the mural to negotiate with the Sleepless. Her later proposal at PT187 can mention this swim with Cord while keeping the transfer secret.",
+      "kind": "milestone",
+      "books": ["Dawnshard"],
+      "refs": [1, 2],
+      "narrativeRole": "main",
+      "era": "wall",
+      "date": "At the mural",
+      "readingOrder": 5,
+      "major": true,
+      "certainty": "canonical"
+    },
+    {
+      "id": "plan",
+      "name": "Nikli’s earlier plan",
+      "segment": "wall",
+      "t": 7,
+      "track": "tell",
+      "locator": "Dawnshard · Negotiations · Nikli’s explanation",
+      "note": "Nikli describes a discarded plan to send the crew away with misleading evidence about the island. This is when he explains it.",
+      "kind": "milestone",
+      "books": ["Dawnshard"],
+      "refs": [0],
+      "narrativeRole": "main",
+      "era": "wall",
+      "date": "At the mural",
+      "readingOrder": 6,
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "terms",
+      "name": "Two conditions",
+      "segment": "wall",
+      "t": 8,
+      "track": "power",
+      "locator": "Dawnshard · Negotiations · agreement",
+      "note": "Rysn accepts limits on disclosing the Dawnshard and on becoming a Radiant.",
+      "kind": "milestone",
+      "books": ["Dawnshard"],
+      "refs": [0],
+      "narrativeRole": "main",
+      "era": "wall",
+      "date": "At the mural",
+      "readingOrder": 7,
+      "major": true,
+      "certainty": "inferred"
+    },
+    {
+      "id": "story",
+      "name": "The swim can be told",
+      "segment": "tell",
+      "t": 10,
+      "track": "tell",
+      "locator": "Dawnshard · Ebook PT187 · proposed account",
+      "note": "Rysn considers describing the swim with Cord while keeping the transfer secret. She is weighing what to tell others about the same descent.",
+      "kind": "revelation",
+      "books": ["Dawnshard"],
+      "refs": [2],
+      "narrativeRole": "main",
+      "era": "tell",
+      "date": "Through the epilogue",
+      "readingOrder": 8,
+      "major": true,
+      "certainty": "canonical"
+    },
+    {
+      "id": "depart",
+      "name": "Wandersail departs",
+      "segment": "tell",
+      "t": 11,
+      "track": "pair",
+      "locator": "Dawnshard · Epilogue · departure",
+      "note": "Rysn is aboard as the ship sets out. The chapter guide identifies Thaylenah as its destination. Arrival lies beyond the scene.",
+      "kind": "milestone",
+      "books": ["Dawnshard"],
+      "refs": [0],
+      "narrativeRole": "main",
+      "era": "tell",
+      "date": "Through the epilogue",
+      "readingOrder": 9,
+      "major": true,
+      "certainty": "inferred"
+    }
+  ],
+  "links": [
+    {
+      "from": "tunnel",
+      "to": "room",
+      "kind": "causal",
+      "label": "Into the chamber",
+      "shortLabel": "Into the chamber",
+      "note": "The guide describes Cord and Rysn reaching the mural through the submerged tunnel.",
+      "books": ["Dawnshard"],
+      "refs": [0, 2],
+      "locator": "Dawnshard · Chapter 16 · submerged approach · Dawnshard · Chapter 16 · chamber",
+      "certainty": "inferred"
+    },
+    {
+      "from": "transfer",
+      "to": "trade",
+      "kind": "causal",
+      "label": "A new position",
+      "shortLabel": "A new position",
+      "note": "As the bearer of the Dawnshard, Rysn bargains with the Sleepless.",
+      "books": ["Dawnshard"],
+      "refs": [0, 1, 2],
+      "locator": "Dawnshard · Chapters 16–19 · mural · Dawnshard · Ebook PT168 · mural",
+      "certainty": "inferred"
+    },
+    {
+      "from": "terms",
+      "to": "story",
+      "kind": "causal",
+      "label": "Bound to silence",
+      "shortLabel": "Bound to silence",
+      "note": "The proposed version can omit the transfer while still mentioning the swim.",
+      "books": ["Dawnshard"],
+      "refs": [0, 2],
+      "locator": "Dawnshard · Negotiations · agreement · Dawnshard · Ebook PT187 · proposed account",
+      "certainty": "canonical"
+    },
+    {
+      "from": "story",
+      "to": "tunnel",
+      "kind": "retrograde",
+      "label": "The same swim",
+      "shortLabel": "The same swim",
+      "note": "Rysn considers speaking about this descent. The guide supplies the precise route.",
+      "books": ["Dawnshard"],
+      "refs": [2, 0],
+      "locator": "Dawnshard · Ebook PT187 · proposed account · Dawnshard · Chapter 16 · submerged approach",
+      "certainty": "canonical"
+    }
+  ],
+  "annotations": [
+    {
+      "at": [204, 481],
+      "width": 172,
+      "title": "One descent",
+      "text": "The guide takes Cord and Rysn from the ship into a tunnel. No prior beach landing for them appears here."
+    },
+    {
+      "at": [880, 205],
+      "width": 292,
+      "title": "A trader’s posture",
+      "text": "At PT168 Rysn props herself against the mural. The guide puts the transfer before this negotiation."
+    },
+    {
+      "at": [1096, 536],
+      "width": 232,
+      "title": "The secret",
+      "text": "The agreement limits disclosure of what passed to Rysn and prevents her from becoming a Radiant."
+    },
+    {
+      "at": [238, 756],
+      "width": 432,
+      "title": "What the crew can hear",
+      "text": "At PT187 Rysn considers telling them about the swim. Follow the dotted curve back to her descent with Cord."
+    },
+    {
+      "at": [1154, 877],
+      "width": 183,
+      "title": "A proposal",
+      "text": "Her words recall the swim. The tunnel’s course comes from a guide."
+    }
+  ],
+  "chronology": {
+    "basis": "Chapter 16 brings Cord and Rysn into the chamber. The Dawnshard changes hands before negotiations. Rysn’s proposed account looks back at their swim.",
+    "uncertainty": "The spacing follows scene order. The chapter guide supplies the tunnel and names the destination of the departing ship. PT168 and PT187 locate Rysn’s posture and proposed account in the ebook.",
+    "refs": [0, 2, 1]
+  },
+  "dynamic": {
+    "defaultProjection": "story",
+    "projections": ["story", "reading"],
+    "timeUnit": "Passage",
+    "playheadLabel": "Scene",
+    "bookOrder": ["Dawnshard"]
+  }
+}

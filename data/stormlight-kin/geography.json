@@ -1,0 +1,223 @@
+{
+  "chart": "genealogy",
+  "note": "House Kholin on the evening of the treaty. Gavilar leaves words for his brother. His wife names the people who will shape his memory, then points out that she could write his history. The two rows show generations. The names beside them describe the feast.",
+  "sources": [
+    "https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prologue",
+    "https://reactormag.com/excerpt-brandon-sanderson-words-of-radiance-prologue-chapter-one-and-two/",
+    "https://reactormag.com/oathbringer-brandon-sanderson-prologue/",
+    "https://www.hachette.co.uk/wp-content/uploads/2020/10/Rhythm-of-War-UK-Chapter-sampler.pdf",
+    "https://bingebooks.com/book/wind-and-truth",
+    "https://reactormag.com/read-wind-and-truth-by-brandon-sanderson-preface-and-prologue/"
+  ],
+  "cartouche": [700, 57],
+  "subtitle": "Who will remember Gavilar?",
+  "houses": [
+    { "id": "kholin", "name": "Kholin", "color": "#2c7370" }
+  ],
+  "bands": [
+    {
+      "id": "row-0",
+      "label": "The brothers and the queen",
+      "left": 49,
+      "right": 1351,
+      "top": 201,
+      "bottom": 389,
+      "kind": "generation"
+    },
+    {
+      "id": "row-1",
+      "label": "The king’s children and daughter-in-law",
+      "left": 49,
+      "right": 1351,
+      "top": 554,
+      "bottom": 742,
+      "kind": "generation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dalinar",
+      "name": "Dalinar Kholin",
+      "epithet": "The king’s brother",
+      "major": true,
+      "solid": true,
+      "house": "kholin",
+      "size": 18,
+      "w": 222,
+      "h": 78,
+      "refs": [0, 4],
+      "locator": "The Way of Kings · Prologue, feast and message. Wind and Truth · Prologue, desk.",
+      "note": "At the feast Szeth steps around Dalinar. After the fall the king wants words carried to the same brother. The fifth account shows Gavilar arranging for Dalinar to get a drink.",
+      "at": [215, 295],
+      "generation": 0
+    },
+    {
+      "id": "gavilar",
+      "name": "Gavilar Kholin",
+      "epithet": "King of Alethkar",
+      "major": true,
+      "solid": true,
+      "house": "kholin",
+      "size": 18,
+      "w": 222,
+      "h": 78,
+      "refs": [0, 2, 5],
+      "locator": "The Way of Kings · Prologue, high table. Oathbringer · Prologue, private audience. Wind and Truth · Prologue, final appeal.",
+      "note": "The king confides his plan to Eshonai. As he dies, his plea for help goes to the Stormfather. His brother has a separate message.",
+      "at": [610, 295],
+      "generation": 0
+    },
+    {
+      "id": "navani",
+      "name": "Navani",
+      "epithet": "Queen and host",
+      "major": true,
+      "solid": false,
+      "house": "kholin",
+      "size": 18,
+      "w": 222,
+      "h": 78,
+      "refs": [3],
+      "locator": "Rhythm of War · Prologue, pp. 19, 24–27",
+      "note": "Navani finds her husband meeting two visitors in her own study. She reminds him how his daughter, his son and his brother regard him.",
+      "at": [930, 295],
+      "generation": 0
+    },
+    {
+      "id": "jasnah",
+      "name": "Jasnah",
+      "epithet": "Their daughter",
+      "major": true,
+      "solid": false,
+      "house": "kholin",
+      "size": 18,
+      "w": 222,
+      "h": 78,
+      "refs": [0, 1, 3],
+      "locator": "The Way of Kings · Prologue, feast. Words of Radiance · Prologue, appointment. Rhythm of War · Prologue, p. 26.",
+      "note": "Szeth wonders where the king’s daughter is. In her own account, Jasnah has arranged a meeting during the feast. Her parents debate her marriage prospects.",
+      "at": [470, 648],
+      "generation": 1
+    },
+    {
+      "id": "elhokar",
+      "name": "Elhokar",
+      "epithet": "Son and heir",
+      "major": true,
+      "solid": false,
+      "house": "kholin",
+      "size": 18,
+      "w": 222,
+      "h": 78,
+      "refs": [0, 3],
+      "locator": "The Way of Kings · Prologue, high table. Rhythm of War · Prologue, garden and study.",
+      "note": "The king has withdrawn and his son presides at the high table. Navani identifies Elhokar’s wife in the gardens.",
+      "at": [865, 648],
+      "generation": 1
+    },
+    {
+      "id": "aesudan",
+      "name": "Aesudan",
+      "epithet": "Elhokar’s wife",
+      "major": true,
+      "solid": false,
+      "house": "kholin",
+      "size": 18,
+      "w": 222,
+      "h": 78,
+      "refs": [3],
+      "locator": "Rhythm of War · Prologue, p. 20",
+      "note": "Navani spots her daughter-in-law by the fountains with two ardents when she expects her to be greeting guests inside.",
+      "at": [1185, 648],
+      "generation": 1
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["gavilar", "navani"],
+      "children": ["jasnah", "elhokar"],
+      "kind": "marriage",
+      "note": "Rhythm of War, Prologue · Navani calls him her husband. The feast in The Way of Kings identifies Jasnah and Elhokar.",
+      "at": [770, 295],
+      "busY": 471.5
+    },
+    {
+      "partners": ["elhokar", "aesudan"],
+      "kind": "marriage",
+      "note": "Rhythm of War, Prologue · Navani recognizes her son’s wife.",
+      "at": [1025, 648]
+    }
+  ],
+  "edges": [
+    {
+      "from": "dalinar",
+      "to": "gavilar",
+      "kind": "kin",
+      "label": "Brothers",
+      "note": "The Way of Kings, Prologue · Szeth knows Dalinar as the king’s brother."
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "Whose words?",
+      "refs": [0, 5],
+      "locator": "The Way of Kings and Wind and Truth · Prologues, courtyard",
+      "note": "The message is for Dalinar. The appeal for help goes elsewhere.",
+      "marks": [
+        { "at": [246, 90], "text": "Words for a brother", "size": 23, "italic": false },
+        { "at": [246, 127], "text": "Szeth records Gavilar’s message.", "size": 17, "italic": true },
+        { "at": [1154, 90], "text": "A plea for help", "size": 23, "italic": false },
+        { "at": [1154, 127], "text": "The Stormfather refuses.", "size": 17, "italic": true },
+        { "path": "M60 164 L682 164", "stroke": "trim", "weight": 2 },
+        { "path": "M718 164 L1340 164", "stroke": "trim", "weight": 2 },
+        {
+          "path": "M717 164 L716.7 167.3 L715.7 170.5 L714.1 173.4 L712 176 L709.4 178.1 L706.5 179.7 L703.3 180.7 L700 181 L696.7 180.7 L693.5 179.7 L690.6 178.1 L688 176 L685.9 173.4 L684.3 170.5 L683.3 167.3 L683 164 L683.3 160.7 L684.3 157.5 L685.9 154.6 L688 152 L690.6 149.9 L693.5 148.3 L696.7 147.3 L700 147 L703.3 147.3 L706.5 148.3 L709.4 149.9 L712 152 L714.1 154.6 L715.7 157.5 L716.7 160.7 Z",
+          "stroke": "trim",
+          "weight": 3,
+          "fill": "card"
+        },
+        {
+          "path": "M709 164 L708.1 167.9 L705.6 171 L702 172.8 L698 172.8 L694.4 171 L691.9 167.9 L691 164 L691.9 160.1 L694.4 157 L698 155.2 L702 155.2 L705.6 157 L708.1 160.1 Z",
+          "stroke": "pen",
+          "weight": 1,
+          "fill": "pen"
+        }
+      ]
+    },
+    {
+      "name": "The queen’s claim",
+      "refs": [3, 2],
+      "locator": "Rhythm of War · Prologue, pp. 25–27. Oathbringer · Prologue, audience.",
+      "note": "Gavilar tells Eshonai his plan in private. Even Navani must press him for answers.",
+      "marks": [
+        { "at": [275, 459], "text": "What Eshonai hears", "size": 21, "italic": false },
+        { "at": [275, 493], "text": "Gavilar wants to bring back the old gods.", "size": 18, "italic": true },
+        { "at": [1125, 459], "text": "What Navani asks", "size": 21, "italic": false },
+        { "at": [1125, 493], "text": "Who are the men in her study?", "size": 18, "italic": true }
+      ]
+    },
+    {
+      "name": "The king’s legacy",
+      "refs": [0, 1, 3],
+      "locator": "The Way of Kings · Prologue, high table. Words of Radiance · Prologue, feast doors. Rhythm of War · Prologue, pp. 26–27.",
+      "note": "Navani points to the people Gavilar leaves behind and reminds him who might write his history.",
+      "marks": [
+        { "path": "M60 786 L1340 786", "stroke": "trim", "weight": 2 },
+        { "path": "M665 815 L736 752", "stroke": "pen", "weight": 2.2 },
+        {
+          "path": "M685 797 L692 772 L712 760 L743 746 L730 777 L709 789 Z",
+          "stroke": "trim",
+          "weight": 2,
+          "fill": "card"
+        },
+        { "path": "M686 796 L730 757", "stroke": "pen", "weight": 1.4 },
+        { "at": [245, 841], "text": "Jasnah slips away", "size": 22, "italic": false },
+        { "at": [245, 882], "text": "Her appointment falls during the feast.", "size": 17, "italic": true },
+        { "at": [700, 841], "text": "A history in Navani’s hands", "size": 24, "italic": false },
+        { "at": [700, 882], "text": "She could decide what survives in writing.", "size": 18, "italic": true },
+        { "at": [1155, 841], "text": "Elhokar stays", "size": 22, "italic": false },
+        { "at": [1155, 882], "text": "He takes charge at the high table.", "size": 17, "italic": true }
+      ]
+    }
+  ]
+}

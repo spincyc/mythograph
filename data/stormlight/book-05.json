@@ -1,0 +1,52 @@
+{
+  "title": "Wind and Truth",
+  "limits": "The king’s appeal identifies his intended listener. Szeth’s account identifies the hand. Impersonation remains a reader theory. The later contest draws on excerpts and a guide.",
+  "sources": [
+    "https://bingebooks.com/book/wind-and-truth",
+    "https://reactormag.com/read-wind-and-truth-by-brandon-sanderson-preface-and-prologue/",
+    "https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prologue"
+  ],
+  "routes": [
+    {
+      "name": "Gavilar",
+      "note": "Prologue · The king takes Dalinar to the door. Later, dying, he appeals to the Stormfather as Szeth takes the sphere.",
+      "stops": ["Desk", "Door", "Courtyard"],
+      "visits": [
+        {
+          "id": "gavilar/table",
+          "place": "Desk",
+          "label": "Beside his brother",
+          "note": "Gavilar goes to the desk, leans toward Dalinar and brings up Evi.",
+          "locator": "Wind and Truth · Prologue · desk",
+          "refs": [0],
+          "links": [
+            { "label": "Beside his brother", "hash": "#stormlight-timeline?event=table" }
+          ]
+        },
+        {
+          "id": "gavilar/door",
+          "place": "Door",
+          "label": "To the door",
+          "note": "Gavilar helps his brother up and leads him to the door. He then orders a guard to make sure Dalinar gets a drink.",
+          "locator": "Wind and Truth · Prologue · Dalinar leaves",
+          "refs": [0],
+          "links": [
+            { "label": "To the door", "hash": "#stormlight-timeline?event=door" }
+          ]
+        },
+        {
+          "id": "gavilar/appeal",
+          "place": "Courtyard",
+          "label": "Gavilar’s appeal",
+          "note": "Gavilar holds the sphere out and asks the Stormfather for help. A hand takes it. The Stormfather refuses. This is the exchange Szeth described.",
+          "locator": "Wind and Truth · Prologue · dying king",
+          "refs": [1, 2],
+          "links": [
+            { "label": "Gavilar’s appeal", "hash": "#stormlight-timeline?event=appeal" }
+          ]
+        }
+      ],
+      "refs": [0, 1, 2]
+    }
+  ]
+}
