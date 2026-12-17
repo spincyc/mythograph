@@ -1,0 +1,99 @@
+{
+  "title": "Act 4",
+  "unit": "part",
+  "limits": "The voyage follows the order of events. Hamlet only tells us about the night before the sea fight in 5.2. How the courtiers sleep and where the body lies are guesses.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/5/2/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/4/6/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/4/3/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/4/7/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/4/4/",
+    "https://www.gutenberg.org/cache/epub/1524/pg1524.txt"
+  ],
+  "routes": [
+    {
+      "name": "Hamlet",
+      "major": true,
+      "tint": "#364d78",
+      "time": "5.2.15–63 · 4.6.15–28, 5.2.60–63",
+      "stops": ["Cabin at night", "The pirates"],
+      "note": "Hamlet finds the order for his execution and substitutes another. The next day the pirates take him alone.",
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "hamlet/cabin",
+          "place": "Cabin at night",
+          "label": "Hamlet takes the packet",
+          "locator": "5.2.15–63",
+          "note": "Hamlet slips out in his sea-gown and takes the packet from Rosencrantz and Guildenstern. Back in his cabin he replaces the order for his death and seals it with his father’s ring.",
+          "refs": [0]
+        },
+        {
+          "id": "hamlet/pirates",
+          "place": "The pirates",
+          "label": "One prisoner",
+          "locator": "4.6.15–28, 5.2.60–63",
+          "note": "Hamlet writes to Horatio that he boards the pirate ship just as the ships part. Rosencrantz and Guildenstern continue to England without him.",
+          "refs": [1, 0]
+        }
+      ]
+    },
+    {
+      "name": "Polonius",
+      "major": true,
+      "tint": "#846223",
+      "time": "4.3.36–43",
+      "stops": ["Under the staircase"],
+      "note": "Hamlet hides the body of Polonius. A joke about the smell sends the King’s men to the lobby stairs.",
+      "refs": [2],
+      "visits": [
+        {
+          "id": "polonius/stairs",
+          "place": "Under the staircase",
+          "label": "A smell on the stairs",
+          "locator": "4.3.36–43",
+          "note": "Hamlet says that if the body stays missing, the King will smell it on the stairs into the lobby. We never see the search end.",
+          "refs": [2]
+        }
+      ]
+    },
+    {
+      "name": "Ophelia",
+      "major": true,
+      "tint": "#765880",
+      "time": "4.7.190–208",
+      "stops": ["The willow"],
+      "note": "Gertrude tells Laertes how his sister drowns. We never see the fall.",
+      "refs": [3],
+      "visits": [
+        {
+          "id": "ophelia/willow",
+          "place": "The willow",
+          "label": "The broken branch",
+          "locator": "4.7.190–208",
+          "note": "Gertrude says Ophelia climbs a willow to hang her flowers and a bough breaks. Her dress keeps her afloat while she sings. The wet cloth pulls her under.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Fortinbras",
+      "major": false,
+      "tint": "#40746a",
+      "time": "4.4.1–23",
+      "stops": ["The plain"],
+      "note": "Fortinbras crosses Denmark with his army. The captain tells Hamlet how little the land they fight for is worth.",
+      "refs": [4, 5],
+      "visits": [
+        {
+          "id": "fortinbras/plain",
+          "place": "The plain",
+          "label": "The march through Denmark",
+          "locator": "4.4.1–23",
+          "note": "Fortinbras sends his captain to the Danish King for permission to cross. His soldiers are on their way to fight in Poland.",
+          "refs": [4, 5]
+        }
+      ]
+    }
+  ]
+}

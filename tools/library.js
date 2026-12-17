@@ -130,4 +130,11 @@ function curate({ entries: works, subjects }, worlds, { bible = false, studies =
   return { entries, ...data };
 }
 
-module.exports = { curate, destination };
+function studyAddress(work) {
+  const record = plates[work.guide];
+  if (!record) return null;
+  const [id, section] = record;
+  return "study/" + id + (section ? "?at=" + work.id : "");
+}
+
+module.exports = { curate, destination, studyAddress };

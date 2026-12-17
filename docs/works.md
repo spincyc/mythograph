@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 412 have something drawn for them in the library: 324 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 282 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 412 have something drawn for them in the library: 325 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 282 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -184,7 +184,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | Mark | Douay-Rheims Bible | [Bible](https://spincyc.github.io/mythograph/#work/bible-mar) | — | [Record](../data/works/scripture.json#L49) · [Evidence](readings/scripture.md#reading-309) · [Data](../data/bible/threads.json) |
 | Luke | Douay-Rheims Bible | [Bible](https://spincyc.github.io/mythograph/#work/bible-luk) | — | [Record](../data/works/scripture.json#L50) · [Evidence](readings/scripture.md#reading-310) · [Data](../data/bible/threads.json) |
 | John | Douay-Rheims Bible | [Bible](https://spincyc.github.io/mythograph/#work/bible-joh) | — | [Record](../data/works/scripture.json#L51) · [Evidence](readings/scripture.md#reading-311) · [Data](../data/bible/threads.json) |
-| Acts | Douay-Rheims Bible | [Bible](https://spincyc.github.io/mythograph/#work/bible-act) | — | [Record](../data/works/scripture.json#L52) · [Evidence](readings/scripture.md#reading-312) · [Data](../data/bible/threads.json) |
+| Acts | Douay-Rheims Bible | [Bible](https://spincyc.github.io/mythograph/#work/bible-act) · [Study](https://spincyc.github.io/mythograph/#study/natural-histories?at=bible-act) | — | [Record](../data/works/scripture.json#L52) · [Evidence](readings/scripture.md#reading-312) · [Data](../data/bible/threads.json) |
 | Romans | Douay-Rheims Bible | [Bible](https://spincyc.github.io/mythograph/#work/bible-rom) | — | [Record](../data/works/scripture.json#L53) · [Evidence](readings/scripture.md#reading-313) · [Data](../data/bible/threads.json) |
 | 1 Corinthians | Douay-Rheims Bible | [Bible](https://spincyc.github.io/mythograph/#work/bible-1co) | — | [Record](../data/works/scripture.json#L54) · [Evidence](readings/scripture.md#reading-314) · [Data](../data/bible/threads.json) |
 | 2 Corinthians | Douay-Rheims Bible | [Bible](https://spincyc.github.io/mythograph/#work/bible-2co) | — | [Record](../data/works/scripture.json#L55) · [Evidence](readings/scripture.md#reading-315) · [Data](../data/bible/threads.json) |
@@ -230,7 +230,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | The Aeneid | Virgil | [Atlas](https://spincyc.github.io/mythograph/#work/the-aeneid) | — | [Record](../data/works/classics.json#L4) · [Evidence](readings/classics.md#reading-238) · [Data](../data/plates/classics.json) |
 | The Divine Comedy | Dante Alighieri | [Atlas](https://spincyc.github.io/mythograph/#work/the-divine-comedy) | — | [Record](../data/works/classics.json#L5) · [Evidence](readings/classics.md#reading-239) · [Data](../data/plates/classics.json) |
 | Journey to the West | Wu Cheng'en | [Atlas](https://spincyc.github.io/mythograph/#work/journey-to-the-west) | — | [Record](../data/works/classics.json#L6) · [Evidence](readings/classics.md#reading-240) · [Data](../data/plates/classics.json) |
-| Moby-Dick | Herman Melville | [Atlas](https://spincyc.github.io/mythograph/#work/moby-dick) | — | [Record](../data/works/classics.json#L7) · [Evidence](readings/classics.md#reading-241) · [Data](../data/plates/classics.json) |
+| Moby-Dick | Herman Melville | [Atlas](https://spincyc.github.io/mythograph/#work/moby-dick) · [Study](https://spincyc.github.io/mythograph/#study/natural-histories?at=moby-dick) | — | [Record](../data/works/classics.json#L7) · [Evidence](readings/classics.md#reading-241) · [Data](../data/plates/classics.json) |
 | The Count of Monte Cristo | Alexandre Dumas | [Atlas](https://spincyc.github.io/mythograph/#work/the-count-of-monte-cristo) | — | [Record](../data/works/classics.json#L8) · [Evidence](readings/classics.md#reading-248) · [Data](../data/plates/classics.json) |
 | Dracula | Bram Stoker | [Atlas](https://spincyc.github.io/mythograph/#work/dracula) | — | [Record](../data/works/classics.json#L9) · [Evidence](readings/classics.md#reading-249) · [Data](../data/plates/classics.json) |
 | The Name of the Rose | Umberto Eco | [Atlas](https://spincyc.github.io/mythograph/#work/the-name-of-the-rose) | — | [Record](../data/works/classics.json#L10) · [Evidence](readings/classics.md#reading-250) · [Data](../data/plates/classics.json) |
@@ -816,7 +816,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Hamlet | William Shakespeare | [Study](https://spincyc.github.io/mythograph/#work/hamlet) | — | [Record](../data/works/stage.json#L3) · [Evidence](readings/stage.md#reading-559) · [Data](../data/plates/stage.json) |
+| Hamlet | William Shakespeare | [Atlas](https://spincyc.github.io/mythograph/#work/hamlet) · [Study](https://spincyc.github.io/mythograph/#study/hamlet) | — | [Record](../data/works/stage.json#L3) · [Evidence](readings/stage.md#reading-559) · [Data](../data/plates/stage.json) |
 | King Lear | William Shakespeare | — | — | [Record](../data/works/stage.json#L21) · [Evidence](readings/stage.md#reading-560) · [Data](../data/plates/stage.json) |
 | Macbeth | William Shakespeare | — | — | [Record](../data/works/stage.json#L39) · [Evidence](readings/stage.md#reading-561) · [Data](../data/plates/stage.json) |
 | The Tempest | William Shakespeare | — | — | [Record](../data/works/stage.json#L57) · [Evidence](readings/stage.md#reading-562) · [Data](../data/plates/stage.json) |

@@ -1,0 +1,129 @@
+{
+  "title": "Act 3",
+  "unit": "part",
+  "limits": "The lobby pillar is a guess. The cloth in the Queen’s room hides Polonius, and the King himself tells us how badly his prayer goes.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/2/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/3/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/4/"
+  ],
+  "routes": [
+    {
+      "name": "Hamlet",
+      "major": true,
+      "tint": "#364d78",
+      "time": "3.1.31–63, 131–145, 177–185 · 3.2.80–127, 145–156, 268–296 · 3.3.74–103 · 3.4.9–40",
+      "stops": ["The lobby", "The play", "Where the King kneels", "The Queen’s closet"],
+      "note": "While Hamlet speaks with Ophelia, two men watch him. He sets a watch on Claudius in turn and kills the wrong man behind the arras.",
+      "refs": [0, 1, 2, 3],
+      "visits": [
+        {
+          "id": "hamlet/lobby",
+          "place": "The lobby",
+          "label": "Seeing unseen",
+          "locator": "3.1.31–63, 131–145, 177–185",
+          "note": "Polonius gives Ophelia a book to read. He and Claudius withdraw to watch her meeting with Hamlet. The pillar is one place they could hide.",
+          "refs": [0]
+        },
+        {
+          "id": "hamlet/play",
+          "place": "The play",
+          "label": "Who is watching the King?",
+          "locator": "3.2.80–127, 145–156, 268–296",
+          "note": "Hamlet lies near Ophelia while Horatio watches Claudius. The silent poisoning passes without a protest. When Lucianus repeats the murder in the spoken play, Claudius stands and calls for light.",
+          "refs": [1]
+        },
+        {
+          "id": "hamlet/prayer",
+          "place": "Where the King kneels",
+          "label": "Not while he prays",
+          "locator": "3.3.74–103",
+          "note": "Hamlet finds the King alone and could kill him now. He waits, because a man killed at prayer might go to heaven. After he leaves, the King says that he could not pray at all.",
+          "refs": [2]
+        },
+        {
+          "id": "hamlet/queen",
+          "place": "The Queen’s closet",
+          "label": "Behind the arras",
+          "locator": "3.4.9–40",
+          "note": "Polonius hides behind the arras to listen. The Queen cries out and he calls for help. Hamlet runs his sword through the cloth and only then asks who it was. He hoped for the King.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "The Ghost",
+      "major": true,
+      "tint": "#3d7578",
+      "time": "3.4.117–156",
+      "stops": ["The Queen’s closet"],
+      "note": "The Ghost appears to Hamlet again. His mother thinks he imagines it.",
+      "refs": [3],
+      "visits": [
+        {
+          "id": "ghost/queen",
+          "place": "The Queen’s closet",
+          "label": "Only Hamlet sees",
+          "locator": "3.4.117–156",
+          "note": "The Ghost comes to remind Hamlet of his task. Gertrude sees nothing as it slips out of the door in the clothes his father wore in life.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Polonius",
+      "major": true,
+      "tint": "#846223",
+      "time": "3.1.31–63, 131–145, 177–185 · 3.3.29–37, 3.4.9–40",
+      "stops": ["The lobby", "The Queen’s closet"],
+      "note": "Polonius spies first with Claudius and then alone. The second time, he gives himself away by shouting.",
+      "refs": [0, 2, 3],
+      "visits": [
+        {
+          "id": "polonius/lobby",
+          "place": "The lobby",
+          "label": "Seeing unseen",
+          "locator": "3.1.31–63, 131–145, 177–185",
+          "note": "Polonius gives Ophelia a book to read. He and Claudius withdraw to watch her meeting with Hamlet. The pillar is one place they could hide.",
+          "refs": [0]
+        },
+        {
+          "id": "polonius/queen",
+          "place": "The Queen’s closet",
+          "label": "A third ear",
+          "locator": "3.3.29–37, 3.4.9–40",
+          "note": "Polonius tells Claudius that a mother might take her son’s side. Gertrude knows he is behind the arras when Hamlet enters.",
+          "refs": [2, 3]
+        }
+      ]
+    },
+    {
+      "name": "Ophelia",
+      "major": true,
+      "tint": "#765880",
+      "time": "3.1.31–63, 131–145, 177–185 · 3.2.115–127, 158–165, 290–296",
+      "stops": ["The lobby", "The play"],
+      "note": "Ophelia has a book in her hands when Hamlet comes. Later he lies at her feet for the play.",
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "ophelia/lobby",
+          "place": "The lobby",
+          "label": "Seeing unseen",
+          "locator": "3.1.31–63, 131–145, 177–185",
+          "note": "Polonius gives Ophelia a book to read. He and Claudius withdraw to watch her meeting with Hamlet. The pillar is one place they could hide.",
+          "refs": [0]
+        },
+        {
+          "id": "ophelia/play",
+          "place": "The play",
+          "label": "Ophelia watches the stage",
+          "locator": "3.2.115–127, 158–165, 290–296",
+          "note": "Ophelia asks what the silent play means. Later she is the first to say the King is getting up.",
+          "refs": [1]
+        }
+      ]
+    }
+  ]
+}

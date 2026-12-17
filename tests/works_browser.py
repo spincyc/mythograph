@@ -250,13 +250,16 @@ def check(browser, source, width):
         expect(plate.locator("#species")).to_be_in_viewport()
         visit("")
         query.fill("Hamlet")
-        get("#shelves a").first.click()
+        # The play has both a cutaway and a separate close reading.
+        study = get('#shelves a[href="#study/hamlet"]')
+        expect(get('#shelves a[href$="#elsinore"]')).to_be_visible()
+        study.click()
         expect(plate.locator("tbody button").first).to_be_visible()
         assert fragment() == "study/hamlet"
         page.go_back()
         expect(get("#workPlateDialog")).to_be_hidden()
         assert fragment() == "library?q=Hamlet"
-        expect(get("#shelves a").first).to_be_focused()
+        expect(study).to_be_focused()
 
         # Search finds figures and studies, and offers nothing that is not there.
         page.keyboard.press("Control+k")
@@ -315,9 +318,13 @@ def check(browser, source, width):
             expect(reader).to_be_hidden()
             assert fragment() == "", old
         # The same journeys work without loading the page again.
+        page.evaluate("location.hash = '#work/tale-of-genji'")
+        expect(notice).to_contain_text("The Tale of Genji")
         page.evaluate("location.hash = '#work/the-moonstone'")
-        expect(notice).to_contain_text("The Moonstone")
+        page.wait_for_function("() => _MR.data?.id === 'the-moonstone' && location.hash === '#the-moonstone'")
         page.evaluate("location.hash = '#work/hamlet'")
+        page.wait_for_function("() => _MR.data?.id === 'elsinore' && location.hash === '#elsinore'")
+        page.evaluate("location.hash = '#study/hamlet'")
         expect(plate.locator("h1")).to_be_visible()
         assert not errors, errors
         if site:

@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { compile } = require("./data");
 const { shelfCounts } = require("./inventory");
-const { destination } = require("./library");
+const { destination, studyAddress } = require("./library");
 const { figures } = require("./volume-plates");
 const { plan } = require("./export");
 const { collection } = require("./bible");
@@ -199,6 +199,8 @@ function directory(works) {
       let open = kind ? `[${shown[kind]}](${reader}work/${w.id})` : "—";
       // Earlier addresses for figures still open the figure. Link its map separately.
       if (kind === "figure" && w.sheet) open += ` · [Atlas](${reader}${w.sheet})`;
+      const study = studyAddress(w);
+      if (study && kind !== "study") open += ` · [Study](${reader}${study})`;
       const basis = { register: "Records", notice: "Notices" }[w.basis] || "—";
       const data = [w.bible ? "bible/threads.json" : "plates/" + id + ".json", ...[figures.get(w.id) || []].flat().map(f => "figures/" + f.file)];
       const sources = [`[Record](../${file}#L${records.get(w.id)})`,

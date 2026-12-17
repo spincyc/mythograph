@@ -1,0 +1,103 @@
+{
+  "title": "Act 1",
+  "unit": "part",
+  "limits": "The watches share one platform. The Ghost tells the orchard story, and Horatio only imagines the danger of the cliff.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/2/",
+    "https://www.gutenberg.org/cache/epub/1524/pg1524.txt",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/1/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/4/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/5/"
+  ],
+  "routes": [
+    {
+      "name": "Hamlet",
+      "major": true,
+      "tint": "#364d78",
+      "time": "1.2.1–132 · 1.1.1–57, 1.2.240–249, 1.4.62–96 · 1.5.160–182",
+      "stops": ["Room of state", "The platform", "Foot of the tower"],
+      "note": "Hamlet leaves the court to see what walks on the battlements. When his friends catch up with him, he makes them swear to keep the secret.",
+      "refs": [0, 1, 2, 3, 4],
+      "visits": [
+        {
+          "id": "hamlet/state",
+          "place": "Room of state",
+          "label": "A son in mourning",
+          "locator": "1.2.1–132",
+          "note": "Claudius marries his brother’s widow, Gertrude. Hamlet still wears black, and his mother asks him to give up his plan to return to Wittenberg.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "hamlet/platform",
+          "place": "The platform",
+          "label": "The platform, after midnight",
+          "locator": "1.1.1–57, 1.2.240–249, 1.4.62–96",
+          "note": "Barnardo and Marcellus show Horatio an armed figure with its visor up. On the next watch it beckons to Hamlet. Horatio tries to hold him back from the cliff he fears.",
+          "refs": [2, 0, 3]
+        },
+        {
+          "id": "hamlet/tower",
+          "place": "Foot of the tower",
+          "label": "Hands on the sword",
+          "locator": "1.5.160–182",
+          "note": "Hamlet gives his friends the words of the oath. He makes Horatio and Marcellus put their hands on his sword and promise silence.",
+          "refs": [4]
+        }
+      ]
+    },
+    {
+      "name": "The Ghost",
+      "major": true,
+      "tint": "#3d7578",
+      "time": "1.5.42–48, 66–80 · 1.1.1–57, 1.2.240–249, 1.4.62–96 · 1.5.168–203",
+      "stops": ["The orchard", "The platform", "Under the floor"],
+      "note": "The Ghost claims to be the murdered king. First the watch can see it, then the men hear its voice beneath them.",
+      "refs": [4, 2, 0, 3],
+      "visits": [
+        {
+          "id": "ghost/orchard",
+          "place": "The orchard",
+          "label": "An afternoon sleep",
+          "locator": "1.5.42–48, 66–80",
+          "note": "The Ghost says Claudius crept up on his sleeping brother and poured poison into his ears. Everyone has heard that a snake killed the King.",
+          "refs": [4]
+        },
+        {
+          "id": "ghost/platform",
+          "place": "The platform",
+          "label": "The platform, after midnight",
+          "locator": "1.1.1–57, 1.2.240–249, 1.4.62–96",
+          "note": "Barnardo and Marcellus show Horatio an armed figure with its visor up. On the next watch it beckons to Hamlet. Horatio tries to hold him back from the cliff he fears.",
+          "refs": [2, 0, 3]
+        },
+        {
+          "id": "ghost/floor",
+          "place": "Under the floor",
+          "label": "A voice below",
+          "locator": "1.5.168–203",
+          "note": "The Ghost calls for the oath from under the stage. Each time the three friends move, the voice follows. Only Hamlet answers it.",
+          "refs": [4]
+        }
+      ]
+    },
+    {
+      "name": "Polonius",
+      "major": true,
+      "tint": "#846223",
+      "time": "1.2.1–132",
+      "stops": ["Room of state"],
+      "note": "Polonius gives Laertes leave to return to France. His son’s life there will trouble him.",
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "polonius/state",
+          "place": "Room of state",
+          "label": "A son in mourning",
+          "locator": "1.2.1–132",
+          "note": "Claudius marries his brother’s widow, Gertrude. Hamlet still wears black, and his mother asks him to give up his plan to return to Wittenberg.",
+          "refs": [0, 1]
+        }
+      ]
+    }
+  ]
+}

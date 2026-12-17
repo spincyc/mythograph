@@ -154,7 +154,8 @@ test("--work builds one work with what was drawn for it, and refuses a work with
   assert.deepEqual([bible.worlds, bible.bible, bible.comparisons], [[], true, false]);
   assert.deepEqual(bible.offered.links.works, { "bible-tob": { bible: "TOB" } });
   const play = select("hamlet");
-  assert.ok(!play.worlds.length && !play.bible && !play.tours);
+  assert.deepEqual(play.worlds.map(w => w.id), ["elsinore"]);
+  assert.ok(!play.bible && !play.tours);
   assert.deepEqual(Object.keys(play.offered.studies), ["hamlet"]);
   // In single-work builds these works keep their existing figures alongside the new maps.
   for (const [id, figure, sheet] of [

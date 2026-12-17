@@ -1,0 +1,115 @@
+{
+  "title": "Act 5",
+  "unit": "part",
+  "limits": "The hall joins the duel and the arrival of Fortinbras. The poison links the last act to two earlier scenes of murder, one reported and one performed.",
+  "sources": [
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/5/1/",
+    "https://www.gutenberg.org/cache/epub/1524/pg1524.txt",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/5/2/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/5/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/2/",
+    "https://www.folger.edu/explore/shakespeares-works/hamlet/read/4/7/"
+  ],
+  "routes": [
+    {
+      "name": "Hamlet",
+      "major": true,
+      "tint": "#364d78",
+      "time": "5.1.76–99, 178–191, 224–254 · 5.2.238–398",
+      "stops": ["The churchyard", "The great hall"],
+      "note": "Hamlet learns of Ophelia’s death at the grave. Back at court he accepts the wager on his skill with a foil.",
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "hamlet/grave",
+          "place": "The churchyard",
+          "label": "The jester and the funeral",
+          "locator": "5.1.76–99, 178–191, 224–254",
+          "note": "The gravedigger names Yorick, the jester who used to carry Hamlet on his back. Hamlet and Horatio crouch aside as a funeral approaches. Hamlet has yet to learn whose grave this is.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "hamlet/hall",
+          "place": "The great hall",
+          "label": "The cup",
+          "locator": "5.2.238–398",
+          "note": "Osric judges the match as Gertrude drinks from the cup meant for Hamlet. Laertes wounds Hamlet and they exchange swords. Gertrude, Claudius, Laertes and Hamlet all die here.",
+          "refs": [2, 1]
+        }
+      ]
+    },
+    {
+      "name": "Ophelia",
+      "major": true,
+      "tint": "#765880",
+      "time": "5.1.224–262",
+      "stops": ["The churchyard"],
+      "note": "The funeral party carries Ophelia to the churchyard. Gertrude scatters flowers for the woman she hoped would marry Hamlet.",
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "ophelia/grave",
+          "place": "The churchyard",
+          "label": "A curtailed burial",
+          "locator": "5.1.224–262",
+          "note": "The priest stops short of the full rites because he doubts how Ophelia died. Laertes leaps into his sister’s grave.",
+          "refs": [0, 1]
+        }
+      ]
+    },
+    {
+      "name": "The poison",
+      "major": true,
+      "tint": "#5c4183",
+      "time": "1.5.42–48, 66–80 · 3.2.145–156, 268–296 · 4.7.157–185, 5.2.289–364",
+      "stops": ["The orchard", "The play", "The great hall"],
+      "note": "The Ghost describes a murder, and the players act it out. In the last scene the poison is hidden twice, on the sword and in the cup.",
+      "refs": [3, 4, 5, 2, 1],
+      "visits": [
+        {
+          "id": "poison/orchard",
+          "place": "The orchard",
+          "label": "An afternoon sleep",
+          "locator": "1.5.42–48, 66–80",
+          "note": "The Ghost says Claudius crept up on his sleeping brother and poured poison into his ears. Everyone has heard that a snake killed the King.",
+          "refs": [3]
+        },
+        {
+          "id": "poison/play",
+          "place": "The play",
+          "label": "An ear on stage",
+          "locator": "3.2.145–156, 268–296",
+          "note": "Twice the players pour poison into a sleeper’s ears. Before the second poisoning Hamlet names the killer as the king’s nephew.",
+          "refs": [4]
+        },
+        {
+          "id": "poison/hall",
+          "place": "The great hall",
+          "label": "The point and the cup",
+          "locator": "4.7.157–185, 5.2.289–364",
+          "note": "Laertes has poisoned the point of his sword and Claudius has prepared a second trap in the cup. Hamlet wounds the King with the poisoned blade and makes him drink.",
+          "refs": [5, 2, 1]
+        }
+      ]
+    },
+    {
+      "name": "Fortinbras",
+      "major": false,
+      "tint": "#40746a",
+      "time": "5.2.399–417",
+      "stops": ["The hall door"],
+      "note": "Fortinbras returns from Poland to a court full of bodies. He orders soldiers to carry Hamlet away.",
+      "refs": [2],
+      "visits": [
+        {
+          "id": "fortinbras/door",
+          "place": "The hall door",
+          "label": "News from England",
+          "locator": "5.2.399–417",
+          "note": "Fortinbras enters to the sound of a drum. The English ambassadors arrive too late to tell the King that Rosencrantz and Guildenstern are dead.",
+          "refs": [2]
+        }
+      ]
+    }
+  ]
+}

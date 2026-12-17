@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 412 have something drawn for them in the library: 324 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 282 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 412 have something drawn for them in the library: 325 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 282 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -46,7 +46,7 @@ Try these paths in a [complete build from this checkout](#build-your-own-atlas).
 
 Choose **Studies** in the library to follow the same person through different names in *Malazan*, separate the words of a book from the copy that travels in *Dark*, or trace eight recurring words in Psalm 118. The [eight studies and findings](docs/visual-studies.md) include a movable engraving, an exchange of letters and a score for the punctuation of *Ulysses*. Each study works offline. Search for *Who wrote the book?* to open the *Dark* essay directly.
 
-Four more studies read a particular work. Compare the distances reported in [Mandeville](https://spincyc.github.io/mythograph/#work/travels-of-mandeville), watch the audience in [*Hamlet*](https://spincyc.github.io/mythograph/#work/hamlet), listen through the closed door in [*The Story of an Hour*](https://spincyc.github.io/mythograph/#work/story-of-an-hour) or compare natural histories starting with [*Children of Time*](https://spincyc.github.io/mythograph/#work/children-of-time).
+Four more studies read a particular work. Compare the distances reported in [Mandeville](https://spincyc.github.io/mythograph/#work/travels-of-mandeville), watch the audience in [*Hamlet*](https://spincyc.github.io/mythograph/#study/hamlet), listen through the closed door in [*The Story of an Hour*](https://spincyc.github.io/mythograph/#work/story-of-an-hour) or compare natural histories starting with [*Children of Time*](https://spincyc.github.io/mythograph/#work/children-of-time).
 
 ## Douay-Rheims Bible
 
@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **100 literary and screen collections** contain **275 sheets** with 1,768 named regions and zones. Explore the 119 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 70 analytical diagrams](docs/representations.md).
+The **101 literary and screen collections** contain **276 sheets** with 1,775 named regions and zones. Explore the 120 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 70 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **376 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 786 local records, including 452 geographical selections, 300 timeline selections, 28 genealogy guides and 6 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **381 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 791 local records, including 457 geographical selections, 300 timeline selections, 28 genealogy guides and 6 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -189,7 +189,8 @@ The atlas sheets contain **376 distinct selections** across books, parts, season
 | [Twin Peaks](data/twin-peaks/map.json) | Land | 4 | 7 | 17 | 0 | 1 | 75 |
 | [Ficciones · Labyrinths](data/borges-labyrinths/map.json) | Elevation | 2 | 8 | 20 | 0 | 0 | 87 |
 | [The Wire · Baltimore](data/wire-baltimore/map.json) | Urban Survey | 5 | 6 | 20 | 0 | 9 | 81 |
-| **Total** |  | **452** | **1,065** | **8,979** | **1,558** | **1,887** | **30,489** |
+| [Hamlet · Seeing, Unseen](data/elsinore/map.json) | Elevation | 5 | 7 | 18 | 0 | 10 | 78 |
+| **Total** |  | **457** | **1,072** | **8,997** | **1,558** | **1,897** | **30,567** |
 
 <!-- /guide -->
 
