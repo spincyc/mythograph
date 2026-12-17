@@ -1,4 +1,4 @@
-// node tools/generators/library-trilogy.js [data/library-trilogy[-timeline|-kin|-witnesses]]
+// node tools/generators/library-trilogy.js [data/library-trilogy[-timeline|-kin|-witnesses|-missing-pages]]
 const fs = require("node:fs");
 const path = require("node:path");
 const { group, line, shape, box, arc, arrow, ring, rough, ribbon, smooth, times, hachures, strata } = require("../kit/shapes");
@@ -570,4 +570,117 @@ function witnesses() {
     { chart: "diagram", archetype: "board", cartouche: [213, 104], subtitle: "Three readers and their limits", spec });
 }
 
-for (const make of [land, timeline, family, witnesses]) write(make());
+// A single scene in Overdue. The throw belongs to Sarah’s mime, so only
+// its broken arc reaches the key. The cat’s pursuit has a solid line.
+function missingPages() {
+  const { turned, round } = require("../kit/shapes");
+  const title = "Missing Pages", sources = ["https://read.amazon.com/kp/embed?asin=B0DNZM5TL3"];
+  const spec = [];
+  const add = m => spec.push({ ...m, books: [title] });
+  const sight = (id, range, note) => ({ id, note, locator: "Overdue · Kindle sample, locations " + range, refs: [0] });
+  const text = (x, y, text, size, style = "caption", tint = "ink") =>
+    add({ mark: "text", at: [x, y], text, size, style, tint });
+  const card = (x, y, title, tint, evidence, w = 304) =>
+    add({ mark: "card", box: [x - w / 2, y - 31, w, 62], title, size: 41, tint, shape: "plain", ...evidence });
+  function draw(points, tint, weight, fill, more) {
+    if (fill) points = [...points, points[0]];
+    add({ mark: "shape", points: points.map(p => p.map(round)), tint, weight, fill, ...more });
+  }
+  const curve = (points, tint, weight) => draw(smooth(points), tint, weight);
+  text(870, 92, "Is Wentworth just watching dust?", 58, "title");
+  text(870, 147, "In Overdue, Marie addresses her dead twin.", 31);
+  card(226, 254, "Marie", "ink", sight("marie", "169–187",
+    "At Blackponds, Marie reminds her twin that she is dead. When Sarah points to Wentworth watching them, Marie says the cat is staring at specks of dust."));
+  text(226, 311, "She blames drifting dust.", 29);
+  card(666, 254, "Sarah", "red", sight("sarah", "169–200",
+    "Sarah thinks Wentworth can see her. When Marie insists on silence, Sarah pretends to seal her lips and lock them shut."));
+  text(666, 311, "She mimes locking her lips.", 29);
+  [[86, 331, 4], [165, 374, 6], [244, 341, 5], [290, 386, 3], [328, 345, 4], [390, 373, 6], [462, 336, 3]]
+    .forEach(([x, y, r]) => draw(ring(x, y, r), "gold", 2, "gold"));
+
+  // Raised tail, far paws, then the near side. Rounded outlines allow
+  // the spine, shoulders and hocks to follow one another in the leap.
+  const fur = (points, fill = "teal", more) => draw(smooth(points, 7, true), "ink", 5, fill, more);
+  fur([[362, 452], [288, 453], [175, 401], [107, 399], [71, 426], [72, 454], [94, 457],
+    [126, 437], [173, 443], [279, 498], [356, 501]]);
+  fur([[389, 502], [342, 551], [237, 574], [203, 565], [184, 542], [160, 542], [159, 559],
+    [216, 604], [245, 610], [363, 590], [459, 550]], "ink");
+  fur([[742, 500], [830, 515], [915, 518], [1009, 480], [1030, 485], [1032, 503],
+    [1010, 519], [928, 566], [788, 579]], "ink");
+  fur([[306, 471], [350, 423], [459, 397], [640, 408], [734, 397], [792, 359],
+    [838, 358], [886, 375], [908, 400], [944, 404], [944, 426], [919, 451], [879, 458],
+    [850, 486], [909, 472], [1001, 441], [1037, 447], [1041, 463], [1023, 477],
+    [934, 514], [824, 559], [749, 562], [614, 560], [510, 547], [458, 566],
+    [407, 569], [351, 619], [320, 656], [295, 655], [286, 644], [313, 616], [339, 561],
+    [311, 525]], "teal", { name: "Wentworth in pursuit", ...sight("wentworth", "187–200",
+      "Wentworth runs into the aisles after the key. The story gives the cat a very definite quarry even though Sarah threw nothing solid.") });
+  // The nearer ear folds over the outline of the head.
+  draw([[775, 379], [740, 336], [822, 355], [842, 380]], "ink", 5, "teal");
+  draw([[783, 368], [765, 348], [807, 362]], "ink", 3, "rose");
+  draw([[832, 357], [850, 324], [862, 365]], "ink", 5, "teal");
+  draw([[861, 395], [873, 383], [894, 388], [878, 404]], "ink", 4, "gold");
+  draw(ring(881, 392, 3, 7), "ink", 3, "ink");
+  draw([[927, 403], [949, 401], [946, 417]], "red", 4, "red");
+  for (let i = 0; i < 3; i++) {
+    curve([[906, 421 + 4 * i], [943, 417 + i * 8], [984, 399 + i * 15]], "ink", 2.2);
+    const x = 438 + 59 * i, y = 401 + i * 2;
+    draw(ribbon(smooth([[x, y], [x + 23, 438], [x + 15, 479 - i * 7]]), 20, 1), "teal", 2.5, "teal");
+    curve([[x + 19, y + 5], [x + 33, 426], [x + 35, 441]], "teal", 2.5);
+    curve([[1001 + 8 * i, 442 + i * 2], [1007 + 8 * i, 448 + i * 2], [1007 + 8 * i, 455 + i * 2]], "ink", 2);
+    curve([[137 + 25 * i, 396 + i * 5], [129 + 25 * i, 420 + i * 4], [136 + 25 * i, 436 + i * 5]], "teal", 5);
+  }
+  curve([[940, 419], [932, 432], [912, 440], [906, 436]], "ink", 3);
+  curve([[795, 408], [784, 425], [798, 419], [789, 442], [809, 431]], "teal", 3);
+  curve([[653, 419], [630, 440], [645, 436], [625, 459]], "teal", 3);
+  curve([[340, 452], [377, 436], [397, 438]], "teal", 5);
+  curve([[336, 463], [353, 454], [371, 453]], "teal", 3);
+  curve([[408, 569], [453, 509], [412, 469], [358, 468]], "ink", 4);
+  curve([[846, 488], [797, 518], [758, 522]], "ink", 4);
+  curve([[790, 394], [765, 419], [760, 465]], "teal", 6);
+  curve([[768, 397], [744, 423], [739, 449]], "teal", 4);
+  text(690, 637, "Wentworth gives chase.", 39, "title", "teal");
+
+  const turn = points => turned(points, -12, 1145, 404);
+  draw(turn([...arc(1145, 404, 44, 44, 17, 343, 36), [1321, 391], [1321, 454],
+    [1294, 454], [1294, 426], [1262, 426], [1262, 442], [1235, 442], [1235, 417]]), "red", 5, "gold",
+    { name: "An imaginary key", line: "dashed", ...sight("key", "187–200",
+      "Wentworth chases Sarah’s imaginary key into the aisles.") });
+  draw(turn(ring(1145, 404, 22, 22, 26)), "red", 4, "paper", { line: "dashed" });
+  text(1197, 538, "An imaginary key", 31, "label", "red");
+  add({ mark: "link", name: "The toss", from: "sarah", to: "key", via: [[958, 226]], bend: "arc",
+    arrow: "end", tint: "red", line: "dashed", weight: 4, ...sight("toss", "187–200",
+      "The broken arc traces a gesture. There is no metal key to follow through the air.") });
+  add({ mark: "link", name: "After the key", from: "wentworth", to: "key", arrow: "end", tint: "teal", weight: 5,
+    ...sight("chase", "187–200", "The chase follows the throw. Dust could account for a stare. Why would it send Wentworth racing after Sarah’s gesture?") });
+
+  // A book ledge sets off the second encounter at the till.
+  for (const side of [0, 1]) {
+    let inset = 75;
+    [92, 109, 83, 75, 98].forEach((h, i) => {
+      const w = [30, 23, 38, 28, 22][i], x = side ? 1400 - inset - w : inset;
+      const tint = ["teal", "ink", "red", "gold", "ink"][i];
+      draw(box(x, 674 - h, w, h), "ink", 2, tint);
+      for (const y of [684 - h, 691 - h, 660]) draw([[x + 3, y], [x + w - 3, y]], tint, 3);
+      inset += w + 3;
+    });
+  }
+  draw(box(60, 675, 1280, 12), "ink", 3, "gold");
+  text(700, 740, "A visitor at the counter", 22, "heading", "red");
+  card(230, 807, "A purr", "teal", sight("purr", "200–215",
+    "Wentworth springs onto the counter. Marie warns the stranger that the cat bites. A rumble she takes for machinery outside turns out to be Wentworth purring."));
+  text(230, 873, "Marie had expected a bite.", 29);
+  card(700, 807, "A nod", "red", sight("nod", "200–215",
+    "The stranger greets Wentworth by name and seems to nod toward Sarah. Marie dismisses the idea. His knowledge of the cat is clearer than his view of her sister."));
+  text(700, 873, "Is it meant for Sarah?", 29);
+  card(1170, 807, "Into the aisles", "teal", sight("follow", "215–244",
+    "The visitor introduces himself as Yute. A friend asked to meet him here, though he cannot say why. He heads into the aisles with Wentworth following."));
+  text(1170, 873, "The cat follows Yute.", 29);
+  const limits = "The Kindle sample ends in Overdue. Sarah’s key is imaginary. The passage leaves open whether Yute sees her.";
+  return { id: companion + "-missing-pages", companion, title, name: "A key made of air", category: "Fantasy",
+    author: "Mark Lawrence", sources, preview: [0, 0, 1400, 960],
+    note: "In the opening of Overdue, Marie and Sarah disagree about what has caught Wentworth’s eye. Follow the broken arc of Sarah’s gesture and the solid arrow of the chase. At the counter, listen for a purr and watch for a much less certain greeting.",
+    geography: { chart: "diagram", archetype: "board", cartouche: [216, 112], subtitle: "Overdue · Kindle sample", spec },
+    books: [{ title, sources, limits, routes: [] }] };
+}
+
+for (const make of [land, timeline, family, witnesses, missingPages]) write(make());

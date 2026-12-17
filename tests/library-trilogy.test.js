@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { test } = require("node:test");
+const { describe, test } = require("node:test");
 const { plate } = require("../atlas/cartography");
 const { renderThumbSVG, plateLimit } = require("../tools/build");
 const [map, time, kin, board] = require("./companion")(
@@ -118,4 +118,37 @@ test("All three novels have sourced selections and every companion target resolv
     }
     for (const e of beats) assert.deepEqual(e.books, [w.books[w.geography.eras.findIndex(r => r.id === e.era)].title]);
   }
+});
+
+describe("Missing Pages · Overdue", () => {
+  const [pages] = require("./companion")("library-trilogy", "library-trilogy-missing-pages");
+  const { checkRoute, loadReader } = require("./reader-route");
+  const scene = index(pages.geography.spec);
+
+  test("Only Sarah’s throw is imaginary. Wentworth follows the gesture.", () => {
+    const { toss, chase, key, marie, nod } = scene;
+    assert.deepEqual([toss.from, toss.to, toss.line], ["sarah", "key", "dashed"]);
+    assert.deepEqual([chase.from, chase.to, chase.line ?? "solid"], ["wentworth", "key", "solid"]);
+    assert.match(marie.note, /dust/);
+    assert.match(key.locator, /Overdue .*187–200/);
+    assert.match(key.note, /Wentworth chases.*imaginary/);
+    assert.match(nod.note, /seems to nod/);
+    assert.match(scene.follow.note, /Yute.*Wentworth following/);
+  });
+
+  test("The key opens on the two actions in the Kindle sample", () => {
+    checkRoute(loadReader(), pages, "#library-trilogy-missing-pages?item=key", "key");
+    assert.deepEqual(pages.books.map(b => b.title), ["Missing Pages"]);
+    assert.match(pages.books[0].limits, /ends in Overdue/);
+    for (const mark of Object.values(scene)) {
+      assert.match(mark.locator, /^Overdue · Kindle sample, locations \d+–\d+$/);
+      assert.match(pages.geography.sources[mark.refs[0]], /asin=B0DNZM5TL3$/);
+    }
+    for (const style of Object.keys(pages.styles)) {
+      const drawing = plate({ ...pages, assets: { font: "" } }, style, { dynamicView: { focusId: "key" } });
+      const hits = index(drawing.geom.hits);
+      assert.deepEqual(Object.keys(hits).sort(), Object.keys(scene).sort());
+      assert.deepEqual(hits.key.relatedIds.toSorted(), ["chase", "sarah", "toss", "wentworth"]);
+    }
+  });
 });
