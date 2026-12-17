@@ -1,0 +1,367 @@
+{
+  "title": "The Nibelungenlied",
+  "sources": ["https://www.gutenberg.org/cache/epub/1151/pg1151.txt", "https://www.gutenberg.org/cache/epub/7321/pg7321.txt"],
+  "limits": "Adventure numbers follow Daniel B. Shumway’s 1909 translation. G. H. Needler counts the company in stanza 1507 and the dead at the lodging in 1936. In XXXII twelve knights die with the squires. Hagen kills Ortlieb and Dietrich leads Etzel and Kriemhild out in XXXIII. In XXXIV the men throw seven thousand Huns down the stairs, some still alive. The fire comes in XXXVI, the last shield in XXXVII and the last deaths in XXXIX.",
+  "routes": [
+    {
+      "name": "The Burgundians",
+      "major": true,
+      "members": [],
+      "time": "Adv. XXV–XXXIX",
+      "note": "Gunther and his brothers ride east to dine with their sister. They learn at the Danube that the king’s chaplain alone will come home.",
+      "refs": [0, 1],
+      "stops": [
+        "Worms", "Swanfield", "Moering", "Gelfrat’s attack", "Passau", "Rudeger’s border", "Bechelaren",
+        "Etzelburg", "The hall"
+      ],
+      "visits": [
+        {
+          "id": "ride/worms",
+          "place": "Worms",
+          "label": "The company assembles",
+          "locator": "Adv. XXV · departure, note 1",
+          "note": "At Worms the kings muster 1,060 knights. Shumway calls the other 9,000 footmen and thinks a later hand added them. Needler calls them squires.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "ride/main",
+          "place": "Swanfield",
+          "label": "Hagen leads the way",
+          "locator": "Adv. XXV · notes 2–3",
+          "note": "They head for the Main through Eastern Frankland, then ride towards Swanfield. On the twelfth morning the Danube blocks their way.",
+          "refs": [0]
+        },
+        {
+          "id": "ride/crossing",
+          "place": "Moering",
+          "label": "The stolen clothes",
+          "locator": "Adv. XXV · spring",
+          "note": "Hagen takes the water-women’s clothes. Hadburg lies to get them back, but Siegelind warns that only the priest will return.",
+          "refs": [0]
+        },
+        {
+          "id": "ride/night",
+          "place": "Gelfrat’s attack",
+          "label": "A fight in the dark",
+          "locator": "Adv. XXVI · the rear guard",
+          "note": "Gelfrat and Else ride after the men who have killed their ferryman. Dankwart kills Gelfrat and four Burgundians fall. Only at dawn does Gunther notice the blood.",
+          "refs": [0]
+        },
+        {
+          "id": "ride/passau",
+          "place": "Passau",
+          "label": "No room in town",
+          "locator": "Adv. XXVI · Pilgrim’s welcome",
+          "note": "Bishop Pilgrim welcomes his nephews at Passau. There are too many guests to lodge in town, so they pitch tents across the river.",
+          "refs": [0]
+        },
+        {
+          "id": "ride/eckewart",
+          "place": "Rudeger’s border",
+          "label": "A sleeping guard",
+          "locator": "Adv. XXVI · the marches",
+          "note": "Hagen takes Eckewart’s sword while he sleeps. He returns it and sends him ahead to find them a host.",
+          "refs": [0]
+        },
+        {
+          "id": "ride/gifts",
+          "place": "Bechelaren",
+          "label": "Gifts at Bechelaren",
+          "locator": "Adv. XXVII · betrothal and departure",
+          "note": "Rudeger feeds them all and promises his daughter to Giselher. He gives Gernot a sword and Gotelind gives Hagen a shield. Later Gernot and Rudeger kill each other.",
+          "refs": [0]
+        },
+        {
+          "id": "ride/arrival",
+          "place": "Etzelburg",
+          "label": "A warning from Dietrich",
+          "locator": "Adv. XXVIII · outside the castle",
+          "note": "Dietrich rides out to meet the Burgundians. He tells them Kriemhild still mourns Siegfried.",
+          "refs": [0]
+        },
+        {
+          "id": "ride/hall",
+          "place": "The hall",
+          "label": "Six hundred at dawn",
+          "locator": "Adv. XXXII–XXXVIII · lodging, feast and fire",
+          "note": "Dankwart alone escapes the squires’ lodging. Six hundred survive the fire, but only Gunther and Hagen live through the next fights. Hagen spares Rudeger for giving him his shield.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "The chaplain",
+      "major": true,
+      "time": "Adv. XXV",
+      "note": "Hagen kills the ferryman and mends a broken oar with his shield strap. He gets everyone across the Danube except the chaplain, who walks back to the Rhine alone.",
+      "refs": [0],
+      "stops": ["Worms", "Moering", "Worms"],
+      "visits": [
+        {
+          "id": "priest/departure",
+          "place": "Worms",
+          "label": "The king’s priest",
+          "locator": "Adv. XXV · the royal party",
+          "note": "The chaplain leaves the Rhine with Gunther. The water-women name him alone as the man who will return.",
+          "refs": [0]
+        },
+        {
+          "id": "priest/river",
+          "place": "Moering",
+          "label": "Overboard",
+          "locator": "Adv. XXV · the last crossing",
+          "note": "Hagen throws the chaplain overboard to prove the water-women wrong. The priest cannot swim, yet reaches the bank they left. Hagen breaks up the boat.",
+          "refs": [0]
+        },
+        {
+          "id": "priest/home",
+          "place": "Worms",
+          "label": "On foot",
+          "locator": "Adv. XXV · the return",
+          "note": "The priest shakes the water out of his robe. He must walk back to the Rhine, where Worms stands for home.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Kriemhild",
+      "major": true,
+      "time": "Adv. XX–XXII",
+      "note": "Long before her brothers ride to Etzel’s court, the widowed Kriemhild takes the same road past Passau and Bechelaren. She rides on to Vienna for her second wedding.",
+      "refs": [0],
+      "stops": [
+        "Worms", "Vergen", "Passau", "Bechelaren", "Medelick", "Mautern", "Tulna", "Vienna", "Heimburg",
+        "Misenburg", "Etzelburg"
+      ],
+      "visits": [
+        {
+          "id": "bride/worms",
+          "place": "Worms",
+          "label": "Rudeger’s promise",
+          "locator": "Adv. XX · the oath",
+          "note": "Rudeger swears to serve Kriemhild. She thinks of what she could do with Etzel’s help and agrees to marry him.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/vergen",
+          "place": "Vergen",
+          "label": "Her brothers turn back",
+          "locator": "Adv. XXI · note 1",
+          "note": "Gernot and Giselher part from Kriemhild here at Pförring. Giselher promises to come if his sister calls.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/passau",
+          "place": "Passau",
+          "label": "Where the Inn joins the Danube",
+          "locator": "Adv. XXI · the bishop",
+          "note": "Bishop Pilgrim greets his niece before they enter Passau. This time there are rooms ready for the guests.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/bechelaren",
+          "place": "Bechelaren",
+          "label": "Open gates",
+          "locator": "Adv. XXI · the castle",
+          "note": "At Bechelaren, now Pöchlarn, Gotelind and her daughter welcome Kriemhild. They sit in a great hall above the Danube.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/medelick",
+          "place": "Medelick",
+          "label": "Wine in gold cups",
+          "locator": "Adv. XXI · note 8",
+          "note": "People from Medelick bring wine to the travellers on the highway. Melk marks the meeting, though the poem never takes them inside the town.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/mautern",
+          "place": "Mautern",
+          "label": "Astolt shows the way",
+          "locator": "Adv. XXI · notes 9–12",
+          "note": "Astolt shows them the way to Mautern. Beyond it they reach the Traisem, where the manuscripts disagree about the name of the castle.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/tulna",
+          "place": "Tulna",
+          "label": "The wedding party",
+          "locator": "Adv. XXII · approach to Vienna",
+          "note": "Etzel meets his bride on the way. They ride from Tulna, now Tulln, to Vienna.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/vienna",
+          "place": "Vienna",
+          "label": "Seventeen days",
+          "locator": "Adv. XXII · Whitsuntide",
+          "note": "Etzel and Kriemhild celebrate their wedding for seventeen days. She remembers her life with Siegfried and hides her tears.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/heimburg",
+          "place": "Heimburg",
+          "label": "The eighteenth morning",
+          "locator": "Adv. XXII · note 11",
+          "note": "They ride out of Vienna on the eighteenth morning. The party spends the night at Heimburg, now Hainburg.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/misenburg",
+          "place": "Misenburg",
+          "label": "Tents afloat",
+          "locator": "Adv. XXII · note 12",
+          "note": "They board ships at Misenburg, now part of Mosonmagyaróvár. They lash the ships together and pitch tents on them.",
+          "refs": [0]
+        },
+        {
+          "id": "bride/court",
+          "place": "Etzelburg",
+          "label": "Helca’s household",
+          "locator": "Adv. XXII · note 13",
+          "note": "Helca’s former attendants now serve Kriemhild. The old poems give Etzelburg no fixed site, so Gran stands for it here.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Siegfried",
+      "time": "Adv. II–XVII",
+      "note": "Siegfried helps Gunther win Brunhild, then takes Kriemhild home. Their next visit to Worms costs him his life.",
+      "refs": [0],
+      "stops": ["Xanten", "Worms", "Isenland", "Worms", "Xanten", "Worms", "The spring under the linden", "Worms"],
+      "visits": [
+        {
+          "id": "siegfried/xanten",
+          "place": "Xanten",
+          "label": "The castle on the Rhine",
+          "locator": "Adv. II · Siegfried’s youth",
+          "note": "Siegfried grows up in the great castle of Xanten. His parents are Siegmund and Siegelind.",
+          "refs": [0]
+        },
+        {
+          "id": "siegfried/arrival",
+          "place": "Worms",
+          "label": "A stranger in the court",
+          "locator": "Adv. III–V · first visit",
+          "note": "Hagen tells the kings what he knows of Siegfried. It takes a year before the visitor can greet Kriemhild.",
+          "refs": [0]
+        },
+        {
+          "id": "siegfried/isenland",
+          "place": "Isenland",
+          "label": "Who wins Brunhild?",
+          "locator": "Adv. VI–VII · the games",
+          "note": "The women at Isenstein see Gunther win the spear throw, the stone throw and the leap. Hidden by his cloak, Siegfried makes the throws and carries Gunther when he jumps.",
+          "refs": [0]
+        },
+        {
+          "id": "siegfried/wedding",
+          "place": "Worms",
+          "label": "Two marriages",
+          "locator": "Adv. IX–X · the return",
+          "note": "Siegfried rides ahead with news of Brunhild. Gunther marries her and gives Kriemhild to Siegfried.",
+          "refs": [0]
+        },
+        {
+          "id": "siegfried/home",
+          "place": "Xanten",
+          "label": "Siegfried becomes king",
+          "locator": "Adv. XI–XII · XII note 1",
+          "note": "Siegmund hands the kingdom to his son at Xanten. The next adventure puts the court in Norway, though Kriemhild speaks of sending messengers down the Rhine.",
+          "refs": [0]
+        },
+        {
+          "id": "siegfried/minster",
+          "place": "Worms",
+          "label": "The queens quarrel",
+          "locator": "Adv. XIII–XV · the minster door",
+          "note": "Brunhild claims the right to go in first. Kriemhild enters with her train ahead of her. Hagen undertakes to avenge the insult.",
+          "refs": [0]
+        },
+        {
+          "id": "siegfried/spring",
+          "place": "The spring under the linden",
+          "label": "The cross on his coat",
+          "locator": "Adv. XV–XVI · the hunt",
+          "note": "Hagen spears Siegfried through the silk cross Kriemhild sews to protect him. The hunt points west to the Vosges, yet the hunters cross the Rhine. The spring could be on either side.",
+          "refs": [0]
+        },
+        {
+          "id": "siegfried/death",
+          "place": "Worms",
+          "label": "At Kriemhild’s door",
+          "locator": "Adv. XVII · before matins",
+          "note": "The hunters bring the body back by night. Kriemhild learns of her husband’s death as she prepares for church.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "The sword Balmung",
+      "time": "Adv. III, XVI, XXIX, XXXVIII–XXXIX",
+      "note": "Siegfried wins Balmung in the Nibelungs’ land. Hagen takes it at the spring and brings it within reach of Kriemhild.",
+      "refs": [0],
+      "stops": ["The spring under the linden", "Moering", "The hall"],
+      "visits": [
+        {
+          "id": "sword/spring",
+          "place": "The spring under the linden",
+          "label": "Hagen takes the sword",
+          "locator": "Adv. XVI · spring and XXXVIII · Hildebrand",
+          "note": "Siegfried unbuckles Balmung before he drinks. Hagen takes away the bow and sword, then takes up the spear.",
+          "refs": [0]
+        },
+        {
+          "id": "sword/road",
+          "place": "Moering",
+          "label": "On the road with Hagen",
+          "locator": "Adv. XXV · ferry and XXIX · court",
+          "note": "Hagen carries a broad sword when he searches for the ferryman. The poem names Balmung again at Etzel’s court, so its presence here is a guess.",
+          "refs": [0]
+        },
+        {
+          "id": "sword/end",
+          "place": "The hall",
+          "label": "Kriemhild draws Balmung",
+          "locator": "Adv. XXXIX · the two captives",
+          "note": "Kriemhild orders Gunther killed, but Hagen still refuses to tell her where the hoard lies. She cuts off his head with Siegfried’s sword. Hildebrand kills her.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "The hoard",
+      "time": "Adv. XIX",
+      "note": "The Nibelungs’ treasure comes down to the ships and up the Rhine. Hagen sees how freely Kriemhild spends it and takes it away.",
+      "refs": [0],
+      "stops": ["The Nibelungs’ land", "Worms", "Loche"],
+      "visits": [
+        {
+          "id": "hoard/land",
+          "place": "The Nibelungs’ land",
+          "label": "Alberich gives up the keys",
+          "locator": "Adv. XIX · the mountain",
+          "note": "Alberich lets Kriemhild’s people remove her wedding gift. Twelve wagons make three trips a day for four days and nights.",
+          "refs": [0]
+        },
+        {
+          "id": "hoard/worms",
+          "place": "Worms",
+          "label": "Towers full of gold",
+          "locator": "Adv. XIX · the treasure arrives",
+          "note": "Gold and gems fill the chambers and towers. Kriemhild wins followers by giving the treasure away.",
+          "refs": [0]
+        },
+        {
+          "id": "hoard/loche",
+          "place": "Loche",
+          "label": "The secret in the Rhine",
+          "locator": "Adv. XIX · note 4",
+          "note": "Hagen sinks the treasure in the Rhine at Loche. Its position near Worms is uncertain.",
+          "refs": [0]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+[
+  { "from": "Worms", "to": "Swanfield", "via": [[326,310], [369,276], [439,308], [468,342]] },
+  { "from": "Swanfield", "to": "Moering", "via": [[548,423]] },
+  { "from": "Moering", "to": "Gelfrat’s attack", "via": [[632,489]] },
+  { "from": "Gelfrat’s attack", "to": "Passau", "via": [[740,500]] },
+  { "from": "Passau", "to": "Rudeger’s border", "via": [[815,511]] },
+  { "from": "Rudeger’s border", "to": "Bechelaren", "via": [[901,537], [938,548]] },
+  {
+    "from": "Bechelaren",
+    "to": "Etzelburg",
+    "via": [[954,532], [982,505], [1026,493], [1085,507], [1170,544], [1239,563]]
+  },
+  {
+    "from": "Etzelburg",
+    "to": "The hall",
+    "break": "The ride ends at Etzelburg. The hall below shows what happens inside."
+  },
+  {
+    "from": "Worms",
+    "to": "Moering",
+    "via": [[326,310], [369,276], [439,308], [468,342], [512,403], [548,423]],
+    "directed": true
+  },
+  {
+    "from": "Moering",
+    "to": "Worms",
+    "via": [[542,452], [485,419], [443,370], [402,351], [342,339], [305,347]],
+    "directed": true
+  },
+  { "from": "Worms", "to": "Vergen", "via": [[354,389], [412,414], [501,474], [549,490]] },
+  { "from": "Vergen", "to": "Passau", "via": [[651,516], [706,524]] },
+  { "from": "Passau", "to": "Bechelaren", "via": [[836,555], [893,574]] },
+  { "from": "Bechelaren", "to": "Medelick", "via": [[951,557]] },
+  { "from": "Medelick", "to": "Mautern", "via": [[967,540]] },
+  {
+    "from": "Mautern",
+    "to": "Tulna",
+    "break": "The party stops by the Traisem. The readings Zeisenmauer and Traismauer place the castle on different sides of Tulna."
+  },
+  { "from": "Tulna", "to": "Vienna", "via": [[1041,548]] },
+  { "from": "Vienna", "to": "Heimburg", "via": [[1086,564]] },
+  { "from": "Heimburg", "to": "Misenburg", "via": [[1127,596]] },
+  { "from": "Misenburg", "to": "Etzelburg", "via": [[1198,628], [1258,622]], "mode": "river" },
+  { "from": "Xanten", "to": "Worms", "via": [[106,132], [144,231], [161,288], [195,345]] },
+  { "from": "Worms", "to": "Isenland", "break": "They sail beyond the Rhine. Isenland stands apart from the map." },
+  { "from": "Worms", "to": "The spring under the linden", "via": [[222,370], [196,424]] },
+  {
+    "from": "The spring under the linden",
+    "to": "Moering",
+    "break": "The poem tells us later that Hagen took Balmung from Siegfried. Years pass before the ride east."
+  },
+  {
+    "from": "Moering",
+    "to": "The hall",
+    "break": "Hagen brings the sword to Etzel’s court. The hall below shows its last change of hands."
+  },
+  { "from": "The Nibelungs’ land", "to": "Worms", "break": "The treasure comes by sea from a land beyond this map." },
+  { "from": "Worms", "to": "Loche", "via": [[287,311], [265,296], [243,302], [222,274]], "mode": "river" }
+]
