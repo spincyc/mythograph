@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,416 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,522 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1513 connections, including 250 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1524 connections, including 250 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -131,7 +131,7 @@ The reader’s **Links** view lets you inspect 1513 connections, including 250 j
 | [Seveneves](#seveneves) | chronicle | 1 book | 78 | 11 |
 | [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 76 | 16 |
 | [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 84 | 10 |
-| [Snow Crash](#snow-crash) | clock | 1 book | 9 | 1 |
+| [Snow Crash](#snow-crash) | clock | 1 book | 71 | 6 |
 | [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
 | [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 83 | 9 |
 | [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 77 | 12 |
@@ -150,7 +150,7 @@ The reader’s **Links** view lets you inspect 1513 connections, including 250 j
 | [House of Open Wounds](#tyrant-philosophers-tent) | chronicle | 1 book | 58 | 6 |
 | [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 58 | 8 |
 | [Under Heaven](#under-heaven) | chronicle | 1 book | 72 | 14 |
-| [The War of the Worlds](#war-worlds) | braid | 1 book | 15 | 2 |
+| [The War of the Worlds](#war-worlds) | braid | 1 book | 59 | 8 |
 | [Water Margin](#water-margin) | chronicle | 1 book | 72 | 12 |
 | [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 97 | 10 |
 | [Written on the Dark](#written-on-the-dark) | braid | 1 book | 69 | 11 |
@@ -1366,13 +1366,13 @@ The captain learns about the plunder later. The theft and its disclosure refer t
 <a id="snow-crash"></a>
 ## [Snow Crash](../data/snow-crash-timeline/geography.json)
 
-The box is twenty minutes old when Hiro picks it up. The windshield echoes its timer. Six readings follow the order from the chute to Mr. Pudgely’s shoes.
+Six elapsed readings follow one pizza to the driveway. At the thirty-minute deadline the scale changes to chapter order. A chapter mark places the telling of an event, including memories and theories, in the book.
 
-Count from the box in the pool to the one on the shoes. The first 255 seconds include the conversation and the ride through the gate. Y.T. has another 22 seconds to go. Together they make 277, with six to spare.
+The first 255 seconds after the crash reading include the handoff and both tows. Y.T. has another 22 seconds to go. Later, the Street carries avatars. The other road and water journeys carry people.
 
-The 277 seconds after the pool include the conversation. The next reading comes inside White Columns. Neither the change of hands nor the gate scan has an exact time.
+The 277 seconds after the pool include the conversation. Neither the change of hands nor the gate scan has an exact time. After delivery there is no shared clock for the different viewpoints.
 
-[Source 1](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=22>) · [Source 2](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=24>) · [Source 3](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=27>) · [Source 4](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=29>) · [Source 5](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=30>) · [Source 6](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=47>) · [Source 7](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=48>)
+[Source 1](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=22>) · [Source 2](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=24>) · [Source 3](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=27>) · [Source 4](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=29>) · [Source 5](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=30>) · [Source 6](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=47>) · [Source 7](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=48>) · [Source 8](<Neal Stephenson, Snow Crash (1992), chs. 3, 5–9, the Street, the first offer, the founders and the cards · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 9](<Neal Stephenson, Snow Crash (1992), chs. 10–13, the taxi escape, the duel, the hutch and the Librarian’s creator · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 10](<Neal Stephenson, Snow Crash (1992), chs. 14–16, Rife footage, the overpass concert and the death of Lagos · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 11](<Neal Stephenson, Snow Crash (1992), chs. 17–20, the Compton order, the hop field, the case and the warhead · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 12](<Neal Stephenson, Snow Crash (1992), chs. 21–25, Enzo’s tags, the mobile lab, Mercy and the minister’s vial · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 13](<Neal Stephenson, Snow Crash (1992), chs. 26–30, Juanita’s explanation, the lost scroll, the train report and the clay envelope · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 14](<Neal Stephenson, Snow Crash (1992), chs. 31–34, the waterfront sample, B-782, the me, the donor and the broken monitor · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 15](<Neal Stephenson, Snow Crash (1992), chs. 35–38, the Yamaha, the Babel hypothesis and the polygraph · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 16](<Neal Stephenson, Snow Crash (1992), chs. 39–43, Wrightson, the trap at EBGOC, Inanna and the crossing · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 17](<Neal Stephenson, Snow Crash (1992), chs. 44–46, the charter, breakfast aboard the Kowloon and the submarine attack · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 18](<Neal Stephenson, Snow Crash (1992), chs. 47–50, the guarded bridge, SnowScan, Reason and dinner on the riverboat · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 19](<Neal Stephenson, Snow Crash (1992), chs. 51–54, the yacht in the nets, the hotel, the antenna and reception · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 20](<Neal Stephenson, Snow Crash (1992), chs. 55–58, Enzo’s payment, the briefing and the meeting on the Street · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 21](<Neal Stephenson, Snow Crash (1992), chs. 59–61, the wardroom, the broken clay, the reunion and the broadcast · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 22](<Neal Stephenson, Snow Crash (1992), chs. 62–64, two aircraft, the black cube and the pursuit · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 23](<Neal Stephenson, Snow Crash (1992), chs. 65–68, the alarm, the fathers’ stories, the couriers and the benefit · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>) · [Source 24](<Neal Stephenson, Snow Crash (1992), chs. 69–71, the runway, the glass weapons, Fido’s leap and United arrivals · Checked against an unofficial English transcription carrying the Roc imprint, edition unverified>)
 
 <a id="space-trilogy"></a>
 ## [The Space Trilogy](../data/space-trilogy-timeline/geography.json)
@@ -1565,13 +1565,13 @@ A slot is a scene or a recollection. Width does not measure duration. The northe
 <a id="war-worlds"></a>
 ## [The War of the Worlds](../data/war-worlds-timeline/geography.json)
 
-Numbers follow the telling in I.10–17 and II.1. The weekdays follow the brothers. I.15, lines 2921–24 of Gutenberg 36, places the talk under the hedge and the sight of the refugees at the same time.
+The numbers follow I.1–17 and II.1–10. Each band arranges scenes by their local sequence. I.15, lines 2921–24 of Gutenberg 36, explicitly pairs the conversation in the meadow and the sight of refugees on Westminster Bridge.
 
-Read from Wednesday on the steamer in I.17 back to Sunday night in II.1, line 4027. The narrator resumes his stay in Halliford before the walk to Sheen.
+Trace the return from the steamer on Wednesday to the Halliford window on Sunday night. The narrator’s days in Sheen count from the impact. He cannot reconstruct a path through the three days lost after Primrose Hill.
 
-The spacing marks sequence. The brothers give no common clock beyond the pairing in I.15. The time of departure for Sunbury and the crossing at Richmond are the narrator’s estimates.
+Spacing carries no duration. Weekdays on the axis belong to the flight. The day count at Sheen runs independently. Reports appear when received or sent, reconstructions at the scenes recalled. The red diamonds mark explicit coincidences in I.15 and II.9.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/36/pg36.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/36/pg36.txt>) · [Source 14](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap13>) · [Source 15](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap15>) · [Source 18](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap17>) · [Source 19](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap18>) · [Source 27](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap26>)
 
 <a id="water-margin"></a>
 ## [Water Margin](../data/water-margin-timeline/geography.json)

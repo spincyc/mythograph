@@ -1,7 +1,285 @@
 {
   "title": "The War of the Worlds",
-  "limits": "The stops run from Byfleet to the house in Sheen. Upper Halliford stands for a district. The lower scenes share a time alone. The bridge belongs to the people the brother watches. The ferrying boat’s beach and the steamer’s eventual landing remain open.",
+  "limits": "The pins locate modern places near the action. The route lines join named scenes, with no claim to follow particular streets. The station at Byfleet uses present-day West Byfleet. The London gap separates the walk on Sunday from the flight on Monday. The two brothers never meet at Westminster Bridge. The beach and the steamer’s eventual landing remain open. A new journey begins after the lost days in London.",
   "routes": [
+    {
+      "name": "The first pit",
+      "tint": "#235972",
+      "time": "I.1–7 · Before the alarm and on Friday",
+      "note": "The narrator remembers a night with Ogilvy. The next scenes follow his repeated visits to the common. The opening line joins scenes separated by several days.",
+      "major": true,
+      "visits": [
+        {
+          "id": "pit/vigil",
+          "place": "Ottershaw",
+          "label": "An invitation",
+          "locator": "I.1 · 203–12, 239–54",
+          "note": "He meets Ogilvy at Ottershaw. The astronomer invites him to watch Mars that night. They can see the town below them. The pin leaves the observatory unplaced.",
+          "refs": [0, 8],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=vigil", "label": "Through the telescope" }
+          ]
+        },
+        {
+          "id": "pit/study",
+          "place": "Maybury",
+          "label": "An open blind",
+          "locator": "I.2 · 321–30, 443–48",
+          "note": "Facing Ottershaw, the study window could have given him a view of the falling star. He misses it. A newspaper boy brings the story to the gate.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=missed", "label": "Who saw it?" }
+          ]
+        },
+        {
+          "id": "pit/morning",
+          "place": "Horsell Common",
+          "label": "The silent cylinder",
+          "locator": "I.2–3 · 443–48, 457–76, 496–503",
+          "note": "He walks to the sand pits. Boys hang about and the cylinder seems still. By eleven he has begun imagining what might be inside.",
+          "refs": [0, 9],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=find", "label": "Ogilvy’s earlier visit" }
+          ]
+        },
+        {
+          "id": "pit/work",
+          "place": "Maybury",
+          "label": "A morning lost",
+          "locator": "I.3 · 496–505",
+          "note": "The narrator walks home. He cannot settle to his work. By the afternoon London has picked up the story.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=wire", "label": "The news travels" }
+          ]
+        },
+        {
+          "id": "pit/diggers",
+          "place": "Horsell Common",
+          "label": "Keeping the crowd back",
+          "locator": "I.3 · 515–52",
+          "note": "A crowd has gathered round the workmen. Ogilvy asks for help in getting a railing and sends the narrator to find Lord Hilton.",
+          "refs": [0, 9],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=pit", "label": "An errand from Ogilvy" }
+          ]
+        },
+        {
+          "id": "pit/tea",
+          "place": "Maybury",
+          "label": "Time for tea",
+          "locator": "I.3 · 555–60",
+          "note": "Lord Hilton is away. The narrator has time for tea at home before going to meet the six o’clock train from Waterloo.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=pit", "label": "The proposed enclosure" }
+          ]
+        },
+        {
+          "id": "pit/station",
+          "place": "Woking",
+          "label": "A train expected",
+          "locator": "I.3–4 · 518–21, 555–60, 569–76",
+          "note": "He heads to the station to intercept the landowner. The pin gives the town. Wells resumes at the common without describing an interview.",
+          "refs": [0, 11],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=pit", "label": "Looking for Lord Hilton" }
+          ]
+        },
+        {
+          "id": "pit/dusk",
+          "place": "Horsell Common",
+          "label": "The deputation",
+          "locator": "I.4–5 · 602–25, 745–56, 771–85",
+          "note": "At sunset the lid falls. Later he sees the men with the flag go up in flame. He learns only afterwards that Ogilvy and Henderson were among them.",
+          "refs": [0, 9],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=flag", "label": "The distant figures" }
+          ]
+        },
+        {
+          "id": "pit/home",
+          "place": "Maybury",
+          "label": "The story at dinner",
+          "locator": "I.7 · 948–54, 971–85, 1023–57",
+          "note": "He collapses near the canal, recovers and crosses the bridge. At home he tries to reassure his wife about the weight of Martian bodies.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=gravity", "label": "What seems to protect them" }
+          ]
+        }
+      ],
+      "stops": [
+        "Ottershaw", "Maybury", "Horsell Common", "Maybury", "Horsell Common", "Maybury", "Woking",
+        "Horsell Common", "Maybury"
+      ],
+      "refs": [0, 1, 2, 3, 8, 9, 10, 11]
+    },
+    {
+      "name": "The household",
+      "tint": "#235972",
+      "time": "I.9–10 · Saturday evening",
+      "note": "The narrator gets the horse and cart by offering two pounds and promising to bring them back by midnight. This is the last journey he can describe for his wife.",
+      "major": true,
+      "visits": [
+        {
+          "id": "cart/hire",
+          "place": "Maybury",
+          "label": "The Spotted Dog",
+          "locator": "I.9 · 1327–49, 1368–93",
+          "note": "The chimney cracks at teatime. He runs to the inn and secures the cart. His wife and the servant watch it while he packs. Maybury stands for the district.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=cart", "label": "Why they leave" }
+          ]
+        },
+        {
+          "id": "cart/slope",
+          "place": "Old Woking",
+          "label": "Down the hill",
+          "locator": "I.9, I.12 · 1409–21, 1916–18",
+          "note": "The doctor’s cart is ahead on the Old Woking road. At the foot of the hill the narrator looks back towards the burning woods.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=cart", "label": "The road out" }
+          ]
+        },
+        {
+          "id": "cart/send",
+          "place": "Send",
+          "label": "Overtaking the doctor",
+          "locator": "I.9 · 1428–31",
+          "note": "He passes the doctor between Woking and Send. Only with both places behind him does he slacken the pace.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=cart", "label": "Driving hard" }
+          ]
+        },
+        {
+          "id": "cart/cousins",
+          "place": "Leatherhead",
+          "label": "Parting at the door",
+          "locator": "I.10 · 1440–55, 1465–71",
+          "note": "They reach the cousins about nine. His wife stays behind. He will hear of the town’s destruction after his own rescue.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=part", "label": "Her last appearance in Book I" }
+          ]
+        }
+      ],
+      "stops": ["Maybury", "Old Woking", "Send", "Leatherhead"],
+      "refs": [0, 1, 2, 3, 10, 13, 14, 15]
+    },
+    {
+      "name": "Back in the storm",
+      "tint": "#235972",
+      "time": "I.10 · Nearly eleven to after midnight",
+      "note": "He remembers a desire to see the end of the fighting as well as his obligation to the landlord. He takes a different road back.",
+      "major": true,
+      "visits": [
+        {
+          "id": "storm/alone",
+          "place": "Leatherhead",
+          "label": "A promise to keep",
+          "locator": "I.10 · 1453–71",
+          "note": "The narrator sets off without his wife, knowing the road well enough to drive in darkness.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=part", "label": "The separation" }
+          ]
+        },
+        {
+          "id": "storm/glow",
+          "place": "Ockham",
+          "label": "On the western horizon",
+          "locator": "I.10 · 1475–83",
+          "note": "A glow climbs into the storm clouds. He still knows nothing of the circumstances of the fighting.",
+          "refs": [0, 18],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=tripod", "label": "What the storm reveals" }
+          ]
+        },
+        {
+          "id": "storm/corner",
+          "place": "Ripley",
+          "label": "A narrow escape",
+          "locator": "I.10 · 1485–94",
+          "note": "The street looks deserted. At the turn for Pyrford he nearly runs into a knot of people facing away from him.",
+          "refs": [0, 16],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=tripod", "label": "The drive home" }
+          ]
+        },
+        {
+          "id": "storm/church",
+          "place": "Pyrford",
+          "label": "The church clock",
+          "locator": "I.10 · 1494–1504",
+          "note": "The glare comes back into view as he climbs. He hears midnight strike behind him and sees the outline of Maybury Hill.",
+          "refs": [0, 17],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=tripod", "label": "Midnight" }
+          ]
+        },
+        {
+          "id": "storm/wreck",
+          "place": "Maybury",
+          "label": "The overturned cart",
+          "locator": "I.10–11 · 1512–57, 1632–55, 1671–76",
+          "note": "The first great moving shape appears in lightning. His cart overturns. On foot he finds the landlord dead and reaches his house.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=tripod", "label": "The machine above him" }
+          ]
+        }
+      ],
+      "stops": ["Leatherhead", "Ockham", "Ripley", "Pyrford", "Maybury"],
+      "refs": [0, 1, 2, 3, 10, 15, 16, 17, 18]
+    },
+    {
+      "name": "The artilleryman",
+      "tint": "#8c521b",
+      "time": "I.11 · The driver’s account",
+      "note": "The man who appears in the garden tells his story in fragments. The pins give the localities he names. His battery and the hiding place under the horse remain unlocated.",
+      "major": true,
+      "visits": [
+        {
+          "id": "driver/gun",
+          "place": "Horsell",
+          "label": "A gun unlimbered",
+          "locator": "I.11 · 1777–1805",
+          "note": "Near Horsell the horse stumbles as the gun blows up. The driver survives in a hollow, pinned beneath the fallen horse.",
+          "refs": [0, 12],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=guest", "label": "An account in fragments" }
+          ]
+        },
+        {
+          "id": "driver/rail",
+          "place": "Woking",
+          "label": "Over the embankment",
+          "locator": "I.11 · 1815–33",
+          "note": "He reaches Woking by way of a roadside ditch and escapes across the railway. The narrator says the account grows harder to follow here.",
+          "refs": [0, 11],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=guest", "label": "How he got away" }
+          ]
+        },
+        {
+          "id": "driver/garden",
+          "place": "Maybury",
+          "label": "A stranger in the garden",
+          "locator": "I.11 · 1734–56, 1834–39",
+          "note": "He has been creeping towards Maybury. His host at the window calls down and then goes to let him in.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=guest", "label": "Into the dining room" }
+          ]
+        }
+      ],
+      "stops": ["Horsell", "Woking", "Maybury"],
+      "refs": [0, 1, 2, 3, 10, 11, 12]
+    },
     {
       "name": "The narrator",
       "tint": "#235972",
@@ -10,12 +288,34 @@
       "major": true,
       "visits": [
         {
+          "id": "river/depart",
+          "place": "Maybury",
+          "label": "A detour agreed",
+          "locator": "I.12 · 1883–1905",
+          "note": "The third cylinder blocks the way back to Leatherhead. The artilleryman persuades him to take a longer way round. They pack biscuits and meat and leave together.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=guest", "label": "His companion" }
+          ]
+        },
+        {
+          "id": "river/pines",
+          "place": "Byfleet station",
+          "label": "Out of the pines",
+          "locator": "I.12 · 1939–49, 1973–83, 1991–97",
+          "note": "The hussars have directed the gunner towards Weybridge. By the station he and the narrator emerge into a landscape almost peaceful in the morning sun.",
+          "refs": [0, 19],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=river", "label": "On the way to the river" }
+          ]
+        },
+        {
           "id": "river/byfleet",
           "place": "Byfleet",
           "label": "The evacuation",
           "locator": "I.12 · 1991–2031",
-          "note": "The narrator and the artilleryman come out of the pines near Byfleet station. People are packing and soldiers are moving them on.",
-          "refs": [0, 3],
+          "note": "Byfleet itself is in confusion. People are packing and soldiers are moving them on.",
+          "refs": [0, 5],
           "links": [
             { "hash": "#war-worlds-timeline?event=river", "label": "By the Thames" }
           ]
@@ -26,7 +326,7 @@
           "label": "Into the Thames",
           "locator": "I.12–13 · 2046–71, 2341–69",
           "note": "He survives in the water near Shepperton Lock. He gets into a drifting boat without oars and comes ashore as Walton Bridge comes into view.",
-          "refs": [0, 4],
+          "refs": [0, 6],
           "links": [
             { "hash": "#war-worlds-timeline?event=river", "label": "Downstream" }
           ]
@@ -37,14 +337,14 @@
           "label": "Under the hedge",
           "locator": "I.13, I.15 · 2370–84, 2921–24, 3132–35",
           "note": "The curate sits with him in the meadows near Halliford. The pin marks the village where the pair later shelter. Neither the hedge nor the house can be located exactly.",
-          "refs": [0, 5],
+          "refs": [0, 7],
           "links": [
             { "hash": "#war-worlds-timeline?event=bridge", "label": "His brother’s view" }
           ]
         }
       ],
-      "stops": ["Byfleet", "Weybridge", "Upper Halliford"],
-      "refs": [0, 1, 2, 3, 4, 5]
+      "stops": ["Maybury", "Byfleet station", "Byfleet", "Weybridge", "Upper Halliford"],
+      "refs": [0, 1, 2, 3, 5, 6, 7, 10, 19]
     },
     {
       "name": "The younger brother",
@@ -54,12 +354,34 @@
       "major": true,
       "visits": [
         {
+          "id": "flight/waterloo",
+          "place": "Waterloo",
+          "label": "Back to the station",
+          "locator": "I.14 · 2553–60, 2608–21, 2652–61",
+          "note": "The Woking train had failed him on Saturday night. On Sunday he finds the porters short of news and watches a trainload of soldiers and guns go by.",
+          "refs": [0, 21],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=porters", "label": "Where the wires went quiet" }
+          ]
+        },
+        {
+          "id": "flight/bridge",
+          "place": "Waterloo Bridge",
+          "label": "A peaceful sky",
+          "locator": "I.14 · 2663–78",
+          "note": "Leaving the station, he finds men on the bridge watching scum drift downstream. In Wellington Street he buys a freshly printed account of the battle.",
+          "refs": [0, 20],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=guns", "label": "Leaving Waterloo" }
+          ]
+        },
+        {
           "id": "flight/square",
           "place": "Trafalgar Square",
           "label": "A cart from Surrey",
           "locator": "I.14–15 · 2738–56, 2921–24",
           "note": "A family in a cart comes from the direction of Westminster Bridge. The younger brother watches people stream over Westminster Bridge. Wells gives the crossing to the refugees and leaves the watcher’s exact position open.",
-          "refs": [0, 6],
+          "refs": [0, 37],
           "links": [
             { "hash": "#war-worlds-timeline?event=bridge", "label": "Who crosses?" }
           ]
@@ -70,7 +392,7 @@
           "label": "The puncture",
           "locator": "I.16 · 3241–48",
           "note": "The brother gets a bicycle out of a shop window on the Chalk Farm road. The front tyre is already flat.",
-          "refs": [0, 7],
+          "refs": [0, 38],
           "links": [
             { "hash": "#war-worlds-timeline?event=cycle", "label": "Monday morning" }
           ]
@@ -81,7 +403,7 @@
           "label": "On foot again",
           "locator": "I.16 · 3250–78",
           "note": "A broken rim puts an end to the ride. He eats at an inn and takes a lane towards the east. The two women he meets farther on travel in a pony chaise.",
-          "refs": [0, 8],
+          "refs": [0, 39],
           "links": [
             { "hash": "#war-worlds-timeline?event=chaise", "label": "The party forms" }
           ]
@@ -92,7 +414,7 @@
           "label": "Swept through town",
           "locator": "I.16 · 3653–62",
           "note": "The three struggle across the stream of fugitives. The road forks beyond the town and they make east through Hadley.",
-          "refs": [0, 9],
+          "refs": [0, 40],
           "links": [
             { "hash": "#war-worlds-timeline?event=barnet", "label": "Monday’s halt" }
           ]
@@ -103,7 +425,7 @@
           "label": "A night by the road",
           "locator": "I.16–17 · 3662–75, 3750–54",
           "note": "They see crowded trains going north and halt nearby. On Tuesday they press east towards Colchester. Their route across the fields remains open.",
-          "refs": [0, 10],
+          "refs": [0, 41],
           "links": [
             { "hash": "#war-worlds-timeline?event=watch", "label": "Whose watch?" }
           ]
@@ -114,7 +436,7 @@
           "label": "The pony taken",
           "locator": "I.17 · 3784–95",
           "note": "At Chelmsford a committee takes the pony for food. In exchange it offers a share the next day. The three travellers press on hungry.",
-          "refs": [0, 11],
+          "refs": [0, 42],
           "links": [
             { "hash": "#war-worlds-timeline?event=pony", "label": "Wednesday in Essex" }
           ]
@@ -125,17 +447,61 @@
           "label": "The first sea view",
           "locator": "I.17 · 3795–3801, 3834–49",
           "note": "They see a multitude of ships near Tillingham. Farther on they reach the beach. The three board a paddle steamer. The men who send a boat for them name Ostend as their destination. The chapter ends at sea.",
-          "refs": [0, 12],
+          "refs": [0, 43],
           "links": [
             { "hash": "#war-worlds-timeline?event=return", "label": "Turn to Book II" }
           ]
         }
       ],
       "stops": [
-        "Trafalgar Square", "Chalk Farm", "Edgware", "Chipping Barnet", "East Barnet vicinity", "Chelmsford",
-        "Tillingham"
+        "Waterloo", "Waterloo Bridge", "Trafalgar Square", "Chalk Farm", "Edgware", "Chipping Barnet",
+        "East Barnet vicinity", "Chelmsford", "Tillingham"
       ],
-      "refs": [0, 1, 2, 6, 7, 8, 9, 10, 11, 12]
+      "refs": [0, 1, 2, 3, 20, 21, 37, 38, 39, 40, 41, 42, 43]
+    },
+    {
+      "name": "The Elphinstones",
+      "tint": "#754d73",
+      "time": "I.16 · Monday morning",
+      "note": "The wife and sister of a surgeon relate the start of their flight to the brother. The grass lane where Miss Elphinstone comes back with the revolver has no precise position.",
+      "major": true,
+      "visits": [
+        {
+          "id": "women/home",
+          "place": "Stanmore",
+          "label": "A surgeon’s warning",
+          "locator": "I.16 · 3343–51",
+          "note": "Back from a case at Pinner, the surgeon rouses the household, packs provisions and puts a revolver under the seat. He stays to warn the neighbours.",
+          "refs": [0, 22],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=chaise", "label": "The women’s story" }
+          ]
+        },
+        {
+          "id": "women/station",
+          "place": "Edgware",
+          "label": "The train abandoned",
+          "locator": "I.16 · 3310–22, 3347–56",
+          "note": "The crush prevents them from stopping for the train or waiting for the surgeon. In the lane beyond, one of the women fires the revolver to help the brother.",
+          "refs": [0, 39],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=chaise", "label": "The fight in the lane" }
+          ]
+        },
+        {
+          "id": "women/crossing",
+          "place": "Chipping Barnet",
+          "label": "Miss Elphinstone drives",
+          "locator": "I.16 · 3632–58",
+          "note": "Miss Elphinstone guides the pony in front of a cab horse while the brother holds it back. A wheel tears a splinter from the chaise. The whole party is swept through town.",
+          "refs": [0, 40],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=barnet", "label": "The road out of Barnet" }
+          ]
+        }
+      ],
+      "stops": ["Stanmore", "Edgware", "Chipping Barnet"],
+      "refs": [0, 1, 2, 3, 22, 39, 40]
     },
     {
       "name": "Narrator and curate",
@@ -150,7 +516,7 @@
           "label": "The empty house",
           "locator": "I.15, II.1 · 3131–35, 4023–30",
           "note": "Book II resumes on Sunday night. The narrator and curate hide from Black Smoke until the next afternoon.",
-          "refs": [0, 5],
+          "refs": [0, 7],
           "links": [
             { "hash": "#war-worlds-timeline?event=return", "label": "The book break" }
           ]
@@ -161,7 +527,7 @@
           "label": "A black road",
           "locator": "II.1 · 4077–86",
           "note": "They leave at about five by the narrator’s reckoning. Black dust covers the bodies of people and horses along the way.",
-          "refs": [0, 13],
+          "refs": [0, 44],
           "links": [
             { "hash": "#war-worlds-timeline?event=leave", "label": "Out of hiding" }
           ]
@@ -171,10 +537,21 @@
           "place": "Hampton Court",
           "label": "A patch of green",
           "locator": "II.1 · 4087–92",
-          "note": "Some ground has escaped the Black Smoke. In Bushey Park deer move among the chestnuts and people hurry towards Hampton.",
-          "refs": [0, 14],
+          "note": "The green of the surviving ground relieves their eyes after the black dust along the Sunbury road.",
+          "refs": [0, 45],
           "links": [
             { "hash": "#war-worlds-timeline?event=leave", "label": "After the smoke" }
+          ]
+        },
+        {
+          "id": "house/deer",
+          "place": "Bushey Park",
+          "label": "Other survivors",
+          "locator": "II.1 · 4089–92",
+          "note": "The men walk through the park. Deer move among the chestnuts and in the distance the first people they have seen hurry towards Hampton.",
+          "refs": [0, 36],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=leave", "label": "The way out" }
           ]
         },
         {
@@ -183,7 +560,7 @@
           "label": "Three broken bicycles",
           "locator": "II.1 · 4094–4103",
           "note": "No one here can give them news. Wheels have crushed three bicycles into the road.",
-          "refs": [0, 15],
+          "refs": [0, 46],
           "links": [
             { "hash": "#war-worlds-timeline?event=cross", "label": "The crossing" }
           ]
@@ -194,7 +571,7 @@
           "label": "Red masses afloat",
           "locator": "II.1 · 4102–10",
           "note": "The two men hurry across at about half past eight. The narrator sees red masses drifting downstream and has no time to identify them.",
-          "refs": [0, 16],
+          "refs": [0, 47],
           "links": [
             { "hash": "#war-worlds-timeline?event=cross", "label": "The crossing" }
           ]
@@ -205,23 +582,310 @@
           "label": "Another house",
           "locator": "II.1 · 4161–99",
           "note": "In Sheen they find food in a white house. A cylinder falls as they eat. East Sheen marks the neighbourhood. The villa remains unplaced.",
-          "refs": [0, 17],
+          "refs": [0, 48],
           "links": [
             { "hash": "#war-worlds-timeline?event=impact", "label": "The second refuge" }
           ]
         }
       ],
-      "stops": ["Upper Halliford", "Sunbury", "Hampton Court", "Twickenham", "Richmond Bridge", "East Sheen"],
-      "refs": [0, 1, 2, 5, 13, 14, 15, 16, 17]
+      "stops": ["Upper Halliford", "Sunbury", "Hampton Court", "Bushey Park", "Twickenham", "Richmond Bridge", "East Sheen"],
+      "refs": [0, 1, 2, 3, 7, 36, 44, 45, 46, 47, 48]
+    },
+    {
+      "name": "Out of Sheen",
+      "tint": "#235972",
+      "time": "II.5–7 · The fifteenth day and the following morning",
+      "note": "The narrator emerges alone. His intention to reach Leatherhead brings him to the edge of Wimbledon Common, where a familiar face turns him back.",
+      "major": true,
+      "visits": [
+        {
+          "id": "weed/exit",
+          "place": "East Sheen",
+          "label": "An empty pit",
+          "locator": "II.5 · 5004–26, 5037–46, 5054–70",
+          "note": "He pushes through the red growth and climbs onto the rubble. The machines have gone. East Sheen marks the neighbourhood of the wrecked kitchen.",
+          "refs": [0, 48],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=exit", "label": "The last day indoors" }
+          ]
+        },
+        {
+          "id": "weed/flood",
+          "place": "Mortlake",
+          "label": "Turning back",
+          "locator": "II.6 · 5149–58",
+          "note": "He tastes the weed in the floodwater. As the water deepens he turns back to Mortlake, tracing a road from the remains of houses and fences.",
+          "refs": [0, 23],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=flood", "label": "The rising water" }
+          ]
+        },
+        {
+          "id": "weed/common",
+          "place": "Roehampton vicinity",
+          "label": "A search for food",
+          "locator": "II.6 · 5155–69, 5172–87",
+          "note": "The climb towards Roehampton brings him out on Putney Common. Raided houses yield nothing. After sunset he finds young potatoes in a garden beyond Roehampton.",
+          "refs": [0, 24],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=flood", "label": "Higher ground" }
+          ]
+        },
+        {
+          "id": "weed/inn",
+          "place": "Putney",
+          "label": "A bed for the night",
+          "locator": "II.7 · 5207–17",
+          "note": "The inn at the top of Putney Hill has already been searched. He finds tins of pineapple and a bed. The pin gives the district, leaving the inn unplaced.",
+          "refs": [0, 25],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=gunner", "label": "The following morning" }
+          ]
+        },
+        {
+          "id": "weed/encounter",
+          "place": "Wimbledon Common",
+          "label": "A challenge",
+          "locator": "II.7 · 5268–84, 5319–42",
+          "note": "Bound for Leatherhead, he reaches the edge of the common and encounters the artilleryman. Each had reason to think the other lost at Weybridge.",
+          "refs": [0, 26],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=gunner", "label": "They recognise each other" }
+          ]
+        },
+        {
+          "id": "weed/burrow",
+          "place": "Putney",
+          "label": "A short tunnel",
+          "locator": "II.7 · 5577–85, 5641–51, 5775–85",
+          "note": "They go back to the gunner’s house on the hill. The great underground scheme has reached only a few yards beyond the coal cellar. The narrator helps dig before deciding to leave.",
+          "refs": [0, 25],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=plan", "label": "The proposed refuge" }
+          ]
+        }
+      ],
+      "stops": ["East Sheen", "Mortlake", "Roehampton vicinity", "Putney", "Wimbledon Common", "Putney"],
+      "refs": [0, 1, 2, 3, 23, 24, 25, 26, 48]
+    },
+    {
+      "name": "The sound in London",
+      "tint": "#235972",
+      "time": "II.8 · From Putney Hill to the dawn",
+      "note": "The cry draws him north. When it stops he turns aside for shelter. The line ends at the hill because the next three days have gone from his memory.",
+      "major": true,
+      "visits": [
+        {
+          "id": "city/hill",
+          "place": "Putney",
+          "label": "Towards the bridge",
+          "locator": "II.7–8 · 5775–85, 5794–99",
+          "note": "He decides to leave the artilleryman and look for news in London. The High Street leads him downhill to a bridge nearly choked by weed.",
+          "refs": [0, 25],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=plan", "label": "Why he leaves" }
+          ]
+        },
+        {
+          "id": "city/dust",
+          "place": "Fulham",
+          "label": "Black dust again",
+          "locator": "II.8 · 5794–5817",
+          "note": "Across the bridge the powder begins again. The narrator walks past the dead on his way into the city.",
+          "refs": [0, 27],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=cry", "label": "The streets ahead" }
+          ]
+        },
+        {
+          "id": "city/voice",
+          "place": "South Kensington",
+          "label": "Two notes",
+          "locator": "II.8 · 5839–55",
+          "note": "The howling comes and goes with each north-facing street. It swells on Exhibition Road. He keeps to the ground where he can hide.",
+          "refs": [0, 28],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=cry", "label": "The first sound" }
+          ]
+        },
+        {
+          "id": "city/water",
+          "place": "The Serpentine",
+          "label": "No source in sight",
+          "locator": "II.8 · 5855–67",
+          "note": "At the bridge he can hear the sound more strongly but sees only haze above the roofs. The pin marks the lake. He thinks the voice comes from Regent’s Park.",
+          "refs": [0, 29],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=cry", "label": "The invisible voice" }
+          ]
+        },
+        {
+          "id": "city/hood",
+          "place": "Baker Street",
+          "label": "Above the trees",
+          "locator": "II.8 · 5887–96, 5901–10",
+          "note": "From the top of the street he can see the hood of the machine. It stands still. The yelping of a pack of dogs briefly competes with the call.",
+          "refs": [0, 30],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=cry", "label": "The machine in view" }
+          ]
+        },
+        {
+          "id": "city/hut",
+          "place": "Harrow Road",
+          "label": "After the silence",
+          "locator": "II.8–9 · 5932–53, 6095–6104",
+          "note": "The cry stops at the canal. He flees towards Kilburn and hides in a cabmen’s shelter until after midnight. While he hides, someone else gets news through to Paris.",
+          "refs": [0, 31],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=paris", "label": "Who sent the telegram?" }
+          ]
+        },
+        {
+          "id": "city/pit",
+          "place": "Primrose Hill",
+          "label": "At the redoubt",
+          "locator": "II.8–10 · 5953–86, 6090–98, 6270–82, 6385–93",
+          "note": "He reaches the dead Martians at dawn. He later qualifies the explanation he gives for their deaths. In the epilogue visitors stand round the machine and children play on the hill.",
+          "refs": [0, 32],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=hill", "label": "The discovery at dawn" }
+          ]
+        }
+      ],
+      "stops": ["Putney", "Fulham", "South Kensington", "The Serpentine", "Baker Street", "Harrow Road", "Primrose Hill"],
+      "refs": [0, 1, 2, 3, 25, 27, 28, 29, 30, 31, 32]
+    },
+    {
+      "name": "The free train",
+      "tint": "#396238",
+      "time": "II.9 · After the lapse in memory",
+      "note": "The narrator’s hosts have told him of Leatherhead’s destruction. He goes home to see what remains. Between Waterloo and Byfleet he describes the view from his compartment.",
+      "major": true,
+      "visits": [
+        {
+          "id": "rail/paper",
+          "place": "Waterloo Bridge",
+          "label": "A newspaper for sale",
+          "locator": "II.9 · 6154–73",
+          "note": "A placard announces the return of the Daily Mail. He buys a copy by the bridge, near weed clinging to the buttresses.",
+          "refs": [0, 20],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=train", "label": "A journey home" }
+          ]
+        },
+        {
+          "id": "rail/board",
+          "place": "Waterloo",
+          "label": "An empty compartment",
+          "locator": "II.9 · 6174–81",
+          "note": "The trains taking people home are free. The rush is over, and he finds a compartment to himself. Beyond the station the carriage jolts over temporary rails.",
+          "refs": [0, 21],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=train", "label": "The railway reopens" }
+          ]
+        },
+        {
+          "id": "rail/works",
+          "place": "Clapham Junction",
+          "label": "An improvised workforce",
+          "locator": "II.9 · 6181–85",
+          "note": "The train passes the repairs. The narrator sees clerks and shop workers helping the railway labourers.",
+          "refs": [0, 33],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=train", "label": "The hastily laid line" }
+          ]
+        },
+        {
+          "id": "rail/flag",
+          "place": "Wimbledon",
+          "label": "The sixth cylinder",
+          "locator": "II.9 · 6187–6201",
+          "note": "Wimbledon has suffered badly. Beyond it he sees a flag above the earthworks in nursery grounds. The point is on the line, clear of any claim to locate the pit.",
+          "refs": [0, 34],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=train", "label": "A view through the window" }
+          ]
+        },
+        {
+          "id": "rail/pines",
+          "place": "Walton-on-Thames",
+          "label": "Pine woods",
+          "locator": "II.9 · 6187–93",
+          "note": "Walton strikes him as comparatively unhurt. He contrasts the unburned pines with the weed that has taken over the Wandle and Mole.",
+          "refs": [0, 35],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=train", "label": "The Surrey landscape" }
+          ]
+        },
+        {
+          "id": "rail/alight",
+          "place": "Byfleet station",
+          "label": "The end of the ride",
+          "locator": "II.9 · 6203–15",
+          "note": "Repairs on the London side of Woking force him onto the road. Passing the place where he and the gunner met the hussars, he finds the wreckage of his cart.",
+          "refs": [0, 19],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=train", "label": "Back on foot" }
+          ]
+        },
+        {
+          "id": "rail/home",
+          "place": "Maybury",
+          "label": "The French window",
+          "locator": "II.9–10 · 6217–23, 6230–59, 6395–96",
+          "note": "The unfinished paper lies on the desk. Downstairs his wife and cousin appear at the window. He ends his account thinking of the hand he can hold again.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#war-worlds-timeline?event=wife", "label": "Together again" }
+          ]
+        }
+      ],
+      "stops": [
+        "Waterloo Bridge", "Waterloo", "Clapham Junction", "Wimbledon", "Walton-on-Thames", "Byfleet station",
+        "Maybury"
+      ],
+      "refs": [0, 1, 2, 3, 4, 10, 19, 20, 21, 33, 34, 35]
     }
   ],
   "sources": [
     "https://www.gutenberg.org/cache/epub/36/pg36.txt",
     "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
     "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+    "https://www.ordnancesurvey.co.uk/products/os-open-rivers",
+    "https://download.geonames.org/export/dump/",
     "https://www.geonames.org/2654136/",
     "https://www.geonames.org/2634204/",
     "https://www.geonames.org/12262894/",
+    "https://www.geonames.org/2640840/",
+    "https://www.geonames.org/10104053/",
+    "https://www.geonames.org/13267570/",
+    "https://www.geonames.org/2633709/",
+    "https://www.geonames.org/2646566/",
+    "https://www.geonames.org/10104047/",
+    "https://www.geonames.org/2638207/",
+    "https://www.geonames.org/2644726/",
+    "https://www.geonames.org/2639326/",
+    "https://www.geonames.org/2639820/",
+    "https://www.geonames.org/2641092/",
+    "https://www.geonames.org/6953846/",
+    "https://www.geonames.org/6619910/",
+    "https://www.geonames.org/2634688/",
+    "https://www.geonames.org/2637063/",
+    "https://www.geonames.org/11551058/",
+    "https://www.geonames.org/2639223/",
+    "https://www.geonames.org/2639835/",
+    "https://www.geonames.org/2633865/",
+    "https://www.geonames.org/2648997/",
+    "https://www.geonames.org/2637395/",
+    "https://www.geonames.org/10174595/",
+    "https://www.geonames.org/6691486/",
+    "https://www.geonames.org/12048417/",
+    "https://www.geonames.org/6690582/",
+    "https://www.geonames.org/6929937/",
+    "https://www.geonames.org/6953908/",
+    "https://www.geonames.org/6953806/",
+    "https://www.geonames.org/2654173/",
     "https://www.geonames.org/6619832/",
     "https://www.geonames.org/6690583/",
     "https://www.geonames.org/2650228/",

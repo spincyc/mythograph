@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 292 | 467 | 129 | 186 | 152 | 229 | 161 |
+| Current inventory | 759 | 298 | 461 | 126 | 183 | 152 | 229 | 160 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 272 | 1 | 13 | 0 | 13 | 18 |
+| Current inventory | 267 | 1 | 12 | 0 | 12 | 18 |
 
 ## Family medians
 
@@ -29,11 +29,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 14 | 78 | 0 | 0 | 10 | 11 |
+| land | Current inventory | 172 | 14 | 79 | 0 | 0 | 10 | 11 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 8 | 97 | 45 | 0 | 0 | 14 |
+| timeline | Current inventory | 163 | 8 | 97 | 46 | 0 | 0 | 15 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-269 sheets in 63 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+275 sheets in 65 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -206,6 +206,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `simplicissimus` | 2 → 11 | 11 → 81 | 0 | 0 | 1 → 6 | 2 → 13 | 8 → 63 | 158 → 246 | 0 | Pass |
 | `simplicissimus-itinerary` | 0 | 0 | 0 | 10 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
 | `simplicissimus-timeline` | 1 → 6 | 23 → 87 | 23 → 84 | 0 | 0 | 2 → 17 | 0 | 0 | 0 | Pass |
+| `snow-crash` | 2 → 12 | 12 → 93 | 0 | 0 | 0 | 11 → 21 | 10 → 81 | 122 → 293 | 0 | Pass |
+| `snow-crash-cards` | 0 | 0 | 0 | 71 → 109 | 0 | 4 → 6 | 0 | 0 | 0 | Pass |
+| `snow-crash-timeline` | 1 → 7 | 6 → 71 | 9 → 71 | 0 | 0 | 7 → 24 | 0 | 0 | 0 | Pass |
 | `sprawl` | 0 | 0 | 0 | 76 | 0 | 10 → 15 | 0 | 0 | 6 → 0 | Pass |
 | `sprawl-crossings` | 4 → 9 | 10 → 74 | 0 | 0 | 32 | 13 → 45 | 6 → 61 | 43 → 134 | 2 → 0 | Pass |
 | `sprawl-escape` | 2 → 8 | 6 → 42 | 0 | 0 | 28 | 7 → 17 | 4 → 30 | 69 → 217 | 0 | Pass |
@@ -259,6 +262,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `under-heaven-kin` | 0 → 9 | 0 → 47 | 0 | 0 | 0 | 1 → 10 | 0 | 0 | 0 | Pass |
 | `under-heaven-letter` | 0 | 0 | 0 | 23 → 58 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
 | `under-heaven-timeline` | 1 → 9 | 18 → 133 | 18 → 72 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
+| `war-worlds` | 3 → 11 | 16 → 65 | 0 | 0 | 1 → 9 | 18 → 49 | 13 → 50 | 170 → 235 | 0 | Pass |
+| `war-worlds-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
+| `war-worlds-timeline` | 2 → 5 | 15 → 59 | 15 → 59 | 0 | 0 | 1 → 28 | 0 | 0 | 0 | Pass |
 | `water-margin` | 0 | 0 | 0 | 148 → 150 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
 | `water-margin-kin` | 0 → 6 | 0 → 44 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `water-margin-land` | 4 → 11 | 16 → 65 | 0 | 0 | 0 → 8 | 1 → 15 | 10 → 52 | 206 | 0 | Pass |

@@ -62,3 +62,52 @@ test("Every visit, event and passage cites Wells and every view fits the library
     assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w));
   }
 });
+
+test("The telegram to Paris precedes the discovery on the hill only in story time", () => {
+  assert.equal(event("hill").track, "narrator");
+  assert.equal(event("paris").track, "reports");
+  assert.equal(event("priority").track, "record");
+  assert.equal(event("paris").t, event("hut").t);
+  assert.ok(links.some(l => l.from === "hut" && l.to === "paris" && l.kind === "convergence"));
+  assert.ok(event("paris").t < event("hill").t);
+  assert.ok(event("paris").readingOrder > event("hill").readingOrder);
+  assert.match(event("carver").note, /unproved/);
+  assert.match(event("venus").note, /suggests/);
+  assert.equal(events.at(-1).id, "again");
+  assert.match(events.at(-1).locator, /^II\.10 /);
+});
+
+test("Every chapter has a scene and every scene has a book-local visit", () => {
+  const book = time.books[0], chapters = new Set();
+  const calls = book.routes.flatMap(route => route.visits);
+  assert.equal(calls.length, events.length);
+  for (const e of events) {
+    const v = calls.find(v => v.place === e.name);
+    assert.equal(v.id, e.track + "/" + e.id);
+    assert.equal(v.locator, e.locator);
+    assert.deepEqual(v.refs, e.refs);
+    for (const index of v.refs) assert.equal(book.sources[index], time.geography.sources[index]);
+    for (const [,part,start,last=start] of v.locator.matchAll(/\b(II?)\.(\d+)(?:–(\d+))?/g)) {
+      for (let i=+start; i<=+last; i++) {
+        const n = i + (part === "II" ? 17 : 0);
+        const anchor = "#chap" + String(n).padStart(2, "0");
+        assert.ok(v.refs.some(index => book.sources[index].endsWith(anchor)), v.id);
+        chapters.add(n);
+      }
+    }
+  }
+  assert.equal(chapters.size, 27);
+});
+
+test("The London walk ends before the lapse and the free train begins a new route", () => {
+  const walk = land.books[0].routes.find(r => r.visits.some(v => v.id === "city/pit"));
+  const home = land.books[0].routes.find(r => r.visits.some(v => v.id === "rail/board"));
+  assert.equal(walk.stops.at(-1), "Primrose Hill");
+  assert.deepEqual(home.stops.slice(0, 2), ["Waterloo Bridge","Waterloo"]);
+  assert.deepEqual(home.stops.slice(-2), ["Byfleet station","Maybury"]);
+  assert.ok(!land.passages.some(p => p.from === "Primrose Hill"));
+  assert.equal(sample("dig").evidence, "inferred");
+  assert.equal(sample("rations").position, 6);
+  assert.equal(sample("outcry").position, 8);
+  assert.equal(sample("cellar").position, 10);
+});

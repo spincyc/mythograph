@@ -59,11 +59,11 @@ Checks [1](../../research/verification-v6/stephenson.md#snow-crash-1), [2 correc
 
 **When Hiro’s car stops, what keeps moving and whose clock keeps running?**
 
-The pizza display advances 277 seconds from pool to driveway, including conversation. The Black Sun passage reverses the synopsis. Juanita gives Hiro the Librarian hypercard before Da5id opens a separate sample. The sinking of the Kowloon relies on summaries.
+The pizza display advances 277 seconds from pool to driveway, including conversation. Juanita gives Hiro the Librarian hypercard before Da5id opens a separate sample. The Kowloon sinks in chapter 46. The boat caught in the nets in chapter 51 is the salvaged yacht.
 
-**Records** · Link each object to successive holders by scene. Store elapsed seconds only at readings. Credit Lagos with programming the Librarian.
+**Records** · Link each object to successive holders by scene. Store elapsed seconds only at readings, then use chapter order. Credit Lagos with programming the Librarian.
 
-**Design** · Run a single pizza line above parallel courier rows. Cap the car at the pool. Bracket the untimed transfer between display marks. Below, give each hypercard its own row in scene order. Select an object to illuminate its handlers while the timer stays fixed.
+**Design** · End the car’s route at the pool and carry the timer on with the box. Bracket the untimed transfer between display marks. Follow the couriers to LAX on separate strips. Compare the two hypercards, then trace the message from clay fragments to a broadcast.
 
 **Try it** · The box reaches Mr. Pudgely’s shoes at 1,794 seconds with six to spare. No marker assigns all 277 seconds to skating.
 

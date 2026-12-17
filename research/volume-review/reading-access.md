@@ -221,6 +221,10 @@ The [She Who Waits preview](https://cdn.vivlio.com/product/v1/2a7b6b3a-57ee-4d7f
 
 The [September opening](https://spl.overdrive.com/media/152631) and [Grove Atlantic excerpt](https://groveatlantic.com/book/zodiac/) provide edition checks for the initial scenes. The later chapters were checked against unlinked English transcriptions whose editions could not be verified. Confirm the November offices beneath C Tower, the April partition and the Chapter 20 Biotronics meeting against print before citing page numbers.
 
+### Snow Crash
+
+The [Penguin sample](https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf) supplies the six display readings on printed pp. 13, 15, 18, 20, 38 and 39. Later scenes through chapter 71 follow an unlinked unofficial English transcription carrying the Roc imprint. A second transcription confirms the sinking of the Kowloon in chapter 46, the broadcast and the ending. The salvaged yacht catches in the nets in chapter 51. The exact edition and pagination remain uncertain. One copy runs chapters 44 and 45 together, so the charter breakfast has a two-chapter locator.
+
 ### The Baroque Cycle
 
 English previews of [Quicksilver](https://www.everand.com/book/163585877/Quicksilver-The-Baroque-Cycle-1), [The Confusion](https://www.everand.com/book/163631936/The-Confusion-Volume-Two-of-The-Baroque-Cycle) and [The System of the World](https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle) anchor the three openings. Later scenes use unofficial, unlinked English transcriptions bearing PerfectBound identifiers. The editions and page numbers remain unverified. The locators use the eight internal books, dated scenes and the order of the seventeen interleaved sections of *The Confusion*. In Book 2, Jack and Eliza winter in Bohemia and travel through Joachimsthal to the Leipzig fair. The map separates that journey and the longer sea passages from the London streets.

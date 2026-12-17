@@ -1,17 +1,35 @@
 [
+  { "from": "Ottershaw", "to": "Maybury", "directed": true, "via": [[120.3,590.9]], "mode": "land" },
+  { "from": "Maybury", "to": "Horsell Common", "directed": true, "via": [[94.7,616]], "mode": "land" },
+  { "from": "Horsell Common", "to": "Maybury", "directed": true, "via": [[93.7,610.4]], "mode": "land" },
+  { "from": "Maybury", "to": "Woking", "directed": true, "via": [[105.1,620.7]], "mode": "land" },
+  { "from": "Woking", "to": "Horsell Common", "directed": true, "via": [[84.8,616.4]], "mode": "land" },
+  { "from": "Maybury", "to": "Old Woking", "directed": true, "via": [[112.9,629.8]], "mode": "land" },
+  { "from": "Old Woking", "to": "Send", "directed": true, "via": [[115.5,649.6]], "mode": "land" },
+  { "from": "Send", "to": "Leatherhead", "directed": true, "via": [[191.3,644.9]], "mode": "land" },
+  { "from": "Leatherhead", "to": "Ockham", "directed": true, "via": [[225.2,654.4]], "mode": "land" },
+  { "from": "Ockham", "to": "Ripley", "directed": true, "via": [[161,647.8]], "mode": "land" },
+  { "from": "Ripley", "to": "Pyrford", "directed": true, "via": [[140,637.9]], "mode": "land" },
+  { "from": "Pyrford", "to": "Maybury", "directed": true, "via": [[123.6,623.9]], "mode": "land" },
+  { "from": "Horsell", "to": "Woking", "directed": true, "via": [[89.9,618.9]], "mode": "land" },
+  { "from": "Woking", "to": "Maybury", "directed": true, "via": [[103.6,618.5]], "mode": "land" },
+  { "from": "Maybury", "to": "Byfleet station", "directed": true, "via": [[123.2,605.8]], "mode": "land" },
+  { "from": "Byfleet station", "to": "Byfleet", "directed": true, "via": [[149.4,593.1]], "mode": "land" },
   { "from": "Byfleet", "to": "Weybridge", "directed": true, "via": [[165.3,574.9]], "mode": "land" },
   {
     "from": "Weybridge",
     "to": "Upper Halliford",
     "directed": true,
-    "via": [[165.2,531.3], [188.8,531.3]],
+    "via": [[173,545.2], [194.3,532.6]],
     "mode": "river"
   },
+  { "from": "Waterloo", "to": "Waterloo Bridge", "directed": true, "via": [[444,385.6]], "mode": "land" },
+  { "from": "Waterloo Bridge", "to": "Trafalgar Square", "directed": true, "via": [[438.8,382.3]], "mode": "land" },
   {
     "from": "Trafalgar Square",
     "to": "Chalk Farm",
     "directed": true,
-    "break": "I.14–16. After looking for news near Victoria he returns to his rooms. The next scene here picks him up in the Monday exodus."
+    "break": "I.14–16. After looking for news in the direction of Victoria he returns to his rooms. The next scene here picks him up in the Monday exodus."
   },
   { "from": "Chalk Farm", "to": "Edgware", "directed": true, "via": [[364.8,302.7]], "mode": "land" },
   { "from": "Edgware", "to": "Chipping Barnet", "directed": true, "via": [[343,223.7]], "mode": "land" },
@@ -19,14 +37,51 @@
     "from": "Chipping Barnet",
     "to": "East Barnet vicinity",
     "directed": true,
-    "via": [[394.9,208.8]],
+    "via": [[385.4,189.9], [409,201.3]],
     "mode": "land"
   },
   { "from": "East Barnet vicinity", "to": "Chelmsford", "directed": true, "via": [[635.2,129.2]], "mode": "land" },
   { "from": "Chelmsford", "to": "Tillingham", "directed": true, "via": [[1010,146], [1124,186]], "mode": "land" },
+  { "from": "Stanmore", "to": "Edgware", "directed": true, "via": [[301.3,244.9]], "mode": "land" },
   { "from": "Upper Halliford", "to": "Sunbury", "directed": true, "via": [[199.8,514.3]], "mode": "land" },
   { "from": "Sunbury", "to": "Hampton Court", "directed": true, "via": [[235.8,509.5]], "mode": "land" },
-  { "from": "Hampton Court", "to": "Twickenham", "directed": true, "via": [[265.9,489.6]], "mode": "land" },
+  { "from": "Hampton Court", "to": "Bushey Park", "directed": true, "via": [[265.2,506.8]], "mode": "land" },
+  { "from": "Bushey Park", "to": "Twickenham", "directed": true, "via": [[263.4,480.5]], "mode": "land" },
   { "from": "Twickenham", "to": "Richmond Bridge", "directed": true, "via": [[279.5,452.9]], "mode": "land" },
-  { "from": "Richmond Bridge", "to": "East Sheen", "directed": true, "via": [[307.1,440.9]], "mode": "land" }
+  { "from": "Richmond Bridge", "to": "East Sheen", "directed": true, "via": [[307.1,440.9]], "mode": "land" },
+  { "from": "East Sheen", "to": "Mortlake", "directed": true, "via": [[323.5,435.3]], "mode": "land" },
+  { "from": "Mortlake", "to": "Roehampton vicinity", "directed": true, "via": [[334.6,440.3]], "mode": "land" },
+  { "from": "Roehampton vicinity", "to": "Putney", "directed": true, "via": [[351.8,446.7]], "mode": "land" },
+  { "from": "Putney", "to": "Wimbledon Common", "directed": true, "via": [[359.5,457]], "mode": "land" },
+  { "from": "Wimbledon Common", "to": "Putney", "directed": true, "via": [[354.9,457.3]], "mode": "land" },
+  { "from": "Putney", "to": "Fulham", "directed": true, "via": [[368.7,429.3]], "mode": "land" },
+  { "from": "Fulham", "to": "South Kensington", "directed": true, "via": [[386.6,407.5]], "mode": "land" },
+  { "from": "South Kensington", "to": "The Serpentine", "directed": true, "via": [[400.2,392.6]], "mode": "land" },
+  { "from": "The Serpentine", "to": "Baker Street", "directed": true, "via": [[405.6,374.5]], "mode": "land" },
+  {
+    "from": "Baker Street",
+    "to": "Harrow Road",
+    "directed": true,
+    "via": [[407.4,351.8], [395.6,351.8]],
+    "mode": "land"
+  },
+  { "from": "Harrow Road", "to": "Primrose Hill", "directed": true, "via": [[391.1,349.1]], "mode": "land" },
+  { "from": "Waterloo Bridge", "to": "Waterloo", "directed": true, "via": [[444.8,384.8]], "mode": "land" },
+  {
+    "from": "Waterloo",
+    "to": "Clapham Junction",
+    "directed": true,
+    "via": [[438.2,410.7], [419.2,424.1]],
+    "mode": "land"
+  },
+  { "from": "Clapham Junction", "to": "Wimbledon", "directed": true, "via": [[387.2,465.1]], "mode": "land" },
+  {
+    "from": "Wimbledon",
+    "to": "Walton-on-Thames",
+    "directed": true,
+    "via": [[354,506.8], [333.5,513.8], [314.4,520.2], [295.4,528.1], [257.5,544], [228.2,548]],
+    "mode": "land"
+  },
+  { "from": "Walton-on-Thames", "to": "Byfleet station", "directed": true, "via": [[175,567.3]], "mode": "land" },
+  { "from": "Byfleet station", "to": "Maybury", "directed": true, "via": [[127.6,607.5]], "mode": "land" }
 ]

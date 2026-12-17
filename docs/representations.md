@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,416 events and 1513 links each have a locator and at least one source. The 77 genealogies have 2591 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5090 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,522 events and 1524 links each have a locator and at least one source. The 77 genealogies have 2591 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5097 indexed stops.
 
 <!-- /guide -->
 
@@ -179,7 +179,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Seveneves | [chronicle · 78](../data/seveneves-timeline/geography.json) | — | [board · Luisa’s seat](../data/seveneves-council/map.json) | — |
 | Shadows of the Apt | [chronicle · 76](../data/shadows-of-the-apt-timeline/geography.json) | [25 / 2 / 19](../data/shadows-of-the-apt-kin/geography.json) | [board · A question of proof](../data/shadows-of-the-apt-witnesses/map.json) | — |
 | The Adventurous Simplicissimus | [chronicle · 84](../data/simplicissimus-timeline/geography.json) | — | [itinerary · Two fortnights](../data/simplicissimus-itinerary/map.json) | — |
-| Snow Crash | [clock · 9](../data/snow-crash-timeline/geography.json) | — | [board · What changes hands?](../data/snow-crash-cards/map.json) | — |
+| Snow Crash | [clock · 71](../data/snow-crash-timeline/geography.json) | — | [board · What changes hands?](../data/snow-crash-cards/map.json) | — |
 | The Space Trilogy | [warp · narrative · 24](../data/space-trilogy-timeline/geography.json) | — | [board · Reading the signs](../data/space-trilogy-signs/map.json) | — |
 | The Sprawl trilogy | [chronicle · 83](../data/sprawl-timeline/geography.json) | [27 / 3 / 19](../data/sprawl-kin/geography.json) | [board · What comes through](../data/sprawl/map.json) | — |
 | Dawnshard | [chronicle · 77](../data/stormlight-dawnshard-timeline/geography.json) | — | — | — |
@@ -198,7 +198,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | House of Open Wounds | [chronicle · 58](../data/tyrant-philosophers-tent-timeline/geography.json) | — | [board · Three silences](../data/tyrant-philosophers-tent-voices/map.json) | — |
 | City of Last Chances | [chronicle · 58](../data/tyrant-philosophers-timeline/geography.json) | — | [board · A priest’s blessing](../data/tyrant-philosophers-gift/map.json) | — |
 | Under Heaven | [chronicle · 72](../data/under-heaven-timeline/geography.json) | [34 / 9 / 19](../data/under-heaven-kin/geography.json) | [board · The gift on paper](../data/under-heaven-letter/map.json) | — |
-| The War of the Worlds | [braid · 15](../data/war-worlds-timeline/geography.json) | — | [itinerary · Two houses, two waits](../data/war-worlds-itinerary/map.json) | — |
+| The War of the Worlds | [braid · 59](../data/war-worlds-timeline/geography.json) | — | [itinerary · Two houses, two waits](../data/war-worlds-itinerary/map.json) | — |
 | Water Margin | [chronicle · 72](../data/water-margin-timeline/geography.json) | [21 / 1 / 15](../data/water-margin-kin/geography.json) | [board · Chair and stone](../data/water-margin/map.json) | — |
 | Winesburg, Ohio | [warp · narrative · 97](../data/winesburg-timeline/geography.json) | — | [board · The bleeding fist](../data/winesburg/map.json) | — |
 | Written on the Dark | [braid · 69](../data/written-on-the-dark-timeline/geography.json) | [36 / 6 / 27](../data/written-on-the-dark-kin/geography.json) | [board · After the laugh](../data/written-on-the-dark-score/map.json) | — |
