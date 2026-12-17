@@ -825,7 +825,7 @@
     $("drawerToggle").hidden = !collapsed;
   }
 
-  function renderDiagramIndex() {
+  function renderDiagramIndex({ keepDrawer = false } = {}) {
     indexTrigger = null;
     const g = MR.data.geography;
     const timeline = g.chart === "timeline";
@@ -843,8 +843,8 @@
     const index = $("diagramIndex");
     index.hidden = !entries?.length;
     // Keep the volume picker in reach on phones when the board has a long index.
-    index.open = !index.hidden && !MR.hasBoardBooks() && (window.innerWidth <= 720 || (diagram && !(MR.data.books || []).length));
-    if (index.open && window.innerWidth <= 720) {
+    if (!keepDrawer) index.open = !index.hidden && !MR.hasBoardBooks() && (window.innerWidth <= 720 || (diagram && !(MR.data.books || []).length));
+    if (!keepDrawer && index.open && window.innerWidth <= 720) {
       setDrawerCollapsed(false);
       MR.dom.drawer.querySelector(".drawer-scroll").scrollTop = 0;
     }
@@ -1018,7 +1018,7 @@
           ? { kind: "tlink", link: relation, geom }
           : { kind: "ditem", item, geom };
     const tracesSelection = geom.sceneMeta?.geometry?.kind === "scene-index" ||
-      ["testimony", "score", "matrix"].includes(MR.data.geography.archetype);
+      ["testimony", "score", "matrix", "board"].includes(MR.data.geography.archetype);
     if (trace && tracesSelection && item?.meta?.clickPatch) MR.handleDynamicHit?.(hit);
     const [a, b] = relation ? relation.mid || relation.fromEv.at : (node || event || item).at || [700, 480];
     const mobile = window.innerWidth <= 720;
@@ -1065,6 +1065,10 @@
 
   function openDiagramCallout(hit, { announce = true } = {}) {
     if (!hit) return;
+    if (MR.data.geography.archetype === "board" && hit.item?.meta?.clickPatch) {
+      const geom = MR.getCurrentGeom();
+      hit = { ...hit, geom, item: geom.hitById.get(hit.item.id) || hit.item };
+    }
     if (announce) MR.a11y?.hit(hit);
     const el = $("callout");
     const c = MR.data.styles[MR.style];

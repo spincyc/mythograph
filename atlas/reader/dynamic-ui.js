@@ -1130,8 +1130,10 @@
       (MR.renderHover || MR.drawHover)?.();
     }
 
-    if (ch === "diagram" && keyChanged && !opts.skipIndexRefresh) {
-      MR.renderDiagramIndex?.();
+    if (ch === "diagram" && keyChanged) {
+      // A board selection can add links to the index and the current callout.
+      const boardLinks = MR.data.geography.archetype === "board" && MR.data.geography.spec.some(m => m.onFocus);
+      if (!opts.skipIndexRefresh || boardLinks) MR.renderDiagramIndex?.({ keepDrawer: boardLinks });
     }
     if (!opts.skipUrlSync) {
       syncDynamicUrlHash();
@@ -1543,6 +1545,10 @@
         updateDynamicView({ focusId: next }, { tier: 1, skipIndexRefresh: true });
         btn.setAttribute("aria-pressed", String(Boolean(next)));
         btn.textContent = next ? "Clear focus" : "Focus element";
+        if (MR.data.geography.archetype === "board" && MR.selectedDiagHit?.item?.meta?.clickPatch) {
+          MR.openDiagramCallout?.(MR.selectedDiagHit, { announce: false });
+          $("visits").querySelector('[data-dyn-action="focus-item"]')?.focus({ preventScroll: true });
+        }
       }
       return true;
     }
@@ -1966,6 +1972,10 @@
     }
     const rawFocus = params.focus ?? params.focusId;
     if (rawFocus) base.focusId = String(rawFocus);
+    else if (params.item && target.geography.archetype === "board") {
+      const marks = target.geography.spec;
+      if (marks.some(m => m.onFocus === params.item || (m.id === params.item && m.onFocus))) base.focusId = params.item;
+    }
     if (params.hops !== undefined) {
       const h = Number(params.hops);
       if (Number.isFinite(h)) base.hops = h === 2 ? 2 : 1;

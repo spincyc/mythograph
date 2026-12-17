@@ -259,7 +259,7 @@ A board is a diagram drawn for one book. Its `spec` is a list of marks on the 1,
 | `axis` | `from`, `to`, `range`, `ticks` as `[value, words]`, `label`, `side`, `tint`, `weight`, `size` | A level or upright scale |
 | `card` | `box` or `cell`, `title`, `text`, `shape` (`box`, `round`, `page`, `plain`), `align` (`middle`, `left`), `tint`, `line`, `weight`, `size` | A box with a title and smaller italic text, wrapped to fit. `plain` draws the words alone. |
 | `dot` | `at` or `cell`, `r`, `shape` (`circle`, `ring`, `square`, `diamond`, `cross`), `tint`, `label`, `side`, `width`, `size` | A point with an optional label beside it. `side` is `right` (default), `left`, `above` or `below`. |
-| `link` | `from`, `to`, `via`, `bend` (`straight`, `elbow`, `arc`), `line`, `arrow` (`none`, `end`, `start`, `both`), `tint`, `weight`, `label`, `labelAt`, `side`, `width`, `size` | A line between two marks or points. It stops at the edge of a card, dot, shape or band. The label sits on the line, broken around the words, unless `side` moves it off. |
+| `link` | `from`, `to`, `onFocus`, `via`, `bend` (`straight`, `elbow`, `arc`), `line`, `arrow` (`none`, `end`, `start`, `both`), `tint`, `weight`, `label`, `labelAt`, `side`, `width`, `size` | A line between two marks or points. It stops at the edge of a card, dot, shape or band. The label sits on the line, broken around the words, unless `side` moves it off. |
 | `text` | `at` or `cell`, `text`, `style` (`title`, `heading`, `label`, `caption`), `anchor`, `angle`, `width`, `tint`, `size` | Words set from a baseline at `at`. `width` wraps them. |
 | `shape` | `points`, `path` or `object`; `at`, `scale`, `flip`, `fill`, `tint`, `line`, `weight` | A drawn thing. A `path` uses capital `M`, `L`, `H`, `V`, `Q`, `C` and `Z` only. With `at`, its numbers are around that point. An `object` is one of the drawings of the elevation charts, such as `ship`, `villa` or `grove`, standing at `at`. |
 | `key` | `at`, `items`, `columns`, `width`, `title`, `size` | A small legend. Each item has `text` and a swatch: `tint` alone for a box, `line` (and `arrow`) for a line, or `shape` for a dot. |
@@ -270,6 +270,8 @@ Colours are names, never hex: `tint` is one of `red`, `orange`, `gold`, `green`,
 A `band`, `card`, `dot`, `link` or `shape` with an `id`, `note` and `locator` can be opened, searched and linked to as `#sheet?item=id`. Give it a `name` when it has no title or label. When the sheet has more than one source, give it `refs`, zero-based indices into `geography.sources`. Focusing it dims the marks that are not linked to it.
 
 For a board that compares volumes, a band, card, dot, link, rule, text or shape can list its `books` by exact volume title. Choosing a volume dims marks that belong only to other volumes. Leave `books` out of marks that apply throughout. Opening a mark highlights its neighbours across volumes.
+
+For a link that only appears when a reader selects one endpoint, set `onFocus` to the id of that endpoint. The endpoint must have a note. A direct link to the line itself also reveals it. Layout checks include these lines even while hidden.
 
 The compiler lays the board out with the same measurements as the drawing and refuses it, naming each mark by its words and its place in the list, when:
 

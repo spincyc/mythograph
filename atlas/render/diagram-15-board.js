@@ -585,20 +585,25 @@ const AtlasBoard = ((S, registry, late) => {
     return keep;
   }
 
-  function hit(scene, laid, m, T) {
+  function hit(scene, laid, m, T, triggers) {
     const near = laid.marks.filter(l => l.kind === "link" && l.ends.includes(m));
     const relatedIds = [...new Set(m.ends ? m.ends.map(e => e?.id) : near.flatMap(l => [l.id, ...l.ends.map(e => e?.id)]))].filter(id => id && id !== m.id);
     const label = m.texts?.[0] && bounds(m.texts[0].quad);
     const [x, y, w, h] = m.kind === "band" && label ? [label[0] - 5, label[1] - 4, label[2] + 10, label[3] + 8] : m.box;
     scene.hit({
       id: m.id, title: m.name, note: m.note, locator: m.locator, refs: m.refs, color: T.hue(m.tint).line, relatedIds,
+      ...(triggers.has(m.id) ? { meta: { clickPatch: { focusId: m.id } } } : {}),
       subtitle: m.kind === "link" ? m.ends.map(e => e?.name || "").filter(Boolean).join(" → ") : m.kind === "card" ? m.text?.replaceAll("\n", " ") : "",
       ...(m.kind === "link" ? { line: m.pts } : m.kind === "dot" ? { cx: m.at[0], cy: m.at[1], r: m.r + 1 } : { x, y, w, h, rx: m.round || 4 }),
     });
   }
 
   registry.register("board", function build(scene, spec, c, geo, data, view) {
-    const p = painter(scene, c), laid = layout(Array.isArray(spec) ? spec : [], about(geo, data));
+    // A focus-only link has no ink, hit area or related entries until its endpoint opens.
+    const marks = Array.isArray(spec) ? spec : [], focus = view?.focusId;
+    const triggers = new Set(marks.filter(m => m.onFocus).map(m => m.onFocus));
+    const shown = triggers.size ? marks.filter(m => !m.onFocus || m.onFocus === focus || (focus && m.id === focus)) : marks;
+    const p = painter(scene, c), laid = layout(shown, about(geo, data));
     const keep = view?.focusId ? lit(laid, view.focusId) : null;
     const books = view?.activeBooks?.length ? new Set(view.activeBooks) : null;
     ground(scene, p.T);
@@ -610,7 +615,7 @@ const AtlasBoard = ((S, registry, late) => {
     }
     if (laid.title) draw.cartouche(scene, laid.title, p);
     frame(scene, c, p.T);
-    for (const m of laid.marks) if (m.note) hit(scene, laid, m, p.T);
+    for (const m of laid.marks) if (m.note) hit(scene, laid, m, p.T, triggers);
     const on = keep && laid.byId.get(view.focusId);
     scene.setMeta({
       dynamicActive: Boolean(keep || books),

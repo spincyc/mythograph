@@ -13,7 +13,7 @@ const fields = {
   axis: ["from", "to", "range", "ticks", "label", "side", "tint", "weight", "size"],
   card: ["box", "cell", "title", "text", "shape", "align", "tint", "line", "weight", "size", ...claim],
   dot: ["at", "cell", "r", "shape", "tint", "label", "side", "width", "size", ...claim],
-  link: ["from", "to", "via", "bend", "arrow", "line", "tint", "weight", "label", "labelAt", "side", "width", "size", ...claim],
+  link: ["from", "to", "via", "bend", "arrow", "onFocus", "line", "tint", "weight", "label", "labelAt", "side", "width", "size", ...claim],
   text: ["at", "cell", "text", "style", "anchor", "angle", "width", "tint", "size", "books"],
   shape: ["points", "path", "object", "at", "scale", "flip", "fill", "tint", "line", "weight", ...claim],
   key: ["at", "items", "columns", "width", "title", "size"],
@@ -137,6 +137,7 @@ function read(spec, at, sourceCount) {
       if (it.arrow !== undefined) boolean(it.arrow, spot + ".arrow");
       return { ...it };
     });
+    if (has("onFocus")) m.onFocus = string(raw.onFocus, loc + ".onFocus");
     if (kind === "link") for (const key of ["from", "to"]) m[key] = typeof raw[key] === "string" ? raw[key] : point(raw[key], key);
 
     if (has("books")) {
@@ -172,6 +173,10 @@ function read(spec, at, sourceCount) {
       const loc = at + "[" + places[k] + "]." + key, end = ids.get(m[key])?.[0];
       expect(end, loc, say(m, places[k]) + ": no mark has the id " + JSON.stringify(m[key]));
       expect(["card", "dot", "shape", "band"].includes(end.mark), loc, say(m, places[k]) + ": a link ends on a card, dot, shape, band or point, not on a " + end.mark);
+    }
+    if (m.onFocus) {
+      expect([m.from, m.to].includes(m.onFocus) && ids.get(m.onFocus)?.[0].note, at + "[" + places[k] + "].onFocus",
+        say(m, places[k]) + ": onFocus must name an endpoint that can be opened");
     }
     expect(m.from !== m.to, at + "[" + places[k] + "].to", say(m, places[k]) + ": starts and ends on the same mark");
   });
