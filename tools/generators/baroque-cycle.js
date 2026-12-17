@@ -126,6 +126,71 @@ const shores =
   ]
 ];
 
+// Natural Earth v5.1.2, ne_10m_rivers_lake_centerlines and ne_10m_lakes.
+// M.trace(file, [-12,49.4,2,55.4], {reach:.009, names:["Thames","Shannon","Trent","Severn"]}).
+// Join the Shannon's seven reaches through the loughs in downstream order.
+// Each line ends with a tie to its estuary vertex on the 50m coast above.
+const waterways = [
+  [
+    [-2.05,51.84], [-2,51.82], [-1.98,51.8], [-1.97,51.74], [-1.94,51.69], [-1.83,51.66], [-1.74,51.66],
+    [-1.69,51.69], [-1.64,51.68], [-1.56,51.7], [-1.44,51.71], [-1.39,51.71], [-1.36,51.76], [-1.3,51.78],
+    [-1.26,51.75], [-1.24,51.7], [-1.22,51.69], [-1.23,51.68], [-1.29,51.66], [-1.25,51.64], [-1.22,51.64],
+    [-1.2,51.66], [-1.19,51.64], [-1.13,51.62], [-1.12,51.58], [-1.15,51.54], [-1.14,51.51], [-0.99,51.45],
+    [-0.89,51.49], [-0.87,51.51], [-0.88,51.55], [-0.85,51.54], [-0.72,51.56], [-0.69,51.55], [-0.7,51.51],
+    [-0.66,51.49], [-0.6,51.49], [-0.58,51.48], [-0.58,51.45], [-0.53,51.43], [-0.47,51.39], [-0.42,51.39],
+    [-0.37,51.41], [-0.32,51.4], [-0.31,51.42], [-0.32,51.46], [-0.31,51.47], [-0.24,51.49], [-0.18,51.47],
+    [-0.08,51.51], [0.05,51.49], [0.15,51.51], [0.27,51.46], [0.32,51.47], [0.34,51.45], [0.38,51.45], [0.42,51.47]
+  ],
+  [
+    [-8.07,54.06], [-8.09,54.04], [-8.07,53.99], [-8.11,53.95], [-8.09,53.94], [-8.09,53.92], [-8.06,53.91],
+    [-8.02,53.94], [-7.99,53.92], [-7.98,53.88], [-7.94,53.84], [-7.92,53.8], [-7.89,53.79], [-7.89,53.77],
+    [-7.93,53.76], [-7.92,53.74], [-7.95,53.74], [-8,53.67], [-8.03,53.63], [-7.97,53.53], [-7.96,53.45],
+    [-7.93,53.38], [-8.01,53.32], [-8.05,53.28], [-7.98,53.24], [-7.98,53.21], [-8.14,53.15], [-8.2,53.08],
+    [-8.3,53], [-8.33,52.93], [-8.4,52.9], [-8.45,52.82], [-8.46,52.77], [-8.51,52.74], [-8.51,52.71],
+    [-8.56,52.68], [-8.63,52.68], [-8.64,52.66], [-8.68,52.65], [-8.71,52.67], [-8.74,52.67], [-8.78,52.68]
+  ],
+  [
+    [-2.16,53.04], [-2.19,53], [-2.18,52.95], [-2.15,52.91], [-2.05,52.86], [-2,52.81], [-1.9,52.77], [-1.73,52.75],
+    [-1.56,52.87], [-1.38,52.86], [-1.26,52.9], [-1.14,52.96], [-1.05,52.97], [-1.03,52.99], [-0.83,53.1],
+    [-0.8,53.13], [-0.77,53.28], [-0.74,53.32], [-0.78,53.37], [-0.78,53.4], [-0.8,53.44], [-0.74,53.54],
+    [-0.72,53.66], [-0.71,53.69], [-0.66,53.72]
+  ],
+  [
+    [-3.69,52.53], [-3.64,52.52], [-3.59,52.47], [-3.51,52.45], [-3.46,52.46], [-3.4,52.52], [-3.28,52.53],
+    [-3.23,52.54], [-3.16,52.61], [-3.07,52.73], [-3.04,52.75], [-2.87,52.73], [-2.79,52.74], [-2.79,52.72],
+    [-2.73,52.72], [-2.63,52.64], [-2.48,52.64], [-2.45,52.61], [-2.43,52.52], [-2.37,52.43], [-2.28,52.33],
+    [-2.23,52.18], [-2.24,52.11], [-2.19,52.02], [-2.15,51.99], [-2.26,51.9], [-2.26,51.87], [-2.29,51.85],
+    [-2.34,51.84], [-2.39,51.78], [-2.43,51.74]
+  ]
+];
+
+// M.trace over the same box with {reach:.011, islands:.003}.land
+// Lough Neagh, Derg, Ree, Allen and Upper Lough Erne.
+const loughs = [
+  [
+    [-6.52,54.72], [-6.48,54.75], [-6.47,54.71], [-6.42,54.7], [-6.28,54.72], [-6.25,54.72], [-6.24,54.68],
+    [-6.29,54.65], [-6.32,54.61], [-6.27,54.61], [-6.27,54.58], [-6.31,54.56], [-6.34,54.55], [-6.33,54.53],
+    [-6.36,54.53], [-6.34,54.5], [-6.39,54.48], [-6.44,54.51], [-6.54,54.51], [-6.6,54.53], [-6.61,54.55],
+    [-6.58,54.56], [-6.52,54.61]
+  ],
+  [
+    [-8.17,53.08], [-8.24,53.04], [-8.28,53], [-8.27,52.95], [-8.32,52.92], [-8.29,52.9], [-8.37,52.9],
+    [-8.43,52.83], [-8.45,52.82], [-8.46,52.84], [-8.43,52.87], [-8.44,52.89], [-8.5,52.9], [-8.33,52.94],
+    [-8.35,52.99], [-8.29,53.03], [-8.28,53.07]
+  ],
+  [
+    [-7.87,53.56], [-7.84,53.55], [-7.9,53.53], [-7.93,53.5], [-7.91,53.49], [-7.92,53.47], [-7.89,53.46],
+    [-7.96,53.45], [-7.98,53.46], [-7.98,53.49], [-7.99,53.48], [-8,53.49], [-8,53.53], [-7.98,53.54], [-8,53.56],
+    [-8.03,53.55], [-8.03,53.57], [-8.06,53.58], [-8.04,53.6], [-8.06,53.64], [-8.02,53.67], [-7.98,53.56],
+    [-7.94,53.55]
+  ],
+  [[-8.05,54.06], [-8.07,54.06], [-8.1,54.15], [-8.06,54.15], [-8.03,54.17], [-8.02,54.15], [-8.02,54.1]],
+  [
+    [-7.46,54.19], [-7.43,54.17], [-7.49,54.15], [-7.49,54.19], [-7.61,54.25], [-7.57,54.27], [-7.48,54.23],
+    [-7.48,54.21]
+  ]
+];
+
 function journeys() {
   const { Grantham } = locations.quicksilver;
   const { London, Woodstock, Dartmoor } = locations[ids[2]];
@@ -138,13 +203,24 @@ function journeys() {
   };
   const p = M.flat([0,0,1400,960], [-12,49.4,2,55.4]);
   const controls = Object.entries(coords).map(([id, [lon,lat]]) => ({ id, lon, lat, at: p.at(lon,lat) }));
-  const fit = fitProjection({kind:"equirectangular", controls, barAtLatitude:52.4, scale:{distance:100,units:"km"}});
-  assert.ok(fit.maxResidual < 4 && !fit.inversions.length);
+  const fit = fitProjection({kind:"equirectangular", controls, tolerance:0.1, barAtLatitude:52.4, scale:{distance:100,units:"km"}});
+  assert.ok(fit.maxResidual < fit.tolerance && !fit.inversions.length);
   const anchors = Object.fromEntries(controls.map(c => [c.id,c.at]));
+  // Small hill symbols around the Dartmoor district pin and Natural Earth
+  // v5.1.2 ne_10m_geography_regions_elevation_points. The two longer rows
+  // indicate the Cambrian uplands within ne_10m_geography_regions_polys.
+  // Leave the headwaters of the Severn open between them.
+  const hill = ([lon, lat]) => [p.at(lon-.1,lat), p.at(lon+.1,lat)];
+  const hills = [
+    hill(Dartmoor), hill([-9.742722,51.998968]), // Carrauntoohil
+    hill([-4.460029,54.260089]), hill([-4.094808,53.072536]), // Snaefell, Snowdon
+    [p.at(-3.8,53.05), p.at(-3.55,52.93), p.at(-3.52,52.72)],
+    [p.at(-3.73,52.36), p.at(-3.72,52.17), p.at(-3.56,51.95)],
+  ];
   const settlements = Object.fromEntries(Object.entries({
-    London:[14,5], Oxford:[15,2], Grantham:[18,5],
-    Dublin:[-14,6], Dundalk:[-15,5], Belfast:[-15,0],
-    Dartmoor:[-15,3], Woodstock:[-15,-7],
+    London:[14,-10], Oxford:[15,2], Grantham:[18,5],
+    Dublin:[-14,6], Dundalk:[-15,5], Belfast:[0,27],
+    Dartmoor:[0,22], Woodstock:[-12,-14],
   }).map(([k,offset]) => [k,{at:anchors[k],offset,major:true,...(k==="Dartmoor" && {kind:"landmark"})}]));
   const passages = [
     {from:"London",to:"Oxford",directed:true,mode:"land",via:[p.at(-0.65,51.56)]},
@@ -157,7 +233,7 @@ function journeys() {
     ]},
   ];
   const roads = passages.filter(s => !s.break).map(s => ({
-    kind:"track",minZoom:1,points:[anchors[s.from],...s.via,anchors[s.to]],
+    kind:"road",minZoom:1,points:[anchors[s.from],...s.via,anchors[s.to]],
   }));
   const visit = (id, place, label, locator, note, links = []) => ({
     id, place, label, locator, note, refs:[0], links:links.map(([label,hash])=>({label,hash:"#baroque-cycle-"+hash})),
@@ -196,30 +272,38 @@ function journeys() {
     K.stroke([[-68,42],[0,-16],[68,42]]),
     K.shape([[-68,-42],[0,9],[68,-42]],"interior","#e8d5a6"),
     K.shape(points(0,9,11,18),"metal","#ac4835"),
-    K.line(points(0,9,7,18),.6)),x,y,{turn});
+    K.line(points(0,9,7,18),.6)),x,y,{turn,scale:.9});
   const scene = K.group(
-    dial(1183,145,90),K.moon(934,146,26),F.rider(991,239,{scale:4,gait:"walk",dress:"cloak",hat:"brim"}),
-    letter(357,257,-12),letter(384,275,9),
+    dial(1250,145,90),K.moon(919,71,26),F.rider(986,143,{scale:4,gait:"walk",dress:"cloak",hat:"brim"}),
+    letter(103,262,-12),letter(130,280,9),
     F.carriage(300,755,{horses:1,scale:4.6,tint:"#7a3a2b"}),
-    K.line([[197,763],[538,763]],1.6),K.line([[904,246],[1286,246]],1.6),
+    K.line([[197,763],[538,763]],1.6),K.line([[890,148],[1106,148]],1.6),K.line([[43,341],[193,341]],1.6),
   );
   const titles = Object.fromEntries([
-    ["I · Enoch’s night ride",988,280,23],["Boston · 1713 · 10:33:52 am",988,310,18],
-    ["Grantham · 1655 · before daybreak",988,336,18],
-    ["II · Two letters",394,358,24],["Bob dictates on 6 September 1689",394,385,18],
-    ["Theft in Dublin · post in Belfast",394,410,18],
+    ["I · Enoch’s night ride",1028,178,23],["Boston · 1713 · 10:33:52 am",1028,206,17],
+    ["Grantham · 1655 · before daybreak",1028,231,17],
+    ["II · Two letters",118,371,23],["Bob dictates",118,399,18],["6 September 1689",118,422,18],
+    ["Theft in Dublin",118,455,18],["Post in Belfast",118,478,18],
     ["III · The slow coach",360,807,25],["16 to 27 January 1714",360,838,20],
     ["Threader skirts the towns",360,864,19],
-    ["Ireland",417,456,20,"polity"],["Irish Sea",700,332,20,"sea",65],
-    ["England",961,408,22,"polity"],["Wales",838,502,17,"polity"],
+    ["Ireland",461,437,20,"polity"],["Irish Sea",700,332,20,"sea",65],
+    ["England",1026,474,22,"polity"],["Wales",879,516,17,"polity"],
+    ["Shannon",378,318,17,"river",-76],["Trent",1083,341,17,"river",-73],
+    ["Severn",931,513,17,"river",71],["Thames",1135,663,17,"river",7],
     ["English Channel",1078,875,23,"sea",-6],
   ].map(([name,x,y,size,kind="chamber",angle=0])=>[name,{at:[x,y],size,kind,angle}]));
   return {...common,id:"baroque-cycle",name:"A ride, a letter and a coach",anchors,
-    note:"Enoch recalls his ride to Grantham when two boys ask him for a date. Bob dictates a letter in Dundalk, between two towns in Eliza’s story. Daniel sees Threader avoid the cities. The tracks sketch the rides only. The clock belongs to Boston in 1713 and the drawings are imaginary. Modern towns and shores follow Natural Earth and GeoNames (CC BY 4.0). The scale holds near 52.4° north.",
-    sources:unique([boston,memory,letters,coach,"https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",...Object.values(coords).map(c=>c[3])]),
-    geography:{chart:"land",climate:"none",compass:[118,457],cartouche:[206,61],
+    note:"Enoch recalls his ride to Grantham when two boys ask him for a date. Bob dictates a letter in Dundalk, between two towns in Eliza’s story. Daniel sees Threader avoid the cities. The dashed lines sketch the rides only. The clock belongs to Boston in 1713 and the drawings are imaginary. Modern towns, shores and waters follow Natural Earth and GeoNames (CC BY 4.0). Hill symbols suggest uplands, including Dartmoor, where the inn’s site remains open. The scale holds near 52.4° north.",
+    sources:unique([boston,memory,letters,coach,"https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",...Object.values(coords).map(c=>c[3]),
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+    ]),
+    geography:{chart:"land",climate:"none",compass:[108,601],cartouche:[206,61],
       scale:{...fit.scale,label:"100 km",width:K.round(fit.scale.width)}},
-    land:{coast:M.shores(p,shores,{box:[-6,-6,1412,972]}),roads},scene,passages,books,
+    land:{coast:M.shores(p,shores,{box:[-6,-6,1412,972]}),
+      rivers:M.streams(p,waterways),lakes:M.shores(p,loughs),hills,roads},
+    scene,passages,books,
     places:{titles,settlements,details:{
       Bath:{at:anchors.Bath,offset:[-10,-7],minZoom:2,kind:"town"},
       Winchester:{at:anchors.Winchester,offset:[11,5],minZoom:2,kind:"town"},

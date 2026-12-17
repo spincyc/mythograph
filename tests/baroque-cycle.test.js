@@ -16,6 +16,19 @@ test("Ben reaches the decade before the heading gives the year", () => {
   assert.deepEqual(roads.books[0].routes[0].stops, ["London", "Oxford", "Grantham"]);
 });
 
+test("The Thames reaches Oxford before London and the coach starts in the Dartmoor uplands", () => {
+  const { rivers, hills, coast } = roads.land;
+  const { Oxford, London, Dartmoor } = roads.places.settlements;
+  const near = ([x, y], radius) => ([u, v]) => Math.hypot(x - u, y - v) < radius;
+  const thames = rivers.find(line => line.some(near(Oxford, 6)));
+  assert.ok(thames);
+  assert.ok(thames.findIndex(near(London, 6)) > thames.findIndex(near(Oxford, 6)));
+  for (const river of rivers) {
+    assert.ok(coast.some(shore => shore.some(near(river.at(-1), 1))), "each river meets its estuary");
+  }
+  assert.ok(hills.some(line => line.some(near(Dartmoor, 15))));
+});
+
 test("Bob’s letter follows Jack in print and precedes him by date", () => {
   const bob = event("dundalk"), jack = event("jack");
   assert.ok(bob.order > jack.order && bob.t < jack.t);
