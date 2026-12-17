@@ -1,0 +1,83 @@
+{
+  "title": "Tristram Shandy",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/1079/pg1079.txt",
+    "https://www.geonames.org/2651048/",
+    "https://www.geonames.org/3029162/",
+    "https://www.geonames.org/3031133/",
+    "https://www.geonames.org/2992061/",
+    "https://www.geonames.org/3038789/",
+    "https://www.geonames.org/3037854/",
+    "https://www.geonames.org/2988507/",
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson"
+  ],
+  "routes": [
+    {
+      "name": "Tristram",
+      "note": "III · LXXXIV to C. First the crossing, then the rush south by post. Tristram gives an hour of arrival at Paris but no elapsed time for this whole trip.",
+      "tint": "#a33c2d",
+      "major": true,
+      "visits": [
+        {
+          "id": "post/dover",
+          "place": "Dover",
+          "label": "In half a dozen bounds",
+          "locator": "III · LXXXIV–LXXXV · lines 14314–14332",
+          "refs": [0, 1, 8],
+          "note": "Eugenius leads Tristram to the chaise. Half a dozen bounds bring the narrator to Dover. He boards a boat and is under sail in five minutes."
+        },
+        {
+          "id": "post/calais",
+          "place": "Calais",
+          "label": "A town on paper",
+          "locator": "III · LXXXVII–LXXXVIII · lines 14380–14431",
+          "refs": [0, 2, 8],
+          "note": "Tristram admits how little he knows about Calais, then writes up the town like a local official."
+        },
+        {
+          "id": "post/boulogne",
+          "place": "Boulogne-sur-Mer",
+          "label": "A hurried change",
+          "locator": "III · XC · lines 14515–14526",
+          "refs": [0, 3, 8],
+          "note": "At Boulogne even a change of horses threatens to cost him his lead on his pursuer. Bystanders try to guess his crime."
+        },
+        {
+          "id": "post/montreuil",
+          "place": "Montreuil",
+          "label": "The list begins",
+          "locator": "III · XCII–XCIII · lines 14652–14669",
+          "refs": [0, 4],
+          "note": "After Janatone at the chaise door, Tristram wants to get to Abbeville before Death can catch him. The first stage to Nampont counts for a post and a half."
+        },
+        {
+          "id": "post/abbeville",
+          "place": "Abbeville",
+          "label": "The spinners are asleep",
+          "locator": "Vol. 3 · Ch. XCIII · lines 14662–14670",
+          "refs": [0, 5],
+          "note": "Three single posts follow the first stage. By the time Tristram gets here the people he wanted to see at work have gone to bed."
+        },
+        {
+          "id": "post/amiens",
+          "place": "Amiens",
+          "label": "No news of Amiens",
+          "locator": "III · XCVIII · lines 14799–14805",
+          "refs": [0, 6],
+          "note": "A short list carries the reader through Ailly au clochers, Hixcourt and Pequignay to Amiens. Tristram has almost nothing to add about the town."
+        },
+        {
+          "id": "post/paris",
+          "place": "Paris",
+          "label": "Nine at night",
+          "locator": "Vol. 3 · Ch. C · lines 14873–14886",
+          "refs": [0, 7],
+          "note": "Three repetitions of the city’s name and the crack of a whip mark arrival. The traveller in black tells us the hour as he describes the postilion’s jacket."
+        }
+      ],
+      "stops": ["Dover", "Calais", "Boulogne-sur-Mer", "Montreuil", "Abbeville", "Amiens", "Paris"],
+      "refs": [0, 1, 8, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "limits": "Gutenberg 1079, collected volume III. Straight connections show the order of calls. The precise roads, sea track and appearance of the chaise are conjectural. The four intervals in XCIII give neither hours nor modern distances. The later family walk at Auxerre belongs to another journey."
+}
