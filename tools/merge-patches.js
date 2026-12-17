@@ -171,15 +171,15 @@ function merge(root, patches) {
           // Source fields and individual marks are compact arrays in the
           // register. Replace a changed row in place when its shape permits.
           const compact = fields => "[" + fields.map(v => JSON.stringify(v)).join(", ") + "]";
+          const marks = rows => "[\n      " + rows.map(compact).join(",\n      ") + "\n    ]";
           for (const [key, value] of Object.entries(row)) {
             const before = old[i][key];
             if (same(value, before)) continue;
             if (Array.isArray(value) && Array.isArray(before)) {
-              if (key === "marks" && value.length === before.length) {
-                value.forEach((mark, n) => {
-                  if (!same(mark, before[n])) text = text.replace(compact(before[n]), () => compact(mark));
-                });
-              } else text = text.replace(compact(before), () => compact(value));
+              // Insert, remove or reorder marks as one block. Replacing each
+              // mark in turn can rewrite a freshly inserted copy of the next.
+              const format = key === "marks" ? marks : compact;
+              text = text.replace(format(before), () => format(value));
               continue;
             }
             if (typeof value !== "string" || typeof before !== "string") continue;

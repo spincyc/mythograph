@@ -142,4 +142,10 @@ test("a revised locator and compact source row preserve neighbouring guide ancho
   const { next } = changes.get(file);
   assert.equal(next.split("\n").length, original.split("\n").length);
   assert.deepEqual(JSON.parse(next).find(w => w.id === record.id), { ...record, field, marks });
+
+  const reordered = [marks[1], marks[0], ...marks.slice(2), ["Afterword", "Source", "A final detail", "reported"]];
+  const expanded = merge(path.resolve(__dirname, ".."), [{ group: record.group, works: { [record.id]: { marks: reordered } } }]);
+  const text = expanded.get(file).next;
+  assert.equal(text.split("\n").length, original.split("\n").length + 1);
+  assert.deepEqual(JSON.parse(text).find(w => w.id === record.id).marks, reordered);
 });
