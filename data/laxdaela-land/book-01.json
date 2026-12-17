@@ -1,0 +1,170 @@
+{
+  "title": "Laxdæla Saga",
+  "sources": ["https://www.gutenberg.org/cache/epub/17803/pg17803.txt"],
+  "limits": "Press, chapters LIV–LV, LXII–LXIV and LXXI. Each route follows selected places in reading order. The first two end at separate dairies. The third follows the claim across two changes of scene. No modern farm locations are assumed.",
+  "routes": [
+    {
+      "name": "Thorgerd and the raiders",
+      "time": "LIV–LV",
+      "note": "The party leaves Herdholt to avenge Kjartan. At the dairy it encounters the man Thorgerd once welcomed as a child.",
+      "tint": "#963728",
+      "major": true,
+      "refs": [0],
+      "stops": ["Herdholt · LV", "Lea-shaws", "Oxgrove", "Bolli’s dairy"],
+      "visits": [
+        {
+          "id": "raid/start",
+          "place": "Herdholt · LV",
+          "label": "Thorgerd joins",
+          "locator": "Press · LIV–LV · 4740–4751, 4761–4763",
+          "note": "Thorgerd makes ten riders. She insists on going because she thinks her sons need urging.",
+          "refs": [0]
+        },
+        {
+          "id": "raid/shore",
+          "place": "Lea-shaws",
+          "label": "Along the shore",
+          "locator": "Press · LV · 4761–4766",
+          "note": "The riders pass Lea-shaws early in the night and reach the woods of Saelingsdale in the morning.",
+          "refs": [0]
+        },
+        {
+          "id": "raid/wood",
+          "place": "Oxgrove",
+          "label": "Horses in the wood",
+          "locator": "Press · LV · 4771–4788",
+          "note": "After crossing Ran-meads they reach Oxgrove and ride above Hammer-Meadow. A shepherd sees the horses. The raiders stop him before he can warn Bolli.",
+          "refs": [0]
+        },
+        {
+          "id": "raid/dairy",
+          "place": "Bolli’s dairy",
+          "label": "A pierced shield",
+          "locator": "Press · LV · 4765–4768, 4788–4793, 4832–4849",
+          "note": "At the dairy by the river Helgi thrusts his spear through the shield and into Bolli. Steinthor Olafson strikes with an axe.",
+          "refs": [0],
+          "links": [
+            { "label": "Who killed the elder Bolli?", "hash": "#laxdaela?item=father" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bolli’s sons with Thorgils",
+      "time": "LXII–LXIV",
+      "note": "Thorleik and Bolli ride together. Another dairy stands at the end of this road. This time the shepherd brings the warning home.",
+      "tint": "#246063",
+      "major": true,
+      "refs": [0],
+      "stops": ["Hord-Dale", "Isleford", "Bankford", "Water-Nook wood", "Sarp"],
+      "visits": [
+        {
+          "id": "sons/dale",
+          "place": "Hord-Dale",
+          "label": "Thorgils leads",
+          "locator": "Press · LXII · 5316–5323",
+          "note": "The brothers ride up Hord-Dale with Thorgils, then over Sweeping-Pass and across Long-waterdale.",
+          "refs": [0]
+        },
+        {
+          "id": "sons/north",
+          "place": "Isleford",
+          "label": "The first ford",
+          "locator": "Press · LXII · 5322–5325",
+          "note": "The party crosses North-river at Isleford.",
+          "refs": [0]
+        },
+        {
+          "id": "sons/white",
+          "place": "Bankford",
+          "label": "The second ford",
+          "locator": "Press · LXII · 5324–5327",
+          "note": "They ford White-river below By and ride on through Reekdale.",
+          "refs": [0]
+        },
+        {
+          "id": "sons/wood",
+          "place": "Water-Nook wood",
+          "label": "An overnight halt",
+          "locator": "Press · LXII–LXIII · 5326–5337, 5355–5370, 5380–5388",
+          "note": "Thorgils learns that Helgi is at Sarp. The party spends the night in the wood. In the morning Helgi’s shepherd goes out and reports back.",
+          "refs": [0]
+        },
+        {
+          "id": "sons/sarp",
+          "place": "Sarp",
+          "label": "Footbiter strikes",
+          "locator": "Press · LXIV · 5511–5526, 5535–5562, 5568–5571",
+          "note": "The riders surround the dairy and break its roof beam. When Helgi comes out, Thorgils wounds him and young Bolli kills him. Bolli spares Helgi’s son.",
+          "refs": [0],
+          "links": [
+            { "label": "The sword of both Bollis", "hash": "#laxdaela?item=footbiter" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Snorri and the brothers’ claim",
+      "time": "LXXI",
+      "note": "Snorri rides out and back to negotiate. The two breaks separate his errand, the award and payment of the fines.",
+      "tint": "#246063",
+      "major": true,
+      "refs": [0],
+      "stops": ["Tongue", "Herdholt · LXXI", "Tongue", "Drangar", "Thorness Thing"],
+      "visits": [
+        {
+          "id": "peace/tongue",
+          "place": "Tongue",
+          "label": "A fine for Helgi",
+          "locator": "Press · LXXI · 6043–6049, 6064–6082",
+          "note": "At Tongue the brothers speak of attacking Olaf’s sons. Snorri thinks Helgi’s death was enough. Bolli answers that Helgi’s death drew its own fine.",
+          "refs": [0],
+          "links": [
+            { "label": "Bolli’s answer", "hash": "#laxdaela?item=reply" }
+          ]
+        },
+        {
+          "id": "peace/offer",
+          "place": "Herdholt · LXXI",
+          "label": "The same farm",
+          "locator": "Press · LXXI · 6083–6096, 6102–6112",
+          "note": "Snorri rides to the farm the first raiders left. Halldor offers money for the father’s death if his terms are met.",
+          "refs": [0],
+          "links": [
+            { "label": "Halldor’s conditions", "hash": "#laxdaela?item=offer" }
+          ]
+        },
+        {
+          "id": "peace/return",
+          "place": "Tongue",
+          "label": "Terms brought home",
+          "locator": "Press · LVI, LXXI · 4908–4911, 6112–6119",
+          "note": "Snorri rides home to Tongue and brings the brothers Halldor’s terms. Bolli asks Snorri to serve as their arbiter.",
+          "refs": [0]
+        },
+        {
+          "id": "peace/award",
+          "place": "Drangar",
+          "label": "Two arbiters",
+          "locator": "Press · LXXI · 6115–6127",
+          "note": "After the winter the parties meet on Shawstrand. Snorri and Steinthor Thorlakson announce their award. Its value goes untold.",
+          "refs": [0],
+          "links": [
+            { "label": "The two Steinthors", "hash": "#laxdaela?item=award" }
+          ]
+        },
+        {
+          "id": "peace/payment",
+          "place": "Thorness Thing",
+          "label": "The fines paid",
+          "locator": "Press · LXXI · 6125–6131",
+          "note": "The narrator confirms payment. Halldor gives Bolli a sword and Steinthor Olafson gives Thorleik a shield. The peace holds.",
+          "refs": [0],
+          "links": [
+            { "label": "What the narrator tells us", "hash": "#laxdaela?item=paid" }
+          ]
+        }
+      ]
+    }
+  ]
+}
