@@ -142,10 +142,10 @@ function integrity(w, metrics, required) {
     // The same places can carry two readings. Keep both only when the
     // evidence differs. A two-stop scene counts only with separate cited
     // visits, as in the returns to the lumber room in The Trial.
-    const paths = w.books.flatMap(book => [...new Map(book.routes.filter(r =>
+    const paths = [...new Map(w.books.flatMap(book => book.routes).filter(r =>
       (r.stops.length > 2 && new Set(r.stops).size > 1) ||
       (r.visits?.length === 2 && r.visits[0].locator !== r.visits[1].locator)).map(r => [
-      JSON.stringify([r.stops, r.visits?.map(v => v.locator)]), r])).values()]);
+      JSON.stringify([r.stops, r.visits?.map(v => v.locator)]), r])).values()];
     const stops = paths.reduce((n, r) => n + r.stops.length, 0);
     const or = required.routesOrStops;
     if (or && (metrics.routes >= or[0] || metrics.stops >= or[1]) && paths.length < or[0] && stops < or[1])

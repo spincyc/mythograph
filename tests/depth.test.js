@@ -118,6 +118,20 @@ test("padding a floor with repeated routes, unlocated hops, sources or identical
   assert.equal(integrity(w, { spec: 50 }, { spec: 50 }).length, 2);
 });
 
+test("repeating a journey across volumes counts only with separate evidence", () => {
+  const { integrity } = require("../tools/depth");
+  const trip = chapter => ({ stops: ["port", "road", "court"],
+    visits: [1, 2, 3].map(page => ({ locator: chapter + ", p. " + page })) });
+  const w = { geography: { sources: [] }, books: [
+    { routes: [trip("Book I")] }, { routes: [trip("Book I")] },
+  ] };
+  const counts = { routes: 2, stops: 6 };
+  assert.deepEqual(integrity(w, counts, counts), ["distinct routes: 1 < 2", "distinct stops: 3 < 6"]);
+  assert.deepEqual(integrity(w, counts, { routesOrStops: [2, 6] }), ["distinct journeys: 1 < 2 and stops: 3 < 6"]);
+  w.books[1].routes[0] = trip("Book II");
+  assert.deepEqual(integrity(w, counts, counts), []);
+});
+
 test("a short-story reduction needs evidence for exactly one complete story below 15,000 words", () => {
   const { storyFloors } = require("../tools/depth");
   const proof = { work: "tale", form: "short story", words: 14999, edition: "Example edition",
