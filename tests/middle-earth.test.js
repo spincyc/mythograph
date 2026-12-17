@@ -2,6 +2,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
+const { crosses, pierces } = require("../tools/kit/tree");
+const { prepareWorld } = require("../atlas/cartography");
 const { estimated } = require("../atlas/journeys");
 const timeline = require("../atlas/render/timeline-layout");
 
@@ -30,6 +32,20 @@ test("both maps distinguish individual estimates from settled locations", () => 
     assert.equal(estimated(map, known), false);
     assert.equal(estimated(map, guess), true);
     assert.equal(map.geography.scale.label, "MOST POSITIONS ESTIMATED");
+  }
+});
+
+test("the family tree includes both disputed lines to Gil-galad without crossing any line or card", () => {
+  const { nodes, edges, unions } = prepareWorld(world("middle-earth-genealogy"));
+  const fathers = edges.filter(e => e.to === "gil-galad" && e.kind === "parent" && e.certainty === "disputed");
+  assert.deepEqual(fathers.map(e => e.from).sort(), ["fingon", "orodreth"]);
+  const lines = [...edges, ...unions.flatMap(u => [...u.partnerSegs, ...u.childSegs])];
+  const segments = lines.flatMap(({ pts }) => pts.slice(1).map((p, i) => [pts[i], p]));
+  for (const [i, segment] of segments.entries()) {
+    assert.ok(!segments.slice(i + 1).some(other => crosses(segment, other)), `Crossing at ${segment}`);
+    for (const { name, _rect: { x, y, w, h } } of nodes) {
+      assert.ok(!pierces(segment, [x, y, w, h], 0), name);
+    }
   }
 });
 
