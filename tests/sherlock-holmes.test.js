@@ -1,5 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { compile } = require("../tools/data");
+const { review } = require("../tools/review");
 
 function sheet(id) {
   const read = file => require(`../data/${id}/${file}`);
@@ -39,8 +41,28 @@ test("Mary meets her guide at the Lyceum and visits Thaddeus before Norwood", ()
   assert.deepEqual(mary.stops.slice(1, 5), [
     "Lyceum Theatre", "Vauxhall Bridge", "Thaddeus Sholto’s house", "Pondicherry Lodge",
   ]);
-  assert.match(mary.visits.find(v => v.place === "Lyceum Theatre").note, /third pillar from the left at seven/);
+  const visit = mary.visits.find(v => v.id === "mary-morstan/lyceum");
+  assert.equal(visit.place, "Lyceum Theatre");
+  assert.match(visit.note, /third pillar from the left at seven/);
   assert.ok(london.places.estimates["Pondicherry Lodge"][1] > 920);
+});
+
+test("Toby doubles back from the wrong barrel before taking the trail to the wharf", () => {
+  const work = require("../data/works/britain.json").find(w => w.id === "the-sign-of-the-four");
+  assert.match(work.question, /Toby.*search goes astray/);
+  const toby = route(london.books.find(b => b.title === work.book), "Toby’s trail");
+  assert.deepEqual(toby.stops.slice(-4), [
+    "Knight’s Place", "The timber-yard, Nine Elms", "Knight’s Place", "Smith’s Wharf",
+  ]);
+  assert.match(toby.note, /barrel of creosote.*wrong one/);
+});
+
+test("the West End stays legible at full scale and both Holmes views pass review", () => {
+  const { worlds } = compile({ ids: ["sherlock-holmes", "baker-street"] });
+  const severe = ["Bare ground", "Small type", "Mostly estimates", "Crowded corner", "Nothing to read"];
+  for (const world of worlds) {
+    assert.deepEqual(review(world).filter(f => f.level === "must" || severe.includes(f.kind)), []);
+  }
 });
 
 test("Melas leaves to the south and Woolwich is beyond the east edge", () => {
