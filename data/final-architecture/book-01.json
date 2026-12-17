@@ -1,0 +1,95 @@
+{
+  "title": "Shards of Earth",
+  "limits": "The English preview gives three intervals. Its second interval has no upper bound. Solace’s two visits and the author’s account of the peace have their own starting points.",
+  "sources": [
+    "https://bingebooks.com/book/shards-of-earth",
+    "https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html",
+    "https://www.panmacmillan.com/authors/adrian-tchaikovsky/shards-of-earth/9781529051902"
+  ],
+  "routes": [
+    {
+      "name": "Solace’s shuttle",
+      "note": "The transfer from the Wu Zhao ends with a lead on Idris.",
+      "major": true,
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "signal/shuttle",
+          "place": "Wu Zhao",
+          "label": "The shuttle leaves",
+          "locator": "Wu Zhao · Clearance for docking",
+          "refs": [0],
+          "note": "From the Wu Zhao, Solace and her squad take a shuttle across to Lune. The station commemorates Earth’s lost moon."
+        },
+        {
+          "id": "signal/ash",
+          "place": "Lune Station",
+          "label": "Ash has a lead",
+          "locator": "Lune Station · Dry dock gantry",
+          "refs": [0, 1],
+          "note": "Solace asks Ash whether the Architects have been gone for forty years. Ash sends her a ship’s name and position. Tchaikovsky’s introduction gives fifty years since the war ended."
+        }
+      ],
+      "stops": ["Wu Zhao", "Lune Station"]
+    },
+    {
+      "name": "The lost freighter",
+      "note": "The Gamin misses Roshu. Only its last departure and the place of discovery are known.",
+      "major": true,
+      "refs": [0],
+      "visits": [
+        {
+          "id": "signal/departure",
+          "place": "Amraji",
+          "label": "The Gamin leaves",
+          "locator": "History of the Gamin · Evacuation of Amraji",
+          "refs": [0],
+          "note": "Fifty-one years after Earth fell, four crew and over seven hundred passengers leave Amraji aboard the Gamin. Their destination is Roshu. They never arrive.",
+          "links": [
+            { "label": "The Gamin leaves", "hash": "#final-architecture-signals?item=departure" }
+          ]
+        },
+        {
+          "id": "signal/found",
+          "place": "The Gamin",
+          "label": "The Corps finds it",
+          "locator": "History of the Gamin · Cartography Corps expedition",
+          "refs": [0],
+          "note": "Over seventy years pass between the evacuation and the discovery. The Cartography Corps reports the wreck and continues its search for new routes.",
+          "links": [
+            { "label": "The Corps finds it", "hash": "#final-architecture-signals?item=found" }
+          ]
+        }
+      ],
+      "stops": ["Amraji", "The Gamin"]
+    },
+    {
+      "name": "The Vulture God",
+      "note": "A year after the Corps, Idris reaches the beacon.",
+      "major": true,
+      "refs": [0, 2],
+      "visits": [
+        {
+          "id": "signal/approach",
+          "place": "Idris emerges",
+          "label": "The signal is clear",
+          "locator": "Vulture God · Return to real space",
+          "refs": [0],
+          "note": "Idris brings the Vulture God out of unspace close enough to hear the beacon. He steers sideways to line up the salvage vessel with the tumbling freighter."
+        },
+        {
+          "id": "signal/salvage",
+          "place": "The Gamin",
+          "label": "Over 122 years",
+          "locator": "Vulture God · The Gamin’s history and Idris’s approach",
+          "refs": [0, 2],
+          "note": "Add 51 years, over 70, then one to salvage. Pan Macmillan allows only eighty since Earth fell.",
+          "links": [
+            { "label": "Over 122 years", "hash": "#final-architecture-signals?item=salvage" }
+          ]
+        }
+      ],
+      "stops": ["Idris emerges", "The Gamin"]
+    }
+  ]
+}

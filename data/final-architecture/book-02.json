@@ -1,0 +1,54 @@
+{
+  "title": "Eyes of the Void",
+  "limits": "Havaer remembers the return in chapter one. Publishers Weekly locates the laboratory. SuperSummary supplies the Temple and the nursery. The intervening route remains unknown.",
+  "sources": ["https://www.publishersweekly.com/9780316705875", "https://www.supersummary.com/eyes-of-the-void/summary/"],
+  "routes": [
+    {
+      "name": "Idris under guard",
+      "note": "The Temple leaves Arc Pallator. The next known site is the laboratory. The lift into orbit follows the observation.",
+      "major": true,
+      "refs": [0, 1],
+      "visits": [
+        {
+          "id": "signal/ruins",
+          "place": "Arc Pallator",
+          "label": "Arc Pallator",
+          "locator": "Publishers Weekly · The investigation of Originator ruins",
+          "refs": [0, 1],
+          "note": "The review gives Idris’s intended destination. In the guide he reaches the ruins, where he feels their pressure on unspace.",
+          "links": [
+            { "label": "Arc Pallator", "hash": "#final-architecture-signals?item=ruins" }
+          ]
+        },
+        {
+          "id": "signal/temple",
+          "place": "The Temple",
+          "label": "Taken captive",
+          "locator": "SuperSummary · The evacuation of Arc Pallator",
+          "refs": [1],
+          "note": "Emmaneth takes Idris from his first captors and carries him into the Temple. The Essiel send the building itself off the planet. The account leaves a gap before the laboratory."
+        },
+        {
+          "id": "signal/lab",
+          "place": "Criccieth’s Hell",
+          "label": "Criccieth’s Hell",
+          "locator": "Publishers Weekly · The abduction and the laboratory",
+          "refs": [0],
+          "note": "His captors bring Idris to a working Originator laboratory on Criccieth’s Hell. The review leaves the course of the journey open.",
+          "links": [
+            { "label": "The Machine", "hash": "#final-architecture-signals?item=machine" }
+          ]
+        },
+        {
+          "id": "signal/orbit",
+          "place": "In orbit",
+          "label": "A fragment rises",
+          "locator": "SuperSummary · The failing installation",
+          "refs": [1],
+          "note": "Only later does part of the laboratory move. The guide describes Idris lifting a piece of the installation into orbit as radiation threatens the occupants."
+        }
+      ],
+      "stops": ["Arc Pallator", "The Temple", "Criccieth’s Hell", "In orbit"]
+    }
+  ]
+}

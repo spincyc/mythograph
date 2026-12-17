@@ -1,0 +1,63 @@
+{
+  "title": "Lords of Uncreation",
+  "limits": "Only chapter one fixes the exchange at Assur. SuperSummary and Publishers Weekly disagree about the Presence. The ending awaits confirmation in the novel.",
+  "sources": [
+    "https://www.scifinow.co.uk/wp-content/uploads/2022/12/Lords-Of-Uncreation-Chapter-One-SciFiNow.pdf",
+    "https://www.supersummary.com/lords-of-uncreation/summary/"
+  ],
+  "routes": [
+    {
+      "name": "The Skipjack",
+      "note": "Andecka flies out from Assur. Grave catches up before they address the Architect.",
+      "major": true,
+      "refs": [0],
+      "visits": [
+        {
+          "id": "signal/warning",
+          "place": "Assur",
+          "label": "Assur evacuates",
+          "locator": "Chapter 1 · pp. 4–7, the Skipjack’s intercept",
+          "refs": [0],
+          "note": "Andecka arrived in time to warn Assur. Now Staven takes the Skipjack away from the planet to intercept the approaching Architect."
+        },
+        {
+          "id": "signal/pair",
+          "place": "Intercept",
+          "label": "Two petitioners",
+          "locator": "Chapter 1 · pp. 9–10 and 13–14, the joint appeal",
+          "refs": [0],
+          "note": "The Gran Brigitte catches up. Grave and Andecka agree on a strategy, then together try to make the Architect feel the life of Assur.",
+          "links": [
+            { "label": "A plea in return", "hash": "#final-architecture-signals?item=plea" }
+          ]
+        }
+      ],
+      "stops": ["Assur", "Intercept"]
+    },
+    {
+      "name": "Olli’s return",
+      "note": "The guide follows a second appeal, this time for a weapon to bring back to Estoc.",
+      "major": true,
+      "refs": [1],
+      "visits": [
+        {
+          "id": "signal/seat",
+          "place": "Seat of Record",
+          "label": "Aklu’s petition",
+          "locator": "SuperSummary · Olli takes Aklu to the Seat of Record",
+          "refs": [1],
+          "note": "In the guide Aklu asks for a weapon. The answer is a small vessel called the Razor’s Edge."
+        },
+        {
+          "id": "signal/estoc",
+          "place": "Estoc",
+          "label": "A false population",
+          "locator": "SuperSummary · Olli’s return to Estoc",
+          "refs": [1],
+          "note": "Olli uses the Razor’s Edge to imitate a vast population in unspace. The signal draws the Architects to Estoc."
+        }
+      ],
+      "stops": ["Seat of Record", "Estoc"]
+    }
+  ]
+}
