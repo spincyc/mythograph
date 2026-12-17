@@ -6,6 +6,7 @@ const vm = require("node:vm");
 
 const { compile } = require("../engine/spec");
 const { library } = require("../tools/data");
+const { review } = require("../tools/review");
 const { renderHTML, buildSite } = require("../tools/build");
 const Cartography = require("../atlas/cartography");
 const AtlasTimelineLayout = require("../atlas/render/timeline-layout");
@@ -200,6 +201,8 @@ test("all 26 genealogies support dynamic panel reflow, lineage cones, era rails,
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
 
   for (const w of worlds) {
+    const collisions = review(w).filter(f => f.kind === "Line through a card" || f.kind === "Crossing lines");
+    assert.deepEqual(collisions, [], w.id);
     const geo = w.geography;
     assert.ok(geo.dynamic, `${w.id} missing dynamic metadata`);
     assert.ok(Array.isArray(geo.dynamic.eras) && geo.dynamic.eras.length >= 3, `${w.id} needs >=3 eras`);
