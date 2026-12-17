@@ -1,0 +1,106 @@
+{
+  "title": "Kojiki",
+  "routes": [
+    {
+      "name": "Izanagi",
+      "note": "IX · The man who came for his sister runs from her. Follow his detours as one pursuer stops to eat and the next pursuers turn back.",
+      "tint": "#286261",
+      "visits": [
+        {
+          "id": "kojiki/door",
+          "place": "Palace door",
+          "label": "Come home",
+          "locator": "Chamberlain · IX · at the palace",
+          "refs": [0],
+          "note": "IX · Izanagi asks Izanami to return. She has eaten in Hades but will consult its deities. She goes back inside, forbidding him to look."
+        },
+        {
+          "id": "kojiki/room",
+          "place": "Inner room",
+          "label": "A single light",
+          "locator": "Chamberlain · IX · the left comb",
+          "refs": [0],
+          "note": "IX · Izanagi breaks off a comb tooth and goes in with a light. He sees the eight Thunder-Deities in her body and flees. Chamberlain identifies the tooth as the light in note 9."
+        },
+        {
+          "id": "kojiki/vines",
+          "place": "Grapes",
+          "label": "The head-dress",
+          "locator": "Chamberlain · IX · first pursuit",
+          "refs": [0],
+          "note": "IX · Izanami sends a pursuer. Izanagi casts down his head-dress and it turns into grapes. She eats while he keeps running."
+        },
+        {
+          "id": "kojiki/bamboo",
+          "place": "Shoots",
+          "label": "The right comb",
+          "locator": "Chamberlain · IX · the pursuer returns",
+          "refs": [0],
+          "note": "IX · This time the comb from the other side of his hair turns into bamboo shoots. The same pursuer stops to pull them up and eat."
+        },
+        {
+          "id": "kojiki/foot",
+          "place": "Three peaches",
+          "label": "At the Even Pass",
+          "locator": "Chamberlain · IX · the three peaches",
+          "refs": [0],
+          "note": "IX · At the foot of the pass Izanagi turns the Thunder-Deities and their warriors back with three peaches. Izanami herself follows. The rock comes last.",
+          "links": [
+            { "label": "Who can cross the rock?", "hash": "#kojiki?item=stone" }
+          ]
+        }
+      ],
+      "stops": ["Palace door", "Inner room", "Grapes", "Shoots", "Three peaches"],
+      "refs": [0],
+      "major": true
+    },
+    {
+      "name": "Amaterasu",
+      "note": "XVI · Laughter reaches the hidden deity. Watch her move towards the mirror before another hand takes hers.",
+      "tint": "#ae4830",
+      "visits": [
+        {
+          "id": "kojiki/inside",
+          "place": "Rock dwelling",
+          "label": "The door closes",
+          "locator": "Chamberlain · XVI · the withdrawal",
+          "refs": [1],
+          "note": "XVI · Amaterasu makes the door fast behind her. Heaven and the Reed-Plains go dark. Outside, Uzume’s stamping sets the company laughing.",
+          "links": [
+            { "label": "What she hears", "hash": "#kojiki?item=laughter" }
+          ]
+        },
+        {
+          "id": "kojiki/opening",
+          "place": "Open door",
+          "label": "She opens a crack",
+          "locator": "Chamberlain · XVI · the question and answer",
+          "refs": [1],
+          "note": "XVI · Still inside, she asks why they laugh. While Uzume answers, Grand-Jewel and his companion show her the mirror. She moves towards it.",
+          "links": [
+            { "label": "The mirror at the door", "hash": "#kojiki?item=mirror" }
+          ]
+        },
+        {
+          "id": "kojiki/outside",
+          "place": "Outside",
+          "label": "A waiting hand",
+          "locator": "Chamberlain · XVI · the emergence",
+          "refs": [1],
+          "note": "XVI · Hand-Strength draws Amaterasu out by the hand. Grand-Jewel then stretches a rope behind her and warns her against retreat.",
+          "links": [
+            { "label": "The limit on her return", "hash": "#kojiki?item=rope" }
+          ]
+        }
+      ],
+      "stops": ["Rock dwelling", "Open door", "Outside"],
+      "refs": [1],
+      "major": true
+    }
+  ],
+  "sources": [
+    "https://en.wikisource.org/wiki/Kojiki_(Chamberlain,_1882)/Section_9",
+    "https://en.wikisource.org/wiki/Kojiki_(Chamberlain,_1882)/Section_16"
+  ],
+  "limits": "Basil Hall Chamberlain, 1882, sections IX and XVI. The upper path ends at the three peaches. The rock divides the siblings afterwards. The two episodes have no connecting road."
+}
