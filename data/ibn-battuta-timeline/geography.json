@@ -1,0 +1,380 @@
+{
+  "chart": "timeline",
+  "note": "Count the pages between the two endings. Page 230 brings another audience with Abu Anan. Read on through the caravan, the gift and the departure from Nakda. No new year follows at Fez.",
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/b/bd/The_Travels_of_Ibn_Bat%C5%ABta.pdf",
+    "https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp",
+    "https://ojs.unito.it/index.php/kervan/article/download/5785/5229/#page=11"
+  ],
+  "archetype": "chronicle",
+  "cartouche": [700, 42],
+  "calendar": "Printed pages in Lee",
+  "chronology": {
+    "basis": "The axis counts printed pages in Samuel Lee’s 1829 abridgment. Switch to passage order to separate two actions on page 226. The Hijri dates stay with their own verbs.",
+    "travel": "Twice Ibn Battuta ends his journey in Fez. In between, page 230 brings him to the same court on the way from Granada to Sigilmasa. The list of riverside towns on page 237 precedes his visits on page 241.",
+    "uncertainty": "Page 242 dates departure from Nakda. Page 243 leaves arrival open. Fordham’s editorial transition puts arrival in December 1355. Tresso, pp. 141–142, assigns that month to completed dictation and puts settlement in early 1354.",
+    "refs": [0, 1, 2]
+  },
+  "tracks": [
+    { "id": "fez", "label": "Fez", "sublabel": "Audiences", "tint": "#a14025", "kind": "thread" },
+    { "id": "strait", "label": "Strait", "sublabel": "Two crossings", "tint": "#315f79", "kind": "thread" },
+    { "id": "sand", "label": "Sahara", "sublabel": "Caravans", "tint": "#896026", "kind": "thread" },
+    { "id": "river", "label": "Mali", "sublabel": "Court and river", "tint": "#346048", "kind": "thread" }
+  ],
+  "scale": {
+    "unit": "page",
+    "xLeft": 153,
+    "xRight": 1364,
+    "segments": [
+      { "id": "pages", "t0": 225, "t1": 244, "mode": "linear", "weight": 1 }
+    ]
+  },
+  "axis": {
+    "ticks": [
+      { "t": 226, "label": "p. 226", "major": true, "segment": "pages" },
+      { "t": 228, "label": "p. 228", "major": true, "segment": "pages" },
+      { "t": 230, "label": "p. 230", "major": true, "segment": "pages" },
+      { "t": 232, "label": "p. 232", "major": true, "segment": "pages" },
+      { "t": 234, "label": "p. 234", "major": true, "segment": "pages" },
+      { "t": 236, "label": "p. 236", "major": true, "segment": "pages" },
+      { "t": 238, "label": "p. 238", "major": true, "segment": "pages" },
+      { "t": 240, "label": "p. 240", "major": true, "segment": "pages" },
+      { "t": 242, "label": "p. 242", "major": true, "segment": "pages" },
+      { "t": 243, "label": "p. 243", "major": true, "segment": "pages" }
+    ]
+  },
+  "events": [
+    {
+      "id": "first",
+      "track": "fez",
+      "t": 226,
+      "name": "The first ending",
+      "date": "Shaaban 750 AH",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 1,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXIV · p. 226, lines 4–17",
+      "note": "In the last part of Shaaban the traveller reaches Fez and greets Abu Anan. After weighing him against other rulers, he declares the journey over.",
+      "refs": [0]
+    },
+    {
+      "id": "father",
+      "track": "strait",
+      "t": 226,
+      "name": "To Tangier",
+      "kind": "divergence",
+      "segment": "pages",
+      "readingOrder": 2,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXIV · p. 226, lines 22–27",
+      "note": "A wish to visit his father’s tomb sends him to Tangier. At Subta he decides to cross to Spain.",
+      "refs": [0]
+    },
+    {
+      "id": "granada",
+      "track": "strait",
+      "t": 227,
+      "name": "Granada",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 3,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXIV · pp. 227–228",
+      "note": "He reaches Granada by way of Málaga. He describes the ruler’s illness and the money sent by the ruler’s mother. He never meets the king.",
+      "refs": [0]
+    },
+    {
+      "id": "gibraltar",
+      "track": "strait",
+      "t": 229,
+      "name": "Back to Subta",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 4,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · p. 229",
+      "note": "In the first sentence of the last chapter he leaves Granada for Gibraltar and sails back across the strait.",
+      "refs": [0]
+    },
+    {
+      "id": "middle",
+      "track": "fez",
+      "t": 230,
+      "name": "Another farewell",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 5,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 230–231",
+      "note": "He has come back from Spain by way of Marrakish and Miknasa. This time he presents himself to Abu Anan and takes leave almost in the same breath.",
+      "refs": [0]
+    },
+    {
+      "id": "caravan",
+      "track": "sand",
+      "t": 231,
+      "name": "Out of Sigilmasa",
+      "date": "Moharram 753 AH",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 6,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · p. 231, lines 2–15",
+      "note": "He leaves with a company of merchants early in Moharram. Twenty-five days later he reaches Thaghari, where salt slabs form the walls of the houses.",
+      "refs": [0]
+    },
+    {
+      "id": "desert",
+      "track": "sand",
+      "t": 233,
+      "name": "Roads in sand",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 7,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · p. 233 and note on the crossing",
+      "note": "The wind erases the road. Lee prints ten days for this crossing but prefers a variant of two months in a footnote. Neither duration fixes a date for arrival.",
+      "refs": [0]
+    },
+    {
+      "id": "latin",
+      "track": "sand",
+      "t": 234,
+      "name": "Abu Latin",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 8,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 233–234",
+      "note": "The traveller wants to go home. Curiosity wins and he stays fifty days. He will go on to Mali.",
+      "refs": [0]
+    },
+    {
+      "id": "catalogue",
+      "track": "river",
+      "t": 237,
+      "name": "A river’s course",
+      "date": "Before the visits",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 9,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 236–238",
+      "note": "Tambactu and Kawkaw occur first in a description of the river. The narrator promises to describe both places later.",
+      "refs": [0]
+    },
+    {
+      "id": "mali",
+      "track": "river",
+      "t": 238,
+      "name": "The royal city",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 10,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · p. 238",
+      "note": "The voice shifts back from the course of the river to the traveller’s own path. He passes the Sansara and reaches Mali.",
+      "refs": [0]
+    },
+    {
+      "id": "meal",
+      "track": "river",
+      "t": 239,
+      "name": "A gift of food",
+      "date": "Two months pass",
+      "kind": "revelation",
+      "segment": "pages",
+      "readingOrder": 11,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · p. 239",
+      "note": "He expects clothing and horses. A meal arrives instead. He waits two more months before telling Mansi Soleiman how little he has received.",
+      "refs": [0]
+    },
+    {
+      "id": "leave",
+      "track": "river",
+      "t": 240,
+      "name": "Leaving Mali",
+      "date": "Moharram 754 AH",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 12,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 240–241",
+      "note": "Lee splits the date across a page turn. Moharram closes page 240 and the year fifty-four opens page 241. The traveller heads toward the water.",
+      "refs": [0]
+    },
+    {
+      "id": "towns",
+      "track": "river",
+      "t": 241,
+      "name": "Two arrivals",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 13,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · p. 241, lines 17–22",
+      "note": "He now reaches Tambactu and then Kawkaw, towns he named four pages earlier. The first description of the river anticipated the two visits.",
+      "refs": [0]
+    },
+    {
+      "id": "nakda",
+      "track": "sand",
+      "t": 242,
+      "name": "Out of Nakda",
+      "date": "Shaaban 754 AH",
+      "kind": "milestone",
+      "segment": "pages",
+      "readingOrder": 14,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · p. 242, leaf 270, lines 17–22",
+      "note": "The ruler has provided for the journey. The traveller dates his departure in Shaaban of the year fifty-four. He reaches Hakar on the way back to Sigilmasa.",
+      "refs": [0]
+    },
+    {
+      "id": "last",
+      "track": "fez",
+      "t": 243,
+      "name": "He settles in Fez",
+      "kind": "convergence",
+      "segment": "pages",
+      "readingOrder": 15,
+      "major": true,
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · p. 243, lines 2–6",
+      "note": "The account ends with homage and residence. Lee supplies no new arrival year. Fordham’s bridge gives December 1355 for arrival. Tresso, pp. 141–142, dates settlement to early 1354 and completion of dictation to December 1355.",
+      "refs": [0, 1, 2]
+    }
+  ],
+  "links": [
+    {
+      "from": "first",
+      "to": "father",
+      "kind": "divergence",
+      "label": "Six lines",
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXIV · p. 226, lines 16–27",
+      "note": "A poem separates his declaration from the wish to visit his father’s tomb.",
+      "refs": [0]
+    },
+    {
+      "from": "gibraltar",
+      "to": "middle",
+      "kind": "convergence",
+      "label": "Via Marrakish",
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 229–230",
+      "note": "The brief return from Spain includes the overland journey from Sala and another audience.",
+      "refs": [0]
+    },
+    {
+      "from": "middle",
+      "to": "caravan",
+      "kind": "divergence",
+      "label": "South",
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 230–231",
+      "note": "The farewell opens a new journey. He sets out with merchants at Sigilmasa.",
+      "refs": [0]
+    },
+    {
+      "from": "latin",
+      "to": "mali",
+      "kind": "causal",
+      "label": "He goes on",
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 234–238",
+      "note": "The wish to see more keeps him from turning back. At the end of this stage he arrives in the king’s city.",
+      "refs": [0]
+    },
+    {
+      "from": "towns",
+      "to": "nakda",
+      "kind": "convergence",
+      "label": "Through Bardama",
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 241–242",
+      "note": "From Kawkaw he goes on by way of Bardama. He describes the copper mine outside Nakda before dating his departure.",
+      "refs": [0]
+    },
+    {
+      "from": "catalogue",
+      "to": "towns",
+      "kind": "foreshadow",
+      "label": "Promised towns",
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 237–238 and 241",
+      "note": "The names in the earlier account of the river become arrivals only after the stay in Mali.",
+      "refs": [0]
+    },
+    {
+      "from": "nakda",
+      "to": "last",
+      "kind": "convergence",
+      "label": "Via Sigilmasa",
+      "books": ["Ibn Battuta, Travels"],
+      "locator": "Lee · XXV · pp. 242–243",
+      "note": "The year dates the departure. The account closes with no new date for residence.",
+      "refs": [0]
+    }
+  ],
+  "annotations": [
+    {
+      "at": [695, 220],
+      "width": 360,
+      "title": "The date left blank",
+      "text": "On p. 243 he settles. Fordham dates arrival to December 1355. Tresso assigns that month to the end of dictation.",
+      "kind": "warning"
+    },
+    {
+      "at": [684, 393],
+      "width": 250,
+      "title": "Six lines on p. 226",
+      "text": "He ends his travels, quotes a poem and sets out again. His father’s tomb draws him to Tangier."
+    },
+    {
+      "at": [232, 551],
+      "width": 224,
+      "title": "On the road",
+      "text": "The 25 days on p. 231 take the merchants to the salt village. The walls there are salt too."
+    },
+    {
+      "at": [926, 596],
+      "width": 232,
+      "title": "Two departures",
+      "text": "Moharram 754 belongs to Mali. Shaaban of the same year belongs to Nakda. Both come before his return to Fez."
+    },
+    {
+      "at": [352, 802],
+      "width": 310,
+      "title": "A promise to the reader",
+      "text": "On p. 237 Tambactu and Kawkaw belong to a description of the river. After Mali they become stops."
+    }
+  ],
+  "dynamic": {
+    "defaultProjection": "story",
+    "projections": ["story", "reading"],
+    "bookOrder": ["Ibn Battuta, Travels"],
+    "timeUnit": "Page",
+    "presets": [
+      { "id": "printed", "label": "Printed pages", "projection": "story" },
+      { "id": "passages", "label": "Passage order", "projection": "reading" },
+      { "id": "audiences", "label": "Only Fez", "projection": "story", "trackIds": ["fez"] }
+    ]
+  }
+}
