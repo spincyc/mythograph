@@ -17,7 +17,7 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
     "narnia", "tain", "treasure-island", "sherlock-holmes",
     "jane-eyre", "the-moonstone", "woman-in-white", "pride-and-prejudice",
     "two-cities", "middlemarch", "baker-street", "great-expectations",
-    "satis-house", "the-last-man",
+    "satis-house", "the-last-man", "frankenstein", "frankenstein-pursuit",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {
@@ -204,4 +204,10 @@ test("only the ten completed legs precede the planned voyage", () => {
   const [book] = companions.find(w => w.id === "the-last-man").books;
   assert.deepEqual(book.routes.filter(r => r.major).map(r => r.name),
     book.routes.slice(0, 10).map(r => r.name));
+});
+
+test("Victor’s pursuit leads the other routes to the ice", () => {
+  const [book] = companions.find(w => w.id === "frankenstein-pursuit").books;
+  assert.deepEqual(book.routes.filter(r => r.major).map(r => r.name),
+    ["Victor’s pursuit"]);
 });

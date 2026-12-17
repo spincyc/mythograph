@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 58 timelines. Their 2,524 events and 641 links each have a locator and at least one source. The 27 genealogies have 1136 cards and 630 named forms with context. Each card identifies a scene or passage and cites its evidence. The 66 analytical diagrams use 15 forms with 292 zoomable zones and 713 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 58 timelines. Their 2,524 events and 641 links each have a locator and at least one source. The 27 genealogies have 1136 cards and 630 named forms with context. Each card identifies a scene or passage and cites its evidence. The 67 analytical diagrams use 15 forms with 292 zoomable zones and 728 indexed stops.
 
 <!-- /guide -->
 
@@ -42,7 +42,7 @@ The [scene builder](../atlas/render/diagram-00-scene.js) records geometry, typog
 | `forks` | Choose a branch to examine one possible sequence. | 3 | [The Bas-Lag Trilogy](../data/bas-lag-forks/map.json), [The Ægypt Cycle](../data/aegypt-forks/map.json), [Pirate Freedom](../data/pirate-freedom-forks/map.json) |
 | `score` | Compare audible cues with simultaneous actions and memories. | 2 | [Ulysses](../data/ulysses-score/map.json), [Mrs Dalloway](../data/mrs-dalloway-score/map.json) |
 | `concordance` | Inspect measured word positions or follow a scene index when counts are unavailable. | 3 | [Piranesi](../data/piranesi-concordance/map.json), [Moby-Dick](../data/moby-dick-concordance/map.json), [Suttree](../data/suttree-concordance/map.json) |
-| `board` | Read a picture composed for one book. Select a card, dot or line for its passage. | 1 | [The Woman in White](../data/woman-in-white/map.json) |
+| `board` | Read a picture composed for one book. Select a card, dot or line for its passage. | 2 | [The Woman in White](../data/woman-in-white/map.json), [Frankenstein](../data/frankenstein/map.json) |
 
 <!-- /guide -->
 
@@ -116,5 +116,6 @@ The last column preserves additional visual questions for each work. Empty cells
 | Inherent Vice | [clock · 36](../data/inherent-vice-timeline/geography.json) | — | [faction-board · Golden Fang Evidence Board](../data/inherent-vice-board/map.json) | **Conspiracy / Board-of-Strings Investigation Network** |
 | Middlemarch | — | [45 / 14 / 16](../data/middlemarch/geography.json) | — | — |
 | The Woman in White | — | — | [board · Two Women, One Name](../data/woman-in-white/map.json) | — |
+| Frankenstein | — | — | [board · Voices within Voices](../data/frankenstein/map.json) | — |
 
 <!-- /guide -->

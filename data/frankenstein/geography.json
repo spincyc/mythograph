@@ -1,0 +1,722 @@
+{
+  "chart": "diagram",
+  "note": "Mary Shelley’s Frankenstein comes to us as letters from an explorer to his sister. Inside the letters, Victor tells his life. Inside Victor’s life, the Creature tells his. Inside the Creature’s story, a family he watches tells theirs. The deeper the voice, the more hands it passes through. The width of each voice includes the stories below it. The word counts give each story to its teller and count Safie’s letters within the Creature’s tale.",
+  "sources": ["https://www.gutenberg.org/files/84/84-h/84-h.htm", "https://www.gutenberg.org/files/41445/41445-h/41445-h.htm"],
+  "archetype": "board",
+  "cartouche": [230, 94],
+  "subtitle": "Who speaks, to whom, for how long",
+  "spec": [
+    {
+      "mark": "band",
+      "box": [40, 220, 1320, 70],
+      "tint": "blue",
+      "id": "walton",
+      "name": "Robert Walton",
+      "locator": "Letters 1–4 and Walton in continuation",
+      "note": "From St. Petersburgh, Archangel and his ship, Robert writes to Margaret Saville in England. She never answers on these pages. He writes down Victor’s story at night, as close to his guest’s words as he can.",
+      "refs": [0],
+      "line": "solid",
+      "weight": 1.7
+    },
+    {
+      "mark": "band",
+      "box": [138, 290, 1130, 130],
+      "tint": "gold",
+      "id": "victor",
+      "name": "Victor Frankenstein",
+      "locator": "Ch. 1–10, 17–24 and 26 August",
+      "note": "For a week Victor tells Walton how a young man in pursuit of knowledge comes to pursue a living being across the ice. He reads Walton’s notes and revises his conversations with the Creature.",
+      "refs": [0],
+      "line": "solid",
+      "weight": 1.7
+    },
+    {
+      "mark": "band",
+      "box": [587, 420, 265, 140],
+      "tint": "green",
+      "id": "creature",
+      "name": "The Creature in the hut",
+      "locator": "Ch. 10–17 · 1818, vol. II, ch. III–VIII",
+      "note": "Across the glacier, the Creature lights a fire and Victor sits down to hear his story. He ends by demanding a companion. Chapter 17 opens with Victor wondering how to answer.",
+      "refs": [0, 1],
+      "line": "solid",
+      "weight": 2.5
+    },
+    {
+      "mark": "band",
+      "box": [716, 560, 12, 90],
+      "tint": "rose",
+      "id": "safie",
+      "name": "Safie’s letters to Felix",
+      "locator": "Ch. 14",
+      "note": "In Paris, an old servant helps Safie write in French while her father is in prison. She tells Felix of her mother’s love of freedom. Her story takes about 176 words, widened here from three units to twelve.",
+      "refs": [0],
+      "line": "solid",
+      "weight": 3
+    },
+    {
+      "mark": "band",
+      "box": [1326, 226, 34, 103],
+      "tint": "green",
+      "id": "creature-aboard",
+      "name": "The Creature at midnight",
+      "locator": "Walton in continuation · 12 September",
+      "note": "Walton hears a voice from the cabin and finds the Creature bending over Victor’s coffin. At last the Creature speaks to Walton himself. He announces that he means to die, then jumps onto an ice raft.",
+      "refs": [0],
+      "line": "solid",
+      "weight": 2.4
+    },
+    {
+      "mark": "axis",
+      "from": [40, 208],
+      "to": [1360, 208],
+      "range": [0, 75200],
+      "ticks": [
+        [0, ""],
+        [1208, ""],
+        [2526, ""],
+        [2828, ""],
+        [5568, "1"],
+        [7350, "2"],
+        [9563, "3"],
+        [12250, "4"],
+        [14792, "5"],
+        [17155, "6"],
+        [19886, "7"],
+        [23451, "8"],
+        [26553, "9"],
+        [28777, "10"],
+        [31141, "11"],
+        [34049, "12"],
+        [36124, "13"],
+        [38165, "14"],
+        [40021, "15"],
+        [43037, "16"],
+        [46250, "17"],
+        [48174, "18"],
+        [51026, "19"],
+        [53641, "20"],
+        [57172, "21"],
+        [60916, "22"],
+        [64339, "23"],
+        [66936, "24"],
+        [69933, ""]
+      ],
+      "side": "above",
+      "size": 16
+    },
+    { "mark": "text", "at": [38, 194], "text": "L1", "size": 13, "style": "label", "anchor": "middle" },
+    { "mark": "text", "at": [58, 194], "text": "L2", "size": 13, "style": "label", "anchor": "middle" },
+    { "mark": "text", "at": [78, 194], "text": "L3", "size": 13, "style": "label", "anchor": "middle" },
+    { "mark": "text", "at": [99, 194], "text": "L4", "size": 13, "style": "label", "anchor": "middle" },
+    { "mark": "rule", "points": [[78,198], [84,202]], "weight": 0.7 },
+    { "mark": "rule", "points": [[98,198], [90,202]], "weight": 0.7 },
+    {
+      "mark": "text",
+      "at": [1298, 194],
+      "text": "Walton, in continuation",
+      "size": 14,
+      "style": "caption",
+      "anchor": "middle"
+    },
+    { "mark": "text", "at": [455, 56], "text": "The 1831 text", "size": 15, "style": "heading", "anchor": "start" },
+    {
+      "mark": "text",
+      "at": [455, 89],
+      "text": "Four letters and twenty-four chapters",
+      "size": 22,
+      "style": "label",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [455, 118],
+      "text": "75,200 words · The ruler follows their length.",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    { "mark": "text", "at": [957, 56], "text": "The 1818 text", "size": 15, "style": "heading", "anchor": "start" },
+    {
+      "mark": "text",
+      "at": [957, 89],
+      "text": "The Creature speaks in volume II",
+      "size": 22,
+      "style": "label",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [957, 118],
+      "text": "Chapters III to VIII become 11 to 16.",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    { "mark": "rule", "points": [[912,39], [912,128]], "weight": 0.8 },
+    {
+      "mark": "text",
+      "at": [66, 249],
+      "text": "Robert Walton",
+      "size": 30,
+      "style": "label",
+      "anchor": "start",
+      "tint": "blue"
+    },
+    {
+      "mark": "text",
+      "at": [66, 275],
+      "text": "to his sister Margaret Saville in England",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [508, 250],
+      "text": "11 December to 12 September",
+      "size": 18,
+      "style": "label",
+      "anchor": "middle"
+    },
+    {
+      "mark": "text",
+      "at": [508, 275],
+      "text": "St. Petersburgh, Archangel, the ship",
+      "size": 16,
+      "style": "caption",
+      "anchor": "middle"
+    },
+    {
+      "mark": "text",
+      "at": [161, 333],
+      "text": "Victor Frankenstein",
+      "size": 21,
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold"
+    },
+    {
+      "mark": "text",
+      "at": [161, 360],
+      "text": "to Walton aboard the ship",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [161, 387],
+      "text": "One week in August",
+      "size": 16,
+      "style": "label",
+      "anchor": "start"
+    },
+    {
+      "mark": "shape",
+      "at": [365, 386],
+      "path": "M-13 19V-19H5L13 -11V19ZM5 -19V-11H13M-8 -10H0M-8 -4H8M-8 1H8M-8 6H5M-8 11H1",
+      "scale": 0.85,
+      "fill": "paper",
+      "weight": 1.2,
+      "id": "elizabeth",
+      "name": "Elizabeth’s first letter",
+      "locator": "Ch. 6 · 18 March",
+      "note": "Henry Clerval has written home about Victor’s illness. Elizabeth begs for a line in Victor’s own hand and tells him Justine has come back to the family.",
+      "refs": [0]
+    },
+    {
+      "mark": "shape",
+      "at": [401, 386],
+      "path": "M-13 19V-19H5L13 -11V19ZM5 -19V-11H13M-8 -10H0M-8 -4H8M-8 1H8M-8 6H5M-8 11H1",
+      "scale": 0.85,
+      "fill": "paper",
+      "weight": 1.2,
+      "id": "alphonse",
+      "name": "Alphonse’s letter",
+      "locator": "Ch. 7 · 12 May",
+      "note": "Victor’s father writes from Geneva to tell him of the death of William, his little brother. He asks Victor to come home and comfort Elizabeth.",
+      "refs": [0]
+    },
+    { "mark": "text", "at": [351, 321], "text": "Elizabeth", "size": 15, "style": "label", "anchor": "start" },
+    {
+      "mark": "text",
+      "at": [351, 342],
+      "text": "Geneva, 18 March",
+      "size": 15,
+      "style": "caption",
+      "anchor": "start"
+    },
+    { "mark": "rule", "points": [[365,350], [365,367]], "weight": 0.75 },
+    {
+      "mark": "text",
+      "at": [424, 379],
+      "text": "His father · Geneva, 12 May",
+      "size": 16,
+      "style": "label",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [424, 401],
+      "text": "William is dead",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    {
+      "mark": "shape",
+      "at": [1134, 354],
+      "path": "M-13 19V-19H5L13 -11V19ZM5 -19V-11H13M-8 -10H0M-8 -4H8M-8 1H8M-8 6H5M-8 11H1",
+      "scale": 1,
+      "fill": "paper",
+      "weight": 1.2,
+      "id": "elizabeth-again",
+      "name": "Elizabeth’s second letter",
+      "locator": "Ch. 22 · 18 May",
+      "note": "Victor receives a letter from Elizabeth in Paris. She asks whether he loves someone else and offers to release him from their engagement.",
+      "refs": [0]
+    },
+    { "mark": "text", "at": [1101, 347], "text": "Elizabeth", "size": 18, "style": "label", "anchor": "end" },
+    { "mark": "text", "at": [1101, 372], "text": "Geneva, 18 May", "size": 16, "style": "caption", "anchor": "end" },
+    {
+      "mark": "shape",
+      "at": [827, 398],
+      "path": "M-65 -3L-44 -23L-26 -22L3 -55L14 -48L23 -57L41 -26L53 -30L73 -4L-30 -1ZM3 -55L-2 -36L6 -39L13 -29L14 -48M23 -57L23 -34L30 -38L33 -31L38 -32M-44 -23L-49 -11L-37 -13L-29 -7M-26 -22L-11 -24L-18 -12M53 -30L46 -15L58 -16L70 -6",
+      "scale": 1,
+      "fill": "paper",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "at": [884, 398],
+      "path": "M-17 0V-15H16V0ZM-9 0V-11H-2V0M3 -10H10V-6H3ZM-18 -15L-9 -25H11L20 -15Z",
+      "scale": 1,
+      "fill": "paper",
+      "weight": 1
+    },
+    {
+      "mark": "text",
+      "at": [846, 324],
+      "text": "The hut beyond the glacier",
+      "size": 16,
+      "style": "caption",
+      "anchor": "middle"
+    },
+    {
+      "mark": "text",
+      "at": [654, 456],
+      "text": "The Creature",
+      "size": 21,
+      "style": "label",
+      "anchor": "middle",
+      "tint": "green"
+    },
+    { "mark": "text", "at": [654, 481], "text": "to Victor", "size": 18, "style": "caption", "anchor": "middle" },
+    { "mark": "text", "at": [654, 520], "text": "By the fire", "size": 16, "style": "label", "anchor": "middle" },
+    {
+      "mark": "text",
+      "at": [654, 541],
+      "text": "in a mountain hut",
+      "size": 16,
+      "style": "label",
+      "anchor": "middle"
+    },
+    {
+      "mark": "shape",
+      "at": [745, 454],
+      "path": "M-9 10H9V15H-9ZM-9 3H8V9H-9ZM-7 -4H9V2H-7Z",
+      "scale": 1,
+      "fill": "paper",
+      "weight": 1.3,
+      "id": "books",
+      "name": "Three books in a leather bag",
+      "locator": "Ch. 15",
+      "note": "The Creature finds a bag in the wood. Werter teaches him sorrow, Plutarch shows him public virtue and in Paradise Lost he recognises both Adam and Satan.",
+      "refs": [0]
+    },
+    {
+      "mark": "text",
+      "at": [761, 446],
+      "text": "Paradise Lost\nPlutarch’s Lives\nSorrows of Werter",
+      "size": 12,
+      "style": "caption",
+      "anchor": "start"
+    },
+    {
+      "mark": "shape",
+      "at": [759, 524],
+      "path": "M-13 19V-19H5L13 -11V19ZM5 -19V-11H13M-8 -10H0M-8 -4H8M-8 1H8M-8 6H5M-8 11H1",
+      "scale": 0.85,
+      "fill": "paper",
+      "weight": 1.2,
+      "id": "journal",
+      "name": "Victor’s journal",
+      "locator": "Ch. 15",
+      "note": "The Creature learns to read the papers he found in a pocket of the clothes he took from the laboratory. In four months of notes he discovers exactly how Victor made him.",
+      "refs": [0]
+    },
+    {
+      "mark": "text",
+      "at": [783, 514],
+      "text": "Victor’s\njournal",
+      "size": 16,
+      "style": "label",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [895, 529],
+      "text": "He reads how he was made",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    { "mark": "rule", "points": [[776,546], [874,546], [888,525]], "weight": 0.8 },
+    {
+      "mark": "shape",
+      "at": [722, 614],
+      "path": "M-13 19V-19H5L13 -11V19ZM5 -19V-11H13M-8 -10H0M-8 -4H8M-8 1H8M-8 6H5M-8 11H1",
+      "scale": 1.1,
+      "fill": "paper",
+      "weight": 1.2,
+      "id": "copies",
+      "name": "The Creature’s copies",
+      "locator": "Ch. 14",
+      "note": "In the hovel the Creature gets writing materials and copies the letters he sees in the hands of Felix or Agatha. He gives Victor their substance and promises to show him the copies.",
+      "refs": [0]
+    },
+    {
+      "mark": "text",
+      "at": [689, 609],
+      "text": "Safie to Felix",
+      "size": 22,
+      "style": "label",
+      "anchor": "end",
+      "tint": "rose"
+    },
+    {
+      "mark": "text",
+      "at": [689, 634],
+      "text": "Paris · Her father in prison",
+      "size": 16,
+      "style": "caption",
+      "anchor": "end"
+    },
+    { "mark": "text", "at": [753, 609], "text": "Copies in French", "size": 19, "style": "label", "anchor": "start" },
+    {
+      "mark": "text",
+      "at": [753, 634],
+      "text": "The Creature’s hand",
+      "size": 16,
+      "style": "caption",
+      "anchor": "start"
+    },
+    {
+      "mark": "dot",
+      "at": [1268, 234],
+      "r": 5,
+      "shape": "ring",
+      "id": "shown",
+      "name": "What Walton sees",
+      "locator": "Walton in continuation · 26 August",
+      "refs": [0],
+      "note": "Victor shows Walton letters of Felix and Safie. These papers and the sight of a figure on the ice convince Walton more than anything Victor can say."
+    },
+    {
+      "mark": "dot",
+      "at": [722, 420],
+      "r": 5,
+      "shape": "diamond",
+      "id": "promise",
+      "name": "The promise to Victor",
+      "locator": "Ch. 14",
+      "note": "The Creature promises proof before he leaves Victor. He starts by retelling the story of Safie’s mother.",
+      "refs": [0]
+    },
+    {
+      "mark": "link",
+      "from": "copies",
+      "to": "promise",
+      "arrow": "end",
+      "weight": 1.7,
+      "id": "offer",
+      "name": "The offer of proof",
+      "locator": "Ch. 14",
+      "note": "The copies would show Victor that the story of the De Laceys is true. For now there is only time to tell him what Safie wrote.",
+      "refs": [0]
+    },
+    {
+      "mark": "link",
+      "from": "promise",
+      "to": "shown",
+      "via": [[722,234]],
+      "line": "dashed",
+      "arrow": "end",
+      "weight": 1.9,
+      "id": "letters",
+      "name": "Which letters reach the ship?",
+      "locator": "Ch. 14 and Walton in continuation · 26 August",
+      "note": "The Creature promises to give Victor the copies. Walton does see letters, but he never says whose hand he sees on the page.",
+      "refs": [0]
+    },
+    {
+      "mark": "text",
+      "at": [985, 257],
+      "text": "Walton reports seeing letters, 26 August",
+      "size": 18,
+      "style": "label",
+      "anchor": "middle"
+    },
+    {
+      "mark": "text",
+      "at": [985, 277],
+      "text": "Are these the copies?",
+      "size": 16,
+      "style": "caption",
+      "anchor": "middle"
+    },
+    {
+      "mark": "text",
+      "at": [1326, 362],
+      "text": "Midnight",
+      "size": 16,
+      "style": "heading",
+      "anchor": "middle",
+      "tint": "green"
+    },
+    {
+      "mark": "text",
+      "at": [1328, 390],
+      "text": "Over Victor’s\nbody, the\nCreature\nspeaks to\nWalton.",
+      "size": 17,
+      "style": "label",
+      "anchor": "middle"
+    },
+    { "mark": "rule", "points": [[1343,331], [1343,344]], "tint": "green", "weight": 1.7 },
+    {
+      "mark": "text",
+      "at": [318, 485],
+      "text": "The account on the ship",
+      "size": 14,
+      "style": "heading",
+      "anchor": "middle"
+    },
+    {
+      "mark": "text",
+      "at": [318, 519],
+      "text": "“Learn my miseries and do not seek",
+      "size": 21,
+      "style": "caption",
+      "anchor": "middle"
+    },
+    {
+      "mark": "text",
+      "at": [318, 544],
+      "text": "to increase your own.”",
+      "size": 21,
+      "style": "caption",
+      "anchor": "middle"
+    },
+    { "mark": "shape", "object": "ship", "at": [316, 658], "scale": 2.15 },
+    {
+      "mark": "shape",
+      "at": [156, 663],
+      "path": "M0 0L18 -8L36 -6L58 -12L72 -9L76 -15L107 -8L128 -2L51 5ZM18 -8L43 -2L58 -12M74 -8L78 -4L107 -8",
+      "scale": 1,
+      "fill": "paper",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "at": [353, 666],
+      "path": "M0 0L18 -8L24 -14L40 -11L56 -18L69 -13L91 -11L102 -5L143 -2L89 3ZM20 -8L41 -2L56 -18M64 -13L78 -5L96 -7",
+      "scale": 1,
+      "fill": "paper",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "at": [1339, 307],
+      "path": "M-9 2L-5 -18L-9 -16L-5 -30L-1 -35C-8 -43 5 -47 4 -36L9 -33L14 -17L10 -21L13 1L8 2L6 12H2L1 -3L-3 12H-7L-5 2Z",
+      "scale": 1.32,
+      "fill": "green",
+      "weight": 1.2,
+      "tint": "green"
+    },
+    {
+      "mark": "shape",
+      "at": [1087, 657],
+      "path": "M-87 -75L-47 -89L23 -82L71 -74V-9L20 -18L-49 -8L-87 -15ZM-79 -70L-62 -76V-23L-79 -21ZM-42 -78L20 -72M-42 -72L12 -66M-42 -66L19 -60M-42 -60L-1 -55M-42 -54L20 -48M-42 -48L12 -42M-42 -42L1 -37M-42 -36L14 -31M-42 -30L-9 -27M-42 -24L-16 -22",
+      "scale": 1,
+      "fill": "paper",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "at": [1112, 644],
+      "path": "M0 0Q15 -45 54 -79L53 -70L67 -88Q88 -105 110 -105Q103 -76 87 -65L71 -58L80 -59L61 -44L48 -42L51 -39L33 -33ZM0 0Q35 -57 92 -89",
+      "scale": 1,
+      "fill": "paper",
+      "weight": 1.25
+    },
+    {
+      "mark": "shape",
+      "at": [1178, 650],
+      "path": "M0 0L-8 -4V-20L-4 -24V-30H16V-24L21 -20V-4L13 0ZM-6 -22H17M-4 -26H16M-1 -16V-6M4 -16V-6",
+      "scale": 1,
+      "fill": "ink",
+      "weight": 1.25
+    },
+    {
+      "mark": "text",
+      "at": [1080, 463],
+      "text": "The pocket in the stolen clothes",
+      "size": 13,
+      "style": "heading",
+      "anchor": "middle"
+    },
+    {
+      "mark": "text",
+      "at": [1080, 491],
+      "text": "Four months before the Creature wakes",
+      "size": 17,
+      "style": "caption",
+      "anchor": "middle"
+    },
+    { "mark": "rule", "points": [[53,698], [330,698]], "tint": "blue", "weight": 2.5 },
+    {
+      "mark": "text",
+      "at": [53, 735],
+      "text": "Robert Walton",
+      "size": 23,
+      "style": "label",
+      "anchor": "start",
+      "tint": "blue"
+    },
+    {
+      "mark": "text",
+      "at": [53, 763],
+      "text": "10,800 words · 14 in 100",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [53, 796],
+      "text": "Walton writes down Victor’s story each night, as nearly as he can in Victor’s own words. Victor reads the notes and corrects them.",
+      "size": 17,
+      "style": "label",
+      "anchor": "start",
+      "width": 277
+    },
+    { "mark": "rule", "points": [[377,698], [623,698]], "tint": "gold", "weight": 2.5 },
+    {
+      "mark": "text",
+      "at": [377, 735],
+      "text": "Victor Frankenstein",
+      "size": 23,
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold"
+    },
+    {
+      "mark": "text",
+      "at": [377, 763],
+      "text": "49,200 words · 66 in 100",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [377, 796],
+      "text": "Victor tells his life as a warning. When Walton wants the secret of making life, Victor asks if he too wants an enemy.",
+      "size": 17,
+      "style": "label",
+      "anchor": "start",
+      "width": 246
+    },
+    { "mark": "rule", "points": [[663,698], [933,698]], "tint": "rose", "weight": 2.5 },
+    {
+      "mark": "text",
+      "at": [663, 735],
+      "text": "Safie",
+      "size": 23,
+      "style": "label",
+      "anchor": "start",
+      "tint": "rose"
+    },
+    {
+      "mark": "text",
+      "at": [663, 763],
+      "text": "Under 200 words · Chapter 14",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [663, 796],
+      "text": "The Creature copies Safie’s letters to Felix in his hovel. He tells Victor what they say and promises him the copies.",
+      "size": 17,
+      "style": "label",
+      "anchor": "start",
+      "width": 270
+    },
+    { "mark": "rule", "points": [[995,698], [1325,698]], "tint": "green", "weight": 2.5 },
+    {
+      "mark": "text",
+      "at": [995, 735],
+      "text": "The Creature",
+      "size": 23,
+      "style": "label",
+      "anchor": "start",
+      "tint": "green"
+    },
+    {
+      "mark": "text",
+      "at": [995, 763],
+      "text": "15,100 words · 20 in 100",
+      "size": 17,
+      "style": "caption",
+      "anchor": "start"
+    },
+    {
+      "mark": "text",
+      "at": [995, 796],
+      "text": "His account fills chapters 11 to 16. Every word comes to us through Victor and then Walton. In the cabin at midnight, only Walton stands between us.",
+      "size": 17,
+      "style": "label",
+      "anchor": "start",
+      "width": 330
+    },
+    { "mark": "rule", "points": [[42,897], [1358,897]], "weight": 0.8 },
+    {
+      "mark": "key",
+      "at": [48, 911],
+      "columns": 4,
+      "width": 167,
+      "size": 15,
+      "items": [
+        { "tint": "blue", "text": "Robert Walton" },
+        { "tint": "gold", "text": "Victor Frankenstein" },
+        { "tint": "rose", "text": "Safie" },
+        { "tint": "green", "text": "The Creature" }
+      ]
+    },
+    {
+      "mark": "key",
+      "at": [711, 911],
+      "columns": 3,
+      "width": 221,
+      "size": 15,
+      "items": [
+        { "shape": "diamond", "text": "A promise to Victor" },
+        { "line": "dashed", "arrow": true, "text": "An uncertain handoff" },
+        { "shape": "ring", "text": "Walton sees the letters" }
+      ]
+    }
+  ]
+}
