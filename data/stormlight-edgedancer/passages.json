@@ -1,11 +1,14 @@
 [
-  { "from": "Azimir", "to": "Wooded path", "via": [[201,197]], "directed": true, "mode": "land" },
-  { "from": "Wooded path", "to": "Hilltop", "via": [[242,321]], "directed": true, "mode": "land" },
-  { "from": "Hilltop", "to": "Yeddaw gate", "via": [[399,330], [477,299]], "directed": true, "mode": "land" },
+  { "from": "Azimir", "to": "Wooded path", "via": [[155,154]], "directed": true, "mode": "land" },
+  { "from": "Wooded path", "to": "Hilltop", "via": [[234,240]], "directed": true, "mode": "land" },
+  { "from": "Hilltop", "to": "Yeddaw gate", "via": [[458,249], [554,294]], "directed": true, "mode": "land" },
   {
     "from": "Yeddaw gate",
     "to": "Orphanage",
-    "via": [[659,331], [753,392], [813,476]],
+    "via": [
+      [664.5,348.5], [693.4,365.3], [719.4,383.5], [742.3,403], [762,423.6], [778.4,445.2], [791.2,467.4],
+      [800.3,490.2], [805.7,513.2], [807.1,536.1], [804.7,558.7]
+    ],
     "directed": true,
     "mode": "land"
   },
@@ -36,7 +39,10 @@
   {
     "from": "Orphanage",
     "to": "Yeddaw gate",
-    "via": [[813,476], [753,392], [659,331]],
+    "via": [
+      [804.7,558.7], [807.1,536.1], [805.7,513.2], [800.3,490.2], [791.2,467.4], [778.4,445.2], [762,423.6],
+      [742.3,403], [719.4,383.5], [693.4,365.3], [664.5,348.5]
+    ],
     "directed": true,
     "mode": "land"
   }

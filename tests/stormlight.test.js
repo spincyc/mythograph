@@ -61,6 +61,23 @@ describe("The five treaty prologues", () => {
 describe("Edgedancer", () => {
   const [map, time] = companion("stormlight", "stormlight-edgedancer", "stormlight-edgedancer-timeline");
   const event = visitsToTime(map, time);
+  test("the hill above Yeddaw and the mound inside its trenches", () => {
+    const { land, places, geography, passages } = map;
+    assert.equal(land.coast.length, 0);
+    assert.equal(land.hills.length, 2);
+    const crosses = ([x, y]) => line => line.some(([u, v]) => u === x && v === y);
+    const hill = land.hills.find(crosses(places.settlements.Hilltop));
+    const mound = land.hills.find(crosses(places.titles.Yeddaw));
+    assert.ok(hill && mound && hill !== mound);
+    assert.ok(geography.structures.length >= 120);
+    const outward = passages.find(p => p.from === "Yeddaw gate" && p.to === "Orphanage");
+    const homeward = passages.find(p => p.from === "Orphanage" && p.to === "Yeddaw gate");
+    assert.deepEqual(homeward.via, outward.via.toReversed());
+    for (const side of ["Alley", "Roof"]) {
+      assert.ok(passages.find(p => p.from === "Orphanage" && p.to === side)?.break);
+      assert.ok(passages.find(p => p.from === side && p.to === "Orphanage")?.break);
+    }
+  });
   test("a single orphanage and two healers", () => {
     const { visits } = map.books[0].routes[0];
     assert.deepEqual(visits.filter(v => v.place === "Orphanage").map(v => v.id), ["lift/children", "lift/chase", "lift/heal"]);

@@ -518,56 +518,113 @@ function descent() {
       [["Wandersail", "ship"], ["Submerged tunnel", "tunnel"], ["Cavern", "room"], ["Mural chamber", "trade"], ["Wandersail", "depart"]])] });
 }
 
+// Lift's view in chapter 2 supports a hill, one central mound and a loose
+// spiral of cuts separated by fields. The arm count and widths are illustrative.
+// Sample each cut from the mound outwards, so an inward offset follows its bank.
+function yeddawPlan(centre) {
+  const at = (arm, i, inset = 0) => {
+    const t = i / 32;
+    const angle = K.rad(-70 + 60 * arm + (1 - t) * 180 + 3 * Math.sin(arm + 6 * t));
+    const r = .23 + .77 * t - inset;
+    return [centre[0] + 435 * r * Math.cos(angle), centre[1] + 277 * r * Math.sin(angle)].map(K.round);
+  };
+  const cuts = K.times(6, arm => K.times(33, i => at(arm, i)));
+  const fields = cuts.map((_, arm) => K.times(6, j => {
+    const row = inset => K.times(5, i => at(arm, 9 + 4 * j + i * .87, inset));
+    const soil = ["#b6b67c", "#e3bb70", "#95ad83", "#d4c78e"][(j + arm) % 4];
+    return [
+      K.shape([...row(.077), ...row(.175).reverse()], "interior", soil, j % 2 ? "diagonal" : "horizontal"),
+      K.line(row(.111), .55), K.line(row(.143), .55),
+    ];
+  }));
+  const trenches = cuts.map((p, arm) => [
+    K.shape(K.ribbon(p, 20, 34), "cutaway", "#805342"),
+    K.shape(K.ribbon(K.offset(p, 3), 12, 22), "interior", "#e7c89a"),
+    // Exposed rock faces on the shaded side of each cut.
+    K.times(8, j => {
+      const i = j * 4, edge = p.slice(i, i + 5);
+      return K.shape([...K.offset(edge, -10 - 7 * i / 32), ...K.offset(edge, -3 - 5 * i / 32).reverse()],
+        "foundation", (j + arm) % 2 ? "#966451" : "#b17b5b", "diagonal");
+    }),
+  ]);
+  return { scene: K.group(fields, trenches), toHouse: cuts[0].slice(20).reverse() };
+}
+
 function yeddawView() {
   const M = require("../kit/map");
   const rounded = a => a.map(p => p.map(K.round));
-  // The spiral represents the trenches as Lift sees them from above.
-  // The orphanage and roof share an enlarged section to the right.
-  const centre = [527, 574];
-  const city = K.spiral(...centre, 436, { turns: .8, arms: 6, turn: -90, squash: .72 }).map(p => K.smooth(p, 24));
-  const field = K.rough([[36, 242], [97, 174], [220, 191], [314, 259], [255, 365], [115, 395], [57, 356]], { seed: 8 });
-  const approach = [[147, 108], [201, 197], [195, 263], [242, 321], [340, 353]];
-  const toGate = [[340, 353], [399, 330], [477, 299], [538, 298]];
-  const toHouse = [[538, 298], [659, 331], [753, 392], [813, 476], [847, 588]];
-  const road = points => ({ points: rounded(points), kind: "avenue", minZoom: 1 });
-  const fields = city.flatMap((p, i) => K.times(5, j => {
-    const at = Math.floor(p.length * (.25 + .14 * j));
-    return { points: rounded(K.ribbon(p.slice(at, at + 5), 41 + 11 * j, 50 + 12 * j)), kind: "district", hatch: i % 2 ? "horizontal" : "diagonal" };
-  }));
+  const centre = [490, 595], hill = [382, 230];
+  const { scene: city, toHouse } = yeddawPlan(centre);
+  const wood = K.rough([[55, 172], [111, 128], [197, 142], [288, 201], [245, 296], [142, 333], [66, 306]], { seed: 8 });
+  const approach = [[101, 88], [155, 154], [163, 209], [234, 240], hill];
+  const toGate = [hill, [458, 249], [554, 294], toHouse[0]];
+  const road = points => ({ points, kind: "avenue", minZoom: 1 });
   const land = {
-    coast: [K.box(-4, -4, 1408, 968)], forests: [rounded(M.wood(field, [[195, 263, 25, 26]]))],
-    blocks: [...fields, { points: rounded(K.ring(...centre, 51, 39, 16)), kind: "civic" }],
-    roads: [road(approach), road(toGate), road(toHouse), ...city.map(p => road(K.offset(p, 38)))],
+    coast: [], forests: [rounded(M.wood(wood, [[163, 209, 28, 28]]))],
+    hills: [
+      [[298, 241], [339, 224], hill, [422, 217], [471, 234]],
+      [[430, 607], [461, 599], centre, [519, 597], [552, 609]],
+    ],
+    roads: [approach, toGate, toHouse].map(road),
   };
-  const roof = [1201, 408], lane = [1025, 703];
+  const contours = ([x, y], w, h) => K.times(3, i => {
+    const p = K.ring(x + 4 * i, y + 3 * i, w - 13 * i, h - 9 * i, 30);
+    return K.line([...p, p[0]], .9, "guide");
+  });
+  const grove = [[96, 186], [130, 168], [187, 158], [219, 179], [251, 201],
+    [82, 222], [115, 236], [101, 269], [142, 293], [184, 292], [215, 269]].map(([x, y], i) =>
+    K.group(
+      K.shape(K.rough(K.ring(x, y, 20, 17, 8), { seed: i + 3, levels: 1, amp: 4 }), "interior", i % 2 ? "#99ad7e" : "#879970"),
+      K.line([[x - 9, y - 6], [x, y + 4], [x + 11, y - 3]], 1),
+      K.line([[x, y + 10], [x, y + 4], [x + 3, y - 11]], 1)));
+  const roof = [1181, 388], lane = [1025, 668];
+  const clouds = K.times(3, i => {
+    const x = 995 + 70 * i, y = [204, 167, 204][i];
+    const front = [[0, 0], [9, -25], [37, -33], [62, -60], [99, -61], [129, -32], [168, -39], [188, -29], [195, 0]];
+    return K.shape(K.smooth(front.map(([u, v]) => [x + u, y + v]), 11), "roof", i === 1 ? "#53495e" : "#796779");
+  });
   const meeting = [
-    block(1046, 408, 292, 268, stone, "brick"), block(1061, 425, 262, 223, paper),
-    K.door(1079, 543, 63, 105, { open: true }), K.window(1240, 456, 46, 65),
-    F.table(1235, 648, { scale: 3.6, w: 29 }), K.times(4, i => block(1222, 615 - 4 * i, 27, 4, gold)),
-    F.person(1180, 648, { scale: 3.6, pose: "reach", tint: copper, dress: "gown" }),
+    // Paper behind both sections keeps the survey and its relief on the left.
+    block(973, 37, 392, 674, "#eee1c6"), block(973, 726, 392, 198, "#f5e7c6"),
+    block(982, 94, 374, 294, "#d3d1cb"), clouds,
+    K.times(17, i => K.line([[1021 + i * 20, 214], [999 + i * 20, 244 + i % 3 * 13]], 1.4, "cable")),
+    block(1046, 388, 292, 268, stone, "brick"), block(1061, 405, 262, 223, paper),
+    K.door(1079, 523, 63, 105, { open: true }), K.window(1240, 471, 46, 65),
+    K.shape([[1079, 628], [1079, 552], [1086, 581], [1094, 574], [1091, 606], [1102, 596], [1105, 628]], "foundation", "#976348"),
+    K.stairs(991, 671, 88, 43, 5, { tint: stone }),
+    F.table(1235, 628, { scale: 3.6, w: 29 }), K.times(4, i => block(1222, 595 - 4 * i, 27, 4, gold)),
+    F.person(1180, 628, { scale: 3.6, pose: "reach", tint: copper, dress: "gown" }),
+    F.person(1302, 628, { scale: 2.7, pose: "stand", tint: ink, flip: true }),
     K.line([[1037, roof[1]], [1347, roof[1]]], 4),
-    F.person(1151, roof[1], { scale: 3, pose: "point", tint: green }),
-    F.person(1248, roof[1], { scale: 4, pose: "kneel", tint: ink, flip: true }),
-    K.times(4, i => K.cloud(1004 + 69 * i, 189 - i % 2 * 38, 137, 40, "#645e71")),
-    K.times(17, i => K.line([[1030 + i * 19, 209], [1015 + i * 19, 239 + i % 3 * 11]], 1.1, "cable")),
-    K.line([[1007, 755], [1343, 755]], 1.8), F.crowd(1169, 870, { scale: 2.2, w: 122, rows: 2 }),
+    F.person(1128, roof[1], { scale: 3.8, pose: "point", tint: green }),
+    F.person(1237, roof[1], { scale: 5, pose: "kneel", tint: ink, flip: true }),
+    K.line([[999, 83], [1339, 83]], 1.4),
+    K.line([[999, 768], [1339, 768]], 1.4),
+    K.arch(1025, 781, 288, 95, { style: "vault", tint: stone }),
+    K.arch(1046, 793, 246, 83, { style: "vault", tint: paper }),
+    F.crowd(1199, 873, { scale: 2.1, w: 72, rows: 2 }), F.person(1102, 873, { scale: 3.1, pose: "reach", tint: green }),
   ];
-  const scene = K.group(city.map((p, i) => [K.shape(K.ribbon(p, 19, i % 2 ? 38 : 26), "cutaway", "#af8762"),
-    K.shape(K.ribbon(p, 9, i % 2 ? 24 : 16), "interior", "#e2c695")]),
-    [approach, toGate, toHouse].map(p => K.shape(K.arrow(p, { tail: 6, neck: 8, head: 23 }), "roof", copper)),
-    K.line([[975, 52], [975, 915]], 2),
-    K.line([[865, 588], [971, 588], [1042, 633]], 1.5, "guide"), meeting);
+  const arrow = (p, tint) => K.shape(K.arrow(p, { tail: 5, neck: 7, head: 17, length: 16 }), "roof", tint);
+  const house = toHouse.at(-1);
+  const scene = K.group(grove, contours(hill, 95, 52), contours(centre, 84, 49), city,
+    arrow(approach, copper), arrow(toGate, copper),
+    // The two arrows share a cut. Leave a light margin between each and the rock face.
+    K.shape(K.ribbon(toHouse, 32, 30), "interior", "#fff1cd"),
+    arrow(K.offset(toHouse, 6), "#a73c24"), arrow(K.offset(toHouse, -6).reverse(), green),
+    K.line([[957, 37], [957, 924]], 2), meeting,
+    K.line([[house[0] + 12, house[1]], [956, house[1]], [1042, 613]], 1.8, "guide"));
   const settlements = {
-    Azimir: pin(...approach[0], -24), "Wooded path": pin(...approach[2], 28),
-    Hilltop: pin(...toGate[0], -29), "Yeddaw gate": pin(...toHouse[0], -28, 0, true),
-    Orphanage: pin(...toHouse.at(-1), 33, 0, true), Alley: pin(...lane, 26), Roof: pin(...roof, -90),
+    Azimir: pin(...approach[0], -24), "Wooded path": pin(...approach[2], 29),
+    Hilltop: pin(...hill, -29), "Yeddaw gate": pin(...toHouse[0], -28, 0, true),
+    Orphanage: pin(...house, 33, 0, true), Alley: pin(...lane, 26), Roof: pin(...roof, -80),
   };
   const places = { settlements, titles: {
-    "Northern Tashikk": label(430, 115, 23, "region"), "Yeddaw": label(...centre, 26, "region"),
-    "Fields between trenches": label(492, 902, 18), "The orphanage": label(1174, 80, 22),
-    "The Everstorm": label(1184, 282, 17), "The Stump heals Mik": label(1192, 541, 16),
-    "Lift heals the refugees": label(1188, 908, 19), "Back at the gate": label(1188, 789, 16),
-  }, details: { "The central mound": { at: [527, 605], offset: [0, 21], minZoom: 2 } } };
+    "Northern Tashikk": label(405, 111, 23, "region"), "Yeddaw": label(...centre, 26, "region"),
+    "Fields between trenches": label(489, 903, 20), "The orphanage": label(1169, 72, 23),
+    "The Everstorm": label(1178, 282, 18), "The Stump heals Mik": label(1192, 445, 18),
+    "Lift heals the Stump": label(1192, 687, 18), "Lift heals the refugees": label(1169, 908, 19),
+    "Back at the gate": label(1169, 757, 20),
+  }, details: { "The central mound": { at: [490, 615], offset: [0, 21], minZoom: 2 } } };
   const passages = [
     step("Azimir", "Wooded path", [approach[1]]), step("Wooded path", "Hilltop", [approach[3]]),
     step("Hilltop", "Yeddaw gate", toGate.slice(1, -1)), step("Yeddaw gate", "Orphanage", toHouse.slice(1, -1)),
@@ -578,8 +635,8 @@ function yeddawView() {
     step("Orphanage", "Yeddaw gate", toHouse.slice(1, -1).reverse()),
   ];
   return streets.sheet("", "Lift in Yeddaw",
-    "Lift looks north toward Azir, then down from a hill at Yeddaw. The trenches spiral toward a single mound. Their pattern, the length of the approach, the gate, the house and its enlarged section are schematic. Follow the gate twice to compare the talk of food with the care Lift gives as she leaves.",
-    { chart: "land", survey: true, allEstimated: true, climate: "none", cartouche: [765, 124], symbolScale: .7, scale: { label: "City and house · schematic" } },
+    "Lift looks north toward Azir, then down from a hill at Yeddaw. Fields lie between trenches that spiral toward a single mound. The pattern, length of the approach, gate and house are schematic. The enlarged section at right combines moments from different visits. Follow the arrows from the gate to the orphanage and back. Lift talks of pancakes on her way in and heals refugees as she leaves.",
+    { chart: "land", survey: true, allEstimated: true, climate: "none", cartouche: [758, 90], symbolScale: .7, scale: { label: "City and house · schematic" } },
     { land, scene, places, passages }, { [lift]: [route(streets, "lift", "Lift",
       "Chapters 1–20 · Lift goes to Yeddaw with Wyndle. Food brings her to the Stump’s house. On her return she protects the woman she now recognizes as a healer.",
       [["Azimir", "leave"], ["Wooded path", "trees"], ["Hilltop", "trenches"], ["Yeddaw gate", "guard"], ["Orphanage", "children"],
