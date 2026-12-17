@@ -1,0 +1,231 @@
+{
+  "title": "Dream of the Red Chamber",
+  "sources": [
+    "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89/%E4%B8%89",
+    "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89/%E5%9B%9B",
+    "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89/%E5%8D%81%E5%85%AB",
+    "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89/%E4%BA%8C%E5%8D%81%E4%B8%89",
+    "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89/%E4%B8%89%E5%8D%81%E4%B8%83",
+    "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89/%E4%BA%8C",
+    "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89/%E5%9B%9B%E5%8D%81%E4%B8%80",
+    "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89/%E4%B9%9D%E5%8D%81%E4%B8%83",
+    "https://zh.wikisource.org/zh-hant/%E7%B4%85%E6%A8%93%E5%A4%A2%EF%BC%88%E7%A8%8B%E7%94%B2%E6%9C%AC%EF%BC%89/%E4%B9%9D%E5%8D%81%E5%85%AB"
+  ],
+  "limits": "Chengjia, 1791, edited by Cheng Weiyuan and Gao E. The street runs west to the left. The garden follows chapter 23 in list order. Its seven residents move together. The bridal room stands apart because its site is unknown. All three drawings are schematic. The roofs and spacing are illustrations.",
+  "routes": [
+    {
+      "name": "Daiyu’s arrival",
+      "note": "Chapter 3 · Her chair goes west along the street. She enters Rongguo through a side gate and changes bearers before the next threshold.",
+      "major": true,
+      "visits": [
+        {
+          "id": "arrival/ning",
+          "place": "Ningguo",
+          "label": "The first plaque",
+          "locator": "Chapter 3 · the two stone lions",
+          "refs": [0],
+          "note": "Daiyu looks out of her chair. North of the street she sees a gate of three bays and reads the plaque 寧國府. She recognises the elder branch of the family."
+        },
+        {
+          "id": "arrival/rong",
+          "place": "Rongguo",
+          "label": "Past the main gate",
+          "locator": "Chapter 3 · west of Ningguo",
+          "refs": [0],
+          "note": "A little way west she sees another gate of three bays. This is 榮國府. Her party passes the main entrance without going in."
+        },
+        {
+          "id": "arrival/west",
+          "place": "West corner gate",
+          "label": "A side entrance",
+          "locator": "Chapter 3 · turn into Rongguo",
+          "refs": [0],
+          "note": "Daiyu enters through the west corner gate. Before the chair rounds a bend the party stops. Four young men take over from the first bearers."
+        },
+        {
+          "id": "arrival/inner",
+          "place": "Hanging-flower gate",
+          "label": "Down from the chair",
+          "locator": "Chapter 3 · the hanging-flower gate",
+          "refs": [0],
+          "note": "The bearers withdraw. The women lift the curtain and help Daiyu out at the 垂花門. She will meet her maternal grandmother inside.",
+          "links": [
+            { "label": "Grandmother Jia and Baochai", "hash": "#red-chamber?item=return" }
+          ]
+        }
+      ],
+      "tint": "#a43f29",
+      "stops": ["Ningguo", "Rongguo", "West corner gate", "Hanging-flower gate"],
+      "refs": [0]
+    },
+    {
+      "name": "Baochai’s residence",
+      "note": "Chapter 23 · Baochai moves to Hengwu on the same day as the others. The list gives a home without tracing a path.",
+      "major": true,
+      "visits": [
+        {
+          "id": "garden/heng",
+          "place": "Hengwu",
+          "label": "Baochai moves in",
+          "locator": "Chapters 4, 18, 23 · Yuanchun’s names and the move",
+          "refs": [1, 2, 3],
+          "note": "The residential list begins with Xue Baochai at 蘅蕪苑. Her mother’s earlier lodgings at Pear Fragrance Court belong to a different part of the story.",
+          "links": [
+            { "label": "Baochai tells Baoyu", "hash": "#red-chamber?item=news" }
+          ]
+        }
+      ],
+      "tint": "#345f5a",
+      "stops": ["Hengwu"],
+      "refs": [1, 2, 3]
+    },
+    {
+      "name": "Daiyu’s residence",
+      "note": "Chapter 23 · Daiyu moves to Xiaoxiang Lodge on the same day as the others. The list gives a home without tracing a path.",
+      "major": true,
+      "visits": [
+        {
+          "id": "garden/xiao",
+          "place": "Xiaoxiang Lodge",
+          "label": "Daiyu moves in",
+          "locator": "Chapter 23 · the bamboo and the choice of rooms",
+          "refs": [3],
+          "note": "Daiyu wants the bamboo at Xiaoxiang. Baoyu is glad because his Yihong Court will be close. They are speaking of their garden residences.",
+          "links": [
+            { "label": "Where the cries stop", "hash": "#red-chamber?item=unheard" }
+          ]
+        }
+      ],
+      "tint": "#345f5a",
+      "stops": ["Xiaoxiang Lodge"],
+      "refs": [3]
+    },
+    {
+      "name": "Yingchun’s residence",
+      "note": "Chapter 23 · Yingchun moves to Zhuijin Tower on the same day as the others. The list gives a home without tracing a path.",
+      "major": true,
+      "visits": [
+        {
+          "id": "garden/jin",
+          "place": "Zhuijin Tower",
+          "label": "Yingchun moves in",
+          "locator": "Chapter 23 · the third assignment",
+          "refs": [3],
+          "note": "The list puts Jia Yingchun in 綴錦樓, between the assignments to Daiyu and Tanchun."
+        }
+      ],
+      "tint": "#345f5a",
+      "stops": ["Zhuijin Tower"],
+      "refs": [3]
+    },
+    {
+      "name": "Tanchun’s residence",
+      "note": "Chapter 23 · Tanchun moves to Qiuyan study on the same day as the others. The list gives a home without tracing a path.",
+      "major": true,
+      "visits": [
+        {
+          "id": "garden/yan",
+          "place": "Qiuyan study",
+          "label": "Tanchun moves in",
+          "locator": "Chapters 23, 37 · the move and the poetry society",
+          "refs": [3, 4],
+          "note": "Tanchun’s assignment reads 秋掩書齋. The poetry society gathers at 秋爽齋, Qiushuang study, in chapter 37. The difference in names cannot establish that she moved."
+        }
+      ],
+      "tint": "#345f5a",
+      "stops": ["Qiuyan study"],
+      "refs": [3, 4]
+    },
+    {
+      "name": "Xichun’s residence",
+      "note": "Chapter 23 · Xichun moves to Liaofeng on the same day as the others. The list gives a home without tracing a path.",
+      "major": true,
+      "visits": [
+        {
+          "id": "garden/liao",
+          "place": "Liaofeng",
+          "label": "Xichun moves in",
+          "locator": "Chapters 2, 23 · Leng’s four girls and the fifth assignment",
+          "refs": [5, 3],
+          "note": "Jia Xichun takes 蓼風軒. Leng Zixing calls her Jia Zhen’s sister. Living with these relatives leaves her connection to the Ning branch intact."
+        }
+      ],
+      "tint": "#345f5a",
+      "stops": ["Liaofeng"],
+      "refs": [5, 3]
+    },
+    {
+      "name": "Li Wan’s residence",
+      "note": "Chapter 23 · Li Wan moves to Rice Fragrance Village on the same day as the others. The list gives a home without tracing a path.",
+      "major": true,
+      "visits": [
+        {
+          "id": "garden/rice",
+          "place": "Rice Fragrance Village",
+          "label": "Li Wan moves in",
+          "locator": "Chapters 18, 23 · the apricot banner and the sixth assignment",
+          "refs": [2, 3],
+          "note": "Yuanchun judges the poem and changes 澣葛山莊 to 稻香村. Only in chapter 23 does the list put Li Wan here."
+        }
+      ],
+      "tint": "#345f5a",
+      "stops": ["Rice Fragrance Village"],
+      "refs": [2, 3]
+    },
+    {
+      "name": "Baoyu’s residence",
+      "note": "Chapter 23 · Baoyu moves to Yihong Court on the same day as the others. The list gives a home without tracing a path.",
+      "major": true,
+      "visits": [
+        {
+          "id": "garden/yi",
+          "place": "Yihong Court",
+          "label": "Baoyu moves in",
+          "locator": "Chapters 23, 41 · the seventh assignment and Granny Liu’s visit",
+          "refs": [3, 6],
+          "note": "The list closes with Jia Baoyu at 怡紅院. Granny Liu falls asleep here in chapter 41 as a visitor. This is the court that Baoyu says is close to Daiyu’s lodge.",
+          "links": [
+            { "label": "Which rooms are far apart?", "hash": "#red-chamber?item=distance" }
+          ]
+        }
+      ],
+      "tint": "#345f5a",
+      "stops": ["Yihong Court"],
+      "refs": [3, 6]
+    },
+    {
+      "name": "Baoyu at the coffin",
+      "note": "Chapters 97–98 · The bridal room is out of earshot of the lodge. Only later, after Baochai has told him, can Baoyu mourn there.",
+      "major": true,
+      "visits": [
+        {
+          "id": "wedding/veil",
+          "place": "Bridal chamber",
+          "label": "The bride’s name",
+          "locator": "Chapter 97 · Xueyan, the veil and the lamp",
+          "refs": [7],
+          "note": "Baoyu keeps asking who the bride is until Xiren names Baochai. The bridal room is separate from his earlier home at Yihong Court.",
+          "links": [
+            { "label": "Baoyu lifts the veil", "hash": "#red-chamber?item=veil" },
+            { "label": "The unheard cries", "hash": "#red-chamber?item=unheard" }
+          ]
+        },
+        {
+          "id": "wedding/coffin",
+          "place": "Xiaoxiang Lodge",
+          "label": "The bamboo chair",
+          "locator": "Chapter 98 · the visit after Baochai speaks",
+          "refs": [8],
+          "note": "The narrator goes back to the wedding hour. The mourners at 瀟湘館 are too far away for the bridal party to hear them. Later Baoyu is carried here to see Daiyu’s coffin.",
+          "links": [
+            { "label": "Baochai breaks the news", "hash": "#red-chamber?item=news" },
+            { "label": "What Baoyu asks Zijuan", "hash": "#red-chamber?item=coffin" }
+          ]
+        }
+      ],
+      "tint": "#a43f29",
+      "stops": ["Bridal chamber", "Xiaoxiang Lodge"],
+      "refs": [7, 8]
+    }
+  ]
+}
