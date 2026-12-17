@@ -23,6 +23,7 @@ A [companion sheet](maps.md#one-map) belongs to a group of works, outside the re
 * [The Narnian World](../data/narnia/map.json) serves the seven Narnia books. The order of places and their broad directions follow the reading notes and the encyclopedia articles the map cites. The routes have not yet been checked line by line against the seven texts. The coasts, the distances and the space between named places are this atlas’s own, and nothing is traced from a published map.
 * [Flint’s Island](../data/treasure-island/map.json) is drawn from the bearings and distances in *Treasure Island*. The coast between the named points is this atlas’s own.
 * [The Cattle-Raid of Cooley](../data/tain/map.json) sets Joseph Dunn’s translation of the *Táin* on the real coast and rivers of Ireland. Places follow the identifications in the University College Cork index where it gives one. The others are estimates.
+* [Five Houses](../data/jane-eyre/map.json) follows Jane Eyre from Gateshead to Ferndean and opens the third storey of Thornfield to show the door hidden behind the tapestry.
 * [Sherlock Holmes’s London](../data/sherlock-holmes/map.json) covers all nine books on one map drawn to scale. Invented addresses stand in the district the text names and are marked as estimates.
 
 ## Research data

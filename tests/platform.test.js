@@ -64,7 +64,7 @@ test("shape and data omissions compile to a complete offline map with no raster 
 
 test("every library plate is complete, repeatable and within the budget for its kind", (t) => {
   const { worlds } = compile();
-  assert.equal(worlds.length, 232);
+  assert.equal(worlds.length, 233);
   const largest = {};
   for (const world of worlds) {
     const svg = renderThumbSVG(world);
@@ -1490,7 +1490,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
 
 test("the library keeps one entry for a collection and the reader exposes chart-aware display, navigation & companion hooks", (t) => {
   const collection = JSON.parse(fs.readFileSync(path.join(root, "data/collection.json"), "utf8"));
-  assert.equal(collection.maps.length, 232, "collection.json ships 228 sheets across 58 collections and four companion maps");
+  assert.equal(collection.maps.length, 233, "collection.json ships 228 sheets across 58 collections and 5 companion sheets");
 
   const { dir } = fixture(t);
   const model = library({
