@@ -1,136 +1,512 @@
 {
   "chart": "genealogy",
-  "note": "Who trusted the second son? Shen Gao shared his doubts with Tai and Chao. Two years after Gao’s death, a princess from Tai’s own empire rewards his work among the dead with the consent of her husband in Tagur.",
-  "sources": ["https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/"],
+  "note": "When Shen Liu falls, Tai becomes the eldest surviving son. On the same morning a third son becomes emperor. Compare the two inheritances with the fates of brothers north of the Wall and in the east.",
+  "sources": [
+    "https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/",
+    "https://www.everand.com/book/768304655/Under-Heaven",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · IX–XVI · the dance, the wolf camp and the journey south · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XX–XXIII · the Long Wall, An Tsao and the pass · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XXIV–XXV · flight to the post station and abdication · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XXVII · the frontier, the letter to Shinzu and the proposal · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · Epilogue · the two heirs, the Shen estate and the treaties · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XII–XIX · letters at court, the offer to An Li and the audience · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XXVI · the steward, the western gate and the caravan from Chenyao · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XI · the contact in Chenyao and Xu Liang’s report to Tai · checked in an unofficial transcription of the Russian translation"
+  ],
   "cartouche": [700, 45],
   "houses": [
     { "id": "shen", "name": "Shen", "color": "#694056" },
     { "id": "kitai", "name": "Kitai", "color": "#206563" },
-    { "id": "tagur", "name": "Tagur", "color": "#a5412a" }
+    { "id": "tagur", "name": "Tagur", "color": "#a5412a" },
+    { "id": "wen", "name": "Wen", "color": "#924c39" },
+    { "id": "wei", "name": "Wei", "color": "#445876" },
+    { "id": "bogu", "name": "Bogü", "color": "#576b3f" },
+    { "id": "an", "name": "An", "color": "#86415f" },
+    { "id": "xu", "name": "Xu", "color": "#296773" },
+    { "id": "sardia", "name": "Sardia", "color": "#75592d" }
   ],
   "nodes": [
     {
       "id": "gao",
+      "at": [310, 134],
+      "w": 147,
+      "h": 61,
+      "major": true,
+      "size": 16,
       "name": "Shen Gao",
       "epithet": "General of Kitai",
-      "major": true,
-      "size": 18,
-      "w": 168,
-      "h": 76,
       "house": "shen",
       "locator": "Principal Characters · The Shen Family · I · Shen Gao’s retirement by the Wai",
-      "note": "A victory earns the general great honours. In retirement he can speak of his sorrow and guilt only to his younger sons.",
-      "refs": [0],
-      "at": [436, 239],
-      "generation": 0
+      "note": "The emperor gives Gao a sash and jade for the battle at the lake. In retirement he shares the sorrow behind those honours only with his younger sons. The eldest inherits standing in the family without hearing this confession.",
+      "refs": [0]
     },
     {
       "id": "liu",
+      "at": [100, 282],
+      "w": 126,
+      "h": 61,
+      "major": true,
+      "size": 16,
       "name": "Shen Liu",
       "epithet": "Eldest son",
-      "major": true,
-      "size": 18,
-      "w": 168,
-      "h": 76,
       "house": "shen",
-      "locator": "Principal Characters · The Shen Family · I · Shen Gao’s retirement by the Wai",
-      "note": "Liu advises the first minister. His father leaves him out of the conversations he has with Tai and Chao.",
-      "refs": [0],
-      "at": [133, 494],
-      "generation": 1
+      "locator": "Principal Characters · The Shen Family · I · Shen Gao’s retirement by the Wai · IX · northern party · XXV · Wen Jian steps into the yard",
+      "note": "Liu advises Wen Zhou. He can offer his sister for a marriage alliance as head of the family. At the post station he kills Wen Jian with a dagger, then calls on the archers to shoot him. Tai is now the eldest surviving son.",
+      "refs": [0, 2, 4]
     },
     {
       "id": "tai",
+      "at": [525, 282],
+      "w": 130,
+      "h": 61,
+      "major": true,
+      "size": 16,
       "name": "Shen Tai",
       "epithet": "Second son",
-      "major": true,
-      "size": 18,
-      "w": 168,
-      "h": 76,
       "house": "shen",
-      "locator": "Principal Characters · The Shen Family · I · mixed bones and II · letter",
-      "note": "Tai chooses to mourn his father where Shen Gao once fought. He gives the dead of the two armies the same rites. The princess singles him out for her gift.",
-      "refs": [0],
-      "solid": true,
-      "at": [335, 494],
-      "generation": 1
+      "locator": "Principal Characters · The Shen Family · I · Shen Gao’s retirement by the Wai · I · seal · XXV · new orders",
+      "note": "His father’s voice takes Tai west to bury both armies. Cheng-wan names him individually in her grant. After his brother dies and the throne changes hands, the new emperor orders him back to the frontier to secure the horses.",
+      "refs": [0, 1, 4],
+      "solid": true
     },
     {
       "id": "chao",
+      "at": [381, 282],
+      "w": 125,
+      "h": 61,
+      "major": true,
+      "size": 16,
       "name": "Shen Chao",
       "epithet": "Third son",
-      "major": true,
-      "size": 18,
-      "w": 168,
-      "h": 76,
       "house": "shen",
-      "locator": "Principal Characters · The Shen Family · I · Shen Gao’s retirement by the Wai · II · orchard",
-      "note": "Chao and Tai hear their father’s doubts. When Chou Yan comes looking for Tai near the Wai, Chao tells him where his brother went.",
-      "refs": [0],
-      "at": [537, 494],
-      "generation": 1
+      "locator": "Principal Characters · The Shen Family · I · Shen Gao’s retirement by the Wai · II · orchard · IX · Li-Mei remembers the dance and the two visits in the orchard",
+      "note": "A toddler when Li-Mei dances, Chao is old enough to hear his father’s doubts before Gao dies. He is the only sibling still at the estate when Chou Yan calls. His directions send Yan west.",
+      "refs": [0, 2]
     },
     {
       "id": "mei",
+      "at": [240, 282],
+      "w": 134,
+      "h": 61,
+      "major": true,
+      "size": 16,
       "name": "Shen Li-Mei",
       "epithet": "Daughter",
-      "major": true,
-      "size": 18,
-      "w": 168,
-      "h": 76,
       "house": "shen",
-      "locator": "Principal Characters · The Shen Family · I · after the frost poem",
-      "note": "Women observe ninety days of mourning. Tai cannot say with certainty where his sister is. The list gives no birth order for her relative to the three sons.",
-      "refs": [0],
-      "at": [739, 494],
-      "generation": 1
+      "locator": "Principal Characters · The Shen Family · I · after the frost poem · IX · Li-Mei remembers the dance and the two visits in the orchard",
+      "note": "Tai loses track of his sister after her ninety days of mourning. The list gives no birth order. She remembers herself at six, Liu at nineteen, Tai at seventeen and Chao a toddler.",
+      "refs": [0, 2]
+    },
+    {
+      "id": "second",
+      "at": [115, 134],
+      "w": 153,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Second Mother",
+      "epithet": "Concubine",
+      "house": "shen",
+      "locator": "I · the orchard · IX · Li-Mei remembers the dance and the two visits in the orchard",
+      "note": "The children use this title for Gao’s concubine. Li-Mei recalls that she had no children herself. She and Tai’s mother hired the dance teacher together.",
+      "refs": [0, 2]
+    },
+    {
+      "id": "mother",
+      "at": [487, 134],
+      "w": 143,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Tai’s mother",
+      "epithet": "At the estate",
+      "house": "shen",
+      "locator": "I · incense and the orchard · Epilogue · two replies in winter",
+      "note": "She and Second Mother give thanks for Gao’s honours together. Long after the campaign, the reply to the marriage offer for Tai comes to her at home.",
+      "refs": [0, 6]
+    },
+    {
+      "id": "father",
+      "at": [662, 134],
+      "w": 136,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Song’s father",
+      "epithet": "Letter of consent",
+      "house": "wei",
+      "locator": "Epilogue · two replies in winter · Epilogue · three men on the mountain",
+      "note": "He sends his consent to the Shen household. Much later a man watching the Sardian charge from the mountain remembers Tai as the man who married his daughter.",
+      "refs": [6]
+    },
+    {
+      "id": "song",
+      "at": [694, 282],
+      "w": 134,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Wei Song",
+      "epithet": "Kanlin warrior",
+      "house": "wei",
+      "locator": "Principal Characters · Kanlin Warriors · XXVII · proposal · Epilogue · arrival at the estate",
+      "note": "Song argues that Tai should escort the horses to the emperor himself. He asks for her parents’ names and address. She later obtains leave from her sanctuary and rides to meet him.",
+      "refs": [0, 5, 6]
+    },
+    {
+      "id": "empress",
+      "at": [805, 134],
+      "w": 104,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Empress",
+      "epithet": "In exile",
+      "house": "kitai",
+      "locator": "I · Tai thinks of his sister · IX · the caravan · Epilogue · tomb near the springs",
+      "note": "Tai wonders whether Li-Mei is still attending the empress. Li-Mei’s account confirms her mistress’s exile. The epilogue places the empress and Wen Jian in the same tomb before Taizu joins them.",
+      "refs": [0, 2, 6]
     },
     {
       "id": "taizu",
-      "name": "Taizu",
-      "epithet": "Emperor of Kitai",
+      "at": [955, 134],
+      "w": 125,
+      "h": 61,
       "major": true,
-      "size": 18,
-      "w": 193,
-      "h": 76,
+      "size": 16,
+      "name": "Taizu",
+      "epithet": "Emperor",
       "house": "kitai",
-      "locator": "Principal Characters · Imperial Family and West",
-      "note": "The list names the emperor of Kitai and identifies Cheng-wan as his seventeenth daughter.",
-      "refs": [0],
-      "at": [977.5, 239],
-      "generation": 0
+      "locator": "Principal Characters · Imperial Family and West · IX · two brides · XXV · Wen Jian steps into the yard",
+      "note": "Taizu sends one daughter west after the battle at Kuala Nor. A second mission later takes another north. At the post station it is his third son who emerges with the throne.",
+      "refs": [0, 1, 2, 4]
+    },
+    {
+      "id": "shinzu",
+      "at": [839, 282],
+      "w": 120,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Shinzu",
+      "epithet": "Third son",
+      "house": "kitai",
+      "locator": "Principal Characters · Imperial Family and West · XXV · first commands · Epilogue · recovery of Xinan",
+      "note": "Already the designated heir, Shinzu takes power during the flight. His father goes into retirement. After losing the capital again, Shinzu recaptures it for good.",
+      "refs": [0, 4, 6]
+    },
+    {
+      "id": "xue",
+      "at": [968, 282],
+      "w": 113,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Xue",
+      "epithet": "31st daughter",
+      "house": "kitai",
+      "locator": "Principal Characters · Imperial Family and West · IX · two litters beyond the border",
+      "note": "The list supplies her name. Xue travels as the intended bride of Hurok. Beside her goes a second princess whose title comes from an act of state.",
+      "refs": [0, 2]
     },
     {
       "id": "cheng",
+      "at": [1117, 282],
+      "w": 151,
+      "h": 61,
+      "major": true,
+      "size": 16,
       "name": "Cheng-wan",
       "epithet": "White Jade Princess",
-      "major": true,
-      "size": 18,
-      "w": 193,
-      "h": 76,
       "house": "kitai",
-      "locator": "Principal Characters · Imperial Family and West · II · Bytsan’s bow and farewell",
-      "note": "A daughter of Taizu and one of Sangrama’s wives, Cheng-wan decrees the gift to Shen Tai. Her family ties reach both courts.",
-      "refs": [0],
+      "locator": "Principal Characters · Imperial Family and West · I · Bytsan’s report and the pale yellow scroll · II · Bytsan’s bow and farewell",
+      "note": "Taizu’s seventeenth daughter was fourteen when the treaty sent her to Sangrama. Twenty years later her name stands at the foot of the order giving Tai the horses. Her husband has approved it.",
+      "refs": [0, 1],
       "solid": true,
-      "aliases": ["White Jade Princess"],
-      "at": [977.5, 494],
-      "generation": 1
+      "aliases": ["White Jade Princess"]
     },
     {
       "id": "lion",
+      "at": [1293, 282],
+      "w": 155,
+      "h": 61,
+      "major": true,
+      "size": 16,
       "name": "Sangrama the Lion",
       "epithet": "Ruler of Tagur",
-      "major": true,
-      "size": 18,
-      "w": 193,
-      "h": 76,
       "house": "tagur",
-      "locator": "Principal Characters · Imperial Family and West · II · Bytsan’s bow and farewell",
-      "note": "Sangrama approves his wife’s gift. Tai expresses wonder that the king knows his name.",
-      "refs": [0],
-      "at": [1240.5, 494],
-      "generation": 1
+      "locator": "Principal Characters · Imperial Family and West · I · Bytsan claims credit for the king · II · Bytsan’s bow and farewell",
+      "note": "Tai marvels that the king at Rygyal knows his name. Bytsan insists the generosity is the king’s, even as Tai reads the signature of one of Sangrama’s wives.",
+      "refs": [0, 1]
+    },
+    {
+      "id": "jian",
+      "at": [1117, 134],
+      "w": 150,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Wen Jian",
+      "epithet": "Precious Consort",
+      "house": "wen",
+      "locator": "Principal Characters · Imperial Family and West · XV · the palace dance · XXV · Wen Jian steps into the yard",
+      "note": "The emperor’s favourite, once married to his eighteenth son, is the first minister’s cousin. She steps past Zhou’s body to face the soldiers. The man who ends her life is the adviser who served her cousin.",
+      "refs": [0, 7, 4],
+      "aliases": ["Beloved Companion"]
+    },
+    {
+      "id": "zhou",
+      "at": [1293, 134],
+      "w": 148,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Wen Zhou",
+      "epithet": "First minister",
+      "house": "wen",
+      "locator": "Principal Characters · Imperial Family and West · XXI · An Tsao · XXIV–XXV · archers at the post station",
+      "note": "He hears Tai’s accusation concerning the death of Xin Lun. He personally kills An Li’s younger son when rebellion breaks out. After the defeat at the pass, soldiers hold him responsible for sending Xu’s army out to fight. He falls to their arrows.",
+      "refs": [0, 7, 3, 4]
+    },
+    {
+      "id": "dulan",
+      "at": [98, 542],
+      "w": 116,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Dulan",
+      "epithet": "Kaghan",
+      "house": "bogu",
+      "locator": "Principal Characters · North",
+      "note": "The cast list describes the next holder of his office through Dulan’s sister. It supplies no father-to-son link between these rulers.",
+      "refs": [0]
+    },
+    {
+      "id": "sister",
+      "at": [255, 542],
+      "w": 155,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Dulan’s sister",
+      "epithet": "Wife of Hurok",
+      "house": "bogu",
+      "locator": "Principal Characters · North",
+      "note": "Her marriage makes the two kaghans brothers-in-law. The list names Hurok as father of two sons without specifying their mother.",
+      "refs": [0]
+    },
+    {
+      "id": "hurok",
+      "at": [425, 542],
+      "w": 128,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Hurok",
+      "epithet": "Next kaghan",
+      "house": "bogu",
+      "locator": "Principal Characters · North · IX · beyond the Wall",
+      "note": "When Xue and Li-Mei come north he is already kaghan. The two marriage agreements distinguish his own intended bride from the one destined for his heir.",
+      "refs": [0, 2]
+    },
+    {
+      "id": "meshag",
+      "at": [270, 681],
+      "w": 137,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Meshag",
+      "epithet": "Older son",
+      "house": "bogu",
+      "locator": "Principal Characters · North · XIII · the cave · XX · the escort",
+      "note": "Meshag shelters the woman intended for his brother. She recognises him from Tai’s stories. He stays with her after the Kanlin take charge of her party south of the Wall.",
+      "refs": [0, 2, 3]
+    },
+    {
+      "id": "tarduk",
+      "at": [425, 681],
+      "w": 128,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Tarduk",
+      "epithet": "Heir",
+      "house": "bogu",
+      "locator": "Principal Characters · North · XIII · Meshag’s warning · Epilogue · dawn in the hunting camp",
+      "note": "Hurok’s second son is the heir. His older brother warns Li-Mei to expect pursuit. A wolf kills Tarduk in his tent on the day Roshan dies.",
+      "refs": [0, 2, 6]
+    },
+    {
+      "id": "wolf",
+      "at": [100, 681],
+      "w": 128,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "The Wolf",
+      "epithet": "Later kaghan",
+      "house": "bogu",
+      "locator": "Epilogue · last treaties and missing records",
+      "note": "The chronicle gives Hurok’s successor this name. It leaves the name unexplained. Identifying the ruler with Meshag would be an inference.",
+      "refs": [6]
+    },
+    {
+      "id": "an",
+      "at": [674, 542],
+      "w": 141,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "An Li",
+      "epithet": "Roshan",
+      "house": "an",
+      "locator": "Principal Characters · The Army · XXI · declaration · Epilogue · hot springs",
+      "note": "Governor of the Seventh, Eighth and Ninth Districts, he proclaims a rival dynasty. One son pays in Xinan for that decision. Another orders the killing of his father at the baths.",
+      "refs": [0, 3, 6],
+      "aliases": ["Roshan"]
+    },
+    {
+      "id": "rong",
+      "at": [592, 681],
+      "w": 134,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "An Rong",
+      "epithet": "Eldest son",
+      "house": "an",
+      "locator": "Principal Characters · The Army · Epilogue · servant at the baths and two generals",
+      "note": "Rong arms the servant who kills Roshan. He continues the claim of the Tenth Dynasty until two of his own generals kill him and divide the northeast.",
+      "refs": [0, 6]
+    },
+    {
+      "id": "tsao",
+      "at": [751, 681],
+      "w": 135,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "An Tsao",
+      "epithet": "Younger son",
+      "house": "an",
+      "locator": "Principal Characters · The Army · XXI · news reaches Ta-Ming",
+      "note": "A palace guard in name, he spends his time hunting and playing polo. Wen Zhou kills him in the capital after his father rebels.",
+      "refs": [0, 3]
+    },
+    {
+      "id": "bihai",
+      "at": [957, 542],
+      "w": 165,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Xu Bihai",
+      "epithet": "Governor",
+      "house": "xu",
+      "locator": "Principal Characters · The Army · XXIII · meeting at the pass · Epilogue · defence",
+      "note": "His Second and Third Districts give him the force that holds the pass. Ordered out of his position, he loses the battle. In the later wars he holds that ground again.",
+      "refs": [0, 3, 6]
+    },
+    {
+      "id": "liang",
+      "at": [957, 681],
+      "w": 165,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Xu Liang",
+      "epithet": "Older daughter",
+      "house": "xu",
+      "locator": "Principal Characters · The Army · XI · the message in Tai’s room",
+      "note": "Liang says her father sent her. After Song interrupts the visit, Liang explains that two men named a contact in the city. The governor’s men learned Xin Lun’s name from this third man.",
+      "refs": [0, 9]
+    },
+    {
+      "id": "nespo",
+      "at": [1225, 542],
+      "w": 200,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Nespo sri Mgar",
+      "epithet": "Dosmad commander",
+      "house": "tagur",
+      "locator": "Principal Characters · Imperial Family and West · XXVII · the pens outside Dosmad",
+      "note": "The senior officer objects to giving cavalry horses to a possible future enemy. His own son has proposed the arrangement that leaves the horses at his fort.",
+      "refs": [0, 5]
+    },
+    {
+      "id": "bytsan",
+      "at": [1225, 681],
+      "w": 200,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Bytsan sri Nespo",
+      "epithet": "Custodian of the herd",
+      "house": "tagur",
+      "locator": "Principal Characters · Imperial Family and West · II · Bytsan’s bow and farewell · XXVII · new command",
+      "note": "At the lake Bytsan imagines his father’s rebuke for bowing to Tai. His next posting makes that disapproval very real. The new commander at Dosmad puts his son in charge of the animals.",
+      "refs": [0, 5]
+    },
+    {
+      "id": "prince",
+      "at": [1027, 55],
+      "w": 158,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Eighteenth son",
+      "epithet": "Jian’s first husband",
+      "house": "kitai",
+      "locator": "XV · the palanquin and the story of the palace dance",
+      "note": "Wen Jian came to Xinan to marry him at sixteen. After the emperor saw her dance, the prince agreed to take a different wife. An enlarged residence was part of the settlement.",
+      "refs": [7]
+    },
+    {
+      "id": "rain",
+      "at": [545, 790],
+      "w": 164,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Spring Rain",
+      "epithet": "Lin Chang",
+      "house": "sardia",
+      "locator": "Principal Characters · In Xinan · XXVI · the caravan and the return",
+      "note": "The cast list preserves two names from her life in Kitai. Crossing the frontier she gives her companions the name she bore before either. She recognises her homeland by its horses and finds her parents alive.",
+      "refs": [0, 8],
+      "aliases": ["Lin Chang"]
+    },
+    {
+      "id": "ssu",
+      "at": [842, 790],
+      "w": 164,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Ssu Tan",
+      "epithet": "Kanlin escort",
+      "house": "sardia",
+      "locator": "Principal Characters · Kanlin Warriors · XXVI · the second storm and Sardia",
+      "note": "Two warriors cross the desert with her. Ssu Tan loses the sight of an eye to a sandstorm, survives the journey and stays in Sardia. His place in the Sardian household comes through marriage to Spring Rain.",
+      "refs": [0, 8]
+    },
+    {
+      "id": "child",
+      "at": [695, 878],
+      "w": 193,
+      "h": 61,
+      "major": true,
+      "size": 16,
+      "name": "Their daughter",
+      "epithet": "The pipa player",
+      "house": "sardia",
+      "locator": "XXVI · last paragraph before the change to Dosmad",
+      "note": "The narration moves years ahead to a child of Spring Rain and Ssu Tan. While still under twelve she masters all twenty-eight tunings of the pipa. Her musical gift is how the reader meets the next generation.",
+      "refs": [8]
     }
   ],
   "edges": [
@@ -162,16 +538,91 @@
       "from": "taizu",
       "to": "cheng",
       "kind": "parent",
-      "note": "Principal Characters · Imperial Family and West · Taizu is Cheng-wan’s father."
+      "note": "Principal Characters · Imperial Family and West · Taizu is the father of Cheng-wan."
     },
+    {
+      "from": "taizu",
+      "to": "shinzu",
+      "kind": "parent",
+      "note": "Principal Characters · Imperial Family and West · Taizu is the father of Shinzu."
+    },
+    {
+      "from": "taizu",
+      "to": "xue",
+      "kind": "parent",
+      "note": "Principal Characters · Imperial Family and West · Taizu is the father of Xue."
+    },
+    {
+      "from": "hurok",
+      "to": "meshag",
+      "kind": "parent",
+      "note": "Principal Characters · North · Hurok is the father of Meshag."
+    },
+    {
+      "from": "hurok",
+      "to": "tarduk",
+      "kind": "parent",
+      "note": "Principal Characters · North · Hurok is the father of Tarduk."
+    },
+    {
+      "from": "an",
+      "to": "rong",
+      "kind": "parent",
+      "note": "Principal Characters · The Army · An Li is the father of An Rong."
+    },
+    {
+      "from": "an",
+      "to": "tsao",
+      "kind": "parent",
+      "note": "Principal Characters · The Army · An Li is the father of An Tsao."
+    },
+    {
+      "from": "bihai",
+      "to": "liang",
+      "kind": "parent",
+      "note": "Principal Characters · The Army · Xu Bihai is the father of Xu Liang."
+    },
+    {
+      "from": "nespo",
+      "to": "bytsan",
+      "kind": "parent",
+      "note": "Principal Characters · Imperial Family and West · Nespo sri Mgar is the father of Bytsan sri Nespo."
+    },
+    {
+      "from": "father",
+      "to": "song",
+      "kind": "parent",
+      "note": "Epilogue · two replies in winter · Song’s father is the father of Wei Song."
+    },
+    {
+      "from": "taizu",
+      "to": "prince",
+      "kind": "parent",
+      "note": "XV · the palanquin and the story of the palace dance · The emperor is the father of Jian’s first husband."
+    },
+    {
+      "from": "meshag",
+      "to": "wolf",
+      "kind": "identity",
+      "dotted": true,
+      "certainty": "inferred",
+      "note": "Epilogue · Tarduk’s death, the message and the treaty suggest a possible identity. The final reference is by title only."
+    },
+    {
+      "from": "jian",
+      "to": "zhou",
+      "kind": "kin",
+      "note": "Principal Characters · Imperial Family and West · The two Wens are cousins."
+    },
+    { "from": "dulan", "to": "sister", "kind": "kin", "note": "Principal Characters · North · Siblings." },
     {
       "from": "cheng",
       "to": "tai",
       "kind": "bond",
-      "via": [[977.5,649], [335,649]],
+      "via": [[1117,372], [525,372]],
       "label": "The grant",
       "pinLabel": true,
-      "note": "II · Bytsan’s bow and farewell · The White Jade Princess has decreed a gift of 250 Sardian horses with royal approval. Tai holds the letter at Kuala Nor."
+      "note": "I · Bytsan’s report and the pale yellow scroll · The White Jade Princess has decreed a gift of 250 Sardian horses with royal approval. Tai holds the letter at Kuala Nor."
     }
   ],
   "unions": [
@@ -179,9 +630,65 @@
       "partners": ["cheng", "lion"],
       "kind": "marriage",
       "note": "Principal Characters · Imperial Family and West · Cheng-wan is one of Sangrama’s wives.",
-      "color": "#a5412a",
       "weight": 3,
-      "at": [1109, 494]
+      "color": "#a5412a"
+    },
+    {
+      "partners": ["prince", "jian"],
+      "kind": "marriage",
+      "note": "XV · the palanquin and the story of the palace dance · Marriage before Jian became the Precious Consort.",
+      "weight": 3,
+      "color": "#a5412a"
+    },
+    {
+      "partners": ["rain", "ssu"],
+      "kind": "marriage",
+      "note": "XXVI · Of the two escorts, Ssu Tan settles in Sardia and marries Spring Rain.",
+      "weight": 3,
+      "color": "#a5412a",
+      "children": ["child"]
+    },
+    {
+      "partners": ["second", "gao"],
+      "kind": "liaison",
+      "note": "IX · Li-Mei remembers the dance and the two visits in the orchard · Gao’s only concubine.",
+      "weight": 3,
+      "color": "#765784"
+    },
+    {
+      "partners": ["gao", "mother"],
+      "kind": "marriage",
+      "note": "I · the two women at the estate · IX · the dance teacher.",
+      "weight": 3,
+      "color": "#a5412a"
+    },
+    {
+      "partners": ["tai", "song"],
+      "kind": "marriage",
+      "note": "Epilogue · letters, betrothal and the conversation during the cavalry charge.",
+      "weight": 3,
+      "color": "#a5412a"
+    },
+    {
+      "partners": ["empress", "taizu"],
+      "kind": "marriage",
+      "note": "IX · the exiled empress · Epilogue · the imperial tomb.",
+      "weight": 3,
+      "color": "#a5412a"
+    },
+    {
+      "partners": ["taizu", "jian"],
+      "kind": "liaison",
+      "note": "Principal Characters · Imperial Family · Wen Jian is the Precious Consort.",
+      "weight": 3,
+      "color": "#765784"
+    },
+    {
+      "partners": ["sister", "hurok"],
+      "kind": "marriage",
+      "note": "Principal Characters · North · Hurok marries Dulan’s sister.",
+      "weight": 3,
+      "color": "#a5412a"
     }
   ],
   "vignettes": [
@@ -191,8 +698,8 @@
       "note": "Gao tells his two younger sons about his misgivings.",
       "refs": [0],
       "marks": [
-        { "text": "Whom does the general trust?", "at": [432, 123], "size": 34, "italic": true },
-        { "text": "Only his younger sons hear his doubts.", "at": [432, 165], "size": 25, "italic": true }
+        { "text": "Which sons hear Gao’s doubts?", "at": [270, 54], "size": 26, "italic": true },
+        { "text": "Only Tai and Chao hear his doubts.", "at": [267, 381], "size": 22, "italic": true }
       ]
     },
     {
@@ -201,8 +708,8 @@
       "note": "The list identifies the princess by both marriage and descent.",
       "refs": [0],
       "marks": [
-        { "text": "Who gives the horses?", "at": [1114, 123], "size": 34, "italic": true },
-        { "text": "Taizu’s daughter, Sangrama’s wife.", "at": [1114, 165], "size": 25, "italic": true }
+        { "text": "Who gives the horses?", "at": [1236, 64], "size": 22, "italic": true },
+        { "text": "Taizu’s daughter, Sangrama’s wife.", "at": [1130, 416], "size": 22, "italic": true }
       ]
     },
     {
@@ -212,40 +719,49 @@
       "refs": [0],
       "marks": [
         {
-          "path": "M91 740 L92.59852981726297 733.8770650821585 L97.1507575950825 728.6862915010153 L103.96364792033312 725.2179274798194 L112 724 L120.0363520796669 725.2179274798194 L126.84924240491749 728.6862915010153 L131.40147018273703 733.8770650821585 L133 740 Z M137 740 L138.59852981726297 733.8770650821585 L143.1507575950825 728.6862915010153 L149.96364792033313 725.2179274798194 L158 724 L166.0363520796669 725.2179274798194 L172.8492424049175 728.6862915010153 L177.40147018273703 733.8770650821585 L179 740 Z M183 740 L184.59852981726297 733.8770650821585 L189.1507575950825 728.6862915010153 L195.96364792033313 725.2179274798194 L204 724 L212.0363520796669 725.2179274798194 L218.8492424049175 728.6862915010153 L223.40147018273703 733.8770650821585 L225 740 Z M229 740 L230.59852981726297 733.8770650821585 L235.1507575950825 728.6862915010153 L241.96364792033313 725.2179274798194 L250 724 L258.03635207966687 725.2179274798194 L264.8492424049175 728.6862915010153 L269.401470182737 733.8770650821585 L271 740 Z M275 740 L276.598529817263 733.8770650821585 L281.1507575950825 728.6862915010153 L287.96364792033313 725.2179274798194 L296 724 L304.03635207966687 725.2179274798194 L310.8492424049175 728.6862915010153 L315.401470182737 733.8770650821585 L317 740 Z M321 740 L322.598529817263 733.8770650821585 L327.1507575950825 728.6862915010153 L333.96364792033313 725.2179274798194 L342 724 L350.03635207966687 725.2179274798194 L356.8492424049175 728.6862915010153 L361.401470182737 733.8770650821585 L363 740 Z M91 767 L92.59852981726297 760.8770650821585 L97.1507575950825 755.6862915010153 L103.96364792033312 752.2179274798194 L112 751 L120.0363520796669 752.2179274798194 L126.84924240491749 755.6862915010153 L131.40147018273703 760.8770650821585 L133 767 Z M137 767 L138.59852981726297 760.8770650821585 L143.1507575950825 755.6862915010153 L149.96364792033313 752.2179274798194 L158 751 L166.0363520796669 752.2179274798194 L172.8492424049175 755.6862915010153 L177.40147018273703 760.8770650821585 L179 767 Z M183 767 L184.59852981726297 760.8770650821585 L189.1507575950825 755.6862915010153 L195.96364792033313 752.2179274798194 L204 751 L212.0363520796669 752.2179274798194 L218.8492424049175 755.6862915010153 L223.40147018273703 760.8770650821585 L225 767 Z M229 767 L230.59852981726297 760.8770650821585 L235.1507575950825 755.6862915010153 L241.96364792033313 752.2179274798194 L250 751 L258.03635207966687 752.2179274798194 L264.8492424049175 755.6862915010153 L269.401470182737 760.8770650821585 L271 767 Z M275 767 L276.598529817263 760.8770650821585 L281.1507575950825 755.6862915010153 L287.96364792033313 752.2179274798194 L296 751 L304.03635207966687 752.2179274798194 L310.8492424049175 755.6862915010153 L315.401470182737 760.8770650821585 L317 767 Z M321 767 L322.598529817263 760.8770650821585 L327.1507575950825 755.6862915010153 L333.96364792033313 752.2179274798194 L342 751 L350.03635207966687 752.2179274798194 L356.8492424049175 755.6862915010153 L361.401470182737 760.8770650821585 L363 767 Z M91 794 L92.59852981726297 787.8770650821585 L97.1507575950825 782.6862915010153 L103.96364792033312 779.2179274798194 L112 778 L120.0363520796669 779.2179274798194 L126.84924240491749 782.6862915010153 L131.40147018273703 787.8770650821585 L133 794 Z M137 794 L138.59852981726297 787.8770650821585 L143.1507575950825 782.6862915010153 L149.96364792033313 779.2179274798194 L158 778 L166.0363520796669 779.2179274798194 L172.8492424049175 782.6862915010153 L177.40147018273703 787.8770650821585 L179 794 Z M183 794 L184.59852981726297 787.8770650821585 L189.1507575950825 782.6862915010153 L195.96364792033313 779.2179274798194 L204 778 L212.0363520796669 779.2179274798194 L218.8492424049175 782.6862915010153 L223.40147018273703 787.8770650821585 L225 794 Z M229 794 L230.59852981726297 787.8770650821585 L235.1507575950825 782.6862915010153 L241.96364792033313 779.2179274798194 L250 778 L258.03635207966687 779.2179274798194 L264.8492424049175 782.6862915010153 L269.401470182737 787.8770650821585 L271 794 Z M275 794 L276.598529817263 787.8770650821585 L281.1507575950825 782.6862915010153 L287.96364792033313 779.2179274798194 L296 778 L304.03635207966687 779.2179274798194 L310.8492424049175 782.6862915010153 L315.401470182737 787.8770650821585 L317 794 Z M321 794 L322.598529817263 787.8770650821585 L327.1507575950825 782.6862915010153 L333.96364792033313 779.2179274798194 L342 778 L350.03635207966687 779.2179274798194 L356.8492424049175 782.6862915010153 L361.401470182737 787.8770650821585 L363 794 Z",
+          "path": "M91 786 L92.59852981726297 781.4077988116189 L97.1507575950825 777.5147186257615 L103.96364792033312 774.9134456098645 L112 774 L120.0363520796669 774.9134456098645 L126.84924240491749 777.5147186257615 L131.40147018273703 781.4077988116189 L133 786 Z M137 786 L138.59852981726297 781.4077988116189 L143.1507575950825 777.5147186257615 L149.96364792033313 774.9134456098645 L158 774 L166.0363520796669 774.9134456098645 L172.8492424049175 777.5147186257615 L177.40147018273703 781.4077988116189 L179 786 Z M183 786 L184.59852981726297 781.4077988116189 L189.1507575950825 777.5147186257615 L195.96364792033313 774.9134456098645 L204 774 L212.0363520796669 774.9134456098645 L218.8492424049175 777.5147186257615 L223.40147018273703 781.4077988116189 L225 786 Z M229 786 L230.59852981726297 781.4077988116189 L235.1507575950825 777.5147186257615 L241.96364792033313 774.9134456098645 L250 774 L258.03635207966687 774.9134456098645 L264.8492424049175 777.5147186257615 L269.401470182737 781.4077988116189 L271 786 Z M275 786 L276.598529817263 781.4077988116189 L281.1507575950825 777.5147186257615 L287.96364792033313 774.9134456098645 L296 774 L304.03635207966687 774.9134456098645 L310.8492424049175 777.5147186257615 L315.401470182737 781.4077988116189 L317 786 Z M321 786 L322.598529817263 781.4077988116189 L327.1507575950825 777.5147186257615 L333.96364792033313 774.9134456098645 L342 774 L350.03635207966687 774.9134456098645 L356.8492424049175 777.5147186257615 L361.401470182737 781.4077988116189 L363 786 Z M91 808 L92.59852981726297 803.4077988116189 L97.1507575950825 799.5147186257615 L103.96364792033312 796.9134456098645 L112 796 L120.0363520796669 796.9134456098645 L126.84924240491749 799.5147186257615 L131.40147018273703 803.4077988116189 L133 808 Z M137 808 L138.59852981726297 803.4077988116189 L143.1507575950825 799.5147186257615 L149.96364792033313 796.9134456098645 L158 796 L166.0363520796669 796.9134456098645 L172.8492424049175 799.5147186257615 L177.40147018273703 803.4077988116189 L179 808 Z M183 808 L184.59852981726297 803.4077988116189 L189.1507575950825 799.5147186257615 L195.96364792033313 796.9134456098645 L204 796 L212.0363520796669 796.9134456098645 L218.8492424049175 799.5147186257615 L223.40147018273703 803.4077988116189 L225 808 Z M229 808 L230.59852981726297 803.4077988116189 L235.1507575950825 799.5147186257615 L241.96364792033313 796.9134456098645 L250 796 L258.03635207966687 796.9134456098645 L264.8492424049175 799.5147186257615 L269.401470182737 803.4077988116189 L271 808 Z M275 808 L276.598529817263 803.4077988116189 L281.1507575950825 799.5147186257615 L287.96364792033313 796.9134456098645 L296 796 L304.03635207966687 796.9134456098645 L310.8492424049175 799.5147186257615 L315.401470182737 803.4077988116189 L317 808 Z M321 808 L322.598529817263 803.4077988116189 L327.1507575950825 799.5147186257615 L333.96364792033313 796.9134456098645 L342 796 L350.03635207966687 796.9134456098645 L356.8492424049175 799.5147186257615 L361.401470182737 803.4077988116189 L363 808 Z M91 830 L92.59852981726297 825.4077988116189 L97.1507575950825 821.5147186257615 L103.96364792033312 818.9134456098645 L112 818 L120.0363520796669 818.9134456098645 L126.84924240491749 821.5147186257615 L131.40147018273703 825.4077988116189 L133 830 Z M137 830 L138.59852981726297 825.4077988116189 L143.1507575950825 821.5147186257615 L149.96364792033313 818.9134456098645 L158 818 L166.0363520796669 818.9134456098645 L172.8492424049175 821.5147186257615 L177.40147018273703 825.4077988116189 L179 830 Z M183 830 L184.59852981726297 825.4077988116189 L189.1507575950825 821.5147186257615 L195.96364792033313 818.9134456098645 L204 818 L212.0363520796669 818.9134456098645 L218.8492424049175 821.5147186257615 L223.40147018273703 825.4077988116189 L225 830 Z M229 830 L230.59852981726297 825.4077988116189 L235.1507575950825 821.5147186257615 L241.96364792033313 818.9134456098645 L250 818 L258.03635207966687 818.9134456098645 L264.8492424049175 821.5147186257615 L269.401470182737 825.4077988116189 L271 830 Z M275 830 L276.598529817263 825.4077988116189 L281.1507575950825 821.5147186257615 L287.96364792033313 818.9134456098645 L296 818 L304.03635207966687 818.9134456098645 L310.8492424049175 821.5147186257615 L315.401470182737 825.4077988116189 L317 830 Z M321 830 L322.598529817263 825.4077988116189 L327.1507575950825 821.5147186257615 L333.96364792033313 818.9134456098645 L342 818 L350.03635207966687 818.9134456098645 L356.8492424049175 821.5147186257615 L361.401470182737 825.4077988116189 L363 830 Z",
           "fill": "trim"
         },
-        { "text": "Tai buries the dead of both sides.", "at": [228, 844], "size": 25, "italic": true }
+        { "text": "Tai buries the dead of both sides.", "at": [228, 871], "size": 22, "italic": true }
       ]
     },
     {
       "name": "A grant across the border",
-      "locator": "II · Bytsan’s bow and farewell",
+      "locator": "I · Bytsan’s report and the pale yellow scroll",
       "note": "The White Jade Princess has decreed a gift of 250 Sardian horses with royal approval. Tai holds the letter at Kuala Nor.",
-      "refs": [0],
+      "refs": [1],
       "marks": [
-        { "text": "250 Sardian horses", "at": [695, 761], "size": 44, "italic": true },
-        { "text": "A letter reaches the general’s son.", "at": [695, 818], "size": 28, "italic": true },
+        { "text": "250 Sardian horses", "at": [741, 416], "size": 29, "italic": true },
+        { "text": "A letter reaches the general’s son.", "at": [267, 414], "size": 20, "italic": true },
         {
-          "path": "M1197 728.4 L1207.7 734.7 L1213.1 759.9 L1209.5 781.4 L1204.1 776 L1204.1 756.3 L1199.6 740.1 Z",
+          "path": "M1204.5 787.5 L1214 793 L1218.8 815.2 L1215.6 834.1 L1210.8 829.4 L1210.8 812 L1206.9 797.8 Z",
           "fill": "pen"
         },
         {
-          "path": "M1104 757.3 L1100.3 783.1 L1103 812.1 L1100.8 812.1 L1107.5 812.1 L1107.5 811.9 L1106.6 783.4 L1111.9 758.8 Z",
+          "path": "M1122.8 812.9 L1119.5 835.6 L1121.9 861.1 L1119.9 861.1 L1125.9 861.1 L1125.9 860.9 L1125.1 835.8 L1129.8 814.2 Z",
           "fill": "pen"
         },
         {
-          "path": "M1175 758.5 L1178.5 781.4 L1176.7 811.8 L1174.5 812.1 L1181.2 812.1 L1181.2 812.2 L1184.8 781.4 L1183 757.6 Z",
+          "path": "M1185.2 814 L1188.3 834.1 L1186.7 860.8 L1184.8 861.1 L1190.7 861.1 L1190.7 861.2 L1193.9 834.1 L1192.2 813.2 Z",
           "fill": "pen"
         },
         {
-          "path": "M1130.4 721.2 L1116 705 L1105.3 688.8 L1096.3 679.8 L1092.7 671.8 L1088.2 680.7 L1080.1 691.5 L1070.2 705.9 L1068.4 714 L1072.9 719.4 L1080.1 715.8 L1087.3 709.5 L1093.6 712.2 L1098.1 723.9 L1101.7 738.3 L1104.4 750.9 L1107.5 756.1 L1107.5 783.3 L1110.2 812.1 L1107.9 812.1 L1114.7 812.1 L1114.7 811.9 L1113.8 783.2 L1115.6 756.4 L1128.6 765.3 L1148.4 768.8 L1168.2 764.4 L1178.4 757.3 L1184.7 781.6 L1183.9 811.8 L1181.7 812.1 L1188.4 812.1 L1188.4 812.2 L1193 781.3 L1190.3 755.2 L1197 752.7 L1201.4 740.1 L1196.1 726.6 L1182.6 720.3 L1164.6 723.9 L1146.6 725.7 Z",
+          "path": "M1146 781.2 L1133.4 766.9 L1123.9 752.7 L1116 744.8 L1112.8 737.7 L1108.9 745.6 L1101.8 755.1 L1093.1 767.7 L1091.5 774.8 L1095.4 779.6 L1101.8 776.4 L1108.1 770.9 L1113.6 773.3 L1117.6 783.5 L1120.7 796.2 L1123.1 807.2 L1125.9 811.9 L1125.9 835.7 L1128.2 861.1 L1126.3 861.1 L1132.2 861.1 L1132.2 860.9 L1131.4 835.7 L1133 812.1 L1144.4 819.9 L1161.8 823.1 L1179.2 819.1 L1188.2 812.9 L1193.8 834.2 L1193.1 860.8 L1191.1 861.1 L1197 861.1 L1197 861.2 L1201.1 834 L1198.7 811.1 L1204.5 808.8 L1208.5 797.8 L1203.7 785.9 L1191.9 780.4 L1176.1 783.5 L1160.3 785.1 Z",
           "fill": "pen"
         },
         {
-          "path": "M1128.6 721.2 L1116 703.2 L1105.3 686.1 L1095.4 676.3 L1098.1 689.7 L1105.3 705.9 L1112.4 720.3 L1121.4 727.5 Z",
+          "path": "M1144.4 781.2 L1133.4 765.3 L1123.9 750.3 L1115.2 741.6 L1117.6 753.5 L1123.9 767.7 L1130.2 780.4 L1138.1 786.7 Z",
           "fill": "pen"
         }
+      ]
+    },
+    {
+      "name": "The unnamed wife",
+      "locator": "Epilogue · the histories of the last treaties",
+      "note": "The chronicle mentions a princess who became Shinzu’s second wife and knew a great deal about the Bogü. Lost records leave the identification with Li-Mei uncertain. Her marriage to Shinzu therefore remains a reading of the clues.",
+      "refs": [6],
+      "marks": [
+        { "text": "The last treaty leaves a wife unnamed.", "at": [1104, 902], "size": 19, "italic": true }
       ]
     }
   ],
@@ -254,19 +770,39 @@
       "id": "shen",
       "label": "The Shen family",
       "kind": "house",
-      "left": 34,
-      "right": 841,
-      "top": 307,
-      "bottom": 575
+      "left": 30,
+      "right": 600,
+      "top": 178,
+      "bottom": 328
     },
     {
       "id": "court",
       "label": "Kitai and Tagur",
       "kind": "house",
-      "left": 858,
-      "right": 1366,
-      "top": 307,
-      "bottom": 575
-    }
+      "left": 766,
+      "right": 1370,
+      "top": 178,
+      "bottom": 328
+    },
+    {
+      "id": "bogu",
+      "label": "Bogü succession",
+      "kind": "house",
+      "left": 30,
+      "right": 503,
+      "top": 448,
+      "bottom": 730
+    },
+    {
+      "id": "an",
+      "label": "The rival dynasty",
+      "kind": "house",
+      "left": 513,
+      "right": 829,
+      "top": 448,
+      "bottom": 730
+    },
+    { "id": "xu", "label": "Chenyao", "kind": "house", "left": 839, "right": 1076, "top": 448, "bottom": 730 },
+    { "id": "tagur", "label": "Dosmad", "kind": "house", "left": 1086, "right": 1370, "top": 448, "bottom": 730 }
   ]
 }

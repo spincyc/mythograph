@@ -1,7 +1,20 @@
 {
   "title": "Under Heaven",
-  "limits": "Chapters I–II. North is up. The forts lie days away. The shoreline, ranges, paths and island position are schematic. The enlarged cabin, letter, shed, forts and cart are emblems. The three rows show where both armies lie, without counting the graves.",
-  "sources": ["https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/"],
+  "limits": "The lake and cabin are enlarged. The AST map on p. 4 supplies the relative positions of the roads, rivers, Wall and passes. Paths between named scenes are schematic. The cave, battle and ambush have no exact positions. The rows count no graves. Later episodes follow the Russian translation.",
+  "sources": [
+    "https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/",
+    "https://www.everand.com/book/768304655/Under-Heaven",
+    "https://cdn.img-gorod.ru/nomenclature/23/564/2356423.pdf",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · II–IV · the arrows, the grave and the report at Iron Gate · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · V–VIII · the northern campaign remembered on the road to Chenyao · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · IX–XVI · the dance, the wolf camp and the journey south · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XII–XIX · letters at court, the offer to An Li and the audience · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XX–XXIII · the Long Wall, An Tsao and the pass · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XXIV–XXV · flight to the post station and abdication · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XXVI · the steward, the western gate and the caravan from Chenyao · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · XXVII · the frontier, the letter to Shinzu and the proposal · checked in an unofficial transcription of the Russian translation",
+    "Guy Gavriel Kay, Поднебесная (Under Heaven), trans. N. Ibragimova and K. Torshina, AST, 2013 · Epilogue · the two heirs, the Shen estate and the treaties · checked in an unofficial transcription of the Russian translation"
+  ],
   "routes": [
     {
       "name": "Tagurans",
@@ -31,7 +44,7 @@
           "label": "Chimney and letter",
           "locator": "I · repairs and II · farewell",
           "note": "The Tagurans take on the stone chimney and bring a brazier. Bytsan brings news from court. The White Jade Princess has decreed a gift of 250 Sardian horses with royal approval. Tai holds the letter at Kuala Nor.",
-          "refs": [0],
+          "refs": [0, 1],
           "links": [
             { "label": "Open the letter", "hash": "#under-heaven-letter?item=letter" }
           ]
@@ -39,7 +52,7 @@
       ],
       "major": true,
       "stops": ["Taguran fort", "Lakeshore", "Tai’s cabin"],
-      "refs": [0]
+      "refs": [0, 1]
     },
     {
       "name": "Kitan",
@@ -83,6 +96,47 @@
       "note": "II · Two unexpected riders use the eastern approach after the Taguran visit. The trip begins farther east in Xinan.",
       "visits": [
         {
+          "id": "yan/capital",
+          "place": "Xinan",
+          "label": "A short errand",
+          "locator": "II · ten days expected",
+          "note": "Yan leaves the capital believing Tai still lives at home near the Wai. A journey he expects to last about ten days will take him far beyond the empire.",
+          "refs": [0]
+        },
+        {
+          "id": "yan/willow",
+          "place": "Willow Inn",
+          "label": "A second farewell",
+          "locator": "II · two departures from the western gate",
+          "note": "Two years after the friends gave Tai willow twigs for a safe return, Yan receives the same token from them. None of the friends join his journey.",
+          "refs": [0]
+        },
+        {
+          "id": "yan/home",
+          "place": "Shen estate",
+          "label": "The river road",
+          "locator": "II · the encounter in the rain and Chao’s news",
+          "note": "Three men leave the road when they see Wan-si armed. At the estate Chao tells Yan that Tai went to Kuala Nor two years ago.",
+          "refs": [0]
+        },
+        {
+          "id": "yan/orchard",
+          "place": "Orchard",
+          "label": "At Gao’s tomb",
+          "locator": "II · ancestor rites and the stream",
+          "note": "Yan pours a libation at the general’s grave and walks with Chao. His news still belongs to Tai alone.",
+          "refs": [0]
+        },
+        {
+          "id": "yan/track",
+          "place": "Western track",
+          "label": "The tiger",
+          "locator": "II · the choice of road and the tiger",
+          "note": "The road runs northwest and then west. Yan forgoes the imperial highway farther north. Wan-si’s arrows save him from a tiger.",
+          "refs": [0, 2],
+          "links": []
+        },
+        {
           "id": "yan/gate",
           "place": "Iron Gate",
           "label": "Two nights",
@@ -114,8 +168,8 @@
         }
       ],
       "major": true,
-      "stops": ["Iron Gate", "Ravine", "Tai’s cabin"],
-      "refs": [0]
+      "stops": ["Xinan", "Willow Inn", "Shen estate", "Orchard", "Western track", "Iron Gate", "Ravine", "Tai’s cabin"],
+      "refs": [0, 2]
     },
     {
       "name": "Shen Tai · ice",
@@ -127,7 +181,7 @@
           "id": "ice/shore",
           "place": "Water’s edge",
           "label": "First winter",
-          "locator": "I · ruined fort and two winters",
+          "locator": "I · the island and the limits of digging",
           "note": "Tai can cross on the frozen lake. Hard ground limits the work of digging.",
           "refs": [0]
         },
@@ -135,7 +189,7 @@
           "id": "ice/island",
           "place": "Island",
           "label": "Over ice",
-          "locator": "I · ruined fort and two winters",
+          "locator": "I · weeks of hard ice at the island",
           "note": "For a few weeks he can walk to the island where he began his work in spring. The fort there lies in ruins.",
           "refs": [0]
         }
@@ -154,7 +208,7 @@
           "id": "boat/shore",
           "place": "Water’s edge",
           "label": "Second winter",
-          "locator": "I · ruined fort and two winters",
+          "locator": "I · the island and the limits of digging",
           "note": "In the milder winter, open water makes a boat necessary.",
           "refs": [0]
         },
@@ -162,7 +216,7 @@
           "id": "boat/offering",
           "place": "Open water",
           "label": "By boat",
-          "locator": "I · ruined fort and two winters",
+          "locator": "I · milder winter, waves and offerings",
           "note": "When weather permits, Tai takes the boat out and offers the dead to the water. The account leaves his exact position open.",
           "refs": [0]
         }
@@ -170,6 +224,469 @@
       "major": true,
       "stops": ["Water’s edge", "Open water"],
       "refs": [0]
+    },
+    {
+      "name": "Bytsan and Gnam",
+      "tint": "#8a442a",
+      "time": "Late afternoon",
+      "note": "II–III · Two soldiers turn back after spotting the strangers. The third row receives two more dead.",
+      "visits": [
+        {
+          "id": "return/start",
+          "place": "Tai’s cabin",
+          "label": "Wine before leaving",
+          "locator": "II · Bytsan’s bow and farewell",
+          "note": "Tai shares warmed wine with Bytsan. The men are eager to get clear of the dead while the sun is high.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "return/cart",
+          "place": "Lakeshore",
+          "label": "A lighter cart",
+          "locator": "II · the departing cart",
+          "note": "The bullock goes faster on the return trip. Three soldiers start a song as the path climbs away from the meadow.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "return/turn",
+          "place": "Switchback",
+          "label": "Gnam points east",
+          "locator": "II · the look back",
+          "note": "Gnam draws his captain’s attention to movement on the eastern approach. The two men come back down to the lake.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=look" }
+          ]
+        },
+        {
+          "id": "return/shots",
+          "place": "Tai’s cabin",
+          "label": "The arrows",
+          "locator": "II · the wind at the cabin",
+          "note": "Wan-si has killed Yan. Gnam’s arrows reach her while the wind holds her against the cabin.",
+          "refs": [3],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=arrows" }
+          ]
+        },
+        {
+          "id": "return/pit",
+          "place": "Third row",
+          "label": "The open grave",
+          "locator": "II · Tai digging · III · recalled burial",
+          "note": "Tai has been working at the end of the third row. Bytsan passes him Yan’s body. They put the assassin in the same grave.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=grave" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Tai’s cabin", "Lakeshore", "Switchback", "Tai’s cabin", "Third row"],
+      "refs": [0, 3]
+    },
+    {
+      "name": "Shen Tai · east",
+      "tint": "#344f7c",
+      "time": "After Yan’s death",
+      "note": "III–XXI · Follow the single rider from the lake. The grant travels with him while the herd stays west.",
+      "visits": [
+        {
+          "id": "east/cabin",
+          "place": "Tai’s cabin",
+          "label": "The officer stays",
+          "locator": "III · cups and plans",
+          "note": "Over wine at the cabin Bytsan and Tai discuss what Iron Gate will learn when the visitors fail to return.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "east/defile",
+          "place": "Ravine",
+          "label": "Night ride",
+          "locator": "II · Bytsan’s view of the valley · III · dawn at Iron Gate",
+          "note": "Bytsan identifies this valley as Tai’s route back. Tai sleeps the first night and rides the second on Dynlal.",
+          "refs": [0, 3],
+          "links": []
+        },
+        {
+          "id": "east/gate",
+          "place": "Iron Gate",
+          "label": "A second Kanlin",
+          "locator": "III–IV · the gate, courtyard and guest room",
+          "note": "A sentry notices the Sardian. Inside Tai confronts an armed woman in black. Wei Song will protect him on the road.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=song" }
+          ]
+        },
+        {
+          "id": "east/city",
+          "place": "Chenyao",
+          "label": "Before the walls",
+          "locator": "VI · the road widens · VII · the reception",
+          "note": "A courier has prepared the way. Wei Song explains why a party has dismounted beside the road to greet him.",
+          "refs": [4],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=welcome" }
+          ]
+        },
+        {
+          "id": "east/post",
+          "place": "Post inn",
+          "label": "A summons",
+          "locator": "XIV–XV · the carriage and the next morning’s visit",
+          "note": "A meeting with An Li on the road precedes another interruption at the inn. Wen Jian has sent for Tai before he can enter Xinan.",
+          "refs": [6],
+          "links": []
+        },
+        {
+          "id": "east/court",
+          "place": "Ma-wai",
+          "label": "The offer disclosed",
+          "locator": "XV · the audience with Wen Jian",
+          "note": "Tai tells Wen Jian that he offered An Li his horses in return for getting Li-Mei back. The governor could not do it.",
+          "refs": [6],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=offer" }
+          ]
+        },
+        {
+          "id": "east/capital",
+          "place": "Xinan",
+          "label": "Tai at court",
+          "locator": "XXI · summoned to Ta-Ming",
+          "note": "With rebellion in the northeast, the council needs to know who can obtain the horses. Tai is summoned to the palace.",
+          "refs": [7],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=summons" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Tai’s cabin", "Ravine", "Iron Gate", "Chenyao", "Post inn", "Ma-wai", "Xinan"],
+      "refs": [3, 0, 4, 6, 7]
+    },
+    {
+      "name": "Li-Mei and Meshag",
+      "tint": "#4d6435",
+      "time": "From the steppe",
+      "note": "IX–XXIII · From the two bridal litters to a place among the Kanlin between opposing forces.",
+      "visits": [
+        {
+          "id": "mei/tent",
+          "place": "Bridal camp",
+          "label": "Wolves in sight",
+          "locator": "IX · lake by the encampment · XII · fires receding",
+          "note": "Guards see wolves behaving strangely. Li-Mei leaves the tents with a man she will recognise from her brother’s stories.",
+          "refs": [5],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=wolves" }
+          ]
+        },
+        {
+          "id": "mei/cave",
+          "place": "Painted cave",
+          "label": "The wrong face",
+          "locator": "XIII · concealed entrance and the intruder",
+          "note": "A narrow opening leads to a chamber with animals on its walls. Meshag warns of his brother’s pursuit. A second apparent Meshag enters.",
+          "refs": [5],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=cave" }
+          ]
+        },
+        {
+          "id": "mei/fort",
+          "place": "Empty fort",
+          "label": "No watch",
+          "locator": "XX · the gate and the unguarded pasture",
+          "note": "The riders find an abandoned fort before sunrise. A Shuoki attack follows as they leave the valley. They continue with spare horses.",
+          "refs": [7],
+          "links": []
+        },
+        {
+          "id": "mei/wall",
+          "place": "Wall gate",
+          "label": "An order for horses",
+          "locator": "XX · Tazek Karad on the gate",
+          "note": "Two travellers approach the Wall as traders. A Kanlin order for horses helps them through. Something grey slips inside the gate.",
+          "refs": [0, 7],
+          "links": []
+        },
+        {
+          "id": "mei/mountain",
+          "place": "Stone Drum",
+          "label": "The sanctuary",
+          "locator": "XX · after the pavilion supper · XXII · departure",
+          "note": "A Kanlin escort joins them south of the Wall. They reach the flat summit on the fourth evening. Later Li-Mei leaves for the south among the warriors.",
+          "refs": [7],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=wall" }
+          ]
+        },
+        {
+          "id": "mei/pass",
+          "place": "Teng Pass",
+          "label": "Between two armies",
+          "locator": "XXIII · the meeting on the pass",
+          "note": "Dressed as a Kanlin, she comes close to An Li himself. She rides west from the pass with her escort.",
+          "refs": [7],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=parley" }
+          ]
+        },
+        {
+          "id": "mei/home",
+          "place": "Shen estate",
+          "label": "At the stream",
+          "locator": "Epilogue · reunion on the stone bench",
+          "note": "She reaches the estate before Tai. She tells him about Meshag and her attempt to stay at Stone Drum. The road home from the pass is left open.",
+          "refs": [11],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=home" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Bridal camp", "Painted cave", "Empty fort", "Wall gate", "Stone Drum", "Teng Pass", "Shen estate"],
+      "refs": [5, 7, 0, 11]
+    },
+    {
+      "name": "Xu Bihai’s army",
+      "tint": "#7b4030",
+      "time": "Rebellion",
+      "note": "XXI–XXIII and Epilogue · The imperial army gives up a defensive position. Years of fighting follow.",
+      "visits": [
+        {
+          "id": "xu/gate",
+          "place": "Teng Pass",
+          "label": "Holding ground",
+          "locator": "XXI–XXIII · strategy and the parley",
+          "note": "Xu’s army bars the way to the capital. An Li faces him across ground the defenders have chosen.",
+          "refs": [7],
+          "links": []
+        },
+        {
+          "id": "xu/battle",
+          "place": "Battlefield",
+          "label": "An order obeyed",
+          "locator": "XXIII · the advance and the chronicles",
+          "note": "Xu takes most of his troops east through the pass at night. The army loses the battle on the other side.",
+          "refs": [7],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=defeat" }
+          ]
+        },
+        {
+          "id": "xu/recover",
+          "place": "Teng Pass",
+          "label": "Later defence",
+          "locator": "Epilogue · retaking Xinan",
+          "note": "After the capital changes hands, Xu holds the pass again against attacks from the east. The intervening retreat is uncharted.",
+          "refs": [11],
+          "links": []
+        }
+      ],
+      "major": true,
+      "stops": ["Teng Pass", "Battlefield", "Teng Pass"],
+      "refs": [7, 11]
+    },
+    {
+      "name": "Shen Tai · flight",
+      "tint": "#784068",
+      "time": "After the defeat",
+      "note": "XXIV–XXVII · A change of emperor, a last look at Xinan and the journey for the horses.",
+      "visits": [
+        {
+          "id": "flight/capital",
+          "place": "Xinan",
+          "label": "Midnight summons",
+          "locator": "XXIV · the call to Ta-Ming",
+          "note": "Wei Song wakes Tai. By the time he catches up with the imperial party he can see how few people the emperor has taken with him.",
+          "refs": [8],
+          "links": []
+        },
+        {
+          "id": "flight/yard",
+          "place": "Ma-wai",
+          "label": "A change of reign",
+          "locator": "XXIV–XXV · the post station yard",
+          "note": "The soldiers have heard about the pass. Wen Zhou, Wen Jian and Shen Liu die. Shinzu gives Tai orders to secure the horses.",
+          "refs": [8],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=heir" }
+          ]
+        },
+        {
+          "id": "flight/view",
+          "place": "Overlook",
+          "label": "Above the road",
+          "locator": "XXV · looking down from the hill",
+          "note": "Tai turns south with Song, Lu Chen and Sima Zian. Refugees choke the highway. By sunset the party sees fire inside Xinan.",
+          "refs": [8],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=flames" }
+          ]
+        },
+        {
+          "id": "flight/post",
+          "place": "Post inn",
+          "label": "At the rendezvous",
+          "locator": "XXV · at the inn after dark",
+          "note": "They overtake refugees on side roads and reach the post inn where sixty Kanlin are waiting. Tai sits in the garden with the poet.",
+          "refs": [8],
+          "links": []
+        },
+        {
+          "id": "flight/border",
+          "place": "Taguran border",
+          "label": "The handover arranged",
+          "locator": "XXVII · Tai meets Bytsan",
+          "note": "The frontier meeting takes place away from Kuala Nor. Bytsan has kept the horses outside Dosmad. The men agree to move them into Kitai in the morning.",
+          "refs": [10],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=dosmad" }
+          ]
+        },
+        {
+          "id": "flight/station",
+          "place": "Trading post",
+          "label": "Who goes north?",
+          "locator": "XXVII · the roadside inn",
+          "note": "Tai plans to go home. Song argues the case for leading the horses north himself. He asks her for the information his mother needs to arrange their marriage.",
+          "refs": [10],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=choice" }
+          ]
+        },
+        {
+          "id": "flight/estate",
+          "place": "Shen estate",
+          "label": "Home at last",
+          "locator": "Epilogue · the steward, pond and stream",
+          "note": "His mothers are away shopping. Tai finds Li-Mei at home and tells her about Song’s journey with the herd.",
+          "refs": [11],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=home" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Xinan", "Ma-wai", "Overlook", "Post inn", "Taguran border", "Trading post", "Shen estate"],
+      "refs": [8, 10, 11]
+    },
+    {
+      "name": "Spring Rain",
+      "tint": "#774e2d",
+      "time": "Before the gates fill",
+      "note": "XXVI · A note gets her out of Xinan. Avoiding one inn separates her path from Tai’s.",
+      "visits": [
+        {
+          "id": "rain/city",
+          "place": "Xinan",
+          "label": "Over the garden wall",
+          "locator": "XXVI · Hwan’s errand and the elm",
+          "note": "Warned by Tai, she retrieves her jewels and climbs down to the street. Two Kanlin wait outside. They cross the city and leave as the western gate opens.",
+          "refs": [9],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=note" }
+          ]
+        },
+        {
+          "id": "rain/farm",
+          "place": "Silk farm",
+          "label": "A different inn",
+          "locator": "XXVI · first night off the highway",
+          "note": "She avoids the large post inn where someone might recognise her. A small inn by a silk farm keeps her safe and costs her a chance of meeting Tai.",
+          "refs": [9],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=silk" }
+          ]
+        },
+        {
+          "id": "rain/caravan",
+          "place": "Chenyao",
+          "label": "A house and a caravan",
+          "locator": "XXVI · rented house and departure",
+          "note": "Hwan rents a house. Spring Rain prepares to slip out to join a caravan, only to find that her protectors mean to accompany her.",
+          "refs": [9],
+          "links": []
+        },
+        {
+          "id": "rain/corridor",
+          "place": "Kanshu Corridor",
+          "label": "The third garrison",
+          "locator": "XXVI · leaving the last outpost",
+          "note": "Ssu Tan and Zhong Ma shed their Kanlin black after passing the third and last garrison of the corridor. The singers and spices of Tai’s recollection travel in the opposite direction.",
+          "refs": [1, 9],
+          "links": []
+        },
+        {
+          "id": "rain/sand",
+          "place": "Desert crossing",
+          "label": "The desert storms",
+          "locator": "XXVI · the two storms",
+          "note": "The overland route crosses desert before climbing the mountain passes. A sandstorm costs Ssu Tan the sight of one eye. This line leaves the choice of desert branch open.",
+          "refs": [2, 9],
+          "links": []
+        },
+        {
+          "id": "rain/home",
+          "place": "Sardia",
+          "label": "Pasture country",
+          "locator": "I · horse trade · XXVI · the family reunion",
+          "note": "The party reaches the green breeding country from which the Tagurans obtain Sardians. Here Spring Rain finds her family again. Ssu Tan stays.",
+          "refs": [1, 2, 9],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=sardia" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Xinan", "Silk farm", "Chenyao", "Kanshu Corridor", "Desert crossing", "Sardia"],
+      "refs": [9, 1, 2]
+    },
+    {
+      "name": "The lost letter",
+      "tint": "#554365",
+      "time": "The following spring",
+      "note": "Epilogue · The pass that Yan missed becomes a real stage in the letter carrier’s last journey.",
+      "visits": [
+        {
+          "id": "courier/west",
+          "place": "Sardia",
+          "label": "Returning east",
+          "locator": "Epilogue · the young Kanlin",
+          "note": "A young warrior returns from Sardia with a woman’s letter for a man in Kitai.",
+          "refs": [11],
+          "links": []
+        },
+        {
+          "id": "courier/pass",
+          "place": "Jade Gate",
+          "label": "The desert behind",
+          "locator": "Epilogue · the road from the fortress",
+          "note": "He survives the deserts and passes through Jade Gate. This is the northern route Yan had considered on his own errand.",
+          "refs": [0, 2, 11],
+          "links": []
+        },
+        {
+          "id": "courier/end",
+          "place": "Ambush",
+          "label": "Northwest of Chenyao",
+          "locator": "Epilogue · rifled saddlebags",
+          "note": "Bandits kill him for his weapons, horse and saddle. They discard the letter. The direction from Chenyao is known, the spot is approximate.",
+          "refs": [11],
+          "links": [
+            { "label": "In the chronicle", "hash": "#under-heaven-timeline?event=lost" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Sardia", "Jade Gate", "Ambush"],
+      "refs": [11, 0, 2]
     }
   ]
 }

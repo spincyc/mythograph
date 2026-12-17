@@ -1,12 +1,28 @@
 {
   "title": "Water Margin",
-  "sources": ["https://www.gutenberg.org/cache/epub/23863/pg23863.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/23863/pg23863.txt",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 7 · L1904–1941, 1998–2007 · From Dongjing to Wild Boar Forest",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 8 · L2026–2033, 2068–2076, 2184–2194 · The rescue, the pine grove and the escort’s destination",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 9 · L2314–2333, 2351–2375 · The snowbound depot and the mountain god’s shrine",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 10 · L2439–2474, 2479–2495, 2521–2539 · Chai Jin’s eastern estate and the way to Jinsha",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 35 · L8331–8357, 8363–8385, 8387–8469 · Detour to Liangshan and rescue on Jieyang Ridge",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 36 · L8495–8519, 8548–8579, 8607–8645, 8676–8710 · The Mu household and the two boats",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 40 · L9777–9807 · From Huangmen to the second chair",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 46 · L11208–11216, 11226–11249, 11266–11299, 11355–11412 · Three ridges, two bridges and a way out",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 47 · L11464–11485, 11539–11553, 11587–11608 · A lamp shot down and a pursuit reversed",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 49 · L11911–11921, 11948–11951, 11972–12005 · The welcome at the rear gate and the seizure of the estate",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 52 · L12651–12730 · From the noodle shop to Mount Erxian",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 53 · L12850–12855 · A promise and a farewell",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 60 · L14409, 14438–14449, 14522–14528, 14562–14585, 14629–14664 · Lu’s challenge and the overturning of the boat",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 61 · L14672–14689 · The unnamed bank and the three barriers"
+  ],
   "limits": "The Chinese text has a prologue and seventy chapters. Line numbers include the Gutenberg header. Lu’s dream supplies no death dates. This reading ends when Lu wakes to the plaque.",
   "routes": [
     {
       "name": "Lin Chong",
       "time": "Chapter 10",
-      "refs": [0],
+      "refs": [0, 4],
       "major": true,
       "tint": "#206658",
       "note": "Chai Jin’s letter opens the way. The last few li require a boat.",
@@ -17,7 +33,7 @@
           "label": "A signal before dawn",
           "locator": "Ch. 10 · L2479–2495, 2521–2526",
           "note": "Snow drives Lin into the inn. The keeper says there is no dry road. Before dawn Zhu Gui fires a signal arrow. A boat comes out of the reeds.",
-          "refs": [0]
+          "refs": [0, 4]
         },
         {
           "id": "lin/beach",
@@ -25,7 +41,7 @@
           "label": "Trees above the sand",
           "locator": "Ch. 10 · L2526–2531",
           "note": "Zhu Gui lands with Lin. Above them stand trees so large it would take an embrace to reach round a trunk.",
-          "refs": [0]
+          "refs": [0, 4]
         },
         {
           "id": "lin/pavilion",
@@ -33,15 +49,15 @@
           "label": "Halfway up",
           "locator": "Ch. 10 · L2530–2533",
           "note": "Lin sees the Duanjin pavilion halfway up. Three barriers stand between him and the stronghold.",
-          "refs": [0]
+          "refs": [0, 4]
         },
         {
           "id": "lin/hall",
           "place": "Assembly hall",
           "label": "Before Wang Lun",
           "locator": "Ch. 10 · L2534–2539",
-          "note": "Zhu Gui introduces Lin. Wang Lun reads the letter and invites him to the fourth chair. His place on the later stone is sixth.",
-          "refs": [0],
+          "note": "Zhu Gui introduces Lin. Wang Lun reads the letter and invites him to the fourth chair. He confirms that place after Yang Zhi leaves (ch. 11 · L2644–2650). Lin ranks sixth on the later stone.",
+          "refs": [0, 4],
           "links": [
             { "label": "Rank 6 · Lin Chong", "hash": "#water-margin?item=rank-6" }
           ]
@@ -52,18 +68,26 @@
     {
       "name": "Song Jiang under guard",
       "time": "Chapter 35",
-      "refs": [0],
+      "refs": [0, 5],
       "major": true,
       "tint": "#955807",
       "note": "The visitor agrees to one night. He goes on to Jiangzhou in chapter 36.",
       "visits": [
+        {
+          "id": "guest/ferry",
+          "place": "Reed ferry",
+          "label": "The guards come too",
+          "locator": "Ch. 35 · L8331–8338, 8350–8356",
+          "note": "After Liu Tang intercepts them, Song asks the party to spare his escorts. A boat waits at the reeds. This passage gives no name for the landing.",
+          "refs": [0, 5]
+        },
         {
           "id": "guest/pavilion",
           "place": "Duanjin pavilion",
           "label": "A pause on the way",
           "locator": "Ch. 35 · L8355–8357",
           "note": "The party crosses from a bank of reeds. They rest at Duanjin pavilion before going up to meet Chao Gai.",
-          "refs": [0]
+          "refs": [0, 5]
         },
         {
           "id": "guest/hall",
@@ -71,15 +95,15 @@
           "label": "The guest leaves",
           "locator": "Ch. 35 · L8357–8383",
           "note": "Song cites his father’s warning and keeps the guards close. After a night at Liangshan he takes leave of the company.",
-          "refs": [0]
+          "refs": [0, 5]
         }
       ],
-      "stops": ["Duanjin pavilion", "Assembly hall"]
+      "stops": ["Reed ferry", "Duanjin pavilion", "Assembly hall"]
     },
     {
       "name": "Song Jiang returns",
       "time": "Chapter 40",
-      "refs": [0],
+      "refs": [0, 7],
       "major": true,
       "tint": "#97382c",
       "note": "Song now invites other men to Liangshan. The landing he shares with Lin comes thirty chapters later.",
@@ -90,7 +114,7 @@
           "label": "Four recruits",
           "locator": "Ch. 40 · L9777–9787",
           "note": "At Huangmen Song asks the four chiefs to come to Liangshan. They agree and follow in the last party.",
-          "refs": [0]
+          "refs": [0, 7]
         },
         {
           "id": "song/inn",
@@ -98,7 +122,7 @@
           "label": "The road back",
           "locator": "Ch. 40 · L9788–9793",
           "note": "On the road with Chao, Song speaks of sharing life and death. They reach Zhu Gui’s inn. Boats have been coming down each day to meet them.",
-          "refs": [0]
+          "refs": [0, 7]
         },
         {
           "id": "song/beach",
@@ -106,7 +130,7 @@
           "label": "The parties land",
           "locator": "Ch. 40 · L9792–9795",
           "note": "Party by party they come ashore at Jinsha. Drums and flutes greet them. They go up by horse and sedan chair.",
-          "refs": [0]
+          "refs": [0, 7]
         },
         {
           "id": "song/chair",
@@ -114,7 +138,7 @@
           "label": "The second chair",
           "locator": "Ch. 40 · L9795–9807",
           "note": "Song refuses the first chair and seats the veterans to the left and the newcomers to the right. Rank remains open.",
-          "refs": [0],
+          "refs": [0, 7],
           "links": [
             { "label": "Rank 1 · Song Jiang", "hash": "#water-margin?item=rank-1" }
           ]
@@ -125,18 +149,18 @@
     {
       "name": "Lu Junyi",
       "time": "Chapters 60–61",
-      "refs": [0],
+      "refs": [0, 13, 14],
       "major": true,
       "tint": "#2d6486",
-      "note": "Yan Qing warns against taking the road to Tai’an. The hollow circle marks the intended destination. The journey shown ends at Liangshan.",
+      "note": "Yan Qing warns against taking the road to Tai’an. The hollow circle marks the intended destination. The journey shown ends at Liangshan. Chapter 60 names Jinsha Ferry in its heading. Chapter 61 calls the arrival bank only the opposite shore.",
       "visits": [
         {
           "id": "lu/warning",
           "place": "Daming",
           "label": "Yan Qing warns Lu",
-          "locator": "Ch. 60 · L14438–14449, 14522–14528",
+          "locator": "Ch. 60 · L14409, 14438–14449, 14522–14528",
           "note": "The disguised Wu Yong has come to Daming to recruit Lu. Yan Qing suspects the fortune teller. He warns Lu that the road to Tai’an passes Liangshan.",
-          "refs": [0]
+          "refs": [0, 13]
         },
         {
           "id": "lu/flags",
@@ -144,7 +168,7 @@
           "label": "Four flags",
           "locator": "Ch. 60 · L14562–14585",
           "note": "An innkeeper advises quiet. Lu ties four white silk flags to his carts in open challenge. A whistle stops the party at the trees.",
-          "refs": [0]
+          "refs": [0, 13]
         },
         {
           "id": "lu/boat",
@@ -152,7 +176,7 @@
           "label": "An offer of passage",
           "locator": "Ch. 60 · L14629–14640",
           "note": "Lu flees to the reeds and finds the way blocked by water. A supposed fisherman offers him passage.",
-          "refs": [0]
+          "refs": [0, 13]
         },
         {
           "id": "lu/capsize",
@@ -160,7 +184,7 @@
           "label": "Zhang Shun surfaces",
           "locator": "Ch. 60 · L14656–14664",
           "note": "The boatman declares himself Li Jun and dives. Zhang Shun comes up at the stern and overturns the boat.",
-          "refs": [0]
+          "refs": [0, 13]
         },
         {
           "id": "lu/captive",
@@ -168,7 +192,7 @@
           "label": "Song kneels first",
           "locator": "Ch. 61 · L14672–14680",
           "note": "Zhang Shun takes Lu to the opposite bank. The party puts him in a sedan chair. Song kneels first. Lu kneels in reply and protests that he is a captive. They have yet to pass the barriers.",
-          "refs": [0],
+          "refs": [0, 14],
           "links": [
             { "label": "Rank 2 · Lu Junyi", "hash": "#water-margin?item=rank-2" }
           ]
@@ -179,10 +203,525 @@
           "label": "A chair refused",
           "locator": "Ch. 61 · L14680–14689",
           "note": "Only after they remount and pass the three gates does the party dismount again at the hall. Song offers Lu his own chair. Lu refuses.",
-          "refs": [0]
+          "refs": [0, 14]
         }
       ],
       "stops": ["Daming", "Marsh road", "Reed bank", "Capsized boat", "Below the barriers", "Hall of Loyalty"]
+    },
+    {
+      "name": "Lin on the Cangzhou road",
+      "time": "Chapters 7–10",
+      "refs": [0, 1, 2, 3, 4],
+      "major": true,
+      "tint": "#206658",
+      "note": "Follow the sentence from the capital to the fire. Chai Jin helps Lin twice, first with letters and then in person.",
+      "visits": [
+        {
+          "id": "sentence/letter",
+          "place": "Dongjing",
+          "label": "The divorce letter",
+          "locator": "Ch. 7 · L1904–1914, 1923–1941",
+          "note": "Lin puts his destination in writing. Before leaving under guard he hands his father-in-law a letter freeing his wife to remarry.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "sentence/staff",
+          "place": "Wild Boar Forest",
+          "label": "A staff from the pines",
+          "locator": "Ch. 8 · L2026–2033",
+          "note": "On the road named in chapter 7 (L1998–2007), Lu Zhishen knocks the raised cudgel away. Lin asks him to spare the guards, laying the blame on the man who sent them.",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Rank 13 · Lu Zhishen", "hash": "#water-margin?item=rank-13" }
+          ]
+        },
+        {
+          "id": "sentence/parting",
+          "place": "Pine grove",
+          "label": "Seventy li left",
+          "locator": "Ch. 8 · L2068–2076",
+          "note": "Lu parts from the prisoner only when he has made sure that the rest of the way passes inhabited places.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "sentence/letters",
+          "place": "Chai Jin’s estate",
+          "label": "Two introductions",
+          "locator": "Ch. 8 · L2184–2189",
+          "note": "Chai sends Lin on his way with letters for the authorities. Lin puts the cangue back on.",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Rank 10 · Chai Jin", "hash": "#water-margin?item=rank-10" }
+          ]
+        },
+        {
+          "id": "sentence/delivery",
+          "place": "Cangzhou",
+          "label": "The handover",
+          "locator": "Ch. 8 · L2190–2194",
+          "note": "The two guards deliver Lin to the authorities and present the papers for his sentence.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "sentence/snow",
+          "place": "Fodder depot",
+          "label": "A roof gives way",
+          "locator": "Ch. 9 · L2314–2317, 2324–2333, 2351–2356",
+          "note": "Sent fifteen li outside the east gate to guard the fodder, Lin returns from buying wine to find the halls crushed by snow.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "sentence/fire",
+          "place": "Old shrine",
+          "label": "A stone against the door",
+          "locator": "Ch. 9 · L2356–2375",
+          "note": "A stone keeps three men outside. Watching the depot burn from the shrine, Lin can hear them discussing the plot to kill him.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "sentence/advice",
+          "place": "East estate",
+          "label": "A second refuge",
+          "locator": "Ch. 10 · L2439–2445, 2450–2462",
+          "note": "Chai hears the story of the fire. At his eastern estate he recommends Liangshan and offers another letter.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "sentence/hunt",
+          "place": "Checkpoint",
+          "label": "Among the riders",
+          "locator": "Ch. 10 · L2464–2474",
+          "note": "Chai rides out as if hunting. The guards know him and let the whole party through. Lin can now take the road to the marsh.",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Rank 6 · Lin Chong", "hash": "#water-margin?item=rank-6" }
+          ]
+        }
+      ],
+      "stops": [
+        "Dongjing", "Wild Boar Forest", "Pine grove", "Chai Jin’s estate", "Cangzhou", "Fodder depot", "Old shrine",
+        "East estate", "Checkpoint"
+      ]
+    },
+    {
+      "name": "Song on the Xunyang",
+      "time": "Chapters 35–36",
+      "refs": [0, 5, 6],
+      "major": true,
+      "tint": "#955807",
+      "note": "The fugitives come back as guests. Keep Zhang Heng’s boat apart from the one Mu Hong calls for later.",
+      "visits": [
+        {
+          "id": "jieyang/drug",
+          "place": "Jieyang Ridge",
+          "label": "Documents at the inn",
+          "locator": "Ch. 35 · L8387–8395, 8411–8416, 8436–8448",
+          "note": "Song and the guards collapse at Li Li’s inn. Li Jun checks the escort papers and calls for an antidote.",
+          "refs": [0, 5],
+          "links": [
+            { "label": "Rank 96 · Li Li", "hash": "#water-margin?item=rank-96" }
+          ]
+        },
+        {
+          "id": "jieyang/oath",
+          "place": "Li Jun’s house",
+          "label": "An elder brother",
+          "locator": "Ch. 35 · L8465–8469",
+          "note": "Li Jun takes Song home below the ridge. They swear brotherhood before Song leaves in his cangue.",
+          "refs": [0, 5],
+          "links": [
+            { "label": "Rank 26 · Li Jun", "hash": "#water-margin?item=rank-26" }
+          ]
+        },
+        {
+          "id": "jieyang/silver",
+          "place": "Jieyang town",
+          "label": "A gift makes an enemy",
+          "locator": "Ch. 36 · L8495–8504, 8512–8519",
+          "note": "A gift of five taels to the performer angers Mu Chun. The local innkeepers dare not serve the travellers.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "jieyang/wall",
+          "place": "Mu estate",
+          "label": "A hole in the wall",
+          "locator": "Ch. 36 · L8548–8570",
+          "note": "They have sought shelter in their pursuer’s own home. Song and the guards break out through the rear wall.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "jieyang/reeds",
+          "place": "River reeds",
+          "label": "River and creek",
+          "locator": "Ch. 36 · L8570–8579",
+          "note": "Reeds offer cover but the party is trapped between the river and a broad channel. A boat appears.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "jieyang/recognition",
+          "place": "Zhang’s boat",
+          "label": "Two boats meet",
+          "locator": "Ch. 36 · L8607–8616, 8624–8644",
+          "note": "The boatman threatens his passengers. Li Jun suspects the prisoner is Song. Song recognises his voice and calls for help. He introduces Zhang Heng, the boatman.",
+          "refs": [0, 6],
+          "links": [
+            { "label": "Rank 28 · Zhang Heng", "hash": "#water-margin?item=rank-28" }
+          ]
+        },
+        {
+          "id": "jieyang/landing",
+          "place": "River reeds",
+          "label": "Back on the bank",
+          "locator": "Ch. 36 · L8644–8651, 8676–8681",
+          "note": "The boats row side by side to land. Li Jun explains who holds sway on the ridge, in the town and on the river.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "jieyang/hosts",
+          "place": "Mu estate",
+          "label": "The same household",
+          "locator": "Ch. 36 · L8686–8693",
+          "note": "The Mu brothers now bring the party back for a feast. Song insists on leaving in time to report for his sentence.",
+          "refs": [0, 6],
+          "links": [
+            { "label": "Rank 24 · Mu Hong", "hash": "#water-margin?item=rank-24" }
+          ]
+        },
+        {
+          "id": "jieyang/letter",
+          "place": "Second ferry",
+          "label": "A letter for Zhang Shun",
+          "locator": "Ch. 36 · L8695–8699",
+          "note": "Zhang Heng entrusts Song with a letter for his brother. Mu Hong calls a boat. The bank is shown separately to distinguish the two departures.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "jieyang/arrival",
+          "place": "Jiangzhou",
+          "label": "Cangue back on",
+          "locator": "Ch. 36 · L8700–8710",
+          "note": "The new boatman lands the party without mishap. Song puts on his cangue for the appearance before the prefect.",
+          "refs": [0, 6]
+        }
+      ],
+      "stops": [
+        "Jieyang Ridge", "Li Jun’s house", "Jieyang town", "Mu estate", "River reeds", "Zhang’s boat",
+        "River reeds", "Mu estate", "Second ferry", "Jiangzhou"
+      ]
+    },
+    {
+      "name": "Li Ying at Dulong Ridge",
+      "time": "Chapter 46",
+      "refs": [0, 8],
+      "major": true,
+      "tint": "#75476d",
+      "note": "Two refusals to release Shi Qian turn a mutual defence pact into an armed quarrel.",
+      "visits": [
+        {
+          "id": "pact/letters",
+          "place": "Li estate",
+          "label": "Two letters fail",
+          "locator": "Ch. 46 · L11226–11249, 11266–11270",
+          "note": "Shi Xiu and Yang Xiong appeal to Li Ying for help. When the second messenger returns empty-handed, Li Ying arms his men.",
+          "refs": [0, 8],
+          "links": [
+            { "label": "Rank 11 · Li Ying", "hash": "#water-margin?item=rank-11" }
+          ]
+        },
+        {
+          "id": "pact/ridge",
+          "place": "Dulong Ridge",
+          "label": "A ring of water",
+          "locator": "Ch. 46 · L11270–11273",
+          "note": "He deploys his men before the ridge. A broad channel surrounds the central estate, which has three layers of stone walls and two drawbridges.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pact/gate",
+          "place": "Drawbridge",
+          "label": "The third son answers",
+          "locator": "Ch. 46 · L11275–11283",
+          "note": "Li Ying calls out the Zhu brothers. Zhu Biao replies that the pact binds the estates to fight Liangshan. The precise bridge is uncertain.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pact/arrow",
+          "place": "Dulong Ridge",
+          "label": "A shot behind",
+          "locator": "Ch. 46 · L11285–11292",
+          "note": "Zhu Biao wheels away from the duel and shoots backwards, hitting Li Ying’s arm. Yang Xiong and Shi Xiu force him off.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pact/return",
+          "place": "Li estate",
+          "label": "A change of plan",
+          "locator": "Ch. 46 · L11295–11299",
+          "note": "Back at the estate the household removes the arrow. The two visitors decide to appeal to Liangshan.",
+          "refs": [0, 8]
+        }
+      ],
+      "stops": ["Li estate", "Dulong Ridge", "Drawbridge", "Dulong Ridge", "Li estate"]
+    },
+    {
+      "name": "Shi Xiu finds the way out",
+      "time": "Chapters 46–47",
+      "refs": [0, 8, 9],
+      "major": true,
+      "tint": "#2d6486",
+      "note": "A wood seller learns which turns lead out. Even knowing the sign, the army still has to put out a light.",
+      "visits": [
+        {
+          "id": "scout/orders",
+          "place": "Song’s camp",
+          "label": "A load of wood",
+          "locator": "Ch. 46 · L11355–11370",
+          "note": "At the camp before Dulong Ridge, Song sends in two scouts. Shi Xiu chooses his old trade as cover.",
+          "refs": [0, 8],
+          "links": [
+            { "label": "Rank 33 · Shi Xiu", "hash": "#water-margin?item=rank-33" }
+          ]
+        },
+        {
+          "id": "scout/entry",
+          "place": "Village entrance",
+          "label": "First in",
+          "locator": "Ch. 46 · L11363–11373",
+          "note": "Shi Xiu goes ahead of Yang Lin. He listens for the sound of his companion’s rings.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "scout/trees",
+          "place": "Winding paths",
+          "label": "Lookalike turns",
+          "locator": "Ch. 46 · L11370–11376",
+          "note": "The roads twist through dense trees. He sets down his load and takes the broad road on Yang Lin’s advice.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "scout/yellow",
+          "place": "Village inn",
+          "label": "Weapons outside",
+          "locator": "Ch. 46 · L11378–11392",
+          "note": "In front of an inn he sees yellow coats marked with the Zhu name. An old man explains the call to arms.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "scout/key",
+          "place": "Zhongli’s house",
+          "label": "A bowl and a secret",
+          "locator": "Ch. 46 · L11394–11412",
+          "note": "Zhongli feeds him and tells him to turn only at white poplars. Outside, soldiers lead the bound Yang Lin past.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "scout/relief",
+          "place": "Winding paths",
+          "label": "Rescue in the maze",
+          "locator": "Ch. 47 · L11464–11472",
+          "note": "When Song’s army circles back on itself, Shi Xiu reaches the commander and passes on the rule about the trees.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "scout/lamp",
+          "place": "Poplar turn",
+          "label": "The moving lamp",
+          "locator": "Ch. 47 · L11472–11479",
+          "note": "Following the poplars, the army still runs into ambushes. Hua Rong spots a lamp that follows their turns and shoots it down.",
+          "refs": [0, 9],
+          "links": [
+            { "label": "Rank 9 · Hua Rong", "hash": "#water-margin?item=rank-9" }
+          ]
+        },
+        {
+          "id": "scout/escape",
+          "place": "Village entrance",
+          "label": "Reinforcements",
+          "locator": "Ch. 47 · L11479–11485",
+          "note": "Shi Xiu scouts ahead and finds the second force coming to help. The troops break out and gather at the entrance.",
+          "refs": [0, 9]
+        }
+      ],
+      "stops": [
+        "Song’s camp", "Village entrance", "Winding paths", "Village inn", "Zhongli’s house", "Winding paths",
+        "Poplar turn", "Village entrance"
+      ]
+    },
+    {
+      "name": "Hu Sanniang rides to the rescue",
+      "time": "Chapter 47",
+      "refs": [0, 9],
+      "major": true,
+      "tint": "#935812",
+      "note": "The western ally takes a prisoner at the Zhu estate. The day ends with her own hands bound.",
+      "visits": [
+        {
+          "id": "hu/riders",
+          "place": "Hu estate",
+          "label": "Help from the west",
+          "locator": "Ch. 47 · L11539–11543",
+          "note": "Hu Sanniang rides in with mounted men and retainers to aid the Zhu. The western estate is the home of her force.",
+          "refs": [0, 9],
+          "links": [
+            { "label": "Rank 59 · Hu Sanniang", "hash": "#water-margin?item=rank-59" }
+          ]
+        },
+        {
+          "id": "hu/prisoner",
+          "place": "Rear gate",
+          "label": "A man out of the saddle",
+          "locator": "Ch. 47 · L11539–11553",
+          "note": "Near the rear of the Zhu position she fights Wang Ying, lifts him from his horse and has him taken away alive.",
+          "refs": [0, 9],
+          "links": [
+            { "label": "Rank 58 · Wang Ying", "hash": "#water-margin?item=rank-58" }
+          ]
+        },
+        {
+          "id": "hu/counter",
+          "place": "Wood’s edge",
+          "label": "Lin Chong appears",
+          "locator": "Ch. 47 · L11587–11596",
+          "note": "She pursues Song Jiang, turns towards the trees at Li Kui’s approach and is herself seized by Lin Chong.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "hu/escort",
+          "place": "Village entrance",
+          "label": "Under escort",
+          "locator": "Ch. 47 · L11596–11598",
+          "note": "Lin escorts his prisoner back to the village entrance while protecting Song Jiang.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "hu/dispatch",
+          "place": "Song’s camp",
+          "label": "A night journey ordered",
+          "locator": "Ch. 47 · L11604–11608",
+          "note": "At camp Song orders her sent to his father at Liangshan. The map stops at the order, since the escort’s route is unstated.",
+          "refs": [0, 9]
+        }
+      ],
+      "stops": ["Hu estate", "Rear gate", "Wood’s edge", "Village entrance", "Song’s camp"]
+    },
+    {
+      "name": "Sun Li inside the walls",
+      "time": "Chapter 49",
+      "refs": [0, 10],
+      "major": true,
+      "tint": "#38614c",
+      "note": "A former fellow pupil opens the rear gate. The visitor wins the defenders’ confidence, then holds a bridge against them.",
+      "visits": [
+        {
+          "id": "sun/welcome",
+          "place": "Rear gate",
+          "label": "A familiar banner",
+          "locator": "Ch. 49 · L11911–11921",
+          "note": "Luan Tingyu recognises Sun Li’s name. The two trained under one master, so Luan lowers the bridge to welcome him.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "Rank 39 · Sun Li", "hash": "#water-margin?item=rank-39" }
+          ]
+        },
+        {
+          "id": "sun/show",
+          "place": "Zhu estate",
+          "label": "A staged victory",
+          "locator": "Ch. 49 · L11948–11951, 11972–11978",
+          "note": "After Shi Xiu deliberately lets him make a capture, Sun Li is honoured with a feast. His people check the entrances.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "sun/block",
+          "place": "Drawbridge",
+          "label": "A closed way back",
+          "locator": "Ch. 49 · L11995–12005",
+          "note": "Sun Li takes his stand on a drawbridge. As the estate burns, he blocks Zhu Hu’s return. Which bridge he holds is left open.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "sun/welcome-song",
+          "place": "Zhu estate",
+          "label": "New guests",
+          "locator": "Ch. 49 · L12003–12005",
+          "note": "Sun Li and his brother Sun Xin now welcome Song Jiang into the captured estate.",
+          "refs": [0, 10]
+        }
+      ],
+      "stops": ["Rear gate", "Zhu estate", "Drawbridge", "Zhu estate"]
+    },
+    {
+      "name": "Dai Zong and Li Kui",
+      "time": "Chapters 52–53",
+      "refs": [0, 11, 12],
+      "major": true,
+      "tint": "#683e6b",
+      "note": "An accident in a noodle shop reveals Gongsun Sheng’s other name. Two kinds of permission still stand between the envoys and their goal.",
+      "visits": [
+        {
+          "id": "envoys/noodles",
+          "place": "Jizhou",
+          "label": "A stranger’s directions",
+          "locator": "Ch. 52 · L12651–12669",
+          "note": "Li Kui spills a stranger’s noodles. Dai Zong apologises and learns that the man lives near a Daoist known as Qing.",
+          "refs": [0, 11],
+          "links": [
+            { "label": "Rank 20 · Dai Zong", "hash": "#water-margin?item=rank-20" }
+          ]
+        },
+        {
+          "id": "envoys/county",
+          "place": "Jiugong",
+          "label": "Ask again",
+          "locator": "Ch. 52 · L12672–12675",
+          "note": "Dai Zong uses his travelling magic. At the county seat the pair are told to go east for five li.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "envoys/woodcutter",
+          "place": "Mountain spur",
+          "label": "A bend in the mountain",
+          "locator": "Ch. 52 · L12675–12677",
+          "note": "At the foot of Mount Erxian a woodcutter tells them to go round the spur and look for a small stone bridge.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "envoys/fruit",
+          "place": "Stone bridge",
+          "label": "A basket of fruit",
+          "locator": "Ch. 52 · L12677–12680",
+          "note": "A young woman coming out of the house says the Daoist is at home. Dai Zong tells Li Kui to hide.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "envoys/name",
+          "place": "Gongsun’s home",
+          "label": "An alias explained",
+          "locator": "Ch. 52 · L12682–12699, 12702–12712",
+          "note": "Li Kui frightens the mother into a fall. Her son appears and explains why he changed his name. He has a mother to care for and a master to obey.",
+          "refs": [0, 11],
+          "links": [
+            { "label": "Rank 4 · Gongsun Sheng", "hash": "#water-margin?item=rank-4" }
+          ]
+        },
+        {
+          "id": "envoys/refusal",
+          "place": "Master Luo",
+          "label": "A path through pines",
+          "locator": "Ch. 52 · L12719–12730",
+          "note": "Gongsun Sheng leads the visitors up the mountain. In the pavilion Master Luo refuses to send his disciple back into the fray.",
+          "refs": [0, 11]
+        },
+        {
+          "id": "envoys/leave",
+          "place": "Gongsun’s home",
+          "label": "Leave at last",
+          "locator": "Ch. 53 · L12850–12855",
+          "note": "Once Luo has agreed and promised care for his mother, Gongsun Sheng returns home for his swords and robes. He takes leave of her and departs.",
+          "refs": [0, 12]
+        }
+      ],
+      "stops": ["Jizhou", "Jiugong", "Mountain spur", "Stone bridge", "Gongsun’s home", "Master Luo", "Gongsun’s home"]
     }
   ]
 }

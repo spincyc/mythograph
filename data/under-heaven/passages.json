@@ -1,21 +1,118 @@
 [
-  { "from": "Taguran fort", "to": "Lakeshore", "via": [[714,760], [657,742], [702,716]], "directed": true },
-  { "from": "Lakeshore", "to": "Tai’s cabin", "via": [[638,584], [616,491]], "directed": true },
-  { "from": "Iron Gate", "to": "Ravine", "via": [[1161,496], [1089,483]], "directed": true },
-  { "from": "Ravine", "to": "Tai’s cabin", "via": [[863,483], [726,479]], "directed": true },
+  {
+    "from": "Taguran fort",
+    "to": "Lakeshore",
+    "via": [[421.3,667.4], [387.6,656.8], [414.2,641.4]],
+    "directed": true
+  },
+  { "from": "Lakeshore", "to": "Tai’s cabin", "via": [[376.4,563.6], [363.4,508.7]], "directed": true },
+  { "from": "Iron Gate", "to": "Ravine", "via": [[685,511.6], [642.5,504]], "directed": true },
+  { "from": "Ravine", "to": "Tai’s cabin", "via": [[509.2,504], [428.3,501.6]], "directed": true },
   {
     "from": "Water’s edge",
     "to": "Island",
     "names": ["Shen Tai · ice"],
-    "via": [[432,581], [353,649]],
+    "via": [[254.9,561.8], [208.3,601.9]],
     "directed": true
   },
   {
     "from": "Water’s edge",
     "to": "Open water",
     "names": ["Shen Tai · boat"],
-    "via": [[474,647], [445,743], [358,793]],
+    "via": [[279.7,600.7], [262.6,657.4], [211.2,686.9]],
     "mode": "sea",
     "directed": true
-  }
+  },
+  { "from": "Xinan", "to": "Willow Inn", "via": [[1158,515]], "directed": true },
+  { "from": "Willow Inn", "to": "Shen estate", "via": [[1088,533], [1083,591], [1059,651]], "directed": true },
+  { "from": "Shen estate", "to": "Orchard", "via": [[1013,705]], "directed": true },
+  { "from": "Orchard", "to": "Western track", "via": [[970,671], [935,645]], "directed": true },
+  { "from": "Western track", "to": "Iron Gate", "via": [[808,551], [770,515]], "directed": true },
+  { "from": "Tai’s cabin", "to": "Lakeshore", "via": [[363.4,508.7], [376.4,563.6]], "directed": true },
+  { "from": "Lakeshore", "to": "Switchback", "via": [[388,628], [411,638]], "directed": true },
+  {
+    "from": "Switchback",
+    "to": "Tai’s cabin",
+    "via": [[391,627], [382.3,601.3], [376.4,563.6], [363.4,508.7]],
+    "directed": true
+  },
+  { "from": "Tai’s cabin", "to": "Third row", "via": [[296,477], [204,462]], "directed": true },
+  { "from": "Tai’s cabin", "to": "Ravine", "via": [[428.3,501.6], [509.2,504]], "directed": true },
+  { "from": "Ravine", "to": "Iron Gate", "via": [[642.5,504], [685,511.6]], "directed": true },
+  { "from": "Iron Gate", "to": "Chenyao", "via": [[779,475], [817,458], [868,466]], "directed": true },
+  { "from": "Chenyao", "to": "Post inn", "via": [[970,510], [1016,490]], "directed": true },
+  { "from": "Post inn", "to": "Ma-wai", "via": [[1071,448], [1092,426]], "directed": true },
+  { "from": "Ma-wai", "to": "Xinan", "via": [[1165,431]], "directed": true },
+  { "from": "Bridal camp", "to": "Painted cave", "via": [[889,113], [927,123]], "directed": true },
+  { "from": "Painted cave", "to": "Empty fort", "via": [[1006,140], [1047,132]], "directed": true },
+  { "from": "Empty fort", "to": "Wall gate", "via": [[1111,151], [1172,152]], "directed": true },
+  { "from": "Wall gate", "to": "Stone Drum", "via": [[1208,233], [1241,288]], "directed": true },
+  { "from": "Stone Drum", "to": "Teng Pass", "via": [[1298,359], [1318,414], [1304,466]], "directed": true },
+  {
+    "from": "Teng Pass",
+    "to": "Shen estate",
+    "break": "Li-Mei’s later journey home is uncharted.",
+    "directed": true
+  },
+  { "from": "Teng Pass", "to": "Battlefield", "via": [[1334,478]], "directed": true },
+  {
+    "from": "Battlefield",
+    "to": "Teng Pass",
+    "break": "Years of war intervene before Xu holds the pass again.",
+    "directed": true
+  },
+  { "from": "Xinan", "to": "Ma-wai", "via": [[1165,431]], "directed": true },
+  { "from": "Ma-wai", "to": "Overlook", "via": [[1101,419], [1123,448]], "directed": true },
+  { "from": "Overlook", "to": "Post inn", "via": [[1105,474], [1083,489]], "directed": true },
+  {
+    "from": "Post inn",
+    "to": "Taguran border",
+    "via": [
+      [980, 506],
+      "chenyao",
+      [921, 612],
+      [855, 709],
+      [818, 769]
+    ],
+    "directed": true
+  },
+  { "from": "Taguran border", "to": "Trading post", "via": [[818,847]], "directed": true },
+  { "from": "Trading post", "to": "Shen estate", "via": [[893,785], [942,772], [1009,731]], "directed": true },
+  {
+    "from": "Xinan",
+    "to": "Silk farm",
+    "via": [
+      "inn",
+      [1094, 523],
+      [1057, 539]
+    ],
+    "directed": true
+  },
+  { "from": "Silk farm", "to": "Chenyao", "via": [[992,557], [947,531]], "directed": true },
+  {
+    "from": "Chenyao",
+    "to": "Kanshu Corridor",
+    "via": [
+      [878, 479],
+      [889, 441],
+      [849, 400],
+      "jade"
+    ],
+    "directed": true
+  },
+  { "from": "Kanshu Corridor", "to": "Desert crossing", "via": [[718,243], [691,183]], "directed": true },
+  { "from": "Desert crossing", "to": "Sardia", "via": [[569,107], [531,70]], "directed": true },
+  {
+    "from": "Sardia",
+    "to": "Jade Gate",
+    "via": [
+      [531, 70],
+      [569, 107],
+      "desert",
+      [718, 243],
+      [736, 296]
+    ],
+    "directed": true
+  },
+  { "from": "Jade Gate", "to": "Ambush", "via": [[845,372], [849,400]], "directed": true }
 ]

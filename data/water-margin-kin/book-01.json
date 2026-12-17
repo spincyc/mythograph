@@ -1,6 +1,424 @@
 {
   "title": "Water Margin",
-  "sources": ["https://www.gutenberg.org/cache/epub/23863/pg23863.txt"],
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/23863/pg23863.txt",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 17 · L3892–3895 · The Song household at Yuncheng",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 34 · L8239–8264 · A death notice and its author",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 35 · L8313–8323, 8355–8385 · Parting instructions and a refusal",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 41 · L10010–10056 · The reunion and the two petitions",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 42 · L10065–10078, 10172–10195, 10202–10245 · Li Da disputes his brother’s claim and Li Kui crosses Yi Ridge",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 46 · L11208–11215, 11418–11422 · The three estates and Zhu Biao’s betrothal",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 47 · L11539–11553, 11587–11608 · The two captures and the order to send Hu Sanniang away",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 49 · L11896–11909, 12002–12025, 12093–12104 · Hu Cheng’s bargain, the fall of the estates and the wedding",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 50 · L12120–12128, 12155–12160, 12170–12197, 12199–12236 · The quarrel at the theatre and Zhu Tong’s release of Lei Heng",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 52 · L12688–12712 · Li Kui forces Gongsun Sheng out of hiding",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 53 · L12850–12855 · Luo promises care for the mother",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 70 · L16684–16792, 16869–16905 · Star order, duties and the oath"
+  ],
   "limits": "The Chinese text has a prologue and seventy chapters. Line numbers include the Gutenberg header. Lu’s dream supplies no death dates. This reading ends when Lu wakes to the plaque.",
-  "routes": []
+  "routes": [
+    {
+      "name": "The false death notice",
+      "note": "Who keeps the household together while the elder son is away?",
+      "visits": [
+        {
+          "id": "letter/song-mother",
+          "place": "Song’s mother",
+          "label": "One parent already lost",
+          "locator": "Ch. 17 · L3892–3895",
+          "note": "The narrator introduces a clerk known for his filial devotion. His mother died early and his father farms with his younger brother.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "letter/qing",
+          "place": "Song Qing",
+          "label": "A letter in his name",
+          "locator": "Ch. 34 · L8245–8247",
+          "note": "Song Jiang shows the innkeeper a letter from his younger brother summoning him for their father’s funeral.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "letter/jiang",
+          "place": "Song Jiang",
+          "label": "No mourning clothes",
+          "locator": "Ch. 34 · L8251–8254",
+          "note": "He turns on his brother for writing a lie that nearly drove him to suicide.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "letter/father",
+          "place": "Song Taigong",
+          "label": "From behind the screen",
+          "locator": "Ch. 34 · L8254–8259",
+          "note": "Their father steps out alive. He dictated the ruse to get his son home before he could join the outlaws.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "letter/qing-again",
+          "place": "Song Qing",
+          "label": "Care passes to Qing",
+          "locator": "Ch. 35 · L8319–8323",
+          "note": "Song Jiang asks him to care for their father and stay away from Jiangzhou. He can rely on friends there.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "letter/jiang-again",
+          "place": "Song Jiang",
+          "label": "He must go on",
+          "locator": "Ch. 35 · L8357–8374",
+          "note": "Song Jiang tells the band the story of the letter. His father’s warning still holds him to the road to exile.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "letter/father-again",
+          "place": "Song Taigong",
+          "label": "A house burned",
+          "locator": "Ch. 41 · L10013–10020",
+          "note": "In the hall he explains how the outlaws took him away, had Qing pack the chests and burned the family estate.",
+          "refs": [0, 4]
+        }
+      ],
+      "stops": ["Song’s mother", "Song Qing", "Song Jiang", "Song Taigong", "Song Qing", "Song Jiang", "Song Taigong"],
+      "refs": [0, 1, 2, 3, 4]
+    },
+    {
+      "name": "Two sons ask to leave",
+      "note": "A feast for one father provokes competing claims on behalf of two mothers.",
+      "visits": [
+        {
+          "id": "petition/father",
+          "place": "Song Taigong",
+          "label": "A third feast",
+          "locator": "Ch. 41 · L10019–10025",
+          "note": "Chao Gai sets another table in honour of the father’s reunion with his sons.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "petition/sheng",
+          "place": "Gongsun Sheng",
+          "label": "Leave to visit",
+          "locator": "Ch. 41 · L10024–10030",
+          "note": "Gongsun Sheng says the chiefs have treated him like flesh and blood. He asks to spend several months away.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "petition/jiang",
+          "place": "Song Jiang",
+          "label": "An invitation",
+          "locator": "Ch. 41 · L10037–10038",
+          "note": "Song suggests that Gongsun bring his mother to the mountain so he can care for her every day.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "petition/gongsun",
+          "place": "Gongsun’s mother",
+          "label": "Quiet at home",
+          "locator": "Ch. 41 · L10039–10040",
+          "note": "Her son replies that she can run her estate and would suffer from the shock of a move.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "petition/kui",
+          "place": "Li Kui",
+          "label": "A worker’s wages",
+          "locator": "Ch. 41 · L10045–10049",
+          "note": "Li Kui doubts his elder brother can support their mother comfortably as a hired hand.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "petition/jiang-again",
+          "place": "Song Jiang",
+          "label": "Equal treatment?",
+          "locator": "Ch. 41 · L10050–10056",
+          "note": "Song urges delay because Li Kui is wanted. Accused of favouring his own father, he sets conditions instead.",
+          "refs": [0, 4]
+        }
+      ],
+      "stops": ["Song Taigong", "Gongsun Sheng", "Song Jiang", "Gongsun’s mother", "Li Kui", "Song Jiang"],
+      "refs": [0, 4]
+    },
+    {
+      "name": "Who will look after her?",
+      "note": "An older brother contests one removal. A master makes another departure possible.",
+      "visits": [
+        {
+          "id": "care/kui",
+          "place": "Li Kui",
+          "label": "Alone and without axes",
+          "locator": "Ch. 42 · L10065–10070",
+          "note": "Li Kui accepts Song’s conditions and sets off to collect his mother.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "care/mother",
+          "place": "Li Kui’s mother",
+          "label": "Wait for your brother",
+          "locator": "Ch. 42 · L10172–10178",
+          "note": "Hearing that her younger son holds office, she still wants to consult the elder.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "care/da",
+          "place": "Li Da",
+          "label": "A different account",
+          "locator": "Ch. 42 · L10180–10188",
+          "note": "Li Da describes the punishment he has suffered and the notice offering a reward for his brother.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "care/kui-again",
+          "place": "Li Kui",
+          "label": "An ingot on the bed",
+          "locator": "Ch. 42 · L10189–10195, 10220–10245",
+          "note": "He leaves silver for Li Da and carries their mother away. On Yi Ridge he finds her remains and buries them behind a temple.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "care/gongsun",
+          "place": "Gongsun’s mother",
+          "label": "Another doorway",
+          "locator": "Ch. 52 · L12691–12699",
+          "note": "When Li Kui comes with axes to fetch her son, she denies he is at home. His threat brings Gongsun Sheng running.",
+          "refs": [0, 10]
+        },
+        {
+          "id": "care/sheng",
+          "place": "Gongsun Sheng",
+          "label": "A promise of care",
+          "locator": "Ch. 53 · L12850–12855",
+          "note": "Master Luo promises to send someone to look in on her. Gongsun Sheng takes leave of his mother and sets out with Li Kui and Dai Zong.",
+          "refs": [0, 11]
+        }
+      ],
+      "stops": ["Li Kui", "Li Kui’s mother", "Li Da", "Li Kui", "Gongsun’s mother", "Gongsun Sheng"],
+      "refs": [0, 5, 10, 11]
+    },
+    {
+      "name": "The broken village pact",
+      "note": "The betrothal binds two estates until a brother bargains for his sister’s return.",
+      "visits": [
+        {
+          "id": "pledge/zhu",
+          "place": "Zhu Chaofeng",
+          "label": "Three sworn neighbours",
+          "locator": "Ch. 46 · L11208–11215",
+          "note": "The Zhu estate stands between the other two in a pact of mutual aid.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "pledge/biao",
+          "place": "Zhu Biao",
+          "label": "The promised bride",
+          "locator": "Ch. 46 · L11420–11421",
+          "note": "A villager identifies the third son by his match with the daughter of the western estate.",
+          "refs": [0, 6]
+        },
+        {
+          "id": "pledge/sanniang",
+          "place": "Hu Sanniang",
+          "label": "Aid from the west",
+          "locator": "Ch. 47 · L11539–11551",
+          "note": "She brings men to help the Zhu and captures Wang Ying in the saddle.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "pledge/cheng",
+          "place": "Hu Cheng",
+          "label": "A bargain",
+          "locator": "Ch. 49 · L11896–11909",
+          "note": "His sister is now a captive. Hu Cheng agrees to withhold aid and to bind any fugitives in return for her release.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pledge/tiger",
+          "place": "Zhu Hu",
+          "label": "The bridge",
+          "locator": "Ch. 49 · L12002–12005",
+          "note": "Sun Li turns Zhu Hu back into the enemy line. Lü Fang and Guo Sheng bring him down.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pledge/long",
+          "place": "Zhu Long",
+          "label": "The rear gate",
+          "locator": "Ch. 49 · L12007–12009",
+          "note": "Zhu Long tries the other way. Li Kui kills him as he turns north.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pledge/biao-again",
+          "place": "Zhu Biao",
+          "label": "A fatal refuge",
+          "locator": "Ch. 49 · L12010–12011",
+          "note": "He turns to the family of his intended bride. Hu Cheng orders him bound and Li Kui kills him on the way to Song Jiang.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "pledge/hu",
+          "place": "Hu Taigong",
+          "label": "The western estate falls",
+          "locator": "Ch. 49 · L12012–12015",
+          "note": "Hu Cheng escapes, but Li Kui kills the people left in Hu Taigong’s house and burns the gate.",
+          "refs": [0, 8]
+        }
+      ],
+      "stops": ["Zhu Chaofeng", "Zhu Biao", "Hu Sanniang", "Hu Cheng", "Zhu Hu", "Zhu Long", "Zhu Biao", "Hu Taigong"],
+      "refs": [0, 6, 7, 8]
+    },
+    {
+      "name": "From prisoner to son-in-law",
+      "note": "A victory in the saddle and a promise at a feast give Wang Ying two different places in Hu Sanniang’s story.",
+      "visits": [
+        {
+          "id": "wedding/wang",
+          "place": "Wang Ying",
+          "label": "A prisoner",
+          "locator": "Ch. 47 · L11543–11553, 11600–11602",
+          "note": "He expects an easy capture and becomes the captive instead. The Hu send him to the Zhu estate.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "wedding/sanniang",
+          "place": "Hu Sanniang",
+          "label": "A pursuit cut short",
+          "locator": "Ch. 47 · L11587–11598",
+          "note": "She pursues Song Jiang and meets Lin Chong, who catches her alive.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "wedding/father",
+          "place": "Song Taigong",
+          "label": "In his keeping",
+          "locator": "Ch. 47 · L11604–11608",
+          "note": "Song Jiang orders the escort to bind her hands and deliver her to his father that night.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "wedding/jiang",
+          "place": "Song Jiang",
+          "label": "A promise remembered",
+          "locator": "Ch. 49 · L12098–12102",
+          "note": "He announces that his father has a daughter and can take Wang Ying as a son-in-law.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "wedding/sanniang-again",
+          "place": "Hu Sanniang",
+          "label": "Called sister",
+          "locator": "Ch. 49 · L12100–12104",
+          "note": "Song tells her that the assembled chiefs will serve as matchmakers. The narrator says she cannot refuse.",
+          "refs": [0, 8]
+        },
+        {
+          "id": "wedding/wang-again",
+          "place": "Wang Ying",
+          "label": "A shared command",
+          "locator": "Ch. 70 · L16742–16744, 16869",
+          "note": "Adjacent on the back of the stone, husband and wife are also listed together as mounted scouts.",
+          "refs": [0, 12]
+        }
+      ],
+      "stops": ["Wang Ying", "Hu Sanniang", "Song Taigong", "Song Jiang", "Hu Sanniang", "Wang Ying"],
+      "refs": [0, 7, 8, 12]
+    },
+    {
+      "name": "Two parents at court",
+      "note": "Why does the mother who kept Lei Heng away from Liangshan go there with him? Follow two families from the theatre to the prison.",
+      "visits": [
+        {
+          "id": "theatre/heng",
+          "place": "Lei Heng",
+          "label": "A visit of five days",
+          "locator": "Ch. 50 · L12123–12128",
+          "note": "Song sounds him out about staying on the mountain. Lei says he will come to Liangshan once his mother has lived out her days.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/yuqiao",
+          "place": "Bai Yuqiao",
+          "label": "The first seat",
+          "locator": "Ch. 50 · L12155–12160",
+          "note": "Lei takes the place of honour in the theatre. The old man steps out with a fan and introduces himself as a native of the capital.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/xiuying",
+          "place": "Bai Xiuying",
+          "label": "An empty purse",
+          "locator": "Ch. 50 · L12170–12178",
+          "note": "She comes first to Lei with her tray. His offer to pay tomorrow will do nothing to encourage the rest of the audience to give today.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/yuqiao-again",
+          "place": "Bai Yuqiao",
+          "label": "A father intervenes",
+          "locator": "Ch. 50 · L12178–12184",
+          "note": "He mocks the spectator as a country bumpkin. Even a warning about Lei’s office fails to stop him. Lei hits and kicks him, knocking out teeth.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/xiuying-again",
+          "place": "Bai Xiuying",
+          "label": "Punishment in public",
+          "locator": "Ch. 50 · L12186–12197",
+          "note": "She gets Lei put in a cangue outside the theatre. His colleagues hesitate to bind him until she threatens to report them.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/lei-mother",
+          "place": "Lei’s mother",
+          "label": "The ropes",
+          "locator": "Ch. 50 · L12199–12206",
+          "note": "She demands to know how a complainant can supervise the punishment of the accused. She starts to untie her son herself.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/xiuying-3",
+          "place": "Bai Xiuying",
+          "label": "From the teahouse",
+          "locator": "Ch. 50 · L12206–12211",
+          "note": "She hears the insults, comes over and trades abuse with Lei’s mother. When the older woman challenges her authority, she strikes her repeatedly.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/heng-again",
+          "place": "Lei Heng",
+          "label": "One blow",
+          "locator": "Ch. 50 · L12211–12217",
+          "note": "Seeing his mother beaten, he swings the edge of his cangue at the singer and kills her. He admits the act and goes to prison.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/lei-mother-again",
+          "place": "Lei’s mother",
+          "label": "Another meal",
+          "locator": "Ch. 50 · L12219–12224",
+          "note": "At the jail she appeals to Zhu Tong in the name of his friendship with her son. He promises to feed Lei and to look for a chance to save him.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/yuqiao-3",
+          "place": "Bai Yuqiao",
+          "label": "A life for a life",
+          "locator": "Ch. 50 · L12225–12227",
+          "note": "The singer’s father presses for a capital sentence. After sixty days the case goes on to Jizhou (濟州). Zhu Tong must take the prisoner there.",
+          "refs": [0, 9]
+        },
+        {
+          "id": "theatre/heng-3",
+          "place": "Lei Heng",
+          "label": "Through the rear door",
+          "locator": "Ch. 50 · L12229–12236",
+          "note": "Zhu Tong frees him behind an inn. With no parents of his own to worry about, Zhu will face the consequences. Lei collects his mother and travels by night to Liangshan.",
+          "refs": [0, 9]
+        }
+      ],
+      "stops": [
+        "Lei Heng", "Bai Yuqiao", "Bai Xiuying", "Bai Yuqiao", "Bai Xiuying", "Lei’s mother", "Bai Xiuying",
+        "Lei Heng", "Lei’s mother", "Bai Yuqiao", "Lei Heng"
+      ],
+      "refs": [0, 9]
+    }
+  ]
 }

@@ -1,6 +1,247 @@
 {
   "title": "Romance of the Three Kingdoms",
-  "sources": ["https://www.gutenberg.org/cache/epub/23950/pg23950.txt"],
-  "limits": "These are selected branches of three families. Each branch begins afresh. The filled names belong to the three men whose imperial claims we read in chapters 80 and 98.",
-  "routes": []
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/23950/pg23950.txt",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC029%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC080%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC085%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC091%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC098%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC106%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC108%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC114%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC119%E5%9B%9E",
+    "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9/%E7%AC%AC120%E5%9B%9E"
+  ],
+  "limits": "The panels trace four ruling houses in the novel. Heirs passed over appear alongside rulers. Each family starts its own generations. Filled names mark the claims in chapters 80 and 98. Cao Yu’s position follows chapter 114 despite the conflicting parentage in chapter 106.",
+  "routes": [
+    {
+      "name": "Five emperors of Wei",
+      "stops": ["Cao Pi", "Cao Rui", "Cao Fang", "Cao Mao", "Cao Huan"],
+      "time": "Chapters 80, 91, 106, 109, 114 and 119",
+      "note": "Follow the throne across the branches. A son succeeds Cao Pi and an adopted son succeeds Cao Rui. The dowager names a grandson of Cao Pi to replace Fang. After Mao’s death the choice goes back a generation to Cao Yu’s son.",
+      "refs": [0, 2, 4, 6, 8, 9],
+      "visits": [
+        {
+          "id": "wei/founder",
+          "place": "Cao Pi",
+          "label": "A precedent at Fanyang",
+          "locator": "Chapter 80 · Jia Xu proposes a public transfer",
+          "note": "Cao Pi fears a reputation for usurpation. Jia Xu proposes an audience so that the reigning emperor can be seen handing over the seal.",
+          "refs": [0, 2],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=wei" }
+          ]
+        },
+        {
+          "id": "wei/son",
+          "place": "Cao Rui",
+          "label": "Rui and the ministers",
+          "locator": "Chapter 91 · the sickroom",
+          "note": "Cao Pi points out his son to Cao Zhen, Chen Qun and Sima Yi. Cao Xiu comes in afterwards. Those four men raise Rui to the throne.",
+          "refs": [0, 4],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=rui" }
+          ]
+        },
+        {
+          "id": "wei/adoption",
+          "place": "Cao Fang",
+          "label": "Age before origin",
+          "locator": "Chapter 106 · the eight-year-old heir",
+          "note": "At the bedside, what matters to Cao Rui is Fang’s youth. The narrator postpones the question of his origins until it is too late to affect the choice.",
+          "refs": [0, 6],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=fang" }
+          ]
+        },
+        {
+          "id": "wei/grandson",
+          "place": "Cao Mao",
+          "label": "The dowager counts generations",
+          "locator": "Chapter 109 · an uncle or a grandson",
+          "note": "The dowager objects that the Prince of Pengcheng is her uncle. She can keep her place if the new emperor is a grandson of Cao Pi.",
+          "refs": [0],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=mao" }
+          ]
+        },
+        {
+          "id": "wei/cousin",
+          "place": "Cao Huan",
+          "label": "A change of name",
+          "locator": "Chapter 114 · the new emperor",
+          "note": "The man Sima Zhao installs changes his written name from Huang to Huan. The narrative takes us back to Cao Cao through the Prince of Yan.",
+          "refs": [0, 8],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=huan" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Who raises the heir?",
+      "stops": ["Lady Zhen", "Cao Pi", "Empress Guo", "Cao Rui", "Cao Fang"],
+      "time": "Chapters 91 and 106",
+      "note": "A false charge costs Zhen her life. The new empress raises her child. Rui spares a fawn after his father kills its mother. The boy becomes heir and later entrusts his adopted son to two ministers.",
+      "refs": [0, 4, 6]
+    },
+    {
+      "name": "Who owes an uncle aid?",
+      "stops": ["Guan Yu", "Liu Bei", "Liu Feng", "Guan Yu", "Liu Bei"],
+      "time": "Chapters 1, 36, 76 and 79",
+      "note": "The garden oath makes Guan Yu an uncle when Liu Bei adopts Liu Feng. Guan Yu questions the adoption. When the appeal for troops comes, Liu Feng withholds help. Back at Chengdu he faces the father who gave him his new name.",
+      "refs": [0],
+      "visits": [
+        {
+          "id": "adoption/oath",
+          "place": "Guan Yu",
+          "label": "The first brotherhood",
+          "locator": "Chapter 1 · Peach Garden oath",
+          "note": "Guan Yu gives Liu Bei a younger brother by oath. That choice later gives an adopted child an uncle.",
+          "refs": [0],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=oath" }
+          ]
+        },
+        {
+          "id": "adoption/father",
+          "place": "Liu Bei",
+          "label": "A father by choice",
+          "locator": "Chapter 36 · Kou Feng’s change of name",
+          "note": "Liu Bei answers the fear of rivalry with a promise. If he treats the boy as a son, the boy will serve him as a father.",
+          "refs": [0],
+          "links": []
+        },
+        {
+          "id": "adoption/appeal",
+          "place": "Liu Feng",
+          "label": "An argument against rescue",
+          "locator": "Chapter 76 · Liao Hua waits at Shangyong",
+          "note": "Liu Feng calls Guan Yu his uncle. Meng Da counters that Guan Yu opposed his succession and wanted him posted far away. This is Meng Da’s account of the advice.",
+          "refs": [0],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=loss" }
+          ]
+        },
+        {
+          "id": "adoption/uncle",
+          "place": "Guan Yu",
+          "label": "Another pair of brothers",
+          "locator": "Chapter 76 · the visit of Zhuge Jin",
+          "note": "At Maicheng Guan Yu restrains his own son. Killing the envoy from Wu would wound the bond between the envoy and his brother Zhuge Liang.",
+          "refs": [0],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=loss" }
+          ]
+        },
+        {
+          "id": "adoption/judgment",
+          "place": "Liu Bei",
+          "label": "News arrives too late",
+          "locator": "Chapter 79 · the sentence at Chengdu",
+          "note": "Liu Bei refuses to excuse his adopted son for listening to Meng Da. Only after the execution does he learn that Liu Feng tore up Meng Da’s invitation to defect.",
+          "refs": [0],
+          "links": []
+        }
+      ]
+    },
+    {
+      "name": "From oath to marriage",
+      "stops": ["Guan Yu", "Zhang Fei", "Liu Bei", "Zhuge Liang", "Liu Shan", "Empress Zhang"],
+      "time": "Chapters 1 and 85",
+      "note": "The brothers bind themselves before heaven. At Baidicheng Liu Bei asks his sons to honour the chancellor as a father. In the new court the chancellor helps turn one of the sworn ties into a marriage.",
+      "refs": [0, 3]
+    },
+    {
+      "name": "Who must die for Han?",
+      "stops": ["Liu Bei", "Liu Shan", "Liu Chen", "Lady Cui", "Liu Chen"],
+      "time": "Chapters 80, 85 and 118",
+      "note": "The father takes the throne to preserve Han. The heir decides to surrender. His fifth son would die with him. In their own household Lady Cui insists on dying before her husband, who then goes to the temple of his grandfather.",
+      "refs": [0, 2, 3]
+    },
+    {
+      "name": "The seals of the east",
+      "stops": ["Sun Jian", "Sun Ce", "Sun Quan", "Sun Deng", "Sun He", "Sun Liang", "Sun Xiu", "Sun Hao"],
+      "time": "Chapters 7, 29, 98, 108, 113 and 120",
+      "note": "Sun Jian’s eldest son gives his brother the insignia of command. Sun Quan’s first two crown princes never reign. Sun Liang does, then loses the throne to his brother. The court reaches back to the discarded line of Sun He for its last ruler.",
+      "refs": [0, 1, 5, 7, 10]
+    },
+    {
+      "name": "Two younger sons",
+      "stops": ["Sima Yi", "Sima Shi", "Sima Zhao", "Sima You", "Sima Yan"],
+      "time": "Chapters 108–109 and 119",
+      "note": "The brothers inherit power in Wei. Zhao credits his elder brother and wants to favour the young man carrying on Shi’s line. The ministers object. Yan, the elder son, inherits Jin and then demands the realm from Wei.",
+      "refs": [0, 7, 9]
+    },
+    {
+      "name": "A father points",
+      "stops": ["Sima Zhao", "Sima Yan", "Sun Xiu", "Xiu’s son", "Sun Hao"],
+      "time": "Chapters 119–120",
+      "note": "Two fathers can only point to their heirs. The ministers of Jin act on the gesture immediately. Those of Wu reopen the question as soon as they leave their ruler’s bedside.",
+      "refs": [0, 9, 10],
+      "visits": [
+        {
+          "id": "gesture/zhao",
+          "place": "Sima Zhao",
+          "label": "An heir already named",
+          "locator": "Chapter 119 · Sima Zhao’s illness",
+          "note": "After the ministers oppose his preference for the younger son, Zhao designates Yan. His final gesture confirms that decision in front of the men who will carry it out.",
+          "refs": [0, 9],
+          "links": []
+        },
+        {
+          "id": "gesture/yan",
+          "place": "Sima Yan",
+          "label": "A king before the funeral",
+          "locator": "Chapter 119 · He Zeng speaks",
+          "note": "He Zeng wants the new king installed before the funeral. Yet the hereditary crown of Jin still leaves the throne of Wei to be won.",
+          "refs": [0, 9],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=jin" }
+          ]
+        },
+        {
+          "id": "gesture/xiu",
+          "place": "Sun Xiu",
+          "label": "A finger on the future",
+          "locator": "Chapter 120 · Puyang Xing at the bedside",
+          "note": "Fearing invasion after Jin’s accession, Sun Xiu falls ill. He has his heir bow, takes his minister by the arm and points to the child.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=hao" }
+          ]
+        },
+        {
+          "id": "gesture/child",
+          "place": "Xiu’s son",
+          "label": "Too young to govern",
+          "locator": "Chapter 120 · Wan Yu’s objection",
+          "note": "Puyang Xing goes out intending to make the boy emperor. Wan Yu argues that a child could not govern alone and proposes another branch.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=hao" }
+          ]
+        },
+        {
+          "id": "gesture/hao",
+          "place": "Sun Hao",
+          "label": "The title travels backwards",
+          "locator": "Chapter 120 · first honours of the new reign",
+          "note": "The new emperor makes the displaced heir Prince of Yuzhang. For his own father, who never reigned, he reserves an emperor’s posthumous title.",
+          "refs": [0, 10],
+          "links": [
+            { "label": "Open the scene", "hash": "#three-kingdoms-timeline?event=hao" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Loyal to which house?",
+      "stops": ["Sima Shi", "Sima Fu", "Cao Mao", "Cao Huan", "Sima Yan", "Sima Fu"],
+      "time": "Chapters 109, 114 and 119",
+      "note": "Sima Fu helps select one Cao emperor, pleads for his funeral and weeps before his successor. His kinsman Sima Yan, having taken Wei, offers him a title in Jin. Fu declines.",
+      "refs": [0, 9]
+    }
+  ]
 }

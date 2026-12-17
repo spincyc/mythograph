@@ -71,6 +71,42 @@ test("the oath, the chancellor’s charge and descent have different meanings", 
   checkRoute(loadReader(), family, "#three-kingdoms-kin?node=shan", "shan");
 });
 
+test("Guan Yu keeps Xiakou while Lu Su meets Liu Bei at Jiangxia", () => {
+  const event = key => timeline.geography.events.find(e => e.id === key);
+  assert.equal(event("refuge").name, "Refuge at Jiangxia");
+  assert.match(event("refuge").note, /Xiakou.*Guan Yu stays/);
+  assert.match(event("mission").note, /leaves Jiangxia/);
+  assert.ok(event("refuge").t < event("mission").t);
+});
+
+test("Liu Shan meets two different coffins at Chengdu", () => {
+  const reader = loadReader();
+  const emperor = reader.findVisit(map, "last/home");
+  const chancellor = reader.findVisit(map, "coffin/welcome");
+  assert.deepEqual(emperor.route.stops, ["Chengdu", "Baidicheng", "Xiaoting", "Baidicheng", "Chengdu"]);
+  assert.match(emperor.route.visits[emperor.index].locator, /Chapter 85/);
+  assert.equal(chancellor.route.stops[chancellor.index], "Chengdu");
+  assert.match(chancellor.route.visits[chancellor.index].locator, /Chapter 105/);
+});
+
+test("the Wei throne crosses branches and a Sima son has two fathers", () => {
+  const { nodes, edges, unions } = family.geography;
+  const relation = (a, b) => edges.find(e => e.from === a && e.to === b)?.kind;
+  assert.equal(relation("guo", "rui"), "foster");
+  assert.equal(relation("rui", "fang"), "adoptive");
+  assert.equal(relation("shi", "you"), "adoptive");
+  assert.deepEqual(unions.find(u => u.id === "zhao-wang").children, ["you", "yan"]);
+  assert.match(nodes.find(n => n.id === "yu").note, /chapter 106.*chapter 114/);
+  const reader = loadReader();
+  const { route } = reader.findVisit(family, "wei/adoption");
+  assert.deepEqual(route.stops, ["Cao Pi", "Cao Rui", "Cao Fang", "Cao Mao", "Cao Huan"]);
+  for (const path of family.books[0].routes) {
+    for (const visit of path.visits || []) {
+      for (const target of visit.links) checkRoute(reader, timeline, target.hash);
+    }
+  }
+});
+
 test("the four Three Kingdoms plates fit the library", () => {
   for (const view of [board, map, timeline, family]) assert.ok(Buffer.byteLength(renderThumbSVG(view)) < plateLimit(view));
 });

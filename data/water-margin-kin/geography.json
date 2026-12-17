@@ -1,137 +1,366 @@
 {
   "chart": "genealogy",
-  "note": "Follow three households through chapter 41. The feast for Song’s father prompts a request to leave, then a protest. The lines show family ties. In chapter 70 the oath gives the company another language for kinship. Numbers refer to the stone. The figures and sedan chair are imagined.",
-  "sources": ["https://www.gutenberg.org/cache/epub/23863/pg23863.txt"],
-  "cartouche": [700, 66],
-  "subtitle": "Three households in chapter 41",
+  "note": "The three scenes recall the Song reunion in chapter 41. Compare the Lei and Bai families in chapter 50, where each child sees a parent beaten. In the lower families, follow the broken betrothal to Hu Sanniang’s marriage. The long dashed line shows her adoption by Song Taigong. Numbers refer to the stone. The oath recasts family ties for all 108. Figures and sedan chair are imagined.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/23863/pg23863.txt",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 17 · L3892–3895 · The Song household at Yuncheng",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 34 · L8239–8264 · A death notice and its author",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 35 · L8313–8323, 8355–8385 · Parting instructions and a refusal",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 41 · L10010–10056 · The reunion and the two petitions",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 42 · L10065–10078, 10172–10195, 10202–10245 · Li Da disputes his brother’s claim and Li Kui crosses Yi Ridge",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 46 · L11208–11215, 11418–11422 · The three estates and Zhu Biao’s betrothal",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 47 · L11539–11553, 11587–11608 · The two captures and the order to send Hu Sanniang away",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 49 · L11896–11909, 12002–12025, 12093–12104 · Hu Cheng’s bargain, the fall of the estates and the wedding",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 50 · L12120–12128, 12155–12160, 12170–12197, 12199–12236 · The quarrel at the theatre and Zhu Tong’s release of Lei Heng",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 52 · L12688–12712 · Li Kui forces Gongsun Sheng out of hiding",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 53 · L12850–12855 · Luo promises care for the mother",
+    "Shi Nai’an (attrib.), Water Margin, Gutenberg 23863, Chinese · Ch. 70 · L16684–16792, 16869–16905 · Star order, duties and the oath"
+  ],
+  "cartouche": [700, 56],
+  "subtitle": "Parents, promises and the mountain oath",
   "nodes": [
     {
       "id": "gongsun",
+      "generation": 0,
+      "at": [139, 159],
       "name": "Gongsun’s mother",
       "epithet": "At home in Jizhou",
-      "w": 218,
-      "h": 94,
+      "w": 189,
+      "h": 70,
       "house": "gongsun",
       "size": 18,
       "major": false,
       "solid": false,
-      "locator": "Ch. 41 · L10024–10029, 10037–10040",
-      "note": "Gongsun Sheng says his mother loves quiet and could not bear a fright. When Song suggests bringing her to Liangshan, her son speaks for her.",
-      "refs": [0],
-      "at": [164, 208],
-      "generation": 0
+      "locator": "Ch. 41 · L10024–10029, 10037–10040 · Ch. 52 · L12691–12699",
+      "note": "Gongsun Sheng says his mother loves quiet and could not bear a fright. When Song suggests bringing her to Liangshan, her son speaks for her. Later Li Kui frightens her at her own door.",
+      "refs": [0, 4, 10]
+    },
+    {
+      "id": "lei-mother",
+      "generation": 0,
+      "at": [333, 159],
+      "name": "Lei’s mother",
+      "epithet": "Food for her son",
+      "w": 166,
+      "h": 70,
+      "house": "lei",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 50 · L12199–12206, 12219–12224",
+      "note": "She comes twice with food. Outside the theatre she challenges the guards. In prison she asks Zhu Tong to save her son. If he can, she says, he will have given Lei Heng life a second time.",
+      "refs": [0, 9]
+    },
+    {
+      "id": "yuqiao",
+      "generation": 0,
+      "at": [506, 159],
+      "name": "Bai Yuqiao",
+      "epithet": "On stage",
+      "w": 149,
+      "h": 70,
+      "house": "bai",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 50 · L12155–12160, 12186–12191, 12225–12227",
+      "note": "His daughter supports him with her singing and dancing. At first it is his own injuries that he records in a complaint. Later he presses the magistrate to make Lei Heng pay for her death with his life.",
+      "refs": [0, 9]
     },
     {
       "id": "father",
+      "generation": 0,
+      "at": [700, 159],
       "name": "Song Taigong",
       "epithet": "A father’s warning",
-      "w": 218,
-      "h": 94,
+      "w": 178,
+      "h": 70,
       "house": "song",
       "size": 18,
       "major": true,
       "solid": false,
-      "locator": "Ch. 35 · L8313–8319 · Ch. 41 · L10013–10020",
-      "note": "He warns his son against joining the band. At the reunion he tells how the men came in the night and put him in a sedan chair before he could ask why.",
-      "refs": [0],
-      "at": [555.5, 208],
-      "generation": 0
+      "locator": "Ch. 34 · L8254–8259 · Ch. 35 · L8313–8319 · Ch. 41 · L10013–10020",
+      "note": "He has his own death announced to call Song Jiang home. He warns his son against joining the band. At the reunion he tells how the men came in the night and put him in a sedan chair before he could ask why.",
+      "refs": [0, 2, 3, 4]
+    },
+    {
+      "id": "song-mother",
+      "generation": 0,
+      "at": [893, 159],
+      "name": "Song’s mother",
+      "epithet": "An early death",
+      "w": 156,
+      "h": 70,
+      "house": "song",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 17 · L3892–3895",
+      "note": "The narrator records her early death while introducing Song Jiang. The account names his younger brother and their father but leaves the mother unnamed.",
+      "refs": [0, 1]
     },
     {
       "id": "mother",
+      "generation": 0,
+      "at": [1152, 159],
       "name": "Li Kui’s mother",
       "epithet": "Waiting for Li Da",
-      "w": 218,
-      "h": 94,
+      "w": 207,
+      "h": 70,
       "house": "li",
       "size": 18,
       "major": false,
       "solid": false,
       "locator": "Ch. 42 · L10174–10184, 10220–10224",
       "note": "She asks Li Kui to wait for his elder brother. Later on the ridge Li Kui leaves her to fetch water. He finds blood and tiger cubs and takes her for dead.",
-      "refs": [0],
-      "at": [1077.5, 208],
-      "generation": 0
+      "refs": [0, 5]
     },
     {
       "id": "sheng",
+      "generation": 1,
+      "at": [139, 277],
       "name": "Gongsun Sheng",
       "epithet": "Rank 4 · front",
-      "w": 218,
-      "h": 94,
+      "w": 183,
+      "h": 70,
       "house": "gongsun",
       "size": 18,
       "major": false,
       "solid": false,
-      "locator": "Ch. 41 · L10024–10043 · Ch. 70 · L16686",
-      "note": "The feast for the Song family makes him think of his own mother. Chao Gai lets him leave. Gongsun Sheng crosses Jinsha beach on his way home.",
-      "refs": [0],
-      "at": [164, 430],
-      "generation": 1
+      "locator": "Ch. 41 · L10024–10043 · Ch. 53 · L12850–12855 · Ch. 70 · L16686",
+      "note": "The feast for the Song family makes him think of his own mother. Chao Gai lets him leave. Gongsun Sheng crosses Jinsha beach on his way home. He leaves again when Master Luo promises care for her.",
+      "refs": [0, 4, 11, 12]
+    },
+    {
+      "id": "heng",
+      "generation": 1,
+      "at": [319, 277],
+      "name": "Lei Heng",
+      "epithet": "Rank 25 · front",
+      "w": 141,
+      "h": 70,
+      "house": "lei",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 50 · L12123–12128, 12211–12217, 12229–12236 · Ch. 70 · L16708",
+      "note": "He declines Song’s invitation because of his mother’s age. After killing the singer who struck her, he goes home for his mother and takes her to join the band.",
+      "refs": [0, 9, 12]
+    },
+    {
+      "id": "xiuying",
+      "generation": 1,
+      "at": [474, 277],
+      "name": "Bai Xiuying",
+      "epithet": "The singer",
+      "w": 151,
+      "h": 70,
+      "house": "bai",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 50 · L12170–12178, 12186–12197, 12206–12213",
+      "note": "She asks the man in the best seat to give first. When he beats her father, she takes her complaint directly to a magistrate she knew in the capital. She then insists on watching the punishment.",
+      "refs": [0, 9]
     },
     {
       "id": "qing",
+      "generation": 1,
+      "at": [616, 277],
       "name": "Song Qing",
       "epithet": "Rank 76 · back",
-      "w": 218,
-      "h": 94,
+      "w": 117,
+      "h": 70,
       "house": "song",
       "size": 18,
       "major": false,
       "solid": false,
       "locator": "Ch. 17 · L3892–3895 · Ch. 35 · L8319–8323 · Ch. 70 · L16760",
       "note": "Song Jiang asks his younger brother to look after their father at home. At Liangshan Song Qing oversees the feasts (ch. 70 · L16877).",
-      "refs": [0],
-      "at": [425, 430],
-      "generation": 1
+      "refs": [0, 1, 3, 12]
     },
     {
       "id": "jiang",
+      "generation": 1,
+      "at": [809, 277],
       "name": "Song Jiang",
       "epithet": "Rank 1 · front",
-      "w": 218,
-      "h": 94,
+      "w": 156,
+      "h": 70,
       "house": "song",
       "size": 18,
       "major": true,
       "solid": true,
       "locator": "Ch. 35 · L8366–8374 · Ch. 41 · L10012–10021 · Ch. 70 · L16684",
       "note": "He cites his father when he refuses to stay at Liangshan. Once seated second, he greets that same father in the hall and thanks the company for reuniting them.",
-      "refs": [0],
-      "at": [686, 430],
-      "generation": 1
+      "refs": [0, 3, 4, 12]
     },
     {
       "id": "kui",
+      "generation": 1,
+      "at": [1040, 277],
       "name": "Li Kui",
       "epithet": "Rank 22 · front",
-      "w": 218,
-      "h": 94,
+      "w": 160,
+      "h": 70,
       "house": "li",
       "size": 18,
       "major": false,
       "solid": false,
       "locator": "Ch. 41 · L10045–10056 · Ch. 42 · L10174–10182 · Ch. 70 · L16704",
       "note": "He asks why Song can bring his father up the mountain while his own mother suffers. At home he tells her that he has become an official.",
-      "refs": [0],
-      "at": [947, 430],
-      "generation": 1
+      "refs": [0, 4, 5, 12]
     },
     {
       "id": "da",
+      "generation": 1,
+      "at": [1250, 277],
       "name": "Li Da",
       "epithet": "The elder brother",
-      "w": 218,
-      "h": 94,
+      "w": 157,
+      "h": 70,
       "house": "li",
       "size": 18,
       "major": false,
       "solid": false,
       "locator": "Ch. 42 · L10079–10081, 10180–10189",
       "note": "Li Da arrives with food and contradicts his brother. He says the authorities have come after him on Li Kui’s account.",
-      "refs": [0],
-      "at": [1208, 430],
-      "generation": 1
+      "refs": [0, 5]
+    },
+    {
+      "id": "zhu",
+      "generation": 0,
+      "at": [292, 396],
+      "name": "Zhu Chaofeng",
+      "epithet": "The central estate",
+      "w": 218,
+      "h": 70,
+      "house": "zhu",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 46 · L11208–11215",
+      "note": "His three sons defend the central village. The estates on either side have sworn to come to one another’s aid. A marriage is also in prospect to the west.",
+      "refs": [0, 6]
+    },
+    {
+      "id": "hu",
+      "generation": 0,
+      "at": [1086, 396],
+      "name": "Hu Taigong",
+      "epithet": "The western estate",
+      "w": 218,
+      "h": 70,
+      "house": "hu",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 46 · L11208–11215 · Ch. 49 · L12010–12025",
+      "note": "His daughter rides to aid the Zhu. Li Kui later destroys the household. Two children are already out of his reach, one a captive and the other a fugitive.",
+      "refs": [0, 6, 8]
+    },
+    {
+      "id": "long",
+      "generation": 1,
+      "at": [125, 517],
+      "name": "Zhu Long",
+      "epithet": "Eldest son",
+      "w": 146,
+      "h": 70,
+      "house": "zhu",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 46 · L11209–11211 · Ch. 49 · L12007–12009",
+      "note": "Driven back by Lin Chong, he turns from the bodies falling at the rear gate and runs into Li Kui.",
+      "refs": [0, 6, 8]
+    },
+    {
+      "id": "tiger",
+      "generation": 1,
+      "at": [292, 517],
+      "name": "Zhu Hu",
+      "epithet": "Second son",
+      "w": 146,
+      "h": 70,
+      "house": "zhu",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 46 · L11209–11211 · Ch. 49 · L12002–12005",
+      "note": "He tries to get back to the fire. Sun Li holds the bridge against him and he dies between the armies.",
+      "refs": [0, 6, 8]
+    },
+    {
+      "id": "biao",
+      "generation": 1,
+      "at": [459, 517],
+      "name": "Zhu Biao",
+      "epithet": "Third son · betrothed",
+      "w": 146,
+      "h": 70,
+      "house": "zhu",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 46 · L11418–11422 · Ch. 49 · L12010–12011",
+      "note": "The old man tells Shi Xiu that the youngest son is promised Hu Sanniang. Seeking refuge with her people, he is bound on her brother’s orders. Li Kui kills him.",
+      "refs": [0, 6, 8]
+    },
+    {
+      "id": "sanniang",
+      "generation": 1,
+      "at": [700, 517],
+      "name": "Hu Sanniang",
+      "epithet": "Rank 59 · back",
+      "w": 177,
+      "h": 70,
+      "house": "hu",
+      "size": 18,
+      "major": true,
+      "solid": true,
+      "locator": "Ch. 47 · L11539–11553, 11587–11608 · Ch. 49 · L12098–12104 · Ch. 70 · L16744",
+      "note": "She lifts Wang Ying out of the saddle. Captured in turn by Lin Chong, she is sent to Song Taigong. Song Jiang calls her sister when he arranges her marriage to her former prisoner.",
+      "refs": [0, 7, 8, 12]
+    },
+    {
+      "id": "wang",
+      "generation": 1,
+      "at": [925, 517],
+      "name": "Wang Ying",
+      "epithet": "Rank 58 · back",
+      "w": 177,
+      "h": 70,
+      "house": "wang",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 49 · L12098–12104 · Ch. 70 · L16869 · Ch. 70 · L16742",
+      "note": "Song Jiang recalls a promise to find him a wife and acknowledges Hu Sanniang’s superior skill. Later the two lead mounted scouts together.",
+      "refs": [0, 8, 12]
+    },
+    {
+      "id": "cheng",
+      "generation": 1,
+      "at": [1191, 517],
+      "name": "Hu Cheng",
+      "epithet": "The brother escapes",
+      "w": 177,
+      "h": 70,
+      "house": "hu",
+      "size": 18,
+      "major": false,
+      "solid": false,
+      "locator": "Ch. 49 · L11896–11909, 12010–12015",
+      "note": "He tries to win back his sister by agreeing to seize anyone who flees from the Zhu. Li Kui attacks him even as he brings the prisoner in. He rides away to Yan’an.",
+      "refs": [0, 8]
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["sanniang", "wang"],
+      "kind": "marriage",
+      "note": "Ch. 49 · L12098–12104 · Song appoints the chiefs as matchmakers. The narrator says she could not refuse."
     }
   ],
   "edges": [
@@ -140,6 +369,18 @@
       "to": "sheng",
       "kind": "parent",
       "note": "Ch. 41 · L10024–10029 · At the feast Gongsun Sheng remembers his mother."
+    },
+    {
+      "from": "lei-mother",
+      "to": "heng",
+      "kind": "parent",
+      "note": "Ch. 50 · L12219–12223 · She tells Zhu Tong that she is over sixty and depends on this son."
+    },
+    {
+      "from": "yuqiao",
+      "to": "xiuying",
+      "kind": "parent",
+      "note": "Ch. 50 · L12158–12160 · He introduces his daughter to the audience."
     },
     {
       "from": "father",
@@ -154,6 +395,12 @@
       "note": "Ch. 35 · L8313–8319 · The father speaks to Song Jiang in private."
     },
     {
+      "from": "song-mother",
+      "to": "jiang",
+      "kind": "parent",
+      "note": "Ch. 17 · L3892–3895 · Song Jiang lost his mother early. The account does not specify Song Qing’s mother."
+    },
+    {
       "from": "mother",
       "to": "kui",
       "kind": "parent",
@@ -164,6 +411,51 @@
       "to": "da",
       "kind": "parent",
       "note": "Ch. 42 · L10180–10184 · Li Da addresses their mother."
+    },
+    {
+      "from": "zhu",
+      "to": "long",
+      "kind": "parent",
+      "note": "Ch. 46 · L11209–11211 · The elder son heads the list of the three brothers."
+    },
+    {
+      "from": "zhu",
+      "to": "tiger",
+      "kind": "parent",
+      "note": "Ch. 46 · L11209–11211 · Zhu Hu stands between Long and Biao in birth order."
+    },
+    {
+      "from": "zhu",
+      "to": "biao",
+      "kind": "parent",
+      "note": "Ch. 46 · L11418–11422 · Shi Xiu asks who the young horseman is."
+    },
+    {
+      "from": "hu",
+      "to": "sanniang",
+      "kind": "parent",
+      "note": "Ch. 46 · L11212–11213 · His daughter fights with paired blades."
+    },
+    {
+      "from": "hu",
+      "to": "cheng",
+      "kind": "parent",
+      "note": "Ch. 46 · L11212–11213 · Du Xing names the son before describing his sister."
+    },
+    {
+      "from": "father",
+      "to": "sanniang",
+      "kind": "adoptive",
+      "label": "Adopted daughter",
+      "pinLabel": true,
+      "note": "Ch. 49 · L12100–12103 · Song Jiang says Hu Sanniang has acknowledged his father as her own."
+    },
+    {
+      "from": "biao",
+      "to": "sanniang",
+      "kind": "bond",
+      "label": "Betrothed",
+      "note": "Ch. 46 · L11420–11421 · A match is promised. Zhu Biao dies before the wedding in chapter 49."
     }
   ],
   "vignettes": [
@@ -171,221 +463,221 @@
       "name": "A visit",
       "locator": "Ch. 41 · L10024–10043",
       "note": "Gongsun Sheng takes his leave. He declines Song’s suggestion to bring his mother to Liangshan.",
-      "refs": [0],
+      "refs": [0, 4],
       "marks": [
         {
-          "path": "M207.3 576.7L215.2 587.9L221.2 600L225.2 598.2L219.8 585.4L212.5 573.4Z",
+          "path": "M207.3 639.7L215.2 650.9L221.2 663L225.2 661.2L219.8 648.4L212.5 636.4Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M220.6 599.1L221.6 601.2L223.8 601.7L225.7 600.3L225.7 598L223.8 596.5L221.6 597Z",
+          "path": "M220.6 662.1L221.6 664.2L223.8 664.7L225.7 663.3L225.7 661L223.8 659.5L221.6 660Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M212.2 587.4L196.8 587.8L196.4 611.6L192.5 650L201.2 651.3L208.8 650L217.5 651.3L213.6 611.6Z",
+          "path": "M212.2 650.4L196.8 650.8L196.4 674.6L192.5 713L201.2 714.3L208.8 713L217.5 714.3L213.6 674.6Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M206.9 571.2L212.7 573.3L210.3 594.6L199.2 594.9L195.5 573.8L201.2 571.4Z",
+          "path": "M206.9 634.2L212.7 636.3L210.3 657.6L199.2 657.9L195.5 636.8L201.2 634.4Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M204.5 565.5L199.7 565.5L199.7 573.2L204.5 573.2Z",
+          "path": "M204.5 628.5L199.7 628.5L199.7 636.2L204.5 636.2Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M195.4 561.7L196.3 565.5L198.8 568.3L202.1 569.4L205.5 568.3L207.9 565.5L208.8 561.7L207.9 557.8L205.5 555L202.1 554L198.8 555L196.3 557.8Z",
+          "path": "M195.4 624.7L196.3 628.5L198.8 631.3L202.1 632.4L205.5 631.3L207.9 628.5L208.8 624.7L207.9 620.8L205.5 618L202.1 617L198.8 618L196.3 620.8Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M197.3 555.9L202.1 552.1L208.8 555L210.8 563.6L207.9 567.4L206 560.7L201.2 558.8Z",
+          "path": "M197.3 618.9L202.1 615.1L208.8 618L210.8 626.6L207.9 630.4L206 623.7L201.2 621.8Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M195.7 573.8L190.4 584.1L181.4 593.7L184.5 596.8L194.6 587.3L201.1 576.9Z",
+          "path": "M195.7 636.8L190.4 647.1L181.4 656.7L184.5 659.8L194.6 650.3L201.1 639.9Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M180.2 595.3L181.2 597.4L183.5 597.9L185.3 596.4L185.3 594.1L183.5 592.7L181.2 593.2Z",
+          "path": "M180.2 658.3L181.2 660.4L183.5 660.9L185.3 659.4L185.3 657.1L183.5 655.7L181.2 656.2Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
-        { "path": "M56 651L352 651L352 654L56 654Z", "fill": "trim" },
-        { "at": [204, 695], "text": "A son leaves", "size": 25, "italic": false },
-        { "at": [204, 730], "text": "He will visit his mother.", "size": 21, "italic": true }
+        { "path": "M56 714L352 714L352 717L56 717Z", "fill": "trim" },
+        { "at": [204, 749], "text": "A son leaves", "size": 23, "italic": false },
+        { "at": [204, 777], "text": "He will visit his mother.", "size": 19, "italic": true }
       ]
     },
     {
       "name": "The reunion",
       "locator": "Ch. 41 · L10010–10021",
       "note": "Song Qing comes with the sedan chair. Song Jiang bows to his father in the hall. The chair here recalls how his father arrived.",
-      "refs": [0],
+      "refs": [0, 4],
       "marks": [
-        { "path": "M526 618L756 618L756 624L526 624Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
-        { "path": "M592 552L691 552L691 628L592 628Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
+        { "path": "M526 681L756 681L756 687L526 687Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
+        { "path": "M592 615L691 615L691 691L592 691Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
         {
-          "path": "M570 552L603 542L633 526L650 526L677 542L713 552Z",
+          "path": "M570 615L603 605L633 589L650 589L677 605L713 615Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
-        { "path": "M607 565L677 565L677 618L607 618Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
-        { "path": "M575 622L708 622L708 633L575 633Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
-        { "path": "M584 633L592 633L592 651L584 651Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
-        { "path": "M691 633L699 633L699 651L691 651Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
+        { "path": "M607 628L677 628L677 681L607 681Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
+        { "path": "M575 685L708 685L708 696L575 696Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
+        { "path": "M584 696L592 696L592 714L584 714Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
+        { "path": "M691 696L699 696L699 714L691 714Z", "fill": "card", "stroke": "pen", "weight": 1.2 },
         {
-          "path": "M801.5 579.7L799.8 598.2L802.2 611.9L806.6 611.3L805.1 598.2L807.6 580.4Z",
-          "fill": "card",
-          "stroke": "pen",
-          "weight": 1.2
-        },
-        {
-          "path": "M801.7 611.6L802.7 613.7L805 614.2L806.8 612.8L806.8 610.4L805 609L802.7 609.5Z",
+          "path": "M801.5 642.7L799.8 661.2L802.2 674.9L806.6 674.3L805.1 661.2L807.6 643.4Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M813.6 587.9L801.9 597.8L809.2 611.6L805.4 650L814 651.3L821.7 650L830.3 651.3L826.5 611.6Z",
+          "path": "M801.7 674.6L802.7 676.7L805 677.2L806.8 675.8L806.8 673.4L805 672L802.7 672.5Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M799.9 579L805.7 577L816.5 594.6L807.9 601.7L792.5 588.1L795.5 582.7Z",
+          "path": "M813.6 650.9L801.9 660.8L809.2 674.6L805.4 713L814 714.3L821.7 713L830.3 714.3L826.5 674.6Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M791.4 579.9L786.6 579.9L786.6 587.6L791.4 587.6Z",
+          "path": "M799.9 642L805.7 640L816.5 657.6L807.9 664.7L792.5 651.1L795.5 645.7Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M782.3 576.1L783.2 579.9L785.7 582.7L789 583.8L792.4 582.7L794.9 579.9L795.8 576.1L794.9 572.2L792.4 569.4L789 568.4L785.7 569.4L783.2 572.2Z",
+          "path": "M791.4 642.9L786.6 642.9L786.6 650.6L791.4 650.6Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M784.2 570.3L789 566.5L795.8 569.4L797.7 578L794.8 581.8L792.9 575.1L788.1 573.2Z",
+          "path": "M782.3 639.1L783.2 642.9L785.7 645.7L789 646.8L792.4 645.7L794.9 642.9L795.8 639.1L794.9 635.2L792.4 632.4L789 631.4L785.7 632.4L783.2 635.2Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M793 586L788.3 595.9L790.7 610L795.1 609.4L793.6 596.6L798.4 588.9Z",
+          "path": "M784.2 633.3L789 629.5L795.8 632.4L797.7 641L794.8 644.8L792.9 638.1L788.1 636.2Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M790.2 609.7L791.2 611.8L793.5 612.3L795.3 610.8L795.3 608.5L793.5 607.1L791.2 607.6Z",
+          "path": "M793 649L788.3 658.9L790.7 673L795.1 672.4L793.6 659.6L798.4 651.9Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
-        { "path": "M547 651L843 651L843 654L547 654Z", "fill": "trim" },
-        { "at": [695, 695], "text": "A father arrives", "size": 25, "italic": false },
-        { "at": [695, 730], "text": "His sons meet in the hall.", "size": 21, "italic": true }
+        {
+          "path": "M790.2 672.7L791.2 674.8L793.5 675.3L795.3 673.8L795.3 671.5L793.5 670.1L791.2 670.6Z",
+          "fill": "card",
+          "stroke": "pen",
+          "weight": 1.2
+        },
+        { "path": "M547 714L843 714L843 717L547 717Z", "fill": "trim" },
+        { "at": [695, 749], "text": "A father arrives", "size": 23, "italic": false },
+        { "at": [695, 777], "text": "His sons meet in the hall.", "size": 19, "italic": true }
       ]
     },
     {
       "name": "An objection",
       "locator": "Ch. 41 · L10045–10056",
       "note": "Li Kui cries out after Gongsun Sheng has gone. He wants the same chance for his mother.",
-      "refs": [0],
+      "refs": [0, 4],
       "marks": [
         {
-          "path": "M1190.3 578.2L1203.8 579.7L1217.3 581.1L1218 576.8L1204.6 574.4L1191.2 572.2Z",
+          "path": "M1190.3 641.2L1203.8 642.7L1217.3 644.1L1218 639.8L1204.6 637.4L1191.2 635.2Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M1215 579L1216 581.1L1218.2 581.6L1220.1 580.1L1220.1 577.8L1218.2 576.3L1216 576.9Z",
+          "path": "M1215 642L1216 644.1L1218.2 644.6L1220.1 643.1L1220.1 640.8L1218.2 639.3L1216 639.9Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M1192.7 587.6L1177.3 587.6L1176.4 611.6L1172.5 650L1181.2 651.3L1188.8 650L1197.5 651.3L1193.6 611.6Z",
+          "path": "M1192.7 650.6L1177.3 650.6L1176.4 674.6L1172.5 713L1181.2 714.3L1188.8 713L1197.5 714.3L1193.6 674.6Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M1187.9 571.3L1193.6 573.6L1190.6 594.8L1179.4 594.8L1176.4 573.6L1182.1 571.3Z",
+          "path": "M1187.9 634.3L1193.6 636.6L1190.6 657.8L1179.4 657.8L1176.4 636.6L1182.1 634.3Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M1186.9 565.5L1182.1 565.5L1182.1 573.2L1186.9 573.2Z",
+          "path": "M1186.9 628.5L1182.1 628.5L1182.1 636.2L1186.9 636.2Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M1177.8 561.7L1178.7 565.5L1181.2 568.3L1184.5 569.4L1187.9 568.3L1190.3 565.5L1191.2 561.7L1190.3 557.8L1187.9 555L1184.5 554L1181.2 555L1178.7 557.8Z",
+          "path": "M1177.8 624.7L1178.7 628.5L1181.2 631.3L1184.5 632.4L1187.9 631.3L1190.3 628.5L1191.2 624.7L1190.3 620.8L1187.9 618L1184.5 617L1181.2 618L1178.7 620.8Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M1179.7 555.9L1184.5 552.1L1191.2 555L1193.2 563.6L1190.3 567.4L1188.4 560.7L1183.6 558.8Z",
+          "path": "M1179.7 618.9L1184.5 615.1L1191.2 618L1193.2 626.6L1190.3 630.4L1188.4 623.7L1183.6 621.8Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M1178.8 572.2L1165.4 574.4L1152 576.8L1152.7 581.1L1166.2 579.7L1179.7 578.2Z",
+          "path": "M1178.8 635.2L1165.4 637.4L1152 639.8L1152.7 644.1L1166.2 642.7L1179.7 641.2Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
         {
-          "path": "M1149.7 579L1150.7 581.1L1153 581.6L1154.8 580.1L1154.8 577.8L1153 576.3L1150.7 576.9Z",
+          "path": "M1149.7 642L1150.7 644.1L1153 644.6L1154.8 643.1L1154.8 640.8L1153 639.3L1150.7 639.9Z",
           "fill": "card",
           "stroke": "pen",
           "weight": 1.2
         },
-        { "path": "M1036 651L1332 651L1332 654L1036 654Z", "fill": "trim" },
-        { "at": [1184, 695], "text": "A son protests", "size": 25, "italic": false },
-        { "at": [1184, 730], "text": "Why leave his mother behind?", "size": 21, "italic": true }
+        { "path": "M1036 714L1332 714L1332 717L1036 717Z", "fill": "trim" },
+        { "at": [1184, 749], "text": "A son protests", "size": 23, "italic": false },
+        { "at": [1184, 777], "text": "Why leave his mother behind?", "size": 19, "italic": true }
       ]
     },
     {
       "name": "The oath",
       "locator": "Ch. 70 · L16884–16905",
       "note": "Song leads the oath of the 108. Their appeal to Heaven and Earth creates a new way of speaking about family.",
-      "refs": [0],
+      "refs": [0, 12],
       "marks": [
-        { "path": "M76 779L1324 779L1324 781L76 781Z", "fill": "trim" },
-        { "at": [700, 834], "text": "On the mountain, Song leads the oath", "size": 35, "italic": false },
+        { "path": "M76 807L1324 807L1324 809L76 809Z", "fill": "trim" },
+        { "at": [700, 852], "text": "On the mountain, Song leads the oath", "size": 31, "italic": false },
         {
-          "at": [700, 885],
+          "at": [700, 899],
           "text": "They take the stars as brothers and Heaven and Earth as parents.",
-          "size": 27,
+          "size": 24,
           "italic": true
         }
       ]
@@ -393,7 +685,12 @@
   ],
   "houses": [
     { "id": "gongsun", "name": "Gongsun", "color": "#206658" },
+    { "id": "lei", "name": "Lei", "color": "#545085" },
+    { "id": "bai", "name": "Bai", "color": "#875129" },
     { "id": "song", "name": "Song", "color": "#97382c" },
-    { "id": "li", "name": "Li", "color": "#2d6486" }
+    { "id": "li", "name": "Li", "color": "#2d6486" },
+    { "id": "zhu", "name": "Zhu", "color": "#6f485e" },
+    { "id": "hu", "name": "Hu", "color": "#955807" },
+    { "id": "wang", "name": "Wang", "color": "#596b35" }
   ]
 }

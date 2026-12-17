@@ -17,7 +17,7 @@ test("Under Heaven · the forts alternate, the two repairs stay", () => {
   assert.deepEqual(east.stops, ["Iron Gate", "Ravine", "Tai’s cabin"]);
   assert.match(visits["tagur/chimney"].note, /stone chimney/);
   assert.match(visits["kitai/planks"].note, /Kitan soldiers have laid the flooring/);
-  assert.deepEqual(friends.stops, east.stops);
+  assert.deepEqual(friends.stops, ["Xinan", "Willow Inn", "Shen estate", "Orchard", "Western track", ...east.stops]);
   assert.notEqual(friends.time, east.time);
   assert.deepEqual([ice.stops.at(-1), boat.stops.at(-1)], ["Island", "Open water"]);
   assert.match(visits["boat/offering"].note, /weather permits/);
@@ -30,7 +30,10 @@ test("Under Heaven · the passes open onto the lake from the east and south", ()
   const spans = (line, left, right) => line.some(([x]) => x < left) && line.some(([x]) => x > right);
   assert.ok(ridges.some(line => spans(line, cabin, cabin) && line.every(([, y]) => y < home)));
   // The eastern track lies between cliffs. The Wai River belongs to the distant estate.
-  assert.equal(rivers.length, 0);
+  assert.equal(rivers.length, 2);
+  assert.ok(rivers.every(river => river.every(([x]) => x > gate)));
+  const [estate] = lake.places.settlements["Shen estate"];
+  assert.ok(spans(rivers[0], estate, estate));
   for (const side of [-1, 1]) {
     assert.ok(ridges.some(line => spans(line, east, gate) && line.every(([, y]) => (y - floor) * side > 0)));
     assert.ok(ridges.some(line => line.every(([x, y]) => (x - south) * side > 0 && y > shore) &&
@@ -66,10 +69,53 @@ test("Under Heaven · the princess belongs to two courts and sends a grant", () 
   assert.match(letter.geography.sources[marks.terms.refs[0]], /penguinrandomhouse/);
 });
 
+test("Under Heaven · two roads west and two armies at Teng Pass", () => {
+  const names = Object.fromEntries(routes.map(r => [r.name, r.stops]));
+  assert.deepEqual(names["Spring Rain"], ["Xinan", "Silk farm", "Chenyao", "Kanshu Corridor", "Desert crossing", "Sardia"]);
+  assert.deepEqual(names["The lost letter"], ["Sardia", "Jade Gate", "Ambush"]);
+  assert.ok(!names["Chou Yan and Wan-si"].includes("Jade Gate"));
+  assert.deepEqual(names["Li-Mei and Meshag"].slice(-3), ["Stone Drum", "Teng Pass", "Shen estate"]);
+  assert.deepEqual(names["Xu Bihai’s army"], ["Teng Pass", "Battlefield", "Teng Pass"]);
+});
+
+test("Under Heaven · the rebellion, two deaths and the last scene at the lake", () => {
+  const { links, events: scenes } = time.geography;
+  const joins = (a, b, kind) => links.some(l => l.from === a && l.to === b && l.kind === kind);
+  assert.ok(joins("defeat", "escape", "causal"));
+  assert.ok(joins("chronicles", "mutiny", "retrograde"));
+  assert.ok(joins("heirs", "hunt", "convergence"));
+  assert.match(events.message.note, /contact in Chenyao.*Xin Lun/);
+  assert.equal(scenes.at(-1).id, "silence");
+  assert.match(events.silence.locator, /^Epilogue/);
+  assert.match(events.silence.note, /unnamed/);
+});
+
+test("Under Heaven · long journeys establish a household and transfer the horses", () => {
+  const { unions, edges } = kin.geography;
+  assert.deepEqual(unions.find(u => u.partners.join("/") === "rain/ssu").children, ["child"]);
+  assert.ok(unions.some(u => u.partners.join("/") === "tai/song"));
+  assert.ok(edges.some(e => e.from === "meshag" && e.to === "wolf" && e.dotted && e.certainty === "inferred"));
+  assert.match(marks.seal.note, /princess’s name/);
+  assert.match(marks.receipt.note, /nearly 250.*three for Bytsan/);
+  assert.match(events.receipt.note, /Seven come back/);
+});
+
+const linkedSources = [
+  "https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/",
+  "https://www.penguinrandomhouse.com/books/304315/under-heaven-by-guy-gavriel-kay/",
+  "https://www.everand.com/book/768304655/Under-Heaven",
+  "https://cdn.img-gorod.ru/nomenclature/23/564/2356423.pdf",
+];
+function checkSource(source) {
+  if (linkedSources.includes(source)) assert.match(source, /^https:\/\//);
+  else assert.match(source, /^Guy Gavriel Kay, Поднебесная \(Under Heaven\), trans\. N\. Ibragimova and K\. Torshina, AST, 2013 · (?:[IVX]+(?:–[IVX]+)?|Epilogue) · .+ · checked in an unofficial transcription of the Russian translation$/u);
+}
+
 test("Under Heaven · each scene opens a cited reading within the plate limit", () => {
   const reader = loadReader();
   for (const visit of Object.values(visits)) {
     assert.ok(visit.note && visit.locator && visit.refs.length);
+    for (const ref of visit.refs) checkSource(lake.geography.sources[ref]);
     for (const { hash } of visit.links) {
       const { worldId, params } = reader.parseHashRoute(hash);
       const target = [time, letter].find(w => w.id === worldId);
@@ -80,10 +126,14 @@ test("Under Heaven · each scene opens a cited reading within the plate limit", 
   for (const w of [lake, time, kin, letter]) {
     assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w), w.id);
     const g = w.geography;
+    const links = w === lake ? [0, 2, 3] : w === letter ? [0, 1, 2] : [0, 2];
+    assert.deepEqual(g.sources.slice(0, links.length), links.map(i => linkedSources[i]));
+    assert.deepEqual(w.books[0].sources, g.sources);
+    for (const source of g.sources) checkSource(source);
     for (const entry of [...g.events || [], ...g.links || [], ...g.nodes || [], ...g.vignettes || [],
       ...(g.spec || []).filter(m => m.id)]) {
       assert.ok(entry.note && entry.locator && entry.refs.length, entry.name);
-      for (const ref of entry.refs) assert.match(g.sources[ref], /^https:\/\//);
+      for (const ref of entry.refs) checkSource(g.sources[ref]);
       if (["timeline", "diagram"].includes(g.chart)) assert.deepEqual(entry.books, ["Under Heaven"]);
     }
   }

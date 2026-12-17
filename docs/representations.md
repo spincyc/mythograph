@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,584 events and 1212 links each have a locator and at least one source. The 77 genealogies have 1953 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4530 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 5,718 events and 1232 links each have a locator and at least one source. The 77 genealogies have 2014 cards and 659 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4537 indexed stops.
 
 <!-- /guide -->
 
@@ -191,15 +191,15 @@ The last column preserves additional visual questions for each work. Empty cells
 | Terra Ignota | [chronicle · 15](../data/terra-ignota-timeline/geography.json) | [14 / 2 / 10](../data/terra-ignota-kin/geography.json) | [board · Within reach](../data/terra-ignota-witnesses/map.json) | — |
 | The Last Light of the Sun | [chronicle · 20](../data/the-last-light-of-the-sun-timeline/geography.json) | [6 / 0 / 5](../data/the-last-light-of-the-sun-kin/geography.json) | [board · First struck, first dead](../data/the-last-light-of-the-sun-claim/map.json) | — |
 | The Lions of Al-Rassan | [warp · narrative · 53](../data/the-lions-of-al-rassan-timeline/geography.json) | [32 / 7 / 16](../data/the-lions-of-al-rassan-kin/geography.json) | [board · Garcia’s defence](../data/the-lions-of-al-rassan-testimony/map.json) | — |
-| Romance of the Three Kingdoms | [chronicle · 36](../data/three-kingdoms-timeline/geography.json) | [18 / 0 / 16](../data/three-kingdoms-kin/geography.json) | [board · Two claims to Han](../data/three-kingdoms/map.json) | — |
+| Romance of the Three Kingdoms | [chronicle · 73](../data/three-kingdoms-timeline/geography.json) | [40 / 7 / 28](../data/three-kingdoms-kin/geography.json) | [board · Two claims to Han](../data/three-kingdoms/map.json) | — |
 | History of the Peloponnesian War | [chronicle · 48](../data/thucydides-timeline/geography.json) | — | [itinerary · The road out of Syracuse](../data/thucydides-itinerary/map.json) | — |
 | Tigana | [chronicle · 21](../data/tigana-timeline/geography.json) | [8 / 0 / 5](../data/tigana-kin/geography.json) | [board · The name on their faces](../data/tigana-faces/map.json) | — |
 | Tom Jones | [chronicle · 18](../data/tom-jones-timeline/geography.json) | — | [itinerary · Two hours ahead](../data/tom-jones-itinerary/map.json) | — |
 | House of Open Wounds | [chronicle · 19](../data/tyrant-philosophers-tent-timeline/geography.json) | — | [board · Three silences](../data/tyrant-philosophers-tent-voices/map.json) | — |
 | City of Last Chances | [chronicle · 19](../data/tyrant-philosophers-timeline/geography.json) | — | [board · A priest’s blessing](../data/tyrant-philosophers-gift/map.json) | — |
-| Under Heaven | [chronicle · 18](../data/under-heaven-timeline/geography.json) | [8 / 1 / 6](../data/under-heaven-kin/geography.json) | [board · The gift on paper](../data/under-heaven-letter/map.json) | — |
+| Under Heaven | [chronicle · 72](../data/under-heaven-timeline/geography.json) | [34 / 9 / 19](../data/under-heaven-kin/geography.json) | [board · The gift on paper](../data/under-heaven-letter/map.json) | — |
 | The War of the Worlds | [braid · 15](../data/war-worlds-timeline/geography.json) | — | [itinerary · Two houses, two waits](../data/war-worlds-itinerary/map.json) | — |
-| Water Margin | [chronicle · 29](../data/water-margin-timeline/geography.json) | [8 / 0 / 5](../data/water-margin-kin/geography.json) | [board · Chair and stone](../data/water-margin/map.json) | — |
+| Water Margin | [chronicle · 72](../data/water-margin-timeline/geography.json) | [21 / 1 / 15](../data/water-margin-kin/geography.json) | [board · Chair and stone](../data/water-margin/map.json) | — |
 | Winesburg, Ohio | [warp · narrative · 15](../data/winesburg-timeline/geography.json) | — | [board · The bleeding fist](../data/winesburg/map.json) | — |
 | Written on the Dark | [braid · 57](../data/written-on-the-dark-timeline/geography.json) | [33 / 4 / 26](../data/written-on-the-dark-kin/geography.json) | [board · After the laugh](../data/written-on-the-dark-score/map.json) | — |
 | Ysabel | [chronicle · 19](../data/ysabel-timeline/geography.json) | [6 / 0 / 6](../data/ysabel-kin/geography.json) | [board · What a year costs](../data/ysabel/map.json) | — |

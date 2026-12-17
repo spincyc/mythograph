@@ -176,6 +176,20 @@ test("the map index partitions every spatial record, preserving stop order, sour
   assert.deepEqual(way.stops.slice(0, 2), ["Karakarang", "Rutu Jelba"]);
 });
 
+test("the embassy leaves Jiangxia while Guan Yu defends Xiakou", () => {
+  const dossier = require("../research/expansion-v2/three-kingdoms.json");
+  const { aid } = book("romance-of-the-three-kingdoms");
+  const places = new Map(dossier.gazetteer.map(p => [p.id, p.name]));
+  const refuge = dossier.timeline.events.find(e => e.id === "refuge");
+  const mission = dossier.topology.find(r => r.relation === "mission");
+  assert.equal(places.get(refuge.place), "Jiangxia");
+  assert.equal(mission.start, refuge.place);
+  assert.equal(places.get(mission.end), "Chaisang");
+  assert.ok(aid.places.some(([site, , note]) => site === "Xiakou" && note.includes("Guan Yu")));
+  assert.ok(aid.routes.some(([who, from, to]) =>
+    who === "Zhuge Liang" && from === places.get(mission.start) && to === places.get(mission.end)));
+});
+
 test("Les Misérables keeps its reading on its own and indexes all five parts with the map", () => {
   const { volumePlates } = require("../tools/volume-plates");
   const work = works.entries.find(w => w.id === "les-miserables");

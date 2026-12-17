@@ -301,15 +301,15 @@ Checks [1](../../research/verification-v6/kay.md#under-heaven-1), [2](../../rese
 
 **How can two rival forts share the upkeep of Shen Tai’s cabin without ever calling together?**
 
-In chapters I and II the Kitan supply flooring, the Tagurans repair the chimney and Tai receives a letter promising 250 horses. The publisher specifies personal collection.
+The Kitan supply flooring and the Tagurans repair the chimney. In chapter I Tai breaks the lion seal and reads the grant of 250 horses. Chapter II opens with the letter already in his hands.
 
-**Records** · Link each supply visit to a fort, direction and lunar phase. Record lasting repairs by contributor and distinguish the princess’s grant, its letter and eventual collection date, still unknown.
+**Records** · Link each supply visit to a fort, direction and lunar phase. Record lasting repairs by contributor. Keep the princess’s grant distinct from the visit to collect the horses. The letter gives no date for that journey.
 
 **Design** · Draw the cabin in section at Kuala Nor. Label floorboards and chimney by donor. A southern arrow marks Tagur’s full moon visit and an eastern arrow marks Iron Gate’s call the morning after new moon. Switch phases to change the approaching party while both repairs remain. Open the letter beside the cabin to inspect the grant.
 
 **Try it** · The grant shows 250 Sardians. None appear in the shed built for Tai’s own horse.
 
-**Encounters and relationships** · Pair dawn and dusk across seasons at Kuala Nor. In chapter I nesting birds including wild geese and cranes wake Tai in spring and summer, while ghosts cry after sunset year round. Winter silence at dawn tells us what Tai hears and leaves migration routes unknown. [Everand · Under Heaven chapter I opening · novel preview](https://www.everand.com/book/768304655/Under-Heaven)
+**Encounters and relationships** · Pair dawn and dusk across seasons at Kuala Nor. In chapter I nesting birds including wild geese and cranes wake Tai in spring and summer, while ghosts cry after sunset year round. Winter silence at dawn tells us what Tai hears and leaves migration routes unknown. [Everand · Under Heaven, chapter I from the dawn birds to the red seal · Penguin preview](https://www.everand.com/book/768304655/Under-Heaven)
 
 <a id="written-on-the-dark"></a>
 <a id="reading-401"></a>

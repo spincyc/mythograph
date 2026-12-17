@@ -1,12 +1,34 @@
 {
   "title": "Romance of the Three Kingdoms",
   "sources": ["https://www.gutenberg.org/cache/epub/23950/pg23950.txt"],
-  "limits": "Curves join the named ends of journeys. The roads, distances travelled and sites of the terraces remain open. The city marks and mourning scenes are imagined.",
+  "limits": "Curves join selected episodes across intervening journeys. The Jing pin groups Jiangling and Jingzhou for orientation. Chapter 51 distinguishes their strongholds. The roads show broad corridors. The terraces, camps and individual tracks remain unplaced. Modern references for Chang’an, Xu, Jianye and Nanxu are Xi’an, Xuchang, Nanjing and Zhenjiang. Fu and Jiameng use Mianyang and Guangyuan. Baidicheng, Xiaoting and Chaisang use Fengjie, Yichang and Jiujiang.",
   "routes": [
     {
       "name": "The court at Xu",
-      "stops": ["Luoyang", "Xu"],
+      "stops": ["Luoyang", "Chang’an", "Luoyang", "Xu"],
       "visits": [
+        {
+          "id": "court/burning",
+          "place": "Luoyang",
+          "label": "A capital emptied",
+          "locator": "Chapter 6 · Dong Zhuo’s order",
+          "note": "People are driven out before the palaces burn. Dong Zhuo takes the emperor and the palace women west.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=capital" }
+          ]
+        },
+        {
+          "id": "court/ambush",
+          "place": "Chang’an",
+          "label": "The court survives its captor",
+          "locator": "Chapter 9 · Lü Bu draws his weapon",
+          "note": "Dong Zhuo dies on his way into court. His former officers bring the fight back to Chang’an.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=chang-an" }
+          ]
+        },
         {
           "id": "court/return",
           "place": "Luoyang",
@@ -30,10 +52,10 @@
           ]
         }
       ],
-      "note": "After the flight west in chapter 6, Xian has come back to Luoyang. Follow only the later move from there to Xu.",
+      "note": "Xian’s court goes west under compulsion, returns to a ruined capital, then moves again at Cao Cao’s urging. The long return includes the flight through Hongnong and Anyi in chapter 13.",
       "refs": [0],
       "major": true,
-      "time": "Chapter 14",
+      "time": "Chapters 6–14",
       "tint": "#615288"
     },
     {
@@ -82,8 +104,30 @@
     },
     {
       "name": "The chancellor returns",
-      "stops": ["Wuzhang plains", "Chengdu"],
+      "stops": ["Chengdu", "Hanzhong", "Wuzhang plains", "Chengdu"],
       "visits": [
+        {
+          "id": "coffin/memorial",
+          "place": "Chengdu",
+          "label": "The northern expedition",
+          "locator": "Chapter 91 · the memorial before departure",
+          "note": "Having returned from the south, Zhuge Liang urges Liu Shan to listen to good counsel while he takes the army north.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=memorial" }
+          ]
+        },
+        {
+          "id": "coffin/base",
+          "place": "Hanzhong",
+          "label": "A base for repeated attacks",
+          "locator": "Chapters 91 and 96 · army at Hanzhong",
+          "note": "The army assembles here. When it returns after the loss at Jieting, the chancellor takes responsibility for choosing Ma Su. Further campaigns separate this return from Wuzhang.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=jieting" }
+          ]
+        },
         {
           "id": "coffin/camp",
           "place": "Wuzhang plains",
@@ -110,7 +154,7 @@
       "note": "The army delays its mourning until the withdrawal has begun. Liu Shan later goes out from Chengdu to meet Zhuge Liang’s coffin.",
       "refs": [0],
       "major": true,
-      "time": "Chapters 104–105",
+      "time": "Chapters 91–105",
       "tint": "#146359"
     },
     {
@@ -136,6 +180,7 @@
           "note": "Sima Zhao gives Liu Shan a title and a residence. Wei has yet to yield the throne to Jin.",
           "refs": [0],
           "links": [
+            { "label": "The feast at Luoyang", "hash": "#three-kingdoms-timeline?event=anle" },
             { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=jin" }
           ]
         }
@@ -178,6 +223,435 @@
       "major": true,
       "time": "Chapter 120",
       "tint": "#855319"
+    },
+    {
+      "name": "Liu Bei escapes Cao Cao",
+      "stops": ["Xu", "Xuzhou", "Xiangyang"],
+      "visits": [
+        {
+          "id": "uncle/kin",
+          "place": "Xu",
+          "label": "The family record",
+          "locator": "Chapter 20 · Xian consults the genealogy",
+          "note": "Xian recognises an uncle. Cao Cao tells his advisers he can keep the man under control so long as he stays at Xu.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=uncle" }
+          ]
+        },
+        {
+          "id": "uncle/command",
+          "place": "Xuzhou",
+          "label": "Command at a distance",
+          "locator": "Chapter 21 · the mission against Yuan Shu",
+          "note": "Che Zhou receives Liu Bei. After the threat from Yuan Shu passes, Liu Bei sends Cao Cao’s officers back and keeps the troops.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=escape" }
+          ]
+        },
+        {
+          "id": "uncle/feast",
+          "place": "Xiangyang",
+          "label": "An invitation to preside",
+          "locator": "Chapter 34 · the feast at Xiangyang",
+          "note": "Long after losing his northern position and taking refuge with Liu Biao, Liu Bei rides here from Xinye. A warning sends him out through the west gate.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=banquet" }
+          ]
+        }
+      ],
+      "note": "Cao Cao wants the emperor’s newly acknowledged kinsman under his eye. First an expedition, then a series of reverses and changes of patron take Liu Bei out of reach.",
+      "refs": [0],
+      "major": true,
+      "time": "Chapters 20–34",
+      "tint": "#146359"
+    },
+    {
+      "name": "Cao Cao comes south",
+      "stops": ["Xu", "Xiangyang", "Jing region", "Xu"],
+      "visits": [
+        {
+          "id": "southern/forces",
+          "place": "Xu",
+          "label": "The southern levy",
+          "locator": "Chapter 40 · after Xiahou Dun’s defeat",
+          "note": "Cao Cao summons forces for the expedition and leaves Xun Yu and others to guard Xu.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=muster" }
+          ]
+        },
+        {
+          "id": "southern/welcome",
+          "place": "Xiangyang",
+          "label": "Outside the walls",
+          "locator": "Chapter 41 · after Liu Bei has turned away",
+          "note": "Liu Bei has turned away to spare the civilians. Cao Cao now takes his station outside the same city and receives its welcome.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=flight" }
+          ]
+        },
+        {
+          "id": "southern/store",
+          "place": "Jing region",
+          "label": "The race for Jiangling",
+          "locator": "Chapter 42 · Deng Yi and Liu Xian come out",
+          "note": "Cao Cao hurries on for fear Liu Bei will arrive by water. The officials surrender. After the river defeat he finds shelter in Nanjun in chapter 50.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=jiangling" }
+          ]
+        },
+        {
+          "id": "southern/orders",
+          "place": "Xu",
+          "label": "Cao Ren stays behind",
+          "locator": "Chapter 50 · instructions for Nanjun",
+          "note": "Cao Cao leaves a sealed plan with Cao Ren and rides back to Xu with the officials who had yielded Jing.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=mercy" }
+          ]
+        }
+      ],
+      "note": "An army that takes one city after another cannot hold the river. The Jing pin covers Jiangling here. The last curve resumes after the flight from Red Cliffs.",
+      "refs": [0],
+      "major": true,
+      "time": "Chapters 40–50",
+      "tint": "#a3332a"
+    },
+    {
+      "name": "Guan Yu’s charge",
+      "stops": ["Jing region", "Changsha", "Jing region", "Xiangyang"],
+      "visits": [
+        {
+          "id": "guan/relief",
+          "place": "Jing region",
+          "label": "Change of guard",
+          "locator": "Chapter 53 · Zhang Fei is sent overnight",
+          "note": "Zhang Fei takes the watch in Jing so that Guan Yu can lead the attack on Changsha.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=changsha" }
+          ]
+        },
+        {
+          "id": "guan/duel",
+          "place": "Changsha",
+          "label": "An arrow and a debt",
+          "locator": "Chapter 53 · Huang Zhong aims at the plume",
+          "note": "Guan Yu once allowed his opponent to remount. The return of that mercy costs Huang Zhong the trust of the governor.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=changsha" }
+          ]
+        },
+        {
+          "id": "guan/trust",
+          "place": "Jing region",
+          "label": "Eight words to remember",
+          "locator": "Chapter 63 · Zhuge Liang leaves Jing",
+          "note": "Guan Yu accepts a double responsibility. Hold off Cao Cao and stay on terms with Sun Quan.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=charge" }
+          ]
+        },
+        {
+          "id": "guan/advance",
+          "place": "Xiangyang",
+          "label": "The way to Fan",
+          "locator": "Chapter 73 · Cao Ren falls back",
+          "note": "Guan Yu rewards his soldiers and reassures the townspeople. Wang Fu asks who will guard the country behind him.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=xiangyang" }
+          ]
+        }
+      ],
+      "note": "First relieved of the guard in Jing for a southern campaign, Guan Yu later takes responsibility for holding it. His next great advance is north.",
+      "refs": [0],
+      "major": true,
+      "time": "Chapters 53–73",
+      "tint": "#146359"
+    },
+    {
+      "name": "Sun Quan’s command",
+      "stops": ["Chaisang", "Hefei", "Nanxu"],
+      "visits": [
+        {
+          "id": "eastern/council",
+          "place": "Chaisang",
+          "label": "Before the alliance",
+          "locator": "Chapters 42–44 · the council in the east",
+          "note": "From Chaisang Sun Quan sends Lu Su to Liu Bei. He eventually gives Zhou Yu command against Cao Cao.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=pledge" }
+          ]
+        },
+        {
+          "id": "eastern/siege",
+          "place": "Hefei",
+          "label": "A gate that will not open",
+          "locator": "Chapter 53 · the failed inside plot",
+          "note": "The plan depends on men inside Hefei. Zhang Liao learns of it and turns the opening of the gates into an ambush.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=hefei" }
+          ]
+        },
+        {
+          "id": "eastern/retreat",
+          "place": "Nanxu",
+          "label": "A costly return",
+          "locator": "Chapter 53 · Zhang Zhao advises withdrawal",
+          "note": "Sun Quan withdraws by boat. The wounded Taishi Ci dies and Sun Quan orders his burial beneath Beigu Hill.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=hefei" }
+          ]
+        }
+      ],
+      "note": "The ruler who agrees to resist Cao Cao at Chaisang later has to decide when to stop fighting at Hefei.",
+      "refs": [0],
+      "major": true,
+      "time": "Chapters 42–53",
+      "tint": "#855319"
+    },
+    {
+      "name": "Lu Su carries a pledge",
+      "stops": ["Jing region", "Chaisang", "Nanxu"],
+      "visits": [
+        {
+          "id": "bargain/claim",
+          "place": "Jing region",
+          "label": "Condolences for Liu Qi",
+          "locator": "Chapter 54 · the question over wine",
+          "note": "Lu Su reminds his hosts that they promised to return Jing after Liu Qi died. Zhuge Liang persuades him to sign a fresh undertaking.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=wedding" }
+          ]
+        },
+        {
+          "id": "bargain/letter",
+          "place": "Chaisang",
+          "label": "Zhou Yu proposes a trap",
+          "locator": "Chapter 54 · Zhou Yu reads the paper",
+          "note": "The commander expects little from a pledge. He wants to use a wedding to get Liu Bei into his power.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=wedding" }
+          ]
+        },
+        {
+          "id": "bargain/proposal",
+          "place": "Nanxu",
+          "label": "A letter for Sun Quan",
+          "locator": "Chapter 54 · Lu Su makes his report",
+          "note": "Lu Su first reports the loan of Jing. He then presents the alternative in Zhou Yu’s letter.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=wedding" }
+          ]
+        }
+      ],
+      "note": "Lu Su hopes to bring back the province of Jing. Instead he brings a written promise to return it later and then a proposal for a marriage.",
+      "refs": [0],
+      "major": true,
+      "time": "Chapter 54",
+      "tint": "#615288"
+    },
+    {
+      "name": "A bride leaves the east",
+      "stops": ["Jing region", "Nanxu", "Chaisang", "Jing region"],
+      "visits": [
+        {
+          "id": "bride/boats",
+          "place": "Jing region",
+          "label": "A reluctant bridegroom",
+          "locator": "Chapter 54 · ten boats",
+          "note": "Liu Bei leaves Zhuge Liang in charge of Jing. Zhao Yun travels with him carrying three instructions to open in turn.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=wedding" }
+          ]
+        },
+        {
+          "id": "bride/union",
+          "place": "Nanxu",
+          "label": "A public wedding",
+          "locator": "Chapters 54–55 · the match becomes known",
+          "note": "The escort buys wedding provisions in town. Once the marriage is real, Zhou Yu tries to keep Liu Bei in comfort far from Jing.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=wedding" }
+          ]
+        },
+        {
+          "id": "bride/pursuit",
+          "place": "Chaisang",
+          "label": "The pursuers catch up",
+          "locator": "Chapter 55 · the edge of Chaisang",
+          "note": "Near the boundary, dust betrays the pursuit. Sun Quan’s sister faces down the men sent to fetch the couple back.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=wedding" }
+          ]
+        },
+        {
+          "id": "bride/home",
+          "place": "Jing region",
+          "label": "The claim persists",
+          "locator": "Chapter 56 · Lu Su returns",
+          "note": "Liu Bei and Zhuge Liang are again in Jing, storing grain and training troops when Lu Su comes to demand the place once more.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=wedding" }
+          ]
+        }
+      ],
+      "note": "The same marriage that was meant to detain Liu Bei provides the means of escape. His bride can command men sent by her brother.",
+      "refs": [0],
+      "major": true,
+      "time": "Chapters 54–56",
+      "tint": "#923767"
+    },
+    {
+      "name": "Liu Bei enters Yi",
+      "stops": ["Jing region", "Fu", "Jiameng", "Fu", "Chengdu"],
+      "visits": [
+        {
+          "id": "guest/invited",
+          "place": "Jing region",
+          "label": "A request from the west",
+          "locator": "Chapter 60 · Fa Zheng visits Liu Bei",
+          "note": "Liu Zhang asks for help against Zhang Lu. Liu Bei must arrange for the defence of Jing before he can accept.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=invitation" }
+          ]
+        },
+        {
+          "id": "guest/welcome",
+          "place": "Fu",
+          "label": "The two Lius meet",
+          "locator": "Chapters 60–61 · banquet at Fu",
+          "note": "Both armies camp along the Fu River. Liu Bei meets his host in the city but refuses the suggestion that he have Liu Zhang killed.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=invitation" }
+          ]
+        },
+        {
+          "id": "guest/garrison",
+          "place": "Jiameng",
+          "label": "The northern guard",
+          "locator": "Chapter 61 · orders at Jiameng Pass",
+          "note": "Sent to face the threat from Hanzhong, Liu Bei instead wins over the local people and keeps his soldiers under strict discipline.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=invitation" }
+          ]
+        },
+        {
+          "id": "guest/return",
+          "place": "Fu",
+          "label": "An ally turns on his host",
+          "locator": "Chapter 62 · the pretended farewell",
+          "note": "Liu Bei uses his announced return to Jing to disarm the guardians of the pass. He is back in Fu when fresh reports come to him.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=ambush" }
+          ]
+        },
+        {
+          "id": "guest/seal",
+          "place": "Chengdu",
+          "label": "A host gives way",
+          "locator": "Chapter 65 · Liu Zhang hands over the records",
+          "note": "The two men ride into the city together after the surrender. It is Liu Bei who now sits in the hall and makes appointments.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=province" }
+          ]
+        }
+      ],
+      "note": "Read the two visits to Fu together. The invited defender goes north on his host’s behalf and comes back with an army of his own.",
+      "refs": [0],
+      "major": true,
+      "time": "Chapters 60–65",
+      "tint": "#146359"
+    },
+    {
+      "name": "The emperor’s last expedition",
+      "stops": ["Chengdu", "Baidicheng", "Xiaoting", "Baidicheng", "Chengdu"],
+      "visits": [
+        {
+          "id": "last/resolve",
+          "place": "Chengdu",
+          "label": "War for Guan Yu",
+          "locator": "Chapter 81 · objections to the campaign",
+          "note": "The new emperor rejects advice to make Wei his first enemy. His army will march east to avenge Guan Yu.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=revenge" }
+          ]
+        },
+        {
+          "id": "last/forward",
+          "place": "Baidicheng",
+          "label": "With the advance guard ahead",
+          "locator": "Chapter 82 · arrival at Kui Pass",
+          "note": "Liu Bei takes up quarters in Baidicheng. The leading forces have already moved on.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=revenge" }
+          ]
+        },
+        {
+          "id": "last/fire",
+          "place": "Xiaoting",
+          "label": "Camps on fire",
+          "locator": "Chapter 84 · Lu Xun’s attack",
+          "note": "Liu Bei sends his sailors downstream at Xiaoting. Lu Xun’s fire attack destroys the line of camps. The pin gives the district, leaving the individual camps open.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=xiaoting" }
+          ]
+        },
+        {
+          "id": "last/refuge",
+          "place": "Baidicheng",
+          "label": "A palace in a lodging house",
+          "locator": "Chapters 84–85 · retreat and last illness",
+          "note": "Zhao Yun helps the emperor escape. Liu Bei will not face his ministers in Chengdu. He turns the station into Yong’an Palace and summons Zhuge Liang.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=heir" }
+          ]
+        },
+        {
+          "id": "last/home",
+          "place": "Chengdu",
+          "label": "The son meets the coffin",
+          "locator": "Chapter 85 · the return and the will",
+          "note": "Zhuge Liang leads the funeral party. Liu Shan comes outside the city to meet his father’s coffin. The will is read after the rites.",
+          "refs": [0],
+          "links": [
+            { "label": "In reading order", "hash": "#three-kingdoms-timeline?event=heir" }
+          ]
+        }
+      ],
+      "note": "The same stop at Baidicheng marks an advance and a refuge. The final leg follows the emperor’s coffin, the first one Liu Shan goes out to meet.",
+      "refs": [0],
+      "major": true,
+      "time": "Chapters 81–85",
+      "tint": "#923767"
     }
   ]
 }
