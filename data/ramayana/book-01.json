@@ -3,9 +3,15 @@
   "sources": [
     "https://www.gutenberg.org/cache/epub/24869/pg24869.txt",
     "https://www.valmikiramayan.net/utf8/yuddha/sarga123/yuddhaitrans123.htm",
-    "https://indology.info/bombay/ramayana/text/UD/Ram06.txt"
+    "https://indology.info/bombay/ramayana/text/UD/Ram06.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram07.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram01.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram02.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram03.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram04.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram05.txt"
   ],
-  "limits": "The coast, rivers, ridges, bearings and spacing are schematic. The bend stands for the halt, with the car enlarged and its shape, colours and sample of passengers imagined. Each circle marks a sighting. The two passages give no basis for a family tree of manuscripts.",
+  "limits": "The coast, rivers, ridges, bearings and spacing are schematic. The bend stands for the halt, with the car enlarged and its shape, colours and sample of passengers imagined. Each open circle marks a sighting. The other symbols trace earlier and later journeys. The dashed road marks Bharata’s preparations in II.LXXX. Passage bends connect selected episodes with intervening stops omitted. The two passages give no basis for a family tree of manuscripts.",
   "routes": [
     {
       "name": "Sītā’s companions",
@@ -162,6 +168,676 @@
         }
       ],
       "stops": ["Kiṣkindhā", "Ṛśyamūka", "Pampā"]
+    },
+    {
+      "name": "Viśvāmitra’s pupils",
+      "tint": "#884821",
+      "refs": [0, 4],
+      "note": "The princes go out to guard a sacrifice. An invitation to a second rite brings them to Mithilā. The path selects camps from the longer journey.",
+      "visits": [
+        {
+          "id": "bow/home",
+          "place": "Ayodhyā",
+          "label": "Two sons leave",
+          "locator": "Griffith I.XX–XXIV",
+          "refs": [0],
+          "note": "Viśvāmitra asks Daśaratha for Rāma’s help against attacks on his rite. The king yields after Vasiṣṭha speaks and Lakṣmaṇa goes too.",
+          "links": []
+        },
+        {
+          "id": "bow/siddha",
+          "place": "Siddhāśrama",
+          "label": "Six days of vigilance",
+          "locator": "Griffith I.XXXI–XXXII · Smith 1.28.14–18, 1.29.23",
+          "refs": [0, 4],
+          "note": "At the Perfect Hermitage the two princes guard the sacrifice. Rāma hurls Mārīca away with a shaft. Smith names the retreat Siddhāśrama.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=guard" }
+          ]
+        },
+        {
+          "id": "bow/sona",
+          "place": "Śoṇa",
+          "label": "Stories on the bank",
+          "locator": "Griffith I.XXXIII · Smith 1.30.14–18, 1.34.1–4",
+          "refs": [0, 4],
+          "note": "Viśvāmitra takes leave of the grove. The company halts on the Śoṇa and Rāma’s curiosity about the country prompts a history of its rulers.",
+          "links": []
+        },
+        {
+          "id": "bow/mithila",
+          "place": "Mithilā",
+          "label": "A test and four weddings",
+          "locator": "Griffith I.L, LXVI–LXIX, LXXIII · Smith 1.72.17–21",
+          "refs": [0, 4],
+          "note": "Rāma breaks Janaka’s bow. Messengers fetch Daśaratha from Ayodhyā. Both royal households are present when the four brothers take their brides’ hands.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=marriages" }
+          ]
+        },
+        {
+          "id": "bow/home-return",
+          "place": "Ayodhyā",
+          "label": "Brides in the capital",
+          "locator": "Griffith I.LXXIV–LXXVII",
+          "refs": [0],
+          "note": "After a second test of Rāma’s skill with a bow on the way, Daśaratha brings the party home. The queens welcome the brides.",
+          "links": []
+        }
+      ],
+      "stops": ["Ayodhyā", "Siddhāśrama", "Śoṇa", "Mithilā", "Ayodhyā"]
+    },
+    {
+      "name": "The forest households",
+      "tint": "#674691",
+      "refs": [0, 2, 6],
+      "note": "From chariot to boat and raft. Several years of movement among forest retreats separate Citrakūṭa from Pañcavaṭī.",
+      "visits": [
+        {
+          "id": "exile/home",
+          "place": "Ayodhyā",
+          "label": "Sumantra drives out",
+          "locator": "Griffith II.XL, XLV–XLVI",
+          "refs": [0],
+          "note": "The three exiles ride in Sumantra’s chariot. When citizens follow, the first night halt by the Tamasā gives the party a chance to slip away.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=depart" }
+          ]
+        },
+        {
+          "id": "exile/guha",
+          "place": "Śṛṅgaverapura",
+          "label": "A charioteer sent back",
+          "locator": "Griffith II.L–LII · Smith 6.111.28",
+          "refs": [0, 2],
+          "note": "Guha receives the exiles beneath the iṅgudī tree. Rāma sends Sumantra back and crosses the Gaṅgā by boat. The flight later identifies the meeting place by name.",
+          "links": []
+        },
+        {
+          "id": "exile/prayaga",
+          "place": "Prayāga",
+          "label": "Where two rivers meet",
+          "locator": "Griffith II.LIV–LV",
+          "refs": [0],
+          "note": "Near the meeting of the Gaṅgā and Yamunā, Bharadvāja offers shelter. Rāma asks for somewhere more remote. The sage tells them where to build a raft.",
+          "links": []
+        },
+        {
+          "id": "exile/peak",
+          "place": "Citrakūṭa",
+          "label": "A house by the hill",
+          "locator": "Griffith II.LVI, XCV",
+          "refs": [0],
+          "note": "Lakṣmaṇa builds a cottage. Rāma points out the Mandākinī and the birds along its banks to Sītā. Later he will show her this mountain from the air.",
+          "links": []
+        },
+        {
+          "id": "exile/atri",
+          "place": "Atri’s retreat",
+          "label": "Anasūyā’s gifts",
+          "locator": "Griffith II.CXVII–CXIX · Smith 6.111.24",
+          "refs": [0, 2],
+          "note": "At Atri’s retreat Sītā receives gifts from Anasūyā and tells her the story of the bow. The exiles press on into Daṇḍaka.",
+          "links": []
+        },
+        {
+          "id": "exile/agastya",
+          "place": "Agastya’s retreat",
+          "label": "Another bow",
+          "locator": "Griffith III.XI–XIII · Smith 3.12.17–25",
+          "refs": [0, 6],
+          "note": "After their wanderings the travellers visit Agastya. He gives Rāma weapons and directs the party to a place close to the Godāvarī.",
+          "links": []
+        },
+        {
+          "id": "exile/hut",
+          "place": "Pañcavaṭī",
+          "label": "A promise of protection",
+          "locator": "Griffith III.XIV–XV · Smith 3.13.33–36",
+          "refs": [0, 6],
+          "note": "On the approach they meet Jaṭāyus, a friend of Daśaratha. He offers to guard Sītā when the brothers are away. Lakṣmaṇa builds the new home.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=hut" }
+          ]
+        }
+      ],
+      "stops": ["Ayodhyā", "Śṛṅgaverapura", "Prayāga", "Citrakūṭa", "Atri’s retreat", "Agastya’s retreat", "Pañcavaṭī"]
+    },
+    {
+      "name": "Bharata’s embassy",
+      "tint": "#9b4320",
+      "refs": [0, 5],
+      "note": "The army’s road leads to the river. On the return journey Bharata retraces the river crossings with a pair of sandals.",
+      "visits": [
+        {
+          "id": "sandals/home",
+          "place": "Ayodhyā",
+          "label": "A royal road",
+          "locator": "Griffith II.LXXIX–LXXXIII · Smith 2.74.1–13, 21",
+          "refs": [0, 5],
+          "note": "Bharata orders a road made for the expedition to fetch his brother. The men cut through trees, level the ground and prepare camps.",
+          "links": []
+        },
+        {
+          "id": "sandals/guha",
+          "place": "Śṛṅgaverapura",
+          "label": "Guha questions the army",
+          "locator": "Griffith II.LXXXIV–LXXXIX",
+          "refs": [0],
+          "note": "Guha fears an attack on Rāma. Reassured by Bharata, he shows where the exiles slept and helps the party cross the river.",
+          "links": []
+        },
+        {
+          "id": "sandals/prayaga",
+          "place": "Prayāga",
+          "label": "Hospitality for an army",
+          "locator": "Griffith II.XC–XCII · Smith 2.85.45–48, 75",
+          "refs": [0, 5],
+          "note": "Bharadvāja questions Bharata about his purpose. The hermitage provides a feast for the troops as well as their prince.",
+          "links": []
+        },
+        {
+          "id": "sandals/peak",
+          "place": "Citrakūṭa",
+          "label": "The petition fails",
+          "locator": "Griffith II.CII–CIII, CXII · Smith 2.104.21–23",
+          "refs": [0, 5],
+          "note": "Bharata brings news of their father’s death and begs Rāma to return. He has to settle for the sandals touched by Rāma’s feet.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=brother" }
+          ]
+        },
+        {
+          "id": "sandals/prayaga-return",
+          "place": "Prayāga",
+          "label": "An account for the host",
+          "locator": "Griffith II.CXIII · Smith 2.105.5–15",
+          "refs": [0, 5],
+          "note": "On the way back Bharata explains the outcome of the meeting to Bharadvāja. The sandals are going back with him.",
+          "links": []
+        },
+        {
+          "id": "sandals/guha-return",
+          "place": "Śṛṅgaverapura",
+          "label": "The army recrosses",
+          "locator": "Griffith II.CXIII · Smith 2.105.19–23",
+          "refs": [0, 5],
+          "note": "The return account names the crossing of the Yamunā before the force reaches Śṛṅgaverapura again.",
+          "links": []
+        },
+        {
+          "id": "sandals/home-return",
+          "place": "Ayodhyā",
+          "label": "A silent city",
+          "locator": "Griffith II.CXIV–CXV",
+          "refs": [0],
+          "note": "Bharata finds the streets of Ayodhyā unnaturally quiet. He announces that he will live elsewhere.",
+          "links": []
+        },
+        {
+          "id": "sandals/nandi",
+          "place": "Nandigrāma",
+          "label": "Rule in another’s name",
+          "locator": "Griffith II.CXV · Smith 2.107.12–22",
+          "refs": [0, 5],
+          "note": "At Nandigrāma the sandals receive royal honours. Here Bharata conducts the business that would have gone to Rāma.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=proxy" }
+          ]
+        }
+      ],
+      "stops": ["Ayodhyā", "Śṛṅgaverapura", "Prayāga", "Citrakūṭa", "Prayāga", "Śṛṅgaverapura", "Ayodhyā", "Nandigrāma"]
+    },
+    {
+      "name": "Sītā carried away",
+      "tint": "#963630",
+      "refs": [0, 6],
+      "note": "The long curve connects a named overflight to the landing. The poem gives no bearings for plotting the hill where the ornaments fall or the fight with Jaṭāyus.",
+      "visits": [
+        {
+          "id": "abduction/hut",
+          "place": "Pañcavaṭī",
+          "label": "The guest reveals himself",
+          "locator": "Griffith III.XLVI–XLIX",
+          "refs": [0],
+          "note": "The apparent ascetic who approached Sītā while the brothers were out seizes her. Jaṭāyus hears her calls for help.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=taken" }
+          ]
+        },
+        {
+          "id": "abduction/water",
+          "place": "Pampā",
+          "label": "Over the water",
+          "locator": "Griffith III.LIV, opening",
+          "refs": [0],
+          "note": "Sītā drops a scarf and ornaments to five figures on a hill. Griffith then takes the flight over Pampā. Neither the captive nor her abductor lands there.",
+          "links": []
+        },
+        {
+          "id": "abduction/island",
+          "place": "Laṅkā",
+          "label": "Arrival in Laṅkā",
+          "locator": "Griffith III.LIV–LV · Smith 3.52.11–12, 3.53.11–13",
+          "refs": [0, 6],
+          "note": "Rāvaṇa lands with Sītā, has her watched and shows her the wealth of his palace. His offers fail to win her over.",
+          "links": []
+        },
+        {
+          "id": "abduction/grove",
+          "place": "Aśoka grove",
+          "label": "A change of prison",
+          "locator": "Griffith III.LVI · Smith 3.54.27–29",
+          "refs": [0, 6],
+          "note": "The guards take their prisoner into the aśoka grove. Its position inside Laṅkā is an enlargement for reading the palace and grove scenes.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=prison" }
+          ]
+        }
+      ],
+      "stops": ["Pañcavaṭī", "Pampā", "Laṅkā", "Aśoka grove"]
+    },
+    {
+      "name": "The brothers seek an ally",
+      "tint": "#186467",
+      "refs": [0, 6, 7, 2],
+      "note": "Follow Rāma and Lakṣmaṇa to the edge of Kiṣkindhā. Jaṭāyus gives a direction. His death and Kabandha’s instructions belong between the first two points.",
+      "visits": [
+        {
+          "id": "pact/hut",
+          "place": "Pañcavaṭī",
+          "label": "The empty dwelling",
+          "locator": "Griffith III.LIX–LXII, LXVIII–LXIX · Smith 3.64.8–11",
+          "refs": [0, 6],
+          "note": "The brothers search the abandoned hut and the woods beyond. The dying Jaṭāyus tells them that Rāvaṇa went south with Sītā.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=witness" }
+          ]
+        },
+        {
+          "id": "pact/water",
+          "place": "Pampā",
+          "label": "Fruit and flowers",
+          "locator": "Griffith III.LXXIII–LXXVI, IV.I · Smith 4.1.1–8",
+          "refs": [0, 7],
+          "note": "Kabandha directs the brothers to Pampā. Śabarī receives them and shows them the wood. The spring scene sharpens Rāma’s grief.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=lake" }
+          ]
+        },
+        {
+          "id": "pact/hill",
+          "place": "Ṛśyamūka",
+          "label": "An introduction",
+          "locator": "Griffith IV.III–VI · Smith 6.111.15–16",
+          "refs": [0, 2],
+          "note": "Hanumān approaches on Sugrīva’s behalf. The princes meet his master, who can produce ornaments carried away with Sītā.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=alliance" }
+          ]
+        },
+        {
+          "id": "pact/city",
+          "place": "Kiṣkindhā",
+          "label": "Outside the city",
+          "locator": "Griffith IV.XII–XVI, XXVI · Smith 4.25.7–11",
+          "refs": [0, 7],
+          "note": "The challenges bring Vālin outside. After his death Sugrīva enters to be installed. The city marker here stands for Rāma’s approach to the outskirts.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=outside" }
+          ]
+        },
+        {
+          "id": "pact/hill-camp",
+          "place": "Prasravaṇa",
+          "label": "A season of waiting",
+          "locator": "Griffith IV.XXVII–XXXI",
+          "refs": [0],
+          "note": "From the mountain Rāma watches the rains. When the season turns he sends Lakṣmaṇa to remind Sugrīva of the search.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=rain" }
+          ]
+        }
+      ],
+      "stops": ["Pañcavaṭī", "Pampā", "Ṛśyamūka", "Kiṣkindhā", "Prasravaṇa"]
+    },
+    {
+      "name": "Hanumān carries two tokens",
+      "tint": "#59549a",
+      "refs": [0, 8],
+      "note": "Hanumān flies out alone. He returns to his companions before they go on together. The short paths within the island pick out scenes in the city.",
+      "visits": [
+        {
+          "id": "messenger/mahendra",
+          "place": "Mahendra",
+          "label": "The springing point",
+          "locator": "Griffith IV.LXVI–LXVII, V.I · Smith 5.56.1–7",
+          "refs": [0, 8],
+          "note": "Jāmbavān calls on Hanumān to make the crossing. Hanumān launches from Mahendra carrying Rāma’s ring. Maināka rises on the way and offers him a rest.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=leap" }
+          ]
+        },
+        {
+          "id": "messenger/island",
+          "place": "Laṅkā",
+          "label": "Night search",
+          "locator": "Griffith V.II–IV, VII–XIII",
+          "refs": [0],
+          "note": "Hanumān enters after dark and searches the palace. When the rooms fail to yield Sītā he has to decide whether to return without her.",
+          "links": []
+        },
+        {
+          "id": "messenger/grove",
+          "place": "Aśoka grove",
+          "label": "An exchange beneath the trees",
+          "locator": "Griffith V.XIV–XVI, XXXVI–XXXVIII · Smith 5.34.1–5, 5.36.52–53",
+          "refs": [0, 8],
+          "note": "The captive recognizes the ring. She refuses an immediate flight on Hanumān’s back and gives him a jewel to take to Rāma instead.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=reply" }
+          ]
+        },
+        {
+          "id": "messenger/island-return",
+          "place": "Laṅkā",
+          "label": "An envoy in bonds",
+          "locator": "Griffith V.XLVIII–LIV",
+          "refs": [0],
+          "note": "Taken before Rāvaṇa, Hanumān identifies his mission. Vibhīṣaṇa saves him from execution. His burning tail spreads fire through Laṅkā.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=tail" }
+          ]
+        },
+        {
+          "id": "messenger/grove-return",
+          "place": "Aśoka grove",
+          "label": "One more visit",
+          "locator": "Griffith V.LV–LVI · Smith 5.54.1–2",
+          "refs": [0, 8],
+          "note": "Afraid his attack may have killed the one person he came to find, Hanumān seeks Sītā again before setting out.",
+          "links": []
+        },
+        {
+          "id": "messenger/arishta",
+          "place": "Ariṣṭa",
+          "label": "Above the surf",
+          "locator": "Griffith V.LVI",
+          "refs": [0],
+          "note": "He climbs wooded Ariṣṭa. The account lingers over its streams and cascades before the violence of his departure shakes the caves.",
+          "links": []
+        },
+        {
+          "id": "messenger/mahendra-return",
+          "place": "Mahendra",
+          "label": "A shout overhead",
+          "locator": "Griffith V.LVII · Smith 5.55.18–25",
+          "refs": [0, 8],
+          "note": "The waiting party hears a triumphant shout before Hanumān reaches the summit. He can tell Aṅgada that he has both seen and spoken to Sītā.",
+          "links": []
+        },
+        {
+          "id": "messenger/honey",
+          "place": "Madhuvana",
+          "label": "Aṅgada permits a feast",
+          "locator": "Griffith V.LVIII · Smith 5.59.2–11, 5.62.29",
+          "refs": [0, 8],
+          "note": "The returning party helps itself to honey from Sugrīva’s guarded grove. The king reads their high spirits as a sign of success.",
+          "links": []
+        },
+        {
+          "id": "messenger/hill-camp",
+          "place": "Prasravaṇa",
+          "label": "The jewel delivered",
+          "locator": "Griffith V.LXV · Smith 5.63.1–8, 21",
+          "refs": [0, 8],
+          "note": "The party reaches Rāma and Lakṣmaṇa on Prasravaṇa. In Griffith’s account Hanumān puts the jewel in Rāma’s hand before giving his own report.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=jewel" }
+          ]
+        }
+      ],
+      "stops": ["Mahendra", "Laṅkā", "Aśoka grove", "Laṅkā", "Aśoka grove", "Ariṣṭa", "Mahendra", "Madhuvana", "Prasravaṇa"]
+    },
+    {
+      "name": "The army at the ocean",
+      "tint": "#7a5128",
+      "refs": [0, 2],
+      "note": "An army needs a surface to cross. From the island height the commanders can inspect the city they will surround.",
+      "visits": [
+        {
+          "id": "army/hill-camp",
+          "place": "Prasravaṇa",
+          "label": "The report becomes a plan",
+          "locator": "Griffith V.LXV, VI.I–IV",
+          "refs": [0],
+          "note": "Now that the searchers have returned, Rāma questions Hanumān about Laṅkā’s gates and walls. Sugrīva urges a march.",
+          "links": []
+        },
+        {
+          "id": "army/mahendra",
+          "place": "Mahendra",
+          "label": "A view of the obstacle",
+          "locator": "Griffith VI.IV",
+          "refs": [0],
+          "note": "After the march through the hills Rāma climbs Mahendra. From its height he sees the great reach of water.",
+          "links": []
+        },
+        {
+          "id": "army/shore",
+          "place": "The sea camp",
+          "label": "An unexpected arrival",
+          "locator": "Griffith VI.IV, XVII–XIX · Smith 6.111.13",
+          "refs": [0, 2],
+          "note": "The host halts on the shore. Vibhīṣaṇa comes over from Laṅkā and Rāma grants him protection. The point represents the camp, whose exact location is uncertain.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=defection" }
+          ]
+        },
+        {
+          "id": "army/bridge",
+          "place": "Nala’s bridge",
+          "label": "A road for the host",
+          "locator": "Griffith VI.XXI–XXII · Smith 6.111.10",
+          "refs": [0, 2],
+          "note": "The ocean directs Rāma to Nala. The builders bring trees and rock to the water, making a way across for the assembled army.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=bridge" }
+          ]
+        },
+        {
+          "id": "army/suvela",
+          "place": "Suvela",
+          "label": "An island lookout",
+          "locator": "Griffith VI.XXXVIII–XXXIX · Smith 6.29.8–18, 6.30.1",
+          "refs": [0, 2],
+          "note": "Rāma and Lakṣmaṇa spend the night with their allies on Suvela. The next view is of Laṅkā from the island itself.",
+          "links": []
+        },
+        {
+          "id": "army/island",
+          "place": "Laṅkā",
+          "label": "Before the walls",
+          "locator": "Griffith VI.XLI–XLII, CX–CXIV",
+          "refs": [0],
+          "note": "The siege brings the host to the gates. Much later the surviving brother Vibhīṣaṇa becomes king. This marker includes the field outside Laṅkā.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=installed" }
+          ]
+        }
+      ],
+      "stops": ["Prasravaṇa", "Mahendra", "The sea camp", "Nala’s bridge", "Suvela", "Laṅkā"]
+    },
+    {
+      "name": "News for Bharata",
+      "tint": "#305c7b",
+      "refs": [0, 2],
+      "note": "At the end of the long aerial survey, separate the company’s halt from the messenger sent ahead. Griffith looks back to the moment of the order.",
+      "visits": [
+        {
+          "id": "envoy/prayaga",
+          "place": "Prayāga",
+          "label": "The travellers pause",
+          "locator": "Griffith VI.CXXVI–CXXVII · Smith 6.112.1–3",
+          "refs": [0, 2],
+          "note": "The car comes down at Bharadvāja’s hermitage. Griffith then tells how Rāma had called Hanumān to him as Ayodhyā came into sight.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=hermit" }
+          ]
+        },
+        {
+          "id": "envoy/guha",
+          "place": "Śṛṅgaverapura",
+          "label": "A friend informed",
+          "locator": "Griffith VI.CXXVII · Smith 6.113.19–22",
+          "refs": [0, 2],
+          "note": "Hanumān flies over the confluence to tell Guha that Rāma is returning with Sītā and his friends.",
+          "links": []
+        },
+        {
+          "id": "envoy/nandi",
+          "place": "Nandigrāma",
+          "label": "The brother’s reaction",
+          "locator": "Griffith VI.CXXVII–CXXIX",
+          "refs": [0],
+          "note": "At Nandigrāma Hanumān finds Bharata dressed like a hermit. The news overwhelms him with joy. Here the waiting brother will eventually meet the returning party.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=restore" }
+          ]
+        }
+      ],
+      "stops": ["Prayāga", "Śṛṅgaverapura", "Nandigrāma"]
+    },
+    {
+      "name": "Sītā beyond the Gaṅgā",
+      "tint": "#7c3860",
+      "refs": [3],
+      "note": "Follow the second separation in Smith’s seventh book. A long interval separates the hermitage from the appearance at the sacrifice. The last bend indicates no known road.",
+      "visits": [
+        {
+          "id": "second-exile/home",
+          "place": "Ayodhyā",
+          "label": "An undisclosed order",
+          "locator": "Smith 7.44.15–21, 7.45.1–8",
+          "refs": [3],
+          "note": "Rāma has ordered Lakṣmaṇa to leave Sītā beyond the river. She sets out expecting to see the ascetics she had asked to visit.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=order" }
+          ]
+        },
+        {
+          "id": "second-exile/gomati",
+          "place": "Gomatī retreat",
+          "label": "An overnight stay",
+          "locator": "Smith 7.45.17–21",
+          "refs": [3],
+          "note": "The party spends the night at a hermitage by the Gomatī. Its position relative to the later Naimiṣa assembly is uncertain.",
+          "links": []
+        },
+        {
+          "id": "second-exile/bank",
+          "place": "The far bank",
+          "label": "Across by boat",
+          "locator": "Smith 7.45.26–28, 7.46.1–17, 7.47.16–17",
+          "refs": [3],
+          "note": "Leaving Sumantra with the chariot, Lakṣmaṇa crosses the Gaṅgā with Sītā. He discloses the order after they land. She watches him withdraw.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=abandoned" }
+          ]
+        },
+        {
+          "id": "second-exile/ashram",
+          "place": "Vālmīki’s retreat",
+          "label": "From grief to a household",
+          "locator": "Smith 7.48.1–19, 7.58.1–7",
+          "refs": [3],
+          "note": "Children run to Vālmīki with word of the weeping woman. He takes her to the women of the retreat. Here she later gives birth to Kuśa and Lava.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=twins" }
+          ]
+        },
+        {
+          "id": "second-exile/naimisha",
+          "place": "Naimiṣa",
+          "label": "The oath",
+          "locator": "Smith 7.82.14, 7.83.2, 7.87.8–17, 7.88.4–14",
+          "refs": [3],
+          "note": "Vālmīki brings Sītā before the assembly at the sacrifice beside the Gomatī. After Rāma acknowledges the boys, Sītā appeals to Earth and is received into her arms.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=earth" }
+          ]
+        }
+      ],
+      "stops": ["Ayodhyā", "Gomatī retreat", "The far bank", "Vālmīki’s retreat", "Naimiṣa"]
+    },
+    {
+      "name": "Śatrughna and the last procession",
+      "tint": "#47565a",
+      "refs": [3],
+      "note": "Two visits to Ayodhyā frame Śatrughna’s rule beside the Yamunā. The long return bends compress separate journeys. The procession reaches the river in Smith’s final chapter.",
+      "visits": [
+        {
+          "id": "last/ashram",
+          "place": "Vālmīki’s retreat",
+          "label": "The night of the births",
+          "locator": "Smith 7.57.1–4, 7.58.1–13",
+          "refs": [3],
+          "note": "Travelling separately from his forces, Śatrughna asks Vālmīki for lodging. He hears the good news of the twins that night, then continues toward the Yamunā.",
+          "links": []
+        },
+        {
+          "id": "last/madhura",
+          "place": "Madhurā",
+          "label": "A city on a curve",
+          "locator": "Smith 7.60.3–5, 7.61.34–37, 7.62.5–14",
+          "refs": [3],
+          "note": "Śatrughna crosses the Yamunā and meets Lavaṇa. After his victory he establishes Madhurā, described as a crescent on the riverbank.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=madhura" }
+          ]
+        },
+        {
+          "id": "last/home",
+          "place": "Ayodhyā",
+          "label": "A visit in the twelfth year",
+          "locator": "Smith 7.63.1–14",
+          "refs": [3],
+          "note": "Śatrughna longs to see Rāma again. He visits with a small following. Rāma allows him further visits but sends him back to govern.",
+          "links": []
+        },
+        {
+          "id": "last/madhura-return",
+          "place": "Madhurā",
+          "label": "A division of command",
+          "locator": "Smith 7.63.17, 7.98.1–11",
+          "refs": [3],
+          "note": "Years later messengers find Śatrughna in Madhurā. He divides his forces between his sons and gives each a seat of government.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=successors" }
+          ]
+        },
+        {
+          "id": "last/home-return",
+          "place": "Ayodhyā",
+          "label": "One chariot",
+          "locator": "Smith 7.98.11–16, 7.99.12–18",
+          "refs": [3],
+          "note": "Śatrughna hastens to Ayodhyā in a single chariot and asks to accompany his brother. Households and ministers join Rāma’s departure.",
+          "links": []
+        },
+        {
+          "id": "last/sarayu",
+          "place": "Sarayū",
+          "label": "The water ahead",
+          "locator": "Smith 7.100.1–10, 20–26",
+          "refs": [3],
+          "note": "The company comes to the westward reach of the river. Brahmā calls Rāma to resume his divine form with his brothers. The close follows the people and creatures who enter the water.",
+          "links": [
+            { "label": "Follow the telling", "hash": "#ramayana-timeline?event=river" }
+          ]
+        }
+      ],
+      "stops": ["Vālmīki’s retreat", "Madhurā", "Ayodhyā", "Madhurā", "Ayodhyā", "Sarayū"]
     }
   ]
 }

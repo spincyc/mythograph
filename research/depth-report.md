@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 345 | 414 | 93 | 170 | 151 | 220 | 149 |
+| Current inventory | 759 | 358 | 401 | 84 | 166 | 151 | 220 | 149 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 222 | 0 | 9 | 0 | 10 | 20 |
+| Current inventory | 209 | 0 | 5 | 0 | 10 | 20 |
 
 ## Family medians
 
@@ -29,15 +29,15 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 15 | 80 | 0 | 0 | 11 | 12 |
+| land | Current inventory | 172 | 15 | 81 | 0 | 0 | 11 | 12 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 9 | 99 | 48 | 0 | 0 | 15 |
+| timeline | Current inventory | 163 | 9 | 99 | 50 | 0 | 0 | 15 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
-| genealogy | Current inventory | 77 | 6 | 39 | 0 | 0 | 0 | 15 |
+| genealogy | Current inventory | 77 | 7 | 40 | 0 | 0 | 0 | 15 |
 | elevation | Original cohort | 38 | 14 | 56 | 0 | 0 | 0 | 6 |
 | elevation | Cold audit | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
 | elevation | Starting inventory | 62 | 6 | 30 | 0 | 0 | 0 | 3 |
@@ -49,11 +49,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | diagram | Original cohort | 72 | 0 | 0 | 0 | 12 | 0 | 7 |
 | diagram | Cold audit | 268 | 0 | 0 | 0 | 38 | 0 | 3 |
 | diagram | Starting inventory | 268 | 0 | 0 | 0 | 40 | 0 | 3 |
-| diagram | Current inventory | 268 | 0 | 0 | 0 | 59 | 0 | 6 |
+| diagram | Current inventory | 268 | 0 | 0 | 0 | 61 | 0 | 6 |
 
 ## Changed sheets
 
-325 sheets in 75 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+338 sheets in 79 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -166,6 +166,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `low-town-return-face` | 0 | 0 | 0 | 86 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
 | `low-town-return-timeline` | 1 → 5 | 17 → 70 | 17 → 32 | 0 | 0 | 1 → 15 | 0 | 0 | 0 | P1 |
 | `low-town-timeline` | 1 → 9 | 14 → 145 | 14 → 57 | 0 | 0 | 2 → 36 | 0 | 0 | 0 | Pass |
+| `lusiads` | 1 → 12 | 3 → 77 | 0 | 0 | 16 | 11 → 29 | 2 → 65 | 92 → 166 | 0 | Pass |
+| `lusiads-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
+| `lusiads-timeline` | 1 → 8 | 22 → 74 | 22 → 74 | 0 | 0 | 3 → 11 | 0 | 0 | 0 | Pass |
 | `mabinogion` | 0 | 0 | 0 | 229 → 230 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `mabinogion-journey` | 2 → 10 | 10 → 61 | 0 | 0 | 3 → 9 | 8 → 9 | 8 → 51 | 175 → 218 | 0 | Pass |
 | `mabinogion-kin` | 0 → 5 | 0 → 34 | 0 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
@@ -177,6 +180,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `martin-fierro` | 4 → 11 | 13 → 68 | 0 | 0 | 0 → 6 | 2 → 6 | 9 → 57 | 465 → 1765 | 0 | Pass |
 | `martin-fierro-itinerary` | 0 | 0 | 0 | 10 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `martin-fierro-timeline` | 2 → 11 | 15 → 99 | 15 → 99 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `metamorphoses` | 0 | 0 | 0 | 136 | 0 | 3 → 4 | 0 | 0 | 0 | Pass |
+| `metamorphoses-land` | 1 → 15 | 5 → 81 | 0 | 0 | 30 → 37 | 12 → 59 | 4 → 64 | 60 → 61 | 0 | Pass |
+| `metamorphoses-timeline` | 4 → 12 | 32 → 108 | 39 → 129 | 0 | 0 | 9 → 19 | 0 | 0 | 0 | Pass |
 | `moll-flanders` | 1 → 14 | 5 → 89 | 0 | 0 | 2 | 8 | 4 → 68 | 83 → 198 | 0 | Pass |
 | `moll-flanders-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
 | `moll-flanders-timeline` | 1 → 9 | 31 → 232 | 31 → 103 | 0 | 0 | 1 → 18 | 0 | 0 | 0 | Pass |
@@ -201,6 +207,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `pilgrims-progress-crossings` | 0 | 0 | 0 | 99 → 103 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `pilgrims-progress-kin` | 0 → 7 | 0 → 49 | 0 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `pilgrims-progress-timeline` | 2 → 12 | 32 → 184 | 32 → 106 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `ramayana` | 2 → 12 | 12 → 70 | 0 | 0 | 8 → 15 | 3 → 9 | 9 → 46 | 208 | 0 | Pass |
+| `ramayana-flight` | 0 | 0 | 0 | 38 → 70 | 0 | 3 → 4 | 0 | 0 | 0 | Pass |
+| `ramayana-kin` | 3 → 11 | 14 → 68 | 0 | 0 | 0 | 3 → 9 | 0 | 0 | 0 | Pass |
+| `ramayana-timeline` | 1 → 7 | 29 → 87 | 29 → 69 | 0 | 0 | 3 → 9 | 0 | 0 | 0 | Pass |
 | `reamde-and-fall` | 0 | 0 | 0 | 84 | 0 | 8 → 9 | 0 | 0 | 0 | Pass |
 | `reamde-and-fall-itinerary` | 0 | 0 | 0 | 10 | 0 | 6 → 7 | 0 | 0 | 0 | Pass |
 | `reamde-and-fall-land` | 3 → 20 | 8 → 103 | 0 | 0 | 22 | 12 → 20 | 5 → 80 | 50 → 61 | 0 | Pass |
@@ -212,6 +222,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `rizal` | 0 | 0 | 0 | 100 → 105 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `rizal-kin` | 0 → 8 | 0 → 50 | 0 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `rizal-land` | 2 → 11 | 14 → 57 | 0 | 0 | 1 → 6 | 2 → 9 | 12 → 46 | 184 → 261 | 0 | Pass |
+| `roland` | 1 → 16 | 6 → 94 | 0 | 0 | 11 → 12 | 9 | 5 → 65 | 67 → 227 | 0 | Pass |
+| `roland-itinerary` | 0 | 0 | 0 | 10 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
+| `roland-timeline` | 1 → 6 | 38 → 79 | 38 → 79 | 0 | 0 | 1 → 9 | 0 | 0 | 0 | Pass |
 | `sarantine-mosaic` | 2 → 15 | 10 → 104 | 0 | 0 | 0 | 4 → 8 | 8 → 74 | 606 → 832 | 0 | Pass |
 | `sarantine-mosaic-gifts` | 0 | 0 | 0 | 66 → 80 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
 | `sarantine-mosaic-kin` | 0 → 7 | 0 → 45 | 0 | 0 | 0 | 4 → 8 | 0 | 0 | 0 | Pass |

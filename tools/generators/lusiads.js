@@ -70,6 +70,7 @@ function barge() {
 // Natural Earth 5.1.2. Degrees from kit/map.trace(ne_10m_land,
 // [33,-17,45,1],{reach:.025,islands:.001}).land. The coordinates are
 // public-domain coast geometry, independent of the illustrated course.
+// The islet south of Mafia uses the finer .01 trace of [39.6,-8.1,39.9,-7.9].
 const shore =
 [
   [
@@ -117,7 +118,7 @@ const shore =
     [40.4,-11.31], [40.35,-11.32], [40.47,-11.39]
   ],
   [[39.91,-16.28], [39.95,-16.3], [39.88,-16.42], [39.83,-16.39], [39.82,-16.32]],
-  [[39.74,-7.99], [39.8,-8.01], [39.72,-8.09], [39.7,-8.05]],
+  [[39.74,-7.99], [39.8,-7.99], [39.8,-8.01], [39.72,-8.09], [39.7,-8.09], [39.7,-8.05]],
   [[43.79,-12.31], [43.84,-12.37], [43.68,-12.36], [43.66,-12.32], [43.64,-12.24]],
   [
     [44.53,-12.23], [44.51,-12.38], [44.39,-12.25], [44.22,-12.17], [44.28,-12.18], [44.37,-12.18], [44.41,-12.09],
@@ -248,6 +249,327 @@ const uplands = [
   [[35.3,-8.66],[35.83,-8.24],[36.26,-7.95],[36.68,-7.72]], // Udzungwa
 ];
 
+// Reduced plate within the listening scene, on a square graticule.
+// Natural Earth 5.1.2 ne_10m_land, kit/map.trace([-30,-40,114,55],
+// {reach:.28,islands:1}).land, omitting outlines below five vertices.
+const panorama = [
+  [
+    [44.25,-20.38], [44.48,-19.48], [43.92,-17.55], [44.44,-16.2], [46.14,-15.7], [46.47,-15.96], [46.64,-15.38],
+    [47.23,-15.43], [47.44,-14.67], [47.43,-15.11], [48.02,-14.74], [47.7,-14.45], [48.03,-14.26], [47.9,-13.6],
+    [48.3,-13.8], [48.78,-13.38], [48.73,-12.43], [49.17,-12.22], [49.94,-13.03], [50.5,-15.32], [50.23,-15.97],
+    [49.64,-15.54], [49.84,-16.83], [47.13,-24.93], [45.16,-25.6], [44.03,-25], [43.22,-22.25]
+  ],
+  [
+    [114,-27.3], [113.16,-26.15], [113.81,-26.6], [113.7,-25.79], [114,-26.37], [114,-25.55], [113.39,-24.25],
+    [114,-21.88]
+  ],
+  [
+    [40.47,-11.45], [40.84,-14.46], [40.58,-15.49], [39.09,-16.98], [36.83,-17.88], [36.41,-18.78], [35.13,-19.71],
+    [34.53,-19.62], [35.31,-22.41], [35.55,-22.18], [35.49,-24.11], [32.49,-25.97], [32.96,-26.11], [32.39,-28.54],
+    [30.06,-31.24], [27.9,-33.04], [25.7,-34.03], [22.58,-33.99], [20,-34.82], [18.8,-34.09], [18.45,-34.34],
+    [17.84,-32.82], [18.31,-32.57], [18.21,-31.73], [15.08,-26.7], [14.51,-22.55], [11.8,-17.96], [11.75,-15.8],
+    [12.52,-13.41], [13.64,-12.25], [13.85,-10.98], [13,-9.09], [13.38,-8.35], [12.28,-6.11], [13.18,-5.86],
+    [12.4,-6.01], [12.13,-5.01], [9.62,-2.38], [8.98,-1.23], [9.56,-1.61], [8.7,-0.59], [9.01,-0.87], [9.35,0.36],
+    [10.03,0.19], [9.31,0.54], [9.85,1.07], [9.35,1.18], [9.81,1.93], [9.75,4.14], [9.21,3.96], [8.18,4.99],
+    [8.29,4.55], [7.07,4.76], [6.88,4.39], [6.72,4.83], [6.87,4.36], [5.95,4.34], [5.29,5.91], [3.42,6.41],
+    [3.77,6.62], [1.27,6.13], [-1.98,4.75], [-3.8,5.38], [-7.72,4.36], [-12.51,7.39], [-12.18,7.6], [-13.16,8.17],
+    [-12.88,8.69], [-13.17,8.53], [-13.56,9.79], [-14.46,10.23], [-14.69,11.06], [-15.01,10.78], [-15,11.22],
+    [-15.5,11.34], [-15.01,11.61], [-15.52,11.79], [-14.99,11.96], [-15.96,11.73], [-15.71,12.02], [-16.36,12.09],
+    [-16.06,12.35], [-16.8,12.43], [-15.39,12.81], [-16.75,12.57], [-16.68,13.5], [-16.42,13.21], [-15.29,13.5],
+    [-16.52,13.36], [-16.75,13.95], [-16.36,14.17], [-16.78,13.84], [-17.54,14.76], [-16.54,15.77], [-16.05,17.67],
+    [-16.54,19.38], [-16.2,20.23], [-16.92,21.16], [-17.1,20.86], [-16,23.67], [-14.91,24.69], [-14.47,26.19],
+    [-13.56,26.75], [-12.97,27.91], [-11.49,28.33], [-10.25,29.3], [-9.66,30.13], [-9.85,31.4], [-9.26,32.58],
+    [-6.82,34.04], [-5.91,35.8], [-5.28,35.91], [-4.38,35.15], [-2.97,35.45], [-1.96,35.08], [1.04,36.49],
+    [3.87,36.92], [5.3,36.64], [6.42,37.09], [8.5,36.9], [9.74,37.35], [10.36,36.73], [11.14,36.87], [10.48,36.22],
+    [11.16,35.24], [10.01,34.17], [10.33,33.7], [12.3,32.84], [15.18,32.4], [15.76,31.39], [18.97,30.28],
+    [20.04,30.82], [20.07,32.18], [21.72,32.95], [23.11,32.64], [23.31,32.16], [24.98,31.97], [25.19,31.53],
+    [29.03,30.83], [31.1,31.61], [31.94,31.52], [32.11,31.05], [33.85,31.16], [34.61,31.77], [35.99,34.55],
+    [35.72,35.58], [36.13,36.87], [35.35,36.54], [34.69,36.81], [32.8,36.03], [30.69,36.89], [30.43,36.23],
+    [29.67,36.12], [28.45,36.88], [27.4,36.67], [28.33,37.04], [27.26,36.96], [27.62,37.27], [27.01,37.67],
+    [27.24,37.99], [26.23,38.27], [26.4,38.68], [27.16,38.45], [26.72,38.65], [27.06,38.89], [26.61,39.28],
+    [26.94,39.57], [26.07,39.47], [26.15,39.94], [26.74,40.4], [29.92,40.72], [29.25,40.81], [29.17,41.23],
+    [31.23,41.09], [33.32,42.02], [35.02,42.09], [36.4,41.26], [38.33,40.92], [41.39,41.38], [41.77,41.82],
+    [41.42,42.74], [36.58,45.19], [37.73,45.3], [37.94,46.02], [38.56,46.03], [37.74,46.68], [39.39,47.12],
+    [37.58,47.09], [35,46.07], [35.19,46.51], [34.81,46.17], [35.33,45.37], [36.64,45.35], [33.94,44.38],
+    [33.37,44.58], [33.54,45.12], [32.48,45.41], [33.69,45.86], [33.61,46.15], [31.79,46.29], [31.51,46.59],
+    [32.65,46.65], [32.02,46.63], [31.74,47.26], [31.89,46.64], [31.44,46.8], [29.63,45.82], [29.61,44.85],
+    [28.87,44.94], [28.58,43.48], [27.45,42.48], [28.99,41], [27.52,40.99], [26.18,40.05], [26.79,40.66],
+    [25.14,41.01], [23.71,40.74], [24.39,40.15], [23.73,40.36], [23.99,39.95], [22.58,40.47], [23.34,39.18],
+    [22.94,39.36], [23.07,39.04], [22.53,38.86], [23.95,38.29], [24.09,37.79], [23.02,37.93], [23.53,37.46],
+    [22.73,37.57], [23.2,36.43], [22.69,36.81], [22.49,36.39], [22.15,37.02], [21.71,36.82], [21.13,37.95],
+    [21.85,38.34], [23.22,38.16], [21.09,38.34], [20.73,38.81], [21.16,39], [20.74,38.95], [19.29,40.42],
+    [19.59,41.82], [16.88,43.41], [15.96,43.5], [14.53,45.31], [13.9,44.77], [13.55,45.79], [12.15,45.31],
+    [12.53,44.97], [12.39,44.22], [13.62,43.56], [14.74,42.08], [16.14,41.92], [15.93,41.48], [18.52,40.14],
+    [18.35,39.8], [16.91,40.45], [16.49,39.78], [17.21,39.03], [16.06,37.93], [15.64,38.01], [16.22,38.86],
+    [15.62,40.08], [11.11,42.39], [10.18,43.96], [8.76,44.43], [6.18,43.04], [5.03,43.56], [3.24,43.22],
+    [3.19,41.89], [0.71,40.82], [-0.32,39.52], [0.23,38.74], [-2.13,36.74], [-4.4,36.72], [-5.61,36.01],
+    [-6.85,37.3], [-9,37.02], [-8.94,38.48], [-8.61,38.42], [-9.25,38.67], [-8.77,39.1], [-9.5,38.81],
+    [-8.57,40.76], [-8.9,42.1], [-8.62,42.34], [-9.22,43.16], [-7.69,43.79], [-1.66,43.4], [-1.1,45.55], [-0.49,45],
+    [-1.25,45.71], [-1.13,46.12], [-2.12,46.82], [-2.16,47.27], [-1.73,47.21], [-4.37,47.81], [-4.73,48.04],
+    [-4.19,48.31], [-4.72,48.57], [-1.36,48.64], [-1.94,49.72], [-1.12,49.35], [0.46,49.47], [0.19,49.7],
+    [1.67,50.19], [1.73,50.94], [4.32,51.28], [3.45,51.55], [4.28,51.45], [3.86,51.82], [4.73,52.96], [5.59,53.3],
+    [7.19,53.25], [7.1,53.6], [7.95,53.72], [8.5,53.36], [8.65,53.89], [9.83,53.54], [8.6,54.31], [9.01,54.48],
+    [8.65,55], [9.73,55], [9.44,54.81], [10.14,54.32], [11.14,54.39], [10.89,53.96], [12.53,54.49], [14.59,53.6],
+    [13.78,54.17], [14.41,53.92], [18.15,54.84], [19.38,54.38], [20.53,55], [114,55], [114,22.36], [113.53,23.01],
+    [113.83,23.12], [113.42,23.1], [113.48,22.16], [113.17,22.58], [113.4,22.18], [112.91,21.86], [112.4,22.07],
+    [112.29,21.71], [110.36,21.44], [110.28,20.25], [109.67,20.88], [109.94,21.49], [109.57,21.76], [109.14,21.4],
+    [108.48,21.95], [108.47,21.56], [106.64,21.02], [106.57,20.23], [105.87,19.77], [105.61,18.99], [106.43,18.12],
+    [106.29,17.77], [108.95,15.25], [109.47,12.66], [109.01,11.34], [107.27,10.38], [106.75,10.67], [106.65,9.97],
+    [106.29,10.26], [106.67,9.84], [106.11,10.23], [106.54,9.59], [105.82,10.01], [106.19,9.37], [104.75,8.59],
+    [105.04,10.06], [103.62,10.5], [103.56,11.15], [103.13,10.88], [103.08,11.73], [102.3,12.43], [100.86,12.65],
+    [101,13.5], [100.6,13.61], [99.96,13.31], [100.02,12.19], [99.15,10.36], [99.23,9.28], [99.85,9.29],
+    [100.42,7.17], [101.56,6.84], [103.22,5.22], [103.44,2.92], [104.22,1.35], [103.97,1.65], [103.52,1.27],
+    [101.29,2.85], [100.1,6.53], [98.66,8.38], [98.28,8.23], [98.89,11.69], [97.79,14.88], [97.74,16.56],
+    [97.37,16.48], [96.88,17.46], [96.68,16.57], [96.17,16.77], [96.32,16.42], [95.42,15.72], [95.36,16.15],
+    [94.85,15.79], [94.99,16.25], [94.57,15.94], [94.73,16.52], [94.24,15.98], [94.62,17.55], [94.07,19.39],
+    [93.94,18.87], [93.68,19.02], [93.49,19.41], [93.99,19.39], [93.74,19.93], [93.13,19.83], [93.07,20.55],
+    [92.77,20.2], [92.05,21.17], [91.91,22.42], [91.49,22.9], [90.94,22.59], [90.63,23.6], [90.25,23.47],
+    [90.62,22.36], [90.22,21.81], [90.01,22.49], [89.59,21.7], [89.63,22.34], [89.41,21.72], [89.04,22.14],
+    [89.08,21.62], [88.73,21.56], [88.66,22.21], [88.25,21.55], [87.91,22.42], [88.16,22.09], [86.92,21.33],
+    [87.04,20.7], [86.43,20], [85.27,19.78], [85.12,19.48], [85.58,19.69], [84.11,18.3], [82.37,17.11],
+    [82.31,16.58], [80.28,15.7], [79.86,10.29], [79.29,10.25], [78.91,9.47], [79.45,9.16], [78.41,9.1],
+    [77.51,8.08], [76.54,8.91], [73.45,16.07], [72.65,19.85], [72.95,20.76], [72.56,21.39], [73.13,21.76],
+    [72.5,21.98], [72.92,22.27], [72.15,22.28], [72.06,21.17], [70.54,20.81], [68.94,22.32], [70.18,22.56],
+    [70.5,23.1], [69.72,22.75], [68.87,23.02], [68.41,23.51], [68.82,23.88], [68.32,23.59], [67.48,23.89],
+    [66.44,25.6], [61.75,25.01], [57.77,25.64], [57.31,25.78], [56.81,27.14], [54.79,26.5], [53.72,26.71],
+    [51.4,27.93], [50.06,30.2], [49.53,30.02], [49.03,30.52], [48.9,30.03], [47.93,30.11], [48.18,29.54],
+    [47.7,29.36], [48.1,29.35], [48.83,27.61], [50.16,26.66], [49.99,26], [50.76,24.74], [50.98,25.98],
+    [51.57,25.9], [51.28,24.3], [51.93,23.96], [54.12,24.14], [56.5,26.36], [56.61,24.5], [57.18,23.93],
+    [58.76,23.54], [59.82,22.28], [58.52,20.42], [57.86,20.26], [57.84,19.02], [56.81,18.75], [56.36,17.94],
+    [55.45,17.84], [55.03,17.01], [52.53,16.45], [52.23,15.62], [48.7,14.04], [43.95,12.6], [43.25,13.21],
+    [42.31,17.44], [40.74,19.78], [39.17,21.11], [39.14,22.4], [38.45,23.78], [37.43,24.37], [35.22,28.05],
+    [34.57,28.09], [35,29.53], [34.25,27.73], [32.49,29.95], [32.63,28.97], [35.79,23.9], [35.48,23.92],
+    [35.68,22.97], [36.9,22.07], [37.43,18.86], [38.58,18.08], [39.72,15.09], [39.88,15.5], [41.17,14.64],
+    [43.33,12.49], [43.4,12.03], [42.54,11.5], [43.15,11.61], [44.59,10.38], [51.29,11.83], [51.01,10.43],
+    [51.4,10.4], [50.93,10.33], [50.83,9.42], [47.95,4.46], [46.05,2.46], [43.47,0.62], [41.3,-1.96], [40.86,-1.96],
+    [39.19,-4.68], [38.78,-6.05], [39.55,-7], [39.3,-8.51], [39.69,-10.04], [40.65,-10.69]
+  ],
+  [
+    [109.91,-7.84], [107.86,-7.75], [105.22,-6.76], [106.02,-5.89], [107.04,-5.91], [108.36,-6.25], [108.75,-6.81],
+    [110.42,-6.96], [110.92,-6.4], [112.58,-6.87], [112.84,-7.59], [114,-7.63], [114,-8.62]
+  ],
+  [
+    [100.95,1.83], [101.05,2.29], [102.95,0.68], [102.55,0.17], [103.36,0.54], [103.74,0.28], [103.35,-0.7],
+    [104.38,-1.03], [104.88,-2.13], [104.53,-2.77], [104.86,-2.29], [105.61,-2.4], [106.05,-3.01], [105.73,-5.9],
+    [105.28,-5.44], [105.16,-5.79], [104.55,-5.51], [104.56,-5.93], [103.47,-4.86], [101.02,-2.47], [100.3,-0.82],
+    [99.14,0.26], [98.77,1.75], [97.74,2.28], [95.2,5.29], [95.43,5.65], [97.53,5.24], [98.18,4.11], [99.75,3.18]
+  ],
+  [
+    [114,-3.38], [113.04,-2.92], [111.89,-3.57], [111.75,-2.74], [110.26,-3], [110.06,-1.35], [109.27,-0.85],
+    [109.1,0.24], [108.86,0.83], [109.34,1.94], [111.38,1.35], [111.01,1.56], [111.22,2.42], [113.01,3.16],
+    [114,4.6]
+  ],
+  [
+    [-6.11,53.5], [-6.36,52.19], [-8.53,51.61], [-9.82,51.45], [-9.44,51.72], [-10.16,51.59], [-9.58,51.88],
+    [-10.34,51.79], [-9.76,52.15], [-10.45,52.19], [-8.75,52.67], [-9.5,52.75], [-8.89,53.22], [-10.18,53.41],
+    [-9.56,53.87], [-10.12,54.24], [-8.51,54.21], [-8.12,54.65], [-8.79,54.66], [-8.46,55], [-5.72,54.84],
+    [-5.47,54.36], [-5.7,54.58], [-5.58,54.28], [-6.36,54.02]
+  ],
+  [
+    [-1.41,55], [-0.08,54.11], [0.13,53.57], [-0.73,53.7], [0.22,53.42], [0.01,52.89], [1.7,52.73], [1.58,52.08],
+    [0.38,51.45], [1.38,51.15], [0.27,50.75], [-3.46,50.68], [-3.65,50.23], [-4.2,50.46], [-5.19,49.96],
+    [-5.7,50.14], [-4.21,51.09], [-3.02,51.19], [-2.38,51.76], [-3.29,51.38], [-5.31,51.86], [-3.95,52.55],
+    [-4.08,52.93], [-4.76,52.79], [-4.18,53.22], [-2.7,53.35], [-3.1,53.56], [-2.8,54.25], [-3.15,54.06],
+    [-3.63,54.51], [-3.02,54.98], [-4.86,54.63], [-5.17,55]
+  ],
+  [[81.88,7.09], [81.32,6.21], [80.09,6.14], [79.7,8.22], [80.05,9.6], [80.61,9.45], [80.1,9.63], [80.82,9.27]],
+  [[111.01,19.68], [109.62,18.18], [108.69,18.5], [108.64,18.98], [109.3,19.92], [110.68,20.16]],
+  [[9.79,40.56], [9.52,39.1], [9.01,39.26], [8.64,38.86], [8.42,39.89], [8.2,40.98], [9.23,41.26]]
+];
+
+// The inset carries two different kinds of movement. Passages with a path
+// follow travellers. A change of scene in a speech or on the globe always
+// has a break, even for two ports on the same coast.
+function ocean(sources, credit, titles, passages) {
+  const frame = [614, 268, 748.8, 494];
+  const globe = ([x,y]) => [round(614 + 5.2*(x+30)), round(268 + 5.2*(55-y))];
+  const paper = panorama.map(p => shape(p.map(globe), "masonry", "#e3c991"));
+  const estimates = {}, marks = [], paths = [], routes = [];
+  const ptRefs = Object.fromEntries(["I","II","V","VI","VIII","IX","X","VII"].map(n=>[n,sources.push(pt+n)-1]));
+  // Towns use the dossier's GeoNames centres. The other points stand for
+  // regions, sight lines and unmeasured stretches of open water.
+  for (const p of gazetteer.filter(p=>!Object.hasOwn(credit,p.form))) {
+    estimates[p.form] = globe([p.lon,p.lat]);
+    credit[p.form] = sources.push(p.url) - 1;
+  }
+  for (const [name,xy] of Object.entries({
+    "Ceuta":[-5.3,35.9], "Madeira":[-17,32.7], "Jago":[-23.6,15], "Cape of Palms":[-7.7,3.6],
+    "São Tomé":[6.6,.3], "Congo coast":[11,-6], "Cape of Tempests":[18.45,-34.4],
+    "Holy Cross":[25.8,-33.8], "Good Signs":[37,-18], "Oporto":[-8.6,41.2], "Leon and Castile":[-5,42],
+    "Navarre":[-1.7,42.6], "Pyrenees":[-1,43], "Gaul":[1,47], "Belgia":[4,51], "London":[-.12,51.5],
+    "Off Melinda":[40.2,-3.2], "Midnight watch":[51,-2], "Storm":[61,3], "Malabar sighted":[70.5,9.5],
+    "Ormuz":[56.5,27], "Goa":[74,15.5], "Ceylon":[80.7,7.8], "Meliapore":[80.3,13],
+    "Mecon":[106,10], "Madagascar":[47,-18],
+  })) estimates[name] = globe(xy);
+  const strips = [
+    [806,"Calicut · VII–IX",red,["Barges","Landing","City gate","Temple","Royal gate","Throne","Lodgings","State room","Fleet"]],
+    [887,"Island · IX–X",violet,["Bay","Strand","Groves","Bowers","Palace","Banquet","Ascent","Summit","Shore"]],
+  ];
+  for (const [y,heading,tint,names] of strips) {
+    titles[heading]=[680,y+6,0,18,"warning"];
+    names.forEach((name,i)=>{
+      const x = 790 + 69*i;
+      estimates[name] = [x,y];
+      titles[name] = [x, y + (i%2 ? -14 : 25), 0, 15, "plain"];
+      marks.push(shape(ring(x,y,5,5,tint===violet?4:12),"roof",tint));
+    });
+  }
+  function sequence(id,name,tint,note,rows,legs) {
+    const visits = rows.map(([tag,place,label,locator,detail,event,compare])=>{
+      const refs = [0];
+      if (compare) refs.push(...compare.map(n=>ptRefs[n]));
+      if (place in credit) refs.push(credit[place]);
+      return {id:id+"/"+tag,place,label,locator,note:detail,refs,
+        ...(event && {links:[{hash:"#lusiads-timeline?event="+event,label}]})};
+    });
+    const stops = visits.map(v=>v.place);
+    routes.push({name,tint,stops,visits,refs:[...new Set(visits.flatMap(v=>v.refs))],note});
+    assert.equal(legs.length, stops.length-1);
+    for (const [i,leg] of legs.entries()) {
+      const from=stops[i], to=stops[i+1], base={from,to,directed:true,names:[name]};
+      if (typeof leg === "string") {
+        passages.push({...base,break:leg});
+        continue;
+      }
+      const a=estimates[from], b=estimates[to], [mode,...bends]=leg;
+      const via = bends.length ? bends.map(globe) : [[round((a[0]+b[0])/2), round((a[1]+b[1])/2 + (i%2 ? -3 : 3))]];
+      passages.push({...base,mode,via});
+      const width = id === "knight" ? 1.1 : 2.2;
+      paths.push(shape(ribbon(smooth([a,...via,b],6),width,width),"roof",tint));
+    }
+  }
+  sequence("kings","Vasco’s history",violet,
+    "At Melinda Vasco ranges across reigns. The places in III–IV locate a battle, a siege, a school and the price put on a captive’s freedom. The gaps separate episodes in his speech.",[
+    ["field","Ourique","A crown in the field","III · 5083–5088, 5112–5120","Vasco moves his audience from the sound of war along the Tagus to standards on the plain. The soldiers acclaim their king. The town orients the scene without locating the battlefield.","ourique"],
+    ["walls","Lisbon","A siege on the Tagus","III · 5205–5216, 5233–5242","Ships outside the walls swell the forces at Lisbon. The river enters the telling as if it could feel the shock when the towers fall.","lisbon"],
+    ["school","Coimbra","A seat of learning","III · 5538–5546, 5722–5726, 5872–5876","The Mondego first invites the arts to settle. Later Vasco makes its groves the setting for Inez and gives the mourning over her death to the nymphs of the same river.","inez"],
+    ["fort","Ceuta","The price of a fortress","IV · 6420–6445","John’s flag rises above the towers. In the next reign the same possession becomes a ransom. Vasco praises the prince who accepts death in prison rather than the proposed exchange.","ceuta"],
+    ["crowd","Lisbon","A dissenting voice","IV · 6714–6721, 6759–6770, 6776–6791","The people pour through Lisbon’s gates. Amid the cries of families an old man raises his hand and attacks the pursuit of honour that animates so much of the captain’s story.","warning"],
+  ],["From Ourique to the siege of Lisbon.","Vasco passes to another reign.","John’s conquests in a later generation.","The story reaches the departure of Vasco’s own fleet."]);
+  sequence("outward","Vasco remembers the Atlantic",blue,
+    "The captain retraces the coast as he describes it in V. Madeira, São Tomé and Holy Cross pass in view. Jago is an anchorage. The blue course follows this poem’s coastal sequence, without reconstructing the historical ships’ log.",[
+    ["tagus","Lisbon","Look back at the shore","V · 6878–6895","The old speaker is still on the beach as the ships leave. The sun stands in Leo. From the moving ships the captain sees the familiar river dwindle.","departure"],
+    ["madeira","Madeira","An island left behind","V · 6897–6913, note 340","Madeira offers a vision of fertile groves as the prows turn away from its coast. Vasco gives his listener no landing here.","madeira"],
+    ["stores","Jago","Anchor and resupply","V · 6931–6952","Vasco distinguishes the cape seen in the distance from the islands to which the ships sail. At Jago they care for the sick and renew stores before the wind rises again.","jago"],
+    ["palms","Cape of Palms","A headland named","V · 6953–6958, 6969–6976","Past the Gambia and the heights of Leona, Vasco names a projecting cape. The towers along this part of the coast suggest earlier Portuguese activity to his listeners."],
+    ["thomas","São Tomé","The island of Thomas","V · 6977–6979","The wind fills the sails as the fleet passes an island Vasco identifies by a saint’s name. Congo comes into the account immediately after it."],
+    ["coast","Congo coast","A change in the sky","V · 6979–6997, 7012–7014","After the banks and temples in his description of Congo, Vasco changes his bearings to the stars. The northern guide drops and a cross appears to the south. The sighting has no measured position.","cross"],
+    ["cape","Cape of Tempests","The voice and the rock","V · 7190–7201, 7317–7323, 7434–7448","A cloud takes the form of a speaker who identifies himself with the cape. When daylight returns the sailors see the headland itself curve away behind them.","spirit"],
+    ["turn","Holy Cross","An earlier limit","V · 7473–7483, note 371","The turn north makes the southern pole drop in the sky. The island recedes as Vasco remembers the earlier navigator who had already cast anchor near it."],
+    ["river","Good Signs","News in a shared language","V · 7571–7598, 7600–7609, 7625–7628","Fernando understands enough Arabic to learn of vessels trading with India. The river gets its hopeful name. While the men tend the hulls, illness spreads. The position stands for this stretch of coast.","river"],
+  ],[["sea",[-13,36]],["sea",[-19,26],[-21,19]],["sea",[-20,9],[-14,3]],
+    ["sea",[0,.4]],["sea",[9,-3]],["sea",[10,-15],[11,-25],[14,-33]],
+    ["sea",[20,-36],[23,-36]],["sea",[31,-33],[35,-28],[37,-23]]]);
+  sequence("knight","Magricio in Veloso’s tale",red,
+    "On the night watch in VI, Veloso follows one knight overland and lets the others sail directly to England. The plot leaves the Channel crossing undescribed. Positions within the named regions are approximate.",[
+    ["part","Oporto","A sloop for the company","VI · 8163–8188, note 427","Horses and armour go aboard at the port identified in the note as Oporto. Magricio asks to go by land and promises to meet his companions at the lists.","knights"],
+    ["fields","Leon and Castile","Fields of victory","VI · 8190–8193","The knight interrupts his journey to look at the fields where his countrymen fought. Veloso names both regions without giving the individual battles."],
+    ["border","Navarre","A change in terrain","VI · 8194–8197","The account names Navarre just before the rising rocks and the wolf’s range. The mountains will take the place of the remembered battlefields."],
+    ["range","Pyrenees","A mountain barrier","VI · 8194–8198","Veloso gives the hero glens and cloud-covered rock to cross before the cultivated country of Gaul. The line represents the range without choosing a pass."],
+    ["plains","Gaul","Time to wander","VI · 8198–8201","The traveller lingers on the way through the valleys and wheat fields. The longer he takes, the closer his companions come to fighting short of a knight."],
+    ["delay","Belgia","An unexplained delay","VI · 8199–8206","Veloso leaves Magricio occupied in Belgia and changes to the men who have already crossed by sea. Their welcome at London makes his absence visible."],
+    ["lists","London","The twelfth champion","VI · 8205–8223, 8241–8255","One lady attends in mourning. A shout turns every head and Magricio rides into the lists. She exchanges her mourning clothes for purple and gold just before the signal.","lists"],
+  ],[["land",[-7,41.4]],["land",[-3.2,42]],["land",[-1.6,42.9]],["land",[0,45]],["land",[2.8,49]],"The tale cuts from the delay to the lists."]);
+  sequence("pilot","The pilots of Melinda",blue,
+    "The fleet moves again only in VI. The watch and the squall divide the sea leg schematically. The lookout’s cry and the pilot’s identification come before the approach to the harbour in VII.",[
+    ["east","Off Melinda","A different guide","VI · 7800–7818 · Portuguese VI.3–5","The king asks the fleet to return. The pilots embark and the helmsman turns toward sunrise. The Portuguese narrator expressly contrasts this guide’s reliability with earlier deceit.","parting",["VI"]],
+    ["watch","Midnight watch","A way to stay awake","VI · 8054–8083","While the sea powers debate below, the ships still move through smooth water. Leonardo suggests a love story. Veloso wins the watch over to a tale of combat.","watch"],
+    ["squall","Storm","The order to shorten sail","VI · 8322–8338, 8456–8465","The listeners want more of England. The master has lost sight of the stars and calls for the topsails to come down. The torn rigging shows how little time the watch has had.","storm"],
+    ["mountains","Malabar sighted","Two voices call land","VI · 8503–8516","At dawn mountains show above the water. The men aloft give the first cry and Melinda’s pilot supplies the name of India. Vasco falls to his knees.","india"],
+    ["towers","Calicut","Boats from the port","VII · 8717–8726","The distant outline resolves into towers. A flotilla of local boats now directs the ships, taking over the last part of the approach from the ocean pilot.","calicut"],
+  ],[["sea",[45,-3.4]],["sea",[56,0]],["sea",[66,6]],["sea",[73,10]]]);
+  sequence("masks","Bacchus changes shape",violet,
+    "Follow the settings of the god’s interventions. The breaks leave his journeys between scenes uncharted. The storm marks the effect of the sea council on the ships.",[
+    ["counsel","Mozambique","A respected adviser","I · 3517–3543, 3559–3574","Bacchus fears the loss of his fame in India. In the shape of a local elder he suggests an ambush at the spring, with a treacherous pilot as his second plan.","sage"],
+    ["altar","Mombas","A counterfeit priest","II · 3949–3969 · Portuguese II.10–12","The god makes an altar and leads the heralds to trust the signs of worship. In Portuguese the painted dove and the apostles form part of the deception.","altar",["II"]],
+    ["winds","Storm","The winds released","VI · 7823–7844, 8033–8048, 8322–8338","The god appeals to Neptune below the sea. By the time Proteus would speak the command has gone out. Its result reaches the watch in the middle of a story.","neptune"],
+    ["dream","Calicut","A warning in sleep","VIII · 9797–9818","In a priest’s dream the god takes a new likeness and warns of a future foreign throne. When the priest dismisses the apparition it returns with a sharper rebuke.","dream"],
+  ],["Another disguise at Mombas.","From an altar to an appeal in Neptune’s hall.","Another intervention in a dream at Calicut."]);
+  sequence("embassy","Vasco at Calicut",red,
+    "The upper strip follows the shore party through the city. Landmarks are in narrative order. The release in the last step belongs to Mickle’s rewriting. In Portuguese the goods have already secured Vasco’s freedom in VIII.",[
+    ["stream","Barges","From salt to fresh water","VII · 9006–9017","Oars strike first the surf and then the cold water of a stream. This small change marks the passage inland more precisely than the crowds on either bank."],
+    ["minister","Landing","The Catual receives Vasco","VII · 9018–9031","The minister waits by the water. He embraces the captain and guides the procession. Vasco takes a covered seat carried on shoulders.","landing"],
+    ["gate","City gate","Between languages","VII · 9032–9040","The people in the crowd can make little of each other’s words. Mozaide interprets for the two leaders as they pass the gate."],
+    ["images","Temple","A second scene of worship","VII · 9040–9057","The visitors enter a temple and examine figures of wood, stone and gold. Their comparisons belong to the travellers’ own store of images.","temple"],
+    ["wall","Royal gate","An unfinished history","VII · 9063–9077, 9109–9118","The procession reaches the palace reliefs. The Catual asks the visitors to consider the space still uncarved beside the figures."],
+    ["offer","Throne","An offer of commerce","VII · 9156–9168, 9179–9205","The king seats Vasco closer than his followers. The captain offers trade and military support. The king reserves his answer until he can learn more about the visitors.","throne"],
+    ["sleep","Lodgings","Questions after the feast","VII · 9212–9225","The party leaves the hall for the regent’s hospitality. While Vasco rests the Catual privately asks Mozaide about the visitors’ ruler and religion."],
+    ["prison","State room","A captain detained","VIII · 9952–9966, 10134–10139 · Portuguese VIII.93–96","Summoned again, Vasco hears himself accused of piracy. Mickle confines him overnight. The Portuguese captain sends for merchandise, obtains his release and stays aboard.","detention",["VIII"]],
+    ["flag","Fleet","Barges return","IX · 10463–10476, note 550 · Portuguese IX.8–14","Mickle’s Vasco demands his standard above the palace and returns by royal barge. In Portuguese the factors are detained and Vasco seizes gem merchants. Their families press for an exchange.","release",["IX"]],
+  ],[["river"],["land"],["land"],["land"],["land"],["land"],["land"],["sea"]]);
+  sequence("flags","The Catual and Paulus",violet,
+    "The minister who received Vasco on land becomes a guest aboard ship. Lisbon and Ceuta belong to the pictures that Paulus interprets for him. The visitor goes back to the Indian shore at dusk.",[
+    ["ask","Lodgings","A private inquiry","VII · 9212–9228, 9253–9262 · Portuguese VII.67, 72","At the regent’s residence the Catual questions Mozaide about the newcomers. Mozaide urges him to see the ships and question the Portuguese for himself.","interpreter",["VII"]],
+    ["aboard","Fleet","A guide on deck","VII · 9264–9277 · VIII · 9409–9429 · Portuguese VII.73–74, VIII.1–4","Paulus receives the Catual and begins with Lusus. In Mickle the interpreter conveys alternatives, son or companion of Bacchus. In Portuguese Paulo makes Luso both.","flags",["VII","VIII"]],
+    ["walls","Lisbon","Two views of Lisbon","VIII · 9436–9445, 9690–9699","Paulus credits Ulysses with laying the walls of Lisbon. A later picture brings the same city back as a harbour where a few Portuguese galleys must pass a much larger fleet.","painted"],
+    ["henry","Ceuta","Two men named Henry","VIII · 9471–9478, 9737–9754","An earlier Henry went to Jerusalem. This one inspires sailors to leave sight of land. The flag shows him at the breach in Ceuta’s wall, an exploit Paulus adds to the maritime praise.","breach"],
+    ["dusk","Calicut","Back to shore","VIII · 9758–9774","Paulus ends with the neglected painter whose work gave others fame. The Catual keeps asking about the wars until the evening wind rises. Only then does he leave with his attendants."],
+  ],["At dawn the poem moves to boats setting out from shore.","The scene on the flag changes to the Tagus.","Paulus passes to a picture of Ceuta.","The account leaves the flags and follows the Catual back to land."]);
+  sequence("isle","From the floating island to the Tagus",violet,
+    "The lower strip is an itinerary on an island Venus moves into view. It has no fixed longitude. The last gap follows the compression of the homeward voyage into a few lines.",[
+    ["haven","Bay","A search for provisions","IX · 10759–10784","While the pilot looks for a place to send boats for supplies, Venus brings the island into sight and makes it stand still. The ships slip into the sheltered water.","island"],
+    ["land","Strand","The crews spring ashore","IX · 10937–10944, 10953–10963","A swan sails over the lake and a hare crosses the glade. Only after this pause to watch the animals does the fleet drop anchor and the company run ashore."],
+    ["hunt","Groves","A challenge from Veloso","IX · 11000–11034","The hunters let their arrows fall as figures appear between the branches. Veloso urges his companions to find out if the forms are spirits or living beings.","hunt"],
+    ["vows","Bowers","A crown and a vow","IX · 11223–11240, 11264–11273","Nymphs crown the heroes with wreaths and join them in marriage. A song gives the lasting companionship an allegorical sense. It is the endurance of renown.","vows"],
+    ["crystal","Palace","A hand extended","IX · 11241–11256","The queen leads the captain by the hand from the bower to a palace of crystal on the mountain. The poem anticipates the globe that she will later show the whole company."],
+    ["feast","Banquet","A new audience","X · 11653–11672, 11694–11705","The other couples come up from their bowers at twilight. A table takes the place of the barge at Melinda. This time the sailors listen while a singer tells of victories to come.","feast"],
+    ["path","Ascent","A difficult path","X · 12150–12165","After the song, the guide offers a sight beyond the reach of ordinary science. She warns the company of briers and splintered stone and takes Vasco’s hand."],
+    ["model","Summit","A globe in motion","X · 12165–12180, 12240–12243, 12265–12271","The company looks through moving spheres to Earth at the centre. A Swan and a Hare appear again, this time among the stars. The next coastlines are seen from here.","ascent"],
+    ["sail","Shore","The signal to embark","X · 12734–12749 · Portuguese X.143","The goddess promises a quiet sea. Vasco waves the company down to the ships. The nymphs will travel with the sailors, fulfilling the promise of the crowns.","farewell",["X"]],
+    ["home","Lisbon","The river receives the fleet","X · 12749–12768 · Portuguese X.144–146","Camões moves from open sea to the fields of home and the mouth of the Tagus. The poet turns next to the reception of his own song and addresses Sebastian.","return",["X"]],
+  ],[["sea"],["land"],["land"],["land"],["land"],["land"],["land"],["land"],"The island has no fixed position. The next land seen is home."]);
+  sequence("oracle","Jove’s promise to Venus",gold,
+    "From the dangers off Mombas, Jove looks ahead to a succession of campaigns. The future tense holds together places which belong to different soldiers and sieges.",[
+    ["gulf","Ormuz","Twice conquered","II · 4233–4236","Jove promises the shore to Venus twice and imagines arrows turned against the defenders. The island singer will use the image again in X."],
+    ["walls","Diu","Two assaults","II · 4237–4242","The next walls, spelled Dio here, withstand two attacks. The shift from conquest to defence belongs to Jove’s argument that Venus need have no fear."],
+    ["gate","Goa","Banners above captives","II · 4244–4249","Jove pictures Portuguese colours flying over the ramparts and people in chains at the gate. His reassurance to Venus includes the cost imposed on the conquered.","promise"],
+    ["attack","Calicut","An assault foreseen","II · 4250–4253","After the defence of Conanour, Jove names Calicut as a target. Its first appearance in his speech precedes the boats and negotiations of VII."],
+    ["defence","Cochin","One defender","II · 4254–4259","The speaker compares waves breaking on a rock to the assault on Cochin. He singles out one defender without yet naming the hero in these lines."],
+  ],["Jove turns from Ormuz to Dio.","His forecast moves on to Goa.","Jove looks farther down the coast.","The direction of the assault changes."]);
+  sequence("song","The singer’s future wars",red,
+    "The singer at the feast in X changes heroes as she changes coasts. Her account of battles and judgements belongs to the future of her listeners on the island.",[
+    ["sail","Lisbon","Pacheco sets out","X · 11741–11754","A new hero sails from the Tagus. The singer compares Pacheco to Achilles and imagines the ship settling lower in the water under his weight.","pacheco"],
+    ["ally","Melinda","An ally in danger","X · 11906–11910","The port where Vasco found a listener and a pilot returns in a war song. This time the singer credits Cunia with its defence."],
+    ["name","Madagascar","The range of a name","X · 11910–11913","In the singer’s account the valleys of Madagascar will echo Cunia’s fame. That is a measure of renown and makes no claim about where he anchors."],
+    ["arrows","Ormuz","A repeated sign","X · 11915–11926","The singer now names Albuquerque. Arrows turned back on the defenders recall the sign Jove promised Venus in II, 4233–4236."],
+    ["breach","Goa","Through the breach","X · 11928–11935","The singer brings the laurels promised to Albuquerque into the present tense of her vision, then shows the walls broken by force.","goa"],
+    ["pause","Malacca","Praise interrupted","X · 11936–11945","The song crosses to Malacca and sets spices beside gold. As the singer begins to qualify her praise of Albuquerque she breaks off."],
+    ["justice","Diu","A different kind of victory","X · 12039–12049","The singer treats the taking of Diu as secondary to Nunio’s readiness to hear an Indian complainant against a Portuguese adversary.","justice"],
+  ],["Another commander in the song.","The reach of Cunia’s fame.","The singer takes up Albuquerque.","A second scene of conquest.","A further campaign in the east.","A new commander and a judgement."]);
+  sequence("globe","The queen points out the world",violet,
+    "The fleet stays at the island while the guide moves the company’s gaze over the globe. The points are selected places in the order shown. Her accounts include both sacred history and forecasts.",[
+    ["egypt","Suez","Fleets at anchor","X · 12340–12347","The fleet seen in shelter here belongs to Egypt. The guide turns from the familiar experience of anchoring to the story of the Israelites on the sea floor."],
+    ["arabia","Jidda","From Sinai to the port","X · 12348–12358","As the gaze turns to Asia, Sinai and the next names on the Arabian coast occupy the same field of vision. Jidda comes just before Aden."],
+    ["point","Aden","A change of scale","X · 12358–12369","Aden’s dry country gives way to a survey of the three Arabias. The guide brings in the camps of the interior as well as the harbours."],
+    ["gulf","Ormuz","A place seen three times","X · 12372–12378","Two capes point towards Ormuz. The guide adds a future conflict to the port already named by Jove and by the singer."],
+    ["island","Ceylon","An older name","X · 12414–12419","The guide looks along the Indian coast toward Ceylon and supplies the classical name Taprobane. The river lands of the subcontinent follow."],
+    ["tomb","Meliapore","A story within the survey","X · 12424–12436","The towers of Meliapore give way to the tomb of Thomas. The guide interrupts her catalogue to narrate the apostle’s work in India.","thomas"],
+    ["harbour","Malacca","An imagined trading centre","X · 12523–12532","The harbour is presented as the future meeting place of fleets gathering goods from many shores. The singer earlier named it in the story of Albuquerque."],
+    ["poem","Mecon","A poem rescued","X · 12559–12560, 12567–12577","Addressing the river, the guide foresees a shipwreck and the survival of a wet poem about Vasco. The forecast briefly brings the making of this book inside its own geography.","mecon"],
+  ],["The guide turns from Egypt to Arabia.","A second port named in the line.","From Arabia to the gulf.","Across to India and Ceylon.","The coast becomes a saint’s story.","The guide resumes her survey.","From the trading port to the river."]);
+
+  const symbols = {
+    "Lisbon":[-41,-9], "London":[-48,4], "Madeira":[-25,22], "Jago":[-9,-17], "São Tomé":[-41,15],
+    "Good Signs":[-43,1], "Cape of Tempests":[-57,13], "Off Melinda":[-53,4], "Storm":[1,23],
+    "Calicut":[38,5], "Ormuz":[-5,-13], "Goa":[23,-4], "Suez":[3,-16], "Malacca":[24,17],
+    "Mecon":[5,-14], "Diu":[15,-11], "Aden":[-14,20], "Jidda":[-27,-3],
+  };
+  for (const [name,[dx,dy]] of Object.entries(symbols)) {
+    const [x,y]=estimates[name];
+    const voyaging = ["Lisbon","Madeira","Jago","São Tomé","Good Signs","Cape of Tempests","Off Melinda","Storm","Calicut"].includes(name);
+    marks.push(shape(ring(x,y,4.2,4.2,voyaging?12:4),"roof",voyaging?blue:violet));
+    titles[name]=[round(x+dx),round(y+dy),0,16,"plain"];
+  }
+  const close = {};
+  for (const name of ["Ourique","Coimbra","Cochin","Navarre"]) {
+    close[name] = {at:estimates[name], minZoom:3.5, kind:"landmark"};
+    delete estimates[name];
+  }
+  return {close, estimates, routes, ptRefs, scene:group(
+    line([...box(...frame),[614,268]],1,"guide"), paper, paths, marks,
+    line([[621,847],[1358,847]],1.2,"guide"))};
+}
+
 function map() {
   const frame = { kind: "mercator", kx: 55, ky: 55, offset: [-1850, 36] };
   const at = (lon, lat) => project(frame, {lon, lat}).map(round);
@@ -293,48 +615,48 @@ function map() {
     "II · 4431–4434": [465, 216, 0, 17, "plain"],
     "The fleet sails north": [217, 722, 0, 22, "plain"],
     "Dashes lead to Quiloa": [217, 753, 0, 17, "warning"],
-    "The king listens at Melinda": [989, 70, 0, 33, "plain"],
-    "Vasco’s barge · II, 4629–4631 and 4674–4685": [989, 102, 0, 18, "plain"],
-    "“What danger threaten’d at Quiloa’s isle,": [990, 501, 0, 26, "warning"],
-    "Mozambique’s treason, and Mombassa’s guile”": [990, 540, 0, 26, "warning"],
-    "Mickle · V, 7629–7630": [1055, 577, 0, 18, "plain"],
-    "Quiloa comes first": [1100, 651, 0, 28, "plain"],
-    "Venus drives the ships past": [1100, 686, 0, 20, "warning"],
-    "Mozambique comes second": [1100, 754, 0, 28, "plain"],
-    "The pilot had come aboard here": [1100, 789, 0, 20, "warning"],
-    "Mombas becomes Mombassa": [1100, 857, 0, 28, "plain"],
-    "The heralds had trusted a false priest": [1100, 892, 0, 20, "warning"],
+    "The king listens at Melinda": [1154, 61, 0, 28, "plain"],
+    "Vasco’s barge · II, 4629–4631": [774, 228, 0, 16, "plain"],
+    "“What danger threaten’d at Quiloa’s isle,": [1155, 104, 0, 20, "warning"],
+    "Mozambique’s treason, and Mombassa’s guile”": [1155, 133, 0, 20, "warning"],
+    "Mickle · V, 7629–7630": [1155, 161, 0, 16, "plain"],
+    "Quiloa first": [1011, 208, 0, 16, "plain"],
+    "Pilot’s port second": [1158, 208, 0, 16, "plain"],
+    "Mombas last": [1306, 208, 0, 16, "plain"],
+    "Africa":[877,487,0,19,"region"],
+    "Asia":[1169,334,0,21,"region"],
+    "Indian Ocean":[1164,592,0,18,"region"],
+    "A voyage in ten books": [990, 249, 0, 21, "plain"],
+    "Blue · the fleet": [705, 641, 0, 18, "plain"],
+    "Red · Veloso’s knight": [705, 667, 0, 17, "plain"],
+    "Diamonds · other tales": [705, 693, 0, 17, "plain"],
+    "The ships turn for home": [1180, 659, 0, 21, "plain"],
+    "The island has no fixed shore": [1180, 687, 0, 17, "warning"],
+    "X · 12734–12758": [1180, 713, 0, 16, "plain"],
   };
-  // The three fine, unarrowed lines read from the coast to the words.
-  // Each leaves the blue course at the latitude of the corresponding danger.
-  function echo(start, middle, y, tint, sides) {
-    const end = [855, y];
-    const knot = ([x,yy], r) => shape(ring(x,yy,r,r,sides), "roof", tint);
-    return group(shape(ribbon(smooth([start,...middle,end],20), 2, 3), "roof", tint),
-      knot(start, 6), knot(end, 12), knot(end, 4));
-  }
+  const inset = ocean(sources,credit,titles,passages);
+  // Match the signs instead of leading the eye across the chart of the ocean.
+  const echo = (start,x,tint,sides) => group(...[start,[x,203]].map(([x,y])=>
+    shape(ring(x,y,7,7,sides),"roof",tint)));
   const scene = group(
     roads.map(road => shape(ribbon(smooth(road.points, 12), 6, 5), "roof", blue)),
     shape([[450,718],[466,685],[478,718],[465,711]],"roof",blue),
     shape([[404,410],[414,376],[430,408],[417,402]],"roof",blue),
     spur, shape(ring(qx,qy,9,9,4), "interior", ivory),
-    echo([qx+14,qy], [[506,538],[663,620]], 657, gold, 4),
-    echo([410,873], [[577,858],[726,790]], 760, red, 16),
-    echo([367,269], [[550,338],[622,567],[709,803]], 863, violet, 3),
-    place(barge(), 988, 318),
-    line([[765,603],[1310,603]], 1.2, "guide"));
+    echo([qx+16,qy],951,gold,4), echo([410,873],1077,red,16), echo([367,269],1246,violet,3),
+    place(barge(),772,125,{scale:.53}), inset.scene);
   const link = (id,label) => ({hash:"#lusiads-timeline?event="+id,label});
   const visits = [
-    {id:"fleet/pilot",place:"Mozambique",label:"A pilot for India",locator:"I · 3339–3350, 3384–3389, 3712–3726",
-      refs:[0,credit.Mozambique],links:[link("harbour","The first offer"),link("again-mozambique","The second name")],
+    {id:"fleet/pilot",place:"Mozambique",label:"A pilot for India",locator:"I · 3339–3350, 3384–3389, 3712–3726 · Portuguese I.54–55",
+      refs:[0,credit.Mozambique,inset.ptRefs.I],links:[link("harbour","The first offer"),link("again-mozambique","The second name")],
       note:"The newcomers name their home port and offer a pilot. As Vasco takes the pilot’s hand, the narrator reveals the orders he carries. He is to steer the ships to destruction."},
-    {id:"fleet/bar",place:"Mombas",label:"Beyond Quiloa",locator:"I · 3743–3789, 3797–3804 · II · 3949–3988, 4023–4042",
-      refs:[0,2,3,credit.Mombas],links:[link("miss","The missed island"),link("mombas","Town and island")],
+    {id:"fleet/bar",place:"Mombas",label:"Beyond Quiloa",locator:"I · 3743–3789, 3797–3804 · II · 3949–3988, 4023–4042 · Portuguese I.98–103, II.7–15",
+      refs:[0,2,3,credit.Mombas,inset.ptRefs.I,inset.ptRefs.II],links:[link("miss","The missed island"),link("mombas","Town and island")],
       note:"Venus blows the fleet past Quiloa, the island of Kilwa Kisiwani. At Mombas the heralds go ashore and mistake Bacchus for a priest. The ship draws back from the bar."},
-    {id:"fleet/listener",place:"Melinda",label:"The king listens",locator:"II · 4406–4434, 4571–4614, 4629–4631, 4674–4685 · V · 7629–7641",
-      refs:[0,4,credit.Melinda],links:[link("again-quiloa","Quiloa first"),link("again-mozambique","Mozambique second"),
+    {id:"fleet/listener",place:"Melinda",label:"The king listens",locator:"II · 4406–4434, 4571–4614, 4629–4631, 4674–4685 · V · 7629–7641 · Portuguese II.101, 106–108, V.84–85",
+      refs:[0,4,credit.Melinda,inset.ptRefs.II,inset.ptRefs.V],links:[link("again-quiloa","Quiloa first"),link("again-mozambique","Mozambique second"),
         link("again-mombas","Mombassa last"),{hash:"#lusiads-itinerary?item=question",label:"At anchor"}],
-      note:"The king joins Vasco on his barge. The boatmen rest their oars. Vasco says the king has heard about all three dangers already. In two lines he reverses the first two names."},
+      note:"The king joins Vasco on his barge. The boatmen rest their oars. Vasco says the king has heard about all three dangers already. In two lines Mickle reverses the first two names. Portuguese V.84 names Mozambique and Mombaça here and leaves out Quíloa."},
   ];
   return {
     name:"Three dangers in two lines", anchors, scene, land:{coast,lakes,rivers,hills,roads}, passages,
@@ -343,12 +665,15 @@ function map() {
       "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson",
       "https://doi.org/10.1016/j.biocon.2006.08.015"],
     geography:{chart:"land",cartouche:[202,47],compass:[484,107],climate:"none",panels:{x:[580]},
-      scale:{...fit.scale,label:"200 km at 9° S",width:round(fit.scale.width)}},
-    places:{settlements,titles,regions:{"The passage north":[0,0,580,960],"Vasco’s couplet":[580,0,820,960]}},
-    note:"Read up the coast along the heavy stroke. Dashes point to the island the storm keeps the ships from reaching. Follow the fine lines across to Vasco’s words in Book V. The king has boarded Vasco’s barge. The drawing borrows his canopy and the colours of the meeting from II, 4571–4614. Only the map at left has a scale. Natural Earth supplies modern shores, rivers and lakes. The relief sketches parts of the Eastern Arc. Mickle leaves the western hills unnamed as Book II opens. GeoNames town centres (CC BY 4.0) locate the ports. UNESCO’s point for Kilwa Kisiwani marks Quiloa. The sailing bends and the barge are schematic.",
-    books:[{title,sources,limits:"Mickle, Books I–II and V. Physical line numbers count from the Gutenberg 32528 header. Mombas and Mombassa refer to the same encounter. The ports stand for approaches and anchorages off the modern towns.",
-      routes:[{name:"Vasco’s fleet",major:true,stops:visits.map(v=>v.place),visits,refs:sources.map((_,i)=>i),
-        note:"From Mozambique to Mombas in Book I, then on to Melinda in II. The finer lines trace the couplet in V. Only in VI, 7800–7818, do the ships leave Melinda for India."}]}],
+      scale:{...fit.scale,label:"200 km at 9° S · inset estimated",width:round(fit.scale.width)}},
+    places:{settlements:{...settlements,...inset.close},titles,estimates:inset.estimates,regions:{
+      "The passage north":[0,0,580,960],"Vasco’s couplet":[580,0,820,260],
+      "Atlantic and Indian oceans":[605,260,769,510],"Calicut and the island":[605,770,769,168]}},
+    note:"Start on the left. The heavy line runs north, and the dashes lead to the missed island. Match the three signs with Mickle’s couplet above the inset. The king has boarded Vasco’s barge. The canopy and colours come from II, 4571–4614. Only the East African map uses the scale bar. Natural Earth supplies the modern coastlines, rivers and lakes. The hills sketch the Eastern Arc. GeoNames town centres (CC BY 4.0) orient the ports and UNESCO’s point locates Kilwa Kisiwani. The inset uses square degrees. Its diamonds include places in speeches and visions. The two strips below it give the order of scenes without measuring distance.",
+    books:[{title,sources,limits:"Mickle, Books I–X. Physical lines count from the Gutenberg 32528 header. Portuguese comparisons use canto and stanza. The bends between named coasts and the open-water positions are illustrative. Mombas and Mombassa name one encounter. The island remains outside the geographic chart.",
+      routes:[{name:"Vasco’s fleet",major:true,stops:visits.map(v=>v.place),visits,refs:[0,1,2,3,4,5,6,7,inset.ptRefs.I,inset.ptRefs.II,inset.ptRefs.V],
+        note:"From Mozambique to Mombas in Book I, then on to Melinda in II. The king listens through the history and the remembered voyage. Only in VI, 7800–7818, do the ships leave for India."},
+        ...inset.routes]}],
   };
 }
 
@@ -362,7 +687,7 @@ function write(id, make) {
     // Let the kit check pairs first, then give the reader named vertices.
     const names = new Map(Object.entries(anchors).map(([k,v]) => [v,k]));
     writeJSON(spec, {...JSON.parse(fs.readFileSync(spec, "utf8")), anchors});
-    for (const p of Object.values(sheet.places.settlements)) p.at = names.get(p.at);
+    for (const p of Object.values(sheet.places.settlements)) p.at = names.get(p.at) || p.at;
     for (const road of sheet.land.roads) road.points = road.points.map(p => names.get(p) || p);
     writeJSON(path.join(dir,"places.json"),sheet.places);
     writeJSON(path.join(dir,"land.json"),sheet.land);
@@ -375,86 +700,316 @@ function write(id, make) {
 write(companion, map);
 
 function timeline() {
-  const sources = [english, pt + "VIII", pt + "IX"];
-  const events = [];
-  const mark = (id, t, name, evidence, narrativeRole = "main", major) => {
+  const sources = [english, ...["VIII","IX","I","II","V","VI","X","III","IV","VII"].map(n=>pt+n)];
+  const tracks = [
+    ["voyage","The voyage",blue,"Vasco’s fleet","Follow the ships from the opening landfall to the Tagus. The king’s question interrupts their progress and the closing passage reduces most of the voyage home to a few lines."],
+    ["divine","Gods and dreams",violet,"Bacchus and Venus","The gods work through counsel, disguises, dreams and changes of weather. Some interventions take place in the presence of the crew. Others reach them only as effects."],
+    ["history","The national past","#92482a","Portugal in Vasco’s story","Vasco replies to a question about country and voyage by going back through dynasties. The old man’s warning makes the price of national glory audible before departure."],
+    ["memory","The voyage recalled","#317163","Vasco’s account","The two appearances of each danger occupy one height. At Melinda the listener’s question in II and Vasco’s thanks in V enclose the earlier voyage."],
+    ["tales","Stories and pictures","#815124","Veloso and Paulus","A watchman who wants to keep his companions awake and a captain interpreting painted flags both take their audiences back into the past. The clock marks the telling aboard ship."],
+    ["court","The embassy","#844267","At the court of Calicut","Mozaide offers to interpret. The Catual takes the visitor inland and then boards the fleet himself. At the close of VIII the Portuguese and English sequences diverge."],
+    ["forecast","Prophecies and globe","#944320","What the island reveals","The singer’s predictions and the queen’s globe are separate performances. Their height marks the moment the sailors hear and see them, including the prediction of another navigator’s route."],
+    ["poet","The poet’s voice","#52427a","The poem and its audience","The poet’s appeals interrupt what might look like a tale told by one captain. The closing lines address a new king and pass into a separately printed quotation."],
+  ].map(([id,label,tint,name,note])=>({id,label,tint,name,note}));
+  const events = [], readings = new Map();
+  // Each visit asks the reader to notice something in the passage. Its label
+  // and note travel with the selection even when only one track is visible.
+  function mark(id,t,track,name,locator,note,cue,role="main",major=false,refs=[0]) {
     const order = events.length + 1;
-    events.push({id, t, order, readingOrder:order, name, track:"voyage", segment:"story", orderSegment:"telling",
-      narrativeRole, kind:major ? "revelation" : "milestone", major, date:"Book " + evidence.locator.split(" ")[0], ...evidence});
-  };
-  // Repeating a vertical rank brings the same episode into view again.
-  // The three words are separate selections even where they share a line.
-  mark("harbour",6,"Mozambique",source("harbour","Traders call Mozambique their home port. They promise a guide to India."),"main",true);
-  mark("miss",7,"Past Quiloa",cite("I · 3743–3775","The pilot claims Christians live on the island. Vasco asks him to turn. Venus sends a storm that carries the ships past."),"main",true);
-  mark("mombas",8,"Mombas",cite("I · 3797–3804 · II · 3949–3988, 4023–4042","Town and island share a name. Two heralds trust a priest who is really Bacchus. The nymphs push the flagship back."),"main",true);
-  mark("anchor",9,"Melinda",cite("II · 4406–4434","The sun rises in Taurus. The sailors see the coast and drop anchor."),"main",true);
-  mark("reply",10,"The king asks",cite("II · 4674–4693 · III · 4774–4789","The king asks about Vasco’s country and the dangers of the voyage. Vasco wonders how he can speak of his people without seeming to boast."));
-  mark("ourique",1,"Ourique",source("ourique","The captain begins with the past of his country. He takes his listeners to a battle at Ourique."),"flashback");
-  mark("commission",2,"The commission",source("commission","The monarch asks Vasco to lead the voyage that has brought him to Melinda."),"flashback");
-  mark("departure",3,"The Tagus fades",source("departure","The sun is in Leo. We hear of the departure only after we have seen the fleet at Melinda under Taurus."),"flashback");
-  mark("spirit",4,"Cape of Tempests",source("spirit","The giant identifies himself with the cape. He soon tells a story of his own inside Vasco’s account (7356–7376)."),"flashback");
-  mark("river",5,"Good signs",cite("V · 7583–7609, 7625–7628","Fernando hears of ships trading with India. The men name the river for this good news. Disease strikes as they clean the keels."),"flashback");
-  mark("again-quiloa",7,"Quiloa named first",cite("V · 7629","In line 7629 Vasco reaches back to the island he missed. The pilot came aboard at Mozambique, which Vasco has yet to name."),"recap",true);
-  mark("again-mozambique",6,"Then Mozambique",cite("V · 7630","The first half of the line names the port where the pilot joined the fleet. Listen for the backward step from Quiloa."),"recap",true);
-  mark("again-mombas",8,"Last · Mombassa",cite("V · 7630","Vasco closes the line with Mombassa. The extra syllable gives the place called Mombas in Book I a new sound."),"recap",true);
-  mark("catchup",11,"The listener",source("catchup","Vasco says that the king already knows these dangers. He can turn straight to the welcome he received in this very port."),"main",true);
-  mark("parting",12,"Pilots aboard",source("parting","With pilots from Melinda aboard, the fleet now leaves its host and sails east."));
-  mark("india",13,"Land in sight",source("india","The lookout calls out. The pilot recognises India before local boats direct the ships to port."));
-  mark("calicut",14,"Calicut",source("calicut","The towers come into view. Local boats guide the fleet to the port that the lookout’s cry anticipated."));
-  mark("detention",15,"A captive",cite("VIII · 10134–10139 · Portuguese VIII.93–96","Mickle leaves Vasco under guard as night falls. In Portuguese, the Catual releases him when the goods arrive with Álvaro and Diogo.",[0,1]));
-  mark("release",16,"The standard",cite("IX · 10463–10476, note 550 · Portuguese IX.8–14","In Mickle, Vasco’s flag flies above the palace and he returns to his ships. In Portuguese he is aboard before he hears the factors have been seized. He detains gem merchants in reprisal.",[0,2]),"main",true);
-  mark("island",17,"A floating island",source("island","Venus fixes the floating island in place. The fleet sails into its bay. The poem gives it no lasting position."));
-  mark("ascent",18,"On the summit",cite("X · 12155–12177, 12340–12359","Suez, Jidda and Aden appear on the globe. The company sees them from the summit of the island."));
-  mark("return",19,"Home by the Tagus",source("return","The goddess bids the company sail. The Tagus receives the fleet at the end of the poem."),"main",true);
-  const tick = (t,label,segment = "story") => ({t, label, segment, major:true});
+    events.push({id,t,order,readingOrder:order,name,track,segment:"story",orderSegment:"telling",
+      narrativeRole:role,kind:major?"revelation":"milestone",...(major && {major}),
+      ...(major && {date:"Book "+locator.split(" ")[0]}),...cite(locator,note,refs)});
+    readings.set(id,cue);
+  }
+  mark("opening",20,"poet","Invocation","I · 2978–2993",
+    "The poem sets out its subjects together. The voyage from Lisbon to Asia and the wars that follow it both have a place in the opening promise.",
+    "Listen for two subjects in the invocation. The wars will extend well beyond the return of the ships.","prologue");
+  mark("senate",21,"divine","Olympus","I · 3124–3131, 3209–3232, 3279–3292",
+    "The ships are already at sea when Jove calls the gods together. Bacchus fears a rival to his eastern fame. Venus takes the opposing side and the proposal to send Maia’s son prevails.",
+    "The council decides on a messenger while Vasco’s ships are already under sail.");
+  mark("harbour",22,"voyage","Mozambique","I · 3339–3350, 3384–3389 · Portuguese I.54–55",
+    "The newcomers call Mozambique their home port. They promise a guide to India. In Portuguese they already mention Quíloa and Mombaça among the ports they trade with.",
+    "Keep the traders’ first offer separate from the pilot the regent sends after the fighting.","main",true,[0,3]);
+  mark("sage",23,"divine","The adviser","I · 3534–3543, 3559–3574",
+    "Bacchus borrows the authority of a trusted elder. His advice to the regent combines an immediate attack at the spring with a second plan to send the ships a false guide.",
+    "The two parts of the advice account for the distinct dangers of the watering party and the ships.");
+  mark("water",24,"voyage","The spring","I · 3604–3614, 3662–3689, 3701–3706, note 111",
+    "The boats approach an ambush. After the bombardment the sailors follow a path to the fountain and carry off water and spoils. The editor identifies an addition by Mickle within the description of the firing.",
+    "Watch the change of type in the bombardment. Mickle’s addition ends within line 3689.");
+  mark("miss",26,"voyage","Past Quiloa","I · 3743–3775 · Portuguese I.98–100",
+    "The pilot claims Christians live on the island. Vasco asks him to turn. Venus sends a storm that carries the ships past. In Portuguese the goddess sends contrary winds.",
+    "The intended call and the outcome point in different directions. No landing intervenes.","main",true,[0,3]);
+  mark("mombas",30,"voyage","Mombas","I · 3784–3804 · II · 3902–3911, 3933–3948",
+    "Town and island share a name. In failing light Vasco declines the invitation to sail straight in. Two heralds carry gifts ashore while the fleet waits.",
+    "The end of Book I supplies the name the captain will lengthen when he speaks in Book V.","main",true);
+  mark("altar",31,"divine","An altar","II · 3949–3988 · Portuguese II.10–15",
+    "Bacchus sets up a shrine and passes for a priest. The returning heralds report familiar worship. The painted signs they take as evidence were chosen expressly to win their trust.",
+    "Compare what the reader has seen Bacchus do with what the two men can tell their captain.","main",false,[0,4]);
+  mark("bar",32,"divine","The bar","II · 4023–4058",
+    "The nymphs press against the flagship under Venus’s direction. While the men struggle to force it forward the master sees the rock. The pilot abandons the helm and dives overboard.",
+    "The very force that frustrates the crew gives the master time to see the rock.");
+  mark("promise",33,"divine","Jove’s answer","II · 4233–4259",
+    "In reply to Venus, Jove promises victories at Ormuz and Goa. The assault on Calicut and the defence of Cochin belong to this forecast. The fleet remains off Mombas.",
+    "The reversal of arrows at Ormuz will be heard again in the island song.","vision");
+  mark("hermes",34,"divine","Hermes","II · 4321–4329, 4339–4357",
+    "The messenger tells the sleeping captain to leave at once and to follow the coast to a ruler who will give him a trustworthy pilot. Vasco wakes and calls for sail.",
+    "The envoy promised in the first council can reach the captain in a dream.");
+  mark("sloops",35,"voyage","Two sloops","II · 4384–4406 · Portuguese II.69–71",
+    "One vessel runs ashore. The other yields. Its people cannot supply the pilot Vasco wants but their account of the next ruler confirms the dream.",
+    "What the men can tell Vasco is as important as what they cannot tell him.","main",false,[0,4]);
+  mark("anchor",36,"voyage","Melinda","II · 4406–4434 · Portuguese II.72",
+    "The sun rises in Taurus. The sailors see the coast and drop anchor. The position the reader reaches now will be the setting for most of the next three books.",
+    "Taurus appears before Leo on the page although the departure under Leo happened first.","main",true,[0,4]);
+  mark("reply",37,"memory","The king asks","II · 4629–4631, 4674–4693 · III · 4774–4789 · Portuguese II.101, 106–108",
+    "The king joins Vasco in his barge. Once the oars rest, he asks about the country and the passage. Vasco hesitates to praise his own people.",
+    "The first obstacle facing this storyteller is his own stake in the tale.","main",false,[0,4]);
+  mark("lusus",1,"history","Lusus","III · 4929–4933 · Portuguese III.21",
+    "Mickle’s Vasco derives the name of his people from Lusus, a son or companion of Bacchus. In Portuguese the choice extends to the name itself, Luso or Lisa.",
+    "Keep both possibilities open when Paulus returns to the question.","flashback",false,[0,8]);
+  mark("henry",2,"history","A dower","III · 4959–4974, note 196 · Portuguese III.25–26",
+    "The story of Henry and Teresa ties marriage to territory and to the birth of a son. Portuguese Vasco qualifies the Hungarian descent as hearsay. The English note prefers Burgundy.",
+    "Read the promised land and the marriage together. Both help Vasco explain the dynasty.","flashback",false,[0,8]);
+  mark("ourique",3,"history","Ourique","III · 5083–5088",
+    "The king has asked about a seaborne expedition. Vasco takes him instead to the standards spread over the inland field of Ourique.",
+    "The change of scene belongs to the speech. The barge remains at Melinda.","flashback",true);
+  mark("lisbon",4,"history","Lisbon falls","III · 5205–5216, 5233–5242",
+    "Ships enter the story of the siege and the Tagus itself trembles. This is an earlier Lisbon than the city Vasco will leave at the opening of V.",
+    "The river trembles at the fall of the city. Later it becomes the fleet’s point of departure.","flashback");
+  mark("inez",5,"history","Inez","III · 5744–5756, 5841–5850, 5872–5879",
+    "Mickle’s speaker asserts a private marriage before Inez faces the king. She dies before her proclamation as queen. The nymphs of Mondego turn their tears to a stream.",
+    "The fountain keeps a memory of Inez in the landscape after the account of her death.","flashback",true);
+  mark("john",6,"history","John","III · 5904–5911 · IV · 6008–6018",
+    "Fernando follows Pedro the Just. Across the book division, Vasco compares the rise of another of Pedro’s sons to dawn after a storm.",
+    "The sea simile of the fourth book introduces John within the dynastic story.","flashback");
+  mark("battle",7,"history","Nunio","IV · 6294–6300, 6327–6345, 6365–6371",
+    "Nunio throws himself into the opposing ranks. Seeing him in danger, John calls on his companions to follow him. The Castilian standard ends beneath the Portuguese flag.",
+    "The king’s appeal to his companions follows his sight of a particular man in danger.","flashback");
+  mark("ceuta",8,"history","Ceuta","IV · 6420–6445",
+    "John raises his standard above Ceuta. A generation later the fortress figures in an offer to exchange a captive prince. In Vasco’s account the prince refuses freedom at that price.",
+    "Paulus will return to this siege by pointing out a different participant on the flags.","flashback");
+  mark("rivers",9,"history","Two rivers","IV · 6541–6545, 6585–6598",
+    "The story reaches Emmanuel. In a dream, the Ganges names himself and his brother and predicts the violence that will precede conquest.",
+    "The Ganges speaks from a dream within a memory, long before the fleet sees India.","flashback");
+  mark("commission",10,"history","Commission","IV · 6629–6638, 6653–6662",
+    "Emmanuel names Vasco to lead the undertaking. Paulus wants to share his brother’s risks and Coëllo urges his claim. The listener can now recognise his guest in the history.",
+    "The captain passes from dynastic history to the words he himself spoke to the king.","flashback");
+  mark("warning",11,"history","The old man","IV · 6759–6774, 6776–6791, 6809–6826 · Portuguese IV.95–101",
+    "An old speaker above the crowd attacks the thirst for fame that sends the young to their deaths. He also asks why they should seek a distant enemy when another stands at the gate.",
+    "The last voice from shore contests the value of the honour promised to the sailors.","flashback",true,[0,9]);
+  mark("departure",12,"memory","The Tagus fades","V · 6878–6895",
+    "The old man is still speaking as the ships set out. The sun is in Leo. The reader hears of this departure only after seeing the fleet arrive at Melinda under Taurus.",
+    "The two signs of the sun belong to different moments in a voyage now being retold.","flashback",true);
+  mark("madeira",13,"memory","Madeira","V · 6908–6913",
+    "The speaker lingers over Madeira’s charms even as the ships turn away from its shore.",
+    "This description marks a passing view. The anchoring and replenishment come later.","flashback");
+  mark("jago",14,"memory","Jago","V · 6931–6952",
+    "A cape seen from a distance gives way to islands. Once at anchor the sailors tend their sick and renew their stores before sailing again.",
+    "The fleet names its place of repair after the patron whose feats Vasco recalls.","flashback");
+  mark("cross",15,"memory","Cross","V · 6986–7014",
+    "Northern stars vanish as the fleet advances. A cross comes into view to the south. The account gives the sailors a new sky without specifying a measured latitude.",
+    "The retreat of the pole star prepares us for the changed bearings beyond the cape in V, 7473–7483.","flashback");
+  mark("veloso",16,"memory","Veloso runs","V · 7140–7168",
+    "Vasco takes an oar to help rescue the returning Veloso and receives an arrow in the leg. Back aboard, the men tease Veloso about the speed of his descent.",
+    "The man made the subject of a joke here becomes the company’s storyteller in VI.","flashback");
+  mark("spirit",17,"memory","Cape of Tempests","V · 7190–7201, 7317–7323, 7356–7376",
+    "Cloud obscures the sky at the prow. The giant calls himself the spirit of the cape. Vasco lends his voice to Adamastor, who goes back to his own youth and his love for Thetis.",
+    "Count the listeners. The king hears Vasco repeating what the sailors heard from the giant.","flashback",true);
+  mark("stone",18,"memory","Stone","V · 7410–7438, 7443–7448",
+    "In Adamastor’s story he embraces a mountain and later becomes a headland himself. With daylight the sailors see the cape curve away behind them.",
+    "The retelling moves from a rock in the giant’s arms to rock seen from the deck.","flashback");
+  mark("river",19,"memory","Good signs","V · 7583–7609, 7625–7628",
+    "Fernando hears of ships trading with India. The men name the river for this good news and raise a column. Disease strikes as they clean the keels.",
+    "The hopeful name belongs to the news. It says little about the cost of the stay.","flashback");
+  mark("again-quiloa",26,"memory","Quiloa named first","V · 7629",
+    "The first name in Mickle’s couplet is the island the fleet missed. The pilot had come aboard at Mozambique, which Vasco has yet to name.",
+    "Follow the first link back to the island the storm carried the fleet past.","recap",true);
+  mark("again-mozambique",22,"memory","Then Mozambique","V · 7630",
+    "The first half of the line names the port where the pilot joined the fleet. The move from Quiloa to Mozambique reverses the order of the two encounters.",
+    "The drop on the page is a step backwards in the captain’s memory.","recap",true);
+  mark("again-mombas",30,"memory","Last · Mombassa","V · 7630",
+    "Vasco closes the line with Mombassa. The extra syllable gives the place called Mombas in Book I a new sound.",
+    "The name lengthens while the encounter keeps its place at the end of the list.","recap",true);
+  mark("catchup",38,"memory","The listener","V · 7631–7641 · Portuguese V.45, 84–85",
+    "The king already knows the dangers. Vasco turns to the relief he received here. Portuguese V.84 names Mozambique and Mombaça at this point. Quíloa occurred earlier in the giant’s prophecy, V.45.",
+    "The three-name reversal depends on Mickle’s wording. Both tellings end by turning to the host.","main",true,[0,5]);
+  mark("parting",39,"voyage","Pilots aboard","VI · 7800–7818 · Portuguese VI.3–5",
+    "Vasco renews his friendship with his host. Pilots from Melinda come aboard and the fleet turns out into open water toward sunrise.",
+    "Only after Vasco has finished his reply does the voyage beyond Melinda begin.","main",false,[0,6]);
+  mark("neptune",40,"divine","Neptune","VI · 7823–7844, 8033–8048",
+    "Bacchus appeals to the ruler of the sea after the sky gods have refused him. By the time Proteus attempts to speak, Neptune has already commanded the release of the winds.",
+    "Compare this council with the first. The voice that might have given counsel is now too late.");
+  mark("watch",40,"tales","The watch","VI · 8054–8083",
+    "The poem returns to the surface. The watchmen are fighting sleep on an apparently calm night. Leonardo proposes love stories and Veloso argues for a tale of combat.",
+    "The two scenes share a height. The crew does not yet know what the sea gods have decided.");
+  mark("knights",41,"tales","The twelve","VI · 8089–8106, 8155–8188",
+    "In Veloso’s story twelve ladies in England need champions. In Portugal, as arms and horses go aboard, Magricio announces his plan to travel by land.",
+    "A choice between travel by land and sea divides the champions within the sailor’s story.");
+  mark("lists",42,"tales","London","VI · 8190–8209, 8218–8223, 8241–8255",
+    "The overland journey delays Magricio. Eleven champions appear before the king. The twelfth arrives in time to turn the mourning of the lady he represents into celebration.",
+    "His arrival ends the suspense in the lists. The men listening on deck still want more.");
+  mark("storm",43,"voyage","Storm","VI · 8322–8338, 8456–8461",
+    "Veloso stops in midsentence. The master has seen the stars disappear and orders the topsails taken in. The men on watch and those who slept must work together.",
+    "The master’s whistle supplies the ending the listeners did not ask for.","main",true);
+  mark("nymphs",44,"divine","Calm","VI · 8462–8501",
+    "Venus calls her nymphs to the storm. Each addresses a wind as a lover and the winds agree to fill the ships’ sails gently.",
+    "At Mombas the nymphs resisted the prow. Here they quiet the powers moving the air.");
+  mark("india",45,"voyage","Land in sight","VI · 8503–8516",
+    "The lookout calls out and the pilot of Melinda identifies India. The captain kneels before the ships have entered any harbour.",
+    "The call aloft and the answer from the pilot are two distinct acts of recognition.","main",true);
+  mark("calicut",46,"voyage","Calicut","VII · 8717–8726",
+    "The towers come into view and local boats guide the fleet into port. The next journey belongs to a herald who goes ashore.",
+    "Compare the named towers and boats in this book with the distant mountains in VI.");
+  mark("interpreter",47,"court","Mozaide","VII · 8733–8744, 8769–8780, 8808–8819",
+    "A herald ashore hears Castilian. His new acquaintance visits the ships, names himself Mozaide and offers to interpret when the king returns from the hunt.",
+    "One man can speak with both the visitors and the court. Follow him between those audiences.");
+  mark("landing",48,"court","The Catual","VII · 9010–9038",
+    "The oars pass from salt to fresh water. The minister receives Vasco at the landing and a procession begins. With Mozaide’s help the two men can talk as they ride.",
+    "The contrast between their conversation and the speech of the crowd makes the interpreter’s role visible.");
+  mark("temple",49,"court","Sculptures","VII · 9038–9057, 9068–9078, 9109–9118",
+    "The visitors examine sacred images and then palace reliefs. The Catual points to the blank space on the wall where, he says, wars yet to come will be recorded.",
+    "The empty part of the palace wall calls for interpretation as much as its carved figures do.");
+  mark("throne",50,"court","The offer","VII · 9158–9168, 9179–9205",
+    "From a seat close to the throne Vasco offers commerce and military friendship. The ruler wants his council to learn more of the country and king behind these proposals.",
+    "The demand for information prepares the Catual’s questions about Portugal.");
+  mark("flags",51,"tales","Flags","VII · 9218–9225, 9253–9277 · Portuguese VII.67, 72–74",
+    "The Catual questions Mozaide in private and takes his advice to visit the fleet. Paulus receives the visitor on deck beneath flags embroidered with scenes of battle.",
+    "The official who guided Vasco through the city is now the visitor in need of a guide.","main",true,[0,10]);
+  mark("painted",52,"tales","Lusus again","VIII · 9409–9445, 9471–9478 · Portuguese VIII.1–4",
+    "In Mickle, Paulus again offers son or companion for the relation of Lusus to Bacchus. In Portuguese, Paulo identifies Luso alone and twice calls him both son and companion. An interpreter conveys the account.",
+    "Compare the first flag with the alternatives in III.21. The later picture of Count Henry also reopens a question from Vasco’s history.","main",false,[0,1]);
+  mark("breach",53,"tales","Ceuta again","VIII · 9737–9754",
+    "The Henry on this flag inspires voyages out of sight of land. Paulus credits him with the first advance through the breach at Ceuta. The siege that marked John’s reign now singles out a son.",
+    "The image returns to an event that the captain had told from a different perspective.");
+  mark("dream",54,"divine","The dream","VIII · 9797–9818",
+    "Bacchus appears twice to a sleeping priest. The first apparition warns of a foreign throne. The second challenges the dreamer’s doubt that the warning is real.",
+    "The device recalls the dream off Mombas. This time the warning is directed against the visitors.");
+  mark("detention",55,"court","A captive","VIII · 10134–10139 · Portuguese VIII.93–96",
+    "Mickle leaves Vasco under guard as night falls. In Portuguese, the Catual releases him when the goods arrive with Álvaro and Diogo.",
+    "Locate the captain at the end of VIII before turning the page. The two versions put him in different places.","main",false,[0,1]);
+  mark("crescent",56,"court","A crescent","IX · 10218–10227, 10248–10261, note 550",
+    "A streamer rises over the palace. In Mickle’s substituted opening the king and captive watch the crescent of a hostile navy close around the Portuguese ships.",
+    "The first flag is a signal to attack. A different flag will be the condition of the captain’s release.");
+  mark("release",57,"court","The standard","IX · 10463–10476, note 550 · Portuguese IX.8–14",
+    "In Mickle, Vasco’s flag flies above the palace and he returns to his ships. In Portuguese he is aboard before he hears the factors have been seized. He detains gem merchants in reprisal.",
+    "The Portuguese account gives the merchants’ families a role in securing the exchange. Mickle has the palace display Vasco’s flag.","main",true,[0,2]);
+  mark("heading",58,"voyage","Cape ahead","IX · 10488–10505, 10513–10524",
+    "Mozaide accompanies the fleet with the goods he has obtained. Vasco sends some prisoners ashore and retains others. The ships point toward the Cape of Hope.",
+    "The cape is a heading in these lines. The next landfall has no permanent place on a chart.");
+  mark("cupid",59,"divine","Venus and Cupid","IX · 10647–10657, 10756–10758",
+    "Venus asks her son to lend the power of his arrows. The nymphs receive her instruction as the sailors make for home.",
+    "The goddess who earlier turned the fleet away from an island now prepares an island to attract it.");
+  mark("island",60,"voyage","A floating island","IX · 10759–10784, 10956–10963",
+    "The pilot searches for a place to find supplies. Venus fixes the floating island in view. A sheltered landing and a long description of the landscape precede the rush ashore.",
+    "The interval between entering the bay and dropping anchor is filled with the island’s landscape.","main",true);
+  mark("hunt",61,"voyage","The hunt","IX · 11000–11034",
+    "The men lower their bows at the sight of figures in the grove. Veloso wants to know whether the beings they glimpse are phantoms. The company runs into the woods.",
+    "In VI, 8070–8083 Veloso rejected a love story. Here he urges the others to pursue the nymphs.");
+  mark("vows",62,"poet","Fame","IX · 11223–11240, 11264–11273",
+    "The nymphs give wreaths and vow lasting companionship. A song interprets the island, the joy of marriage and the laurels as forms of honour and renown.",
+    "The reward of lasting fame answers the accusation made by the old man at departure.");
+  mark("feast",63,"voyage","At table","X · 11633–11648, 11653–11672",
+    "Twilight and a moon still short of full open the last book. The couples come up from the bowers to the palace and take places on crystal chairs.",
+    "The change of light brings the scattered company back together to listen.");
+  mark("pacheco",64,"forecast","Pacheco","X · 11732–11754",
+    "The singer projects a later voyage from the Tagus. She compares Pacheco to Achilles and imagines his weight driving the ship deeper into the water.",
+    "This departure is still ahead of the sailors hearing the song.","vision");
+  mark("goa",65,"forecast","Goa","X · 11915–11945",
+    "The singer describes the arrows turning back at Ormuz and the campaigns of Albuquerque at Goa and Malacca. Her praise falters and she pauses.",
+    "Jove’s image of reversed arrows returns in a song that can now name a commander.","vision");
+  mark("justice",66,"forecast","Diu","X · 12039–12049",
+    "The singer values Nunio’s willingness to hear an Indian bring a complaint against a Portuguese opponent above his triumph at Diu.",
+    "A judgement involving one complainant changes the terms on which the singer ranks her heroes.","vision");
+  mark("ascent",67,"forecast","On the summit","X · 12155–12177, 12197–12228, 12246–12271",
+    "The guide leads the company up a steep path to a transparent globe. The gaze passes inward through the heavens and seven planetary lights to the central Earth.",
+    "Distinguish the sailors’ short climb from the immense distances displayed to them.","vision",true);
+  mark("thomas",68,"forecast","The globe","X · 12340–12359, 12424–12436",
+    "Suez, Jidda and Aden appear in the guided panorama. At Meliapore the queen interrupts the sequence of places to tell the story of Thomas in India.",
+    "A tomb in the displayed landscape opens another story while the company stays on the summit.","vision");
+  mark("mecon",69,"forecast","The Mecon","X · 12559–12560, 12567–12577",
+    "The queen turns to the river itself to predict a shipwreck. A poem about Vasco will emerge wet from the water and survive.",
+    "The future of a song about the captain briefly becomes the subject of the song he inhabits.","vision");
+  mark("west",70,"forecast","Magalhaens","X · 12700–12717 · Portuguese X.138–141",
+    "The account turns west to a Portuguese navigator in a rivalry with Vasco. The strait that will bear the man’s name belongs to the course of another expedition.",
+    "The western route is one of the last sights shown to the company before it embarks.","vision",false,[0,7]);
+  mark("farewell",71,"voyage","Embark","X · 12734–12748 · Portuguese X.143",
+    "The goddess promises a calm passage and sends the sailors down to the shore. The ships take on supplies and the nymphs remain with their companions.",
+    "The permanent companionship promised at the wedding continues after the departure.","main",false,[0,7]);
+  mark("return",72,"voyage","Home by the Tagus","X · 12749–12758 · Portuguese X.144",
+    "The sea passage gives way almost immediately to the fields of home. The Tagus receives the fleet and the banks echo with the welcome.",
+    "The return to the river takes ten lines here. Contrast the length of the remembered outward voyage.","main",true,[0,7]);
+  mark("address",73,"poet","Sebastian","X · 12764–12793 · Portuguese X.145–156",
+    "The poet’s complaint about neglect interrupts the triumph. He asks his king to renew inherited glories and imagines his own powers of song rekindled.",
+    "The king who listens at Melinda and the king addressed at the close have different claims on the speaker.","epilogue",false,[0,7]);
+  mark("quotation",74,"poet","Quotation","X · 12794–12800",
+    "Seven lines set off in quotation marks close Mickle’s printing. They turn the question of honour back upon someone who has scorned the Muses.",
+    "The direct address to Sebastian ends at 12793. The printed quotation has its own opening and closing marks.","epilogue");
+
+  // Leave secondary exchanges and the smaller steps of each speech for zoom.
+  const detail = new Set(["sage","water","promise","lisbon","rivers","ceuta","cross","veloso","stone","lists","landing","painted","breach","crescent","heading","cupid","hunt","pacheco","justice","mecon","farewell"]);
+  for (const e of events) if (detail.has(e.id)) e.minZoom = 1.35;
+
+  const tick = (t,label,segment="story") => ({t,label,segment,major:true});
   const links = [
     ["miss","again-quiloa","Quiloa","I · 3743–3775 · V · 7629","A place the ships sailed past comes first in the telling."],
     ["harbour","again-mozambique","Mozambique","I · 3384–3389, 3712–3726 · V · 7630","The first danger of the three slips to second place."],
     ["mombas","again-mombas","Mombassa","I · 3797–3804 · II · 3949–3988 · V · 7630","The last danger keeps its place under a longer name."],
-  ].map(([from,to,label,locator,note]) => ({from,to,label,kind:"convergence",...cite(locator,note)}));
+    ["neptune","watch","Above and below","VI · 8033–8069","While the sea powers decide the fleet’s fate the watchmen struggle to stay awake on a calm sea."],
+    ["hermes","sloops","A dream confirmed","II · 4339–4350, 4384–4406","The news of the ruler at the next bay convinces Vasco of the truth of the messenger’s advice.","causal"],
+    ["nymphs","india","Winds subdued","VI · 8482–8510","The winds promise to carry the ships gently. In the quiet dawn the lookout sees the mountains.","causal"],
+  ].map(([from,to,label,locator,note,kind="convergence"])=>({from,to,label,kind,...cite(locator,note)}));
+  const routes = tracks.map(({id,name,tint,note})=>{
+    const visits = events.filter(e=>e.track === id).map(e=>({
+      id:id+"/"+e.id, place:e.name, label:e.name, locator:e.locator, refs:e.refs, note:readings.get(e.id),
+    }));
+    return {name,tint,note,major:id==="memory",stops:visits.map(v=>v.place),visits,refs:[...new Set(visits.flatMap(v=>v.refs))]};
+  });
+  const ticks = roman.slice(1).map(book=>{
+    const pages = events.filter(e=>e.locator.split(" ")[0] === book);
+    return tick((pages[0].order+pages.at(-1).order)/2,book,"telling");
+  });
   return {
     name:"Where the tale catches up",sources,
-    note:"Read across Mickle’s ten books and up through the events Vasco recalls. Find the little dip in Book V. Quiloa comes before Mozambique as he speaks. The fleet remains at Melinda until Book VI.",
+    note:"Read across Mickle’s ten books and up through the scenes. The deep drop at Melinda opens the history. A much shorter dip in V reverses two names. The king is still listening. Only in VI does the fleet sail on.",
     geography:{chart:"timeline",archetype:"warp",calendar:"Mickle’s ten books · Scenes in order",cartouche:[303,51],
       chronology:{
-        basis:"The king asks for the voyage in II, 4674–4693. Vasco recalls Ourique in III, his commission in IV and the departure in V. The dangers in V, 7629–7630 repeat three episodes from I–II.",
-        uncertainty:"The steps mark selected scenes. They give no duration. The standard marks Mickle’s release scene (IX, 10463–10476). In Portuguese VIII.93–96 and IX.8–14 Vasco goes free before his factors are detained.",
-        travel:"The ships leave Melinda in VI, 7800–7818. The lookout’s cry comes before the approach to Calicut in VII. The ports on the globe in X belong to a vision.", refs:[0,1,2]},
+        basis:"The question in II, 4674–4693 opens the history in III and IV. In V, 7629–7630 Mickle revisits three scenes of I and II. The distinct heights trace the spoken reversal. Portuguese V.84–85 names only the last two at this point.",
+        uncertainty:"Ranks give sequence without elapsed time. The shorter tales, dreams, images and prophecies sit at the moment of their telling or display. The English rescue differs from Portuguese VIII.93–96 and IX.8–14.",
+        travel:"The ships leave Melinda in VI, 7800–7818. The lookout’s cry comes before the approach to Calicut in VII. The ports on the globe in X belong to a vision. The return is compressed in X, 12749–12758.",refs:[0,1,2,5,7]},
       warp:{mode:"narrative",readingScale:{unit:"passage",segments:[{id:"telling",t0:0,t1:events.length+1}]},
-        storyScale:{unit:"scene",segments:[{id:"story",t0:0,t1:20}]},storyLabel:"Order of events",
-        storyTicks:[tick(1,"Ourique"),tick(3,"Tagus"),tick(6,"Mozambique"),tick(7,"Quiloa"),tick(8,"Mombas"),
-          tick(10,"Melinda"),tick(14,"Calicut"),tick(17,"Island"),tick(19,"Home")]},
-      axis:{label:"Books in reading order",ticks:[2,4,6,7,11,15.5,17,18,19.5,21.5].map((t,i)=>tick(t,roman[i+1],"telling"))},
-      tracks:[{id:"voyage",label:"The voyage",tint:blue,kind:"thread"}],events,links,
+        storyScale:{unit:"scene",segments:[{id:"story",t0:0,t1:78}]},storyLabel:"Order of scenes",
+        storyTicks:[tick(3,"Ourique"),tick(12,"Tagus"),tick(17,"Cape"),tick(22,"Mozambique"),tick(26,"Quiloa"),tick(30,"Mombas"),
+          tick(36,"Melinda"),tick(46,"Calicut"),tick(51,"Flags"),tick(60,"Island"),tick(67,"Globe"),tick(72,"Home")]},
+      axis:{label:"Books in reading order",ticks},
+      tracks:tracks.map(({id,label,tint})=>({id,label,tint,kind:"thread"})),events,links,
       annotations:[
-        {at:[231,138],width:347,title:"Whose story?",text:"The king asks about the dangers of the passage. Vasco answers with the history of his country before he comes to his own departure."},
-        {at:[665,138],width:310,title:"Two lines at anchor",text:"Look down from Quiloa to Mozambique, then up to Mombassa. The first two names have traded places. The third keeps its place."},
-        {at:[298,301],width:351,title:"Leo before Taurus",text:"The sun rises in Taurus when the fleet sees Melinda in II. Leo appears three books later, but it belongs to the earlier day when Vasco sailed from the Tagus."},
-        {at:[1028,545],width:309,title:"A different release",text:"In Mickle, Vasco returns under his flag. In Portuguese VIII.94–96 the goods buy his freedom. The factors are still ashore."},
-        {at:[1028,684],width:309,title:"A view from the island",text:"In X, 12340–12359, whole coasts pass before the sailors’ eyes. They stand on the summit looking at the globe. They have yet to leave for home."},
+        {at:[220,143],width:345,title:"Whose story?",text:"The king asks about the dangers of the passage. Vasco answers with the history of his country before he comes to his own departure."},
+        {at:[226,295],width:335,title:"Two lines at anchor",text:"Look down from Quiloa to Mozambique, then up to Mombassa. Mickle reverses the first two names. Portuguese V.84 names only Mozambique and Mombaça here."},
+        {at:[583,142],width:287,title:"Leo before Taurus",text:"The sun rises in Taurus at Melinda in II. Leo appears three books later but belongs to the day Vasco sailed from the Tagus."},
+        {at:[1000,585],width:315,title:"A different release",text:"In Mickle, Vasco returns under his flag. In Portuguese VIII.94–96 the goods buy his freedom. The factors are still ashore."},
+        {at:[1000,717],width:315,title:"A view from the island",text:"In X, 12340–12359 whole coasts pass before the sailors’ eyes. They stand on the summit looking at the globe. They have yet to leave for home."},
       ]},
-    books:[{title,sources,limits:"Mickle’s English verse supplies the sequence and the physical line numbers. Portuguese stanza numbers mark a comparison at Calicut. The curve follows the telling through each change of scene.",
-      routes:[{name:"Vasco’s account",stops:events.map(e=>e.name),major:true,refs:[0,1,2],
-        note:"The two appearances of each danger occupy one height. At Melinda the listener’s question in II and Vasco’s thanks in V enclose a national history and the earlier voyage."}]}],
+    books:[{title,sources,limits:"Mickle’s English verse supplies the sequence and the physical line numbers of Gutenberg 32528. Stanza references compare Portuguese readings at the points of divergence. The final quotation in this printing has its own mark.",routes}],
   };
 }
 write(companion + "-timeline", timeline);
 
 function itinerary() {
-  const sources = [english], name = "Who goes ashore?";
+  const sources = [english,pt+"I",pt+"II",pt+"V",pt+"VI"], name = "Who goes ashore?";
   const stations = [
-    ["port","Mozambique","The pilot’s home"],
+    ["port","Mozambique","A pilot boards"],
     ["isle","Quiloa","An island missed"],
     ["bay","Mombas","In the roadstead"],
     ["city","The shrine","On shore at Mombas"],
     ["bar","The bar","A ship recoils"],
+    ["sloops","Two sloops","North of Mombas"],
     ["host","Melinda","The fleet at anchor"],
+    ["court","The court","Melinda on land"],
     ["boat","Vasco’s barge","A king comes aboard"],
     ["ocean","Indian Ocean","Pilots from Melinda"],
   ].map(([id,name,sublabel],i) => ({id,name,sublabel,row:i+1}));
   const panels = [
     ["approach","I–II · The pilot","step"],["dark","Mombas","night"],["coast","II · North","step"],
-    ["lights","Melinda","night"],["words","II–VI · The king listens","step"],
+    ["presents","II · Gifts","step"],["lights","Melinda","night"],["words","II–VI · The king listens","step"],
   ].map(([id,label,unit]) => ({id,label,unit}));
   const samples = [];
   function step(which, stationId, id, position, label, kind, evidence, travelerId = "fleet") {
@@ -463,31 +1018,42 @@ function itinerary() {
     samples.push({id,place,row,stationId,order:samples.length+1,travelerId,clock,panelId,unit,kind,label,position,
       ...(kind === "dwell" && {end:1}),evidence:"primary",...evidence});
   }
-  step(0,"port","offer",1,"A pilot","stop",source("harbour","The traders name their port and promise Vasco a guide."));
-  step(0,"port","sail",2,"Weigh anchor","departure",cite("I · 3712–3726","Vasco accepts the regent’s pilot and sets sail."));
-  step(0,"isle","swerve",3,"Beyond reach","sighting",cite("I · 3743–3775","The pilot points to an island like a cloud. Vasco orders a change of course. Venus sends a storm that takes the ships past Quiloa."));
-  step(0,"bay","road",4,"At anchor","arrival",cite("I · 3784–3804","The fleet anchors in the roadstead. The narrator supplies the name Mombas."));
-  step(0,"bay","evening",5,"Wait for light","stop",source("evening","Vasco cannot see the rocks in the evening light. He defers the approach until morning."));
-  step(0,"bay","heralds",6,"Two sent","departure",cite("II · 3933–3948","Vasco sends two men to inspect the city. They carry gifts for the king."),"scouts");
+  step(0,"port","offer",1,"A pilot","stop",cite("I · 3384–3389 · Portuguese I.54–55","The traders name Mozambique and promise a pilot. In Portuguese they include Quíloa and Mombaça among the ports served by the island’s trading network.",[0,1]));
+  step(0,"port","boats",2,"Boats out","stop",cite("I · 3559–3574, 3595–3614","Bacchus has advised the regent to set an ambush by the spring. The men setting out from the fleet for water see an armed party on the beach."));
+  step(0,"port","spoils",3,"Water aboard","stop",cite("I · 3658–3669, 3701–3706","After the bombardment the men find the spring by following a well-worn path. They return to the ships carrying spoils as well as the water they came for."));
+  step(0,"port","sail",4,"Weigh anchor","departure",cite("I · 3712–3726","Vasco accepts the regent’s pilot and sets sail."));
+  step(0,"isle","swerve",5,"Beyond reach","sighting",cite("I · 3743–3775 · Portuguese I.98–100","The pilot points to an island like a cloud. Vasco orders a change of course. Venus sends a storm that takes the ships past Quiloa. In Portuguese, contrary winds undo the turn.",[0,1]));
+  step(0,"bay","road",6,"At anchor","arrival",cite("I · 3784–3804","The fleet anchors in the roadstead. The narrator supplies the name Mombas."));
+  step(0,"bay","evening",7,"Wait for light","stop",source("evening","Vasco cannot see the rocks in the evening light. He defers the approach until morning."));
+  step(0,"bay","heralds",8,"Two sent","departure",cite("II · 3933–3948","Vasco sends two men to inspect the city. They carry gifts for the king."),"scouts");
   step(1,"bay","offshore",0,"Offshore","dwell",cite("II · 3902–3911, 3971–3988","The fleet waits through the night. The heralds come back aboard at sunrise. This is one night within the stay at Mombas."));
-  step(1,"city","shrine",0,"Till dawn","dwell",cite("II · 3933–3977","The two heralds leave the ships in the evening and stay ashore until dawn. Bacchus poses as a priest. Count the night they pass ashore, with no estimate of hours."),"scouts");
+  step(1,"city","shrine",0,"Till dawn","dwell",cite("II · 3933–3977 · Portuguese II.7–13","The heralds see less of the town than they hoped. At the altar Bacchus supplies just the signs they wanted. The bar counts their night ashore, without timing the shrine visit.",[0,2]),"scouts");
   step(2,"bay","news",1,"Back aboard","arrival",source("report","The heralds praise their reception and say they have seen familiar rites. Vasco trusts them."),"scouts");
   step(2,"bar","recoil",2,"Driven back","elapsed",source("bar","Venus and the nymphs press against the prow and turn the flagship away from danger."));
-  step(2,"bay","away",3,"Night alarm","departure",cite("II · 4070–4074, 4352–4378","Vasco drops anchor again. Later he wakes from his dream and orders sail. As the anchors rise, the sailors discover swimmers cutting their cables."));
-  step(2,"host","welcome",4,"Welcome","arrival",cite("II · 4406–4434","The fleet reaches Melinda at dawn and anchors off the cheering crowd."));
-  step(3,"host","fire",0,"Fireworks","dwell",cite("II · 4537–4564","Sea and shore answer one another with fireworks from evening until the morning star appears. This single night of celebration comes before the king’s visit."));
-  step(4,"host","waiting",1,"The fleet","stop",cite("II · 4595–4602, 4668–4676","Vasco leaves his ships by barge. The fleet stays at anchor during the meeting."));
-  step(4,"boat","question",2,"The king asks","stop",cite("II · 4629–4631, 4674–4693","The king boards Vasco’s barge. Once the barges moor, he asks his guest to tell him how he came here."),"voice");
-  step(4,"isle","first",3,"Quiloa","report",cite("V · 7629","The captain recalls the island the pilot meant to reach. He is still with the king at Melinda."),"voice");
-  step(4,"port","second",4,"Mozambique","report",cite("V · 7630","The pilot’s home port comes second when Vasco lists the dangers."),"voice");
-  step(4,"bay","third",5,"Mombassa","report",cite("V · 7630","The end of this line recalls Mombas. Only the two heralds went to the shrine."),"voice");
-  step(4,"boat","thanks",6,"His thanks","report",cite("V · 7631–7641","The king has already heard of these dangers. Vasco turns to the relief the king gave his sick and weary men."),"voice");
-  step(4,"host","leave",7,"Farewell","departure",source("parting","Vasco renews his friendship with the king. The pilots from Melinda are aboard."));
-  step(4,"ocean","east",8,"Eastward","elapsed",cite("VI · 7813–7818","The pilot steers towards sunrise and takes the fleet out into the open ocean."));
+  step(2,"bar","jump",3,"Helm empty","stop",cite("II · 4045–4059","The master sees a rock ahead. When the men cry out and Vasco looks at the pilot, he jumps from the deck. His companions leap into the water after him."));
+  step(2,"bay","hold",4,"Anchor again","arrival",cite("II · 4069–4078","Vasco takes the abandoned helm and calls out. The other ships gather at anchor around him. He can now reconsider the report of the heralds in light of the pilot’s flight."));
+  step(2,"bay","away",5,"Night alarm","departure",cite("II · 4339–4357, 4365–4378","Hermes promises a trustworthy guide farther up the coast. Vasco wakes and orders sail. As the anchors rise, the sailors discover swimmers cutting their cables."));
+  step(2,"sloops","vessels",6,"News","sighting",cite("II · 4384–4406 · Portuguese II.69–71","After leaving Mombas the crew sights two sloops. One runs ashore. The other supplies news of Melinda but no pilot. Their news confirms what Hermes said in Vasco’s dream.",[0,2]));
+  step(2,"host","welcome",7,"Welcome","arrival",cite("II · 4406–4434","The fleet reaches Melinda at dawn and anchors off the cheering crowd."));
+  step(3,"host","gifts",1,"Coral","departure",cite("II · 4443–4464","The king sends provisions to the ships and invites the company to rest ashore. Bright cloth and branching coral travel back with Vasco’s herald. This is a new embassy in a different port."),"envoy");
+  step(3,"court","orders",2,"Orders","stop",cite("II · 4464–4473, 4496–4507","Speaking before the throne, the herald says the captain has orders to stay off land until he reaches India. He presents the refusal as obedience to a king, a duty his listener can understand."),"envoy");
+  step(3,"court","promise",3,"A barge","stop",cite("II · 4512–4535","The ruler accepts the explanation. He will reverse the direction of the visit by going out to the ships himself in the morning. Arms, supplies and a pilot are promised."),"envoy");
+  step(3,"host","reply",4,"Back","arrival",cite("II · 4537–4548","At sunset the herald brings the answer back to the fleet. The sharing of the cup and the first fireworks follow his return, before the king sets out."),"envoy");
+  step(4,"host","fire",0,"Fireworks","dwell",cite("II · 4537–4564","Sea and shore answer one another with fireworks from evening until the morning star appears. This single night of celebration comes before the king’s visit."));
+  step(5,"host","waiting",1,"The fleet","stop",cite("II · 4595–4602, 4668–4676","Vasco leaves his ships by barge. The fleet stays at anchor during the meeting."));
+  step(5,"boat","question",2,"The king asks","stop",cite("II · 4629–4631, 4668–4693 · Portuguese II.101, 106–108","The king boards Vasco’s barge. The two men first look over the fleet. The Portuguese lines have the boats circle the ships one by one. The king then orders the barge to anchor so that he can talk to Vasco at leisure.",[0,2]),"voice");
+  step(5,"isle","first",3,"Quiloa","report",cite("V · 7629 · Portuguese V.45, 84–85","Mickle gives the island first place in the couplet. Portuguese V.45 mentions Quíloa when the giant speaks of future destruction. It drops out of the captain’s closing list in V.84.",[0,3]),"voice");
+  step(5,"port","second",4,"Mozambique","report",cite("V · 7630 · Portuguese V.84","The place where the pilot embarked comes second in Mickle’s couplet. In Portuguese this is the first of the two ports that Vasco names here.",[0,3]),"voice");
+  step(5,"bay","third",5,"Mombassa","report",cite("V · 7630 · Portuguese V.84","Mombas returns in the longer form Mombassa. The Portuguese speech ends its shorter list at the same place, Mombaça. In both tellings the listeners are still at Melinda.",[0,3]),"voice");
+  step(5,"boat","thanks",6,"His thanks","report",cite("V · 7631–7641","The king has already heard of these dangers. Vasco turns to the relief the king gave his sick and weary men."),"voice");
+  step(5,"host","leave",7,"Farewell","departure",cite("VI · 7800–7818 · Portuguese VI.3–5","Vasco renews his friendship with the king. The pilots from Melinda are aboard. The ruler’s request for future visits belongs to this farewell, without establishing another stay.",[0,4]));
+  step(5,"ocean","east",8,"Eastward","elapsed",cite("VI · 7813–7818","The pilot steers towards sunrise and takes the fleet out into the open ocean."));
   const captions = {
-    port:"I · 3384–3389, 3712–3726. The pilot’s home comes first on the voyage and second in the couplet (V · 7630).",
+    port:"I · 3384–3389, 3712–3726. The port where the pilot joins the ships comes first on the voyage and second in the couplet (V · 7630).",
     isle:"I · 3743–3775. The pilot points it out. The storm drives the ships past. Vasco remembers the danger first (V · 7629).",
     bay:"I · 3784–3804 and II · 3902–3948. The fleet anchors. In the gathering dark the captain sends two men ashore.",
+    court:"II · 4464–4473, 4496–4507, 4524–4535. The herald speaks from the court in Melinda. The king converts an invitation ashore into a promise to call at the fleet.",
+    bar:"II · 4023–4059. The nymphs stop the ship. The pilot’s flight into the sea and the ship’s return to anchor have different destinations.",
     host:"II · 4431–4459, 4537–4564. The king and the fleet exchange gifts and celebrate into the night. The pilots embark before the ships leave in VI · 7800–7818.",
     boat:"II · 4629–4631, 4674–4693. The king joins Vasco and asks about the voyage. Vasco returns to this very encounter in V · 7631–7641.",
   };
@@ -498,22 +1064,23 @@ function itinerary() {
   // Identify the names as speech even on the leg hit targets.
   const reports = samples.filter(s=>s.travelerId === "voice");
   const legs = reports.slice(1).map((s,i) => ({from:reports[i].id,to:s.id,dashed:true,label:"Vasco speaks at Melinda",
-    ...cite(s.locator,s.note)}));
+    ...cite(s.locator,s.note,s.refs)}));
   return {
     name, sources,
-    note:"At Mombas, follow the two heralds inland while the fleet waits. At Melinda the king comes out to the ships. The next three names take Vasco’s listeners back along the coast while the ships stay put.",
+    note:"At Mombas, follow the two heralds inland while the fleet waits. At Melinda a herald takes the captain’s explanation ashore and the king comes out to the ships. The next three names take Vasco’s listeners back along the coast while the ships stay put.",
     geography:{chart:"diagram",archetype:"itinerary",kicker:"The Lusiads · East Africa",
       edition:"Mickle · Gutenberg 32528",subtitle:"Heralds ashore, a king aboard",
       spec:{title:name,work:title,ordinate:"stop-sequence",stations,panels,samples,legs,
         travelers:[
           {id:"fleet",name:"The fleet",color:blue,note:"The fleet waits while the heralds go ashore and again as Vasco tells his story."},
           {id:"scouts",name:"Two heralds",color:red,note:"Vasco sends two men ashore and hears their report next morning (II, 3933–3988)."},
+          {id:"envoy",name:"Vasco’s envoy",color:"#277257",note:"A single herald carries gifts to Melinda’s ruler and returns with his promise to visit the fleet (II, 4451–4466 and 4524–4540)."},
           {id:"voice",name:"Vasco’s words",color:violet,note:"Follow the three names in V, 7629–7630. The captain speaks to the king at Melinda."},
         ],
         colophon:"The two bars at Mombas share one night. The fireworks mark another, at Melinda.",
         notes:["Steps follow the telling. Each night runs from evening to dawn within a longer stay.",
           "The dotted line joins names spoken in the barge. The fleet sails again in VI."]}},
-    books:[{title,sources,routes:[],limits:"Books I–II, V and VI in Mickle’s translation. The bars count nights within the stays. Their widths give no total for either port. The names in the couplet mark speech alone."}],
+    books:[{title,sources,routes:[],limits:"The East African passage in Mickle, Books I–II, V and VI. Physical lines count from the Gutenberg 32528 header. Portuguese comparisons use stanza numbers. The bars count nights within the stays. Their widths give no total for either port. The names in the couplet mark speech alone."}],
   };
 }
 write(companion + "-itinerary", itinerary);

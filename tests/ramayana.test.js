@@ -82,9 +82,46 @@ test("Four sons and four marriages leave room for an honorary brother", () => {
     ["rama", "bharata", "lakshmana", "shatrughna"]);
   assert.equal(ties("bharata").find(e => e.to === "sugriva").kind, "bond");
   assert.equal(ties("janaka")[0].kind, "adoptive");
-  assert.equal(unions.length, 4);
+  assert.equal(unions.length, 13);
+  const brothers = ["rama", "bharata", "lakshmana", "shatrughna"];
+  assert.deepEqual(unions.filter(u => u.partners.some(id => brothers.includes(id))).map(u => u.partners),
+    [["sita", "rama"], ["bharata", "mandavi"], ["urmila", "lakshmana"], ["shatrughna", "shrutakirti"]]);
   assert.deepEqual(unions.find(u => u.partners.includes("sita")).children, ["kusha", "lava"]);
-  assert.deepEqual(nodes.filter(n => n.generation === 2).map(n => n.id), ["kusha", "lava"]);
+  assert.deepEqual(nodes.filter(n => n.generation === 2 && n.house === "ayodhya").map(n => n.id),
+    ["kusha", "lava", "taksha", "pushkala", "angada-kosala", "chandraketu", "subahu", "shatrughati"]);
+  assert.deepEqual(ties("lakshmana").filter(e => e.kind === "parent").map(e => e.to), ["angada-kosala", "chandraketu"]);
+  assert.deepEqual(unions.find(u => u.partners.includes("valin")).children, ["angada"]);
+  assert.deepEqual(unions.find(u => u.partners.includes("kaikasi")).children, ["ravana", "kumbhakarna", "sister", "vibhishana"]);
+  assert.deepEqual(unions.find(u => u.partners.includes("mandodari")).children, ["indrajit"]);
+});
+
+test("The second exile leads beyond the oath to the Sarayū in Book VII", () => {
+  const path = prefix => land.books[0].routes.find(r => r.visits[0].id.startsWith(prefix + "/"));
+  assert.deepEqual(path("second-exile").stops,
+    ["Ayodhyā", "Gomatī retreat", "The far bank", "Vālmīki’s retreat", "Naimiṣa"]);
+  assert.equal(path("last").stops.at(-1), "Sarayū");
+  assert.equal(event("memory").t, event("crow").t);
+  assert.ok(event("crown").t < event("order").t);
+  assert.ok(event("sons-owned").t < event("earth").t);
+  assert.ok(event("earth").t < event("successors").t);
+  assert.ok(event("successors").t < event("river").t);
+  assert.match(event("river").locator, /7.100/);
+  assert.equal(time.geography.events.at(-1).id, "river");
+  assert.equal(land.places.within["Aśoka grove"], "Laṅkā");
+  for (const w of [land, time, kin]) {
+    const b = w.books[0];
+    for (const r of b.routes) {
+      assert.deepEqual(r.visits.map(v => v.place), r.stops);
+      assert.ok(r.visits.every(v => v.locator && v.note && v.refs.length && v.refs.every(ref => b.sources[ref])));
+    }
+  }
+});
+
+test("The new king’s regalia and the returning king’s chariot flank the flight", () => {
+  assert.match(flight.geography.sources[item("vessel").refs[0]], /Ram04/);
+  assert.match(item("vessel").locator, /4.25.28–35/);
+  assert.match(item("shade").locator, /VI.CXXX/);
+  assert.deepEqual(item("shaft").refs, [0, 1]);
 });
 
 test("The links resolve across the four views and each passage carries its source", () => {

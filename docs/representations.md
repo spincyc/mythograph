@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 8,839 events and 1552 links each have a locator and at least one source. The 77 genealogies have 2609 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5334 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,062 events and 1577 links each have a locator and at least one source. The 77 genealogies have 2645 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5339 indexed stops.
 
 <!-- /guide -->
 
@@ -158,23 +158,23 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Locked Tomb | [chronicle · 61](../data/locked-tomb-timeline/geography.json) | — | [board · Whose hands?](../data/locked-tomb-voices/map.json) | — |
 | The Soft Touch | [chronicle · 32](../data/low-town-return-timeline/geography.json) | — | [board · Before the frown](../data/low-town-return-face/map.json) | — |
 | Low Town | [warp · narrative · 57](../data/low-town-timeline/geography.json) | — | [board · An alley and a name](../data/low-town-alleys/map.json) | — |
-| The Lusiads | [warp · narrative · 22](../data/lusiads-timeline/geography.json) | — | [itinerary · Who goes ashore?](../data/lusiads-itinerary/map.json) | — |
+| The Lusiads | [warp · narrative · 74](../data/lusiads-timeline/geography.json) | — | [itinerary · Who goes ashore?](../data/lusiads-itinerary/map.json) | — |
 | The Four Branches of the Mabinogi | [chronicle · 72](../data/mabinogion-timeline/geography.json) | [38 / 9 / 23](../data/mabinogion-kin/geography.json) | [board · One child, two names](../data/mabinogion/map.json) | — |
 | Le Morte d’Arthur | [braid · 58](../data/malory-timeline/geography.json) | [36 / 6 / 24](../data/malory-kin/geography.json) | [board · The books at Salisbury](../data/malory/map.json) | — |
 | The Travels of Sir John Mandeville | [chronicle · 16](../data/mandeville-timeline/geography.json) | — | [itinerary · In sight before arrival](../data/mandeville-itinerary/map.json) | — |
 | The Book of Ser Marco Polo | [chronicle · 17](../data/marco-polo-timeline/geography.json) | — | [itinerary · Who stayed a year?](../data/marco-polo-itinerary/map.json) | — |
 | Martín Fierro | [chronicle · 99](../data/martin-fierro-timeline/geography.json) | — | [itinerary · Companions at the crossing](../data/martin-fierro-itinerary/map.json) | — |
-| Metamorphoses | [chronicle · 39](../data/metamorphoses-timeline/geography.json) | — | [board · Who names the bird?](../data/metamorphoses/map.json) | — |
+| Metamorphoses | [chronicle · 129](../data/metamorphoses-timeline/geography.json) | — | [board · Who names the bird?](../data/metamorphoses/map.json) | — |
 | Moll Flanders | [chronicle · 103](../data/moll-flanders-timeline/geography.json) | — | [itinerary · Eight years on either side](../data/moll-flanders-itinerary/map.json) | — |
 | Orlando Furioso | [chronicle · 91](../data/orlando-furioso-timeline/geography.json) | [28 / 4 / 14](../data/orlando-furioso-kin/geography.json) | [board · The borrowed face](../data/orlando-furioso-ring/map.json) | — |
 | Os Sertões | [chronicle · 103](../data/os-sertoes-timeline/geography.json) | — | [itinerary · Who reaches the square?](../data/os-sertoes-itinerary/map.json) | — |
 | Paradise Lost | [warp · narrative · 50](../data/paradise-lost-timeline/geography.json) | [25 / 6 / 14](../data/paradise-lost-kin/geography.json) | [board · One road, twice told](../data/paradise-lost-bridge/map.json) | — |
 | The Pilgrim’s Progress | [chronicle · 106](../data/pilgrims-progress-timeline/geography.json) | [29 / 7 / 9](../data/pilgrims-progress-kin/geography.json) | [board · Who gets through?](../data/pilgrims-progress-crossings/map.json) | — |
-| Vālmīki’s Rāmāyaṇa | [warp · narrative · 29](../data/ramayana-timeline/geography.json) | [17 / 4 / 12](../data/ramayana-kin/geography.json) | [board · A pause in the telling](../data/ramayana-flight/map.json) | — |
+| Vālmīki’s Rāmāyaṇa | [warp · narrative · 69](../data/ramayana-timeline/geography.json) | [53 / 13 / 34](../data/ramayana-kin/geography.json) | [board · A pause in the telling](../data/ramayana-flight/map.json) | — |
 | Reamde and Fall | [chronicle · 60](../data/reamde-and-fall-timeline/geography.json) | — | [board · Late recognition](../data/reamde-and-fall/map.json) · [itinerary · Two nights with Richard](../data/reamde-and-fall-itinerary/map.json) | — |
 | River of Stars | [chronicle · 107](../data/river-of-stars-timeline/geography.json) | [57 / 9 / 34](../data/river-of-stars-kin/geography.json) | [board · The seventh death](../data/river-of-stars/map.json) | — |
 | Robinson Crusoe | [chronicle · 31](../data/robinson-crusoe-timeline/geography.json) | — | [itinerary · Two visits to the island](../data/robinson-crusoe-itinerary/map.json) | — |
-| The Song of Roland | [chronicle · 38](../data/roland-timeline/geography.json) | — | [itinerary · Twice at Rencesvals](../data/roland-itinerary/map.json) | — |
+| The Song of Roland | [chronicle · 79](../data/roland-timeline/geography.json) | — | [itinerary · Twice at Rencesvals](../data/roland-itinerary/map.json) | — |
 | The Sarantine Mosaic | [chronicle · 131](../data/sarantine-mosaic-timeline/geography.json) | [40 / 9 / 17](../data/sarantine-mosaic-kin/geography.json) | [board · The seal and the gate](../data/sarantine-mosaic-gifts/map.json) | — |
 | Seveneves | [chronicle · 78](../data/seveneves-timeline/geography.json) | — | [board · Luisa’s seat](../data/seveneves-council/map.json) | — |
 | Shadows of the Apt | [chronicle · 76](../data/shadows-of-the-apt-timeline/geography.json) | [25 / 2 / 19](../data/shadows-of-the-apt-kin/geography.json) | [board · A question of proof](../data/shadows-of-the-apt-witnesses/map.json) | — |

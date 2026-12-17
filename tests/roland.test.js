@@ -71,3 +71,55 @@ test("Every scene points to Scott-Moncrieff and all three views fit the library"
     assert.ok(Buffer.byteLength(renderThumbSVG(view)) < plateLimit(view));
   }
 });
+
+const stepsOf = key => land.books[0].routes.find(r => r.visits[0].id.startsWith(key + "/")).visits;
+
+test("The false drowning, water errand and last summons add no completed journeys", () => {
+  const at = id => stepsOf(id.split("/")[0]).find(v => v.id === id);
+  assert.match(at("keys/report").note, /claims.*drowned/);
+  assert.match(at("watch/wound").note, /Marsile’s uncle/);
+  assert.equal(stepsOf("mitre").at(-1).place, "Stream path");
+  assert.match(at("mitre/water").note, /before he can reach/);
+  assert.equal(stepsOf("justice").at(-1).place, "Royal chamber");
+  assert.match(at("justice/last").note, /Imphe in Bire/);
+  assert.ok(land.books[0].routes.every(r => r.stops.every(n => !/Bire|Imphe|Babilonie/.test(n))));
+  assert.equal(event("fleet").narrativeRole, "flashback");
+  assert.equal(event("search").narrativeRole, "flashback");
+});
+
+test("A pursuit ends at the river and the other reaches the city after Baligant falls", () => {
+  assert.deepEqual(stepsOf("pursuit").slice(2).map(v => v.place),
+    ["Valley of Shadows", "Sebre bank", "Meadow", "Battlefield", "Marble terraces"]);
+  assert.deepEqual(stepsOf("march").map(v => v.place),
+    ["Battlefield", "March plain", "Naimes’s rescue", "Duel", "Sarraguce"]);
+  assert.deepEqual(samples.filter(s => s.panelId === "return").map(s => s.id),
+    ["finds", "wagons", "challenge", "march", "rescue", "duel", "chase"]);
+  assert.ok(event("defeat").t < event("tower").t);
+  assert.deepEqual(["proof", "pledges", "sentence", "juliane", "commission"].map(id => event(id).t),
+    [286, 288, 289, 290, 291]);
+});
+
+test("Every new visit resolves to the right episode and every land leg has a path or a reason for the break", () => {
+  const visits = song.books[0].routes.flatMap(r => r.visits);
+  assert.deepEqual(visits.map(v => v.place).sort(), events.map(e => e.name).sort());
+  for (const scene of events) {
+    const visit = visits.find(v => v.place === scene.name);
+    assert.equal(visit.locator, scene.locator);
+    assert.deepEqual(visit.refs, scene.refs);
+  }
+  for (const r of land.books[0].routes) {
+    for (const [i, v] of r.visits.entries()) {
+      assert.match(v.locator, /ll\. \d+–\d+/);
+      assert.ok(v.refs.includes(0));
+      for (const { hash } of v.links) {
+        const [address, target] = hash.split("=");
+        assert.ok((address === "#roland-timeline?event" ? events : samples).some(e => e.id === target), hash);
+      }
+      if (!i) continue;
+      const before = r.stops[i - 1];
+      const passage = land.passages.find(p => p.from === before && p.to === v.place ||
+        !p.directed && p.to === before && p.from === v.place);
+      assert.ok(passage?.via?.length || passage?.break, v.id);
+    }
+  }
+});

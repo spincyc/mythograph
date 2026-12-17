@@ -8,9 +8,27 @@
     "https://museums.or.ke/the-portuguese-chapel/",
     "https://www.geonames.org/1037390/",
     "https://www.geonames.org/186301/",
-    "https://www.geonames.org/187968/"
+    "https://www.geonames.org/187968/",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/I",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/II",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/V",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/VI",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/VIII",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/IX",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/X",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/VII",
+    "https://www.geonames.org/2267057/",
+    "https://www.geonames.org/2265386/",
+    "https://www.geonames.org/2740637/",
+    "https://www.geonames.org/1265873/",
+    "https://www.geonames.org/1273874/",
+    "https://www.geonames.org/1272502/",
+    "https://www.geonames.org/1734759/",
+    "https://www.geonames.org/359796/",
+    "https://www.geonames.org/105343/",
+    "https://www.geonames.org/415189/"
   ],
-  "limits": "Mickle, Books I–II and V. Physical line numbers count from the Gutenberg 32528 header. Mombas and Mombassa refer to the same encounter. The ports stand for approaches and anchorages off the modern towns.",
+  "limits": "Mickle, Books I–X. Physical lines count from the Gutenberg 32528 header. Portuguese comparisons use canto and stanza. The bends between named coasts and the open-water positions are illustrative. Mombas and Mombassa name one encounter. The island remains outside the geographic chart.",
   "routes": [
     {
       "name": "Vasco’s fleet",
@@ -21,8 +39,8 @@
           "id": "fleet/pilot",
           "place": "Mozambique",
           "label": "A pilot for India",
-          "locator": "I · 3339–3350, 3384–3389, 3712–3726",
-          "refs": [0, 5],
+          "locator": "I · 3339–3350, 3384–3389, 3712–3726 · Portuguese I.54–55",
+          "refs": [0, 5, 8],
           "links": [
             { "hash": "#lusiads-timeline?event=harbour", "label": "The first offer" },
             { "hash": "#lusiads-timeline?event=again-mozambique", "label": "The second name" }
@@ -33,8 +51,8 @@
           "id": "fleet/bar",
           "place": "Mombas",
           "label": "Beyond Quiloa",
-          "locator": "I · 3743–3789, 3797–3804 · II · 3949–3988, 4023–4042",
-          "refs": [0, 2, 3, 6],
+          "locator": "I · 3743–3789, 3797–3804 · II · 3949–3988, 4023–4042 · Portuguese I.98–103, II.7–15",
+          "refs": [0, 2, 3, 6, 8, 9],
           "links": [
             { "hash": "#lusiads-timeline?event=miss", "label": "The missed island" },
             { "hash": "#lusiads-timeline?event=mombas", "label": "Town and island" }
@@ -45,19 +63,845 @@
           "id": "fleet/listener",
           "place": "Melinda",
           "label": "The king listens",
-          "locator": "II · 4406–4434, 4571–4614, 4629–4631, 4674–4685 · V · 7629–7641",
-          "refs": [0, 4, 7],
+          "locator": "II · 4406–4434, 4571–4614, 4629–4631, 4674–4685 · V · 7629–7641 · Portuguese II.101, 106–108, V.84–85",
+          "refs": [0, 4, 7, 9, 10],
           "links": [
             { "hash": "#lusiads-timeline?event=again-quiloa", "label": "Quiloa first" },
             { "hash": "#lusiads-timeline?event=again-mozambique", "label": "Mozambique second" },
             { "hash": "#lusiads-timeline?event=again-mombas", "label": "Mombassa last" },
             { "hash": "#lusiads-itinerary?item=question", "label": "At anchor" }
           ],
-          "note": "The king joins Vasco on his barge. The boatmen rest their oars. Vasco says the king has heard about all three dangers already. In two lines he reverses the first two names."
+          "note": "The king joins Vasco on his barge. The boatmen rest their oars. Vasco says the king has heard about all three dangers already. In two lines Mickle reverses the first two names. Portuguese V.84 names Mozambique and Mombaça here and leaves out Quíloa."
         }
       ],
-      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
-      "note": "From Mozambique to Mombas in Book I, then on to Melinda in II. The finer lines trace the couplet in V. Only in VI, 7800–7818, do the ships leave Melinda for India."
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "note": "From Mozambique to Mombas in Book I, then on to Melinda in II. The king listens through the history and the remembered voyage. Only in VI, 7800–7818, do the ships leave for India."
+    },
+    {
+      "name": "Vasco’s history",
+      "tint": "#734269",
+      "stops": ["Ourique", "Lisbon", "Coimbra", "Ceuta", "Lisbon"],
+      "visits": [
+        {
+          "id": "kings/field",
+          "place": "Ourique",
+          "label": "A crown in the field",
+          "locator": "III · 5083–5088, 5112–5120",
+          "note": "Vasco moves his audience from the sound of war along the Tagus to standards on the plain. The soldiers acclaim their king. The town orients the scene without locating the battlefield.",
+          "refs": [0, 17],
+          "links": [
+            { "hash": "#lusiads-timeline?event=ourique", "label": "A crown in the field" }
+          ]
+        },
+        {
+          "id": "kings/walls",
+          "place": "Lisbon",
+          "label": "A siege on the Tagus",
+          "locator": "III · 5205–5216, 5233–5242",
+          "note": "Ships outside the walls swell the forces at Lisbon. The river enters the telling as if it could feel the shock when the towers fall.",
+          "refs": [0, 16],
+          "links": [
+            { "hash": "#lusiads-timeline?event=lisbon", "label": "A siege on the Tagus" }
+          ]
+        },
+        {
+          "id": "kings/school",
+          "place": "Coimbra",
+          "label": "A seat of learning",
+          "locator": "III · 5538–5546, 5722–5726, 5872–5876",
+          "note": "The Mondego first invites the arts to settle. Later Vasco makes its groves the setting for Inez and gives the mourning over her death to the nymphs of the same river.",
+          "refs": [0, 18],
+          "links": [
+            { "hash": "#lusiads-timeline?event=inez", "label": "A seat of learning" }
+          ]
+        },
+        {
+          "id": "kings/fort",
+          "place": "Ceuta",
+          "label": "The price of a fortress",
+          "locator": "IV · 6420–6445",
+          "note": "John’s flag rises above the towers. In the next reign the same possession becomes a ransom. Vasco praises the prince who accepts death in prison rather than the proposed exchange.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=ceuta", "label": "The price of a fortress" }
+          ]
+        },
+        {
+          "id": "kings/crowd",
+          "place": "Lisbon",
+          "label": "A dissenting voice",
+          "locator": "IV · 6714–6721, 6759–6770, 6776–6791",
+          "note": "The people pour through Lisbon’s gates. Amid the cries of families an old man raises his hand and attacks the pursuit of honour that animates so much of the captain’s story.",
+          "refs": [0, 16],
+          "links": [
+            { "hash": "#lusiads-timeline?event=warning", "label": "A dissenting voice" }
+          ]
+        }
+      ],
+      "refs": [0, 17, 16, 18],
+      "note": "At Melinda Vasco ranges across reigns. The places in III–IV locate a battle, a siege, a school and the price put on a captive’s freedom. The gaps separate episodes in his speech."
+    },
+    {
+      "name": "Vasco remembers the Atlantic",
+      "tint": "#155978",
+      "stops": [
+        "Lisbon", "Madeira", "Jago", "Cape of Palms", "São Tomé", "Congo coast", "Cape of Tempests", "Holy Cross",
+        "Good Signs"
+      ],
+      "visits": [
+        {
+          "id": "outward/tagus",
+          "place": "Lisbon",
+          "label": "Look back at the shore",
+          "locator": "V · 6878–6895",
+          "note": "The old speaker is still on the beach as the ships leave. The sun stands in Leo. From the moving ships the captain sees the familiar river dwindle.",
+          "refs": [0, 16],
+          "links": [
+            { "hash": "#lusiads-timeline?event=departure", "label": "Look back at the shore" }
+          ]
+        },
+        {
+          "id": "outward/madeira",
+          "place": "Madeira",
+          "label": "An island left behind",
+          "locator": "V · 6897–6913, note 340",
+          "note": "Madeira offers a vision of fertile groves as the prows turn away from its coast. Vasco gives his listener no landing here.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=madeira", "label": "An island left behind" }
+          ]
+        },
+        {
+          "id": "outward/stores",
+          "place": "Jago",
+          "label": "Anchor and resupply",
+          "locator": "V · 6931–6952",
+          "note": "Vasco distinguishes the cape seen in the distance from the islands to which the ships sail. At Jago they care for the sick and renew stores before the wind rises again.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=jago", "label": "Anchor and resupply" }
+          ]
+        },
+        {
+          "id": "outward/palms",
+          "place": "Cape of Palms",
+          "label": "A headland named",
+          "locator": "V · 6953–6958, 6969–6976",
+          "note": "Past the Gambia and the heights of Leona, Vasco names a projecting cape. The towers along this part of the coast suggest earlier Portuguese activity to his listeners.",
+          "refs": [0]
+        },
+        {
+          "id": "outward/thomas",
+          "place": "São Tomé",
+          "label": "The island of Thomas",
+          "locator": "V · 6977–6979",
+          "note": "The wind fills the sails as the fleet passes an island Vasco identifies by a saint’s name. Congo comes into the account immediately after it.",
+          "refs": [0]
+        },
+        {
+          "id": "outward/coast",
+          "place": "Congo coast",
+          "label": "A change in the sky",
+          "locator": "V · 6979–6997, 7012–7014",
+          "note": "After the banks and temples in his description of Congo, Vasco changes his bearings to the stars. The northern guide drops and a cross appears to the south. The sighting has no measured position.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=cross", "label": "A change in the sky" }
+          ]
+        },
+        {
+          "id": "outward/cape",
+          "place": "Cape of Tempests",
+          "label": "The voice and the rock",
+          "locator": "V · 7190–7201, 7317–7323, 7434–7448",
+          "note": "A cloud takes the form of a speaker who identifies himself with the cape. When daylight returns the sailors see the headland itself curve away behind them.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=spirit", "label": "The voice and the rock" }
+          ]
+        },
+        {
+          "id": "outward/turn",
+          "place": "Holy Cross",
+          "label": "An earlier limit",
+          "locator": "V · 7473–7483, note 371",
+          "note": "The turn north makes the southern pole drop in the sky. The island recedes as Vasco remembers the earlier navigator who had already cast anchor near it.",
+          "refs": [0]
+        },
+        {
+          "id": "outward/river",
+          "place": "Good Signs",
+          "label": "News in a shared language",
+          "locator": "V · 7571–7598, 7600–7609, 7625–7628",
+          "note": "Fernando understands enough Arabic to learn of vessels trading with India. The river gets its hopeful name. While the men tend the hulls, illness spreads. The position stands for this stretch of coast.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=river", "label": "News in a shared language" }
+          ]
+        }
+      ],
+      "refs": [0, 16],
+      "note": "The captain retraces the coast as he describes it in V. Madeira, São Tomé and Holy Cross pass in view. Jago is an anchorage. The blue course follows this poem’s coastal sequence, without reconstructing the historical ships’ log."
+    },
+    {
+      "name": "Magricio in Veloso’s tale",
+      "tint": "#a73b29",
+      "stops": ["Oporto", "Leon and Castile", "Navarre", "Pyrenees", "Gaul", "Belgia", "London"],
+      "visits": [
+        {
+          "id": "knight/part",
+          "place": "Oporto",
+          "label": "A sloop for the company",
+          "locator": "VI · 8163–8188, note 427",
+          "note": "Horses and armour go aboard at the port identified in the note as Oporto. Magricio asks to go by land and promises to meet his companions at the lists.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=knights", "label": "A sloop for the company" }
+          ]
+        },
+        {
+          "id": "knight/fields",
+          "place": "Leon and Castile",
+          "label": "Fields of victory",
+          "locator": "VI · 8190–8193",
+          "note": "The knight interrupts his journey to look at the fields where his countrymen fought. Veloso names both regions without giving the individual battles.",
+          "refs": [0]
+        },
+        {
+          "id": "knight/border",
+          "place": "Navarre",
+          "label": "A change in terrain",
+          "locator": "VI · 8194–8197",
+          "note": "The account names Navarre just before the rising rocks and the wolf’s range. The mountains will take the place of the remembered battlefields.",
+          "refs": [0]
+        },
+        {
+          "id": "knight/range",
+          "place": "Pyrenees",
+          "label": "A mountain barrier",
+          "locator": "VI · 8194–8198",
+          "note": "Veloso gives the hero glens and cloud-covered rock to cross before the cultivated country of Gaul. The line represents the range without choosing a pass.",
+          "refs": [0]
+        },
+        {
+          "id": "knight/plains",
+          "place": "Gaul",
+          "label": "Time to wander",
+          "locator": "VI · 8198–8201",
+          "note": "The traveller lingers on the way through the valleys and wheat fields. The longer he takes, the closer his companions come to fighting short of a knight.",
+          "refs": [0]
+        },
+        {
+          "id": "knight/delay",
+          "place": "Belgia",
+          "label": "An unexplained delay",
+          "locator": "VI · 8199–8206",
+          "note": "Veloso leaves Magricio occupied in Belgia and changes to the men who have already crossed by sea. Their welcome at London makes his absence visible.",
+          "refs": [0]
+        },
+        {
+          "id": "knight/lists",
+          "place": "London",
+          "label": "The twelfth champion",
+          "locator": "VI · 8205–8223, 8241–8255",
+          "note": "One lady attends in mourning. A shout turns every head and Magricio rides into the lists. She exchanges her mourning clothes for purple and gold just before the signal.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=lists", "label": "The twelfth champion" }
+          ]
+        }
+      ],
+      "refs": [0],
+      "note": "On the night watch in VI, Veloso follows one knight overland and lets the others sail directly to England. The plot leaves the Channel crossing undescribed. Positions within the named regions are approximate."
+    },
+    {
+      "name": "The pilots of Melinda",
+      "tint": "#155978",
+      "stops": ["Off Melinda", "Midnight watch", "Storm", "Malabar sighted", "Calicut"],
+      "visits": [
+        {
+          "id": "pilot/east",
+          "place": "Off Melinda",
+          "label": "A different guide",
+          "locator": "VI · 7800–7818 · Portuguese VI.3–5",
+          "note": "The king asks the fleet to return. The pilots embark and the helmsman turns toward sunrise. The Portuguese narrator expressly contrasts this guide’s reliability with earlier deceit.",
+          "refs": [0, 11],
+          "links": [
+            { "hash": "#lusiads-timeline?event=parting", "label": "A different guide" }
+          ]
+        },
+        {
+          "id": "pilot/watch",
+          "place": "Midnight watch",
+          "label": "A way to stay awake",
+          "locator": "VI · 8054–8083",
+          "note": "While the sea powers debate below, the ships still move through smooth water. Leonardo suggests a love story. Veloso wins the watch over to a tale of combat.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=watch", "label": "A way to stay awake" }
+          ]
+        },
+        {
+          "id": "pilot/squall",
+          "place": "Storm",
+          "label": "The order to shorten sail",
+          "locator": "VI · 8322–8338, 8456–8465",
+          "note": "The listeners want more of England. The master has lost sight of the stars and calls for the topsails to come down. The torn rigging shows how little time the watch has had.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=storm", "label": "The order to shorten sail" }
+          ]
+        },
+        {
+          "id": "pilot/mountains",
+          "place": "Malabar sighted",
+          "label": "Two voices call land",
+          "locator": "VI · 8503–8516",
+          "note": "At dawn mountains show above the water. The men aloft give the first cry and Melinda’s pilot supplies the name of India. Vasco falls to his knees.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=india", "label": "Two voices call land" }
+          ]
+        },
+        {
+          "id": "pilot/towers",
+          "place": "Calicut",
+          "label": "Boats from the port",
+          "locator": "VII · 8717–8726",
+          "note": "The distant outline resolves into towers. A flotilla of local boats now directs the ships, taking over the last part of the approach from the ocean pilot.",
+          "refs": [0, 19],
+          "links": [
+            { "hash": "#lusiads-timeline?event=calicut", "label": "Boats from the port" }
+          ]
+        }
+      ],
+      "refs": [0, 11, 19],
+      "note": "The fleet moves again only in VI. The watch and the squall divide the sea leg schematically. The lookout’s cry and the pilot’s identification come before the approach to the harbour in VII."
+    },
+    {
+      "name": "Bacchus changes shape",
+      "tint": "#734269",
+      "stops": ["Mozambique", "Mombas", "Storm", "Calicut"],
+      "visits": [
+        {
+          "id": "masks/counsel",
+          "place": "Mozambique",
+          "label": "A respected adviser",
+          "locator": "I · 3517–3543, 3559–3574",
+          "note": "Bacchus fears the loss of his fame in India. In the shape of a local elder he suggests an ambush at the spring, with a treacherous pilot as his second plan.",
+          "refs": [0, 5],
+          "links": [
+            { "hash": "#lusiads-timeline?event=sage", "label": "A respected adviser" }
+          ]
+        },
+        {
+          "id": "masks/altar",
+          "place": "Mombas",
+          "label": "A counterfeit priest",
+          "locator": "II · 3949–3969 · Portuguese II.10–12",
+          "note": "The god makes an altar and leads the heralds to trust the signs of worship. In Portuguese the painted dove and the apostles form part of the deception.",
+          "refs": [0, 9, 6],
+          "links": [
+            { "hash": "#lusiads-timeline?event=altar", "label": "A counterfeit priest" }
+          ]
+        },
+        {
+          "id": "masks/winds",
+          "place": "Storm",
+          "label": "The winds released",
+          "locator": "VI · 7823–7844, 8033–8048, 8322–8338",
+          "note": "The god appeals to Neptune below the sea. By the time Proteus would speak the command has gone out. Its result reaches the watch in the middle of a story.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=neptune", "label": "The winds released" }
+          ]
+        },
+        {
+          "id": "masks/dream",
+          "place": "Calicut",
+          "label": "A warning in sleep",
+          "locator": "VIII · 9797–9818",
+          "note": "In a priest’s dream the god takes a new likeness and warns of a future foreign throne. When the priest dismisses the apparition it returns with a sharper rebuke.",
+          "refs": [0, 19],
+          "links": [
+            { "hash": "#lusiads-timeline?event=dream", "label": "A warning in sleep" }
+          ]
+        }
+      ],
+      "refs": [0, 5, 9, 6, 19],
+      "note": "Follow the settings of the god’s interventions. The breaks leave his journeys between scenes uncharted. The storm marks the effect of the sea council on the ships."
+    },
+    {
+      "name": "Vasco at Calicut",
+      "tint": "#a73b29",
+      "stops": ["Barges", "Landing", "City gate", "Temple", "Royal gate", "Throne", "Lodgings", "State room", "Fleet"],
+      "visits": [
+        {
+          "id": "embassy/stream",
+          "place": "Barges",
+          "label": "From salt to fresh water",
+          "locator": "VII · 9006–9017",
+          "note": "Oars strike first the surf and then the cold water of a stream. This small change marks the passage inland more precisely than the crowds on either bank.",
+          "refs": [0]
+        },
+        {
+          "id": "embassy/minister",
+          "place": "Landing",
+          "label": "The Catual receives Vasco",
+          "locator": "VII · 9018–9031",
+          "note": "The minister waits by the water. He embraces the captain and guides the procession. Vasco takes a covered seat carried on shoulders.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=landing", "label": "The Catual receives Vasco" }
+          ]
+        },
+        {
+          "id": "embassy/gate",
+          "place": "City gate",
+          "label": "Between languages",
+          "locator": "VII · 9032–9040",
+          "note": "The people in the crowd can make little of each other’s words. Mozaide interprets for the two leaders as they pass the gate.",
+          "refs": [0]
+        },
+        {
+          "id": "embassy/images",
+          "place": "Temple",
+          "label": "A second scene of worship",
+          "locator": "VII · 9040–9057",
+          "note": "The visitors enter a temple and examine figures of wood, stone and gold. Their comparisons belong to the travellers’ own store of images.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=temple", "label": "A second scene of worship" }
+          ]
+        },
+        {
+          "id": "embassy/wall",
+          "place": "Royal gate",
+          "label": "An unfinished history",
+          "locator": "VII · 9063–9077, 9109–9118",
+          "note": "The procession reaches the palace reliefs. The Catual asks the visitors to consider the space still uncarved beside the figures.",
+          "refs": [0]
+        },
+        {
+          "id": "embassy/offer",
+          "place": "Throne",
+          "label": "An offer of commerce",
+          "locator": "VII · 9156–9168, 9179–9205",
+          "note": "The king seats Vasco closer than his followers. The captain offers trade and military support. The king reserves his answer until he can learn more about the visitors.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=throne", "label": "An offer of commerce" }
+          ]
+        },
+        {
+          "id": "embassy/sleep",
+          "place": "Lodgings",
+          "label": "Questions after the feast",
+          "locator": "VII · 9212–9225",
+          "note": "The party leaves the hall for the regent’s hospitality. While Vasco rests the Catual privately asks Mozaide about the visitors’ ruler and religion.",
+          "refs": [0]
+        },
+        {
+          "id": "embassy/prison",
+          "place": "State room",
+          "label": "A captain detained",
+          "locator": "VIII · 9952–9966, 10134–10139 · Portuguese VIII.93–96",
+          "note": "Summoned again, Vasco hears himself accused of piracy. Mickle confines him overnight. The Portuguese captain sends for merchandise, obtains his release and stays aboard.",
+          "refs": [0, 12],
+          "links": [
+            { "hash": "#lusiads-timeline?event=detention", "label": "A captain detained" }
+          ]
+        },
+        {
+          "id": "embassy/flag",
+          "place": "Fleet",
+          "label": "Barges return",
+          "locator": "IX · 10463–10476, note 550 · Portuguese IX.8–14",
+          "note": "Mickle’s Vasco demands his standard above the palace and returns by royal barge. In Portuguese the factors are detained and Vasco seizes gem merchants. Their families press for an exchange.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#lusiads-timeline?event=release", "label": "Barges return" }
+          ]
+        }
+      ],
+      "refs": [0, 12, 13],
+      "note": "The upper strip follows the shore party through the city. Landmarks are in narrative order. The release in the last step belongs to Mickle’s rewriting. In Portuguese the goods have already secured Vasco’s freedom in VIII."
+    },
+    {
+      "name": "The Catual and Paulus",
+      "tint": "#734269",
+      "stops": ["Lodgings", "Fleet", "Lisbon", "Ceuta", "Calicut"],
+      "visits": [
+        {
+          "id": "flags/ask",
+          "place": "Lodgings",
+          "label": "A private inquiry",
+          "locator": "VII · 9212–9228, 9253–9262 · Portuguese VII.67, 72",
+          "note": "At the regent’s residence the Catual questions Mozaide about the newcomers. Mozaide urges him to see the ships and question the Portuguese for himself.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#lusiads-timeline?event=interpreter", "label": "A private inquiry" }
+          ]
+        },
+        {
+          "id": "flags/aboard",
+          "place": "Fleet",
+          "label": "A guide on deck",
+          "locator": "VII · 9264–9277 · VIII · 9409–9429 · Portuguese VII.73–74, VIII.1–4",
+          "note": "Paulus receives the Catual and begins with Lusus. In Mickle the interpreter conveys alternatives, son or companion of Bacchus. In Portuguese Paulo makes Luso both.",
+          "refs": [0, 15, 12],
+          "links": [
+            { "hash": "#lusiads-timeline?event=flags", "label": "A guide on deck" }
+          ]
+        },
+        {
+          "id": "flags/walls",
+          "place": "Lisbon",
+          "label": "Two views of Lisbon",
+          "locator": "VIII · 9436–9445, 9690–9699",
+          "note": "Paulus credits Ulysses with laying the walls of Lisbon. A later picture brings the same city back as a harbour where a few Portuguese galleys must pass a much larger fleet.",
+          "refs": [0, 16],
+          "links": [
+            { "hash": "#lusiads-timeline?event=painted", "label": "Two views of Lisbon" }
+          ]
+        },
+        {
+          "id": "flags/henry",
+          "place": "Ceuta",
+          "label": "Two men named Henry",
+          "locator": "VIII · 9471–9478, 9737–9754",
+          "note": "An earlier Henry went to Jerusalem. This one inspires sailors to leave sight of land. The flag shows him at the breach in Ceuta’s wall, an exploit Paulus adds to the maritime praise.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=breach", "label": "Two men named Henry" }
+          ]
+        },
+        {
+          "id": "flags/dusk",
+          "place": "Calicut",
+          "label": "Back to shore",
+          "locator": "VIII · 9758–9774",
+          "note": "Paulus ends with the neglected painter whose work gave others fame. The Catual keeps asking about the wars until the evening wind rises. Only then does he leave with his attendants.",
+          "refs": [0, 19]
+        }
+      ],
+      "refs": [0, 15, 12, 16, 19],
+      "note": "The minister who received Vasco on land becomes a guest aboard ship. Lisbon and Ceuta belong to the pictures that Paulus interprets for him. The visitor goes back to the Indian shore at dusk."
+    },
+    {
+      "name": "From the floating island to the Tagus",
+      "tint": "#734269",
+      "stops": ["Bay", "Strand", "Groves", "Bowers", "Palace", "Banquet", "Ascent", "Summit", "Shore", "Lisbon"],
+      "visits": [
+        {
+          "id": "isle/haven",
+          "place": "Bay",
+          "label": "A search for provisions",
+          "locator": "IX · 10759–10784",
+          "note": "While the pilot looks for a place to send boats for supplies, Venus brings the island into sight and makes it stand still. The ships slip into the sheltered water.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=island", "label": "A search for provisions" }
+          ]
+        },
+        {
+          "id": "isle/land",
+          "place": "Strand",
+          "label": "The crews spring ashore",
+          "locator": "IX · 10937–10944, 10953–10963",
+          "note": "A swan sails over the lake and a hare crosses the glade. Only after this pause to watch the animals does the fleet drop anchor and the company run ashore.",
+          "refs": [0]
+        },
+        {
+          "id": "isle/hunt",
+          "place": "Groves",
+          "label": "A challenge from Veloso",
+          "locator": "IX · 11000–11034",
+          "note": "The hunters let their arrows fall as figures appear between the branches. Veloso urges his companions to find out if the forms are spirits or living beings.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=hunt", "label": "A challenge from Veloso" }
+          ]
+        },
+        {
+          "id": "isle/vows",
+          "place": "Bowers",
+          "label": "A crown and a vow",
+          "locator": "IX · 11223–11240, 11264–11273",
+          "note": "Nymphs crown the heroes with wreaths and join them in marriage. A song gives the lasting companionship an allegorical sense. It is the endurance of renown.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=vows", "label": "A crown and a vow" }
+          ]
+        },
+        {
+          "id": "isle/crystal",
+          "place": "Palace",
+          "label": "A hand extended",
+          "locator": "IX · 11241–11256",
+          "note": "The queen leads the captain by the hand from the bower to a palace of crystal on the mountain. The poem anticipates the globe that she will later show the whole company.",
+          "refs": [0]
+        },
+        {
+          "id": "isle/feast",
+          "place": "Banquet",
+          "label": "A new audience",
+          "locator": "X · 11653–11672, 11694–11705",
+          "note": "The other couples come up from their bowers at twilight. A table takes the place of the barge at Melinda. This time the sailors listen while a singer tells of victories to come.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=feast", "label": "A new audience" }
+          ]
+        },
+        {
+          "id": "isle/path",
+          "place": "Ascent",
+          "label": "A difficult path",
+          "locator": "X · 12150–12165",
+          "note": "After the song, the guide offers a sight beyond the reach of ordinary science. She warns the company of briers and splintered stone and takes Vasco’s hand.",
+          "refs": [0]
+        },
+        {
+          "id": "isle/model",
+          "place": "Summit",
+          "label": "A globe in motion",
+          "locator": "X · 12165–12180, 12240–12243, 12265–12271",
+          "note": "The company looks through moving spheres to Earth at the centre. A Swan and a Hare appear again, this time among the stars. The next coastlines are seen from here.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=ascent", "label": "A globe in motion" }
+          ]
+        },
+        {
+          "id": "isle/sail",
+          "place": "Shore",
+          "label": "The signal to embark",
+          "locator": "X · 12734–12749 · Portuguese X.143",
+          "note": "The goddess promises a quiet sea. Vasco waves the company down to the ships. The nymphs will travel with the sailors, fulfilling the promise of the crowns.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#lusiads-timeline?event=farewell", "label": "The signal to embark" }
+          ]
+        },
+        {
+          "id": "isle/home",
+          "place": "Lisbon",
+          "label": "The river receives the fleet",
+          "locator": "X · 12749–12768 · Portuguese X.144–146",
+          "note": "Camões moves from open sea to the fields of home and the mouth of the Tagus. The poet turns next to the reception of his own song and addresses Sebastian.",
+          "refs": [0, 14, 16],
+          "links": [
+            { "hash": "#lusiads-timeline?event=return", "label": "The river receives the fleet" }
+          ]
+        }
+      ],
+      "refs": [0, 14, 16],
+      "note": "The lower strip is an itinerary on an island Venus moves into view. It has no fixed longitude. The last gap follows the compression of the homeward voyage into a few lines."
+    },
+    {
+      "name": "Jove’s promise to Venus",
+      "tint": "#dfa343",
+      "stops": ["Ormuz", "Diu", "Goa", "Calicut", "Cochin"],
+      "visits": [
+        {
+          "id": "oracle/gulf",
+          "place": "Ormuz",
+          "label": "Twice conquered",
+          "locator": "II · 4233–4236",
+          "note": "Jove promises the shore to Venus twice and imagines arrows turned against the defenders. The island singer will use the image again in X.",
+          "refs": [0]
+        },
+        {
+          "id": "oracle/walls",
+          "place": "Diu",
+          "label": "Two assaults",
+          "locator": "II · 4237–4242",
+          "note": "The next walls, spelled Dio here, withstand two attacks. The shift from conquest to defence belongs to Jove’s argument that Venus need have no fear.",
+          "refs": [0, 21]
+        },
+        {
+          "id": "oracle/gate",
+          "place": "Goa",
+          "label": "Banners above captives",
+          "locator": "II · 4244–4249",
+          "note": "Jove pictures Portuguese colours flying over the ramparts and people in chains at the gate. His reassurance to Venus includes the cost imposed on the conquered.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=promise", "label": "Banners above captives" }
+          ]
+        },
+        {
+          "id": "oracle/attack",
+          "place": "Calicut",
+          "label": "An assault foreseen",
+          "locator": "II · 4250–4253",
+          "note": "After the defence of Conanour, Jove names Calicut as a target. Its first appearance in his speech precedes the boats and negotiations of VII.",
+          "refs": [0, 19]
+        },
+        {
+          "id": "oracle/defence",
+          "place": "Cochin",
+          "label": "One defender",
+          "locator": "II · 4254–4259",
+          "note": "The speaker compares waves breaking on a rock to the assault on Cochin. He singles out one defender without yet naming the hero in these lines.",
+          "refs": [0, 20]
+        }
+      ],
+      "refs": [0, 21, 19, 20],
+      "note": "From the dangers off Mombas, Jove looks ahead to a succession of campaigns. The future tense holds together places which belong to different soldiers and sieges."
+    },
+    {
+      "name": "The singer’s future wars",
+      "tint": "#a73b29",
+      "stops": ["Lisbon", "Melinda", "Madagascar", "Ormuz", "Goa", "Malacca", "Diu"],
+      "visits": [
+        {
+          "id": "song/sail",
+          "place": "Lisbon",
+          "label": "Pacheco sets out",
+          "locator": "X · 11741–11754",
+          "note": "A new hero sails from the Tagus. The singer compares Pacheco to Achilles and imagines the ship settling lower in the water under his weight.",
+          "refs": [0, 16],
+          "links": [
+            { "hash": "#lusiads-timeline?event=pacheco", "label": "Pacheco sets out" }
+          ]
+        },
+        {
+          "id": "song/ally",
+          "place": "Melinda",
+          "label": "An ally in danger",
+          "locator": "X · 11906–11910",
+          "note": "The port where Vasco found a listener and a pilot returns in a war song. This time the singer credits Cunia with its defence.",
+          "refs": [0, 7]
+        },
+        {
+          "id": "song/name",
+          "place": "Madagascar",
+          "label": "The range of a name",
+          "locator": "X · 11910–11913",
+          "note": "In the singer’s account the valleys of Madagascar will echo Cunia’s fame. That is a measure of renown and makes no claim about where he anchors.",
+          "refs": [0]
+        },
+        {
+          "id": "song/arrows",
+          "place": "Ormuz",
+          "label": "A repeated sign",
+          "locator": "X · 11915–11926",
+          "note": "The singer now names Albuquerque. Arrows turned back on the defenders recall the sign Jove promised Venus in II, 4233–4236.",
+          "refs": [0]
+        },
+        {
+          "id": "song/breach",
+          "place": "Goa",
+          "label": "Through the breach",
+          "locator": "X · 11928–11935",
+          "note": "The singer brings the laurels promised to Albuquerque into the present tense of her vision, then shows the walls broken by force.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=goa", "label": "Through the breach" }
+          ]
+        },
+        {
+          "id": "song/pause",
+          "place": "Malacca",
+          "label": "Praise interrupted",
+          "locator": "X · 11936–11945",
+          "note": "The song crosses to Malacca and sets spices beside gold. As the singer begins to qualify her praise of Albuquerque she breaks off.",
+          "refs": [0, 22]
+        },
+        {
+          "id": "song/justice",
+          "place": "Diu",
+          "label": "A different kind of victory",
+          "locator": "X · 12039–12049",
+          "note": "The singer treats the taking of Diu as secondary to Nunio’s readiness to hear an Indian complainant against a Portuguese adversary.",
+          "refs": [0, 21],
+          "links": [
+            { "hash": "#lusiads-timeline?event=justice", "label": "A different kind of victory" }
+          ]
+        }
+      ],
+      "refs": [0, 16, 7, 22, 21],
+      "note": "The singer at the feast in X changes heroes as she changes coasts. Her account of battles and judgements belongs to the future of her listeners on the island."
+    },
+    {
+      "name": "The queen points out the world",
+      "tint": "#734269",
+      "stops": ["Suez", "Jidda", "Aden", "Ormuz", "Ceylon", "Meliapore", "Malacca", "Mecon"],
+      "visits": [
+        {
+          "id": "globe/egypt",
+          "place": "Suez",
+          "label": "Fleets at anchor",
+          "locator": "X · 12340–12347",
+          "note": "The fleet seen in shelter here belongs to Egypt. The guide turns from the familiar experience of anchoring to the story of the Israelites on the sea floor.",
+          "refs": [0, 23]
+        },
+        {
+          "id": "globe/arabia",
+          "place": "Jidda",
+          "label": "From Sinai to the port",
+          "locator": "X · 12348–12358",
+          "note": "As the gaze turns to Asia, Sinai and the next names on the Arabian coast occupy the same field of vision. Jidda comes just before Aden.",
+          "refs": [0, 24]
+        },
+        {
+          "id": "globe/point",
+          "place": "Aden",
+          "label": "A change of scale",
+          "locator": "X · 12358–12369",
+          "note": "Aden’s dry country gives way to a survey of the three Arabias. The guide brings in the camps of the interior as well as the harbours.",
+          "refs": [0, 25]
+        },
+        {
+          "id": "globe/gulf",
+          "place": "Ormuz",
+          "label": "A place seen three times",
+          "locator": "X · 12372–12378",
+          "note": "Two capes point towards Ormuz. The guide adds a future conflict to the port already named by Jove and by the singer.",
+          "refs": [0]
+        },
+        {
+          "id": "globe/island",
+          "place": "Ceylon",
+          "label": "An older name",
+          "locator": "X · 12414–12419",
+          "note": "The guide looks along the Indian coast toward Ceylon and supplies the classical name Taprobane. The river lands of the subcontinent follow.",
+          "refs": [0]
+        },
+        {
+          "id": "globe/tomb",
+          "place": "Meliapore",
+          "label": "A story within the survey",
+          "locator": "X · 12424–12436",
+          "note": "The towers of Meliapore give way to the tomb of Thomas. The guide interrupts her catalogue to narrate the apostle’s work in India.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=thomas", "label": "A story within the survey" }
+          ]
+        },
+        {
+          "id": "globe/harbour",
+          "place": "Malacca",
+          "label": "An imagined trading centre",
+          "locator": "X · 12523–12532",
+          "note": "The harbour is presented as the future meeting place of fleets gathering goods from many shores. The singer earlier named it in the story of Albuquerque.",
+          "refs": [0, 22]
+        },
+        {
+          "id": "globe/poem",
+          "place": "Mecon",
+          "label": "A poem rescued",
+          "locator": "X · 12559–12560, 12567–12577",
+          "note": "Addressing the river, the guide foresees a shipwreck and the survival of a wet poem about Vasco. The forecast briefly brings the making of this book inside its own geography.",
+          "refs": [0],
+          "links": [
+            { "hash": "#lusiads-timeline?event=mecon", "label": "A poem rescued" }
+          ]
+        }
+      ],
+      "refs": [0, 23, 24, 25, 22],
+      "note": "The fleet stays at the island while the guide moves the company’s gaze over the globe. The points are selected places in the order shown. Her accounts include both sacred history and forecasts."
     }
   ]
 }

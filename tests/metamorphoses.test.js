@@ -42,10 +42,29 @@ test("Two men see the bird, only Mopsus names Caeneus and a rival account surviv
   checkRoute(loadReader(), time, "#metamorphoses-timeline?event=hail", "hail");
 });
 
-test("Only the fleet connects two Aegean sites. Delos locates Anius’s telling", () => {
+test("The fleet alone joins two sites on the opening bird route. Delos locates Anius’s telling", () => {
   const reader = loadReader();
-  assert.deepEqual(land.passages.filter(p => !p.break).map(p => [p.from,p.to,p.mode]), [["Aulis","Troy","sea"]]);
-  assert.deepEqual(land.passages.filter(p => p.break).map(p => p.to), ["Megara","Aulis","Delos"]);
+  const pairs = route => route.stops.slice(1).map((place,i) => {
+    const passages = land.passages.filter(p => p.from === route.stops[i] && p.to === place);
+    assert.equal(passages.length,1,route.name+" to "+place);
+    return passages[0];
+  });
+  const [birds] = land.books[0].routes;
+  const sea = passages => passages.filter(p => !p.break).map(p => [p.from,p.to,p.mode]);
+  assert.deepEqual(sea(pairs(birds)), [["Aulis","Troy","sea"]]);
+  assert.deepEqual(pairs(birds).filter(p => p.break).map(p => p.to), ["Megara","Aulis","Delos"]);
+  assert.deepEqual(sea(land.passages), [
+    ["Aulis","Troy","sea"], ["Chios","Naxos","sea"], ["Athens","Aegina","sea"],
+    ["Buthrotus","Zancle","sea"], ["Cumae","Caieta","sea"], ["Cumae","Rome","sea"],
+  ]);
+  for (const p of land.books[0].routes.flatMap(pairs)) {
+    if (p.break) assert.ok(!p.via);
+    else {
+      const y = place => land.places.settlements[place][1];
+      assert.equal(y(p.from) < 660,y(p.to) < 660,"a line cannot join different map scales");
+      assert.ok(p.via.length && p.via.every(point => (point[1] < 660) === (y(p.from) < 660)));
+    }
+  }
   const parsed = reader.parseHashRoute("#metamorphoses-land?visit=birds%2Fdoves");
   const {route,index} = reader.findVisit(land,parsed.params.visit), visit = route.visits[index];
   assert.equal(visit.place, "Delos");
@@ -70,4 +89,33 @@ test("The Haliacmon and the ridges at Helicon and Ida stay on the geographic sid
   const [mx, my] = river.at(-1);
   assert.ok(mx > 0 && mx < ax && my < ay && coast.flat().some(p => near(p, [mx,my])),
     "The Haliacmon reaches the coast northwest of Aulis");
+});
+
+
+test("Each map and chronicle visit carries its own passage and every book has a place", () => {
+  const books = "I II III IV V VI VII VIII IX X XI XII XIII XIV XV".split(" ");
+  const events = new Map(time.geography.events.map(e => [e.id,e]));
+  const items = new Set(board.geography.spec.map(m => m.id));
+  for (const sheet of [land,time]) {
+    const [edition] = sheet.books;
+    const seen = new Set();
+    for (const route of edition.routes) {
+      assert.deepEqual(route.visits.map(v => v.place),route.stops);
+      for (const v of route.visits) {
+        const book = v.locator.split(".")[0], number = books.indexOf(book)+1;
+        seen.add(book);
+        assert.ok(number && v.note && v.refs.some(i => edition.sources[i].endsWith("Metamorph"+(number===1?"":number)+".php")),v.id);
+        for (const {hash} of v.links) {
+          const [page,key] = hash.split("=");
+          assert.ok(page === "#metamorphoses-timeline?event" ? events.has(key) :
+            page === "#metamorphoses?item" && items.has(key),hash);
+        }
+      }
+    }
+    assert.deepEqual(seen,new Set(books));
+  }
+  assert.deepEqual(new Set([...events.values()].map(e => e.locator.split(".")[0])),new Set(books));
+  assert.equal(time.geography.events.at(-1).locator,"XV.871–879");
+  assert.ok(events.get("tawny").refs.some(i => time.geography.sources[i].endsWith("ovid.met12.shtml")));
+  assert.ok(land.land.coast.every(p => new Set(p.map(point => point.join(","))).size >= 5));
 });

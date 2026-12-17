@@ -2,28 +2,651 @@
   "title": "Vālmīki’s Rāmāyaṇa",
   "sources": [
     "https://www.gutenberg.org/cache/epub/24869/pg24869.txt",
+    "https://www.valmikiramayan.net/utf8/yuddha/sarga123/yuddhaitrans123.htm",
+    "https://indology.info/bombay/ramayana/text/UD/Ram06.txt",
     "https://indology.info/bombay/ramayana/text/UD/Ram07.txt",
-    "https://www.valmikiramayan.net/utf8/yuddha/sarga123/yuddhaitrans123.htm"
+    "https://indology.info/bombay/ramayana/text/UD/Ram01.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram02.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram03.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram04.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram05.txt"
   ],
-  "limits": "Only the two boys below Sītā and Rāma belong to a younger generation here. The dashed invitation follows speech in Yuddha 123. Janaka’s account of the plough qualifies his claim to fatherhood. The twins belong to Book VII.",
+  "limits": "Read each household by generation within its own section. The four central weddings join the courts in Book I. A single descent names only the indicated parent. The twins and their cousins receive territories in Book VII. The invitation follows Yuddha 123.",
   "routes": [
     {
       "name": "Four princes",
-      "refs": [0],
+      "note": "From a single father to four different duties in the years of exile.",
+      "refs": [0, 5],
       "stops": ["Daśaratha", "Rāma", "Bharata", "Lakṣmaṇa", "Śatrughna"],
-      "note": "Griffith I.XIX · The four sons of the king of Ayodhyā."
+      "visits": [
+        {
+          "id": "brothers/king",
+          "place": "Daśaratha",
+          "label": "King of Ayodhyā",
+          "locator": "Griffith II.XI–XII",
+          "refs": [0],
+          "note": "The king’s oath to a queen determines where his sons will live."
+        },
+        {
+          "id": "brothers/rama",
+          "place": "Rāma",
+          "label": "Kausalyā’s son",
+          "locator": "Griffith II.XVIII–XIX",
+          "refs": [0],
+          "note": "The eldest accepts the forest in place of consecration."
+        },
+        {
+          "id": "brothers/bharata",
+          "place": "Bharata",
+          "label": "Kaikeyī’s son",
+          "locator": "Griffith II.CXII, CXV",
+          "refs": [0],
+          "note": "The intended beneficiary refuses to replace Rāma and accepts a charge represented by his sandals."
+        },
+        {
+          "id": "brothers/lakshmana",
+          "place": "Lakṣmaṇa",
+          "label": "Sumitrā’s son",
+          "locator": "Griffith II.XXXI, III.XV",
+          "refs": [0],
+          "note": "One son of Sumitrā goes with the exiles. He builds their house at Pañcavaṭī."
+        },
+        {
+          "id": "brothers/shatrughna",
+          "place": "Śatrughna",
+          "label": "Sumitrā’s son",
+          "locator": "Smith 2.1.1–7 · Griffith VI.CXXIX",
+          "refs": [5, 0],
+          "note": "The other travels with Bharata. When Rāma approaches, he prepares the welcome."
+        }
+      ]
     },
     {
       "name": "Sītā and the twins",
-      "refs": [0, 1],
+      "note": "From Janaka’s claim of fatherhood to Rāma’s acknowledgement of the two singers.",
+      "refs": [0, 4, 3],
       "stops": ["Janaka", "Sītā", "Rāma", "Kuśa", "Lava"],
-      "note": "Griffith I.LXVI, LXXIII and Smith 7.58.2–7, 7.88.4 · From Janaka’s acknowledgement to Rāma’s."
+      "visits": [
+        {
+          "id": "recognition/janaka",
+          "place": "Janaka",
+          "label": "King of Mithilā",
+          "locator": "Griffith I.LXVI, LXXI–LXXIII · Smith 1.70.12–21",
+          "refs": [0, 4],
+          "note": "The plough discloses a child. Janaka raises her and makes a test of strength the condition of her marriage."
+        },
+        {
+          "id": "recognition/sita",
+          "place": "Sītā",
+          "label": "Janaka’s daughter",
+          "locator": "Smith 7.48.7–18",
+          "refs": [3],
+          "note": "Vālmīki receives her as Janaka’s daughter when she has been abandoned beyond the Gaṅgā."
+        },
+        {
+          "id": "recognition/rama",
+          "place": "Rāma",
+          "label": "Kausalyā’s son",
+          "locator": "Smith 7.85.1–19, 7.87.16–17, 7.88.4",
+          "refs": [3],
+          "note": "The boys he hears singing at the sacrifice are his own. Vālmīki speaks and Rāma acknowledges them."
+        },
+        {
+          "id": "recognition/kusha",
+          "place": "Kuśa",
+          "label": "Kuśāvatī",
+          "locator": "Smith 7.58.4–7, 7.88.4, 7.97.17–18, 7.98.4",
+          "refs": [3],
+          "note": "The elder of the two becomes a ruler when Bharata proposes a division of the kingdom."
+        },
+        {
+          "id": "recognition/lava",
+          "place": "Lava",
+          "label": "Northern Kosala",
+          "locator": "Smith 7.58.4–7, 7.88.4, 7.97.7, 17–18, 7.98.5",
+          "refs": [3],
+          "note": "The younger twin takes the north. The message sent to Śatrughna names a city for each prince."
+        }
+      ]
     },
     {
       "name": "A welcome for Sugrīva",
-      "refs": [0, 2],
+      "note": "The alliance at Ṛśyamūka, the invitation at Kiṣkindhā and a new way of counting at Nandigrāma.",
+      "refs": [0, 1],
       "stops": ["Rāma", "Sugrīva", "Tārā", "Bharata"],
-      "note": "Griffith IV.V, Yuddha 123.29–36 and Griffith VI.CXXIX · The ally who brings Tārā the invitation gets a brother’s welcome."
+      "visits": [
+        {
+          "id": "welcome/rama",
+          "place": "Rāma",
+          "label": "Kausalyā’s son",
+          "locator": "Griffith IV.V",
+          "refs": [0],
+          "note": "The two displaced men make their pledge in the presence of fire."
+        },
+        {
+          "id": "welcome/sugriva",
+          "place": "Sugrīva",
+          "label": "King of Kiṣkindhā",
+          "locator": "Yuddha 123.26–32",
+          "refs": [1],
+          "note": "In the longer version of the return Rāma sends his ally into the city to fetch the wives."
+        },
+        {
+          "id": "welcome/tara",
+          "place": "Tārā",
+          "label": "Calls the wives",
+          "locator": "Yuddha 123.33–36",
+          "refs": [1],
+          "note": "She receives the invitation and calls the other women to see Rāma enter Ayodhyā."
+        },
+        {
+          "id": "welcome/bharata",
+          "place": "Bharata",
+          "label": "Kaikeyī’s son",
+          "locator": "Griffith VI.CXXIX",
+          "refs": [0],
+          "note": "His greeting extends an alliance into honorary kinship. The original family count remains four."
+        }
+      ]
+    },
+    {
+      "name": "Two pairs of sisters",
+      "note": "Follow the order in which Janaka addresses the four bridegrooms, then distinguish the fathers of the brides.",
+      "refs": [0, 4],
+      "stops": ["Janaka", "Sītā", "Ūrmilā", "Kuśadhvaja", "Māṇḍavī", "Śrutakīrti"],
+      "visits": [
+        {
+          "id": "weddings/janaka",
+          "place": "Janaka",
+          "label": "King of Mithilā",
+          "locator": "Griffith I.LXVI, LXXI–LXXIII · Smith 1.70.12–21",
+          "refs": [0, 4],
+          "note": "The king’s account of his line introduces the younger brother whose daughters will join his own."
+        },
+        {
+          "id": "weddings/sita",
+          "place": "Sītā",
+          "label": "Janaka’s daughter",
+          "locator": "Smith 1.72.17",
+          "refs": [4],
+          "note": "He calls her his daughter before asking Rāma to take her hand."
+        },
+        {
+          "id": "weddings/urmila",
+          "place": "Ūrmilā",
+          "label": "Lakṣmaṇa’s bride",
+          "locator": "Griffith I.LXXIII · Smith 1.72.18",
+          "refs": [0, 4],
+          "note": "The next match binds Sītā’s sister to the brother who will follow the couple into exile."
+        },
+        {
+          "id": "weddings/kushadhvaja",
+          "place": "Kuśadhvaja",
+          "label": "Janaka’s brother",
+          "locator": "Griffith I.LXXI–LXXIII · Smith 1.70.13–19, 1.71.5–10",
+          "refs": [0, 4],
+          "note": "At the marriage negotiation another two daughters had been proposed for the remaining princes."
+        },
+        {
+          "id": "weddings/mandavi",
+          "place": "Māṇḍavī",
+          "label": "Bharata’s bride",
+          "locator": "Griffith I.LXXIII · Smith 1.72.19",
+          "refs": [0, 4],
+          "note": "The elder king speaks for his brother’s branch in giving Māṇḍavī’s hand to Bharata."
+        },
+        {
+          "id": "weddings/shrutakirti",
+          "place": "Śrutakīrti",
+          "label": "Śatrughna’s bride",
+          "locator": "Griffith I.LXXIII · Smith 1.72.20–21",
+          "refs": [0, 4],
+          "note": "Śatrughna’s marriage completes a second pair of marriages between sisters and brothers."
+        }
+      ]
+    },
+    {
+      "name": "The regent’s refusal",
+      "note": "Kaikeyī’s proposal gives way to Bharata’s stewardship. The next generation receives territories in a different settlement.",
+      "refs": [0, 5, 3],
+      "stops": ["Kaikeyī", "Bharata", "Takṣa", "Puṣkala", "Rāma", "Kuśa", "Lava"],
+      "visits": [
+        {
+          "id": "regent/kaikeyi",
+          "place": "Kaikeyī",
+          "label": "Bharata’s mother",
+          "locator": "Griffith II.XI",
+          "refs": [0],
+          "note": "She asks the king for both the exile of Rāma and the consecration of Bharata."
+        },
+        {
+          "id": "regent/bharata",
+          "place": "Bharata",
+          "label": "Kaikeyī’s son",
+          "locator": "Griffith I.XIX, II.CXII, VI.CXXIX · Smith 2.107.12–22",
+          "refs": [0, 5],
+          "note": "He holds the kingdom in trust at Nandigrāma until he can give the sandals back to Rāma."
+        },
+        {
+          "id": "regent/taksha",
+          "place": "Takṣa",
+          "label": "Takṣaśilā",
+          "locator": "Smith 7.90.15–20, 7.91.9",
+          "refs": [3],
+          "note": "Bharata campaigns with his sons before settling this prince in a new seat."
+        },
+        {
+          "id": "regent/pushkala",
+          "place": "Puṣkala",
+          "label": "Bharata’s son",
+          "locator": "Smith 7.90.16–20, 7.91.9",
+          "refs": [3],
+          "note": "His father settles the second prince after the campaign. The electronic text varies the spelling of his name."
+        },
+        {
+          "id": "regent/rama",
+          "place": "Rāma",
+          "label": "Kausalyā’s son",
+          "locator": "Smith 7.97.1–7",
+          "refs": [3],
+          "note": "Rāma intends to make Bharata king after losing Lakṣmaṇa. Bharata declines."
+        },
+        {
+          "id": "regent/kusha",
+          "place": "Kuśa",
+          "label": "Kuśāvatī",
+          "locator": "Smith 7.58.4–7, 7.88.4, 7.97.17–18, 7.98.4",
+          "refs": [3],
+          "note": "The proposed alternative places Kuśa in Kosala."
+        },
+        {
+          "id": "regent/lava",
+          "place": "Lava",
+          "label": "Northern Kosala",
+          "locator": "Smith 7.58.4–7, 7.88.4, 7.97.7, 17–18, 7.98.5",
+          "refs": [3],
+          "note": "The northern part goes to Lava. The brothers take office together."
+        }
+      ]
+    },
+    {
+      "name": "Sumitrā’s four grandsons",
+      "note": "Two branches receive cities under different circumstances. Only the fathers are named in these appointments.",
+      "refs": [0, 4, 3, 5],
+      "stops": ["Sumitrā", "Lakṣmaṇa", "Aṅgada of Kosala", "Candraketu", "Śatrughna", "Subāhu", "Śatrughātin"],
+      "visits": [
+        {
+          "id": "two-sons/sumitra",
+          "place": "Sumitrā",
+          "label": "Mother of two",
+          "locator": "Griffith I.XIX · Smith 1.17.6–12",
+          "refs": [0, 4],
+          "note": "The two younger sons share a mother."
+        },
+        {
+          "id": "two-sons/lakshmana",
+          "place": "Lakṣmaṇa",
+          "label": "Sumitrā’s son",
+          "locator": "Smith 7.92.1–7",
+          "refs": [3],
+          "note": "Rāma asks his brothers to help find suitable land for this prince’s sons."
+        },
+        {
+          "id": "two-sons/angada-kosala",
+          "place": "Aṅgada of Kosala",
+          "label": "Lakṣmaṇa’s son",
+          "locator": "Smith 7.92.2–3, 8–13",
+          "refs": [3],
+          "note": "His father accompanies him as he takes up his western seat."
+        },
+        {
+          "id": "two-sons/chandraketu",
+          "place": "Candraketu",
+          "label": "Candrakāntā",
+          "locator": "Smith 7.92.2–3, 9–14",
+          "refs": [3],
+          "note": "His uncle Bharata accompanies the second prince instead."
+        },
+        {
+          "id": "two-sons/shatrughna",
+          "place": "Śatrughna",
+          "label": "Sumitrā’s son",
+          "locator": "Griffith I.XIX, VI.CXXIX · Smith 2.1.1–7, 7.98.9–14",
+          "refs": [0, 5, 3],
+          "note": "News arrives from Ayodhyā. This prince must make provision for Madhurā before he leaves."
+        },
+        {
+          "id": "two-sons/subahu",
+          "place": "Subāhu",
+          "label": "Madhurā",
+          "locator": "Smith 7.98.7–11",
+          "refs": [3],
+          "note": "He succeeds his father in the city where the messengers find him."
+        },
+        {
+          "id": "two-sons/shatrughati",
+          "place": "Śatrughātin",
+          "label": "Vaidiśa",
+          "locator": "Smith 7.98.9–11",
+          "refs": [3],
+          "note": "The son leaving for Vaidiśa takes part of the divided command."
+        }
+      ]
+    },
+    {
+      "name": "Who inherits Kiṣkindhā?",
+      "note": "The dying king entrusts his family to a brother who was once his rival.",
+      "refs": [7, 0, 4],
+      "stops": ["Rumā", "Tārā", "Vālin", "Sugrīva", "Aṅgada", "Suṣeṇa"],
+      "visits": [
+        {
+          "id": "kish/ruma",
+          "place": "Rumā",
+          "label": "Sugrīva’s wife",
+          "locator": "Smith 4.20.19, 4.25.38, 4.34.5",
+          "refs": [7],
+          "note": "The restoration of Rumā is part of what Sugrīva stands to gain from Vālin’s defeat."
+        },
+        {
+          "id": "kish/tara",
+          "place": "Tārā",
+          "label": "Calls the wives",
+          "locator": "Griffith IV.XV",
+          "refs": [0],
+          "note": "Tārā tries to prevent the fatal encounter by telling Vālin of the new alliance."
+        },
+        {
+          "id": "kish/valin",
+          "place": "Vālin",
+          "label": "Indra’s son",
+          "locator": "Griffith IV.IX–X, XXII · Smith 1.16.19, 4.22.9–17",
+          "refs": [0, 4, 7],
+          "note": "The defeated brother commends Tārā’s judgment to Sugrīva and asks him to care for her son."
+        },
+        {
+          "id": "kish/sugriva",
+          "place": "Sugrīva",
+          "label": "King of Kiṣkindhā",
+          "locator": "Smith 4.25.34–38",
+          "refs": [7],
+          "note": "Inside the city the new ruler embraces his nephew before making him crown prince."
+        },
+        {
+          "id": "kish/angada",
+          "place": "Aṅgada",
+          "label": "Vālin’s heir",
+          "locator": "Griffith IV.XXII, XXVI, XLI · Smith 4.22.9–12, 4.25.35",
+          "refs": [0, 7],
+          "note": "With the succession settled for now, the young prince goes south to seek Sītā."
+        },
+        {
+          "id": "kish/sushena",
+          "place": "Suṣeṇa",
+          "label": "Tārā’s father",
+          "locator": "Smith 4.41.2, 52, 4.46.9",
+          "refs": [7],
+          "note": "The prince’s maternal grandfather leads a separate search in the west."
+        }
+      ]
+    },
+    {
+      "name": "Laṅkā and the car",
+      "note": "Two half-brothers contend for the city and for Puṣpaka. A third brother gains the city after the war.",
+      "refs": [3, 0],
+      "stops": ["Devavarṇinī", "Viśravas", "Kaikasī", "Vaiśravaṇa", "Rāvaṇa", "Vibhīṣaṇa", "Rāma"],
+      "visits": [
+        {
+          "id": "car/devavarnini",
+          "place": "Devavarṇinī",
+          "label": "Bharadvāja’s child",
+          "locator": "Smith 7.3.1–7",
+          "refs": [3],
+          "note": "Bharadvāja’s daughter becomes the mother of the elder claimant."
+        },
+        {
+          "id": "car/vishravas",
+          "place": "Viśravas",
+          "label": "Pulastya’s son",
+          "locator": "Smith 7.2.27–29, 7.3.1–7, 7.9.10–27, 7.11.28–37",
+          "refs": [3],
+          "note": "Viśravas tells his son, the god of wealth, where to find a new home."
+        },
+        {
+          "id": "car/kaikasi",
+          "place": "Kaikasī",
+          "label": "Sumālin’s daughter",
+          "locator": "Smith 7.9.31–36",
+          "refs": [3],
+          "note": "Seeing the wealth god arrive by air, she presses her own son to equal his brother."
+        },
+        {
+          "id": "car/vaishravana",
+          "place": "Vaiśravaṇa",
+          "label": "Lord of wealth",
+          "locator": "Smith 7.11.28–37",
+          "refs": [3],
+          "note": "On his father’s advice he leaves Laṅkā and takes his followers to Kailāsa."
+        },
+        {
+          "id": "car/ravana",
+          "place": "Rāvaṇa",
+          "label": "King of Laṅkā",
+          "locator": "Smith 7.11.38–39, 7.15.29–31",
+          "refs": [3],
+          "note": "He takes the empty city and later seizes Puṣpaka from the brother who yielded it."
+        },
+        {
+          "id": "car/vibhishana",
+          "place": "Vibhīṣaṇa",
+          "label": "Rāvaṇa’s successor",
+          "locator": "Griffith VI.CXIV, CXXIII–CXXIV",
+          "refs": [0],
+          "note": "The new king provides the same car for Rāma’s departure."
+        },
+        {
+          "id": "car/rama",
+          "place": "Rāma",
+          "label": "Kausalyā’s son",
+          "locator": "Griffith VI.CXXIX, note 1028",
+          "refs": [0],
+          "note": "Rāma sends the car back to the wealth god. Griffith’s note reports another journey beyond that dismissal."
+        }
+      ]
+    },
+    {
+      "name": "A grievance within the house",
+      "note": "A marriage, a death and the claims of a sister on the brother who wronged her.",
+      "refs": [3, 6],
+      "stops": ["Kaikasī", "Rāvaṇa", "Vidyujjihva", "Śūrpaṇakhā", "Vibhīṣaṇa"],
+      "visits": [
+        {
+          "id": "sister/kaikasi",
+          "place": "Kaikasī",
+          "label": "Sumālin’s daughter",
+          "locator": "Smith 7.9.3–10, 17–27, 31–36",
+          "refs": [3],
+          "note": "The seer’s promise distinguishes the youngest of her sons from the others."
+        },
+        {
+          "id": "sister/ravana",
+          "place": "Rāvaṇa",
+          "label": "King of Laṅkā",
+          "locator": "Smith 7.12.1–2",
+          "refs": [3],
+          "note": "As king he arranges a match for his sister."
+        },
+        {
+          "id": "sister/vidyut",
+          "place": "Vidyujjihva",
+          "label": "A Kālakeya",
+          "locator": "Smith 7.12.1–2, 7.24.20–27",
+          "refs": [3],
+          "note": "The bridegroom dies by the hand of the brother who had arranged the marriage."
+        },
+        {
+          "id": "sister/sister",
+          "place": "Śūrpaṇakhā",
+          "label": "The brothers’ sister",
+          "locator": "Smith 3.16.17–20, 7.9.27, 7.24.18–27",
+          "refs": [6, 3],
+          "note": "She tells Rāvaṇa he should have protected his brother-in-law. Later she can name the whole family to Rāma."
+        },
+        {
+          "id": "sister/vibhishana",
+          "place": "Vibhīṣaṇa",
+          "label": "Rāvaṇa’s successor",
+          "locator": "Smith 3.16.19–20",
+          "refs": [6],
+          "note": "This is the brother whose conduct she singles out as different from that of other rākṣasas."
+        }
+      ]
+    },
+    {
+      "name": "The princes sent to battle",
+      "note": "The loss of Kumbhakarṇa draws both his nephews and his sons into the fighting.",
+      "refs": [3, 0, 2, 8],
+      "stops": [
+        "Kumbhakarṇa", "Rāvaṇa", "Narāntaka", "Devāntaka", "Triśiras", "Dhānyamālinī", "Atikāya", "Kumbha",
+        "Nikumbha"
+      ],
+      "visits": [
+        {
+          "id": "war/kumbhakarna",
+          "place": "Kumbhakarṇa",
+          "label": "The sleeper",
+          "locator": "Smith 7.9.26, 7.12.20–21 · Griffith VI.LX, LXIII, LXVII",
+          "refs": [3, 0],
+          "note": "The brother who goes out to defend Rāvaṇa does not return."
+        },
+        {
+          "id": "war/ravana",
+          "place": "Rāvaṇa",
+          "label": "King of Laṅkā",
+          "locator": "Smith 6.56.3, 6.57.9–15",
+          "refs": [2],
+          "note": "His sons mourn their uncle. He embraces the four princes and sends them out."
+        },
+        {
+          "id": "war/narantaka",
+          "place": "Narāntaka",
+          "label": "Spearman",
+          "locator": "Smith 6.57.9–15, 28–29, 79–88",
+          "refs": [2],
+          "note": "The mounted prince meets the son of Vālin in combat."
+        },
+        {
+          "id": "war/devantaka",
+          "place": "Devāntaka",
+          "label": "Iron club",
+          "locator": "Smith 6.57.9–15, 30, 6.58.11–22",
+          "refs": [2],
+          "note": "His assault on Aṅgada brings Hanumān and Nīla to the prince’s aid."
+        },
+        {
+          "id": "war/trishiras",
+          "place": "Triśiras",
+          "label": "Three crowns",
+          "locator": "Smith 6.57.1–10, 21–23, 6.58.29–36",
+          "refs": [2],
+          "note": "The three-crowned brother also wounds Aṅgada, then has to face Hanumān."
+        },
+        {
+          "id": "war/dhanya",
+          "place": "Dhānyamālinī",
+          "label": "Atikāya’s mother",
+          "locator": "Smith 5.20.37, 6.59.29",
+          "refs": [8, 2],
+          "note": "Her name allows a reader to distinguish Atikāya from the other sons of the king."
+        },
+        {
+          "id": "war/atikaya",
+          "place": "Atikāya",
+          "label": "Dhānyamālinī’s son",
+          "locator": "Smith 6.57.24, 6.59.29 · Griffith VI.LXXI",
+          "refs": [2, 0],
+          "note": "Lakṣmaṇa kills this son of Dhānyamālinī after his brothers have fallen."
+        },
+        {
+          "id": "war/kumbha",
+          "place": "Kumbha",
+          "label": "Fights Sugrīva",
+          "locator": "Smith 6.62.37, 6.63.30–35, 46–52",
+          "refs": [2],
+          "note": "Rāvaṇa eventually deploys his nephews as well. Kumbha fights the king of Kiṣkindhā."
+        },
+        {
+          "id": "war/nikumbha",
+          "place": "Nikumbha",
+          "label": "Fights Hanumān",
+          "locator": "Smith 6.62.37, 6.64.20–24",
+          "refs": [2],
+          "note": "Kumbha’s brother faces the messenger who earlier killed Akṣa in the city."
+        }
+      ]
+    },
+    {
+      "name": "A messenger and the king’s sons",
+      "note": "Two kinds of fatherhood help explain Hanumān’s power. His encounter with Rāvaṇa’s sons leads to a debate over an envoy’s life.",
+      "refs": [7, 0, 3],
+      "stops": ["Kesarin", "Añjanā", "Vāyu", "Hanumān", "Akṣa", "Indrajit", "Vibhīṣaṇa"],
+      "visits": [
+        {
+          "id": "envoys/kesarin",
+          "place": "Kesarin",
+          "label": "A mountain king",
+          "locator": "Smith 4.38.17",
+          "refs": [7],
+          "note": "The search muster identifies Kesarin as Hanumān’s father."
+        },
+        {
+          "id": "envoys/anjana",
+          "place": "Añjanā",
+          "label": "Hanumān’s mother",
+          "locator": "Griffith IV.LXVI · Smith 7.35.19–20",
+          "refs": [0, 3],
+          "note": "At the coast Jāmbavān recalls the story of Hanumān’s mother."
+        },
+        {
+          "id": "envoys/wind",
+          "place": "Vāyu",
+          "label": "Wind",
+          "locator": "Griffith I.XVI · Smith 7.35.20–28",
+          "refs": [0, 3],
+          "note": "The leap after the sun as a child anticipates the crossing as an adult."
+        },
+        {
+          "id": "envoys/hanuman",
+          "place": "Hanumān",
+          "label": "Bearer of the ring",
+          "locator": "Griffith V.XXXVI, XLI",
+          "refs": [0],
+          "note": "He carries the ring to Sītā, then makes his presence known by tearing up the grove."
+        },
+        {
+          "id": "envoys/aksha",
+          "place": "Akṣa",
+          "label": "The young prince",
+          "locator": "Griffith V.XLVII and note 877",
+          "refs": [0],
+          "note": "The prince who pursues him is killed before his brother enters the fight."
+        },
+        {
+          "id": "envoys/indrajit",
+          "place": "Indrajit",
+          "label": "Also Meghanāda",
+          "locator": "Griffith V.XLVIII–LI",
+          "refs": [0],
+          "note": "The capture of the envoy gives Rāvaṇa a chance to question him."
+        },
+        {
+          "id": "envoys/vibhishana",
+          "place": "Vibhīṣaṇa",
+          "label": "Rāvaṇa’s successor",
+          "locator": "Griffith V.LII–LIII",
+          "refs": [0],
+          "note": "The king’s brother objects to killing a messenger. Rāvaṇa chooses a different punishment."
+        }
+      ]
     }
   ]
 }

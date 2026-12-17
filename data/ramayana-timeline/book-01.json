@@ -3,13 +3,20 @@
   "sources": [
     "https://www.gutenberg.org/cache/epub/24869/pg24869.txt",
     "https://www.valmikiramayan.net/utf8/yuddha/sarga123/yuddhaitrans123.htm",
-    "https://indology.info/bombay/ramayana/text/UD/Ram06.txt"
+    "https://indology.info/bombay/ramayana/text/UD/Ram06.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram07.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram01.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram02.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram03.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram04.txt",
+    "https://indology.info/bombay/ramayana/text/UD/Ram05.txt"
   ],
-  "limits": "Each step marks an episode, with no claim about elapsed time. Smith 6.111.14–17 passes straight to the mountain. The halt belongs only to the expanded flight.",
+  "limits": "Steps count scenes. The order of narration supplies a working order when episodes concern separate parties. A recollection takes the height of the scene recalled. Smith 6.111.14–17 has no boarding.",
   "routes": [
     {
       "name": "What Rāma remembers",
-      "refs": [0, 1, 2],
+      "note": "Read the outward episodes in their order, then hear them in reverse. The brief interruption over Kiṣkindhā belongs to Yuddha 123.",
+      "refs": [0, 5, 6, 7, 8, 2, 1],
       "stops": [
         "Bharata pleads",
         "The sandals",
@@ -41,7 +48,778 @@
         "Sandals restored",
         "Consecration"
       ],
-      "note": "Yuddha 123 recalls episodes from Griffith II–VI in reverse. Smith 6.111.14–17 recounts the same landmarks without this halt."
+      "visits": [
+        {
+          "id": "retrospect/brother",
+          "place": "Bharata pleads",
+          "label": "Bharata pleads",
+          "locator": "Griffith II.CII–CIII, CXII · Smith 2.104.21–23",
+          "refs": [0, 5],
+          "note": "When Rāma points out Citrakūṭa, this is the visit he will choose to tell Sītā about."
+        },
+        {
+          "id": "retrospect/proxy",
+          "place": "The sandals",
+          "label": "The sandals",
+          "locator": "Griffith II.CXV · Smith 2.107.12–22",
+          "refs": [0, 5],
+          "note": "The sandals stay behind in Bharata’s care for the whole of the southern adventure."
+        },
+        {
+          "id": "retrospect/taken",
+          "place": "Sītā abducted",
+          "label": "Sītā abducted",
+          "locator": "Griffith III.XLIX–LII · Smith 3.49.36–39",
+          "refs": [0, 6],
+          "note": "The landmark on the flight will be a dwelling emptied of its occupants."
+        },
+        {
+          "id": "retrospect/lake",
+          "place": "Grief at Pampā",
+          "label": "Grief at Pampā",
+          "locator": "Griffith IV.I · Smith 4.1.1–8",
+          "refs": [0, 7],
+          "note": "Rāma’s listener beside the lake is Lakṣmaṇa. In the air he can address Sītā herself."
+        },
+        {
+          "id": "retrospect/alliance",
+          "place": "A pledge",
+          "label": "A pledge",
+          "locator": "Griffith IV.III–VI",
+          "refs": [0],
+          "note": "The pledge gives the mountain its place in the story of the search."
+        },
+        {
+          "id": "retrospect/valin",
+          "place": "Vālin dies",
+          "label": "Vālin dies",
+          "locator": "Griffith IV.XV–XVIII, XXII",
+          "refs": [0],
+          "note": "Vālin’s fall will be the cue for identifying the city of his successor."
+        },
+        {
+          "id": "retrospect/outside",
+          "place": "Rāma stays out",
+          "label": "Rāma stays out",
+          "locator": "Griffith IV.XXVI · Smith 4.25.7–11, 35",
+          "refs": [0, 7],
+          "note": "Keep this refusal separate from the later question of whether the car comes down."
+        },
+        {
+          "id": "retrospect/ring",
+          "place": "The ring goes out",
+          "label": "The ring goes out",
+          "locator": "Griffith IV.XL–XLIV · Smith 4.43.10–14",
+          "refs": [0, 7],
+          "note": "The new proof of identity crossing the sea bears Rāma’s own name."
+        },
+        {
+          "id": "retrospect/receive",
+          "place": "Sītā takes the ring",
+          "label": "Sītā takes the ring",
+          "locator": "Griffith V.XV–XVI, XXXI–XXXVI · Smith 5.34.1–5",
+          "refs": [0, 8],
+          "note": "A messenger can now speak to Sītā on Rāma’s behalf."
+        },
+        {
+          "id": "retrospect/reply",
+          "place": "Her reply",
+          "label": "Her reply",
+          "locator": "Griffith V.XXXVIII · Smith 5.36.17–33, 52–53",
+          "refs": [0, 8],
+          "note": "Sītā tells the messenger about a private scene from the early days of exile at Citrakūṭa."
+        },
+        {
+          "id": "retrospect/jewel",
+          "place": "The jewel returns",
+          "label": "The jewel returns",
+          "locator": "Griffith V.LVII–LVIII, LXV · Smith 5.63.1–8, 21",
+          "refs": [0, 8],
+          "note": "The bearer who set off with a ring can show another object when he comes back."
+        },
+        {
+          "id": "retrospect/bridge",
+          "place": "Nala’s bridge",
+          "label": "Nala’s bridge",
+          "locator": "Griffith VI.XXI–XXII · Smith 6.111.10",
+          "refs": [0, 2],
+          "note": "The army needs a road. The reunited couple will see it from the air."
+        },
+        {
+          "id": "retrospect/ravana",
+          "place": "Rāvaṇa slain",
+          "label": "Rāvaṇa slain",
+          "locator": "Griffith VI.CVIII–CX",
+          "refs": [0],
+          "note": "The survey of the dead will begin with the king who took Sītā."
+        },
+        {
+          "id": "retrospect/fire",
+          "place": "Fire restores Sītā",
+          "label": "Fire restores Sītā",
+          "locator": "Griffith VI.CXVII–CXX",
+          "refs": [0],
+          "note": "Fire’s intervention brings the speaker and the listener on the homeward flight together again."
+        },
+        {
+          "id": "retrospect/takeoff",
+          "place": "The car rises",
+          "label": "The car rises",
+          "locator": "Yuddha 123.1–3",
+          "refs": [1],
+          "note": "The first point of view is the passenger’s, looking down on the island."
+        },
+        {
+          "id": "retrospect/battle",
+          "place": "The fallen king",
+          "label": "The fallen king",
+          "locator": "Yuddha 123.4–5",
+          "refs": [1],
+          "note": "First descent into memory, still close in time to the departure."
+        },
+        {
+          "id": "retrospect/crossing",
+          "place": "The sea road",
+          "label": "The sea road",
+          "locator": "Yuddha 123.16",
+          "refs": [1],
+          "note": "The route out of the island passes above the way the army came in."
+        },
+        {
+          "id": "retrospect/city",
+          "place": "Vālin recalled",
+          "label": "Vālin recalled",
+          "locator": "Yuddha 123.22 · Smith 6.111.14–15",
+          "refs": [1, 2],
+          "note": "At this point Smith continues directly to the mountain."
+        },
+        {
+          "id": "retrospect/request",
+          "place": "Sītā asks",
+          "label": "Sītā asks",
+          "locator": "Yuddha 123.23–25",
+          "refs": [1],
+          "note": "Sītā brings the action back to the present by asking for company."
+        },
+        {
+          "id": "retrospect/halt",
+          "place": "The car halts",
+          "label": "The car halts",
+          "locator": "Yuddha 123.26–28",
+          "refs": [1],
+          "note": "Rāma makes her request possible by stopping and sending someone into town."
+        },
+        {
+          "id": "retrospect/call",
+          "place": "Tārā calls",
+          "label": "Tārā calls",
+          "locator": "Yuddha 123.29–35",
+          "refs": [1],
+          "note": "The request changes speakers twice more before the passengers can act."
+        },
+        {
+          "id": "retrospect/boarding",
+          "place": "The wives board",
+          "label": "The wives board",
+          "locator": "Yuddha 123.36–37",
+          "refs": [1],
+          "note": "Watch for the order of movements. First a clockwise circuit, then the ascent."
+        },
+        {
+          "id": "retrospect/pact",
+          "place": "The old alliance",
+          "label": "The old alliance",
+          "locator": "Yuddha 123.38–39",
+          "refs": [1],
+          "note": "The line falls to the old pledge now that Rāma is speaking again."
+        },
+        {
+          "id": "retrospect/lament",
+          "place": "The old grief",
+          "label": "The old grief",
+          "locator": "Yuddha 123.40 · Smith 6.111.17",
+          "refs": [1, 2],
+          "note": "Both readings remember Pampā as a place of separation."
+        },
+        {
+          "id": "retrospect/theft",
+          "place": "The hut again",
+          "label": "The hut again",
+          "locator": "Yuddha 123.44–45",
+          "refs": [1],
+          "note": "The couple can now see the same hut from which one was carried off."
+        },
+        {
+          "id": "retrospect/plea",
+          "place": "Bharata recalled",
+          "label": "Bharata recalled",
+          "locator": "Yuddha 123.51",
+          "refs": [1],
+          "note": "This memory of Bharata precedes the first glimpse of the capital."
+        },
+        {
+          "id": "retrospect/sight",
+          "place": "Home in sight",
+          "label": "Home in sight",
+          "locator": "Yuddha 123.55–56",
+          "refs": [1],
+          "note": "As Rāma asks Sītā to salute Ayodhyā the other passengers look out too."
+        },
+        {
+          "id": "retrospect/restore",
+          "place": "Sandals restored",
+          "label": "Sandals restored",
+          "locator": "Griffith VI.CXXIX",
+          "refs": [0],
+          "note": "The first journey in this sequence ends here when the sandals reach their owner."
+        },
+        {
+          "id": "retrospect/crown",
+          "place": "Consecration",
+          "label": "Consecration",
+          "locator": "Griffith VI.CXXX · Smith 6.116.54–56, 90",
+          "refs": [0, 2],
+          "note": "The flight is over. The public rite installs the man once represented by the sandals."
+        }
+      ]
+    },
+    {
+      "name": "Who holds the kingdom?",
+      "note": "A promised crown, an absent heir and the two occasions on which Bharata wants someone else to rule.",
+      "refs": [0, 4, 5, 3],
+      "stops": [
+        "Four names", "Four weddings", "Two boons", "Into exile", "The king dies", "Bharata pleads", "The sandals",
+        "Sandals restored", "New kingdoms", "A last refusal"
+      ],
+      "visits": [
+        {
+          "id": "rule/sons",
+          "place": "Four names",
+          "label": "Four names",
+          "locator": "Griffith I.XIX · Smith 1.17.6–12",
+          "refs": [0, 4],
+          "note": "Vasiṣṭha names Rāma first. Bharata, the son of a different mother, comes next."
+        },
+        {
+          "id": "rule/marriages",
+          "place": "Four weddings",
+          "label": "Four weddings",
+          "locator": "Griffith I.LXXI–LXXIII · Smith 1.71.5–10, 1.72.17–21",
+          "refs": [0, 4],
+          "note": "All four princes now have wives from the two branches of Janaka’s family."
+        },
+        {
+          "id": "rule/boons",
+          "place": "Two boons",
+          "label": "Two boons",
+          "locator": "Griffith II.VII–XI",
+          "refs": [0],
+          "note": "Kaikeyī’s first demand is for her own son, who is away when she makes it."
+        },
+        {
+          "id": "rule/depart",
+          "place": "Into exile",
+          "label": "Into exile",
+          "locator": "Griffith II.XVIII–XIX, XXVII–XXXI, XL",
+          "refs": [0],
+          "note": "The second demand takes the intended ruler out of Ayodhyā for fourteen years."
+        },
+        {
+          "id": "rule/king-dead",
+          "place": "The king dies",
+          "label": "The king dies",
+          "locator": "Griffith II.LXIII–LXIV",
+          "refs": [0],
+          "note": "The father who made the promises dies with his sons away."
+        },
+        {
+          "id": "rule/brother",
+          "place": "Bharata pleads",
+          "label": "Bharata pleads",
+          "locator": "Griffith II.CII–CIII, CXII · Smith 2.104.21–23",
+          "refs": [0, 5],
+          "note": "Bharata asks Rāma to step onto the gold-trimmed footwear before handing it over."
+        },
+        {
+          "id": "rule/proxy",
+          "place": "The sandals",
+          "label": "The sandals",
+          "locator": "Griffith II.CXV · Smith 2.107.12–22",
+          "refs": [0, 5],
+          "note": "Rāma’s seat is represented outside the capital. Bharata takes the sandals to Nandigrāma."
+        },
+        {
+          "id": "rule/restore",
+          "place": "Sandals restored",
+          "label": "Sandals restored",
+          "locator": "Griffith VI.CXXIX",
+          "refs": [0],
+          "note": "Bharata gives back the charge he accepted, along with the objects that represented it."
+        },
+        {
+          "id": "rule/heirs",
+          "place": "New kingdoms",
+          "label": "New kingdoms",
+          "locator": "Smith 7.90.15–20, 7.91.9, 7.92.1–14",
+          "refs": [3],
+          "note": "Bharata can help establish his own sons elsewhere while Rāma still rules."
+        },
+        {
+          "id": "rule/successors",
+          "place": "A last refusal",
+          "label": "A last refusal",
+          "locator": "Smith 7.97.1–7, 17–18, 7.98.1–14",
+          "refs": [3],
+          "note": "This time Rāma offers Bharata the throne directly. Bharata proposes Kuśa and Lava."
+        }
+      ]
+    },
+    {
+      "name": "Evidence from the south",
+      "note": "Two birds, a captive’s ornaments and a messenger’s account narrow the distance between Sītā and Rāma.",
+      "refs": [0, 6, 7, 8],
+      "stops": [
+        "The false cry", "Sītā abducted", "Facing south", "A pledge", "The rains", "The ring goes out",
+        "A second bird", "Over the sea", "Sītā takes the ring", "The pursuing dart", "The jewel returns"
+      ],
+      "visits": [
+        {
+          "id": "search/deer",
+          "place": "The false cry",
+          "label": "The false cry",
+          "locator": "Griffith III.XLII–XLVI",
+          "refs": [0],
+          "note": "A borrowed voice brings Lakṣmaṇa away, leaving no brother to see the abduction."
+        },
+        {
+          "id": "search/taken",
+          "place": "Sītā abducted",
+          "label": "Sītā abducted",
+          "locator": "Griffith III.XLIX–LII · Smith 3.49.36–39",
+          "refs": [0, 6],
+          "note": "The bird that tries to stop Rāvaṇa is still alive when the chase moves on."
+        },
+        {
+          "id": "search/witness",
+          "place": "Facing south",
+          "label": "Facing south",
+          "locator": "Griffith III.LXVIII–LXIX · Smith 3.64.8–11",
+          "refs": [0, 6],
+          "note": "Jaṭāyus can supply the name of the assailant and his direction of travel."
+        },
+        {
+          "id": "search/alliance",
+          "place": "A pledge",
+          "label": "A pledge",
+          "locator": "Griffith IV.III–VI",
+          "refs": [0],
+          "note": "The possessions Sugrīva produces are evidence of a flight overhead."
+        },
+        {
+          "id": "search/rain",
+          "place": "The rains",
+          "label": "The rains",
+          "locator": "Griffith IV.XXVII–XXXI, XXXIII–XXXVI",
+          "refs": [0],
+          "note": "The new king has yet to make good on his promise when the weather clears."
+        },
+        {
+          "id": "search/ring",
+          "place": "The ring goes out",
+          "label": "The ring goes out",
+          "locator": "Griffith IV.XL–XLIV · Smith 4.43.10–14",
+          "refs": [0, 7],
+          "note": "The ring will identify an envoy to Sītā, reversing the direction of the earlier evidence."
+        },
+        {
+          "id": "search/sampati",
+          "place": "A second bird",
+          "label": "A second bird",
+          "locator": "Griffith IV.LIII, LVI–LVIII",
+          "refs": [0],
+          "note": "News of his brother’s death draws Sampāti into the conversation."
+        },
+        {
+          "id": "search/leap",
+          "place": "Over the sea",
+          "label": "Over the sea",
+          "locator": "Griffith IV.LXVI–LXVII, V.I–IV",
+          "refs": [0],
+          "note": "A report from the mainland now has to be checked inside the city."
+        },
+        {
+          "id": "search/receive",
+          "place": "Sītā takes the ring",
+          "label": "Sītā takes the ring",
+          "locator": "Griffith V.XV–XVI, XXXI–XXXVI · Smith 5.34.1–5",
+          "refs": [0, 8],
+          "note": "The search ends in a conversation. Seeing Sītā is only part of Hanumān’s errand."
+        },
+        {
+          "id": "search/memory",
+          "place": "The pursuing dart",
+          "label": "The pursuing dart",
+          "locator": "Griffith V.XXXVIII · Smith 5.36.26–29",
+          "refs": [0, 8],
+          "note": "The story of the pursuing dart can travel even without its material token."
+        },
+        {
+          "id": "search/jewel",
+          "place": "The jewel returns",
+          "label": "The jewel returns",
+          "locator": "Griffith V.LVII–LVIII, LXV · Smith 5.63.1–8, 21",
+          "refs": [0, 8],
+          "note": "The searchers can tell Rāma that Sītā is alive and supply her sign."
+        }
+      ]
+    },
+    {
+      "name": "A dissenter in Laṅkā",
+      "note": "Follow the consequences of taking Sītā through the household of the king who ordered her confinement.",
+      "refs": [0, 6, 2, 3],
+      "stops": [
+        "Śūrpaṇakhā", "Under guard", "A burning tail", "A brother leaves", "Nala’s bridge", "Serpent bonds",
+        "Indrajit falls", "Rāvaṇa slain", "A second king", "After the war"
+      ],
+      "visits": [
+        {
+          "id": "citadel/sister",
+          "place": "Śūrpaṇakhā",
+          "label": "Śūrpaṇakhā",
+          "locator": "Griffith III.XVII–XIX, XXXIII–XXXIV · Smith 3.17.18–22",
+          "refs": [0, 6],
+          "note": "After Khara’s defeat Śūrpaṇakhā brings her report to her other brother."
+        },
+        {
+          "id": "citadel/prison",
+          "place": "Under guard",
+          "label": "Under guard",
+          "locator": "Griffith III.LIV–LVI · Smith 3.54.27–29",
+          "refs": [0, 6],
+          "note": "Rāvaṇa can compel the guards to watch Sītā. He cannot make her accept his offer."
+        },
+        {
+          "id": "citadel/tail",
+          "place": "A burning tail",
+          "label": "A burning tail",
+          "locator": "Griffith V.XLVIII–LVI",
+          "refs": [0],
+          "note": "Vibhīṣaṇa argues that a king must distinguish a messenger from those who sent him."
+        },
+        {
+          "id": "citadel/defection",
+          "place": "A brother leaves",
+          "label": "A brother leaves",
+          "locator": "Griffith VI.XIV–XIX",
+          "refs": [0],
+          "note": "An adviser who could once change the sentence on a prisoner now has to seek refuge himself."
+        },
+        {
+          "id": "citadel/bridge",
+          "place": "Nala’s bridge",
+          "label": "Nala’s bridge",
+          "locator": "Griffith VI.XXI–XXII · Smith 6.111.10",
+          "refs": [0, 2],
+          "note": "Vibhīṣaṇa is on Rāma’s side of the water before there is a bridge."
+        },
+        {
+          "id": "citadel/serpents",
+          "place": "Serpent bonds",
+          "label": "Serpent bonds",
+          "locator": "Griffith VI.XLV–L",
+          "refs": [0],
+          "note": "The king’s son can temporarily put both princes out of action."
+        },
+        {
+          "id": "citadel/son-lost",
+          "place": "Indrajit falls",
+          "label": "Indrajit falls",
+          "locator": "Griffith VI, prose after LXXV and opening of XCIII",
+          "refs": [0],
+          "note": "It is one of those princes, Lakṣmaṇa, who ultimately kills him."
+        },
+        {
+          "id": "citadel/ravana",
+          "place": "Rāvaṇa slain",
+          "label": "Rāvaṇa slain",
+          "locator": "Griffith VI.CVIII–CX",
+          "refs": [0],
+          "note": "The combat leaves Vibhīṣaṇa responsible for mourning the brother he opposed."
+        },
+        {
+          "id": "citadel/installed",
+          "place": "A second king",
+          "label": "A second king",
+          "locator": "Griffith VI.CXI–CXIV",
+          "refs": [0],
+          "note": "The consecration in Laṅkā precedes the one in Ayodhyā."
+        },
+        {
+          "id": "citadel/sages",
+          "place": "After the war",
+          "label": "After the war",
+          "locator": "Smith 7.1.12–24, 7.2.4, 7.3.1–7, 7.9.26–33",
+          "refs": [3],
+          "note": "The death of Indrajit will draw a fresh question from Rāma even after his own installation."
+        }
+      ]
+    },
+    {
+      "name": "Three reversals on the field",
+      "note": "Sītā and Rāma both mistake an injured man for a dead one. Watch how each escape from death changes the next encounter.",
+      "refs": [0],
+      "stops": ["Serpent bonds", "The healing peak", "Indrajit falls", "A second remedy", "Rāvaṇa slain"],
+      "visits": [
+        {
+          "id": "rescues/serpents",
+          "place": "Serpent bonds",
+          "label": "Serpent bonds",
+          "locator": "Griffith VI.XLVII–L",
+          "refs": [0],
+          "note": "The sight of the princes lying still convinces Sītā. Garuḍa will free them from the living bonds."
+        },
+        {
+          "id": "rescues/summit",
+          "place": "The healing peak",
+          "label": "The healing peak",
+          "locator": "Griffith VI.LXXIII–LXXIV",
+          "refs": [0],
+          "note": "On the second occasion Jāmbavān asks first about the survival of the one fighter who can bring the healing plants."
+        },
+        {
+          "id": "rescues/son-lost",
+          "place": "Indrajit falls",
+          "label": "Indrajit falls",
+          "locator": "Griffith VI, prose after LXXV and opening of XCIII",
+          "refs": [0],
+          "note": "Lakṣmaṇa survives to kill the prince who brought the two brothers down."
+        },
+        {
+          "id": "rescues/salve",
+          "place": "A second remedy",
+          "label": "A second remedy",
+          "locator": "Griffith VI.CI–CII and notes 996–997",
+          "refs": [0],
+          "note": "This time the person who thinks Lakṣmaṇa dead is Rāma. Suṣeṇa sees signs of life before asking for help."
+        },
+        {
+          "id": "rescues/ravana",
+          "place": "Rāvaṇa slain",
+          "label": "Rāvaṇa slain",
+          "locator": "Griffith VI.CII–CIII, CVIII–CX",
+          "refs": [0],
+          "note": "Once the wounded brother is restored, the final duel can resume."
+        }
+      ]
+    },
+    {
+      "name": "Who can speak for Sītā?",
+      "note": "Move from objects and private memories to two assemblies and two different divine responses.",
+      "refs": [0, 8, 1, 3],
+      "stops": [
+        "Śiva’s bow",
+        "The crow",
+        "Her reply",
+        "Fire restores Sītā",
+        "Sītā asks",
+        "Rumour at court",
+        "Left by the river",
+        "A new home",
+        "Kuśa and Lava",
+        "The horse released",
+        "Two singers",
+        "Acknowledged",
+        "Earth opens"
+      ],
+      "visits": [
+        {
+          "id": "oaths/bow",
+          "place": "Śiva’s bow",
+          "label": "Śiva’s bow",
+          "locator": "Griffith I.LXVI–LXVII",
+          "refs": [0],
+          "note": "Janaka describes finding the daughter for whom he set the test."
+        },
+        {
+          "id": "oaths/crow",
+          "place": "The crow",
+          "label": "The crow",
+          "locator": "Griffith II.XCVI and note 374",
+          "refs": [0],
+          "note": "An incident in a disputed canto becomes the subject of a second telling."
+        },
+        {
+          "id": "oaths/reply",
+          "place": "Her reply",
+          "label": "Her reply",
+          "locator": "Griffith V.XXXVIII · Smith 5.36.17–33, 52–53",
+          "refs": [0, 8],
+          "note": "Sītā makes a complaint out of the private memory she sends to Rāma."
+        },
+        {
+          "id": "oaths/fire",
+          "place": "Fire restores Sītā",
+          "label": "Fire restores Sītā",
+          "locator": "Griffith VI.CXVII–CXX",
+          "refs": [0],
+          "note": "Fire speaks for Sītā after the battle, and the couple leave together."
+        },
+        {
+          "id": "oaths/request",
+          "place": "Sītā asks",
+          "label": "Sītā asks",
+          "locator": "Yuddha 123.23–25",
+          "refs": [1],
+          "note": "In this version Sītā can determine who shares her journey home."
+        },
+        {
+          "id": "oaths/order",
+          "place": "Rumour at court",
+          "label": "Rumour at court",
+          "locator": "Smith 7.44.2–9, 15–21",
+          "refs": [3],
+          "note": "Rāma’s own assurance of her innocence no longer protects her against public suspicion."
+        },
+        {
+          "id": "oaths/abandoned",
+          "place": "Left by the river",
+          "label": "Left by the river",
+          "locator": "Smith 7.45.17–28, 7.46.1–17, 7.47.16–17",
+          "refs": [3],
+          "note": "The journey she expects changes its meaning only after the river crossing."
+        },
+        {
+          "id": "oaths/refuge",
+          "place": "A new home",
+          "label": "A new home",
+          "locator": "Smith 7.48.1–19",
+          "refs": [3],
+          "note": "Vālmīki gives her a place among the women of the hermitage."
+        },
+        {
+          "id": "oaths/twins",
+          "place": "Kuśa and Lava",
+          "label": "Kuśa and Lava",
+          "locator": "Smith 7.58.1–9",
+          "refs": [3],
+          "note": "The ascetic who received the mother now directs the naming of her sons."
+        },
+        {
+          "id": "oaths/horse",
+          "place": "The horse released",
+          "label": "The horse released",
+          "locator": "Smith 7.82.12–14, 7.83.1–4, 9",
+          "refs": [3],
+          "note": "The great gathering brings an audience together in the forest."
+        },
+        {
+          "id": "oaths/sing",
+          "place": "Two singers",
+          "label": "Two singers",
+          "locator": "Smith 7.84.1–11, 7.85.1–19",
+          "refs": [3],
+          "note": "The children tell the king that Vālmīki composed the account of his deeds."
+        },
+        {
+          "id": "oaths/sons-owned",
+          "place": "Acknowledged",
+          "label": "Acknowledged",
+          "locator": "Smith 7.86.2–6, 7.87.8–17, 7.88.1–4",
+          "refs": [3],
+          "note": "Before Sītā speaks, the father has already declared that he knows the boys are his."
+        },
+        {
+          "id": "oaths/earth",
+          "place": "Earth opens",
+          "label": "Earth opens",
+          "locator": "Smith 7.88.9–14, 7.89.3–4",
+          "refs": [3],
+          "note": "Earth receives Sītā herself. This second intervention leaves Rāma to return alone."
+        }
+      ]
+    },
+    {
+      "name": "Those who leave Ayodhyā",
+      "note": "Compare two royal promises that cost Lakṣmaṇa his home and the different choices open to his brothers.",
+      "refs": [0, 2, 3],
+      "stops": [
+        "Into exile", "News goes ahead", "Consecration", "Left by the river", "Śatrughna’s city",
+        "The forbidden door", "Lakṣmaṇa goes", "A last refusal", "Into the Sarayū"
+      ],
+      "visits": [
+        {
+          "id": "departures/depart",
+          "place": "Into exile",
+          "label": "Into exile",
+          "locator": "Griffith II.XVIII–XIX, XXVII–XXXI, XL",
+          "refs": [0],
+          "note": "The first time Rāma goes away, Lakṣmaṇa begs to go too."
+        },
+        {
+          "id": "departures/hermit",
+          "place": "News goes ahead",
+          "label": "News goes ahead",
+          "locator": "Griffith VI.CXXVI–CXXVII",
+          "refs": [0],
+          "note": "The brothers are close to home when Hanumān sets off ahead of them."
+        },
+        {
+          "id": "departures/crown",
+          "place": "Consecration",
+          "label": "Consecration",
+          "locator": "Griffith VI.CXXX · Smith 6.116.54–56, 90",
+          "refs": [0, 2],
+          "note": "The obligations of the old exile have ended by the time Rāma and Sītā sit together."
+        },
+        {
+          "id": "departures/abandoned",
+          "place": "Left by the river",
+          "label": "Left by the river",
+          "locator": "Smith 7.45.17–28, 7.46.1–17, 7.47.16–17",
+          "refs": [3],
+          "note": "Lakṣmaṇa must now escort Sītā away and go back without her."
+        },
+        {
+          "id": "departures/madhura",
+          "place": "Śatrughna’s city",
+          "label": "Śatrughna’s city",
+          "locator": "Smith 7.61.34–37, 7.62.1–14",
+          "refs": [3],
+          "note": "Another brother, Śatrughna, gains a seat of government away from Ayodhyā."
+        },
+        {
+          "id": "departures/door",
+          "place": "The forbidden door",
+          "label": "The forbidden door",
+          "locator": "Smith 7.93.12–16, 7.94.1–3, 7.95.6–10",
+          "refs": [3],
+          "note": "Lakṣmaṇa decides to bear the risk himself when a visitor threatens the country."
+        },
+        {
+          "id": "departures/loss",
+          "place": "Lakṣmaṇa goes",
+          "label": "Lakṣmaṇa goes",
+          "locator": "Smith 7.96.12–17",
+          "refs": [3],
+          "note": "The brother who followed Rāma into exile leaves first this time."
+        },
+        {
+          "id": "departures/successors",
+          "place": "A last refusal",
+          "label": "A last refusal",
+          "locator": "Smith 7.97.1–7, 17–18, 7.98.1–14",
+          "refs": [3],
+          "note": "The new rulers allow Bharata and Śatrughna to go with Rāma."
+        },
+        {
+          "id": "departures/river",
+          "place": "Into the Sarayū",
+          "label": "Into the Sarayū",
+          "locator": "Smith 7.98.21–26, 7.99, 7.100.1–10, 20–26",
+          "refs": [3],
+          "note": "The journey ends in the Sarayū. Rāma has already told Vibhīṣaṇa to keep ruling in Laṅkā."
+        }
+      ]
     }
   ]
 }

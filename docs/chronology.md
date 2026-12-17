@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,839 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,062 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1552 connections, including 257 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1577 connections, including 257 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -110,23 +110,23 @@ The reader’s **Links** view lets you inspect 1552 connections, including 257 j
 | [The Locked Tomb](#locked-tomb) | chronicle | 3 books | 61 | 9 |
 | [The Soft Touch](#low-town-return) | chronicle | 1 book | 32 | 9 |
 | [Low Town](#low-town) | warp · narrative | 1 book | 57 | 5 |
-| [The Lusiads](#lusiads) | warp · narrative | 1 book | 22 | 3 |
+| [The Lusiads](#lusiads) | warp · narrative | 1 book | 74 | 6 |
 | [The Four Branches of the Mabinogi](#mabinogion) | chronicle | 1 book | 72 | 7 |
 | [Le Morte d’Arthur](#malory) | braid | 1 book | 58 | 9 |
 | [The Travels of Sir John Mandeville](#mandeville) | chronicle | 1 book | 16 | 4 |
 | [The Book of Ser Marco Polo](#marco-polo) | chronicle | 1 book | 17 | 5 |
 | [Martín Fierro](#martin-fierro) | chronicle | 2 books | 99 | 12 |
-| [Metamorphoses](#metamorphoses) | chronicle | 1 book | 39 | 11 |
+| [Metamorphoses](#metamorphoses) | chronicle | 1 book | 129 | 23 |
 | [Moll Flanders](#moll-flanders) | chronicle | 1 book | 103 | 8 |
 | [Orlando Furioso](#orlando-furioso) | chronicle | 1 book | 91 | 7 |
 | [Os Sertões](#os-sertoes) | chronicle | 1 book | 103 | 8 |
 | [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 50 | 7 |
 | [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 106 | 12 |
-| [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 29 | 0 |
+| [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 69 | 8 |
 | [Reamde and Fall](#reamde-and-fall) | chronicle | 2 books | 60 | 10 |
 | [River of Stars](#river-of-stars) | chronicle | 1 book | 107 | 16 |
 | [Robinson Crusoe](#robinson-crusoe) | chronicle | 1 book | 31 | 7 |
-| [The Song of Roland](#roland) | chronicle | 1 book | 38 | 6 |
+| [The Song of Roland](#roland) | chronicle | 1 book | 79 | 8 |
 | [The Sarantine Mosaic](#sarantine-mosaic) | chronicle | 2 books | 131 | 12 |
 | [Seveneves](#seveneves) | chronicle | 1 book | 78 | 11 |
 | [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 76 | 16 |
@@ -1137,13 +1137,13 @@ The guild, church and guard appear in the order listed. Dates for their actions 
 <a id="lusiads"></a>
 ## [The Lusiads](../data/lusiads-timeline/geography.json)
 
-The king asks for the voyage in II, 4674–4693. Vasco recalls Ourique in III, his commission in IV and the departure in V. The dangers in V, 7629–7630 repeat three episodes from I–II.
+The question in II, 4674–4693 opens the history in III and IV. In V, 7629–7630 Mickle revisits three scenes of I and II. The distinct heights trace the spoken reversal. Portuguese V.84–85 names only the last two at this point.
 
-The ships leave Melinda in VI, 7800–7818. The lookout’s cry comes before the approach to Calicut in VII. The ports on the globe in X belong to a vision.
+The ships leave Melinda in VI, 7800–7818. The lookout’s cry comes before the approach to Calicut in VII. The ports on the globe in X belong to a vision. The return is compressed in X, 12749–12758.
 
-The steps mark selected scenes. They give no duration. The standard marks Mickle’s release scene (IX, 10463–10476). In Portuguese VIII.93–96 and IX.8–14 Vasco goes free before his factors are detained.
+Ranks give sequence without elapsed time. The shorter tales, dreams, images and prophecies sit at the moment of their telling or display. The English rescue differs from Portuguese VIII.93–96 and IX.8–14.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/32528/pg32528.txt>) · [Source 2](<https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/VIII>) · [Source 3](<https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/IX>)
+[Source 1](<https://www.gutenberg.org/cache/epub/32528/pg32528.txt>) · [Source 2](<https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/VIII>) · [Source 3](<https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/IX>) · [Source 6](<https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/V>) · [Source 8](<https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/X>)
 
 <a id="mabinogion"></a>
 ## [The Four Branches of the Mabinogi](../data/mabinogion-timeline/geography.json)
@@ -1203,13 +1203,13 @@ Fierro allows for error. His separation from Cruz lasts at least about two years
 <a id="metamorphoses"></a>
 ## [Metamorphoses](../data/metamorphoses-timeline/geography.json)
 
-Follow the order of disclosure in selected passages of A. S. Kline’s translation. The sisters’ flight at VI.667–674 also draws on the Latin. A memory enters at the moment of telling.
+Follow Kline’s order of telling. Memories enter when someone speaks. Compare the Latin for Argus’s eyes at I.722–723, the sisters at VI.667–674, Caeneus at XII.522–532 and Egeria at XV.547–551.
 
 At XII.429–535 follow the account of descent, the sight of a bird, then the name Mopsus gives it. Compare Anius at XIII.640–674. He saw the doves and cannot explain the change.
 
 The intervals measure steps in the telling. Calchas predicts nine years and Pythagoras describes five centuries. Neither figure dates the surrounding stories. Nestor and Mopsus share a single sighting.
 
-[Source 1](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph.php>) · [Source 2](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph5.php>) · [Source 3](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph6.php>) · [Source 4](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph8.php>) · [Source 5](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph11.php>) · [Source 6](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph12.php>) · [Source 7](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph13.php>) · [Source 8](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph15.php>) · [Source 9](<https://www.thelatinlibrary.com/ovid/ovid.met6.shtml>)
+[Source 1](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph.php>) · [Source 2](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph5.php>) · [Source 3](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph6.php>) · [Source 4](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph8.php>) · [Source 5](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph11.php>) · [Source 6](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph12.php>) · [Source 7](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph13.php>) · [Source 8](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph15.php>) · [Source 9](<https://www.thelatinlibrary.com/ovid/ovid.met6.shtml>) · [Source 10](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph2.php>) · [Source 11](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph3.php>) · [Source 12](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph4.php>) · [Source 13](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph7.php>) · [Source 14](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph9.php>) · [Source 15](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph10.php>) · [Source 16](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph14.php>) · [Source 17](<https://www.thelatinlibrary.com/ovid/ovid.met12.shtml>) · [Source 18](<https://www.thelatinlibrary.com/ovid/ovid.met1.shtml>) · [Source 19](<https://www.thelatinlibrary.com/ovid/ovid.met15.shtml>)
 
 <a id="moll-flanders"></a>
 ## [Moll Flanders](../data/moll-flanders-timeline/geography.json)
@@ -1269,13 +1269,13 @@ The interval between dreams has no date. Christiana has up to ten days to answer
 <a id="ramayana"></a>
 ## [Vālmīki’s Rāmāyaṇa](../data/ramayana-timeline/geography.json)
 
-Griffith II.CXII–VI.CXX places the earlier scenes. On the flight, Yuddha 123.1–56 supplies the order of Rāma’s recollections and Sītā’s interruption. Griffith VI.CXXIX–CXXX supplies the reunion.
+Griffith I–VI sets the order through the coronation. Within the flight read Yuddha 123 in verse order. After the coronation follow Smith 7.1–100. Both Griffith and Smith summarize the reign at the end of VI.
 
 Read to the right through the poem. Read down from the flight to the events recalled. The car keeps flying while Rāma speaks of the past.
 
-Each step marks an episode, with no claim about elapsed time. Smith 6.111.14–17 passes straight to the mountain. The halt belongs only to the expanded flight.
+Steps count scenes. The order of narration supplies a working order when episodes concern separate parties. A recollection takes the height of the scene recalled. Smith 6.111.14–17 has no boarding.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/24869/pg24869.txt>) · [Source 2](<https://www.valmikiramayan.net/utf8/yuddha/sarga123/yuddhaitrans123.htm>) · [Source 3](<https://indology.info/bombay/ramayana/text/UD/Ram06.txt>)
+[Source 1](<https://www.gutenberg.org/cache/epub/24869/pg24869.txt>) · [Source 2](<https://www.valmikiramayan.net/utf8/yuddha/sarga123/yuddhaitrans123.htm>) · [Source 3](<https://indology.info/bombay/ramayana/text/UD/Ram06.txt>) · [Source 4](<https://indology.info/bombay/ramayana/text/UD/Ram07.txt>)
 
 <a id="reamde-and-fall"></a>
 ## [Reamde and Fall](../data/reamde-and-fall-timeline/geography.json)

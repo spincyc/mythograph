@@ -3,39 +3,702 @@
   "sources": [
     "https://www.gutenberg.org/cache/epub/32528/pg32528.txt",
     "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/VIII",
-    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/IX"
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/IX",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/I",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/II",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/V",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/VI",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/X",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/III",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/IV",
+    "https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/VII"
   ],
-  "limits": "Mickle’s English verse supplies the sequence and the physical line numbers. Portuguese stanza numbers mark a comparison at Calicut. The curve follows the telling through each change of scene.",
+  "limits": "Mickle’s English verse supplies the sequence and the physical line numbers of Gutenberg 32528. Stanza references compare Portuguese readings at the points of divergence. The final quotation in this printing has its own mark.",
   "routes": [
     {
-      "name": "Vasco’s account",
+      "name": "Vasco’s fleet",
+      "tint": "#155978",
+      "note": "Follow the ships from the opening landfall to the Tagus. The king’s question interrupts their progress and the closing passage reduces most of the voyage home to a few lines.",
+      "major": false,
       "stops": [
-        "Mozambique",
-        "Past Quiloa",
-        "Mombas",
-        "Melinda",
-        "The king asks",
-        "Ourique",
-        "The commission",
-        "The Tagus fades",
-        "Cape of Tempests",
-        "Good signs",
-        "Quiloa named first",
-        "Then Mozambique",
-        "Last · Mombassa",
-        "The listener",
-        "Pilots aboard",
-        "Land in sight",
-        "Calicut",
-        "A captive",
-        "The standard",
-        "A floating island",
-        "On the summit",
+        "Mozambique", "The spring", "Past Quiloa", "Mombas", "Two sloops", "Melinda", "Pilots aboard", "Storm",
+        "Land in sight", "Calicut", "Cape ahead", "A floating island", "The hunt", "At table", "Embark",
         "Home by the Tagus"
       ],
+      "visits": [
+        {
+          "id": "voyage/harbour",
+          "place": "Mozambique",
+          "label": "Mozambique",
+          "locator": "I · 3339–3350, 3384–3389 · Portuguese I.54–55",
+          "refs": [0, 3],
+          "note": "Keep the traders’ first offer separate from the pilot the regent sends after the fighting."
+        },
+        {
+          "id": "voyage/water",
+          "place": "The spring",
+          "label": "The spring",
+          "locator": "I · 3604–3614, 3662–3689, 3701–3706, note 111",
+          "refs": [0],
+          "note": "Watch the change of type in the bombardment. Mickle’s addition ends within line 3689."
+        },
+        {
+          "id": "voyage/miss",
+          "place": "Past Quiloa",
+          "label": "Past Quiloa",
+          "locator": "I · 3743–3775 · Portuguese I.98–100",
+          "refs": [0, 3],
+          "note": "The intended call and the outcome point in different directions. No landing intervenes."
+        },
+        {
+          "id": "voyage/mombas",
+          "place": "Mombas",
+          "label": "Mombas",
+          "locator": "I · 3784–3804 · II · 3902–3911, 3933–3948",
+          "refs": [0],
+          "note": "The end of Book I supplies the name the captain will lengthen when he speaks in Book V."
+        },
+        {
+          "id": "voyage/sloops",
+          "place": "Two sloops",
+          "label": "Two sloops",
+          "locator": "II · 4384–4406 · Portuguese II.69–71",
+          "refs": [0, 4],
+          "note": "What the men can tell Vasco is as important as what they cannot tell him."
+        },
+        {
+          "id": "voyage/anchor",
+          "place": "Melinda",
+          "label": "Melinda",
+          "locator": "II · 4406–4434 · Portuguese II.72",
+          "refs": [0, 4],
+          "note": "Taurus appears before Leo on the page although the departure under Leo happened first."
+        },
+        {
+          "id": "voyage/parting",
+          "place": "Pilots aboard",
+          "label": "Pilots aboard",
+          "locator": "VI · 7800–7818 · Portuguese VI.3–5",
+          "refs": [0, 6],
+          "note": "Only after Vasco has finished his reply does the voyage beyond Melinda begin."
+        },
+        {
+          "id": "voyage/storm",
+          "place": "Storm",
+          "label": "Storm",
+          "locator": "VI · 8322–8338, 8456–8461",
+          "refs": [0],
+          "note": "The master’s whistle supplies the ending the listeners did not ask for."
+        },
+        {
+          "id": "voyage/india",
+          "place": "Land in sight",
+          "label": "Land in sight",
+          "locator": "VI · 8503–8516",
+          "refs": [0],
+          "note": "The call aloft and the answer from the pilot are two distinct acts of recognition."
+        },
+        {
+          "id": "voyage/calicut",
+          "place": "Calicut",
+          "label": "Calicut",
+          "locator": "VII · 8717–8726",
+          "refs": [0],
+          "note": "Compare the named towers and boats in this book with the distant mountains in VI."
+        },
+        {
+          "id": "voyage/heading",
+          "place": "Cape ahead",
+          "label": "Cape ahead",
+          "locator": "IX · 10488–10505, 10513–10524",
+          "refs": [0],
+          "note": "The cape is a heading in these lines. The next landfall has no permanent place on a chart."
+        },
+        {
+          "id": "voyage/island",
+          "place": "A floating island",
+          "label": "A floating island",
+          "locator": "IX · 10759–10784, 10956–10963",
+          "refs": [0],
+          "note": "The interval between entering the bay and dropping anchor is filled with the island’s landscape."
+        },
+        {
+          "id": "voyage/hunt",
+          "place": "The hunt",
+          "label": "The hunt",
+          "locator": "IX · 11000–11034",
+          "refs": [0],
+          "note": "In VI, 8070–8083 Veloso rejected a love story. Here he urges the others to pursue the nymphs."
+        },
+        {
+          "id": "voyage/feast",
+          "place": "At table",
+          "label": "At table",
+          "locator": "X · 11633–11648, 11653–11672",
+          "refs": [0],
+          "note": "The change of light brings the scattered company back together to listen."
+        },
+        {
+          "id": "voyage/farewell",
+          "place": "Embark",
+          "label": "Embark",
+          "locator": "X · 12734–12748 · Portuguese X.143",
+          "refs": [0, 7],
+          "note": "The permanent companionship promised at the wedding continues after the departure."
+        },
+        {
+          "id": "voyage/return",
+          "place": "Home by the Tagus",
+          "label": "Home by the Tagus",
+          "locator": "X · 12749–12758 · Portuguese X.144",
+          "refs": [0, 7],
+          "note": "The return to the river takes ten lines here. Contrast the length of the remembered outward voyage."
+        }
+      ],
+      "refs": [0, 3, 4, 6, 7]
+    },
+    {
+      "name": "Bacchus and Venus",
+      "tint": "#734269",
+      "note": "The gods work through counsel, disguises, dreams and changes of weather. Some interventions take place in the presence of the crew. Others reach them only as effects.",
+      "major": false,
+      "stops": [
+        "Olympus", "The adviser", "An altar", "The bar", "Jove’s answer", "Hermes", "Neptune", "Calm", "The dream",
+        "Venus and Cupid"
+      ],
+      "visits": [
+        {
+          "id": "divine/senate",
+          "place": "Olympus",
+          "label": "Olympus",
+          "locator": "I · 3124–3131, 3209–3232, 3279–3292",
+          "refs": [0],
+          "note": "The council decides on a messenger while Vasco’s ships are already under sail."
+        },
+        {
+          "id": "divine/sage",
+          "place": "The adviser",
+          "label": "The adviser",
+          "locator": "I · 3534–3543, 3559–3574",
+          "refs": [0],
+          "note": "The two parts of the advice account for the distinct dangers of the watering party and the ships."
+        },
+        {
+          "id": "divine/altar",
+          "place": "An altar",
+          "label": "An altar",
+          "locator": "II · 3949–3988 · Portuguese II.10–15",
+          "refs": [0, 4],
+          "note": "Compare what the reader has seen Bacchus do with what the two men can tell their captain."
+        },
+        {
+          "id": "divine/bar",
+          "place": "The bar",
+          "label": "The bar",
+          "locator": "II · 4023–4058",
+          "refs": [0],
+          "note": "The very force that frustrates the crew gives the master time to see the rock."
+        },
+        {
+          "id": "divine/promise",
+          "place": "Jove’s answer",
+          "label": "Jove’s answer",
+          "locator": "II · 4233–4259",
+          "refs": [0],
+          "note": "The reversal of arrows at Ormuz will be heard again in the island song."
+        },
+        {
+          "id": "divine/hermes",
+          "place": "Hermes",
+          "label": "Hermes",
+          "locator": "II · 4321–4329, 4339–4357",
+          "refs": [0],
+          "note": "The envoy promised in the first council can reach the captain in a dream."
+        },
+        {
+          "id": "divine/neptune",
+          "place": "Neptune",
+          "label": "Neptune",
+          "locator": "VI · 7823–7844, 8033–8048",
+          "refs": [0],
+          "note": "Compare this council with the first. The voice that might have given counsel is now too late."
+        },
+        {
+          "id": "divine/nymphs",
+          "place": "Calm",
+          "label": "Calm",
+          "locator": "VI · 8462–8501",
+          "refs": [0],
+          "note": "At Mombas the nymphs resisted the prow. Here they quiet the powers moving the air."
+        },
+        {
+          "id": "divine/dream",
+          "place": "The dream",
+          "label": "The dream",
+          "locator": "VIII · 9797–9818",
+          "refs": [0],
+          "note": "The device recalls the dream off Mombas. This time the warning is directed against the visitors."
+        },
+        {
+          "id": "divine/cupid",
+          "place": "Venus and Cupid",
+          "label": "Venus and Cupid",
+          "locator": "IX · 10647–10657, 10756–10758",
+          "refs": [0],
+          "note": "The goddess who earlier turned the fleet away from an island now prepares an island to attract it."
+        }
+      ],
+      "refs": [0, 4]
+    },
+    {
+      "name": "Portugal in Vasco’s story",
+      "tint": "#92482a",
+      "note": "Vasco replies to a question about country and voyage by going back through dynasties. The old man’s warning makes the price of national glory audible before departure.",
+      "major": false,
+      "stops": [
+        "Lusus", "A dower", "Ourique", "Lisbon falls", "Inez", "John", "Nunio", "Ceuta", "Two rivers", "Commission",
+        "The old man"
+      ],
+      "visits": [
+        {
+          "id": "history/lusus",
+          "place": "Lusus",
+          "label": "Lusus",
+          "locator": "III · 4929–4933 · Portuguese III.21",
+          "refs": [0, 8],
+          "note": "Keep both possibilities open when Paulus returns to the question."
+        },
+        {
+          "id": "history/henry",
+          "place": "A dower",
+          "label": "A dower",
+          "locator": "III · 4959–4974, note 196 · Portuguese III.25–26",
+          "refs": [0, 8],
+          "note": "Read the promised land and the marriage together. Both help Vasco explain the dynasty."
+        },
+        {
+          "id": "history/ourique",
+          "place": "Ourique",
+          "label": "Ourique",
+          "locator": "III · 5083–5088",
+          "refs": [0],
+          "note": "The change of scene belongs to the speech. The barge remains at Melinda."
+        },
+        {
+          "id": "history/lisbon",
+          "place": "Lisbon falls",
+          "label": "Lisbon falls",
+          "locator": "III · 5205–5216, 5233–5242",
+          "refs": [0],
+          "note": "The river trembles at the fall of the city. Later it becomes the fleet’s point of departure."
+        },
+        {
+          "id": "history/inez",
+          "place": "Inez",
+          "label": "Inez",
+          "locator": "III · 5744–5756, 5841–5850, 5872–5879",
+          "refs": [0],
+          "note": "The fountain keeps a memory of Inez in the landscape after the account of her death."
+        },
+        {
+          "id": "history/john",
+          "place": "John",
+          "label": "John",
+          "locator": "III · 5904–5911 · IV · 6008–6018",
+          "refs": [0],
+          "note": "The sea simile of the fourth book introduces John within the dynastic story."
+        },
+        {
+          "id": "history/battle",
+          "place": "Nunio",
+          "label": "Nunio",
+          "locator": "IV · 6294–6300, 6327–6345, 6365–6371",
+          "refs": [0],
+          "note": "The king’s appeal to his companions follows his sight of a particular man in danger."
+        },
+        {
+          "id": "history/ceuta",
+          "place": "Ceuta",
+          "label": "Ceuta",
+          "locator": "IV · 6420–6445",
+          "refs": [0],
+          "note": "Paulus will return to this siege by pointing out a different participant on the flags."
+        },
+        {
+          "id": "history/rivers",
+          "place": "Two rivers",
+          "label": "Two rivers",
+          "locator": "IV · 6541–6545, 6585–6598",
+          "refs": [0],
+          "note": "The Ganges speaks from a dream within a memory, long before the fleet sees India."
+        },
+        {
+          "id": "history/commission",
+          "place": "Commission",
+          "label": "Commission",
+          "locator": "IV · 6629–6638, 6653–6662",
+          "refs": [0],
+          "note": "The captain passes from dynastic history to the words he himself spoke to the king."
+        },
+        {
+          "id": "history/warning",
+          "place": "The old man",
+          "label": "The old man",
+          "locator": "IV · 6759–6774, 6776–6791, 6809–6826 · Portuguese IV.95–101",
+          "refs": [0, 9],
+          "note": "The last voice from shore contests the value of the honour promised to the sailors."
+        }
+      ],
+      "refs": [0, 8, 9]
+    },
+    {
+      "name": "Vasco’s account",
+      "tint": "#317163",
+      "note": "The two appearances of each danger occupy one height. At Melinda the listener’s question in II and Vasco’s thanks in V enclose the earlier voyage.",
       "major": true,
-      "refs": [0, 1, 2],
-      "note": "The two appearances of each danger occupy one height. At Melinda the listener’s question in II and Vasco’s thanks in V enclose a national history and the earlier voyage."
+      "stops": [
+        "The king asks", "The Tagus fades", "Madeira", "Jago", "Cross", "Veloso runs", "Cape of Tempests", "Stone",
+        "Good signs", "Quiloa named first", "Then Mozambique", "Last · Mombassa", "The listener"
+      ],
+      "visits": [
+        {
+          "id": "memory/reply",
+          "place": "The king asks",
+          "label": "The king asks",
+          "locator": "II · 4629–4631, 4674–4693 · III · 4774–4789 · Portuguese II.101, 106–108",
+          "refs": [0, 4],
+          "note": "The first obstacle facing this storyteller is his own stake in the tale."
+        },
+        {
+          "id": "memory/departure",
+          "place": "The Tagus fades",
+          "label": "The Tagus fades",
+          "locator": "V · 6878–6895",
+          "refs": [0],
+          "note": "The two signs of the sun belong to different moments in a voyage now being retold."
+        },
+        {
+          "id": "memory/madeira",
+          "place": "Madeira",
+          "label": "Madeira",
+          "locator": "V · 6908–6913",
+          "refs": [0],
+          "note": "This description marks a passing view. The anchoring and replenishment come later."
+        },
+        {
+          "id": "memory/jago",
+          "place": "Jago",
+          "label": "Jago",
+          "locator": "V · 6931–6952",
+          "refs": [0],
+          "note": "The fleet names its place of repair after the patron whose feats Vasco recalls."
+        },
+        {
+          "id": "memory/cross",
+          "place": "Cross",
+          "label": "Cross",
+          "locator": "V · 6986–7014",
+          "refs": [0],
+          "note": "The retreat of the pole star prepares us for the changed bearings beyond the cape in V, 7473–7483."
+        },
+        {
+          "id": "memory/veloso",
+          "place": "Veloso runs",
+          "label": "Veloso runs",
+          "locator": "V · 7140–7168",
+          "refs": [0],
+          "note": "The man made the subject of a joke here becomes the company’s storyteller in VI."
+        },
+        {
+          "id": "memory/spirit",
+          "place": "Cape of Tempests",
+          "label": "Cape of Tempests",
+          "locator": "V · 7190–7201, 7317–7323, 7356–7376",
+          "refs": [0],
+          "note": "Count the listeners. The king hears Vasco repeating what the sailors heard from the giant."
+        },
+        {
+          "id": "memory/stone",
+          "place": "Stone",
+          "label": "Stone",
+          "locator": "V · 7410–7438, 7443–7448",
+          "refs": [0],
+          "note": "The retelling moves from a rock in the giant’s arms to rock seen from the deck."
+        },
+        {
+          "id": "memory/river",
+          "place": "Good signs",
+          "label": "Good signs",
+          "locator": "V · 7583–7609, 7625–7628",
+          "refs": [0],
+          "note": "The hopeful name belongs to the news. It says little about the cost of the stay."
+        },
+        {
+          "id": "memory/again-quiloa",
+          "place": "Quiloa named first",
+          "label": "Quiloa named first",
+          "locator": "V · 7629",
+          "refs": [0],
+          "note": "Follow the first link back to the island the storm carried the fleet past."
+        },
+        {
+          "id": "memory/again-mozambique",
+          "place": "Then Mozambique",
+          "label": "Then Mozambique",
+          "locator": "V · 7630",
+          "refs": [0],
+          "note": "The drop on the page is a step backwards in the captain’s memory."
+        },
+        {
+          "id": "memory/again-mombas",
+          "place": "Last · Mombassa",
+          "label": "Last · Mombassa",
+          "locator": "V · 7630",
+          "refs": [0],
+          "note": "The name lengthens while the encounter keeps its place at the end of the list."
+        },
+        {
+          "id": "memory/catchup",
+          "place": "The listener",
+          "label": "The listener",
+          "locator": "V · 7631–7641 · Portuguese V.45, 84–85",
+          "refs": [0, 5],
+          "note": "The three-name reversal depends on Mickle’s wording. Both tellings end by turning to the host."
+        }
+      ],
+      "refs": [0, 4, 5]
+    },
+    {
+      "name": "Veloso and Paulus",
+      "tint": "#815124",
+      "note": "A watchman who wants to keep his companions awake and a captain interpreting painted flags both take their audiences back into the past. The clock marks the telling aboard ship.",
+      "major": false,
+      "stops": ["The watch", "The twelve", "London", "Flags", "Lusus again", "Ceuta again"],
+      "visits": [
+        {
+          "id": "tales/watch",
+          "place": "The watch",
+          "label": "The watch",
+          "locator": "VI · 8054–8083",
+          "refs": [0],
+          "note": "The two scenes share a height. The crew does not yet know what the sea gods have decided."
+        },
+        {
+          "id": "tales/knights",
+          "place": "The twelve",
+          "label": "The twelve",
+          "locator": "VI · 8089–8106, 8155–8188",
+          "refs": [0],
+          "note": "A choice between travel by land and sea divides the champions within the sailor’s story."
+        },
+        {
+          "id": "tales/lists",
+          "place": "London",
+          "label": "London",
+          "locator": "VI · 8190–8209, 8218–8223, 8241–8255",
+          "refs": [0],
+          "note": "His arrival ends the suspense in the lists. The men listening on deck still want more."
+        },
+        {
+          "id": "tales/flags",
+          "place": "Flags",
+          "label": "Flags",
+          "locator": "VII · 9218–9225, 9253–9277 · Portuguese VII.67, 72–74",
+          "refs": [0, 10],
+          "note": "The official who guided Vasco through the city is now the visitor in need of a guide."
+        },
+        {
+          "id": "tales/painted",
+          "place": "Lusus again",
+          "label": "Lusus again",
+          "locator": "VIII · 9409–9445, 9471–9478 · Portuguese VIII.1–4",
+          "refs": [0, 1],
+          "note": "Compare the first flag with the alternatives in III.21. The later picture of Count Henry also reopens a question from Vasco’s history."
+        },
+        {
+          "id": "tales/breach",
+          "place": "Ceuta again",
+          "label": "Ceuta again",
+          "locator": "VIII · 9737–9754",
+          "refs": [0],
+          "note": "The image returns to an event that the captain had told from a different perspective."
+        }
+      ],
+      "refs": [0, 10, 1]
+    },
+    {
+      "name": "At the court of Calicut",
+      "tint": "#844267",
+      "note": "Mozaide offers to interpret. The Catual takes the visitor inland and then boards the fleet himself. At the close of VIII the Portuguese and English sequences diverge.",
+      "major": false,
+      "stops": ["Mozaide", "The Catual", "Sculptures", "The offer", "A captive", "A crescent", "The standard"],
+      "visits": [
+        {
+          "id": "court/interpreter",
+          "place": "Mozaide",
+          "label": "Mozaide",
+          "locator": "VII · 8733–8744, 8769–8780, 8808–8819",
+          "refs": [0],
+          "note": "One man can speak with both the visitors and the court. Follow him between those audiences."
+        },
+        {
+          "id": "court/landing",
+          "place": "The Catual",
+          "label": "The Catual",
+          "locator": "VII · 9010–9038",
+          "refs": [0],
+          "note": "The contrast between their conversation and the speech of the crowd makes the interpreter’s role visible."
+        },
+        {
+          "id": "court/temple",
+          "place": "Sculptures",
+          "label": "Sculptures",
+          "locator": "VII · 9038–9057, 9068–9078, 9109–9118",
+          "refs": [0],
+          "note": "The empty part of the palace wall calls for interpretation as much as its carved figures do."
+        },
+        {
+          "id": "court/throne",
+          "place": "The offer",
+          "label": "The offer",
+          "locator": "VII · 9158–9168, 9179–9205",
+          "refs": [0],
+          "note": "The demand for information prepares the Catual’s questions about Portugal."
+        },
+        {
+          "id": "court/detention",
+          "place": "A captive",
+          "label": "A captive",
+          "locator": "VIII · 10134–10139 · Portuguese VIII.93–96",
+          "refs": [0, 1],
+          "note": "Locate the captain at the end of VIII before turning the page. The two versions put him in different places."
+        },
+        {
+          "id": "court/crescent",
+          "place": "A crescent",
+          "label": "A crescent",
+          "locator": "IX · 10218–10227, 10248–10261, note 550",
+          "refs": [0],
+          "note": "The first flag is a signal to attack. A different flag will be the condition of the captain’s release."
+        },
+        {
+          "id": "court/release",
+          "place": "The standard",
+          "label": "The standard",
+          "locator": "IX · 10463–10476, note 550 · Portuguese IX.8–14",
+          "refs": [0, 2],
+          "note": "The Portuguese account gives the merchants’ families a role in securing the exchange. Mickle has the palace display Vasco’s flag."
+        }
+      ],
+      "refs": [0, 1, 2]
+    },
+    {
+      "name": "What the island reveals",
+      "tint": "#944320",
+      "note": "The singer’s predictions and the queen’s globe are separate performances. Their height marks the moment the sailors hear and see them, including the prediction of another navigator’s route.",
+      "major": false,
+      "stops": ["Pacheco", "Goa", "Diu", "On the summit", "The globe", "The Mecon", "Magalhaens"],
+      "visits": [
+        {
+          "id": "forecast/pacheco",
+          "place": "Pacheco",
+          "label": "Pacheco",
+          "locator": "X · 11732–11754",
+          "refs": [0],
+          "note": "This departure is still ahead of the sailors hearing the song."
+        },
+        {
+          "id": "forecast/goa",
+          "place": "Goa",
+          "label": "Goa",
+          "locator": "X · 11915–11945",
+          "refs": [0],
+          "note": "Jove’s image of reversed arrows returns in a song that can now name a commander."
+        },
+        {
+          "id": "forecast/justice",
+          "place": "Diu",
+          "label": "Diu",
+          "locator": "X · 12039–12049",
+          "refs": [0],
+          "note": "A judgement involving one complainant changes the terms on which the singer ranks her heroes."
+        },
+        {
+          "id": "forecast/ascent",
+          "place": "On the summit",
+          "label": "On the summit",
+          "locator": "X · 12155–12177, 12197–12228, 12246–12271",
+          "refs": [0],
+          "note": "Distinguish the sailors’ short climb from the immense distances displayed to them."
+        },
+        {
+          "id": "forecast/thomas",
+          "place": "The globe",
+          "label": "The globe",
+          "locator": "X · 12340–12359, 12424–12436",
+          "refs": [0],
+          "note": "A tomb in the displayed landscape opens another story while the company stays on the summit."
+        },
+        {
+          "id": "forecast/mecon",
+          "place": "The Mecon",
+          "label": "The Mecon",
+          "locator": "X · 12559–12560, 12567–12577",
+          "refs": [0],
+          "note": "The future of a song about the captain briefly becomes the subject of the song he inhabits."
+        },
+        {
+          "id": "forecast/west",
+          "place": "Magalhaens",
+          "label": "Magalhaens",
+          "locator": "X · 12700–12717 · Portuguese X.138–141",
+          "refs": [0, 7],
+          "note": "The western route is one of the last sights shown to the company before it embarks."
+        }
+      ],
+      "refs": [0, 7]
+    },
+    {
+      "name": "The poem and its audience",
+      "tint": "#52427a",
+      "note": "The poet’s appeals interrupt what might look like a tale told by one captain. The closing lines address a new king and pass into a separately printed quotation.",
+      "major": false,
+      "stops": ["Invocation", "Fame", "Sebastian", "Quotation"],
+      "visits": [
+        {
+          "id": "poet/opening",
+          "place": "Invocation",
+          "label": "Invocation",
+          "locator": "I · 2978–2993",
+          "refs": [0],
+          "note": "Listen for two subjects in the invocation. The wars will extend well beyond the return of the ships."
+        },
+        {
+          "id": "poet/vows",
+          "place": "Fame",
+          "label": "Fame",
+          "locator": "IX · 11223–11240, 11264–11273",
+          "refs": [0],
+          "note": "The reward of lasting fame answers the accusation made by the old man at departure."
+        },
+        {
+          "id": "poet/address",
+          "place": "Sebastian",
+          "label": "Sebastian",
+          "locator": "X · 12764–12793 · Portuguese X.145–156",
+          "refs": [0, 7],
+          "note": "The king who listens at Melinda and the king addressed at the close have different claims on the speaker."
+        },
+        {
+          "id": "poet/quotation",
+          "place": "Quotation",
+          "label": "Quotation",
+          "locator": "X · 12794–12800",
+          "refs": [0],
+          "note": "The direct address to Sebastian ends at 12793. The printed quotation has its own opening and closing marks."
+        }
+      ],
+      "refs": [0, 7]
     }
   ]
 }

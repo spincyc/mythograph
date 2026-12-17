@@ -1,6 +1,6 @@
 {
   "title": "The Song of Roland",
-  "limits": "Modern towns give the bearings. The pass is approximate. The bends between towns are schematic. No church, battlefield or historical road has been located.",
+  "limits": "Scott-Moncrieff, Gutenberg 391. Count the laisses in reading order and file lines from the header. GeoNames (CC BY 4.0) and Natural Earth give modern bearings. Natural Earth supplies the coast and rivers. The Pyrenean crest, the pass and the links between towns are approximate. The poem fixes neither a historical road nor the positions of the battles. The strips put nearby scenes together without assigning distances.",
   "routes": [
     {
       "name": "Charles",
@@ -77,6 +77,992 @@
       "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8],
       "time": "Laisses 205–267",
       "note": "Ride home after the king finds Roland. A second battle interrupts the removal of the dead. At Burdele the poem leaves the horn behind. The companions cross the Girunde."
+    },
+    {
+      "name": "Blancandrin",
+      "tint": "#1e5f54",
+      "note": "Two orchards frame the embassy. The offer made in public at Cordres hides a bargain that takes shape on the ride back.",
+      "stops": ["Marsile’s orchard", "Cordres", "Roadside tree", "Below the cliff", "Marsile’s orchard"],
+      "visits": [
+        {
+          "id": "olive/plan",
+          "place": "Marsile’s orchard",
+          "label": "A price for Spain",
+          "locator": "Laisses 2–5 · II–V · ll. 67–147",
+          "note": "At Sarraguce the king sits on blue marble and asks how to save his land. Blancandrin offers even his own son as a hostage. In private he predicts that Marsile will miss the promised meeting and the boys will die.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=proposal" }
+          ]
+        },
+        {
+          "id": "olive/truce",
+          "place": "Cordres",
+          "label": "The ten dismount",
+          "locator": "Laisses 7–11 · VII–XI · ll. 164–260",
+          "note": "The envoys bring olive branches to a city whose walls Charles has already broken. Blancandrin promises a visit to Aix at Michaelmas. The embassy spends the night in a tent among the trees.",
+          "refs": [0]
+        },
+        {
+          "id": "olive/wait",
+          "place": "Roadside tree",
+          "label": "A question for Ganelon",
+          "locator": "Laisses 28–30 · XXVIII–XXX · ll. 519–565",
+          "note": "Under a tree the returning envoys wait for the man Charles has chosen. Blancandrin asks what keeps Charles fighting in Spain. The talk turns to Roland and the loyalty he commands.",
+          "refs": [0]
+        },
+        {
+          "id": "olive/pact",
+          "place": "Below the cliff",
+          "label": "Hand in hand",
+          "locator": "Laisses 31–32 · XXXI–XXXII · ll. 567–595",
+          "note": "By the time the two riders reach the cliff at Sarraguce they have agreed to seek Roland’s death. Blancandrin takes Ganelon’s hand and introduces him as the richest of the Franks.",
+          "refs": [0]
+        },
+        {
+          "id": "olive/recall",
+          "place": "Marsile’s orchard",
+          "label": "The smaller council",
+          "locator": "Laisse 38 · XXXVIII · ll. 690–703",
+          "note": "After the king’s show of anger, Blancandrin tells a smaller company that Ganelon has pledged his aid. The summons brings the Frank back through the orchard to Marsile.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Ganelon",
+      "tint": "#973724",
+      "note": "Roland names his stepfather to carry Charles’s answer. Ganelon repays the choice at the pass. The trial tests his defence that the feud was public.",
+      "stops": [
+        "Cordres", "Roadside tree", "Below the cliff", "Marsile’s orchard", "Gailne", "Rear guard", "The pass",
+        "Palace stake", "Aix chapel", "Stream at Aix"
+      ],
+      "visits": [
+        {
+          "id": "keys/choice",
+          "place": "Cordres",
+          "label": "The dropped glove",
+          "locator": "Laisses 20–26 · XX–XXVI · ll. 398–489",
+          "note": "Ganelon defies Roland, Oliver and the peers in front of Charles. The glove falls as he receives the commission. He leaves his honours to his son Baldwin in case he never returns.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=envoy" }
+          ]
+        },
+        {
+          "id": "keys/alone",
+          "place": "Roadside tree",
+          "label": "His men stay behind",
+          "locator": "Laisses 27–28 · XXVII–XXVIII · ll. 491–532",
+          "note": "Ganelon takes his sword Murgles and mounts Tachebrun. He refuses the escort his men offer. At the tree he finds the company of Blancandrin instead.",
+          "refs": [0]
+        },
+        {
+          "id": "keys/letter",
+          "place": "Below the cliff",
+          "label": "Charles’s letter",
+          "locator": "Laisses 31–37 · XXXI–XXXVII · ll. 567–688",
+          "note": "At the first audience Ganelon threatens Marsile with chains and judgment at Aix. The brief recalls two murdered envoys and demands Marsile’s uncle. Ganelon draws his sword and backs against the pine.",
+          "refs": [0]
+        },
+        {
+          "id": "keys/oath",
+          "place": "Marsile’s orchard",
+          "label": "Two oaths",
+          "locator": "Laisses 43–47 · XLIII–XLVII · ll. 771–843",
+          "note": "Ganelon advises a first attack on the rear guard and then a second. He swears on the relics in Murgles, Marsile on a book. The pass of Size figures in the plan and later in a dream.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=plot" }
+          ]
+        },
+        {
+          "id": "keys/report",
+          "place": "Gailne",
+          "label": "Tribute and a false report",
+          "locator": "Laisses 52–54 · LII–LIV · ll. 890–956",
+          "note": "Ganelon brings the city keys and twenty men to Charles’s camp at the ruined city. He claims the king’s uncle drowned in a storm. The uncle will ride against Oliver in laisse 145.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=keys" }
+          ]
+        },
+        {
+          "id": "keys/choice-returned",
+          "place": "Rear guard",
+          "label": "His stepson’s turn",
+          "locator": "Laisse 58 · LVIII · ll. 1003–1019",
+          "note": "At the approach to the narrow valleys Charles asks who should hold the rear. Ganelon names Roland, then recommends Oger for the front. The two appointments would put the width of the army between them.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=rear" }
+          ]
+        },
+        {
+          "id": "keys/custody",
+          "place": "The pass",
+          "label": "A prisoner on a mule",
+          "locator": "Laisses 134–137 · CXXIV–CCXXXVII · ll. 2298–2380",
+          "note": "Where Charles hears battle, Ganelon insists on a hunter’s horn. Once the army turns, Charles has him seized and gives him to Besgun and the kitchen servants. They shave his face and put an iron chain around his neck.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=arrest" }
+          ]
+        },
+        {
+          "id": "keys/chains",
+          "place": "Palace stake",
+          "label": "Before the palace",
+          "locator": "Laisse 270 · CCLXX · ll. 4754–4763",
+          "note": "When the story catches up with the prisoner at Aix he is in chains outside the palace. Bound at the stake and beaten, he awaits trial. The poem passes over the stages of his transport.",
+          "refs": [0]
+        },
+        {
+          "id": "keys/defence",
+          "place": "Aix chapel",
+          "label": "A wrong avenged",
+          "locator": "Laisses 271–273 · CCLXXI–CCLXXIII · ll. 4765–4811",
+          "note": "Led before Charles, Ganelon admits that he wanted Roland dead. He invokes his open defiance of the peers as his defence against treason. His retelling gives the embassy a new audience.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=feud" }
+          ]
+        },
+        {
+          "id": "keys/sentence",
+          "place": "Stream at Aix",
+          "label": "Four horses",
+          "locator": "Laisse 289 · CCLXXXIX · ll. 5048–5064",
+          "note": "The Franks vote for Ganelon’s death. Four sergeants lead the horses towards a stream. He dies on the grass as the horses pull him apart. The stream gives direction only.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=sentence" }
+          ]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Oliver",
+      "tint": "#235474",
+      "note": "Oliver’s view changes from a high lookout over the valley to a last encounter in which he can recognise Roland only by his voice.",
+      "stops": ["Cordres", "Gailne", "Rear guard", "Oliver’s peak", "Rear guard", "Battlefield", "Oliver’s fall"],
+      "visits": [
+        {
+          "id": "watch/court",
+          "place": "Cordres",
+          "label": "Beside Roland",
+          "locator": "Laisses 8–9 · VIII–IX · ll. 175–223",
+          "note": "Oliver and Roland stand near Charles as Marsile’s embassy arrives. The pine, the games and the golden seat mark an orchard court inside a conquered city.",
+          "refs": [0]
+        },
+        {
+          "id": "watch/camp",
+          "place": "Gailne",
+          "label": "Waiting for the envoy",
+          "locator": "Laisses 53–54 · LIII–LIV · ll. 908–956",
+          "note": "The companions stand together again on the grass before the royal tent. This time they hear Ganelon announce the tribute that sets the host in motion.",
+          "refs": [0]
+        },
+        {
+          "id": "watch/stay",
+          "place": "Rear guard",
+          "label": "He joins his friend",
+          "locator": "Laisse 64 · LXIV · ll. 1080–1093",
+          "note": "Roland mounts and Oliver comes to his side. The other peers join them. The unit that will stay behind numbers twenty thousand knights.",
+          "refs": [0]
+        },
+        {
+          "id": "watch/look",
+          "place": "Oliver’s peak",
+          "label": "Light in the valley",
+          "locator": "Laisses 79–81 · LXXIX–LXXXI · ll. 1336–1389",
+          "note": "First the Franks hear a thousand enemy horns. Oliver climbs and looks along a green valley. Reflections from armour and rank upon rank of standards convince him of the danger.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=look" }
+          ]
+        },
+        {
+          "id": "watch/warning",
+          "place": "Rear guard",
+          "label": "Down from the lookout",
+          "locator": "Laisses 81–87 · LXXXI–LXXXVII · ll. 1377–1481",
+          "note": "He hurries down to the Franks and gives his estimate of the enemy. He repeatedly asks Roland to call Charles. Even after the narrator weighs the two friends’ characters, Oliver asks once more.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=renew" }
+          ]
+        },
+        {
+          "id": "watch/attack",
+          "place": "Battlefield",
+          "label": "Following the standard",
+          "locator": "Laisses 91–94 · XCI–XCIV · ll. 1535–1631",
+          "note": "Roland rides towards the Spanish pass with Oliver behind him. Oliver defends the absent king against blame, calls for the royal battle cry and kills Falfarun in the press.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=silence" }
+          ]
+        },
+        {
+          "id": "watch/wound",
+          "place": "Oliver’s fall",
+          "label": "A voice he knows",
+          "locator": "Laisses 145–150 · CXLV–CL · ll. 2517–2620",
+          "note": "Struck through the back by Marsile’s uncle, Oliver kills him in turn. He cuts into Roland’s helmet before he knows whom he has hit. Hearing his friend speak, he asks pardon. They lean together before Oliver dies.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=oliver" }
+          ]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Turpin",
+      "tint": "#7d4824",
+      "note": "The archbishop prepares the living to fight and blesses the dead. His final walk gives the olifant a different purpose.",
+      "stops": ["Rear guard", "Sermon hill", "Battlefield", "Last stand", "Green grass", "Stream path"],
+      "visits": [
+        {
+          "id": "mitre/vow",
+          "place": "Rear guard",
+          "label": "A volunteer",
+          "locator": "Laisse 64 · LXIV · ll. 1080–1093",
+          "note": "The archbishop swears he will go with the companions as they gather around Roland. He joins the force Charles will leave behind.",
+          "refs": [0]
+        },
+        {
+          "id": "mitre/hill",
+          "place": "Sermon hill",
+          "label": "Confession before battle",
+          "locator": "Laisses 89–90 · LXXXIX–XC · ll. 1500–1533",
+          "note": "Turpin spurs uphill and addresses the Franks. They dismount for his blessing. He prescribes blows in battle as their penance and they climb back into their saddles.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=prelate" }
+          ]
+        },
+        {
+          "id": "mitre/combat",
+          "place": "Battlefield",
+          "label": "A fighter gives counsel",
+          "locator": "Laisses 125–132 · CXXV–CXXXII · ll. 2130–2284",
+          "note": "Turpin attacks Abisme. After the fifth assault he hears Roland and Oliver quarrel over the horn. Even if Charles can only avenge them, Turpin says, the returning Franks can bury them.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=purpose" }
+          ]
+        },
+        {
+          "id": "mitre/wounds",
+          "place": "Last stand",
+          "label": "Unhorsed",
+          "locator": "Laisses 153–155 · CLIII–CLV · ll. 2661–2713",
+          "note": "Only three defenders fight on. The missiles that kill Gualter leave Turpin wounded in the head and body. His horse dies beneath him. He gets up to fight on foot.",
+          "refs": [0]
+        },
+        {
+          "id": "mitre/blessing",
+          "place": "Green grass",
+          "label": "A congregation of the dead",
+          "locator": "Laisses 161–163 · CLXI–CLXIII · ll. 2798–2856",
+          "note": "Roland binds the archbishop’s wounds and lays him on grass. Turpin gives leave to fetch the fallen. When the companions lie before him he lifts his hand in blessing.",
+          "refs": [0]
+        },
+        {
+          "id": "mitre/water",
+          "place": "Stream path",
+          "label": "Water for Roland",
+          "locator": "Laisses 165–166 · CLXV–CLXVI · ll. 2868–2897",
+          "note": "Seeing Roland faint, Turpin takes the horn to fetch water. He falls on grass beyond the companions before he can reach the little river. Roland wakes to find him dying.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=turpin" }
+          ]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Gualter del Hum",
+      "tint": "#1e5f54",
+      "note": "The detachment sent up among the crags disappears from view until its wounded commander calls out below.",
+      "stops": ["Rear guard", "Gualter’s crags", "The vales", "Last stand"],
+      "visits": [
+        {
+          "id": "crags/order",
+          "place": "Rear guard",
+          "label": "Roland’s man",
+          "locator": "Laisses 64–65 · LXIV–LXV · ll. 1080–1108",
+          "note": "Gualter declares that he cannot abandon his lord. Roland immediately sends him away with a thousand Franks to protect the emperor’s passage.",
+          "refs": [0]
+        },
+        {
+          "id": "crags/defile",
+          "place": "Gualter’s crags",
+          "label": "The separate fight",
+          "locator": "Laisse 65 · LXV · ll. 1095–1108",
+          "note": "His men search the ravines and crags. King Almaris meets them in battle. The poem leaves this fight to follow the main body through the mountains.",
+          "refs": [0]
+        },
+        {
+          "id": "crags/descent",
+          "place": "The vales",
+          "label": "A single voice",
+          "locator": "Laisse 152 · CLII · ll. 2636–2659",
+          "note": "After Oliver’s death the narrative picks Gualter up again. Alone and wounded, he rushes down from the mountains along the valleys. His spear and shield are broken. Roland rides towards his call.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=gualter" }
+          ]
+        },
+        {
+          "id": "crags/volley",
+          "place": "Last stand",
+          "label": "Three hold the line",
+          "locator": "Laisses 153–154 · CLIII–CLI · ll. 2661–2694",
+          "note": "Gualter kills six as the three men resist a new attack. Their enemies keep their distance and hurl weapons. The first volley kills him.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Marsile’s twelve peers",
+      "tint": "#973724",
+      "note": "Marsile’s nephew asks for the first blow. Follow the advance party into contact before Marsile brings in the main force.",
+      "stops": ["Certeine", "Fir wood", "Battlefield"],
+      "visits": [
+        {
+          "id": "nephew/grant",
+          "place": "Certeine",
+          "label": "A glove for the first blow",
+          "locator": "Laisses 68–69 · LXVIII–LXIX · ll. 1145–1183",
+          "note": "The host passes through Certeine within sight of the Frankish standards. Marsile’s nephew asks for the right to strike Roland. His uncle gives him a glove. The poem leaves the spot of this exchange open.",
+          "refs": [0]
+        },
+        {
+          "id": "nephew/arm",
+          "place": "Fir wood",
+          "label": "From mules to chargers",
+          "locator": "Laisses 78–79 · LXXVIII–LXXIX · ll. 1315–1361",
+          "note": "The twelve take their force ahead and prepare in the fir wood. Armour fastened, they leave their riding animals, mount warhorses and sound the horns that Oliver hears.",
+          "refs": [0]
+        },
+        {
+          "id": "nephew/first",
+          "place": "Battlefield",
+          "label": "Aelroth rides out",
+          "locator": "Laisses 91–93 · XCI–XCIII · ll. 1535–1605",
+          "note": "Aelroth rides in front and tells the Franks that Charles has betrayed them. Roland answers with his lance and kills the nephew who claimed the right to kill him.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=aelroth" }
+          ]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Marsile",
+      "tint": "#984723",
+      "note": "A king who promised to follow Charles to France instead leads a second force down the valley. His flight ends back in the city.",
+      "stops": ["Sarraguce", "Certeine", "King’s valley", "Battlefield", "Olive tree", "Palace vault"],
+      "visits": [
+        {
+          "id": "marsile/drums",
+          "place": "Sarraguce",
+          "label": "War drums",
+          "locator": "Laisse 68 · LXVIII · ll. 1145–1165",
+          "note": "Marsile summons his lords. The city drums sound and the gathering host sets out. The narrator now turns from Charles’s grief to the army that Ganelon helped prepare.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "marsile/march",
+          "place": "Certeine",
+          "label": "The standards ahead",
+          "locator": "Laisses 68–69 · LXVIII–LXIX · ll. 1145–1183",
+          "note": "The army crosses valleys and mountains and sees the standards of the rear guard. Certeine is the poem’s name for the country they traverse. The strip leaves its modern identification open.",
+          "refs": [0]
+        },
+        {
+          "id": "marsile/columns",
+          "place": "King’s valley",
+          "label": "Twenty columns",
+          "locator": "Laisses 111–112 · CXI–CXII · ll. 1890–1925",
+          "note": "The Franks are already searching for their friends among the fallen when Marsile appears. He leads twenty columns along a valley. Seven thousand trumpets announce this new force.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=columns" }
+          ]
+        },
+        {
+          "id": "marsile/wound",
+          "place": "Battlefield",
+          "label": "The king loses his hand",
+          "locator": "Laisses 141–143 · CXLI–CXLIII · ll. 2432–2504",
+          "note": "Marsile kills several companions. Roland severs his right hand and kills his son Jursaleu. The king flees, leaving his uncle behind to press the attack.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=hand" }
+          ]
+        },
+        {
+          "id": "marsile/olive",
+          "place": "Olive tree",
+          "label": "Back at Sarraguce",
+          "locator": "Laisses 187–188 · CLXXXVII–CLXXXVIII · ll. 3288–3331",
+          "note": "The poem returns to the wounded king after Charles has made camp. Marsile dismounts under an olive and strips off his armour. Bramimunde laments as he faints from loss of blood.",
+          "refs": [0]
+        },
+        {
+          "id": "marsile/transfer",
+          "place": "Palace vault",
+          "label": "The remaining hand",
+          "locator": "Laisses 201–202 · CCI–CCII · ll. 3575–3616",
+          "note": "Carried into the palace in laisse 188, Marsile has to be lifted to greet Baligant. He takes a glove in his left hand and yields his claim to Spain and Sarraguce.",
+          "refs": [0]
+        }
+      ],
+      "refs": [0, 3]
+    },
+    {
+      "name": "Roland on foot",
+      "tint": "#973724",
+      "note": "Once Veillantif falls, Roland can no longer give chase. He brings the companions back to Turpin. Only then does he carry the sword and horn towards Spain.",
+      "stops": [
+        "Last stand", "Green grass", "The vales", "Green grass", "Oliver’s fall", "Green grass", "Stream path",
+        "Fallow field", "Marble terraces", "The pine"
+      ],
+      "visits": [
+        {
+          "id": "durendal/horse",
+          "place": "Last stand",
+          "label": "Veillantif falls",
+          "locator": "Laisses 159–161 · CLIX–CLXI · ll. 2761–2819",
+          "note": "Roland promises to stand beside the dismounted archbishop. A shower of missiles misses Roland but kills his horse. The enemy withdraws and he stays on foot.",
+          "refs": [0]
+        },
+        {
+          "id": "durendal/bandages",
+          "place": "Green grass",
+          "label": "A request for leave",
+          "locator": "Laisse 161 · CLXI · ll. 2798–2819",
+          "note": "He unlaces Turpin’s helmet and cuts a garment into strips for bandages. After laying the archbishop down, he asks leave to put the dead in ranks before him.",
+          "refs": [0]
+        },
+        {
+          "id": "durendal/seek",
+          "place": "The vales",
+          "label": "Across the field alone",
+          "locator": "Laisse 162 · CLXII · ll. 2821–2838",
+          "note": "Roland searches the valleys and mountains for the fallen. Among those he finds are the two companions Gerin and Gerers. The account groups the discoveries without giving each man a position.",
+          "refs": [0]
+        },
+        {
+          "id": "durendal/return",
+          "place": "Green grass",
+          "label": "One by one",
+          "locator": "Laisse 162 · CLXII · ll. 2821–2838",
+          "note": "Roland brings the barons back individually and sets each before Turpin’s knees. Here the repeated trips share a single stop. Turpin weeps and blesses them.",
+          "refs": [0]
+        },
+        {
+          "id": "durendal/friend",
+          "place": "Oliver’s fall",
+          "label": "A search apart",
+          "locator": "Laisse 163 · CLXIII · ll. 2840–2856",
+          "note": "The story begins another search, this time for Oliver alone. When he finds him Roland clasps his friend to his breast. The poem gives no distance from the others.",
+          "refs": [0]
+        },
+        {
+          "id": "durendal/shield",
+          "place": "Green grass",
+          "label": "A place on a shield",
+          "locator": "Laisses 163–164 · CLXIII–CLXIV · ll. 2840–2866",
+          "note": "He carries Oliver back and lays him on a shield beside the others. After Turpin’s blessing Roland praises his friend’s counsel and prowess. Overcome by grief, he faints.",
+          "refs": [0]
+        },
+        {
+          "id": "durendal/hands",
+          "place": "Stream path",
+          "label": "Turpin’s hands",
+          "locator": "Laisses 166–167 · CLXVI–CLXVII · ll. 2882–2913",
+          "note": "Roland wakes and looks down the valley and up at the hills. Beyond the companions lies the archbishop. Roland folds the dead man’s hands across his chest.",
+          "refs": [0]
+        },
+        {
+          "id": "durendal/crossbow",
+          "place": "Fallow field",
+          "label": "Towards Spain",
+          "locator": "Laisse 168 · CLXVIII · ll. 2915–2928",
+          "note": "With olifant and sword he goes farther towards Spain than a crossbow could shoot. A fallow field leads to a climb. The comparison supplies no surveyed distance.",
+          "refs": [0]
+        },
+        {
+          "id": "durendal/stone",
+          "place": "Marble terraces",
+          "label": "The horn breaks",
+          "locator": "Laisses 168–170 · CLXVIII–CLXX · ll. 2915–2960",
+          "note": "On the cliff he sees four terraces beneath two trees. He falls beside them. When a man tries to steal Durendal, Roland strikes with the olifant, breaking it and losing gold and crystal.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=damage" }
+          ]
+        },
+        {
+          "id": "durendal/end",
+          "place": "The pine",
+          "label": "Facing Spain",
+          "locator": "Laisses 174–176 · CLXXIV–CLXXVI · ll. 3029–3080",
+          "note": "Unable to break the sword, Roland runs under a pine and lies over both objects. He wants Charles to find him facing the enemy. Gabriel takes his glove and the angels receive his soul.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=pine" }
+          ]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Charles at Rencesvals",
+      "tint": "#235474",
+      "note": "Twice Charles reaches the battlefield. On the first visit he hears no reply. On the second, marks on stone answer his search.",
+      "stops": ["The pass", "Battlefield", "Valley of Shadows", "Sebre bank", "Meadow", "Battlefield", "Marble terraces"],
+      "visits": [
+        {
+          "id": "pursuit/turn",
+          "place": "The pass",
+          "label": "Turn the host",
+          "locator": "Laisses 134–136 · CXXIV–CXXVI · ll. 2298–2353",
+          "note": "Charles hears Roland while standing in the pass. Neimes recognises distress and advises immediate aid. Charles gives the order to sound the answering horns and the host rides back.",
+          "refs": [0],
+          "links": [
+            { "label": "On the road", "hash": "#roland-itinerary?item=turn" }
+          ]
+        },
+        {
+          "id": "pursuit/call",
+          "place": "Battlefield",
+          "label": "Where are the peers?",
+          "locator": "Laisses 177–178 · CLXXVII–CLXXVIII · ll. 3082–3133",
+          "note": "Bodies cover the paths at Rencesvals. The king calls names and no one answers. Neimes sees dust on the highways. Charles leaves a thousand men to protect the field and forbids them to move the dead.",
+          "refs": [0],
+          "links": [
+            { "label": "On the road", "hash": "#roland-itinerary?item=calls" }
+          ]
+        },
+        {
+          "id": "pursuit/sun",
+          "place": "Valley of Shadows",
+          "label": "Borrowed daylight",
+          "locator": "Laisses 179–180 · CLXXIX–CLXXX · ll. 3135–3173",
+          "note": "Charles prays as the light fades. The sun stands still and the Franks chase the fleeing force through the valley towards Sarraguce. They block the roads and paths.",
+          "refs": [0],
+          "links": [
+            { "label": "On the road", "hash": "#roland-itinerary?item=daylight" }
+          ]
+        },
+        {
+          "id": "pursuit/river",
+          "place": "Sebre bank",
+          "label": "A river without boats",
+          "locator": "Laisse 180 · CLXXX · ll. 3154–3173",
+          "note": "The fugitives find a deep current and no vessels. Their armour drags them under. This first pursuit stops at the river. The chase after Baligant’s death will reach the gates.",
+          "refs": [0],
+          "links": [
+            { "label": "On the road", "hash": "#roland-itinerary?item=sebre" }
+          ]
+        },
+        {
+          "id": "pursuit/halt",
+          "place": "Meadow",
+          "label": "Too late to return",
+          "locator": "Laisses 181–183 · CLXXXI–CLXXXIII · ll. 3175–3219",
+          "note": "At sunset Charles decides the exhausted horses must graze. No sentries stand watch. Marsile will put the camp seven leagues from him in laisse 198, a distance reported in dialogue.",
+          "refs": [0],
+          "links": [
+            { "label": "On the road", "hash": "#roland-itinerary?item=camp" }
+          ]
+        },
+        {
+          "id": "pursuit/return",
+          "place": "Battlefield",
+          "label": "Back by broad roads",
+          "locator": "Laisses 203–204 · CCIII–CCIV · ll. 3618–3648",
+          "note": "At dawn the army rides back to Rencesvals. Charles asks the others to hold back. He remembers Roland boasting at Aix that he would die ahead of his men with his face turned towards the enemy.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=search" }
+          ]
+        },
+        {
+          "id": "pursuit/traces",
+          "place": "Marble terraces",
+          "label": "Three marked surfaces",
+          "locator": "Laisse 205 · CCV · ll. 3650–3662",
+          "note": "The king climbs under two trees and recognises sword strokes on three terraces. Roland had seen four in laisse 168. Charles finds the body lying on the grass and faints over it.",
+          "refs": [0],
+          "links": [
+            { "label": "On the road", "hash": "#roland-itinerary?item=finds" }
+          ]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Baligant",
+      "tint": "#1e5f54",
+      "note": "A summons from the first year of the war interrupts the night in camp. Follow the admiral’s fleet to Sarraguce, then his ride to the open field.",
+      "stops": ["Alexandre", "Sebre channel", "Laurel field", "Palace vault", "March plain", "Duel"],
+      "visits": [
+        {
+          "id": "fleet/ships",
+          "place": "Alexandre",
+          "label": "A fleet gathered in May",
+          "locator": "Laisse 189 · CLXXXIX · ll. 3333–3355",
+          "note": "The narrator looks back to Marsile’s letter to Babilonie. The vessels actually assemble at the haven below Alexandre. The fleet puts to sea in May after a long delay.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=fleet" }
+          ]
+        },
+        {
+          "id": "fleet/lights",
+          "place": "Sebre channel",
+          "label": "Lanterns upstream",
+          "locator": "Laisses 190–191 · CXC–CXCI · ll. 3357–3379",
+          "note": "Light from the masts falls across the water as the ships reach Spain. Leaving Marbris and Marbrus behind, the navy turns from the sea into fresh water and travels up the Sebre.",
+          "refs": [0]
+        },
+        {
+          "id": "fleet/land",
+          "place": "Laurel field",
+          "label": "A court ashore",
+          "locator": "Laisse 192 · CXCII · ll. 3381–3401",
+          "note": "The admiral leaves his barge with Espaneliz. A white silk cloth and ivory seat mark his court in a field with a laurel. He vows to pursue Charles into France.",
+          "refs": [0]
+        },
+        {
+          "id": "fleet/visit",
+          "place": "Palace vault",
+          "label": "The queen meets him",
+          "locator": "Laisses 201–202 · CCI–CCII · ll. 3575–3616",
+          "note": "Baligant leaves Gemalfin in command and rides with four dukes to Sarraguce. Bramimunde meets him on the way up to Marsile’s room. He accepts a glove and runs back down the steps.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=transfer" }
+          ]
+        },
+        {
+          "id": "fleet/advance",
+          "place": "March plain",
+          "label": "Both armies in sight",
+          "locator": "Laisses 237–238 · CCXXXVII–CCXXXVIII · ll. 4192–4236",
+          "note": "Back with his force since laisse 202, Baligant can now see all ten Frankish companies. Neither woodland nor ridge conceals the armies. He rides out ahead, aiming his spear towards Charles.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=plain" }
+          ]
+        },
+        {
+          "id": "fleet/fall",
+          "place": "Duel",
+          "label": "Two battle cries",
+          "locator": "Laisses 258–262 · CCLVIII–CCLXII · ll. 4540–4621",
+          "note": "At evening the two leaders recognise one another by their cries in the middle of the field. Both lose their saddles. The fight continues on foot until Charles kills Baligant.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=defeat" }
+          ]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Clarifan and Clarien",
+      "tint": "#714a77",
+      "note": "Two brothers carry an invitation to a king who cannot ride out to perform homage. They return with the keys of the city.",
+      "stops": ["Laurel field", "Four bridges", "Terrace", "Palace vault", "Laurel field"],
+      "visits": [
+        {
+          "id": "messengers/charge",
+          "place": "Laurel field",
+          "label": "A glove for the right hand",
+          "locator": "Laisses 192–193 · CXCII–CXCIII · ll. 3381–3425",
+          "note": "Baligant chooses two sons of Maltraien as his messengers. They must give Marsile a gold wand and a glove for the hand he has just lost. They are to bring him out to the admiral.",
+          "refs": [0]
+        },
+        {
+          "id": "messengers/bridges",
+          "place": "Four bridges",
+          "label": "A crowded approach",
+          "locator": "Laisse 194 · CXCIV · ll. 3427–3447",
+          "note": "On the way into Sarraguce the messengers pass ten gates and cross four bridges. The streets are full. They hear the cries from the palace as they approach the citadel.",
+          "refs": [0]
+        },
+        {
+          "id": "messengers/horses",
+          "place": "Terrace",
+          "label": "Dismounting",
+          "locator": "Laisses 194–195 · CXCIV–CXCV · ll. 3427–3470",
+          "note": "They dismount on the terrace, leave their horses under an olive and climb the last steep approach. The lament they have just heard already names the loss of the king’s hand.",
+          "refs": [0]
+        },
+        {
+          "id": "messengers/gift",
+          "place": "Palace vault",
+          "label": "A different errand",
+          "locator": "Laisses 195–198 · CXCV–CXCVIII · ll. 3449–3521",
+          "note": "Bramimunde tells them they need not go to France to find Charles. Marsile asks Baligant to come to him, gives up his claim to the kingdom and hands them the city keys.",
+          "refs": [0]
+        },
+        {
+          "id": "messengers/answer",
+          "place": "Laurel field",
+          "label": "Back to the waiting admiral",
+          "locator": "Laisses 199–200 · CXCIX–CC · ll. 3523–3573",
+          "note": "The brothers ride out with the keys. Clarien recounts the battle and reports a Frankish camp beside the river. His account moves the admiral to order his men ashore.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=report" }
+          ]
+        }
+      ],
+      "refs": [0]
+    },
+    {
+      "name": "Charles against Baligant",
+      "tint": "#235474",
+      "note": "The challenge catches Charles before he can take the three wagons away. A second battle unfolds in the open and a second chase goes all the way to Sarraguce.",
+      "stops": ["Battlefield", "March plain", "Naimes’s rescue", "Duel", "Sarraguce"],
+      "visits": [
+        {
+          "id": "march/challenge",
+          "place": "Battlefield",
+          "label": "A departure interrupted",
+          "locator": "Laisses 213–214 · CCXIII–CCXIV · ll. 3771–3802",
+          "note": "After the common burial, the Franks prepare the three bodies for travel. Two messengers from the approaching vanguard challenge Charles. He orders his men back into the saddle.",
+          "refs": [0],
+          "links": [
+            { "label": "On the road", "hash": "#roland-itinerary?item=challenge" }
+          ]
+        },
+        {
+          "id": "march/open",
+          "place": "March plain",
+          "label": "Out of the mountains",
+          "locator": "Laisses 226–227 · CCXXVI–CCXXVII · ll. 3957–4002",
+          "note": "The host rides out to the sound of the olifant. The Franks pass through rocks, narrows and deep valleys before halting in the middle of a plain in the March of Spain.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=resound" }
+          ]
+        },
+        {
+          "id": "march/help",
+          "place": "Naimes’s rescue",
+          "label": "Help in time",
+          "locator": "Laisses 247–249 · CCXLVII–CCXLIX · ll. 4361–4399",
+          "note": "Naimes kills Malprimes, the admiral’s son. Canabeus breaks the duke’s helmet and leaves him clinging to his horse. This time Charles can intervene before a second blow. He kills Canabeus.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=rescue" }
+          ]
+        },
+        {
+          "id": "march/combat",
+          "place": "Duel",
+          "label": "The leaders meet",
+          "locator": "Laisses 258–262 · CCLVIII–CCLXII · ll. 4540–4621",
+          "note": "The voices of the leaders carry across the fighting. Baligant wounds Charles, but Gabriel’s voice restores the king’s courage. Naimes brings the horse back after Charles wins.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=defeat" }
+          ]
+        },
+        {
+          "id": "march/chase",
+          "place": "Sarraguce",
+          "label": "At the gates",
+          "locator": "Laisses 263–265 · CCLXIII–CCLXV · ll. 4623–4663",
+          "note": "Charles joins the chase in heat and dust. The Franks reach Sarraguce, break the gates and occupy the city. The walls give this pursuit an endpoint distinct from the earlier river bank.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "On the road", "hash": "#roland-itinerary?item=chase" }
+          ]
+        }
+      ],
+      "refs": [0, 3]
+    },
+    {
+      "name": "Bramimunde",
+      "tint": "#714a77",
+      "note": "The queen speaks for the defeated city before she becomes its captive. The poem distinguishes her baptism at Aix from the mass baptism in Sarraguce.",
+      "stops": ["Marsile’s orchard", "Olive tree", "Palace vault", "High tower", "Sarraguce", "Baths at Aix"],
+      "visits": [
+        {
+          "id": "queen/brooches",
+          "place": "Marsile’s orchard",
+          "label": "Gifts for a wife",
+          "locator": "Laisse 50 · L · ll. 869–879",
+          "note": "Bramimunde comes forward with two jewelled brooches for Ganelon’s wife. He puts them away. The gift joins the helmet and sword the other members of the court have given him.",
+          "refs": [0]
+        },
+        {
+          "id": "queen/mourning",
+          "place": "Olive tree",
+          "label": "The wounded king",
+          "locator": "Laisse 187 · CLXXXVII · ll. 3288–3311",
+          "note": "The queen cries out in front of Marsile when he returns from battle. Thousands gather around him. The scene goes on to describe the crowd turning on its own gods.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=queen" }
+          ]
+        },
+        {
+          "id": "queen/reply",
+          "place": "Palace vault",
+          "label": "She answers the envoys",
+          "locator": "Laisses 195–196 · CXCV–CXCVI · ll. 3449–3490",
+          "note": "Under the painted vault where Marsile was carried, the queen interrupts the messengers’ greeting. She warns Clarien that Charles has fought here for seven years and will stand his ground.",
+          "refs": [0]
+        },
+        {
+          "id": "queen/watch",
+          "place": "High tower",
+          "label": "The pursuit in view",
+          "locator": "Laisse 264 · CCLXIV · ll. 4634–4650",
+          "note": "Bramimunde climbs the tower. She sees the rout and cries out that the admiral has fallen. Marsile looks towards the wall and dies of grief.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=tower" }
+          ]
+        },
+        {
+          "id": "queen/captivity",
+          "place": "Sarraguce",
+          "label": "The towers yielded",
+          "locator": "Laisses 265–267 · CCLXV–CCLXVII · ll. 4652–4716",
+          "note": "She surrenders the towers and leaves the captured city bound as a prisoner. Charles has imposed baptism under threat of death on the inhabitants. He plans to win the queen over separately.",
+          "refs": [0, 3],
+          "links": [
+            { "label": "On the road", "hash": "#roland-itinerary?item=surrender" }
+          ]
+        },
+        {
+          "id": "queen/name",
+          "place": "Baths at Aix",
+          "label": "A new name",
+          "locator": "Laisse 290 · CCXC · ll. 5066–5080",
+          "note": "Only after the executions does Charles tell his bishops the queen has asked for baptism. The narrative gives her the name Juliane at the baths. It supplies no separate itinerary for her journey to Aix.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=juliane" }
+          ]
+        }
+      ],
+      "refs": [0, 3]
+    },
+    {
+      "name": "Tierri",
+      "tint": "#1e5f54",
+      "note": "One dissenter puts his judgment to the test. The ride out is on a warhorse, the return on a mule.",
+      "stops": ["Aix chapel", "Pasture", "Aix"],
+      "visits": [
+        {
+          "id": "champion/challenge",
+          "place": "Aix chapel",
+          "label": "Service to Charles",
+          "locator": "Laisses 277–279 · CCLXXVII–CCLXXIX · ll. 4859–4911",
+          "note": "Tierri comes forward when the other barons have failed Charles. He argues that royal service protected Roland even if Ganelon had a grievance. Pinabel challenges him. Each offers a glove.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=service" }
+          ]
+        },
+        {
+          "id": "champion/pasture",
+          "place": "Pasture",
+          "label": "Both saddles slip",
+          "locator": "Laisses 280–281 · CCLXXX–CCLXXXI · ll. 4913–4943",
+          "note": "After confession and Mass the champions mount for the marked ground below Aix. The first charge throws both from the saddle. The image recalls the leaders’ duel on the plain.",
+          "refs": [0]
+        },
+        {
+          "id": "champion/welcome",
+          "place": "Aix",
+          "label": "The victor rides in",
+          "locator": "Laisse 287 · CCLXXXVII · ll. 5015–5029",
+          "note": "Charles embraces the wounded Tierri and wipes his face with fur. The knights disarm him, put him on a mule and bring him back into Aix. Punishment begins as the company dismounts.",
+          "refs": [0, 7]
+        }
+      ],
+      "refs": [0, 7]
+    },
+    {
+      "name": "Charles at Aix",
+      "tint": "#235474",
+      "note": "The king comes home to face Alde, his judges and a final command. His chamber is the last place the poem shows him.",
+      "stops": ["Aix", "Aix chapel", "Pasture", "Aix", "Royal chamber"],
+      "visits": [
+        {
+          "id": "justice/alde",
+          "place": "Aix",
+          "label": "A question in the hall",
+          "locator": "Laisses 268–269 · CCLXVIII–CCLXIX · ll. 4718–4752",
+          "note": "Alde asks for the man who promised to marry her. Charles offers his son Loewis in Roland’s place. Alde dies at his feet. Four countesses take her to a convent and keep vigil.",
+          "refs": [0, 7],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=alde" }
+          ]
+        },
+        {
+          "id": "justice/charge",
+          "place": "Aix chapel",
+          "label": "A capital charge",
+          "locator": "Laisses 271–272 · CCLXXI–CCLXXII · ll. 4765–4790",
+          "note": "Charles gathers the barons in his chapel and has the prisoner brought in. The charge covers the deaths of the other peers and all the Frankish men entrusted to the rear guard.",
+          "refs": [0]
+        },
+        {
+          "id": "justice/greeting",
+          "place": "Pasture",
+          "label": "The king goes out",
+          "locator": "Laisses 286–287 · CCLXXXVI–CCLXXXVII · ll. 5001–5029",
+          "note": "After Tierri kills Pinabel, Charles comes to him with forty barons. His greeting takes the place of the combatants’ attempts to negotiate an end to the fight.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=proof" }
+          ]
+        },
+        {
+          "id": "justice/judgment",
+          "place": "Aix",
+          "label": "The pledges die",
+          "locator": "Laisses 287–288 · CCLXXXVII–CCLXXXVIII · ll. 5015–5046",
+          "note": "Back in Aix the king asks what to do with the thirty kinsmen held for Pinabel. The Franks demand that none survive. Charles gives the order to Basbrun.",
+          "refs": [0, 7],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=pledges" }
+          ]
+        },
+        {
+          "id": "justice/last",
+          "place": "Royal chamber",
+          "label": "A fresh summons",
+          "locator": "Laisse 291 · CCXCI · ll. 5082–5097",
+          "note": "After judgment and the queen’s baptism Gabriel comes to Charles at night. He orders him to relieve Vivien at Imphe in Bire. The poem closes with Charles weeping and tearing his beard, before he sets out.",
+          "refs": [0],
+          "links": [
+            { "label": "In the poem", "hash": "#roland-timeline?event=commission" }
+          ]
+        }
+      ],
+      "refs": [0, 7]
     }
   ],
   "sources": [

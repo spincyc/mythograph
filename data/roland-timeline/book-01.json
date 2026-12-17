@@ -4,49 +4,761 @@
   "routes": [
     {
       "name": "From appeal to burial",
-      "refs": [0],
+      "note": "Follow a change of purpose. A call that could once have brought help comes to mean revenge and a grave.",
       "stops": [
         "From the peak",
         "1 · Renown",
         "2 · France",
         "3 · The clan",
         "4 · Charles is far",
-        "First clash",
         "No word reaches him",
-        "CXXIV · Retreat",
         "Sixty spared",
         "Roland asks",
         "Oliver’s lost victory",
         "Vengeance and burial",
         "Roland sounds",
+        "Three wagons",
+        "Saint Romain"
+      ],
+      "visits": [
+        {
+          "id": "appeal/look",
+          "place": "From the peak",
+          "label": "From the peak",
+          "note": "Oliver’s accusation comes as he looks down the valley. Roland stops him from speaking against his stepfather.",
+          "locator": "Laisse 80 · LXXX · ll. 1365–1375",
+          "refs": [0, 2]
+        },
+        {
+          "id": "appeal/ask-one",
+          "place": "1 · Renown",
+          "label": "1 · Renown",
+          "note": "Oliver’s request assumes that Charles can hear and return. Roland’s answer puts his own name in France at risk.",
+          "locator": "Laisse 83 · LXXXIII · ll. 1407–1412",
+          "refs": [0, 2]
+        },
+        {
+          "id": "appeal/ask-two",
+          "place": "2 · France",
+          "label": "2 · France",
+          "note": "The same request now threatens to expose the whole family and France to blame.",
+          "locator": "Laisse 84 · LXXXIV · ll. 1421–1426",
+          "refs": [0, 2]
+        },
+        {
+          "id": "appeal/ask-three",
+          "place": "3 · The clan",
+          "label": "3 · The clan",
+          "note": "Oliver pictures the Franks turning about. Roland hears in advance what men would say of his kin.",
+          "locator": "Laisse 85 · LXXXV · ll. 1435–1441",
+          "refs": [0, 2]
+        },
+        {
+          "id": "appeal/renew",
+          "place": "4 · Charles is far",
+          "label": "4 · Charles is far",
+          "note": "Oliver measures the danger in distance. The enemy is near and Charles far away.",
+          "locator": "Laisse 87 · LXXXVII · ll. 1464–1480",
+          "refs": [0, 2]
+        },
+        {
+          "id": "appeal/silence",
+          "place": "No word reaches him",
+          "label": "No word reaches him",
+          "note": "For Oliver silence absolves the king of blame. Charles has received no signal that would tell him to return.",
+          "locator": "Laisse 92 · XCII · ll. 1559–1564",
+          "refs": [0, 2]
+        },
+        {
+          "id": "appeal/sixty",
+          "place": "Sixty spared",
+          "label": "Sixty spared",
+          "note": "The fifth attack leaves only sixty after four successful defences. The friends resume their argument with most of their force gone.",
+          "locator": "Laisse 127 · CXXVII · ll. 2195–2201",
+          "refs": [0, 3]
+        },
+        {
+          "id": "appeal/reverse",
+          "place": "Roland asks",
+          "label": "Roland asks",
+          "note": "The men exchange positions. Roland now proposes the very action he thought shameful.",
+          "locator": "Laisse 129 · CXXIX · ll. 2221–2230",
+          "refs": [0, 4]
+        },
+        {
+          "id": "appeal/conditional",
+          "place": "Oliver’s lost victory",
+          "label": "Oliver’s lost victory",
+          "note": "Oliver describes a victory and the capture or death of Marsile as possibilities lost through delay.",
+          "locator": "Laisse 131 · CXXXI · ll. 2249–2263",
+          "refs": [0, 4]
+        },
+        {
+          "id": "appeal/purpose",
+          "place": "Vengeance and burial",
+          "label": "Vengeance and burial",
+          "note": "Turpin introduces a reason that can survive the loss of the entire rear guard. The king could keep animals from the bodies.",
+          "locator": "Laisse 132 · CXXXII · ll. 2268–2283",
+          "refs": [0, 4]
+        },
+        {
+          "id": "appeal/blast",
+          "place": "Roland sounds",
+          "label": "Roland sounds",
+          "note": "Roland finally raises the instrument. The distance from the first request measures the space the poet gives the delay.",
+          "locator": "Laisse 133 · CXXXIII · ll. 2288–2295",
+          "refs": [0, 4]
+        },
+        {
+          "id": "appeal/wagons",
+          "place": "Three wagons",
+          "label": "Three wagons",
+          "note": "The men put the hearts in marble coffers and prepare the bodies for the road. These three companions stand apart from those buried on the field.",
+          "locator": "Laisse 213 · CCXIII · ll. 3773–3784",
+          "refs": [0, 6]
+        },
+        {
+          "id": "appeal/burial",
+          "place": "Saint Romain",
+          "label": "Saint Romain",
+          "note": "The archbishop’s hope reaches its fulfilment for the three in the white coffers. He is one of them.",
+          "locator": "Laisse 267 · CCLXVII · ll. 4700–4706",
+          "refs": [0, 8]
+        }
+      ],
+      "refs": [0, 2, 3, 4, 6, 8]
+    },
+    {
+      "name": "Promises and betrayal",
+      "note": "An offer of hostages leads to a false peace. Track the two nominations, the sworn plan and the man who later tries to explain the horn away.",
+      "stops": [
+        "Seven years", "Hostages", "Olive branches", "Roland chooses", "A glove falls", "Two attacks",
+        "Sword and book", "Keys of the city", "Ganelon chooses", "Half refused", "CXXIV · A hare",
+        "Besgun takes him"
+      ],
+      "visits": [
+        {
+          "id": "pledge/opening",
+          "place": "Seven years",
+          "label": "Seven years",
+          "note": "Seven years of conquest leave Charles with a final city still to take.",
+          "locator": "Laisse 1 · I · ll. 53–64",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/proposal",
+          "place": "Hostages",
+          "label": "Hostages",
+          "note": "Listen to the difference between the promised submission and the timetable Blancandrin privately predicts.",
+          "locator": "Laisses 3–4 · III–IV · ll. 84–127",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/olive",
+          "place": "Olive branches",
+          "label": "Olive branches",
+          "note": "The envoys arrive bearing signs of peace after Charles’s engines have broken the walls.",
+          "locator": "Laisses 8–9 · VIII–IX · ll. 175–223",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/envoy",
+          "place": "Roland chooses",
+          "label": "Roland chooses",
+          "note": "Roland invokes a family connection when he proposes Ganelon. Ganelon invokes it to reproach him.",
+          "locator": "Laisse 20 · XX · ll. 398–422",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/glove",
+          "place": "A glove falls",
+          "label": "A glove falls",
+          "note": "The Franks fear a loss when the sign of authority falls. The commission proceeds.",
+          "locator": "Laisse 25 · XXV · ll. 474–481",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/plot",
+          "place": "Two attacks",
+          "label": "Two attacks",
+          "note": "Ganelon names the rear guard and gives its strength before Charles has made either decision.",
+          "locator": "Laisse 44 · XLIV · ll. 792–810",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/oaths",
+          "place": "Sword and book",
+          "label": "Sword and book",
+          "note": "The two parties use different sacred objects to bind themselves to one plan.",
+          "locator": "Laisses 46–47 · XLVI–XLVII · ll. 823–843",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/keys",
+          "place": "Keys of the city",
+          "label": "Keys of the city",
+          "note": "With physical tokens of surrender in hand, Ganelon offers a story of a threat already removed.",
+          "locator": "Laisse 54 · LIV · ll. 920–956",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/rear",
+          "place": "Ganelon chooses",
+          "label": "Ganelon chooses",
+          "note": "Charles recognises hatred in the answer to his question. Ganelon still gets the choice he wanted.",
+          "locator": "Laisse 58 · LVIII · ll. 1003–1019",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/offer",
+          "place": "Half refused",
+          "label": "Half refused",
+          "note": "The king tries to leave a much larger force. Roland’s refusal brings the total down to Ganelon’s prediction.",
+          "locator": "Laisse 63 · LXIII · ll. 1067–1078",
+          "refs": [0, 1]
+        },
+        {
+          "id": "pledge/dismiss",
+          "place": "CXXIV · A hare",
+          "label": "CXXIV · A hare",
+          "note": "A story about a hunt would make it safe for the king to keep going.",
+          "locator": "Laisse 134 · CXXIV · ll. 2307–2324",
+          "refs": [0, 4]
+        },
+        {
+          "id": "pledge/arrest",
+          "place": "Besgun takes him",
+          "label": "Besgun takes him",
+          "note": "The man entrusted with a royal message is now himself entrusted to the master cook.",
+          "locator": "Laisse 137 · CCXXXVII · ll. 2355–2380",
+          "refs": [0, 4]
+        }
+      ],
+      "refs": [0, 1, 4]
+    },
+    {
+      "name": "Three against the volleys",
+      "note": "Return to the isolated detachment, follow the waves of attack and find what happens to the last defenders.",
+      "stops": [
+        "A separate guard",
+        "A thousand horns",
+        "Absolution",
+        "First clash",
+        "A nephew dies",
+        "New columns",
+        "Seven thousand",
+        "CXXIV · Retreat",
+        "Under the dragon",
+        "A hand lost",
+        "Oliver dies",
+        "Down the vales",
+        "Turpin dies",
+        "Under the pine"
+      ],
+      "visits": [
+        {
+          "id": "defence/crags",
+          "place": "A separate guard",
+          "label": "A separate guard",
+          "note": "The order splits the defenders. It takes eighty-seven laisses for Gualter to reappear in the main action.",
+          "locator": "Laisse 65 · LXV · ll. 1095–1108",
+          "refs": [0, 1]
+        },
+        {
+          "id": "defence/enemy",
+          "place": "A thousand horns",
+          "label": "A thousand horns",
+          "note": "The approaching army can make itself heard across the valley before its strength can be counted.",
+          "locator": "Laisse 79 · LXXIX · ll. 1336–1361",
+          "refs": [0, 2]
+        },
+        {
+          "id": "defence/prelate",
+          "place": "Absolution",
+          "label": "Absolution",
+          "note": "Turpin gives the men a way to understand a death in this fight before the lines touch.",
+          "locator": "Laisse 89 · LXXXIX · ll. 1500–1516",
+          "refs": [0, 2]
+        },
+        {
+          "id": "defence/contact",
+          "place": "First clash",
+          "label": "First clash",
+          "note": "The two armies actually meet after the debate over summoning help.",
+          "locator": "Laisse 91 · XCI · ll. 1550–1554",
+          "refs": [0, 2]
+        },
+        {
+          "id": "defence/aelroth",
+          "place": "A nephew dies",
+          "label": "A nephew dies",
+          "note": "The two nephews face each other. One calls the king’s conduct betrayal, the other defends it.",
+          "locator": "Laisse 93 · XCIII · ll. 1578–1605",
+          "refs": [0, 2]
+        },
+        {
+          "id": "defence/columns",
+          "place": "New columns",
+          "label": "New columns",
+          "note": "The arrival of the king’s main force reopens a battle the Franks seemed to be winning.",
+          "locator": "Laisse 112 · CXII · ll. 1905–1925",
+          "refs": [0, 3]
+        },
+        {
+          "id": "defence/trumpets",
+          "place": "Seven thousand",
+          "label": "Seven thousand",
+          "note": "The sound carries across the country from an army whose columns have been counted.",
+          "locator": "Laisse 112 · CXII · ll. 1905–1925",
+          "refs": [0, 3]
+        },
+        {
+          "id": "defence/withdraw",
+          "place": "CXXIV · Retreat",
+          "label": "CXXIV · Retreat",
+          "note": "The Franks can still drive their attackers away at the first appearance of the heading CXXIV.",
+          "locator": "Laisse 124 · CXXIV · ll. 2120–2127",
+          "refs": [0, 3]
+        },
+        {
+          "id": "defence/abisme",
+          "place": "Under the dragon",
+          "label": "Under the dragon",
+          "note": "A fresh advance follows the retreat. Abisme carries a rallying sign into Turpin’s sight.",
+          "locator": "Laisse 125 · CXXV · ll. 2130–2152",
+          "refs": [0, 3]
+        },
+        {
+          "id": "defence/hand",
+          "place": "A hand lost",
+          "label": "A hand lost",
+          "note": "Marsile’s flight leaves his uncle on the field. The uncle will give Oliver his mortal wound.",
+          "locator": "Laisses 142–143 · CXLII–CXLIII · ll. 2452–2504",
+          "refs": [0, 5]
+        },
+        {
+          "id": "defence/oliver",
+          "place": "Oliver dies",
+          "label": "Oliver dies",
+          "note": "Roland outlives the companion who first read the danger from the peak.",
+          "locator": "Laisse 150 · CL · ll. 2607–2620",
+          "refs": [0, 5]
+        },
+        {
+          "id": "defence/gualter",
+          "place": "Down the vales",
+          "label": "Down the vales",
+          "note": "The survivor from the heights calls for help and Roland hears. The lost detachment has shrunk to a single man.",
+          "locator": "Laisse 152 · CLII · ll. 2636–2659",
+          "refs": [0, 5]
+        },
+        {
+          "id": "defence/turpin",
+          "place": "Turpin dies",
+          "label": "Turpin dies",
+          "note": "The warrior who blessed the Franks asks for Paradise himself.",
+          "locator": "Laisse 166 · CLXVI · ll. 2891–2896",
+          "refs": [0, 5]
+        },
+        {
+          "id": "defence/pine",
+          "place": "Under the pine",
+          "label": "Under the pine",
+          "note": "Roland arranges the objects under him and turns his head. He anticipates how Charles will read the scene.",
+          "locator": "Laisse 174 · CLXXIV · ll. 3031–3041",
+          "refs": [0, 5]
+        }
+      ],
+      "refs": [0, 1, 2, 3, 5]
+    },
+    {
+      "name": "Who can hear?",
+      "note": "Compare successive listeners. An interpretation changes the army’s direction, and a sound outlives its first caller.",
+      "stops": [
         "Charles hears battle",
         "Blood and pain",
-        "CXXIV · A hare",
         "Neimes hears pain",
         "The army turns",
         "Trumpets answer",
-        "Oliver dies",
         "Is Charles coming?",
         "A massed reply",
-        "Turpin dies",
+        "Water",
         "Gold falls away",
-        "Under the pine",
-        "No one answers",
-        "He finds Roland",
-        "Three wagons",
         "Two successors",
         "The Franks weep",
         "Baligant’s report",
-        "Saint Sevrin",
-        "Saint Romain",
-        "Court at Aix",
-        "A public feud",
-        "Tierri objects",
-        "Trial by combat",
-        "Gabriel calls"
+        "A clear field",
+        "Two cries",
+        "Saint Sevrin"
       ],
-      "note": "Follow the words of the two friends, the sound of the olifant and the journeys it sets in motion, from laisse 80 to the new summons in 291."
+      "visits": [
+        {
+          "id": "sound/battle",
+          "place": "Charles hears battle",
+          "label": "Charles hears battle",
+          "note": "The king distinguishes a battle from the mere sound of his nephew’s instrument.",
+          "locator": "Laisse 133 · CXXXIII · ll. 2288–2295",
+          "refs": [0, 4]
+        },
+        {
+          "id": "sound/again",
+          "place": "Blood and pain",
+          "label": "Blood and pain",
+          "note": "The second account takes the listener back to the bodily effort of blowing.",
+          "locator": "Laisse 134 · CXXIV · ll. 2300–2309",
+          "refs": [0, 4]
+        },
+        {
+          "id": "sound/third",
+          "place": "Neimes hears pain",
+          "label": "Neimes hears pain",
+          "note": "Neimes hears pain and draws a further conclusion about betrayal.",
+          "locator": "Laisse 135 · CXXXV · ll. 2329–2339",
+          "refs": [0, 4]
+        },
+        {
+          "id": "sound/answer",
+          "place": "The army turns",
+          "label": "The army turns",
+          "note": "The order to sound comes before the host dismounts to arm for the return.",
+          "locator": "Laisse 136 · CXXVI · ll. 2343–2353",
+          "refs": [0, 4]
+        },
+        {
+          "id": "sound/echo",
+          "place": "Trumpets answer",
+          "label": "Trumpets answer",
+          "note": "Trumpets at the front and rear turn the whole column into an answer.",
+          "locator": "Laisse 138 · CXXXVIII · ll. 2384–2388",
+          "refs": [0, 4]
+        },
+        {
+          "id": "sound/faint",
+          "place": "Is Charles coming?",
+          "label": "Is Charles coming?",
+          "note": "Roland’s question has changed. Now he wants to know whether Charles is already coming.",
+          "locator": "Laisse 156 · CLVI · ll. 2717–2727",
+          "refs": [0, 5]
+        },
+        {
+          "id": "sound/reply",
+          "place": "A massed reply",
+          "label": "A massed reply",
+          "note": "The answer carries far enough to reach the opposing force as well.",
+          "locator": "Laisse 156 · CLVI · ll. 2728–2732",
+          "refs": [0, 5]
+        },
+        {
+          "id": "sound/water",
+          "place": "Water",
+          "label": "Water",
+          "note": "The horn could hold a drink. Turpin tries to use it to revive the man who blew it.",
+          "locator": "Laisse 165 · CLXV · ll. 2868–2880",
+          "refs": [0, 5]
+        },
+        {
+          "id": "sound/damage",
+          "place": "Gold falls away",
+          "label": "Gold falls away",
+          "note": "Its force as a weapon costs the horn its ornament. Roland notices the damage at once.",
+          "locator": "Laisse 170 · CLXX · ll. 2948–2960",
+          "refs": [0, 5]
+        },
+        {
+          "id": "sound/replacements",
+          "place": "Two successors",
+          "label": "Two successors",
+          "note": "Charles assigns two objects to two men without specifying which man carries which.",
+          "locator": "Laisse 217 · CCXVII · ll. 3841–3849",
+          "refs": [0, 6]
+        },
+        {
+          "id": "sound/resound",
+          "place": "The Franks weep",
+          "label": "The Franks weep",
+          "note": "The Franks recognise what they hear. Their tears tell us what they remember.",
+          "locator": "Laisse 226 · CCXXVI · ll. 3980–3983",
+          "refs": [0, 7]
+        },
+        {
+          "id": "sound/yesterday",
+          "place": "Baligant’s report",
+          "label": "Baligant’s report",
+          "note": "Baligant hears competence in the new caller as he recalls the losses of the preceding evening.",
+          "locator": "Laisse 230 · CCXXX · ll. 4061–4075",
+          "refs": [0, 7]
+        },
+        {
+          "id": "sound/plain",
+          "place": "A clear field",
+          "label": "A clear field",
+          "note": "Here the entire opposing force can be seen. The sound rises above an army in full view.",
+          "locator": "Laisse 237 · CCXXXVII · ll. 4192–4208",
+          "refs": [0, 7]
+        },
+        {
+          "id": "sound/cries",
+          "place": "Two cries",
+          "label": "Two cries",
+          "note": "In the final duel the voices of the two leaders allow each to pick the other out of the press.",
+          "locator": "Laisse 258 · CCLVIII · ll. 4540–4561",
+          "refs": [0, 7]
+        },
+        {
+          "id": "sound/display",
+          "place": "Saint Sevrin",
+          "label": "Saint Sevrin",
+          "note": "A pilgrim can see the gold-bound object above an altar. How the horn acquired its new appearance remains open.",
+          "locator": "Laisse 267 · CCLXVII · ll. 4687–4699",
+          "refs": [0, 8]
+        }
+      ],
+      "refs": [0, 4, 5, 6, 7, 8]
+    },
+    {
+      "name": "Two armies come to help",
+      "note": "Set Charles’s belated return beside the much earlier request for Baligant. The two rescuers finally meet.",
+      "stops": [
+        "No one answers",
+        "The sun stands",
+        "Under an olive",
+        "An old appeal",
+        "News at the river",
+        "A left hand",
+        "A Christmas boast",
+        "He finds Roland",
+        "Two messengers",
+        "Rabel rides first",
+        "Naimes saved",
+        "The banner falls",
+        "Baligant falls",
+        "From the tower"
+      ],
+      "visits": [
+        {
+          "id": "relief/arrival",
+          "place": "No one answers",
+          "label": "No one answers",
+          "note": "The list of names brings the missing men back into the poem one by one. No living voice answers.",
+          "locator": "Laisse 177 · CLXXVII · ll. 3084–3100",
+          "refs": [0, 5]
+        },
+        {
+          "id": "relief/daylight",
+          "place": "The sun stands",
+          "label": "The sun stands",
+          "note": "The king can obtain time for vengeance even though the chance of rescue has passed.",
+          "locator": "Laisse 180 · CLXXX · ll. 3154–3173",
+          "refs": [0, 5]
+        },
+        {
+          "id": "relief/queen",
+          "place": "Under an olive",
+          "label": "Under an olive",
+          "note": "The poem leaves the army in camp and returns to the wounded king. The queen sees what he has lost.",
+          "locator": "Laisse 187 · CLXXXVII · ll. 3288–3311",
+          "refs": [0, 6]
+        },
+        {
+          "id": "relief/fleet",
+          "place": "An old appeal",
+          "label": "An old appeal",
+          "note": "Marsile’s own request for help goes back to the first year. The account of the fleet reaches us much later.",
+          "locator": "Laisse 189 · CLXXXIX · ll. 3333–3355",
+          "refs": [0, 6]
+        },
+        {
+          "id": "relief/report",
+          "place": "News at the river",
+          "label": "News at the river",
+          "note": "A second message makes the distance to Charles seem much shorter. The admiral gives the order to land.",
+          "locator": "Laisse 200 · CC · ll. 3552–3573",
+          "refs": [0, 6]
+        },
+        {
+          "id": "relief/transfer",
+          "place": "A left hand",
+          "label": "A left hand",
+          "note": "The hand that can still hold a glove yields the city that began the war’s last episode.",
+          "locator": "Laisse 202 · CCII · ll. 3596–3616",
+          "refs": [0, 6]
+        },
+        {
+          "id": "relief/search",
+          "place": "A Christmas boast",
+          "label": "A Christmas boast",
+          "note": "Charles uses a memory of Christmas at home to decide where to search abroad.",
+          "locator": "Laisse 204 · CCIV · ll. 3632–3648",
+          "refs": [0, 6]
+        },
+        {
+          "id": "relief/found",
+          "place": "He finds Roland",
+          "label": "He finds Roland",
+          "note": "The king can read the sword marks on the terraces even though the man he sought could give no answer.",
+          "locator": "Laisse 205 · CCV · ll. 3652–3662",
+          "refs": [0, 6]
+        },
+        {
+          "id": "relief/challenge",
+          "place": "Two messengers",
+          "label": "Two messengers",
+          "note": "The challenge changes a funeral procession about to leave into the beginning of another battle.",
+          "locator": "Laisse 214 · CCXIV · ll. 3787–3802",
+          "refs": [0, 6]
+        },
+        {
+          "id": "relief/successors",
+          "place": "Rabel rides first",
+          "label": "Rabel rides first",
+          "note": "The men who replace the two companions lead the charge. Their separate blows open the account of individual combats.",
+          "locator": "Laisses 241–242 · CCXLI–CCXLII · ll. 4268–4291",
+          "refs": [0, 7]
+        },
+        {
+          "id": "relief/rescue",
+          "place": "Naimes saved",
+          "label": "Naimes saved",
+          "note": "The duke who first identified the need for help now receives it himself.",
+          "locator": "Laisse 249 · CCXLIX · ll. 4391–4399",
+          "refs": [0, 7]
+        },
+        {
+          "id": "relief/dragon",
+          "place": "The banner falls",
+          "label": "The banner falls",
+          "note": "The fall of a standard convinces Baligant of the meaning of the battle before the duel settles it.",
+          "locator": "Laisse 257 · CCLVII · ll. 4519–4538",
+          "refs": [0, 7]
+        },
+        {
+          "id": "relief/defeat",
+          "place": "Baligant falls",
+          "label": "Baligant falls",
+          "note": "The heavenly intervention that lets Charles prevail comes as an immediate question about what he is doing.",
+          "locator": "Laisse 262 · CCLXII · ll. 4607–4621",
+          "refs": [0, 7]
+        },
+        {
+          "id": "relief/tower",
+          "place": "From the tower",
+          "label": "From the tower",
+          "note": "Bramimunde has a view of the routed army. Through her cry Marsile learns the result.",
+          "locator": "Laisse 264 · CCLXIV · ll. 4634–4650",
+          "refs": [0, 8]
+        }
+      ],
+      "refs": [0, 5, 6, 7, 8]
+    },
+    {
+      "name": "What the king brings home",
+      "note": "A prisoner, a case to judge and a broken promise of marriage all reach the king at Aix. Even the end of vengeance brings no rest.",
+      "stops": [
+        "The captive", "Court at Aix", "Alde refuses", "A public feud", "One dissenter", "Tierri objects",
+        "Trial by combat", "Thirty pledges", "Four horses", "Juliane", "Gabriel calls"
+      ],
+      "visits": [
+        {
+          "id": "aix/captivity",
+          "place": "The captive",
+          "label": "The captive",
+          "note": "The poem treats the queen as an exception when Charles imposes baptism by force on the city.",
+          "locator": "Laisse 266 · CCLXVI · ll. 4665–4683",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/court",
+          "place": "Court at Aix",
+          "label": "Court at Aix",
+          "note": "Charles calls in judges from many lands. The closing business of the campaign requires more than the soldiers who fought it.",
+          "locator": "Laisse 267 · CCLXVII · ll. 4707–4716",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/alde",
+          "place": "Alde refuses",
+          "label": "Alde refuses",
+          "note": "Loewis may take his father’s marches. In Alde’s eyes he cannot take Roland’s place.",
+          "locator": "Laisse 268 · CCLXVIII · ll. 4718–4737",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/feud",
+          "place": "A public feud",
+          "label": "A public feud",
+          "note": "The defence rests on the claim that Charles and his barons heard Ganelon openly challenge the men who died.",
+          "locator": "Laisses 272–273 · CCLXXII–CCLXXIII · ll. 4786–4811",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/dissent",
+          "place": "One dissenter",
+          "label": "One dissenter",
+          "note": "The majority want to preserve the service of a living man since the dead one cannot be restored.",
+          "locator": "Laisse 275 · CCLXXV · ll. 4829–4845",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/service",
+          "place": "Tierri objects",
+          "label": "Tierri objects",
+          "note": "Tierri makes the duty owed to Charles more important than the quarrel between the two men.",
+          "locator": "Laisse 277 · CCLXXVII · ll. 4864–4883",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/proof",
+          "place": "Trial by combat",
+          "label": "Trial by combat",
+          "note": "The killing of Pinabel becomes proof in the eyes of the watching Franks.",
+          "locator": "Laisse 286 · CCLXXXVI · ll. 5003–5012",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/pledges",
+          "place": "Thirty pledges",
+          "label": "Thirty pledges",
+          "note": "The king asks his barons to judge the people held for the champion before he deals with the defendant.",
+          "locator": "Laisse 288 · CCLXXXVIII · ll. 5031–5046",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/sentence",
+          "place": "Four horses",
+          "label": "Four horses",
+          "note": "Punishment falls on Ganelon after his supporters. The narrator closes the account with a warning about betrayal.",
+          "locator": "Laisse 289 · CCLXXXIX · ll. 5048–5064",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/juliane",
+          "place": "Juliane",
+          "label": "Juliane",
+          "note": "The queen receives a new name at the baths. The next laisse immediately calls her Bramimunde again.",
+          "locator": "Laisse 290 · CCXC · ll. 5066–5080",
+          "refs": [0, 8]
+        },
+        {
+          "id": "aix/commission",
+          "place": "Gabriel calls",
+          "label": "Gabriel calls",
+          "note": "A new appeal reaches Charles in his sleep. The final lines show his reluctance. They leave the relief of Imphe untold.",
+          "locator": "Laisse 291 · CCXCI · ll. 5084–5097",
+          "refs": [0, 8]
+        }
+      ],
+      "refs": [0, 8]
     }
   ],
-  "sources": ["https://www.gutenberg.org/cache/epub/391/pg391.txt"]
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/391/pg391.txt",
+    "The Song of Roland, trans. C. K. Scott-Moncrieff, Gutenberg 391 · Laisses 1–75 · I–LXXV · ll. 53–1271 · Marsile’s embassy, Ganelon’s oath and the choice of rear guard",
+    "The Song of Roland, trans. C. K. Scott-Moncrieff, Gutenberg 391 · Laisses 78–94 · LXXVIII–XCIV · ll. 1315–1631 · The lookout, Oliver’s requests and Aelroth’s charge",
+    "The Song of Roland, trans. C. K. Scott-Moncrieff, Gutenberg 391 · Laisses 110–127 · CX–CXXVII · ll. 1861–2202 · Marsile’s main force and the fifth assault",
+    "The Song of Roland, trans. C. K. Scott-Moncrieff, Gutenberg 391 · Laisses 128–139 · CXXVIII–CXXXIX · ll. 2204–2409 · The reversal, Turpin’s counsel and the contested signal",
+    "The Song of Roland, trans. C. K. Scott-Moncrieff, Gutenberg 391 · Laisses 140–183 · CXL–CLXXXIII · ll. 2411–3219 · Deaths in the rear guard and Charles’s pursuit to the Sebre",
+    "The Song of Roland, trans. C. K. Scott-Moncrieff, Gutenberg 391 · Laisses 185–220 · CLXXXV–CCXX · ll. 3237–3891 · The delayed fleet, the search and the appointment of successors",
+    "The Song of Roland, trans. C. K. Scott-Moncrieff, Gutenberg 391 · Laisses 225–263 · CCXXV–CCLXIII · ll. 3941–4632 · The battle with Baligant and the second pursuit",
+    "The Song of Roland, trans. C. K. Scott-Moncrieff, Gutenberg 391 · Laisses 264–291 · CCLXIV–CCXCI · ll. 4634–5097 · Captivity, graves, judgment at Aix and Gabriel’s summons"
+  ]
 }

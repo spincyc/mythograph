@@ -9,7 +9,17 @@
     "https://www.poetryintranslation.com/PITBR/Latin/Metamorph12.php",
     "https://www.poetryintranslation.com/PITBR/Latin/Metamorph13.php",
     "https://www.poetryintranslation.com/PITBR/Latin/Metamorph15.php",
-    "https://www.thelatinlibrary.com/ovid/ovid.met6.shtml"
+    "https://www.thelatinlibrary.com/ovid/ovid.met6.shtml",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph2.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph3.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph4.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph7.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph9.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph10.php",
+    "https://www.poetryintranslation.com/PITBR/Latin/Metamorph14.php",
+    "https://www.thelatinlibrary.com/ovid/ovid.met12.shtml",
+    "https://www.thelatinlibrary.com/ovid/ovid.met1.shtml",
+    "https://www.thelatinlibrary.com/ovid/ovid.met15.shtml"
   ],
   "limits": "A step marks a change in what the reader learns. The sightings and speeches in the embedded stories belong to their tellers. Rival claims remain open in XII.429–535. The prayer and the poet’s prediction in XV.843–879 look ahead.",
   "routes": [
@@ -19,8 +29,603 @@
         "Argus watches", "Eyes on feathers", "Minerva looks up", "A Muse answers", "The singers’ beaks",
         "Two flights", "The hoopoe", "Nisus dives", "Ciris"
       ],
-      "refs": [0, 1, 2, 8, 3, 6],
-      "note": "I.622–721 to VIII.81–151. Trace eyes, voices and names across a change of body."
+      "visits": [
+        {
+          "id": "birds/watchman",
+          "place": "Argus watches",
+          "label": "Argus watches",
+          "locator": "I.622–641",
+          "note": "Juno’s guard can rest a pair of eyes while the others keep watch over Io.",
+          "refs": [0]
+        },
+        {
+          "id": "birds/eyes",
+          "place": "Eyes on feathers",
+          "label": "Eyes on feathers",
+          "locator": "I.717–723",
+          "note": "After all the eyes close at once, Juno arranges them on a tail. The watchman himself dies.",
+          "refs": [0, 17]
+        },
+        {
+          "id": "birds/greeting",
+          "place": "Minerva looks up",
+          "label": "Minerva looks up",
+          "locator": "V.294–331",
+          "note": "The sound of a human greeting sends Minerva looking for people in the branches.",
+          "refs": [1]
+        },
+        {
+          "id": "birds/contest",
+          "place": "A Muse answers",
+          "label": "A Muse answers",
+          "locator": "V.294–331",
+          "note": "To explain what Minerva sees the Muse has to go back to the singers’ challenge.",
+          "refs": [1]
+        },
+        {
+          "id": "birds/magpies",
+          "place": "The singers’ beaks",
+          "label": "The singers’ beaks",
+          "locator": "V.642–678",
+          "note": "Each singer can see her neighbour changing while she herself tries to speak.",
+          "refs": [1]
+        },
+        {
+          "id": "birds/sisters",
+          "place": "Two flights",
+          "label": "Two flights",
+          "locator": "VI.667–674",
+          "note": "The Latin gives both sisters wings. Open Kline to see how one translation assigns their destinations.",
+          "refs": [2, 8],
+          "links": [
+            { "hash": "#metamorphoses?item=kline", "label": "Compare the birds" }
+          ]
+        },
+        {
+          "id": "birds/hoopoe",
+          "place": "The hoopoe",
+          "label": "The hoopoe",
+          "locator": "VI.667–674",
+          "note": "Here the Latin supplies a species. The long bill recalls the weapon of the man giving chase.",
+          "refs": [2, 8],
+          "links": [
+            { "hash": "#metamorphoses?item=hoopoe", "label": "Compare the birds" }
+          ]
+        },
+        {
+          "id": "birds/nisus",
+          "place": "Nisus dives",
+          "label": "Nisus dives",
+          "locator": "VIII.81–151",
+          "note": "The next pursuer is already an eagle when he sees his daughter on the stern.",
+          "refs": [3]
+        },
+        {
+          "id": "birds/ciris",
+          "place": "Ciris",
+          "label": "Ciris",
+          "locator": "VIII.81–151",
+          "note": "The daughter takes wing as she falls. The name of her bird recalls the cut that cost her father his kingdom.",
+          "refs": [3, 6]
+        }
+      ],
+      "refs": [0, 17, 1, 2, 8, 3, 6],
+      "note": "I.622–723 to VIII.81–151. Trace eyes, voices and names across a change of body."
+    },
+    {
+      "name": "The world twice imperilled",
+      "stops": [
+        "A poet asks", "Lycaon flees", "Earth’s bones", "Whose child?", "A binding oath", "The scorpion",
+        "Earth protests", "Tears harden"
+      ],
+      "visits": [
+        {
+          "id": "beginnings/world",
+          "place": "A poet asks",
+          "label": "A poet asks",
+          "locator": "I.1–88",
+          "note": "The poem begins with the problem of how to tell a continuous story about bodies that keep changing.",
+          "refs": [0]
+        },
+        {
+          "id": "beginnings/wolf",
+          "place": "Lycaon flees",
+          "label": "Lycaon flees",
+          "locator": "I.199–243",
+          "note": "A test devised by a host for a guest becomes Jupiter’s evidence against humankind.",
+          "refs": [0]
+        },
+        {
+          "id": "beginnings/stones",
+          "place": "Earth’s bones",
+          "label": "Earth’s bones",
+          "locator": "I.313–415",
+          "note": "The pair first hear the instruction as a command to disturb a parent’s remains. A different reading lets them renew the human race.",
+          "refs": [0]
+        },
+        {
+          "id": "beginnings/father",
+          "place": "Whose child?",
+          "label": "Whose child?",
+          "locator": "I.747–779",
+          "note": "A dispute between two young people brings the child to the doors of the Sun.",
+          "refs": [0]
+        },
+        {
+          "id": "beginnings/oath",
+          "place": "A binding oath",
+          "label": "A binding oath",
+          "locator": "II.1–149",
+          "note": "Phaethon seeks a sign of his parentage. His father binds himself before hearing what proof the boy will ask for.",
+          "refs": [9]
+        },
+        {
+          "id": "beginnings/reins",
+          "place": "The scorpion",
+          "label": "The scorpion",
+          "locator": "II.150–226",
+          "note": "The frightened driver cannot hold the course. Mountains and water sources enter the poem as a list of losses.",
+          "refs": [9]
+        },
+        {
+          "id": "beginnings/earth",
+          "place": "Earth protests",
+          "label": "Earth protests",
+          "locator": "II.227–300",
+          "note": "Earth asks what even the gods will rule if fire destroys the order of the world.",
+          "refs": [9]
+        },
+        {
+          "id": "beginnings/amber",
+          "place": "Tears harden",
+          "label": "Tears harden",
+          "locator": "II.301–366",
+          "note": "The family’s grief enters a river in drops. The stream carries them away as ornaments.",
+          "refs": [9]
+        }
+      ],
+      "refs": [0, 9],
+      "note": "From the separation of the elements to the plea of the smoking Earth, follow what happens to human life."
+    },
+    {
+      "name": "Who believes a messenger?",
+      "stops": [
+        "A son takes aim", "A warning", "Black wings", "Europa looks back", "A crop of men", "An unusual boy",
+        "The crew dives", "A boar?", "Ino praises a god", "Cadmus changes"
+      ],
+      "visits": [
+        {
+          "id": "warnings/bear",
+          "place": "A son takes aim",
+          "label": "A son takes aim",
+          "locator": "II.466–507",
+          "note": "Arcas comes close to killing his mother because he cannot recognise her. He has never known who she was.",
+          "refs": [9]
+        },
+        {
+          "id": "warnings/crow",
+          "place": "A warning",
+          "label": "A warning",
+          "locator": "II.531–595",
+          "note": "The warning comes from another bird, one who knows what it costs to tell a goddess a secret.",
+          "refs": [9]
+        },
+        {
+          "id": "warnings/raven",
+          "place": "Black wings",
+          "label": "Black wings",
+          "locator": "II.596–632",
+          "note": "The speaker had hoped to be rewarded for revealing the affair. Apollo’s regret comes too late for Coronis.",
+          "refs": [9]
+        },
+        {
+          "id": "warnings/bull",
+          "place": "Europa looks back",
+          "label": "Europa looks back",
+          "locator": "II.833–875",
+          "note": "In the story of Europa the narrator discloses the identity of the animal before its passenger can know it.",
+          "refs": [9]
+        },
+        {
+          "id": "warnings/teeth",
+          "place": "A crop of men",
+          "label": "A crop of men",
+          "locator": "III.1–137",
+          "note": "A disembodied voice asks the founder why he is staring at a serpent and predicts that others will one day stare at him.",
+          "refs": [10]
+        },
+        {
+          "id": "warnings/captain",
+          "place": "An unusual boy",
+          "label": "An unusual boy",
+          "locator": "III.572–637",
+          "note": "Acoetes insists he recognised something divine in a stranger before he had proof.",
+          "refs": [10]
+        },
+        {
+          "id": "warnings/dolphins",
+          "place": "The crew dives",
+          "label": "The crew dives",
+          "locator": "III.638–691",
+          "note": "A single human survivor is left to describe the changes of all his companions.",
+          "refs": [10]
+        },
+        {
+          "id": "warnings/pentheus",
+          "place": "A boar?",
+          "label": "A boar?",
+          "locator": "III.692–733",
+          "note": "The listener who goes to see the rites becomes the object of his mother’s fatal mistake.",
+          "refs": [10]
+        },
+        {
+          "id": "warnings/ino",
+          "place": "Ino praises a god",
+          "label": "Ino praises a god",
+          "locator": "IV.416–562",
+          "note": "A sister of the god’s mother claims his victories aloud, attracting Juno’s attention.",
+          "refs": [11]
+        },
+        {
+          "id": "warnings/snakes",
+          "place": "Cadmus changes",
+          "label": "Cadmus changes",
+          "locator": "IV.563–603",
+          "note": "The founder’s speech ends in a hiss. His wife can still speak long enough to ask for the same form.",
+          "refs": [11]
+        }
+      ],
+      "refs": [9, 10, 11],
+      "note": "A truthful report costs a raven its colour. A king hears a sailor’s long account and goes to see for himself."
+    },
+    {
+      "name": "What the next speaker adds",
+      "stops": [
+        "Echo answers", "A boy finds himself", "A fixed gaze", "A single form", "The Gorgon’s hair",
+        "Phineus feels stone", "Arachne dares", "A useful lie", "Iole replies"
+      ],
+      "visits": [
+        {
+          "id": "retell/echo",
+          "place": "Echo answers",
+          "label": "Echo answers",
+          "locator": "III.339–401",
+          "note": "Echo can repeat the end of an invitation. The first words have to come from someone else.",
+          "refs": [10]
+        },
+        {
+          "id": "retell/pool",
+          "place": "A boy finds himself",
+          "label": "A boy finds himself",
+          "locator": "III.402–510",
+          "note": "The last response to the boy’s lament is spoken in his own words by another voice.",
+          "refs": [10]
+        },
+        {
+          "id": "retell/clytie",
+          "place": "A fixed gaze",
+          "label": "A fixed gaze",
+          "locator": "IV.167–273",
+          "note": "The second sister tells of a woman whose gaze persists as a movement of a plant.",
+          "refs": [11]
+        },
+        {
+          "id": "retell/pool-joined",
+          "place": "A single form",
+          "label": "A single form",
+          "locator": "IV.274–388",
+          "note": "The third sister gives a spring a history. First comes a wish never to part. Then a second wish explains what the water does to bathers.",
+          "refs": [11]
+        },
+        {
+          "id": "retell/medusa",
+          "place": "The Gorgon’s hair",
+          "label": "The Gorgon’s hair",
+          "locator": "IV.753–803",
+          "note": "Perseus cites a man who had seen Medusa’s hair before it changed. He presents the reason for the change as a report.",
+          "refs": [11]
+        },
+        {
+          "id": "retell/statue",
+          "place": "Phineus feels stone",
+          "label": "Phineus feels stone",
+          "locator": "V.149–249",
+          "note": "Perseus’s audience has been asking about the head. When he shows it to his enemies, even one ally who looks is turned to stone.",
+          "refs": [1]
+        },
+        {
+          "id": "retell/challenge",
+          "place": "Arachne dares",
+          "label": "Arachne dares",
+          "locator": "VI.1–69",
+          "note": "A story about punished singers prompts Minerva to demand the respect she thinks a young weaver owes her.",
+          "refs": [2]
+        },
+        {
+          "id": "retell/labour",
+          "place": "A useful lie",
+          "label": "A useful lie",
+          "locator": "IX.273–323",
+          "note": "Alcmena recalls how a servant’s lie released a spell. The punishment of Galanthis turned her into a weasel.",
+          "refs": [13]
+        },
+        {
+          "id": "retell/dryope",
+          "place": "Iole replies",
+          "label": "Iole replies",
+          "locator": "IX.324–393",
+          "note": "The next story begins with a comparison. Iole has seen a change happen to her own sister.",
+          "refs": [13]
+        }
+      ],
+      "refs": [10, 11, 1, 2, 13],
+      "note": "At Thebes and Helicon the answer to a question about a body can become a new tale. Track who says it happened and what remains to be seen."
+    },
+    {
+      "name": "Messages without a voice",
+      "stops": [
+        "Io writes", "A rule at the loom", "A stained veil", "A floating belt", "Seven seeds", "A torn cloth",
+        "Philomela’s cloth", "Theseus’s sword", "A rival’s name"
+      ],
+      "visits": [
+        {
+          "id": "signs/letter",
+          "place": "Io writes",
+          "label": "Io writes",
+          "locator": "I.642–667",
+          "note": "A hoof substitutes for the speech Io has lost. The father who thought he was feeding a stranger can now read his child’s sign.",
+          "refs": [0]
+        },
+        {
+          "id": "signs/loom",
+          "place": "A rule at the loom",
+          "label": "A rule at the loom",
+          "locator": "IV.1–54",
+          "note": "The sisters alternate the work of their hands with a series of stories told out loud.",
+          "refs": [11]
+        },
+        {
+          "id": "signs/berries",
+          "place": "A stained veil",
+          "label": "A stained veil",
+          "locator": "IV.55–166",
+          "note": "Pyramus finds a bloodied veil beside an animal’s tracks. The woman he believes dead will ask the tree to remember both lovers.",
+          "refs": [11]
+        },
+        {
+          "id": "signs/belt",
+          "place": "A floating belt",
+          "label": "A floating belt",
+          "locator": "V.385–486",
+          "note": "One girl loses the belt. Another can bring the object to the water’s surface even after losing her power to speak.",
+          "refs": [1]
+        },
+        {
+          "id": "signs/seeds",
+          "place": "Seven seeds",
+          "label": "Seven seeds",
+          "locator": "V.487–571",
+          "note": "Ascalaphus was alone in seeing Proserpine eat. His report prevents the simple restoration her mother hoped for.",
+          "refs": [1]
+        },
+        {
+          "id": "signs/web",
+          "place": "A torn cloth",
+          "label": "A torn cloth",
+          "locator": "VI.70–145",
+          "note": "The goddess and the mortal weaver show two versions of divine power. The fate of the cloth is itself a display of that power.",
+          "refs": [2]
+        },
+        {
+          "id": "signs/weave",
+          "place": "Philomela’s cloth",
+          "label": "Philomela’s cloth",
+          "locator": "VI.549–619",
+          "note": "The sister prevented from speaking chooses coloured threads to send an account of the attack to Procne.",
+          "refs": [2]
+        },
+        {
+          "id": "signs/cup",
+          "place": "Theseus’s sword",
+          "label": "Theseus’s sword",
+          "locator": "VII.404–424",
+          "note": "A father reads a sword quickly enough to stop a poisoning.",
+          "refs": [12]
+        },
+        {
+          "id": "signs/aura",
+          "place": "A rival’s name",
+          "label": "A rival’s name",
+          "locator": "VII.661–865",
+          "note": "The dying Procris finally names her supposed rival. Cephalus explains the word too late to save her.",
+          "refs": [12]
+        }
+      ],
+      "refs": [0, 11, 1, 2, 12],
+      "note": "Read hoof marks, keepsakes, pictures and fabrics. Some carry news deliberately. A bloodstain can also mislead."
+    },
+    {
+      "name": "What can be restored?",
+      "stops": [
+        "A branch bears fruit", "The failed cure", "Aeacus wakes", "Two fires", "Lelex answers",
+        "A choice of forms", "A missing horn", "Rumour travels", "Hercules rises", "A useful lie",
+        "Iphis walks out"
+      ],
+      "visits": [
+        {
+          "id": "gifts/renew",
+          "place": "A branch bears fruit",
+          "label": "A branch bears fruit",
+          "locator": "VII.159–293",
+          "note": "The twig that stirs the medicine shows what the brew can do before Aeson receives it.",
+          "refs": [12]
+        },
+        {
+          "id": "gifts/pelias",
+          "place": "The failed cure",
+          "label": "The failed cure",
+          "locator": "VII.294–349",
+          "note": "The daughters expect a cure after seeing a lamb emerge. Medea controls what goes into the next cauldron.",
+          "refs": [12]
+        },
+        {
+          "id": "gifts/ants",
+          "place": "Aeacus wakes",
+          "label": "Aeacus wakes",
+          "locator": "VII.501–660",
+          "note": "The king compares the dream with the people he sees on waking. Their name recalls the ants.",
+          "refs": [12]
+        },
+        {
+          "id": "gifts/brand",
+          "place": "Two fires",
+          "label": "Two fires",
+          "locator": "VIII.376–546",
+          "note": "Years before the hunt, Althaea snatched the wood from the flames. The object she kept to preserve a life can also end it.",
+          "refs": [3]
+        },
+        {
+          "id": "gifts/trees-told",
+          "place": "Lelex answers",
+          "label": "Lelex answers",
+          "locator": "VIII.547–724",
+          "note": "Lelex offers a visible pair of trees and the story local people told him. His own eyes extend only to the place.",
+          "refs": [3]
+        },
+        {
+          "id": "gifts/hunger",
+          "place": "A choice of forms",
+          "label": "A choice of forms",
+          "locator": "VIII.725–884",
+          "note": "The host distinguishes one permanent change from repeated changes of form. His example ends with a hunger that consumes the hungry man.",
+          "refs": [3]
+        },
+        {
+          "id": "gifts/horn",
+          "place": "A missing horn",
+          "label": "A missing horn",
+          "locator": "IX.1–88",
+          "note": "The missing part of the storyteller’s body returns in the account of his defeat as a vessel full of fruit.",
+          "refs": [13]
+        },
+        {
+          "id": "gifts/shirt",
+          "place": "Rumour travels",
+          "label": "Rumour travels",
+          "locator": "IX.89–158",
+          "note": "Deianira acts on two reports. One comes from the centaur who tried to carry her off. The other brings news of a woman she fears will replace her.",
+          "refs": [13]
+        },
+        {
+          "id": "gifts/pyre",
+          "place": "Hercules rises",
+          "label": "Hercules rises",
+          "locator": "IX.159–272",
+          "note": "Jupiter draws a boundary for the fire. It can consume only what his son inherited from his mother.",
+          "refs": [13]
+        },
+        {
+          "id": "gifts/labour",
+          "place": "A useful lie",
+          "label": "A useful lie",
+          "locator": "IX.273–323",
+          "note": "At the sound of a premature birth announcement the goddess loosens her hands. The labour that her posture blocked can end.",
+          "refs": [13]
+        },
+        {
+          "id": "gifts/iphis",
+          "place": "Iphis walks out",
+          "label": "Iphis walks out",
+          "locator": "IX.666–797",
+          "note": "The tablet at the shrine lets the same name designate both the person who made a vow and the person who fulfils it.",
+          "refs": [13]
+        }
+      ],
+      "refs": [12, 3, 13],
+      "note": "A drink takes years away, a brand measures out a life, and a gift meant to recover love brings a death."
+    },
+    {
+      "name": "An audience for Orpheus",
+      "stops": [
+        "Orpheus turns", "Letters on petals", "Ivory yields", "Myrrha’s prayer", "Venus warns", "A fragile flower",
+        "A safe glance", "Gold in the river", "The reeds repeat"
+      ],
+      "visits": [
+        {
+          "id": "lyre/turn",
+          "place": "Orpheus turns",
+          "label": "Orpheus turns",
+          "locator": "X.1–85",
+          "note": "Orpheus has permission to lead his wife out. The moment he looks to make sure she is there he loses her.",
+          "refs": [14]
+        },
+        {
+          "id": "lyre/hyacinth",
+          "place": "Letters on petals",
+          "label": "Letters on petals",
+          "locator": "X.143–219",
+          "note": "Apollo gives a flower the marks of a lament. Later another death will put a second reading on those signs.",
+          "refs": [14]
+        },
+        {
+          "id": "lyre/ivory",
+          "place": "Ivory yields",
+          "label": "Ivory yields",
+          "locator": "X.243–297",
+          "note": "A worshipper cannot bring himself to ask for exactly what he wants. Venus understands the wish he leaves incomplete.",
+          "refs": [14]
+        },
+        {
+          "id": "lyre/myrrh",
+          "place": "Myrrha’s prayer",
+          "label": "Myrrha’s prayer",
+          "locator": "X.431–502",
+          "note": "The tree can hold a child and shed tears. A birth inside the story prepares for a new speaker.",
+          "refs": [14]
+        },
+        {
+          "id": "lyre/lions",
+          "place": "Venus warns",
+          "label": "Venus warns",
+          "locator": "X.503–707",
+          "note": "Venus tells Adonis of the race she helped Hippomenes win. The winners’ punishment explains her warning against lions.",
+          "refs": [14]
+        },
+        {
+          "id": "lyre/wind",
+          "place": "A fragile flower",
+          "label": "A fragile flower",
+          "locator": "X.708–739",
+          "note": "The warning is past. Adonis challenges a boar. The flower that replaces him can scarcely survive a gust.",
+          "refs": [14]
+        },
+        {
+          "id": "lyre/head",
+          "place": "A safe glance",
+          "label": "A safe glance",
+          "locator": "XI.1–66",
+          "note": "Below, the order of the walkers no longer matters. Above, even the floating lyre and severed head make sounds.",
+          "refs": [4]
+        },
+        {
+          "id": "lyre/gold",
+          "place": "Gold in the river",
+          "label": "Gold in the river",
+          "locator": "XI.85–145",
+          "note": "The king has to ask a second favour to reverse the first. This time the alteration remains with a river.",
+          "refs": [4]
+        },
+        {
+          "id": "lyre/ears",
+          "place": "The reeds repeat",
+          "label": "The reeds repeat",
+          "locator": "XI.85–193",
+          "note": "A servant buries a secret. Wind in the reeds gives it back a voice.",
+          "refs": [4]
+        }
+      ],
+      "refs": [14, 4],
+      "note": "A singer first addresses the rulers of the dead. Later the gods and mortals in his songs speak for themselves."
     },
     {
       "name": "The unknown speaker",
@@ -28,17 +633,260 @@
         "A borrowed voice", "A body drifts in", "Did he feel it?", "Two halcyons", "Who points?",
         "Hector’s brother"
       ],
+      "visits": [
+        {
+          "id": "shore/dream",
+          "place": "A borrowed voice",
+          "label": "A borrowed voice",
+          "locator": "XI.650–709",
+          "note": "A convincing likeness requires more than a face. Morpheus imitates the king’s hands and his voice.",
+          "refs": [4]
+        },
+        {
+          "id": "shore/recognition",
+          "place": "A body drifts in",
+          "label": "A body drifts in",
+          "locator": "XI.710–748",
+          "note": "Alcyone retraces the farewell along the shore. She recognises the man for whom she has already begun to grieve.",
+          "refs": [4]
+        },
+        {
+          "id": "shore/waves",
+          "place": "Did he feel it?",
+          "label": "Did he feel it?",
+          "locator": "XI.710–748",
+          "note": "One movement admits two explanations. The narrator intervenes to give Ceyx a response to the kiss.",
+          "refs": [4]
+        },
+        {
+          "id": "shore/halcyons",
+          "place": "Two halcyons",
+          "label": "Two halcyons",
+          "locator": "XI.710–748",
+          "note": "The bond survives the alteration of both bodies and the birds raise a family together.",
+          "refs": [4]
+        },
+        {
+          "id": "shore/diver",
+          "place": "Who points?",
+          "label": "Who points?",
+          "locator": "XI.749–795",
+          "note": "A bystander praises the pair. The poem leaves open whether a second man draws attention to another bird.",
+          "refs": [4]
+        },
+        {
+          "id": "shore/aesacus",
+          "place": "Hector’s brother",
+          "label": "Hector’s brother",
+          "locator": "XI.749–795",
+          "note": "Follow the genealogy to Priam. The identity of the bird is clearer than the identity of the person speaking.",
+          "refs": [4]
+        }
+      ],
       "refs": [4],
       "note": "XI.650–795. A borrowed voice precedes an unmistakable body. A diving bird receives a name from an uncertain speaker."
     },
     {
       "name": "At Achilles’ feast",
       "stops": [
-        "Empty armour", "A white bird", "Nestor looks back", "Trees smother him", "Down to Tartarus",
-        "Two see one bird", "Mopsus names him", "Nestor’s brother"
+        "Empty armour", "A white bird", "Nestor looks back", "Caenis’s request", "Wedding tables",
+        "Trees smother him", "Down to Tartarus", "Two see a bird", "Mopsus names him", "Nestor’s brother"
       ],
-      "refs": [5],
+      "visits": [
+        {
+          "id": "feast/armour",
+          "place": "Empty armour",
+          "label": "Empty armour",
+          "locator": "XII.64–145",
+          "note": "The hero changes tactics when weapons fail. The empty armour is what he sees after using the helmet straps.",
+          "refs": [5]
+        },
+        {
+          "id": "feast/swan",
+          "place": "A white bird",
+          "label": "A white bird",
+          "locator": "XII.64–145",
+          "note": "The explanation comes from the narrator, who gives Neptune a role in the disappearance.",
+          "refs": [5]
+        },
+        {
+          "id": "feast/feast",
+          "place": "Nestor looks back",
+          "label": "Nestor looks back",
+          "locator": "XII.146–209",
+          "note": "The comparison starts with invulnerability. An old man can remember another warrior who withstood a spear.",
+          "refs": [5]
+        },
+        {
+          "id": "feast/caenis",
+          "place": "Caenis’s request",
+          "label": "Caenis’s request",
+          "locator": "XII.146–209",
+          "note": "The account of the beach is hearsay. Nestor can vouch for seeing Caeneus in the fighting.",
+          "refs": [5]
+        },
+        {
+          "id": "feast/wedding",
+          "place": "Wedding tables",
+          "label": "Wedding tables",
+          "locator": "XII.210–244",
+          "note": "The narrator was one of those who pronounced the bridegroom lucky just before the assault on the bride.",
+          "refs": [5]
+        },
+        {
+          "id": "feast/trees",
+          "place": "Trees smother him",
+          "label": "Trees smother him",
+          "locator": "XII.429–535",
+          "note": "The centaurs turn to a weight of timber when edged weapons cannot hurt the fighter.",
+          "refs": [5, 16],
+          "links": [
+            { "hash": "#metamorphoses?item=caeneus", "label": "Compare the birds" }
+          ]
+        },
+        {
+          "id": "feast/below",
+          "place": "Down to Tartarus",
+          "label": "Down to Tartarus",
+          "locator": "XII.429–535",
+          "note": "Nestor preserves an account in which the body descends. He also tells us who contradicted it.",
+          "refs": [5, 16],
+          "links": [
+            { "hash": "#metamorphoses?item=tartarus", "label": "Compare the birds" }
+          ]
+        },
+        {
+          "id": "feast/tawny",
+          "place": "Two see a bird",
+          "label": "Two see a bird",
+          "locator": "XII.429–535",
+          "note": "The first-person interruption adds Nestor to those who saw the bird rise.",
+          "refs": [5, 16],
+          "links": [
+            { "hash": "#metamorphoses?item=nestor", "label": "Compare the birds" }
+          ]
+        },
+        {
+          "id": "feast/hail",
+          "place": "Mopsus names him",
+          "label": "Mopsus names him",
+          "locator": "XII.429–535",
+          "note": "The seer’s greeting does two things. It gives the bird a name and persuades the company.",
+          "refs": [5, 16],
+          "links": [
+            { "hash": "#metamorphoses?item=mopsus", "label": "Compare the birds" }
+          ]
+        },
+        {
+          "id": "feast/eagle",
+          "place": "Nestor’s brother",
+          "label": "Nestor’s brother",
+          "locator": "XII.536–579",
+          "note": "Tlepolemus challenges the list of heroes. Nestor explains his silence about Hercules by telling of the death of his brother.",
+          "refs": [5]
+        }
+      ],
+      "refs": [5, 16],
       "note": "XII.64–579. A recent victory brings back an older battle. Compare what Nestor saw with what he believes about Caeneus."
+    },
+    {
+      "name": "Voices on the way to Italy",
+      "stops": [
+        "Sacred burdens", "A bronze story", "Galatea’s story", "Fish revive", "The other Scylla", "A voice to come",
+        "Men again", "A likeness of Picus", "A nurse’s name", "Ships grow arms", "Hersilia’s star"
+      ],
+      "visits": [
+        {
+          "id": "west/exile",
+          "place": "Sacred burdens",
+          "label": "Sacred burdens",
+          "locator": "XIII.623–639",
+          "note": "Aeneas saves his father. The father’s memory will prompt the exchange with Anius.",
+          "refs": [6]
+        },
+        {
+          "id": "west/bowl",
+          "place": "A bronze story",
+          "label": "A bronze story",
+          "locator": "XIII.675–704",
+          "note": "The artist brings a second pair of daughters into the poem just after the father of four describes his loss.",
+          "refs": [6]
+        },
+        {
+          "id": "west/acis",
+          "place": "Galatea’s story",
+          "label": "Galatea’s story",
+          "locator": "XIII.738–897",
+          "note": "Galatea repeats the singer’s account of himself, then describes seeing him crush his rival.",
+          "refs": [6]
+        },
+        {
+          "id": "west/herb",
+          "place": "Fish revive",
+          "label": "Fish revive",
+          "locator": "XIII.898–968",
+          "note": "Glaucus can describe what the grass did to the fish. He admits a gap in his memory about what became of him.",
+          "refs": [6]
+        },
+        {
+          "id": "west/strait",
+          "place": "The other Scylla",
+          "label": "The other Scylla",
+          "locator": "XIV.1–74",
+          "note": "The appeal to Circe rebounds on the woman Glaucus loves. Her fate delays the return to the Trojan ships.",
+          "refs": [15]
+        },
+        {
+          "id": "west/sibyl",
+          "place": "A voice to come",
+          "label": "A voice to come",
+          "locator": "XIV.101–153",
+          "note": "Aeneas comes to hear from his father. The return opens into an account of the guide’s own future.",
+          "refs": [15]
+        },
+        {
+          "id": "west/swine",
+          "place": "Men again",
+          "label": "Men again",
+          "locator": "XIV.154–319",
+          "note": "Two men once under Ulysses’s command recognise one another. Macareus recalls feeling his mouth stiffen into a snout.",
+          "refs": [15]
+        },
+        {
+          "id": "west/picus",
+          "place": "A likeness of Picus",
+          "label": "A likeness of Picus",
+          "locator": "XIV.223–434",
+          "note": "A sailor quotes a servant explaining a statue. Her account closes with Canens’s name surviving in the landscape.",
+          "refs": [15]
+        },
+        {
+          "id": "west/caieta",
+          "place": "A nurse’s name",
+          "label": "A nurse’s name",
+          "locator": "XIV.435–444",
+          "note": "An inscription gives the shore a name and the dead woman a speaking part.",
+          "refs": [15]
+        },
+        {
+          "id": "west/ships",
+          "place": "Ships grow arms",
+          "label": "Ships grow arms",
+          "locator": "XIV.527–608",
+          "note": "The nymphs have a memory of being Trojan ships. It affects which sailors they are willing to help.",
+          "refs": [15]
+        },
+        {
+          "id": "west/mars",
+          "place": "Hersilia’s star",
+          "label": "Hersilia’s star",
+          "locator": "XIV.805–851",
+          "note": "The star arrives from above and takes Hersilia away. The king receives her under another name.",
+          "refs": [15]
+        }
+      ],
+      "refs": [6, 15],
+      "note": "The Trojan landfalls admit the speech of hosts, sailors, a sea god, a guide and a dead nurse."
     },
     {
       "name": "Life after the body",
@@ -46,8 +894,149 @@
         "Anchises asks", "A father’s limit", "White doves", "Juno’s peacock", "Five centuries", "A second phoenix",
         "Caesar’s star", "A prayer for delay", "Readers’ voices"
       ],
+      "visits": [
+        {
+          "id": "survival/delos",
+          "place": "Anchises asks",
+          "label": "Anchises asks",
+          "locator": "XIII.623–674",
+          "note": "The memory of five children and the absence of four daughters prompt a history of extraordinary gifts.",
+          "refs": [6]
+        },
+        {
+          "id": "survival/how",
+          "place": "A father’s limit",
+          "label": "A father’s limit",
+          "locator": "XIII.640–674",
+          "note": "Anius can report the prayer to Bacchus. He cannot describe how human arms acquired wings.",
+          "refs": [6]
+        },
+        {
+          "id": "survival/doves",
+          "place": "White doves",
+          "label": "White doves",
+          "locator": "XIII.640–674",
+          "note": "The father can vouch for the colour and shape at the end of the story.",
+          "refs": [6]
+        },
+        {
+          "id": "survival/peacock",
+          "place": "Juno’s peacock",
+          "label": "Juno’s peacock",
+          "locator": "XV.361–390",
+          "note": "Pythagoras starts from what his listeners already know about eggs. The familiar peacock makes this ordinary origin seem astonishing.",
+          "refs": [7]
+        },
+        {
+          "id": "survival/nesting",
+          "place": "Five centuries",
+          "label": "Five centuries",
+          "locator": "XV.391–417",
+          "note": "In this example the bird builds the place where it will die from a collection of fragrant materials.",
+          "refs": [7]
+        },
+        {
+          "id": "survival/phoenix",
+          "place": "A second phoenix",
+          "label": "A second phoenix",
+          "locator": "XV.391–417",
+          "note": "A report replaces the appeal to everyday experience. The offspring carries a nest that is both tomb and cradle.",
+          "refs": [7]
+        },
+        {
+          "id": "survival/star",
+          "place": "Caesar’s star",
+          "label": "Caesar’s star",
+          "locator": "XV.843–870",
+          "note": "Venus discovers that the spirit she has taken catches fire. A rising star gives the city a visible sign.",
+          "refs": [7]
+        },
+        {
+          "id": "survival/augustus",
+          "place": "A prayer for delay",
+          "label": "A prayer for delay",
+          "locator": "XV.843–870",
+          "note": "The next ascent is still a prayer about the future. The poet hopes the gods will keep that day far away.",
+          "refs": [7]
+        },
+        {
+          "id": "survival/readers",
+          "place": "Readers’ voices",
+          "label": "Readers’ voices",
+          "locator": "XV.871–879",
+          "note": "Ovid grants death its claim on the body. Survival depends on future voices and the truth of poetic prediction.",
+          "refs": [7]
+        }
+      ],
       "refs": [6, 7],
       "note": "XIII.623–674 to XV.871–879. Anius describes a flight. Pythagoras passes on a report. Ovid predicts a future for his own voice."
+    },
+    {
+      "name": "A city learns to read signs",
+      "stops": [
+        "Votes turn white", "A former life", "Troy to Rome", "Egeria dissolves", "Cipus feels horns",
+        "A staff and snake", "Caesar’s star"
+      ],
+      "visits": [
+        {
+          "id": "rome/votes",
+          "place": "Votes turn white",
+          "label": "Votes turn white",
+          "locator": "XV.1–59",
+          "note": "When the voting vessel is emptied, the pebbles contradict the sentence the judges intended.",
+          "refs": [7]
+        },
+        {
+          "id": "rome/flux",
+          "place": "A former life",
+          "label": "A former life",
+          "locator": "XV.60–198",
+          "note": "Pythagoras names a previous body and a particular shield. He tells his audience he has seen it in a temple.",
+          "refs": [7]
+        },
+        {
+          "id": "rome/cities",
+          "place": "Troy to Rome",
+          "label": "Troy to Rome",
+          "locator": "XV.418–478",
+          "note": "The teacher reports a seer’s words about a city still to come. The reader already knows which city will prosper.",
+          "refs": [7]
+        },
+        {
+          "id": "rome/spring-grief",
+          "place": "Egeria dissolves",
+          "label": "Egeria dissolves",
+          "locator": "XV.479–551",
+          "note": "The man telling Egeria to remember others’ suffering has himself returned from death. Even that example cannot console her.",
+          "refs": [7, 18]
+        },
+        {
+          "id": "rome/cipus",
+          "place": "Cipus feels horns",
+          "label": "Cipus feels horns",
+          "locator": "XV.552–621",
+          "note": "The reflection is confirmed by touch. The political meaning of the horns requires an interpreter.",
+          "refs": [7]
+        },
+        {
+          "id": "rome/serpent",
+          "place": "A staff and snake",
+          "label": "A staff and snake",
+          "locator": "XV.622–745",
+          "note": "The dream supplies the Roman with a way to recognise the healer. A priest publicly identifies him at the temple.",
+          "refs": [7]
+        },
+        {
+          "id": "rome/star",
+          "place": "Caesar’s star",
+          "label": "Caesar’s star",
+          "locator": "XV.843–870",
+          "note": "The foreign visitor at the Tiber gives way to a god Rome can call its own.",
+          "refs": [7]
+        }
+      ],
+      "refs": [7, 18],
+      "note": "A vote, a shield, a reflection and a serpent test what can be inferred from a visible sign."
     }
   ]
 }
