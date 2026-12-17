@@ -2,22 +2,36 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { loadReader, checkRoute } = require("./reader-route");
 const { plateLimit, renderThumbSVG } = require("../tools/build");
-const { fitProjection } = require("../tools/fit-projection");
+const { fitProjection, project } = require("../tools/fit-projection");
 const [map, timeline, itinerary] = require("./companion")(
   "gulliver", "gulliver", "gulliver-timeline", "gulliver-itinerary",
 );
 const { events, links } = timeline.geography;
 const { samples, legs } = itinerary.geography.spec;
 const event = id => events.find(e => e.id === id);
+const locations = require("../data/volume-locations.json")["gullivers-travels"];
 const routes = map.books[0].routes;
 
-test("Each voyage leaves a gap and no fictional island gets a position", () => {
-  const locations = require("../data/volume-locations.json")["gullivers-travels"];
+test("The Nile runs from Lake Victoria to the Mediterranean on the ports’ grid", () => {
   const controls = Object.entries(map.places.settlements).map(([id, pt]) => {
     const [lon, lat] = locations[id];
     return { id, lon, lat, at: pt.slice(0, 2) };
   });
-  assert.ok(fitProjection({ controls, kind: "equirectangular" }).maxResidual < .1);
+  const fit = fitProjection({ controls, kind: "equirectangular" });
+  assert.ok(fit.maxResidual < .1);
+  assert.deepEqual(fit.inversions, []);
+  const near = ([x, y], lon, lat) => {
+    const [u, v] = project(fit, { lon, lat });
+    return Math.hypot(x - u, y - v) < 1;
+  };
+  assert.ok(map.land.lakes.some(lake => lake.some(p => near(p, 33.19, .43))));
+  assert.ok(map.land.rivers.some(line => near(line[0], 33.19, .43) && near(line.at(-1), 30.4, 31.46)));
+  for (const line of [...map.land.rivers, ...map.land.lakes]) {
+    assert.ok(line.every(([x, y]) => x >= 196 && x <= 993 && y >= 104 && y <= 700));
+  }
+});
+
+test("Each voyage leaves a gap and no fictional island gets a position", () => {
   assert.equal(routes.length, 4);
   assert.deepEqual(map.passages.filter(p => p.break).map(p => [p.from, p.to]), [
     ["Bristol", "The Downs"], ["Cape of Good Hope", "The Downs"],
