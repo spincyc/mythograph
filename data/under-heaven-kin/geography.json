@@ -1,0 +1,272 @@
+{
+  "chart": "genealogy",
+  "note": "Who trusted the second son? Shen Gao shared his doubts with Tai and Chao. Two years after Gao’s death, a princess from Tai’s own empire rewards his work among the dead with the consent of her husband in Tagur.",
+  "sources": ["https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/"],
+  "cartouche": [700, 45],
+  "houses": [
+    { "id": "shen", "name": "Shen", "color": "#694056" },
+    { "id": "kitai", "name": "Kitai", "color": "#206563" },
+    { "id": "tagur", "name": "Tagur", "color": "#a5412a" }
+  ],
+  "nodes": [
+    {
+      "id": "gao",
+      "name": "Shen Gao",
+      "epithet": "General of Kitai",
+      "major": true,
+      "size": 18,
+      "w": 168,
+      "h": 76,
+      "house": "shen",
+      "locator": "Principal Characters · The Shen Family · I · Shen Gao’s retirement by the Wai",
+      "note": "A victory earns the general great honours. In retirement he can speak of his sorrow and guilt only to his younger sons.",
+      "refs": [0],
+      "at": [436, 239],
+      "generation": 0
+    },
+    {
+      "id": "liu",
+      "name": "Shen Liu",
+      "epithet": "Eldest son",
+      "major": true,
+      "size": 18,
+      "w": 168,
+      "h": 76,
+      "house": "shen",
+      "locator": "Principal Characters · The Shen Family · I · Shen Gao’s retirement by the Wai",
+      "note": "Liu advises the first minister. His father leaves him out of the conversations he has with Tai and Chao.",
+      "refs": [0],
+      "at": [133, 494],
+      "generation": 1
+    },
+    {
+      "id": "tai",
+      "name": "Shen Tai",
+      "epithet": "Second son",
+      "major": true,
+      "size": 18,
+      "w": 168,
+      "h": 76,
+      "house": "shen",
+      "locator": "Principal Characters · The Shen Family · I · mixed bones and II · letter",
+      "note": "Tai chooses to mourn his father where Shen Gao once fought. He gives the dead of the two armies the same rites. The princess singles him out for her gift.",
+      "refs": [0],
+      "solid": true,
+      "at": [335, 494],
+      "generation": 1
+    },
+    {
+      "id": "chao",
+      "name": "Shen Chao",
+      "epithet": "Third son",
+      "major": true,
+      "size": 18,
+      "w": 168,
+      "h": 76,
+      "house": "shen",
+      "locator": "Principal Characters · The Shen Family · I · Shen Gao’s retirement by the Wai · II · orchard",
+      "note": "Chao and Tai hear their father’s doubts. When Chou Yan comes looking for Tai near the Wai, Chao tells him where his brother went.",
+      "refs": [0],
+      "at": [537, 494],
+      "generation": 1
+    },
+    {
+      "id": "mei",
+      "name": "Shen Li-Mei",
+      "epithet": "Daughter",
+      "major": true,
+      "size": 18,
+      "w": 168,
+      "h": 76,
+      "house": "shen",
+      "locator": "Principal Characters · The Shen Family · I · after the frost poem",
+      "note": "Women observe ninety days of mourning. Tai cannot say with certainty where his sister is. The list gives no birth order for her relative to the three sons.",
+      "refs": [0],
+      "at": [739, 494],
+      "generation": 1
+    },
+    {
+      "id": "taizu",
+      "name": "Taizu",
+      "epithet": "Emperor of Kitai",
+      "major": true,
+      "size": 18,
+      "w": 193,
+      "h": 76,
+      "house": "kitai",
+      "locator": "Principal Characters · Imperial Family and West",
+      "note": "The list names the emperor of Kitai and identifies Cheng-wan as his seventeenth daughter.",
+      "refs": [0],
+      "at": [977.5, 239],
+      "generation": 0
+    },
+    {
+      "id": "cheng",
+      "name": "Cheng-wan",
+      "epithet": "White Jade Princess",
+      "major": true,
+      "size": 18,
+      "w": 193,
+      "h": 76,
+      "house": "kitai",
+      "locator": "Principal Characters · Imperial Family and West · II · Bytsan’s bow and farewell",
+      "note": "A daughter of Taizu and one of Sangrama’s wives, Cheng-wan decrees the gift to Shen Tai. Her family ties reach both courts.",
+      "refs": [0],
+      "solid": true,
+      "aliases": ["White Jade Princess"],
+      "at": [977.5, 494],
+      "generation": 1
+    },
+    {
+      "id": "lion",
+      "name": "Sangrama the Lion",
+      "epithet": "Ruler of Tagur",
+      "major": true,
+      "size": 18,
+      "w": 193,
+      "h": 76,
+      "house": "tagur",
+      "locator": "Principal Characters · Imperial Family and West · II · Bytsan’s bow and farewell",
+      "note": "Sangrama approves his wife’s gift. Tai expresses wonder that the king knows his name.",
+      "refs": [0],
+      "at": [1240.5, 494],
+      "generation": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "gao",
+      "to": "liu",
+      "kind": "parent",
+      "note": "Principal Characters · The Shen Family · Shen Gao is the father of Shen Liu."
+    },
+    {
+      "from": "gao",
+      "to": "tai",
+      "kind": "parent",
+      "note": "Principal Characters · The Shen Family · Shen Gao is the father of Shen Tai."
+    },
+    {
+      "from": "gao",
+      "to": "chao",
+      "kind": "parent",
+      "note": "Principal Characters · The Shen Family · Shen Gao is the father of Shen Chao."
+    },
+    {
+      "from": "gao",
+      "to": "mei",
+      "kind": "parent",
+      "note": "Principal Characters · The Shen Family · Shen Gao is the father of Shen Li-Mei."
+    },
+    {
+      "from": "taizu",
+      "to": "cheng",
+      "kind": "parent",
+      "note": "Principal Characters · Imperial Family and West · Taizu is Cheng-wan’s father."
+    },
+    {
+      "from": "cheng",
+      "to": "tai",
+      "kind": "bond",
+      "via": [[977.5,649], [335,649]],
+      "label": "The grant",
+      "pinLabel": true,
+      "note": "II · Bytsan’s bow and farewell · The White Jade Princess has decreed a gift of 250 Sardian horses with royal approval. Tai holds the letter at Kuala Nor."
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["cheng", "lion"],
+      "kind": "marriage",
+      "note": "Principal Characters · Imperial Family and West · Cheng-wan is one of Sangrama’s wives.",
+      "color": "#a5412a",
+      "weight": 3,
+      "at": [1109, 494]
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "In confidence",
+      "locator": "I · Shen Gao’s retirement by the Wai",
+      "note": "Gao tells his two younger sons about his misgivings.",
+      "refs": [0],
+      "marks": [
+        { "text": "Whom does the general trust?", "at": [432, 123], "size": 34, "italic": true },
+        { "text": "Only his younger sons hear his doubts.", "at": [432, 165], "size": 25, "italic": true }
+      ]
+    },
+    {
+      "name": "Two courts",
+      "locator": "Principal Characters · Imperial Family and West",
+      "note": "The list identifies the princess by both marriage and descent.",
+      "refs": [0],
+      "marks": [
+        { "text": "Who gives the horses?", "at": [1114, 123], "size": 34, "italic": true },
+        { "text": "Taizu’s daughter, Sangrama’s wife.", "at": [1114, 165], "size": 25, "italic": true }
+      ]
+    },
+    {
+      "name": "At the graves",
+      "locator": "II · the switchback",
+      "note": "Bytsan sees the three rows where Tai buries the dead of both armies.",
+      "refs": [0],
+      "marks": [
+        {
+          "path": "M91 740 L92.59852981726297 733.8770650821585 L97.1507575950825 728.6862915010153 L103.96364792033312 725.2179274798194 L112 724 L120.0363520796669 725.2179274798194 L126.84924240491749 728.6862915010153 L131.40147018273703 733.8770650821585 L133 740 Z M137 740 L138.59852981726297 733.8770650821585 L143.1507575950825 728.6862915010153 L149.96364792033313 725.2179274798194 L158 724 L166.0363520796669 725.2179274798194 L172.8492424049175 728.6862915010153 L177.40147018273703 733.8770650821585 L179 740 Z M183 740 L184.59852981726297 733.8770650821585 L189.1507575950825 728.6862915010153 L195.96364792033313 725.2179274798194 L204 724 L212.0363520796669 725.2179274798194 L218.8492424049175 728.6862915010153 L223.40147018273703 733.8770650821585 L225 740 Z M229 740 L230.59852981726297 733.8770650821585 L235.1507575950825 728.6862915010153 L241.96364792033313 725.2179274798194 L250 724 L258.03635207966687 725.2179274798194 L264.8492424049175 728.6862915010153 L269.401470182737 733.8770650821585 L271 740 Z M275 740 L276.598529817263 733.8770650821585 L281.1507575950825 728.6862915010153 L287.96364792033313 725.2179274798194 L296 724 L304.03635207966687 725.2179274798194 L310.8492424049175 728.6862915010153 L315.401470182737 733.8770650821585 L317 740 Z M321 740 L322.598529817263 733.8770650821585 L327.1507575950825 728.6862915010153 L333.96364792033313 725.2179274798194 L342 724 L350.03635207966687 725.2179274798194 L356.8492424049175 728.6862915010153 L361.401470182737 733.8770650821585 L363 740 Z M91 767 L92.59852981726297 760.8770650821585 L97.1507575950825 755.6862915010153 L103.96364792033312 752.2179274798194 L112 751 L120.0363520796669 752.2179274798194 L126.84924240491749 755.6862915010153 L131.40147018273703 760.8770650821585 L133 767 Z M137 767 L138.59852981726297 760.8770650821585 L143.1507575950825 755.6862915010153 L149.96364792033313 752.2179274798194 L158 751 L166.0363520796669 752.2179274798194 L172.8492424049175 755.6862915010153 L177.40147018273703 760.8770650821585 L179 767 Z M183 767 L184.59852981726297 760.8770650821585 L189.1507575950825 755.6862915010153 L195.96364792033313 752.2179274798194 L204 751 L212.0363520796669 752.2179274798194 L218.8492424049175 755.6862915010153 L223.40147018273703 760.8770650821585 L225 767 Z M229 767 L230.59852981726297 760.8770650821585 L235.1507575950825 755.6862915010153 L241.96364792033313 752.2179274798194 L250 751 L258.03635207966687 752.2179274798194 L264.8492424049175 755.6862915010153 L269.401470182737 760.8770650821585 L271 767 Z M275 767 L276.598529817263 760.8770650821585 L281.1507575950825 755.6862915010153 L287.96364792033313 752.2179274798194 L296 751 L304.03635207966687 752.2179274798194 L310.8492424049175 755.6862915010153 L315.401470182737 760.8770650821585 L317 767 Z M321 767 L322.598529817263 760.8770650821585 L327.1507575950825 755.6862915010153 L333.96364792033313 752.2179274798194 L342 751 L350.03635207966687 752.2179274798194 L356.8492424049175 755.6862915010153 L361.401470182737 760.8770650821585 L363 767 Z M91 794 L92.59852981726297 787.8770650821585 L97.1507575950825 782.6862915010153 L103.96364792033312 779.2179274798194 L112 778 L120.0363520796669 779.2179274798194 L126.84924240491749 782.6862915010153 L131.40147018273703 787.8770650821585 L133 794 Z M137 794 L138.59852981726297 787.8770650821585 L143.1507575950825 782.6862915010153 L149.96364792033313 779.2179274798194 L158 778 L166.0363520796669 779.2179274798194 L172.8492424049175 782.6862915010153 L177.40147018273703 787.8770650821585 L179 794 Z M183 794 L184.59852981726297 787.8770650821585 L189.1507575950825 782.6862915010153 L195.96364792033313 779.2179274798194 L204 778 L212.0363520796669 779.2179274798194 L218.8492424049175 782.6862915010153 L223.40147018273703 787.8770650821585 L225 794 Z M229 794 L230.59852981726297 787.8770650821585 L235.1507575950825 782.6862915010153 L241.96364792033313 779.2179274798194 L250 778 L258.03635207966687 779.2179274798194 L264.8492424049175 782.6862915010153 L269.401470182737 787.8770650821585 L271 794 Z M275 794 L276.598529817263 787.8770650821585 L281.1507575950825 782.6862915010153 L287.96364792033313 779.2179274798194 L296 778 L304.03635207966687 779.2179274798194 L310.8492424049175 782.6862915010153 L315.401470182737 787.8770650821585 L317 794 Z M321 794 L322.598529817263 787.8770650821585 L327.1507575950825 782.6862915010153 L333.96364792033313 779.2179274798194 L342 778 L350.03635207966687 779.2179274798194 L356.8492424049175 782.6862915010153 L361.401470182737 787.8770650821585 L363 794 Z",
+          "fill": "trim"
+        },
+        { "text": "Tai buries the dead of both sides.", "at": [228, 844], "size": 25, "italic": true }
+      ]
+    },
+    {
+      "name": "A grant across the border",
+      "locator": "II · Bytsan’s bow and farewell",
+      "note": "The White Jade Princess has decreed a gift of 250 Sardian horses with royal approval. Tai holds the letter at Kuala Nor.",
+      "refs": [0],
+      "marks": [
+        { "text": "250 Sardian horses", "at": [695, 761], "size": 44, "italic": true },
+        { "text": "A letter reaches the general’s son.", "at": [695, 818], "size": 28, "italic": true },
+        {
+          "path": "M1197 728.4 L1207.7 734.7 L1213.1 759.9 L1209.5 781.4 L1204.1 776 L1204.1 756.3 L1199.6 740.1 Z",
+          "fill": "pen"
+        },
+        {
+          "path": "M1104 757.3 L1100.3 783.1 L1103 812.1 L1100.8 812.1 L1107.5 812.1 L1107.5 811.9 L1106.6 783.4 L1111.9 758.8 Z",
+          "fill": "pen"
+        },
+        {
+          "path": "M1175 758.5 L1178.5 781.4 L1176.7 811.8 L1174.5 812.1 L1181.2 812.1 L1181.2 812.2 L1184.8 781.4 L1183 757.6 Z",
+          "fill": "pen"
+        },
+        {
+          "path": "M1130.4 721.2 L1116 705 L1105.3 688.8 L1096.3 679.8 L1092.7 671.8 L1088.2 680.7 L1080.1 691.5 L1070.2 705.9 L1068.4 714 L1072.9 719.4 L1080.1 715.8 L1087.3 709.5 L1093.6 712.2 L1098.1 723.9 L1101.7 738.3 L1104.4 750.9 L1107.5 756.1 L1107.5 783.3 L1110.2 812.1 L1107.9 812.1 L1114.7 812.1 L1114.7 811.9 L1113.8 783.2 L1115.6 756.4 L1128.6 765.3 L1148.4 768.8 L1168.2 764.4 L1178.4 757.3 L1184.7 781.6 L1183.9 811.8 L1181.7 812.1 L1188.4 812.1 L1188.4 812.2 L1193 781.3 L1190.3 755.2 L1197 752.7 L1201.4 740.1 L1196.1 726.6 L1182.6 720.3 L1164.6 723.9 L1146.6 725.7 Z",
+          "fill": "pen"
+        },
+        {
+          "path": "M1128.6 721.2 L1116 703.2 L1105.3 686.1 L1095.4 676.3 L1098.1 689.7 L1105.3 705.9 L1112.4 720.3 L1121.4 727.5 Z",
+          "fill": "pen"
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "id": "shen",
+      "label": "The Shen family",
+      "kind": "house",
+      "left": 34,
+      "right": 841,
+      "top": 307,
+      "bottom": 575
+    },
+    {
+      "id": "court",
+      "label": "Kitai and Tagur",
+      "kind": "house",
+      "left": 858,
+      "right": 1366,
+      "top": 307,
+      "bottom": 575
+    }
+  ]
+}

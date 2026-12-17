@@ -1,0 +1,175 @@
+{
+  "title": "Under Heaven",
+  "limits": "Chapters I–II. North is up. The forts lie days away. The shoreline, paths and island position are schematic. The enlarged cabin, letter, shed, forts and cart are emblems. The three rows show where both armies lie, without counting the graves.",
+  "sources": ["https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/"],
+  "routes": [
+    {
+      "name": "Tagurans",
+      "tint": "#a5412a",
+      "time": "Full moon",
+      "note": "I · The southern fort sends its cart when the moon is full. In II, Bytsan brings an extraordinary gift on paper.",
+      "visits": [
+        {
+          "id": "tagur/fort",
+          "place": "Taguran fort",
+          "label": "Full moon",
+          "locator": "I · full moon and competing supplies",
+          "note": "South of the lake the Tagurans have their own fort. They take the full moon turn so the two parties can avoid each other.",
+          "refs": [0]
+        },
+        {
+          "id": "tagur/shore",
+          "place": "Lakeshore",
+          "label": "The bullock cart",
+          "locator": "I · full moon and competing supplies",
+          "note": "The men descend a slope and come around the shore. Tai expects them by late morning.",
+          "refs": [0]
+        },
+        {
+          "id": "tagur/chimney",
+          "place": "Tai’s cabin",
+          "label": "Chimney and letter",
+          "locator": "I · repairs and II · farewell",
+          "note": "The Tagurans take on the stone chimney and bring a brazier. Bytsan brings news from court. The White Jade Princess has decreed a gift of 250 Sardian horses with royal approval. Tai holds the letter at Kuala Nor.",
+          "refs": [0],
+          "links": [
+            { "label": "Open the letter", "hash": "#under-heaven-letter?item=letter" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Taguran fort", "Lakeshore", "Tai’s cabin"],
+      "refs": [0]
+    },
+    {
+      "name": "Kitan",
+      "tint": "#206563",
+      "time": "Morning after new moon",
+      "note": "I · The men from Iron Gate bring the planks in the first summer. Both forts chop wood on their visits.",
+      "visits": [
+        {
+          "id": "kitai/fort",
+          "place": "Iron Gate",
+          "label": "The eastern fort",
+          "locator": "I · full moon and competing supplies",
+          "note": "Tai’s countrymen wait for the morning after the new moon to make their visit.",
+          "refs": [0]
+        },
+        {
+          "id": "kitai/ravine",
+          "place": "Ravine",
+          "label": "Through the mountains",
+          "locator": "I · full moon and competing supplies",
+          "note": "The ravine opens on the meadow from the east. The direction alone will prove a poor guide to a visitor’s identity.",
+          "refs": [0]
+        },
+        {
+          "id": "kitai/planks",
+          "place": "Tai’s cabin",
+          "label": "Sanded planks",
+          "locator": "I · full moon and competing supplies",
+          "note": "The Kitan soldiers have laid the flooring. They also build a shed for Tai’s own horse and supply ink, pens and paper.",
+          "refs": [0]
+        }
+      ],
+      "major": true,
+      "stops": ["Iron Gate", "Ravine", "Tai’s cabin"],
+      "refs": [0]
+    },
+    {
+      "name": "Chou Yan and Wan-si",
+      "tint": "#70416f",
+      "time": "Third afternoon from Iron Gate",
+      "note": "II · Two unexpected riders use the eastern approach after the Taguran visit. The trip begins farther east in Xinan.",
+      "visits": [
+        {
+          "id": "yan/gate",
+          "place": "Iron Gate",
+          "label": "Two nights",
+          "locator": "II · orchard, imperial highway and commander’s hospitality",
+          "note": "After learning Tai’s whereabouts from Shen Chao near the Wai, Yan and Wan-si take the direct western track. Iron Gate hosts them for two nights. Jade Gate lies on the alternative northern road.",
+          "refs": [0],
+          "links": [
+            { "label": "Shen Chao", "hash": "#under-heaven-timeline?event=estate" }
+          ]
+        },
+        {
+          "id": "yan/ravine",
+          "place": "Ravine",
+          "label": "Third afternoon",
+          "locator": "II · last defile",
+          "note": "The commander’s proposed three overnight stops would bring them in the morning. They press on and emerge on the third afternoon.",
+          "refs": [0]
+        },
+        {
+          "id": "yan/greeting",
+          "place": "Tai’s cabin",
+          "label": "A poem answered",
+          "locator": "II · mounted greeting",
+          "note": "Yan’s greeting names both passes in a poem about the absence of old friends. Tai has an answer standing before him.",
+          "refs": [0],
+          "links": [
+            { "label": "The reunion", "hash": "#under-heaven-timeline?event=greeting" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Iron Gate", "Ravine", "Tai’s cabin"],
+      "refs": [0]
+    },
+    {
+      "name": "Shen Tai · ice",
+      "tint": "#826645",
+      "time": "First winter",
+      "note": "I · First winter at Kuala Nor. The crossing is schematic.",
+      "visits": [
+        {
+          "id": "ice/shore",
+          "place": "Water’s edge",
+          "label": "First winter",
+          "locator": "I · ruined fort and two winters",
+          "note": "Tai can cross on the frozen lake. Hard ground limits the work of digging.",
+          "refs": [0]
+        },
+        {
+          "id": "ice/island",
+          "place": "Island",
+          "label": "Over ice",
+          "locator": "I · ruined fort and two winters",
+          "note": "For a few weeks he can walk to the island where he began his work in spring. The fort there lies in ruins.",
+          "refs": [0]
+        }
+      ],
+      "major": true,
+      "stops": ["Water’s edge", "Island"],
+      "refs": [0]
+    },
+    {
+      "name": "Shen Tai · boat",
+      "tint": "#364b72",
+      "time": "Second winter",
+      "note": "I · Second winter at Kuala Nor. The crossing is schematic.",
+      "visits": [
+        {
+          "id": "boat/shore",
+          "place": "Water’s edge",
+          "label": "Second winter",
+          "locator": "I · ruined fort and two winters",
+          "note": "In the milder winter, open water makes a boat necessary.",
+          "refs": [0]
+        },
+        {
+          "id": "boat/offering",
+          "place": "Open water",
+          "label": "By boat",
+          "locator": "I · ruined fort and two winters",
+          "note": "When weather permits, Tai takes the boat out and offers the dead to the water. The account leaves his exact position open.",
+          "refs": [0]
+        }
+      ],
+      "major": true,
+      "stops": ["Water’s edge", "Open water"],
+      "refs": [0]
+    }
+  ]
+}
