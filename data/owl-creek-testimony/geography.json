@@ -1,0 +1,386 @@
+{
+  "chart": "diagram",
+  "note": "Read in the order Bierce tells the story. Part II goes back to an earlier visit. A solid line can follow a thought or sensation that the text gives Farquhar. The broken lines mark his conclusions about the rope and the night. Only the narrator places his body in the last sentence.",
+  "sources": ["https://www.gutenberg.org/cache/epub/375/pg375.txt", "https://www.gutenberg.org/cache/epub/13334/pg13334.txt"],
+  "archetype": "testimony",
+  "kicker": "Ambrose Bierce · Owl Creek",
+  "subtitle": "Three voices at the bridge and gate",
+  "edition": "Project Gutenberg 375 and 13334",
+  "spec": {
+    "title": "Who saw the rope break?",
+    "work": "An Occurrence at Owl Creek Bridge",
+    "colophon": "The rider reports an order. Farquhar imagines an escape. The narrator gives the last word. Line numbers follow Gutenberg 375 unless marked 13334.",
+    "propositions": [
+      {
+        "id": "freedom",
+        "key": "freedom",
+        "label": "Which comes first?",
+        "summary": "The order of hands and water changes.",
+        "locator": "I · 128–133 and III · 222–251",
+        "refs": [0],
+        "evidence": "primary"
+      },
+      {
+        "id": "warning",
+        "key": "warning",
+        "label": "Why guard the bridge?",
+        "summary": "The visitor reports an order at the gate.",
+        "locator": "II · 162–197",
+        "refs": [0],
+        "evidence": "primary"
+      },
+      {
+        "id": "homecoming",
+        "key": "homecoming",
+        "label": "Where does he end?",
+        "summary": "The walk and the timbers compete.",
+        "locator": "III · 394–409",
+        "refs": [0],
+        "evidence": "primary"
+      }
+    ],
+    "carriers": [
+      {
+        "id": "plan",
+        "label": "First the hands",
+        "medium": "A private thought",
+        "contentKey": "freedom",
+        "evidence": "primary",
+        "locator": "I · 128–133",
+        "note": "The wish begins with a condition. To spring into the water Farquhar would first loose his wrists and remove the noose.",
+        "refs": [0]
+      },
+      {
+        "id": "order",
+        "label": "A posted order",
+        "medium": "The rider’s account",
+        "contentKey": "warning",
+        "evidence": "primary",
+        "locator": "II · 162–174",
+        "note": "The rider says he has seen a written order. We hear it through him. Farquhar never sees a copy in this conversation.",
+        "refs": [0]
+      },
+      {
+        "id": "identity",
+        "label": "The return north",
+        "medium": "The narrator’s aside",
+        "contentKey": "warning",
+        "evidence": "primary",
+        "locator": "II · 194–197",
+        "note": "The rider in gray passes the plantation again an hour later. Only then does the narrator name his allegiance.",
+        "refs": [0]
+      },
+      {
+        "id": "water",
+        "label": "First the water",
+        "medium": "Farquhar’s sensations",
+        "contentKey": "freedom",
+        "evidence": "primary",
+        "locator": "III · 217–251",
+        "note": "The sound of a splash and the loss of light persuade him he is under water. He watches his hands work loose afterwards.",
+        "refs": [0]
+      },
+      {
+        "id": "walk",
+        "label": "A morning at home",
+        "medium": "The present tense",
+        "contentKey": "homecoming",
+        "evidence": "primary",
+        "locator": "III · 394–406 · 13334, III · 702–714",
+        "note": "A change of tense brings the gate into view. He thinks he has walked all night. He reaches for his wife and the light goes out.",
+        "refs": [0, 1]
+      },
+      {
+        "id": "timbers",
+        "label": "Below the bridge",
+        "medium": "The final sentence",
+        "contentKey": "homecoming",
+        "evidence": "primary",
+        "locator": "III · 408–409 · 13334, III · 716–717",
+        "note": "In both texts the verb returns to the past. We last see his body hanging from the bridge.",
+        "refs": [0, 1]
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "rider",
+        "name": "Rider in gray",
+        "locator": "I · 105–109 and II · 162–197",
+        "note": "He offers news at the gate. He recalls wood at a pier after a winter flood. Nothing identifies it with the piece floating free in Part I, lines 105–109.",
+        "refs": [0]
+      },
+      {
+        "id": "peyton",
+        "name": "Farquhar",
+        "locator": "I · 111–133 and III · 205–406",
+        "note": "What this slaveholding planter imagines on the bridge prefigures what he later believes he experiences. Part II, lines 145–160, supplies his name and politics.",
+        "refs": [0]
+      },
+      {
+        "id": "voice",
+        "name": "Narrator",
+        "locator": "II · 194–197 and III · 408–409",
+        "note": "Twice the narrator lets us know more than Farquhar seems to know. The rider belongs to the Federal army. The body remains at the bridge.",
+        "refs": [0]
+      }
+    ],
+    "actions": [
+      {
+        "id": "wish",
+        "order": 1,
+        "actor": "Farquhar",
+        "kind": "act",
+        "carrier": "plan",
+        "claim": "He imagines freeing his hands, then diving into the creek.",
+        "locator": "I · 128–133",
+        "evidence": "primary",
+        "refs": [0]
+      },
+      {
+        "id": "read-order",
+        "order": 2,
+        "actor": "Rider in gray",
+        "kind": "report",
+        "carrier": "order",
+        "claim": "He says the order threatens civilians who interfere with the railway.",
+        "locator": "II · 169–174",
+        "evidence": "primary",
+        "refs": [0],
+        "recipient": "Farquhar"
+      },
+      {
+        "id": "ask",
+        "order": 3,
+        "actor": "Farquhar",
+        "kind": "act",
+        "carrier": "order",
+        "claim": "He asks what a civilian could do if he got past the guard.",
+        "locator": "II · 185–187",
+        "evidence": "primary",
+        "refs": [0],
+        "recipient": "Rider in gray"
+      },
+      {
+        "id": "scout",
+        "order": 4,
+        "actor": "Narrator",
+        "kind": "report",
+        "carrier": "identity",
+        "claim": "The rider is a Federal scout. The reader learns this after he leaves.",
+        "locator": "II · 194–197",
+        "evidence": "primary",
+        "refs": [0]
+      },
+      {
+        "id": "splash",
+        "order": 5,
+        "actor": "Farquhar",
+        "kind": "hear",
+        "carrier": "water",
+        "claim": "After a swinging sensation he hears a splash.",
+        "locator": "III · 217–222",
+        "evidence": "primary",
+        "refs": [0]
+      },
+      {
+        "id": "broken",
+        "order": 6,
+        "actor": "Farquhar",
+        "kind": "act",
+        "carrier": "water",
+        "claim": "He concludes that the rope broke and he fell into the stream.",
+        "locator": "III · 222–230",
+        "evidence": "disputed",
+        "refs": [0],
+        "transmission": "hearsay"
+      },
+      {
+        "id": "hands",
+        "order": 7,
+        "actor": "Farquhar",
+        "kind": "act",
+        "carrier": "water",
+        "claim": "He watches his hands come free and tear the noose away under water.",
+        "locator": "III · 235–251",
+        "evidence": "primary",
+        "refs": [0]
+      },
+      {
+        "id": "gap",
+        "order": 8,
+        "actor": "Farquhar",
+        "kind": "act",
+        "carrier": "walk",
+        "claim": "He takes the morning light at his gate to mean a whole night of walking.",
+        "locator": "III · 394–398",
+        "evidence": "inferred",
+        "refs": [0],
+        "transmission": "hearsay"
+      },
+      {
+        "id": "embrace",
+        "order": 9,
+        "actor": "Farquhar",
+        "kind": "act",
+        "carrier": "walk",
+        "claim": "He reaches towards his wife. A blow falls before he can embrace her.",
+        "locator": "III · 398–406 · 13334, III · 706–714",
+        "evidence": "primary",
+        "refs": [0, 1]
+      },
+      {
+        "id": "end",
+        "order": 10,
+        "actor": "Narrator",
+        "kind": "report",
+        "carrier": "timbers",
+        "claim": "Farquhar is dead. His body swings beneath the bridge.",
+        "locator": "III · 408–409 · 13334, III · 716–717",
+        "evidence": "primary",
+        "refs": [0, 1]
+      }
+    ],
+    "attributions": [
+      {
+        "id": "civilian",
+        "label": "Did he set a fire?",
+        "carrier": "order",
+        "status": "excluded",
+        "locator": "II · 185–197",
+        "note": "The rider describes wood that would burn. The story skips the trip to the bridge and the arrest.",
+        "refs": [0]
+      },
+      {
+        "id": "reversal",
+        "label": "The order reverses",
+        "carrier": "water",
+        "status": "attested",
+        "locator": "I · 128–133 and III · 235–251",
+        "note": "Free hands make the dive possible in his wish. In the apparent escape the water lifts his hands.",
+        "refs": [0]
+      },
+      {
+        "id": "night",
+        "label": "A night on the road?",
+        "carrier": "walk",
+        "status": "inferred",
+        "locator": "III · 386–398",
+        "note": "The road fades underfoot. The next scene begins at the gate. No one follows him there.",
+        "refs": [0]
+      },
+      {
+        "id": "rope",
+        "label": "Did the rope break?",
+        "carrier": "timbers",
+        "status": "disputed",
+        "locator": "III · 222–230, 408–409",
+        "note": "Farquhar is sure it snapped. The narrator leaves his body swinging under the timbers.",
+        "refs": [0]
+      }
+    ]
+  },
+  "dynamic": {
+    "defaultMode": "all",
+    "clickAction": "trace",
+    "presets": [
+      {
+        "id": "wishes",
+        "label": "Farquhar’s account",
+        "lens": "peyton",
+        "mode": "all",
+        "note": "Follow the jump he imagines and the splash he hears."
+      },
+      {
+        "id": "doubts",
+        "label": "Breaks in the escape",
+        "lens": "peyton",
+        "mode": "disputed-highlight",
+        "note": "Test the broken rope and the missing night."
+      },
+      {
+        "id": "ending",
+        "label": "The narrator speaks",
+        "lens": "voice",
+        "mode": "firsthand-only",
+        "note": "Compare the revelation about the rider with the last sentence."
+      }
+    ],
+    "modes": [
+      { "id": "all", "label": "All accounts" },
+      { "id": "firsthand-only", "label": "Direct accounts" },
+      { "id": "disputed-highlight", "label": "Doubts and gaps" }
+    ],
+    "scrubber": {
+      "kind": "stage",
+      "label": "Order of telling",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "nullable": true,
+      "nullLabel": "The whole story",
+      "playable": true,
+      "stops": [
+        {
+          "id": "wish",
+          "value": 0,
+          "label": "1 · Farquhar",
+          "detail": "I · 128–133 · He imagines freeing his hands, then diving into the creek."
+        },
+        {
+          "id": "read-order",
+          "value": 1,
+          "label": "2 · Rider in gray",
+          "detail": "II · 169–174 · He says the order threatens civilians who interfere with the railway."
+        },
+        {
+          "id": "ask",
+          "value": 2,
+          "label": "3 · Farquhar",
+          "detail": "II · 185–187 · He asks what a civilian could do if he got past the guard."
+        },
+        {
+          "id": "scout",
+          "value": 3,
+          "label": "4 · Narrator",
+          "detail": "II · 194–197 · The rider is a Federal scout. The reader learns this after he leaves."
+        },
+        {
+          "id": "splash",
+          "value": 4,
+          "label": "5 · Farquhar",
+          "detail": "III · 217–222 · After a swinging sensation he hears a splash."
+        },
+        {
+          "id": "broken",
+          "value": 5,
+          "label": "6 · Farquhar",
+          "detail": "III · 222–230 · He concludes that the rope broke and he fell into the stream."
+        },
+        {
+          "id": "hands",
+          "value": 6,
+          "label": "7 · Farquhar",
+          "detail": "III · 235–251 · He watches his hands come free and tear the noose away under water."
+        },
+        {
+          "id": "gap",
+          "value": 7,
+          "label": "8 · Farquhar",
+          "detail": "III · 394–398 · He takes the morning light at his gate to mean a whole night of walking."
+        },
+        {
+          "id": "embrace",
+          "value": 8,
+          "label": "9 · Farquhar",
+          "detail": "III · 398–406 · 13334, III · 706–714 · He reaches towards his wife. A blow falls before he can embrace her."
+        },
+        {
+          "id": "end",
+          "value": 9,
+          "label": "10 · Narrator",
+          "detail": "III · 408–409 · 13334, III · 716–717 · Farquhar is dead. His body swings beneath the bridge."
+        }
+      ]
+    }
+  }
+}
