@@ -1,0 +1,333 @@
+{
+  "chart": "timeline",
+  "note": "Read to the right through the last part of the extract. Each dip returns to a time before the watch. In the hills Luth once led two men home. On this island he cannot call even one back.",
+  "sources": ["https://brightweavings.com/arbonne-2/"],
+  "archetype": "warp",
+  "cartouche": [290, 36],
+  "calendar": "The watch in chapter 1",
+  "chronology": {
+    "basis": "Chapter 1, paragraphs 33–49, returns from the plateau to last summer, then to Luth’s upbringing and the earlier prayer at sea. Read right for the telling and up for the sequence of events.",
+    "uncertainty": "Spacing shows order only. Hirnan’s grip and the prayer share a recollection. The passage gives no interval between them and no way to match the watch to a particular exchange in the garden.",
+    "travel": "Follow Vanne down the rope. Luth stays above to check the knot, then enters the forest with the priestesses.",
+    "refs": [0]
+  },
+  "tracks": [
+    { "id": "watch", "label": "Luth’s watch", "kind": "personal", "tint": "#376c67" }
+  ],
+  "axis": {
+    "label": "Chapter 1",
+    "ticks": [
+      { "t": 1, "label": "¶33", "major": true },
+      { "t": 3, "label": "¶35", "major": true },
+      { "t": 5, "label": "¶37", "major": true },
+      { "t": 7, "label": "¶40", "major": true },
+      { "t": 9, "label": "¶42", "major": true },
+      { "t": 12, "label": "¶45", "major": true },
+      { "t": 15, "label": "¶49", "major": true }
+    ]
+  },
+  "warp": {
+    "mode": "narrative",
+    "readingScale": {
+      "unit": "passage",
+      "segments": [
+        { "id": "passage", "t0": 0, "t1": 16, "weight": 1, "mode": "linear" }
+      ],
+      "xLeft": 160,
+      "xRight": 1368
+    },
+    "storyScale": {
+      "unit": "moment",
+      "segments": [
+        { "id": "moment", "t0": 0, "t1": 15, "weight": 1, "mode": "linear" }
+      ],
+      "yTop": 118,
+      "yBottom": 862
+    },
+    "storyLabel": "Luth’s past and present",
+    "storyTicks": [
+      { "t": 1, "label": "Childhood", "major": true },
+      { "t": 2, "label": "Last summer", "major": true },
+      { "t": 3, "label": "At sea", "major": true },
+      { "t": 5, "label": "On watch", "major": true },
+      { "t": 8, "label": "The signal", "major": true },
+      { "t": 11, "label": "The attempt", "major": true },
+      { "t": 14, "label": "The forest", "major": true }
+    ]
+  },
+  "events": [
+    {
+      "id": "night",
+      "name": "Forest noises",
+      "t": 4,
+      "order": 1,
+      "readingOrder": 1,
+      "track": "watch",
+      "date": "¶33–34",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶33–34",
+      "refs": [0],
+      "note": "At the change of viewpoint the noises in the wood keep startling Luth.",
+      "narrativeRole": "main",
+      "major": false
+    },
+    {
+      "id": "alone",
+      "name": "Left alone",
+      "t": 5,
+      "order": 2,
+      "readingOrder": 2,
+      "track": "watch",
+      "date": "¶33–34",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶33–34",
+      "refs": [0],
+      "note": "Vanne keeps going to check the sailboat and listen in the forest. Luth has to stand watch alone.",
+      "narrativeRole": "main",
+      "major": false
+    },
+    {
+      "id": "baude",
+      "name": "Above Castle Baude",
+      "t": 2,
+      "order": 3,
+      "readingOrder": 3,
+      "track": "watch",
+      "date": "¶35",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶35",
+      "refs": [0],
+      "note": "Last summer he brought Hirnan and Giresse safely back down the slopes in a storm. Luth remembers leading the very men who might think him a coward.",
+      "narrativeRole": "flashback",
+      "major": true
+    },
+    {
+      "id": "return",
+      "name": "Vanne returns",
+      "t": 6,
+      "order": 4,
+      "readingOrder": 4,
+      "track": "watch",
+      "date": "¶36–37",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶36–37",
+      "refs": [0],
+      "note": "Luth starts at a sound. It is only his partner returning from the trees. Their orders forbid conversation.",
+      "narrativeRole": "main",
+      "major": false
+    },
+    {
+      "id": "eight",
+      "name": "Eight trespassers",
+      "t": 7,
+      "order": 5,
+      "readingOrder": 5,
+      "track": "watch",
+      "date": "¶37",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶37",
+      "refs": [0],
+      "note": "He counts all eight of them on Rian’s holy ground. For Luth the danger lies in coming here without proper consecration.",
+      "narrativeRole": "main",
+      "major": false
+    },
+    {
+      "id": "home",
+      "name": "His grandmother",
+      "t": 1,
+      "order": 6,
+      "readingOrder": 6,
+      "track": "watch",
+      "date": "¶38–39",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶38–39",
+      "refs": [0],
+      "note": "The woman who raised Luth worshipped Rian and Corannos. Her teaching helps explain his particular terror of this island.",
+      "narrativeRole": "flashback",
+      "major": true
+    },
+    {
+      "id": "prayer",
+      "name": "Prayer at sea",
+      "t": 3,
+      "order": 7,
+      "readingOrder": 7,
+      "track": "watch",
+      "date": "¶40",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶40",
+      "refs": [0],
+      "note": "He meant his thanks for Rian. He had no idea how far even a murmur would travel over the water.",
+      "narrativeRole": "flashback",
+      "major": true
+    },
+    {
+      "id": "grip",
+      "name": "Hirnan’s grip",
+      "t": 3,
+      "order": 8,
+      "readingOrder": 8,
+      "track": "watch",
+      "date": "¶40–41",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶40–41",
+      "refs": [0],
+      "note": "The pain of Hirnan’s grip belongs to the same recollection. Luth tries to work himself up to indignation.",
+      "narrativeRole": "flashback",
+      "major": false
+    },
+    {
+      "id": "pact",
+      "name": "The agreement",
+      "t": 8,
+      "order": 9,
+      "readingOrder": 9,
+      "track": "watch",
+      "date": "¶42–45",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶42–45",
+      "refs": [0],
+      "note": "Vanne reminds him that either man can whistle like a corfe to summon the other.",
+      "narrativeRole": "main",
+      "major": false
+    },
+    {
+      "id": "descent",
+      "name": "Down the rope",
+      "t": 9,
+      "order": 10,
+      "readingOrder": 10,
+      "track": "watch",
+      "date": "¶42–45",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶42–45",
+      "refs": [0],
+      "note": "Luth watches the rope slacken as Vanne reaches the rocks.",
+      "narrativeRole": "main",
+      "major": false
+    },
+    {
+      "id": "knot",
+      "name": "A sound knot",
+      "t": 10,
+      "order": 11,
+      "readingOrder": 11,
+      "track": "watch",
+      "date": "¶42–45",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶42–45",
+      "refs": [0],
+      "note": "He knows enough to test the knot at the tree. He straightens and steps back into someone.",
+      "narrativeRole": "main",
+      "major": false
+    },
+    {
+      "id": "whistle",
+      "name": "Silent whistle",
+      "t": 11,
+      "order": 12,
+      "readingOrder": 12,
+      "track": "watch",
+      "date": "¶42–45",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶42–45",
+      "refs": [0],
+      "note": "He tries to give the agreed signal. His lips are too dry to make a sound.",
+      "narrativeRole": "main",
+      "major": true
+    },
+    {
+      "id": "blade",
+      "name": "A second silence",
+      "t": 12,
+      "order": 13,
+      "readingOrder": 13,
+      "track": "watch",
+      "date": "¶45–46",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶45–46",
+      "refs": [0],
+      "note": "He opens his mouth to scream. A blade at his throat stops him.",
+      "narrativeRole": "main",
+      "major": false
+    },
+    {
+      "id": "order",
+      "name": "A voice in a mask",
+      "t": 13,
+      "order": 14,
+      "readingOrder": 14,
+      "track": "watch",
+      "date": "¶46–49",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶46–49",
+      "refs": [0],
+      "note": "The priestess in the wolf mask speaks. The reply Luth longs to make stays in his head.",
+      "narrativeRole": "main",
+      "major": false
+    },
+    {
+      "id": "forest",
+      "name": "Into the forest",
+      "t": 14,
+      "order": 15,
+      "readingOrder": 15,
+      "track": "watch",
+      "date": "¶46–49",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶46–49",
+      "refs": [0],
+      "note": "The priestess gestures. Luth moves among the masked figures and loses sight of the moon.",
+      "narrativeRole": "main",
+      "major": true
+    }
+  ],
+  "links": [
+    {
+      "from": "alone",
+      "to": "baude",
+      "label": "Last summer",
+      "kind": "retrograde",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶33–35",
+      "refs": [0],
+      "note": "The noises seem to accuse him of cowardice. He remembers the rescue above Castle Baude."
+    },
+    {
+      "from": "eight",
+      "to": "home",
+      "label": "His upbringing",
+      "kind": "retrograde",
+      "books": ["A Song for Arbonne"],
+      "locator": "Chapter 1 · ¶37–39",
+      "refs": [0],
+      "note": "His thoughts turn from the trespass to the beliefs he grew up with."
+    }
+  ],
+  "annotations": [
+    {
+      "at": [258, 186],
+      "width": 320,
+      "title": "Who led whom?",
+      "text": "Blaise has made up his mind about Luth. At Castle Baude it was Luth who brought Hirnan and Giresse back to safety."
+    },
+    {
+      "at": [680, 174],
+      "width": 320,
+      "title": "Why the forest frightens him",
+      "text": "A man at home on a crag in a storm finds the sounds of this sacred wood almost unbearable."
+    },
+    {
+      "at": [1040, 623],
+      "width": 330,
+      "title": "How far a murmur carries",
+      "text": "Only now do we hear about the prayer. Luth meant to thank Rian, and even the memory of Hirnan’s grip still hurts."
+    },
+    {
+      "at": [1040, 480],
+      "width": 335,
+      "title": "Two attempts to give warning",
+      "text": "The first attempt to make a sound fails on its own. The priestess stops the scream that might have followed."
+    }
+  ]
+}

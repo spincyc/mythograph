@@ -1,0 +1,265 @@
+{
+  "chart": "genealogy",
+  "note": "Follow Bertran’s two lines. Aelis names him as a father. Rosala asks him to stand godfather. Janeen Webb reads the second declaration as a way of keeping a child safe.",
+  "sources": ["https://brightweavings.com/webbarbonne/"],
+  "cartouche": [700, 47],
+  "houses": [
+    { "id": "miravel", "name": "Miravel", "color": "#32556b" },
+    { "id": "talair", "name": "Talair", "color": "#973b35" },
+    { "id": "garsenc", "name": "Garsenc", "color": "#40644c" },
+    { "id": "arbonne", "name": "Arbonne", "color": "#966427" }
+  ],
+  "nodes": [
+    {
+      "id": "urte",
+      "name": "Urte",
+      "epithet": "Hears the claim",
+      "house": "miravel",
+      "w": 144,
+      "h": 65,
+      "size": 17,
+      "locator": "Janeen Webb · Post-Romantic Romance · Bertran’s search",
+      "refs": [0],
+      "note": "Urte keeps the boy’s fate to himself. Webb sees that silence as a guarantee of his own safety.",
+      "at": [114, 255],
+      "generation": 0
+    },
+    {
+      "id": "aelis",
+      "name": "Aelis",
+      "epithet": "Names a father",
+      "house": "miravel",
+      "w": 144,
+      "h": 65,
+      "size": 17,
+      "locator": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed",
+      "refs": [0],
+      "note": "Aelis tells Urte that Bertran fathered the son she has just borne.",
+      "at": [343, 255],
+      "generation": 0
+    },
+    {
+      "id": "bertran",
+      "name": "Bertran",
+      "epithet": "Two roles",
+      "house": "talair",
+      "w": 161,
+      "h": 65,
+      "size": 18,
+      "locator": "Janeen Webb · Post-Romantic Romance · the two boys",
+      "refs": [0],
+      "note": "Aelis names him as the father of her son. Rosala names him as a godparent to hers.",
+      "solid": true,
+      "major": true,
+      "at": [580.5, 255],
+      "generation": 0
+    },
+    {
+      "id": "rosala",
+      "name": "Rosala",
+      "epithet": "Chooses allies",
+      "house": "garsenc",
+      "w": 144,
+      "h": 65,
+      "size": 17,
+      "locator": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne",
+      "refs": [0],
+      "note": "Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert.",
+      "at": [818, 255],
+      "generation": 0
+    },
+    {
+      "id": "ranald",
+      "name": "Ranald",
+      "epithet": "Her husband",
+      "house": "garsenc",
+      "w": 144,
+      "h": 65,
+      "size": 17,
+      "locator": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc",
+      "refs": [0],
+      "note": "Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child.",
+      "at": [1027, 255],
+      "generation": 0
+    },
+    {
+      "id": "blaise",
+      "name": "Blaise",
+      "epithet": "His brother",
+      "house": "garsenc",
+      "w": 144,
+      "h": 65,
+      "size": 17,
+      "locator": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc",
+      "refs": [0],
+      "note": "Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child.",
+      "at": [1256, 255],
+      "generation": 0
+    },
+    {
+      "id": "first",
+      "name": "Aelis’s son",
+      "epithet": "Bertran searches",
+      "house": "miravel",
+      "w": 212,
+      "h": 85,
+      "size": 18,
+      "locator": "Janeen Webb · Post-Romantic Romance · Aelis’s declaration and Bertran’s search",
+      "refs": [0],
+      "note": "In Webb’s account his mother names Bertran as his father. Urte withholds what became of the boy.",
+      "major": true,
+      "solid": true,
+      "at": [461.8, 552],
+      "generation": 1
+    },
+    {
+      "id": "second",
+      "name": "Rosala’s son",
+      "epithet": "Two godparents",
+      "house": "garsenc",
+      "w": 212,
+      "h": 85,
+      "size": 18,
+      "locator": "Janeen Webb · Post-Romantic Romance · Rosala’s son and the heir to Garsenc",
+      "refs": [0],
+      "note": "Webb attributes paternity to Blaise. Rosala calls on Signe and Bertran to protect her child by naming them godparents.",
+      "major": true,
+      "solid": true,
+      "at": [884.8, 552],
+      "generation": 1
+    },
+    {
+      "id": "signe",
+      "name": "Signe",
+      "epithet": "Countess of Arbonne",
+      "house": "arbonne",
+      "w": 197,
+      "h": 65,
+      "size": 17,
+      "locator": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne",
+      "refs": [0],
+      "note": "Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert.",
+      "at": [884.8, 774]
+    }
+  ],
+  "edges": [
+    {
+      "from": "aelis",
+      "to": "urte",
+      "kind": "bond",
+      "label": "Tells",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed [1] · Aelis tells Urte that Bertran fathered the son she has just borne."
+    },
+    {
+      "from": "aelis",
+      "to": "first",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed [1] · Aelis tells Urte that Bertran fathered the son she has just borne.",
+      "curve": 25
+    },
+    {
+      "from": "bertran",
+      "to": "first",
+      "kind": "secret-parent",
+      "label": "Named father",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · Aelis’s deathbed [1] · Aelis tells Urte that Bertran fathered the son she has just borne.",
+      "curve": -25,
+      "certainty": "disputed"
+    },
+    {
+      "from": "bertran",
+      "to": "second",
+      "kind": "bond",
+      "label": "Godfather",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne [1] · Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert."
+    },
+    {
+      "from": "rosala",
+      "to": "second",
+      "kind": "parent",
+      "label": "Mother",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne [1] · Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert.",
+      "curve": 0
+    },
+    {
+      "from": "ranald",
+      "to": "blaise",
+      "kind": "kin",
+      "label": "Brothers",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc [1] · Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child."
+    },
+    {
+      "from": "blaise",
+      "to": "second",
+      "kind": "secret-parent",
+      "label": "Reported father",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc [1] · Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child.",
+      "certainty": "disputed"
+    },
+    {
+      "from": "signe",
+      "to": "second",
+      "kind": "bond",
+      "label": "Godmother",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne [1] · Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert."
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["rosala", "ranald"],
+      "kind": "marriage",
+      "label": "Marriage",
+      "pinLabel": true,
+      "note": "Janeen Webb · Post-Romantic Romance · the heir to Garsenc [1] · Webb names Ranald as Rosala’s husband and his younger brother Blaise as the father of her child.",
+      "at": [922.5, 255]
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "Two declarations",
+      "locator": "Janeen Webb · Post-Romantic Romance · the political fate of children",
+      "refs": [0],
+      "note": "Webb sets a private disclosure beside a public obligation. The same man appears in both.",
+      "marks": [
+        { "text": "Bertran’s two roles", "at": [700, 133], "size": 34, "italic": false },
+        { "text": "Who hears the claim?", "at": [205, 155], "size": 27, "italic": true },
+        { "text": "Who protects the heir?", "at": [1194, 155], "size": 27, "italic": true },
+        { "text": "Janeen Webb on the power of naming", "at": [700, 173], "size": 23, "italic": true }
+      ]
+    },
+    {
+      "name": "The search",
+      "locator": "Janeen Webb · Post-Romantic Romance · Bertran’s search",
+      "refs": [0],
+      "note": "Urte keeps the boy’s fate to himself. Webb sees that silence as a guarantee of his own safety.",
+      "marks": [
+        { "path": "M75 650 H673 M75 658 H673", "stroke": "trim", "weight": 1 },
+        { "text": "A father named", "at": [374, 716], "size": 30, "italic": false },
+        { "text": "Aelis tells Urte who fathered her child.", "at": [374, 757], "size": 22, "italic": true },
+        { "text": "Urte can keep Bertran searching", "at": [374, 787], "size": 22, "italic": true },
+        { "text": "by saying nothing of the boy’s fate.", "at": [374, 817], "size": 22, "italic": true }
+      ]
+    },
+    {
+      "name": "The promise of protection",
+      "locator": "Janeen Webb · Post-Romantic Romance · the birth in Arbonne",
+      "refs": [0],
+      "note": "Rosala makes Countess Signe and Bertran godparents. Webb reads that choice as a means of securing their protection against Galbert.",
+      "marks": [
+        { "text": "A promise", "at": [1195, 705], "size": 27, "italic": false },
+        { "text": "Rosala’s choice binds", "at": [1195, 747], "size": 22, "italic": true },
+        { "text": "two powerful people", "at": [1195, 777], "size": 22, "italic": true },
+        { "text": "to her son’s defence.", "at": [1195, 807], "size": 22, "italic": true }
+      ]
+    }
+  ]
+}

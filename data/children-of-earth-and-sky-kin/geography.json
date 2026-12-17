@@ -1,0 +1,234 @@
+{
+  "chart": "genealogy",
+  "note": "Read the family down the middle. The two outer lines leave the same grandfather. The one on the left carries a voice to Danica. The one on the right carries a name to her younger brother. Open the younger Neven for the later identification in Allbery’s review.",
+  "sources": [
+    "https://www.fantasybookcafe.com/2016/03/excerpt-children-of-earth-and-sky-by-guy-gavriel-kay/",
+    "https://www.eyrie.org/~eagle/reviews/books/0-698-18327-4.html"
+  ],
+  "cartouche": [700, 59],
+  "subtitle": "Who speaks in the boat?",
+  "houses": [
+    { "id": "voice", "name": "The private conversation", "color": "#295e6b" }
+  ],
+  "nodes": [
+    {
+      "id": "elder",
+      "name": "Neven the elder",
+      "epithet": "Danica’s zadek",
+      "size": 18,
+      "w": 206,
+      "h": 74,
+      "major": true,
+      "house": "voice",
+      "solid": true,
+      "locator": "Bay excerpt · pyre and first warning",
+      "note": "After the pyre Danica hears her dead grandfather ask what has happened. The voice that warns her about the wind belongs to him.",
+      "refs": [0],
+      "at": [700, 169],
+      "generation": 0
+    },
+    {
+      "id": "mother",
+      "name": "Danica’s mother",
+      "epithet": "Died in the plague",
+      "size": 18,
+      "w": 206,
+      "h": 74,
+      "major": true,
+      "locator": "Bay excerpt · first exchange about Obravic",
+      "note": "She reaches Senjan with her daughter and her own father. Last summer the plague took her too. Danica hears only him.",
+      "refs": [0],
+      "at": [550, 471],
+      "generation": 1
+    },
+    {
+      "id": "vuk",
+      "name": "Vuk Gradek",
+      "epithet": "Died at Antunic",
+      "size": 18,
+      "w": 206,
+      "h": 74,
+      "major": true,
+      "locator": "Bay excerpt · Antunic and the two sons of Vuk Gradek",
+      "refs": [0],
+      "note": "Danica’s father was a fighter. In Senjan his reputation weighs against his daughter when she asks to raid.",
+      "at": [850, 471],
+      "generation": 1
+    },
+    {
+      "id": "danica",
+      "name": "Danica Gradek",
+      "epithet": "Hears her grandfather",
+      "size": 18,
+      "w": 206,
+      "h": 74,
+      "major": true,
+      "house": "voice",
+      "solid": true,
+      "locator": "Bay excerpt · first warning, just after Tico at the prow",
+      "note": "The elder Neven notices the wind first. He borrows Danica’s senses. She becomes aware of the change as his warning reaches her in thought.",
+      "refs": [0],
+      "at": [379, 756],
+      "generation": 2
+    },
+    {
+      "id": "brother",
+      "name": "Older brother",
+      "epithet": "Died with his father",
+      "size": 18,
+      "w": 206,
+      "h": 74,
+      "major": true,
+      "locator": "Bay excerpt · the pyre and the flight at ten",
+      "note": "After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy.",
+      "refs": [0],
+      "at": [700, 756],
+      "generation": 2
+    },
+    {
+      "id": "younger",
+      "name": "Neven the younger",
+      "epithet": "Taken at Antunic",
+      "size": 18,
+      "w": 206,
+      "h": 74,
+      "major": true,
+      "locator": "Bay excerpt · raid and namesake · Allbery’s review, final viewpoint character",
+      "refs": [0, 1],
+      "note": "The raiders abduct Danica’s little brother. The people of Senjan speculate about his fate. Russ Allbery’s review identifies him later as Damaz.",
+      "at": [1021, 756],
+      "generation": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "elder",
+      "to": "mother",
+      "kind": "parent",
+      "note": "Bay excerpt · the name zadek, after the wind warning · Neven is her father. [1]"
+    },
+    {
+      "from": "mother",
+      "to": "danica",
+      "kind": "parent",
+      "via": [[550,541], [700,561], [700,610], [379,654]],
+      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+    },
+    {
+      "from": "mother",
+      "to": "brother",
+      "kind": "parent",
+      "via": [[550,541], [700,561], [700,610]],
+      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+    },
+    {
+      "from": "mother",
+      "to": "younger",
+      "kind": "parent",
+      "via": [[550,541], [700,561], [700,610], [1021,654]],
+      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+    },
+    {
+      "from": "vuk",
+      "to": "danica",
+      "kind": "parent",
+      "via": [[850,541], [700,561], [700,610], [379,654]],
+      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+    },
+    {
+      "from": "vuk",
+      "to": "brother",
+      "kind": "parent",
+      "via": [[850,541], [700,561], [700,610]],
+      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+    },
+    {
+      "from": "vuk",
+      "to": "younger",
+      "kind": "parent",
+      "via": [[850,541], [700,561], [700,610], [1021,654]],
+      "note": "Bay excerpt · Antunic and the two sons of Vuk Gradek · After the raid Danica escapes to Senjan with her mother and maternal grandfather. Her father and older brother die. The raiders carry off the younger boy. [1]"
+    },
+    {
+      "from": "elder",
+      "to": "danica",
+      "kind": "bond",
+      "via": [[145,169], [145,756]],
+      "label": "He speaks to her",
+      "dotted": false,
+      "note": "Bay excerpt · first warning, just after Tico at the prow · The elder Neven notices the wind first. He borrows Danica’s senses. She becomes aware of the change as his warning reaches her in thought. [1]"
+    },
+    {
+      "from": "elder",
+      "to": "younger",
+      "kind": "bond",
+      "via": [[1255,169], [1255,756]],
+      "label": "He gives his name",
+      "dotted": true,
+      "note": "Bay excerpt · the name zadek, after the wind warning · Neven’s daughter tells Danica the family word for grandfather. The elder Neven also gives his name to the younger boy. [1]"
+    }
+  ],
+  "vignettes": [
+    {
+      "name": "The voice",
+      "locator": "Bay excerpt · first warning, just after Tico at the prow",
+      "note": "The elder Neven notices the wind first. He borrows Danica’s senses. She becomes aware of the change as his warning reaches her in thought.",
+      "refs": [0],
+      "marks": [
+        { "text": "The voice", "at": [344, 94], "size": 34, "italic": false, "fill": "pen" },
+        { "text": "To the granddaughter", "at": [344, 131], "size": 24, "italic": true, "fill": "pen" },
+        {
+          "path": "M291 325L295.8 322.3L302.6 318.3L310.3 314.6L317.5 313L324.1 314.3L330.8 317.5L337.4 321.4L344 325L350.6 328.6L357.3 332.5L363.9 335.7L370.5 337L377.7 335.4L385.4 331.8L392.2 327.7L397 325",
+          "stroke": "trim",
+          "weight": 3
+        },
+        {
+          "path": "M276 350L280.6 347.3L287.2 343.2L294.8 338.9L302.7 335.4L310 334L316.8 335.2L323.6 338.1L330.4 342.1L337.2 346.3L344 350L350.8 353.7L357.6 357.9L364.4 361.9L371.2 364.8L378 366L385.3 364.6L393.2 361.1L400.8 356.8L407.4 352.7L412 350",
+          "stroke": "trim",
+          "weight": 3
+        },
+        {
+          "path": "M261 375L265.5 372.4L271.8 368.3L279.2 363.8L287.1 359.4L295.1 356.3L302.5 355L309.4 356L316.3 358.7L323.3 362.5L330.2 366.9L337.1 371.2L344 375L350.9 378.8L357.8 383.1L364.8 387.5L371.7 391.3L378.6 394L385.5 395L392.9 393.8L400.9 390.6L408.8 386.3L416.2 381.7L422.5 377.6L427 375",
+          "stroke": "trim",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "name": "The name",
+      "locator": "Bay excerpt · the name zadek, after the wind warning",
+      "note": "Neven’s daughter tells Danica the family word for grandfather. The elder Neven also gives his name to the younger boy.",
+      "refs": [0],
+      "marks": [
+        { "text": "The name", "at": [1056, 94], "size": 34, "italic": false, "fill": "pen" },
+        { "text": "To the grandson", "at": [1056, 131], "size": 24, "italic": true, "fill": "pen" },
+        { "path": "M1003 325L1029.5 313L1056 325L1082.5 313L1109 325", "stroke": "trim", "weight": 3 },
+        { "path": "M988 350L1022 334L1056 350L1090 334L1124 350", "stroke": "trim", "weight": 3 },
+        { "path": "M973 375L1014.5 355L1056 375L1097.5 355L1139 375", "stroke": "trim", "weight": 3 }
+      ]
+    },
+    {
+      "name": "What Danica calls him",
+      "locator": "Bay excerpt · the name zadek, after the wind warning",
+      "note": "Neven’s daughter tells Danica the family word for grandfather. The elder Neven also gives his name to the younger boy.",
+      "refs": [0],
+      "marks": [
+        {
+          "text": "His daughter teaches Danica the word zadek.",
+          "at": [754, 380],
+          "size": 22,
+          "italic": true,
+          "fill": "pen"
+        },
+        {
+          "text": "Danica can answer one Neven. She can only remember the other.",
+          "at": [700, 853],
+          "size": 26,
+          "italic": true,
+          "fill": "pen"
+        },
+        { "path": "M345 884L1055 884", "stroke": "trim", "weight": 2 }
+      ]
+    }
+  ]
+}
