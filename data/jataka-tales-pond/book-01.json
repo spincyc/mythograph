@@ -1,0 +1,49 @@
+{
+  "title": "Jātaka Tales",
+  "sources": ["https://www.gutenberg.org/cache/epub/51880/pg51880.txt"],
+  "limits": "T. W. Rhys Davids, volume I (1880), translated from V. Fausböll’s Pāli edition. Lines count from the Gutenberg header. No. 20 explains the hollow stems at this pond as a miracle. The direction of the footprints is given. The tale leaves the makers of the prints, the depth and the shape of the bank unspecified.",
+  "routes": [
+    {
+      "name": "The monkey troop",
+      "major": true,
+      "refs": [0],
+      "stops": ["Forest", "Dry bank", "Forest"],
+      "visits": [
+        {
+          "id": "troop/leave",
+          "place": "Forest",
+          "label": "An unfamiliar pool",
+          "note": "The monkey king has taught the troop to consult him before trying unfamiliar water. The thirsty monkeys come upon a new pond.",
+          "locator": "No. 20 · L10437–10452",
+          "refs": [0],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=king" }
+          ]
+        },
+        {
+          "id": "troop/drink",
+          "place": "Dry bank",
+          "label": "A drink from the bank",
+          "note": "Footprints point only into the pond. The king makes the canes hollow and the seated troop drinks with him. Only the canes reach into the water.",
+          "locator": "No. 20 · L10459–10479, 10510–10521, 10536–10540",
+          "refs": [0],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=troop" }
+          ]
+        },
+        {
+          "id": "troop/home",
+          "place": "Forest",
+          "label": "All return",
+          "note": "The demon misses every monkey. The king and his followers return to the forest. The Teacher identifies the troop as the Buddha’s retinue.",
+          "locator": "No. 20 · L10542–10553",
+          "refs": [0],
+          "links": [
+            { "label": "Who was whom?", "hash": "#jataka-tales?item=troop-return" }
+          ]
+        }
+      ],
+      "note": "No. 20 · L10437–10463 and 10536–10544. The monkeys stop at the edge and drink through canes. The path to the forest is schematic."
+    }
+  ]
+}
