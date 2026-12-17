@@ -151,7 +151,7 @@ function coast() {
   ].forEach((why,i)=>passages.push({from:scenes[i].place,to:scenes[i+1].place,directed:true,break:why}));
   const route=(name,note,visits,refs=[0])=>({name,note,visits,stops:visits.map(v=>v.place),refs,major:true});
   const note="At Cerasus the narrator counts 8,600 under arms. Which passengers stood in the ranks? Read the two bars on the same scale. The figures illustrate the split in V.III and carry no numerical weight. Above, follow the coast west from Trapezus. The question marks leave both proposed sites open. Sea tracks are schematic.";
-  const limits="Dakyns, IV.VIII–VI.IV. The upper map uses a modern Natural Earth coast and Pleiades reference points, projected here under CC BY 4.0. T. Sinclair and David Braund supply Trapezus, both Cerasus candidates, Cotyora and Heraclea. C. Foss supplies Harmene and Calpe. The lower scenes compare I.VII and V.III outside the map scale. The ship, clothing and shields are imagined.";
+  const limits="Dakyns, IV.VIII–VI.IV. The upper map uses a modern Natural Earth coast and Pleiades reference points, projected here under CC BY 3.0. T. Sinclair and David Braund supply Trapezus, both Cerasus candidates, Cotyora and Heraclea. C. Foss supplies Harmene and Calpe. The lower scenes compare I.VII and V.III outside the map scale. The ship, clothing and shields are imagined.";
   return {
     name:"Who stood for review?",note,sources,anchors,passages,layout:"dense",
     geography:{chart:"land",climate:"none",compass:[1305,104],cartouche:[191,59],panels:{y:[480]},

@@ -225,7 +225,7 @@ function map() {
       "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/"],
     geography:{chart:"land",survey:true,climate:"none",panels:{x:[802]},compass:[104,114],cartouche:[190,795],
       scale:{...fit.scale,label:"100 km in Gaul"}},
-    note:"I.29 counts the Boii at departure. In I.28 the Aedui give them land. VII.9 names their Gergovia, and VII.17 says their grain runs out. The illustrated margin follows these passages without placing their town. Only the Arvernian Gergovia has a tentative position. The map uses Pleiades contributors’ representative points (CC BY 4.0), with Mont Beuvray for Bibracte, and modern Natural Earth shores and rivers. Bends join selected stages of VII.10–13 and VII.57–62 schematically. The figures and fields are imagined."};
+    note:"I.29 counts the Boii at departure. In I.28 the Aedui give them land. VII.9 names their Gergovia, and VII.17 says their grain runs out. The illustrated margin follows these passages without placing their town. Only the Arvernian Gergovia has a tentative position. The map uses Pleiades contributors’ representative points (CC BY 3.0), with Mont Beuvray for Bibracte, and modern Natural Earth shores and rivers. Bends join selected stages of VII.10–13 and VII.57–62 schematically. The figures and fields are imagined."};
 }
 
 // Read in the order of the clauses. In particular, the census paragraph
