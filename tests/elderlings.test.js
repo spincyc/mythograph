@@ -24,6 +24,9 @@ test("Dutiful inherits Verity’s crown and shares Fitz’s blood through the Sk
 
 test("all four Elderlings sheets clear visual review", () => {
   assert.deepEqual(worlds.map(w => w.id).sort(), ids);
-  const severe = ["Bare ground", "Small type", "Mostly estimates", "Crowded corner", "Nothing to read"];
-  assert.deepEqual(worlds.flatMap(review).filter(f => f.level === "must" || severe.includes(f.kind)), []);
+  const blocking = [
+    "Bare ground", "Small type", "Mostly estimates", "Crowded corner", "Nothing to read",
+    "Line through a card", "Crossing lines",
+  ];
+  assert.deepEqual(worlds.flatMap(review).filter(f => f.level === "must" || blocking.includes(f.kind)), []);
 });
