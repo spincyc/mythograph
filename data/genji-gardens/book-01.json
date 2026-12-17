@@ -1,0 +1,128 @@
+{
+  "title": "The Tale of Genji",
+  "sources": [
+    "https://kotenlibrary.jp/en/genji/21-otome/s17/",
+    "https://kotenlibrary.jp/en/genji/21-otome/s18/",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010201",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010202",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010205",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010207",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010502",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010503",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010206",
+    "https://www.genji-monogatari.com/en/volumes/volume_23/#23010301"
+  ],
+  "limits": "North is up. Chapter 21 fixes the quarters and their plantings. The pavilions, sizes, paths and colours are schematic. Solid flowers mark the meadow already in bloom in the eighth month. Open snowflakes mark the snow anticipated on the pines. The Akashi lady moves in during the tenth month.",
+  "routes": [
+    {
+      "name": "Leaves for a pine",
+      "tint": "#c48b3b",
+      "major": true,
+      "note": "Chapter 21 · In the ninth month a girl crosses the galleries and an arched bridge. Murasaki’s reply delights the empress.",
+      "visits": [
+        {
+          "id": "leaves/gift",
+          "place": "Autumn quarter",
+          "label": "Leaves in a box lid",
+          "locator": "Chapter 21 · Otome, scenes 17–18",
+          "refs": [0, 1],
+          "note": "In the eighth month the southwest meadow is already in flower. In the ninth the empress sends Murasaki a box lid full of leaves and flowers. Her poem teases the woman who prefers spring.",
+          "links": []
+        },
+        {
+          "id": "leaves/pine",
+          "place": "Spring quarter",
+          "label": "Murasaki’s answer",
+          "locator": "Chapter 21 · Otome, scene 18",
+          "refs": [1],
+          "note": "Murasaki makes a tiny landscape with rocks and moss. Her reply invokes the constant colour of a pine rooted in stone. The little pine is artificial.",
+          "links": []
+        },
+        {
+          "id": "leaves/return",
+          "place": "Autumn quarter",
+          "label": "Too quick for Genji?",
+          "locator": "Chapter 21 · Otome, scene 18",
+          "refs": [1],
+          "note": "The empress admires the speed of the reply. Only then do we hear Genji suggest that Murasaki wait to answer until spring blooms.",
+          "links": []
+        }
+      ],
+      "stops": ["Autumn quarter", "Spring quarter", "Autumn quarter"],
+      "refs": [0, 1]
+    },
+    {
+      "name": "The first call",
+      "tint": "#21554a",
+      "major": true,
+      "note": "Chapter 23 · The New Year message crosses the estate from Winter to Spring. This time Genji wants an immediate answer.",
+      "visits": [
+        {
+          "id": "call/pine",
+          "place": "Winter quarter",
+          "label": "The artificial branch",
+          "locator": "Chapter 21 · scenes 17–18 and chapter 23 · 23010201–02",
+          "refs": [0, 1, 2, 3],
+          "note": "The pines by the fence were planted for snow. The Akashi lady moves in after the other women. Her New Year pine carries a warbler and a request for her daughter’s voice.",
+          "links": [
+            { "label": "Read the exchange", "hash": "#genji?item=send" }
+          ]
+        },
+        {
+          "id": "call/reply",
+          "place": "Spring quarter",
+          "label": "The child answers",
+          "locator": "Chapter 21 · scene 17 and chapter 23 · 23010205–07",
+          "refs": [0, 4, 5],
+          "note": "Spring has its own pond and flowering trees. Here Genji brings writing materials to his daughter. Her verse remembers the pine’s roots.",
+          "links": [
+            { "label": "Read the exchange", "hash": "#genji?item=reply" }
+          ]
+        },
+        {
+          "id": "call/echo",
+          "place": "Winter quarter",
+          "label": "The old nest",
+          "locator": "Chapter 23 · 23010502–03",
+          "refs": [6, 7],
+          "note": "The mother reads the poem. Her own verse about the bird visiting its old nest will turn up among her private papers.",
+          "links": [
+            { "label": "Read the exchange", "hash": "#genji?item=echo" }
+          ]
+        }
+      ],
+      "stops": ["Winter quarter", "Spring quarter", "Winter quarter"],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "name": "Genji leaves Spring",
+      "tint": "#39485e",
+      "major": true,
+      "note": "Chapter 23 · After the child answers, Genji visits Hanachirusato. The short walk stops at Summer.",
+      "visits": [
+        {
+          "id": "visit/genji",
+          "place": "Spring quarter",
+          "label": "A father at New Year",
+          "locator": "Chapter 23 · 23010205–07",
+          "refs": [4, 8, 5],
+          "note": "Genji presses for a reply and remembers how long he has kept mother and child apart.",
+          "links": [
+            { "label": "Read the exchange", "hash": "#genji?item=prompt" }
+          ]
+        },
+        {
+          "id": "visit/summer",
+          "place": "Summer quarter",
+          "label": "A quiet garden",
+          "locator": "Chapter 21 · scene 17 and chapter 23 · 23010301",
+          "refs": [0, 9],
+          "note": "Shade and black bamboo cool Hanachirusato’s garden in summer. At New Year, when Genji visits, the garden is out of season.",
+          "links": []
+        }
+      ],
+      "stops": ["Spring quarter", "Summer quarter"],
+      "refs": [4, 8, 5, 0, 9]
+    }
+  ]
+}
