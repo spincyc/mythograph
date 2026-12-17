@@ -4,11 +4,18 @@ const path = require("node:path");
 const fs = require("node:fs");
 const { compile } = require("../tools/data");
 const { packets, blocking } = require("../tools/tasks");
+const { audit } = require("../tools/depth");
 const { merge, main } = require("../tools/merge-patches");
 
 test("group assignments cover the register and all views exactly once", () => {
   const model = compile();
-  const jobs = packets(model, [{ sheet: "urth", level: "look", kind: "Small type" }]);
+  const depth = audit(model);
+  assert.deepEqual(depth, require("../research/depth-audit.json"), "Refresh research/depth-audit.json after editing sheets");
+  const jobs = packets(model, [{ sheet: "urth", level: "look", kind: "Small type" }], depth);
+  assert.deepEqual(jobs.flatMap(j => j.depth.map(row => row.sheet).filter(Boolean)).sort(),
+    depth.sheets.filter(s => s.status !== "pass").map(s => s.sheet).sort());
+  assert.equal(jobs.flatMap(j => j.depth.filter(row => row.work)).length, depth.plates.length);
+  for (const job of jobs) assert.equal(job.waves.includes("depth"), !!job.depth.length);
   assert.equal(jobs.length, 235);
   assert.equal(jobs.flatMap(j => j.works).length, 694);
   assert.deepEqual(jobs.flatMap(j => j.existing_sheets).sort(), model.worlds.map(w => w.id).sort());
@@ -76,6 +83,10 @@ test("a wave merges companion addresses in stable order and rejects cross-group 
   assert.throws(() => merge(root, [{ ...b, works: { two: { ...b.works.two, marks: [] } } }]), /Missing research/);
   assert.throws(() => merge(root, [{ ...b, group: "a" }]), /does not own/);
   assert.throws(() => merge(root, [{ ...a, maps: ["../wrong"] }]), /Invalid sheet/);
+  write("data/a/map.json", { id: "a", companion: "a", geography: "geo.json" });
+  write("data/a/geo.json", { sources: ["https://old.reddit.com/r/books"] });
+  assert.throws(() => merge(root, [a]), /Blocked citation/);
+  write("data/a/geo.json", { sources: ["A novel, chapter 4"] });
   write("patches/a.json", a);
   write("incoming/b.json", b);
   write("patches/notes.txt", "Keep");

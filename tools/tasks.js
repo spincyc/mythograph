@@ -6,6 +6,7 @@ const { compile } = require("./data");
 const { research } = require("./inventory");
 const { destination, category } = require("./library");
 const { review } = require("./review");
+const { audit } = require("./depth");
 const { locations } = require("./volume-plates");
 
 const severe = new Set(["Bare ground", "Small type", "Mostly estimates", "Crowded corner", "Nothing to read"]);
@@ -23,11 +24,12 @@ const forms = [
   ["elevation testimony", "pedro-paramo owl-creek hindoo-tales house-of-leaves udolpho open-window story-of-an-hour signal-man"],
   ["board genealogy land", "pan-tadeusz genji red-chamber rizal parallel-lives theban-plays oresteia hundred-years laxdaela things-fall-apart"],
 ];
-function packets({ worlds, works }, findings) {
+function packets({ worlds, works }, findings, depth = audit({ worlds, works })) {
   const taxonomy = new Map(require("../data/taxonomy.json").collections.map(c => [c.id, c]));
   const { groups } = research(taxonomy);
   const index = require("../research/INDEX.json").dossiers;
   const bySheet = Object.groupBy(findings, f => f.sheet);
+  const byGroup = Object.groupBy([...depth.sheets.filter(s => s.status !== "pass"), ...depth.plates], row => row.group);
   return Object.entries(Object.groupBy(works.entries, w => w.group)).map(([group, rows]) => {
     const { subject } = rows[0];
     if (rows.some(w => w.subject !== subject)) throw Error("Mixed subjects for " + group);
@@ -47,6 +49,7 @@ function packets({ worlds, works }, findings) {
     const jobs = missing.filter(w => !w.basis);
     const repair = issues.some(blocking);
     const deferred = rows.some(w => w.basis);
+    const pending = (byGroup[group] || []).sort(rank);
     const researchPaths = [groups.get(group).target, ...index.filter(d => d.targets?.some(id => targets.has(id)))
       .flatMap(d => [d.path, d.brief])].filter(f => f?.startsWith("research/") && fs.existsSync(path.resolve(__dirname, "..", f)));
     if (deferred) researchPaths.push("research/volume-review/reading-access.md");
@@ -54,12 +57,18 @@ function packets({ worlds, works }, findings) {
       group, subject, category: category[subject], works: details, existing_sheets: ids, review_findings: issues,
       plate_data_path: plate, research_paths: [...new Set(researchPaths)].sort(),
       readings: "docs/readings/" + subject + ".md",
-      waves: [...(repair ? [1] : []), ...(jobs.length ? [2] : []), ...(deferred ? [3] : [])],
+      waves: [...(repair ? [1] : []), ...(jobs.length ? [2] : []), ...(deferred ? [3] : []), ...(pending.length ? ["depth"] : [])],
+      depth: pending,
       assigned_visual_complement: [...sheets.map(w => ({ id: w.id, form: w.geography.archetype || w.geography.chart })),
         ...(jobs.length ? (forms.find(([, names]) => names.split(" ").includes(group))?.[0] || "board").split(" ")
           .map(form => ({ form, works: jobs.map(w => w.id) })) : [])],
     };
   });
+}
+
+function rank(a, b) {
+  return a.priority.localeCompare(b.priority) || (a.depthScore ?? 1) - (b.depthScore ?? 1) ||
+    (a.sheet || a.work).localeCompare(b.sheet || b.work, "en");
 }
 
 if (require.main === module) {
@@ -70,5 +79,7 @@ if (require.main === module) {
   for (const job of jobs) fs.writeFileSync(path.join(dir, job.group + ".json"), JSON.stringify(job, null, 2) + "\n");
   console.log(jobs.length, "groups,", model.worlds.length, "sheets");
   for (const wave of [1, 2, 3]) console.log("Wave", wave, jobs.filter(j => j.waves.includes(wave)).map(j => j.group).join(" "));
+  const queue = jobs.filter(j => j.depth.length).sort((a, b) => rank(a.depth[0], b.depth[0]));
+  console.log("Depth Wave", queue.length, "groups", queue.map(j => j.group).join(" "));
 }
 module.exports = { packets, blocking };

@@ -5,20 +5,15 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { isDeepStrictEqual: same } = require("node:util");
 const { validatePlate } = require("../engine/plates");
+const { document } = require("../engine/validation");
+const { weakDomain } = require("./citation-domains");
 
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const json = v => JSON.stringify(v, null, 2) + "\n";
 
-const blockedDomains = ["supersummary.com", "litcharts.com", "sparknotes.com", "shmoop.com",
-  "gradesaver.com", "en.wikipedia.org", "reddit.com"];
 function checkCitation(url) {
-  const { hostname, pathname } = new URL(url);
-  const host = hostname.replace(/\.$/, "");
-  const matches = domain => host === domain || host.endsWith("." + domain);
-  // Goodreads also hosts primary sources, including authors’ own blog posts.
-  if (blockedDomains.some(matches) ||
-      (matches("goodreads.com") && /\/book\/show(?:\/|$)/i.test(decodeURIComponent(pathname))))
-    throw Error("Blocked citation " + url);
+  if (!URL.canParse(url) || !/^https?:\/\//i.test(url)) throw Error("Invalid citation " + url);
+  if (weakDomain(url)) throw Error("Blocked citation " + url);
 }
 
 // Plate tables use one physical line per event, stop or relation.
@@ -78,8 +73,7 @@ function merge(root, patches) {
     }
     for (const id of Object.keys(plates).sort()) {
       const table = load(file.replace("/works/", "/plates/"));
-      const existing = new Set(table[id]?.sources?.map(source => source[1]));
-      for (const [, url] of plates[id].sources || []) if (url && !existing.has(url)) checkCitation(url);
+      for (const [, url] of plates[id].sources || []) if (url) checkCitation(url);
       table[id] = plates[id];
     }
     for (const id of [...maps].sort()) {
@@ -87,6 +81,12 @@ function merge(root, patches) {
       const ref = id + "/map.json";
       const map = load("data/" + ref);
       if (map.id !== id || (map.companion || taxonomy?.id) !== group) throw Error(group + " does not own " + id);
+      // Sheet files arrive with the patch, even when they cite a URL that
+      // already exists in the shared register.
+      for (const part of [map.geography, ...(map.books || [])]) {
+        const [item] = document(path.join(root, "data", ref), part, id);
+        for (const source of item?.sources || []) if (weakDomain(source)) throw Error("Blocked citation " + source);
+      }
       const list = load("data/collection.json").maps;
       if (!list.includes(ref)) list.push(ref);
     }

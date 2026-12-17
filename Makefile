@@ -88,7 +88,7 @@ dist/plates-%.tar.zst: $(BUILD)/worlds/%.json $(RASTER) $(RENDER) tools/package.
 	  -I "zstd -10 -T1 -q" -cf $@ -C .scratch/plates -- $*
 	zstd -tq $@
 
-.PHONY: check check-sheets check-register test tasks merge-patches site budgets release-bundles plate-packs clean
+.PHONY: check check-sheets check-register test tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
 check: check-sheets check-register test
 check-sheets: $(CHECKS)
 check-register: $(WORLDS)
@@ -99,6 +99,8 @@ test:
 	$(NODE) --test --test-concurrency=$(TEST_JOBS) tests/*.test.js
 tasks:
 	$(NODE) tools/tasks.js
+depth-audit:
+	$(NODE) tools/depth.js
 merge-patches:
 	$(NODE) tools/merge-patches.js
 	$(MAKE) check
