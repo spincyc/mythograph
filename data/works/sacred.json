@@ -17,7 +17,7 @@
     "field": ["Another question", "Budge · Plate XXV, spell 86 · translation and vignette description", "https://adfonteslibrary.org/work-egypt-book-of-the-dead"]
   },
   {
-    "id": "kalevala", "guide": 474, "group": "kalevala",
+    "id": "kalevala", "sheet": "kalevala", "book": "Kalevala", "guide": 474, "group": "kalevala",
     "title": "Kalevala", "author": "Elias Lönnrot, compiler",
     "edition": "John Martin Crawford · English translation, 1888 · Project Gutenberg 5186",
     "question": "How can Louhi carry the Sampo’s lid home when pieces wash ashore in Wainola?",
@@ -53,7 +53,7 @@
     "field": ["Encounters and relationships", "Chamberlain’s Kojiki · XVIII, the old man’s description and translator’s notes 12–13", "https://en.wikisource.org/wiki/Kojiki_%28Chamberlain%2C_1882%29/Section_18"]
   },
   {
-    "id": "kebra-nagast", "guide": 476, "group": "kebra-nagast",
+    "id": "kebra-nagast", "sheet": "kebra-nagast", "book": "Kebra Nagast", "guide": 476, "group": "kebra-nagast",
     "title": "Kebra Nagast", "author": "Ethiopian Solomonic tradition",
     "edition": "E. A. Wallis Budge · The Queen of Sheba and Her Only Son Menyelek, 1922",
     "question": "How can Zadok hand David a covering without knowing Zion has gone?",
@@ -106,7 +106,7 @@
     "field": ["Encounters and relationships", "Garcin de Tassy · French translation, VI–VII, printed pages 46–48", "https://sufi.ir/books/download/french/attar-fr/manticuttair-attar-bw-fr.pdf#page=68"]
   },
   {
-    "id": "water-margin", "guide": 479, "group": "water-margin",
+    "id": "water-margin", "sheet": "water-margin", "book": "Water Margin", "guide": 479, "group": "water-margin",
     "title": "Water Margin", "author": "Attributed to Shi Nai’an",
     "edition": "Chinese text · prologue and seventy chapters · Project Gutenberg 23863",
     "question": "How does a visitor who refuses to stay at Liangshan come to head its roll?",
@@ -161,7 +161,7 @@
     "field": ["Encounters and relationships", "Gutenberg 51880 · Rhys Davids, volume I, Nos. 1–3 and 20, endings and pond scene, pp. 233–236 · translation", "https://www.gutenberg.org/cache/epub/51880/pg51880-images.html"]
   },
   {
-    "id": "el-gaucho-martin-fierro", "guide": 482, "group": "martin-fierro",
+    "id": "el-gaucho-martin-fierro", "sheet": "martin-fierro", "book": "El Gaucho Martín Fierro", "guide": 482, "group": "martin-fierro",
     "title": "El Gaucho Martín Fierro", "author": "José Hernández",
     "edition": "Spanish poem, 1872 · Project Gutenberg 14765",
     "question": "How early does Fierro tell us what he will find at home?",
@@ -179,7 +179,7 @@
     "field": ["Encounters and relationships", "Project Gutenberg 14765 · canto VI, stanzas 168–171 · Spanish poem", "https://www.gutenberg.org/cache/epub/14765/pg14765.txt"]
   },
   {
-    "id": "la-vuelta-de-martin-fierro", "guide": 483, "group": "martin-fierro",
+    "id": "la-vuelta-de-martin-fierro", "sheet": "martin-fierro", "book": "La Vuelta de Martín Fierro", "guide": 483, "group": "martin-fierro",
     "title": "La Vuelta de Martín Fierro", "author": "José Hernández",
     "edition": "Spanish continuation, 1879 · Project Gutenberg 15066",
     "question": "How do three sons recognize their fathers through names?",
@@ -198,7 +198,7 @@
     "field": ["Encounters and relationships", "Biblioteca Virtual Miguel de Cervantes · La vuelta de Martín Fierro III, verses 409–462 · Spanish text", "https://www.cervantesvirtual.com/obra-visor/la-vuelta-de-martin-fierro--0/html/ff29e6a8-82b1-11df-acc7-002185ce6064_2.html"]
   },
   {
-    "id": "os-sertoes", "guide": 484, "group": "os-sertoes",
+    "id": "os-sertoes", "sheet": "os-sertoes", "book": "Os Sertões", "guide": 484, "group": "os-sertoes",
     "title": "Os Sertões", "author": "Euclides da Cunha",
     "edition": "Portuguese text · selected Wikisource chapters · first edition, 1902",
     "question": "How far into Canudos can the eye travel after the walkers stop?",
@@ -216,21 +216,62 @@
     "field": ["Habitats and boundaries", "Portuguese Wikisource · A Terra IV · March storm and return journey · primary text", "https://pt.wikisource.org/wiki/Os_Sert%C3%B5es/A_Terra/IV"]
   },
   {
-    "id": "sundiata", "guide": 485, "group": "sundiata",
-    "title": "The Epic of Sundiata", "author": "Fa-Digi Sisòkò, performer",
+    "id": "sundiata",
+    "guide": 485,
+    "group": "sundiata",
+    "title": "The Epic of Sundiata",
+    "author": "Fa-Digi Sisòkò, performer",
     "edition": "Son-Jara · John William Johnson’s English translation and guide",
     "question": "Why does news of the younger son reach the king first?",
-    "opening": "In Sisòkò’s performance the Berete child arrives first. Tumu Maniya postpones a meal to announce the Kondé child first. An editorial bridge after line 1070 summarizes Son-Jara’s precedence.",
-    "form": "comparison", "heading": "Two births and two announcements",
+    "opening": "Saman Berete’s son is born first. Her messengers sit down to eat. In Johnson’s editorial bridge, Tumu Maniya waits to eat until she has announced the younger boy, Son-Jara. Fata Magan names him firstborn.",
+    "form": "comparison",
+    "heading": "Two births and two announcements",
     "marks": [
-      ["L1044–1070 · first birth", "The Berete child", "Saman Berete gives birth first on a day when two sons are born.", "observed"],
-      ["L1044–1070 · second birth", "The Kondé child", "Sugulun’s son Son-Jara is the younger of the two.", "observed"],
-      ["L1044–1070 · the invitation", "Tumu Maniya", "Tumu Maniya puts off a meal to carry the news of the Kondé child to the king.", "observed"],
-      ["L1044–1070 · first news", "Fata Magan", "The king hears about the younger son first.", "observed"],
-      ["Editorial bridge after L1070", "Son-Jara", "The editor summarizes the precedence Son-Jara receives after the announcements.", "documented"]
+      [
+        "L1048–1061 · first birth",
+        "The Berete child",
+        "Saman Berete gives birth first. Her messengers accept an invitation to eat.",
+        "observed"
+      ],
+      [
+        "L1061–1063 · second birth",
+        "The Kondé child",
+        "The old women sit down to eat. Then Sugulun gives birth to Son-Jara.",
+        "observed"
+      ],
+      [
+        "L1063–1070 and the invitation · p. 155",
+        "Tumu Maniya",
+        "The bard goes to tell Fata Magan about the Kondé child. She too receives an invitation to eat.",
+        "observed"
+      ],
+      [
+        "Editorial bridge · p. 155",
+        "First news",
+        "Tumu Maniya puts off eating until she has delivered her news. The king hears about Son-Jara first.",
+        "documented"
+      ],
+      [
+        "Editorial bridge · p. 155",
+        "Fata Magan’s decision",
+        "The king names Son-Jara firstborn before the old women announce the Berete child.",
+        "documented"
+      ]
     ],
-    "limit": "The birth and announcement sequences belong to Sisòkò’s telling. The claim of precedence comes from the editor.",
-    "checks": [1, 2, 3, 4, 5],
-    "field": ["Encounters and relationships", "D. T. Niane, translated by G. D. Pickett · The Baobab Leaves, pp. 43–45 · text", "https://mrcampbellrocks.com/wp-content/uploads/2011/06/An-Epic-of-Old-Mali-Full-Text.pdf#page=24"]
+    "limit": "In the printed translation of Sisòkò’s performance the verse gives the births and the invitations. Johnson’s editorial bridge gives Tumu Maniya’s choice, both reports and the king’s decision.",
+    "checks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "field": [
+      "Encounters and relationships",
+      "D. T. Niane, translated by G. D. Pickett · The Baobab Leaves, pp. 43–45 · text",
+      "https://mrcampbellrocks.com/wp-content/uploads/2011/06/An-Epic-of-Old-Mali-Full-Text.pdf#page=24"
+    ],
+    "sheet": "sundiata",
+    "book": "The Epic of Sundiata"
   }
 ]

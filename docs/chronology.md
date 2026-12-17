@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 2,524 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 4,588 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 641 connections, including 138 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1038 connections, including 185 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -66,6 +66,95 @@ The reader’s **Links** view lets you inspect 641 connections, including 138 ju
 | [Mason & Dixon](#mason-dixon) | warp · dilation | 3 parts | 35 | 4 |
 | [Vineland](#vineland) | chronicle | 1 book | 32 | 6 |
 | [Inherent Vice](#inherent-vice) | clock | 1 book | 36 | 6 |
+| [A Brightness Long Ago](#a-brightness-long-ago) | warp · narrative | 1 book | 13 | 1 |
+| [A Song for Arbonne](#a-song-for-arbonne) | warp · narrative | 1 book | 15 | 2 |
+| [All the Seas of the World](#all-the-seas-of-the-world) | warp · narrative | 1 book | 11 | 2 |
+| [Anabasis](#anabasis) | chronicle | 1 book | 25 | 4 |
+| [Anathem](#anathem) | warp · narrative | 1 book | 30 | 1 |
+| [Argonautica](#argonautica) | chronicle | 1 book | 55 | 10 |
+| [The Baroque Cycle](#baroque-cycle) | warp · narrative | 3 books | 10 | 0 |
+| [Bomb Light](#bomb-light) | warp · narrative | 2 books | 19 | 5 |
+| [Prince of Fools](#broken-empire-garden) | warp · narrative | 1 book | 12 | 2 |
+| [The Broken Empire](#broken-empire) | chronicle | 3 books | 12 | 2 |
+| [The Canterbury Tales](#canterbury-tales) | chronicle | 1 book | 49 | 12 |
+| [Children of Earth and Sky](#children-of-earth-and-sky) | warp · narrative | 1 book | 15 | 0 |
+| [Children of Time](#children-of-time) | warp · narrative | 5 books | 35 | 6 |
+| [Cryptonomicon](#cryptonomicon) | chronicle | 1 book | 18 | 3 |
+| [The Culture · Borrowed names](#culture-names) | chronicle | 2 books | 14 | 5 |
+| [The Culture · Watching and listening](#culture-senses) | chronicle | 3 books | 18 | 6 |
+| [The Culture · Ships in conversation](#culture-signals) | chronicle | 2 books | 18 | 7 |
+| [The Culture · Fellow travellers](#culture) | chronicle | 2 books | 15 | 6 |
+| [The Dandelion Dynasty](#dandelion-dynasty) | chronicle | 4 books | 20 | 9 |
+| [Don Quixote](#don-quixote) | chronicle | 2 parts | 25 | 5 |
+| [The Big U](#early-novels) | chronicle | 1 book | 12 | 5 |
+| [Zodiac](#early-novels-zodiac) | warp · narrative | 1 book | 17 | 0 |
+| [Echoes of the Fall](#echoes-of-the-fall) | chronicle | 2 books | 23 | 5 |
+| [Around the World in Eighty Days](#eighty-days) | chronicle | 1 book | 28 | 7 |
+| [Elder Race](#elder-race) | chronicle | 2 books | 23 | 7 |
+| [The Empty Throne](#empty-throne) | chronicle | 2 books | 36 | 5 |
+| [The Faerie Queene](#faerie-queene) | warp · narrative | 1 book | 22 | 2 |
+| [The Final Architecture](#final-architecture) | chronicle | 3 books | 27 | 8 |
+| [The Fionavar Tapestry](#fionavar) | warp · narrative | 3 books | 28 | 3 |
+| [The Gallic War](#gallic-war) | chronicle | 1 book | 22 | 4 |
+| [Tristram Shandy](#gatsby-shandy-sterne) | chronicle | 1 book | 29 | 5 |
+| [The Great Gatsby](#gatsby-shandy) | warp · narrative | 1 book | 23 | 4 |
+| [The Golden Ass](#golden-ass) | chronicle | 1 book | 22 | 5 |
+| [Gulliver’s Travels](#gulliver) | chronicle | 1 book | 45 | 8 |
+| [Heart of Darkness](#heart-of-darkness) | chronicle | 1 book | 39 | 7 |
+| [Histories](#herodotus) | chronicle | 1 book | 21 | 4 |
+| [Hierarchy](#hierarchy) | chronicle | 2 books | 28 | 5 |
+| [Ibn Battuta, Travels](#ibn-battuta) | chronicle | 1 book | 15 | 7 |
+| [Kalevala](#kalevala) | chronicle | 1 book | 20 | 6 |
+| [Kebra Nagast](#kebra-nagast) | chronicle | 1 book | 32 | 8 |
+| [The Library Trilogy](#library-trilogy) | chronicle | 3 books | 19 | 5 |
+| [The Locked Tomb](#locked-tomb) | chronicle | 3 books | 25 | 5 |
+| [The Soft Touch](#low-town-return) | chronicle | 1 book | 17 | 4 |
+| [Low Town](#low-town) | warp · narrative | 1 book | 14 | 3 |
+| [The Lusiads](#lusiads) | warp · narrative | 1 book | 22 | 3 |
+| [The Four Branches of the Mabinogi](#mabinogion) | chronicle | 1 book | 28 | 2 |
+| [Le Morte d’Arthur](#malory) | braid | 1 book | 25 | 5 |
+| [The Travels of Sir John Mandeville](#mandeville) | chronicle | 1 book | 16 | 4 |
+| [The Book of Ser Marco Polo](#marco-polo) | chronicle | 1 book | 17 | 5 |
+| [Martín Fierro](#martin-fierro) | chronicle | 2 books | 15 | 6 |
+| [Metamorphoses](#metamorphoses) | chronicle | 1 book | 39 | 11 |
+| [Moll Flanders](#moll-flanders) | chronicle | 1 book | 31 | 6 |
+| [Orlando Furioso](#orlando-furioso) | chronicle | 1 book | 42 | 3 |
+| [Os Sertões](#os-sertoes) | chronicle | 1 book | 19 | 2 |
+| [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 28 | 1 |
+| [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 32 | 6 |
+| [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 29 | 0 |
+| [Reamde and Fall](#reamde-and-fall) | chronicle | 2 books | 22 | 5 |
+| [River of Stars](#river-of-stars) | chronicle | 1 book | 15 | 1 |
+| [Robinson Crusoe](#robinson-crusoe) | chronicle | 1 book | 31 | 7 |
+| [The Song of Roland](#roland) | chronicle | 1 book | 38 | 6 |
+| [The Sarantine Mosaic](#sarantine-mosaic) | chronicle | 2 books | 24 | 4 |
+| [Seveneves](#seveneves) | chronicle | 1 book | 20 | 6 |
+| [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 30 | 10 |
+| [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 23 | 6 |
+| [Snow Crash](#snow-crash) | clock | 1 book | 9 | 1 |
+| [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
+| [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 34 | 3 |
+| [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 9 | 4 |
+| [Edgedancer](#stormlight-edgedancer) | chronicle | 1 book | 12 | 4 |
+| [The Stormlight Archive](#stormlight) | chronicle | 5 books | 30 | 7 |
+| [The Epic of Sundiata](#sundiata) | chronicle | 1 book | 20 | 3 |
+| [Tacitus, Annals](#tacitus) | chronicle | 1 book | 29 | 5 |
+| [Termination Shock](#termination-shock) | braid | 1 book | 16 | 1 |
+| [Terra Ignota](#terra-ignota) | chronicle | 4 books | 15 | 4 |
+| [The Last Light of the Sun](#the-last-light-of-the-sun) | chronicle | 1 book | 20 | 4 |
+| [The Lions of Al-Rassan](#the-lions-of-al-rassan) | warp · narrative | 1 book | 13 | 1 |
+| [Romance of the Three Kingdoms](#three-kingdoms) | chronicle | 1 book | 36 | 6 |
+| [History of the Peloponnesian War](#thucydides) | chronicle | 1 book | 48 | 7 |
+| [Tigana](#tigana) | chronicle | 1 book | 21 | 3 |
+| [Tom Jones](#tom-jones) | chronicle | 1 book | 18 | 4 |
+| [House of Open Wounds](#tyrant-philosophers-tent) | chronicle | 1 book | 19 | 2 |
+| [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 19 | 4 |
+| [Under Heaven](#under-heaven) | chronicle | 1 book | 18 | 4 |
+| [The War of the Worlds](#war-worlds) | braid | 1 book | 15 | 2 |
+| [Water Margin](#water-margin) | chronicle | 1 book | 29 | 6 |
+| [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 15 | 3 |
+| [Written on the Dark](#written-on-the-dark) | braid | 1 book | 14 | 1 |
+| [Ysabel](#ysabel) | chronicle | 1 book | 19 | 5 |
 
 <!-- /guide -->
 
@@ -558,3 +647,954 @@ The 2009 novel supplies chapter order. The Pynchon Wiki reconstruction counts fo
 Compare Doc’s vision in chapter 7 with Shasta’s account in chapter 17. Each describes seeing the other. Their apparent simultaneity is left open.
 
 In chapter 11 a few days of repairs would have to cover nearly three weeks. Chapters 16–17 also seem to fit an extra day between May 4 and 5. Both intervals are shown without assigning them a definitive duration.
+
+<!-- guide companion-timelines -->
+
+<a id="a-brightness-long-ago"></a>
+## [A Brightness Long Ago](../data/a-brightness-long-ago-timeline/geography.json)
+
+Chapter I tells us about Uberto’s death in unit 8. Follow the letters to the wine errand. Danio’s recognition in units 39–43 and the servant Adria sees in unit 49 belong to one arrival.
+
+From Morani’s execution in units 44–47, follow the drop back to the arrival. Adria has seen the man who thinks he escaped her notice.
+
+The steps mark order only. The stories of Uberto reached Danio sometime in his seven years at school. The chapter leaves the night of recollection undated.
+
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780451472991>)
+
+<a id="a-song-for-arbonne"></a>
+## [A Song for Arbonne](../data/a-song-for-arbonne-timeline/geography.json)
+
+Chapter 1, paragraphs 33–49, returns from the plateau to last summer, then to Luth’s upbringing and the earlier prayer at sea. Read right for the telling and up for the sequence of events.
+
+Follow Vanne down the rope. Luth stays above to check the knot, then enters the forest with the priestesses.
+
+Spacing shows order only. Hirnan’s grip and the prayer share a recollection. The passage gives no interval between them and no way to match the watch to a particular exchange in the garden.
+
+[Source 1](<https://brightweavings.com/arbonne-2/>)
+
+<a id="all-the-seas-of-the-world"></a>
+## [All the Seas of the World](../data/all-the-seas-of-the-world-timeline/geography.json)
+
+Chapter I, units 12–16 and 39–48. The narrator counts the passengers, Nadia sees the party split and only then does Kay return to Rafel’s last glimpse before the landing.
+
+The lone rower is already on his way back when Nadia accounts for the three men. The order to sail east waits until the boat is secure.
+
+The steps mark sequence. The crossing has no measured duration. Al-Siyab’s departure appears twice. His projected days of riding lie outside this night.
+
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593441053>)
+
+<a id="anabasis"></a>
+## [Anabasis](../data/anabasis-timeline/geography.json)
+
+The steps follow selected episodes in Dakyns’s Anabasis. Read in passage order to find the invitation and Delphi after the seizure of the generals. III.I takes both back before the departure from Sardis.
+
+At Theches compare the first sight of the sea with the news at the rear. The shore comes later. At Cerasus the ship and road parties remain distinct on both sides of the review.
+
+The steps give order alone. The consultation has no fixed date. The two military counts use different descriptions of their men. Whatever the causes of loss listed in V.III, subtraction cannot establish a death toll.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/1170/pg1170.txt>)
+
+<a id="anathem"></a>
+## [Anathem](../data/anathem-timeline/geography.json)
+
+The chime precedes the stone arch. The south dial follows the older floor. Later guides put the sighting with Ala before the detour and Sammann’s display during it.
+
+The last downward turn belongs to the hospital report. Erasmas stays aboard.
+
+Each step gives relative order. A shared height can hold several moments or rival versions. The voyage survives here in summaries. The break between Advent and Requiem is uncertain. The hospital report leaves Jad’s presence aboard in dispute.
+
+[Source 1](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=2>) · [Source 2](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=5>) · [Source 3](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=7>) · [Source 4](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=8>) · [Source 5](<https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=10>) · [Source 6](<https://www.perlego.com/book/3523335/anathem-pdf>) · [Source 7](<https://reboil.com/mediawiki/Anathem>) · [Source 8](<https://www.supersummary.com/anathem/summary/>) · [Source 9](<https://en.wikipedia.org/wiki/Anathem>) · [Source 10](<https://sfrareview.org/wp-content/uploads/2025/05/sfra-5502-anathem.pdf#page=16>)
+
+<a id="argonautica"></a>
+## [Argonautica](../data/argonautica-timeline/geography.json)
+
+The 55 passages follow R. C. Seaton’s telling. Count paragraphs from one after each Book heading in Gutenberg 830, including separate speeches. A memory or prophecy enters where someone tells it.
+
+Compare the warning at II ¶24 with the two clipped tips at II ¶39–41. At Drepane trace the private ruling at IV ¶65 through Arete’s message to the wedding and public judgment at IV ¶66–69.
+
+Spacing gives reading order. A year-old massacre at I ¶72 and the later naming of Thera at IV ¶107 fall outside the voyage. No single count of days joins the four books.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/830/pg830.txt>)
+
+<a id="baroque-cycle"></a>
+## [The Baroque Cycle](../data/baroque-cycle-timeline/geography.json)
+
+Boston opens in 1713. Ben and Godfrey supply 1648 and 1649 before the heading gives 1655. In the next volume October comes first in print, followed by a letter dictated in September.
+
+The curve follows the telling. The Barbary Coast and Dundalk open separate books.
+
+Ranks give the order of selected dates. Jack’s heading leaves the day in October open. Ben’s guess reaches only the middle of the 1650s.
+
+[Source 1](<https://www.everand.com/book/163585877/Quicksilver-The-Baroque-Cycle-1>) · [Source 2](<https://www.everand.com/book/234800812/The-Baroque-Cycle-Quicksilver-The-Confusion-and-The-System-of-the-World>) · [Source 3](<https://www.everand.com/book/163631936/The-Confusion-Volume-Two-of-The-Baroque-Cycle>) · [Source 4](<https://spl.overdrive.com/media/55200>) · [Source 5](<https://www.everand.com/book/163624573/The-System-of-the-World-Volume-Three-of-the-Baroque-Cycle>)
+
+<a id="bomb-light"></a>
+## [Bomb Light](../data/bomb-light-timeline/geography.json)
+
+Read across in book order. Read up for the order of events. After Polostan closes in 1934, the next prologue jumps to Oslo in March 1940. Part One steps back six years. Stephenson puts the end of the second book around mid-1940.
+
+Start with Bob in the diner. Find the September escape far to the right, then follow the return to polo across the two volumes.
+
+Heights group periods. Polo happens once. Kirkus gives the order from Australia through Paris. Paris before Oslo is an interpretation. The Historical Novel Society calls Aurora Owen’s wife without dating the wedding.
+
+[Source 1](<https://www.everand.com/book/770430236/Polostan-Volume-One-of-Bomb-Light>) · [Source 2](<https://www.supersummary.com/polostan/prologue-chapter-5-summary/>) · [Source 3](<https://www.supersummary.com/polostan/chapters-6-10-summary/>) · [Source 4](<https://www.supersummary.com/polostan/chapters-16-21-summary/>) · [Source 5](<https://fairfield.overdrive.com/media/12809313>) · [Source 7](<https://www.kirkusreviews.com/book-reviews/neal-stephenson/d/>) · [Source 8](<https://historicalnovelsociety.org/reviews/d-heavy-water/>) · [Source 9](<https://nealstephenson.substack.com/p/what-ive-been-up-to>)
+
+<a id="broken-empire-garden"></a>
+## [Prince of Fools](../data/broken-empire-garden-timeline/geography.json)
+
+The hound’s cry in chapter 1 carries Jalan back two years to a flight through a boulder field. The DeVeers’ wall brings him back to the garden.
+
+The mounted pursuit ends in battle. The rain barrel, roof and wall belong to a different escape.
+
+Steps give the order of the telling across the page and the order of events up it. The gap of two years takes a single step. The account of his courage comes from Jalan.
+
+[Source 1](<https://litres.com/book/mark-lawrence/prince-of-fools-63005360/read/>)
+
+<a id="broken-empire"></a>
+## [The Broken Empire](../data/broken-empire-timeline/geography.json)
+
+Emperor of Thorns, chapter 1, ties the Guard’s arrivals to Jorg’s birthdays at eight, twelve, sixteen and twenty. Lawrence’s recap dates the ambush and Olidan’s attack. The publisher gives eighteen for the wedding day.
+
+The Great West Road at twelve and the Gilden Guard’s arrival at the Haunt at twenty are different encounters. Harran wants to ride before noon. The forecast for Vyene supplies no arrival date.
+
+The earlier journey in King falls about four years before the siege. Marks at the same age need not share a day. Katherine’s 3 October, Year 98, stays on her calendar.
+
+[Source 3](<https://penguinrandomhousehighereducation.com/book/?isbn=9781101581261>) · [Source 4](<https://www.penguinrandomhouse.com/series/ANV/the-broken-empire/>) · [Source 5](<https://litres.com/book/mark-lawrence/emperor-of-thorns-42423882/read/>) · [Source 6](<https://www.marklawrence.buzz/2024/08/prince-of-thorns-becomes-teenager-today.html>)
+
+<a id="canterbury-tales"></a>
+## [The Canterbury Tales](../data/canterbury-tales-timeline/geography.json)
+
+Read across Harvard’s ten fragments. Roman numerals mark the fragments, letters Skeat’s groups. The two tours give the same 24 openings in different orders. Chaucer the pilgrim tells both Sir Thopas and Melibee.
+
+Compare the Miller’s intervention at A 3118–3136 with the breaks at A 4422 and F 672. Only the first gives us a pilgrim demanding the floor.
+
+Spacing gives the order of passages. April dates vary at B 5, and the hour varies at I 5. Neither clock measures the journey. Skeat’s placement of VII after II leaves the speaker at B 1179 in dispute.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/22120/pg22120.txt>) · [Source 2](<https://chaucer.fas.harvard.edu/fragments-or-groups-tales>) · [Source 3](<https://chaucer.fas.harvard.edu/pages/Synopses-Prolegomena>)
+
+<a id="children-of-earth-and-sky"></a>
+## [Children of Earth and Sky](../data/children-of-earth-and-sky-timeline/geography.json)
+
+Read across the bay excerpt, then Kay’s account of a later raid. Height gives the sequence of events in Danica’s life. The curve drops back to the funeral and the flight from Antunic. Later it dips into Mirko’s memories.
+
+The downward turns return to memories. Only the later morning puts Danica and Leonora together.
+
+The spacing shows order alone. Mirko gives an interval of three days between overhearing the plan and landing with wine. The interval from the watch to the later raid is open.
+
+[Source 1](<https://www.fantasybookcafe.com/2016/03/excerpt-children-of-earth-and-sky-by-guy-gavriel-kay/>) · [Source 2](<https://brightweavings.com/danica-and-leonora/>)
+
+<a id="children-of-time"></a>
+## [Children of Time](../data/children-of-time-timeline/geography.json)
+
+Read the openings with Tchaikovsky’s recap and the preface to Children of Memory. The toast comes before Enkidu’s arrival. In Strife the display in §1.3 precedes the door in §1.1. The deleted chapter follows its own numbered generations.
+
+The downward turns follow disclosure. Compare the toast on Enkidu with the damage report centuries later. Holt experiences barely a moment between them.
+
+Height compares the order of selected scenes within each column. The heights start afresh for every work. Matching heights across books imply no common date. The last word on the shuttles comes from the recap.
+
+[Source 1](<https://bingebooks.com/book/children-of-time>) · [Source 2](<https://bingebooks.com/book/children-of-ruin>) · [Source 3](<https://bingebooks.com/book/children-of-memory>) · [Source 4](<https://www.panmacmillan.com/blogs/science-fiction-and-fantasy/children-of-time-recap>) · [Source 5](<https://www.hachettebookgroup.com/orbit-books/excerpt-children-of-strife-by-adrian-tchaikovsky/>) · [Source 6](<https://www.supersummary.com/children-of-strife/summary/>) · [Source 7](<https://adriantchaikovsky.com/marduk_long_war.html>) · [Source 8](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/children-of-strife/9781035057788>)
+
+<a id="cryptonomicon"></a>
+## [Cryptonomicon](../data/cryptonomicon-timeline/geography.json)
+
+The Prologue dates Bobby’s turn. Barrens looks back to Lawrence’s childhood. After the airport call, the selected passages follow the chapter numbers in SuperSummary.
+
+Return puts the submarine cargo ashore before the party goes inland. Liquidity brings the buried gold to the surface.
+
+Steps count disclosures. The jump to Bobby’s funeral after dinner in chapter 96 goes back to the war. Randy’s present has no year here.
+
+[Source 1](<https://www.everand.com/book/163599595/Cryptonomicon>) · [Source 2](<https://www.supersummary.com/cryptonomicon/chapters-41-60-summary/>) · [Source 4](<https://www.supersummary.com/cryptonomicon/chapters-61-80-summary/>) · [Source 3](<https://www.supersummary.com/cryptonomicon/chapters-81-103-summary/>)
+
+<a id="culture-names"></a>
+## [The Culture · Borrowed names](../data/culture-names-timeline/geography.json)
+
+Read the name Cullis uses before the older story about the two boys. In the next novel compare what Oelph sees with what readers find in the Lavishia tales.
+
+The childhood scenes belong to the receding thread. The synopsis groups those memories here. The last two readings of Lavishia are alternatives with no chronological priority.
+
+[Source 1](<https://bingebooks.com/book/use-of-weapons>) · [Source 2](<https://en.wikipedia.org/wiki/Use_of_Weapons>) · [Source 3](<https://kobra.uni-kassel.de/server/api/core/bitstreams/8187d86b-6348-4ccc-8962-cb60078fba44/content#page=127>) · [Source 4](<https://www.bookbrowse.com/excerpts/index.cfm/book_number/306/page_number/1/inversions>) · [Source 5](<https://en.wikipedia.org/wiki/Inversions_(novel)>) · [Source 6](<https://amazingstories.com/2014/02/inversions/>) · [Source 7](<https://www.reddit.com/r/TheCulture/comments/1nxe8bn>) · [Source 8](<https://www.reddit.com/r/TheCulture/comments/1wogane/inversions_was_fine_spoilers/>)
+
+<a id="culture-senses"></a>
+## [The Culture · Watching and listening](../data/culture-senses-timeline/geography.json)
+
+Kabe’s recollection interrupts the canal walk. Read the two watches on the ridge in succession, then listen with Lededje before the gantry comes into view.
+
+Each novel begins again. The concert coincides with arriving light. Ferbin’s flight and Oramen’s march follow separate reviews, with no shared timetable.
+
+[Source 1](<https://bingebooks.com/book/look-to-windward>) · [Source 4](<https://inge.org.uk/banks/cnotes.htm>) · [Source 2](<https://iainbanks.co.uk/the-works/look-to-windward/>) · [Source 3](<https://www.kirkusreviews.com/book-reviews/iain-m-banks/look-to-windward/?page=80>) · [Source 5](<https://bingebooks.com/book/matter>) · [Source 6](<https://en.wikipedia.org/wiki/Matter_(novel)>) · [Source 7](<https://www.eyrie.org/~eagle/reviews/books/0-316-00536-3.html>) · [Source 8](<https://iansales.com/2008/02/25/the-heart-of-matter/>) · [Source 9](<https://bingebooks.com/book/surface-detail>) · [Source 10](<https://strangehorizons.com/wordpress/non-fiction/reviews/surface-detail-by-iain-m-banks/>)
+
+<a id="culture-signals"></a>
+## [The Culture · Ships in conversation](../data/culture-signals-timeline/geography.json)
+
+Begin with file 119. The five earlier signals appear inside it. At Ablate the ships meet before the narrator looks back two millennia to the planet’s destruction.
+
+Read the jumps as turns in the telling. The Elench scene has its own clock. The order of the two novels gives no interval between their events.
+
+[Source 1](<https://bingebooks.com/book/excession>) · [Source 2](<https://bingebooks.com/book/the-hydrogen-sonata>) · [Source 3](<https://www.kirkusreviews.com/book-reviews/iain-m-banks/hydrogen-sonata/?page=11>)
+
+<a id="culture"></a>
+## [The Culture · Fellow travellers](../data/culture-timeline/geography.json)
+
+Follow the Mind out of the prologue to Balveda’s rescue, then begin again with Gurgeh’s game. The voice at the end of his journey changes the meaning of his terms at home.
+
+The two novels have separate clocks. Spaces count selected passages. The orders, rescue and final identification follow plot guides.
+
+[Source 1](<https://bingebooks.com/book/consider-phlebas>) · [Source 2](<https://www.supersummary.com/consider-phlebas/prologue-interlude-1-summary/>) · [Source 3](<https://en.wikipedia.org/wiki/Consider_Phlebas>) · [Source 4](<https://www.supersummary.com/consider-phlebas/chapter-12-epilogue-summary/>) · [Source 5](<https://bingebooks.com/book/the-player-of-games>) · [Source 6](<https://www.supersummary.com/the-player-of-games/summary/>) · [Source 7](<https://en.wikipedia.org/wiki/The_Player_of_Games>) · [Source 8](<https://www.reddit.com/r/TheCulture/comments/imat1m>) · [Source 9](<https://www.reddit.com/r/TheCulture/comments/1funlem>)
+
+<a id="dandelion-dynasty"></a>
+## [The Dandelion Dynasty](../data/dandelion-dynasty-timeline/geography.json)
+
+Follow the scenes in reading order. By Pan’s calendar the night in Taten precedes the tavern scene. In Speaking Bones the guide dates the boys’ refuge to month five and Araten’s news to month seven.
+
+The two dates at Taten describe one night. Later month numbers come from a chapter guide and give no exact interval in days. An equal step takes the reader to the next scene however much story time passes.
+
+[Source 1](<https://www.simonandschuster.com/books/The-Grace-of-Kings/Ken-Liu/The-Dandelion-Dynasty/9781481424288>) · [Source 2](<https://www.simonandschuster.com/books/The-Wall-of-Storms/Ken-Liu/The-Dandelion-Dynasty/9781481424318>) · [Source 4](<https://thechinaproject.com/2017/01/12/garinafins-excerpt-wall-storms-ken-liu/>) · [Source 5](<https://www.simonandschuster.com/books/The-Veiled-Throne/Ken-Liu/The-Dandelion-Dynasty/9781481424349>) · [Source 6](<https://dandelion-dynasty.com/books/the-veiled-throne>) · [Source 7](<https://www.simonandschuster.com/books/Speaking-Bones/Ken-Liu/The-Dandelion-Dynasty/9781982148980>) · [Source 8](<https://dandelion-dynasty.com/books/speaking-bones>)
+
+<a id="don-quixote"></a>
+## [Don Quixote](../data/don-quixote-timeline/geography.json)
+
+Each step is a passage in John Ormsby’s translation. I.XXXV interrupts and resumes a reading. In II.LIX a report, a refusal and a proposal come in quick succession.
+
+Follow Barcelona from Carrasco’s list of printing centres in II.III to the strand in II.LXI. The rival book is waiting in the printing house in II.LXII.
+
+The positions give the sequence of disclosures. They cannot date the events in Florence against the listeners at the inn. The Saragossa tradition of I.LII has no independent date.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/996/pg996.txt>)
+
+<a id="early-novels"></a>
+## [The Big U](../data/early-novels-timeline/geography.json)
+
+September’s walk opens the sequence. The roof description interrupts the detour. The reader’s index places the prank after finals and the division of the towers much later.
+
+Follow Casimir down to the street, then compare Tar City above him with Virgil’s January encounters below.
+
+Spacing counts selected passages. The roof description dates no sighting by Casimir. The unofficial transcription leaves the edition uncertain and the index supplies page references for its own copy.
+
+[Source 1](<https://spl.overdrive.com/media/152631>) · [Source 2](<Neal Stephenson, The Big U (Vintage, 1984), September exterior walk and January tunnel chase; checked against an unofficial English transcription, edition unverified>) · [Source 3](<https://russillosm.com/bigu.html>)
+
+<a id="early-novels-zodiac"></a>
+## [Zodiac](../data/early-novels-zodiac-timeline/geography.json)
+
+The order across the page follows chapter one. Height sorts each scene by its relation to the ride. Points on the same line share a time category and may be far apart.
+
+Trace the lock back to the gate, then follow the messages at Tricia’s desk. The planned return to New Jersey surfaces before the account of the earlier Blue Kills trip.
+
+The lowest band gathers scenes before yesterday, from the hurricane two days ago to the gate last year. No date fixes the Blue Kills visit relative to the storm. The uppermost point is a plan.
+
+[Source 1](<https://groveatlantic.com/book/zodiac/>)
+
+<a id="echoes-of-the-fall"></a>
+## [Echoes of the Fall](../data/echoes-of-the-fall-timeline/geography.json)
+
+Follow the two chapter openings in reading order. Akrit uses the tribute title before the wounded man tries to speak his name. Maniye agrees to hunt with Dog before he invites her to stay.
+
+The river journey has already ended when Maniye crosses the grass. Only Asmander goes on to consult his prince.
+
+Spacing counts selected moments. The cuts mark a change of book and the turn into and out of memory. They give no elapsed time.
+
+[Source 1](<https://extracts.panmacmillan.com/extract?isbn=9780230770072>) · [Source 2](<https://extracts.panmacmillan.com/extract?isbn=9781509830244>)
+
+<a id="eighty-days"></a>
+## [Around the World in Eighty Days](../data/eighty-days-timeline/geography.json)
+
+Towle III fixes the deadline. Each step follows a selected scene in the journey. The station clocks in XXXIV and the correction in XXXVII describe one arrival. Switch to chapter order to see the club door open before the wedding errand is explained.
+
+In XXXVII Fogg credits Aouda. Her proposal sends Passepartout to Wilson, where he learns tomorrow is Sunday. The station arrival left them 23 hours 55 minutes. Scene spacing shows sequence only.
+
+Keep both weekdays at Suez and both dates for the Carnatic. The story gives a three-second window for Fogg’s appearance at the club. The London watch has no date. Verne explains the extra day but leaves open why nobody checked the weekday sooner.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/103/pg103.txt>)
+
+<a id="elder-race"></a>
+## [Elder Race](../data/elder-race-timeline/geography.json)
+
+Read the Lynesse sample first, then Sendra and Nyr in Macmillan’s excerpt. Each step counts one selected passage. Lynesse remembers her first climb two Storm-seasons earlier.
+
+Sendra sees the shaft before Blennardt calls up about the metal. A scene break conceals the descent. The change of narrator gives no time for Nyr’s lesson relative to the chamber.
+
+[Source 1](<https://bingebooks.com/book/elder-race>) · [Source 2](<https://us.macmillan.com/books/9781250388308/enginesofreason/>)
+
+<a id="empty-throne"></a>
+## [The Empty Throne](../data/empty-throne-timeline/geography.json)
+
+The Hodder preview leaves order the scenes within each opening. Each step follows a passage. Reader Dad supplies a separate account of Bas’s later levy.
+
+Read from the basalt walls to Calla’s memory of the night before. The commission explains why she is already on the Fifth.
+
+The gap between books is unknown. Seed, Eudokia and Calla have separate clocks. Six months waiting and nearly four months since Bod’s Wake fall within the eighteen months since departure.
+
+[Source 14](<https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT20>) · [Source 16](<https://books.google.com/books?id=LyjLBgAAQBAJ&pg=PT22>) · [Source 18](<https://readerdad.co.uk/2015/02/18/those-above-by-daniel-polansky/>) · [Source 25](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT14>) · [Source 26](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT15>) · [Source 27](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT16>) · [Source 31](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT20>) · [Source 32](<https://books.google.com/books?id=WKPDCQAAQBAJ&pg=PT21>)
+
+<a id="faerie-queene"></a>
+## [The Faerie Queene](../data/faerie-queene-timeline/geography.json)
+
+Read across for the order of Spenser’s stanzas and up for the order of events. After the empty porch, IV.i.1–3 takes us back to the wedding. After the search in IV.vi.46–47, IV.vii.2–4 explains a second disappearance.
+
+Follow the first plunge to the wedding masque. It precedes Scudamour’s account of the dungeon. The smaller plunge returns only as far as the forest.
+
+The steps count selected scenes. Two evenings and the day between fix Britomart’s wait. The 1590 embrace ends a separate reading and falls outside this sequence.
+
+[Source 1](<https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-11>) · [Source 2](<https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-12>) · [Source 3](<https://en.wikisource.org/wiki/The_Faerie_Queene_(1590/1596)/Books_1_to_3_(1590)/Book_III/Canto_XII#pageindex_590>) · [Source 4](<https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-1>) · [Source 7](<https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-3-6>) · [Source 8](<https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-6>) · [Source 9](<https://standardebooks.org/ebooks/edmund-spenser/the-faerie-queene/text/single-page#canto-4-7>)
+
+<a id="final-architecture"></a>
+## [The Final Architecture](../data/final-architecture-timeline/geography.json)
+
+Read the novels from left to right. Solace’s forty years measure two views of Earth. The Gamin’s history then takes us back to Earth’s destruction. At Drill 17 Havaer remembers two encounters at Far Lux. At Assur Andecka has only moments to interpret an answer.
+
+Steps count selected passages. The Gamin’s disappearance exceeds seventy years by an unknown amount. Havaer’s estimate and the two advertised intervals cannot fix a return date. The closing account follows a guide.
+
+[Source 1](<https://bingebooks.com/book/shards-of-earth>) · [Source 2](<https://adriantchaikovsky.com/the-final-architects-shards-of-earth-eyes-of-the-voice-by-adrian-tchaikovsky.html>) · [Source 3](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/shards-of-earth/9781529051902>) · [Source 4](<https://bingebooks.com/book/eyes-of-the-void>) · [Source 5](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/eyes-of-the-void/9781529051957>) · [Source 6](<https://www.publishersweekly.com/9780316705875>) · [Source 7](<https://www.supersummary.com/eyes-of-the-void/summary/>) · [Source 8](<https://www.scifinow.co.uk/wp-content/uploads/2022/12/Lords-Of-Uncreation-Chapter-One-SciFiNow.pdf>) · [Source 9](<https://www.supersummary.com/lords-of-uncreation/summary/>) · [Source 10](<https://www.publishersweekly.com/9780316705929>)
+
+<a id="fionavar"></a>
+## [The Fionavar Tapestry](../data/fionavar-timeline/geography.json)
+
+Chapters 8, 11 and 6 each let a second account change the meaning of a moment we have already seen. The horizontal order follows the telling. The vertical order follows the action.
+
+Follow Dave to his blackout, then go back with Kevin to the turn that preceded Cavall’s warning.
+
+Spacing marks sequence only. The gaps between books carry no duration. Dave loses track of time in the fight, and neither telling settles what first drew his attention to the boar.
+
+[Source 1](<https://brightweavings.com/hssummertree1/>) · [Source 2](<https://brightweavings.com/wanderingfire/>) · [Source 3](<https://brightweavings.com/darkestroad/>)
+
+<a id="gallic-war"></a>
+## [The Gallic War](../data/gallic-war-timeline/geography.json)
+
+Follow the order of Caesar’s account. I.28 gives the Boii land before I.29 looks back to their departure. VII.9 recalls that settlement. After VII.90, VIII.2 belongs to the continuation attributed to Hirtius.
+
+Read across the upper line from the grant to the town of the Boii. The next Gergovia belongs to the Arverni. In VII.17 Caesar asks both hosts and settlers for grain.
+
+A step advances one selected passage or clause. The breaks skip intervening chapters. Caesar gives no interval between the grant of land and equal rights, and no number of settlers.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/10657/pg10657.txt>)
+
+<a id="gatsby-shandy-sterne"></a>
+## [Tristram Shandy](../data/gatsby-shandy-sterne-timeline/geography.json)
+
+Volume I, XL–XLII, runs from the loose sermon in Toby’s book to the account of a second loss. Read the line numbers across. Lines 4148–4176 take extra space so that the dropped paper, repeated sentence and change of reader stay distinct.
+
+The axis measures print. The prisoner remains unnamed. Trim fears it is Tom, while Walter insists he is hearing a description. Only after the reading do we learn how the sermon came to be in Stevinus.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/1079/pg1079.txt>)
+
+<a id="gatsby-shandy"></a>
+## [The Great Gatsby](../data/gatsby-shandy-timeline/geography.json)
+
+Read across in chapter order and up through the lives Nick describes. In VI he moves the story of Dan Cody ahead of its telling in VIII. The boy’s schedule in IX takes us back to September 1906.
+
+VIII, lines 5699–5712, allows at most 150 minutes from Gad’s Hill at noon to West Egg by half past two. Nick calls the gap three hours.
+
+Heights give a reading of the sequence. Gatsby’s youth is undated. The repeated height for Myrtle’s movement marks one disputed event. The meeting on Fifth Avenue fixes when Tom tells Nick about Wilson, leaving the hour of Wilson’s visit open.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/64317/pg64317.txt>)
+
+<a id="golden-ass"></a>
+## [The Golden Ass](../data/golden-ass-timeline/geography.json)
+
+Follow Adlington’s chapter order, from the flowers Fotis brings in II.10 to the silence after the procession in XI.47. Each step gives one action or perception. The last five steps unfold in just a few lines.
+
+In III.17 Lucius fears what the robbers would do if they saw him change. In XI.47 Isis promises safe passage. Look for the crowd to move before Lucius takes a bite.
+
+The space between steps measures no duration. Many masters intervene between IV.18 and X.45. Lucius describes his hands and feet in detail. The degree of inward change remains open.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/1666/pg1666.txt>)
+
+<a id="gulliver"></a>
+## [Gulliver’s Travels](../data/gulliver-timeline/geography.json)
+
+Read by voyage and chapter. The upper rows follow events at sea and ashore. Below, compare the lengths Gulliver gives with the days between his dates. The wind in II.1 fails the test. The exhibition tour in II.2 passes.
+
+The third voyage ends at anchor on 16 April 1710. Count one more day to the landing. Use that morning to end the absence in III.11 and start the stay at home in IV.1.
+
+Gulliver blames the printer for confused dates and doubts his own corrections in the letter to Sympson. Day counts use Gregorian arithmetic for comparison. The departure on 15 February 1714–15 keeps both years.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/829/pg829.txt>)
+
+<a id="heart-of-darkness"></a>
+## [Heart of Darkness](../data/heart-of-darkness-timeline/geography.json)
+
+Twenty groups of paragraphs follow the telling aboard the Nellie. Count nonempty paragraphs from one in each part of Gutenberg 219. Marlow admits a lie in II ¶29. Only in III ¶85 does he tell us what he said.
+
+The two-month ascent ends in the summary at II ¶4 and again in the sighting at II ¶33. The steamer reaches the bank once. The Nellie remains at anchor.
+
+The intervals show reading order alone. The woman’s call and its answer go untranslated. The Russian supplies the accusation against Kurtz. Marlow alone reports the cabin whisper and his reply to the Intended.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0001>) · [Source 2](<https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0002>) · [Source 3](<https://www.gutenberg.org/cache/epub/219/pg219-images.html#link2H_4_0003>)
+
+<a id="herodotus"></a>
+## [Histories](../data/herodotus-timeline/geography.json)
+
+Read selected passages in Macaulay’s order. II.1 names Cassandane before the inquiry into Egypt. III.1 returns to the march and III.2 repeats the mother’s name.
+
+At Saïs in III.16 the question shifts from the identity of a living daughter to the identity of a dead king.
+
+Each step advances the telling. The two requests are rivals. The boy’s vow in III.3 looks back to childhood and Herodotus doubts it.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/2707/pg2707.txt>)
+
+<a id="hierarchy"></a>
+## [Hierarchy](../data/hierarchy-timeline/geography.json)
+
+Follow the chapters across the break between novels. After the Gate, three lives unfold in separate rows. The traveller with Ostius belongs to Res even while he visits Luceum.
+
+Follow the two mourners from the symbolic pyre to the greeting. Between their visits, Emissa shows Vis what Military can do with a dead prisoner.
+
+Spacing gives reading order. No common clock ties the blow at the pyramid to the voice in Res. Chapter III places both men at the funeral. The guides leave the final identification open to argument.
+
+[Source 1](<https://www.simonandschuster.com/books/The-Will-of-the-Many/James-Islington/Hierarchy/9781982141172>) · [Source 2](<https://chapter-summaries.com/books/the-will-of-the-many/chapters/>) · [Source 3](<https://www.supersummary.com/the-will-of-the-many/part-3-chapters-52-60-summary/>) · [Source 4](<https://www.supersummary.com/the-will-of-the-many/summary/>) · [Source 5](<https://www.bookseriesrecaps.com/the-will-of-the-many-summary-recap/>) · [Source 6](<https://www.simonandschuster.com/books/The-Strength-of-the-Few/James-Islington/Hierarchy/9781982141233>) · [Source 7](<https://www.everand.com/book/933681800/The-Strength-of-the-Few>) · [Source 8](<https://chapter-summaries.com/books/the-strength-of-the-few/chapters/>) · [Source 9](<https://miscellanyoffiction.com/summaries/the-strength-of-the-few/>) · [Source 10](<https://www.supersummary.com/the-strength-of-the-few/summary/>)
+
+<a id="ibn-battuta"></a>
+## [Ibn Battuta, Travels](../data/ibn-battuta-timeline/geography.json)
+
+The axis counts printed pages in Samuel Lee’s 1829 abridgment. Switch to passage order to separate two actions on page 226. The Hijri dates stay with their own verbs.
+
+Twice Ibn Battuta ends his journey in Fez. In between, page 230 brings him to the same court on the way from Granada to Sigilmasa. The list of riverside towns on page 237 precedes his visits on page 241.
+
+Page 242 dates departure from Nakda. Page 243 leaves arrival open. Fordham’s editorial transition puts arrival in December 1355. Tresso, pp. 141–142, assigns that month to completed dictation and puts settlement in early 1354.
+
+[Source 1](<https://upload.wikimedia.org/wikipedia/commons/b/bd/The_Travels_of_Ibn_Bat%C5%ABta.pdf>) · [Source 2](<https://sourcebooks.web.fordham.edu/source/1354-ibnbattuta.asp>) · [Source 3](<https://ojs.unito.it/index.php/kervan/article/download/5785/5229/#page=11>)
+
+<a id="kalevala"></a>
+## [Kalevala](../data/kalevala-timeline/geography.json)
+
+Read selected passages in the order of Crawford’s runes. Each step advances one scene. The smith counts three grinding days in XXXVIII, lines 20237–20250.
+
+After the prayer on shore, skip to Rune L. Wainamoinen predicts a return as he departs, then anchors at the horizon.
+
+The gaps skip other adventures. The three accounts in XLIII follow one another in the telling. Their spacing cannot date the journeys or tell how much of the lid Louhi takes.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/5186/pg5186.txt>)
+
+<a id="kebra-nagast"></a>
+## [Kebra Nagast](../data/kebra-nagast-timeline/geography.json)
+
+Each step follows a selected scene in Budge’s chapter order. Solomon’s son takes the royal name David at his anointing in 39. Mâkĕdâ hands him the throne of Ethiopia in 86.
+
+Chapter 53 gives a day from Gâzâ to Mesrîn, a distance compared to thirteen days of marching. Chapter 84 gives a day from Jerusalem to Waḳêrôm. The endpoints differ, so the days cannot be added.
+
+The camp disclosure in 53 precedes the priest’s discovery in the telling. Their hours cannot be aligned. The break skips from Solomon’s return in 61 to the son’s journey in 84.
+
+[Source 11](<https://sacred.plzhalp.us/afr/kn/kn047.htm>) · [Source 16](<https://sacred.plzhalp.us/afr/kn/kn061.htm>) · [Source 17](<https://sacred.plzhalp.us/afr/kn/kn064.htm>) · [Source 20](<https://sacred.plzhalp.us/afr/kn/kn069.htm>) · [Source 21](<https://sacred.plzhalp.us/afr/kn/kn092.htm>) · [Source 22](<https://sacred.plzhalp.us/afr/kn/kn094.htm>)
+
+<a id="library-trilogy"></a>
+## [The Library Trilogy](../data/library-trilogy-timeline/geography.json)
+
+The novels tell us who pays before we see who found the book. Read from the sentence against Hellet back to Celcha’s discovery, then on to the chamber he opens ten years later.
+
+Follow Hellet’s blood across the break between novels. Anne meets the visitors before the telling returns to Livira in the portal.
+
+Each step follows a passage. The first novel’s crossings and the second novel’s ending come from guides. Anne’s November afternoon gives no date for Livira’s landing.
+
+[Source 1](<https://www.supersummary.com/the-book-that-wouldnt-burn/summary/>) · [Source 2](<https://www.goodreads.com/topic/show/22416231-the-book-that-wouldn-t-burn-the-book-that-wouldn-t-burn-1-may-15-202?page=2>) · [Source 3](<https://www.everand.com/book/768302744/The-Book-That-Broke-the-World>) · [Source 4](<https://reactormag.com/excerpts-the-book-that-broke-the-world-by-mark-lawrence/>) · [Source 5](<https://www.supersummary.com/the-book-that-broke-the-world/summary/>) · [Source 6](<https://www.everand.com/book/841908207/The-Book-That-Held-Her-Heart>)
+
+<a id="locked-tomb"></a>
+## [The Locked Tomb](../data/locked-tomb-timeline/geography.json)
+
+Follow each disclosure in reading order. Camilla’s twelve years of letters enter when she recalls them. Harrow remembers Gideon in chapter 43. Gideon fights in chapter 44.
+
+From the Ninth’s landing to the Seventh’s exposure, follow the name Dulcinea. A new book starts beyond each break. In Nona, the message to Palamedes falls beyond the recording.
+
+Equal steps count selected passages. The River alternatives have no common clock with the Mithraeum. Nona’s revisions fit between two clicks, with no duration assigned.
+
+[Source 6](<https://www.onefleshonepod.com/transcripts/transcript-20-the-seventh-saint-to-serve-the-king-undying>) · [Source 5](<https://www.supersummary.com/gideon-the-ninth/act-4-chapters-26-36-summary/>) · [Source 9](<https://www.supersummary.com/harrow-the-ninth/act-5-epilogue-summary/>) · [Source 12](<https://bingebooks.com/book/nona-the-ninth>) · [Source 13](<https://www.supersummary.com/nona-the-ninth/summary/>)
+
+<a id="low-town-return"></a>
+## [The Soft Touch](../data/low-town-return-timeline/geography.json)
+
+Geraldine notices a hostile audience in the alley. She misses the approach of McCourt’s five men. When three of the Unredeemed appear, the narrator tells us she had already noticed them.
+
+The last part of the walk opens into the courtyard. From the correction about the Crane through the closing of the stranger’s eyes, the action stays by the tower.
+
+Read in the order of disclosure. No clock times separate the encounters. We learn of her earlier glimpse when the second party arrives.
+
+[Source 1](<https://www.grimdarkmagazine.com/exclusive-excerpt-the-soft-touch-low-town-3-5-by-daniel-polansky/>)
+
+<a id="low-town"></a>
+## [Low Town](../data/low-town-timeline/geography.json)
+
+Chapter 1 dates the promise of clean passes a fortnight before breakfast. A question at the bar takes Warden back three days to Tara’s disappearance.
+
+The afternoon collapses into a few lines. His encounter with Mac and the stop for food have no street between them in the telling.
+
+Each step marks one selected moment. The intervals differ in length. The last alley gives Warden a possible name for the child.
+
+[Source 1](<https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/>) · [Source 2](<https://www.books-express.ro/low-town/p/fm,9780307743343>)
+
+<a id="lusiads"></a>
+## [The Lusiads](../data/lusiads-timeline/geography.json)
+
+The king asks for the voyage in II, 4674–4693. Vasco recalls Ourique in III, his commission in IV and the departure in V. The dangers in V, 7629–7630 repeat three episodes from I–II.
+
+The ships leave Melinda in VI, 7800–7818. The lookout’s cry comes before the approach to Calicut in VII. The ports on the globe in X belong to a vision.
+
+The steps mark selected scenes. They give no duration. The standard marks Mickle’s release scene (IX, 10463–10476). In Portuguese VIII.93–96 and IX.8–14 Vasco goes free before his factors are detained.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/32528/pg32528.txt>) · [Source 2](<https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/VIII>) · [Source 3](<https://pt.wikisource.org/wiki/Os_Lus%C3%ADadas_%28grafia_atualizada%29/IX>)
+
+<a id="mabinogion"></a>
+## [The Four Branches of the Mabinogi](../data/mabinogion-timeline/geography.json)
+
+Read the branches in Guest’s order, with each step a selected passage. In Branwen, 6896–6906 and 6933–6954, the head’s two stops are first foretold and then narrated.
+
+The third door faces Cornwall. Opening it revives grief at Gwales. The party then travels to London (Branwen, 6958–6967).
+
+At Narberth seven years is the prescribed penance, with only part of a year told at first (Pwyll, 6335–6344). The seven companions cannot reckon their eighty years at Gwales. Neither passage fixes Pryderi’s age.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/5160/pg5160.txt>)
+
+<a id="malory"></a>
+## [Le Morte d’Arthur](../data/malory-timeline/geography.json)
+
+Each step is a passage. After Launcelot tells Arthur what he knows in XVII.17 the tale turns back to Galahad. Follow Bors from the second Carbonek visit in XVII.19 to the clerks in XVII.23.
+
+Open the links to find the two sources of Launcelot’s report. The greeting carried by Bors is delivered after the passage about the books.
+
+Gawaine’s vow gives no common clock. He is already back when Launcelot returns. Even the half year that father and son spend aboard in XVII.13 becomes more than half a year in Bors’s closing words.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/1252/pg1252.txt>)
+
+<a id="mandeville"></a>
+## [The Travels of Sir John Mandeville](../data/mandeville-timeline/geography.json)
+
+The axis follows chapters IV–XIV in the modernized Cotton text. Passage order separates the sailing, the day and a half, the mileage and the view in XIV.
+
+Follow Samuel’s tomb. XI names the hill, XII recalls the burial and XIV brings a pilgrim up from Emmaus. The first sight can belong to one approach.
+
+The guide offers choices to future pilgrims. The narrative supplies no calendar for these roads. XIII distinguishes kinds of mile on a different journey and leaves the conflict between X and XIV open.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/782/pg782.txt>)
+
+<a id="marco-polo"></a>
+## [The Book of Ser Marco Polo](../data/marco-polo-timeline/geography.json)
+
+Each step on the axis is one chapter of Book I in Yule and Cordier. Switch to passage order to separate the invitations to travel from the stay and from the falcon country.
+
+Twelve chapters after XLIV, the narrator returns to Campichu. The line for the Polos stays empty through the history of the Kaans. In II.XXXV the book explicitly sends Marco west from Cambaluc.
+
+Yule’s notes to XLIV and LVI give different parties and different distances. The promise of sixty days cannot date a northern journey for Marco.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/10636/pg10636.txt>) · [Source 2](<https://www.gutenberg.org/cache/epub/12410/pg12410.txt>)
+
+<a id="martin-fierro"></a>
+## [Martín Fierro](../data/martin-fierro-timeline/geography.json)
+
+El Gaucho III promises relief in six months. Fierro reports three years in VI. In La Vuelta XI he counts three in service, two as a fugitive and five beyond the frontier.
+
+After the break, read by canto. II returns to the same crossing. XXVI supplies the name missing in VI. Four men part in XXXIII without disclosing their destinations.
+
+Fierro allows for error. His separation from Cruz lasts at least about two years inside those five. Its bar shares the crossing as a starting point for comparison. The exact dates remain open.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/14765/pg14765.txt>) · [Source 2](<https://www.gutenberg.org/cache/epub/15066/pg15066.txt>)
+
+<a id="metamorphoses"></a>
+## [Metamorphoses](../data/metamorphoses-timeline/geography.json)
+
+Follow the order of disclosure in selected passages of A. S. Kline’s translation. The sisters’ flight at VI.667–674 also draws on the Latin. A memory enters at the moment of telling.
+
+At XII.429–535 follow the account of descent, the sight of a bird, then the name Mopsus gives it. Compare Anius at XIII.640–674. He saw the doves and cannot explain the change.
+
+The intervals measure steps in the telling. Calchas predicts nine years and Pythagoras describes five centuries. Neither figure dates the surrounding stories. Nestor and Mopsus share a single sighting.
+
+[Source 1](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph.php>) · [Source 2](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph5.php>) · [Source 3](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph6.php>) · [Source 4](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph8.php>) · [Source 5](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph11.php>) · [Source 6](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph12.php>) · [Source 7](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph13.php>) · [Source 8](<https://www.poetryintranslation.com/PITBR/Latin/Metamorph15.php>) · [Source 9](<https://www.thelatinlibrary.com/ovid/ovid.met6.shtml>)
+
+<a id="moll-flanders"></a>
+## [Moll Flanders](../data/moll-flanders-timeline/geography.json)
+
+The steps follow selected passages from the title page to the resolution in England. Line numbers count from the header of Gutenberg 370, revised 3 September 2026.
+
+Moll announces boarding in lines 10426–10442 before returning to the prison. The ship at 11053–11057 belongs to the same voyage.
+
+James sees the first £100 before the disclosure. The later inventory follows the arrival of a cargo. Lines 12024–12053 look back, leaving the exact order of the inventory and disclosure open.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/370/pg370.txt>)
+
+<a id="orlando-furioso"></a>
+## [Orlando Furioso](../data/orlando-furioso-timeline/geography.json)
+
+Follow selected stanzas of Rose’s verse. In XII.XX one heading holds both views of the apparition. The turn in XXIII comes before Angelica’s concealed arrival in XXVI.
+
+The leap from heaven to earth in XXXV.XXX belongs to the narrator. Astolpho stays with John. Follow the flask to Orlando in XXXIX.LVII.
+
+Spacing counts selected passages only. Two glances can share a stanza even when the knights look separately. The Arguments can run ahead of the verse, as Catay does in XIX.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/615/pg615.txt>)
+
+<a id="os-sertoes"></a>
+## [Os Sertões](../data/os-sertoes-timeline/geography.json)
+
+Últimos Dias IV follows the walk of 28 September. After the break, VI gives the fall on the fifth and the destruction on the sixth. Spacing follows scenes within each passage.
+
+Switch to passage order. The count of houses now comes before the discovery of the body, as it does on the page.
+
+The last days keep the chapter’s day numbers. The commission finds the body at dawn before the destruction ends. The photograph and written record follow the discovery. Their position relative to the last demolition is uncertain.
+
+[Source 1](<https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/%C3%9Altimos_Dias/IV&oldid=37898>) · [Source 2](<https://pt.wikisource.org/w/index.php?title=Os_Sert%C3%B5es/%C3%9Altimos_Dias/VI&oldid=41001>)
+
+<a id="paradise-lost"></a>
+## [Paradise Lost](../data/paradise-lost-timeline/geography.json)
+
+The narrator looks ahead from II.1023–1033 to X.301–350. Raphael looks back at the descent in VI.871–879. Michael shows the flood in XI.842–851 before Adam and Eve leave in XII.625–649.
+
+Satan crosses Chaos without a road in Book II and returns by the causeway in X.414–420. Adam stays on the hill while Michael shows him the future.
+
+The steps give order alone. The pause at the lake, creation and Adam’s earliest memory share a broad interval. Their positions leave the relation between human and heavenly days open.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/26/pg26.txt>)
+
+<a id="pilgrims-progress"></a>
+## [The Pilgrim’s Progress](../data/pilgrims-progress-timeline/geography.json)
+
+Read the two dreams in the order of Offor’s text. Each step is a scene. The prayer begins about midnight on Saturday. The seven days belong to the later demolition.
+
+Follow Much-afraid from the return of the eight to her father’s summons. At the river she makes her own choice.
+
+The interval between dreams has no date. Christiana has up to ten days to answer her call. The dreamer leaves before seeing any of her sons cross.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/6048/pg6048.txt>) · [Source 2](<https://publish.uwo.ca/~shroyer/authors/Bunyan/texts/Pilgrim_2_ch.html>)
+
+<a id="ramayana"></a>
+## [Vālmīki’s Rāmāyaṇa](../data/ramayana-timeline/geography.json)
+
+Griffith II.CXII–VI.CXX places the earlier scenes. On the flight, Yuddha 123.1–56 supplies the order of Rāma’s recollections and Sītā’s interruption. Griffith VI.CXXIX–CXXX supplies the reunion.
+
+Read to the right through the poem. Read down from the flight to the events recalled. The car keeps flying while Rāma speaks of the past.
+
+Each step marks an episode, with no claim about elapsed time. Smith 6.111.14–17 passes straight to the mountain. The halt belongs only to the expanded flight.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/24869/pg24869.txt>) · [Source 2](<https://www.valmikiramayan.net/utf8/yuddha/sarga123/yuddhaitrans123.htm>) · [Source 3](<https://indology.info/bombay/ramayana/text/UD/Ram06.txt>)
+
+<a id="reamde-and-fall"></a>
+## [Reamde and Fall](../data/reamde-and-fall-timeline/geography.json)
+
+Follow selected scenes from the reunion and Day 0 into the search, then from Sophia’s visit to the attack in Bitworld. Martín places Daisy’s introduction on page 486 and Egdod’s recognition on page 491.
+
+Steps show reading order. The earlier sighting belongs to the report and has no exact date relative to the game search. The light and the recognition share a scene. Earth and Bitworld have no common clock here.
+
+[Source 1](<https://dlil.overdrive.com/media/571921>) · [Source 2](<https://www.supersummary.com/reamde/summary/>) · [Source 4](<https://crimereads.com/fall-or-dodge-in-hell/>) · [Source 7](<https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=204>) · [Source 8](<https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=209>)
+
+<a id="river-of-stars"></a>
+## [River of Stars](../data/river-of-stars-timeline/geography.json)
+
+The page numbers include the title page of the Roc sample. The birds go quiet when four men block the way. They sing again just before Daiyan takes to the woods.
+
+Follow the sixth shot down to Wang’s memoir. The man who falls is still alive when Daiyan turns to the last runner.
+
+Daiyan wonders why the gibbons cry out. No tiger appears. Pages 26 and 27 bring in Wang’s later writing while the fighters are still on the road in the story.
+
+[Source 1](<https://www.fantasybookcafe.com/wp-content/uploads/2013/02/river-of-stars-chapter1-excerpt.pdf>)
+
+<a id="robinson-crusoe"></a>
+## [Robinson Crusoe](../data/robinson-crusoe-timeline/geography.json)
+
+Each step follows a passage in Crusoe’s telling. The journal opens by repeating the landing in Chapter III. The two anniversary totals compare his count with arithmetic on the same dates.
+
+The September sailings are eight years apart (225–237, 1350–1355). The voyage begun in 1694 takes Crusoe back to the island for a separate visit (10143–10173).
+
+Crusoe neglects Sunday marks and offers two lengths of sleep. He dates Friday’s rescue by weekday alone. Neither his later trust in his years nor the date he attributes to the ship can restore that weekday.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/521/pg521.txt>)
+
+<a id="roland"></a>
+## [The Song of Roland](../data/roland-timeline/geography.json)
+
+Count the 291 laisses in the order of Scott-Moncrieff’s translation. Oliver’s request at line 1409 and the first sounding at 2288 stand 50 laisses and 879 file lines apart. Lines start with the Gutenberg header.
+
+Charles comes to the field in 177. Pursuit and a night in camp intervene before he returns to find Roland in 204–205. In 267 the horn stays at Burdele and the bodies cross to Blaive.
+
+The breaks change the scale. Laisses 133–135 give overlapping accounts, leaving the number of blasts and the elapsed time open. Oliver imagines an earlier victory in 131.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/391/pg391.txt>)
+
+<a id="sarantine-mosaic"></a>
+## [The Sarantine Mosaic](../data/sarantine-mosaic-timeline/geography.json)
+
+Each step marks a disclosure in the first chapter of one volume. Read across the break from Varena to Kerakek. Gisel speaks before Crispin reads. Shaski calls before Rustem steps back inside.
+
+Count three passes through one gate. Only the middle crossing takes Rustem into the garden from the road.
+
+The steps carry no fixed duration. The apprentices report the deaths after Crispin decides. The order of the deaths and his choice remains open.
+
+[Source 1](<https://brightweavings.com/sailing/>) · [Source 2](<https://brightweavings.com/lord1/>)
+
+<a id="seveneves"></a>
+## [Seveneves](../data/seveneves-timeline/geography.json)
+
+The opening gives Zero in UTC. The council passage counts eight women. Part Three opens five millennia later, when seven maternal lines still shape life in orbit.
+
+The station reaches the Cleft in Part Two. In Part Three an inland encounter precedes Donno’s report, Sonar’s account and the meeting at the coast.
+
+Spacing counts scenes. The break spans the change of era. The expedition learns of the Diggers and Pingers long after each community found shelter.
+
+[Source 1](<https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/>) · [Source 2](<https://sydneyreviewofbooks.netlify.app/reviews/moon-made-of-cheese-seveneves-by-neal-stephenson>) · [Source 3](<https://en.wikipedia.org/wiki/Seveneves>) · [Source 4](<https://necromancyneverpays.wordpress.com/2016/02/29/seveneves/>) · [Source 5](<https://makingsciencepublic.com/2019/12/04/the-power-of-plasticity-epigenetics-in-science-fiction/>) · [Source 6](<https://nicdevera.wordpress.com/2021/01/04/notes-on-seveneves-by-neal-stephenson/>) · [Source 7](<https://www.supersummary.com/seveneves/part-3-epilogue-summary/>)
+
+<a id="shadows-of-the-apt"></a>
+## [Shadows of the Apt](../data/shadows-of-the-apt-timeline/geography.json)
+
+Each number opens a novel. Within it the steps follow what a witness learns, from the accusation at Myna to the lights above Che. The breaks follow Tchaikovsky’s suggested pauses after books four and seven.
+
+Taki’s view improves on her return over the ships in book three. Her stop at Helleron in book eight divides a different flight.
+
+Spacing counts selected moments in the telling. Alvdan’s eight years belong to his recollection alone. Che cannot even count the days she has spent below the Seal.
+
+[Source 1](<https://extracts.panmacmillan.com/extract?isbn=9780230736450>) · [Source 2](<https://extracts.panmacmillan.com/extract?isbn=9780230739581>) · [Source 3](<https://extracts.panmacmillan.com/extract?isbn=9780230746954>) · [Source 4](<https://extracts.panmacmillan.com/extract?isbn=9780330521260>) · [Source 5](<https://extracts.panmacmillan.com/extract?isbn=9780330533935>) · [Source 6](<https://books.google.com/books?id=RixCOwbCM5EC&pg=PT28&vq=pirates>) · [Source 7](<https://www.panmacmillan.com/authors/adrian-tchaikovsky/the-sea-watch/9781529050363>) · [Source 8](<https://books.google.com/books?id=RixCOwbCM5EC&pg=PT178&vq=pirates>) · [Source 9](<https://extracts.panmacmillan.com/extract?isbn=9780230761728>) · [Source 10](<https://extracts.panmacmillan.com/extract?isbn=9780230766068>) · [Source 11](<https://extracts.panmacmillan.com/extract?isbn=9780230771406>) · [Source 12](<https://extracts.panmacmillan.com/extract?isbn=9780230770089>) · [Source 13](<https://adriantchaikovsky.com/faq.html>)
+
+<a id="simplicissimus"></a>
+## [The Adventurous Simplicissimus](../data/simplicissimus-timeline/geography.json)
+
+Each step follows a selected passage in the 1912 English abridgment. Line numbers count from the header of Gutenberg 33858. The first break follows Book V. The second marks the change from the hermit’s words to a synopsis of the captain’s account.
+
+Book V closes in the Spessart. Goodrick resumes midway through chapter xix of the continuation. The journey between the two retreats is missing. The editor questions where the island tale belongs (Appendix B, lines 14587–14592).
+
+The captain learns about the plunder later. The theft and its disclosure at the hut are two mentions of the same loss (Appendix B, lines 14559–14581).
+
+[Source 1](<https://www.gutenberg.org/cache/epub/33858/pg33858-images.html>) · [Source 2](<https://www.gutenberg.org/cache/epub/33858/pg33858.txt>)
+
+<a id="snow-crash"></a>
+## [Snow Crash](../data/snow-crash-timeline/geography.json)
+
+The box is twenty minutes old when Hiro picks it up. The windshield echoes its timer. Six readings follow the order from the chute to Mr. Pudgely’s shoes.
+
+Count from the box in the pool to the one on the shoes. The first 255 seconds include the conversation and the ride through the gate. Y.T. has another 22 seconds to go. Together they make 277, with six to spare.
+
+The 277 seconds after the pool include the conversation. The next reading comes inside White Columns. Neither the change of hands nor the gate scan has an exact time.
+
+[Source 1](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=22>) · [Source 2](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=24>) · [Source 3](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=27>) · [Source 4](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=29>) · [Source 5](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=30>) · [Source 6](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=47>) · [Source 7](<https://cdn.penguin.co.uk/dam-assets/books/9780241629833/9780241629833-sample.pdf#page=48>)
+
+<a id="space-trilogy"></a>
+## [The Space Trilogy](../data/space-trilogy-timeline/geography.json)
+
+Read across in chapter order. Height follows the order of events. In Perelandra II the narrator sees the wound before III takes us back to the ocean. XV supplies the tooth marks.
+
+Jane’s dream appears when she reports it in IX.1. In XVII the prospect of Ransom’s healing is still a hope.
+
+A step stands for a selected passage. The wait in England spans the whole absence. Tor’s single circuit in XVII covers only the gathering. Lewis gives the last novel a loose postwar setting.
+
+[Source 1](<https://www.fadedpage.com/books/20140326/html.php>) · [Source 2](<https://www.fadedpage.com/books/20141201/html.php>) · [Source 3](<https://www.fadedpage.com/books/20141232/html.php>)
+
+<a id="sprawl"></a>
+## [The Sprawl trilogy](../data/sprawl-timeline/geography.json)
+
+Follow the novels in volume order. Each section follows selected scenes as they appear. A vertical pair can join a person’s location to what they experience there.
+
+At the door in Brussels, Marly can feel the railing in Güell Park. Find both places at the same instant.
+
+The gaps between volumes carry no dates. Two accounts place the last novel seven or eight years after Count Zero. Turner’s son being seven in a closing scene cannot settle that question.
+
+[Source 16](<https://www.penguinrandomhouse.com/series/C1E/sprawl-trilogy/>) · [Source 17](<https://fanac.org/fanzines/Paperback_Inferno/paperback_inferno_82_sawyer_1990-02_bsfa.pdf#page=3>) · [Source 18](<https://en.wikipedia.org/wiki/Mona_Lisa_Overdrive>) · [Source 11](<https://www.supersummary.com/count-zero/chapters-30-36-summary/>)
+
+<a id="stormlight-dawnshard"></a>
+## [Dawnshard](../data/stormlight-dawnshard-timeline/geography.json)
+
+Chapter 16 brings Cord and Rysn into the chamber. The Dawnshard changes hands before negotiations. Rysn’s proposed account looks back at their swim.
+
+The spacing follows scene order. The chapter guide supplies the tunnel and names the destination of the departing ship. PT168 and PT187 locate Rysn’s posture and proposed account in the ebook.
+
+[Source 1](<https://www.supersummary.com/dawnshard/chapter-16-epilogue-summary/>) · [Source 3](<https://books.google.com/books?id=c88HEAAAQBAJ&pg=PT187&vq=mural>) · [Source 2](<https://books.google.com/books?id=c88HEAAAQBAJ&pg=PT168&vq=mural>)
+
+<a id="stormlight-edgedancer"></a>
+## [Edgedancer](../data/stormlight-edgedancer-timeline/geography.json)
+
+The opening chapters take Lift through northern Tashikk to Yeddaw. The later chapter accounts separate seeing Mik well, recognizing the Stump’s work and healing the refugees.
+
+The chapter 19 confrontation gives no clock for the Everstorm. Horizontal positions follow scenes. The chapter 20 return ends at the city entrance.
+
+[Source 2](<https://coppermind.net/wiki/Edgedancer_%28novella%29>) · [Source 1](<https://us.macmillan.com/books/9781250166548/edgedancer/>) · [Source 3](<https://coppermind.net/wiki/Edgedancer/Summary>) · [Source 4](<https://reactormag.com/edgedancer-reread-chapters-19-and-20/>)
+
+<a id="stormlight"></a>
+## [The Stormlight Archive](../data/stormlight-timeline/geography.json)
+
+The Way of Kings gives the gap of 4,500 years. Across the feast, follow each account in local sequence. The first and fifth prologues meet at the sphere. Switch to reading order to see them separate.
+
+Spacing within the night gives each account room to unfold. Only the courtyard exchange joins the two accounts here. The continuity editor pairs chapters 12 and 40 on one day, with one or two days unresolved elsewhere. The contest comes much later.
+
+[Source 1](<https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prelude>) · [Source 2](<https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prologue>) · [Source 8](<https://www.brandonsanderson.com/blogs/blog/oathbringers-timeline>) · [Source 3](<https://reactormag.com/excerpt-brandon-sanderson-words-of-radiance-prologue-chapter-one-and-two/>) · [Source 4](<https://reactormag.com/oathbringer-brandon-sanderson-prologue/>) · [Source 5](<https://www.hachette.co.uk/wp-content/uploads/2020/10/Rhythm-of-War-UK-Chapter-sampler.pdf>) · [Source 6](<https://bingebooks.com/book/wind-and-truth>) · [Source 7](<https://reactormag.com/read-wind-and-truth-by-brandon-sanderson-preface-and-prologue/>) · [Source 9](<https://www.supersummary.com/wind-and-truth/part-10-postlude-summary/>)
+
+<a id="sundiata"></a>
+## [The Epic of Sundiata](../data/sundiata-timeline/geography.json)
+
+Compare Berkeley’s Helpers and Climax with lines 2668–2930 of Sisòkò’s Son-Jara in Johnson’s translation. In one account the bard arrives before the battle. In the other, Son-Jara finds him after victory.
+
+Follow the name Bala Faseke from captivity to the call to rise. The verse switches back to Doka when Mansa Saman takes him on his shoulders.
+
+Victory aligns the two tellings for comparison. The spaces order episodes within each telling. They imply no common dates or elapsed time. The Radio Mali letter concerns the singer.
+
+[Source 1](<https://orias.berkeley.edu/sundiata-plot-summary>) · [Source 2](<https://www.scribd.com/document/1009141545/Son-Jara-The-Mande-Epic>)
+
+<a id="tacitus"></a>
+## [Tacitus, Annals](../data/tacitus-timeline/geography.json)
+
+The sequence follows selected sections in the Wikisource translation. Read II.30–32 across the three lines. Libo contests the handwriting, the Senate pursues the case after his death and the accusers receive his estate.
+
+Steps count passages. The breaks mark a loss after V.5 and the missing Books VII–X. V.6 opens mid-speech. At XVI.35 the text ends as Thrasea turns to Demetrius.
+
+[Source 30](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)>) · [Source 5](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#30>) · [Source 6](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#31>) · [Source 7](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_2#32>) · [Source 15](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#5>) · [Source 16](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_5#6>) · [Source 19](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_6#51>) · [Source 20](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_11#2>) · [Source 29](<https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_16#35>)
+
+<a id="termination-shock"></a>
+## [Termination Shock](../data/termination-shock-timeline/geography.json)
+
+The chapter opens in the cockpit, then goes back to Adele. Follow Rufus from the July call to the lake at midnight and the airport road at 16:06. The two accounts describe one collision on Goldmann pages 18–19 and 66.
+
+Switch to reading order to see how the chapter delays the history of the animal Rufus recognizes.
+
+The intervals show sequence. The time on the road belongs to Rufus’s sighting. The cockpit gives no matching minute. The local thunderstorm and the hurricane threatening Houston are separate events.
+
+[Source 1](<https://bingebooks.com/book/termination-shock>) · [Source 2](<https://content.penguinrandomhouse.de/content/edition/excerpts_extended/Leseprobe_978-3-442-31681-6.pdf>)
+
+<a id="terra-ignota"></a>
+## [Terra Ignota](../data/terra-ignota-timeline/geography.json)
+
+Read from the writing dates back to what each writer remembers. Sniper signs in May, Canner writes the April interview in July and 9A’s September writing finally overlaps the events of chapter 3.
+
+Canner reports a two-hour flight to Indonesia without a local arrival date. 9A sees Chile from Romanova through lenses.
+
+The year 2454 for the March kidnapping and April interview follows the surrounding dates. Only a plot summary dates the hospital account. Sniper’s waking and the original inauguration have no independent dates here.
+
+[Source 3](<https://reactormag.com/excerpts-ada-palmer-too-like-the-lightning-chapter-4/>) · [Source 4](<https://us.macmillan.com/books/9781466858756/sevensurrenders/>) · [Source 5](<https://en.wikipedia.org/w/index.php?title=Seven_Surrenders&oldid=1384480988>) · [Source 7](<https://us.macmillan.com/books/9781466858763/thewilltobattle/>) · [Source 9](<https://www.everand.com/book/622113999/Perhaps-the-Stars>)
+
+<a id="the-last-light-of-the-sun"></a>
+## [The Last Light of the Sun](../data/the-last-light-of-the-sun-timeline/geography.json)
+
+The faerie knows who died first before Kay tells us about the sword and the axe. Read across the two breaks in his composite reading to Alun’s recognition on the water.
+
+Follow the senses at the pool. Alun hears music, sees light and notices the hammer on the saddle cloth before he recognizes his brother.
+
+Each step follows the telling. The change from present to past tense gives no measure of the interval between the claim and the procession.
+
+[Source 1](<https://brightweavings.com/hslastlight/>)
+
+<a id="the-lions-of-al-rassan"></a>
+## [The Lions of Al-Rassan](../data/the-lions-of-al-rassan-timeline/geography.json)
+
+In chapter 5 the split boot joins paragraphs 1 and 18. Between them Garcia remembers leaving Orvilla, getting mounts at Lobar and sending four men to Esteren.
+
+Follow the charge from the wood to the halt. At the wall Miranda asks why Garcia rode that way. Her permission to report in Esteren comes before the survivors set off west in paragraph 81.
+
+The steps show order. Paragraph 17 counts two days from the parting. The ten days in paragraph 18 follow that pause in the story. The whole journey has no stated length.
+
+[Source 1](<https://brightweavings.com/lions-2/>)
+
+<a id="three-kingdoms"></a>
+## [Romance of the Three Kingdoms](../data/three-kingdoms-timeline/geography.json)
+
+Read the numbered chapters of the Chinese text from the opening maxim to the surrender of Wu. Each step advances one chosen scene. Chapter 80 takes four steps, from the transfer to Cao Pi through Liu Bei’s accession.
+
+Compare the news that reaches Chengdu in chapter 80 with the memorial that reaches Wei in chapter 98. In each case the reader sees an accession before a rival hears of it.
+
+The gaps between scenes measure no lapse of time. The narrator shows Xian leaving alive. The report of his death remains a rumour even after Chengdu goes into mourning.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/23950/pg23950.txt>)
+
+<a id="thucydides"></a>
+## [History of the Peloponnesian War](../data/thucydides-timeline/geography.json)
+
+Thucydides counts summers and winters in II.1 and V.20. Read each war year down from summer to winter. The lines from the book openings show which season contains the opening scene. At VI.1 follow the line past summer to the winter of Melos.
+
+Spring opens the summer half. At lines 5630–5641 winter approaches before the wording confirms it. Events are placed where the narrator tells them. The bracket at 18832–18833 forecasts winter, so the last column ends at summer twenty-one.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/7142/pg7142.txt>)
+
+<a id="tigana"></a>
+## [Tigana](../data/tigana-timeline/geography.json)
+
+Chapter 8 moves from an autumn naming day through a hungry winter to repeated spring encounters. The first comes in the morning. The wager comes after the spring Ember Days.
+
+Follow the boys to the corner in paragraph 52. Dianora can still hear and see them in the square. Their work site lies outside her view.
+
+Steps follow the telling. The break leaves the intervening years unmeasured. Webb pairs the siblings on a later Ember Day. Töyrylä places Alessan’s sense of kinship before the reader’s discovery.
+
+[Source 1](<https://brightweavings.com/tigana/>) · [Source 2](<https://brightweavings.com/ambiguities-and-divided-loyalties-focalization-in-guy-gavriel-kays-tigana/>) · [Source 3](<https://brightweavings.com/webbtigana/>)
+
+<a id="tom-jones"></a>
+## [Tom Jones](../data/tom-jones-timeline/geography.json)
+
+Each step is an action at Upton in Book X. Partridge’s discovery in chapter 6 explains his first answer in chapter 7. Susan’s answer reaches back to Sophia’s instruction in chapter 5.
+
+Chapter 9 takes us back to the ride from Gloucester. It brings Sophia to the same inn where we have already seen her leave in chapter 5.
+
+X.5 gives the order and X.6 puts the muff on the quilt. The moment of delivery goes untold. The narrator offers two reasons for Susan to speak, a love of justice and Tom’s good looks. He leaves the choice open.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/6593/pg6593.txt>)
+
+<a id="tyrant-philosophers-tent"></a>
+## [House of Open Wounds](../data/tyrant-philosophers-tent-timeline/geography.json)
+
+Read across the printed pages of Hell – The Butcher. A gesture sends the silent man on before the Butcher starts dispensing doses. The pipe sounds long before we hear why he permits it.
+
+Chapter 1, pp. 1–10. Follow the first arrivals into the tent and the grey woman out. The last sound comes from the fighting.
+
+Spacing follows the order of the passages. No duration or loudness is given. The final stretchers are still on the way.
+
+[Source 1](<https://www.bloomsbury.com/media/csklqwul/house-of-open-wounds-1st-chapter.pdf>)
+
+<a id="tyrant-philosophers"></a>
+## [City of Last Chances](../data/tyrant-philosophers-timeline/geography.json)
+
+The student hears Yasnic in the morning. Only that evening does he learn she was listening. Follow the day across the break on printed page 5.
+
+Chapter 1, pp. 1–10. Follow the request from the small room to the common table. Return at night and follow the student’s gift to the back yard.
+
+Equal steps follow the order of telling. No one loses a blanket to Ellaime on the page. A whistle interrupts the exchange before news of the killing reaches the street.
+
+[Source 1](<https://www.bloomsbury.com/media/csjbcjgq/city-of-last-chances-1st-chapter.pdf>)
+
+<a id="under-heaven"></a>
+## [Under Heaven](../data/under-heaven-timeline/geography.json)
+
+Chapters I and II give the order of discovery. Tai recalls two winters before he thinks of the rival forts. The next chapter shows riders at the lake before Yan looks back along the road.
+
+Yan spends two nights near the Wai and two at Iron Gate. He and Wan-si emerge on the third afternoon beyond the fort. Only the poem and the road they passed up take us to Jade Gate.
+
+Read the scenes in chapter order. Their spacing gives no measure of elapsed time. The two forts alternate by lunar phase. Tai’s seventh-month full moon still lies ahead. The travellers pass the commander’s suggested stops.
+
+[Source 1](<https://litres.com/book/guy-gavriel-kay/under-heaven-39809065/read/>)
+
+<a id="war-worlds"></a>
+## [The War of the Worlds](../data/war-worlds-timeline/geography.json)
+
+Numbers follow the telling in I.10–17 and II.1. The weekdays follow the brothers. I.15, lines 2921–24 of Gutenberg 36, places the talk under the hedge and the sight of the refugees at the same time.
+
+Read from Wednesday on the steamer in I.17 back to Sunday night in II.1, line 4027. The narrator resumes his stay in Halliford before the walk to Sheen.
+
+The spacing marks sequence. The brothers give no common clock beyond the pairing in I.15. The time of departure for Sunbury and the crossing at Richmond are the narrator’s estimates.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/36/pg36.txt>)
+
+<a id="water-margin"></a>
+## [Water Margin](../data/water-margin-timeline/geography.json)
+
+Chapters 35–41 follow Song from his father’s warning to their reunion. Chapter 59 makes his first chair provisional. In 67 Lu captures Shi Wengong, yet in 70 Song heads the inscription.
+
+Each step is a selected passage. The breaks skip intervening chapters. Lu’s final vision belongs to the night of the oath. It supplies no later history for the band.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/23863/pg23863.txt>)
+
+<a id="winesburg"></a>
+## [Winesburg, Ohio](../data/winesburg-timeline/geography.json)
+
+The Strength of God ends at the Eagle. The Teacher returns to Thursday morning, recalls an earlier lesson and brings us through the same door with George listening. Read across for the order of telling and up for the order of scenes.
+
+The two accounts share one visit, marked by Hartman’s injury and message. The vigil lasts for hours. Kate sets out during it. Heights show sequence alone, and the entrance has no stated hour.
+
+[Source 1](<https://www.gutenberg.org/cache/epub/416/pg416.txt>)
+
+<a id="written-on-the-dark"></a>
+## [Written on the Dark](../data/written-on-the-dark-timeline/geography.json)
+
+Thierry counts the third bells in unit 7. At unit 33 de Vaux hears them fade. The two men meet at the side door in units 44–49. The space between marks counts turns of attention, including memories and fears.
+
+Switch to reading order to see the chapter return to the bells. The two accounts meet only when the small door opens.
+
+The bells give no clock hour. De Vaux urges Thierry to leave on page 118. Neither a reader’s account of his refusal to Medor nor the flight reported by Publishers Weekly dates his departure or puts the refusal at the trial.
+
+[Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034>) · [Source 2](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave>) · [Source 3](<https://www.reddit.com/r/guygavrielkay/comments/1kwcdea/written_on_the_dark_release_readalong_part_1_may/>) · [Source 4](<https://www2.publishersweekly.com/978-0-593-95398-3>)
+
+<a id="ysabel"></a>
+## [Ysabel](../data/ysabel-timeline/geography.json)
+
+Follow the order in which the reader learns things. Phelan sees Ned blocking his way before Ned tells him about the square. The last section follows Gobble’s summary, her quotation from page 287 and her account of the ending.
+
+In chapter 5 Entremont is a warning. Gobble’s account supplies the visit. Nothing here traces a journey from the street to the ceremony.
+
+A step is a change of attention. Thursday’s full moon supplies no year. The guide gives the search three days, but its two estimates of the rivalry supply no date for the first contest.
+
+[Source 1](<https://brightweavings.com/prologue-to-ysabel/>) · [Source 2](<https://brightweavings.com/books/books/ysabel/>) · [Source 3](<https://brightweavings.com/hsysabel-2/>) · [Source 4](<https://brightweavings.com/index-5/>) · [Source 5](<https://brightweavings.com/ysabelguide/>)
+
+<!-- /guide -->

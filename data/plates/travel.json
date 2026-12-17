@@ -956,10 +956,10 @@
       ["III ¶39", "Packet", "Kurtz entrusts papers and a photograph to Marlow.", 1, "Repair stop at head of an island"],
       ["III ¶42-43", "A whisper", "Marlow reports Kurtz’s repeated expression of horror.", 1],
       ["III ¶44-45", "Death", "The attendant announces the death.", 1],
-      ["III ¶49", "A request", "A Company representative examines the report stripped of its addition.", 1, "Continental city, Company offices"],
-      ["III ¶49", "Family", "The professed cousin leaves with family papers.", 1, "Continental city, Company offices"],
-      ["III ¶49", "A handoff", "The journalist takes the report for possible publication.", 1, "Continental city, Company offices"],
-      ["III ¶50-51", "Portrait", "Marlow resolves to return letters and portrait.", 1, "Continental city, Company offices"],
+      ["III ¶49", "A request", "A Company representative examines the report stripped of its addition.", 1, "Continental city, on Marlow’s return"],
+      ["III ¶49", "Family", "The professed cousin leaves with family papers.", 1, "Continental city, on Marlow’s return"],
+      ["III ¶49", "A handoff", "The journalist takes the report for possible publication.", 1, "Continental city, on Marlow’s return"],
+      ["III ¶50-51", "Portrait", "Marlow resolves to return letters and portrait.", 1, "Continental city, on Marlow’s return"],
       ["III ¶53", "Table", "The Intended covers the packet with her hand.", 1, "Intended’s drawing room"],
       ["III ¶60", "Doubt", "Marlow questions which bundle Kurtz meant to entrust.", 1, "Intended’s drawing room"],
       ["III ¶83-85", "Substitution", "Marlow tells the Intended Kurtz spoke her name.", 1, "Intended’s drawing room"],
@@ -984,6 +984,7 @@
       ["Lake villages, bearing unknown", "Reported", "III ¶4 · The Russian describes lake villages and coercive ivory collection.", 1],
       ["Downstream reach", "Unnamed", "III ¶36 · Marlow compares their faster downstream progress to the ascent.", 1],
       ["Repair stop at head of an island", "Unnamed", "III ¶39 · Kurtz entrusts papers and a photograph to Marlow.", 1],
+      ["Continental city, on Marlow’s return", "Unnamed", "III ¶49–51 · Visitors call on Marlow in the city. He gives no precise address for these meetings.", 1],
       ["Intended’s drawing room", "Unnamed", "III ¶53 · The Intended covers the packet with her hand.", 1]
     ],
     "routes": [
@@ -1129,7 +1130,7 @@
     "routes": [
       ["Founding party", "Earlier settlement", "Macondo", "Chapter 2 · Departure after the death of Prudencio Aguilar", 2],
       ["Expedition", "Macondo", "Galleon", "Chapter 1 · Search for a way through", 1],
-      ["Meme", "Buendía house", "Convent", "Chapter 14 · Removal after the shooting", 14],
+      ["Meme", "Buendía house", "Convent", "Chapter 15 · Fernanda takes Meme to the convent after the shooting", 15],
       ["José Arcadio Segundo", "Station", "Rail car", "Chapter 15 · Transport and escape in the survivor’s account", 15],
       ["José Arcadio Segundo", "Rail car", "Macondo", "Chapter 15 · Transport and escape in the survivor’s account", 15]
     ],
@@ -1228,7 +1229,7 @@
       ["lines 3730–3732", "Departure", "Moll leaves in August after eight years in Virginia.", 1, "York River plantation"],
       ["lines 3750–3754", "Storm", "In London she learns of damage to the cargo arriving at Bristol.", 1],
       ["lines 3769–3772", "Bath", "Moll goes to Bath during the Bristol business.", 1, "Bath"],
-      ["lines 4067–4072", "Lodgings", "A trip from Bristol to Gloucester leaves the pair sharing a room with two beds.", 1, "Bath"],
+      ["lines 4067–4072", "Lodgings", "A trip from Bristol to Gloucester leaves the pair sharing a room with two beds.", 1, "Gloucester"],
       ["lines 4170–4177", "A cover", "The invented Cleve marriage satisfies parish officers.", 1],
       ["lines 4193–4199", "Child", "Moll gives birth to a boy.", 1],
       ["lines 4364–4371", "Remorse", "The lover’s illness has brought remorse.", 1],
@@ -1236,7 +1237,7 @@
       ["lines 4598–4605", "Northern prospect", "The woman from the north describes a supposed brother with an Irish estate.", 1],
       ["lines 5028–5033", "North", "A coach receives them at Warrington for Liverpool.", 1],
       ["lines 5108–5111", "James", "The couple marry privately in the country.", 1],
-      ["lines 5131–5137", "Chester", "After a month of marriage they discuss Ireland and arrange a coach for Chester.", 1, "Chester"],
+      ["lines 5131–5146", "Chester", "James arranges for a coach to meet them across from Liverpool. The couple lodge at an inn near Chester Cathedral.", 1, "Chester"],
       ["lines 5257–5260", "Discovery", "Moll describes their expectations as reciprocal fraud.", 1],
       ["lines 5458–5463", "A name", "She calls James by the familiar Jemmy.", 1],
       ["lines 5539–5547", "Parting", "Separate conveyances leave Chester and he accompanies her as far as Dunstable.", 1],
@@ -1290,6 +1291,8 @@
       ["lines 11702–11708", "Creek", "A second approach to her brother’s plantation follows the Rappahannock and a creek.", 1],
       ["lines 11789–11795", "Proof", "Family details persuade her son. She describes her Maryland residence.", 1],
       ["lines 11835–11843", "Trust", "The will distinguishes Moll’s interest in the York River estate from her son’s interim income.", 1],
+      ["lines 11910–11922", "A receipt", "Humphrey pays £100 in pieces of eight before the crop is in and asks for a receipt through Christmas.", 1],
+      ["lines 11924–11953", "The silver", "Back in Maryland after two days in the sloop, Moll shows James the £100 and calls her son her cousin.", 1, "Maryland"],
       ["lines 12007–12015", "Reckoning", "James counts cash, goods and annual income on his fingers.", 1],
       ["lines 12045–12053", "A cousin", "After her brother dies she tells James that the supposed cousin is her son.", 1],
       ["lines 12057–12067", "Ending", "Moll returns to England first, almost seventy. Her husband follows. They resolve to live penitently. Closing date 1683.", 1]
@@ -1313,11 +1316,16 @@
       ["Gravesend", "Locality", "Gutenberg · Line 11246", 17, 0.37106, 51.44206],
       ["York River plantation", "Setting", "Lines 3046 onward · The family connection that Moll discovers in Virginia.", 1],
       ["Potomac", "Setting", "Lines 11321 onward · Arrival on the transport.", 1],
-      ["Maryland", "Setting", "Lines 11624 onward · The couple weigh prospects for work.", 1]
+      ["Maryland", "Setting", "Lines 11624 onward · The couple weigh prospects for work.", 1],
+      ["Kinsdale", "Setting", "Lines 3734–3739 · A storm drives the ship to Ireland. Moll gives this spelling.", 1],
+      ["Milford Haven", "Setting", "Lines 3740–3748 · Moll takes her papers and money ashore in Wales.", 1]
     ],
     "routes": [
-      ["Moll", "York River plantation", "Bristol", "Lines 3730–3769 · Atlantic crossing and onward journey", 1],
-      ["Moll", "Bristol", "Bath", "Lines 3730–3769 · Atlantic crossing and onward journey", 1],
+      ["Moll", "York River plantation", "Kinsdale", "Lines 3730–3738 · After sighting England the ship is driven to Ireland.", 1],
+      ["Moll", "Kinsdale", "Milford Haven", "Lines 3737–3746 · Moll disembarks in Wales after further storms.", 1],
+      ["Moll", "Milford Haven", "London", "Lines 3740–3754 · Moll reaches London and hears that her damaged cargo has made Bristol.", 1],
+      ["Moll", "London", "Bristol", "Lines 3750–3769 · She follows her goods to Bristol.", 1],
+      ["Moll", "Bristol", "Bath", "Lines 3768–3774 · She visits Bath while attending to her cargo.", 1],
       ["Moll", "Harwich", "Colchester", "Lines 9345–9499 · Revisiting the town of her childhood", 1],
       ["Moll", "Colchester", "London", "Lines 9345–9499 · Revisiting the town of her childhood", 1],
       ["Moll and James", "Newgate Prison", "Gravesend", "Lines 10986–11321 · Transportation by ship", 1],
@@ -1653,7 +1661,7 @@
       ["III.xxiii", "Treasure", "He leaves Lippstadt to collect his wealth in a city he chooses to call Cologne.", 1, "Cologne"],
       ["IV.i", "Deception", "A trick brings him into France.", 1, "France"],
       ["IV.vi", "Quackery", "The former huntsman turns to wandering and fraud.", 1],
-      ["IV.xviii–xxii", "Oliver’s story", "Oliver recounts his youth and military ambitions before the narrative returns to his death.", 1],
+      ["IV.xvi–xxii", "Oliver’s story", "Oliver recounts his youth and military ambitions before the narrative returns to his death.", 1],
       ["V.i–iv", "Fellow travellers", "Herzbruder and Simplicissimus set out on pilgrimage and later return to war.", 1],
       ["V · Return to Lippstadt", "An absent father", "The traveller asks to kiss his own son as a messenger on behalf of the boy’s father.", 1, "Lippstadt"],
       ["V · A familiar wart", "The foster father", "A wart gives away the peasant from the Spessart. The peasant distinguishes his own daughter from the boy he raised.", 1],
@@ -1664,7 +1672,7 @@
       ["V.xx–xxi", "Russian excursion", "He recounts a long journey from the Black Forest to Russia.", 1, "Moscow"],
       ["V · Close", "A retreat", "He takes up the solitary life he knew with the hermit and doubts his own perseverance.", 1, "Spessart"],
       ["Appendix A · Closing pages", "Palm leaves", "Prayers give way to a history left alongside the ducats for an unknown reader.", 1, "Island"],
-      ["Appendix B · Visitors", "Recovery", "The visitors recover the stolen history. The hermit gives it to Cornelissen.", 1, "Island"],
+      ["Appendix B · Visitors", "Recovery", "The hermit recovers the stolen book and entrusts it to Cornelissen.", 1, "Island"],
       ["Appendix B · Departure", "Two destinations", "The hermit refuses passage home. The visitors leave him supplies and a rebuilt hut.", 1, "Island"]
     ],
     "places": [

@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 429 have something drawn for them in the library: 342 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 265 lead to research notes through **All 694 works**.
+The register holds 694 works in 32 subjects and 235 research groups. 617 have something drawn for them in the library: 535 on atlas sheets, 8 in figures made for them, 1 in studies and 73 in the Bible reader. The other 77 lead to research notes through **All 694 works**.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -21,44 +21,44 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Empire in Black and Gold | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L3) · [Evidence](readings/tchaikovsky.md#reading-603) · [Data](../data/plates/tchaikovsky.json) |
-| Dragonfly Falling | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L20) · [Evidence](readings/tchaikovsky.md#reading-604) · [Data](../data/plates/tchaikovsky.json) |
-| Blood of the Mantis | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L37) · [Evidence](readings/tchaikovsky.md#reading-605) · [Data](../data/plates/tchaikovsky.json) |
-| Salute the Dark | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L54) · [Evidence](readings/tchaikovsky.md#reading-606) · [Data](../data/plates/tchaikovsky.json) |
-| The Scarab Path | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L71) · [Evidence](readings/tchaikovsky.md#reading-607) · [Data](../data/plates/tchaikovsky.json) |
-| The Sea Watch | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L88) · [Evidence](readings/tchaikovsky.md#reading-608) · [Data](../data/plates/tchaikovsky.json) |
-| Heirs of the Blade | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L105) · [Evidence](readings/tchaikovsky.md#reading-609) · [Data](../data/plates/tchaikovsky.json) |
-| The Air War | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L121) · [Evidence](readings/tchaikovsky.md#reading-610) · [Data](../data/plates/tchaikovsky.json) |
-| War Master’s Gate | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L138) · [Evidence](readings/tchaikovsky.md#reading-611) · [Data](../data/plates/tchaikovsky.json) |
-| Seal of the Worm | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L155) · [Evidence](readings/tchaikovsky.md#reading-612) · [Data](../data/plates/tchaikovsky.json) |
-| Spoils of War | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L173) · [Evidence](readings/tchaikovsky.md#reading-613) · [Data](../data/plates/tchaikovsky.json) |
-| A Time for Grief | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L191) · [Evidence](readings/tchaikovsky.md#reading-614) · [Data](../data/plates/tchaikovsky.json) |
-| For Love of Distant Shores | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L207) · [Evidence](readings/tchaikovsky.md#reading-615) · [Data](../data/plates/tchaikovsky.json) |
-| The Scent of Tears | Adrian Tchaikovsky, Keris McDonald, Frances Hardinge, David Tallerman, Juliet E. McKenna, John Gwynne, Peter Newman, Tom Lloyd, Joff Leader and Justina Robson | — | Records | [Record](../data/works/tchaikovsky.json#L225) · [Evidence](readings/tchaikovsky.md#reading-616) · [Data](../data/plates/tchaikovsky.json) |
-| The Tiger and the Wolf | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L243) · [Evidence](readings/tchaikovsky.md#reading-617) · [Data](../data/plates/tchaikovsky.json) |
-| The Bear and the Serpent | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L260) · [Evidence](readings/tchaikovsky.md#reading-618) · [Data](../data/plates/tchaikovsky.json) |
-| The Hyena and the Hawk | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L277) · [Evidence](readings/tchaikovsky.md#reading-619) · [Data](../data/plates/tchaikovsky.json) |
-| Children of Time | Adrian Tchaikovsky | [Study](https://spincyc.github.io/mythograph/#work/children-of-time) | — | [Record](../data/works/tchaikovsky.json#L295) · [Evidence](readings/tchaikovsky.md#reading-620) · [Data](../data/plates/tchaikovsky.json) |
-| Children of Ruin | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L313) · [Evidence](readings/tchaikovsky.md#reading-621) · [Data](../data/plates/tchaikovsky.json) |
-| Children of Memory | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L331) · [Evidence](readings/tchaikovsky.md#reading-622) · [Data](../data/plates/tchaikovsky.json) |
-| Children of Strife | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L349) · [Evidence](readings/tchaikovsky.md#reading-623) · [Data](../data/plates/tchaikovsky.json) |
-| Marduk’s Long War | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L367) · [Evidence](readings/tchaikovsky.md#reading-624) · [Data](../data/plates/tchaikovsky.json) |
-| Shards of Earth | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L385) · [Evidence](readings/tchaikovsky.md#reading-625) · [Data](../data/plates/tchaikovsky.json) |
-| Eyes of the Void | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L403) · [Evidence](readings/tchaikovsky.md#reading-626) · [Data](../data/plates/tchaikovsky.json) |
-| Lords of Uncreation | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L420) · [Evidence](readings/tchaikovsky.md#reading-627) · [Data](../data/plates/tchaikovsky.json) |
-| Salvation’s Child | Adrian Tchaikovsky and Mike Collins | — | Notices | [Record](../data/works/tchaikovsky.json#L438) · [Evidence](readings/tchaikovsky.md#reading-628) · [Data](../data/plates/tchaikovsky.json) |
-| Dogs of War | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L456) · [Evidence](readings/tchaikovsky.md#reading-629) · [Data](../data/plates/tchaikovsky.json) |
-| Bear Head | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L474) · [Evidence](readings/tchaikovsky.md#reading-630) · [Data](../data/plates/tchaikovsky.json) |
-| Bee Speaker | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L491) · [Evidence](readings/tchaikovsky.md#reading-631) · [Data](../data/plates/tchaikovsky.json) |
-| City of Last Chances | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L509) · [Evidence](readings/tchaikovsky.md#reading-632) · [Data](../data/plates/tchaikovsky.json) |
-| House of Open Wounds | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L527) · [Evidence](readings/tchaikovsky.md#reading-633) · [Data](../data/plates/tchaikovsky.json) |
-| Days of Shattered Faith | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L545) · [Evidence](readings/tchaikovsky.md#reading-634) · [Data](../data/plates/tchaikovsky.json) |
-| Lives of Bitter Rain | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L562) · [Evidence](readings/tchaikovsky.md#reading-635) · [Data](../data/plates/tchaikovsky.json) |
-| Pretenders to the Throne of God | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L580) · [Evidence](readings/tchaikovsky.md#reading-636) · [Data](../data/plates/tchaikovsky.json) |
-| The Grave of Perfection | Adrian Tchaikovsky | — | Records | [Record](../data/works/tchaikovsky.json#L598) · [Evidence](readings/tchaikovsky.md#reading-637) · [Data](../data/plates/tchaikovsky.json) |
-| The Expert System’s Brother | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L616) · [Evidence](readings/tchaikovsky.md#reading-638) · [Data](../data/plates/tchaikovsky.json) |
-| The Expert System’s Champion | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L635) · [Evidence](readings/tchaikovsky.md#reading-639) · [Data](../data/plates/tchaikovsky.json) |
-| The Expert System’s Fall | Adrian Tchaikovsky | — | Records | [Record](../data/works/tchaikovsky.json#L652) · [Evidence](readings/tchaikovsky.md#reading-640) · [Data](../data/plates/tchaikovsky.json) |
+| Empire in Black and Gold | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/empire-in-black-and-gold) | — | [Record](../data/works/tchaikovsky.json#L3) · [Evidence](readings/tchaikovsky.md#reading-603) · [Data](../data/plates/tchaikovsky.json) |
+| Dragonfly Falling | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/dragonfly-falling) | — | [Record](../data/works/tchaikovsky.json#L52) · [Evidence](readings/tchaikovsky.md#reading-604) · [Data](../data/plates/tchaikovsky.json) |
+| Blood of the Mantis | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/blood-of-the-mantis) | — | [Record](../data/works/tchaikovsky.json#L69) · [Evidence](readings/tchaikovsky.md#reading-605) · [Data](../data/plates/tchaikovsky.json) |
+| Salute the Dark | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/salute-the-dark) | — | [Record](../data/works/tchaikovsky.json#L86) · [Evidence](readings/tchaikovsky.md#reading-606) · [Data](../data/plates/tchaikovsky.json) |
+| The Scarab Path | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/the-scarab-path) | — | [Record](../data/works/tchaikovsky.json#L103) · [Evidence](readings/tchaikovsky.md#reading-607) · [Data](../data/plates/tchaikovsky.json) |
+| The Sea Watch | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/the-sea-watch) | — | [Record](../data/works/tchaikovsky.json#L152) · [Evidence](readings/tchaikovsky.md#reading-608) · [Data](../data/plates/tchaikovsky.json) |
+| Heirs of the Blade | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/heirs-of-the-blade) | — | [Record](../data/works/tchaikovsky.json#L169) · [Evidence](readings/tchaikovsky.md#reading-609) · [Data](../data/plates/tchaikovsky.json) |
+| The Air War | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/the-air-war) | — | [Record](../data/works/tchaikovsky.json#L185) · [Evidence](readings/tchaikovsky.md#reading-610) · [Data](../data/plates/tchaikovsky.json) |
+| War Master’s Gate | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/war-masters-gate) | — | [Record](../data/works/tchaikovsky.json#L234) · [Evidence](readings/tchaikovsky.md#reading-611) · [Data](../data/plates/tchaikovsky.json) |
+| Seal of the Worm | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/seal-of-the-worm) | — | [Record](../data/works/tchaikovsky.json#L251) · [Evidence](readings/tchaikovsky.md#reading-612) · [Data](../data/plates/tchaikovsky.json) |
+| Spoils of War | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/apt-spoils-of-war) | — | [Record](../data/works/tchaikovsky.json#L269) · [Evidence](readings/tchaikovsky.md#reading-613) · [Data](../data/plates/tchaikovsky.json) |
+| A Time for Grief | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L287) · [Evidence](readings/tchaikovsky.md#reading-614) · [Data](../data/plates/tchaikovsky.json) |
+| For Love of Distant Shores | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L303) · [Evidence](readings/tchaikovsky.md#reading-615) · [Data](../data/plates/tchaikovsky.json) |
+| The Scent of Tears | Adrian Tchaikovsky, Keris McDonald, Frances Hardinge, David Tallerman, Juliet E. McKenna, John Gwynne, Peter Newman, Tom Lloyd, Joff Leader and Justina Robson | — | Records | [Record](../data/works/tchaikovsky.json#L321) · [Evidence](readings/tchaikovsky.md#reading-616) · [Data](../data/plates/tchaikovsky.json) |
+| The Tiger and the Wolf | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/the-tiger-and-the-wolf) | — | [Record](../data/works/tchaikovsky.json#L339) · [Evidence](readings/tchaikovsky.md#reading-617) · [Data](../data/plates/tchaikovsky.json) |
+| The Bear and the Serpent | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/the-bear-and-the-serpent) | — | [Record](../data/works/tchaikovsky.json#L356) · [Evidence](readings/tchaikovsky.md#reading-618) · [Data](../data/plates/tchaikovsky.json) |
+| The Hyena and the Hawk | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L373) · [Evidence](readings/tchaikovsky.md#reading-619) · [Data](../data/plates/tchaikovsky.json) |
+| Children of Time | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/children-of-time) · [Study](https://spincyc.github.io/mythograph/#study/natural-histories?at=children-of-time) | — | [Record](../data/works/tchaikovsky.json#L391) · [Evidence](readings/tchaikovsky.md#reading-620) · [Data](../data/plates/tchaikovsky.json) |
+| Children of Ruin | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/children-of-ruin) | — | [Record](../data/works/tchaikovsky.json#L409) · [Evidence](readings/tchaikovsky.md#reading-621) · [Data](../data/plates/tchaikovsky.json) |
+| Children of Memory | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/children-of-memory) | — | [Record](../data/works/tchaikovsky.json#L427) · [Evidence](readings/tchaikovsky.md#reading-622) · [Data](../data/plates/tchaikovsky.json) |
+| Children of Strife | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/children-of-strife) | — | [Record](../data/works/tchaikovsky.json#L445) · [Evidence](readings/tchaikovsky.md#reading-623) · [Data](../data/plates/tchaikovsky.json) |
+| Marduk’s Long War | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/marduks-long-war) | — | [Record](../data/works/tchaikovsky.json#L463) · [Evidence](readings/tchaikovsky.md#reading-624) · [Data](../data/plates/tchaikovsky.json) |
+| Shards of Earth | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/shards-of-earth) | — | [Record](../data/works/tchaikovsky.json#L481) · [Evidence](readings/tchaikovsky.md#reading-625) · [Data](../data/plates/tchaikovsky.json) |
+| Eyes of the Void | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/eyes-of-the-void) | — | [Record](../data/works/tchaikovsky.json#L499) · [Evidence](readings/tchaikovsky.md#reading-626) · [Data](../data/plates/tchaikovsky.json) |
+| Lords of Uncreation | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/lords-of-uncreation) | — | [Record](../data/works/tchaikovsky.json#L516) · [Evidence](readings/tchaikovsky.md#reading-627) · [Data](../data/plates/tchaikovsky.json) |
+| Salvation’s Child | Adrian Tchaikovsky and Mike Collins | — | Notices | [Record](../data/works/tchaikovsky.json#L534) · [Evidence](readings/tchaikovsky.md#reading-628) · [Data](../data/plates/tchaikovsky.json) |
+| Dogs of War | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L552) · [Evidence](readings/tchaikovsky.md#reading-629) · [Data](../data/plates/tchaikovsky.json) |
+| Bear Head | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L570) · [Evidence](readings/tchaikovsky.md#reading-630) · [Data](../data/plates/tchaikovsky.json) |
+| Bee Speaker | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L587) · [Evidence](readings/tchaikovsky.md#reading-631) · [Data](../data/plates/tchaikovsky.json) |
+| City of Last Chances | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/city-of-last-chances) | — | [Record](../data/works/tchaikovsky.json#L605) · [Evidence](readings/tchaikovsky.md#reading-632) · [Data](../data/plates/tchaikovsky.json) |
+| House of Open Wounds | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/house-of-open-wounds) | — | [Record](../data/works/tchaikovsky.json#L660) · [Evidence](readings/tchaikovsky.md#reading-633) · [Data](../data/plates/tchaikovsky.json) |
+| Days of Shattered Faith | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L721) · [Evidence](readings/tchaikovsky.md#reading-634) · [Data](../data/plates/tchaikovsky.json) |
+| Lives of Bitter Rain | Adrian Tchaikovsky | — | Notices | [Record](../data/works/tchaikovsky.json#L738) · [Evidence](readings/tchaikovsky.md#reading-635) · [Data](../data/plates/tchaikovsky.json) |
+| Pretenders to the Throne of God | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/pretenders-to-the-throne-of-god) | — | [Record](../data/works/tchaikovsky.json#L756) · [Evidence](readings/tchaikovsky.md#reading-636) · [Data](../data/plates/tchaikovsky.json) |
+| The Grave of Perfection | Adrian Tchaikovsky | — | Records | [Record](../data/works/tchaikovsky.json#L774) · [Evidence](readings/tchaikovsky.md#reading-637) · [Data](../data/plates/tchaikovsky.json) |
+| The Expert System’s Brother | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L792) · [Evidence](readings/tchaikovsky.md#reading-638) · [Data](../data/plates/tchaikovsky.json) |
+| The Expert System’s Champion | Adrian Tchaikovsky | — | — | [Record](../data/works/tchaikovsky.json#L811) · [Evidence](readings/tchaikovsky.md#reading-639) · [Data](../data/plates/tchaikovsky.json) |
+| The Expert System’s Fall | Adrian Tchaikovsky | — | Records | [Record](../data/works/tchaikovsky.json#L828) · [Evidence](readings/tchaikovsky.md#reading-640) · [Data](../data/plates/tchaikovsky.json) |
 
 <a id="subject-asia"></a>
 ## Asian courts & retellings
@@ -67,16 +67,16 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| The Tale of Genji | Murasaki Shikibu | — | — | [Record](../data/works/asia.json#L3) · [Evidence](readings/asia.md#reading-335) · [Data](../data/plates/asia.json) |
+| The Tale of Genji | Murasaki Shikibu | [Atlas](https://spincyc.github.io/mythograph/#work/tale-of-genji) | — | [Record](../data/works/asia.json#L3) · [Evidence](readings/asia.md#reading-335) · [Data](../data/plates/asia.json) |
 | Hindoo Tales, or The Adventures of Ten Princes | Daṇḍin | — | — | [Record](../data/works/asia.json#L20) · [Evidence](readings/asia.md#reading-336) · [Data](../data/plates/asia.json) |
 | The Mahābhārata | Traditionally attributed to Vyāsa | [Figure](https://spincyc.github.io/mythograph/#work/mahabharata) | — | [Record](../data/works/asia.json#L37) · [Evidence](readings/asia.md#reading-337) · [Data](../data/plates/asia.json) · [Figure](../data/figures/mahabharata-house.json) · [Figure](../data/figures/mahabharata-war.json) |
-| Vālmīki’s Rāmāyaṇa | Traditionally attributed to Vālmīki | — | — | [Record](../data/works/asia.json#L55) · [Evidence](readings/asia.md#reading-338) · [Data](../data/plates/asia.json) |
-| Dream of the Red Chamber | Traditionally attributed to Cao Xueqin | — | — | [Record](../data/works/asia.json#L72) · [Evidence](readings/asia.md#reading-339) · [Data](../data/plates/asia.json) |
+| Vālmīki’s Rāmāyaṇa | Traditionally attributed to Vālmīki | [Atlas](https://spincyc.github.io/mythograph/#work/ramayana) | — | [Record](../data/works/asia.json#L55) · [Evidence](readings/asia.md#reading-338) · [Data](../data/plates/asia.json) |
+| Dream of the Red Chamber | Traditionally attributed to Cao Xueqin | [Atlas](https://spincyc.github.io/mythograph/#work/dream-of-the-red-chamber) | — | [Record](../data/works/asia.json#L72) · [Evidence](readings/asia.md#reading-339) · [Data](../data/plates/asia.json) |
 | The Thousand and One Nights | Anonymous storytellers and compilers | — | — | [Record](../data/works/asia.json#L90) · [Evidence](readings/asia.md#reading-340) · [Data](../data/plates/asia.json) |
-| Romance of the Three Kingdoms | Traditionally attributed to Luo Guanzhong | — | — | [Record](../data/works/asia.json#L108) · [Evidence](readings/asia.md#reading-341) · [Data](../data/plates/asia.json) |
-| Noli Me Tángere | José Rizal | — | — | [Record](../data/works/asia.json#L126) · [Evidence](readings/asia.md#reading-342) · [Data](../data/plates/asia.json) |
-| El Filibusterismo | José Rizal | — | — | [Record](../data/works/asia.json#L143) · [Evidence](readings/asia.md#reading-343) · [Data](../data/plates/asia.json) |
-| Things Fall Apart | Chinua Achebe | — | — | [Record](../data/works/asia.json#L161) · [Evidence](readings/asia.md#reading-344) · [Data](../data/plates/asia.json) |
+| Romance of the Three Kingdoms | Traditionally attributed to Luo Guanzhong | [Atlas](https://spincyc.github.io/mythograph/#work/romance-of-the-three-kingdoms) | — | [Record](../data/works/asia.json#L108) · [Evidence](readings/asia.md#reading-341) · [Data](../data/plates/asia.json) |
+| Noli Me Tángere | José Rizal | [Atlas](https://spincyc.github.io/mythograph/#work/noli-me-tangere) | — | [Record](../data/works/asia.json#L126) · [Evidence](readings/asia.md#reading-342) · [Data](../data/plates/asia.json) |
+| El Filibusterismo | José Rizal | [Atlas](https://spincyc.github.io/mythograph/#work/el-filibusterismo) | — | [Record](../data/works/asia.json#L143) · [Evidence](readings/asia.md#reading-343) · [Data](../data/plates/asia.json) |
+| Things Fall Apart | Chinua Achebe | [Atlas](https://spincyc.github.io/mythograph/#work/things-fall-apart) | — | [Record](../data/works/asia.json#L161) · [Evidence](readings/asia.md#reading-344) · [Data](../data/plates/asia.json) |
 
 <a id="subject-britain"></a>
 ## British fiction
@@ -114,18 +114,18 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | --- | --- | --- | --- | --- |
 | Les Liaisons dangereuses | Pierre Choderlos de Laclos | — | — | [Record](../data/works/stories.json#L3) · [Evidence](readings/stories.md#reading-589) · [Data](../data/plates/stories.json) |
 | The Mysteries of Udolpho | Ann Radcliffe | — | — | [Record](../data/works/stories.json#L21) · [Evidence](readings/stories.md#reading-590) · [Data](../data/plates/stories.json) |
-| The Song of Roland | Anonymous | — | — | [Record](../data/works/stories.json#L39) · [Evidence](readings/stories.md#reading-591) · [Data](../data/plates/stories.json) |
-| The Four Branches of the Mabinogi | Anonymous · Welsh tradition | — | — | [Record](../data/works/stories.json#L58) · [Evidence](readings/stories.md#reading-592) · [Data](../data/plates/stories.json) |
-| Laxdæla Saga | Anonymous · Icelandic saga | — | — | [Record](../data/works/stories.json#L76) · [Evidence](readings/stories.md#reading-593) · [Data](../data/plates/stories.json) |
-| Pan Tadeusz | Adam Mickiewicz | — | — | [Record](../data/works/stories.json#L95) · [Evidence](readings/stories.md#reading-594) · [Data](../data/plates/stories.json) |
-| Spoon River Anthology | Edgar Lee Masters | — | — | [Record](../data/works/stories.json#L113) · [Evidence](readings/stories.md#reading-595) · [Data](../data/plates/stories.json) |
-| Winesburg, Ohio | Sherwood Anderson | — | — | [Record](../data/works/stories.json#L130) · [Evidence](readings/stories.md#reading-596) · [Data](../data/plates/stories.json) |
-| The Home and the World | Rabindranath Tagore | — | — | [Record](../data/works/stories.json#L148) · [Evidence](readings/stories.md#reading-597) · [Data](../data/plates/stories.json) |
-| An Occurrence at Owl Creek Bridge | Ambrose Bierce | — | — | [Record](../data/works/stories.json#L167) · [Evidence](readings/stories.md#reading-598) · [Data](../data/plates/stories.json) |
-| Chickamauga | Ambrose Bierce | — | — | [Record](../data/works/stories.json#L186) · [Evidence](readings/stories.md#reading-599) · [Data](../data/plates/stories.json) |
-| The Signal-Man | Charles Dickens | — | — | [Record](../data/works/stories.json#L204) · [Evidence](readings/stories.md#reading-600) · [Data](../data/plates/stories.json) |
-| The Open Window | Saki (H. H. Munro) | — | — | [Record](../data/works/stories.json#L222) · [Evidence](readings/stories.md#reading-601) · [Data](../data/plates/stories.json) |
-| The Story of an Hour | Kate Chopin | [Study](https://spincyc.github.io/mythograph/#work/story-of-an-hour) | — | [Record](../data/works/stories.json#L240) · [Evidence](readings/stories.md#reading-602) · [Data](../data/plates/stories.json) |
+| The Song of Roland | Anonymous | [Atlas](https://spincyc.github.io/mythograph/#work/song-of-roland) | — | [Record](../data/works/stories.json#L39) · [Evidence](readings/stories.md#reading-591) · [Data](../data/plates/stories.json) |
+| The Four Branches of the Mabinogi | Anonymous · Welsh tradition | [Atlas](https://spincyc.github.io/mythograph/#work/four-branches-of-the-mabinogi) | — | [Record](../data/works/stories.json#L103) · [Evidence](readings/stories.md#reading-592) · [Data](../data/plates/stories.json) |
+| Laxdæla Saga | Anonymous · Icelandic saga | [Atlas](https://spincyc.github.io/mythograph/#work/laxdaela-saga) | — | [Record](../data/works/stories.json#L121) · [Evidence](readings/stories.md#reading-593) · [Data](../data/plates/stories.json) |
+| Pan Tadeusz | Adam Mickiewicz | [Atlas](https://spincyc.github.io/mythograph/#work/pan-tadeusz) | — | [Record](../data/works/stories.json#L140) · [Evidence](readings/stories.md#reading-594) · [Data](../data/plates/stories.json) |
+| Spoon River Anthology | Edgar Lee Masters | — | — | [Record](../data/works/stories.json#L158) · [Evidence](readings/stories.md#reading-595) · [Data](../data/plates/stories.json) |
+| Winesburg, Ohio | Sherwood Anderson | [Atlas](https://spincyc.github.io/mythograph/#work/winesburg-ohio) | — | [Record](../data/works/stories.json#L175) · [Evidence](readings/stories.md#reading-596) · [Data](../data/plates/stories.json) |
+| The Home and the World | Rabindranath Tagore | — | — | [Record](../data/works/stories.json#L193) · [Evidence](readings/stories.md#reading-597) · [Data](../data/plates/stories.json) |
+| An Occurrence at Owl Creek Bridge | Ambrose Bierce | — | — | [Record](../data/works/stories.json#L212) · [Evidence](readings/stories.md#reading-598) · [Data](../data/plates/stories.json) |
+| Chickamauga | Ambrose Bierce | — | — | [Record](../data/works/stories.json#L231) · [Evidence](readings/stories.md#reading-599) · [Data](../data/plates/stories.json) |
+| The Signal-Man | Charles Dickens | — | — | [Record](../data/works/stories.json#L249) · [Evidence](readings/stories.md#reading-600) · [Data](../data/plates/stories.json) |
+| The Open Window | Saki (H. H. Munro) | — | — | [Record](../data/works/stories.json#L267) · [Evidence](readings/stories.md#reading-601) · [Data](../data/plates/stories.json) |
+| The Story of an Hour | Kate Chopin | [Study](https://spincyc.github.io/mythograph/#work/story-of-an-hour) | — | [Record](../data/works/stories.json#L285) · [Evidence](readings/stories.md#reading-602) · [Data](../data/plates/stories.json) |
 
 <a id="subject-scripture"></a>
 ## Douay-Rheims Bible
@@ -351,33 +351,33 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Too Like the Lightning | Ada Palmer | — | — | [Record](../data/works/series.json#L3) · [Evidence](readings/series.md#reading-486) · [Data](../data/plates/series.json) |
-| Seven Surrenders | Ada Palmer | — | — | [Record](../data/works/series.json#L21) · [Evidence](readings/series.md#reading-487) · [Data](../data/plates/series.json) |
-| The Will to Battle | Ada Palmer | — | — | [Record](../data/works/series.json#L39) · [Evidence](readings/series.md#reading-488) · [Data](../data/plates/series.json) |
-| Perhaps the Stars | Ada Palmer | — | — | [Record](../data/works/series.json#L56) · [Evidence](readings/series.md#reading-489) · [Data](../data/plates/series.json) |
-| The Will of the Many | James Islington | — | — | [Record](../data/works/series.json#L74) · [Evidence](readings/series.md#reading-490) · [Data](../data/plates/series.json) |
-| The Strength of the Few | James Islington | — | — | [Record](../data/works/series.json#L92) · [Evidence](readings/series.md#reading-491) · [Data](../data/plates/series.json) |
-| The Justice of One | James Islington | — | Records | [Record](../data/works/series.json#L110) · [Group only](readings/series.md#reading-492) · [Data](../data/plates/series.json) |
-| Prince of Thorns | Mark Lawrence | — | — | [Record](../data/works/series.json#L127) · [Evidence](readings/series.md#reading-493) · [Data](../data/plates/series.json) |
-| King of Thorns | Mark Lawrence | — | — | [Record](../data/works/series.json#L145) · [Evidence](readings/series.md#reading-494) · [Data](../data/plates/series.json) |
-| Emperor of Thorns | Mark Lawrence | — | — | [Record](../data/works/series.json#L163) · [Evidence](readings/series.md#reading-495) · [Data](../data/plates/series.json) |
-| Road Brothers | Mark Lawrence | — | — | [Record](../data/works/series.json#L180) · [Evidence](readings/series.md#reading-496) · [Data](../data/plates/series.json) |
-| Prince of Fools | Mark Lawrence | — | — | [Record](../data/works/series.json#L198) · [Group only](readings/series.md#reading-497) · [Data](../data/plates/series.json) |
-| The Liar’s Key | Mark Lawrence | — | — | [Record](../data/works/series.json#L216) · [Group only](readings/series.md#reading-498) · [Data](../data/plates/series.json) |
-| The Wheel of Osheim | Mark Lawrence | — | — | [Record](../data/works/series.json#L233) · [Group only](readings/series.md#reading-499) · [Data](../data/plates/series.json) |
-| Solomon | Mark Lawrence | — | Notices | [Record](../data/works/series.json#L251) · [Evidence](readings/series.md#reading-689) · [Data](../data/plates/series.json) |
-| Morality Tale | Mark Lawrence | — | Records | [Record](../data/works/series.json#L268) · [Group only](readings/series.md#reading-690) · [Data](../data/plates/series.json) |
-| Unholy Ghost | Mark Lawrence | — | Notices | [Record](../data/works/series.json#L285) · [Group only](readings/series.md#reading-691) · [Data](../data/plates/series.json) |
-| The Bigger Bastard | Mark Lawrence | — | Records | [Record](../data/works/series.json#L302) · [Group only](readings/series.md#reading-692) · [Data](../data/plates/series.json) |
-| We Could Be Heroes · attribution check | Mark Lawrence | — | Records | [Record](../data/works/series.json#L319) · [Group only](readings/series.md#reading-693) · [Data](../data/plates/series.json) |
-| The Book That Wouldn’t Burn | Mark Lawrence | — | — | [Record](../data/works/series.json#L336) · [Evidence](readings/series.md#reading-500) · [Data](../data/plates/series.json) |
-| The Book That Broke the World | Mark Lawrence | — | — | [Record](../data/works/series.json#L353) · [Evidence](readings/series.md#reading-501) · [Data](../data/plates/series.json) |
-| The Book That Held Her Heart | Mark Lawrence | — | — | [Record](../data/works/series.json#L371) · [Evidence](readings/series.md#reading-502) · [Data](../data/plates/series.json) |
-| Missing Pages | Mark Lawrence | — | Notices | [Record](../data/works/series.json#L389) · [Evidence](readings/series.md#reading-688) · [Data](../data/plates/series.json) |
-| The Grace of Kings | Ken Liu | — | — | [Record](../data/works/series.json#L406) · [Evidence](readings/series.md#reading-503) · [Data](../data/plates/series.json) |
-| The Wall of Storms | Ken Liu | — | — | [Record](../data/works/series.json#L424) · [Evidence](readings/series.md#reading-504) · [Data](../data/plates/series.json) |
-| The Veiled Throne | Ken Liu | — | — | [Record](../data/works/series.json#L442) · [Evidence](readings/series.md#reading-505) · [Data](../data/plates/series.json) |
-| Speaking Bones | Ken Liu | — | — | [Record](../data/works/series.json#L460) · [Evidence](readings/series.md#reading-506) · [Data](../data/plates/series.json) |
+| Too Like the Lightning | Ada Palmer | [Atlas](https://spincyc.github.io/mythograph/#work/too-like-the-lightning) | — | [Record](../data/works/series.json#L3) · [Evidence](readings/series.md#reading-486) · [Data](../data/plates/series.json) |
+| Seven Surrenders | Ada Palmer | [Atlas](https://spincyc.github.io/mythograph/#work/seven-surrenders) | — | [Record](../data/works/series.json#L21) · [Evidence](readings/series.md#reading-487) · [Data](../data/plates/series.json) |
+| The Will to Battle | Ada Palmer | [Atlas](https://spincyc.github.io/mythograph/#work/the-will-to-battle) | — | [Record](../data/works/series.json#L39) · [Evidence](readings/series.md#reading-488) · [Data](../data/plates/series.json) |
+| Perhaps the Stars | Ada Palmer | [Atlas](https://spincyc.github.io/mythograph/#work/perhaps-the-stars) | — | [Record](../data/works/series.json#L56) · [Evidence](readings/series.md#reading-489) · [Data](../data/plates/series.json) |
+| The Will of the Many | James Islington | [Atlas](https://spincyc.github.io/mythograph/#work/the-will-of-the-many) | — | [Record](../data/works/series.json#L74) · [Evidence](readings/series.md#reading-490) · [Data](../data/plates/series.json) |
+| The Strength of the Few | James Islington | [Atlas](https://spincyc.github.io/mythograph/#work/the-strength-of-the-few) | — | [Record](../data/works/series.json#L130) · [Evidence](readings/series.md#reading-491) · [Data](../data/plates/series.json) |
+| The Justice of One | James Islington | — | Records | [Record](../data/works/series.json#L148) · [Group only](readings/series.md#reading-492) · [Data](../data/plates/series.json) |
+| Prince of Thorns | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/prince-of-thorns) | — | [Record](../data/works/series.json#L165) · [Evidence](readings/series.md#reading-493) · [Data](../data/plates/series.json) |
+| King of Thorns | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/king-of-thorns) | — | [Record](../data/works/series.json#L183) · [Evidence](readings/series.md#reading-494) · [Data](../data/plates/series.json) |
+| Emperor of Thorns | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/emperor-of-thorns) | — | [Record](../data/works/series.json#L201) · [Evidence](readings/series.md#reading-495) · [Data](../data/plates/series.json) |
+| Road Brothers | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/road-brothers) | — | [Record](../data/works/series.json#L256) · [Evidence](readings/series.md#reading-496) · [Data](../data/plates/series.json) |
+| Prince of Fools | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/prince-of-fools) | — | [Record](../data/works/series.json#L274) · [Group only](readings/series.md#reading-497) · [Data](../data/plates/series.json) |
+| The Liar’s Key | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/the-liars-key) | — | [Record](../data/works/series.json#L292) · [Group only](readings/series.md#reading-498) · [Data](../data/plates/series.json) |
+| The Wheel of Osheim | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/the-wheel-of-osheim) | — | [Record](../data/works/series.json#L339) · [Group only](readings/series.md#reading-499) · [Data](../data/plates/series.json) |
+| Solomon | Mark Lawrence | — | Notices | [Record](../data/works/series.json#L357) · [Evidence](readings/series.md#reading-689) · [Data](../data/plates/series.json) |
+| Morality Tale | Mark Lawrence | — | Records | [Record](../data/works/series.json#L374) · [Group only](readings/series.md#reading-690) · [Data](../data/plates/series.json) |
+| Unholy Ghost | Mark Lawrence | — | Notices | [Record](../data/works/series.json#L391) · [Group only](readings/series.md#reading-691) · [Data](../data/plates/series.json) |
+| The Bigger Bastard | Mark Lawrence | — | Records | [Record](../data/works/series.json#L408) · [Group only](readings/series.md#reading-692) · [Data](../data/plates/series.json) |
+| We Could Be Heroes · attribution check | Mark Lawrence | — | Records | [Record](../data/works/series.json#L425) · [Group only](readings/series.md#reading-693) · [Data](../data/plates/series.json) |
+| The Book That Wouldn’t Burn | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/the-book-that-wouldnt-burn) | — | [Record](../data/works/series.json#L442) · [Evidence](readings/series.md#reading-500) · [Data](../data/plates/series.json) |
+| The Book That Broke the World | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/the-book-that-broke-the-world) | — | [Record](../data/works/series.json#L459) · [Evidence](readings/series.md#reading-501) · [Data](../data/plates/series.json) |
+| The Book That Held Her Heart | Mark Lawrence | [Atlas](https://spincyc.github.io/mythograph/#work/the-book-that-held-her-heart) | — | [Record](../data/works/series.json#L477) · [Evidence](readings/series.md#reading-502) · [Data](../data/plates/series.json) |
+| Missing Pages | Mark Lawrence | — | Notices | [Record](../data/works/series.json#L495) · [Evidence](readings/series.md#reading-688) · [Data](../data/plates/series.json) |
+| The Grace of Kings | Ken Liu | [Atlas](https://spincyc.github.io/mythograph/#work/the-grace-of-kings) | — | [Record](../data/works/series.json#L512) · [Evidence](readings/series.md#reading-503) · [Data](../data/plates/series.json) |
+| The Wall of Storms | Ken Liu | [Atlas](https://spincyc.github.io/mythograph/#work/the-wall-of-storms) | — | [Record](../data/works/series.json#L530) · [Evidence](readings/series.md#reading-504) · [Data](../data/plates/series.json) |
+| The Veiled Throne | Ken Liu | [Atlas](https://spincyc.github.io/mythograph/#work/the-veiled-throne) | — | [Record](../data/works/series.json#L591) · [Evidence](readings/series.md#reading-505) · [Data](../data/plates/series.json) |
+| Speaking Bones | Ken Liu | [Atlas](https://spincyc.github.io/mythograph/#work/speaking-bones) | — | [Record](../data/works/series.json#L649) · [Evidence](readings/series.md#reading-506) · [Data](../data/plates/series.json) |
 
 <a id="subject-media"></a>
 ## Film, television & games
@@ -417,23 +417,23 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| A Brightness Long Ago | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L3) · [Evidence](readings/kay.md#reading-386) · [Data](../data/plates/kay.json) |
-| A Song for Arbonne | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L21) · [Evidence](readings/kay.md#reading-387) · [Data](../data/plates/kay.json) |
-| All the Seas of the World | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L39) · [Evidence](readings/kay.md#reading-388) · [Data](../data/plates/kay.json) |
+| A Brightness Long Ago | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/a-brightness-long-ago) | — | [Record](../data/works/kay.json#L3) · [Evidence](readings/kay.md#reading-386) · [Data](../data/plates/kay.json) |
+| A Song for Arbonne | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/a-song-for-arbonne) | — | [Record](../data/works/kay.json#L21) · [Evidence](readings/kay.md#reading-387) · [Data](../data/plates/kay.json) |
+| All the Seas of the World | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/all-the-seas-of-the-world) | — | [Record](../data/works/kay.json#L39) · [Evidence](readings/kay.md#reading-388) · [Data](../data/plates/kay.json) |
 | Beyond This Dark House | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L57) · [Evidence](readings/kay.md#reading-389) · [Data](../data/plates/kay.json) |
-| Children of Earth and Sky | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L75) · [Evidence](readings/kay.md#reading-390) · [Data](../data/plates/kay.json) |
-| The Summer Tree | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L92) · [Evidence](readings/kay.md#reading-391) · [Data](../data/plates/kay.json) |
-| The Wandering Fire | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L110) · [Evidence](readings/kay.md#reading-392) · [Data](../data/plates/kay.json) |
-| The Darkest Road | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L127) · [Evidence](readings/kay.md#reading-393) · [Data](../data/plates/kay.json) |
-| River of Stars | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L145) · [Evidence](readings/kay.md#reading-394) · [Data](../data/plates/kay.json) |
-| Sailing to Sarantium | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L162) · [Evidence](readings/kay.md#reading-395) · [Data](../data/plates/kay.json) |
-| Lord of Emperors | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L180) · [Evidence](readings/kay.md#reading-396) · [Data](../data/plates/kay.json) |
-| The Last Light of the Sun | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L197) · [Evidence](readings/kay.md#reading-397) · [Data](../data/plates/kay.json) |
-| The Lions of Al-Rassan | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L215) · [Evidence](readings/kay.md#reading-398) · [Data](../data/plates/kay.json) |
-| Tigana | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L233) · [Evidence](readings/kay.md#reading-399) · [Data](../data/plates/kay.json) |
-| Under Heaven | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L251) · [Evidence](readings/kay.md#reading-400) · [Data](../data/plates/kay.json) |
-| Written on the Dark | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L268) · [Evidence](readings/kay.md#reading-401) · [Data](../data/plates/kay.json) |
-| Ysabel | Guy Gavriel Kay | — | — | [Record](../data/works/kay.json#L287) · [Evidence](readings/kay.md#reading-402) · [Data](../data/plates/kay.json) |
+| Children of Earth and Sky | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/children-of-earth-and-sky) | — | [Record](../data/works/kay.json#L75) · [Evidence](readings/kay.md#reading-390) · [Data](../data/plates/kay.json) |
+| The Summer Tree | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/the-summer-tree) | — | [Record](../data/works/kay.json#L92) · [Evidence](readings/kay.md#reading-391) · [Data](../data/plates/kay.json) |
+| The Wandering Fire | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/the-wandering-fire) | — | [Record](../data/works/kay.json#L110) · [Evidence](readings/kay.md#reading-392) · [Data](../data/plates/kay.json) |
+| The Darkest Road | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/the-darkest-road) | — | [Record](../data/works/kay.json#L127) · [Evidence](readings/kay.md#reading-393) · [Data](../data/plates/kay.json) |
+| River of Stars | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/river-of-stars) | — | [Record](../data/works/kay.json#L145) · [Evidence](readings/kay.md#reading-394) · [Data](../data/plates/kay.json) |
+| Sailing to Sarantium | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/sailing-to-sarantium) | — | [Record](../data/works/kay.json#L162) · [Evidence](readings/kay.md#reading-395) · [Data](../data/plates/kay.json) |
+| Lord of Emperors | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/lord-of-emperors) | — | [Record](../data/works/kay.json#L180) · [Evidence](readings/kay.md#reading-396) · [Data](../data/plates/kay.json) |
+| The Last Light of the Sun | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/the-last-light-of-the-sun) | — | [Record](../data/works/kay.json#L197) · [Evidence](readings/kay.md#reading-397) · [Data](../data/plates/kay.json) |
+| The Lions of Al-Rassan | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/the-lions-of-al-rassan) | — | [Record](../data/works/kay.json#L215) · [Evidence](readings/kay.md#reading-398) · [Data](../data/plates/kay.json) |
+| Tigana | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/tigana) | — | [Record](../data/works/kay.json#L233) · [Evidence](readings/kay.md#reading-399) · [Data](../data/plates/kay.json) |
+| Under Heaven | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/under-heaven) | — | [Record](../data/works/kay.json#L251) · [Evidence](readings/kay.md#reading-400) · [Data](../data/plates/kay.json) |
+| Written on the Dark | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/written-on-the-dark) | — | [Record](../data/works/kay.json#L268) · [Evidence](readings/kay.md#reading-401) · [Data](../data/plates/kay.json) |
+| Ysabel | Guy Gavriel Kay | [Atlas](https://spincyc.github.io/mythograph/#work/ysabel) | — | [Record](../data/works/kay.json#L287) · [Evidence](readings/kay.md#reading-402) · [Data](../data/plates/kay.json) |
 
 <a id="subject-history"></a>
 ## History & romance
@@ -442,17 +442,17 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Xenophon, Anabasis | Xenophon | — | — | [Record](../data/works/history.json#L3) · [Evidence](readings/history.md#reading-375) · [Data](../data/plates/history.json) |
-| Herodotus, Histories | Herodotus | — | — | [Record](../data/works/history.json#L20) · [Evidence](readings/history.md#reading-376) · [Data](../data/plates/history.json) |
-| Thucydides, History of the Peloponnesian War | Thucydides | — | — | [Record](../data/works/history.json#L38) · [Evidence](readings/history.md#reading-377) · [Data](../data/plates/history.json) |
-| Caesar and the continuation attributed to Hirtius, The Gallic War | Julius Caesar · Book VIII attributed to Aulus Hirtius | — | — | [Record](../data/works/history.json#L56) · [Evidence](readings/history.md#reading-378) · [Data](../data/plates/history.json) |
-| Tacitus, Annals | Tacitus | [Study](https://spincyc.github.io/mythograph/#work/annals-tacitus) | — | [Record](../data/works/history.json#L74) · [Evidence](readings/history.md#reading-379) · [Data](../data/plates/history.json) |
-| Plutarch, Parallel Lives | Plutarch | — | — | [Record](../data/works/history.json#L92) · [Evidence](readings/history.md#reading-380) · [Data](../data/plates/history.json) |
-| The Book of Ser Marco Polo | Marco Polo with Rustichello of Pisa | — | — | [Record](../data/works/history.json#L109) · [Evidence](readings/history.md#reading-381) · [Data](../data/plates/history.json) |
-| The Travels of Sir John Mandeville | Anonymous · transmitted under the name Sir John Mandeville | [Study](https://spincyc.github.io/mythograph/#work/travels-of-mandeville) | — | [Record](../data/works/history.json#L127) · [Evidence](readings/history.md#reading-382) · [Data](../data/plates/history.json) |
-| Ibn Battuta, Travels | Ibn Battuta · epitome by Ibn Jazzi | — | — | [Record](../data/works/history.json#L145) · [Evidence](readings/history.md#reading-383) · [Data](../data/plates/history.json) |
-| Le Morte d’Arthur | Sir Thomas Malory | — | — | [Record](../data/works/history.json#L164) · [Evidence](readings/history.md#reading-384) · [Data](../data/plates/history.json) |
-| The Faerie Queene | Edmund Spenser | — | — | [Record](../data/works/history.json#L182) · [Evidence](readings/history.md#reading-385) · [Data](../data/plates/history.json) |
+| Xenophon, Anabasis | Xenophon | [Atlas](https://spincyc.github.io/mythograph/#work/anabasis) | — | [Record](../data/works/history.json#L3) · [Evidence](readings/history.md#reading-375) · [Data](../data/plates/history.json) |
+| Herodotus, Histories | Herodotus | [Atlas](https://spincyc.github.io/mythograph/#work/histories-herodotus) | — | [Record](../data/works/history.json#L20) · [Evidence](readings/history.md#reading-376) · [Data](../data/plates/history.json) |
+| Thucydides, History of the Peloponnesian War | Thucydides | [Atlas](https://spincyc.github.io/mythograph/#work/peloponnesian-war) | — | [Record](../data/works/history.json#L38) · [Evidence](readings/history.md#reading-377) · [Data](../data/plates/history.json) |
+| Caesar and the continuation attributed to Hirtius, The Gallic War | Julius Caesar · Book VIII attributed to Aulus Hirtius | [Atlas](https://spincyc.github.io/mythograph/#work/gallic-war) | — | [Record](../data/works/history.json#L56) · [Evidence](readings/history.md#reading-378) · [Data](../data/plates/history.json) |
+| Tacitus, Annals | Tacitus | [Atlas](https://spincyc.github.io/mythograph/#work/annals-tacitus) · [Study](https://spincyc.github.io/mythograph/#study/natural-histories?at=annals-tacitus) | — | [Record](../data/works/history.json#L74) · [Evidence](readings/history.md#reading-379) · [Data](../data/plates/history.json) |
+| Plutarch, Parallel Lives | Plutarch | [Atlas](https://spincyc.github.io/mythograph/#work/parallel-lives) | — | [Record](../data/works/history.json#L92) · [Evidence](readings/history.md#reading-380) · [Data](../data/plates/history.json) |
+| The Book of Ser Marco Polo | Marco Polo with Rustichello of Pisa | [Atlas](https://spincyc.github.io/mythograph/#work/book-of-marco-polo) | — | [Record](../data/works/history.json#L109) · [Evidence](readings/history.md#reading-381) · [Data](../data/plates/history.json) |
+| The Travels of Sir John Mandeville | Anonymous · transmitted under the name Sir John Mandeville | [Atlas](https://spincyc.github.io/mythograph/#work/travels-of-mandeville) · [Study](https://spincyc.github.io/mythograph/#study/mandeville) | — | [Record](../data/works/history.json#L127) · [Evidence](readings/history.md#reading-382) · [Data](../data/plates/history.json) |
+| Ibn Battuta, Travels | Ibn Battuta · epitome by Ibn Jazzi | [Atlas](https://spincyc.github.io/mythograph/#work/travels-of-ibn-battuta) | — | [Record](../data/works/history.json#L145) · [Evidence](readings/history.md#reading-383) · [Data](../data/plates/history.json) |
+| Le Morte d’Arthur | Sir Thomas Malory | [Atlas](https://spincyc.github.io/mythograph/#work/le-morte-darthur) | — | [Record](../data/works/history.json#L164) · [Evidence](readings/history.md#reading-384) · [Data](../data/plates/history.json) |
+| The Faerie Queene | Edmund Spenser | [Atlas](https://spincyc.github.io/mythograph/#work/faerie-queene) | — | [Record](../data/works/history.json#L182) · [Evidence](readings/history.md#reading-385) · [Data](../data/plates/history.json) |
 
 <a id="subject-kayextras"></a>
 ## Kay’s essays, stories & credits
@@ -611,20 +611,20 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| The Big U | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L3) · [Evidence](readings/stephenson.md#reading-575) · [Data](../data/plates/stephenson.json) |
-| Zodiac | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L21) · [Evidence](readings/stephenson.md#reading-576) · [Data](../data/plates/stephenson.json) |
-| Snow Crash | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L39) · [Evidence](readings/stephenson.md#reading-577) · [Data](../data/plates/stephenson.json) |
+| The Big U | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/the-big-u) | — | [Record](../data/works/stephenson.json#L3) · [Evidence](readings/stephenson.md#reading-575) · [Data](../data/plates/stephenson.json) |
+| Zodiac | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/zodiac) | — | [Record](../data/works/stephenson.json#L21) · [Evidence](readings/stephenson.md#reading-576) · [Data](../data/plates/stephenson.json) |
+| Snow Crash | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/snow-crash) | — | [Record](../data/works/stephenson.json#L39) · [Evidence](readings/stephenson.md#reading-577) · [Data](../data/plates/stephenson.json) |
 | The Diamond Age | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L57) · [Evidence](readings/stephenson.md#reading-578) · [Data](../data/plates/stephenson.json) |
-| Quicksilver | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L75) · [Evidence](readings/stephenson.md#reading-579) · [Data](../data/plates/stephenson.json) |
-| The Confusion | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L92) · [Evidence](readings/stephenson.md#reading-580) · [Data](../data/plates/stephenson.json) |
-| The System of the World | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L109) · [Evidence](readings/stephenson.md#reading-581) · [Data](../data/plates/stephenson.json) |
-| Cryptonomicon | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L127) · [Evidence](readings/stephenson.md#reading-582) · [Data](../data/plates/stephenson.json) |
-| Reamde | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L144) · [Evidence](readings/stephenson.md#reading-583) · [Data](../data/plates/stephenson.json) |
-| Fall; or, Dodge in Hell | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L162) · [Evidence](readings/stephenson.md#reading-584) · [Data](../data/plates/stephenson.json) |
-| Seveneves | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L180) · [Evidence](readings/stephenson.md#reading-585) · [Data](../data/plates/stephenson.json) |
-| Termination Shock | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L198) · [Evidence](readings/stephenson.md#reading-586) · [Data](../data/plates/stephenson.json) |
-| Polostan | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L216) · [Evidence](readings/stephenson.md#reading-587) · [Data](../data/plates/stephenson.json) |
-| D: Heavy Water | Neal Stephenson | — | — | [Record](../data/works/stephenson.json#L234) · [Evidence](readings/stephenson.md#reading-588) · [Data](../data/plates/stephenson.json) |
+| Quicksilver | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/quicksilver) | — | [Record](../data/works/stephenson.json#L75) · [Evidence](readings/stephenson.md#reading-579) · [Data](../data/plates/stephenson.json) |
+| The Confusion | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/the-confusion) | — | [Record](../data/works/stephenson.json#L92) · [Evidence](readings/stephenson.md#reading-580) · [Data](../data/plates/stephenson.json) |
+| The System of the World | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/the-system-of-the-world) | — | [Record](../data/works/stephenson.json#L109) · [Evidence](readings/stephenson.md#reading-581) · [Data](../data/plates/stephenson.json) |
+| Cryptonomicon | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/cryptonomicon) | — | [Record](../data/works/stephenson.json#L127) · [Evidence](readings/stephenson.md#reading-582) · [Data](../data/plates/stephenson.json) |
+| Reamde | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/reamde) | — | [Record](../data/works/stephenson.json#L144) · [Evidence](readings/stephenson.md#reading-583) · [Data](../data/plates/stephenson.json) |
+| Fall; or, Dodge in Hell | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/fall-or-dodge-in-hell) | — | [Record](../data/works/stephenson.json#L201) · [Evidence](readings/stephenson.md#reading-584) · [Data](../data/plates/stephenson.json) |
+| Seveneves | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/seveneves) | — | [Record](../data/works/stephenson.json#L258) · [Evidence](readings/stephenson.md#reading-585) · [Data](../data/plates/stephenson.json) |
+| Termination Shock | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/termination-shock) | — | [Record](../data/works/stephenson.json#L276) · [Evidence](readings/stephenson.md#reading-586) · [Data](../data/plates/stephenson.json) |
+| Polostan | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/polostan) | — | [Record](../data/works/stephenson.json#L294) · [Evidence](readings/stephenson.md#reading-587) · [Data](../data/plates/stephenson.json) |
+| D: Heavy Water | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/d-heavy-water) | — | [Record](../data/works/stephenson.json#L312) · [Evidence](readings/stephenson.md#reading-588) · [Data](../data/plates/stephenson.json) |
 
 <a id="subject-poetry"></a>
 ## Poetry & storytelling
@@ -633,20 +633,20 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Argonautica | Apollonius of Rhodes | — | — | [Record](../data/works/poetry.json#L3) · [Evidence](readings/poetry.md#reading-459) · [Data](../data/plates/poetry.json) |
-| Metamorphoses | Ovid | — | — | [Record](../data/works/poetry.json#L21) · [Evidence](readings/poetry.md#reading-460) · [Data](../data/plates/poetry.json) |
-| Agamemnon | Aeschylus | — | — | [Record](../data/works/poetry.json#L39) · [Evidence](readings/poetry.md#reading-461) · [Data](../data/plates/poetry.json) |
-| The Libation Bearers | Aeschylus | — | — | [Record](../data/works/poetry.json#L57) · [Evidence](readings/poetry.md#reading-462) · [Data](../data/plates/poetry.json) |
-| The Eumenides | Aeschylus | — | — | [Record](../data/works/poetry.json#L75) · [Evidence](readings/poetry.md#reading-463) · [Data](../data/plates/poetry.json) |
-| Oedipus the King | Sophocles | — | — | [Record](../data/works/poetry.json#L94) · [Evidence](readings/poetry.md#reading-464) · [Data](../data/plates/poetry.json) |
-| Oedipus at Colonus | Sophocles | — | — | [Record](../data/works/poetry.json#L113) · [Evidence](readings/poetry.md#reading-465) · [Data](../data/plates/poetry.json) |
-| Antigone | Sophocles | — | — | [Record](../data/works/poetry.json#L132) · [Evidence](readings/poetry.md#reading-466) · [Data](../data/plates/poetry.json) |
-| The Golden Ass | Apuleius | — | — | [Record](../data/works/poetry.json#L150) · [Evidence](readings/poetry.md#reading-467) · [Data](../data/plates/poetry.json) |
-| Paradise Lost | John Milton | — | — | [Record](../data/works/poetry.json#L169) · [Evidence](readings/poetry.md#reading-468) · [Data](../data/plates/poetry.json) |
-| Orlando Furioso | Ludovico Ariosto | — | — | [Record](../data/works/poetry.json#L187) · [Evidence](readings/poetry.md#reading-469) · [Data](../data/plates/poetry.json) |
-| The Lusiads | Luís de Camões | — | — | [Record](../data/works/poetry.json#L205) · [Evidence](readings/poetry.md#reading-470) · [Data](../data/plates/poetry.json) |
-| The Canterbury Tales | Geoffrey Chaucer | — | — | [Record](../data/works/poetry.json#L223) · [Evidence](readings/poetry.md#reading-471) · [Data](../data/plates/poetry.json) |
-| The Decameron | Giovanni Boccaccio | — | — | [Record](../data/works/poetry.json#L242) · [Evidence](readings/poetry.md#reading-472) · [Data](../data/plates/poetry.json) |
+| Argonautica | Apollonius of Rhodes | [Atlas](https://spincyc.github.io/mythograph/#work/argonautica) | — | [Record](../data/works/poetry.json#L3) · [Evidence](readings/poetry.md#reading-459) · [Data](../data/plates/poetry.json) |
+| Metamorphoses | Ovid | [Atlas](https://spincyc.github.io/mythograph/#work/ovid-metamorphoses) | — | [Record](../data/works/poetry.json#L21) · [Evidence](readings/poetry.md#reading-460) · [Data](../data/plates/poetry.json) |
+| Agamemnon | Aeschylus | [Atlas](https://spincyc.github.io/mythograph/#work/agamemnon) | — | [Record](../data/works/poetry.json#L39) · [Evidence](readings/poetry.md#reading-461) · [Data](../data/plates/poetry.json) |
+| The Libation Bearers | Aeschylus | [Atlas](https://spincyc.github.io/mythograph/#work/libation-bearers) | — | [Record](../data/works/poetry.json#L57) · [Evidence](readings/poetry.md#reading-462) · [Data](../data/plates/poetry.json) |
+| The Eumenides | Aeschylus | [Atlas](https://spincyc.github.io/mythograph/#work/the-eumenides) | — | [Record](../data/works/poetry.json#L75) · [Evidence](readings/poetry.md#reading-463) · [Data](../data/plates/poetry.json) |
+| Oedipus the King | Sophocles | [Atlas](https://spincyc.github.io/mythograph/#work/oedipus-the-king) | — | [Record](../data/works/poetry.json#L94) · [Evidence](readings/poetry.md#reading-464) · [Data](../data/plates/poetry.json) |
+| Oedipus at Colonus | Sophocles | [Atlas](https://spincyc.github.io/mythograph/#work/oedipus-at-colonus) | — | [Record](../data/works/poetry.json#L113) · [Evidence](readings/poetry.md#reading-465) · [Data](../data/plates/poetry.json) |
+| Antigone | Sophocles | [Atlas](https://spincyc.github.io/mythograph/#work/antigone) | — | [Record](../data/works/poetry.json#L132) · [Evidence](readings/poetry.md#reading-466) · [Data](../data/plates/poetry.json) |
+| The Golden Ass | Apuleius | [Atlas](https://spincyc.github.io/mythograph/#work/the-golden-ass) | — | [Record](../data/works/poetry.json#L150) · [Evidence](readings/poetry.md#reading-467) · [Data](../data/plates/poetry.json) |
+| Paradise Lost | John Milton | [Atlas](https://spincyc.github.io/mythograph/#work/paradise-lost) | — | [Record](../data/works/poetry.json#L215) · [Evidence](readings/poetry.md#reading-468) · [Data](../data/plates/poetry.json) |
+| Orlando Furioso | Ludovico Ariosto | [Atlas](https://spincyc.github.io/mythograph/#work/orlando-furioso) | — | [Record](../data/works/poetry.json#L233) · [Evidence](readings/poetry.md#reading-469) · [Data](../data/plates/poetry.json) |
+| The Lusiads | Luís de Camões | [Atlas](https://spincyc.github.io/mythograph/#work/the-lusiads) | — | [Record](../data/works/poetry.json#L251) · [Evidence](readings/poetry.md#reading-470) · [Data](../data/plates/poetry.json) |
+| The Canterbury Tales | Geoffrey Chaucer | [Atlas](https://spincyc.github.io/mythograph/#work/canterbury-tales) | — | [Record](../data/works/poetry.json#L269) · [Evidence](readings/poetry.md#reading-471) · [Data](../data/plates/poetry.json) |
+| The Decameron | Giovanni Boccaccio | — | — | [Record](../data/works/poetry.json#L288) · [Evidence](readings/poetry.md#reading-472) · [Data](../data/plates/poetry.json) |
 
 <a id="subject-pynchon"></a>
 ## Pynchon
@@ -668,18 +668,18 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
 | Papyrus of Ani | Ancient Egyptian funerary tradition | — | — | [Record](../data/works/sacred.json#L3) · [Evidence](readings/sacred.md#reading-473) · [Data](../data/plates/sacred.json) |
-| Kalevala | Elias Lönnrot, compiler | — | — | [Record](../data/works/sacred.json#L20) · [Evidence](readings/sacred.md#reading-474) · [Data](../data/plates/sacred.json) |
+| Kalevala | Elias Lönnrot, compiler | [Atlas](https://spincyc.github.io/mythograph/#work/kalevala) | — | [Record](../data/works/sacred.json#L20) · [Evidence](readings/sacred.md#reading-474) · [Data](../data/plates/sacred.json) |
 | Kojiki | Ō no Yasumaro, compiler | — | — | [Record](../data/works/sacred.json#L38) · [Evidence](readings/sacred.md#reading-475) · [Data](../data/plates/sacred.json) |
-| Kebra Nagast | Ethiopian Solomonic tradition | — | — | [Record](../data/works/sacred.json#L56) · [Evidence](readings/sacred.md#reading-476) · [Data](../data/plates/sacred.json) |
+| Kebra Nagast | Ethiopian Solomonic tradition | [Atlas](https://spincyc.github.io/mythograph/#work/kebra-nagast) | — | [Record](../data/works/sacred.json#L56) · [Evidence](readings/sacred.md#reading-476) · [Data](../data/plates/sacred.json) |
 | Panchatantra | Sanskrit fable tradition | — | — | [Record](../data/works/sacred.json#L73) · [Evidence](readings/sacred.md#reading-477) · [Data](../data/plates/sacred.json) |
 | The Conference of the Birds | Farid al-Din Attar | — | — | [Record](../data/works/sacred.json#L91) · [Evidence](readings/sacred.md#reading-478) · [Data](../data/plates/sacred.json) |
-| Water Margin | Attributed to Shi Nai’an | — | — | [Record](../data/works/sacred.json#L109) · [Evidence](readings/sacred.md#reading-479) · [Data](../data/plates/sacred.json) |
+| Water Margin | Attributed to Shi Nai’an | [Atlas](https://spincyc.github.io/mythograph/#work/water-margin) | — | [Record](../data/works/sacred.json#L109) · [Evidence](readings/sacred.md#reading-479) · [Data](../data/plates/sacred.json) |
 | The Pillow Book | Sei Shōnagon | — | — | [Record](../data/works/sacred.json#L127) · [Evidence](readings/sacred.md#reading-480) · [Data](../data/plates/sacred.json) |
 | Jātaka Tales | Buddhist birth story tradition | — | — | [Record](../data/works/sacred.json#L145) · [Evidence](readings/sacred.md#reading-481) · [Data](../data/plates/sacred.json) |
-| El Gaucho Martín Fierro | José Hernández | — | — | [Record](../data/works/sacred.json#L164) · [Evidence](readings/sacred.md#reading-482) · [Data](../data/plates/sacred.json) |
-| La Vuelta de Martín Fierro | José Hernández | — | — | [Record](../data/works/sacred.json#L182) · [Evidence](readings/sacred.md#reading-483) · [Data](../data/plates/sacred.json) |
-| Os Sertões | Euclides da Cunha | — | — | [Record](../data/works/sacred.json#L201) · [Evidence](readings/sacred.md#reading-484) · [Data](../data/plates/sacred.json) |
-| The Epic of Sundiata | Fa-Digi Sisòkò, performer | — | — | [Record](../data/works/sacred.json#L219) · [Evidence](readings/sacred.md#reading-485) · [Data](../data/plates/sacred.json) |
+| El Gaucho Martín Fierro | José Hernández | [Atlas](https://spincyc.github.io/mythograph/#work/el-gaucho-martin-fierro) | — | [Record](../data/works/sacred.json#L164) · [Evidence](readings/sacred.md#reading-482) · [Data](../data/plates/sacred.json) |
+| La Vuelta de Martín Fierro | José Hernández | [Atlas](https://spincyc.github.io/mythograph/#work/la-vuelta-de-martin-fierro) | — | [Record](../data/works/sacred.json#L182) · [Evidence](readings/sacred.md#reading-483) · [Data](../data/plates/sacred.json) |
+| Os Sertões | Euclides da Cunha | [Atlas](https://spincyc.github.io/mythograph/#work/os-sertoes) | — | [Record](../data/works/sacred.json#L201) · [Evidence](readings/sacred.md#reading-484) · [Data](../data/plates/sacred.json) |
+| The Epic of Sundiata | Fa-Digi Sisòkò, performer | [Atlas](https://spincyc.github.io/mythograph/#work/sundiata) | — | [Record](../data/works/sacred.json#L219) · [Evidence](readings/sacred.md#reading-485) · [Data](../data/plates/sacred.json) |
 
 <a id="subject-legends"></a>
 ## Sagas & legends
@@ -753,34 +753,34 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Anathem | Neal Stephenson | — | — | [Record](../data/works/speculative.json#L3) · [Evidence](readings/speculative.md#reading-531) · [Data](../data/plates/speculative.json) |
-| Consider Phlebas | Iain M. Banks | — | — | [Record](../data/works/speculative.json#L22) · [Evidence](readings/speculative.md#reading-532) · [Data](../data/plates/speculative.json) |
-| The Player of Games | Iain M. Banks | — | — | [Record](../data/works/speculative.json#L39) · [Evidence](readings/speculative.md#reading-533) · [Data](../data/plates/speculative.json) |
-| Use of Weapons | Iain M. Banks | — | — | [Record](../data/works/speculative.json#L56) · [Evidence](readings/speculative.md#reading-534) · [Data](../data/plates/speculative.json) |
+| Anathem | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/anathem) | — | [Record](../data/works/speculative.json#L3) · [Evidence](readings/speculative.md#reading-531) · [Data](../data/plates/speculative.json) |
+| Consider Phlebas | Iain M. Banks | [Atlas](https://spincyc.github.io/mythograph/#work/consider-phlebas) | — | [Record](../data/works/speculative.json#L22) · [Evidence](readings/speculative.md#reading-532) · [Data](../data/plates/speculative.json) |
+| The Player of Games | Iain M. Banks | [Atlas](https://spincyc.github.io/mythograph/#work/the-player-of-games) | — | [Record](../data/works/speculative.json#L39) · [Evidence](readings/speculative.md#reading-533) · [Data](../data/plates/speculative.json) |
+| Use of Weapons | Iain M. Banks | [Atlas](https://spincyc.github.io/mythograph/#work/use-of-weapons) | — | [Record](../data/works/speculative.json#L56) · [Evidence](readings/speculative.md#reading-534) · [Data](../data/plates/speculative.json) |
 | The State of the Art | Iain M. Banks | — | Notices | [Record](../data/works/speculative.json#L72) · [Evidence](readings/speculative.md#reading-535) · [Data](../data/plates/speculative.json) |
-| Excession | Iain M. Banks | — | — | [Record](../data/works/speculative.json#L89) · [Evidence](readings/speculative.md#reading-536) · [Data](../data/plates/speculative.json) |
-| Inversions | Iain M. Banks | — | — | [Record](../data/works/speculative.json#L107) · [Evidence](readings/speculative.md#reading-537) · [Data](../data/plates/speculative.json) |
-| Look to Windward | Iain M. Banks | — | — | [Record](../data/works/speculative.json#L125) · [Evidence](readings/speculative.md#reading-538) · [Data](../data/plates/speculative.json) |
-| Matter | Iain M. Banks | — | — | [Record](../data/works/speculative.json#L143) · [Evidence](readings/speculative.md#reading-539) · [Data](../data/plates/speculative.json) |
-| Surface Detail | Iain M. Banks | — | — | [Record](../data/works/speculative.json#L160) · [Evidence](readings/speculative.md#reading-540) · [Data](../data/plates/speculative.json) |
-| The Hydrogen Sonata | Iain M. Banks | — | — | [Record](../data/works/speculative.json#L178) · [Evidence](readings/speculative.md#reading-541) · [Data](../data/plates/speculative.json) |
-| Those Above | Daniel Polansky | — | — | [Record](../data/works/speculative.json#L195) · [Evidence](readings/speculative.md#reading-542) · [Data](../data/plates/speculative.json) |
-| Those Below | Daniel Polansky | — | — | [Record](../data/works/speculative.json#L213) · [Evidence](readings/speculative.md#reading-543) · [Data](../data/plates/speculative.json) |
-| Gideon the Ninth | Tamsyn Muir | — | — | [Record](../data/works/speculative.json#L232) · [Evidence](readings/speculative.md#reading-544) · [Data](../data/plates/speculative.json) |
-| Harrow the Ninth | Tamsyn Muir | — | — | [Record](../data/works/speculative.json#L250) · [Evidence](readings/speculative.md#reading-545) · [Data](../data/plates/speculative.json) |
-| Nona the Ninth | Tamsyn Muir | — | — | [Record](../data/works/speculative.json#L268) · [Evidence](readings/speculative.md#reading-546) · [Data](../data/plates/speculative.json) |
-| Low Town | Daniel Polansky | — | — | [Record](../data/works/speculative.json#L286) · [Evidence](readings/speculative.md#reading-547) · [Data](../data/plates/speculative.json) |
-| Tomorrow, the Killing | Daniel Polansky | — | Notices | [Record](../data/works/speculative.json#L303) · [Evidence](readings/speculative.md#reading-548) · [Data](../data/plates/speculative.json) |
-| She Who Waits | Daniel Polansky | — | Notices | [Record](../data/works/speculative.json#L320) · [Evidence](readings/speculative.md#reading-549) · [Data](../data/plates/speculative.json) |
-| The Soft Touch | Daniel Polansky | — | — | [Record](../data/works/speculative.json#L337) · [Evidence](readings/speculative.md#reading-550) · [Data](../data/plates/speculative.json) |
-| The Way of Kings | Brandon Sanderson | — | — | [Record](../data/works/speculative.json#L355) · [Evidence](readings/speculative.md#reading-551) · [Data](../data/plates/speculative.json) |
-| Words of Radiance | Brandon Sanderson | — | — | [Record](../data/works/speculative.json#L372) · [Evidence](readings/speculative.md#reading-552) · [Data](../data/plates/speculative.json) |
-| Edgedancer | Brandon Sanderson | — | — | [Record](../data/works/speculative.json#L389) · [Evidence](readings/speculative.md#reading-553) · [Data](../data/plates/speculative.json) |
-| Oathbringer | Brandon Sanderson | — | — | [Record](../data/works/speculative.json#L407) · [Evidence](readings/speculative.md#reading-554) · [Data](../data/plates/speculative.json) |
-| Dawnshard | Brandon Sanderson | — | — | [Record](../data/works/speculative.json#L424) · [Evidence](readings/speculative.md#reading-555) · [Data](../data/plates/speculative.json) |
-| Rhythm of War | Brandon Sanderson | — | — | [Record](../data/works/speculative.json#L442) · [Evidence](readings/speculative.md#reading-556) · [Data](../data/plates/speculative.json) |
-| Wind and Truth | Brandon Sanderson | — | — | [Record](../data/works/speculative.json#L458) · [Evidence](readings/speculative.md#reading-557) · [Data](../data/plates/speculative.json) |
-| House of Leaves | Mark Z. Danielewski | — | — | [Record](../data/works/speculative.json#L476) · [Evidence](readings/speculative.md#reading-558) · [Data](../data/plates/speculative.json) |
+| Excession | Iain M. Banks | [Atlas](https://spincyc.github.io/mythograph/#work/excession) | — | [Record](../data/works/speculative.json#L89) · [Evidence](readings/speculative.md#reading-536) · [Data](../data/plates/speculative.json) |
+| Inversions | Iain M. Banks | [Atlas](https://spincyc.github.io/mythograph/#work/inversions) | — | [Record](../data/works/speculative.json#L107) · [Evidence](readings/speculative.md#reading-537) · [Data](../data/plates/speculative.json) |
+| Look to Windward | Iain M. Banks | [Atlas](https://spincyc.github.io/mythograph/#work/look-to-windward) | — | [Record](../data/works/speculative.json#L125) · [Evidence](readings/speculative.md#reading-538) · [Data](../data/plates/speculative.json) |
+| Matter | Iain M. Banks | [Atlas](https://spincyc.github.io/mythograph/#work/culture-matter) | — | [Record](../data/works/speculative.json#L180) · [Evidence](readings/speculative.md#reading-539) · [Data](../data/plates/speculative.json) |
+| Surface Detail | Iain M. Banks | [Atlas](https://spincyc.github.io/mythograph/#work/surface-detail) | — | [Record](../data/works/speculative.json#L197) · [Evidence](readings/speculative.md#reading-540) · [Data](../data/plates/speculative.json) |
+| The Hydrogen Sonata | Iain M. Banks | [Atlas](https://spincyc.github.io/mythograph/#work/the-hydrogen-sonata) | — | [Record](../data/works/speculative.json#L215) · [Evidence](readings/speculative.md#reading-541) · [Data](../data/plates/speculative.json) |
+| Those Above | Daniel Polansky | [Atlas](https://spincyc.github.io/mythograph/#work/those-above) | — | [Record](../data/works/speculative.json#L232) · [Evidence](readings/speculative.md#reading-542) · [Data](../data/plates/speculative.json) |
+| Those Below | Daniel Polansky | [Atlas](https://spincyc.github.io/mythograph/#work/those-below) | — | [Record](../data/works/speculative.json#L250) · [Evidence](readings/speculative.md#reading-543) · [Data](../data/plates/speculative.json) |
+| Gideon the Ninth | Tamsyn Muir | [Atlas](https://spincyc.github.io/mythograph/#work/gideon-the-ninth) | — | [Record](../data/works/speculative.json#L269) · [Evidence](readings/speculative.md#reading-544) · [Data](../data/plates/speculative.json) |
+| Harrow the Ninth | Tamsyn Muir | [Atlas](https://spincyc.github.io/mythograph/#work/harrow-the-ninth) | — | [Record](../data/works/speculative.json#L287) · [Evidence](readings/speculative.md#reading-545) · [Data](../data/plates/speculative.json) |
+| Nona the Ninth | Tamsyn Muir | [Atlas](https://spincyc.github.io/mythograph/#work/nona-the-ninth) | — | [Record](../data/works/speculative.json#L305) · [Evidence](readings/speculative.md#reading-546) · [Data](../data/plates/speculative.json) |
+| Low Town | Daniel Polansky | [Atlas](https://spincyc.github.io/mythograph/#work/low-town) | — | [Record](../data/works/speculative.json#L323) · [Evidence](readings/speculative.md#reading-547) · [Data](../data/plates/speculative.json) |
+| Tomorrow, the Killing | Daniel Polansky | — | Notices | [Record](../data/works/speculative.json#L340) · [Evidence](readings/speculative.md#reading-548) · [Data](../data/plates/speculative.json) |
+| She Who Waits | Daniel Polansky | — | Notices | [Record](../data/works/speculative.json#L357) · [Evidence](readings/speculative.md#reading-549) · [Data](../data/plates/speculative.json) |
+| The Soft Touch | Daniel Polansky | [Atlas](https://spincyc.github.io/mythograph/#work/the-soft-touch) | — | [Record](../data/works/speculative.json#L374) · [Evidence](readings/speculative.md#reading-550) · [Data](../data/plates/speculative.json) |
+| The Way of Kings | Brandon Sanderson | [Atlas](https://spincyc.github.io/mythograph/#work/the-way-of-kings) | — | [Record](../data/works/speculative.json#L435) · [Evidence](readings/speculative.md#reading-551) · [Data](../data/plates/speculative.json) |
+| Words of Radiance | Brandon Sanderson | [Atlas](https://spincyc.github.io/mythograph/#work/words-of-radiance) | — | [Record](../data/works/speculative.json#L452) · [Evidence](readings/speculative.md#reading-552) · [Data](../data/plates/speculative.json) |
+| Edgedancer | Brandon Sanderson | [Atlas](https://spincyc.github.io/mythograph/#work/edgedancer) | — | [Record](../data/works/speculative.json#L469) · [Evidence](readings/speculative.md#reading-553) · [Data](../data/plates/speculative.json) |
+| Oathbringer | Brandon Sanderson | [Atlas](https://spincyc.github.io/mythograph/#work/oathbringer) | — | [Record](../data/works/speculative.json#L487) · [Evidence](readings/speculative.md#reading-554) · [Data](../data/plates/speculative.json) |
+| Dawnshard | Brandon Sanderson | [Atlas](https://spincyc.github.io/mythograph/#work/dawnshard) | — | [Record](../data/works/speculative.json#L504) · [Evidence](readings/speculative.md#reading-555) · [Data](../data/plates/speculative.json) |
+| Rhythm of War | Brandon Sanderson | [Atlas](https://spincyc.github.io/mythograph/#work/rhythm-of-war) | — | [Record](../data/works/speculative.json#L522) · [Evidence](readings/speculative.md#reading-556) · [Data](../data/plates/speculative.json) |
+| Wind and Truth | Brandon Sanderson | [Atlas](https://spincyc.github.io/mythograph/#work/wind-and-truth) | — | [Record](../data/works/speculative.json#L538) · [Evidence](readings/speculative.md#reading-557) · [Data](../data/plates/speculative.json) |
+| House of Leaves | Mark Z. Danielewski | — | — | [Record](../data/works/speculative.json#L556) · [Evidence](readings/speculative.md#reading-558) · [Data](../data/plates/speculative.json) |
 
 <a id="subject-pilgrims"></a>
 ## Sprawl, Narnia & pilgrims
@@ -789,12 +789,12 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Neuromancer | William Gibson | — | — | [Record](../data/works/pilgrims.json#L3) · [Evidence](readings/pilgrims.md#reading-441) · [Data](../data/plates/pilgrims.json) |
-| Count Zero | William Gibson | — | — | [Record](../data/works/pilgrims.json#L23) · [Evidence](readings/pilgrims.md#reading-442) · [Data](../data/plates/pilgrims.json) |
-| Mona Lisa Overdrive | William Gibson | — | — | [Record](../data/works/pilgrims.json#L41) · [Evidence](readings/pilgrims.md#reading-443) · [Data](../data/plates/pilgrims.json) |
-| Johnny Mnemonic | William Gibson | — | — | [Record](../data/works/pilgrims.json#L60) · [Evidence](readings/pilgrims.md#reading-444) · [Data](../data/plates/pilgrims.json) |
-| Burning Chrome | William Gibson | — | — | [Record](../data/works/pilgrims.json#L77) · [Evidence](readings/pilgrims.md#reading-445) · [Data](../data/plates/pilgrims.json) |
-| New Rose Hotel | William Gibson | — | — | [Record](../data/works/pilgrims.json#L95) · [Evidence](readings/pilgrims.md#reading-446) · [Data](../data/plates/pilgrims.json) |
+| Neuromancer | William Gibson | [Atlas](https://spincyc.github.io/mythograph/#work/neuromancer) | — | [Record](../data/works/pilgrims.json#L3) · [Evidence](readings/pilgrims.md#reading-441) · [Data](../data/plates/pilgrims.json) |
+| Count Zero | William Gibson | [Atlas](https://spincyc.github.io/mythograph/#work/count-zero) | — | [Record](../data/works/pilgrims.json#L23) · [Evidence](readings/pilgrims.md#reading-442) · [Data](../data/plates/pilgrims.json) |
+| Mona Lisa Overdrive | William Gibson | [Atlas](https://spincyc.github.io/mythograph/#work/mona-lisa-overdrive) | — | [Record](../data/works/pilgrims.json#L41) · [Evidence](readings/pilgrims.md#reading-443) · [Data](../data/plates/pilgrims.json) |
+| Johnny Mnemonic | William Gibson | [Atlas](https://spincyc.github.io/mythograph/#work/johnny-mnemonic) | — | [Record](../data/works/pilgrims.json#L60) · [Evidence](readings/pilgrims.md#reading-444) · [Data](../data/plates/pilgrims.json) |
+| Burning Chrome | William Gibson | [Atlas](https://spincyc.github.io/mythograph/#work/burning-chrome) | — | [Record](../data/works/pilgrims.json#L77) · [Evidence](readings/pilgrims.md#reading-445) · [Data](../data/plates/pilgrims.json) |
+| New Rose Hotel | William Gibson | [Atlas](https://spincyc.github.io/mythograph/#work/new-rose-hotel) | — | [Record](../data/works/pilgrims.json#L95) · [Evidence](readings/pilgrims.md#reading-446) · [Data](../data/plates/pilgrims.json) |
 | The Lion, the Witch and the Wardrobe | C. S. Lewis | [Atlas](https://spincyc.github.io/mythograph/#work/the-lion-the-witch-and-the-wardrobe) | — | [Record](../data/works/pilgrims.json#L113) · [Evidence](readings/pilgrims.md#reading-447) · [Data](../data/plates/pilgrims.json) |
 | Prince Caspian | C. S. Lewis | [Atlas](https://spincyc.github.io/mythograph/#work/prince-caspian) | — | [Record](../data/works/pilgrims.json#L130) · [Evidence](readings/pilgrims.md#reading-448) · [Data](../data/plates/pilgrims.json) |
 | The Voyage of the Dawn Treader | C. S. Lewis | [Atlas](https://spincyc.github.io/mythograph/#work/voyage-of-the-dawn-treader) | — | [Record](../data/works/pilgrims.json#L148) · [Evidence](readings/pilgrims.md#reading-449) · [Data](../data/plates/pilgrims.json) |
@@ -802,12 +802,12 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | The Horse and His Boy | C. S. Lewis | [Atlas](https://spincyc.github.io/mythograph/#work/the-horse-and-his-boy) | — | [Record](../data/works/pilgrims.json#L187) · [Evidence](readings/pilgrims.md#reading-451) · [Data](../data/plates/pilgrims.json) |
 | The Magician’s Nephew | C. S. Lewis | [Atlas](https://spincyc.github.io/mythograph/#work/the-magicians-nephew) | — | [Record](../data/works/pilgrims.json#L206) · [Evidence](readings/pilgrims.md#reading-452) · [Data](../data/plates/pilgrims.json) |
 | The Last Battle | C. S. Lewis | [Atlas](https://spincyc.github.io/mythograph/#work/the-last-battle) | — | [Record](../data/works/pilgrims.json#L225) · [Evidence](readings/pilgrims.md#reading-453) · [Data](../data/plates/pilgrims.json) |
-| Out of the Silent Planet | C. S. Lewis | [Study](https://spincyc.github.io/mythograph/#work/out-of-the-silent-planet) | — | [Record](../data/works/pilgrims.json#L243) · [Evidence](readings/pilgrims.md#reading-454) · [Data](../data/plates/pilgrims.json) |
-| Perelandra | C. S. Lewis | — | — | [Record](../data/works/pilgrims.json#L262) · [Evidence](readings/pilgrims.md#reading-455) · [Data](../data/plates/pilgrims.json) |
-| That Hideous Strength | C. S. Lewis | — | — | [Record](../data/works/pilgrims.json#L280) · [Evidence](readings/pilgrims.md#reading-456) · [Data](../data/plates/pilgrims.json) |
+| Out of the Silent Planet | C. S. Lewis | [Atlas](https://spincyc.github.io/mythograph/#work/out-of-the-silent-planet) · [Study](https://spincyc.github.io/mythograph/#study/natural-histories?at=out-of-the-silent-planet) | — | [Record](../data/works/pilgrims.json#L243) · [Evidence](readings/pilgrims.md#reading-454) · [Data](../data/plates/pilgrims.json) |
+| Perelandra | C. S. Lewis | [Atlas](https://spincyc.github.io/mythograph/#work/perelandra) | — | [Record](../data/works/pilgrims.json#L262) · [Evidence](readings/pilgrims.md#reading-455) · [Data](../data/plates/pilgrims.json) |
+| That Hideous Strength | C. S. Lewis | [Atlas](https://spincyc.github.io/mythograph/#work/that-hideous-strength) | — | [Record](../data/works/pilgrims.json#L280) · [Evidence](readings/pilgrims.md#reading-456) · [Data](../data/plates/pilgrims.json) |
 | The Dark Tower · C. S. Lewis’s fragment | C. S. Lewis · Edited by Walter Hooper | — | Notices | [Record](../data/works/pilgrims.json#L298) · [Evidence](readings/pilgrims.md#reading-687) · [Data](../data/plates/pilgrims.json) |
-| The Pilgrim’s Progress · Christian | John Bunyan | — | — | [Record](../data/works/pilgrims.json#L315) · [Evidence](readings/pilgrims.md#reading-457) · [Data](../data/plates/pilgrims.json) |
-| The Pilgrim’s Progress · Christiana | John Bunyan | — | — | [Record](../data/works/pilgrims.json#L334) · [Evidence](readings/pilgrims.md#reading-458) · [Data](../data/plates/pilgrims.json) |
+| The Pilgrim’s Progress · Christian | John Bunyan | [Atlas](https://spincyc.github.io/mythograph/#work/pilgrims-progress-christian) | — | [Record](../data/works/pilgrims.json#L315) · [Evidence](readings/pilgrims.md#reading-457) · [Data](../data/plates/pilgrims.json) |
+| The Pilgrim’s Progress · Christiana | John Bunyan | [Atlas](https://spincyc.github.io/mythograph/#work/pilgrims-progress-christiana) | — | [Record](../data/works/pilgrims.json#L334) · [Evidence](readings/pilgrims.md#reading-458) · [Data](../data/plates/pilgrims.json) |
 
 <a id="subject-stage"></a>
 ## Stage & Gothic voices
@@ -840,29 +840,29 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Interface | Stephen Bury (Neal Stephenson and George Frederick Jewsbury, later J. Frederick George) | — | — | [Record](../data/works/shorter.json#L3) · [Evidence](readings/shorter.md#reading-507) · [Data](../data/plates/shorter.json) |
-| The Cobweb | Stephen Bury (Neal Stephenson and George Frederick Jewsbury, later J. Frederick George) | — | — | [Record](../data/works/shorter.json#L20) · [Evidence](readings/shorter.md#reading-508) · [Data](../data/plates/shorter.json) |
-| The Mongoliad: Book One | Neal Stephenson, Greg Bear, Erik Bear, Joseph Brassey, E.D. deBirmingham, Cooper Moo and Mark Teppo | — | — | [Record](../data/works/shorter.json#L38) · [Evidence](readings/shorter.md#reading-509) · [Data](../data/plates/shorter.json) |
-| The Mongoliad: Book Two | Neal Stephenson, Greg Bear, Erik Bear, Joseph Brassey, E.D. deBirmingham, Cooper Moo and Mark Teppo | — | — | [Record](../data/works/shorter.json#L55) · [Evidence](readings/shorter.md#reading-510) · [Data](../data/plates/shorter.json) |
-| The Mongoliad: Book Three | Neal Stephenson, Greg Bear, Erik Bear, Joseph Brassey, E.D. deBirmingham, Cooper Moo and Mark Teppo | — | — | [Record](../data/works/shorter.json#L73) · [Evidence](readings/shorter.md#reading-511) · [Data](../data/plates/shorter.json) |
-| The Rise and Fall of D.O.D.O. | Neal Stephenson and Nicole Galland | — | — | [Record](../data/works/shorter.json#L90) · [Evidence](readings/shorter.md#reading-512) · [Data](../data/plates/shorter.json) |
+| Interface | Stephen Bury (Neal Stephenson and George Frederick Jewsbury, later J. Frederick George) | [Atlas](https://spincyc.github.io/mythograph/#work/interface) | — | [Record](../data/works/shorter.json#L3) · [Evidence](readings/shorter.md#reading-507) · [Data](../data/plates/shorter.json) |
+| The Cobweb | Stephen Bury (Neal Stephenson and George Frederick Jewsbury, later J. Frederick George) | [Atlas](https://spincyc.github.io/mythograph/#work/the-cobweb) | — | [Record](../data/works/shorter.json#L20) · [Evidence](readings/shorter.md#reading-508) · [Data](../data/plates/shorter.json) |
+| The Mongoliad: Book One | Neal Stephenson, Greg Bear, Erik Bear, Joseph Brassey, E.D. deBirmingham, Cooper Moo and Mark Teppo | [Atlas](https://spincyc.github.io/mythograph/#work/mongoliad-book-one) | — | [Record](../data/works/shorter.json#L38) · [Evidence](readings/shorter.md#reading-509) · [Data](../data/plates/shorter.json) |
+| The Mongoliad: Book Two | Neal Stephenson, Greg Bear, Erik Bear, Joseph Brassey, E.D. deBirmingham, Cooper Moo and Mark Teppo | [Atlas](https://spincyc.github.io/mythograph/#work/mongoliad-book-two) | — | [Record](../data/works/shorter.json#L55) · [Evidence](readings/shorter.md#reading-510) · [Data](../data/plates/shorter.json) |
+| The Mongoliad: Book Three | Neal Stephenson, Greg Bear, Erik Bear, Joseph Brassey, E.D. deBirmingham, Cooper Moo and Mark Teppo | [Atlas](https://spincyc.github.io/mythograph/#work/mongoliad-book-three) | — | [Record](../data/works/shorter.json#L73) · [Evidence](readings/shorter.md#reading-511) · [Data](../data/plates/shorter.json) |
+| The Rise and Fall of D.O.D.O. | Neal Stephenson and Nicole Galland | [Atlas](https://spincyc.github.io/mythograph/#work/rise-and-fall-of-dodo) | — | [Record](../data/works/shorter.json#L90) · [Evidence](readings/shorter.md#reading-512) · [Data](../data/plates/shorter.json) |
 | New Found Land: The Long Haul | Austin Grossman, Neal Stephenson and Sean Stewart | — | Notices | [Record](../data/works/shorter.json#L109) · [Evidence](readings/shorter.md#reading-513) · [Data](../data/plates/shorter.json) |
-| Spew | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L127) · [Evidence](readings/shorter.md#reading-514) · [Data](../data/plates/shorter.json) |
-| The Great Simoleon Caper | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L144) · [Evidence](readings/shorter.md#reading-515) · [Data](../data/plates/shorter.json) |
+| Spew | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/spew) | — | [Record](../data/works/shorter.json#L127) · [Evidence](readings/shorter.md#reading-514) · [Data](../data/plates/shorter.json) |
+| The Great Simoleon Caper | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/great-simoleon-caper) | — | [Record](../data/works/shorter.json#L144) · [Evidence](readings/shorter.md#reading-515) · [Data](../data/plates/shorter.json) |
 | Excerpt from the Third and Last Volume of ‘Tribes of the Pacific Coast’ | Neal Stephenson | — | Notices | [Record](../data/works/shorter.json#L163) · [Evidence](readings/shorter.md#reading-516) · [Data](../data/plates/shorter.json) |
-| Jipi and the Paranoid Chip | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L179) · [Evidence](readings/shorter.md#reading-517) · [Data](../data/plates/shorter.json) |
+| Jipi and the Paranoid Chip | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/jipi-and-the-paranoid-chip) | — | [Record](../data/works/shorter.json#L179) · [Evidence](readings/shorter.md#reading-517) · [Data](../data/plates/shorter.json) |
 | Crunch | Neal Stephenson | — | Records | [Record](../data/works/shorter.json#L196) · [Evidence](readings/shorter.md#reading-518) · [Data](../data/plates/shorter.json) |
-| Atmosphæra Incognita | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L213) · [Evidence](readings/shorter.md#reading-519) · [Data](../data/plates/shorter.json) |
+| Atmosphæra Incognita | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/atmosphaera-incognita) | — | [Record](../data/works/shorter.json#L213) · [Evidence](readings/shorter.md#reading-519) · [Data](../data/plates/shorter.json) |
 | Under-Constable Proudfoot | Neal Stephenson | — | Records | [Record](../data/works/shorter.json#L232) · [Evidence](readings/shorter.md#reading-520) · [Data](../data/plates/shorter.json) |
-| Smiley’s People | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L249) · [Evidence](readings/shorter.md#reading-521) · [Data](../data/plates/shorter.json) |
-| In the Kingdom of Mao Bell | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L266) · [Evidence](readings/shorter.md#reading-522) · [Data](../data/plates/shorter.json) |
-| Global Neighborhood Watch | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L283) · [Evidence](readings/shorter.md#reading-523) · [Data](../data/plates/shorter.json) |
-| Mother Earth Mother Board | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L302) · [Evidence](readings/shorter.md#reading-524) · [Data](../data/plates/shorter.json) |
-| In the Beginning… Was the Command Line | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L320) · [Evidence](readings/shorter.md#reading-525) · [Data](../data/plates/shorter.json) |
-| Neal Stephenson Responds With Wit and Humor | Neal Stephenson and Slashdot readers | — | — | [Record](../data/works/shorter.json#L338) · [Evidence](readings/shorter.md#reading-526) · [Data](../data/plates/shorter.json) |
-| Innovation Starvation | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L356) · [Evidence](readings/shorter.md#reading-527) · [Data](../data/plates/shorter.json) |
+| Smiley’s People | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/smileys-people) | — | [Record](../data/works/shorter.json#L249) · [Evidence](readings/shorter.md#reading-521) · [Data](../data/plates/shorter.json) |
+| In the Kingdom of Mao Bell | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/in-the-kingdom-of-mao-bell) | — | [Record](../data/works/shorter.json#L266) · [Evidence](readings/shorter.md#reading-522) · [Data](../data/plates/shorter.json) |
+| Global Neighborhood Watch | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/global-neighborhood-watch) | — | [Record](../data/works/shorter.json#L283) · [Evidence](readings/shorter.md#reading-523) · [Data](../data/plates/shorter.json) |
+| Mother Earth Mother Board | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/mother-earth-mother-board) | — | [Record](../data/works/shorter.json#L302) · [Evidence](readings/shorter.md#reading-524) · [Data](../data/plates/shorter.json) |
+| In the Beginning… Was the Command Line | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/in-the-beginning-was-the-command-line) | — | [Record](../data/works/shorter.json#L320) · [Evidence](readings/shorter.md#reading-525) · [Data](../data/plates/shorter.json) |
+| Neal Stephenson Responds With Wit and Humor | Neal Stephenson and Slashdot readers | [Atlas](https://spincyc.github.io/mythograph/#work/stephenson-responds-with-wit-and-humor) | — | [Record](../data/works/shorter.json#L338) · [Evidence](readings/shorter.md#reading-526) · [Data](../data/plates/shorter.json) |
+| Innovation Starvation | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/innovation-starvation) | — | [Record](../data/works/shorter.json#L356) · [Evidence](readings/shorter.md#reading-527) · [Data](../data/plates/shorter.json) |
 | Some Remarks | Neal Stephenson | — | Records | [Record](../data/works/shorter.json#L374) · [Evidence](readings/shorter.md#reading-528) · [Data](../data/plates/shorter.json) |
-| Why I Am a Bad Correspondent | Neal Stephenson | — | — | [Record](../data/works/shorter.json#L394) · [Evidence](readings/shorter.md#reading-529) · [Data](../data/plates/shorter.json) |
+| Why I Am a Bad Correspondent | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/why-i-am-a-bad-correspondent) | — | [Record](../data/works/shorter.json#L394) · [Evidence](readings/shorter.md#reading-529) · [Data](../data/plates/shorter.json) |
 | Graphomane | Neal Stephenson | — | Records | [Record](../data/works/shorter.json#L411) · [Evidence](readings/shorter.md#reading-530) · [Data](../data/plates/shorter.json) |
 
 <a id="subject-worldbooks"></a>
@@ -872,37 +872,37 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Elder Race | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L3) · [Evidence](readings/worldbooks.md#reading-656) · [Data](../data/plates/worldbooks.json) |
-| Engines of Reason | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L21) · [Evidence](readings/worldbooks.md#reading-657) · [Data](../data/plates/worldbooks.json) |
-| Ironclads | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L39) · [Evidence](readings/worldbooks.md#reading-658) · [Data](../data/plates/worldbooks.json) |
-| Walking to Aldebaran | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L57) · [Evidence](readings/worldbooks.md#reading-659) · [Data](../data/plates/worldbooks.json) |
-| Firewalkers | Adrian Tchaikovsky | [Study](https://spincyc.github.io/mythograph/#work/firewalkers) | — | [Record](../data/works/worldbooks.json#L75) · [Evidence](readings/worldbooks.md#reading-660) · [Data](../data/plates/worldbooks.json) |
-| One Day All This Will Be Yours | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L92) · [Evidence](readings/worldbooks.md#reading-661) · [Data](../data/plates/worldbooks.json) |
-| Ogres | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L109) · [Evidence](readings/worldbooks.md#reading-662) · [Data](../data/plates/worldbooks.json) |
-| And Put Away Childish Things | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L127) · [Evidence](readings/worldbooks.md#reading-663) · [Data](../data/plates/worldbooks.json) |
-| Saturation Point | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L145) · [Evidence](readings/worldbooks.md#reading-664) · [Data](../data/plates/worldbooks.json) |
-| The Hungry Gods | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L163) · [Evidence](readings/worldbooks.md#reading-665) · [Data](../data/plates/worldbooks.json) |
-| Preaching to the Choir | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L180) · [Evidence](readings/worldbooks.md#reading-666) · [Data](../data/plates/worldbooks.json) |
-| Reynard Triumphant | Adrian Tchaikovsky | — | Records | [Record](../data/works/worldbooks.json#L198) · [Evidence](readings/worldbooks.md#reading-667) · [Data](../data/plates/worldbooks.json) |
-| Made Things | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L214) · [Evidence](readings/worldbooks.md#reading-668) · [Data](../data/plates/worldbooks.json) |
-| Precious Little Things | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L231) · [Evidence](readings/worldbooks.md#reading-669) · [Data](../data/plates/worldbooks.json) |
-| Service Model | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L248) · [Evidence](readings/worldbooks.md#reading-670) · [Data](../data/plates/worldbooks.json) |
-| Human Resources | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L266) · [Evidence](readings/worldbooks.md#reading-671) · [Data](../data/plates/worldbooks.json) |
-| Feast and Famine | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L284) · [Evidence](readings/worldbooks.md#reading-672) · [Data](../data/plates/worldbooks.json) |
-| The Bloody Deluge | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L302) · [Evidence](readings/worldbooks.md#reading-673) · [Data](../data/plates/worldbooks.json) |
-| Even in the Cannon’s Mouth | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L319) · [Evidence](readings/worldbooks.md#reading-674) · [Data](../data/plates/worldbooks.json) |
-| The Private Life of Elder Things | Adrian Tchaikovsky, Gauntlett and McDonald | — | Notices | [Record](../data/works/worldbooks.json#L336) · [Evidence](readings/worldbooks.md#reading-675) · [Data](../data/plates/worldbooks.json) |
-| Noblesse Oblige | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L352) · [Evidence](readings/worldbooks.md#reading-676) · [Data](../data/plates/worldbooks.json) |
-| Redemption’s Blade | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L369) · [Evidence](readings/worldbooks.md#reading-677) · [Data](../data/plates/worldbooks.json) |
-| Belts and Bracers | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L387) · [Evidence](readings/worldbooks.md#reading-678) · [Data](../data/plates/worldbooks.json) |
-| Raised in Darkness | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L404) · [Evidence](readings/worldbooks.md#reading-679) · [Data](../data/plates/worldbooks.json) |
-| Day of Ascension | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L421) · [Evidence](readings/worldbooks.md#reading-680) · [Data](../data/plates/worldbooks.json) |
-| A Taste of Lightning | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L438) · [Evidence](readings/worldbooks.md#reading-681) · [Data](../data/plates/worldbooks.json) |
-| The Long and Hungry Road | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L455) · [Evidence](readings/worldbooks.md#reading-682) · [Data](../data/plates/worldbooks.json) |
-| Web of Ruin | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L472) · [Evidence](readings/worldbooks.md#reading-683) · [Data](../data/plates/worldbooks.json) |
-| Written in Stars | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L490) · [Evidence](readings/worldbooks.md#reading-684) · [Data](../data/plates/worldbooks.json) |
-| On the Shoulders of Giants | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L508) · [Evidence](readings/worldbooks.md#reading-685) · [Data](../data/plates/worldbooks.json) |
-| Starseer’s Ruin | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L525) · [Evidence](readings/worldbooks.md#reading-686) · [Data](../data/plates/worldbooks.json) |
+| Elder Race | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/elder-race) | — | [Record](../data/works/worldbooks.json#L3) · [Evidence](readings/worldbooks.md#reading-656) · [Data](../data/plates/worldbooks.json) |
+| Engines of Reason | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/engines-of-reason) | — | [Record](../data/works/worldbooks.json#L21) · [Evidence](readings/worldbooks.md#reading-657) · [Data](../data/plates/worldbooks.json) |
+| Ironclads | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/terrible-worlds-ironclads) | — | [Record](../data/works/worldbooks.json#L77) · [Evidence](readings/worldbooks.md#reading-658) · [Data](../data/plates/worldbooks.json) |
+| Walking to Aldebaran | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/walking-to-aldebaran) | — | [Record](../data/works/worldbooks.json#L95) · [Evidence](readings/worldbooks.md#reading-659) · [Data](../data/plates/worldbooks.json) |
+| Firewalkers | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/firewalkers) · [Study](https://spincyc.github.io/mythograph/#study/natural-histories?at=firewalkers) | — | [Record](../data/works/worldbooks.json#L113) · [Evidence](readings/worldbooks.md#reading-660) · [Data](../data/plates/worldbooks.json) |
+| One Day All This Will Be Yours | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/one-day-all-this-will-be-yours) | — | [Record](../data/works/worldbooks.json#L130) · [Evidence](readings/worldbooks.md#reading-661) · [Data](../data/plates/worldbooks.json) |
+| Ogres | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/ogres) | — | [Record](../data/works/worldbooks.json#L147) · [Evidence](readings/worldbooks.md#reading-662) · [Data](../data/plates/worldbooks.json) |
+| And Put Away Childish Things | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/and-put-away-childish-things) | — | [Record](../data/works/worldbooks.json#L165) · [Evidence](readings/worldbooks.md#reading-663) · [Data](../data/plates/worldbooks.json) |
+| Saturation Point | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/saturation-point) | — | [Record](../data/works/worldbooks.json#L183) · [Evidence](readings/worldbooks.md#reading-664) · [Data](../data/plates/worldbooks.json) |
+| The Hungry Gods | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/the-hungry-gods) | — | [Record](../data/works/worldbooks.json#L201) · [Evidence](readings/worldbooks.md#reading-665) · [Data](../data/plates/worldbooks.json) |
+| Preaching to the Choir | Adrian Tchaikovsky | [Atlas](https://spincyc.github.io/mythograph/#work/preaching-to-the-choir) | — | [Record](../data/works/worldbooks.json#L218) · [Evidence](readings/worldbooks.md#reading-666) · [Data](../data/plates/worldbooks.json) |
+| Reynard Triumphant | Adrian Tchaikovsky | — | Records | [Record](../data/works/worldbooks.json#L236) · [Evidence](readings/worldbooks.md#reading-667) · [Data](../data/plates/worldbooks.json) |
+| Made Things | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L252) · [Evidence](readings/worldbooks.md#reading-668) · [Data](../data/plates/worldbooks.json) |
+| Precious Little Things | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L269) · [Evidence](readings/worldbooks.md#reading-669) · [Data](../data/plates/worldbooks.json) |
+| Service Model | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L286) · [Evidence](readings/worldbooks.md#reading-670) · [Data](../data/plates/worldbooks.json) |
+| Human Resources | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L304) · [Evidence](readings/worldbooks.md#reading-671) · [Data](../data/plates/worldbooks.json) |
+| Feast and Famine | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L322) · [Evidence](readings/worldbooks.md#reading-672) · [Data](../data/plates/worldbooks.json) |
+| The Bloody Deluge | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L340) · [Evidence](readings/worldbooks.md#reading-673) · [Data](../data/plates/worldbooks.json) |
+| Even in the Cannon’s Mouth | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L357) · [Evidence](readings/worldbooks.md#reading-674) · [Data](../data/plates/worldbooks.json) |
+| The Private Life of Elder Things | Adrian Tchaikovsky, Gauntlett and McDonald | — | Notices | [Record](../data/works/worldbooks.json#L374) · [Evidence](readings/worldbooks.md#reading-675) · [Data](../data/plates/worldbooks.json) |
+| Noblesse Oblige | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L390) · [Evidence](readings/worldbooks.md#reading-676) · [Data](../data/plates/worldbooks.json) |
+| Redemption’s Blade | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L407) · [Evidence](readings/worldbooks.md#reading-677) · [Data](../data/plates/worldbooks.json) |
+| Belts and Bracers | Adrian Tchaikovsky | — | — | [Record](../data/works/worldbooks.json#L425) · [Evidence](readings/worldbooks.md#reading-678) · [Data](../data/plates/worldbooks.json) |
+| Raised in Darkness | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L442) · [Evidence](readings/worldbooks.md#reading-679) · [Data](../data/plates/worldbooks.json) |
+| Day of Ascension | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L459) · [Evidence](readings/worldbooks.md#reading-680) · [Data](../data/plates/worldbooks.json) |
+| A Taste of Lightning | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L476) · [Evidence](readings/worldbooks.md#reading-681) · [Data](../data/plates/worldbooks.json) |
+| The Long and Hungry Road | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L493) · [Evidence](readings/worldbooks.md#reading-682) · [Data](../data/plates/worldbooks.json) |
+| Web of Ruin | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L510) · [Evidence](readings/worldbooks.md#reading-683) · [Data](../data/plates/worldbooks.json) |
+| Written in Stars | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L528) · [Evidence](readings/worldbooks.md#reading-684) · [Data](../data/plates/worldbooks.json) |
+| On the Shoulders of Giants | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L546) · [Evidence](readings/worldbooks.md#reading-685) · [Data](../data/plates/worldbooks.json) |
+| Starseer’s Ruin | Adrian Tchaikovsky | — | Notices | [Record](../data/works/worldbooks.json#L563) · [Evidence](readings/worldbooks.md#reading-686) · [Data](../data/plates/worldbooks.json) |
 
 <a id="subject-fantastic"></a>
 ## Unstable worlds
@@ -948,18 +948,18 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 
 | Work | Author or credit | In the library | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Don Quixote · Part I | Miguel de Cervantes | — | — | [Record](../data/works/travel.json#L3) · [Group only](readings/travel.md#reading-641) · [Data](../data/plates/travel.json) |
-| Don Quixote · Part II | Miguel de Cervantes | — | — | [Record](../data/works/travel.json#L21) · [Evidence](readings/travel.md#reading-642) · [Data](../data/plates/travel.json) |
-| Around the World in Eighty Days | Jules Verne | — | — | [Record](../data/works/travel.json#L40) · [Evidence](readings/travel.md#reading-643) · [Data](../data/plates/travel.json) |
-| The Great Gatsby | F. Scott Fitzgerald | — | — | [Record](../data/works/travel.json#L59) · [Evidence](readings/travel.md#reading-644) · [Data](../data/plates/travel.json) |
-| Tristram Shandy | Laurence Sterne | — | — | [Record](../data/works/travel.json#L77) · [Evidence](readings/travel.md#reading-645) · [Data](../data/plates/travel.json) |
-| Gulliver’s Travels | Jonathan Swift | — | — | [Record](../data/works/travel.json#L95) · [Evidence](readings/travel.md#reading-646) · [Data](../data/plates/travel.json) |
-| Heart of Darkness | Joseph Conrad | — | — | [Record](../data/works/travel.json#L114) · [Evidence](readings/travel.md#reading-647) · [Data](../data/plates/travel.json) |
-| One Hundred Years of Solitude | Gabriel García Márquez | — | — | [Record](../data/works/travel.json#L132) · [Evidence](readings/travel.md#reading-648) · [Data](../data/plates/travel.json) |
-| Moll Flanders | Daniel Defoe | — | — | [Record](../data/works/travel.json#L151) · [Evidence](readings/travel.md#reading-649) · [Data](../data/plates/travel.json) |
-| Pedro Páramo | Juan Rulfo | — | — | [Record](../data/works/travel.json#L168) · [Evidence](readings/travel.md#reading-650) · [Data](../data/plates/travel.json) |
-| Robinson Crusoe | Daniel Defoe | — | — | [Record](../data/works/travel.json#L186) · [Evidence](readings/travel.md#reading-651) · [Data](../data/plates/travel.json) |
-| The Adventurous Simplicissimus | Hans Jakob Christoph von Grimmelshausen | — | — | [Record](../data/works/travel.json#L204) · [Evidence](readings/travel.md#reading-652) · [Data](../data/plates/travel.json) |
-| Tom Jones | Henry Fielding | — | — | [Record](../data/works/travel.json#L222) · [Evidence](readings/travel.md#reading-653) · [Data](../data/plates/travel.json) |
-| Treasure Island | Robert Louis Stevenson | [Atlas](https://spincyc.github.io/mythograph/#work/treasure-island) | — | [Record](../data/works/travel.json#L240) · [Evidence](readings/travel.md#reading-654) · [Data](../data/plates/travel.json) |
-| The War of the Worlds | H. G. Wells | — | — | [Record](../data/works/travel.json#L259) · [Evidence](readings/travel.md#reading-655) · [Data](../data/plates/travel.json) |
+| Don Quixote · Part I | Miguel de Cervantes | [Atlas](https://spincyc.github.io/mythograph/#work/don-quixote-part-one) | — | [Record](../data/works/travel.json#L3) · [Group only](readings/travel.md#reading-641) · [Data](../data/plates/travel.json) |
+| Don Quixote · Part II | Miguel de Cervantes | [Atlas](https://spincyc.github.io/mythograph/#work/don-quixote-part-two) | — | [Record](../data/works/travel.json#L21) · [Evidence](readings/travel.md#reading-642) · [Data](../data/plates/travel.json) |
+| Around the World in Eighty Days | Jules Verne | [Atlas](https://spincyc.github.io/mythograph/#work/around-the-world-in-eighty-days) | — | [Record](../data/works/travel.json#L40) · [Evidence](readings/travel.md#reading-643) · [Data](../data/plates/travel.json) |
+| The Great Gatsby | F. Scott Fitzgerald | [Atlas](https://spincyc.github.io/mythograph/#work/the-great-gatsby) | — | [Record](../data/works/travel.json#L59) · [Evidence](readings/travel.md#reading-644) · [Data](../data/plates/travel.json) |
+| Tristram Shandy | Laurence Sterne | [Atlas](https://spincyc.github.io/mythograph/#work/tristram-shandy) | — | [Record](../data/works/travel.json#L77) · [Evidence](readings/travel.md#reading-645) · [Data](../data/plates/travel.json) |
+| Gulliver’s Travels | Jonathan Swift | [Atlas](https://spincyc.github.io/mythograph/#work/gullivers-travels) | — | [Record](../data/works/travel.json#L95) · [Evidence](readings/travel.md#reading-646) · [Data](../data/plates/travel.json) |
+| Heart of Darkness | Joseph Conrad | [Atlas](https://spincyc.github.io/mythograph/#work/heart-of-darkness) | — | [Record](../data/works/travel.json#L114) · [Evidence](readings/travel.md#reading-647) · [Data](../data/plates/travel.json) |
+| One Hundred Years of Solitude | Gabriel García Márquez | [Atlas](https://spincyc.github.io/mythograph/#work/one-hundred-years-of-solitude) | — | [Record](../data/works/travel.json#L132) · [Evidence](readings/travel.md#reading-648) · [Data](../data/plates/travel.json) |
+| Moll Flanders | Daniel Defoe | [Atlas](https://spincyc.github.io/mythograph/#work/moll-flanders) | — | [Record](../data/works/travel.json#L202) · [Evidence](readings/travel.md#reading-649) · [Data](../data/plates/travel.json) |
+| Pedro Páramo | Juan Rulfo | — | — | [Record](../data/works/travel.json#L219) · [Evidence](readings/travel.md#reading-650) · [Data](../data/plates/travel.json) |
+| Robinson Crusoe | Daniel Defoe | [Atlas](https://spincyc.github.io/mythograph/#work/robinson-crusoe) | — | [Record](../data/works/travel.json#L237) · [Evidence](readings/travel.md#reading-651) · [Data](../data/plates/travel.json) |
+| The Adventurous Simplicissimus | Hans Jakob Christoph von Grimmelshausen | [Atlas](https://spincyc.github.io/mythograph/#work/the-adventurous-simplicissimus) | — | [Record](../data/works/travel.json#L255) · [Evidence](readings/travel.md#reading-652) · [Data](../data/plates/travel.json) |
+| Tom Jones | Henry Fielding | [Atlas](https://spincyc.github.io/mythograph/#work/tom-jones) | — | [Record](../data/works/travel.json#L273) · [Evidence](readings/travel.md#reading-653) · [Data](../data/plates/travel.json) |
+| Treasure Island | Robert Louis Stevenson | [Atlas](https://spincyc.github.io/mythograph/#work/treasure-island) | — | [Record](../data/works/travel.json#L291) · [Evidence](readings/travel.md#reading-654) · [Data](../data/plates/travel.json) |
+| The War of the Worlds | H. G. Wells | [Atlas](https://spincyc.github.io/mythograph/#work/the-war-of-the-worlds) | — | [Record](../data/works/travel.json#L310) · [Evidence](readings/travel.md#reading-655) · [Data](../data/plates/travel.json) |

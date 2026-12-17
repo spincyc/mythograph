@@ -1,6 +1,6 @@
 [
   {
-    "id": "tale-of-genji", "guide": 335, "group": "genji",
+    "id": "tale-of-genji", "sheet": "genji", "book": "The Tale of Genji", "guide": 335, "group": "genji",
     "title": "The Tale of Genji", "author": "Murasaki Shikibu",
     "edition": "Genji Monogatari no Sekai · Reiwa edition",
     "question": "Who can prompt a reply, and who can withhold one?",
@@ -52,7 +52,7 @@
     "field": ["Encounters and relationships", "Ganguli translation · Adi Parva I.CCXXVIII · Project Gutenberg primary text", "https://www.gutenberg.org/cache/epub/15474/pg15474.txt"]
   },
   {
-    "id": "ramayana", "guide": 338, "group": "ramayana",
+    "id": "ramayana", "sheet": "ramayana", "book": "Vālmīki’s Rāmāyaṇa", "guide": 338, "group": "ramayana",
     "title": "Vālmīki’s Rāmāyaṇa", "author": "Traditionally attributed to Vālmīki",
     "edition": "R. T. H. Griffith, 1870–74 · Muneo Tokunaga’s Sanskrit text revised by John Smith · Yuddha 123 at ValmikiRamayan.net",
     "question": "When does Sītā change who flies home with Rāma?",
@@ -69,7 +69,7 @@
     "field": ["Encounters and relationships", "Project Gutenberg · Griffith’s verse translation, Book IV, Canto I, Rāma’s lament at Pampā", "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"]
   },
   {
-    "id": "dream-of-the-red-chamber", "guide": 339, "group": "red-chamber",
+    "id": "dream-of-the-red-chamber", "sheet": "red-chamber", "book": "Dream of the Red Chamber", "guide": 339, "group": "red-chamber",
     "title": "Dream of the Red Chamber", "author": "Traditionally attributed to Cao Xueqin",
     "edition": "Chengjia · 1791 edition edited by Cheng Weiyuan and Gao E",
     "question": "Why can readers connect Daiyu’s death to the wedding while Baoyu cannot?",
@@ -105,7 +105,7 @@
     "field": ["Kinds and names", "Project Gutenberg · Burton I, Hasan’s wedding, pp. 220–221 · primary translation", "https://www.gutenberg.org/cache/epub/51252/pg51252-images.html#Page_220"]
   },
   {
-    "id": "romance-of-the-three-kingdoms", "guide": 341, "group": "three-kingdoms",
+    "id": "romance-of-the-three-kingdoms", "sheet": "three-kingdoms", "book": "Romance of the Three Kingdoms", "guide": 341, "group": "three-kingdoms",
     "title": "Romance of the Three Kingdoms", "author": "Traditionally attributed to Luo Guanzhong",
     "edition": "Chinese text · 120 chapters · Project Gutenberg 23950",
     "question": "How can Han end and continue in the same chapter?",
@@ -123,7 +123,7 @@
     "field": ["Kinds and names", "Project Gutenberg 23950 · chapter 90, Mulu’s arrival · Chinese primary text", "https://www.gutenberg.org/cache/epub/23950/pg23950.txt"]
   },
   {
-    "id": "noli-me-tangere", "guide": 342, "group": "rizal",
+    "id": "noli-me-tangere", "sheet": "rizal", "book": "Noli Me Tángere", "guide": 342, "group": "rizal",
     "title": "Noli Me Tángere", "author": "José Rizal",
     "edition": "Charles Derbyshire · The Social Cancer · Project Gutenberg 6737, collated text",
     "question": "When does Ibarra actually enter the water, and who puts him there in the telling?",
@@ -140,7 +140,7 @@
     "field": ["Encounters and relationships", "Project Gutenberg · The Social Cancer, Derbyshire translation · chapter 23, fish corrals · primary text", "https://www.gutenberg.org/cache/epub/6737/pg6737-images.html"]
   },
   {
-    "id": "el-filibusterismo", "guide": 343, "group": "rizal",
+    "id": "el-filibusterismo", "sheet": "rizal", "book": "El Filibusterismo", "guide": 343, "group": "rizal",
     "title": "El Filibusterismo", "author": "José Rizal",
     "edition": "Charles Derbyshire · The Reign of Greed · Project Gutenberg 10676",
     "question": "What can witnesses tell us about the swimmer, the lamp and the chest?",
@@ -158,21 +158,62 @@
     "field": ["Encounters and relationships", "Project Gutenberg · The Reign of Greed · Derbyshire translation · chapter 1, upper deck dialogue", "https://www.gutenberg.org/cache/epub/10676/pg10676.txt"]
   },
   {
-    "id": "things-fall-apart", "guide": 344, "group": "things-fall-apart",
-    "title": "Things Fall Apart", "author": "Chinua Achebe",
+    "id": "things-fall-apart",
+    "guide": 344,
+    "group": "things-fall-apart",
+    "title": "Things Fall Apart",
+    "author": "Chinua Achebe",
     "edition": "Three parts · chapter transcription and final passage quoted by Snyder",
     "question": "Whose voices can we still hear beside the Commissioner’s proposed paragraph?",
     "opening": "In the transcription, Obierika brings the proceeds from Okonkwo’s yams in the second year of exile and returns nearly two years later. Snyder quotes the Commissioner reducing his plans for Okonkwo’s story from a chapter to a paragraph.",
-    "form": "witness", "heading": "Voices beyond the Commissioner’s paragraph",
+    "form": "witness",
+    "heading": "Voices beyond the Commissioner’s paragraph",
     "marks": [
-      ["15 · second year of exile", "Obierika", "He brings the proceeds from Okonkwo’s yams to Mbanta and recounts what happened at Abame.", "reported"],
-      ["15 · Mbanta", "Uchendu and Okonkwo", "Uchendu questions killing a silent stranger, while Okonkwo faults the lack of preparation.", "observed"],
-      ["16 · nearly two years later", "Nwoye’s mother", "Obierika has seen Nwoye with the converts and learns the circumstances from his mother.", "reported"],
-      ["18 · the stream", "The excluded women", "They bring empty pots and conflicting accounts of the accusation against Okoli.", "disputed"],
-      ["25 · proposed book", "The Commissioner", "He revises his plan for Okonkwo’s story from a chapter to a paragraph.", "observed"]
+      [
+        "15 · second year of exile",
+        "Obierika",
+        "He brings the proceeds from Okonkwo’s yams to Mbanta and recounts what happened at Abame.",
+        "reported"
+      ],
+      [
+        "15 · Mbanta",
+        "Uchendu and Okonkwo",
+        "Uchendu questions killing a silent stranger, while Okonkwo faults the lack of preparation.",
+        "observed"
+      ],
+      [
+        "16 · nearly two years later",
+        "Nwoye’s mother",
+        "Obierika has seen Nwoye with the converts and learns the circumstances from his mother.",
+        "reported"
+      ],
+      [
+        "18 · the church in Mbanta",
+        "The women and two men",
+        "The women report exclusion from the stream. One man repeats the accusation against Okoli and another reports his denial.",
+        "disputed"
+      ],
+      [
+        "25 · proposed book",
+        "The Commissioner",
+        "He revises his plan for Okonkwo’s story from a chapter to a paragraph.",
+        "observed"
+      ]
     ],
     "limit": "The Commissioner’s estimate concerns his own projected book. The accounts heard in Mbanta survive in Achebe’s narration.",
-    "checks": [1, 2, 3, 4, 5],
-    "field": ["Encounters and relationships", "Penguin Random House · chapter 1, Unoka’s childhood · publisher excerpt", "https://www.penguinrandomhouseretail.com/book/?isbn=9780385474542"]
+    "checks": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "field": [
+      "Encounters and relationships",
+      "Penguin Random House · chapter 1, Unoka’s childhood · publisher excerpt",
+      "https://www.penguinrandomhouseretail.com/book/?isbn=9780385474542"
+    ],
+    "sheet": "things-fall-apart",
+    "book": "Things Fall Apart"
   }
 ]

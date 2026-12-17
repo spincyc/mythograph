@@ -1,6 +1,6 @@
 [
   {
-    "id": "anathem", "guide": 531, "group": "anathem",
+    "id": "anathem", "sheet": "anathem", "book": "Anathem", "guide": 531, "group": "anathem",
     "title": "Anathem", "author": "Neal Stephenson",
     "edition": "Novel · Opening extracts and later accounts",
     "question": "When does Erasmas’s account establish who was in the room?",
@@ -19,7 +19,7 @@
     "field": ["Encounters and relationships", "Harper excerpt · Part 1, Provener, PDF pages 8–11", "https://g-ecx.images-amazon.com/images/G/01/books/harper-gms/Stephenson_ANTATHEM_AmazonExcerpt.pdf#page=10"]
   },
   {
-    "id": "consider-phlebas", "guide": 532, "group": "culture",
+    "id": "consider-phlebas", "sheet": "culture", "book": "Consider Phlebas", "guide": 532, "group": "culture",
     "title": "Consider Phlebas", "author": "Iain M. Banks",
     "edition": "The Culture · Prologue and later guide accounts",
     "question": "Who gets the Mind out of the station, and who else needs rescuing?",
@@ -36,7 +36,7 @@
     "field": ["Kinds and names", "Iain M. Banks via BingeBooks · The Hand of God 137, Xoralundra’s cabin · novel excerpt", "https://bingebooks.com/book/consider-phlebas"]
   },
   {
-    "id": "the-player-of-games", "guide": 533, "group": "culture",
+    "id": "the-player-of-games", "sheet": "culture", "book": "The Player of Games", "guide": 533, "group": "culture",
     "title": "The Player of Games", "author": "Iain M. Banks",
     "edition": "The Culture · Opening and final disclosure",
     "question": "How does the narrator’s last disclosure change Gurgeh’s bargain to go to Azad?",
@@ -53,7 +53,7 @@
     "field": ["Encounters and relationships", "GenLibrary · The Fires of Echronedal and Arrival at Castle Klaff · summary checked against chapter 3", "https://genlibrary.com/book/the-player-of-games"]
   },
   {
-    "id": "use-of-weapons", "guide": 534, "group": "culture",
+    "id": "use-of-weapons", "sheet": "culture-names", "book": "Use of Weapons", "guide": 534, "group": "culture",
     "title": "Use of Weapons", "author": "Iain M. Banks",
     "edition": "The Culture · Prologue and Livueta’s refusal",
     "question": "What does Livueta’s refusal change about the name Zakalwe?",
@@ -86,7 +86,7 @@
     "field": ["Development and transformation", "Joseph Norman · Ageing Culture, pp. 130–131 · literary criticism", "https://www.brunel.ac.uk/creative-writing/research/entertext/documents/entertext110/7-entertext-ageing-norman-senescence-rejuvenescence-and-immortality-in-iain-m-banks-culture-series.pdf#page=17"]
   },
   {
-    "id": "excession", "guide": 536, "group": "culture",
+    "id": "excession", "sheet": "culture-signals", "book": "Excession", "guide": 536, "group": "culture",
     "title": "Excession", "author": "Iain M. Banks",
     "edition": "The Culture · Grey Area file 119, sequence 1446",
     "question": "Does the fifth signal betray a lie or a compromised Mind?",
@@ -104,7 +104,7 @@
     "field": ["Kinds and names", "WIRED 2.06 · Excession excerpt · Fivetide’s regimental dinner", "https://yoz.com/wired/2.06/features/excession.html"]
   },
   {
-    "id": "inversions", "guide": 537, "group": "culture",
+    "id": "inversions", "sheet": "culture-names", "book": "Inversions", "guide": 537, "group": "culture",
     "title": "Inversions", "author": "Iain M. Banks",
     "edition": "The Culture · Chapter 1 and the Lavishia tales",
     "question": "Can Oelph’s report identify Vosill as one of the cousins in the Lavishia tales?",
@@ -122,25 +122,62 @@
     "field": ["Kinds and names", "BookBrowse · Inversions, chapter 1, The Doctor, excerpt page 1", "https://www.bookbrowse.com/excerpts/index.cfm/book_number/306/page_number/1/inversions"]
   },
   {
-    "id": "look-to-windward", "guide": 538, "group": "culture",
-    "title": "Look to Windward", "author": "Iain M. Banks",
+    "id": "look-to-windward",
+    "guide": 538,
+    "group": "culture",
+    "title": "Look to Windward",
+    "author": "Iain M. Banks",
     "edition": "The Culture · Chapter 1 and the commemoration",
     "question": "What can Kabe see from the canal, and whose voice does he supply?",
     "opening": "Kabe sees three lines of footprints and imagines Hub identifying their maker. Banks recalls Hub recounting the war to Ziller. Kirkus places the concert at the arrival of nova light.",
-    "form": "witness", "heading": "A voice for the footprints",
+    "form": "witness",
+    "heading": "A voice for the footprints",
     "marks": [
-      ["Aquime · Canal", "Kabe", "Kabe sees three lines of footprints in the snow.", "observed"],
-      ["Beside the tracks", "Imagined reply", "Kabe supplies the answer he thinks Hub could give about their maker.", "inferred"],
-      ["Aboard Soliton", "Hub", "Kabe recalls hearing Hub through his nose ring.", "observed"],
-      ["War recollection", "Ziller", "Banks recalls Hub telling Ziller about its wartime experience.", "reported"],
-      ["Masaq’ · Concert", "Nova light", "The light reaches the concert centuries after the nova.", "reported"]
+      [
+        "Aquime · Canal",
+        "Kabe",
+        "Kabe sees three lines of footprints in the snow.",
+        "observed"
+      ],
+      [
+        "Beside the tracks",
+        "Imagined reply",
+        "Kabe supplies the answer he thinks Hub could give about their maker.",
+        "inferred"
+      ],
+      [
+        "Aboard Soliton",
+        "Hub",
+        "Hub speaks through Kabe’s nose ring about a man trying to talk to a brooch.",
+        "observed"
+      ],
+      [
+        "War recollection",
+        "Ziller",
+        "Banks recalls Hub telling Ziller about its wartime experience.",
+        "reported"
+      ],
+      [
+        "Masaq’ · Concert",
+        "Nova light",
+        "The light reaches the concert centuries after the nova.",
+        "reported"
+      ]
     ],
-    "limit": "The conversation aboard Soliton gives Kabe a voice to remember. Hub never identifies the tracks in the canal scene.",
-    "checks": [8],
-    "field": ["Descent and its limits", "BingeBooks · chapter one, Ziller aboard Soliton · novel excerpt", "https://bingebooks.com/book/look-to-windward"]
+    "limit": "Hub addresses Kabe aboard Soliton. At the canal Kabe only imagines what Hub might say about the tracks.",
+    "checks": [
+      8
+    ],
+    "field": [
+      "Descent and its limits",
+      "BingeBooks · chapter one, Ziller aboard Soliton · novel excerpt",
+      "https://bingebooks.com/book/look-to-windward"
+    ],
+    "sheet": "culture-senses",
+    "book": "Look to Windward"
   },
   {
-    "id": "culture-matter", "guide": 539, "group": "culture",
+    "id": "culture-matter", "sheet": "culture-senses", "book": "Matter", "guide": 539, "group": "culture",
     "title": "Matter", "author": "Iain M. Banks",
     "edition": "The Culture · Prologue and later journeys",
     "question": "Who watches Djan when she stops watching the road?",
@@ -157,7 +194,7 @@
     "field": ["Descent and its limits", "Sara Martín Alegre · The Culture against Patriarchy, section 3, the WorldGod · literary criticism", "https://revistes.ub.edu/index.php/452f/article/download/31772/33155#page=13"]
   },
   {
-    "id": "surface-detail", "guide": 540, "group": "culture",
+    "id": "surface-detail", "sheet": "culture-senses", "book": "Surface Detail", "guide": 540, "group": "culture",
     "title": "Surface Detail", "author": "Iain M. Banks",
     "edition": "The Culture · Fly tower and recovery",
     "question": "Whom can Lededje identify before she sees the figures on the gantry?",
@@ -175,7 +212,7 @@
     "field": ["Kinds and names", "Tamara Schmitt · Gender and Violence in Iain Banks’ Fiction, p. 124 · literary criticism", "https://www.wvt-online.com/media/wvt_Schmitt_SALS46.pdf#page=132"]
   },
   {
-    "id": "the-hydrogen-sonata", "guide": 541, "group": "culture",
+    "id": "the-hydrogen-sonata", "sheet": "culture-signals", "book": "The Hydrogen Sonata", "guide": 541, "group": "culture",
     "title": "The Hydrogen Sonata", "author": "Iain M. Banks",
     "edition": "The Culture · Ablate before the Gzilt Subliming",
     "question": "When does the visiting ship at Ablate learn what its passenger carries?",
@@ -192,7 +229,7 @@
     "field": ["Encounters and relationships", "Iain M. Banks via BingeBooks · opening excerpt, Ablate dome and first hail", "https://bingebooks.com/book/the-hydrogen-sonata"]
   },
   {
-    "id": "those-above", "guide": 542, "group": "empty-throne",
+    "id": "those-above", "sheet": "empty-throne", "book": "Those Above", "guide": 542, "group": "empty-throne",
     "title": "Those Above", "author": "Daniel Polansky",
     "edition": "The Empty Throne · Book 1 · Hodder UK preview",
     "question": "Why does Bas expect settlers to take the fields even if his army loses?",
@@ -210,7 +247,7 @@
     "field": ["Kinds and names", "Matt Craig, Reader Dad · review of Those Above · Calla and the First Rung", "https://readerdad.co.uk/2015/02/18/those-above-by-daniel-polansky/"]
   },
   {
-    "id": "those-below", "guide": 543, "group": "empty-throne",
+    "id": "those-below", "sheet": "empty-throne", "book": "Those Below", "guide": 543, "group": "empty-throne",
     "title": "Those Below", "author": "Daniel Polansky",
     "edition": "The Empty Throne · Book 2 · Hodder UK preview and later quotation",
     "question": "What can Seed and Calla each recognize on the Fifth Rung?",
@@ -229,7 +266,7 @@
     "field": ["Kinds and names", "Grimdark Magazine · Adrian Collins’s review opening and Hodder preview · PT12 chamber scene", "https://www.grimdarkmagazine.com/review-those-below-by-daniel-polansky/"]
   },
   {
-    "id": "gideon-the-ninth", "guide": 544, "group": "locked-tomb",
+    "id": "gideon-the-ninth", "sheet": "locked-tomb", "book": "Gideon the Ninth", "guide": 544, "group": "locked-tomb",
     "title": "Gideon the Ninth", "author": "Tamsyn Muir",
     "edition": "The Locked Tomb · Book 1 · Summons and Seventh House disclosures",
     "question": "How does Gideon replacing Ortus differ from the deception in the Seventh House?",
@@ -247,7 +284,7 @@
     "field": ["Encounters and relationships", "Tamsyn Muir · BingeBooks chapter 1 excerpt · landing field and balcony before First Bell", "https://bingebooks.com/book/gideon-the-ninth"]
   },
   {
-    "id": "harrow-the-ninth", "guide": 545, "group": "locked-tomb",
+    "id": "harrow-the-ninth", "sheet": "locked-tomb", "book": "Harrow the Ninth", "guide": 545, "group": "locked-tomb",
     "title": "Harrow the Ninth", "author": "Tamsyn Muir",
     "edition": "The Locked Tomb · Book 2 · Chapters 40–49",
     "question": "When can readers first say that Gideon Nav acts through Harrow’s body?",
@@ -265,7 +302,7 @@
     "field": ["Encounters and relationships", "Tamsyn Muir, Harrow the Ninth · Erebos cargo hold, primary excerpt on Everand", "https://www.everand.com/book/1062893058/Harrow-the-Ninth"]
   },
   {
-    "id": "nona-the-ninth", "guide": 546, "group": "locked-tomb",
+    "id": "nona-the-ninth", "sheet": "locked-tomb", "book": "Nona the Ninth", "guide": 546, "group": "locked-tomb",
     "title": "Nona the Ninth", "author": "Tamsyn Muir",
     "edition": "The Locked Tomb · Book 3 · Chapter 1 interview",
     "question": "Whose hands does Nona feel in the water, and what can Camilla actually record?",
@@ -283,7 +320,7 @@
     "field": ["Encounters and relationships", "Reactor · Nona the Ninth guest list, dogs · publisher excerpt", "https://reactormag.com/revealing-the-dramatis-personae-from-nona-the-ninth-by-tamsyn-muir/"]
   },
   {
-    "id": "low-town", "guide": 547, "group": "low-town",
+    "id": "low-town", "sheet": "low-town", "book": "Low Town", "guide": 547, "group": "low-town",
     "title": "Low Town", "author": "Daniel Polansky",
     "edition": "Low Town · Book 1 · US excerpt · Also The Straight Razor Cure",
     "question": "How far does Warden actually get on the day he means to see Yancey?",
@@ -334,25 +371,68 @@
     "field": ["Another question", "Mike Shackle, Fantasy-Faction · review of She Who Waits, returning characters at the Earl", "https://fantasy-faction.com/2013/she-who-waits-by-daniel-polansky-2"]
   },
   {
-    "id": "the-soft-touch", "guide": 550, "group": "low-town",
-    "title": "The Soft Touch", "author": "Daniel Polansky",
+    "id": "the-soft-touch",
+    "guide": 550,
+    "group": "low-town",
+    "title": "The Soft Touch",
+    "author": "Daniel Polansky",
     "edition": "Low Town · Separate novella · Day 1 magazine excerpt",
     "question": "When does Geraldine’s easy mark start to look like a local?",
     "opening": "In the Day 1 excerpt the traveller estimates fifteen years away. Only the magazine introduction measures fifteen years from She Who Waits. He remembers the Crane before introducing himself as Wren Gustav.",
-    "form": "journey", "heading": "Geraldine follows a familiar stranger",
+    "form": "journey",
+    "heading": "Geraldine follows a familiar stranger",
     "marks": [
-      ["Day 1 · Quay", "The traveller", "Geraldine follows a promising mark into Low Town.", "observed"],
-      ["Beggar’s Ramparts", "The Crane", "The traveller remembers the Crane before he gives his name. He estimates fifteen years away.", "reported"],
-      ["Introduction", "Wren Gustav", "He finally introduces himself to Geraldine.", "observed"],
-      ["Tower courtyard", "Geraldine", "She sees his smile fade at the tower.", "observed"],
-      ["After the confrontation", "A stranger", "Wren closes a dead stranger’s eyes. Geraldine notices his first frown.", "observed"]
+      [
+        "Day 1 · Quay",
+        "The traveller",
+        "Geraldine follows a promising mark across the quay.",
+        "observed"
+      ],
+      [
+        "Under the high line",
+        "Fifteen years away",
+        "He says he grew up nearby and estimates how long he has been gone. Geraldine cannot place his accent.",
+        "reported"
+      ],
+      [
+        "After the canal",
+        "A familiar turn",
+        "He turns down an alley into Low Town as if he knows the way.",
+        "inferred"
+      ],
+      [
+        "Tower courtyard",
+        "The Crane",
+        "The traveller touches the tower, stops smiling and corrects Geraldine’s name for the magician.",
+        "observed"
+      ],
+      [
+        "Surrounded",
+        "Wren Gustav",
+        "Geraldine hears him give his name to McCourt’s men.",
+        "observed"
+      ],
+      [
+        "After the confrontation",
+        "A stranger",
+        "Wren closes a dead stranger’s eyes. Geraldine notices his first frown.",
+        "observed"
+      ]
     ],
     "limit": "Only the magazine introduction measures fifteen years from She Who Waits. The traveller measures time away.",
-    "checks": [4],
-    "field": ["Encounters and relationships", "Grimdark Magazine · editorial introduction and Day 1 excerpt, quay to tower", "https://www.grimdarkmagazine.com/exclusive-excerpt-the-soft-touch-low-town-3-5-by-daniel-polansky/"]
+    "checks": [
+      4
+    ],
+    "field": [
+      "Encounters and relationships",
+      "Grimdark Magazine · editorial introduction and Day 1 excerpt, quay to tower",
+      "https://www.grimdarkmagazine.com/exclusive-excerpt-the-soft-touch-low-town-3-5-by-daniel-polansky/"
+    ],
+    "sheet": "low-town-return",
+    "book": "The Soft Touch"
   },
   {
-    "id": "the-way-of-kings", "guide": 551, "group": "stormlight",
+    "id": "the-way-of-kings", "sheet": "stormlight", "book": "The Way of Kings", "guide": 551, "group": "stormlight",
     "title": "The Way of Kings", "author": "Brandon Sanderson",
     "edition": "The Stormlight Archive · Book 1 · Prelude and Prologue",
     "question": "Which Herald is missing from each of the opening sets of nine?",
@@ -369,7 +449,7 @@
     "field": ["Encounters and relationships", "Brandon Sanderson · The Way of Kings, Prologue, feast and corridors · primary excerpt", "https://www.brandonsanderson.com/blogs/blog/the-way-of-kings-prologue"]
   },
   {
-    "id": "words-of-radiance", "guide": 552, "group": "stormlight",
+    "id": "words-of-radiance", "sheet": "stormlight", "book": "Words of Radiance", "guide": 552, "group": "stormlight",
     "title": "Words of Radiance", "author": "Brandon Sanderson",
     "edition": "The Stormlight Archive · Book 2 · Prologue",
     "question": "Why can Jasnah raise a statue without filling the gap Szeth noticed?",
@@ -386,7 +466,7 @@
     "field": ["Encounters and relationships", "Gollancz publisher excerpt · prologue pp. 21–22 and chapter 1 pp. 49–50", "https://www.gollancz.co.uk/wp-content/uploads/2014/03/Words-of-Radiance-Chaps-1-7.pdf#page=33"]
   },
   {
-    "id": "edgedancer", "guide": 553, "group": "stormlight",
+    "id": "edgedancer", "sheet": "stormlight-edgedancer", "book": "Edgedancer", "guide": 553, "group": "stormlight",
     "title": "Edgedancer", "author": "Brandon Sanderson",
     "edition": "The Stormlight Archive · Novella between Books 2 and 3",
     "question": "What changes between Lift’s first visit to the orphanage and her return?",
@@ -404,7 +484,7 @@
     "field": ["Encounters and relationships", "Macmillan · Edgedancer chapters 1–2, publisher excerpt", "https://us.macmillan.com/books/9781250166548/edgedancer/"]
   },
   {
-    "id": "oathbringer", "guide": 554, "group": "stormlight",
+    "id": "oathbringer", "sheet": "stormlight", "book": "Oathbringer", "guide": 554, "group": "stormlight",
     "title": "Oathbringer", "author": "Brandon Sanderson",
     "edition": "The Stormlight Archive · Book 3 · Prologue",
     "question": "Why does Eshonai weep as she beats the drums at Gavilar’s feast?",
@@ -421,7 +501,7 @@
     "field": ["Kinds and names", "Worlds Without End · Oathbringer prologue To Weep, palace stairs and drums · novel excerpt", "https://www.worldswithoutend.com/novel.asp?ID=25048"]
   },
   {
-    "id": "dawnshard", "guide": 555, "group": "stormlight",
+    "id": "dawnshard", "sheet": "stormlight-dawnshard", "book": "Dawnshard", "guide": 555, "group": "stormlight",
     "title": "Dawnshard", "author": "Brandon Sanderson",
     "edition": "The Stormlight Archive · Novella between Books 3 and 4",
     "question": "How much of Cord and Rysn’s descent can Rysn reveal without betraying the bargain?",
@@ -439,7 +519,7 @@
     "field": ["Development and transformation", "SuperSummary · Symbols & Motifs, Chiri-Chiri · literary guide", "https://www.supersummary.com/dawnshard/symbols-and-motifs/"]
   },
   {
-    "id": "rhythm-of-war", "guide": 556, "group": "stormlight",
+    "id": "rhythm-of-war", "sheet": "stormlight", "book": "Rhythm of War", "guide": 556, "group": "stormlight",
     "title": "Rhythm of War", "author": "Brandon Sanderson",
     "edition": "The Stormlight Archive · Book 4 · Prologue",
     "question": "How can Navani arrange the king’s feast yet be shut out of business in her own study?",
@@ -455,7 +535,7 @@
     "field": ["Habitats and boundaries", "Gollancz UK sampler · To Pretend, pp. 19 and 23–24, and The Fourth Bridge, p. 62 · primary text", "https://www.hachette.co.uk/wp-content/uploads/2020/10/Rhythm-of-War-UK-Chapter-sampler.pdf"]
   },
   {
-    "id": "wind-and-truth", "guide": 557, "group": "stormlight",
+    "id": "wind-and-truth", "sheet": "stormlight", "book": "Wind and Truth", "guide": 557, "group": "stormlight",
     "title": "Wind and Truth", "author": "Brandon Sanderson",
     "edition": "The Stormlight Archive · Book 5 · Prologue and contest",
     "question": "Who takes Gavilar’s sphere, and whom does the dying king ask for help?",
