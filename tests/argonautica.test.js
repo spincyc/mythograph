@@ -65,3 +65,28 @@ test("All four books retain their paragraph order, evidence and thumbnail budget
   for (const view of [map,timeline,itinerary])
     assert.ok(Buffer.byteLength(renderThumbSVG(view)) < plateLimit(view));
 });
+
+test("Athos rises before Lemnos, with the terrain confined to the Aegean panel", () => {
+  const { argonautica, agamemnon } = require("../data/volume-locations.json");
+  const { fitProjection, project } = require("../tools/fit-projection");
+  const { anchors } = require("../data/argonautica/map.json");
+  const controls = Object.entries(anchors).map(([id, at]) => {
+    const [lon, lat] = argonautica[id];
+    return { id, lon, lat, at };
+  });
+  const fit = fitProjection({ kind: "mercator", controls });
+  assert.ok(fit.maxResidual < 0.1);
+  assert.deepEqual(fit.inversions, []);
+
+  // Compare the relief with an independent Pleiades position for the summit.
+  const [lon, lat] = agamemnon.Athos;
+  const [x, y] = project(fit, { lon, lat });
+  assert.ok(map.land.ridges.flat().some(([a,b]) => Math.hypot(a-x,b-y) < 1));
+  assert.match(argo.visits[0].note, /Athos.*shadow.*Lemnos/);
+  assert.ok(!argo.stops.includes("Athos"));
+  const [edge] = map.geography.panels.x;
+  for (const layer of ["coast", "ridges", "hills", "rivers", "lakes"]) {
+    const points = map.land[layer].flat();
+    assert.ok(points.length && points.every(([x,y]) => x >= 0 && x <= edge && y >= 0 && y <= 960), layer);
+  }
+});

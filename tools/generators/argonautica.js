@@ -9,13 +9,13 @@ const { writeSheet, writeJSON } = require("../kit/write");
 const { compile } = require("../data");
 const { plateLimit, renderThumbSVG } = require("../build");
 const { shape, line, group, place, ring, box, arc, smooth, ribbon, times, round } = require("../kit/shapes");
-const { shores } = require("../kit/map");
+const { shores, streams } = require("../kit/map");
 const { argonautica: locations } = require("../../data/volume-locations.json");
 const { argonautica: plate } = require("../../data/plates/poetry.json");
 const research = require("../../research/expansion-v3/argonautica.json");
 
 const companion = "argonautica", title = "Argonautica";
-const coastSource = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson";
+const naturalEarth = layer=>"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_"+layer+".geojson";
 const [text] = plate.sources.map(s => s[1]);
 const sources = [text, research.citations.find(c => c.id === "dcc").url];
 const book = (limits,routes=[],urls=sources) => [{title,limits,sources:urls,routes}];
@@ -103,6 +103,8 @@ function bow(x,y) {
     [-1,0,1].map(i=>line([[x+10,y+i*5],[x+15,y+i*9]],1.4)));
 }
 
+// The same summit anchors the cape relief and its enlarged symbol.
+const athos = [24.33,40.16];
 function aegean() {
   const pin = name=>locations[name].slice(0,2);
   const frame = {kind:"mercator",kx:90,ky:90,offset:[-1939.5,4297.4]};
@@ -113,16 +115,18 @@ function aegean() {
   });
   const fit=fitProjection({kind:"mercator",barAtLatitude:39,scale:{distance:100,units:"km"},controls});
   assert.ok(fit.maxResidual < 0.1 && !fit.inversions.length);
-  const coast = shores({at:point,box:[0,0,870,960]},shoreline());
+  const panel = {at:point,box:[0,0,870,960]};
   const names = ["Pagasae","Lemnos","Thynias","Anaphe","Calliste, later Thera","Aegina"];
-  const offsets = [[0,-25],[0,34],[0,-36],[21,13],null,[-15,-9]];
+  const offsets = [[-22,-23],[0,34],[0,-36],[21,13],null,[-15,-9]];
   const anchors={},settlements={},refs={};
-  const urls = [text,coastSource];
+  const urls = [text,naturalEarth("land")];
   names.forEach((name,i)=>{
     anchors[name]=point(...pin(name));
     if (offsets[i]) settlements[name]={at:anchors[name],offset:offsets[i],major:true,kind:["Thynias","Anaphe"].includes(name)?"illustrated":"port"};
     refs[name]=urls.push(locations[name][3])-1;
   });
+
+  urls.push(naturalEarth("rivers_lake_centerlines"),naturalEarth("lakes"),"https://registry.opendata.aws/terrain-tiles/");
 
   // Manual bends are illustrative, in drawing units. The approach from
   // Aegina turns into the narrow channel inside Euboea (IV ¶109).
@@ -146,7 +150,7 @@ function aegean() {
     [189,551],[180,539],[171,528],[150,510],[134,502],[109,497],[111,494],[129,482],[139,472],[130,463]]);
   const link=(event,label)=>({hash:"#argonautica-timeline?event="+event,label});
   const visits=[
-    ["launch","Pagasae","First call · the helm","I ¶54, 68–71","Tiphys steers out of harbour. Orpheus sets the rowing beat. The wind dies before Lemnos and the crew must take up the oars again.",[link("pilot","Who gets the helm?")]],
+    ["launch","Pagasae","First call · the helm","I ¶54, 68–71","Tiphys steers out of harbour. Orpheus sets the rowing beat. Past Pelion, Ossa and Olympus the crew sights Athos. In the poem its shadow reaches Lemnos. The wind dies and the crew rows the last stretch to the island.",[link("pilot","Who gets the helm?")]],
     ["cover","Lemnos","The missing men","I ¶72, 94–96","In the narrator’s account Hypsipyle sends her father out to sea in a chest. She tells Jason that the men took the boys away to Thrace. The invitation that follows offers him her father’s place.",[link("history","The massacre"),link("cover","Hypsipyle’s invitation")]],
     ["apollo","Thynias","Beyond the rocks","II ¶24, 39–41, 47–49","Phineus tells the crew to follow a dove if it survives. Athena pushes the ship through. The rocks clip first the tail and then the stern ornament. At Thynias the crew honours Apollo at dawn.",[link("advice","At the seer’s shore"),link("cross","At the rocks")]],
     ["light","Anaphe","Light after darkness","IV ¶102–107","Apollo’s bow lights up an island. After they leave it, Euphemus throws Triton’s clod into the sea. Calliste rises from it. The name Thera belongs to a later generation.",[link("future","The island after the dream")]],
@@ -156,12 +160,13 @@ function aegean() {
     refs:[0,refs[place],...(id==="light"?[refs["Calliste, later Thera"]]:[])]}));
   const [ix,iy]=anchors["Calliste, later Thera"];
   const titles={
-    "Hypsipyle’s invitation":[531,108,0,24,"plain"],
-    "Fathers and sons left for Thrace":[531,141,0,19,"warning"],
-    "Her account · I ¶94–95":[531,166,0,16,"plain"],
-    "Aegean Sea":[368,543,-61,23,"sea"],
-    "Only Thoas escapes":[669,547,0,25,"plain"],
-    "The narrator · I ¶72":[669,576,0,18,"plain"],
+    "Hypsipyle’s invitation":[531,94,0,24,"plain"],
+    "Fathers and sons left for Thrace":[531,127,0,19,"warning"],
+    "Her account · I ¶94–95":[531,152,0,16,"plain"],
+    "Athos":[287,321,0,17,"range"],
+    "Aegean Sea":[349,532,-61,23,"sea"],
+    "Only Thoas escapes":[650,518,0,25,"plain"],
+    "The narrator · I ¶72":[650,547,0,18,"plain"],
     "Calliste, later Thera":[ix-100,iy+22,0,17,"warning"],
     "An island from a clod":[ix-25,iy+53,0,18,"plain"],
     "IV ¶103–107":[ix-25,iy+76,0,16,"plain"],
@@ -174,16 +179,19 @@ function aegean() {
     "Second passage · II ¶41":[1132,889,0,17,"warning"],
   };
   return {name:"The dove goes first",sources:urls,anchors,
-    note:"Hypsipyle offers Jason a kingdom on Lemnos. Her tale sends fathers and sons to Thrace. The narrator sends one man to sea in a chest. At right, Phineus gives a test the crew can act on. The matching fragments show the cost of each passage. Sun and bow mark Apollo’s appearances at Thynias and Anaphe. A diamond marks Calliste, later Thera. The chest, bird and ship are imagined emblems at different scales. The Mercator map uses Natural Earth shores and Pleiades reference points (contributors, CC BY 3.0). The bends are schematic. The scale applies at 39° north.",
-    geography:{chart:"land",cartouche:[219,92],compass:[743,107],panels:{x:[870]},survey:true,climate:"none",
+    note:"Hypsipyle offers Jason a kingdom on Lemnos. Her tale sends fathers and sons to Thrace. The narrator sends one man to sea in a chest. At right, Phineus gives a test the crew can act on. The matching fragments show the cost of each passage. Sun and bow mark Apollo’s appearances at Thynias and Anaphe. A diamond marks Calliste, later Thera. The chest, bird and ship are imagined emblems at different scales. The Mercator map uses Natural Earth shores and waters, illustrative ridges from Mapzen Terrain Tiles and Pleiades reference points (contributors, CC BY 3.0). The bends are schematic. The scale applies at 39° north.",
+    geography:{chart:"land",cartouche:[219,92],compass:[743,107],panels:{x:[870]},survey:true,symbolScale:.82,climate:"none",
       scale:{...fit.scale,label:"100 km at 39° N",width:round(fit.scale.width)}},
     scene:group(roads.map(r=>line(r.points,2.8,"cable")),
       dawn(...anchors.Thynias),bow(...anchors.Anaphe),
+      // The cape is too narrow for a full-size peak glyph.
+      place(group(shape([[-11,-5],[-8,-12],[-5,-10],[0,-21],[4,-10],[9,-3]],"masonry","#b79163"),
+        shape([[0,-21],[4,-10],[9,-3],[-2,-6],[1,-10]],"foundation","#765342")), ...point(...athos)),
       shape([[ix,iy-7],[ix+7,iy],[ix,iy+7],[ix-7,iy]],"roof",red),
       line([[ix-9,iy+3],[ix-24,iy+6]],1.15),
-      place(chest(),669,477),cleft(1013,320),place(dove(),1013,320),
+      place(chest(),650,452),cleft(1013,320),place(dove(),1013,320),
       cleft(1013,686),place(argo(),1013,686),line([[936,540],[1323,540]],1.3,"guide")),
-    land:{coast,roads},passages,
+    land:{...ground(panel),roads},passages,
     places:{settlements,titles,regions:{"The Aegean":[0,0,870,960],"The two crossings":[870,0,530,960]}},
     books:book("R. C. Seaton, Books I, II and IV. The marks identify the ancient site of Pagasae and whole islands. Individual landing points are uncertain. Calliste belongs to an origin story. No stop there or migration to Thrace can be established.",[{
       name:"Argo in the Aegean",major:true,stops:visits.map(v=>v.place),visits,refs:urls.map((_,i)=>i),
@@ -191,7 +199,87 @@ function aegean() {
     }],urls)};
 }
 
-// Natural Earth v5.1.2, ne_10m_land (coastSource). Degree rings from
+// Natural Earth v5.1.2. kit/map.trace(file,[21,34,32,44],{reach:.022,names})
+// on ne_10m_rivers_lake_centerlines (Strymnas, Evros, Sakarya, Byk Menderes
+// including its delta branch, Haliacmon) and ne_10m_lakes (Eğirdir).
+// Omit the Simav, whose headwaters run under the chest engraving.
+function ground(panel) {
+  // Start the two northern traces just under the cartouche and keep only
+  // the main stretch of the Haliacmon visible inside the western frame.
+  const rivers = [
+    [
+      [23.16,41.23],[23.33,41.06],[23.48,40.99],[23.8,40.92],[23.85,40.78],
+    ],
+    [
+      [25.85,42.04],[25.97,41.9],[26.06,41.89],
+      [26.27,41.72],[26.56,41.65],[26.6,41.59],[26.62,41.34],[26.54,41.35],[26.41,41.27],[26.32,41.25],
+      [26.32,41.07],[26.37,41.03],[26.33,40.99],[26.36,40.96],[26.3,40.91],[26.23,40.9],[26.11,40.75],
+      [26.04,40.74],
+    ],
+    [
+      [29.53,40.04],[29.45,40.15],[29.53,40.24],[29.78,40.27],[29.88,40.38],[29.99,40.39],[30.07,40.49],
+      [30.31,40.56],[30.47,40.84],[30.6,40.89],[30.57,40.97],[30.5,40.98],[30.51,41],[30.59,41],
+      [30.6,41.11],[30.64,41.1],[30.65,41.13],
+    ],
+    [
+      [30.48,38.36],[30.48,38.29],[30.43,38.22],[30.16,38.08],[30.04,38.2],[29.84,38.24],[29.69,38.21],
+      [29.46,38.07],[29.41,38.18],[29.31,38.23],[29.22,38.21],[29.18,38.15],[29.09,38.15],[29.01,38.1],
+      [28.94,37.96],[28.74,37.97],[28.63,37.92],[27.95,37.86],[27.79,37.78],[27.55,37.8],[27.49,37.77],
+      [27.49,37.63],[27.36,37.57],[27.37,37.54],[27.18,37.55],
+    ],
+    [
+      [27.28,37.55],[27.19,37.48],
+    ],
+    [
+      [21.5,40.13],[21.63,39.96],[21.8,40],[21.8,40.1],
+      [21.93,40.22],[22.1,40.3],[22.24,40.48],[22.35,40.55],[22.47,40.59],[22.6,40.55],[22.65,40.48],
+    ],
+  ];
+  const lakes = [
+    [
+      [30.81,38.27],[30.89,38.27],[30.86,38.15],[30.92,38.12],[30.97,37.99],[30.9,37.87],[30.86,37.86],
+      [30.77,37.96],[30.85,38.08],[30.76,38.17],[30.75,38.22],
+    ],
+  ];
+  // Short illustrative crests through local high points, in degrees. Mapzen
+  // Terrain Tiles (2026-12-17), S3 elevation-tiles-prod/terrarium/7/{x}/{y}.png,
+  // x=71–75, y=46–50. Europe uses EU-funded Copernicus EU-DEM data,
+  // global GMTED2010 and SRTM courtesy USGS, ETOPO1 courtesy NOAA.
+  // The first four are the landmarks of the outward passage (I ¶70–71).
+  const ridges = [
+    [[22.19,40.28],[22.35,40.08],[22.4,40.04]], // Olympus
+    [[22.63,39.85],[22.68,39.8],[22.75,39.75]], // Ossa
+    [[22.94,39.52],[23.04,39.44],[23.13,39.36]], // Pelion
+    [[24.22,40.28],[24.29,40.19],athos], // Athos
+    [[21.58,39.47],[21.63,39.29],[21.82,38.95]],
+    [[21.78,38.79],[22.25,38.79],[22.3,38.65],[22.6,38.53]],
+    [[21.81,37.96],[22.2,37.98],[22.41,37.92],[22.54,37.78]],
+    [[22.36,37.32],[22.35,36.95],[22.35,36.89]],
+    [[24.02,35.29],[24.07,35.32],[24.23,35.27]],
+    [[24.58,35.2],[24.77,35.22],[24.94,35.19]],
+    [[25.41,35.15],[25.47,35.09],[25.59,35.13]],
+    [[26.8,39.67],[26.87,39.7],[27.12,39.7]],
+    [[28.92,40.12],[29.22,40.07],[29.45,39.91]],
+    [[29.12,36.87],[29.26,36.76],[29.5,36.54]],
+    [[30.16,37.03],[30.38,36.8],[30.13,36.6],[29.91,36.53]],
+    [[29.61,37.43],[29.8,37.16],[29.64,36.99]],
+    [[21.78,40.93],[21.89,41.03]],
+    [[24.41,42.75],[24.92,42.72],[25.44,42.74],[25.83,42.73],[26.14,42.69]],
+  ];
+  const hills = [
+    [[26.67,40.14],[26.99,40.07],[27.3,40.12]],
+    [[23.32,40.83],[23.54,40.6],[23.74,40.54]],
+    [[23.65,38.71],[23.89,38.58],[24.18,38.48]],
+    [[22.52,37.38],[22.64,37.22],[22.93,37.01]],
+    [[28.39,37.51],[28.83,37.32],[29.1,37.01]],
+    [[30.46,40.49],[30.53,40.55],[30.9,40.66],[30.98,40.66]],
+  ];
+  const projectLines = lines=>lines.map(line=>line.map(p=>panel.at(...p)));
+  return {coast:shores(panel,shoreline()),rivers:streams(panel,rivers),lakes:shores(panel,lakes),
+    ridges:projectLines(ridges),hills:projectLines(hills)};
+}
+
+// Natural Earth v5.1.2, ne_10m_land. Degree rings from
 // kit/map.trace(file,[21,34,32,44],{reach:.028,islands:.002}).land.
 function shoreline() {
   return [
