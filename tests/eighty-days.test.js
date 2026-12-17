@@ -38,6 +38,29 @@ test("Fogg and Passepartout sail separately, then cross one Pacific seam togethe
   assert.equal(map.geography.scale.width, fit.scale.width);
 });
 
+test("The rivers meet at Allahabad and near Omaha, with Great Salt Lake west of Ogden", () => {
+  const { rivers, lakes, ridges, hills, coast } = map.land;
+  const { settlements } = map.places;
+  for (const city of ["Allahabad", "Omaha"]) {
+    const [x, y] = settlements[city];
+    const mouth = rivers.map(line => line.at(-1)).find(([a, b]) => Math.hypot(x - a, y - b) < 1);
+    assert.ok(mouth, city);
+    assert.ok(rivers.some(line => line.slice(1, -1).some(([a, b]) => a === mouth[0] && b === mouth[1])), city);
+  }
+  const [x, y] = settlements.Ogden;
+  assert.ok(lakes.some(lake => lake.every(([a, b]) => a < x && Math.hypot(x - a, y - b) < 5)));
+  assert.ok(ridges.some(range => range.some(([a, b]) => a > x && a < settlements["Medicine Bow"][0] && Math.abs(b - y) < 5)));
+  assert.ok([coast, rivers, lakes, ridges, hills].flat(2).every(([, y]) => y < 570), "keep the hour scale and dials clear");
+});
+
+test("The eastern and western edges share the twelfth hour of the circuit", () => {
+  const { titles, estimates } = map.places;
+  const left = estimates["180° towards America"][0], right = estimates["180° from Japan"][0];
+  for (const direction of ["E", "W"]) assert.ok(titles["180° " + direction + " · +12 h"]);
+  assert.equal(titles["90° E · +6 h"][0], left + (right - left) * .75);
+  assert.equal(titles["90° W · +18 h"][0], left + (right - left) * .25);
+});
+
 test("The wedding errand changes the verdict before the club door opens, but the reader learns why afterward", () => {
   const x = projection => {
     const { eventById } = prepare(timeline.geography, { projection });

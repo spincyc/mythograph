@@ -73,6 +73,74 @@ function dial(x, y, minute) {
   ), x, y);
 }
 
+// Natural Earth v5.1.2, in longitude and latitude. Keep only features that
+// read at 3.7 units per degree. The 110m land, rivers_lake_centerlines and
+// lakes traces use kit/map.trace (rivers .42°, lakes .26°, Great Salt .13°).
+// The Caspian comes from the hole in 110m land. Join the 10m river parts
+// before simplifying to .2°. Retain the 10m junctions at Allahabad (XIV)
+// and near Omaha (XXVI) on both the main and tributary rivers.
+function terrain(frame) {
+  const coast = M.shores(frame, shore, { smallest: 16 }).map(r => M.simplify(r, .95)).filter(r => r.length >= 3);
+  const rivers = M.streams(frame, [
+    [[82.4,30.41], [84.71,29.3], [87.66,29.15], [93.25,29.07], [95.27,29.83], [94.87,28.83], [95.38,27.9], [94.4,27.04], [89.92,25.87], [89.74,23.86], [90.51,22.78]],
+    [[94.08,33.16], [96.94,31.97], [98.28,29.67], [99.24,25.67], [100.49,24.53], [100.17,23.11], [101.15,21.85], [100.12,20.42], [100.57,19.9], [102.18,20.05], [101.56,17.82], [103.96,18.24], [104.72,17.43], [105.96,13.86], [105.93,12.4], [104.95,11.59], [106.36,9.43]],
+    [[90.33,47.65], [89.4,47.07], [84.36,47.73], [83.55,48.31], [83.88,49.35], [78.55,50.77], [73.38,54.88], [73.12,55.31], [74.71,56.2], [74.28,57.03], [68.22,58.17], [69.8,60.52], [65.41,62.85], [65.93,64.22], [65.37,65.17], [66.68,66.57], [71.47,66.66]],
+    [[-124.84,56.76], [-123.54,56.04], [-117.78,56.05], [-116.54,58.29], [-111.41,59.01], [-111.57,59.85], [-113.46,61.24], [-119.77,61.33], [-123.02,62.24], [-125.03,64.69], [-128.67,65.72], [-130.53,67.31], [-133.83,67.52], [-135.31,69.37]],
+    [[8.22,48.05], [12.03,49.03], [18.7,47.88], [19.07,45.52], [22.46,44.7], [22.94,43.82], [25.57,43.69], [28.05,44.41], [28.22,45.47], [29.6,45.29]],
+    [[-55.08,-14.32], [-56.33,-14.86], [-55.93,-16.22], [-58.17,-20.18], [-57.13,-24.64], [-60.7,-32.05], [-60.25,-33.24], [-58.43,-33.99]],
+    [[26.25,-11.74], [25.5,-9.46], [26.92,-7.92], [26.95,-5.01], [26.01,-3.74], [25.41,0.35], [22.35,2.13], [19.14,1.57], [16.41,-1.74], [15.75,-3.86], [12.32,-6.1]],
+    [[107.98,54], [105.29,54.39], [106.25,56.49], [105.86,56.76], [114.94,60.73], [118.32,59.8], [129.74,61.91], [129.38,63.49], [124.8,65.02], [123.15,67.65], [125.94,70.43], [127.46,70.87], [127.11,71.83], [122.75,72.91]],
+    [[90.79,34.3], [94.68,34.67], [97.03,33.24], [98.77,31.36], [99.23,28.43], [99.8,27.17], [100.47,27.57], [100.61,26.22], [102.9,26.39], [103.85,28.67], [105.82,28.88], [108.86,30.94], [110.83,30.92], [113.13,29.46], [114.3,30.59], [116.26,29.84], [119,32.15], [121.86,31.41]],
+    [[33.21,0.26], [32.19,2.21], [31.37,2.19], [32.02,3.61], [31.67,5.93], [30.26,8.91], [32.24,10.22], [32.75,12], [32.49,15.63], [33.91,17.91], [33.38,19.42], [31.31,18.04], [30.49,19.02], [30.35,20.65], [32.9,23.66], [32.75,26], [30.85,27.77], [31.03,31.53]],
+    [[-71.67,-15.34], [-71.66,-14.08], [-73.86,-12.5], [-74.34,-8.51], [-75.22,-7.18], [-73.04,-3.55], [-69.87,-4.32], [-66,-2.5], [-63.18,-4.04], [-61.81,-3.86], [-55.51,-1.95], [-54.53,-2.44], [-50.55,0.06]],
+    [[-110.74,44.73], [-111.64,45.08], [-111.92,46.94], [-110.51,47.91], [-107.86,47.54], [-103.24,48.09], [-101.4,47.51], [-100.61,46.5], [-100.56,44.53], [-98.61,43], [-96.46,42.49], [-95.87,41.05], [-94.87,39.23], [-90.14,38.79], [-90.37,38.26], [-89.12,36.69], [-91.2,33.71], [-90.94,32.31], [-91.62,31.3], [-89.4,29.16]],
+    // Ganges, Yamuna and North Platte–Platte from the 10m river layer.
+    [[79.84,30.89], [79.72,30.51], [78.16,29.95], [78.26,28.37], [79.55,27.54], [80.6,26.17], [81.9,25.41], [82.84,25.12], [83.19,25.53], [84.37,25.77], [86.31,25.29], [87.49,25.4], [88.12,24.49], [88.97,24.16], [89.6,23.47], [90.01,22.49]],
+    [[78.34,30.92], [77.58,30.43], [77.06,29.56], [77.75,27.38], [81.26,25.33], [81.9,25.41]],
+    [[-106.43,40.43], [-106.34,41.02], [-107.05,41.89], [-106.86,42.47], [-106.2,42.88], [-105.4,42.84], [-104.71,42.27], [-102.12,41.32], [-100.79,41.21], [-99.55,40.7], [-98.57,40.75], [-96.9,41.46], [-95.87,41.05]],
+  ]);
+  const lakes = M.shores(frame, [
+    [[106.58,52.8], [108.04,53.86], [109.51,55.73], [109.93,55.71], [109.66,54.72], [108.76,53.2], [105.24,51.52], [103.62,51.74]],
+    [[-98.96,53.93], [-97.96,54.34], [-96.39,51.4], [-96.24,50.69], [-96.73,50.45], [-97.24,51.5], [-99.24,53.22]],
+    [[-115,61.97], [-116.06,62.78], [-113.35,62.04], [-110.2,63.08], [-109.09,62.81], [-110.1,62.52], [-111.28,62.35], [-113.64,61.08], [-115.34,60.88], [-118.38,61.52], [-116.8,61.33]],
+    [[-79.06,43.25], [-79.76,43.3], [-79.16,43.76], [-76.88,44.07], [-76.35,44.13], [-76.18,43.59], [-76.93,43.26]],
+    [[-83.12,42.08], [-78.9,42.87], [-81.62,41.57], [-83.46,41.69]],
+    [[-89.6,48.01], [-88.18,48.94], [-86.56,48.71], [-85.99,48.01], [-84.86,47.86], [-84.82,46.9], [-84.4,46.78], [-84.91,46.48], [-85.12,46.76], [-86.99,46.45], [-88.26,46.96], [-87.94,47.49], [-90.4,46.58], [-91.01,46.92], [-92.01,46.71]],
+    [[33.85,0.13], [34.07,-1.06], [33.25,-1.96], [33.65,-2.3], [32.37,-2.49], [31.93,-2.71], [31.65,-2.33], [31.82,-0.64], [32.27,-0.06]],
+    [[29.84,61.23], [30.85,61.78], [32.53,61.12], [32.94,60.64], [32.58,60.21], [31.11,59.93]],
+    [[78.99,46.75], [78.45,46.3], [75.46,46.67], [74.28,46], [74.1,44.99], [73.44,45.61], [73.68,46.18], [74.94,46.82], [78.3,46.47]],
+    [[30.81,-8.58], [29.19,-6.04], [29.28,-3.46], [29.6,-4.9], [29.95,-5.86], [29.72,-6.24], [30.53,-6.92], [31.19,-8.73]],
+    [[35.26,-14.28], [34.71,-14.26], [34.32,-13.38], [34.03,-12.21], [34.26,-10.45], [34,-9.5], [34.52,-10.03], [34.94,-11.46], [34.69,-12.42]],
+    [[35.71,62.28], [36.39,61.28], [35.35,60.95], [34.87,61.12], [35.58,61.09], [34.29,62.3], [35.46,62.26], [34.61,62.76]],
+    [[-117.76,66.22], [-118.11,65.77], [-119.72,65.73], [-119.7,65.37], [-121.36,64.88], [-121.06,65.45], [-123.23,65.18], [-122.36,65.9], [-124.9,66.15], [-119.49,66.97], [-120.18,66.47], [-117.61,66.56]],
+    [[-80.41,45.59], [-79.76,44.82], [-80.09,44.49], [-80.9,44.63], [-81.4,45.25], [-81.78,43.31], [-82.43,42.98], [-82.66,43.97], [-83.85,43.64], [-83.35,44.29], [-83.34,45.2], [-84.93,45.79], [-83.84,46.01], [-84.15,46.56]],
+    [[-85.54,46.03], [-84.75,45.92], [-86.47,44.08], [-86.22,42.38], [-87.43,41.64], [-87.9,43.23], [-86.97,45.26], [-87.99,44.73], [-87,45.74]],
+    [[-112.18,41.34], [-112.17,40.85], [-112.68,41.13], [-112.88,41.63]],
+    [[49.11,41.28], [50.39,40.26], [49.57,40.18], [48.86,38.82], [49.2,37.58], [52.26,36.7], [53.92,37.2], [53.88,38.95], [53.1,39.29], [53.36,39.98], [52.69,40.03], [52.92,40.88], [54.74,40.95], [53.72,42.12], [52.92,41.87], [52.81,41.14], [52.5,42.79], [51.34,43.13], [50.31,44.61], [51.28,44.51], [51.32,45.25], [53.04,45.26], [53.22,46.23], [53.04,46.85], [51.19,47.05], [47.68,45.64], [46.68,44.61], [47.59,43.66], [47.49,42.99]],
+  ], { smallest: 1 });
+
+  // Indicative axes through Natural Earth's 50m geography_regions_polys.
+  // Project them at the same scale as the cities. No positions for summits
+  // or for individual tunnels and passes can be inferred from these marks.
+  const ridges = M.streams(frame, [
+    [[6,44.8], [7,45.3], [8,46.5], [12,47], [15,47.2]], // Alps, VII
+    [[-121.2,40], [-119.8,38], [-118.6,35]], // Sierra Nevada, XXVI
+    [[-124.1,58], [-117.1,52], [-112.7,46], [-108.8,42], [-105.7,36]], // Rockies, XXVIII
+    [[76,32.8], [82,29.7], [86,28.2], [94,28.2]], // Himalayas
+    [[-74.3,7], [-77.4,1], [-78.5,-5], [-75.6,-11], [-68.6,-17], [-67.1,-23],
+      [-70.4,-35], [-72.8,-47], [-72.4,-53]], // Andes
+  ]);
+  const hills = M.streams(frame, [
+    [[73.5,20], [74,17], [75.1,14], [76.4,11]], // Western Ghats, XI
+    [[75,21.5], [78,22], [80,22.5]], // Satpura, Towle's Sutpour Mountains in XI
+    [[-8,30.9], [-4,33.2], [4,35.6], [8,35.6]], // Atlas
+    [[38.7,14], [37.1,10], [38.6,6]], // Ethiopian Highlands
+    [[-86,35.5], [-80,38.4], [-78,41], [-74,41.9], [-68,47.4]], // Appalachians
+    [[144.8,-18], [148.5,-24], [152.4,-28], [149.8,-34], [146.6,-38]], // Great Dividing Range
+  ]);
+  return { coast, rivers, lakes, ridges, hills };
+}
+
 function map() {
   const frame = M.flat([34, 27, 1332, 666], [-180, -90, 180, 90]);
   const controls = [], anchors = {}, settlements = {}, estimates = {};
@@ -92,16 +160,16 @@ function map() {
   city("Bombay", -12, -7);
   city("Allahabad", -10, -8, "city", false, 2);
   city("Benares", 8, -8, "city", false, 3);
-  city("Calcutta", 6, -12);
+  city("Calcutta", 12, -9);
   city("Singapore", -12, 7);
-  city("Hong Kong", -9, -9, "port", true);
+  city("Hong Kong", 0, -18, "port", true);
   city("Yokohama", -10, -12, "port", true);
   city("San Francisco", -10, 17, "port", true);
-  city("Ogden", -9, -8, "city");
+  city("Ogden", 0, 24, "city");
   city("Medicine Bow", -8, -9, "city", false, 2);
   city("Fort Kearney", -9, 15, "fortress", false, 2);
-  city("Omaha", -11, 18, "city");
-  city("Chicago", -6, -11, "city");
+  city("Omaha", 0, 19, "city");
+  city("Chicago", 4, -15, "city");
   city("New York", 10, 14, "port", true);
   city("Queenstown", -8, 11, "port", false, 2);
   city("Dublin", -8, -7, "port", false, 2);
@@ -204,6 +272,13 @@ function map() {
     // Eastward chevrons at the cut and in the Atlantic.
     [[88, estimates[entering][1]], [1344, estimates[leaving][1]], [534, 191]].map(([x, y]) =>
       shape([[x - 7, y - 5], [x + 7, y], [x - 7, y + 5], [x - 4, y]], "metal", blue)),
+    // Read east from Greenwich, carrying the twelfth hour over the seam.
+    // One division per hour, with a long tick every three hours.
+    K.times(25, i => {
+      const [x] = frame.at(-180 + 15 * i, 0);
+      return line([[x, i % 3 ? 594 : 587], [x, 601]], i % 3 ? 1 : 2);
+    }),
+    [34, 1366].map(x => line([[x, 587], [x < 700 ? 46 : 1354, 587]], 2)),
     [601, 607].map(y => line([[31, y], [1369, y]], y === 601 ? 2 : .8)),
     dial(190, 767, 50), dial(1210, 767, 45),
     line(arc(700, 787, 109, 106, 180, 360, 48), 1.4, "cable"),
@@ -218,7 +293,7 @@ function map() {
   function label(text, x, y, size, kind = "chamber", angle = 0) {
     titles[text] = { at: [x, y], size, kind, ...(angle && { angle }) };
   }
-  label("North America", 333, 152, 17, "polity");
+  label("North America", 338, 152, 17, "polity");
   label("North Atlantic", 545, 245, 17, "sea", -9);
   label("Asia", 1040, 163, 21, "polity");
   label("Africa", 743, 337, 17, "polity");
@@ -227,8 +302,14 @@ function map() {
   label("General Grant", 1292, 262, 14, "sea");
   label("Ship and watch show nine", 131, 286, 17);
   label("Morning and evening", 131, 308, 14, "warning");
-  label("Four minutes per degree", 712, 538, 15);
-  label("A day gained going east", 712, 570, 22, "polity");
+  label("Four minutes per degree", 700, 515, 15);
+  label("A day gained going east", 700, 545, 22, "polity");
+  for (let lon = -180; lon <= 180; lon += 45) {
+    const [x] = frame.at(lon, 0);
+    const hours = lon / 15 + (lon < 0 ? 24 : 0);
+    const mark = lon ? Math.abs(lon) + "° " + (lon < 0 ? "W" : "E") + " · +" + hours + " h" : "0° · Start and return";
+    label(mark, Math.max(76, Math.min(1324, x)), 579, 15);
+  }
   label("Friday · 20 December", 190, 648, 17, "polity");
   label("Saturday · 21 December", 1210, 648, 17, "polity");
   label("Station · 8.50 p.m.", 190, 904, 19);
@@ -242,15 +323,17 @@ function map() {
   label("From station to deadline", 962, 731, 17);
   label("23 hours 55 minutes", 962, 774, 22, "warning");
   label("He wins by seconds", 962, 832, 17);
-  const coast = M.shores(frame, shore, { smallest: 16 }).map(r => M.simplify(r, .95)).filter(r => r.length >= 3);
   const refs = [...new Set(controls.map(c => coordinates[c.id][3]))];
   return {
     name: "The missing day", anchors, scene,
-    sources: [...sources, "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/", ...refs],
-    note: "Follow the route east from London. The Carnatic takes Passepartout alone on the dashed branch. At 180° continue at the opposite edge. Below, the two dials show the station reading and the club deadline, with the dates restored by XXXVII. Aouda’s proposal in XXXV sends Passepartout to check a wedding date. His answer sends Fogg to the club. The engraving imagines the couple’s appearance. Natural Earth supplies the simplified modern coast and city references. GeoNames (CC BY 4.0) supplies Medicine Bow, Fort Kearney and Queenstown. Routes between places are schematic. Both Pacific ends share one estimated latitude. Only the equator takes the scale shown.",
+    sources: [...sources, "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/", ...refs,
+      "https://www.naturalearthdata.com/downloads/110m-physical-vectors/",
+      "https://www.naturalearthdata.com/downloads/50m-physical-vectors/",
+      "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/"],
+    note: "Follow the route east from London. The Carnatic takes Passepartout alone on the dashed branch. At 180° continue at the opposite edge. Each interval on the lower scale adds one hour for 15° eastward. Both edges show the same twelve hours of gain. Below, the two dials show the station reading and the club deadline, with the dates restored by XXXVII. Aouda’s proposal in XXXV sends Passepartout to check a wedding date. His answer sends Fogg to the club. The engraving imagines the couple’s appearance. Natural Earth supplies modern coasts, inland waters and city references. The relief sketches broad ranges. GeoNames (CC BY 4.0) supplies Medicine Bow, Fort Kearney and Queenstown. Routes between places are schematic. Both Pacific ends share one estimated latitude. Only the equator takes the scale shown.",
     geography: { chart: "land", climate: "none", compass: [1297, 397], cartouche: [201, 382],
-      scale: { ...fit.scale, label: "3000 km at the equator" }, symbolScale: .79 },
-    land: { coast }, passages: paths,
+      scale: { ...fit.scale, label: "3000 km at the equator" }, symbolScale: .55 },
+    land: terrain(frame), passages: paths,
     places: { settlements, estimates, titles, regions: {
       "The eastward circuit": [14, 14, 1372, 587], "Two evenings in London": [14, 608, 1372, 337],
       "Separate passages": [1067, 172, 251, 185], "Through India": [904, 200, 184, 162],
