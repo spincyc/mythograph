@@ -10,6 +10,29 @@ const events = index(time.geography.events);
 const marks = index(board.geography.spec);
 const [room, dig, shop] = map.books;
 
+test("Three framed views keep the western mountains and eastern salt lake at Arthran", () => {
+  const { geography, places, land } = map;
+  assert.deepEqual(land.coast, []);
+  assert.ok(geography.structures.length >= 120);
+  assert.equal(Object.keys(places.regions).length, 3);
+  for (const [x, y, w, h] of Object.values(places.regions)) {
+    const inside = ([a, b]) => x < a && a < x + w && y < b && b < y + h;
+    assert.ok(geography.lines.some(({ points }) => points.length === 5 && points.every(inside) &&
+      points[0][0] === points[4][0] && points[0][1] === points[4][1] &&
+      points[2][0] - points[0][0] > w * .9 && points[2][1] - points[0][1] > h * .9));
+  }
+  const [rise, crest] = places.settlements.Rise;
+  const [left, top, width, height] = places.regions.Arthran;
+  assert.ok(land.hills.flat().some(([x, y]) => x === rise && y === crest));
+  const lake = geography.structures.filter(s => s.kind === "water");
+  assert.equal(lake.length, 1);
+  assert.ok(lake[0].points.every(([x]) => x > rise));
+  assert.ok(land.ridges.length && land.ridges.flat().every(([x]) => x < rise));
+  for (const [x, y] of [...land.ridges, ...land.hills, lake[0].points].flat()) {
+    assert.ok(x > left && x < left + width && y > top && y < top + height);
+  }
+});
+
 test("Evar sees the Mechanism from the wall and Livira learns to go back after the guided crossing", () => {
   const walk = room.routes[0];
   assert.deepEqual(walk.stops, ["Wall", "North door", "Second opening"]);

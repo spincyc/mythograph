@@ -1,7 +1,7 @@
 // node tools/generators/library-trilogy.js [data/library-trilogy[-timeline|-kin|-witnesses]]
 const fs = require("node:fs");
 const path = require("node:path");
-const { group, line, shape, box, arc, arrow, ring, rough, ribbon, smooth, times, hachures } = require("../kit/shapes");
+const { group, line, shape, box, arc, arrow, ring, rough, ribbon, smooth, times, hachures, strata } = require("../kit/shapes");
 const { panel } = require("../kit/map");
 const { tree } = require("../kit/tree");
 const { shelf } = require("../kit/figures");
@@ -46,8 +46,20 @@ const book = ([x, y]) => group(
   shape([[x - 26, y - 18], [x, y - 13], [x + 26, y - 18], [x + 26, y + 14], [x, y + 19], [x - 26, y + 14]], "roof", red),
   [-1, 1].map(s => shape([[x, y - 13], [x + s * 22, y - 22], [x + s * 22, y + 8], [x, y + 16]], "interior", page)),
 );
-const ripples = p => group(book(p), [36, 46, 56].flatMap(r => [-1, 1].map(s =>
+const ripples = (p, radii) => group(book(p), radii.flatMap(r => [-1, 1].map(s =>
   line(arc(...p, r, r * .83, 90 * s - 33, 90 * s + 33), 2.5, "wall"))));
+
+// Paper under the two plans. Leave the middle section open to the
+// distant mountains behind the dig. The three drawings have no common scale.
+function frame([x, y, w, h], paper) {
+  const l = x + 19, r = x + w - 19, t = y + (y ? 12 : 19), b = y + h - (y + h === 960 ? 19 : 12);
+  const corners = [[l, t], [r, t], [r, b], [l, b]];
+  return group(
+    paper && shape(corners, "interior", paper),
+    line([...corners, corners[0]], 2),
+    corners.map(([a, b]) => shape(ring(a, b, 6, 6, 4), "metal", "#cb9a4b")),
+  );
+}
 
 // A mile and half a mile on the same baseline. The hundred yards of
 // sight are enlarged perpendicular to it so the desks remain visible.
@@ -75,31 +87,51 @@ function chamber({ walk, north, mouth, mechanism }) {
 }
 
 function excavation({ rise, tunnel, junction, breach }) {
-  const top = rough([[39, 620], [119, 512], [164, 554], [195, 531], [248, 598], rise,
-    [424, 582], [543, 588], [565, 603], [688, 603]], { amp: 8, levels: 2, closed: false });
+  const top = rough([[39, 614], [127, 602], [185, 606], [248, 591], rise,
+    tunnel, [520, 585], [568, 608], [643, 614], [688, 606]], { amp: 6, closed: false });
   const seam = [tunnel, [397, 654], [368, 704], junction, [419, 801], breach];
   const [x, y] = breach;
   return group(
+    shape(rough([[39, 598], [92, 571], [111, 579], [131, 558], [169, 584], [203, 575], [242, 592],
+      [250, 608], [39, 621]], { amp: 5 }), "interior", "#bcaa8c", "diagonal"),
+    // The white salt margin belongs to the lake at the east horizon.
+    shape([[495, 582], [548, 565], [632, 569], [688, 559], [688, 626], [530, 624]], "interior", "#fff4db"),
+    shape([[521, 581], [568, 572], [638, 576], [688, 568], [688, 622], [548, 620]], "water", "#68a7b5"),
     shape([...top, [688, 916], [39, 916]], "foundation", "#be976d", "diagonal"),
-    hachures(top, { gap: 10, length: 28, weight: 1.2 }),
-    shape([[550, 591], [685, 591], [685, 606], [573, 606]], "water", "#68a7b5"),
+    strata(top, 916, [52, 111, 183, 239], { tints: ["#d6b583", "#c59c6d", "#b69068", "#cca778"] }),
+    hachures(top, { gap: 10, length: 22, weight: 1.2 }),
     shape(box(x, y - 76, 671 - x, 115), "cutaway", "#f0e1b5"),
     [[250, 714], [200, 753], [190, 825]].map(p => shape(ribbon([junction, p], 28, 16), "scaffold", "#87603e")),
     shape(ribbon(seam, 45, 43), "interior", "#f1e3b6"),
     shape(ring(...junction, 40), "interior", "#f1e3b6"),
     shape(arrow(smooth(seam.slice(0, -1).concat([add(breach, -10, 0)]), 20),
       { tail: 5, neck: 6, head: 16, length: 16 }), "metal", teal),
-    // Through Celcha’s lamp, just the nearest surviving cases.
+    // The route stops at the broken wall. Only the lamplight reaches the cases.
+    shape([[x - 8, y], [x + 148, y - 72], [x + 148, y + 32]], "interior", "#ffe2a0"),
+    [-1, 1].map(s => shape(rough([[x - 7, y + 41 * s], [x - 2, y + 12 * s], [x + 8, y + 39 * s]],
+      { amp: 3, seed: 8 + s }), "foundation", "#946234")),
+    shape(ring(x - 7, y, 7), "metal", "#ffce54"),
     times(3, i => shelf(x + 38 + i * 46, y + 26, { scale: 2.5, w: 16, h: 33 - i, seed: 9 + i })),
-    times(4, j => line(arc(...breach, 19 + j * 7, 30 + j * 7, 120, 230), 1.4, "shaft")),
     line([rise, tunnel], 3, "deck"),
   );
 }
 
 function hoffman({ fall, counter, anne, glass, yute, side, door, street }) {
   const wall = 771, front = door[1], end = 1351;
-  const shelf = points => group(shape(ribbon(points, 28), "roof", "#93572d"),
-    line(points, 5, "deck"), line(points, 1.2, "guide", 1.4));
+  // Books face out on both sides of each turn, with space at the elbow.
+  const bindings = ["#b07b48", teal, "#daae65", red, "#90734d"];
+  const shelf = points => group(
+    points.slice(1).map(([x, y], i) => {
+      const [x0, y0] = points[i], length = Math.hypot(x - x0, y - y0);
+      const u = (x - x0) / length, v = (y - y0) / length;
+      const at = (a, b) => [x0 + a * u - b * v, y0 + a * v + b * u];
+      const block = (a, b, c, d) => [at(a, c), at(b, c), at(b, d), at(a, d)];
+      const boards = shape(block(i ? 14 : 0, length + (i < points.length - 2 ? 14 : 0), -14, 14), "roof", "#93572d");
+      return group(boards, times(Math.floor((length - 26) / 13), j => {
+        const start = 15 + j * 13, side = j % 2 ? 1 : -1;
+        return shape(block(start, start + 10, 2 * side, 12 * side), "masonry", bindings[(i + j) % bindings.length]);
+      }));
+    }), line(points, 4, "deck"));
   // Sketch one possible arrangement. The break in the back wall leads
   // only to the repair shop. Neither stranger gets an arrival vector.
   const windows = times(4, i => {
@@ -122,7 +154,7 @@ function hoffman({ fall, counter, anne, glass, yute, side, door, street }) {
       [[861, 446], [1007, 446], [1007, 526]],
       [[1222, 423], [1091, 423], [1091, 493]],
     ].map(shelf),
-    ripples(fall), ripples(counter),
+    ripples(fall, [34, 42, 50]), ripples(counter, [36, 46, 56]),
     plank(812, 582, 124, 22), plank(914, 579, 22, 109),
     line([[811, 589], [811, 554]], 5),
     windows,
@@ -140,7 +172,8 @@ function land() {
     "Chapter 1 gives the east and west views from the rise. The section compresses the descent and leaves the tunnel bearings open. The first book comes from a different day.",
     "The rear door, four windows and bends in the shelving belong to the shop. Their spacing, the counter position and the sightline angles are schematic. The first impact has no exact location.",
   ]);
-  const divide = 730;
+  const divide = 730, split = 417;
+  const room = panel(0, 0, divide, split), site = panel(0, split, divide, 960), store = panel(divide, 0, 1400, 960);
   const anchors = {
     walk: [115, 241], north: [435, 241], mouth: [595, 241], mechanism: [595, 102],
     rise: [325, 567], tunnel: [424, 582], junction: [342, 746], breach: [513, 803],
@@ -161,8 +194,8 @@ function land() {
       "I · Evar’s walk": [199, 215, 0, 23, "plain"], "Mechanism": [594, 47, 0, 18, "plain"],
       "One mile": [266, 322, 0, 22, "warning"], "Half a mile": [516, 322, 0, 21, "warning"],
       "Only his gaze goes farther": [358, 387, 0, 23, "plain"],
-      "II · Arthran": [345, 465, 0, 28, "region"], "West": [116, 498, 0, 19, "plain"],
-      "Salt lake · East": [605, 555, 0, 19, "sea"], "Ten years later": [168, 644, 0, 25, "warning"],
+      "II · Arthran": [345, 465, 0, 28, "region"], "Mountains · West": [144, 498, 0, 21, "plain"],
+      "Salt lake · East": [605, 546, 0, 21, "sea"], "Ten years later": [168, 644, 0, 25, "warning"],
       "The buried books": [581, 690, 0, 21, "plain"], "Rightmost tunnel": [373, 852, 0, 20, "plain"],
       "III · Hoffman’s Books": [1044, 61, 0, 29, "region"],
       "Workshop": [1242, 115, 0, 20, "plain"], "1 · Unseen": [887, 408, 0, 19, "warning"],
@@ -170,8 +203,7 @@ function land() {
       "Anne": [1006, 662, 0, 22, "plain"], "Reflection": [1104, 841, 0, 23, "sea"],
       "Schmidt leaves": [875, 893, 0, 24, "warning"],
     },
-    regions: { "The chamber": panel(0, 0, divide, 417), Arthran: panel(0, 417, divide, 960),
-      "Hoffman’s Books": panel(divide, 0, 1400, 960) },
+    regions: { "The chamber": room, Arthran: site, "Hoffman’s Books": store },
   };
   const passages = [
     { from: "Wall", to: "North door", via: [[250, 241]] },
@@ -228,9 +260,15 @@ function land() {
   return {
     ...view("", "What the shelves hide",
       "Three separate sketches. Evar looks down the corridor. Celcha looks through a breach. At Hoffman’s Books the shelves bend out of sight. The open books mark the two sounds in order. Follow the dots from Anne to the glass and back to Yute. The red arrow at the door belongs to Schmidt.",
-      { chart: "land", survey: true, climate: "none", cartouche: [191, 52], compass: [437, 93], panels: { x: [divide] } }, routes),
-    scene: group(chamber(anchors), excavation(anchors), hoffman(anchors), line([[25, 417], [706, 417]], 2.3)),
-    land: { coast: [box(0, 0, divide, 960), box(divide, 0, 1400 - divide, 960)] },
+      { chart: "land", survey: true, climate: "none", cartouche: [196, 55], compass: [441, 99], panels: { x: [divide] } }, routes),
+    scene: group(frame(room, "#f1e2bd"), frame(site), frame(store, "#f3e8cd"),
+      chamber(anchors), excavation(anchors), hoffman(anchors)),
+    // II, chapter 1, Celcha crests the rise. These traces describe the
+    // westward view in section, without assigning the tunnels a bearing.
+    land: {
+      ridges: [[[64, 583], [102, 554], [138, 542], [175, 568], [207, 557], [239, 583]]],
+      hills: [[[257, 583], [293, 571], rise, [365, 575], [397, 579]]],
+    },
     anchors, places, passages,
   };
 }
