@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 397 have something drawn for them in the library: 309 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 297 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 398 have something drawn for them in the library: 310 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 296 are research notes in this repository and have no page in the reader.
 
 <!-- /guide -->
 
@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **93 literary and screen collections** contain **267 sheets** with 1,717 named regions and zones. Explore the 112 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 69 analytical diagrams](docs/representations.md).
+The **94 literary and screen collections** contain **268 sheets** with 1,725 named regions and zones. Explore the 113 geographical sheets below, the [58 timelines](docs/chronology.md), or the [28 genealogies and 69 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **356 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 760 local records, including 427 geographical selections, 300 timeline selections, 28 genealogy guides and 5 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **357 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 761 local records, including 428 geographical selections, 300 timeline selections, 28 genealogy guides and 5 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -182,7 +182,8 @@ The atlas sheets contain **356 distinct selections** across books, parts, season
 | [Popol Vuh · Over Our Heads](data/xibalba/map.json) | Elevation | 1 | 6 | 5 | 2 | 0 | 36 |
 | [The Tale of the Heike · A Capital beneath the Waves](data/heike/map.json) | Land | 1 | 6 | 20 | 0 | 0 | 81 |
 | [Return of the Obra Dinn · The Obra Dinn](data/obra-dinn/map.json) | Elevation | 1 | 10 | 14 | 0 | 0 | 75 |
-| **Total** |  | **427** | **1,014** | **8,847** | **1,558** | **1,877** | **29,919** |
+| [Rashomon · Four Clearings](data/rashomon/map.json) | Elevation | 1 | 8 | 6 | 0 | 0 | 45 |
+| **Total** |  | **428** | **1,022** | **8,853** | **1,558** | **1,877** | **29,964** |
 
 <!-- /guide -->
 

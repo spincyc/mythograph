@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 397 have something drawn for them in the library: 309 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 297 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 398 have something drawn for them in the library: 310 on atlas sheets, 8 in figures made for them, 7 in studies and 73 in the Bible reader. The other 296 are research notes. They are in this repository and not in the library.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -394,7 +394,7 @@ A dash under **Basis** means that the reading rests on the work itself or a clos
 | Lost · Season 6 | Jeffrey Lieber, J. J. Abrams and Damon Lindelof | — | — | [Record](../data/works/media.json#L89) · [Evidence](readings/media.md#reading-423) · [Data](../data/plates/media.json) |
 | Return of the Obra Dinn | Lucas Pope | [Atlas](https://spincyc.github.io/mythograph/#work/return-of-the-obra-dinn) | — | [Record](../data/works/media.json#L107) · [Evidence](readings/media.md#reading-424) · [Data](../data/plates/media.json) |
 | Outer Wilds | Mobius Digital | — | — | [Record](../data/works/media.json#L124) · [Evidence](readings/media.md#reading-425) · [Data](../data/plates/media.json) |
-| Rashomon | Akira Kurosawa and Shinobu Hashimoto | — | — | [Record](../data/works/media.json#L142) · [Evidence](readings/media.md#reading-426) · [Data](../data/plates/media.json) |
+| Rashomon | Akira Kurosawa and Shinobu Hashimoto | [Atlas](https://spincyc.github.io/mythograph/#work/rashomon) | — | [Record](../data/works/media.json#L142) · [Evidence](readings/media.md#reading-426) · [Data](../data/plates/media.json) |
 | The Wire · Season 1 | David Simon | [Figure](https://spincyc.github.io/mythograph/#work/the-wire-season-1) | — | [Record](../data/works/media.json#L159) · [Evidence](readings/media.md#reading-427) · [Data](../data/plates/media.json) · [Figure](../data/figures/the-wire.json) |
 | The Wire · Season 2 | David Simon | [Figure](https://spincyc.github.io/mythograph/#work/the-wire-season-2) | — | [Record](../data/works/media.json#L177) · [Evidence](readings/media.md#reading-428) · [Data](../data/plates/media.json) · [Figure](../data/figures/the-wire.json) |
 | The Wire · Season 3 | David Simon | [Figure](https://spincyc.github.io/mythograph/#work/the-wire-season-3) | — | [Record](../data/works/media.json#L194) · [Evidence](readings/media.md#reading-429) · [Data](../data/plates/media.json) · [Figure](../data/figures/the-wire.json) |

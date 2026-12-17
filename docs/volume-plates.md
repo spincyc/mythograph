@@ -56,6 +56,7 @@ A [companion sheet](maps.md#one-map) belongs to a group of works, outside the re
 * [The Line](../data/anna-karenina/map.json) opens Anna Karenina’s night train between Moscow and Petersburg, with the rooms of the two cities above the rails and Levin’s mowers below.
 * [The roads of 1812](../data/war-and-peace-roads/map.json) follows the families of *War and Peace* along the roads the two armies take, with larger views of Moscow and Borodino and a map of the 1805 campaign. Rivers and coast from [Natural Earth](https://www.naturalearthdata.com/), towns and landmarks from [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 * [Ladders and cells](../data/red-and-black/map.json) sets Julien’s climbs in *The Red and the Black* on one scale, from the low shutter at Verrières to the prison room up 180 steps.
+* [Four Clearings](../data/rashomon/map.json) follows the dagger through four accounts of a death in *Rashomon* and the woodcutter out of the rain with the baby.
 
 ## Research data
 
