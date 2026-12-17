@@ -27,6 +27,7 @@ const companions = (data) => ({
 const { cli } = require("./cli");
 const { esc } = require("../atlas/render/base");
 const map = require("../atlas/cartography");
+const elevation = require("../atlas/render/elevation");
 const { otherNames } = require("../atlas/render/genealogy");
 const { getReliefAsset } = require("../engine/relief");
 const { fontFiles, fontsCSS } = require("../engine/assets");
@@ -653,6 +654,13 @@ function previewBox(world) {
 // the most line work. The library loads plates only as they come into view.
 const plateBudget = { land: 48, genealogy: 96, timeline: 96, diagram: 224, stars: 224, elevation: 320 };
 
+// An illustrated map includes the cutaway drawing layer as well as terrain.
+function plateLimit(world) {
+  const { chart = "land", structures, lines } = world.geography || {};
+  const illustrated = chart === "land" && (structures?.length || lines?.length);
+  return (illustrated ? 128 : plateBudget[chart]) * 1024;
+}
+
 // The style a sheet opens in.
 const plateStyle = (world) => world.geography?.preferDark && world.styles.relief ? "relief" : Object.keys(world.styles)[0];
 
@@ -1001,6 +1009,35 @@ function renderLand(world, [vx, vy, vw, vh]) {
   if (seaLanes.length) {
     const sld = seaLanes.map((rd) => smoothPath(simplifyLine(rd.points, eps * 1.3), false)).join("");
     body += `<path d="${sld}" fill="none" stroke="${esc(c.water || "#224a59")}" stroke-width="${sw(0.8)}" stroke-dasharray="${sw(2.5)} ${sw(3)}" opacity=".44"/>`;
+  }
+
+  // Keep the illustration’s outlines, including narrow streets and ribbons.
+  const scene = world.geography;
+  if (scene?.structures?.length || scene?.lines?.length) {
+    const palette = elevation.landPalette(c);
+    const visible = s => (s.minZoom ?? 1) <= 1.35 && ptsInBox(s.points, bx0, by0, bx1, by1);
+    for (const s of scene.structures || []) {
+      if (!visible(s)) continue;
+      const style = elevation.structureStyle(palette, s.kind, s.tint);
+      const d = pathFrom(s.points, true);
+      body += `<path d="${d}" fill="${esc(style.fill)}" stroke="${esc(style.stroke)}" stroke-width="${style.width}"/>`;
+    }
+    // Many adjacent pen strokes share the same ink and width.
+    let last, paths = "";
+    for (const l of scene.lines || []) {
+      if (!visible(l)) continue;
+      const d = pathFrom(l.points, false);
+      const color = l.kind === "canal" ? palette.water : palette.pen;
+      const dash = l.kind === "guide" || l.kind === "cable" ? ' stroke-dasharray="4 3"' : "";
+      const paint = `fill="none" stroke="${esc(color)}" stroke-width="${l.weight ?? 1.2}"${dash}`;
+      if (last && last !== paint) {
+        body += `<path d="${paths}" ${last}/>`;
+        paths = "";
+      }
+      paths += d;
+      last = paint;
+    }
+    if (paths) body += `<path d="${paths}" ${last}/>`;
   }
 
   // Warm parchment vignette polish
@@ -1723,6 +1760,7 @@ module.exports = {
   build,
   renderThumbSVG,
   plateBudget,
+  plateLimit,
   plateStyle,
   buildCompactSearch,
   minifyCSS,

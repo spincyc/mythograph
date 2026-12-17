@@ -8,7 +8,7 @@
 // whether a sheet is true to its book or good to look at.
 const { parseArgs } = require("node:util");
 const { compile } = require("./data");
-const { renderThumbSVG, plateBudget, plateStyle } = require("./build");
+const { renderThumbSVG, plateLimit, plateStyle } = require("./build");
 const { typeWidth } = require("./type");
 const map = require("../atlas/cartography");
 const diagram = require("../atlas/render/diagram");
@@ -644,7 +644,7 @@ function review(source) {
   reviewCards(cards, add);
   reviewLines(world, plate, drawn, cards, add);
   reviewSpace(world, drawn, add);
-  const bytes = Buffer.byteLength(renderThumbSVG(world)), limit = plateBudget[world.geography.chart] * 1024;
+  const bytes = Buffer.byteLength(renderThumbSVG(world)), limit = plateLimit(world);
   if (bytes >= limit) add("must", "Plate too large", `the library plate takes ${bytes.toLocaleString("en")} bytes of ${limit.toLocaleString("en")}`,
     "Use fewer objects and simpler outlines.");
   reviewContent(world, plate, add);

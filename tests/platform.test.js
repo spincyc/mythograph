@@ -5,7 +5,7 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { compile, library } = require("../tools/data");
 const { plan, sheets } = require("../tools/export");
-const { renderHTML, renderThumbSVG, plateBudget, buildSite } = require("../tools/build");
+const { renderHTML, renderThumbSVG, plateBudget, plateLimit, buildSite } = require("../tools/build");
 const journeys = require("../atlas/journeys");
 const map = require("../atlas/cartography");
 
@@ -64,7 +64,7 @@ test("shape and data omissions compile to a complete offline map with no raster 
 
 test("every library plate is complete, repeatable and within the budget for its kind", (t) => {
   const { worlds } = compile();
-  assert.equal(worlds.length, 238);
+  assert.equal(worlds.length, 239);
   const largest = {};
   for (const world of worlds) {
     const svg = renderThumbSVG(world);
@@ -76,7 +76,7 @@ test("every library plate is complete, repeatable and within the budget for its 
     const bytes = Buffer.byteLength(svg, "utf8");
     const { chart } = world.geography;
     if (!(largest[chart]?.bytes > bytes)) largest[chart] = { id: world.id, bytes };
-    assert.ok(bytes < plateBudget[chart] * 1024, `${world.id} plate takes ${bytes} bytes`);
+    assert.ok(bytes < plateLimit(world), `${world.id} plate takes ${bytes} bytes`);
     assert.equal(renderThumbSVG(world), svg, `${world.id} thumbnail is deterministic`);
   }
   t.diagnostic("Largest plates: " + JSON.stringify(largest));
@@ -1490,7 +1490,7 @@ test("Genealogy v2 and Timeline v2 production quality gates across all 18 geneal
 
 test("the library keeps one entry for a collection and the reader exposes chart-aware display, navigation & companion hooks", (t) => {
   const collection = JSON.parse(fs.readFileSync(path.join(root, "data/collection.json"), "utf8"));
-  assert.equal(collection.maps.length, 238, "collection.json ships 228 sheets across 58 collections and 10 companion sheets");
+  assert.equal(collection.maps.length, 239, "collection.json ships 228 sheets across 58 collections and 11 companion sheets");
 
   const { dir } = fixture(t);
   const model = library({

@@ -123,7 +123,7 @@ Write people row by row, oldest first. Within a row they stand in the order writ
 
 ## Limits and traps
 
-- The library's tests fail a plate over its limit: 48 KB for a land map, 96 for a tree or timeline, 224 for a diagram or star chart, 320 for an elevation. `finish` prints the weight. A dressed person costs about 3 KB, a plain one under half a KB, a rank of a crowd about 1 KB. Save weight with crowds, plain figures or `minZoom` on small lines.
+- The library allows 48 KiB for a land map, 128 KiB for a land map with structures or drawn lines, 96 KiB for a tree or timeline, 224 KiB for a diagram or star chart and 320 KiB for an elevation. `finish` prints the weight. A dressed person costs about 3 KB, a plain one under half a KB, a rank of a crowd about 1 KB. Save weight with crowds, plain figures or `minZoom` on small lines.
 - Land maps clip roads to the land. A frame or scale bar drawn as roads over the sea does not show. Use `geography.panels` for frames and `geography.scale` for the one scale bar, which sits in the cartouche.
 - `geography.panels` lines run the full height or width of the sheet, and the coast is cut to each panel.
 - `survey: true` gives a land map straight coasts and civic marks, but the library then calls it a city map. Leave it out for a map of countries.

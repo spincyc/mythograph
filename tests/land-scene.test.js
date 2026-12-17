@@ -13,7 +13,7 @@ function map(scene) {
   const coast = [[[0, 0], [80, 0], [80, 110], [0, 110]]];
   return {
     ...geometry({ geography: { chart: "land", survey: true, ...scene }, land: { coast }, places: {} }, "bridge"),
-    name: "Bridge", title: "Bridge", author: "Test", assets: {}, styles,
+    id: "bridge", name: "Bridge", title: "Bridge", author: "Test", assets: {}, styles,
   };
 }
 
@@ -40,4 +40,14 @@ test("a drawn bridge spans the bank, takes the map style and hides with terrain"
   const svg = plate({ ...pier, styles: { custom } }, "custom").ground;
   assert.match(svg, /fill="#133573"/);
   assert.doesNotMatch(svg, /undefined|NaN/);
+});
+
+test("land illustrations in the library show the span and omit the zoomed detail", () => {
+  const { renderThumbSVG, plateLimit } = require("../tools/build");
+  const svg = renderThumbSVG(map(bridge));
+  assert.match(svg, /fill="#dd3344"/);
+  assert.doesNotMatch(svg, /M13[ ,]44|url\(#hatchBrick\)|undefined|NaN/);
+  assert.equal(plateLimit(map({})), 48 * 1024);
+  assert.equal(plateLimit(map(bridge)), 128 * 1024);
+  assert.ok(Buffer.byteLength(svg) < plateLimit(map(bridge)));
 });

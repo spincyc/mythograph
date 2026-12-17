@@ -122,7 +122,8 @@ function volumePlates(worlds) {
       expect(aid.paths.length || (root.companion && !maps.length), id, "empty map index");
       // The work page has to say what the map leaves out or only estimates.
       if (root.companion) {
-        const limits = root.books.filter(b => !book || b.title === book).map(b => b.limits).filter(Boolean);
+        const limits = companions.flatMap(w => w.books).filter(b => !book || b.title === book)
+          .map(b => b.limits).filter(Boolean);
         if (limits.length) aid.limit += " " + [...new Set(limits)].join(" ");
       }
     }

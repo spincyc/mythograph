@@ -64,9 +64,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **68 literary and screen collections** contain **238 sheets** with 1,571 named regions and zones. Explore the 87 geographical sheets below, the [58 timelines](docs/chronology.md), or the [27 genealogies and 66 analytical diagrams](docs/representations.md).
+The **68 literary and screen collections** contain **239 sheets** with 1,576 named regions and zones. Explore the 88 geographical sheets below, the [58 timelines](docs/chronology.md), or the [27 genealogies and 66 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **326 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 717 local records, including 389 geographical selections, 300 timeline selections, 27 genealogy guides and 1 diagram selection. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **326 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 726 local records, including 398 geographical selections, 300 timeline selections, 27 genealogy guides and 1 diagram selection. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -152,12 +152,13 @@ The atlas sheets contain **326 distinct selections** across books, parts, season
 | [The Chronicles of Narnia · The Narnian World](data/narnia/map.json) | Land | 7 | 6 | 64 | 14 | 2 | 213 |
 | [Táin Bó Cúailnge · The Cattle-Raid of Cooley](data/tain/map.json) | Land | 1 | 4 | 12 | 7 | 0 | 51 |
 | [Treasure Island · Flint’s Island](data/treasure-island/map.json) | Land | 1 | 4 | 9 | 3 | 0 | 42 |
-| [Sherlock Holmes · Sherlock Holmes’s London](data/sherlock-holmes/map.json) | Urban Survey | 9 | 4 | 54 | 15 | 0 | 177 |
+| [Sherlock Holmes · Sherlock Holmes’s London](data/sherlock-holmes/map.json) | Urban Survey | 9 | 5 | 54 | 15 | 0 | 180 |
 | [Jane Eyre · Five Houses](data/jane-eyre/map.json) | Elevation | 1 | 6 | 5 | 0 | 0 | 36 |
 | [The Moonstone · The Night of the Birthday](data/the-moonstone/map.json) | Elevation | 1 | 7 | 7 | 0 | 0 | 45 |
 | [Pride and Prejudice · Longbourn to Pemberley](data/pride-and-prejudice/map.json) | Land (3-Panel) | 1 | 5 | 8 | 0 | 0 | 42 |
 | [A Tale of Two Cities · Two Cities](data/two-cities/map.json) | Urban Survey | 3 | 5 | 17 | 0 | 0 | 69 |
-| **Total** |  | **389** | **879** | **8,633** | **1,549** | **1,873** | **28,797** |
+| [Sherlock Holmes · 221B and Camden House](data/baker-street/map.json) | Elevation | 9 | 4 | 17 | 0 | 4 | 66 |
+| **Total** |  | **398** | **884** | **8,650** | **1,549** | **1,877** | **28,866** |
 
 <!-- /guide -->
 

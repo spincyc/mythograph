@@ -16,12 +16,16 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
   assert.deepEqual(companions.map(w => w.id), [
     "narnia", "tain", "treasure-island", "sherlock-holmes",
     "jane-eyre", "the-moonstone", "woman-in-white", "pride-and-prejudice",
-    "two-cities", "middlemarch",
+    "two-cities", "middlemarch", "baker-street",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {
     assert.ok(!roots.has(w.title), w.id);
-    const members = works.entries.filter(e => e.sheet === w.id);
+    // A second view of the same volumes shares the primary sheet’s title.
+    const views = companions.filter(s => s.title === w.title);
+    assert.ok(views.every(s => s.companion === w.companion), w.id);
+    const members = works.entries.filter(e => views.some(s => e.sheet === s.id));
+    assert.ok(members.length, w.id);
     assert.ok(members.every(e => e.group === w.companion && !e.atlas && e.marks.length), w.id);
     if (members.length === 1 && members[0].book === undefined) {
       assert.ok(w.books.length > 1 && w.books.every(b => b.unit === "part"), w.id);
@@ -126,11 +130,28 @@ test("the raid runs from Connacht to Cooley and back over real ground", () => {
   assert.ok(home.includes("Cruachan") && x(out.at(-1)) > x(out[0]) + 300);
 });
 
+test("each Holmes work opens both views and gives the limits of each", () => {
+  const { records } = packWorks(works, { worlds }).sections.britain;
+  const views = companions.filter(w => w.companion === "sherlock-holmes");
+  assert.deepEqual(views.map(w => w.id), ["sherlock-holmes", "baker-street"]);
+  const cases = Object.values(records).filter(r => r.sheet === views[0].id);
+  assert.equal(cases.length, 9);
+  for (const { book, aid } of cases) {
+    assert.deepEqual(aid.sheets, views.map(w => [w.id, w.name]));
+    for (const w of views) {
+      const volume = w.books.find(b => b.title === book);
+      assert.ok(volume.limits && aid.limit.includes(volume.limits), book);
+    }
+  }
+});
+
 test("Holmes’s London is to scale, and its launches stay on the river", () => {
   const { w, at } = companion("sherlock-holmes");
-  const miles = (a, b) => Math.hypot(at(a)[0] - at(b)[0], at(a)[1] - at(b)[1]) / w.geography.scale.width * 2;
+  const { width, label } = w.geography.scale;
+  assert.equal(label, "1 mile");
+  const miles = (a, b) => Math.hypot(at(a)[0] - at(b)[0], at(a)[1] - at(b)[1]) / width;
   // Straight-line miles between places that still stand.
-  for (const [a, b, d] of [["Charing Cross", "Woolwich", 8.46], ["Paddington Station", "London Bridge Station", 3.92],
+  for (const [a, b, d] of [["Charing Cross", "Paddington Station", 2.35], ["Paddington Station", "London Bridge Station", 4.05],
     ["Victoria Station", "Euston Station", 2.33], ["Clapham Junction", "Aldgate Station", 5.36]]) {
     assert.ok(Math.abs(miles(a, b) - d) < .12, `${a} to ${b} is ${miles(a, b).toFixed(2)} miles`);
   }
