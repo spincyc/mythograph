@@ -9,6 +9,18 @@ const { validatePlate } = require("../engine/plates");
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const json = v => JSON.stringify(v, null, 2) + "\n";
 
+const blockedDomains = ["supersummary.com", "litcharts.com", "sparknotes.com", "shmoop.com",
+  "gradesaver.com", "en.wikipedia.org", "reddit.com"];
+function checkCitation(url) {
+  const { hostname, pathname } = new URL(url);
+  const host = hostname.replace(/\.$/, "");
+  const matches = domain => host === domain || host.endsWith("." + domain);
+  // Goodreads also hosts primary sources, including authors’ own blog posts.
+  if (blockedDomains.some(matches) ||
+      (matches("goodreads.com") && /\/book\/show(?:\/|$)/i.test(decodeURIComponent(pathname))))
+    throw Error("Blocked citation " + url);
+}
+
 // Plate tables use one physical line per event, stop or relation.
 function plateText(data) {
   const rows = new Map();
@@ -58,12 +70,18 @@ function merge(root, patches) {
           throw Error("Missing research for " + id);
         validatePlate(evidence, id);
       }
+      if (patch.field?.[2] && patch.field[2] !== row.field?.[2]) checkCitation(patch.field[2]);
       Object.assign(row, patch);
       if (row.basis === "direct") delete row.basis;
       if (row.sheet && (row.basis || !slug.test(row.sheet) || load("data/" + row.sheet + "/map.json").companion !== group))
         throw Error("Invalid companion for " + id);
     }
-    for (const id of Object.keys(plates).sort()) load(file.replace("/works/", "/plates/"))[id] = plates[id];
+    for (const id of Object.keys(plates).sort()) {
+      const table = load(file.replace("/works/", "/plates/"));
+      const existing = new Set(table[id]?.sources?.map(source => source[1]));
+      for (const [, url] of plates[id].sources || []) if (url && !existing.has(url)) checkCitation(url);
+      table[id] = plates[id];
+    }
     for (const id of [...maps].sort()) {
       if (!slug.test(id)) throw Error("Invalid sheet " + id);
       const ref = id + "/map.json";
@@ -100,7 +118,10 @@ function merge(root, patches) {
       const list = load("data/citations.json");
       const old = list.find(r => r.url === c.url);
       if (old && !same(old, c)) throw Error("Conflicting citation " + c.url);
-      if (!old) list.push(c);
+      if (!old) {
+        checkCitation(c.url);
+        list.push(c);
+      }
     }
   }
   for (const [file, { data, source }] of files) {

@@ -28,6 +28,20 @@ test("group assignments cover the register and all views exactly once", () => {
   }
 });
 
+test("new citations, plate sources and work links exclude study guides but admit author posts", () => {
+  const root = path.resolve(__dirname, "..");
+  const submit = url => merge(root, [{ group: "mahabharata", citations: [{ url, type: "primary", label: "Source" }] }]);
+  for (const site of ["www.SuperSummary.com.", "litcharts.com", "www.sparknotes.com", "shmoop.com",
+    "gradesaver.com", "en.wikipedia.org", "old.reddit.com", "goodreads.com/book/show", "www.goodreads.com/en/book/show"])
+    assert.throws(() => submit("https://" + site + "/example"), /Blocked citation/);
+  for (const url of ["https://www.goodreads.com/author_blog_posts/123", "https://notreddit.com/?ref=reddit.com"])
+    assert.ok(submit(url).has("data/citations.json"));
+  const url = "https://www.litcharts.com/example";
+  for (const edits of [{ works: { mahabharata: { field: ["Study", "Notes", url] } } },
+    { plates: { mahabharata: { sources: [["Notes", url]] } } }])
+    assert.throws(() => merge(root, [{ group: "mahabharata", ...edits }]), /Blocked citation/);
+});
+
 test("a wave merges companion addresses in stable order and rejects cross-group writes", t => {
   const scratch = path.resolve(__dirname, "../.scratch");
   fs.mkdirSync(scratch, { recursive: true });
