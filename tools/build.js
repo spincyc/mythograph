@@ -2,7 +2,7 @@
 // multi-asset static site (--site DIR) for fast web deployment (e.g. GitHub Pages).
 // No current time, absolute paths, or filesystem discovery enters generated outputs.
 const { execFileSync } = require("node:child_process");
-const { createHash } = require("node:crypto");
+const { createHash, randomUUID } = require("node:crypto");
 const fs = require("node:fs");
 const { gzipSync } = require("node:zlib");
 const path = require("node:path");
@@ -1562,6 +1562,42 @@ function siteJSON(record, options, fields) {
   return JSON.stringify(publicFields);
 }
 
+function writeCacheFile(file, bytes) {
+  // Parallel sheet jobs can share a master. Publish only complete files.
+  const tmp = file + "." + randomUUID() + ".tmp";
+  try {
+    fs.writeFileSync(tmp, bytes);
+    fs.renameSync(tmp, file);
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
+}
+
+let encoderBytes;
+function packedRelief(source, options) {
+  const script = path.join(__dirname, "site-relief.py");
+  encoderBytes ??= fs.readFileSync(script);
+  const key = createHash("sha256").update(source).update(encoderBytes).digest("hex");
+  const cache = options.siteReliefCacheDir ?? path.join(__dirname, "../.scratch/site-relief-cache");
+  const file = path.join(cache, key + ".webp");
+  const digest = bytes => createHash("sha256").update(bytes).digest("hex");
+  try {
+    const bytes = fs.readFileSync(file);
+    if (digest(bytes) === fs.readFileSync(file + ".sha256", "utf8").trim()) return bytes;
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+
+  // Always encode from the verified print master. The encoder returns the
+  // original bytes when re-encoding would save no space.
+  const packed = execFileSync(options.python || process.env.PYTHON || "python3", [script],
+    { input: source, maxBuffer: 32 * 1024 * 1024 });
+  fs.mkdirSync(cache, { recursive: true });
+  writeCacheFile(file, packed);
+  writeCacheFile(file + ".sha256", digest(packed) + "\n");
+  return packed;
+}
+
 function writeSheet(w, dir, defaults, options = {}) {
   const vectorOnly = Boolean(options.vectorOnly || options.reliefTier === "none");
   const customLayout = w.layout && JSON.stringify(w.layout) !== defaults.layout;
@@ -1592,12 +1628,7 @@ function writeSheet(w, dir, defaults, options = {}) {
         if (hdAsset && hdAsset.ext === "webp") {
           const hdFile = `relief-hd/${w.id}.webp`;
           fs.mkdirSync(path.join(dir, "relief-hd"), { recursive: true });
-          // Only the hosted zoom layer needs a tighter byte budget. Use the
-          // verified print master each time to avoid accumulating losses.
-          const hdBytes = options.pack
-            ? execFileSync(options.python || process.env.PYTHON || "python3", [path.join(__dirname, "site-relief.py")],
-              { input: hdAsset.bytes, maxBuffer: 32 * 1024 * 1024 })
-            : hdAsset.bytes;
+          const hdBytes = options.pack ? packedRelief(hdAsset.bytes, options) : hdAsset.bytes;
           fs.writeFileSync(path.join(dir, hdFile), hdBytes);
           reliefHdUrl = hdFile;
         }
