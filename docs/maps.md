@@ -51,7 +51,7 @@ The reader derives book controls, group filters, comparisons, the search index, 
 | `title`, `author`, `category` | Library card metadata. Title defaults to name. Category defaults to the engine setting. |
 | `preview` | Crop for the card thumbnail and style samples. Defaults to the entire grid. |
 | `layout` | An optional named framing profile. The default engine supplies `standard`, `dense` and `urban`. |
-| `companion` | For a sheet that illustrates one research group’s works, the group ID, such as `narnia`. Those works name the sheet and their volume with `sheet` and `book` in their records. The sheet needs no timeline and stays out of the reviewed collection register and the taxonomy. |
+| `companion` | For a sheet that illustrates one research group’s works, the group ID, such as `narnia`. Those works name the sheet and their volume with `sheet` and `book` in their records. When a single work occupies several volumes all marked `"unit": "part"`, omit `book` to open the whole work. The sheet needs no timeline and stays out of the reviewed collection register and the taxonomy. |
 | `anchors` | A dictionary of names to coordinate pairs |
 | `geography` | A chart description, or a path to a JSON document containing one |
 | `land`, `places` | An object, a JSON path, or an ordered array mixing both |

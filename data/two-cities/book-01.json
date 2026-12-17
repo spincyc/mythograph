@@ -1,0 +1,153 @@
+{
+  "title": "Recalled to Life",
+  "unit": "part",
+  "limits": "The Dover mail first appears on Shooter’s Hill. The approach from the bank is a guess. Lorry and Lucie describe the return crossing at the Old Bailey in Book II.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/98/pg98.txt", "https://www.romanticlondon.org/horwoods-plan/",
+    "https://www.gutenberg.org/cache/epub/36589/pg36589-images.html"
+  ],
+  "routes": [
+    {
+      "name": "Lorry, 1775",
+      "time": "I, 2–6 · II, 3",
+      "note": "Jarvis Lorry takes the mail to Dover on Tellson’s business. He and Lucie go to Paris to bring her father back to England.",
+      "refs": [0],
+      "stops": [
+        "Tellson’s Bank", "London Bridge", "Shooter’s Hill", "Dover", "Calais", "Paris", "Defarge’s wine-shop",
+        "Calais", "Dover"
+      ],
+      "visits": [
+        {
+          "id": "lorry/bank",
+          "place": "Tellson’s Bank",
+          "label": "A message from the bank",
+          "locator": "I, 2–3 · II, 1",
+          "note": "Jerry rides from Temple Bar after the Dover mail. The bank is Lorry’s employer and a possible starting point for his journey.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "lorry/bridge",
+          "place": "London Bridge",
+          "label": "The start of the road",
+          "locator": "I, 2 · Harper, The Road to Dover",
+          "note": "The mileage to Dover begins on the south side of London Bridge. Lorry’s crossing is a guess.",
+          "refs": [0, 2, 1]
+        },
+        {
+          "id": "lorry/hill",
+          "place": "Shooter’s Hill",
+          "label": "Recalled to life",
+          "locator": "I, 2",
+          "note": "Late in November 1775, the passengers trudge up Shooter’s Hill in the mud. Jerry catches up with a message and rides back with Lorry’s strange answer.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "lorry/inn",
+          "place": "Dover",
+          "label": "The Royal George",
+          "locator": "I, 4",
+          "note": "Lorry warms himself at the Royal George in Dover. He asks when the packet leaves for Calais.",
+          "refs": [0]
+        },
+        {
+          "id": "lorry/packet",
+          "place": "Calais",
+          "label": "The packet",
+          "locator": "I, 4 · II, 3",
+          "note": "Calais is the French port of the packet. Lorry will remember it for the passenger who joins them on the return crossing.",
+          "refs": [0]
+        },
+        {
+          "id": "lorry/paris",
+          "place": "Paris",
+          "label": "The doctor’s old servant",
+          "locator": "I, 4–5",
+          "note": "Lorry knows the doctor has come out of prison. His old servant Defarge has taken him in.",
+          "refs": [0]
+        },
+        {
+          "id": "lorry/wine",
+          "place": "Defarge’s wine-shop",
+          "label": "Wine in the street",
+          "locator": "I, 5",
+          "note": "A cask falls from a cart outside a wine-shop in Saint Antoine. People kneel to drink the wine from the stones. A tall joker dips his finger in the lees and writes BLOOD on the wall.",
+          "refs": [0]
+        },
+        {
+          "id": "lorry/passenger",
+          "place": "Calais",
+          "label": "Another passenger",
+          "locator": "I, 6 · II, 3",
+          "note": "At Calais a young man boards just after midnight. Lorry hardly speaks to him on the rough crossing.",
+          "refs": [0]
+        },
+        {
+          "id": "lorry/return",
+          "place": "Dover",
+          "label": "Back with the doctor",
+          "locator": "I, 6 · II, 3",
+          "note": "Three go home together. At Darnay’s trial Lorry recalls lying on a sofa almost all the way across.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Lucie",
+      "time": "I, 4–6",
+      "note": "Lucie thinks she has lost both parents. In Paris a man who has forgotten his own name recognises her mother’s hair.",
+      "refs": [0],
+      "stops": ["Dover", "Defarge’s wine-shop"],
+      "visits": [
+        {
+          "id": "lucie/father",
+          "place": "Dover",
+          "label": "A father still living",
+          "locator": "I, 4",
+          "note": "Lucie expects to hear about property in France. Lorry breaks the news that her father is alive.",
+          "refs": [0]
+        },
+        {
+          "id": "lucie/garret",
+          "place": "Defarge’s wine-shop",
+          "label": "At the shoemaker’s side",
+          "locator": "I, 5–6 · II, 6",
+          "note": "Stairs in the courtyard beside Defarge’s shop in Saint Antoine lead to a fifth-floor garret. Lucie kneels beside the shoemaker there and takes him in her arms.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Manette",
+      "time": "1757–1775 · I, 5–6 · III, 10",
+      "note": "The Evrémonde brothers summon the doctor to a house outside Paris. Eighteen years in the Bastille cost him his name. Only in Book III does his own account come to light.",
+      "refs": [0],
+      "stops": ["The isolated house", "The Bastille", "Defarge’s wine-shop"],
+      "visits": [
+        {
+          "id": "manette/summons",
+          "place": "The isolated house",
+          "label": "A call in December 1757",
+          "locator": "III, 10",
+          "note": "The brothers take Manette to a solitary house in the country. He puts the turn off the road about two-thirds of a league beyond the North Barrier.",
+          "refs": [0]
+        },
+        {
+          "id": "manette/cell",
+          "place": "The Bastille",
+          "label": "One Hundred and Five, North Tower",
+          "locator": "I, 6 · III, 10",
+          "note": "A second call takes Manette to the Bastille. Ten years into his captivity he hides his account of the brothers’ crimes behind a chimney stone.",
+          "refs": [0]
+        },
+        {
+          "id": "manette/shoes",
+          "place": "Defarge’s wine-shop",
+          "label": "Shoemaking",
+          "locator": "I, 5–6",
+          "note": "Defarge keeps the garret locked because freedom frightens his old master. The doctor answers to the number of his cell and goes on making shoes in Saint Antoine.",
+          "refs": [0]
+        }
+      ]
+    }
+  ]
+}

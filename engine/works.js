@@ -44,7 +44,9 @@ function work(row, where, worlds) {
     if (row.sheet !== undefined) {
       const sheet = worlds.get(row.sheet);
       expect(sheet?.companion === row.group && !row.basis, at, "no companion sheet " + row.sheet);
-      expect(sheet.books.filter(book => book.title === row.book).length === 1, at, "missing or ambiguous book");
+      // A work may occupy several parts, such as the five acts of a play.
+      const whole = row.book === undefined && sheet.books.length > 1 && sheet.books.every(b => b.unit === "part");
+      expect(whole || sheet.books.filter(book => book.title === row.book).length === 1, at, "missing or ambiguous book");
     } else expect(row.book === undefined, at, "book without a sheet");
     const marks = list(row.marks, at + ".marks", 2);
     unique(marks.map((mark, i) => {

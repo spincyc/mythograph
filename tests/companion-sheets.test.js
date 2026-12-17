@@ -16,13 +16,18 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
   assert.deepEqual(companions.map(w => w.id), [
     "narnia", "tain", "treasure-island", "sherlock-holmes",
     "jane-eyre", "the-moonstone", "woman-in-white", "pride-and-prejudice",
+    "two-cities",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {
     assert.ok(!roots.has(w.title), w.id);
     const members = works.entries.filter(e => e.sheet === w.id);
     assert.ok(members.every(e => e.group === w.companion && !e.atlas && e.marks.length), w.id);
-    assert.deepEqual(members.map(e => e.book).sort(), w.books.map(b => b.title).sort());
+    if (members.length === 1 && members[0].book === undefined) {
+      assert.ok(w.books.length > 1 && w.books.every(b => b.unit === "part"), w.id);
+    } else {
+      assert.deepEqual(members.map(e => e.book).sort(), w.books.map(b => b.title).sort(), w.id);
+    }
   }
 });
 
@@ -45,6 +50,18 @@ test("a sheet from another group, a missing volume and a volume without a sheet 
   assert.throws(() => work({ ...row, book: "The Dark Tower" }, "row", maps), /ambiguous book/);
   const { sheet: _, ...loose } = row;
   assert.throws(() => work(loose, "row", maps), /book without a sheet/);
+});
+
+test("one work can open all its parts together only when every volume is a part", () => {
+  const { subject, ...row } = works.entries.find(e => e.id === "a-tale-of-two-cities");
+  const maps = new Map(worlds.map(w => [w.id, w]));
+  const sheet = maps.get(row.sheet);
+  assert.equal(row.book, undefined);
+  const { records } = packWorks(works, { worlds }).sections[subject];
+  assert.deepEqual(new Set(tables(records[row.id].aid).paths.map(p => p.bi)), new Set([0, 1, 2]));
+  const books = sheet.books.map((book, i) => i ? book : { ...book, unit: "book" });
+  maps.set(sheet.id, { ...sheet, books });
+  assert.throws(() => work(row, "row", maps), /ambiguous book/);
 });
 
 // Only the order and direction of places come from the books. A redrawn coast
