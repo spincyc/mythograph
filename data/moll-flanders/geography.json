@@ -1,6 +1,6 @@
 {
   "chart": "land",
-  "note": "In Virginia Humphrey pays his mother. In Maryland James sees the silver and hears of a cousin. The two scenes imagine their gestures, clothes and tables (lines 11910–11953). The sum is the first year’s payment. The will includes the people working on the estate (11835–11843). The Maryland captions summarise lines 11668–11684. The lines at sea are schematic. Natural Earth supplies the modern shore and GeoNames (CC BY 4.0) the river mouths, bay and Maryland’s Eastern Shore.",
+  "note": "In Virginia Humphrey pays his mother. In Maryland James sees the silver and hears of a cousin. The two scenes imagine their gestures, clothes and tables (lines 11910–11953). The sum is the first year’s payment. The will includes the people working on the estate (11835–11843). The Maryland captions summarise lines 11668–11684. The lines at sea are schematic. Natural Earth supplies the modern shore and rivers. GeoNames (CC BY 4.0) locates the river mouths, bay and Maryland’s Eastern Shore. The symbols beneath the captions match the marks on the water.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/370/pg370.txt",
     "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
@@ -8,9 +8,11 @@
     "https://www.geonames.org/4366037/potomac-river.html",
     "https://www.geonames.org/4351177/chesapeake-bay.html",
     "https://www.geonames.org/4781051/rappahannock-river.html",
-    "https://www.geonames.org/12217082/eastern-shore.html"
+    "https://www.geonames.org/12217082/eastern-shore.html",
+    "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/"
   ],
   "climate": "none",
+  "survey": true,
   "compass": [803, 830],
   "cartouche": [200, 127],
   "panels": { "x": [930] },
@@ -25,15 +27,7 @@
       "kind": "interior",
       "tint": "#fbf2d7"
     },
-    {
-      "points": [
-        [435.5,836.6], [435.1,838.7], [433.9,840.5], [432.1,841.7], [430,842.1], [427.9,841.7], [426.1,840.5],
-        [424.9,838.7], [424.5,836.6], [424.9,834.5], [426.1,832.7], [427.9,831.5], [430,831.1], [432.1,831.5],
-        [433.9,832.7], [435.1,834.5]
-      ],
-      "kind": "interior",
-      "tint": "#814810"
-    },
+    { "points": [[437,836.6], [430,843.6], [423,836.6], [430,829.6]], "kind": "interior", "tint": "#814810" },
     {
       "points": [
         [486.6,521.5], [486.1,524.6], [484.7,527.4], [482.5,529.6], [479.7,531], [476.6,531.5], [473.5,531],
@@ -43,15 +37,7 @@
       "kind": "interior",
       "tint": "#fbf2d7"
     },
-    {
-      "points": [
-        [482.1,521.5], [481.7,523.6], [480.5,525.4], [478.7,526.6], [476.6,527], [474.5,526.6], [472.7,525.4],
-        [471.5,523.6], [471.1,521.5], [471.5,519.4], [472.7,517.6], [474.5,516.4], [476.6,516], [478.7,516.4],
-        [480.5,517.6], [481.7,519.4]
-      ],
-      "kind": "interior",
-      "tint": "#225978"
-    },
+    { "points": [[471.6,516.5], [481.6,516.5], [481.6,526.5], [471.6,526.5]], "kind": "interior", "tint": "#225978" },
     {
       "points": [
         [513.3,511.1], [512.8,514.2], [511.4,517], [509.2,519.2], [506.4,520.6], [503.3,521.1], [500.2,520.6],
@@ -79,15 +65,28 @@
       "kind": "interior",
       "tint": "#fbf2d7"
     },
+    { "points": [[463.5,674.7], [469.5,686.7], [457.5,686.7]], "kind": "interior", "tint": "#23614b" },
     {
       "points": [
-        [469,681.7], [468.6,683.8], [467.4,685.6], [465.6,686.8], [463.5,687.2], [461.4,686.8], [459.6,685.6],
-        [458.4,683.8], [458,681.7], [458.4,679.6], [459.6,677.8], [461.4,676.6], [463.5,676.2], [465.6,676.6],
-        [467.4,677.8], [468.6,679.6]
+        [722.5,221], [722.1,223.1], [720.9,224.9], [719.1,226.1], [717,226.5], [714.9,226.1], [713.1,224.9],
+        [711.9,223.1], [711.5,221], [711.9,218.9], [713.1,217.1], [714.9,215.9], [717,215.5], [719.1,215.9],
+        [720.9,217.1], [722.1,218.9]
       ],
       "kind": "interior",
-      "tint": "#23614b"
+      "tint": "#9e382a"
     },
+    {
+      "points": [
+        [747.5,336], [747.1,338.1], [745.9,339.9], [744.1,341.1], [742,341.5], [739.9,341.1], [738.1,339.9],
+        [736.9,338.1], [736.5,336], [736.9,333.9], [738.1,332.1], [739.9,330.9], [742,330.5], [744.1,330.9],
+        [745.9,332.1], [747.1,333.9]
+      ],
+      "kind": "interior",
+      "tint": "#9e382a"
+    },
+    { "points": [[101,378], [111,378], [111,388], [101,388]], "kind": "interior", "tint": "#225978" },
+    { "points": [[150,576], [156,588], [144,588]], "kind": "interior", "tint": "#23614b" },
+    { "points": [[192,729], [185,736], [178,729], [185,722]], "kind": "interior", "tint": "#814810" },
     { "points": [[931,13], [1388,13], [1388,947], [931,947]], "kind": "interior", "tint": "#f8edd4" },
     {
       "points": [[1271.7,166.6], [1247.5,181.8], [1227,188.4], [1228.9,195.1], [1251,189.4], [1276.7,175]],
@@ -537,6 +536,16 @@
     }
   ],
   "lines": [
+    { "points": [[705,221], [655,221]], "weight": 1 },
+    { "points": [[729,221], [779,221]], "weight": 1 },
+    { "points": [[730,336], [680,336]], "weight": 1 },
+    { "points": [[754,336], [804,336]], "weight": 1 },
+    { "points": [[94,383], [44,383]], "weight": 1 },
+    { "points": [[118,383], [168,383]], "weight": 1 },
+    { "points": [[138,583], [88,583]], "weight": 1 },
+    { "points": [[162,583], [212,583]], "weight": 1 },
+    { "points": [[173,729], [123,729]], "weight": 1 },
+    { "points": [[197,729], [247,729]], "weight": 1 },
     { "points": [[985,289], [1335,289]], "weight": 1.7 },
     { "points": [[1277.5,222.1], [1289.7,281.4]], "weight": 3, "minZoom": 1.5 },
     { "points": [[1269.5,222.1], [1267.8,281.4]], "weight": 3, "minZoom": 1.5 },

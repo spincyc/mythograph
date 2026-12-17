@@ -27,6 +27,20 @@ test("Moll brings James the silver before she identifies the steward as her son"
   checkRoute(loadReader(), telling, "#moll-flanders-timeline?event=son", "son");
 });
 
+test("Both inland reaches join the estuaries and stay clear of the payment scenes", () => {
+  const { coast, rivers } = bay.land;
+  const [divider] = bay.geography.panels.x;
+  assert.equal(bay.geography.survey, true, "Coastal smoothing closes the narrow York channel");
+  assert.equal(rivers.length, 2);
+  for (const course of rivers) {
+    assert.ok(course.length > 2);
+    const [x, y] = course.at(-1);
+    assert.ok(coast[0].some(([a, b]) => a === x && b === y));
+  }
+  assert.ok([...coast, ...rivers].flat().every(([x]) => x < divider));
+  assert.ok(bay.geography.sources.some(url => url.endsWith("/10m-rivers-lake-centerlines/")));
+});
+
 test("The unnamed landing leaves a gap and two distinct bay visits", () => {
   assert.deepEqual(route.stops, ["York River", "Potomac River", "Chesapeake Bay", "Rappahannock River", "Chesapeake Bay"]);
   assert.deepEqual(bay.passages.filter(p => p.break).map(p => [p.from, p.to]), [
