@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,121 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 7,228 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1391 connections, including 239 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1399 connections, including 242 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -127,7 +127,7 @@ The reader’s **Links** view lets you inspect 1391 connections, including 239 j
 | [River of Stars](#river-of-stars) | chronicle | 1 book | 107 | 16 |
 | [Robinson Crusoe](#robinson-crusoe) | chronicle | 1 book | 31 | 7 |
 | [The Song of Roland](#roland) | chronicle | 1 book | 38 | 6 |
-| [The Sarantine Mosaic](#sarantine-mosaic) | chronicle | 2 books | 24 | 4 |
+| [The Sarantine Mosaic](#sarantine-mosaic) | chronicle | 2 books | 131 | 12 |
 | [Seveneves](#seveneves) | chronicle | 1 book | 78 | 11 |
 | [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 30 | 10 |
 | [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 23 | 6 |
@@ -1322,13 +1322,13 @@ The breaks change the scale. Laisses 133–135 give overlapping accounts, leavin
 <a id="sarantine-mosaic"></a>
 ## [The Sarantine Mosaic](../data/sarantine-mosaic-timeline/geography.json)
 
-Each step marks a disclosure in the first chapter of one volume. Read across the break from Varena to Kerakek. Gisel speaks before Crispin reads. Shaski calls before Rustem steps back inside.
+A step marks a disclosure. The first volume opens as Apius dies. The second begins at Kerakek and returns to the winter in Sarantium. Roman numerals locate chapters within each volume.
 
-Count three passes through one gate. Only the middle crossing takes Rustem into the garden from the road.
+Count three passes through Rustem’s gate. Farther on, the action moves between the island, the Hippodrome and the tunnel during the same day. The break changes volumes.
 
-The steps carry no fixed duration. The apprentices report the deaths after Crispin decides. The order of the deaths and his choice remains open.
+Steps have no fixed duration. The apprentices report six deaths after Crispin decides, but the order of the deaths and his choice remains open. The investigation of the riot similarly separates an event from the spread of the news.
 
-[Source 1](<https://brightweavings.com/sailing/>) · [Source 2](<https://brightweavings.com/lord1/>)
+[Source 1](<https://brightweavings.com/sailing/>) · [Source 2](<https://brightweavings.com/lord1/>) · [Source 5](<Guy Gavriel Kay, Sailing to Sarantium (1998), Prologue and chapters I–V; checked against an unofficial English transcription>) · [Source 6](<Guy Gavriel Kay, Sailing to Sarantium (1998), chapters VI–X; checked against an unofficial English transcription and, for the close, an unofficial transcription of Дорога в Сарантий (trans. N. Ibragimova, 2004)>) · [Source 7](<Guy Gavriel Kay, Lord of Emperors (2000), chapters I–VIII; checked against an unofficial Russian transcription of Повелитель императоров (trans. N. Ibragimova, 2004)>) · [Source 8](<Guy Gavriel Kay, Lord of Emperors (2000), chapters IX–XVI and epilogue; checked against an unofficial Russian transcription of Повелитель императоров (trans. N. Ibragimova, 2004)>)
 
 <a id="seveneves"></a>
 ## [Seveneves](../data/seveneves-timeline/geography.json)

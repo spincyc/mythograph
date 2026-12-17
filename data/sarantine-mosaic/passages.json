@@ -3,29 +3,29 @@
     "from": "Varena palace",
     "to": "Crispin’s bed",
     "directed": true,
-    "break": "Chapter I leaves the palace and finds Crispin awake at home."
+    "break": "Crispin thinks back to Gisel’s reply when he is home again."
   },
   {
     "from": "Crispin’s bed",
     "to": "Memorial sanctuary",
     "directed": true,
-    "break": "Chapter I passes from private reflection to the meeting at sunrise."
+    "break": "The account resumes at the sunrise gathering."
   },
   {
     "from": "Memorial sanctuary",
     "to": "Sarantium",
     "directed": true,
-    "break": "Hoyle describes the long road east. The excerpt ends in Varena."
+    "break": "The next journeys expand the stages between the two domes."
   },
-  { "from": "Teaching room", "to": "Herb garden", "via": [[949,289], [935,403]] },
+  { "from": "Teaching room", "to": "Herb garden", "via": [[967,180], [929,278]] },
   {
     "from": "Herb garden",
     "to": "Dusty road",
     "directed": true,
     "via": [
-      [1094, 501],
+      [1089, 356],
       "gate",
-      [1215, 501]
+      [1210, 356]
     ]
   },
   {
@@ -33,9 +33,9 @@
     "to": "Herb garden",
     "directed": true,
     "via": [
-      [1216, 533],
+      [1211, 383],
       "gate",
-      [1090, 536]
+      [1090, 383]
     ]
   },
   {
@@ -44,14 +44,365 @@
     "directed": true,
     "via": [
       "gate",
-      [1289, 586],
-      [1325, 698]
+      [1279, 420],
+      [1325, 422]
     ]
   },
   {
     "from": "Uphill road",
     "to": "Sarantium",
     "directed": true,
-    "break": "Chapter I ends on the climb. Milicia picks up the journey at Sarantium."
+    "break": "The physician travels first under orders, then as a visiting scholar. Follow the fortress journey for his intermediate stops."
+  },
+  {
+    "from": "Palace",
+    "to": "Barracks",
+    "directed": true,
+    "break": "Chapels and workshops lie between the palace and the barracks."
+  },
+  {
+    "from": "Barracks",
+    "to": "Hippodrome",
+    "directed": true,
+    "break": "The troops leave the barracks for the arena."
+  },
+  {
+    "from": "Hippodrome",
+    "to": "Palace",
+    "directed": true,
+    "break": "The conversation follows the public decision across a change of scene."
+  },
+  { "from": "Posting inn", "to": "Ditch bridge", "via": [[223,802], [273,795]] },
+  { "from": "Ditch bridge", "to": "Aldwood", "via": [[275,740], [306,714]] },
+  { "from": "Ditch bridge", "to": "Road chapel", "via": [[277,790], [293,792]] },
+  { "from": "Road chapel", "to": "Night inn", "via": [[355,792], [377,801]] },
+  {
+    "from": "Night inn",
+    "to": "City inn",
+    "directed": true,
+    "break": "The road and the provincial officer’s paperwork intervene before the meal in the capital."
+  },
+  { "from": "Lauzen’s inn", "to": "Posting inn", "via": [[110,786], [153,799]] },
+  {
+    "from": "Night inn",
+    "to": "West gate",
+    "directed": true,
+    "break": "Paperwork and an escort take the place of a day-by-day itinerary."
+  },
+  {
+    "from": "West gate",
+    "to": "City inn",
+    "directed": true,
+    "break": "Carullus chooses an inn convenient to the races."
+  },
+  {
+    "from": "City inn",
+    "to": "Hippodrome",
+    "directed": true,
+    "break": "The market for tips comes before the races inside."
+  },
+  {
+    "from": "Zoticus’s farm",
+    "to": "Lauzen’s inn",
+    "directed": true,
+    "break": "The farm stands near Varena. A stretch of Batiara separates it from the border."
+  },
+  {
+    "from": "Road chapel",
+    "to": "West gate",
+    "directed": true,
+    "break": "The formal escort brings them through the country omitted between chapel and wall."
+  },
+  {
+    "from": "Palace",
+    "to": "Great portico",
+    "directed": true,
+    "break": "Crispin comes to the building at night. The clash happens outside the door below the platform."
+  },
+  {
+    "from": "Great portico",
+    "to": "Palace",
+    "directed": true,
+    "break": "The emperor receives the artist privately after the attack."
+  },
+  {
+    "from": "Palace",
+    "to": "Shirin’s house",
+    "directed": true,
+    "break": "A visit from Styliane during the night comes before the call on the dancer."
+  },
+  {
+    "from": "Shirin’s house",
+    "to": "High platform",
+    "directed": true,
+    "break": "The scene moves from a private visit to a public commission. Gisel’s escape and the return to the Aldwood intervene."
+  },
+  {
+    "from": "High platform",
+    "to": "Sarantium",
+    "directed": true,
+    "break": "The artist climbs down the long ladder to the marble floor."
+  },
+  {
+    "from": "Zoticus’s farm",
+    "to": "Varena palace",
+    "directed": true,
+    "break": "A palace messenger interrupts preparations to leave the farm."
+  },
+  {
+    "from": "Varena palace",
+    "to": "Mylasia",
+    "directed": true,
+    "break": "Gisel and the alchemist travel separately to the port."
+  },
+  {
+    "from": "Mylasia",
+    "to": "Megarium",
+    "directed": true,
+    "break": "Gisel continues by sea while Zoticus lands in Sauradia."
+  },
+  {
+    "from": "Megarium",
+    "to": "Aldwood",
+    "directed": true,
+    "break": "Fields and the edge of the forest intervene. His line into the grove cannot be surveyed."
+  },
+  {
+    "from": "Uphill road",
+    "to": "Fortress",
+    "directed": true,
+    "break": "The soldiers take Rustem from the road into the fortress."
+  },
+  {
+    "from": "Fortress",
+    "to": "Herb garden",
+    "directed": true,
+    "break": "The physician has gone between fortress and house while Shirvan recovers."
+  },
+  {
+    "from": "Herb garden",
+    "to": "Frontier",
+    "directed": true,
+    "break": "Their journey to the frontier is compressed."
+  },
+  { "from": "Frontier", "to": "Sarnica", "via": [[1118,669], [1069,678]] },
+  {
+    "from": "Sarnica",
+    "to": "Deapolis",
+    "directed": true,
+    "break": "The account passes from the northern road to the ferry."
+  },
+  {
+    "from": "Deapolis",
+    "to": "Harbour",
+    "directed": true,
+    "break": "The crossing goes by a wooded island and ends among crowded vessels."
+  },
+  {
+    "from": "Harbour",
+    "to": "Tavern lane",
+    "directed": true,
+    "break": "They enter a quiet uphill lane on the way to the forum."
+  },
+  {
+    "from": "Tavern lane",
+    "to": "High platform",
+    "directed": true,
+    "break": "The men leave the body in a chapel and run through the city."
+  },
+  {
+    "from": "High platform",
+    "to": "Shirin’s house",
+    "directed": true,
+    "break": "The wedding brings the travellers to the dancer’s house."
+  },
+  {
+    "from": "Memorial sanctuary",
+    "to": "Road chapel",
+    "directed": true,
+    "break": "The walk east includes a night outside within hearing of the forest."
+  },
+  {
+    "from": "Road chapel",
+    "to": "Tavern lane",
+    "directed": true,
+    "break": "His winter work finished, Pardos continues east in spring. The city scene resumes near the docks."
+  },
+  {
+    "from": "Shirin’s house",
+    "to": "The gallery",
+    "directed": true,
+    "break": "The view returns to the work site on the night of the assassination."
+  },
+  {
+    "from": "Shirin’s house",
+    "to": "Lodging",
+    "directed": true,
+    "break": "The two cross the city with the wounded man on foot."
+  },
+  {
+    "from": "Lodging",
+    "to": "Race tunnel",
+    "directed": true,
+    "break": "He has left the doctor’s care against advice."
+  },
+  { "from": "Race tunnel", "to": "Hippodrome", "via": [[719,752]] },
+  {
+    "from": "Hippodrome",
+    "to": "Blues’ camp",
+    "directed": true,
+    "break": "A litter was waiting after the race. The later scene finds the patient at the Blues’ camp."
+  },
+  {
+    "from": "High platform",
+    "to": "Open water",
+    "directed": true,
+    "break": "A litter and an imperial vessel bring the two from the sanctuary to sea."
+  },
+  { "from": "Open water", "to": "Prison island", "via": [[1086,853]] },
+  {
+    "from": "Open water",
+    "to": "Harbour",
+    "directed": true,
+    "break": "She returns among working boats. The imperial ship docks separately."
+  },
+  {
+    "from": "Harbour",
+    "to": "Lodging",
+    "directed": true,
+    "break": "The path from the public dock to the doctor’s room remains concealed."
+  },
+  {
+    "from": "Lodging",
+    "to": "Old chapel",
+    "directed": true,
+    "break": "The intervening year and the routes she took to Varena remain outside the scene."
+  },
+  {
+    "from": "Gisel’s house",
+    "to": "High platform",
+    "directed": true,
+    "break": "The recollection takes the reader back to the winter visit."
+  },
+  {
+    "from": "Shirin’s house",
+    "to": "Palace",
+    "directed": true,
+    "break": "Leontes and his wife bring her to Valerius and Alixana."
+  },
+  {
+    "from": "Palace",
+    "to": "Gisel’s house",
+    "directed": true,
+    "break": "The action moves forward from the wedding to the night of the murder."
+  },
+  {
+    "from": "Gisel’s house",
+    "to": "Sarantium",
+    "directed": true,
+    "break": "The route under curfew is seen from scattered windows."
+  },
+  {
+    "from": "Sarantium",
+    "to": "The gallery",
+    "directed": true,
+    "break": "The party walks under the scaffold to a side gallery."
+  },
+  {
+    "from": "The gallery",
+    "to": "Palace",
+    "directed": true,
+    "break": "The passage through the wall chapel leads into the precinct. The murder took place in a different tunnel."
+  },
+  {
+    "from": "Palace",
+    "to": "Hippodrome",
+    "directed": true,
+    "break": "The wedding and the ceremony before the people take place separately."
+  },
+  {
+    "from": "Lodging",
+    "to": "Bonosus’s house",
+    "directed": true,
+    "break": "The physician seeks out his host’s family in their own house."
+  },
+  {
+    "from": "Bonosus’s house",
+    "to": "Hippodrome",
+    "directed": true,
+    "break": "The guide goes ahead to make arrangements."
+  },
+  {
+    "from": "Hippodrome",
+    "to": "Lodging",
+    "directed": true,
+    "break": "Night brings the doctor home. The search and the arrival of Vinaszh follow."
+  },
+  {
+    "from": "Lodging",
+    "to": "Blues’ camp",
+    "directed": true,
+    "break": "A message sent through the steward secures a new place for the household."
+  },
+  {
+    "from": "Blues’ camp",
+    "to": "Esperana",
+    "directed": true,
+    "break": "A look forward skips the journey by sea and the dates of settlement."
+  },
+  {
+    "from": "Palace",
+    "to": "High platform",
+    "directed": true,
+    "break": "The visitors meet below the dome after the palace night."
+  },
+  {
+    "from": "High platform",
+    "to": "Blues’ camp",
+    "directed": true,
+    "break": "The artist visits the physician before leaving the city."
+  },
+  {
+    "from": "Blues’ camp",
+    "to": "Palace",
+    "directed": true,
+    "break": "Other farewells intervene before the audience with his former queen."
+  },
+  {
+    "from": "Palace",
+    "to": "Prison island",
+    "directed": true,
+    "break": "Gisel has arranged permission for a visitor carrying the token."
+  },
+  {
+    "from": "Prison island",
+    "to": "Harbour",
+    "directed": true,
+    "break": "The night visit ends before the morning departure."
+  },
+  {
+    "from": "Harbour",
+    "to": "Memorial sanctuary",
+    "directed": true,
+    "break": "The account cuts from the ship at sea to Martinian waiting near Varena."
+  },
+  {
+    "from": "Memorial sanctuary",
+    "to": "Old chapel",
+    "directed": true,
+    "break": "The two craftsmen walk into the older building to open the numbered locks."
+  },
+  { "from": "Palace", "to": "Palace tunnel", "via": [[792,645]] },
+  {
+    "from": "Palace",
+    "to": "Sarantium",
+    "directed": true,
+    "break": "The interview shifts to the floor under the dome."
+  },
+  {
+    "from": "Sarantium",
+    "to": "Hippodrome",
+    "directed": true,
+    "break": "The ceremony follows the palace wedding by a change of scene."
   }
 ]

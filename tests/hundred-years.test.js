@@ -66,6 +66,36 @@ test("One station square, two visits and a gap before the freight car", () => {
   }
 });
 
+test("The two pairs of twins and the named sons stay in their own branches", () => {
+  const { nodes, edges, unions } = kin.geography;
+  const children = (a, b) => unions.find(u => u.partners.includes(a) && u.partners.includes(b)).children;
+  assert.deepEqual(children("colonel", "remedios"), ["unborn"]);
+  assert.deepEqual(children("sofia", "arcadio"), ["beauty", "survivor", "grandfather"]);
+  const brothers = edges.filter(e => e.from === "seventeen" && e.kind === "bond").map(e => e.to);
+  assert.deepEqual(brothers.sort(), ["amador", "arcaya", "centeno", "serrador", "triste"]);
+  const generation = id => nodes.find(n => n.id === id).generation;
+  for (const id of brothers) assert.equal(generation(id), generation("seventeen"));
+});
+
+test("The family and town routes use all twenty chapters, including the pupil’s last reading", () => {
+  const chapters = require("../data/plates/travel.json")["one-hundred-years-of-solitude"].sources;
+  for (const w of [kin, town]) {
+    const { sources, routes } = w.books[0];
+    const read = routes.flatMap(r => r.visits.flatMap(v => v.refs.map(i => sources[i])));
+    assert.deepEqual(new Set(read), new Set(chapters.map(s => s[1])), w.id);
+  }
+  const visits = town.books[0].routes.flatMap(r => r.visits);
+  const reader = loadReader();
+  for (const [id, target] of [["ruins/books", "books"], ["ruins/phone", "telephone"],
+    ["ruins/friends", "gabriel"], ["ruins/records", "register"], ["last/read", "wind"]]) {
+    const visit = visits.find(v => v.id === id);
+    checkRoute(reader, board, visit.links[0].hash, target);
+    assert.equal(town.books[0].sources[visit.refs[0]], board.geography.sources[item(target).refs[0]]);
+  }
+  assert.match(item("telephone").note, /never saw the shooting/);
+  assert.equal(visits.at(-1).place, "Melquíades’s room");
+});
+
 test("All three Buendía views fit their plate budgets", () => {
   for (const w of [board, kin, town]) assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w), w.id);
 });

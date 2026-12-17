@@ -191,6 +191,14 @@ Kay’s [prologue](https://brightweavings.com/prologue-to-ysabel/) and [chapter 
 
 The [Anchor catalogue](https://www.penguinrandomhouse.com/books/565351/things-fall-apart-by-chinua-achebe/9780385474542/) identifies the edition. The [library excerpt](https://penguinrandomhouselibrary.com/book/?isbn=9780385474542) includes the opening of chapter 2. Readings through chapter 25 use unofficial, unlinked English transcriptions. The sources count individual chapters from the same edition. In chapter 5 Obiageli brings the first wife’s food from her mother’s hut. Chapter 19 calls her Ojiugo’s daughter. The chart shows her father and leaves the maternal link open.
 
+### One Hundred Years of Solitude
+
+The Macondo survey, family tree and reading board use the Spanish column of Miguel Garci-Gomez’s bilingual classroom transcription at Duke. It covers all twenty chapters and contains occasional typographical errors. Row numbers count from the first narrative row of each chapter. The text has not been collated against the typescript or an authenticated print edition. The [Harry Ransom Center’s account of the manuscript](https://sites.utexas.edu/ransomcentermagazine/2017/05/22/a-history-of-one-hundred-years-of-solitude-in-documents/) documents revisions to the distance at Neerlandia. The survey locates the scene by episode and leaves the distance open.
+
+### The Sarantine Mosaic
+
+Kay’s extracts from [Sailing to Sarantium](https://brightweavings.com/sailing/) and [Lord of Emperors](https://brightweavings.com/lord1/) cover selected scenes. An unofficial English transcription supplied the rest of the first volume through the western light in chapter X. The closing descent and much of the second novel through its epilogue were checked in unofficial transcriptions of N. Ibragimova’s 2004 Russian translations of [volume I](https://fantlab.ru/edition1633) and [volume II](https://fantlab.ru/edition1632). For those passages the sheets paraphrase the events by chapter. Exact English wording is unverified. The chronology records when the reader can identify the visitor in the first book’s closing scene.
+
 ### Low Town
 
 The [US opening](https://www.penguinrandomhouse.com/books/209621/low-town-by-daniel-polansky/9780307743343/) reaches Chapter 1, block 35. The [UK preview](https://cdn.waterstones.com/special/pdf/9781444721317.pdf) places the chapter break just after the grate. An unlinked, unofficial English transcription continues to the last drink at the Earl. Later chapter numbers are missing. The survey and timeline locate those scenes by place and action, from Yancey at the quay to the Aerie, Wren’s rescue and the funeral.

@@ -5,17 +5,303 @@
     "directed": true,
     "break": "Chapter 15 cuts from his collapse to his awakening on a moving train."
   },
-  { "from": "Freight car", "to": "Ditch", "directed": true, "mode": "land", "via": ["jump"] },
-  { "from": "Ditch", "to": "The kitchens", "directed": true, "mode": "land", "via": ["lane"] },
-  { "from": "The kitchens", "to": "Station square", "directed": true, "mode": "land", "via": ["corner", "crossing"] },
-  { "from": "Station square", "to": "Gavilán’s house", "directed": true, "mode": "land", "via": ["turn"] },
-  { "from": "Gavilán’s house", "to": "Patio fence", "directed": true, "mode": "land", "via": ["path"] },
-  { "from": "Patio fence", "to": "Family kitchen", "directed": true, "mode": "land", "via": ["yard"] },
-  { "from": "Family kitchen", "to": "Melquíades’s room", "directed": true, "mode": "land", "via": ["threshold"] },
+  { "from": "Freight car", "to": "Ditch", "mode": "land", "via": ["jump"], "directed": true },
+  { "from": "Ditch", "to": "The kitchens", "mode": "land", "via": ["lane"] },
+  { "from": "The kitchens", "to": "Station square", "mode": "land", "via": ["corner", "crossing"] },
+  { "from": "Station square", "to": "Gavilán’s house", "mode": "land", "via": ["turn"] },
+  { "from": "Gavilán’s house", "to": "Company town", "mode": "land", "via": [[373,205], [715,205]] },
+  { "from": "Company town", "to": "Singers’ lane", "mode": "land", "via": [[677,180], [383,185], [183,228]] },
+  { "from": "Singers’ lane", "to": "Patio fence", "mode": "land", "via": ["west", "path", "bend"] },
+  { "from": "Patio fence", "to": "Family kitchen", "mode": "land", "via": ["yard"] },
+  { "from": "Family kitchen", "to": "Melquíades’s room", "mode": "land", "via": ["threshold"] },
   {
     "from": "Old workshop",
     "to": "Melquíades’s room",
     "directed": true,
     "break": "Chapters 15–17 pass from the infant’s confinement to the boy at the open door."
+  },
+  {
+    "from": "Old workshop",
+    "to": "Melquíades’s room",
+    "mode": "land",
+    "via": ["cornerPost"],
+    "names": ["Melquíades"],
+    "directed": true
+  },
+  {
+    "from": "Melquíades’s room",
+    "to": "Dining table",
+    "mode": "land",
+    "via": [
+      "window",
+      [1017, 650]
+    ]
+  },
+  {
+    "from": "Riverbank",
+    "to": "Laboratory",
+    "mode": "land",
+    "via": [
+      "riverLane",
+      [1343, 564]
+    ]
+  },
+  { "from": "Laboratory", "to": "Fair tents", "mode": "land", "via": [[1279,567], [185,567], [182,434]] },
+  { "from": "Laboratory", "to": "Old workshop", "mode": "land", "via": [[1289,690], [1346,814]] },
+  {
+    "from": "Old workshop",
+    "to": "Chestnut",
+    "mode": "land",
+    "via": [
+      "cornerPost",
+      "window",
+      "pantry",
+      [318, 684]
+    ]
+  },
+  { "from": "Melquíades’s room", "to": "Old workshop", "mode": "land", "via": ["cornerPost"], "directed": true },
+  { "from": "Old workshop", "to": "Riverbank", "mode": "land", "via": [[1349,847], [1360,528]] },
+  { "from": "Riverbank", "to": "Cemetery wall", "mode": "land", "via": [[1277,350], [386,350]] },
+  {
+    "from": "Fair tents",
+    "to": "Street door",
+    "mode": "land",
+    "via": [
+      [181, 418],
+      [185, 565],
+      "frontBend"
+    ]
+  },
+  { "from": "Street door", "to": "Begonia corridor", "mode": "land", "via": [[684,637]] },
+  {
+    "from": "Begonia corridor",
+    "to": "Family kitchen",
+    "mode": "land",
+    "via": [
+      [588, 674],
+      "pantry",
+      [506, 814]
+    ]
+  },
+  { "from": "Family kitchen", "to": "Catarino’s", "mode": "land", "via": [[242,807], [242,691], [54,677], [55,511]] },
+  { "from": "Catarino’s", "to": "Rented house", "mode": "land", "via": [[183,505], [180,421]] },
+  { "from": "Rented house", "to": "Cemetery wall", "mode": "land", "via": [[312,423]] },
+  { "from": "Cemetery wall", "to": "Rebeca’s house", "mode": "land", "via": [[444,421], [446,505]] },
+  {
+    "from": "Riverbank",
+    "to": "Catarino’s",
+    "mode": "land",
+    "via": [
+      "riverLane",
+      [112, 477]
+    ]
+  },
+  { "from": "Catarino’s", "to": "School barracks", "mode": "land", "via": [[118,462], [535,462]] },
+  { "from": "School barracks", "to": "Street door", "mode": "land", "via": ["schoolLane", "houseLane", "frontBend"] },
+  { "from": "School barracks", "to": "Cemetery wall", "mode": "land", "via": [[457,423]] },
+  {
+    "from": "Fair tents",
+    "to": "Old workshop",
+    "mode": "land",
+    "via": [[180,424], [180,565], [1208,563], [1349,847]]
+  },
+  {
+    "from": "Old workshop",
+    "to": "School barracks",
+    "mode": "land",
+    "via": [
+      "cornerPost",
+      "window",
+      [740, 686],
+      "frontBend",
+      "houseLane",
+      "schoolLane"
+    ]
+  },
+  {
+    "from": "Old workshop",
+    "to": "Street door",
+    "mode": "land",
+    "via": [
+      "cornerPost",
+      "window",
+      [765, 690]
+    ]
+  },
+  { "from": "Street door", "to": "Chestnut", "mode": "land", "via": [[731,681], [317,684]] },
+  { "from": "Begonia corridor", "to": "Dining table", "mode": "land", "via": [[624,674], [906,677]] },
+  { "from": "Dining table", "to": "Street door", "mode": "land", "via": [[878,641]] },
+  {
+    "from": "Street door",
+    "to": "Calle de los Turcos",
+    "mode": "land",
+    "via": ["frontBend", "doorLane", "turksBend"]
+  },
+  { "from": "Calle de los Turcos", "to": "Town square", "mode": "land", "via": [[611,562], [380,562]] },
+  { "from": "Town square", "to": "Rebeca’s house", "mode": "land", "via": [[453,521]] },
+  {
+    "from": "Old workshop",
+    "to": "Church",
+    "mode": "land",
+    "via": [
+      "cornerPost",
+      "window",
+      [740, 687],
+      "doorLane",
+      [710, 421]
+    ]
+  },
+  { "from": "Church", "to": "Ice works", "mode": "land", "via": [[719,451], [921,451]] },
+  { "from": "Ice works", "to": "Rebeca’s house", "mode": "land", "via": [[917,462], [509,462]] },
+  { "from": "Rebeca’s house", "to": "Dining table", "mode": "land", "via": [[509,565], [905,564]] },
+  { "from": "Dining table", "to": "Ice works", "mode": "land", "via": [[899,572], [873,558], [865,424]] },
+  {
+    "from": "Dining table",
+    "to": "Station",
+    "mode": "land",
+    "via": [
+      [904, 560],
+      "houseLane",
+      "schoolLane",
+      [607, 332],
+      [692, 194]
+    ]
+  },
+  { "from": "Company garage", "to": "Cinema", "mode": "land", "via": [[1179,459], [247,464]] },
+  { "from": "Cinema", "to": "Calle de los Turcos", "mode": "land", "via": [[322,555], [568,558]] },
+  {
+    "from": "Calle de los Turcos",
+    "to": "Meme’s room",
+    "mode": "land",
+    "via": [
+      "turksBend",
+      "doorLane",
+      [1048, 565]
+    ]
+  },
+  { "from": "Meme’s room", "to": "Bath", "mode": "land", "via": [[1012,682], [460,686]] },
+  { "from": "Bath", "to": "Station", "mode": "land", "via": [[444,562], [446,351], [374,197]] },
+  {
+    "from": "Old workshop",
+    "to": "Petra’s house",
+    "mode": "land",
+    "via": [
+      "cornerPost",
+      "window",
+      [999, 421]
+    ]
+  },
+  { "from": "Petra’s house", "to": "Station", "mode": "land", "via": [[1022,353], [701,352], [691,189]] },
+  {
+    "from": "Station",
+    "to": "Begonia corridor",
+    "mode": "land",
+    "via": [
+      [692, 194],
+      [611, 341],
+      "schoolLane",
+      "houseLane"
+    ]
+  },
+  {
+    "from": "Begonia corridor",
+    "to": "Petra’s house",
+    "mode": "land",
+    "via": [
+      "houseLane",
+      [994, 561],
+      [996, 415]
+    ]
+  },
+  { "from": "Petra’s house", "to": "Garden path", "mode": "land", "via": [[995,420], [992,560], [161,564]] },
+  {
+    "from": "Station",
+    "to": "Fernanda’s room",
+    "mode": "land",
+    "via": [[693,193], [681,338], [1120,349], [1127,565], [1189,566]]
+  },
+  {
+    "from": "Melquíades’s room",
+    "to": "Catalan bookshop",
+    "mode": "land",
+    "via": [
+      "roomDoor",
+      "houseLane",
+      [939, 567]
+    ]
+  },
+  {
+    "from": "Catalan bookshop",
+    "to": "Street door",
+    "mode": "land",
+    "via": [
+      [936, 567],
+      "frontBend"
+    ]
+  },
+  {
+    "from": "Street door",
+    "to": "Company town",
+    "mode": "land",
+    "via": [
+      "frontBend",
+      "houseLane",
+      "schoolLane",
+      [604, 341],
+      [694, 198],
+      "railFork",
+      "gate"
+    ]
+  },
+  {
+    "from": "Company town",
+    "to": "Town square",
+    "mode": "land",
+    "via": [
+      "gate",
+      "railFork",
+      [699, 198],
+      [717, 341],
+      [450, 337],
+      [445, 511]
+    ]
+  },
+  { "from": "Town square", "to": "Catalan bookshop", "mode": "land", "via": [[405,559], [934,559]] },
+  { "from": "Catalan bookshop", "to": "El Niño de Oro", "mode": "land", "via": [[993,522]] },
+  {
+    "from": "El Niño de Oro",
+    "to": "Begonia corridor",
+    "mode": "land",
+    "via": [
+      [1089, 571],
+      "houseLane"
+    ]
+  },
+  {
+    "from": "Begonia corridor",
+    "to": "Rectory",
+    "mode": "land",
+    "via": [
+      "houseLane",
+      "schoolLane",
+      [622, 457],
+      [784, 455]
+    ]
+  },
+  { "from": "Dining table", "to": "Old pharmacy", "mode": "land", "via": [[904,570], [813,563]] },
+  { "from": "Old pharmacy", "to": "Catalan bookshop", "mode": "land", "via": [[888,522]] },
+  { "from": "El Niño de Oro", "to": "Last saloon", "mode": "land", "via": [[1147,524]] },
+  { "from": "Last saloon", "to": "Town square", "mode": "land", "via": [[1211,568], [381,560]] },
+  { "from": "Town square", "to": "Dining table", "mode": "land", "via": [[380,562], [907,563]] },
+  { "from": "Dining table", "to": "Garden path", "mode": "land", "via": [[882,687], [164,681]] },
+  {
+    "from": "Garden path",
+    "to": "Melquíades’s room",
+    "mode": "land",
+    "via": [
+      [161, 680],
+      "roomDoor",
+      "threshold"
+    ]
   }
 ]

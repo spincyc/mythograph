@@ -2,9 +2,27 @@
   "title": "One Hundred Years of Solitude",
   "sources": [
     "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP15.HTM",
-    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP17.HTM"
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP17.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP02.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP01.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP04.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP03.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP05.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP07.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP06.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP08.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP09.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP13.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP11.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP12.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP14.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP10.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP16.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP18.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP19.HTM",
+    "https://people.duke.edu/~garci/garcitextos/bilingues/GARCIA-MARQUEZ-G/CIEN-ANOS-SOLEDAD/CAP20.HTM"
   ],
-  "limits": "Chapters 15 and 17 give the order of the stops. The survivor never learns where he jumped. The track, streets and enlarged rooms are schematic. Buildings and figures illustrate different moments. The slatted car stands for the freight train. The arrows show the train and the walk in opposite directions.",
+  "limits": "Read the routes as sequences of scenes. Years can pass between stops. The rail line, streets and enlarged house bring different periods together. The river marks the early bank. The company moves its bed in chapter 12. The survivor never learns where he jumped. Arrows show the train and his return in opposite directions. Row counts start after each Spanish chapter heading.",
   "routes": [
     {
       "name": "José Arcadio Segundo",
@@ -67,12 +85,28 @@
           "note": "A frightened woman shuts the door in his face. She says the colonel has gone back to his own country."
         },
         {
+          "id": "survivor/gate",
+          "place": "Company town",
+          "label": "Two guards",
+          "locator": "Chapter 15 · row 38 · the wire enclosure",
+          "refs": [0],
+          "note": "At the entrance to the company town the local police are still at their posts. Neither moves in the rain."
+        },
+        {
+          "id": "survivor/psalms",
+          "place": "Singers’ lane",
+          "label": "Saturday psalms",
+          "locator": "Chapter 15 · row 38 · the lane on the outskirts",
+          "refs": [0],
+          "note": "He hears the Antillean community singing in chorus. The first bell for Mass has already sounded."
+        },
+        {
           "id": "survivor/fence",
           "place": "Patio fence",
           "label": "Over the fence",
           "locator": "Chapter 15 · home in the rain",
           "refs": [0],
-          "note": "He passes the guarded compound and hears the singing of psalms. He gets over the patio fence at home."
+          "note": "Back home, he climbs over the patio fence and makes for the kitchen."
         },
         {
           "id": "survivor/kitchen",
@@ -96,7 +130,7 @@
       ],
       "stops": [
         "Station square", "Freight car", "Ditch", "The kitchens", "Station square", "Gavilán’s house",
-        "Patio fence", "Family kitchen", "Melquíades’s room"
+        "Company town", "Singers’ lane", "Patio fence", "Family kitchen", "Melquíades’s room"
       ],
       "refs": [0]
     },
@@ -104,7 +138,7 @@
       "name": "Aureliano Babilonia",
       "tint": "#1f6560",
       "major": true,
-      "note": "Chapters 15 and 17 · Two rooms in one house. The baby whom Fernanda hides becomes the boy who listens at the door.",
+      "note": "Chapters 15 and 17 · The study and the dinner table. The baby whom Fernanda hides becomes the boy who listens at the door.",
       "visits": [
         {
           "id": "pupil/hidden",
@@ -127,10 +161,883 @@
           "links": [
             { "label": "Read the account", "hash": "#hundred-years?item=pupil" }
           ]
+        },
+        {
+          "id": "pupil/table",
+          "place": "Dining table",
+          "label": "The unheard lesson",
+          "locator": "Chapter 17 · row 28 · a lament for the banana company",
+          "refs": [1],
+          "note": "When someone at dinner blames the decline on the company’s departure, the boy blames the company itself. Fernanda orders him to stop. His grandfather recognises the account.",
+          "links": [
+            { "label": "Read the account", "hash": "#hundred-years?item=recognition" }
+          ]
+        },
+        {
+          "id": "pupil/alphabet",
+          "place": "Melquíades’s room",
+          "label": "Two alphabets agree",
+          "locator": "Chapter 17 · row 28 · the chart in the English encyclopedia",
+          "refs": [1],
+          "note": "José Arcadio Segundo has sorted the mysterious characters into an alphabet. The boy brings in a chart he remembers from the encyclopedia and they compare the two."
         }
       ],
-      "stops": ["Old workshop", "Melquíades’s room"],
+      "stops": ["Old workshop", "Melquíades’s room", "Dining table", "Melquíades’s room"],
       "refs": [0, 1]
+    },
+    {
+      "name": "José Arcadio Buendía",
+      "tint": "#936538",
+      "major": true,
+      "note": "Chapters 1–4 · Start with the founding recalled in chapter 2. A riverbank, a laboratory and a travelling exhibition give the father three different ways to imagine a future for his children.",
+      "visits": [
+        {
+          "id": "founder/river",
+          "place": "Riverbank",
+          "label": "A name heard in sleep",
+          "locator": "Chapter 2 · row 16 · the dream by the stony river",
+          "refs": [2],
+          "note": "The expedition has failed to find the sea. After a dream of houses with mirrored walls, José Arcadio Buendía calls for a clearing beside the water. He remembers the town’s name."
+        },
+        {
+          "id": "founder/glass",
+          "place": "Laboratory",
+          "label": "A room at the back",
+          "locator": "Chapter 1 · rows 2–5 · the astrolabe and the alchemy equipment",
+          "refs": [3],
+          "note": "He shuts himself away with navigational instruments, then gathers the men to explain the round earth. Melquíades rewards him with the equipment for an alchemy laboratory."
+        },
+        {
+          "id": "founder/armour",
+          "place": "Riverbank",
+          "label": "A landmark in the stones",
+          "locator": "Chapter 1 · rows 1 and 17–20 · the search for a northern route",
+          "refs": [3],
+          "note": "The party follows the bank to the spot where the magnets turned up armour. Beyond it they enter the forest and find a stranded galleon. The journey beyond town lies off this sheet."
+        },
+        {
+          "id": "founder/unpack",
+          "place": "Laboratory",
+          "label": "The move abandoned",
+          "locator": "Chapter 1 · rows 20–30 · packing the equipment",
+          "refs": [3],
+          "note": "Úrsula has already persuaded the other wives to resist moving the village. The boys help their father unpack. Maps begin to cover the walls."
+        },
+        {
+          "id": "founder/ice",
+          "place": "Fair tents",
+          "label": "Cold that burns",
+          "locator": "Chapter 1 · rows 31–36 · the chest in the tent",
+          "refs": [3],
+          "note": "A different troupe has arrived. The father pays to take both boys inside, then pays again for them to touch the ice. Only Aureliano ventures to try."
+        },
+        {
+          "id": "founder/basket",
+          "place": "Laboratory",
+          "label": "The moving basket",
+          "locator": "Chapter 2 · row 42 · while Úrsula searches for her eldest",
+          "refs": [2],
+          "note": "Father and son return to the furnace. They see water boil without a fire and Amaranta’s basket move around the room. Her father ties it to the table."
+        },
+        {
+          "id": "founder/monday",
+          "place": "Old workshop",
+          "label": "A question for his son",
+          "locator": "Chapter 4 · row 40 · Tuesday through Thursday",
+          "refs": [4],
+          "note": "He keeps going to Aureliano with the same objection to the calendar. The air, walls and plants have given him no reason to think Monday has ended."
+        },
+        {
+          "id": "founder/tree",
+          "place": "Chestnut",
+          "label": "The wreckage on Friday",
+          "locator": "Chapter 4 · row 41 · the bar of the door",
+          "refs": [4],
+          "note": "He destroys the alchemy equipment, the camera and the goldsmith’s workshop. Twenty men drag him to the chestnut. Úrsula returns to find him tied to its trunk."
+        }
+      ],
+      "stops": [
+        "Riverbank", "Laboratory", "Riverbank", "Laboratory", "Fair tents", "Laboratory", "Old workshop",
+        "Chestnut"
+      ],
+      "refs": [2, 3, 4]
+    },
+    {
+      "name": "Melquíades",
+      "tint": "#243e43",
+      "major": true,
+      "note": "Chapters 1–4 · The man who brings instruments to the house leaves it a manuscript. Arcadio hears a passage he cannot read.",
+      "visits": [
+        {
+          "id": "scribe/tent",
+          "place": "Fair tents",
+          "label": "The annual visitors",
+          "locator": "Chapter 1 · rows 1 and 10 · the magnets and the new teeth",
+          "refs": [3],
+          "note": "At the March visits Melquíades can send ironware skidding after him. Later, the village crowds into the tent to see how he can put on and take off his youth."
+        },
+        {
+          "id": "scribe/alchemy",
+          "place": "Laboratory",
+          "label": "Instructions for gold",
+          "locator": "Chapter 1 · rows 4–9 · setting up the equipment",
+          "refs": [3],
+          "note": "Melquíades helps with the installation and supplies instructions. The founder hazards Úrsula’s savings on a recipe intended to multiply gold."
+        },
+        {
+          "id": "scribe/memory",
+          "place": "Old workshop",
+          "label": "Two trades share a bench",
+          "locator": "Chapter 3 · rows 14–17 · return after the loss of memory",
+          "refs": [5],
+          "note": "The labels Aureliano devised have spread through town. Melquíades brings a remedy for forgetting and sets up as a photographer. Aureliano works in silver alongside him."
+        },
+        {
+          "id": "scribe/room",
+          "place": "Melquíades’s room",
+          "label": "The new room",
+          "locator": "Chapter 4 · row 19 · the house enlarged",
+          "refs": [4],
+          "note": "Úrsula gives him a quiet room beside the workshop. She puts his books, brittle papers and the glass with his false teeth on the shelf by the light."
+        },
+        {
+          "id": "scribe/voice",
+          "place": "Old workshop",
+          "label": "The first listener",
+          "locator": "Chapter 4 · row 19 · Arcadio helps with the silver",
+          "refs": [4],
+          "note": "Melquíades carries his parchments here to write. He reads to Arcadio, who hears a kind of chant and can make nothing of it. The subject emerges only in the last chapter."
+        },
+        {
+          "id": "scribe/bath",
+          "place": "Riverbank",
+          "label": "A Thursday bath",
+          "locator": "Chapter 4 · row 19 · the wrong approach to the water",
+          "refs": [4],
+          "note": "Arcadio has been taking him to swim every Thursday. Once he enters by the wrong way. His body turns up downstream the next morning."
+        },
+        {
+          "id": "scribe/grave",
+          "place": "Cemetery wall",
+          "label": "The first burial",
+          "locator": "Chapter 4 · row 19 · after three days of mercury vapours",
+          "refs": [4],
+          "note": "The founder finally permits burial. The townspeople choose land for a cemetery and put the grave at its centre. The wall will later face a firing squad."
+        }
+      ],
+      "stops": [
+        "Fair tents", "Laboratory", "Old workshop", "Melquíades’s room", "Old workshop", "Riverbank",
+        "Cemetery wall"
+      ],
+      "refs": [3, 5, 4]
+    },
+    {
+      "name": "José Arcadio",
+      "tint": "#773954",
+      "major": true,
+      "note": "Chapters 2, 5 and 7 · The eldest son comes back from sea. Watch the change of address after he saves his brother. The two houses he shares with Rebeca matter to two different deaths.",
+      "visits": [
+        {
+          "id": "eldest/fair",
+          "place": "Fair tents",
+          "label": "The flying carpet",
+          "locator": "Chapter 2 · rows 32–38 · his last evening at the fair",
+          "refs": [2],
+          "note": "He goes to the fair and follows a young woman to her tent. By the time Úrsula begins the search, the camp has been dismantled."
+        },
+        {
+          "id": "eldest/door",
+          "place": "Street door",
+          "label": "The house shakes",
+          "locator": "Chapter 5 · row 20 · two in the afternoon",
+          "refs": [6],
+          "note": "The entire household feels the shock as a tattooed man pushes the door open. He passes through both sitting rooms, carrying his worn saddlebags."
+        },
+        {
+          "id": "eldest/sewing",
+          "place": "Begonia corridor",
+          "label": "Needles in midair",
+          "locator": "Chapter 5 · row 20 · Amaranta’s sewing table",
+          "refs": [6],
+          "note": "He drops his bags on the table in the begonia corridor. Without stopping for a reply he greets Rebeca and then his brother."
+        },
+        {
+          "id": "eldest/kitchen",
+          "place": "Family kitchen",
+          "label": "A son recognised",
+          "locator": "Chapter 5 · row 20 · Úrsula looks into his eyes",
+          "refs": [6],
+          "note": "He stops at last. Úrsula throws her arms around him. He needs her help even to pay the hire of his horse."
+        },
+        {
+          "id": "eldest/bet",
+          "place": "Catarino’s",
+          "label": "A test of strength",
+          "locator": "Chapter 5 · row 20 · after three days of sleep",
+          "refs": [6],
+          "note": "Catarino stakes twelve pesos on his counter. José Arcadio lifts it over his head and carries it out into the street."
+        },
+        {
+          "id": "eldest/home",
+          "place": "Rented house",
+          "label": "Across from the cemetery",
+          "locator": "Chapter 5 · row 31 · after the wedding",
+          "refs": [6],
+          "note": "Úrsula bars the newlyweds from her house. José Arcadio and Rebeca rent a place facing the cemetery. A hammock is all the furniture they have."
+        },
+        {
+          "id": "eldest/gun",
+          "place": "Cemetery wall",
+          "label": "Six soldiers",
+          "locator": "Chapter 7 · rows 30–33 · the window at dawn",
+          "refs": [7],
+          "note": "Rebeca is the first to see the colonel against the wall. Her husband crosses the street with his gun ready. The captain raises his hands."
+        },
+        {
+          "id": "eldest/plaza",
+          "place": "Rebeca’s house",
+          "label": "The house Arcadio built",
+          "locator": "Chapter 7 · row 38 · a year after the escape",
+          "refs": [7],
+          "note": "The couple move to the corner of the town square. One afternoon he returns early from hunting. A shot rings out as he closes the bedroom door."
+        }
+      ],
+      "stops": [
+        "Fair tents", "Street door", "Begonia corridor", "Family kitchen", "Catarino’s", "Rented house",
+        "Cemetery wall", "Rebeca’s house"
+      ],
+      "refs": [2, 6, 7]
+    },
+    {
+      "name": "Arcadio",
+      "tint": "#70423b",
+      "major": true,
+      "note": "Chapters 4–6 · The apprentice who listened to Melquíades becomes a commander. The school where he taught supplies both his army and his courtroom.",
+      "visits": [
+        {
+          "id": "arcadio/silver",
+          "place": "Old workshop",
+          "label": "A boy helps his uncle",
+          "locator": "Chapter 4 · row 19 · the instruction about mercury",
+          "refs": [4],
+          "note": "Working with Aureliano brings Arcadio close enough to Melquíades to hear his instructions for what to do after death. Arcadio passes them on to his grandfather."
+        },
+        {
+          "id": "arcadio/river",
+          "place": "Riverbank",
+          "label": "A weekly escort",
+          "locator": "Chapter 4 · row 19 · Thursday mornings",
+          "refs": [4],
+          "note": "He takes Melquíades out to bathe. For a long time the old man seems to have an uncanny instinct for the safe places."
+        },
+        {
+          "id": "arcadio/trumpet",
+          "place": "Catarino’s",
+          "label": "A flourish of the trumpet",
+          "locator": "Chapter 6 · row 3 · the new commander enters",
+          "refs": [8],
+          "note": "The musicians’ greeting makes the customers laugh. Arcadio orders the trumpeter shot and puts the men who protest in the school stocks."
+        },
+        {
+          "id": "arcadio/post",
+          "place": "School barracks",
+          "label": "Úrsula intervenes",
+          "locator": "Chapter 6 · rows 3–5 · the post in the barracks yard",
+          "refs": [8],
+          "note": "Arcadio is about to give the order to shoot Apolinar Moscote when Úrsula lashes him with a whip. She unties Moscote and releases the prisoners."
+        },
+        {
+          "id": "arcadio/retreat",
+          "place": "Street door",
+          "label": "A pair of old pistols",
+          "locator": "Chapter 6 · rows 26–29 · retreat from the barricades",
+          "refs": [8],
+          "note": "As the defence collapses, he brings Amaranta back to Úrsula at the door. The pistols fail him. Úrsula tries to pull him inside."
+        },
+        {
+          "id": "arcadio/trial",
+          "place": "School barracks",
+          "label": "Back in the classroom",
+          "locator": "Chapter 6 · row 32 · the court martial",
+          "refs": [8],
+          "note": "In the shattered school he answers the charges by taking responsibility for the deaths of his men. The fear he expected has left him."
+        },
+        {
+          "id": "arcadio/wall",
+          "place": "Cemetery wall",
+          "label": "Names for his children",
+          "locator": "Chapter 6 · rows 32–35 · the last request",
+          "refs": [8],
+          "note": "He leaves instructions about the names of his daughter and the child he expects. The soldiers shoot him here. The colonel’s ordeal at the same wall comes later."
+        }
+      ],
+      "stops": [
+        "Old workshop", "Riverbank", "Catarino’s", "School barracks", "Street door", "School barracks",
+        "Cemetery wall"
+      ],
+      "refs": [4, 8]
+    },
+    {
+      "name": "Colonel Aureliano Buendía",
+      "tint": "#465d84",
+      "major": true,
+      "note": "Chapters 1–13 · The opening sentence joins two places many years apart. Follow the colonel’s returns to town on either side of the wars.",
+      "visits": [
+        {
+          "id": "colonel/ice",
+          "place": "Fair tents",
+          "label": "A child’s hand",
+          "locator": "Chapter 1 · rows 32–36 · ice inside the chest",
+          "refs": [3],
+          "note": "José Arcadio hangs back. Aureliano touches the ice and snatches his hand away. At the wall he will see himself walking into the tent again."
+        },
+        {
+          "id": "colonel/fish",
+          "place": "Old workshop",
+          "label": "Remedios at the door",
+          "locator": "Chapter 4 · rows 5–9 · a gold fish",
+          "refs": [4],
+          "note": "Amparo warns her sister away from the work in progress. Aureliano offers Remedios the little fish and frightens her into leaving."
+        },
+        {
+          "id": "colonel/garrison",
+          "place": "School barracks",
+          "label": "Taking the garrison",
+          "locator": "Chapter 5 · rows 44–49 · the midnight operation",
+          "refs": [6],
+          "note": "The occupying troops made the school their headquarters. Aureliano and his young men seize the soldiers’ weapons. By morning he has taken the title of colonel."
+        },
+        {
+          "id": "colonel/wall",
+          "place": "Cemetery wall",
+          "label": "He sees the ice",
+          "locator": "Chapter 7 · rows 30–33 · Tuesday at five",
+          "refs": [7],
+          "note": "Brought back to town a prisoner, the colonel faces the squad. He closes his eyes and sees the tent. The shout he takes for the order to fire brings his brother into view."
+        },
+        {
+          "id": "colonel/moncada",
+          "place": "School barracks",
+          "label": "An enemy and a friend",
+          "locator": "Chapter 8 · rows 44–57 · the verdict against the colonel’s friend",
+          "refs": [9],
+          "note": "The school serves as a barracks again. The colonel visits the condemned general and receives his personal effects. The colonel has ordered that the execution take place in the yard."
+        },
+        {
+          "id": "colonel/bury",
+          "place": "Old workshop",
+          "label": "Before Neerlandia",
+          "locator": "Chapter 9 · row 55 · disposing of his belongings",
+          "refs": [10],
+          "note": "He clears the workshop of personal objects and buries his weapons in the patio. Úrsula intervenes when he reaches for the portrait of Remedios."
+        },
+        {
+          "id": "colonel/circus",
+          "place": "Street door",
+          "label": "A change of routine",
+          "locator": "Chapter 13 · rows 46–48 · the sound of a band",
+          "refs": [11],
+          "note": "He has put off going to the patio until he finishes another gold fish. At the sound of the circus, he joins the others at the street door."
+        },
+        {
+          "id": "colonel/tree",
+          "place": "Chestnut",
+          "label": "The last pause",
+          "locator": "Chapter 13 · row 48 · the circus passes",
+          "refs": [11],
+          "note": "He goes to the tree thinking about what he has just seen. His forehead comes to rest against the trunk. The family learns of his death the next day."
+        }
+      ],
+      "stops": [
+        "Fair tents", "Old workshop", "School barracks", "Cemetery wall", "School barracks", "Old workshop",
+        "Street door", "Chestnut"
+      ],
+      "refs": [3, 4, 6, 7, 9, 10, 11]
+    },
+    {
+      "name": "Úrsula follows the blood",
+      "tint": "#963f2b",
+      "major": true,
+      "note": "Chapter 7 · Blood from the house on the square reaches Úrsula in the kitchen. She takes its turns in reverse, still in her baking apron.",
+      "visits": [
+        {
+          "id": "blood/bread",
+          "place": "Family kitchen",
+          "label": "Thirty-six eggs",
+          "locator": "Chapter 7 · rows 38–40 · preparing to bake",
+          "refs": [7],
+          "note": "A thread of blood appears as she is about to crack the eggs for bread. She follows it back through the pantry."
+        },
+        {
+          "id": "blood/arithmetic",
+          "place": "Begonia corridor",
+          "label": "An arithmetic lesson",
+          "locator": "Chapter 7 · rows 38 and 40 · under Amaranta’s chair",
+          "refs": [7],
+          "note": "The thread slipped unseen beneath the chair. When Úrsula passes through, Aureliano José is reciting his sums."
+        },
+        {
+          "id": "blood/table",
+          "place": "Dining table",
+          "label": "A wide curve",
+          "locator": "Chapter 7 · rows 38 and 40 · the dining room",
+          "refs": [7],
+          "note": "She crosses the dining room, reversing the course of the thread as it went around the table, and goes on through both sitting rooms."
+        },
+        {
+          "id": "blood/door",
+          "place": "Street door",
+          "label": "The way out",
+          "locator": "Chapter 7 · rows 38 and 40 · the sitting rooms",
+          "refs": [7],
+          "note": "The blood got under the shut door and kept close to the walls, sparing the rugs. Úrsula continues straight down the street."
+        },
+        {
+          "id": "blood/turns",
+          "place": "Calle de los Turcos",
+          "label": "Right, then left",
+          "locator": "Chapter 7 · row 40 · the route back to the shops",
+          "refs": [7],
+          "note": "Two turns bring her to the street of merchants. She is still wearing her house slippers."
+        },
+        {
+          "id": "blood/plaza",
+          "place": "Town square",
+          "label": "The public square",
+          "locator": "Chapter 7 · row 40 · the approach to the house",
+          "refs": [7],
+          "note": "The line takes her out onto the square and across a threshold she has never crossed before."
+        },
+        {
+          "id": "blood/ear",
+          "place": "Rebeca’s house",
+          "label": "The source",
+          "locator": "Chapter 7 · row 40 · the bedroom door",
+          "refs": [7],
+          "note": "She finds her eldest son face down. The blood has stopped flowing from his right ear. No one can find the weapon or explain the death."
+        }
+      ],
+      "stops": [
+        "Family kitchen", "Begonia corridor", "Dining table", "Street door", "Calle de los Turcos", "Town square",
+        "Rebeca’s house"
+      ],
+      "refs": [7]
+    },
+    {
+      "name": "Aureliano Triste",
+      "tint": "#145d73",
+      "major": true,
+      "note": "Chapters 11–12 · The son who stays turns his grandfather’s dream of ice into an industry. On this route the railway arrives before the station building.",
+      "visits": [
+        {
+          "id": "triste/jubilee",
+          "place": "Old workshop",
+          "label": "Seventeen visitors",
+          "locator": "Chapter 11 · rows 26–29 · Úrsula calls the colonel",
+          "refs": [12],
+          "note": "The colonel unbars the door to find his sons from all over the coast. Of the seventeen only Triste accepts the first invitation to stay in Macondo."
+        },
+        {
+          "id": "triste/ashes",
+          "place": "Church",
+          "label": "Marks that last",
+          "locator": "Chapter 11 · row 29 · Ash Wednesday",
+          "refs": [12],
+          "note": "Amaranta takes the brothers to church. Even pumice and lye fail to remove their crosses. On their next visit the brothers still bear the marks."
+        },
+        {
+          "id": "triste/factory",
+          "place": "Ice works",
+          "label": "Ice on the outskirts",
+          "locator": "Chapter 11 · row 29 · after his brothers leave",
+          "refs": [12],
+          "note": "With the mark still on his forehead, Triste sets up the ice factory his grandfather imagined."
+        },
+        {
+          "id": "triste/tenant",
+          "place": "Rebeca’s house",
+          "label": "An armed occupant",
+          "locator": "Chapter 11 · rows 30–36 · the supposedly vacant house",
+          "refs": [12],
+          "note": "Searching for a house for his family, Triste forces a door on the square. Rebeca is still inside and points a pistol at him."
+        },
+        {
+          "id": "triste/report",
+          "place": "Dining table",
+          "label": "The news at supper",
+          "locator": "Chapter 11 · row 37 · the family hears about Rebeca",
+          "refs": [12],
+          "note": "Úrsula is appalled that she has forgotten Rebeca. Amaranta, whose quarrel with her has never ended, has kept her in mind all along."
+        },
+        {
+          "id": "triste/centeno",
+          "place": "Ice works",
+          "label": "A brother joins him",
+          "locator": "Chapter 11 · rows 38–40 · the second visit",
+          "refs": [12],
+          "note": "Centeno raises output beyond what the town can buy. Triste wants to reach customers in the other towns of the swamp."
+        },
+        {
+          "id": "triste/plan",
+          "place": "Dining table",
+          "label": "A sketch of a railway",
+          "locator": "Chapter 11 · row 41 · the drawing on the table",
+          "refs": [12],
+          "note": "Úrsula recognises a family likeness between the sketch and the founder’s plan for a solar weapon. Aureliano Segundo provides the money."
+        },
+        {
+          "id": "triste/train",
+          "place": "Station",
+          "label": "Eight months late",
+          "locator": "Chapters 11, 12 · 11, rows 41–43 and 12, row 1 · the first locomotive",
+          "refs": [12, 13],
+          "note": "A woman washing clothes at the river brings the alarm. Triste waves from the flower-decked train. Regular Wednesday service and a wooden ticket office follow."
+        }
+      ],
+      "stops": [
+        "Old workshop", "Church", "Ice works", "Rebeca’s house", "Dining table", "Ice works", "Dining table",
+        "Station"
+      ],
+      "refs": [12, 13]
+    },
+    {
+      "name": "Meme",
+      "tint": "#804683",
+      "major": true,
+      "note": "Chapters 14–15 · Follow Renata Remedios from the company garage to the railway. The butterflies that give away Mauricio’s visits go on travelling with her.",
+      "visits": [
+        {
+          "id": "meme/garage",
+          "place": "Company garage",
+          "label": "The motorcars",
+          "locator": "Chapter 14 · rows 20–23 · an excuse for visiting",
+          "refs": [14],
+          "note": "Meme asks to see the latest models. The apprentice mechanic sees through the excuse. She leaves without looking at the cars."
+        },
+        {
+          "id": "meme/cinema",
+          "place": "Cinema",
+          "label": "A betrayed alibi",
+          "locator": "Chapter 14 · row 17 · the rockets give her father away",
+          "refs": [14],
+          "note": "She has told Fernanda she will be with her father. Hearing his party in the direction of Petra’s house, Fernanda goes to the cinema and finds her daughter with Mauricio."
+        },
+        {
+          "id": "meme/street",
+          "place": "Calle de los Turcos",
+          "label": "A public return",
+          "locator": "Chapter 14 · row 17 · the walk from the cinema",
+          "refs": [14],
+          "note": "Fernanda marches her daughter through the noisy shopping street in full view of the town."
+        },
+        {
+          "id": "meme/lock",
+          "place": "Meme’s room",
+          "label": "A locked door",
+          "locator": "Chapter 14 · rows 17 and 31 · after the cinema",
+          "refs": [14],
+          "note": "Fernanda locks Meme in her room. The nights fill with yellow butterflies. Finding them massed here, Fernanda connects them with her daughter’s change of bathing hour."
+        },
+        {
+          "id": "meme/bath",
+          "place": "Bath",
+          "label": "The guard in the yard",
+          "locator": "Chapter 14 · row 31 · the roof tiles",
+          "refs": [14],
+          "note": "Mauricio lifts the tiles to come in while Meme waits for him. A guard posted on the pretext of chicken theft shoots him. He survives with a spinal injury."
+        },
+        {
+          "id": "meme/train",
+          "place": "Station",
+          "label": "Into silence",
+          "locator": "Chapter 15 · rows 2–7 · the morning departure and the convent",
+          "refs": [0],
+          "note": "Meme boards the train without a word. At the swamp terminus mother and daughter change to a carriage, then take a riverboat and ride through the mountains to Fernanda’s former convent."
+        }
+      ],
+      "stops": ["Company garage", "Cinema", "Calle de los Turcos", "Meme’s room", "Bath", "Station"],
+      "refs": [14, 0]
+    },
+    {
+      "name": "Aureliano Segundo",
+      "tint": "#425d32",
+      "major": true,
+      "note": "Chapters 10–17 · The other twin moves between two households. During the rain the animals die. Afterwards a raffle helps to pay for his daughter’s journey.",
+      "visits": [
+        {
+          "id": "twin/study",
+          "place": "Melquíades’s room",
+          "label": "The earlier reader",
+          "locator": "Chapter 10 · rows 4–9 · the room opened to a child",
+          "refs": [15],
+          "note": "He persuades Úrsula to give him the key. He reads the old stories and encounters Melquíades there. Úrsula cannot see his visitor."
+        },
+        {
+          "id": "twin/gold",
+          "place": "Old workshop",
+          "label": "Three weeks of gold",
+          "locator": "Chapter 10 · row 25 · the reopened workshop",
+          "refs": [15],
+          "note": "Hoping for a trade to support Petra, he tries making gold fish with the colonel. The scales take more patience than he has."
+        },
+        {
+          "id": "twin/rabbits",
+          "place": "Petra’s house",
+          "label": "A yard full of rabbits",
+          "locator": "Chapter 10 · rows 25–27 · the racket before dawn",
+          "refs": [15],
+          "note": "The rabbits for Petra’s raffles multiply until they cover the ground. She exchanges them for a cow. The extraordinary births continue."
+        },
+        {
+          "id": "twin/rail",
+          "place": "Station",
+          "label": "A walking party",
+          "locator": "Chapter 13 · row 22 · the eleven o’clock train",
+          "refs": [11],
+          "note": "He collects cases of champagne and brandy. On the return from the station he sweeps passers-by into his impromptu celebration."
+        },
+        {
+          "id": "twin/rain",
+          "place": "Begonia corridor",
+          "label": "A grandson appears",
+          "locator": "Chapter 16 · row 1 · the rain and the illustrated encyclopedia",
+          "refs": [16],
+          "note": "He glimpses the little boy Fernanda has kept hidden. Marooned at home, he begins to show both children the pictures in the English encyclopedia."
+        },
+        {
+          "id": "twin/loss",
+          "place": "Petra’s house",
+          "label": "Waist-deep water",
+          "locator": "Chapter 16 · row 7 · the livestock in the flood",
+          "refs": [16],
+          "note": "Under a sheet of oilcloth he makes his way back to Petra. She has been clearing away dead animals for weeks."
+        },
+        {
+          "id": "twin/dig",
+          "place": "Garden path",
+          "label": "The hunt for the gold",
+          "locator": "Chapter 16 · row 20 · trenches and the cracked gallery",
+          "refs": [16],
+          "note": "He has the yards dug up for supposed drainage, then turns to the garden and digs so close to the foundations that a crack opens in the house."
+        },
+        {
+          "id": "twin/draw",
+          "place": "Petra’s house",
+          "label": "The weekly crowd",
+          "locator": "Chapter 17 · rows 9–10 and 30 · the raffles",
+          "refs": [1],
+          "note": "A child draws a number in Petra’s patio on Tuesday nights. An exceptional raffle brings in money for Amaranta Úrsula’s education."
+        },
+        {
+          "id": "twin/farewell",
+          "place": "Station",
+          "label": "A window that sticks",
+          "locator": "Chapter 17 · row 31 · the journey to Brussels",
+          "refs": [1],
+          "note": "He walks alongside the carriage supporting Fernanda. Their daughter tries in vain to open the window to hear her mother’s last instructions."
+        },
+        {
+          "id": "twin/bed",
+          "place": "Fernanda’s room",
+          "label": "A promise kept",
+          "locator": "Chapter 17 · row 34 · 9 August",
+          "refs": [1],
+          "note": "He brings his trunks and accordion back from Petra’s house. He dies in Fernanda’s bed at the same instant his twin falls across the parchments.",
+          "links": [
+            { "label": "Read the account", "hash": "#hundred-years?item=bed" }
+          ]
+        }
+      ],
+      "stops": [
+        "Melquíades’s room", "Old workshop", "Petra’s house", "Station", "Begonia corridor", "Petra’s house",
+        "Garden path", "Petra’s house", "Station", "Fernanda’s room"
+      ],
+      "refs": [15, 11, 16, 1]
+    },
+    {
+      "name": "Aureliano in the ruins",
+      "tint": "#1f6560",
+      "major": true,
+      "note": "Chapters 18–20 · With the study door open, the pupil tests what his great-uncle told him against the remains of the company and the records of the parish.",
+      "visits": [
+        {
+          "id": "ruins/primer",
+          "place": "Melquíades’s room",
+          "label": "Directions for a primer",
+          "locator": "Chapter 18 · rows 1–3 · Melquíades names the alley",
+          "refs": [17],
+          "note": "An apparition tells Aureliano where to find a Sanskrit primer. Santa Sofía commits the directions to memory. She sells a gold fish to pay for the book."
+        },
+        {
+          "id": "ruins/books",
+          "place": "Catalan bookshop",
+          "label": "Eleven blocks",
+          "locator": "Chapter 18 · row 17 · after Fernanda’s death",
+          "refs": [17],
+          "note": "On his own first trip to the shop he walks eleven blocks to an alley ending at the river. The Catalan gives him the five books he has found and returns his gold fish.",
+          "links": [
+            { "label": "Read the account", "hash": "#hundred-years?item=books" }
+          ]
+        },
+        {
+          "id": "ruins/amador",
+          "place": "Street door",
+          "label": "A cross unrecognised",
+          "locator": "Chapter 18 · row 27 · knocking before dawn",
+          "refs": [17],
+          "note": "Aureliano and José Arcadio turn away a desperate old man. Two policemen emerge from the almond trees and shoot Aureliano Amador, the last survivor of the marked brothers."
+        },
+        {
+          "id": "ruins/phone",
+          "place": "Company town",
+          "label": "A call in English",
+          "locator": "Chapter 19 · row 11 · the dry pool and the ringing telephone",
+          "refs": [18],
+          "note": "The swimming pool is full of shoes. In a wrecked house a phone rings. Aureliano answers that the strike is over, three thousand dead were thrown into the sea and the company has gone.",
+          "links": [
+            { "label": "Read the account", "hash": "#hundred-years?item=telephone" }
+          ]
+        },
+        {
+          "id": "ruins/almonds",
+          "place": "Town square",
+          "label": "Under the almonds",
+          "locator": "Chapter 19 · row 12 · Nigromanta’s whistles",
+          "refs": [18],
+          "note": "After the death of the old man who remembered the colonel, Aureliano still meets the man’s great-granddaughter Nigromanta beneath the trees in the square."
+        },
+        {
+          "id": "ruins/friends",
+          "place": "Catalan bookshop",
+          "label": "Four young men",
+          "locator": "Chapter 19 · rows 14–17 · the argument in the bookshop",
+          "refs": [18],
+          "note": "Here he meets the circle that includes Gabriel. Later Gabriel alone takes his talk of the colonel seriously. Others dismiss even the existence of the company.",
+          "links": [
+            { "label": "Read the account", "hash": "#hundred-years?item=gabriel" }
+          ]
+        },
+        {
+          "id": "ruins/pilar",
+          "place": "El Niño de Oro",
+          "label": "Pilar listens",
+          "locator": "Chapter 19 · rows 26–31 · the animals and the rocking chair",
+          "refs": [18],
+          "note": "At El Niño de Oro the elderly Pilar Ternera recognises in him the young man the colonel once was. Aureliano tells her whom he loves."
+        },
+        {
+          "id": "ruins/basket",
+          "place": "Begonia corridor",
+          "label": "A doubtful family story",
+          "locator": "Chapter 20 · row 11 · afternoons during the pregnancy",
+          "refs": [19],
+          "note": "Amaranta Úrsula remembers her mother’s story of a floating basket. The two suspect they may be siblings. Neither knows who his mother was."
+        },
+        {
+          "id": "ruins/records",
+          "place": "Rectory",
+          "label": "Four volumes",
+          "locator": "Chapter 20 · rows 12–20 · the baptismal registers",
+          "refs": [19],
+          "note": "The dates rule out a place among the seventeen. When Aureliano brings up the wars and the massacre, the priest questions whether even the two of them exist.",
+          "links": [
+            { "label": "Read the account", "hash": "#hundred-years?item=register" }
+          ]
+        }
+      ],
+      "stops": [
+        "Melquíades’s room", "Catalan bookshop", "Street door", "Company town", "Town square", "Catalan bookshop",
+        "El Niño de Oro", "Begonia corridor", "Rectory"
+      ],
+      "refs": [17, 18, 19]
+    },
+    {
+      "name": "The last night in Macondo",
+      "tint": "#624472",
+      "major": true,
+      "note": "Chapter 20 · After Amaranta Úrsula dies, Aureliano goes looking for the people who could help. The last journey ends where the boy first learned to read.",
+      "visits": [
+        {
+          "id": "last/birth",
+          "place": "Dining table",
+          "label": "Aureliano or Rodrigo",
+          "locator": "Chapter 20 · rows 24–28 · the midwife at the table",
+          "refs": [19],
+          "note": "The child is born on the dining table. His mother wants Rodrigo and his father insists on Aureliano. They discover the tail. A day later the bleeding takes Amaranta Úrsula’s life."
+        },
+        {
+          "id": "last/mercedes",
+          "place": "Old pharmacy",
+          "label": "The carpenter’s shop",
+          "locator": "Chapter 20 · row 29 · the first door",
+          "refs": [19],
+          "note": "He leaves the baby in the basket and goes to the pharmacy. A woman with a lamp insists the site has always been a carpentry shop and she has never known Mercedes."
+        },
+        {
+          "id": "last/door",
+          "place": "Catalan bookshop",
+          "label": "No bookseller",
+          "locator": "Chapter 20 · rows 2 and 29 · forehead against the door",
+          "refs": [19],
+          "note": "The Catalan has sold up and gone home. At the door of the old shop Aureliano gives way to grief."
+        },
+        {
+          "id": "last/mortar",
+          "place": "El Niño de Oro",
+          "label": "No Pilar",
+          "locator": "Chapter 20 · rows 1 and 29 · the sealed walls",
+          "refs": [19],
+          "note": "He pounds the walls calling for Pilar. Her companions buried her in her chair beneath the dance floor and sealed the building."
+        },
+        {
+          "id": "last/saloon",
+          "place": "Last saloon",
+          "label": "Two bottles",
+          "locator": "Chapter 20 · row 29 · the last open saloon",
+          "refs": [19],
+          "note": "He and the bartender take turns buying aguardiente. Each tells the other about his loss, and for a moment Aureliano thinks the pain has gone."
+        },
+        {
+          "id": "last/square",
+          "place": "Town square",
+          "label": "A shout before dawn",
+          "locator": "Chapter 20 · rows 29–31 · the empty square",
+          "refs": [19],
+          "note": "Alone again he shouts for his lost friends. Nigromanta rescues him and takes him to her room. Only then does he remember his son."
+        },
+        {
+          "id": "last/search",
+          "place": "Dining table",
+          "label": "What is left on the table",
+          "locator": "Chapter 20 · row 32 · the open bedroom and the dining room",
+          "refs": [19],
+          "note": "Back home he finds the basket empty. He crosses the corridor to the dining room. The scissors, thread and remains of the birth suggest to him that the midwife came back."
+        },
+        {
+          "id": "last/ants",
+          "place": "Garden path",
+          "label": "The stone path",
+          "locator": "Chapter 20 · row 32 · the view from the rocking chair",
+          "refs": [19],
+          "note": "From the chair he sees ants carrying the remains of the last child down the garden path. Suddenly he understands how the manuscript joins the first of the family to the last."
+        },
+        {
+          "id": "last/read",
+          "place": "Melquíades’s room",
+          "label": "The wind reaches the reader",
+          "locator": "Chapter 20 · rows 33–34 · the final decipherment",
+          "refs": [19],
+          "note": "The pages are intact amid weeds and pools. He learns who his parents were and that Amaranta Úrsula was his aunt. As Macondo comes apart in the wind he reads his own act of reading.",
+          "links": [
+            { "label": "Read the account", "hash": "#hundred-years?item=wind" }
+          ]
+        }
+      ],
+      "stops": [
+        "Dining table", "Old pharmacy", "Catalan bookshop", "El Niño de Oro", "Last saloon", "Town square",
+        "Dining table", "Garden path", "Melquíades’s room"
+      ],
+      "refs": [19]
     }
   ]
 }

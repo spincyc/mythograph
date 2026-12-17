@@ -54,25 +54,57 @@ test("Rustem passes the same gate three times and his return ends with Shaski", 
   assert.ok(events.in.t < events.gift.t && events.gift.t < events.climb.t);
   assert.ok(time.geography.links.some(link => link.from === "arrow" && link.to === "call"));
   const arrivals = map.passages.filter(p => p.to === "Sarantium");
-  assert.equal(arrivals.length, 2);
+  assert.deepEqual(arrivals.map(p => p.from), [
+    "Memorial sanctuary", "Uphill road", "High platform", "Gisel’s house", "Palace",
+  ]);
   for (const leg of arrivals) assert.ok(leg.break && leg.directed && !leg.via);
 });
 
 test("The imperial marriage stands apart from Gisel’s proposal and the father’s line is explicit", () => {
   const { edges, unions } = kin.geography;
   assert.deepEqual(unions.find(u => u.partners.includes("valerius")).partners, ["valerius", "empress"]);
-  assert.ok(!unions.some(u => u.partners.includes("gisel")));
+  assert.deepEqual(unions.filter(u => u.partners.includes("gisel")).map(u => u.partners), [["leontes", "gisel"]]);
+  assert.deepEqual(unions.filter(u => u.partners.includes("leontes")).map(u => u.partners),
+    [["styliane", "leontes"], ["leontes", "gisel"]]);
   assert.deepEqual(unions.find(u => u.partners.includes("crispin")).children, ["daughters"]);
-  assert.deepEqual(edges.filter(e => e.kind === "parent" && e.from === "rustem").map(e => e.to), ["shaski", "daughter"]);
-  assert.ok(unions.filter(u => u.partners.includes("rustem")).every(u => !u.children));
+  assert.deepEqual(edges.filter(e => e.kind === "parent" && e.from === "rustem").map(e => e.to), ["sons"]);
+  assert.deepEqual(unions.filter(u => u.partners.includes("rustem")).map(u => [u.partners, u.children]),
+    [[["katyun", "rustem"], ["shaski"]], [["rustem", "jarita"], ["daughter"]]]);
 });
 
-test("The chapter break, local citations and board addresses survive compilation", () => {
+test("Both journeys continue from the extracts to their final chapter and scene", () => {
+  assert.match(visits["commission/back-on-the-floor"].locator, /Chapter X · A last step/);
+  assert.match(visits["homeward/two-walls"].locator, /Epilogue · The chests/);
+  assert.match(marks.guess.locator, /Chapter VIII/);
+  assert.match(marks["glass-end"].locator, /Epilogue/);
+  const expected = [
+    ["Prologue", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"],
+    ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "Epilogue"],
+  ];
+  for (const [v, book] of time.books.entries()) {
+    const rows = time.geography.events.filter(e => e.books.includes(book.title));
+    assert.deepEqual([...new Set(rows.map(e => e.date))], expected[v]);
+    assert.deepEqual(book.routes.flatMap(r => r.stops), rows.map(e => e.name));
+  }
+  assert.ok(events.sailing.t < events.descent.t && events.descent.t < events.copy.t);
+  assert.ok(events.murder.t < events.crown.t && events.crown.t < events.recognition.t);
+  assert.ok(time.geography.links.some(l => l.from === "rose" && l.to === "west" && l.kind === "time-jump"));
+});
+
+test("The volume break, local citations and board addresses survive compilation", () => {
   assert.equal(time.geography.scale.segments[0].breakAfter, true);
-  for (const target of [...time.geography.events, ...time.geography.links]) {
+  const targets = [...time.geography.events, ...time.geography.links];
+  const extracts = targets.filter(t => t.refs[0] < 2);
+  assert.equal(extracts.length, 28);
+  for (const target of extracts) {
     const book = time.books.find(b => b.title === target.books[0]);
     assert.match(target.locator, /Chapter I/);
     assert.equal(time.geography.sources[target.refs[0]], book.sources[0]);
+  }
+  for (const target of targets) {
+    const book = time.books.find(b => b.title === target.books[0]);
+    assert.match(target.locator, / · (?:Prologue|Chapter [IVX]+(?:–[IVX]+)?|Epilogue) · /);
+    for (const i of target.refs) assert.ok(book.sources.includes(time.geography.sources[i]));
   }
   for (const book of map.books) for (const route of book.routes) for (const visit of route.visits) {
     assert.ok(visit.locator && visit.refs.length);

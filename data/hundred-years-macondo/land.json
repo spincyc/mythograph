@@ -1,28 +1,37 @@
 {
   "roads": [
-    { "kind": "rail", "points": ["railWest", "platform", "railEast"] },
-    { "kind": "street", "points": ["gavilan", "turn", "square", "crossing"] },
+    { "kind": "rail", "points": ["railWest", "platform", "railFork", "railEast"] },
+    { "kind": "street", "points": ["west", "singers", "gavilan", "turn", "square", "crossing"] },
     { "kind": "lane", "points": ["ditch", "lane", "kitchens", "corner", "crossing"] },
-    { "kind": "lane", "points": ["gavilan", "path", "fence"] }
+    { "kind": "lane", "points": ["west", "path", "bend", "fence"] },
+    {
+      "kind": "street",
+      "points": ["rental", "wall", "school", "schoolLane", "church", "parish", "ice", "petra", "garage"]
+    },
+    {
+      "kind": "street",
+      "points": ["catarino", "cinema", "plaza", "rebeca", "turks", "turksBend", "pharmacy", "shop", "oro", "bar"]
+    },
+    { "kind": "lane", "points": ["shop", "bookLane", "riverLane"] },
+    {
+      "kind": "lane",
+      "name": "From the shops to the house",
+      "points": ["turksBend", "doorLane", "frontBend", "front"]
+    },
+    { "kind": "lane", "points": ["schoolLane", "houseLane", "frontBend"] }
   ],
   "blocks": [
-    { "points": [[297,500.5], [355,500.5], [355,528.5], [297,528.5]], "kind": "district" },
-    { "points": [[297,541.5], [355,541.5], [355,569.5], [297,569.5]], "kind": "district" },
-    { "points": [[368,500.5], [426,500.5], [426,528.5], [368,528.5]], "kind": "district" },
-    { "points": [[368,541.5], [426,541.5], [426,569.5], [368,569.5]], "kind": "district" },
-    { "points": [[439,500.5], [497,500.5], [497,528.5], [439,528.5]], "kind": "district" },
-    { "points": [[439,541.5], [497,541.5], [497,569.5], [439,569.5]], "kind": "district" },
-    { "points": [[510,500.5], [568,500.5], [568,528.5], [510,528.5]], "kind": "district" },
-    { "points": [[510,541.5], [568,541.5], [568,569.5], [510,569.5]], "kind": "district" },
-    { "points": [[581,500.5], [639,500.5], [639,528.5], [581,528.5]], "kind": "district" },
-    { "points": [[581,541.5], [639,541.5], [639,569.5], [581,569.5]], "kind": "district" },
-    { "points": [[723,294], [774,294], [774,319], [723,319]], "kind": "district" },
-    { "points": [[723,333], [774,333], [774,358], [723,358]], "kind": "district" },
-    { "points": [[788,294], [839,294], [839,319], [788,319]], "kind": "district" },
-    { "points": [[788,333], [839,333], [839,358], [788,358]], "kind": "district" },
-    { "points": [[853,294], [904,294], [904,319], [853,319]], "kind": "district" },
-    { "points": [[853,333], [904,333], [904,358], [853,358]], "kind": "district" },
-    { "points": [[918,294], [969,294], [969,319], [918,319]], "kind": "district" },
-    { "points": [[918,333], [969,333], [969,358], [918,358]], "kind": "district" }
+    { "points": [[256.5,345.5], [313.5,345.5], [313.5,358.5], [256.5,358.5]], "kind": "district" },
+    { "points": [[327.5,345.5], [384.5,345.5], [384.5,358.5], [327.5,358.5]], "kind": "district" },
+    { "points": [[398.5,345.5], [455.5,345.5], [455.5,358.5], [398.5,358.5]], "kind": "district" },
+    { "points": [[469.5,345.5], [526.5,345.5], [526.5,358.5], [469.5,358.5]], "kind": "district" },
+    { "points": [[540.5,345.5], [597.5,345.5], [597.5,358.5], [540.5,358.5]], "kind": "district" },
+    { "points": [[982,340.5], [1035,340.5], [1035,353.5], [982,353.5]], "kind": "district" },
+    { "points": [[1049,340.5], [1102,340.5], [1102,353.5], [1049,353.5]], "kind": "district" },
+    { "points": [[1116,340.5], [1169,340.5], [1169,353.5], [1116,353.5]], "kind": "district" },
+    { "points": [[1183,340.5], [1236,340.5], [1236,353.5], [1183,353.5]], "kind": "district" }
+  ],
+  "rivers": [
+    [[1296,321], [1321,337], [1333,369], [1313,411], [1294,447], [1314,477], [1338,511], [1331,537], [1310,556]]
   ]
 }

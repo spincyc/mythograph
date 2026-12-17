@@ -1,6 +1,180 @@
 {
   "title": "Sailing to Sarantium",
-  "routes": [],
-  "sources": ["https://brightweavings.com/sailing/", "https://brightweavings.com/review-by-victoria-hoyle/"],
-  "limits": "Kay’s first chapter reaches sunrise in Varena. Victoria Hoyle describes the artist’s loss and the road to Sarantium. Crispin understands Gisel’s words as a marriage offer. His suspicion about the guards remains unproved."
+  "routes": [
+    {
+      "name": "Who can succeed Apius?",
+      "note": "The faction cries and the disputed fire close one route to the throne. A commander’s family opens another.",
+      "stops": ["Apius", "Flavius Daleinus", "Eldest son", "Valerius I", "Valerius II", "Alixana"],
+      "visits": [
+        {
+          "id": "purple/apius",
+          "place": "Apius",
+          "label": "A vacant bed",
+          "locator": "Sailing to Sarantium · Prologue · Before dawn at the palace",
+          "note": "Three officials can report a death. None can point to a living son who will settle the succession for the city.",
+          "refs": [2]
+        },
+        {
+          "id": "purple/flavius",
+          "place": "Flavius Daleinus",
+          "label": "A name in the stands",
+          "locator": "Sailing to Sarantium · Prologue · The cries for the Blues",
+          "note": "The timing sounds wrong to people accustomed to leading a faction response. The name being shouted belongs to a man who cannot come forward to answer.",
+          "refs": [2]
+        },
+        {
+          "id": "purple/eldest",
+          "place": "Eldest son",
+          "label": "A broken line",
+          "locator": "Sailing to Sarantium · Prologue · The account of the attack",
+          "note": "The report lists a son and a nephew among the dead. One more son will be kept out of public view by his injuries.",
+          "refs": [2]
+        },
+        {
+          "id": "purple/uncle",
+          "place": "Valerius I",
+          "label": "An officer steps forward",
+          "locator": "Sailing to Sarantium · Prologue · The soldiers in the arena",
+          "note": "The guard commander has rehearsed what to say and when to move. His distinction from the other candidate is in part a matter of who can appear before the crowd.",
+          "refs": [2]
+        },
+        {
+          "id": "purple/valerius",
+          "place": "Valerius II",
+          "label": "The planner",
+          "locator": "Sailing to Sarantium · Prologue · The dinner invitation",
+          "note": "The new emperor knows how precisely his sister’s son predicted the day. He asks about the actress close to the Blues and raises the legal obstacle to marriage.",
+          "refs": [2]
+        },
+        {
+          "id": "purple/empress",
+          "place": "Alixana",
+          "label": "A performer enthroned",
+          "locator": "Sailing to Sarantium · Chapter VII · The artisan looks up",
+          "note": "Crispin must answer the former Aliana in public. The pair before him resolve both the nephew’s private ambition and the question of who followed his uncle.",
+          "refs": [3]
+        }
+      ],
+      "refs": [2, 3]
+    },
+    {
+      "name": "Whose children count?",
+      "note": "A queen can inherit a realm and have almost no time left to save herself. Her messenger cannot imagine a use for the fortune she offers.",
+      "stops": ["Hildric", "Gisel", "Valerius II", "Alixana", "Crispin", "Ilandra", "Two daughters"],
+      "visits": [
+        {
+          "id": "inherit/hildric",
+          "place": "Hildric",
+          "label": "The dedication",
+          "locator": "Sailing to Sarantium · Chapter I · Preparations in Varena",
+          "note": "A new work commemorates a dead ruler. His daughter has fixed the occasion for the dedication, leaving the artists to find the materials in time.",
+          "refs": [2]
+        },
+        {
+          "id": "inherit/gisel",
+          "place": "Gisel",
+          "label": "A daughter speaking alone",
+          "locator": "Sailing to Sarantium · Chapter I · After the attempted bow",
+          "note": "The queen’s isolation gives urgency to her errand. She cannot use her own envoys to put so delicate a matter before her nominal overlord.",
+          "refs": [2]
+        },
+        {
+          "id": "inherit/valerius",
+          "place": "Valerius II",
+          "label": "The absent listener",
+          "locator": "Sailing to Sarantium · Chapter I · An offer of the west",
+          "note": "Gisel speaks of Rhodias and Batiara. Her emphasis on the missing child invites Crispin to hear a possible change of consort behind the words.",
+          "refs": [2]
+        },
+        {
+          "id": "inherit/empress",
+          "place": "Alixana",
+          "label": "The wife left out",
+          "locator": "Sailing to Sarantium · Chapter I · The ban on other listeners",
+          "note": "The exclusion of women matters to Crispin. He pictures the danger of making this offer to the husband of an actress who has already become empress.",
+          "refs": [2]
+        },
+        {
+          "id": "inherit/crispin",
+          "place": "Crispin",
+          "label": "The reader of the reward",
+          "locator": "Sailing to Sarantium · Chapter I · The open scroll",
+          "note": "Gisel offers a future to a man who has ceased to imagine one. His immediate objection is that he cannot leave the promised property to a child.",
+          "refs": [2]
+        },
+        {
+          "id": "inherit/ilandra",
+          "place": "Ilandra",
+          "label": "A marriage remembered",
+          "locator": "Sailing to Sarantium · Chapter I · Gisel’s reply",
+          "note": "Hoyle identifies the plague that ended his marriage. Gisel knows that he married for love. Her restraint about proposing another match does more to persuade him than the list of benefits.",
+          "refs": [2, 0, 1]
+        },
+        {
+          "id": "inherit/daughters",
+          "place": "Two daughters",
+          "label": "Recognition at the inn",
+          "locator": "Sailing to Sarantium · Chapter III · The girl and the permit",
+          "note": "Faced with another terrified child’s expression, he remembers his elder daughter. The old loss now helps draw him into the struggle to save Kasia.",
+          "refs": [2]
+        }
+      ],
+      "refs": [2, 0, 1]
+    },
+    {
+      "name": "The price of a winter",
+      "note": "Kasia remembers her mother’s judgments. At the second inn she makes Crispin hear what the traders were offering.",
+      "stops": ["Kasia’s father", "Her brother", "Kasia’s mother", "Her sister", "Kasia"],
+      "visits": [
+        {
+          "id": "grain/father",
+          "place": "Kasia’s father",
+          "label": "A summer death",
+          "locator": "Sailing to Sarantium · Chapter IV · Looking back to the village",
+          "note": "Plague removes a parent before the first snows. The loss determines how much labor and protection the farm can still count on.",
+          "refs": [2]
+        },
+        {
+          "id": "grain/brother",
+          "place": "Her brother",
+          "label": "The other grave",
+          "locator": "Sailing to Sarantium · Chapter IV · Three household names",
+          "note": "A son has died as well. Kasia’s account preserves a word of endearment for him even though the listeners learn no personal name.",
+          "refs": [2]
+        },
+        {
+          "id": "grain/mother",
+          "place": "Kasia’s mother",
+          "label": "A choice of daughters",
+          "locator": "Sailing to Sarantium · Chapter V · The argument about selling a child",
+          "note": "Kasia interrupts a judgment made in anger. The alternatives had been considered together when grain and coins could still buy survival.",
+          "refs": [2]
+        },
+        {
+          "id": "grain/sister",
+          "place": "Her sister",
+          "label": "A marriage imagined",
+          "locator": "Sailing to Sarantium · Chapter V · Why leave the other at home?",
+          "note": "Her sister was thought likelier to marry. That calculation says nothing certain about what subsequently happened at the farm.",
+          "refs": [2]
+        },
+        {
+          "id": "grain/kasia",
+          "place": "Kasia",
+          "label": "A journey offered",
+          "locator": "Sailing to Sarantium · Chapter V · Beside the last warmth of the fire",
+          "note": "Crispin thinks she might want to go back once free. Kasia explains why a village that knew where she had gone could no longer be home.",
+          "refs": [2]
+        }
+      ],
+      "refs": [2]
+    }
+  ],
+  "sources": [
+    "https://brightweavings.com/sailing/",
+    "https://brightweavings.com/review-by-victoria-hoyle/",
+    "Guy Gavriel Kay, Sailing to Sarantium (1998), Prologue and chapters I–V; checked against an unofficial English transcription",
+    "Guy Gavriel Kay, Sailing to Sarantium (1998), chapters VI–X; checked against an unofficial English transcription and, for the close, an unofficial transcription of Дорога в Сарантий (trans. N. Ibragimova, 2004)"
+  ],
+  "limits": "Kay’s selection gives the palace conversation, Crispin’s answer and the apprentices’ news. The deaths remain a report. Later scenes follow the novel through the debate over the dome and the descent from the scaffold."
 }

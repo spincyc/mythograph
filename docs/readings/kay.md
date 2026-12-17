@@ -210,7 +210,7 @@ In Kay’s chapter I excerpt, the scroll promises Crispin a reward. Gisel speaks
 
 **Try it** · Opening the seal reveals no imperial letter. Revealing the deaths shows no witnessed order from Gisel.
 
-**Kinds and names** · On the zubir’s species card, trace the chapter 4 pursuit through fog to the moment the travellers follow the bison into the Aldwood. Put Crispin’s chapter 5 dream in the margin. One encounter cannot establish a range. [SuperSummary · Part 1, chapters 4 and 5 · chapter summaries](https://www.supersummary.com/sailing-to-sarantium/part-1-chapters-4-5/)
+**Kinds and names** · Follow the pursuit through the fog in chapter IV. Vargos recognizes a Sauradian bison before the travellers follow the zubir into the Aldwood. Record Crispin’s chapter V dream separately. A dream adds no second sighting to the animal’s range. Guy Gavriel Kay, Sailing to Sarantium (1998), chapters IV–V, the Aldwood and the dream. Checked against an unofficial English transcription.
 
 <a id="reading-396"></a>
 ### Lord of Emperors

@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,121 events and 1391 links each have a locator and at least one source. The 77 genealogies have 2374 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4811 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 7,228 events and 1399 links each have a locator and at least one source. The 77 genealogies have 2416 cards and 661 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 4828 indexed stops.
 
 <!-- /guide -->
 
@@ -175,7 +175,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | River of Stars | [chronicle · 107](../data/river-of-stars-timeline/geography.json) | [57 / 9 / 34](../data/river-of-stars-kin/geography.json) | [board · The seventh death](../data/river-of-stars/map.json) | — |
 | Robinson Crusoe | [chronicle · 31](../data/robinson-crusoe-timeline/geography.json) | — | [itinerary · Two visits to the island](../data/robinson-crusoe-itinerary/map.json) | — |
 | The Song of Roland | [chronicle · 38](../data/roland-timeline/geography.json) | — | [itinerary · Twice at Rencesvals](../data/roland-itinerary/map.json) | — |
-| The Sarantine Mosaic | [chronicle · 24](../data/sarantine-mosaic-timeline/geography.json) | [13 / 4 / 4](../data/sarantine-mosaic-kin/geography.json) | [board · The seal and the gate](../data/sarantine-mosaic-gifts/map.json) | — |
+| The Sarantine Mosaic | [chronicle · 131](../data/sarantine-mosaic-timeline/geography.json) | [40 / 9 / 17](../data/sarantine-mosaic-kin/geography.json) | [board · The seal and the gate](../data/sarantine-mosaic-gifts/map.json) | — |
 | Seveneves | [chronicle · 78](../data/seveneves-timeline/geography.json) | — | [board · Luisa’s seat](../data/seveneves-council/map.json) | — |
 | Shadows of the Apt | [chronicle · 30](../data/shadows-of-the-apt-timeline/geography.json) | [10 / 1 / 6](../data/shadows-of-the-apt-kin/geography.json) | [board · A question of proof](../data/shadows-of-the-apt-witnesses/map.json) | — |
 | The Adventurous Simplicissimus | [chronicle · 23](../data/simplicissimus-timeline/geography.json) | — | [itinerary · Two fortnights](../data/simplicissimus-itinerary/map.json) | — |
@@ -222,7 +222,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Middlemarch | — | [45 / 14 / 16](../data/middlemarch/geography.json) | — | — |
 | Wuthering Heights | — | [16 / 6 / 3](../data/wuthering-heights/geography.json) | — | — |
 | The Tale of Genji | — | [11 / 0 / 11](../data/genji-kin/geography.json) | [board · The warbler’s reply](../data/genji/map.json) | — |
-| One Hundred Years of Solitude | — | [22 / 8 / 10](../data/hundred-years-kin/geography.json) | [board · The open door](../data/hundred-years/map.json) | — |
+| One Hundred Years of Solitude | — | [37 / 14 / 15](../data/hundred-years-kin/geography.json) | [board · The open door](../data/hundred-years/map.json) | — |
 | Laxdæla Saga | — | [57 / 18 / 16](../data/laxdaela-kin/geography.json) | [board · Two Bollis, two debts](../data/laxdaela/map.json) | — |
 | The Oresteia | — | [33 / 6 / 23](../data/oresteia-kin/geography.json) | [board · Three choruses intervene](../data/oresteia/map.json) | — |
 | Pan Tadeusz | — | [27 / 4 / 21](../data/pan-tadeusz-kin/geography.json) | [board · A toast returned](../data/pan-tadeusz/map.json) | — |
