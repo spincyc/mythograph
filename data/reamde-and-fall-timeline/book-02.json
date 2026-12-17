@@ -1,23 +1,459 @@
 {
   "title": "Fall; or, Dodge in Hell",
-  "limits": "The English preview fixes the early scenes. Page numbers for the confrontation follow Martín’s study.",
+  "limits": "The English previews cover the terrace, clinic and Moab. Later chapter locators follow the two-volume Russian translation, checked in an unofficial transcription. Martín quotes the flash and the farewell.",
   "sources": [
     "https://crimereads.com/fall-or-dodge-in-hell/",
     "https://www.litres.ru/book/neal-stephenson-19443086/fall-or-dodge-in-hell-63161270/chitat-onlayn/",
-    "https://fractad.wordpress.com/2024/03/23/neal-stephensons-fall-life-after-death-or-death-after-death/",
     "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=204",
-    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=209"
+    "https://www.litres.ru/book/nil-stivenson/padenie-ili-dodzh-v-adu-kniga-1-63000567/",
+    "https://fractad.wordpress.com/2024/03/23/neal-stephensons-fall-life-after-death-or-death-after-death/",
+    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=209",
+    "https://www.litres.ru/book/nil-stivenson/padenie-ili-dodzh-v-adu-kniga-2-63100957/",
+    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=205",
+    "https://raintaxi.com/the-spatial-lattice-of-consciousness-an-interview-with-neal-stephenson/",
+    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=210"
   ],
   "routes": [
     {
       "name": "What Egdod recovers",
-      "note": "Corvallis sees the portrait. Egdod remembers being the player. Daisy’s introduction comes before the flash.",
+      "note": "The name on the sidewalk belongs to a character. The later bearer of the name has to work out who made it.",
+      "visits": [
+        {
+          "id": "remember/wave",
+          "place": "A timed wave",
+          "label": "Departure",
+          "locator": "Ch. 1 · the binoculars",
+          "note": "Richard handles the optics so that a child can identify her parents among strangers.",
+          "refs": [0]
+        },
+        {
+          "id": "remember/sunday",
+          "place": "Back in port",
+          "label": "Sunday evening",
+          "locator": "Ch. 1 · the return",
+          "note": "The return confirms the value Zula places on allowing Sophia to see an absence end.",
+          "refs": [0]
+        },
+        {
+          "id": "remember/myths",
+          "place": "Gods in a book",
+          "label": "After the visit",
+          "locator": "Ch. 1 · the grocery sack and the index",
+          "note": "The books that remain behind carry memories of Richard’s own childhood and of reading about divine families.",
+          "refs": [0]
+        },
+        {
+          "id": "remember/will",
+          "place": "Dodge’s wishes",
+          "label": "After the procedure",
+          "locator": "Alice and Corvallis · the family conference",
+          "note": "His instructions remain effective while he can no longer tell the family what he had in mind.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "remember/chalk",
+          "place": "Egdod in chalk",
+          "label": "On the sidewalk",
+          "locator": "Ch. 5 · the chalk portrait",
+          "note": "A stranger’s drawing preserves a public image of the character he played.",
+          "refs": [1]
+        },
+        {
+          "id": "remember/run",
+          "place": "Sophia’s project",
+          "label": "Senior thesis",
+          "locator": "Chs. 20–24 · running the connectome, Martín, p. 196",
+          "note": "The preserved pattern can now support activity. Recognisable memories have to be recovered separately.",
+          "refs": [3, 4, 2]
+        },
+        {
+          "id": "remember/leaf",
+          "place": "A maple leaf",
+          "label": "Early memory",
+          "locator": "Ch. 24 · the veins in the leaf, Martín, ch. 13, p. 196",
+          "note": "The colour comes back before the circumstances in which Richard first saw it.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "remember/shore",
+          "place": "A coast closes",
+          "label": "Ch. 28",
+          "locator": "Egdod flies round a new cape and recognises the rock at the river mouth",
+          "note": "Egdod can already recognise something he made in this world by its unchanged shape.",
+          "refs": [3]
+        },
+        {
+          "id": "remember/daisy",
+          "place": "Daisy is Sophia",
+          "label": "p. 486",
+          "locator": "Martín, ch. 13, p. 196 · Fall, p. 486",
+          "note": "A name from the earlier life reaches him in another being’s self-introduction.",
+          "refs": [2]
+        },
+        {
+          "id": "remember/el",
+          "place": "El drives him out",
+          "label": "pp. 489–491",
+          "locator": "Martín, ch. 13, p. 201 · Fall, pp. 489–491",
+          "note": "An adversary challenges his right to rule the world he shaped.",
+          "refs": [5]
+        },
+        {
+          "id": "remember/light",
+          "place": "He was Dodge",
+          "label": "p. 491",
+          "locator": "Martín, ch. 13, p. 201 · Fall, p. 491",
+          "note": "The attack breaks the identification with a powerful character and restores the memory of inventing it.",
+          "refs": [5]
+        },
+        {
+          "id": "remember/worm",
+          "place": "The worm",
+          "label": "Ch. 43",
+          "locator": "The Garden · Eve hears another account of Egdod, Fall p. 543 in Martín, p. 201",
+          "note": "The children receive a competing account of their parents’ past from a figure they hardly know.",
+          "refs": [6, 5]
+        },
+        {
+          "id": "remember/farewell",
+          "place": "Time together",
+          "label": "p. 859",
+          "locator": "Ch. 54 · Prim struck by an arrow, Fall p. 859 in Martín, p. 197",
+          "note": "He recognises Sophia’s meaning even when she can no longer form words.",
+          "refs": [7, 6]
+        },
+        {
+          "id": "remember/park",
+          "place": "A child waits",
+          "label": "Ch. 56",
+          "locator": "The city flight · crater, memorial cube and Spring’s park",
+          "note": "A new park has grown on the accumulated stones. His morning circuit brings him to the child.",
+          "refs": [6, 7]
+        },
+        {
+          "id": "remember/book",
+          "place": "How tall?",
+          "label": "Last page",
+          "locator": "Ch. 56 · the ship, the giant under the hill and Edda’s valley",
+          "note": "Dodge has heard the question before. He gives the giantess freedom to choose her own dimensions.",
+          "refs": [6]
+        }
+      ],
       "stops": [
-        "A timed wave", "Back in port", "Gods in a book", "Dodge’s wishes", "Egdod in chalk", "Sophia’s project",
-        "A maple leaf", "Daisy is Sophia", "El drives him out", "He was Dodge"
+        "A timed wave",
+        "Back in port",
+        "Gods in a book",
+        "Dodge’s wishes",
+        "Egdod in chalk",
+        "Sophia’s project",
+        "A maple leaf",
+        "A coast closes",
+        "Daisy is Sophia",
+        "El drives him out",
+        "He was Dodge",
+        "The worm",
+        "Time together",
+        "A child waits",
+        "How tall?"
       ],
       "major": true,
-      "refs": [0, 1, 2, 3, 4]
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "name": "Sophia’s names",
+      "note": "Follow the changing roles of the child on the terrace, from student to participant in the world she helped to bring about.",
+      "visits": [
+        {
+          "id": "sophia/wave",
+          "place": "A timed wave",
+          "label": "Departure",
+          "locator": "Ch. 1 · the binoculars",
+          "note": "A message gives the little girl a reason to look through the binoculars at this precise moment.",
+          "refs": [0]
+        },
+        {
+          "id": "sophia/sunday",
+          "place": "Back in port",
+          "label": "Sunday evening",
+          "locator": "Ch. 1 · the return",
+          "note": "Her two nights with Richard end as the ferry comes back into view.",
+          "refs": [0]
+        },
+        {
+          "id": "sophia/detour",
+          "place": "Sophia detours",
+          "label": "Ch. 16",
+          "locator": "Ameristan · Enoch’s request and the radiation sign outside Moab",
+          "note": "The student who once watched a crossing now has to judge the warnings on the way to a supposedly lost town.",
+          "refs": [3]
+        },
+        {
+          "id": "sophia/thesis",
+          "place": "Time lost",
+          "label": "Princeton",
+          "locator": "Chs. 19–22 · reunion and senior project, Fall p. 208 in Martín, p. 196",
+          "note": "A missed relationship gives the academic work an urgency that matters to her personally.",
+          "refs": [3, 2]
+        },
+        {
+          "id": "sophia/run",
+          "place": "Sophia’s project",
+          "label": "Senior thesis",
+          "locator": "Chs. 20–24 · running the connectome, Martín, p. 196",
+          "note": "An experiment with a single relative’s scan becomes the beginning of a world that can receive others.",
+          "refs": [3, 4, 2]
+        },
+        {
+          "id": "sophia/loss",
+          "place": "Over the water",
+          "label": "Ch. 40",
+          "locator": "Sophia and Metatron · the plunge just before ch. 41",
+          "note": "The struggle with Metatron closes the terrestrial part of her story.",
+          "refs": [3, 2]
+        },
+        {
+          "id": "sophia/daisy",
+          "place": "Daisy is Sophia",
+          "label": "p. 486",
+          "locator": "Martín, ch. 13, p. 196 · Fall, p. 486",
+          "note": "The name Sophia comes from the speaker herself, before the overthrow of Egdod.",
+          "refs": [2]
+        },
+        {
+          "id": "sophia/corvus",
+          "place": "Corvus arrives",
+          "label": "Ch. 48",
+          "locator": "The talking bird and Prim · the demand for a quest",
+          "note": "The newcomer’s request recruits a traveller called Prim. How she is connected to the earlier story is still unfolding.",
+          "refs": [6]
+        },
+        {
+          "id": "sophia/prim",
+          "place": "Prim and Daisy",
+          "label": "Ch. 50",
+          "locator": "Part 11 opens · Prim’s conversation with Corvus after the gate",
+          "note": "The opening of the next part explicitly brings the two names together in conversation with the bird.",
+          "refs": [6, 7]
+        },
+        {
+          "id": "sophia/sloop",
+          "place": "Wrong way?",
+          "label": "Ch. 51",
+          "locator": "Prim and the maps · the port on the east coast of the island",
+          "note": "Prim can read the chart well enough to dispute the word detour. The final chapter returns to a map in the hands of a child.",
+          "refs": [6]
+        },
+        {
+          "id": "sophia/sword",
+          "place": "In the lake",
+          "label": "Ch. 52",
+          "locator": "The angel’s sword and the fire at the mouth of the cave",
+          "note": "While Prim is trying to work out how an angel could be in danger by the lake, one of her companions turns the question back on her.",
+          "refs": [6]
+        },
+        {
+          "id": "sophia/cube",
+          "place": "A hidden cube",
+          "label": "Ch. 54",
+          "locator": "The snowy slope beyond the chasm · Corvus and the sheltered spur",
+          "note": "The party can approach the lock only after working out what the object on the spur contains.",
+          "refs": [6]
+        },
+        {
+          "id": "sophia/farewell",
+          "place": "Time together",
+          "label": "p. 859",
+          "locator": "Ch. 54 · Prim struck by an arrow, Fall p. 859 in Martín, p. 197",
+          "note": "The apparent victory coincides with a separation. Her complaint concerns how little time they have shared.",
+          "refs": [7, 6]
+        },
+        {
+          "id": "sophia/book",
+          "place": "How tall?",
+          "label": "Last page",
+          "locator": "Ch. 56 · the ship, the giant under the hill and Edda’s valley",
+          "note": "The repetition of a child’s question leaves room to ask how much of Sophia survives in this last scene.",
+          "refs": [6]
+        }
+      ],
+      "stops": [
+        "A timed wave",
+        "Back in port",
+        "Sophia detours",
+        "Time lost",
+        "Sophia’s project",
+        "Over the water",
+        "Daisy is Sophia",
+        "Corvus arrives",
+        "Prim and Daisy",
+        "Wrong way?",
+        "In the lake",
+        "A hidden cube",
+        "Time together",
+        "How tall?"
+      ],
+      "major": true,
+      "refs": [0, 3, 2, 4, 6, 7]
+    },
+    {
+      "name": "Observers on Earth",
+      "note": "Corvallis can change course to check a report. Decades later Zula can only watch the rate of change in a world that runs on different time.",
+      "visits": [
+        {
+          "id": "outside/will",
+          "place": "Dodge’s wishes",
+          "label": "After the procedure",
+          "locator": "Alice and Corvallis · the family conference",
+          "note": "Corvallis’s role as executor gives him a reason to take a close interest in the fate of the preserved brain.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "outside/camp",
+          "place": "Moab reported",
+          "label": "Ch. 9",
+          "locator": "Bitterroot Mountains · the reenactment camp and the television in the RV",
+          "note": "He leaves a staged version of the past because of a story reaching him from Utah.",
+          "refs": [1]
+        },
+        {
+          "id": "outside/guide",
+          "place": "Maeve’s post",
+          "label": "Chs. 9–10",
+          "locator": "Lyke records · the last time stamp and the guide’s failed Wi-Fi",
+          "note": "A single routine update does more for his inquiry than the dramatic video that made the news.",
+          "refs": [1]
+        },
+        {
+          "id": "outside/town",
+          "place": "Maeve answers",
+          "label": "Ch. 10",
+          "locator": "Satellite phone · loading the van in downtown Moab",
+          "note": "A conversation and a visit settle the question for him long before they settle it for everyone else.",
+          "refs": [1]
+        },
+        {
+          "id": "outside/detour",
+          "place": "Sophia detours",
+          "label": "Ch. 16",
+          "locator": "Ameristan · Enoch’s request and the radiation sign outside Moab",
+          "note": "People are still acting on the false report when a younger generation of travellers approaches the town.",
+          "refs": [3]
+        },
+        {
+          "id": "outside/run",
+          "place": "Sophia’s project",
+          "label": "Senior thesis",
+          "locator": "Chs. 20–24 · running the connectome, Martín, p. 196",
+          "note": "The experiment makes a different kind of remote observation possible. Its subject can have experiences of its own.",
+          "refs": [3, 4, 2]
+        },
+        {
+          "id": "outside/clocks",
+          "place": "Slower images",
+          "label": "Ch. 55",
+          "locator": "South Lake Union · the staff watch the changing time ratio",
+          "note": "Movement on the displays becomes almost imperceptible to the people in the room.",
+          "refs": [6]
+        },
+        {
+          "id": "outside/fog",
+          "place": "A little world",
+          "label": "Ch. 55",
+          "locator": "Capitol Hill · Enoch’s voice in the mist",
+          "note": "The observer turns the problem around. What might a world look like to the only mind in it?",
+          "refs": [6]
+        }
+      ],
+      "stops": [
+        "Dodge’s wishes", "Moab reported", "Maeve’s post", "Maeve answers", "Sophia detours", "Sophia’s project",
+        "Slower images", "A little world"
+      ],
+      "major": true,
+      "refs": [1, 2, 3, 4, 6]
+    },
+    {
+      "name": "Who rules the Land?",
+      "note": "Follow the changing powers of the maker, the challenger and the inhabitants they govern.",
+      "visits": [
+        {
+          "id": "rule/shore",
+          "place": "A coast closes",
+          "label": "Ch. 28",
+          "locator": "Egdod flies round a new cape and recognises the rock at the river mouth",
+          "note": "The maker can set a boundary by shaping the shore he flies over.",
+          "refs": [3]
+        },
+        {
+          "id": "rule/spring",
+          "place": "More life",
+          "label": "Spring",
+          "locator": "The dispute about fruit fly processes · Stephenson’s Rain Taxi interview",
+          "note": "Spring’s creations raise the question of what kinds of life the world should sustain.",
+          "refs": [8]
+        },
+        {
+          "id": "rule/el",
+          "place": "El drives him out",
+          "label": "pp. 489–491",
+          "locator": "Martín, ch. 13, p. 201 · Fall, pp. 489–491",
+          "note": "The limits of Egdod’s authority become apparent when El can drive him from power.",
+          "refs": [5]
+        },
+        {
+          "id": "rule/worm",
+          "place": "The worm",
+          "label": "Ch. 43",
+          "locator": "The Garden · Eve hears another account of Egdod, Fall p. 543 in Martín, p. 201",
+          "note": "Control over what the children are told of their origins turns out to be incomplete.",
+          "refs": [6, 5]
+        },
+        {
+          "id": "rule/adam",
+          "place": "Adam falls",
+          "label": "Chs. 46–47",
+          "locator": "The spear from behind · the confrontation in front of Eve",
+          "note": "A weapon brought against Adam turns the dispute over native lives into a family loss.",
+          "refs": [6]
+        },
+        {
+          "id": "rule/corvus",
+          "place": "Corvus arrives",
+          "label": "Ch. 48",
+          "locator": "The talking bird and Prim · the demand for a quest",
+          "note": "A quest can bring allies together in a world whose ruler has tried to contain his rival.",
+          "refs": [6]
+        },
+        {
+          "id": "rule/cube",
+          "place": "A hidden cube",
+          "label": "Ch. 54",
+          "locator": "The snowy slope beyond the chasm · Corvus and the sheltered spur",
+          "note": "A material obstacle takes the place of a direct contest of strength.",
+          "refs": [6]
+        },
+        {
+          "id": "rule/abyss",
+          "place": "Spring’s answer",
+          "label": "Ch. 54",
+          "locator": "Battle by the bridge after the farewell · Martín, pp. 202–203",
+          "note": "Spring’s remade creature drags El into the abyss before the expected duel.",
+          "refs": [6, 9]
+        },
+        {
+          "id": "rule/park",
+          "place": "A child waits",
+          "label": "Ch. 56",
+          "locator": "The city flight · crater, memorial cube and Spring’s park",
+          "note": "The park shows what Spring can make after the armies have left.",
+          "refs": [6, 7]
+        }
+      ],
+      "stops": [
+        "A coast closes", "More life", "El drives him out", "The worm", "Adam falls", "Corvus arrives",
+        "A hidden cube", "Spring’s answer", "A child waits"
+      ],
+      "major": true,
+      "refs": [3, 8, 5, 6, 9, 7]
     }
   ]
 }

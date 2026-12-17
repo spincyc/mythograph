@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 289 | 470 | 132 | 186 | 152 | 229 | 162 |
+| Current inventory | 759 | 292 | 467 | 129 | 186 | 152 | 229 | 161 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 275 | 1 | 13 | 0 | 13 | 18 |
+| Current inventory | 272 | 1 | 13 | 0 | 13 | 18 |
 
 ## Family medians
 
@@ -29,7 +29,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | land | Original cohort | 82 | 43 | 197 | 0 | 0 | 20 | 10 |
 | land | Cold audit | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
 | land | Starting inventory | 172 | 5 | 23 | 0 | 0 | 7 | 8 |
-| land | Current inventory | 172 | 14 | 77 | 0 | 0 | 10 | 11 |
+| land | Current inventory | 172 | 14 | 78 | 0 | 0 | 10 | 11 |
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-265 sheets in 62 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+269 sheets in 63 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -182,6 +182,10 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `pilgrims-progress-crossings` | 0 | 0 | 0 | 99 → 103 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `pilgrims-progress-kin` | 0 → 7 | 0 → 49 | 0 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `pilgrims-progress-timeline` | 2 → 12 | 32 → 184 | 32 → 106 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `reamde-and-fall` | 0 | 0 | 0 | 84 | 0 | 8 → 9 | 0 | 0 | 0 | Pass |
+| `reamde-and-fall-itinerary` | 0 | 0 | 0 | 10 | 0 | 6 → 7 | 0 | 0 | 0 | Pass |
+| `reamde-and-fall-land` | 3 → 20 | 8 → 103 | 0 | 0 | 22 | 12 → 20 | 5 → 80 | 50 → 61 | 0 | Pass |
+| `reamde-and-fall-timeline` | 2 → 8 | 22 → 88 | 22 → 60 | 0 | 0 | 12 → 19 | 3 | 0 | 0 | Pass |
 | `river-of-stars` | 0 | 0 | 0 | 69 → 89 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `river-of-stars-kin` | 2 → 14 | 5 → 80 | 0 | 0 | 0 | 2 → 8 | 0 | 0 | 0 | Pass |
 | `river-of-stars-road` | 1 → 16 | 5 → 89 | 0 | 0 | 1 → 11 | 1 → 6 | 4 → 66 | 288 → 385 | 0 | Pass |

@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,378 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 8,416 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1508 connections, including 249 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1513 connections, including 250 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -123,7 +123,7 @@ The reader’s **Links** view lets you inspect 1508 connections, including 249 j
 | [Paradise Lost](#paradise-lost) | warp · narrative | 1 book | 50 | 7 |
 | [The Pilgrim’s Progress](#pilgrims-progress) | chronicle | 2 parts | 106 | 12 |
 | [Vālmīki’s Rāmāyaṇa](#ramayana) | warp · narrative | 1 book | 29 | 0 |
-| [Reamde and Fall](#reamde-and-fall) | chronicle | 2 books | 22 | 5 |
+| [Reamde and Fall](#reamde-and-fall) | chronicle | 2 books | 60 | 10 |
 | [River of Stars](#river-of-stars) | chronicle | 1 book | 107 | 16 |
 | [Robinson Crusoe](#robinson-crusoe) | chronicle | 1 book | 31 | 7 |
 | [The Song of Roland](#roland) | chronicle | 1 book | 38 | 6 |
@@ -1280,11 +1280,11 @@ Each step marks an episode, with no claim about elapsed time. Smith 6.111.14–1
 <a id="reamde-and-fall"></a>
 ## [Reamde and Fall](../data/reamde-and-fall-timeline/geography.json)
 
-Follow selected scenes from the reunion and Day 0 into the search, then from Sophia’s visit to the attack in Bitworld. Martín places Daisy’s introduction on page 486 and Egdod’s recognition on page 491.
+Follow Zula’s letter from its hiding place to Richard’s inbox and watch what finally brings them face to face. In Fall compare the timed wave, the report from Moab and the exchange at the Fastness with Sophia’s daily question.
 
-Steps show reading order. The reconstructed report has no exact date relative to the game search. The light and the recognition share a scene. Earth and Bitworld have no common clock here.
+Read from left to right in scene order. Richard estimates the age of the towels. The chapters in Bitworld alternate with events on Earth at changing rates.
 
-[Source 1](<https://dlil.overdrive.com/media/571921>) · [Source 2](<https://atlantic-books.co.uk/book/Reamde/>) · [Source 3](<https://eprints.gla.ac.uk/124481/1/124481.pdf>) · [Source 4](<https://crimereads.com/fall-or-dodge-in-hell/>) · [Source 7](<https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=204>) · [Source 8](<https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=209>)
+[Source 1](<https://dlil.overdrive.com/media/571921>) · [Source 4](<https://crimereads.com/fall-or-dodge-in-hell/>) · [Source 5](<https://www.litres.ru/book/neal-stephenson-19443086/fall-or-dodge-in-hell-63161270/chitat-onlayn/>) · [Source 8](<https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=209>) · [Source 13](<https://www.litres.ru/book/nil-stivenson/virus-reamde-6652110/>) · [Source 16](<https://www.litres.ru/book/nil-stivenson/padenie-ili-dodzh-v-adu-kniga-1-63000567/>) · [Source 17](<https://www.litres.ru/book/nil-stivenson/padenie-ili-dodzh-v-adu-kniga-2-63100957/>)
 
 <a id="river-of-stars"></a>
 ## [River of Stars](../data/river-of-stars-timeline/geography.json)

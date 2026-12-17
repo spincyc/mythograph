@@ -229,6 +229,12 @@ English previews of [Quicksilver](https://www.everand.com/book/163585877/Quicksi
 
 The [publisher preview](https://www.everand.com/book/163599595/Cryptonomicon) covers the opening. [Stephenson’s account](https://www.nealstephenson.com/cryptonomicon.html) describes the two periods. Later scenes through *Liquidity* were checked by chapter title in an unofficial English transcription with occasional character errors. No authenticated complete copy was available for comparing page numbers. The Tokyo meeting now records which parts of the coordinates each man wrote. The map distinguishes the submarine salvage, the wreck off Palawan and the two finds on Luzon.
 
+### Reamde and Fall
+
+The [English sample of Reamde](https://dlil.overdrive.com/media/571921) extends into Day 1. It places the demand for a thousand gold pieces after the chapter break. The later days and closing Thanksgiving follow [the Russian translation published by AST](https://www.litres.ru/book/nil-stivenson/virus-reamde-6652110/), translated by Ekaterina Dobrokhotova-Maykova and Vladislav Egorov. Zula writes on Day 4 in the washroom. Richard’s Day 15 recollection concerns photographs of the letter. His estimate of its age cannot date the email exactly or place Zula when he receives it. The sighting on Day 18 and their conversation at the ladder on Day 21 are separate events.
+
+The opening and the Moab investigation in *Fall* have English previews. The other readings use [the first volume](https://www.litres.ru/book/nil-stivenson/padenie-ili-dodzh-v-adu-kniga-1-63000567/) and [the second volume](https://www.litres.ru/book/nil-stivenson/padenie-ili-dodzh-v-adu-kniga-2-63100957/) of Ekaterina Dobrokhotova-Maykova’s translation for Eksmo, including Prim’s quest and the two mornings at the end. The child’s question over the map leaves the extent of her memory open. Both novels were checked in unlinked unofficial transcriptions of the Russian editions.
+
 ### Seveneves
 
 [Stephenson’s opening excerpt](https://nealstephenson.com/news/2015/04/13/seveneves-excerpt/) anchors Part One. The later journeys, the council at Cleft and the conversation aboard Ark Darwin in the epilogue were checked against an unofficial, unlinked English transcription. Its edition remains unverified. The scene locators distinguish the seven maternal lines from the proposed expedition party.

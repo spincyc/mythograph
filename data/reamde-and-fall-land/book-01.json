@@ -1,54 +1,82 @@
 {
   "title": "Reamde",
-  "limits": "McFarlane confirms the flight to China and Schönsee places the hackers in Xiamen. The floors and island route remain provisional.",
+  "limits": "OverDrive covers Thanksgiving through Day 1. Later day and scene locators follow the Russian translation, checked in an unofficial transcription. The marked date on Zula’s letter makes the delay approximate. The index preserves the fictional border landscape and leaves the flight paths open.",
   "sources": [
-    "https://atlantic-books.co.uk/book/Reamde/", "https://eprints.gla.ac.uk/124481/1/124481.pdf",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13658314/"
+    "https://atlantic-books.co.uk/book/Reamde/",
+    "https://eprints.gla.ac.uk/124481/1/124481.pdf",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13658314/",
+    "https://dlil.overdrive.com/media/571921",
+    "https://www.litres.ru/book/nil-stivenson/virus-reamde-6652110/",
+    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=203",
+    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=210",
+    "https://www.latimes.com/entertainment/la-xpm-2011-oct-02-la-ca-neal-stephenson-excerpt-20111002-story.html"
   ],
   "routes": [
     {
       "name": "Zula and Peter",
-      "note": "The reconstruction connects Seattle and Xiamen. The two coastlines are oceans apart.",
+      "note": "The search for a player becomes a forced journey. The letters on Sokolov’s hand supply the destination well before the jet lands there.",
       "major": true,
       "visits": [
         {
           "id": "captives/loft",
           "place": "Seattle",
           "label": "Peter’s loft",
-          "locator": "Reamde · reconstructed departure",
-          "note": "McFarlane confirms that the captives go to China. The location of the loft in Seattle remains provisional.",
-          "refs": [0, 1],
+          "locator": "Day 1 · Georgetown, the webcams and the call to Corvallis",
+          "note": "Zula writes the address and the name Xiamen on Sokolov’s hand. Corvallis believes he has been helping a colleague with a research problem.",
+          "refs": [3, 0],
           "links": [
             { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=loft-night" }
           ]
         },
         {
+          "id": "captives/plane",
+          "place": "Vladivostok",
+          "label": "A new passenger",
+          "locator": "Day 1 · Sokolov names the stop, then Csongor boards",
+          "note": "Zula expects Xiamen. Sokolov supplies a different name. At the snowy airfield Ivanov leaves the plane and Csongor joins the two captives in the rear cabin.",
+          "refs": [3],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=russia" }
+          ]
+        },
+        {
           "id": "captives/raid",
           "place": "Xiamen",
-          "label": "One floor too high",
-          "locator": "Reamde · reconstructed raid, Schönsee on Xiamen",
-          "note": "Schönsee locates the extortionists in Xiamen. The inset tests how Zula might send the raiders one floor above Marlon’s apartment to Jones.",
-          "refs": [0, 2],
+          "label": "Landing on the island",
+          "locator": "Day 1 · final approach, window shades and the waiting vehicles",
+          "note": "The jet bypasses the terminal after landing. Zula and Peter wait on board for hours before the move into town. The pin represents the city as a whole.",
+          "refs": [3, 1, 2],
           "links": [
             { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=raid" }
           ]
+        },
+        {
+          "id": "captives/tower",
+          "place": "Floor 43",
+          "label": "An office without tenants",
+          "locator": "Days 2–4 · Ivanov’s unfinished offices, letter recalled on Day 15",
+          "note": "A high window offers a wide view but gives the captives little freedom. In the women’s washroom Zula finds a hiding place for an account of the kidnapping.",
+          "refs": [4],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=paper" }
+          ]
         }
       ],
-      "stops": ["Seattle", "Xiamen"],
-      "refs": [0, 1, 2]
+      "stops": ["Seattle", "Vladivostok", "Xiamen", "Floor 43"],
+      "refs": [3, 0, 1, 2, 4]
     },
     {
       "name": "Sokolov",
-      "note": "The proposed island route follows Sokolov and Olivia after the raid. It leaves Zula’s onward journey open.",
+      "note": "A street address leads Sokolov across the water. The water taxi and the final swim take him and Olivia to another jurisdiction before their paths diverge.",
       "major": true,
       "visits": [
         {
           "id": "pursuit/city",
           "place": "Xiamen",
-          "label": "After the raid",
-          "locator": "Reamde · reconstructed aftermath",
-          "note": "Sokolov escapes from the fighting. The island pursuit belongs to him.",
-          "refs": [0],
+          "label": "A translated address",
+          "locator": "Day 4 · hotel concierge after the explosion",
+          "note": "Along with the surveillance equipment Sokolov has taken Olivia’s things. He needs the concierge to make sense of the address before he sets out for her island.",
+          "refs": [4],
           "links": [
             { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=raid" }
           ]
@@ -56,10 +84,10 @@
         {
           "id": "pursuit/isle",
           "place": "Gulangyu",
-          "label": "He finds Olivia",
-          "locator": "Reamde · proposed pursuit on Gulangyu",
-          "note": "Sokolov follows Olivia here. The small island is marked at UNESCO’s reference point because the generalised coast omits it.",
-          "refs": [0],
+          "label": "Olivia comes home",
+          "locator": "Day 4 · Olivia’s flat, return from hospital and the vodka",
+          "note": "Sokolov is already inside when Olivia returns. Their later escape by water follows a further trip back to the city. UNESCO supplies the island reference point.",
+          "refs": [4],
           "links": [
             { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=raid" }
           ]
@@ -67,17 +95,577 @@
         {
           "id": "pursuit/kinmen",
           "place": "Kinmen",
-          "label": "Together",
-          "locator": "Reamde · proposed escape to Kinmen",
-          "note": "The reconstruction ends at Kinmen. Olivia’s later theory about North America would alter Richard’s plans.",
-          "refs": [0],
+          "label": "Obstacles on the beach",
+          "locator": "Days 4–5 · beach defences, vines and the morning airport message",
+          "note": "Olivia feels the bottom as they swim ashore. The beach obstacles and then the vegetation offer cover. The meeting at the airport is still only a proposal.",
+          "refs": [4],
           "links": [
             { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=cancel" }
           ]
         }
       ],
       "stops": ["Xiamen", "Gulangyu", "Kinmen"],
-      "refs": [0]
+      "refs": [4]
+    },
+    {
+      "name": "Richard’s first crossings",
+      "note": "During the drive after Thanksgiving, Richard recalls the journeys that made him a landowner on both sides of the border. Years separate the first descent from the purchase.",
+      "major": true,
+      "visits": [
+        {
+          "id": "landfall/crest",
+          "place": "Crest",
+          "label": "The Selkirk Crest",
+          "locator": "Thanksgiving · after Red Oak, the bearskin recollection",
+          "note": "Carrying the hide without a map, Richard tries to leave the exposed ridgeline. The close growth on the slopes keeps driving him back up into the sun.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "landfall/cabin",
+          "place": "The crick",
+          "label": "Prohibition Crick",
+          "locator": "Thanksgiving · the remains of a one-room shack",
+          "note": "Near water at last, he finds the remains of a roof and learns that other people knew this route first. He later makes the old whiskey runners’ cabin a base on the US side.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "landfall/records",
+          "place": "County seat",
+          "label": "Records in Bourne’s Ford",
+          "locator": "Thanksgiving · recollection of the 1977 amnesty",
+          "note": "Free to use his own name, Richard drives down the valley to the county seat. A search of the records lets him buy the ground where the cabin stands.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "landfall/lake",
+          "place": "Kootenay",
+          "label": "The British Columbia shore",
+          "locator": "Thanksgiving · late 1970s, the cabin he imagined building",
+          "note": "He daydreams about settling on the American property. The pleasure of spending money on the shore of Kootenay Lake keeps him on the Canadian side.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "landfall/schloss",
+          "place": "Schloss",
+          "label": "A mine becomes a resort",
+          "locator": "Thanksgiving · Richard and Chet restore the stone walls",
+          "note": "The old miner’s Alpine house gives Richard and Chet a project. Once other people can run the resort, its owner has enough time to become a serious player.",
+          "refs": [3],
+          "links": []
+        }
+      ],
+      "stops": ["Crest", "The crick", "County seat", "Kootenay", "Schloss"],
+      "refs": [3]
+    },
+    {
+      "name": "Zula takes the wheel",
+      "note": "Peter insists on a busy crossing. A traffic sign gives Zula a choice he had hoped to make himself.",
+      "major": true,
+      "visits": [
+        {
+          "id": "drive/schloss",
+          "place": "Schloss",
+          "label": "Before the photograph",
+          "locator": "Day 0 · Peter’s deal with Wallace, then Zula’s request",
+          "note": "Zula asks for a photograph with Richard just before departure. By then Peter has used the borrowed drive and taken payment for the files.",
+          "refs": [3],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=loan" }
+          ]
+        },
+        {
+          "id": "drive/dinner",
+          "place": "Elphinstone",
+          "label": "A change of route",
+          "locator": "Day 0 · across the dam to Elphinstone, the pad thai",
+          "note": "The two-lane highway follows the river to the lake. Over dinner Peter proposes staying in Canada longer instead of turning south for Metaline Falls.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "drive/highway",
+          "place": "Kelowna",
+          "label": "A straighter highway",
+          "locator": "Day 0 · the detour around the Okanagan switchbacks",
+          "note": "The northern detour gets the pair onto a straighter road in the dark. The more distance Peter puts between the car and the first possible crossing, the more relaxed he seems.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "drive/keys",
+          "place": "Abbotsford",
+          "label": "A stop near the line",
+          "locator": "Day 0 · Peter’s stop outside Vancouver",
+          "note": "The car reaches another plausible crossing. Peter wants to rest and makes a point of asking the new driver to continue west toward Peace Arch.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "drive/truck",
+          "place": "Truck gate",
+          "label": "The Truck Crossing",
+          "locator": "Day 0 · electronic queue signs and the merge onto I-5",
+          "note": "Zula picks the shorter line east of Peace Arch. On I-5 Peter admits that the cash in the car should have been declared. The argument lasts to Seattle.",
+          "refs": [3],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=gate" }
+          ]
+        },
+        {
+          "id": "drive/loft",
+          "place": "Georgetown",
+          "label": "Returning for her belongings",
+          "locator": "Day 1 · Peter’s loft, the car in the alley",
+          "note": "After the breakup Zula returns to collect her things. The sight of a convertible with the door open and the sound of Wallace arguing downstairs interrupt her packing.",
+          "refs": [3],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=loft-night" }
+          ]
+        }
+      ],
+      "stops": ["Schloss", "Elphinstone", "Kelowna", "Abbotsford", "Truck gate", "Georgetown"],
+      "refs": [3]
+    },
+    {
+      "name": "Zula and Wallace in T’Rain",
+      "note": "The ransom attracts thieves to the same intersections as the victims. Death saves Wallace’s money and changes the pair’s choice of arrival point.",
+      "major": true,
+      "visits": [
+        {
+          "id": "ransom/exchange",
+          "place": "Flatlands",
+          "label": "A moneychanger",
+          "locator": "Day 1 · after the choice of Earthtone characters",
+          "note": "Wallace’s T’Kesh and Zula’s mage can travel together under the new colour alliances. In the city below the foothills Wallace acquires the thousand gold pieces.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "ransom/stone",
+          "place": "Cairn",
+          "label": "Nearest ley line",
+          "locator": "Day 1 · the arrival scatter and the boulder",
+          "note": "A cairn marks the junction. The two players materialize apart on ground covered with dead characters. Thieves already know where ransom carriers will appear.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "ransom/death",
+          "place": "Limbo",
+          "label": "Taking the gold along",
+          "locator": "Day 1 · Wallace chooses to fall on his sword",
+          "note": "Wallace sends his character to Limbo before the attackers can capture him. Zula’s character is already there. He still has his equipment and the full payment.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "ransom/retry",
+          "place": "Far junction",
+          "label": "The long way round",
+          "locator": "Day 1 · second teleport, an hour’s ride from the objective",
+          "note": "Another gang is waiting even here. When Zula sees some attackers go down with arrows in their backs, the pair try again in the hope that the thieves will fight each other.",
+          "refs": [3],
+          "links": []
+        },
+        {
+          "id": "ransom/hunt",
+          "place": "Torgai",
+          "label": "The night disappears",
+          "locator": "Day 1 · morning at the loft, then Corvallis checks the Torgai activity",
+          "note": "The repeated attempts swallow hours. When Zula later calls Corvallis about a healing spell, he can see that she was in the hills. That detail helps her ask for a player’s address.",
+          "refs": [3, 1],
+          "links": []
+        }
+      ],
+      "stops": ["Flatlands", "Cairn", "Limbo", "Far junction", "Torgai"],
+      "refs": [3, 1]
+    },
+    {
+      "name": "Sokolov and the false address",
+      "note": "Ivanov’s armed party relies on Zula’s reading of the fuse panel. The room number changes whose activities the operation exposes.",
+      "major": true,
+      "visits": [
+        {
+          "id": "raid/office",
+          "place": "Floor 43",
+          "label": "Orders at the tower",
+          "locator": "Days 2–4 · Ivanov’s offices and the search for the Troll",
+          "note": "Sokolov is responsible for the party’s safety and for making the search work. In the same offices Zula tries to keep the inquiry going without delivering a stranger to Ivanov.",
+          "refs": [4, 1],
+          "links": []
+        },
+        {
+          "id": "raid/basement",
+          "place": "Xiamen",
+          "label": "The fuse panel",
+          "locator": "Day 4 · apartment block, test of the circuit for 405",
+          "note": "Zula believes flat 405 houses the hackers. She gives Sokolov the number one storey higher, thinking the lack of a fuse means the flat is empty. The contacts tell a different story.",
+          "refs": [4],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=raid" }
+          ]
+        },
+        {
+          "id": "raid/ambush",
+          "place": "Flat 505",
+          "label": "The room above Marlon",
+          "locator": "Day 4 · the breach, gunfire overhead in 405",
+          "note": "Sokolov encounters armed men inside the apartment. The noise alerts Marlon below. The adjacent floors in the section stand for this vertical relation alone.",
+          "refs": [4],
+          "links": []
+        }
+      ],
+      "stops": ["Floor 43", "Xiamen", "Flat 505"],
+      "refs": [4, 1]
+    },
+    {
+      "name": "Zula and Jones",
+      "note": "Jones reaches the United States by way of a Canadian landing and a forced mountain crossing. Zula first offers her uncle as a reason to keep her alive. Later she helps him escape.",
+      "major": true,
+      "visits": [
+        {
+          "id": "jones/block",
+          "place": "Xiamen",
+          "label": "A different captor",
+          "locator": "Day 4 · basement handcuffs and the street explosion",
+          "note": "Zula is attached to Jones by a chain as they leave the building. The fighting changes the identity of her captor while the men who had been pursuing the hackers scatter.",
+          "refs": [4, 1],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=raid" }
+          ]
+        },
+        {
+          "id": "jones/offshore",
+          "place": "Heartless",
+          "label": "An island by a nickname",
+          "locator": "Day 4 · Jones’s boat, tea and the passage around the airport",
+          "note": "Jones explains the nickname to Zula while they are under way. The label denotes the island in the account of the crossing. It gives no position for a landing or a modern identification.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "jones/jet",
+          "place": "Xiamen",
+          "label": "The pilots return",
+          "locator": "Days 4–5 · hotel encounter with Ivanov’s pilots and the business terminal",
+          "note": "Zula must help Jones get control of the jet. Its departure gives her a view of the coast that Olivia and Sokolov have just reached by water.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "jones/strip",
+          "place": "Mine strip",
+          "label": "A forced landing",
+          "locator": "Days 5–6 · wrecked jet, discussion of Richard’s resort and the mine buildings",
+          "note": "The plane overshoots a short strip high in the mountains. Zula identifies British Columbia and offers Jones an introduction to Richard. She cannot yet place the camp precisely.",
+          "refs": [4, 1],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=landing" }
+          ]
+        },
+        {
+          "id": "jones/view",
+          "place": "Schloss",
+          "label": "Visible at last",
+          "locator": "Day 18 · the overlook above the resort",
+          "note": "From above the valley Zula recognises her uncle among the men below. Her captors have brought her into view as proof that the hostage they are using to compel a guide is alive.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "jones/ledge",
+          "place": "Ladder",
+          "label": "An embrace on the heights",
+          "locator": "Day 21 · rope ladder and parting, Reamde p. 923 in Martín, p. 195",
+          "note": "Richard climbs to Zula and the two hold each other. Before they separate he tells her how much she means to him. For once neither needs another person to convey the news.",
+          "refs": [4, 5],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=ledge" }
+          ]
+        },
+        {
+          "id": "jones/slope",
+          "place": "Talus",
+          "label": "Olivia’s bicycles",
+          "locator": "Day 21 · above the trees on Abandon Mountain",
+          "note": "Exposed on the loose rock, Zula benefits from fire from higher up the slope. Olivia leads her to the mountain bikes for the run down toward Jake and John.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "jones/farm",
+          "place": "Jake’s farm",
+          "label": "Danger at the house",
+          "locator": "Day 21 · approach with Olivia, Elizabeth at the shelter door",
+          "note": "Jake heads for his family while Zula and Olivia approach through the trees. Zula recognises Marlon and Csongor and can vouch for them in the middle of the fighting.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "jones/home",
+          "place": "Iowa farm",
+          "label": "The next Thanksgiving",
+          "locator": "Closing Thanksgiving · the video call and the arrival of Yuxia",
+          "note": "After a memorial that includes John, Zula appears on the family side of a video call with Olivia and Sokolov. Later she can greet Yuxia in person at the farm.",
+          "refs": [4],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=thanks" }
+          ]
+        }
+      ],
+      "stops": ["Xiamen", "Heartless", "Xiamen", "Mine strip", "Schloss", "Ladder", "Talus", "Jake’s farm", "Iowa farm"],
+      "refs": [4, 1, 5]
+    },
+    {
+      "name": "Olivia tests the flight",
+      "note": "The aircraft’s identification follows Olivia through a debriefing and a fruitless search in the Philippines. She reaches Richard before he can act on his older evidence.",
+      "major": true,
+      "visits": [
+        {
+          "id": "intel/beach",
+          "place": "Kinmen",
+          "label": "The aircraft number",
+          "locator": "Day 5 · departure from the western beach, later debriefing",
+          "note": "Before swimming out to his own transport, Sokolov gives Olivia a way of identifying the jet. It becomes one of the few clues that can be checked across borders.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "intel/taipei",
+          "place": "Taipei",
+          "label": "The first transfer",
+          "locator": "Day 15 · Olivia’s account of the flights from Kinmen",
+          "note": "Reconstructing her travel for the British service, Olivia places Taipei between the island and Singapore. Her difficulty is when she could safely have reported the plane.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "intel/singapore",
+          "place": "Singapore",
+          "label": "An opportunity lost",
+          "locator": "Day 15 · the debriefing timeline and the Singapore connection",
+          "note": "She can measure her own movements against the aircraft’s possible range. By her arrival in Singapore, the delay in passing on the clue already matters.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "intel/london",
+          "place": "London",
+          "label": "Questions after Heathrow",
+          "locator": "Day 15 · medical examination and the whiteboard",
+          "note": "The questioning turns from Olivia’s escape to the identity of the jet and its passengers. A line of possible travel emerges that investigators can test elsewhere.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "intel/manila",
+          "place": "Manila",
+          "label": "Seamus and the missing jet",
+          "locator": "Day 15 · Philippine inquiry, return to Manila after Zamboanga",
+          "note": "The inquiry brings Olivia and Seamus together. They return to Manila with reasons to doubt a local landing. A North American destination calls for a different search.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "intel/bc",
+          "place": "Vancouver",
+          "label": "Ahead of the paperwork",
+          "locator": "Day 15 · the flight to Vancouver and arrangements with the FBI",
+          "note": "Olivia heads for the Pacific Northwest while permission to meet the American investigators is working its way through official channels. She reaches them earlier than expected.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "intel/terminal",
+          "place": "Seattle",
+          "label": "The woman called Laura",
+          "locator": "Day 15 · the Seattle terminal conversation resumed before Day 17",
+          "note": "Olivia tells Richard she believes Zula is already nearby. They leave for Georgetown. He never boards the China flight, and her theory has yet to produce a sighting.",
+          "refs": [4],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=cancel" }
+          ]
+        }
+      ],
+      "stops": ["Kinmen", "Taipei", "Singapore", "London", "Manila", "Vancouver", "Seattle"],
+      "refs": [4]
+    },
+    {
+      "name": "Richard follows the evidence",
+      "note": "A missing person, pictures of a letter, a living hostage and an armed opponent each require a different response from Richard. The route ends where the family first gathered.",
+      "major": true,
+      "visits": [
+        {
+          "id": "home/start",
+          "place": "Iowa farm",
+          "label": "A name corrected",
+          "locator": "Opening Thanksgiving · the pasture and the introduction to Peter",
+          "note": "Richard’s first task is to attach the right name to his niece. Their meeting happens within earshot of the shooting at the creek, a ritual the last pages will revisit.",
+          "refs": [3, 7],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=hug" }
+          ]
+        },
+        {
+          "id": "home/loft",
+          "place": "Georgetown",
+          "label": "The ruined security equipment",
+          "locator": "Day 6 · entry into Peter’s loft and discovery of the wireless drive",
+          "note": "Richard’s inspection of the apartment turns up damaged equipment and a separate drive. The missing occupants have left electronic traces that he and Corvallis can investigate.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "home/mail",
+          "place": "Seattle",
+          "label": "Three attachments",
+          "locator": "Day 15 · Richard retrieves the apparent spam while watching Torgai",
+          "note": "The photographs show Zula’s handwritten towels. Even if the date is right, they put her in Xiamen roughly ten days ago. John’s copy cannot make an illegible line any clearer.",
+          "refs": [4],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=heard" }
+          ]
+        },
+        {
+          "id": "home/return",
+          "place": "Schloss",
+          "label": "The demand for a guide",
+          "locator": "Days 17–18 · return to British Columbia, Jones in the valley",
+          "note": "The resort Richard helped restore sits near his old routes. Jones has brought his hostage north to exact Richard’s cooperation in crossing the border.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "home/climb",
+          "place": "Ladder",
+          "label": "A way up",
+          "locator": "Day 21 · Richard at the foot of the rope ladder",
+          "note": "Escaping his escort gets Richard to a cliff below Zula. A makeshift ladder lets him climb the final section. The old report can finally give way to a face-to-face exchange.",
+          "refs": [4, 5],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=ledge" }
+          ]
+        },
+        {
+          "id": "home/duel",
+          "place": "Log cabin",
+          "label": "One wall between them",
+          "locator": "Day 21 · the mining camp, Reamde pp. 1035–1036 in Martín, p. 202",
+          "note": "Richard and Jones take cover on opposite sides of a log wall. Jones looks away at the cat and Richard shoots him. The earlier story of the bear returns at the decisive moment.",
+          "refs": [4, 6],
+          "links": []
+        },
+        {
+          "id": "home/thanksgiving",
+          "place": "Iowa farm",
+          "label": "The party returns",
+          "locator": "Closing Thanksgiving · Sokolov’s leg and the car in the pasture",
+          "note": "Richard sees how well John’s prosthesis fits Sokolov over the video link. Seamus and Yuxia then arrive in person. The invitation indoors closes a second Thanksgiving at the farm.",
+          "refs": [4],
+          "links": [
+            { "label": "In the itinerary", "hash": "#reamde-and-fall-itinerary?item=thanks" }
+          ]
+        }
+      ],
+      "stops": ["Iowa farm", "Georgetown", "Seattle", "Schloss", "Ladder", "Log cabin", "Iowa farm"],
+      "refs": [3, 7, 4, 5, 6]
+    },
+    {
+      "name": "Csongor and Marlon",
+      "note": "The men who tried to find each other through a network now have to share a boat. Their search for money on Luzon brings them back to the game before they can return to North America.",
+      "major": true,
+      "visits": [
+        {
+          "id": "boat/shore",
+          "place": "Xiamen",
+          "label": "Running together",
+          "locator": "Day 4 · the street after the explosion and Yuxia’s van",
+          "note": "Csongor and Marlon escape the wrecked block on the same side. The programmer who had been helping to hunt the Troll now needs Marlon’s help in following Zula.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "boat/pursuit",
+          "place": "Heartless",
+          "label": "A small boat in pursuit",
+          "locator": "Day 4 · approach to the island and Yuxia’s instructions",
+          "note": "The pursuit in the smaller craft brings the two men close enough for a desperate attempt to board. Contact with Yuxia on the larger vessel helps them work out which side to approach.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "boat/deck",
+          "place": "Ship’s deck",
+          "label": "A different crew",
+          "locator": "Day 5 · the cutters, the wounded survivors and the fuel estimate",
+          "note": "Marlon helps Csongor disentangle himself on deck. With Yuxia they have survived the fight for the vessel. Now the fuel in its tanks sets a severe limit on where they can take it.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "boat/landing",
+          "place": "Luzon",
+          "label": "An empty bag",
+          "locator": "Day 17 · landfall and the inventory on the sand",
+          "note": "After the storm and the long approach under sail, a crowd strips the boat. Csongor recovers the bag only to find the cash gone. A handful of foreign notes has to carry them farther.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "boat/online",
+          "place": "Game café",
+          "label": "Looking for money",
+          "locator": "Days 17–18 · Marlon’s contacts and Csongor’s borrowed character",
+          "note": "Marlon knows people who can turn game earnings into spendable money. While he organises players online, Csongor and Yuxia discover how little of Zula’s ordeal has become public.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "boat/embassy",
+          "place": "Embassy",
+          "label": "Seamus in Manila",
+          "locator": "Day 19 · the embassy visit and the problem of documents",
+          "note": "Seamus gets them to the US embassy in Manila. Explaining the party and securing permission to travel are harder for the two Chinese survivors than for the Hungarian citizen.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "boat/fuel",
+          "place": "County seat",
+          "label": "An unexpected car",
+          "locator": "Day 21 · Bourne’s Ford fuel stop",
+          "note": "Csongor and Marlon see a blue Subaru while trying to catch up with the others. Following it leads them toward the very people they had been hoping to reach.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "boat/roll",
+          "place": "Driveway",
+          "label": "Back on four wheels",
+          "locator": "Day 21 · the overturned vehicle and the drive to Jake’s",
+          "note": "Their vehicle rolls all the way over and comes up on its wheels. A search for a way off the road brings them to the entrance to Jake’s property.",
+          "refs": [4],
+          "links": []
+        },
+        {
+          "id": "boat/recognised",
+          "place": "Jake’s farm",
+          "label": "Someone knows them",
+          "locator": "Day 21 · Jake at the house, Zula calls out",
+          "note": "To Jake, armed strangers at his house look like another threat. Zula’s shout can tell him something a weapon cannot. These two men are friends.",
+          "refs": [4],
+          "links": []
+        }
+      ],
+      "stops": [
+        "Xiamen", "Heartless", "Ship’s deck", "Luzon", "Game café", "Embassy", "County seat", "Driveway",
+        "Jake’s farm"
+      ],
+      "refs": [4]
     }
   ]
 }

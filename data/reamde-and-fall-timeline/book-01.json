@@ -1,25 +1,423 @@
 {
   "title": "Reamde",
-  "limits": "McFarlane traces the captivity and the search in T’Rain. The earlier sighting, delay and cancelled flight remain provisional.",
+  "limits": "OverDrive covers Thanksgiving through Day 1. Later day and scene locators follow the Russian translation, checked in an unofficial transcription. The marked date on Zula’s letter makes the delay approximate.",
   "sources": [
-    "https://dlil.overdrive.com/media/571921",
-    "https://atlantic-books.co.uk/book/Reamde/",
-    "https://eprints.gla.ac.uk/124481/1/124481.pdf",
     "https://www.latimes.com/entertainment/la-xpm-2011-oct-02-la-ca-neal-stephenson-excerpt-20111002-story.html",
     "https://www.everand.com/book/163633429/Reamde-A-Novel",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13658314/",
-    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=202"
+    "https://dlil.overdrive.com/media/571921",
+    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=202",
+    "https://eprints.gla.ac.uk/124481/1/124481.pdf",
+    "https://www.litres.ru/book/nil-stivenson/virus-reamde-6652110/",
+    "https://atlantic-books.co.uk/book/Reamde/",
+    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=203",
+    "https://ddd.uab.cat/pub/llibres/2025/318505/SMARTIN_Masculinidad_y_ciencia_ficcion_segun_los_hombres.pdf#page=210",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13658314/"
   ],
   "routes": [
     {
       "name": "What Richard learns",
-      "note": "The reconstructed sequence leaves a gap between the sighting and the news. Olivia’s theory would change Richard’s plans.",
+      "note": "The uncle who once needed a reminder of Zula’s name has to decide what he can learn from a picture of her handwriting.",
+      "visits": [
+        {
+          "id": "uncle/fence",
+          "place": "The old fence",
+          "label": "Forthrast Farm",
+          "locator": "Forthrast Farm · the pasture",
+          "note": "A familiar fence dates the brothers’ work together more readily than Richard can date his last meeting with Zula.",
+          "refs": [0]
+        },
+        {
+          "id": "uncle/correction",
+          "place": "Sue, then Zula",
+          "label": "Face to face",
+          "locator": "Thanksgiving · Zula’s introduction",
+          "note": "He starts with the name Sue. The correction comes before he reconstructs the family connections in his head.",
+          "refs": [1]
+        },
+        {
+          "id": "uncle/first",
+          "place": "Patricia and Bob",
+          "label": "Remembered",
+          "locator": "Thanksgiving · first adoption",
+          "note": "Patricia is Richard’s sister. Her household makes him Zula’s uncle for the first time.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "uncle/second",
+          "place": "John and Alice",
+          "label": "Remembered",
+          "locator": "Thanksgiving · second adoption",
+          "note": "John’s household changes her immediate family without altering Richard’s degree of kinship.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "uncle/peter",
+          "place": "Meet Peter",
+          "label": "Introductions",
+          "locator": "Thanksgiving · Peter and Richard",
+          "note": "Richard now has a name and a face to associate with his niece’s boyfriend.",
+          "refs": [2]
+        },
+        {
+          "id": "uncle/drive",
+          "place": "The drive",
+          "label": "Day 0",
+          "locator": "Schloss Hundschüttler · Wallace declines the DVD",
+          "note": "He lends the device without knowing what kind of deal is taking place elsewhere at the resort.",
+          "refs": [2]
+        },
+        {
+          "id": "uncle/avatar",
+          "place": "Egdod looks down",
+          "label": "T’Rain",
+          "locator": "Day 1 · 9592 conference room, McFarlane, p. 4 on the later search",
+          "note": "He can see the game’s battlefield from above. His colleague’s mention of Zula surprises him.",
+          "refs": [2, 4, 3]
+        },
+        {
+          "id": "uncle/files",
+          "place": "The other drive",
+          "label": "Day 6",
+          "locator": "Georgetown · Peter’s security equipment, the surviving wireless drive",
+          "note": "Reaching the empty loft gives him an opportunity to examine the material Peter left behind.",
+          "refs": [5]
+        },
+        {
+          "id": "uncle/news",
+          "place": "Richard hears",
+          "label": "Days later",
+          "locator": "Day 15 · Richard recalls the email with three photographs",
+          "note": "Three images nearly disappear with the junk mail. They answer the question of what had been happening in the tower.",
+          "refs": [5]
+        },
+        {
+          "id": "uncle/flight",
+          "place": "China trip off",
+          "label": "At the airport",
+          "locator": "Day 15 · Laura at the terminal, continued just before Day 17",
+          "note": "Richard has made arrangements for a China trip. Olivia’s intervention gives him a reason to stay and listen.",
+          "refs": [5, 6]
+        },
+        {
+          "id": "uncle/proof",
+          "place": "A living hostage",
+          "label": "Day 18",
+          "locator": "The Schloss · Jones has Zula brought out above the valley",
+          "note": "Jones wants the uncle to recognise his niece from a distance. The news of survival is at last current.",
+          "refs": [5]
+        },
+        {
+          "id": "uncle/ladder",
+          "place": "Uncle and niece",
+          "label": "Day 21",
+          "locator": "Rope ladder · Reamde p. 923, translated in Martín, p. 195",
+          "note": "An embrace at the top comes before another separation. Richard can now tell Zula what he has wanted to say.",
+          "refs": [7, 5]
+        },
+        {
+          "id": "uncle/wall",
+          "place": "The cat",
+          "label": "Log wall",
+          "locator": "Day 21 · cabin window, Reamde pp. 1035–1036 in Martín, p. 202",
+          "note": "The cabin gives him cover but no certainty about which direction Jones is looking.",
+          "refs": [8, 5]
+        },
+        {
+          "id": "uncle/guests",
+          "place": "Yuxia arrives",
+          "label": "Iowa",
+          "locator": "Closing Thanksgiving · the approaching car and the invitation indoors",
+          "note": "A car entering the farm brings two of the people whose lives have become entangled with his family’s.",
+          "refs": [5]
+        }
+      ],
       "stops": [
-        "The old fence", "Sue, then Zula", "Patricia and Bob", "John and Alice", "Meet Peter", "The drive",
-        "1,000 gold pieces", "Xiamen", "Egdod searches", "Zula seen alive", "Richard hears", "China trip off"
+        "The old fence",
+        "Sue, then Zula",
+        "Patricia and Bob",
+        "John and Alice",
+        "Meet Peter",
+        "The drive",
+        "Egdod looks down",
+        "The other drive",
+        "Richard hears",
+        "China trip off",
+        "A living hostage",
+        "Uncle and niece",
+        "The cat",
+        "Yuxia arrives"
       ],
       "major": true,
-      "refs": [0, 1, 2, 3, 4, 5, 6]
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "name": "Zula’s decisions",
+      "note": "Trace the changes of plan Zula makes when someone else has chosen her destination.",
+      "visits": [
+        {
+          "id": "choice/cash",
+          "place": "Undeclared cash",
+          "label": "I-5",
+          "locator": "Day 0 · the Truck Crossing and the confession",
+          "note": "An electronic sign gives her the chance to reject Peter’s choice of border post. His explanation comes after the crossing.",
+          "refs": [2]
+        },
+        {
+          "id": "choice/gold",
+          "place": "1,000 gold pieces",
+          "label": "Day 1",
+          "locator": "Georgetown · the morning after the drive, Wallace opens REAMDE",
+          "note": "The payment instructions appear to leave little room for choice. Zula has to decide which of her characters can accompany Wallace.",
+          "refs": [2, 9]
+        },
+        {
+          "id": "choice/limbo",
+          "place": "Lost hours",
+          "label": "Torgai",
+          "locator": "Day 1 · the return from Limbo and Zula’s misgivings, Reamde p. 107",
+          "note": "The challenge of getting through keeps her at the keyboard while what she needs most is help outside the building.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "choice/hand",
+          "place": "An address",
+          "label": "By phone",
+          "locator": "Day 1 · Zula asks Corvallis about a healing spell",
+          "note": "She uses the language of an ordinary work call to find information her captors want.",
+          "refs": [2]
+        },
+        {
+          "id": "choice/missing",
+          "place": "Xiamen",
+          "label": "After Russia",
+          "locator": "Day 1 · Vladivostok stop, Csongor boards, Xiamen approach",
+          "note": "She notices that solving the problem for Ivanov could put the people on the plane in even more danger.",
+          "refs": [2, 4, 9]
+        },
+        {
+          "id": "choice/seen",
+          "place": "Zula writes",
+          "label": "Day 4",
+          "locator": "Xiamen · the loose trap in the washroom, letter read back on Day 15",
+          "note": "She leaves a message where the work of a plumber might one day bring it to light.",
+          "refs": [5]
+        },
+        {
+          "id": "choice/raid",
+          "place": "She says 505",
+          "label": "Fuse panel",
+          "locator": "Day 4 · basement, the circuit for 405 and the missing fuse for 505",
+          "note": "Protecting a stranger below puts her in danger from the people living above.",
+          "refs": [5]
+        },
+        {
+          "id": "choice/jones",
+          "place": "A new captor",
+          "label": "The explosion",
+          "locator": "Day 4 · Jones leaves the basement with Zula, then the boat",
+          "note": "The chain between captor and prisoner makes it impossible to choose her own exit from the building.",
+          "refs": [5, 4]
+        },
+        {
+          "id": "choice/strip",
+          "place": "The crash",
+          "label": "Days 5–6",
+          "locator": "British Columbia · the wreck, the mine and the offer to Jones",
+          "note": "An offer of access to Richard buys her time with her new captor.",
+          "refs": [5, 4]
+        },
+        {
+          "id": "choice/proof",
+          "place": "A living hostage",
+          "label": "Day 18",
+          "locator": "The Schloss · Jones has Zula brought out above the valley",
+          "note": "She can see Richard again, but her appearance above the valley is itself a demand placed on him.",
+          "refs": [5]
+        },
+        {
+          "id": "choice/ladder",
+          "place": "Uncle and niece",
+          "label": "Day 21",
+          "locator": "Rope ladder · Reamde p. 923, translated in Martín, p. 195",
+          "note": "She helps him up the last obstacle before hearing what he thinks of her.",
+          "refs": [7, 5]
+        },
+        {
+          "id": "choice/slope",
+          "place": "Olivia’s bike",
+          "label": "Abandon Mountain",
+          "locator": "Day 21 · talus slope, bicycles and the approach to Jake’s",
+          "note": "She accepts help on the exposed mountainside and follows Olivia off it.",
+          "refs": [5]
+        },
+        {
+          "id": "choice/defend",
+          "place": "Friends at risk",
+          "label": "Jake’s farm",
+          "locator": "Day 21 · Zula calls to Jake when Csongor and Marlon arrive",
+          "note": "She calls out before Jake can mistake Csongor and Marlon for members of Jones’s party.",
+          "refs": [5]
+        },
+        {
+          "id": "choice/service",
+          "place": "A call to Olivia",
+          "label": "Thanksgiving",
+          "locator": "Closing Thanksgiving · after the memorial, Sokolov shows his leg",
+          "note": "The woman who helped her on the mountain now appears across a video connection at the family gathering.",
+          "refs": [5]
+        }
+      ],
+      "stops": [
+        "Undeclared cash",
+        "1,000 gold pieces",
+        "Lost hours",
+        "An address",
+        "Xiamen",
+        "Zula writes",
+        "She says 505",
+        "A new captor",
+        "The crash",
+        "A living hostage",
+        "Uncle and niece",
+        "Olivia’s bike",
+        "Friends at risk",
+        "A call to Olivia"
+      ],
+      "major": true,
+      "refs": [2, 9, 4, 5, 7]
+    },
+    {
+      "name": "The missing jet",
+      "note": "Two lines of inquiry converge at an airport. The photographs help reconstruct Xiamen while the aircraft clue makes a second destination plausible.",
+      "visits": [
+        {
+          "id": "clues/hand",
+          "place": "An address",
+          "label": "By phone",
+          "locator": "Day 1 · Zula asks Corvallis about a healing spell",
+          "note": "The name written on a hand in Georgetown gives the inquiry a city before anyone has identified the Troll.",
+          "refs": [2]
+        },
+        {
+          "id": "clues/missing",
+          "place": "Xiamen",
+          "label": "After Russia",
+          "locator": "Day 1 · Vladivostok stop, Csongor boards, Xiamen approach",
+          "note": "Ivanov’s jet brings the party into Xiamen, making its pilots available for a second, very different assignment.",
+          "refs": [2, 4, 9]
+        },
+        {
+          "id": "clues/seen",
+          "place": "Zula writes",
+          "label": "Day 4",
+          "locator": "Xiamen · the loose trap in the washroom, letter read back on Day 15",
+          "note": "The towels describe preparations for the raid. They cannot record what will happen to the aircraft.",
+          "refs": [5]
+        },
+        {
+          "id": "clues/jones",
+          "place": "A new captor",
+          "label": "The explosion",
+          "locator": "Day 4 · Jones leaves the basement with Zula, then the boat",
+          "note": "The new captor gets access to a hostage who knows about the jet.",
+          "refs": [5, 4]
+        },
+        {
+          "id": "clues/plane",
+          "place": "A tail number",
+          "label": "Kinmen",
+          "locator": "Day 5 · Sokolov’s farewell to Olivia on the beach",
+          "note": "Olivia leaves the beach able to identify the aircraft in a later debriefing.",
+          "refs": [5]
+        },
+        {
+          "id": "clues/strip",
+          "place": "The crash",
+          "label": "Days 5–6",
+          "locator": "British Columbia · the wreck, the mine and the offer to Jones",
+          "note": "The reader knows the country of the crash before the people comparing the clues know it.",
+          "refs": [5, 4]
+        },
+        {
+          "id": "clues/news",
+          "place": "Richard hears",
+          "label": "Days later",
+          "locator": "Day 15 · Richard recalls the email with three photographs",
+          "note": "The report comes from the place the plane has already left. It sends John and Richard toward a departure terminal.",
+          "refs": [5]
+        },
+        {
+          "id": "clues/flight",
+          "place": "China trip off",
+          "label": "At the airport",
+          "locator": "Day 15 · Laura at the terminal, continued just before Day 17",
+          "note": "Olivia’s estimate concerns the jet’s destination. The handwriting can establish only the circumstances of Zula’s earlier captivity.",
+          "refs": [5, 6]
+        }
+      ],
+      "stops": [
+        "An address", "Xiamen", "Zula writes", "A new captor", "A tail number", "The crash", "Richard hears",
+        "China trip off"
+      ],
+      "major": true,
+      "refs": [2, 4, 9, 5, 6]
+    },
+    {
+      "name": "From hunters to allies",
+      "note": "Csongor begins as a specialist attached to Ivanov. By the time Zula calls out to Jake, he and the man he was sent to find are travelling together.",
+      "visits": [
+        {
+          "id": "crew/missing",
+          "place": "Xiamen",
+          "label": "After Russia",
+          "locator": "Day 1 · Vladivostok stop, Csongor boards, Xiamen approach",
+          "note": "Getting to China means working with the prisoners. Zula notices that Csongor understands more of their situation than Peter does.",
+          "refs": [2, 4, 9]
+        },
+        {
+          "id": "crew/raid",
+          "place": "She says 505",
+          "label": "Fuse panel",
+          "locator": "Day 4 · basement, the circuit for 405 and the missing fuse for 505",
+          "note": "Sending the raiders upstairs leaves Marlon alive below them. The man they have come to find can now join the survivors.",
+          "refs": [5]
+        },
+        {
+          "id": "crew/jones",
+          "place": "A new captor",
+          "label": "The explosion",
+          "locator": "Day 4 · Jones leaves the basement with Zula, then the boat",
+          "note": "The chase continues by water after the street escape. Csongor and Marlon are on the same side of it.",
+          "refs": [5, 4]
+        },
+        {
+          "id": "crew/luzon",
+          "place": "Money gone",
+          "label": "Day 17",
+          "locator": "Luzon · Csongor opens the recovered bag on the beach",
+          "note": "Reaching shore should be a relief. Losing the cash forces the party to find another way of financing the journey.",
+          "refs": [5]
+        },
+        {
+          "id": "crew/cafe",
+          "place": "A loaned avatar",
+          "label": "The café",
+          "locator": "Days 17–18 · Csongor enters the exchange on Marlon’s character",
+          "note": "A character belonging to Marlon gives Csongor a chance to see a money exchange from inside the game.",
+          "refs": [5]
+        },
+        {
+          "id": "crew/defend",
+          "place": "Friends at risk",
+          "label": "Jake’s farm",
+          "locator": "Day 21 · Zula calls to Jake when Csongor and Marlon arrive",
+          "note": "Zula’s recognition protects the pair at the house. Her former guard’s associate is now someone she needs to save.",
+          "refs": [5]
+        }
+      ],
+      "stops": ["Xiamen", "She says 505", "A new captor", "Money gone", "A loaned avatar", "Friends at risk"],
+      "major": true,
+      "refs": [2, 4, 9, 5]
     }
   ]
 }

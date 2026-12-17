@@ -9,15 +9,22 @@ const index = records => Object.fromEntries(records.filter(r => r.id).map(r => [
 const marks = index(names.geography.spec);
 const events = index(time.geography.events);
 
-test("Reamde · one adopted niece and a possible delay in the news", () => {
+test("Reamde · one adopted niece and her uncle’s estimate of the delay", () => {
   assert.deepEqual([marks["adopt-first"].to, marks["adopt-second"].to], ["zula", "zula"]);
   assert.deepEqual([marks.first.title, marks.second.title], ["Patricia and Bob", "John and Alice"]);
   assert.ok(events.correction.t < events.first.t && events.second.t < events.peter.t);
   assert.deepEqual([marks.delay.from, marks.delay.to], ["sighting", "note"]);
   assert.ok(events.seen.t < events.news.t && events.news.t < events.flight.t);
+  assert.equal(events.seen.date, "Day 4");
+  assert.match(events.seen.note, /paper towels/);
   assert.equal(events.news.date, "Days later");
+  assert.match(events.news.locator, /Day 15 .*three photographs/);
+  assert.match(events.news.note, /about ten days/);
   assert.match(events.news.note, /remains unknown/);
-  for (const id of ["seen", "news", "flight"]) assert.equal(events[id].certainty, "inferred");
+  for (const id of ["seen", "news"]) assert.equal(events[id].certainty, "canonical");
+  assert.equal(events.flight.certainty, "inferred");
+  assert.ok(events.flight.t < events.proof.t && events.proof.t < events.ladder.t);
+  assert.ok(events.ladder.t < events.wall.t && events.wall.t < events.guests.t);
   assert.ok(events.avatar.refs.some(i => time.geography.sources[i].includes("eprints.gla.ac.uk")));
   assert.equal(events.gold.track, "digital");
   assert.ok(time.geography.links.some(l => l.from === "seen" && l.to === "news" && l.kind === "time-jump"));
@@ -38,14 +45,18 @@ test("Fall · Daisy speaks before the flash that separates player from avatar", 
   checkRoute(reader, time, "#reamde-and-fall-timeline?event=light", "light");
 });
 
-test("Forthrasts · the note carries no location and the ferry sightings bracket Sophia’s stay", () => {
+test("Forthrasts · the note gives an old location and the ferry sightings bracket Sophia’s stay", () => {
   const g = journey.geography;
   const { samples, panels } = normalizeSpec(g.spec, g, journey);
-  assert.deepEqual(panels.map(p => p.unit), ["step", "step", "hour"]);
-  const { earlier, heard, outward, stay, inward } = index(samples);
+  assert.deepEqual(panels.map(p => p.unit), ["step", "step", "hour", "step"]);
+  const { address, earlier, heard, cancel, outward, stay, inward, key, map } = index(samples);
+  assert.equal(address.place, "Xiamen tower");
   assert.equal(earlier.place, "Place unknown");
+  assert.equal(earlier.evidence, "inferred");
   assert.equal(heard.kind, "report");
-  assert.equal(heard.evidence, "inferred");
+  assert.equal(heard.evidence, "primary");
+  assert.equal(cancel.evidence, "inferred");
+  assert.deepEqual([key.place, map.place], ["Fastness", "Open book"]);
   assert.deepEqual(samples.filter(s => s.dwellLen > 0).map(s => [s.id, s.dwellLen, s.travelerId]), [["stay", 48, "sophia"]]);
   assert.deepEqual([outward.kind, inward.kind], ["sighting", "sighting"]);
   assert.deepEqual([outward.position, inward.position], [stay.position, stay.end]);
@@ -54,24 +65,52 @@ test("Forthrasts · the note carries no location and the ferry sightings bracket
 
 test("Forthrasts · Sokolov follows Olivia, Richard never flies, no invented ferry crossing", () => {
   const reader = loadReader();
-  const [captives, pursuit, parents] = land.books.flatMap(b => b.routes);
-  assert.deepEqual(captives.stops, ["Seattle", "Xiamen"]);
+  const [captives, pursuit] = land.books[0].routes;
+  const [parents] = land.books[1].routes;
+  assert.deepEqual(captives.stops, ["Seattle", "Vladivostok", "Xiamen", "Floor 43"]);
   assert.equal(pursuit.name, "Sokolov");
   assert.deepEqual(pursuit.stops, ["Xiamen", "Gulangyu", "Kinmen"]);
   assert.equal(parents.name, "Zula and Csongor");
   assert.deepEqual(parents.stops, ["Seattle", "Port Townsend", "Seattle"]);
   assert.ok(land.passages.every(p => p.directed && p.break && !p.via && !p.mode));
-  assert.equal(land.passages.length, 5);
+  assert.equal(land.passages.length, 80);
+  const routes = land.books.flatMap(b => b.routes);
+  const cuts = routes.flatMap(r => r.stops.slice(1).map((to, i) => [r.stops[i], to]));
+  assert.deepEqual(land.passages.map(p => [p.from, p.to]).sort(), [...new Map(cuts.map(c => [JSON.stringify(c), c])).values()].sort());
   const S = land.places.settlements;
   assert.ok(S.Gulangyu[0] < S.Xiamen[0] && S.Xiamen[0] < S.Kinmen[0]);
   assert.ok(S["Port Townsend"][1] < S.Seattle[1]);
-  for (const v of [captives, pursuit, parents].flatMap(route => route.visits)) {
+  for (const v of routes.flatMap(route => route.visits)) {
     assert.ok(v.locator && v.refs.length && v.note);
     for (const { hash } of v.links) {
       const { params } = reader.parseHashRoute(hash);
       checkRoute(reader, journey, hash, params.item);
     }
   }
+});
+
+test("Forthrasts · separate worlds, both endings and book-local visit evidence", () => {
+  for (const view of [land, time]) {
+    const routes = view.books.flatMap(b => b.routes);
+    assert.equal(new Set(routes.map(r => JSON.stringify(r.stops))).size, routes.length);
+    const ids = new Set();
+    for (const book of view.books) for (const route of book.routes) {
+      assert.ok(route.stops.length >= 3);
+      assert.deepEqual(route.visits.map(v => v.place), route.stops);
+      for (const v of route.visits) {
+        assert.ok(v.id && !ids.has(v.id) && v.locator && v.note && v.refs.length);
+        ids.add(v.id);
+        for (const ref of v.refs) assert.match(book.sources[ref], /^https:\/\//);
+      }
+    }
+  }
+  const visits = index(land.books.flatMap(b => b.routes.flatMap(r => r.visits)));
+  assert.equal(visits["ransom/death"].place, "Limbo");
+  assert.equal(visits["home/thanksgiving"].place, "Iowa farm");
+  assert.equal(visits["watch/hill"].place, "Capitol Hill");
+  assert.equal(visits["morningflight/book"].place, "Map spread");
+  assert.ok(events.prim.t < events.cube.t && events.cube.t < events.farewell.t);
+  assert.ok(events.abyss.t < events.clocks.t && events.fog.t < events.park.t && events.park.t < events.book.t);
 });
 
 test("Across the water · two separate landscapes and the Snohomish confluence", () => {

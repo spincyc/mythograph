@@ -620,11 +620,11 @@ A dash under **Basis** marks a reading of the work or a close account of it. The
 | The System of the World | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/the-system-of-the-world) | — | [Record](../data/works/stephenson.json#L109) · [Evidence](readings/stephenson.md#reading-581) · [Data](../data/plates/stephenson.json) |
 | Cryptonomicon | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/cryptonomicon) | — | [Record](../data/works/stephenson.json#L127) · [Evidence](readings/stephenson.md#reading-582) · [Data](../data/plates/stephenson.json) |
 | Reamde | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/reamde) | — | [Record](../data/works/stephenson.json#L190) · [Evidence](readings/stephenson.md#reading-583) · [Data](../data/plates/stephenson.json) |
-| Fall; or, Dodge in Hell | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/fall-or-dodge-in-hell) | — | [Record](../data/works/stephenson.json#L247) · [Evidence](readings/stephenson.md#reading-584) · [Data](../data/plates/stephenson.json) |
-| Seveneves | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/seveneves) | — | [Record](../data/works/stephenson.json#L304) · [Evidence](readings/stephenson.md#reading-585) · [Data](../data/plates/stephenson.json) |
-| Termination Shock | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/termination-shock) | — | [Record](../data/works/stephenson.json#L368) · [Evidence](readings/stephenson.md#reading-586) · [Data](../data/plates/stephenson.json) |
-| Polostan | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/polostan) | — | [Record](../data/works/stephenson.json#L386) · [Evidence](readings/stephenson.md#reading-587) · [Data](../data/plates/stephenson.json) |
-| D: Heavy Water | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/d-heavy-water) | — | [Record](../data/works/stephenson.json#L404) · [Evidence](readings/stephenson.md#reading-588) · [Data](../data/plates/stephenson.json) |
+| Fall; or, Dodge in Hell | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/fall-or-dodge-in-hell) | — | [Record](../data/works/stephenson.json#L271) · [Evidence](readings/stephenson.md#reading-584) · [Data](../data/plates/stephenson.json) |
+| Seveneves | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/seveneves) | — | [Record](../data/works/stephenson.json#L328) · [Evidence](readings/stephenson.md#reading-585) · [Data](../data/plates/stephenson.json) |
+| Termination Shock | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/termination-shock) | — | [Record](../data/works/stephenson.json#L392) · [Evidence](readings/stephenson.md#reading-586) · [Data](../data/plates/stephenson.json) |
+| Polostan | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/polostan) | — | [Record](../data/works/stephenson.json#L410) · [Evidence](readings/stephenson.md#reading-587) · [Data](../data/plates/stephenson.json) |
+| D: Heavy Water | Neal Stephenson | [Atlas](https://spincyc.github.io/mythograph/#work/d-heavy-water) | — | [Record](../data/works/stephenson.json#L428) · [Evidence](readings/stephenson.md#reading-588) · [Data](../data/plates/stephenson.json) |
 
 <a id="subject-poetry"></a>
 ## Poetry & storytelling
