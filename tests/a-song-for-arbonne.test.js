@@ -46,6 +46,24 @@ test("The two paths break at the change of viewpoint, and the rope tree opens th
   }
 });
 
+test("Vanne descends the plateau rim to the rocks, with relief confined to the watch", () => {
+  const { coast, hills, rivers, ridges } = island.land;
+  const { settlements, regions } = island.places;
+  const [divide] = island.geography.panels.x;
+  assert.equal(divide, regions["Luth’s watch"][0]);
+  assert.equal(divide, regions["The garden"][2]);
+  const garden = island.geography.structures.filter(s => s.points.every(([x]) => x <= divide));
+  assert.ok(garden.length >= 120);
+  assert.ok(coast[0].every(([x]) => x <= divide));
+  assert.ok(coast[1].every(([x]) => x >= divide));
+  assert.ok(hills.length && hills.flat().every(([x]) => x > divide));
+  const [x, y] = settlements.Rocks;
+  assert.ok(coast[1].some(([u, v]) => u === x && v === y));
+  assert.ok(hills.flat().some(([u, v]) => u === x && v > settlements["Rope tree"][1] && v < y));
+  assert.deepEqual(rivers, []);
+  assert.deepEqual(ridges, []); // The high crags are a memory of Castle Baude.
+});
+
 test("Luth remembers the murmur during his watch and tries to whistle before the blade stops his scream", () => {
   assert.ok(events.prayer.t < events.night.t && events.night.order < events.prayer.order);
   assert.equal(events.prayer.narrativeRole, "flashback");

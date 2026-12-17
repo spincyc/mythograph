@@ -1,7 +1,7 @@
 // node tools/generators/a-song-for-arbonne.js [data/a-song-for-arbonne[-timeline|-kin|-score]]
 const fs = require("node:fs");
 const path = require("node:path");
-const { group, shape, line, times, ring, box, arc, smooth, dice, roof, ribbon } = require("../kit/shapes");
+const { group, shape, line, times, ring, box, arc, smooth, dice, roof, ribbon, hachures, shade, arch } = require("../kit/shapes");
 const { person, boat, tree, rock } = require("../kit/figures");
 const { wood, panel } = require("../kit/map");
 const { tree: family } = require("../kit/tree");
@@ -260,6 +260,46 @@ function kin() {
     { chart: "genealogy", cartouche: [700, 47], houses, nodes, edges, unions, vignettes }, [], [webb]);
 }
 
+// Chapter 1 ¶33–34, 42–45. Vanne goes over the side of the plateau
+// on the rope. Draw the rim and the foot of the drop together so the
+// relief, facets of the rock face and landing all share the same section.
+function escarpment(divide, rocks) {
+  // x, height on the page of the rim, height on the page of the surf.
+  const section = [
+    [divide, 605, 733], [771, 613, 732], [794, 640, 750], [832, 643, 753],
+    [845, 637, 741], [868, 609, 706], [895, 605, 702], [914, 593, 681],
+    [944, 603, 698], [957, 623, 717], [983, 621, 706], [1007, 598, 668],
+    [1026, 588, 659], [1047, 553, 641], [1079, 548, 644], [1108, 560, 659],
+    [1123, 553, 658], [1160, 543, 676], [rocks[0], 549, rocks[1]], [1197, 540, 663],
+    [1210, 525, 635], [1238, 522, 627], [1253, 491, 600], [1286, 479, 593],
+    [1298, 465, 572], [1317, 433, 525], [1344, 433, 528], [1367, 409, 496], [1400, 395, 484],
+  ];
+  const rim = section.map(([x, y]) => [x, y]);
+  const foot = section.map(([x, , y]) => x === rocks[0] ? rocks : [x, y]);
+  // A single low escarpment, set back from the panel boundary. The
+  // crags above Castle Baude belong to a memory, off this island.
+  const brow = rim.slice(2, -1).map(([x, y]) => [x, y - 13]);
+  const rng = dice(712);
+  const seams = section.map(([x, top, base], i) => {
+    const drift = () => x === divide || x === 1400 ? 0 : rng(-5, 5);
+    return [rim[i], [x + drift(), top + rng(21, 34)], [x + drift(), base - rng(14, 31)], foot[i]];
+  });
+  const face = group(
+    seams.slice(1).map((right, i) => {
+      const left = seams[i];
+      const tint = rim[i + 1][1] < rim[i][1] ? "#667283" : "#999eaa";
+      // Moonlit ledges on the projecting faces, darkened at water level.
+      return group(
+        shape([...left, ...right.slice().reverse()], "foundation", shade(tint, rng(.9, 1.1))),
+        shape([left[0], left[1], right[0]], "interior", shade(tint, 1.24)),
+        shape([left[3], left[2], right[3]], "masonry", shade(tint, .73), "diagonal"),
+      );
+    }),
+    hachures(rim, { length: 17, gap: 6, weight: .7 }),
+  );
+  return { face, foot, brow };
+}
+
 // Facing sketches of the same island at different scales. The plate
 // retains the bare gap between the wood and the palm, and the drop
 // between the knot and the rocks. Nothing joins the sketches by land.
@@ -275,16 +315,26 @@ function island() {
   const camp = group(
     // The palisade encloses the three domes only.
     [455, 535, 615].map((x, i) => {
-      const h = i === 1 ? 78 : 49;
-      return group(shape(box(x - 34, 216 - h, 68, h), "masonry", "#e5d9c8"),
-        roof(x - 34, 216 - h, 68, 44, { style: "dome", tint: "#bdc7c9" }),
-        times(5, j => line([[x - 28 + j * 14, 222 - h], [x - 28 + j * 14, 204]], .8, "rail", 1.45)));
+      const y = i === 1 ? 138 : 167;
+      return group(shape(box(x - 34, y, 68, 216 - y), "masonry", "#c2c6c6"),
+        roof(x - 34, y, 68, 44, { style: "dome", tint: "#c0d2e4" }),
+        shape(arc(x, y, 21, 44, 180, 360, 20), "interior", "#ecf3f8"),
+        shape(box(x - 36, y, 72, 5), "interior", "#dfe9ef"),
+        times(4, j => arch(x - 28 + j * 16, y + 10, 9, 194 - y - 10,
+          { tint: j === i ? "#ffdc84" : "#445a73" })));
     }),
     times(29, i => {
       const x = 391 + 10 * i;
       return shape([[x, 232], [x, 204], [x + 5, 196], [x + 10, 204], [x + 10, 232]], "roof", "#9b714d");
     }),
     line([[394, 222], [677, 222]], 2),
+  );
+  // Dark leaves and flecks of blossom make the garden edge legible
+  // without filling the open grass Blaise has to cross (¶13–19).
+  const hedge = (x, y, h, seed) => group(
+    tree(x, y, { kind: "bush", h, seed, tint: "#557567" }),
+    times(3, i => shape(ring(x - 10 + 10 * i, y - h / 2 + 4 * Math.sin(seed + 2 * i), 3, 3, 7),
+      "interior", ["#f2c3bb", "#d3888b", "#c7b1eb"][(seed + i) % 3])),
   );
   const garden = group(
     shape(ring(...at(bench, 22, 21), 82, 45, 42), "masonry", "#bead88"),
@@ -298,27 +348,21 @@ function island() {
     person(...at(palm, 18, 7), { scale: 3.5, dress: "robe", flip: true, tint: "#cccacc" }),
     [0, 1].map(i => person(...at(wait, -57 + i * 24, -27), { scale: 3.5, pose: "crouch", tint: "#ad805a" })),
     // Hedges stop short of the palm.
-    times(6, i => tree(460 + 43 * i, 724 + (i % 2) * 3, { kind: "bush", h: 28, seed: i })),
-    times(5, i => tree(446, 583 + i * 33, { kind: "bush", h: 24, seed: i + 8 })),
-    times(4, i => line(arc(...at(bench, -13, -42), 43 + 12 * i, 43 + 12 * i, 230, 310, 16), 1.6, "cable")),
+    times(6, i => hedge(460 + 43 * i, 724 + (i % 2) * 3, 28, i)),
+    times(5, i => hedge(446, 583 + i * 33, 24, i + 8)),
+    times(4, i => line(arc(...at(bench, -13, -42), 43 + 12 * i, 43 + 12 * i, 230, 310, 16), 1.6, "canal")),
   );
-  const cliff = [
-    [divide, 733], [825, 759], [911, 683], [970, 710], [1038, 646], [1085, 660],
-    rocks, [1248, 594], [1299, 575], [1327, 511], [1400, 480],
-  ];
+  const { face, foot, brow } = escarpment(divide, rocks);
   const rng = dice(470);
-  const ridge = cliff.map(([x, y]) => [x, y - 103]);
+  const rope = smooth([at(knot, 9, -24), at(knot, 24, 39), at(rocks, -5, -87), rocks], 10);
   const shore = group(
-    shape([...cliff, ...ridge.slice().reverse()], "foundation", "#afa083", "diagonal"),
-    times(9, i => {
-      const [x, y] = cliff[i];
-      return line([[x, y - 101], [x + rng(-8, 15), y - 48], [x, y - 4]], 1.4, "shaft");
-    }),
+    face,
     times(6, i => rock(...at(rocks, (i - 2) * 18, rng(4, 18) - Math.max(0, i - 3) * 17),
-      { w: 31, h: rng(17, 31), seed: i })),
+      { w: 31, h: rng(17, 31), seed: i, tint: "#8897a1" })),
     tree(...knot, { h: 168, seed: 6, tint: "#526e57" }),
-    line(arc(...at(knot, 0, -24), 12, 4, 0, 360, 18), 2.5, "cable"),
-    line(smooth([at(knot, 9, -24), at(knot, 24, 39), at(rocks, -5, -87), rocks], 10), 3.2, "cable"),
+    [-29, -24].map(dy => shape(ribbon(arc(...at(knot, 0, dy), 11, 4, -15, 195, 14), 4), "interior", "#e8c48a")),
+    shape(ribbon(rope, 6, 4.5), "interior", "#e8c48a"),
+    line(rope, 1.4, "cable"),
     // The empty ring recurs in the comparison of voices.
     line(arc(...at(knot, -161, -35), 68, 68, 0, 360, 42), 3.7, "canal"),
     person(...at(knot, -176, -3), { scale: 4.5, tint: "#4b637a" }),
@@ -340,10 +384,11 @@ function island() {
   const forests = [
     [145, 444, 77], [235, 385, 54], [95, 558, 90], [164, 682, 79],
     [101, 750, 83], [816, 331, 57], [1082, 207, 87], [1169, 251, 105], [1278, 210, 83], [1320, 193, 73],
-  ].map(([x, y, h], seed) => tree(x, y, { h, seed }));
+  ].map(([x, y, h], seed) => tree(x, y, { h, seed, tint: seed % 2 ? "#517864" : "#607d67" }));
   const pathToGarden = [track, bend, [345, 325], [309, 397], wait];
   const scene = group(camp, garden, shore, forests,
-    shape(ribbon(smooth(pathToGarden.slice(0, 3), 15), 15, 8), "interior", "#ccb187"),
+    shape(box(divide - 11, 12, 22, 936), "interior", "#95a9bc"),
+    shape(ribbon(smooth(pathToGarden.slice(0, 3), 15), 15, 8), "interior", "#b8a995", "diagonal"),
     times(10, i => {
       const x = rng(345, 420), y = rng(543, 653);
       return line([[x - 5, y - 10], [x, y], [x + 3, y - 11]], .65, "guide", 1.5);
@@ -352,10 +397,10 @@ function island() {
   const stop = (at, x, y) => ({ at, offset: [x, y], major: true, kind: "illustrated" });
   const places = {
     settlements: {
-      "Rough track": stop(track, 0, 28), "Two wait": stop(wait, 0, 33),
+      "Rough track": stop(track, 0, 28), "Two wait": stop(wait, -22, 33),
       "Hedge gap": stop(palm, -22, 19), "Evrard’s bench": stop(bench, 19, 94),
-      "South end": stop(turn, 0, 29), "Toward the wood": stop(back, 0, 33),
-      "Plateau": stop(plateau, 0, 6), "Rope tree": stop(knot, 43, -45),
+      "South end": stop(turn, 0, 29), "Toward the wood": stop(back, 9, -17),
+      "Plateau": stop(plateau, 28, -18), "Rope tree": stop(knot, 43, -45),
       "Forest": stop(forest, 0, 30), "Rocks": stop(rocks, 57, 28),
     },
     titles: {
@@ -410,7 +455,10 @@ function island() {
       { chart: "land", climate: "none", night: true, cartouche: [202, 92], compass: [126, 850], panels: { x: [divide] } }, routes),
     anchors, places, scene, passages,
     land: {
-      coast: [box(0, 0, divide, 960), [[divide, 0], [1400, 0], ...cliff.slice().reverse()]],
+      // The left frame is a full-bleed garden plan. Only the watch
+      // panel has a shore, and only its plateau carries relief.
+      coast: [box(0, 0, divide, 960), [[divide, 0], [1400, 0], ...foot.slice().reverse()]],
+      hills: [brow],
       forests: trees, roads: [{ kind: "track", minZoom: 1, points: pathToGarden.slice(0, 3) }],
     },
   };
