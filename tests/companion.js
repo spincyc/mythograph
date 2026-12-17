@@ -43,6 +43,19 @@ function checkAddress(reader, w) {
   checkRoute(reader, w, route({ [key]: target }), target);
 }
 
+// A geographic map needs relief. A full-page illustration or architectural
+// plan can instead use the paper as its ground. Some maps also have a
+// rectangular panel beside the surveyed coastline.
+function checkTerrain({ id, geography, land }) {
+  if (geography.chart !== "land") return;
+  const frame = polygon => polygon.length === 4 &&
+    [0, 1].every(axis => new Set(polygon.map(point => point[axis])).size === 2);
+  const illustrated = geography.structures?.length >= 80;
+  const relief = land.rivers.length || land.ridges.length || land.hills.length;
+  if (land.coast.some(frame)) assert.ok(illustrated, id + " has a rectangular coastline");
+  if (!relief) assert.ok(illustrated && land.coast.every(frame), id + " lacks terrain relief");
+}
+
 module.exports = function companion(group, ...ids) {
   const views = ids.map(id => {
     const spec = path.resolve(__dirname, "../data", id, "map.json");
@@ -59,6 +72,7 @@ module.exports = function companion(group, ...ids) {
     assert.deepEqual(lintCanon({ worlds, chapters: {}, comparisons: { atlases: [] }, tours: { tours: [] } }), []);
     for (const w of views) {
       assert.deepEqual(review(w).filter(blocking), [], w.id);
+      checkTerrain(w);
       assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w), w.id + " thumbnail budget");
       assert.equal(w.title, views[0].title, w.id);
       assert.deepEqual(w.books.map(b => b.title), views[0].books.map(b => b.title), w.id);
