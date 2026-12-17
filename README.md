@@ -6,7 +6,7 @@ Mythograph is an interactive atlas and reading room. Follow a character across b
 
 <!-- guide works -->
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 429 have something drawn for them in the library: 342 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 265 are research notes in this repository and have no page in the reader.
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 429 have something drawn for them in the library: 342 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 265 link to their research notes under **All 694 works**.
 
 <!-- /guide -->
 
@@ -24,7 +24,7 @@ Try these paths in a [complete build from this checkout](#build-your-own-atlas).
 
 **Find a book.** The library shows plates from every map, family tree, timeline, diagram, figure and study, and the [Douay-Rheims Bible](#douay-rheims-bible). Choose a kind to see only those, or pick a shelf. Type a title, author, region or sheet name to narrow the page. Use **Search** for towns and people. **Index** lists the same entries by title with every sheet in each collection. The address keeps your filters, so you can share or return to them.
 
-**Open an atlas.** Most collections have several sheets. Choose one under a plate or in the index, then move between them with the tabs in the explorer. One book can appear on several sheets, and one sheet can span several books. The regional charts behind [Malazan](https://spincyc.github.io/mythograph/#malazan) have their own [review](research/cartography/malazan-revision.md).
+**Open an atlas.** Most collections have several sheets. Choose one under a plate or in the index. Switch views from the header or the explorer. One book can appear on several sheets, and one sheet can span several books. The regional charts behind [Malazan](https://spincyc.github.io/mythograph/#malazan) have their own [review](research/cartography/malazan-revision.md).
 
 **Read a figure.** Some works have a [figure made for them](docs/volume-plates.md), such as [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3) or the two tracks of [*War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace). Select a mark for its note and source. Every mark has an address you can share, cite or return to.
 
@@ -32,8 +32,8 @@ Try these paths in a [complete build from this checkout](#build-your-own-atlas).
 
 **Take a [guided tour](docs/tours.md).** Open **Guided tours** and choose *Recognising a shore*. Follow a prompt to its sheet, then choose **Return to tour**. At the fifth stop, **Compare maritime voyages** connects the arrival in Ithaca with the voyage in Acts. **Save here** keeps one place in this browser. Reading limits hide later prompts only. Destination sheets can still reveal later events.
 
-- **Browse** by kind, shelf or name, as **Plates** or an **Index**. **Themes** adds tradition, era, scale, time and visual form. Choose **Paired readings** to compare source passages from works such as the *Odyssey* and *Ulysses*.
-- **Search** with `Ctrl+K` or `/`. Try *Dorin Rav*, *Cotillion*, *Cutter* or *Lady Stoneheart*. Search within an open world or the whole library. Select a person, event, or diagram stop to open its card and inspect its sources.
+- **Browse** by kind, shelf or name. Choose **Plates**, **A–Z** or **Subject**. The **All 694 works** tab includes titles that have only research notes. **Themes** adds tradition, era, scale, time and visual form. Choose **Compare books** to compare source passages from works such as the *Odyssey* and *Ulysses*.
+- **Search** with `Ctrl+K` or `/`. Try *Dorin Rav*, *Cotillion*, *Cutter* or *Lady Stoneheart*. Keyboard shortcuts search across works, people, places, tours and comparisons. The search button in an open world starts in that collection. Select a person, event, or diagram stop to open its card and inspect its sources.
 - **Explore** with the arrow keys to pan, pinch or scroll to zoom, and `Home` to fit the view. Toggle the explorer drawer with `B`. The toolbar changes the map style, region and visible layers. Use **All levels** on multi-tier cutaways and **Key** for the legend.
 - **Select** companion sheets, a series and one or more books, parts or seasons. A whole-work overview already includes the parts. In *The Name of the Rose*, choose days 4–5 on the map and switch to the timeline. The interval stays selected under the timeline’s own caption.
 - **Follow** one traveler across their appearances. For verified alternate identities the reader keeps the local spelling on each segment. Select **Identity & kin** to inspect changes, family, hosts and related figures.

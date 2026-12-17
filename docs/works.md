@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 429 have something drawn for them in the library: 342 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 265 are research notes. They are in this repository and not in the library.
+The register holds 694 works in 32 subjects and 235 research groups. 429 have something drawn for them in the library: 342 on atlas sheets, 8 in figures made for them, 6 in studies and 73 in the Bible reader. The other 265 lead to research notes through **All 694 works**.
 
 **In the library** opens what was drawn for the work in the hosted reader. The same `#work/<id>` fragment works in a [local build](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
