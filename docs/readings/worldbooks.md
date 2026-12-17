@@ -363,7 +363,7 @@ Checks [2 qualify · partial](../../research/verification-v7/tchaikovsky.md#shar
 
 **How does Katy become responsible for the man who taught her?**
 
-Rebellion places Katy’s medical work in eastern Germany a year after the Cull. Passage summaries record a threat to hang Emil and later show both travellers at the abbot’s table. They leave SFBook’s rescue trip to Poland unconfirmed.
+Rebellion places Katy’s medical work in eastern Germany a year after the Cull. In [chapter 1, Amidst the Bones](https://samples.overdrive.com/bloody-deluge?.epub-sample.overdrive.com), the van runs out of fuel outside Wrocław. Katy must sleep before she can drive safely. Emil offers to look for diesel. The pair later sit at the abbot’s table. Where someone threatened to hang Emil remains unclear, as does SFBook’s account of a separate rescue trip to Poland.
 
 **Records** · Link the standalone novella and its appearance in Journal of the Plague Year to one work. Give each relationship and place claim its own source.
 
@@ -464,7 +464,7 @@ The recorded ebook check at PT12–13 confirms Belts and Bracers under Adrian Tc
 
 **Design** · Set two narrow columns beside the contents. Number every entry in the first and only stories in the second. Justina Robson’s introduction gets a blank beside its 1. The next row pairs 2 with 1 and carries the ebook heading. Searching either spelling highlights that row and opens the competing spellings with their sources. Keep the order fixed.
 
-**Try it** · Searching Belt must return one novella by Tchaikovsky. Cherivell should appear only as the shop location in the collection description.
+**Try it** · Searching Belt must return one novella by Tchaikovsky. The collection description places the shop in Cherivell. Compare [sections One and Two](https://samples.overdrive.com/?crid=a07bad82-4ea6-455c-8cc0-2ffe41f2b29b&.epub-sample.overdrive.com). Aboard the barge the doctors are heading east. The story then goes back twenty days to their shop in Cinquetann Riverport, a district of Cherivell.
 
 **Another question** · Which places do the doctors reach? A reviewer describes Catt, Fisher and Crabbe arriving in Arvenir but reports Dorhambri through Catt’s mention of the Vathesk. Mark arrival and mention separately. The reference alone establishes neither a visit nor a species range. [Goodreads · Lata’s reader review, 30 November 2020, Belt and Bracers section](https://www.goodreads.com/en/book/show/50891072-the-tales-of-catt-and-fisher)
 
