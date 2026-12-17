@@ -1,6 +1,6 @@
 {
   "chart": "land",
-  "note": "The castle of Count Westwest. The book gives no measured distances or compass bearings for this walk, so every position is a guess. The wooden bridge leads from the highway. The school stands behind the church, and the Herrenhof is close to Barnabas’s house. The street comes near the hill and turns aside. The lighted village of the evening and K.’s morning view of the castle share one winter landscape. The bridge might cross a different stream.",
+  "note": "The castle of Count Westwest. The book gives no measured distances or compass bearings for this walk, so every position is a guess. The wooden bridge leads from the highway. The school stands behind the church, and the Herrenhof is close to Barnabas’s house. The street comes near the hill and turns aside. The lighted village of the evening and K.’s morning view of the castle share one winter landscape. The snow reaches the cottage windows, yet barely covers the hill. The brook runs past the festival meadow in Olga’s story. Its course under the bridge is a guess.",
   "sources": [
     "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_erste_Kapitel",
     "https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_zweite_Kapitel",
@@ -17,16 +17,28 @@
   ],
   "allEstimated": true,
   "structures": [
-    { "points": [[0,0], [1400,0], [1400,960], [0,960]], "kind": "interior", "tint": "#e9f1f5" },
     {
-      "points": [[0,0], [1399,0], [1399,338], [1310,312], [387,324], [285,309], [135,342], [0,320]],
+      "points": [
+        [0,655], [36,677], [69,706], [96,728], [119,751], [130,778], [150,834], [165,858], [189,880],
+        [232,908], [262,923], [295,931], [340,936], [387,935], [429,929], [490,917], [522,920], [573,938],
+        [618,956], [631,964], [0,964]
+      ],
+      "kind": "glass",
+      "tint": "#c1d8e6"
+    },
+    {
+      "points": [
+        [0,0], [1400,0], [1400,361], [1380,309], [1362,278], [1336,257], [1288,233], [1242,211], [1182,180], [1119,149],
+        [1057,140], [939,126], [880,125], [820,131], [763,147], [716,161], [655,188], [602,229],
+        [568,258], [504,312], [477,354], [401,361], [285,346], [135,362], [0,351]
+      ],
       "kind": "interior",
       "tint": "#cbdde4"
     },
     {
       "points": [
-        [0,236], [75,249], [102,241], [178,237], [243,251], [320,253], [385,224], [437,219], [570,249], [650,210],
-        [807,303], [0,489]
+        [0,236], [75,249], [102,241], [178,237], [243,251], [320,253], [385,224], [437,219], [566,249], [526,291],
+        [498,315], [477,354], [446,361], [304,375], [0,489]
       ],
       "kind": "interior",
       "tint": "#d9e7eb"
@@ -89,8 +101,8 @@
         [594.5,362.5], [583.1,367.5], [572.7,366.3], [562.7,367.2], [553.1,368.9], [544,371.2], [536,370],
         [519.1,370.3], [501.7,365.3], [491.6,361.9], [481.9,353.7], [475.6,346.8], [470.6,340.7], [465.1,338.1]
       ],
-      "kind": "interior",
-      "tint": "#556d70"
+      "kind": "glass",
+      "tint": "#18383f"
     },
     {
       "points": [
@@ -653,7 +665,9 @@
     {
       "points": [
         [0,440], [110,404], [289,360], [450,343], [582,390], [764,374], [930,400], [1293,360], [1398,386],
-        [1398,956], [1,954]
+        [1398,956], [618,956], [573,938], [522,920], [490,917], [429,929], [387,935], [340,936],
+        [295,931], [262,923], [232,908], [189,880], [165,858], [150,834], [130,778], [119,751],
+        [96,728], [69,706], [36,677], [0,655]
       ],
       "kind": "interior",
       "tint": "#e9f1f5"

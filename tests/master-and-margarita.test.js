@@ -2,11 +2,19 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
 const journeys = require("../atlas/journeys");
+const { contains } = require("../atlas/render/base");
 
 const { worlds: [sheet] } = compile({ spec: "data/master-and-margarita/map.json" });
 const { settlements, estimates, titles } = sheet.places;
 const [book] = sheet.books;
 const route = name => book.routes.find(r => r.name === name);
+
+test("the two reaches of the Moscow River leave the steps and the southwest inset on dry ground", () => {
+  const onLand = ([x, y]) => sheet.land.coast.some(bank => contains(bank, x, y));
+  assert.equal(sheet.land.rivers.length, 2);
+  assert.ok(sheet.land.rivers.flat().every(point => !onLand(point)));
+  assert.ok(Object.values({ ...settlements, ...estimates }).every(onLand));
+});
 
 test("Margarita reaches Latunsky off the Arbat, then returns through Dorogomilovo to Sadovaya", () => {
   const flight = route("Margarita, the flight");

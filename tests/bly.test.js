@@ -50,6 +50,15 @@ test("Laura places the two villages on opposite sides of her hall door", () => {
   assert.deepEqual([Math.min(...trees), Math.max(...trees)], [-15, 12]);
 });
 
+test("the road west crosses the stream before Laura meets the General among the hills", () => {
+  const { land, places } = karnstein;
+  const [home] = places.settlements["Laura’s schloss"];
+  const [bend, road] = places.settlements["The bend"];
+  assert.ok(land.rivers.some(stream => stream.some(([x, y]) => bend < x && x < home && Math.abs(y - road) < 6)));
+  assert.ok(land.hills.some(slope => slope.every(([, y]) => y < road)));
+  assert.ok(land.hills.some(slope => slope.every(([, y]) => y > road)));
+});
+
 test("Carmilla’s three names, Laura’s dream and the commission’s report stay distinct", () => {
   const [carmilla, general, laura] = karnstein.books[0].routes;
   const names = Object.entries(karnstein.places.titles).filter(([, t]) => t[4] === "warning").map(([n]) => n);

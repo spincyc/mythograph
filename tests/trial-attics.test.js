@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
+const { closestOnPoly } = require("../atlas/render/base");
 const { legs, breakBefore } = require("../atlas/journeys");
 
 const { worlds: [trial, castle] } = compile({ ids: ["trial-attics", "castle-village"] });
@@ -50,6 +51,15 @@ test("the main street turns aside and the surveyor comes back by sledge", () => 
   assert.ok(castle.geography.allEstimated);
   const amber = castle.geography.structures.filter(s => ["#ffb73c", "#efa536"].includes(s.tint));
   assert.ok(amber.length && amber.every(s => s.points.every(([, b]) => b > 350)));
+});
+
+test("the winter view puts the hill above the bend and the brook under the wooden bridge", () => {
+  const [x, y] = point(castle, "Wooden bridge");
+  const [cx, cy] = point(castle, "The castle");
+  const [, bend] = point(castle, "The bend");
+  assert.ok(castle.land.rivers.some(brook => closestOnPoly(brook, x, y, false).dist < 6));
+  assert.ok(castle.land.hills.some(slope => closestOnPoly(slope, cx, cy, false).dist < 15));
+  assert.ok(castle.land.hills.flat().every(([, b]) => b < bend));
 });
 
 test("Barnabas takes K. home, then Olga leads him to the nearer inn", () => {

@@ -1,12 +1,23 @@
 {
   "chart": "land",
-  "note": "Laura measures the forest in Styria from her hall door. Looking out, she has west on her right. Three miles west along the road lie the ruins of Karnstein. The scale measures east and west on the forest strip. The bends, the Drunstall fork, the meeting place and the plans of both buildings are guesses. The two larger views show the chapel and the schloss. The ball and Gratz lie off the strip. The arrows below give no bearings. The portrait is imagined.",
+  "note": "Laura measures the forest in Styria from her hall door. Looking out, she has west on her right. Three miles west along the road lie the ruins of Karnstein. The scale measures east and west on the forest strip. Laura’s schloss stands on a low rise. West of her gate the road crosses the stream and winds among wooded hills. A second rise overlooks the deserted village. The slopes, the winding course of the stream, the Drunstall fork, the meeting place and the plans of both buildings are guesses. The two larger views show the chapel and the schloss. The ball and Gratz lie off the strip. The arrows below give no bearings. The portrait is imagined.",
   "sources": ["https://www.gutenberg.org/cache/epub/10007/pg10007.txt"],
   "allEstimated": true,
+  "climate": "none",
   "cartouche": [190, 54],
   "compass": [184, 273],
   "scale": { "label": "5 miles", "units": "mi", "width": 200 },
   "structures": [
+    {
+      "points": [
+        [834,427], [843,437], [847,449], [843,462], [847,472], [861,481], [870,495], [867,508], [874,519],
+        [881,543], [894,557], [916,567], [929,583], [950,594], [974,601], [987,612], [993,632], [1006,644],
+        [991,634], [984,615], [973,605], [947,598], [924,587], [912,571], [890,561], [875,546], [868,520],
+        [861,509], [864,496], [858,485], [842,475], [839,462], [843,449], [840,438]
+      ],
+      "kind": "water",
+      "tint": "#6c8989"
+    },
     {
       "points": [
         [13.7,527.5], [20.5,527.2], [29.8,526.6], [40.9,525.9], [53.2,525.3], [65.9,524.7], [78.4,524.3],
@@ -51,6 +62,9 @@
       "kind": "interior",
       "tint": "#ecddb1"
     },
+    { "points": [[860,528], [875,521], [890,526], [892,537], [877,534], [862,540]], "kind": "masonry", "tint": "#c5b699" },
+    { "points": [[860,528], [875,521], [890,526], [890,529], [875,524], [861,531]], "kind": "interior", "tint": "#ede4c7" },
+    { "points": [[862,540], [877,533], [892,537], [892,540], [877,536], [862,543]], "kind": "interior", "tint": "#ede4c7" },
     {
       "points": [
         [821.2,523.8], [825.1,530.7], [830.5,540.6], [836.9,551.8], [844.1,562.5], [851.7,571.2], [859.5,577],
