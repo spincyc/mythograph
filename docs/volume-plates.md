@@ -29,6 +29,7 @@ A [companion sheet](maps.md#one-map) belongs to a group of works, outside the re
 * [Sherlock Holmes’s London](../data/sherlock-holmes/map.json) covers all nine books on one map drawn to scale. Invented addresses stand in the district the text names and are marked as estimates.
 * [Two Women, One Name](../data/woman-in-white/map.json) follows the names of Laura Fairlie and Anne Catherick in *The Woman in White*, from the first white frock to the last word carved on the stone.
 * [Two Cities](../data/two-cities/map.json) follows Darnay through three trials on matching plans of London and Paris, with the Dover road and the packet crossing between them.
+* [The county and the town](../data/middlemarch/map.json) joins the families of *Middlemarch* through Bulstrode’s two marriages. Six tours follow debts, inheritances and offers of money.
 
 ## Research data
 

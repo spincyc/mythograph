@@ -89,7 +89,7 @@ function geometry(spec, file, origin = file, options = {}) {
           "allLevels",
         ]
       : genealogy
-        ? ["cartouche", "panels", "bands", "houses", "nodes", "unions", "edges", "keyLabels", "annotations", "dynamic"]
+        ? ["cartouche", "subtitle", "panels", "bands", "houses", "nodes", "unions", "edges", "keyLabels", "annotations", "dynamic"]
         : timeline
           ? [
               "cartouche",
@@ -296,6 +296,7 @@ function geometry(spec, file, origin = file, options = {}) {
     });
   }
   if (genealogy) {
+    if (Object.hasOwn(g, "subtitle")) geography.subtitle = string(g.subtitle, at + ".subtitle");
     const bandKinds = ["world", "house", "era", "realm", "generation", "program"];
     const nodeKinds = ["person", "god", "composite", "clone", "ai", "lineage", "paradox", "animal", "artifact"];
     const nodeStatuses = ["canonical", "inferred", "disputed", "erased"];
@@ -316,6 +317,7 @@ function geometry(spec, file, origin = file, options = {}) {
       "substitution",
       "ancestor",
       "kin",
+      "bond",
       "time-loop",
       "bootstrap",
       "world-split",
@@ -554,7 +556,7 @@ function geometry(spec, file, origin = file, options = {}) {
     if (Object.hasOwn(g, "unions")) {
       geography.unions = list(g.unions, at + ".unions").map((item, i) => {
         const loc = at + ".unions[" + i + "]";
-        record(item, loc, ["id", "partners", "at", "kind", "dates", "label", "children", "certainty", "busY", "pinLabel", "note"]);
+        record(item, loc, ["id", "partners", "at", "kind", "dates", "label", "children", "certainty", "busY", "pinLabel", "note", "color", "weight"]);
         const partners = list(item.partners, loc + ".partners", 2).map((pid, j) => {
           const s = string(pid, loc + ".partners[" + j + "]");
           expect(nodeIds.has(s), loc + ".partners[" + j + "]", "unknown partner node " + s);
@@ -594,6 +596,8 @@ function geometry(spec, file, origin = file, options = {}) {
           ...(item.dates !== undefined ? { dates: string(item.dates, loc + ".dates") } : {}),
           ...(item.label !== undefined ? { label: string(item.label, loc + ".label") } : {}),
           ...(children.length ? { children } : {}),
+          ...(item.color !== undefined ? { color: color(item.color, loc + ".color") } : {}),
+          ...(item.weight !== undefined ? { weight: number(item.weight, loc + ".weight", 1, 8) } : {}),
           ...(item.busY !== undefined ? { busY: number(item.busY, loc + ".busY", 0, HEIGHT) } : {}),
           ...(item.pinLabel ? { pinLabel: boolean(item.pinLabel, loc + ".pinLabel") } : {}),
           ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),

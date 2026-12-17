@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 58 timelines. Their 2,524 events and 641 links each have a locator and at least one source. The 26 genealogies have 1091 cards and 630 named forms with context. Each card identifies a scene or passage and cites its evidence. The 66 analytical diagrams use 15 forms with 292 zoomable zones and 713 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 58 timelines. Their 2,524 events and 641 links each have a locator and at least one source. The 27 genealogies have 1136 cards and 630 named forms with context. Each card identifies a scene or passage and cites its evidence. The 66 analytical diagrams use 15 forms with 292 zoomable zones and 713 indexed stops.
 
 <!-- /guide -->
 
@@ -114,6 +114,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Mason & Dixon | [warp · dilation · 35](../data/mason-dixon-timeline/geography.json) | — | [itinerary · Visto Stations, Survey Stops & the Missing 11 Days](../data/mason-dixon-itinerary/map.json) | **1752 Calendar-Rift & Nested Storytelling Frame Diagram** · **Enlightenment Straight-Line Geometry vs. Geomantic Sha Axis** |
 | Vineland | [chronicle · 32](../data/vineland-timeline/geography.json) | [26 / 7 / 14](../data/vineland-genealogy/geography.json) | [testimony · 24fps Reels, Federal Files & Witness Access](../data/vineland-testimony/map.json) | **Generational Media-Capture & Political Eras Matrix (Print → Film → TV → Mainframe)** · **Karmic Debt & Thanatoid Balance Ledger** |
 | Inherent Vice | [clock · 36](../data/inherent-vice-timeline/geography.json) | — | [faction-board · Golden Fang Evidence Board](../data/inherent-vice-board/map.json) | **Conspiracy / Board-of-Strings Investigation Network** |
+| Middlemarch | — | [45 / 14 / 16](../data/middlemarch/geography.json) | — | — |
 | The Woman in White | — | — | [board · Two Women, One Name](../data/woman-in-white/map.json) | — |
 
 <!-- /guide -->

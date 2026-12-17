@@ -1512,6 +1512,7 @@ function buildSite(data, dir, options = {}) {
     // Per-world lazy payload holds geometry, places, passages, and books.
     const worldPayload = {
       id: w.id,
+      ...(w.companion ? { companion: w.companion } : {}),
       geography: w.geography,
       land: w.land,
       places: w.places,

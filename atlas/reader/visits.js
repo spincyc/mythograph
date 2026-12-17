@@ -14,6 +14,7 @@
   }
 
   function selectVisit({ book, route, index }) {
+    if (MR.hasFamilyTours?.() && MR.dynamicViewKey()) MR.resetDynamicView({ refit: false });
     MR.routes = [];
     MR.previousName = route.name;
     if (MR.activeSeries !== book.series) MR.selectSeries(book.series, book.title);

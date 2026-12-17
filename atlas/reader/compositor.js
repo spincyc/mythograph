@@ -766,7 +766,7 @@
       MR.lastLabelKey = lblKey;
     }
 
-    const shown = MR.displayOpts.routes && MR.usesJourneyOverlay() ? visibleRoutes() : [];
+    const shown = MR.displayOpts.routes && MR.usesJourneyOverlay() ? visibleRoutes(Boolean(c.genealogy)) : [];
     const jKey = [
       MR.data.id,
       MR.style,
@@ -925,13 +925,15 @@
     const dockGap = window.innerWidth <= 720 && !mobileDrawerH ? 56 : 14;
     const dockHeight = dock.hidden ? 0 : (dock.offsetHeight || 82) + dockGap;
     const bottomInset = mobileDrawerH + (dockHeight || dynBarH || 24);
+    // With the phone Explorer open the zoom control sits over the top generation.
+    const topInset = mobileDrawerH && MR.hasFamilyTours() ? $("percent").parentElement.offsetHeight : 0;
     const pad = MR.viewW < 620 ? 10 : 24;
     const availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
-    const availH = Math.max(120, MR.viewH - bottomInset - 2 * pad);
+    const availH = Math.max(120, MR.viewH - topInset - bottomInset - 2 * pad);
     MR.fitted = Math.min(availW / world[2], availH / world[3]);
     const s = Math.min(availW / box[2], availH / box[3], 32 * MR.fitted);
     const tx = leftInset + pad + availW / 2 - (box[0] + box[2] / 2) * s;
-    const ty = pad + availH / 2 - (box[1] + box[3] / 2) * s;
+    const ty = topInset + pad + availH / 2 - (box[1] + box[3] / 2) * s;
     return { x: tx, y: ty, scale: s };
   }
 

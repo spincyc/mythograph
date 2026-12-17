@@ -653,8 +653,24 @@
     const ctrl = MR.dynamicControls;
     const parts = [];
 
-    // 1. Curated per-source presets (shared across all 3 dynamic chart families)
-    if (ctrl.presets?.length) {
+    if (MR.hasFamilyTours()) {
+      const current = MR.usesJourneyOverlay() && MR.routes[MR.activeRoute];
+      for (const [bi, book] of MR.data.books.entries()) {
+        if (!book.routes.length) continue;
+        const active = current && MR.selectedBooks.includes(book) ? current : null;
+        parts.push(`<div class="dyn-group">
+          <div class="dyn-group-head"><h3>${esc(book.title)} · Tours</h3></div>
+          <div class="dyn-chips">${book.routes.map((r, i) =>
+            `<button type="button" class="dyn-chip" data-tour-book="${bi}" data-tour-route="${i}" aria-pressed="${active?.name === r.name}">${esc(r.name)}</button>`
+          ).join("")}</div>
+          ${active ? `<div class="dyn-hint">${esc(active.stops.join(" → "))}</div>
+          <div class="dyn-hint">${esc([active.time, active.note].filter(Boolean).join(" · "))}</div>` : ""}
+        </div>`);
+      }
+    }
+
+    // Keep authored presets alongside tours, without the automatic suggestions.
+    if (ctrl.presets?.length && (!MR.hasFamilyTours() || MR.data.geography.dynamic?.presets)) {
       parts.push(`<div class="dyn-group">
         <div class="dyn-group-head"><h3>Curated Views</h3></div>
         <div class="dyn-presets">${ctrl.presets
@@ -1730,6 +1746,13 @@
         const btn = e.target.closest("button");
         if (!btn || !MR.isDynamicChart()) return;
         const d = btn.dataset;
+        if (d.tourBook !== undefined) {
+          const book = MR.data.books[+d.tourBook];
+          const route = book.routes[+d.tourRoute];
+          if (btn.getAttribute("aria-pressed") === "true") MR.setBooks([]);
+          else MR.selectVisit({ book, route, index: -1 });
+          return;
+        }
         if (d.dynPreset !== undefined) {
           const preset = MR.dynamicControls?.presets?.[+d.dynPreset];
           if (preset) applyDynamicPreset(preset);

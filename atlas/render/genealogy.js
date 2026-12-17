@@ -6,6 +6,7 @@ const AtlasGenealogy = ((base) => {
     parent: { label: "Bloodline", glyph: "", dash: null, width: 1.55, arrow: true, group: "blood", layer: "structural" },
     ancestor: { label: "Ancestor", glyph: "⋮", dash: [4, 2], width: 1.5, arrow: true, group: "blood", layer: "structural" },
     kin: { label: "Kin", glyph: "∼", dash: [2, 3], width: 1.45, arrow: false, group: "blood", layer: "structural" },
+    bond: { label: "Bond", glyph: "", dash: [5, 3], width: 1.45, arrow: false, group: "union", layer: "structural" },
     adoptive: { label: "Adoptive", glyph: "◇", dash: [3.2, 2.8], width: 1.35, arrow: true, group: "blood", layer: "structural" },
     foster: { label: "Foster / Ward", glyph: "◇", dash: [2.2, 3.2], width: 1.25, arrow: true, group: "blood", layer: "structural" },
     marriage: { label: "Marriage", glyph: "=", dash: null, width: 1.8, arrow: false, group: "union", layer: "structural" },
@@ -49,7 +50,7 @@ const AtlasGenealogy = ((base) => {
     political: {
       id: "political",
       label: "Dynastic & Institutional",
-      edges: new Set(["adoptive", "foster", "marriage", "eugenics", "substitution", "secret-parent"]),
+      edges: new Set(["bond", "adoptive", "foster", "marriage", "eugenics", "substitution", "secret-parent"]),
       unions: new Set(["marriage", "breeding", "secret"]),
       capsules: false,
     },
@@ -131,8 +132,9 @@ const AtlasGenealogy = ((base) => {
     return c.blood || c.pen;
   }
 
-  function unionColor(c, kind) {
+  function unionColor(c, kind, color) {
     if (c.ink) return c.pen;
+    if (color) return color;
     if (kind === "incest" || kind === "secret") return c.accent || c.loop;
     if (kind === "breeding") return c.special || c.trim;
     if (kind === "crossworld") return c.loop || c.special;
@@ -4449,7 +4451,7 @@ const AtlasGenealogy = ((base) => {
       let unionSvg = "";
       for (const u of geom.unions) {
         if (u._hidden) continue;
-        const col = unionColor(c, u.kind);
+        const col = unionColor(c, u.kind, u.color);
         const baseOp = u.certainty === "false-belief" ? 0.45 : u.certainty === "disputed" ? 0.65 : u.certainty === "inferred" ? 0.76 : 0.92;
         const uScale = u._opacity !== undefined ? u._opacity : 1;
         const op = u._opacity !== undefined ? String(round(baseOp * uScale * 10) / 10) : u.certainty === "false-belief" ? ".45" : u.certainty === "disputed" ? ".65" : u.certainty === "inferred" ? ".76" : ".92";
@@ -4457,10 +4459,10 @@ const AtlasGenealogy = ((base) => {
         let itemSvg = "";
         for (const seg of u.partnerSegs) {
           if (u.kind === "marriage" && u.certainty === "canonical") {
-            itemSvg += path(seg.d, `fill="none" stroke="${col}" stroke-width="2.6" opacity="${op}"`);
+            itemSvg += path(seg.d, `fill="none" stroke="${col}" stroke-width="${u.weight ?? 2.6}" opacity="${op}"`);
             itemSvg += path(seg.d, `fill="none" stroke="${c.paper}" stroke-width=".9" opacity="${uScale < 0.99 ? op : ".95"}"`);
           } else {
-            itemSvg += path(seg.d, `fill="none" stroke="${col}" stroke-width="1.6" opacity="${op}"${pDash}`);
+            itemSvg += path(seg.d, `fill="none" stroke="${col}" stroke-width="${u.weight ?? 1.6}" opacity="${op}"${pDash}`);
           }
         }
         if (u.childDropD) {
@@ -4726,7 +4728,7 @@ const AtlasGenealogy = ((base) => {
             ? `${data.author} · Lineage & Pedigree`
             : "Lineage & Pedigree"
           : rawSub;
-      const sub = dyn?.subtitleOverride || baseSub;
+      const sub = dyn?.subtitleOverride || data.geography.subtitle || baseSub;
       const subW = estWidth(sub.toUpperCase(), 8.0) + sub.length * 1.4;
       const boxW = Math.min(540, Math.max(210, Math.max(estWidth(title, 15, 1.05), subW) + 38));
       const boxH = 44;

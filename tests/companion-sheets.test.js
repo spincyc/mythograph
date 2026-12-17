@@ -16,7 +16,7 @@ test("a companion sheet stays out of the taxonomy, and every volume on it opens 
   assert.deepEqual(companions.map(w => w.id), [
     "narnia", "tain", "treasure-island", "sherlock-holmes",
     "jane-eyre", "the-moonstone", "woman-in-white", "pride-and-prejudice",
-    "two-cities",
+    "two-cities", "middlemarch",
   ]);
   const roots = new Set(require("../data/taxonomy.json").collections.map(c => c.title));
   for (const w of companions) {

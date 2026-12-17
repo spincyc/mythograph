@@ -352,8 +352,13 @@ var _MR = (() => {
     return DYNAMIC_CHARTS.has(ch);
   };
 
+  MR.hasFamilyTours = function hasFamilyTours(w = MR.data) {
+    return Boolean(w?.companion && w.geography?.chart === "genealogy" && w.books?.some(b => b.routes.length));
+  };
+
   MR.usesJourneyOverlay = function usesJourneyOverlay(w = MR.data) {
-    return !MR.isDynamicChart(w);
+    // Tour badges belong to the full tree. A panel or cone moves the cards.
+    return !MR.isDynamicChart(w) || (MR.hasFamilyTours(w) && !MR.dynamicViewKey(MR.dynamicView, w));
   };
 
   MR.dynamicViewKey = function dynamicViewKey(dv = MR.dynamicView, w = MR.data) {

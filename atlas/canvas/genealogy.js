@@ -544,7 +544,7 @@
 
   function drawUnion(ctx, c, u, hasLS, { showLabel = false, boost = 0 } = {}) {
     if (u._hidden && !boost) return;
-    const col = genealogyMod.unionColor(c, u.kind);
+    const col = genealogyMod.unionColor(c, u.kind, u.color);
     const baseOp = boost
       ? 1
       : u.certainty === "false-belief"
@@ -568,7 +568,7 @@
       }
       if (u.kind === "marriage" && u.certainty === "canonical") {
         ctx.strokeStyle = col;
-        ctx.lineWidth = 2.6 + boost * 0.7;
+        ctx.lineWidth = (u.weight ?? 2.6) + boost * 0.7;
         ctx.globalAlpha = op;
         ctx.setLineDash([]);
         strokePathOrPts(ctx, seg.d, seg.pts);
@@ -578,7 +578,7 @@
         strokePathOrPts(ctx, seg.d, seg.pts);
       } else {
         ctx.strokeStyle = col;
-        ctx.lineWidth = 1.6 + boost * 0.7;
+        ctx.lineWidth = (u.weight ?? 1.6) + boost * 0.7;
         ctx.globalAlpha = op;
         ctx.setLineDash(dashed ? [4.5, 2.5] : []);
         strokePathOrPts(ctx, seg.d, seg.pts);
@@ -995,7 +995,7 @@
               ? `${data.author} · Lineage & Pedigree`
               : "Lineage & Pedigree"
             : rawSub;
-        const sub = dyn?.subtitleOverride || baseSub;
+        const sub = dyn?.subtitleOverride || data?.geography?.subtitle || baseSub;
         ctx.save();
         ctx.font = `700 14.2px ${c.font.face}`;
         const tw = ctx.measureText(title).width;
@@ -1296,10 +1296,10 @@
       }
     }
 
-    // 4. Reveal full unwrapped caption pills on focused unions & edges (de-collided!)
+    // 4. Keep the pinned captions drawn above. Add pills only for extra information.
     for (const u of focusUnions) {
       const lbl = u.label || (u.certainty && u.certainty !== "canonical" ? `${u.kind} · ${u.certainty}` : "");
-      if (lbl) drawHoverPill(ctx, c, lbl, u.at[0], u.at[1], genealogyMod.unionColor(c, u.kind), hasLS, placedBoxes);
+      if (lbl && !(u.pinLabel && u.label)) drawHoverPill(ctx, c, lbl, u.at[0], u.at[1], genealogyMod.unionColor(c, u.kind, u.color), hasLS, placedBoxes);
     }
     for (const e of focusEdges) {
       const meta = genealogyMod.EDGE_META[e.kind] || genealogyMod.EDGE_META.parent;
@@ -1307,6 +1307,7 @@
       if (e.certainty && e.certainty !== "canonical" && !parts[0].toLowerCase().includes(e.certainty)) {
         parts.push(e.certainty);
       }
+      if (e.pinLabel && e.label && parts.length === 1) continue;
       drawHoverPill(ctx, c, parts.join(" · "), e.mid[0], e.mid[1], genealogyMod.edgeColor(c, e.kind), hasLS, placedBoxes);
     }
 
