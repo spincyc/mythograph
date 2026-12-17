@@ -3,7 +3,7 @@
   "archetype": "flow",
   "preferDark": true,
   "kicker": "MYTHOGRAPH · CONTAGION, BANDWIDTH & QUARANTINE FLOW PLATE",
-  "subtitle": "Starfish, Maelstrom & βehemoth — From Beebe Station & Cascadia Triage Across the Unaligned Five-Year Gap to Seppuku",
+  "subtitle": "The blast destroys Beebe. βehemoth reaches Oregon.",
   "edition": "PETER WATTS · THE RIFTERS TRILOGY (1999–2004) · FEEDBOOKS CC EDITIONS",
   "sources": [
     "https://govdocs.nebraska.gov/epubs/creativecommons/Watts-Starfish.pdf",
@@ -15,7 +15,7 @@
     "https://en.wikipedia.org/wiki/Maelstrom_(Watts_novel)",
     "https://en.wikipedia.org/wiki/Behemoth_(Watts_novel)"
   ],
-  "note": "Multi-layer flow and bandwidth plate tracing Peter Watts's The Rifters Trilogy (Starfish, Maelstrom, and βehemoth: β-Max & Seppuku). Charts the collapse of containment alongside the surge of Maelstrom's adaptive digital wildlife (94 MB breeder through the Lenies online) from Beebe Station on the Juan de Fuca Ridge through the Cascadia nuclear strike, the Oregon beachhead, the Mid-Atlantic Atlantis truce, and the Sudbury reckoning. Strictly preserves the chronological audit from plates-traces: Murphy's next-day visit spans sixteen hours (Maelstrom p. 10), Lubin's island wait carries only a lower bound (> 1 month, p. 117), and Desjardins's five-year count from Clarke's ascent (βehemoth p. 11) uses a different origin than Clarke's five years residing on the Mid-Atlantic Ridge (p. 14).",
+  "note": "After the strike at Beebe Station on the Juan de Fuca Ridge, βehemoth spreads along the Oregon shore. In Maelstrom, electronic wildlife spreads Clarke’s name. Murphy visits Rowan the next day, just sixteen hours later (p. 10). Lubin waits more than a month on an island (p. 117). By the time Clarke reaches Atlantis, she has crossed from the Pacific to the Mid-Atlantic Ridge. That journey separates the two starting points for the five years in βehemoth (pp. 11, 14).",
   "stops": [
     { "name": "Beebe Station (Juan de Fuca)", "at": [172, 622], "major": true, "note": "Starfish pp. 16–37: Deep-sea rifters Clarke and Lubin work three kilometers down beside hydrothermal vents." },
     { "name": "Scanlon Quarantine & βehemoth Named", "at": [288, 622], "major": true, "note": "Starfish pp. 176–201: After a week in isolation, Rowan tells Scanlon about the rival microbial lifeform βehemoth." },
@@ -29,7 +29,7 @@
   ],
   "spec": {
     "title": "βEHEMOTH CONTAGION, BANDWIDTH & QUARANTINE FLOW",
-    "colophon": "Limit verified against Watts CC PDFs (Maelstrom pp. 10, 117; βehemoth pp. 11, 14): 16h day shift, >1-month lower bound, and distinct five-year origins yield no common calendar anniversary.",
+    "colophon": "Desjardins counts five years from Clarke’s ascent in the Pacific. Clarke counts five years on the Mid-Atlantic Ridge (βehemoth, pp. 11, 14).",
     "calendar": "The Rifters Trilogy · Starfish -> Maelstrom -> βehemoth (β-Max & Seppuku)",
     "spanTag": "Beebe Vent -> 5-Yr Gap -> Sudbury",
     "spineLabel": "CONTAGION SPINE",
@@ -129,7 +129,7 @@
         "recordLabel": "Atlantis",
         "phase": "quarantine",
         "major": true,
-        "note": "Two unaligned five-year counts (plates-traces): Desjardins counts 5 years back to Clarke's seabed ascent (p. 11), while Clarke counts 5 years residing on the Mid-Atlantic Ridge (p. 14)."
+        "note": "Desjardins looks back five years to Clarke’s ascent from the Pacific seabed (p. 11). Clarke counts the five years she has lived on the Mid-Atlantic Ridge (p. 14)."
       },
       {
         "id": "atlantis-breach",
@@ -211,7 +211,7 @@
         ],
         "terminal": { "kind": "saved" },
         "labels": [
-          { "stage": "maelstrom-amp", "dx": 2, "yOffset": 43, "text": "Lubin waits over a month and spares Clarke", "italic": true }
+          { "stage": "maelstrom-amp", "dx": -69, "yOffset": 43, "text": "Lubin waits over a month", "italic": true }
         ]
       },
       {
@@ -301,7 +301,7 @@
         "icon": "diamond",
         "title": "Two Ways to Count 5 Yrs",
         "lines": ["Desjardins counts ascent (p. 11);", "Clarke counts Ridge stay (p. 14)"],
-        "note": "plates-traces audit: common wording makes the passages cross-references without creating a shared calendar anniversary."
+        "note": "Clarke still had to cross from the Pacific to the Atlantic after her ascent. The two five-year counts give no common anniversary."
       },
       {
         "id": "up-triage-fail",
@@ -383,7 +383,7 @@
         "pillSide": "left",
         "title": "Desjardins Falls at Sudbury",
         "lines": ["Dead-man disaster fails;", "open future after Seppuku"],
-        "note": "Seppuku pp. 322–346: Lubin kills Desjardins and offers Clarke her hand."
+        "note": "In Seppuku (pp. 322–346), Lubin kills Desjardins and offers Clarke his hand."
       }
     ],
     "metricSeries": {
@@ -487,7 +487,7 @@
           "anchors": ["atlantis-truce"],
           "relation": "split",
           "heading": "IV · Two Ways to Count Five Years",
-          "upperSource": "βehemoth pp. 11 & 14 (plates-traces)",
+          "upperSource": "βehemoth pp. 11 & 14",
           "upperText": "Clarke counts five years residing at Atlantis on the Mid-Atlantic Ridge as the corporate-rifter armistice frays.",
           "lowerText": "Desjardins counts five years from Clarke's Pacific ascent—two distinct reference origins with transit time between."
         },
