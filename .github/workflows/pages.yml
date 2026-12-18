@@ -121,9 +121,9 @@ jobs:
         with:
           name: browser-inputs
       - name: Check browser parity and the library online and offline
-        run: |
-          python tests/browser_parity.py --site _site
-          python tests/works_browser.py --site _site --standalone dist/mythograph-vector.html
+        env:
+          PYTHON: python
+        run: make browser-checks
 
   deploy:
     needs: [build-site, verify-corpus, verify-browser]

@@ -39,12 +39,15 @@ jobs:
       - name: Resolve release tag
         id: meta
         shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="${{ inputs.tag }}"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
           else
-            TAG="${GITHUB_REF_NAME}"
+            TAG="$GITHUB_REF_NAME"
           fi
+          git check-ref-format "refs/tags/$TAG" || { echo "::error::Invalid release tag: $TAG"; exit 1; }
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
       - name: Cache rendered terrain reliefs
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -65,8 +68,8 @@ jobs:
         env:
           PYTHON: python
         run: |
-          make -j"$(nproc)" check-sheets check-register release-bundles
-          make TEST_JOBS=2 test
+          make -j"$(nproc)" release-bundles
+          make -j"$(nproc)" TEST_JOBS=2 check
       - name: Package deterministic relief-cache.tar.zst
         run: |
           tar --format=gnu --sort=name --mtime=@0 --mode=u=rwX,go=rX \
@@ -83,7 +86,7 @@ jobs:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "Mythograph $TAG" --generate-notes
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Mythograph $TAG" --generate-notes
           fi
           gh release upload "$TAG" dist/* --clobber
 

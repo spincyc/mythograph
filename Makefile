@@ -88,8 +88,11 @@ dist/plates-%.tar.zst: $(BUILD)/worlds/%.json $(RASTER) $(RENDER) tools/package.
 	  -I "zstd -10 -T1 -q" -cf $@ -C .scratch/plates -- $*
 	zstd -tq $@
 
-.PHONY: check check-sheets check-register test tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
-check: check-sheets check-register test
+.PHONY: check check-sheets check-register test browser-checks verify tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
+# The suites load the whole corpus or start Chromium; under -j they must not
+# compete with the sheet checks, so they start only once those have passed.
+check: check-sheets check-register
+	@$(MAKE) --no-print-directory test
 check-sheets: $(CHECKS)
 check-register: $(WORLDS)
 	$(EMIT) register
@@ -97,6 +100,16 @@ check-register: $(WORLDS)
 	$(NODE) tools/check.js --spec examples/collection.json --engine examples/custom-engine
 test:
 	$(NODE) --test --test-concurrency=$(TEST_JOBS) tests/*.test.js
+# Expects an already built $(SITE) and standalone reader, so CI can run it on
+# downloaded artifacts without rebuilding them.
+browser-checks:
+	$(PYTHON) tests/browser_parity.py --site $(SITE)
+	$(PYTHON) tests/works_browser.py --site $(SITE) --standalone dist/mythograph-vector.html
+# Every gate the Pages workflow enforces before it deploys. A hand-picked subset
+# of tests/ passes while CI fails, so run this in full before pushing to main.
+verify: check
+	@$(MAKE) --no-print-directory site budgets dist/mythograph-vector.html
+	@$(MAKE) --no-print-directory browser-checks
 tasks:
 	$(NODE) tools/tasks.js
 depth-audit:
