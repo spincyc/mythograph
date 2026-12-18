@@ -581,12 +581,12 @@
   .index a .holding-parts { grid-column: 3; }
 }
 @media (max-width: 720px) {
-  #library { --top: 100px; }
+  #library { --top: 96px; }
   .library-top {
     height: auto;
     flex-wrap: wrap;
-    gap: 4px 8px;
-    padding: 6px 12px 4px;
+    gap: 2px 8px;
+    padding: 4px 12px 2px;
   }
   .library-brand { order: 1; min-height: 44px; font-size: 20px; gap: 7px; }
   .library-brand svg { width: 24px; height: 24px; }
@@ -595,7 +595,7 @@
     order: 3;
     flex: 1 0 100%;
     margin-left: 0;
-    padding-top: 2px;
+    padding-top: 1px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     gap: 4px;
   }
@@ -604,21 +604,49 @@
   .library-actions .pill-btn { width: 44px; height: 44px; padding: 0; border-color: transparent; }
   .library-actions :is(.pill-btn span, kbd) { display: none; }
   .library-actions .pill-btn svg { width: 19px; height: 19px; }
-  .library-body { padding: 14px 12px 48px; }
-  .banner-copy h1 { font-size: 34px; }
-  .banner-deck { font-size: 14.5px; }
+  .library-body { padding: 10px 12px 48px; }
+  .library-banner { gap: 6px; padding: 2px 0 10px; }
+  .banner-copy h1 { font-size: 28px; line-height: 1.06; }
+  .banner-deck { margin-top: 5px; font-size: 13.5px; line-height: 1.38; }
+  .banner-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .corpus-stats { font-size: 12.5px; }
+  .spoilers { font-size: 12px; }
+  #libraryBar { gap: 7px; padding: 9px 0 8px; }
+  .bar-primary { gap: 7px; }
   .catalog-filter-wrap { flex-basis: 100%; }
-  #catalogFilter, .ctrl-field select { height: 44px; font-size: 16px; }
-  .bar-controls { width: 100%; }
-  .ctrl-field { flex: 1 1 calc(50% - 6px); flex-direction: column; align-items: stretch; gap: 3px; }
-  .ctrl-field select { width: 100%; }
+  #catalogFilter { height: 44px; font-size: 16px; }
+  .bar-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.12fr) minmax(0, 1.12fr);
+    gap: 6px;
+    width: 100%;
+  }
+  .ctrl-field { min-width: 0; flex-direction: column; align-items: stretch; gap: 2px; font-size: 10.5px; }
+  .ctrl-field select { width: 100%; min-width: 0; height: 44px; padding: 0 18px 0 6px; font-size: 12px; }
   .seg-group button, .share-btn, #kinds button, #catalogStatus button { min-height: 44px; }
-  #viewMode { width: 100%; }
+  #libraryNotice a { display: inline-flex; align-items: center; min-height: 44px; }
+  #viewMode { grid-column: 1 / -1; width: 100%; }
   #viewMode button { flex: 1; justify-content: center; }
-  #catalogScope { width: 100%; }
-  #catalogScope button { flex: 1; justify-content: center; }
-  .jump-bar { flex-wrap: nowrap; overflow-x: auto; padding: 8px 0; }
+  .bar-secondary { gap: 7px 8px; }
+  #catalogScope { flex: 1 1 auto; min-width: 0; }
+  #catalogScope button { flex: 1; justify-content: center; padding: 0 8px; font-size: 12.5px; }
+  #copyCatalogLink { flex: none; padding: 0 10px; }
+  #kinds {
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: 0;
+  }
+  #kinds::-webkit-scrollbar { display: none; }
+  #kinds button { flex: none; padding: 0 11px; }
+  .jump-bar { flex-wrap: nowrap; overflow-x: auto; padding: 6px 0; }
   .jump-bar button { min-width: 40px; min-height: 44px; flex: none; }
+  #catalogStatus { min-height: 24px; margin-top: 6px; }
+  #shelves { margin-top: 8px; }
   .plates strong { font-size: 18px; }
   .holding-parts > :is(a, span) { min-height: 44px; border-radius: 22px; padding: 4px 12px; }
   .index .holding { display: block; padding: 10px 2px; }

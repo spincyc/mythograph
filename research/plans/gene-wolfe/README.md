@@ -2,6 +2,8 @@
 
 This directory contains **16 standalone, bespoke execution plans** — one for every Gene Wolfe novel not yet in the Mythograph corpus — together with the shared new-work commissioning supplement [**`COMMISSIONING.md`**](COMMISSIONING.md) (companion to [`../PROTOCOL.md`](../PROTOCOL.md)).
 
+> **Master Dispatch Order:** All 20 Gene Wolfe items (the 4 existing groups plus all 16 plans here) are scheduled first in [**`../ORDER.md`**](../ORDER.md) (items `1–20` of `162`).
+
 ## Complete Gene Wolfe Novel Coverage Audit (32 of 32 Novels Accounted For)
 
 Cross-checked against *The Science Fiction Encyclopedia* (`sf-encyclopedia.com/entry/wolfe_gene`) and Gene Wolfe’s complete published novel bibliography (1970–2020):
