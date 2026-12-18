@@ -228,6 +228,11 @@ function checkLink(entry, at, worlds, chapters, errors) {
     if (key === "item") {
       if (chart !== "diagram") return fail("item requires a diagram");
       const view = { ...preset, ...Object.fromEntries(params) };
+      if (params.has("focus")) view.focusId = params.get("focus");
+      else if (g.archetype === "board" && Array.isArray(g.spec) &&
+        g.spec.some(m => m.onFocus === value || (m.id === value && m.onFocus))) {
+        view.focusId = value;
+      }
       const scene = diagram.prepare(g, view);
       diagram.buildScene({}, g, scene, world, { dynamicView: view });
       if (!scene.hitById.has(value)) fail("unknown item " + value);

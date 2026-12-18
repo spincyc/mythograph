@@ -215,3 +215,14 @@ test("public steps use the original scene identifiers after a journal becomes an
   card.deepLinkHash = "#" + worldId + "?step=8";
   assert.match(lintCanon(corpus)[0], /invalid step 8/);
 });
+
+test("board item links activate focus-only marks the same way the reader does", () => {
+  const corpus = fixture();
+  const worldId = "kebra-nagast";
+  corpus.worlds.push({ id: worldId, geography: require("../data/kebra-nagast/geography.json") });
+  const links = [{ label: "What Zadok remembers", hash: "#kebra-nagast?item=recall" }];
+  corpus.worlds[0].books[0].routes[0].visits = [{ id: "priest/recall", links }];
+  assert.deepEqual(lintCanon(corpus), []);
+  links[0].hash = "#kebra-nagast?item=missing";
+  assert.match(lintCanon(corpus)[0], /priest\/recall\.links\[0\].*unknown item missing/);
+});
