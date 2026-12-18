@@ -3,21 +3,21 @@
   "series": "The Sorcerer's House",
   "limits": "The 2010 Tor edition contains 44 numbered letters followed by the Compiler’s Note. This cutaway groups reported visits by character. The room positions and connecting paths are reconstructions. See the timeline for the order of the letters.",
   "sources": [
-    "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
-    "https://en.wikipedia.org/wiki/Gene_Wolfe",
-    "https://sf-encyclopedia.com/entry/wolfe_gene",
-    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheSorcerersHouse",
-    "https://www.wolfewiki.com/",
-    "https://www.goodreads.com/book/show/6783065-the-sorcerer-s-house",
     "https://books.google.com/books?id=QXHEG4KIiyAC",
-    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-22-25/",
-    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-31-33/",
-    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/",
-    "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-14-17/",
+    "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
+    "https://reactormag.com/excerpt-the-sorcerers-house-by-gene-wolfe/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/19/the-sorcerers-house-letters-1-3/",
-    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-38-40/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-4-6/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-7-9/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-10-13/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-14-17/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-18-21/",
-    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/"
+    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-22-25/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-26-30/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-31-33/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-38-40/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/"
   ],
   "routes": [
     {
@@ -27,550 +27,1623 @@
         "Medicine Man Drugstore",
         "Front Porch",
         "Grand Foyer",
-        "Mr. Black's Study",
-        "Bax's Bedroom",
+        "Mr. Black’s Study",
+        "Bax’s Bedroom",
         "Great Library",
         "Shifting Hallway",
         "Chamber of the Triannulus",
         "The Invisible Room",
         "Wine Vaults",
-        "Sorcerer's Sub-Vault",
+        "Sorcerer’s Sub-Vault",
         "Hidden Tunnel",
         "Werewolf Marsh",
         "Blackwood Fox Glade",
         "Faerie Threshold Arch",
         "Gothic Turret",
-        "Mr. Black's Study"
+        "Mr. Black’s Study"
       ],
-      "note": "Recently paroled ex-convict and cunning letter-writer who arrives in Medicine Man, squats in the abandoned Black House only to find himself retroactively deeded its owner, discovers a mattress filling with cash, explores multiplying rooms and Faerie windows, battles werewolves in the marsh, and writes deceptively charming letters to his twin brother George.",
-      "refs": [
-        0,
-        1,
-        3,
-        5,
-        6
-      ],
-      "time": "Inheritance, Exploration & Siege"
+      "note": "Recently paroled letter-writer who enters Black House, finds his own name already on the deed, explores multiplying upper rooms, confronts werewolves on the Skotos Strip, and leaves a disputed final signature.",
+      "refs": [0, 1, 2, 3, 11, 14],
+      "time": "Inheritance, Exploration & Siege",
+      "visits": [
+        {
+          "id": "bax/post-office",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letter 1 · Your Old Cellmate",
+          "note": "Bax mails his first letter to former cellmate Shell from Medicine Man while lodging at the Riverman Inn.",
+          "refs": [1, 2, 3]
+        },
+        {
+          "id": "bax/drugstore",
+          "place": "Medicine Man Drugstore",
+          "label": "Medicine Man drugstore",
+          "locator": "Letter 2 · Your Brother",
+          "note": "Bax runs errands along Main Street and visits realtor Doris Rose Griffin at Country Hill Real Estate.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "bax/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 2 · Your Brother",
+          "note": "Bax slips into the vacant white house through a broken side door half a mile from the inn.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "bax/grand-foyer",
+          "place": "Grand Foyer",
+          "label": "Grand foyer",
+          "locator": "Letter 2 · Your Brother",
+          "note": "Bax inspects the five ground-floor rooms, clears a vagrant’s campfire ashes, and begins glazing broken panes.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "bax/study-deed",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letter 2 · Your Brother",
+          "note": "After Martha Murrey shows him the deed already in his name, Bax settles into the house as its owner.",
+          "refs": [0, 2, 3]
+        },
+        {
+          "id": "bax/bedroom-cash",
+          "place": "Bax’s Bedroom",
+          "label": "Bax’s bedroom",
+          "locator": "Letter 11 · Of Various Women",
+          "note": "Bax wakes beside Winker in human form and discovers growing stacks of cash concealed inside his mattress.",
+          "refs": [6]
+        },
+        {
+          "id": "bax/library",
+          "place": "Great Library",
+          "label": "Great library",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Bax studies notes on the house’s hidden architecture and learns the history of Ambrosius and Goldwurm.",
+          "refs": [5]
+        },
+        {
+          "id": "bax/shifting-hall",
+          "place": "Shifting Hallway",
+          "label": "Shifting hallway",
+          "locator": "Letter 9 · Sorcery",
+          "note": "With Emlyn and Ieuan, Bax navigates upper corridors that multiply beyond the house’s exterior footprint.",
+          "refs": [5]
+        },
+        {
+          "id": "bax/triannulus",
+          "place": "Chamber of the Triannulus",
+          "label": "Chamber of the Triannulus",
+          "locator": "Letters 4 & 9 · Sorcery",
+          "note": "Bax tests Emlyn’s dropped Triannulus and uses the three-ringed device with Longlight to summon gold.",
+          "refs": [4, 5]
+        },
+        {
+          "id": "bax/invisible-room",
+          "place": "The Invisible Room",
+          "label": "The invisible room",
+          "locator": "Letter 20 · A Very Strange House",
+          "note": "Bax crosses through an upper window with Winker directly into the enchanted forest of Faerie.",
+          "refs": [8]
+        },
+        {
+          "id": "bax/wine-vaults",
+          "place": "Wine Vaults",
+          "label": "Wine vaults",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Bax and Doris descend into the cellar vaults to rescue reporter Cathy Ruth and Madame Orizia from Quorn.",
+          "refs": [11]
+        },
+        {
+          "id": "bax/sub-vault",
+          "place": "Sorcerer’s Sub-Vault",
+          "label": "Sorcerer’s sub-vault",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Bax uses his magical ring in the lower vault to banish Quorn and reclaim the cellar passages.",
+          "refs": [11]
+        },
+        {
+          "id": "bax/hidden-tunnel",
+          "place": "Hidden Tunnel",
+          "label": "Hidden tunnel",
+          "locator": "Letter 26 · Bax Investigates",
+          "note": "Bax probes the dark passages beneath the foundations during the midnight search arranged with Cathy Ruth.",
+          "refs": [10]
+        },
+        {
+          "id": "bax/werewolf-marsh",
+          "place": "Werewolf Marsh",
+          "label": "Werewolf Marsh",
+          "locator": "Letter 41 · The Riverman",
+          "note": "On the Skotos Strip beside the marshy river bend, Bax summons the Riverman against Lupine’s werewolf pack.",
+          "refs": [14]
+        },
+        {
+          "id": "bax/fox-glade",
+          "place": "Blackwood Fox Glade",
+          "label": "Blackwood fox glade",
+          "locator": "Letter 38 · Manjushri",
+          "note": "Guided by Winker through the forest beyond the house, Bax seeks counsel at Manjushri’s shrine.",
+          "refs": [13]
+        },
+        {
+          "id": "bax/faerie-arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letter 38 · Manjushri",
+          "note": "Bax steps across the threshold into Faerie past armored guardians and learns to turn toward Officer Kate Finn.",
+          "refs": [13]
+        },
+        {
+          "id": "bax/turret",
+          "place": "Gothic Turret",
+          "label": "Gothic turret",
+          "locator": "Letter 38 · Manjushri",
+          "note": "From an upper vantage of Black House, Kate Finn and Bax look out toward Goldwurm’s distant spire.",
+          "refs": [13]
+        },
+        {
+          "id": "bax/study-close",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letters 41 & 44 · Final Dispatches",
+          "note": "Bax finishes recounting the Skotos Strip clash to George before the final letter arrives under a disputed signature.",
+          "refs": [0, 14]
+        }
+      ]
     },
     {
       "name": "George Dunn (Twin Brother)",
       "stops": [
-        "Medicine Man Post Office",
-        "Medicine Man Drugstore",
-        "Front Porch",
-        "Grand Foyer",
-        "Parlor",
-        "George's Room",
-        "Portrait Gallery",
-        "Mr. Black's Study"
+        "Medicine Man Post Office", "Medicine Man Drugstore", "Front Porch", "Grand Foyer", "Parlor",
+        "George’s Room", "Portrait Gallery", "Mr. Black’s Study"
       ],
-      "note": "George confronts Bax at the reading of the Skotos will. He later pursues Nicholas through Black House and helps force him back into his trunk.",
-      "refs": [
-        0,
-        3,
-        5,
-        6,
-        7,
-        8,
-        9
-      ],
-      "time": "Correspondence to Arrival & Confrontation"
+      "note": "Bax’s twin confronts him at the reading of Alexander Skotos’s will, later pursues Nicholas the Butler into Black House, and helps force him back into his trunk.",
+      "refs": [0, 9, 10, 11, 12, 14],
+      "time": "Correspondence to Arrival & Confrontation",
+      "visits": [
+        {
+          "id": "george/post-office",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letters 2 & 37 · Correspondence",
+          "note": "George reads Bax’s boastful letters and sends his own defiant challenge to a pistol duel.",
+          "refs": [2, 3, 12]
+        },
+        {
+          "id": "george/drugstore",
+          "place": "Medicine Man Drugstore",
+          "label": "Medicine Man drugstore",
+          "locator": "Letter 22 · Silver Bullets",
+          "note": "George reaches Medicine Man, bursts into Urban Trelawny’s office during the will reading, and is arrested.",
+          "refs": [9]
+        },
+        {
+          "id": "george/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letters 30–31 · Bail & Return",
+          "note": "Confined to town on bail, George approaches Black House and opens the rear trunk of the antique car.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "george/grand-foyer",
+          "place": "Grand Foyer",
+          "label": "Grand foyer",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "After unleashing Nicholas from the trunk, George charges through the ground-floor entrance in pursuit.",
+          "refs": [11]
+        },
+        {
+          "id": "george/parlor",
+          "place": "Parlor",
+          "label": "Parlor",
+          "locator": "Letter 42 · A Terrible Mistake",
+          "note": "With Doris and Madame Orizia, George corners Nicholas inside the lower rooms during the strip siege.",
+          "refs": [14]
+        },
+        {
+          "id": "george/room",
+          "place": "George’s Room",
+          "label": "George’s room",
+          "locator": "Letters 36–37 · The Challenge",
+          "note": "Bax sets aside an upstairs room for his twin while George vows to claim Faerie and kill him.",
+          "refs": [12]
+        },
+        {
+          "id": "george/gallery",
+          "place": "Portrait Gallery",
+          "label": "Portrait gallery",
+          "locator": "Letter 34 · Fox and Wolf",
+          "note": "Martha reveals that George and Bax share the blood of Black House as her twin sons with Zwart.",
+          "refs": [12]
+        },
+        {
+          "id": "george/study",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letter 44 · Home!",
+          "note": "The final letter bears George’s signature as new steward of Bax’s affairs, though readers question who wrote it.",
+          "refs": [0, 14]
+        }
+      ]
     },
     {
       "name": "Millie Dunn",
-      "stops": [
-        "Medicine Man Post Office",
-        "Front Porch",
-        "Parlor",
-        "George's Room",
-        "Bax's Bedroom"
-      ],
-      "note": "Millie invites Bax to write privately. She receives the last letter, signed George.",
-      "refs": [
-        0,
-        3,
-        5,
-        6,
-        9,
-        10
-      ],
-      "time": "Secret Letters & Shadowed Desire"
+      "stops": ["Medicine Man Post Office", "Front Porch", "Parlor", "George’s Room", "Bax’s Bedroom"],
+      "note": "George’s wife opens a private correspondence with Bax to warn of her husband’s rage and receives the final letter signed George.",
+      "refs": [0, 7, 10, 11, 14],
+      "time": "Secret Letters & Shadowed Desire",
+      "visits": [
+        {
+          "id": "millie/post-office",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letter 16 · Be Careful!",
+          "note": "Millie writes directly to Bax to warn that George is coming to Medicine Man despite Madame Orizia’s warning.",
+          "refs": [7]
+        },
+        {
+          "id": "millie/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 30 · Freedom!",
+          "note": "Millie tracks events at Black House from afar while urging Bax to visit after George’s bail release.",
+          "refs": [10]
+        },
+        {
+          "id": "millie/parlor",
+          "place": "Parlor",
+          "label": "Parlor",
+          "locator": "Letter 19 · The Professional",
+          "note": "At Millie’s urging, psychic Madame Orizia writes to offer Bax professional help with Black House.",
+          "refs": [8]
+        },
+        {
+          "id": "millie/george-room",
+          "place": "George’s Room",
+          "label": "George’s room",
+          "locator": "Letter 33 · On the Home Front",
+          "note": "Millie sends Bax a bathing-suit photograph and teases him over his growing entanglement with Medicine Man women.",
+          "refs": [11]
+        },
+        {
+          "id": "millie/bax-bedroom",
+          "place": "Bax’s Bedroom",
+          "label": "Bax’s bedroom",
+          "locator": "Letter 44 · Home!",
+          "note": "Millie receives the closing letter promising travel and a fresh life together under George’s contested signature.",
+          "refs": [0, 14]
+        }
+      ]
     },
     {
       "name": "Zwart Black (Mr. Black)",
       "stops": [
-        "Mr. Black's Study",
-        "Great Library",
-        "Master Suite",
-        "Chamber of the Triannulus",
-        "The Invisible Room",
-        "Attic Loft",
-        "Gothic Turret",
-        "Sorcerer's Sub-Vault",
-        "Faerie Threshold Arch"
+        "Mr. Black’s Study", "Great Library", "Master Suite", "Chamber of the Triannulus", "The Invisible Room",
+        "Attic Loft", "Gothic Turret", "Sorcerer’s Sub-Vault", "Faerie Threshold Arch"
       ],
-      "note": "Zwart is associated with the house’s earlier ownership. Bax later reports that Zwart was posing as Old Nick.",
-      "refs": [
-        0,
-        3,
-        4,
-        6,
-        9,
-        11
-      ],
-      "time": "The Sorcerer’s Design & Legacy"
+      "note": "Former master of Black House and father of Emlyn and Ieuan; Bax later reports that Zwart posed as Old Nick before returning to Faerie with Martha.",
+      "refs": [0, 3, 7, 8, 12, 14],
+      "time": "The Sorcerer’s Design & Legacy",
+      "visits": [
+        {
+          "id": "zwart/study",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letter 2 · Your Brother",
+          "note": "Mr. Black’s deed transfers the Medicine Man house to Baxter Dunn before Bax ever sets foot inside.",
+          "refs": [0, 2, 3]
+        },
+        {
+          "id": "zwart/library",
+          "place": "Great Library",
+          "label": "Great library",
+          "locator": "Letter 28 · Cherchez la Femme",
+          "note": "Agent Jake Jacobs tells Bax that Black House may predate the town and recalls Mr. Black’s broken marriage.",
+          "refs": [10]
+        },
+        {
+          "id": "zwart/master-suite",
+          "place": "Master Suite",
+          "label": "Master suite",
+          "locator": "Letter 17 · A Tramp",
+          "note": "Disguised as an old vagrant, Zwart slips back into an upper room of his former home before Bax expels him.",
+          "refs": [7]
+        },
+        {
+          "id": "zwart/triannulus",
+          "place": "Chamber of the Triannulus",
+          "label": "Chamber of the Triannulus",
+          "locator": "Letter 22 · Silver Bullets",
+          "note": "Emlyn reveals that Mr. Black is Zwart, father to both twin apprentices and master of the house’s magic.",
+          "refs": [9]
+        },
+        {
+          "id": "zwart/invisible-room",
+          "place": "The Invisible Room",
+          "label": "The invisible room",
+          "locator": "Letter 36 · Wherever You Are",
+          "note": "Hired back as butler ‘Old Nick,’ Zwart spins cover tales about hunting Nicholas while watching the household.",
+          "refs": [12]
+        },
+        {
+          "id": "zwart/attic",
+          "place": "Attic Loft",
+          "label": "Attic loft",
+          "locator": "Letter 26 · Bax Investigates",
+          "note": "Biddy Finn recalls seeing Zwart Black and Martha Murrey buying black powder together years earlier.",
+          "refs": [10]
+        },
+        {
+          "id": "zwart/turret",
+          "place": "Gothic Turret",
+          "label": "Gothic turret",
+          "locator": "Letter 18 · Lupine",
+          "note": "Returning with a severed head, Old Nick installs himself in Black House alongside his hound Toby.",
+          "refs": [8]
+        },
+        {
+          "id": "zwart/sub-vault",
+          "place": "Sorcerer’s Sub-Vault",
+          "label": "Sorcerer’s sub-vault",
+          "locator": "Letter 36 · Wherever You Are",
+          "note": "Old Nick warns Bax about the deadly entity confined inside the trunk linked to Black House.",
+          "refs": [12]
+        },
+        {
+          "id": "zwart/faerie-arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letter 41 · The Riverman",
+          "note": "On the Skotos Strip, Zwart drops his Old Nick disguise, raises a golden staff, and leads Martha back to Faerie.",
+          "refs": [14]
+        }
+      ]
     },
     {
       "name": "Doris Griffin",
       "stops": [
-        "Medicine Man Drugstore",
-        "Medicine Man Cemetery",
-        "Front Porch",
-        "Grand Foyer",
-        "Parlor",
-        "Mr. Black's Study",
-        "Bax's Bedroom",
-        "Medicine Man Drugstore"
+        "Medicine Man Drugstore", "Medicine Man Cemetery", "Front Porch", "Grand Foyer", "Parlor",
+        "Mr. Black’s Study", "Bax’s Bedroom", "Medicine Man Drugstore"
       ],
-      "note": "Doris refers Bax to Martha Murrey. She breaks off her romance with Bax but helps George and Madame Orizia confine Nicholas.",
-      "refs": [
-        0,
-        3,
-        5,
-        6,
-        9,
-        11,
-        12
-      ],
-      "time": "Deed, Romance & Reckoning"
+      "note": "Medicine Man realtor who refers Bax to Martha Murrey, breaks off her affair with him, yet returns to help George and Madame Orizia confine Nicholas.",
+      "refs": [2, 3, 4, 8, 11, 13, 14],
+      "time": "Deed, Romance & Reckoning",
+      "visits": [
+        {
+          "id": "doris/drugstore-open",
+          "place": "Medicine Man Drugstore",
+          "label": "Medicine Man drugstore",
+          "locator": "Letter 2 · Your Brother",
+          "note": "At Country Hill Real Estate, Doris Rose Griffin refers Bax to Martha Murrey regarding Black House.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "doris/cemetery",
+          "place": "Medicine Man Cemetery",
+          "label": "Medicine Man cemetery",
+          "locator": "Letter 5 · So Many Shades of Black",
+          "note": "Over lunch, Doris gives Bax her late husband Ted’s wedding ring and shares local lore about the house.",
+          "refs": [4]
+        },
+        {
+          "id": "doris/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 12 · A Big Deal in Prospect",
+          "note": "Bax hires Doris as his real estate agent and learns her boss has sought the Skotos Strip’s owner for years.",
+          "refs": [6]
+        },
+        {
+          "id": "doris/grand-foyer",
+          "place": "Grand Foyer",
+          "label": "Grand foyer",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Doris accompanies Bax into Black House and down to the cellar to rescue Cathy Ruth and Madame Orizia.",
+          "refs": [11]
+        },
+        {
+          "id": "doris/parlor",
+          "place": "Parlor",
+          "label": "Parlor",
+          "locator": "Letter 42 · A Terrible Mistake",
+          "note": "Returning during the Skotos Strip battle, Doris helps George and Orizia drive Nicholas back into his trunk.",
+          "refs": [14]
+        },
+        {
+          "id": "doris/study",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letter 40 · Dear John",
+          "note": "Distressed by the violence around Bax, Doris writes to break off their romance and leave Medicine Man.",
+          "refs": [13]
+        },
+        {
+          "id": "doris/bedroom",
+          "place": "Bax’s Bedroom",
+          "label": "Bax’s bedroom",
+          "locator": "Letter 15 · Women",
+          "note": "Bax confides to Shell about his romantic relationship with Doris alongside Winker Inari.",
+          "refs": [7]
+        },
+        {
+          "id": "doris/drugstore-close",
+          "place": "Medicine Man Drugstore",
+          "label": "Medicine Man drugstore",
+          "locator": "Letter 42 · A Terrible Mistake",
+          "note": "After Ted’s weeping ghost appears, Doris writes to apologize and asks Bax to reconcile.",
+          "refs": [14]
+        }
+      ]
     },
     {
       "name": "Nicholas the Butler",
-      "stops": [
-        "Kitchen & Back Pantry",
-        "Grand Foyer",
-        "Parlor",
-        "Mr. Black's Study",
-        "Portrait Gallery",
-        "Master Suite"
-      ],
-      "note": "Nicholas emerges from a trunk and George pursues him into Black House. During Bax’s struggle with Lupine, Nicholas calls him after being forced back into the trunk.",
-      "refs": [
-        0,
-        3,
-        4,
-        6,
-        8,
-        9
-      ],
-      "time": "Sinister Stewardship"
+      "stops": ["Kitchen & Back Pantry", "Grand Foyer", "Parlor", "Mr. Black’s Study", "Portrait Gallery", "Master Suite"],
+      "note": "Vampiric butler unleashed when George opens the antique car’s rear trunk; George, Doris, and Madame Orizia later force him back inside.",
+      "refs": [7, 11, 14],
+      "time": "Sinister Stewardship",
+      "visits": [
+        {
+          "id": "nicholas/kitchen",
+          "place": "Kitchen & Back Pantry",
+          "label": "Kitchen and back pantry",
+          "locator": "Letter 14 · Is It A Ghost?",
+          "note": "Alice Vrba first speaks of Nicholas the Butler while Les Nilsen uncovers the antique car and trunk.",
+          "refs": [7]
+        },
+        {
+          "id": "nicholas/foyer",
+          "place": "Grand Foyer",
+          "label": "Grand foyer",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Freed when George opens the trunk, Nicholas bolts into Black House ahead of his pursuer.",
+          "refs": [11]
+        },
+        {
+          "id": "nicholas/parlor",
+          "place": "Parlor",
+          "label": "Parlor",
+          "locator": "Letter 41 · The Riverman",
+          "note": "During Bax’s fight with Lupine, Nicholas calls Bax on Doris’s phone from inside his re-sealed trunk.",
+          "refs": [14]
+        },
+        {
+          "id": "nicholas/study",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letter 42 · A Terrible Mistake",
+          "note": "Doris confirms how she, George, and Madame Orizia overpowered Nicholas inside Black House.",
+          "refs": [14]
+        },
+        {
+          "id": "nicholas/gallery",
+          "place": "Portrait Gallery",
+          "label": "Portrait gallery",
+          "locator": "Letter 36 · Wherever You Are",
+          "note": "Old Nick distinguishes the dangerous butler Nicholas from his own assumed role in the house.",
+          "refs": [12]
+        },
+        {
+          "id": "nicholas/master-suite",
+          "place": "Master Suite",
+          "label": "Master suite",
+          "locator": "Letter 43 · Final Report",
+          "note": "Madame Orizia sends Bax instructions for permanently disposing of the vampire Nicholas and encloses her bill.",
+          "refs": [14]
+        }
+      ]
     },
     {
       "name": "Toby the Hound",
       "stops": [
-        "Front Porch",
-        "Grand Foyer",
-        "Kitchen & Back Pantry",
-        "Back Garden & Stone Wall",
-        "Blackwood Fox Glade",
-        "Werewolf Marsh",
-        "Front Porch"
+        "Front Porch", "Grand Foyer", "Kitchen & Back Pantry", "Back Garden & Stone Wall", "Blackwood Fox Glade",
+        "Werewolf Marsh", "Front Porch"
       ],
-      "note": "Bax describes Toby in the household of Old Nick and later takes him to the Skotos Strip.",
-      "refs": [
-        0,
-        3,
-        6,
-        9,
-        13
-      ],
-      "time": "Nightly Patrols"
+      "note": "Intelligent dog who enters Black House with Old Nick, warns Bax by phone when Cathy goes missing, and fights beside him on the Skotos Strip.",
+      "refs": [8, 11, 14],
+      "time": "Nightly Patrols",
+      "visits": [
+        {
+          "id": "toby/porch-arrive",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 20 · A Very Strange House",
+          "note": "Bax accepts Old Nick’s large hound Toby into the household at Black House.",
+          "refs": [8]
+        },
+        {
+          "id": "toby/foyer",
+          "place": "Grand Foyer",
+          "label": "Grand foyer",
+          "locator": "Letter 20 · A Very Strange House",
+          "note": "Toby patrols the ground-floor rooms and settles quickly as Bax’s vigilant companion.",
+          "refs": [8]
+        },
+        {
+          "id": "toby/kitchen",
+          "place": "Kitchen & Back Pantry",
+          "label": "Kitchen and back pantry",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Toby alerts Bax by telephone when reporter Cathy Ruth disappears inside the cellar.",
+          "refs": [11]
+        },
+        {
+          "id": "toby/garden",
+          "place": "Back Garden & Stone Wall",
+          "label": "Back garden and stone wall",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Toby guards the yard threshold as Bax returns to face the threats converging on the house.",
+          "refs": [11]
+        },
+        {
+          "id": "toby/glade",
+          "place": "Blackwood Fox Glade",
+          "label": "Blackwood fox glade",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Toby accompanies Bax, Martha, and Winker out into the wild terrain beyond town.",
+          "refs": [14]
+        },
+        {
+          "id": "toby/marsh",
+          "place": "Werewolf Marsh",
+          "label": "Werewolf Marsh",
+          "locator": "Letter 41 · The Riverman",
+          "note": "On the Skotos Strip, Toby stands beside Bax during the desperate battle against Lupine’s werewolf pack.",
+          "refs": [14]
+        },
+        {
+          "id": "toby/porch-return",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 41 · The Riverman",
+          "note": "After the Riverman scatters the pack, Toby remains tied to Bax’s household at Black House.",
+          "refs": [14]
+        }
+      ]
     },
     {
       "name": "Winker Inari (Facefox)",
       "stops": [
-        "Blackwood Fox Glade",
-        "Back Garden & Stone Wall",
-        "Kitchen & Back Pantry",
-        "Bax's Bedroom",
-        "Attic Loft",
-        "The Invisible Room",
-        "Faerie Threshold Arch",
-        "Blackwood Fox Glade"
+        "Blackwood Fox Glade", "Back Garden & Stone Wall", "Kitchen & Back Pantry", "Bax’s Bedroom", "Attic Loft",
+        "The Invisible Room", "Faerie Threshold Arch", "Blackwood Fox Glade"
       ],
-      "note": "Enchanting kitsune-like ‘facefox’ spirit from the Blackwood who takes the form of a devoted young woman with a soft lisp, slips across the garden stone wall into Bax’s bedroom and attic, and aids him against the predators of the marsh.",
-      "refs": [
-        0,
-        3,
-        5,
-        6
-      ],
-      "time": "Facefox Companion"
+      "note": "Foxwoman Bax frees from an attic cage; she shifts between fox and human form, opens paths to Faerie, brings the Fox Sword, and fights beside him.",
+      "refs": [4, 5, 6, 8, 11, 13, 14],
+      "time": "Facefox Companion",
+      "visits": [
+        {
+          "id": "winker/glade-open",
+          "place": "Blackwood Fox Glade",
+          "label": "Blackwood fox glade",
+          "locator": "Letter 7 · Bax Takes a Beating",
+          "note": "After Bax frees her, Winker dances in the moonlight and leaves a fairy mushroom ring outside the house.",
+          "refs": [5]
+        },
+        {
+          "id": "winker/garden",
+          "place": "Back Garden & Stone Wall",
+          "label": "Back garden and stone wall",
+          "locator": "Letter 7 · Bax Takes a Beating",
+          "note": "Winker slips cleanly across the back lawn and stone wall between Black House and the woods.",
+          "refs": [5]
+        },
+        {
+          "id": "winker/kitchen",
+          "place": "Kitchen & Back Pantry",
+          "label": "Kitchen and back pantry",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Winker returns to the house during the cellar crisis bearing the Fox Sword for Bax.",
+          "refs": [11]
+        },
+        {
+          "id": "winker/bedroom",
+          "place": "Bax’s Bedroom",
+          "label": "Bax’s bedroom",
+          "locator": "Letter 11 · Of Various Women",
+          "note": "Bax finds Winker beside him in human form on the night he discovers cash multiplying in his mattress.",
+          "refs": [6]
+        },
+        {
+          "id": "winker/attic",
+          "place": "Attic Loft",
+          "label": "Attic loft",
+          "locator": "Letter 5 · So Many Shades of Black",
+          "note": "Bax first discovers Winker caged as a fox inside the house and sets her free.",
+          "refs": [4]
+        },
+        {
+          "id": "winker/invisible-room",
+          "place": "The Invisible Room",
+          "label": "The invisible room",
+          "locator": "Letter 20 · A Very Strange House",
+          "note": "Winker leads Bax through an upper window directly out into the forest of Faerie.",
+          "refs": [8]
+        },
+        {
+          "id": "winker/faerie-arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letter 38 · Manjushri",
+          "note": "Winker guides Bax on his longest Faerie crossing to Manjushri’s shrine past armed samurai.",
+          "refs": [13]
+        },
+        {
+          "id": "winker/glade-close",
+          "place": "Blackwood Fox Glade",
+          "label": "Blackwood fox glade",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Winker fights alongside Bax, Martha, and Toby when Lupine’s pack attacks on the Skotos Strip.",
+          "refs": [14]
+        }
+      ]
     },
     {
       "name": "Emlyn",
       "stops": [
-        "Faerie Threshold Arch",
-        "The Invisible Room",
-        "Shifting Hallway",
-        "Chamber of the Triannulus",
-        "Great Library",
-        "Attic Loft",
-        "The Invisible Room"
+        "Faerie Threshold Arch", "The Invisible Room", "Shifting Hallway", "Chamber of the Triannulus",
+        "Great Library", "Attic Loft", "The Invisible Room"
       ],
-      "note": "Young sorcerer’s apprentice discovered by Bax inside the shifting upper chambers while searching for the lost triannulus; he instructs Bax on the ancient rivalry of Ambrosius and Goldwurm and the house’s hidden magical rules.",
-      "refs": [
-        0,
-        3,
-        4,
-        6
-      ],
-      "time": "Quest for the Triannulus"
+      "note": "Young apprentice startled by Bax in Black House’s upper rooms; he explains the Triannulus, Longlight, and Ambrosius’s rivalry with Goldwurm.",
+      "refs": [2, 3, 4, 5, 9],
+      "time": "Quest for the Triannulus",
+      "visits": [
+        {
+          "id": "emlyn/faerie-arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letter 2 · Your Brother",
+          "note": "Emlyn enters Black House from the hidden realms before Bax startles him upstairs and sees him fly away.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "emlyn/invisible-room",
+          "place": "The Invisible Room",
+          "label": "The invisible room",
+          "locator": "Letter 2 · Your Brother",
+          "note": "Startled in an upper room, Emlyn leaps out a window and drops his magical Triannulus behind.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "emlyn/shifting-hall",
+          "place": "Shifting Hallway",
+          "label": "Shifting hallway",
+          "locator": "Letter 8 · The Good Boy",
+          "note": "Bax mistakes Emlyn for his hostile twin Ieuan and fights him before the two reconcile.",
+          "refs": [5]
+        },
+        {
+          "id": "emlyn/triannulus",
+          "place": "Chamber of the Triannulus",
+          "label": "Chamber of the Triannulus",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Emlyn teaches Bax how to align the Triannulus and Longlight, summoning gold coins inside the hidden rooms.",
+          "refs": [5]
+        },
+        {
+          "id": "emlyn/library",
+          "place": "Great Library",
+          "label": "Great library",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Emlyn lays out the ancient conflict between his master Ambrosius and the dragon-sorcerer Goldwurm.",
+          "refs": [5]
+        },
+        {
+          "id": "emlyn/attic",
+          "place": "Attic Loft",
+          "label": "Attic loft",
+          "locator": "Letter 22 · Silver Bullets",
+          "note": "Bax warns Emlyn that the Triannulus drew Lupine the werewolf, and learns Zwart is Emlyn’s father.",
+          "refs": [9]
+        },
+        {
+          "id": "emlyn/return",
+          "place": "The Invisible Room",
+          "label": "The invisible room",
+          "locator": "Letter 22 · Silver Bullets",
+          "note": "Emlyn slips back into the house’s shifting upper thresholds as the conflict with Goldwurm escalates.",
+          "refs": [9]
+        }
+      ]
     },
     {
       "name": "Ieuan",
       "stops": [
-        "Faerie Threshold Arch",
-        "The Invisible Room",
-        "Shifting Hallway",
-        "Chamber of the Triannulus",
+        "Faerie Threshold Arch", "The Invisible Room", "Shifting Hallway", "Chamber of the Triannulus",
         "Gothic Turret"
       ],
-      "note": "Emlyn’s twin brother and mirror counterpart moving through the house’s impossible rooms and turret stair—echoing the novel’s pervasive motif of uncanny doubling.",
-      "refs": [
-        0,
-        3,
-        4,
-        6
-      ],
-      "time": "Twin Apprentice in the Shifting Rooms"
+      "note": "Emlyn’s fierce twin brother who attacks Bax at night, traps the dwarf Quorn in an upper room, and mirrors the Dunn twins’ rivalry.",
+      "refs": [5, 7, 9, 12],
+      "time": "Twin Apprentice in the Shifting Rooms",
+      "visits": [
+        {
+          "id": "ieuan/faerie-arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letter 7 · Bax Takes a Beating",
+          "note": "Ieuan crosses into Black House from Faerie intent on reclaiming the lost Triannulus by force.",
+          "refs": [5]
+        },
+        {
+          "id": "ieuan/invisible-room",
+          "place": "The Invisible Room",
+          "label": "The invisible room",
+          "locator": "Letter 17 · A Tramp",
+          "note": "Bax discovers the dwarf Quorn chained inside Ieuan’s hidden upper room.",
+          "refs": [7]
+        },
+        {
+          "id": "ieuan/shifting-hall",
+          "place": "Shifting Hallway",
+          "label": "Shifting hallway",
+          "locator": "Letter 7 · Bax Takes a Beating",
+          "note": "Ieuan ambushes Bax in the dark corridors until Ted Griffin’s ghost intervenes to drive him off.",
+          "refs": [5]
+        },
+        {
+          "id": "ieuan/triannulus",
+          "place": "Chamber of the Triannulus",
+          "label": "Chamber of the Triannulus",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Ieuan joins Emlyn and Bax to test the Triannulus inside the multiplying upper chambers.",
+          "refs": [5]
+        },
+        {
+          "id": "ieuan/turret",
+          "place": "Gothic Turret",
+          "label": "Gothic turret",
+          "locator": "Letter 34 · Fox and Wolf",
+          "note": "Martha confirms that Emlyn and Ieuan are her twin sons by Zwart, half-brothers to Bax and George.",
+          "refs": [12]
+        }
+      ]
     },
     {
       "name": "Officer Kate Finn",
       "stops": [
-        "Medicine Man Drugstore",
-        "Medicine Man Post Office",
-        "Medicine Man Cemetery",
-        "Riverbank",
-        "Front Porch",
-        "Grand Foyer",
-        "Back Garden & Stone Wall",
-        "Werewolf Marsh"
+        "Medicine Man Drugstore", "Medicine Man Post Office", "Medicine Man Cemetery", "Riverbank", "Front Porch",
+        "Grand Foyer", "Back Garden & Stone Wall", "Werewolf Marsh"
       ],
-      "note": "Sharp-eyed Medicine Man police officer investigating eerie disappearances, mutilated victims near the riverbank, and Bax’s dubious legal claim to Black House.",
-      "refs": [
-        0,
-        3,
-        5,
-        6
-      ],
-      "time": "Medicine Man Investigation"
+      "note": "Medicine Man police officer investigating Star Paxton’s murder and Bax’s deed; she arrests George at the will reading and later spots Goldwurm’s spire.",
+      "refs": [6, 9, 10, 13],
+      "time": "Medicine Man Investigation",
+      "visits": [
+        {
+          "id": "kate/drugstore",
+          "place": "Medicine Man Drugstore",
+          "label": "Medicine Man drugstore",
+          "locator": "Letter 22 · Silver Bullets",
+          "note": "Officer Kate Finn arrests George Dunn after he punches both Bax and her during the Skotos will reading.",
+          "refs": [9]
+        },
+        {
+          "id": "kate/post-office",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letter 26 · Bax Investigates",
+          "note": "Kate’s relative Biddy Finn supplies crucial testimony tying Zwart Black and Martha to black powder.",
+          "refs": [10]
+        },
+        {
+          "id": "kate/cemetery",
+          "place": "Medicine Man Cemetery",
+          "label": "Medicine Man cemetery",
+          "locator": "Letter 11 · Of Various Women",
+          "note": "Investigating the killing of Star Paxton, Kate tracks disturbances around Medicine Man’s outskirts.",
+          "refs": [6]
+        },
+        {
+          "id": "kate/riverbank",
+          "place": "Riverbank",
+          "label": "Riverbank",
+          "locator": "Letter 11 · Of Various Women",
+          "note": "Kate questions Bax after he stumbles onto Star Paxton’s murder scene near town and drives him home.",
+          "refs": [6]
+        },
+        {
+          "id": "kate/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 11 · Of Various Women",
+          "note": "Kate drops Bax at Black House, unaware that Star’s severed remains lie hidden nearby.",
+          "refs": [6]
+        },
+        {
+          "id": "kate/foyer",
+          "place": "Grand Foyer",
+          "label": "Grand foyer",
+          "locator": "Letter 38 · Manjushri",
+          "note": "Following Manjushri’s hint in Faerie, Bax invites Kate into Black House as events come to a head.",
+          "refs": [13]
+        },
+        {
+          "id": "kate/garden",
+          "place": "Back Garden & Stone Wall",
+          "label": "Back garden and stone wall",
+          "locator": "Letter 38 · Manjushri",
+          "note": "Inside Black House, Kate looks out an upper window and spies Goldwurm’s distant spire.",
+          "refs": [13]
+        },
+        {
+          "id": "kate/marsh",
+          "place": "Werewolf Marsh",
+          "label": "Werewolf Marsh",
+          "locator": "Letter 38 · Manjushri",
+          "note": "While Kate inspects the house, word arrives that George has been arrested again for violating bail.",
+          "refs": [13]
+        }
+      ]
     },
     {
       "name": "Martha Murrey",
-      "stops": [
-        "Medicine Man Drugstore",
-        "Medicine Man Post Office",
-        "Front Porch",
-        "Parlor",
-        "Mr. Black's Study"
-      ],
-      "note": "Martha tells Bax he owns Black House. She later explains her part in the transfer.",
-      "refs": [
-        0,
-        3,
-        6,
-        11,
-        14
-      ],
-      "time": "Conveyance of the Black House"
+      "stops": ["Medicine Man Drugstore", "Medicine Man Post Office", "Front Porch", "Parlor", "Mr. Black’s Study"],
+      "note": "Attorney who shows Bax the deed to Black House, reveals she is mother to Bax, George, Emlyn, and Ieuan, and returns to Faerie with Zwart.",
+      "refs": [0, 2, 3, 5, 12, 14],
+      "time": "Conveyance of the Black House",
+      "visits": [
+        {
+          "id": "martha/drugstore",
+          "place": "Medicine Man Drugstore",
+          "label": "Medicine Man drugstore",
+          "locator": "Letter 2 · Your Brother",
+          "note": "At Murrey & Associates, Martha Murrey receives Bax after Doris Griffin’s referral.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "martha/post-office",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letter 8 · The Good Boy",
+          "note": "Martha meets Bax again in town as her hidden ties to Black House and Mrs. Thelma Naber emerge.",
+          "refs": [5]
+        },
+        {
+          "id": "martha/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 34 · Fox and Wolf",
+          "note": "Martha confirms she is Mrs. Naber’s twin and attended Alexander Skotos’s funeral.",
+          "refs": [12]
+        },
+        {
+          "id": "martha/parlor",
+          "place": "Parlor",
+          "label": "Parlor",
+          "locator": "Letter 34 · Fox and Wolf",
+          "note": "Martha admits she eloped to Faerie with Zwart and chose herself to deed Black House to Bax.",
+          "refs": [12]
+        },
+        {
+          "id": "martha/study",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letters 2 & 41 · Deed & Departure",
+          "note": "After presenting Bax’s deed, Martha fights beside him on the Skotos Strip before leaving with Zwart.",
+          "refs": [0, 2, 14]
+        }
+      ]
     },
     {
       "name": "Ted Griffin (Ghost)",
-      "stops": [
-        "Medicine Man Cemetery",
-        "Riverbank",
-        "Root Cellar",
-        "Wine Vaults",
-        "Portrait Gallery",
-        "Attic Loft"
-      ],
-      "note": "Restless spirit of Doris’s late husband linked to Medicine Man’s burial ground and the haunted upper corridors of Black House.",
-      "refs": [
-        0,
-        3,
-        4,
-        6
-      ],
-      "time": "Haunting of the House"
+      "stops": ["Medicine Man Cemetery", "Riverbank", "Root Cellar", "Wine Vaults", "Portrait Gallery", "Attic Loft"],
+      "note": "Ghost of Doris’s late husband; his wedding ring links him to Bax, he drives off Ieuan in the dark house, and weeps when Doris returns.",
+      "refs": [4, 5, 8, 14],
+      "time": "Haunting of the House",
+      "visits": [
+        {
+          "id": "ted/cemetery",
+          "place": "Medicine Man Cemetery",
+          "label": "Medicine Man cemetery",
+          "locator": "Letter 5 · So Many Shades of Black",
+          "note": "Doris tells Bax of her late husband Ted Griffin and places Ted’s wedding ring in Bax’s keeping.",
+          "refs": [4]
+        },
+        {
+          "id": "ted/riverbank",
+          "place": "Riverbank",
+          "label": "Riverbank",
+          "locator": "Letter 18 · Lupine",
+          "note": "Ted’s ghost manifests near the river on the Skotos Strip when Lupine reveals her nature to Bax and Doris.",
+          "refs": [8]
+        },
+        {
+          "id": "ted/root-cellar",
+          "place": "Root Cellar",
+          "label": "Root cellar",
+          "locator": "Letter 7 · Bax Takes a Beating",
+          "note": "Ted’s restless presence haunts the lower foundations and shadows of Black House.",
+          "refs": [5]
+        },
+        {
+          "id": "ted/wine-vaults",
+          "place": "Wine Vaults",
+          "label": "Wine vaults",
+          "locator": "Letter 14 · Is It A Ghost?",
+          "note": "Bax questions whether the spectral sightings inside Black House belong to Ted or another tenant.",
+          "refs": [7]
+        },
+        {
+          "id": "ted/gallery",
+          "place": "Portrait Gallery",
+          "label": "Portrait gallery",
+          "locator": "Letter 7 · Bax Takes a Beating",
+          "note": "Ted Griffin’s ghost intervenes in the upper halls to rescue Bax during Ieuan’s nighttime assault.",
+          "refs": [5]
+        },
+        {
+          "id": "ted/attic",
+          "place": "Attic Loft",
+          "label": "Attic loft",
+          "locator": "Letter 42 · A Terrible Mistake",
+          "note": "Doris reports seeing Ted’s weeping ghost during the night Nicholas is forced back into the trunk.",
+          "refs": [14]
+        }
+      ]
     },
     {
       "name": "Lupine",
       "stops": [
-        "Werewolf Marsh",
-        "Hidden Tunnel",
-        "Sorcerer's Sub-Vault",
-        "Back Garden & Stone Wall",
-        "Blackwood Fox Glade",
-        "Werewolf Marsh"
+        "Werewolf Marsh", "Hidden Tunnel", "Sorcerer’s Sub-Vault", "Back Garden & Stone Wall",
+        "Blackwood Fox Glade", "Werewolf Marsh"
       ],
-      "note": "Predatory werewolf and dark shape-shifter prowling the wetlands beyond the garden wall, infiltrating the house through hidden passages until confronted in a ferocious moonlit climax.",
-      "refs": [
-        0,
-        3,
-        4,
-        6
-      ],
-      "time": "Marsh Predator"
+      "note": "Werewolf drawn to Medicine Man by the Triannulus who confronts Bax by the river and leads her pack against him on the Skotos Strip.",
+      "refs": [8, 9, 10, 14],
+      "time": "Marsh Predator",
+      "visits": [
+        {
+          "id": "lupine/marsh-open",
+          "place": "Werewolf Marsh",
+          "label": "Werewolf Marsh",
+          "locator": "Letter 18 · Lupine",
+          "note": "Lupine reveals herself beside the river on the Skotos Strip while Bax and Doris inspect the tract.",
+          "refs": [8]
+        },
+        {
+          "id": "lupine/tunnel",
+          "place": "Hidden Tunnel",
+          "label": "Hidden tunnel",
+          "locator": "Letter 26 · Bax Investigates",
+          "note": "Wolves prowl the dark roads and outskirts around Black House until Bax wounds one with a silver bullet.",
+          "refs": [10]
+        },
+        {
+          "id": "lupine/sub-vault",
+          "place": "Sorcerer’s Sub-Vault",
+          "label": "Sorcerer’s sub-vault",
+          "locator": "Letter 22 · Silver Bullets",
+          "note": "Bax informs Emlyn that Lupine is a werewolf inadvertently summoned by the Triannulus.",
+          "refs": [9]
+        },
+        {
+          "id": "lupine/garden",
+          "place": "Back Garden & Stone Wall",
+          "label": "Back garden and stone wall",
+          "locator": "Letter 26 · Bax Investigates",
+          "note": "Pack attacks tighten around the perimeter of Black House as midnight searches begin.",
+          "refs": [10]
+        },
+        {
+          "id": "lupine/glade",
+          "place": "Blackwood Fox Glade",
+          "label": "Blackwood fox glade",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Lupine gathers her pack across the wild wooded strip to destroy Bax and claim his holdings.",
+          "refs": [14]
+        },
+        {
+          "id": "lupine/marsh-close",
+          "place": "Werewolf Marsh",
+          "label": "Werewolf Marsh",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Bax summons the Riverman at the river bend, breaking Lupine’s pack in the culminating battle.",
+          "refs": [14]
+        }
+      ]
     },
     {
       "name": "Ambrosius",
-      "stops": [
-        "Faerie Threshold Arch",
-        "The Invisible Room",
-        "Chamber of the Triannulus",
-        "Gothic Turret",
-        "Widow's Walk"
-      ],
-      "note": "Ancient wizard-power of the Otherworld whose cosmic duel with Goldwurm governs the magical architecture, triannulus artifact, and shifting alliances of Black House.",
-      "refs": [
-        0,
-        3,
-        4,
-        6
-      ],
-      "time": "Sorcerous Patronage"
+      "stops": ["Faerie Threshold Arch", "The Invisible Room", "Chamber of the Triannulus", "Gothic Turret", "Widow’s Walk"],
+      "note": "Wizard of the Otherworld whose ancient rivalry with Goldwurm governs Emlyn’s mission, the Triannulus, and Black House’s shifting rooms.",
+      "refs": [5, 8, 9, 13],
+      "time": "Sorcerous Patronage",
+      "visits": [
+        {
+          "id": "ambrosius/faerie-arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Emlyn describes his master Ambrosius as the rival power contending against Goldwurm across Faerie.",
+          "refs": [5]
+        },
+        {
+          "id": "ambrosius/invisible-room",
+          "place": "The Invisible Room",
+          "label": "The invisible room",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Black House’s impossible upper windows open onto realms bound up in Ambrosius’s feud with Goldwurm.",
+          "refs": [5]
+        },
+        {
+          "id": "ambrosius/triannulus",
+          "place": "Chamber of the Triannulus",
+          "label": "Chamber of the Triannulus",
+          "locator": "Letter 9 · Sorcery",
+          "note": "The Triannulus and Longlight serve as instruments tied to Ambrosius’s sorcerous craft.",
+          "refs": [5]
+        },
+        {
+          "id": "ambrosius/turret",
+          "place": "Gothic Turret",
+          "label": "Gothic turret",
+          "locator": "Letter 22 · Silver Bullets",
+          "note": "Ambrosius’s apprentices operate through Black House’s upper rooms as Zwart’s family ties surface.",
+          "refs": [9]
+        },
+        {
+          "id": "ambrosius/widows-walk",
+          "place": "Widow’s Walk",
+          "label": "Widow’s Walk",
+          "locator": "Letter 38 · Manjushri",
+          "note": "High sightlines over the Blackwood connect the house’s roof vantage to the powers watching from Faerie.",
+          "refs": [13]
+        }
+      ]
     },
     {
       "name": "Goldwurm",
       "stops": [
-        "Werewolf Marsh",
-        "Hidden Tunnel",
-        "Sorcerer's Sub-Vault",
-        "Chamber of the Triannulus",
+        "Werewolf Marsh", "Hidden Tunnel", "Sorcerer’s Sub-Vault", "Chamber of the Triannulus",
         "Faerie Threshold Arch"
       ],
-      "note": "Serpentine rival dragon-sorcerer whose lust for the triannulus and hoarded gold drives the subterranean threats rising beneath Baxendale House.",
-      "refs": [
-        0,
-        3,
-        4,
-        6
-      ],
-      "time": "Subterranean Adversary"
+      "note": "Rival dragon-sorcerer of Faerie whose distant spire Kate Finn sees from Black House and whose feud with Ambrosius shadows the house.",
+      "refs": [5, 9, 13],
+      "time": "Subterranean Adversary",
+      "visits": [
+        {
+          "id": "goldwurm/marsh",
+          "place": "Werewolf Marsh",
+          "label": "Werewolf Marsh",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Emlyn warns Bax of Goldwurm’s dangerous reach extending out of Faerie toward Black House.",
+          "refs": [5]
+        },
+        {
+          "id": "goldwurm/tunnel",
+          "place": "Hidden Tunnel",
+          "label": "Hidden tunnel",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Goldwurm’s hostility threatens anyone who claims the sorcerer’s hoard and hidden vaults.",
+          "refs": [5]
+        },
+        {
+          "id": "goldwurm/sub-vault",
+          "place": "Sorcerer’s Sub-Vault",
+          "label": "Sorcerer’s sub-vault",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Emlyn’s lessons link the house’s magical treasures to the old feud between Ambrosius and Goldwurm.",
+          "refs": [5]
+        },
+        {
+          "id": "goldwurm/triannulus",
+          "place": "Chamber of the Triannulus",
+          "label": "Chamber of the Triannulus",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Summoning gold with the Triannulus draws Bax deeper into the rivalry between Ambrosius and Goldwurm.",
+          "refs": [5]
+        },
+        {
+          "id": "goldwurm/faerie-arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letter 38 · Manjushri",
+          "note": "Looking out a window of Black House, Officer Kate Finn spies Goldwurm’s distant spire across the threshold.",
+          "refs": [13]
+        }
+      ]
     },
     {
       "name": "Bax’s Letters (Postal Trail)",
       "stops": [
-        "Mr. Black's Study",
-        "Bax's Bedroom",
-        "Front Porch",
-        "Medicine Man Post Office",
-        "Medicine Man Drugstore",
-        "Medicine Man Post Office",
-        "Mr. Black's Study"
+        "Mr. Black’s Study", "Bax’s Bedroom", "Front Porch", "Medicine Man Post Office", "Medicine Man Drugstore",
+        "Medicine Man Post Office", "Mr. Black’s Study"
       ],
-      "note": "The 44 numbered letters include several correspondents. The last, Home, is signed George. The Compiler’s Note follows separately.",
-      "refs": [
-        0,
-        1,
-        2,
-        5,
-        6,
-        9,
-        11
-      ],
-      "time": "Letters 1–44 · Postal route"
+      "note": "The 44 numbered letters pass among several correspondents; the final letter, Home!, is signed George, followed separately by the Compiler’s Note.",
+      "refs": [0, 1, 2, 3, 7, 9, 14],
+      "time": "Letters 1–44 · Postal route",
+      "visits": [
+        {
+          "id": "letters/study-open",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letters 1–3 · Opening Dispatches",
+          "note": "Bax writes to Shell and George on notebook paper as he moves from the inn into Black House.",
+          "refs": [1, 2, 3]
+        },
+        {
+          "id": "letters/bedroom",
+          "place": "Bax’s Bedroom",
+          "label": "Bax’s bedroom",
+          "locator": "Letters 10–15 · Private Confidences",
+          "note": "Upstairs in Black House, Bax drafts separate accounts tailored for Shell, George, and Millie.",
+          "refs": [6, 7]
+        },
+        {
+          "id": "letters/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letters 16–19 · Incoming Warnings",
+          "note": "Millie’s warning and Madame Orizia’s offer of occult aid reach Black House through the mail.",
+          "refs": [7, 8]
+        },
+        {
+          "id": "letters/post-office-out",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letters 22–26 · Estate & Road",
+          "note": "Dispatches shuttle through Medicine Man during the Skotos will reading, Iron Mike’s hearsay, and wolf attacks.",
+          "refs": [0, 9, 10]
+        },
+        {
+          "id": "letters/drugstore",
+          "place": "Medicine Man Drugstore",
+          "label": "Medicine Man drugstore",
+          "locator": "Letters 30–37 · Bail & Duel",
+          "note": "Millie’s updates, Martha’s confession, and George’s pistol challenge cross paths in town.",
+          "refs": [10, 11, 12]
+        },
+        {
+          "id": "letters/post-office-in",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letters 40–43 · Break & Reckoning",
+          "note": "Doris’s farewell, her apology after the trunk siege, and Orizia’s final bill arrive in quick succession.",
+          "refs": [13, 14]
+        },
+        {
+          "id": "letters/study-close",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letter 44 & Compiler’s Note",
+          "note": "Letter 44 (‘Home!’) closes the bundle under George’s name; the Compiler’s Note leaves order and truth unsettled.",
+          "refs": [0, 14]
+        }
+      ]
     },
     {
       "name": "Sheriff & Medicine Man Townfolk",
-      "stops": [
-        "Medicine Man Post Office",
-        "Medicine Man Drugstore",
-        "Medicine Man Cemetery",
-        "Riverbank",
-        "Front Porch"
-      ],
-      "note": "Medicine Man’s civic boundary—Officer Kate Finn, local shopkeepers, realtors, and curious neighbors who watch the ominous Black House from Main Street and the riverbank.",
-      "refs": [
-        0,
-        3,
-        5,
-        6
-      ],
+      "stops": ["Medicine Man Post Office", "Medicine Man Drugstore", "Medicine Man Cemetery", "Riverbank", "Front Porch"],
+      "note": "Medicine Man’s civic circle—Officer Kate Finn, Doris Griffin, Martha Murrey, Mrs. Naber, and local tradesmen—watching Black House from town.",
+      "refs": [2, 3, 6, 7, 9, 10],
       "time": "Small-Town Scrutiny",
-      "members": [
-        "Officer Kate Finn",
-        "Doris Griffin",
-        "Martha Murrey"
-      ]
+      "visits": [
+        {
+          "id": "townfolk/post-office",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letter 12 · A Big Deal in Prospect",
+          "note": "Reporter Cathy Ruth, realtor Jim Hardaway, and townsfolk trade rumors over Bax’s sudden holdings.",
+          "refs": [6]
+        },
+        {
+          "id": "townfolk/drugstore",
+          "place": "Medicine Man Drugstore",
+          "label": "Medicine Man drugstore",
+          "locator": "Letter 14 · Is It A Ghost?",
+          "note": "Locksmith Les Nilsen cuts new keys and uncovers the antique car while Alice Vrba recalls Nicholas.",
+          "refs": [7]
+        },
+        {
+          "id": "townfolk/cemetery",
+          "place": "Medicine Man Cemetery",
+          "label": "Medicine Man cemetery",
+          "locator": "Letter 11 · Of Various Women",
+          "note": "Star Paxton’s murder draws police attention around Medicine Man’s quiet streets and outskirts.",
+          "refs": [6]
+        },
+        {
+          "id": "townfolk/riverbank",
+          "place": "Riverbank",
+          "label": "Riverbank",
+          "locator": "Letters 1–2 · Riverman Inn",
+          "note": "Bax lodges at the Riverman Inn and mows neighbor Mrs. Thelma Naber’s lawn before claiming the house.",
+          "refs": [1, 2, 3]
+        },
+        {
+          "id": "townfolk/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 26 · Bax Investigates",
+          "note": "Townsfolk from Cathy Ruth to Biddy Finn piece together the house’s hidden history.",
+          "refs": [10]
+        }
+      ],
+      "members": ["Officer Kate Finn", "Doris Griffin", "Martha Murrey"]
     },
     {
       "name": "Blackwood Fox-Spirits",
       "stops": [
-        "Blackwood Fox Glade",
-        "Back Garden & Stone Wall",
-        "Kitchen & Back Pantry",
-        "Attic Loft",
+        "Blackwood Fox Glade", "Back Garden & Stone Wall", "Kitchen & Back Pantry", "Attic Loft",
         "Faerie Threshold Arch"
       ],
-      "note": "Winker Inari and the elusive facefoxes haunting the Blackwood clearing behind the garden stone wall, crossing into Baxendale House by moonlight to aid or bewilder its master.",
-      "refs": [
-        0,
-        3,
-        4,
-        6
-      ],
+      "note": "Winker Inari and the foxfolk crossing between the Blackwood clearing and Black House by moonlight to guide and arm Bax.",
+      "refs": [4, 5, 8, 11, 13],
       "time": "Facefox Incursions",
-      "members": [
-        "Winker Inari (Facefox)"
-      ]
+      "visits": [
+        {
+          "id": "foxes/glade",
+          "place": "Blackwood Fox Glade",
+          "label": "Blackwood fox glade",
+          "locator": "Letter 7 · Bax Takes a Beating",
+          "note": "Winker’s foxfolk gather in the wooded glade behind Black House, leaving a mushroom ring on the lawn.",
+          "refs": [5]
+        },
+        {
+          "id": "foxes/garden",
+          "place": "Back Garden & Stone Wall",
+          "label": "Back garden and stone wall",
+          "locator": "Letter 7 · Bax Takes a Beating",
+          "note": "Moonlit paths cross the stone garden wall connecting Black House directly to the fox glade.",
+          "refs": [5]
+        },
+        {
+          "id": "foxes/kitchen",
+          "place": "Kitchen & Back Pantry",
+          "label": "Kitchen and back pantry",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Winker enters the house during the cellar crisis to deliver the Fox Sword to Bax.",
+          "refs": [11]
+        },
+        {
+          "id": "foxes/attic",
+          "place": "Attic Loft",
+          "label": "Attic loft",
+          "locator": "Letter 5 · So Many Shades of Black",
+          "note": "Bax releases the caged fox Winker upstairs, winning an uncanny ally in Black House.",
+          "refs": [4]
+        },
+        {
+          "id": "foxes/faerie-arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letters 20 & 38 · Faerie Crossings",
+          "note": "Winker guides Bax past the threshold into Faerie forest and onward to Manjushri’s shrine.",
+          "refs": [8, 13]
+        }
+      ],
+      "members": ["Winker Inari (Facefox)"]
     },
     {
       "name": "The Werewolves",
-      "stops": [
-        "Werewolf Marsh",
-        "Hidden Tunnel",
-        "Sorcerer's Sub-Vault",
-        "Back Garden & Stone Wall",
-        "Grand Foyer"
-      ],
-      "note": "Lupine and the pack of nocturnal skin-changing werewolves stalking the reeds of Werewolf Marsh and assaulting Baxendale House through the Hidden Tunnel and back yard.",
-      "refs": [
-        0,
-        3,
-        4,
-        6
-      ],
+      "stops": ["Werewolf Marsh", "Hidden Tunnel", "Sorcerer’s Sub-Vault", "Back Garden & Stone Wall", "Grand Foyer"],
+      "note": "Lupine and her nocturnal pack stalking the reeds of Werewolf Marsh and closing on Baxendale House until the Riverman scatters them.",
+      "refs": [8, 9, 10, 14],
       "time": "Pack Assault",
-      "members": [
-        "Lupine"
-      ]
+      "visits": [
+        {
+          "id": "werewolves/marsh",
+          "place": "Werewolf Marsh",
+          "label": "Werewolf Marsh",
+          "locator": "Letter 18 · Lupine",
+          "note": "Lupine reveals herself along the marshy river edge of the Skotos Strip.",
+          "refs": [8]
+        },
+        {
+          "id": "werewolves/tunnel",
+          "place": "Hidden Tunnel",
+          "label": "Hidden tunnel",
+          "locator": "Letter 26 · Bax Investigates",
+          "note": "Wolves ring Bax’s car on the return from Lakeshore Restaurant until he wounds one with a silver bullet.",
+          "refs": [10]
+        },
+        {
+          "id": "werewolves/sub-vault",
+          "place": "Sorcerer’s Sub-Vault",
+          "label": "Sorcerer’s sub-vault",
+          "locator": "Letter 22 · Silver Bullets",
+          "note": "Bax realizes the Triannulus drew the werewolf threat toward Black House.",
+          "refs": [9]
+        },
+        {
+          "id": "werewolves/garden",
+          "place": "Back Garden & Stone Wall",
+          "label": "Back garden and stone wall",
+          "locator": "Letter 26 · Bax Investigates",
+          "note": "Predators press against the boundary between the wild strip and Medicine Man.",
+          "refs": [10]
+        },
+        {
+          "id": "werewolves/foyer",
+          "place": "Grand Foyer",
+          "label": "Grand foyer",
+          "locator": "Letter 41 · The Riverman",
+          "note": "The pack’s final assault culminates on the Skotos Strip until Bax summons the Riverman.",
+          "refs": [14]
+        }
+      ],
+      "members": ["Lupine"]
     },
     {
       "name": "The Fairy Visitors",
       "stops": [
-        "Faerie Threshold Arch",
-        "The Invisible Room",
-        "Shifting Hallway",
-        "Chamber of the Triannulus",
-        "Gothic Turret",
-        "Widow's Walk"
+        "Faerie Threshold Arch", "The Invisible Room", "Shifting Hallway", "Chamber of the Triannulus",
+        "Gothic Turret", "Widow’s Walk"
       ],
-      "note": "Otherworldly envoys and apprentices—Emlyn, Ieuan, and the emissaries of Ambrosius—passing through the Mirror Window and Skotos Strip threshold into the shifting upper tiers.",
-      "refs": [
-        0,
-        3,
-        4,
-        6
-      ],
+      "note": "Otherworldly visitors—Emlyn, Ieuan, and the powers tied to Ambrosius—moving between the Skotos Strip threshold and Black House’s shifting upper rooms.",
+      "refs": [2, 3, 5, 8, 13],
       "time": "Crossings of the Skotos Strip",
-      "members": [
-        "Emlyn",
-        "Ieuan",
-        "Ambrosius"
-      ]
+      "visits": [
+        {
+          "id": "faeries/arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letter 20 · A Very Strange House",
+          "note": "Threshold crossings link the Skotos Strip and the house’s upper windows directly to Faerie forest.",
+          "refs": [8]
+        },
+        {
+          "id": "faeries/invisible-room",
+          "place": "The Invisible Room",
+          "label": "The invisible room",
+          "locator": "Letter 2 · Your Brother",
+          "note": "Startled by Bax on his first inspection, Emlyn escapes straight out an upper window into flight.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "faeries/shifting-hall",
+          "place": "Shifting Hallway",
+          "label": "Shifting hallway",
+          "locator": "Letters 7–9 · Twin Apprentices",
+          "note": "Emlyn and Ieuan pass through upper hallways that fold and expand beyond ordinary walls.",
+          "refs": [5]
+        },
+        {
+          "id": "faeries/triannulus",
+          "place": "Chamber of the Triannulus",
+          "label": "Chamber of the Triannulus",
+          "locator": "Letter 9 · Sorcery",
+          "note": "Inside the hidden rooms, the apprentices instruct Bax on the Triannulus, Longlight, and Ambrosius.",
+          "refs": [5]
+        },
+        {
+          "id": "faeries/turret",
+          "place": "Gothic Turret",
+          "label": "Gothic turret",
+          "locator": "Letter 38 · Manjushri",
+          "note": "From an upper vantage, Kate Finn looks out past the threshold to Goldwurm’s distant spire.",
+          "refs": [13]
+        },
+        {
+          "id": "faeries/widows-walk",
+          "place": "Widow’s Walk",
+          "label": "Widow’s Walk",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Zwart reclaims his sorcerer’s staff and crosses back into Faerie with Martha Murrey.",
+          "refs": [14]
+        }
+      ],
+      "members": ["Emlyn", "Ieuan", "Ambrosius"]
     },
     {
       "name": "The Dunn Twins",
       "stops": [
-        "Medicine Man Post Office",
-        "Front Porch",
-        "Mr. Black's Study",
-        "Bax's Bedroom",
-        "George's Room",
+        "Medicine Man Post Office", "Front Porch", "Mr. Black’s Study", "Bax’s Bedroom", "George’s Room",
         "Wine Vaults"
       ],
-      "note": "Baxter and George Dunn—identical twins whose lifelong rivalry, shared handwriting, and converging footsteps through Black House leave readers questioning who truly survives and signs the final letters.",
-      "refs": [
-        0,
-        2,
-        3,
-        5,
-        6
-      ],
+      "note": "Baxter and George Dunn—identical twins whose bitter feud converges inside Black House and leaves the authorship of Letter 44 unresolved.",
+      "refs": [0, 2, 3, 9, 12, 14],
       "time": "Mirror Twins",
-      "members": [
-        "Baxter “Bax” Dunn",
-        "George Dunn (Twin Brother)"
-      ]
+      "visits": [
+        {
+          "id": "twins/post-office",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letters 2 & 23 · Brotherly Feud",
+          "note": "Bax’s letters to George lay bare their old quarrel over Aunt Carla’s bequest and Bax’s prison term.",
+          "refs": [2, 3, 9]
+        },
+        {
+          "id": "twins/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Both twins converge on Black House after George makes bail and opens the antique car’s trunk.",
+          "refs": [11]
+        },
+        {
+          "id": "twins/study",
+          "place": "Mr. Black’s Study",
+          "label": "Mr. Black’s study",
+          "locator": "Letter 35 · The Duelist",
+          "note": "Practicing with Alexander Skotos’s dueling pistols, Bax admits to Shell that he will kill George if forced.",
+          "refs": [12]
+        },
+        {
+          "id": "twins/bax-bedroom",
+          "place": "Bax’s Bedroom",
+          "label": "Bax’s bedroom",
+          "locator": "Letter 34 · Fox and Wolf",
+          "note": "Martha reveals that both Bax and George are her sons by Zwart Black.",
+          "refs": [12]
+        },
+        {
+          "id": "twins/george-room",
+          "place": "George’s Room",
+          "label": "George’s room",
+          "locator": "Letter 37 · The Challenge",
+          "note": "George writes his sole uncontested letter, challenging Bax to a pistol duel to the death.",
+          "refs": [12]
+        },
+        {
+          "id": "twins/wine-vaults",
+          "place": "Wine Vaults",
+          "label": "Wine vaults",
+          "locator": "Letter 44 · Home!",
+          "note": "After the twin confrontations of Letter 41, Letter 44 is signed George in a voice closely resembling Bax’s.",
+          "refs": [0, 14]
+        }
+      ],
+      "members": ["Baxter “Bax” Dunn", "George Dunn (Twin Brother)"]
     },
     {
       "name": "The House Servants & Wardens",
-      "stops": [
-        "Kitchen & Back Pantry",
-        "Grand Foyer",
-        "Portrait Gallery",
-        "Wine Vaults",
-        "Back Garden & Stone Wall"
-      ],
-      "note": "The household brings together Toby, Old Nick and the unsettling figure of Nicholas the Butler. Bax’s account distinguishes the butler pursued by George from Old Nick.",
-      "refs": [
-        0,
-        3,
-        4,
-        6,
-        8,
-        9,
-        13
-      ],
+      "stops": ["Kitchen & Back Pantry", "Grand Foyer", "Portrait Gallery", "Wine Vaults", "Back Garden & Stone Wall"],
+      "note": "Black House’s uncanny household brings together Old Nick, his hound Toby, and the dangerous vampire butler Nicholas pursued by George.",
+      "refs": [8, 11, 12, 14],
       "time": "Uncanny Household",
-      "members": [
-        "Nicholas the Butler",
-        "Toby the Hound"
-      ]
+      "visits": [
+        {
+          "id": "servants/kitchen",
+          "place": "Kitchen & Back Pantry",
+          "label": "Kitchen and back pantry",
+          "locator": "Letters 18 & 20 · Hiring Old Nick",
+          "note": "Bax hires the returning tramp as butler ‘Old Nick’ and takes in his loyal hound Toby.",
+          "refs": [8]
+        },
+        {
+          "id": "servants/foyer",
+          "place": "Grand Foyer",
+          "label": "Grand foyer",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "George releases Nicholas the Butler from the car trunk and chases him straight through the house.",
+          "refs": [11]
+        },
+        {
+          "id": "servants/gallery",
+          "place": "Portrait Gallery",
+          "label": "Portrait gallery",
+          "locator": "Letter 36 · Wherever You Are",
+          "note": "Old Nick spins a long story distinguishing himself from Nicholas before later revealing himself as Zwart.",
+          "refs": [12]
+        },
+        {
+          "id": "servants/wine-vaults",
+          "place": "Wine Vaults",
+          "label": "Wine vaults",
+          "locator": "Letter 31 · Get Out and Got Out",
+          "note": "Toby’s warning sends Bax and Doris down to the cellar in time to rescue Cathy Ruth and Orizia.",
+          "refs": [11]
+        },
+        {
+          "id": "servants/garden",
+          "place": "Back Garden & Stone Wall",
+          "label": "Back garden and stone wall",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Toby fights at Bax’s side on the Skotos Strip while Nicholas is forced back into his trunk at the house.",
+          "refs": [14]
+        }
+      ],
+      "members": ["Nicholas the Butler", "Toby the Hound"]
     },
     {
       "name": "The Real Estate & Civic Circle",
-      "stops": [
-        "Medicine Man Drugstore",
-        "Medicine Man Post Office",
-        "Front Porch",
-        "Parlor"
-      ],
-      "note": "Doris directs Bax to Martha, who explains the transfer of Black House.",
-      "refs": [
-        0,
-        3,
-        6,
-        11,
-        14
-      ],
+      "stops": ["Medicine Man Drugstore", "Medicine Man Post Office", "Front Porch", "Parlor"],
+      "note": "Doris Griffin directs Bax to attorney Martha Murrey, who presents the deed to Black House and later explains her part in the transfer.",
+      "refs": [0, 2, 3, 6, 12],
       "time": "Conveyance & Watch",
-      "members": [
-        "Doris Griffin",
-        "Martha Murrey"
-      ]
+      "visits": [
+        {
+          "id": "realty/drugstore",
+          "place": "Medicine Man Drugstore",
+          "label": "Medicine Man drugstore",
+          "locator": "Letter 2 · Your Brother",
+          "note": "Realtor Doris Rose Griffin refers Bax from Country Hill Real Estate to Martha Murrey.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "realty/post-office",
+          "place": "Medicine Man Post Office",
+          "label": "Medicine Man post office",
+          "locator": "Letter 12 · A Big Deal in Prospect",
+          "note": "Bax retains Doris as agent and learns her employer Jim Hardaway has searched for the Skotos Strip owner.",
+          "refs": [6]
+        },
+        {
+          "id": "realty/front-porch",
+          "place": "Front Porch",
+          "label": "Front porch",
+          "locator": "Letter 2 · Your Brother",
+          "note": "Martha Murrey confirms that the vacant white house already stands deeded to Baxter Dunn.",
+          "refs": [0, 2, 3]
+        },
+        {
+          "id": "realty/parlor",
+          "place": "Parlor",
+          "label": "Parlor",
+          "locator": "Letter 34 · Fox and Wolf",
+          "note": "Martha finally explains why she deeded Black House to Bax and reveals her family tie to Zwart.",
+          "refs": [12]
+        }
+      ],
+      "members": ["Doris Griffin", "Martha Murrey"]
     },
     {
       "name": "Black House & the Skotos Strip",
       "stops": [
-        "Werewolf Marsh",
-        "Hidden Tunnel",
-        "Sorcerer's Sub-Vault",
-        "Grand Foyer",
-        "Chamber of the Triannulus",
-        "The Invisible Room",
-        "Faerie Threshold Arch"
+        "Werewolf Marsh", "Hidden Tunnel", "Sorcerer’s Sub-Vault", "Grand Foyer", "Chamber of the Triannulus",
+        "The Invisible Room", "Faerie Threshold Arch"
       ],
-      "note": "A call from Nicholas links events at the house to Bax’s confrontation with Lupine on the Skotos Strip.",
-      "refs": [
-        0,
-        3,
-        4,
-        5,
-        6,
-        9
-      ],
+      "note": "A phone call from Nicholas inside his trunk links the struggle at Black House directly to Bax’s simultaneous battle with Lupine on the Skotos Strip.",
+      "refs": [0, 11, 14],
       "time": "Letter 41 · Two confrontations",
-      "members": [
-        "Baxter “Bax” Dunn",
-        "Winker Inari (Facefox)",
-        "Toby the Hound",
-        "Emlyn",
-        "Lupine",
-        "Goldwurm"
-      ]
+      "visits": [
+        {
+          "id": "siege/marsh",
+          "place": "Werewolf Marsh",
+          "label": "Werewolf Marsh",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Bax, Martha, Toby, and Winker confront Lupine’s werewolf pack beside the river on the Skotos Strip.",
+          "refs": [14]
+        },
+        {
+          "id": "siege/tunnel",
+          "place": "Hidden Tunnel",
+          "label": "Hidden tunnel",
+          "locator": "Letter 41 · The Riverman",
+          "note": "While the strip battle rages, subterranean and domestic threats close in on both fronts at once.",
+          "refs": [14]
+        },
+        {
+          "id": "siege/sub-vault",
+          "place": "Sorcerer’s Sub-Vault",
+          "label": "Sorcerer’s sub-vault",
+          "locator": "Letters 41–42 · Trunk Confinement",
+          "note": "Back at Black House, George, Doris, and Madame Orizia overpower Nicholas and shut him in his trunk.",
+          "refs": [14]
+        },
+        {
+          "id": "siege/foyer",
+          "place": "Grand Foyer",
+          "label": "Grand foyer",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Nicholas telephones Bax on Doris’s cell from inside the trunk, proving both clashes happen together.",
+          "refs": [14]
+        },
+        {
+          "id": "siege/triannulus",
+          "place": "Chamber of the Triannulus",
+          "label": "Chamber of the Triannulus",
+          "locator": "Letter 41 · The Riverman",
+          "note": "At the river’s edge, Bax summons the Riverman to break the werewolf pack.",
+          "refs": [14]
+        },
+        {
+          "id": "siege/invisible-room",
+          "place": "The Invisible Room",
+          "label": "The invisible room",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Zwart throws off his Old Nick disguise with a golden staff after the strip battle turns.",
+          "refs": [14]
+        },
+        {
+          "id": "siege/faerie-arch",
+          "place": "Faerie Threshold Arch",
+          "label": "Faerie threshold arch",
+          "locator": "Letter 41 · The Riverman",
+          "note": "Zwart takes Martha back across the threshold into Faerie, ending the siege of Black House.",
+          "refs": [14]
+        }
+      ],
+      "members": ["Baxter “Bax” Dunn", "Winker Inari (Facefox)", "Toby the Hound", "Emlyn", "Lupine", "Goldwurm"]
     }
   ]
 }

@@ -1,8 +1,11 @@
 {
   "title": "The Sorcerer’s House",
   "series": "The Sorcerer's House",
+  "limits": "The 2010 Tor edition prints 44 numbered letters followed separately by the Compiler’s Note. Letter order dates each account rather than fixing the calendar date of every embedded memory.",
   "sources": [
     "https://books.google.com/books?id=QXHEG4KIiyAC",
+    "https://us.macmillan.com/books/9781429991773/thesorcerershouse/",
+    "https://reactormag.com/excerpt-the-sorcerers-house-by-gene-wolfe/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/19/the-sorcerers-house-letters-1-3/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-4-6/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-7-9/",
@@ -10,11 +13,11 @@
     "https://duchyofcumberbatch.wordpress.com/2015/06/20/the-sorcerers-house-letters-14-17/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-18-21/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-22-25/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-26-30/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-31-33/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/",
     "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-38-40/",
-    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/",
-    "https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-26-30/"
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/"
   ],
   "routes": [
     {
@@ -22,24 +25,44 @@
       "stops": [
         "Bax Writes to Shell",
         "The Deed to Black House",
+        "Repairs at Black House",
+        "Three Fish & a Ring",
         "Bax Frees a Fox",
+        "Shell Writes from Prison",
         "Ieuan Attacks Bax",
         "Bax Meets Emlyn Again",
         "Emlyn Explains the Rings",
+        "Bax Seeks Legal Counsel",
         "Bax Meets Officer Finn",
         "More Cash in the Mattress",
+        "Doris & the Skotos Strip",
+        "Shell Recommends Ramsey",
+        "Hardaway & the Antique Car",
+        "Bax Confides in Shell",
         "Millie Writes to Bax",
+        "Quorn & the Tramp",
         "Bax Takes On a Butler",
+        "Madame Orizia’s Offer",
         "Winker Leads Bax Outside",
+        "Bax Queries Skotos’s Past",
         "Lupine & George’s Arrival",
         "The Lakeshore Dinner",
         "Shell’s Report",
         "The Hitchhiker",
         "Wolves on the Road",
+        "Bax Asks About Pistols",
         "Jake Jacobs on the House",
+        "Orizia Plans Her Visit",
+        "George Released on Bail",
         "George Pursues Nicholas",
+        "Shell Replies on Skotos",
         "Millie Sends a Photograph",
         "Martha Explains the Deed",
+        "Bax Trains for a Duel",
+        "Old Nick Speaks of Zwart",
+        "George’s Duel Challenge",
+        "Shrine of Manjushri",
+        "Shell’s Duel Advice",
         "Doris Writes a Farewell",
         "Lupine & the Riverman",
         "Nicholas Calls Bax",
@@ -48,7 +71,7 @@
         "Madame Orizia’s Bill",
         "Home · Signed George"
       ],
-      "note": "Read selected episodes in the printed order of the 44 letters. The Compiler’s Note is separate.",
+      "note": "Follow all 44 numbered letters in the sequence printed by Tor in 2010; the Compiler’s Note stands separately at the end.",
       "refs": [
         0,
         1,
@@ -58,36 +81,582 @@
         5,
         6,
         7,
-        12,
         8,
         9,
         10,
-        11
+        11,
+        12,
+        13,
+        14
       ],
-      "time": "Letters 1–44 · Printed order"
+      "time": "Letters 1–44 · Printed order",
+      "major": true,
+      "visits": [
+        {
+          "id": "print-order/arrival",
+          "place": "Bax Writes to Shell",
+          "label": "Letter 1 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 1 · Bax Writes to Shell",
+          "note": "Paroled from prison, Bax writes to his former cellmate from Room 12 of the Riverman Inn on notebook paper, short on cash and hoping his twin George can help.",
+          "refs": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "print-order/retro-deed",
+          "place": "The Deed to Black House",
+          "label": "Letter 2 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 2 · The Deed to Black House",
+          "note": "Squatting in a vacant white house half a mile from the motel, Bax startles Emlyn at night and learns from Doris Griffin and Martha Murrey that Mr. Black deeded him the house.",
+          "refs": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "print-order/house-repairs",
+          "place": "Repairs at Black House",
+          "label": "Letter 3 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 3 · Repairs at Black House",
+          "note": "Bax tells Shell that he now owns Black House, is mending its broken windows and fixtures, still needs steady work, and has suffered unexplained break-ins.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "print-order/triannulus-fish",
+          "place": "Three Fish & a Ring",
+          "label": "Letter 4 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 4 · Three Fish & a Ring",
+          "note": "Testing the three-ringed Triannulus Emlyn dropped, Bax aligns its pointer to fish; a neighbor brings three fish and an oil lamp, and Bax cuts a strange gold ring from the third.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "print-order/winker-arrives",
+          "place": "Bax Frees a Fox",
+          "label": "Letter 5 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 5 · Bax Frees a Fox",
+          "note": "Unable to pawn the gold ring, Bax lunches with Doris, receives her late husband Ted’s wedding band, and discovers a caged fox in the attic whom he releases.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "print-order/shell-reply",
+          "place": "Shell Writes from Prison",
+          "label": "Letter 6 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 6 · Shell Writes from Prison",
+          "note": "Sheldon Hawse answers from prison, recalling his childhood and looking ahead to reuniting with Bax once he is paroled.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "print-order/ieuan",
+          "place": "Ieuan Attacks Bax",
+          "label": "Letter 7 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 7 · Ieuan Attacks Bax",
+          "note": "After dreaming of dancing figures that leave a mushroom ring on the lawn, Bax is beaten at night by Ieuan until Ted Griffin’s ghost intervenes; jeweler Dick Quist bids for the ring.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "print-order/emlyn-rooms",
+          "place": "Bax Meets Emlyn Again",
+          "label": "Letter 8 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 8 · Bax Meets Emlyn Again",
+          "note": "After meeting Martha Murrey again, Bax mistakes Emlyn for his twin Ieuan and starts a fight; the two soon make peace and exchange secrets about the house.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "print-order/triannulus",
+          "place": "Emlyn Explains the Rings",
+          "label": "Letter 9 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 9 · Emlyn Explains the Rings",
+          "note": "Emlyn explains the Triannulus, the Longlight, and the rivalry of Ambrosius and Goldwurm; joined by Ieuan, they explore hidden rooms and summon gold coins.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "print-order/wealth-counsel",
+          "place": "Bax Seeks Legal Counsel",
+          "label": "Letter 10 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 10 · Bax Seeks Legal Counsel",
+          "note": "Reminiscing about prison, Bax asks Shell how to handle his sudden windfall and where to retain a reliable lawyer.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "print-order/finn-inquiry",
+          "place": "Bax Meets Officer Finn",
+          "label": "Letter 11 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 11 · Bax Meets Officer Finn",
+          "note": "Dining with Martha, Bax stumbles upon the murder scene of neighbor Star Paxton and meets Officer Kate Finn, who drives him home.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "print-order/mattress-cash",
+          "place": "More Cash in the Mattress",
+          "label": "Letter 11 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 11 · More Cash in the Mattress",
+          "note": "Finding severed remains outside Black House, Bax goes indoors to discover Winker Inari waiting in human form and fresh cash inside his mattress.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "print-order/doris-agent",
+          "place": "Doris & the Skotos Strip",
+          "label": "Letter 12 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 12 · Doris & the Skotos Strip",
+          "note": "Bax speaks with reporter Cathy Ruth, retains Doris as his real estate agent, and learns her boss Jim Hardaway has spent three years hunting the owner of the Skotos Strip.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "print-order/shell-ramsey",
+          "place": "Shell Recommends Ramsey",
+          "label": "Letter 13 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 13 · Shell Recommends Ramsey",
+          "note": "Shell recommends criminal defense attorney Benjamin Ramsey and cautions Bax not to let romantic entanglements undo him.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "print-order/skotos-estate",
+          "place": "Hardaway & the Antique Car",
+          "label": "Letter 14 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 14 · Hardaway & the Antique Car",
+          "note": "Jim Hardaway names Bax sole heir to Alexander Skotos’s land, cash, and dueling pistols; locksmith Les Nilsen opens the garage to reveal an antique car bearing a large chest.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "print-order/bax-confides",
+          "place": "Bax Confides in Shell",
+          "label": "Letter 15 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 15 · Bax Confides in Shell",
+          "note": "Bax writes openly to his old cellmate about his simultaneous affairs with Winker Inari and Doris Griffin.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "print-order/millie-letters",
+          "place": "Millie Writes to Bax",
+          "label": "Letter 16 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 16 · Millie Writes to Bax",
+          "note": "George’s wife Millie opens a private correspondence with Bax, warning that George intends to confront him in Medicine Man despite psychic Madame Orizia’s foreboding.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "print-order/quorn-tramp",
+          "place": "Quorn & the Tramp",
+          "label": "Letter 17 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 17 · Quorn & the Tramp",
+          "note": "After Les Nilsen cuts new keys for house and car, Bax finds the dwarf Quorn chained in Ieuan’s room and drives an intruding tramp out of Black House.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "print-order/old-nick",
+          "place": "Bax Takes On a Butler",
+          "label": "Letter 18 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 18 · Bax Takes On a Butler",
+          "note": "The tramp returns with a severed head and enters Bax’s service as Old Nick; at the Skotos Strip after visiting Port Saint Jude, Lupine reveals herself beside the river.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "print-order/orizia-offer",
+          "place": "Madame Orizia’s Offer",
+          "label": "Letter 19 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 19 · Madame Orizia’s Offer",
+          "note": "Writing at Millie’s urging, psychic Madame Orizia offers Bax her professional assistance in handling the supernatural threats inside Black House.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "print-order/faerie",
+          "place": "Winker Leads Bax Outside",
+          "label": "Letter 20 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 20 · Winker Leads Bax Outside",
+          "note": "Bax introduces Old Nick and the dog Toby, then follows Winker through an upper window into Faerie forest, meeting Madame Orizia in what she calls a shared dream.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "print-order/skotos-inquiry",
+          "place": "Bax Queries Skotos’s Past",
+          "label": "Letter 21 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 21 · Bax Queries Skotos’s Past",
+          "note": "Updating Shell on his growing fortune, Bax asks him to dig through prison contacts for any information on the dead Alexander Skotos and Mary King.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "print-order/george-suspects",
+          "place": "Lupine & George’s Arrival",
+          "label": "Letter 22 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 22 · Lupine & George’s Arrival",
+          "note": "Bax tells Emlyn that Lupine is a summoned werewolf and learns Zwart is the twins’ father; at Urban Trelawny’s office, George disrupts the will reading, strikes Bax and Kate Finn, and is jailed.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "print-order/lakeshore",
+          "place": "The Lakeshore Dinner",
+          "label": "Letter 23 · Bax → George (drive 1/3)",
+          "locator": "The Sorcerer’s House · Letter 23 · The Lakeshore Dinner",
+          "note": "Bax lists his inheritance of cash, land, and dueling pistols, recounts his past fraud against George, gives ominous Kiki a lift to dinner, and finds a note inside the pistol box.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "print-order/shell",
+          "place": "Shell’s Report",
+          "label": "Letter 24 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 24 · Shell’s Report",
+          "note": "Interrupting Bax’s multi-letter drive narrative, Shell relays fellow inmate Iron Mike’s undated outside recollection of lunching with Alexander Skotos and a skinny associate.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "print-order/mary",
+          "place": "The Hitchhiker",
+          "label": "Letter 25 · Bax → Orizia (drive 2/3)",
+          "locator": "The Sorcerer’s House · Letter 25 · The Hitchhiker",
+          "note": "Resuming the drive back from Lakeshore Restaurant with Doris, Bax tells Madame Orizia about picking up the eerie hitchhiker Mary King along the dark road.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "print-order/wolves",
+          "place": "Wolves on the Road",
+          "label": "Letter 26 · Bax → Millie (drive 3/3)",
+          "locator": "The Sorcerer’s House · Letter 26 · Wolves on the Road",
+          "note": "Completing the return drive, Bax wounds a wolf surrounding the car with a silver bullet, sets a midnight cellar search with Cathy, and hears Biddy Finn recall Zwart and Martha buying powder.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "print-order/pistol-advice",
+          "place": "Bax Asks About Pistols",
+          "label": "Letter 27 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 27 · Bax Asks About Pistols",
+          "note": "Thanking Shell for the Skotos report, Bax sends prison gifts and asks for practical guidance on shooting the antique dueling pistols.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "print-order/jacobs",
+          "place": "Jake Jacobs on the House",
+          "label": "Letter 28 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 28 · Jake Jacobs on the House",
+          "note": "Over dinner with Doris at a Chinese restaurant, agent Jake Jacobs tells Bax that Black House may predate Medicine Man and that Mr. Black married and later separated.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "print-order/orizia-coming",
+          "place": "Orizia Plans Her Visit",
+          "label": "Letter 29 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 29 · Orizia Plans Her Visit",
+          "note": "Addressing Dunn directly, Madame Orizia writes that she is soon coming to Medicine Man in person to help confront the house.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "print-order/george-bail",
+          "place": "George Released on Bail",
+          "label": "Letter 30 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 30 · George Released on Bail",
+          "note": "Millie writes that George has been freed on bail but must remain inside Medicine Man awaiting trial, and invites Bax to visit.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "print-order/nicholas",
+          "place": "George Pursues Nicholas",
+          "label": "Letter 31 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 31 · George Pursues Nicholas",
+          "note": "Alerted by Toby, Bax and Doris banish Quorn from the cellar to save Cathy and Orizia, receive the Fox Sword from Winker, and see George open the trunk and chase Nicholas indoors.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "print-order/shell-pistols",
+          "place": "Shell Replies on Skotos",
+          "label": "Letter 32 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 32 · Shell Replies on Skotos",
+          "note": "Shell reports that his prison inquiries into Skotos continue and sends Bax experienced advice on handling and firing the dueling pistols.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "print-order/millie-photo",
+          "place": "Millie Sends a Photograph",
+          "label": "Letter 33 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 33 · Millie Sends a Photograph",
+          "note": "Writing privately outside George’s sight, Millie teases Bax about the women around him and encloses a bathing-suit photograph of herself.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "print-order/martha",
+          "place": "Martha Explains the Deed",
+          "label": "Letter 34 · Bax → Millie (rewrites 2)",
+          "locator": "The Sorcerer’s House · Letter 34 · Martha Explains the Deed",
+          "note": "Discovering Martha is Thelma Naber’s twin and attended Skotos’s funeral, Bax hears Martha admit she is the four twins’ mother, eloped with Zwart, and chose herself to deed him the house.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "print-order/duel-practice",
+          "place": "Bax Trains for a Duel",
+          "label": "Letter 35 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 35 · Bax Trains for a Duel",
+          "note": "Practicing pistol marksmanship at a range with Jim Hardaway, Bax confides to Shell that he will kill George if his twin forces a duel.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "print-order/nick-talk",
+          "place": "Old Nick Speaks of Zwart",
+          "label": "Letter 36 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 36 · Old Nick Speaks of Zwart",
+          "note": "Bax recounts a long fireside talk in which Old Nick poses as a creation of Zwart who has been searching for his master and for Nicholas the Butler.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "print-order/george-challenge",
+          "place": "George’s Duel Challenge",
+          "label": "Letter 37 · George → Bax",
+          "locator": "The Sorcerer’s House · Letter 37 · George’s Duel Challenge",
+          "note": "In his sole uncontested letter, George claims he has entered Faerie with a young woman, vows to rule it, and challenges Bax to a pistol duel to the death.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "print-order/manjushri",
+          "place": "Shrine of Manjushri",
+          "label": "Letter 38 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 38 · Shrine of Manjushri",
+          "note": "After a long Faerie journey with Winker to Manjushri’s shrine, Bax hires Kate Finn to locate George; back at Black House, Kate spies Goldwurm’s spire as George is rearrested.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "print-order/shell-duel",
+          "place": "Shell’s Duel Advice",
+          "label": "Letter 39 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 39 · Shell’s Duel Advice",
+          "note": "Shell sends Bax steadying, practical counsel from prison on surviving the looming duel with his brother.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "print-order/doris-break",
+          "place": "Doris Writes a Farewell",
+          "label": "Letter 40 · Doris → Bax",
+          "locator": "The Sorcerer’s House · Letter 40 · Doris Writes a Farewell",
+          "note": "Doris sends a sharp farewell letter ending her relationship with Bax and announcing that she is leaving Medicine Man.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "print-order/midnight-siege",
+          "place": "Lupine & the Riverman",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Lupine & the Riverman",
+          "note": "Bax, Martha, Toby, and Winker strip Lupine’s pelt on the Skotos Strip and battle her pack until Martha guides Bax to summon the Riverman; Emlyn and Ieuan tend the defeated Lupine.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "print-order/cellar-trap",
+          "place": "Nicholas Calls Bax",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Nicholas Calls Bax",
+          "note": "Mid-battle on the strip, Nicholas telephones Bax on Doris’s cell after George, Doris, and Madame Orizia force the vampire back into his trunk at Black House.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "print-order/black-returns",
+          "place": "Zwart Reveals Himself",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Zwart Reveals Himself",
+          "note": "Bearing a golden staff, Zwart drops his Old Nick disguise, hails Bax as a brother sorcerer, dismisses George as talentless, and agrees to return with Martha to Faerie.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "print-order/doris-return",
+          "place": "Doris Explains Her Return",
+          "label": "Letter 42 · Doris → Bax (siege night)",
+          "locator": "The Sorcerer’s House · Letter 42 · Doris Explains Her Return",
+          "note": "Apologizing for her farewell letter, Doris recounts returning during the strip siege to help George and Orizia lock Nicholas into his trunk, seeing Ted’s weeping ghost, and asks to reconcile.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "print-order/bill",
+          "place": "Madame Orizia’s Bill",
+          "label": "Letter 43 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 43 · Madame Orizia’s Bill",
+          "note": "Madame Orizia sends Bax final instructions for disposing of the confined vampire Nicholas and encloses her final invoice.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "print-order/final-letter",
+          "place": "Home · Signed George",
+          "label": "Letter 44 · Signed George → Millie",
+          "locator": "The Sorcerer’s House · Letter 44 · Home · Signed George",
+          "note": "Signed George, the closing letter tells Millie that Bax departed for Faerie and proposes travel while echoing Bax’s voice and books; the separate Compiler’s Note leaves authorship unresolved.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Baxter “Bax” Dunn",
       "stops": [
         "Bax Writes to Shell",
         "The Deed to Black House",
+        "Repairs at Black House",
+        "Three Fish & a Ring",
         "Bax Frees a Fox",
+        "Shell Writes from Prison",
         "Ieuan Attacks Bax",
         "Bax Meets Emlyn Again",
         "Emlyn Explains the Rings",
+        "Bax Seeks Legal Counsel",
         "Bax Meets Officer Finn",
         "More Cash in the Mattress",
+        "Doris & the Skotos Strip",
+        "Shell Recommends Ramsey",
+        "Hardaway & the Antique Car",
+        "Bax Confides in Shell",
         "Millie Writes to Bax",
+        "Quorn & the Tramp",
         "Bax Takes On a Butler",
+        "Madame Orizia’s Offer",
         "Winker Leads Bax Outside",
+        "Bax Queries Skotos’s Past",
         "Lupine & George’s Arrival",
         "The Lakeshore Dinner",
         "Shell’s Report",
         "The Hitchhiker",
         "Wolves on the Road",
+        "Bax Asks About Pistols",
         "Jake Jacobs on the House",
+        "Orizia Plans Her Visit",
+        "George Released on Bail",
         "George Pursues Nicholas",
+        "Shell Replies on Skotos",
+        "Millie Sends a Photograph",
         "Martha Explains the Deed",
+        "Bax Trains for a Duel",
+        "Old Nick Speaks of Zwart",
+        "George’s Duel Challenge",
+        "Shrine of Manjushri",
+        "Shell’s Duel Advice",
         "Doris Writes a Farewell",
         "Lupine & the Riverman",
         "Nicholas Calls Bax",
@@ -96,7 +665,7 @@
         "Madame Orizia’s Bill",
         "Home · Signed George"
       ],
-      "note": "Bax describes Black House and writes to his brother, his former cellmate and Millie. The identity of the last writer is disputed.",
+      "note": "Bax moves from the Riverman Inn into Black House, explores its magic, battles Lupine on the strip, and leaves readers questioning the last letter’s signature.",
       "refs": [
         0,
         1,
@@ -106,157 +675,1885 @@
         5,
         6,
         7,
-        12,
         8,
         9,
         10,
-        11
+        11,
+        12,
+        13,
+        14
       ],
-      "time": "Selected letters · 1, 2, 5, 7, 8, 9, 11, 16, 18, 20, 22, 23, 24, 25, 26, 28, 31, 34, 40, 41, 42, 43, 44"
+      "time": "Letters 1–44 · Primary correspondent",
+      "major": true,
+      "visits": [
+        {
+          "id": "bax-dunn/arrival",
+          "place": "Bax Writes to Shell",
+          "label": "Letter 1 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 1 · Bax Writes to Shell",
+          "note": "Paroled from prison, Bax writes to his former cellmate from Room 12 of the Riverman Inn on notebook paper, short on cash and hoping his twin George can help.",
+          "refs": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "bax-dunn/retro-deed",
+          "place": "The Deed to Black House",
+          "label": "Letter 2 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 2 · The Deed to Black House",
+          "note": "Squatting in a vacant white house half a mile from the motel, Bax startles Emlyn at night and learns from Doris Griffin and Martha Murrey that Mr. Black deeded him the house.",
+          "refs": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "bax-dunn/house-repairs",
+          "place": "Repairs at Black House",
+          "label": "Letter 3 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 3 · Repairs at Black House",
+          "note": "Bax tells Shell that he now owns Black House, is mending its broken windows and fixtures, still needs steady work, and has suffered unexplained break-ins.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "bax-dunn/triannulus-fish",
+          "place": "Three Fish & a Ring",
+          "label": "Letter 4 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 4 · Three Fish & a Ring",
+          "note": "Testing the three-ringed Triannulus Emlyn dropped, Bax aligns its pointer to fish; a neighbor brings three fish and an oil lamp, and Bax cuts a strange gold ring from the third.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "bax-dunn/winker-arrives",
+          "place": "Bax Frees a Fox",
+          "label": "Letter 5 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 5 · Bax Frees a Fox",
+          "note": "Unable to pawn the gold ring, Bax lunches with Doris, receives her late husband Ted’s wedding band, and discovers a caged fox in the attic whom he releases.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "bax-dunn/shell-reply",
+          "place": "Shell Writes from Prison",
+          "label": "Letter 6 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 6 · Shell Writes from Prison",
+          "note": "Sheldon Hawse answers from prison, recalling his childhood and looking ahead to reuniting with Bax once he is paroled.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "bax-dunn/ieuan",
+          "place": "Ieuan Attacks Bax",
+          "label": "Letter 7 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 7 · Ieuan Attacks Bax",
+          "note": "After dreaming of dancing figures that leave a mushroom ring on the lawn, Bax is beaten at night by Ieuan until Ted Griffin’s ghost intervenes; jeweler Dick Quist bids for the ring.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "bax-dunn/emlyn-rooms",
+          "place": "Bax Meets Emlyn Again",
+          "label": "Letter 8 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 8 · Bax Meets Emlyn Again",
+          "note": "After meeting Martha Murrey again, Bax mistakes Emlyn for his twin Ieuan and starts a fight; the two soon make peace and exchange secrets about the house.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "bax-dunn/triannulus",
+          "place": "Emlyn Explains the Rings",
+          "label": "Letter 9 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 9 · Emlyn Explains the Rings",
+          "note": "Emlyn explains the Triannulus, the Longlight, and the rivalry of Ambrosius and Goldwurm; joined by Ieuan, they explore hidden rooms and summon gold coins.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "bax-dunn/wealth-counsel",
+          "place": "Bax Seeks Legal Counsel",
+          "label": "Letter 10 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 10 · Bax Seeks Legal Counsel",
+          "note": "Reminiscing about prison, Bax asks Shell how to handle his sudden windfall and where to retain a reliable lawyer.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "bax-dunn/finn-inquiry",
+          "place": "Bax Meets Officer Finn",
+          "label": "Letter 11 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 11 · Bax Meets Officer Finn",
+          "note": "Dining with Martha, Bax stumbles upon the murder scene of neighbor Star Paxton and meets Officer Kate Finn, who drives him home.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "bax-dunn/mattress-cash",
+          "place": "More Cash in the Mattress",
+          "label": "Letter 11 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 11 · More Cash in the Mattress",
+          "note": "Finding severed remains outside Black House, Bax goes indoors to discover Winker Inari waiting in human form and fresh cash inside his mattress.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "bax-dunn/doris-agent",
+          "place": "Doris & the Skotos Strip",
+          "label": "Letter 12 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 12 · Doris & the Skotos Strip",
+          "note": "Bax speaks with reporter Cathy Ruth, retains Doris as his real estate agent, and learns her boss Jim Hardaway has spent three years hunting the owner of the Skotos Strip.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "bax-dunn/shell-ramsey",
+          "place": "Shell Recommends Ramsey",
+          "label": "Letter 13 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 13 · Shell Recommends Ramsey",
+          "note": "Shell recommends criminal defense attorney Benjamin Ramsey and cautions Bax not to let romantic entanglements undo him.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "bax-dunn/skotos-estate",
+          "place": "Hardaway & the Antique Car",
+          "label": "Letter 14 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 14 · Hardaway & the Antique Car",
+          "note": "Jim Hardaway names Bax sole heir to Alexander Skotos’s land, cash, and dueling pistols; locksmith Les Nilsen opens the garage to reveal an antique car bearing a large chest.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "bax-dunn/bax-confides",
+          "place": "Bax Confides in Shell",
+          "label": "Letter 15 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 15 · Bax Confides in Shell",
+          "note": "Bax writes openly to his old cellmate about his simultaneous affairs with Winker Inari and Doris Griffin.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "bax-dunn/millie-letters",
+          "place": "Millie Writes to Bax",
+          "label": "Letter 16 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 16 · Millie Writes to Bax",
+          "note": "George’s wife Millie opens a private correspondence with Bax, warning that George intends to confront him in Medicine Man despite psychic Madame Orizia’s foreboding.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "bax-dunn/quorn-tramp",
+          "place": "Quorn & the Tramp",
+          "label": "Letter 17 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 17 · Quorn & the Tramp",
+          "note": "After Les Nilsen cuts new keys for house and car, Bax finds the dwarf Quorn chained in Ieuan’s room and drives an intruding tramp out of Black House.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "bax-dunn/old-nick",
+          "place": "Bax Takes On a Butler",
+          "label": "Letter 18 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 18 · Bax Takes On a Butler",
+          "note": "The tramp returns with a severed head and enters Bax’s service as Old Nick; at the Skotos Strip after visiting Port Saint Jude, Lupine reveals herself beside the river.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "bax-dunn/orizia-offer",
+          "place": "Madame Orizia’s Offer",
+          "label": "Letter 19 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 19 · Madame Orizia’s Offer",
+          "note": "Writing at Millie’s urging, psychic Madame Orizia offers Bax her professional assistance in handling the supernatural threats inside Black House.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "bax-dunn/faerie",
+          "place": "Winker Leads Bax Outside",
+          "label": "Letter 20 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 20 · Winker Leads Bax Outside",
+          "note": "Bax introduces Old Nick and the dog Toby, then follows Winker through an upper window into Faerie forest, meeting Madame Orizia in what she calls a shared dream.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "bax-dunn/skotos-inquiry",
+          "place": "Bax Queries Skotos’s Past",
+          "label": "Letter 21 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 21 · Bax Queries Skotos’s Past",
+          "note": "Updating Shell on his growing fortune, Bax asks him to dig through prison contacts for any information on the dead Alexander Skotos and Mary King.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "bax-dunn/george-suspects",
+          "place": "Lupine & George’s Arrival",
+          "label": "Letter 22 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 22 · Lupine & George’s Arrival",
+          "note": "Bax tells Emlyn that Lupine is a summoned werewolf and learns Zwart is the twins’ father; at Urban Trelawny’s office, George disrupts the will reading, strikes Bax and Kate Finn, and is jailed.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "bax-dunn/lakeshore",
+          "place": "The Lakeshore Dinner",
+          "label": "Letter 23 · Bax → George (drive 1/3)",
+          "locator": "The Sorcerer’s House · Letter 23 · The Lakeshore Dinner",
+          "note": "Bax lists his inheritance of cash, land, and dueling pistols, recounts his past fraud against George, gives ominous Kiki a lift to dinner, and finds a note inside the pistol box.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "bax-dunn/shell",
+          "place": "Shell’s Report",
+          "label": "Letter 24 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 24 · Shell’s Report",
+          "note": "Interrupting Bax’s multi-letter drive narrative, Shell relays fellow inmate Iron Mike’s undated outside recollection of lunching with Alexander Skotos and a skinny associate.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "bax-dunn/mary",
+          "place": "The Hitchhiker",
+          "label": "Letter 25 · Bax → Orizia (drive 2/3)",
+          "locator": "The Sorcerer’s House · Letter 25 · The Hitchhiker",
+          "note": "Resuming the drive back from Lakeshore Restaurant with Doris, Bax tells Madame Orizia about picking up the eerie hitchhiker Mary King along the dark road.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "bax-dunn/wolves",
+          "place": "Wolves on the Road",
+          "label": "Letter 26 · Bax → Millie (drive 3/3)",
+          "locator": "The Sorcerer’s House · Letter 26 · Wolves on the Road",
+          "note": "Completing the return drive, Bax wounds a wolf surrounding the car with a silver bullet, sets a midnight cellar search with Cathy, and hears Biddy Finn recall Zwart and Martha buying powder.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "bax-dunn/pistol-advice",
+          "place": "Bax Asks About Pistols",
+          "label": "Letter 27 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 27 · Bax Asks About Pistols",
+          "note": "Thanking Shell for the Skotos report, Bax sends prison gifts and asks for practical guidance on shooting the antique dueling pistols.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "bax-dunn/jacobs",
+          "place": "Jake Jacobs on the House",
+          "label": "Letter 28 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 28 · Jake Jacobs on the House",
+          "note": "Over dinner with Doris at a Chinese restaurant, agent Jake Jacobs tells Bax that Black House may predate Medicine Man and that Mr. Black married and later separated.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "bax-dunn/orizia-coming",
+          "place": "Orizia Plans Her Visit",
+          "label": "Letter 29 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 29 · Orizia Plans Her Visit",
+          "note": "Addressing Dunn directly, Madame Orizia writes that she is soon coming to Medicine Man in person to help confront the house.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "bax-dunn/george-bail",
+          "place": "George Released on Bail",
+          "label": "Letter 30 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 30 · George Released on Bail",
+          "note": "Millie writes that George has been freed on bail but must remain inside Medicine Man awaiting trial, and invites Bax to visit.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "bax-dunn/nicholas",
+          "place": "George Pursues Nicholas",
+          "label": "Letter 31 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 31 · George Pursues Nicholas",
+          "note": "Alerted by Toby, Bax and Doris banish Quorn from the cellar to save Cathy and Orizia, receive the Fox Sword from Winker, and see George open the trunk and chase Nicholas indoors.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "bax-dunn/shell-pistols",
+          "place": "Shell Replies on Skotos",
+          "label": "Letter 32 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 32 · Shell Replies on Skotos",
+          "note": "Shell reports that his prison inquiries into Skotos continue and sends Bax experienced advice on handling and firing the dueling pistols.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "bax-dunn/millie-photo",
+          "place": "Millie Sends a Photograph",
+          "label": "Letter 33 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 33 · Millie Sends a Photograph",
+          "note": "Writing privately outside George’s sight, Millie teases Bax about the women around him and encloses a bathing-suit photograph of herself.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "bax-dunn/martha",
+          "place": "Martha Explains the Deed",
+          "label": "Letter 34 · Bax → Millie (rewrites 2)",
+          "locator": "The Sorcerer’s House · Letter 34 · Martha Explains the Deed",
+          "note": "Discovering Martha is Thelma Naber’s twin and attended Skotos’s funeral, Bax hears Martha admit she is the four twins’ mother, eloped with Zwart, and chose herself to deed him the house.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "bax-dunn/duel-practice",
+          "place": "Bax Trains for a Duel",
+          "label": "Letter 35 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 35 · Bax Trains for a Duel",
+          "note": "Practicing pistol marksmanship at a range with Jim Hardaway, Bax confides to Shell that he will kill George if his twin forces a duel.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "bax-dunn/nick-talk",
+          "place": "Old Nick Speaks of Zwart",
+          "label": "Letter 36 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 36 · Old Nick Speaks of Zwart",
+          "note": "Bax recounts a long fireside talk in which Old Nick poses as a creation of Zwart who has been searching for his master and for Nicholas the Butler.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "bax-dunn/george-challenge",
+          "place": "George’s Duel Challenge",
+          "label": "Letter 37 · George → Bax",
+          "locator": "The Sorcerer’s House · Letter 37 · George’s Duel Challenge",
+          "note": "In his sole uncontested letter, George claims he has entered Faerie with a young woman, vows to rule it, and challenges Bax to a pistol duel to the death.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "bax-dunn/manjushri",
+          "place": "Shrine of Manjushri",
+          "label": "Letter 38 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 38 · Shrine of Manjushri",
+          "note": "After a long Faerie journey with Winker to Manjushri’s shrine, Bax hires Kate Finn to locate George; back at Black House, Kate spies Goldwurm’s spire as George is rearrested.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "bax-dunn/shell-duel",
+          "place": "Shell’s Duel Advice",
+          "label": "Letter 39 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 39 · Shell’s Duel Advice",
+          "note": "Shell sends Bax steadying, practical counsel from prison on surviving the looming duel with his brother.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "bax-dunn/doris-break",
+          "place": "Doris Writes a Farewell",
+          "label": "Letter 40 · Doris → Bax",
+          "locator": "The Sorcerer’s House · Letter 40 · Doris Writes a Farewell",
+          "note": "Doris sends a sharp farewell letter ending her relationship with Bax and announcing that she is leaving Medicine Man.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "bax-dunn/midnight-siege",
+          "place": "Lupine & the Riverman",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Lupine & the Riverman",
+          "note": "Bax, Martha, Toby, and Winker strip Lupine’s pelt on the Skotos Strip and battle her pack until Martha guides Bax to summon the Riverman; Emlyn and Ieuan tend the defeated Lupine.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "bax-dunn/cellar-trap",
+          "place": "Nicholas Calls Bax",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Nicholas Calls Bax",
+          "note": "Mid-battle on the strip, Nicholas telephones Bax on Doris’s cell after George, Doris, and Madame Orizia force the vampire back into his trunk at Black House.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "bax-dunn/black-returns",
+          "place": "Zwart Reveals Himself",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Zwart Reveals Himself",
+          "note": "Bearing a golden staff, Zwart drops his Old Nick disguise, hails Bax as a brother sorcerer, dismisses George as talentless, and agrees to return with Martha to Faerie.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "bax-dunn/doris-return",
+          "place": "Doris Explains Her Return",
+          "label": "Letter 42 · Doris → Bax (siege night)",
+          "locator": "The Sorcerer’s House · Letter 42 · Doris Explains Her Return",
+          "note": "Apologizing for her farewell letter, Doris recounts returning during the strip siege to help George and Orizia lock Nicholas into his trunk, seeing Ted’s weeping ghost, and asks to reconcile.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "bax-dunn/bill",
+          "place": "Madame Orizia’s Bill",
+          "label": "Letter 43 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 43 · Madame Orizia’s Bill",
+          "note": "Madame Orizia sends Bax final instructions for disposing of the confined vampire Nicholas and encloses her final invoice.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "bax-dunn/final-letter",
+          "place": "Home · Signed George",
+          "label": "Letter 44 · Signed George → Millie",
+          "locator": "The Sorcerer’s House · Letter 44 · Home · Signed George",
+          "note": "Signed George, the closing letter tells Millie that Bax departed for Faerie and proposes travel while echoing Bax’s voice and books; the separate Compiler’s Note leaves authorship unresolved.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "George Dunn (Twin Brother)",
       "stops": [
+        "Bax Writes to Shell",
         "The Deed to Black House",
         "Millie Writes to Bax",
         "Lupine & George’s Arrival",
+        "The Lakeshore Dinner",
         "Jake Jacobs on the House",
+        "George Released on Bail",
         "George Pursues Nicholas",
+        "Bax Trains for a Duel",
+        "George’s Duel Challenge",
+        "Shrine of Manjushri",
         "Nicholas Calls Bax",
         "Doris Explains Her Return",
         "Home · Signed George"
       ],
-      "note": "George reaches Medicine Man and later pursues Nicholas. The final letter bears George’s name.",
+      "note": "George storms the reading of the Skotos will, pursues Nicholas indoors, challenges Bax to a duel, and lends his name to the disputed closing letter.",
       "refs": [
         0,
         1,
-        5,
+        2,
+        3,
         7,
+        9,
+        10,
+        11,
         12,
-        8,
-        11
+        13,
+        14
       ],
-      "time": "Selected letters · 2, 16, 22, 28, 31, 41, 42, 44"
+      "time": "Letters 1, 2, 16, 22, 23, 28, 30, 31, 35, 37, 38, 41, 42, 44",
+      "major": true,
+      "visits": [
+        {
+          "id": "george-dunn/arrival",
+          "place": "Bax Writes to Shell",
+          "label": "Letter 1 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 1 · Bax Writes to Shell",
+          "note": "Paroled from prison, Bax writes to his former cellmate from Room 12 of the Riverman Inn on notebook paper, short on cash and hoping his twin George can help.",
+          "refs": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "george-dunn/retro-deed",
+          "place": "The Deed to Black House",
+          "label": "Letter 2 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 2 · The Deed to Black House",
+          "note": "Squatting in a vacant white house half a mile from the motel, Bax startles Emlyn at night and learns from Doris Griffin and Martha Murrey that Mr. Black deeded him the house.",
+          "refs": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "george-dunn/millie-letters",
+          "place": "Millie Writes to Bax",
+          "label": "Letter 16 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 16 · Millie Writes to Bax",
+          "note": "George’s wife Millie opens a private correspondence with Bax, warning that George intends to confront him in Medicine Man despite psychic Madame Orizia’s foreboding.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "george-dunn/george-suspects",
+          "place": "Lupine & George’s Arrival",
+          "label": "Letter 22 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 22 · Lupine & George’s Arrival",
+          "note": "Bax tells Emlyn that Lupine is a summoned werewolf and learns Zwart is the twins’ father; at Urban Trelawny’s office, George disrupts the will reading, strikes Bax and Kate Finn, and is jailed.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "george-dunn/lakeshore",
+          "place": "The Lakeshore Dinner",
+          "label": "Letter 23 · Bax → George (drive 1/3)",
+          "locator": "The Sorcerer’s House · Letter 23 · The Lakeshore Dinner",
+          "note": "Bax lists his inheritance of cash, land, and dueling pistols, recounts his past fraud against George, gives ominous Kiki a lift to dinner, and finds a note inside the pistol box.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "george-dunn/jacobs",
+          "place": "Jake Jacobs on the House",
+          "label": "Letter 28 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 28 · Jake Jacobs on the House",
+          "note": "Over dinner with Doris at a Chinese restaurant, agent Jake Jacobs tells Bax that Black House may predate Medicine Man and that Mr. Black married and later separated.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "george-dunn/george-bail",
+          "place": "George Released on Bail",
+          "label": "Letter 30 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 30 · George Released on Bail",
+          "note": "Millie writes that George has been freed on bail but must remain inside Medicine Man awaiting trial, and invites Bax to visit.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "george-dunn/nicholas",
+          "place": "George Pursues Nicholas",
+          "label": "Letter 31 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 31 · George Pursues Nicholas",
+          "note": "Alerted by Toby, Bax and Doris banish Quorn from the cellar to save Cathy and Orizia, receive the Fox Sword from Winker, and see George open the trunk and chase Nicholas indoors.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "george-dunn/duel-practice",
+          "place": "Bax Trains for a Duel",
+          "label": "Letter 35 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 35 · Bax Trains for a Duel",
+          "note": "Practicing pistol marksmanship at a range with Jim Hardaway, Bax confides to Shell that he will kill George if his twin forces a duel.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "george-dunn/george-challenge",
+          "place": "George’s Duel Challenge",
+          "label": "Letter 37 · George → Bax",
+          "locator": "The Sorcerer’s House · Letter 37 · George’s Duel Challenge",
+          "note": "In his sole uncontested letter, George claims he has entered Faerie with a young woman, vows to rule it, and challenges Bax to a pistol duel to the death.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "george-dunn/manjushri",
+          "place": "Shrine of Manjushri",
+          "label": "Letter 38 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 38 · Shrine of Manjushri",
+          "note": "After a long Faerie journey with Winker to Manjushri’s shrine, Bax hires Kate Finn to locate George; back at Black House, Kate spies Goldwurm’s spire as George is rearrested.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "george-dunn/cellar-trap",
+          "place": "Nicholas Calls Bax",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Nicholas Calls Bax",
+          "note": "Mid-battle on the strip, Nicholas telephones Bax on Doris’s cell after George, Doris, and Madame Orizia force the vampire back into his trunk at Black House.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "george-dunn/doris-return",
+          "place": "Doris Explains Her Return",
+          "label": "Letter 42 · Doris → Bax (siege night)",
+          "locator": "The Sorcerer’s House · Letter 42 · Doris Explains Her Return",
+          "note": "Apologizing for her farewell letter, Doris recounts returning during the strip siege to help George and Orizia lock Nicholas into his trunk, seeing Ted’s weeping ghost, and asks to reconcile.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "george-dunn/final-letter",
+          "place": "Home · Signed George",
+          "label": "Letter 44 · Signed George → Millie",
+          "locator": "The Sorcerer’s House · Letter 44 · Home · Signed George",
+          "note": "Signed George, the closing letter tells Millie that Bax departed for Faerie and proposes travel while echoing Bax’s voice and books; the separate Compiler’s Note leaves authorship unresolved.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Millie Dunn",
       "stops": [
         "Millie Writes to Bax",
+        "Quorn & the Tramp",
+        "Bax Takes On a Butler",
+        "Lupine & George’s Arrival",
         "Wolves on the Road",
+        "George Released on Bail",
+        "George Pursues Nicholas",
         "Millie Sends a Photograph",
+        "Martha Explains the Deed",
+        "Shrine of Manjushri",
         "Home · Signed George"
       ],
-      "note": "Millie writes privately to Bax and receives the last letter.",
+      "note": "Millie opens a direct correspondence outside George’s sight, encloses her photograph, learns Martha’s confession from Bax, and receives Letter 44.",
       "refs": [
         0,
-        5,
-        12,
+        7,
         8,
-        11
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
       ],
-      "time": "Selected letters · 16, 26, 33, 44"
+      "time": "Letters 16–18, 22, 26, 30, 31, 33, 34, 38, 44",
+      "major": true,
+      "visits": [
+        {
+          "id": "millie-dunn/millie-letters",
+          "place": "Millie Writes to Bax",
+          "label": "Letter 16 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 16 · Millie Writes to Bax",
+          "note": "George’s wife Millie opens a private correspondence with Bax, warning that George intends to confront him in Medicine Man despite psychic Madame Orizia’s foreboding.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "millie-dunn/quorn-tramp",
+          "place": "Quorn & the Tramp",
+          "label": "Letter 17 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 17 · Quorn & the Tramp",
+          "note": "After Les Nilsen cuts new keys for house and car, Bax finds the dwarf Quorn chained in Ieuan’s room and drives an intruding tramp out of Black House.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "millie-dunn/old-nick",
+          "place": "Bax Takes On a Butler",
+          "label": "Letter 18 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 18 · Bax Takes On a Butler",
+          "note": "The tramp returns with a severed head and enters Bax’s service as Old Nick; at the Skotos Strip after visiting Port Saint Jude, Lupine reveals herself beside the river.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "millie-dunn/george-suspects",
+          "place": "Lupine & George’s Arrival",
+          "label": "Letter 22 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 22 · Lupine & George’s Arrival",
+          "note": "Bax tells Emlyn that Lupine is a summoned werewolf and learns Zwart is the twins’ father; at Urban Trelawny’s office, George disrupts the will reading, strikes Bax and Kate Finn, and is jailed.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "millie-dunn/wolves",
+          "place": "Wolves on the Road",
+          "label": "Letter 26 · Bax → Millie (drive 3/3)",
+          "locator": "The Sorcerer’s House · Letter 26 · Wolves on the Road",
+          "note": "Completing the return drive, Bax wounds a wolf surrounding the car with a silver bullet, sets a midnight cellar search with Cathy, and hears Biddy Finn recall Zwart and Martha buying powder.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "millie-dunn/george-bail",
+          "place": "George Released on Bail",
+          "label": "Letter 30 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 30 · George Released on Bail",
+          "note": "Millie writes that George has been freed on bail but must remain inside Medicine Man awaiting trial, and invites Bax to visit.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "millie-dunn/nicholas",
+          "place": "George Pursues Nicholas",
+          "label": "Letter 31 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 31 · George Pursues Nicholas",
+          "note": "Alerted by Toby, Bax and Doris banish Quorn from the cellar to save Cathy and Orizia, receive the Fox Sword from Winker, and see George open the trunk and chase Nicholas indoors.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "millie-dunn/millie-photo",
+          "place": "Millie Sends a Photograph",
+          "label": "Letter 33 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 33 · Millie Sends a Photograph",
+          "note": "Writing privately outside George’s sight, Millie teases Bax about the women around him and encloses a bathing-suit photograph of herself.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "millie-dunn/martha",
+          "place": "Martha Explains the Deed",
+          "label": "Letter 34 · Bax → Millie (rewrites 2)",
+          "locator": "The Sorcerer’s House · Letter 34 · Martha Explains the Deed",
+          "note": "Discovering Martha is Thelma Naber’s twin and attended Skotos’s funeral, Bax hears Martha admit she is the four twins’ mother, eloped with Zwart, and chose herself to deed him the house.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "millie-dunn/manjushri",
+          "place": "Shrine of Manjushri",
+          "label": "Letter 38 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 38 · Shrine of Manjushri",
+          "note": "After a long Faerie journey with Winker to Manjushri’s shrine, Bax hires Kate Finn to locate George; back at Black House, Kate spies Goldwurm’s spire as George is rearrested.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "millie-dunn/final-letter",
+          "place": "Home · Signed George",
+          "label": "Letter 44 · Signed George → Millie",
+          "locator": "The Sorcerer’s House · Letter 44 · Home · Signed George",
+          "note": "Signed George, the closing letter tells Millie that Bax departed for Faerie and proposes travel while echoing Bax’s voice and books; the separate Compiler’s Note leaves authorship unresolved.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Doris Griffin",
       "stops": [
         "The Deed to Black House",
+        "Bax Frees a Fox",
+        "Doris & the Skotos Strip",
+        "Hardaway & the Antique Car",
+        "Bax Confides in Shell",
+        "Bax Takes On a Butler",
         "The Lakeshore Dinner",
         "The Hitchhiker",
         "Wolves on the Road",
         "Jake Jacobs on the House",
         "George Pursues Nicholas",
+        "Martha Explains the Deed",
         "Doris Writes a Farewell",
         "Nicholas Calls Bax",
         "Doris Explains Her Return"
       ],
-      "note": "Doris breaks off the relationship before explaining her return and asking Bax to reconsider.",
+      "note": "Doris connects Bax to Martha Murrey, becomes his agent and lover, writes a farewell letter, then returns to help confine Nicholas in his trunk.",
+      "refs": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "time": "Letters 2, 5, 12, 14, 15, 18, 23, 25, 26, 28, 31, 34, 40–42",
+      "visits": [
+        {
+          "id": "doris-griffin/retro-deed",
+          "place": "The Deed to Black House",
+          "label": "Letter 2 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 2 · The Deed to Black House",
+          "note": "Squatting in a vacant white house half a mile from the motel, Bax startles Emlyn at night and learns from Doris Griffin and Martha Murrey that Mr. Black deeded him the house.",
+          "refs": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "doris-griffin/winker-arrives",
+          "place": "Bax Frees a Fox",
+          "label": "Letter 5 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 5 · Bax Frees a Fox",
+          "note": "Unable to pawn the gold ring, Bax lunches with Doris, receives her late husband Ted’s wedding band, and discovers a caged fox in the attic whom he releases.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "doris-griffin/doris-agent",
+          "place": "Doris & the Skotos Strip",
+          "label": "Letter 12 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 12 · Doris & the Skotos Strip",
+          "note": "Bax speaks with reporter Cathy Ruth, retains Doris as his real estate agent, and learns her boss Jim Hardaway has spent three years hunting the owner of the Skotos Strip.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "doris-griffin/skotos-estate",
+          "place": "Hardaway & the Antique Car",
+          "label": "Letter 14 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 14 · Hardaway & the Antique Car",
+          "note": "Jim Hardaway names Bax sole heir to Alexander Skotos’s land, cash, and dueling pistols; locksmith Les Nilsen opens the garage to reveal an antique car bearing a large chest.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "doris-griffin/bax-confides",
+          "place": "Bax Confides in Shell",
+          "label": "Letter 15 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 15 · Bax Confides in Shell",
+          "note": "Bax writes openly to his old cellmate about his simultaneous affairs with Winker Inari and Doris Griffin.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "doris-griffin/old-nick",
+          "place": "Bax Takes On a Butler",
+          "label": "Letter 18 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 18 · Bax Takes On a Butler",
+          "note": "The tramp returns with a severed head and enters Bax’s service as Old Nick; at the Skotos Strip after visiting Port Saint Jude, Lupine reveals herself beside the river.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "doris-griffin/lakeshore",
+          "place": "The Lakeshore Dinner",
+          "label": "Letter 23 · Bax → George (drive 1/3)",
+          "locator": "The Sorcerer’s House · Letter 23 · The Lakeshore Dinner",
+          "note": "Bax lists his inheritance of cash, land, and dueling pistols, recounts his past fraud against George, gives ominous Kiki a lift to dinner, and finds a note inside the pistol box.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "doris-griffin/mary",
+          "place": "The Hitchhiker",
+          "label": "Letter 25 · Bax → Orizia (drive 2/3)",
+          "locator": "The Sorcerer’s House · Letter 25 · The Hitchhiker",
+          "note": "Resuming the drive back from Lakeshore Restaurant with Doris, Bax tells Madame Orizia about picking up the eerie hitchhiker Mary King along the dark road.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "doris-griffin/wolves",
+          "place": "Wolves on the Road",
+          "label": "Letter 26 · Bax → Millie (drive 3/3)",
+          "locator": "The Sorcerer’s House · Letter 26 · Wolves on the Road",
+          "note": "Completing the return drive, Bax wounds a wolf surrounding the car with a silver bullet, sets a midnight cellar search with Cathy, and hears Biddy Finn recall Zwart and Martha buying powder.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "doris-griffin/jacobs",
+          "place": "Jake Jacobs on the House",
+          "label": "Letter 28 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 28 · Jake Jacobs on the House",
+          "note": "Over dinner with Doris at a Chinese restaurant, agent Jake Jacobs tells Bax that Black House may predate Medicine Man and that Mr. Black married and later separated.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "doris-griffin/nicholas",
+          "place": "George Pursues Nicholas",
+          "label": "Letter 31 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 31 · George Pursues Nicholas",
+          "note": "Alerted by Toby, Bax and Doris banish Quorn from the cellar to save Cathy and Orizia, receive the Fox Sword from Winker, and see George open the trunk and chase Nicholas indoors.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "doris-griffin/martha",
+          "place": "Martha Explains the Deed",
+          "label": "Letter 34 · Bax → Millie (rewrites 2)",
+          "locator": "The Sorcerer’s House · Letter 34 · Martha Explains the Deed",
+          "note": "Discovering Martha is Thelma Naber’s twin and attended Skotos’s funeral, Bax hears Martha admit she is the four twins’ mother, eloped with Zwart, and chose herself to deed him the house.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "doris-griffin/doris-break",
+          "place": "Doris Writes a Farewell",
+          "label": "Letter 40 · Doris → Bax",
+          "locator": "The Sorcerer’s House · Letter 40 · Doris Writes a Farewell",
+          "note": "Doris sends a sharp farewell letter ending her relationship with Bax and announcing that she is leaving Medicine Man.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "doris-griffin/cellar-trap",
+          "place": "Nicholas Calls Bax",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Nicholas Calls Bax",
+          "note": "Mid-battle on the strip, Nicholas telephones Bax on Doris’s cell after George, Doris, and Madame Orizia force the vampire back into his trunk at Black House.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "doris-griffin/doris-return",
+          "place": "Doris Explains Her Return",
+          "label": "Letter 42 · Doris → Bax (siege night)",
+          "locator": "The Sorcerer’s House · Letter 42 · Doris Explains Her Return",
+          "note": "Apologizing for her farewell letter, Doris recounts returning during the strip siege to help George and Orizia lock Nicholas into his trunk, seeing Ted’s weeping ghost, and asks to reconcile.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sheldon “Shell” Hawse",
+      "stops": [
+        "Bax Writes to Shell",
+        "Repairs at Black House",
+        "Shell Writes from Prison",
+        "Bax Seeks Legal Counsel",
+        "Shell Recommends Ramsey",
+        "Bax Confides in Shell",
+        "Bax Queries Skotos’s Past",
+        "Shell’s Report",
+        "Bax Asks About Pistols",
+        "Shell Replies on Skotos",
+        "Bax Trains for a Duel",
+        "Shell’s Duel Advice"
+      ],
+      "note": "From prison, Bax’s former cellmate recommends defense counsel, relays Iron Mike’s hearsay about Skotos, and advises Bax on the pistols and looming duel.",
       "refs": [
         0,
         1,
+        2,
+        3,
+        4,
+        6,
         7,
-        12,
         8,
+        9,
         10,
-        11
+        11,
+        12,
+        13
       ],
-      "time": "Selected letters · 2, 23, 25, 26, 28, 31, 40, 41, 42"
+      "time": "Letters 1, 3, 6, 10, 13, 15, 21, 24, 27, 32, 35, 39",
+      "visits": [
+        {
+          "id": "shell-hawse/arrival",
+          "place": "Bax Writes to Shell",
+          "label": "Letter 1 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 1 · Bax Writes to Shell",
+          "note": "Paroled from prison, Bax writes to his former cellmate from Room 12 of the Riverman Inn on notebook paper, short on cash and hoping his twin George can help.",
+          "refs": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "shell-hawse/house-repairs",
+          "place": "Repairs at Black House",
+          "label": "Letter 3 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 3 · Repairs at Black House",
+          "note": "Bax tells Shell that he now owns Black House, is mending its broken windows and fixtures, still needs steady work, and has suffered unexplained break-ins.",
+          "refs": [
+            0,
+            3
+          ]
+        },
+        {
+          "id": "shell-hawse/shell-reply",
+          "place": "Shell Writes from Prison",
+          "label": "Letter 6 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 6 · Shell Writes from Prison",
+          "note": "Sheldon Hawse answers from prison, recalling his childhood and looking ahead to reuniting with Bax once he is paroled.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "shell-hawse/wealth-counsel",
+          "place": "Bax Seeks Legal Counsel",
+          "label": "Letter 10 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 10 · Bax Seeks Legal Counsel",
+          "note": "Reminiscing about prison, Bax asks Shell how to handle his sudden windfall and where to retain a reliable lawyer.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "shell-hawse/shell-ramsey",
+          "place": "Shell Recommends Ramsey",
+          "label": "Letter 13 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 13 · Shell Recommends Ramsey",
+          "note": "Shell recommends criminal defense attorney Benjamin Ramsey and cautions Bax not to let romantic entanglements undo him.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "shell-hawse/bax-confides",
+          "place": "Bax Confides in Shell",
+          "label": "Letter 15 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 15 · Bax Confides in Shell",
+          "note": "Bax writes openly to his old cellmate about his simultaneous affairs with Winker Inari and Doris Griffin.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "shell-hawse/skotos-inquiry",
+          "place": "Bax Queries Skotos’s Past",
+          "label": "Letter 21 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 21 · Bax Queries Skotos’s Past",
+          "note": "Updating Shell on his growing fortune, Bax asks him to dig through prison contacts for any information on the dead Alexander Skotos and Mary King.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "shell-hawse/shell",
+          "place": "Shell’s Report",
+          "label": "Letter 24 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 24 · Shell’s Report",
+          "note": "Interrupting Bax’s multi-letter drive narrative, Shell relays fellow inmate Iron Mike’s undated outside recollection of lunching with Alexander Skotos and a skinny associate.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "shell-hawse/pistol-advice",
+          "place": "Bax Asks About Pistols",
+          "label": "Letter 27 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 27 · Bax Asks About Pistols",
+          "note": "Thanking Shell for the Skotos report, Bax sends prison gifts and asks for practical guidance on shooting the antique dueling pistols.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "shell-hawse/shell-pistols",
+          "place": "Shell Replies on Skotos",
+          "label": "Letter 32 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 32 · Shell Replies on Skotos",
+          "note": "Shell reports that his prison inquiries into Skotos continue and sends Bax experienced advice on handling and firing the dueling pistols.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "shell-hawse/duel-practice",
+          "place": "Bax Trains for a Duel",
+          "label": "Letter 35 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 35 · Bax Trains for a Duel",
+          "note": "Practicing pistol marksmanship at a range with Jim Hardaway, Bax confides to Shell that he will kill George if his twin forces a duel.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "shell-hawse/shell-duel",
+          "place": "Shell’s Duel Advice",
+          "label": "Letter 39 · Shell → Bax",
+          "locator": "The Sorcerer’s House · Letter 39 · Shell’s Duel Advice",
+          "note": "Shell sends Bax steadying, practical counsel from prison on surviving the looming duel with his brother.",
+          "refs": [
+            0,
+            13
+          ]
+        }
+      ]
     },
     {
       "name": "Nicholas the Butler",
       "stops": [
         "George Pursues Nicholas",
+        "Old Nick Speaks of Zwart",
         "Nicholas Calls Bax",
         "Doris Explains Her Return",
         "Madame Orizia’s Bill"
       ],
-      "note": "George pursues Nicholas into Black House. The confrontation ends with Nicholas back in his trunk.",
+      "note": "Released from the antique car’s chest, Nicholas is chased indoors by George and forced back into the trunk during the strip battle.",
       "refs": [
         0,
-        8,
-        11
+        11,
+        12,
+        14
       ],
-      "time": "Selected letters · 31, 41, 42, 43"
+      "time": "Letters 31, 36, 41–43",
+      "visits": [
+        {
+          "id": "nicholas-butler/nicholas",
+          "place": "George Pursues Nicholas",
+          "label": "Letter 31 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 31 · George Pursues Nicholas",
+          "note": "Alerted by Toby, Bax and Doris banish Quorn from the cellar to save Cathy and Orizia, receive the Fox Sword from Winker, and see George open the trunk and chase Nicholas indoors.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "nicholas-butler/nick-talk",
+          "place": "Old Nick Speaks of Zwart",
+          "label": "Letter 36 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 36 · Old Nick Speaks of Zwart",
+          "note": "Bax recounts a long fireside talk in which Old Nick poses as a creation of Zwart who has been searching for his master and for Nicholas the Butler.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "nicholas-butler/cellar-trap",
+          "place": "Nicholas Calls Bax",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Nicholas Calls Bax",
+          "note": "Mid-battle on the strip, Nicholas telephones Bax on Doris’s cell after George, Doris, and Madame Orizia force the vampire back into his trunk at Black House.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "nicholas-butler/doris-return",
+          "place": "Doris Explains Her Return",
+          "label": "Letter 42 · Doris → Bax (siege night)",
+          "locator": "The Sorcerer’s House · Letter 42 · Doris Explains Her Return",
+          "note": "Apologizing for her farewell letter, Doris recounts returning during the strip siege to help George and Orizia lock Nicholas into his trunk, seeing Ted’s weeping ghost, and asks to reconcile.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "nicholas-butler/bill",
+          "place": "Madame Orizia’s Bill",
+          "label": "Letter 43 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 43 · Madame Orizia’s Bill",
+          "note": "Madame Orizia sends Bax final instructions for disposing of the confined vampire Nicholas and encloses her final invoice.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Winker Inari (Facefox)",
       "stops": [
         "Bax Frees a Fox",
+        "Ieuan Attacks Bax",
+        "More Cash in the Mattress",
+        "Bax Confides in Shell",
         "Winker Leads Bax Outside",
-        "Lupine & the Riverman"
+        "George Pursues Nicholas",
+        "Shrine of Manjushri",
+        "Lupine & the Riverman",
+        "Home · Signed George"
       ],
-      "note": "The fox Bax releases later leads him through a window and accompanies him to the Skotos Strip.",
+      "note": "Freed from an attic cage, the facefox takes human form, guides Bax into Faerie, brings the Fox Sword, and fights beside him against Lupine.",
       "refs": [
         0,
-        2,
+        4,
+        5,
         6,
-        11
+        7,
+        8,
+        11,
+        13,
+        14
       ],
-      "time": "Selected letters · 5, 20, 41"
+      "time": "Letters 5, 7, 11, 15, 20, 31, 38, 41, 44",
+      "visits": [
+        {
+          "id": "winker-inari/winker-arrives",
+          "place": "Bax Frees a Fox",
+          "label": "Letter 5 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 5 · Bax Frees a Fox",
+          "note": "Unable to pawn the gold ring, Bax lunches with Doris, receives her late husband Ted’s wedding band, and discovers a caged fox in the attic whom he releases.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "winker-inari/ieuan",
+          "place": "Ieuan Attacks Bax",
+          "label": "Letter 7 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 7 · Ieuan Attacks Bax",
+          "note": "After dreaming of dancing figures that leave a mushroom ring on the lawn, Bax is beaten at night by Ieuan until Ted Griffin’s ghost intervenes; jeweler Dick Quist bids for the ring.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "winker-inari/mattress-cash",
+          "place": "More Cash in the Mattress",
+          "label": "Letter 11 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 11 · More Cash in the Mattress",
+          "note": "Finding severed remains outside Black House, Bax goes indoors to discover Winker Inari waiting in human form and fresh cash inside his mattress.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "winker-inari/bax-confides",
+          "place": "Bax Confides in Shell",
+          "label": "Letter 15 · Bax → Shell",
+          "locator": "The Sorcerer’s House · Letter 15 · Bax Confides in Shell",
+          "note": "Bax writes openly to his old cellmate about his simultaneous affairs with Winker Inari and Doris Griffin.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "winker-inari/faerie",
+          "place": "Winker Leads Bax Outside",
+          "label": "Letter 20 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 20 · Winker Leads Bax Outside",
+          "note": "Bax introduces Old Nick and the dog Toby, then follows Winker through an upper window into Faerie forest, meeting Madame Orizia in what she calls a shared dream.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "winker-inari/nicholas",
+          "place": "George Pursues Nicholas",
+          "label": "Letter 31 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 31 · George Pursues Nicholas",
+          "note": "Alerted by Toby, Bax and Doris banish Quorn from the cellar to save Cathy and Orizia, receive the Fox Sword from Winker, and see George open the trunk and chase Nicholas indoors.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "winker-inari/manjushri",
+          "place": "Shrine of Manjushri",
+          "label": "Letter 38 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 38 · Shrine of Manjushri",
+          "note": "After a long Faerie journey with Winker to Manjushri’s shrine, Bax hires Kate Finn to locate George; back at Black House, Kate spies Goldwurm’s spire as George is rearrested.",
+          "refs": [
+            0,
+            13
+          ]
+        },
+        {
+          "id": "winker-inari/midnight-siege",
+          "place": "Lupine & the Riverman",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Lupine & the Riverman",
+          "note": "Bax, Martha, Toby, and Winker strip Lupine’s pelt on the Skotos Strip and battle her pack until Martha guides Bax to summon the Riverman; Emlyn and Ieuan tend the defeated Lupine.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "winker-inari/final-letter",
+          "place": "Home · Signed George",
+          "label": "Letter 44 · Signed George → Millie",
+          "locator": "The Sorcerer’s House · Letter 44 · Home · Signed George",
+          "note": "Signed George, the closing letter tells Millie that Bax departed for Faerie and proposes travel while echoing Bax’s voice and books; the separate Compiler’s Note leaves authorship unresolved.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Emlyn",
       "stops": [
+        "The Deed to Black House",
         "Bax Meets Emlyn Again",
         "Emlyn Explains the Rings",
+        "Lupine & George’s Arrival",
         "Lupine & the Riverman"
       ],
-      "note": "Emlyn explains the triannulus to Bax and tends to Lupine after the confrontation.",
+      "note": "Startled into dropping the Triannulus in Letter 2, Emlyn reconciles with Bax, teaches him the rings’ rules, and tends Lupine after the siege.",
       "refs": [
         0,
+        2,
         3,
-        11
+        5,
+        9,
+        14
       ],
-      "time": "Selected letters · 8, 9, 41"
+      "time": "Letters 2, 8, 9, 22, 41",
+      "visits": [
+        {
+          "id": "emlyn-black/retro-deed",
+          "place": "The Deed to Black House",
+          "label": "Letter 2 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 2 · The Deed to Black House",
+          "note": "Squatting in a vacant white house half a mile from the motel, Bax startles Emlyn at night and learns from Doris Griffin and Martha Murrey that Mr. Black deeded him the house.",
+          "refs": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "emlyn-black/emlyn-rooms",
+          "place": "Bax Meets Emlyn Again",
+          "label": "Letter 8 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 8 · Bax Meets Emlyn Again",
+          "note": "After meeting Martha Murrey again, Bax mistakes Emlyn for his twin Ieuan and starts a fight; the two soon make peace and exchange secrets about the house.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "emlyn-black/triannulus",
+          "place": "Emlyn Explains the Rings",
+          "label": "Letter 9 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 9 · Emlyn Explains the Rings",
+          "note": "Emlyn explains the Triannulus, the Longlight, and the rivalry of Ambrosius and Goldwurm; joined by Ieuan, they explore hidden rooms and summon gold coins.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "emlyn-black/george-suspects",
+          "place": "Lupine & George’s Arrival",
+          "label": "Letter 22 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 22 · Lupine & George’s Arrival",
+          "note": "Bax tells Emlyn that Lupine is a summoned werewolf and learns Zwart is the twins’ father; at Urban Trelawny’s office, George disrupts the will reading, strikes Bax and Kate Finn, and is jailed.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "emlyn-black/midnight-siege",
+          "place": "Lupine & the Riverman",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Lupine & the Riverman",
+          "note": "Bax, Martha, Toby, and Winker strip Lupine’s pelt on the Skotos Strip and battle her pack until Martha guides Bax to summon the Riverman; Emlyn and Ieuan tend the defeated Lupine.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Lupine",
       "stops": [
+        "Bax Takes On a Butler",
         "Lupine & George’s Arrival",
         "Lupine & the Riverman"
       ],
-      "note": "In his letter describing George’s arrival, Bax also identifies Lupine as a werewolf. Later he confronts her on the Skotos Strip.",
+      "note": "Identified by Bax as a werewolf summoned by the Triannulus, Lupine stalks Medicine Man until Bax strips her pelt and calls the Riverman.",
       "refs": [
         0,
-        7,
-        11
+        8,
+        9,
+        14
       ],
-      "time": "Selected letters · 22, 41"
+      "time": "Letters 18, 22, 41",
+      "visits": [
+        {
+          "id": "lupine-werewolf/old-nick",
+          "place": "Bax Takes On a Butler",
+          "label": "Letter 18 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 18 · Bax Takes On a Butler",
+          "note": "The tramp returns with a severed head and enters Bax’s service as Old Nick; at the Skotos Strip after visiting Port Saint Jude, Lupine reveals herself beside the river.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "lupine-werewolf/george-suspects",
+          "place": "Lupine & George’s Arrival",
+          "label": "Letter 22 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 22 · Lupine & George’s Arrival",
+          "note": "Bax tells Emlyn that Lupine is a summoned werewolf and learns Zwart is the twins’ father; at Urban Trelawny’s office, George disrupts the will reading, strikes Bax and Kate Finn, and is jailed.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "lupine-werewolf/midnight-siege",
+          "place": "Lupine & the Riverman",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Lupine & the Riverman",
+          "note": "Bax, Martha, Toby, and Winker strip Lupine’s pelt on the Skotos Strip and battle her pack until Martha guides Bax to summon the Riverman; Emlyn and Ieuan tend the defeated Lupine.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Zwart Black (Mr. Black)",
       "stops": [
+        "Quorn & the Tramp",
         "Bax Takes On a Butler",
         "Martha Explains the Deed",
+        "Old Nick Speaks of Zwart",
         "Zwart Reveals Himself"
       ],
-      "note": "Bax’s descriptions of his butler and the origins of Black House change as he learns more about Zwart.",
+      "note": "Disguised first as an intruding tramp and then as Old Nick the butler, Zwart reveals himself with his golden staff on the Skotos Strip.",
       "refs": [
         0,
-        6,
-        9,
-        11
+        7,
+        8,
+        12,
+        14
       ],
-      "time": "Selected letters · 18, 34, 41"
+      "time": "Letters 17, 18, 34, 36, 41",
+      "visits": [
+        {
+          "id": "zwart-black/quorn-tramp",
+          "place": "Quorn & the Tramp",
+          "label": "Letter 17 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 17 · Quorn & the Tramp",
+          "note": "After Les Nilsen cuts new keys for house and car, Bax finds the dwarf Quorn chained in Ieuan’s room and drives an intruding tramp out of Black House.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "zwart-black/old-nick",
+          "place": "Bax Takes On a Butler",
+          "label": "Letter 18 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 18 · Bax Takes On a Butler",
+          "note": "The tramp returns with a severed head and enters Bax’s service as Old Nick; at the Skotos Strip after visiting Port Saint Jude, Lupine reveals herself beside the river.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "zwart-black/martha",
+          "place": "Martha Explains the Deed",
+          "label": "Letter 34 · Bax → Millie (rewrites 2)",
+          "locator": "The Sorcerer’s House · Letter 34 · Martha Explains the Deed",
+          "note": "Discovering Martha is Thelma Naber’s twin and attended Skotos’s funeral, Bax hears Martha admit she is the four twins’ mother, eloped with Zwart, and chose herself to deed him the house.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "zwart-black/nick-talk",
+          "place": "Old Nick Speaks of Zwart",
+          "label": "Letter 36 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 36 · Old Nick Speaks of Zwart",
+          "note": "Bax recounts a long fireside talk in which Old Nick poses as a creation of Zwart who has been searching for his master and for Nicholas the Butler.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "zwart-black/black-returns",
+          "place": "Zwart Reveals Himself",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Zwart Reveals Himself",
+          "note": "Bearing a golden staff, Zwart drops his Old Nick disguise, hails Bax as a brother sorcerer, dismisses George as talentless, and agrees to return with Martha to Faerie.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Martha Murrey",
+      "stops": [
+        "The Deed to Black House",
+        "Bax Meets Emlyn Again",
+        "Bax Meets Officer Finn",
+        "Martha Explains the Deed",
+        "Lupine & the Riverman",
+        "Zwart Reveals Himself"
+      ],
+      "note": "The realtor who greets Bax with the deed admits in Letter 34 that she is the twins’ mother, then helps summon the Riverman before leaving with Zwart.",
+      "refs": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        12,
+        14
+      ],
+      "time": "Letters 2, 8, 11, 34, 41",
+      "visits": [
+        {
+          "id": "martha-murrey/retro-deed",
+          "place": "The Deed to Black House",
+          "label": "Letter 2 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 2 · The Deed to Black House",
+          "note": "Squatting in a vacant white house half a mile from the motel, Bax startles Emlyn at night and learns from Doris Griffin and Martha Murrey that Mr. Black deeded him the house.",
+          "refs": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "martha-murrey/emlyn-rooms",
+          "place": "Bax Meets Emlyn Again",
+          "label": "Letter 8 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 8 · Bax Meets Emlyn Again",
+          "note": "After meeting Martha Murrey again, Bax mistakes Emlyn for his twin Ieuan and starts a fight; the two soon make peace and exchange secrets about the house.",
+          "refs": [
+            0,
+            5
+          ]
+        },
+        {
+          "id": "martha-murrey/finn-inquiry",
+          "place": "Bax Meets Officer Finn",
+          "label": "Letter 11 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 11 · Bax Meets Officer Finn",
+          "note": "Dining with Martha, Bax stumbles upon the murder scene of neighbor Star Paxton and meets Officer Kate Finn, who drives him home.",
+          "refs": [
+            0,
+            6
+          ]
+        },
+        {
+          "id": "martha-murrey/martha",
+          "place": "Martha Explains the Deed",
+          "label": "Letter 34 · Bax → Millie (rewrites 2)",
+          "locator": "The Sorcerer’s House · Letter 34 · Martha Explains the Deed",
+          "note": "Discovering Martha is Thelma Naber’s twin and attended Skotos’s funeral, Bax hears Martha admit she is the four twins’ mother, eloped with Zwart, and chose herself to deed him the house.",
+          "refs": [
+            0,
+            12
+          ]
+        },
+        {
+          "id": "martha-murrey/midnight-siege",
+          "place": "Lupine & the Riverman",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Lupine & the Riverman",
+          "note": "Bax, Martha, Toby, and Winker strip Lupine’s pelt on the Skotos Strip and battle her pack until Martha guides Bax to summon the Riverman; Emlyn and Ieuan tend the defeated Lupine.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "martha-murrey/black-returns",
+          "place": "Zwart Reveals Himself",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Zwart Reveals Himself",
+          "note": "Bearing a golden staff, Zwart drops his Old Nick disguise, hails Bax as a brother sorcerer, dismisses George as talentless, and agrees to return with Martha to Faerie.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Madame Orizia",
+      "stops": [
+        "Millie Writes to Bax",
+        "Madame Orizia’s Offer",
+        "Winker Leads Bax Outside",
+        "The Hitchhiker",
+        "Orizia Plans Her Visit",
+        "George Pursues Nicholas",
+        "Nicholas Calls Bax",
+        "Doris Explains Her Return",
+        "Madame Orizia’s Bill"
+      ],
+      "note": "Millie’s psychic adviser warns against George’s trip, meets Bax in a shared Faerie dream, helps trap Nicholas in his trunk, and mails her final bill.",
+      "refs": [
+        0,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14
+      ],
+      "time": "Letters 16, 19, 20, 25, 29, 31, 41–43",
+      "visits": [
+        {
+          "id": "madame-orizia/millie-letters",
+          "place": "Millie Writes to Bax",
+          "label": "Letter 16 · Millie → Bax",
+          "locator": "The Sorcerer’s House · Letter 16 · Millie Writes to Bax",
+          "note": "George’s wife Millie opens a private correspondence with Bax, warning that George intends to confront him in Medicine Man despite psychic Madame Orizia’s foreboding.",
+          "refs": [
+            0,
+            7
+          ]
+        },
+        {
+          "id": "madame-orizia/orizia-offer",
+          "place": "Madame Orizia’s Offer",
+          "label": "Letter 19 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 19 · Madame Orizia’s Offer",
+          "note": "Writing at Millie’s urging, psychic Madame Orizia offers Bax her professional assistance in handling the supernatural threats inside Black House.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "madame-orizia/faerie",
+          "place": "Winker Leads Bax Outside",
+          "label": "Letter 20 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 20 · Winker Leads Bax Outside",
+          "note": "Bax introduces Old Nick and the dog Toby, then follows Winker through an upper window into Faerie forest, meeting Madame Orizia in what she calls a shared dream.",
+          "refs": [
+            0,
+            8
+          ]
+        },
+        {
+          "id": "madame-orizia/mary",
+          "place": "The Hitchhiker",
+          "label": "Letter 25 · Bax → Orizia (drive 2/3)",
+          "locator": "The Sorcerer’s House · Letter 25 · The Hitchhiker",
+          "note": "Resuming the drive back from Lakeshore Restaurant with Doris, Bax tells Madame Orizia about picking up the eerie hitchhiker Mary King along the dark road.",
+          "refs": [
+            0,
+            9
+          ]
+        },
+        {
+          "id": "madame-orizia/orizia-coming",
+          "place": "Orizia Plans Her Visit",
+          "label": "Letter 29 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 29 · Orizia Plans Her Visit",
+          "note": "Addressing Dunn directly, Madame Orizia writes that she is soon coming to Medicine Man in person to help confront the house.",
+          "refs": [
+            0,
+            10
+          ]
+        },
+        {
+          "id": "madame-orizia/nicholas",
+          "place": "George Pursues Nicholas",
+          "label": "Letter 31 · Bax → Millie",
+          "locator": "The Sorcerer’s House · Letter 31 · George Pursues Nicholas",
+          "note": "Alerted by Toby, Bax and Doris banish Quorn from the cellar to save Cathy and Orizia, receive the Fox Sword from Winker, and see George open the trunk and chase Nicholas indoors.",
+          "refs": [
+            0,
+            11
+          ]
+        },
+        {
+          "id": "madame-orizia/cellar-trap",
+          "place": "Nicholas Calls Bax",
+          "label": "Letter 41 · Bax → George",
+          "locator": "The Sorcerer’s House · Letter 41 · Nicholas Calls Bax",
+          "note": "Mid-battle on the strip, Nicholas telephones Bax on Doris’s cell after George, Doris, and Madame Orizia force the vampire back into his trunk at Black House.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "madame-orizia/doris-return",
+          "place": "Doris Explains Her Return",
+          "label": "Letter 42 · Doris → Bax (siege night)",
+          "locator": "The Sorcerer’s House · Letter 42 · Doris Explains Her Return",
+          "note": "Apologizing for her farewell letter, Doris recounts returning during the strip siege to help George and Orizia lock Nicholas into his trunk, seeing Ted’s weeping ghost, and asks to reconcile.",
+          "refs": [
+            0,
+            14
+          ]
+        },
+        {
+          "id": "madame-orizia/bill",
+          "place": "Madame Orizia’s Bill",
+          "label": "Letter 43 · Orizia → Bax",
+          "locator": "The Sorcerer’s House · Letter 43 · Madame Orizia’s Bill",
+          "note": "Madame Orizia sends Bax final instructions for disposing of the confined vampire Nicholas and encloses her final invoice.",
+          "refs": [
+            0,
+            14
+          ]
+        }
+      ]
     }
   ]
 }

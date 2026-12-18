@@ -51,7 +51,7 @@ function expectedProjection(sheet, original) {
   const p = { ...original };
   const hotspots = {
     "mrs-dalloway-score": 30, // The sparrows and Septimus's hearing have separate cues.
-    "sorcerers-house-testimony": 47,
+    "sorcerers-house-testimony": 63, // Added Madame Orizia, five transmission actions (sh-a10..sh-a14), and the strip-siege proposition.
     "dracula-testimony": 68, "name-of-the-rose-testimony": 77,
     "dying-earth-ledger": 26, "iliad-ledger": 23, "moby-dick-ledger": 22,
     "pirate-freedom-forks": 40, // Port Royal Burt-offer branch and Urth #5248 Lesage branch add four targets.

@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 416 | 343 | 55 | 145 | 143 | 202 | 132 |
+| Current inventory | 759 | 419 | 340 | 54 | 143 | 143 | 199 | 132 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 161 | 0 | 2 | 0 | 8 | 21 |
+| Current inventory | 158 | 0 | 2 | 0 | 8 | 21 |
 
 ## Family medians
 
@@ -33,7 +33,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | timeline | Original cohort | 58 | 20 | 109 | 43 | 0 | 0 | 22 |
 | timeline | Cold audit | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
 | timeline | Starting inventory | 163 | 2 | 29 | 29 | 0 | 0 | 6 |
-| timeline | Current inventory | 163 | 9 | 101 | 56 | 0 | 0 | 16 |
+| timeline | Current inventory | 163 | 9 | 102 | 56 | 0 | 0 | 16 |
 | genealogy | Original cohort | 28 | 6 | 35 | 0 | 0 | 0 | 29 |
 | genealogy | Cold audit | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
 | genealogy | Starting inventory | 77 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -53,7 +53,7 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-398 sheets in 93 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+401 sheets in 94 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -61,6 +61,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `wizard-knight-mythgarthr` | 38 | 134 → 137 | 0 | 0 | 26 → 58 | 6 → 9 | 37 → 38 | 0 | 3 → 0 | Pass |
 | `wizard-knight-timeline` | 17 | 104 → 124 | 38 → 43 | 0 | 0 | 16 → 29 | 0 | 0 | 2 → 0 | Pass |
 | `wizard-knight-cosmology` | 0 | 0 | 0 | 7 | 0 | 6 → 14 | 0 | 0 | 3 → 0 | Pass |
+| `sorcerers-house` | 25 | 166 | 0 | 0 | 0 | 5 → 17 | 51 | 85 → 968 | 3 → 0 | Pass |
+| `sorcerers-house-timeline` | 10 → 13 | 89 → 188 | 27 → 47 | 0 | 0 | 17 → 15 | 0 → 10 | 0 | 2 → 0 | Pass |
+| `sorcerers-house-testimony` | 0 | 0 | 0 | 10 | 0 | 10 | 0 | 0 | 1 → 0 | Pass |
 | `urth` | 162 | 383 | 0 | 0 | 26 | 8 | 37 | 0 | 8 → 0 | Pass |
 | `solar-whorl` | 86 | 270 → 273 | 0 | 0 | 0 | 8 → 10 | 41 | 96 → 668 | 7 → 0 | Pass |
 | `solar-blue-green` | 59 | 199 | 0 | 0 | 10 → 48 | 13 | 40 → 46 | 0 | 0 | Pass |
