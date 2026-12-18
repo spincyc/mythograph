@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,715 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,720 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1640 connections, including 267 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1642 connections, including 269 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -22,7 +22,7 @@ The reader’s **Links** view lets you inspect 1640 connections, including 267 j
 | [The Elric Saga](#elric) | cycle | 6 books | 45 | 8 |
 | [Empire of Salt](#empire-of-salt) | braid | 3 books | 29 | 5 |
 | [The Green Bone Saga](#green-bone) | braid | 3 books | 45 | 8 |
-| [The Wizard Knight](#wizard-knight) | warp · dilation | 2 books | 38 | 7 |
+| [The Wizard Knight](#wizard-knight) | warp · dilation | 2 books | 43 | 9 |
 | [The Sorcerer's House](#sorcerers-house) | clock | 1 book | 27 | 7 |
 | [Gormenghast](#gormenghast) | chronicle | 3 books | 39 | 8 |
 | [The Books of Babel](#babel) | braid | 4 books | 43 | 8 |
@@ -299,7 +299,7 @@ Port Massy and Janloon are separate strands. The family milestones align them wh
 <a id="wizard-knight"></a>
 ## [The Wizard Knight](../data/wizard-knight-timeline/geography.json)
 
-Able recounts the two volumes in a letter to Ben. The rows compare the time he experiences with the time his friends spend waiting. A chapter can return to another strand of the same journey. [1](https://duchyofcumberbatch.wordpress.com/category/the-wizard-knight/page/4/) [2](https://duchyofcumberbatch.wordpress.com/2015/03/14/wk-commentaries-the-wizard-chapters-1-5/) [3](https://en.wikipedia.org/wiki/The_Wizard_Knight) [4](https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-35-37/) [5](https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-38-40/)
+Able recounts the two volumes in a letter to Ben. The rows compare the time he experiences with the time his friends spend waiting. A chapter can return to another strand of the same journey. [1](https://books.google.com/books/about/The_Knight.html?id=6smQ9023eZcC) [2](https://duchyofcumberbatch.wordpress.com/2015/03/14/wk-commentaries-the-wizard-chapters-1-5/) [3](https://books.google.com/books/about/The_Wizard.html?id=eqJNGDbj6fAC) [4](https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-35-37/) [5](https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-38-40/)
 
 Follow the exchanges at sea, at the end of The Knight and on Escan’s return. Toug reports Able’s death before the reader learns how much time Able has spent above.
 

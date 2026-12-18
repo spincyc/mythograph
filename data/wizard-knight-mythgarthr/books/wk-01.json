@@ -1,15 +1,24 @@
 {
   "title": "The Knight",
   "series": "The Wizard Knight",
-  "limits": "All positions are estimated from textual travel cues in Able’s epistolary account to Ben; off-sheet inter-world passages (America, Aelfrice, Skai) appear in full vertical context on The Seven Worlds sheet.",
+  "limits": "All positions are estimated from travel cues in Able’s letter to Ben; vertical passages to America, Aelfrice, Muspel, and Skai appear on The Seven Worlds sheet.",
   "sources": [
-    "https://en.wikipedia.org/wiki/The_Wizard_Knight",
-    "https://en.wikipedia.org/wiki/The_Knight_(novel)",
-    "https://sf-encyclopedia.com/entry/wolfe_gene",
-    "https://duchyofcumberbatch.wordpress.com/",
-    "https://www.wolfewiki.com/",
+    "https://us.macmillan.com/books/9781250210401/theknight/",
+    "https://books.google.com/books/about/The_Knight.html?id=6smQ9023eZcC",
+    "https://duchyofcumberbatch.wordpress.com/2015/02/16/wk-commentaries-the-knight-chapters-2-3/",
+    "https://duchyofcumberbatch.wordpress.com/2015/02/19/wk-commentaries-the-knight-chapters-4-6/",
+    "https://duchyofcumberbatch.wordpress.com/2015/02/28/wk-commentaries-the-knight-chapters-7-9/",
     "https://duchyofcumberbatch.wordpress.com/2015/03/03/wk-commentaries-the-knight-chapters-10-14/",
-    "https://us.macmillan.com/books/9781429915540/thewizard/"
+    "https://duchyofcumberbatch.wordpress.com/2015/03/04/wk-commentaries-the-knight-chapters-15-20/",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/07/wk-commentaries-the-knight-chapters-21-27/",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/07/wk-commentaries-the-knight-chapters-28-31/",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/07/the-wk-commentaries-the-knight-chapters-32-34/",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/08/wk-commentaries-the-knight-chapters-35-42/",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/09/wk-commentaries-the-knight-chapters-43-47/",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/10/wk-commentaries-the-knight-chapters-48-54/",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/11/wk-commentaries-the-knight-chapters-62-67/",
+    "https://duchyofcumberbatch.wordpress.com/2015/03/11/wk-commentaries-the-knight-chapters-68-69/",
+    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheWizardKnight"
   ],
   "routes": [
     {
@@ -19,7 +28,7 @@
         "Irringsmouth",
         "Griffinsford",
         "Glennidam",
-        "Free Companies' Camp",
+        "Free Companies’ Camp",
         "Irringsmouth",
         "Isle of Glas",
         "Forcetti",
@@ -28,29 +37,192 @@
         "Cottage in the Forest",
         "Grotto of the Griffin"
       ],
-      "note": "Emerges in Mythgarthr at Bluestone Island, crosses to burned Irringsmouth, lives with Bold Berthold and Disira in Glennidam, avenges Disira at the Free Companies’ Camp, sails aboard the Western Trader to the Isle of Glas (healed by Garsecg/Setr), takes knightly service at Forcetti and Sheerwall Castle, marches north along the War Way to the Cottage in the Forest, and claims Eterne before riding the Griffin from the Grotto of the Griffin toward Skai.",
+      "note": "Able enters Mythgarthr at Bluestone Island, lives in Glennidam, fights the Free Companies, sails to the Isle of Glas, receives Duke Marder’s commission at Sheerwall, rides the War Way north, and claims Eterne at the Grotto of the Griffin.",
       "refs": [
         0,
         1,
-        3,
-        4,
-        5
+        2,
+        5,
+        7,
+        9,
+        14
       ],
-      "time": "The Knight · Ch. 1–69"
+      "time": "The Knight · Ch. 2–69",
+      "visits": [
+        {
+          "id": "m1-able/bluestone",
+          "place": "Bluestone Island",
+          "label": "Bluestone Castle ruins",
+          "locator": "The Knight · Ch. 2",
+          "note": "Emerging from Aelfrice, Able explores Bluestone Island and the ruin of Duke Indign’s castle.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "m1-able/irrings-1",
+          "place": "Irringsmouth",
+          "label": "Burned port of Irringsmouth",
+          "locator": "The Knight · Ch. 2–4",
+          "note": "Able crosses to Irringsmouth, meets Bold Berthold, and serves Sir Ravd as guide.",
+          "refs": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "m1-able/griffinsford",
+          "place": "Griffinsford",
+          "label": "Ruined Griffinsford",
+          "locator": "The Knight · Ch. 3 & 9",
+          "note": "Able passes Griffinsford along the Irring and later brings Disira and Ossar to Berthold’s hut.",
+          "refs": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "m1-able/glennidam",
+          "place": "Glennidam",
+          "label": "Disiri’s gift in the woods",
+          "locator": "The Knight · Ch. 7–11",
+          "note": "Disiri gives Able a warrior’s body; after Seaxneat’s raid, the Bodachan entrust him with Gylf.",
+          "refs": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "m1-able/camp",
+          "place": "Free Companies’ Camp",
+          "label": "Recovering Ravd’s sword",
+          "locator": "The Knight · Ch. 12–14",
+          "note": "Guided by Old Man Toug, Able and Gylf break the outlaws and recover Ravd’s broken blade.",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "id": "m1-able/irrings-2",
+          "place": "Irringsmouth",
+          "label": "Boarding Western Trader",
+          "locator": "The Knight · Ch. 15–20",
+          "note": "Hiring Pouk Badeye and gaining Sword Breaker, Able sails west and fights Osterling pirates.",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "id": "m1-able/glas",
+          "place": "Isle of Glas",
+          "label": "Garsecg and Tower of Glas",
+          "locator": "The Knight · Ch. 21–28",
+          "note": "Healed undersea by Garsecg, Able climbs the Tower of Glas while three Mythgarthr years pass.",
+          "refs": [
+            1,
+            7,
+            8
+          ]
+        },
+        {
+          "id": "m1-able/forcetti",
+          "place": "Forcetti",
+          "label": "Landing at Forcetti",
+          "locator": "The Knight · Ch. 32–42",
+          "note": "After a Muspel detour costing another year, Able reaches Forcetti, Nukara’s farm, and the Dollop & Scallop.",
+          "refs": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "m1-able/sheerwall",
+          "place": "Sheerwall Castle",
+          "label": "Duke Marder’s charge",
+          "locator": "The Knight · Ch. 32–34",
+          "note": "At Sheerwall, Able jousts Master Thope, heals by Baki’s blood, and takes Marder’s mountain-pass commission.",
+          "refs": [
+            9
+          ]
+        },
+        {
+          "id": "m1-able/easthall",
+          "place": "East Hall",
+          "label": "Sir Woddet’s hall",
+          "locator": "The Knight · Ch. 34 & 43",
+          "note": "Befriending Sir Woddet of East Hall, Able sets out up the War Way with Svon.",
+          "refs": [
+            9,
+            11
+          ]
+        },
+        {
+          "id": "m1-able/cottage",
+          "place": "Cottage in the Forest",
+          "label": "Michael and Mani",
+          "locator": "The Knight · Ch. 44–47",
+          "note": "Able questions Michael at a forest pool, gains Mani at Huld’s cottage, and joins Lord Beel.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "m1-able/grotto",
+          "place": "Grotto of the Griffin",
+          "label": "Claiming Eterne and flight",
+          "locator": "The Knight · Ch. 68–69",
+          "note": "Able wins Eterne, frees Princess Morcaine, wounds Grengarm, and is caught by Alvit.",
+          "refs": [
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Sir Ravd of Redhall",
       "stops": [
         "Redhall",
         "Irringsmouth",
-        "Free Companies' Camp"
+        "Free Companies’ Camp"
       ],
-      "note": "First true knight Able meets near Irringsmouth; instills chivalric honor before being killed by outlaws whose cave holds his broken sword.",
+      "note": "Knight of Redhall sent north by Duke Marder; teaches Able honor near Irringsmouth before outlaws slay him and keep his broken blade.",
       "refs": [
-        1,
-        3
+        3,
+        5
       ],
-      "time": "The Knight · Redhall to Free Companies’ Camp"
+      "time": "The Knight · Ch. 4–14",
+      "visits": [
+        {
+          "id": "m1-ravd/redhall",
+          "place": "Redhall",
+          "label": "Seat at Redhall",
+          "locator": "The Knight · Ch. 4",
+          "note": "Sir Ravd rides north from Redhall on Duke Marder’s errand into the Irring valley.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "m1-ravd/irrings",
+          "place": "Irringsmouth",
+          "label": "Teaching Able honor",
+          "locator": "The Knight · Ch. 4–6",
+          "note": "Hiring Able near Irringsmouth, Ravd teaches the boy what a true knight owes.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "m1-ravd/camp",
+          "place": "Free Companies’ Camp",
+          "label": "Broken sword in the cave",
+          "locator": "The Knight · Ch. 13–14",
+          "note": "Slain by outlaws, Ravd’s broken blade is later recovered by Able from their hidden camp.",
+          "refs": [
+            5
+          ]
+        }
+      ]
     },
     {
       "name": "Svon",
@@ -60,12 +232,54 @@
         "Forcetti",
         "Sheerwall Castle"
       ],
-      "note": "Sir Ravd’s proud squire; despises Able early on and journeys north across Celidon after his master’s death.",
+      "note": "Sir Ravd’s proud squire; scorns Able near Irringsmouth and travels through Forcetti and Sheerwall before later riding north as Able’s squire.",
       "refs": [
-        1,
-        3
+        3,
+        11
       ],
-      "time": "The Knight · Redhall to Sheerwall"
+      "time": "The Knight · Ch. 4–43",
+      "visits": [
+        {
+          "id": "m1-svon/redhall",
+          "place": "Redhall",
+          "label": "From Redhall with Ravd",
+          "locator": "The Knight · Ch. 4",
+          "note": "Svon rides out from Redhall attending Sir Ravd on Duke Marder’s road.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "m1-svon/irrings",
+          "place": "Irringsmouth",
+          "label": "Clash along the Irring",
+          "locator": "The Knight · Ch. 4–6",
+          "note": "Svon looks down on Able during the journey toward Glennidam.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "id": "m1-svon/forcetti",
+          "place": "Forcetti",
+          "label": "After Ravd’s death",
+          "locator": "The Knight · Ch. 35–42",
+          "note": "Following his master’s death, Svon stays in western Celidon near Forcetti.",
+          "refs": [
+            10
+          ]
+        },
+        {
+          "id": "m1-svon/sheerwall",
+          "place": "Sheerwall Castle",
+          "label": "Joining Able on War Way",
+          "locator": "The Knight · Ch. 43",
+          "note": "Svon takes service as Able’s squire setting north from Sheerwall.",
+          "refs": [
+            11
+          ]
+        }
+      ]
     },
     {
       "name": "Bold Berthold",
@@ -74,13 +288,45 @@
         "Glennidam",
         "Utgard"
       ],
-      "note": "Hermit woodsman of Glennidam who believes Able is his lost brother; vanishes north during Seaxneat’s winter raid and ends captive in the north.",
+      "note": "Woodsman who explains the seven worlds near Griffinsford, shelters Disira and Ossar in Glennidam, and is carried north into giant slavery.",
       "refs": [
-        1,
-        3,
-        5
+        2,
+        5,
+        13
       ],
-      "time": "The Knight · Glennidam to northern captivity"
+      "time": "The Knight · Ch. 3–67",
+      "visits": [
+        {
+          "id": "m1-berthold/griffins",
+          "place": "Griffinsford",
+          "label": "Hermit of Griffinsford",
+          "locator": "The Knight · Ch. 3",
+          "note": "Berthold greets Able in ruined Griffinsford and introduces the seven-world order.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "m1-berthold/glennidam",
+          "place": "Glennidam",
+          "label": "Taken in Seaxneat’s raid",
+          "locator": "The Knight · Ch. 9–10",
+          "note": "Berthold shares his hut with Disira and Ossar until frost giant Seaxneat raids in winter.",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "id": "m1-berthold/utgard",
+          "place": "Utgard",
+          "label": "Captive in Jotunland",
+          "locator": "The Knight · Ch. 62–67",
+          "note": "Able and Gylf find blind Berthold enslaved by giants on the Plain of Jotunland.",
+          "refs": [
+            13
+          ]
+        }
+      ]
     },
     {
       "name": "Toug",
@@ -91,13 +337,65 @@
         "Cottage in the Forest",
         "Grotto of the Griffin"
       ],
-      "note": "Peasant boy disarmed by Able near Irringsmouth who becomes Able’s loyal squire, fights through Celidon, and rides the Griffin from Grotto of the Griffin.",
+      "note": "Peasant boy disarmed by Able near Glennidam who enters Aelfrice with Disiri, later rejoins Able in Jotunland, and rides the Griffin against Grengarm.",
       "refs": [
-        1,
-        3,
-        5
+        4,
+        13,
+        14
       ],
-      "time": "The Knight · Irringsmouth to Grotto of the Griffin"
+      "time": "The Knight · Ch. 8–69",
+      "visits": [
+        {
+          "id": "m1-toug/irrings",
+          "place": "Irringsmouth",
+          "label": "Boy of the Irring valley",
+          "locator": "The Knight · Ch. 8",
+          "note": "Young Toug lives with his elder kinsman near the western Celidon woods.",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "id": "m1-toug/glennidam",
+          "place": "Glennidam",
+          "label": "Captured in ambush",
+          "locator": "The Knight · Ch. 8–9",
+          "note": "Disarmed at Glennidam, young Toug accompanies Able into Aelfrice and stays with Disiri.",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "id": "m1-toug/sheerwall",
+          "place": "Sheerwall Castle",
+          "label": "Returning to Mythgarthr",
+          "locator": "The Knight · Ch. 62–65",
+          "note": "Re-emerging into Mythgarthr, Toug travels north along the War Way toward the giant border.",
+          "refs": [
+            13
+          ]
+        },
+        {
+          "id": "m1-toug/cottage",
+          "place": "Cottage in the Forest",
+          "label": "Road to the headwaters",
+          "locator": "The Knight · Ch. 66–67",
+          "note": "Toug catches up with Able’s scouting trail near the Irring headwaters.",
+          "refs": [
+            13
+          ]
+        },
+        {
+          "id": "m1-toug/grotto",
+          "place": "Grotto of the Griffin",
+          "label": "Speaking and flying",
+          "locator": "The Knight · Ch. 68–69",
+          "note": "Regaining his voice outside the grotto, Toug rides the Griffin behind Able.",
+          "refs": [
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Pouk Badeye",
@@ -107,12 +405,57 @@
         "Forcetti",
         "Sheerwall Castle"
       ],
-      "note": "One-eyed seaman hired at Irringsmouth who sails with Able aboard the Western Trader toward the Isle of Glas and serves him at Forcetti and Sheerwall.",
+      "note": "One-eyed seaman hired in Irringsmouth who watches over the Western Trader for three years, survives Muspel, and serves Able at Forcetti and Sheerwall.",
       "refs": [
-        1,
-        3
+        6,
+        8,
+        9,
+        10
       ],
-      "time": "The Knight · Western Sea to Sheerwall"
+      "time": "The Knight · Ch. 15–44",
+      "visits": [
+        {
+          "id": "m1-pouk/irrings",
+          "place": "Irringsmouth",
+          "label": "Hired at the harbor",
+          "locator": "The Knight · Ch. 15–16",
+          "note": "Pouk Badeye signs on with Able in Irringsmouth and boards the Western Trader.",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "id": "m1-pouk/glas",
+          "place": "Isle of Glas",
+          "label": "Three years on watch",
+          "locator": "The Knight · Ch. 28",
+          "note": "Pouk remains at his post aboard ship during Able’s three-year absence undersea.",
+          "refs": [
+            8
+          ]
+        },
+        {
+          "id": "m1-pouk/forcetti",
+          "place": "Forcetti",
+          "label": "Reaching Forcetti",
+          "locator": "The Knight · Ch. 32 & 35–42",
+          "note": "After the Muspel descent, Pouk lands at Forcetti and backs Able at the Dollop & Scallop.",
+          "refs": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "m1-pouk/sheerwall",
+          "place": "Sheerwall Castle",
+          "label": "Service at Sheerwall",
+          "locator": "The Knight · Ch. 33–34",
+          "note": "Pouk tends wounded Able at Sheerwall Castle during his trial under Marshal Agr.",
+          "refs": [
+            9
+          ]
+        }
+      ]
     },
     {
       "name": "Mani",
@@ -120,27 +463,71 @@
         "Cottage in the Forest",
         "Sheerwall Castle"
       ],
-      "note": "Selective talking black cat, formerly a witch’s familiar, met in northern Celidon along the War Way.",
+      "note": "Talking black cat who joins Able at Huld’s woodland cottage along the War Way north of Sheerwall.",
       "refs": [
-        1,
-        3,
-        4
+        11,
+        15
       ],
-      "time": "The Knight · Northern Celidon"
+      "time": "The Knight · Ch. 46",
+      "visits": [
+        {
+          "id": "m1-mani/cottage",
+          "place": "Cottage in the Forest",
+          "label": "Joining at Huld’s cottage",
+          "locator": "The Knight · Ch. 46",
+          "note": "Mani leaves Huld’s cottage on the War Way to travel as Able’s companion.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "m1-mani/sheerwall",
+          "place": "Sheerwall Castle",
+          "label": "Northern Celidon roads",
+          "locator": "The Knight · Ch. 46–48",
+          "note": "Mani accompanies Able across the Sheerwall approaches toward Lord Beel’s camp.",
+          "refs": [
+            11,
+            15
+          ]
+        }
+      ]
     },
     {
       "name": "Queen Disiri",
       "stops": [
-        "Bluestone Island"
+        "Bluestone Island",
+        "Glennidam"
       ],
-      "note": "Queen of the Moss Aelf whose subterranean realm of Aelfrice lies beneath Mythgarthr (mapped on The Seven Worlds sheet) and touches Able at the Bluestone threshold.",
+      "note": "Moss Aelf queen who watches Able’s arrival from Bluestone Island and meets him in the woods outside Glennidam to transform and knight him.",
       "refs": [
-        0,
-        1,
-        3,
-        4
+        4,
+        15
       ],
-      "time": "The Knight · Bluestone threshold"
+      "time": "The Knight · Ch. 7–9",
+      "visits": [
+        {
+          "id": "m1-disiri/bluestone",
+          "place": "Bluestone Island",
+          "label": "Threshold of Mythgarthr",
+          "locator": "The Knight · Ch. 2 & 7",
+          "note": "Queen Disiri’s Aelf paths link the threshold near Bluestone Island with northern Celidon.",
+          "refs": [
+            4,
+            15
+          ]
+        },
+        {
+          "id": "m1-disiri/glennidam",
+          "place": "Glennidam",
+          "label": "Gift in the Glennidam woods",
+          "locator": "The Knight · Ch. 7–9",
+          "note": "Outside Glennidam, Disiri gives Able an adult knight’s frame and dubs him in Aelfrice.",
+          "refs": [
+            4
+          ]
+        }
+      ]
     },
     {
       "name": "Setr (Garsecg)",
@@ -149,14 +536,45 @@
         "Irringsmouth",
         "Isle of Glas"
       ],
-      "note": "Muspel dragon disguised as sea-Aelf Garsecg; heals Able in the Western Sea off Irringsmouth and leads him to the Tower on the Isle of Glas.",
+      "note": "Fire-dragon disguised as sea-Aelf Garsecg who boards the Western Trader off Irringsmouth, heals Able undersea, and guides him up the Tower of Glas.",
       "refs": [
-        0,
-        1,
-        3,
-        4
+        7,
+        15
       ],
-      "time": "The Knight · Western Sea & Isle of Glas"
+      "time": "The Knight · Ch. 21–27",
+      "visits": [
+        {
+          "id": "m1-setr/glas-1",
+          "place": "Isle of Glas",
+          "label": "Lord of the crystal tower",
+          "locator": "The Knight · Ch. 21",
+          "note": "Garsecg draws Able from the Western Sea toward his undersea cave and tower.",
+          "refs": [
+            7,
+            15
+          ]
+        },
+        {
+          "id": "m1-setr/irrings",
+          "place": "Irringsmouth",
+          "label": "Boarding Western Trader",
+          "locator": "The Knight · Ch. 21",
+          "note": "Sea Aelf and Garsecg board the ship off Irringsmouth after the Osterling attack.",
+          "refs": [
+            7
+          ]
+        },
+        {
+          "id": "m1-setr/glas-2",
+          "place": "Isle of Glas",
+          "label": "Tower of Glas and Kulili",
+          "locator": "The Knight · Ch. 22–27",
+          "note": "Garsecg heals Able, climbs the Tower of Glas with him, and introduces Kulili.",
+          "refs": [
+            7
+          ]
+        }
+      ]
     },
     {
       "name": "Lord Beel",
@@ -166,12 +584,58 @@
         "Cottage in the Forest",
         "Utgard"
       ],
-      "note": "Diplomatic baron dispatched by King Arnthor up the War Way to treat with King Gilling and the Angrborn at Utgard.",
+      "note": "Baron of Coldcliff sent by King Arnthor up the War Way from Kingsdoom through Sheerwall toward King Gilling’s fortress at Utgard.",
       "refs": [
-        1,
-        3
+        11,
+        12,
+        13
       ],
-      "time": "The Knight · Kingsdoom to Utgard"
+      "time": "The Knight · Ch. 47–67",
+      "visits": [
+        {
+          "id": "m1-beel/kingsdoom",
+          "place": "Kingsdoom",
+          "label": "King Arnthor’s embassy",
+          "locator": "The Knight · Ch. 47–48",
+          "note": "Beel receives royal gifts and peace instructions from King Arnthor.",
+          "refs": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": "m1-beel/sheerwall",
+          "place": "Sheerwall Castle",
+          "label": "Up the War Way",
+          "locator": "The Knight · Ch. 47–50",
+          "note": "The royal caravan passes northern Celidon through Sheerwall’s approaches.",
+          "refs": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": "m1-beel/cottage",
+          "place": "Cottage in the Forest",
+          "label": "Welcoming Able",
+          "locator": "The Knight · Ch. 47–54",
+          "note": "Near the woodland road, Master Crol introduces Able into Beel’s camp.",
+          "refs": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": "m1-beel/utgard",
+          "place": "Utgard",
+          "label": "Border of Jotunland",
+          "locator": "The Knight · Ch. 55–67",
+          "note": "On the Jotunland plain, Beel reads the captives’ plight after giants steal his mules.",
+          "refs": [
+            13
+          ]
+        }
+      ]
     },
     {
       "name": "Princess Morcaine",
@@ -179,64 +643,173 @@
         "Kingsdoom",
         "Grotto of the Griffin"
       ],
-      "note": "Rune-marked sorceress-princess of Celidon abducted by Sea Aelf to the Well beneath Grotto of the Griffin and rescued by Able.",
+      "note": "Rune-marked princess of Celidon carried off by Sea Aelf to the headwater grotto of the Irring and rescued by Able armed with Eterne.",
       "refs": [
-        1,
-        3
+        14,
+        15
       ],
-      "time": "The Knight · Kingsdoom to Grotto of the Griffin"
+      "time": "The Knight · Ch. 68–69",
+      "visits": [
+        {
+          "id": "m1-morcaine/kingsdoom",
+          "place": "Kingsdoom",
+          "label": "Abducted from Celidon",
+          "locator": "The Knight · Ch. 68",
+          "note": "Morcaine is taken from Celidon’s court by Sea Aelf as an offering to Grengarm.",
+          "refs": [
+            14,
+            15
+          ]
+        },
+        {
+          "id": "m1-morcaine/grotto",
+          "place": "Grotto of the Griffin",
+          "label": "Freed from Sea Aelf",
+          "locator": "The Knight · Ch. 68–69",
+          "note": "Drugged inside the grotto, Morcaine is rescued by Able after he claims Eterne.",
+          "refs": [
+            14
+          ]
+        }
+      ]
     },
     {
       "name": "Disira",
       "stops": [
-        "Glennidam"
+        "Glennidam",
+        "Griffinsford"
       ],
-      "note": "Mortal woman dwelling with Bold Berthold and her son Ossar in the woodland cabin at Glennidam until slain by Seaxneat.",
+      "note": "Woman brought out of Aelfrice with infant Ossar to live at Bold Berthold’s hut near Griffinsford and Glennidam until Seaxneat slays her.",
       "refs": [
-        1,
-        3,
+        4,
         5
       ],
-      "time": "The Knight · Glennidam"
+      "time": "The Knight · Ch. 9–10",
+      "visits": [
+        {
+          "id": "m1-disira/glennidam",
+          "place": "Glennidam",
+          "label": "Entering Mythgarthr",
+          "locator": "The Knight · Ch. 9",
+          "note": "Able brings Disira out of Aelfrice into the woods of Glennidam.",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "id": "m1-disira/griffins",
+          "place": "Griffinsford",
+          "label": "Berthold’s winter hut",
+          "locator": "The Knight · Ch. 9–10",
+          "note": "Settled at Berthold’s hut near Griffinsford, Disira is killed in Seaxneat’s raid.",
+          "refs": [
+            4,
+            5
+          ]
+        }
+      ]
     },
     {
       "name": "Ossar",
       "stops": [
-        "Glennidam"
+        "Glennidam",
+        "Griffinsford"
       ],
-      "note": "Disira’s young son in the Glennidam forest household.",
+      "note": "Disira’s young son carried from Aelfrice to Berthold’s hut near Griffinsford; survives Seaxneat’s winter raid before Earth Aelf take him back.",
       "refs": [
-        1,
-        3,
+        4,
         5
       ],
-      "time": "The Knight · Glennidam"
+      "time": "The Knight · Ch. 9–11",
+      "visits": [
+        {
+          "id": "m1-ossar/glennidam",
+          "place": "Glennidam",
+          "label": "Brought from Aelfrice",
+          "locator": "The Knight · Ch. 9",
+          "note": "Infant Ossar arrives with Disira in the Glennidam woods.",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "id": "m1-ossar/griffins",
+          "place": "Griffinsford",
+          "label": "Taken by the Bodachan",
+          "locator": "The Knight · Ch. 10–11",
+          "note": "Surviving Seaxneat’s winter attack, Ossar is carried into Aelfrice by Earth Aelf.",
+          "refs": [
+            5
+          ]
+        }
+      ]
     },
     {
       "name": "Gylf",
       "stops": [
         "Glennidam",
-        "Free Companies' Camp"
+        "Free Companies’ Camp"
       ],
       "note": "The Bodachan give Able one of the Valfather’s hounds in chapter 11. Gylf follows Able and Old Man Toug in search of the Free Companies.",
       "refs": [
-        1,
-        3,
-        5,
-        6
+        5
       ],
-      "time": "The Knight · Chapters 11–13"
+      "time": "The Knight · Ch. 11–14",
+      "visits": [
+        {
+          "id": "m1-gylf/glennidam",
+          "place": "Glennidam",
+          "label": "Entrusted by Earth Aelf",
+          "locator": "The Knight · Ch. 11",
+          "note": "The Bodachan place Gylf, one of the Valfather’s hounds, in Able’s care.",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "id": "m1-gylf/camp",
+          "place": "Free Companies’ Camp",
+          "label": "Tracking the outlaws",
+          "locator": "The Knight · Ch. 12–14",
+          "note": "Gylf runs beside Able and Old Man Toug to defeat the Free Companies.",
+          "refs": [
+            5
+          ]
+        }
+      ]
     },
     {
       "name": "Old Man Toug",
       "stops": [
         "Glennidam",
-        "Free Companies' Camp"
+        "Free Companies’ Camp"
       ],
-      "note": "The elder Toug agrees to guide Able to the Free Companies in chapter 12. He sets out with Able and Gylf in chapter 13.",
-      "time": "The Knight · Chapters 12–13",
+      "note": "The elder Toug agrees to guide Able to the Free Companies in chapter 12 and sets out with Able and Gylf in chapter 13.",
       "refs": [
         5
+      ],
+      "time": "The Knight · Ch. 12–14",
+      "visits": [
+        {
+          "id": "m1-old-toug/glennidam",
+          "place": "Glennidam",
+          "label": "Agreeing to guide Able",
+          "locator": "The Knight · Ch. 12",
+          "note": "Old Man Toug consents to lead Able to the outlaws’ forest camp.",
+          "refs": [
+            5
+          ]
+        },
+        {
+          "id": "m1-old-toug/camp",
+          "place": "Free Companies’ Camp",
+          "label": "Reaching the outlaw cave",
+          "locator": "The Knight · Ch. 13–14",
+          "note": "He guides Able and Gylf to the Free Companies’ hideout in the Deep Woods.",
+          "refs": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -247,12 +820,54 @@
         "Cottage in the Forest",
         "Utgard"
       ],
-      "note": "Lord Beel’s daughter journeying north along the War Way toward her betrothal to King Gilling in Utgard.",
+      "note": "Lord Beel’s daughter traveling north along the War Way toward her betrothal to King Gilling in Utgard.",
       "refs": [
-        1,
-        3
+        12,
+        13
       ],
-      "time": "The Knight · Northern Embassy"
+      "time": "The Knight · Ch. 48–67",
+      "visits": [
+        {
+          "id": "m1-idnn/kingsdoom",
+          "place": "Kingsdoom",
+          "label": "Royal bride for Utgard",
+          "locator": "The Knight · Ch. 48",
+          "note": "Idnn sets north with her father’s diplomatic mission from Celidon.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "m1-idnn/sheerwall",
+          "place": "Sheerwall Castle",
+          "label": "Along northern Celidon",
+          "locator": "The Knight · Ch. 48–50",
+          "note": "The embassy passes Sheerwall along the War Way.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "m1-idnn/cottage",
+          "place": "Cottage in the Forest",
+          "label": "Archery match camp",
+          "locator": "The Knight · Ch. 50–54",
+          "note": "Idnn meets Able during the archery contest on the road north.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "m1-idnn/utgard",
+          "place": "Utgard",
+          "label": "Jotunland border",
+          "locator": "The Knight · Ch. 55–67",
+          "note": "Idnn reaches the giant marches under Sir Garvaon’s escort.",
+          "refs": [
+            13
+          ]
+        }
+      ]
     },
     {
       "name": "Master Crol",
@@ -260,12 +875,34 @@
         "Cottage in the Forest",
         "Utgard"
       ],
-      "note": "Traveler and companion met at the Cottage in the Forest along the War Way north into Jotunland.",
+      "note": "Member of Lord Beel’s northern mission met along the War Way near the woodland cottage on the march into Jotunland.",
       "refs": [
-        1,
-        3
+        11,
+        12
       ],
-      "time": "The Knight · War Way to Utgard"
+      "time": "The Knight · Ch. 47–61",
+      "visits": [
+        {
+          "id": "m1-crol/cottage",
+          "place": "Cottage in the Forest",
+          "label": "Greeting Able on road",
+          "locator": "The Knight · Ch. 47",
+          "note": "Master Crol meets Able along the War Way and brings him to Beel.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "m1-crol/utgard",
+          "place": "Utgard",
+          "label": "Caravan to Utgard",
+          "locator": "The Knight · Ch. 48–54",
+          "note": "Crol accompanies the gift wagons north toward King Gilling’s court.",
+          "refs": [
+            12
+          ]
+        }
+      ]
     },
     {
       "name": "Sir Garvaon",
@@ -275,12 +912,54 @@
         "Cottage in the Forest",
         "Utgard"
       ],
-      "note": "Knight escorting Lord Beel’s embassy from Kingsdoom up the War Way into Jotunland.",
+      "note": "Knight escorting Lord Beel and Lady Idnn up the War Way from Celidon into Jotunland.",
       "refs": [
-        1,
-        3
+        12,
+        13
       ],
-      "time": "The Knight · Northern Embassy"
+      "time": "The Knight · Ch. 48–67",
+      "visits": [
+        {
+          "id": "m1-garvaon/kingsdoom",
+          "place": "Kingsdoom",
+          "label": "Embassy escort",
+          "locator": "The Knight · Ch. 48",
+          "note": "Sir Garvaon rides north guarding Lord Beel’s diplomatic party.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "m1-garvaon/sheerwall",
+          "place": "Sheerwall Castle",
+          "label": "North through Sheerwall",
+          "locator": "The Knight · Ch. 48–50",
+          "note": "Garvaon escorts Lady Idnn up Celidon’s northern highway.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "m1-garvaon/cottage",
+          "place": "Cottage in the Forest",
+          "label": "Archery defeat to Able",
+          "locator": "The Knight · Ch. 50–54",
+          "note": "Garvaon loses a bow contest against Able on the War Way.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "id": "m1-garvaon/utgard",
+          "place": "Utgard",
+          "label": "Confessing love for Idnn",
+          "locator": "The Knight · Ch. 55–61",
+          "note": "On Jotunland’s border, Garvaon reveals his devotion to Lady Idnn.",
+          "refs": [
+            13
+          ]
+        }
+      ]
     },
     {
       "name": "Glennidam Household",
@@ -288,10 +967,9 @@
         "Griffinsford",
         "Glennidam"
       ],
-      "note": "Peaceful woodland household of Bold Berthold, Disira, Ossar and Able before Seaxneat’s winter raid.",
+      "note": "Peaceful woodland household of Bold Berthold, Disira, Ossar, and Able between Griffinsford and Glennidam before Seaxneat’s winter raid.",
       "refs": [
-        1,
-        3,
+        4,
         5
       ],
       "time": "The Knight · Ch. 8–10",
@@ -300,6 +978,28 @@
         "Bold Berthold",
         "Disira",
         "Ossar"
+      ],
+      "visits": [
+        {
+          "id": "m1-household/griffins",
+          "place": "Griffinsford",
+          "label": "Berthold’s woodland hut",
+          "locator": "The Knight · Ch. 9",
+          "note": "Able settles Disira and baby Ossar with Bold Berthold near Griffinsford.",
+          "refs": [
+            4
+          ]
+        },
+        {
+          "id": "m1-household/glennidam",
+          "place": "Glennidam",
+          "label": "Shattered by Seaxneat",
+          "locator": "The Knight · Ch. 10",
+          "note": "Seaxneat’s winter raid kills Disira and ends the quiet woodland season.",
+          "refs": [
+            5
+          ]
+        }
       ]
     },
     {
@@ -311,10 +1011,11 @@
       ],
       "note": "King Arnthor’s northern diplomatic caravan marching up the War Way from Sheerwall Castle toward King Gilling’s stronghold at Utgard.",
       "refs": [
-        1,
-        3
+        11,
+        12,
+        13
       ],
-      "time": "The Knight · Ch. 44–56",
+      "time": "The Knight · Ch. 47–67",
       "members": [
         "Sir Able of the High Heart",
         "Lord Beel",
@@ -323,6 +1024,40 @@
         "Sir Garvaon",
         "Toug",
         "Mani"
+      ],
+      "visits": [
+        {
+          "id": "m1-embassy/sheerwall",
+          "place": "Sheerwall Castle",
+          "label": "Caravan past Sheerwall",
+          "locator": "The Knight · Ch. 47–50",
+          "note": "Beel’s wagons roll north up the War Way loaded with Arnthor’s gifts.",
+          "refs": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": "m1-embassy/cottage",
+          "place": "Cottage in the Forest",
+          "label": "Able joins the train",
+          "locator": "The Knight · Ch. 47–54",
+          "note": "Able enters Beel’s camp and helps drive off the Mice raiders.",
+          "refs": [
+            11,
+            12
+          ]
+        },
+        {
+          "id": "m1-embassy/utgard",
+          "place": "Utgard",
+          "label": "Approach to Utgard",
+          "locator": "The Knight · Ch. 55–67",
+          "note": "Crossing into Jotunland, Angrborn raiders steal the embassy’s mule train.",
+          "refs": [
+            13
+          ]
+        }
       ]
     }
   ]
