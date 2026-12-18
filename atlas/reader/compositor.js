@@ -1352,8 +1352,45 @@
   MR.commitFrame = commitFrame;
   MR.schedule = schedule;
   MR.render = schedule;
+  function getCameraView() {
+    if (!MR.data || !MR.fitted || MR.viewW <= 1) return null;
+    const leftInset = drawerInsetLeft();
+    const u = (MR.viewW + leftInset) / 2;
+    const v = MR.viewH / 2;
+    const cx = (u - MR.x) / MR.scale;
+    const cy = (v - MR.y) / MR.scale;
+    const z = MR.scale / MR.fitted;
+    const fitTgt = targetFor(MR.frame, null);
+    const fitCx = (u - fitTgt.x) / fitTgt.scale;
+    const fitCy = (v - fitTgt.y) / fitTgt.scale;
+    const fitZ = fitTgt.scale / MR.fitted;
+    if (Math.abs(z - fitZ) < 0.08 && Math.hypot(cx - fitCx, cy - fitCy) < 24) return null;
+    return {
+      x: Math.round(clamp(cx, 0, world[2])),
+      y: Math.round(clamp(cy, 0, world[3])),
+      z: Math.round(clamp(z, 0.6, 44) * 10) / 10,
+    };
+  }
+
+  function applyCameraView(cam) {
+    if (!cam || !Number.isFinite(cam.x) || !Number.isFinite(cam.y) || !Number.isFinite(cam.z) || cam.z <= 0) return;
+    MR.updateViewMetrics();
+    targetFor(MR.frame, null);
+    const leftInset = drawerInsetLeft();
+    const u = (MR.viewW + leftInset) / 2;
+    const v = MR.viewH / 2;
+    const s = clamp(MR.fitted * cam.z, MR.fitted * 0.6, MR.fitted * 44);
+    MR.anim = null;
+    MR.scale = s;
+    MR.x = u - clamp(cam.x, 0, world[2]) * s;
+    MR.y = v - clamp(cam.y, 0, world[3]) * s;
+    schedule(true);
+  }
+
   MR.fit = fit;
   MR.zoom = zoom;
+  MR.getCameraView = getCameraView;
+  MR.applyCameraView = applyCameraView;
   MR.clampBoxToWorldAndPanel = clampBoxToWorldAndPanel;
   MR.onDprChange = onDprChange;
   MR.watchDevicePixelRatio = watchDevicePixelRatio;

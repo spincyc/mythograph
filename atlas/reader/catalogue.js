@@ -1,172 +1,235 @@
-// The library. Atlas collections, figures, studies and the Bible reader share
-// one wall of plates, and an index of the same entries by title.
+// The library. A scalable, scannable corpus browser supporting instant filter,
+// grouping by Author / Genre / Publication era, chronological & alphabetical
+// sorting, uniform editorial plate grid + dense list view, jump strip, and
+// short shareable deep links.
 ((MR) => {
-  const { map, renderer, esc, $, clamp, fold, option } = MR;
+  const { map, renderer, esc, $, clamp, fold, option, formatYear, eraOf, genreSlug, ERAS } = MR;
 
-  const KINDS = { map: "Maps", tree: "Family trees", timeline: "Timelines", diagram: "Diagrams",
-    figure: "Figures", study: "Studies", bible: "Bible", research: "Research only" };
-  const SINGLE = { figure: "Figure", study: "Study" };
+  const KINDS = {
+    map: "Maps",
+    tree: "Family trees",
+    timeline: "Timelines",
+    diagram: "Diagrams",
+    bible: "Bible",
+    research: "Research only",
+  };
   const CHART_KIND = { genealogy: "tree", timeline: "timeline", diagram: "diagram" };
   const byTitle = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
   const mounted = new Map();
+
   let allWorks = false, records, loading, moreObserver;
-  let entries = [], view = "plates", kind = "", shelf = "", query = "", opened;
+  let entries = [];
+  let view = "grid"; // "grid" | "list"
+  let groupBy = "none"; // "none" | "author" | "genre" | "date"
+  let sortBy = "title"; // "title" | "author" | "date-asc" | "date-desc"
+  let genre = "";
+  let kind = "";
+  let query = "";
+  let opened;
+  let activeShown = [];
+  let activeAppend = null;
+  let activeGroups = [];
 
   function chartKeyFor(item) {
     const ch = item.geography?.chart || item.chart || "land";
     const isSurvey = Boolean(item.geography?.survey ?? item.survey);
     return ch === "land" && isSurvey ? "survey" : ch;
   }
-  const kindOf = sheet => CHART_KIND[chartKeyFor(sheet)] || "map";
+  const kindOf = (sheet) => CHART_KIND[chartKeyFor(sheet)] || "map";
   function sheetLabel(sheet) {
     const orbital = sheet.geography?.orbits?.length || sheet.orbital;
-    return { survey: "City map", stars: orbital ? "Orbits" : "Star chart", elevation: "Cross-section", genealogy: "Family tree",
-      timeline: "Timeline", diagram: "Diagram" }[chartKeyFor(sheet)] || "Map";
+    return (
+      {
+        survey: "City map",
+        stars: orbital ? "Orbits" : "Star chart",
+        elevation: "Cross-section",
+        genealogy: "Family tree",
+        timeline: "Timeline",
+        diagram: "Diagram",
+      }[chartKeyFor(sheet)] || "Map"
+    );
   }
 
-  // Set the single works among the collections, a kind at a time, so that the
-  // first plates already show what the library holds.
-  function arrange(shelves, singles) {
-    const queues = Object.values(Object.groupBy(singles, e => e.kind)), mixed = [];
-    while (queues.some(q => q.length)) for (const q of queues) if (q.length) mixed.push(q.shift());
-    const list = [...shelves.slice(0, 1), ...mixed.splice(0, 3)], rest = shelves.slice(1);
-    const step = Math.max(1, Math.floor(rest.length / (mixed.length + 1)));
-    rest.forEach((e, i) => {
-      list.push(e);
-      if ((i + 1) % step === 0 && mixed.length) list.push(mixed.shift());
-    });
-    return [...list, ...mixed];
+  function fallbackAuthorSort(author) {
+    const clean = String(author || "").split(" · ")[0].trim();
+    if (!clean) return "traditional & anonymous";
+    const parts = clean.split(/\s+/);
+    if (parts.length === 1) return clean.toLowerCase();
+    return (parts[parts.length - 1] + ", " + parts.slice(0, -1).join(" ")).toLowerCase();
   }
 
-  // The first collection, then one large plate in every nine or so. Beyond the
-  // first they take the trees, diagrams and timelines, whose lettering needs
-  // the room. The places suit rows of four and of two.
-  const large = i => [0, 11].includes(i % 18);
-  const turn = ["map", "tree", "diagram", "timeline"];
+  function resolveMeta(title, fallback = {}) {
+    const m = MR.atlasData?.catalogue?.meta?.[title];
+    if (m) return m;
+    const author = String(fallback.author || "").split(" · ")[0].trim() || "Traditional & Anonymous";
+    return {
+      year: Number.isInteger(fallback.year) ? fallback.year : 2000,
+      genre: fallback.genre || fallback.category || "Fantasy",
+      authorGroup: fallback.authorGroup || author,
+      authorSort: fallback.authorSort || fallbackAuthorSort(author),
+      ...(fallback.circa ? { circa: true } : {}),
+      ...(fallback.yearLabel ? { yearLabel: fallback.yearLabel } : {}),
+    };
+  }
 
-  // Star charts look alike side by side. Where one follows another, show a map
-  // of one of its planets or cities if the collection has one.
-  const charted = sheet => sheet && chartKeyFor(sheet) === "stars";
-  function plateFor(e, big, nth, last) {
-    if (!e.sheets) return e.views?.find(v => v.kind === kind) || e.views?.[0] || null;
-    const wanted = kind || (big && turn[nth % turn.length]);
-    return wanted && e.sheets.find(s => kindOf(s) === wanted) ||
-      charted(last) && charted(e.sheets[0]) && e.sheets.find(s => kindOf(s) === "map" && !charted(s)) || e.sheets[0];
+  function libraryState() {
+    return {
+      scope: allWorks ? "all" : "library",
+      group: groupBy,
+      sort: sortBy,
+      genre,
+      kind,
+      view,
+      q: query.trim(),
+    };
   }
 
   function address() {
+    const state = libraryState();
+    const hash = MR.formatLibraryHash(state);
+    if (!hash) return { worldId: "", params: {} };
     const params = {};
-    if (allWorks) params.scope = "all";
-    if (kind) params.kind = kind;
-    if (shelf) params.shelf = shelf;
-    if (query.trim()) params.q = query.trim();
-    if (view !== "plates") params.view = view;
-    return { worldId: Object.keys(params).length ? "library" : "", params };
+    if (state.scope === "all") params.scope = "all";
+    if (state.group !== "none") params.group = state.group;
+    if (state.sort !== "title") params.sort = state.sort;
+    if (state.genre) params.genre = state.genre;
+    if (state.kind) params.kind = state.kind;
+    if (state.view !== "grid") params.view = state.view;
+    if (state.q) params.q = state.q;
+    return { worldId: "library", params };
   }
 
-  const hrefFor = (e, id) => e.kind === "figure" ? "#work/" + id : "#study/" + e.id + (e.works.length > 1 ? "?at=" + id : "");
   function addressFor(e, sheet) {
     if (e.workId) return "#work/" + e.workId;
     if (e.sheets) return "#" + sheet.id;
-    if (e.views) return hrefFor(e, e.works[0][0]) + (sheet === e.views[0] ? "" : "?view=" + sheet.view);
-    if (e.kind === "study") return (e.works || $("studies-data") ? "#study/" : "studies.html#") + e.id;
     return $("bible-data") ? "#bible/GEN/11:31" : "bible.html#GEN/11:31/Map/abraham";
   }
 
-  // One pill per destination. Keep the full sheet title in the accessible
-  // name, and number repeated kinds so every map remains one click away.
+  function plateFor(e) {
+    if (!e.sheets) return null;
+    return (kind && e.sheets.find((s) => kindOf(s) === kind)) || e.sheets[0];
+  }
+
   function partsFor(e, href) {
     const parts = [];
     if (e.sheets) {
       const used = {};
       for (const sheet of e.sheets) {
-        const type = kindOf(sheet), name = { map: "Map", tree: "Kin", timeline: "Timeline", diagram: "Diagram" }[type];
-        const ordinal = used[type] = (used[type] || 0) + 1;
+        const type = kindOf(sheet);
+        const name = { map: "Map", tree: "Kin", timeline: "Timeline", diagram: "Diagram" }[type];
+        const ordinal = (used[type] = (used[type] || 0) + 1);
         parts.push(["#" + sheet.id, name + (ordinal > 1 ? " " + ordinal : ""), MR.shortMapLabel(sheet)]);
       }
-    } else if (!e.workId && e.works?.length > 1) {
-      for (const [id, name] of e.works) parts.push([hrefFor(e, id), name]);
-    } else if (e.views?.length > 1) {
-      for (const v of e.views) parts.push([hrefFor(e, e.workId || e.works[0][0]) + "?view=" + v.view, v.label]);
     } else {
-      parts.push([href, SINGLE[e.kind] || (e.kind === "bible" ? "Bible" : "Research notes")]);
+      parts.push([href, e.kind === "bible" ? "Bible" : "Research notes"]);
     }
-    for (const extra of e.extras || []) parts.push([hrefFor(extra, e.workId), SINGLE[extra.kind]]);
     return parts;
   }
 
   function mountedPlate(sheet, img, eager = false) {
     const src = sheet?.img || img || sheet?._thumbUrl;
     const attr = src?.endsWith(".svg.json") ? "data-plate" : "src";
-    if (src) return `<img ${attr}="${esc(src)}" width="700" height="480" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async">`;
+    if (src) {
+      return `<img ${attr}="${esc(src)}" width="700" height="480" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async">`;
+    }
     return '<canvas width="0" height="0" aria-hidden="true"></canvas>';
   }
 
-  function renderEntry(e, sheet, big) {
-    // A volume can have both an atlas and a study or figure. In a filtered
-    // view, put the requested visual on the card and keep the other links.
-    const alternate = e.extras?.find(part => part.kinds.has(kind));
-    const visual = alternate || e;
-    if (alternate) sheet = plateFor(alternate, false, 0);
-    const href = alternate ? hrefFor(alternate, e.workId) : addressFor(e, sheet);
-    const n = visual.sheets?.length;
-    const label = n > 1 ? view === "index" ? n + " sheets" : sheetLabel(sheet) + " · 1 of " + n + " sheets"
-      : n ? sheetLabel(sheet) : visual.kind === "bible" ? e.chapters || "Bible" : visual.kind === "research" ? "Research only"
-      : SINGLE[visual.kind] + " · " + (kind && sheet?.kind === kind ? sheet.label : visual.label);
-    const parts = partsFor(e, alternate ? "#work/" + e.workId : href);
+  function renderEntry(e, sheet) {
+    const href = addressFor(e, sheet);
+    const n = e.sheets?.length;
+    const parts = partsFor(e, href);
     const el = document.createElement("li");
-    const textOnly = !alternate && (e.kind === "research" || e.chapters);
-    el.className = "holding" + (big ? " large" : "") + (textOnly ? " text-only" : "");
+    const textOnly = e.kind === "research" || Boolean(e.chapters);
+    el.className = "holding" + (textOnly ? " text-only" : "");
     if (e.workId) el.dataset.work = e.workId;
-    const plate = view === "index" || textOnly ? ""
-      : `<span class="plate">${mountedPlate(sheet, visual.img)}</span>`;
+    const plate = view === "list" || textOnly ? "" : `<span class="plate">${mountedPlate(sheet, e.img)}</span>`;
     const single = parts.length === 1 && href === parts[0][0];
-    const pills = `<span class="holding-parts">${parts.map(([to, name, detail]) => {
-      if (single) return `<span>${esc(name)}</span>`;
-      const title = e.title + " · " + name + (detail ? " · " + detail : "");
-      return `<a href="${esc(to)}" aria-label="${esc(title)}" title="${esc(title)}">${esc(name)}</a>`;
-    }).join("")}</span>`;
+    const pills = `<span class="holding-parts">${parts
+      .map(([to, name, detail]) => {
+        if (single) return `<span>${esc(name)}</span>`;
+        const title = e.title + " · " + name + (detail ? " · " + detail : "");
+        return `<a href="${esc(to)}" aria-label="${esc(title)}" title="${esc(title)}">${esc(name)}</a>`;
+      })
+      .join("")}</span>`;
+    const metaBits = [];
+    if (e.yearText) metaBits.push(`<span class="holding-year">${esc(e.yearText)}</span>`);
+    if (e.genre) metaBits.push(`<span class="holding-genre">${esc(e.genre)}</span>`);
+    if (n && view === "grid") metaBits.push(`<span>${esc(n > 1 ? n + " sheets" : sheetLabel(sheet))}</span>`);
+    const metaHtml = metaBits.length
+      ? `<span class="holding-meta">${metaBits.join('<span class="holding-sep" aria-hidden="true">·</span>')}</span>`
+      : "";
     el.innerHTML = `<a href="${esc(href)}">${plate}
-      <strong>${esc(e.title)}</strong> <span class="holding-author">${esc(e.author)}</span>
-      <span class="holding-kind" data-kind="${n ? kindOf(sheet) : visual.kind}">${esc(label)}</span>
+      <strong>${esc(e.title)}</strong>
+      <span class="holding-author">${esc(e.author)}</span>
+      ${metaHtml}
       ${e.question ? `<span class="holding-question">${esc(e.question)}</span>` : ""}
-      ${single ? pills + "</a>" : "</a>" + pills}`;
+      </a>${pills}`;
     mounted.set(el, e);
     e.el = el;
     observePlate(el, sheet);
     return el;
   }
 
-  // Keep the filter index independent of the DOM. A query sees every work,
-  // even when only the first rows have been mounted.
   function indexEntry(e, order) {
-    const subjects = (e.sheets || []).flatMap(s => [s.name, sheetLabel(s), ...(s._series || []),
-      ...(e.workId ? [] : s._titles || s.books?.map(b => b.title) || []), ...(s.regions || Object.keys(s.places?.regions || {}))]);
-    const parts = e.workId ? [] : (e.works || []).map(w => w[1]);
-    if (!e.workId && e.kind === "bible") parts.push(...(MR.atlasData.bible || []).flatMap(b => [b[1], b[2]]));
+    const subjects = (e.sheets || []).flatMap((s) => [
+      s.name,
+      sheetLabel(s),
+      ...(s._series || []),
+      ...(e.workId ? [] : s._titles || s.books?.map((b) => b.title) || []),
+      ...(s.regions || Object.keys(s.places?.regions || {})),
+    ]);
+    const parts = [];
+    if (!e.workId && e.kind === "bible") {
+      parts.push(...(MR.atlasData.bible || []).flatMap((b) => [b[1], b[2]]));
+    }
     e.order = order;
-    e.text = fold([e.title, e.author, e.category, e.label, e.question, ...parts, ...subjects, ...[...e.kinds].map(k => KINDS[k])].join(" "));
+    e.yearText = formatYear(e.year, e);
+    e.era = eraOf(e.year);
+    e.genreSlug = genreSlug(e.genre);
+    e.text = fold(
+      [
+        e.title,
+        e.author,
+        e.authorGroup,
+        e.genre,
+        e.category,
+        e.yearText,
+        e.label,
+        e.question,
+        ...parts,
+        ...subjects,
+        ...[...e.kinds].map((k) => KINDS[k]),
+      ].join(" "),
+    );
     e.name = fold(e.title);
-    e.sortTitle = e.title.replace(/^(?:An?|The) /, "");
+    e.sortTitle = e.title.replace(/^(?:An?|The) /i, "");
   }
 
-  // Individual volumes retain their #work destinations, even when their
-  // visual belongs to an entire series. A research record gets no mock map.
   function workEntries({ register, works }) {
-    const sheets = new Map(), readings = new Map();
+    const sheets = new Map();
     for (const e of entries) {
       for (const sheet of e.sheets || []) sheets.set(sheet.id, e);
-      for (const [id] of e.works || []) readings.set(id, e);
     }
-    const bible = entries.find(e => e.kind === "bible");
+    const bible = entries.find((e) => e.kind === "bible");
     return register.map((w, i) => {
-      const reading = readings.get(w.id);
       const code = works[w.id]?.bible;
-      const source = sheets.get(w.sheet) || (code && bible) || reading || { kind: "research", kinds: ["research"] };
-      const extras = reading && source !== reading ? [reading] : [];
-      const item = { ...source, workId: w.id, title: w.title, author: w.author, category: w.category,
-        question: w.question || (source.title === w.title ? source.question : undefined), extras,
-        kinds: new Set([...source.kinds, ...extras.flatMap(e => [...e.kinds])]) };
+      const source = sheets.get(w.sheet) || (code && bible) || { kind: "research", kinds: new Set(["research"]) };
+      const item = {
+        ...source,
+        workId: w.id,
+        title: w.title,
+        author: w.author,
+        category: w.category,
+        genre: w.genre || source.genre || w.category,
+        year: Number.isInteger(w.year) ? w.year : source.year,
+        circa: w.circa ?? source.circa,
+        yearLabel: w.yearLabel ?? source.yearLabel,
+        authorGroup: w.authorGroup || source.authorGroup || w.author,
+        authorSort: w.authorSort || source.authorSort || fallbackAuthorSort(w.author),
+        question: w.question || (source.title === w.title ? source.question : undefined),
+        kinds: new Set([...source.kinds]),
+      };
       if (code) item.chapters = MR.count(MR.atlasData.bible.find(([id]) => id === code)[4].length, "chapter");
       delete item.el;
       indexEntry(item, i);
@@ -190,14 +253,167 @@
     if (allWorks) applyCatalogView();
   }
 
-  // A persistent button is also the observer target and the keyboard fallback.
-  // Carry the current shelf across a batch boundary, including its sticky title.
+  function compareItems(a, b, mode = sortBy) {
+    if (mode === "author") {
+      return (
+        byTitle.compare(a.authorSort, b.authorSort) ||
+        a.year - b.year ||
+        byTitle.compare(a.sortTitle, b.sortTitle) ||
+        a.order - b.order
+      );
+    }
+    if (mode === "date-asc") {
+      return a.year - b.year || byTitle.compare(a.sortTitle, b.sortTitle) || a.order - b.order;
+    }
+    if (mode === "date-desc") {
+      return b.year - a.year || byTitle.compare(a.sortTitle, b.sortTitle) || a.order - b.order;
+    }
+    return byTitle.compare(a.sortTitle, b.sortTitle) || a.order - b.order;
+  }
+
+  function genreOrderList() {
+    const known = MR.atlasData?.catalogue?.genres;
+    if (Array.isArray(known) && known.length) return known;
+    return [...new Set(entries.map((e) => e.genre))].sort(byTitle.compare);
+  }
+
+  function groupSpec(e) {
+    if (groupBy === "author") {
+      const letter = (fold(e.authorSort)[0] || "#").toUpperCase().replace(/[^A-Z]/, "#");
+      return {
+        key: e.authorGroup,
+        label: e.authorGroup,
+        sortKey: e.authorSort,
+        anchor: "grp-a-" + genreSlug(e.authorGroup),
+        jumpKey: letter,
+      };
+    }
+    if (groupBy === "genre") {
+      const list = genreOrderList();
+      const idx = list.indexOf(e.genre);
+      return {
+        key: e.genre,
+        label: e.genre,
+        sortKey: idx >= 0 ? idx : 999,
+        anchor: "grp-g-" + e.genreSlug,
+        jumpKey: e.genre,
+      };
+    }
+    if (groupBy === "date") {
+      const idx = ERAS.findIndex((er) => er.id === e.era.id);
+      return {
+        key: e.era.id,
+        label: e.era.label,
+        short: e.era.short,
+        sortKey: sortBy === "date-desc" ? -idx : idx,
+        anchor: "grp-d-" + e.era.id,
+        jumpKey: e.era.id,
+      };
+    }
+    return null;
+  }
+
+  function buildGroups(shown) {
+    if (groupBy === "none") return [];
+    const mapGroups = new Map();
+    for (const e of shown) {
+      const spec = groupSpec(e);
+      let g = mapGroups.get(spec.key);
+      if (!g) {
+        g = { ...spec, items: [] };
+        mapGroups.set(spec.key, g);
+      }
+      g.items.push(e);
+    }
+    const groups = [...mapGroups.values()];
+    if (groupBy === "author") {
+      groups.sort((a, b) => byTitle.compare(a.sortKey, b.sortKey));
+    } else {
+      groups.sort((a, b) => a.sortKey - b.sortKey);
+    }
+    for (const g of groups) {
+      g.items.sort((a, b) => compareItems(a, b, sortBy));
+    }
+    return groups;
+  }
+
+  function renderJumpBar(shown, groups) {
+    const bar = $("jumpBar");
+    if (!bar) return;
+    bar.replaceChildren();
+    if (!shown.length) {
+      bar.hidden = true;
+      return;
+    }
+
+    if (groupBy === "genre" || groupBy === "date") {
+      bar.hidden = groups.length < 2;
+      if (bar.hidden) return;
+      for (const g of groups) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.innerHTML = `${esc(g.short || g.label)} <small>${g.items.length}</small>`;
+        btn.onclick = () => jumpToAnchor(g.anchor, g.startIndex);
+        bar.append(btn);
+      }
+      return;
+    }
+
+    // Author grouping or A–Z list view gets a crisp A–Z letter jump strip
+    const useAZ =
+      groupBy === "author" || (groupBy === "none" && view === "list" && (sortBy === "title" || sortBy === "author"));
+    if (!useAZ) {
+      bar.hidden = true;
+      return;
+    }
+    const targets = new Map();
+    if (groupBy === "author") {
+      for (const g of groups) {
+        if (!targets.has(g.jumpKey)) targets.set(g.jumpKey, { anchor: g.anchor, idx: g.startIndex });
+      }
+    } else {
+      shown.forEach((e, idx) => {
+        const raw = sortBy === "author" ? e.authorSort : e.sortTitle;
+        const ch = (fold(raw)[0] || "#").toUpperCase().replace(/[^A-Z]/, "#");
+        if (!targets.has(ch)) targets.set(ch, { anchor: "az-" + ch, idx });
+      });
+    }
+    if (targets.size < 2) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", ...(targets.has("#") ? ["#"] : [])];
+    for (const letter of letters) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = letter;
+      const hit = targets.get(letter);
+      if (!hit) {
+        btn.disabled = true;
+      } else {
+        btn.onclick = () => jumpToAnchor(hit.anchor, hit.idx);
+      }
+      bar.append(btn);
+    }
+  }
+
+  function jumpToAnchor(anchorId, targetIndex) {
+    if (activeAppend && Number.isInteger(targetIndex)) {
+      activeAppend(Math.max(0, targetIndex + 24), false);
+    }
+    const target = document.getElementById(anchorId);
+    if (target) {
+      target.scrollIntoView({ behavior: MR.prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    }
+  }
+
   function renderBatches(shown) {
-    const list = $("shelves"), more = $("catalogMore");
-    const grouped = view !== "plates";
-    const layout = view === "index" ? "index" : "plates";
-    const wall = !grouped && !allWorks && shown.length > 5;
-    const classes = layout + (shown.length < 5 ? " few" : "");
+    const list = $("shelves");
+    const more = $("catalogMore");
+    const grouped = groupBy !== "none";
+    const layout = view === "list" ? "index" : "plates";
+    const classes = layout + (view === "grid" && shown.length < 4 ? " few" : "");
     list.className = grouped ? "grouped" : classes;
     moreObserver?.disconnect();
     moreObserver = null;
@@ -207,41 +423,78 @@
     }
     mounted.clear();
     list.replaceChildren();
-    let start = 0, nth = 0, last, group, container = list;
 
-    function append(count, focus = false) {
-      const end = Math.min(start + count, shown.length);
-      let first;
-      for (let i = start; i < end; i++) {
-        const e = shown[i], big = wall && large(i);
-        if (grouped) {
-          const name = view === "index" ? fold(e.sortTitle)[0].toUpperCase().replace(/[0-9]/, "#") : e.category;
-          if (group !== name) {
-            group = name;
-            const section = document.createElement("li");
-            section.className = "shelf";
-            section.innerHTML = `<h2>${esc(group)}</h2><ul class="${classes}"></ul>`;
-            list.append(section);
-            container = section.lastElementChild;
+    activeGroups = grouped ? buildGroups(shown) : [];
+    const flat = [];
+    if (grouped) {
+      let cursor = 0;
+      for (const g of activeGroups) {
+        g.startIndex = cursor;
+        for (const item of g.items) {
+          flat.push({ item, group: g });
+          cursor++;
+        }
+      }
+    } else {
+      const azUsed = new Set();
+      shown.forEach((item) => {
+        let azAnchor = null;
+        if (view === "list" && (sortBy === "title" || sortBy === "author")) {
+          const raw = sortBy === "author" ? item.authorSort : item.sortTitle;
+          const ch = (fold(raw)[0] || "#").toUpperCase().replace(/[^A-Z]/, "#");
+          if (!azUsed.has(ch)) {
+            azUsed.add(ch);
+            azAnchor = "az-" + ch;
           }
         }
-        last = plateFor(e, big, nth, wall && last);
-        const el = renderEntry(e, last, big);
+        flat.push({ item, group: null, azAnchor });
+      });
+    }
+    activeShown = flat;
+    renderJumpBar(shown, activeGroups);
+
+    let start = 0;
+    let currentGroupKey = null;
+    let container = list;
+
+    function appendTo(targetCount, focus = false) {
+      const end = Math.min(Math.max(start, targetCount), flat.length);
+      let first;
+      for (let i = start; i < end; i++) {
+        const { item, group, azAnchor } = flat[i];
+        if (group && currentGroupKey !== group.key) {
+          currentGroupKey = group.key;
+          const section = document.createElement("li");
+          section.className = "shelf";
+          section.id = group.anchor;
+          section.innerHTML = `<div class="shelf-head"><h2>${esc(group.label)}</h2><span class="shelf-count">${MR.count(group.items.length, allWorks ? "work" : "collection")}</span></div><ul class="${classes}"></ul>`;
+          list.append(section);
+          container = section.lastElementChild;
+        }
+        const sheet = plateFor(item);
+        const el = renderEntry(item, sheet);
+        if (azAnchor) el.id = azAnchor;
         container.append(el);
         first ||= el.firstElementChild;
-        if (big) nth++;
       }
       start = end;
-      more.hidden = start >= shown.length;
+      more.hidden = start >= flat.length;
       if (more.hidden) moreObserver?.disconnect();
       if (focus) first?.focus();
     }
-    append(48);
-    more.onclick = () => append(36, true);
+
+    activeAppend = appendTo;
+    appendTo(view === "list" ? 80 : 48);
+    more.onclick = () => appendTo(start + (view === "list" ? 80 : 48), true);
     if (!more.hidden && typeof IntersectionObserver !== "undefined") {
-      moreObserver = new IntersectionObserver(([entry], observer) => {
-        if (observer === moreObserver && entry.isIntersecting) append(36);
-      }, { root: $("library"), rootMargin: "400px" });
+      moreObserver = new IntersectionObserver(
+        ([entry], observer) => {
+          if (observer === moreObserver && entry.isIntersecting) {
+            appendTo(start + (view === "list" ? 80 : 48));
+          }
+        },
+        { root: $("library"), rootMargin: "450px" },
+      );
       moreObserver.observe(more);
     }
   }
@@ -250,116 +503,175 @@
     const pending = allWorks && !records;
     const source = allWorks ? records || [] : entries;
     const words = fold(query).split(" ").filter(Boolean);
-    const shown = source.filter(e => (!kind || e.kinds.has(kind)) && (!shelf || e.category === shelf) &&
-      words.every(w => e.text.includes(w)));
-    const alphabetical = (a, b) => byTitle.compare(a.sortTitle, b.sortTitle) || a.order - b.order;
-    if (view === "index") shown.sort(alphabetical);
-    else if (view === "subject") shown.sort((a, b) => byTitle.compare(a.category, b.category) || alphabetical(a, b));
-    else if (words.length) shown.sort((a, b) => b.name.includes(words.join(" ")) - a.name.includes(words.join(" ")));
-    else if (allWorks) shown.sort((a, b) => /^\d/.test(a.sortTitle) - /^\d/.test(b.sortTitle) || alphabetical(a, b));
+    const shown = source.filter(
+      (e) =>
+        (!kind || e.kinds.has(kind)) &&
+        (!genre || e.genre === genre) &&
+        words.every((w) => e.text.includes(w)),
+    );
+
+    if (groupBy === "none") {
+      if (words.length && sortBy === "title") {
+        const phrase = words.join(" ");
+        shown.sort((a, b) => Number(b.name.includes(phrase)) - Number(a.name.includes(phrase)) || compareItems(a, b, "title"));
+      } else {
+        shown.sort((a, b) => compareItems(a, b, sortBy));
+      }
+    }
+
     renderBatches(shown);
+
     for (const b of $("kinds").children) {
       b.hidden = b.dataset.kind === "research" && !allWorks;
       b.setAttribute("aria-pressed", String(b.dataset.kind === kind));
     }
     for (const b of $("viewMode").children) b.setAttribute("aria-pressed", String(b.dataset.mode === view));
-    for (const b of $("catalogScope").children) b.setAttribute("aria-pressed", String((b.dataset.scope === "all") === allWorks));
-    $("categories").value = shelf;
-    const filtered = Boolean(kind || shelf || words.length);
+    for (const b of $("catalogScope").children) {
+      b.setAttribute("aria-pressed", String((b.dataset.scope === "all") === allWorks));
+    }
+    if ($("groupBy")) $("groupBy").value = groupBy;
+    if ($("sortBy")) $("sortBy").value = sortBy;
+    if ($("categories")) $("categories").value = genre;
+
+    const filtered = Boolean(kind || genre || words.length || groupBy !== "none" || sortBy !== "title" || allWorks);
+    const narrowed = Boolean(kind || genre || words.length);
     $("catalogReset").hidden = !filtered;
-    $("catalogMatchCount").textContent = pending ? "Loading all works…" : !shown.length ? "Nothing in the library matches." : filtered ? shown.length + " of " + source.length : "";
-    $("catalogStatus").hidden = !filtered && !pending;
+    $("catalogMatchCount").textContent = pending
+      ? "Loading all works…"
+      : !shown.length
+        ? "Nothing in the library matches."
+        : narrowed
+          ? `Showing ${MR.number(shown.length)} of ${MR.number(source.length)} ${allWorks ? "works" : "collections"}`
+          : `${MR.number(shown.length)} ${allWorks ? "works" : "collections"}`;
+    $("catalogStatus").hidden = false;
     $("catalogDeeper").hidden = pending || Boolean(shown.length) || !words.length;
     if (pending) loadRegister();
   }
 
-  // Filters stay in the address. When Back restores an unchanged catalogue,
-  // leave its mounted batches intact so the original link can regain focus.
+  function matchGenreParam(raw) {
+    if (!raw) return "";
+    const list = genreOrderList();
+    const direct = list.find((g) => g === raw || g.toLowerCase() === String(raw).toLowerCase());
+    if (direct) return direct;
+    const slugged = genreSlug(raw);
+    return list.find((g) => genreSlug(g) === slugged) || "";
+  }
+
   function showEntries(params = {}) {
-    const before = JSON.stringify(address());
+    const before = MR.formatLibraryHash(libraryState());
     allWorks = Boolean(MR.atlasData.catalogue && params.scope === "all");
     kind = Object.hasOwn(KINDS, params.kind) && (params.kind !== "research" || allWorks) ? params.kind : "";
-    shelf = entries.some(e => e.category === params.shelf) ? params.shelf : "";
+    genre = matchGenreParam(params.genre || params.shelf || "");
     query = params.q || "";
-    view = ["index", "subject"].includes(params.view) ? params.view : "plates";
+    const rawGroup = params.group || (params.view === "subject" ? "genre" : "none");
+    groupBy = ["none", "author", "genre", "date"].includes(rawGroup) ? rawGroup : "none";
+    sortBy = ["title", "author", "date-asc", "date-desc"].includes(params.sort) ? params.sort : "title";
+    const rawView = params.view === "index" ? "list" : params.view === "plates" ? "grid" : params.view;
+    view = ["grid", "list"].includes(rawView) ? rawView : "grid";
     $("catalogFilter").value = query;
-    if (!mounted.size || before !== JSON.stringify(address())) applyCatalogView();
+    const after = MR.formatLibraryHash(libraryState());
+    if (!mounted.size || before !== after) applyCatalogView();
   }
+
   function filter(change) {
-    ({ kind = kind, shelf = shelf, query = query, view = view, allWorks = allWorks } = change);
+    ({
+      kind = kind,
+      genre = genre,
+      query = query,
+      view = view,
+      groupBy = groupBy,
+      sortBy = sortBy,
+      allWorks = allWorks,
+    } = change);
     if (!allWorks && kind === "research") kind = "";
     applyCatalogView();
-    const { worldId, params } = address();
-    MR.updateUrlHash(worldId, { replace: true, params });
+    const hash = MR.formatLibraryHash(libraryState());
+    MR.replaceHashRaw(hash);
   }
 
   function buildDiscovery() {
     const { catalogue, bible } = MR.atlasData;
+    const stats = $("corpusStats");
+    if (stats) {
+      const sheetCount = MR.worlds.length;
+      const colCount = entries.length;
+      const parts = [MR.count(colCount, "collection"), MR.count(sheetCount, "sheet")];
+      if (catalogue?.works) parts.push(MR.count(catalogue.works, "work"));
+      stats.textContent = parts.join(" · ");
+    }
     if (!catalogue) return;
-    const { works, tours, comparisons, themes } = catalogue;
-    const studies = entries.filter(e => e.kind === "study").length;
-    for (const [id, count] of Object.entries({ openTours: tours, openCompare: comparisons, openTaxonomy: themes,
-      openVisualStudies: studies, openScripture: bible?.length })) {
-      if (count) $(id).querySelector("span").textContent = count;
+    const { works, tours, themes } = catalogue;
+    if (tours && $("openTours")) {
+      $("openTours").hidden = false;
+      const c = $("openTours").querySelector(".nav-count");
+      if (c) c.textContent = tours;
     }
-    $("openVisualStudies").hidden = !studies;
-    $("openVisualStudies").onclick = () => {
-      $("catalogFilter").value = "";
-      filter({ allWorks: false, kind: "study", shelf: "", query: "" });
-      $("libraryBar").scrollIntoView();
-      $("kinds").querySelector('[data-kind="study"]').focus({ preventScroll: true });
-    };
-    $("openScripture").hidden = !bible;
-    $("openScripture").onclick = () => MR.openBible();
+    if (themes && $("openTaxonomy")) {
+      $("openTaxonomy").hidden = false;
+      const c = $("openTaxonomy").querySelector(".nav-count");
+      if (c) c.textContent = themes;
+    }
+    if (bible && $("openScripture")) {
+      $("openScripture").hidden = false;
+      const c = $("openScripture").querySelector(".nav-count");
+      if (c) c.textContent = bible.length;
+      $("openScripture").onclick = () => MR.openBible();
+    }
     $("catalogScope").hidden = false;
-    $("catalogScope").lastElementChild.textContent = "All " + works + " works";
-
-    const features = ["piranesi", "the-wire", "war-and-peace"].map(id =>
-      entries.find(e => e.id === id || e.sheets?.[0].id === id)).filter(e => e?.question);
-    if (!features.length) return;
-    $("featured").hidden = false;
-    const choice = $("featureChoice"), link = $("featureLink");
-    choice.innerHTML = features.map(e => `<button type="button">${esc(e.title)}</button>`).join("");
-    function feature(e) {
-      [...choice.children].forEach((button, i) => button.setAttribute("aria-pressed", String(features[i] === e)));
-      const sheet = e.sheets?.[0];
-      detachPlate(link);
-      link.href = "#work/" + (e.works?.[0][0] || sheet.id);
-      link.innerHTML = `<span class="plate">${mountedPlate(sheet, e.img, true)}</span>
-        <span class="feature-copy"><strong>${esc(e.title)}</strong>
-        <span>${esc(e.question)}</span><b>Open reading <span aria-hidden="true">→</span></b></span>`;
-      observePlate(link, sheet);
-    }
-    [...choice.children].forEach((button, i) => { button.onclick = () => feature(features[i]); });
-    feature(features[0]);
+    $("catalogScope").firstElementChild.textContent = `Collections (${MR.number(entries.length)})`;
+    $("catalogScope").lastElementChild.textContent = `All ${MR.number(works)} works`;
   }
 
   function buildLibrary() {
     const { atlasData, shelves } = MR;
-    document.title = $("libraryTitle").textContent = atlasData.title;
-    const collections = [...shelves].map(([title, sheets]) => ({ kind: "atlas", title, author: sheets[0].author || "",
-      question: atlasData.catalogue?.questions[title], category: sheets[0].category, sheets, kinds: new Set(sheets.map(kindOf)) }));
-    const singles = (atlasData.library || []).map(e => ({ ...e, kinds: new Set([e.kind, ...(e.views || []).flatMap(v => v.kind || [])]) }));
-    entries = arrange(collections, singles);
+    document.title = atlasData.title + (atlasData.subtitle ? " — " + atlasData.subtitle : "");
+    $("libraryTitle").textContent = atlasData.title;
+
+    const collections = [...shelves].map(([title, sheets]) => {
+      const meta = resolveMeta(title, sheets[0]);
+      return {
+        kind: "atlas",
+        title,
+        author: sheets[0].author || "",
+        question: atlasData.catalogue?.questions?.[title],
+        category: sheets[0].category,
+        ...meta,
+        sheets,
+        kinds: new Set(sheets.map(kindOf)),
+      };
+    });
+    const singles = (atlasData.library || [])
+      .filter((e) => e.kind === "bible")
+      .map((e) => ({
+        ...e,
+        ...resolveMeta(e.title, e),
+        kinds: new Set([e.kind]),
+      }));
+
+    entries = [...collections, ...singles];
     entries.forEach(indexEntry);
 
-    const present = Object.keys(KINDS).filter(k => entries.some(e => e.kinds.has(k)));
+    const present = Object.keys(KINDS).filter((k) => entries.some((e) => e.kinds.has(k)));
     $("kinds").hidden = present.length < 2;
     if (atlasData.catalogue) present.push("research");
-    $("kinds").innerHTML = ["", ...present].map(k =>
-      `<button type="button" data-kind="${k}" aria-pressed="false">${k ? KINDS[k] : "All"}</button>`).join("");
-    const shelved = [...new Set(entries.map(e => e.category))].sort(byTitle.compare);
-    $("categories").innerHTML = option("", "All shelves") + shelved.map(name => option(name, name)).join("");
-    $("categories").hidden = shelved.length < 2;
+    $("kinds").innerHTML = ["", ...present]
+      .map((k) => `<button type="button" data-kind="${k}" aria-pressed="false">${k ? KINDS[k] : "All forms"}</button>`)
+      .join("");
+
+    const genresPresent = genreOrderList().filter((g) => entries.some((e) => e.genre === g));
+    const genreCounts = new Map();
+    for (const e of entries) genreCounts.set(e.genre, (genreCounts.get(e.genre) || 0) + 1);
+    $("categories").innerHTML =
+      option("", "All genres") +
+      genresPresent.map((name) => option(name, `${name} (${genreCounts.get(name) || 0})`)).join("");
+    if ($("genreField")) $("genreField").hidden = genresPresent.length < 2;
     $("libraryBar").hidden = entries.length < 2;
+
     bindCanvases();
     buildDiscovery();
     showEntries();
   }
 
-  // Hosted previews use the sheet decoder, but never load a sheet. Keep
-  // each blob URL alive only while its card is mounted, including when a
-  // filter changes before a slow request finishes.
   let previews;
   const requests = new WeakMap();
   async function showPreview(image) {
@@ -371,10 +683,11 @@
       const response = await fetch(image.dataset.plate, { signal: controller.signal });
       if (!response.ok) throw Error("Preview unavailable");
       const { svg } = await MR.unpack(await response.json());
-      if (image.isConnected && !controller.signal.aborted)
+      if (image.isConnected && !controller.signal.aborted) {
         image.src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+      }
     } catch {
-      // Leave the title and link usable offline. Retry on the next mount.
+      // Leave the title and link usable offline.
     } finally {
       requests.delete(image);
     }
@@ -382,7 +695,7 @@
 
   function detachPlate(el) {
     const canvas = el.querySelector("canvas");
-    if (canvas) seen.unobserve(canvas);
+    if (canvas) seen?.unobserve(canvas);
     const image = el.querySelector("img[data-plate]");
     if (!image) return;
     previews?.unobserve(image);
@@ -390,36 +703,39 @@
     if (image.src) URL.revokeObjectURL(image.src);
   }
 
-  // Only standalone builds draw thumbnails. A weak association lets discarded
-  // plates, including those in earlier batches, release their canvas buffers.
   const canvasSheets = new WeakMap();
   let seen;
   function observePlate(el, sheet) {
     const image = el.querySelector("img[data-plate]");
     if (image) {
-      if (typeof IntersectionObserver === "undefined" || image.loading === "eager")
+      if (typeof IntersectionObserver === "undefined" || image.loading === "eager") {
         return queueMicrotask(() => showPreview(image));
-      previews ??= new IntersectionObserver(list => {
-        for (const { target, isIntersecting } of list) if (isIntersecting) showPreview(target);
-      }, { root: $("library"), rootMargin: "1100px 0px" });
+      }
+      previews ??= new IntersectionObserver(
+        (list) => {
+          for (const { target, isIntersecting } of list) if (isIntersecting) showPreview(target);
+        },
+        { root: $("library"), rootMargin: "1100px 0px" },
+      );
       return previews.observe(image);
     }
     const canvas = el.querySelector("canvas");
     if (!canvas) return;
     canvasSheets.set(canvas, sheet);
-    seen.observe(canvas);
+    seen?.observe(canvas);
   }
 
   function bindCanvases() {
-    if (!MR.worlds.some(w => !w._thumbUrl)) return;
+    if (!MR.worlds.some((w) => !w._thumbUrl)) return;
     const queue = new Set();
     let scheduled = false;
     function draw(canvas) {
       const w = Math.round(clamp(canvas.clientWidth, 160, 700) * clamp(window.devicePixelRatio || 1, 1, 2));
       if (canvas.width >= w) return;
       canvas.width = w;
-      canvas.height = Math.round(w * 960 / 1400);
-      const sheet = canvasSheets.get(canvas), styles = map.stylesFor(sheet);
+      canvas.height = Math.round((w * 960) / 1400);
+      const sheet = canvasSheets.get(canvas),
+        styles = map.stylesFor(sheet);
       const style = sheet.geography.preferDark && Object.hasOwn(styles, "relief") ? "relief" : Object.keys(styles)[0];
       renderer.renderThumbnail(canvas, { ...sheet, assets: MR.shared }, style, null, w, canvas.height, sheet.preview);
     }
@@ -440,11 +756,23 @@
       if (typeof requestIdleCallback === "function") requestIdleCallback(pump, { timeout: 250 });
       else setTimeout(pump, 16);
     }
-    seen = typeof IntersectionObserver === "undefined" ? { observe(canvas) { queue.add(canvas); schedule(); }, unobserve() {}, disconnect() {} }
-      : new IntersectionObserver(list => {
-        for (const { target, isIntersecting } of list) if (isIntersecting) queue.add(target);
-        schedule();
-      }, { rootMargin: "300px" });
+    seen =
+      typeof IntersectionObserver === "undefined"
+        ? {
+            observe(canvas) {
+              queue.add(canvas);
+              schedule();
+            },
+            unobserve() {},
+            disconnect() {},
+          }
+        : new IntersectionObserver(
+            (list) => {
+              for (const { target, isIntersecting } of list) if (isIntersecting) queue.add(target);
+              schedule();
+            },
+            { rootMargin: "300px" },
+          );
     MR.resumeThumbPump = () => {
       if ($("library").hidden) return;
       seen.disconnect();
@@ -456,24 +784,6 @@
     for (const canvas of $("library").querySelectorAll("canvas")) canvas.width = canvas.height = 0;
   }
 
-  // Figures and studies for the search box. A result for one season or one
-  // book opens the part that concerns it.
-  function entryMatches(q) {
-    const exact = [], related = [];
-    for (const e of entries) {
-      if (!e.works) continue;
-      const own = [e.title, e.label].map(fold);
-      const parts = e.works.map(([id, name]) => [id, name, [name, e.title + " " + name].map(fold)]);
-      const part = parts.find(p => p[2].includes(q)) || !own.some(n => n.includes(q)) && parts.find(p => p[2].some(n => n.includes(q)));
-      if (!part && !own.some(n => n.includes(q)) && !fold(e.author).includes(q)) continue;
-      const hit = { type: SINGLE[e.kind], label: e.title, item: { name: e.label }, entry: e,
-        hash: part ? hrefFor(e, part[0]) : "", ...(part && part[1] !== e.title ? { matchedName: part[1] } : {}) };
-      (own.includes(q) || part?.[2]?.includes(q) ? exact : related).push(hit);
-    }
-    return { exact, related };
-  }
-
-  // Back to the plate that was opened. A hidden list forgets where it stood.
   function returnToEntry() {
     if (!opened?.link.isConnected) return;
     $("library").scrollTop = opened.top;
@@ -482,34 +792,57 @@
   }
 
   function bindCatalogueEvents() {
-    $("catalogScope").onclick = e => {
+    if ($("libraryHome")) {
+      $("libraryHome").onclick = (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+        e.preventDefault();
+        $("catalogFilter").value = "";
+        filter({ allWorks: false, kind: "", genre: "", query: "", groupBy: "none", sortBy: "title", view: "grid" });
+        $("library").scrollTo({ top: 0, behavior: MR.prefersReducedMotion() ? "auto" : "smooth" });
+      };
+    }
+    $("catalogScope").onclick = (e) => {
       const b = e.target.closest("button");
       if (b) filter({ allWorks: b.dataset.scope === "all" });
     };
-    $("kinds").onclick = e => {
+    $("kinds").onclick = (e) => {
       const b = e.target.closest("button");
       if (b) filter({ kind: b.dataset.kind });
     };
-    $("viewMode").onclick = e => {
+    $("viewMode").onclick = (e) => {
       const b = e.target.closest("button");
       if (b) filter({ view: b.dataset.mode });
     };
-    $("categories").onchange = e => filter({ shelf: e.target.value });
-    $("catalogFilter").oninput = e => filter({ query: e.target.value });
+    if ($("groupBy")) {
+      $("groupBy").onchange = (e) => {
+        const nextGroup = e.target.value;
+        // Selecting Era grouping naturally pairs with earliest-first when still on default title sort.
+        const nextSort = nextGroup === "date" && sortBy === "title" ? "date-asc" : sortBy;
+        filter({ groupBy: nextGroup, sortBy: nextSort });
+      };
+    }
+    if ($("sortBy")) {
+      $("sortBy").onchange = (e) => filter({ sortBy: e.target.value });
+    }
+    $("categories").onchange = (e) => filter({ genre: e.target.value });
+    $("catalogFilter").oninput = (e) => filter({ query: e.target.value });
     $("catalogDeeper").onclick = () => MR.find({ query: query.trim() });
     $("catalogReset").onclick = () => {
       $("catalogFilter").value = "";
-      filter({ kind: "", shelf: "", query: "" });
+      filter({ allWorks: false, kind: "", genre: "", query: "", groupBy: "none", sortBy: "title" });
       $("catalogFilter").focus();
     };
-    $("featureLink").onclick = $("shelves").onclick = event => {
+    if ($("copyCatalogLink")) {
+      $("copyCatalogLink").onclick = () => MR.copyShareLink($("copyCatalogLink"));
+    }
+    $("shelves").onclick = (event) => {
       const link = event.target.closest("a");
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
       const e = mounted.get(link.closest(".holding"));
+      if (!e) return;
       opened = { link, top: $("library").scrollTop };
       $("libraryNotice").hidden = true;
-      if (link === $("featureLink")) return;
-      if (e.workId && /^#(work|study)\//.test(link.hash)) return;
+      if (e.workId && /^#work\//.test(link.hash)) return;
       event.preventDefault();
       if (e.sheets) MR.openReading(link.hash, { preserveReturnStack: false });
       else MR.openEntry(e, link.hash);
@@ -521,8 +854,8 @@
   MR.buildLibrary = buildLibrary;
   MR.bindCatalogueEvents = bindCatalogueEvents;
   MR.libraryEntries = () => entries;
+  MR.libraryState = libraryState;
   MR.libraryAddress = address;
   MR.showEntries = showEntries;
-  MR.entryMatches = entryMatches;
   MR.returnToEntry = returnToEntry;
 })(_MR);

@@ -502,6 +502,7 @@
     const pill = $("navBackPill");
     if (pill) pill.onclick = () => MR.navigateBack?.();
 
+    if (!dialog) return;
     dialog.addEventListener("close", () => { if (!dialog.open) clearOpening(); });
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog) {

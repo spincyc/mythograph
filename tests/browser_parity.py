@@ -312,8 +312,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             const tree = pick('tree'), timeline = pick('timeline');
             const earthsea = [...document.querySelectorAll('#shelves > li')].find(e => e.querySelector('strong').textContent === 'Earthsea');
             const image = earthsea.querySelector('img');
-            const selected = [image.dataset.plate || image.getAttribute('src'), earthsea.querySelector('a').hash,
-                earthsea.querySelector('.holding-kind').textContent];
+            const selected = [image.dataset.plate || image.getAttribute('src'), earthsea.querySelector('a').hash];
             pick('');
             const result = { tree, timeline, selected, section: type('cross-section'), city: type('city map') };
             type('');
@@ -323,19 +322,14 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         charts = {}
         for w in manifest["worlds"]:
             charts.setdefault(w["chart"], set()).add(w["title"])
-        for e in manifest["library"]:
-            for v in e.get("views", []):
-                charts.setdefault({"tree": "genealogy"}.get(v.get("kind"), v.get("kind")), set()).add(e["title"])
-        # Compare every rendered title, including duplicates, with the distinct
-        # collections and figures offering each view in this build.
         assert sorted(kinds["tree"]) == sorted(charts["genealogy"]), kinds["tree"]
-        assert {"Middlemarch", "Wuthering Heights", "The Hyena and the Hawk"} <= set(kinds["tree"]), kinds["tree"]
+        assert {"Middlemarch", "Wuthering Heights"} <= set(kinds["tree"]), kinds["tree"]
         assert sorted(kinds["timeline"]) == sorted(charts["timeline"]), kinds["timeline"]
-        assert {"Earthsea", "Salvation’s Child", "War and Peace"} <= set(kinds["timeline"]), kinds["timeline"]
+        assert {"Earthsea", "Salvation’s Child"} <= set(kinds["timeline"]), kinds["timeline"]
         assert {"The Solar Cycle", "The Rifters Trilogy"} <= set(kinds["section"]), kinds["section"]
         assert {"Foundation", "Mrs Dalloway"} <= set(kinds["city"]), kinds["city"]
         earthsea = "thumbs/earthsea-timeline.svg" + (".json" if packed_previews else "")
-        assert kinds["selected"] == [earthsea, "#earthsea-timeline", "Timeline · 1 of 4 sheets"], kinds["selected"]
+        assert kinds["selected"] == [earthsea, "#earthsea-timeline"], kinds["selected"]
 
         # Test global search (compact search.json, async hydration + O(N) bucketing)
         eval_js(cdp, sid, "document.getElementById('searchAll').click()")
@@ -375,18 +369,19 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             await copy($('copyBibtex'));
             await copy($('copyCsl'));
             $('infoDialog').close();
-            await _MR.openCompare('late-letters');
-            await copy(document.querySelector('[data-cmp-cite]'));
-            $('compareDialog').close();
+            $('shareLink').click();
+            await Promise.resolve();
+            const shareMsg = document.querySelector('#toast:not([hidden])')?.textContent;
             delete navigator.clipboard;
-            return { copies, messages, id: _MR.data.id };
+            return { copies, messages, shareMsg, id: _MR.data.id };
         })()""", await_promise=True)
-        bib, csl, lens = citations["copies"]
-        assert citations["messages"] == ["BibTeX copied.", "CSL-JSON copied.", "BibTeX copied."], citations
+        bib, csl, shared = citations["copies"]
+        assert citations["messages"] == ["BibTeX copied.", "CSL-JSON copied."], citations
+        assert citations["shareMsg"] == "Link copied", citations
         url = "https://spincyc.github.io/mythograph/#"
         assert bib.startswith("@misc{") and url + citations["id"] in bib
         assert json.loads(csl)[0]["URL"] == url + citations["id"] and manifest["revision"] in bib
-        assert url + "compare/late-letters" in lens and "Letters That Arrive Too Late" in lens
+        assert f"#{citations['id']}" in shared, shared
 
         # Test muted-route fix: pick 1st book, add 2nd route, mute both -> overlay must clear!
         mute_check = eval_js(cdp, sid, """(() => {

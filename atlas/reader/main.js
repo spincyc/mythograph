@@ -38,21 +38,10 @@
         return true;
       };
     }
-    if (MR.atlasData.studies) {
-      MR.openStudies = (slug = "") => {
-        const clean = slug == null ? "" : String(slug).trim();
-        if (clean && !/^[a-z0-9-]+$/.test(clean)) return;
-        open("studies", "Visual studies", clean);
-      };
-    }
-    if ((MR.atlasData.comparisons || $("comparisons-data")) && $("openCompare")) {
-      $("openCompare").hidden = false;
-      $("openCompare").onclick = () => MR.openCompare?.("");
-    }
     dialog.onclose = () => dialog.replaceChildren();
     window.addEventListener("message", (e) => {
       if (e.source !== dialog.firstElementChild?.contentWindow) return;
-      if (e.data === "close-bible" || e.data === "close-studies") dialog.close();
+      if (e.data === "close-bible") dialog.close();
     });
   }
 
@@ -178,7 +167,13 @@
         const card = !$("callout").hidden && MR.selectedDiagHit;
         const top = $("visits").scrollTop;
         MR.updateViewMetrics();
-        MR.fit(MR.focused, false);
+        if (MR._initialCam) {
+          const pendingCam = MR._initialCam;
+          MR._initialCam = null;
+          MR.applyCameraView?.(pendingCam);
+        } else {
+          MR.fit(MR.focused, false);
+        }
         if (card) {
           MR.openDiagramCallout(card, { announce: false });
           $("visits").scrollTop = top;
@@ -373,7 +368,7 @@
     fromHash = false, replace = false, beforeCommit, stillWanted, preserveReturnStack = true, configure, returnTo,
   } = {}) {
     const token = ++MR.navToken;
-    const { worldId, params, hasParams } = MR.parseHashRoute(hash);
+    const { worldId, params, cam, hasParams } = MR.parseHashRoute(hash);
     const current = () => token === MR.navToken && (!stillWanted || stillWanted());
     const target = MR.worldsById.get(worldId);
     if (!target) return unavailable();
@@ -426,18 +421,40 @@
       }
       $("callout").hidden = true;
       MR.selectedDiagHit = MR.hoveredHit = null;
+      MR._initialCam = null;
+      if (params.style && Object.hasOwn(target.styles || {}, params.style) && MR.style !== params.style) {
+        MR.setStyle?.(params.style);
+      }
       if (restore) MR.restoreNavSnapshot(restore);
       else if (visit) MR.selectVisit(visit);
       else if (MR.isDynamicChart()) {
-        if (hasParams) MR.applyDynamicParams(params, { fromHash: true, refit: true });
-        else MR.resetDynamicView({ refit: true, fromHash: true });
+        if (hasParams) MR.applyDynamicParams(params, { fromHash: true, refit: !cam });
+        else MR.resetDynamicView({ refit: !cam, fromHash: true });
+      } else if (params.booksIdx && target.books?.length) {
+        const idxs = String(params.booksIdx)
+          .split(",")
+          .map(Number)
+          .filter((i) => Number.isInteger(i) && i >= 0 && i < target.books.length);
+        if (idxs.length) {
+          const firstBook = target.books[idxs[0]];
+          if (firstBook.series && firstBook.series !== MR.activeSeries) MR.selectSeries(firstBook.series);
+          MR.setBook(firstBook);
+          for (let k = 1; k < idxs.length; k++) MR.setBook(target.books[idxs[k]], { toggle: true });
+        }
       } else if (same && MR.routes[MR.activeRoute]?.visits) MR.setBook(null);
+      if (params.region && Object.hasOwn(target.places?.regions || {}, params.region)) {
+        MR.setRegion(params.region, { fitView: !cam, close: false });
+      }
       if (!visit && selectors.length) {
         const found = MR.focusDiagramEntry({
           diagEvent: params.event, diagNode: params.node, diagItem: params.item,
-        }, false, !!restore);
+        }, false, !!restore || Boolean(cam));
         if (!found) return unavailable();
         if (params.event) MR.focusTimelinePlayheadOn?.(MR.selectedDiagHit.event);
+      }
+      if (cam && !restore) {
+        MR._initialCam = cam;
+        MR.applyCameraView?.(cam);
       }
       configure?.(target);
       if (restore) {
@@ -460,11 +477,7 @@
     if ($("finder")?.open) $("finder").close();
     const workRoute = MR.workRoute?.(route);
     if (workRoute) await workRoute;
-    else if (id === "compare" || id.startsWith("compare/")) {
-      const atlasId = id.startsWith("compare/") ? id.slice(8) : route.params.lens || "";
-      await MR.openCompare?.(atlasId);
-    } else {
-      if ($("compareDialog")?.open) $("compareDialog").close();
+    else {
       if (id.startsWith("bible/")) {
         const match = /^bible\/([A-Z0-9]{3})\/(\d+:\d+)$/.exec(id);
         if (typeof MR.openBible !== "function")

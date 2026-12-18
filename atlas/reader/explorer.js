@@ -198,10 +198,9 @@
     trips.clearSegCache?.();
     $("library").hidden = false;
     MR.dom.header.hidden = MR.dom.main.hidden = true;
-    document.title = MR.atlasData.title;
+    document.title = MR.atlasData.title + (MR.atlasData.subtitle ? " — " + MR.atlasData.subtitle : "");
     if (!keepAddress) {
-      const { worldId, params } = MR.libraryAddress();
-      MR.updateUrlHash(worldId, { params });
+      MR.replaceHashRaw(MR.formatLibraryHash(MR.libraryState ? MR.libraryState() : {}));
     }
     MR.resumeThumbPump?.();
     MR.returnToEntry();
@@ -1025,6 +1024,7 @@
 
   function bindExplorerEvents() {
     $("back").onclick = library;
+    if ($("shareLink")) $("shareLink").onclick = () => MR.copyShareLink($("shareLink"));
 
     $("regionsBtn").onclick = (e) => {
       e.stopPropagation();

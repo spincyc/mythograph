@@ -10,22 +10,10 @@ const vm = require("node:vm");
 const { library } = require("./data");
 const figures = require("../atlas/reader/volume-figure");
 const { bibleIndex, renderBible, travelIndex } = require("./bible");
-const { catalog, renderStudies } = require("./studies");
-const COMPARISONS_PATH = path.join(__dirname, "../data/comparisons.json");
-function readComparisonsData() {
-  if (!fs.existsSync(COMPARISONS_PATH)) return null;
-  return JSON.parse(fs.readFileSync(COMPARISONS_PATH, "utf8"));
-}
-function hasComparisons(data) {
-  if (data?.comparisons === false) return false;
-  const enabled = data?.comparisons === true || Boolean(data?.studies || data?.bible);
-  return enabled && fs.existsSync(COMPARISONS_PATH);
-}
+const SITE_ORIGIN = "https://spincyc.github.io/mythograph/";
 const companions = (data) => ({
   ...(data.offered?.catalogue ? { catalogue: data.offered.catalogue } : {}),
   ...(data.bible ? { travels: travelIndex(), bible: bibleIndex() } : {}),
-  ...(data.studies ? { studies: catalog.map((row) => row.slice()) } : {}),
-  ...(hasComparisons(data) ? { comparisons: true } : {}),
 });
 const { cli } = require("./cli");
 const { esc } = require("../atlas/render/base");
@@ -1555,18 +1543,15 @@ function readerCSS() {
 function renderHTML(data, options = {}) {
   const shouldMinify = options.minify !== false;
 
-  const cmpData = hasComparisons(data) ? readComparisonsData() : null;
-  const compact = deduplicateModel(data, cmpData);
+  const compact = deduplicateModel(data, null);
   const embed = (id, html) =>
     '<script type="application/json" id="' + id + '-data">' +
     JSON.stringify(html).replaceAll("<", "\\u003c") + "</script>";
   const embedded =
-    (data.offered ? embed("works", { figures: data.offered.figures, studies: data.offered.studies, links: data.offered.links }) : "") +
+    (data.offered ? embed("works", { links: data.offered.links }) : "") +
     (data.bible ? embed("bible", renderBible(undefined, data.shared.font)) : "") +
-    (data.studies ? embed("studies", renderStudies(data.shared.font)) : "") +
     (data.taxonomy ? embed("taxonomy", require("../data/taxonomy.json")) : "") +
-    (data.tours ? embed("tours", require("../data/tours.json")) : "") +
-    (cmpData ? embed("comparisons", cmpData) : "");
+    (data.tours ? embed("tours", require("../data/tours.json")) : "");
   const json = JSON.stringify(compact).replaceAll("<", "\\u003c");
   const parts = {
     SYMBOLS: read("symbols.svg").trimEnd(),
@@ -1750,11 +1735,11 @@ function writeIndexes(data, dir, options = {}) {
     });
   }
 
-  const cmpData = hasComparisons(data) ? readComparisonsData() : null;
-  if (cmpData) {
-    fs.writeFileSync(path.join(dir, "data", "comparisons.json"), JSON.stringify(cmpData));
+  // Remove retired pages/assets when rebuilding an existing site directory.
+  for (const stale of ["studies.html", "data/comparisons.json", "data/figures", "data/studies"]) {
+    fs.rmSync(path.join(dir, stale), { recursive: true, force: true });
   }
-  // Figures, studies and old addresses load when a reader opens one.
+  // Companion plates and work register addresses load on demand.
   const extras = [];
   const put = (file, content) => {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -1765,8 +1750,6 @@ function writeIndexes(data, dir, options = {}) {
   const entries = data.offered?.entries.map((entry) => withPlates(entry, data.offered,
     ({ ext, bytes }, view) => put(`thumbs/${entry.kind}-${entry.id}${view}.${ext}`, bytes)));
   if (data.offered) {
-    for (const [id, figure] of Object.entries(data.offered.figures)) put(`data/figures/${id}.json`, JSON.stringify(figure));
-    for (const [id, html] of Object.entries(data.offered.studies)) put(`data/studies/${id}.html`, html);
     put("data/links.json", JSON.stringify(data.offered.links));
   }
   if (data.taxonomy) {
@@ -1775,7 +1758,7 @@ function writeIndexes(data, dir, options = {}) {
   if (data.tours) {
     fs.copyFileSync(path.join(__dirname, "../data/tours.json"), path.join(dir, "data", "tours.json"));
   }
-  const search = buildCompactSearch(data.worlds, cmpData, data.tours && require("../data/tours.json").tours);
+  const search = buildCompactSearch(data.worlds, null, data.tours && require("../data/tours.json").tours);
   fs.writeFileSync(path.join(dir, "data", "search.json"), siteJSON(search, options, ["t", "r", "g", "p", "a"]));
   fs.writeFileSync(
     path.join(dir, "data", "manifest.json"),
@@ -1786,23 +1769,21 @@ function writeIndexes(data, dir, options = {}) {
       styles,
       ...(defLayout.obj ? { layout: defLayout.obj } : {}),
       ...(defJourneys.obj ? { journeys: defJourneys.obj } : {}),
-      ...readerCitations(data, cmpData),
+      ...readerCitations(data, null),
       ...companions(data),
       _searchUrl: "data/search.json",
       ...(entries ? { library: entries } : {}),
       ...(data.tours ? { _toursUrl: "data/tours.json" } : {}),
       ...(data.taxonomy ? { _taxonomyUrl: "data/taxonomy.json" } : {}),
-      ...(cmpData ? { _comparisonsUrl: "data/comparisons.json" } : {}),
       _pwa: true,
       worlds: manifestWorlds,
-    }, options, ["worlds", "citations", "styles", "travels"]),
+    }, options, ["worlds", "citations", "styles", "travels", "catalogue"]),
   );
 
   if (data.bible) fs.writeFileSync(path.join(dir, "bible.html"),
     renderBible(undefined, data.shared.font, corpus => siteJSON(corpus, options, Object.keys(corpus))));
-  if (data.studies) fs.writeFileSync(path.join(dir, "studies.html"), renderStudies(data.shared.font));
   return { title: data.title, subtitle: data.subtitle, taxonomy: data.taxonomy, tours: data.tours,
-    bible: data.bible, studies: data.studies, comparisons: !!cmpData, extras, manifestWorlds };
+    bible: data.bible, extras, manifestWorlds };
 }
 
 function writeFonts(dir) {
@@ -1816,17 +1797,49 @@ function writeFonts(dir) {
 
 }
 
+const WEB_ARTIFACT_FILES = [
+  "favicon.ico",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
+  "og-image.png",
+];
+
+function writeWebArtifacts(dir, title, subtitle, options = {}) {
+  const script = path.join(__dirname, "web-artifacts.py");
+  const key = createHash("sha256")
+    .update(fs.readFileSync(script))
+    .update("\0" + title + "\0" + subtitle)
+    .digest("hex")
+    .slice(0, 16);
+  const cacheDir = options.webArtifactsCacheDir ?? path.join(__dirname, "../.scratch/web-artifacts-cache", key);
+  const cached = WEB_ARTIFACT_FILES.every((f) => fs.existsSync(path.join(cacheDir, f)));
+  if (!cached) {
+    fs.mkdirSync(cacheDir, { recursive: true });
+    execFileSync(
+      options.python || process.env.PYTHON || "python3",
+      [script, "--out", cacheDir, "--title", title, "--subtitle", subtitle],
+      { stdio: "pipe" },
+    );
+  }
+  for (const f of WEB_ARTIFACT_FILES) {
+    fs.copyFileSync(path.join(cacheDir, f), path.join(dir, f));
+  }
+}
+
 function writeShell(dir, data, options = {}) {
-  const { extras, manifestWorlds, comparisons: cmpData } = data;
+  const { extras, manifestWorlds } = data;
   const shouldMinify = options.minify !== false;
   fs.writeFileSync(path.join(dir, "app.css"), options.assets?.css ?? (shouldMinify ? minifyCSS(readerCSS()) : readerCSS()));
   fs.writeFileSync(path.join(dir, "app.js"), options.assets?.js ?? (shouldMinify ? minifyJS(loadScripts()) : loadScripts()));
 
-  // PWA icon & web app manifest.
+  // Icons, Open Graph preview card, and web app manifest.
   const iconSvg = read("icon.svg").trim();
   fs.writeFileSync(path.join(dir, "icon.svg"), iconSvg + "\n");
-  fs.writeFileSync(
-    path.join(dir, "manifest.webmanifest"),
+  fs.writeFileSync(path.join(dir, "favicon.svg"), iconSvg + "\n");
+  writeWebArtifacts(dir, data.title, data.subtitle, options);
+
+  const webmanifest =
     JSON.stringify(
       {
         name: data.title,
@@ -1838,23 +1851,53 @@ function writeShell(dir, data, options = {}) {
         background_color: "#0f2324",
         theme_color: "#0f2324",
         icons: [
-          {
-            src: "icon.svg",
-            sizes: "any",
-            type: "image/svg+xml",
-            purpose: "any maskable",
-          },
+          { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
+          { src: "favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" },
         ],
       },
       null,
       2,
-    ) + "\n",
+    ) + "\n";
+  fs.writeFileSync(path.join(dir, "site.webmanifest"), webmanifest);
+  fs.writeFileSync(path.join(dir, "manifest.webmanifest"), webmanifest);
+
+  const titleEsc = esc(data.title);
+  const subEsc = esc(data.subtitle);
+  const fullTitleEsc = esc(data.title + " — " + data.subtitle);
+  const descEsc = esc(
+    data.subtitle +
+      ". Explore literary worlds through interactive maps, family trees, timelines, and diagrams.",
   );
+  const canonical = SITE_ORIGIN;
+  const ogImage = SITE_ORIGIN + "og-image.png";
+  const socialHead = [
+    `<link rel="canonical" href="${canonical}">`,
+    '<link rel="icon" href="favicon.ico" sizes="32x32">',
+    '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
+    '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
+    '<link rel="manifest" href="site.webmanifest">',
+    '<meta property="og:type" content="website">',
+    `<meta property="og:site_name" content="${titleEsc}">`,
+    `<meta property="og:title" content="${fullTitleEsc}">`,
+    `<meta property="og:description" content="${descEsc}">`,
+    `<meta property="og:url" content="${canonical}">`,
+    `<meta property="og:image" content="${ogImage}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    `<meta property="og:image:alt" content="${fullTitleEsc}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${fullTitleEsc}">`,
+    `<meta name="twitter:description" content="${descEsc}">`,
+    `<meta name="twitter:image" content="${ogImage}">`,
+    `<meta name="twitter:image:alt" content="${fullTitleEsc}">`,
+    '<link rel="stylesheet" href="fonts/fonts.css">',
+  ].join("\n");
 
   const parts = {
     SYMBOLS: read("symbols.svg").trimEnd(),
-    TITLE: esc(data.title),
-    SUBTITLE: esc(data.subtitle),
+    TITLE: titleEsc,
+    SUBTITLE: subEsc,
     ICON: encodeURIComponent(iconSvg),
     FONTS: "",
     STYLES: "",
@@ -1866,9 +1909,10 @@ function writeShell(dir, data, options = {}) {
     (_, k) => parts[k],
   );
   html = html
+    .replace(`<title>${titleEsc}</title>`, `<title>${fullTitleEsc}</title>`)
     .replace(
-      '<style id="atlas-fonts"></style>',
-      '<link rel="manifest" href="manifest.webmanifest">\n<link rel="stylesheet" href="fonts/fonts.css">',
+      /<link rel="icon" type="image\/svg\+xml" href="data:image\/svg\+xml,[^"]*">\n<style id="atlas-fonts"><\/style>/,
+      socialHead,
     )
     .replace("<style></style>", '<link rel="stylesheet" href="app.css">')
     .replace("<script></script>", '<script defer src="app.js"></script>');
@@ -1880,20 +1924,24 @@ function writeShell(dir, data, options = {}) {
   const shell = [
     "app.css",
     "app.js",
+    "apple-touch-icon.png",
     "data/manifest.json",
+    "favicon.ico",
+    "favicon.svg",
     "fonts/Bold.woff2",
     "fonts/SemiBoldItalic.woff2",
     "fonts/fonts.css",
+    "icon-192.png",
+    "icon-512.png",
     "icon.svg",
     "index.html",
     "manifest.webmanifest",
+    "site.webmanifest",
   ];
-  if (cmpData) shell.push("data/comparisons.json");
-  const files = [...shell, "data/search.json", ...extras];
+  const files = [...shell, "og-image.png", "data/search.json", ...extras];
   if (data.taxonomy) files.push("data/taxonomy.json");
   if (data.tours) files.push("data/tours.json");
   if (data.bible) files.push("bible.html");
-  if (data.studies) files.push("studies.html");
   for (const world of manifestWorlds) {
     files.push(world._url, world._thumbUrl);
     if (world._reliefUrl) files.push(world._reliefUrl);

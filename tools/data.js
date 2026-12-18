@@ -39,8 +39,8 @@ function library(options = {}, corpus) {
     const sheet = worlds.find(w => w.id === (selected.atlas || selected.sheet));
     worlds = sheet ? worlds.filter(w => w.title === sheet.title) : [];
   }
-  const companions = full ? { bible: true, studies: true, taxonomy: true, tours: true }
-    : selected?.bible ? { bible: true, comparisons: false } : {};
+  const companions = full ? { bible: true, taxonomy: true, tours: true }
+    : selected?.bible ? { bible: true } : {};
   const offered = works && (full || selected) &&
     curate({ subjects: works.subjects, entries: selected ? [selected] : works.entries }, worlds, companions);
   const reliefTier = options.vectorOnly ? "none" : (options.reliefTier ?? options.tier);

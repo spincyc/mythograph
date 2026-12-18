@@ -16,7 +16,7 @@ RENDER := $(wildcard atlas/render/*.js) atlas/cartography.js atlas/journeys.js
 JS := $(RENDER) $(wildcard atlas/canvas/*.js atlas/reader/*.js)
 CSS := $(wildcard atlas/*.css atlas/reader/*.css)
 COMPILER := $(ENGINE) atlas/render/base.js atlas/render/timeline-layout.js tools/inventory.js data/selection-identity.json
-BUILDER := tools/emit.js tools/build.js tools/data.js tools/library.js tools/volume-plates.js tools/bible.js tools/studies.js tools/passage.js
+BUILDER := tools/emit.js tools/build.js tools/data.js tools/library.js tools/catalog-meta.js tools/web-artifacts.py tools/bible.js data/publication-dates.json
 REGISTER := $(wildcard data/*.json data/works/*.json data/figures/*.json data/plates/*.json data/bible/*.json \
   docs/*.html studies/*/* atlas/bible/* assets/plates/* research/volume-review/*.json)
 FONTS := $(wildcard assets/*.woff2) assets/OFL.txt
@@ -36,12 +36,12 @@ THUMBS := $(SHEETS:%=$(SITE)/thumbs/%.svg.json)
 JSONS := $(SHEETS:%=$(SITE)/data/%.json)
 TERRAIN := $(LAND_SHEETS:%=$(SITE)/relief/%.webp) $(LAND_SHEETS:%=$(SITE)/relief-hd/%.webp)
 STATE := $(BUILD)/$(SITE)/site.json
-INDEXES := $(addprefix $(SITE)/data/,manifest.json search.json links.json comparisons.json taxonomy.json tours.json) \
-  $(SITE)/bible.html $(SITE)/studies.html $(STATE)
+INDEXES := $(addprefix $(SITE)/data/,manifest.json search.json links.json taxonomy.json tours.json) \
+  $(SITE)/bible.html $(STATE)
 ifneq ($(wildcard $(STATE)),)
 INDEXES += $(addprefix $(SITE)/,$(shell $(NODE) -p 'JSON.parse(require("fs").readFileSync("$(STATE)")).extras.join(" ")'))
 endif
-SHELL_FILES := $(addprefix $(SITE)/,index.html sw.js app.js app.css icon.svg manifest.webmanifest)
+SHELL_FILES := $(addprefix $(SITE)/,index.html sw.js app.js app.css icon.svg favicon.svg favicon.ico apple-touch-icon.png icon-192.png icon-512.png og-image.png site.webmanifest manifest.webmanifest)
 FONT_FILES := $(SITE)/fonts/fonts.css $(patsubst assets/%,$(SITE)/fonts/%,$(FONTS))
 RASTER := tools/relief.py requirements-terrain.txt engine/relief.js
 CHECKS := $(SHEETS:%=$(BUILD)/checks/%.ok)

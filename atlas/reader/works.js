@@ -113,19 +113,13 @@
   }
 
   // Follow a plate, or a search result, from where it points.
-  function openEntry(entry, hash = "", options = {}) {
+  function openEntry(entry) {
     if (entry.kind === "bible") return MR.openBible("GEN", "11:31", "abraham");
-    if (entry.kind === "study" && !entry.works) return MR.openStudies(entry.id);
-    if (entry.kind === "study") return openStudy(entry, { ...options, at: MR.parseHashRoute(hash).params.at });
-    const { worldId, params } = MR.parseHashRoute(hash), id = worldId.replace(/^work\//, "");
-    return openFigure(entry, entry.works.some(w => w[0] === id) ? id : entry.works[0][0], { params, ...options });
   }
 
   // Addresses from before this library named any work in the register. Each
   // becomes the address of what it opens, so Back cannot return to it.
   async function openWork(id, params) {
-    const drawn = entryFor("figure", id);
-    if (drawn) return openFigure(drawn, id, { fromHash: true, params });
     let data;
     try {
       data = await links();
@@ -139,11 +133,6 @@
     if (link.bible && MR.openBible) {
       settle();
       return MR.openBible(link.bible);
-    }
-    const reading = entryFor("study", id);
-    if (reading) {
-      settle("#study/" + reading.id + (reading.works.length > 1 ? "?at=" + id : ""));
-      return openStudy(reading, { fromHash: true, at: id });
     }
     settle();
     const notice = $("libraryNotice");
@@ -186,28 +175,20 @@
   }
 
   function workRoute({ worldId, params }) {
-    if ($("bibleDialog").open) $("bibleDialog").close();
-    const [, kind, id] = /^(work|study)\/(.+)$/.exec(worldId) || [];
+    if ($("bibleDialog")?.open) $("bibleDialog").close();
+    const [, kind, id] = /^(work)\/(.+)$/.exec(worldId) || [];
     const home = ["", "library", "works", "atlases"].includes(worldId);
     if (!kind && !home) return void closeReader();
-    if ($("compareDialog").open) $("compareDialog").close();
-    if (kind !== "work" || !entryFor("figure", id)) closeReader();
-    if ($("library").hidden && !(kind === "work" && !entryFor("figure", id))) MR.library({ keepAddress: true });
+    closeReader();
+    if ($("library").hidden && !kind) MR.library({ keepAddress: true });
     if (home) {
       // "#works" and "#atlases" are the two halves of an earlier library.
       MR.showEntries(worldId === "works" ? { q: params.q } : params);
-      const here = MR.libraryAddress();
-      MR.updateUrlHash(here.worldId, { replace: true, params: here.params });
+      MR.replaceHashRaw(MR.formatLibraryHash(MR.libraryState()));
       MR.returnToEntry();
       return Promise.resolve();
     }
-    if (kind === "work") return openWork(id, params);
-    const entry = MR.libraryEntries().find(e => e.kind === "study" && e.id === id);
-    if (entry?.works) return openStudy(entry, { fromHash: true, at: params.at });
-    history.replaceState(history.state, "", location.pathname + location.search);
-    if (entry) return Promise.resolve(MR.openStudies(id));
-    MR.showToast("Unknown study. Choose one in the library.");
-    return Promise.resolve();
+    return openWork(id, params);
   }
 
   MR.bindWorks = () => {

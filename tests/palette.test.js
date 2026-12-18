@@ -76,7 +76,7 @@ test("group by first-ranked hit and follow the visible order with the keyboard",
   index.d = ["Journeys"];
   const hits = await lookup("shore");
   const sections = Array.from(matches.innerHTML.matchAll(/<h4[^>]*>(.*?)<\/h4>/g), m => m[1]);
-  assert.deepEqual(sections, ["Places", "People &amp; Groups", "Works", "Comparisons", "Tours"]);
+  assert.deepEqual(sections, ["Places", "People &amp; Groups", "Works", "Tours"]);
   const buttons = Array.from(matches.innerHTML.matchAll(/data-hit="(\d+)"/g), ([, hit]) => ({
     ...control(), id: "result-" + hit, dataset: { hit },
   }));

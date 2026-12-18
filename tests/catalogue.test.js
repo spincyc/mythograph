@@ -14,12 +14,13 @@ test("the opening page counts live collections and supplies a reading question f
   assert.equal(catalogue.works, entries.length);
   assert.equal(catalogue.tours, require("../data/tours.json").tours.length);
   assert.equal(catalogue.themes, require("../data/taxonomy.json").collections.length);
-  assert.equal(catalogue.comparisons, require("../data/comparisons.json").atlases.length);
+  assert.equal(catalogue.comparisons, undefined);
   assert.deepEqual(new Set(Object.keys(catalogue.questions)), new Set(worlds.map(w => w.title)));
+  assert.deepEqual(offered.entries.map(e => e.kind), ["bible"]);
   for (const e of offered.entries) assert.ok(e.question, e.id);
-  for (const title of ["The Wire", "War and Peace"]) {
-    const feature = offered.entries.find(e => e.title === title);
-    assert.equal(feature.question, entries.find(w => w.id === feature.works[0][0]).question);
+  for (const title of worlds.map(w => w.title)) {
+    const m = catalogue.meta[title];
+    assert.ok(m && Number.isInteger(m.year) && m.genre && m.authorGroup && m.authorSort, title);
   }
   assert.match(catalogue.questions.Piranesi, /pages.*House/i);
   assert.equal(catalogue.questions.Piranesi, entries.find(w => w.id === "piranesi").question);
@@ -36,7 +37,7 @@ test("the on-demand list retains each work and question without shipping researc
     assert.equal(record.question, work.question);
     assert.equal(record.sheet, work.atlas || work.sheet);
     assert.ok(record.author && record.category);
-    assert.ok(Object.keys(record).every(k => ["id", "title", "question", "author", "category", "sheet"].includes(k)));
+    assert.ok(Object.keys(record).every(k => ["id", "title", "question", "author", "category", "sheet", "year", "circa", "yearLabel", "genre", "authorGroup", "authorSort"].includes(k)));
     if (works[record.id]?.notes) assert.equal(record.sheet, undefined);
   }
   const selected = curate({ ...source, entries: [entries[0]] }, worlds);
@@ -47,7 +48,7 @@ test("the on-demand list retains each work and question without shipping researc
 test("collection prompts travel with every companion title while individual works keep their own questions", () => {
   const prompts = require("../data/questions.json");
   assert.deepEqual(new Set(Object.keys(prompts)), new Set(entries.map(w => w.group)));
-  for (const id of ["bible", "mahabharata"]) assert.equal(offered.entries.find(e => e.id === id).question, prompts[id]);
+  assert.equal(offered.entries.find(e => e.id === "bible").question, prompts.bible);
   assert.match(prompts["editorial-and-screen"], /Kay.*\?$/);
   const { companions, collections } = require("../data/taxonomy.json");
   for (const { id } of [...collections, ...companions]) assert.match(prompts[id], /\?$/, id);

@@ -1882,49 +1882,9 @@
     return params;
   }
 
-  let copyLinkTimer = 0;
   function copyDynamicLink() {
     if (!MR.data) return;
-    const params = syncDynamicUrlHash();
-    const hash = MR.formatHashRoute(MR.data.id, params);
-    const base = typeof location !== "undefined" ? location.href.split("#")[0] : "";
-    const fullUrl = base + hash;
-
-    const showCopied = () => {
-      const btn = $("dynLink");
-      if (!btn) return;
-      if (copyLinkTimer) clearTimeout(copyLinkTimer);
-      btn.textContent = "Copied";
-      btn.classList.add("is-copied");
-      copyLinkTimer = setTimeout(() => {
-        copyLinkTimer = 0;
-        btn.textContent = "Link";
-        btn.classList.remove("is-copied");
-      }, 1600);
-    };
-
-    const fallbackCopy = () => {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = fullUrl;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showCopied();
-      } catch {
-        MR.showToast("Link ready in address bar.", 2400);
-      }
-    };
-
-    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(fullUrl).then(showCopied, fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
+    MR.copyShareLink($("dynLink"));
   }
 
   function resolvePreset(ctrl, name) {

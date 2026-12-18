@@ -74,18 +74,18 @@ async function open(id, figures) {
 }
 
 test("the reader prints an unlinked source as plain text and still links the others", async () => {
-  const figures = structuredClone(offered.figures);
-  const printed = "The Wire, S03E11 (HBO, 2004), as broadcast";
-  for (const { aid } of figures["the-wire"].figures) aid.sources[2] = [printed];
-  const { reader, html } = await open("the-wire-season-3", figures);
-  assert.match(html[1], /<li>The Wire, S03E11 \(HBO, 2004\), as broadcast<\/li>/);
-  assert.ok(html[2].includes(printed), "the selected entry cites the printed source");
-  for (const part of html) {
-    assert.doesNotMatch(part, /href="(?!https?:|#)|undefined/);
-    assert.doesNotMatch(part, /<a [^>]*>[^<]*as broadcast/);
-  }
-  assert.match(html[2], /<a href="https:[^"]*"[^>]*>[^<]* ↗<\/a>/);
-
+  const context = vm.createContext({
+    Cartography: { esc: require("../atlas/render/base").esc },
+    AtlasLabels: {},
+    AtlasCanvas: {},
+    Journeys: {},
+    URL,
+    URLSearchParams,
+    document: { getElementById: () => null },
+  });
+  vm.runInContext(fs.readFileSync(path.join(root, "atlas/reader/state.js"), "utf8"), context);
+  const reader = context._MR;
+  reader.atlasData = { title: "" };
   const sheet = worlds.find(w => w.id === "dark-timeline").geography.sources;
   const n = sheet.findIndex(s => !/^https?:/.test(s));
   assert.equal(reader.link(sheet[n], n), `<p class="unlinked">${n + 1}. ${sheet[n]}</p>`);

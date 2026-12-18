@@ -300,7 +300,7 @@
         if (places.length < 2 && (hit.type === "Landmark" || hit.type === "Region")) places.push(hit);
         if (!scopeTitle && works.length >= 3 && people.length >= 2 && places.length >= 2) break;
       }
-      MR.searchMatches = scopeTitle ? works : [...works, ...people, ...places, ...tours.slice(0, 2), ...comparisons.slice(0, 2)];
+      MR.searchMatches = scopeTitle ? works : [...works, ...people, ...places, ...tours.slice(0, 2)];
     } else {
       // O(N) 6-tier score bucketing (exact, prefix, substring × non-visit/visit) — zero O(M log M) sort!
       const identities = [];
@@ -402,68 +402,7 @@
       else MR.searchMatches.push(...bible);
     }
 
-    if (q && Array.isArray(MR.atlasData.studies)) {
-      const scopeFold = scopeTitle ? fold(scopeTitle) : "";
-      const topStudies = [];
-      const relatedStudies = [];
-      const rankedStudies = [];
-      for (let order = 0; order < MR.atlasData.studies.length; order++) {
-        const [studyId, title, work, question] = MR.atlasData.studies[order];
-        const fw = fold(work);
-        if (scopeFold && fw !== scopeFold) continue;
-        const ft = fold(title);
-        const fi = fold(studyId);
-        const fq = fold(question);
-        let tier = 9;
-        if (ft === q || fi === q) tier = 0;
-        else if (ft.startsWith(q) || fw === q) tier = 1;
-        else if (q.length > 1 && (ft.includes(q) || fw.startsWith(q) || fi.startsWith(q))) tier = 2;
-        else if (q.length > 1 && (fw.includes(q) || fq.includes(q))) tier = 3;
-        else if (q.length === 1 && fw.startsWith(q)) tier = 2;
-        if (tier === 9) continue;
-        rankedStudies.push({
-          tier,
-          order,
-          promote: ft === q || ft.startsWith(q) || fi === q,
-          hit: { type: "Study", studyId, label: title, item: { name: work } },
-        });
-      }
-      rankedStudies.sort((a, b) => a.tier - b.tier || a.order - b.order);
-      for (const s of rankedStudies) {
-        if (s.promote) topStudies.push(s.hit);
-        else relatedStudies.push(s.hit);
-      }
-      if (!scopeTitle && q.length >= 3 && ["visual studies", "studies"].some((s) => s.startsWith(q))) {
-        topStudies.unshift({
-          type: "Study",
-          studyId: "",
-          label: "Visual studies",
-          item: { name: `${MR.atlasData.studies.length} essays` },
-        });
-      }
-      if (topStudies.length) MR.searchMatches.unshift(...topStudies);
-      if (relatedStudies.length) {
-        const insertAt = Math.min(MR.searchMatches.length, 6);
-        MR.searchMatches.splice(insertAt, 0, ...relatedStudies);
-      }
-    }
-    if (!scopeTitle && q.length > 1 && comparisons.length) {
-      // Keep exact names ahead of related lenses, even for broad domains such as "Time".
-      const exact = [], related = [], questions = [];
-      for (const hit of comparisons) {
-        if (hit.term === q) exact.push(hit);
-        else if (hit.term.includes(q) || hit.slug === q || hit.domain.includes(q)) related.push(hit);
-        else if (q.length >= 3 && hit.question.includes(q)) questions.push(hit);
-      }
-      MR.searchMatches.splice(6, 0, ...related);
-      MR.searchMatches.unshift(...exact);
-      MR.searchMatches.push(...questions);
-    }
-    if (!scopeTitle && q.length > 1 && MR.entryMatches) {
-      const { exact, related } = MR.entryMatches(q);
-      MR.searchMatches.splice(6, 0, ...related);
-      MR.searchMatches.splice(MR.searchMatches[0]?.type === "Person" ? 1 : 0, 0, ...exact);
-    }
+
     if (!scopeTitle && q.length > 1 && tours.length) {
       const exact = [], related = [];
       for (const hit of tours) {

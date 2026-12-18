@@ -1,4 +1,4 @@
-"""Exercise the library, its figures and studies, and earlier work addresses in both full builds."""
+"""Exercise the redesigned landing page, editorial metadata, short deep links, and earlier work addresses in both full builds."""
 import argparse
 import json
 from pathlib import Path
@@ -34,11 +34,11 @@ def check(browser, source, width):
         page.set_default_timeout(12000)
         base = "http://mythograph.test/index.html" if site else source.as_uri()
         get = page.locator
-        query, entries, reader = get("#catalogFilter"), get("#shelves .holding"), get("#workReader")
+        query, entries = get("#catalogFilter"), get("#shelves .holding")
         status, notice = get("#catalogMatchCount"), get("#libraryNotice")
 
         def fits():
-            panes = get("html, #library, #libraryBar, #shelves, #workReader, #workArticle, #volumePlates")
+            panes = get("html, #library, #libraryBar, #shelves")
             clipped = panes.evaluate_all(
                 """els => els.filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1)
                     .map(e => [e.id || e.tagName, e.clientWidth, e.scrollWidth])"""
@@ -65,34 +65,34 @@ def check(browser, source, width):
         def fragment():
             return unquote(urlsplit(page.url).fragment)
 
-        def all_batches(total):
+        def all_batches(total, step=48):
             more = get("#catalogMore")
-            expect(entries).to_have_count(min(48, total))
-            for start in range(48, total, 36):
+            expect(entries).to_have_count(min(step, total))
+            for start in range(step, total, step):
                 more.evaluate("button => button.click()")
-                expect(entries).to_have_count(min(start + 36, total))
+                expect(entries).to_have_count(min(start + step, total))
             expect(more).to_be_hidden()
 
-        # The library is one list. Everything in it has a picture of its own.
+        # Landing page opens clean with exact banner copy and zero retired features.
         page.goto(base)
         expect(entries.first).to_be_visible()
-        library = page.evaluate("""() => _MR.libraryEntries().map(e => ({id: e.id, title: e.title, kinds: [...e.kinds],
-            shelf: e.category, sheets: (e.sheets || []).length, works: e.works}))""")
+        expect(get(".banner-copy h1")).to_have_text("An atlas of imaged worlds")
+        expect(get("#featured")).to_have_count(0)
+        expect(get("#openCompare")).to_have_count(0)
+        expect(get("#openVisualStudies")).to_have_count(0)
+        library = page.evaluate("""() => _MR.libraryEntries().map(e => ({
+            id: e.id, title: e.title, author: e.authorGroup, genre: e.genre,
+            year: e.year, kinds: [...e.kinds], sheets: (e.sheets || []).length
+        }))""")
         expect(entries).to_have_count(48)
-        assert len(library) == len({e["title"] + str(e["sheets"] > 0) + e["kinds"][0] for e in library})
-        for gone in ("All works", "Reading list"):
-            expect(get("#library")).not_to_contain_text(gone)
-        kinds = {k for e in library[:6] for k in e["kinds"]}
-        assert {"map", "figure", "study", "bible"} <= kinds, "the first plates show each kind"
+        assert not any(k in {"figure", "study"} for e in library for k in e["kinds"]), "retired kinds must not appear"
         if site:
-            # Only plates near the window load, and the index of old addresses waits.
             page.wait_for_load_state("networkidle")
             plates = [p for p in fetched if p.startswith("/thumbs/")]
             assert 4 <= len(plates) < len(library) / 2, plates
             data = [p for p in fetched if p.startswith("/data/")]
             assert set(data) <= {"/data/manifest.json"}, data
             for image in get("#shelves img").all()[:4]:
-                # A phone's fourth plate can be outside the lazy-load margin.
                 image.scroll_into_view_if_needed()
                 if image.get_attribute("data-plate"):
                     expect(image).to_have_attribute("src", re.compile(r"^blob:"))
@@ -103,27 +103,24 @@ def check(browser, source, width):
                 return seen.length && seen.every(c => c.width > 150 && c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3]);
             }""")
         fits()
-        expect(get(".ways button span")).to_have_text(["14", "40", "58", "12", "73"])
-        for title, address in [("The Wire", "the-wire-season-1"), ("War and Peace", "war-and-peace"), ("Piranesi", "piranesi")]:
-            get("#featureChoice button").filter(has_text=title).click()
-            expect(get("#featureLink")).to_have_attribute("href", "#work/" + address)
-            expect(get("#featureLink")).to_contain_text("?")
+        expect(get(".library-nav .nav-count")).to_have_text(["14", "58", "73"])
         expect(get("#shelves .holding-parts")).to_have_count(48)
         expect(get("#shelves .holding-question")).to_have_count(48)
+
+        # Pagination and Back focus restoration.
         get("#catalogMore").evaluate("button => button.scrollIntoView()")
-        expect(entries).to_have_count(84)
+        expect(entries).to_have_count(96)
         later = entries.nth(64).locator("a").first
         later.click()
         expect(get("main")).to_be_visible()
         page.go_back()
         expect(later).to_be_focused()
         expect(later).to_be_in_viewport()
-        get("#openVisualStudies").click()
-        expect(entries).to_have_count(12)
-        get("#catalogReset").click()
+
+        # Scope toggle to all 694 works & research-only notice.
         get("#catalogScope [data-scope=all]").click()
         expect(get("#shelves [data-work]").first).to_be_visible()
-        assert fragment() == "library?scope=all"
+        assert fragment() == "/all"
         query.fill("radio and screen credits")
         expect(entries).to_have_count(1)
         expect(entries.locator("a")).to_have_attribute("href", "#work/kay-editorial-radio-and-screen-credits")
@@ -133,59 +130,45 @@ def check(browser, source, width):
         expect(notice).to_be_in_viewport()
         notice.locator("button").click()
         get("#catalogReset").click()
-        get("#viewMode [data-mode=index]").click()
-        all_batches(694)
-        assert len(set(entries.evaluate_all("els => els.map(e => e.dataset.work)"))) == 694
-        get("#viewMode [data-mode=subject]").click()
-        expect(get(".shelf h2").first).to_have_css("position", "sticky")
-        fits()
-        get("#catalogScope [data-scope=library]").click()
-        get("#viewMode [data-mode=plates]").click()
+        assert fragment() == ""
 
-        # Kinds, shelves and words narrow the same list and stay in the address.
-        names = get("#shelves strong")
-        for button in get("#kinds button:not([hidden])").all()[1:]:
-            kind = button.get_attribute("data-kind")
-            button.click()
-            count = sum(kind in e["kinds"] for e in library)
-            assert count
-            all_batches(count)
-            expect(button).to_have_attribute("aria-pressed", "true")
-            expect(status).to_have_text(f"{count} of {len(library)}")
-            assert fragment() == "library?kind=" + kind
-        # A family tree among several figures of one work opens at the tree.
-        get('#kinds [data-kind="tree"]').click()
-        tree = get('#shelves > li:has(strong:text-is("The Mahābhārata"))')
-        expect(tree.locator(".holding-kind")).to_have_text("Figure · House of Kuru")
-        tree.locator("a").first.click()
-        expect(get('#volumePlates [data-layer="house"]')).to_have_attribute("aria-pressed", "true")
-        get("#workClose").click()
-        expect(tree.locator("a").first).to_be_focused()
-        assert fragment() == "library?kind=tree"
-        get('#kinds [data-kind="map"]').click()
-        get("#categories").select_option("Fantasy")
-        count = sum("map" in e["kinds"] and e["shelf"] == "Fantasy" for e in library)
-        all_batches(count)
-        query.fill("tolkien")
-        expect(names).to_have_text(["The Lord of the Rings"])
-        assert fragment() == "library?kind=map&shelf=Fantasy&q=tolkien"
+        # Grouping by Author, Era (with earliest BCE sort), Genre, and dense List view + short deep links.
+        get("#groupBy").select_option("author")
+        assert fragment() == "/by/author"
+        expect(get("#jumpBar button").first).to_have_text("A")
+        expect(get(".shelf-head").first).to_have_css("position", "sticky")
         fits()
-        visit("#" + fragment())
+
+        get("#groupBy").select_option("date")
+        get("#sortBy").select_option("date-asc")
+        assert fragment() == "/by/date/sort/date-asc"
+        expect(get("#shelves strong").first).to_contain_text("Gilgamish")
+
+        get("#groupBy").select_option("genre")
+        get("#categories").select_option("Fantasy")
+        get('#kinds [data-kind="map"]').click()
+        query.fill("tolkien")
+        names = get("#shelves strong")
+        expect(names).to_have_text(["The Lord of the Rings"])
+        deep = fragment()
+        assert deep == "/by/genre/sort/date-asc/genre/fantasy/kind/map/q/tolkien", deep
+        fits()
+        visit("#" + deep)
         expect(names).to_have_text(["The Lord of the Rings"])
         expect(query).to_have_value("tolkien")
+        expect(get("#groupBy")).to_have_value("genre")
+        expect(get("#sortBy")).to_have_value("date-asc")
+
+        # Empty-match state, Reset filters, and deeper global search handoff.
         query.fill("no such book")
         expect(status).to_have_text("Nothing in the library matches.")
         get("#catalogReset").click()
         expect(entries).to_have_count(48)
         expect(query).to_be_focused()
         assert fragment() == ""
-        # A region of a map, a part of a series and a person's work are all ways in.
         for words, title in (("Mordor", "The Lord of the Rings"), ("wire season 3", "The Wire"), ("Kate Chopin", "The Story of an Hour")):
             query.fill(words)
             expect(names.first).to_have_text(title)
-        query.fill("radio and screen credits")
-        expect(entries).to_have_count(0)
-        # A name from inside a sheet carries over to the search.
         query.fill("Barad-dûr")
         expect(entries).to_have_count(0)
         fits()
@@ -195,156 +178,18 @@ def check(browser, source, width):
         get("#finder .close").click()
         get("#catalogReset").click()
 
-        # The index lists the same entries by title.
-        get('#viewMode [data-mode="index"]').click()
-        all_batches(len(library))
+        # Dense list view loads all collections cleanly in title order.
+        get('#viewMode [data-mode="list"]').click()
+        assert fragment() == "/view/list"
+        all_batches(len(library), step=80)
         listed = [re.sub(r"^(The|An?) ", "", t) for t in names.all_text_contents()]
         titles = [re.sub(r"^(The|An?) ", "", e["title"]) for e in library]
         ordered = page.evaluate("""titles => titles.sort(
             new Intl.Collator("en", {numeric: true, sensitivity: "base"}).compare)""", titles)
-        assert listed == ordered, (listed[:8], ordered[:8])
-        assert listed.index("Adventurous Simplicissimus") < listed.index("Ægypt Cycle") < listed.index("Aeneid")
-        fits()
-        visit("#library?view=index")
-        expect(get('#viewMode [data-mode="index"]')).to_have_attribute("aria-pressed", "true")
-        get('#viewMode [data-mode="plates"]').click()
+        assert listed == ordered
+        get('#viewMode [data-mode="grid"]').click()
 
-        # The keyboard opens a figure, moves in it, and returns to the same plate.
-        get('#kinds [data-kind="figure"]').click()
-        wire = get('#shelves > li:has(strong:text-is("The Wire")) > a')
-        get("#viewMode button").last.focus()
-        for _ in range(20):
-            page.keyboard.press("Tab")
-            if wire.evaluate("a => a === document.activeElement"):
-                break
-        expect(wire).to_be_focused()
-        assert wire.evaluate("a => getComputedStyle(a).outlineStyle !== 'none' && parseFloat(getComputedStyle(a).outlineWidth) > 1")
-        page.keyboard.press("Enter")
-        expect(get("#workTitle")).to_contain_text("The Wire")
-        page.keyboard.press("Escape")
-        expect(reader).to_be_hidden()
-        expect(wire).to_be_focused()
-        assert fragment() == "library?kind=figure"
-        # Two quick clicks on Back close the figure once and stay on the site.
-        wire.click()
-        expect(reader).to_be_visible()
-        get("#workClose").evaluate("b => { b.click(); b.click(); }")
-        expect(reader).to_be_hidden()
-        page.wait_for_timeout(300)
-        assert fragment() == "library?kind=figure"
-        get("#catalogReset").click()
-
-        # Every figure: its parts, its views, and a first selection with sources.
-        for entry in [e for e in library if "figure" in e["kinds"]]:
-            for work, _ in entry["works"]:
-                visit("#work/" + work)
-                expect(reader).to_be_visible()
-                tabs = get("#volumePlates [data-layer]")
-                for i in range(max(1, tabs.count())):
-                    if tabs.count():
-                        tabs.nth(i).click()
-                        expect(tabs.nth(i)).to_have_attribute("aria-pressed", "true")
-                    expect(get('#volumeFigure svg [tabindex="0"]')).to_have_count(1)
-                    expect(get("#volumeDetail .volume-cites a").first).to_be_visible()
-                    if get("#volumeNext").is_disabled():
-                        continue
-                    before = get("#volumeDetail").inner_text()
-                    get("#volumeNext").click()
-                    expect(get("#volumeDetail")).not_to_have_text(before)
-                    assert re.fullmatch(r"work/" + work + r"\?view=[a-z-]+&point=[a-z0-9-]+", fragment()), fragment()
-                    fits()
-                if len(entry["works"]) > 1:
-                    expect(get(".work-parts a")).to_have_count(len(entry["works"]))
-                    expect(get(".work-parts [aria-current]")).to_have_attribute("href", "#work/" + work)
-
-        visit("#work/the-wire-season-5")
-        expect(get("#volumeDetail h2")).to_have_text("Proposition Joe")
-        expect(get("#volumeFigure")).to_contain_text("Season 5 enlarged")
-        expect(get("#volumeFigure [data-point] text")).to_have_count(33)
-        get("#volumeSearch").fill("Daniels commissioner S5E10")
-        get("#volumeSearch").press("Enter")
-        expect(get("#volumeDetail")).to_contain_text("in the same episode")
-        get(".volume-related button").filter(has_text="Next · Stan Valchek").click()
-        expect(get("#volumeDetail h2")).to_have_text("Stan Valchek")
-        shared = fragment()
-        get("#volumeFigure [data-point='0']").click()
-        expect(get("#volumeDetail h2")).to_have_text("Clarence Royce")
-        visit("#" + shared)
-        expect(get("#volumeDetail h2")).to_have_text("Stan Valchek")
-        get(".work-parts a").first.click()
-        expect(get("#workTitle")).to_have_text("The Wire · Season 1")
-        assert fragment() == "work/the-wire-season-1"
-        get("#workClose").click()
-        expect(reader).to_be_hidden()
-
-        visit("#work/war-and-peace")
-        get("#volumeSearch").fill("Andrew falls at Austerlitz")
-        get("#volumeSearch").press("Enter")
-        expect(get("#volumeFigure [tabindex='0']")).to_be_in_viewport()
-        get(".volume-related button").filter(has_text="Carried by Kutuzov’s letter").click()
-        expect(get("#volumeDetail h2")).to_have_text("Andrew is given up for dead")
-        assert re.fullmatch(r"work/war-and-peace\?view=lives&point=[a-z0-9-]+", fragment()), fragment()
-        # An address for a view that is gone still opens the figure.
-        visit("#work/war-and-peace?view=timeline&point=abc123")
-        expect(get("#volumeDetail h2")).to_be_visible()
-
-        # Every study opens at its own place, also from a work it covers.
-        plate = page.frame_locator("#workPlate")
-        for entry in [e for e in library if "study" in e["kinds"] and e["works"]]:
-            for work, _, *section in entry["works"]:
-                visit("#work/" + work)
-                page.wait_for_function("() => !/^#work/.test(location.hash)")
-                address = "study/" + entry["id"] + ("?at=" + work if section else "")
-                if not fragment().startswith("study/"):
-                    # A sheet or Bible book takes precedence. Keep the study accessible.
-                    if work == "bible-act":
-                        bible = page if site else page.frame_locator("#bibleDialog iframe")
-                        expect(bible.locator("#reference")).to_contain_text("Acts 1:1", timeout=20000)
-                    else:
-                        expect(get("main")).to_be_visible()
-                    visit("#" + address)
-                expect(plate.locator("h1")).to_be_visible()
-                assert fragment() == address, fragment()
-                get("#workPlateClose").click()
-                expect(get("#workPlateDialog")).to_be_hidden()
-                assert fragment() == ""
-        visit("#study/natural-histories?at=annals-tacitus")
-        expect(plate.locator("#species")).to_be_in_viewport()
-        visit("")
-        query.fill("Hamlet")
-        # The play has both a cutaway and a separate close reading.
-        study = get('#shelves a[href="#study/hamlet"]')
-        expect(get('#shelves a[href$="#elsinore"]')).to_be_visible()
-        study.click()
-        expect(plate.locator("tbody button").first).to_be_visible()
-        assert fragment() == "study/hamlet"
-        page.go_back()
-        expect(get("#workPlateDialog")).to_be_hidden()
-        assert fragment() == "library?q=Hamlet"
-        expect(study).to_be_focused()
-
-        # Search finds figures and studies, and offers nothing that is not there.
-        page.keyboard.press("Control+k")
-        get("#query").fill("Hamlet")
-        hit = get("#matches [data-hit]").filter(has=get(".hit-kind").filter(has_text="Study")).first
-        hit.click()
-        expect(get("#workPlateTitle")).to_contain_text("Hamlet")
-        get("#workPlateClose").click()
-        expect(get("#workPlateDialog")).to_be_hidden()
-        if not get("#query").is_visible():
-            page.keyboard.press("Control+k")
-        get("#query").fill("The Wire Season 4")
-        get("#matches [data-hit]").first.click()
-        expect(get("#workTitle")).to_have_text("The Wire · Season 4")
-        get("#workClose").click()
-        if not get("#query").is_visible():
-            page.keyboard.press("Control+k")
-        get("#query").fill("radio and screen credits")
-        page.wait_for_timeout(400)
-        expect(get("#matches .hit-kind").filter(has_text=re.compile("^(Work|Figure|Study)$"))).to_have_count(0)
-        get("#finder .close").click()
-
-        # Earlier addresses for a sheet, at its volume, visit, journey and stop.
+        # Earlier addresses for a sheet, at its volume, visit, journey, stop, and Bible book.
         visit("#work/voyage-of-the-dawn-treader")
         expect(get("#books .vol-row.selected")).to_contain_text("The Voyage of the Dawn Treader")
         assert fragment() == "narnia"
@@ -377,20 +222,17 @@ def check(browser, source, width):
         for old in ("#works?subject=stage&form=stage&page=2", "#atlases", "#works"):
             visit(old)
             expect(entries).to_have_count(48)
-            expect(reader).to_be_hidden()
             assert fragment() == "", old
-        # The same journeys work without loading the page again.
         page.evaluate("location.hash = '#work/kay-editorial-radio-and-screen-credits'")
         expect(notice).to_contain_text("Guy Gavriel Kay’s editorial, radio and screen credits")
         page.evaluate("location.hash = '#work/the-moonstone'")
         page.wait_for_function("() => _MR.data?.id === 'the-moonstone' && location.hash === '#the-moonstone'")
         page.evaluate("location.hash = '#work/hamlet'")
         page.wait_for_function("() => _MR.data?.id === 'elsinore' && location.hash === '#elsinore'")
-        page.evaluate("location.hash = '#study/hamlet'")
-        expect(plate.locator("h1")).to_be_visible()
+
         assert not errors, errors
         if site:
-            assert not [p for p in fetched if re.search(r"/data/(?:works|plates)\b|work-land", p)], fetched
+            assert not [p for p in fetched if re.search(r"/data/(?:works|plates|figures|studies|comparisons)\b|work-land", p)], fetched
 
 
 def audit(browser, standalone):
@@ -403,8 +245,8 @@ def audit(browser, standalone):
         page.wait_for_selector("#shelves a")
         totals = page.evaluate("""async () => {
             const $ = id => document.getElementById(id);
-            const { links, figures, studies } = JSON.parse($("works-data").textContent);
-            const counts = { sheet: 0, bible: 0, figure: 0, study: 0, withdrawn: 0 };
+            const { links } = JSON.parse($("works-data").textContent);
+            const counts = { sheet: 0, bible: 0, withdrawn: 0 };
             const go = async id => {
                 history.replaceState(null, "", "#work/" + id);
                 await _MR.workRoute(_MR.parseHashRoute());
@@ -422,12 +264,6 @@ def audit(browser, standalone):
                     if ($("libraryNotice").hidden || !$("libraryNotice").textContent.includes(link.title)) throw Error(id + " has no notice");
                     counts.withdrawn++;
                 }
-            }
-            for (const entry of _MR.libraryEntries()) for (const [id] of entry.works || []) {
-                if (links.works[id]) continue;
-                await go(id);
-                if (!$(entry.kind === "figure" ? "workReader" : "workPlateDialog").open) throw Error(id + " did not open");
-                counts[entry.kind]++;
             }
             return counts;
         }""")

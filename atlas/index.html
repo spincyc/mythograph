@@ -16,67 +16,89 @@
 
 <div id="library">
   <div class="library-top">
-    <div class="library-brand">
+    <a id="libraryHome" class="library-brand" href="#" aria-label="/* TITLE */ home">
       <svg aria-hidden="true"><use href="#compass"/></svg>
       <span id="libraryTitle"></span>
+    </a>
+    <nav class="library-nav" aria-label="Atlas sections">
+      <button id="openTours" class="nav-link" type="button" hidden>
+        <svg aria-hidden="true"><use href="#tour-icon"/></svg><span>Tours</span><em class="nav-count"></em>
+      </button>
+      <button id="openTaxonomy" class="nav-link" type="button" hidden>
+        <svg aria-hidden="true"><use href="#layers"/></svg><span>Themes</span><em class="nav-count"></em>
+      </button>
+      <button id="openScripture" class="nav-link" type="button" hidden>
+        <svg aria-hidden="true"><use href="#book"/></svg><span>Bible</span><em class="nav-count"></em>
+      </button>
+    </nav>
+    <div class="library-actions">
+      <button id="saveOffline" class="pill-btn offline-btn" type="button" hidden title="Cache the library for offline reading" aria-label="Save atlas offline"><svg aria-hidden="true"><use href="#download"/></svg><span>Save offline</span></button>
+      <button id="searchAll" class="pill-btn" type="button" aria-label="Search" title="Search books, people, places and verses (/ or Ctrl+K)"><svg aria-hidden="true"><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
     </div>
-    <button id="saveOffline" class="pill-btn offline-btn" type="button" hidden title="Cache the library for offline reading" aria-label="Save atlas offline"><svg aria-hidden="true"><use href="#download"/></svg><span>Save offline</span></button>
-    <button id="searchAll" class="pill-btn" type="button" aria-label="Search" title="Search books, people, places and verses (/ or Ctrl+K)"><svg aria-hidden="true"><use href="#search"/></svg><span>Search</span><kbd>/</kbd></button>
   </div>
   <div class="library-body">
     <div id="libraryNotice" role="status" hidden></div>
-    <div class="library-head">
-      <div class="library-intro">
+    <section class="library-banner" aria-label="Introduction">
+      <div class="banner-copy">
         <h1>/* SUBTITLE */</h1>
-        <p>Follow a journey, trace a family or see where two stories meet in maps, timelines and diagrams.</p>
+        <p class="banner-deck">Follow a journey, trace a lineage, or map a chronology across literature in interactive maps, family trees, timelines, and diagrams.</p>
+      </div>
+      <div class="banner-meta">
+        <p id="corpusStats" class="corpus-stats"></p>
         <p class="spoilers"><svg aria-hidden="true"><use href="#info-icon"/></svg>Readings contain spoilers for entire works.</p>
       </div>
-      <section id="featured" aria-labelledby="featureHeading" hidden>
-        <h2 id="featureHeading">Featured reading</h2>
-        <div id="featureChoice" role="group" aria-label="Choose a featured reading"></div>
-        <a id="featureLink" aria-live="polite" aria-atomic="true"></a>
-      </section>
+    </section>
+
+    <div id="libraryBar" role="search" aria-label="Browse the library">
+      <div class="bar-primary">
+        <div class="catalog-filter-wrap">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input id="catalogFilter" type="search" placeholder="Filter by title, author, genre, or place…" aria-label="Filter the library by title, author, genre, or place" autocomplete="off">
+        </div>
+        <div class="bar-controls">
+          <label class="ctrl-field">
+            <span>Group</span>
+            <select id="groupBy" aria-label="Group collections by">
+              <option value="none">None</option>
+              <option value="author">Author</option>
+              <option value="genre">Genre</option>
+              <option value="date">Era</option>
+            </select>
+          </label>
+          <label class="ctrl-field">
+            <span>Sort</span>
+            <select id="sortBy" aria-label="Sort collections by">
+              <option value="title">Title (A–Z)</option>
+              <option value="author">Author (A–Z)</option>
+              <option value="date-asc">Date (earliest)</option>
+              <option value="date-desc">Date (latest)</option>
+            </select>
+          </label>
+          <label class="ctrl-field" id="genreField">
+            <span>Genre</span>
+            <select id="categories" aria-label="Filter by genre"></select>
+          </label>
+          <div id="viewMode" class="seg-group" role="group" aria-label="Library layout">
+            <button type="button" data-mode="grid" aria-pressed="true" title="Card grid view" aria-label="Card grid view"><svg aria-hidden="true"><use href="#grid"/></svg><span>Grid</span></button>
+            <button type="button" data-mode="list" aria-pressed="false" title="Compact list view" aria-label="Compact list view"><svg aria-hidden="true"><use href="#list"/></svg><span>List</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="bar-secondary">
+        <div id="catalogScope" class="seg-group" role="group" aria-label="Works to include" hidden>
+          <button type="button" data-scope="library" aria-pressed="true">Collections</button>
+          <button type="button" data-scope="all" aria-pressed="false"></button>
+        </div>
+        <div id="kinds" role="group" aria-label="Visual form" hidden></div>
+        <button id="copyCatalogLink" class="share-btn" type="button" aria-label="Copy link to this view" title="Copy short link to current filter, grouping, and sort">
+          <svg aria-hidden="true"><use href="#link"/></svg><span>Copy link</span>
+        </button>
+      </div>
     </div>
-    <nav class="ways" aria-label="Discover readings">
-      <button id="openTours" type="button" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h9a3 3 0 1 0 0-6H7a3 3 0 1 1 0-6h9"/></svg>
-        <strong>Guided tours</strong><span></span><small>Follow a path through stories</small>
-      </button>
-      <button id="openCompare" type="button" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h8v16H2zm12 0h8v16h-8zM5 8h2m10 0h2M5 12h2m10 0h2"/></svg>
-        <strong>Compare books</strong><span></span><small>Read two works side by side</small>
-      </button>
-      <button id="openTaxonomy" type="button" hidden>
-        <svg aria-hidden="true"><use href="#layers"/></svg>
-        <strong>Themes</strong><span></span><small>Browse collections by shared traits</small>
-      </button>
-      <button id="openVisualStudies" type="button" hidden>
-        <svg aria-hidden="true"><use href="#eye"/></svg>
-        <strong>Visual studies</strong><span></span><small>Examine a passage in detail</small>
-      </button>
-      <button id="openScripture" type="button" hidden>
-        <svg aria-hidden="true"><use href="#book"/></svg>
-        <strong>Douay-Rheims Bible</strong><span></span><small>Trace journeys through the verses</small>
-      </button>
-    </nav>
-    <div id="libraryBar" role="search" aria-label="Library">
-      <div id="catalogScope" role="group" aria-label="Works to include" hidden>
-        <button type="button" data-scope="library" aria-pressed="true">In library</button>
-        <button type="button" data-scope="all" aria-pressed="false"></button>
-      </div>
-      <div class="catalog-filter-wrap">
-        <svg aria-hidden="true"><use href="#search"/></svg>
-        <input id="catalogFilter" type="search" placeholder="Title or author" aria-label="Filter the library by title or author" autocomplete="off">
-      </div>
-      <select id="categories" aria-label="Filter by shelf"></select>
-      <div id="viewMode" role="group" aria-label="Library layout">
-        <button type="button" data-mode="plates" aria-pressed="true">Plates</button>
-        <button type="button" data-mode="index" aria-pressed="false">A–Z</button>
-        <button type="button" data-mode="subject" aria-pressed="false">Subject</button>
-      </div>
-      <div id="kinds" role="group" aria-label="Kind of visual" hidden></div>
-    </div>
-    <p id="catalogStatus"><span id="catalogMatchCount" role="status"></span> <button id="catalogDeeper" type="button" hidden>Search people and places</button> <button id="catalogReset" type="button" hidden>Show everything</button></p>
+
+    <nav id="jumpBar" class="jump-bar" aria-label="Jump to section" hidden></nav>
+
+    <p id="catalogStatus"><span id="catalogMatchCount" role="status"></span> <button id="catalogDeeper" type="button" hidden>Search people and places</button> <button id="catalogReset" type="button" hidden>Reset filters</button></p>
     <ul id="shelves" class="plates"></ul>
     <button id="catalogMore" type="button" hidden>Show more</button>
   </div>
@@ -148,6 +170,9 @@
     </div>
     <button id="searchWorld" class="icon-btn" type="button" aria-label="Search this collection" title="Search (Ctrl+K or /)">
       <svg aria-hidden="true"><use href="#search"/></svg><span class="btn-label">Search</span>
+    </button>
+    <button id="shareLink" class="icon-btn" type="button" aria-label="Copy link to this view" title="Copy short shareable link to this exact view">
+      <svg aria-hidden="true"><use href="#link"/></svg><span class="btn-label">Share</span>
     </button>
     <button id="guide" class="icon-btn" type="button" aria-label="Atlas notes" title="Atlas notes & shortcuts">
       <svg aria-hidden="true"><use href="#book"/></svg><span class="btn-label">Notes</span>
@@ -363,8 +388,8 @@
   </div>
   <p id="findNote" role="status">Results may contain spoilers.</p>
   <input type="search" autocomplete="off" id="query" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="paletteList"
-    aria-label="Search works, people, groups, places, tours and comparisons" aria-describedby="findNote"
-    placeholder="Title, name or question" autofocus>
+    aria-label="Search works, people, groups, places, and tours" aria-describedby="findNote"
+    placeholder="Title, name, or place" autofocus>
   <div id="matches"></div>
   <div class="finder-keys"><kbd>↑</kbd><kbd>↓</kbd> Move <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
 </dialog>
@@ -411,17 +436,6 @@
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <div id="atlasLiveRegion" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-
-<dialog id="compareDialog" aria-labelledby="compareTitle">
-  <button class="close" type="button" aria-label="Close comparative atlases"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  <div class="cmp-head">
-    <h3 id="compareTitle">Comparative Atlases</h3>
-    <div id="compareDomains" class="cmp-domains" role="group" aria-label="Filter domain"></div>
-  </div>
-  <input id="compareQuery" type="search" autocomplete="off" aria-label="Search comparative lenses, works, and witnesses" placeholder="Search lenses, works, calendars, or passages…">
-  <div id="compareError" role="alert"></div>
-  <div id="compareBody" class="cmp-body"></div>
-</dialog>
 
 <dialog id="bibleDialog" aria-label="Douay-Rheims Bible"></dialog>
 /* DATA_TAG */

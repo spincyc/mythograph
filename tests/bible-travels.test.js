@@ -481,7 +481,7 @@ function createCatalogueSearchHarness(studies) {
   return { MR, $, sandbox, openedBible, openedStudies, runQuery, clickHit };
 }
 
-test("catalogue search validates Bible verse bounds, normalizes leading zeros, ranks Saul before Paul, and surfaces all 8 Visual Studies", async () => {
+test("catalogue search validates Bible verse bounds, normalizes leading zeros, ranks Saul before Paul, and omits retired Visual Studies", async () => {
   const companions = JSON.parse(readFileSync(path.join(__dirname, "../research/improvements/companions.json"), "utf8"));
 
   // Check chapterLengths() and bibleIndex() integrity and compact budget.
@@ -521,10 +521,7 @@ test("catalogue search validates Bible verse bounds, normalizes leading zeros, r
   const embeddedModel = JSON.parse(fullHtml.match(/id="atlas-data">([^<]+)<\/script>/)[1]);
   assert.equal(embeddedModel.bible.length, 73);
   assert.ok(Array.isArray(embeddedModel.bible[0][4]));
-  assert.ok(Array.isArray(embeddedModel.studies));
-  assert.equal(embeddedModel.studies.length, 8);
-  assert.deepEqual(embeddedModel.studies.map((s) => s[0]), companions.studies.map((s) => s.id));
-  assert.deepEqual(embeddedModel.studies.map((s) => s[1]), companions.studies.map((s) => s.title));
+  assert.equal(embeddedModel.studies, undefined);
 
   // Filtered build without studies emits no studies catalog.
   const filteredHtml = renderHTML({
@@ -591,36 +588,9 @@ test("catalogue search validates Bible verse bounds, normalizes leading zeros, r
   assert.ok(israelTracks.includes("jacob"));
   assert.ok(israelTracks.includes("exodus"));
 
-  // All 8 Visual Studies are discoverable by exact title, work, id, and question.
-  for (const [id, title, work] of embeddedModel.studies) {
-    const byTitle = await runQuery(title);
-    assert.equal(byTitle[0]?.type, "Study", title);
-    assert.equal(byTitle[0]?.studyId, id, title);
-    assert.equal(byTitle[0]?.label, title, title);
-    assert.equal(byTitle[0]?.item?.name, work, title);
-
-    const byId = await runQuery(id);
-    assert.ok(byId.some((h) => h.type === "Study" && h.studyId === id), `by id: ${id}`);
-
-    const byWork = await runQuery(work);
-    assert.ok(byWork.some((h) => h.type === "Study" && h.studyId === id), `by work: ${work}`);
-  }
-  const byQuestion = await runQuery("sentence pause");
-  assert.equal(byQuestion[0]?.type, "Study");
-  assert.equal(byQuestion[0]?.studyId, "voices");
+  // Visual Studies are no longer surfaced in catalogue search.
   const galleryHits = await runQuery("Visual studies");
-  assert.equal(galleryHits[0]?.type, "Study");
-  assert.equal(galleryHits[0]?.studyId, "");
-
-  // Clicking a Study hit invokes MR.openStudies(studyId), with clean fallback to window.location.href.
-  await runQuery("An alphabet of prayer");
-  await clickHit(0);
-  assert.deepEqual(openedStudies, ["psalms"]);
-
-  delete MR.openStudies;
-  await runQuery("Names in shadow");
-  await clickHit(0);
-  assert.equal(sandbox.window.location.href, "studies.html#names");
+  assert.equal(galleryHits.filter((h) => h.type === "Study").length, 0);
 });
 
 test("Bible reader search normalizes leading zeros while preserving manual-link recovery alerts", () => {

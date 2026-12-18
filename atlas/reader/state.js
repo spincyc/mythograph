@@ -513,17 +513,168 @@ var _MR = (() => {
     return list.filter((s) => s && s.id !== worldObj.id);
   };
 
+  const ERAS = [
+    { id: "antiquity", label: "Antiquity (Before 500 CE)", short: "Antiquity", match: (y) => y < 500 },
+    { id: "medieval", label: "Medieval (500–1499)", short: "Medieval", match: (y) => y >= 500 && y < 1500 },
+    { id: "early-modern", label: "Early Modern (1500–1799)", short: "Early Modern", match: (y) => y >= 1500 && y < 1800 },
+    { id: "19th-century", label: "19th Century (1800–1899)", short: "19th c.", match: (y) => y >= 1800 && y < 1900 },
+    { id: "1900-1949", label: "1900–1949", short: "1900–49", match: (y) => y >= 1900 && y < 1950 },
+    { id: "1950-1979", label: "1950–1979", short: "1950–79", match: (y) => y >= 1950 && y < 1980 },
+    { id: "1980-1999", label: "1980–1999", short: "1980–99", match: (y) => y >= 1980 && y < 2000 },
+    { id: "2000-2009", label: "2000–2009", short: "2000–09", match: (y) => y >= 2000 && y < 2010 },
+    { id: "2010-2019", label: "2010–2019", short: "2010–19", match: (y) => y >= 2010 && y < 2020 },
+    { id: "2020s", label: "2020s", short: "2020s", match: (y) => y >= 2020 },
+  ];
+  MR.ERAS = ERAS;
+
+  MR.formatYear = function formatYear(year, { circa = false, yearLabel = "" } = {}) {
+    if (yearLabel) return yearLabel;
+    if (!Number.isInteger(year)) return "";
+    const prefix = circa ? "c. " : "";
+    if (year < 0) return prefix + Math.abs(year) + " BCE";
+    if (year < 500) return prefix + year + " CE";
+    return prefix + year;
+  };
+
+  MR.eraOf = function eraOf(year) {
+    for (const era of ERAS) if (era.match(year)) return era;
+    return ERAS[ERAS.length - 1];
+  };
+
+  MR.genreSlug = function genreSlug(genre) {
+    return String(genre || "")
+      .toLowerCase()
+      .replace(/&/g, " ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  };
+
+  const LANDING_KEYS = new Set(["by", "sort", "genre", "kind", "view", "all", "q"]);
+  const SHORT_PARAM_TO_KEY = {
+    s: "style",
+    r: "region",
+    v: "visit",
+    i: "item",
+    e: "event",
+    n: "node",
+    m: "mode",
+    p: "proj",
+    t: "step",
+    f: "focus",
+    a: "actor",
+    l: "lens",
+    pn: "panel",
+    er: "era",
+    em: "eramode",
+    d: "dir",
+    dp: "depth",
+    ph: "phase",
+    lp: "loop",
+    lk: "links",
+    tr: "trace",
+    dm: "domain",
+    ab: "books",
+    tk: "tracks",
+    fl: "filters",
+    hp: "hops",
+    alt: "alt",
+    fm: "forms",
+    ds: "dissolve",
+    ft: "fit",
+  };
+  const KEY_TO_SHORT_PARAM = Object.fromEntries(
+    Object.entries(SHORT_PARAM_TO_KEY).map(([short, key]) => [key, short]),
+  );
+
+  function safeDecode(str) {
+    try {
+      return decodeURIComponent(str);
+    } catch {
+      return str;
+    }
+  }
+
+  function parseCamToken(raw) {
+    const m = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/.exec(String(raw || "").trim());
+    if (!m) return null;
+    const x = Number(m[1]), y = Number(m[2]), z = Number(m[3]);
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z) || z <= 0) return null;
+    return { x, y, z };
+  }
+
+  function parseLandingPath(raw) {
+    const segs = raw.split("/").filter(Boolean);
+    if (!segs.length || !LANDING_KEYS.has(segs[0])) return null;
+    const params = {};
+    for (let i = 0; i < segs.length; i++) {
+      const k = segs[i];
+      if (k === "all") {
+        params.scope = "all";
+        continue;
+      }
+      if (i + 1 >= segs.length) continue;
+      const val = safeDecode(segs[++i]);
+      if (k === "by") params.group = val;
+      else if (k === "sort") params.sort = val;
+      else if (k === "genre") params.genre = val;
+      else if (k === "kind") params.kind = val;
+      else if (k === "view") params.view = val;
+      else if (k === "q") params.q = val;
+    }
+    return { worldId: "library", params, cam: null, hasParams: Object.keys(params).length > 0 };
+  }
+
   MR.parseHashRoute = function parseHashRoute(hashStr = typeof location !== "undefined" ? location.hash : "") {
     const raw = String(hashStr || "").replace(/^#\/?/, "").trim();
-    if (!raw) return { worldId: "", params: {}, hasParams: false };
+    if (!raw) return { worldId: "", params: {}, cam: null, hasParams: false };
+
     const qIdx = raw.indexOf("?");
-    const rawId = qIdx >= 0 ? raw.slice(0, qIdx).trim() : raw;
+    let pathPart = qIdx >= 0 ? raw.slice(0, qIdx).trim() : raw;
     const rawQuery = qIdx >= 0 ? raw.slice(qIdx + 1).trim() : "";
-    let worldId = rawId;
-    try {
-      worldId = decodeURIComponent(rawId);
-    } catch {}
+
+    // Short human-readable landing page routes: #/by/author/genre/fantasy/sort/date-asc
+    if (!rawQuery) {
+      const landing = parseLandingPath(pathPart);
+      if (landing) return landing;
+    }
+
+    // Optional compact camera suffix: @x,y,z (e.g. #urth@680,410,2.4 or #urth/b0@680,410,2.4)
+    let cam = null;
+    const atIdx = pathPart.lastIndexOf("@");
+    if (atIdx > 0) {
+      const parsedCam = parseCamToken(pathPart.slice(atIdx + 1));
+      if (parsedCam) {
+        cam = parsedCam;
+        pathPart = pathPart.slice(0, atIdx);
+      }
+    }
+
     const params = {};
+    let worldId = safeDecode(pathPart);
+
+    // Compact sheet path modifiers: #<sheet-id>/b0/s:relief/r:North/i:foo
+    // Leave #work/<id>, #bible/<BOOK>/<C:V>, #study/<id>, #compare/<id> untouched.
+    if (pathPart.includes("/") && !/^(?:work|bible|study|compare)\//.test(pathPart)) {
+      const segs = pathPart.split("/");
+      worldId = safeDecode(segs[0]);
+      for (let i = 1; i < segs.length; i++) {
+        const seg = segs[i];
+        if (!seg) continue;
+        const bMatch = /^b(\d+(?:,\d+)*)$/.exec(seg);
+        if (bMatch) {
+          params.booksIdx = bMatch[1];
+          continue;
+        }
+        const colon = seg.indexOf(":");
+        if (colon > 0) {
+          const shortKey = seg.slice(0, colon);
+          const val = safeDecode(seg.slice(colon + 1));
+          const fullKey = SHORT_PARAM_TO_KEY[shortKey];
+          if (fullKey && val !== "") params[fullKey] = val;
+        }
+      }
+    }
+
     if (rawQuery) {
       if (typeof URLSearchParams !== "undefined") {
         const sp = new URLSearchParams(rawQuery);
@@ -537,29 +688,41 @@ var _MR = (() => {
           const eq = part.indexOf("=");
           const kRaw = eq >= 0 ? part.slice(0, eq) : part;
           const vRaw = eq >= 0 ? part.slice(eq + 1) : "1";
-          let k = kRaw,
-            v = vRaw;
-          try {
-            k = decodeURIComponent(kRaw.replace(/\+/g, " "));
-          } catch {}
-          try {
-            v = decodeURIComponent(vRaw.replace(/\+/g, " "));
-          } catch {}
-          k = k.trim();
+          const k = safeDecode(kRaw.replace(/\+/g, " ")).trim();
+          const v = safeDecode(vRaw.replace(/\+/g, " "));
           if (k && v !== "") params[k] = v;
         }
       }
     }
-    return { worldId, params, hasParams: Object.keys(params).length > 0 };
+
+    if (!cam && params.cam) {
+      cam = parseCamToken(params.cam);
+    }
+
+    return { worldId, params, cam, hasParams: Object.keys(params).length > 0 || Boolean(cam) };
   };
 
   MR.parseHashWorldId = function parseHashWorldId(hashStr) {
     return MR.parseHashRoute(hashStr).worldId;
   };
 
+  MR.formatLibraryHash = function formatLibraryHash(state = {}) {
+    const segs = [];
+    if (state.scope === "all") segs.push("all");
+    if (state.group && state.group !== "none") segs.push("by/" + encodeURIComponent(state.group));
+    if (state.sort && state.sort !== "title") segs.push("sort/" + encodeURIComponent(state.sort));
+    if (state.genre) segs.push("genre/" + encodeURIComponent(MR.genreSlug(state.genre)));
+    if (state.kind) segs.push("kind/" + encodeURIComponent(state.kind));
+    if (state.view && state.view !== "grid") segs.push("view/" + encodeURIComponent(state.view));
+    const q = String(state.q || "").trim();
+    if (q) segs.push("q/" + encodeURIComponent(q));
+    return segs.length ? "#/" + segs.join("/") : "";
+  };
+
   MR.formatHashRoute = function formatHashRoute(worldId, params = null) {
     const nextId = worldId ? String(worldId).trim() : "";
     if (!nextId) return "";
+    if (nextId === "library") return MR.formatLibraryHash(params || {});
     const base = "#" + encodeURIComponent(nextId);
     if (!params || typeof params !== "object") return base;
     const pairs = [];
@@ -568,6 +731,124 @@ var _MR = (() => {
       pairs.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(v)));
     }
     return pairs.length ? base + "?" + pairs.join("&") : base;
+  };
+
+  MR.formatShareHash = function formatShareHash() {
+    if (!$("library")?.hidden || !MR.data) {
+      return MR.formatLibraryHash(MR.libraryState ? MR.libraryState() : {});
+    }
+    const w = MR.data;
+    const segs = [encodeURIComponent(w.id)];
+
+    // Selected visit (if active)
+    const activeRoute = MR.routes?.[MR.activeRoute];
+    const visit = activeRoute?.visits?.[MR.current];
+    if (visit?.id) {
+      segs.push("v:" + encodeURIComponent(visit.id));
+    } else if (MR.selectedBooks?.length && w.books?.length) {
+      const idxs = MR.selectedBooks
+        .map((b) => w.books.indexOf(b))
+        .filter((i) => i >= 0)
+        .sort((a, b) => a - b);
+      if (idxs.length) segs.push("b" + idxs.join(","));
+    }
+
+    // Non-default style
+    const defaultStyle =
+      w.geography?.preferDark && w.styles?.relief ? "relief" : Object.keys(w.styles || {})[0];
+    if (MR.style && defaultStyle && MR.style !== defaultStyle) {
+      segs.push("s:" + encodeURIComponent(MR.style));
+    }
+
+    // Active region
+    if (MR.activeRegion) {
+      segs.push("r:" + encodeURIComponent(MR.activeRegion));
+    }
+
+    // Selected diagram / timeline / genealogy mark
+    const hit = !$("callout")?.hidden && MR.selectedDiagHit;
+    if (hit?.item?.id) segs.push("i:" + encodeURIComponent(hit.item.id));
+    else if (hit?.event?.id) segs.push("e:" + encodeURIComponent(hit.event.id));
+    else if (hit?.node?.id) segs.push("n:" + encodeURIComponent(hit.node.id));
+
+    // Non-default dynamic parameters
+    if (MR.isDynamicChart?.(w)) {
+      const dyn = MR.serializeDynamicParams(MR.dynamicView, w);
+      for (const [k, v] of Object.entries(dyn)) {
+        const shortKey = KEY_TO_SHORT_PARAM[k];
+        if (shortKey && v !== undefined && v !== null && v !== "") {
+          segs.push(shortKey + ":" + encodeURIComponent(String(v)));
+        }
+      }
+    }
+
+    // Camera framing when zoomed or panned away from default fit
+    const cam = MR.getCameraView?.();
+    const camSuffix = cam ? `@${cam.x},${cam.y},${cam.z}` : "";
+
+    return "#" + segs.join("/") + camSuffix;
+  };
+
+  MR.replaceHashRaw = function replaceHashRaw(nextHash) {
+    if (MR._syncingHash || typeof location === "undefined") return;
+    const targetUrl = nextHash || (location.pathname || "") + (location.search || "");
+    if ((location.hash || "") === (nextHash || "")) return;
+    try {
+      if (typeof history !== "undefined" && typeof history.replaceState === "function") {
+        history.replaceState(history.state, "", targetUrl || "#");
+        return;
+      }
+    } catch {}
+    location.hash = nextHash ? nextHash.slice(1) : "";
+  };
+
+  let shareBtnTimer = 0;
+  MR.copyShareLink = function copyShareLink(btn = null) {
+    const hash = MR.formatShareHash();
+    MR.replaceHashRaw(hash);
+    const base = typeof location !== "undefined" ? location.href.split("#")[0] : "";
+    const fullUrl = base + hash;
+
+    const confirm = () => {
+      MR.showToast("Link copied", 2200);
+      MR.a11y?.announce?.("Link copied");
+      if (!btn) return;
+      if (shareBtnTimer) clearTimeout(shareBtnTimer);
+      const labelEl = btn.querySelector("span") || btn;
+      const orig = btn.dataset.origLabel || labelEl.textContent;
+      btn.dataset.origLabel = orig;
+      labelEl.textContent = "Copied";
+      btn.classList.add("is-copied");
+      shareBtnTimer = setTimeout(() => {
+        shareBtnTimer = 0;
+        labelEl.textContent = orig;
+        btn.classList.remove("is-copied");
+      }, 1600);
+    };
+
+    const fallbackCopy = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = fullUrl;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        confirm();
+      } catch {
+        MR.showToast("Link ready in address bar.", 2400);
+      }
+    };
+
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(fullUrl).then(confirm, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+    return fullUrl;
   };
 
   MR.serializeDynamicParams = function serializeDynamicParams(dv = MR.dynamicView, w = MR.data) {
