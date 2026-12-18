@@ -20,13 +20,13 @@ Checks [1 qualify · partial](../../research/verification-v7/stephenson.md#colla
 
 **What changes when Cozzano can sense voters as readily as he can watch two broadcasts?**
 
-The January office excerpt gives the Illinois governor a picture-in-picture television. The publisher and a review describe the later polling implant. Neither establishes who selected respondents or how well they represent voters.
+The January office scene gives the Illinois governor a picture-in-picture television. Later he can sense responses from people wearing Ogle’s watches. Salvador and Ogle disagree about the effect of changing one wearer.
 
 **Records** · Link William A. and William Anthony Cozzano. Record each incoming signal by phase, medium, sender and source. Distinguish sponsors, respondents and the wider electorate.
 
-**Design** · Align two panels on Cozzano. Above, nest football and C-SPAN in one screen. Below, draw arrows from respondents through the poll and chip to the candidate. A separate bracket marks sponsorship. Filter to excerpt evidence. Keep Cozzano fixed while the campaign panel fades to its source labels.
+**Design** · Align two panels on Cozzano. Above, nest football and C-SPAN in one screen. Below, draw arrows from respondents through the poll and chip to the candidate. A separate bracket marks sponsorship. Follow the watch that comes off Chase Merriam’s arm. Compare Salvador’s objection with Ogle’s reply.
 
-**Try it** · Restoring summaries must never connect sponsors to respondent selection or label the sample as the electorate.
+**Try it** · Separate the prototype from the PIPER 100. Can either panel speak for the whole electorate?
 
 **Encounters and relationships** · In chapter one, the governor’s office photographs lead back to a heap of discarded corncobs on the prairie outside Tuscola. Trace the novel’s industrial ecology from corn syrup waste to wartime parachute fabric. The pictures supply no measure of damage to the prairie. [UMass eCampus · Interface chapter one excerpt, Cozzano family photographs](https://umass.ecampus.com/interface-novel-revised-stephenson-neal/bk/9780553383430)
 
@@ -43,9 +43,9 @@ The preview takes Banks from a school memory to a kitchen pledge to run for sher
 
 **Records** · Index scenes by chapter, participant and place. Give Desiree Dhont one identity across school and marriage. Keep candidacy distinct from office and tag each connection by source.
 
-**Design** · Frame Wapsipinicon and Nishnabotna together as Forks County. Set the gym memory beside the dated kitchen scene. Give Paris a separate panel. Dotted brackets pair the university with federal funding and Desiree with Gulf duty. Hide the synopsis to remove both brackets and the case summary while keeping the scene panels fixed.
+**Design** · Frame Wapsipinicon and Nishnabotna together as Forks County. Set the gym memory beside the dated kitchen scene. Give Paris a separate panel. Dotted brackets pair the university with federal funding and Desiree with Gulf duty. Follow Desiree’s call from Iraq and Clyde’s election result on separate lines.
 
-**Try it** · Showing every connection must leave Banks a deputy with no travel line to the Gulf.
+**Try it** · Return to the kitchen pledge after the election. Which member of the family has travelled to the Gulf?
 
 **Encounters and relationships** · In chapter two, Millikan steps outside his Paris hotel as cherry trees and early rhododendrons reach peak bloom. Mark both on his walk with flower symbols labeled early spring. One morning supports a seasonal observation without establishing species identities or annual bloom dates. [Everand ebook preview · chapter two, Millikan’s walk from the Hôtel Inter-Continental](https://www.everand.com/book/769300399/The-Cobweb-A-Novel)
 
@@ -64,7 +64,7 @@ Reviews distinguish Onghwe’s western advance from the order’s eastward missi
 
 **Design** · Set opposing arrows in separate rows above the Karakorum pond. Give the mission an open tip. Along the bank, add a branch for each source of influence Gansukh names. Step through the lesson to reveal generals, advisers and wives while the campaign stays fixed.
 
-**Try it** · The final reply must leave the mission open and show no return journey by the heirs.
+**Try it** · At the end of the garden lesson, the mission is still open. Which part of the plan depends on what the heirs might do?
 
 **Encounters and relationships** · In chapter 6 a breeze moves the tended trees east of the pond together, suggesting a formation to Gansukh. Sketch their interwoven branches beside the pond fish. His abandoned count of tree kinds cannot establish a species total or where the trees came from. [Worlds Without End · Book One, chapter 6, In the Garden · novel excerpt](https://www.worldswithoutend.com/novel.asp?id=4717)
 
@@ -77,13 +77,13 @@ Checks [4 qualify · indirect](../../research/verification-v7/stephenson.md#coll
 
 **When does Haakon learn where his captors are taking him?**
 
-The local summary stops at Haakon’s fear of another arena. Later in chapter 2 a rider gives him the name Kara-kora-hoom. Publishers Weekly places Rodrigo in Rome after Gregory IX dies, leaving delivery of the prophecy unconfirmed.
+The local summary stops at Haakon’s fear of another arena. Later in chapter 2 a rider gives him the name Kara-kora-hoom. In Rome, Rodrigo learns in chapter 13 that Gregory IX is dead. In chapter 21 Somercotes has a different errand for Ocyrhoe.
 
 **Records** · Record each sighting, fear and reported name in reading order with its witness. Link the heard name to Karakorum for lookup while preserving the chapter’s phonetic rendering.
 
 **Design** · Frame successive views through the cage bars. Put fears below each frame and the rider’s reply above the last. Separate margin notes follow Rodrigo and the Shield-Brethren bound for Karakorum. Step through the frames to reveal what Haakon learns while earlier observations remain visible.
 
-**Try it** · The final frame names the destination without showing a city gate, a reunion or a delivered prophecy.
+**Try it** · Return to the rider’s answer in chapter 2. What does Haakon know of his destination before he sees the city?
 
 **Habitats and boundaries** · Trace the view from Haakon’s cart through Polish forest, rocky ground and tall grass. After the riverside village, mark scattered pasture with sheep, goats and camels. Keep the remembered birds of Legnica off the steppe and leave biome boundaries undrawn. [Worlds Without End · chapter 2 excerpt, Boy Meets Gruel, from the cart to the rider’s reply](https://worldswithoutend.com/novel.asp?ID=4718)
 
@@ -96,7 +96,7 @@ Checks [5 qualify · indirect](../../research/verification-v7/stephenson.md#coll
 
 **What can the company still read when it rides beyond its maps?**
 
-In the opening chapter Raphael preserves Finn’s face in his journal. Farther on, Cnán reads Benjamin’s directions in tree bark. Reviews place Rodrigo in a separate Roman thread without establishing his election.
+In the opening chapter Raphael preserves Finn’s face in his journal. Farther on, Cnán reads Benjamin’s directions in tree bark. In Rome seven cardinals have voted for Rodrigo, but they cannot find him when they need him.
 
 **Records** · Link each mark to its maker, surface, witness and place in chapter order. Distinguish Finn’s companionship from sworn membership. Catalogue Seer separately within the collector’s edition.
 
@@ -115,7 +115,7 @@ Checks [6 retain · passage](../../research/verification-v7/stephenson.md#collab
 
 **What can Stokes learn from the crest before she translates a word about magic?**
 
-The excerpt places the meeting at Harvard despite a review naming Boston University. At her flat Stokes mentions four documents plus a tablet, then identifies only four objects. Lyons withholds their source.
+The excerpt places the meeting at Harvard despite a review naming Boston University. At her flat Stokes mentions four documents plus a tablet, then identifies only four objects. Lyons eventually admits the core collection came from a theft in Italy.
 
 **Records** · Within Stokes’s July 1851 London account, distinguish the narrated day from each object’s date or estimated age. Link each object to its languages and reported claims.
 
@@ -138,9 +138,9 @@ Audible gives the nickname to trucker Bucephalus Troy. Stephenson names Old Gnar
 
 **Records** · Record each name with its speaker and medium. Separate the 2018 videos from the 2021 drama and its three writers from its cast.
 
-**Design** · Set three parallel bands for our world, magical Old Gnarly and analogue Laminar. Label the latter two with approximate separations of a millennium and a century. Place Bamalot in the margin with a dotted question line to Old Gnarly. Select Bamalot to compare the synopsis and interview beside the fixed bands. Require a timecoded identification before merging names.
+**Design** · Plot the recorded sound level for each complete second of the sample. Place Troy’s account and Scurry’s answer on either side of the crash. Keep Bamalot as Troy’s term, then compare the synopsis and the creators’ description of the recorded files.
 
-**Try it** · Searching for Bamalot returns Troy’s term without adding a fourth band or confirming an alias.
+**Try it** · Find the loudest second at 03:10. Can the sound level alone tell you which account explains the crash?
 
 **Another question** · In the Enchanted Rock discussion, Stewart describes periodic showers of fictional dust. Compare how three worlds put the same material to use in spells, machinery or neither. This account of the setting gives no effects on local organisms. [GamesBeat · Sean Stewart interview on Enchanted Rock and the fictional showers](https://gamesbeat.com/neal-stephenson-co-turn-failed-magic-leap-ar-project-into-an-audible-drama/)
 

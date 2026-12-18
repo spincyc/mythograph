@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 388 | 371 | 65 | 157 | 149 | 214 | 140 |
+| Current inventory | 759 | 403 | 356 | 59 | 148 | 149 | 214 | 137 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 180 | 0 | 2 | 0 | 10 | 21 |
+| Current inventory | 166 | 0 | 2 | 0 | 9 | 21 |
 
 ## Family medians
 
@@ -49,11 +49,11 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | diagram | Original cohort | 72 | 0 | 0 | 0 | 12 | 0 | 7 |
 | diagram | Cold audit | 268 | 0 | 0 | 0 | 38 | 0 | 3 |
 | diagram | Starting inventory | 268 | 0 | 0 | 0 | 40 | 0 | 3 |
-| diagram | Current inventory | 268 | 0 | 0 | 0 | 62 | 0 | 6 |
+| diagram | Current inventory | 268 | 0 | 0 | 0 | 63 | 0 | 6 |
 
 ## Changed sheets
 
-370 sheets in 86 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+385 sheets in 90 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -95,6 +95,12 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `children-of-earth-and-sky-kin` | 0 → 7 | 0 → 38 | 0 | 0 | 0 | 2 → 15 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky-timeline` | 1 → 8 | 15 → 129 | 15 → 66 | 0 | 0 | 2 → 14 | 0 | 0 | 0 | Pass |
 | `children-of-earth-and-sky-wind` | 0 | 0 | 0 | 32 → 64 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
+| `collaborations` | 0 | 0 | 0 | 100 → 123 | 0 | 4 → 8 | 0 | 0 | 0 | Pass |
+| `collaborations-cage` | 0 | 0 | 0 | 121 → 133 | 0 | 2 → 7 | 0 | 0 | 0 | Pass |
+| `collaborations-cobweb` | 0 | 0 | 0 | 34 → 62 | 0 | 2 → 9 | 0 | 0 | 0 | Pass |
+| `collaborations-crest` | 0 | 0 | 0 | 51 → 63 | 0 | 3 → 7 | 0 | 0 | 0 | Pass |
+| `collaborations-garden` | 0 | 0 | 0 | 51 → 68 | 0 | 3 → 8 | 0 | 0 | 0 | Pass |
+| `collaborations-journal` | 0 | 0 | 0 | 50 → 84 | 0 | 1 → 5 | 0 | 0 | 0 | Pass |
 | `cryptonomicon` | 1 → 10 | 7 → 92 | 0 | 0 | 0 → 15 | 4 → 27 | 6 → 80 | 221 → 109 | 3 → 0 | Pass |
 | `cryptonomicon-itinerary` | 0 | 0 | 0 | 10 → 11 | 0 | 2 → 13 | 0 | 0 | 1 → 0 | Pass |
 | `cryptonomicon-timeline` | 1 → 6 | 18 → 108 | 18 → 90 | 0 | 0 | 4 → 23 | 0 | 0 | 3 → 0 | Pass |
@@ -163,6 +169,8 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `kalevala-kin` | 0 → 6 | 0 → 43 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
 | `kalevala-lid` | 0 | 0 | 0 | 46 → 56 | 0 | 1 → 7 | 0 | 0 | 0 | P1 |
 | `kalevala-timeline` | 1 → 8 | 20 → 94 | 20 → 72 | 0 | 0 | 1 → 18 | 0 | 0 | 0 | Pass |
+| `kebra-nagast-land` | 3 → 16 | 7 → 87 | 0 | 0 | 6 → 8 | 15 → 48 | 3 → 67 | 19 → 209 | 0 | Pass |
+| `kebra-nagast-timeline` | 1 → 7 | 32 → 89 | 32 → 89 | 0 | 0 | 22 → 72 | 0 | 0 | 0 | Pass |
 | `laxdaela` | 0 | 0 | 0 | 105 → 56 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
 | `laxdaela-kin` | 0 → 7 | 0 → 49 | 0 | 0 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
 | `laxdaela-land` | 3 → 12 | 14 → 62 | 0 | 0 | 0 → 8 | 1 → 14 | 11 → 50 | 279 → 848 | 0 | Pass |
@@ -216,6 +224,9 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `paradise-lost-bridge` | 0 | 0 | 0 | 41 → 58 | 0 | 1 → 11 | 0 | 0 | 0 | Pass |
 | `paradise-lost-kin` | 0 → 6 | 0 → 37 | 0 | 0 | 0 | 1 → 12 | 0 | 0 | 0 | Pass |
 | `paradise-lost-timeline` | 1 → 6 | 28 → 105 | 28 → 50 | 0 | 0 | 1 → 13 | 0 | 0 | 0 | Pass |
+| `parallel-lives` | 0 | 0 | 0 | 339 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
+| `parallel-lives-kin` | 4 → 9 | 13 → 35 | 0 | 0 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `parallel-lives-land` | 3 → 12 | 11 → 58 | 0 | 0 | 19 | 14 → 31 | 8 → 44 | 151 | 0 | Pass |
 | `pilgrims-progress` | 7 → 11 | 50 → 90 | 0 | 0 | 4 → 9 | 2 → 6 | 22 → 38 | 182 → 237 | 0 | Pass |
 | `pilgrims-progress-crossings` | 0 | 0 | 0 | 99 → 103 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
 | `pilgrims-progress-kin` | 0 → 7 | 0 → 49 | 0 | 0 | 0 | 2 → 6 | 0 | 0 | 0 | Pass |
@@ -378,9 +389,13 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 | `pedro-paramo-testimony` | 0 | 0 | 0 | 8 | 0 | 2 → 5 | 0 | 0 | 0 | Pass |
 | `pillow-book` | 3 → 15 | 9 → 59 | 0 | 0 | 0 → 6 | 3 → 14 | 6 → 44 | 266 → 460 | 0 | Pass |
 | `pillow-book-cuckoos` | 0 | 0 | 0 | 143 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
+| `service-model` | 0 | 0 | 0 | 77 → 119 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
+| `service-model-register` | 0 | 0 | 0 | 136 → 139 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |
+| `service-model-schedule` | 0 | 0 | 0 | 90 → 117 | 0 | 1 → 6 | 0 | 0 | 0 | Pass |
 | `story-of-an-hour` | 2 → 6 | 7 → 38 | 0 | 0 | 0 | 3 → 5 | 5 → 32 | 157 → 512 | 0 | Pass |
 | `story-of-an-hour-testimony` | 0 | 0 | 0 | 8 | 0 | 3 → 5 | 0 | 0 | 0 | Pass |
 | `broken-empire-solomon` | 0 | 0 | 0 | 102 → 107 | 0 | 1 → 4 | 0 | 0 | 0 | Pass |
+| `collaborations-podcast` | 0 | 0 | 0 | 334 | 0 | 3 → 5 | 0 | 0 | 0 | Pass |
 | `culture-earth-timeline` | 1 → 6 | 11 → 56 | 11 → 56 | 0 | 0 | 6 → 15 | 0 | 0 | 0 | Pass |
 | `dogs-of-war` | 0 | 0 | 0 | 48 → 60 | 0 | 1 → 8 | 0 | 0 | 0 | Pass |
 | `dogs-of-war-bear-head` | 0 | 0 | 0 | 125 → 133 | 0 | 1 → 7 | 0 | 0 | 0 | Pass |

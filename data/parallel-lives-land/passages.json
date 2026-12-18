@@ -10,7 +10,7 @@
     "from": "Epidaurus",
     "to": "Isthmus",
     "directed": true,
-    "via": [[437,725], [415,694], [409,651], [402,611], [377,574]],
+    "via": [[437,725], [415,694], [394,643], [379,607], [371,575]],
     "mode": "land"
   },
   { "from": "Isthmus", "to": "Crommyon", "directed": true, "via": [[418,520]], "mode": "land" },
@@ -21,7 +21,13 @@
     "via": [[510,502], [570,487], [612,466], [652,457]],
     "mode": "land"
   },
-  { "from": "Eleusis", "to": "Athens", "directed": true, "via": [[705,461], [737,477], [755,496]], "mode": "land" },
+  {
+    "from": "Eleusis",
+    "to": "Athens",
+    "directed": true,
+    "via": [[680,455], [701,454], [719,468], [748,488]],
+    "mode": "land"
+  },
   {
     "from": "Chaeronea",
     "to": "Anticyra",
@@ -40,5 +46,206 @@
     "to": "The second load",
     "directed": true,
     "break": "Demosthenes L54721–54734 to Antony L60929–60940. A different war enters a family recollection."
+  },
+  {
+    "from": "Chaeronea",
+    "to": "Thebes",
+    "directed": true,
+    "break": "Alexander L41929–42041. Philip dies, Alexander takes power and a northern campaign intervenes before the rebellion at Thebes.",
+    "names": ["Alexander in Greece"]
+  },
+  {
+    "from": "Thebes",
+    "to": "Isthmus",
+    "directed": true,
+    "via": [[568,299], [600,327], [635,367], [626,402], [580,433], [554,481], [477,501], [422,509]],
+    "mode": "land"
+  },
+  { "from": "Isthmus", "to": "Corinth", "directed": true, "via": [[369,546], [354,549], [337,555]], "mode": "land" },
+  {
+    "from": "Corinth",
+    "to": "Delphi",
+    "directed": true,
+    "break": "Alexander L42110–42135. Plutarch takes Alexander to Delphi without specifying how he crossed or went around the gulf."
+  },
+  {
+    "from": "Athens",
+    "to": "Thebes",
+    "directed": true,
+    "via": [[752,484], [713,462], [693,420], [666,395], [635,360], [609,317]],
+    "mode": "land"
+  },
+  {
+    "from": "Thebes",
+    "to": "Chaeronea",
+    "directed": true,
+    "via": [[532,267], [493,257], [462,249], [438,230], [398,218], [362,189], [319,176]],
+    "mode": "land"
+  },
+  {
+    "from": "Chaeronea",
+    "to": "Athens",
+    "directed": true,
+    "via": [
+      [345,187], [376,212], [408,231], [473,251], [509,277], [562,303], [607,343], [635,371], [675,420], [695,455],
+      [736,477]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Athens",
+    "to": "Aegina",
+    "directed": true,
+    "break": "Demosthenes L54900–54928. The text names two refuges and gives no sequence or port of embarkation for the flight."
+  },
+  {
+    "from": "Aegina",
+    "to": "Piraeus",
+    "directed": true,
+    "mode": "sea",
+    "via": [[656,644], [670,610], [707,583], [728,560]]
+  },
+  { "from": "Piraeus", "to": "Athens", "directed": true, "via": [[750,529], [766,525]], "mode": "land" },
+  {
+    "from": "Athens",
+    "to": "Calauria",
+    "directed": true,
+    "break": "Demosthenes L54987–55011. The fugitives disperse. The crossing in light vessels belongs to the pursuers."
+  },
+  {
+    "from": "Calauria",
+    "to": "Athens",
+    "directed": true,
+    "break": "Demosthenes L55060–55083. The narrative returns to Athens after his death. The statue is a civic honour."
+  },
+  {
+    "from": "Thebes",
+    "to": "Athens",
+    "directed": true,
+    "via": [[590,309], [610,347], [642,376], [664,414], [677,438], [710,456], [751,479]],
+    "mode": "land"
+  },
+  {
+    "from": "Athens",
+    "to": "Thriasian plain",
+    "directed": true,
+    "via": [[782,484], [764,451], [741,435]],
+    "mode": "land"
+  },
+  {
+    "from": "Thriasian plain",
+    "to": "Thebes",
+    "directed": true,
+    "via": [[689,391], [656,381], [615,342], [600,321]],
+    "mode": "land"
+  },
+  {
+    "from": "Thebes",
+    "to": "Orchomenus",
+    "directed": true,
+    "break": "Pelopidas L17780–17857. The recovery of Thebes precedes a series of operations. The account resumes on the approach to Orchomenus.",
+    "names": ["Pelopidas and the Sacred Band"]
+  },
+  {
+    "from": "Orchomenus",
+    "to": "Tegyrae",
+    "directed": true,
+    "via": [[381,144], [395,139], [407,142]],
+    "mode": "land"
+  },
+  {
+    "from": "Tegyrae",
+    "to": "Leuctra",
+    "directed": true,
+    "break": "Pelopidas L17900–17986. The Thebans return home. The Life digresses on the Sacred Band before resuming with a later campaign."
+  },
+  {
+    "from": "Plataea",
+    "to": "Delphi",
+    "directed": true,
+    "via": [[500,312], [462,283], [427,264], [388,245], [326,210], [286,190], [241,168], [190,150], [147,157]],
+    "mode": "land"
+  },
+  {
+    "from": "Delphi",
+    "to": "Plataea",
+    "directed": true,
+    "mode": "land",
+    "via": [[147,157], [190,150], [241,168], [286,190], [326,210], [388,245], [427,264], [462,283], [500,312]]
+  },
+  {
+    "from": "Aegina",
+    "to": "Salamis",
+    "directed": true,
+    "mode": "sea",
+    "via": [[678,646], [691,604], [696,565], [681,546]]
+  },
+  { "from": "Salamis", "to": "Psyttalea", "directed": true, "mode": "sea", "via": [[677,542], [692,541]] },
+  { "from": "Athens", "to": "Piraeus", "directed": true, "via": [[761,522], [746,530]], "mode": "land" },
+  {
+    "from": "Piraeus",
+    "to": "Elatea",
+    "directed": true,
+    "via": [
+      [732,517], [716,478], [707,455], [672,443], [623,400], [598,355], [571,309], [535,283], [484,260], [413,227],
+      [370,198], [334,157], [307,116], [287,91]
+    ],
+    "mode": "land"
+  },
+  { "from": "Elatea", "to": "Parapotamioi", "directed": true, "via": [[286,78], [285,100]], "mode": "land" },
+  { "from": "Parapotamioi", "to": "Chaeronea", "directed": true, "via": [[296,137], [300,145]], "mode": "land" },
+  {
+    "from": "Chaeronea",
+    "to": "Thebes",
+    "directed": true,
+    "via": [[341,181], [383,208], [427,219], [483,246], [525,254]],
+    "mode": "land"
+  },
+  {
+    "from": "Thebes",
+    "to": "Orchomenus",
+    "directed": true,
+    "break": "Sylla L28489–28508. A march toward Thessaly and a change of direction near Melitea intervene before the battle on the marshy plain.",
+    "names": ["Sylla in Boeotia"]
+  },
+  {
+    "from": "Piraeus",
+    "to": "Megara",
+    "directed": true,
+    "mode": "sea",
+    "via": [[702,560], [684,583], [650,598], [617,586], [590,556], [584,530]]
+  },
+  {
+    "from": "Megara",
+    "to": "Piraeus",
+    "directed": true,
+    "break": "Demetrius L57241–57245. The return leads to the assault on Munychia. The narrative supplies no mode of travel."
+  },
+  { "from": "Sicyon", "to": "Corinth", "directed": true, "via": [[256,527], [280,545], [308,553]], "mode": "land" },
+  {
+    "from": "Corinth",
+    "to": "Athens",
+    "directed": true,
+    "via": [[361,555], [386,529], [420,513], [459,515], [514,495], [566,480], [605,467], [648,450], [694,451], [731,470]],
+    "mode": "land"
+  },
+  {
+    "from": "Athens",
+    "to": "Corinth",
+    "directed": true,
+    "break": "Aratus L66410–66604. Political changes in the Achaean cities intervene before the hostile gathering in Corinth."
+  },
+  { "from": "Corinth", "to": "Sicyon", "directed": true, "via": [[296,555], [269,542], [248,522]], "mode": "land" },
+  {
+    "from": "Sicyon",
+    "to": "Delphi",
+    "directed": true,
+    "break": "Aratus L66617–66990. Years separate the escape and the mission to the oracle after Aratus dies at Aegium."
+  },
+  {
+    "from": "Delphi",
+    "to": "Sicyon",
+    "directed": true,
+    "break": "Aratus L66992–66998. The answer reaches Sicyon by an unspecified route. The funeral procession starts at Aegium."
   }
 ]

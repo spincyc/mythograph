@@ -1,7 +1,14 @@
 {
   "chart": "genealogy",
-  "note": "Trace the two accounts of Demetrius’s birth in turn. The father changes. The son waiting for the urn stays the same. Compare the two paths to Nero. Agrippina gives birth to him, Claudius gives him a name.",
-  "sources": ["https://www.gutenberg.org/cache/epub/674/pg674.txt"],
+  "note": "Follow the rival father lines down to the same urn. At the foot of the sheet Cleopatra joins the Roman households. All seven of Antony’s children appear, but only one of his daughters leads to the two paths to Nero.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/674/pg674.txt",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Demetrius*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Demetrius+Antony*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Pompey*.html"
+  ],
   "cartouche": [700, 49],
   "nodes": [
     {
@@ -11,13 +18,13 @@
       "house": "kings",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
-      "locator": "Demetrius · L57003–57011",
-      "note": "In the common account he is Demetrius’s father. In the other he is the boy’s uncle and later marries his mother.",
-      "refs": [0],
-      "at": [163, 176],
+      "locator": "Demetrius · L57003–57011 · Demetrius · L57460–57480",
+      "note": "In the common account he is Demetrius’s father. In the other he is the boy’s uncle and later marries his mother. The king sends Demetrius a diadem in either reading.",
+      "refs": [0, 1],
+      "at": [127, 159],
       "generation": 0
     },
     {
@@ -27,13 +34,13 @@
       "house": "kings",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
       "locator": "Demetrius · L57003–57011",
-      "note": "The daughter of Corrhaeus marries Antigonus. In one account she brings a son to the marriage.",
-      "refs": [0],
-      "at": [391, 176],
+      "note": "The daughter of Corrhaeus marries Antigonus. In one account she brings a son to the marriage. In the usual account Philip, who dies young, is the other son of the couple.",
+      "refs": [0, 1],
+      "at": [323, 159],
       "generation": 0
     },
     {
@@ -43,13 +50,13 @@
       "house": "kings",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
       "locator": "Demetrius · L57003–57011",
-      "note": "Some say that this brother of Antigonus was Demetrius’s father. He dies young in their account.",
-      "refs": [0],
-      "at": [617, 176],
+      "note": "Some say that this brother of Antigonus was Demetrius’s father. He dies young in their account. The common version already mentions an uncle in explaining the boy’s name.",
+      "refs": [0, 1],
+      "at": [520, 159],
       "generation": 0
     },
     {
@@ -59,13 +66,29 @@
       "house": "kings",
       "solid": true,
       "major": true,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
-      "locator": "Demetrius · L57003–57011 · Comparison of Demetrius and Antony · L61477–61511",
-      "note": "Plutarch reports two fathers. The comparison credits the elder Antigonus with winning the kingdom that Demetrius inherits. That settles the source of the kingdom alone.",
-      "refs": [0],
-      "at": [390.3, 318],
+      "locator": "Demetrius · L57003–57011 · Comparison of Demetrius and Antony · L61477–61511 · Demetrius · L58780–58786",
+      "note": "The comparison credits Antigonus with winning the kingdom. Paternity remains open. Beyond Phila’s children, the Life names Demetrius the Thin, Demetrius of Cyrene and Alexander in Egypt. Some add a son by Eurydice, Corrhabus.",
+      "refs": [0, 1, 4],
+      "at": [239, 281],
+      "generation": 1
+    },
+    {
+      "id": "phila",
+      "name": "Phila",
+      "epithet": "Antipater’s daughter",
+      "house": "kings",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Demetrius · L57365–57385, L58174–58181, L58780–58786 · Demetrius · L58469–58479",
+      "note": "Antigonus presses his son to marry Craterus’s widow. The Macedonians’ memories of her father help her husband win the throne. When he loses it, Phila dies by poison.",
+      "refs": [0, 1],
+      "at": [444, 281],
       "generation": 1
     },
     {
@@ -75,14 +98,62 @@
       "house": "kings",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
-      "locator": "Demetrius · L58746–58766",
-      "note": "The younger Antigonus meets the fleet with his father’s remains. Whichever opening we follow, the urn goes to the same son.",
-      "refs": [0],
-      "at": [390.3, 462],
+      "locator": "Demetrius · L58700–58724 · Demetrius · L58746–58778",
+      "note": "Demetrius asks the garrisons to hold out for his son. Antigonus offers himself as a hostage for his father. He finally meets a fleet carrying his father’s remains from Syria.",
+      "refs": [0, 1],
+      "at": [135, 389],
       "generation": 2
+    },
+    {
+      "id": "princess",
+      "name": "Young Stratonice",
+      "epithet": "Phila’s daughter",
+      "house": "kings",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Demetrius · L57952–57959, L58185–58191, L58237–58248",
+      "note": "Named like her grandmother, she first marries Seleucus. By the time his son Antiochus falls ill with love for her, she already has a son by Seleucus.",
+      "refs": [0, 1],
+      "at": [337, 389],
+      "generation": 2
+    },
+    {
+      "id": "seleucus",
+      "name": "Seleucus",
+      "epithet": "First husband",
+      "house": "kings",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Demetrius · L57952–57959, L58185–58191, L58237–58248 · Demetrius · L58700–58724",
+      "note": "Seleucus gives his son and his former wife the rule of Upper Asia. Years later he says he is waiting for their intercession before freeing her father.",
+      "refs": [0, 1],
+      "at": [532, 389],
+      "generation": 2
+    },
+    {
+      "id": "antiochus",
+      "name": "Antiochus",
+      "epithet": "Second husband",
+      "house": "kings",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Demetrius · L57952–57959, L58185–58191, L58237–58248",
+      "note": "He is Seleucus’s son by Apama. In Plutarch’s account his father assumes the prince will obey and asks friends to persuade Stratonice if she resists.",
+      "refs": [0, 1],
+      "at": [473, 490],
+      "generation": 3
     },
     {
       "id": "cornelia",
@@ -91,13 +162,13 @@
       "house": "caesar",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
-      "locator": "Caesar · L44558–44569",
-      "note": "Sylla cannot get Caesar to put away Cornelia. Instead he confiscates her dowry.",
-      "refs": [0],
-      "at": [163, 684],
+      "locator": "Caesar · L44558–44569 · Caesar · L44690–44702, L44997–45016",
+      "note": "Sylla cannot get Caesar to put away Cornelia. Instead he confiscates her dowry. Her death prompts Caesar to speak publicly for a young wife, an innovation here.",
+      "refs": [0, 2],
+      "at": [125, 634],
       "generation": 0
     },
     {
@@ -107,13 +178,13 @@
       "house": "caesar",
       "solid": true,
       "major": true,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
       "locator": "Caesar · L44558–44569 · Caesar · L46188–46194",
-      "note": "His Life opens with his refusal to part from Cornelia. Much later it names him as the father of Cleopatra’s son.",
-      "refs": [0],
-      "at": [391, 684],
+      "note": "His Life opens with his refusal to part from Cornelia. Much later it names him as the father of Cleopatra’s son. The victor called Caesar at the close of Antony is a different man.",
+      "refs": [0, 2],
+      "at": [317, 634],
       "generation": 0
     },
     {
@@ -123,14 +194,62 @@
       "house": "caesar",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
-      "locator": "Caesar · L46188–46194",
-      "note": "Caesar leaves her queen. Plutarch next tells of the child the Alexandrians call Caesarion.",
-      "refs": [0],
-      "at": [617, 684],
+      "locator": "Caesar · L46188–46194 · Antony · L60482–60502 · Antony · L61414–61435",
+      "note": "Caesar leaves her queen. Later she sits with Antony on a golden throne above the children. Plutarch reports rival accounts of her death. The victor orders her burial beside Antony.",
+      "refs": [0, 2, 3],
+      "at": [530, 634],
       "generation": 0
+    },
+    {
+      "id": "pompey",
+      "name": "Pompey",
+      "epithet": "Caesar’s son-in-law",
+      "house": "caesar",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Caesar · L44690–44702, L44997–45016 · Pompey · L40307–40324",
+      "note": "The new son-in-law helps secure Caesar’s command in Gaul. In Pompey, Plutarch says even critics of the alliance could understand Pompey’s affection for Julia.",
+      "refs": [0, 2, 5],
+      "at": [124, 753],
+      "generation": 1
+    },
+    {
+      "id": "julia",
+      "name": "Julia",
+      "epithet": "Cornelia’s daughter",
+      "house": "caesar",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Caesar · L44690–44702, L44997–45016 · Caesar · L45365–45375",
+      "note": "Caesar breaks her previous engagement to promise her to Pompey. When she dies in childbirth, letters from friends in Rome bring the news to Caesar in Gaul.",
+      "refs": [0, 2],
+      "at": [318, 753],
+      "generation": 1
+    },
+    {
+      "id": "girl",
+      "name": "Julia’s infant",
+      "epithet": "A daughter in Pompey",
+      "house": "caesar",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Caesar · L45365–45375 · Pompey · L40307–40324",
+      "note": "Caesar calls her a child. Pompey specifies a daughter and distinguishes this birth from an earlier miscarriage. The baby survives Julia by only a few days.",
+      "refs": [0, 2, 5],
+      "at": [221, 869],
+      "generation": 2
     },
     {
       "id": "caesarion",
@@ -139,13 +258,13 @@
       "house": "caesar",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
-      "locator": "Caesar · L46188–46194",
-      "note": "Plutarch names Caesar as his father here. The broken line keeps this attribution with the biographer.",
-      "refs": [0],
-      "at": [504, 825],
+      "locator": "Caesar · L46188–46194 · Antony · L60482–60502 · Antony · L61283–61300",
+      "note": "Caesar calls him Caesar’s son. Antony qualifies the attribution when describing the thrones and again in the account of the boy’s flight. The broken line keeps the attribution with Plutarch.",
+      "refs": [0, 2, 3],
+      "at": [491, 753],
       "generation": 1
     },
     {
@@ -155,13 +274,29 @@
       "house": "antony",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
-      "locator": "Antony · L58794–58811",
+      "locator": "Antony · L58794–58823",
       "note": "Antony’s grandfather was a famous pleader. His father is remembered here for giving a silver basin to a friend who needed money.",
-      "refs": [0],
-      "at": [889, 170],
+      "refs": [0, 3],
+      "at": [730, 144],
+      "generation": 0
+    },
+    {
+      "id": "mother",
+      "name": "Julia of Rome",
+      "epithet": "Antony’s mother",
+      "house": "antony",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Antony · L58794–58823",
+      "note": "She raises Antony and remarries after his father’s death. Plutarch rejects Antony’s story that his stepfather Lentulus was denied burial until Julia intervened.",
+      "refs": [0, 3],
+      "at": [923, 144],
       "generation": 0
     },
     {
@@ -171,30 +306,94 @@
       "house": "antony",
       "solid": true,
       "major": true,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
-      "locator": "Comparison of Demetrius and Antony · L61477–61511",
-      "note": "The comparison admires his rise with little inherited advantage. It condemns his aim of ruling Rome.",
-      "refs": [0],
-      "at": [889, 300],
+      "locator": "Comparison of Demetrius and Antony · L61477–61511 · Comparison of Demetrius and Antony · L61577–61593",
+      "note": "The comparison admires his rise with little inherited advantage and condemns his aim of ruling Rome. Plutarch blames Antony for deserting loyal soldiers and Demetrius for driving his away.",
+      "refs": [0, 4],
+      "at": [745, 255],
       "generation": 1
+    },
+    {
+      "id": "fulvia",
+      "name": "Fulvia",
+      "epithet": "Clodius’s widow",
+      "house": "antony",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Antony · L59098–59105, L59683–59694",
+      "note": "Plutarch pictures a woman ready to command generals. After her death at Sicyon, Antony shifts the blame for the war onto her in the course of making peace.",
+      "refs": [0, 3],
+      "at": [1064, 255],
+      "generation": 1
+    },
+    {
+      "id": "antyllus",
+      "name": "Antyllus",
+      "epithet": "The eldest",
+      "house": "antony",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Antony · L61020–61026 · Antony · L61283–61300",
+      "note": "He receives the gown of adulthood while Caesarion joins the register of youths. Betrayed by his tutor, he alone of Antony’s seven children is executed.",
+      "refs": [0, 3],
+      "at": [997, 360],
+      "generation": 2
+    },
+    {
+      "id": "young-antony",
+      "name": "Young Antony",
+      "epithet": "Fulvia’s other son",
+      "house": "antony",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Antony · L61444–61464",
+      "note": "This son of Fulvia survives and rises in favour. Octavia gives him her daughter by Marcellus after the daughter’s marriage to Agrippa ends.",
+      "refs": [0, 3],
+      "at": [1193, 360],
+      "generation": 2
     },
     {
       "id": "octavia",
       "name": "Octavia",
-      "epithet": "Antony’s wife",
+      "epithet": "Sister and wife",
       "house": "antony",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
-      "locator": "Antony · L59838–59861, L61461–61464",
-      "note": "Of the two daughters Octavia bears Antony, the Life follows Antonia down to Nero.",
-      "refs": [0],
-      "at": [1117, 300],
+      "locator": "Antony · L59702–59718, L59838–59862 · Antony · L60472–60481, L61444–61451",
+      "note": "She mediates between her brother and her husband at Tarentum. She cares for Fulvia’s children too, then takes in all the surviving children of Antony.",
+      "refs": [0, 3],
+      "at": [1002, 458],
       "generation": 1
+    },
+    {
+      "id": "sister",
+      "name": "Antonia’s sister",
+      "epithet": "Weds Domitius",
+      "house": "antony",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Antony · L61459–61474",
+      "note": "The family list gives her husband’s name, Domitius Ahenobarbus. It reserves the name Antonia for the daughter who marries Drusus.",
+      "refs": [0, 3],
+      "at": [893, 561],
+      "generation": 2
     },
     {
       "id": "antonia",
@@ -203,13 +402,13 @@
       "house": "antony",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
       "locator": "Antony · L61459–61474",
-      "note": "Her sons by Drusus are Germanicus and Claudius. Both lines reach Nero.",
-      "refs": [0],
-      "at": [1003, 434],
+      "note": "Her sons by Drusus are Germanicus and Claudius. One is Nero’s grandfather and the other gives Nero his new name.",
+      "refs": [0, 3],
+      "at": [1094, 561],
       "generation": 2
     },
     {
@@ -219,13 +418,13 @@
       "house": "antony",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
       "locator": "Antony · L61459–61474",
-      "note": "Plutarch identifies Antonia’s husband by his mother and his stepfather.",
-      "refs": [0],
-      "at": [1231, 434],
+      "note": "Plutarch identifies Antonia’s husband by his mother Livia and his stepfather Caesar. The marriage leads from the defeated commander’s family into that of the victor.",
+      "refs": [0, 3],
+      "at": [1282, 561],
       "generation": 2
     },
     {
@@ -235,13 +434,13 @@
       "house": "antony",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
       "locator": "Antony · L61459–61474",
       "note": "Plutarch follows two of his children, Caius and Agrippina. Her son takes the name Nero Germanicus.",
-      "refs": [0],
-      "at": [1004, 567],
+      "refs": [0, 3],
+      "at": [1089, 675],
       "generation": 3
     },
     {
@@ -251,14 +450,30 @@
       "house": "antony",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
       "locator": "Antony · L61459–61474",
       "note": "Claudius marries Agrippina after her son’s birth. He adopts the boy and gives him the name of Nero Germanicus.",
-      "refs": [0],
-      "at": [1230, 567],
+      "refs": [0, 3],
+      "at": [1280, 675],
       "generation": 3
+    },
+    {
+      "id": "caius",
+      "name": "Caius",
+      "epithet": "Emperor",
+      "house": "antony",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Antony · L61459–61474",
+      "note": "The account of Germanicus’s children pauses at the violent end of Caius, killed with his wife and child, before following his sister’s son.",
+      "refs": [0, 3],
+      "at": [1010, 785],
+      "generation": 4
     },
     {
       "id": "agrippina",
@@ -267,13 +482,13 @@
       "house": "antony",
       "solid": false,
       "major": false,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
       "locator": "Antony · L61459–61474",
-      "note": "Her son by Ahenobarbus later takes a new name through adoption.",
-      "refs": [0],
-      "at": [1079.3, 703],
+      "note": "Her son by Ahenobarbus takes a new name through adoption. Plutarch ends the line by accusing him of killing his mother.",
+      "refs": [0, 3],
+      "at": [1189, 785],
       "generation": 4
     },
     {
@@ -283,14 +498,62 @@
       "house": "antony",
       "solid": true,
       "major": true,
-      "w": 176,
-      "h": 63,
+      "w": 162,
+      "h": 57,
       "size": 17,
       "locator": "Antony · L61459–61474",
-      "note": "Plutarch counts five generations from Antony, including Antony himself. Nero is his last example before the comparison.",
-      "refs": [0],
-      "at": [1154.7, 837],
+      "note": "Plutarch counts five generations from Antony, including Antony himself. Nero is his last example before the comparison, an emperor whom the author remembers from his own time.",
+      "refs": [0, 3],
+      "at": [1194, 887],
       "generation": 5
+    },
+    {
+      "id": "alexander",
+      "name": "Alexander",
+      "epithet": "The Sun",
+      "house": "antony",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Antony · L59884–59892 · Antony · L60482–60502",
+      "note": "One of the twins Antony acknowledges. In the public ceremony he wears Median dress. Antony assigns him Armenia and Media and promises Parthia only if it can be conquered.",
+      "refs": [0, 3],
+      "at": [581, 875],
+      "generation": 2
+    },
+    {
+      "id": "moon",
+      "name": "Young Cleopatra",
+      "epithet": "The Moon",
+      "house": "antony",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Antony · L59884–59892 · Antony · L61444–61464",
+      "note": "Cleopatra’s daughter shares her mother’s name. The list at the end of Antony follows her beyond Alexandria to her marriage to King Juba.",
+      "refs": [0, 3],
+      "at": [747, 875],
+      "generation": 2
+    },
+    {
+      "id": "ptolemy",
+      "name": "Ptolemy",
+      "epithet": "Macedonian dress",
+      "house": "antony",
+      "solid": false,
+      "major": false,
+      "w": 162,
+      "h": 57,
+      "size": 17,
+      "locator": "Antony · L60482–60502",
+      "note": "The other boy presented as a king of kings wears boots, a mantle and a cap encircled by a diadem. His father allots him Phoenicia, Syria and Cilicia.",
+      "refs": [0, 3],
+      "at": [919, 875],
+      "generation": 2
     }
   ],
   "edges": [
@@ -308,7 +571,8 @@
       "to": "demetrius",
       "kind": "parent",
       "note": "Demetrius · L57003–57011 · The alternative changes the father and the timing of the marriage.",
-      "pinLabel": false
+      "pinLabel": false,
+      "via": [[302,222]]
     },
     {
       "from": "brother",
@@ -320,17 +584,17 @@
       "certainty": "disputed"
     },
     {
-      "from": "demetrius",
-      "to": "son",
+      "from": "seleucus",
+      "to": "antiochus",
       "kind": "parent",
-      "note": "Demetrius · L58746–58766 · His son Antigonus receives the golden urn.",
+      "note": "Demetrius · L57952–57959, L58185–58191, L58237–58248 · His mother is Apama of Persia.",
       "pinLabel": false
     },
     {
       "from": "caesar",
       "to": "caesarion",
       "kind": "parent",
-      "note": "Caesar · L46188–46194 · The Life ascribes the child to Caesar.",
+      "note": "Caesar · L46188–46194 · Antony · L61283–61300 · The second Life qualifies the attribution in the first.",
       "label": "Plutarch says",
       "pinLabel": true,
       "dotted": true
@@ -343,17 +607,17 @@
       "pinLabel": false
     },
     {
-      "from": "cretan",
-      "to": "antony",
+      "from": "germanicus",
+      "to": "caius",
       "kind": "parent",
-      "note": "Antony · L58794–58808 · His father bears the Cretan surname.",
+      "note": "Antony · L61459–61474 · The Life names the emperor among Germanicus’s children.",
       "pinLabel": false
     },
     {
       "from": "germanicus",
       "to": "agrippina",
       "kind": "parent",
-      "note": "Antony · L61459–61474 · Agrippina is one of the children of Germanicus.",
+      "note": "Antony · L61459–61474 · Agrippina carries the descent to Domitius.",
       "pinLabel": false
     },
     {
@@ -369,7 +633,8 @@
       "kind": "adoptive",
       "note": "Antony · L61459–61474 · Claudius gives his adopted son a new name.",
       "label": "Adopts",
-      "pinLabel": true
+      "pinLabel": true,
+      "via": [[1340,725], [1340,887]]
     }
   ],
   "unions": [
@@ -377,29 +642,89 @@
       "partners": ["elder", "stratonice"],
       "kind": "marriage",
       "note": "Demetrius · L57003–57011 · In the alternative this marriage follows the death of Antigonus’s brother.",
-      "at": [277, 176]
+      "at": [225, 159]
+    },
+    {
+      "partners": ["demetrius", "phila"],
+      "children": ["son", "princess"],
+      "kind": "marriage",
+      "note": "Demetrius · L57365–57385, L58174–58181, L58780–58786 · The final list identifies Phila as the mother of both Antigonus and Stratonice.",
+      "at": [341, 281],
+      "busY": 337
+    },
+    {
+      "partners": ["princess", "seleucus"],
+      "kind": "marriage",
+      "note": "Demetrius · L57952–57959, L58185–58191, L58237–58248 · The proposal comes from Seleucus, who wants an alliance with Demetrius.",
+      "at": [434, 389]
+    },
+    {
+      "partners": ["princess", "antiochus"],
+      "kind": "marriage",
+      "note": "Demetrius · L57952–57959, L58185–58191, L58237–58248 · Seleucus proclaims the couple king and queen in Upper Asia.",
+      "at": [337, 490]
     },
     {
       "partners": ["cornelia", "caesar"],
+      "children": ["julia"],
       "kind": "marriage",
-      "note": "Caesar · L44558–44569 · Sylla’s threats fail to end their marriage.",
-      "at": [277, 684]
+      "note": "Caesar · L44558–44569 · Caesar · L44690–44702, L44997–45016 · Sylla’s threats fail to end their marriage. Caesar later arranges their daughter’s match.",
+      "at": [221, 634],
+      "busY": 697
+    },
+    {
+      "partners": ["pompey", "julia"],
+      "children": ["girl"],
+      "kind": "marriage",
+      "note": "Caesar · L45365–45375 · Pompey · L40307–40324 · The death of mother and child brings the family alliance to an end in the eyes of friends.",
+      "at": [221, 753],
+      "busY": 815
+    },
+    {
+      "partners": ["cretan", "mother"],
+      "children": ["antony"],
+      "kind": "marriage",
+      "note": "Antony · L58794–58823 · Julia is married to Antony of Crete. She raises their son after his father’s death.",
+      "at": [827, 144],
+      "busY": 198
+    },
+    {
+      "partners": ["antony", "fulvia"],
+      "children": ["antyllus", "young-antony"],
+      "kind": "marriage",
+      "note": "Antony · L59098–59105, L59683–59694 · Antony · L61283–61300 · Antony · L61444–61464 · The tutors’ episode and the closing account distinguish their two sons.",
+      "at": [905, 255],
+      "busY": 308
     },
     {
       "partners": ["antony", "octavia"],
-      "children": ["antonia"],
+      "children": ["sister", "antonia"],
       "kind": "marriage",
-      "note": "Antony · L59838–59861, L61461–61464 · Octavia bears Antony two daughters. The line here follows Antonia.",
-      "at": [1003, 300],
-      "busY": 367
+      "note": "Antony · L59702–59718, L59838–59862 · Antony · L61459–61474 · Octavia bears Antony two daughters. The Life follows Antonia’s descendants most closely.",
+      "at": [838, 458],
+      "busY": 510
     },
     {
       "partners": ["antonia", "drusus"],
       "children": ["germanicus", "claudius"],
       "kind": "marriage",
       "note": "Antony · L61459–61474 · Both sons enter the account of Nero’s family.",
-      "at": [1117, 434],
-      "busY": 500.5
+      "at": [1188, 561],
+      "busY": 619
+    },
+    {
+      "partners": ["antony", "cleopatra"],
+      "children": ["alexander", "moon", "ptolemy"],
+      "kind": "liaison",
+      "note": "Antony · L59884–59892 · Antony · L60482–60502 · Antony acknowledges the twins. His two sons by Cleopatra appear in the ceremony at Alexandria. The line marks their partnership without deciding its legal status.",
+      "at": [680, 634],
+      "busY": 690
+    },
+    {
+      "partners": ["agrippina", "claudius"],
+      "kind": "marriage",
+      "note": "Antony · L61459–61474 · The marriage follows the birth of Agrippina’s son.",
+      "at": [1280, 785]
     }
   ],
   "vignettes": [
@@ -407,77 +732,77 @@
       "name": "Two possible fathers",
       "locator": "Demetrius · L57003–57011",
       "note": "The king or his brother. Only the first of these accounts has general support in the Life.",
-      "refs": [0],
+      "refs": [0, 1],
       "marks": [
-        { "at": [390, 112], "text": "Which brother was his father?", "size": 31, "italic": false },
-        { "path": "M752 95L752 898", "stroke": "trim", "weight": 1.4 },
-        { "path": "M49 555L715 555", "stroke": "trim", "weight": 1.4 }
+        { "at": [316, 100], "text": "Which brother was his father?", "size": 31, "italic": false },
+        { "path": "M630 92L630 546", "stroke": "trim", "weight": 1.4 },
+        { "path": "M49 546L630 546", "stroke": "trim", "weight": 1.4 }
       ]
     },
     {
       "name": "A kingdom and an urn",
-      "locator": "Comparison of Demetrius and Antony · L61477–61511 · Demetrius · L58746–58766",
-      "note": "The kingdom comes from the elder Antigonus. The urn goes to the younger. Its handles and ornament are imagined.",
-      "refs": [0],
+      "locator": "Comparison of Demetrius and Antony · L61477–61511 · Demetrius · L58746–58778",
+      "note": "The comparison credits the elder Antigonus with winning the kingdom. In the Life the younger Antigonus receives an urn. Its handles and ornament are imagined.",
+      "refs": [0, 1, 4],
       "marks": [
-        { "at": [161, 415], "text": "The king leaves", "size": 23, "italic": true },
-        { "at": [161, 443], "text": "a kingdom.", "size": 23, "italic": true },
+        { "at": [263, 465], "text": "The king leaves", "size": 23, "italic": true },
+        { "at": [263, 490], "text": "a kingdom.", "size": 23, "italic": true },
         {
-          "path": "M579 409L575.5 406L570.4 401.5L564.6 396.6L559.2 392.7L555 391L550 393.3L546.8 399.4L547 407L548.9 410.7L552 415.2L555.9 420L560.1 424.9L564.2 429.4L567.7 433.3L570 436",
+          "path": "M118.7 475.8L116 473.5L112 470L107.5 466.2L103.2 463.1L100 461.8L96.1 463.6L93.6 468.4L93.8 474.3L95.2 477.2L97.6 480.7L100.7 484.5L104 488.3L107.2 491.8L109.9 494.8L111.7 496.9",
           "stroke": "trim",
           "weight": 4
         },
         {
-          "path": "M631 409L634.5 406L639.6 401.5L645.4 396.6L650.8 392.7L655 391L660 393.3L663.2 399.4L663 407L661.1 410.7L658 415.2L654.1 420L649.9 424.9L645.8 429.4L642.3 433.3L640 436",
+          "path": "M159.3 475.8L162 473.5L166 470L170.5 466.2L174.8 463.1L178 461.8L181.9 463.6L184.4 468.4L184.2 474.3L182.8 477.2L180.4 480.7L177.3 484.5L174 488.3L170.8 491.8L168.1 494.8L166.3 496.9",
           "stroke": "trim",
           "weight": 4
         },
         {
-          "path": "M572 395L598 387L598 379L612 379L612 387L638 395L629 399L629 409L646 426L640 447L617 471L630 477L630 482L580 482L580 477L593 471L570 447L564 426L581 409L581 399L572 395",
+          "path": "M113.3 464.9L133.5 458.7L133.5 452.4L144.5 452.4L144.5 458.7L164.7 464.9L157.7 468L157.7 475.8L171 489.1L166.3 505.5L148.4 524.2L158.5 528.9L158.5 532.8L119.5 532.8L119.5 528.9L129.6 524.2L111.7 505.5L107 489.1L120.3 475.8L120.3 468L113.3 464.9",
           "stroke": "trim",
           "weight": 2.5,
           "fill": "#ddae55"
         },
-        { "path": "M574 395L636 395", "stroke": "trim", "weight": 2 },
-        { "path": "M582 403L628 403", "stroke": "trim", "weight": 2 },
-        { "path": "M569 425L641 425", "stroke": "trim", "weight": 2 },
-        { "path": "M572 441L638 441", "stroke": "trim", "weight": 2 },
-        { "path": "M583 475L627 475", "stroke": "trim", "weight": 2 },
+        { "path": "M114.8 464.9L163.2 464.9", "stroke": "trim", "weight": 2 },
+        { "path": "M121.1 471.2L156.9 471.2", "stroke": "trim", "weight": 2 },
+        { "path": "M110.9 488.3L167.1 488.3", "stroke": "trim", "weight": 2 },
+        { "path": "M113.3 500.8L164.7 500.8", "stroke": "trim", "weight": 2 },
+        { "path": "M121.8 527.3L156.2 527.3", "stroke": "trim", "weight": 2 },
         {
-          "path": "M573 428L579.4 439L585.8 428L592.2 439L598.6 428L605 439L611.4 428L617.8 439L624.2 428L630.6 439L637 428",
+          "path": "M114 490.7L119 499.2L124 490.7L129 499.2L134 490.7L139 499.2L144 490.7L149 499.2L154 490.7L159 499.2L164 490.7",
           "stroke": "trim",
           "weight": 2
         },
-        { "at": [605, 519], "text": "A son receives the urn.", "size": 19, "italic": true }
+        { "at": [265, 519], "text": "A son takes the urn.", "size": 17, "italic": true }
       ]
     },
     {
       "name": "The Alexandrians’ name",
-      "locator": "Caesar · L46188–46194",
-      "note": "The Alexandrians give Caesarion his name in this Life.",
-      "refs": [0],
+      "locator": "Caesar · L46188–46194 · Antony · L60482–60502",
+      "note": "Caesar gives the Alexandrians’ name for the boy. Antony qualifies his paternity.",
+      "refs": [0, 2, 3],
       "marks": [
-        { "at": [390, 611], "text": "Whose son is Caesarion?", "size": 29, "italic": false },
-        { "at": [227, 818], "text": "Plutarch names Caesar", "size": 21, "italic": true },
-        { "at": [227, 845], "text": "as the father.", "size": 21, "italic": true }
+        { "at": [319, 581], "text": "Whose son is Caesarion?", "size": 29, "italic": false },
+        { "at": [410, 848], "text": "In Antony", "size": 21, "italic": true },
+        { "at": [410, 868], "text": "“reputed son”", "size": 21, "italic": true }
       ]
     },
     {
       "name": "The fifth generation",
       "locator": "Antony · L61459–61474",
       "note": "The line descends through Germanicus. Claudius adopts the same child.",
-      "refs": [0],
+      "refs": [0, 3],
       "marks": [
-        { "at": [1060, 111], "text": "Two lines to Nero", "size": 31, "italic": false },
-        { "at": [899, 829], "text": "Five generations", "size": 21, "italic": true },
-        { "at": [899, 856], "text": "from Antony.", "size": 21, "italic": true }
+        { "at": [1231, 462], "text": "Two lines to Nero", "size": 22, "italic": false },
+        { "at": [884, 643], "text": "Five generations", "size": 21, "italic": true },
+        { "at": [884, 668], "text": "from Antony.", "size": 21, "italic": true }
       ]
     },
     {
       "name": "The silver basin",
       "locator": "Antony · L58794–58811",
       "note": "The elder Antony gives a friend a basin because he has no money to lend. Its shape is imagined.",
-      "refs": [0],
+      "refs": [0, 3],
       "marks": [
         {
           "path": "M1123 160L1124.6 163.3L1126.7 168.1L1129.5 173.6L1133.2 178.8L1138 183L1142.4 185.4L1147.6 187.7L1153.4 189.7L1159.5 191.5L1165.8 192.8L1172.1 193.7L1178 194L1183.9 193.7L1190.2 192.8L1196.5 191.5L1202.6 189.7L1208.4 187.7L1213.6 185.4L1218 183L1222.8 178.8L1226.5 173.6L1229.3 168.1L1231.4 163.3L1233 160",
@@ -497,7 +822,7 @@
           "weight": 1.4
         },
         { "path": "M1160 192L1152 198L1204 198L1196 192", "stroke": "trim", "weight": 2, "fill": "#bbbfc3" },
-        { "at": [1178, 232], "text": "Silver for a friend", "size": 21, "italic": true }
+        { "at": [1203, 219], "text": "Silver for a friend", "size": 21, "italic": true }
       ]
     }
   ],

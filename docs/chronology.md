@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,654 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,711 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1633 connections, including 266 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1638 connections, including 267 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -105,7 +105,7 @@ The reader’s **Links** view lets you inspect 1633 connections, including 266 j
 | [Hierarchy](#hierarchy) | chronicle | 2 books | 90 | 5 |
 | [Ibn Battuta, Travels](#ibn-battuta) | chronicle | 1 book | 15 | 7 |
 | [Kalevala](#kalevala) | chronicle | 1 book | 72 | 16 |
-| [Kebra Nagast](#kebra-nagast) | chronicle | 1 book | 32 | 8 |
+| [Kebra Nagast](#kebra-nagast) | chronicle | 1 book | 89 | 13 |
 | [The Library Trilogy](#library-trilogy) | chronicle | 3 books | 69 | 12 |
 | [The Locked Tomb](#locked-tomb) | chronicle | 3 books | 61 | 9 |
 | [The Soft Touch](#low-town-return) | chronicle | 1 book | 32 | 9 |
@@ -1082,13 +1082,13 @@ The encounter in the sledge identifies Kalervo as father despite the massacre in
 <a id="kebra-nagast"></a>
 ## [Kebra Nagast](../data/kebra-nagast-timeline/geography.json)
 
-Each step follows a selected scene in Budge’s chapter order. Solomon’s son takes the royal name David at his anointing in 39. Mâkĕdâ hands him the throne of Ethiopia in 86.
+Each step follows a selected scene or speech in Budge’s reading order. The Fathers’ explanation precedes the manuscript account. At the end Gregory speaks of the future and the assembly answers. Isaac speaks in the colophon.
 
 Chapter 53 gives a day from Gâzâ to Mesrîn, a distance compared to thirteen days of marching. Chapter 84 gives a day from Jerusalem to Waḳêrôm. The endpoints differ, so the days cannot be added.
 
-The camp disclosure in 53 precedes the priest’s discovery in the telling. Their hours cannot be aligned. The break skips from Solomon’s return in 61 to the son’s journey in 84.
+The camp disclosure precedes the discovery of the boards in the telling. Their hours cannot be aligned. The breaks mark shifts of account. Chapter 117 changes names and tenses. Here the final sequence follows Justinus and Kâlêb.
 
-[Source 11](<https://sacred.plzhalp.us/afr/kn/kn047.htm>) · [Source 16](<https://sacred.plzhalp.us/afr/kn/kn061.htm>) · [Source 17](<https://sacred.plzhalp.us/afr/kn/kn064.htm>) · [Source 20](<https://sacred.plzhalp.us/afr/kn/kn069.htm>) · [Source 21](<https://sacred.plzhalp.us/afr/kn/kn092.htm>) · [Source 22](<https://sacred.plzhalp.us/afr/kn/kn094.htm>)
+[Source 1](<https://sacred.plzhalp.us/afr/kn/kn009.htm>) · [Source 8](<https://sacred.plzhalp.us/afr/kn/kn027.htm>) · [Source 24](<https://sacred.plzhalp.us/afr/kn/kn047.htm>) · [Source 31](<https://sacred.plzhalp.us/afr/kn/kn061.htm>) · [Source 34](<https://sacred.plzhalp.us/afr/kn/kn064.htm>) · [Source 38](<https://sacred.plzhalp.us/afr/kn/kn069.htm>) · [Source 43](<https://sacred.plzhalp.us/afr/kn/kn078.htm>) · [Source 44](<https://sacred.plzhalp.us/afr/kn/kn080.htm>) · [Source 49](<https://sacred.plzhalp.us/afr/kn/kn092.htm>) · [Source 51](<https://sacred.plzhalp.us/afr/kn/kn094.htm>) · [Source 56](<https://sacred.plzhalp.us/afr/kn/kn102.htm>) · [Source 57](<https://sacred.plzhalp.us/afr/kn/kn103.htm>) · [Source 67](<https://sacred.plzhalp.us/afr/kn/kn121.htm>) · [Source 71](<https://sacred.plzhalp.us/afr/kn/kn125.htm>) · [Source 72](<https://sacred.plzhalp.us/afr/kn/kn126.htm>)
 
 <a id="library-trilogy"></a>
 ## [The Library Trilogy](../data/library-trilogy-timeline/geography.json)

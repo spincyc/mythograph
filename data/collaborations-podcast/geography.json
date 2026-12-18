@@ -1,10 +1,12 @@
 {
   "chart": "diagram",
-  "note": "What could cost Troy his podcast? Follow the voices in Audible’s four-minute sample. Each bar shows the root mean square sound level for one second relative to the peak bar. The loudest second is the crash. Below, compare Troy’s guess with Scurry’s answer. The car and helmet stand for their explanations.",
+  "note": "What could cost Troy his podcast? Follow the voices in Audible’s four-minute sample. Each bar shows the root mean square sound level for one second relative to the peak bar. Read the red bar at 03:10 as the reference level. The bars measure the whole mix, including voices and effects. Below, compare Troy’s guess with Scurry’s answer. The car and helmet stand for their explanations.",
   "sources": [
     "https://www.audible.co.uk/pd/New-Found-Land-The-Long-Haul-Audiobook/B096BJM9B4",
     "https://gamesbeat.com/neal-stephenson-co-turn-failed-magic-leap-ar-project-into-an-audible-drama/",
-    "https://samples.audible.com/or/orig/001109/or_orig_001109_sample.mp3"
+    "https://samples.audible.com/or/orig/001109/or_orig_001109_sample.mp3",
+    "https://shows.acast.com/no-proscenium/episodes/omega-mart-kusunda-long-haul-remaster",
+    "https://ffmpeg.org/ffmpeg-filters.html#astats"
   ],
   "archetype": "board",
   "cartouche": [264, 108],
@@ -316,9 +318,9 @@
       "shape": "plain",
       "size": 36,
       "id": "job",
-      "locator": "Audible sample · 00:31–01:03",
-      "note": "Out of breath in the Florida heat, Troy tells his listeners about the moving job he found online. His customer is Felicia Scurry.",
-      "refs": [2]
+      "locator": "Audible sample · 00:31–01:03 · No Proscenium, episode 301, 49:09–50:37",
+      "note": "Breathless in the heat, Troy tells listeners about the moving job for Felicia Scurry. Why can we hear his work break? The creators describe a drama assembled from recordings. Troy’s podcast gives him a reason to record himself.",
+      "refs": [2, 3]
     },
     { "mark": "rule", "points": [[457.5,356.2], [457.5,307], [488,307]], "weight": 1.8, "tint": "teal" },
     {
@@ -456,9 +458,9 @@
       "shape": "plain",
       "size": 36,
       "id": "crash",
-      "locator": "Audible sample · 03:10–03:23",
-      "note": "A crash fills the loudest second in the sample. The pair joke about the damage, and Troy thinks he has a better story for his podcast.",
-      "refs": [2]
+      "locator": "Audible sample · 03:10–03:23 · FFmpeg astats, Overall RMS level",
+      "note": "The crash fills the strongest complete second. In the mono mix the bars at 03:09, 03:10 and 03:11 reach 28, 100 and 92 percent of that maximum. Troy hears a better story for his podcast.",
+      "refs": [2, 4]
     },
     { "mark": "rule", "points": [[1117.5,331], [1117.5,307], [1158,307]], "weight": 1.8, "tint": "teal" },
     {

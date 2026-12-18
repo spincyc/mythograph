@@ -1,5 +1,230 @@
 [
-  { "from": "Gâzâ", "to": "Jerusalem", "directed": true, "via": [[1126.6,257.2], [1163.8,238.3], [1202.1,226.9]] },
-  { "from": "Jerusalem", "to": "Gâzâ", "directed": true, "via": [[1210.6,252.3], [1175.8,274.3], [1135.1,282.7]] },
-  { "from": "Alexandria", "to": "Kâhĕrâ", "directed": true, "via": [[231.3,434.9], [286.6,506.8], [361.3,568.6]] }
+  { "from": "Gâzâ", "to": "Jerusalem", "directed": true, "via": [[556.4,161.7], [574.4,150.8], [593,147]] },
+  { "from": "Jerusalem", "to": "Gâzâ", "directed": true, "via": [[596.5,165.3], [579.4,176.8], [559.9,180]] },
+  { "from": "Alexandria", "to": "Kâhĕrâ", "directed": true, "via": [[120.1,253.9], [146.1,289.5], [183.1,318.7]] },
+  {
+    "from": "Ethiopia",
+    "to": "Gâzâ",
+    "directed": true,
+    "break": "Chapter 33 sends the young man straight to the neighbourhood of Gâzâ without naming intermediate stops."
+  },
+  {
+    "from": "Gâzâ",
+    "to": "Mesrîn",
+    "directed": true,
+    "break": "The border of chapter 53 has no plotted coordinates. Change from geographic bearings to the company’s own reckoning."
+  },
+  { "from": "Mesrîn", "to": "Takkazî camp", "directed": true, "mode": "land", "via": [[817,402]] },
+  { "from": "Takkazî camp", "to": "Sea of Eritrea", "directed": true, "mode": "air", "via": [[936,398]] },
+  { "from": "Sea of Eritrea", "to": "Ḳâdês", "directed": true, "mode": "air", "via": [[1057,396]] },
+  { "from": "Ḳâdês", "to": "Medyâm", "directed": true, "mode": "land", "via": [[1161.5,402]] },
+  { "from": "Medyâm", "to": "Bêlôntôs", "directed": true, "mode": "land", "via": [[1264,402]] },
+  {
+    "from": "Gâzâ",
+    "to": "Envoy’s audience",
+    "directed": true,
+    "break": "The place where Solomon meets Pharaoh’s messenger after leaving Gâzâ is unnamed in chapter 59."
+  },
+  {
+    "from": "Kâhĕrâ",
+    "to": "Envoy’s audience",
+    "directed": true,
+    "break": "The envoy gives Cairo as the place he saw the other travellers, leaving the next stages of his embassy untold."
+  },
+  {
+    "from": "Envoy’s audience",
+    "to": "Jerusalem",
+    "directed": true,
+    "break": "Solomon goes into his tent to lament in chapter 60. Chapter 61 brings him back to Jerusalem without retracing the outward road."
+  },
+  {
+    "from": "Jerusalem",
+    "to": "Ethiopia",
+    "directed": true,
+    "break": "Chapter 23 follows Tâmrîn back to his queen without naming any stops between the two courts."
+  },
+  {
+    "from": "Gâzâ",
+    "to": "King’s throne",
+    "directed": true,
+    "break": "The heading of chapter 35 shifts to the commander sent to meet the party. The merchant speaks again at court in chapter 36."
+  },
+  {
+    "from": "Ethiopia",
+    "to": "Jerusalem",
+    "directed": true,
+    "break": "The queen travels without a pause in chapter 24. The account gives no course for her caravan."
+  },
+  {
+    "from": "Jerusalem",
+    "to": "Royal lodgings",
+    "directed": true,
+    "break": "Chapter 25 moves from the city to rooms provided near Solomon. The chambers in this panel have no surveyed positions."
+  },
+  {
+    "from": "Royal lodgings",
+    "to": "Palace",
+    "directed": true,
+    "mode": "land",
+    "via": [[1351,142], [1362,174], [1353,203]]
+  },
+  {
+    "from": "Palace",
+    "to": "Chamber",
+    "directed": true,
+    "break": "Chapters 29–30 turn from a feast to two beds and a jar of water. There is no plan of the royal rooms."
+  },
+  { "from": "Chamber", "to": "Bâlâ Zadîsârĕya", "directed": true, "mode": "land", "via": [[874.5,122]] },
+  { "from": "Bâlâ Zadîsârĕya", "to": "Ethiopia", "directed": true, "mode": "land", "via": [[1035.5,122]] },
+  {
+    "from": "Jerusalem",
+    "to": "Horse ground",
+    "directed": true,
+    "break": "Joas first meets the visitor away from court. Chapter 35 gives no name for their meeting place."
+  },
+  {
+    "from": "Horse ground",
+    "to": "Palace",
+    "directed": true,
+    "mode": "land",
+    "via": [[890,173], [1074,167], [1248,175]]
+  },
+  {
+    "from": "Palace",
+    "to": "King’s Gate",
+    "directed": true,
+    "mode": "land",
+    "via": [[1240,258], [1132,267], [1036,258]]
+  },
+  { "from": "King’s Gate", "to": "King’s throne", "directed": true, "mode": "land", "via": [[1067,211]] },
+  {
+    "from": "King’s throne",
+    "to": "Sanctuary",
+    "directed": true,
+    "break": "The welcome in chapter 36 gives way to a separate occasion in chapter 39 when Joas and Zadok confer sovereignty."
+  },
+  { "from": "Sanctuary", "to": "Azâryâs’s house", "directed": true, "mode": "land", "via": [[1063,292]] },
+  { "from": "Azâryâs’s house", "to": "Sanctuary", "directed": true, "mode": "land", "via": [[1064,319]] },
+  { "from": "Azâryâs’s house", "to": "Wagons", "directed": true, "mode": "land", "via": [[881.5,301]] },
+  {
+    "from": "Wagons",
+    "to": "Takkazî camp",
+    "directed": true,
+    "break": "The travelling party goes by way of Gâzâ and Mesrîn. The disclosure waits until chapter 53, when the wagons are lowered."
+  },
+  {
+    "from": "Palace",
+    "to": "Sanctuary",
+    "directed": true,
+    "break": "Zadok’s errand of chapter 51 is described retrospectively in chapter 56. The order gives no street route."
+  },
+  {
+    "from": "Sanctuary",
+    "to": "Wagons",
+    "directed": true,
+    "break": "The gift occurs before departure in chapter 52. The text leaves the precise place where the priest handed it over unnamed."
+  },
+  {
+    "from": "Wagons",
+    "to": "Palace",
+    "directed": true,
+    "break": "The account leaves the travelling party and turns back to the king’s questions in chapter 56."
+  },
+  { "from": "Philistine camp", "to": "Dagon’s house", "directed": true, "mode": "land", "via": [[867.5,581]] },
+  { "from": "Dagon’s house", "to": "Judah", "directed": true, "mode": "land", "via": [[1004,581]] },
+  { "from": "Judah", "to": "Threshing floor", "directed": true, "mode": "land", "via": [[1118.5,581]] },
+  { "from": "Threshing floor", "to": "Zion’s house", "directed": true, "mode": "land", "via": [[1244.5,581]] },
+  {
+    "from": "Jerusalem",
+    "to": "Sea coast",
+    "directed": true,
+    "break": "The account of ’Adrâmî returns to the lifetime of Solomon and names no port at the end of the escort."
+  },
+  { "from": "Sea coast", "to": "Rômê", "directed": true, "mode": "land", "via": [[1129.5,683]] },
+  { "from": "Canaan", "to": "Pharaoh’s city", "directed": true, "mode": "land", "via": [[934,781]] },
+  { "from": "Pharaoh’s city", "to": "Pharaoh’s room", "directed": true, "mode": "land", "via": [[1155,781]] },
+  {
+    "from": "Pharaoh’s room",
+    "to": "Canaan",
+    "directed": true,
+    "mode": "land",
+    "via": [[1179,822], [1050,828], [910,823]]
+  },
+  {
+    "from": "Jerusalem",
+    "to": "Waḳêrôm",
+    "directed": true,
+    "break": "Chapter 84 starts again in Jerusalem. Its single day to Waḳêrôm supplies no connecting road from Bêlôntôs in chapter 55."
+  },
+  {
+    "from": "Waḳêrôm",
+    "to": "’Azyâbâ road",
+    "directed": true,
+    "break": "The narrator sends messengers by ship, turns to Mâkĕdâ and returns to the king approaching the same city. There is no reverse journey along the road."
+  },
+  { "from": "’Azyâbâ road", "to": "Waḳêrôm", "directed": true, "mode": "land", "via": [[150,586]] },
+  { "from": "Waḳêrôm", "to": "Masas", "directed": true, "mode": "land", "via": [[271,586]] },
+  { "from": "Masas", "to": "Bûr", "directed": true, "mode": "land", "via": [[379,586]] },
+  { "from": "Bûr", "to": "Dabra Mâkĕdâ", "directed": true, "mode": "land", "via": [[492,586]] },
+  { "from": "Dabra Mâkĕdâ", "to": "Fortress", "directed": true, "mode": "land", "via": [[631,607]] },
+  {
+    "from": "Fortress",
+    "to": "Dabra Mâkĕdâ",
+    "directed": true,
+    "break": "Attention shifts from the guards at Zion’s pavilion to the queen’s gifts on the third day. The account stays with the celebrations."
+  },
+  { "from": "Dabra Mâkĕdâ", "to": "House of Zion", "directed": true, "mode": "land", "via": [[477,626]] },
+  {
+    "from": "Dabra Mâkĕdâ",
+    "to": "Mâya ’Abaw",
+    "directed": true,
+    "mode": "land",
+    "via": [[649,621], [678,677], [660,730]]
+  },
+  { "from": "Mâya ’Abaw", "to": "Zâwâ", "directed": true, "mode": "land", "via": [[675,797]] },
+  { "from": "Zâwâ", "to": "Gêrrâ", "directed": true, "mode": "land", "via": [[577,888]] },
+  { "from": "Gêrrâ", "to": "City of Zion", "directed": true, "mode": "land", "via": [[419,897]] },
+  {
+    "from": "City of Zion",
+    "to": "Dabra Mâkĕdâ",
+    "directed": true,
+    "break": "After a stay of three months the wagons move on to the city of government. Chapter 94 does not specify the road back."
+  },
+  {
+    "from": "Dabra Mâkĕdâ",
+    "to": "Sâbâ",
+    "directed": true,
+    "break": "Chapter 94 gives a single day to Sâbâ without naming any intervening stage."
+  },
+  { "from": "Sâbâ", "to": "Nôbâ", "directed": true, "mode": "land", "via": [[151,747]] },
+  { "from": "Nôbâ", "to": "Sâbâ", "directed": true, "mode": "land", "via": [[157,774]] },
+  { "from": "Sâbâ", "to": "Egyptian border", "directed": true, "mode": "land", "via": [[193,816]] },
+  {
+    "from": "Egyptian border",
+    "to": "Dabra Mâkĕdâ",
+    "directed": true,
+    "break": "Gifts from two kings intervene before the return to the city of government in chapter 94."
+  },
+  {
+    "from": "Dabra Mâkĕdâ",
+    "to": "’Ab‘ât",
+    "directed": true,
+    "break": "The narrator shifts to a new campaign without specifying the distance to this camp."
+  },
+  { "from": "’Ab‘ât", "to": "India", "directed": true, "mode": "land", "via": [[229,864]] },
+  {
+    "from": "Jerusalem",
+    "to": "Royal house",
+    "directed": true,
+    "break": "In the final prophecy Kâlêb returns from the division of the earth. The royal house has no named city."
+  },
+  { "from": "Royal house", "to": "Monastery", "directed": true, "mode": "land", "via": [[907,886]] },
+  {
+    "from": "Royal house",
+    "to": "Sea of Lîbâ",
+    "directed": true,
+    "mode": "land",
+    "via": [[902,867], [986,864], [1074,869]]
+  },
+  { "from": "Sea of Lîbâ", "to": "Father’s throne", "directed": true, "mode": "land", "via": [[1221.5,886]] }
 ]

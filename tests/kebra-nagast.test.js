@@ -30,7 +30,22 @@ test("Zadok lifts only the outer covering and returns to find boards", () => {
 
 test("The road through Gâzâ and the envoy’s report open distinct passages", () => {
   assert.deepEqual(routes.map(r=>r.stops), [
-    ["Gâzâ","Jerusalem","Gâzâ"],["Jerusalem","Gâzâ"],["Alexandria","Kâhĕrâ"],
+    ["Ethiopia","Gâzâ","Jerusalem","Gâzâ","Mesrîn","Takkazî camp","Sea of Eritrea","Ḳâdês","Medyâm","Bêlôntôs"],
+    ["Jerusalem","Gâzâ","Envoy’s audience","Jerusalem"],
+    ["Alexandria","Kâhĕrâ","Envoy’s audience"],
+    ["Jerusalem","Ethiopia","Gâzâ","King’s throne"],
+    ["Ethiopia","Jerusalem","Royal lodgings","Palace","Chamber","Bâlâ Zadîsârĕya","Ethiopia"],
+    ["Jerusalem","Horse ground","Palace","King’s Gate","King’s throne","Sanctuary"],
+    ["Sanctuary","Azâryâs’s house","Sanctuary","Azâryâs’s house","Wagons","Takkazî camp"],
+    ["Palace","Sanctuary","Wagons","Palace","Sanctuary"],
+    ["Philistine camp","Dagon’s house","Judah","Threshing floor","Zion’s house"],
+    ["Jerusalem","Sea coast","Rômê"],
+    ["Canaan","Pharaoh’s city","Pharaoh’s room","Canaan"],
+    ["Jerusalem","Waḳêrôm","’Azyâbâ road","Waḳêrôm","Masas","Bûr","Dabra Mâkĕdâ","Fortress","Dabra Mâkĕdâ","House of Zion"],
+    ["Dabra Mâkĕdâ","Mâya ’Abaw","Zâwâ","Gêrrâ","City of Zion","Dabra Mâkĕdâ"],
+    ["Dabra Mâkĕdâ","Sâbâ","Nôbâ","Sâbâ","Egyptian border","Dabra Mâkĕdâ","’Ab‘ât","India"],
+    ["Jerusalem","Royal house","Monastery"],
+    ["Royal house","Sea of Lîbâ","Father’s throne"],
   ]);
   assert.match(visits["king/witnesses"].note,/saw nothing/);
   assert.match(visits["envoy/encounter"].note,/priests/);
@@ -60,6 +75,10 @@ test("The resumed account gives a day from Jerusalem to Waḳêrôm", () => {
 test("Chapter numbers resolve to Budge’s chapter URLs in each view", () => {
   const verify = (row,sources) => {
     const urls = row.refs.map(i => sources[i]);
+    if (row.locator==="Colophon") {
+      assert.deepEqual(urls,["https://sacred.plzhalp.us/afr/kn/kn126.htm"]);
+      return;
+    }
     for (const n of row.locator.match(/\d+/g)) {
       const file = "kn" + String(Number(n)+8).padStart(3,"0") + ".htm";
       assert.ok(urls.includes("https://sacred.plzhalp.us/afr/kn/"+file),row.locator);
@@ -67,8 +86,44 @@ test("Chapter numbers resolve to Budge’s chapter URLs in each view", () => {
   };
   for (const mark of Object.values(marks)) verify(mark,board.geography.sources);
   for (const visit of Object.values(visits)) verify(visit,land.books[0].sources);
+  for (const route of timeline.books[0].routes) {
+    for (const visit of route.visits) verify(visit,timeline.books[0].sources);
+  }
   for (const row of [...timeline.geography.events,...timeline.geography.links]) {
     assert.deepEqual(row.books, ["Kebra Nagast"]);
     verify(row,timeline.geography.sources);
+  }
+});
+
+test("The campaign and prophecy stay outside the four geographic controls", () => {
+  assert.deepEqual(Object.keys(land.places.settlements).sort(),["Alexandria","Gâzâ","Jerusalem","Kâhĕrâ"]);
+  assert.match(land.geography.scale.label,/estimated/);
+  for (const place of ["Takkazî camp","Envoy’s audience","Waḳêrôm","Egyptian border","Sea of Lîbâ"]) {
+    assert.ok(land.places.estimates[place],place);
+  }
+  for (const {stops} of routes) {
+    for (let i=1; i<stops.length; i++) {
+      const leg = land.passages.find(p=>p.from===stops[i-1] && p.to===stops[i]);
+      assert.ok(leg?.via?.length || leg?.break,stops[i-1]+" → "+stops[i]);
+      if (!!land.places.estimates[stops[i-1]] !== !!land.places.estimates[stops[i]]) assert.ok(leg.break);
+    }
+  }
+  assert.ok(land.passages.find(p=>p.from==="Waḳêrôm" && p.to==="’Azyâbâ road").break);
+  assert.match(visits["brothers/choice"].note,/Israel receives the chariot/);
+});
+
+test("The assembly frames the two inheritances and Isaac speaks last", () => {
+  const sequence = ["heaven","book","division","merchant","return","captivity","succession","youngest",
+    "resume","throne","renewal","levites","gifts-east","bridle","seals","alliance","brothers","choice","amen","colophon"];
+  for (let i=1; i<sequence.length; i++) assert.ok(events[sequence[i-1]].t < events[sequence[i]].t);
+  assert.match(events.choice.note,/Gabra Masḳal receives Zion.*Israel chooses the chariot/);
+  assert.match(events.colophon.note,/Isaac/);
+  assert.equal(events.colophon.locator,"Colophon");
+  const visits = timeline.books[0].routes.flatMap(r=>r.visits);
+  for (const e of timeline.geography.events) {
+    const v = visits.find(v=>v.place===e.name);
+    assert.equal(v.locator,e.locator);
+    assert.notEqual(v.note,e.note);
+    assert.deepEqual(v.refs.map(i=>timeline.books[0].sources[i]),e.refs.map(i=>timeline.geography.sources[i]));
   }
 });

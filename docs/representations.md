@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,654 events and 1633 links each have a locator and at least one source. The 77 genealogies have 2658 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5381 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,711 events and 1638 links each have a locator and at least one source. The 77 genealogies have 2674 cards and 662 named forms with context. Each card identifies a scene or passage and cites its evidence. The 268 analytical diagrams use 15 forms with 298 zoomable zones and 5427 indexed stops.
 
 <!-- /guide -->
 
@@ -153,7 +153,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Hierarchy | [chronicle · 90](../data/hierarchy-timeline/geography.json) | [38 / 1 / 28](../data/hierarchy-kin/geography.json) | [board · Vis and Callidus](../data/hierarchy-witnesses/map.json) | — |
 | Ibn Battuta, Travels | [chronicle · 15](../data/ibn-battuta-timeline/geography.json) | — | [itinerary · How long did he stay?](../data/ibn-battuta-itinerary/map.json) | — |
 | Kalevala | [chronicle · 72](../data/kalevala-timeline/geography.json) | [28 / 5 / 15](../data/kalevala-kin/geography.json) | [board · Three accounts of the lid](../data/kalevala-lid/map.json) | — |
-| Kebra Nagast | [chronicle · 32](../data/kebra-nagast-timeline/geography.json) | — | [board · What Zadok lifts](../data/kebra-nagast/map.json) | — |
+| Kebra Nagast | [chronicle · 89](../data/kebra-nagast-timeline/geography.json) | — | [board · What Zadok lifts](../data/kebra-nagast/map.json) | — |
 | The Library Trilogy | [chronicle · 69](../data/library-trilogy-timeline/geography.json) | [33 / 1 / 29](../data/library-trilogy-kin/geography.json) | [board · What can they tell?](../data/library-trilogy-witnesses/map.json) | — |
 | The Locked Tomb | [chronicle · 61](../data/locked-tomb-timeline/geography.json) | — | [board · Whose hands?](../data/locked-tomb-voices/map.json) | — |
 | The Soft Touch | [chronicle · 32](../data/low-town-return-timeline/geography.json) | — | [board · Before the frown](../data/low-town-return-face/map.json) | — |
@@ -226,7 +226,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Laxdæla Saga | — | [57 / 18 / 16](../data/laxdaela-kin/geography.json) | [board · Two Bollis, two debts](../data/laxdaela/map.json) | — |
 | The Oresteia | — | [33 / 6 / 23](../data/oresteia-kin/geography.json) | [board · Three choruses intervene](../data/oresteia/map.json) | — |
 | Pan Tadeusz | — | [27 / 4 / 21](../data/pan-tadeusz-kin/geography.json) | [board · A toast returned](../data/pan-tadeusz/map.json) | — |
-| Parallel Lives | — | [18 / 4 / 10](../data/parallel-lives-kin/geography.json) | [board · How two Lives meet](../data/parallel-lives/map.json) | — |
+| Parallel Lives | — | [34 / 12 / 10](../data/parallel-lives-kin/geography.json) | [board · How two Lives meet](../data/parallel-lives/map.json) | — |
 | Dream of the Red Chamber | — | [10 / 4 / 2](../data/red-chamber-kin/geography.json) | [board · Out of earshot](../data/red-chamber/map.json) | — |
 | Noli Me Tángere and El Filibusterismo | — | [39 / 8 / 21](../data/rizal-kin/geography.json) | [board · Who left the boat?](../data/rizal/map.json) | — |
 | The Theban Plays | — | [23 / 5 / 14](../data/theban-plays-kin/geography.json) | [board · Blind spots](../data/theban-plays/map.json) | — |

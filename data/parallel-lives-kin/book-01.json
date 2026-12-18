@@ -1,31 +1,366 @@
 {
   "title": "Parallel Lives",
-  "limits": "Selected lines in Clough’s Demetrius, Antony and Caesar. The three families have independent generations. Broken father lines mark alternatives for Demetrius, an attribution in Caesar and adoption in Antony. A marriage to the boy’s mother is compatible with both accounts of Demetrius’s birth.",
-  "sources": ["https://www.gutenberg.org/cache/epub/674/pg674.txt"],
+  "limits": "Selected lines in Demetrius, Caesar, Pompey and Antony. The routes follow episodes as well as descent. L counts lines in Clough, including the Gutenberg header. Perrin supplies a second English rendering. The Macedonian panel follows Phila’s children. The other sons occur in Demetrius’s note. The comparison judges how power was acquired. It cannot decide the disputed fatherhood. Broken lines distinguish the reported fathers, the attribution of Caesarion and Claudius’s adoption of Nero. The link from Antony to Cleopatra marks their partnership. Vertical spacing between households carries no measure of time.",
+  "sources": [
+    "https://www.gutenberg.org/cache/epub/674/pg674.txt",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Demetrius*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Demetrius+Antony*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Pompey*.html"
+  ],
   "routes": [
     {
       "name": "The common account",
-      "note": "Demetrius · L57004–57011, L58757–58762. Begin with the king and end with the son who receives the urn.",
+      "note": "A son who can stand armed beside the king ends by forbidding his own men to accept his seal.",
+      "visits": [
+        {
+          "id": "common/elder",
+          "place": "Antigonus",
+          "label": "The title travels",
+          "locator": "Demetrius · L57003–57011 · Demetrius · L57460–57480",
+          "note": "In the usual account the king is Demetrius’s father. News of the victory at sea brings Antigonus a diadem. He sends another to his son and addresses him as king.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "common/demetrius",
+          "place": "Demetrius",
+          "label": "A javelin in the audience room",
+          "locator": "Demetrius · L57033–57049, L57847–57856",
+          "note": "Antigonus wants ambassadors to see that he trusts his armed son. Later he presents Demetrius to the army as his successor. Neither gesture depends on the narrator proving a blood tie.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "common/son",
+          "place": "Antigonus the son",
+          "label": "An order to disregard orders",
+          "locator": "Demetrius · L58700–58724",
+          "note": "The captive Demetrius tells his officers to ignore letters in his name, even sealed ones. He wants the cities kept for Antigonus. The heir offers himself in exchange for the prisoner.",
+          "refs": [0, 1]
+        }
+      ],
       "stops": ["Antigonus", "Demetrius", "Antigonus the son"],
-      "refs": [0]
+      "refs": [0, 1]
     },
     {
       "name": "The other account",
-      "note": "Demetrius · L57004–57011, L58757–58762. Begin with the king’s brother. The last two cards stay the same.",
+      "note": "Begin with the king’s brother. The second account changes who fathered Demetrius. Follow what the king can still give and what his heir receives.",
+      "visits": [
+        {
+          "id": "other/brother",
+          "place": "The king’s brother",
+          "label": "An early death",
+          "locator": "Demetrius · L57003–57011",
+          "note": "Some make this brother the father and put his death before the widow’s marriage to Antigonus. In the first account the uncle figures in the explanation of the boy’s name.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "other/demetrius",
+          "place": "Demetrius",
+          "label": "A succession in doubt",
+          "locator": "Demetrius · L57877–57897 · Comparison of Demetrius and Antony · L61477–61511",
+          "note": "The comparison speaks of inherited power. In battle, however, Demetrius pursues too far and elephants block his return. The old king dies waiting for him.",
+          "refs": [0, 1, 4]
+        },
+        {
+          "id": "other/son",
+          "place": "Antigonus the son",
+          "label": "The last procession",
+          "locator": "Demetrius · L58746–58778",
+          "note": "After three years of captivity Demetrius dies. Antigonus receives the golden urn at sea. At Corinth the oars keep time with a flute and the spectators see the heir weeping. The remains go on to Demetrias.",
+          "refs": [0, 1]
+        }
+      ],
       "stops": ["The king’s brother", "Demetrius", "Antigonus the son"],
-      "refs": [0]
+      "refs": [0, 1, 4]
     },
     {
       "name": "Five generations",
-      "note": "Antony · L61461–61474. Follow descent to Nero through his mother.",
+      "note": "Count from Antony through the daughter whom the text calls Antonia. The surname of her son resurfaces in the adopted name of her great-grandson.",
+      "visits": [
+        {
+          "id": "descent/antony",
+          "place": "Antony",
+          "label": "Power and birth",
+          "locator": "Comparison of Demetrius and Antony · L61477–61511",
+          "note": "The comparison asks what Antony’s father could have left him. Little military reputation passes to Antony, yet he wins a share of Caesar’s power.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "descent/antonia",
+          "place": "Antonia",
+          "label": "The named daughter",
+          "locator": "Antony · L61459–61474",
+          "note": "At the end of the Life one sister is identified through her husband. The second receives a name and praise for her judgment before Plutarch traces her children.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "descent/germanicus",
+          "place": "Germanicus",
+          "label": "One line continues",
+          "locator": "Antony · L61459–61474",
+          "note": "Of Drusus’s two sons it is Germanicus whose children the narrator now counts. Caius’s reign ends violently, but his sister Agrippina has a son.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "descent/agrippina",
+          "place": "Agrippina",
+          "label": "A birth before a marriage",
+          "locator": "Antony · L61459–61474",
+          "note": "The order matters. Agrippina first bears Lucius Domitius to Ahenobarbus. Only then does the narrative give her to Claudius.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "descent/nero",
+          "place": "Nero",
+          "label": "An emperor in living memory",
+          "locator": "Antony · L61459–61474",
+          "note": "Nero’s murder of his mother closes the descent. Plutarch counts him fifth from Antony and judges that his conduct nearly ruined the empire.",
+          "refs": [0, 3]
+        }
+      ],
       "stops": ["Antony", "Antonia", "Germanicus", "Agrippina", "Nero"],
-      "refs": [0]
+      "refs": [0, 4, 3]
     },
     {
       "name": "The adopted son",
-      "note": "Antony · L61461–61474. The emperor adopts Domitius after marrying his mother.",
-      "stops": ["Claudius", "Nero"],
-      "refs": [0]
+      "note": "The second path from Antonia to Nero runs through her other son. One marriage joins two generations of the same family.",
+      "visits": [
+        {
+          "id": "adoption/antonia",
+          "place": "Antonia",
+          "label": "Two brothers",
+          "locator": "Antony · L61459–61474",
+          "note": "The genealogy opens two possible ways forward by naming Germanicus and Claudius side by side. Here follow the future emperor Claudius.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "adoption/drusus",
+          "place": "Drusus",
+          "label": "A stepfather",
+          "locator": "Antony · L61459–61474",
+          "note": "Drusus enters the list as Livia’s son and Caesar’s stepson. The description already makes room for a family tie distinct from descent.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "adoption/claudius",
+          "place": "Claudius",
+          "label": "A niece and her child",
+          "locator": "Antony · L61459–61474",
+          "note": "Agrippina is his brother’s daughter. Their marriage puts Claudius in a position to adopt her son.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "adoption/nero",
+          "place": "Nero",
+          "label": "Two names for one boy",
+          "locator": "Antony · L61459–61474",
+          "note": "The child introduced as Lucius Domitius reappears as Nero Germanicus. The new name comes from Claudius, while the count of five still goes through Agrippina.",
+          "refs": [0, 3]
+        }
+      ],
+      "stops": ["Antonia", "Drusus", "Claudius", "Nero"],
+      "refs": [0, 3]
+    },
+    {
+      "name": "Stratonice in Upper Asia",
+      "note": "A marriage secures an alliance, then a second marriage brings a kingdom. A promise of release later turns on this couple.",
+      "visits": [
+        {
+          "id": "asia/phila",
+          "place": "Phila",
+          "label": "An advantageous match",
+          "locator": "Demetrius · L57365–57385, L58174–58181, L58780–58786",
+          "note": "Phila’s earlier marriage to Craterus gives her standing with the Macedonians. Antigonus uses her family ties to argue for the match with his son.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "asia/princess",
+          "place": "Young Stratonice",
+          "label": "The daughter sails",
+          "locator": "Demetrius · L57952–57962, L57976–57985",
+          "note": "Seleucus wants an alliance to match those of Lysimachus. Demetrius sets sail with his daughter and Seleucus eventually takes Stratonice to Antioch.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "asia/seleucus",
+          "place": "Seleucus",
+          "label": "A father hears the diagnosis",
+          "locator": "Demetrius · L58189–58210, L58227–58248",
+          "note": "The physician observes the sick prince’s response to Stratonice. Confronted with the discovery, Seleucus makes a public arrangement for the couple to share rule.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "asia/antiochus",
+          "place": "Antiochus",
+          "label": "Intercession deferred",
+          "locator": "Demetrius · L58700–58724 · Demetrius · L58748–58755",
+          "note": "Seleucus holds out the prospect of freeing Demetrius when the couple arrive. Delay outlasts the prisoner. Plutarch records both criticism of Seleucus and his grief.",
+          "refs": [0, 1]
+        }
+      ],
+      "stops": ["Phila", "Young Stratonice", "Seleucus", "Antiochus"],
+      "refs": [0, 1]
+    },
+    {
+      "name": "A marriage between rivals",
+      "note": "Read Caesar’s political bargain alongside the domestic catastrophe related in Pompey.",
+      "visits": [
+        {
+          "id": "alliance/cornelia",
+          "place": "Cornelia",
+          "label": "The funeral speech",
+          "locator": "Caesar · L44690–44702, L44997–45016",
+          "note": "Caesar’s public praise of a young wife wins sympathy. Soon the narrator brings back Cornelia as the mother of the daughter whom Caesar gives to Pompey.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "alliance/julia",
+          "place": "Julia",
+          "label": "The broken engagement",
+          "locator": "Caesar · L44997–45007",
+          "note": "Already promised to Servilius, Julia is betrothed anew. Cato protests at the use of marriages to distribute public offices.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "alliance/pompey",
+          "place": "Pompey",
+          "label": "Support in the forum",
+          "locator": "Caesar · L45012–45017",
+          "note": "Pompey backs the laws and secures Caesar’s command. The biographer makes the political return on the marriage immediate.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "alliance/girl",
+          "place": "Julia’s infant",
+          "label": "A grave in the field of Mars",
+          "locator": "Caesar · L45365–45375 · Pompey · L40307–40324",
+          "note": "The daughter lives only days. Pompey had planned to bury Julia near Alba. The people take her body to the field of Mars, moved, Plutarch suggests in Pompey, by pity for Julia herself.",
+          "refs": [0, 2, 5]
+        }
+      ],
+      "stops": ["Cornelia", "Julia", "Pompey", "Julia’s infant"],
+      "refs": [0, 2, 5]
+    },
+    {
+      "name": "Which Caesar?",
+      "note": "Compare the wording of the two Lives and keep the dictator apart from the later victor who decides the boy’s fate.",
+      "visits": [
+        {
+          "id": "namesake/caesar",
+          "place": "Caesar",
+          "label": "A son in the departure notice",
+          "locator": "Caesar · L46188–46194",
+          "note": "The dictator leaves Egypt for Syria. In telling what follows for the queen, Caesar identifies him directly as father.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "namesake/cleopatra",
+          "place": "Cleopatra",
+          "label": "A place beside the queen",
+          "locator": "Antony · L60482–60502",
+          "note": "In Antony, the proclamation gives Caesarion a share with his mother. Here the text calls him the reputed son of the earlier Caesar.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "namesake/caesarion",
+          "place": "Caesarion",
+          "label": "An invitation to turn back",
+          "locator": "Antony · L61283–61300",
+          "note": "His mother sends him away with treasure. His tutor Rhodon persuades him to return with the promise of a crown. Plutarch reports a warning against too many Caesars. The boy dies after Cleopatra.",
+          "refs": [0, 3]
+        }
+      ],
+      "stops": ["Caesar", "Cleopatra", "Caesarion"],
+      "refs": [0, 2, 3]
+    },
+    {
+      "name": "The sons of Fulvia",
+      "note": "The terms of the peace leave Fulvia bearing the blame. Octavia later takes responsibility for her children.",
+      "visits": [
+        {
+          "id": "fulvia/fulvia",
+          "place": "Fulvia",
+          "label": "A death at Sicyon",
+          "locator": "Antony · L59098–59105, L59683–59694",
+          "note": "Fulvia falls ill on the way to meet Antony. Once she is dead he can shift blame for the fighting onto her, and friends of both leaders urge a settlement.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "fulvia/antyllus",
+          "place": "Antyllus",
+          "label": "A tutor’s betrayal",
+          "locator": "Antony · L61020–61026 · Antony · L61283–61300",
+          "note": "At Alexandria Antony celebrates his eldest son’s coming of age. Theodorus later betrays his pupil and steals the jewel at his neck.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "fulvia/octavia",
+          "place": "Octavia",
+          "label": "The children who survive",
+          "locator": "Antony · L60472–60481, L61444–61451",
+          "note": "Even before the final defeat, Octavia looks after Fulvia’s children in Rome. She subsequently raises the survivors of all three households together.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "fulvia/young-antony",
+          "place": "Young Antony",
+          "label": "Another marriage",
+          "locator": "Antony · L61444–61464",
+          "note": "When Octavia releases Agrippa from his marriage to her daughter, she gives the young woman to Fulvia’s surviving son. The narrator ranks him high in Caesar’s favour.",
+          "refs": [0, 3]
+        }
+      ],
+      "stops": ["Fulvia", "Antyllus", "Octavia", "Young Antony"],
+      "refs": [0, 3]
+    },
+    {
+      "name": "The children of Alexandria",
+      "note": "What does acknowledging a child mean at court? The twins receive names, two sons receive territories and the daughter survives the dynasty.",
+      "visits": [
+        {
+          "id": "alexandria/antony",
+          "place": "Antony",
+          "label": "Names for the twins",
+          "locator": "Antony · L59884–59892",
+          "note": "Roman critics resent his acknowledgement of the twins. Antony answers by defending the foundation of royal lines across the world.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "alexandria/cleopatra",
+          "place": "Cleopatra",
+          "label": "Seats of unequal height",
+          "locator": "Antony · L60482–60502",
+          "note": "Above the crowd stand two thrones of gold on a silver platform. The children sit lower down while Antony distributes realms.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "alexandria/alexander",
+          "place": "Alexander",
+          "label": "An unconquered possession",
+          "locator": "Antony · L60482–60502",
+          "note": "The boy wears a Median tiara. One part of his grant can take effect only in the future, after the conquest of Parthia.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "alexandria/ptolemy",
+          "place": "Ptolemy",
+          "label": "A different costume",
+          "locator": "Antony · L60482–60502",
+          "note": "The other prince’s cap evokes Alexander’s successors. Plutarch has the princes salute their parents before different guards receive them.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "alexandria/moon",
+          "place": "Young Cleopatra",
+          "label": "A marriage after defeat",
+          "locator": "Antony · L59884–59892 · Antony · L61444–61464",
+          "note": "The girl called Moon in the naming scene reappears as the daughter who marries Juba. The family list puts this survival in the care of Octavia.",
+          "refs": [0, 3]
+        }
+      ],
+      "stops": ["Antony", "Cleopatra", "Alexander", "Ptolemy", "Young Cleopatra"],
+      "refs": [0, 3]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "title": "Parallel Lives",
-  "limits": "Clough, Theseus, Alexander, Demosthenes and Antony. Modern shores simplified from Natural Earth. Projected Pleiades points (contributors, CC BY 3.0) locate places broadly. G. Reger and J. McK. Camp II supply Troezen, Epidaurus, the Isthmus and Crommyon. J.S. Traill supplies Eleusis and Athens. J. Fossey and J. Morin supply Chaeronea and Anticyra. The modern Cephisus follows J. Becker’s Pleiades trace (© OpenStreetMap contributors, ODbL), simplified here. Plutarch gives no precise site for the oak. Ridges and hills sketch high ground from Mapzen Terrain Tiles (EU-funded Copernicus EU-DEM, USGS terrain data). The tracks are schematic. The sword and sacks illustrate the captions. The right margin imagines the scenes outside the scale of the map.",
+  "limits": "Central Greece in nine Lives, with line numbers in Clough including the Gutenberg header. Natural Earth shores omit tiny Psyttalea. Pleiades contributors (CC BY 3.0) supply representative points. G. Reger and J. McK. Camp II cover Sicyon to Megara and Epidaurus to Calauria. J.S. Traill covers Attica, Aegina, Salamis and Psyttalea. J. Fossey and J. Morin cover Boeotia and Phocis. The modern Cephisus follows a simplified trace by J. Becker in Pleiades (© OpenStreetMap contributors, ODbL). High ground follows Mapzen Terrain Tiles (EU-funded Copernicus EU-DEM, USGS terrain data). Tracks and landings are schematic. Island points represent entire islands. The oak’s site and ancient marsh boundaries remain uncertain. The sword, sacks and margin scenes are imagined and outside the scale.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/674/pg674.txt",
     "https://pleiades.stoa.org/places/570756",
@@ -11,6 +11,23 @@
     "https://pleiades.stoa.org/places/579885",
     "https://pleiades.stoa.org/places/540701",
     "https://pleiades.stoa.org/places/540642",
+    "https://pleiades.stoa.org/places/570182",
+    "https://pleiades.stoa.org/places/570668",
+    "https://pleiades.stoa.org/places/540726",
+    "https://pleiades.stoa.org/places/540755",
+    "https://pleiades.stoa.org/places/540987",
+    "https://pleiades.stoa.org/places/541011",
+    "https://pleiades.stoa.org/places/541138",
+    "https://pleiades.stoa.org/places/541063",
+    "https://pleiades.stoa.org/places/541126",
+    "https://pleiades.stoa.org/places/540913",
+    "https://pleiades.stoa.org/places/580122",
+    "https://pleiades.stoa.org/places/580062",
+    "https://pleiades.stoa.org/places/579844",
+    "https://pleiades.stoa.org/places/580101",
+    "https://pleiades.stoa.org/places/580094",
+    "https://pleiades.stoa.org/places/570325",
+    "https://pleiades.stoa.org/places/570468",
     "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
     "https://creativecommons.org/licenses/by/3.0/",
     "https://pleiades.stoa.org/places/540700/osm-location-of-cephissus",
@@ -80,7 +97,7 @@
       "tint": "#95422f",
       "major": true,
       "stops": ["Troezen", "Epidaurus", "Isthmus", "Crommyon", "Eleusis", "Athens"],
-      "refs": [0, 1, 2, 3, 4, 5, 6, 9, 10, 13]
+      "refs": [0, 1, 2, 3, 4, 5, 6, 26, 27, 30]
     },
     {
       "name": "Three memories",
@@ -92,7 +109,7 @@
           "label": "A local name",
           "locator": "Alexander · L41929–41936",
           "note": "Alexander is said to have charged first. Plutarch remembers an oak near the Cephisus. People named it for the king because they said his tent stood beneath it.",
-          "refs": [0, 11, 12],
+          "refs": [0, 28, 29],
           "links": [
             { "hash": "#parallel-lives?item=charge", "label": "The passage in its Life" }
           ]
@@ -123,7 +140,7 @@
       "tint": "#87611c",
       "major": true,
       "stops": ["Alexander’s oak", "The funeral speech", "The second load"],
-      "refs": [0, 11, 12]
+      "refs": [0, 28, 29]
     },
     {
       "name": "The grain carriers",
@@ -152,7 +169,614 @@
       "tint": "#156061",
       "major": true,
       "stops": ["Chaeronea", "Anticyra"],
-      "refs": [0, 7, 8, 9, 10, 11, 12, 13]
+      "refs": [0, 7, 8, 26, 27, 28, 29, 30]
+    },
+    {
+      "name": "Alexander in Greece",
+      "note": "From a reported charge to an oracle extracted by force. Timoclea’s answer takes Alexander back to the memory of his father’s battle.",
+      "visits": [
+        {
+          "id": "alexander/band",
+          "place": "Chaeronea",
+          "label": "Who charged first?",
+          "locator": "Alexander · L41929–41938",
+          "note": "The Life credits Alexander with leading the charge against the Sacred Band only as a report. Plutarch can speak for the tree he remembers. The graves of Macedonians stand nearby.",
+          "refs": [0, 7],
+          "links": [
+            { "hash": "#parallel-lives?item=charge", "label": "A charge and a local name" }
+          ]
+        },
+        {
+          "id": "alexander/timoclea",
+          "place": "Thebes",
+          "label": "A prisoner names her brother",
+          "locator": "Alexander · L42034–42055, L42065–42083",
+          "note": "Years later the army sacks Thebes. Timoclea, brought before Alexander after killing a Thracian officer, identifies herself through Theagenes, who died fighting Philip at Chaeronea. Alexander frees her and her children.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#parallel-lives?item=line-41641", "label": "Open the Life of Alexander" }
+          ]
+        },
+        {
+          "id": "alexander/command",
+          "place": "Isthmus",
+          "label": "The Greek command",
+          "locator": "Alexander · L42106–42112",
+          "note": "The assembled Greeks name Alexander general for the war against Persia. Envoys and philosophers come to congratulate him. One man nearby makes no move to join the visitors.",
+          "refs": [0, 3],
+          "links": [
+            { "hash": "#parallel-lives?item=line-41641", "label": "Open the Life of Alexander" }
+          ]
+        },
+        {
+          "id": "alexander/sun",
+          "place": "Corinth",
+          "label": "Diogenes in the sun",
+          "locator": "Alexander · L42110–42123",
+          "note": "Alexander goes to find Diogenes in the suburb called Cranium. The favour the philosopher wants is an unobstructed share of sunlight. The city marks the neighbourhood of the encounter.",
+          "refs": [0, 9],
+          "links": [
+            { "hash": "#parallel-lives?item=line-41641", "label": "Open the Life of Alexander" }
+          ]
+        },
+        {
+          "id": "alexander/oracle",
+          "place": "Delphi",
+          "label": "An answer under pressure",
+          "locator": "Alexander · L42125–42135",
+          "note": "The priestess refuses consultation on a forbidden day. As Alexander tries to drag her to the temple she calls him invincible. He chooses to hear the remark as the oracle he came for.",
+          "refs": [0, 11],
+          "links": [
+            { "hash": "#parallel-lives?item=line-41641", "label": "Open the Life of Alexander" }
+          ]
+        }
+      ],
+      "tint": "#862c43",
+      "major": true,
+      "stops": ["Chaeronea", "Thebes", "Isthmus", "Corinth", "Delphi"],
+      "refs": [0, 7, 15, 3, 9, 11, 26, 27, 30]
+    },
+    {
+      "name": "The embassy and the dead",
+      "note": "Follow the Athenian proposal to Thebes, then the outcome at Chaeronea. The last leg brings home the bones of the fallen.",
+      "visits": [
+        {
+          "id": "demosthenes/counsel",
+          "place": "Athens",
+          "label": "A motion in a silent assembly",
+          "locator": "Demosthenes · L54610–54620",
+          "note": "Philip has taken Phocis. In the silence Demosthenes proposes an alliance with Thebes. The Athenians send him and others to argue for it.",
+          "refs": [0, 6],
+          "links": [
+            { "hash": "#parallel-lives?item=line-54060", "label": "Open the Life of Demosthenes" }
+          ]
+        },
+        {
+          "id": "demosthenes/embassy",
+          "place": "Thebes",
+          "label": "Competing embassies",
+          "locator": "Demosthenes · L54618–54635",
+          "note": "Marsyas supplies the names of Philip’s envoys. Plutarch draws on Theopompus for the effect of Demosthenes’s words. The Thebans accept the danger of war.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#parallel-lives?item=line-54060", "label": "Open the Life of Demosthenes" }
+          ]
+        },
+        {
+          "id": "demosthenes/shield",
+          "place": "Chaeronea",
+          "label": "The shield left behind",
+          "locator": "Demosthenes · L54673–54699, L54721–54725",
+          "note": "Plutarch praises the speaker’s courage in advising battle and condemns him for fleeing it. He credits Pytheas with the taunt about the good fortune proclaimed on the discarded shield.",
+          "refs": [0, 7],
+          "links": [
+            { "hash": "#parallel-lives?item=line-54060", "label": "Open the Life of Demosthenes" }
+          ]
+        },
+        {
+          "id": "demosthenes/bones",
+          "place": "Athens",
+          "label": "A public choice",
+          "locator": "Demosthenes · L54715–54731",
+          "note": "The bones of the dead return for burial. The Athenians choose the very man whose counsel led toward battle to deliver the funeral speech. Plutarch sees that choice as evidence against Theopompus.",
+          "refs": [0, 6],
+          "links": [
+            { "hash": "#parallel-lives?item=oration", "label": "The funeral speech" }
+          ]
+        }
+      ],
+      "tint": "#7b3926",
+      "major": true,
+      "stops": ["Athens", "Thebes", "Chaeronea", "Athens"],
+      "refs": [0, 6, 15, 7, 27, 30]
+    },
+    {
+      "name": "Demosthenes in exile",
+      "note": "A civic decree brings the orator home by ship. A death sentence follows his second flight. His death at Calauria leaves Athens with another decision.",
+      "visits": [
+        {
+          "id": "demosthenes/fine",
+          "place": "Athens",
+          "label": "The escape",
+          "locator": "Demosthenes · L54900–54919",
+          "note": "The court he proposed fines Demosthenes fifty talents. He escapes prison. The pursuers he fears turn out to be political enemies bringing money for the journey.",
+          "refs": [0, 6],
+          "links": [
+            { "hash": "#parallel-lives?item=line-54060", "label": "Open the Life of Demosthenes" }
+          ]
+        },
+        {
+          "id": "demosthenes/recall",
+          "place": "Aegina",
+          "label": "A ship sent by decree",
+          "locator": "Demosthenes · L54920–54928, L54961–54966",
+          "note": "Plutarch names both Aegina and Troezen as places of exile without giving their order. The Athenians send their ship to Aegina, where the homeward passage begins.",
+          "refs": [0, 21],
+          "links": [
+            { "hash": "#parallel-lives?item=line-54060", "label": "Open the Life of Demosthenes" }
+          ]
+        },
+        {
+          "id": "demosthenes/harbour",
+          "place": "Piraeus",
+          "label": "A welcome at the port",
+          "locator": "Demosthenes · L54964–54972",
+          "note": "Citizens, magistrates and priests come to meet him. Demetrius the Magnesian attributes to the returning exile a boast that his fellow citizens have recalled him entirely of their own accord.",
+          "refs": [0, 20],
+          "links": [
+            { "hash": "#parallel-lives?item=line-54060", "label": "Open the Life of Demosthenes" }
+          ]
+        },
+        {
+          "id": "demosthenes/second-flight",
+          "place": "Athens",
+          "label": "A second departure",
+          "locator": "Demosthenes · L54972–54993",
+          "note": "The city finds him a public task worth exactly the amount of his fine. The reprieve is brief. At news of the commanders’ approach he flees again and the people sentence him to death.",
+          "refs": [0, 6],
+          "links": [
+            { "hash": "#parallel-lives?item=line-54060", "label": "Open the Life of Demosthenes" }
+          ]
+        },
+        {
+          "id": "demosthenes/altar",
+          "place": "Calauria",
+          "label": "The last sanctuary",
+          "locator": "Demosthenes · L55006–55015, L55026–55067",
+          "note": "Archias finds him in Neptune’s temple. Demosthenes dies by the altar. Plutarch records several accounts of poison and Demochares’ dissenting view that the gods delivered his relative. The point represents the island.",
+          "refs": [0, 24],
+          "links": [
+            { "hash": "#parallel-lives?item=line-54060", "label": "Open the Life of Demosthenes" }
+          ]
+        },
+        {
+          "id": "demosthenes/statue",
+          "place": "Athens",
+          "label": "Honours after death",
+          "locator": "Demosthenes · L55071–55083",
+          "note": "The people set up a bronze statue and provide for the eldest of his family. Plutarch disputes the story that the dying man himself composed the inscription at Calauria.",
+          "refs": [0, 6],
+          "links": [
+            { "hash": "#parallel-lives?item=line-54060", "label": "Open the Life of Demosthenes" }
+          ]
+        }
+      ],
+      "tint": "#3a596f",
+      "major": true,
+      "stops": ["Athens", "Aegina", "Piraeus", "Athens", "Calauria", "Athens"],
+      "refs": [0, 6, 21, 20, 24, 26, 27]
+    },
+    {
+      "name": "Pelopidas and the Sacred Band",
+      "note": "The disguised return to Thebes and two later battles. Read the pass near Tegyrae against Plutarch’s account of the last stand at Chaeronea in Pelopidas L17938–17947.",
+      "visits": [
+        {
+          "id": "pelopidas/outlaw",
+          "place": "Thebes",
+          "label": "The citadel changes hands",
+          "locator": "Pelopidas · L17558–17581",
+          "note": "The Spartan garrison remains in the Cadmea after the officer responsible loses his post. Pelopidas is among the men who get away and are declared outlaws.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#parallel-lives?item=line-17425", "label": "Open the Life of Pelopidas" }
+          ]
+        },
+        {
+          "id": "pelopidas/exiles",
+          "place": "Athens",
+          "label": "A precedent in reverse",
+          "locator": "Pelopidas · L17583–17609",
+          "note": "Despite pressure from Sparta, Athens shelters the exiles. Pelopidas points to Thrasybulus, who set out from Thebes to liberate Athens. He asks his companions to reverse that journey.",
+          "refs": [0, 6],
+          "links": [
+            { "hash": "#parallel-lives?item=line-17425", "label": "Open the Life of Pelopidas" }
+          ]
+        },
+        {
+          "id": "pelopidas/hounds",
+          "place": "Thriasian plain",
+          "label": "A party of hunters",
+          "locator": "Pelopidas · L17617–17632",
+          "note": "The plan leaves Pherenicus and others on the plain to protect the families if the attempt fails. Twelve go on disguised as hunters with dogs and poles. The point stands for the plain.",
+          "refs": [0, 19],
+          "links": [
+            { "hash": "#parallel-lives?item=line-17425", "label": "Open the Life of Pelopidas" }
+          ]
+        },
+        {
+          "id": "pelopidas/return",
+          "place": "Thebes",
+          "label": "The morning assembly",
+          "locator": "Pelopidas · L17761–17782",
+          "note": "Lights, noise and confusion keep the garrison inside the citadel. When the rest of the exiles arrive at daybreak the assembly greets the little party as liberators.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#parallel-lives?item=line-17425", "label": "Open the Life of Pelopidas" }
+          ]
+        },
+        {
+          "id": "pelopidas/detour",
+          "place": "Orchomenus",
+          "label": "An approach cut short",
+          "locator": "Pelopidas · L17849–17862",
+          "note": "A report that the garrison has gone draws Pelopidas toward the city. News of reinforcements turns him back. Plutarch describes a passage constrained by mountains and the marshes of the Melas.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#parallel-lives?item=line-17425", "label": "Open the Life of Pelopidas" }
+          ]
+        },
+        {
+          "id": "pelopidas/pass",
+          "place": "Tegyrae",
+          "label": "An opening in the line",
+          "locator": "Pelopidas · L17880–17903",
+          "note": "The retreating Thebans run into Spartans coming from Locris. Offered a lane of escape as the enemy gives ground, Pelopidas instead turns on the men still standing. The authorities disagree on Spartan company strength.",
+          "refs": [0, 17],
+          "links": [
+            { "hash": "#parallel-lives?item=line-17425", "label": "Open the Life of Pelopidas" }
+          ]
+        },
+        {
+          "id": "pelopidas/leuctra",
+          "place": "Leuctra",
+          "label": "A dispute over a dream",
+          "locator": "Pelopidas · L17976–18004, L18015–18035, L18045–18056",
+          "note": "Before a later battle, the leaders debate what a dream requires. The augur identifies a chestnut filly as the victim. Plutarch gives Pelopidas in command of the Sacred Band as much credit as Epaminondas for the victory.",
+          "refs": [0, 18],
+          "links": [
+            { "hash": "#parallel-lives?item=line-17425", "label": "Open the Life of Pelopidas" }
+          ]
+        }
+      ],
+      "tint": "#3e4f86",
+      "major": true,
+      "stops": ["Thebes", "Athens", "Thriasian plain", "Thebes", "Orchomenus", "Tegyrae", "Leuctra"],
+      "refs": [0, 15, 6, 19, 13, 17, 18, 27, 30]
+    },
+    {
+      "name": "Fire for Plataea",
+      "note": "Aristides preserves a round trip and an epitaph. The return retraces the outward path by convention. The reported time and distance have not been used for the scale.",
+      "visits": [
+        {
+          "id": "aristides/ashes",
+          "place": "Plataea",
+          "label": "A condition before sacrifice",
+          "locator": "Aristides · L20371–20390",
+          "note": "After victory the Greeks award the prize to the Plataeans. Apollo requires that polluted fires be put out and new fire carried from Delphi before a sacrifice can be made.",
+          "refs": [0, 16],
+          "links": [
+            { "hash": "#parallel-lives?item=line-19607", "label": "Open the Life of Aristides" }
+          ]
+        },
+        {
+          "id": "aristides/laurel",
+          "place": "Delphi",
+          "label": "A runner at the altar",
+          "locator": "Aristides · L20390–20395",
+          "note": "Euchidas volunteers. At Delphi he purifies himself, puts on a wreath of laurel and takes the fire from the altar. The road here sketches the round trip without assigning a path over the heights.",
+          "refs": [0, 11],
+          "links": [
+            { "hash": "#parallel-lives?item=line-19607", "label": "Open the Life of Aristides" }
+          ]
+        },
+        {
+          "id": "aristides/delivery",
+          "place": "Plataea",
+          "label": "Before sunset",
+          "locator": "Aristides · L20393–20400",
+          "note": "Euchidas hands over the fire and collapses. He dies soon after. The claim of a journey out and back in a single day belongs to the account and the epitaph that Plutarch quotes.",
+          "refs": [0, 16],
+          "links": [
+            { "hash": "#parallel-lives?item=line-19607", "label": "Open the Life of Aristides" }
+          ]
+        }
+      ],
+      "tint": "#904322",
+      "major": true,
+      "stops": ["Plataea", "Delphi", "Plataea"],
+      "refs": [0, 16, 11, 27, 30]
+    },
+    {
+      "name": "Aristides in the straits",
+      "note": "A night voyage to warn a political rival precedes an assault in small boats during the battle off Salamis.",
+      "visits": [
+        {
+          "id": "aristides/crossing",
+          "place": "Aegina",
+          "label": "A warning by night",
+          "locator": "Aristides · L19899–19908",
+          "note": "While the fleet’s commanders consider leaving Salamis, Aristides sails from Aegina through the enemy ships. His news will force the council to reckon with a passage already closed.",
+          "refs": [0, 21],
+          "links": [
+            { "hash": "#parallel-lives?item=line-19607", "label": "Open the Life of Aristides" }
+          ]
+        },
+        {
+          "id": "aristides/rivals",
+          "place": "Salamis",
+          "label": "The rivals agree",
+          "locator": "Aristides · L19906–19930",
+          "note": "Aristides calls Themistocles out of his tent. The men agree to compete in saving Greece. When his silence in council is read as opposition, Aristides explains that he approves the advice.",
+          "refs": [0, 22],
+          "links": [
+            { "hash": "#parallel-lives?item=line-19607", "label": "Open the Life of Aristides" }
+          ]
+        },
+        {
+          "id": "aristides/islet",
+          "place": "Psyttalea",
+          "label": "The small boats",
+          "locator": "Aristides · L19932–19947",
+          "note": "Aristides lands a picked force on the islet in the straits. His men take prisoners and watch for survivors of the sea battle. Plutarch transmits a report of sacrifice. A trophy marks the fighting.",
+          "refs": [0, 23],
+          "links": [
+            { "hash": "#parallel-lives?item=line-19607", "label": "Open the Life of Aristides" }
+          ]
+        }
+      ],
+      "tint": "#1b596b",
+      "major": true,
+      "stops": ["Aegina", "Salamis", "Psyttalea"],
+      "refs": [0, 21, 22, 23, 26, 27]
+    },
+    {
+      "name": "Sylla in Boeotia",
+      "note": "From the siege of Athens to two battlefields. Notice how the narrator’s knowledge of his home town changes the scale of the account.",
+      "visits": [
+        {
+          "id": "sylla/engines",
+          "place": "Piraeus",
+          "label": "Engines before the harbour",
+          "locator": "Sylla · L28129–28139",
+          "note": "Sylla presses the siege with machines. Plutarch argues that the upper city was already close to starvation and time might have won it at much less cost.",
+          "refs": [0, 20],
+          "links": [
+            { "hash": "#parallel-lives?item=line-27661", "label": "Open the Life of Sylla" }
+          ]
+        },
+        {
+          "id": "sylla/famine",
+          "place": "Athens",
+          "label": "The living and the dead",
+          "locator": "Sylla · L28204–28216, L28251–28261",
+          "note": "In Plutarch’s picture of the famine people boil shoes while Aristion feasts. After the assault two exiles plead for the survivors. The date of the capture comes from Sylla’s own memoirs.",
+          "refs": [0, 6],
+          "links": [
+            { "hash": "#parallel-lives?item=line-27661", "label": "Open the Life of Sylla" }
+          ]
+        },
+        {
+          "id": "sylla/arsenal",
+          "place": "Piraeus",
+          "label": "A second capture",
+          "locator": "Sylla · L28272–28286",
+          "note": "The port falls after the upper city. Fire destroys Philo’s arsenal. Facing a shortage of supplies and an opponent willing to wait, Sylla takes his army into Boeotia.",
+          "refs": [0, 20],
+          "links": [
+            { "hash": "#parallel-lives?item=line-27661", "label": "Open the Life of Sylla" }
+          ]
+        },
+        {
+          "id": "sylla/camp",
+          "place": "Elatea",
+          "label": "The two forces meet",
+          "locator": "Sylla · L28292–28304",
+          "note": "Hortensius descends by night to join Sylla. The combined forces camp at Philoboeotus on the plain of Elatea. The town gives a bearing for the wooded height, whose precise spot is left open.",
+          "refs": [0, 12],
+          "links": [
+            { "hash": "#parallel-lives?item=line-27661", "label": "Open the Life of Sylla" }
+          ]
+        },
+        {
+          "id": "sylla/citadel",
+          "place": "Parapotamioi",
+          "label": "A race to the old citadel",
+          "locator": "Sylla · L28333–28352",
+          "note": "Sylla directs his men to the rocky site of a ruined city near the meeting of the Assus and Cephisus. They reach the height before the Brazen Shields. Archelaus turns toward Chaeronea.",
+          "refs": [0, 14],
+          "links": [
+            { "hash": "#parallel-lives?item=line-27661", "label": "Open the Life of Sylla" }
+          ]
+        },
+        {
+          "id": "sylla/guides",
+          "place": "Chaeronea",
+          "label": "Local guides",
+          "locator": "Sylla · L28352–28359, L28379–28400, L28474–28481",
+          "note": "The text names Gabinius as the officer sent to relieve the town. Juba names Ericius. The trophy on Thurium credits two townsmen, Homoloichus and Anaxidamus, who offered to guide men along a hidden path.",
+          "refs": [0, 7],
+          "links": [
+            { "hash": "#parallel-lives?item=line-27661", "label": "Open the Life of Sylla" }
+          ]
+        },
+        {
+          "id": "sylla/festival",
+          "place": "Thebes",
+          "label": "A stage near the well",
+          "locator": "Sylla · L28481–28487",
+          "note": "Sylla celebrates with performances by the well of Oedipus but calls judges from other cities. He sets aside half the Theban territory to compensate the gods whose treasures he has taken.",
+          "refs": [0, 15],
+          "links": [
+            { "hash": "#parallel-lives?item=line-27661", "label": "Open the Life of Sylla" }
+          ]
+        },
+        {
+          "id": "sylla/marsh",
+          "place": "Orchomenus",
+          "label": "What the mud preserves",
+          "locator": "Sylla · L28489–28519, L28527–28554",
+          "note": "A new invading force brings Sylla back from a march north. He rallies his men with a challenge to name the place where they deserted him. Plutarch says fragments of armour still turn up in the mud.",
+          "refs": [0, 13],
+          "links": [
+            { "hash": "#parallel-lives?item=line-27661", "label": "Open the Life of Sylla" }
+          ]
+        }
+      ],
+      "tint": "#674173",
+      "major": true,
+      "stops": ["Piraeus", "Athens", "Piraeus", "Elatea", "Parapotamioi", "Chaeronea", "Thebes", "Orchomenus"],
+      "refs": [0, 20, 6, 12, 14, 7, 15, 13, 27, 28, 29, 30]
+    },
+    {
+      "name": "Demetrius at the harbour",
+      "note": "A proclamation aboard ship and another in the upper city enclose a siege and a detour. The off-map adventure toward Patrae belongs to Demetrius L57216–57226.",
+      "visits": [
+        {
+          "id": "demetrius/herald",
+          "place": "Piraeus",
+          "label": "A herald from the ship",
+          "locator": "Demetrius · L57178–57201",
+          "note": "Demetrius finds the entrances unguarded. His herald promises freedom and restoration of the old laws in the name of Antigonus. The listeners put down their shields and invite him ashore.",
+          "refs": [0, 20],
+          "links": [
+            { "hash": "#parallel-lives?item=line-56945", "label": "Open the Life of Demetrius" }
+          ]
+        },
+        {
+          "id": "demetrius/stilpo",
+          "place": "Megara",
+          "label": "A philosopher’s losses",
+          "locator": "Demetrius · L57212–57239",
+          "note": "Demetrius sails to attack Megara. After a dangerous detour the city surrenders. Stilpo tells the conqueror that nobody has stolen his knowledge, then points out the disappearance of the city’s servants.",
+          "refs": [0, 25],
+          "links": [
+            { "hash": "#parallel-lives?item=line-56945", "label": "Open the Life of Demetrius" }
+          ]
+        },
+        {
+          "id": "demetrius/munychia",
+          "place": "Piraeus",
+          "label": "The fort above the port",
+          "locator": "Demetrius · L57212–57215, L57241–57245",
+          "note": "Back from Megara, Demetrius assaults Munychia and has the defences pulled down. The harbour marks the district of the fortress. Plutarch does not specify how he made this return.",
+          "refs": [0, 20],
+          "links": [
+            { "hash": "#parallel-lives?item=line-56945", "label": "Open the Life of Demetrius" }
+          ]
+        },
+        {
+          "id": "demetrius/wheat",
+          "place": "Athens",
+          "label": "The promise of wheat",
+          "locator": "Demetrius · L57241–57253",
+          "note": "Only after dealing with the garrison does he enter the upper city. With the constitution restored he announces gifts from his father, wheat and timber for a hundred galleys.",
+          "refs": [0, 6],
+          "links": [
+            { "hash": "#parallel-lives?item=line-56945", "label": "Open the Life of Demetrius" }
+          ]
+        }
+      ],
+      "tint": "#365f50",
+      "major": true,
+      "stops": ["Piraeus", "Megara", "Piraeus", "Athens"],
+      "refs": [0, 20, 25, 6, 26, 27]
+    },
+    {
+      "name": "Aratus and the keys",
+      "note": "A gate opens at Corinth. Years later the same city turns on Aratus. At Sicyon another question of access outlives him when his neighbours ask to bury him within their walls.",
+      "visits": [
+        {
+          "id": "aratus/banker",
+          "place": "Sicyon",
+          "label": "Gold at the banker’s",
+          "locator": "Aratus · L65884–65913",
+          "note": "Stolen gold brings Erginus to a banker who does business with Aratus. Talk reveals a low part of the citadel wall. Aratus quietly pledges his plate and his wife’s ornaments to finance the attempt.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#parallel-lives?item=line-65369", "label": "Open the Life of Aratus" }
+          ]
+        },
+        {
+          "id": "aratus/theatre",
+          "place": "Corinth",
+          "label": "The keys of the gates",
+          "locator": "Aratus · L65962–65970, L66027–66058",
+          "note": "Mist helps conceal the approach. Later the moon makes the attackers look more numerous. At dawn reinforcements arrive from Sicyon. In the theatre the exhausted Aratus restores the city keys to the Corinthians.",
+          "refs": [0, 9],
+          "links": [
+            { "hash": "#parallel-lives?item=line-65369", "label": "Open the Life of Aratus" }
+          ]
+        },
+        {
+          "id": "aratus/academy",
+          "place": "Athens",
+          "label": "A report of death",
+          "locator": "Aratus · L66391–66415",
+          "note": "A letter announcing his death reaches Corinth while Aratus himself is there. Angry at the Athenians’ celebrations, he invades as far as the Academy. Later they ask the sick man for help and he comes in a litter.",
+          "refs": [0, 6],
+          "links": [
+            { "hash": "#parallel-lives?item=line-65369", "label": "Open the Life of Aratus" }
+          ]
+        },
+        {
+          "id": "aratus/horse",
+          "place": "Corinth",
+          "label": "A horse at the door",
+          "locator": "Aratus · L66600–66617",
+          "note": "Faced with hostile Corinthians, Aratus quiets them and walks out as if handing his horse to someone. Only when he nears the citadel does he mount and ride away.",
+          "refs": [0, 9],
+          "links": [
+            { "hash": "#parallel-lives?item=line-65369", "label": "Open the Life of Aratus" }
+          ]
+        },
+        {
+          "id": "aratus/flight",
+          "place": "Sicyon",
+          "label": "The pursuers fall behind",
+          "locator": "Aratus · L66615–66629",
+          "note": "Thirty soldiers follow Aratus. The Corinthians fail to catch him and give their city to Cleomenes, who values the escape of his opponent as a greater loss than the gain of Corinth.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#parallel-lives?item=line-65369", "label": "Open the Life of Aratus" }
+          ]
+        },
+        {
+          "id": "aratus/burial",
+          "place": "Delphi",
+          "label": "An exception to the burial law",
+          "locator": "Aratus · L66969–66990",
+          "note": "Years later, after Aratus dies at Aegium beyond this map, the Sicyonians want to bury him within their walls. They consult Delphi about setting aside the ancient prohibition.",
+          "refs": [0, 11],
+          "links": [
+            { "hash": "#parallel-lives?item=line-65369", "label": "Open the Life of Aratus" }
+          ]
+        },
+        {
+          "id": "aratus/founder",
+          "place": "Sicyon",
+          "label": "The festival of the founder",
+          "locator": "Aratus · L66992–67007, L67035–67043",
+          "note": "The answer turns mourning into celebration. Dressed in white, the citizens bring the body from Aegium. At the Aratium they honour Aratus as founder and saviour. The Life closes by recalling descendants still living.",
+          "refs": [0, 10],
+          "links": [
+            { "hash": "#parallel-lives?item=line-65369", "label": "Open the Life of Aratus" }
+          ]
+        }
+      ],
+      "tint": "#89482d",
+      "major": true,
+      "stops": ["Sicyon", "Corinth", "Athens", "Corinth", "Sicyon", "Delphi", "Sicyon"],
+      "refs": [0, 10, 9, 6, 11, 27, 30]
     }
   ]
 }

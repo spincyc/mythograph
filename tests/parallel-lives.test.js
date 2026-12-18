@@ -33,6 +33,18 @@ test("The entire Clough sequence keeps the reversed founders and the one compari
   for (const line of [50438,51128,52408,53240]) assert.match(marks["line-"+line].note,/53897/);
 });
 
+test("Every spine gives a closing passage in its own Life or comparison", () => {
+  for (const {lines:[first,last]} of readingIndex) {
+    const {note} = marks["line-"+first];
+    const [,a,b] = note.match(/L(\d+)–(\d+) · /);
+    assert.ok(+a >= first && +a < +b && +b <= last && +b >= last-20, note);
+  }
+  assert.match(marks["line-41641"].note,/Roxana.*Statira/);
+  assert.match(marks["line-56794"].note,/poison.*dissent/);
+  assert.match(marks["line-61477"].note,/lost.*loyalty.*abandoned loyal/);
+  assert.match(marks["line-69014"].note,/Brixillum.*Rufus.*Vitellius/);
+});
+
 test("Changing Demetrius’s father leaves the recipient of the urn in place", () => {
   const [common,other] = kin.books[0].routes;
   assert.notEqual(common.stops[0],other.stops[0]);
@@ -40,10 +52,33 @@ test("Changing Demetrius’s father leaves the recipient of the urn in place", (
   assert.deepEqual(common.stops.slice(1),other.stops.slice(1));
   const to = id => kin.geography.edges.filter(e=>e.to===id);
   assert.deepEqual(to("demetrius").filter(e=>e.certainty==="disputed").map(e=>e.from),["elder","brother"]);
-  assert.deepEqual(to("son").map(e=>e.from),["demetrius"]);
+  const parentsOf = id => kin.geography.unions.filter(u=>u.children?.includes(id)).flatMap(u=>u.partners);
+  assert.deepEqual(parentsOf("son"),["demetrius","phila"]);
+  assert.deepEqual(parentsOf("princess"),["demetrius","phila"]);
+  assert.deepEqual(to("son"),[]);
   assert.deepEqual(to("nero").map(e=>[e.from,e.kind]),[["agrippina","parent"],["claudius","adoptive"]]);
   assert.ok(kin.geography.edges.concat(kin.geography.unions).every(e=>/L\d+–\d+/.test(e.note)));
   checkRoute(loadReader(),kin,"#parallel-lives-kin?node=demetrius","demetrius");
+});
+
+test("The three households account for all seven children of Antony", () => {
+  const families = kin.geography.unions.filter(u=>u.partners.includes("antony"));
+  assert.deepEqual(families.map(u=>[u.partners[1],u.children]),[
+    ["fulvia",["antyllus","young-antony"]],
+    ["octavia",["sister","antonia"]],
+    ["cleopatra",["alexander","moon","ptolemy"]],
+  ]);
+  const nodes = Object.fromEntries(kin.geography.nodes.map(n=>[n.id,n]));
+  assert.match(nodes.caesarion.locator,/Caesar .*Antony/);
+  assert.deepEqual(nodes.caesarion.refs.map(i=>kin.geography.sources[i].split("/").at(-1)),
+    ["pg674.txt","Caesar*.html","Antony*.html"]);
+  for (const route of kin.books[0].routes) {
+    assert.deepEqual(route.visits.map(v=>v.place),route.stops);
+    for (const v of route.visits) {
+      assert.match(v.locator,/L\d+–\d+/);
+      assert.ok(v.refs.includes(0) && v.refs.length>1 && v.note && v.id);
+    }
+  }
 });
 
 test("Three memories of Chaeronea stay separate from the single grain delivery", () => {
@@ -52,8 +87,21 @@ test("Three memories of Chaeronea stay separate from the single grain delivery",
   assert.deepEqual(grain.stops,["Chaeronea","Anticyra"]);
   assert.deepEqual(land.passages.filter(p=>p.break).map(p=>[p.from,p.to]),[
     ["Alexander’s oak","The funeral speech"],["The funeral speech","The second load"],
+    ["Chaeronea","Thebes"],["Corinth","Delphi"],
+    ["Athens","Aegina"],["Athens","Calauria"],["Calauria","Athens"],
+    ["Thebes","Orchomenus"],["Tegyrae","Leuctra"],["Thebes","Orchomenus"],
+    ["Megara","Piraeus"],["Athens","Corinth"],["Sicyon","Delphi"],["Delphi","Sicyon"],
   ]);
-  assert.ok(land.passages.every(p=>p.directed && (p.break ? !p.via && !p.mode : p.via && p.mode==="land")));
+  const sea = [["Aegina","Piraeus"],["Aegina","Salamis"],["Salamis","Psyttalea"],["Piraeus","Megara"]];
+  assert.deepEqual(land.passages.filter(p=>p.mode==="sea").map(p=>[p.from,p.to]),sea);
+  for (const p of land.passages) {
+    assert.ok(p.directed);
+    if (p.break) assert.ok(!p.via && !p.mode);
+    else {
+      assert.ok(p.via.length);
+      assert.equal(p.mode,sea.some(([a,b])=>a===p.from && b===p.to) ? "sea" : "land");
+    }
+  }
   assert.equal(scenes.visits[2].id,"memory/corn");
   assert.match(scenes.visits[2].note,/second load.*divide the grain/);
   const reader = loadReader();
@@ -64,6 +112,21 @@ test("Three memories of Chaeronea stay separate from the single grain delivery",
     assert.ok(v.refs.includes(0) && v.locator && v.note);
     for (const l of v.links) checkRoute(reader,pair,l.hash,l.hash.split("=")[1]);
   }
+});
+
+test("Every leg resolves in the right Life, including two different journeys to Thebes", () => {
+  const routes = land.books[0].routes;
+  const legs = (from,to)=>land.passages.filter(p=>p.from===from && p.to===to);
+  for (const route of routes) {
+    route.stops.slice(1).forEach((to,i)=>{
+      const matches = legs(route.stops[i],to);
+      assert.equal((matches.some(p=>p.names?.includes(route.name)) ?
+        matches.filter(p=>p.names?.includes(route.name)) : matches.filter(p=>!p.names)).length,1,route.name);
+    });
+  }
+  assert.deepEqual(legs("Chaeronea","Thebes").map(p=>p.break ? p.names : p.mode),[["Alexander in Greece"],"land"]);
+  assert.deepEqual(legs("Thebes","Orchomenus").flatMap(p=>p.names),["Pelopidas and the Sacred Band","Sylla in Boeotia"]);
+  assert.match(routes.find(r=>r.name==="Aratus and the keys").visits.at(-1).locator,/67043/);
 });
 
 test("The Cephisus runs near Chaeronea while Alexander’s oak belongs to the illustrations", () => {

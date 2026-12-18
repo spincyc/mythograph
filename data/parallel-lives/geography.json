@@ -3,7 +3,11 @@
   "note": "How does Plutarch pair Alexander with Caesar when no closing comparison follows? Open the preface beside the portraits, then the broken frame. In the other rows a page on the right carries a comparison. Each Life has its own line scale. Open the short strokes for passages. Below, each bracket joins a comparison to the Lives it names.",
   "sources": [
     "https://www.gutenberg.org/cache/epub/674/pg674.txt",
-    "https://era.ed.ac.uk/server/api/core/bitstreams/44164fff-32fb-462f-8548-1fc81fd1b489/content#page=134"
+    "https://era.ed.ac.uk/server/api/core/bitstreams/44164fff-32fb-462f-8548-1fc81fd1b489/content#page=134",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Romulus*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Demetrius+Antony*.html",
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Otho*.html"
   ],
   "archetype": "board",
   "cartouche": [700, 94],
@@ -161,7 +165,7 @@
       "shape": "plain",
       "locator": "Romulus · L1481–1496",
       "note": "The brothers ask the birds to decide where Rome should stand. Plutarch reports six vultures for Remus. His account of their feeding on carrion leaves the species open.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     {
       "mark": "card",
@@ -172,7 +176,7 @@
       "shape": "plain",
       "locator": "Romulus · L1481–1491",
       "note": "One account gives Romulus twice as many birds. In another, he pretends to see twelve and only sees them when Remus comes over.",
-      "refs": [0]
+      "refs": [0, 2]
     },
     { "mark": "text", "at": [245, 192], "text": "First Life", "style": "heading", "size": 15 },
     { "mark": "text", "at": [695, 192], "text": "Second Life", "style": "heading", "size": 15 },
@@ -522,7 +526,7 @@
       "name": "Cornelia’s dowry",
       "locator": "Caesar · L44558–44569",
       "note": "Cornelia loses the dowry. The elder Marius marries the sister of Caesar’s father.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "shape",
@@ -535,7 +539,7 @@
       "name": "After Pompey",
       "locator": "Caesar · L46119–46126",
       "note": "Caesar reaches Alexandria after Pompey.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "shape",
@@ -548,7 +552,7 @@
       "name": "Caesarion",
       "locator": "Caesar · L46188–46194",
       "note": "The biography ascribes Caesarion to Caesar and Cleopatra.",
-      "refs": [0]
+      "refs": [0, 3]
     },
     {
       "mark": "shape",
@@ -559,9 +563,9 @@
       "weight": 2,
       "id": "after",
       "name": "Brutus at Philippi",
-      "locator": "Caesar · L46822–46839",
-      "note": "The phantom returns in silence before the second battle. Brutus dies after defeat. Phocion begins on line 46840.",
-      "refs": [0]
+      "locator": "Caesar · L46822–46839 · Marcus Brutus · L65043–65054, L65193–65202",
+      "note": "The phantom returns in silence before the second battle. Brutus dies after defeat. In Marcus Brutus, Plutarch notes Volumnius’s silence on the apparition. He gives two accounts of who held the sword. Phocion begins on line 46840.",
+      "refs": [0, 3]
     },
     {
       "mark": "card",
@@ -711,12 +715,12 @@
       "refs": [0],
       "text": "A dynasty after death"
     },
-    { "mark": "rule", "points": [[58,744], [431,744]], "weight": 1.5, "tint": "ink", "line": "solid" },
-    { "mark": "text", "at": [58, 767], "text": "56945", "style": "label", "size": 16 },
-    { "mark": "text", "at": [431, 767], "text": "58793", "style": "label", "size": 16 },
+    { "mark": "rule", "points": [[58,751], [431,751]], "weight": 1.5, "tint": "ink", "line": "solid" },
+    { "mark": "text", "at": [58, 774], "text": "56945", "style": "label", "size": 16 },
+    { "mark": "text", "at": [431, 774], "text": "58793", "style": "label", "size": 16 },
     {
       "mark": "shape",
-      "path": "M-2 -7H2V7L0 10L-2 7Z",
+      "path": "M-3 -5H3V2L0 5L-3 2Z",
       "at": [63, 744],
       "fill": "red",
       "tint": "red",
@@ -729,8 +733,8 @@
     },
     {
       "mark": "shape",
-      "path": "M-2 -7H2V7L0 10L-2 7Z",
-      "at": [70, 744],
+      "path": "M-3 5H3V-2L0 -5L-3 -2Z",
+      "at": [70, 758],
       "fill": "red",
       "tint": "red",
       "weight": 2,
@@ -743,7 +747,7 @@
     {
       "mark": "shape",
       "path": "M-2 -7H2V7L0 10L-2 7Z",
-      "at": [382, 744],
+      "at": [382, 751],
       "fill": "red",
       "tint": "red",
       "weight": 2,
@@ -756,7 +760,7 @@
     {
       "mark": "shape",
       "path": "M-2 -7H2V7L0 10L-2 7Z",
-      "at": [422, 744],
+      "at": [422, 751],
       "fill": "red",
       "tint": "red",
       "weight": 2,
@@ -766,13 +770,13 @@
       "note": "Demetrius dies aged 54. His son receives his remains.",
       "refs": [0]
     },
-    { "mark": "rule", "points": [[508,744], [881,744]], "weight": 1.5, "tint": "ink", "line": "solid" },
-    { "mark": "text", "at": [508, 767], "text": "58794", "style": "label", "size": 16 },
-    { "mark": "text", "at": [881, 767], "text": "61476", "style": "label", "size": 16 },
+    { "mark": "rule", "points": [[508,751], [881,751]], "weight": 1.5, "tint": "ink", "line": "solid" },
+    { "mark": "text", "at": [508, 774], "text": "58794", "style": "label", "size": 16 },
+    { "mark": "text", "at": [881, 774], "text": "61476", "style": "label", "size": 16 },
     {
       "mark": "shape",
       "path": "M-2 -7H2V7L0 10L-2 7Z",
-      "at": [508, 744],
+      "at": [508, 751],
       "fill": "red",
       "tint": "red",
       "weight": 2,
@@ -784,7 +788,7 @@
     },
     {
       "mark": "shape",
-      "path": "M-2 -7H2V7L0 10L-2 7Z",
+      "path": "M-3 -5H3V2L0 5L-3 2Z",
       "at": [802, 744],
       "fill": "red",
       "tint": "red",
@@ -797,8 +801,8 @@
     },
     {
       "mark": "shape",
-      "path": "M-2 -7H2V7L0 10L-2 7Z",
-      "at": [805, 744],
+      "path": "M-3 5H3V-2L0 -5L-3 -2Z",
+      "at": [805, 758],
       "fill": "red",
       "tint": "red",
       "weight": 2,
@@ -811,7 +815,7 @@
     {
       "mark": "shape",
       "path": "M-2 -7H2V7L0 10L-2 7Z",
-      "at": [879, 744],
+      "at": [879, 751],
       "fill": "red",
       "tint": "red",
       "weight": 2,
@@ -830,7 +834,7 @@
       "shape": "page",
       "locator": "Comparison of Demetrius and Antony · L61477–61511",
       "note": "Antony rose with little help from his father. Demetrius inherited a kingdom. Plutarch admires Antony’s rise and condemns his ambition to enslave Rome.",
-      "refs": [0],
+      "refs": [0, 4],
       "text": "Who has a right to rule?",
       "tint": "teal",
       "weight": 2
@@ -921,7 +925,7 @@
     {
       "mark": "text",
       "at": [929, 818],
-      "text": "Open a spine for its heading and lines",
+      "text": "Open a spine for the closing passage",
       "style": "caption",
       "size": 19
     },
@@ -935,7 +939,7 @@
       "id": "line-111",
       "name": "Life of Theseus",
       "locator": "Clough · L111–1195",
-      "note": "The comparison at line 2296 brings together Theseus, Romulus.",
+      "note": "The comparison at line 2296 brings together Theseus, Romulus. L1141–1181 · A push or a slip on Scyros? Plutarch reports both versions. Cimon brings back bones that Athens welcomes as those of Theseus.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[58,856], [70,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -950,7 +954,7 @@
       "id": "line-1196",
       "name": "Life of Romulus",
       "locator": "Clough · L1196–2295",
-      "note": "The comparison at line 2296 brings together Theseus, Romulus.",
+      "note": "The comparison at line 2296 brings together Theseus, Romulus. L2252–2292 · Shouts on the day of Romulus’s disappearance recall flight in one account, a surprise attack in another. Plutarch allows the dates might coincide.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[77,856], [89,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -965,7 +969,7 @@
       "id": "line-2296",
       "name": "Comparison · 2296",
       "locator": "Clough · L2296–2429",
-      "note": "The preceding Lives, in order, are Theseus, Romulus. The heading reads “Comparison of Romulus with Theseus”.",
+      "note": "The preceding Lives, in order, are Theseus, Romulus. The heading reads “Comparison of Romulus with Theseus”. L2419–2426 · Plutarch reads divine favour in Romulus’s rescue and a warning against Theseus’s birth in the oracle to Aegeus.",
       "refs": [0]
     },
     {
@@ -978,7 +982,7 @@
       "id": "line-2430",
       "name": "Life of Lycurgus",
       "locator": "Clough · L2430–3699",
-      "note": "The comparison at line 4625 brings together Lycurgus, Numa Pompilius.",
+      "note": "The comparison at line 4625 brings together Lycurgus, Numa Pompilius. L3691–3696 · Aristocrates says the ashes went into the sea to prevent a return that might release the Spartans from their oath.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[115,856], [127,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -993,7 +997,7 @@
       "id": "line-3700",
       "name": "Life of Numa Pompilius",
       "locator": "Clough · L3700–4624",
-      "note": "The comparison at line 4625 brings together Lycurgus, Numa Pompilius.",
+      "note": "The comparison at line 4625 brings together Lycurgus, Numa Pompilius. L4612–4621 · Tullus derides his predecessor’s piety, turns to superstition in illness and dies by lightning.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[134,856], [146,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1008,7 +1012,7 @@
       "id": "line-4625",
       "name": "Comparison · 4625",
       "locator": "Clough · L4625–4840",
-      "note": "The preceding Lives, in order, are Lycurgus, Numa Pompilius. The heading reads “Comparison of Numa with Lycurgus”.",
+      "note": "The preceding Lives, in order, are Lycurgus, Numa Pompilius. The heading reads “Comparison of Numa with Lycurgus”. L4830–4837 · Plutarch especially admires the stranger Numa for winning assent by persuasion where Lycurgus had used force.",
       "refs": [0]
     },
     {
@@ -1021,7 +1025,7 @@
       "id": "line-4841",
       "name": "Life of Solon",
       "locator": "Clough · L4841–5868",
-      "note": "The comparison at line 6524 brings together Solon, Poplicola.",
+      "note": "The comparison at line 6524 brings together Solon, Poplicola. L5858–5865 · Even Aristotle’s authority leaves Plutarch doubtful that Solon’s ashes were scattered on Salamis.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[172,856], [184,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1036,7 +1040,7 @@
       "id": "line-5869",
       "name": "Life of Poplicola",
       "locator": "Clough · L5869–6523",
-      "note": "The comparison at line 6524 brings together Solon, Poplicola.",
+      "note": "The comparison at line 6524 brings together Solon, Poplicola. L6511–6520 · A torch briefly touches the funeral site at Velia. The family still claims the privilege of burial there and then relinquishes it.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[191,856], [203,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1051,7 +1055,7 @@
       "id": "line-6524",
       "name": "Comparison · 6524",
       "locator": "Clough · L6524–6644",
-      "note": "The preceding Lives, in order, are Solon, Poplicola. The heading reads “Comparison of Poplicola with Solon”.",
+      "note": "The preceding Lives, in order, are Solon, Poplicola. The heading reads “Comparison of Poplicola with Solon”. L6633–6641 · Plutarch credits Poplicola with winning provisions and peace by letting his opponent judge the dispute.",
       "refs": [0]
     },
     {
@@ -1064,7 +1068,7 @@
       "id": "line-6645",
       "name": "Life of Themistocles",
       "locator": "Clough · L6645–7748",
-      "note": "The next heading opens the Life of Camillus at line 7749.",
+      "note": "The next heading opens the Life of Camillus at line 7749. L7741–7745 · Privileges at Magnesia reach a later Themistocles. Plutarch knew this namesake in the circle of the philosopher Ammonius.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[229,856], [241,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1079,7 +1083,7 @@
       "id": "line-7749",
       "name": "Life of Camillus",
       "locator": "Clough · L7749–9115",
-      "note": "The next heading opens the Life of Pericles at line 9116.",
+      "note": "The next heading opens the Life of Pericles at line 9116. L9105–9112 · Camillus presides over the election of the first plebeian consul. Plague carries him off the following year.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[248,856], [260,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1094,7 +1098,7 @@
       "id": "line-9116",
       "name": "Life of Pericles",
       "locator": "Clough · L9116–10666",
-      "note": "The comparison at line 11623 brings together Pericles, Fabius.",
+      "note": "The comparison at line 11623 brings together Pericles, Fabius. L10651–10663 · Once other speakers take the stage, the power denounced as tyranny comes to look like the city’s best protection.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[267,856], [279,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1109,7 +1113,7 @@
       "id": "line-10667",
       "name": "Life of Fabius",
       "locator": "Clough · L10667–11622",
-      "note": "The comparison at line 11623 brings together Pericles, Fabius.",
+      "note": "The comparison at line 11623 brings together Pericles, Fabius. L11610–11619 · Fabius dies before Hannibal’s final defeat. Each citizen gives a tiny coin toward the funeral as a token of affection.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[286,856], [298,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1124,7 +1128,7 @@
       "id": "line-11623",
       "name": "Comparison · 11623",
       "locator": "Clough · L11623–11713",
-      "note": "The preceding Lives, in order, are Pericles, Fabius. The heading reads “Comparison of Pericles with Fabius”.",
+      "note": "The preceding Lives, in order, are Pericles, Fabius. The heading reads “Comparison of Pericles with Fabius”. L11703–11710 · The praise of Pericles moves from gifts resisted to buildings that Plutarch thinks Rome could not match before the Caesars.",
       "refs": [0]
     },
     {
@@ -1137,7 +1141,7 @@
       "id": "line-11714",
       "name": "Life of Alcibiades",
       "locator": "Clough · L11714–13172",
-      "note": "The comparison at line 14567 brings together Alcibiades, Coriolanus.",
+      "note": "The comparison at line 14567 brings together Alcibiades, Coriolanus. L13147–13169 · Both versions give fire and missiles. The second makes a woman’s brothers responsible for the killing.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[324,856], [336,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1152,7 +1156,7 @@
       "id": "line-13173",
       "name": "Life of Coriolanus",
       "locator": "Clough · L13173–14566",
-      "note": "The comparison at line 14567 brings together Alcibiades, Coriolanus.",
+      "note": "The comparison at line 14567 brings together Alcibiades, Coriolanus. L14555–14563 · The Volscians quarrel over command after Marcius dies. Defeat costs Tullus his life and brings them under Rome.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[343,856], [355,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1167,7 +1171,7 @@
       "id": "line-14567",
       "name": "Comparison · 14567",
       "locator": "Clough · L14567–14717",
-      "note": "The preceding Lives, in order, are Alcibiades, Coriolanus. The heading reads “Comparison of Alcibiades with Coriolanus”.",
+      "note": "The preceding Lives, in order, are Alcibiades, Coriolanus. The heading reads “Comparison of Alcibiades with Coriolanus”. L14706–14714 · Plutarch faults Coriolanus for resenting neglect while courting nobody, yet ranks him well above Alcibiades in self-control.",
       "refs": [0]
     },
     {
@@ -1180,7 +1184,7 @@
       "id": "line-14718",
       "name": "Life of Timoleon",
       "locator": "Clough · L14718–16142",
-      "note": "The comparison at line 17355 brings together Timoleon, Aemilius Paulus.",
+      "note": "The comparison at line 17355 brings together Timoleon, Aemilius Paulus. L16130–16139 · A tomb in the marketplace becomes the centre of the Timoleonteum. The people keep the laws Timoleon left them.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[381,856], [393,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1195,7 +1199,7 @@
       "id": "line-16143",
       "name": "Life of Aemilius Paulus",
       "locator": "Clough · L16143–17354",
-      "note": "The comparison at line 17355 brings together Timoleon, Aemilius Paulus.",
+      "note": "The comparison at line 17355 brings together Timoleon, Aemilius Paulus. L17345–17351 · Adopted into the wealthier house of Africanus, Scipio gives his brother the whole inheritance.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[400,856], [412,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1210,7 +1214,7 @@
       "id": "line-17355",
       "name": "Comparison · 17355",
       "locator": "Clough · L17355–17424",
-      "note": "The preceding Lives, in order, are Timoleon, Aemilius Paulus. The heading reads “Comparison of Timoleon with Aemilius Paulus”.",
+      "note": "The preceding Lives, in order, are Timoleon, Aemilius Paulus. The heading reads “Comparison of Timoleon with Aemilius Paulus”. L17412–17421 · Plutarch values Aemilius’s composure after losing two sons above Timoleon’s long withdrawal after punishing his brother.",
       "refs": [0]
     },
     {
@@ -1223,7 +1227,7 @@
       "id": "line-17425",
       "name": "Life of Pelopidas",
       "locator": "Clough · L17425–18456",
-      "note": "The comparison at line 19496 brings together Pelopidas, Marcellus.",
+      "note": "The comparison at line 19496 brings together Pelopidas, Marcellus. L18426–18453 · Thebe muffles the stairs with wool and leads her brothers in to kill Alexander. Plutarch calls it vengeance for Pelopidas.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[438,856], [450,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1238,7 +1242,7 @@
       "id": "line-18457",
       "name": "Life of Marcellus",
       "locator": "Clough · L18457–19495",
-      "note": "The comparison at line 19496 brings together Pelopidas, Marcellus.",
+      "note": "The comparison at line 19496 brings together Pelopidas, Marcellus. L19486–19492 · The name passes down to Octavia’s son. His mother dedicates a library in his memory and Caesar a theatre.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[457,856], [469,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1253,7 +1257,7 @@
       "id": "line-19496",
       "name": "Comparison · 19496",
       "locator": "Clough · L19496–19606",
-      "note": "The preceding Lives, in order, are Pelopidas, Marcellus. The heading reads “Comparision of Pelopidas with Marcellus”.",
+      "note": "The preceding Lives, in order, are Pelopidas, Marcellus. The heading reads “Comparision of Pelopidas with Marcellus”. L19596–19603 · For Plutarch the funeral given Marcellus by enemies shows more than the gratitude of friends who buried Pelopidas.",
       "refs": [0]
     },
     {
@@ -1266,7 +1270,7 @@
       "id": "line-19607",
       "name": "Life of Aristides",
       "locator": "Clough · L19607–20646",
-      "note": "The comparison at line 21709 brings together Aristides, Marcus Cato.",
+      "note": "The comparison at line 21709 brings together Aristides, Marcus Cato. L20634–20643 · A digression on civic generosity follows Aristogiton’s impoverished granddaughter home from Lemnos to an Athenian dowry.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[495,856], [507,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1281,7 +1285,7 @@
       "id": "line-20647",
       "name": "Life of Marcus Cato",
       "locator": "Clough · L20647–21708",
-      "note": "The comparison at line 21709 brings together Aristides, Marcus Cato.",
+      "note": "The comparison at line 21709 brings together Aristides, Marcus Cato. L21700–21705 · Plutarch follows Cato Salonius’s line down to the philosopher Cato and praises his descendant’s reputation.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[514,856], [526,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1296,7 +1300,7 @@
       "id": "line-21709",
       "name": "Comparison · 21709",
       "locator": "Clough · L21709–21894",
-      "note": "The preceding Lives, in order, are Aristides, Marcus Cato. The heading reads “Comparison of Aristides with Marcus Cato.”.",
+      "note": "The preceding Lives, in order, are Aristides, Marcus Cato. The heading reads “Comparison of Aristides with Marcus Cato.”. L21870–21885 · Plutarch admires Aristides for assisting a rival. He faults Cato both for opposing Scipio and for his late marriage.",
       "refs": [0]
     },
     {
@@ -1309,7 +1313,7 @@
       "id": "line-21895",
       "name": "Life of Philopoemen",
       "locator": "Clough · L21895–22614",
-      "note": "The comparison at line 23469 brings together Philopoemen, Flamininus.",
+      "note": "The comparison at line 23469 brings together Philopoemen, Flamininus. L22602–22611 · Polybius defends the monuments. Rome’s commanders spare the honours of a man who had opposed Romans.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[552,856], [564,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1324,7 +1328,7 @@
       "id": "line-22615",
       "name": "Life of Flamininus",
       "locator": "Clough · L22615–23468",
-      "note": "The comparison at line 23469 brings together Philopoemen, Flamininus.",
+      "note": "The comparison at line 23469 brings together Philopoemen, Flamininus. L23458–23465 · Some give the embassy an express mission to bring about Hannibal’s death. For Titus himself the record ends peacefully.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[571,856], [583,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1339,7 +1343,7 @@
       "id": "line-23469",
       "name": "Comparison · 23469",
       "locator": "Clough · L23469–23552",
-      "note": "The preceding Lives, in order, are Philopoemen, Flamininus. The heading reads “Comparison of Philopoemen with Flamininus”.",
+      "note": "The preceding Lives, in order, are Philopoemen, Flamininus. The heading reads “Comparison of Philopoemen with Flamininus”. L23544–23549 · Plutarch proposes a divided award, military skill for Philopoemen and justice and clemency for Flamininus.",
       "refs": [0]
     },
     {
@@ -1352,7 +1356,7 @@
       "id": "line-23553",
       "name": "Life of Pyrrhus",
       "locator": "Clough · L23553–24927",
-      "note": "The next heading opens the Life of Caius Marius at line 24928.",
+      "note": "The next heading opens the Life of Caius Marius at line 24928. L24905–24924 · Antigonus rebukes his son for bringing the severed head of Pyrrhus. He sends Helenus back to Epirus.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[609,856], [621,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1367,7 +1371,7 @@
       "id": "line-24928",
       "name": "Life of Caius Marius",
       "locator": "Clough · L24928–26594",
-      "note": "The next heading opens the Life of Lysander at line 26595.",
+      "note": "The next heading opens the Life of Lysander at line 26595. L26582–26591 · The younger Marius proves as cruel as the father he succeeds. Besieged at Praeneste, he takes his own life.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[628,856], [640,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1382,7 +1386,7 @@
       "id": "line-26595",
       "name": "Life of Lysander",
       "locator": "Clough · L26595–27660",
-      "note": "The comparison at line 29143 brings together Lysander, Sylla.",
+      "note": "The comparison at line 29143 brings together Lysander, Sylla. L27648–27657 · Sparta fines the men who abandon their engagements to Lysander’s daughters when his death reveals how poor he was.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[647,856], [659,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1397,7 +1401,7 @@
       "id": "line-27661",
       "name": "Life of Sylla",
       "locator": "Clough · L27661–29142",
-      "note": "The comparison at line 29143 brings together Lysander, Sylla.",
+      "note": "The comparison at line 29143 brings together Lysander, Sylla. L29130–29139 · Rain holds off until the pyre burns down. Plutarch sees good fortune attending Sylla even at his funeral.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[666,856], [678,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1412,7 +1416,7 @@
       "id": "line-29143",
       "name": "Comparison · 29143",
       "locator": "Clough · L29143–29311",
-      "note": "The preceding Lives, in order, are Lysander, Sylla. The heading reads “Comparison of Lysander with Sylla”.",
+      "note": "The preceding Lives, in order, are Lysander, Sylla. The heading reads “Comparison of Lysander with Sylla”. L29296–29308 · After weighing their treatment of Athens, Plutarch suggests Sylla achieved more glory and Lysander committed fewer faults.",
       "refs": [0]
     },
     {
@@ -1425,7 +1429,7 @@
       "id": "line-29312",
       "name": "Life of Cimon",
       "locator": "Clough · L29312–30140",
-      "note": "The comparison at line 31831 brings together Cimon, Lucullus.",
+      "note": "The comparison at line 31831 brings together Cimon, Lucullus. L30131–30137 · Athenian monuments suggest a homecoming for the remains. Nausicrates also reports honours at a tomb in Citium.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[704,856], [716,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1440,7 +1444,7 @@
       "id": "line-30141",
       "name": "Life of Lucullus",
       "locator": "Clough · L30141–31830",
-      "note": "The comparison at line 31831 brings together Cimon, Lucullus.",
+      "note": "The comparison at line 31831 brings together Cimon, Lucullus. L31818–31827 · The crowd wants burial in the field of Mars. His brother wins permission to follow the plan for the Tusculan estate.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[723,856], [735,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1455,7 +1459,7 @@
       "id": "line-31831",
       "name": "Comparison · 31831",
       "locator": "Clough · L31831–31951",
-      "note": "The preceding Lives, in order, are Cimon, Lucullus. The heading reads “Comparison of Lucullus with Cimon”.",
+      "note": "The preceding Lives, in order, are Cimon, Lucullus. The heading reads “Comparison of Lucullus with Cimon”. L31940–31948 · The odds faced by Lucullus impress Plutarch, but he hesitates to decide between two men apparently favoured by the gods.",
       "refs": [0]
     },
     {
@@ -1468,7 +1472,7 @@
       "id": "line-31952",
       "name": "Life of Nicias",
       "locator": "Clough · L31952–33240",
-      "note": "The comparison at line 34569 brings together Nicias, Crassus.",
+      "note": "The comparison at line 34569 brings together Nicias, Crassus. L33221–33237 · A barber carries news of defeat from Piraeus. The city tortures him as a rumourmonger until other messengers confirm it.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[761,856], [773,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1483,7 +1487,7 @@
       "id": "line-33241",
       "name": "Life of Crassus",
       "locator": "Clough · L33241–34568",
-      "note": "The comparison at line 34569 brings together Nicias, Crassus.",
+      "note": "The comparison at line 34569 brings together Nicias, Crassus. L34556–34565 · Hyrodes has Surena killed. When his own son strangles him, Plutarch sees divine punishment reaching both men.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[780,856], [792,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1498,7 +1502,7 @@
       "id": "line-34569",
       "name": "Comparison · 34569",
       "locator": "Clough · L34569–34748",
-      "note": "The preceding Lives, in order, are Nicias, Crassus. The heading reads “Comparison of Crassus with Nicias”.",
+      "note": "The preceding Lives, in order, are Nicias, Crassus. The heading reads “Comparison of Crassus with Nicias”. L34740–34745 · On death alone Plutarch favours Crassus. He excuses the man prevailed upon by friends and condemns Nicias for surrendering.",
       "refs": [0]
     },
     {
@@ -1511,7 +1515,7 @@
       "id": "line-34749",
       "name": "Life of Sertorius",
       "locator": "Clough · L34749–35841",
-      "note": "The comparison at line 36582 brings together Sertorius, Eumenes.",
+      "note": "The comparison at line 36582 brings together Sertorius, Eumenes. L35831–35838 · The account pursues the conspirators to their deaths. Only Aufidius lives to old age, poor and hated in a Spanish village.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[818,856], [830,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1526,7 +1530,7 @@
       "id": "line-35842",
       "name": "Life of Eumenes",
       "locator": "Clough · L35842–36581",
-      "note": "The comparison at line 36582 brings together Sertorius, Eumenes.",
+      "note": "The comparison at line 36582 brings together Sertorius, Eumenes. L36571–36578 · Antigonus himself orders the destruction of the men who betrayed Eumenes. Plutarch sees providence in the choice of agent.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[837,856], [849,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1541,7 +1545,7 @@
       "id": "line-36582",
       "name": "Comparison · 36582",
       "locator": "Clough · L36582–36652",
-      "note": "The preceding Lives, in order, are Sertorius, Eumenes. The heading reads “Comparison of Sertorius with Eumenes”.",
+      "note": "The preceding Lives, in order, are Sertorius, Eumenes. The heading reads “Comparison of Sertorius with Eumenes”. L36641–36649 · Plutarch holds that betrayal left Sertorius’s honour intact. He judges Eumenes’s pleas in captivity a further surrender.",
       "refs": [0]
     },
     {
@@ -1554,7 +1558,7 @@
       "id": "line-36653",
       "name": "Life of Agesilaus",
       "locator": "Clough · L36653–38137",
-      "note": "The comparison at line 41458 brings together Agesilaus, Pompey.",
+      "note": "The comparison at line 41458 brings together Agesilaus, Pompey. L38125–38134 · Lacking honey, the escort encloses the royal body in wax for the journey home. The succession runs down to Agis.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[875,856], [887,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1569,7 +1573,7 @@
       "id": "line-38138",
       "name": "Life of Pompey",
       "locator": "Clough · L38138–41457",
-      "note": "The comparison at line 41458 brings together Agesilaus, Pompey.",
+      "note": "The comparison at line 41458 brings together Agesilaus, Pompey. L41448–41454 · The story follows Theodotus to punishment at the hands of Brutus before returning Pompey’s ashes to Cornelia near Alba.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[894,856], [906,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1584,7 +1588,7 @@
       "id": "line-41458",
       "name": "Comparison · 41458",
       "locator": "Clough · L41458–41640",
-      "note": "The preceding Lives, in order, are Agesilaus, Pompey. The heading reads “Comparison of Pompey and Agesilaus”.",
+      "note": "The preceding Lives, in order, are Agesilaus, Pompey. The heading reads “Comparison of Pompey and Agesilaus”. L41629–41637 · Egypt reverses the roles in Plutarch’s argument. Pompey is betrayed by those he trusted. Agesilaus deserts those who trusted him.",
       "refs": [0]
     },
     {
@@ -1597,7 +1601,7 @@
       "id": "line-41641",
       "name": "Life of Alexander",
       "locator": "Clough · L41641–44557",
-      "note": "The next heading opens the Life of Caesar at line 44558.",
+      "note": "The next heading opens the Life of Caesar at line 44558. L44540–44554 · After the poisoning story, Roxana’s forged letter lures Statira to her death. Plutarch describes Perdiccas ruling under the name of Arrhidaeus.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[932,856], [944,856]], "weight": 3, "tint": "red", "line": "solid" },
@@ -1612,8 +1616,8 @@
       "id": "line-44558",
       "name": "Life of Caesar",
       "locator": "Clough · L44558–46839",
-      "note": "The next heading opens the Life of Phocion at line 46840.",
-      "refs": [0]
+      "note": "The next heading opens the Life of Phocion at line 46840. L46827–46836 · In the account of Philippi the phantom returns in silence. Brutus dies after the defeat, with a friend’s help according to the story.",
+      "refs": [0, 3]
     },
     { "mark": "rule", "points": [[951,856], [963,856]], "weight": 3, "tint": "red", "line": "solid" },
     { "mark": "rule", "points": [[951,884], [963,884]], "weight": 3, "tint": "red", "line": "solid" },
@@ -1627,7 +1631,7 @@
       "id": "line-46840",
       "name": "Life of Phocion",
       "locator": "Clough · L46840–48085",
-      "note": "The next heading opens the Life of Cato the Younger at line 48086.",
+      "note": "The next heading opens the Life of Cato the Younger at line 48086. L48079–48082 · The death of Phocion recalls that of Socrates. Plutarch calls both deaths a fault and misfortune of the city.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[970,856], [982,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1642,7 +1646,7 @@
       "id": "line-48086",
       "name": "Life of Cato the Younger",
       "locator": "Clough · L48086–50437",
-      "note": "The next heading opens the Life of Agis at line 50438.",
+      "note": "The next heading opens the Life of Agis at line 50438. L50425–50434 · Plutarch directs readers to Brutus for the story of Cato’s daughter, then follows Statyllius to death at Philippi.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[989,856], [1001,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1657,7 +1661,7 @@
       "id": "line-50438",
       "name": "Life of Agis",
       "locator": "Clough · L50438–51127",
-      "note": "The comparison at line 53897 brings together Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus.",
+      "note": "The comparison at line 53897 brings together Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus. L51117–51124 · Plutarch praises the king’s design. If his friends have grounds for complaint, he suggests, it is Agis’s trust and mercy.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1008,856], [1020,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1672,7 +1676,7 @@
       "id": "line-51128",
       "name": "Life of Cleomenes",
       "locator": "Clough · L51128–52407",
-      "note": "The comparison at line 53897 brings together Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus.",
+      "note": "The comparison at line 53897 brings together Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus. L52391–52404 · A serpent guarding the dead king prompts honours in Alexandria. The philosophers offer an explanation from decaying marrow.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1027,856], [1039,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1687,7 +1691,7 @@
       "id": "line-52408",
       "name": "Life of Tiberius Gracchus",
       "locator": "Clough · L52408–53239",
-      "note": "The comparison at line 53897 brings together Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus.",
+      "note": "The comparison at line 53897 brings together Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus. L53221–53236 · Scipio’s verdict on Tiberius costs him the crowd’s goodwill. People begin interrupting him when he speaks.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1046,856], [1058,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1702,7 +1706,7 @@
       "id": "line-53240",
       "name": "Life of Caius Gracchus",
       "locator": "Clough · L53240–53896",
-      "note": "The comparison at line 53897 brings together Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus.",
+      "note": "The comparison at line 53897 brings together Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus. L53871–53893 · Cornelia recounts her sons’ fates without tears. Plutarch defends her composure against those who read it as insensibility.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1065,856], [1077,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1717,7 +1721,7 @@
       "id": "line-53897",
       "name": "Comparison · 53897",
       "locator": "Clough · L53897–54059",
-      "note": "The preceding Lives, in order, are Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus. The heading reads “Comparison of Tiberius and Caius Gracchus with Agis and Cleomenes”.",
+      "note": "The preceding Lives, in order, are Agis, Cleomenes, Tiberius Gracchus, Caius Gracchus. The heading reads “Comparison of Tiberius and Caius Gracchus with Agis and Cleomenes”. L54051–54056 · Tiberius leads in virtue, Agis in fewest faults. Cleomenes surpasses Caius in daring.",
       "refs": [0]
     },
     {
@@ -1730,7 +1734,7 @@
       "id": "line-54060",
       "name": "Life of Demosthenes",
       "locator": "Clough · L54060–55118",
-      "note": "The comparison at line 56794 brings together Demosthenes, Cicero.",
+      "note": "The comparison at line 56794 brings together Demosthenes, Cicero. L55099–55115 · The final reckoning falls on Demades. Plutarch reads his execution as fulfilment of a warning Demosthenes gave him.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1103,856], [1115,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1745,7 +1749,7 @@
       "id": "line-55119",
       "name": "Life of Cicero",
       "locator": "Clough · L55119–56793",
-      "note": "The comparison at line 56794 brings together Demosthenes, Cicero.",
+      "note": "The comparison at line 56794 brings together Demosthenes, Cicero. L56777–56790 · Caesar returns Cicero’s book to a frightened grandson. In the consulship of Cicero’s son the senate removes Antony’s statues.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1122,856], [1134,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1760,7 +1764,7 @@
       "id": "line-56794",
       "name": "Comparison · 56794",
       "locator": "Clough · L56794–56944",
-      "note": "The preceding Lives, in order, are Demosthenes, Cicero. The heading reads “Comparison of Demosthenes and Cicero”.",
+      "note": "The preceding Lives, in order, are Demosthenes, Cicero. The heading reads “Comparison of Demosthenes and Cicero”. L56931–56941 · Plutarch pities Cicero but admires Demosthenes for using poison. The Life also records a relative’s dissent at L55061–55067.",
       "refs": [0]
     },
     {
@@ -1773,7 +1777,7 @@
       "id": "line-56945",
       "name": "Life of Demetrius",
       "locator": "Clough · L56945–58793",
-      "note": "The comparison at line 61477 brings together Demetrius, Antony.",
+      "note": "The comparison at line 61477 brings together Demetrius, Antony. L58775–58790 · After the urn reaches Demetrias, the line of kings runs down to Perseus. Plutarch announces a turn from Macedonian to Roman drama.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1160,856], [1172,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1788,7 +1792,7 @@
       "id": "line-58794",
       "name": "Life of Antony",
       "locator": "Clough · L58794–61476",
-      "note": "The comparison at line 61477 brings together Demetrius, Antony.",
+      "note": "The comparison at line 61477 brings together Demetrius, Antony. L61464–61473 · The list ends with Nero. Claudius adopts him, and Plutarch counts his descent from Antony through Agrippina.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1179,856], [1191,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1803,8 +1807,8 @@
       "id": "line-61477",
       "name": "Comparison · 61477",
       "locator": "Clough · L61477–61596",
-      "note": "The preceding Lives, in order, are Demetrius, Antony. The heading reads “Comparison of Demetrius and Antony”.",
-      "refs": [0]
+      "note": "The preceding Lives, in order, are Demetrius, Antony. The heading reads “Comparison of Demetrius and Antony”. L61580–61593 · Demetrius lost his men’s loyalty. Antony abandoned loyal men. Plutarch judges the captive king’s death more harshly.",
+      "refs": [0, 4]
     },
     {
       "mark": "shape",
@@ -1816,7 +1820,7 @@
       "id": "line-61597",
       "name": "Life of Dion",
       "locator": "Clough · L61597–63376",
-      "note": "The comparison at line 65234 brings together Dion, Marcus Brutus.",
+      "note": "The comparison at line 65234 brings together Dion, Marcus Brutus. L63362–63373 · Hicetes betrays Aristomache and Arete. Accounts differ over whether they were thrown overboard alive.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1217,856], [1229,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1831,7 +1835,7 @@
       "id": "line-63377",
       "name": "Life of Marcus Brutus",
       "locator": "Clough · L63377–65233",
-      "note": "The comparison at line 65234 brings together Dion, Marcus Brutus.",
+      "note": "The comparison at line 65234 brings together Dion, Marcus Brutus. L65218–65230 · A letter would upset Nicolaus’s chronology of Porcia’s death. Plutarch expressly leaves its authenticity open.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1236,856], [1248,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1846,7 +1850,7 @@
       "id": "line-65234",
       "name": "Comparison · 65234",
       "locator": "Clough · L65234–65368",
-      "note": "The preceding Lives, in order, are Dion, Marcus Brutus. The heading reads “Comparison of Dion and Brutus”.",
+      "note": "The preceding Lives, in order, are Dion, Marcus Brutus. The heading reads “Comparison of Dion and Brutus”. L65349–65365 · Even adversaries honour Brutus. Plutarch ends with Caesar praising the loyalty of Milan’s magistrates and sparing the statue.",
       "refs": [0]
     },
     {
@@ -1859,7 +1863,7 @@
       "id": "line-65369",
       "name": "Life of Aratus",
       "locator": "Clough · L65369–67046",
-      "note": "The next heading opens the Life of Artaxerxes at line 67047.",
+      "note": "The next heading opens the Life of Artaxerxes at line 67047. L67037–67043 · Perseus goes into a Roman triumph and the royal line ends. Descendants of Aratus still live at Sicyon and Pellene.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1274,856], [1286,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1874,7 +1878,7 @@
       "id": "line-67047",
       "name": "Life of Artaxerxes",
       "locator": "Clough · L67047–68110",
-      "note": "The next heading opens the Life of Galba at line 68111.",
+      "note": "The next heading opens the Life of Galba at line 68111. L68098–68107 · News of Arsames’s death overwhelms the old king. The cruelty of his successor Ochus makes his rule look moderate.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1293,856], [1305,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1889,7 +1893,7 @@
       "id": "line-68111",
       "name": "Life of Galba",
       "locator": "Clough · L68111–69013",
-      "note": "The next heading opens the Life of Otho at line 69014.",
+      "note": "The next heading opens the Life of Otho at line 69014. L69001–69010 · Plutarch separates the soldiers’ upright commander from the ruler who let favourites profit. His death draws pity but little longing for his rule.",
       "refs": [0]
     },
     { "mark": "rule", "points": [[1312,856], [1324,856]], "weight": 1, "tint": "ink", "line": "solid" },
@@ -1904,8 +1908,8 @@
       "id": "line-69014",
       "name": "Life of Otho",
       "locator": "Clough · L69014–69611",
-      "note": "Otho is the final Life in this edition.",
-      "refs": [0]
+      "note": "Otho is the final Life in this edition. L69586–69608 · Plutarch remembers seeing the plain monument at Brixillum. Rufus evades the offer of power through a private door. The soldiers acknowledge Vitellius.",
+      "refs": [0, 5]
     },
     { "mark": "rule", "points": [[1331,856], [1343,856]], "weight": 1, "tint": "ink", "line": "solid" },
     { "mark": "rule", "points": [[1331,884], [1343,884]], "weight": 1, "tint": "ink", "line": "solid" },

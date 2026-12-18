@@ -1,32 +1,76 @@
 {
   "title": "Kebra Nagast",
   "sources": [
+    "https://sacred.plzhalp.us/afr/kn/kn027.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn028.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn030.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn031.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn032.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn033.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn036.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn037.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn038.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn039.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn040.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn041.htm",
     "https://sacred.plzhalp.us/afr/kn/kn042.htm",
     "https://sacred.plzhalp.us/afr/kn/kn043.htm",
     "https://sacred.plzhalp.us/afr/kn/kn044.htm",
     "https://sacred.plzhalp.us/afr/kn/kn047.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn053.htm",
     "https://sacred.plzhalp.us/afr/kn/kn056.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn058.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn059.htm",
     "https://sacred.plzhalp.us/afr/kn/kn060.htm",
     "https://sacred.plzhalp.us/afr/kn/kn061.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn062.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn063.htm",
     "https://sacred.plzhalp.us/afr/kn/kn064.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn065.htm",
     "https://sacred.plzhalp.us/afr/kn/kn066.htm",
     "https://sacred.plzhalp.us/afr/kn/kn067.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn068.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn069.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn070.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn071.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn080.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn081.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn090.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn092.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn093.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn094.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn095.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn100.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn102.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn124.htm",
+    "https://sacred.plzhalp.us/afr/kn/kn125.htm",
     "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
     "https://pleiades.stoa.org/places/687902"
   ],
-  "limits": "Budge, chapters 34–59. The city points give geographical bearings only. The camp by the Takkazî, the border at Mesrîn and the meeting with the envoy remain unplaced. Neither account fixes a historical route.",
+  "limits": "Budge, 1922. The four city points give bearings only. Neither the location of the camp by the Takkazî nor that of the envoy’s audience can be established here. Chapter 55 brings the wagons to Bêlôntôs. Chapter 84 restarts the return from Jerusalem. Chapter 94 reports conquests within the tale. Gregory’s closing prophecy imagines a later struggle over Zion. None of these passages establishes a historical transfer, a modern frontier or a present repository.",
   "routes": [
     {
       "name": "Bayna Leḥkem",
-      "time": "Chs. 34–53",
-      "note": "At Gâzâ some think the visitor is Solomon. On the return he bears the name of Solomon’s father. The two curves separate the directions of travel.",
+      "time": "Chs. 33–55",
+      "note": "The queen expects her son back. He reaches Gâzâ in the likeness of Solomon and returns there with the name of Solomon’s father. Beyond Gâzâ the narrator compares two crossings of the sea.",
       "visits": [
+        {
+          "id": "son/ring",
+          "place": "Ethiopia",
+          "label": "His mother’s token",
+          "locator": "Ch. 33",
+          "refs": [11],
+          "note": "Mâkĕdâ gives her son the ring in private. She sends money for the officers and orders them to bring him back to rule. Her message to Solomon asks for fringes from Zion’s covering.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=send", "label": "Orders for Tâmrîn" }
+          ]
+        },
         {
           "id": "son/likeness",
           "place": "Gâzâ",
           "label": "Which king?",
           "locator": "Ch. 34",
-          "refs": [0, 11],
+          "refs": [12, 44],
           "note": "The youth looks so much like Solomon that people send riders to Jerusalem to see if the king is there.",
           "links": [
             { "hash": "#kebra-nagast-timeline?event=likeness", "label": "The dispute" }
@@ -37,7 +81,7 @@
           "place": "Jerusalem",
           "label": "A gift for David",
           "locator": "Chs. 35, 36, 39, 48, 52",
-          "refs": [1, 2, 3, 4, 5, 10],
+          "refs": [13, 14, 15, 17, 20, 43],
           "note": "The commander meets Bayna Leḥkem. Solomon recognises his son. Anointed as David, he leaves with a covering while Azâryâs keeps the greater gift secret.",
           "links": [
             { "hash": "#kebra-nagast?item=gift", "label": "What David receives" },
@@ -49,31 +93,96 @@
           "place": "Gâzâ",
           "label": "The wagons halt",
           "locator": "Chs. 52, 53",
-          "refs": [5, 6, 11],
+          "refs": [20, 21, 44],
           "note": "Michael leads the wagons. From this halt the story gives them one day to Mesrîn. Only by the Takkazî does David learn what travels with him.",
           "links": [
             { "hash": "#kebra-nagast?item=camp", "label": "The disclosure" },
             { "hash": "#kebra-nagast-timeline?event=border", "label": "The day to Mesrîn" }
           ]
+        },
+        {
+          "id": "son/march",
+          "place": "Mesrîn",
+          "label": "A border reached too soon",
+          "locator": "Ch. 53",
+          "refs": [21],
+          "note": "Mesrîn names the Egyptian frontier in this passage. The young men reckon the journey from Gâzâ at thirteen days on foot. Neither they nor the animals feel any need for food or water.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=border", "label": "The reckoning" }
+          ]
+        },
+        {
+          "id": "son/confidence",
+          "place": "Takkazî camp",
+          "label": "A promise of silence",
+          "locator": "Chs. 53, 54",
+          "refs": [21, 22],
+          "note": "The men call this Ethiopia’s water flowing into Egypt. After the wagons come down they clear the camp, ask for secrecy and tell the king. He dances, then stands before Zion to pray.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=camp", "label": "The two Davids" }
+          ]
+        },
+        {
+          "id": "son/waves",
+          "place": "Sea of Eritrea",
+          "label": "Wheels above the waves",
+          "locator": "Ch. 55",
+          "refs": [23],
+          "note": "The narrator calls the sea Al-Aḥmar. Moses had crossed between walls of water before receiving the Tabernacle. Now the wagons rise three cubits above waves that roar alongside the harps and flutes.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=waves", "label": "The second crossing" }
+          ]
+        },
+        {
+          "id": "son/sinai",
+          "place": "Ḳâdês",
+          "label": "Opposite Sinai",
+          "locator": "Ch. 55",
+          "refs": [23],
+          "note": "Budge places the pause opposite Mount Sinai. The company stays at Ḳâdês while angels and human singers join in praise. The description gives a relation to a mountain without fixing the landing place.",
+          "links": []
+        },
+        {
+          "id": "son/medyam",
+          "place": "Medyâm",
+          "label": "Loads taken up again",
+          "locator": "Ch. 55",
+          "refs": [23],
+          "note": "After the music at Ḳâdês the party loads the wagons again and travels on to Medyâm. The teller names a land here, giving neither a town nor a length of stay.",
+          "links": []
+        },
+        {
+          "id": "son/frontier",
+          "place": "Bêlôntôs",
+          "label": "The border of their country",
+          "locator": "Ch. 55",
+          "refs": [23],
+          "note": "They camp in what the chapter calls a country of Ethiopia. Michael and the spiritual wagon receive credit for the safe journey. The next chapter changes the scene to Solomon and Zadok.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=inspection", "label": "Back in Jerusalem" }
+          ]
         }
       ],
       "major": true,
-      "stops": ["Gâzâ", "Jerusalem", "Gâzâ"],
-      "refs": [0, 11, 1, 2, 3, 4, 5, 10, 6],
+      "stops": [
+        "Ethiopia", "Gâzâ", "Jerusalem", "Gâzâ", "Mesrîn", "Takkazî camp", "Sea of Eritrea", "Ḳâdês", "Medyâm",
+        "Bêlôntôs"
+      ],
+      "refs": [11, 12, 44, 13, 14, 15, 17, 20, 43, 21, 22, 23],
       "aliases": ["David", "Menyelek"]
     },
     {
       "name": "Solomon",
-      "time": "Chs. 56–58",
-      "note": "After Zadok’s discovery Solomon follows the road his son took. At Gâzâ he asks a question the people cannot answer.",
+      "time": "Chs. 56–63",
+      "note": "Reports reach the king in stages. Riders, townspeople and a foreign envoy give different answers about the departing travellers. Solomon returns to a grieving city and demands silence from its elders.",
       "visits": [
         {
           "id": "king/discovery",
           "place": "Jerusalem",
           "label": "Zadok returns",
-          "locator": "Chs. 56, 58",
-          "refs": [7, 8, 10],
-          "note": "The priest reports what he did with the coverings. Sent back to check, he finds wood. Solomon sets out in pursuit.",
+          "locator": "Chs. 56, 57, 58",
+          "refs": [24, 25, 26, 43],
+          "note": "The priest recalls changing the outer covering. Sent to look beneath it, he finds wood and collapses. Benaiah’s cry at the doors reaches the king’s house. Solomon orders a pursuit.",
           "links": [
             { "hash": "#kebra-nagast?item=zadok", "label": "The priest looks" }
           ]
@@ -83,28 +192,51 @@
           "place": "Gâzâ",
           "label": "Wagons in the air",
           "locator": "Ch. 58",
-          "refs": [8, 11],
+          "refs": [26, 44],
           "note": "The people say David left three days ago. They can describe how the wagons moved. Asked if Zion went with them, they say they saw nothing.",
           "links": [
             { "hash": "#kebra-nagast-timeline?event=witnesses", "label": "What they tell Solomon" }
           ]
+        },
+        {
+          "id": "king/question",
+          "place": "Envoy’s audience",
+          "label": "An interrupted embassy",
+          "locator": "Chs. 59, 60",
+          "refs": [27, 28],
+          "note": "Solomon stops to question a noble sent by Pharaoh before the man can present his gift. He denies the loss to the envoy, then laments it. The encounter occurs after Gâzâ. Its exact site remains unknown.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=envoy", "label": "The envoy’s account" }
+          ]
+        },
+        {
+          "id": "king/return",
+          "place": "Jerusalem",
+          "label": "Another pact of silence",
+          "locator": "Chs. 61, 62, 63",
+          "refs": [29, 30, 31, 43],
+          "note": "Zadok and Solomon weep together where Zion used to stand. After hearing the elders’ story of an earlier capture, the king persuades them to keep the present loss from other peoples.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=return", "label": "A return without Zion" },
+            { "hash": "#kebra-nagast-timeline?event=silence", "label": "What the elders agree" }
+          ]
         }
       ],
       "major": true,
-      "stops": ["Jerusalem", "Gâzâ"],
-      "refs": [7, 8, 10, 11]
+      "stops": ["Jerusalem", "Gâzâ", "Envoy’s audience", "Jerusalem"],
+      "refs": [24, 25, 26, 43, 44, 27, 28, 29, 30, 31]
     },
     {
       "name": "Pharaoh’s envoy",
       "time": "Ch. 59",
-      "note": "After leaving Gâzâ Solomon meets an envoy. Only the envoy’s reported journey appears in Egypt. The meeting place remains unnamed.",
+      "note": "At his audience the envoy goes back to the start of his journey. His account places the travellers at Cairo. The hearing itself takes place elsewhere along the road.",
       "visits": [
         {
           "id": "envoy/start",
           "place": "Alexandria",
           "label": "A gift from Pharaoh",
           "locator": "Ch. 59",
-          "refs": [9, 10],
+          "refs": [27, 43],
           "note": "The messenger tells Solomon that Pharaoh sent him from Alexandria. He begins his story here.",
           "links": []
         },
@@ -113,16 +245,888 @@
           "place": "Kâhĕrâ",
           "label": "The wagons arrive",
           "locator": "Ch. 59",
-          "refs": [9, 10],
+          "refs": [27, 43],
           "note": "Budge gives Cairo for Kâhĕrâ. The envoy says he and the Ethiopians arrived together. He reports the priests’ explanation of the broken idols. Zion was with the travellers.",
           "links": [
             { "hash": "#kebra-nagast-timeline?event=envoy", "label": "The envoy’s story" }
           ]
+        },
+        {
+          "id": "envoy/audience",
+          "place": "Envoy’s audience",
+          "label": "Who gave Zion away?",
+          "locator": "Ch. 59",
+          "refs": [27],
+          "note": "The envoy counts three days on the Takkazî for the other party. He asks how a man of Solomon’s wisdom could have let Zion go. His question assumes a gift, something the king immediately disputes.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=witnesses", "label": "The limits of testimony" }
+          ]
         }
       ],
       "major": true,
-      "stops": ["Alexandria", "Kâhĕrâ"],
-      "refs": [9, 10]
+      "stops": ["Alexandria", "Kâhĕrâ", "Envoy’s audience"],
+      "refs": [27, 43]
+    },
+    {
+      "name": "Tâmrîn",
+      "time": "Chs. 22–36",
+      "note": "The merchant first comes to trade. He makes a second journey with a charge that rules out leaving the queen’s son in his father’s kingdom.",
+      "visits": [
+        {
+          "id": "merchant/wood",
+          "place": "Jerusalem",
+          "label": "Materials for the House",
+          "locator": "Chs. 22, 23",
+          "refs": [2, 3, 43],
+          "note": "Solomon’s message asks for red gold, durable black wood and sapphires from Arabia. Tâmrîn stays after trading to observe the king at work and at table. He later names Judah and Jerusalem in his account.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=merchant", "label": "The building project" }
+          ]
+        },
+        {
+          "id": "merchant/mornings",
+          "place": "Ethiopia",
+          "label": "A story told each morning",
+          "locator": "Ch. 23",
+          "refs": [3],
+          "note": "After handing over the queen’s property Tâmrîn describes inspectors supervising seven hundred woodmen and eight hundred masons. Mâkĕdâ keeps asking for more until she wants to hear the king herself.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=report", "label": "How Mâkĕdâ decides" }
+          ]
+        },
+        {
+          "id": "merchant/escort",
+          "place": "Gâzâ",
+          "label": "The second commission",
+          "locator": "Chs. 33, 34",
+          "refs": [11, 12, 44],
+          "note": "The queen puts her son in Tâmrîn’s care. Near Gâzâ the young man’s companions explain that their destination is the king of Judah. The riders reporting to Solomon call his double a merchant.",
+          "links": []
+        },
+        {
+          "id": "merchant/terms",
+          "place": "King’s throne",
+          "label": "Terms of the mission",
+          "locator": "Chs. 35, 36",
+          "refs": [13, 14],
+          "note": "Tâmrîn delivers the queen’s request. Her son is to be consecrated and sent home. In the message Mâkĕdâ recalls fearing that her son might fall ill from heat or thirst.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=refuse", "label": "The son’s own answer" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Jerusalem", "Ethiopia", "Gâzâ", "King’s throne"],
+      "refs": [2, 3, 43, 11, 12, 44, 13, 14]
+    },
+    {
+      "name": "Mâkĕdâ",
+      "time": "Chs. 23–32",
+      "note": "A search for wisdom turns on a promise about water. The narrative counts the interval to the birth from the parting. It gives no bearings for the country where the queen waits before going home.",
+      "visits": [
+        {
+          "id": "queen/camels",
+          "place": "Ethiopia",
+          "label": "A caravan for wisdom",
+          "locator": "Chs. 23, 24",
+          "refs": [3, 4],
+          "note": "The distance at first seems too great. Mâkĕdâ tells her people why wisdom is worth more than treasure and sets out with 797 loaded camels and uncounted mules and asses.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=set-out", "label": "Departure" }
+          ]
+        },
+        {
+          "id": "queen/gifts",
+          "place": "Jerusalem",
+          "label": "Gifts for Solomon",
+          "locator": "Ch. 25",
+          "refs": [5, 43],
+          "note": "The queen’s gifts meet a royal welcome. Solomon gives her rooms near his own and supplies her table morning and evening. The chapter pairs his provisions with the skill he shows his builders.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=gifts", "label": "The royal welcome" }
+          ]
+        },
+        {
+          "id": "queen/rooms",
+          "place": "Royal lodgings",
+          "label": "Six months",
+          "locator": "Chs. 25, 28",
+          "refs": [5, 6],
+          "note": "After hearing Solomon speak of worship, she goes back to her own house. At the end of six months she asks to take what she has heard home to her people.",
+          "links": []
+        },
+        {
+          "id": "queen/feast",
+          "place": "Palace",
+          "label": "An unseen guest",
+          "locator": "Ch. 29",
+          "refs": [7],
+          "note": "Solomon arranges for her to watch his household without being seen. He has peppered food and drinks with vinegar served to make her thirsty. She asks him to swear he will not force her.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=water", "label": "What the water costs" }
+          ]
+        },
+        {
+          "id": "queen/oath",
+          "place": "Chamber",
+          "label": "The jar",
+          "locator": "Chs. 30, 31",
+          "refs": [8, 9],
+          "note": "Solomon has water left between their beds. He catches her hand at the jar and exploits her thirst to secure release from his oath against force. At parting he gives her his ring.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=sign", "label": "A sign for a child" }
+          ]
+        },
+        {
+          "id": "queen/birth",
+          "place": "Bâlâ Zadîsârĕya",
+          "label": "A birth on the way",
+          "locator": "Ch. 32",
+          "refs": [10],
+          "note": "Nine months and five days after the separation she reaches this country and gives birth. The text counts from Solomon’s farewell, leaving the intervening road unnamed.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=birth", "label": "The journey interrupted" }
+          ]
+        },
+        {
+          "id": "queen/home",
+          "place": "Ethiopia",
+          "label": "The officers’ welcome",
+          "locator": "Ch. 32",
+          "refs": [10],
+          "note": "After purification the queen comes home. Officers greet her with gifts and she distributes clothes of honour. As the boy grows, the difficulty of the road fails to put him off asking about his father.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=home", "label": "The queen returns" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Ethiopia", "Jerusalem", "Royal lodgings", "Palace", "Chamber", "Bâlâ Zadîsârĕya", "Ethiopia"],
+      "refs": [3, 4, 5, 43, 6, 7, 8, 9, 10]
+    },
+    {
+      "name": "Joas",
+      "time": "Chs. 34–39",
+      "note": "The commander whom Budge also calls Benaiah hurries between Solomon and the youth. At the gate the spectators repeat the mistake already made at Gâzâ.",
+      "visits": [
+        {
+          "id": "joas/orders",
+          "place": "Jerusalem",
+          "label": "A king who cannot wait",
+          "locator": "Chs. 34, 35",
+          "refs": [12, 13, 43],
+          "note": "News from the spies prompts Solomon to send his commander with provisions and wagons. The young man’s retinue and the commander argue over which country has better water and air. No town is named for that meeting.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=name", "label": "Bayna Leḥkem" }
+          ]
+        },
+        {
+          "id": "joas/horses",
+          "place": "Horse ground",
+          "label": "The commander goes ahead",
+          "locator": "Ch. 35",
+          "refs": [13],
+          "note": "Near the place where horses are trained, Joas goes ahead of the party. He has just received rich clothing along with fifty followers. His next task is to describe Solomon’s visitor.",
+          "links": []
+        },
+        {
+          "id": "joas/announce",
+          "place": "Palace",
+          "label": "A report cut short",
+          "locator": "Ch. 35",
+          "refs": [13],
+          "note": "Joas tells Solomon about the young man’s voice, looks and bearing. The king wants to know only where he is and why the commander has come back without him.",
+          "links": []
+        },
+        {
+          "id": "joas/gate",
+          "place": "King’s Gate",
+          "label": "Looking twice",
+          "locator": "Ch. 35",
+          "refs": [13],
+          "note": "Joas brings the visitor up to the gate. Soldiers bow to the supposed Solomon. Men look back inside, see the king on his throne and hurry outside again to compare the two faces.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=likeness", "label": "The earlier confusion" }
+          ]
+        },
+        {
+          "id": "joas/present",
+          "place": "King’s throne",
+          "label": "An empty audience",
+          "locator": "Chs. 35, 36",
+          "refs": [13, 14],
+          "note": "By the time Joas announces the arrival everyone has gone out to see the visitor. He brings the young man inside. Solomon gets up to greet him and forestalls the need for proof by ring.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=refuse", "label": "Recognition" }
+          ]
+        },
+        {
+          "id": "joas/anoint",
+          "place": "Sanctuary",
+          "label": "At the horns of the altar",
+          "locator": "Ch. 39",
+          "refs": [15],
+          "note": "In the Holy of Holies Joas joins Zadok in granting sovereignty as the young man takes hold of the altar. The new name David follows on his way out. Solomon’s mule carries him round the city.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=anoint", "label": "A king’s name" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Jerusalem", "Horse ground", "Palace", "King’s Gate", "King’s throne", "Sanctuary"],
+      "refs": [12, 13, 43, 14, 15]
+    },
+    {
+      "name": "Azâryâs and his companions",
+      "time": "Chs. 45–53",
+      "note": "Azâryâs proposes a hole in the ground. The account of the removal names his house instead. Follow the four men back to the sanctuary before returning to the hiding place.",
+      "visits": [
+        {
+          "id": "four/doors",
+          "place": "Sanctuary",
+          "label": "Doors already open",
+          "locator": "Chs. 45, 48",
+          "refs": [16, 17],
+          "note": "The companions pay a carpenter for wood from the sanctuary works. At the angel’s bidding Azâryâs wakes three men. They take the wood through open doors all the way to Zion.",
+          "links": [
+            { "hash": "#kebra-nagast?item=hidden", "label": "The four bearers" }
+          ]
+        },
+        {
+          "id": "four/carry",
+          "place": "Azâryâs’s house",
+          "label": "An immediate removal",
+          "locator": "Ch. 48",
+          "refs": [17],
+          "note": "The narrator explains the speed and ease of the removal by appealing to God’s will. The four take the Tabernacle to the house, leaving another task unfinished at the sanctuary.",
+          "links": []
+        },
+        {
+          "id": "four/boards",
+          "place": "Sanctuary",
+          "label": "The shape left behind",
+          "locator": "Chs. 48, 56",
+          "refs": [17, 24],
+          "note": "They return and cover the wood where Zion stood, then shut the doors. Zadok will find the boards joined to resemble the sides of the pedestal.",
+          "links": [
+            { "hash": "#kebra-nagast?item=boards", "label": "What Zadok finds" }
+          ]
+        },
+        {
+          "id": "four/lamps",
+          "place": "Azâryâs’s house",
+          "label": "Seven nights",
+          "locator": "Ch. 48",
+          "refs": [17],
+          "note": "The men put lamps by the hiding place and burn incense. Purple cloths cover the Tabernacle throughout the seven days and nights of concealment.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=transfer", "label": "The hidden week" }
+          ]
+        },
+        {
+          "id": "four/load",
+          "place": "Wagons",
+          "label": "A load of dirty clothes",
+          "locator": "Chs. 50, 52",
+          "refs": [18, 20],
+          "note": "They load Zion at night amid dirty clothing and ordinary supplies. When Zadok later hands David the covering, Azâryâs dares to hint in front of his father that greater joy awaits.",
+          "links": [
+            { "hash": "#kebra-nagast?item=gift", "label": "Two meanings for one gift" }
+          ]
+        },
+        {
+          "id": "four/secret",
+          "place": "Takkazî camp",
+          "label": "Telling the king",
+          "locator": "Ch. 53",
+          "refs": [21],
+          "note": "The men insist that Zion goes where she wills. Even David could not take her back against her wishes. Azâryâs signals for her to be dressed so the king can see her.",
+          "links": [
+            { "hash": "#kebra-nagast?item=camp", "label": "The young king’s response" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Sanctuary", "Azâryâs’s house", "Sanctuary", "Azâryâs’s house", "Wagons", "Takkazî camp"],
+      "refs": [16, 17, 24, 18, 20, 21]
+    },
+    {
+      "name": "Zadok",
+      "time": "Chs. 50–57",
+      "note": "Solomon’s order, the exchange as the priest remembers it and the return with keys belong to different moments. The second visit to the sanctuary reveals what the first left hidden.",
+      "visits": [
+        {
+          "id": "priest/command",
+          "place": "Palace",
+          "label": "A better cloth",
+          "locator": "Chs. 50, 51",
+          "refs": [18, 19],
+          "note": "From the palace roof Solomon watches the grieving crowd. He sends Zadok to put a finer covering on Zion. He still expects his son to face Jerusalem when he prays.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=order", "label": "What Solomon expects" }
+          ]
+        },
+        {
+          "id": "priest/layer",
+          "place": "Sanctuary",
+          "label": "Only the top comes off",
+          "locator": "Chs. 51, 56",
+          "refs": [19, 24],
+          "note": "The description of the exchange comes later, in Zadok’s answer to the king. He recalls three coverings and remembers taking the outermost. He did not check what lay beneath.",
+          "links": [
+            { "hash": "#kebra-nagast?item=outer", "label": "The three layers" }
+          ]
+        },
+        {
+          "id": "priest/delivers",
+          "place": "Wagons",
+          "label": "A covenant for his son",
+          "locator": "Ch. 52",
+          "refs": [20],
+          "note": "Just before the account of loading and travel, Zadok hands over the cloth. David agrees to provide for Azâryâs as priest and teacher. The place of the handover is left unnamed.",
+          "links": [
+            { "hash": "#kebra-nagast?item=handover", "label": "The priest’s gift" }
+          ]
+        },
+        {
+          "id": "priest/recall",
+          "place": "Palace",
+          "label": "Solomon’s question",
+          "locator": "Ch. 56",
+          "refs": [24],
+          "note": "Zadok returns to Solomon, who recalls the departing sun and asks if he made sure Zion was present. The palace stands for the king here. The chapter names no room for the question.",
+          "links": [
+            { "hash": "#kebra-nagast?item=recall", "label": "What Zadok remembers" }
+          ]
+        },
+        {
+          "id": "priest/keys",
+          "place": "Sanctuary",
+          "label": "Keys and bare wood",
+          "locator": "Chs. 56, 57",
+          "refs": [24, 25],
+          "note": "Zadok examines the place and collapses. Benaiah checks for breath before looking for himself. His cries at the doors carry back to the king’s house.",
+          "links": [
+            { "hash": "#kebra-nagast?item=zadok", "label": "The search" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Palace", "Sanctuary", "Wagons", "Palace", "Sanctuary"],
+      "refs": [18, 19, 24, 20, 25]
+    },
+    {
+      "name": "The elders’ story",
+      "time": "Ch. 61",
+      "note": "In Jerusalem the elders recall an earlier capture of Zion. A wagon drawn by two new mothers becomes a test of whether Zion will leave her captors.",
+      "visits": [
+        {
+          "id": "elders/camp",
+          "place": "Philistine camp",
+          "label": "The battle in Eli’s time",
+          "locator": "Ch. 61",
+          "refs": [29],
+          "note": "The elders go back to the time before Israel asked for a king. The priests have fallen in battle and the Philistines carry Zion into their own camp. The elders never name the battlefield.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=captivity", "label": "What the elders remember" }
+          ]
+        },
+        {
+          "id": "elders/dagon",
+          "place": "Dagon’s house",
+          "label": "The image falls",
+          "locator": "Ch. 61",
+          "refs": [29],
+          "note": "In the Philistines’ city Dagon breaks apart and mice consume the crops. The diviners advise sending Zion back with gold offerings. In the earlier scene with Solomon the Egyptian envoy reports another fall of images.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=envoy", "label": "An echo in Egypt" }
+          ]
+        },
+        {
+          "id": "elders/camels",
+          "place": "Judah",
+          "label": "Will they turn back?",
+          "locator": "Ch. 61",
+          "refs": [29],
+          "note": "The priests advise keeping the young behind and yoking two she-camels that have just given birth. The animals go straight to Judah. Jerusalem was the proposed test, while the account of the journey names the country.",
+          "links": []
+        },
+        {
+          "id": "elders/floor",
+          "place": "Threshing floor",
+          "label": "A divided reception",
+          "locator": "Ch. 61",
+          "refs": [29],
+          "note": "Solomon’s relatives receive the wagon at a threshing floor. The elders single out the house of Dan for refusing homage. The wagon wood is cut up and the camels are sacrificed.",
+          "links": []
+        },
+        {
+          "id": "elders/service",
+          "place": "Zion’s house",
+          "label": "Samuel’s ministry",
+          "locator": "Ch. 61",
+          "refs": [29],
+          "note": "Samuel ministers before Zion after her return. The elders later invoke the older David’s dance on the way from Samaria to Jerusalem. Their story leaves any return from Ethiopia to the will of God and Zion.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=camp", "label": "The younger David dances" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Philistine camp", "Dagon’s house", "Judah", "Threshing floor", "Zion’s house"],
+      "refs": [29]
+    },
+    {
+      "name": "’Adrâmî",
+      "time": "Chs. 72–73",
+      "note": "After telling of Solomon’s death the narrator turns back to another departure. The youngest sons accompany ’Adrâmî where the eldest had accompanied David. A lawsuit will test the new ruler.",
+      "visits": [
+        {
+          "id": "younger/lot",
+          "place": "Jerusalem",
+          "label": "A second royal mule ride",
+          "locator": "Ch. 72",
+          "refs": [32, 43],
+          "note": "In the account of Rômê, Solomon asks the counsellors for their youngest sons. ’Adrâmî receives a priest, rides the king’s mule and swears to worship only the God of Israel.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=youngest", "label": "A third kingdom" }
+          ]
+        },
+        {
+          "id": "younger/coast",
+          "place": "Sea coast",
+          "label": "The limit of the escort",
+          "locator": "Ch. 72",
+          "refs": [32],
+          "note": "The blessing repeats the one given to David. The escort goes with ’Adrâmî as far as the seashore. The text gives no port name. Solomon’s letter describes fourteen nobles on either side of the prince.",
+          "links": []
+        },
+        {
+          "id": "younger/marriage",
+          "place": "Rômê",
+          "label": "A marriage and a test",
+          "locator": "Chs. 72, 73",
+          "refs": [32, 33],
+          "note": "Balṭâsâr gives ’Adrâmî his eldest daughter. A dispute over sheep loose in a vineyard then tests his wisdom. He distinguishes damage at the roots from damage to leaves and blossoms. The city welcomes his judgment.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=vineyard", "label": "The disputed damages" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Jerusalem", "Sea coast", "Rômê"],
+      "refs": [32, 43, 33]
+    },
+    {
+      "name": "Sârâh and Abraham",
+      "time": "Ch. 82",
+      "note": "An account of the rival inheritances of Ishmael and Isaac begins on a famine road. The gifts that accompany the couple out of Egypt include a woman whose son will be the firstborn.",
+      "visits": [
+        {
+          "id": "famine/charity",
+          "place": "Canaan",
+          "label": "No food left",
+          "locator": "Ch. 82",
+          "refs": [34],
+          "note": "Abraham has given his possessions away to the hungry. When the famine worsens he hears that food remains in Egypt and proposes leaving. Sârâh agrees to share his fate.",
+          "links": []
+        },
+        {
+          "id": "famine/sister",
+          "place": "Pharaoh’s city",
+          "label": "One story from both",
+          "locator": "Ch. 82",
+          "refs": [34],
+          "note": "On the approach Abraham asks his wife to call him her brother, fearing for his life. Questioned in the city, they give matching answers. The Egyptians report the pair to Pharaoh.",
+          "links": []
+        },
+        {
+          "id": "famine/sword",
+          "place": "Pharaoh’s room",
+          "label": "The sword of fire",
+          "locator": "Ch. 82",
+          "refs": [34],
+          "note": "Pharaoh takes Sârâh into his house. An angel with a fiery sword pursues him from one corner of the chamber to another and orders him to restore Abraham’s wife and send the couple home with gifts.",
+          "links": []
+        },
+        {
+          "id": "famine/heirs",
+          "place": "Canaan",
+          "label": "Hagar accompanies them",
+          "locator": "Ch. 82",
+          "refs": [34],
+          "note": "Pharaoh sends them away with Hagar, gold, silver and clothing. Hagar bears Ishmael before Sârâh bears Isaac. The account then distinguishes the promise of nations to the firstborn from the covenant with the younger son.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=heirs", "label": "The sons’ portions" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Canaan", "Pharaoh’s city", "Pharaoh’s room", "Canaan"],
+      "refs": [34]
+    },
+    {
+      "name": "David’s return retold",
+      "time": "Chs. 84–92",
+      "note": "A new account starts in Jerusalem. The city of Waḳêrôm appears on both sides of the news sent by ship. The king’s road belongs to the second mention. No second visit can be inferred from the repetition alone.",
+      "visits": [
+        {
+          "id": "approach/start",
+          "place": "Jerusalem",
+          "label": "A fresh point of departure",
+          "locator": "Ch. 84",
+          "refs": [35, 43],
+          "note": "After the catalogue of kings the narrator takes up the wagons again, counting from Jerusalem. Nothing here allows the first day of this account to be added to the day from Gâzâ to Mesrîn.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=resume", "label": "A second reckoning" }
+          ]
+        },
+        {
+          "id": "approach/news",
+          "place": "Waḳêrôm",
+          "label": "News leaves by ship",
+          "locator": "Ch. 84",
+          "refs": [35],
+          "note": "The company arrives in a single day. Messengers sail to report both the kingship and the presence of Zion. The queen sends a herald throughout her lands. No destination port is named.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=messengers", "label": "A herald follows" }
+          ]
+        },
+        {
+          "id": "approach/road",
+          "place": "’Azyâbâ road",
+          "label": "The narrative rewinds",
+          "locator": "Ch. 84",
+          "refs": [35],
+          "note": "The queen prepares perfumes in the capital. The next clause shifts attention back to her son coming along this road. The preceding report does not place the wagons on the messengers’ ships.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=road", "label": "The new approach" }
+          ]
+        },
+        {
+          "id": "approach/city",
+          "place": "Waḳêrôm",
+          "label": "The city named again",
+          "locator": "Ch. 84",
+          "refs": [35],
+          "note": "This time Waḳêrôm is the destination of a named road. The account continues straight to Masas. A break separates the two tellings so the traveller need not double back.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=city", "label": "The repeated name" }
+          ]
+        },
+        {
+          "id": "approach/masas",
+          "place": "Masas",
+          "label": "Beyond the city",
+          "locator": "Ch. 84",
+          "refs": [35],
+          "note": "Masas separates Waḳêrôm from the climb. No stay is described here. The narrator’s emphasis shifts from the time taken on the first leg to the order of named places.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=masas", "label": "The road resumes" }
+          ]
+        },
+        {
+          "id": "approach/ascent",
+          "place": "Bûr",
+          "label": "An ascent",
+          "locator": "Ch. 84",
+          "refs": [35],
+          "note": "The verb of ascent attaches to Bûr. The next clause takes David to the seat of government, keeping this climb distinct from his arrival at his mother’s city.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=bur", "label": "The last climb" }
+          ]
+        },
+        {
+          "id": "approach/capital",
+          "place": "Dabra Mâkĕdâ",
+          "label": "A city with its builder’s name",
+          "locator": "Chs. 84, 85",
+          "refs": [35, 36],
+          "note": "The queen has built the capital and named it for herself. Her son sees Zion shining above him. The queen dances and the people pitch tents on a level plain by water below the city.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=capital", "label": "The capital" }
+          ]
+        },
+        {
+          "id": "approach/fortress",
+          "place": "Fortress",
+          "label": "Where Zion is set",
+          "locator": "Ch. 85",
+          "refs": [36],
+          "note": "The narrator distinguishes the plain where the tents stand from the fortress where Zion is set. Three hundred sword bearers watch the pavilion alongside its own company.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=fortress", "label": "A watch is set" }
+          ]
+        },
+        {
+          "id": "approach/power",
+          "place": "Dabra Mâkĕdâ",
+          "label": "The throne and an oath",
+          "locator": "Chs. 86, 87",
+          "refs": [37, 38],
+          "note": "On the third day the queen gives David her throne, horses, mules and wealth. She next has her nobles swear to restrict future rule to his male line, excluding women like herself.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=throne", "label": "The transfer" },
+            { "hash": "#kebra-nagast-timeline?event=oath", "label": "A change in succession" }
+          ]
+        },
+        {
+          "id": "approach/oil",
+          "place": "House of Zion",
+          "label": "The kingdom renewed",
+          "locator": "Ch. 92",
+          "refs": [39],
+          "note": "Azariah fills a horn with oil and anoints the king here on Mount Mâkĕdâ. The account traces a boundary from Gâzâ by the Lake of Jericho to the Sea of Darkness, then by the seas of India, Tarsîs and Medyâm back to Gâzâ.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=renewal", "label": "Oil and trumpets" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": [
+        "Jerusalem", "Waḳêrôm", "’Azyâbâ road", "Waḳêrôm", "Masas", "Bûr", "Dabra Mâkĕdâ", "Fortress",
+        "Dabra Mâkĕdâ", "House of Zion"
+      ],
+      "refs": [35, 43, 36, 37, 38, 39]
+    },
+    {
+      "name": "David’s first war",
+      "time": "Ch. 94",
+      "note": "David’s army marches around the Tabernacle. The first circuit shifts to the queen’s movements on the return. The narrator measures a campaign’s success by conquest and by the speed of Zion’s wagon.",
+      "visits": [
+        {
+          "id": "war/depart",
+          "place": "Dabra Mâkĕdâ",
+          "label": "An army around the Levites",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "After three months the king, his mother and Zion leave the city of government. Levites carry the Tabernacle, with warriors ahead, behind and on both sides. The narrator compares their procession to Sinai.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=levites", "label": "The marching order" }
+          ]
+        },
+        {
+          "id": "war/camp",
+          "place": "Mâya ’Abaw",
+          "label": "A camp before the attack",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "The first stop is an encampment. The following morning marks a change from music on the march to killing. The account gives no distance from the capital.",
+          "links": []
+        },
+        {
+          "id": "war/attack",
+          "place": "Zâwâ",
+          "label": "The morning assault",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "The text names Zâwâ with Ḥadĕyâ and invokes an old enmity to explain the attack. It describes the killing of the inhabitants. The victory claim belongs to the narrator.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=destruction", "label": "What follows the camp" }
+          ]
+        },
+        {
+          "id": "war/gerra",
+          "place": "Gêrrâ",
+          "label": "A second devastation",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "At Gêrrâ another camp precedes the destruction of a city whose inhabitants the text depicts as vipers with human faces and asses’ tails. That description belongs to the tale.",
+          "links": []
+        },
+        {
+          "id": "war/queen",
+          "place": "City of Zion",
+          "label": "The queen’s return",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "Budge supplies the queen as the subject in brackets. A stay of three months in the city of Zion precedes the next movement of the wagons. The text names the city of government separately.",
+          "links": []
+        },
+        {
+          "id": "war/back",
+          "place": "Dabra Mâkĕdâ",
+          "label": "A pause between campaigns",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "The wagons reach the city of government again. A new reckoning begins from here for the advance to Sâbâ. The text gives no day count for the first circuit.",
+          "links": []
+        }
+      ],
+      "major": true,
+      "stops": ["Dabra Mâkĕdâ", "Mâya ’Abaw", "Zâwâ", "Gêrrâ", "City of Zion", "Dabra Mâkĕdâ"],
+      "refs": [40]
+    },
+    {
+      "name": "The campaigns for tribute",
+      "time": "Ch. 94",
+      "note": "Sâbâ occurs twice around the devastation of Nôbâ. Gifts follow the advance to Egypt’s border. The final march goes out from the capital again, to ’Ab‘ât.",
+      "visits": [
+        {
+          "id": "tribute/army",
+          "place": "Dabra Mâkĕdâ",
+          "label": "The wagons move again",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "The story resumes with a collective subject after the queen’s return. From the city of government the wagons cover the distance to Sâbâ in one day.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=gifts-east", "label": "The tribute story" }
+          ]
+        },
+        {
+          "id": "tribute/city",
+          "place": "Sâbâ",
+          "label": "A city reached in a day",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "The first mention marks an arrival. The next place in the account is Nôbâ. Only after describing its destruction does the narrator speak of the camp around Sâbâ.",
+          "links": []
+        },
+        {
+          "id": "tribute/noba",
+          "place": "Nôbâ",
+          "label": "What does Nôbâ name?",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "Nôbâ is named as the target of devastation. The chapter calls Sâbâ a city but leaves the extent of Nôbâ open. The next movement is back to the environs of Sâbâ.",
+          "links": []
+        },
+        {
+          "id": "tribute/camp",
+          "place": "Sâbâ",
+          "label": "The camp outside",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "This time the army encamps around Sâbâ. The narrative gives the reach of the destruction from here to the border of Egypt without naming intervening places.",
+          "links": []
+        },
+        {
+          "id": "tribute/border",
+          "place": "Egyptian border",
+          "label": "Gifts from two kings",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "The kings of Medyâm and Egypt send gifts out of fear. The account reaches an Egyptian frontier without naming Mesrîn or describing a crossing into Egypt.",
+          "links": []
+        },
+        {
+          "id": "tribute/return",
+          "place": "Dabra Mâkĕdâ",
+          "label": "A fresh departure",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "The city of government appears between the gifts from two kings and a fresh encampment. The narration gives no list of the bearers and no timetable for the return.",
+          "links": []
+        },
+        {
+          "id": "tribute/abat",
+          "place": "’Ab‘ât",
+          "label": "Another encampment",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "The last named camp stands between the return to the city of government and the war on India. No port or intervening sea passage appears in this account.",
+          "links": []
+        },
+        {
+          "id": "tribute/india",
+          "place": "India",
+          "label": "A claim of homage",
+          "locator": "Ch. 94",
+          "refs": [40],
+          "note": "The chapter claims that the king of India brings tribute in person. Its concluding comparison gives the wagons a day for three months’ ordinary travel. Neither claim supplies a surveyed itinerary.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=gifts-east", "label": "The closing boast" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Dabra Mâkĕdâ", "Sâbâ", "Nôbâ", "Sâbâ", "Egyptian border", "Dabra Mâkĕdâ", "’Ab‘ât", "India"],
+      "refs": [40]
+    },
+    {
+      "name": "Kâlêb in the prophecy",
+      "time": "Chs. 116–117",
+      "note": "Gregory’s answer about the chariot includes a prophecy of persecution and a conflict over succession. The division of the earth recalls the book Domitius says he found.",
+      "visits": [
+        {
+          "id": "kaleb/alliance",
+          "place": "Jerusalem",
+          "label": "An alliance against Jews",
+          "locator": "Chs. 19, 20, 116, 117",
+          "refs": [0, 1, 41, 42, 43],
+          "note": "The prophecy brings Justinus and Kâlêb together in Jerusalem. They exchange gifts and divide the earth. Their pact calls for the destruction of Jews. Its division of the world echoes the manuscript Domitius says he found.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=alliance", "label": "The two rulers" }
+          ]
+        },
+        {
+          "id": "kaleb/house",
+          "place": "Royal house",
+          "label": "The elder son stays behind",
+          "locator": "Ch. 117",
+          "refs": [42],
+          "note": "In the prophecy Kâlêb leaves his firstborn Israel behind and returns to his royal house in Ethiopia. He gives thanks and resolves to offer his own body in praise.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=withdraw", "label": "Kâlêb’s retirement" }
+          ]
+        },
+        {
+          "id": "kaleb/cloister",
+          "place": "Monastery",
+          "label": "The younger son appointed",
+          "locator": "Ch. 117",
+          "refs": [42],
+          "note": "Kâlêb is to make his youngest son Gabra Masḳal king and withdraw into a monastery. This chapter gives no monastery name. News of the appointment will bring a challenge.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=brothers", "label": "The disputed succession" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Jerusalem", "Royal house", "Monastery"],
+      "refs": [0, 1, 41, 42, 43]
+    },
+    {
+      "name": "Gabra Masḳal in the prophecy",
+      "time": "Ch. 117",
+      "note": "Kâlêb’s sons contend over Zion. The chariot that once bore her can now be given to a different heir. Their father’s prayer joins theirs in the divine response.",
+      "visits": [
+        {
+          "id": "brothers/army",
+          "place": "Royal house",
+          "label": "A rival for Zion",
+          "locator": "Ch. 117",
+          "refs": [42],
+          "note": "Gabra Masḳal, appointed by Kâlêb, raises troops at the challenge from the king of Nâgrân. His journey begins in a chariot. The royal house stands for his appointment. His departure point is unnamed.",
+          "links": []
+        },
+        {
+          "id": "brothers/sea",
+          "place": "Sea of Lîbâ",
+          "label": "A night of prayer",
+          "locator": "Ch. 117",
+          "refs": [42],
+          "note": "The brothers meet at the narrow end of the sea. They fight and both pray from sunset until dawn. God hears both sons and the penitent father before separating their inheritances.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=brothers", "label": "The brothers appeal" }
+          ]
+        },
+        {
+          "id": "brothers/choice",
+          "place": "Father’s throne",
+          "label": "The chariot without Zion",
+          "locator": "Ch. 117",
+          "refs": [42],
+          "note": "God directs the younger son to choose Zion and reign openly on his father’s throne. Israel receives the chariot and a hidden reign. The assembly closes by affirming the prophecy and blessing the hearers.",
+          "links": [
+            { "hash": "#kebra-nagast-timeline?event=choice", "label": "The two inheritances" },
+            { "hash": "#kebra-nagast-timeline?event=amen", "label": "The assembly answers" }
+          ]
+        }
+      ],
+      "major": true,
+      "stops": ["Royal house", "Sea of Lîbâ", "Father’s throne"],
+      "refs": [42]
     }
   ]
 }

@@ -32,16 +32,39 @@ function drawing() {
   return { spec, words, line, shape, ink, card, link };
 }
 
+// Make room beneath an existing scene while leaving its cartouche clear.
+function fitBody(spec, ratio) {
+  const lower = ([x, y]) => [x, K.round(185 + (y - 185) * ratio)];
+  for (const m of spec) {
+    if (m.box?.[1] < 180 || m.points?.[0][1] < 180) continue;
+    if (m.points) m.points = m.points.map(lower);
+    if (m.box) m.box = [...lower(m.box), m.box[2], K.round(m.box[3] * ratio)];
+    if (m.at && m.at[1] < 180) continue;
+    if (m.at) m.at = lower(m.at);
+    if (m.size) m.size = Math.round(m.size * Math.sqrt(ratio));
+  }
+}
+
+function foreworld(volume, locator) {
+  const book = ["One", "Two", "Three"][volume - 1];
+  const year = volume === 3 ? 2013 : 2012;
+  return `Neal Stephenson and collaborators, The Mongoliad, Book ${book} (47North, ${year}), ${locator}; checked against an unofficial transcription`;
+}
+
 function signals() {
   const { spec, words, line, shape, card, link } = drawing();
   const office = "Chapter 1 · January in the governor’s office";
   const campaign = "Penguin Random House · campaign description";
   const review = "Publishers Weekly · recovery and campaign";
+  const edition = "Neal Stephenson and J. Frederick George, Interface (Spectra, 2005), ";
+  const panel = edition + "pp. 256–257 and 364–376 · the PIPER prototype, Floyd’s recruitment and the watches";
+  const debate = edition + "pp. 387–389, 443, 455 and 467–469 · debate returns, edited coverage and a changed wearer";
+  const finale = edition + "pp. 585, 596–602 and 607–612 · Ogle’s truck, the inaugural orders and Richmond’s first act";
 
   // A receiver with a picture inside it. The inset order is illustrative.
   words(950, 97, "William Anthony Cozzano", 53);
   words(950, 148, "Two ways to take in a signal", 30, "caption", "blue");
-  shape(K.box(56, 219, 613, 298), "ink", "ink", 2);
+  shape(K.box(56, 232, 613, 285), "ink", "ink", 2);
   shape(K.smooth([[90, 255], [301, 241], [540, 253], [551, 366], [540, 483],
     [320, 491], [90, 482], [82, 355]], 26, true), "paper", "blue", 4);
   for (const y of [297, 379]) {
@@ -69,11 +92,11 @@ function signals() {
   words(763, 321, "light", 26, "caption", "blue");
   line([[55, 584], [1346, 584]], 1.2);
   words(184, 634, "Campaign", 22, "heading", "red");
-  card([55, 668, 258, 92], "A voter sample", 33, evidence("sample", campaign,
-    "The publisher calls the signal the mood of the electorate. The poll can only register the people it samples. Who chose them?", [3, 2]),
+  card([55, 668, 258, 92], "A voter sample", 33, evidence("sample", "Pages 364–372 · Floyd’s invitation",
+    "Floyd is told he represents part of the population. The PIPER 100 agree to wear special watches for Ogle Data Research. Some find them cumbersome and do not always wear them.", [panel]),
     { shape: "round", tint: "gold" });
-  card([397, 668, 165, 92], "Poll", 42, evidence("poll", campaign,
-    "A computer gathers answers and feeds them to the candidate. Neither account explains how well this group represents the electorate.", [3, 2]),
+  card([397, 668, 165, 92], "Poll", 42, evidence("poll", "Pages 256–257, 372–375 and 443 · from test chair to wrist",
+    "The prototypes sit on chairs in a test room. The watches go further. They take a broadcast to the wearer and let the campaign follow a reaction. A convention report can reach the wrist already edited.", [panel, debate]),
     { shape: "round", tint: "gold" });
   for (let i = 0; i < 8; ++i) {
     const x = 678 + 21 * i, y = 649 + i * 18;
@@ -88,74 +111,152 @@ function signals() {
   card([947, 634, 398, 160], "He feels\ntheir mood", 47, evidence("candidate", review,
     "Cozzano can sense a shift in the poll and change what he says on the spot. The speed of that exchange tells him nothing about the voters the poll leaves out.", [2, 3]),
     { shape: "round", tint: "red", weight: 3 });
-  link("sample", "poll", "Answers", evidence("answers", campaign, "Only responses to the poll enter this connection.", [3]), { tint: "red" });
+  link("sample", "poll", "Reactions", evidence("answers", "Pages 364–375 · what the watches collect", "The invitation asks about candidates and issues. The signal reaching Cozzano carries the wearers’ emotions.", [panel]), { tint: "red" });
   link("poll", "chip", "Polling signal", evidence("signal", campaign, "The campaign connects the polling system to the implant.", [3]), { tint: "red" });
-  link("chip", "candidate", "A change of mood", evidence("mood", review, "The candidate can adjust his pitch as he speaks.", [2]), { tint: "red", weight: 5 });
-  card([63, 811, 548, 93], "Who chose the sample?", 38, evidence("selection", campaign,
-    "The accounts name the backers’ interest in the election but leave the method of choosing respondents open.", [2, 3]),
+  link("chip", "candidate", "A change of mood", evidence("mood", "Pages 387–389 · support swings to McLane", "As the panel shifts toward McLane a button marked FLIP FLOP comes into play. Even a projection of electoral votes must allow for the passing effect of a debate.", [debate, 2]), { tint: "red", weight: 5 });
+  card([63, 811, 548, 93], "Who chose the sample?", 38, evidence("selection", "Pages 256 and 364 · focus groups and recruitment",
+    "Aaron runs the equipment while other people assemble the focus groups. Calling Floyd typical of one segment tells us how his participation is pitched. How well do a hundred watches cover the electorate?", [panel]),
     { shape: "box", line: "dashed", tint: "ink" });
   line([[658, 839], [658, 861], [869, 861]], 2.5, "red");
-  card([881, 815, 440, 93], "The backers", 34, evidence("backers", campaign,
-    "The publisher attributes the advantage of the implant to Cozzano’s backers. Their stake in his success does not identify whoever designed the sample.", [3, 2]));
-  return { spec, cartouche: [342, 119], name: "The second receiver",
-    note: "What changes when Cozzano can sense voters as readily as he can watch two broadcasts? The TV shows the governor’s options in chapter 1. The campaign below comes from the publisher and Publishers Weekly. Read the arrows as signals. The bracket gives the backers a link to the implant alone. The screen layout and chip are schematic." };
+  card([881, 815, 440, 93], "The backers", 34, evidence("backers", "Pages 21 and 524 · Lady Wilburdon on the Network",
+    "A proposed interest cap threatens the Network’s income from loans. Lady Wilburdon describes its aim as stabilizing the return on investment. That financial stake does not establish how the panel was chosen.", [3, edition + "pp. 21 and 524 · the proposed cap and Lady Wilburdon’s explanation"]));
+  fitBody(spec, 0.75);
+  line([[53, 747], [1347, 747]], 1.4, "ink", "double");
+  // The watch face and black envelope belong to different ends of a
+  // campaign. A failed connection sits between the two.
+  shape(K.box(84, 774, 48, 132), "gold", "gold", 2);
+  shape(oval(108, 840, 46), "paper", "gold", 2.5);
+  line([[108, 810], [108, 840], [131, 855]], 3.5, "gold");
+  words(309, 807, "The debate", 19, "heading", "gold");
+  card([165, 821, 286, 82], "Merriam’s watch", 30, evidence("watch", "Pages 376, 455 and 467–469 · Merriam’s watch",
+    "Chase Merriam’s watch brings him a broadcast. Later another man takes it off his injured arm. As Ogle talks up Eleanor Richmond’s demographics, Salvador challenges the figures. They disagree over how much one wearer can change.", [panel, debate]));
+  for (const x of [467, 930]) line([[x, 775], [x, 910]], 1.4);
+  for (const s of [-1, 1]) {
+    for (const r of [23,37,51]) {
+      line(K.arc(540, 840, r, r, s < 0 ? 135 : -45, s < 0 ? 225 : 45, 10), 3, "red");
+    }
+  }
+  line([[516,886],[564,795]], 4.5, "red");
+  words(759, 807, "Inauguration", 19, "heading", "red");
+  card([604, 821, 307, 82], "Out of contact", 30, evidence("disconnect", "Pages 585 and 596 · the Eye of Cy",
+    "Ogle watches the PIPER 100 from a truck near the podium while trying to restore radio contact with Cozzano’s implants. By the time Vishniak reaches the console, Ogle is in handcuffs.", [finale]));
+  shape(K.box(957, 805, 108, 70), "ink", "ink", 2);
+  line([[958,806],[1011,849],[1064,806]], 2.5);
+  line([[958,874],[1000,840]], 1.5);
+  line([[1023,840],[1064,874]], 1.5);
+  words(1211, 807, "Chapter 62", 19, "heading", "blue");
+  card([1074, 821, 279, 82], "Richmond’s order", 29, evidence("succession", "Pages 598, 602 and 607–608 · the oath and the black envelope",
+    "Cozzano gives orders as president before the shooting. Richmond takes the oath and orders the Rotunda cleared and sealed. Cozzano dies on the operating table at 12:58. The first document in the black envelope keeps Cozzano’s inaugural orders in force.", [finale]));
+  return { spec, cartouche: [342, 117], name: "The second receiver",
+    note: "What changes when Cozzano can sense voters as readily as he can watch two broadcasts? The TV shows the governor’s options in chapter 1. The arrows beneath it follow the signal from the PIPER 100. The bracket marks the backers’ interest in the implant. The last row asks what happens when a watch changes hands, the radio link fails and a different president gives the orders.",
+    limits: "The watches carry the reactions of selected participants. Floyd’s recruitment illustrates the pitch, but one man’s invitation tells us little about the reliability of the whole sample." };
 }
 
 function county() {
   const { spec, words, line, shape, card, link, ink } = drawing();
   const gym = "Chapter 1 · Wade Olin gym";
   const morning = "Chapter 1 · kitchen, 1 March 1990";
-  const summary = "Penguin Random House · synopsis";
   const paris = "Chapter 2 · Hôtel Inter-Continental to the Crillon";
-  words(953, 94, "How far does the case reach?", 47);
-  words(953, 145, "Two ties beyond the county", 28, "caption", "teal");
-  // The county case file ends before the two outside interests.
-  shape([[50, 261], [50, 210], [340, 210], [384, 261], [790, 261], [790, 735], [50, 735]], "gold", "ink", 2);
-  words(205, 244, "Forks County", 22, "heading");
-  words(421, 304, "Wapsipinicon   ·   Nishnabotna", 25, "heading", "ink");
-  for (const r of [120, 106, 25]) shape(oval(218, 459, r), r === 120 ? "teal" : "paper", "teal", 2);
-  for (const x of [207, 229]) line([[x, 448], [x, 470]], 4, "teal");
-  card([114, 394, 208, 45], "Wade Olin gym", 26, evidence("wrestling", gym,
-    "Clyde first sees Desiree Dhont wrestle when both are juniors at Wapsipinicon High. The woman he remembers on the mat is the woman who asks him about running.", [0]));
-  words(218, 519, "School memory", 21, "caption", "teal");
-  card([377, 358, 365, 96], "Desiree Dhont", 39, evidence("desiree", morning,
-    "Desiree and Clyde have married. In their kitchen, she wants to know whether today is the day he starts his campaign.", [0]));
-  card([377, 476, 365, 105], "Deputy Clyde Banks", 36, evidence("pledge", morning,
-    "The meat wrappers say 1 March 1990. Still in uniform after his shift, Clyde commits himself to challenging Kevin Mullowney for sheriff. The election lies ahead.", [0]),
+  const edition = "Neal Stephenson and J. Frederick George, The Cobweb (Spectra ebook, 2005), ";
+  const lab = edition + "PT64, PT86 and PT102 · duty roster, meeting Kevin and the witness account";
+  const files = edition + "PT91, PT112 and PT122–125 · Betsy’s reports, her brother and the map of university towns";
+  const home = edition + "PT238–240 and PT306 · Fort Riley, visits and the Election Day call";
+  const flight = edition + "PT406–415, PT422–423 and PT466 · runway, Antonov and al-Turki";
+  const end = edition + "chapters 54–56 · second Crillon meeting, Betsy’s drive and Clyde’s February vigil";
+  const spanish = "Neal Stephenson and J. Frederick George, La telaraña (trans. Pedro Jorge Romero, Penguin Random House, 2016), PT284 and PT376–377 · the election result and Desiree’s call";
+  words(951, 94, "How far does the case reach?", 47);
+  words(951, 143, "Broken lines trace two ties beyond Iowa", 27, "caption", "teal");
+
+  // A case file, with the fold between the county and its two outside ties.
+  shape([[53, 232], [53, 200], [316, 200], [359, 232], [751, 232], [751, 576], [53, 576]], "gold", "ink", 2);
+  words(190, 224, "Forks County", 20, "heading");
+  words(547, 217, "Wapsipinicon   ·   Nishnabotna", 20, "caption");
+  for (const r of [98, 87, 21]) shape(oval(183, 354, r), r === 98 ? "teal" : "paper", "teal", 2);
+  for (const x of [174, 192]) line([[x, 345], [x, 363]], 4, "teal");
+  card([92, 293, 182, 42], "Wade Olin gym", 21, evidence("wrestling", gym,
+    "Clyde first sees Desiree Dhont wrestle when both are juniors at Wapsipinicon High. His grandfather pays tuition across the river. A railway annexation brings the Dhont farm inside the school district.", [0]));
+  words(183, 411, "School memory", 18, "caption", "teal");
+  card([336, 259, 383, 65], "Desiree Dhont", 34, evidence("desiree", morning,
+    "The two former students are married and expecting a child. As Clyde cooks after his shift, Desiree wants to know if today is the day he starts his campaign.", [0]), { shape: "round", tint: "teal" });
+  card([336, 347, 383, 75], "Deputy Clyde Banks", 33, evidence("pledge", morning,
+    "The meat wrappers date his promise to 1 March 1990. In uniform after a night on duty, Clyde commits himself to challenging his boss, Kevin Mullowney, for sheriff.", [0]),
     { shape: "round", tint: "teal", weight: 2 });
-  link("wrestling", "desiree", "One remembered wrestler", evidence("memory", gym + " and kitchen", "The chapter carries Desiree from Clyde’s school memory into their home.", [0]), { arrow: "none", tint: "teal" });
-  words(222, 641, "1 March 1990", 30);
-  words(222, 683, "He agrees to run.", 26, "caption");
-  card([377, 605, 365, 91], "A death on campus", 35, evidence("campus", summary,
-    "According to the publisher, the murder of a visiting student at an Iowa university draws Banks into an investigation of federal grant money.", [1]),
-    { shape: "page", tint: "red", line: "dashed", weight: 2 });
-  card([970, 333, 371, 145], "Gulf duty", 52, evidence("gulf", summary,
-    "The Army calls up Desiree, a reservist. It is her posting that puts the household in touch with the Gulf. This account gives Clyde no overseas assignment.", [1]),
-    { shape: "round", tint: "teal", weight: 2 });
-  words(1155, 299, "Family", 22, "heading", "teal");
-  card([970, 577, 371, 146], "Washington", 51, evidence("federal", summary,
-    "The publisher connects the investigation to Washington through federal funding. What did the university department spend it on?", [1]),
+  link("wrestling", "desiree", "One remembered wrestler", evidence("memory", gym + " and kitchen",
+    "The high school match belongs to Clyde’s memory. The woman who asks him whether he will run is the wrestler he watched from beside the mat.", [0]), { arrow: "none", tint: "teal" });
+  card([71, 469, 223, 81], "Nights or jail", 26, evidence("roster", "PT64 · Mullowney’s duty roster and La telaraña, PT284 · the election result",
+    "After Clyde announces his candidacy, every assignment from his opponent puts him on the night shift or in the jail. The duty roster tells Clyde who holds power now. Mullowney keeps it when he defeats Clyde in the election.", [lab, spanish]),
+    { shape: "box", tint: "ink" });
+  words(536, 452, "1 March 1990   ·   He agrees to run", 19, "caption");
+  card([335, 475, 386, 74], "A death on campus", 31, evidence("campus", "PT86 and PT102 · Kevin’s lab and the stolen rowboat",
+    "While campaigning, Clyde meets Kevin Vandeventer by the lab. The lab worker saw Marwan Habibi carried out on the night of his murder, also the night someone stole a rowboat.", [1, lab]),
     { shape: "page", tint: "red", weight: 2 });
-  words(1155, 546, "Investigation", 22, "heading", "red");
-  link("desiree", "gulf", "Desiree’s orders", evidence("orders", summary, "A military posting separates the couple.", [1]),
-    { line: "dashed", label: "Army Reserve", size: 24, side: "above", arrow: "none", tint: "teal" });
-  link("campus", "federal", "The grant", evidence("funding", summary, "The murder inquiry raises questions about a federal grant.", [1]),
-    { line: "dashed", label: "Grant money", size: 24, side: "above", arrow: "none", tint: "red" });
-  line([[50, 762], [1349, 762]], 1.5, "ink", "double");
-  ink(F.tree(148, 911, { h: 137, seed: 3 }), "rose");
-  ink(F.tree(241, 911, { kind: "bush", h: 51 }), "rose");
-  words(395, 822, "Paris", 33, "heading");
-  words(395, 869, "Chapter 2", 26, "caption");
-  card([572, 789, 726, 78], "Millikan and Tariq Aziz", 43,
-    evidence("paris", paris, "On his way from the hotel Millikan passes flowering cherries and rhododendrons. His lunch with Aziz at the Crillon belongs to a separate diplomatic story.", [0]));
-  words(935, 893, "Lunch at the Crillon", 26, "caption", "rose");
+  card([931, 248, 410, 83], "Gulf duty", 40, evidence("gulf", "PT238, PT306 and chapter 56 · Desiree’s orders",
+    "The Army calls Desiree up. She makes three September trips home from Fort Riley, worried her daughter might forget her. By February her unit has advanced into Iraq.", [1, home, end]),
+    { shape: "round", tint: "teal", weight: 2 });
+  words(1136, 217, "Family", 21, "heading", "teal");
+  card([932, 467, 410, 89], "Betsy in Washington", 33, evidence("federal", "PT91, PT112 and PT122–125 · tracing the pattern",
+    "Betsy Vandeventer reports possible misuse of agricultural funds by Iraq. Her map of university towns rises into peaks on the plains. At Wapsipinicon the investigation touches her brother Kevin’s world.", [files, lab]),
+    { shape: "page", tint: "red", weight: 2 });
+  words(1136, 441, "Investigation", 21, "heading", "red");
+  link("desiree", "gulf", "Desiree’s orders", evidence("orders", "PT238–240 and PT306 · Fort Riley to Election Day",
+    "Desiree’s move to Fort Riley briefly coincides with a rise in Clyde’s poll numbers. When she calls at five on Election Day, orders from her commanding officer are on her mind.", [1, home]),
+    { line: "dashed", label: "Army Reserve", size: 21, side: "above", arrow: "none", tint: "teal" });
+  link("campus", "federal", "The grant", evidence("funding", "Publisher’s synopsis · PT91 and PT125, agricultural reports and visiting students",
+    "The publisher ties the murder inquiry to a federal grant. Betsy separately examines who is coming to the United States to study. Their questions meet at Eastern Iowa University.", [1, files]),
+    { line: "dashed", label: "Grant money", size: 21, side: "above", arrow: "none", tint: "red" });
+
+  // A receiver and a folded letter mark the two ways news travels home.
+  shape([[928, 402], [928, 355], [1011, 355], [1011, 402]], "paper", "teal", 2);
+  line([[929, 356], [969, 384], [1010, 356]], 2, "teal");
+  for (const s of [-1, 1]) line([[970 + 41 * s, 401], [970 + 11 * s, 378]], 1.5, "teal");
+  card([1026, 346, 325, 62], "Letters at the Happy Chef", 24, evidence("letters", "PT357 and PT361 · the letters and the booth",
+    "Clyde reads three letters from Desiree on the bench as he waits at the restaurant. In the booth, Hennessey becomes his companion across the table.", [edition + "PT357–362 · Happy Chef, Desiree’s letters and Hennessey"]));
+
+  line([[50, 600], [1350, 600]], 1.5, "ink", "double");
+  for (const x of [473, 932]) line([[x, 623], [x, 908]], 1.3, "ink");
+  words(261, 640, "The aircraft", 20, "heading", "blue");
+  // Plan view of a transport, diagrammatic wings and four engine nacelles.
+  shape([[106,702],[214,682],[235,654],[253,654],[246,683],[387,683],[423,696],[394,710],[253,710],[231,734],[214,734],[220,709],[107,715],[77,732],[62,732],[73,703],[65,669],[79,669]], "blue", "blue", 1.5);
+  shape([[161,697],[254,650],[273,650],[245,696],[274,744],[255,744]], "paper", "blue", 1.8);
+  for (const s of [-1, 1]) {
+    for (const a of [16, 33]) shape(K.box(209 + a, 697 + s * a - 5, 34, 10), "blue", "blue");
+    line([[370, 697 + 5 * s],[393, 697 + 5 * s]], 2, "blue");
+  }
+  card([61, 751, 394, 65], "Fazoul and Clyde", 30, evidence("runway", "PT406–415 · across the runway to the Antonov",
+    "Clyde and Fazoul approach the enormous plane on foot. Taken for a crew member, Clyde thinks his leaving would give the game away. Despite the ice the Antonov takes off.", [flight]));
+  card([61, 825, 394, 78], "A hold on al-Turki", 27, evidence("hold", "PT422–423 and PT466 · on the deckplates and the runway",
+    "The wrestling vocabulary from the first chapter returns in the air. Al-Turki tries a Granby roll. The two men arch against the aircraft floor. Once down, a fuel leak drives the party outside. Clyde watches a US government jet land on the next runway.", [flight, 0]),
+    { shape: "box", tint: "blue" });
+  words(701, 640, "Paris   ·   Crillon", 20, "heading", "rose");
+  ink(F.tree(570, 748, { h: 94, seed: 3 }), "rose");
+  ink(F.tree(624, 748, { kind: "bush", h: 39 }), "rose");
+  words(773, 689, "March 1990", 25);
+  words(773, 730, "Chapter 2", 22, "caption", "rose");
+  card([489, 751, 427, 65], "Millikan and Tariq Aziz", 30,
+    evidence("paris", paris, "Millikan walks past flowering cherries and rhododendrons on his way to the Crillon. This spring lunch with Aziz gives the novel a second starting point, far from the Banks kitchen.", [0]));
+  card([497, 825, 408, 78], "Boxing Day   ·   A fax", 27,
+    evidence("fax", "Chapter 54 · the Crillon again, PT469–470",
+      "Millikan and Aziz return to the same dining room in an attempt to avert war. Richard Dellinger produces a fax on Canadian air force stationery. As he reads the news, Aziz sinks back in his chair. March’s allies have become adversaries.", [end]), { shape: "page", tint: "rose" });
+  words(1146, 640, "Winter   ·   1991", 20, "heading", "teal");
+  shape(K.box(1062, 666, 166, 86), "teal", "teal", 2);
+  shape(K.box(1071, 674, 118, 70), "paper", "teal");
+  for (const y of [688, 713]) shape(oval(1208, y, 7), "paper", "teal");
+  line([[1197,736],[1218,736]], 2, "teal");
+  words(1130, 716, "03:37", 29, "label", "teal");
+  card([947, 761, 400, 57], "Maggie sleeps", 29, evidence("maggie", "Chapter 56 · February, PT475",
+    "At 3:37 in the morning Clyde’s daughter is sleeping soundly. He takes pride in having picked out the one baby book that worked. In the three days since the ground war began he has barely slept himself.", [end]));
+  card([959, 825, 389, 78], "Desiree calls", 27, evidence("vigil", "Chapter 56 · Spectra PT475 and La telaraña PT376–377, the news from Iraq",
+    "Clyde waits for CNN to name the casualties from a mine strike. The Pentagon line stays busy. Then Desiree calls from a phone booth in Iraq to remind him to take meat out of the freezer. The kitchen of chapter 1 comes back into view.", [end, spanish, 0]),
+    { shape: "round", tint: "teal" });
   return { spec, cartouche: [342, 111], name: "Beyond Forks County",
-    note: "How far does Clyde Banks’s inquiry reach from Forks County? The file holds two Iowa towns, the high school mat and a promise made in the kitchen. Two broken lines add the publisher’s account. Follow the money to Washington and Desiree’s orders to the Gulf. The lines show ties, never miles travelled by Clyde. The chapter break gives Paris to Millikan." };
+    note: "How far does Clyde Banks’s inquiry reach from Forks County? Follow the broken lines from the school and kitchen to Desiree’s orders, and from the murder case to Washington. The three panels below follow a fight, a diplomatic exchange and a family vigil. Only Desiree goes to the Gulf.",
+    limits: "PT numbers refer to the Spectra ebook except where La telaraña identifies the Spanish translation. That edition supplies the election result and the call after Clyde hears the news." };
 }
 
 function garden() {
   const { spec, words, line, shape, ink, card, link } = drawing();
-  const campaign = "Publishers Weekly · Book One, the campaign";
+  const campaign = "Chapters 1 and 7 · Legnica and The Journey Begins";
+  const mission = foreworld(1, "chapters 1 and 7 · the camp near Legnica and Feronantus’s decision");
   const lesson = "Chapter 6 · In the Garden, third meeting";
   const generals = lesson + ", the trees in formation";
   const hint = lesson + ", the general’s wife";
@@ -166,17 +267,17 @@ function garden() {
   words(1185, 93, "Karakorum", 42);
   words(1185, 139, "The lesson", 25, "caption", "teal");
   card([84, 218, 348, 69], "Onghwe advances", 37, evidence("invasion", campaign + " · Amazon Publishing, rights guide p. 16",
-    "The publisher dates the invasion to 1241. The review places Onghwe’s threat in eastern Europe. The Shield-Brethren seek a way to interrupt the western campaign.", [1, 4]));
+    "Cnán finds an encampment among ruins near Legnica. Three months have passed since Onghwe’s victory there. The publisher dates the invasion to 1241.", [mission, rights]));
   line([[1326, 253], [460, 253]], 6, "red");
   shape([[463, 253], [508, 237], [499, 253], [508, 269]], "red", "red", 4);
   words(864, 235, "West", 21, "heading", "red");
   card([70, 302, 376, 81], "The brethren’s plan", 37,
-    evidence("mission", campaign, "The order proposes an assassination far to the east. Its strategy rests on what Ögedei’s sons might do after his death.", [1]));
+    evidence("mission", campaign, "Feronantus refuses to wait for reinforcements. The knights will leave that night and travel light. When Cnán asks how they will find their way east, he gives her the job.", [mission]));
   line([[457, 343], [948, 343]], 3.5, "gold", "dashed");
   line([[912, 325], [948, 343], [912, 361]], 3.5, "gold");
   words(699, 325, "East to kill Ögedei", 25, "caption", "gold");
   card([976, 297, 365, 91], "Will the heirs return?", 33,
-    evidence("heirs", campaign, "The brethren hope a struggle over the throne will call the heirs home. The review leaves that hope untested.", [1]),
+    evidence("heirs", "Publishers Weekly · Book One, the plan", "The brethren hope a struggle over the throne will call the heirs home. The review leaves that hope untested.", [1]),
     { shape: "box", line: "dashed", tint: "gold", weight: 2 });
   line([[60, 409], [1340, 409]], 1.5, "ink", "double");
   words(700, 460, "Who can sway the Khan?", 43, "label", "teal");
@@ -206,12 +307,37 @@ function garden() {
   link("advisers", "khan", "Counsel", evidence("counsel", generals, "When Gansukh thinks of influence, his next answer is military advice.", [3]), { tint: "teal" });
   link("wives", "khan", "Time together", evidence("time", hint, "The wives have more time with the Khan than the men Gansukh named first.", [3]), { tint: "teal", weight: 4 });
   card([62, 811, 342, 65], "Food and drink", 33, evidence("hospitality", lesson + ", winning favour",
-    "Gansukh begins to see how a meal, a drink or an entertainment might win someone a hearing at court.", [3]));
+    "Gansukh begins to see how a meal, a drink or an entertainment might win someone a hearing at court.", [2]));
   card([977, 811, 392, 65], "News and counsel", 33, evidence("news", lesson + ", winning favour",
     "Information and advice go on the same list as pleasures. Gansukh has counted seven means of influence by the time he closes his hand.", [3]));
   words(700, 886, "Gansukh runs out of fingers.", 42, "caption", "teal");
-  return { spec, name: "More than one man", cartouche: [700, 111], extra: [rights],
-    note: "What does Lian’s garden lesson reveal about the order’s gamble on one man’s death? The solid arrow gives the invasion’s direction. The open point marks a plan. Below, follow Gansukh’s answers around the pond. When he begins counting ways to influence a ruler, he needs more than one hand. The garden frames the argument. Its outline and trees give no ground plan or species count." };
+  fitBody(spec, 0.76);
+  line([[54, 762], [1346, 762]], 1.3, "ink", "double");
+  for (const x of [465, 932]) line([[x, 785],[x, 913]], 1.2);
+  // Three objects that change what a character can do. The fighting pole
+  // changes hands, a cup stands for a limit, a broken jar makes a light.
+  line([[79, 892], [153, 803]], 6, "red");
+  shape([[149, 807],[163, 773],[166, 796],[157, 813]], "red", "red", 2);
+  words(307, 805, "13   ·   Arena", 19, "heading", "red");
+  card([177, 823, 273, 79], "Haakon and Zug", 31,
+    evidence("arena", "Chapter 13 · West Meets East, the bind",
+      "When Zug seizes Haakon’s sword hilt, Haakon lets his weapon go. He uses Zug’s own pole against him. The arena requires the young fighter to abandon a technique he learned from Rutger.", [foreworld(1, "chapter 13 · West Meets East")]));
+  shape([[500,810],[590,810],[582,842],[558,860],[554,884],[577,893],[510,893],[537,884],[533,860],[509,843]], "gold", "gold", 2);
+  shape(oval(545,810,45,10), "red", "gold", 2);
+  line([[514,832],[577,832]], 2, "gold");
+  words(756, 805, "27   ·   Feast", 19, "heading", "gold");
+  card([612, 823, 300, 79], "One enormous cup", 31,
+    evidence("cup", "Chapter 27 · A Gift for the Khagan, the toast",
+      "Chagatai wants his brother limited to a cup a day. Gansukh offers an enormous one and praises Ögedei’s freedom to choose. Ögedei hits him with it, then pronounces the cup good. Acceptance leaves the amount of wine undecided.", [foreworld(1, "chapter 27 · A Gift for the Khagan")]));
+  shape([[957,879],[973,847],[990,836],[982,816],[1012,816],[1006,839],[1023,850],[1035,889],[1003,876],[990,893]], "ink", "blue", 2);
+  line([[1001,842],[987,861],[1006,865],[999,882]], 2.4, "blue");
+  shape([[973,836],[959,815],[967,818],[973,787],[981,801],[986,779],[997,793],[979,835]], "blue", "blue");
+  words(1201, 805, "33   ·   Kiev", 19, "heading", "blue");
+  card([1058, 823, 289, 79], "Yasper’s jug", 31,
+    evidence("tunnel", "Chapter 33 · And Then There Was Light, the tunnel",
+      "Finn pulls Cnán clear and Yasper throws his jug in front of the priest. A blue flash fills the tunnel. Yasper retrieves the burning staff to light their way. The volume closes underground with the Khan still far ahead.", [foreworld(1, "chapters 28 and 33 · Kiev and the monastery tunnel")]));
+  return { spec, name: "More than one man", cartouche: [700, 111],
+    note: "What does Lian’s garden lesson reveal about the order’s gamble on one man’s death? The solid arrow gives the invasion’s direction. The open point marks a plan. Below, follow Gansukh’s answers around the pond. When he begins counting ways to influence a ruler, he needs more than one hand. The lower row shows a fighting pole, a cup and a jug put to surprising uses as the mission unfolds." };
 }
 
 function prisoner() {
@@ -219,7 +345,8 @@ function prisoner() {
   const start = "Chapter 2 · Boy Meets Gruel, the ox cart";
   const village = "Chapter 2 · Boy Meets Gruel, beyond the river village";
   const answer = "Chapter 2 · Boy Meets Gruel, the rider returns for the bowl";
-  const review = "Publishers Weekly · Book Two, the message for Gregory IX";
+  const review = "Publishers Weekly · Book Two, the eastern mission";
+  const rome = foreworld(2, "chapters 1, 13 and 21 · the view of Rome, Gregory’s death and Somercotes’s commission");
   words(239, 105, "Haakon", 41);
   words(239, 144, "What he sees", 27, "caption", "teal");
   words(1159, 105, "The rider", 41);
@@ -268,19 +395,41 @@ function prisoner() {
     "When the rider returns for the bowl, Haakon asks the place’s name. The sound reminds him of ravens on the walls of Legnica. He has heard a name for Karakorum and has yet to see the city.", [1, 2]),
     { shape: "round", tint: "red", weight: 4 });
   line([[53, 817], [1347, 817]], 1.2, "ink", "double");
-  card([53, 839, 632, 73], "Rodrigo in Rome", 32, evidence("rome", review,
-    "The review brings Father Rodrigo to Rome after Gregory IX has died. His intended audience is lost. Delivery of the prophecy remains unconfirmed.", [2]),
+  card([53, 839, 632, 73], "Rodrigo in Rome", 32, evidence("rome", "Chapters 1, 13 and 21 · a messenger without a recipient",
+    "Ferenc sees Rome below them as Rodrigo’s fever returns. Gregory IX is dead. In the Septizodium Rodrigo tells Somercotes he has no one to receive the message. Delivery of his prophecy remains unconfirmed.", [rome, 2]),
     { text: "Gregory IX has died" });
   line([[700, 839], [700, 913]], 1.5);
   card([718, 839, 627, 73], "Brethren to Karakorum", 32, evidence("brethren", review,
-    "The review follows members of the Shield-Brethren on a separate journey to assassinate Ögedei. It gives Haakon no reunion with them.", [2]),
+    "The review names the goal of the Shield-Brethren. The east bank of the Yaik marks the threshold of the Mongol steppe in their story. The crossing gives Haakon no reunion with them.", [2, foreworld(2, "Chapter 32 · The Night of Steel and Fire")]),
     { text: "A separate mission" });
+  fitBody(spec, 0.74);
+  line([[54, 748],[1346,748]], 1.2, "ink", "double");
+  for (const x of [368, 700, 1032]) line([[x,773],[x,906]], 1.4, "ink");
+  const threads = [
+    ["field", "14   ·   First Field", "Andreas’s wager", "The Quartermaster’s Tongue",
+      "Haakon earned his place in the arena here. With the Circus closed, Andreas proposes that the brethren challenge all comers on the field. He hopes to draw out the Flower Knight and buy time for the eastern mission."],
+    ["hostage", "31   ·   The camp", "Lian’s bargain", "Freedom Lost",
+      "Among the Chinese soldiers who hold them, Lian makes a case for sparing Gansukh. The Khan values him, she tells Luo. He could be worth a ransom. Her argument gives them only a precarious reprieve."],
+    ["yaik", "32   ·   Yaik River", "Finn at the gully", "The Night of Steel and Fire",
+      "The company crosses to the east bank in good order. As Finn gathers water, Alchiq’s lance catches in the straps of his containers. Alchiq kills him and escapes the brethren’s pursuit."],
+    ["gate", "33   ·   Rome", "A second message", "Lucerna Corporis Est Oculus",
+      "As fire strikes the cardinals’ prison, Ocyrhoe and Ferenc find a way out through older tunnels near the Aqua Claudia. At the baker’s tomb beyond the wall, their task is to reach the emperor’s army with Somercotes’s message."],
+  ];
+  threads.forEach(([id, label, title, chapter, note], i) => {
+    const x = 205 + i * 329;
+    words(x, 792, label, 18, "heading", i % 2 ? "red" : "teal");
+    const locator = "Chapter " + label.split(" ")[0] + " · " + chapter;
+    card([x - 148, 819, 296, 75], title, 29, evidence(id, locator, note,
+      id === "gate" ? [rome, foreworld(2, locator)] : [foreworld(2, locator)]),
+      { shape: "page", tint: i % 2 ? "red" : "teal" });
+  });
   return { spec, name: "Through the bars", cartouche: [700, 109],
-    note: "When does Haakon learn where his captors are taking him? Read the glimpses from left to right, then compare his fear with the rider’s reply. The chapter gives the name only after the herds come into view. The bars divide observations rather than stretches of equal length. The Roman and military missions beneath the rule come from a review." };
+    note: "When does Haakon learn where his captors are taking him? Read the glimpses from left to right, then compare his fear with the rider’s reply. The chapter gives the name only after the herds come into view. The bars divide observations rather than stretches of equal length. The lower row follows the fighters and captives to the crossing of the Yaik and a different pair of messengers outside Rome." };
 }
 
 function journal() {
   const { spec, words, line, shape, card } = drawing();
+  const trees = "https://www.worldswithoutend.com/novel.asp?id=4719";
   const hill = "Chapter 1 · Leaving Finn, the hill camp";
   const book = "Chapter 1 · Leaving Finn, Raphael’s journal";
   const stop = "Chapter 1 · Leaving Finn, the deserted caravanserai";
@@ -301,9 +450,9 @@ function journal() {
   words(390, 261, "The burial hill", 23, "heading", "blue");
   words(1008, 261, "The deserted caravanserai", 22, "heading", "red");
   card([146, 285, 484, 66], "Raphael and Vera", 33, evidence("hill", hill,
-    "They lay Finn on Percival’s cloak at the campsite. He travelled with the Shield-Brethren and shared their dangers without ever taking their oath.", [3]));
+    "They lay Finn on Percival’s cloak at the campsite. He travelled with the Shield-Brethren and shared their dangers without ever taking their oath.", [trees]));
   card([777, 285, 464, 66], "Benjamin’s message", 33, evidence("trader", stop,
-    "At the agreed meeting place the fires have gone cold. Benjamin has left directions cut into one of the trees.", [3]));
+    "At the agreed meeting place the fires have gone cold. Benjamin has left directions cut into one of the trees.", [trees]));
   // A pen poised over a journal leaf and the incised surface of the tree.
   for (const d of [12, 6, 0]) shape(K.box(251 + d, 377 + d, 250, 130), "paper", "blue", 1.7);
   for (let j = 0; j < 5; ++j) line([[270, 399 + 19 * j], [335 - j * 4, 399 + 19 * j]], 1.1, "blue");
@@ -321,23 +470,63 @@ function journal() {
     shape([[x, 483], [x + 36, 411], [x + 40, 427]], "paper", "red", 3);
   }
   card([122, 544, 532, 84], "Raphael draws Finn", 46, evidence("drawing", book,
-    "Raphael asks Vera to wait before covering Finn’s face. The still features in front of him and livelier expressions he remembers both go into the portrait.", [3]));
+    "Raphael asks Vera to wait before covering Finn’s face. The still features in front of him and livelier expressions he remembers both go into the portrait.", [trees]));
   card([751, 544, 509, 84], "Cnán reads the bark", 46, evidence("bark", stop,
-    "The others need to ask which rock to look for. Cnán already knows the landmark. The message makes sense to her because she knows how the Binders use it.", [3]));
+    "The others need to ask which rock to look for. Cnán already knows the landmark. The message makes sense to her because she knows how the Binders use it.", [trees]));
   card([183, 648, 418, 69], "A face to remember", 31, evidence("memory", book,
-    "The journal can keep a likeness when the company moves on. Vera’s reminder that no drawing can restore life ends the sitting.", [3]),
+    "The journal can keep a likeness when the company moves on. Vera’s reminder that no drawing can restore life ends the sitting.", [trees]),
     { shape: "box", tint: "blue", line: "dotted", weight: 2 });
   card([785, 648, 440, 69], "Six days’ ride", 33, evidence("directions", stop,
-    "Benjamin’s directions send the riders south and east for six days to look for a rock. The company has yet to reach it in this passage.", [3]),
+    "Benjamin’s directions send the riders south and east for six days to look for a rock. The company has yet to reach it in this passage.", [trees]),
     { shape: "box", tint: "red", line: "dotted", weight: 2 });
   card([63, 832, 578, 79], "Whose maps run out?", 37,
-    evidence("maps", road, "The riders have passed the limits of the maps they know. Cnán has seen others reaching far beyond this country.", [3]));
+    evidence("maps", road, "The riders have passed the limits of the maps they know. Cnán has seen others reaching far beyond this country.", [trees]));
   card([724, 832, 602, 79], "A rock for messages", 37, evidence("landmark", road,
-    "The rock serves as a station where the Binders leave messages. A succession of local riders can carry words farther than one rider travels.", [3]));
+    "The rock serves as a station where the Binders leave messages. A succession of local riders can carry words farther than one rider travels.", [trees]));
+  // The journal occupies the upper two thirds. Below its binding, the
+  // objects read near the close of the novel take the place of page numbers.
+  fitBody(spec, 0.71);
+  line([[54, 719], [1346, 719]], 1.4, "ink", "double");
+  for (const x of [375, 700, 1025]) line([[x, 741], [x, 910]], 1.3);
+  const court = foreworld(3, "chapters 51, 61 and 66 · the Binders and the new pope");
+  const duel = foreworld(3, "chapters 68–70 · Gregory’s ring, Rodrigo’s body, Rutger and Ögedei’s last request");
+  const after = foreworld(3, "epilogue, A Tree Has Many Branches · Hunern, the chessboard and Gansukh’s lookout");
+  words(211, 754, "Rome", 20, "heading", "rose");
+  words(534, 754, "The valley", 20, "heading", "blue");
+  words(860, 754, "Hunern", 20, "heading", "gold");
+  words(1191, 754, "The steppe", 20, "heading", "red");
+  // A broken chain, a sea, the riderless horse and the horsehair standard.
+  for (const x of [186, 234]) {
+    shape(oval(x, 801, 21, 15), "paper", "rose", 3);
+    shape(oval(x, 801, 15, 9), "rose", "rose", 1);
+  }
+  line([[207, 787], [214, 779]], 2, "rose");
+  line([[207, 815], [214, 824]], 2, "rose");
+  for (const y of [789, 807]) {
+    for (let i = 0; i < 3; i++) line(K.arc(487 + 47 * i, y, 23.5, 11, 0, 180, 8), 2, "blue");
+  }
+  shape([[821,819],[835,792],[844,785],[853,767],[862,784],[874,776],[871,790],[899,805],
+    [897,816],[887,821],[861,809],[854,828]], "gold", "gold", 2);
+  line([[841,785],[831,779],[815,805],[810,815]], 2.5, "gold");
+  line([[852,810],[862,797],[876,793]], 2, "gold");
+  line([[863,792],[867,793]], 3, "gold");
+  line([[1140,825],[1225,771]], 5, "red");
+  for (let i = 0; i < 5; i++) {
+    const x = 1187 + i * 8, y = 798 - i * 5;
+    line([[x,y],[x+13,y+8],[x+23,y+8],[x+33,y+18]], 3, "red");
+  }
+  card([60, 840, 303, 64], "Lena’s chain", 28, evidence("chain", "Chapters 51, 61, 66, 68 and epilogue · Lena’s commissions",
+    "Seven cardinals vote for the absent Rodrigo. Castiglione stands in for him. As Celestine IV he sends Lena to deliver Orsini’s excommunication. Later she breaks her chain to give Fieschi Gregory’s ring. The parted links on Frederick’s chessboard tell him she delivered the message.", [court, duel, after]));
+  card([390, 840, 295, 64], "Haakon’s face", 28, evidence("sea", "Chapter 70 · Ögedei’s Legacy, the last exchange",
+    "Haakon wounds Ögedei with the ruler’s own dagger. Dying, the Khan wants to hear about the sea. He cannot understand the Northerner’s words but can read his face, reversing the opening scene of Raphael studying a dead companion.", [duel, 0]));
+  card([713, 840, 299, 64], "Dietrich’s horse", 28, evidence("horse", "Chapter 69 and epilogue · leaving Hunern along the river",
+    "Hans weeps beside Rutger’s body. Kristaps knows the West can make a story of hope out of victory at Hunern. The sight of Dietrich’s horse grazing downstream tells him a different story of betrayal. He orders his surviving Livonians toward Rome.", [duel, after]));
+  card([1039, 840, 308, 64], "The missing banner", 28, evidence("banner", "Epilogue · Raphael’s deduction and Gansukh’s report",
+    "Raphael concludes that the missing Feronantus has the Spirit Banner. Gansukh counts seven riders going west. Alchiq expects them to lead him to the standard. Their trail is a clue and the pursuit remains open.", [after]));
   return { spec, name: "Two ways of reading", cartouche: [700, 109],
-    note: "What can the company still read when it rides beyond its maps? In Leaving Finn a journal carries a face forward while a tree holds words left behind. The dotted margins separate memory and instruction from the marks themselves. These drawings are emblems. Neither the actual sketch nor Benjamin’s code appears here. The six days describe a proposed ride.",
-    extra: ["https://www.worldswithoutend.com/novel.asp?id=4719"], context: [1],
-    limits: "The reading follows the opening chapter alone. Neither the burial nor the instructions settle Rodrigo’s fate in Rome. Seer, bound with the illustrated edition, is a separate work." };
+    note: "What can the company still read when it rides beyond its maps? Chapter 1 sets a portrait beside a trail sign. The dotted boxes distinguish what each evokes from the drawing or cuts themselves. Four later readings take us from the Binders’ work in Rome to the riders whose trail Gansukh follows west.",
+    context: [1],
+    limits: "The pen and bark stand for a sketch and a code. Six days is an instruction. At the close Alchiq still has to find the banner. Seer, bound with the illustrated edition, is a separate work." };
 }
 
 function inventory() {
@@ -345,6 +534,7 @@ function inventory() {
   const frame = "Diachronicle · preamble, July 1851";
   const flat = "Diachronicle · Days 34–56, North Cambridge";
   const crest = flat + ", the stamp";
+  const collection = "Neal Stephenson and Nicole Galland, The Rise and Fall of D.O.D.O. (William Morrow, 2017), PT23–25 · the crest, the Italian library and Lyons’s admission";
   const readings = flat + ", first translations";
   card([512, 58, 330, 76], "London · July 1851", 33,
     evidence("london", frame, "Melisande Stokes dates the account she is writing in London. The meeting she recalls took place in another century.", [2]));
@@ -367,7 +557,7 @@ function inventory() {
   card([166, 408, 210, 108], "One crest", 39, evidence("crest", crest,
     "Before translating, Stokes notices an indistinct family emblem on every piece. The words around it mix Latin and Italian. The same stamp suggests a history of collection.", [2]));
   card([55, 714, 430, 87], "One collection?", 44, evidence("collection", crest,
-    "Stokes suspects that a library or a private collector once held all four. Lyons declines to give their source. The stamp can neither date the writings nor verify their accounts of magic.", [1, 2]),
+    "Stokes suspects that a library or a private collector once held all four. Lyons at first declines to give their source. The stamp can neither date the writings nor verify their accounts of magic.", [1, 2, collection]),
     { shape: "box", line: "dashed", tint: "red", weight: 2 });
   card([501, 211, 830, 74], "4 documents and 1 tablet", 37, evidence("count", flat,
     "That is Stokes’s first count on the coffee table. She then describes only four objects including the tablet. The inventory follows what she identifies.", [1, 2]),
@@ -400,13 +590,33 @@ function inventory() {
     words(1193, y + 8, gloss, 22);
     if (i < 3) line([[608, y + 69], [1344, y + 69]], 1, "ink", "dotted");
   });
+  fitBody(spec, 0.78);
+  line([[54, 766], [1346, 766]], 1.3, "ink", "double");
+  const german = "Neal Stephenson and Nicole Galland, Der Aufstieg und Fall des D.O.D.O. (trans. Juliane Gräbener-Müller, Goldmann, 2018), ";
+  const documents = [
+    ["library", "The library", "A theft in Italy", "Diachronicle · Days 34–56, the core of the collection",
+      "Asked about the blurred stamp, Lyons distinguishes the core collection from material acquired separately. He finally says they stole the core from a private library in Italy. His disclosure gives the crest a history.", [collection]],
+    ["cavity", "The chamber", "A gap in memory", "Diachronicle · Days 291 and 294, ODEC tests",
+      "After the failed test, Tristan enters the chilled chamber again. Stokes later tries it herself and remembers closing the door, then sitting in a chair outside. Even an eyewitness needs other records to account for that gap.",
+      ["Neal Stephenson and Nicole Galland, The Rise and Fall of D.O.D.O. (William Morrow, 2017), Diachronicle, Days 291 and 294; checked against an unofficial transcription"]],
+    ["seeds", "Constantinople", "Kalonji seeds", "Chira’s operation · German edition, PT416, PT437 and PT471",
+      "Stokes oversees Chira’s mission to find viable kalonji seed in Constantinople. The plan is to recruit Winnifred Dutton in Antwerp. Neither the recipe nor the diary gives Stokes reason to connect its herbs with this mission.", [german + "PT416, PT437 and PT471 · Chira and Dutton", 2]],
+    ["vintage", "After the rescue", "The 1851 vintage", "After the rescue · German edition, PT783 and PT789–790",
+      "Congratulations on the rescue of Dr Stokes come with an order for a bottle of Château Miqueu. The vintage matches the year Stokes wrote in London. Erszebet later challenges Tristan’s assumption that a world without scientific progress must be worse.", [german + "PT783 and PT789–790 · Château Miqueu and the argument about science", 2]],
+  ];
+  documents.forEach(([id, label, title, locator, note, refs], i) => {
+    const x = 205 + 330 * i;
+    if (i) line([[x - 165, 786], [x - 165, 909]], 1.3);
+    words(x, 813, label, 18, "heading", "red");
+    card([x - 151, 832, 302, 68], title, 29, evidence(id, locator, note, refs), { shape: "page", tint: "red" });
+  });
   return { spec, name: "Before translation", cartouche: [258, 107],
-    note: "What can Stokes learn from the crest before she translates a word about magic? Follow the bracket from the shared stamp to the four objects she describes, then read their claims at right. A common collection could explain the mark. The blank shield is a symbol for an indistinct crest. Stokes’s first count remains a puzzle." };
+    note: "What can Stokes learn from the crest before she translates a word about magic? Follow the bracket from the shared stamp to the four objects she describes, then read their claims at right. A common collection could explain the mark. The blank shield is a symbol for an indistinct crest. Below, read on from Lyons’s explanation to a named herb and a bottle dated to the year of the London account.",
+    limits: "Stokes describes just four objects from the first evening. Lyons explains where the stamp came from. His account of the theft cannot date the writings or authenticate their claims about magic." };
 }
 
 function podcast() {
   const { spec, words, line, shape, card } = drawing();
-  const audio = "https://samples.audible.com/or/orig/001109/or_orig_001109_sample.mp3";
   const heard = (id, when, note) => evidence(id, "Audible sample · " + when, note, [2]);
   const clock = sec => [Math.floor(sec / 60), sec % 60].map(n => String(n).padStart(2, "0")).join(":");
   words(928, 90, "What could cost Troy his podcast?", 49);
@@ -454,8 +664,8 @@ function podcast() {
   }
   cue(24, 190, true, 273, "Bamalot", evidence("bamalot", "Audible sample · 00:01–00:26 and 01:37–01:51 · GamesBeat, Stephenson on the two splits",
     "Troy gives his podcast listeners a Gulf Coast of castles. He calls it Bamalot. The magic in Audible’s synopsis suggests Stephenson’s Old Gnarly, but the speakers here never use that name.", [2, 0, 1]));
-  cue(37, 260, false, 340, "Fort Lauderdale", heard("job", "00:31–01:03",
-    "Out of breath in the Florida heat, Troy tells his listeners about the moving job he found online. His customer is Felicia Scurry."));
+  cue(37, 260, false, 340, "Fort Lauderdale", evidence("job", "Audible sample · 00:31–01:03 · No Proscenium, episode 301, 49:09–50:37",
+    "Breathless in the heat, Troy tells listeners about the moving job for Felicia Scurry. Why can we hear his work break? The creators describe a drama assembled from recordings. Troy’s podcast gives him a reason to record himself.", [2, "https://shows.acast.com/no-proscenium/episodes/omega-mart-kusunda-long-haul-remaster"]));
   cue(73, 488, true, 306, "A grey Bentley", heard("visitors", "01:09–01:36",
     "Troy describes a driver in a bowler and a passenger in a pinstripe suit. The clothes strike him as absurd in this weather."));
   cue(100, 581, false, 286, "The joust", heard("joust", "01:37–01:51",
@@ -464,8 +674,8 @@ function podcast() {
     "Scurry promises to show Bamalot to Troy’s family. Even with the two men approaching, he asks again about his children. We hear her assurance and no demonstration."));
   cue(183, 901, false, 305, "Cover the lens?", heard("dashcam", "03:03–03:09",
     "Troy asks Scurry to put a hand over the dashcam. She assents. The sound alone cannot tell us what the camera captured."));
-  cue(peak, 1192, false, 222, "The crash", heard("crash", "03:10–03:23",
-    "A crash fills the loudest second in the sample. The pair joke about the damage, and Troy thinks he has a better story for his podcast."), "red");
+  cue(peak, 1192, false, 222, "The crash", evidence("crash", "Audible sample · 03:10–03:23 · FFmpeg astats, Overall RMS level",
+    "The crash fills the strongest complete second. In the mono mix the bars at 03:09, 03:10 and 03:11 reach 28, 100 and 92 percent of that maximum. Troy hears a better story for his podcast.", [2, "https://ffmpeg.org/ffmpeg-filters.html#astats"]), "red");
   cue(205, 1158, true, 280, "A warning", heard("warning", "03:24–03:47",
     "Scurry predicts the men will have the podcast taken down by day’s end. She imagines the excuses the host might give. No message arrives in this clip."));
 
@@ -512,8 +722,8 @@ function podcast() {
     "Scurry says the men will go after Troy’s podcast because he has seen another timeline. The collision is beside the point."),
     { shape: "round", tint: "teal", weight: 4 });
   words(1150, 884, "03:50", 26, "caption", "teal");
-  return { spec, name: "A podcast at risk", cartouche: [264, 108], extra: [audio],
-    note: "What could cost Troy his podcast? Follow the voices in Audible’s four-minute sample. Each bar shows the root mean square sound level for one second relative to the peak bar. The loudest second is the crash. Below, compare Troy’s guess with Scurry’s answer. The car and helmet stand for their explanations.",
+  return { spec, name: "A podcast at risk", cartouche: [264, 108],
+    note: "What could cost Troy his podcast? Follow the voices in Audible’s four-minute sample. Each bar shows the root mean square sound level for one second relative to the peak bar. Read the red bar at 03:10 as the reference level. The bars measure the whole mix, including voices and effects. Below, compare Troy’s guess with Scurry’s answer. The car and helmet stand for their explanations.",
     limits: "The sample ends before anyone takes down the podcast or shows Bamalot to Troy’s family. Scurry says Troy has seen another timeline. Neither speaker names Old Gnarly." };
 }
 
@@ -529,12 +739,12 @@ const views = [
 
 function sheet([work, suffix, draw]) {
   const { title, author, limit } = works.find(w => w.id === work);
-  const { spec, name, cartouche, note, extra = [], context = [], limits = limit } = draw();
-  const urls = [...plates[work].sources.map(pair => pair[1]), ...extra];
+  const { spec, name, cartouche, note, context = [], limits = limit } = draw();
+  const urls = plates[work].sources.map(pair => pair.at(-1));
   // Keep the plate's source order while omitting unrelated summaries.
-  const used = [...new Set(spec.flatMap(m => m.refs || []))].sort((a, b) => a - b);
-  const sources = used.map(i => urls[i]);
-  for (const m of spec) if (m.refs) m.refs = m.refs.map(i => used.indexOf(i));
+  const cited = spec.flatMap(m => m.refs || []);
+  const sources = [...new Set([...urls.filter((_, i) => cited.includes(i)), ...cited.filter(ref => typeof ref === "string")])];
+  for (const m of spec) if (m.refs) m.refs = m.refs.map(ref => sources.indexOf(typeof ref === "string" ? ref : urls[ref]));
   return {
     id: group + suffix, name, title, author, companion: group, category: "Science fiction",
     preview: [0, 0, 1400, 960], note, sources,

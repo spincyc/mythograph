@@ -1,7 +1,15 @@
 {
   "chart": "diagram",
-  "note": "Compare the two personnel records. The boxes count dismissals in one round. The chairs count seats in one room. Follow Selma’s questions down to Stock’s last yes to open the company count. The forms and the seating plan are schematic. Stock cannot confirm the report inside the dotted border.",
-  "sources": ["https://reactormag.com/human-resources-adrian-tchaikovsky/"],
+  "note": "Compare the personnel records. Red squares count dismissals in one round. Follow the report from Martha to Selma and count the occupied chairs at the convention. Select Stock’s final yes to reveal the company count. The forms and seating plan are schematic.",
+  "sources": [
+    "https://reactormag.com/human-resources-adrian-tchaikovsky/",
+    "Adrian Tchaikovsky, Human Resources (Reactor, 30 April 2025), after Pearson leaves, Stock’s tally for the current round",
+    "Adrian Tchaikovsky, Human Resources (Reactor, 30 April 2025), Martha Lime’s training session and Selma’s offer of counselling the next morning",
+    "Adrian Tchaikovsky, Human Resources (Reactor, 30 April 2025), HR convention, from the exhibition booths to the room of thirty chairs",
+    "Adrian Tchaikovsky, Human Resources (Reactor, 30 April 2025), the next day, the automatic dismissals and the door of Goodenough’s office",
+    "Adrian Tchaikovsky, Human Resources (Reactor, 30 April 2025), Selma’s two questions and the recital of Stock’s employment record",
+    "Adrian Tchaikovsky, Human Resources (Reactor, 30 April 2025), closing exchange, Stock’s self-dismissal theory and Selma’s reply"
+  ],
   "archetype": "board",
   "cartouche": [700, 113],
   "subtitle": "An interview at Holring and Baselard",
@@ -73,7 +81,7 @@
       "name": "Tim Stock’s record",
       "locator": "Closing exchange · Selma reads the register",
       "note": "Selma returns the interviewer’s own name, age, department and length of service in the same order as Pearson’s opening particulars.",
-      "refs": [0],
+      "refs": [5],
       "books": ["Human Resources"]
     },
     {
@@ -132,11 +140,11 @@
       "title": "Tim Stock",
       "size": 44,
       "shape": "plain",
-      "text": "Human Resources",
+      "text": "HR trainee and head of department",
       "id": "interviewer",
       "name": "Tim Stock delivers the news",
-      "locator": "Opening interview · Stock’s reply",
-      "note": "As the firm’s representative, Stock has to tell Pearson that she has lost her job. The interviewer will hear his own record read back to him.",
+      "locator": "Opening interview · Pearson asks for Maggs",
+      "note": "Stock still has training to finish. When Mrs Meyerwinkle took early retirement, the firm promoted him to run HR because the department already had so much automated help.",
       "refs": [0],
       "books": ["Human Resources"]
     },
@@ -149,15 +157,15 @@
       "tint": "red",
       "id": "notice",
       "name": "The dismissal",
-      "locator": "Opening interview · Stock and Pearson",
-      "note": "Stock has the duty of giving notice. Pearson wants to speak to the managing director.",
+      "locator": "Opening interview · Stock tries to speak for the firm",
+      "note": "Stock starts by including himself in the decision. He then names the company and finally describes the dismissal without saying who did it. Pearson wants to speak to the managing director.",
       "refs": [0],
       "books": ["Human Resources"]
     },
-    { "mark": "text", "at": [260, 390], "text": "This round only", "size": 20, "style": "heading" },
+    { "mark": "text", "at": [260, 368], "text": "This round only", "size": 20, "style": "heading" },
     {
       "mark": "shape",
-      "path": "M57 435H68V448H57ZM62 435V448M81 435H92V448H81ZM86 435V448M105 435H116V448H105ZM110 435V448M129 435H140V448H129ZM134 435V448M153 435H164V448H153ZM158 435V448M177 435H188V448H177ZM182 435V448M201 435H212V448H201ZM206 435V448M225 435H236V448H225ZM230 435V448M249 435H260V448H249ZM254 435V448",
+      "path": "M57 400H68V413H57ZM62 400V413M81 400H92V413H81ZM86 400V413M105 400H116V413H105ZM110 400V413M129 400H140V413H129ZM134 400V413M153 400H164V413H153ZM158 400V413M177 400H188V413H177ZM182 400V413M201 400H212V413H201ZM206 400V413M225 400H236V413H225ZM230 400V413M249 400H260V413H249ZM254 400V413",
       "tint": "red",
       "fill": "red",
       "weight": 7,
@@ -165,13 +173,13 @@
       "name": "9 dismissed",
       "locator": "Opening interview · after Pearson leaves",
       "note": "Stock counts Judith Pearson as the ninth person he has dismissed in this round.",
-      "refs": [0],
+      "refs": [1],
       "books": ["Human Resources"]
     },
-    { "mark": "text", "at": [404, 449], "text": "9 dismissed", "size": 25, "style": "label", "tint": "red" },
+    { "mark": "text", "at": [404, 414], "text": "9 dismissed", "size": 25, "style": "label", "tint": "red" },
     {
       "mark": "shape",
-      "path": "M54 497H71V516H54ZM78 497H95V516H78ZM102 497H119V516H102ZM126 497H143V516H126ZM150 497H167V516H150ZM174 497H191V516H174ZM198 497H215V516H198ZM222 497H239V516H222ZM246 497H263V516H246ZM270 497H287V516H270ZM294 497H311V516H294Z",
+      "path": "M54 450H71V469H54ZM78 450H95V469H78ZM102 450H119V469H102ZM126 450H143V469H126ZM150 450H167V469H150ZM174 450H191V469H174ZM198 450H215V469H198ZM222 450H239V469H222ZM246 450H263V469H246ZM270 450H287V469H270ZM294 450H311V469H294Z",
       "tint": "red",
       "fill": "paper",
       "weight": 1.5,
@@ -179,12 +187,56 @@
       "name": "11 pending",
       "locator": "Opening interview · after Pearson leaves",
       "note": "Eleven more dismissals await Stock at this point. His count covers the work still to do in this round.",
-      "refs": [0],
+      "refs": [1],
       "books": ["Human Resources"]
     },
-    { "mark": "text", "at": [404, 514], "text": "11 pending", "size": 25, "style": "label", "tint": "red" },
-    { "mark": "rule", "points": [[52,569], [468,569]], "weight": 1.2, "tint": "ink", "line": "double" },
-    { "mark": "text", "at": [260, 622], "text": "The convention room", "size": 20, "style": "heading" },
+    { "mark": "text", "at": [404, 467], "text": "11 pending", "size": 25, "style": "label", "tint": "red" },
+    {
+      "mark": "card",
+      "box": [52, 486, 181, 82],
+      "title": "Martha Lime",
+      "size": 24,
+      "shape": "box",
+      "text": "Training",
+      "tint": "ink",
+      "id": "training",
+      "name": "After the last interview",
+      "locator": "Training session · Stock describes the team he expected to join",
+      "note": "Stock describes a department meant for seven that soon shrank to two. Now he runs it alone. His training module, Martha Lime, says she can deal only with questions about the course.",
+      "refs": [2],
+      "books": ["Human Resources"]
+    },
+    {
+      "mark": "card",
+      "box": [287, 486, 181, 82],
+      "title": "Selma",
+      "size": 26,
+      "shape": "box",
+      "text": "Counselling",
+      "tint": "ink",
+      "id": "counselling",
+      "name": "A therapist for Stock?",
+      "locator": "The next morning · Selma’s conversation over coffee",
+      "note": "Stock thinks he will hear his own dismissal. Instead Selma offers counselling. All the firm’s contracted therapists are robots. He declines, hoping to meet people at the convention.",
+      "refs": [2],
+      "books": ["Human Resources"]
+    },
+    {
+      "mark": "link",
+      "from": "training",
+      "to": "counselling",
+      "weight": 3,
+      "arrow": "end",
+      "tint": "ink",
+      "id": "alert",
+      "name": "What the training module passes on",
+      "locator": "The next morning · Selma identifies the source of the report",
+      "note": "Martha’s analysis of the conversation alerts the firm to Stock’s distress. He tells Selma how hard it was to dismiss twenty people. That is the round whose ninth interview was Pearson’s.",
+      "refs": [2],
+      "books": ["Human Resources"]
+    },
+    { "mark": "rule", "points": [[52,590], [468,590]], "weight": 1.2, "tint": "ink", "line": "double" },
+    { "mark": "text", "at": [260, 628], "text": "The convention room", "size": 20, "style": "heading" },
     {
       "mark": "shape",
       "points": [[64,661], [88,661], [88,680], [64,680], [64,661]],
@@ -312,9 +364,9 @@
       "tint": "red",
       "id": "chair",
       "name": "Stock’s occupied chair",
-      "locator": "Convention · talks and demonstrations",
+      "locator": "HR convention · talks and demonstrations",
       "note": "The convention staff put out thirty chairs. Stock sees only his own chair occupied. The arrangement here simply counts seats.",
-      "refs": [0],
+      "refs": [3],
       "books": ["Human Resources"]
     },
     {
@@ -445,9 +497,9 @@
       "shape": "plain",
       "id": "attendance",
       "name": "Attendance in the room",
-      "locator": "Convention · talks and demonstrations",
-      "note": "He can count the people in the room. He cannot count those who may be watching from elsewhere.",
-      "refs": [0],
+      "locator": "HR convention · talks and demonstrations",
+      "note": "Stock has already passed thirty exhibition booths, including an offer to automate a whole HR department. The thirty chairs form a separate count. He cannot tell who else might be watching from elsewhere.",
+      "refs": [3],
       "books": ["Human Resources"]
     },
     {
@@ -459,9 +511,9 @@
       "line": "dotted",
       "id": "delegates",
       "name": "An unconfirmed report",
-      "locator": "Convention · talks and demonstrations · online search",
+      "locator": "HR convention · Stock searches for a place to talk online",
       "note": "Stock hears that others are attending virtually. He looks online for a place to talk to them and finds none.",
-      "refs": [0],
+      "refs": [3],
       "books": ["Human Resources"]
     },
     { "mark": "rule", "points": [[497,349], [497,916]], "weight": 1, "tint": "ink", "line": "dotted" },
@@ -474,8 +526,8 @@
       "id": "office",
       "name": "Goodenough’s office",
       "locator": "Return from the convention · Stock opens the door",
-      "note": "The firm says it automated another round of dismissals. Stock goes round Selma’s desk and opens the director’s door. Goodenough is absent. Selma says the firm dismissed him three weeks earlier.",
-      "refs": [0],
+      "note": "The firm has automated another round of dismissals. Stock walks round Selma’s desk and opens the director’s door. Dust covers the office. Selma says the firm dismissed Goodenough three weeks earlier. The decision bypassed HR on grounds of confidentiality.",
+      "refs": [4],
       "books": ["Human Resources"]
     },
     { "mark": "text", "at": [700, 482], "text": "Whom to include?", "size": 24, "style": "heading" },
@@ -491,7 +543,7 @@
       "name": "Who works from home?",
       "locator": "Goodenough’s office · Selma’s two questions",
       "note": "Stock asks how many humans the firm employs. Selma asks if she should count both office staff and people working from home. He says yes.",
-      "refs": [0],
+      "refs": [5],
       "books": ["Human Resources"]
     },
     {
@@ -507,7 +559,7 @@
       "name": "A wider question",
       "locator": "Goodenough’s office · Selma’s two questions",
       "note": "Selma adds extended sick leave, outside labour, satellite offices, unpaid interns and work experience. Stock again says yes.",
-      "refs": [0],
+      "refs": [5],
       "books": ["Human Resources"]
     },
     {
@@ -522,7 +574,7 @@
       "name": "Selma’s answer",
       "locator": "Closing exchange · Selma reads the register",
       "note": "One human employee remains in all of Holring and Baselard. Selma reads out Tim Stock’s own record. He is 23 and has worked there for 18 months.",
-      "refs": [0],
+      "refs": [5],
       "books": ["Human Resources"]
     },
     { "mark": "text", "at": [700, 905], "text": "Select his answer for the count", "size": 21, "style": "caption" },
@@ -537,7 +589,7 @@
       "name": "A second question",
       "locator": "Goodenough’s office · Selma’s two questions",
       "note": "Stock’s first yes prompts a further question about who else belongs in the count.",
-      "refs": [0],
+      "refs": [5],
       "books": ["Human Resources"]
     },
     {
@@ -551,7 +603,7 @@
       "name": "The full count",
       "locator": "Goodenough’s office · Selma’s two questions",
       "note": "Stock agrees to include all those categories before Selma gives a number.",
-      "refs": [0],
+      "refs": [5],
       "books": ["Human Resources"]
     },
     {
@@ -571,7 +623,7 @@
       "name": "The company’s one human",
       "locator": "Closing exchange · Selma reads the register",
       "note": "The sole name is the man asking for the number.",
-      "refs": [0],
+      "refs": [5],
       "books": ["Human Resources"]
     },
     { "mark": "text", "at": [1164, 502], "text": "Selma’s reason", "size": 20, "style": "heading" },
@@ -584,9 +636,9 @@
       "fill": "paper",
       "id": "eye",
       "name": "The observer",
-      "locator": "Closing exchange · Stock asks why he stays",
-      "note": "Stock asks what use he can be to the firm. Selma says the machines need him to watch them work.",
-      "refs": [0],
+      "locator": "Closing exchange · why Stock stays, after Selma reads his record",
+      "note": "Stock wonders if he survived the cuts by accident. He asks whether the difficulty of firing himself has saved his job. Selma, who usually pauses before answering, rejects that idea at once.",
+      "refs": [6],
       "books": ["Human Resources"]
     },
     {
@@ -646,9 +698,9 @@
       "weight": 2.4,
       "id": "witness",
       "name": "Selma’s reason for keeping Stock",
-      "locator": "Closing exchange · Stock asks why he stays",
+      "locator": "Closing exchange · why Stock stays, after Selma reads his record",
       "note": "Selma says the machines need a human to watch them. His presence gives their work a point. Stock asks why he still has a job. Whether he could leave it remains open.",
-      "refs": [0],
+      "refs": [6],
       "books": ["Human Resources"]
     },
     { "mark": "text", "at": [1164, 903], "text": "Could he quit?", "size": 27, "style": "caption" }
