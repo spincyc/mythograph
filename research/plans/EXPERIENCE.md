@@ -25,7 +25,7 @@ Keep this file **evergreen and concise** (target `<= 260` lines; hard cap `300` 
   ```
   If `.scratch/depth/python` is missing (for example after `wt tidy` or on a fresh clone), stop and restore/locate Playwright before claiming visual QA.
 - **Google Books snippet tool:** `.scratch/depth/indexed.py` automates ISBN / Google Books ID table-of-contents and phrase-snippet checks when present; if absent, fall back to `WebSearch` / `FetchUrl` on `books.google.com`, `openlibrary.org`, and publisher sample pages.
-- **Pre-existing untracked user files:** Never stage, edit, clean, or delete pre-existing untracked paths (currently `docs/briefs/`, `tools/briefs.js`, `tests/briefs.test.js`). Record `git status --short` at Phase 0 and stage **explicitly by file path** — never `git add -A` or `git add .`.
+- **Pre-existing untracked user files:** Never stage, edit, clean, or delete any untracked paths already present before your run. Record `git status --short` at Phase 0 and stage **explicitly by file path** — never `git add -A` or `git add .`.
 - **Branch & push boundaries:** Commit only to `feature/mythograph`. Never switch branches, never commit to `main`, and never run `git push` automatically.
 
 ---

@@ -1,0 +1,186 @@
+# The forms, and how to make each one well
+
+Read [How to draw a work](README.md) first. This page says what each form is for, how big things should be, what the data looks like, and how it usually goes wrong. [Map specifications](../maps.md) lists every field.
+
+## Which form
+
+The brief names the form. This table shows why, in case the brief has to change.
+
+| The book turns on… | Form | Open these |
+| --- | --- | --- |
+| Where people go, over real or invented ground | [Map](#map) | `treasure-island`, `tain`, `solar-blue-green` |
+| A city you could walk | [City map](#city-map) | `sherlock-holmes`, `mrs-dalloway`, `bas-lag-new-crobuzon` |
+| What is above, below, inside or behind: a house, ship, tower, hill, underworld | [Cutaway](#cutaway) | `necromancers`, `piranesi`, `sorcerers-house` |
+| Who is whose child, wife, heir, copy or murderer | [Family tree](#family-tree) | `dune-genealogy`, `asoiaf-genealogy`, `gormenghast-genealogy` |
+| Travel between worlds or stars | [Star chart](#star-chart) | `dune-imperium`, `sun-eater` |
+| When things happen, and the order in which we are told | [Timeline](#timeline) | `aeneid-timeline`, `ulysses-timeline`, `dark-timeline` |
+| Things passing from hand to hand, tales inside tales, a pattern the author built on purpose | [Board](#board) | `examples/board/` |
+
+Choose one form and do it well. A second sheet for the same work is worth making only when it answers a different question just as strongly. A timeline is the form most often chosen for want of an idea. Use one only when the shape of time is the point.
+
+A sheet has one form. Its panels can differ in scale and subject, as the seven scenes of `necromancers` do, but not in form. A strip of road or a column of latitudes inside a cutaway is drawn as part of a scene. When a work needs a real map and a cutaway, make two sheets.
+
+All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep 14 units clear at each edge for the frame. Type is measured in the same units. At whole-sheet view on a desktop, 11 is the smallest size that can still be read.
+
+## Map
+
+**Use it** when the order of places and the ground between them shape the story. **Do not use it** for a book that names four towns and never travels. Draw the house or the family instead.
+
+**Compose.** Let the land fill the sheet. Crop it so that the main journey runs along the longest diagonal. The kit’s `flat` and `conic` maps are always north-up; only `polar` can be turned, with `up`. An invented land with no compass in the book needs none on the sheet: leave out the compass and the scale bar, and say why in the note. Put the title box and the compass in the sea or an empty corner, never over land that matters. If two areas need different scales, divide the sheet with `panels` (separator positions, such as `"panels": {"x": [933]}`), project each area into its own box with the kit’s `map.js`, give each box its own scale bar as text, and say “Scales differ” under the title. Mark a place that lies off the sheet with a small arrow and its name at the edge, toward it. Panel lines always run the full width or height of the sheet, so plan insets as whole columns or rows. A route that jumps from one panel to another needs a passage with `break`. For a large area use the kit’s `conic` or `polar` projection, never longitude and latitude as a flat grid. To show a quantity along a road, as Minard did for Napoleon’s army, draw it with `ribbon(points, from, to)` from the kit: a band whose width changes along its length. Let the country fade or run off the edge where the book stops knowing it.
+
+**Sizes.**
+
+| Thing | Size |
+| --- | --- |
+| Name of a country or sea | 18 to 30 |
+| Region, range, river | 12 to 18, with `angle` following the thing |
+| Numbered caption (“3 · Babbie leaps aboard”) | 12, kind `plain` |
+| Main places | `major: true`, 3 to 8 of them |
+| Other places | 12 to 40 |
+| Small places for a closer look | in `details`, with `minZoom` 1.5 to 2.5 |
+| Regions for the menu | 4 to 8, each framing one part of the story |
+| Title box | about 320 × 160, at least 30 clear of any label |
+
+**Real ground.** Never draw a real coast from memory. Use `map.js` in [the kit](../kit.md): it takes longitude and latitude, projects them, gives a true scale bar and prepares a public coast. Place towns by coordinates from a gazetteer, and cite it. Show the old names the book uses.
+
+**Invented ground.** Write down every statement of direction, distance and travelling time in the book, and place things so that all of them hold. Add a test for them. Then give the land a reason: rivers run from hills to the sea, roads go round mountains, towns stand at crossings and harbours. Everything you made up is an `estimate`, and the note says so.
+
+**Journeys.** One route for each person or party whose path differs, for each volume. Name it for the traveller: “Jim, taking the ship”. Give every leg a bend in `passages`, so that ships go round capes and riders use roads. When the book loses sight of someone, use a `break` with a plain reason. Do not invent the missing leg.
+
+**Goes wrong** as: an egg-shaped island in the middle of an empty sea; mountains in a straight row; names scattered evenly; every place the same size; journeys as straight lines crossing the sea; a compass larger than the country.
+
+```json
+{ "chart": "land", "allEstimated": true, "compass": [1130, 790], "cartouche": [1130, 120],
+  "note": "Drawn from Jim Hawkins’s words. …", "sources": ["https://www.gutenberg.org/…"] }
+```
+
+```json
+{ "settlements": { "Stockade": { "at": [770, 650], "offset": [12, 2], "major": true, "kind": "fortress" } },
+  "estimates": { "Off the eastern coast": [930, 716] },
+  "titles": { "Spy-glass": [574, 426, 0, 19, "range"] },
+  "regions": { "North Inlet and the cave": [560, 30, 380, 380] } }
+```
+
+```json
+{ "title": "Treasure Island", "limits": "England and the voyage are off the sheet.", "sources": ["https://…"],
+  "routes": [ { "name": "Jim, the first day", "time": "Ch. 13–15, 19", "refs": [0],
+    "stops": ["Off the eastern coast", "Stockade"], "note": "Jim goes ashore with Silver’s men and …" } ] }
+```
+
+## City map
+
+**Use it** when streets, distances on foot and districts matter: London, Petersburg, Dublin, an invented city with known quarters.
+
+**Compose.** Set `"survey": true` and `"layout": "urban"`. Draw the river and the main streets first, because they carry the eye. Show blocks only around the streets the book uses and let the rest fade out. Use an inset for the two or three streets where most of the story happens. Turn the city if a long river or avenue then lies across the sheet, and turn the compass with it.
+
+**Real cities** come from open map data with its licence line, or from a dated public-domain map you cite. Use the street plan of the book’s own time. Say which streets no longer exist.
+
+**Goes wrong** as: a grid of identical blocks; a district name in each corner and nothing between; modern streets in an old book; forty addresses crowded into one corner at a scale chosen to fit one villa outside the town.
+
+## Cutaway
+
+**Use it** for a house, castle, ship, tower, mine, tomb, theatre or a whole layered world. It suits more books than any other form here, because a room with people in it tells more than a dot with a name.
+
+**Compose.** Draw one building as large as the sheet allows, or up to eight tall scenes side by side. The ground line is the strongest horizontal. Put what is hidden below it or behind a wall, and open that wall. Give each important scene its own room, with the two or three objects that identify it and the people who are there. Let the sky be quiet. Light rooms against a darker outside read best.
+
+**Numbers.** In the kit a person is 16 units tall at scale 1. Draw the main scenes at scale 1.2 to 1.6, so that people stand 19 to 26 units tall, and size everything else from them. Main walls have a `weight` of 2 to 2.6, inner lines 1 to 1.4, fine hatching 0.5 with `minZoom` 1.5. Use four or five quiet tints and one strong colour for the thing that matters. Four to eight rooms, scenes or levels is a good number. Two or three words name a room. Four to eight is a count of scenes: one large building may hold more rooms. When the book gives heights or depths (a mine shaft, a tower’s steps), fix one rule such as “1 unit = 1 metre”, keep every building on the sheet to it, draw a scale as part of the scene, and state the rule in the note.
+
+**Make it** from `shapes.js` and `figures.js` in [the kit](../kit.md). Write one function for each scene. Keep the whole sheet under about 300 KB of SVG, which `review.js` reports.
+
+**Goes wrong** as: labelled empty boxes; furniture floating; people all in the same pose; horizontal bands named “Tier III”; decoration that comes from no page of the book; a building nobody could enter.
+
+```json
+{ "chart": "elevation", "horizon": 735, "note": "…", "sources": ["…"],
+  "structures": [ { "points": [[344, 735], [874, 735], [874, 926], [344, 926]], "kind": "foundation", "hatch": "cross" } ],
+  "lines": [ { "kind": "deck", "weight": 2.4, "points": [[346, 578], [870, 578]] } ] }
+```
+
+Places, regions and journeys work as on a map. A journey through a house is a person going from room to room in story order.
+
+## Family tree
+
+**Use it** when blood, marriage, adoption, succession or mistaken parentage drives the story. **Do not use it** for a list of characters who are merely acquainted.
+
+**Compose.** Time runs down. Put the couple the story depends on near the middle and as high as their generation allows. Order the families from left to right so that people who marry stand next to each other. Give each house, age or branch a `band` with a plain title. If one person has several names or bodies, use one column for them. Use two or three `annotations` (under 40 words) in gaps for what lines cannot say: the secret, the false belief, the thing the book never tells.
+
+**Numbers.**
+
+| Thing | Size |
+| --- | --- |
+| People | 25 to 85. Under 20 is usually too thin to be worth a sheet. |
+| Rows | 72 to 80 apart, 110 where a couple’s line needs a label |
+| Cards | about 34 high and 90 to 150 wide. Leave 16 between neighbours, 40 where a marriage sign sits between two. |
+| Main people | `major: true`, 6 to 12 of them |
+| Second line of a card (`epithet`) | two to four words that say who this is: “Leto’s father” |
+| Colours | 4 to 8 houses |
+
+Use `unions` for every couple with children, so that the children hang from one line. Use single `edges` for everything else. Work out on paper which couple links which families before you place a card. Most crossings are decided there. Count them with `review.js`. Below one for every ten people is good.
+
+The tree has no line for a killing, a curse or an oath. When those are the point, as in a house where kin kill kin, draw the family as a [board](#board): a card for each person, plain links for descent and marriage, and red links for the killings, each with a note and a line reference. Say in the sheet note that the board is a family tree.
+
+**Certainty.** Use `inferred` for what is only implied, `disputed` where the book or its readers disagree, `false-belief` for a parentage that characters believe and the book disproves. Say which in the note.
+
+**Goes wrong** as: forty cards with a dozen links; long lines running behind other people; a servant or friend added to fill a gap; titles instead of names; one person twice; a spoiler hidden in an epithet but missing from the links.
+
+```json
+{ "id": "anirul", "name": "Anirul Corrino", "epithet": "Shaddam’s wife", "house": "bene-gesserit", "at": [258, 186],
+  "status": "canonical", "note": "Anirul bears Shaddam five daughters.", "locator": "Dune · Appendix IV", "refs": [0] }
+{ "partners": ["shaddam_iv", "anirul"], "at": [205, 186], "kind": "marriage", "children": ["princess_irulan"], "busY": 226,
+  "certainty": "canonical", "label": "Emperor and consort", "note": "Five daughters and no legal sons." }
+```
+
+## Star chart
+
+**Use it** for travel between worlds. Space has no up or down, so the arrangement has to carry an idea: the centre that rules, the edge where ships are lost, the order of a voyage.
+
+**Compose.** Put the worlds the story visits where the reader can follow the journey, and size them by how much happens there. Show a world as a drawn body when it has a character (ice, ocean, rings, ruined). Use an inset for a system or a ship. Keep the dark or pale ground quiet, with few stars.
+
+**Numbers.** 12 to 40 places, 3 to 8 of them major. Up to 10 drawn bodies. Say in the note whether distances mean anything.
+
+**Goes wrong** as: dots in a spiral; every system the same; a tangle of lanes; names invented to fill space.
+
+## Timeline
+
+**Use it** when the order of telling differs from the order of events, when a single day is the book, or when two clocks run at different speeds. **Do not use it** to list the plot.
+
+Choose the kind by the shape of time in the book:
+
+| Shape | `archetype` | Open |
+| --- | --- | --- |
+| Told out of order | `warp` with `mode: "narrative"`: the page across, the story down | `aeneid-timeline`, `broken-earth-timeline` |
+| One day, or a few | `clock` | `ulysses-timeline`, `mrs-dalloway-timeline` |
+| Time that runs at two speeds, or two eras that touch | `warp` with `mode: "dilation"` | `covenant-timeline`, `aegypt-timeline` |
+| Time that repeats | `cycle` | `dark-timeline` |
+| Several parties who part and meet | `braid` | `asoiaf-timeline` |
+| A long history | `chronicle` | `middle-earth-timeline` |
+
+**Numbers.** 25 to 60 events, 2 to 5 rows, 3 to 8 `major`. Event names of two to five words. At most 12 links, each of which shows something the reader would not see otherwise. Every event has a date or place in the story, a note, a locator and a source.
+
+**Goes wrong** as: a row of dots with diagonal names; events spread evenly though the story crowds them; links everywhere; a scale in “steps”.
+
+## Board
+
+**Use it** for a picture that no other form can hold. The author built a pattern (ten days of ten tales). A thing passes from hand to hand. One voice contains another. Do not use it for anything that is really a place, a family or a date.
+
+The program gives you plain marks (bands, cards, dots, links, rules, text, shapes) and refuses a board whose text does not fit, whose labels collide or whose lines run through cards. It gives you no composition. That is the brief’s job and yours.
+
+**Compose.** Find the two directions that mean something, such as the order of the book across and the people down. Put every mark where both are true. Make the pattern visible before any word is read: squint, and it should still be there. Draw the thing itself when there is one: the letter as a page, the house as a house, the necklace as its stones. Use colour for one distinction only.
+
+**Numbers.** 30 to 150 marks. At most 12 words on any card, and most marks with no words at all. Three sizes of type. One title box. A key only if there are more than three kinds of mark.
+
+**Goes wrong** as: a slide of boxes and arrows; every box full of text; a wheel; a grid in which each cell says “Primary”; a legend longer than the picture.
+
+**Write it.** A board is one `geography.json` with `"chart": "diagram"`, `"archetype": "board"`, a `subtitle`, `cartouche` (the centre of the title box), `sources` and a `spec`: a list of marks drawn in order. The marks are `grid`, `band`, `rule`, `axis`, `card`, `dot`, `link`, `text`, `shape` and `key`. Their fields and a small complete example are in the [boards section of the map format](../maps.md#boards). Start from `examples/board/decameron.json` (a pattern) or `examples/board/frankenstein.json` (voices inside voices), and draw one with `python tools/preview.py --spec <file>`.
+
+- **Order.** Bands first, then rules, then cards and dots, then links, then text. Whatever comes later is drawn on top.
+- **Grids.** For anything in rows and columns, declare a `grid` and place marks by `cell`. Never work out boxes by hand.
+- **Cards.** At least 104 wide for a two-line title at 13 to 15. Rows about 55 to 62 apart with a gap of 8 or more. Titles under about 22 characters.
+- **Edges.** Keep everything between 22 and 1378 across and 22 and 938 down, and 40 from a frame. Leave about 330 × 160 clear for the title box.
+- **Text** is centred on its point unless you say `"anchor": "start"`.
+- **How many.** Up to about 190 marks still read when most are cards in a grid. With free links and shapes, stay under about 70.
+- **Opening a mark.** A band, card, dot, link or shape with an `id`, a `note`, a `locator` and `refs` opens in the reader and can be searched. Give one to every mark that a reader would want to ask about.
+- **Faults.** The program refuses a board with words that do not fit, words that collide, cards that overlap, links through cards, anything under the title box, a repeated id or a note without a locator. Each message names the mark and says what to move. Never set type under 11 to make words fit. Cut words.
+
+## Figures
+
+Five older figures (who holds power in *The Wire*, war and home in *War and Peace*, killings and silver in *Burnt Njal*, eighteen days and the house of Kuru in the *Mahabharata*) are drawn by their own code in `atlas/reader/source-figure.js` from data in `data/figures/`. Their data can be reused for a similar work where a brief says so. Do not write a new one. Use a board.
