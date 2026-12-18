@@ -6,8 +6,8 @@ Every item follows the shared rules in [`PROTOCOL.md`](PROTOCOL.md) (plus [`gene
 
 ## Queue Status Summary
 
-- **Total items:** 162 | **Completed (`[x]`):** 1 | **Open (`[ ]`):** 161 | **Blocked (`[!]`):** 0
-- **Next open item:** `#1` `solar-cycle` ([`040-solar-cycle.md`](040-solar-cycle.md))
+- **Total items:** 162 | **Completed (`[x]`):** 2 | **Open (`[ ]`):** 160 | **Blocked (`[!]`):** 0
+- **Next open item:** `#2` `wizard-knight` ([`025-wizard-knight.md`](025-wizard-knight.md))
 - **Status tokens:** `[ ]` open · `[x] <date-or-sha>` verified & committed · `[!]` blocked on external reading access (reason noted in `Notes / Flags`).
 
 ## Wave Ordering Rationale
@@ -36,7 +36,7 @@ Every item follows the shared rules in [`PROTOCOL.md`](PROTOCOL.md) (plus [`gene
 
 | Order | Status | Wave | Group / Novel | Plan File | Category | Works | Sheets | Min Depth | Blocked Refs | Notes / Flags |
 | ---: | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 1 | [ ] | 1A · Wolfe Existing | `solar-cycle` | [`040-solar-cycle.md`](040-solar-cycle.md) | P0 Critical Stub | 12 | 6 / 6 | 1.000 | 69 | — |
+| 1 | [x] 2026-12-18 | 1A · Wolfe Existing | `solar-cycle` | [`040-solar-cycle.md`](040-solar-cycle.md) | P0 Critical Stub | 12 | 6 / 6 | 1.000 | 69 | — |
 | 2 | [ ] | 1A · Wolfe Existing | `wizard-knight` | [`025-wizard-knight.md`](025-wizard-knight.md) | P0 Critical Stub | 2 | 4 / 4 | 0.845 | 24 | — |
 | 3 | [x] 10c36073 | 1A · Wolfe Existing | `pirate-freedom` | [`037-pirate-freedom.md`](037-pirate-freedom.md) | P0 Critical Stub | 1 | 3 / 3 | 0.986 | 18 | — |
 | 4 | [ ] | 1A · Wolfe Existing | `sorcerers-house` | [`038-sorcerers-house.md`](038-sorcerers-house.md) | P0 Critical Stub | 1 | 3 / 3 | 0.993 | 8 | — |

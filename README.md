@@ -106,7 +106,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [Coldfire and prequels](data/coldfire/map.json) | Land | 5 | 23 | 134 | 41 | 70 | 474 |
 | [The Dying Earth · Ascolais & The Overworld](data/dying-earth/map.json) | Land | 4 | 11 | 72 | 19 | 15 | 252 |
 | [The Solar Cycle · Urth](data/urth/map.json) | Land | 5 | 10 | 162 | 33 | 91 | 519 |
-| [The Solar Cycle · The Whorl](data/solar-whorl/map.json) | Elevation (Cutaway) | 5 | 8 | 86 | 15 | 17 | 285 |
+| [The Solar Cycle · The Whorl](data/solar-whorl/map.json) | Elevation (Cutaway) | 5 | 8 | 86 | 15 | 15 | 285 |
 | [The Solar Cycle · Blue & Green](data/solar-blue-green/map.json) | Land (Twin Worlds) | 3 | 7 | 59 | 12 | 18 | 201 |
 | [The Sun Eater · The Settled Galaxy](data/sun-eater/map.json) | Star Chart | 7 | 24 | 233 | 53 | 112 | 774 |
 | [The Sun Eater · Emesh](data/sun-eater-emesh/map.json) | Land (Planetary) | 1 | 4 | 34 | 9 | 3 | 117 |
@@ -322,7 +322,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [She Who Waits · By the light of a match](data/low-town-tin-rooms/map.json) | Urban Survey | 1 | 3 | 8 | 0 | 0 | 36 |
 | [Days of Shattered Faith · At the prison doors](data/tyrant-philosophers-gate/map.json) | Elevation | 1 | 0 | 6 | 0 | 0 | 21 |
 | [Lives of Bitter Rain · The high window](data/tyrant-philosophers-window/map.json) | Elevation | 1 | 0 | 7 | 0 | 0 | 24 |
-| **Total** |  | **666** | **1,653** | **10,437** | **1,559** | **1,922** | **37,023** |
+| **Total** |  | **666** | **1,653** | **10,437** | **1,559** | **1,920** | **37,023** |
 
 <!-- /guide -->
 

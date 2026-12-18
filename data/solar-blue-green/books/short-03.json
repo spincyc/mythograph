@@ -14,7 +14,15 @@
   "routes": [
     {
       "name": "Silkhorn",
-      "stops": ["The Snow Road", "Dorp", "New Viron", "Mucor's Rock", "Lizard", "New Viron", "Toward Pajarocu"],
+      "stops": [
+        "The Snow Road",
+        "Dorp",
+        "New Viron",
+        "Mucor's Rock",
+        "Lizard",
+        "New Viron",
+        "Toward Pajarocu"
+      ],
       "visits": [
         {
           "id": "home/bandits",
@@ -22,7 +30,9 @@
           "label": "Nine bandits",
           "locator": "Chapter 1",
           "note": "He beats one to death with his staff. They go on downhill, round the north side of a marsh, and meet four merchants who quarrel.",
-          "refs": [0]
+          "refs": [
+            0
+          ]
         },
         {
           "id": "home/trial",
@@ -46,7 +56,9 @@
           "label": "Maytera Marble’s eye",
           "locator": "The yawl’s first voyage",
           "note": "He fits the eye her daughter Olivine gave him on the Whorl.",
-          "refs": [2]
+          "refs": [
+            2
+          ]
         },
         {
           "id": "home/beach",
@@ -54,7 +66,9 @@
           "label": "Nettle on the beach",
           "locator": "The end of his own account",
           "note": "He comes home. While Nettle sleeps he finds Jahlee feeding on her, and kills her.",
-          "refs": [2]
+          "refs": [
+            2
+          ]
         },
         {
           "id": "home/wedding",
@@ -74,108 +88,454 @@
         }
       ],
       "note": "The way home runs through snow, a courtroom and the sea. He has kept Horn’s promise as far as he can, and leaves again.",
-      "refs": [0, 2, 5]
+      "refs": [
+        0,
+        2,
+        5
+      ]
     },
     {
       "name": "Oreb",
-      "stops": ["The Snow Road", "Dorp", "Lizard", "Dorp", "New Viron", "Toward Pajarocu"],
+      "stops": [
+        "The Snow Road",
+        "Dorp",
+        "Lizard",
+        "Dorp",
+        "New Viron",
+        "Toward Pajarocu"
+      ],
       "note": "He scouts for the sea, and from Dorp flies to Nettle and back with news.",
-      "refs": [0, 2]
+      "refs": [0, 2],
+      "visits": [
+        {
+          "id": "s3-oreb/snow",
+          "place": "The Snow Road",
+          "label": "Scouting the sea",
+          "locator": "Return to the Whorl · ch. 1",
+          "note": "He scouts ahead from the Snow Road to sight the coast.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "s3-oreb/dorp-1",
+          "place": "Dorp",
+          "label": "Messenger from Dorp",
+          "locator": "Return to the Whorl · ch. 5",
+          "note": "From Dorp he flies south to bring word to Nettle.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-oreb/lizard",
+          "place": "Lizard",
+          "label": "Word to Nettle",
+          "locator": "Return to the Whorl · ch. 6",
+          "note": "He delivers news of Silkhorn’s return to the mill on Lizard.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-oreb/dorp-2",
+          "place": "Dorp",
+          "label": "Back to Dorp",
+          "locator": "Return to the Whorl · ch. 11",
+          "note": "He rejoins his master in Dorp after the courthouse uprising.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-oreb/nv",
+          "place": "New Viron",
+          "label": "To New Viron",
+          "locator": "Return to the Whorl · ch. 14",
+          "note": "He rides south with the party to New Viron harbour.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-oreb/west",
+          "place": "Toward Pajarocu",
+          "label": "West with Silkhorn",
+          "locator": "Return to the Whorl · ch. 21",
+          "note": "He flies aboard Seanettle as the party sails west for Pajarocu.",
+          "refs": [
+            2
+          ]
+        }
+      ]
     },
     {
       "name": "Babbie",
-      "stops": ["Dorp", "New Viron"],
+      "stops": [
+        "Dorp",
+        "New Viron"
+      ],
       "note": "He finds the narrator in Dorp. The writers disagree about where he goes at the end.",
-      "refs": [3, 4, 6]
+      "refs": [
+        3,
+        4,
+        6
+      ]
     },
     {
       "name": "Jahlee",
-      "stops": ["The Snow Road", "Dorp", "New Viron", "Mucor's Rock", "Lizard"],
+      "stops": [
+        "The Snow Road",
+        "Dorp",
+        "New Viron",
+        "Mucor's Rock",
+        "Lizard"
+      ],
       "note": "She frees the party from the bandits and is lodged apart in Dorp. On Lizard she feeds on Nettle and means to kill her.",
-      "refs": [0, 2]
+      "refs": [0, 2],
+      "visits": [
+        {
+          "id": "s3-jahlee/snow",
+          "place": "The Snow Road",
+          "label": "Slaying the bandits",
+          "locator": "Return to the Whorl · ch. 1",
+          "note": "She ambushes the highwaymen to free Silkhorn’s party on the Snow Road.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "s3-jahlee/dorp",
+          "place": "Dorp",
+          "label": "Lodged apart in Dorp",
+          "locator": "Return to the Whorl · ch. 3–8",
+          "note": "Wijzer lodges her separately in Dorp while Silkhorn faces trial.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "s3-jahlee/nv",
+          "place": "New Viron",
+          "label": "Voyage south",
+          "locator": "Return to the Whorl · ch. 14",
+          "note": "She sails south aboard Wijzer’s boat to New Viron harbour.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-jahlee/rock",
+          "place": "Mucor's Rock",
+          "label": "Stop at the Rock",
+          "locator": "Return to the Whorl · ch. 15",
+          "note": "She crosses aboard Seanettle when Silkhorn delivers Marble’s eye.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-jahlee/lizard",
+          "place": "Lizard",
+          "label": "Death on Lizard",
+          "locator": "Return to the Whorl · ch. 16",
+          "note": "Caught feeding on sleeping Nettle on Lizard’s beach, she is slain by Silkhorn.",
+          "refs": [
+            2
+          ]
+        }
+      ]
     },
     {
       "name": "Hide",
-      "stops": ["The Snow Road", "Dorp", "New Viron", "Mucor's Rock", "Lizard", "New Viron"],
+      "stops": [
+        "The Snow Road",
+        "Dorp",
+        "New Viron",
+        "Mucor's Rock",
+        "Lizard",
+        "New Viron"
+      ],
       "note": "Put on trial in Dorp, he wins Vadsig there and marries her at home.",
-      "refs": [0, 2]
+      "refs": [0, 2],
+      "visits": [
+        {
+          "id": "s3-hide/snow",
+          "place": "The Snow Road",
+          "label": "Bandit ambush",
+          "locator": "Return to the Whorl · ch. 1",
+          "note": "He marches down the snowbound road beside Silkhorn into Dorp’s territory.",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "id": "s3-hide/dorp",
+          "place": "Dorp",
+          "label": "Trial and Vadsig",
+          "locator": "Return to the Whorl · ch. 4–12",
+          "note": "Tried in Dorp alongside Silkhorn, he wins the servant girl Vadsig.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "s3-hide/nv-1",
+          "place": "New Viron",
+          "label": "Landing at New Viron",
+          "locator": "Return to the Whorl · ch. 14",
+          "note": "He sails south on Wijzer’s boat to reach New Viron.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-hide/rock",
+          "place": "Mucor's Rock",
+          "label": "Voyage to the Rock",
+          "locator": "Return to the Whorl · ch. 15",
+          "note": "He sails aboard Seanettle to visit Mucor and Maytera Marble.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-hide/lizard",
+          "place": "Lizard",
+          "label": "Home to Tail Bay",
+          "locator": "Return to the Whorl · ch. 16",
+          "note": "He returns home to Lizard with Vadsig and his family.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-hide/nv-2",
+          "place": "New Viron",
+          "label": "Wedding under siege",
+          "locator": "Return to the Whorl · ch. 19–20",
+          "note": "He marries Vadsig in New Viron church while defenders beat off nearly two hundred inhumi.",
+          "refs": [
+            2
+          ]
+        }
+      ]
     },
     {
       "name": "Vadsig",
-      "stops": ["Dorp", "New Viron", "Mucor's Rock", "Lizard", "New Viron"],
+      "stops": [
+        "Dorp",
+        "New Viron",
+        "Mucor's Rock",
+        "Lizard",
+        "New Viron"
+      ],
       "note": "The servant in Beroep’s house shows the narrator where Jahlee is lodged, and later sails away with Hide.",
       "refs": [1, 2]
     },
     {
       "name": "Hoof",
-      "stops": ["Dorp", "Lizard", "New Viron"],
+      "stops": [
+        "Dorp",
+        "Lizard",
+        "New Viron"
+      ],
       "note": "The other twin has been looking for his father and turns up in Dorp. He goes home ahead of him, and later writes part of the book.",
       "refs": [2, 5]
     },
     {
       "name": "Nettle",
-      "stops": ["Lizard", "New Viron", "Toward Pajarocu"],
+      "stops": [
+        "Lizard",
+        "New Viron",
+        "Toward Pajarocu"
+      ],
       "note": "She meets the stranger on the beach and takes him for her husband. At the end she leaves with him.",
-      "refs": [2, 5]
+      "refs": [2, 5],
+      "visits": [
+        {
+          "id": "s3-nettle/lizard",
+          "place": "Lizard",
+          "label": "Stranger on the beach",
+          "locator": "Return to the Whorl · ch. 16",
+          "note": "She greets the returning stranger on Lizard’s beach as her husband.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-nettle/nv",
+          "place": "New Viron",
+          "label": "Hide’s wedding",
+          "locator": "Return to the Whorl · ch. 19",
+          "note": "She crosses to New Viron for her son Hide’s wedding.",
+          "refs": [2, 5]
+        },
+        {
+          "id": "s3-nettle/west",
+          "place": "Toward Pajarocu",
+          "label": "Sailing west",
+          "locator": "Return to the Whorl · ch. 21",
+          "note": "She sails westward aboard Seanettle with Silkhorn, Seawrack, and Marble.",
+          "refs": [2, 5]
+        }
+      ]
     },
     {
       "name": "Seawrack",
-      "stops": ["New Viron", "Toward Pajarocu"],
+      "stops": [
+        "New Viron",
+        "Toward Pajarocu"
+      ],
       "note": "She is waiting in the boat.",
       "refs": [2, 5]
     },
     {
       "name": "Maytera Marble",
-      "stops": ["Mucor's Rock", "Lizard", "New Viron", "Toward Pajarocu"],
+      "stops": [
+        "Mucor's Rock",
+        "Lizard",
+        "New Viron",
+        "Toward Pajarocu"
+      ],
       "note": "She can see again, and goes to find her daughter.",
-      "refs": [2, 5]
+      "refs": [2, 5],
+      "visits": [
+        {
+          "id": "s3-marble/rock",
+          "place": "Mucor's Rock",
+          "label": "Olivine’s eye",
+          "locator": "Return to the Whorl · ch. 15",
+          "note": "Silkhorn fits the working eye Olivine sent from the Whorl, restoring Marble’s sight.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-marble/lizard",
+          "place": "Lizard",
+          "label": "Crossing to Lizard",
+          "locator": "Return to the Whorl · ch. 16",
+          "note": "Sighted again, she leaves the rock aboard Seanettle for Lizard.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "id": "s3-marble/nv",
+          "place": "New Viron",
+          "label": "Joining the crew",
+          "locator": "Return to the Whorl · ch. 19–20",
+          "note": "She reaches New Viron determined to seek her daughter Olivine on the Whorl.",
+          "refs": [2, 5]
+        },
+        {
+          "id": "s3-marble/west",
+          "place": "Toward Pajarocu",
+          "label": "Bound for a lander",
+          "locator": "Return to the Whorl · ch. 21",
+          "note": "She departs west toward Pajarocu hoping for passage back to the Whorl.",
+          "refs": [2, 5]
+        }
+      ]
     },
-    { "name": "Mucor", "stops": ["Mucor's Rock"], "note": "At the rock when the yawl comes.", "refs": [2] },
+    {
+      "name": "Mucor",
+      "stops": [
+        "Mucor's Rock"
+      ],
+      "note": "At the rock when the yawl comes.",
+      "refs": [
+        2
+      ]
+    },
     {
       "name": "Wijzer",
-      "stops": ["Dorp", "New Viron"],
+      "stops": [
+        "Dorp",
+        "New Viron"
+      ],
       "note": "The trader who drew the map years before lodges Jahlee and then carries them all south.",
-      "refs": [2]
+      "refs": [
+        2
+      ]
     },
     {
       "name": "Patera Remora",
-      "stops": ["New Viron"],
+      "stops": [
+        "New Viron"
+      ],
       "note": "The old priest talks with the narrator in his garden after the wedding.",
       "refs": [2, 3]
     },
     {
       "name": "Gyrfalcon",
-      "stops": ["New Viron"],
+      "stops": [
+        "New Viron"
+      ],
       "note": "Now master of the town. He takes the seed corn, and his guards save the wedding party.",
       "refs": [1, 2]
     },
     {
       "name": "Wijzer’s Boat",
-      "stops": ["Dorp", "New Viron"],
+      "stops": [
+        "Dorp",
+        "New Viron"
+      ],
       "note": "The voyage south, past Lizard without a landing.",
-      "refs": [2],
-      "members": ["Silkhorn", "Hide", "Vadsig", "Jahlee", "Wijzer"]
+      "refs": [
+        2
+      ],
+      "members": [
+        "Silkhorn",
+        "Hide",
+        "Vadsig",
+        "Jahlee",
+        "Wijzer"
+      ]
     },
     {
       "name": "Defenders of Hide’s Wedding",
-      "stops": ["New Viron"],
+      "stops": [
+        "New Viron"
+      ],
       "note": "Nearly two hundred inhumi die in the attack on the church.",
-      "refs": [2],
-      "members": ["Silkhorn", "Hide", "Hoof", "Vadsig", "Gyrfalcon"]
+      "refs": [
+        2
+      ],
+      "members": [
+        "Silkhorn",
+        "Hide",
+        "Hoof",
+        "Vadsig",
+        "Gyrfalcon"
+      ]
     },
     {
       "name": "Final Departure for the Whorl",
-      "stops": ["New Viron", "Toward Pajarocu"],
+      "stops": [
+        "New Viron",
+        "Toward Pajarocu"
+      ],
       "note": "They hope to find a lander at Pajarocu. The book ends as they sail.",
       "refs": [2, 5],
-      "members": ["Silkhorn", "Nettle", "Seawrack", "Maytera Marble", "Oreb"]
+      "members": [
+        "Silkhorn",
+        "Nettle",
+        "Seawrack",
+        "Maytera Marble",
+        "Oreb"
+      ]
     },
     {
       "name": "The Journeys in Sleep",
-      "stops": ["Dorp", "The Tower by the Cliffs", "Dorp"],
+      "stops": [
+        "Dorp",
+        "The Tower by the Cliffs",
+        "Dorp"
+      ],
       "note": "From the inn, and again while he lies beaten, the narrator goes in sleep to a room above the clouds on Green. Jahlee is there as a woman. The tower stands by high cliffs. Where is not told.",
-      "refs": [2],
-      "members": ["Silkhorn", "Jahlee"]
+      "refs": [
+        2
+      ],
+      "members": [
+        "Silkhorn",
+        "Jahlee"
+      ]
     }
   ]
 }

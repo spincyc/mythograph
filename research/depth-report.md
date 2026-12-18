@@ -8,7 +8,7 @@ The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inven
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 759 | 42 | 717 | 339 | 221 | 157 | 266 | 200 |
 | Starting inventory | 759 | 44 | 715 | 334 | 225 | 156 | 257 | 195 |
-| Current inventory | 759 | 406 | 353 | 58 | 147 | 148 | 211 | 136 |
+| Current inventory | 759 | 412 | 347 | 57 | 146 | 144 | 206 | 132 |
 
 Of the 471 newer sheets in the cold audit, 259 were below the original family p10 and 370 were below p25. The reference uses the map directories from `0d0aa65` and their top-level JSON sizes at `e7d32d1c`. Each percentile uses sorted index `floor(n × p)`.
 
@@ -18,7 +18,7 @@ Open priorities count each failing sheet once. Plate findings are tracked by wor
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Cold audit | 524 | 42 | 46 | 8 | 19 | 0 |
 | Starting inventory | 524 | 42 | 46 | 2 | 20 | 0 |
-| Current inventory | 163 | 0 | 2 | 0 | 9 | 21 |
+| Current inventory | 162 | 0 | 2 | 0 | 8 | 21 |
 
 ## Family medians
 
@@ -53,10 +53,16 @@ A zero can mean that the family does not use that layer. For diagrams, spec coun
 
 ## Changed sheets
 
-388 sheets in 91 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
+394 sheets in 92 groups have changed measurements or findings. Each pair gives the starting and current count. The final column shows what remains on the [audit](depth-audit.json).
 
 | Sheet | Routes | Stops | Events | Spec | Relief | Sources | Passages | Structures | Blocked URLs | Open priority |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `urth` | 162 | 383 | 0 | 0 | 26 | 8 | 37 | 0 | 8 → 0 | Pass |
+| `solar-whorl` | 86 | 270 → 273 | 0 | 0 | 0 | 8 → 10 | 41 | 96 → 668 | 7 → 0 | Pass |
+| `solar-blue-green` | 59 | 199 | 0 | 0 | 10 → 48 | 13 | 40 → 46 | 0 | 0 | Pass |
+| `solar-cycle-genealogy` | 8 | 44 | 0 | 0 | 0 | 29 → 20 | 0 | 0 | 11 → 0 | Pass |
+| `solar-cycle-timeline` | 40 | 138 | 57 | 0 | 0 | 25 → 21 | 0 | 0 | 7 → 0 | Pass |
+| `solar-cycle-epistemic` | 0 | 0 | 0 | 12 | 0 | 9 → 11 | 0 | 0 | 2 → 0 | Pass |
 | `pirate-freedom` | 28 → 26 | 106 → 126 | 0 | 0 | 35 | 11 → 13 | 42 → 55 | 0 | 13 → 0 | Pass |
 | `pirate-freedom-timeline` | 6 → 7 | 67 → 85 | 26 → 30 | 0 | 0 | 13 → 36 | 0 | 0 | 1 → 0 | Pass |
 | `pirate-freedom-forks` | 0 | 0 | 0 | 10 | 0 | 9 → 24 | 0 | 0 | 1 → 0 | Pass |
