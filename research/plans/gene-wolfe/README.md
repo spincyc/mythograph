@@ -2,7 +2,7 @@
 
 This directory contains **16 standalone, bespoke execution plans** — one for every Gene Wolfe novel not yet in the Mythograph corpus — together with the shared new-work commissioning supplement [**`COMMISSIONING.md`**](COMMISSIONING.md) (companion to [`../PROTOCOL.md`](../PROTOCOL.md)).
 
-> **Master Dispatch Order:** All 20 Gene Wolfe items (the 4 existing groups plus all 16 plans here) are scheduled first in [**`../ORDER.md`**](../ORDER.md) (items `1–20` of `162`).
+> **Master Dispatch Order & Cold-Agent Loop:** All 20 Gene Wolfe items (the 4 existing groups plus all 16 plans here) are scheduled first in [**`../ORDER.md`**](../ORDER.md) (items `1–20` of `162`). Use [**`../BOOTSTRAP.md`**](../BOOTSTRAP.md) to execute the next open item end-to-end and accumulate lessons in [**`../EXPERIENCE.md`**](../EXPERIENCE.md).
 
 ## Complete Gene Wolfe Novel Coverage Audit (32 of 32 Novels Accounted For)
 

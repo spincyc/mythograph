@@ -2,7 +2,7 @@
 
 This directory contains a **self-contained, low-ambiguity execution plan** for every one of the **146 remaining open source groups** in the Mythograph corpus (`001` through `146`), anchored to the shared non-negotiable standard in [**`PROTOCOL.md`**](PROTOCOL.md).
 
-> **Master Dispatch Order (All 162 Items — Gene Wolfe First):** See [**`ORDER.md`**](ORDER.md) for the authoritative unified execution queue combining all 20 Gene Wolfe items (4 existing groups + 16 new novel plans in [`gene-wolfe/`](gene-wolfe/README.md)) and the remaining 142 open corpus remediation groups.
+> **Cold-Agent Single-Source Loop:** Use [**`BOOTSTRAP.md`**](BOOTSTRAP.md) to run a cold agent on the next open item in [**`ORDER.md`**](ORDER.md) (all 162 items, Gene Wolfe first) while consulting and updating [**`EXPERIENCE.md`**](EXPERIENCE.md) on every iteration.
 
 Every individual plan is engineered so that **even a weaker or cold AI agent** working inside an isolated worktree receives exact file-ownership boundaries, exact local dossier inventories, tailored primary-source search procedures, an exact hit-list of every blocked citation on every sheet/plate/`work.field`, exact per-sheet visual form & hard floor specifications (`p25` byte floor + structural + analytical layers + geometry invariants + `review.js` cleanup), copy-pasteable render/verification commands, and strict anti-padding / anti-fabrication exit gates.
 
