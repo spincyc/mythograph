@@ -29,14 +29,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: ./.github/actions/setup-env
         with:
-          node-version: '26.15.0'
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.14'
-          cache: pip
-          cache-dependency-path: requirements.txt
+          requirements: requirements.txt
+          cache-dependency-path: |
+            requirements-terrain.txt
+            requirements.txt
+          ensure-chromium: 'true'
       - name: Resolve release tag
         id: meta
         shell: bash
@@ -48,18 +47,16 @@ jobs:
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
       - name: Cache rendered terrain reliefs
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .scratch/relief-cache
           key: relief-cache-${{ hashFiles('tools/relief.py', 'requirements-terrain.txt', 'data/**/land.json') }}
           restore-keys: |
             relief-cache-
-      - name: Install terrain dependencies and zstd
-        run: |
-          python -m pip install -r requirements.txt
-          command -v zstd >/dev/null || (sudo apt-get update && sudo apt-get install -y zstd)
+      - name: Ensure zstd is installed
+        run: command -v zstd >/dev/null || (sudo apt-get update && sudo apt-get install -y zstd)
       - name: Cache sheet checks
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .build/checks
           key: checks-${{ hashFiles('Makefile', 'tools/**', 'engine/**', 'data/**', 'atlas/**', 'assets/**') }}
@@ -67,7 +64,9 @@ jobs:
       - name: Verify and build offline bundles
         env:
           PYTHON: python
-        run: make -j"$(nproc)" check release-bundles
+        run: |
+          make -j"$(nproc)" check-sheets check-register release-bundles
+          make TEST_JOBS=2 test
       - name: Package deterministic relief-cache.tar.zst
         run: |
           tar --format=gnu --sort=name --mtime=@0 --mode=u=rwX,go=rX \
@@ -97,26 +96,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: ./.github/actions/setup-env
         with:
-          node-version: '26.15.0'
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.14'
-          cache: pip
-          cache-dependency-path: requirements-terrain.txt
+          requirements: requirements-terrain.txt
       - name: Restore rendered terrain reliefs
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .scratch/relief-cache
           key: relief-cache-${{ hashFiles('tools/relief.py', 'requirements-terrain.txt', 'data/**/land.json') }}
           restore-keys: |
             relief-cache-
-      - name: Install terrain dependencies, zstd, and Chromium
+      - name: Ensure zstd and Chromium are installed
         run: |
-          python -m pip install -r requirements-terrain.txt
-          sudo apt-get update
-          sudo apt-get install -y zstd chromium-browser || sudo apt-get install -y zstd chromium
+          command -v zstd >/dev/null || (sudo apt-get update && sudo apt-get install -y zstd)
+          if ! command -v chromium >/dev/null 2>&1 &&
+             ! command -v chromium-browser >/dev/null 2>&1 &&
+             ! command -v google-chrome >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
+          fi
       - name: Render and verify 8,400x5,760 print plates (lossless 8-bit ink, no sheets.tar.zst)
         env:
           PYTHON: python

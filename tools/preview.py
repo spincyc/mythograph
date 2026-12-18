@@ -22,6 +22,7 @@ import argparse
 import functools
 import http.server
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -235,7 +236,7 @@ def main():
         sys.exit("preview.py needs Playwright for Python. Install it with\n"
                  "    python -m pip install -r requirements.txt\n"
                  "or run this script with a Python that has it.")
-    chromium = shutil.which("chromium") or shutil.which("google-chrome")
+    chromium = os.environ.get("CHROMIUM") or shutil.which("chromium") or shutil.which("chromium-browser") or shutil.which("google-chrome")
     args.out = args.out.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
     if args.spec:

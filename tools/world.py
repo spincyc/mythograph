@@ -30,6 +30,14 @@ def find_chromium():
     ):
         if candidate:
             return candidate
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            candidate = pw.chromium.executable_path
+            if candidate and Path(candidate).is_file():
+                return candidate
+    except Exception:
+        pass
     raise RuntimeError("No Chromium executable found on PATH (or set CHROMIUM)")
 
 

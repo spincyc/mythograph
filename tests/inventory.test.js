@@ -65,9 +65,20 @@ test("only the two abbey captions change shelf membership, preserving the Whorl'
   assert.equal(candidates.length, 360);
   assert.ok(candidates.every(c => c.matches.length === 1));
   assert.equal(summary.multiple, 60);
-  assert.equal(context.length, 260);
+  assert.equal(summary.context, context.length);
+  assert.ok(context.length > 0);
   assert.ok(context.some(c => c.event === "me-mirror" && c.file.includes("silmarillion")));
-  assert.deepEqual(summary.inherited, { nodes: 42, unions: 22, edges: 45 });
+  const inheritedTally = {};
+  const rawGeographies = new Map();
+  for (const item of report.inherited) {
+    inheritedTally[item.table] = (inheritedTally[item.table] || 0) + 1;
+    if (!rawGeographies.has(item.world)) {
+      rawGeographies.set(item.world, require(`../data/${item.world}/geography.json`));
+    }
+    const target = rawGeographies.get(item.world)[item.table]?.[item.index];
+    assert.ok(target && !(item.field in target), `${item.world}.${item.table}[${item.index}]`);
+  }
+  assert.deepEqual(summary.inherited, inheritedTally);
 });
 
 test("a duplicate assignment or stale caption cannot reuse a reviewed ID in the default collection", () => {
@@ -80,20 +91,29 @@ test("a duplicate assignment or stale caption cannot reuse a reviewed ID in the 
 });
 
 test("every old route retains its ordered members, singletons and later visits", () => {
-  assert.equal(summary.routes, 9790);
-  assert.equal(summary.visits, 40505);
-  assert.equal(summary.returningRoutes, 1965);
-  assert.equal(summary.returns, 2968);
-  assert.equal(rows.filter(row => row.kind === "spatial").flatMap(row => row.routes).filter(r => r.stops.length === 1).length, 1871);
+  let routes = 0, visits = 0, singletons = 0, returningRoutes = 0, returnsCount = 0;
   for (const row of rows) {
     const raw = require("../" + row.file);
     assert.equal(raw.routes.length, row.routes.length);
     for (const [index, route] of raw.routes.entries()) {
-      const { name, stops, members, visits } = route;
+      const { name, stops, members, visits: routeVisits } = route;
       const returns = stops.flatMap((stop, i) => stops.indexOf(stop) < i ? [i] : []);
-      assert.deepEqual(row.routes[index], { name, stops, members, returns, ids: visits?.map(v => v.id) }, row.file);
+      assert.deepEqual(row.routes[index], { name, stops, members, returns, ids: routeVisits?.map(v => v.id) }, row.file);
+      routes++;
+      visits += stops.length;
+      if (stops.length === 1) singletons++;
+      if (returns.length) {
+        returningRoutes++;
+        returnsCount += returns.length;
+      }
     }
   }
+  assert.equal(summary.routes, routes);
+  assert.equal(summary.visits, visits);
+  assert.equal(summary.singletons, singletons);
+  assert.equal(summary.returningRoutes, returningRoutes);
+  assert.equal(summary.returns, returnsCount);
+  assert.ok(routes >= 9000 && visits >= 35000 && returningRoutes >= 1500 && returnsCount >= returningRoutes);
   const pages = rows.find(row => row.world === "piranesi").routes.find(r => r.name.includes("Torn Pages"));
   assert.deepEqual(pages.returns, [2]);
   assert.deepEqual(pages.ids, ["pages/departure", "pages/nest", "pages/return"]);

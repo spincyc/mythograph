@@ -1,6 +1,7 @@
 """Exercise the redesigned landing page, editorial metadata, short deep links, and earlier work addresses in both full builds."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 from shutil import which
@@ -281,7 +282,8 @@ if __name__ == "__main__":
     if not (args.site / "index.html").is_file() or not args.standalone.is_file():
         parser.error("Expected a site containing index.html and a standalone HTML file")
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=which("chromium") or which("google-chrome"))
+        chromium = os.environ.get("CHROMIUM") or which("chromium") or which("chromium-browser") or which("google-chrome")
+        browser = pw.chromium.launch(executable_path=chromium)
         for source in (args.site, args.standalone):
             for width in (1360, 390):
                 check(browser, source.resolve(), width)

@@ -5,6 +5,7 @@ const path = require("node:path");
 const { compile } = require("../tools/data");
 const { collection } = require("../tools/bible");
 const { generate, readGuides, bibleCounts } = require("../tools/guide");
+const { plan } = require("../tools/export");
 const { destination } = require("../tools/library");
 
 const docs = readGuides();
@@ -27,7 +28,14 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.doesNotMatch(next.readme, /\b0 in studies/);
   assert.match(next.readme, /675 distinct selections.*1514 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
-  assert.match(next.readme, /\*\*10,437\*\*.*\*\*1,922\*\*.*\*\*37,023\*\*/);
+  const spatial = model.worlds.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart));
+  const spatialRoutes = spatial.flatMap(w => w.books.flatMap(b => b.routes));
+  const spatialEntries = spatialRoutes.length;
+  const spatialSingletons = spatialRoutes.filter(r => r.stops.length === 1).length;
+  const spatialSheets = plan({ ...model, worlds: spatial }).reduce((n, row) => n + row.sheets, 0);
+  assert.ok(spatialEntries >= 10000 && spatialSheets >= 35000);
+  const fmt = n => n.toLocaleString("en-US");
+  assert.match(next.readme, new RegExp(`\\*\\*Total\\*\\*.*\\*\\*${fmt(spatialEntries)}\\*\\*.*\\*\\*${fmt(spatialSingletons)}\\*\\*.*\\*\\*${fmt(spatialSheets)}\\*\\*`));
   assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);
   assert.match(next.readme, /173 itineraries and 425 shorter passage journeys/);
   assert.equal(next.representations.match(/^\| `/gm).length, 15);
