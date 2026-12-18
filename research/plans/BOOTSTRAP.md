@@ -167,23 +167,8 @@ console.log(g, "sheets:", rows.length, "failing:", badS.length, "flagged plates:
 if (badS.length || badP.length) { console.error(badS, badP); process.exit(1); }
 ' <GROUP_ID>
 
-# 4. Unit & regression tests (plus tests/<group>.test.js and any test mentioning touched sheets)
-PYTHON="$PYTHON" node --test \
-  tests/inventory.test.js \
-  tests/guide.test.js \
-  tests/canon-oracles.test.js \
-  tests/plate-language.test.js \
-  tests/unlinked-sources.test.js \
-  tests/library.test.js \
-  tests/depth.test.js \
-  tests/review.test.js
-# If group has any genealogy or timeline sheet:
-node --test --test-name-pattern 'Genealogy and timeline geometry' tests/platform.test.js
-
-# 5. Incremental site + standalone build, budgets, and live Chromium parity
-make -j4 PYTHON=/usr/bin/python3 site budgets dist/mythograph-vector.html
-"$PYTHON" tests/browser_parity.py --site _site
-"$PYTHON" tests/works_browser.py --site _site --standalone dist/mythograph-vector.html
+# 4. Full CI gate (every sheet check, register, lint-canon, all tests/*.test.js, site, budgets, standalone reader, and Chromium parity)
+make -j4 TEST_JOBS=3 PYTHON="$PYTHON" verify
 ```
 
 ### Phase 4C — New Wolfe Novel Commissioning Verification (Layer A)

@@ -106,7 +106,7 @@ Severian pays to speak alone with the green man at Saltus. The timeline lists Do
 
 **Try it** · With only Claw selected, the green man matches Saltus alone. Dorcas matches the palace and Stone Town, skipping Saltus.
 
-**Encounters and relationships** · In the Saltus tent the captive says that modified pond organisms live in his blood and nourish him. Trace sunlight through those organisms to their human host, marking the shortage of light he reports. His account describes engineered symbiosis and leaves ancestry open. [Gene Wolfe · The Claw of the Conciliator, chapter 3, The Showman’s Tent · passage quoted on Goodreads](https://www.goodreads.com/quotes/6540370-the-green-man-said-i-m-a-fool-i-suppose-to)
+**Encounters and relationships** · In the Saltus tent the captive says that modified pond organisms live in his blood and nourish him. Trace sunlight through those organisms to their human host, marking the shortage of light he reports. His account describes engineered symbiosis and leaves ancestry open. [ReReading Wolfe · The Claw of the Conciliator, chapter 3, The Showman’s Tent · episode commentary](https://rereadingwolfe.podbean.com/e/tbotns-2-3-the-showmans-tent)
 
 <a id="reading-173"></a>
 ### The Sword of the Lictor

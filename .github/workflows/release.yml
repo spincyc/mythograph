@@ -64,12 +64,12 @@ jobs:
           path: .build/checks
           key: checks-${{ hashFiles('Makefile', 'tools/**', 'engine/**', 'data/**', 'atlas/**', 'assets/**') }}
           restore-keys: checks-
-      - name: Verify and build offline bundles
+      - name: Verify corpus and build offline bundles
         env:
           PYTHON: python
         run: |
-          make -j"$(nproc)" release-bundles
           make -j"$(nproc)" TEST_JOBS=2 check
+          make -j"$(nproc)" release-bundles
       - name: Package deterministic relief-cache.tar.zst
         run: |
           tar --format=gnu --sort=name --mtime=@0 --mode=u=rwX,go=rX \
@@ -101,7 +101,11 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-env
         with:
-          requirements: requirements-terrain.txt
+          requirements: requirements.txt
+          cache-dependency-path: |
+            requirements-terrain.txt
+            requirements.txt
+          ensure-chromium: 'true'
       - name: Restore rendered terrain reliefs
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -109,15 +113,8 @@ jobs:
           key: relief-cache-${{ hashFiles('tools/relief.py', 'requirements-terrain.txt', 'data/**/land.json') }}
           restore-keys: |
             relief-cache-
-      - name: Ensure zstd and Chromium are installed
-        run: |
-          command -v zstd >/dev/null || (sudo apt-get update && sudo apt-get install -y zstd)
-          if ! command -v chromium >/dev/null 2>&1 &&
-             ! command -v chromium-browser >/dev/null 2>&1 &&
-             ! command -v google-chrome >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
-          fi
+      - name: Ensure zstd is installed
+        run: command -v zstd >/dev/null || (sudo apt-get update && sudo apt-get install -y zstd)
       - name: Render and verify 8,400x5,760 print plates (lossless 8-bit ink, no sheets.tar.zst)
         env:
           PYTHON: python
