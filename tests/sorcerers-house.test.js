@@ -24,10 +24,18 @@ test("Letter 44 bears George’s name but leaves open whether Bax wrote it", () 
   const question = scene.hits.find(h => h.id === "who-signs");
   assert.ok(question.relatedIds.includes(letter.id));
   assert.match(question.note, /wrote Letter 44 in George/);
-  // The reread's answer lives as a hypothesis, off by default.
+  // The reread's answer lives as a hypothesis, off by default, and toggles live in the mode bar.
   const [hypothesis] = w.geography.hypotheses;
   assert.equal(hypothesis.id, "bax-wrote-44");
   assert.equal(hypothesis.default, false);
+  const controls = diagram.describeControls(w.geography);
+  assert.ok(controls.modes.some(m => m.id === "bax-wrote-44"), "bottom mode bar exposes the bax-wrote-44 toggle");
+  const hypScene = diagram.buildScene(w.styles.parchment, w.geography, null, w, { dynamicView: { mode: "bax-wrote-44" } });
+  assert.ok(!hypScene.hits.some(h => h.id === "as-printed"), "as-printed hides under bax-wrote-44");
+  assert.ok(hypScene.hits.some(h => h.id === "bax-pen"), "bax-pen appears under bax-wrote-44");
+  assert.ok(hypScene.hits.some(h => h.id === "bax-hand"), "bax-hand appears under bax-wrote-44");
+  assert.ok(hypScene.hits.some(h => h.id === "bax-count-hyp"), "44/44 count appears under bax-wrote-44");
+  assert.match(hypScene.hits.find(h => h.id === "l44").title, /Signed George/, "printed signature never changes");
 });
 
 test("the house, letters and tree clear mandatory and severe visual checks", () => {

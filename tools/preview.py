@@ -150,9 +150,14 @@ def check_return(page, pick, errors):
     if pick.startswith("journey="):
         # Only a scene, unlike a plain route, has an address in history.
         return
-    panel, label = ("#dock", "#place") if pick.startswith("visit=") else ("#callout", "#visitName")
+    if pick.startswith("preset="):
+        panel, label = "#dynamicPanel", '.dyn-preset-btn[aria-pressed="true"] strong'
+    elif pick.startswith("visit="):
+        panel, label = "#dock", "#place"
+    else:
+        panel, label = "#callout", "#visitName"
     previous = page.evaluate("""([panel, label]) => [
-        location.hash, document.querySelector(label).textContent, panel, label
+        location.hash, document.querySelector(label)?.textContent || "", panel, label
     ]""", [panel, label])
     if not page.evaluate("() => _MR.openReading('#' + _MR.data.id)"):
         errors.append(f"could not leave {pick}")
@@ -160,8 +165,9 @@ def check_return(page, pick, errors):
     page.go_back(timeout=15000)
     restored = page.evaluate("""async ([hash, title, panel, label]) => {
         for (let i = 0; i < 100; i++) {
+          const el = document.querySelector(label);
           if (location.hash === hash && !document.querySelector(panel).hidden && title &&
-              document.querySelector(label).textContent === title) return true;
+              el && el.textContent === title) return true;
           await new Promise(resolve => setTimeout(resolve, 40));
         }
         return false;

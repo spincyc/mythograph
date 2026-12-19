@@ -105,12 +105,29 @@ Deliverable: `tools/generators/sorcerers-house.js` (deterministic, byte-idempote
 2. **Stale Python pin fixed:** `tests/works_browser.py` library nav-count `["14","58","73"]` → `["14","57","73"]` — the companions-regen move (below) drops `collections.length`. Lesson promoted to `research/plans/EXPERIENCE.md`: Python browser pins sit outside the `node --test` suite; run `make browser-checks` before every commit.
 3. **`tools/depth.js` correspondence hook** rewritten from the retired timeline to the letters board (44 Letters + Compiler's Note coverage over `spec` marks); `thresholds-oracles` / `citation-oracles` / comparisons frames / `theme-proofing` all repaired (canon-oracles 18/18). No further tool patches needed.
 
+### D. Cold Review & Real-Pixel Visual Fixup (Gemini 4 Neon, 2026-04-20)
+
+Real PNG inspection of all three Pass 1 sheets exposed visual and functional defects invisible to headless checks, all fixed and re-verified on rendered PNGs:
+
+- **`tools/preview.py` platform fix (resolves Finding #1 above):** Browser Back-restore of `?preset=` was not broken in the reader; `check_return()` checked `#callout`/`#visitName` instead of `#dynamicPanel`/`.dyn-preset-btn[aria-pressed="true"] strong`. Fixed in `tools/preview.py`; `--reader --check-back` now exits 0 on all `sorcerers-house-letters` and `sorcerers-house-genealogy` presets.
+- **`sorcerers-house` elevation:** Removed floating sky tree (`F.tree(30, 296)`); grounded all hill trees via `K.heightAt(hillPts, x)` in grey-taupe so only Faerie is green; set `courses: false` on gable roofs to stop shingle lines slicing the attic; raised figures from `1.5` (silhouettes) to unified dressed human scale `2.05–2.45`; rewrote `fox()` so Winker's ears and russet tail attach cleanly; added white stag, layered misty Faerie hills, green sill/stair-head light, Mrs. Naber, Les Nilsen, 1920s spoked coupe, and 7 `places.regions`; removed uncanonical "Illinois" from the sheet title; cleared chimney/label overlaps (`83,233 / 327,680` bytes).
+- **`sorcerers-house-letters` board:** `atlas/render/diagram.js` overwrote `base.modes` whenever `geo.dynamic.modes` existed, making the `bax-wrote-44` hypothesis toggle unreachable in the reader UI. Rewired `geo.dynamic.modes` to `all` ("As printed (George)") and `bax-wrote-44` ("Suppose it's Bax"), moved `events`/`deed`/`george`/`dispute` to working `lenses`, added `suppose-bax` preset and `43 of 44` ↔ `44 of 44` toggle cards, and asserted the toggle in `tests/sorcerers-house.test.js` (`21,726 / 229,376` bytes, 0 board faults).
+- **`sorcerers-house-genealogy`:** Fixed `zwart → toby` quadratic Bézier sag (single `via` point) to a clean 2-point nested orthogonal elbow (`[[50, 114], [50, 348]]`, 0 crossings), balanced right-margin notes, and added 3 curated presets (`old-nick-vs-nicholas` expanding Zwart's 4 forms/disguises in cone mode, `hidden-parents`, `letter-44-dispute`).
+- **Observed Visual Cold Critique Scores (post-fixup PNGs, 1–5):**
+  - *Cover-the-title:* **5/5** (house cutaway with single green Faerie window + 44-letter correspondence comb + two-world twins family tree are unmistakably *The Sorcerer's House*).
+  - *5-second clarity:* **4.5/5** (immediate grasp on elevation, correspondence arc/hypothesis flip, and Zwart's 4 disguises; minor visual complexity on the nested top `secret-parent` chords to George).
+  - *Zero jargon/padding:* **5/5** (zero engine banners, zero micro-filler, brief colour discipline obeyed).
+  - *Craft & space:* **4.5/5** (dressed human-scale figures, layered Faerie glade, zero overlaps or bare-ground warnings).
+  - *Canon accuracy:* **5/5** (`cite-check` 0 errors, `lint-canon` 0 errors, `sorcerers-house.test.js` + `fantasy-fidelity` + `research-corrections` + `board-v2` 33/33 pass).
+  - **Mean Cold Critique: 4.8 / 5.**
+
 ### Next-Pass Action Box (for Pass 2 — *The Wizard Knight*)
 
 - Follow `research/plans/wolfe-repeaking/02-wizard-knight.md`; ingest this ledger and `research/plans/EXPERIENCE.md` first (three-beat loop).
 - Fix the 23 frozen `cite-check --group wizard-knight` errors.
-- `wizard-knight-worlds` elevation (baseline 61% micro / 72% rect4): plan curved ≥ 25% diegetic structures up front (world-tree canopy, stars, birds — the Pass 1 retrofit lesson); kit furniture where rooms exist; do NOT chase micro < 15%.
+- `wizard-knight-worlds` elevation (baseline 61% micro / 72% rect4): plan curved ≥ 25% diegetic structures up front (world-tree canopy, stars, birds — the Pass 1 retrofit lesson); use `SCALE > 1.5` (`~2.0–2.4`) wherever dressed human figures are drawn (`figures.js` draws silhouettes at `<= 1.5`); do NOT chase micro < 15%.
+- In `diagram:board` sheets with `hypotheses`, ensure `geo.dynamic.modes` explicitly exposes the hypothesis mode IDs (never overwrite them with lens IDs).
+- In `genealogy` sheets, always supply `>= 2` waypoints in `edge.via` when routing around cards (1 waypoint renders as a quadratic Bézier that can sag across neighbors).
 - **Add `make browser-checks PYTHON=/usr/bin/python3` (with `PYTHONPATH="$REPO/.scratch/depth/python"`) to the Pass 2 gate list** — Python pins sit outside the node suite.
-- Decide the Back-restore `?preset=` platform patch (or record as known behavior in this ledger).
 - When retiring `wizard-knight-cosmology`, apply the exact Pass 1 pattern: generator emits new dirs → delete legacy dirs → `collection.json` `aliases` legacy → new → regen taxonomy/works/dates/v3/queue/guide/inventory → `rg tests/` every retired/new ID (node suite) **and** `grep tests/*.py` + `make browser-checks` (Python pins) → repair oracle files (thresholds, citations-inventory, comparisons frames + witnesses, theme-proofing sheets list).
 - Keep the 4-tier canon discipline (canonical / inferred ≥ 2 locators / disputed < 45 words / false-belief) and the PW chronology convention.
