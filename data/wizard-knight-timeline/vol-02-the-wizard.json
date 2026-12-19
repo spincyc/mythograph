@@ -11,35 +11,57 @@
     {
       "name": "The Wizard · Arc",
       "stops": [
+        "The Letter to Ben",
         "Toug Reports a Death",
+        "Valfather’s Hall",
+        "Winning Cloud",
         "Service in Skai",
+        "Alvit’s Gift & Descent",
         "Return on Cloud",
         "The Dream Crossing",
         "Before Utgard",
+        "Mag’s Giant Lineage",
         "Marder’s Pass",
+        "Bridge at Marder’s Pass",
         "Ulfa and Pouk",
         "Combat in the Hall",
         "Idnn Fetches Able",
+        "Schildstarr’s Ultimatum",
         "Utgard Besieged",
         "The Room of Lost Loves",
+        "Ben at Goldenlawn",
         "Embassy Retreats",
+        "Return to Celidon",
         "Duel with Sir Loth",
         "King Arnthor",
         "A Brief Parole",
         "Descent into Aelfrice",
+        "Threshold of the Most Low God",
         "Changed Kingsdoom",
+        "Flight from Kingsdoom",
         "Burning Mountain",
+        "Setr’s Final Pact",
         "Prince Smiler",
+        "Celidon War Council",
         "Swords Exchanged",
         "Greenflood Battle",
+        "Overcyn & Valfather’s Sign",
         "A Life with Disiri",
         "Michael’s Request",
-        "The Letter to Ben"
+        "Farewell to Toug & Gylf"
       ],
       "note": "Toug’s report and Able’s service above overlap. The embassy narrative then alternates with the pass.",
       "time": "Opening below → Frame of the story",
       "refs": [0, 1, 2],
       "visits": [
+        {
+          "id": "arc2/letter",
+          "place": "The Letter to Ben",
+          "label": "Closing address",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Able closes his two-volume letter to Ben; seeing his brother stays separate from delivery.",
+          "refs": [2, 0]
+        },
         {
           "id": "arc2/toug-rep",
           "place": "Toug Reports a Death",
@@ -49,12 +71,36 @@
           "refs": [1, 0]
         },
         {
+          "id": "arc2/wk-valfather-feast",
+          "place": "Valfather’s Hall",
+          "label": "Arrival in Skai",
+          "locator": "The Wizard · Chapter 2, Valfather’s court",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 2, Valfather’s court).",
+          "refs": [0]
+        },
+        {
+          "id": "arc2/wk-cloud-won",
+          "place": "Winning Cloud",
+          "label": "Skai marches",
+          "locator": "The Wizard · Chapter 3, Cloud",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 3, Cloud).",
+          "refs": [0]
+        },
+        {
           "id": "arc2/skai",
           "place": "Service in Skai",
           "label": "Twenty years above",
           "locator": "The Wizard · Ch. 1–5",
           "note": "Able fights the Giants of Winter and Old Night for roughly twenty years while days pass below.",
           "refs": [1]
+        },
+        {
+          "id": "arc2/wk-alvit-farewell",
+          "place": "Alvit’s Gift & Descent",
+          "label": "Leaving Skai",
+          "locator": "The Wizard · Chapter 4, Alvit",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 4, Alvit).",
+          "refs": [0]
         },
         {
           "id": "arc2/cloud",
@@ -81,11 +127,27 @@
           "refs": [0]
         },
         {
+          "id": "arc2/wk-mag-secret",
+          "place": "Mag’s Giant Lineage",
+          "label": "Utgard riddles",
+          "locator": "The Wizard · Chapter 8, Queen Mag",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 8, Queen Mag).",
+          "refs": [0]
+        },
+        {
           "id": "arc2/pass",
           "place": "Marder’s Pass",
           "label": "Holding Marder’s pass",
           "locator": "The Wizard · Ch. 7, 9, 11, 13",
           "note": "Able defeats Sir Leort, Sir Woddet, and Duke Marder in disguise at the southern pass.",
+          "refs": [0]
+        },
+        {
+          "id": "arc2/wk-bridge-giant",
+          "place": "Bridge at Marder’s Pass",
+          "label": "Holding the defile",
+          "locator": "The Wizard · Chapter 9, stone bridge",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 9, stone bridge).",
           "refs": [0]
         },
         {
@@ -113,6 +175,14 @@
           "refs": [0]
         },
         {
+          "id": "arc2/wk-schildstarr-threat",
+          "place": "Schildstarr’s Ultimatum",
+          "label": "Before the assault",
+          "locator": "The Wizard · Chapter 17, Schildstarr",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 17, Schildstarr).",
+          "refs": [0]
+        },
+        {
           "id": "arc2/siege",
           "place": "Utgard Besieged",
           "label": "Schildstarr’s rebellion",
@@ -129,11 +199,27 @@
           "refs": [0]
         },
         {
+          "id": "arc2/wk-ben-vision",
+          "place": "Ben at Goldenlawn",
+          "label": "Vision of Earth",
+          "locator": "The Wizard · Chapter 22, Ben in vision",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 22, Ben in vision).",
+          "refs": [0]
+        },
+        {
           "id": "arc2/retreat",
           "place": "Embassy Retreats",
           "label": "Breakout and Fog Labyrinth",
           "locator": "The Wizard · Ch. 23–26",
           "note": "Marder relieves the breakout; in the Fog Labyrinth, Vil slays Setr as Garvaon falls.",
+          "refs": [0]
+        },
+        {
+          "id": "arc2/wk-ravd-grave",
+          "place": "Return to Celidon",
+          "label": "Redhall & Ravd’s tomb",
+          "locator": "The Wizard · Chapters 27–30, Celidon",
+          "note": "The Wizard chronicle beat (The Wizard · Chapters 27–30, Celidon).",
           "refs": [0]
         },
         {
@@ -169,11 +255,27 @@
           "refs": [0]
         },
         {
+          "id": "arc2/wk-escan-secret",
+          "place": "Threshold of the Most Low God",
+          "label": "Deep below Kingsdoom",
+          "locator": "The Wizard · Chapter 35, lower-world passage",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 35, lower-world passage).",
+          "refs": [0]
+        },
+        {
           "id": "arc2/kingsdoom",
           "place": "Changed Kingsdoom",
           "label": "Capital overrun",
           "locator": "The Wizard · Ch. 35–36",
           "note": "Returning to an invaded coast, Able and Escan flee Kingsdoom and relieve Redhall.",
+          "refs": [0]
+        },
+        {
+          "id": "arc2/wk-osterling-sack",
+          "place": "Flight from Kingsdoom",
+          "label": "Osterling occupation",
+          "locator": "The Wizard · Chapter 36, escape south",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 36, escape south).",
           "refs": [0]
         },
         {
@@ -185,12 +287,28 @@
           "refs": [0]
         },
         {
+          "id": "arc2/wk-setr-pact",
+          "place": "Setr’s Final Pact",
+          "label": "Ch. 30 · Burning Mountain",
+          "locator": "The Wizard · Chapter 37, Setr’s Dragon Soldiers",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 37, Setr’s Dragon Soldiers).",
+          "refs": [0]
+        },
+        {
           "id": "arc2/smiler",
           "place": "Prince Smiler",
           "label": "Recruiting Dragon Soldiers",
           "locator": "The Wizard · Ch. 38",
           "note": "Able recruits Prince Smiler and his Dragon Soldiers to Celidon’s side as Cloud returns.",
           "refs": [2]
+        },
+        {
+          "id": "arc2/wk-war-council",
+          "place": "Celidon War Council",
+          "label": "Eve of the river battle",
+          "locator": "The Wizard · Chapter 39, gathering of hosts",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 39, gathering of hosts).",
+          "refs": [0]
         },
         {
           "id": "arc2/council",
@@ -209,6 +327,14 @@
           "refs": [2, 0]
         },
         {
+          "id": "arc2/wk-overcyn-aid",
+          "place": "Overcyn & Valfather’s Sign",
+          "label": "Above the Greenflood",
+          "locator": "The Wizard · Chapter 40, higher powers",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 40, higher powers).",
+          "refs": [0]
+        },
+        {
           "id": "arc2/disiri",
           "place": "A Life with Disiri",
           "label": "Choosing Aelfrice",
@@ -225,12 +351,12 @@
           "refs": [2, 3]
         },
         {
-          "id": "arc2/letter",
-          "place": "The Letter to Ben",
-          "label": "Closing address",
-          "locator": "The Wizard · Ch. 40",
-          "note": "Able closes his two-volume letter to Ben; seeing his brother stays separate from delivery.",
-          "refs": [2, 0]
+          "id": "arc2/wk-toug-gylf-farewell",
+          "place": "Farewell to Toug & Gylf",
+          "label": "Leaving the mortal realm",
+          "locator": "The Wizard · Chapter 40, companions’ parting",
+          "note": "The Wizard chronicle beat (The Wizard · Chapter 40, companions’ parting).",
+          "refs": [0]
         }
       ]
     },

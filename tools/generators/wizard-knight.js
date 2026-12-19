@@ -103,171 +103,12 @@ function cleanBookSources(book, volume) {
 }
 
 // ============================================================================
-// SHEET 1: wizard-knight-worlds (Organic Seven-World Vertical Cutaway)
+// SHEET 1: wizard-knight-worlds (Architectural Seven-World Vertical Cutaway)
 // ============================================================================
 function buildWorlds() {
   const dir = path.join(DATA, "wizard-knight-worlds");
+  const base = readJSON(path.join(__dirname, "wizard-knight-worlds-base.json"));
 
-  // Organic curved horizon contours separating the 7 realms (zero flat tier boxes!)
-  const cloudElysion = K.smooth([[18, 108], [220, 96], [460, 114], [700, 92], [960, 112], [1190, 98], [1382, 110]], 26);
-  const cloudKleos = K.smooth([[18, 218], [210, 204], [430, 224], [700, 200], [950, 220], [1170, 204], [1382, 218]], 26);
-  const cloudSkai = K.smooth([[18, 378], [190, 362], [380, 384], [580, 364], [760, 382], [980, 356], [1180, 378], [1382, 368]], 26);
-  // Mythgarthr sculpted terrain: Minnesota slope -> Western Sea -> Celidon hills -> Griffin cliff -> Utgard peaks -> Burning Mtn -> Greenflood -> Dream mist
-  const mythLand = K.smooth([
-    [18, 502], [110, 492], [220, 498], [286, 514],
-    [336, 526], [400, 492], [446, 526], [510, 524],
-    [556, 504], [612, 496], [652, 506],
-    [688, 454], [708, 444], [744, 488],
-    [814, 504], [872, 478], [920, 434], [972, 476],
-    [1036, 454], [1092, 502], [1148, 514],
-    [1218, 496], [1286, 486], [1382, 494],
-  ], 48);
-  const aelfRoof = K.smooth([[18, 548], [240, 560], [490, 548], [706, 558], [960, 548], [1180, 560], [1382, 550]], 26);
-  const muspelTop = K.smooth([[18, 706], [230, 694], [460, 714], [700, 698], [950, 712], [1180, 696], [1382, 708]], 26);
-  const niflTop = K.smooth([[18, 830], [250, 820], [500, 838], [700, 822], [940, 838], [1180, 822], [1382, 832]], 26);
-
-  const onMyth = (x, dy = 0) => round(K.heightAt(mythLand, x) + dy);
-
-  const parts = [
-    // ---- 1. Seven organic atmospheric & geological backdrop washes ----
-    // Elysion (pale warm dawn vault)
-    K.shape([[18, 18], [1382, 18], ...[...cloudElysion].reverse()], "glass", "#f5ebd0"),
-    // Kleos (pale amber cloud arch)
-    K.shape([...cloudElysion, ...[...cloudKleos].reverse()], "glass", "#f0e1be"),
-    // Skai (cool blue-silver storm cloud sky)
-    K.shape([...cloudKleos, ...[...cloudSkai].reverse()], "glass", "#d8e2e8"),
-    // Mythgarthr sky
-    K.shape([...cloudSkai, ...[...mythLand].reverse()], "glass", "#e8ede6"),
-    // Mythgarthr earth & Western Sea basin
-    K.shape([...mythLand, ...[...aelfRoof].reverse()], "cutaway", "#c7bea6"),
-    K.shape([[308, 514], [516, 514], [504, 550], [326, 550]], "glass", "#a9c5ce"),
-    // Aelfrice subterranean limestone & mossy roots
-    K.shape([...aelfRoof, ...[...muspelTop].reverse()], "cutaway", "#b5bda8"),
-    // Muspel volcanic basalt cavern
-    K.shape([...muspelTop, ...[...niflTop].reverse()], "cutaway", "#b5917d"),
-    // Niflheim deep glacial vault
-    K.shape([...niflTop, [1382, 942], [18, 942]], "cutaway", "#9ba7b4"),
-
-    // ---- 2. Elysion (Inner Heaven): open sunlit cloud-crown, stars, NO basilica ----
-    K.sun(696, 58, 16, "#e8c45e"),
-    K.cloud(480, 74, 150, 26, "#fbf4df"),
-    K.cloud(900, 72, 160, 28, "#fbf4df"),
-    K.cloud(1120, 62, 110, 20, "#faf2da"),
-
-    // ---- 3. Kleos (Fair Report): cloud terrace, Parka's grove-arch, Court of Michael ----
-    K.cloud(354, 184, 186, 30, "#f7ecd2"),
-    K.cloud(705, 184, 210, 32, "#f7ecd2"),
-    K.cloud(1040, 178, 160, 26, "#f4e6c6"),
-    // Parka's Presence (quiet sunlit archway + Parka at scale 2.0, NO fabricated loom!)
-    K.arch(338, 128, 32, 42, { kind: "cutaway", tint: "#ede2c7" }),
-    F.tree(312, 170, { scale: 1.0, seed: 4, tint: "#b7c4a5" }),
-    F.tree(394, 170, { scale: 0.95, seed: 9, tint: "#b7c4a5" }),
-    F.person(354, 170, { scale: 2.0, pose: "stand", cloak: true, tint: "#6f5d49" }),
-    // Court of Michael (simple high stone hall + winged/robed Michael + birds)
-    B.house(705, 172, { w: 74, floors: 1, floor: 30, tint: "#ece3cf", roofTint: "#9c8566" }),
-    F.person(666, 172, { scale: 2.0, pose: "stand", cloak: true, held: "staff", tint: "#8c6b3d" }),
-    F.flock(826, 148, 5, { scale: 1.15 }),
-
-    // ---- 4. Skai (Cloud-Marches & Valfather's Hall) ----
-    K.cloud(340, 336, 190, 34, "#e6edf0"),
-    K.cloud(705, 316, 224, 38, "#e6edf0"),
-    K.cloud(1072, 342, 210, 36, "#dce5ea"),
-    // Sweeping cloud-stair rising from Mythgarthr sea to Valfather's hall
-    K.line(K.smooth([[764, 424], [818, 388], [830, 352], [776, 326], [730, 308]], 16), 1.3, "rail"),
-    // Valfather's Castle (northern mead-hall & watchtower)
-    B.castle(705, 298, { w: 86, h: 48, tint: "#c7ced2", roofTint: "#5a6872" }),
-    F.person(650, 298, { scale: 2.0, pose: "stand", cloak: true, held: "spear", tint: "#4a5661" }),
-    // Skai Marches: knight Able riding white steed Cloud across storm clouds
-    F.rider(1042, 328, { scale: 1.85, tint: "#eef0ec" }),
-    F.flock(1134, 286, 4, { scale: 1.1 }),
-    // Alvit catching falling Able above the sea
-    F.person(828, 356, { scale: 1.9, pose: "reach", cloak: true, tint: "#7a5b50" }),
-
-    // ---- 5. Mythgarthr (Middle World horizon: America -> Western Sea -> Celidon -> Utgard -> Dream) ----
-    // Minnesota Cabin (America) at left threshold + pines + Able & Ben (shifted clear of left axis)
-    F.tree(176, onMyth(176, 2), { scale: 1.2, seed: 2, tint: "#6f8268" }),
-    F.tree(204, onMyth(204, 2), { scale: 1.38, seed: 7, tint: "#63765d" }),
-    B.hut(252, onMyth(252, 2), { w: 46, h: 26, tint: "#9c7b59", roofTint: "#5e4938" }),
-    F.person(228, onMyth(228, 2), { scale: 1.9, pose: "walk", tint: "#615140" }),
-    F.person(278, onMyth(278, 2), { scale: 1.9, pose: "stand", tint: "#4e5c66" }),
-    F.tree(300, onMyth(300, 2), { scale: 1.1, seed: 11, tint: "#72866b" }),
-    // Western Sea waves, Bluestone Island ruin, and Western Trader cleanly proportioned
-    K.water(322, 524, 182, 14, { rows: 3 }),
-    B.tower(386, onMyth(386, 2), { w: 20, h: 34, tint: "#938f86", roofTint: "#5f5b54" }),
-    F.ship(456, 520, { scale: 1.05, tint: "#8c6e50" }),
-    // Irringsmouth & Celidon harbor + Glennidam village + Old Man Toug & Gylf the hound
-    B.house(556, onMyth(556, 2), { w: 42, floors: 2, floor: 16, tint: "#cfc5b1", roofTint: "#745d4a" }),
-    B.hut(642, onMyth(642, 2), { w: 30, h: 18, tint: "#c5baa4", roofTint: "#79634e" }),
-    F.person(618, onMyth(618, 2), { scale: 1.9, pose: "stand", held: "staff", tint: "#5a4d3f" }),
-    F.dog(668, onMyth(668, 2), { scale: 1.85, tint: "#4a433c" }),
-    // Grotto of the Griffin cliff cave + Able & young Toug outside + vertical shaft into Aelfrice Well
-    F.cave(706, onMyth(706, 4), { w: 40, h: 30, tint: "#5a544a" }),
-    F.person(682, onMyth(682, 4), { scale: 1.9, pose: "stand", held: "sword", tint: "#7d3d3d" }),
-    F.person(732, onMyth(732, 4), { scale: 1.8, pose: "stand", tint: "#55685d" }),
-    K.shape(K.box(698, 456, 16, 178), "interior", "#53605b"),
-    // Kingsdoom & Thortower keep + Able & Escan
-    B.castle(806, onMyth(806, 2), { w: 50, h: 38, tint: "#b7b0a1", roofTint: "#685c52" }),
-    B.tower(842, onMyth(842, 2), { w: 18, h: 48, tint: "#9e9789", roofTint: "#5a5047" }),
-    F.person(776, onMyth(776, 2), { scale: 1.9, pose: "walk", cloak: true, tint: "#4a5a6a" }),
-    // Utgard (Jotunland) northern peaks & giant hall
-    K.hachures([[884, 474], [920, 424], [958, 472]], 8),
-    B.castle(922, onMyth(922, 2), { w: 54, h: 42, tint: "#8c9194", roofTint: "#4e5459" }),
-    // Burning Mountain (inland volcano with curved plume)
-    K.shape([[996, 496], [1036, 440], [1078, 496]], "masonry", "#7e6b5c"),
-    K.cloud(1050, 420, 64, 18, "#c9beb4"),
-    // Greenflood river crossing & Celidon war tents
-    K.water(1108, 514, 72, 12, { rows: 2 }),
-    B.tent(1134, onMyth(1134, 0), { w: 26, h: 20, tint: "#a88356" }),
-    B.tent(1162, onMyth(1162, 0), { w: 22, h: 17, tint: "#9b5548" }),
-    // Dream (far-right misty silver threshold)
-    K.cloud(1284, 472, 138, 30, "#eef0f2"),
-    F.tree(1246, onMyth(1246, 2), { scale: 1.1, seed: 13, tint: "#8d9aa3" }),
-    F.tree(1324, onMyth(1324, 2), { scale: 1.2, seed: 17, tint: "#8d9aa3" }),
-    K.arch(1272, onMyth(1284, -30), 26, 32, { kind: "glass", tint: "#dfe6eb" }),
-
-    // ---- 6. Aelfrice (Subterranean roots, Moss-Wood Glade, submerged Tower of Glas, Well of Eterne) ----
-    // Gnarled roots hanging beneath Mythgarthr
-    K.line(K.smooth([[252, 554], [278, 590], [268, 622]], 10), 1.6, "deck"),
-    K.line(K.smooth([[382, 554], [362, 596], [386, 626]], 10), 1.6, "deck"),
-    K.line(K.smooth([[822, 556], [804, 608], [826, 650]], 10), 1.5, "deck"),
-    // Moss-Wood Glade (emerald spring cavern + Queen Disiri & Able)
-    K.shape(K.ring(334, 636, 68, 34, 24), "glass", "#91b687"),
-    F.tree(294, 646, { scale: 1.1, seed: 6, tint: "#5b8a58" }),
-    F.person(324, 648, { scale: 1.95, pose: "stand", cloak: true, tint: "#3e6e48" }),
-    F.person(354, 648, { scale: 1.95, pose: "stand", tint: "#6e5340" }),
-    // Submerged Sea Aelf sea, Tower of Glas, Kulili's Deep
-    K.shape([[436, 616], [626, 616], [612, 696], [452, 696]], "glass", "#6f9ca8"),
-    K.water(446, 622, 168, 18, { rows: 3 }),
-    B.tower(492, 628, { w: 20, h: 52, tint: "#cde0e6", roofTint: "#6d98a8" }),
-    // Well of Eterne (flooded cavern pool directly below Griffin's Grotto shaft)
-    K.shape(K.ring(706, 652, 56, 30, 22), "glass", "#82aeb6"),
-    F.well(706, 648, { scale: 1.75, tint: "#7b8a8d" }),
-
-    // ---- 7. Muspel (Volcanic fire-caverns, lava river, dragon Setr, Able & Pouk) ----
-    K.shape([[860, 742], [1072, 742], [1096, 804], [836, 804]], "glass", "#d4764c"),
-    K.line(K.smooth([[846, 788], [916, 774], [984, 792], [1066, 778]], 16), 2.2, "rail"),
-    K.shape(K.ribbon(K.smooth([[904, 766], [938, 748], [978, 758], [1014, 742]], 14), 5.5), "interior", "#6e2e24"),
-    F.fire(958, 782, { scale: 1.9 }),
-    F.person(872, 784, { scale: 1.9, pose: "walk", held: "sword", tint: "#5a3d35" }),
-    F.person(896, 784, { scale: 1.85, pose: "walk", tint: "#685240" }),
-    // Volcanic rift chimney linking Mountain of Fire / Burning Mountain down to Muspel
-    K.shape([[1018, 550], [1048, 550], [1002, 742], [974, 742]], "cutaway", "#9c5f4c"),
-
-    // ---- 8. Niflheim (Glacial stalactites & Threshold of the Most Low God) ----
-    K.shape([[600, 848], [800, 848], [824, 926], [576, 926]], "cutaway", "#6b7887"),
-    K.arch(682, 864, 36, 48, { kind: "interior", tint: "#434d59" }),
-    F.person(662, 912, { scale: 1.9, pose: "stand", cloak: true, tint: "#3a4450" }),
-    F.person(738, 912, { scale: 1.9, pose: "stand", cloak: true, tint: "#4e5662" }),
-    // Glacial icicle ribs
-    K.line([[320, 832], [332, 868], [344, 832]], 1.2, "deck"),
-    K.line([[458, 834], [472, 874], [486, 834]], 1.2, "deck"),
-    K.line([[912, 834], [926, 872], [940, 834]], 1.2, "deck"),
-    K.line([[1066, 832], [1078, 866], [1090, 832]], 1.2, "deck"),
-  ];
-
-  const drawn = tidy(K.group(parts));
-
-  // Verify curved >= 25% & microRect4 <= 30% on structures before emitting
   const geoSources = [
     MAC_CH1,
     GB_205,
@@ -286,68 +127,90 @@ function buildWorlds() {
     chart: "elevation",
     allEstimated: true,
     brief: BRIEF,
-    horizon: 526,
-    cartouche: [1226, 86],
+    horizon: 535,
+    cartouche: [1245, 76],
     scale: { label: "SEVEN WORLDS · RATES UNCALIBRATED" },
-    note: "Organic vertical cutaway of Gene Wolfe’s seven stacked worlds (Elysion, Kleos, Skai, Mythgarthr, Aelfrice, Muspel, Niflheim), flanked at the middle plane by America and Dream. Wolfe supplies no fixed conversion table: Skai compares roughly twenty years above to days below (The Wizard, p. 27), Garsecg’s realm costs three years (The Knight, p. 205), and Muspel costs a year (The Knight, p. 231).",
+    note: "Vertical cross-section of Gene Wolfe’s seven stacked worlds (Elysion, Kleos, Skai, Mythgarthr, Aelfrice, Muspel, Niflheim), flanked at the middle plane by America and Dream. Wolfe supplies no fixed conversion table: Skai compares roughly twenty years above to days below (The Wizard, p. 27), Garsecg’s realm costs three years (The Knight, p. 205), and Muspel costs a year (The Knight, p. 231).",
     sources: geoSources,
     axis: {
-      x: 78,
-      top: 66,
-      bottom: 916,
-      label: "Seven worlds",
+      x: 50,
+      top: 40,
+      bottom: 926,
+      label: "Worlds",
       ticks: [
-        { y: 62, label: "Elysion" },
-        { y: 162, label: "Kleos" },
-        { y: 294, label: "Skai · ~20 yrs" },
-        { y: 486, label: "Mythgarthr" },
-        { y: 632, label: "Aelfrice · 3 yrs" },
-        { y: 768, label: "Muspel · +1 yr" },
-        { y: 888, label: "Niflheim" },
+        { y: 58, label: "Elysion" },
+        { y: 152, label: "Kleos" },
+        { y: 282, label: "Skai · ~20 yrs" },
+        { y: 430, label: "Mythgarthr" },
+        { y: 610, label: "Aelfrice · 3 yrs" },
+        { y: 758, label: "Muspel · +1 yr" },
+        { y: 882, label: "Niflheim" },
       ],
     },
-    structures: drawn.structures,
-    lines: drawn.lines,
+    strata: base.strata,
+    structures: base.structures,
+    lines: base.lines,
+    clouds: base.clouds,
+    objects: base.objects,
   };
 
   const settlements = {
-    "Court of Michael": { at: [705, 166], kind: "fortress" },
-    "Parka’s Presence": { at: [354, 166], kind: "landmark" },
-    "Valfather’s Castle": { at: [705, 294], kind: "fortress" },
-    "Skai Marches": { at: [1072, 324], kind: "landmark" },
-    "Minnesota Cabin (America)": { at: [252, 496], offset: [8, 16], kind: "city" },
-    "Bluestone Island": { at: [386, 492], kind: "ruin" },
-    "Irringsmouth & Celidon": { at: [556, 502], kind: "port" },
-    "Glennidam": { at: [646, 504], kind: "city" },
-    "Grotto of the Griffin": { at: [706, 444], kind: "landmark" },
-    "Kingsdoom & Thortower": { at: [814, 502], kind: "capital" },
-    "Utgard (Jotunland)": { at: [922, 434], kind: "fortress" },
-    "Burning Mountain": { at: [1036, 454], kind: "landmark" },
-    "Greenflood": { at: [1132, 510], kind: "landmark" },
-    "Dream": { at: [1284, 484], kind: "landmark" },
-    "Moss-Wood Glade": { at: [334, 636], kind: "landmark" },
-    "Tower of Glas": { at: [492, 602], kind: "fortress" },
-    "Well of Eterne (Sea Aelf Grotto)": { at: [706, 646], kind: "landmark" },
-    "Kulili’s Deep": { at: [566, 676], kind: "landmark" },
-    "Setr’s Fire-Cavern": { at: [962, 768], kind: "landmark" },
-    "Threshold of the Most Low God": { at: [700, 888], kind: "landmark" },
+    "Court of Michael": { at: [705, 168], offset: [78, -8], major: true, kind: "fortress" },
+    "Parka’s Presence": { at: [378, 166], offset: [0, -24], major: false, kind: "landmark" },
+    "Valfather’s Castle": { at: [705, 298], offset: [0, -46], major: true, kind: "fortress" },
+    "Skai Marches": { at: [1054, 326], offset: [0, 18], major: false, kind: "landmark" },
+    "Minnesota Cabin (America)": { at: [242, 504], offset: [0, -40], major: true, kind: "city" },
+    "Bluestone Island": { at: [400, 488], offset: [-18, -24], major: false, kind: "ruin" },
+    "Irringsmouth & Celidon": { at: [588, 504], offset: [0, -42], major: true, kind: "port" },
+    "Glennidam": { at: [652, 510], offset: [0, 14], major: false, kind: "city" },
+    "Grotto of the Griffin": { at: [706, 456], offset: [0, -22], major: false, kind: "landmark" },
+    "Kingsdoom & Thortower": { at: [814, 504], offset: [18, 14], major: true, kind: "capital" },
+    "Utgard (Jotunland)": { at: [918, 434], offset: [0, -24], major: true, kind: "fortress" },
+    "Burning Mountain": { at: [1032, 456], offset: [0, -26], major: false, kind: "landmark" },
+    "Greenflood": { at: [1126, 514], offset: [0, -24], major: false, kind: "landmark" },
+    "Dream": { at: [1276, 488], offset: [0, -28], major: false, kind: "landmark" },
+    "Moss-Wood Glade": { at: [336, 636], offset: [0, -24], major: true, kind: "landmark" },
+    "Tower of Glas": { at: [491, 594], offset: [16, 4], major: true, kind: "fortress" },
+    "Well of Eterne (Sea Aelf Grotto)": { at: [706, 654], offset: [0, -18], major: false, kind: "landmark" },
+    "Kulili’s Deep": { at: [578, 676], offset: [0, 16], major: false, kind: "landmark" },
+    "Setr’s Fire-Cavern": { at: [962, 772], offset: [0, -24], major: true, kind: "landmark" },
+    "Threshold of the Most Low God": { at: [700, 892], offset: [0, 18], major: true, kind: "landmark" },
   };
   const places = {
     settlements,
+    estimates: {
+      "Elysion (Inner Heaven)": [680, 62],
+    },
     titles: {
-      "Elysion": [572, 62],
-      "America": [204, 430],
-      "Western Sea": [416, 540],
-      "Celidon": [618, 412],
-      "Jotunland": [1018, 396],
-      "Dream": [1284, 430],
+      "Elysion · Inner heaven": [680, 96, 0, 11.2, "tier"],
+      "Most High God": [680, 46, 0, 8.8, "chamber"],
+      "World of fair report": [986, 152, 0, 9.8, "chamber"],
+      "Realm of the Overcyns": [446, 232, 0, 10.5, "tier"],
+      "Giants of Winter & Old Night": [1106, 232, 0, 9.8, "chamber"],
+      "America": [244, 388, 0, 10.8, "region"],
+      "Mythgarthr · Middle world": [750, 386, 0, 11.6, "tier"],
+      "Dream": [1276, 388, 0, 10.8, "region"],
+      "Western Sea": [416, 528, 0, 8.6, "sea"],
+      "Aelfrice · Subterranean Realm": [1268, 566, 0, 9.6, "tier"],
+      "Well of Eterne": [723, 560, -90, 8.5, "chamber"],
+      "Magma Chimney": [1070, 616, -90, 8.5, "chamber"],
+      "Muspel · Realm of Dragons": [310, 742, 0, 10.2, "tier"],
+      "Niflheim · Innermost Hell": [296, 862, 0, 10.0, "tier"],
+    },
+    details: {
+      "Skai Cloud-Stair": { at: [468, 336], minZoom: 1.6, kind: "bridge", offset: [0, -8] },
+      "Tower of Glas Spire": { at: [491, 434], minZoom: 1.5, kind: "landmark", offset: [10, 3] },
+      "Thortower Dungeon": { at: [833, 550], minZoom: 1.6, kind: "fort", offset: [10, 3] },
+      "Queen Disiri’s Hollow": { at: [336, 666], minZoom: 1.7, kind: "landmark", offset: [0, 10] },
+      "Abyssal Chasm": { at: [892, 658], minZoom: 1.6, kind: "pass", offset: [8, 3] },
+      "Magma Vault of Muspel": { at: [546, 782], minZoom: 1.7, kind: "landmark", offset: [0, -8] },
     },
     regions: {
-      "Elysion & Kleos (Higher Worlds)": [140, 20, 1180, 198],
-      "Skai (Cloud-Marches & Valfather)": [140, 212, 1180, 168],
-      "Mythgarthr (Middle World, America & Dream)": [110, 376, 1272, 176],
-      "Aelfrice (Moss-Wood, Glas & Sea Aelf)": [180, 548, 860, 158],
-      "Muspel & Niflheim (Lower Depths)": [180, 704, 1080, 238],
+      "Heavenly Realms (Elysion & Kleos)": [120, 16, 1260, 200],
+      "Skai (Realm of Overcyns)": [120, 208, 1260, 166],
+      "Mythgarthr (Middle World, America & Dream)": [120, 366, 1260, 178],
+      "Aelfrice (Realm of the Aelf)": [120, 534, 1260, 172],
+      "The Lower Depths (Muspel & Niflheim)": [120, 696, 1260, 248],
     },
   };
 
@@ -498,11 +361,32 @@ function buildMythgarthr() {
     settlements,
     estimates,
     titles: {
-      "Western Sea": [174, 650],
-      "Jotunland": [838, 134],
-      "Celidon": [656, 488],
-      "Osterland": [1268, 444],
-      "Southern Sea": [886, 868],
+      "Western Sea": [182, 658, 0, 22, "sea"],
+      "Southern Gulf": [886, 896, 0, 17, "sea"],
+      "Eastern Sea": [1298, 862, 0, 16, "sea"],
+      "Jotunland": [654, 168, 0, 25, "polity"],
+      "Land of the Angrborn": [988, 128, 0, 11.5, "region"],
+      "Jotunhome": [762, 108, 0, 11.5, "range"],
+      "Fog Labyrinth": [806, 240, 0, 10.5, "marsh"],
+      "Celidon": [712, 514, 0, 28, "polity"],
+      "Osterland": [1238, 404, 0, 24, "polity"],
+      "Irring River": [474, 408, -2, 10.8, "river"],
+      "Greenflood River": [1096, 488, 88, 11, "river"],
+      "Forest of Glennidam": [678, 344, 0, 11, "forest"],
+      "Deep Woods": [494, 536, 0, 11, "forest"],
+      "Greenflood Fens": [1068, 678, 0, 10.5, "marsh"],
+      "Osterland Darkwoods": [1246, 594, 0, 10.5, "forest"],
+      "Sheerwall Crags": [546, 252, -3, 10.5, "range"],
+    },
+    details: {
+      "Bluestone Castle Ruins": { at: [278, 408], minZoom: 1.6, kind: "ruin", offset: [8, 3] },
+      "Tower of Glas": { at: [186, 536], minZoom: 1.4, kind: "landmark", offset: [10, -4] },
+      "Dollop & Scallop Inn": { at: [438, 342], minZoom: 1.7, kind: "town", offset: [8, 3] },
+      "King Gilling’s Hall": { at: [858, 172], minZoom: 1.6, kind: "fort", offset: [8, -4] },
+      "Well of Eterne": { at: [826, 444], minZoom: 1.6, kind: "landmark", offset: [8, 6] },
+      "Lord Escan’s Library": { at: [592, 738], minZoom: 1.7, kind: "town", offset: [8, -4] },
+      "Thortower Dungeons": { at: [686, 712], minZoom: 1.7, kind: "fort", offset: [8, 6] },
+      "River Battle Ford": { at: [1074, 574], minZoom: 1.5, kind: "battlefield", offset: [10, 4] },
     },
     regions: oldPlaces.regions,
   };
@@ -1220,15 +1104,15 @@ function buildTimeline() {
     GB_527,        // 3: Knight p. 527 (Ch. 69 Alvit's ascent)
     GB_W27,        // 4: Wizard p. 27 (Skai ~20 yrs vs days)
     PK("ch. 1, opening letter to Ben"), // 5
-    PK("chs. 4–9, Celidon & Disiri"),   // 6
-    PK("chs. 10–14, Glennidam & Gylf"), // 7
-    PK("chs. 15–27, Sea Aelf & Garsecg"), // 8
+    PK("chs. 2–9, Aelfrice, Celidon & Disiri"),   // 6
+    PK("chs. 10–14, Glennidam, Gylf & Irringsmouth"), // 7
+    PK("chs. 15–27, Glas, Sea Aelf & Garsecg"), // 8
     PK("chs. 28–34, Western Trader, Muspel & Sheerwall"), // 9
-    PK("chs. 35–54, Forcetti, War Way & Embassy"), // 10
-    PK("chs. 68–69, Grotto of the Griffin & Eterne"), // 11
+    PK("chs. 35–64, Forcetti, War Way, Embassy & Fog Labyrinth"), // 10
+    PK("chs. 65–69, Grotto of the Griffin & Eterne"), // 11
     PW("chs. 1–5, Toug’s report, Skai & Dream"), // 12
     PW("chs. 6–17, Utgard & Marder’s Pass"), // 13
-    PW("chs. 18–26, Siege, Lost Loves & Retreat"), // 14
+    PW("chs. 18–30, Siege, Lost Loves, Retreat & Celidon"), // 14
     PW("chs. 31–37, Kingsdoom, Aelfrice descent & Burning Mountain"), // 15
     PW("chs. 38–40, Dragon Soldiers, Greenflood & close"), // 16
     DUCHY_GYLF,    // 17: Gylf & early Celidon
@@ -1288,9 +1172,9 @@ function buildTimeline() {
         breakGap: 18,
         segments: [
           { id: "crossing-aelfrice", t0: 0, t1: 100, weight: 0.95, mode: "linear", breakAfter: true },
-          { id: "celidon-quest", t0: 100, t1: 200, weight: 2.05, mode: "linear", breakAfter: true },
-          { id: "skai-war", t0: 200, t1: 300, weight: 0.65, mode: "linear", breakAfter: true },
-          { id: "utgard-kingsdoom", t0: 300, t1: 400, weight: 2.15, mode: "linear" },
+          { id: "celidon-quest", t0: 100, t1: 200, weight: 2.15, mode: "linear", breakAfter: true },
+          { id: "skai-war", t0: 200, t1: 300, weight: 0.80, mode: "linear", breakAfter: true },
+          { id: "utgard-kingsdoom", t0: 300, t1: 400, weight: 2.00, mode: "linear" },
           { id: "greenflood-kleos", t0: 400, t1: 500, weight: 1.20, mode: "linear" },
         ],
       },
@@ -1302,115 +1186,30 @@ function buildTimeline() {
         { t: 455, segment: "greenflood-kleos", major: true, label: "Greenflood" },
       ],
     },
-    // ALL FOUR cross-world dilations now span the central membrane between Axis A and Axis B!
-    // U-turn port-4 (wk-kleos-summons -> wk-letter on same Axis A) is REMOVED!
+    // Four cross-world dilation bands + one distinct Aelfrice portal chord (no duplicate chords over dilation funnels).
     correspondences: [
-      { id: "dil-garsecg", spanA: [118, 128], spanB: [114, 132], kind: "dilation-band", ratioLabel: "Sea Aelf → 3 yrs" },
-      { id: "dil-muspel", spanA: [142, 152], spanB: [138, 156], kind: "dilation-band", ratioLabel: "Muspel → +1 yr" },
-      { id: "dil-2", spanA: [212, 286], spanB: [212, 286], kind: "dilation-band", ratioLabel: "~20 yrs above, days below" },
-      { id: "dil-escan", spanA: [392, 404], spanB: [392, 412], kind: "dilation-band", ratioLabel: "Aelfrice → war advances" },
+      { id: "dil-garsecg", spanA: [112, 123], spanB: [108, 125], kind: "dilation-band", ratioLabel: "Sea Aelf → 3 yrs" },
+      { id: "dil-muspel", spanA: [133, 143], spanB: [130, 145], kind: "dilation-band", ratioLabel: "Muspel → +1 yr" },
+      { id: "dil-2", spanA: [214, 282], spanB: [214, 282], kind: "dilation-band", ratioLabel: "~20 yrs above, days below" },
+      { id: "dil-escan", spanA: [392, 405], spanB: [392, 414], kind: "dilation-band", ratioLabel: "Aelfrice → war advances" },
       { id: "port-1", from: "wk-disiri-gift", to: "wk-eterne-pledge", kind: "portal", ratioLabel: "Aelfrice → Mythgarthr" },
-      { id: "port-2", from: "wk-skai-battles", to: "wk-toug-report", kind: "portal" },
-      { id: "port-3", from: "wk-skai-battles", to: "wk-cloud-utgard", kind: "portal" },
-      { id: "port-escan", from: "wk-niflheim", to: "wk-kingsdoom", kind: "portal" },
     ],
   };
 
-  // Remap existing 43 events cleanly:
-  // - Fix Ch. 7 < Ch. 9: wk-disiri-gift (t=28) BEFORE wk-eterne-pledge (t=40)
-  // - Fix Ch. 68 < Ch. 69: wk-well-eterne (t=178) BEFORE wk-grengarm (t=184) BEFORE wk-griffin-ascent (t=192)
-  // - Keep events cleanly away from segment break boundaries (t=100, 200, 300) to avoid ALL scale-break label collisions!
-  // - Relabel wk-niflheim accurately as Aelfrice descent with Escan (not Niflheim)
-  // - Insert wk-muspel-return (t=153, Ch. 31) so TWO distinct sea returns stand between Western Trader and Sheerwall!
-  const eventOverrides = {
-    "wk-minnesota": { t: 12, refs: [0, 5], order: 1 },
-    "wk-parka-naming": { t: 22, refs: [0, 5], order: 2 },
-    "wk-sir-ravd": { t: 16, refs: [6], order: 3 },
-    "wk-disiri-gift": { t: 28, refs: [6], order: 4 },
-    "wk-eterne-pledge": { t: 40, refs: [6], order: 5 },
-    "wk-gylf": { t: 58, refs: [7, 17], order: 6 },
-    "wk-glennidam": { t: 78, refs: [7, 17], order: 7 },
-    "wk-voyage": { t: 115, refs: [8], order: 8 },
-    "wk-garsecg-sea": { t: 124, refs: [8, 1], order: 9 },
-    "wk-western-trader": { t: 132, date: "Three years in Mythgarthr", refs: [1, 9], order: 10 },
-    "wk-muspel-fire": { t: 147, refs: [2, 9], order: 11 },
-    "wk-sheerwall": { t: 155, refs: [9], order: 13 },
-    "wk-pouk": { t: 160, refs: [10], order: 14 },
-    "wk-michael-pool": { t: 164, refs: [10], order: 15 },
-    "wk-mani": { t: 168, refs: [10], order: 16 },
-    "wk-beel": { t: 173, refs: [10], order: 17 },
-    "wk-well-eterne": { t: 179, refs: [11], order: 18 },
-    "wk-grengarm": { t: 185, refs: [11, 3], order: 19 },
-    "wk-griffin-ascent": { t: 192, refs: [11, 3], order: 20 },
-    "wk-toug-report": { t: 220, refs: [12], order: 21 },
-    "wk-skai-battles": { t: 244, refs: [4, 12], order: 23 },
-    "wk-cloud-utgard": { t: 268, date: "Days for the embassy", refs: [4, 12], order: 22 },
-    "wk-dream-crossing": { t: 286, refs: [12], order: 24 },
-    "wk-utgard": { t: 310, refs: [13], order: 25 },
-    "wk-pass": { t: 319, refs: [13], order: 26 },
-    "wk-ulfa": { t: 328, refs: [13], order: 27 },
-    "wk-gilling": { t: 337, refs: [13], order: 28 },
-    "wk-idnn": { t: 346, refs: [13], order: 29 },
-    "wk-siege": { t: 356, refs: [14], order: 30 },
-    "wk-dream-visit": { t: 356, refs: [14], order: 31 },
-    "wk-retreat": { t: 363, offset: [0, -28], refs: [14], order: 32 },
-    "wk-duel-loth": { t: 378, offset: [0, 26], refs: [15], order: 33 },
-    "wk-arn": { t: 387, refs: [15], order: 34 },
-    "wk-thortower": { t: 394, refs: [15], order: 35 },
-    "wk-niflheim": {
-      t: 398,
-      name: "Descent into Aelfrice",
-      date: "Below Thortower with Escan",
-      locator: "The Wizard · Chapter 35, Aelfrice descent",
-      note: "Able guides Lord Escan down from Thortower into Aelfrice (the text places this excursion in Aelfrice, not Niflheim), emerging back into a war-changed Kingsdoom.",
-      refs: [15, 20],
-      order: 36,
-    },
-    "wk-kingsdoom": { t: 412, refs: [15], order: 37 },
-    "wk-burning-mtn": { t: 425, refs: [15], order: 38 },
-    "wk-smiler": { t: 438, offset: [0, -28], refs: [16, 18], order: 39 },
-    "wk-council": { t: 457, offset: [0, 26], refs: [16, 18], order: 40 },
-    "wk-greenflood": { t: 468, refs: [16, 18], order: 41 },
-    "wk-disiri": { t: 478, refs: [16, 18], order: 42 },
-    "wk-kleos-summons": { t: 484, refs: [16, 19], order: 43 },
-    "wk-letter": {
-      t: 494,
-      locator: "The Wizard · Final address to Ben",
-      note: "Able closes his two-volume letter to Ben; seeing his brother in vision remains separate from confirmed delivery.",
-      refs: [5, 16, 19],
-      order: 0, // Epistolary frame opens the reading order!
-    },
-  };
-
-  const events = oldGeo.events
-    .filter((ev) => ev.id !== "wk-muspel-return")
-    .map((ev) => ({
-      ...ev,
-      ...(eventOverrides[ev.id] || {}),
-    }));
-
-  // Insert separate Return #2 (after Muspel, before Sheerwall — dual-histories.md)
-  const muspelReturn = {
-    id: "wk-muspel-return",
-    name: "Return from Muspel",
-    track: "mythgarthr",
-    t: 153,
-    order: 12,
-    date: "One year lost below",
-    books: ["The Knight"],
-    locator: "The Knight · Chapter 31, p. 231",
-    certainty: "canonical",
-    major: false,
-    actors: ["able", "pouk"],
-    note: "A week later for Able and Pouk, Kerl recalls searching the Round Tower; a second sea return before Sheerwall costs another full Mythgarthr year.",
-    refs: [2, 9],
-  };
-  const idxMuspel = events.findIndex((e) => e.id === "wk-muspel-fire");
-  events.splice(idxMuspel + 1, 0, muspelReturn);
+  // Load tiered canonical Beat Manifest (74 events: 26 Tier-1 landmarks at minZoom 1 + 48 Tier-2 beats at minZoom 1.45).
+  const manifest = readJSON(path.join(ROOT, "research", "manifests", "wizard-knight.json"));
+  const oldById = new Map(oldGeo.events.map((ev) => [ev.id, ev]));
+  const events = manifest.events.map((entry) => {
+    const prev = oldById.get(entry.id) || {};
+    const merged = { ...prev, ...entry };
+    // Strip legacy manual vertical offsets that were tuned for the flat 44-event layout
+    delete merged.offset;
+    return merged;
+  });
 
   const spans = [
-    { id: "sp-1", label: "Sea Aelf", track: "aelfrice-niflheim", t0: 118, t1: 128, kind: "dilation", books: ["The Knight"], note: "Able’s healing with Garsecg overlaps three years aboard Western Trader.", actors: ["able", "garsecg"] },
-    { id: "sp-muspel", label: "Muspel raid", track: "aelfrice-niflheim", t0: 142, t1: 152, kind: "dilation", books: ["The Knight"], note: "Descending the offshore Mountain of Fire into Muspel costs another year above.", actors: ["able", "pouk", "garsecg"] },
+    { id: "sp-1", label: "Sea Aelf", track: "aelfrice-niflheim", t0: 112, t1: 123, kind: "dilation", books: ["The Knight"], note: "Able’s healing with Garsecg overlaps three years aboard Western Trader.", actors: ["able", "garsecg"] },
+    { id: "sp-muspel", label: "Muspel raid", track: "aelfrice-niflheim", t0: 133, t1: 143, kind: "dilation", books: ["The Knight"], note: "Descending the offshore Mountain of Fire into Muspel costs another year above.", actors: ["able", "pouk", "garsecg"] },
     { id: "sp-2", label: "Skai", track: "higher-worlds", t0: 214, t1: 278, kind: "dilation", books: ["The Wizard"], note: "Roughly twenty years of war in Skai fit inside days for Beel’s embassy below.", actors: ["able"] },
     { id: "sp-3", label: "The embassy", track: "mythgarthr", t0: 308, t1: 364, kind: "quest", books: ["The Wizard"], note: "Beel’s embassy negotiates at Utgard, endures Schildstarr’s siege, and retreats.", actors: ["able", "beel", "toug", "gylf"] },
     { id: "sp-4", label: "Escan below", track: "aelfrice-niflheim", t0: 392, t1: 404, kind: "dilation", books: ["The Wizard"], note: "Able and Escan descend from Thortower into Aelfrice while Osterlings overrun Kingsdoom.", actors: ["able", "escan"] },
@@ -1452,7 +1251,8 @@ function buildTimeline() {
       timeUnit: "Other Worlds (Axis A) vs. Mythgarthr (Axis B)",
       presets: [
         { id: "wk-seven-world-dilation", label: "Seven-world dilation crossings", note: "Compares Garsecg (3 yrs), Muspel (+1 yr), Skai (~20 yrs vs days), and Escan’s Aelfrice descent across the central membrane.", projection: "dual", domain: [104, 420], fitAxes: true },
-        { id: "wk-the-knight", label: "The Knight (Quest for Eterne)", note: "Follows Book 1 along Mythgarthr through Disiri’s gift, both sea returns, and the Grotto of the Griffin.", projection: "clock-b", books: ["The Knight"], fitAxes: true },
+        { id: "wk-the-knight", label: "Book 1 · The Knight (37 beats)", note: "Full-width refit of Book 1 across Aelfrice, Sea Aelf, Muspel, and Mythgarthr through Disiri’s gift, both sea returns, and the Grotto of the Griffin.", projection: "dual", books: ["The Knight"], fitAxes: true },
+        { id: "wk-the-wizard", label: "Book 2 · The Wizard (37 beats)", note: "Full-width refit of Book 2 from Toug’s report and twenty years in Skai through Utgard, Thortower’s Aelfrice descent, and the Greenflood.", projection: "dual", books: ["The Wizard"], fitAxes: true },
         { id: "wk-higher-worlds", label: "Other Worlds & Subjective Clock", note: "Projects Able’s time across Skai, Kleos, Earth, Dream, Aelfrice, and Muspel on Axis A.", projection: "clock-a", trackIds: ["higher-worlds", "earth-dream", "aelfrice-niflheim"], fitAxes: true },
         { id: "wk-epistolary-reading", label: "Letter to Ben (Reading Order)", note: "Restores the epistolary frame and Toug’s Ch. 1 death report before Able’s return on Cloud.", projection: "reading", fitAxes: false },
       ],
@@ -1489,6 +1289,32 @@ function buildTimeline() {
       }
     }
   }
+  const syncArcRoute = (rt, bookTitle, prefix) => {
+    const existingByPlace = new Map(
+      (rt.visits || [])
+        .filter((v) => !String(v.id || "").startsWith(prefix + "/wk-"))
+        .map((v) => [v.place, v]),
+    );
+    const bookEvs = events
+      .filter((e) => (e.books || []).includes(bookTitle))
+      .slice()
+      .sort((a, b) => (a.order ?? a.t) - (b.order ?? b.t) || a.t - b.t);
+    rt.stops = bookEvs.map((e) => e.name);
+    rt.visits = bookEvs.map((e) => {
+      const prev = existingByPlace.get(e.name);
+      if (prev) return prev;
+      const clock = [e.properLabel, e.worldLabel].filter(Boolean).join(" · ");
+      return {
+        id: `${prefix}/${e.id}`,
+        place: e.name,
+        label: e.date || e.name,
+        locator: e.locator,
+        note: `${bookTitle} chronicle beat (${e.locator})${clock ? ": " + clock : ""}.`,
+        refs: [0],
+      };
+    });
+  };
+  syncArcRoute(v1.routes[0], "The Knight", "arc1");
   cleanBookSources(v1, 1);
 
   const v2 = readJSON(path.join(dir, "vol-02-the-wizard.json"));
@@ -1502,6 +1328,7 @@ function buildTimeline() {
       }
     }
   }
+  syncArcRoute(v2.routes[0], "The Wizard", "arc2");
   cleanBookSources(v2, 2);
 
   const map = {
