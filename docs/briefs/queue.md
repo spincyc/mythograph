@@ -2,7 +2,7 @@
 
 # The queue
 
-121 sheets to draw or finish, for 694 works. Take them from the top. Read [how to draw a work](README.md) and [the forms](forms.md) first.
+122 sheets to draw or finish, for 694 works. Take them from the top. Read [how to draw a work](README.md) and [the forms](forms.md) first.
 
 ## Draw first (96)
 
@@ -105,7 +105,7 @@
 | [Moll Flanders](travel.md#moll-flanders) | Voyages & wagers | `moll-flanders` new | board | L | 1 |
 | [Pedro Páramo](travel.md#pedro-paramo) | Voyages & wagers | `comala` new | cutaway | L | 1 |
 
-## Draw next (24)
+## Draw next (25)
 
 | Work | Shelf | Sheet | Form | Size | Works |
 | --- | --- | --- | --- | --- | ---: |
@@ -124,6 +124,7 @@
 | [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house` redrawn | cutaway | M | 1 |
 | [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house-letters` new | board | M | 1 |
 | [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house-genealogy` new | family tree | M | 1 |
+| [The Wizard Knight](memory.md#wizard-knight) | Memory & identity | `wizard-knight-worlds` redrawn | cutaway | L | 2 |
 | [The Chronicles of Narnia](pilgrims.md#narnia) | Sprawl, Narnia & pilgrims | `narnia` repair | map | M | 7 |
 | [The Golden Ass](poetry.md#golden-ass) | Poetry & storytelling | `golden-ass` new | board | M | 1 |
 | [Kojiki](sacred.md#kojiki) | Sacred texts & performances | `kojiki-genealogy` new | family tree | M | 1 |
@@ -313,8 +314,8 @@
 | The God Is Not Willing | missing |
 | No Life Forsaken | missing |
 | Legacies of Betrayal | missing |
-| The Knight | missing |
-| The Wizard | missing |
+| The Knight | [The Wizard Knight](memory.md#wizard-knight) |
+| The Wizard | [The Wizard Knight](memory.md#wizard-knight) |
 | The Sorcerer's House | [The Sorcerer’s House](memory.md#sorcerers-house) |
 | Piranesi | missing |
 | The Shadow of the Torturer | missing |

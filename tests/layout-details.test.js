@@ -12,7 +12,7 @@ test("the key leaves ritual tags clear, echo labels stay visible and compact let
 });
 
 test("selecting a cosmology cell reads its own account or the context of its row", () => {
-  const ids = ["elric", "wheel-of-time", "wizard-knight", "divine-comedy"].map(id => id + "-cosmology");
+  const ids = ["elric", "wheel-of-time", "divine-comedy"].map(id => id + "-cosmology");
   for (const world of compile({ ids }).worlds) {
     const geo = world.geography;
     const { hits } = diagram.buildScene(world.styles.parchment, geo, diagram.prepare(geo), world);

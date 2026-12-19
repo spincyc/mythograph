@@ -150,8 +150,13 @@ test("review audits timeline empty canvas, leader crossings, scale-break collisi
   assert.ok(pfFindings.some(f => f.kind === "Empty timeline canvas"), "flags empty resting canvas on Wave 1A pirate-freedom-timeline");
   assert.ok(!pfFindings.some(f => f.kind === "Broken ink plate" || f.kind === "Broken dynamic preset"));
   const wkFindings = review(wkTl);
-  assert.ok(wkFindings.some(f => f.kind === "Scale-break label collision"));
-  assert.ok(wkFindings.some(f => f.what.includes("[preset:")), "audits declared dynamic presets");
+  assert.deepEqual(wkFindings, [], "remediated wizard-knight-timeline has zero review findings");
+  const brokenBreak = structuredClone(wkTl);
+  brokenBreak.geography.events.find(e => e.id === "wk-muspel-fire").t = 50;
+  assert.ok(review(brokenBreak).some(f => f.kind === "Scale-break label collision"));
+  const brokenPreset = structuredClone(wkTl);
+  brokenPreset.geography.events.find(e => e.id === "wk-muspel-fire").t = 196;
+  assert.ok(review(brokenPreset).some(f => f.what.includes("[preset:")), "audits declared dynamic presets");
   const scFindings = review(scTl);
   assert.ok(scFindings.some(f => f.kind === "Crossing leader elbows"));
 });

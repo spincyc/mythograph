@@ -131,3 +131,47 @@ Real PNG inspection of all three Pass 1 sheets exposed visual and functional def
 - **Add `make browser-checks PYTHON=/usr/bin/python3` (with `PYTHONPATH="$REPO/.scratch/depth/python"`) to the Pass 2 gate list** — Python pins sit outside the node suite.
 - When retiring `wizard-knight-cosmology`, apply the exact Pass 1 pattern: generator emits new dirs → delete legacy dirs → `collection.json` `aliases` legacy → new → regen taxonomy/works/dates/v3/queue/guide/inventory → `rg tests/` every retired/new ID (node suite) **and** `grep tests/*.py` + `make browser-checks` (Python pins) → repair oracle files (thresholds, citations-inventory, comparisons frames + witnesses, theme-proofing sheets list).
 - Keep the 4-tier canon discipline (canonical / inferred ≥ 2 locators / disputed < 45 words / false-belief) and the PW chronology convention.
+
+## Pass 2 — *The Wizard Knight* (`wizard-knight`)
+
+### A. Before / After Metrics (Pass 2)
+
+| Sheet | Archetype | `dirBytes` / SVG `thumbBytes` | `depth` | `cite-check` | `review.js` |
+| --- | --- | --- | --- | --- | --- |
+| `wizard-knight-worlds` | `elevation` | `108,096 / 327,680` (33%) | `pass` | `0 errors, 0 warnings` | `0 must, 0 look` |
+| `wizard-knight-mythgarthr` | `land` | `13,916 / 49,152` (28%) | `pass` | `0 errors, 0 warnings` | `0 must, 0 look` |
+| `wizard-knight-genealogy` *(replaces `wizard-knight-cosmology`)* | `genealogy` | `59,694 / 98,304` (61%) | `pass` | `0 errors, 0 warnings` | `0 must, 0 look` |
+| `wizard-knight-timeline` | `timeline:warp` | `33,042 / 98,304` (34%) | `pass` | `0 errors, 0 warnings` | `0 must, 0 look` |
+
+- **Group citation audit:** `23 errors -> 0 errors, 0 warnings`; pruned `26` dead registry entries from `data/citations.json` (`3,158 -> 3,132`); registered 3 page-locked Google Books proofs (`6smQ9023eZcC` pp. 205, 231, 527) and Libris `Cavalerul` sample; reclassified omnibus intro (`thewizardknight/`) as `secondary`; single-blog (Duchy) share `2/5 = 40% <= 50%`.
+- **Generator:** `tools/generators/wizard-knight.js` emits all 4 sheets byte-deterministically across reruns (`Run 1 === Run 2`).
+- **Retirement & aliasing:** Deleted redundant `data/wizard-knight-cosmology/`; added `"wizard-knight-cosmology": "wizard-knight-genealogy"` in `data/collection.json`; updated `data/taxonomy.json`, `research/unification-v3/corpus-taxonomy.json`, `research/craft-v2/theme-proofing-20.json` (`64 -> 63` diagrams), `research/verification-v7/{speculative,register}`, `README.md`, `docs/chronology.md`, `docs/representations.md`, `docs/briefs/memory.md#wizard-knight`, `docs/briefs/queue.md`, and `tests/` (`wizard-knight.test.js` ports all 7 `selfCheck` mutations).
+
+### B. Hypothesis Verdict (Pass 2)
+
+- **H2 — Keep (with Pass 1 refinement).** `wizard-knight-worlds` replaced the 7 flat tier boxes and 61% micro-rect clutter with organic curved cloud/terrain/cavern contours (`tools/kit/{shapes,figures,buildings}`), dressed human-scale figures (`1.8–2.0`), `"Parka’s Presence"` archway (removing fabricated `"Parka’s Loom"`), and honest uncalibrated rate ticks (`108,096 / 327,680` bytes, `0/0` review).
+- **H3 — Keep (Zoom-1 structural backbone + Panel presets + Zoom-in detail).** Materializing all `102` dossier nodes + `Prince Smiler` (`103` nodes), `149` typed links, `6` household unions, `9` reading-gate eras, and `7` presets onto a 1400×960 resting atlas initially produced `55` card piercings and `740` crossings when all `149` edges were drawn at zoom 1. Solved cleanly by: (1) curating parent-above-child / spouse-adjacent 4-row ordering per band (`Lady Idnn` opposite `King Gilling` across the central gutter), (2) setting `minZoom: 1` for the ~38 within-band structural pedigree/identity ties + `6` unions and `minZoom: 1.6` for cross-band & narrative-encounter links, and (3) routing **all 149 edges** with a 6px-cleared orthogonal highway gutter router (`0` card piercings across all 149 edges in `platform.test.js`, `0/0` review at zoom 1, full external portal pills + multi-form expansion under `preset=names` / `crown`).
+- **H4 — Keep.** Moving `aelfrice-niflheim` onto Axis A (`Other Worlds`) across the central dilation membrane from `mythgarthr` (Axis B) let all 4 cross-world dilations (`dil-garsecg`, `dil-muspel`, `dil-2`, `dil-escan`) read as genuine opposing funnels, separated both Book 1 sea returns (`Western Trader` p. 205 & `Return from Muspel` p. 231), fixed Ch. 7 < Ch. 9 and Ch. 68 < Ch. 69, removed the U-turn chord, and fixed `"Descent into Aelfrice"` (with Escan, not Niflheim).
+- **H6 — Keep.** `0` errors / `0` warnings across all 4 sheets; Track B print citations cleanly replaced bare catalog links and over-cited blog posts.
+
+### C. Cold Review & Real-Pixel Visual Critique (Gemini 4 Neon, 2026-04-20)
+
+Real PNG inspection of full plates, mid-band crops, and desktop preset readers caught and fixed two classes of visual defects invisible to `review.js`:
+1. **`wizard-knight-worlds`:** Left-axis tick `"Mythgarthr · America · Dream"` ran across `"Minnesota Cabin"`, `"JOTUNLAND"` sat on Utgard Castle's towers, and the `Western Trader` ship overlapped Bluestone Island / Irringsmouth. Shortened axis ticks, shifted America cabin +24px right (`offset: [8, 16]`), slimmed `F.ship` to `scale: 1.05`, moved `"JOTUNLAND"` clear of the battlements, and labeled Elysion, Kulili's Deep, Setr's Fire-Cavern, and Threshold of the Most Low God.
+2. **`wizard-knight-timeline`:** Three redundant portal pill badges (`"Toug’s account"`, `"Return on Cloud"`, `"Changed Kingsdoom"`) stacked atop the dilation-band labels inside the central dilation membrane. Removed those redundant chord labels so all 4 funnels + `"Aelfrice → Mythgarthr"` read cleanly without pill overlap.
+
+- **Observed Visual Cold Critique Scores (post-fixup PNGs, 1–5):**
+  - *Cover-the-title:* **5/5** (organic seven-world vertical cutaway from Elysion sun to Niflheim threshold, clean Mythgarthr campaign coastline, two-Ables/letter-to-Ben family atlas, and opposing Skai/Sea-Aelf time-dilation funnels).
+  - *5-second clarity:* **4.8/5** (every band, funnel, and world layer reads immediately; `preset=names` panel mode expands `Sir Able` forms + external portals cleanly).
+  - *Zero jargon/padding:* **5/5** (zero flat tier boxes, zero PRNG islets, zero compass/scale fabrications, zero `"dossier"` prose).
+  - *Craft & space:* **4.8/5** (`0/0` review across all 4 sheets; `0` card piercings across all 149 genealogy edges; clean margins and cartouche placement).
+  - *Canon accuracy:* **5/5** (all 7 `selfCheck` mutations rejected; `cite-check` 0 errors; `lint-canon` 0 errors; 210/210 node tests incl. `canon-oracles`, `platform`, `review.test.js`, `wizard-knight.test.js` pass).
+  - **Mean Cold Critique: 4.9 / 5.**
+
+### Next-Pass Action Box (for Pass 3 — *Pirate Freedom*)
+
+- Follow `research/plans/wolfe-repeaking/03-pirate-freedom.md`: replace `pirate-freedom-forks` (`diagram:forks`) with `pirate-freedom-timeline` (`timeline:loop` / cycle-or-braid handling Chris's 1689–1963 bootstrap loop + Monastery confession frame + 1963 Havana return cleanly, fixing the Wave 1A `Empty timeline canvas`!), rebuild `pirate-freedom-caribbean` (`land`) cleanly (real coastlines, no bogus overlays, crisp Havana–Tortuga–San Juan–New Spain–Cuba campaign routes), and retire redundant sheets via `collection.json` alias if brief calls for it.
+- Keep **Pass 2's two new lessons** in mind:
+  1. Never leave redundant `ratioLabel` strings on `portal` chords that share an x-column with a `dilation-band` (they stack visually in the central membrane).
+  2. When fixing a Wave 1A broken baseline sheet that `tests/review.test.js` used as a negative fixture (e.g., `pirate-freedom-timeline`'s `Empty timeline canvas`), update `tests/review.test.js` to assert the live sheet is clean and test the rule against a mutated in-memory clone.
+- Remember to keep `data/citations.json` pruned of any dead unreferenced URLs (`tests/reader-fidelity.test.js:71`) and sync `research/verification-v2/live-comparisons.json` if any compared preset/calendar changes.

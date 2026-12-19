@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { isPrintCitation } = require("../tools/cite-check");
 
 const data = (id, file = "geography.json") => require("../data/" + id + "-timeline/" + file);
 const books = (id) => data(id, "map.json").books.map((f) => data(id, f));
@@ -12,7 +13,10 @@ test("Fantasy chronologies source each scene and keep routes, participants and b
     const vols = books(id);
     const titles = new Set(vols.map((b) => b.title));
     function sourced(item) {
-      assert.ok(item.refs?.length && item.refs.every((n) => g.sources[n]?.startsWith("https://")), id + " " + item.name);
+      assert.ok(
+        item.refs?.length && item.refs.every((n) => g.sources[n]?.startsWith("https://") || isPrintCitation(g.sources[n])),
+        id + " " + item.name,
+      );
     }
     sourced(g.chronology);
     for (const entry of [...g.events, ...g.links, ...g.sessions || [], ...g.spans]) {

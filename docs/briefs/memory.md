@@ -177,3 +177,35 @@ The blog reread carries at most three of the group’s secondary URLs; everythin
 - Letter 44 toggles between George printed and Bax argued, and the signature never changes.
 - The tree separates Old Nick from Nicholas and Winker from Emlyn, shows three pairs of twins, and marks the inference and the dispute as what they are.
 - `node tools/cite-check.js --group sorcerers-house` reports no errors, and depth, review, the tests and the browser parity check all pass.
+
+---
+
+<a id="wizard-knight"></a>
+## The Wizard Knight
+
+**Works** `the-knight`, `the-wizard` · **Sheet** `wizard-knight-worlds` redrawn · **Form** cutaway · **Order** B · **Size** L
+
+### The shared ground
+
+*The Wizard Knight* is two volumes — *The Knight* (69 chapters) and *The Wizard* (40 chapters) — cast as a long letter written by a boy from America named Able to his older brother Ben back at their Minnesota cabin. Every sheet of the group must agree on:
+
+**Seven realms, uncalibrated.** Seven stacked worlds: Elysion, Kleos, Skai, Mythgarthr, Aelfrice, Muspel, and Niflheim. Mythgarthr sits in the middle with America and Dream beside it on the middle plane. Time runs differently between worlds, but the text never supplies a fixed conversion table: Skai compares roughly twenty years above to days for Beel’s embassy below (*The Wizard*, p. 27), Garsecg’s realm costs three years in Mythgarthr (*The Knight*, p. 205), and Muspel costs a year at the Mountain of Fire (*The Knight*, p. 231). Never label the stack with invented multipliers or Greco-Gothic architecture (“Elysion Basilica”, “Parka’s Loom”, “Sky-Aqueduct”, “Bifrost Sky-Bridge”).
+
+**Two Ables, two brothers, and a letter.** Able writes to Ben from Mythgarthr without confirmation that the letter ever arrives. In Mythgarthr he professes brotherhood with Bold Berthold, whose own lost brother was also named Able. Preserve both brothers (Ben and Berthold), both Ables, and the late disclosure of Mag’s parenthood (`queen` gate) and disputed abduction (Grengarm per Mag vs. Garsecg per commentary).
+
+**Separate people, separate mountains.** Old Man Toug of Glennidam is not young Toug, Able’s companion at the Grotto of the Griffin and in the pursuit of Grengarm. Disira of Glennidam is not Queen Disiri of the Moss-Wood Aelf. Setr and Garsecg are one dragon whose identity is withheld until the `ascent` gate. Smiler is born of a dragon father and a human mother and changes sides at Ch. 38. The offshore island **Mountain of Fire** (Book 1, Ch. 29–31, Able and Pouk’s descent into Muspel) is distinct from inland **Burning Mountain** (Book 2, Ch. 36–37, Able and Escan’s march toward Greenflood).
+
+**Thortower and the Aelfrice descent.** In *The Wizard* Ch. 35, Able and Lord Escan descend from Thortower into Aelfrice (not Niflheim) and emerge back into a war-changed Kingsdoom. On Mythgarthr’s surface, their route breaks at Thortower for the lower worlds and reopens at Kingsdoom before Burning Mountain.
+
+### The four sheets
+
+1. **`wizard-knight-worlds` (vertical cutaway elevation).** Seven organic stacked realms — glacial Niflheim and root-clefts at the base, volcanic Muspel and dragon ridges above, Aelfrice’s root-hollows, Disiri’s green spring, Sea Aelf well, and submerged Glas beneath Mythgarthr’s slate-and-meadow horizon (with the Minnesota cabin on the left threshold and Dream’s pale mist on the right), rising through cloud-stair Skai (Valfather’s hall, Griffin flight, Alvit’s catch) and golden-cloud Kleos (Michael’s court, Parka’s presence) to Elysion’s quiet luminous crown. Dressed figures at human scale, zero flat tier boxes, zero invented architecture, and explicit uncalibrated-rate notes.
+2. **`wizard-knight-mythgarthr` (clean land map).** Mainland Mythgarthr, Bluestone Island, the Isle of Glas, and the offshore Island Mountain of Fire — stripping the 15 unattested PRNG islets, all zoom-invisible town blocks, the compass rose, the schematic scale bar, and the erroneous “Osterland” city dot (Osterland is an eastern region label, not a town). Marks Mountain of Fire separately from inland Burning Mountain and breaks Able’s and Escan’s descent at Thortower before reopening at Kingsdoom.
+3. **`wizard-knight-genealogy` (retiring `wizard-knight-cosmology` via alias).** Materializes `research/companions-v3/lineages/wizard-knight-genealogy.json`: 103 nodes (all 102 dossier nodes plus Prince Smiler), 149 typed links, 6 household unions, 6 bands (`brothers`, `village`, `crown`, `envoys`, `service`, `aelf`), 9 reading-gate eras (`letter` through `end`), and 7 presets (`names`, `homes`, `crown`, `embassy`, `service`, `powers`, `descent`), plus Smiler’s Ch. 38 recruitment and allegiance shift in the notes and witnesses. Retires the redundant `wizard-knight-cosmology` astrolabe-and-table sheet via `collection.json` alias.
+4. **`wizard-knight-timeline` (`timeline:warp` dual-clock dilation chart).** Balances Axis A (Other Worlds: Skai & Kleos, Earth & Dream, and Aelfrice & Muspel) against Axis B (Mythgarthr) so all three cross-world dilations (Garsecg 3 yrs, Muspel 1 yr, Skai ~20 yrs vs. days) plus Escan’s Aelfrice descent cross the central dilation membrane. Fixes the two inverted sequences (Ch. 7 `wk-disiri-gift` before Ch. 9 `wk-eterne-pledge`; Ch. 68 `wk-well-eterne` before Ch. 69 `wk-grengarm`), separates the two Book 1 sea returns (*Western Trader* Ch. 28 and Muspel return Ch. 31 before Sheerwall), removes the U-turn portal on the Letter to Ben, relabels `wk-niflheim` honestly as Able and Escan’s Aelfrice descent, and clears all scale-break label collisions.
+
+### Sources and traps
+
+- Cite the printed Tor Books editions (*The Knight*, 2004; *The Wizard*, 2004) chapter by chapter, the four page-locked Google Books proofs (`6smQ9023eZcC` pp. 205, 231, 527; `eqJNGDbj6fAC` p. 27), the Libris Romanian sample (`Cavalerul`), Yves Meynard’s Tor omnibus introduction excerpt (`secondary`), and the Macmillan Chapter 1 excerpt strictly for Chapter 1. Never cite bare Google Books catalog URLs, storefronts (`siriusfiction.com`), publisher product pages for late chapters, or >50% of non-primary URLs from one personal blog.
+- Never collapse Old Man Toug into young Toug, Disira into Queen Disiri, or Island Mountain of Fire into inland Burning Mountain.
+- Never invent numerical time-dilation multipliers or confirm delivery of the Letter to Ben.

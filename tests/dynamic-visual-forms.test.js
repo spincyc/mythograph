@@ -207,8 +207,8 @@ test("timeline hit-testing resolves every timeline’s event markers and labels 
   assert.ok(total >= 2500, `expected >= 2500 timeline events tested, got ${total}`);
 });
 
-test("all 26 genealogies support dynamic panel reflow, lineage cones, era rails, lenses, and SVG/Canvas2D parity", () => {
-  assert.equal(GENEALOGY_IDS.length, 26);
+test("all 27 genealogies support dynamic panel reflow, lineage cones, era rails, lenses, and SVG/Canvas2D parity", () => {
+  assert.equal(GENEALOGY_IDS.length, 27);
   const { worlds } = compile({ ids: GENEALOGY_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
 
@@ -248,8 +248,8 @@ test("all 26 genealogies support dynamic panel reflow, lineage cones, era rails,
   assert.ok(dissolve.nodes.some((n) => n._dissolved), "Dark dissolve-the-knot must dissolve erased knot nodes");
 });
 
-test("all 64 analytical diagrams across all 14 archetypes expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
-  assert.equal(DIAGRAM_IDS.length, 64);
+test("all 63 analytical diagrams across all 14 archetypes expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
+  assert.equal(DIAGRAM_IDS.length, 63);
   const { worlds } = compile({ ids: DIAGRAM_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
   const archCounts = {};

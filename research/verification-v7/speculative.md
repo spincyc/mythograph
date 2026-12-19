@@ -812,7 +812,7 @@ The chapter reread puts Pouk aboard when Able learns Kerl has spent his gold pro
 - [Gene Wolfe, The Knight, p. 205, Pouk on duty (Google Books preview)](https://books.google.com/books?id=6smQ9023eZcC&pg=PA205&vq=Kerl) · text
 - [Gene Wolfe, The Knight, p. 231, Kerl recalls his search at the Round Tower (Google Books preview)](https://books.google.com/books?id=6smQ9023eZcC&pg=PA231&vq=Kerl) · text
 
-**Atlas edits** · [wizard-knight-cosmology/geography.json](../../data/wizard-knight-cosmology/geography.json) · [wizard-knight-timeline/geography.json](../../data/wizard-knight-timeline/geography.json)
+**Atlas edits** · [wizard-knight-genealogy/geography.json](../../data/wizard-knight-genealogy/geography.json) · [wizard-knight-timeline/geography.json](../../data/wizard-knight-timeline/geography.json)
 
 <a id="wizard-knight-2"></a>
 ### 2. The Knight, chapters 68–69, the grotto and the pursuit
