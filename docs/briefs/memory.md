@@ -290,3 +290,61 @@ Three coordinated sheets carry the novel cleanly while retiring the padded six-c
 - All three sheets (`pirate-freedom`, `pirate-freedom-genealogy`, `pirate-freedom-timeline`) render cleanly in parchment and ink with zero `review.js` findings, zero card piercings, and byte-identical generator idempotence.
 - `pirate-freedom-forks` is retired cleanly via `data/collection.json` alias to `pirate-freedom-timeline`.
 - `node tools/cite-check.js --group pirate-freedom`, `node tools/lint-canon.js`, `node tools/depth.js --check`, `tests/briefs.test.js`, and `tests/pirate-freedom.test.js` all pass with zero errors.
+
+---
+
+<a id="solar-cycle"></a>
+## The Solar Cycle
+
+**Works** `the-shadow-of-the-torturer`, `the-claw-of-the-conciliator`, `the-sword-of-the-lictor`, `the-citadel-of-the-autarch`, `the-urth-of-the-new-sun`, `nightside-the-long-sun`, `lake-of-the-long-sun`, `calde-of-the-long-sun`, `exodus-from-the-long-sun`, `on-blues-waters`, `in-greens-jungles`, `return-to-the-whorl` · **Sheet** `solar-whorl` redrawn · **Form** cutaway · **Order** B · **Size** L
+
+### The picture
+
+*The Solar Cycle* spans twelve volumes across three linked worlds and three distinct narrative hands: Severian’s brown-book memoir across dying Urth and flooded Ushas (*The Book of the New Sun* and *The Urth of the New Sun*), Horn and Nettle’s chronicle of Patera Silk inside Typhon’s cylindrical generation starship (*The Book of the Long Sun*), and Silkhorn’s retrospective Blanko scroll across the twin worlds of Blue and Green and back to the darkening Whorl (*The Book of the Short Sun*). Six coordinated sheets carry the twelve books without duplicating one another: three spatial plates (`urth`, `solar-whorl`, `solar-blue-green`) and three analytical plates (`solar-cycle-genealogy`, `solar-cycle-timeline`, `solar-cycle-epistemic`).
+
+### Composition
+
+- **`urth` (`map`).** Continental map of the Commonwealth, Nessus, and the northern frontier preserving the Citadel zoom hierarchy (`Citadel` visible at overview; `House Azure`, `Ultan’s library`, and `Hall of Justice` emerging on zoom), corrected factual notes (the Inn of Lost Loves is a common-room inn outside the Botanic Gardens, never a treetop platform; the avern is a blade-leaved plant, never blossoms), Botanic Gardens-to-Lake of Birds reading sequence (`#171`), Saltus whetstone assigned to both Severian and the Green Man (`#172`), Casdoe’s house distinguished from the mountain cairn (`#173`), Last House stair-climbing time-travel note (`#174`), and an explicit break leaving Juturna’s water passage between House Absolute and the drowned Citadel untraced (`#175`).
+- **`solar-whorl` (`cutaway`).** World-native architectural cutaway of the O’Neill cylinder rebuilt from `tools/kit/` curved profiles, dressed figures at human scale (`1.2–1.6`), and layered architectural silhouettes (replacing 668 micro-primitive rectangles): longitudinal cylinder cutaway with glowing Long Sun plasma tube, shade bar, inverted Skylands, Mountains That Look at Mountains, Viron Gate, Lake Limna with **Sphigx’s Shrine** (`#177`) and shared **Limna West Shore Cavern Quay** (`#178`), Trivigaunte, Mainframe, and Lander Bays / Exit Windows carrying **Quetzal’s Last Advice** distinguishing Horn’s Blue landing from Auk’s Green departure (`#179`), paired with the Viron hillside & sub-hull cutaway (Orilla, Sun Street Manteion with Oreb’s recovery `#176`, Orchid’s House, Blood’s Villa, Grand Manteion, Ayuntamiento, Caldé’s Palace, Viron Tunnels, Coldsleep Vaults, Exterior Airlock) and transverse end-cap key. Real chapter locators replace all 52 `"Stop N"` placeholders, and Blood’s death moves to its canonical volume (*Caldé of the Long Sun*, never *Lake*).
+- **`solar-blue-green` (`map`).** Twin-world maritime atlas of Blue (New Viron, Lizard, `Mucor's Rock`, The Weed Island, The Pit, Shadelow, Blanko, Soldo, Dorp, Gaon, Han, Pajarocu) and Green (The Landing, City of the Inhumi, Sinew’s Village, The Tower by the Cliffs), stripping the 13 invented unnamed PRNG skerries, smoothing the two orbital moonlets, removing 77 zoom-only rectangular blocks, pinning Blanko while `"The Journeys in Sleep"` lights Green and names the Red Sun Whorl without drawing a lander (`#181`), and tracing Jahlee’s and Silkhorn’s yawl via `Mucor's Rock` to `Lizard` where the narrator hand changes (`#182`).
+- **`solar-cycle-genealogy` (`family tree`).** Three world bands (`urth`, `whorl`, `blue-green`) across 47 nodes (adding **First Severian**, **Piaton**, **Maytera Mint**, **Auk**, **Patera Quetzal**, and **Fava** alongside all 41 existing IDs) with distinct Wolfean transmission mechanisms (`parent`/`adoptive`, `clone` for Typhon/Pas → Patera Silk, `memory-transfer` for Thecla’s alzabo meal at Vodalus’s camp and Autarchic succession, `possession` labeled `"riding"` for Mainframe gods including Echidna → Maytera Mint and Scylla → Oreb, `composite` for Maytera Rose → Maytera Marble and Silkhorn, and `blood-imprint` for Sinew → Jahlee plus separate biological `parent` Jahlee → Krait, never skipping Jahlee), annotations, capsules, zero card piercings, and signed-path rank consistency.
+- **`solar-cycle-timeline` (`timeline:cycle`).** Four tracks (`urth-ushas`, `corridors-yesod`, `the-whorl`, `blue-green`) across 58 events (adding `sc-oreb-found` for Oreb’s Sun Street discovery `#176`) with corrected inter-era ordering so the Whorl’s 300-year voyage and Long Sun revolt run prior to / overlapping Severian’s era and Ushas’s flood (never after Ushas), explicit `//` scale-breaks with zero label collisions and zero crossing leader elbows, **`retrograde`** links for backwards-living Hierodules (Barbatus, Famulimus, Ossipago) and the Green Man, isolated disputed-death badge on `sc-horn-pit` (`#180`), and unique per-visit volume tour notes across all twelve books (`vol-01..12-*.json`).
+- **`solar-cycle-epistemic` (`board`, refocused from `diagram:epistemic`).** World-native v2 `diagram:board` mapping **The Twelve Books · Voices, Manuscripts & Contested Readings** across Severian’s brown book and `"G.W."` translator frame, Horn and Nettle’s *Book of Silk*, and Silkhorn’s Blanko scroll completed by Hoof, Hide, and Nettle, with zero duplication of `solar-cycle-genealogy` and interactive hypothesis toggles (`Blue’s Mother = Scylla` explicitly marked **disputed**, First vs. Second Severian loop, Silkhorn fusion, and Horn’s Island Pit death).
+
+### What must be on it
+
+- All twelve volumes cited cleanly with Track B print citations (`Gene Wolfe, <Title> (Tor, <Year>), ch. X`), verified page-locked Google Books proofs (`whetstone`, `Orpine`, `Mamelta`, `Gulo`, `Alambrera`, `Krait`), and diverse secondary scholarship (`ultan.org.uk`, `rereadingwolfe.podbean.com`, `propagule.co`, `reactormag.com`, `gwern.net`, `ansible.uk`, `worldswithoutend.com/novel.asp?ID=697`, with `mbc1955.wordpress.com` kept strictly below 50% of non-primary URLs).
+- Factual repairs across every plate: Inn of Lost Loves is never a treetop inn; the avern is a blade-leaved plant, never blossoms; Thecla’s alzabo meal occurs at **Vodalus’s camp**, never House Absolute; Blood dies in ***Caldé of the Long Sun***, never *Lake*; Maytera Rose (human bio), Maytera Mint (human bio, General Mint), and Maytera Marble (chem) are always three separate women.
+- All twelve `docs/readings/memory.md` refinements (`#171–#182`): Botanic Gardens → Lake of Birds inset sequence, Saltus whetstone for Severian + Green Man, Casdoe’s house vs. mountain cairn, Last House stair-climbing time travel, Juturna’s untraced water gap, Oreb’s Sun Street discovery, Sphigx’s shrine & Limna floor opening, shared Limna boat crossing to cavern quay, Quetzal’s Last Advice, Island Pit’s isolated death dispute, Blanko sleep journeys without a lander, and Jahlee’s yawl via `Mucor's Rock` to `Lizard` with separate blood-imprint and biological motherhood links.
+
+### Words
+
+- `urth`: “Urth”, preserving the Commonwealth and Nessus hierarchy and explicit water break on Juturna’s path.
+- `solar-whorl`: “The Whorl”, subtitle “Long Sun Cylinder & Viron Hillside Cutaway · Gene Wolfe”, real volume and chapter locators throughout.
+- `solar-blue-green`: “Blue & Green”, keeping exact ASCII `Mucor's Rock`, blank sea around Lizard/Shadelow/Main free of invented skerries, and Red Sun Whorl margin note for *The Journeys in Sleep*.
+- `solar-cycle-genealogy`: “The Solar Cycle · Kin, Clones, Riding & Blood”, key label `riding` for `possession`.
+- `solar-cycle-timeline`: “The Solar Cycle · Twelve Books Across Uncalibrated Ages”, explicit uncalibrated inter-era note and `retrograde` markers for Hierodules and the Green Man.
+- `solar-cycle-epistemic`: “The Twelve Books · Voices, Manuscripts & Contested Readings”, marking `Blue’s Mother = Scylla` as **disputed**.
+
+### Sources
+
+| Source | Use it for |
+| --- | --- |
+| Gene Wolfe, *The Book of the New Sun* & *The Urth of the New Sun* (Tor / Gollancz, 1980–1987), ch. 1–50 | Volumes 1–5 routes, Botanic Gardens, Saltus whetstone, Vodalus’s camp, Casdoe, Last House, Juturna |
+| Gene Wolfe, *The Book of the Long Sun* (Tor, 1993–1996), ch. 1–18 | Volumes 6–9 Viron, Sphigx’s shrine, Limna cavern quay, Blood’s death in *Caldé*, Exodus |
+| Gene Wolfe, *The Book of the Short Sun* (Tor, 1999–2001), ch. 1–24 | Volumes 10–12 Blue, Green, Blanko sleep journeys, `Mucor's Rock`, Lizard narrator handoff |
+| Google Books page-locked proofs (`_6MzFv1QbooC&pg=PT351`, `-5Vyy-z-DZYC&pg=PA312/PA460`, `DstcSVhSyRAC&pg=PA46/PA80`, `-UXZtQzOmdsC&pg=PA8/PA316`) | Verified primary page locks (`whetstone`, `Orpine`, `Mamelta`, `Gulo`, `Alambrera`, `Krait`) |
+| Worlds Without End Ch. 1 excerpt (`ID=697`), *ReReading Wolfe*, *Ultan’s Library*, *Propagule*, *Reactor*, *Gwern*, *Ansible*, and *Martin Crookall* (`<50%`) | Verified excerpt and diverse secondary critical commentary |
+| `docs/readings/memory.md` (`#171–#182`) | Verified reading checks across all twelve volumes |
+
+### Traps
+
+- Never place the Whorl’s 300-year voyage after Ushas’s flood on the timeline; Typhon launched the Whorl long before Severian’s birth and its revolt runs prior to or overlapping Severian’s era / Ushas’s flood without a fixed clock.
+- Never place Blood’s death in *Lake of the Long Sun* (he dies in *Caldé*), never place Thecla’s alzabo meal at House Absolute (it happens at Vodalus’s camp), never call the Inn of Lost Loves a treetop inn, and never call the avern’s lethal blades “blossoms”.
+- Never merge Maytera Rose, Maytera Mint, and Maytera Marble, never skip Jahlee between Sinew and Krait (`Sinew -blood-imprint-> Jahlee` + `Jahlee -parent-> Krait`), and never present `Blue’s Mother = Scylla` as settled canon.
+- Never ship `"Stop 1".."Stop 12"` locators, PRNG skerries, zoom-only rectangular blocks, micro-primitive rectangle stuffing on `solar-whorl`, storefront URLs (`siriusfiction.com`), bare Macmillan blurbs, or bare Google Books catalog URLs.
+
+### Done when
+
+- All six sheets (`urth`, `solar-whorl`, `solar-blue-green`, `solar-cycle-genealogy`, `solar-cycle-timeline`, `solar-cycle-epistemic`) build deterministically from `tools/generators/solar-cycle.js`, render cleanly in parchment and ink, and pass visual inspection.
+- `node tools/cite-check.js --group solar-cycle`, `node tools/lint-canon.js`, `node tools/depth.js --check`, `node tools/review.js` (zero blocking/severe findings; zero scale-break collisions or crossing leader elbows on `solar-cycle-timeline`), `tests/solar-cycle.test.js`, `tests/briefs.test.js`, and `tests/browser_parity.py` all pass.

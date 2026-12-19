@@ -1571,7 +1571,7 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
     "malazan-chain-flow",
     "malazan-cosmology",
     "second-apocalypse-cosmology",
-    "solar-cycle-epistemic",
+    "earthsea-epistemic",
     "piranesi-epistemic",
     "inherent-vice-board",
     "first-law-board",

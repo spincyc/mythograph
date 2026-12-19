@@ -2,7 +2,7 @@
 
 # The queue
 
-123 sheets to draw or finish, for 694 works. Take them from the top. Read [how to draw a work](README.md) and [the forms](forms.md) first.
+124 sheets to draw or finish, for 694 works. Take them from the top. Read [how to draw a work](README.md) and [the forms](forms.md) first.
 
 ## Draw first (96)
 
@@ -105,7 +105,7 @@
 | [Moll Flanders](travel.md#moll-flanders) | Voyages & wagers | `moll-flanders` new | board | L | 1 |
 | [Pedro Páramo](travel.md#pedro-paramo) | Voyages & wagers | `comala` new | cutaway | L | 1 |
 
-## Draw next (26)
+## Draw next (27)
 
 | Work | Shelf | Sheet | Form | Size | Works |
 | --- | --- | --- | --- | --- | ---: |
@@ -126,6 +126,7 @@
 | [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house-genealogy` new | family tree | M | 1 |
 | [The Wizard Knight](memory.md#wizard-knight) | Memory & identity | `wizard-knight-worlds` redrawn | cutaway | L | 2 |
 | [Pirate Freedom](memory.md#pirate-freedom) | Memory & identity | `pirate-freedom` redrawn | map | M | 1 |
+| [The Solar Cycle](memory.md#solar-cycle) | Memory & identity | `solar-whorl` redrawn | cutaway | L | 12 |
 | [The Chronicles of Narnia](pilgrims.md#narnia) | Sprawl, Narnia & pilgrims | `narnia` repair | map | M | 7 |
 | [The Golden Ass](poetry.md#golden-ass) | Poetry & storytelling | `golden-ass` new | board | M | 1 |
 | [Kojiki](sacred.md#kojiki) | Sacred texts & performances | `kojiki-genealogy` new | family tree | M | 1 |
@@ -319,18 +320,18 @@
 | The Wizard | [The Wizard Knight](memory.md#wizard-knight) |
 | The Sorcerer's House | [The Sorcerer’s House](memory.md#sorcerers-house) |
 | Piranesi | missing |
-| The Shadow of the Torturer | missing |
-| The Claw of the Conciliator | missing |
-| The Sword of the Lictor | missing |
-| The Citadel of the Autarch | missing |
-| The Urth of the New Sun | missing |
-| Nightside the Long Sun | missing |
-| Lake of the Long Sun | missing |
-| Caldé of the Long Sun | missing |
-| Exodus from the Long Sun | missing |
-| On Blue's Waters | missing |
-| In Green's Jungles | missing |
-| Return to the Whorl | missing |
+| The Shadow of the Torturer | [The Solar Cycle](memory.md#solar-cycle) |
+| The Claw of the Conciliator | [The Solar Cycle](memory.md#solar-cycle) |
+| The Sword of the Lictor | [The Solar Cycle](memory.md#solar-cycle) |
+| The Citadel of the Autarch | [The Solar Cycle](memory.md#solar-cycle) |
+| The Urth of the New Sun | [The Solar Cycle](memory.md#solar-cycle) |
+| Nightside the Long Sun | [The Solar Cycle](memory.md#solar-cycle) |
+| Lake of the Long Sun | [The Solar Cycle](memory.md#solar-cycle) |
+| Caldé of the Long Sun | [The Solar Cycle](memory.md#solar-cycle) |
+| Exodus from the Long Sun | [The Solar Cycle](memory.md#solar-cycle) |
+| On Blue's Waters | [The Solar Cycle](memory.md#solar-cycle) |
+| In Green's Jungles | [The Solar Cycle](memory.md#solar-cycle) |
+| Return to the Whorl | [The Solar Cycle](memory.md#solar-cycle) |
 | Hyperion | missing |
 | The Fall of Hyperion | missing |
 | Endymion | missing |

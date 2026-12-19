@@ -389,6 +389,7 @@ const destinations = {
   "calendar/9": { step: 930 },
   "houses/4": { state: { lens: "departures" } },
   "selves/7": { date: "Parallel to events on Rakis", eventLocator: "Heretics of Dune · Refuge in the no-globe" },
+  "archive/3": { state: { lens: "new-sun", focusId: "ms-severian" } },
 };
 
 // A valid link can still be the wrong witness. Keep the resolved target
@@ -716,6 +717,9 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
     "md-01.json#/routes/1/stops/10": "md-01.json#/routes/1/stops/7",
     // Flicker now sets out from Reliant City, so the trail is his second stop.
     "tale-04.json#/routes/0/stops/0": "tale-04.json#/routes/0/stops/1",
+    // Lake of the Long Sun (#177): Silk and Oreb exit Viron Gate before Limna, Sphigx's Shrine, and the Viron Tunnels.
+    "books/long-02.json#/routes/0/stops/6": "books/long-02.json#/routes/0/stops/3",
+    "books/long-02.json#/routes/1/stops/5": "books/long-02.json#/routes/1/stops/1",
   };
   const places = rules.filter(r => r.kind === "must_be_co_located" && r.register === "places.json");
   assert.equal(places.length, 74);

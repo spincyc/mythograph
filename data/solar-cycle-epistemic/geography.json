@@ -1,1195 +1,1358 @@
 {
   "chart": "diagram",
-  "archetype": "epistemic",
+  "archetype": "board",
+  "brief": "docs/briefs/memory.md#solar-cycle",
   "preferDark": false,
-  "kicker": "MYTHOGRAPH · EPISTEMIC ARCHITECTURE · GENE WOLFE",
-  "subtitle": "Alzabo Gestalts, Mainframe Riding, and Silkhorn",
-  "edition": "URTH · WHORL · BLUE & GREEN",
+  "kicker": "THE SOLAR CYCLE · TWELVE-BOOK MANUSCRIPTS",
+  "subtitle": "Voices, manuscripts, translator frames & contested readings",
+  "edition": "World-Native Board v2",
+  "cartouche": [
+    700,
+    112
+  ],
   "sources": [
-    "https://www.siriusfiction.com/lexicon.html",
-    "https://sf-encyclopedia.com/entry/wolfe_gene",
-    "https://us.macmillan.com/books/9781429966276/shadowclaw/",
-    "https://us.macmillan.com/books/9781250781246/swordcitadel/",
-    "https://wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheBookOfTheLongSun",
-    "https://us.macmillan.com/books/9780312872571/onblueswaters/",
-    "https://us.macmillan.com/books/9780312873646/returntothewhorl",
-    "https://www.isfdb.org/cgi-bin/ea.cgi?171",
-    "https://fakegeekboy.wordpress.com/2024/03/18/gene-wolfes-solar-cycle-part-3-a-short-sun-coming-full-circle/",
+    "Gene Wolfe, Shadow & Claw (Tor Orb, 1994), Books 1–2 of The Book of the New Sun",
+    "Gene Wolfe, Sword & Citadel (Tor Orb, 1994), Books 3–4 of The Book of the New Sun",
+    "Gene Wolfe, The Urth of the New Sun (Tor / Gollancz, 1987), chs. 1–50",
+    "Gene Wolfe, Litany of the Long Sun (GuildAmerica / Tor Orb, 1994), Books 1–2 of The Book of the Long Sun",
+    "Gene Wolfe, Epiphany of the Long Sun (Tor Orb, 1997), Books 3–4 of The Book of the Long Sun",
+    "Gene Wolfe, On Blue’s Waters (Tor, 1999), chs. 1–23",
+    "Gene Wolfe, In Green’s Jungles (Tor, 2000), chs. 1–21",
+    "Gene Wolfe, Return to the Whorl (Tor, 2001), chs. 1–24",
+    "https://books.google.com/books?id=_6MzFv1QbooC&pg=PT351&vq=whetstone",
+    "https://books.google.com/books?id=-5Vyy-z-DZYC&pg=PA312&vq=Orpine",
+    "https://books.google.com/books?id=DstcSVhSyRAC&pg=PA46&vq=Gulo",
+    "https://books.google.com/books?id=-UXZtQzOmdsC&pg=PA316&vq=Krait",
+    "https://www.worldswithoutend.com/novel.asp?ID=697",
+    "https://ultan.org.uk/review-botns/",
+    "https://ultan.org.uk/five-steps-towards-briah/",
+    "https://ultan.org.uk/the-reader-as-augur/",
+    "https://gwern.net/doc/fiction/gene-wolfe/2008-beiting.pdf#page=14",
+    "https://thebookofsilk.blogspot.com/2010/09/encyclopedia-of-long-sun-m-r.html",
     "https://www.propagule.co/musings-motes/babbies-horn-s",
-    "https://mbc1955.wordpress.com/2018/09/05/a-lycanthrope-in-wolfs-clothing-gene-wolfes-return-to-the-whorl/"
+    "https://fakegeekboy.wordpress.com/2024/03/18/gene-wolfes-solar-cycle-part-3-a-short-sun-coming-full-circle/"
   ],
-  "note": "Maps cognitive containment across Urth (Severian’s alzabo gestalt), The Whorl (Typhon/Pas Mainframe pantheon riding mortal vessels), and Blue & Green (Silkhorn’s Neighbor-mediated fusion vs. Inhumi blood-imprinting), indexed to a three-tier Wolfean confidence scale.",
-  "stops": [
+  "note": "Narrators, manuscripts, and framing voices across all twelve Solar Cycle books, without repeating the genealogy tree: Severian’s Brown Book and “G.W.” translator frame (Vols. 1–5), Horn and Nettle’s third-person Book of Silk (Vols. 6–9), and Silkhorn’s retrospective Blanko Scroll finished on Lizard by Hoof, Hide, and Nettle (Vols. 10–12). Four hypothesis toggles isolate contested readings—including Blue’s Mother = Scylla (marked DISPUTED), the First Severian loop, Silkhorn’s double voice, and Horn’s Island Pit death—alongside settled scenes from the books.",
+  "hypotheses": [
     {
-      "name": "Severian (Alzabo Gestalt)",
-      "at": [
-        227,
-        308
-      ],
-      "major": true,
-      "note": "Biological outer hull containing Thecla and the Old Autarch’s hive of ~1,000 prior Autarchs."
+      "id": "mother-scylla",
+      "label": "Suppose Blue’s Mother = Scylla",
+      "default": false,
+      "note": "Explicitly DISPUTED critical reading equating Blue’s pelagic Mother with Mainframe goddess Scylla; never treated as settled fact."
     },
     {
-      "name": "Thecla",
-      "at": [
-        146,
-        350
-      ],
-      "major": true,
-      "note": "Exultant Chatelaine ingested via alzabo analeptic meal; emotionally dominant interior voice inside Severian."
+      "id": "first-severian",
+      "label": "Highlight First Severian loop",
+      "default": false,
+      "note": "Highlights the inferred prior-loop Autarch who ruled without Yesod or the New Sun, echoing beneath Severian’s Brown Book."
     },
     {
-      "name": "The Old Autarch & Ymar Legion",
-      "at": [
-        303,
-        355
-      ],
-      "major": true,
-      "note": "Concentric alzabo hive of ~1,000 prior Autarchs founded by Ymar after Typhon’s fall."
+      "id": "silkhorn-identity",
+      "label": "Compare Silkhorn voices",
+      "default": false,
+      "note": "Highlights the two competing readings of Silkhorn’s double voice: Neighbor-mediated memory fusion vs. Silk adopting Horn’s grief."
     },
     {
-      "name": "Apu-Punchau",
-      "at": [
-        116,
-        484
-      ],
-      "note": "Past-era temporal eidolon of Severian (‘Head of Day’) at the Stone Town."
-    },
-    {
-      "name": "The New Sun",
-      "at": [
-        227,
-        484
-      ],
-      "note": "Post-Yesod resurrection of Severian returning via Tzadkiel’s ship to birth Ushas."
-    },
-    {
-      "name": "Dorcas & Ouen",
-      "at": [
-        341,
-        484
-      ],
-      "note": "Severian’s hidden paternal grandmother (raised as amnesiac lover) and father (waiter at the Inn of Lost Loves)."
-    },
-    {
-      "name": "Typhon / Pas Mainframe",
-      "at": [
-        603,
-        292
-      ],
-      "major": true,
-      "note": "Two-headed Monarch of Urth digitized into Mainframe as Pas, Patriarch of The Nine."
-    },
-    {
-      "name": "Echidna",
-      "at": [
-        483,
-        328
-      ],
-      "note": "Uploaded matriarch of The Nine who led the Mainframe coup and rides Maytera Rose/Mint."
-    },
-    {
-      "name": "Scylla",
-      "at": [
-        603,
-        363
-      ],
-      "note": "Patron goddess of Viron (Cilinia), rides Chenille; fragmented godhead widely inferred as Blue’s Mother."
-    },
-    {
-      "name": "Kypris",
-      "at": [
-        722,
-        328
-      ],
-      "note": "Goddess of love allied with Pas; rides Chenille and inferred as earthly conduit through Hyacinth."
-    },
-    {
-      "name": "Patera Silk",
-      "at": [
-        735,
-        480
-      ],
-      "major": true,
-      "note": "Augur and Calde of Viron; strongly inferred cold-storage Embryo Vault clone or genetic son of Typhon/Pas."
-    },
-    {
-      "name": "Silkhorn (Patera Silk’s Body)",
-      "at": [
-        286,
-        709
-      ],
-      "major": true,
-      "note": "The Rajan of Gaon speaks as Horn but has Silk’s body. How their identities coexist remains disputed."
-    },
-    {
-      "name": "Horn’s Soul & Voice",
-      "at": [
-        286,
-        746
-      ],
-      "major": true,
-      "note": "Krait helps Horn out of the pit on Blue. The mortal wound and the Neighbor’s offer come later on Green."
-    },
-    {
-      "name": "Krait (Inhumu)",
-      "at": [
-        621,
-        662
-      ],
-      "note": "Krait helps Horn at the pit on Blue and dies on Green. Jahlee traces her son’s human traits to the blood she took from Sinew."
-    },
-    {
-      "name": "Jahlee (Inhuma)",
-      "at": [
-        621,
-        729
-      ],
-      "note": "Jahlee tells Nettle how feeding on the infant Sinew shaped Krait. She dies on Lizard Island after attacking Nettle."
-    },
-    {
-      "name": "Babbie (Hus)",
-      "at": [
-        621,
-        797
-      ],
-      "note": "Loyal tusked hus of Blue bound empathetically to Silkhorn across Neighbor astral dream-walks."
+      "id": "horn-pit-death",
+      "label": "Suppose Horn died in the pit",
+      "default": false,
+      "note": "Highlights Seawrack’s disputed belief that Horn died and revived in Blue’s Island Pit, kept distinct from his fatal wound on Green."
     }
   ],
-  "spec": {
-    "title": "The Solar Cycle · Epistemic & Consciousness Map",
-    "fieldTitle": "CONSCIOUSNESS CONTAINMENT & NESTED SELVES",
-    "fieldSubtitle": "Who lives inside whom across Urth, The Whorl & Blue/Green",
-    "ledgerTitle": "WOLFEAN CONFIDENCE SCALE",
-    "footerLeft": "Sources: Gene Wolfe, New Sun (1980–83), Urth (1987), Long Sun (1993–96), Short Sun (1999–2001); Andre-Driussi, Lexicon Urthus & Gate of Horn.",
-    "footerRight": "MYTHOGRAPH · EPISTEMIC DIAGRAM · PLATE I",
-    "zones": [
-      {
-        "id": "z-urth",
-        "label": "I · URTH",
-        "sublabel": "Alzabo Biological Gestalt",
-        "x": 0.008,
-        "y": 0.01,
-        "w": 0.486,
-        "h": 0.532,
-        "tint": "#9c2f24"
-      },
-      {
-        "id": "z-whorl",
-        "label": "II · THE WHORL",
-        "sublabel": "Mainframe Digital Pantheon",
-        "x": 0.506,
-        "y": 0.01,
-        "w": 0.486,
-        "h": 0.532,
-        "tint": "#8e5f14"
-      },
-      {
-        "id": "z-bg",
-        "label": "III · BLUE & GREEN",
-        "sublabel": "Silkhorn Fusion & Inhumi Blood-Imprinting",
-        "x": 0.008,
-        "y": 0.556,
-        "w": 0.984,
-        "h": 0.434,
-        "tint": "#1e6357"
-      }
-    ],
-    "containers": [
-      {
-        "id": "severian-hull",
-        "label": "SEVERIAN",
-        "sublabel": "Outer Biological Hull · Selective Recall",
-        "shape": "ellipse",
-        "cx": 0.254,
-        "cy": 0.242,
-        "rx": 0.22,
-        "ry": 0.18,
-        "depth": 0,
-        "tint": "#9c2f24",
-        "strokeStyle": "double",
-        "labelPos": "top",
-        "badge": "URTH",
-        "ref": 1,
-        "note": "Torturer apprentice, Autarch, and Bringer of the New Sun. Claims eidetic memory while selectively omitting trauma and ingesting multiple minds via alzabo.",
-        "relatedIds": [
-          "claim-1",
-          "claim-5",
-          "claim-7",
-          "claim-8"
-        ]
-      },
-      {
-        "id": "thecla-hull",
-        "label": "THECLA",
-        "sublabel": "Exultant Chatelaine",
-        "shape": "ellipse",
-        "cx": 0.15,
-        "cy": 0.282,
-        "rx": 0.094,
-        "ry": 0.095,
-        "depth": 1,
-        "tint": "#b83b2c",
-        "strokeStyle": "solid",
-        "labelPos": "top",
-        "badge": "ALZABO",
-        "note": "Consumed via the alzabo analeptic meal in House Absolute; persists as an emotionally dominant interior consciousness inside Severian.",
-        "relatedIds": [
-          "claim-1",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "old-autarch-hull",
-        "label": "OLD AUTARCH",
-        "sublabel": "Ymar & ~1,000 Prior",
-        "shape": "ellipse",
-        "cx": 0.352,
-        "cy": 0.282,
-        "rx": 0.104,
-        "ry": 0.1,
-        "depth": 1,
-        "tint": "#7c2a1e",
-        "strokeStyle": "solid",
-        "halos": 2,
-        "labelPos": "top",
-        "badge": "ALZABO HIVE",
-        "note": "Consumed aboard the dying flier at the Battle of Orithyia; transfers the concentric alzabo hive of ~1,000 preceding Autarchs founded after Typhon’s fall.",
-        "relatedIds": [
-          "claim-1",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "mainframe-hull",
-        "label": "TYPHON / MAINFRAME",
-        "sublabel": "Uploaded Pantheon · The Nine",
-        "shape": "octagon",
-        "cx": 0.75,
-        "cy": 0.222,
-        "rx": 0.218,
-        "ry": 0.165,
-        "depth": 0,
-        "tint": "#8e5f14",
-        "strokeStyle": "double",
-        "labelPos": "top",
-        "badge": "THE WHORL",
-        "ref": 3,
-        "note": "Two-headed Monarch Typhon of Urth digitized himself and his imperial family into the Whorl’s Mainframe computer, ruling colonists via sacred screens and psychic possession.",
-        "relatedIds": [
-          "claim-3",
-          "claim-4",
-          "claim-6"
-        ]
-      },
-      {
-        "id": "pas-core",
-        "label": "PAS",
-        "sublabel": "Mainframe Core",
-        "shape": "octagon",
-        "cx": 0.75,
-        "cy": 0.218,
-        "rx": 0.08,
-        "ry": 0.052,
-        "depth": 1,
-        "tint": "#b57d18",
-        "strokeStyle": "solid",
-        "labelPos": "inner",
-        "badge": "CORE",
-        "note": "Patriarch of The Nine and Typhon’s digital upload; deleted/fragmented in Echidna’s coup until restored by Patera Silk to complete the Exodus.",
-        "relatedIds": [
-          "claim-3",
-          "claim-4",
-          "ent-silk-whorl"
-        ]
-      },
-      {
-        "id": "silk-body-hull",
-        "label": "PATERA SILK’S BODY",
-        "sublabel": "Calde of Viron · Mask: “Rajan of Gaon”",
-        "shape": "capsule",
-        "cx": 0.326,
-        "cy": 0.785,
-        "rx": 0.296,
-        "ry": 0.175,
-        "depth": 0,
-        "tint": "#1e6357",
-        "strokeStyle": "double",
-        "labelPos": "top",
-        "badge": "COMPOSITE HULL",
-        "ref": 2,
-        "note": "Silk’s tall, scarred physical body mourning Hyacinth, narrating Short Sun while masked first as Horn and publicly as the Rajan of Gaon.",
-        "relatedIds": [
-          "claim-2",
-          "claim-9",
-          "ent-silk-whorl"
-        ]
-      },
-      {
-        "id": "neighbor-membrane",
-        "label": "NEIGHBOR DREAM-ESSENCE",
-        "sublabel": "Vanished People Astral Membrane",
-        "shape": "capsule",
-        "cx": 0.326,
-        "cy": 0.808,
-        "rx": 0.238,
-        "ry": 0.12,
-        "depth": 1,
-        "tint": "#1f5a7a",
-        "strokeStyle": "dashed",
-        "labelPos": "top",
-        "badge": "ASTRAL",
-        "note": "A Neighbor offers to carry the mortally wounded Horn from Green to Silk on the Whorl. The narrator also travels in dreams with the inhumi. The relation between those experiences is uncertain.",
-        "relatedIds": [
-          "claim-2",
-          "claim-9",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "horn-soul-core",
-        "label": "HORN’S SOUL & VOICE",
-        "sublabel": "Horn’s voice or Silk’s?",
-        "shape": "capsule",
-        "cx": 0.326,
-        "cy": 0.844,
-        "rx": 0.168,
-        "ry": 0.062,
-        "depth": 2,
-        "tint": "#2b6144",
-        "strokeStyle": "dotted",
-        "labelPos": "inner",
-        "badge": "CORE VOICE",
-        "ref": 9,
-        "note": "The pit on Blue precedes the fatal wound on Green. One reading gives Horn a continuing voice in Silk’s body. Another has Silk adopt his dead student’s identity.",
-        "relatedIds": [
-          "claim-2",
-          "claim-9",
-          "ent-krait"
-        ]
-      },
-      {
-        "id": "inhumi-pods-hull",
-        "label": "IMPRINTED VESSELS",
-        "sublabel": "Non-Union · Blood & Bond",
-        "shape": "capsule",
-        "cx": 0.842,
-        "cy": 0.785,
-        "rx": 0.136,
-        "ry": 0.175,
-        "depth": 0,
-        "tint": "#6a3a7a",
-        "strokeStyle": "dashed",
-        "labelPos": "top",
-        "badge": "INHUMI & HUS",
-        "ref": 3,
-        "note": "Separate creatures shaped by blood-feeding mimicry (inhumi) or empathic bonding (hus)—never merged into Silkhorn’s body.",
-        "relatedIds": [
-          "claim-3",
-          "ent-krait",
-          "ent-jahlee",
-          "ent-babbie"
-        ]
-      }
-    ],
-    "entities": [
-      {
-        "id": "ent-thecla",
-        "label": "Thecla Voice",
-        "sublabel": "Alzabo meal · dominant",
-        "kind": "memory",
-        "x": 0.15,
-        "y": 0.304,
-        "tier": "I",
-        "size": "sm",
-        "note": "Thecla’s aristocratic voice and memories resurface involuntarily whenever Severian faces grief or nobility.",
-        "relatedIds": [
-          "claim-1",
-          "thecla-hull"
-        ]
-      },
-      {
-        "id": "ent-ymar",
-        "label": "Autarch Hive",
-        "sublabel": "Founded post-Typhon",
-        "kind": "composite",
-        "x": 0.352,
-        "y": 0.306,
-        "tier": "I",
-        "size": "sm",
-        "note": "Collective consciousness of ~1,000 prior Autarchs preserved across centuries by imperial alzabo succession.",
-        "relatedIds": [
-          "claim-1",
-          "old-autarch-hull"
-        ]
-      },
-      {
-        "id": "ent-gyoll",
-        "label": "Gyoll Seam?",
-        "sublabel": "Boy drowned?",
-        "kind": "memory",
-        "x": 0.056,
-        "y": 0.1,
-        "tier": "III",
-        "ref": 7,
-        "size": "sm",
-        "labelAlign": "below",
-        "labelWidth": 82,
-        "note": "Memory fracture: did young Severian survive the River Gyoll via undine rescue, or die and become replaced by an eidolon?",
-        "relatedIds": [
-          "claim-7",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-twin",
-        "label": "Twin sister?",
-        "sublabel": "Merryn / Severa?",
-        "kind": "persona",
-        "x": 0.048,
-        "y": 0.354,
-        "tier": "III",
-        "ref": 8,
-        "size": "sm",
-        "labelAlign": "below",
-        "labelWidth": 82,
-        "note": "Guild custom hands female twins to the Witches; Severian never names a sister, leaving Merryn and Jolenta debated.",
-        "relatedIds": [
-          "claim-8",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-apu-punchau",
-        "label": "Apu-Punchau",
-        "sublabel": "Past eidolon · Stone Town",
-        "kind": "persona",
-        "x": 0.12,
-        "y": 0.48,
-        "tier": "I",
-        "size": "md",
-        "labelWidth": 102,
-        "note": "Temporal incarnation of Severian (‘Head of Day’) stranded in Urth’s deep past and summoned at the Stone Town.",
-        "relatedIds": [
-          "claim-1",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-new-sun",
-        "label": "The New Sun",
-        "sublabel": "Post-Yesod · Ushas",
-        "kind": "composite",
-        "x": 0.254,
-        "y": 0.48,
-        "tier": "I",
-        "size": "md",
-        "labelWidth": 102,
-        "note": "Resurrected post-Yesod Severian passing Tzadkiel’s test to flood Urth and bring the New Sun to Ushas.",
-        "relatedIds": [
-          "claim-1",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-dorcas",
-        "label": "Dorcas & Ouen",
-        "sublabel": "Hidden kin · grandmother",
-        "kind": "person",
-        "x": 0.41,
-        "y": 0.48,
-        "tier": "II",
-        "ref": 5,
-        "size": "md",
-        "labelWidth": 106,
-        "note": "Waiter Ouen is Severian’s father; Dorcas (‘Cas’) is his paternal grandmother unwittingly resurrected and taken as lover.",
-        "relatedIds": [
-          "claim-5",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-echidna",
-        "label": "Echidna",
-        "sublabel": "Matriarch · Coup",
-        "kind": "god",
-        "x": 0.594,
-        "y": 0.258,
-        "tier": "I",
-        "size": "sm",
-        "note": "Pas’s uploaded wife; led the Mainframe coup and psychically rides Maytera Rose and Maytera Mint.",
-        "relatedIds": [
-          "claim-3",
-          "ent-maytera"
-        ]
-      },
-      {
-        "id": "ent-scylla",
-        "label": "Scylla",
-        "sublabel": "Viron · Blue’s Mother?",
-        "kind": "god",
-        "x": 0.75,
-        "y": 0.32,
-        "tier": "II",
-        "ref": 6,
-        "size": "sm",
-        "note": "Eldest daughter of Pas & Echidna (Cilinia); possesses Chenille and widely inferred as the oceanic Mother of Blue.",
-        "relatedIds": [
-          "claim-3",
-          "claim-6",
-          "ent-chenille"
-        ]
-      },
-      {
-        "id": "ent-kypris",
-        "label": "Kypris",
-        "sublabel": "Love · Pas ally",
-        "kind": "god",
-        "x": 0.904,
-        "y": 0.258,
-        "tier": "I",
-        "size": "sm",
-        "note": "Goddess of love allied with Pas’s Exodus plan; rides Chenille and inferred to channel through Hyacinth.",
-        "relatedIds": [
-          "claim-3",
-          "ent-chenille",
-          "ent-hyacinth"
-        ]
-      },
-      {
-        "id": "ent-maytera",
-        "label": "Maytera Rose",
-        "sublabel": "& Mint / Marble",
-        "kind": "person",
-        "x": 0.568,
-        "y": 0.478,
-        "tier": "I",
-        "size": "sm",
-        "labelWidth": 90,
-        "note": "Echidna’s sibyls; Rose’s transplanted prosthetic parts later imprint her memories onto chem sibyl Maytera Marble.",
-        "relatedIds": [
-          "claim-3",
-          "ent-echidna"
-        ]
-      },
-      {
-        "id": "ent-chenille",
-        "label": "Chenille",
-        "sublabel": "Dual ridden vessel",
-        "kind": "person",
-        "x": 0.684,
-        "y": 0.478,
-        "tier": "I",
-        "size": "sm",
-        "labelWidth": 90,
-        "note": "Courtesan of Orchid’s House repeatedly ridden by both Scylla and Kypris (as well as psychic Mucor).",
-        "relatedIds": [
-          "claim-3",
-          "ent-scylla",
-          "ent-kypris"
-        ]
-      },
-      {
-        "id": "ent-hyacinth",
-        "label": "Hyacinth",
-        "sublabel": "Kypris conduit?",
-        "kind": "person",
-        "x": 0.798,
-        "y": 0.478,
-        "tier": "II",
-        "size": "sm",
-        "labelWidth": 86,
-        "note": "Silk’s wife; strongly inferred earthly conduit/mirror of Kypris whose loss shatters Silk before Short Sun.",
-        "relatedIds": [
-          "claim-3",
-          "ent-kypris"
-        ]
-      },
-      {
-        "id": "ent-silk-whorl",
-        "label": "Patera Silk",
-        "sublabel": "Embryo clone?",
-        "kind": "person",
-        "x": 0.916,
-        "y": 0.478,
-        "tier": "II",
-        "ref": 4,
-        "size": "md",
-        "labelWidth": 92,
-        "note": "Calde of Viron gestated from a cold-storage embryo ordered by Calde Tussah; strongly inferred genetic clone/son of Typhon/Pas.",
-        "relatedIds": [
-          "claim-4",
-          "claim-2",
-          "silk-body-hull"
-        ]
-      },
-      {
-        "id": "ent-krait",
-        "label": "Krait",
-        "sublabel": "Inhumu · Jahlee’s son",
-        "kind": "composite",
-        "x": 0.752,
-        "y": 0.72,
-        "tier": "I",
-        "size": "sm",
-        "labelAlign": "right",
-        "labelWidth": 116,
-        "note": "Horn treats Krait as a son after his help at the pit on Blue. Jahlee attributes Krait’s human mind to Sinew’s blood.",
-        "relatedIds": [
-          "claim-3",
-          "horn-soul-core"
-        ]
-      },
-      {
-        "id": "ent-jahlee",
-        "label": "Jahlee",
-        "sublabel": "Inhuma · Krait’s mother",
-        "kind": "composite",
-        "x": 0.752,
-        "y": 0.812,
-        "tier": "I",
-        "size": "sm",
-        "labelAlign": "right",
-        "labelWidth": 116,
-        "note": "On Lizard Island Jahlee admits feeding on Sinew as a baby. She dies there after attacking Nettle.",
-        "relatedIds": [
-          "claim-3",
-          "silk-body-hull"
-        ]
-      },
-      {
-        "id": "ent-babbie",
-        "label": "Babbie",
-        "sublabel": "Hus · empathic bond",
-        "kind": "memory",
-        "x": 0.752,
-        "y": 0.902,
-        "tier": "I",
-        "size": "sm",
-        "labelAlign": "right",
-        "labelWidth": 116,
-        "note": "Loyal tusked hus of Blue who accompanies Silkhorn empathetically during Neighbor astral dream-walks.",
-        "relatedIds": [
-          "claim-2",
-          "neighbor-membrane"
-        ]
-      }
-    ],
-    "transfers": [
-      {
-        "from": "severian-hull",
-        "to": "ent-apu-punchau",
-        "kind": "merge",
-        "strokeStyle": "double",
-        "curve": 0.06,
-        "color": "#9c3324",
-        "label": "Past self",
-        "labelT": 0.56,
-        "labelOffset": [
-          6,
-          2
-        ]
-      },
-      {
-        "from": "severian-hull",
-        "to": "ent-new-sun",
-        "kind": "merge",
-        "strokeStyle": "double",
-        "curve": 0,
-        "color": "#9c3324",
-        "label": "Rebirth",
-        "labelT": 0.48,
-        "labelOffset": [
-          0,
-          0
-        ]
-      },
-      {
-        "from": "severian-hull",
-        "to": "ent-dorcas",
-        "kind": "transfer",
-        "strokeStyle": "dashed",
-        "curve": -0.1,
-        "color": "#9c2f24",
-        "label": "Recursive kin",
-        "labelT": 0.5,
-        "labelOffset": [
-          18,
-          -2
-        ]
-      },
-      {
-        "from": "ent-echidna",
-        "to": "ent-maytera",
-        "kind": "riding",
-        "strokeStyle": "dashed",
-        "curve": 0.1,
-        "color": "#6a3a7a",
-        "label": "Riding",
-        "labelT": 0.62,
-        "labelOffset": [
-          -14,
-          0
-        ]
-      },
-      {
-        "from": "ent-scylla",
-        "to": "ent-chenille",
-        "kind": "riding",
-        "strokeStyle": "dashed",
-        "curve": 0.14,
-        "color": "#6a3a7a"
-      },
-      {
-        "from": "ent-kypris",
-        "to": "ent-chenille",
-        "kind": "riding",
-        "strokeStyle": "dashed",
-        "curve": -0.1,
-        "color": "#6a3a7a",
-        "label": "Riding",
-        "labelT": 0.54,
-        "labelOffset": [
-          -12,
-          -5
-        ]
-      },
-      {
-        "from": "ent-kypris",
-        "to": "ent-hyacinth",
-        "kind": "riding",
-        "strokeStyle": "dotted",
-        "curve": 0.14,
-        "color": "#6a3a7a",
-        "label": "Inferred",
-        "labelT": 0.72,
-        "labelOffset": [
-          20,
-          2
-        ]
-      },
-      {
-        "from": "mainframe-hull",
-        "to": "ent-silk-whorl",
-        "kind": "transfer",
-        "strokeStyle": "dashed",
-        "via": [
-          0.972,
-          0.355
-        ],
-        "color": "#9c6012",
-        "label": "Vault?",
-        "labelT": 0.5,
-        "labelOffset": [
-          -18,
-          -2
-        ]
-      },
-      {
-        "from": "ent-silk-whorl",
-        "to": "silk-body-hull",
-        "kind": "merge",
-        "strokeStyle": "double",
-        "via": [
-          0.662,
-          0.578
-        ],
-        "color": "#1e6357",
-        "label": "Same body",
-        "labelT": 0.46,
-        "labelOffset": [
-          12,
-          8
-        ]
-      },
-      {
-        "from": "ent-jahlee",
-        "to": "ent-krait",
-        "kind": "imprint",
-        "strokeStyle": "dashed",
-        "curve": -0.12,
-        "color": "#8c2b40",
-        "label": "Sinew’s blood",
-        "labelT": 0.5,
-        "labelOffset": [
-          0,
-          -10
-        ]
-      },
-      {
-        "from": "neighbor-membrane",
-        "to": "severian-hull",
-        "kind": "transfer",
-        "strokeStyle": "dashed",
-        "via": [
-          0.008,
-          0.542
-        ],
-        "color": "#1f5a7a",
-        "label": "Astral dream-walk",
-        "labelT": 0.52,
-        "labelOffset": [
-          46,
-          3
-        ]
-      }
-    ],
-    "tiers": [
-      {
-        "id": "I",
-        "numeral": "I",
-        "label": "TEXTUALLY STATED",
-        "sublabel": "Explicitly Proven in Text",
-        "certainty": "stated",
-        "tint": "#245b43",
-        "items": [
-          {
-            "id": "claim-1",
-            "ref": 1,
-            "realm": "URTH",
-            "title": "Severian’s Alzabo gestalt",
-            "evidence": "Ingests Thecla (Claw) and the dying Old Autarch (~1,000 prior Autarchs, Citadel) via alzabo analeptic ritual.",
-            "distortion": "Mask: boasts ‘perfect recall’ while editing grief, cruelty & self-doubt.",
-            "relatedIds": [
-              "severian-hull",
-              "thecla-hull",
-              "old-autarch-hull",
-              "ent-apu-punchau",
-              "ent-new-sun"
-            ]
-          },
-          {
-            "id": "claim-2",
-            "ref": 2,
-            "realm": "BLUE & GREEN",
-            "title": "Silkhorn & “Rajan of Gaon” Narrator",
-            "evidence": "Horn falls into a pit on Blue and is mortally wounded later on Green. The Rajan writes as Horn. His family continues the account.",
-            "distortion": "Silk’s grief over Hyacinth may help explain the insistence on Horn’s identity.",
-            "relatedIds": [
-              "silk-body-hull",
-              "neighbor-membrane",
-              "horn-soul-core",
-              "ent-silk-whorl"
-            ]
-          },
-          {
-            "id": "claim-3",
-            "ref": 3,
-            "realm": "WHORL · BLUE",
-            "title": "Mainframe riding & inhumi blood-imprinting",
-            "evidence": "The gods speak through human hosts on the Whorl. On Blue Jahlee explains how blood taken from Sinew shaped her son Krait.",
-            "distortion": "Mask: mortals worship uploaded tyrants as gods and mistake mimics for kin.",
-            "relatedIds": [
-              "mainframe-hull",
-              "ent-echidna",
-              "ent-scylla",
-              "ent-kypris",
-              "inhumi-pods-hull",
-              "ent-krait",
-              "ent-jahlee"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "II",
-        "numeral": "II",
-        "label": "STRONGLY IMPLIED",
-        "sublabel": "Consensus Subtextual Deduction",
-        "certainty": "implied",
-        "tint": "#9c6012",
-        "items": [
-          {
-            "id": "claim-4",
-            "ref": 4,
-            "realm": "THE WHORL",
-            "title": "Patera Silk = Typhon / Pas embryo clone",
-            "evidence": "Calde Tussah ordered a cold-storage embryo; Silk shares Typhon’s stature, wins Pas’s favor & matches Auk’s vision.",
-            "distortion": "Subtext: presented as a humble Sun Street orphan born to an unnamed citizen.",
-            "relatedIds": [
-              "ent-silk-whorl",
-              "mainframe-hull",
-              "pas-core"
-            ]
-          },
-          {
-            "id": "claim-5",
-            "ref": 5,
-            "realm": "URTH",
-            "title": "Severian’s Hidden Family (Ouen & Dorcas)",
-            "evidence": "Waiter Ouen resembles Severian and recognizes Dorcas; boatman’s lost ‘Cas’ confirms Dorcas is paternal grandmother.",
-            "distortion": "Subtext: Severian unknowingly resurrects and takes his own grandmother as lover.",
-            "relatedIds": [
-              "ent-dorcas",
-              "severian-hull"
-            ]
-          },
-          {
-            "id": "claim-6",
-            "ref": 6,
-            "realm": "WHORL · BLUE",
-            "title": "Blue’s Oceanic Mother = Fragmented Scylla",
-            "evidence": "Mainframe’s Scylla (Cilinia) fragmented during the Exodus; Seawrack’s song & visions echo Scylla’s severed godhead.",
-            "distortion": "Subtext: physical link between Mainframe upload and Blue’s sea remains unstated.",
-            "relatedIds": [
-              "ent-scylla",
-              "mainframe-hull"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "III",
-        "numeral": "III",
-        "label": "UNRELIABLE / CONTESTED",
-        "sublabel": "Narrator Blind-Spots & Open Theories",
-        "certainty": "unreliable",
-        "tint": "#8c2b40",
-        "items": [
-          {
-            "id": "claim-7",
-            "ref": 7,
-            "realm": "URTH",
-            "title": "Did Young Severian Drown in River Gyoll?",
-            "evidence": "‘First Severian’ passage and eidolon resurrection mechanics contest whether Juturna saved him or a replacement continued.",
-            "distortion": "Blind-spot: Severian admits omitting events that unsettle his imperial myth.",
-            "relatedIds": [
-              "ent-gyoll",
-              "severian-hull"
-            ]
-          },
-          {
-            "id": "claim-8",
-            "ref": 8,
-            "realm": "URTH",
-            "title": "Severian’s unnamed twin sister (Merryn?)",
-            "evidence": "Guild custom gives female twins to the Witches; echoed by Little Severian & Severa, pointing toward Merryn or Catherine/Jolenta.",
-            "distortion": "Blind-spot: four volumes of memoir never once acknowledge a twin sister.",
-            "relatedIds": [
-              "ent-twin",
-              "severian-hull"
-            ]
-          },
-          {
-            "id": "claim-9",
-            "ref": 9,
-            "realm": "BLUE & GREEN",
-            "title": "Soul Transplant vs. Silk’s Dissociative Trauma",
-            "evidence": "Did Neighbors literally merge Horn’s soul into Silk, or did suicidal Silk wholly dissociate into his dead student’s persona?",
-            "distortion": "Blind-spot: layered editorial framing leaves the metaphysical seam unresolved.",
-            "relatedIds": [
-              "horn-soul-core",
-              "neighbor-membrane",
-              "silk-body-hull"
-            ]
-          }
-        ]
-      }
-    ],
-    "key": {
-      "boundaryTitle": "BOUNDARIES",
-      "boundaries": [
-        {
-          "style": "solid",
-          "label": "Stated in Text",
-          "color": "#245b43"
-        },
-        {
-          "style": "dashed",
-          "label": "Implied / Permeable",
-          "color": "#9c6012"
-        },
-        {
-          "style": "dotted",
-          "label": "Unreliable / Contested",
-          "color": "#8c2b40"
-        }
+  "spec": [
+    {
+      "mark": "card",
+      "id": "anchors-canon",
+      "box": [
+        32,
+        42,
+        456,
+        114
       ],
-      "vectorLabel": "Riding · Bridge · Astral",
-      "seals": [
+      "shape": "box",
+      "align": "left",
+      "tint": "ink",
+      "title": "Settled scenes in the books",
+      "text": "1. Thecla’s alzabo meal happens at Vodalus’s camp (Claw ch. 11), never House Absolute.\n2. Blood dies at Caldé’s Palace in Caldé (chs. 12–13), never in Lake.\n3. Sun Street’s three sibyls—Rose, Mint, Marble—are three separate women.",
+      "size": 11,
+      "note": "Three recurrent confusions settled directly in Wolfe’s text: Thecla’s alzabo meal takes place in Vodalus’s forest camp; Silk kills Blood during Caldé’s siege; and human Rose, human General Mint, and chem Marble remain three distinct women.",
+      "locator": "Claw ch. 11; Lake ch. 4; Caldé chs. 12–13",
+      "refs": [
+        0,
+        3,
+        4,
+        9,
+        10,
+        17
+      ],
+      "lens": [
+        "new-sun",
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "key",
+      "at": [
+        1038,
+        34
+      ],
+      "width": 316,
+      "columns": 1,
+      "size": 11,
+      "title": "Manuscript key",
+      "items": [
         {
-          "kind": "person",
-          "label": "Person",
-          "color": "#1f5a7a"
+          "text": "Brown Book (Vols. 1–5)",
+          "tint": "red",
+          "shape": "square"
         },
         {
-          "kind": "composite",
-          "label": "Composite",
-          "color": "#1e6357"
+          "text": "Book of Silk (Vols. 6–9)",
+          "tint": "blue",
+          "shape": "square"
         },
         {
-          "kind": "memory",
-          "label": "Memory",
-          "color": "#9c2f24"
+          "text": "Blanko Scroll (Vols. 10–12)",
+          "tint": "green",
+          "shape": "square"
         },
         {
-          "kind": "god",
-          "label": "Mainframe God",
-          "color": "#8e5f14"
+          "text": "Direct handoff",
+          "tint": "ink",
+          "line": "solid",
+          "arrow": true
         },
         {
-          "kind": "persona",
-          "label": "Persona",
-          "color": "#6a3a7a"
+          "text": "Inferred echo or spoken report",
+          "tint": "violet",
+          "line": "dashed",
+          "arrow": true
+        },
+        {
+          "text": "Disputed critical reading",
+          "tint": "violet",
+          "line": "dotted"
         }
       ]
+    },
+    {
+      "mark": "band",
+      "id": "band-new-sun",
+      "box": [
+        32,
+        200,
+        1336,
+        174
+      ],
+      "label": "I · Severian’s Brown Book",
+      "side": "top",
+      "anchor": "start",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1,
+      "size": 11.5,
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          532,
+          229
+        ],
+        [
+          1354,
+          229
+        ]
+      ],
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.8,
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-1",
+      "at": [
+        540,
+        216
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "red",
+      "name": "Vol. 1 · The Shadow of the Torturer",
+      "note": "First volume of Severian’s memoir, framed by translator “G.W.”’s note on archaic English equivalents.",
+      "locator": "Shadow chs. 1–34 & Appendix",
+      "refs": [
+        0,
+        13
+      ],
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        549,
+        220
+      ],
+      "text": "1. Shadow",
+      "style": "label",
+      "anchor": "start",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-2",
+      "at": [
+        700,
+        216
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "red",
+      "name": "Vol. 2 · The Claw of the Conciliator",
+      "note": "Severian shares Thecla’s alzabo meal at Vodalus’s camp (ch. 11), turning his narrator’s “I” plural.",
+      "locator": "Claw chs. 1–31",
+      "refs": [
+        0,
+        8,
+        13
+      ],
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        709,
+        220
+      ],
+      "text": "2. Claw",
+      "style": "label",
+      "anchor": "start",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-3",
+      "at": [
+        850,
+        216
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "red",
+      "name": "Vol. 3 · The Sword of the Lictor",
+      "note": "Severian’s Thrax exile and Mount Typhon encounter reveal cracks in his claim to perfect memory.",
+      "locator": "Sword chs. 1–37",
+      "refs": [
+        1,
+        14
+      ],
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        859,
+        220
+      ],
+      "text": "3. Sword",
+      "style": "label",
+      "anchor": "start",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-4",
+      "at": [
+        1005,
+        216
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "red",
+      "name": "Vol. 4 · The Citadel of the Autarch",
+      "note": "Severian absorbs the Old Autarch, writes the four volumes in Nessus, and casts them into time.",
+      "locator": "Citadel chs. 1–38 & Appendix",
+      "refs": [
+        1,
+        15,
+        16
+      ],
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        1014,
+        220
+      ],
+      "text": "4. Citadel",
+      "style": "label",
+      "anchor": "start",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-5",
+      "at": [
+        1170,
+        216
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "red",
+      "name": "Vol. 5 · Urth of the New Sun",
+      "note": "Fifth volume written after Yesod and the Flood, revisiting Stone Town and Severian’s earlier loops.",
+      "locator": "Urth chs. 1–50",
+      "refs": [
+        2,
+        14,
+        16
+      ],
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        1179,
+        220
+      ],
+      "text": "5. Urth",
+      "style": "label",
+      "anchor": "start",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-severian",
+      "box": [
+        46,
+        238,
+        260,
+        122
+      ],
+      "shape": "page",
+      "align": "left",
+      "tint": "red",
+      "title": "Severian as Autarch",
+      "text": "Writes four volumes in Nessus before Yesod, plus Urth on Ushas. Claims total recall yet contradicts himself; absorbs Thecla at Vodalus’s camp.",
+      "size": 11,
+      "note": "Severian writes the four New Sun volumes as Autarch (Citadel ch. 38) and adds Urth after the flood. Sharing Thecla’s alzabo meal at Vodalus’s camp (Claw ch. 11)—never House Absolute—makes his first-person voice plural.",
+      "locator": "Shadow ch. 1; Claw ch. 11; Citadel ch. 38; Urth ch. 50",
+      "refs": [
+        0,
+        1,
+        2,
+        8,
+        13
+      ],
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-brown-book",
+      "box": [
+        386,
+        238,
+        236,
+        122
+      ],
+      "shape": "box",
+      "align": "left",
+      "tint": "gold",
+      "title": "The Brown Book",
+      "text": "Physical memoir cast into time and recovered across ages; preserves Severian’s omissions, revisions, and late marginalia.",
+      "size": 11,
+      "note": "Severian’s manuscript travels backward across time to reach our era as a damaged brown book, leaving room for missing pages, unmentioned kin (Dorcas and Ouen), and nested inset tales.",
+      "locator": "Citadel ch. 38; Urth ch. 50",
+      "refs": [
+        1,
+        2,
+        14,
+        16
+      ],
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-gw-translator",
+      "box": [
+        702,
+        238,
+        256,
+        122
+      ],
+      "shape": "box",
+      "align": "left",
+      "tint": "ink",
+      "title": "Translator “G.W.” & appendixes",
+      "text": "Renders Commonwealth tongues into obsolete English words (destrier, fuligin), adding postscripts that frame Severian’s claims.",
+      "size": 11,
+      "note": "Signed “G.W.” in the Shadow and Citadel appendixes, the fictional translator explains that archaic English words stand in for future Commonwealth terms, adding an ironic layer over Severian’s account.",
+      "locator": "Shadow Appendix; Citadel Appendix",
+      "refs": [
+        0,
+        1,
+        13,
+        15
+      ],
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-first-severian",
+      "box": [
+        1038,
+        238,
+        316,
+        122
+      ],
+      "shape": "box",
+      "align": "left",
+      "tint": "violet",
+      "line": "dashed",
+      "title": "Prior loop · First Severian",
+      "text": "Toggles the inferred First Severian who became Autarch without Yesod or the New Sun, versus our Severian’s altered Stone Town loop.",
+      "size": 11,
+      "note": "Toggle “Highlight First Severian loop” to spotlight the inferred earlier Severian who became Autarch without the Claw or Tzadkiel’s ship, explaining anomalies in our Severian’s past and tomb.",
+      "locator": "Citadel ch. 37; Urth chs. 24, 42, 49",
+      "refs": [
+        1,
+        2,
+        14,
+        16
+      ],
+      "lens": [
+        "new-sun",
+        "disputes"
+      ],
+      "when": {
+        "hypothesis": "first-severian",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "link",
+      "from": "ms-severian",
+      "to": "ms-brown-book",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "red",
+      "weight": 1.5,
+      "label": "pens",
+      "side": "above",
+      "size": 11,
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "ms-brown-book",
+      "to": "ms-gw-translator",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "ink",
+      "weight": 1.5,
+      "label": "glosses",
+      "side": "above",
+      "size": 11,
+      "lens": [
+        "new-sun"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "ms-first-severian",
+      "to": "ms-gw-translator",
+      "bend": "straight",
+      "arrow": "end",
+      "line": "dashed",
+      "tint": "violet",
+      "weight": 1.3,
+      "label": "seams",
+      "side": "above",
+      "size": 11,
+      "lens": [
+        "new-sun",
+        "disputes"
+      ],
+      "when": {
+        "hypothesis": "first-severian",
+        "line": "solid",
+        "weight": 2,
+        "tint": "red"
+      }
+    },
+    {
+      "mark": "band",
+      "id": "band-long-sun",
+      "box": [
+        32,
+        386,
+        1336,
+        174
+      ],
+      "label": "II · The Book of Silk",
+      "side": "top",
+      "anchor": "start",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1,
+      "size": 11.5,
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          552,
+          415
+        ],
+        [
+          1354,
+          415
+        ]
+      ],
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.8,
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-6",
+      "at": [
+        560,
+        402
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "blue",
+      "name": "Vol. 6 · Nightside the Long Sun",
+      "note": "Third-person chronicle of Silk’s enlightenment, Blood’s Villa raid, Oreb’s recovery, and Orchid’s House.",
+      "locator": "Nightside chs. 1–13",
+      "refs": [
+        3,
+        9,
+        17
+      ],
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        569,
+        406
+      ],
+      "text": "6. Nightside",
+      "style": "label",
+      "anchor": "start",
+      "tint": "blue",
+      "size": 11,
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-7",
+      "at": [
+        750,
+        402
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "blue",
+      "name": "Vol. 7 · Lake of the Long Sun",
+      "note": "Traces Silk past Sphigx’s Shrine into the sub-hull vaults and Mamelta’s awakening—reconstructed from survivors.",
+      "locator": "Lake chs. 1–13",
+      "refs": [
+        3,
+        14,
+        17
+      ],
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        759,
+        406
+      ],
+      "text": "7. Lake",
+      "style": "label",
+      "anchor": "start",
+      "tint": "blue",
+      "size": 11,
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-8",
+      "at": [
+        920,
+        402
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "blue",
+      "name": "Vol. 8 · Caldé of the Long Sun",
+      "note": "Chronicles Limna Cavern Quay, Viron’s revolt, and Silk’s killing of Blood at Caldé’s Palace (chs. 12–13).",
+      "locator": "Caldé chs. 1–16",
+      "refs": [
+        4,
+        10,
+        17
+      ],
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        929,
+        406
+      ],
+      "text": "8. Caldé",
+      "style": "label",
+      "anchor": "start",
+      "tint": "blue",
+      "size": 11,
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-9",
+      "at": [
+        1100,
+        402
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "blue",
+      "name": "Vol. 9 · Exodus from the Long Sun",
+      "note": "Closes in ch. 18 by revealing that Horn and Nettle authored the four-volume Book of Silk on Lizard.",
+      "locator": "Exodus chs. 1–18",
+      "refs": [
+        4,
+        15,
+        17
+      ],
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        1109,
+        406
+      ],
+      "text": "9. Exodus",
+      "style": "label",
+      "anchor": "start",
+      "tint": "blue",
+      "size": 11,
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-horn-scribe",
+      "box": [
+        46,
+        424,
+        260,
+        122
+      ],
+      "shape": "page",
+      "align": "left",
+      "tint": "blue",
+      "title": "Horn · schoolboy & chronicler",
+      "text": "Writes Silk’s Viron story in third person years later on Blue; keeps Blood’s death in Caldé and separates Rose, Mint, and Marble.",
+      "size": 11,
+      "note": "Only at the close of Exodus (ch. 18) does Horn reveal that he and Nettle wrote The Book of Silk, keeping human Rose, human General Mint, and chem Marble distinct and placing Blood’s death in Caldé chs. 12–13.",
+      "locator": "Nightside ch. 1; Caldé chs. 12–13; Exodus ch. 18",
+      "refs": [
+        3,
+        4,
+        9,
+        10,
+        17
+      ],
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-nettle-coauthor",
+      "box": [
+        386,
+        424,
+        236,
+        122
+      ],
+      "shape": "page",
+      "align": "left",
+      "tint": "blue",
+      "title": "Nettle · co-author & editor",
+      "text": "Shares authorship of The Book of Silk with Horn at Tail Bay Paper Mill on Lizard; records Quetzal’s advice and the landing on Blue.",
+      "size": 11,
+      "note": "Nettle is not merely Horn’s wife left behind on Lizard: she co-writes The Book of the Long Sun and later returns to finish Return to the Whorl.",
+      "locator": "Exodus ch. 18; On Blue’s Waters ch. 1",
+      "refs": [
+        4,
+        5,
+        17
+      ],
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-viron-witnesses",
+      "box": [
+        702,
+        424,
+        256,
+        122
+      ],
+      "shape": "box",
+      "align": "left",
+      "tint": "teal",
+      "title": "Accounts gathered on Blue",
+      "text": "Scenes Horn missed—Coldsleep Vaults, Mainframe, Limna Cavern Quay—come from Oreb, Marble, Remora, Auk, and Mamelta.",
+      "size": 11,
+      "note": "Because Horn never entered Mainframe or the Coldsleep Vaults, Long Sun’s seemingly omniscient third-person prose stitches together spoken accounts gathered on Blue from Silk’s companions.",
+      "locator": "Lake chs. 6–10; Caldé ch. 1; Exodus chs. 8–18",
+      "refs": [
+        3,
+        4,
+        10,
+        17
+      ],
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-hagiography",
+      "box": [
+        1038,
+        424,
+        316,
+        122
+      ],
+      "shape": "box",
+      "align": "left",
+      "tint": "gold",
+      "title": "Outside portrait sets up Short Sun",
+      "text": "Writing Silk from outside hides Silk’s interior voice—forcing readers to spot Silk’s habits, bird, and doubts inside Short Sun’s “I”.",
+      "size": 11,
+      "note": "The contrast between Long Sun’s reverent third-person portrait of Silk and Short Sun’s troubled first-person Blanko scroll powers Wolfe’s final seven volumes.",
+      "locator": "Exodus ch. 18; On Blue’s Waters ch. 1; Return ch. 23",
+      "refs": [
+        4,
+        5,
+        7,
+        17,
+        19
+      ],
+      "lens": [
+        "long-sun",
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "ms-horn-scribe",
+      "to": "ms-nettle-coauthor",
+      "bend": "straight",
+      "arrow": "both",
+      "tint": "blue",
+      "weight": 1.5,
+      "label": "co-write",
+      "side": "above",
+      "size": 11,
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "ms-viron-witnesses",
+      "to": "ms-nettle-coauthor",
+      "bend": "straight",
+      "arrow": "end",
+      "line": "dashed",
+      "tint": "teal",
+      "weight": 1.3,
+      "label": "reports",
+      "side": "above",
+      "size": 11,
+      "lens": [
+        "long-sun"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "ms-viron-witnesses",
+      "to": "ms-hagiography",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "weight": 1.4,
+      "label": "frames",
+      "side": "above",
+      "size": 11,
+      "lens": [
+        "long-sun",
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "band",
+      "id": "band-short-sun",
+      "box": [
+        32,
+        572,
+        1336,
+        180
+      ],
+      "label": "III · The Blanko Scroll",
+      "side": "top",
+      "anchor": "start",
+      "tint": "green",
+      "line": "solid",
+      "weight": 1,
+      "size": 11.5,
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          572,
+          601
+        ],
+        [
+          1354,
+          601
+        ]
+      ],
+      "tint": "green",
+      "line": "solid",
+      "weight": 0.8,
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-10",
+      "at": [
+        580,
+        588
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "green",
+      "name": "Vol. 10 · On Blue’s Waters",
+      "note": "Written in Gaon as Rajan, braiding Silkhorn’s present with Horn’s voyage from Lizard to the diverted lander.",
+      "locator": "On Blue’s Waters chs. 1–22",
+      "refs": [
+        5,
+        18,
+        19
+      ],
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        589,
+        592
+      ],
+      "text": "10. On Blue’s Waters",
+      "style": "label",
+      "anchor": "start",
+      "tint": "green",
+      "size": 11,
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-11",
+      "at": [
+        840,
+        588
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "green",
+      "name": "Vol. 11 · In Green’s Jungles",
+      "note": "Written in Blanko under the Red Sun Whorl, recounting Horn’s fatal wound on Green and the journeys in sleep.",
+      "locator": "In Green’s Jungles chs. 1–19",
+      "refs": [
+        6,
+        12,
+        18,
+        19
+      ],
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        849,
+        592
+      ],
+      "text": "11. In Green’s Jungles",
+      "style": "label",
+      "anchor": "start",
+      "tint": "green",
+      "size": 11,
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "dot",
+      "id": "vol-12",
+      "at": [
+        1110,
+        588
+      ],
+      "r": 4.5,
+      "shape": "circle",
+      "tint": "green",
+      "name": "Vol. 12 · Return to the Whorl",
+      "note": "Fills the withheld Old Viron trek, breaks off on Lizard beach after Jahlee’s confession, and is finished by Horn’s family.",
+      "locator": "Return chs. 1–24",
+      "refs": [
+        7,
+        11,
+        19
+      ],
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        1119,
+        592
+      ],
+      "text": "12. Return to the Whorl",
+      "style": "label",
+      "anchor": "start",
+      "tint": "green",
+      "size": 11,
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-silkhorn-scroll",
+      "box": [
+        46,
+        614,
+        260,
+        124
+      ],
+      "shape": "page",
+      "align": "left",
+      "tint": "green",
+      "title": "Silkhorn’s Blanko Scroll",
+      "text": "Drafted retrospectively in Gaon, Blanko, and Dorp under Horn’s name (“Rajan”, “Incanto”), braiding Blue, sleep trips, and Green’s wound.",
+      "size": 11,
+      "note": "The Short Sun scroll is written out of order: opening in Gaon while recalling Lizard, pausing in Blanko to tell of Green and the sleep trips (with no lander from Blanko), and confessing Old Viron only in Return.",
+      "locator": "On Blue’s Waters ch. 1; In Green’s Jungles chs. 1–19; Return ch. 7",
+      "refs": [
+        5,
+        6,
+        7,
+        12,
+        18,
+        19
+      ],
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-lizard-break",
+      "box": [
+        386,
+        614,
+        236,
+        124
+      ],
+      "shape": "box",
+      "align": "left",
+      "tint": "orange",
+      "title": "Lizard beach · pen stops",
+      "text": "After Jahlee’s yawl arrives via Mucor’s Rock and she confesses imprinting Krait on infant Sinew’s blood, Silkhorn’s narrative breaks off.",
+      "size": 11,
+      "note": "Return to the Whorl ch. 22 marks a physical break in the manuscript: on Lizard beach, Jahlee separates blood-imprinting from motherhood and dies, and Silkhorn lays down the pen.",
+      "locator": "Return to the Whorl ch. 22 (p. 316)",
+      "refs": [
+        7,
+        11,
+        19
+      ],
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-family-finish",
+      "box": [
+        702,
+        614,
+        256,
+        124
+      ],
+      "shape": "page",
+      "align": "left",
+      "tint": "green",
+      "title": "Hoof, Hide & Nettle finish it",
+      "text": "Horn’s twin sons and wife finish the closing chapters—recording Hide’s wedding, Remora eliciting Silk’s name, and sailing for Pajarocu.",
+      "size": 11,
+      "note": "Because Hoof, Hide, and Nettle write the closing chapters from outside Silkhorn’s head, readers finally see him from without and hear Patera Remora draw out Silk’s name.",
+      "locator": "Return to the Whorl chs. 23–24",
+      "refs": [
+        7,
+        11,
+        19
+      ],
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-silkhorn-hyp",
+      "box": [
+        1038,
+        614,
+        316,
+        124
+      ],
+      "shape": "box",
+      "align": "left",
+      "tint": "violet",
+      "line": "dashed",
+      "title": "Silkhorn’s double voice",
+      "text": "Compares Neighbor-mediated fusion (Silk’s body carrying Horn’s mind) against Silk adopting Horn’s persona after Horn’s death on Green.",
+      "size": 11,
+      "note": "Toggle “Compare Silkhorn voices” to weigh literal Neighbor-mediated memory transfer after Horn’s death on Green against Silk psychologically assuming Horn’s grief and duty.",
+      "locator": "In Green’s Jungles ch. 12; Return ch. 23",
+      "refs": [
+        6,
+        7,
+        18,
+        19
+      ],
+      "lens": [
+        "short-sun",
+        "disputes"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-identity",
+        "tint": "green",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "link",
+      "from": "ms-silkhorn-scroll",
+      "to": "ms-lizard-break",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "green",
+      "weight": 1.5,
+      "label": "halts",
+      "side": "above",
+      "size": 11,
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "ms-lizard-break",
+      "to": "ms-family-finish",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "orange",
+      "weight": 1.5,
+      "label": "handoff",
+      "side": "above",
+      "size": 11,
+      "lens": [
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "ms-silkhorn-hyp",
+      "to": "ms-family-finish",
+      "bend": "straight",
+      "arrow": "end",
+      "line": "dashed",
+      "tint": "violet",
+      "weight": 1.3,
+      "label": "names Silk",
+      "side": "above",
+      "size": 11,
+      "lens": [
+        "short-sun",
+        "disputes"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-identity",
+        "line": "solid",
+        "weight": 2,
+        "tint": "green"
+      }
+    },
+    {
+      "mark": "link",
+      "from": "ms-horn-scribe",
+      "to": "ms-silkhorn-scroll",
+      "via": [
+        [
+          346,
+          496
+        ],
+        [
+          346,
+          658
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "line": "dashed",
+      "tint": "blue",
+      "weight": 1.4,
+      "lens": [
+        "long-sun",
+        "short-sun"
+      ]
+    },
+    {
+      "mark": "band",
+      "id": "band-disputes",
+      "box": [
+        32,
+        766,
+        1336,
+        162
+      ],
+      "label": "IV · Contested readings (hypothesis toggles)",
+      "side": "top",
+      "anchor": "start",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1,
+      "size": 11.5,
+      "lens": [
+        "disputes"
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "hyp-mother-scylla",
+      "box": [
+        46,
+        800,
+        636,
+        114
+      ],
+      "shape": "box",
+      "align": "left",
+      "tint": "violet",
+      "line": "dotted",
+      "title": "DISPUTED · Blue’s Mother = Scylla?",
+      "text": "Status: DISPUTED (never settled in the text). Proponents link Mainframe Scylla’s escape to Blue’s sea-being; skeptics cite the Mother’s pelagic antiquity, Seawrack’s fostering, and Cilinia’s separate grave on Urth.",
+      "size": 11,
+      "note": "Toggle “Suppose Blue’s Mother = Scylla” to inspect this Short Sun debate. Unlike settled facts (such as Pas descending from Typhon), equating Blue’s Mother with Mainframe Scylla remains explicitly disputed.",
+      "locator": "On Blue’s Waters ch. 14; Return ch. 22",
+      "refs": [
+        5,
+        7,
+        18,
+        19
+      ],
+      "lens": [
+        "disputes",
+        "short-sun"
+      ],
+      "when": {
+        "hypothesis": "mother-scylla",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "card",
+      "id": "hyp-pit-death",
+      "box": [
+        718,
+        800,
+        636,
+        114
+      ],
+      "shape": "box",
+      "align": "left",
+      "tint": "orange",
+      "line": "dotted",
+      "title": "DISPUTED · Horn’s Island Pit death?",
+      "text": "Horn’s fall into Blue’s pit and Krait’s rescue are attested (On Blue’s Waters ch. 9); ONLY Seawrack’s belief that Horn died and revived in the pit is disputed, kept separate from his fatal wound on Green (In Green’s Jungles ch. 12).",
+      "size": 11,
+      "note": "Toggle “Suppose Horn died in the pit” to isolate Seawrack’s belief (On Blue’s Waters ch. 9) from Horn’s fatal wound beside the Broken Lander on Green (In Green’s Jungles ch. 12).",
+      "locator": "On Blue’s Waters ch. 9; In Green’s Jungles ch. 12",
+      "refs": [
+        5,
+        6,
+        18,
+        19
+      ],
+      "lens": [
+        "disputes",
+        "short-sun"
+      ],
+      "when": {
+        "hypothesis": "horn-pit-death",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.2
+      }
     }
-  },
+  ],
   "dynamic": {
-    "defaultMode": "all",
-    "modes": [
-      {
-        "id": "all",
-        "label": "All Layers"
-      },
-      {
-        "id": "narrator-mask",
-        "label": "Narrator Mask"
-      },
-      {
-        "id": "tier-1",
-        "label": "Stated (I)"
-      },
-      {
-        "id": "gaps-2-3",
-        "label": "Gaps (II–III)"
-      }
-    ],
-    "scrubber": {
-      "kind": "stage",
-      "label": "Epistemic Accretion",
-      "min": 0,
-      "max": 8,
-      "step": 1,
-      "playable": true,
-      "nullable": true,
-      "nullLabel": "All 9 Claims",
-      "stops": [
-        {
-          "value": 0,
-          "id": "claim-1",
-          "label": "#1 · Severian’s Alzabo Gestalt",
-          "detail": "Tier I · Urth · Thecla & ~1,000 prior Autarchs merged in Severian"
-        },
-        {
-          "value": 1,
-          "id": "claim-2",
-          "label": "#2 · Silkhorn & Rajan of Gaon",
-          "detail": "Tier I · Blue & Green · Silk’s scarred body narrates under Horn’s voice"
-        },
-        {
-          "value": 2,
-          "id": "claim-3",
-          "label": "#3 · Mainframe Riding & Inhumi",
-          "detail": "Tier I · Whorl & Blue · Echidna/Scylla/Kypris riding & blood-imprinting"
-        },
-        {
-          "value": 3,
-          "id": "claim-4",
-          "label": "#4 · Patera Silk = Typhon Clone",
-          "detail": "Tier II · Whorl · Calde Tussah’s cold-storage embryo lineage"
-        },
-        {
-          "value": 4,
-          "id": "claim-5",
-          "label": "#5 · Severian’s Hidden Family",
-          "detail": "Tier II · Urth · Waiter Ouen and resurrected grandmother Dorcas"
-        },
-        {
-          "value": 5,
-          "id": "claim-6",
-          "label": "#6 · Blue’s Mother = Scylla",
-          "detail": "Tier II · Whorl & Blue · Fragmented Mainframe Scylla in Blue’s sea"
-        },
-        {
-          "value": 6,
-          "id": "claim-7",
-          "label": "#7 · Gyoll Drowning Seam",
-          "detail": "Tier III · Urth · First Severian passage vs eidolon resurrection"
-        },
-        {
-          "value": 7,
-          "id": "claim-8",
-          "label": "#8 · Unnamed Twin Sister",
-          "detail": "Tier III · Urth · Guild custom echoing Little Severian and Severa"
-        },
-        {
-          "value": 8,
-          "id": "claim-9",
-          "label": "#9 · Soul Transplant vs Trauma",
-          "detail": "Tier III · Blue & Green · Neighbor merge vs Silk’s dissociation"
-        }
-      ]
-    },
     "lenses": [
       {
-        "id": "z-urth",
-        "label": "I · Urth (New Sun)",
-        "group": "Solar Realms"
+        "id": "all",
+        "label": "All twelve books"
       },
       {
-        "id": "z-whorl",
-        "label": "II · The Whorl (Long Sun)",
-        "group": "Solar Realms"
+        "id": "new-sun",
+        "label": "I · Brown Book (Vols. 1–5)"
       },
       {
-        "id": "z-bg",
-        "label": "III · Blue & Green (Short Sun)",
-        "group": "Solar Realms"
+        "id": "long-sun",
+        "label": "II · Book of Silk (Vols. 6–9)"
+      },
+      {
+        "id": "short-sun",
+        "label": "III · Blanko Scroll (Vols. 10–12)"
+      },
+      {
+        "id": "disputes",
+        "label": "IV · Contested readings"
       }
     ],
-    "narratorMask": {
-      "concealedContainers": [
-        "horn-soul-core",
-        "neighbor-membrane",
-        "inhumi-pods-hull"
-      ],
-      "concealedEntities": [
-        "ent-gyoll",
-        "ent-twin",
-        "ent-dorcas",
-        "ent-silk-whorl"
-      ],
-      "concealedTransfers": [
-        "riding",
-        "imprint"
-      ],
-      "surfaceLabel": "Severian & Silkhorn’s Surface Self-Account",
-      "maskNote": "Elevates Severian’s boast of eidetic recall and Silkhorn’s insistence ‘I am Horn’ while veiling buried parentage, Gyoll seams, and Neighbor containment."
-    },
-    "clickAction": "isolate",
     "presets": [
       {
+        "id": "book-of-silk-chronicle",
+        "label": "Book of Silk · Horn & Nettle",
+        "lens": "long-sun",
+        "focusId": "ms-horn-scribe"
+      },
+      {
         "id": "narrator-mask-veil",
-        "label": "Narrator Mask (Surface Self-Account)",
-        "note": "Veils buried hulls and unreliable seams while promoting Severian’s and Silkhorn’s self-justifying claims above stated evidence.",
-        "mode": "narrator-mask"
+        "label": "Severian’s narrator mask & loop",
+        "lens": "new-sun",
+        "focusId": "ms-severian"
       },
       {
-        "id": "tier-1-stated-canon",
-        "label": "Tier I · Textually stated",
-        "note": "Strips inferred and contested layers to expand the three textually stated pillars: Alzabo gestalt, Silkhorn narration, and Mainframe riding.",
-        "mode": "tier-1"
+        "id": "lizard-handoff",
+        "label": "Blanko Scroll & Lizard handoff",
+        "lens": "short-sun",
+        "focusId": "ms-lizard-break"
       },
       {
-        "id": "wolfe-open-seams",
-        "label": "Tiers II–III · implied & unreliable seams",
-        "note": "Exposes Wolfe’s critical puzzles: Silk as Typhon clone, Dorcas as grandmother, Scylla as Blue’s Mother, Gyoll drowning, and twin sister.",
-        "mode": "gaps-2-3"
-      },
-      {
-        "id": "silkhorn-nested-hull",
-        "label": "Claim #9 · Silkhorn Triple-Nested Hull",
-        "note": "Focuses Blue & Green’s concentric puzzle — Silk’s body, Neighbor dream-essence, and Horn’s voice — leaving transplant vs trauma unresolved.",
-        "lens": "z-bg",
-        "focusId": "claim-9"
-      },
-      {
-        "id": "whorl-mainframe-pantheon",
-        "label": "The Whorl · mainframe pantheon & clone",
-        "note": "Isolates Typhon’s digitized Pas core, Echidna/Scylla/Kypris riding vessels, and the cold-storage embryo lineage of Patera Silk.",
-        "lens": "z-whorl",
-        "focusId": "claim-4"
+        "id": "mother-scylla-dispute",
+        "label": "Dispute · Blue’s Mother = Scylla",
+        "lens": "disputes",
+        "focusId": "hyp-mother-scylla"
       }
     ]
   }

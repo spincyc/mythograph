@@ -278,7 +278,7 @@ test("the 14 diagram archetypes in the original theme proof meet WCAG 2.2 AA for
   // The proof also describes six proposed diagrams. Only its live sheets have builders.
   const { worlds } = compile({ ids: Object.keys(sheets) });
   const archetypes = new Set(worlds.map(w => w.geography.archetype));
-  assert.equal(worlds.length, 62);
+  assert.equal(worlds.length, 61);
   assert.equal(archetypes.size, 14);
   // Boards came after this proof. tests/board.test.js checks their own palette and washes.
   assert.deepEqual([...archetypes].sort(), diagram.registry.list().filter(a => a !== "board"));

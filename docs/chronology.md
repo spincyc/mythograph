@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,695 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,696 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1636 connections, including 267 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1639 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -32,7 +32,7 @@ The reader’s **Links** view lets you inspect 1636 connections, including 267 j
 | [Between Two Fires](#between-two-fires) | chronicle | 1 book | 35 | 6 |
 | [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 43 | 8 |
 | [The Dying Earth](#dying-earth) | chronicle | 4 books | 37 | 9 |
-| [The Solar Cycle](#solar-cycle) | cycle | 12 books | 57 | 15 |
+| [The Solar Cycle](#solar-cycle) | cycle | 12 books | 58 | 18 |
 | [The Sun Eater](#sun-eater) | warp · dilation | 7 books | 50 | 17 |
 | [The Broken Earth](#broken-earth) | warp · narrative | 3 books | 40 | 14 |
 | [Dune](#dune) | chronicle | 6 books | 52 | 23 |
