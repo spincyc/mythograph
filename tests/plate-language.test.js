@@ -2,10 +2,10 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
-const { compile } = require("../engine/spec");
+const { compile, discoverMaps } = require("../engine/spec");
 const D = require("../atlas/render/diagram");
 
-const activeIds = new Set(require("../data/collection.json").maps.map(p => p.split("/")[0]));
+const activeIds = new Set(discoverMaps().map(p => p.split("/")[0]));
 const { worlds } = compile({ ids: [
   "gravitys-rainbow-phase", "foundation-phase", "three-body-phase",
   "moby-dick-hierarchy", "red-rising-hierarchy",

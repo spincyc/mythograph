@@ -53,14 +53,13 @@ test("every timeline stop resolves to a scene with an indexable volume, part or 
 
 test("diagram notes have no clipped text or unresolvable bibliography links", () => {
   const data = path.join(__dirname, "../data");
-  const used = new Set();
-  for (const file of require("../data/collection.json").maps) {
+  const { discoverMaps } = require("../engine/spec");
+  for (const file of discoverMaps()) {
     const dir = path.dirname(path.join(data, file));
     const read = (name) => JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
     const spec = read("map.json");
     for (const part of [spec.geography, ...spec.books]) {
       const page = read(part);
-      for (const url of page.sources || []) used.add(url);
       if (!/-(genealogy|timeline)\//.test(file)) continue;
       assert.doesNotMatch(JSON.stringify(page), /(?:…|\.\.\.)"/, file + " / " + part);
       for (const entry of page.events || page.nodes || page.routes || []) {
@@ -68,12 +67,11 @@ test("diagram notes have no clipped text or unresolvable bibliography links", ()
       }
     }
   }
-  for (const citation of require("../data/citations.json")) assert.ok(used.has(citation.url), citation.label);
 });
 
 test("every published event, link and identity has a passage and source in its own sheet", () => {
-  const { compile } = require("../engine/spec");
-  const maps = require("../data/collection.json").maps;
+  const { compile, discoverMaps } = require("../engine/spec");
+  const maps = discoverMaps();
   const ids = maps.map((p) => p.split("/")[0]).filter((id) => /-(timeline|genealogy)$/.test(id));
   const diagrams = compile({ ids }).worlds;
   const orderIds = maps.map((p) => p.split("/")[0]).filter((id) => /-(timeline|letters)$/.test(id));

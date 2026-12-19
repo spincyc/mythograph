@@ -99,10 +99,20 @@ function merge(root, patches) {
         const [item] = document(path.join(root, "data", ref), part, id);
         for (const source of item?.sources || []) checkSource(source);
       }
-      const list = load("data/collection.json").maps;
-      if (!list.includes(ref)) {
-        checkNewMap(path.join(root, "data", ref));
-        list.push(ref);
+      const colSpec = load("data/collection.json");
+      if (Array.isArray(colSpec.maps)) {
+        if (!colSpec.maps.includes(ref)) {
+          checkNewMap(path.join(root, "data", ref));
+          colSpec.maps.push(ref);
+        }
+      } else {
+        const stageRel = "data/" + id + "/STAGE";
+        const stageAbs = path.join(root, stageRel);
+        const current = fs.existsSync(stageAbs) ? fs.readFileSync(stageAbs, "utf8").trim() : null;
+        if (current !== "live") {
+          checkNewMap(path.join(root, "data", ref));
+          changes.set(stageRel, { old: current ? current + "\n" : "", next: "live\n" });
+        }
       }
     }
     if (taxonomy) {
@@ -117,7 +127,11 @@ function merge(root, patches) {
         if (!sheetIds.size || !taxonomy.title || taxonomy.subject !== subject || maps.some(id => !sheetIds.has(id)))
           throw Error("Incomplete companion taxonomy for " + group);
         for (const id of sheetIds) {
-          if (!slug.test(id) || !load("data/collection.json").maps.includes(id + "/map.json"))
+          const colSpec = load("data/collection.json");
+          const exists = Array.isArray(colSpec.maps)
+            ? colSpec.maps.includes(id + "/map.json")
+            : fs.existsSync(path.join(root, "data", id, "map.json"));
+          if (!slug.test(id) || !exists)
             throw Error("Unknown companion sheet " + id);
           const sheet = load("data/" + id + "/map.json");
           if (sheet.companion !== group || sheet.category !== taxonomy.category)

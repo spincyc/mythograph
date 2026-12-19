@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { isDeepStrictEqual } = require("node:util");
-const { visitTargetPattern } = require("../engine/spec");
+const { visitTargetPattern, discoverMaps } = require("../engine/spec");
 const { resolvePart } = require("../engine/validation");
 const { chapterLengths } = require("./bible");
 const diagram = require("../atlas/render/diagram");
@@ -40,7 +40,7 @@ function parameterError(chart, key, value, controls, spec) {
 
 function loadCorpus() {
   const file = path.join(data, "collection.json");
-  const worlds = read(file).maps.map(ref => {
+  const worlds = discoverMaps(file).map(ref => {
     const map = resolvePart(file, ref, ref);
     const { id, geography, books } = read(map);
     const part = value => typeof value === "string" ? read(resolvePart(map, value, ref)) : value;

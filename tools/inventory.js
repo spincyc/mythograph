@@ -1,6 +1,7 @@
 // Packaging uses the same shelf identities and source register as the editorial report.
 const fs = require("node:fs");
 const path = require("node:path");
+const { discoverMaps } = require("../engine/spec");
 const mappings = require("../data/selection-identity.json");
 
 function check(condition, message) {
@@ -184,7 +185,7 @@ function routeRecord(route) {
 
 function localRows(worlds, collections, groups) {
   const byTitle = unique([...collections.values()], item => item.title, "collection title");
-  const maps = unique(json("data/collection.json").maps.map(file => {
+  const maps = unique(discoverMaps().map(file => {
     const spec = json("data/" + file);
     return { ...spec, dir: path.posix.dirname("data/" + file) };
   }), spec => spec.id, "sheet");

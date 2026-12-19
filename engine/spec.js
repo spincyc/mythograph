@@ -1,5 +1,6 @@
 // Version 1 compiles a standalone map or ordered collection. This is the only
 // code that understands source file structure. It neither renders nor writes.
+const fs = require("node:fs");
 const path = require("node:path");
 const { expect, record, list, string, boolean, unique, readJSON, document } = require("./validation");
 const { nightStyles } = require("./styles");
@@ -9,6 +10,74 @@ const { loadEngine, WORLD_W, WORLD_H } = require("./config");
 const defaultSpec = path.join(__dirname, "..", "data", "collection.json");
 const idPattern = /^[a-z][a-z0-9-]*$/;
 const visitTargetPattern = /^#([a-z][a-z0-9-]*)\?(event|item)=[a-z][a-z0-9-]*$/;
+const STAGES = ["note", "wip", "beta", "live", "off"];
+const BUILD_STAGES = {
+  live: new Set(["live"]),
+  beta: new Set(["beta", "live"]),
+  wip: new Set(["wip", "beta", "live"]),
+};
+
+function readStage(dir) {
+  const file = path.join(dir, "STAGE");
+  if (!fs.existsSync(file)) return null;
+  const value = fs.readFileSync(file, "utf8").trim();
+  expect(
+    STAGES.includes(value),
+    file,
+    `unknown stage ${JSON.stringify(value)} (expected one of ${STAGES.join(", ")})`,
+  );
+  return value;
+}
+
+function listStages(dataDir = path.dirname(defaultSpec)) {
+  const dir = path.resolve(dataDir);
+  const groups = { live: [], beta: [], wip: [], note: [], off: [], unstaged: [] };
+  const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const sub = path.join(dir, entry.name);
+    const stage = readStage(sub);
+    if (stage) groups[stage].push(entry.name);
+    else if (fs.existsSync(path.join(sub, "map.json"))) groups.unstaged.push(entry.name);
+  }
+  return groups;
+}
+
+function discoverMaps(specFile = defaultSpec, { stage } = {}) {
+  const file = path.resolve(specFile);
+  const root = readJSON(file);
+  if (Array.isArray(root.maps)) return root.maps;
+  if (root.maps !== undefined) {
+    expect(root.maps === "*/map.json", file + ".maps", 'expected map list or "*/map.json"');
+  }
+  const wanted = stage ?? process.env.STAGE ?? "live";
+  expect(
+    Object.hasOwn(BUILD_STAGES, wanted),
+    "STAGE",
+    `unknown build stage ${JSON.stringify(wanted)} (expected live, beta, or wip)`,
+  );
+  const allowed = BUILD_STAGES[wanted];
+  const dir = path.dirname(file);
+  const found = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const sub = path.join(dir, entry.name);
+    const itemStage = readStage(sub);
+    if (!itemStage || !allowed.has(itemStage)) continue;
+    const mapFile = path.join(sub, "map.json");
+    expect(fs.existsSync(mapFile), mapFile, `stage ${itemStage} requires map.json`);
+    const meta = readJSON(mapFile);
+    const lead = meta.lead === undefined ? false : boolean(meta.lead, mapFile + ".lead");
+    const companion = Boolean(meta.companion);
+    const group = String(meta.companion || meta.title || entry.name);
+    found.push({ ref: entry.name + "/map.json", id: entry.name, companion, group, lead });
+  }
+  found.sort((a, b) =>
+    Number(a.companion) - Number(b.companion)
+    || a.group.localeCompare(b.group)
+    || (a.lead === b.lead ? a.id.localeCompare(b.id) : a.lead ? -1 : 1));
+  return found.map((item) => item.ref);
+}
 const version = (obj, at) => expect(obj?.version === 1, at + ".version", "expected map spec version 1");
 function book(source, at, title, places, chart, companion) {
   record(source, at, ["title", "series", "unit", "limits", "sources", "routes"]);
@@ -124,6 +193,7 @@ function compileMap(input, at, owner, engine, options = {}) {
     "category",
     "preview",
     "layout",
+    "lead",
     "companion",
     "geography",
     "anchors",
@@ -143,6 +213,7 @@ function compileMap(input, at, owner, engine, options = {}) {
   const author = input.author === undefined ? "" : string(input.author, at + ".author");
   const layout = string(input.layout ?? engine.defaultLayout, at + ".layout");
   expect(Object.hasOwn(engine.layouts, layout), at + ".layout", "unknown layout " + layout);
+  if (input.lead !== undefined) boolean(input.lead, at + ".lead");
   // A companion sheet illustrates one research group's works and stays out
   // of the reviewed collections.
   const companion = input.companion === undefined ? undefined : string(input.companion, at + ".companion");
@@ -205,15 +276,30 @@ function bibliography(file, value) {
   return Object.fromEntries(pairs);
 }
 
-function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels, readWorld } = {}) {
+function compile({ spec = defaultSpec, engine: directory, ids = [], stage, allLevels, readWorld } = {}) {
   if (allLevels !== undefined) boolean(allLevels, "allLevels");
   const engine = loadEngine(directory);
   const file = path.resolve(spec);
   const root = readJSON(file);
   version(root, file);
-  const collection = Object.hasOwn(root, "maps");
+  const collection = !Object.hasOwn(root, "id");
+  const explicitMaps = collection && Array.isArray(root.maps);
   if (collection) record(root, file, ["version", "maps", "citations", "works", "aliases"]);
-  const items = collection ? list(root.maps, file + ".maps", 1) : [root];
+  let refs = collection ? (explicitMaps ? list(root.maps, file + ".maps", 1) : discoverMaps(file, { stage })) : null;
+  if (collection && !explicitMaps && ids.length) {
+    const known = new Set(refs.map((r) => r.split("/")[0]));
+    const dir = path.dirname(file);
+    for (const id of ids) {
+      if (known.has(id) || !idPattern.test(id)) continue;
+      const sub = path.join(dir, id);
+      const itemStage = fs.existsSync(sub) ? readStage(sub) : null;
+      if ((itemStage === "wip" || itemStage === "beta") && fs.existsSync(path.join(sub, "map.json"))) {
+        refs = [...refs, id + "/map.json"];
+        known.add(id);
+      }
+    }
+  }
+  const items = collection ? refs : [root];
   const maps = items.map((v, i) => {
     const [source, at] = document(file, v, collection ? file + ".maps[" + i + "]" : file);
     return { source, at, owner: typeof v === "string" ? at : file };
@@ -253,13 +339,18 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels, r
       expect(!activeIds.has(oldId), file + ".aliases." + oldId, "alias shadows active map " + oldId);
       const dest = string(target, file + ".aliases." + oldId);
       const baseId = dest.replace(/^#\/?/, "").split(/[?/@]/)[0];
-      expect(activeIds.has(baseId), file + ".aliases." + oldId, "unknown alias target " + baseId);
+      if (!activeIds.has(baseId)) {
+        if (explicitMaps) expect(false, file + ".aliases." + oldId, "unknown alias target " + baseId);
+        continue;
+      }
       aliases[oldId] = dest.replace(/^#\/?/, "");
     }
   }
   const { title, subtitle, sizes } = engine;
   const citations = root.citations === undefined ? undefined : bibliography(file, root.citations);
-  const works = root.works !== undefined && !ids.length ? require("./works").compileWorks(file, root.works, worlds) : null;
+  const works = root.works !== undefined && !ids.length
+    ? require("./works").compileWorks(file, root.works, worlds, { allowMissing: !explicitMaps })
+    : null;
   return { title, subtitle, sizes, worlds, ...(aliases ? { aliases } : {}), ...(citations ? { citations } : {}), ...(works ? { works } : {}) };
 }
-module.exports = { compile, defaultSpec, visitTargetPattern };
+module.exports = { compile, defaultSpec, discoverMaps, listStages, readStage, STAGES, BUILD_STAGES, visitTargetPattern };

@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const { compile } = require("../engine/spec");
+const { compile, discoverMaps } = require("../engine/spec");
 const { library } = require("../tools/data");
 const { review } = require("../tools/review");
 const { renderHTML, buildSite } = require("../tools/build");
@@ -19,7 +19,7 @@ const DATA_DIR = path.join(ROOT, "data");
 
 // The original collections provide switchable projections and lenses.
 // Companion scenes can have only one evidentially supported arrangement.
-const sheets = require("../data/collection.json").maps.map(ref => require("../data/" + ref));
+const sheets = discoverMaps().map(ref => require("../data/" + ref));
 const core = sheets.filter(m => !m.companion).map(m => m.id);
 const TIMELINE_IDS = sheets.map(m => m.id).filter(id => id.endsWith("-timeline")).sort();
 const GENEALOGY_IDS = core.filter(id => id.endsWith("-genealogy")).sort();
@@ -301,7 +301,7 @@ test("all 62 analytical diagrams across all 14 archetypes expose dynamic control
 
 test("40 cross-corpus comparative atlases validate cleanly against live sheets and Douay-Rheims Bible", () => {
   const cmp = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "comparisons.json"), "utf8"));
-  const colSet = new Set(require("../data/collection.json").maps.map((m) => m.split("/")[0]));
+  const colSet = new Set(discoverMaps().map((m) => m.split("/")[0]));
   assert.equal(cmp.atlases.length, 40);
   assert.equal(new Set(cmp.atlases.map(a => a.id)).size, 40);
   let totalEntries = 0;

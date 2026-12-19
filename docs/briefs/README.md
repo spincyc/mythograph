@@ -154,7 +154,7 @@ Curly quotes. No exclamation marks. No words about the sheet’s own data. Every
 For a **new sheet**, in this order:
 
 1. Copy the folder your script wrote (`.scratch/kit/<id>/` by default) to `data/<id>/`, leaving out `picture.svg`. It holds `map.json`, `geography.json`, `places.json`, `passages.json`, `land.json` for a map, and one file for each volume named in the `books` list of `map.json`. In `map.json` set `"companion"` to the group id named in the brief.
-2. Add `"<id>/map.json"` to the end of `maps` in `data/collection.json`.
+2. Set `data/<id>/STAGE` to `wip` while drafting, `beta` for preview (`STAGE=beta make site`), or `live` to publish. Directories without `STAGE` are ignored.
 3. In `data/works/<subject>.json`, give each work of the group `"sheet": "<id>"` and `"book": "<its title exactly as in books/>"`.
 4. Add a row for the sheet to the table in `README.md`, next to similar ones. The numbers are filled in for you.
 5. Add a sentence to the list of companion sheets in `docs/volume-plates.md`, and the licence line if you used map data that needs one.
@@ -162,7 +162,7 @@ For a **new sheet**, in this order:
 
 For a **redrawn sheet**, keep the sheet’s id and every place, person and event id that is still right. People have linked to them. List the ones you drop.
 
-Then bring the tests up to date. These pin totals and will fail until you change them: `tests/inventory.test.js` (routes, visits, returns), `tests/guide.test.js` (totals in the README), `tests/companion-sheets.test.js` (list of companion sheets), `tests/evidence.test.js`, `tests/lint-canon.test.js` and `tests/platform.test.js` (number of sheets). Change a number only after you have checked that the new one is right. Never weaken a test that checks a fact about a book. If a fact was wrong, correct it and say what you read.
+Run `node tools/guide.js` if you added a new public sheet row to `README.md`, and verify with `make test`. Never weaken a test that checks a fact about a book. If a fact was wrong, correct it and say what you read.
 
 Add one test for the new sheet that checks what the book says about it, such as “the island is nine miles by five” or “Jane reaches Whitcross after Thornfield”. `tests/companion-sheets.test.js` has examples.
 

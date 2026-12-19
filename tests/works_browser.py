@@ -104,7 +104,13 @@ def check(browser, source, width):
                 return seen.length && seen.every(c => c.width > 150 && c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3]);
             }""")
         fits()
-        expect(get(".library-nav .nav-count")).to_have_text(["14", "57", "73"])
+        expected_nav = page.evaluate("""() => [
+            String(atlasData.catalogue.tours),
+            String(atlasData.catalogue.themes),
+            String(atlasData.bible.length),
+        ]""")
+        assert all(int(n) > 0 for n in expected_nav), expected_nav
+        expect(get(".library-nav .nav-count")).to_have_text(expected_nav)
         expect(get("#shelves .holding-parts")).to_have_count(48)
         expect(get("#shelves .holding-question")).to_have_count(48)
 
@@ -268,7 +274,8 @@ def audit(browser, standalone):
             }
             return counts;
         }""")
-        assert sum(totals.values()) == 694, totals
+        expected_works = page.evaluate('() => Object.keys(JSON.parse(document.getElementById("works-data").textContent).links.works).length')
+        assert sum(totals.values()) == expected_works and expected_works > 0, (totals, expected_works)
         assert not errors, errors
         print("Opened every earlier work address:", json.dumps(totals))
 

@@ -17,7 +17,7 @@ def check(tab, width):
     })
     js = tab.js
     js("openTaxonomy.focus(); openTaxonomy.click()")
-    tab.wait("document.getElementById('browseResults')?.children.length === 58")
+    tab.wait(f"document.getElementById('browseResults')?.children.length === {len(data['collections'])}")
     assert js("browseBody.scrollWidth === browseBody.clientWidth")
     assert js("Array.from(browseResults.querySelectorAll('[data-collection]'), b => b.dataset.collection)") == [
         c["id"] for c in data["collections"]

@@ -2,13 +2,13 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { compile } = require("../engine/spec");
+const { compile, discoverMaps } = require("../engine/spec");
 const { chapterLengths } = require("../tools/bible");
 const { loadReader, checkRoute } = require("./reader-route");
 const { version, tours } = require("../data/tours.json");
 const { atlases } = require("../data/comparisons.json");
 const entries = atlases.flatMap((atlas) => atlas.entries);
-const maps = new Set(require("../data/collection.json").maps);
+const maps = new Set(discoverMaps());
 const stops = tours.flatMap((tour) => tour.stops);
 
 // The two original tours use shared fixture and citation IDs. Later tours

@@ -115,8 +115,8 @@ function curate({ entries: works, subjects }, worlds, { bible = false, tours = f
       questions,
       genres: GENRES,
       meta,
-      tours: tours ? require("../data/tours.json").tours.length : 0,
-      themes: taxonomy ? require("../data/taxonomy.json").collections.length : 0,
+      tours: tours ? deriveTours(worlds).tours.length : 0,
+      themes: taxonomy ? deriveTaxonomy(worlds).collections.length : 0,
     };
   }
 
@@ -134,4 +134,79 @@ function curate({ entries: works, subjects }, worlds, { bible = false, tours = f
   return { entries, ...data };
 }
 
-module.exports = { curate, destination, studyAddress, category };
+function deriveTaxonomy(worlds, raw = require("../data/taxonomy.json")) {
+  const shelves = new Map();
+  const companionGroups = new Map();
+  for (const w of worlds) {
+    const geo = typeof w.geography === "object" && w.geography ? w.geography : null;
+    const chart = geo?.chart || "land";
+    const archetype = geo?.archetype;
+    if (w.companion) {
+      let comp = companionGroups.get(w.companion);
+      if (!comp) {
+        comp = { id: w.companion, title: w.title, category: w.category, sheets: [] };
+        companionGroups.set(w.companion, comp);
+      }
+      comp.sheets.push(w.id);
+      continue;
+    }
+    let shelf = shelves.get(w.title);
+    if (!shelf) {
+      shelf = { worldId: w.id, forms: new Set() };
+      shelves.set(w.title, shelf);
+    }
+    shelf.forms.add(chart);
+    if (archetype) shelf.forms.add(archetype);
+  }
+  const collections = [];
+  for (const entry of raw.collections || []) {
+    const shelf = shelves.get(entry.title);
+    if (!shelf) continue;
+    collections.push({
+      ...entry,
+      worldId: shelf.worldId,
+      visualForms: [...shelf.forms].sort(),
+    });
+  }
+  const liveIds = new Set(collections.map((c) => c.id));
+  const heritageLinks = (raw.heritageLinks || []).filter((h) => liveIds.has(h.from) && liveIds.has(h.to));
+  const rawCompanions = new Map((raw.companions || []).map((c) => [c.id, c]));
+  const companions = [...companionGroups.values()]
+    .map((group) => {
+      const existing = rawCompanions.get(group.id);
+      return {
+        id: group.id,
+        title: existing?.title || group.title,
+        ...(existing?.subject ? { subject: existing.subject } : {}),
+        category: existing?.category || group.category,
+        sheets: [...group.sheets].sort(),
+      };
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const vocabFor = (field, preferred = []) => {
+    const used = new Set(collections.flatMap((c) => c[field]));
+    const ordered = preferred.filter((v) => used.has(v));
+    for (const v of [...used].sort()) if (!ordered.includes(v)) ordered.push(v);
+    return ordered;
+  };
+  const vocabulary = {
+    era: vocabFor("era", raw.vocabulary?.era),
+    spatialScale: vocabFor("spatialScale", raw.vocabulary?.spatialScale),
+    temporalGeometry: vocabFor("temporalGeometry", raw.vocabulary?.temporalGeometry),
+    visualForms: [...new Set(collections.flatMap((c) => c.visualForms))].sort(),
+  };
+  return { version: raw.version || 1, vocabulary, collections, heritageLinks, companions };
+}
+
+function deriveTours(worlds, raw = require("../data/tours.json")) {
+  const present = new Set(worlds.map((w) => w.id));
+  const tours = (raw.tours || [])
+    .map((tour) => ({
+      ...tour,
+      stops: tour.stops.filter((s) => s.kind === "bible" || present.has(s.worldId)),
+    }))
+    .filter((tour) => tour.stops.length > 0);
+  return { version: raw.version || 1, tours };
+}
+
+module.exports = { curate, destination, studyAddress, category, deriveTaxonomy, deriveTours };

@@ -36,10 +36,10 @@ function cli(name, run) {
         : name === "check"
           ? "[--all-levels] "
           : "") +
-    "[--spec FILE] [--engine DIR] [MAP_ID ...]";
+    "[--spec FILE] [--engine DIR] [--stage STAGE] [MAP_ID ...]";
   try {
     const { values, positionals } = parseArgs({
-      options: { ...extra, spec: { type: "string" }, engine: { type: "string" }, help: { type: "boolean" } },
+      options: { ...extra, spec: { type: "string" }, engine: { type: "string" }, stage: { type: "string" }, help: { type: "boolean" } },
       allowPositionals: true,
     });
     if (values.help) return console.log(usage);

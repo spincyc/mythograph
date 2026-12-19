@@ -259,7 +259,9 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         assert "data/taxonomy.json" not in cdp.served_paths
         assert "taxonomy" not in manifest and manifest["_taxonomyUrl"] == "data/taxonomy.json"
         taxonomy = eval_js(cdp, sid, "fetch(atlasData._taxonomyUrl).then(r => r.json())", await_promise=True)
-        assert taxonomy == json.loads((REPO / "data/taxonomy.json").read_text(encoding="utf-8"))
+        assert taxonomy == json.loads((site_dir / "data/taxonomy.json").read_text(encoding="utf-8"))
+        manifest_ids = {w["id"] for w in manifest["worlds"]}
+        assert all(c["worldId"] in manifest_ids and c["visualForms"] for c in taxonomy["collections"])
         expected_worlds = len(manifest["worlds"])
         expected_entries = len({w.get("title") or w["name"] for w in manifest["worlds"]}) + len(manifest["library"])
         landing = eval_js(cdp, sid, """(() => ({

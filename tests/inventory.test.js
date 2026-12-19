@@ -58,9 +58,11 @@ test("only the two abbey captions change shelf membership, preserving the Whorl'
     assert.deepEqual(membership(after), old, id);
   }
   const whorl = rows.filter(row => row.selection === "solar-cycle/return-to-the-whorl");
-  assert.deepEqual(whorl.map(row => row.series), [
-    "The Book of the Short Sun · Whorl Arc", "The Book of the Short Sun", "The Book of the Short Sun",
-  ]);
+  assert.deepEqual(Object.fromEntries(whorl.map(row => [row.world, row.series])), {
+    "solar-whorl": "The Book of the Short Sun · Whorl Arc",
+    "solar-blue-green": "The Book of the Short Sun",
+    "solar-cycle-timeline": "The Book of the Short Sun",
+  });
   assert.equal(summary.reviewedMembers, 9);
   assert.equal(candidates.length, 359);
   assert.ok(candidates.every(c => c.matches.length === 1));

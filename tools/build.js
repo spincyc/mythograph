@@ -8,6 +8,7 @@ const { gzipSync } = require("node:zlib");
 const path = require("node:path");
 const vm = require("node:vm");
 const { library } = require("./data");
+const { deriveTaxonomy, deriveTours } = require("./library");
 const figures = require("../atlas/reader/volume-figure");
 const { bibleIndex, renderBible, travelIndex } = require("./bible");
 const SITE_ORIGIN = "https://spincyc.github.io/mythograph/";
@@ -1138,8 +1139,8 @@ function readerCitations(data, comparisons) {
   for (const { relief, ...sheet } of data.worlds) hash.update(JSON.stringify(sheet));
   hash.update(JSON.stringify(comparisons));
   if (data.offered) hash.update(JSON.stringify(data.offered));
-  if (data.tours) hash.update(JSON.stringify(require("../data/tours.json")));
-  if (data.taxonomy) hash.update(JSON.stringify(require("../data/taxonomy.json")));
+  if (data.tours) hash.update(JSON.stringify(deriveTours(data.worlds)));
+  if (data.taxonomy) hash.update(JSON.stringify(deriveTaxonomy(data.worlds)));
   const urls = new Set();
   for (const w of data.worlds) {
     for (const src of w.geography.sources || []) urls.add(src);
@@ -1551,8 +1552,8 @@ function renderHTML(data, options = {}) {
   const embedded =
     (data.offered ? embed("works", { links: data.offered.links }) : "") +
     (data.bible ? embed("bible", renderBible(undefined, data.shared.font)) : "") +
-    (data.taxonomy ? embed("taxonomy", require("../data/taxonomy.json")) : "") +
-    (data.tours ? embed("tours", require("../data/tours.json")) : "");
+    (data.taxonomy ? embed("taxonomy", deriveTaxonomy(data.worlds)) : "") +
+    (data.tours ? embed("tours", deriveTours(data.worlds)) : "");
   const json = JSON.stringify(compact).replaceAll("<", "\\u003c");
   const parts = {
     SYMBOLS: read("symbols.svg").trimEnd(),
@@ -1736,9 +1737,32 @@ function writeIndexes(data, dir, options = {}) {
     });
   }
 
-  // Remove retired pages/assets when rebuilding an existing site directory.
+  // Remove retired pages/assets and any sheets no longer in this build stage.
   for (const stale of ["studies.html", "data/comparisons.json", "data/figures", "data/studies"]) {
     fs.rmSync(path.join(dir, stale), { recursive: true, force: true });
+  }
+  const keepData = new Set([
+    "manifest.json", "search.json", "links.json", "taxonomy.json", "tours.json",
+    ...manifestWorlds.map((w) => w.id + ".json"),
+  ]);
+  for (const file of fs.readdirSync(path.join(dir, "data"))) {
+    if (file.endsWith(".json") && !keepData.has(file)) fs.rmSync(path.join(dir, "data", file), { force: true });
+  }
+  const keepThumbs = new Set(manifestWorlds.map((w) => path.basename(w._thumbUrl)));
+  for (const file of fs.readdirSync(path.join(dir, "thumbs"))) {
+    if (!file.startsWith("bible-") && !keepThumbs.has(file)) fs.rmSync(path.join(dir, "thumbs", file), { force: true });
+  }
+  const keepRelief = new Set(manifestWorlds.map((w) => w._reliefUrl && path.basename(w._reliefUrl)).filter(Boolean));
+  if (fs.existsSync(path.join(dir, "relief"))) {
+    for (const file of fs.readdirSync(path.join(dir, "relief"))) {
+      if (!keepRelief.has(file)) fs.rmSync(path.join(dir, "relief", file), { force: true });
+    }
+  }
+  const keepReliefHd = new Set(manifestWorlds.map((w) => w._reliefHdUrl && path.basename(w._reliefHdUrl)).filter(Boolean));
+  if (fs.existsSync(path.join(dir, "relief-hd"))) {
+    for (const file of fs.readdirSync(path.join(dir, "relief-hd"))) {
+      if (!keepReliefHd.has(file)) fs.rmSync(path.join(dir, "relief-hd", file), { force: true });
+    }
   }
   // Companion plates and work register addresses load on demand.
   const extras = [];
@@ -1753,13 +1777,15 @@ function writeIndexes(data, dir, options = {}) {
   if (data.offered) {
     put("data/links.json", JSON.stringify(data.offered.links));
   }
-  if (data.taxonomy) {
-    fs.copyFileSync(path.join(__dirname, "../data/taxonomy.json"), path.join(dir, "data", "taxonomy.json"));
+  const derivedTaxonomy = data.taxonomy ? deriveTaxonomy(data.worlds) : null;
+  const derivedTours = data.tours ? deriveTours(data.worlds) : null;
+  if (derivedTaxonomy) {
+    fs.writeFileSync(path.join(dir, "data", "taxonomy.json"), JSON.stringify(derivedTaxonomy, null, 2) + "\n");
   }
-  if (data.tours) {
-    fs.copyFileSync(path.join(__dirname, "../data/tours.json"), path.join(dir, "data", "tours.json"));
+  if (derivedTours) {
+    fs.writeFileSync(path.join(dir, "data", "tours.json"), JSON.stringify(derivedTours, null, 2) + "\n");
   }
-  const search = buildCompactSearch(data.worlds, null, data.tours && require("../data/tours.json").tours);
+  const search = buildCompactSearch(data.worlds, null, derivedTours?.tours);
   fs.writeFileSync(path.join(dir, "data", "search.json"), siteJSON(search, options, ["t", "r", "g", "p", "a"]));
   fs.writeFileSync(
     path.join(dir, "data", "manifest.json"),

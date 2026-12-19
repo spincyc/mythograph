@@ -14,8 +14,9 @@ const { inventory } = require("../research/audit-v2/diagrams-65-audit.json");
 const { anchorReview } = require("../research/audit-v2/novels-audit.json");
 const { witnesses } = require("../research/audit-v2/comparisons-audit.json");
 const { atlases, domains } = require("../data/comparisons.json");
+const { discoverMaps } = require("../engine/spec");
 const collectionSpec = require("../data/collection.json");
-const worlds = new Set(collectionSpec.maps.map(file => file.split("/")[0]));
+const worlds = new Set(discoverMaps().map(file => file.split("/")[0]));
 const retiredAliases = new Set(Object.keys(collectionSpec.aliases || {}));
 const geography = id => require(`../data/${id}/geography.json`);
 const ids = rows => rows.map(row => row.id);
@@ -389,7 +390,7 @@ const destinations = {
   "calendar/9": { step: 930 },
   "houses/4": { state: { lens: "departures" } },
   "selves/7": { date: "Parallel to events on Rakis", eventLocator: "Heretics of Dune · Refuge in the no-globe" },
-  "archive/3": { state: { lens: "new-sun", focusId: "ms-severian" } },
+  "archive/3": { state: { mode: "narrator-mask" } },
   "frames/3": { route: "#sorcerers-house-letters?preset=all-letters", state: { lens: "all", focusId: "l01" } },
 };
 

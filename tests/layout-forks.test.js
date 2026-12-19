@@ -1,11 +1,11 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const diagram = require("../atlas/render/diagram");
-const { compile } = require("../engine/spec");
+const { compile, discoverMaps } = require("../engine/spec");
 const { review } = require("../tools/review");
 const { typeWidth } = require("../tools/type");
 
-const activeIds = new Set(require("../data/collection.json").maps.map(p => p.split("/")[0]));
+const activeIds = new Set(discoverMaps().map(p => p.split("/")[0]));
 const forkIds = ["bas-lag-forks", "aegypt-forks", "pirate-freedom-forks"].filter(id => activeIds.has(id));
 assert.ok(forkIds.length >= 2, "expected at least two live diagram:forks sheets");
 const { worlds } = compile({ ids: forkIds });

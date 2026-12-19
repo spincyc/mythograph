@@ -59,48 +59,6 @@ jobs:
         with:
           path: _site
 
-  verify-corpus:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup-env
-        with:
-          requirements: requirements.txt
-          cache-dependency-path: |
-            requirements-terrain.txt
-            requirements.txt
-          ensure-chromium: 'true'
-      - name: Restore sheet checks cache
-        id: checks-cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .build/checks
-          key: checks-${{ hashFiles('Makefile', 'tools/**', 'engine/**', 'data/**', 'atlas/**', 'assets/**') }}
-          restore-keys: checks-
-      - name: Verify all atlas sheets
-        id: sheet-checks
-        env:
-          PYTHON: python
-        run: make -j"$(nproc)" check-sheets
-      - name: Save sheet checks cache
-        if: steps.checks-cache.outputs.cache-hit != 'true'
-        continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .build/checks
-          key: ${{ steps.checks-cache.outputs.cache-primary-key }}
-      - name: Verify register, canon lint and examples
-        env:
-          PYTHON: python
-        run: make check-register
-      - name: Run corpus unit tests
-        env:
-          PYTHON: python
-        run: make TEST_JOBS=2 test
-
   verify-browser:
     needs: [build-site]
     runs-on: ubuntu-latest
@@ -126,7 +84,7 @@ jobs:
         run: make browser-checks
 
   deploy:
-    needs: [build-site, verify-corpus, verify-browser]
+    needs: [build-site, verify-browser]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -30,7 +30,8 @@ test("all pilot routes, live sheet IDs, tour stops and Bible books yield public 
     const got = cite({ ...fixture, title: "Mythograph", revision }, bible);
     assert.equal(got.permalink, base + fixture.route);
   }
-  for (const file of require("../data/collection.json").maps) {
+  const { discoverMaps } = require("../engine/spec");
+  for (const file of discoverMaps()) {
     const id = file.split("/")[0];
     assert.equal(cite({ ...sheet, id, route: "#" + id }).permalink, base + "#" + id);
   }

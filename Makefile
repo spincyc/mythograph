@@ -7,7 +7,8 @@ PYTHON ?= python3
 # Several suites each load the entire corpus or start Chromium. Keep their
 # subprocesses bounded while Make also runs the independent sheet jobs.
 TEST_JOBS ?= 3
-export PYTHON
+STAGE ?= live
+export PYTHON STAGE
 SITE ?= _site
 BUILD := .build
 EMIT := $(NODE) tools/emit.js
@@ -22,14 +23,17 @@ REGISTER := $(wildcard data/*.json data/works/*.json data/figures/*.json data/pl
 FONTS := $(wildcard assets/*.woff2) assets/OFL.txt
 ASSETS := $(BUILD)/assets/app.min.js $(BUILD)/assets/app.min.css
 DEPS := $(BUILD)/deps.mk
+STAGE_STAMP := $(BUILD)/stage.stamp
 
 ifneq ($(MAKECMDGOALS),clean)
+STAGE_LIST := $(STAGE):$(sort $(wildcard data/*/STAGE))
+$(shell mkdir -p $(BUILD) && tmp="$(STAGE_STAMP).tmp.$$$$" && printf '%s\n' '$(STAGE_LIST)' > "$$tmp" && (cmp -s "$$tmp" $(STAGE_STAMP) 2>/dev/null && rm -f "$$tmp" || mv "$$tmp" $(STAGE_STAMP)))
 include $(DEPS)
 endif
 
-$(DEPS): data/collection.json tools/make-deps.js $(ENGINE) $(wildcard data/*/map.json data/*/geography.json data/*/land.json)
+$(DEPS): $(STAGE_STAMP) data/collection.json tools/make-deps.js $(ENGINE) $(wildcard data/*/STAGE data/*/map.json data/*/geography.json data/*/land.json)
 	@mkdir -p $(@D)
-	@$(NODE) tools/make-deps.js > $@.tmp && mv $@.tmp $@
+	@tmp="$@.tmp.$$$$"; $(NODE) tools/make-deps.js > "$$tmp" && (cmp -s "$$tmp" $@ 2>/dev/null && rm -f "$$tmp" || mv "$$tmp" $@)
 
 WORLDS := $(SHEETS:%=$(BUILD)/worlds/%.json)
 THUMBS := $(SHEETS:%=$(SITE)/thumbs/%.svg.json)
@@ -88,7 +92,9 @@ dist/plates-%.tar.zst: $(BUILD)/worlds/%.json $(RASTER) $(RENDER) tools/package.
 	  -I "zstd -10 -T1 -q" -cf $@ -C .scratch/plates -- $*
 	zstd -tq $@
 
-.PHONY: check check-sheets check-register test browser-checks verify tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
+.PHONY: status check check-sheets check-register test browser-checks verify tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
+status:
+	@$(NODE) tools/status.js
 # The suites load the whole corpus or start Chromium; under -j they must not
 # compete with the sheet checks, so they start only once those have passed.
 check: check-sheets check-register
@@ -123,4 +129,4 @@ budgets: site
 release-bundles: dist/mythograph-vector.html $(COLLECTIONS:%=dist/offline-%.html)
 plate-packs: $(SHEETS:%=dist/plates-%.tar.zst)
 clean:
-	rm -rf $(BUILD)/assets $(BUILD)/worlds $(BUILD)/checks $(DEPS) $(STATE) _site dist
+	rm -rf $(BUILD)/assets $(BUILD)/worlds $(BUILD)/checks $(DEPS) $(STAGE_STAMP) $(STATE) _site dist

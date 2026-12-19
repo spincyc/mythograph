@@ -4,7 +4,8 @@ const { curate } = require("../tools/library");
 const { subjects } = require("../data/works/index.json");
 
 // The catalogue needs only the public sheet headings and work register.
-const worlds = require("../data/collection.json").maps.map(file => require("../data/" + file));
+const { discoverMaps } = require("../engine/spec");
+const worlds = discoverMaps().map(file => require("../data/" + file));
 const entries = subjects.flatMap(({ id, file }) => require("../data/works/" + file).map(w => ({ ...w, subject: id })));
 const source = { entries, subjects: Object.fromEntries(subjects.map(s => [s.id, s.label])) };
 const offered = curate(source, worlds, { bible: true, studies: true, tours: true, taxonomy: true });

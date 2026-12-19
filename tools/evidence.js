@@ -67,7 +67,8 @@ function auditReferences() {
     }
     visit(content);
   }
-  for (const file of json("data/collection.json").maps) {
+  const { discoverMaps } = require("../engine/spec");
+  for (const file of discoverMaps()) {
     const sheet = json("data/" + file);
     check(sheet.version === 1, "Unknown atlas schema " + file);
     for (const child of [sheet.geography, ...sheet.books || []]) {
