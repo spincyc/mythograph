@@ -5,7 +5,7 @@ const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
 
-const ids = ["sorcerers-house", "sorcerers-house-genealogy", "sorcerers-house-letters"];
+const ids = ["sorcerers-house", "sorcerers-house-genealogy", "sorcerers-house-letters", "sorcerers-house-timeline"];
 const { worlds } = compile({ ids });
 
 test("Letter 44 bears George’s name but leaves open whether Bax wrote it", () => {

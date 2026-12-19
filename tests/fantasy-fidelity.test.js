@@ -103,25 +103,29 @@ test("Gylf and Old Man Toug join Able before his ascent to Skai", () => {
   assert.doesNotMatch(event(g, "wk-skai-battles").note, /winning.*Gylf/);
 });
 
-test("the 2010 Sorcerer's House letters board follows the 44 letters and separates the Compiler’s Note", () => {
+test("the 2010 Sorcerer's House letters wheel and chronology separate correspondence from event time", () => {
   const g = data("sorcerers-house-letters/geography");
+  const tl = timeline("sorcerers-house");
   const house = data("sorcerers-house/book-01");
-  assert.doesNotMatch(JSON.stringify([g, house]), /sixty-five|65[- ]letter|LXV|letters? [IVXL]+\b/i);
-  const axis = g.spec.find((m) => m.mark === "axis");
-  assert.deepEqual(axis.range, [1, 44]);
-  assert.equal(axis.label, "Print order");
+  assert.doesNotMatch(JSON.stringify([g, tl, house]), /sixty-five|65[- ]letter|LXV|letters? [IVXL]+\b/i);
+  const seal = g.spec.find((m) => m.id === "bax-seal");
+  assert.ok(seal && seal.mark === "dot", "Bax stands at the center of the correspondence wheel");
   const letters = g.spec.filter((m) => /^l\d\d$/.test(m.id || ""));
   assert.equal(letters.length, 44);
-  assert.ok(letters.every((m, i) => i === 0 || letters[i - 1].at[0] < m.at[0]), "the comb keeps print order");
+  // Letters 1..43 sit radially around Bax’s central seal; Letter 44 stands outside the rim at 12 o'clock.
   for (const m of letters) {
-    assert.equal(m.locator, "Letter " + Number(m.id.slice(1)));
-    assert.ok(m.name.startsWith("Letter " + Number(m.id.slice(1)) + " · "), m.id + " name carries its number");
+    const n = Number(m.id.slice(1));
+    assert.equal(m.locator, "Letter " + n);
+    assert.equal(m.label, String(n), m.id + " carries its printed letter number on the badge");
+    assert.ok(m.name.startsWith("Letter " + n + " · "), m.id + " name carries its number");
     assert.ok(m.refs.includes(0), m.id + " cites the edition");
+    const dist = Math.hypot(m.at[0] - seal.at[0], m.at[1] - seal.at[1]);
+    if (n <= 43) assert.ok(Math.abs(dist - 274) < 2, m.id + " lies on the correspondent rim");
+    else assert.ok(dist > 320 && m.at[1] < seal.at[1] - 300, "Letter 44 stands outside the rim at 12 o'clock");
   }
-  // One dinner is told three times, and the siege night keeps its own square.
-  const nights = g.spec.filter((m) => m.mark === "link" && m.lens === "events");
-  assert.deepEqual(nights.filter((l) => l.to === "night-lakeshore").map((l) => l.from), ["l23", "l25", "l26"]);
-  assert.equal(g.spec.find((m) => m.id === "night-siege").locator, "Letter 41");
+  const georgeCords = g.spec.filter((m) => m.mark === "link" && Array.isArray(m.lens) && m.lens.includes("george") && (Array.isArray(m.from) || Array.isArray(m.to)));
+  assert.equal(georgeCords.filter((l) => Array.isArray(l.from) && /^l\d\d$/.test(String(l.to))).length, 14, "14 outgoing cords from Bax to George");
+  assert.equal(georgeCords.filter((l) => l.from === "l37" && Array.isArray(l.to)).length, 1, "1 lone incoming cord from George (#37) to Bax");
   // The deed chain and the duel keep their own letters; the trunk call is kept apart from the deed.
   assert.deepEqual(["deed-chain", "duel-chain", "who-signs"].map(id => {
     const { from, to } = g.spec.find((m) => m.id === id);
@@ -129,8 +133,6 @@ test("the 2010 Sorcerer's House letters board follows the 44 letters and separat
   }), [["l02", "l34"], ["l37", "l44"], ["l41", "l44"]]);
   assert.ok(g.spec.find((m) => m.id === "l02").refs.includes(1), "the deed letter cites the deed page");
   assert.ok(g.spec.find((m) => m.id === "l24").refs.includes(2), "Shell’s report cites Iron Mike");
-  const georgeOut = g.spec.find((m) => m.id === "hub-george-out");
-  assert.equal(georgeOut.text.split("·").length, 14);
   assert.match(g.spec.find((m) => m.id === "silence").text, /challenge, Letter 37/);
   // The closing letter stays disputed, and the Compiler’s Note is kept apart from it.
   const l44 = letters.find((m) => m.id === "l44");
@@ -141,6 +143,14 @@ test("the 2010 Sorcerer's House letters board follows the 44 letters and separat
   assert.match(compiler.note, /authorship of Letter 44 open/);
   assert.ok(compiler.refs.includes(4));
   assert.match(g.spec.find((m) => m.id === "as-printed").text, /p\. 295 · the compiler prints it as George’s/);
+  // Event chronology lives cleanly on the companion sorcerers-house-timeline sheet:
+  // Lakeshore dinner (L23/25/26) clusters in story time before Shell’s L24 report, and L42 looks back to siege night L41.
+  assert.ok(tl.events.length >= 44, "chronology covers all 44 letters and simultaneous nights");
+  const e23 = event(tl, "sh-lakeshore"), e24 = event(tl, "sh-shell"), e25 = event(tl, "sh-mary"), e26 = event(tl, "sh-wolves");
+  assert.ok(e23.t < e25.t && e25.t < e26.t && e26.t < e24.t, "Lakeshore drive clusters in story time apart from Shell’s L24");
+  assert.ok(e23.readingOrder < e24.readingOrder && e24.readingOrder < e25.readingOrder, "readingOrder preserves printed L23 < L24 < L25");
+  const siege = event(tl, "sh-midnight-siege"), doris = event(tl, "sh-doris-return");
+  assert.ok(Math.abs(doris.t - siege.t) < 0.5 && doris.readingOrder > siege.readingOrder, "Doris’s L42 reports siege night from later in readingOrder");
 });
 
 test("Flay returns from exile to face Swelter", () => {

@@ -14,7 +14,7 @@ const [x, y] = [name => at(name)[0], name => at(name)[1]];
 
 test("a companion sheet stays out of the thematic catalogue, and every volume on it opens from one work", () => {
   assert.deepEqual(companions.map(w => w.id), [
-    "sorcerers-house", "sorcerers-house-letters", "sorcerers-house-genealogy",
+    "sorcerers-house", "sorcerers-house-letters", "sorcerers-house-timeline", "sorcerers-house-genealogy",
     "narnia", "tain", "treasure-island", "sherlock-holmes",
     "jane-eyre", "the-moonstone", "woman-in-white", "pride-and-prejudice",
     "two-cities", "middlemarch", "baker-street", "great-expectations",

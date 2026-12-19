@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 162 timelines. Their 9,696 events and 1639 links each have a locator and at least one source. The 80 genealogies have 2840 cards and 679 named forms with context. Each card identifies a scene or passage and cites its evidence. The 266 analytical diagrams use 15 forms with 286 zoomable zones and 5485 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,773 events and 1646 links each have a locator and at least one source. The 80 genealogies have 2840 cards and 679 named forms with context. Each card identifies a scene or passage and cites its evidence. The 266 analytical diagrams use 15 forms with 286 zoomable zones and 5475 indexed stops.
 
 <!-- /guide -->
 
@@ -70,7 +70,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Elric Saga | [cycle · 45](../data/elric-timeline/geography.json) | — | [cosmology · Law, Chaos & the Cosmic Balance](../data/elric-cosmology/map.json) | **Cosmic Balance & Million Spheres Phase-Space** · **Eternal Champion Archetype Correspondence Table** · **Publication-Order vs. Internal-Chronology Reading Braider** |
 | Empire of Salt | [braid · 29](../data/empire-of-salt-timeline/geography.json) | — | [faction-board · The Twelve Families & Darien Conspiracies](../data/empire-of-salt-board/map.json) | **Twelve Families & Faction Power-Balance Web** · **Salt-Empire Relic & Supernatural Knack Registry** · **Vertical-Tier Siege of Darien Tactical Plate** |
 | The Green Bone Saga | [braid · 45](../data/green-bone-timeline/geography.json) | [24 / 5 / 12](../data/green-bone-genealogy/geography.json) | [ledger · Jade Allocation, Tribute & Blood-Debt Ledger](../data/green-bone-ledger/map.json) | **Bioenergetic Jade Disciplines & Genetics Matrix** · **Clan Syndicate Governance & Rank Chart** · **Global Jade Geopolitics & Supply Network** |
-| The Wizard Knight | [warp · dilation · 44](../data/wizard-knight-timeline/geography.json) | [103 / 6 / 149](../data/wizard-knight-genealogy/geography.json) | — | **Seven-World Cosmological Clock-Rate & Time-Dilation Diagram** · **Oath, Chivalric Fealty & Sword Provenance Web** |
+| The Wizard Knight | [warp · dilation · 74](../data/wizard-knight-timeline/geography.json) | [103 / 6 / 149](../data/wizard-knight-genealogy/geography.json) | — | **Seven-World Cosmological Clock-Rate & Time-Dilation Diagram** · **Oath, Chivalric Fealty & Sword Provenance Web** |
 | Gormenghast | [chronicle · 39](../data/gormenghast-timeline/geography.json) | [38 / 6 / 17](../data/gormenghast-genealogy/geography.json) | [matrix · Who Can Interrupt the Rite?](../data/gormenghast-matrix/map.json) | **The Books of Ritual · Daily & Seasonal Liturgical Clock** · **Castle Vertical Caste & Psychological Mirror Matrix** |
 | The Books of Babel | [braid · 43](../data/babel-timeline/geography.json) | — | [flow · Losing Sight in the Market & Ringdom Ascent](../data/babel-flow/map.json) | **The 64-Ringdom Political Economy & Governance Matrix** · **The 64-Canvas Zoetrope Key Ledger** · **Airship Fleet & Biomechanical Augmentation Schematic** |
 | Piranesi | [clock · 29](../data/piranesi-timeline/geography.json) | — | [epistemic · The Sixteen & Memory Ledger](../data/piranesi-epistemic/map.json) · [concordance · The torn pages · Scene index](../data/piranesi-concordance/map.json) | **Journal Archive & Amnesia Index Graph** · **Harmonic Tide-Table & Hall-Statue Correspondence Chart** |
@@ -113,6 +113,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Mason & Dixon | [warp · dilation · 35](../data/mason-dixon-timeline/geography.json) | — | [itinerary · Visto Stations, Survey Stops & the Missing 11 Days](../data/mason-dixon-itinerary/map.json) | **1752 Calendar-Rift & Nested Storytelling Frame Diagram** · **Enlightenment Straight-Line Geometry vs. Geomantic Sha Axis** |
 | Vineland | [chronicle · 32](../data/vineland-timeline/geography.json) | [26 / 7 / 14](../data/vineland-genealogy/geography.json) | [testimony · 24fps Reels, Federal Files & Witness Access](../data/vineland-testimony/map.json) | **Generational Media-Capture & Political Eras Matrix (Print → Film → TV → Mainframe)** · **Karmic Debt & Thanatoid Balance Ledger** |
 | Inherent Vice | [clock · 36](../data/inherent-vice-timeline/geography.json) | — | [faction-board · Golden Fang Evidence Board](../data/inherent-vice-board/map.json) | **Conspiracy / Board-of-Strings Investigation Network** |
+| The Sorcerer’s House | [chronicle · 47](../data/sorcerers-house-timeline/geography.json) | [17 / 1 / 19](../data/sorcerers-house-genealogy/geography.json) | [board · Forty-Four Letters](../data/sorcerers-house-letters/map.json) | — |
 | A Brightness Long Ago | [warp · narrative · 120](../data/a-brightness-long-ago-timeline/geography.json) | [43 / 8 / 26](../data/a-brightness-long-ago-kin/geography.json) | [board · A servant in shadow](../data/a-brightness-long-ago-stairs/map.json) | — |
 | A Song for Arbonne | [warp · narrative · 85](../data/a-song-for-arbonne-timeline/geography.json) | [19 / 5 / 20](../data/a-song-for-arbonne-kin/geography.json) | [board · Whose voice carries?](../data/a-song-for-arbonne-score/map.json) | — |
 | All the Seas of the World | [warp · narrative · 91](../data/all-the-seas-of-the-world-timeline/geography.json) | [46 / 6 / 37](../data/all-the-seas-of-the-world-kin/geography.json) | [board · Four ashore](../data/all-the-seas-of-the-world-watch/map.json) | — |
@@ -218,7 +219,6 @@ The last column preserves additional visual questions for each work. Empty cells
 | She Who Waits | [chronicle · 35](../data/low-town-tin-timeline/geography.json) | [15 / 1 / 16](../data/low-town-tin-kin/geography.json) | [board · A name for the disks](../data/low-town-tin/map.json) | — |
 | Days of Shattered Faith | [chronicle · 55](../data/tyrant-philosophers-gate-timeline/geography.json) | — | [board · The cost of help](../data/tyrant-philosophers-gate-pay/map.json) | — |
 | Lives of Bitter Rain | [chronicle · 55](../data/tyrant-philosophers-window-timeline/geography.json) | — | — | — |
-| The Sorcerer’s House | — | [17 / 1 / 19](../data/sorcerers-house-genealogy/geography.json) | [board · Forty-Four Letters](../data/sorcerers-house-letters/map.json) | — |
 | Middlemarch | — | [45 / 14 / 16](../data/middlemarch/geography.json) | — | — |
 | Wuthering Heights | — | [16 / 6 / 3](../data/wuthering-heights/geography.json) | — | — |
 | The Tale of Genji | — | [36 / 8 / 22](../data/genji-kin/geography.json) | [board · The warbler’s reply](../data/genji/map.json) | — |

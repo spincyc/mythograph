@@ -1,7 +1,8 @@
 // node tools/generators/sorcerers-house.js [data/sorcerers-house[-letters|-genealogy]]
-// Emits the three World-Native sheets of The Sorcerer’s House group:
+// Emits the four World-Native sheets of The Sorcerer’s House group:
 //   sorcerers-house            elevation   Black House, cut open, with its garage and its window on Faerie
-//   sorcerers-house-letters    board       the 44 letters and the Compiler’s Note, two cursors, one dispute
+//   sorcerers-house-letters    board       the 44 letters around Bax’s central seal, and Letter 44 out of place
+//   sorcerers-house-timeline   timeline    story chronology vs. print order across 47 canonical beats
 //   sorcerers-house-genealogy  genealogy   the twins, the disguises and the estate
 // The design is fixed by docs/briefs/memory.md#sorcerers-house. Rerunning the
 // script writes the same bytes.
@@ -12,7 +13,7 @@ const { writeSheet } = require("../kit/write");
 const K = require("../kit/shapes");
 const F = require("../kit/figures");
 const B = require("../kit/buildings");
-const { correspondenceComb } = require("../kit/board");
+const TIMELINE_MANIFEST = require("../../research/manifests/sorcerers-house.json");
 const { tree, bands, regions } = require("../kit/tree");
 const { round } = require("../kit/shapes");
 
@@ -437,212 +438,701 @@ function elevation() {
   };
 }
 
-// ---- the letters board: the correspondence comb ----
+// ---- the letters board: radial Bax-centered correspondence wheel ----
 
-// Where letter N stands on the spine.
-const X = (n) => round(80.4 + (n - 1) * 28.8);
-const PARTY = { Shell: "teal", George: "red", Millie: "rose", Orizia: "blue", Doris: "orange" };
-const FEATURED = new Set([2, 5, 17, 18, 20, 24, 25, 26, 28, 31, 34, 41, 42]);
-const EVENT_LETTERS = new Set([23, 24, 25, 26, 28, 41, 42]);
 const GEORGE_LETTERS = new Set([2, 4, 5, 7, 8, 9, 11, 12, 14, 20, 23, 28, 36, 37, 41]);
 const DISPUTE_LETTERS = new Set([37, 41, 44]);
 
 function letterLenses(n) {
-  const out = [];
+  const out = ["correspondence"];
   if (n === 2 || n === 34) out.push("deed");
-  if (EVENT_LETTERS.has(n)) out.push("events");
   if (GEORGE_LETTERS.has(n)) out.push("george");
   if (DISPUTE_LETTERS.has(n)) out.push("dispute");
-  return out.length === 1 ? out[0] : out.length > 1 ? out : undefined;
+  return out;
 }
 
 function letters() {
   const spec = [];
+  const CX = 700, CY = 528;
+  const R_SEAL_OUTER = 86, R_SEAL_SOLID = 80, R_SEAL_DASH = 72;
+  const R_BADGE = 274, R_ARC = 304, R_NAME = 333, R_44 = 342;
 
-  // The comb itself: one dot a letter, gold where Bax writes, ringed where he
-  // reads, diamonds for George's lone reply (37) and the disputed closing letter (44).
-  const comb = correspondenceComb({
-    box: [70, 396, 1260, 46], gap: 8, defaultTint: "gold",
-    letters: LETTERS.map(([n, way, party, name, note, refs]) => {
-      const lens = letterLenses(n);
-      return {
-        id: "l" + String(n).padStart(2, "0"),
-        r: n === 44 || n === 37 ? 7 : FEATURED.has(n) ? 6.2 : 4.6,
-        shape: way === "out" ? "circle" : n === 37 || n === 44 ? "diamond" : "ring",
-        tint: n === 44 ? "violet" : way === "out" ? "gold" : PARTY[party],
-        name: "Letter " + n + " · " + name, note, locator: "Letter " + n, refs, books: [title],
-        ...(n === 44 && { when: { hypothesis: "bax-wrote-44", tint: "rose" } }),
-        ...(lens && { lens }),
-      };
-    }),
+  const pt = (r, deg) => [
+    round(CX + r * Math.sin((deg * Math.PI) / 180)),
+    round(CY - r * Math.cos((deg * Math.PI) / 180)),
+  ];
+  const arcPath = (r, a0, a1, step = 2) => {
+    const span = a1 - a0;
+    const n = Math.max(4, Math.ceil(Math.abs(span) / step));
+    const pts = [];
+    for (let i = 0; i <= n; i++) pts.push(pt(r, a0 + (span * i) / n));
+    return "M" + pts.map(([x, y]) => x + " " + y).join("L");
+  };
+  const circlePath = (r, steps = 72) => {
+    const pts = [];
+    for (let i = 0; i < steps; i++) pts.push(pt(r, (360 * i) / steps));
+    return "M" + pts.map(([x, y]) => x + " " + y).join("L") + "Z";
+  };
+
+  // Five correspondents spaced at uniform 7.0° pitch around Bax, matching Study 03.
+  const GROUPS = [
+    ["George", "George", -112, -14],
+    ["Millie", "Millie", 14, 77],
+    ["Shell", "Shell", 91, 168],
+    ["Doris", "Doris", 185, 192],
+    ["Orizia", "Madame Orizia", 209, 230],
+  ];
+
+  const byNumber = new Map(LETTERS.map((row) => [row[0], row]));
+  const letterAngles = new Map();
+
+  // 1. Outer seal rim (paper-filled halo behind the dark central medallion)
+  spec.push({ mark: "shape", path: circlePath(R_SEAL_OUTER), fill: "paper", tint: "ink", weight: 1.5 });
+
+  // 2. Correspondent outer brackets, end-cap pips, and arc names
+  for (const [key, displayName, start, end] of GROUPS) {
+    const subset = LETTERS.filter(([, way, party]) => way !== "x" && party === key).map(([n]) => n);
+    subset.forEach((n, i) => {
+      const deg = subset.length > 1 ? start + ((end - start) * i) / (subset.length - 1) : (start + end) / 2;
+      letterAngles.set(n, deg);
+    });
+    const a0 = start - 3.3, a1 = end + 3.3;
+    spec.push({ mark: "shape", path: arcPath(R_ARC, a0, a1), tint: "ink", weight: 1.4 });
+    for (const edge of [a0, a1]) {
+      spec.push({ mark: "dot", at: pt(R_ARC, edge), r: 2.5, shape: "circle", tint: "ink" });
+    }
+    const midDeg = (start + end) / 2;
+    const flip = midDeg > 90 && midDeg < 270;
+    const textAngle = round(flip ? midDeg - 180 : midDeg);
+    const namePos = pt(flip ? R_NAME + 9 : R_NAME - 3, midDeg);
+    spec.push({
+      mark: "text",
+      at: namePos,
+      text: displayName,
+      size: 21,
+      anchor: "middle",
+      angle: textAngle,
+      tint: "ink",
+    });
+  }
+
+  // 3. Central Bax medallion (dark walnut-ink seal with paper-engraved envelope and live 43/44 <-> 44/44 counter)
+  spec.push({
+    mark: "dot",
+    id: "bax-seal",
+    at: [CX, CY],
+    r: R_SEAL_SOLID,
+    shape: "circle",
+    tint: "ink",
+    name: "Bax Dunn · Center of the Correspondence",
+    locator: "Letters 1–43",
+    refs: [0],
+    books: [title],
+    note: "Every one of the first 43 letters either leaves Bax’s hand (29 outgoing) or arrives at his desk (14 incoming). Only Letter 44 breaks the radial pattern.",
   });
-  spec.push(...comb);
+  spec.push({ mark: "shape", path: circlePath(R_SEAL_DASH, 64), tint: "paper", line: "dotted", weight: 0.9 });
+  spec.push({
+    mark: "shape",
+    path: `M${CX - 18} ${CY - 30}L${CX + 18} ${CY - 30}L${CX + 18} ${CY - 50}L${CX - 18} ${CY - 50}ZM${CX - 18} ${CY - 50}L${CX} ${CY - 37}L${CX + 18} ${CY - 50}`,
+    tint: "paper",
+    weight: 1.4,
+  });
+  spec.push({ mark: "text", at: [CX, CY + 14], text: "Bax", size: 42, anchor: "middle", tint: "paper" });
+  spec.push({
+    mark: "text",
+    at: [CX, CY + 45],
+    text: "43 / 44",
+    size: 13.5,
+    anchor: "middle",
+    tint: "paper",
+    when: { hypothesis: "bax-wrote-44", show: "hide" },
+  });
+  spec.push({
+    mark: "text",
+    at: [CX, CY + 45],
+    text: "44 / 44",
+    size: 13.5,
+    anchor: "middle",
+    tint: "paper",
+    when: { hypothesis: "bax-wrote-44", show: "only" },
+  });
 
-  // Print-order ruler directly above the deed/duel arcs so tick numbers never touch any link.
-  spec.push({ mark: "axis", from: [80.4, 290], to: [1320.3, 290], range: [1, 44], side: "above", size: 12,
-    label: "Print order", ticks: [1, 5, 10, 15, 20, 25, 30, 35, 40, 44].map(n => [n, String(n)]) });
+  // 4. All 44 numbered letter badges (1..43 around the rim, 44 standing alone at 12 o'clock)
+  for (let n = 1; n <= 44; n++) {
+    const [, way, party, shortName, note, refs] = byNumber.get(n);
+    const id = "l" + String(n).padStart(2, "0");
+    const lens = letterLenses(n);
+    if (n === 44) {
+      spec.push({
+        mark: "dot",
+        id,
+        at: pt(R_44, 0),
+        r: 21,
+        shape: "circle",
+        tint: "red",
+        label: "44",
+        side: "on",
+        size: 19,
+        name: "Letter 44 · " + shortName,
+        note,
+        locator: "Letter 44",
+        refs,
+        books: [title],
+        lens,
+        when: { hypothesis: "bax-wrote-44", tint: "rose" },
+      });
+    } else {
+      const deg = letterAngles.get(n);
+      const isOut = way === "out";
+      spec.push({
+        mark: "dot",
+        id,
+        at: pt(R_BADGE, deg),
+        r: 13.5,
+        shape: isOut ? "circle" : "ring",
+        tint: isOut ? "teal" : "gold",
+        label: String(n),
+        side: "on",
+        size: 12.5,
+        name: "Letter " + n + " · " + shortName,
+        note: `${isOut ? "Bax → " + (party === "Orizia" ? "Madame Orizia" : party) : (party === "Orizia" ? "Madame Orizia" : party) + " → Bax"}. ${note}`,
+        locator: "Letter " + n,
+        refs,
+        books: [title],
+        lens,
+      });
+    }
+  }
 
-  // Top summary cards: Bax's count toggles 43/44 <-> 44/44 under the Letter 44 hypothesis,
-  // promoting studies/letters/index.html directly into the atlas.
-  spec.push({ mark: "card", id: "bax-count", box: [64, 44, 336, 86], title: "Bax writes or reads 43 of 44",
-    text: "29 letters out, 14 in, one signed George.", shape: "round", tint: "ink",
-    name: "The count", locator: "Letters 1–44", refs: [0], books: [title],
+  // 5. Radial swirling cords connecting Bax's seal rim to all 43 correspondent badges
+  for (let n = 1; n <= 43; n++) {
+    const [, way] = byNumber.get(n);
+    const id = "l" + String(n).padStart(2, "0");
+    const deg = letterAngles.get(n);
+    const originDeg = deg + 28;
+    const isOut = way === "out";
+    const rimPt = pt(R_SEAL_OUTER + 1.5, originDeg);
+    const mid1 = pt(148, deg + 22);
+    const mid2 = pt(210, deg + 6);
+    const lens = letterLenses(n);
+    spec.push({
+      mark: "link",
+      from: isOut ? rimPt : id,
+      to: isOut ? id : rimPt,
+      via: isOut ? [mid1, mid2] : [mid2, mid1],
+      bend: "arc",
+      arrow: "end",
+      tint: isOut ? "teal" : "gold",
+      weight: 1.45,
+      lens,
+    });
+  }
+
+  // 6. Letter 44's crimson bridge across the top gap (George -> 44 -> Millie as printed; Bax -> 44 -> Millie under hypothesis)
+  spec.push({
+    mark: "dot",
+    id: "l44-from-george",
+    at: pt(R_ARC, -21),
+    r: 4.5,
+    shape: "circle",
+    tint: "red",
+    lens: ["correspondence", "george", "dispute"],
+    when: { hypothesis: "bax-wrote-44", show: "hide" },
+  });
+  spec.push({
+    mark: "link",
+    from: "l44-from-george",
+    to: "l44",
+    bend: "arc",
+    via: [pt(334, -10.5)],
+    tint: "red",
+    weight: 3.4,
+    lens: ["correspondence", "george", "dispute"],
+    when: { hypothesis: "bax-wrote-44", show: "hide" },
+  });
+  spec.push({
+    mark: "dot",
+    id: "l44-from-bax",
+    at: pt(R_SEAL_OUTER + 1.5, 28),
+    r: 4.5,
+    shape: "circle",
+    tint: "rose",
+    lens: ["correspondence", "dispute"],
+    when: { hypothesis: "bax-wrote-44", show: "only" },
+  });
+  spec.push({
+    mark: "link",
+    id: "bax-arc-44",
+    from: "l44-from-bax",
+    to: "l44",
+    bend: "arc",
+    via: [pt(160, 12), pt(245, 0)],
+    arrow: "end",
+    tint: "rose",
+    line: "dashed",
+    weight: 3.2,
+    lens: ["correspondence", "dispute"],
+    when: { hypothesis: "bax-wrote-44", show: "only" },
+  });
+  spec.push({
+    mark: "link",
+    from: "l44",
+    to: pt(R_ARC, 21),
+    bend: "arc",
+    via: [pt(334, 10.5)],
+    arrow: "end",
+    tint: "red",
+    weight: 3.4,
+    lens: ["correspondence", "dispute"],
+    when: { hypothesis: "bax-wrote-44", tint: "rose" },
+  });
+
+  // 7. Flanking archival cards (cleanly framed in the left & right folio margins, clear of the wheel)
+  spec.push({
+    mark: "card",
+    id: "bax-count",
+    box: [42, 258, 276, 98],
+    title: "Bax writes or reads 43 of 44",
+    text: "29 letters out, 14 in, one signed George.",
+    shape: "round",
+    tint: "ink",
+    name: "The count",
+    locator: "Letters 1–44",
+    refs: [0],
+    books: [title],
     note: "Every one of the first 43 letters goes to Bax or comes from him. The 44th is addressed to Millie and signed George.",
-    when: { hypothesis: "bax-wrote-44", show: "hide" } });
-  spec.push({ mark: "card", id: "bax-count-hyp", box: [64, 44, 336, 86], title: "Under the hypothesis: 44 of 44",
-    text: "30 out, 14 in · Letter 44 in Bax’s hand.", shape: "round", tint: "rose", line: "dashed",
-    name: "The count under the hypothesis", locator: "Letters 1–44", refs: [0, 3], books: [title],
+    when: { hypothesis: "bax-wrote-44", show: "hide" },
+  });
+  spec.push({
+    mark: "card",
+    id: "bax-count-hyp",
+    box: [42, 258, 276, 98],
+    title: "Under the hypothesis: 44 of 44",
+    text: "30 out, 14 in · Letter 44 in Bax’s hand.",
+    shape: "round",
+    tint: "rose",
+    line: "dashed",
+    name: "The count under the hypothesis",
+    locator: "Letters 1–44",
+    refs: [0, 3],
+    books: [title],
     note: "If Bax wrote Letter 44 in George’s name, every letter in the book passes through Bax’s desk: 30 out, 14 in. The printed signature stays George.",
-    when: { hypothesis: "bax-wrote-44", show: "only" } });
+    when: { hypothesis: "bax-wrote-44", show: "only" },
+  });
 
-  spec.push({ mark: "card", id: "silence", box: [1000, 44, 336, 86], title: "Fourteen letters, no reply",
-    text: "George answers once: the challenge, Letter 37.", shape: "round", tint: "red", lens: ["george", "dispute"],
-    name: "The silence", locator: "Letters 2–41", refs: [0, 5], books: [title],
-    note: "Bax sends George fourteen letters. The one word back is the duel challenge in Letter 37. Then the name George returns on Letter 44, attached to a promise of travel." });
+  spec.push({
+    mark: "card",
+    id: "silence",
+    box: [42, 384, 276, 98],
+    title: "Fourteen letters, no reply",
+    text: "George answers once: the challenge, Letter 37.",
+    shape: "round",
+    tint: "red",
+    lens: ["george", "dispute"],
+    name: "The silence",
+    locator: "Letters 2–41",
+    refs: [0, 5],
+    books: [title],
+    note: "Bax sends George fourteen letters. The one word back is the duel challenge in Letter 37. Then the name George returns on Letter 44, attached to a promise of travel.",
+  });
 
-  // Who Bax writes to, above the spine, and who writes back, below it.
-  const out = [
-    ["hub-shell-out", "Shell · 7 out", "teal", "1·3·10·15·21·27·35", "Shell’s letters out",
-      "From Room 12 of the Riverman Inn, Bax’s first letter goes to Shell. Prison advice and childhood follow.", "Letters 1–35", [0], undefined],
-    ["hub-george-out", "George · 14 out", "red", "2·4·5·7·8·9·11·12·14·20·23·28·36·41", "George’s letters out",
-      "Fourteen letters to George, in jail and then on bail. The challenge in Letter 37 is the only answer they get.", "Letters 2–41", [0], "george"],
-    ["hub-millie-out", "Millie · 7 out", "rose", "17·18·22·26·31·34·38", "Millie’s letters out",
-      "Millie opens a private exchange in Letter 16; Bax answers her seven times.", "Letters 17–38", [0], "deed"],
-    ["hub-orizia-out", "Orizia · 1 out", "blue", "25, the drive back from dinner", "Orizia’s letter out",
-      "One letter to Madame Orizia: the drive back from the Lakeshore dinner, and Mary King on the road.", "Letter 25", [0], "events"],
-  ];
-  const into = [
-    ["hub-shell-in", "Shell · 5 in", "teal", "6·13·24·32·39", "Shell’s letters in",
-      "Shell answers from prison: a lawyer, a warning about Bax’s love life, Iron Mike’s story of Skotos, p. 197, and advice for the duel.", "Letters 6–39", [0, 2], "events"],
-    ["hub-millie-in", "Millie · 3 in", "rose", "16·30·33", "Millie’s letters in",
-      "Millie warns Bax that George means to confront him, reports his release on bail, and sends her photograph.", "Letters 16–33", [0], undefined],
-    ["hub-orizia-in", "Orizia · 3 in", "blue", "19·29·43", "Orizia’s letters in",
-      "Madame Orizia offers her help with the house at Millie’s suggestion, plans her visit, and encloses her bill.", "Letters 19–43", [0], undefined],
-    ["hub-george-in", "George · 1 in", "red", "37, the duel challenge", "George’s letter in",
-      "George writes from Faerie: he means to rule it, and challenges Bax to a duel. His only uncontested word in the book.", "Letter 37", [0], ["george", "dispute"]],
-    ["hub-doris-in", "Doris · 2 in", "orange", "40·42", "Doris’s letters in",
-      "Doris writes a farewell, then explains how she helped shut Nicholas into his trunk while Bax was on the strip.", "Letters 40–42", [0], "events"],
-  ];
-  out.forEach(([id, card, tint, text, name, note, loc, refs, lens], i) =>
-    spec.push({ mark: "card", id, box: [70 + i * 314, 186, 296, 54], title: card, text, shape: "round", tint,
-      name, note, locator: loc, refs, books: [title], ...(lens && { lens }) }));
-  into.forEach(([id, card, tint, text, name, note, loc, refs, lens], i) =>
-    spec.push({ mark: "card", id, box: [70 + i * 255, 672, 236, 54], title: card, text, shape: "round", tint,
-      name, note, locator: loc, refs, books: [title], ...(lens && { lens }) }));
+  spec.push({
+    mark: "card",
+    id: "millie-channel",
+    box: [42, 510, 276, 108],
+    title: "Millie’s private channel",
+    text: "Ten letters with Bax (16–38), then Letter 44 arrives signed George.",
+    shape: "round",
+    tint: "gold",
+    lens: ["dispute", "deed"],
+    name: "Millie’s private channel",
+    locator: "Letters 16–44",
+    refs: [0],
+    books: [title],
+    note: "Millie initiates a private exchange with Bax in Letter 16 outside George’s view (7 from Bax, 3 from Millie). Letter 44 addresses her again — bearing George’s signature.",
+  });
 
-  // Event-night squares below the comb: cleanly separated from the arcs above the comb.
-  const night = (id, at, label, tint, note, loc, refs) =>
-    spec.push({ mark: "dot", id, at, r: 6.5, shape: "square", tint, label, side: "below",
-      name: label, note, locator: loc, refs, books: [title], lens: "events" });
-  const toNight = (n, id, tint, via) => spec.push({ mark: "link", from: "l" + String(n).padStart(2, "0"), to: id,
-    bend: "arc", via, tint, weight: 1.25, line: "solid", lens: "events" });
-  night("night-lakeshore", [734, 588], "One dinner, one drive", "teal",
-    "The Lakeshore dinner and the drive home, told across Letters 23, 25 and 26. Letter 24 between them is Shell writing about Iron Mike, p. 197.", "Letters 23–26", [0, 2]);
-  night("night-jacobs", [886, 588], "A different dinner", "teal",
-    "Jake Jacobs tells the age of Black House over Chinese food. Letter 28 is another night, not the Lakeshore dinner.", "Letter 28", [0]);
-  night("night-siege", [1084, 588], "The night of the siege", "red",
-    "Lupine’s pelt, the trunk shut, Zwart’s golden staff: Bax reports it all in Letter 41, and Nicholas calls on Doris’s phone.", "Letter 41", [0]);
-  night("night-doris", [1246, 588], "Doris’s own account", "orange",
-    "Letter 42 is Doris’s separate report: her apology, and how she helped shut the trunk while Bax was on the strip.", "Letter 42", [0]);
-  toNight(23, "night-lakeshore", "teal", [[722, 524]]);
-  toNight(25, "night-lakeshore", "teal", [[752, 526]]);
-  toNight(26, "night-lakeshore", "teal", [[776, 530]]);
-  toNight(28, "night-jacobs", "teal", [[872, 524]]);
-  toNight(41, "night-siege", "red", [[1156, 540]]);
-  toNight(42, "night-doris", "orange", [[1256, 528]]);
-
-  // Chains above & along the comb: deed and duel arch cleanly above; who-signs drops cleanly to the right below.
-  spec.push({ mark: "link", id: "deed-chain", from: "l02", to: "l34", bend: "arc", via: [[X(18), 336]],
-    tint: "gold", weight: 2.6, label: "The deed, shown then explained", side: "on", lens: "deed",
-    name: "The deed chain", locator: "Letters 2 and 34", refs: [1], books: [title],
-    note: "Martha shows Bax his name on the deed in Letter 2, p. 20, and explains in Letter 34 why it was ever there. Letter 42 keeps out of it." });
-  spec.push({ mark: "link", id: "duel-chain", from: "l37", to: "l44", bend: "arc", via: [[X(40.5), 344]],
-    tint: "violet", weight: 1.7, line: "dashed", label: "The duel", side: "on", lens: ["george", "dispute"],
-    name: "The duel and the last letter", locator: "Letters 37 and 44", refs: [0], books: [title],
-    note: "George’s challenge in Letter 37 is his only uncontested word. The closing letter proposes travel with Millie." });
-  spec.push({ mark: "link", id: "who-signs", from: "l41", to: "l44", bend: "arc", via: [[1320, 504]],
-    tint: "violet", weight: 1.8, line: "dashed", label: "Who signs?", side: "on", lens: "dispute",
-    name: "From the call to the signature", locator: "Letters 41 and 44", refs: [0], books: [title],
-    note: "Nicholas calls Bax on Doris’s phone in Letter 41. The reread argues the same hand, Bax’s, wrote Letter 44 in George’s name." });
-  spec.push({ mark: "link", id: "doris-back", from: "l42", to: "l41", arrow: "start", bend: "arc", via: [[1246, 488]],
-    tint: "teal", weight: 1.6, lens: "events",
-    name: "Doris reaches back", locator: "Letters 42 and 41", refs: [0], books: [title],
-    note: "Doris’s Letter 42 reports the same night Bax reports in Letter 41: the trunk shut at Black House while he was on the strip. Her letter runs backwards to his." });
-
-  // Closing apparatus at bottom right: Compiler's Note beside Letter 44 (as printed <-> hypothesis).
-  spec.push({ mark: "card", id: "compiler", box: [738, 766, 286, 96], title: "Compiler’s Note",
-    text: "p. 299 · the letters in their order, the last one left unsettled.", shape: "page", tint: "ink", lens: "dispute",
-    name: "The Compiler’s Note", locator: "Compiler’s Note", refs: [4], books: [title],
-    note: "The compiler prints the letters as they came and closes with a note of his own. It leaves the authorship of Letter 44 open." });
-
-  spec.push({ mark: "card", id: "as-printed", box: [1048, 766, 294, 96], title: "As printed: George to Millie",
-    text: "Home! · p. 295 · the compiler prints it as George’s.", shape: "page", tint: "violet", lens: "dispute",
-    name: "Letter 44 as printed", locator: "Letter 44", refs: [0], books: [title],
+  spec.push({
+    mark: "card",
+    id: "as-printed",
+    box: [1082, 56, 276, 116],
+    title: "As printed: George to Millie",
+    text: "Home! · p. 295 · the compiler prints it as George’s.",
+    shape: "page",
+    tint: "red",
+    lens: "dispute",
+    name: "Letter 44 as printed",
+    locator: "Letter 44",
+    refs: [0],
+    books: [title],
     note: "Signed George and addressed to Millie, the closing letter tells her Bax has left for Faerie and proposes travel with her.",
-    when: { hypothesis: "bax-wrote-44", show: "hide" } });
-  spec.push({ mark: "card", id: "bax-pen", box: [1048, 766, 294, 96], title: "Suppose it’s Bax",
-    text: "The reread’s case: Bax, in George’s name.", shape: "page", tint: "rose", line: "dashed", lens: "dispute",
-    name: "The hypothesis", locator: "Letter 44", refs: [3], books: [title],
+    when: { hypothesis: "bax-wrote-44", show: "hide" },
+  });
+  spec.push({
+    mark: "card",
+    id: "bax-pen",
+    box: [1082, 56, 276, 116],
+    title: "Suppose it’s Bax",
+    text: "The reread’s case: Bax, in George’s name.",
+    shape: "page",
+    tint: "rose",
+    line: "dashed",
+    lens: "dispute",
+    name: "The hypothesis",
+    locator: "Letter 44",
+    refs: [3],
+    books: [title],
     note: "The closing letter echoes Bax’s voice and his books. The Duchy of Cumberbatch argues Bax wrote it. The signature stays as printed.",
-    when: { hypothesis: "bax-wrote-44", show: "only" } });
-  spec.push({ mark: "link", id: "bax-hand", from: "l44", to: "bax-pen", bend: "arc",
-    via: [[1356, 610]], tint: "rose", weight: 1.6, line: "dashed", lens: "dispute",
-    name: "Letter 44 in Bax’s hand, argued", locator: "Letter 44", refs: [3], books: [title],
+    when: { hypothesis: "bax-wrote-44", show: "only" },
+  });
+  spec.push({
+    mark: "link",
+    id: "bax-hand",
+    from: "l44",
+    to: "bax-pen",
+    bend: "arc",
+    via: [[904, 112]],
+    tint: "rose",
+    weight: 1.8,
+    line: "dashed",
+    lens: "dispute",
+    name: "Letter 44 in Bax’s hand, argued",
+    locator: "Letter 44",
+    refs: [3],
+    books: [title],
     note: "Under the hypothesis, the closing letter belongs with Bax’s outgoing 29 (making 30 out, 44 of 44).",
-    when: { hypothesis: "bax-wrote-44", show: "only" } });
+    when: { hypothesis: "bax-wrote-44", show: "only" },
+  });
 
-  spec.push({ mark: "key", at: [70, 824], title: "The 44 letters", columns: 2,
+  spec.push({
+    mark: "card",
+    id: "correspondents-tally",
+    box: [1082, 258, 276, 144],
+    title: "Five correspondents",
+    text: "George · 14 out, 1 in (#37)\nMillie · 7 out, 3 in (plus #44)\nShell · 7 out, 5 in\nMadame Orizia · 1 out, 3 in\nDoris · 2 in",
+    shape: "box",
+    align: "left",
+    tint: "ink",
+    name: "The five correspondents",
+    locator: "Letters 1–43",
+    refs: [0],
+    books: [title],
+    note: "Every letter from 1 to 43 pairs Bax with one of five readers: George (15), Shell (12), Millie (10), Madame Orizia (4), and Doris (2). Only Letter 44 connects two rim arcs directly.",
+  });
+  spec.push({
+    mark: "card",
+    id: "chronology-note",
+    box: [1082, 502, 276, 118],
+    title: "Print order vs. event nights",
+    text: "Split dinners and Letter 42’s look-back live on the Chronology plate.",
+    shape: "round",
+    tint: "teal",
+    name: "Print order vs. event chronology",
+    locator: "Letters 23–28, 41–42",
+    refs: [0, 2],
+    books: [title],
+    note: "This wheel maps who writes to whom across the bound letters. For when events occur — the Lakeshore dinner split across 23, 25 and 26, and Doris’s Letter 42 reaching back to siege night — open the companion Chronology sheet.",
+  });
+
+  spec.push({
+    mark: "card",
+    id: "compiler",
+    box: [1082, 796, 276, 116],
+    title: "Compiler’s Note",
+    text: "p. 299 · sits outside the count, the last letter left unsettled.",
+    shape: "page",
+    tint: "ink",
+    lens: "dispute",
+    name: "The Compiler’s Note",
+    locator: "Compiler’s Note",
+    refs: [4],
+    books: [title],
+    note: "The compiler prints the letters as they came and closes with a note of his own outside the 44-letter count. It leaves the authorship of Letter 44 open.",
+  });
+
+  // 8. Interactive lens-only analytical overlays (invisible at rest so the resting wheel stays pure Study 03)
+  spec.push({
+    mark: "link",
+    id: "deed-chain",
+    from: "l02",
+    to: "l34",
+    bend: "arc",
+    via: [[540, 682], [700, 694], [860, 628]],
+    tint: "gold",
+    weight: 2.6,
+    label: "The deed, shown then explained",
+    side: "on",
+    lens: "deed",
+    when: { lens: "deed", show: "only" },
+    name: "The deed chain",
+    locator: "Letters 2 and 34",
+    refs: [1],
+    books: [title],
+    note: "Martha shows Bax his name on the deed in Letter 2, p. 20, and explains in Letter 34 why it was ever there. Letter 42 keeps out of it.",
+  });
+  spec.push({
+    mark: "link",
+    id: "duel-chain",
+    from: "l37",
+    to: "l44",
+    bend: "arc",
+    via: [[598, 178]],
+    tint: "violet",
+    weight: 1.9,
+    line: "dashed",
+    label: "The duel",
+    side: "above",
+    lens: ["george", "dispute"],
+    when: { lens: "dispute", show: "only" },
+    name: "The duel and the last letter",
+    locator: "Letters 37 and 44",
+    refs: [0],
+    books: [title],
+    note: "George’s challenge in Letter 37 is his only uncontested word. The closing letter proposes travel with Millie.",
+  });
+  spec.push({
+    mark: "link",
+    id: "who-signs",
+    from: "l41",
+    to: "l44",
+    bend: "arc",
+    via: [[686, 238]],
+    tint: "violet",
+    weight: 2.0,
+    line: "dashed",
+    label: "Who signs?",
+    side: "right",
+    lens: "dispute",
+    when: { lens: "dispute", show: "only" },
+    name: "From the call to the signature",
+    locator: "Letters 41 and 44",
+    refs: [0],
+    books: [title],
+    note: "Nicholas calls Bax on Doris’s phone in Letter 41. The reread argues the same hand, Bax’s, wrote Letter 44 in George’s name.",
+  });
+
+  // 9. Clean bottom-left legend
+  spec.push({
+    mark: "key",
+    at: [42, 774],
+    title: "The 44 letters",
+    columns: 1,
     items: [
-      { text: "Bax writes out", tint: "gold", shape: "circle" },
-      { text: "In to Bax, by its writer", tint: "blue", shape: "ring" },
-      { text: "George’s only word", tint: "red", shape: "diamond" },
-      { text: "The last letter, disputed", tint: "violet", shape: "diamond" },
-    ] });
+      { text: "From Bax · 29 letters", tint: "teal", shape: "circle" },
+      { text: "To Bax · 14 letters", tint: "gold", shape: "ring" },
+      { text: "Letter 44 · signed George", tint: "red", shape: "circle" },
+      { text: "Suppose it’s Bax · hypothesis", tint: "rose", line: "dashed", arrow: true },
+    ],
+  });
 
   return {
-    id: "sorcerers-house-letters", name: "The Sorcerer’s House · Forty-Four Letters", title, author, category, companion,
-    preview: [0, 0, 1400, 960], brief,
-    note: "Bax writes or receives 43 of the 44 letters: 29 out, 14 in. George never answers fourteen of them; his challenge in Letter 37 is his only word. Letter 44 is signed George and addressed to Millie; the reread argues Bax wrote it. The signature stays as printed.",
+    id: "sorcerers-house-letters",
+    name: "The Sorcerer’s House · Forty-Four Letters",
+    title,
+    author,
+    category,
+    companion,
+    preview: [0, 0, 1400, 960],
+    brief,
+    note: "Every one of the first 43 letters goes to Bax or comes from him: 29 out, 14 in, grouped radially around his central seal by correspondent. George never answers fourteen letters; his challenge in Letter 37 is his only word. Letter 44 breaks the wheel, signed George to Millie; toggle the hypothesis to see the case for Bax’s hand while keeping the printed signature untouched.",
     sources: [print("Letters 1–44"), DEED, IRON_MIKE, DUCHY_41_44, print("Compiler’s Note"), PW],
     geography: {
-      chart: "diagram", archetype: "board", cartouche: [700, 104], brief,
-      hypotheses: [{ id: "bax-wrote-44", label: "Suppose it’s Bax", default: false,
-        note: "The reread argues Bax wrote the closing letter in George’s name (44/44 through Bax). The compiler prints it as George’s; the signature stays as printed." }],
+      chart: "diagram",
+      archetype: "board",
+      cartouche: [204, 122],
+      subtitle: "Forty-three through Bax, one out of place",
+      brief,
+      hypotheses: [{
+        id: "bax-wrote-44",
+        label: "Suppose it’s Bax",
+        default: false,
+        note: "The reread argues Bax wrote the closing letter in George’s name (44/44 through Bax). The compiler prints it as George’s; the signature stays as printed.",
+      }],
       spec,
       dynamic: {
-        // Bottom-bar modes directly drive the Letter 44 hypothesis toggle;
-        // side-panel lenses isolate each structural layer.
         defaultMode: "all",
         modes: [
-          { id: "all", label: "As printed (George)", note: "The compiler prints Letter 44 as George’s (43/44 through Bax)." },
+          { id: "all", label: "George, as signed", note: "The compiler prints Letter 44 as George’s (43/44 through Bax)." },
           { id: "bax-wrote-44", label: "Suppose it’s Bax", note: "The reread argues Bax wrote Letter 44 in George’s name (44/44 through Bax). The signature stays as printed." },
         ],
         lenses: [
           { id: "all", label: "All 44 letters" },
-          { id: "events", label: "Report vs. event nights", note: "The Lakeshore dinner told three times, another dinner, and two letters about two nights." },
-          { id: "deed", label: "The deed (2 & 34)", note: "Letters 2 and 34 light, Letter 42 stays dim." },
           { id: "george", label: "George’s silence (14:1)", note: "Fourteen unanswered letters from Bax and one duel challenge back." },
+          { id: "deed", label: "The deed (2 & 34)", note: "Letters 2 and 34 light, Letter 42 stays dim." },
           { id: "dispute", label: "Letter 44 dispute", note: "From the duel challenge and siege phone call to the disputed signature." },
         ],
         presets: [
-          { id: "report-vs-events", label: "Report dates against event nights", lens: "events",
-            note: "The Lakeshore dinner is told across Letters 23, 25 and 26, with Shell on Iron Mike between them, p. 197. Letter 28 is another dinner. Letters 41 and 42 keep two nights apart." },
-          { id: "deed-trace", label: "The deed: Letter 2 to Letter 34", lens: "deed", focusId: "l02",
-            note: "Tracing the deed highlights Letters 2 and 34 while Letter 42 stays dim." },
+          { id: "all-letters", label: "Letter 1 & all 44 letters", lens: "all", focusId: "l01",
+            note: "Bax opens the correspondence writing from the Riverman Inn to Shell (Letter 1). Compare any signed letter around Bax’s seal with the disputed Letter 44 at twelve o’clock." },
           { id: "trace-letter-44", label: "Who wrote Letter 44?", lens: "dispute", focusId: "l44",
             note: "Millie writes privately to Bax and George writes once in Letter 37. The closing letter to Millie bears George’s name. Did George write it, or Bax posing as him?" },
           { id: "suppose-bax", label: "Suppose it’s Bax (44 of 44)", mode: "bax-wrote-44",
             note: "Flips the hypothesis toggle: Letter 44 shifts to Bax’s hand (30 out, 44 of 44) while the printed signature remains George." },
-          { id: "george-silence", label: "Fourteen letters, no reply", lens: "george", focusId: "hub-george-out",
+          { id: "george-silence", label: "Fourteen letters, no reply", lens: "george", focusId: "silence",
             note: "Bax sends George fourteen letters and hears nothing until the challenge in 37." },
+          { id: "deed-trace", label: "The deed: Letter 2 to Letter 34", lens: "deed", focusId: "l02",
+            note: "Tracing the deed highlights Letters 2 and 34 while Letter 42 stays dim." },
         ],
         clickAction: "trace",
       },
     },
     places: { settlements: {}, titles: {} },
     passages: [],
-    books: [{ title, sources: [print("Letters 1–44"), DEED, IRON_MIKE, DUCHY_41_44, print("Compiler’s Note"), PW], routes: [],
-      limits: "The order is the compiler’s: the letters as bound, not the nights they tell. Senders and recipients follow the letter index; Letter 29’s addressee is read as Bax. The authorship of Letter 44 is drawn as a dispute, not settled." }],
+    books: [{
+      title,
+      sources: [print("Letters 1–44"), DEED, IRON_MIKE, DUCHY_41_44, print("Compiler’s Note"), PW],
+      routes: [],
+      limits: "Letters 1–43 are grouped around Bax by correspondent; numbers give each letter’s printed position. Letter 29’s addressee is read as Bax. Authorship of Letter 44 stays disputed, never overwritten. Event chronology lives on the companion timeline sheet.",
+    }],
+  };
+}
+
+// ---- the chronology: story time vs. report order across the 44 letters ----
+
+function timeline() {
+  const tlSources = [
+    print("Letters 1–44"),
+    REACTOR,
+    MACMILLAN,
+    DEED,
+    IRON_MIKE,
+    DUCHY_34_37,
+    DUCHY_41_44,
+    print("Compiler’s Note"),
+    PW,
+  ];
+  const events = TIMELINE_MANIFEST.events.map((e) => ({
+    ...e,
+    books: [title],
+  }));
+  const byId = new Map(events.map((e) => [e.id, e]));
+  const nameOf = (id) => byId.get(id).name;
+
+  return {
+    id: "sorcerers-house-timeline",
+    name: "The Sorcerer’s House · Chronology",
+    title,
+    author,
+    category,
+    companion,
+    preview: [0, 0, 1400, 960],
+    brief,
+    note: "Story chronology versus report order across all 44 letters and the separate Compiler’s Note (p. 299). Events are placed when they happen so split reports (the Lakeshore dinner across Letters 23, 25 and 26, separated by Shell’s Letter 24 on Iron Mike, p. 197; and Doris’s Letter 42 reaching back to the siege night of Letter 41) stand apart cleanly from print sequence. Switch between Story Time and Reading Order in the bar below.",
+    sources: tlSources,
+    geography: {
+      chart: "timeline",
+      archetype: "chronicle",
+      cartouche: [700, 46],
+      calendar: "Story Time vs. Print Order · Letters 1–44 + Compiler’s Note",
+      brief,
+      chronology: {
+        basis: "The 44 letters of the 2010 Tor edition set print order, while internal clues separate event time: the Lakeshore dinner split across Letters 23, 25 and 26 around Shell’s Letter 24, and Doris’s Letter 42 recalling Letter 41’s siege.",
+        travel: "Movements span Medicine Man (Riverman Inn, Black House, Martha Murrey’s office, Lakeshore Drive, the Skotos Strip) and the adjacent realm of Faerie entered through the marsh and Black House’s doors.",
+        uncertainty: "The letters omit fixed calendar dates, so Story Time uses continuous letter-index coordinates to preserve relative order and simultaneous nights without inventing dates; Letter 44’s authorship remains explicitly disputed.",
+        refs: [0, 3, 4, 5, 6, 7],
+      },
+      scale: TIMELINE_MANIFEST.scale,
+      axis: {
+        ticks: [
+          { segment: "arrival-deed", t: 1, label: "L1 · Arrival", major: true },
+          { segment: "arrival-deed", t: 6, label: "L6" },
+          { segment: "house-correspondents", t: 12, label: "L12 · Skotos Strip", major: true },
+          { segment: "house-correspondents", t: 18, label: "L18 · Old Nick" },
+          { segment: "dinners-bail-trunk", t: 23, label: "L23 · Lakeshore", major: true },
+          { segment: "dinners-bail-trunk", t: 28, label: "L28 · Jacobs" },
+          { segment: "funeral-siege-closing", t: 34, label: "L34 · Funeral", major: true },
+          { segment: "funeral-siege-closing", t: 41, label: "L41 · Siege night", major: true },
+          { segment: "funeral-siege-closing", t: 44, label: "L44" },
+        ],
+      },
+      eras: TIMELINE_MANIFEST.eras,
+      tracks: TIMELINE_MANIFEST.tracks,
+      spans: TIMELINE_MANIFEST.spans,
+      events,
+      links: TIMELINE_MANIFEST.links,
+      dynamic: {
+        defaultProjection: "story",
+        projections: ["story", "reading"],
+        actors: TIMELINE_MANIFEST.actors,
+        presets: [
+          {
+            id: "story-overview",
+            label: "Story time (all 47 beats)",
+            projection: "story",
+            note: "Places each episode when it occurs: the three Lakeshore letters cluster on one evening while Shell’s Letter 24 stays apart, and Doris’s Letter 42 aligns with the siege night of Letter 41.",
+          },
+          {
+            id: "reading-order",
+            label: "Reading order (Letters 1–44)",
+            projection: "reading",
+            note: "Reorders all 47 beats into the exact sequence bound by the compiler, pulling apart split evenings and showing how late reports reach backward.",
+          },
+          {
+            id: "early-house",
+            label: "Arrival & deed (L1–15)",
+            projection: "story",
+            domain: [0.5, 15.5],
+            fitAxes: true,
+            note: "Zooms across the opening fifteen letters: Riverman Inn, Black House deed (p. 20), Winker’s release, Emlyn & Ieuan, and the antique car.",
+          },
+          {
+            id: "dinners-and-reports",
+            label: "Dinners & reports (L22–32)",
+            projection: "story",
+            domain: [21.5, 32.5],
+            fitAxes: true,
+            note: "Separates the Lakeshore dinner and wolf drive (Letters 23, 25, 26) from Shell’s prison report on Iron Mike (Letter 24, p. 197) and the separate Chinese dinner with Jake Jacobs (Letter 28).",
+          },
+          {
+            id: "siege-and-dispute",
+            label: "Siege and closing letter (L34–45)",
+            projection: "story",
+            domain: [33.5, 45.5],
+            fitAxes: true,
+            note: "Follows Martha’s explanation of the deed (L34), George’s lone challenge (L37), the simultaneous siege night (L41 & L42 retrograde), and the disputed closing letter (L44) ahead of the Compiler’s Note (p. 299).",
+          },
+        ],
+      },
+    },
+    places: { settlements: {}, titles: {} },
+    passages: [],
+    books: [{
+      title,
+      sources: tlSources,
+      limits: "Letter numbers give the printed order; Story Time clusters episodes told across multiple letters (Letters 23/25/26 Lakeshore dinner; Letters 41/42 siege night) without inventing calendar dates the text does not supply.",
+      routes: [
+        {
+          name: "The Deed & the Estate",
+          stops: ["sh-arrival", "sh-retro-deed", "sh-skotos-estate", "sh-george-suspects", "sh-martha"].map(nameOf),
+          refs: [0, 1, 2, 3, 5],
+          note: "From Bax’s arrival at the Riverman Inn to Martha showing the deed (Letter 2, p. 20), Hardaway revealing the Skotos inheritance (Letter 14), George’s outburst at the will (Letter 22), and Martha’s explanation at the funeral (Letter 34).",
+        },
+        {
+          name: "The Lakeshore Night vs. Other Dinners",
+          stops: ["sh-lakeshore", "sh-mary", "sh-wolves", "sh-shell", "sh-jacobs"].map(nameOf),
+          refs: [0, 4],
+          note: "One evening and drive home told in three installments across Letters 23, 25 and 26, cleanly separated from Shell’s intervening Iron Mike letter (Letter 24, p. 197) and the separate Chinese dinner with Jake Jacobs (Letter 28).",
+        },
+        {
+          name: "Old Nick, Nicholas & the Siege",
+          stops: ["sh-old-nick", "sh-nicholas", "sh-nick-talk", "sh-midnight-siege", "sh-doris-return", "sh-cellar-trap", "sh-black-returns"].map(nameOf),
+          refs: [0, 5, 6],
+          note: "Tracks Old Nick (Zwart Black) separately from the trunk vampire Nicholas through the siege night reported across Letters 41 and 42.",
+        },
+        {
+          name: "George’s Challenge & Letter 44",
+          stops: ["sh-millie-letters", "sh-george-bail", "sh-george-challenge", "sh-final-letter", "sh-compilers-note"].map(nameOf),
+          refs: [0, 5, 6, 7, 8],
+          note: "From Millie’s private channel and George’s sole uncontested letter (Letter 37) to the disputed closing letter (Letter 44, p. 295) and the separate Compiler’s Note (p. 299).",
+        },
+        {
+          name: "Faerie, Winker & the Rings",
+          stops: ["sh-winker-arrives", "sh-emlyn-rooms", "sh-faerie", "sh-wolves", "sh-manjushri", "sh-midnight-siege"].map(nameOf),
+          refs: [0, 1, 6],
+          note: "Follows Bax’s crossings into Faerie from freeing Winker and meeting Emlyn through the window crossing, wolf drive, Manjushri’s shrine, and summoning the Riverman.",
+        },
+      ],
+    }],
   };
 }
 
@@ -802,7 +1292,7 @@ function genealogy() {
 
 // ---- the runner ----
 
-const SHEETS = [elevation, letters, genealogy];
+const SHEETS = [elevation, letters, timeline, genealogy];
 const want = process.argv[2] || null;
 let written = 0;
 for (const make of SHEETS) {

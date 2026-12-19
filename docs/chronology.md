@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,696 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,773 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1639 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1646 connections, including 272 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -22,7 +22,7 @@ The reader’s **Links** view lets you inspect 1639 connections, including 270 j
 | [The Elric Saga](#elric) | cycle | 6 books | 45 | 8 |
 | [Empire of Salt](#empire-of-salt) | braid | 3 books | 29 | 5 |
 | [The Green Bone Saga](#green-bone) | braid | 3 books | 45 | 8 |
-| [The Wizard Knight](#wizard-knight) | warp · dilation | 2 books | 44 | 9 |
+| [The Wizard Knight](#wizard-knight) | warp · dilation | 2 books | 74 | 9 |
 | [Gormenghast](#gormenghast) | chronicle | 3 books | 39 | 8 |
 | [The Books of Babel](#babel) | braid | 4 books | 43 | 8 |
 | [Piranesi](#piranesi) | clock | 1 book | 29 | 5 |
@@ -65,6 +65,7 @@ The reader’s **Links** view lets you inspect 1639 connections, including 270 j
 | [Mason & Dixon](#mason-dixon) | warp · dilation | 3 parts | 35 | 4 |
 | [Vineland](#vineland) | chronicle | 1 book | 32 | 6 |
 | [Inherent Vice](#inherent-vice) | clock | 1 book | 36 | 6 |
+| [The Sorcerer’s House](#sorcerers-house) | chronicle | 1 book | 47 | 7 |
 | [A Brightness Long Ago](#a-brightness-long-ago) | warp · narrative | 1 book | 120 | 14 |
 | [A Song for Arbonne](#a-song-for-arbonne) | warp · narrative | 1 book | 85 | 9 |
 | [All the Seas of the World](#all-the-seas-of-the-world) | warp · narrative | 1 book | 91 | 12 |
@@ -657,6 +658,17 @@ Compare Doc’s vision in chapter 7 with Shasta’s account in chapter 17. Each 
 In chapter 11 a few days of repairs would have to cover nearly three weeks. Chapters 16–17 also seem to fit an extra day between May 4 and 5. Both intervals are shown without assigning them a definitive duration.
 
 <!-- guide companion-timelines -->
+
+<a id="sorcerers-house"></a>
+## [The Sorcerer’s House](../data/sorcerers-house-timeline/geography.json)
+
+The 44 letters of the 2010 Tor edition set print order, while internal clues separate event time: the Lakeshore dinner split across Letters 23, 25 and 26 around Shell’s Letter 24, and Doris’s Letter 42 recalling Letter 41’s siege.
+
+Movements span Medicine Man (Riverman Inn, Black House, Martha Murrey’s office, Lakeshore Drive, the Skotos Strip) and the adjacent realm of Faerie entered through the marsh and Black House’s doors.
+
+The letters omit fixed calendar dates, so Story Time uses continuous letter-index coordinates to preserve relative order and simultaneous nights without inventing dates; Letter 44’s authorship remains explicitly disputed.
+
+[Source 1](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 1–44>) · [Source 4](<https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA20&vq=deed>) · [Source 5](<https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA197&vq=Iron%20Mike>) · [Source 6](<https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/>) · [Source 7](<https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/>) · [Source 8](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note>)
 
 <a id="a-brightness-long-ago"></a>
 ## [A Brightness Long Ago](../data/a-brightness-long-ago-timeline/geography.json)

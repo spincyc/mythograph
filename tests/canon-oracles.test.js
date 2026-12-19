@@ -390,6 +390,7 @@ const destinations = {
   "houses/4": { state: { lens: "departures" } },
   "selves/7": { date: "Parallel to events on Rakis", eventLocator: "Heretics of Dune · Refuge in the no-globe" },
   "archive/3": { state: { lens: "new-sun", focusId: "ms-severian" } },
+  "frames/3": { route: "#sorcerers-house-letters?preset=all-letters", state: { lens: "all", focusId: "l01" } },
 };
 
 // A valid link can still be the wrong witness. Keep the resolved target
@@ -463,7 +464,7 @@ function reviewedCard(card) {
   const patch = byId(witnesses, card.id).replaceFields ?? {};
   return {
     ...card, ...destinations[card.id],
-    route: patch.deepLinkHash ?? card.route,
+    route: destinations[card.id]?.route ?? patch.deepLinkHash ?? card.route,
     label: patch.targetLabel ?? card.label,
     scope: patch.localCalendarOrScope ?? card.scope,
     badge: patch.evidence ?? card.badge,
