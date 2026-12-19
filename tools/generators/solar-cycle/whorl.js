@@ -1,254 +1,152 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { tidy } = require("../../kit/write");
-const K = require("../../kit/shapes");
-const F = require("../../kit/figures");
-const B = require("../../kit/buildings");
 const { PRINT, PROOFS, SEC } = require("./citations");
 
 function writeJSON(p, obj) {
   fs.writeFileSync(p, JSON.stringify(obj, null, 2) + "\n", "utf8");
 }
 
+function round1(v) {
+  return Math.round(v * 10) / 10;
+}
+
+function chamferRect(pts, c = 1.6) {
+  const xs = pts.map(p => p[0]);
+  const ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const y0 = Math.min(...ys), y1 = Math.max(...ys);
+  return [
+    [round1(x0 + c), round1(y0)],
+    [round1(x1 - c), round1(y0)],
+    [round1(x1), round1(y0 + c)],
+    [round1(x1), round1(y1 - c)],
+    [round1(x1 - c), round1(y1)],
+    [round1(x0 + c), round1(y1)],
+    [round1(x0), round1(y1 - c)],
+    [round1(x0), round1(y0 + c)],
+  ];
+}
+
+function vaultedPier(x0, x1, yTop, yBot, springY = 892, spread = 18) {
+  // Symmetrical masonry pier + concave quarter-ellipse vault spandrels left and right
+  const ry = springY - yTop;
+  const steps = 5;
+  const rightHaunch = [];
+  for (let i = 1; i <= steps; i++) {
+    // Center at (x1 + spread, springY): sweeps from (x1 + spread, yTop) down to (x1, springY)
+    const t = ((steps - i) / steps) * (Math.PI / 2);
+    rightHaunch.push([
+      round1((x1 + spread) - spread * Math.cos(t)),
+      round1(springY - ry * Math.sin(t)),
+    ]);
+  }
+  const leftHaunch = [];
+  for (let i = 0; i < steps; i++) {
+    // Center at (x0 - spread, springY): sweeps from (x0, springY) up to (x0 - spread, yTop)
+    const t = (i / steps) * (Math.PI / 2);
+    leftHaunch.push([
+      round1((x0 - spread) + spread * Math.cos(t)),
+      round1(springY - ry * Math.sin(t)),
+    ]);
+  }
+  return [
+    [round1(x0 - spread), round1(yTop)],
+    [round1(x1 + spread), round1(yTop)],
+    ...rightHaunch,
+    [round1(x1), round1(yBot)],
+    [round1(x0), round1(yBot)],
+    ...leftHaunch,
+  ];
+}
+
 function buildWhorl(repo) {
   const dir = path.join(repo, "data/solar-whorl");
 
   // =========================================================================
-  // 1. ARCHITECTURAL GEOMETRY VIA tools/kit/ (ZERO MICRO-PRIMITIVE STUFFING)
-  //    Layout (1400 x 960):
-  //    - Top-left  [20..1110, 18..436]: Longitudinal O'Neill Cylinder Cutaway
-  //    - Top-right [1124..1382, 18..436]: Cartouche [1252, 86] + Transverse Ring Key
-  //    - Bottom    [20..1382, 456..944]: Enlarged Viron Hillside & Sub-Hull Tunnels
+  // 1. ARCHITECTURAL CUTAWAY GEOMETRY FROM whorl-base.json (f8781f97~1)
+  //    Preserves the full engraved cutaway: 22 architectural objects, 2 vessels,
+  //    8 clouds, 7 strata, RADIAL axis gauge, longitudinal cylinder + transverse
+  //    end-cap key + enlarged Viron hillside & vaulted subterranean tunnels.
+  //    Refinements:
+  //      - Rename shrine object label to Sphigx's Shrine
+  //      - Chamfer the 12 Coldsleep Vault stasis pods into 8-vertex cryo-capsules
+  //      - Upgrade the 9 plain tunnel piers into vaulted masonry pier-arches
+  //      - Open the flooded west-shore Limna Cavern Quay into Viron Tunnels
+  //      - Add faceted rock relief onto Mountains That Look at Mountains
   // =========================================================================
+  const base = JSON.parse(fs.readFileSync(path.join(__dirname, "whorl-base.json"), "utf8"));
 
-  // Curved outer & inner cylinder shell profiles (smooth arcs at West & East Poles)
-  const outerHull = [
-    ...K.arc(82, 224, 56, 198, 90, 270, 18),
-    [1048, 26],
-    ...K.arc(1048, 224, 56, 198, -90, 90, 18),
-    [82, 422],
-  ];
-  const innerHull = [
-    ...K.arc(92, 224, 42, 174, 90, 270, 16),
-    [1038, 50],
-    ...K.arc(1038, 224, 42, 174, -90, 90, 16),
-    [92, 398],
-  ];
+  const objects = base.objects.map(o =>
+    o.label === "Scylla’s Shrine" ? { ...o, label: "Sphigx’s Shrine" } : { ...o }
+  );
 
-  // Inverted Skylands ceiling contour (top interior surface hanging upside-down)
-  const skylandProfile = K.smooth([
-    [108, 62], [190, 92], [290, 76], [398, 98], [520, 82],
-    [656, 102], [790, 84], [910, 96], [1018, 68],
-  ], 28);
+  // Refine structures in place while preserving exact layer paint order
+  const structures = [];
+  for (let i = 0; i < base.structures.length; i++) {
+    const s = base.structures[i];
+    if (i >= 39 && i <= 50) {
+      // 12 Coldsleep Vault cryo-capsules (8-vertex chamfered steel pods)
+      structures.push({ ...s, points: chamferRect(s.points, 1.6) });
+      continue;
+    }
+    if (i === 74) {
+      // Extend Viron Tunnels gallery west to x = 42 for the flooded Limna Cavern Quay
+      structures.push({
+        ...s,
+        points: [[42, 876], [1020, 876], [1020, 918], [42, 918]],
+      });
+      // Flooded subterranean quay pool + stone landing step + arched cavern water-gate
+      structures.push({
+        kind: "water",
+        points: [[42, 898], [94, 898], [98, 904], [98, 918], [42, 918], [42, 904]],
+      });
+      structures.push({
+        kind: "masonry",
+        points: [[92, 904], [122, 904], [122, 918], [96, 918], [96, 908], [92, 908]],
+      });
+      structures.push({
+        kind: "masonry",
+        points: [
+          [42, 876], [96, 876], [96, 884], [88, 882], [78, 880], [66, 880],
+          [56, 882], [48, 886], [42, 894],
+        ],
+      });
+      continue;
+    }
+    if (i >= 75 && i <= 83) {
+      // Vaulted masonry pier + arched spandrel haunches
+      const xs = s.points.map(p => p[0]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs);
+      structures.push({ ...s, points: vaultedPier(x0, x1, 876, 916, 890, 18) });
+      continue;
+    }
+    structures.push({ ...s });
+    if (i === 9) {
+      // Add warm engraved shadow facets onto Mountains That Look at Mountains (lower & inverted)
+      structures.push(
+        { kind: "foundation", tint: "#b89f72", points: [[218, 336], [232, 352], [236, 408], [212, 394]] },
+        { kind: "foundation", tint: "#b89f72", points: [[254, 326], [276, 356], [282, 422], [248, 422]] },
+        { kind: "foundation", tint: "#b89f72", points: [[298, 338], [322, 378], [344, 396], [364, 422], [312, 422]] },
+        { kind: "foundation", tint: "#b89f72", points: [[218, 180], [236, 164], [238, 108], [212, 122]] },
+        { kind: "foundation", tint: "#b89f72", points: [[258, 188], [284, 154], [282, 94], [248, 94]] },
+        { kind: "foundation", tint: "#b89f72", points: [[312, 168], [342, 126], [364, 94], [316, 94]] },
+      );
+    }
+  }
 
-  // Lower cylinder interior terrain contour (West Mountains -> Viron Gate -> Lake Limna -> Trivigaunte -> Lander Bays)
-  const whorlFloor = K.smooth([
-    [106, 356], [156, 342], [196, 304], [224, 294], [254, 308], [292, 338],
-    [358, 334], [430, 338], [462, 352], [534, 354], [568, 334], [634, 332],
-    [714, 326], [786, 330], [872, 336], [964, 332], [1036, 324],
-  ], 38);
-
-  const subHullTop = K.smooth([
-    [116, 370], [340, 372], [600, 374], [860, 372], [1024, 368],
-  ], 20);
-
-  // Bottom cutaway hillside profile rising from Palaestra & Orilla up to Palatine & Caldé's Palace
-  const vironSlope = K.smooth([
-    [24, 728], [116, 726], [226, 724], [346, 706], [478, 678],
-    [624, 636], [774, 610], [916, 580], [1066, 578], [1232, 574], [1378, 594],
-  ], 44);
-  const onHill = (x, dy = 0) => K.round(K.heightAt(vironSlope, x) + dy);
-  const onWhorl = (x, dy = 0) => K.round(K.heightAt(whorlFloor, x) + dy);
-
-  const tunnelRoof = K.smooth([
-    [24, 782], [280, 774], [580, 770], [890, 774], [1180, 780], [1378, 786],
-  ], 24);
-  const tunnelFloor = K.smooth([
-    [24, 896], [340, 892], [700, 896], [1060, 892], [1378, 898],
-  ], 24);
-
-  const parts = [
-    // ---- PANEL 1: LONGITUDINAL O'NEILL CYLINDER CUTAWAY ----
-    // Deep star-space backdrop behind cylinder caps
-    K.shape(K.box(20, 18, 1090, 418), "cutaway", "#26313d"),
-    // Exterior armored hull & inner structural ring
-    K.shape(outerHull, "metal", "#6a747d"),
-    K.shape(innerHull, "glass", "#dfe8ec"),
-
-    // Warm golden ambient light band around Long Sun plasma tube
-    K.shape([[96, 174], [1034, 174], [1034, 254], [96, 254]], "glass", "#f4e6bf"),
-    // Inverted Skylands (curved ceiling hills + subtle clouds)
-    K.shape([[108, 52], [1018, 52], ...[...skylandProfile].reverse()], "cutaway", "#9fb096"),
-    K.cloud(300, 128, 128, 22, "#f5f1e6"),
-    K.cloud(680, 134, 146, 24, "#f5f1e6"),
-    K.cloud(884, 122, 112, 20, "#f5f1e6"),
-
-    // Long Sun Axial Plasma Tube (West Pole Emitter -> East Pole Mainframe)
-    K.shape(K.ring(96, 214, 16, 16, 18), "metal", "#c9a44b"),
-    K.shape([[110, 205], [910, 205], [910, 223], [110, 223]], "glass", "#e8b948"),
-    K.line([[112, 214], [906, 214]], 2.2, "rail"),
-    // Nightside Shade Bar screening part of the plasma rod
-    K.shape([[352, 224], [648, 224], [642, 236], [358, 236]], "metal", "#3d4650"),
-    // Mainframe crystal cathedral core at East Pole axis
-    K.shape(K.ring(922, 214, 34, 28, 20), "glass", "#8eb8c7"),
-    K.shape(K.ring(922, 214, 16, 14, 14), "metal", "#e8c45e"),
-
-    // Lower interior earth strata & sub-hull mechanical deck
-    K.shape([...whorlFloor, [1036, 396], [106, 396]], "cutaway", "#bcae93"),
-    K.shape([...subHullTop, [1024, 398], [116, 398]], "metal", "#4c5661"),
-
-    // Mountains That Look at Mountains (double-crested western peaks + Silkhorn/Pig/Oreb/Hound)
-    K.shape([[166, 340], [198, 284], [224, 306], [248, 278], [286, 338]], "masonry", "#8d8272"),
-    K.hachures([[176, 334], [198, 286], [224, 306], [248, 280], [276, 332]], 10),
-    F.person(186, onWhorl(186, 0), { scale: 1.35, pose: "walk", cloak: true, tint: "#5b4a3a" }),
-    F.person(208, onWhorl(208, 0), { scale: 1.5, pose: "walk", tint: "#4a535e" }),
-    F.bird(198, onWhorl(198, -26), { scale: 0.95, tint: "#231e19" }),
-
-    // Viron Gate & outer wall
-    B.gatehouse(366, onWhorl(366, 1), { w: 36, h: 42, tint: "#c4b69a", shut: false }),
-    F.tree(330, onWhorl(330, 1), { scale: 0.72, seed: 3, tint: "#6e8664" }),
-
-    // Lake Limna basin (retreating shoreline dashed/washed, shared boat crossing, Sphigx's Shrine, Limna jetty)
-    K.shape([[446, 338], [574, 338], [562, 366], [462, 366]], "glass", "#8eb4c2"),
-    K.water(456, 344, 108, 12, { rows: 2 }),
-    F.boat(498, 345, { scale: 0.85, crew: 2, oars: true, tint: "#7a5735" }),
-    // Sphigx's Shrine on the shore (open archway descending to sub-hull tunnels #177)
-    K.arch(548, onWhorl(548, -28), 24, 28, { kind: "masonry", tint: "#d6c6a5" }),
-    F.altar(548, onWhorl(548, 0), { scale: 0.95, tint: "#cbb07c", cloth: "#8d3b32" }),
-    K.shape([[541, 340], [555, 340], [555, 376], [541, 376]], "interior", "#2e353d"),
-    // Limna lakeside town & wooden jetty
-    B.jetty(588, 342, { w: 34, h: 12, tint: "#9c784c" }),
-    B.hut(616, onWhorl(616, 1), { w: 26, tint: "#cbb995", thatch: "#8f7a52" }),
-
-    // Trivigaunte fortress, mooring mast & hovering unnamed Trivigaunte Airship
-    B.tower(744, onWhorl(744, 1), { w: 22, h: 52, top: "cone", tint: "#969ea6", roofTint: "#4d5963", windows: 2 }),
-    B.house(714, onWhorl(714, 1), { w: 32, floors: 1, floor: 20, tint: "#b7bec4", roofTint: "#5a6670", chimney: false }),
-    K.line([[774, onWhorl(774, 0)], [774, onWhorl(774, -46)]], 1.6, "deck"),
-    // Hovering dirigible aloft between Viron Gate & Mainframe
-    F.balloon(676, 266, { scale: 1.05, tint: "#b86b4b", stripe: "#efe1bf" }),
-
-    // Sub-hull Coldsleep Vaults (Mamelta awakened) & Exterior Airlock (starlight viewport)
-    K.arch(644, 376, 44, 20, { kind: "interior", tint: "#323d48" }),
-    K.arch(774, 376, 36, 20, { kind: "glass", tint: "#5a7c8c" }),
-
-    // East Pole Lander Bays & Exit Windows (Quetzal's Last Advice: Blue vs. Green)
-    K.arch(964, onWhorl(964, -34), 34, 34, { kind: "metal", tint: "#7a8690" }),
-    K.shape([[954, 326], [964, 304], [974, 326]], "metal", "#d4b46a"),
-    K.arch(1028, 290, 26, 34, { kind: "glass", tint: "#30495e" }),
-    F.person(940, onWhorl(940, 0), { scale: 1.35, pose: "stand", cloak: true, tint: "#6e4e3d" }),
-    F.person(992, onWhorl(992, 0), { scale: 1.35, pose: "walk", tint: "#4a5e52" }),
-
-    // ---- PANEL 2 (TOP-RIGHT): TRANSVERSE END-CAP CROSS-SECTION KEY ----
-    // Soft paper frame for cartouche + concentric O'Neill cylinder cross-section below
-    K.shape(K.box(1124, 18, 258, 418), "glass", "#f2ecdd"),
-    K.shape(K.ring(1253, 326, 92, 92, 36), "metal", "#6a747d"),
-    K.shape(K.ring(1253, 326, 80, 80, 36), "cutaway", "#bcae93"),
-    K.shape(K.ring(1253, 326, 68, 68, 36), "glass", "#dfe8ec"),
-    // Inverted Skylands arc on upper inner rim & Viron ground arc on lower inner rim
-    K.shape([...K.arc(1253, 326, 68, 68, -145, -35, 16), ...K.arc(1253, 326, 56, 56, -35, -145, 16)], "cutaway", "#9fb096"),
-    K.shape([...K.arc(1253, 326, 68, 68, 35, 145, 16), ...K.arc(1253, 326, 56, 56, 145, 35, 16)], "cutaway", "#a69779"),
-    // Central Long Sun glow + Shade Bar arc
-    K.shape(K.ring(1253, 326, 20, 20, 20), "glass", "#f4e6bf"),
-    K.shape(K.ring(1253, 326, 9, 9, 16), "glass", "#e8b948"),
-    K.shape([...K.arc(1253, 326, 26, 26, 125, 225, 12), ...K.arc(1253, 326, 20, 20, 225, 125, 12)], "metal", "#3d4650"),
-    // Subtle spokes indicating radial gravity
-    K.line([[1253, 258], [1253, 282]], 0.9, "rail"),
-    K.line([[1253, 370], [1253, 394]], 0.9, "rail"),
-
-    // ---- PANEL 3 (BOTTOM): ENLARGED VIRON HILLSIDE & SUB-HULL TUNNELS ----
-    // Warm sunlit sky above Viron's terraced hillside
-    K.shape([[20, 456], [1382, 456], ...[...vironSlope].reverse()], "glass", "#ede9dc"),
-    K.cloud(220, 520, 146, 24, "#f8f4e8"),
-    K.cloud(624, 524, 158, 24, "#f8f4e8"),
-    K.cloud(1078, 496, 132, 18, "#f8f4e8"),
-
-    // Terraced earth strata beneath Viron & deep dark sub-hull stone gallery
-    K.shape([...vironSlope, ...[...tunnelRoof].reverse()], "cutaway", "#c4b59a"),
-    K.shape([...tunnelRoof, ...[...tunnelFloor].reverse()], "cutaway", "#585f66"),
-    K.shape([...tunnelFloor, [1378, 942], [24, 942]], "metal", "#3c434b"),
-
-    // Palaestra (ball court where Silk sees enlightenment) + Silk & young Horn
-    K.arcade(62, onHill(104, -30), 86, 30, 4, { tint: "#d6cab0" }),
-    F.person(96, onHill(96, 0), { scale: 1.5, pose: "reach", cloak: true, tint: "#3b3530" }),
-    F.person(126, onHill(126, 0), { scale: 1.35, pose: "stand", tint: "#6b5540" }),
-
-    // Orilla lower-quarter houses + Auk
-    B.house(206, onHill(206, 0), { w: 42, floors: 2, floor: 20, tint: "#cfc1a5", roofTint: "#8a624b" }),
-    B.house(248, onHill(248, 0), { w: 34, floors: 1, floor: 22, tint: "#d7cab1", roofTint: "#7b5a46" }),
-    F.person(230, onHill(230, 0), { scale: 1.45, pose: "walk", tint: "#5a4d3f" }),
-
-    // Sun Street Manteion (B.church + altar + Oreb bird + Silk + Crane tending Oreb + 3 sibyls Marble/Rose/Mint)
-    B.church(350, onHill(350, 0), { w: 84, tint: "#dfd3b8", roofTint: "#8c5442", spire: true }),
-    F.altar(364, onHill(364, -2), { scale: 1.0, tint: "#cbb07c", cloth: "#8d3b32" }),
-    F.person(316, onHill(316, 0), { scale: 1.5, pose: "stand", cloak: true, tint: "#2f2c28" }),
-    F.bird(326, onHill(326, -32), { scale: 1.15, tint: "#1f1b17" }),
-    F.person(392, onHill(392, 0), { scale: 1.4, pose: "stand", tint: "#5a6670" }),
-    F.person(412, onHill(412, 0), { scale: 1.4, pose: "stand", cloak: true, tint: "#6f5d4b" }),
-
-    // Orchid's House on Lamp Street + Hyacinth & Chenille
-    B.house(484, onHill(484, 0), { w: 54, floors: 2, floor: 22, tint: "#e0cdb0", roofTint: "#9c564c" }),
-    F.person(458, onHill(458, 0), { scale: 1.45, pose: "stand", cloak: true, tint: "#8c4a52" }),
-    F.person(516, onHill(516, 0), { scale: 1.45, pose: "stand", tint: "#7a634c" }),
-
-    // Blood's Villa (walled hilltop estate + Mucor's dark cellar directly below + Blood & Musk)
-    B.castle(634, onHill(634, 0), { scale: 0.62, tint: "#c9bea6", roofTint: "#6c483d", flag: "#8c3b32" }),
-    F.tree(578, onHill(578, 0), { scale: 0.9, seed: 5, tint: "#687e5e" }),
-    F.person(608, onHill(608, 0), { scale: 1.5, pose: "stand", cloak: true, tint: "#6e2e2a" }),
-    F.person(666, onHill(666, 0), { scale: 1.45, pose: "stand", tint: "#4a433d" }),
-    // Mucor's dim cellar directly under Blood's Villa
-    K.arch(618, onHill(634, 16), 34, 34, { kind: "interior", tint: "#322e2b" }),
-    F.person(634, onHill(634, 48), { scale: 1.25, pose: "stand", tint: "#7e7282" }),
-
-    // Trivigaunte Embassy on mid-hillside
-    B.house(778, onHill(778, 0), { w: 50, floors: 2, floor: 20, roofs: "hip", tint: "#b9c2c9", roofTint: "#4c5964" }),
-    F.person(752, onHill(752, 0), { scale: 1.4, pose: "walk", tint: "#495663" }),
-
-    // Grand Manteion (domed cathedral on Palatine ridge + Remora & Quetzal)
-    B.tower(916, onHill(916, 0), { w: 52, h: 66, top: "dome", tint: "#dfd5be", roofTint: "#6a887d", windows: 2 }),
-    B.house(880, onHill(880, 0), { w: 34, floors: 1, floor: 28, tint: "#d6ccb4", roofTint: "#7b6c5c", chimney: false }),
-    B.house(952, onHill(952, 0), { w: 34, floors: 1, floor: 28, tint: "#d6ccb4", roofTint: "#7b6c5c", chimney: false }),
-    F.person(896, onHill(896, 0), { scale: 1.45, pose: "stand", cloak: true, tint: "#4e463e" }),
-    F.person(942, onHill(942, 0), { scale: 1.55, pose: "stand", cloak: true, tint: "#3a3538" }),
-
-    // Ayuntamiento (civic council hall with colonnade)
-    K.arcade(1022, onHill(1066, -34), 92, 34, 5, { tint: "#d8ccb2" }),
-    K.shape([[1016, onHill(1066, -34)], [1068, onHill(1066, -58)], [1120, onHill(1066, -34)]], "roof", "#8a6852"),
-
-    // Caldé's Palace (fortified Palatine keep + throne + Caldé Silk & Hyacinth)
-    B.castle(1232, onHill(1232, 0), { scale: 0.72, tint: "#cfc4ac", roofTint: "#6d5244", flag: "#b88a3c" }),
-    F.throne(1232, onHill(1232, -2), { scale: 0.95, tint: "#8a6234", cloth: "#8d3b32" }),
-    F.person(1190, onHill(1190, 0), { scale: 1.5, pose: "stand", cloak: true, tint: "#383430" }),
-    F.person(1272, onHill(1272, 0), { scale: 1.45, pose: "stand", cloak: true, tint: "#8c4a52" }),
-
-    // Sub-hull Viron Tunnels, Hammerstone's Vault, and Limna West Shore Cavern Quay (#178)
-    // Continuous vaulted subterranean corridor running beneath Orilla -> Blood's Villa -> Palatine -> Cavern Quay
-    K.shape([[146, 804], [1174, 804], [1174, 874], [146, 874]], "interior", "#3a4047"),
-    K.arch(320, 810, 56, 62, { kind: "cutaway", tint: "#4b525a" }),
-    K.arch(566, 810, 64, 62, { kind: "cutaway", tint: "#4b525a" }),
-    K.arch(836, 806, 72, 66, { kind: "cutaway", tint: "#535b64" }),
-    // Vertical masonry access shaft with iron ladder rungs rising beneath Blood's Villa
-    K.shape([[626, 688], [642, 688], [642, 806], [626, 806]], "interior", "#3c4248"),
-    K.line([[634, 694], [634, 802]], 1.4, "rail"),
-    // Rebel column in Viron Tunnels: General Mint, Patera Incus, and armored chem Hammerstone
-    F.person(548, 872, { scale: 1.45, pose: "walk", held: "staff", tint: "#8c4b3b" }),
-    F.person(586, 872, { scale: 1.45, pose: "walk", cloak: true, tint: "#545d66" }),
-    F.person(864, 872, { scale: 1.6, pose: "stand", tint: "#7a858f" }),
-
-    // Limna West Shore Cavern Quay (flooded subterranean dock opening onto Lake Limna #178)
-    K.shape([[1170, 796], [1362, 796], [1362, 886], [1170, 886]], "glass", "#6e97a8"),
-    K.water(1182, 856, 168, 18, { rows: 2 }),
-    B.jetty(1214, 852, { w: 46, h: 16, tint: "#8c6b43" }),
-    F.boat(1292, 856, { scale: 1.05, crew: 2, oars: true, tint: "#7a5735" }),
-    F.bird(1262, 826, { scale: 1.0, tint: "#1f1b17" }),
-    F.person(1210, 850, { scale: 1.4, pose: "stand", tint: "#5b5249" }),
-  ];
-
-  const drawn = tidy(K.group(parts));
+  // Update the tunnel deck/wall lines to match the western Limna Cavern Quay extension (x = 42)
+  const lines = base.lines.map((l, i) => {
+    if (i === 59) return { ...l, points: [[42, 876], [1020, 876]] };
+    if (i === 60) return { ...l, points: [[42, 918], [1020, 918]] };
+    if (i === 61) return { ...l, points: [[42, 876], [42, 918]] };
+    if (i === 63) return { ...l, points: [[124, 912], [1012, 912]] };
+    return { ...l };
+  });
 
   // Verify zero micro-primitive stuffing before emitting
-  const structCount = drawn.structures.length;
-  const microRect4 = drawn.structures.filter(s => {
+  const structCount = structures.length;
+  const microRect4 = structures.filter(s => {
     const pts = s.points || [];
     if (pts.length !== 4) return false;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -284,149 +182,171 @@ function buildWhorl(repo) {
   ];
 
   const geography = {
-    chart: "elevation",
+    chart: base.chart,
     allEstimated: true,
     brief: "docs/briefs/memory.md#solar-cycle",
-    horizon: 446,
-    cartouche: [1253, 86],
+    horizon: base.horizon,
+    cartouche: base.cartouche,
     scale: { label: "CYLINDER & VIRON CUTAWAY · ESTIMATED" },
     note:
-      "Longitudinal cutaway of Typhon’s cylindrical generation starship (the Whorl), transverse end-cap ring key, and enlarged Viron hillside and sub-hull tunnels. " +
-      "Inside the hull, the axial Long Sun plasma rod and rotating Shade Bar illuminate inverted Skylands above and Viron, retreating Lake Limna (with Sphigx’s Shrine opening to the sub-hull vaults), Trivigaunte, Mainframe, and the East Pole Lander Bays below. " +
+      "Longitudinal cutaway of Typhon’s cylindrical generation starship (the Whorl), transverse end-cap ring key, and enlarged Viron hillside and vaulted sub-surface tunnels. " +
+      "Inside the hull, the axial Long Sun plasma rod and rotating Shade Bar illuminate inverted Skylands above and Viron, retreating Lake Limna (with Sphigx’s Shrine opening to the sub-hull vaults and the flooded west-shore Limna Cavern Quay), Trivigaunte, Mainframe, and the East Pole Lander Bays below. " +
       "Blood dies at Caldé’s Palace in Caldé of the Long Sun (never in Lake), and Quetzal’s Last Advice at the Exit Windows separates Horn’s Blue landing from Auk’s Green departure.",
     sources: geoSources,
-    panels: { y: [446] },
-    structures: drawn.structures,
-    lines: drawn.lines,
+    panels: base.panels,
+    strata: base.strata,
+    axis: base.axis,
+    vessels: base.vessels,
+    clouds: base.clouds,
+    objects,
+    structures,
+    lines,
   };
   writeJSON(path.join(dir, "geography.json"), geography);
 
   // =========================================================================
-  // 3. places.json (every settlement visited; adds Sphigx's Shrine & Limna Cavern Quay)
+  // 3. places.json (all 16 core settlements visited; 8 secondary route stops
+  //    in estimates to keep the 1x resting plate crisp; full architectural titles
+  //    including Grandecitta & Palatine + 15 zoom-in details)
   // =========================================================================
   const places = {
     settlements: {
-      "West Pole": [96, 214, 14, -18, 0, 1, "landmark"],
-      "Mountains That Look at Mountains": [222, 294, 0, -26, 0, 1, "landmark"],
-      "Viron Gate": [366, 332, -8, -28, 0, 1, "city"],
-      "Lake Limna": [498, 348, -14, -22, 0, 1, "landmark"],
-      "Sphigx’s Shrine": [548, 326, 10, -28, 0, 1, "temple"],
-      "Limna": [618, 330, 12, -14, 0, 1, "port"],
-      "Trivigaunte": [742, 326, 24, -18, 0, 1, "city"],
-      "Trivigaunte Airship": [676, 266, 78, -80, 0, 1, "landmark"],
-      "Coldsleep Vaults": [666, 388, -18, -26, 0, 1, "ruin"],
-      "Exterior Airlock": [792, 388, 22, -26, 0, 1, "landmark"],
-      "Mainframe": [922, 214, -12, -32, 0, 1, "landmark"],
-      "Lander Bays": [966, 330, -26, -24, 0, 1, "port"],
-      "Exit Windows": [1038, 304, -10, -34, 0, 1, "landmark"],
-      "Palaestra": [104, 724, 0, -40, 0, 1, "landmark"],
-      "Orilla": [222, 722, 0, -34, 0, 1, "landmark"],
-      "Sun Street Manteion": [350, 702, -8, -56, 0, 1, "temple"],
-      "Orchid’s House": [484, 674, 0, -48, 0, 1, "landmark"],
-      "Blood’s Villa": [634, 632, 0, -54, 0, 1, "landmark"],
-      "Trivigaunte Embassy": [778, 608, 0, -56, 0, 1, "landmark"],
-      "Grand Manteion": [916, 578, 0, -76, 0, 1, "temple"],
-      "Ayuntamiento": [1066, 576, 0, -64, 0, 1, "landmark"],
-      "Caldé’s Palace": [1232, 570, 0, -76, 0, 1, "capital"],
-      "Viron Tunnels": [586, 842, -16, -34, 0, 1, "landmark"],
-      "Limna Cavern Quay": [1258, 848, -12, -46, 0, 1, "port"],
+      "West Pole": [192, 258, 0, -28, 1],
+      "Mountains That Look at Mountains": [268, 356, 12, -24],
+      "Viron Gate": [434, 398, 0, -34, 1],
+      "Lake Limna": [628, 434, 0, -22, 1],
+      "Limna": [748, 412, 12, 4],
+      "Trivigaunte": [972, 398, 0, -28, 1],
+      "Mainframe": [1188, 258, -48, -22, 1],
+      "Lander Bays": [1256, 344, 12, 50, 1],
+      "Orilla": [142, 834, 0, -24],
+      "Sun Street Manteion": [264, 804, 0, -68, 1],
+      "Orchid’s House": [428, 784, 0, -44],
+      "Blood’s Villa": [624, 704, 0, -48, 1],
+      "Grand Manteion": [746, 672, 0, -64, 1],
+      "Ayuntamiento": [848, 696, 0, -46, 1],
+      "Caldé’s Palace": [938, 668, 0, -56, 1],
+      "Viron Tunnels": [540, 896, 16, 4, 1],
     },
-    regions: {
-      "The Whorl (Longitudinal)": [20, 18, 1090, 418],
-      "West Pole & Mountains": [40, 160, 280, 220],
-      "Viron & Lake Limna": [320, 260, 340, 140],
-      "Trivigaunte & Airship Lanes": [640, 190, 220, 180],
-      "Mainframe & Lander Bays": [860, 160, 230, 220],
-      "Viron (Enlarged Cutaway)": [20, 456, 1362, 488],
-      "Sun Street & Orilla": [40, 620, 500, 160],
-      "Palatine & Civic Core": [740, 490, 620, 180],
+    estimates: {
+      "Sphigx’s Shrine": [528, 414],
+      "Coldsleep Vaults": [532, 466],
+      "Exterior Airlock": [656, 480],
+      "Trivigaunte Airship": [842, 316],
+      "Exit Windows": [1324, 258],
+      "Palaestra": [340, 820],
+      "Trivigaunte Embassy": [1014, 730],
+      "Limna Cavern Quay": [64, 896],
     },
     titles: {
-      "THE WHORL · LONGITUDINAL CUTAWAY": [564, 38, 0, 15, "chamber"],
-      "END-CAP SECTION": [1253, 214, 0, 13, "chamber"],
-      "VIRON HILLSIDE & SUB-HULL TUNNELS": [700, 472, 0, 15, "chamber"],
+      "The Whorl · Longitudinal Cylinder Cutaway": [674, 28, 0, 12.5, "tier"],
+      "Grandecitta": [630, 158, 0, 10.2, "region"],
+      "Inverted Skylands": [864, 146, 0, 10.5, "tier"],
+      "Long Sun Plasma Tube": [674, 232, 0, 10.2, "chamber"],
+      "Airship Lanes": [916, 288, 0, 10.2, "region"],
+      "Sub-Hull Vaults & Airlock": [592, 504, 0, 9.2, "chamber"],
+      "East Pole Launch Cone": [1292, 70, 0, 9.4, "tier"],
+      "Viron · Hillside & Sub-Surface Cutaway": [248, 550, 0, 12.2, "tier"],
+      "Sun Street Quarter": [278, 696, 0, 9.6, "region"],
+      "Palatine": [520, 722, 0, 9.4, "region"],
+      "Civic & Ecclesiastical Crown": [846, 566, 0, 10.4, "region"],
+      "Transverse End-Cap Key": [1224, 548, 0, 11.2, "tier"],
+      "Skylands": [1224, 624, 0, 8.2, "chamber"],
+      "Long Sun": [1224, 694, 0, 8.0, "chamber"],
+      "Viron · Limna": [1224, 728, 0, 8.0, "chamber"],
     },
     details: {
-      "Inverted Skylands": [512, 74],
-      "Long Sun Plasma Tube": [500, 194],
-      "Shade Bar (Nightside Screen)": [500, 246],
-      "West Pole Emitter": [96, 242],
-      "Mucor’s Cellar": [634, 690],
-      "Hammerstone’s Vault": [870, 846],
-      "Lamp Street": [484, 706],
-      "Retreating Limna Shore": [468, 326],
-      "Quetzal’s Advice: Blue vs. Green": [1012, 358],
+      "Shade Bar (Nightside Screen)": { at: [472, 241], minZoom: 1.65, kind: "landmark", offset: [0, -10] },
+      "Sacred Window Hospital": { at: [196, 280], minZoom: 1.75, kind: "landmark", offset: [10, 4] },
+      "West Pole Emitter": { at: [216, 258], minZoom: 1.85, kind: "station", offset: [0, 16] },
+      "East Pole Emitter": { at: [1134, 258], minZoom: 1.85, kind: "station", offset: [0, 16] },
+      "Sphigx’s Shrine (Tunnel Drop)": { at: [528, 414], minZoom: 1.55, kind: "ruin", offset: [0, -12] },
+      "Coldsleep Stasis Pods": { at: [532, 466], minZoom: 1.6, kind: "station", offset: [0, -12] },
+      "Exterior Airlock Viewport": { at: [656, 480], minZoom: 1.65, kind: "station", offset: [12, 4] },
+      "Trivigaunte Mooring Mast": { at: [1023, 352], minZoom: 1.7, kind: "port", offset: [9, 3] },
+      "Lander 1st & 17 Cradles": { at: [1264, 321], minZoom: 1.75, kind: "station", offset: [-9, -8] },
+      "Quetzal’s Advice: Blue vs. Green": { at: [1316, 286], minZoom: 1.6, kind: "landmark", offset: [-12, 10] },
+      "Mucor’s Cellar": { at: [616, 768], minZoom: 1.6, kind: "ruin", offset: [10, 3] },
+      "Lamp Street": { at: [430, 804], minZoom: 1.75, kind: "town", offset: [0, 12] },
+      "Shrunken Limna Shore": { at: [58, 862], minZoom: 1.75, kind: "port", offset: [0, -12] },
+      "Cavern Quay (Scylla’s Talus)": { at: [72, 896], minZoom: 1.55, kind: "port", offset: [12, 4] },
+      "Hammerstone’s Vault": { at: [786, 896], minZoom: 1.6, kind: "ruin", offset: [0, -12] },
+      "Sacred Window Apse": { at: [746, 688], minZoom: 1.9, kind: "landmark", offset: [10, 3] },
     },
-    within: {
-      "Palaestra": "Orilla",
-      "Trivigaunte Embassy": "Grand Manteion",
+    regions: {
+      "Sun Street & Orilla": [18, 690, 470, 256],
+      "Palatine & Civic Core": [468, 560, 586, 386],
+      "Viron (Enlarged Cutaway)": [14, 526, 1044, 422],
+      "West Pole & Mountains": [20, 24, 380, 486],
+      "Viron & Lake Limna": [340, 190, 456, 322],
+      "Trivigaunte & Airship Lanes": [700, 170, 410, 340],
+      "Mainframe & Lander Bays": [1060, 30, 326, 480],
+      "The Whorl (Longitudinal)": [14, 14, 1372, 502],
     },
+    within: {},
   };
   writeJSON(path.join(dir, "places.json"), places);
 
   // =========================================================================
-  // 4. passages.json (clean portal bends between upper cylinder & lower cutaway,
-  //    plus Lake Limna shared boat crossing -> Limna Cavern Quay -> Viron Tunnels)
+  // 4. passages.json (clean portal arcs across y = 520 between upper cylinder
+  //    & lower Viron cutaway, plus #177 Sphigx's Shrine -> Viron Tunnels and
+  //    #178 Lake Limna -> Limna Cavern Quay -> Viron Tunnels)
   // =========================================================================
   const passages = [
-    // Cross-panel portals (Upper Whorl <-> Lower Viron Cutaway)
-    { from: "Viron Gate", to: "Sun Street Manteion", via: [[366, 404], [350, 560]], mode: "portal" },
-    { from: "Viron Gate", to: "Caldé’s Palace", via: [[420, 412], [1160, 492]], mode: "portal" },
-    { from: "Viron Gate", to: "Viron Tunnels", via: [[410, 420], [540, 770]], mode: "portal" },
-    { from: "Viron Gate", to: "Blood’s Villa", via: [[430, 418], [620, 536]], mode: "portal" },
-    { from: "Viron Gate", to: "Grand Manteion", via: [[450, 414], [890, 496]], mode: "portal" },
-    { from: "Viron Gate", to: "Orilla", via: [[336, 410], [228, 590]], mode: "portal" },
-    { from: "Viron Gate", to: "Ayuntamiento", via: [[462, 414], [1040, 498]], mode: "portal" },
-    { from: "Viron Tunnels", to: "Coldsleep Vaults", via: [[614, 796], [666, 418]], mode: "portal" },
-    { from: "Sphigx’s Shrine", to: "Viron Tunnels", via: [[548, 366], [568, 796]], mode: "portal" },
-    { from: "Sphigx’s Shrine", to: "Coldsleep Vaults", via: [[548, 384], [612, 388]] },
-    // #178 Shared Lake Limna boat crossing -> Limna Cavern Quay -> Viron Tunnels
-    { from: "Limna", to: "Lake Limna", via: [[568, 344]] },
-    { from: "Lake Limna", to: "Limna Cavern Quay", via: [[528, 396], [1258, 782]], mode: "portal" },
-    { from: "Limna Cavern Quay", to: "Viron Tunnels", via: [[1020, 846], [790, 844]] },
+    // Cross-panel portals (Upper Whorl <-> Lower Viron Cutaway across y = 520)
+    { from: "Viron Gate", to: "Sun Street Manteion", via: [[362, 508], [308, 628]], mode: "portal" },
+    { from: "Viron Gate", to: "Caldé’s Palace", via: [[496, 514], [748, 582]], mode: "portal" },
+    { from: "Viron Gate", to: "Viron Tunnels", via: [[456, 518], [504, 712]], mode: "portal" },
+    { from: "Viron Gate", to: "Blood’s Villa", via: [[478, 514], [556, 608]], mode: "portal" },
+    { from: "Viron Gate", to: "Ayuntamiento", via: [[488, 514], [692, 594]], mode: "portal" },
+    { from: "Viron Gate", to: "Grand Manteion", via: [[482, 514], [634, 596]], mode: "portal" },
+    { from: "Viron Gate", to: "Orilla", via: [[338, 514], [218, 668]], mode: "portal" },
+    { from: "Viron Tunnels", to: "Coldsleep Vaults", via: [[486, 738], [492, 540]], mode: "portal" },
+    { from: "Sphigx’s Shrine", to: "Viron Tunnels", via: [[528, 516], [534, 720]], mode: "portal" },
+    { from: "Lake Limna", to: "Limna Cavern Quay", via: [[440, 518], [116, 740]], mode: "portal" },
+    { from: "Blood’s Villa", to: "Coldsleep Vaults", via: [[584, 596], [552, 518]], mode: "portal" },
+    { from: "Blood’s Villa", to: "Trivigaunte Airship", via: [[706, 558], [784, 434]], mode: "portal" },
+    { from: "Blood’s Villa", to: "Mountains That Look at Mountains", via: [[478, 578], [346, 444]], mode: "portal" },
+    { from: "Caldé’s Palace", to: "Mountains That Look at Mountains", via: [[640, 544], [358, 436]], mode: "portal" },
+    { from: "Blood’s Villa", to: "West Pole", via: [[412, 536], [268, 386]], mode: "portal" },
     // Upper cylinder routes
-    { from: "Viron Gate", to: "Lake Limna", via: [[434, 338]] },
-    { from: "Lake Limna", to: "Sphigx’s Shrine", via: [[526, 338]] },
-    { from: "Sphigx’s Shrine", to: "Limna", via: [[584, 330]] },
-    { from: "Viron Gate", to: "Mountains That Look at Mountains", via: [[294, 334]] },
-    { from: "Mountains That Look at Mountains", to: "West Pole", via: [[154, 294], [116, 246]] },
-    { from: "Viron Gate", to: "Trivigaunte Airship", via: [[524, 292]] },
-    { from: "Trivigaunte", to: "Trivigaunte Airship", via: [[726, 286]] },
-    { from: "Trivigaunte Airship", to: "Mainframe", via: [[796, 232]] },
-    { from: "Mainframe", to: "Lander Bays", via: [[948, 272]] },
-    { from: "Lander Bays", to: "Exit Windows", via: [[1006, 314]] },
-    { from: "Viron Gate", to: "Lander Bays", via: [[660, 348], [848, 344]] },
-    { from: "Coldsleep Vaults", to: "Exterior Airlock", via: [[730, 390]] },
-    { from: "Coldsleep Vaults", to: "Lander Bays", via: [[868, 386], [948, 356]] },
-    { from: "Exterior Airlock", to: "Limna", via: [[720, 366], [642, 348]] },
-    { from: "Blood’s Villa", to: "Trivigaunte Airship", via: [[656, 488], [676, 312]], mode: "portal" },
-    // Lower Viron hillside & subterranean tunnel connections
-    { from: "Palaestra", to: "Sun Street Manteion", via: [[228, 718]] },
-    { from: "Sun Street Manteion", to: "Orilla", via: [[286, 718]] },
-    { from: "Orilla", to: "Blood’s Villa", via: [[420, 694], [548, 658]] },
-    { from: "Sun Street Manteion", to: "Blood’s Villa", via: [[488, 686]] },
-    { from: "Sun Street Manteion", to: "Orchid’s House", via: [[418, 694]] },
-    { from: "Orchid’s House", to: "Blood’s Villa", via: [[558, 654]] },
-    { from: "Orchid’s House", to: "Trivigaunte Embassy", via: [[636, 654]] },
-    { from: "Blood’s Villa", to: "Trivigaunte Embassy", via: [[706, 620]] },
-    { from: "Blood’s Villa", to: "Viron Tunnels", via: [[634, 738], [612, 818]] },
-    { from: "Blood’s Villa", to: "Caldé’s Palace", via: [[936, 608]] },
-    { from: "Sun Street Manteion", to: "Grand Manteion", via: [[642, 650]] },
-    { from: "Sun Street Manteion", to: "Caldé’s Palace", via: [[818, 628]] },
-    { from: "Orchid’s House", to: "Caldé’s Palace", via: [[876, 622]] },
-    { from: "Grand Manteion", to: "Ayuntamiento", via: [[992, 578]] },
-    { from: "Ayuntamiento", to: "Caldé’s Palace", via: [[1148, 574]] },
-    { from: "Grand Manteion", to: "Caldé’s Palace", via: [[1068, 560]] },
-    { from: "Grand Manteion", to: "Blood’s Villa", via: [[774, 602]] },
-    { from: "Grand Manteion", to: "Viron Tunnels", via: [[792, 718], [662, 822]] },
-    { from: "Ayuntamiento", to: "Viron Tunnels", via: [[912, 720], [728, 826]] },
-    { from: "Orchid’s House", to: "Ayuntamiento", via: [[786, 628]] },
-    { from: "Orilla", to: "Viron Tunnels", via: [[346, 828]] },
-    { from: "Sun Street Manteion", to: "Viron Tunnels", via: [[442, 792]] },
-    { from: "Trivigaunte Embassy", to: "Viron Tunnels", via: [[724, 734]] },
+    { from: "Coldsleep Vaults", to: "Exterior Airlock", via: [[598, 470]], mode: "land" },
+    { from: "Exterior Airlock", to: "Viron Gate", via: [[560, 456], [462, 436]], mode: "land" },
+    { from: "Exterior Airlock", to: "Limna", via: [[712, 464]], mode: "land" },
+    { from: "Coldsleep Vaults", to: "Limna", via: [[640, 458]], mode: "land" },
+    { from: "Viron Gate", to: "Limna", via: [[588, 412]], mode: "land" },
+    { from: "Viron Gate", to: "Lake Limna", via: [[524, 418]], mode: "land" },
+    { from: "Limna", to: "Lake Limna", via: [[694, 424]], mode: "sea" },
+    { from: "Limna", to: "Sphigx’s Shrine", via: [[638, 410]], mode: "land" },
+    { from: "Lake Limna", to: "Sphigx’s Shrine", via: [[574, 426]], mode: "sea" },
+    { from: "Sphigx’s Shrine", to: "Viron Gate", via: [[482, 406]], mode: "land" },
+    { from: "Viron Gate", to: "Trivigaunte Airship", via: [[584, 344], [724, 322]], mode: "air" },
+    { from: "Trivigaunte", to: "Trivigaunte Airship", via: [[946, 354], [898, 328]], mode: "air" },
+    { from: "Trivigaunte Airship", to: "Mainframe", via: [[982, 294], [1100, 274]], mode: "air" },
+    { from: "Trivigaunte Airship", to: "Lander Bays", via: [[1018, 332], [1156, 342]], mode: "air" },
+    { from: "Mainframe", to: "Lander Bays", via: [[1224, 304]], mode: "land" },
+    { from: "Lander Bays", to: "Exit Windows", via: [[1296, 304]], mode: "air" },
+    { from: "Viron Gate", to: "Lander Bays", via: [[728, 396], [1082, 390]], mode: "land" },
+    { from: "Viron Gate", to: "Mainframe", via: [[796, 380], [1096, 330]], mode: "land" },
+    { from: "Coldsleep Vaults", to: "Lander Bays", via: [[846, 444], [1142, 416]], mode: "land" },
+    { from: "Viron Gate", to: "Mountains That Look at Mountains", via: [[352, 384]], mode: "land" },
+    { from: "Mountains That Look at Mountains", to: "West Pole", via: [[224, 312]], mode: "land" },
+    { from: "West Pole", to: "Mainframe", via: [[542, 296], [890, 294]], mode: "air" },
+    { from: "West Pole", to: "Lander Bays", via: [[584, 342], [978, 356]], mode: "air" },
+    // Lower Viron hillside & vaulted tunnel routes
+    { from: "Limna Cavern Quay", to: "Viron Tunnels", via: [[260, 896]], mode: "land" },
+    { from: "Palaestra", to: "Sun Street Manteion", via: [[302, 814]], mode: "land" },
+    { from: "Sun Street Manteion", to: "Orilla", via: [[202, 822]], mode: "land" },
+    { from: "Sun Street Manteion", to: "Viron Tunnels", via: [[264, 858], [392, 892]], mode: "land" },
+    { from: "Blood’s Villa", to: "Viron Tunnels", via: [[616, 810]], mode: "land" },
+    { from: "Grand Manteion", to: "Viron Tunnels", via: [[744, 804]], mode: "land" },
+    { from: "Ayuntamiento", to: "Viron Tunnels", via: [[846, 816]], mode: "land" },
+    { from: "Caldé’s Palace", to: "Viron Tunnels", via: [[938, 808], [768, 892]], mode: "land" },
+    { from: "Orilla", to: "Viron Tunnels", via: [[146, 874], [320, 896]], mode: "land" },
+    { from: "Orchid’s House", to: "Viron Tunnels", via: [[428, 848], [478, 892]], mode: "land" },
+    { from: "Trivigaunte Embassy", to: "Viron Tunnels", via: [[980, 836], [834, 896]], mode: "land" },
   ];
   writeJSON(path.join(dir, "passages.json"), passages);
-
   // =========================================================================
   // 5. FIVE BOOK FILES (ZERO "Stop N" LOCATORS, ZERO 1-STOP ROUTES,
   //    BLOOD'S DEATH FIXED IN CALDÉ, READINGS #176-#179 IMPLEMENTED)
@@ -448,7 +368,7 @@ function buildWhorl(repo) {
           { stop: 1, locator: "Nightside · chs. 2–3", note: "Silk chooses Oreb the night chough over a catachrest at market (ch. 2) and learns from chem Maytera Marble and human sibyls Maytera Rose and Maytera Mint that Blood has bought the manteion.", refs: [0, 3] },
           { stop: 2, locator: "Nightside · ch. 4", note: "In lower Orilla, Auk the thief agrees to guide Silk up the slope toward Blood’s walled estate.", refs: [0] },
           { stop: 3, locator: "Nightside · chs. 5–7", note: "Silk scales Blood’s Villa by night, enters through the skylight, startles Hyacinth, glimpses cellar-bound Mucor, and flees believing Oreb dead.", refs: [0, 5] },
-          { stop: 4, locator: "Nightside · chs. 8–9", note: "Back at Sun Street Manteion, Silk and Dr. Crane discover Oreb still alive; Crane splints the chough’s injured wing (#176).", refs: [0, 3] },
+          { stop: 4, locator: "Nightside · chs. 8–9", note: "Back at Sun Street Manteion, Silk and Dr. Crane discover Oreb still alive; Crane splints the chough’s injured wing.", refs: [0, 3] },
           { stop: 5, locator: "Nightside · chs. 10–12", note: "Summoned to Orchid’s House on Lamp Street for an exorcism, Silk hears Chenille’s cry and discovers Orpine murdered.", refs: [0, 1] },
           { stop: 6, locator: "Nightside · ch. 13", note: "Returning to Sun Street, Silk faces Prolocutor Patera Quetzal’s summons while planning how to ransom the manteion.", refs: [0] },
         ],
@@ -563,7 +483,7 @@ function buildWhorl(repo) {
           "Limna", "Sphigx’s Shrine", "Viron Tunnels", "Coldsleep Vaults",
           "Exterior Airlock", "Limna", "Lake Limna",
         ],
-        note: "Silk walks from Limna to Sphigx’s Shrine (#177), where the opening floor drops him into the sub-hull tunnels and Coldsleep Vaults; there he rescues awakened Sleeper Mamelta and sees stars through the Exterior Airlock.",
+        note: "Silk walks from Limna to Sphigx’s Shrine, where the opening floor drops him into the sub-hull tunnels and Coldsleep Vaults; there he rescues awakened Sleeper Mamelta and sees stars through the Exterior Airlock.",
         refs: [0, 1, 5],
         visits: [
           { stop: 0, locator: "Lake · ch. 1", note: "Leaves Sun Street Manteion (where Maytera Rose nears death and passes her prosthetic hand to Maytera Marble).", refs: [0] },
@@ -571,7 +491,7 @@ function buildWhorl(repo) {
           { stop: 2, locator: "Lake · ch. 3", note: "Faces Viron’s oligarchs at the Ayuntamiento before slipping beyond the walls.", refs: [0] },
           { stop: 3, locator: "Lake · ch. 4", note: "Exits Viron Gate along the retreating bed of Lake Limna.", refs: [0, 5] },
           { stop: 4, locator: "Lake · ch. 5", note: "Reaches Limna on the Pilgrim’s Way, where Oreb points out a man who seems to vanish along the shore.", refs: [0, 5] },
-          { stop: 5, locator: "Lake · chs. 6–7", note: "Reaches Sphigx’s Shrine on foot before the vaults: the floor opens beneath him to reveal the sub-hull tunnels (#177).", refs: [0, 5] },
+          { stop: 5, locator: "Lake · chs. 6–7", note: "Reaches Sphigx’s Shrine on foot before the vaults: the floor opens beneath him to reveal the sub-hull tunnels.", refs: [0, 5] },
           { stop: 6, locator: "Lake · ch. 8", note: "Descends through the dark sub-hull galleries beneath Viron (where inactive chem Hammerstone lies waiting).", refs: [0] },
           { stop: 7, locator: "Lake · ch. 9", note: "Finds the ancient colonist Mamelta revived from stasis by Mucor inside the Coldsleep Vaults.", refs: [0, 1] },
           { stop: 8, locator: "Lake · ch. 10", note: "Peers through the Exterior Airlock viewport and sees real stars beyond the Whorl’s hull.", refs: [0, 1] },
@@ -684,12 +604,12 @@ function buildWhorl(repo) {
       {
         name: "Auk",
         stops: ["Limna", "Lake Limna", "Limna Cavern Quay", "Viron Tunnels", "Orilla"],
-        note: "Shares the ch. 1 boat crossing of Lake Limna with Chenille and Oreb (#178); at the west-shore cavern quay, Scylla’s talus transfers them into the Viron Tunnels without passing Viron Gate.",
+        note: "Shares the ch. 1 boat crossing of Lake Limna with Chenille and Oreb; at the west-shore cavern quay, Scylla’s talus transfers them into the Viron Tunnels without passing Viron Gate.",
         refs: [0, 1],
         visits: [
           { stop: 0, locator: "Caldé · ch. 1", note: "Embarks from Limna with Chenille and injured Oreb.", refs: [0] },
           { stop: 1, locator: "Caldé · ch. 1", note: "Rows across Lake Limna in the shared crossing toward the western cliffs.", refs: [0] },
-          { stop: 2, locator: "Caldé · ch. 1", note: "Reaches Limna Cavern Quay, where Oreb flutters to Auk’s shoulder and Scylla’s talus transfers them into the tunnel mouth (#178).", refs: [0] },
+          { stop: 2, locator: "Caldé · ch. 1", note: "Reaches Limna Cavern Quay, where Oreb flutters to Auk’s shoulder and Scylla’s talus transfers them into the tunnel mouth.", refs: [0] },
           { stop: 3, locator: "Caldé · chs. 2–5", note: "Navigates the subterranean Viron Tunnels into the besieged city.", refs: [0, 1] },
           { stop: 4, locator: "Caldé · ch. 11", note: "Rallies Orilla’s underworld against the oligarchs and foreign invaders.", refs: [0] },
         ],
@@ -697,13 +617,13 @@ function buildWhorl(repo) {
       {
         name: "Chenille",
         stops: ["Limna", "Lake Limna", "Limna Cavern Quay", "Viron Tunnels", "Sun Street Manteion"],
-        note: "Shares the ch. 1 Lake Limna boat crossing with Auk and Oreb, transferring via Scylla’s talus at Limna Cavern Quay straight into the Viron Tunnels (#178).",
+        note: "Shares the ch. 1 Lake Limna boat crossing with Auk and Oreb, transferring via Scylla’s talus at Limna Cavern Quay straight into the Viron Tunnels.",
         refs: [0, 1],
       },
       {
         name: "Oreb",
         stops: ["Limna", "Lake Limna", "Limna Cavern Quay", "Viron Tunnels", "Caldé’s Palace", "Viron Gate", "Trivigaunte Airship"],
-        note: "Shares the ch. 1 boat crossing across Lake Limna—flapping his injured wing to Auk’s shoulder at the cavern quay (#178)—rejoins Caldé Silk at the palace, and flies onto the Trivigaunte airship.",
+        note: "Shares the ch. 1 boat crossing across Lake Limna—flapping his injured wing to Auk’s shoulder at the cavern quay—rejoins Caldé Silk at the palace, and flies onto the Trivigaunte airship.",
         refs: [0, 5],
       },
       {
@@ -779,24 +699,24 @@ function buildWhorl(repo) {
       {
         name: "Horn & Nettle (Blue Exodus)",
         stops: ["Viron Gate", "Lander Bays", "Exit Windows"],
-        note: "Quetzal’s Last Advice (#179): dying inhumu Quetzal urges the settlers toward Green (an interpretation sees prey for his kind), but Horn, Nettle, Remora, Maytera Marble, and Mucor reject Green and their lander’s monitor carries them down to Blue.",
+        note: "Quetzal’s Last Advice: dying inhumu Quetzal urges the settlers toward Green (an interpretation sees prey for his kind), but Horn, Nettle, Remora, Maytera Marble, and Mucor reject Green and their lander’s monitor carries them down to Blue.",
         refs: [0, 2, 5],
         visits: [
           { stop: 0, locator: "Exodus · ch. 12", note: "Horn, Nettle, and Viron’s refugees march east from Viron Gate toward the launch cradles.", refs: [0] },
           { stop: 1, locator: "Exodus · ch. 15", note: "Board an Exodus lander alongside Remora, Marble, and Mucor.", refs: [0] },
-          { stop: 2, locator: "Exodus · chs. 17–18", note: "Quetzal’s Last Advice rejected: Horn’s lander exits through the windows bound for Blue, not Green (#179).", refs: [0, 5] },
+          { stop: 2, locator: "Exodus · chs. 17–18", note: "Quetzal’s Last Advice rejected: Horn’s lander exits through the windows bound for Blue, not Green.", refs: [0, 5] },
         ],
       },
       {
         name: "Auk & Chenille (Green Exodus)",
         stops: ["Viron Tunnels", "Coldsleep Vaults", "Lander Bays", "Exit Windows"],
-        note: "Leading thieves and awakened Sleepers through the sub-hull vaults to the Lander Bays, Auk and Chenille depart through the Exit Windows directly toward Green’s jungles (without rejecting Quetzal’s advice, #179).",
+        note: "Leading thieves and awakened Sleepers through the sub-hull vaults to the Lander Bays, Auk and Chenille depart through the Exit Windows directly toward Green’s jungles (without rejecting Quetzal’s advice).",
         refs: [0, 2, 5],
         visits: [
           { stop: 0, locator: "Exodus · ch. 9", note: "Auk and Chenille guide thieves and survivors through the subterranean galleries.", refs: [0] },
           { stop: 1, locator: "Exodus · ch. 11", note: "Gather awakened Sleepers from the Coldsleep Vaults beneath the hull.", refs: [0] },
           { stop: 2, locator: "Exodus · ch. 15", note: "Reach the East Pole Lander Bays and board a descent craft.", refs: [0] },
-          { stop: 3, locator: "Exodus · ch. 17", note: "Depart through the Exit Windows bound for Green’s jungles (#179).", refs: [0, 5] },
+          { stop: 3, locator: "Exodus · ch. 17", note: "Depart through the Exit Windows bound for Green’s jungles.", refs: [0, 5] },
         ],
       },
       {
