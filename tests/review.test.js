@@ -137,6 +137,25 @@ test("a mixed map discloses estimates on the plate without marking known places 
   assert.ok(!check({ label: "50 miles · Most positions estimated", width: 245, units: "mi" }));
 });
 
+test("focal compositions allow intentional negative space without triggering Bare ground", (t) => {
+  const [coast] = compile({ spec: fixture(t).spec }).worlds;
+  assert.ok(review(coast).some(f => f.kind === "Bare ground"));
+  const focalCoast = { ...coast, geography: { ...coast.geography, composition: "focal" } };
+  assert.ok(!review(focalCoast).some(f => f.kind === "Bare ground"));
+});
+
+test("review audits timeline empty canvas, leader crossings, scale-break collisions, dynamic presets, and ink mode", () => {
+  const [pfTl, wkTl, scTl] = compile({ ids: ["pirate-freedom-timeline", "wizard-knight-timeline", "solar-cycle-timeline"] }).worlds;
+  const pfFindings = review(pfTl);
+  assert.ok(pfFindings.some(f => f.kind === "Empty timeline canvas"), "flags empty resting canvas on Wave 1A pirate-freedom-timeline");
+  assert.ok(!pfFindings.some(f => f.kind === "Broken ink plate" || f.kind === "Broken dynamic preset"));
+  const wkFindings = review(wkTl);
+  assert.ok(wkFindings.some(f => f.kind === "Scale-break label collision"));
+  assert.ok(wkFindings.some(f => f.what.includes("[preset:")), "audits declared dynamic presets");
+  const scFindings = review(scTl);
+  assert.ok(scFindings.some(f => f.kind === "Crossing leader elbows"));
+});
+
 test("preview can check one linked card on desktop and phone in every style",
   { skip: !process.env.PYTHON && "Set PYTHON to an interpreter with Playwright" }, t => {
     const dir = path.join(fixture(t).dir, "proof");

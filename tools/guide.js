@@ -125,8 +125,14 @@ function formsTable(diagrams) {
   return lines.join("\n");
 }
 
+function timelineAnchor(w) {
+  const explicit = w.geography?.chronology?.anchor;
+  if (explicit) return explicit;
+  return w.id.endsWith("-timeline") ? w.id.slice(0, -"-timeline".length) : w.id;
+}
+
 function companionTables(source, timelines, trees, diagrams) {
-  const saved = cells(source, 1, "-timeline/geography.json");
+  const saved = cells(source, 1, "/geography.json");
   const events = [
     "| Collection | Axis | Selections | Events | Links |",
     "| --- | --- | --- | ---: | ---: |",
@@ -144,7 +150,7 @@ function companionTables(source, timelines, trees, diagrams) {
       const { id, geography: g, books } = timeline;
       const units = Object.groupBy(books, b => b.unit || "book");
       const selections = Object.entries(units).map(([unit, rows]) => plural(rows.length, unit)).join(", ");
-      events.push(row([`[${title}](#${id.replace(/-timeline$/, "")})`, axis(g), selections, g.events.length, g.links?.length ?? 0]));
+      events.push(row([`[${title}](#${timelineAnchor(timeline)})`, axis(g), selections, g.events.length, g.links?.length ?? 0]));
       when = `[${axis(g)} · ${g.events.length}](../data/${id}/geography.json)`;
     }
     const tree = trees.find(w => w.title === title);
@@ -217,10 +223,11 @@ function directory(works) {
 // The atlas has longer, individually edited chronology essays. New
 // companion timelines carry their reading notes with the plotted evidence.
 function companionNotes(source, timelines) {
-  const notes = timelines.filter(w => w.companion).map(({ id, title, geography: g }) => {
+  const notes = timelines.filter(w => w.companion).map(w => {
+    const { id, title, geography: g } = w;
     const c = g.chronology;
-    if (!id.endsWith("-timeline") || !c?.refs.length) throw Error("Missing chronology evidence for " + id);
-    const anchor = id.slice(0, -"-timeline".length);
+    if (!c?.refs.length) throw Error("Missing chronology evidence for " + id);
+    const anchor = timelineAnchor(w);
     const heading = `<a id="${anchor}"></a>\n## [${title}](../data/${id}/geography.json)`;
     const citations = c.refs.map(n => `[Source ${n + 1}](<${g.sources[n]}>)`);
     return [heading, c.basis, c.travel, c.uncertainty, citations.join(" · ")].filter(Boolean).join("\n\n");
@@ -250,7 +257,7 @@ function generate(docs, model = compile(), bible = collection()) {
   const withNotes = companionNotes(docs.chronology, timelines);
   const order = [...withNotes.matchAll(/<a id="([\w-]+)"><\/a>\n## \[.+?\]\(\.\.\/data\/([\w-]+)\/geography.json\)/g)];
   if (order.length !== timelines.length || new Set(order.map(m => m[2])).size !== timelines.length ||
-      order.some(([, anchor, id]) => !table[id] || id !== anchor + "-timeline")) {
+      order.some(([, anchor, id]) => !table[id] || anchor !== timelineAnchor(table[id]))) {
     throw Error("Check chronology notes and anchors for every timeline");
   }
   const { index, events } = companionTables(docs.representations, order.map(m => table[m[2]]), trees, diagrams);
@@ -324,4 +331,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { generate, readGuides, bibleCounts, companionNotes };
+module.exports = { generate, readGuides, bibleCounts, companionNotes, timelineAnchor };

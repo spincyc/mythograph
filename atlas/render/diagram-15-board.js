@@ -598,25 +598,84 @@ const AtlasBoard = ((S, registry, late) => {
     });
   }
 
+  function tagList(v) {
+    if (Array.isArray(v)) return v.map(String);
+    if (typeof v === "string" && v.trim()) return [v.trim()];
+    return [];
+  }
+
+  function matchesWhen(cond, state) {
+    if (!cond || typeof cond !== "object") return false;
+    const checks = [
+      ["lens", state.lens],
+      ["hypothesis", state.hypothesis],
+      ["mode", state.mode],
+      ["focus", state.focus],
+    ].filter(([k]) => cond[k] !== undefined);
+    if (!checks.length) return false;
+    return checks.every(([k, active]) => active && tagList(cond[k]).includes(active));
+  }
+
+  function resolveBoardMarks(rawMarks, geo, view) {
+    const focus = view?.focusId || null;
+    const activeLens = view?.lens && view.lens !== "all" ? String(view.lens) : null;
+    const hypIds = new Set((geo?.hypotheses || []).map(h => h.id));
+    const defaultHyp = (geo?.hypotheses || []).find(h => h.default)?.id || null;
+    const activeMode = view?.mode ? String(view.mode) : (defaultHyp || "all");
+    const activeHyp = view?.hypothesis
+      ? String(view.hypothesis)
+      : (hypIds.has(activeMode) || rawMarks.some(m => tagList(m.hypothesis).includes(activeMode)) ? activeMode : null);
+    const state = { lens: activeLens, hypothesis: activeHyp, mode: activeMode !== "all" ? activeMode : null, focus };
+
+    const triggers = new Set(rawMarks.filter(m => m.onFocus).map(m => m.onFocus));
+    const out = [];
+    for (const m of rawMarks) {
+      if (m.onFocus && m.onFocus !== focus && (!focus || m.id !== focus)) continue;
+      const cond = m.when;
+      const hitWhen = cond ? matchesWhen(cond, state) : false;
+      if (cond?.show === "only" && !hitWhen) continue;
+      if (cond?.show === "hide" && hitWhen) continue;
+      let next = m;
+      if (hitWhen && (cond.tint || cond.line || cond.weight !== undefined || cond.alpha !== undefined)) {
+        next = {
+          ...m,
+          ...(cond.tint ? { tint: cond.tint } : {}),
+          ...(cond.line ? { line: cond.line } : {}),
+          ...(cond.weight !== undefined ? { weight: cond.weight } : {}),
+          ...(cond.alpha !== undefined ? { _whenAlpha: cond.alpha } : {}),
+        };
+      }
+      out.push(next);
+    }
+    return { marks: out, triggers, state, hypIds };
+  }
+
   registry.register("board", function build(scene, spec, c, geo, data, view) {
-    // A focus-only link has no ink, hit area or related entries until its endpoint opens.
-    const marks = Array.isArray(spec) ? spec : [], focus = view?.focusId;
-    const triggers = new Set(marks.filter(m => m.onFocus).map(m => m.onFocus));
-    const shown = triggers.size ? marks.filter(m => !m.onFocus || m.onFocus === focus || (focus && m.id === focus)) : marks;
+    // A focus-only link or conditional mark has no ink, hit area or related entries until active.
+    const rawMarks = Array.isArray(spec) ? spec : [];
+    const { marks: shown, triggers, state } = resolveBoardMarks(rawMarks, geo, view);
+    const focus = state.focus;
     const p = painter(scene, c), laid = layout(shown, about(geo, data));
-    const keep = view?.focusId ? lit(laid, view.focusId) : null;
+    const keep = focus ? lit(laid, focus) : null;
     const books = view?.activeBooks?.length ? new Set(view.activeBooks) : null;
     ground(scene, p.T);
     for (const m of laid.marks) {
+      const src = shown[m.i] || {};
+      const mLenses = tagList(src.lens);
+      const mHyps = tagList(src.hypothesis);
+      const lensDim = Boolean(state.lens && mLenses.length && !mLenses.includes(state.lens));
+      const hypDim = Boolean(state.hypothesis && mHyps.length && !mHyps.includes(state.hypothesis));
       // Opening a mark temporarily brings its whole neighbourhood into focus.
       const dim = keep ? !keep.has(m) && ["card", "dot", "link", "shape"].includes(m.kind)
-        : books && m.books && !m.books.some(b => books.has(b));
-      scene.withAlpha(dim ? 0.24 : 1, () => draw[m.kind](scene, m, p));
+        : (lensDim || hypDim || Boolean(books && m.books && !m.books.some(b => books.has(b))));
+      const alpha = src._whenAlpha !== undefined ? src._whenAlpha : (dim ? 0.24 : 1);
+      scene.withAlpha(alpha, () => draw[m.kind](scene, m, p));
     }
     if (laid.title) draw.cartouche(scene, laid.title, p);
     frame(scene, c, p.T);
     for (const m of laid.marks) if (m.note) hit(scene, laid, m, p.T, triggers);
-    const on = keep && laid.byId.get(view.focusId);
+    const on = keep && laid.byId.get(focus);
+    const activeHypObj = state.hypothesis ? (geo?.hypotheses || []).find(h => h.id === state.hypothesis) : null;
     const geometry = { kind: "board", archetype: "board" };
     if (keep && triggers.has(focus)) {
       // Include the whole path, even when a bend or an unlabelled end has no hit of its own.
@@ -626,9 +685,14 @@ const AtlasBoard = ((S, registry, late) => {
       const [x, y, w, h] = bounds(points);
       geometry.focusBox = [x - 62, y - 48, w + 124, h + 96];
     }
+    const readout = on
+      ? { title: on.name, subtitle: on.locator || "", summary: on.name, metrics: [], note: on.note || "" }
+      : activeHypObj
+        ? { title: activeHypObj.label, subtitle: activeHypObj.locator || "", summary: activeHypObj.label, metrics: [], note: activeHypObj.note || "" }
+        : null;
     scene.setMeta({
-      dynamicActive: Boolean(keep || books),
-      readout: on ? { title: on.name, subtitle: on.locator || "", summary: on.name, metrics: [], note: on.note || "" } : null,
+      dynamicActive: Boolean(keep || books || state.lens || state.hypothesis || state.mode),
+      readout,
       geometry,
     });
   });

@@ -87,6 +87,30 @@ Every figure and building takes `(x, y, options)`: the middle of the thing and t
 | `layout()` | `nodes`, `unions` and `edges` for the sheet, and `crossings`, a list of every line that crosses another or runs through a card |
 | `bands(rows, labels, { half })`, `regions(bands)` | A tinted strip behind each generation, and the same strips as `places.regions` |
 
+### board.js
+
+Declarative mark generators for `diagram:board` plates (`tools/kit/board.js`). Each helper returns an array of valid mark objects that compose directly into `geography.spec`.
+
+| Call | Generates |
+| --- | --- |
+| `correspondenceComb({ box, letters, hubs })` | Ordered letter strip along a spine with dashed missing-letter notches and routed addressee/correspondent hubs |
+| `nestedFrames({ box, frames, inset })` | Concentric framed bands for stories-within-stories or nested architectural shells |
+| `foldingInset({ box, title, stations, folds })` | Framed inset for non-Euclidean interiors or portal folds with threshold stations and curved cross-fold links |
+| `chordWheel({ center, rx, ry, nodes, chords })` | Polar ring of stations with inward-bowed quadratic chords for cyclic or interlaced motifs |
+
+`diagram:board` marks also accept optional `lens` (string or list of strings), `hypothesis` (string or list of strings), and `when` (`{ lens, hypothesis, mode, focus, show: "only" | "hide", tint, line, weight, alpha }`). Paired with top-level `geography.hypotheses` and `geography.dynamic.presets`, one plate can toggle competing readings or isolate thematic layers cleanly across SVG and Canvas2D.
+
+## Genealogy primitives cookbook
+
+`atlas/render/genealogy.js` already supports rich typographic and narrative primitives beyond bare card-and-line trees:
+
+- **Wolfean & speculative transmission edges (`edge.kind`):** Beyond `parent`, `marriage`, and `secret-parent`, use `biological`, `reclone`, `memory-transfer`, `blood-imprint`, `doppelganger`, `counterpart`, `oath`, `patronage`, and `professed` so distinct transmission channels keep distinct strokes, glyphs, legend entries, and edge lenses.
+- **Visual hierarchy (`solid`, `size`, `major`):** Set `solid: true` and `size: 13..16` on anchor figures (such as Severian or Silk) so key cards read at plate scale while minor figures recede.
+- **Multi-form identities (`forms`, `capsules`):** Attach `forms: [{ kind: "alias" | "title" | "disguise" | "transformation", name, note }]` to keep one person on one card across masks and offices, or group co-hosted/composite figures with a shared `capsule`.
+- **Epistemic discipline (`certainty: "false-belief"`, `annotations`):** Mark narrated-but-false kinships with `certainty: "false-belief"` (excluded from vertical descent and marked `×` in the key) and use `annotations` for archival margin notes.
+- **Reading-gate progressive disclosure (`eraOrder` / `eraSpan` + `dynamic.presets`):** Author era-indexed presets so readers can inspect who is known at Volume I versus after late reveals.
+- **Rank-inconsistent descent:** In lineage cone views, the renderer checks signed-path consistency (`g(child) - g(parent) = 1` across direct-descent edges); on cycles or multi-generation diamond contradictions, numeric `GEN ±N` tags are automatically suppressed in favor of layout levels and a `"Rank inconsistent"` (or `"∞ Paradox return"`) notice.
+
 ### write.js and sheet.js
 
 | Call | Does |

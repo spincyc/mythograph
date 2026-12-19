@@ -5,18 +5,19 @@ const { layout, outline, hues, styles, bounds, corners, within, length, measurab
 const { OBJECT_KINDS } = require("../atlas/render/elevation-objects");
 
 const SHEET = [22, 22, 1356, 916], LEAST = 11, SLACK = 2;
-const claim = ["id", "name", "note", "locator", "refs", "books"];
+const dyn = ["lens", "hypothesis", "when"];
+const claim = ["id", "name", "note", "locator", "refs", "books", ...dyn];
 const fields = {
   grid: ["box", "columns", "rows", "gap"],
   band: ["box", "cell", "label", "side", "anchor", "tint", "line", "weight", "size", ...claim],
-  rule: ["points", "line", "tint", "weight", "books"],
-  axis: ["from", "to", "range", "ticks", "label", "side", "tint", "weight", "size"],
+  rule: ["points", "line", "tint", "weight", "books", ...dyn],
+  axis: ["from", "to", "range", "ticks", "label", "side", "tint", "weight", "size", ...dyn],
   card: ["box", "cell", "title", "text", "shape", "align", "tint", "line", "weight", "size", ...claim],
   dot: ["at", "cell", "r", "shape", "tint", "label", "side", "width", "size", ...claim],
   link: ["from", "to", "via", "bend", "arrow", "onFocus", "line", "tint", "weight", "label", "labelAt", "side", "width", "size", ...claim],
-  text: ["at", "cell", "text", "style", "anchor", "angle", "width", "tint", "size", "books"],
+  text: ["at", "cell", "text", "style", "anchor", "angle", "width", "tint", "size", "books", ...dyn],
   shape: ["points", "path", "object", "at", "scale", "flip", "fill", "tint", "line", "weight", ...claim],
-  key: ["at", "items", "columns", "width", "title", "size"],
+  key: ["at", "items", "columns", "width", "title", "size", ...dyn],
 };
 const words = {
   tint: Object.keys(hues), fill: [...Object.keys(hues), "paper"], line: ["solid", "dashed", "dotted", "double"],
@@ -143,6 +144,38 @@ function read(spec, at, sourceCount) {
     if (has("books")) {
       const key = loc + ".books";
       m.books = unique(list(raw.books, key, 1).map((b, j) => string(b, key + "[" + j + "]")), key);
+    }
+    for (const key of ["lens", "hypothesis"]) if (has(key)) {
+      const vals = Array.isArray(raw[key])
+        ? list(raw[key], loc + "." + key, 1).map((v, j) => string(v, loc + "." + key + "[" + j + "]"))
+        : [string(raw[key], loc + "." + key)];
+      m[key] = vals.length === 1 ? vals[0] : unique(vals, loc + "." + key);
+    }
+    if (has("when")) {
+      const wLoc = loc + ".when";
+      record(raw.when, wLoc, ["lens", "hypothesis", "mode", "focus", "show", "tint", "line", "weight", "alpha"]);
+      const wObj = {};
+      for (const k of ["lens", "hypothesis", "mode", "focus"]) if (raw.when[k] !== undefined) {
+        const vals = Array.isArray(raw.when[k])
+          ? list(raw.when[k], wLoc + "." + k, 1).map((v, j) => string(v, wLoc + "." + k + "[" + j + "]"))
+          : [string(raw.when[k], wLoc + "." + k)];
+        wObj[k] = vals.length === 1 ? vals[0] : unique(vals, wLoc + "." + k);
+      }
+      if (raw.when.show !== undefined) {
+        pick(raw.when.show, "when.show", ["only", "hide"]);
+        wObj.show = raw.when.show;
+      }
+      if (raw.when.tint !== undefined) {
+        pick(raw.when.tint, "when.tint", words.tint);
+        wObj.tint = raw.when.tint;
+      }
+      if (raw.when.line !== undefined) {
+        pick(raw.when.line, "when.line", [...words.line, "none"]);
+        wObj.line = raw.when.line;
+      }
+      if (raw.when.weight !== undefined) wObj.weight = number(raw.when.weight, wLoc + ".weight", 0.4, 8);
+      if (raw.when.alpha !== undefined) wObj.alpha = number(raw.when.alpha, wLoc + ".alpha", 0, 1);
+      m.when = wObj;
     }
     if (m.note || m.locator || has("refs")) {
       no(m.id, "id", "a mark with a note needs an id, so that a link can open it");
@@ -350,7 +383,8 @@ function board(spec, at, sourceCount, about) {
     expect(!names.has(m.name), at + "[" + places[m.i] + "]", say(marks[m.i], places[m.i]) + ": the name " + JSON.stringify(m.name) + " is already used; give one of them a name of its own");
     names.set(m.name, m);
   }
-  const found = faults(marks, about, places);
+  const restIdx = marks.map((m, i) => (m.when?.show === "only" ? -1 : i)).filter(i => i >= 0);
+  const found = faults(restIdx.map(i => marks[i]), about, restIdx.map(i => places[i]));
   expect(!found.length, at, found.length + (found.length === 1 ? " fault" : " faults") + " on the sheet\n  " + found.slice(0, 12).join("\n  ") + (found.length > 12 ? `\n  and ${found.length - 12} more` : ""));
   const middle = m => m.kind === "link" ? m.pts[m.pts.length >> 1] : m.kind === "dot" ? m.at : [m.box[0] + m.box[2] / 2, m.box[1] + m.box[3] / 2];
   return { marks, stops: open.map(m => ({ name: m.name, at: middle(m).map(n => Math.round(n * 10) / 10) })) };

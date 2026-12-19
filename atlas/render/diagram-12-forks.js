@@ -1503,7 +1503,7 @@
           ? "COUNTERFACTUAL ISOLATION"
           : focusTargetLabel
             ? `LINEAGE · ${focusTargetLabel}`
-            : "BRANCH AUDIT SUMMARY";
+            : "BRANCH SUMMARY";
     const fAT = fitCal(auditTitle, innerDW - 16, 8.4, 7.0, { ls: 0.9 });
     scene.text(fAT.text, innerDX + 9, curY + 15, {
       size: fAT.size,

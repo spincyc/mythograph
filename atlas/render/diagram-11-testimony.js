@@ -898,24 +898,26 @@
       kx += estWidth(le.label, 8.3) * 1.06 + 10;
     }
 
-    // Right PROV-O pill
-    const provTxt = "PROV-O · ENTITY · ACTIVITY · AGENT";
-    const provW = Math.ceil(upperWidth(provTxt, 7.2, 0.5) + 16);
-    if (chrome.rightX - 10 - provW > kx + 10) {
-      scene.rect(chrome.rightX - 10 - provW, kMid - 8, provW, 16, {
-        rx: 8,
-        fill: T.panelAlt,
-        stroke: T.border,
-        sw: 0.8,
-        layer: "legend",
-      });
-      scene.text(provTxt, chrome.rightX - 10 - provW * 0.5, kMid + 2.5, {
-        size: 7.2,
-        ls: 0.5,
-        fill: T.trim,
-        anchor: "middle",
-        layer: "legend",
-      });
+    // Optional world-authored legend pill (legacy PROV-O jargon banner retired)
+    if (spec.badge) {
+      const provTxt = String(spec.badge).toUpperCase();
+      const provW = Math.ceil(upperWidth(provTxt, 7.2, 0.5) + 16);
+      if (chrome.rightX - 10 - provW > kx + 10) {
+        scene.rect(chrome.rightX - 10 - provW, kMid - 8, provW, 16, {
+          rx: 8,
+          fill: T.panelAlt,
+          stroke: T.border,
+          sw: 0.8,
+          layer: "legend",
+        });
+        scene.text(provTxt, chrome.rightX - 10 - provW * 0.5, kMid + 2.5, {
+          size: 7.2,
+          ls: 0.5,
+          fill: T.trim,
+          anchor: "middle",
+          layer: "legend",
+        });
+      }
     }
 
     // -------------------------------------------------------------------------
@@ -965,7 +967,7 @@
       layer: "titles",
     });
 
-    scene.text("CHRONOLOGICAL DISCLOSURE & EVIDENCE LEDGER", ledgerPanel.x + 12, ledgerPanel.y + 16.5, {
+    scene.text(spec.ledgerTitle || "DISCLOSURE SEQUENCE", ledgerPanel.x + 12, ledgerPanel.y + 16.5, {
       size: 9.1,
       ls: 1.2,
       fill: T.trim,
@@ -1010,7 +1012,7 @@
         sw: 0.75,
         layer: "bands",
       });
-      scene.text(`LAYER ${st.num}`, r2(graphPanel.x + 6 + (railW - 4) * 0.5), r2(st.y + st.h * 0.5 - 11), {
+      scene.text(st.num, r2(graphPanel.x + 6 + (railW - 4) * 0.5), r2(st.y + st.h * 0.5 - 11), {
         size: 7.4,
         ls: 1.15,
         fill: T.trim,

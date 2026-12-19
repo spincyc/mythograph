@@ -194,10 +194,11 @@
       ctx.fillText(`${l.count} fig.`, axisRuler.spineX - 11, ym + 16.5);
     }
 
-    if (axisRuler.hasParadoxLoops) {
+    if (axisRuler.hasParadoxLoops || axisRuler.rankConsistent === false) {
       const loopCol = c.ink ? c.pen : c.loop || c.accent;
       const by = axisRuler.y + axisRuler.h - 24;
       const bw = axisRuler.w - 18;
+      const note = axisRuler.hasParadoxLoops ? "∞ Paradox return" : "Rank inconsistent";
       ctx.globalAlpha = 1;
       roundRectPath(ctx, axisRuler.x + 8, by, bw, 17, 3);
       ctx.fillStyle = c.paper;
@@ -211,7 +212,7 @@
       if (hasLS) ctx.letterSpacing = "0px";
       ctx.font = `700 7.4px ${c.font.face}`;
       ctx.fillStyle = loopCol;
-      ctx.fillText("∞ Paradox return", axisRuler.x + 8 + bw / 2, by + 11.4);
+      ctx.fillText(note, axisRuler.x + 8 + bw / 2, by + 11.4);
     }
     ctx.restore();
   }

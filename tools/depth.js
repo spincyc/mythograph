@@ -57,8 +57,13 @@ function measure(w, dirBytes) {
   };
   if (chart === "land") metrics.coastVertices = coasts;
   if (g.archetype === "braid") metrics.strands = length(g.ribbons);
+  if (g.brief) metrics.brief = true;
   if (g.chart === "genealogy") Object.assign(metrics, {
     nodes: length(g.nodes), unions: length(g.unions), houses: length(g.houses), edges: length(g.edges),
+    edgeKinds: distinct((g.edges || []).map(e => e.kind)).length,
+    annotations: length(g.annotations),
+    capsules: distinct((g.nodes || []).map(n => n.capsule).filter(Boolean)).length,
+    forms: (g.nodes || []).reduce((n, x) => n + length(x.forms), 0),
   });
   if (family(archetype) === "diagram:*") {
     if (!Object.hasOwn(layers, g.archetype)) throw Error("No depth rules for " + archetype);
@@ -90,10 +95,13 @@ function floors(chart, m) {
       : { routes: 8, stops: 40, passages: 18, sources: 5, relief: 6, coastVertices: 5 };
     case "timeline": return { events: 28, [chart === "timeline:braid" ? "strands" : "tracks"]: 3, links: 4, routesOrStops: [5, 40], sources: 6 };
     case "genealogy": {
+      if (m?.brief) return { nodes: 12, edges: 8, edgeKinds: 2, sources: 6 };
       const compact = m?.dirBytes < 28 * 1024 && Object.entries(graph).every(([k, n]) => m[k] >= n);
-      return { routes: 4, stops: 20, sources: 6, ...(compact ? graph : { dirBytes: 28 * 1024 }) };
+      return { nodes: 10, edges: 6, edgeKinds: 2, sources: 6, ...(compact ? graph : { dirBytes: 28 * 1024 }) };
     }
-    case "elevation": return { structures: 350, routes: 6, stops: 30, passages: 15, sources: 5 };
+    case "elevation": return m?.brief
+      ? { routes: 4, stops: 16, passages: 8, sources: 5 }
+      : { structures: 350, routes: 6, stops: 30, passages: 15, sources: 5 };
     case "stars": return { routes: 10, stops: 45, passages: 15, sources: 6 };
     case "diagram:board": return { spec: 50, sources: 4 };
     case "diagram:*": return { dirBytes: 20 * 1024, sources: 4,
@@ -186,9 +194,180 @@ function storyFloors(entry, w, works, sheetCount, required) {
   return adjusted;
 }
 
+function polygonStats(points) {
+  if (!Array.isArray(points) || !points.length) return { area: 0, vertices: 0 };
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of points) {
+    if (x < x0) x0 = x;
+    if (y < y0) y0 = y;
+    if (x > x1) x1 = x;
+    if (y > y1) y1 = y;
+  }
+  const last = points[points.length - 1];
+  const closed = points.length > 1 && points[0][0] === last[0] && points[0][1] === last[1];
+  return { area: (x1 - x0) * (y1 - y0), vertices: closed ? points.length - 1 : points.length };
+}
+
+function genealogyOrphans(g) {
+  const nodes = g.nodes || [];
+  if (nodes.length <= 1) return [];
+  const connected = new Set();
+  for (const u of g.unions || []) {
+    const members = [...(u.partners || []), ...(u.children || [])];
+    if (members.length > 1) for (const id of members) connected.add(id);
+  }
+  for (const e of g.edges || []) {
+    if (e.from && e.to && e.from !== e.to) {
+      connected.add(e.from);
+      connected.add(e.to);
+    }
+  }
+  const byCapsule = new Map();
+  for (const n of nodes) {
+    if (!n.capsule) continue;
+    const list = byCapsule.get(n.capsule) || [];
+    list.push(n.id);
+    byCapsule.set(n.capsule, list);
+  }
+  for (const members of byCapsule.values()) {
+    if (members.length > 1) for (const id of members) connected.add(id);
+  }
+  return nodes.filter(n => !connected.has(n.id) && !/deliberately isolated/i.test(n.note || ""));
+}
+
+function craftChecks(w) {
+  const findings = [];
+  const g = w.geography || {};
+  const chart = g.chart || "land";
+
+  // 1. Anti-micro-primitive check (elevation)
+  if (chart === "elevation" && g.structures?.length) {
+    const st = g.structures;
+    let micro = 0, microRect4 = 0, rect4 = 0, curved = 0;
+    for (const s of st) {
+      const { area, vertices } = polygonStats(s.points);
+      if (area <= 625) {
+        micro++;
+        if (vertices === 4) microRect4++;
+      }
+      if (vertices === 4) rect4++;
+      if (vertices >= 10) curved++;
+    }
+    const microPct = micro / st.length;
+    const microRect4Pct = microRect4 / st.length;
+    const rect4Pct = rect4 / st.length;
+    const curvedPct = curved / st.length;
+    const hasKitComposition = curvedPct >= 0.25 || ((g.objects?.length || 0) >= 4 && rect4Pct <= 0.60);
+    if (microRect4Pct > 0.30 || (!hasKitComposition && (microPct > 0.30 || rect4Pct > 0.60))) {
+      findings.push(
+        `craft: micro-primitive stuffing (${Math.round(microPct * 100)}% <= 625 sq, ${Math.round(rect4Pct * 100)}% 4-vertex rects)`,
+      );
+    }
+  }
+
+  // 2. Anti-duplicate-note & anti-fake-preset checks (timelines)
+  if (chart === "timeline") {
+    const evs = g.events || [];
+    const routes = (w.books || []).flatMap(b => b.routes || []);
+    if (routes.length >= 2 && evs.length) {
+      const evNotes = new Set(evs.map(e => (e.note || "").trim()).filter(Boolean));
+      const visits = routes.flatMap(r => r.visits || []);
+      const matched = visits.filter(v => v.note && evNotes.has(v.note.trim())).length;
+      if (visits.length >= 4 && matched / visits.length > 0.25) {
+        findings.push(`craft: duplicate route/timeline notes (${matched}/${visits.length})`);
+      }
+    }
+    const presets = g.dynamic?.presets || [];
+    if (evs.length && presets.length) {
+      const withWorldT = evs.filter(e => e.worldT !== undefined);
+      const anyWorldDiff = withWorldT.some(e => e.worldT !== e.t) || evs.some(e => e.properT !== undefined && e.properT !== e.t);
+      const byT = [...evs].sort((a, b) => (a.t ?? 0) - (b.t ?? 0)).map(e => e.id);
+      const byRO = [...evs].sort((a, b) => (a.readingOrder ?? a.t ?? 0) - (b.readingOrder ?? b.t ?? 0)).map(e => e.id);
+      const readingMatchesT = byT.every((id, i) => byRO[i] === id);
+      for (const p of presets) {
+        const claimsUnrolled = /\b(unroll\w*|story[- ]?order|diegetic)\b/i.test((p.id || "") + " " + (p.label || "")) ||
+          p.projection === "unrolled";
+        if (!claimsUnrolled) continue;
+        if (!anyWorldDiff && (withWorldT.length > 0 || readingMatchesT)) {
+          findings.push(`craft: fake unrolled preset ${p.id} (worldT === t on 100% of events)`);
+        }
+      }
+    }
+  }
+
+  // 3. Anti-orphan check (genealogy & testimony diagrams)
+  if (chart === "genealogy") {
+    const orphans = genealogyOrphans(g);
+    if (orphans.length) {
+      findings.push(`craft: ${orphans.length} orphaned node${orphans.length === 1 ? "" : "s"} (${orphans.slice(0, 3).map(n => n.id).join(", ")})`);
+    }
+  }
+  if (chart === "diagram" && g.archetype === "testimony" && g.spec) {
+    const sp = g.spec;
+    const carriers = sp.carriers || [];
+    const actions = sp.actions || [];
+    const attributions = sp.attributions || [];
+    const carrierProps = new Set(carriers.flatMap(c => [c.contentKey, c.proposition, ...(c.propositions || []), c.propId].filter(Boolean)));
+    const actionProps = new Set(actions.flatMap(a => [a.contentKey, a.proposition, ...(a.propositions || []), a.propId].filter(Boolean)));
+    const orphanProps = (sp.propositions || []).filter(p =>
+      !carrierProps.has(p.id) && !carrierProps.has(p.key) &&
+      !actionProps.has(p.id) && !actionProps.has(p.key) &&
+      !/deliberately isolated/i.test(p.note || p.summary || ""),
+    );
+    if (orphanProps.length) {
+      findings.push(`craft: ${orphanProps.length} zero-carrier proposition${orphanProps.length === 1 ? "" : "s"} (${orphanProps.map(p => p.id).join(", ")})`);
+    }
+    const activeWitnesses = new Set([
+      ...actions.flatMap(a => [a.actor, a.witness, a.from, a.to, a.agent, a.recipient, ...(a.actors || [])].filter(Boolean)),
+      ...attributions.flatMap(a => [a.witness, a.actor, a.agent, a.witnessId].filter(Boolean)),
+    ]);
+    const orphanWitnesses = (sp.witnesses || []).filter(wt =>
+      !activeWitnesses.has(wt.id) && !activeWitnesses.has(wt.name) && !/deliberately isolated/i.test(wt.note || ""),
+    );
+    if (orphanWitnesses.length) {
+      findings.push(`craft: ${orphanWitnesses.length} disconnected witness${orphanWitnesses.length === 1 ? "" : "es"} (${orphanWitnesses.map(wt => wt.id).join(", ")})`);
+    }
+  }
+
+  return findings;
+}
+
+function scopeCoverage(w, m, group) {
+  const failed = [];
+  const g = w.geography || {};
+  // A volume-wide title may have a much narrower reading than the count implies.
+  if (w.id === "war-and-peace-roads") {
+    const visits = w.books.flatMap(b => b.routes.flatMap(r => r.visits || []));
+    const books = new Set(visits.flatMap(v => [...v.locator.matchAll(/\bBook (\d+),/gi)].map(match => +match[1])));
+    const absent = Array.from({ length: 15 }, (_, i) => i + 1).filter(n => !books.has(n));
+    if (absent.length) failed.push("scope: no located visits for book " + absent.join(", "));
+  }
+  const isSorcerersCorrespondence = w.id === "sorcerers-house-timeline" ||
+    (group === "sorcerers-house" && g.chart === "diagram" && g.archetype === "board");
+  if (isSorcerersCorrespondence) {
+    const texts = g.chart === "timeline"
+      ? (g.events || []).map(e => e.locator || "")
+      : (g.spec || []).flatMap(mk => [mk.locator, mk.label, mk.title, mk.name, mk.text, mk.note].filter(Boolean));
+    const letters = distinct(texts.flatMap(s => [...String(s).matchAll(/\bLetter\s+(\d+)\b/gi)].map(match => +match[1]))
+      .filter(n => n >= 1 && n <= 44));
+    if (letters.length < 44) failed.push("letter coverage: " + letters.length + " < 44");
+    if (g.chart === "timeline" && !m.passages) failed.push("passages: 0 < 1");
+    if (g.chart === "diagram" && g.archetype === "board" &&
+        !texts.some(s => /\bcompiler[’']?s?\s+note\b/i.test(String(s)))) {
+      failed.push("letter coverage: missing Compiler’s Note");
+    }
+  }
+  return failed;
+}
+
 function directoryBytes(dir) {
-  return fs.readdirSync(dir).filter(f => f.endsWith(".json"))
-    .reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
+  let total = 0;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) total += directoryBytes(full);
+    else if (entry.isFile() && entry.name.endsWith(".json")) total += fs.statSync(full).size;
+  }
+  return total;
 }
 function measureAll(worlds, data) {
   return worlds.map(w => measure(w, directoryBytes(path.join(data, w.id))));
@@ -202,6 +381,7 @@ function checkNewMap(spec) {
   const required = floors(row.archetype, row.metrics);
   const result = evaluate(row.metrics, required);
   result.failed.push(...integrity(w, row.metrics, required));
+  result.failed.push(...craftChecks(w));
   registrationLimits ??= thresholds(read(referenceFile).sheets);
   const { deficits } = classify(row, "new", registrationLimits[row.chart], result);
   if (deficits.length) throw Error("Depth check failed for " + w.id + " — " + deficits.join(", "));
@@ -277,9 +457,9 @@ function classify(row, origin, limits, result, exception = false) {
   const { failed, missing, depthScore } = result;
   const { p10, p25 } = limits;
   const band = m.dirBytes < p10 ? "belowP10" : m.dirBytes < p25 ? "belowP25" : "atOrAboveP25";
-  const stub = depthScore < 0.5 || band === "belowP10" || (chart === "genealogy" && !m.routes) ||
+  const stub = depthScore < 0.5 || (!m.brief && band === "belowP10") ||
     (!exception && ((chart === "land" && m.routes <= 2) || (archetype === "diagram:board" && m.spec < 25)));
-  const historical = band !== "atOrAboveP25";
+  const historical = !m.brief && band !== "atOrAboveP25";
   // "Minor" means the original is one item shy on a single floor.
   // Evidence, scope and integrity findings do not benefit from that rule.
   const minor = origin === "orig" && missing === 1 && failed.length === 1;
@@ -312,20 +492,9 @@ function audit(model, data = path.dirname(defaultSpec), baseline = read(referenc
     const result = evaluate(m, required);
     const { failed } = result;
     failed.push(...integrity(w, m, required));
+    failed.push(...craftChecks(w));
     if (gaps.has(sheet)) failed.push("reading access: " + gaps.get(sheet));
-    // A volume-wide title may have a much narrower reading than the count implies.
-    if (sheet === "war-and-peace-roads") {
-      const visits = w.books.flatMap(b => b.routes.flatMap(r => r.visits || []));
-      const books = new Set(visits.flatMap(v => [...v.locator.matchAll(/\bBook (\d+),/gi)].map(m => +m[1])));
-      const absent = Array.from({ length: 15 }, (_, i) => i + 1).filter(n => !books.has(n));
-      if (absent.length) failed.push("scope: no located visits for book " + absent.join(", "));
-    }
-    if (sheet === "sorcerers-house-timeline") {
-      const letters = distinct(w.geography.events.map(e => /\bLetter (\d+)\b/i.exec(e.locator)?.[1])
-        .filter(n => n >= 1 && n <= 44));
-      if (letters.length < 44) failed.push("letter coverage: " + letters.length + " < 44");
-      if (!m.passages) failed.push("passages: 0 < 1");
-    }
+    failed.push(...scopeCoverage(w, m, group));
     const { status, priority, ...details } = classify(row, origin, thresholdsByFamily[chart], result, exception);
     return { ...row, group, origin, status, priority, required, ...details, ...(exception ? { exception } : {}) };
   });
@@ -358,4 +527,4 @@ if (require.main === module) {
     if (!values.write && !values.check && (pass !== sheets || result.plates.length)) process.exitCode = 1;
   }
 }
-module.exports = { audit, checkNewMap, classify, coverage, evaluate, floors, integrity, storyFloors, measure, medians, report, summary, format, thresholds, pct, family };
+module.exports = { audit, checkNewMap, classify, coverage, craftChecks, directoryBytes, evaluate, floors, integrity, scopeCoverage, storyFloors, measure, medians, report, summary, format, thresholds, pct, family };

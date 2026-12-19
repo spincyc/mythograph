@@ -117,9 +117,9 @@ function geometry(spec, file, origin = file, options = {}) {
               "dynamic",
             ]
           : diagram
-            ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic"]
+            ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic", "legend", "hypotheses"]
             : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "symbolScale", "climate", "scale", "survey", "polar", "night"];
-  record(g, at, ["chart", "sources", "note", "allEstimated", ...allowed]);
+  record(g, at, ["chart", "sources", "note", "allEstimated", "brief", "composition", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
     boolean(spec.allLevels, origin + ".allLevels");
@@ -128,10 +128,18 @@ function geometry(spec, file, origin = file, options = {}) {
     expect(elevation, origin + ".levels", "levels can only appear on an elevation chart");
     expect(!Object.hasOwn(g, "levels"), origin + ".levels", "levels cannot appear in both map and geography");
   }
+  const compositions = ["focal", "radial", "vertical", "centered"];
+  let composition;
+  if (Object.hasOwn(g, "composition")) {
+    composition = string(g.composition, at + ".composition");
+    expect(compositions.includes(composition), at + ".composition", "invalid composition " + composition);
+  }
   const geography = {
     chart,
     sources: sources(g.sources ?? [], at + ".sources"),
     note: g.note === undefined ? "" : string(g.note, at + ".note"),
+    ...(Object.hasOwn(g, "brief") ? { brief: string(g.brief, at + ".brief") } : {}),
+    ...(composition ? { composition } : {}),
     allEstimated: boolean(g.allEstimated ?? false, at + ".allEstimated"),
   };
   if (Object.hasOwn(g, "lanes")) {
@@ -336,6 +344,7 @@ function geometry(spec, file, origin = file, options = {}) {
     const unionKinds = ["marriage", "liaison", "breeding", "secret", "incest", "crossworld"];
     const edgeKinds = [
       "parent",
+      "biological",
       "adoptive",
       "foster",
       "marriage",
@@ -343,6 +352,14 @@ function geometry(spec, file, origin = file, options = {}) {
       "secret-parent",
       "eugenics",
       "clone",
+      "reclone",
+      "memory-transfer",
+      "blood-imprint",
+      "doppelganger",
+      "counterpart",
+      "oath",
+      "patronage",
+      "professed",
       "composite",
       "possession",
       "reincarnation",
@@ -926,11 +943,17 @@ function geometry(spec, file, origin = file, options = {}) {
     }
     if (Object.hasOwn(g, "chronology")) {
       const loc = at + ".chronology";
-      const info = record(g.chronology, loc, ["basis", "uncertainty", "travel", "refs"]);
+      const info = record(g.chronology, loc, ["basis", "uncertainty", "travel", "refs", "anchor"]);
+      let anchor;
+      if (info.anchor !== undefined) {
+        anchor = string(info.anchor, loc + ".anchor");
+        expect(/^[a-z0-9][a-z0-9-]*$/.test(anchor), loc + ".anchor", "invalid anchor " + anchor);
+      }
       geography.chronology = {
         basis: string(info.basis, loc + ".basis"),
         uncertainty: string(info.uncertainty, loc + ".uncertainty"),
         ...(info.travel !== undefined ? { travel: string(info.travel, loc + ".travel") } : {}),
+        ...(anchor !== undefined ? { anchor } : {}),
         refs: referenceIndices(info, loc, geography.sources, true),
       };
     }
@@ -1449,8 +1472,10 @@ function geometry(spec, file, origin = file, options = {}) {
         "narrativeRole",
         "properT",
         "worldT",
+        "reportT",
         "properLabel",
         "worldLabel",
+        "reportLabel",
         "clockValue",
         "altCalendarDate",
         "loopGroups",
@@ -1538,8 +1563,10 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(narrativeRole !== undefined ? { narrativeRole } : {}),
         ...(item.properT !== undefined ? { properT: number(item.properT, loc + ".properT", -1e12, 1e12) } : {}),
         ...(item.worldT !== undefined ? { worldT: number(item.worldT, loc + ".worldT", -1e12, 1e12) } : {}),
+        ...(item.reportT !== undefined ? { reportT: number(item.reportT, loc + ".reportT", -1e12, 1e12) } : {}),
         ...(item.properLabel !== undefined ? { properLabel: string(item.properLabel, loc + ".properLabel") } : {}),
         ...(item.worldLabel !== undefined ? { worldLabel: string(item.worldLabel, loc + ".worldLabel") } : {}),
+        ...(item.reportLabel !== undefined ? { reportLabel: string(item.reportLabel, loc + ".reportLabel") } : {}),
         ...(clockValue !== undefined ? { clockValue } : {}),
         ...(item.altCalendarDate !== undefined ? { altCalendarDate: string(item.altCalendarDate, loc + ".altCalendarDate") } : {}),
         ...(loopGroups ? { loopGroups } : {}),
@@ -1705,6 +1732,8 @@ function geometry(spec, file, origin = file, options = {}) {
                 "loopId",
                 "variantDate",
                 "linkFilter",
+                "hypothesisGroup",
+                "hypothesis",
               ]);
               const id = string(pr.id, pLoc + ".id");
               expect(dynSlugRe.test(id), pLoc + ".id", "invalid preset id " + id);
@@ -1758,6 +1787,8 @@ function geometry(spec, file, origin = file, options = {}) {
                 ...(loopId !== undefined ? { loopId } : {}),
                 ...(pr.variantDate !== undefined ? { variantDate: boolean(pr.variantDate, pLoc + ".variantDate") } : {}),
                 ...(linkFilter !== undefined ? { linkFilter } : {}),
+                ...(pr.hypothesisGroup !== undefined ? { hypothesisGroup: string(pr.hypothesisGroup, pLoc + ".hypothesisGroup") } : {}),
+                ...(pr.hypothesis !== undefined ? { hypothesis: string(pr.hypothesis, pLoc + ".hypothesis") } : {}),
               };
             })
           : undefined;
@@ -1820,11 +1851,40 @@ function geometry(spec, file, origin = file, options = {}) {
       throw Error(loc + ": unsupported diagram spec value");
     };
     if (arch === "board") {
-      record(g, at, ["chart", "sources", "note", "allEstimated", "archetype", "subtitle", "cartouche", "preferDark", "spec"]);
+      record(g, at, [
+        "chart", "sources", "note", "allEstimated", "brief", "composition",
+        "archetype", "subtitle", "kicker", "edition", "cartouche", "preferDark",
+        "spec", "panels", "annotations", "dynamic", "legend", "hypotheses",
+      ]);
       expect(geography.cartouche, at + ".cartouche", "a board needs the middle of its title plate, [x, y]");
       const about = { at: geography.cartouche, name: spec.name, title: spec.title, author: spec.author, line: geography.subtitle };
       const { marks, stops } = board(g.spec, at + ".spec", geography.sources.length, about);
       Object.assign(geography, { spec: marks, stops });
+      if (Object.hasOwn(g, "legend")) {
+        geography.legend = sanitizeValue(g.legend, at + ".legend", 0);
+      }
+      if (Object.hasOwn(g, "hypotheses")) {
+        const hLoc = at + ".hypotheses";
+        const seenH = new Set();
+        geography.hypotheses = list(g.hypotheses, hLoc, 1).map((item, i) => {
+          const iloc = hLoc + "[" + i + "]";
+          record(item, iloc, ["id", "label", "group", "note", "default", "refs", "locator"]);
+          const id = string(item.id, iloc + ".id");
+          expect(/^[a-z0-9][a-z0-9_-]*$/i.test(id), iloc + ".id", "invalid hypothesis id " + id);
+          expect(!seenH.has(id), iloc + ".id", "duplicate hypothesis id " + id);
+          seenH.add(id);
+          const refs = referenceIndices(item, iloc, geography.sources);
+          return {
+            id,
+            label: string(item.label, iloc + ".label"),
+            ...(item.group !== undefined ? { group: string(item.group, iloc + ".group") } : {}),
+            ...(item.note !== undefined ? { note: string(item.note, iloc + ".note") } : {}),
+            ...(item.default !== undefined ? { default: boolean(item.default, iloc + ".default") } : {}),
+            ...(item.locator !== undefined ? { locator: string(item.locator, iloc + ".locator") } : {}),
+            ...(refs.length ? { refs } : {}),
+          };
+        });
+      }
     } else {
       record(g.spec, at + ".spec");
       geography.spec = sanitizeValue(g.spec, at + ".spec", 0);

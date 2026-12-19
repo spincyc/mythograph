@@ -26,6 +26,15 @@ const AtlasGenealogy = ((base, scene) => {
     "world-split": { label: "World split / alt", glyph: "⑂", dash: [5.5, 3], width: 1.75, arrow: false, group: "loop", layer: "overlay" },
     creation: { label: "Created / Engineered", glyph: "✧", dash: [4, 2.5], width: 1.55, arrow: true, group: "divine", layer: "overlay" },
     "recursive-liaison": { label: "Recursive liaison", glyph: "≈", dash: [14, 5], width: 1.65, arrow: false, group: "loop", layer: "overlay" },
+    biological: { label: "Biological descent", glyph: "•", dash: null, width: 1.6, arrow: true, group: "blood", layer: "structural" },
+    reclone: { label: "Re-cloning", glyph: "◎", dash: [6, 2, 1.5, 2], width: 1.7, arrow: true, group: "special", layer: "structural" },
+    "memory-transfer": { label: "Memory transfer", glyph: "◈", dash: [3, 2, 1, 2], width: 1.7, arrow: true, group: "special", layer: "overlay" },
+    "blood-imprint": { label: "Blood-imprint", glyph: "◆", dash: [5, 2, 1.5, 2], width: 1.75, arrow: true, group: "special", layer: "overlay" },
+    doppelganger: { label: "Doppelganger", glyph: "≡", dash: [6, 2.5], width: 1.75, arrow: false, group: "loop", layer: "overlay" },
+    counterpart: { label: "Counterpart", glyph: "⇄", dash: [4, 3], width: 1.65, arrow: false, group: "loop", layer: "overlay" },
+    oath: { label: "Oath / Fealty", glyph: "◇", dash: [5, 2.5], width: 1.5, arrow: true, group: "union", layer: "structural" },
+    patronage: { label: "Patronage", glyph: "∼", dash: [4, 2.5], width: 1.45, arrow: true, group: "union", layer: "structural" },
+    professed: { label: "Professed / Vow", glyph: "†", dash: [2.5, 2.5], width: 1.5, arrow: true, group: "divine", layer: "structural" },
   };
 
   const UNION_GLYPH = {
@@ -43,14 +52,14 @@ const AtlasGenealogy = ((base, scene) => {
     blood: {
       id: "blood",
       label: "Blood & Union",
-      edges: new Set(["parent", "ancestor", "kin", "secret-parent", "divine", "marriage", "liaison", "recursive-liaison"]),
+      edges: new Set(["parent", "biological", "blood-imprint", "ancestor", "kin", "secret-parent", "divine", "marriage", "liaison", "recursive-liaison"]),
       unions: new Set(["marriage", "liaison", "secret", "incest", "crossworld"]),
       capsules: false,
     },
     political: {
       id: "political",
       label: "Dynastic & Institutional",
-      edges: new Set(["bond", "adoptive", "foster", "marriage", "eugenics", "substitution", "secret-parent"]),
+      edges: new Set(["bond", "adoptive", "foster", "oath", "patronage", "professed", "marriage", "eugenics", "substitution", "secret-parent"]),
       unions: new Set(["marriage", "breeding", "secret"]),
       capsules: false,
     },
@@ -58,7 +67,8 @@ const AtlasGenealogy = ((base, scene) => {
       id: "ontological",
       label: "Ontological & Paradox",
       edges: new Set([
-        "identity", "composite", "possession", "creation", "eugenics", "clone",
+        "identity", "composite", "possession", "creation", "eugenics", "clone", "reclone",
+        "memory-transfer", "blood-imprint", "doppelganger", "counterpart",
         "substitution", "bootstrap", "world-split", "time-loop", "recursive-liaison",
         "reincarnation", "divine", "fragment", "soul-link",
       ]),
@@ -83,8 +93,8 @@ const AtlasGenealogy = ((base, scene) => {
   const VALID_ERA_MODES = new Set(["cohort", "cumulative", "progressive"]);
 
   const VERTICAL_EDGE_KINDS = new Set([
-    "parent", "adoptive", "foster", "secret-parent", "eugenics",
-    "clone", "divine", "creation", "ancestor", "reincarnation",
+    "parent", "biological", "adoptive", "foster", "secret-parent", "eugenics",
+    "clone", "reclone", "divine", "creation", "ancestor", "reincarnation",
   ]);
   const PARADOX_EDGE_KINDS = new Set(["bootstrap", "time-loop"]);
 
@@ -126,7 +136,7 @@ const AtlasGenealogy = ((base, scene) => {
     const g = EDGE_META[kind]?.group || "blood";
     if (kind === "secret-parent") return c.accent || c.loop;
     if (g === "loop") return c.loop || c.accent;
-    if (g === "special") return kind === "clone" || kind === "reincarnation" ? c.water || c.special : c.special || c.accent;
+    if (g === "special") return kind === "clone" || kind === "reclone" || kind === "reincarnation" ? c.water || c.special : c.special || c.accent;
     if (g === "divine") return c.divine || c.trim;
     if (g === "union") return c.union || c.trim;
     return c.blood || c.pen;
@@ -3302,6 +3312,48 @@ const AtlasGenealogy = ((base, scene) => {
 
     const { sccId, sccSizes } = computeTarjanSCC(coneIds, inducedOut);
     const inSameCycleScc = (a, b) => sccId.get(a) === sccId.get(b) && (sccSizes[sccId.get(a)] || 0) > 1;
+    // Signed-path rank consistency check (g(child) - g(parent) = 1 across direct-descent paths)
+    const DIRECT_DESCENT_KINDS = new Set(["parent", "biological", "secret-parent"]);
+    const directAdj = new Map(coneIds.map((id) => [id, []]));
+    for (const u of coneUnionsRaw) {
+      if (u.certainty === "false-belief") continue;
+      for (const p of u.partners) {
+        for (const c of u.children) {
+          if (p !== c && directAdj.has(p) && directAdj.has(c)) {
+            directAdj.get(p).push([c, 1]);
+            directAdj.get(c).push([p, -1]);
+          }
+        }
+      }
+    }
+    for (const e of coneEdgesRaw) {
+      if (e.from === e.to || e.certainty === "false-belief") continue;
+      if (DIRECT_DESCENT_KINDS.has(e.kind) && directAdj.has(e.from) && directAdj.has(e.to)) {
+        directAdj.get(e.from).push([e.to, 1]);
+        directAdj.get(e.to).push([e.from, -1]);
+      }
+    }
+    const signedRank = new Map();
+    const rankConflicts = [];
+    for (const startId of coneIds) {
+      if (signedRank.has(startId)) continue;
+      signedRank.set(startId, 0);
+      const q = [startId];
+      while (q.length) {
+        const cur = q.shift();
+        const rCur = signedRank.get(cur);
+        for (const [nxt, delta] of directAdj.get(cur) || []) {
+          const expected = rCur + delta;
+          if (!signedRank.has(nxt)) {
+            signedRank.set(nxt, expected);
+            q.push(nxt);
+          } else if (signedRank.get(nxt) !== expected) {
+            rankConflicts.push({ from: cur, to: nxt, expected, actual: signedRank.get(nxt) });
+          }
+        }
+      }
+    }
+    const rankConsistent = rankConflicts.length === 0;
 
     const layer = new Map();
     const allHaveAuthoredGen = coneIds.every((id) => Number.isInteger(rawById.get(id)?.generation));
@@ -3804,8 +3856,8 @@ const AtlasGenealogy = ((base, scene) => {
       const layerYBot = curY;
       axisLayers.push({
         gen: pl.gen,
-        tag: pl.gen === 0 ? "FOCUS" : pl.gen < 0 ? `GEN −${Math.abs(pl.gen)}` : `GEN +${pl.gen}`,
-        label: generationLabel(pl.gen, dv.edgeLens),
+        tag: pl.gen === 0 ? "FOCUS" : rankConsistent ? (pl.gen < 0 ? `GEN −${Math.abs(pl.gen)}` : `GEN +${pl.gen}`) : "LEVEL",
+        label: rankConsistent ? generationLabel(pl.gen, dv.edgeLens) : (pl.gen === 0 ? "Focus" : "Layout level"),
         count: layerNodeCount,
         yTop: round(layerYTop - 8),
         yBottom: round(layerYBot + 8),
@@ -3937,6 +3989,8 @@ const AtlasGenealogy = ((base, scene) => {
       h: 834,
       spineX: 144,
       hasParadoxLoops,
+      rankConsistent,
+      ...(rankConflicts.length ? { rankConflicts } : {}),
       layers: axisLayers,
     };
 
@@ -4291,11 +4345,12 @@ const AtlasGenealogy = ((base, scene) => {
       svg += text(l.label, axisRuler.spineX - 11, ym + 7.5, 7.8, `text-anchor="end" fill="${c.pen}" font-style="italic" opacity=".88"`);
       svg += text(`${l.count} fig.`, axisRuler.spineX - 11, ym + 16.5, 7.0, `text-anchor="end" fill="${c.trim}" opacity=".75"`);
     }
-    if (axisRuler.hasParadoxLoops) {
+    if (axisRuler.hasParadoxLoops || axisRuler.rankConsistent === false) {
       const loopCol = c.ink ? c.pen : c.loop || c.accent;
       const by = axisRuler.y + axisRuler.h - 24;
+      const note = axisRuler.hasParadoxLoops ? "∞ Paradox return" : "Rank inconsistent";
       svg += rect(axisRuler.x + 8, by, axisRuler.w - 18, 17, `rx="3" fill="${c.paper}" stroke="${loopCol}" stroke-width=".85" stroke-dasharray="3 2"`);
-      svg += text("∞ Paradox return", axisRuler.x + 8 + (axisRuler.w - 18) / 2, by + 11.4, 7.4, `fill="${loopCol}" font-weight="700"`);
+      svg += text(note, axisRuler.x + 8 + (axisRuler.w - 18) / 2, by + 11.4, 7.4, `fill="${loopCol}" font-weight="700"`);
     }
     return group("", svg);
   }
@@ -4740,6 +4795,14 @@ const AtlasGenealogy = ((base, scene) => {
     if (hasEdge("ancestor")) push("⋮", "ancestor", edgeColor(c, "ancestor"));
     if (hasEdge("kin")) push("∼", "kin", edgeColor(c, "kin"));
     if (hasEdge("creation")) push("✧", "created", edgeColor(c, "creation"));
+    if (hasEdge("reclone")) push("◎", geo.keyLabels?.reclone || "re-cloning", edgeColor(c, "reclone"));
+    if (hasEdge("memory-transfer")) push("◈", geo.keyLabels?.["memory-transfer"] || "memory transfer", edgeColor(c, "memory-transfer"));
+    if (hasEdge("blood-imprint")) push("◆", geo.keyLabels?.["blood-imprint"] || "blood-imprint", edgeColor(c, "blood-imprint"));
+    if (hasEdge("doppelganger")) push("≡", geo.keyLabels?.doppelganger || "doppelganger", edgeColor(c, "doppelganger"));
+    if (hasEdge("counterpart")) push("⇄", geo.keyLabels?.counterpart || "counterpart", edgeColor(c, "counterpart"));
+    if (hasEdge("oath")) push("◇", geo.keyLabels?.oath || "oath", edgeColor(c, "oath"));
+    if (hasEdge("patronage")) push("∼", geo.keyLabels?.patronage || "patronage", edgeColor(c, "patronage"));
+    if (hasEdge("professed")) push("†", geo.keyLabels?.professed || "professed", edgeColor(c, "professed"));
     const incest = hasUnion("incest");
     const believed = eList.some((e) => e.certainty === "false-belief") || uList.some((u) => u.certainty === "false-belief");
     if (incest || believed) push("×", incest && believed ? "incest or false belief" : incest ? "incest" : "false belief", unionColor(c, "incest"));

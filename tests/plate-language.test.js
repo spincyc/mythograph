@@ -5,10 +5,12 @@ const vm = require("node:vm");
 const { compile } = require("../engine/spec");
 const D = require("../atlas/render/diagram");
 
+const activeIds = new Set(require("../data/collection.json").maps.map(p => p.split("/")[0]));
 const { worlds } = compile({ ids: [
   "gravitys-rainbow-phase", "foundation-phase", "three-body-phase",
   "moby-dick-hierarchy", "red-rising-hierarchy",
-  "pirate-freedom-forks", "aegypt-forks", "bas-lag-forks",
+  ...(activeIds.has("pirate-freedom-forks") ? ["pirate-freedom-forks"] : []),
+  "aegypt-forks", "bas-lag-forks",
 ] });
 
 function draw(id, view = {}, style = "parchment") {
@@ -88,38 +90,51 @@ test("three working pairs exclude the narrator’s viewpoint and retain parallel
   assert.match(draw("red-rising-hierarchy", "four-subversion-breaches").meta.readout.subtitle, /Obsidian revolt/);
 });
 
-test("Veracruz compares the unchosen stay with the narrated Miami flight and preserves the open ending", () => {
-  const id = "pirate-freedom-forks";
-  const base = draw(id);
-  const scene = draw(id, "flip-veracruz-departure");
+test("diagram:forks flip-assumption isolates the hypothetical outcome, renders ink SVG, and rejects non-fork foci", () => {
+  const id = "aegypt-forks";
+  const scene = draw(id, "flip-fuel-pump-gate");
   const summary = scene.meta.readout.summary;
-  assert.match(summary, /Hypothetical.*Remains in 17th-c. Veracruz.*Narrated.*Flight to Miami/);
+  assert.match(summary, /Diesel pumped.*Petrol Taken/);
   assert.ok(text(scene).includes(scene.meta.readout.subtitle));
-  assert.doesNotMatch(summary, /Father Collects Chris/);
   assert.deepEqual(scene.hits.filter((h) => h.id.startsWith("outcome:")).map((h) => h.id),
-    ["outcome:st-stays-17c", "outcome:st-miami"]);
-  assert.deepEqual(hit(scene, "tr-skips-hoard").badges, ["HYPOTHETICAL", "INFERRED"]);
-  for (const key of ["tr-gulf-wreck", "tr-father-collects", "tr-valentin-doubt", "tr-plan-closes",
-    "tr-loopback-ignacio", "tr-ends-midflight", "st-miami", "st-open-ending"]) {
-    assert.deepEqual(hit(scene, key), hit(base, key), key);
-  }
-  for (const focusId of ["gate:st-veracruz", "tr-skips-hoard", "tr-gulf-wreck", "dossier:tr-skips-hoard"]) {
-    assert.equal(draw(id, { mode: "flip-assumption", focusId }, "ink").meta.readout.summary, summary);
-  }
+    ["outcome:ae-diesel-mistake", "outcome:ae-petrol-caught"]);
   const w = worlds.find((w) => w.id === id);
-  const dynamicView = w.geography.dynamic.presets.find((p) => p.id === "flip-veracruz-departure");
+  const dynamicView = w.geography.dynamic.presets.find((p) => p.id === "flip-fuel-pump-gate");
   const svg = D(w.styles.ink, w.geography, D.prepare(w.geography, dynamicView), w, { dynamicView });
-  assert.match(svg, /Hypothetical · Remains in 17th-c. Veracruz/);
-  assert.match(svg, /Father Chris · Flight to Miami/);
-  assert.match(svg, /Actual return never/);
-  const monastery = draw(id, { mode: "flip-assumption", focusId: "st-monastery" });
-  assert.match(monastery.meta.readout.summary, /Father Collects Chris/);
-  assert.deepEqual(hit(monastery, "tr-skips-hoard"), hit(base, "tr-skips-hoard"));
-  for (const focusId of [null, "missing", "st-hispaniola", "st-miami"]) {
+  assert.match(svg, /HYPOTHETICAL BRANCH/);
+  assert.match(svg, /Diesel pumped/);
+  for (const focusId of [null, "missing", "ae-petrol-caught"]) {
     const noFlip = draw(id, { mode: "flip-assumption", focusId });
     assert.equal(noFlip.meta.readout.title, "Select a fork");
     assert.ok(!noFlip.hits.some((h) => h.badges?.includes("FLIPPED")));
   }
+  if (!activeIds.has("pirate-freedom-forks")) return;
+  const pfId = "pirate-freedom-forks";
+  const pfBase = draw(pfId);
+  const pfScene = draw(pfId, "flip-veracruz-departure");
+  const pfSummary = pfScene.meta.readout.summary;
+  assert.match(pfSummary, /Hypothetical.*Remains in 17th-c. Veracruz.*Narrated.*Flight to Miami/);
+  assert.ok(text(pfScene).includes(pfScene.meta.readout.subtitle));
+  assert.doesNotMatch(pfSummary, /Father Collects Chris/);
+  assert.deepEqual(pfScene.hits.filter((h) => h.id.startsWith("outcome:")).map((h) => h.id),
+    ["outcome:st-stays-17c", "outcome:st-miami"]);
+  assert.deepEqual(hit(pfScene, "tr-skips-hoard").badges, ["HYPOTHETICAL", "INFERRED"]);
+  for (const key of ["tr-gulf-wreck", "tr-father-collects", "tr-valentin-doubt", "tr-plan-closes",
+    "tr-loopback-ignacio", "tr-ends-midflight", "st-miami", "st-open-ending"]) {
+    assert.deepEqual(hit(pfScene, key), hit(pfBase, key), key);
+  }
+  for (const focusId of ["gate:st-veracruz", "tr-skips-hoard", "tr-gulf-wreck", "dossier:tr-skips-hoard"]) {
+    assert.equal(draw(pfId, { mode: "flip-assumption", focusId }, "ink").meta.readout.summary, pfSummary);
+  }
+  const pfW = worlds.find((w) => w.id === pfId);
+  const pfView = pfW.geography.dynamic.presets.find((p) => p.id === "flip-veracruz-departure");
+  const pfSvg = D(pfW.styles.ink, pfW.geography, D.prepare(pfW.geography, pfView), pfW, { dynamicView: pfView });
+  assert.match(pfSvg, /Hypothetical · Remains in 17th-c. Veracruz/);
+  assert.match(pfSvg, /Father Chris · Flight to Miami/);
+  assert.match(pfSvg, /Actual return never/);
+  const monastery = draw(pfId, { mode: "flip-assumption", focusId: "st-monastery" });
+  assert.match(monastery.meta.readout.summary, /Father Collects Chris/);
+  assert.deepEqual(hit(monastery, "tr-skips-hoard"), hit(pfBase, "tr-skips-hoard"));
 });
 
 test("the other forks keep retractions, parallel plots and convergent endings", () => {

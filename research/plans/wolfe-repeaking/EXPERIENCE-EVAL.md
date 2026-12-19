@@ -1,0 +1,72 @@
+# Gene Wolfe Re-Peaking — Experience Evaluation Ledger
+
+Persistent working ledger for the four Gene Wolfe world-native re-peaking passes defined in `research/plans/WORLD-NATIVE-REFORM.md` and `research/plans/wolfe-repeaking/01..04-*.md`. Evergreen lessons distilled from completed passes are promoted into `research/plans/EXPERIENCE.md`.
+
+## Mandatory Three-Beat Loop (Every Book Pass)
+
+1. **Pre-Pass Ingestion Gate:** Read all prior entries in this ledger before sketching or authoring; log concrete adjustments adopted into the current pass.
+2. **During-Pass Instrumentation:** Record before-vs-after measurements against the frozen Wave 1A commit across four dimensions:
+   - *Visual & Literary Peak* (1–5 Cold Critique scores: cover-the-title, 5-second clarity, zero jargon/padding, craft/space, canon accuracy)
+   - *Structural Hygiene* (sheet count economy, micro-primitive %, timeline empty-canvas %, overlap/crossing count, orphan count, canon errors fixed)
+   - *Citation Truth* (% page-locked primary proofs, bare catalog URLs, single-blog share, dead links)
+   - *Delivery Effort & Friction* (visual QA rounds, generator determinism/runtime, false positives or gaps in `depth.js`/`review.js`/`cite-check.js`, engine snags)
+3. **Post-Pass Verdict & Next-Pass Handoff:** Issue an explicit **Keep / Refine / Revert** verdict for every hypothesis tested in the pass, land any urgent platform patch before Pass `N+1`, and leave a **Next-Pass Action Box** consumed by Pass `N+1`.
+
+---
+
+## Frozen Wave 1A Baselines (Measured under Stage 0 Gates)
+
+Measured directly against the repository state at Stage 0 completion (prior to any Gene Wolfe data rewrites). All four baselines correspond to the frozen Wave 1A commits:
+
+| Pass | Book / Group | Frozen Wave 1A Commit | Commit Date | Sheets | `cite-check` Errors | `depth.js` Craft Deficits | `review.js` Findings (`must` / `look`) |
+| --- | --- | --- | --- | ---: | ---: | --- | --- |
+| **Pass 1** | *The Sorcerer's House* (`sorcerers-house`) | `4fa8c69c` | 2026-12-18 | 3 | **9** | 3 of 3 sheets `thin` (87% micro-primitives; 2 orphans; 188/188 duplicate notes + fake unrolled preset) | 0 must / 1 look (`Crossing leader elbows`) |
+| **Pass 2** | *The Wizard Knight* (`wizard-knight`) | `f8297ad9` | 2026-12-18 | 4 | **23** | 1 of 4 sheets `thin` (`wizard-knight-worlds`: 61% micro-primitives, 72% 4-vertex rects) | 0 must / 3 look (3 scale-break label collisions; Stage 0 C2 eliminated resting empty-canvas & leader crossings) |
+| **Pass 3** | *Pirate Freedom* (`pirate-freedom`) | `10c36073` | 2026-12-18 | 3 | **5** | 1 of 3 sheets `thin` (`pirate-freedom-timeline`: 56/85 duplicate notes) | 0 must / 1 look (`Empty timeline canvas`: 60% unused) |
+| **Pass 4** | *The Solar Cycle* (`solar-cycle`) | `f8781f97` | 2026-12-18 | 6 | **55** | 2 of 6 sheets `thin` (`solar-whorl`: 85% micro-primitives, 80% 4-vertex rects; `solar-cycle-timeline`: 104/138 duplicate notes) | 0 must / 14 look (`urth` 5, `solar-whorl` 3, `solar-blue-green` 4, `solar-cycle-timeline` 2: 8 crossing elbows + 17 scale-break collisions) |
+
+### Per-Sheet Wave 1A Baseline Snapshot
+
+| Group | Sheet ID | Chart | `dirBytes` | `depth.js` Status & Craft Deficits | `review.js` Findings |
+| --- | --- | --- | ---: | --- | --- |
+| `sorcerers-house` | `sorcerers-house` | `elevation` | 274,507 | `thin` — `micro-primitive stuffing (87% <= 625 sq, 50% 4-vertex rects)` | 0 must, 0 look |
+| `sorcerers-house` | `sorcerers-house-testimony` | `diagram:testimony` | 23,347 | `thin` — `1 zero-carrier proposition (prop-siege)`, `1 disconnected witness (w:martha)` | 0 must, 0 look |
+| `sorcerers-house` | `sorcerers-house-timeline` | `timeline:clock` | 163,007 | `thin` — `duplicate route/timeline notes (188/188)`, `fake unrolled preset sh-diegetic-unrolled (worldT === t on 100% of events)` | 0 must, 1 look (`Crossing leader elbows`) |
+| `wizard-knight` | `wizard-knight-worlds` | `elevation` | 360,597 | `thin` — `micro-primitive stuffing (61% <= 625 sq, 72% 4-vertex rects)` | 0 must, 0 look |
+| `wizard-knight` | `wizard-knight-mythgarthr` | `land` | 168,093 | `pass` — none | 0 must, 0 look |
+| `wizard-knight` | `wizard-knight-cosmology` | `diagram:cosmology` | 37,567 | `pass` — none | 0 must, 0 look |
+| `wizard-knight` | `wizard-knight-timeline` | `timeline:warp` | 96,770 | `pass` — none | 0 must, 3 look (`Scale-break label collision` ×3) |
+| `pirate-freedom` | `pirate-freedom` | `land` | 109,958 | `pass` — none | 0 must, 0 look |
+| `pirate-freedom` | `pirate-freedom-timeline` | `timeline:cycle` | 93,516 | `thin` — `duplicate route/timeline notes (56/85)` | 0 must, 1 look (`Empty timeline canvas` 60%) |
+| `pirate-freedom` | `pirate-freedom-forks` | `diagram:forks` | 26,689 | `pass` — none | 0 must, 0 look |
+| `solar-cycle` | `urth` | `land` | 169,049 | `pass` — none | 0 must, 5 look (`Journey with one stop` ×5) |
+| `solar-cycle` | `solar-whorl` | `elevation` | 357,750 | `thin` — `micro-primitive stuffing (85% <= 625 sq, 80% 4-vertex rects)` | 0 must, 3 look (`Journey with one stop` ×3) |
+| `solar-cycle` | `solar-blue-green` | `land` | 148,999 | `pass` — none (recursive `dirBytes` fixed in Stage 0 A1) | 0 must, 4 look (`Journey with one stop` ×3, `Straight quotes` ×1) |
+| `solar-cycle` | `solar-cycle-genealogy` | `genealogy` | 75,689 | `pass` — none | 0 must, 0 look |
+| `solar-cycle` | `solar-cycle-timeline` | `timeline:cycle` | 147,296 | `thin` — `duplicate route/timeline notes (104/138)` | 0 must, 2 look (`Crossing leader elbows` 8, `Scale-break label collision` 17) |
+| `solar-cycle` | `solar-cycle-epistemic` | `diagram:epistemic` | 36,581 | `pass` — none | 0 must, 0 look |
+
+---
+
+## Hypothesis Tracking Table (H1–H6)
+
+| ID | Hypothesis Under Test | Primary Test Passes | Clear Success Signal ("Keep") | Failure / Refine Trigger | Current Status | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| **H1** | `diagram:board` v2 + `studies/` idioms (`dynamic` toggles, combs, nested frames) beat legacy `diagram:*` templates on clarity and distinctiveness. | Pass 1, Pass 3, Pass 4 | Cover-the-title score `>= 4/5`; 5-second grasp improves over Wave 1A; Canvas2D/SVG parity holds across presets. | Authoring cost explodes, parity breaks, or custom layouts clutter worse than templates → add higher-level `tools/kit/board.js` primitives or narrow scope. | Platform ready (Stage 0 C1) | Pending Pass 1 |
+| **H2** | Semantic craft checks in `tools/depth.js` eliminate micro-primitive padding without allowing thin stubs through. | Pass 1, Pass 2, Pass 4 | Micro-primitive ratio drops `< 15%`; zero fake skerries/boxes; plate richness rises with smaller, cleaner JSON. | Legitimate dense architecture trips anti-micro-prop check or thin sheets pass → tune bounding-area / kit-usage thresholds immediately. | Platform ready (Stage 0 A1); flags all 3 stuffed Wave 1A elevations | Pending Pass 1 |
+| **H3** | Materializing companion lineage dossiers as live `genealogy` sheets (with `capsules`, `vignettes`, `annotations`, reading gates) reveals Wolfe's core puzzles without overwhelming readers. | Pass 1 (small), Pass 2 (102 nodes), Pass 3 (40 nodes), Pass 4 (multi-mechanism) | Disputed/clone/double identities read cleanly at zoom 1; reading gates hide spoilers; `selfCheck` passes 100%. | 102-node tree crowds zoom-1 view → split default focus presets / capsule collapsing before Pass 3 & 4. | Platform ready (Stage 0 A1, C3) | Pending Pass 1 |
+| **H4** | Proportional resting tracks, guttered callouts, `scale-breaks`, and strict `worldT != t` validation fix timeline crowding and blank canvas. | Pass 2 (`warp`), Pass 3 (`cycle`), Pass 4 (`cycle` + scale breaks) | Empty-canvas `< 35%`; zero label overlaps or leader crossings; presets change visual geometry meaningfully. | Guttered callouts collide near `//` breaks or short spans → refine `timeline-layout.js` solver before next pass. | Platform ready (Stage 0 A3, C2); Stage 0 C2 already eliminated `wizard-knight-timeline` resting empty-canvas & leader crossings | Pending Pass 2 |
+| **H5** | Mandatory `tools/kit/` figure-scaled craft (`figures.js` at `1.2–1.6` scale, `buildings.js`) lifts spatial maps and cutaways visibly above raw polygons. | Pass 1, Pass 2, Pass 4 | Human scale reads immediately in PNG inspection; `thumbBytes <= 327,680`; zero fabricated filler geometry. | SVG size threatens `300 KB` budget or figures clutter small rooms → add lightweight `kit/` silhouette presets. | Platform ready (Stage 0 A1, C3 docs) | Pending Pass 1 |
+| **H6** | `tools/cite-check.js` + `data/plates/*.json` proof retention eliminates citation laundering without blocking in-copyright modern novels. | All 4 passes | `0` bare catalog URLs labeled `"primary"`; single-blog share `<= 50%`; honest print citations + page-locked Google Books proofs cover full 4-phase arc. | In-copyright books with zero Google Books snippets stall on false positives → clarify Track B print-citation escape valve with mandatory reading-note verification. | Platform ready (Stage 0 A2); flags 9 / 23 / 5 / 55 Wave 1A citation errors | Pending Pass 1 |
+
+---
+
+## Stage 0 Platform Delivery Note (Pre-Pass 1)
+
+- **Delivered:** Workstreams A1 (`tools/depth.js`), A2 (`tools/cite-check.js`), A3 (`tools/review.js`), A4 (`tools/guide.js`), A5 (test-pin decoupling & `collection.json` `aliases` + `?map=<id>` retirement contract), C1 (`diagram:board` v2 + `tools/kit/board.js` + retirement of hardcoded PROV-O / `LAYER I` / `BRANCH AUDIT SUMMARY` banners), C2 (`timeline-layout.js` density-weighted `warp:dilation` tracks, resting empty-track pruning, and `major`-event gutter/typography hierarchy), and C3 (9 Wolfean transmission edge kinds + signed-path rank-consistency check in SVG/Canvas2D + `docs/kit.md` cookbook).
+- **Early Signal Observed in Stage 0:** Without modifying any book data, Stage 0 C2 alone reduced `wizard-knight-timeline` resting empty canvas from `57%` to `< 55%` and dropped its leader crossings from `2` to `0` (leaving only the 3 `Scale-break label collision` look-ats).
+- **Next-Pass Action Box (for Pass 1 — *The Sorcerer's House*):**
+  - Follow `research/plans/wolfe-repeaking/01-sorcerers-house.md`.
+  - Use `diagram:board` v2 + `tools/kit/board.js` (`correspondenceComb`, `nestedFrames`, `foldingInset`) for the 44-letter + Compiler's Note correspondence plate, retiring legacy `sorcerers-house-testimony` / `sorcerers-house-timeline` cleanly via `collection.json` `aliases` if replaced.
+  - Eliminate all 9 `tools/cite-check.js --group sorcerers-house` errors and rebuild `sorcerers-house` cutaway with `tools/kit/` figures/rooms (`< 15%` micro-primitives) and `brief`-backed concise truth.
+  - Append Pass 1 before-vs-after numbers and H1/H2/H3/H5/H6 verdicts below before starting Pass 2.

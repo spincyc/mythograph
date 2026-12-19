@@ -368,10 +368,28 @@
     fromHash = false, replace = false, beforeCommit, stillWanted, preserveReturnStack = true, configure, returnTo,
   } = {}) {
     const token = ++MR.navToken;
-    const { worldId, params, cam, hasParams } = MR.parseHashRoute(hash);
+    let { worldId, params, cam, hasParams, fromQuery } = MR.parseHashRoute(hash);
     const current = () => token === MR.navToken && (!stillWanted || stillWanted());
-    const target = MR.worldsById.get(worldId);
+    let target = MR.worldsById.get(worldId);
+    let aliasedHash = null;
+    if (!target && MR.aliases && Object.hasOwn(MR.aliases, worldId)) {
+      const dest = MR.parseHashRoute("#" + MR.aliases[worldId]);
+      if (MR.worldsById.has(dest.worldId)) {
+        worldId = dest.worldId;
+        params = { ...dest.params, ...params };
+        cam = cam || dest.cam;
+        hasParams = Object.keys(params).length > 0 || Boolean(cam);
+        target = MR.worldsById.get(worldId);
+        aliasedHash = MR.formatHashRoute(worldId, hasParams ? params : null);
+      }
+    }
     if (!target) return unavailable();
+    if ((aliasedHash || fromQuery) && typeof history !== "undefined" && typeof location !== "undefined") {
+      const cleanHash = aliasedHash || MR.formatHashRoute(worldId, hasParams ? params : null);
+      const nextUrl = fromQuery ? location.pathname + cleanHash : cleanHash;
+      history.replaceState(history.state, "", nextUrl);
+      replace = true;
+    }
     const shelf = MR.shelves.get(target.title) || [target];
     try {
       await Promise.all(shelf.map(w => MR.ensureWorldLoaded(w)));
@@ -489,7 +507,7 @@
       }
       if (!id) {
         if ($("library").hidden) MR.library();
-      } else if (!await openReading(location.hash, { fromHash: true })) return;
+      } else if (!await openReading(route.fromQuery ? "" : location.hash, { fromHash: true })) return;
     }
     if (history.state?.compareReturn) return MR.restoreBibleReturn?.();
     if (history.state?.taxonomyReturn) return MR.restoreTaxonomy?.();
@@ -532,6 +550,7 @@
     MR.defaultJourneys = MR.atlasData.journeys || null;
     MR.worlds = MR.atlasData.worlds || [];
     MR.sizes = MR.atlasData.sizes || [8400];
+    MR.aliases = MR.atlasData.aliases || {};
     MR.worldsById = new Map(MR.worlds.map((w) => [w.id, w]));
 
     MR.worlds.forEach((w) => MR.hydrateWorld(w));

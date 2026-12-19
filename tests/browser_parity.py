@@ -622,7 +622,7 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
         "gravitys-rainbow-phase": ("claim-validity-floor", ["EVIDENCE AND LIMITS", "Refused prediction"], ["swordholder"]),
         "moby-dick-hierarchy": ("boats-layer-pairs", ["BOAT PAIRINGS", "THREE EQUAL BOAT ASSIGNMENTS"], ["insurgencies"]),
         "name-of-the-rose-testimony": ("trace-poisoned-codex", ["PROVENANCE TRACE", "Adso’s Tablet"], []),
-        "pirate-freedom-forks": ("flip-veracruz-departure", ["HYPOTHETICAL BRANCH", "Remains in 17th-c. Veracruz"], []),
+        "aegypt-forks": ("flip-fuel-pump-gate", ["HYPOTHETICAL BRANCH", "Diesel pumped"], []),
         "piranesi-concordance": ("density-rank-parts", ["79 scraps", "15 November 2012"], ["density", "/ 1k", "tokens"]),
         "suttree-concordance": ("exact-lexical-anchors", ["A drowned man is raised", "pp. 7–29"], ["density", "/ 1k", "tokens"]),
         "moby-dick-concordance": ("ch36-measured-zero", ["0 hits in 2,846 tok", "measured zero for exact"], []),

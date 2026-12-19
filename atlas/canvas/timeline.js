@@ -25,7 +25,7 @@
   function drawEventMarker(ctx, c, ev) {
     const [x, y] = ev.at;
     const col = timelineMod.eventColor(c, ev.kind);
-    const r = ev.major ? 6.0 : 4.5;
+    const r = ev.major ? 6.6 : 4.2;
     ctx.save();
     if (ev._xRange && Math.abs(ev._xRange[1] - ev._xRange[0]) > 4) {
       const [rx0, rx1] = ev._xRange;
@@ -179,7 +179,7 @@
       const hlCol = c.dark ? "#ffca64" : "#d98218";
       ctx.save();
       ctx.beginPath();
-      ctx.arc(ev.at[0], ev.at[1], (ev.major ? 6.0 : 4.5) + 4.2, 0, Math.PI * 2);
+      ctx.arc(ev.at[0], ev.at[1], (ev.major ? 6.6 : 4.2) + 4.2, 0, Math.PI * 2);
       ctx.strokeStyle = hlCol;
       ctx.lineWidth = 1.9;
       ctx.globalAlpha = alpha * 0.92;
@@ -188,7 +188,7 @@
     }
     drawEventMarker(ctx, c, ev);
     const lines = ev._lines || [ev.name];
-    const fSize = ev._fontSize || (ev.major ? 9.4 : 8.6);
+    const fSize = ev._fontSize || (ev.major ? 10.2 : 8.5);
     const lH = ev._lineH || Math.round((fSize + 1.3) * 10) / 10;
     const dSize = ev._dateSize || Math.max(8.0, Math.round(fSize * 8.8) / 10);
     const dCol = timelineMod.dateColor ? timelineMod.dateColor(c) : (!c.dark && !c.ink ? "#5c3914" : c.trim);

@@ -626,7 +626,22 @@ var _MR = (() => {
 
   MR.parseHashRoute = function parseHashRoute(hashStr = typeof location !== "undefined" ? location.hash : "") {
     const raw = String(hashStr || "").replace(/^#\/?/, "").trim();
-    if (!raw) return { worldId: "", params: {}, cam: null, hasParams: false };
+    if (!raw) {
+      if (typeof location !== "undefined" && location.search && typeof URLSearchParams !== "undefined") {
+        const sp = new URLSearchParams(location.search);
+        const mapId = (sp.get("map") || "").trim();
+        if (mapId) {
+          const params = {};
+          for (const [k, v] of sp.entries()) {
+            const key = k.trim();
+            if (key && key !== "map" && v !== "") params[key] = v;
+          }
+          const cam = params.cam ? parseCamToken(params.cam) : null;
+          return { worldId: mapId, params, cam, hasParams: Object.keys(params).length > 0 || Boolean(cam), fromQuery: true };
+        }
+      }
+      return { worldId: "", params: {}, cam: null, hasParams: false };
+    }
 
     const qIdx = raw.indexOf("?");
     let pathPart = qIdx >= 0 ? raw.slice(0, qIdx).trim() : raw;

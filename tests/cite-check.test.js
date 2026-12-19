@@ -1,0 +1,64 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+  checkCitationEntry,
+  checkCorpus,
+  checkGroupDiversity,
+  googleBooksInfo,
+  isPrintCitation,
+} = require("../tools/cite-check");
+
+test("primary-locator rule requires pg=/lpg=/vq= on primary Google Books URLs", () => {
+  const bare = "https://books.google.com/books?id=QXHEG4KIiyAC";
+  const locked = "https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA20&vq=deed";
+  assert.deepEqual(googleBooksInfo(new URL(bare)), { id: "QXHEG4KIiyAC", hasLocator: false });
+  assert.deepEqual(googleBooksInfo(new URL(locked)), { id: "QXHEG4KIiyAC", hasLocator: true });
+  assert.ok(checkCitationEntry({ url: bare, type: "primary", label: "Gene Wolfe, The Sorcerer's House" })
+    .some(f => f.level === "error" && f.rule === "bare-google-books"));
+  assert.deepEqual(checkCitationEntry({ url: locked, type: "primary", label: "Letter 2, p. 20" }), []);
+});
+
+test("marketing-blurb rule rejects bare publisher product pages and late-chapter excerpts", () => {
+  const macmillan = "https://us.macmillan.com/books/9781429991773/thesorcerershouse/";
+  assert.ok(checkCitationEntry({ url: macmillan, type: "primary", label: "The Sorcerer's House product page" })
+    .some(f => f.level === "error" && f.rule === "marketing-blurb"));
+  assert.deepEqual(checkCitationEntry(
+    { url: macmillan, type: "primary", label: "Macmillan excerpt, chapter 1" },
+    { locators: ["Ch. 1"] },
+  ), []);
+  assert.ok(checkCitationEntry(
+    { url: macmillan, type: "primary", label: "Macmillan excerpt, chapter 1" },
+    { locators: ["Ch. 28 · p. 205"] },
+  ).some(f => f.level === "error" && f.rule === "blurb-late-chapter"));
+});
+
+test("source-diversity rule flags >50% single personal blog domain", () => {
+  const blog = i => ({ url: `https://duchyofcumberbatch.wordpress.com/2015/06/${i}/post/`, type: "secondary" });
+  const other = { url: "https://example.org/essay", type: "secondary" };
+  assert.ok(checkGroupDiversity("wizard-knight", [blog(1), blog(2), blog(3), other])
+    .some(f => f.level === "error" && f.rule === "source-diversity"));
+  assert.deepEqual(checkGroupDiversity("wizard-knight", [blog(1), blog(2), other, { url: "https://example.edu/paper", type: "research" }]), []);
+});
+
+test("proof-retention rule blocks downgrading a page-locked plate proof to a bare catalog URL", () => {
+  const plateProofs = new Map([["QXHEG4KIiyAC", new Set(["https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA20&vq=deed"])]]);
+  const bare = "https://books.google.com/books?id=QXHEG4KIiyAC";
+  assert.ok(checkCitationEntry({ url: bare, type: "research", label: "Catalog" }, { plateProofs })
+    .some(f => f.level === "error" && f.rule === "proof-downgrade"));
+});
+
+test("dead/stub URLs and storefronts are rejected while Track B print citations pass", () => {
+  assert.ok(checkCitationEntry({ url: "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=WolfeWiki.PirateFreedom", type: "secondary" })
+    .some(f => f.level === "error" && f.rule === "stub-url"));
+  assert.ok(checkCitationEntry({ url: "https://www.siriusfiction.com/twk.html", type: "secondary" })
+    .some(f => f.level === "error" && f.rule === "storefront-url"));
+  const printCite = 'Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, "Your Brother"';
+  assert.equal(isPrintCitation(printCite), true);
+  assert.deepEqual(checkCitationEntry({ url: printCite, type: "primary" }), []);
+});
+
+test("checkCorpus flags verified Wave 1A citation issues on Gene Wolfe baselines", () => {
+  const sh = checkCorpus({ group: "sorcerers-house" });
+  assert.ok(sh.errors > 0, "expected Wave 1A sorcerers-house citation errors");
+  assert.ok(sh.findings.some(f => f.rule === "source-diversity" || f.rule === "proof-downgrade" || f.rule === "bare-google-books"));
+});

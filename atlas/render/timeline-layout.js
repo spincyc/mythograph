@@ -1028,10 +1028,10 @@ const AtlasTimelineLayout = ((base) => {
       const ck = `${ev._idx}:${scale}:${singleLine ? 1 : 0}`;
       const cached = measureCache.get(ck);
       if (cached) return cached;
-      const fontSize = Math.max(8.2, round((ev.major ? 9.4 : 8.6) * scale));
-      const lineH = round(fontSize + 1.3);
-      const dateSize = Math.max(8.0, round(8.3 * scale));
-      const maxW = singleLine ? 420 : (ev.major ? 154 : 138) * Math.max(0.86, scale);
+      const fontSize = Math.max(8.2, round((ev.major ? 10.2 : 8.5) * scale));
+      const lineH = round(fontSize + 1.35);
+      const dateSize = Math.max(8.0, round((ev.major ? 8.5 : 8.2) * scale));
+      const maxW = singleLine ? 420 : (ev.major ? 172 : 138) * Math.max(0.86, scale);
       const lines = singleLine ? [String(ev.name || "").trim()] : wrapBalanced(ev.name, maxW, fontSize, { bold: !!ev.major });
       let textW = ev.date ? measureText(ev.date, dateSize, { italic: true }) : 0;
       for (let i = 0; i < lines.length; i++) {
@@ -1047,21 +1047,25 @@ const AtlasTimelineLayout = ((base) => {
 
     function tryPlace(ev, env, scale = 1) {
       const [ex, ey] = ev.at;
-      const r = ev.major ? 6.5 : 4.8;
+      const r = ev.major ? 6.8 : 4.4;
       const m = measureLabel(ev, scale);
       const env0 = env[0], env1 = env[1], env2 = env[2], env3 = env[3];
       const halfBoxH = m.boxH * 0.5;
       const halfBoxW = m.boxW * 0.5;
       const sideDx = r + 7;
       const headCands = [
-        { dx: 0, dy: -12, align: "middle", above: true, tier: 0 },
-        { dx: 0, dy: 14, align: "middle", above: false, tier: 0 },
+        { dx: 0, dy: ev.major ? -14 : -12, align: "middle", above: true, tier: 0 },
+        { dx: 0, dy: ev.major ? 15 : 14, align: "middle", above: false, tier: 0 },
         { dx: sideDx, dy: -halfBoxH, align: "start", above: null, tier: 0.25 },
         { dx: -sideDx, dy: -halfBoxH, align: "end", above: null, tier: 0.35 },
         { dx: sideDx, dy: -11, align: "start", above: true, tier: 0.35 },
         { dx: -sideDx, dy: -11, align: "end", above: true, tier: 0.4 },
         { dx: sideDx, dy: 13, align: "start", above: false, tier: 0.35 },
         { dx: -sideDx, dy: 13, align: "end", above: false, tier: 0.4 },
+        ...(ev.major ? [
+          { dx: 0, dy: Math.max(-36, env1 + m.boxH - ey - PAD), align: "middle", above: true, tier: 0.45 },
+          { dx: 0, dy: Math.min(36, env3 - m.boxH - ey + PAD), align: "middle", above: false, tier: 0.48 },
+        ] : []),
       ];
 
       let best = null;
@@ -6991,12 +6995,40 @@ const AtlasTimelineLayout = ((base) => {
         else bTracks.push(rt);
       }
 
-      const layoutTrackBand = (list, y0, y1, axisTag) => {
+      const rawEventsWarp = geo.events || [];
+      const rawSpansWarp = geo.spans || [];
+      const evCountWarp = new Map();
+      for (const ev of rawEventsWarp) {
+        const k = ev.track || ev.region;
+        if (k) evCountWarp.set(k, (evCountWarp.get(k) || 0) + 1);
+      }
+      const spCountWarp = new Map();
+      for (const sp of rawSpansWarp) {
+        if (sp.track) spCountWarp.set(sp.track, (spCountWarp.get(sp.track) || 0) + 1);
+      }
+      const pruneUnusedWarp = (list) => {
+        if (geo.autoLayout === false || list.length <= 1) return list;
+        const active = list.filter((tr) => (evCountWarp.get(tr.id) || 0) > 0 || (spCountWarp.get(tr.id) || 0) > 0);
+        return active.length ? active : list;
+      };
+      const layoutTrackBand = (rawList, y0, y1, axisTag) => {
+        const list = pruneUnusedWarp(rawList);
         if (!list.length) return;
-        const h = (y1 - y0 - (list.length - 1) * 6) / list.length;
+        const gap = 6;
+        const availH = Math.max(40, y1 - y0 - (list.length - 1) * gap);
+        const weights = list.map((tr) => {
+          const baseW = tr.weight > 0 ? tr.weight : 1.0;
+          const evW = (evCountWarp.get(tr.id) || 0) * 0.14;
+          const spW = Math.min(3, spCountWarp.get(tr.id) || 0) * 0.25;
+          return baseW + evW + spW;
+        });
+        const wSum = weights.reduce((a, b) => a + b, 0) || 1;
+        let cy = y0;
         list.forEach((tr, i) => {
-          const yt = round(y0 + i * (h + 6));
-          const yb = round(yt + h);
+          const h = (availH * weights[i]) / wSum;
+          const yt = round(cy);
+          const yb = i === list.length - 1 ? round(y1) : round(cy + h);
+          cy += h + gap;
           const rail = fitRailText(tr.label, tr.sublabel, RAIL_RIGHT - RAIL_LEFT - 18);
           tracks.push({
             ...tr,
@@ -7282,9 +7314,14 @@ const AtlasTimelineLayout = ((base) => {
         for (const sp of rawSpans) {
           spCountByTrack.set(sp.track, (spCountByTrack.get(sp.track) || 0) + 1);
         }
-        const gap = rawTracks.length >= 6 ? 5 : 7;
-        const availH = tracksBot - tracksTop - (rawTracks.length - 1) * gap;
-        const weights = rawTracks.map((tr) => {
+        let activeTracks = rawTracks;
+        if (!isBraid && rawTracks.length > 1) {
+          const nonEmpty = rawTracks.filter((tr) => (evCountByTrack.get(tr.id) || 0) > 0 || (spCountByTrack.get(tr.id) || 0) > 0);
+          if (nonEmpty.length) activeTracks = nonEmpty;
+        }
+        const gap = activeTracks.length >= 6 ? 5 : 7;
+        const availH = tracksBot - tracksTop - (activeTracks.length - 1) * gap;
+        const weights = activeTracks.map((tr) => {
           const baseW = tr.weight > 0 ? tr.weight : 1.0;
           const evW = (evCountByTrack.get(tr.id) || 0) * 0.11;
           const spW = Math.min(3, spCountByTrack.get(tr.id) || 0) * 0.25;
@@ -7292,10 +7329,10 @@ const AtlasTimelineLayout = ((base) => {
         });
         const wSum = weights.reduce((a, b) => a + b, 0) || 1;
         let cy = tracksTop;
-        tracks = rawTracks.map((tr, i) => {
+        tracks = activeTracks.map((tr, i) => {
           const h = (availH * weights[i]) / wSum;
           const yt = round(cy);
-          const yb = i === rawTracks.length - 1 ? tracksBot : round(cy + h);
+          const yb = i === activeTracks.length - 1 ? tracksBot : round(cy + h);
           cy += h + gap;
           const rail = fitRailText(tr.label, tr.sublabel, RAIL_RIGHT - RAIL_LEFT - 18);
           return {

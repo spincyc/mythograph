@@ -486,7 +486,34 @@ const AtlasDiagram = ((sceneMod, registry) => {
       out.entities = cues.map((q, idx) => ({ id: String(q.id || `q-${idx}`), label: cleanLabel(q.sound || q.agent || q.id), kind: "cue" }));
       out.clickAction = "scrub";
     } else if (arch === "board") {
-      out.entities = sp.filter(m => m.note).map(m => ({ id: m.id, label: cleanLabel(m.name || m.title || m.label || m.id), kind: m.mark }));
+      const marks = Array.isArray(sp) ? sp : [];
+      const hyps = Array.isArray(geo?.hypotheses) ? geo.hypotheses : [];
+      if (hyps.length) {
+        const defHyp = hyps.find((h) => h.default);
+        out.defaultMode = defHyp ? String(defHyp.id) : "all";
+        out.modes = [
+          { id: "all", label: "All Readings" },
+          ...hyps.map((h) => ({ id: String(h.id), label: cleanLabel(h.label || h.id), ...(h.note ? { note: h.note } : {}) })),
+        ];
+      }
+      const lensIds = [];
+      const seenLens = new Set();
+      for (const m of marks) {
+        const vals = Array.isArray(m?.lens) ? m.lens : typeof m?.lens === "string" ? [m.lens] : [];
+        for (const v of vals) {
+          if (!v || seenLens.has(v)) continue;
+          seenLens.add(v);
+          lensIds.push(String(v));
+        }
+      }
+      if (lensIds.length) {
+        out.lenses = [
+          { id: "all", label: "All Layers", group: "lens" },
+          ...lensIds.map((id) => ({ id, label: capWord(id.replace(/[-_]+/g, " ")), group: "lens" })),
+        ];
+      }
+      out.entities = marks.filter(m => m.note).map(m => ({ id: m.id, label: cleanLabel(m.name || m.title || m.label || m.id), kind: m.mark }));
+      if (marks.some(m => m.mark === "link") || hyps.length || lensIds.length) out.clickAction = "trace";
     } else if (arch === "concordance") {
       const units = Array.isArray(sp.units) ? sp.units : Array.isArray(sp.rows) ? sp.rows : [];
       const motifs = Array.isArray(sp.motifs) ? sp.motifs : [];

@@ -63,8 +63,8 @@ test("a compact genealogy must match the original lower decile on every graph di
   const rows = reference.sheets.filter(s => s.chart === "genealogy");
   const graph = Object.fromEntries(["nodes", "unions", "houses", "edges"].map(k =>
     [k, pct(rows.map(s => s.metrics[k]), 0.1)]));
-  const metrics = { dirBytes: 27000, ...graph };
-  assert.deepEqual(floors("genealogy", metrics), { routes: 4, stops: 20, sources: 6, ...graph });
+  const metrics = { dirBytes: 27000, edgeKinds: 2, ...graph };
+  assert.deepEqual(floors("genealogy", metrics), { nodes: graph.nodes, edges: graph.edges, edgeKinds: 2, sources: 6, ...graph });
   assert.equal(floors("genealogy", { ...metrics, unions: graph.unions - 1 }).dirBytes, 28672);
 });
 
@@ -100,7 +100,7 @@ test("priority combines capped structural scores, historical bands and explicit 
   assert.equal(rank("diagram:board", { ...board, sources: 2 }, "orig").priority, "P1");
   assert.equal(rank("diagram:board", { ...board, spec: 24 }).priority, "P0");
   assert.equal(rank("diagram:board", board, "new", ["https://www.reddit.com/r/books"]).priority, "P2");
-  assert.equal(rank("genealogy", { routes: 0, stops: 20, sources: 6 }).priority, "P0");
+  assert.equal(rank("genealogy", { routes: 0, stops: 0, nodes: 18, edges: 11, edgeKinds: 3, sources: 6 }).status, "pass");
   assert.equal(rank("land", { routes: 2, survey: true, stops: 60, passages: 30, sources: 5 }).priority, "P0");
   assert.equal(rank("stars", { routes: 10, stops: 45, passages: 0, sources: 0 }).priority, "P1");
   assert.equal(rank("stars", { routes: 10, stops: 44, passages: 0, sources: 0 }).priority, "P0");
@@ -169,4 +169,59 @@ test("known reading gaps keep even a well-populated sample open for review", () 
   assert.deepEqual(recorded.deficits, ["reading access: Chapter 2 onward"]);
   assert.throws(() => coverage(table, new Set(["map"])), /Unknown/);
   assert.throws(() => coverage(table.replace("`map`", "`sample`"), ids), /repeated/);
+});
+
+test("recursive directoryBytes includes nested books/*.json files", () => {
+  const path = require("node:path");
+  const { directoryBytes } = require("../tools/depth");
+  const blueGreen = path.resolve(__dirname, "../data/solar-blue-green");
+  assert.ok(directoryBytes(blueGreen) > 130000, "solar-blue-green includes books/*.json");
+});
+
+test("scopeCoverage accepts a diagram:board covering all 44 letters and Compiler’s Note", () => {
+  const { scopeCoverage } = require("../tools/depth");
+  const marks = Array.from({ length: 44 }, (_, i) => ({ mark: "dot", locator: "Letter " + (i + 1) }));
+  marks.push({ mark: "card", title: "Compiler’s Note", locator: "Compiler’s Note" });
+  const board = { id: "sorcerers-house-letters", geography: { chart: "diagram", archetype: "board", spec: marks }, books: [] };
+  assert.deepEqual(scopeCoverage(board, {}, "sorcerers-house"), []);
+  const missingNote = { ...board, geography: { ...board.geography, spec: marks.slice(0, 44) } };
+  assert.deepEqual(scopeCoverage(missingNote, {}, "sorcerers-house"), ["letter coverage: missing Compiler’s Note"]);
+  const missingLetters = { ...board, geography: { ...board.geography, spec: marks.slice(0, 20) } };
+  assert.ok(scopeCoverage(missingLetters, {}, "sorcerers-house").some(d => d.includes("20 < 44")));
+});
+
+test("semantic craftChecks catch micro-primitives, duplicate notes, fake presets, and orphans", () => {
+  const { craftChecks, floors, classify, evaluate } = require("../tools/depth");
+  const tinyRect = { points: [[0, 0], [10, 0], [10, 10], [0, 10]] };
+  const elev = { geography: { chart: "elevation", structures: Array(20).fill(tinyRect) }, books: [] };
+  assert.ok(craftChecks(elev).some(f => f.includes("micro-primitive")));
+  const briefFloors = floors("elevation", { brief: true });
+  assert.equal(briefFloors.structures, undefined);
+  const briefRow = { chart: "elevation", archetype: "elevation", metrics: { brief: true, routes: 4, stops: 16, passages: 8, sources: 5, dirBytes: 12000 }, weak: [] };
+  assert.equal(classify(briefRow, "new", { p10: 80000, p25: 200000 }, evaluate(briefRow.metrics, briefFloors)).status, "pass");
+
+  const dupTl = {
+    geography: {
+      chart: "timeline",
+      events: [{ id: "e1", t: 1, worldT: 1, note: "Same note." }, { id: "e2", t: 2, worldT: 2, note: "Other note." }],
+      dynamic: { presets: [{ id: "unrolled", label: "Diegetic Story Order (Unrolled)", projection: "unrolled" }] },
+    },
+    books: [
+      { routes: [{ stops: ["e1", "e2"], visits: [{ note: "Same note." }, { note: "Other note." }] }] },
+      { routes: [{ stops: ["e1", "e2"], visits: [{ note: "Same note." }, { note: "Other note." }] }] },
+    ],
+  };
+  const tlFindings = craftChecks(dupTl);
+  assert.ok(tlFindings.some(f => f.includes("duplicate route/timeline notes")));
+  assert.ok(tlFindings.some(f => f.includes("fake unrolled preset")));
+
+  const gen = {
+    geography: {
+      chart: "genealogy",
+      nodes: [{ id: "a" }, { id: "b" }, { id: "c", note: "Unlinked." }, { id: "d", note: "Deliberately isolated." }],
+      edges: [{ from: "a", to: "b", kind: "parent" }],
+    },
+    books: [],
+  };
+  assert.deepEqual(craftChecks(gen), ["craft: 1 orphaned node (c)"]);
 });

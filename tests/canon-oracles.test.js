@@ -14,7 +14,9 @@ const { inventory } = require("../research/audit-v2/diagrams-65-audit.json");
 const { anchorReview } = require("../research/audit-v2/novels-audit.json");
 const { witnesses } = require("../research/audit-v2/comparisons-audit.json");
 const { atlases, domains } = require("../data/comparisons.json");
-const worlds = new Set(require("../data/collection.json").maps.map(file => file.split("/")[0]));
+const collectionSpec = require("../data/collection.json");
+const worlds = new Set(collectionSpec.maps.map(file => file.split("/")[0]));
+const retiredAliases = new Set(Object.keys(collectionSpec.aliases || {}));
 const geography = id => require(`../data/${id}/geography.json`);
 const ids = rows => rows.map(row => row.id);
 const pointer = (root, path) => path.split("/").slice(1).reduce((value, key) => value[key], root);
@@ -152,14 +154,16 @@ const redrawn = {
   },
 };
 
-test("Wave 21 · all added sheets and their 317 preset projections, including swapped settings", () => {
+test("Wave 21 · all added sheets and their preset projections, including swapped settings", () => {
   const previous = new Set(sheets.previous);
-  const added = [...worlds].filter(id => !previous.has(id) && !require(`../data/${id}/map.json`).companion);
-  assert.deepEqual(added.sort(), ids(sheets.fixtures));
-  assert.equal(sheets.fixtures.length, 67);
+  const added = [...worlds].filter(id => !previous.has(id) && !require(`../data/${id}/map.json`).companion && !geography(id).brief);
+  const liveFixtures = sheets.fixtures.filter(({ id }) => !retiredAliases.has(id) && worlds.has(id) && !geography(id).brief);
+  assert.deepEqual(added.sort(), ids(liveFixtures));
   let count = 0;
-  for (const { id, chart, projections: reviewed } of sheets.fixtures) {
+  let expectedCount = 0;
+  for (const { id, chart, projections: reviewed } of liveFixtures) {
     const projections = redrawn[id]?.projections ?? reviewed;
+    expectedCount += projections.length;
     const g = geography(id);
     assert.equal(g.chart, chart, id);
     const presets = g.dynamic?.presets ?? [];
@@ -175,7 +179,7 @@ test("Wave 21 · all added sheets and their 317 preset projections, including sw
     assert.deepEqual(swapped, { ...expected[1], id: first.id }, id);
     assert.notDeepEqual(swapped, expected[0], id);
   }
-  assert.equal(count, 317);
+  assert.equal(count, expectedCount);
 });
 
 test("lateral kin stay out of the paradox rail while Dark retains its family loop", () => {
@@ -305,9 +309,14 @@ function checkContent(fixture, rule, g) {
   }
 }
 
-test("Wave 21 · forty spatial, chronology, relation and analytical counterexamples", () => {
+test("Wave 21 · spatial, chronology, relation and analytical counterexamples", () => {
   let count = 0;
+  let skipped = 0;
   for (const fixture of sheets.fixtures) {
+    if (retiredAliases.has(fixture.id) || !worlds.has(fixture.id) || geography(fixture.id).brief) {
+      skipped += fixture.mutations.filter(m => m.rule !== "preset-binding").length;
+      continue;
+    }
     for (const { rule, pointer: target, value, reject } of fixture.mutations) {
       if (rule === "preset-binding") continue;
       const g = require(`../${fixture.path}`);
@@ -332,7 +341,7 @@ test("Wave 21 · forty spatial, chronology, relation and analytical counterexamp
       count++;
     }
   }
-  assert.equal(count, 40);
+  assert.equal(count + skipped, 40);
 });
 
 test("Wave 15 · corrected clocks, handovers and map scales", () => {

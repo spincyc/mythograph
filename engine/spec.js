@@ -212,7 +212,7 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels, r
   const root = readJSON(file);
   version(root, file);
   const collection = Object.hasOwn(root, "maps");
-  if (collection) record(root, file, ["version", "maps", "citations", "works"]);
+  if (collection) record(root, file, ["version", "maps", "citations", "works", "aliases"]);
   const items = collection ? list(root.maps, file + ".maps", 1) : [root];
   const maps = items.map((v, i) => {
     const [source, at] = document(file, v, collection ? file + ".maps[" + i + "]" : file);
@@ -242,9 +242,24 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], allLevels, r
       expect(categories.get(w.title) === w.category, w.id, "inconsistent category within " + w.title);
     categories.set(w.title, w.category);
   }
+  let aliases;
+  if (collection && root.aliases !== undefined) {
+    expect(root.aliases && typeof root.aliases === "object" && !Array.isArray(root.aliases), file + ".aliases", "expected aliases object");
+    const activeIds = new Set(maps.map((m) => m.source.id));
+    aliases = {};
+    for (const [oldId, target] of Object.entries(root.aliases)) {
+      string(oldId, file + ".aliases");
+      expect(idPattern.test(oldId), file + ".aliases." + oldId, "invalid alias id");
+      expect(!activeIds.has(oldId), file + ".aliases." + oldId, "alias shadows active map " + oldId);
+      const dest = string(target, file + ".aliases." + oldId);
+      const baseId = dest.replace(/^#\/?/, "").split(/[?/@]/)[0];
+      expect(activeIds.has(baseId), file + ".aliases." + oldId, "unknown alias target " + baseId);
+      aliases[oldId] = dest.replace(/^#\/?/, "");
+    }
+  }
   const { title, subtitle, sizes } = engine;
   const citations = root.citations === undefined ? undefined : bibliography(file, root.citations);
   const works = root.works !== undefined && !ids.length ? require("./works").compileWorks(file, root.works, worlds) : null;
-  return { title, subtitle, sizes, worlds, ...(citations ? { citations } : {}), ...(works ? { works } : {}) };
+  return { title, subtitle, sizes, worlds, ...(aliases ? { aliases } : {}), ...(citations ? { citations } : {}), ...(works ? { works } : {}) };
 }
 module.exports = { compile, defaultSpec, visitTargetPattern };

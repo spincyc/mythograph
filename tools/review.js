@@ -491,8 +491,14 @@ function reviewSpace(world, drawn, add) {
   for (const key of chart === "land" ? ["coast", "lakes", "rivers", "ridges", "hills"] : []) (world.land[key] || []).forEach(trace);
   const bare = ink.map(n => n < 1);
   const empty = bare.filter(Boolean).length;
+  // A focal silhouette (radial, vertical world-tree, or centered board) uses
+  // intentional negative space around the figure; only flag near-empty plates.
+  const focal = Boolean(world.geography.composition);
+  // Dual-axis warp/dilation timelines naturally leave an asymmetric tail when
+  // one axis terminates before the other; reviewTimeline audits empty canvas.
+  const warpTail = chart === "timeline" && (String(world.geography.archetype || "").startsWith("warp") || Boolean(world.geography.warp));
   // A bare corner of sea is fine. Four bare cells are a sheet worth a look.
-  if (empty >= 4) {
+  if (empty >= (focal ? COLS * ROWS - 4 : warpTail ? Math.ceil(COLS * ROWS * 0.25) : 4)) {
     let best = [0];
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) for (let r1 = r; r1 < ROWS; r1++) for (let c1 = c; c1 < COLS; c1++) {
       let clear = true;
@@ -639,6 +645,191 @@ function reviewWords(world, add) {
     "Capitalise the first word and proper names only.");
 }
 
+function reviewTimeline(world, plate, add, tag = "") {
+  if (world.geography.chart !== "timeline") return;
+  const geom = plate.geom || {};
+  const events = (geom.events || []).filter(ev => !ev._hidden);
+  const whereTag = tag ? ` [${tag}]` : "";
+
+  // 1. Event-card text overlap
+  const overlaps = [];
+  for (let i = 0; i < events.length; i++) {
+    const a = events[i];
+    if (!a._labelBox) continue;
+    for (let j = i + 1; j < events.length; j++) {
+      const b = events[j];
+      if (!b._labelBox) continue;
+      const ov = shared(a._labelBox, b._labelBox);
+      if (Math.min(ov[0], ov[1]) >= 2) {
+        overlaps.push(`${quote(a.name)} and ${quote(b.name)} (${ov.map(Math.round).join("×")})`);
+      }
+    }
+  }
+  if (overlaps.length) {
+    add("must", "Timeline label overlap",
+      `${count(overlaps.length, "overlapping event label")}${whereTag}: ${overlaps.slice(0, 4).join("; ")}`,
+      "Shorten event names, spread dense beats, or move major pivots into outer callout gutters.");
+  }
+
+  // 2. Crossing leader elbows
+  const stemCrossings = [];
+  const stems = events.filter(ev => Array.isArray(ev._stem) && ev._stem.length >= 2);
+  for (let i = 0; i < stems.length; i++) {
+    const a = stems[i];
+    for (let j = i + 1; j < stems.length; j++) {
+      const b = stems[j];
+      let hit = null;
+      for (let p = 1; p < a._stem.length && !hit; p++) {
+        for (let q = 1; q < b._stem.length && !hit; q++) {
+          hit = crossing([a._stem[p - 1], a._stem[p]], [b._stem[q - 1], b._stem[q]]);
+        }
+      }
+      if (hit) stemCrossings.push(`${quote(a.name)} and ${quote(b.name)} at ${spot(...hit)}`);
+    }
+  }
+  if (stemCrossings.length) {
+    add("look", "Crossing leader elbows",
+      `${count(stemCrossings.length, "crossing leader elbow")}${whereTag}: ${stemCrossings.slice(0, 4).join("; ")}`,
+      "Alternate callouts above and below the track or rebalance crowded tracks.");
+  }
+
+  // 3. Scale-break label collisions
+  const primaryBreaks = geom.scaleBreaks || [];
+  const secBreaks = (geom.secondaryAxes || []).flatMap(ax => ax.breaks || []);
+  if (primaryBreaks.length || secBreaks.length) {
+    const hits = [];
+    for (const ev of events) {
+      if (!ev._labelBox) continue;
+      const breaks = ev._trackObj?._axisTag === "B" && secBreaks.length ? secBreaks : primaryBreaks;
+      for (const br of breaks) {
+        const bx0 = (br.x0 ?? br.x - 8), bx1 = (br.x1 ?? br.x + 8);
+        if (ev._labelBox[0] < bx1 - 1 && ev._labelBox[2] > bx0 + 1) {
+          hits.push(`${quote(ev.name)} crosses scale break at x=${Math.round(br.x)}`);
+          break;
+        }
+      }
+    }
+    if (hits.length) {
+      add("look", "Scale-break label collision",
+        `${count(hits.length, "label")} cross${hits.length === 1 ? "es" : ""} a scale break${whereTag}: ${hits.slice(0, 4).join("; ")}`,
+        "Keep event labels clear of // scale-break corridors.");
+    }
+  }
+
+  // 4. Resting empty-canvas ratio (> 55% unused track area)
+  const tracks = geom.tracks || [];
+  if (!tag && tracks.length) {
+    let totalArea = 0, usedArea = 0;
+    const evByTrack = new Map();
+    for (const ev of events) {
+      const tid = ev._trackObj?.id || ev.track || ev.region;
+      if (!tid) continue;
+      const arr = evByTrack.get(tid) || [];
+      arr.push(ev);
+      evByTrack.set(tid, arr);
+    }
+    const spByTrack = new Map();
+    for (const sp of geom.spans || []) {
+      const arr = spByTrack.get(sp.track) || [];
+      arr.push(sp);
+      spByTrack.set(sp.track, arr);
+    }
+    for (const tr of tracks) {
+      const tw = Math.max(0, (tr.xRight ?? 0) - (tr.xLeft ?? 0));
+      const th = Math.max(0, (tr.yBottom ?? 0) - (tr.yTop ?? 0));
+      if (!tw || !th) continue;
+      totalArea += tw * th;
+      const trEvents = evByTrack.get(tr.id) || [];
+      const trSpans = spByTrack.get(tr.id) || [];
+      if (!trEvents.length && !trSpans.length) continue;
+      // Compute horizontal intervals occupied by events, their labels, and spans.
+      const intervals = [];
+      for (const ev of trEvents) {
+        const x0 = Math.max(tr.xLeft, Math.min(ev.at[0] - 18, ev._labelBox ? ev._labelBox[0] - 6 : ev.at[0] - 18));
+        const x1 = Math.min(tr.xRight, Math.max(ev.at[0] + 18, ev._labelBox ? ev._labelBox[2] + 6 : ev.at[0] + 18));
+        if (x1 > x0) intervals.push([x0, x1]);
+      }
+      for (const sp of trSpans) {
+        const x0 = Math.max(tr.xLeft, sp.x0 ?? sp.xStart ?? tr.xLeft);
+        const x1 = Math.min(tr.xRight, sp.x1 ?? sp.xEnd ?? tr.xLeft);
+        if (x1 > x0) intervals.push([x0, x1]);
+      }
+      intervals.sort((a, b) => a[0] - b[0]);
+      let coveredX = 0, cur = null;
+      for (const [a, b] of intervals) {
+        if (!cur) cur = [a, b];
+        else if (a <= cur[1]) cur[1] = Math.max(cur[1], b);
+        else { coveredX += cur[1] - cur[0]; cur = [a, b]; }
+      }
+      if (cur) coveredX += cur[1] - cur[0];
+      // Vertical occupancy inside the track band (capped at track height).
+      const yBoxes = trEvents.flatMap(ev => [
+        [ev.at[1] - 16, ev.at[1] + 16],
+        ...(ev._labelBox ? [[ev._labelBox[1] - 4, ev._labelBox[3] + 4]] : []),
+      ]);
+      if (trSpans.length) yBoxes.push([tr.yTop + th * 0.25, tr.yBottom - th * 0.25]);
+      yBoxes.sort((a, b) => a[0] - b[0]);
+      let coveredY = 0, curY = null;
+      for (const [a0, b0] of yBoxes) {
+        const a = Math.max(tr.yTop, a0), b = Math.min(tr.yBottom, b0);
+        if (b <= a) continue;
+        if (!curY) curY = [a, b];
+        else if (a <= curY[1]) curY[1] = Math.max(curY[1], b);
+        else { coveredY += curY[1] - curY[0]; curY = [a, b]; }
+      }
+      if (curY) coveredY += curY[1] - curY[0];
+      usedArea += coveredX * Math.min(th, Math.max(coveredY, th * 0.35));
+    }
+    if (totalArea > 0) {
+      const emptyRatio = 1 - usedArea / totalArea;
+      if (emptyRatio > 0.55) {
+        add("look", "Empty timeline canvas",
+          `${Math.round(emptyRatio * 100)}% of the timeline chart frame is unused empty space (> 55%)`,
+          "Weight track heights by event density, prune empty resting tracks, or adjust scale segments.");
+      }
+    }
+  }
+}
+
+function reviewDynamicAndInk(world, add) {
+  const hasNan = svg => /\bNaN\b/.test(svg);
+  // 1. Audit ink mode (every sheet has styles.ink in compiled worlds)
+  if (Object.hasOwn(world.styles || {}, "ink")) {
+    const inkPlate = map.plate(world, "ink");
+    const svg = (inkPlate.ground || "") + (inkPlate.labels || "");
+    if (hasNan(svg)) {
+      add("must", "Broken ink plate", "ink mode produced NaN coordinates in SVG output",
+        "Check style tokens and coordinate transforms in ink mode.");
+    }
+  }
+  // 2. Audit declared dynamic presets
+  const presets = world.geography?.dynamic?.presets || [];
+  if (!presets.length) return;
+  const styleId = plateStyle(world);
+  for (const preset of presets) {
+    let pPlate;
+    try {
+      pPlate = map.plate(world, styleId, { dynamicView: preset });
+    } catch (err) {
+      add("must", "Broken dynamic preset", `preset ${quote(preset.id || preset.label || "unnamed")} threw: ${err.message}`,
+        "Fix preset references or layout parameters so every dynamic preset renders cleanly.");
+      continue;
+    }
+    const svg = (pPlate.ground || "") + (pPlate.labels || "");
+    if (hasNan(svg)) {
+      add("must", "Broken dynamic preset", `preset ${quote(preset.id || preset.label || "unnamed")} produced NaN coordinates`,
+        "Check preset domain, scale breaks, or focus geometry.");
+      continue;
+    }
+    if (world.geography.chart === "timeline") {
+      reviewTimeline(world, pPlate, (level, kind, what, fix) => {
+        // Keep preset timeline checks non-blocking on legacy sheets unless broken, but always report them.
+        add(level === "must" ? "look" : level, kind, what, fix);
+      }, `preset:${preset.id}`);
+    }
+  }
+}
+
 function review(source) {
   const world = { ...source, assets: { grain: "", font: "" } };
   const findings = [], id = world.id;
@@ -651,6 +842,8 @@ function review(source) {
   reviewCards(cards, add);
   reviewLines(world, plate, drawn, cards, add);
   reviewSpace(world, drawn, add);
+  reviewTimeline(world, plate, add);
+  reviewDynamicAndInk(world, add);
   const bytes = Buffer.byteLength(renderThumbSVG(world)), limit = plateLimit(world);
   if (bytes >= limit) add("must", "Plate too large", `the library plate takes ${bytes.toLocaleString("en")} bytes of ${limit.toLocaleString("en")}`,
     "Use fewer objects and simpler outlines.");

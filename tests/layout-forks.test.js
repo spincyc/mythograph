@@ -5,7 +5,10 @@ const { compile } = require("../engine/spec");
 const { review } = require("../tools/review");
 const { typeWidth } = require("../tools/type");
 
-const { worlds } = compile({ ids: ["bas-lag-forks", "aegypt-forks", "pirate-freedom-forks"] });
+const activeIds = new Set(require("../data/collection.json").maps.map(p => p.split("/")[0]));
+const forkIds = ["bas-lag-forks", "aegypt-forks", "pirate-freedom-forks"].filter(id => activeIds.has(id));
+assert.ok(forkIds.length >= 2, "expected at least two live diagram:forks sheets");
+const { worlds } = compile({ ids: forkIds });
 
 test("forks keep branches and return paths clear of cards", () => {
   for (const world of worlds) {

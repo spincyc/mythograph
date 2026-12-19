@@ -205,7 +205,7 @@ const AtlasTimeline = ((base, layout) => {
   function eventMarkerSVG(c, ev) {
     const [x, y] = ev.at;
     const col = eventColor(c, ev.kind);
-    const r = ev.major ? 6.0 : 4.5;
+    const r = ev.major ? 6.6 : 4.2;
     let out = "";
     // Event uncertainty whisker (PlanningLines style)
     if (ev._xRange && Math.abs(ev._xRange[1] - ev._xRange[0]) > 4) {
@@ -964,11 +964,11 @@ const AtlasTimeline = ((base, layout) => {
           item += path(sd, `fill="none" stroke="${c.trim}" stroke-width=".8" opacity=".62"`);
         }
         if (ev._focus) {
-          item += circle(ev.at[0], ev.at[1], (ev.major ? 6.0 : 4.5) + 4.2, `fill="none" stroke="${hlCol}" stroke-width="1.9" opacity=".92"`);
+          item += circle(ev.at[0], ev.at[1], (ev.major ? 6.6 : 4.2) + 4.2, `fill="none" stroke="${hlCol}" stroke-width="1.9" opacity=".92"`);
         }
         item += eventMarkerSVG(c, ev);
         const lines = ev._lines || [ev.name];
-        const fSize = ev._fontSize || (ev.major ? 9.4 : 8.6);
+        const fSize = ev._fontSize || (ev.major ? 10.2 : 8.5);
         const lH = ev._lineH || round(fSize + 1.3);
         const dSize = ev._dateSize || Math.max(8.0, round(fSize * 0.88));
         const dCol = dateColor(c);

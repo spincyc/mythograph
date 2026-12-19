@@ -84,3 +84,24 @@ test("a chronology note uses the cited reading and leaves all plotted marks clea
     }
   }
 });
+test("warp:dilation weights track heights by density, prunes empty resting tracks, and separates major event typography", () => {
+  const wk = worlds.find(w => w.id === "wizard-knight-timeline");
+  const baseGeo = wk.geography;
+  const geom = timeline.prepare(baseGeo);
+  const bTracks = geom.tracks.filter(t => t._axisTag === "B");
+  if (bTracks.length >= 2) {
+    const heights = bTracks.map(t => t.yBottom - t.yTop);
+    assert.ok(Math.max(...heights) > Math.min(...heights) + 2, "density-weighted warp tracks differ in height");
+  }
+  const majorSizes = geom.events.filter(e => e.major).map(e => e._fontSize);
+  const minorSizes = geom.events.filter(e => !e.major).map(e => e._fontSize);
+  assert.ok(Math.max(...majorSizes) > Math.max(...minorSizes), "major events carry larger typography than minor beats");
+
+  // Adding an unused empty track is pruned at rest when autoLayout !== false.
+  const withEmpty = {
+    ...baseGeo,
+    tracks: [...baseGeo.tracks, { id: "unused-empty-track", label: "Unused", axisId: baseGeo.tracks[0].axisId }],
+  };
+  const prunedGeom = timeline.prepare(withEmpty);
+  assert.ok(!prunedGeom.tracks.some(t => t.id === "unused-empty-track"), "empty resting track pruned");
+});

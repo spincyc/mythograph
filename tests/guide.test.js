@@ -79,7 +79,7 @@ test("the research index gives every work its record, notes and data, and links 
 test("each sheet has its own guide entry, and every timeline has a linked reading note", () => {
   for (const { id, geography: g } of model.worlds) {
     if (g.chart === "timeline") {
-      const anchor = id.replace(/-timeline$/, "");
+      const anchor = g.chronology?.anchor || (id.endsWith("-timeline") ? id.slice(0, -"-timeline".length) : id);
       assert.ok(docs.chronology.includes(`](#${anchor})`), id);
       assert.ok(docs.chronology.includes(`<a id="${anchor}"></a>`), id);
       assert.ok(docs.chronology.includes(`../data/${id}/geography.json`), id);
@@ -157,4 +157,33 @@ test("companion chronology notes follow their sources without changing the origi
   assert.equal(companionNotes(text, [w]), text);
   w.geography.chronology.refs = [];
   assert.throws(() => companionNotes(source, [w]), /Missing chronology evidence/);
+});
+
+test("companion timelines may use custom IDs with optional chronology.anchor", () => {
+  const { companionNotes, timelineAnchor } = require("../tools/guide");
+  const custom = {
+    id: "peace-chronology",
+    title: "Peace",
+    companion: "peace",
+    geography: {
+      chart: "timeline",
+      chronology: { basis: "Memoir recollections.", uncertainty: "Dates inferred.", refs: [0] },
+      sources: ["https://example.org/peace"],
+    },
+  };
+  const anchored = {
+    id: "latro-mist-scroll",
+    title: "Soldier of the Mist",
+    companion: "latro",
+    geography: {
+      chart: "timeline",
+      chronology: { anchor: "latro-mist", basis: "Scroll entries.", uncertainty: "Latro forgets daily.", refs: [0] },
+      sources: ["https://example.org/latro"],
+    },
+  };
+  assert.equal(timelineAnchor(custom), "peace-chronology");
+  assert.equal(timelineAnchor(anchored), "latro-mist");
+  const out = companionNotes("Intro.\n", [custom, anchored]);
+  assert.match(out, /<a id="peace-chronology"><\/a>\n## \[Peace\]\(\.\.\/data\/peace-chronology\/geography\.json\)/);
+  assert.match(out, /<a id="latro-mist"><\/a>\n## \[Soldier of the Mist\]\(\.\.\/data\/latro-mist-scroll\/geography\.json\)/);
 });
