@@ -39,10 +39,10 @@ test("the priest plans to return as Ignacio, but his account ends on the flight 
   assert.equal(readJSON("data/collection.json").aliases["pirate-freedom-forks"], "pirate-freedom-timeline");
 });
 
-test("Caribbean & Spanish Main map has organic islands, threshold inset, complete Spanish Main campaign, and no duplicate routes", () => {
+test("Caribbean & Spanish Main map has organic islands, open SW Pacific cartography, complete Spanish Main campaign, and no duplicate routes", () => {
   const pf = worldOf("pirate-freedom");
   assert.equal(pf.geography.chart, "land");
-  assert.ok(pf.geography.structures.length > 10, "expected engraved 21st-Century Threshold inset");
+  assert.equal((pf.geography.structures || []).length, 0, "keeps SW Pacific open without cartoon inset structures");
   assert.equal(
     pf.land.coast.filter((ring) => ring.length === 8).length,
     0,

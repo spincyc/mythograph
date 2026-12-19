@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Deterministic generator for all three Gene Wolfe Pirate Freedom sheets:
-//   1. pirate-freedom           (Natural Earth Caribbean & Spanish Main + organic islands + engraved 21st-Century Threshold inset)
-//   2. pirate-freedom-genealogy (40 nodes, 69 orthogonally routed edges, 2 unions, 4 bands, 9 eras, 8 presets)
+//   1. pirate-freedom           (Natural Earth Caribbean & Spanish Main + organic 16-vertex islands + clean Spanish Main routes)
+//   2. pirate-freedom-genealogy (40 nodes with epithets, 69 orthogonally routed edges, all 40 connected at 1x, 2 unions, 4 bands, 9 eras, 8 presets)
 //   3. pirate-freedom-timeline  (3-track cycle timeline, Ch. 22 Valentin fix, Ch. 1 recovered-summers beat, open Ignacio return loop)
 //
 // Idempotent: running twice produces byte-identical JSON files.
@@ -9,9 +9,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { shape, line, group, place, box, smooth, round } = require("../kit/shapes");
-const { house, church, gatehouse } = require("../kit/buildings");
-const { person } = require("../kit/figures");
+const { round } = require("../kit/shapes");
 const { faults, weigh } = require("../kit/write");
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -151,92 +149,6 @@ function organicCoastFromOctagon(ring) {
   return out;
 }
 
-// Engraved 21st-Century Threshold inset rendered over open SW Pacific water (x: 16..424, y: 742..942),
-// separated cleanly below the cartouche (y: 560..718) by a 24px open-water band.
-// Shows the three modern-frame hinges: 21st-c. Havana casino, Our Lady of Bethlehem monastery & gate
-// (Ignacio parting from novice Chris at the threshold), and Father Chris's flight to Miami.
-function buildThresholdInset() {
-  const X0 = 32, Y0 = 736, W = 396, H = 190;
-  const GY = 888; // shared ground line across the three-beat diorama (clears SW border flourish)
-
-  // Double-ruled cartographic inset frame + parchment ground + calm sea/sky bands
-  const frameBg = [
-    shape(box(X0, Y0, W, H), "interior", "#f3e8cf"),
-    shape(box(X0 + 6, Y0 + 6, W - 12, H - 12), "cutaway", "#f8f0dc"),
-    // Crisp top header rule for title band (y = 748..772)
-    shape(box(X0 + 6, Y0 + 6, W - 12, 24), "interior", "#ebdcc0"),
-    line([[X0 + 6, Y0 + 30], [X0 + W - 6, Y0 + 30]], 0.9, "wall"),
-    // Soft sky/horizon wash and ground strip
-    shape(box(X0 + 6, Y0 + 30, W - 12, GY - (Y0 + 30)), "glass", "#ede5d2"),
-    shape(box(X0 + 6, GY, W - 12, Y0 + H - 6 - GY), "foundation", "#d7c7a5", "horizontal"),
-    line([[X0 + 6, GY], [X0 + W - 6, GY]], 1.4, "deck"),
-    // Subtle Florida Strait sea band under right-hand flight beat
-    shape(box(314, GY - 12, 108, 12), "water", "#c5d8d6", "wave"),
-    // Two vertical hairline beat dividers
-    line([[156, Y0 + 36], [156, GY - 4]], 0.7, "guide"),
-    line([[312, Y0 + 36], [312, GY - 4]], 0.7, "guide"),
-  ];
-
-  // Beat 1 (Left, x=44..150): 21st-century Havana casino + father & boy departing
-  const casino = group(
-    house(88, GY, { w: 46, floors: 2, floor: 20, roofs: "hip", pitch: 9, tint: "#e0cca4", roofTint: "#7c5840", chimney: false, lit: true }),
-    // Stepped mid-century marquee & awning over casino door
-    shape(box(72, GY - 50, 32, 9), "masonry", "#d5be90", "brick"),
-    line([[68, GY - 40], [108, GY - 40]], 1.4, "wall"),
-    // Palm trunk + fronds behind casino
-    line(smooth([[52, GY], [55, GY - 20], [59, GY - 38]], 6), 2.0, "wall"),
-    line(smooth([[59, GY - 38], [48, GY - 44], [43, GY - 37]], 5), 1.0, "wall"),
-    line(smooth([[59, GY - 38], [71, GY - 45], [76, GY - 38]], 5), 1.0, "wall"),
-    line(smooth([[59, GY - 38], [58, GY - 50], [66, GY - 52]], 5), 1.0, "wall"),
-    // Father & young Chris walking toward monastery
-    person(126, GY, { scale: 1.45, pose: "walk", dress: "coat", tint: "#5a4638", hat: "brim" }),
-    person(141, GY, { scale: 1.1, pose: "walk", dress: "coat", tint: "#8c3b38", hat: "hair" }),
-  );
-
-  // Beat 2 (Center, x=164..306): Our Lady of Bethlehem abbey + open gatehouse threshold
-  const abbey = group(
-    church(212, GY, { w: 70, tint: "#d9ccb0", roofTint: "#84583f", spire: false }),
-    // Low stone cloister wall joining abbey to the gatehouse
-    shape(box(247, GY - 17, 17, 17), "masonry", "#cfc0a2", "brick"),
-    gatehouse(278, GY, { w: 32, h: 44, tint: "#cfc0a2", shut: false }),
-    // Vertical threshold seam through the monastery gate arch (21st c. -> 17th c.)
-    line([[278, Y0 + 38], [278, GY - 2]], 1.1, "cable"),
-    // Brother Ignacio weeping at the gate + novice Chris stepping out
-    person(260, GY, { scale: 1.44, pose: "point", dress: "robe", tint: "#6b543c", hat: "hood" }),
-    person(294, GY, { scale: 1.28, pose: "walk", dress: "robe", tint: "#9c3543", hat: "hair" }),
-  );
-
-  // Beat 3 (Right, x=316..420): Modern jetliner banking toward Miami + Father Chris writing his confession
-  const airliner = group(
-    // Swept-wing jetliner fuselage + wings + tailfin banking gently up-right at (368, 800)
-    shape(
-      smooth([
-        [330, 808], [358, 796], [392, 786], [404, 784], [398, 791], [364, 804], [334, 812],
-      ], 6, true),
-      "metal",
-      "#dde2e4",
-    ),
-    // Near swept wing
-    shape([[356, 800], [378, 796], [362, 818], [350, 817]], "metal", "#c4ccd0"),
-    // Far upper wing
-    shape([[362, 794], [376, 790], [356, 779], [350, 782]], "metal", "#b5bfc4"),
-    // Vertical tailfin
-    shape([[332, 808], [344, 803], [334, 789], [327, 792]], "metal", "#9c3543"),
-    // Subtle contrail dashed path
-    line([[318, 818], [328, 811]], 0.9, "cable"),
-    // Father Chris holding the manuscript of his confession
-    person(368, GY, { scale: 1.55, pose: "hold", dress: "robe", tint: "#3b3532", hat: "hair", hold: "book" }),
-  );
-
-  // Crisp outer engraved frame lines on top
-  const frameBorder = [
-    line([[X0, Y0], [X0 + W, Y0], [X0 + W, Y0 + H], [X0, Y0 + H], [X0, Y0]], 1.5, "wall"),
-    line([[X0 + 5, Y0 + 5], [X0 + W - 5, Y0 + 5], [X0 + W - 5, Y0 + H - 5], [X0 + 5, Y0 + H - 5], [X0 + 5, Y0 + 5]], 0.65, "wall"),
-  ];
-
-  return group(frameBg, casino, abbey, airliner, frameBorder);
-}
-
 function buildLandMap() {
   const dir = path.join(DATA, "pirate-freedom");
   const oldLand = readJSON(path.join(dir, "land.json"));
@@ -250,9 +162,6 @@ function buildLandMap() {
     ...oldLand,
     coast: oldLand.coast.map((ring) => organicCoastFromOctagon(ring)),
   };
-
-  // 2. Build engraved 21st-Century Threshold inset in SW Pacific open water
-  const inset = buildThresholdInset();
 
   // Clean sources for geography.json (zero WolfeWiki stub, zero Macmillan blurb)
   const geoSources = [
@@ -277,17 +186,15 @@ function buildLandMap() {
     climate: oldGeo.climate || "none",
     symbolScale: oldGeo.symbolScale || 0.62,
     compass: oldGeo.compass || [1175, 165],
-    cartouche: [162, 588],
+    cartouche: [225, 760],
     scale: { label: "300 NAUTICAL MILES (ESTIMATED)", width: 200 },
     ships: oldGeo.ships,
-    note: "Chris knows Brother Ignacio at Our Lady of Bethlehem outside Havana and hires him again in Veracruz; how Ignacio crossed remains unnarrated. Most Caribbean voyages fall between Morgan’s 1671 burning of Panama City and the 1692 Port Royal earthquake; d’Ogeron governed Tortuga in 1665–1675. The southwest inset frames the 21st-century threshold linking Havana’s casino, the abbey gate, and Father Chris’s Miami flight. Dashed marks show fictional sites, sea captures, and off-map passages; Virgin Gorda is enlarged slightly for Fat Virgin Island.",
+    note: "Chris knows Brother Ignacio at Our Lady of Bethlehem outside Havana and hires him again in Veracruz; how Ignacio crossed remains unnarrated. Most Caribbean voyages fall between Morgan’s 1671 burning of Panama City and the 1692 Port Royal earthquake; d’Ogeron governed Tortuga in 1665–1675. Dashed marks show fictional sites, sea captures, and off-map passages; Virgin Gorda is enlarged slightly for Fat Virgin Island.",
     sources: geoSources,
-    structures: inset.structures,
-    lines: inset.lines,
   };
 
-  // 3. Clean places.json: standardize Magdalena spelling, shift Panama City (Morgan's 1671 reference ruin) to details,
-  //    shift Pacific Ocean title clear of inset, and place crisp inset titles inside the lowered frame (y=742..942)
+  // 3. Clean places.json: standardize Magdalena spelling, keep Panama City (Morgan's 1671 reference ruin) in details,
+  //    and keep the SW Pacific open around the lower-left cartouche
   const cleanSettlements = { ...oldPlaces.settlements };
   const panama = cleanSettlements["Panama City"];
   delete cleanSettlements["Panama City"];
@@ -299,12 +206,10 @@ function buildLandMap() {
   if (panama) {
     cleanDetails["Panama City"] = { at: panama.at, offset: panama.offset || [11, 2], kind: "ruin" };
   }
-  const titles = {
-    ...oldPlaces.titles,
-    "Pacific Ocean": [540, 892, 10, 20, "sea"],
-    "21st-Century Threshold": [230, 757, 0, 10.0],
-    "Havana · Abbey Gate · Miami": [230, 908, 0, 8.5],
-  };
+  const titles = { ...oldPlaces.titles };
+  delete titles["21st-Century Threshold"];
+  delete titles["Havana · Abbey Gate · Miami"];
+  titles["Pacific Ocean"] = [485, 865, 12, 22, "sea"];
   const places = {
     settlements: cleanSettlements,
     estimates: oldPlaces.estimates,
@@ -541,11 +446,12 @@ function buildGenealogy() {
     { id: "clocks", name: "Personal Time & Manuscript", color: "#b57d18" },
   ];
 
-  // Spacious 2x2 band grid across 1400 x 960 with generous central & horizontal gutters
+  // Planar 2x2 band grid (home TL, spain TR, sea BL, clocks BR): puts Chris=Novia, fish->Chris,
+  // captain->vessel, and captain->loot on adjacent edges while mentors->novice share the single central diagonal.
   const bandSpecs = [
     { id: "home", label: "Boyhood, father and monastery", left: 18, right: 686, top: 88, bottom: 500, kind: "house", tint: "#9c3543" },
-    { id: "sea", label: "The brig, sea and gold", left: 714, right: 1382, top: 88, bottom: 500, kind: "house", tint: "#286d8a" },
-    { id: "spain", label: "Coruña, masks and households", left: 18, right: 686, top: 520, bottom: 932, kind: "house", tint: "#2b7a57" },
+    { id: "spain", label: "Coruña, masks and households", left: 714, right: 1382, top: 88, bottom: 500, kind: "house", tint: "#2b7a57" },
+    { id: "sea", label: "The brig, sea and gold", left: 18, right: 686, top: 520, bottom: 932, kind: "house", tint: "#286d8a" },
     { id: "clocks", label: "Personal time and manuscript", left: 714, right: 1382, top: 520, bottom: 932, kind: "house", tint: "#b57d18" },
   ];
 
@@ -564,6 +470,50 @@ function buildGenealogy() {
     galley: "Guzmán’s galley",
     future: "Projected Ignacio",
     guard: "Veracruz guard",
+  };
+
+  // Concise italic epithet subtitles for all 40 cards (keeps every card informative at 1x without crowding rows)
+  const NODE_EPITHET = {
+    chris: "Narrator · four lives",
+    dad: "Havana casino owner",
+    abbot: "Our Lady of Bethlehem",
+    cobbler: "Shoemaker father",
+    master: "Novice trainer",
+    confessor: "Boyhood priest",
+    luis: "Math teacher",
+    patrizio: "Stars & navigation",
+    cook: "Kitchen brother",
+    farmer: "Harbor cart driver",
+    school: "Havana abbey",
+    ignacio: "Silent abbey gardener",
+    burt: "English privateer",
+    grocer: "Reported grocer",
+    merchant: "Spanish brig crew",
+    pirates: "Privateer crew",
+    valentin: "Hispaniola exile",
+    lesage: "French buccaneer",
+    other: "Disputed impostor",
+    azuka: "Freed on Fat Virgin",
+    maps: "Burt’s dying gift",
+    loot: "Peruvian bullion",
+    fish: "Gulf saviors",
+    maid: "Sabina’s maid",
+    novia: "Sabina · wife",
+    jaime: "Coruña husband",
+    child: "Reported child",
+    vessel: "Pirate warship",
+    galley: "Castillo Blanco",
+    boy: "Sabina’s guise",
+    senora: "Estrellita’s guise",
+    novice: "Abbey boyhood",
+    sailor: "Prize master",
+    captain: "Privateer chief",
+    priest: "Parish priest",
+    writer: "Flight memoir",
+    guard: "Ignacio’s post",
+    future: "Unnarrated plan",
+    reader: "Addressee",
+    book: "Confession pages",
   };
 
   const MAJOR_IDS = new Set([
@@ -737,6 +687,7 @@ function buildGenealogy() {
     return {
       id: n.id,
       name: displayName,
+      epithet: NODE_EPITHET[n.id],
       kind: mapNodeKind(n.kind),
       house: n.panel,
       major: MAJOR_IDS.has(n.id),
@@ -761,23 +712,23 @@ function buildGenealogy() {
   // - clocks: novice -> sailor -> captain -> priest spine on row 1, writer/book/reader on row 2, guard & future on row 3
   const CURATED_ROWS = {
     home: [
-      ["master", "confessor", "cobbler", "abbot"],
-      ["school", "luis", "patrizio", "cook"],
-      ["dad", "chris", "ignacio", "farmer"],
-    ],
-    sea: [
-      ["grocer", "burt", "merchant", "pirates"],
-      ["valentin", "lesage", "other", "azuka"],
-      ["fish", "maps", "loot"],
+      ["cobbler", "abbot", "dad", "chris"],
+      ["school", "ignacio", "farmer", "master"],
+      ["confessor", "luis", "patrizio", "cook"],
     ],
     spain: [
-      ["child", "novia", "jaime", "maid"],
-      ["vessel", "boy", "galley", "senora"],
+      ["novia", "jaime", "maid", "child"],
+      ["boy", "galley", "senora", "vessel"],
+    ],
+    sea: [
+      ["fish", "grocer", "burt", "pirates"],
+      ["maps", "merchant", "lesage", "azuka"],
+      ["valentin", "other", "loot"],
     ],
     clocks: [
       ["novice", "sailor", "captain", "priest", "writer"],
-      ["book", "reader"],
-      ["guard", "future"],
+      ["guard", "book", "reader"],
+      ["future"],
     ],
   };
 
@@ -804,14 +755,21 @@ function buildGenealogy() {
         return { node, w: cardRect({ ...node, at: [0, 0] }).w };
       });
       const sumW = items.reduce((s, x) => s + x.w, 0);
-      // Keep clocks row 2 ("book", "reader") left-anchored so "The writer" (row 1 right) drops straight down to "Projected Ignacio" (row 3 right)
-      const capGap = b.id === "clocks" && ri === 1 ? 110 : Infinity;
-      const gap = items.length > 1 ? Math.min(capGap, Math.max(14, (availW - sumW) / (items.length - 1))) : 0;
-      let cursor = items.length === 1 ? innerLeft + (availW - sumW) / 2 : innerLeft;
-      for (const item of items) {
-        item.node.at = [round(cursor + item.w / 2), cy];
-        item.node.generation = ri;
-        cursor += item.w + gap;
+      const gap = items.length > 1 ? Math.max(14, (availW - sumW) / (items.length - 1)) : 0;
+      let cursor = items.length === 1 ? innerRight - sumW : innerLeft;
+      if (b.id === "clocks" && ri === 1) {
+        // Align guard under captain, book & reader cleanly under priest & writer
+        const targets = [1015, 1175, 1308];
+        items.forEach((item, idx) => {
+          item.node.at = [targets[idx], cy];
+          item.node.generation = ri;
+        });
+      } else {
+        for (const item of items) {
+          item.node.at = [round(cursor + item.w / 2), cy];
+          item.node.generation = ri;
+          cursor += item.w + gap;
+        }
       }
     });
     bandRowYs.set(b.id, { ys, left: b.left, right: b.right, top: b.top, bottom: b.bottom });
@@ -883,63 +841,115 @@ function buildGenealogy() {
     out.push(round(bInfo.bottom - 14 + j * 0.6));
     return out;
   }
-  function routeGutterVia(fromId, toId, bandA, bandB, laneIdx) {
+  function segsCross(a, b, c, d) {
+    const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1];
+    const den = rx * sy - ry * sx;
+    if (Math.abs(den) < 1e-6) return false;
+    const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den;
+    const u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
+    return t > 0.002 && t < 0.998 && u > 0.002 && u < 0.998;
+  }
+  const placedZ1Polys = [];
+  function countZ1Crossings(pts) {
+    let c = 0;
+    for (const other of placedZ1Polys) {
+      for (let i = 1; i < pts.length; i++) {
+        for (let j = 1; j < other.length; j++) {
+          if (segsCross(pts[i - 1], pts[i], other[j - 1], other[j])) c++;
+        }
+      }
+    }
+    return c;
+  }
+  function colMidXs(bandId) {
+    const byRow = new Map();
+    for (const n of rawNodes) {
+      if (n.house !== bandId) continue;
+      if (!byRow.has(n.generation)) byRow.set(n.generation, []);
+      byRow.get(n.generation).push(cardRect(n));
+    }
+    const xs = [];
+    for (const list of byRow.values()) {
+      list.sort((a, b) => a.x - b.x);
+      for (let i = 1; i < list.length; i++) {
+        const gapMid = round((list[i - 1].x + list[i - 1].w + list[i].x) / 2);
+        if (!xs.some((v) => Math.abs(v - gapMid) < 8)) xs.push(gapMid);
+      }
+    }
+    return xs;
+  }
+  function routeGutterVia(fromId, toId, bandA, bandB, laneIdx, isZ1) {
     const ignore = new Set([fromId, toId]);
-    if (polyPiercesCount(fullPathPts(fromId, toId, null), ignore) === 0) return undefined;
+    const directPts = fullPathPts(fromId, toId, null);
+    if (polyPiercesCount(directPts, ignore) === 0 && (!isZ1 || countZ1Crossings(directPts) === 0)) {
+      if (isZ1) placedZ1Polys.push(directPts);
+      return undefined;
+    }
     const r0 = cardRect(nodeById.get(fromId));
     const r1 = cardRect(nodeById.get(toId));
     const gA = guttersForBand(bandA, laneIdx);
     const gB = bandA === bandB ? gA : guttersForBand(bandB, laneIdx + 2);
     const bA = bandRowYs.get(bandA);
     const bB = bandRowYs.get(bandB);
-    const xj = ((laneIdx % 7) - 3) * 1.8;
+    const xOffsets = [-8, -4, 0, 4, 8];
     const vertHighways = [
-      round(700 + xj),
-      round(10 + Math.abs(xj)),
-      round(1390 - Math.abs(xj)),
+      ...xOffsets.map((d) => round(700 + d)),
+      round(10 + ((laneIdx % 3) * 2)),
+      round(1390 - ((laneIdx % 3) * 2)),
       round(bA.left + 8),
       round(bA.right - 8),
       round(bB.left + 8),
       round(bB.right - 8),
+      ...colMidXs(bandA),
+      ...(bandA === bandB ? [] : colMidXs(bandB)),
     ];
     let bestVia = null;
+    let bestPts = null;
     let bestScore = Infinity;
     const tryCand = (via) => {
       const pts = fullPathPts(fromId, toId, via);
       const hits = polyPiercesCount(pts, ignore);
+      const xings = isZ1 ? countZ1Crossings(pts) : 0;
       let len = 0;
       for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-      const sc = hits * 100000 + len;
-      if (sc < bestScore) { bestScore = sc; bestVia = via; }
+      const sc = hits * 100000 + xings * 8000 + len;
+      if (sc < bestScore) { bestScore = sc; bestVia = via; bestPts = pts; }
     };
+    tryCand(null);
     if (bandA === bandB) {
       for (const gy of gA) tryCand([[round(r0.cx), gy], [round(r1.cx), gy]]);
     }
     const genA = nodeById.get(fromId).generation;
     const genB = nodeById.get(toId).generation;
-    const nearA = [gA[genA], gA[Math.min(gA.length - 1, genA + 1)]];
-    const nearB = [gB[genB], gB[Math.min(gB.length - 1, genB + 1)]];
+    const nearA = [...new Set([gA[genA], gA[Math.min(gA.length - 1, genA + 1)], ...gA])];
+    const nearB = [...new Set([gB[genB], gB[Math.min(gB.length - 1, genB + 1)], ...gB])];
+    const midYs = [504, 508, 512, 516];
     for (const gyA of nearA) {
       for (const gyB of nearB) {
-        if (Math.abs(gyA - gyB) < 3) tryCand([[round(r0.cx), gyA], [round(r1.cx), gyB]]);
+        if (Math.abs(gyA - gyB) < 6) tryCand([[round(r0.cx), gyA], [round(r1.cx), gyB]]);
         for (const gx of vertHighways) {
           tryCand([[round(r0.cx), gyA], [gx, gyA], [gx, gyB], [round(r1.cx), gyB]]);
         }
       }
     }
-    // Also allow routing cleanly along the central horizontal gutter y=510 for cross-row bands
-    const midY = round(510 + ((laneIdx % 5) - 2) * 2.0);
-    for (const gyA of nearA) {
-      for (const gyB of nearB) {
+    for (const my of midYs) {
+      tryCand([[round(r0.cx), my], [round(r1.cx), my]]);
+      for (const gyA of nearA.slice(0, 2)) {
         for (const gx of vertHighways) {
-          tryCand([[round(r0.cx), gyA], [gx, gyA], [gx, midY], [round(r1.cx), midY]]);
+          tryCand([[round(r0.cx), gyA], [gx, gyA], [gx, my], [round(r1.cx), my]]);
+        }
+      }
+      for (const gyB of nearB.slice(0, 2)) {
+        for (const gx of vertHighways) {
+          tryCand([[round(r0.cx), my], [gx, my], [gx, gyB], [round(r1.cx), gyB]]);
         }
       }
     }
     if (bestScore >= 100000) {
       throw new Error(`Could not route card-free path for ${fromId}->${toId}`);
     }
-    return bestVia;
+    if (isZ1 && bestPts) placedZ1Polys.push(bestPts);
+    return bestVia || undefined;
   }
 
   // Show clean structural intra-band ties at zoom 1; cross-band & narrative/contested ties reveal at zoom >= 1.5
@@ -966,6 +976,34 @@ function buildGenealogy() {
     "other-alternate-suspicion-valentin": "Contested reader theory (Urth #5248): weighs an alternate killer for Valentin and Francine; no settled killer in the text.",
   };
 
+  // Pre-seed placedZ1Polys with the two marriage unions so no edge ever crosses a union line
+  for (const u of dossier.unions) {
+    const p0 = cardRect(nodeById.get(u.partners[0]));
+    const p1 = cardRect(nodeById.get(u.partners[1]));
+    placedZ1Polys.push([[p0.cx, p0.cy], [p1.cx, p1.cy]]);
+  }
+
+  // Planar nested bus waypoints for the 8 cross-band zoom-1 bridges (strictly monotone PCB ordering => 0 crossings!)
+  function planarCrossVia(id) {
+    const r = (nid) => cardRect(nodeById.get(nid));
+    const nov = r("novice");
+    const cap = r("captain");
+    const ves = r("vessel");
+    const chr = r("chris");
+    const fis = r("fish");
+    const loo = r("loot");
+    // Strictly nested non-crossing left-gutter entry into novice (9px lane pitch clears all auto-nudge thresholds)
+    if (id === "confessor-counsels-novice") return [[round(r("confessor").cx), 511], [684, 511], [684, round(nov.y + nov.h - 3)], [726, round(nov.y + nov.h - 3)]];
+    if (id === "luis-teaches-math-novice") return [[round(r("luis").cx), 505], [693, 505], [693, round(nov.y + nov.h - 10)], [726, round(nov.y + nov.h - 10)]];
+    if (id === "patrizio-teaches-stars-novice") return [[round(r("patrizio").cx), 499], [702, 499], [702, round(nov.cy)], [726, round(nov.cy)]];
+    if (id === "novice-delivers-eggs-cook") return [[726, round(nov.y + 10)], [711, round(nov.y + 10)], [711, 493], [round(r("cook").cx), 493]];
+    if (id === "master-announces-transition-novice") return [[675, round(r("master").cy)], [675, 487], [720, 487], [720, round(nov.y + 3)], [726, round(nov.y + 3)]];
+    if (id === "fish-rescue-chris") return [[10, round(fis.cy)], [10, 79], [round(chr.cx), 79]];
+    if (id === "captain-commands-vessel") return [[round(cap.cx), 510], [round(ves.cx), 510]];
+    if (id === "captain-raids-for-loot") return [[round(cap.cx - 20), 656], [860, 656], [860, round(loo.cy)]];
+    return null;
+  }
+
   let laneCounter = 0;
   const edges = dossier.edges.map((e) => {
     const bandA = panelById.get(e.from);
@@ -974,17 +1012,32 @@ function buildGenealogy() {
     const mappedKind = mapEdgeKind(e.kind, e.evidence);
     const cert = mapCertainty(e.kind, e.evidence);
     const pairKey = [e.from, e.to].sort().join("|");
-    // Keep zoom-1 crisp and readable: intra-band core lineage/role/mask ties plus short non-crossing adjacent ties
+    // Keep zoom-1 crisp and readable while connecting ALL 40 cards cleanly (zero floating orphans at 1x)
     const ADJACENT_Z1_IDS = new Set([
+      "dad-enrols-at-school",
+      "master-announces-transition-novice",
+      "confessor-counsels-novice",
+      "luis-teaches-math-novice",
+      "patrizio-teaches-stars-novice",
+      "novice-delivers-eggs-cook",
       "lesage-former-master-valentin",
       "burt-captures-merchant",
       "burt-commands-pirates",
+      "burt-gives-maps",
+      "other-impersonation-hypothesis-lesage",
+      "captain-raids-for-loot",
+      "fish-rescue-chris",
+      "captain-commands-vessel",
+      "captain-hires-guard",
       "writer-writes-book",
       "writer-addresses-reader",
     ]);
-    const showZ1 = !crossBand && (ZOOM1_KINDS.has(mappedKind) || ADJACENT_Z1_IDS.has(e.id)) && cert !== "disputed" && !unionPairs.has(pairKey);
+    const showZ1 = (ADJACENT_Z1_IDS.has(e.id) || (!crossBand && ZOOM1_KINDS.has(mappedKind) && cert !== "disputed")) && !unionPairs.has(pairKey);
     const minZoom = showZ1 ? 1 : 1.5;
-    const via = routeGutterVia(e.from, e.to, bandA, bandB, laneCounter++);
+    const customVia = showZ1 ? planarCrossVia(e.id) : null;
+    const via = customVia
+      ? (placedZ1Polys.push(fullPathPts(e.from, e.to, customVia)), customVia)
+      : routeGutterVia(e.from, e.to, bandA, bandB, laneCounter++, showZ1);
     const nFrom = nodeById.get(e.from);
     const nTo = nodeById.get(e.to);
     const isCrossRow = mappedKind === "identity" && Math.abs(nFrom.at[1] - nTo.at[1]) > 24;
@@ -1009,6 +1062,8 @@ function buildGenealogy() {
       note: EDGE_NOTES[e.id] || curly(`${labelById.get(e.from)} — ${e.kind.replace(/-/g, " ")} — ${labelById.get(e.to)} (checkpoints ${e.first}–${e.last}).`),
     };
   });
+  // Emit zoom-1 primary edges before zoom-1.5 detail edges so detail lanes never nudge planar zoom-1 buses
+  edges.sort((a, b) => (a.minZoom ?? 1) - (b.minZoom ?? 1));
 
   // Both unions have children: [] (Unnamed child report stays strictly on the reported-parent layer!)
   // guzman is intra-band (jaime + novia on row 1 of spain); veracruz crosses home -> spain, so keep veracruz at cleanly placed junction in central left margin
@@ -1024,12 +1079,12 @@ function buildGenealogy() {
         note: "Earlier Coruña marriage of Don Jaime Guzmán and Sabina, exposed when Castillo Blanco is captured in Chapter 19.",
       };
     }
-    // Veracruz marriage between Chris (home row 3 col 1) and Novia (spain row 1 col 1): straight vertical across empty y=510 gutter
+    // Veracruz marriage between Chris (home row 1 right) and Novia (spain row 1 left): straight horizontal across empty x=700 gutter
     return {
       id: u.id,
       kind: "marriage",
       partners: u.partners,
-      at: [round((p0.at[0] + p1.at[0]) / 2), 510],
+      at: [700, p0.at[1]],
       note: "Veracruz marriage of Chris and Novia in Chapter 34. The reported child remains separate from confirmed household children.",
     };
   });
