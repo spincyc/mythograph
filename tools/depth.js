@@ -240,27 +240,26 @@ function craftChecks(w) {
   const g = w.geography || {};
   const chart = g.chart || "land";
 
-  // 1. Anti-micro-primitive check (elevation)
+  // 1. Anti-micro-primitive check (elevation): catch genuine tiny-rect stuffing
+  // without penalizing crisp architectural masonry or forcing synthetic curves.
   if (chart === "elevation" && g.structures?.length) {
     const st = g.structures;
-    let micro = 0, microRect4 = 0, rect4 = 0, curved = 0;
+    let micro = 0, microRect4 = 0, rect4 = 0, large = 0;
     for (const s of st) {
       const { area, vertices } = polygonStats(s.points);
       if (area <= 625) {
         micro++;
         if (vertices === 4) microRect4++;
       }
+      if (area >= 2000) large++;
       if (vertices === 4) rect4++;
-      if (vertices >= 10) curved++;
     }
     const microPct = micro / st.length;
     const microRect4Pct = microRect4 / st.length;
     const rect4Pct = rect4 / st.length;
-    const curvedPct = curved / st.length;
-    const hasKitComposition = curvedPct >= 0.25 || ((g.objects?.length || 0) >= 4 && rect4Pct <= 0.60);
-    if (microRect4Pct > 0.30 || (!hasKitComposition && (microPct > 0.30 || rect4Pct > 0.60))) {
+    if (microRect4Pct > 0.35 || (microPct > 0.50 && large < 15) || (microPct > 0.35 && rect4Pct > 0.60 && large < 20)) {
       findings.push(
-        `craft: micro-primitive stuffing (${Math.round(microPct * 100)}% <= 625 sq, ${Math.round(rect4Pct * 100)}% 4-vertex rects)`,
+        `craft: micro-primitive stuffing (${Math.round(microPct * 100)}% <= 625 sq, ${Math.round(microRect4Pct * 100)}% 4-vertex micro-rects)`,
       );
     }
   }

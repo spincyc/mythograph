@@ -347,7 +347,7 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
       const inferredZoom =
         zoomRatio ?? (box && box !== world ? Math.max(1, world[2] / Math.max(1, box[2])) : 1);
       if (!box || (!timelineSlice && inferredZoom <= 1.02)) return terrainLayer;
-      if (!timelineSlice && inferredZoom <= 1.45 && chart !== "stars") return terrainLayer;
+      if (!timelineSlice && inferredZoom < (chart === "timeline" ? 1.4 : 1.45) && chart !== "stars") return terrainLayer;
       if (chart === "land" && terrain.ensureLod) {
         const neededLod = inferredZoom >= 3.0 ? 2 : 1;
         terrain.ensureLod(geom, neededLod);

@@ -24,7 +24,7 @@ const words = {
   bend: ["straight", "elbow", "arc"], arrow: ["none", "end", "start", "both"], style: Object.keys(styles),
   anchor: ["start", "middle", "end"], align: ["middle", "left"], object: OBJECT_KINDS,
   shape: { card: ["box", "round", "page", "plain"], dot: ["circle", "ring", "square", "diamond", "cross"] },
-  side: { band: ["top", "bottom", "left", "right"], link: ["on", "above", "below", "left", "right"], any: ["right", "left", "above", "below"] },
+  side: { band: ["top", "bottom", "left", "right"], dot: ["on", "right", "left", "above", "below"], link: ["on", "above", "below", "left", "right"], any: ["right", "left", "above", "below"] },
 };
 
 const say = (m, i) => {
@@ -60,7 +60,9 @@ function read(spec, at, sourceCount) {
       no(!odd, key, "the atlas typeface has no " + JSON.stringify(odd || "") + "; write it in words");
     }
     for (const key of ["tint", "fill", "line", "bend", "arrow", "style", "anchor", "align", "object"]) if (has(key)) {
-      const free = key === "line" && kind === "shape" ? [...words.line, "none"] : words[key];
+      const free = key === "line" && kind === "shape" ? [...words.line, "none"]
+        : key === "tint" && (kind === "text" || kind === "shape") ? [...words.tint, "paper"]
+        : words[key];
       pick(raw[key], key, free);
       m[key] = raw[key];
     }
@@ -299,6 +301,7 @@ function faults(marks, about = {}, places = marks.map((_, i) => i)) {
     for (const d of dots) {
       if (d === t.m || depth(t.quad, round(d)) <= 1) continue;
       if (d.shape === "ring" && d.r > 14 && t.quad.every(p => Math.hypot(p[0] - d.at[0], p[1] - d.at[1]) < d.r)) continue;
+      if (d.r >= 40 && t.m.i > d.i && t.quad.every(p => Math.hypot(p[0] - d.at[0], p[1] - d.at[1]) < d.r - 3)) continue;
       add(t.m, `its words ${quote(t)} touch ${name(d)}; move them, or set side on the dot's label`);
     }
     for (const o of objects) if (o !== t.m && depth(t.quad, corners(grow(o.box, -3))) > 0) add(t.m, `its words ${quote(t)} touch ${name(o)}; move one of them`);

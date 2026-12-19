@@ -722,7 +722,7 @@
         for (let i = diagramGeom.events.length - 1; i >= 0; i--) {
           const ev = diagramGeom.events[i];
           if (ev._hidden || !ev.at) continue;
-          if ((ev.minZoom ?? 1) > zoomRatio) continue;
+          if ((ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) continue;
           const dx = wx - ev.at[0], dy = wy - ev.at[1];
           const d2 = dx * dx + dy * dy;
           if (d2 <= bestD2) {
@@ -736,7 +736,7 @@
         for (let i = diagramGeom.events.length - 1; i >= 0; i--) {
           const ev = diagramGeom.events[i];
           if (ev._hidden || !ev.at) continue;
-          if ((ev.minZoom ?? 1) > zoomRatio) continue;
+          if ((ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) continue;
           const lb = ev._labelBox || ev._hitBox;
           if (lb && wx >= lb[0] - pad && wx <= lb[2] + pad && wy >= lb[1] - pad && wy <= lb[3] + pad) {
             return { kind: "tevent", event: ev, geom: diagramGeom };
@@ -748,7 +748,7 @@
           for (let i = diagramGeom.links.length - 1; i >= 0; i--) {
             const l = diagramGeom.links[i];
             if (l._hidden) continue;
-            if ((l.minZoom ?? 1) > zoomRatio) continue;
+            if ((l._effMinZoom ?? l.minZoom ?? 1) > zoomRatio) continue;
             if (l.mid) {
               const dx = wx - l.mid[0], dy = wy - l.mid[1];
               if (dx * dx + dy * dy <= (lTol + 2) * (lTol + 2)) return { kind: "tlink", link: l, geom: diagramGeom };

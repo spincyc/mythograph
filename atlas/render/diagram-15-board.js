@@ -330,9 +330,11 @@ const AtlasBoard = ((S, registry, late) => {
       return { texts, over, round: shape === "round" ? Math.min(h / 2, w / 2) : shape === "page" ? 0 : 3 };
     },
     dot(m) {
-      const r = m.r ?? 6, [x, y] = m.at;
-      const opts = { size: m.size ?? 14, width: m.width, role: "label" };
-      return { r, box: [x - r, y - r, 2 * r, 2 * r], texts: m.label ? [centered(m.label, m.at, opts, m.side || "right", r + 6)] : [] };
+      const r = m.r ?? 6, [x, y] = m.at, side = m.side || "right", on = side === "on";
+      const ink = on ? (m.shape === "ring" ? (m.tint || "ink") : "paper") : "pen";
+      const size = m.size ?? (on ? Math.max(11, Math.min(20, Math.round(r * 0.96 * 10) / 10)) : 14);
+      const opts = { size, width: m.width, ink, role: "label" };
+      return { r, box: [x - r, y - r, 2 * r, 2 * r], texts: m.label ? [centered(m.label, m.at, opts, side, on ? 0 : r + 6)] : [] };
     },
     text(m) {
       const style = styles[m.style || "label"];
@@ -425,16 +427,18 @@ const AtlasBoard = ((S, registry, late) => {
       if (h.flat) put({ fill: st.solid ? "#161616" : h.flat, layer: st.layer });
       if (h.ruling) put({ fill: ruling(name, st.solid), layer: st.layer });
     }
-    function words(b, layer = "labels") {
+    function words(b, layer = "labels", opts = {}) {
       const turn = turner([b.x, b.y], b.angle);
+      const inkName = opts.ink || b.ink;
+      const halo = opts.halo !== undefined ? opts.halo : (T.ink && inkName !== "paper" ? T.paper : undefined);
       b.lines.forEach((line, i) => {
         const [x, y] = turn([b.x, b.y + i * b.lead]);
-        scene.text(line, x, y, { size: b.size, italic: b.italic, ls: b.ls, anchor: b.anchor, rotate: b.angle || undefined, fill: inked(b.ink),
-          halo: T.ink ? T.paper : undefined, haloW: 3.4, layer });
+        scene.text(line, x, y, { size: b.size, italic: b.italic, ls: b.ls, anchor: b.anchor, rotate: b.angle || undefined, fill: inked(inkName),
+          halo, haloW: opts.haloW ?? 3.4, layer });
       });
     }
     function stroke(pts, { tint = "ink", line = "solid", weight = 1.2, closed = false, d }, layer) {
-      const st = { fill: "none", stroke: T.hue(tint).line, sw: weight, join: "round", layer };
+      const st = { fill: "none", stroke: inked(tint), sw: weight, join: "round", layer };
       const path = d || trace(pts, closed);
       if (line === "double") {
         scene.path(path, { ...st, sw: weight * 2 + 2.6 });
@@ -449,7 +453,7 @@ const AtlasBoard = ((S, registry, late) => {
           scene.path(`M${r2(x - r)} ${r2(y - r)}L${r2(x + r)} ${r2(y + r)}M${r2(x + r)} ${r2(y - r)}L${r2(x - r)} ${r2(y + r)}`, { fill: "none", cap: "round", ...st, layer });
         return;
       }
-      if (shape === "ring") return scene.circle(x, y, r - 0.9, { fill: r > 14 ? "none" : T.panel, stroke: line, sw: 1.8, layer });
+      if (shape === "ring") return scene.circle(x, y, r - 0.9, { fill: r > 18 ? "none" : T.panel, stroke: line, sw: 1.8, layer });
       const put = st => shape === "square" ? scene.rect(x - r * 0.88, y - r * 0.88, r * 1.76, r * 1.76, st)
         : shape === "diamond" ? scene.path(`M${r2(x)} ${r2(y - r * 1.15)}L${r2(x + r * 1.15)} ${r2(y)}L${r2(x)} ${r2(y + r * 1.15)}L${r2(x - r * 1.15)} ${r2(y)}Z`, st)
           : scene.circle(x, y, r, st);
@@ -496,7 +500,8 @@ const AtlasBoard = ((S, registry, late) => {
     },
     dot(scene, m, p) {
       p.spot(m.shape, m.at, m.r, m.tint, "nodes");
-      m.texts.forEach(t => p.words(t));
+      const printBadge = p.T.ink && m.side === "on" && m.shape !== "ring" && m.tint !== "ink";
+      m.texts.forEach(t => p.words(t, "labels", printBadge ? { ink: "pen", halo: p.T.paper, haloW: 4 } : {}));
     },
     link(scene, m, p) {
       const weight = m.weight ?? 1.4, pieces = m.pieces.filter(s => s.length > 1), arrow = m.arrow || "none";

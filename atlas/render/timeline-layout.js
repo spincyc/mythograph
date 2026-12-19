@@ -970,7 +970,7 @@ const AtlasTimelineLayout = ((base) => {
     }
   }
 
-  // ── 4-Stage Deterministic 2D Anti-Collision Event Label & Stem Placer (Indexed Segment Grids + Branch-and-Bound) ──
+  // ── 4-Stage Deterministic 2D Anti-Collision Event Label & Stem Placer (Multi-Scale minZoom-Aware) ──
   function placeEventLabels(geom, obstacles, plotBounds, linkSegments, softGrid = null) {
     const events = geom.events || [];
     const hardGrid = createBoxGrid(32);
@@ -978,12 +978,23 @@ const AtlasTimelineLayout = ((base) => {
     const linkSegGrid = createSegGrid(32);
     const stemSegGrid = createSegGrid(32);
 
+    const effMinZ = (item) => item?._effMinZoom ?? item?.minZoom ?? 1;
+    const baseEvents = events.filter((ev) => effMinZ(ev) <= 1);
+    const detailEvents = events.filter((ev) => effMinZ(ev) > 1);
+    const hasTiers = detailEvents.length > 0;
+
     for (const ob of obstacles) hardGrid.add(ob);
-    for (const ev of events) {
+    for (const ev of baseEvents) {
       const r = (ev.major ? 6.5 : 4.8) + 3;
       hardGrid.add([ev.at[0] - r, ev.at[1] - r, ev.at[0] + r, ev.at[1] + r]);
     }
-    for (const link of [...(geom.links || []), ...(geom.readingArcs || [])]) {
+    for (const ev of detailEvents) {
+      // Quiet pip footprint at zoom 1 so Tier 1 labels never sit directly over clickable pips
+      hardGrid.add([ev.at[0] - 3.6, ev.at[1] - 3.6, ev.at[0] + 3.6, ev.at[1] + 3.6]);
+    }
+    const allLinks = [...(geom.links || []), ...(geom.readingArcs || [])];
+    for (const link of allLinks) {
+      if (hasTiers && effMinZ(link) > 1) continue;
       if (!link.mid || !link.kind || link.kind === "causal" || link.kind === "foreshadow") continue;
       const [x, y] = link.mid;
       hardGrid.add([x - 6, y - 6, x + 6, y + 6]);
@@ -992,16 +1003,17 @@ const AtlasTimelineLayout = ((base) => {
       for (const [x, y] of [rb.startPt, rb.endPt]) hardGrid.add([x - 4, y - 4, x + 4, y + 4]);
     }
     for (const rb of geom.ribbons || []) placeRibbonTag(rb, hardGrid, plotBounds);
-    for (let i = 0; i < linkSegments.length; i++) {
-      linkSegGrid.addPolyline(linkSegments[i]);
+    if (hasTiers) {
+      for (const l of geom.links || []) {
+        if (effMinZ(l) <= 1 && l.pts && l.pts.length >= 2) linkSegGrid.addPolyline(l.pts);
+      }
+    } else {
+      for (let i = 0; i < linkSegments.length; i++) {
+        linkSegGrid.addPolyline(linkSegments[i]);
+      }
     }
 
-    const ordered = [...events].sort(
-      (a, b) => (b.major ? 1 : 0) - (a.major ? 1 : 0) || (b._degree || 0) - (a._degree || 0) || a.at[0] - b.at[0],
-    );
-
     const PAD = 2.5;
-    const unresolved = [];
     const measureCache = new Map();
 
     function commit(ev, choice) {
@@ -1024,14 +1036,24 @@ const AtlasTimelineLayout = ((base) => {
       if (choice.stem) stemSegGrid.addPolyline(choice.stem);
     }
 
-    function measureLabel(ev, scale = 1, singleLine = false) {
-      const ck = `${ev._idx}:${scale}:${singleLine ? 1 : 0}`;
+    function measureLabel(ev, scale = 1, singleLine = false, maxBoxW = 0) {
+      const capW = !singleLine && maxBoxW > 0 ? Math.floor(maxBoxW) : 0;
+      const ck = `${ev._idx}:${scale}:${singleLine ? 1 : 0}:${capW}`;
       const cached = measureCache.get(ck);
       if (cached) return cached;
-      const fontSize = Math.max(8.2, round((ev.major ? 10.2 : 8.5) * scale));
-      const lineH = round(fontSize + 1.35);
-      const dateSize = Math.max(8.0, round((ev.major ? 8.5 : 8.2) * scale));
-      const maxW = singleLine ? 420 : (ev.major ? 172 : 138) * Math.max(0.86, scale);
+      const mz = effMinZ(ev);
+      // Detail-tier labels appear only when magnified (>= mz), so compact world-space type
+      // fits cleanly between zoom-1 landmarks while rendering at crisp >=10px screen size.
+      const zoomComp = mz > 1 ? clamp(1 / Math.sqrt(mz), 0.72, 0.90) : 1;
+      const effScale = scale * zoomComp;
+      const fontFloor = mz > 1 ? 6.4 : 8.2;
+      const dateFloor = mz > 1 ? 6.0 : 8.0;
+      const fontSize = Math.max(fontFloor, round((ev.major ? 10.2 : 8.5) * effScale));
+      const lineH = round(fontSize + (mz > 1 ? 1.15 : 1.35));
+      const dateSize = Math.max(dateFloor, round((ev.major ? 8.5 : 8.2) * effScale));
+      const baseMaxW = mz > 1 ? (ev.major ? 132 : 108) : (ev.major ? 172 : 138);
+      const rawMaxW = baseMaxW * Math.max(0.84, scale);
+      const maxW = singleLine ? 420 : (capW > 0 ? Math.min(rawMaxW, Math.max(44, capW - PAD * 2)) : rawMaxW);
       const lines = singleLine ? [String(ev.name || "").trim()] : wrapBalanced(ev.name, maxW, fontSize, { bold: !!ev.major });
       let textW = ev.date ? measureText(ev.date, dateSize, { italic: true }) : 0;
       for (let i = 0; i < lines.length; i++) {
@@ -1039,7 +1061,7 @@ const AtlasTimelineLayout = ((base) => {
         if (w > textW) textW = w;
       }
       const boxW = textW + PAD * 2;
-      const boxH = lines.length * lineH + (ev.date ? dateSize + 2.2 : 0) + PAD * 2;
+      const boxH = lines.length * lineH + (ev.date ? dateSize + (mz > 1 ? 1.8 : 2.2) : 0) + PAD * 2;
       const res = { fontSize, lineH, dateSize, lines, textW, boxW, boxH };
       measureCache.set(ck, res);
       return res;
@@ -1048,7 +1070,8 @@ const AtlasTimelineLayout = ((base) => {
     function tryPlace(ev, env, scale = 1) {
       const [ex, ey] = ev.at;
       const r = ev.major ? 6.8 : 4.4;
-      const m = measureLabel(ev, scale);
+      const envW = env ? env[2] - env[0] : 0;
+      const m = measureLabel(ev, scale, false, envW);
       const env0 = env[0], env1 = env[1], env2 = env[2], env3 = env[3];
       const halfBoxH = m.boxH * 0.5;
       const halfBoxW = m.boxW * 0.5;
@@ -1099,7 +1122,15 @@ const AtlasTimelineLayout = ((base) => {
 
         const stem = buildLeaderStem(ex, ey, r, tmpBox, above);
         const stemCross = stem ? stemSegGrid.countCrossings(stem) : 0;
-        const costAfterStem = costAfterSoft + stemCross * 120;
+        let stemHitsBox = 0;
+        if (stem && stem.length >= 2) {
+          for (let si = 1; si < stem.length; si++) {
+            const p0 = stem[si - 1], p1 = stem[si];
+            const sb = [Math.min(p0[0], p1[0]), Math.min(p0[1], p1[1]), Math.max(p0[0], p1[0]), Math.max(p0[1], p1[1])];
+            if (labelGrid.hasOverlap(sb, -0.5)) { stemHitsBox = 1; break; }
+          }
+        }
+        const costAfterStem = costAfterSoft + stemCross * 120 + stemHitsBox * 220;
         if (best && costAfterStem >= best.cost) return false;
 
         const linkCross = stem ? linkSegGrid.countCrossings(stem) : 0;
@@ -1122,78 +1153,63 @@ const AtlasTimelineLayout = ((base) => {
       return best;
     }
 
-    // Stage 2: Scoped to track+segment envelope at 100% font size
-    for (const ev of ordered) {
-      const env = ev._labelEnv || plotBounds;
-      const best = tryPlace(ev, env, 1);
-      if (best) commit(ev, best);
-      else unresolved.push(ev);
-    }
+    function placeBatch(batch) {
+      const unresolved = [];
+      // Stage 2: Scoped to track+segment envelope at 100% font size
+      for (const ev of batch) {
+        const env = ev._labelEnv || plotBounds;
+        const best = tryPlace(ev, env, 1);
+        if (best) commit(ev, best);
+        else unresolved.push(ev);
+      }
 
-    // Stage 3: Relax horizontally & within parent track ONLY (NEVER cross track yTop/yBottom borders!)
-    const stillUnresolved = [];
-    for (const ev of unresolved) {
-      const segEnv = ev._labelEnv || plotBounds;
-      const trackEnv = ev._trackEnv || plotBounds;
-      let best = tryPlace(ev, segEnv, 0.90);
-      if (!best) best = tryPlace(ev, trackEnv, 0.96);
-      if (!best) best = tryPlace(ev, trackEnv, 0.88);
-      if (best) commit(ev, best);
-      else stillUnresolved.push(ev);
-    }
+      // Stage 3: Relax scale inside segment envelope first so labels stay clear of // scale breaks;
+      // defer crossing into full trackEnv until Stage 4 exhausts segment shelf pockets.
+      const stillUnresolved = [];
+      for (const ev of unresolved) {
+        const segEnv = ev._labelEnv || plotBounds;
+        const trackEnv = ev._trackEnv || plotBounds;
+        let best = tryPlace(ev, segEnv, 0.90);
+        if (!best) best = tryPlace(ev, segEnv, 0.84);
+        if (!best && segEnv === trackEnv) best = tryPlace(ev, trackEnv, 0.88);
+        if (best) commit(ev, best);
+        else stillUnresolved.push(ev);
+      }
 
-    // Stage 4: Guaranteed zero-overlap shelf scan with strict branch-and-bound pruning
-    stillUnresolved.sort((a, b) => a.at[0] - b.at[0]);
-    for (const ev of stillUnresolved) {
-      const [ex, ey] = ev.at;
-      const trackEnv = ev._trackEnv || plotBounds;
-      let placed = null;
+      // Stage 4: Guaranteed zero-overlap shelf scan with strict branch-and-bound pruning
+      stillUnresolved.sort((a, b) => a.at[0] - b.at[0]);
+      for (const ev of stillUnresolved) {
+        const [ex, ey] = ev.at;
+        const trackEnv = ev._trackEnv || plotBounds;
+        let placed = null;
 
-      const scanInEnv = (env, m) => {
-        const minY = env[1];
-        const maxY = env[3] - m.boxH;
-        const minX0 = env[0];
-        const maxX0 = env[2] - m.boxW;
-        if (maxY < minY || maxX0 < minX0) return null;
-        const halfH = m.boxH * 0.5;
-        const halfW = m.boxW * 0.5;
-        const yCandidates = [clamp(ey - m.boxH - 8, minY, maxY), clamp(ey + 8, minY, maxY)];
-        for (let y = minY; y <= maxY; y += 3) yCandidates.push(y);
-        yCandidates.sort((a, b) => Math.abs(a + halfH - ey) - Math.abs(b + halfH - ey));
-        let bestCand = null;
-        const r = ev.major ? 6.5 : 4.8;
-        for (let yi = 0; yi < yCandidates.length; yi++) {
-          const y0 = yCandidates[yi];
-          const yCost = Math.abs(y0 + halfH - ey);
-          if (bestCand && yCost >= bestCand.sc) break;
-          let posDone = false;
-          let negDone = false;
-          for (let dx = 0; dx <= 640; dx += 10) {
-            if (bestCand && yCost + Math.max(0, dx - 10) * 1.4 >= bestCand.sc) break;
-            if (dx === 0) {
-              const x0 = clamp(ex - halfW, minX0, maxX0);
-              const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
-              if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
-                const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
-                if (!bestCand || distCost < bestCand.sc) {
-                  const softPen = softGrid ? softGrid.penalty(box) : 0;
-                  const sc = distCost + softPen;
-                  if (!bestCand || sc < bestCand.sc) {
-                    const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
-                    const stem = buildLeaderStem(ex, ey, r, box, above);
-                    bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
-                    if (softPen === 0 && distCost < 80) return bestCand;
-                  }
-                }
-              }
-            } else {
-              if (!posDone) {
-                const rawP = ex + dx - halfW;
-                const x0 = rawP >= maxX0 ? ((posDone = true), maxX0) : rawP < minX0 ? minX0 : rawP;
-                const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
-                if (!bestCand || distCost < bestCand.sc) {
-                  const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
-                  if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
+        const scanInEnv = (env, m) => {
+          const minY = env[1];
+          const maxY = env[3] - m.boxH;
+          const minX0 = env[0];
+          const maxX0 = env[2] - m.boxW;
+          if (maxY < minY || maxX0 < minX0) return null;
+          const halfH = m.boxH * 0.5;
+          const halfW = m.boxW * 0.5;
+          const yCandidates = [clamp(ey - m.boxH - 8, minY, maxY), clamp(ey + 8, minY, maxY)];
+          for (let y = minY; y <= maxY; y += 3) yCandidates.push(y);
+          yCandidates.sort((a, b) => Math.abs(a + halfH - ey) - Math.abs(b + halfH - ey));
+          let bestCand = null;
+          const r = ev.major ? 6.5 : 4.8;
+          for (let yi = 0; yi < yCandidates.length; yi++) {
+            const y0 = yCandidates[yi];
+            const yCost = Math.abs(y0 + halfH - ey);
+            if (bestCand && yCost >= bestCand.sc) break;
+            let posDone = false;
+            let negDone = false;
+            for (let dx = 0; dx <= 640; dx += 10) {
+              if (bestCand && yCost + Math.max(0, dx - 10) * 1.4 >= bestCand.sc) break;
+              if (dx === 0) {
+                const x0 = clamp(ex - halfW, minX0, maxX0);
+                const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
+                if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
+                  const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
+                  if (!bestCand || distCost < bestCand.sc) {
                     const softPen = softGrid ? softGrid.penalty(box) : 0;
                     const sc = distCost + softPen;
                     if (!bestCand || sc < bestCand.sc) {
@@ -1204,44 +1220,100 @@ const AtlasTimelineLayout = ((base) => {
                     }
                   }
                 }
-              }
-              if (!negDone) {
-                const rawN = ex - dx - halfW;
-                const x0 = rawN <= minX0 ? ((negDone = true), minX0) : rawN > maxX0 ? maxX0 : rawN;
-                const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
-                if (!bestCand || distCost < bestCand.sc) {
-                  const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
-                  if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
-                    const softPen = softGrid ? softGrid.penalty(box) : 0;
-                    const sc = distCost + softPen;
-                    if (!bestCand || sc < bestCand.sc) {
-                      const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
-                      const stem = buildLeaderStem(ex, ey, r, box, above);
-                      bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
-                      if (softPen === 0 && distCost < 80) return bestCand;
+              } else {
+                if (!posDone) {
+                  const rawP = ex + dx - halfW;
+                  const x0 = rawP >= maxX0 ? ((posDone = true), maxX0) : rawP < minX0 ? minX0 : rawP;
+                  const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
+                  if (!bestCand || distCost < bestCand.sc) {
+                    const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
+                    if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
+                      const softPen = softGrid ? softGrid.penalty(box) : 0;
+                      const sc = distCost + softPen;
+                      if (!bestCand || sc < bestCand.sc) {
+                        const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
+                        const stem = buildLeaderStem(ex, ey, r, box, above);
+                        bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
+                        if (softPen === 0 && distCost < 80) return bestCand;
+                      }
                     }
                   }
                 }
+                if (!negDone) {
+                  const rawN = ex - dx - halfW;
+                  const x0 = rawN <= minX0 ? ((negDone = true), minX0) : rawN > maxX0 ? maxX0 : rawN;
+                  const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
+                  if (!bestCand || distCost < bestCand.sc) {
+                    const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
+                    if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
+                      const softPen = softGrid ? softGrid.penalty(box) : 0;
+                      const sc = distCost + softPen;
+                      if (!bestCand || sc < bestCand.sc) {
+                        const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
+                        const stem = buildLeaderStem(ex, ey, r, box, above);
+                        bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
+                        if (softPen === 0 && distCost < 80) return bestCand;
+                      }
+                    }
+                  }
+                }
+                if (posDone && negDone) break;
               }
-              if (posDone && negDone) break;
             }
           }
-        }
-        return bestCand;
-      };
+          return bestCand;
+        };
 
-      const mWrap = measureLabel(ev, 0.86, false);
-      const mSingle = measureLabel(ev, 0.86, true);
-      placed = scanInEnv(trackEnv, mWrap) || scanInEnv(trackEnv, mSingle);
-      if (!placed && trackEnv !== plotBounds) placed = scanInEnv(plotBounds, mWrap) || scanInEnv(plotBounds, mSingle);
-      if (placed) {
-        commit(ev, placed);
-      } else {
-        const x0 = clamp(ex - mSingle.boxW / 2, trackEnv[0], Math.max(trackEnv[0], trackEnv[2] - mSingle.boxW));
-        const y0 = clamp(ey - mSingle.boxH - 8, trackEnv[1], Math.max(trackEnv[1], trackEnv[3] - mSingle.boxH));
-        commit(ev, { lx: x0 + mSingle.boxW / 2, y0, box: [x0, y0, x0 + mSingle.boxW, y0 + mSingle.boxH], align: "middle", ...mSingle, stem: null });
+        const segEnv = ev._labelEnv || plotBounds;
+        const segW = segEnv[2] - segEnv[0];
+        const mSegWrap = measureLabel(ev, 0.90, false, segW);
+        const mSegTight = measureLabel(ev, 0.84, false, segW);
+        const mWrap = measureLabel(ev, 0.86, false);
+        const mSingle = measureLabel(ev, 0.86, true);
+        if (segEnv !== trackEnv) {
+          placed = scanInEnv(segEnv, mSegWrap) || scanInEnv(segEnv, mSegTight);
+        }
+        if (!placed) placed = tryPlace(ev, trackEnv, 0.94) || tryPlace(ev, trackEnv, 0.86);
+        if (!placed) placed = scanInEnv(trackEnv, mWrap) || scanInEnv(trackEnv, mSingle);
+        if (!placed && trackEnv !== plotBounds) placed = scanInEnv(plotBounds, mWrap) || scanInEnv(plotBounds, mSingle);
+        if (placed) {
+          commit(ev, placed);
+        } else {
+          const x0 = clamp(ex - mSingle.boxW / 2, trackEnv[0], Math.max(trackEnv[0], trackEnv[2] - mSingle.boxW));
+          const y0 = clamp(ey - mSingle.boxH - 8, trackEnv[1], Math.max(trackEnv[1], trackEnv[3] - mSingle.boxH));
+          commit(ev, { lx: x0 + mSingle.boxW / 2, y0, box: [x0, y0, x0 + mSingle.boxW, y0 + mSingle.boxH], align: "middle", ...mSingle, stem: null });
+        }
       }
     }
+
+    // Pass A: Tier 1 (zoom-1 overview landmarks) claim clean geometry first
+    const orderedBase = [...baseEvents].sort(
+      (a, b) => (b.major ? 1 : 0) - (a.major ? 1 : 0) || (b._degree || 0) - (a._degree || 0) || a.at[0] - b.at[0],
+    );
+    placeBatch(orderedBase);
+
+    // Pass B: Tier 2+ (detail beats revealed on zoom-in) fit into open pockets without displacing Tier 1
+    if (detailEvents.length) {
+      for (const ev of detailEvents) {
+        const r = (ev.major ? 6.5 : 4.8) + 2.5;
+        hardGrid.add([ev.at[0] - r, ev.at[1] - r, ev.at[0] + r, ev.at[1] + r]);
+      }
+      for (const link of allLinks) {
+        if (effMinZ(link) <= 1) continue;
+        if (link.mid && link.kind && link.kind !== "causal" && link.kind !== "foreshadow") {
+          const [x, y] = link.mid;
+          hardGrid.add([x - 6, y - 6, x + 6, y + 6]);
+        }
+      }
+      for (const l of geom.links || []) {
+        if (effMinZ(l) > 1 && l.pts && l.pts.length >= 2) linkSegGrid.addPolyline(l.pts);
+      }
+      const orderedDetail = [...detailEvents].sort(
+        (a, b) => effMinZ(a) - effMinZ(b) || (b.major ? 1 : 0) - (a.major ? 1 : 0) || (b._degree || 0) - (a._degree || 0) || a.at[0] - b.at[0],
+      );
+      placeBatch(orderedDetail);
+    }
+
     return hardGrid.boxes;
   }
 
@@ -3685,8 +3757,12 @@ const AtlasTimelineLayout = ((base) => {
     if (best) geom.annotations.push(best);
   }
 
-  function populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, guide) {
+  function populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, guide, opts = null) {
     const softGrid = createSoftGrid(32);
+    const evs = geom.events || [];
+    const promoteDetail = !!opts?.isRefitted && evs.length > 0 && evs.length <= 44 && evs.some((e) => (e.minZoom ?? 1) > 1);
+    for (const ev of evs) ev._effMinZoom = promoteDetail ? 1 : (ev.minZoom ?? 1);
+    for (const l of geom.links || []) l._effMinZoom = promoteDetail && (l.minZoom ?? 1) <= 2.2 ? 1 : (l.minZoom ?? 1);
 
     geom.trackBreaks = trackBreaks(geom);
     for (const { x, y0, y1 } of geom.trackBreaks) {
@@ -3756,6 +3832,7 @@ const AtlasTimelineLayout = ((base) => {
       if (dm._box) softGrid.add(dm._box[0], dm._box[1], dm._box[2], dm._box[3], 180);
     }
     for (const l of geom.links || []) {
+      if ((l._effMinZoom ?? l.minZoom ?? 1) > 1) continue;
       if (l._highway && l.pts && l.pts.length >= 2) {
         const pStart = l.pts[0], pEnd = l.pts[l.pts.length - 1];
         const yBus = l._yBus;
@@ -4842,7 +4919,7 @@ const AtlasTimelineLayout = ((base) => {
     };
 
     applySpotlightFlags(geom, geo, norm, filterInfo);
-    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, null, { isRefitted: true });
     return attachProjectorsAndStops(geom, geo, norm, {
       scale: readScale,
       isDynamic: true,
@@ -4972,7 +5049,7 @@ const AtlasTimelineLayout = ((base) => {
         trees: [],
       };
       applySpotlightFlags(geom, geo, norm, filterInfo);
-      populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, null, { isRefitted: !!shouldTighten });
       return attachProjectorsAndStops(geom, geo, norm, { scale: xScale, isDynamic: true, dynKey, isRefitted: !!shouldTighten, elidedEraCount: yTight?.elidedEraCount || 0, actorLabels: filterInfo.actorLabels });
     }
 
@@ -5116,7 +5193,7 @@ const AtlasTimelineLayout = ((base) => {
         trees: [],
       };
       applySpotlightFlags(geom, geo, norm, filterInfo);
-      populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, null, { isRefitted: true });
       return attachProjectorsAndStops(geom, geo, norm, { scale: storyX, isDynamic: true, dynKey, isRefitted: true, prunedTrackCount, elidedEraCount: sTight?.elidedEraCount || 0, actorLabels: filterInfo.actorLabels });
     }
 
@@ -5252,7 +5329,7 @@ const AtlasTimelineLayout = ((base) => {
       trees: [],
     };
     applySpotlightFlags(geom, geo, norm, filterInfo);
-    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, null, { isRefitted: true });
     return attachProjectorsAndStops(geom, geo, norm, { scale: readX, isDynamic: true, dynKey, isRefitted: true, prunedTrackCount, actorLabels: filterInfo.actorLabels });
   }
 
@@ -5375,6 +5452,7 @@ const AtlasTimelineLayout = ((base) => {
       const spansByTrack = new Map(tracks.map((t) => [t.id, []]));
       for (let i = 0; i < (geo.spans || []).length; i++) {
         const s = geo.spans[i];
+        if (norm.activeBooks?.length && s.books?.length && !s.books.some((b) => norm.activeBooks.includes(b))) continue;
         const tr = trackById.get(s.track);
         if (!tr) continue;
         const sc = tr._axisTag === "A" ? scaleA : scaleB;
@@ -5401,13 +5479,25 @@ const AtlasTimelineLayout = ((base) => {
         for (const s of spList) obstacles.push(s._box);
       }
 
+      const segXBounds = (x, brs) => {
+        let lo = PLOT_LEFT + 4, hi = PLOT_RIGHT - 4;
+        for (const br of brs || []) {
+          if (br.x === undefined) continue;
+          const bx0 = br.x0 ?? br.x - 8, bx1 = br.x1 ?? br.x + 8;
+          if (bx1 <= x + 1) lo = Math.max(lo, bx1 + 2);
+          else if (bx0 >= x - 1) hi = Math.min(hi, bx0 - 2);
+        }
+        return hi - lo >= 44 ? [lo, hi] : [PLOT_LEFT + 4, PLOT_RIGHT - 4];
+      };
       const events = activeEvs.map((ev, idx) => {
         const tr = trackById.get(ev.track) || tracks[0];
         const sc = tr?._axisTag === "A" ? scaleA : scaleB;
         const x = ev.t !== undefined && sc ? sc.project(ev.t, ev.segment) : PLOT_LEFT + 40;
         const y = tr ? tr._spineY : 200;
-        const tEnv = tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : [PLOT_LEFT + 4, aRulerY + 12, PLOT_RIGHT - 4, 922];
-        return { ...ev, _idx: idx, at: [round(x), round(y)], _trackObj: tr, _labelEnv: tEnv, _trackEnv: tEnv };
+        const [xLo, xHi] = segXBounds(x, sc?.breaks);
+        const tEnv = tr ? [xLo, tr.yTop + 2, xHi, tr.yBottom - 2] : [xLo, aRulerY + 12, xHi, 922];
+        const fullEnv = tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : [PLOT_LEFT + 4, aRulerY + 12, PLOT_RIGHT - 4, 922];
+        return { ...ev, _idx: idx, at: [round(x), round(y)], _trackObj: tr, _labelEnv: tEnv, _trackEnv: fullEnv };
       });
       const eventById = new Map(events.map((e) => [e.id, e]));
 
@@ -5509,7 +5599,7 @@ const AtlasTimelineLayout = ((base) => {
         trees: [],
       };
       applySpotlightFlags(geom, geo, norm, filterInfo);
-      populateSoftObstaclesAndPlaceLabels(geom, obstacles, [PLOT_LEFT + 4, aRulerY + 12, PLOT_RIGHT - 4, 922]);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, [PLOT_LEFT + 4, aRulerY + 12, PLOT_RIGHT - 4, 922], null, { isRefitted: !!shouldTighten });
       return attachProjectorsAndStops(geom, geo, norm, { scale: scaleB, dilationMap: dynDilMap, isDynamic: true, dynKey, isRefitted: !!shouldTighten, actorLabels: filterInfo.actorLabels });
     }
 
@@ -5621,12 +5711,24 @@ const AtlasTimelineLayout = ((base) => {
     }
 
     const evByTrack = new Map(tracks.map((t) => [t.id, []]));
+    const strSegXBounds = (x, brs) => {
+      let lo = PLOT_LEFT + 4, hi = PLOT_RIGHT - 4;
+      for (const br of brs || []) {
+        if (br.x === undefined) continue;
+        const bx0 = br.x0 ?? br.x - 8, bx1 = br.x1 ?? br.x + 8;
+        if (bx1 <= x + 1) lo = Math.max(lo, bx1 + 2);
+        else if (bx0 >= x - 1) hi = Math.min(hi, bx0 - 2);
+      }
+      return hi - lo >= 44 ? [lo, hi] : [PLOT_LEFT + 4, PLOT_RIGHT - 4];
+    };
     const events = activeEvs.map((ev, idx) => {
       const tr = trackById.get(ev.track) || tracks[0];
       const x = projectEvX(ev);
       const y = tr ? tr._spineY : 400;
-      const tEnv = tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : plotBounds;
-      const item = { ...ev, _idx: idx, at: [round(x), round(y)], _trackObj: tr, _labelEnv: tEnv, _trackEnv: tEnv };
+      const [xLo, xHi] = strSegXBounds(x, masterScale?.breaks);
+      const tEnv = tr ? [xLo, tr.yTop + 2, xHi, tr.yBottom - 2] : [xLo, plotBounds[1], xHi, plotBounds[3]];
+      const fullEnv = tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : plotBounds;
+      const item = { ...ev, _idx: idx, at: [round(x), round(y)], _trackObj: tr, _labelEnv: tEnv, _trackEnv: fullEnv };
       if (tr) evByTrack.get(tr.id).push(item);
       return item;
     });
@@ -5760,7 +5862,7 @@ const AtlasTimelineLayout = ((base) => {
       trees: [],
     };
     applySpotlightFlags(geom, geo, norm, filterInfo);
-    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, null, { isRefitted: true });
     return attachProjectorsAndStops(geom, geo, norm, {
       scale: masterScale,
       scaleA: baseScaleA,
@@ -6058,7 +6160,7 @@ const AtlasTimelineLayout = ((base) => {
         trees: [],
       };
       applySpotlightFlags(geom, geo, norm, filterInfo);
-      populateSoftObstaclesAndPlaceLabels(geom, obstacles, [20, 76, 1380, 924]);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, [20, 76, 1380, 924], null, { isRefitted: true });
       return attachProjectorsAndStops(geom, geo, norm, { isDynamic: true, dynKey, isRefitted: true, actorLabels: filterInfo.actorLabels });
     }
 
@@ -6223,7 +6325,7 @@ const AtlasTimelineLayout = ((base) => {
         trees: [],
       };
       applySpotlightFlags(geom, geo, norm, filterInfo);
-      populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+      populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, null, { isRefitted: true });
       return attachProjectorsAndStops(geom, geo, norm, { scale: uScale, isDynamic: true, dynKey, isRefitted: true, prunedTrackCount, actorLabels: filterInfo.actorLabels });
     }
 
@@ -6401,7 +6503,7 @@ const AtlasTimelineLayout = ((base) => {
       trees: [],
     };
     applySpotlightFlags(geom, geo, norm, filterInfo);
-    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, null, { isRefitted: win.isZoomed || norm.fitAxes });
     return attachProjectorsAndStops(geom, geo, norm, { isDynamic: true, dynKey, isRefitted: win.isZoomed || norm.fitAxes, prunedTrackCount, domain: [win.winT0, win.winT1], actorLabels: filterInfo.actorLabels });
   }
 
@@ -6777,7 +6879,7 @@ const AtlasTimelineLayout = ((base) => {
       trees: [],
     };
     applySpotlightFlags(geom, geo, norm, filterInfo);
-    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds);
+    populateSoftObstaclesAndPlaceLabels(geom, obstacles, plotBounds, null, { isRefitted: shouldTighten || isCausalLoop });
     return attachProjectorsAndStops(geom, geo, norm, {
       scale: activeScale,
       isDynamic: true,
@@ -7080,6 +7182,16 @@ const AtlasTimelineLayout = ((base) => {
         for (const s of spList) obstacles.push(s._box);
       }
 
+      const staticSegXBounds = (x, brs) => {
+        let lo = PLOT_LEFT + 4, hi = PLOT_RIGHT - 4;
+        for (const br of brs || []) {
+          if (br.x === undefined) continue;
+          const bx0 = br.x0 ?? br.x - 8, bx1 = br.x1 ?? br.x + 8;
+          if (bx1 <= x + 1) lo = Math.max(lo, bx1 + 2);
+          else if (bx0 >= x - 1) hi = Math.min(hi, bx0 - 2);
+        }
+        return hi - lo >= 44 ? [lo, hi] : [PLOT_LEFT + 4, PLOT_RIGHT - 4];
+      };
       events = (geo.events || []).map((ev, idx) => {
         const tr = trackById.get(ev.track) || tracks[0];
         const sc = tr?._axisTag === "A" ? scaleA : scaleB;
@@ -7087,7 +7199,9 @@ const AtlasTimelineLayout = ((base) => {
         const y = tr ? tr._spineY : ev.at?.[1] ?? 200;
         const xRange = ev.tRange && sc ? [sc.project(ev.tRange[0], ev.segment), sc.project(ev.tRange[1], ev.segment)] : null;
         const xAlt = ev.tAlt !== undefined && sc ? sc.project(ev.tAlt, ev.segment) : null;
-        const tEnv = tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : plotBounds;
+        const [xLo, xHi] = staticSegXBounds(x, sc?.breaks);
+        const tEnv = tr ? [xLo, tr.yTop + 2, xHi, tr.yBottom - 2] : [xLo, plotBounds[1], xHi, plotBounds[3]];
+        const fullEnv = tr ? [PLOT_LEFT + 4, tr.yTop + 2, PLOT_RIGHT - 4, tr.yBottom - 2] : plotBounds;
         return {
           ...ev,
           _idx: idx,
@@ -7096,7 +7210,7 @@ const AtlasTimelineLayout = ((base) => {
           _xAlt: xAlt,
           _trackObj: tr,
           _labelEnv: tEnv,
-          _trackEnv: tEnv,
+          _trackEnv: fullEnv,
         };
       });
 

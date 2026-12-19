@@ -407,13 +407,6 @@ const AtlasTimeline = ((base, layout) => {
         } else {
           wSvg += path(cw.d, `fill="none" stroke="${col}" stroke-width="1.65" stroke-dasharray="5 3" opacity=".82"`);
         }
-        if (cw.ratioLabel && cw.labelAt) {
-          const rw = round(layout.measureText(cw.ratioLabel, 7.6, { bold: true }) + 12);
-          const [lx, ly] = cw.labelAt;
-          wSvg +=
-            rect(round(lx - rw / 2), round(ly - 8), rw, 16, `rx="4" fill="${c.track}" fill-opacity=".95" stroke="${col}" stroke-width=".9"`) +
-            text(cw.ratioLabel, lx, round(ly + 2.8), 7.6, `fill="${c.pen}" font-weight="700"`);
-        }
       }
       out += group("", wSvg);
     }
@@ -704,7 +697,7 @@ const AtlasTimeline = ((base, layout) => {
       let hwSvg = "";
       const hwLinks = [...geom.links].filter((l) => !!l._highway).sort((a, b) => (b._busLane ?? -1) - (a._busLane ?? -1));
       for (const l of hwLinks) {
-        if ((l.minZoom ?? 1) > zoomRatio) continue;
+        if ((l._effMinZoom ?? l.minZoom ?? 1) > zoomRatio) continue;
         const dim = itemDimmed("link", l, activeBooks, geom);
         const meta = LINK_META[l.kind] || LINK_META.causal;
         const col = linkColor(c, l.kind);
@@ -890,7 +883,7 @@ const AtlasTimeline = ((base, layout) => {
       // Render longest bus lanes first so inner risers show crisp crossing halos
       const ordered = [...geom.links].sort((a, b) => (b._busLane ?? -1) - (a._busLane ?? -1));
       for (const l of ordered) {
-        if ((l.minZoom ?? 1) > zoomRatio) continue;
+        if ((l._effMinZoom ?? l.minZoom ?? 1) > zoomRatio) continue;
         const dim = itemDimmed("link", l, activeBooks, geom);
         const meta = LINK_META[l.kind] || LINK_META.causal;
         const col = linkColor(c, l.kind);
@@ -944,13 +937,38 @@ const AtlasTimeline = ((base, layout) => {
       out += group("", psSvg);
     }
 
+    // 6.6 Warp correspondence ratio pills (drawn above links so cross-axis arcs pass beneath labels)
+    if (geom.warpMeta?.mode === "dilation" && (geom.correspondences || []).some((cw) => cw.ratioLabel && cw.labelAt)) {
+      let rpSvg = "";
+      for (const cw of geom.correspondences || []) {
+        if (!cw.ratioLabel || !cw.labelAt) continue;
+        const col = cw.kind === "portal" ? c.worldHop || c.accent : c.jump || c.trim;
+        const rw = round(layout.measureText(cw.ratioLabel, 7.6, { bold: true }) + 12);
+        const [lx, ly] = cw.labelAt;
+        rpSvg +=
+          rect(round(lx - rw / 2), round(ly - 8), rw, 16, `rx="4" fill="${c.track}" fill-opacity=".96" stroke="${col}" stroke-width=".9"`) +
+          text(cw.ratioLabel, lx, round(ly + 2.8), 7.6, `fill="${c.pen}" font-weight="700"`);
+      }
+      out += group("", rpSvg);
+    }
+
     // 7. Milestone Events + Crossing-Free Bekos Leader Stems + 2-Line Collision-Free Titles (Zero "…")
     if (showEvents && geom.events.length) {
       let evSvg = "";
       const hlCol = c.dark ? "#ffca64" : "#d98218";
       for (const ev of geom.events) {
-        if ((ev.minZoom ?? 1) > zoomRatio) continue;
+        const effMinZ = ev._effMinZoom ?? ev.minZoom ?? 1;
         const dim = itemDimmed("event", ev, activeBooks, geom);
+        if (effMinZ > zoomRatio) {
+          if (inColumn(ev.at[0])) {
+            const pCol = eventColor(c, ev.kind);
+            const pOp = dim ? 0.16 : 0.72;
+            let pip = circle(ev.at[0], ev.at[1], 2.4, `fill="${c.paper}" stroke="${pCol}" stroke-width="1.1" opacity="${pOp}"`);
+            if (ev._focus) pip = circle(ev.at[0], ev.at[1], 5.9, `fill="none" stroke="${hlCol}" stroke-width="1.7" opacity=".92"`) + pip;
+            evSvg += pip;
+          }
+          continue;
+        }
         if (!inColumn(ev.at[0])) {
           // A link can continue through the margin of an adjacent column.
           // Retain its anchor without a clipped or displaced neighbouring label.

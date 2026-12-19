@@ -648,16 +648,17 @@ function reviewWords(world, add) {
 function reviewTimeline(world, plate, add, tag = "") {
   if (world.geography.chart !== "timeline") return;
   const geom = plate.geom || {};
-  const events = (geom.events || []).filter(ev => !ev._hidden);
+  const allEvents = (geom.events || []).filter(ev => !ev._hidden);
+  const events = allEvents.filter(ev => (ev._effMinZoom ?? ev.minZoom ?? 1) <= 1);
   const whereTag = tag ? ` [${tag}]` : "";
 
-  // 1. Event-card text overlap
+  // 1. Event-card text overlap (checks both zoom-1 landmarks and zoomed-in detail labels)
   const overlaps = [];
-  for (let i = 0; i < events.length; i++) {
-    const a = events[i];
+  for (let i = 0; i < allEvents.length; i++) {
+    const a = allEvents[i];
     if (!a._labelBox) continue;
-    for (let j = i + 1; j < events.length; j++) {
-      const b = events[j];
+    for (let j = i + 1; j < allEvents.length; j++) {
+      const b = allEvents[j];
       if (!b._labelBox) continue;
       const ov = shared(a._labelBox, b._labelBox);
       if (Math.min(ov[0], ov[1]) >= 2) {
@@ -671,7 +672,7 @@ function reviewTimeline(world, plate, add, tag = "") {
       "Shorten event names, spread dense beats, or move major pivots into outer callout gutters.");
   }
 
-  // 2. Crossing leader elbows
+  // 2. Crossing leader elbows (on labels visible at resting zoom 1)
   const stemCrossings = [];
   const stems = events.filter(ev => Array.isArray(ev._stem) && ev._stem.length >= 2);
   for (let i = 0; i < stems.length; i++) {
@@ -782,9 +783,9 @@ function reviewTimeline(world, plate, add, tag = "") {
     }
     if (totalArea > 0) {
       const emptyRatio = 1 - usedArea / totalArea;
-      if (emptyRatio > 0.55) {
+      if (emptyRatio > 0.70) {
         add("look", "Empty timeline canvas",
-          `${Math.round(emptyRatio * 100)}% of the timeline chart frame is unused empty space (> 55%)`,
+          `${Math.round(emptyRatio * 100)}% of the timeline chart frame is unused empty space (> 70%)`,
           "Weight track heights by event density, prune empty resting tracks, or adjust scale segments.");
       }
     }

@@ -597,22 +597,6 @@
             ctx.setLineDash([]);
           }
         }
-        if (cw.ratioLabel && cw.labelAt) {
-          ctx.font = `700 7.6px ${c.font.face}`;
-          if (hasLS) ctx.letterSpacing = "0px";
-          const rw = Math.ceil(ctx.measureText(cw.ratioLabel).width + 12);
-          const [lx, ly] = cw.labelAt;
-          roundRectPath(ctx, lx - rw / 2, ly - 8, rw, 16, 4);
-          ctx.fillStyle = c.track;
-          ctx.globalAlpha = 0.95;
-          ctx.fill();
-          ctx.strokeStyle = col;
-          ctx.lineWidth = 0.9;
-          ctx.stroke();
-          ctx.fillStyle = c.pen;
-          ctx.textAlign = "center";
-          ctx.fillText(cw.ratioLabel, lx, ly + 2.8);
-        }
       }
       ctx.restore();
     }
@@ -1269,7 +1253,7 @@
     if (showLinks && geom.channels && geom.links.length) {
       const hwLinks = [...geom.links].filter((l) => !!l._highway).sort((a, b) => (b._busLane ?? -1) - (a._busLane ?? -1));
       for (const l of hwLinks) {
-        if ((l.minZoom ?? 1) > zoomRatio) continue;
+        if ((l._effMinZoom ?? l.minZoom ?? 1) > zoomRatio) continue;
         const dim = isDim("link", l);
         const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
         const col = timelineMod.linkColor(c, l.kind);
@@ -1502,7 +1486,7 @@
     if (showLinks && geom.links.length) {
       const ordered = [...geom.links].sort((a, b) => (b._busLane ?? -1) - (a._busLane ?? -1));
       for (const l of ordered) {
-        if ((l.minZoom ?? 1) > zoomRatio) continue;
+        if ((l._effMinZoom ?? l.minZoom ?? 1) > zoomRatio) continue;
         const dim = isDim("link", l);
         const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
         const col = timelineMod.linkColor(c, l.kind);
@@ -1606,11 +1590,60 @@
       ctx.restore();
     }
 
-    // 7. Milestone Events
+    // 6.6 Warp correspondence ratio pills (drawn above links so cross-axis arcs pass beneath labels)
+    if (geom.warpMeta?.mode === "dilation" && (geom.correspondences || []).some((cw) => cw.ratioLabel && cw.labelAt)) {
+      ctx.save();
+      for (const cw of geom.correspondences || []) {
+        if (!cw.ratioLabel || !cw.labelAt) continue;
+        const col = cw.kind === "portal" ? c.worldHop || c.accent : c.jump || c.trim;
+        ctx.font = `700 7.6px ${c.font.face}`;
+        if (hasLS) ctx.letterSpacing = "0px";
+        const rw = Math.ceil(ctx.measureText(cw.ratioLabel).width + 12);
+        const [lx, ly] = cw.labelAt;
+        roundRectPath(ctx, lx - rw / 2, ly - 8, rw, 16, 4);
+        ctx.fillStyle = c.track;
+        ctx.globalAlpha = 0.96;
+        ctx.fill();
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 0.9;
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+        ctx.fillStyle = c.pen;
+        ctx.textAlign = "center";
+        ctx.fillText(cw.ratioLabel, lx, ly + 2.8);
+      }
+      ctx.restore();
+    }
+
+    // 7. Milestone Events (quiet clickable pips for detail tiers when zoomed out)
     if (showEvents && geom.events.length) {
+      const hlCol = c.dark ? "#ffca64" : "#d98218";
       for (const ev of geom.events) {
-        if ((ev.minZoom ?? 1) > zoomRatio) continue;
-        drawEventFull(ctx, c, ev, hasLS, isDim("event", ev) ? 0.2 : 1);
+        const effMinZ = ev._effMinZoom ?? ev.minZoom ?? 1;
+        const dim = isDim("event", ev);
+        if (effMinZ > zoomRatio) {
+          const pCol = timelineMod.eventColor(c, ev.kind);
+          ctx.save();
+          if (ev._focus) {
+            ctx.beginPath();
+            ctx.arc(ev.at[0], ev.at[1], 5.9, 0, Math.PI * 2);
+            ctx.strokeStyle = hlCol;
+            ctx.lineWidth = 1.7;
+            ctx.globalAlpha = 0.92;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(ev.at[0], ev.at[1], 2.4, 0, Math.PI * 2);
+          ctx.globalAlpha = dim ? 0.16 : 0.72;
+          ctx.fillStyle = c.paper;
+          ctx.fill();
+          ctx.strokeStyle = pCol;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        drawEventFull(ctx, c, ev, hasLS, dim ? 0.2 : 1);
       }
     }
 
