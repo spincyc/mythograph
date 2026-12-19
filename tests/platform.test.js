@@ -1351,7 +1351,7 @@ test("Genealogy and timeline geometry across collections and companions", () => 
     assert.equal(sheets.filter(m => !m.companion).length, original, chart);
     return sheets.map(m => m.id).sort();
   };
-  const genDirs = dirs("genealogy", 27);
+  const genDirs = dirs("genealogy", 28);
   for (const d of genDirs) {
     const geo = JSON.parse(fs.readFileSync(path.join(dataDir, d, "geography.json"), "utf8"));
     const geom = AtlasGenealogy.prepare(geo);

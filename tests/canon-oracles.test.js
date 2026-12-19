@@ -56,7 +56,6 @@ function expectedProjection(sheet, original) {
     "sorcerers-house-testimony": 63, // Added Madame Orizia, five transmission actions (sh-a10..sh-a14), and the strip-siege proposition.
     "dracula-testimony": 68, "name-of-the-rose-testimony": 77,
     "dying-earth-ledger": 26, "iliad-ledger": 23, "moby-dick-ledger": 22,
-    "pirate-freedom-forks": 40, // Port Royal Burt-offer branch and Urth #5248 Lesage branch add four targets.
   };
   // Ordinal steps no longer occupy the measured-stay summary. The ninth
   // arrival card now fits in each of the five projections.
@@ -763,7 +762,7 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       const meeting = byId(geography("pirate-freedom-timeline").events, "pf-ignacio-guards");
       assert.equal(meeting.axisLabel, "Veracruz");
       assert.ok(gazetteer.settlements[meeting.axisLabel]);
-      assert.deepEqual([chris.stops[21], ignacio.stops.at(-1)], [meeting.axisLabel, meeting.axisLabel]);
+      assert.deepEqual([chris.stops[26], ignacio.stops.at(-1)], [meeting.axisLabel, meeting.axisLabel]);
       continue;
     }
     if (r.id === "inherent-vice.must_be_co_located.1") {

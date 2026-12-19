@@ -539,6 +539,6 @@ Brother Ignacio’s route puts Hispaniola between Havana and Veracruz. That stop
 
 **Try it** · Switching off the suspect comparison removes Ignacio’s Hispaniola link while retaining both encounters and Valentin’s death.
 
-**Encounters and relationships** · In chapter 1, stealing a roast chicken in Havana reminds Chris of herding pigs with Ignacio and carrying eggs to the monastery cook. Pair the market stall and the monastery kitchen to show how food reaches people. The memory establishes no trade route between them. [Macmillan · Gene Wolfe’s chapter 1 excerpt, Havana market and monastery recollection](https://us.macmillan.com/books/9781429925228/piratefreedom/)
+**Encounters and relationships** · In chapter 1, stealing a roast chicken in Havana reminds Chris of herding pigs with Ignacio and carrying eggs to the monastery cook. Pair the market stall and the monastery kitchen to show how food reaches people. The memory establishes no trade route between them. [Gene Wolfe, Pirate Freedom (Tor, 2007), ch. 1, p. 17, Havana casino and monastery](https://books.google.com/books?id=H9XILwIl01EC&pg=PA17&vq=casino)
 
 [All reviews](README.md) · [By title](by-source.md)

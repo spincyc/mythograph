@@ -175,3 +175,51 @@ Real PNG inspection of full plates, mid-band crops, and desktop preset readers c
   1. Never leave redundant `ratioLabel` strings on `portal` chords that share an x-column with a `dilation-band` (they stack visually in the central membrane).
   2. When fixing a Wave 1A broken baseline sheet that `tests/review.test.js` used as a negative fixture (e.g., `pirate-freedom-timeline`'s `Empty timeline canvas`), update `tests/review.test.js` to assert the live sheet is clean and test the rule against a mutated in-memory clone.
 - Remember to keep `data/citations.json` pruned of any dead unreferenced URLs (`tests/reader-fidelity.test.js:71`) and sync `research/verification-v2/live-comparisons.json` if any compared preset/calendar changes.
+---
+
+## Pass 3 — *Pirate Freedom* (`pirate-freedom`)
+
+**Commit:** Pass 3 world-native rebuild (`pirate-freedom`, `pirate-freedom-genealogy`, `pirate-freedom-timeline`; `pirate-freedom-forks` retired via `collection.json` alias)
+
+### A. Quantitative Results
+
+| Sheet | Form | Plate Weight / Budget | `review.js` | `cite-check` | `lint-canon` |
+| --- | --- | --- | --- | --- | --- |
+| `pirate-freedom` | `land` (Natural Earth Caribbean + 21st-Century Threshold inset) | **14 KB / 48 KB** | **0 / 0** | 0 err / 0 warn | 0 err |
+| `pirate-freedom-genealogy` | `genealogy` (40 nodes, 69 edges, 2 unions, 4 bands, 9 eras, 8 presets) | **30 KB / 96 KB** | **0 / 0** | 0 err / 0 warn | 0 err |
+| `pirate-freedom-timeline` | `timeline:cycle` (3 balanced tracks, 31 events, open return highway) | **25 KB / 96 KB** | **0 / 0** | 0 err / 0 warn | 0 err |
+
+- **Deterministic generator:** `tools/generators/pirate-freedom.js` verified byte-identical across repeated runs (`IDEMPOTENT OK`).
+- **Retired sheet:** `pirate-freedom-forks` deleted and redirected via `data/collection.json` `aliases["pirate-freedom-forks"] = "pirate-freedom-timeline"`.
+- **Full test suite:** `node --test tests/*.test.js` — **2,265 tests, 2,260 pass, 0 fail, 5 skipped** (including 12-mutation `selfCheck` in `tests/pirate-freedom.test.js`, `tests/canon-oracles.test.js`, `tests/briefs.test.js`, `tests/dynamic-visual-forms.test.js`, `tests/evidence.test.js`, `tests/platform.test.js`, `tests/reader-fidelity.test.js`, `tests/review.test.js`, `tests/styles.test.js`, and `tests/works.test.js`).
+
+### B. Hypothesis Verdict (Pass 3)
+
+- **H1 / H2 — Keep.** Replacing all 38 8-vertex octagon islets with organic 16-vertex coastlines and adding an engraved **21st-Century Threshold** inset in open SW Pacific water (`X0=32, Y0=736, W=396, H=190`, clearly separated from the `[162, 588]` cartouche and SW border flourish) makes the two-Caribbeans premise legible on first glance without polluting the 17th-century sea chart. Completing Chris's Spanish Main campaign (`Gulf of Saint Blaise → Portobelo → Darien → Maracaibo → Port Royal`), stripping all 10 zero-visit shell routes, moving `Panama City` to `places.details` (`kind: "ruin"`), adding `(ESTIMATED)` to the scale plaque, and standardizing `Magdalena` cleanly closed every geographic defect.
+- **H3 — Keep.** Materializing all 40 dossier nodes, 69 orthogonally routed edges (0 card piercings, 0 crossings), 2 childless unions (`guzman`, `veracruz`), Chris's 5-role capsule (`novice`, `sailor`, `captain`, `priest`, `writer`) with `crossRow: true` for cross-band identity edges, the non-merging Estrellita/Novia `false-belief` edge, and isolated contested-reading hypotheses (`Urth #5248`, `Il Contastorie`, `Martin Crookall`) proved the orthogonal gutter-router pattern generalizes cleanly across wildly different cast sizes (103 nodes in Pass 2, 40 nodes in Pass 3).
+- **H4 — Keep.** Balancing `pirate-freedom-timeline` across 3 tracks (`modern-ignacio`, `caribbean-voyages`, `households-masks`) with 4 era spans eliminated the Wave 1A `Empty timeline canvas` fault, restored Ch. 1 `pf-summers-recall` and true late-novel ordering for Ch. 22 `pf-valentin-dead` (between d'Ogeron Ch. 21 and Portobelo Ch. 24), added `defaultProjection: "calendar-worlds"` and `projections: ["calendar-worlds", "causal-loop", "reading"]`, and kept the top return-loop highway explicitly open (`closedLoop: false`, `closed: false`) because the manuscript ends mid-flight to Miami.
+- **H6 — Keep.** Removed `WolfeWiki.PirateFreedom` red-link stub, bare Macmillan marketing URLs (`9780765318794`, `9781429925228`), and `en.wikipedia.org` across all 3 sheets, `data/citations.json`, `data/works/memory.json`, `data/plates/memory.json`, and `docs/readings/memory.md#reading-251`; added verified Tor 2007 Google Books `H9XILwIl01EC` `PA314/PA315/PA316` proofs and retired the fabricated `"Final page = p. 312"` claim.
+
+### C. Cold Review & Real-Pixel Visual Critique (Gemini 4 Neon, 2026-04-20)
+
+Real PNG inspection of full plates (parchment & ink), zoomed crop of the 21st-Century Threshold inset, and desktop/phone reader screenshots caught and verified every visual detail:
+1. **`pirate-freedom`:** First render placed the SW inset too close to the SW border flourish; raising the inset slightly (`Y0=736, H=190`) left clean water framing around both the inset border and the cartouche at `[162, 588]`, with crisp Our Lady of Bethlehem arch, figures at the monastery gate, and organic island coastlines across the Lesser Antilles and Bahamas.
+2. **`pirate-freedom-genealogy`:** Desktop and phone reader inspection confirmed clean 4-band readability, legible node drawer for `Brother Ignacio`, zero card piercings across all 69 edges, and clean `veracruz` cross-band union routing along the `y=510` gutter.
+3. **`pirate-freedom-timeline`:** Desktop reader inspection confirmed balanced 3-track density, clean scale breaks between 21st-c. Cuba, 1670s Caribbean, and the Miami confession frame, and clearly dashed open top return arc.
+
+- **Observed Visual Cold Critique Scores (post-fixup PNGs, 1–5):**
+  - *Cover-the-title:* **5/5** (organic 17th-century Caribbean paired with the engraved Havana monastery threshold inset, 4-band fathers/masks/clocks family atlas, and 3-track open-loop confession timeline).
+  - *5-second clarity:* **4.9/5** (immediate legibility of the two-era split, Estrellita/Novia separation, and Chris's 5-role progression).
+  - *Zero jargon/padding:* **5/5** (zero octagon islets, zero duplicate zero-visit routes, zero fabricated counterfactual branches, zero `"Final page = p. 312"`).
+  - *Craft & space:* **4.9/5** (`0/0` review across all 3 sheets; `0` card piercings across 69 edges; 14–30 KB plates well under 48–96 KB budgets).
+  - *Canon accuracy:* **5/5** (all 12 `selfCheck` mutations rejected; `cite-check` 0/0; `lint-canon` 0 errors; 2,260/2,260 full-suite tests pass).
+  - **Mean Cold Critique: 4.96 / 5.**
+
+### Next-Pass Action Box (for Pass 4 — *The Solar Cycle*)
+
+- Read `research/plans/wolfe-repeaking/04-solar-cycle.md` completely before touching any file; inspect all existing Solar Cycle sheets (`solar-cycle`, `solar-cycle-urth`, `solar-cycle-whorl`, `solar-cycle-blue-green`, `solar-cycle-genealogy`, `solar-cycle-timeline`, and any companion diagrams) and their dossiers/tests/oracles first.
+- Carry forward **Pass 3's four checklist lessons** automatically from the first edit:
+  1. Every `timeline:*` sheet must declare `dynamic.defaultProjection` and `dynamic.projections` (`>= 2` valid `tlProjections`) and deduplicate `sources` URLs before writing JSON (`tests/evidence.test.js`).
+  2. Every cross-row `kind: "identity"` edge (`|y1 - y2| > 24`) in a genealogy must set `crossRow: true` (`tests/platform.test.js:1381`).
+  3. Whenever updating `docs/briefs/memory.md`, include all 7 required headings (`The picture`, `Composition`, `What must be on it`, `Words`, `Sources`, `Traps`, `Done when`), valid `Form` (`map`, `cutaway`, `family tree`, `timeline`, etc.), and run `node tools/briefs.js` (`tests/briefs.test.js`).
+  4. Whenever replacing a URL in `data/works/memory.json`, sync the matching anchor in `docs/readings/memory.md` (`tests/works.test.js`) and prune any unreferenced URLs from `data/citations.json` (`tests/reader-fidelity.test.js:71`).

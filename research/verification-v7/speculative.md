@@ -492,7 +492,7 @@ The synopsis places Burt in Veracruz before the capture of the returning ship. T
 - [Science Fiction and Fantasy World, posts on the slave ship and Chris’s choices](https://www.sffworld.com/forum/threads/gene-wolfe.3126/page-8) · community
 - [Gene Wolfe, Pirate Freedom, p. 66, Chris weighs the captives’ fate (Google Books preview)](https://books.google.com/books?id=H9XILwIl01EC&pg=PA66&vq=slaves) · text
 
-**Atlas edits** · [pirate-freedom-forks/geography.json](../../data/pirate-freedom-forks/geography.json) · [pirate-freedom-timeline/geography.json](../../data/pirate-freedom-timeline/geography.json) · [pirate-freedom/pirate-freedom.json](../../data/pirate-freedom/pirate-freedom.json)
+**Atlas edits** · [pirate-freedom-genealogy/geography.json](../../data/pirate-freedom-genealogy/geography.json) · [pirate-freedom-timeline/geography.json](../../data/pirate-freedom-timeline/geography.json) · [pirate-freedom/pirate-freedom.json](../../data/pirate-freedom/pirate-freedom.json)
 
 <a id="pirate-freedom-3"></a>
 ### 3. The galley and the woman in hiding

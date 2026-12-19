@@ -147,8 +147,13 @@ test("focal compositions allow intentional negative space without triggering Bar
 test("review audits timeline empty canvas, leader crossings, scale-break collisions, dynamic presets, and ink mode", () => {
   const [pfTl, wkTl, scTl] = compile({ ids: ["pirate-freedom-timeline", "wizard-knight-timeline", "solar-cycle-timeline"] }).worlds;
   const pfFindings = review(pfTl);
-  assert.ok(pfFindings.some(f => f.kind === "Empty timeline canvas"), "flags empty resting canvas on Wave 1A pirate-freedom-timeline");
-  assert.ok(!pfFindings.some(f => f.kind === "Broken ink plate" || f.kind === "Broken dynamic preset"));
+  assert.deepEqual(pfFindings, [], "remediated pirate-freedom-timeline has zero review findings");
+  const sparsePf = structuredClone(pfTl);
+  sparsePf.geography.spans = [];
+  sparsePf.geography.tracks = [sparsePf.geography.tracks[0]];
+  sparsePf.geography.events = sparsePf.geography.events.slice(0, 4).map(e => ({ ...e, track: sparsePf.geography.tracks[0].id }));
+  sparsePf.geography.links = [];
+  assert.ok(review(sparsePf).some(f => f.kind === "Empty timeline canvas"), "flags empty resting canvas on sparse timeline");
   const wkFindings = review(wkTl);
   assert.deepEqual(wkFindings, [], "remediated wizard-knight-timeline has zero review findings");
   const brokenBreak = structuredClone(wkTl);

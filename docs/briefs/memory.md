@@ -185,27 +185,108 @@ The blog reread carries at most three of the group’s secondary URLs; everythin
 
 **Works** `the-knight`, `the-wizard` · **Sheet** `wizard-knight-worlds` redrawn · **Form** cutaway · **Order** B · **Size** L
 
-### The shared ground
+### The picture
 
-*The Wizard Knight* is two volumes — *The Knight* (69 chapters) and *The Wizard* (40 chapters) — cast as a long letter written by a boy from America named Able to his older brother Ben back at their Minnesota cabin. Every sheet of the group must agree on:
+*The Wizard Knight* is two volumes — *The Knight* (69 chapters) and *The Wizard* (40 chapters) — cast as a long letter written by a boy from America named Able to his older brother Ben back at their Minnesota cabin. The hero sheet `wizard-knight-worlds` shows the seven stacked realms as one organic vertical landscape: glacial Niflheim and root-clefts at the base, volcanic Muspel and dragon ridges above, Aelfrice’s root-hollows, Disiri’s green spring, Sea Aelf well, and submerged Glas beneath Mythgarthr’s slate-and-meadow horizon (with the Minnesota cabin on the left threshold and Dream’s pale mist on the right), rising through cloud-stair Skai (Valfather’s hall, Griffin flight, Alvit’s catch) and golden-cloud Kleos (Michael’s court, Parka’s presence) to Elysion’s quiet luminous crown.
 
-**Seven realms, uncalibrated.** Seven stacked worlds: Elysion, Kleos, Skai, Mythgarthr, Aelfrice, Muspel, and Niflheim. Mythgarthr sits in the middle with America and Dream beside it on the middle plane. Time runs differently between worlds, but the text never supplies a fixed conversion table: Skai compares roughly twenty years above to days for Beel’s embassy below (*The Wizard*, p. 27), Garsecg’s realm costs three years in Mythgarthr (*The Knight*, p. 205), and Muspel costs a year at the Mountain of Fire (*The Knight*, p. 231). Never label the stack with invented multipliers or Greco-Gothic architecture (“Elysion Basilica”, “Parka’s Loom”, “Sky-Aqueduct”, “Bifrost Sky-Bridge”).
+### Composition
 
-**Two Ables, two brothers, and a letter.** Able writes to Ben from Mythgarthr without confirmation that the letter ever arrives. In Mythgarthr he professes brotherhood with Bold Berthold, whose own lost brother was also named Able. Preserve both brothers (Ben and Berthold), both Ables, and the late disclosure of Mag’s parenthood (`queen` gate) and disputed abduction (Grengarm per Mag vs. Garsecg per commentary).
+Four coordinated sheets carry the two volumes without repeating one another:
 
-**Separate people, separate mountains.** Old Man Toug of Glennidam is not young Toug, Able’s companion at the Grotto of the Griffin and in the pursuit of Grengarm. Disira of Glennidam is not Queen Disiri of the Moss-Wood Aelf. Setr and Garsecg are one dragon whose identity is withheld until the `ascent` gate. Smiler is born of a dragon father and a human mother and changes sides at Ch. 38. The offshore island **Mountain of Fire** (Book 1, Ch. 29–31, Able and Pouk’s descent into Muspel) is distinct from inland **Burning Mountain** (Book 2, Ch. 36–37, Able and Escan’s march toward Greenflood).
+- **`wizard-knight-worlds` (`cutaway`).** Full-canvas vertical cross-section of the seven realms with dressed human figures at scale, organic ridge and cloud contours, zero flat tier boxes, and explicit uncalibrated-rate notes beside Skai, Garsecg’s hall, and Muspel.
+- **`wizard-knight-mythgarthr` (`map`).** Mainland Mythgarthr, Bluestone Island, the Isle of Glas, and the offshore Island Mountain of Fire — stripping the 15 unattested PRNG islets, zoom-invisible town blocks, compass rose, schematic scale bar, and erroneous “Osterland” city dot (Osterland is an eastern region label, not a town). Marks Mountain of Fire separately from inland Burning Mountain and breaks Able’s and Escan’s descent at Thortower before reopening at Kingsdoom.
+- **`wizard-knight-genealogy` (`family tree`, retiring `wizard-knight-cosmology` via alias).** Six bands (`brothers`, `village`, `crown`, `envoys`, `service`, `aelf`) across 103 nodes (all 102 dossier nodes plus Prince Smiler), 149 typed links, 6 household unions, 9 reading-gate eras (`letter` through `end`), and 7 presets (`names`, `homes`, `crown`, `embassy`, `service`, `powers`, `descent`), with zero card piercings and zero edge crossings.
+- **`wizard-knight-timeline` (`timeline`).** Dual-clock `timeline:warp` chart balancing Axis A (Other Worlds: Skai & Kleos, Earth & Dream, and Aelfrice & Muspel) against Axis B (Mythgarthr) so all three cross-world dilations (Garsecg 3 yrs, Muspel 1 yr, Skai ~20 yrs vs. days) plus Escan’s Aelfrice descent cross the central dilation membrane cleanly.
 
-**Thortower and the Aelfrice descent.** In *The Wizard* Ch. 35, Able and Lord Escan descend from Thortower into Aelfrice (not Niflheim) and emerge back into a war-changed Kingsdoom. On Mythgarthr’s surface, their route breaks at Thortower for the lower worlds and reopens at Kingsdoom before Burning Mountain.
+### What must be on it
 
-### The four sheets
+- Seven stacked realms (Elysion, Kleos, Skai, Mythgarthr, Aelfrice, Muspel, Niflheim), with America and Dream flanking Mythgarthr on the middle plane and zero invented architecture (“Elysion Basilica”, “Parka’s Loom”, “Sky-Aqueduct”, “Bifrost Sky-Bridge”).
+- Both brothers (Ben in Minnesota and Bold Berthold in Mythgarthr), both Ables (Able and Berthold’s lost brother), late disclosure of Mag’s parenthood (`queen` gate), disputed abduction of Mag (Grengarm per Mag vs. Garsecg per commentary), and Prince Smiler’s Ch. 38 allegiance shift.
+- Separate cards and places for Old Man Toug of Glennidam vs. young Toug, Disira of Glennidam vs. Queen Disiri of the Moss-Wood Aelf, Setr/Garsecg’s gated single-dragon identity (`ascent` gate), and offshore Island Mountain of Fire (Book 1, Ch. 29–31) vs. inland Burning Mountain (Book 2, Ch. 36–37).
+- Thortower opening into Aelfrice (Book 2, Ch. 35, not Niflheim), Ch. 7 `wk-disiri-gift` placed before Ch. 9 `wk-eterne-pledge`, Ch. 68 `wk-well-eterne` placed before Ch. 69 `wk-grengarm`, and separate Book 1 sea returns (*Western Trader* Ch. 28 and Muspel return Ch. 31 before Sheerwall).
 
-1. **`wizard-knight-worlds` (vertical cutaway elevation).** Seven organic stacked realms — glacial Niflheim and root-clefts at the base, volcanic Muspel and dragon ridges above, Aelfrice’s root-hollows, Disiri’s green spring, Sea Aelf well, and submerged Glas beneath Mythgarthr’s slate-and-meadow horizon (with the Minnesota cabin on the left threshold and Dream’s pale mist on the right), rising through cloud-stair Skai (Valfather’s hall, Griffin flight, Alvit’s catch) and golden-cloud Kleos (Michael’s court, Parka’s presence) to Elysion’s quiet luminous crown. Dressed figures at human scale, zero flat tier boxes, zero invented architecture, and explicit uncalibrated-rate notes.
-2. **`wizard-knight-mythgarthr` (clean land map).** Mainland Mythgarthr, Bluestone Island, the Isle of Glas, and the offshore Island Mountain of Fire — stripping the 15 unattested PRNG islets, all zoom-invisible town blocks, the compass rose, the schematic scale bar, and the erroneous “Osterland” city dot (Osterland is an eastern region label, not a town). Marks Mountain of Fire separately from inland Burning Mountain and breaks Able’s and Escan’s descent at Thortower before reopening at Kingsdoom.
-3. **`wizard-knight-genealogy` (retiring `wizard-knight-cosmology` via alias).** Materializes `research/companions-v3/lineages/wizard-knight-genealogy.json`: 103 nodes (all 102 dossier nodes plus Prince Smiler), 149 typed links, 6 household unions, 6 bands (`brothers`, `village`, `crown`, `envoys`, `service`, `aelf`), 9 reading-gate eras (`letter` through `end`), and 7 presets (`names`, `homes`, `crown`, `embassy`, `service`, `powers`, `descent`), plus Smiler’s Ch. 38 recruitment and allegiance shift in the notes and witnesses. Retires the redundant `wizard-knight-cosmology` astrolabe-and-table sheet via `collection.json` alias.
-4. **`wizard-knight-timeline` (`timeline:warp` dual-clock dilation chart).** Balances Axis A (Other Worlds: Skai & Kleos, Earth & Dream, and Aelfrice & Muspel) against Axis B (Mythgarthr) so all three cross-world dilations (Garsecg 3 yrs, Muspel 1 yr, Skai ~20 yrs vs. days) plus Escan’s Aelfrice descent cross the central dilation membrane. Fixes the two inverted sequences (Ch. 7 `wk-disiri-gift` before Ch. 9 `wk-eterne-pledge`; Ch. 68 `wk-well-eterne` before Ch. 69 `wk-grengarm`), separates the two Book 1 sea returns (*Western Trader* Ch. 28 and Muspel return Ch. 31 before Sheerwall), removes the U-turn portal on the Letter to Ben, relabels `wk-niflheim` honestly as Able and Escan’s Aelfrice descent, and clears all scale-break label collisions.
+### Words
 
-### Sources and traps
+- `wizard-knight-worlds`: “The Seven Worlds”, subtitle “The Wizard Knight — Gene Wolfe”, ledger note stating that time runs differently across realms without a fixed conversion table.
+- `wizard-knight-mythgarthr`: “Mythgarthr”, regional label “OSTERLAND” across the east, separate labels “Mountain of Fire” (offshore island) and “Burning Mountain” (inland ridge).
+- `wizard-knight-genealogy`: “The Knight’s Kin and Courts”, keeping Ben’s unconfirmed letter, Berthold’s lost brother Able, and Smiler’s dragon-father / human-mother parentage plain.
+- `wizard-knight-timeline`: “The Seven-World Dilation”, labeling `wk-niflheim` honestly as Able and Escan’s Aelfrice descent and keeping the Letter to Ben open without a U-turn arrow.
 
-- Cite the printed Tor Books editions (*The Knight*, 2004; *The Wizard*, 2004) chapter by chapter, the four page-locked Google Books proofs (`6smQ9023eZcC` pp. 205, 231, 527; `eqJNGDbj6fAC` p. 27), the Libris Romanian sample (`Cavalerul`), Yves Meynard’s Tor omnibus introduction excerpt (`secondary`), and the Macmillan Chapter 1 excerpt strictly for Chapter 1. Never cite bare Google Books catalog URLs, storefronts (`siriusfiction.com`), publisher product pages for late chapters, or >50% of non-primary URLs from one personal blog.
+### Sources
+
+| Source | Use it for |
+| --- | --- |
+| Gene Wolfe, *The Knight* (Tor Books, 2004), Ch. 1–69 | Book 1 plot, realms, lineages, and voyage sequence |
+| Gene Wolfe, *The Wizard* (Tor Books, 2004), Ch. 1–40 | Book 2 return, Skai embassy, Thortower descent, Burning Mountain, Smiler |
+| Google Books `6smQ9023eZcC` pp. 205, 231, 527 | Garsecg three-year cost, Muspel one-year cost, late-book proofs |
+| Google Books `eqJNGDbj6fAC` p. 27 | Beel’s embassy (~20 years in Skai to days in Mythgarthr) |
+| Libris Romanian sample (*Cavalerul*) & Macmillan Ch. 1 excerpt | Chapter 1 Minnesota cabin opening only |
+| Yves Meynard, Tor omnibus introduction excerpt (`secondary`) | Secondary critical framing |
+| `research/companions-v3/lineages/wizard-knight-genealogy.json` | 102-node dossier verified alongside Prince Smiler |
+
+### Traps
+
+- Never invent numerical time-dilation multipliers or Greco-Gothic architecture on the seven-world cutaway.
 - Never collapse Old Man Toug into young Toug, Disira into Queen Disiri, or Island Mountain of Fire into inland Burning Mountain.
-- Never invent numerical time-dilation multipliers or confirm delivery of the Letter to Ben.
+- Never route Thortower’s Ch. 35 descent into Niflheim instead of Aelfrice, or confirm delivery of the Letter to Ben.
+- Never cite bare Google Books catalog URLs, storefronts (`siriusfiction.com`), publisher product pages for late chapters, or more than 50% of non-primary URLs from one personal blog.
+
+### Done when
+
+- All four sheets (`wizard-knight-worlds`, `wizard-knight-mythgarthr`, `wizard-knight-genealogy`, `wizard-knight-timeline`) render cleanly in parchment and ink with zero `review.js` findings, zero card piercings, and zero scale-break label collisions.
+- `wizard-knight-cosmology` is retired via `data/collection.json` alias to `wizard-knight-genealogy`.
+- `node tools/cite-check.js --group wizard-knight`, `node tools/lint-canon.js`, `node tools/depth.js --check`, and `tests/wizard-knight.test.js` all pass with zero errors.
+
+---
+
+<a id="pirate-freedom"></a>
+## Pirate Freedom
+
+**Works** `pirate-freedom` · **Sheet** `pirate-freedom` redrawn · **Form** map · **Order** B · **Size** M
+
+### The picture
+
+*Pirate Freedom* is Father Christopher’s retrospective confession, written later in life at the Youth Center and finished aboard a flight to Miami. The lead map `pirate-freedom` anchors the late-17th-century Caribbean and Spanish Main on Natural Earth coastlines with organic islands (replacing all 38 mechanical octagon islets), while framing an engraved **21st-Century Threshold** inset in the open southwest Pacific corner for post-communist Cuba (Our Lady of Bethlehem monastery arch, Ignacio and young Chris at the gate, modern Havana), New Jersey, and the flight to Miami.
+
+### Composition
+
+Three coordinated sheets carry the novel cleanly while retiring the padded six-column `pirate-freedom-forks` flowchart via `data/collection.json` alias:
+
+- **`pirate-freedom` (`map`).** Late-17th-century Caribbean and Spanish Main bracketed by Morgan’s 1671 burning of Panama City (moved to `places.details` as a ruin) and the 1692 Port Royal earthquake, paired with the southwest 21st-Century Threshold inset, an `(ESTIMATED)` scale plaque, Chris’s complete Spanish Main voyage (`Gulf of Saint Blaise → Portobelo → Darien → Maracaibo → Port Royal`), zero duplicate zero-visit routes, and consistent `Magdalena` spelling.
+- **`pirate-freedom-genealogy` (`family tree`, promoted from `research/companions-v3/lineages/pirate-freedom-genealogy.json`).** Four thematic bands (`home`, `sea`, `spain`, `clocks`) across 40 dossier nodes, 69 orthogonally routed typed edges (zero card piercings, zero crossings), 2 childless household unions (`guzman`, `veracruz`), 9 eras, 8 presets, Chris’s sequential 5-role capsule (`novice`, `sailor`, `captain`, `priest`, `writer`) with projected `Ignacio`, the Estrellita/Novia non-merging `false-belief` correction, and isolated contested-reading hypothesis toggles.
+- **`pirate-freedom-timeline` (`timeline`, `timeline:cycle`).** Three balanced tracks (`modern-ignacio`, `caribbean-voyages`, `households-masks`) with contextual era spans, 31 events including Ch. 1’s recovered-summers retrospective correction (`pf-summers-recall`) and Ch. 22’s return to Valentin’s cave (`pf-valentin-dead`) in true late-novel order (between d’Ogeron Ch. 21 and Portobelo Ch. 24), plus an open top return-loop highway (`closedLoop: false`, `closed: false`) because the manuscript ends mid-flight before touchdown.
+
+### What must be on it
+
+- Post-communist 21st-century Cuba (Havana casino, market, Our Lady of Bethlehem monastery), New Jersey, and the Miami flight separated visually from 17th-century Havana and the Spanish Main, with vanishing wristwatches and Latin Mass marking the undated crossing.
+- Chris’s missing Sicilian-American father (“rital” clue) beside the Abbot’s cobbler father, Fr. Luis (geometry/trig), and Fr. Patrizio (telescope/stars; absence proves no death).
+- **Estrellita** (the Coruña maid posing as Señora) and **Novia** (Sabina, Jaime Guzmán’s wife) kept as two separate people with a gated `false-belief` edge recording Chris’s mistake until *Castillo Blanco*; zero invented second wedding for Ignacio and zero unverified review child attached to the Veracruz union.
+- Consistent **`Magdalena`** spelling, honest Tor 2007 pagination (Veracruz wedding & hiring Ignacio pp. 310–311, Miami flight p. 312, chastity p. 314, closing Ignacio plan pp. 315–316), and isolated secondary hypotheses (`Urth #5248`, `Il Contastorie`, `Martin Crookall`) strictly inside hypothesis toggles.
+
+### Words
+
+- `pirate-freedom`: “Pirate Freedom”, subtitle “Caribbean & Spanish Main · Gene Wolfe”, inset title “21st-Century Threshold”, scale plaque marked `(ESTIMATED)`.
+- `pirate-freedom-genealogy`: “Two Caribbeans, One Name”, keeping Chris’s role capsule (`novice`, `sailor`, `captain`, `priest`, `writer`) and Estrellita/Novia distinct.
+- `pirate-freedom-timeline`: “The Open Return”, labeling the top return arc as Father Chris’s declared plan on the flight to Miami rather than a completed loop.
+
+### Sources
+
+| Source | Use it for |
+| --- | --- |
+| Gene Wolfe, *Pirate Freedom* (Tor Books, 2007), Ch. 1–34 (pp. 17–316) | Full voyage, household relationships, pagination, and closing confession |
+| Google Books `H9XILwIl01EC` page-locked proofs (`PA17`–`PA316`, including `PA314&vq=chastity`, `PA315&vq=Ignacio`, `PA316&vq=Ignacio`) | Exact page-verified quotes and events |
+| `Urth #5248`, `Il Contastorie`, `Alzabo Soup` Ch. 7, `WolfeWiki.PirateFreedom.GoodbyeOldBuddy` (`secondary`) | Contested critical readings (unseen marksman, paternity, height, chronology) |
+| `research/companions-v3/lineages/pirate-freedom-genealogy.json` | 40-node lineage dossier and 12-mutation `selfCheck` invariants |
+
+### Traps
+
+- Never spell Chris’s captured Spanish warship *Magdelena*; always use `Magdalena`.
+- Never fabricate “Final page = p. 312” or close the return loop (`closed: true`); the manuscript ends mid-flight to Miami on pp. 315–316.
+- Never merge Estrellita and Novia, invent “Father Collects Chris” / “Joins Burt on the Weald” counterfactuals, or place Ignacio at Valentin’s cave on the map.
+- Never cite the empty `WolfeWiki.PirateFreedom` red-link stub, bare Macmillan marketing pages as primary, or `en.wikipedia.org`.
+
+### Done when
+
+- All three sheets (`pirate-freedom`, `pirate-freedom-genealogy`, `pirate-freedom-timeline`) render cleanly in parchment and ink with zero `review.js` findings, zero card piercings, and byte-identical generator idempotence.
+- `pirate-freedom-forks` is retired cleanly via `data/collection.json` alias to `pirate-freedom-timeline`.
+- `node tools/cite-check.js --group pirate-freedom`, `node tools/lint-canon.js`, `node tools/depth.js --check`, `tests/briefs.test.js`, and `tests/pirate-freedom.test.js` all pass with zero errors.
