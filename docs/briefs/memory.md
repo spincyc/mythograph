@@ -246,48 +246,48 @@ Four coordinated sheets carry the two volumes without repeating one another:
 
 ### The picture
 
-*Pirate Freedom* is Father Christopher’s retrospective confession, written later in life at the Youth Center and finished aboard a flight to Miami. The lead map `pirate-freedom` anchors the late-17th-century Caribbean and Spanish Main on Natural Earth coastlines with organic islands (replacing all 38 mechanical octagon islets), while framing an engraved **21st-Century Threshold** inset in the open southwest Pacific corner for post-communist Cuba (Our Lady of Bethlehem monastery arch, Ignacio and young Chris at the gate, modern Havana), New Jersey, and the flight to Miami.
+*Pirate Freedom* is Father Christopher’s retrospective confession, written from his Youth Center and Holy Family parish rectories and finished aboard a flight to Miami. The lead map `pirate-freedom` anchors the late-17th-century Caribbean and Spanish Main on Natural Earth coastlines with organic 16-vertex islands (replacing all 38 mechanical octagon islets), keeping the southwest Pacific ocean open while plotting Nicaragua’s eastern Caribbean **Pearl Islands** per Wolfe’s Glossary (p. 318), Captain Burt’s *Macérer* → *Weald* career, Lesage’s broken itinerary to Río Hato, and Azuka’s voyage through the Pacific sea fight off Callao.
 
 ### Composition
 
 Three coordinated sheets carry the novel cleanly while retiring the padded six-column `pirate-freedom-forks` flowchart via `data/collection.json` alias:
 
-- **`pirate-freedom` (`map`).** Late-17th-century Caribbean and Spanish Main bracketed by Morgan’s 1671 burning of Panama City (moved to `places.details` as a ruin) and the 1692 Port Royal earthquake, paired with the southwest 21st-Century Threshold inset, an `(ESTIMATED)` scale plaque, Chris’s complete Spanish Main voyage (`Gulf of Saint Blaise → Portobelo → Darien → Maracaibo → Port Royal`), zero duplicate zero-visit routes, and consistent `Magdalena` spelling.
-- **`pirate-freedom-genealogy` (`family tree`, promoted from `research/companions-v3/lineages/pirate-freedom-genealogy.json`).** Four thematic bands (`home`, `sea`, `spain`, `clocks`) across 40 dossier nodes, 69 orthogonally routed typed edges (zero card piercings, zero crossings), 2 childless household unions (`guzman`, `veracruz`), 9 eras, 8 presets, Chris’s sequential 5-role capsule (`novice`, `sailor`, `captain`, `priest`, `writer`) with projected `Ignacio`, the Estrellita/Novia non-merging `false-belief` correction, and isolated contested-reading hypothesis toggles.
-- **`pirate-freedom-timeline` (`timeline`, `timeline:cycle`).** Three balanced tracks (`modern-ignacio`, `caribbean-voyages`, `households-masks`) with contextual era spans, 31 events including Ch. 1’s recovered-summers retrospective correction (`pf-summers-recall`) and Ch. 22’s return to Valentin’s cave (`pf-valentin-dead`) in true late-novel order (between d’Ogeron Ch. 21 and Portobelo Ch. 24), plus an open top return-loop highway (`closedLoop: false`, `closed: false`) because the manuscript ends mid-flight before touchdown.
+- **`pirate-freedom` (`map`).** Late-17th-century Caribbean and Spanish Main bracketed by Morgan’s 1671 burning of Panama City (moved to `places.details` as a ruin) and the 1692 Port Royal earthquake, with the Pearl Islands located off Nicaragua’s eastern Pearl Coast (Glossary p. 318), an `(ESTIMATED)` scale plaque, Chris’s complete Spanish Main voyage (`Gulf of Saint Blaise → Portobelo → Darien → Maracaibo → Port Royal`), Lesage’s `Tortuga → Río Hato` dashed break (absent at Portobello and the seven-ship Pacific muster), Azuka’s route to her Ch. 33 Callao death, zero duplicate zero-visit routes, and Wolfe’s canonical `Magdelena` spelling.
+- **`pirate-freedom-genealogy` (`family tree`, promoted from `research/companions-v3/lineages/pirate-freedom-genealogy.json`).** Four thematic bands (`home`, `sea`, `spain`, `clocks`) across 40 dossier nodes, 69 orthogonally routed typed edges (zero card piercings, zero crossings), 2 childless household unions (`guzman`, `veracruz`), 9 eras, 8 presets, Chris’s sequential 5-role capsule (`novice`, `sailor`, `captain`, `priest`, `writer`) with projected `Ignacio`, the Estrellita/Novia non-merging `false-belief` correction (unmasked in Ch. 18, p. 176), and isolated contested-reading hypothesis toggles.
+- **`pirate-freedom-timeline` (`timeline`, `timeline:cycle`).** Three balanced tracks (`modern-ignacio`, `caribbean-voyages`, `households-masks`) with contextual era spans, 31 events including Ch. 1’s recovered-summers retrospective correction (`pf-summers-recall`) and Ch. 21’s return to Valentin’s cave (`pf-valentin-dead`, pp. 204–205) after Governor d’Ogeron (Ch. 21, pp. 200–202) and before Portobello (Ch. 24–26), an open top return-loop highway (`closedLoop: false`, `closed: false`), and distinct route-perspective visit notes across all 7 companion routes (`0%` note duplication).
 
 ### What must be on it
 
-- Post-communist 21st-century Cuba (Havana casino, market, Our Lady of Bethlehem monastery), New Jersey, and the Miami flight separated visually from 17th-century Havana and the Spanish Main, with vanishing wristwatches and Latin Mass marking the undated crossing.
-- Chris’s missing Sicilian-American father (“rital” clue) beside the Abbot’s cobbler father, Fr. Luis (geometry/trig), and Fr. Patrizio (telescope/stars; absence proves no death).
-- **Estrellita** (the Coruña maid posing as Señora) and **Novia** (Sabina, Jaime Guzmán’s wife) kept as two separate people with a gated `false-belief` edge recording Chris’s mistake until *Castillo Blanco*; zero invented second wedding for Ignacio and zero unverified review child attached to the Veracruz union.
-- Consistent **`Magdalena`** spelling, honest Tor 2007 pagination (Veracruz wedding & hiring Ignacio pp. 310–311, Miami flight p. 312, chastity p. 314, closing Ignacio plan pp. 315–316), and isolated secondary hypotheses (`Urth #5248`, `Il Contastorie`, `Martin Crookall`) strictly inside hypothesis toggles.
+- Post-communist 21st-century Cuba (Havana casino, market, Our Lady of Bethlehem monastery), New Jersey, and the Miami flight separated cleanly from 17th-century Havana and the Spanish Main, with vanishing wristwatches, Latin Mass, and Ignacio’s Ch. 34 (`p. 310`) admission that he paid for Chris’s stolen Ch. 1 roast chicken framing the undated crossing.
+- Chris’s missing Sicilian-American father beside the Abbot’s cobbler father, Fr. Luis (geometry/trig), and Fr. Patrizio (telescope/stars; absence proves no death), while accurately tracing the 20th-century French slang `"rital"` to Azuka in Ch. 13 (`p. 130`), picked up from Lesage.
+- **Estrellita** (the Coruña maid posing as Señora) and **Novia** (Sabina, Jaime Guzmán’s wife) kept as two separate people with a gated `false-belief` edge recording Chris’s mistake until Ch. 18 (`p. 176`) aboard *Castillo Blanco* (captured Ch. 15; burned by hiding Jaime Guzmán in Ch. 23, pp. 215–222); zero invented second wedding for Ignacio and zero unverified review child attached to the Veracruz union.
+- Wolfe’s canonical **`Magdelena`** spelling (57/57 occurrences in the novel and Glossary), Burt’s *Macérer* → *Weald* capture (Ch. 3, 5), Nicaragua’s eastern Pearl Islands (Glossary p. 318), Azuka’s Ch. 11 handwritten French manumission and Ch. 33 Callao death (`San Felipo`, `Socorro`, `Zumaya`), Track B Tor Books 2007 first-edition citations (`Preface pp. 13–15`, `Ch. 1–34 pp. 17–312`, `Glossary pp. 313–320`), and isolated secondary hypotheses (`Urth #5248`, `Il Contastorie`, `Martin Crookall`) strictly for contested readings.
 
 ### Words
 
-- `pirate-freedom`: “Pirate Freedom”, subtitle “Caribbean & Spanish Main · Gene Wolfe”, inset title “21st-Century Threshold”, scale plaque marked `(ESTIMATED)`.
-- `pirate-freedom-genealogy`: “Two Caribbeans, One Name”, keeping Chris’s role capsule (`novice`, `sailor`, `captain`, `priest`, `writer`) and Estrellita/Novia distinct.
+- `pirate-freedom`: “Pirate Freedom”, subtitle “Caribbean & Spanish Main · Gene Wolfe”, open southwest Pacific ocean, scale plaque marked `(ESTIMATED)`.
+- `pirate-freedom-genealogy`: “Fathers, Masks & Personal Time”, keeping Chris’s role capsule (`novice`, `sailor`, `captain`, `priest`, `writer`) and Estrellita/Novia distinct.
 - `pirate-freedom-timeline`: “The Open Return”, labeling the top return arc as Father Chris’s declared plan on the flight to Miami rather than a completed loop.
 
 ### Sources
 
 | Source | Use it for |
 | --- | --- |
-| Gene Wolfe, *Pirate Freedom* (Tor Books, 2007), Ch. 1–34 (pp. 17–316) | Full voyage, household relationships, pagination, and closing confession |
-| Google Books `H9XILwIl01EC` page-locked proofs (`PA17`–`PA316`, including `PA314&vq=chastity`, `PA315&vq=Ignacio`, `PA316&vq=Ignacio`) | Exact page-verified quotes and events |
-| `Urth #5248`, `Il Contastorie`, `Alzabo Soup` Ch. 7, `WolfeWiki.PirateFreedom.GoodbyeOldBuddy` (`secondary`) | Contested critical readings (unseen marksman, paternity, height, chronology) |
+| Gene Wolfe, *Pirate Freedom* (Tor Books, 2007 first edition, ISBN 978-0-7653-1878-7), Preface (pp. 13–15), Ch. 1–34 (pp. 17–312), Glossary (pp. 313–320) | Primary Track B chapter and page citations across all three sheets, plates, and work record |
+| Natural Earth `10m-land` and `10m-populated-places` | Caribbean, Gulf, and Central American coastline and settlement geometry |
+| `Urth #5248`, `Il Contastorie`, `Martin Crookall`, `WolfeWiki.PirateFreedom.GoodbyeOldBuddy` (`secondary`) | Contested critical readings (unseen marksman, paternity, height, reported child, Valentin’s killer) |
 | `research/companions-v3/lineages/pirate-freedom-genealogy.json` | 40-node lineage dossier and 12-mutation `selfCheck` invariants |
 
 ### Traps
 
-- Never spell Chris’s captured Spanish warship *Magdelena*; always use `Magdalena`.
-- Never fabricate “Final page = p. 312” or close the return loop (`closed: true`); the manuscript ends mid-flight to Miami on pp. 315–316.
-- Never merge Estrellita and Novia, invent “Father Collects Chris” / “Joins Burt on the Weald” counterfactuals, or place Ignacio at Valentin’s cave on the map.
-- Never cite the empty `WolfeWiki.PirateFreedom` red-link stub, bare Macmillan marketing pages as primary, or `en.wikipedia.org`.
+- Never respell Wolfe’s captured Spanish warship as *Magdalena*; the novel and Glossary spell it `Magdelena` consistently (57/57).
+- Never place the Pearl Islands in the Pacific Gulf of Panama; Wolfe’s Glossary (p. 318) and Ch. 24, 31, and 34 place them off Nicaragua’s eastern Caribbean coast, while the Pacific staging islands are the Saddle Islands (Galápagos).
+- Never close the return loop (`closed: true`), place Lesage at Portobello or in Burt’s seven-ship Pacific fleet, attribute `"rital"` to Chris’s father instead of Azuka/Lesage (Ch. 13, p. 130), put Estrellita’s unmasking in Ch. 19 instead of Ch. 18 (`p. 176`), put Valentin’s cave return in Ch. 22 instead of Ch. 21 (`pp. 204–205`), or place Ignacio at Valentin’s cave on the map.
+- Never cite the empty `WolfeWiki.PirateFreedom` red-link stub, bare Macmillan marketing pages, snippet-locked storefront/Google Books URLs, or `en.wikipedia.org` for primary plot facts.
 
 ### Done when
 
-- All three sheets (`pirate-freedom`, `pirate-freedom-genealogy`, `pirate-freedom-timeline`) render cleanly in parchment and ink with zero `review.js` findings, zero card piercings, and byte-identical generator idempotence.
+- All three sheets (`pirate-freedom`, `pirate-freedom-genealogy`, `pirate-freedom-timeline`) render cleanly in parchment and ink with zero `review.js` findings, zero card piercings, `0%` duplicate timeline visit notes, and byte-identical generator idempotence.
 - `pirate-freedom-forks` is retired cleanly via `data/collection.json` alias to `pirate-freedom-timeline`.
 - `node tools/cite-check.js --group pirate-freedom`, `node tools/lint-canon.js`, `node tools/depth.js --check`, `tests/briefs.test.js`, and `tests/pirate-freedom.test.js` all pass with zero errors.
 

@@ -31,11 +31,11 @@ test("the priest plans to return as Ignacio, but his account ends on the flight 
   assert.ok(
     byId.get("pf-tortuga-ogeron").t < byId.get("pf-valentin-dead").t &&
       byId.get("pf-valentin-dead").t < byId.get("pf-portobello").t,
-    "Ch. 22 Valentin's cave return sits after Ch. 21 Tortuga and before Ch. 24 Portobello"
+    "Ch. 21 Valentin's cave return sits after Ch. 21 Tortuga and before Ch. 24 Portobello"
   );
   assert.match(byId.get("pf-priest-miami").note, /Miami/);
   assert.match(byId.get("pf-ignacio-plan").note, /unnarrated/);
-  assert.match(byId.get("pf-ignacio-plan").locator, /315–316/);
+  assert.match(byId.get("pf-ignacio-plan").locator, /312/);
   assert.equal(readJSON("data/collection.json").aliases["pirate-freedom-forks"], "pirate-freedom-timeline");
 });
 
@@ -60,11 +60,11 @@ test("Caribbean & Spanish Main map has organic islands, open SW Pacific cartogra
     assert.ok(chris.stops.includes(stop), `Chris route includes ${stop}`);
   }
   const miami = chris.visits.find((v) => v.id === "chris/miami-flight");
-  assert.match(miami.locator, /312–316/);
+  assert.match(miami.locator, /312/);
 
   const rawJson = fs.readFileSync(path.join(ROOT, "data/pirate-freedom/pirate-freedom.json"), "utf8");
-  assert.doesNotMatch(rawJson, /Magdelena/, "standardized Magdalena spelling");
-  assert.doesNotMatch(rawJson, /WolfeWiki\.PirateFreedom|us\.macmillan\.com|en\.wikipedia\.org/);
+  assert.doesNotMatch(rawJson, /Magdalena/, "canonical Wolfe Magdelena spelling");
+  assert.doesNotMatch(rawJson, /WolfeWiki\.PirateFreedom|us\.macmillan\.com|en\.wikipedia\.org|books\.google\.com/);
 });
 
 test("pirate-freedom-genealogy materializes all 40 dossier nodes, 69 edges, 2 childless unions, and rejects all 12 selfCheck mutations", () => {
@@ -84,7 +84,8 @@ test("pirate-freedom-genealogy materializes all 40 dossier nodes, 69 edges, 2 ch
   assert.equal(nodeById.get("ignacio").capsule, undefined, "Brother Ignacio stays outside Chris's role capsule");
   assert.notEqual(nodeById.get("maid").id, nodeById.get("novia").id, "Estrellita never merges with Novia");
   assert.match(nodeById.get("ignacio").note, /watch.*height/i);
-  assert.match(nodeById.get("dad").note, /rital/i);
+  assert.match(nodeById.get("lesage").note, /rital/i);
+  assert.match(nodeById.get("azuka").note, /rital/i);
   assert.ok(geo.edges.some((e) => e.from === "captain" && e.to === "maid" && e.certainty === "false-belief"));
   assert.ok(geo.edges.some((e) => e.from === "future" && e.to === "ignacio" && e.certainty === "inferred"));
 
