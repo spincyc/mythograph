@@ -162,8 +162,11 @@ test("review audits timeline empty canvas, leader crossings, scale-break collisi
   const brokenPreset = structuredClone(wkTl);
   brokenPreset.geography.warp.axisA.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenPreset).some(f => f.what.includes("[preset:")), "audits declared dynamic presets");
-  const scFindings = review(scTl);
-  assert.ok(scFindings.some(f => f.kind === "Crossing leader elbows"));
+  assert.deepEqual(review(scTl), [], "remediated solar-cycle-timeline has zero review findings");
+  const crowdedSc = structuredClone(scTl);
+  for (const ev of crowdedSc.geography.events) delete ev.minZoom;
+  crowdedSc.geography.scale.segments[1].weight = 0.14;
+  assert.ok(review(crowdedSc).some(f => f.kind === "Crossing leader elbows"), "flags crossing leader elbows on crowded timeline");
 });
 
 test("preview can check one linked card on desktop and phone in every style",

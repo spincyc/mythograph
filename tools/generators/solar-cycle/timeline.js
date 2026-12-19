@@ -37,12 +37,12 @@ function buildTimeline(repo) {
     SEC.mbcReturn,        // 21 Secondary: Martin Crookall (Return)
   ];
 
-  // Four balanced tracks
+  // Four balanced tracks (weighted so dense narrative spines keep clean callout room)
   const tracks = [
-    { id: "urth-ushas", label: "Urth & Ushas", sublabel: "Commonwealth · Flood", tint: "#9c3543", kind: "world" },
-    { id: "corridors-yesod", label: "Corridors & Yesod", sublabel: "Retrograde · Time", tint: "#7a528a", kind: "realm" },
-    { id: "the-whorl", label: "The Whorl", sublabel: "300-yr starship", tint: "#286d8a", kind: "world" },
-    { id: "blue-green", label: "Blue & Green", sublabel: "Short Sun · Scroll", tint: "#2b7a57", kind: "world" },
+    { id: "urth-ushas", label: "Urth & Ushas", sublabel: "Commonwealth · Flood", tint: "#9c3543", kind: "world", weight: 1.35 },
+    { id: "corridors-yesod", label: "Corridors & Yesod", sublabel: "Retrograde · Time", tint: "#7a528a", kind: "realm", weight: 0.90 },
+    { id: "the-whorl", label: "The Whorl", sublabel: "300-yr starship", tint: "#286d8a", kind: "world", weight: 1.35 },
+    { id: "blue-green", label: "Blue & Green", sublabel: "Short Sun · Scroll", tint: "#2b7a57", kind: "world", weight: 1.15 },
   ];
 
   // Corrected cosmological era order:
@@ -53,8 +53,8 @@ function buildTimeline(repo) {
   const segments = [
     { id: "deep-past-typhon", t0: 0, t1: 190, weight: 0.13, mode: "linear", breakAfter: true },
     { id: "whorl-exodus", t0: 200, t1: 455, weight: 0.31, mode: "linear", breakAfter: true },
-    { id: "short-sun-worlds", t0: 465, t1: 675, weight: 0.20, mode: "linear", breakAfter: true },
-    { id: "new-sun-ushas", t0: 685, t1: 1000, weight: 0.36, mode: "linear" },
+    { id: "short-sun-worlds", t0: 465, t1: 675, weight: 0.21, mode: "linear", breakAfter: true },
+    { id: "new-sun-ushas", t0: 685, t1: 1000, weight: 0.35, mode: "linear" },
   ];
 
   const eras = [
@@ -531,7 +531,7 @@ function buildTimeline(repo) {
       unit: "era",
       xLeft: 158,
       xRight: 1368,
-      breakGap: 20,
+      breakGap: 16,
       segments,
     },
     tracks,
@@ -578,7 +578,43 @@ function buildTimeline(repo) {
         note: "Backwards-living Hierodules and the Green Man, Severian’s Stone Town and Yesod time-jumps, and Silkhorn’s sleep trips.",
       },
     ],
-    events,
+    events: (() => {
+      // Spread dense track runs across full segment widths so overview callouts never tangle
+      const spreadTrack = (seg, track, tStart, tEnd) => {
+        const list = events.filter(e => e.segment === seg && e.track === track).sort((a, b) => a.t - b.t);
+        list.forEach((e, i) => {
+          e.t = Math.round(tStart + (i * (tEnd - tStart)) / Math.max(1, list.length - 1));
+        });
+      };
+      spreadTrack("whorl-exodus", "the-whorl", 220, 440);
+      spreadTrack("short-sun-worlds", "blue-green", 484, 660);
+      spreadTrack("new-sun-ushas", "urth-ushas", 718, 986);
+      const pinT = {
+        "sc-whorl-exodus": 446,
+        "sc-whorl-return": 572,
+        "sc-dream": 608,
+        "sc-cilinia": 648,
+        "sc-thecla-exile": 748,
+        "sc-dorcas": 780,
+        "sc-nessus-gate": 791,
+        "sc-saltus-alzabo": 804,
+      };
+      // Promote all major pivots, link endpoints, and key narrative anchors at 1x zoom;
+      // reveal 15 secondary chapter beats as quiet clickable pips at 1x and full labels at 1.45x zoom or book filter.
+      const detailIds = new Set([
+        "sc-blood-villa", "sc-orchid-house", "sc-tunnels-mamelta", "sc-lemur", "sc-mint-airship",
+        "sc-horn-departs", "sc-rajan-gaon", "sc-hide-wedding",
+        "sc-valeria", "sc-nessus-gate", "sc-house-absolute", "sc-thrax-cyriaca",
+        "sc-alzabo", "sc-little-severian", "sc-lazaret",
+      ]);
+      return events.map(e => {
+        const cleanedNote = e.note.replace(/ \(#\d+\)/g, "").replace(/, #\d+\)/g, ")");
+        const out = { ...e, note: cleanedNote };
+        if (pinT[e.id] !== undefined) out.t = pinT[e.id];
+        if (detailIds.has(e.id)) out.minZoom = 1.45;
+        return out;
+      });
+    })(),
     links,
     dynamic: {
       defaultProjection: "story",

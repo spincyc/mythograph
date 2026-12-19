@@ -109,19 +109,23 @@ test("solar-cycle-timeline places the Whorl prior to Ushas and models retrograde
   const retrograde = tl.links.filter(l => l.kind === "retrograde");
   assert.ok(retrograde.length >= 3, "retrograde links mark Hierodules and Green Man");
   assert.match(eventById.get("sc-horn-pit").note, /Seawrack.*disputed/i, "#180 isolates disputed Island Pit death");
+  assert.equal(review(byWorld.get("solar-cycle-timeline")).length, 0, "solar-cycle-timeline clears all review checks across presets (0/0)");
 });
 
-test("solar-cycle-epistemic ships a 12-volume narrator & manuscript board with 4 active toggles", () => {
+test("solar-cycle-epistemic renders nested consciousness containment and 3-tier confidence table with active presets", () => {
   const ep = byWorld.get("solar-cycle-epistemic");
   const g = ep.geography;
-  assert.equal(g.archetype, "board");
+  assert.equal(g.archetype, "epistemic");
   assert.equal(review(ep).length, 0, "solar-cycle-epistemic clears all review checks (0/0)");
-  assert.deepEqual(g.hypotheses.map(h => h.id), ["mother-scylla", "first-severian", "silkhorn-identity", "horn-pit-death"]);
-  const motherCard = g.spec.find(m => m.id === "hyp-mother-scylla");
-  assert.ok(motherCard && /DISPUTED/.test(motherCard.title), "Blue's Mother = Scylla stays explicitly disputed");
-  assert.doesNotMatch(JSON.stringify(g), /Maytera Rose\/Mint\/Marble/i);
-  const canonCard = g.spec.find(m => m.id === "anchors-canon");
-  assert.ok(canonCard && /Vodalus’s camp.*never House Absolute/i.test(canonCard.text), "Thecla alzabo meal fixed to Vodalus's camp");
+  const tier3 = g.spec.tiers.find(t => t.id === "III");
+  const motherClaim = tier3.items.find(i => i.id === "claim-7");
+  assert.ok(motherClaim && /DISPUTED/.test(motherClaim.title) && /Scylla/i.test(motherClaim.title), "Blue's Mother = Scylla stays explicitly disputed in Tier III");
+  const pitClaim = tier3.items.find(i => i.id === "claim-9");
+  assert.ok(pitClaim && /DISPUTED/.test(pitClaim.title) && /Pit/i.test(pitClaim.title), "Horn's Island Pit death stays explicitly disputed in Tier III");
+  assert.doesNotMatch(JSON.stringify(g), /Maytera Rose\/Mint|Maytera Rose\/Mint\/Marble/i);
+  const alzaboClaim = g.spec.tiers.find(t => t.id === "I").items.find(i => i.id === "claim-1");
+  assert.ok(alzaboClaim && /Vodalus’s camp.*never House Absolute/i.test(alzaboClaim.evidence), "Thecla alzabo meal fixed to Vodalus's camp");
+  assert.ok(g.dynamic.presets.some(p => p.id === "narrator-mask-veil"), "narrator-mask-veil deep-link preset preserved");
   for (const preset of g.dynamic.presets) {
     const geom = diagram.prepare(g, preset);
     const scene = diagram.buildScene(ep.styles.parchment, g, geom, ep, { dynamicView: preset });
