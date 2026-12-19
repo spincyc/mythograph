@@ -57,7 +57,7 @@ The letters board links Doris’s Letter 42 back to Nicholas’s call in Letter 
 
 **Try it** · Tracing the deed highlights Letters 2 and 34 while Letter 42 stays dim. Selecting Letter 42 reveals the call in Letter 41.
 
-**Encounters and relationships** · In Letter 20 Bax follows Winker through a window and reports seeing a white deer in the forest of Faerie. Mark one sighting beside Madame Orizia’s suggestion that they are dreaming. The encounter cannot establish a deer population or its range. [The Duchy of Cumberbatch · Letters 18–21, Letter 20 summary and forest commentary](https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-18-21/)
+**Encounters and relationships** · In Letter 20 (pp. 146–148) Bax follows Winker through Black House’s master-bedroom window and reports seeing a white deer in the forest of Faerie. Mark one sighting beside Madame Orizia’s suggestion that they are dreaming. The encounter cannot establish a deer population or its range. *Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”, pp. 146–148*.
 
 <a id="piranesi"></a>
 <a id="reading-152"></a>
