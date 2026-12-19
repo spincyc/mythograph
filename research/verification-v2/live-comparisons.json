@@ -2993,37 +2993,41 @@
           "id": "frames/3",
           "index": 3,
           "work": "The Sorcerer's House",
-          "chart": "timeline",
-          "world": "sorcerers-house-timeline",
+          "chart": "diagram",
+          "world": "sorcerers-house-letters",
           "facet": "letter",
-          "route": "#sorcerers-house-timeline?event=sh-arrival",
+          "route": "#sorcerers-house-letters?preset=report-vs-events",
           "scope": "Letters 1–44 · Tor, 2010 · Primary witness",
           "locator": "The Sorcerer’s House 1, salutation, opening and return address",
           "badge": "primary",
           "label": "Bax Writes to Shell (Letter 1)",
           "claimWindow": "Bax writes from the inn",
-          "audit": "E",
-          "event": "sh-arrival",
-          "date": "Letter 1",
-          "eventLocator": "The Sorcerer’s House · Letter 1 · Bax Writes to Shell"
+          "audit": "P",
+          "preset": "report-vs-events",
+          "state": {
+            "mode": "events",
+            "lens": "events"
+          }
         },
         {
           "id": "frames/4",
           "index": 4,
           "work": "The Sorcerer's House",
-          "chart": "timeline",
-          "world": "sorcerers-house-timeline",
+          "chart": "diagram",
+          "world": "sorcerers-house-letters",
           "facet": "attribution challenged",
-          "route": "#sorcerers-house-timeline?event=sh-final-letter",
+          "route": "#sorcerers-house-letters?preset=trace-letter-44",
           "scope": "Letters 1–44 · Tor, 2010 · Disputed witness",
           "locator": "Letter 44 in relation to 41–43",
           "badge": "disputed",
           "label": "Home · Signed George (Letter 44)",
           "claimWindow": "A guide suggests Bax as",
-          "audit": "E",
-          "event": "sh-final-letter",
-          "date": "Letter 44",
-          "eventLocator": "The Sorcerer’s House · Letter 44 · Home · Signed George"
+          "audit": "P",
+          "preset": "trace-letter-44",
+          "state": {
+            "mode": "dispute",
+            "focusId": "l44"
+          }
         },
         {
           "id": "frames/5",

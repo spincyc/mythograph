@@ -2,7 +2,7 @@
 
 # The queue
 
-118 sheets to draw or finish, for 694 works. Take them from the top. Read [how to draw a work](README.md) and [the forms](forms.md) first.
+121 sheets to draw or finish, for 694 works. Take them from the top. Read [how to draw a work](README.md) and [the forms](forms.md) first.
 
 ## Draw first (96)
 
@@ -105,7 +105,7 @@
 | [Moll Flanders](travel.md#moll-flanders) | Voyages & wagers | `moll-flanders` new | board | L | 1 |
 | [Pedro Páramo](travel.md#pedro-paramo) | Voyages & wagers | `comala` new | cutaway | L | 1 |
 
-## Draw next (21)
+## Draw next (24)
 
 | Work | Shelf | Sheet | Form | Size | Works |
 | --- | --- | --- | --- | --- | ---: |
@@ -121,6 +121,9 @@
 | [River of Stars](kay.md#river-of-stars) | Guy Gavriel Kay | `river-of-stars` new | map | M | 1 |
 | [The Last Light of the Sun](kay.md#the-last-light-of-the-sun) | Guy Gavriel Kay | `last-light` new | map | M | 1 |
 | [Poetic Edda and Prose Edda](legends.md#eddas) | Sagas & legends | `eddas-kin` new | family tree | M | 2 |
+| [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house` redrawn | cutaway | M | 1 |
+| [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house-letters` new | board | M | 1 |
+| [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house-genealogy` new | family tree | M | 1 |
 | [The Chronicles of Narnia](pilgrims.md#narnia) | Sprawl, Narnia & pilgrims | `narnia` repair | map | M | 7 |
 | [The Golden Ass](poetry.md#golden-ass) | Poetry & storytelling | `golden-ass` new | board | M | 1 |
 | [Kojiki](sacred.md#kojiki) | Sacred texts & performances | `kojiki-genealogy` new | family tree | M | 1 |
@@ -312,7 +315,7 @@
 | Legacies of Betrayal | missing |
 | The Knight | missing |
 | The Wizard | missing |
-| The Sorcerer's House | missing |
+| The Sorcerer's House | [The Sorcerer’s House](memory.md#sorcerers-house) |
 | Piranesi | missing |
 | The Shadow of the Torturer | missing |
 | The Claw of the Conciliator | missing |

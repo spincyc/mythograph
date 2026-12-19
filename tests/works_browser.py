@@ -104,7 +104,7 @@ def check(browser, source, width):
                 return seen.length && seen.every(c => c.width > 150 && c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3]);
             }""")
         fits()
-        expect(get(".library-nav .nav-count")).to_have_text(["14", "58", "73"])
+        expect(get(".library-nav .nav-count")).to_have_text(["14", "57", "73"])
         expect(get("#shelves .holding-parts")).to_have_count(48)
         expect(get("#shelves .holding-question")).to_have_count(48)
 

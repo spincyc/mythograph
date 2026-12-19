@@ -12,7 +12,6 @@ const counts = {
   "dracula-testimony": 12,
   "name-of-the-rose-testimony": 8,
   "outer-dark-testimony": 5,
-  "sorcerers-house-testimony": 5,
   "vineland-testimony": 5,
 };
 const { worlds } = compile({ ids: Object.keys(counts) });
@@ -65,8 +64,8 @@ function checkLayout(world, scene) {
   }
 }
 
-test("all five sheets keep every carrier, witness, label and hit in separate panel space", () => {
-  assert.equal(worlds.length, 5);
+test("all four sheets keep every carrier, witness, label and hit in separate panel space", () => {
+  assert.equal(worlds.length, 4);
   for (const w of worlds) {
     const g = w.geography;
     assert.equal(g.spec.carriers.length, counts[w.id]);
@@ -152,13 +151,7 @@ test("the Whitby report includes both sources and credits its correspondent once
   }
 });
 
-test("a disputed signature and inferred connections cannot establish copyists", () => {
-  const letter = trace("sorcerers-house-testimony", "letter-44");
-  assert.match(letter.inspector, /Signed George/);
-  for (const text of Object.values(letter)) {
-    assert.match(text, /Authorship disputed/);
-    assert.doesNotMatch(text, /Millie Packet|Copied from|Copy made by|Derived Copy/);
-  }
+test("inferred connections cannot establish copyists", () => {
   for (const id of ["cr-mob-hearsay", "cr-clearing-echo"]) {
     for (const text of Object.values(trace("outer-dark-testimony", id))) {
       assert.match(text, /Inferred connection/);

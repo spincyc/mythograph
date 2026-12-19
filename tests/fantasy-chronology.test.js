@@ -7,7 +7,7 @@ const event = (id, key) => data(id).events.find((e) => e.id === key);
 const link = (id, a, b) => data(id).links.find((l) => l.from === a && l.to === b);
 
 test("Fantasy chronologies source each scene and keep routes, participants and books aligned", () => {
-  for (const id of ["second-apocalypse","covenant","elric","empire-of-salt","green-bone","wizard-knight","sorcerers-house","gormenghast","babel"]) {
+  for (const id of ["second-apocalypse","covenant","elric","empire-of-salt","green-bone","wizard-knight","gormenghast","babel"]) {
     const g = data(id);
     const vols = books(id);
     const titles = new Set(vols.map((b) => b.title));
@@ -81,8 +81,6 @@ test("Independent witnesses and framing devices keep their own dates", () => {
   assert.equal(books("babel")[3].routes[0].stops[0], event("babel", "bab-adam-nebos-trial").name);
   assert.match(event("wizard-knight", "wk-western-trader").date, /Three years/);
   assert.match(event("wizard-knight", "wk-cloud-utgard").date, /Days/);
-  assert.equal(link("sorcerers-house", "sh-doris-return", "sh-cellar-trap").kind, "retrograde");
-  assert.equal(event("sorcerers-house", "sh-final-letter").certainty, "disputed");
   assert.match(event("gormenghast", "gh-flay-swelter").date, /Four nights/);
   assert.match(event("gormenghast", "gh-fuchsia").note, /slips/);
 });

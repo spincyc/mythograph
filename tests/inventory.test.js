@@ -7,15 +7,15 @@ const { rows, shelves, summary, works, bible, candidates, context } = report;
 
 test("the editorial register covers all groups and does not register proposed works", () => {
   assert.deepEqual(summary.scopes, {
-    live: { groups: 58, guides: 261, checks: 430, comparisons: 101, decisions: 341 },
+    live: { groups: 57, guides: 260, checks: 425, comparisons: 100, decisions: 337 },
     bible: { groups: 1, guides: 73, checks: 73, comparisons: 11, decisions: 1 },
-    proposed: { groups: 176, guides: 360, checks: 880, comparisons: 211, decisions: 223 },
+    proposed: { groups: 177, guides: 361, checks: 885, comparisons: 212, decisions: 227 },
   });
   assert.equal(summary.groupOnly, 9);
-  assert.equal(works.filter(w => w.scope === "proposed" && w.guides.length === 1).length, 124);
+  assert.equal(works.filter(w => w.scope === "proposed" && w.guides.length === 1).length, 125);
   assert.equal(works.flatMap(w => w.titles || []).length, 107);
   assert.equal(works.filter(w => w.checks.some(c => c.review)).length, 141);
-  assert.equal(summary.changedFiles, 365);
+  assert.equal(summary.changedFiles, 364);
   assert.deepEqual(summary.decisions, { correct: 289, retain: 116, qualify: 148, disputed: 12 });
   assert.deepEqual(works.filter(w => w.scope === "live").map(w => w.id).sort(), shelves.map(s => s.id).sort());
   assert.equal(shelves.filter(s => s.id !== s.worldId).length, 9);
@@ -42,10 +42,10 @@ test("Tobias follows the canon at 17 and check 40, preserving Douay verse keys",
 });
 
 test("only the two abbey captions change shelf membership, preserving the Whorl's series", () => {
-  assert.equal(summary.sheets, 228);
-  assert.deepEqual(summary.local, { spatial: 365, timeline: 300, guide: 26 });
-  assert.deepEqual(summary.units, { book: 244, part: 49, season: 3, overview: 4 });
-  assert.deepEqual([summary.oldManifest, summary.oldShelf, summary.newShelf], [300, 301, 300]);
+  assert.equal(summary.sheets, 225);
+  assert.deepEqual(summary.local, { spatial: 364, timeline: 299, guide: 26 });
+  assert.deepEqual(summary.units, { book: 243, part: 49, season: 3, overview: 4 });
+  assert.deepEqual([summary.oldManifest, summary.oldShelf, summary.newShelf], [299, 300, 299]);
   const membership = groups => Object.values(groups).map(g => g.members);
   for (const { id, before, after, oldBooks } of shelves) {
     assert.equal(Object.keys(after).length, oldBooks, id);
@@ -62,7 +62,7 @@ test("only the two abbey captions change shelf membership, preserving the Whorl'
     "The Book of the Short Sun · Whorl Arc", "The Book of the Short Sun", "The Book of the Short Sun",
   ]);
   assert.equal(summary.reviewedMembers, 9);
-  assert.equal(candidates.length, 360);
+  assert.equal(candidates.length, 359);
   assert.ok(candidates.every(c => c.matches.length === 1));
   assert.equal(summary.multiple, 60);
   assert.equal(summary.context, context.length);
@@ -147,7 +147,7 @@ test("the private report links every dispute, group, reviewed identity and candi
     for (const n of row.checks) assert.ok(identities.includes(`href="#check-${row.collection}-${n}"`), row.file);
   }
   for (const { file } of candidates) assert.ok(identities.includes(file));
-  assert.match(identities, /360 spatial candidates awaiting review/);
+  assert.match(identities, /359 spatial candidates awaiting review/);
 });
 
 test("editorial text stays inert and source links require a web URL", () => {

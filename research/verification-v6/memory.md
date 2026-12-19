@@ -256,7 +256,7 @@ The opening is directly inspectable. The Caribbean sequence and closing plan rel
 <a id="sorcerers-house"></a>
 ## The Sorcerer’s House
 
-[Checked record](../../data/sorcerers-house-timeline/map.json) · [Timeline events](../../data/sorcerers-house-timeline/geography.json)
+[Checked record](../../data/sorcerers-house-letters/map.json) · [Correspondence marks](../../data/sorcerers-house-letters/geography.json)
 
 ### Evidence by location
 

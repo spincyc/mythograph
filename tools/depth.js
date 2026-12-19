@@ -342,18 +342,13 @@ function scopeCoverage(w, m, group) {
     const absent = Array.from({ length: 15 }, (_, i) => i + 1).filter(n => !books.has(n));
     if (absent.length) failed.push("scope: no located visits for book " + absent.join(", "));
   }
-  const isSorcerersCorrespondence = w.id === "sorcerers-house-timeline" ||
-    (group === "sorcerers-house" && g.chart === "diagram" && g.archetype === "board");
+  const isSorcerersCorrespondence = group === "sorcerers-house" && g.chart === "diagram" && g.archetype === "board";
   if (isSorcerersCorrespondence) {
-    const texts = g.chart === "timeline"
-      ? (g.events || []).map(e => e.locator || "")
-      : (g.spec || []).flatMap(mk => [mk.locator, mk.label, mk.title, mk.name, mk.text, mk.note].filter(Boolean));
+    const texts = (g.spec || []).flatMap(mk => [mk.locator, mk.label, mk.title, mk.name, mk.text, mk.note].filter(Boolean));
     const letters = distinct(texts.flatMap(s => [...String(s).matchAll(/\bLetter\s+(\d+)\b/gi)].map(match => +match[1]))
       .filter(n => n >= 1 && n <= 44));
     if (letters.length < 44) failed.push("letter coverage: " + letters.length + " < 44");
-    if (g.chart === "timeline" && !m.passages) failed.push("passages: 0 < 1");
-    if (g.chart === "diagram" && g.archetype === "board" &&
-        !texts.some(s => /\bcompiler[’']?s?\s+note\b/i.test(String(s)))) {
+    if (!texts.some(s => /\bcompiler[’']?s?\s+note\b/i.test(String(s)))) {
       failed.push("letter coverage: missing Compiler’s Note");
     }
   }

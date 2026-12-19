@@ -19,8 +19,8 @@ test("every numbered guide has one work, in subject order, including late compan
   assert.equal(byId.size, 694);
   assert.deepEqual(index.entries.map(e => e.id), records.map(r => r.id));
   assert.equal(new Set(records.map(r => r.guide)).size, 694);
-  assert.equal(records.filter(r => r.atlas).length, 261);
-  assert.equal(records.filter(r => r.marks).length, 360);
+  assert.equal(records.filter(r => r.atlas).length, 260);
+  assert.equal(records.filter(r => r.marks).length, 361);
   assert.equal(records.filter(r => !r.checks.length).length, 9);
   assert.deepEqual(new Set(index.entries.map(e => e.form)), new Set([...forms, "atlas", "bible", "listed"]));
   const roots = new Map(require("../data/taxonomy.json").collections.map(c => [c.id, c.title]));

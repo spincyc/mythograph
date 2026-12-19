@@ -1424,7 +1424,7 @@ test("Genealogy and timeline geometry across collections and companions", () => 
   assert.match(keyOf("odyssey-genealogy"), />incest</);
   assert.match(keyOf("monte-cristo-genealogy"), />false belief</);
 
-  const tlDirs = dirs("timeline", 58);
+  const tlDirs = dirs("timeline", 57);
   const archCounts = {};
   let totalTlBooks = 0;
   for (const d of tlDirs) {

@@ -5,7 +5,7 @@ const { normalizeSpec } = require("../atlas/render/diagram-11-testimony");
 const { compile } = require("../tools/data");
 const { marks } = require("../tools/review");
 
-const ids = ["dracula", "name-of-the-rose", "outer-dark", "sorcerers-house", "vineland"].map(id => id + "-testimony");
+const ids = ["dracula", "name-of-the-rose", "outer-dark", "vineland"].map(id => id + "-testimony");
 const { worlds } = compile({ ids });
 
 // Sample the reviewer's flattened curves at one-unit intervals. The small

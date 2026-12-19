@@ -91,14 +91,19 @@ test("The final disappearance in Blood Meridian stays uncounted", () => {
 });
 
 test("Bax reports the deed twice, while the final signature stays disputed", () => {
-  const { spec } = require("../data/sorcerers-house-testimony/geography.json");
-  const action = id => spec.actions.find(a => a.id === id);
-  for (const [id, recipient] of [["sh-a3", "George"], ["sh-a7", "Millie"]]) {
-    const a = action(id);
-    assert.deepEqual([a.actor, a.recipient, a.kind], ["Bax", recipient, "report"]);
-  }
-  assert.equal(action("sh-a9").evidence, "disputed");
-  assert.equal(action("sh-a9").kind, "compose");
+  const { spec } = require("../data/sorcerers-house-letters/geography.json");
+  const mark = id => spec.find(m => m.id === id);
+  const deed = mark("deed-chain");
+  assert.deepEqual([deed.from, deed.to], ["l02", "l34"]);
+  assert.match(deed.label, /shown then explained/);
+  assert.match(deed.note, /Letter 2, p\. 20/);
+  assert.ok(deed.refs.includes(1), "the deed chain cites the deed page");
+  const who = mark("who-signs");
+  assert.deepEqual([who.from, who.to], ["l41", "l44"]);
+  assert.match(who.label, /Who signs\?/);
+  assert.match(who.note, /Bax’s, wrote Letter 44 in George’s name/);
+  assert.match(mark("l44").note, /disputed/);
+  assert.match(mark("as-printed").text, /p\. 295 · the compiler prints it as George’s/);
 });
 
 test("The flood north of Culvern follows the earlier fighting at Silver Lake", () => {

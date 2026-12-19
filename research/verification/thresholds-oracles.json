@@ -8,7 +8,6 @@
     "wizard-knight-timeline",
     "wizard-knight-worlds",
     "wizard-knight-mythgarthr",
-    "sorcerers-house-timeline",
     "sorcerers-house",
     "gormenghast-timeline",
     "gormenghast",
@@ -32,7 +31,7 @@
     "dying-earth-timeline",
     "dying-earth"
   ],
-  "summary": "46 checks for 12 timelines, 2 genealogies and 16 maps. The map register scan resolved 3,976 stop references. Each rule includes a passing fixture and a failing mutation.",
+  "summary": "44 checks for 11 timelines, 2 genealogies and 16 maps. The map register scan resolved 3,833 stop references. Each rule includes a passing fixture and a failing mutation.",
   "confidence": "Selected witness checks. Primary labels apply to the named passage or official supplemental record. Earlier Mythograph collations supply many of the edition links. A sample may cover only one endpoint. Cross-scene inferences, derivative route joins and genealogical interpretations require review. No claim of full text coverage.",
   "wave": 14,
   "track": "verification",
@@ -52,8 +51,8 @@
   ],
   "counts": {
     "kinds": {
-      "must_precede": 12,
-      "citation_role": 12,
+      "must_precede": 11,
+      "citation_role": 11,
       "distinct_entities": 2,
       "same_entity_forms": 2,
       "must_be_co_located": 16,
@@ -62,14 +61,14 @@
     },
     "evidence": {
       "inferred": 5,
-      "secondary": 33,
-      "primary": 8
+      "secondary": 32,
+      "primary": 7
     },
     "force": {
       "review": 26,
-      "assert": 20
+      "assert": 18
     },
-    "stopReferences": 3976
+    "stopReferences": 3833
   },
   "contract": {
     "version": 1,
@@ -451,108 +450,41 @@
       }
     },
     {
-      "id": "sorcerers-house.must_precede.1",
-      "collection": "sorcerers-house",
-      "sheet": "sorcerers-house-timeline",
-      "kind": "must_precede",
-      "operands": [
-        "sh-arrival",
-        "sh-arrival"
-      ],
-      "evidence": "primary",
-      "force": "assert",
-      "locator": "The Sorcerer’s House · Letter 1 · Bax Writes to Shell",
-      "claim": "Bax made his promise to write before his release and writes to Shell afterward. Keep planned contact with George outside the fulfilled interval.",
-      "refs": [
-        13,
-        14
-      ],
-      "control": [
-        0,
-        1
-      ],
-      "counterexample": {
-        "mutation": "swap temporal ranks",
-        "observed": [
-          1,
-          0
-        ],
-        "expected": "fail"
-      },
-      "roles": [
-        "promise",
-        "letter written"
-      ],
-      "axis": "embedded sequence"
-    },
-    {
-      "id": "sorcerers-house.citation_role.1",
-      "collection": "sorcerers-house",
-      "sheet": "sorcerers-house-timeline",
-      "kind": "citation_role",
-      "operands": [
-        "/sources/0"
-      ],
-      "evidence": "secondary",
-      "force": "assert",
-      "locator": "The Sorcerer’s House · Letter 1 · Bax Writes to Shell",
-      "claim": "Keep the index as supporting evidence. Check the cited edition for the passage before upgrading any assertion.",
-      "refs": [
-        15,
-        13,
-        14
-      ],
-      "control": [
-        "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
-        "secondary"
-      ],
-      "counterexample": {
-        "mutation": "promote supporting index to primary",
-        "observed": [
-          "https://en.wikipedia.org/wiki/The_Sorcerer%27s_House",
-          "primary"
-        ],
-        "expected": "fail"
-      },
-      "replacementRef": 13,
-      "replacementScope": "Gene Wolfe, The Sorcerer’s House, Tor, 2010, letter 1"
-    },
-    {
       "id": "sorcerers-house.must_be_co_located.1",
       "collection": "sorcerers-house",
       "sheet": "sorcerers-house",
       "kind": "must_be_co_located",
       "operands": [
-        "sh-01.json#/routes/0/stops/2",
-        "sh-01.json#/routes/1/stops/2"
+        "book-01.json#/routes/0/stops/3",
+        "book-01.json#/routes/1/stops/3"
       ],
       "evidence": "secondary",
       "force": "review",
-      "locator": "The Sorcerer’s House · Baxter \"Bax\" Dunn · stop 3 / The Sorcerer's House · George Dunn (Twin Brother) · stop 3",
-      "claim": "Both route references resolve to Front Porch at gazetteer resolution. Keep the visits independent.",
+      "locator": "The Sorcerer’s House · Bax’s first night · stop 4 / The Sorcerer’s House · Winker’s release · stop 4",
+      "claim": "Both route references resolve to The Hall at gazetteer resolution. Keep the visits independent.",
       "refs": [
         16
       ],
       "control": [
-        "Front Porch",
-        "Front Porch"
+        "The Hall",
+        "The Hall"
       ],
       "counterexample": {
         "mutation": "detach second key",
         "observed": [
-          "Front Porch",
-          "Front Porch#split"
+          "The Hall",
+          "The Hall#split"
         ],
         "expected": "fail"
       },
       "scope": "same gazetteer key",
       "register": "places.json",
-      "place": "Front Porch",
+      "place": "The Hall",
       "index": "settlements",
       "scan": {
-        "stops": 166,
-        "keys": 28,
-        "repeatedKeys": 27,
+        "stops": 23,
+        "keys": 18,
+        "repeatedKeys": 5,
         "unresolved": 0
       }
     },

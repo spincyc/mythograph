@@ -6,7 +6,7 @@ const cases = pilot();
 
 test("reversing each local table preserves every atlas and Wave 41 destination", () => {
   const stats = auditReferences();
-  assert.equal(stats["atlas-v1"].tables, 2273);
+  assert.equal(stats["atlas-v1"].tables, 2274);
   assert.ok(stats["atlas-v1"].references > 43000);
   assert.deepEqual(stats["wave-41"], { tables: 235, slots: 1764, rows: 1706, references: 3232 });
   validate(cases);

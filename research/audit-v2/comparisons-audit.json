@@ -759,10 +759,10 @@
     "assessment": {
       "V": 29,
       "C": 55,
-      "P": 20,
+      "P": 22,
       "M": 4,
       "R": 11,
-      "E": 25
+      "E": 23
     }
   },
   "witnesses": [
@@ -3861,39 +3861,52 @@
     {
       "id": "frames/3",
       "pointer": "/atlases/14/entries/3",
-      "route": "#sorcerers-house-timeline?event=sh-arrival",
+      "route": "#sorcerers-house-letters?preset=report-vs-events",
       "facet": "letter",
       "scope": "Letters 1–44 · Tor, 2010 · Primary witness",
       "locator": "The Sorcerer’s House 1, salutation, opening and return address",
       "liveEvidence": "primary",
-      "assessment": "E",
-      "review": "The addressee and the first letter match. Its recollection is a second time layer.",
+      "assessment": "P",
+      "review": "The reporting preset sets the letter’s dates against event nights. The first letter’s recollection is a second time layer.",
       "refs": [
         139
       ],
-      "file": "data/sorcerers-house-timeline/geography.json",
-      "target": "/events/0",
-      "localDate": "Letter 1",
-      "targetLocator": "The Sorcerer's House · Letter 1 · Bax Writes to Shell",
+      "file": "data/sorcerers-house-letters/geography.json",
+      "target": "/dynamic/presets/0",
+      "presetState": {
+        "mode": "events",
+        "lens": "events"
+      },
+      "sheetSources": [
+        "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 1–44",
+        "https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA197&vq=Iron%20Mike",
+        "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/"
+      ],
       "provenance": "research/unification-deep/atlases-reading.json#/endpoints/frames-promise"
     },
     {
       "id": "frames/4",
       "pointer": "/atlases/14/entries/4",
-      "route": "#sorcerers-house-timeline?event=sh-final-letter",
+      "route": "#sorcerers-house-letters?preset=trace-letter-44",
       "facet": "attribution challenged",
       "scope": "Letters 1–44 · Tor, 2010 · Disputed witness",
       "locator": "Letter 44 in relation to 41–43",
       "liveEvidence": "disputed",
-      "assessment": "E",
-      "review": "The printed heading and disputed attribution are both present.",
+      "assessment": "P",
+      "review": "The dispute preset isolates the contested closing letter. The printed heading and the attributed signature are both present.",
       "refs": [
         140
       ],
-      "file": "data/sorcerers-house-timeline/geography.json",
-      "target": "/events/26",
-      "localDate": "Letter 44",
-      "targetLocator": "The Sorcerer's House · Letter 44 · Home · Signed George",
+      "file": "data/sorcerers-house-letters/geography.json",
+      "target": "/dynamic/presets/2",
+      "presetState": {
+        "mode": "dispute",
+        "focusId": "l44"
+      },
+      "sheetSources": [
+        "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 1–44",
+        "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/"
+      ],
       "provenance": "research/unification-deep/atlases-reading.json#/endpoints/frames-signature"
     },
     {

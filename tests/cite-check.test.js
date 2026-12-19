@@ -58,7 +58,7 @@ test("dead/stub URLs and storefronts are rejected while Track B print citations 
 });
 
 test("checkCorpus flags verified Wave 1A citation issues on Gene Wolfe baselines", () => {
-  const sh = checkCorpus({ group: "sorcerers-house" });
-  assert.ok(sh.errors > 0, "expected Wave 1A sorcerers-house citation errors");
-  assert.ok(sh.findings.some(f => f.rule === "source-diversity" || f.rule === "proof-downgrade" || f.rule === "bare-google-books"));
+  const wk = checkCorpus({ group: "wizard-knight" });
+  assert.ok(wk.errors > 0, "expected Wave 1A wizard-knight citation errors");
+  assert.ok(wk.findings.some(f => f.rule === "source-diversity" || f.rule === "proof-downgrade" || f.rule === "bare-google-books"));
 });

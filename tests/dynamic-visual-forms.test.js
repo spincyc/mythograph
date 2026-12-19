@@ -117,9 +117,9 @@ function createMockCtx() {
   return mock;
 }
 
-test("all 58 collection timelines encode dynamic axes, projections, presets, and playhead sampling cleanly", () => {
+test("all 57 collection timelines encode dynamic axes, projections, presets, and playhead sampling cleanly", () => {
   const ids = TIMELINE_IDS.filter(id => core.includes(id));
-  assert.equal(ids.length, 58);
+  assert.equal(ids.length, 57);
   const { worlds } = compile({ ids });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
 
@@ -248,8 +248,8 @@ test("all 26 genealogies support dynamic panel reflow, lineage cones, era rails,
   assert.ok(dissolve.nodes.some((n) => n._dissolved), "Dark dissolve-the-knot must dissolve erased knot nodes");
 });
 
-test("all 65 analytical diagrams across all 14 archetypes expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
-  assert.equal(DIAGRAM_IDS.length, 65);
+test("all 64 analytical diagrams across all 14 archetypes expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
+  assert.equal(DIAGRAM_IDS.length, 64);
   const { worlds } = compile({ ids: DIAGRAM_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
   const archCounts = {};

@@ -76,10 +76,12 @@ test("every published event, link and identity has a passage and source in its o
   const maps = require("../data/collection.json").maps;
   const ids = maps.map((p) => p.split("/")[0]).filter((id) => /-(timeline|genealogy)$/.test(id));
   const diagrams = compile({ ids }).worlds;
-  const timelines = new Set(diagrams.filter((w) => w.geography.chart === "timeline").map((w) => w.title));
+  const orderIds = maps.map((p) => p.split("/")[0]).filter((id) => /-(timeline|letters)$/.test(id));
+  const orders = new Set(compile({ ids: orderIds }).worlds
+    .filter((w) => w.geography.chart === "timeline" || w.geography.archetype === "board").map((w) => w.title));
   for (const w of diagrams) {
     const g = w.geography;
-    assert.ok(timelines.has(w.title), w.title);
+    assert.ok(orders.has(w.title), w.title);
     if (g.chart === "timeline") {
       assert.ok(g.chronology.basis && g.chronology.uncertainty && g.chronology.refs.length, w.id);
       const books = new Set(w.books.map((b) => b.title));

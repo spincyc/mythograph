@@ -45,11 +45,13 @@ Both maps have Able and Escan emerge at Burning Mountain. The timeline preserves
 <a id="reading-144"></a>
 ## The Sorcerer's House
 
-[Record](../../data/sorcerers-house-testimony/geography.json#L213) · [View](../../data/sorcerers-house-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#sorcerers-house) · [Wave 42](../../research/verification-v7/speculative.md#sorcerers-house)
+[Record](../../data/sorcerers-house-letters/geography.json) · [View](../../data/sorcerers-house-genealogy/geography.json) · [Wave 41](../../research/verification-v6/memory.md#sorcerers-house) · [Wave 42](../../research/verification-v7/speculative.md#sorcerers-house)
 
 Checks [1 correct · partial](../../research/verification-v7/speculative.md#sorcerers-house-1), [2 correct · partial](../../research/verification-v7/speculative.md#sorcerers-house-2), [3 correct · indirect](../../research/verification-v7/speculative.md#sorcerers-house-3), [4 correct · document](../../research/verification-v7/speculative.md#sorcerers-house-4), [5](../../research/verification-v6/memory.md#sorcerers-house-5)
 
-The timeline links Doris’s Letter 42 back to Nicholas’s call in Letter 41. The testimony graph files her account of forcing him into his trunk with the Black House deed letters.
+**Who could have written the last letter in Bax’s correspondence?**
+
+The letters board links Doris’s Letter 42 back to Nicholas’s call in Letter 41. Her account of forcing him into his trunk sits in the comb, kept out of the deed chain that lights Letters 2 and 34.
 
 **Design** · Give Doris’s letter its own node. Selecting it should place her account beside Bax’s account of answering the call on the Skotos Strip.
 

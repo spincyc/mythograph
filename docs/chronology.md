@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,740 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,693 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1646 connections, including 269 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1635 connections, including 267 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -23,7 +23,6 @@ The reader’s **Links** view lets you inspect 1646 connections, including 269 j
 | [Empire of Salt](#empire-of-salt) | braid | 3 books | 29 | 5 |
 | [The Green Bone Saga](#green-bone) | braid | 3 books | 45 | 8 |
 | [The Wizard Knight](#wizard-knight) | warp · dilation | 2 books | 43 | 9 |
-| [The Sorcerer's House](#sorcerers-house) | clock | 1 book | 47 | 11 |
 | [Gormenghast](#gormenghast) | chronicle | 3 books | 39 | 8 |
 | [The Books of Babel](#babel) | braid | 4 books | 43 | 8 |
 | [Piranesi](#piranesi) | clock | 1 book | 29 | 5 |
@@ -304,13 +303,6 @@ Able recounts the two volumes in a letter to Ben. The rows compare the time he e
 Follow the exchanges at sea, at the end of The Knight and on Escan’s return. Toug reports Able’s death before the reader learns how much time Able has spent above.
 
 Able reports a gap of three years when he rejoins the ship. Later he experiences about twenty years in Skai while only days pass below. Neither experience supplies a constant rate for all seven realms.
-
-<a id="sorcerers-house"></a>
-## [The Sorcerer's House](../data/sorcerers-house-timeline/geography.json)
-
-The 2010 edition arranges 44 letters followed by a Compiler’s Note. Each stop uses the number of the letter that reports the episode. [1](https://books.google.com/books?id=QXHEG4KIiyAC) [2](https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-22-25/) [3](https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-26-30/) [4](https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/)
-
-Bax splits the evening with Doris across several letters to different people. Doris’s later explanation returns to the events in letter 41. The signature on the last letter is evidence of the name used, while the writer’s identity remains disputed.
 
 <a id="gormenghast"></a>
 ## [Gormenghast](../data/gormenghast-timeline/geography.json)

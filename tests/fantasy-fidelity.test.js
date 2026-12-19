@@ -103,27 +103,44 @@ test("Gylf and Old Man Toug join Able before his ascent to Skai", () => {
   assert.doesNotMatch(event(g, "wk-skai-battles").note, /winning.*Gylf/);
 });
 
-test("the 2010 Sorcerer's House timeline follows the 44 letters and separates the Compiler’s Note", () => {
-  const g = timeline("sorcerers-house");
-  const d = volume("sorcerers-house", 1);
-  const house = data("sorcerers-house/sh-01");
-  assert.doesNotMatch(JSON.stringify([g, d, house]), /sixty-five|65[- ]letter|LXV|letters? [IVXL]+\b/i);
-  assert.deepEqual(g.axis.ticks.map((t) => t.label), ["Letters 1–11", "Letters 12–22", "Letters 23–33", "Letters 34–44"]);
-  assert.deepEqual(g.clock.chimes.map((t) => t.label), g.axis.ticks.map((t) => t.label));
-  assert.deepEqual(d.routes[0].stops, g.events.map((e) => e.name));
-  for (const e of g.events) {
-    assert.ok(e.t >= 1 && e.t <= 44);
-    assert.equal(e.date, "Letter " + e.t);
-    cited(g, e, "QXHEG4KIiyAC");
-    assert.ok(e.refs.some((i) => {
-      const range = g.sources[i].match(/letters-(\d+)-(\d+)/);
-      return range && e.t >= Number(range[1]) && e.t <= Number(range[2]);
-    }), e.name + " requires a reference to its letter");
+test("the 2010 Sorcerer's House letters board follows the 44 letters and separates the Compiler’s Note", () => {
+  const g = data("sorcerers-house-letters/geography");
+  const house = data("sorcerers-house/book-01");
+  assert.doesNotMatch(JSON.stringify([g, house]), /sixty-five|65[- ]letter|LXV|letters? [IVXL]+\b/i);
+  const axis = g.spec.find((m) => m.mark === "axis");
+  assert.deepEqual(axis.range, [1, 44]);
+  assert.equal(axis.label, "Print order");
+  const letters = g.spec.filter((m) => /^l\d\d$/.test(m.id || ""));
+  assert.equal(letters.length, 44);
+  assert.ok(letters.every((m, i) => i === 0 || letters[i - 1].at[0] < m.at[0]), "the comb keeps print order");
+  for (const m of letters) {
+    assert.equal(m.locator, "Letter " + Number(m.id.slice(1)));
+    assert.ok(m.name.startsWith("Letter " + Number(m.id.slice(1)) + " · "), m.id + " name carries its number");
+    assert.ok(m.refs.includes(0), m.id + " cites the edition");
   }
-  assert.equal(g.events.at(-1).t, 44);
-  assert.match(g.events.at(-1).note, /Compiler’s Note/);
-  assert.equal(event(g, "sh-george-suspects").t, 22);
-  assert.equal(event(g, "sh-cellar-trap").t, 41);
+  // One dinner is told three times, and the siege night keeps its own square.
+  const nights = g.spec.filter((m) => m.mark === "link" && m.lens === "events");
+  assert.deepEqual(nights.filter((l) => l.to === "night-lakeshore").map((l) => l.from), ["l23", "l25", "l26"]);
+  assert.equal(g.spec.find((m) => m.id === "night-siege").locator, "Letter 41");
+  // The deed chain and the duel keep their own letters; the trunk call is kept apart from the deed.
+  assert.deepEqual(["deed-chain", "duel-chain", "who-signs"].map(id => {
+    const { from, to } = g.spec.find((m) => m.id === id);
+    return [from, to];
+  }), [["l02", "l34"], ["l37", "l44"], ["l41", "l44"]]);
+  assert.ok(g.spec.find((m) => m.id === "l02").refs.includes(1), "the deed letter cites the deed page");
+  assert.ok(g.spec.find((m) => m.id === "l24").refs.includes(2), "Shell’s report cites Iron Mike");
+  const georgeOut = g.spec.find((m) => m.id === "hub-george-out");
+  assert.equal(georgeOut.text.split("·").length, 14);
+  assert.match(g.spec.find((m) => m.id === "silence").text, /challenge, Letter 37/);
+  // The closing letter stays disputed, and the Compiler’s Note is kept apart from it.
+  const l44 = letters.find((m) => m.id === "l44");
+  assert.match(l44.name, /Home! · Signed George/);
+  assert.match(l44.note, /disputed/);
+  const compiler = g.spec.find((m) => m.id === "compiler");
+  assert.match(compiler.text, /p\. 299/);
+  assert.match(compiler.note, /authorship of Letter 44 open/);
+  assert.ok(compiler.refs.includes(4));
+  assert.match(g.spec.find((m) => m.id === "as-printed").text, /p\. 295 · the compiler prints it as George’s/);
 });
 
 test("Flay returns from exile to face Swelter", () => {

@@ -21,7 +21,7 @@ test("each live collection opens on its first registered sheet and lists its act
   }
 
   assert.equal(version, 1);
-  assert.equal(collections.length, 58);
+  assert.equal(collections.length, 57);
   assert.deepEqual(collections.map((c) => c.id).sort(), [...live.keys()].sort());
   assert.deepEqual(collections.map((c) => c.title).sort(), [...shelves.keys()].sort());
   for (const { id, title, worldId, visualForms } of collections) {

@@ -1,0 +1,414 @@
+{
+  "chart": "genealogy",
+  "note": "Three pairs of twins, two men in one name, and one signature in dispute. The Dunns raised Bax and George; the Blacks kept Emlyn and Ieuan; Martha belongs to both families, and so does the house.",
+  "sources": [
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 1–44",
+    "https://reactormag.com/excerpt-the-sorcerers-house-by-gene-wolfe/",
+    "https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA20&vq=deed",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 5",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 7",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 31",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 36",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/",
+    "https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/",
+    "https://www.publishersweekly.com/9780765324580"
+  ],
+  "cartouche": [700, 40],
+  "brief": "docs/briefs/memory.md#sorcerers-house",
+  "houses": [
+    { "id": "black", "name": "Black", "color": "#5a4a3a" },
+    { "id": "dunn", "name": "Dunn", "color": "#3f5f7a" },
+    { "id": "faerie", "name": "Of Faerie", "color": "#3b6e58" },
+    { "id": "town", "name": "Medicine Man", "color": "#55606e" }
+  ],
+  "bands": [
+    {
+      "id": "row-0",
+      "label": "The parents, in two worlds",
+      "left": 24,
+      "right": 1376,
+      "top": 86,
+      "bottom": 294,
+      "kind": "generation"
+    },
+    {
+      "id": "row-1",
+      "label": "The twins, and the house’s others",
+      "left": 24,
+      "right": 1376,
+      "top": 316,
+      "bottom": 524,
+      "kind": "generation"
+    },
+    {
+      "id": "row-2",
+      "label": "The correspondents, and the trunk",
+      "left": 24,
+      "right": 1376,
+      "top": 546,
+      "bottom": 754,
+      "kind": "generation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ambrosius",
+      "name": "Ambrosius",
+      "epithet": "A sorcerer of Faerie",
+      "house": "faerie",
+      "locator": "Letter 9",
+      "note": "Emlyn’s master. In Emlyn’s account, Ambrosius stands against Goldwurm.",
+      "refs": [5],
+      "at": [123.3, 190],
+      "generation": 0
+    },
+    {
+      "id": "zwart",
+      "name": "Zwart Black",
+      "epithet": "Master of Black House",
+      "house": "black",
+      "major": true,
+      "forms": [
+        {
+          "name": "Zwart Black",
+          "kind": "name",
+          "certainty": "canonical",
+          "refs": [8],
+          "context": "Letter 36 · The butler speaks of the master of Black House."
+        },
+        {
+          "name": "Mr. Black",
+          "kind": "alias",
+          "certainty": "canonical",
+          "refs": [2],
+          "context": "The deed, p. 20 · Mr. Black deeded Bax the house."
+        },
+        {
+          "name": "Old Nick, the butler",
+          "kind": "disguise",
+          "certainty": "canonical",
+          "refs": [8],
+          "context": "The tramp taken on as butler in Letter 18; Zwart drops the disguise with a golden staff in Letter 41."
+        },
+        {
+          "name": "Goldwurm",
+          "kind": "identity",
+          "certainty": "inferred",
+          "refs": [5],
+          "context": "Letter 9 · Emlyn’s word for Ambrosius’s enemy; that he is Zwart is the reread’s inference."
+        }
+      ],
+      "locator": "Letters 36 and 41",
+      "note": "Bax’s butler speaks of Zwart, and in Letter 41 Zwart drops the Old Nick disguise with a golden staff, hails Bax as a brother sorcerer, and agrees to return to Faerie with Martha. Whether he is Goldwurm is an inference.",
+      "refs": [8, 9],
+      "at": [224, 190],
+      "generation": 0
+    },
+    {
+      "id": "martha",
+      "name": "Martha Murrey",
+      "epithet": "Real-estate agent, Thelma’s twin",
+      "house": "black",
+      "major": true,
+      "locator": "Letters 2 and 34",
+      "note": "Martha shows Bax his name on the deed, p. 20, and explains in Letter 34 that giving him the house was her own decision. She is Thelma Naber’s twin and the mother of four sons, two raised in each world.",
+      "refs": [2, 7, 10],
+      "at": [367.9, 190],
+      "generation": 0
+    },
+    {
+      "id": "thelma",
+      "name": "Thelma Naber",
+      "epithet": "The neighbour",
+      "house": "town",
+      "locator": "Letter 34",
+      "note": "Mrs. Naber lives beside Black House. Letter 34 reveals her as Martha Murrey’s twin.",
+      "refs": [0, 7],
+      "at": [483.6, 190],
+      "generation": 0
+    },
+    {
+      "id": "dunns",
+      "name": "The Dunns",
+      "epithet": "Who raised the twins",
+      "house": "dunn",
+      "kind": "composite",
+      "locator": "Letters 1–2",
+      "note": "Bax and George, orphaned, were raised by the Dunns, and named for an aunt Carla Baxter and an uncle George. The house in the letters comes to Bax from the other side of his family.",
+      "refs": [0, 1],
+      "at": [582.4, 190],
+      "generation": 0
+    },
+    {
+      "id": "toby",
+      "name": "Toby",
+      "epithet": "Old Nick’s hound",
+      "house": "black",
+      "kind": "animal",
+      "locator": "Letter 31",
+      "note": "The tramp keeps a hound. Toby’s barking alerts Bax and Doris to the cellar.",
+      "refs": [6],
+      "at": [75, 420],
+      "generation": 1
+    },
+    {
+      "id": "emlyn",
+      "name": "Emlyn",
+      "epithet": "Ambrosius’s apprentice",
+      "house": "black",
+      "major": true,
+      "locator": "Letters 2 and 9",
+      "note": "Startled by Bax in the dark of the house, the boy drops the Longlight and the Triannulus, then teaches the rings and speaks for Ambrosius against Goldwurm.",
+      "refs": [1, 5],
+      "at": [175.6, 420],
+      "generation": 1
+    },
+    {
+      "id": "ieuan",
+      "name": "Ieuan",
+      "epithet": "His twin",
+      "house": "black",
+      "locator": "Letter 7",
+      "note": "Ieuan attacks Bax in the house. The letters mistake him for Emlyn more than once.",
+      "refs": [4, 0],
+      "at": [276.2, 420],
+      "generation": 1
+    },
+    {
+      "id": "winker",
+      "name": "Winker Inari",
+      "epithet": "A foxwoman of Faerie",
+      "house": "faerie",
+      "kind": "animal",
+      "major": true,
+      "locator": "Letters 5, 20 and 31",
+      "note": "Freed from the cage in the attic, Winker leads Bax through the upstairs window into Faerie, takes him to Manjushri’s shrine, and gives him the Fox Sword. She is no one’s twin and not Emlyn.",
+      "refs": [3, 6],
+      "at": [373.3, 420],
+      "generation": 1
+    },
+    {
+      "id": "bax",
+      "name": "Bax Dunn",
+      "epithet": "Out of prison, in the house",
+      "house": "dunn",
+      "major": true,
+      "locator": "Letters 1–2",
+      "note": "Paroled, Bax writes the first letter from the Riverman Inn, finds the house his name is already on, and stays. He writes 29 of the 44 letters.",
+      "refs": [0, 1],
+      "at": [483.4, 420],
+      "generation": 1
+    },
+    {
+      "id": "george",
+      "name": "George Dunn",
+      "epithet": "His twin, in jail, then on bail",
+      "house": "dunn",
+      "major": true,
+      "locator": "Letters 30 and 37",
+      "note": "George interrupts the reading of the will, is released on bail, writes Faerie he means to rule it, and challenges Bax to a duel. His letter 37 is his only uncontested word.",
+      "refs": [0, 12],
+      "at": [604.4, 420],
+      "generation": 1
+    },
+    {
+      "id": "nicholas",
+      "name": "Nicholas",
+      "epithet": "A vampire, in the trunk",
+      "major": true,
+      "locator": "Letters 31 and 41",
+      "note": "Nicholas travels in the trunk of the antique car. George opens it in Letter 31 and chases him indoors; on the night of the siege George, Doris and Madame Orizia shut him back in, and he calls Bax on Doris’s phone.",
+      "refs": [6, 8],
+      "at": [719.1, 420],
+      "generation": 1
+    },
+    {
+      "id": "doris",
+      "name": "Doris Griffin",
+      "epithet": "Bax’s agent, then his farewell",
+      "house": "town",
+      "locator": "Letters 2, 40 and 42",
+      "note": "Doris sends Bax to Martha, writes him a farewell, then explains how she helped shut Nicholas into his trunk while Bax was on the strip.",
+      "refs": [0],
+      "at": [333.5, 650],
+      "generation": 2
+    },
+    {
+      "id": "orizia",
+      "name": "Madame Orizia",
+      "epithet": "Her help, and her bill",
+      "house": "town",
+      "locator": "Letters 19 and 43",
+      "note": "Madame Orizia offers her help with the house at Millie’s suggestion, helps confine Nicholas on the night of the siege, and encloses her bill.",
+      "refs": [0],
+      "at": [448.4, 650],
+      "generation": 2
+    },
+    {
+      "id": "shell",
+      "name": "Shell",
+      "epithet": "Bax’s former cellmate",
+      "house": "town",
+      "locator": "Letters 1 and 24",
+      "note": "The first letter goes to Shell. From prison he passes on Iron Mike’s story of Skotos, p. 197, and advice for the duel.",
+      "refs": [0],
+      "at": [550.5, 650],
+      "generation": 2
+    },
+    {
+      "id": "millie",
+      "name": "Millie",
+      "epithet": "Writes to Bax in her own hand",
+      "house": "town",
+      "major": true,
+      "locator": "Letters 16 and 44",
+      "note": "Millie opens a private exchange with Bax, sends him her photograph, and warns him about George. The closing letter is addressed to her, with a promise of travel.",
+      "refs": [0, 11],
+      "at": [665.9, 650],
+      "generation": 2
+    },
+    {
+      "id": "trunk",
+      "name": "The trunk",
+      "epithet": "In the antique car",
+      "kind": "artifact",
+      "major": true,
+      "locator": "Letters 14, 31 and 41",
+      "note": "The inheritance includes an antique car and a trunk. Nicholas is freed from it once and shut back in on the night of the siege.",
+      "refs": [6, 8],
+      "at": [775.4, 650],
+      "generation": 2
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["zwart", "martha"],
+      "children": ["emlyn", "ieuan"],
+      "kind": "liaison",
+      "label": "Eloped to Faerie",
+      "note": "Zwart and Martha eloped to Faerie and raised Emlyn and Ieuan there. In Letter 41 they return together.",
+      "at": [287.3, 190],
+      "busY": 305
+    }
+  ],
+  "edges": [
+    {
+      "from": "zwart",
+      "to": "bax",
+      "kind": "secret-parent",
+      "label": "Father, hidden",
+      "certainty": "canonical",
+      "note": "Not said until Letter 34, and only fully in Letter 41.",
+      "via": [[60,120], [130,470], [424,470]]
+    },
+    { "from": "martha", "to": "bax", "kind": "secret-parent", "label": "Mother, hidden", "certainty": "canonical" },
+    {
+      "from": "zwart",
+      "to": "george",
+      "kind": "secret-parent",
+      "label": "Father, hidden",
+      "certainty": "canonical",
+      "via": [[280,100], [950,100], [950,343], [690,388], [650,402]]
+    },
+    {
+      "from": "martha",
+      "to": "george",
+      "kind": "secret-parent",
+      "label": "Mother, hidden",
+      "certainty": "canonical",
+      "via": [[430,130], [870,130], [870,320], [620,402]]
+    },
+    { "from": "dunns", "to": "bax", "kind": "adoptive", "label": "Raised him", "certainty": "canonical" },
+    { "from": "dunns", "to": "george", "kind": "adoptive", "label": "Raised him", "certainty": "canonical" },
+    { "from": "martha", "to": "thelma", "kind": "kin", "label": "Twins", "certainty": "canonical" },
+    { "from": "bax", "to": "george", "kind": "kin", "label": "Twins", "certainty": "canonical" },
+    { "from": "emlyn", "to": "ieuan", "kind": "kin", "label": "Twins", "certainty": "canonical" },
+    {
+      "from": "ambrosius",
+      "to": "emlyn",
+      "kind": "patronage",
+      "label": "Master of the apprentice",
+      "certainty": "canonical"
+    },
+    {
+      "from": "winker",
+      "to": "bax",
+      "kind": "patronage",
+      "label": "Frees the fox, gives the sword",
+      "certainty": "canonical"
+    },
+    {
+      "from": "orizia",
+      "to": "bax",
+      "kind": "patronage",
+      "label": "Her help with the house",
+      "certainty": "canonical"
+    },
+    {
+      "from": "zwart",
+      "to": "toby",
+      "kind": "bond",
+      "label": "Keeps the hound",
+      "certainty": "canonical",
+      "via": [[60,120]]
+    },
+    {
+      "from": "george",
+      "to": "nicholas",
+      "kind": "bond",
+      "label": "Frees him once, shuts him back",
+      "certainty": "canonical"
+    },
+    {
+      "from": "nicholas",
+      "to": "trunk",
+      "kind": "possession",
+      "label": "Confined in the trunk",
+      "certainty": "canonical"
+    },
+    { "from": "bax", "to": "doris", "kind": "liaison", "label": "Ends in Letter 40", "certainty": "canonical" },
+    {
+      "from": "george",
+      "to": "millie",
+      "kind": "professed",
+      "label": "The last letter proposes travel",
+      "certainty": "disputed"
+    },
+    {
+      "from": "bax",
+      "to": "george",
+      "kind": "substitution",
+      "label": "Letter 44 in Bax’s hand?",
+      "certainty": "disputed",
+      "note": "The closing letter is signed George and addressed to Millie. The reread argues Bax wrote it. The signature stays as printed."
+    },
+    { "from": "shell", "to": "bax", "kind": "bond", "label": "Cellmates", "certainty": "canonical" }
+  ],
+  "keyLabels": { "substitution": "One name signed for another", "possession": "Confined in the trunk" },
+  "annotations": [
+    {
+      "at": [990, 96],
+      "width": 300,
+      "kind": "note",
+      "title": "Named for",
+      "text": "The Dunns raised the twins and named them: Bax for an aunt Carla Baxter, George for an uncle George. The house comes to Bax from the other side of his family, unexplained until Letter 34."
+    },
+    {
+      "at": [990, 296],
+      "width": 300,
+      "kind": "note",
+      "title": "Two men, not one",
+      "text": "Old Nick the butler is Zwart Black in a disguise he drops in Letter 41, golden staff in hand. Nicholas is another man entirely: a vampire who travels in the trunk of the antique car. Winker the foxwoman is not Emlyn."
+    },
+    {
+      "at": [990, 566],
+      "width": 300,
+      "kind": "note",
+      "title": "The estate",
+      "text": "Bax’s name is on the deed before he has bought anything, p. 20. Martha shows him in Letter 2 and explains in Letter 34. In Letter 41 Zwart and Martha return to Faerie, and the last letter tells Millie that Bax has left for it."
+    }
+  ]
+}

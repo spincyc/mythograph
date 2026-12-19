@@ -698,7 +698,7 @@ Crookall places Jahlee’s explanation before Hoof and his collaborators take ov
 <a id="sorcerers-house"></a>
 ## The Sorcerer’s House
 
-[Previous readings](../verification-v6/memory.md#sorcerers-house) · [Atlas record](../../data/sorcerers-house-timeline/map.json)
+[Previous readings](../verification-v6/memory.md#sorcerers-house) · [Atlas record](../../data/sorcerers-house-letters/map.json)
 
 <a id="sorcerers-house-1"></a>
 ### 1. Letters 2–3 and 34, title to Black House
@@ -711,7 +711,7 @@ The letter summaries give Bax as the writer both times. He tells George that Mr.
 - [The Duchy of Cumberbatch, letters 34–37 and Martha’s explanation](https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/) · guide
 - [Gene Wolfe, The Sorcerer’s House, p. 20, presentation of the deed (Google Books preview)](https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA20&vq=deed) · text
 
-**Atlas edits** · [sorcerers-house-testimony/geography.json](../../data/sorcerers-house-testimony/geography.json) · [sorcerers-house-timeline/geography.json](../../data/sorcerers-house-timeline/geography.json)
+**Atlas edits** · [sorcerers-house-letters/geography.json](../../data/sorcerers-house-letters/geography.json)
 
 <a id="sorcerers-house-2"></a>
 ### 2. Letters 22–25, Trelawny’s office and the return from dinner
@@ -723,7 +723,7 @@ Bax reports George’s interruption and the subsequent dinner in the surrounding
 - [The Duchy of Cumberbatch, letters 22–25, the will and Shell’s report](https://duchyofcumberbatch.wordpress.com/2015/06/21/the-sorcerers-house-letters-22-25/) · guide
 - [Gene Wolfe, The Sorcerer’s House, p. 197, Letter 24, Iron Mike (Google Books preview)](https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA197&vq=Iron%20Mike) · text
 
-**Atlas edits** · [sorcerers-house-testimony/geography.json](../../data/sorcerers-house-testimony/geography.json) · [sorcerers-house-timeline/geography.json](../../data/sorcerers-house-timeline/geography.json)
+**Atlas edits** · [sorcerers-house-letters/geography.json](../../data/sorcerers-house-letters/geography.json)
 
 <a id="sorcerers-house-3"></a>
 ### 3. Letters 40–43, Nicholas and the Skotos Strip
@@ -735,7 +735,7 @@ Doris’s farewell precedes her intervention with George and Madame Orizia. The 
 - [The Duchy of Cumberbatch, letters 38–40 and Doris’s departure](https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-38-40/) · guide
 - [The Duchy of Cumberbatch, letters 41–44 and the case for impersonation](https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/) · guide
 
-**Atlas edits** · [sorcerers-house-testimony/geography.json](../../data/sorcerers-house-testimony/geography.json) · [sorcerers-house-timeline/geography.json](../../data/sorcerers-house-timeline/geography.json) · [sorcerers-house/geography.json](../../data/sorcerers-house/geography.json)
+**Atlas edits** · [sorcerers-house-letters/geography.json](../../data/sorcerers-house-letters/geography.json) · [sorcerers-house/geography.json](../../data/sorcerers-house/geography.json)
 
 <a id="sorcerers-house-4"></a>
 ### 4. Letter 44 and the Compiler’s Note
@@ -748,7 +748,7 @@ The edition lists Home on page 295 and the Compiler’s Note separately on page 
 - [Tor 2010 contents in Google Books, Home and the Compiler’s Note](https://books.google.com/books?id=QXHEG4KIiyAC) · publisher
 - [Goodreads discussion of the compiler and the twin impersonation hypothesis](https://www.goodreads.com/topic/show/2061344-sorcerer-s-house-discussion) · community
 
-**Atlas edits** · [sorcerers-house-testimony/geography.json](../../data/sorcerers-house-testimony/geography.json)
+**Atlas edits** · [sorcerers-house-letters/geography.json](../../data/sorcerers-house-letters/geography.json)
 
 <a id="stormlight"></a>
 ## The Stormlight Archive
