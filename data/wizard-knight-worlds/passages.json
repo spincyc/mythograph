@@ -1,8 +1,6 @@
 [
-  { "from": "Parka’s Presence", "to": "Moss-Wood Glade", "mode": "portal", "via": [[322,310], [326,480]] },
   { "from": "Parka’s Presence", "to": "Dream", "mode": "portal", "via": [[705,198], [1160,286], [1260,412]] },
-  { "from": "Minnesota Cabin (America)", "to": "Moss-Wood Glade", "mode": "portal", "via": [[252,574], [284,618]] },
-  { "from": "Moss-Wood Glade", "to": "Bluestone Island", "mode": "portal", "via": [[358,566], [380,522]] },
+  { "from": "America (Cabin & Downs)", "to": "Moss-Wood Glade", "mode": "portal", "via": [[252,574], [284,618]] },
   { "from": "Irringsmouth & Celidon", "to": "Moss-Wood Glade", "mode": "portal", "via": [[528,566], [430,622]] },
   { "from": "Glennidam", "to": "Moss-Wood Glade", "mode": "portal", "via": [[568,572], [442,626]] },
   { "from": "Irringsmouth & Celidon", "to": "Glennidam", "mode": "land", "via": [[608,504]] },
@@ -10,7 +8,7 @@
   { "from": "Irringsmouth & Celidon", "to": "Tower of Glas", "mode": "sea", "via": [[538,530], [512,564]] },
   { "from": "Irringsmouth & Celidon", "to": "Utgard (Jotunland)", "mode": "land", "via": [[694,474], [812,456]] },
   { "from": "Utgard (Jotunland)", "to": "Grotto of the Griffin", "mode": "land", "via": [[816,444]] },
-  { "from": "Grotto of the Griffin", "to": "Well of Eterne (Sea Aelf Grotto)", "mode": "portal", "via": [[706,558]] },
+  { "from": "Grotto of the Griffin", "to": "Well of Eterne (Aelfrice Well)", "mode": "portal", "via": [[706,558]] },
   {
     "from": "Grotto of the Griffin",
     "to": "Valfather’s Castle",
@@ -29,24 +27,20 @@
   { "from": "Utgard (Jotunland)", "to": "Dream", "mode": "portal", "via": [[1056,384], [1184,412]] },
   { "from": "Utgard (Jotunland)", "to": "Kingsdoom & Thortower", "mode": "land", "via": [[856,474]] },
   { "from": "Kingsdoom & Thortower", "to": "Irringsmouth & Celidon", "mode": "land", "via": [[694,514]] },
-  { "from": "Kingsdoom & Thortower", "to": "Well of Eterne (Sea Aelf Grotto)", "mode": "portal", "via": [[768,578]] },
-  { "from": "Kingsdoom & Thortower", "to": "Moss-Wood Glade", "mode": "portal", "via": [[640,578], [462,622]] },
+  { "from": "Kingsdoom & Thortower", "to": "Well of Eterne (Aelfrice Well)", "mode": "portal", "via": [[768,578]] },
   {
-    "from": "Moss-Wood Glade",
-    "to": "Threshold of the Most Low God",
-    "mode": "portal",
-    "via": [[418,728], [546,824]]
+    "from": "Mountain of Fire (Burning Mountain)",
+    "to": "Irringsmouth & Celidon",
+    "mode": "land",
+    "via": [[846,518]]
   },
   {
-    "from": "Threshold of the Most Low God",
+    "from": "Mountain of Fire (Burning Mountain)",
     "to": "Kingsdoom & Thortower",
-    "mode": "portal",
-    "via": [[884,836], [916,718], [872,576]]
+    "mode": "land",
+    "via": [[916,492]]
   },
-  { "from": "Burning Mountain", "to": "Setr’s Fire-Cavern", "mode": "portal", "via": [[1034,608], [1020,742]] },
-  { "from": "Burning Mountain", "to": "Irringsmouth & Celidon", "mode": "land", "via": [[846,518]] },
-  { "from": "Burning Mountain", "to": "Kingsdoom & Thortower", "mode": "land", "via": [[916,492]] },
-  { "from": "Burning Mountain", "to": "Greenflood", "mode": "land", "via": [[1076,496]] },
+  { "from": "Mountain of Fire (Burning Mountain)", "to": "Greenflood", "mode": "land", "via": [[1076,496]] },
   { "from": "Irringsmouth & Celidon", "to": "Greenflood", "mode": "land", "via": [[864,524]] },
   { "from": "Kingsdoom & Thortower", "to": "Greenflood", "mode": "land", "via": [[964,520]] },
   { "from": "Greenflood", "to": "Moss-Wood Glade", "mode": "portal", "via": [[880,608], [576,636]] },
@@ -60,9 +54,32 @@
   { "from": "Setr’s Fire-Cavern", "to": "Tower of Glas", "mode": "portal", "via": [[790,728], [608,646]] },
   { "from": "Tower of Glas", "to": "Kulili’s Deep", "mode": "sea", "via": [[532,642]] },
   { "from": "Tower of Glas", "to": "Utgard (Jotunland)", "mode": "portal", "via": [[632,512], [794,462]] },
-  { "from": "Bluestone Island", "to": "Irringsmouth & Celidon", "mode": "sea", "via": [[478,514]] },
-  { "from": "Tower of Glas", "to": "Burning Mountain", "mode": "portal", "via": [[640,568], [886,526]] },
+  { "from": "Parka’s Presence", "to": "Parka’s Cave", "mode": "portal", "via": [[456,336]] },
+  { "from": "Moss-Wood Glade", "to": "Parka’s Cave", "mode": "portal", "via": [[386,574]] },
+  { "from": "Parka’s Cave", "to": "Bluestone Island", "mode": "land", "via": [[456,500]] },
+  { "from": "Bluestone Island", "to": "Irringsmouth & Celidon", "mode": "sea", "via": [[516,510]] },
+  {
+    "from": "Tower of Glas",
+    "to": "Mountain of Fire (Burning Mountain)",
+    "mode": "portal",
+    "via": [[612,560], [872,514]]
+  },
+  {
+    "from": "Mountain of Fire (Burning Mountain)",
+    "to": "Setr’s Fire-Cavern",
+    "mode": "portal",
+    "via": [[1032,608]]
+  },
   { "from": "Setr’s Fire-Cavern", "to": "Irringsmouth & Celidon", "mode": "portal", "via": [[834,718], [634,588]] },
   { "from": "Moss-Wood Glade", "to": "Grotto of the Griffin", "mode": "portal", "via": [[456,566], [622,488]] },
-  { "from": "Dream", "to": "Kingsdoom & Thortower", "mode": "portal", "via": [[1146,486], [964,496]] }
+  { "from": "Dream", "to": "Kingsdoom & Thortower", "mode": "portal", "via": [[1146,486], [964,496]] },
+  { "from": "Kingsdoom & Thortower", "to": "Thortower Deep Stairs", "mode": "land", "via": [[844,572]] },
+  { "from": "Thortower Deep Stairs", "to": "Setr’s Fire-Cavern", "mode": "portal", "via": [[948,666], [984,716]] },
+  { "from": "Setr’s Fire-Cavern", "to": "Threshold of the Most Low God", "mode": "portal", "via": [[872,834]] },
+  {
+    "from": "Threshold of the Most Low God",
+    "to": "Kingsdoom & Thortower",
+    "mode": "portal",
+    "via": [[762,796], [834,622]]
+  }
 ]

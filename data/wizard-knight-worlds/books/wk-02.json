@@ -1,12 +1,18 @@
 {
   "title": "The Wizard",
   "series": "The Wizard Knight",
-  "limits": "Time rates across the seven worlds are uncalibrated in the text: Skai compares roughly twenty years above to days below (The Wizard, p. 27), Garsecg’s sea costs three years (The Knight, p. 205), and Muspel costs a year (The Knight, p. 231).",
+  "limits": "Time slows progressively descending the seven worlds: twenty years in Skai pass as days in Mythgarthr (The Wizard, Ch. 3), Aelfrice costs three years (The Knight, Ch. 28), Muspel costs a year (The Knight, Ch. 31), and half a day to Niflheim spans winter to high summer (The Wizard, Ch. 36).",
   "sources": [
-    "Gene Wolfe, The Wizard (Tor Books, 2004), chs. 1–40",
-    "https://books.google.com/books?id=eqJNGDbj6fAC&pg=PA27&vq=Skai",
-    "https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-38-40/",
-    "https://www.wolfewiki.com/pmwiki/pmwiki.php?n=Main.TheWizardKnight"
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 1–5, “I’m a Knight”–“Confidences”",
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 6–14, “Utgard!”–“Utgard and the Plain”",
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 27–32, “Redhall”–“Trial by Arms”",
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 33–35, “Under Thortower”–“Down”",
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 36–37, “The Fight Before the Gate”–“Five Fates and Three Wishes”",
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 38–39, “Dragon Soldiers”–“It Thirsts”",
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Ch. 40, “The River Battle”",
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Ch. 22, “Lost Loves”",
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 23–26, “The Battle of Utgard”–“Sea Dragons”",
+    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 15–21, “Giant’s Blood!”–“A Bargain with Thiazi”"
   ],
   "routes": [
     {
@@ -19,17 +25,18 @@
         "Dream",
         "Utgard (Jotunland)",
         "Kingsdoom & Thortower",
-        "Moss-Wood Glade",
+        "Thortower Deep Stairs",
+        "Setr’s Fire-Cavern",
         "Threshold of the Most Low God",
         "Kingsdoom & Thortower",
         "Irringsmouth & Celidon",
-        "Burning Mountain",
+        "Mountain of Fire (Burning Mountain)",
         "Greenflood",
         "Moss-Wood Glade",
         "Court of Michael"
       ],
       "note": "After roughly twenty years fighting in Skai during days below, Able returns on Cloud to Utgard, enters Dream, endures Thortower’s dungeon, guides Lord Escan to the Most Low God, relieves Redhall, wins at Greenflood, and answers Michael’s summons.",
-      "refs": [0, 1, 2],
+      "refs": [0, 1, 2, 3, 4, 5, 6],
       "time": "The Wizard · Ch. 1–40",
       "visits": [
         {
@@ -38,7 +45,7 @@
           "label": "Brought before Valfather",
           "locator": "The Wizard · Ch. 3–4",
           "note": "Alvit bears Able into Skai, where he enters the Valfather’s service as an Overcyn warrior.",
-          "refs": [1]
+          "refs": [0]
         },
         {
           "id": "k2-able/marches",
@@ -46,7 +53,7 @@
           "label": "Twenty years of war",
           "locator": "The Wizard · Ch. 3–4",
           "note": "Able battles the Giants of Winter and Old Night for roughly twenty years while days pass below.",
-          "refs": [1]
+          "refs": [0]
         },
         {
           "id": "k2-able/castle-out",
@@ -54,7 +61,7 @@
           "label": "Cloud carries Able down",
           "locator": "The Wizard · Ch. 3",
           "note": "Bearing the Valfather’s favor, Able mounts Cloud to return to Mythgarthr.",
-          "refs": [0, 1]
+          "refs": [0]
         },
         {
           "id": "k2-able/utgard-1",
@@ -62,7 +69,7 @@
           "label": "Return to Beel’s camp",
           "locator": "The Wizard · Ch. 3–5",
           "note": "Able descends amid a giant raid, has Toug heal Baki, and knights Svon.",
-          "refs": [1]
+          "refs": [0]
         },
         {
           "id": "k2-able/dream",
@@ -70,7 +77,7 @@
           "label": "Lateral crossing to Dream",
           "locator": "The Wizard · Ch. 5 & 22",
           "note": "Able enters Dream with Toug and later enters Goldenlawn’s vision in the Room of Lost Loves.",
-          "refs": [1, 0]
+          "refs": [0]
         },
         {
           "id": "k2-able/utgard-2",
@@ -78,7 +85,7 @@
           "label": "Siege and retreat",
           "locator": "The Wizard · Ch. 14–26",
           "note": "Returning from Marder’s pass, Able defends Utgard and breaks free past Setr and Kulili.",
-          "refs": [0]
+          "refs": [1]
         },
         {
           "id": "k2-able/thortower",
@@ -86,23 +93,31 @@
           "label": "Tournament and dungeon",
           "locator": "The Wizard · Ch. 28–35",
           "note": "Able defeats Sir Loth, delivers the Aelf’s warning to Arnthor, and is jailed in Thortower.",
-          "refs": [0]
+          "refs": [2]
         },
         {
-          "id": "k2-able/moss-down",
-          "place": "Moss-Wood Glade",
-          "label": "Descent through Aelfrice",
+          "id": "k2-able/moss-down-stairs",
+          "place": "Thortower Deep Stairs",
+          "label": "Below Thortower’s 12th level",
           "locator": "The Wizard · Ch. 35",
-          "note": "Freed by King Arnthor, Able leads Lord Escan down beneath Mythgarthr through Aelfrice.",
-          "refs": [0]
+          "note": "Descending past Thortower’s twelfth dungeon level, Able leads Lord Escan into Aelfrice and downward toward the sulfur crevice.",
+          "refs": [3]
+        },
+        {
+          "id": "k2-able/moss-down-muspel",
+          "place": "Setr’s Fire-Cavern",
+          "label": "Crossing sixth-world Muspel",
+          "locator": "The Wizard · Ch. 35",
+          "note": "Through the sulfurous border they cross fiery Muspel and follow an inescapable downward slope into Niflheim.",
+          "refs": [3]
         },
         {
           "id": "k2-able/niflheim",
           "place": "Threshold of the Most Low God",
           "label": "Meeting the Most Low",
           "locator": "The Wizard · Ch. 35",
-          "note": "At the cold nadir below Aelfrice, Able and Escan stand before the Most Low God.",
-          "refs": [0]
+          "note": "At the frozen seventh world of Niflheim, Able and Lord Escan confront the Most Low God on his ice throne; their half-day trip spans winter to high summer above.",
+          "refs": [3]
         },
         {
           "id": "k2-able/kingsdoom-ret",
@@ -110,7 +125,7 @@
           "label": "Return to occupied city",
           "locator": "The Wizard · Ch. 35–36",
           "note": "Emerging back into Kingsdoom, Able and Escan find Osterling war has overtaken the capital.",
-          "refs": [0]
+          "refs": [3]
         },
         {
           "id": "k2-able/redhall",
@@ -118,15 +133,15 @@
           "label": "Relieving besieged Redhall",
           "locator": "The Wizard · Ch. 36",
           "note": "Escaping Kingsdoom, Able’s company breaks the Osterling siege of Redhall.",
-          "refs": [0]
+          "refs": [4]
         },
         {
           "id": "k2-able/burning",
-          "place": "Burning Mountain",
+          "place": "Mountain of Fire (Burning Mountain)",
           "label": "Rejoining Arnthor’s host",
           "locator": "The Wizard · Ch. 37",
-          "note": "Able rejoins King Arnthor’s army at Burning Mountain and receives Lothur’s three wishes.",
-          "refs": [0]
+          "note": "Able rejoins King Arnthor’s army at Mountain of Fire (Burning Mountain) and receives Lothur’s three wishes.",
+          "refs": [4]
         },
         {
           "id": "k2-able/greenflood",
@@ -134,7 +149,7 @@
           "label": "River Battle of Greenflood",
           "locator": "The Wizard · Ch. 38–40",
           "note": "Recruiting Prince Smiler and summoning the Aelf, Able shatters the Osterlings as Arnthor falls.",
-          "refs": [2]
+          "refs": [5]
         },
         {
           "id": "k2-able/disiri-home",
@@ -142,7 +157,7 @@
           "label": "Dwelling with Disiri",
           "locator": "The Wizard · Ch. 40",
           "note": "Declining Skai, Able gives his blood to Disiri and chooses to live with her in Aelfrice.",
-          "refs": [2]
+          "refs": [6]
         },
         {
           "id": "k2-able/kleos",
@@ -150,7 +165,7 @@
           "label": "Michael’s summons",
           "locator": "The Wizard · Ch. 40",
           "note": "Michael of Kleos calls Able to higher service and provides a path for his letter to Ben.",
-          "refs": [2, 3]
+          "refs": [6]
         }
       ]
     },
@@ -158,7 +173,7 @@
       "name": "Parka of Kleos",
       "stops": ["Parka’s Presence", "Dream"],
       "note": "Spinner of Kleos who meets Able beside the sea during his Room of Lost Loves vision before he swims to the Isle of Glas.",
-      "refs": [0, 3],
+      "refs": [7],
       "time": "The Wizard · Ch. 22",
       "visits": [
         {
@@ -167,7 +182,7 @@
           "label": "Watcher from Kleos",
           "locator": "The Wizard · Ch. 22",
           "note": "Parka watches Able’s passage through loss from her lofty tier in Kleos.",
-          "refs": [0, 3]
+          "refs": [7]
         },
         {
           "id": "k2-parka/shore",
@@ -175,7 +190,7 @@
           "label": "Meeting by the dream sea",
           "locator": "The Wizard · Ch. 22",
           "note": "Parka speaks with Able on the shore before he swims to Mag’s Isle of Glas.",
-          "refs": [0]
+          "refs": [7]
         }
       ]
     },
@@ -186,7 +201,7 @@
         "Irringsmouth & Celidon", "Greenflood"
       ],
       "note": "Opens The Wizard reporting Able’s fall to Lord Beel, heals Baki, visits Dream with Able, finds his sister Ulfa in Utgard, and fights to Greenflood.",
-      "refs": [1, 0, 2],
+      "refs": [0, 1, 2, 4, 6],
       "time": "The Wizard · Ch. 1–40",
       "visits": [
         {
@@ -195,7 +210,7 @@
           "label": "After Able’s fall",
           "locator": "The Wizard · Ch. 1",
           "note": "Toug leaves the sea cliffs after seeing Able carried away and rides to Lord Beel.",
-          "refs": [1]
+          "refs": [0]
         },
         {
           "id": "k2-toug/utgard-1",
@@ -203,7 +218,7 @@
           "label": "Healing Baki",
           "locator": "The Wizard · Ch. 1–4",
           "note": "Toug reconciles with Svon, rescues Berthold, and heals wounded Fire Aelf Baki.",
-          "refs": [1]
+          "refs": [0]
         },
         {
           "id": "k2-toug/dream",
@@ -211,7 +226,7 @@
           "label": "Crossing into Dream",
           "locator": "The Wizard · Ch. 5",
           "note": "Toug rides beside Able into the lateral Tier-4 world of Dream.",
-          "refs": [1]
+          "refs": [0]
         },
         {
           "id": "k2-toug/utgard-2",
@@ -219,7 +234,7 @@
           "label": "Finding Ulfa in Utgard",
           "locator": "The Wizard · Ch. 6–25",
           "note": "Summoned with Mani, Toug discovers Ulfa married to Pouk and survives the retreat.",
-          "refs": [0]
+          "refs": [1]
         },
         {
           "id": "k2-toug/kingsdoom",
@@ -227,7 +242,7 @@
           "label": "South to Kingsdoom",
           "locator": "The Wizard · Ch. 28–34",
           "note": "Toug accompanies Able to Celidon’s capital for the court trials.",
-          "refs": [0]
+          "refs": [2]
         },
         {
           "id": "k2-toug/redhall",
@@ -235,7 +250,7 @@
           "label": "March on Redhall",
           "locator": "The Wizard · Ch. 36",
           "note": "Toug marches with Celidon’s defenders to break the siege of Redhall.",
-          "refs": [0]
+          "refs": [4]
         },
         {
           "id": "k2-toug/greenflood",
@@ -243,7 +258,7 @@
           "label": "Standing at Greenflood",
           "locator": "The Wizard · Ch. 40",
           "note": "Toug fights through the River Battle of Greenflood alongside Able and the Aelf.",
-          "refs": [2]
+          "refs": [6]
         }
       ]
     },
@@ -254,7 +269,7 @@
         "Greenflood"
       ],
       "note": "Reconciles with Toug to rescue Berthold, is knighted by Able, fights Setr in the Fog Labyrinth, and stands at Redhall and Greenflood.",
-      "refs": [1, 0, 2],
+      "refs": [0, 2, 4, 6],
       "time": "The Wizard · Ch. 1–40",
       "visits": [
         {
@@ -263,7 +278,7 @@
           "label": "Coming from Celidon",
           "locator": "The Wizard · Ch. 1–2",
           "note": "Svon leaves behind his old feud with Toug to rescue blind Bold Berthold.",
-          "refs": [1]
+          "refs": [0]
         },
         {
           "id": "k2-svon/utgard",
@@ -271,7 +286,7 @@
           "label": "Knighted and tested",
           "locator": "The Wizard · Ch. 5–26",
           "note": "Able knights Svon; Svon survives Gilling’s hall and battles Setr during the retreat.",
-          "refs": [1, 0]
+          "refs": [0]
         },
         {
           "id": "k2-svon/kingsdoom",
@@ -279,7 +294,7 @@
           "label": "Service at Kingsdoom",
           "locator": "The Wizard · Ch. 28–35",
           "note": "Svon rides south with Able’s companions into Kingsdoom.",
-          "refs": [0]
+          "refs": [2]
         },
         {
           "id": "k2-svon/redhall",
@@ -287,7 +302,7 @@
           "label": "Relief of Redhall",
           "locator": "The Wizard · Ch. 36",
           "note": "Svon helps defend Celidon’s heartland during the Osterling counteroffensive.",
-          "refs": [0]
+          "refs": [4]
         },
         {
           "id": "k2-svon/greenflood",
@@ -295,7 +310,7 @@
           "label": "Battle on the river",
           "locator": "The Wizard · Ch. 40",
           "note": "Sir Svon fights in Celidon’s victorious line at Greenflood.",
-          "refs": [2]
+          "refs": [6]
         }
       ]
     },
@@ -303,7 +318,7 @@
       "name": "Pouk Badeye",
       "stops": ["Irringsmouth & Celidon", "Kingsdoom & Thortower", "Irringsmouth & Celidon", "Greenflood"],
       "note": "One-eyed attendant who marries Ulfa in captivity, backs Able in Kingsdoom’s trial by arms, and fights at Redhall and Greenflood.",
-      "refs": [0, 2],
+      "refs": [1, 2, 4, 6],
       "time": "The Wizard · Ch. 10–40",
       "visits": [
         {
@@ -312,7 +327,7 @@
           "label": "Rejoining Able’s company",
           "locator": "The Wizard · Ch. 10–27",
           "note": "Freed from giant captivity with Ulfa, Pouk marches south with Able.",
-          "refs": [0]
+          "refs": [1]
         },
         {
           "id": "k2-pouk/kingsdoom",
@@ -320,7 +335,7 @@
           "label": "Trial by arms",
           "locator": "The Wizard · Ch. 31–32",
           "note": "Pouk stands with Able’s party during the Kingsdoom trial against Sir Loth.",
-          "refs": [0]
+          "refs": [2]
         },
         {
           "id": "k2-pouk/redhall",
@@ -328,7 +343,7 @@
           "label": "Road to Redhall",
           "locator": "The Wizard · Ch. 36",
           "note": "Pouk rides out from fallen Kingsdoom to relieve Redhall.",
-          "refs": [0]
+          "refs": [4]
         },
         {
           "id": "k2-pouk/greenflood",
@@ -336,7 +351,7 @@
           "label": "Healed at Greenflood",
           "locator": "The Wizard · Ch. 40",
           "note": "Wounded in the River Battle of Greenflood, Pouk is healed by Able.",
-          "refs": [2]
+          "refs": [6]
         }
       ]
     },
@@ -344,7 +359,7 @@
       "name": "Mani",
       "stops": ["Utgard (Jotunland)", "Dream", "Kingsdoom & Thortower", "Irringsmouth & Celidon"],
       "note": "Talking black cat summoned by Utgard’s giants, joins Able in the Room of Lost Loves, and travels south into Celidon.",
-      "refs": [0],
+      "refs": [1, 2, 4, 7],
       "time": "The Wizard · Ch. 6–36",
       "visits": [
         {
@@ -353,7 +368,7 @@
           "label": "Summoned before giants",
           "locator": "The Wizard · Ch. 6",
           "note": "Utgard’s giants demand to see Mani, bringing Toug inside the fortress.",
-          "refs": [0]
+          "refs": [1]
         },
         {
           "id": "k2-mani/dream",
@@ -361,7 +376,7 @@
           "label": "Room of Lost Loves",
           "locator": "The Wizard · Ch. 22",
           "note": "Mani accompanies Able and Lynnet into the vision of unbroken Goldenlawn.",
-          "refs": [0]
+          "refs": [7]
         },
         {
           "id": "k2-mani/kingsdoom",
@@ -369,7 +384,7 @@
           "label": "Counsel in Kingsdoom",
           "locator": "The Wizard · Ch. 28–34",
           "note": "Mani travels south with Able into the intrigues of Kingsdoom.",
-          "refs": [0]
+          "refs": [2]
         },
         {
           "id": "k2-mani/celidon",
@@ -377,7 +392,7 @@
           "label": "Return to Celidon",
           "locator": "The Wizard · Ch. 36",
           "note": "Mani withdraws northward into Celidon as the Osterling war breaks open.",
-          "refs": [0]
+          "refs": [4]
         }
       ]
     },
@@ -385,7 +400,7 @@
       "name": "Baki",
       "stops": ["Tower of Glas", "Utgard (Jotunland)", "Kingsdoom & Thortower"],
       "note": "Fire Aelf healed by Toug under Able’s command; renounces Setr, teaches the seven-world order, summons Fire Aelf, and aids Able’s escape from Kingsdoom.",
-      "refs": [1, 0],
+      "refs": [0, 3],
       "time": "The Wizard · Ch. 4–36",
       "visits": [
         {
@@ -394,7 +409,7 @@
           "label": "Captive of the Tower",
           "locator": "The Wizard · Ch. 4",
           "note": "Captured earlier at the Tower of Glas, Baki enters Utgard wounded and bound.",
-          "refs": [1]
+          "refs": [0]
         },
         {
           "id": "k2-baki/utgard",
@@ -402,7 +417,7 @@
           "label": "Healed and renouncing Setr",
           "locator": "The Wizard · Ch. 4 & 27",
           "note": "Healed by Toug, Baki explains the seven worlds and later summons Fire Aelf in the mountains.",
-          "refs": [1, 0]
+          "refs": [0]
         },
         {
           "id": "k2-baki/kingsdoom",
@@ -410,7 +425,7 @@
           "label": "Aid in Kingsdoom",
           "locator": "The Wizard · Ch. 35–36",
           "note": "Baki visits Able in Thortower and helps him and Escan escape occupied Kingsdoom.",
-          "refs": [0]
+          "refs": [3]
         }
       ]
     },
@@ -418,7 +433,7 @@
       "name": "Lord Beel",
       "stops": ["Utgard (Jotunland)", "Kingsdoom & Thortower"],
       "note": "Leads the Utgard embassy through King Gilling’s death and Schildstarr’s ambush before bringing the survivors back to Kingsdoom.",
-      "refs": [1, 0],
+      "refs": [0, 8],
       "time": "The Wizard · Ch. 1–27",
       "visits": [
         {
@@ -427,7 +442,7 @@
           "label": "Embassy at Utgard",
           "locator": "The Wizard · Ch. 1–23",
           "note": "Beel delivers Arnthor’s gifts, endures Gilling’s stabbing, and survives the Battle of Utgard.",
-          "refs": [1, 0]
+          "refs": [0]
         },
         {
           "id": "k2-beel/kingsdoom",
@@ -435,7 +450,7 @@
           "label": "Return to Celidon",
           "locator": "The Wizard · Ch. 24–27",
           "note": "After the Fog Labyrinth retreat, Beel brings his surviving mission south.",
-          "refs": [0]
+          "refs": [8]
         }
       ]
     },
@@ -443,7 +458,7 @@
       "name": "Lady Idnn",
       "stops": ["Utgard (Jotunland)", "Irringsmouth & Celidon", "Utgard (Jotunland)", "Kingsdoom & Thortower"],
       "note": "Rides south to summon Able from Marder’s pass, marries King Gilling to become Queen of Jotunhome, and later intercedes for Able in Kingsdoom.",
-      "refs": [0],
+      "refs": [1, 3, 9],
       "time": "The Wizard · Ch. 13–35",
       "visits": [
         {
@@ -452,7 +467,7 @@
           "label": "Crisis at Utgard",
           "locator": "The Wizard · Ch. 12–13",
           "note": "When Gilling is stabbed, Idnn slips south to bring Able back to Jotunland.",
-          "refs": [0]
+          "refs": [1]
         },
         {
           "id": "k2-idnn/pass",
@@ -460,7 +475,7 @@
           "label": "Summoning Able at pass",
           "locator": "The Wizard · Ch. 13–14",
           "note": "Idnn reaches Able at Duke Marder’s pass and guides him swiftly north.",
-          "refs": [0]
+          "refs": [1]
         },
         {
           "id": "k2-idnn/queen",
@@ -468,7 +483,7 @@
           "label": "Queen of Jotunhome",
           "locator": "The Wizard · Ch. 15–21",
           "note": "Idnn weds dying King Gilling, securing standing among the giants.",
-          "refs": [0]
+          "refs": [9]
         },
         {
           "id": "k2-idnn/kingsdoom",
@@ -476,7 +491,7 @@
           "label": "Pleading for Able",
           "locator": "The Wizard · Ch. 35",
           "note": "In Kingsdoom, Idnn joins Lord Escan in pressing Queen Gaynor for Able’s release.",
-          "refs": [0]
+          "refs": [3]
         }
       ]
     },
@@ -484,7 +499,7 @@
       "name": "Sir Garvaon",
       "stops": ["Utgard (Jotunland)", "Kingsdoom & Thortower"],
       "note": "Embassy knight who stabs King Gilling during the hall chaos to save Lady Idnn and later falls fighting Setr on the retreat south.",
-      "refs": [0],
+      "refs": [1, 8],
       "time": "The Wizard · Ch. 12–26",
       "visits": [
         {
@@ -493,7 +508,7 @@
           "label": "Trial in Gilling’s hall",
           "locator": "The Wizard · Ch. 12",
           "note": "Forced into combat with Svon, Garvaon strikes King Gilling amid the melee.",
-          "refs": [0]
+          "refs": [1]
         },
         {
           "id": "k2-garvaon/retreat",
@@ -501,18 +516,24 @@
           "label": "Retreat toward Celidon",
           "locator": "The Wizard · Ch. 24–26",
           "note": "Marching south from Utgard, Garvaon fights Setr in the Fog Labyrinth and falls.",
-          "refs": [0]
+          "refs": [8]
         }
       ]
     },
     {
       "name": "Lord Escan",
       "stops": [
-        "Kingsdoom & Thortower", "Moss-Wood Glade", "Threshold of the Most Low God", "Kingsdoom & Thortower",
-        "Irringsmouth & Celidon", "Burning Mountain", "Greenflood"
+        "Kingsdoom & Thortower",
+        "Thortower Deep Stairs",
+        "Setr’s Fire-Cavern",
+        "Threshold of the Most Low God",
+        "Kingsdoom & Thortower",
+        "Irringsmouth & Celidon",
+        "Mountain of Fire (Burning Mountain)",
+        "Greenflood"
       ],
-      "note": "Learned lord who intercedes for Able, descends with him through Aelfrice to the Most Low God, flees occupied Kingsdoom, and marches to Burning Mountain and Greenflood.",
-      "refs": [0, 2],
+      "note": "Learned lord who intercedes for Able, descends with him through Aelfrice to the Most Low God, flees occupied Kingsdoom, and marches to Mountain of Fire (Burning Mountain) and Greenflood.",
+      "refs": [2, 3, 4, 5],
       "time": "The Wizard · Ch. 28–40",
       "visits": [
         {
@@ -521,23 +542,31 @@
           "label": "Friend at Kingsdoom",
           "locator": "The Wizard · Ch. 28–35",
           "note": "Lord Escan befriends Able at tournament and pleads for his freedom from Thortower.",
-          "refs": [0]
+          "refs": [2]
         },
         {
-          "id": "k2-escan/aelfrice",
-          "place": "Moss-Wood Glade",
-          "label": "Into Aelfrice with Able",
+          "id": "k2-escan/aelfrice-stairs",
+          "place": "Thortower Deep Stairs",
+          "label": "Below Thortower’s 12th level",
           "locator": "The Wizard · Ch. 35",
-          "note": "Escan follows Able down below Mythgarthr through the hidden ways of Aelfrice.",
-          "refs": [0]
+          "note": "Descending past Thortower’s twelfth dungeon level, Able leads Lord Escan into Aelfrice and downward toward the sulfur crevice.",
+          "refs": [3]
+        },
+        {
+          "id": "k2-escan/aelfrice-muspel",
+          "place": "Setr’s Fire-Cavern",
+          "label": "Crossing sixth-world Muspel",
+          "locator": "The Wizard · Ch. 35",
+          "note": "Through the sulfurous border they cross fiery Muspel and follow an inescapable downward slope into Niflheim.",
+          "refs": [3]
         },
         {
           "id": "k2-escan/niflheim",
           "place": "Threshold of the Most Low God",
           "label": "Before the Most Low God",
           "locator": "The Wizard · Ch. 35",
-          "note": "At the freezing threshold, Escan stands with Able before the Most Low God.",
-          "refs": [0]
+          "note": "At the frozen seventh world of Niflheim, Able and Lord Escan confront the Most Low God on his ice throne; their half-day trip spans winter to high summer above.",
+          "refs": [3]
         },
         {
           "id": "k2-escan/return",
@@ -545,7 +574,7 @@
           "label": "Return to fallen city",
           "locator": "The Wizard · Ch. 35–36",
           "note": "Returning to Kingsdoom, Escan finds the Osterling war has overtaken the city.",
-          "refs": [0]
+          "refs": [3]
         },
         {
           "id": "k2-escan/redhall",
@@ -553,15 +582,15 @@
           "label": "Flight to Redhall",
           "locator": "The Wizard · Ch. 36",
           "note": "Escan rides with Able from Kingsdoom to relieve besieged Redhall.",
-          "refs": [0]
+          "refs": [4]
         },
         {
           "id": "k2-escan/burning",
-          "place": "Burning Mountain",
+          "place": "Mountain of Fire (Burning Mountain)",
           "label": "Joining Arnthor’s army",
           "locator": "The Wizard · Ch. 37",
-          "note": "After Redhall, Escan and Able rejoin King Arnthor’s host at Burning Mountain.",
-          "refs": [0]
+          "note": "After Redhall, Escan and Able rejoin King Arnthor’s host at Mountain of Fire (Burning Mountain).",
+          "refs": [4]
         },
         {
           "id": "k2-escan/greenflood",
@@ -569,15 +598,15 @@
           "label": "War council and river",
           "locator": "The Wizard · Ch. 39–40",
           "note": "Escan attends Arnthor’s final council and stands through the battle at Greenflood.",
-          "refs": [2]
+          "refs": [5]
         }
       ]
     },
     {
       "name": "King Arnthor",
-      "stops": ["Kingsdoom & Thortower", "Burning Mountain", "Greenflood"],
-      "note": "Dragon-blooded King of Celidon who jails then frees Able, retreats to Burning Mountain, exchanges swords with Able, and falls at Greenflood.",
-      "refs": [0, 2],
+      "stops": ["Kingsdoom & Thortower", "Mountain of Fire (Burning Mountain)", "Greenflood"],
+      "note": "Dragon-blooded King of Celidon who jails then frees Able, retreats to Mountain of Fire (Burning Mountain), exchanges swords with Able, and falls at Greenflood.",
+      "refs": [3, 4, 5],
       "time": "The Wizard · Ch. 33–40",
       "visits": [
         {
@@ -586,15 +615,15 @@
           "label": "Thortower and release",
           "locator": "The Wizard · Ch. 33–35",
           "note": "Angered by the Aelf’s demands, Arnthor imprisons Able in Thortower before freeing him.",
-          "refs": [0]
+          "refs": [3]
         },
         {
           "id": "k2-arnthor/burning",
-          "place": "Burning Mountain",
-          "label": "Rally at Burning Mountain",
+          "place": "Mountain of Fire (Burning Mountain)",
+          "label": "Rally at Mountain of Fire (Burning Mountain)",
           "locator": "The Wizard · Ch. 37",
-          "note": "Forced from Kingsdoom, Arnthor gathers Celidon’s host at Burning Mountain.",
-          "refs": [0]
+          "note": "Forced from Kingsdoom, Arnthor gathers Celidon’s host at Mountain of Fire (Burning Mountain).",
+          "refs": [4]
         },
         {
           "id": "k2-arnthor/greenflood",
@@ -602,7 +631,7 @@
           "label": "Sword exchange and death",
           "locator": "The Wizard · Ch. 39–40",
           "note": "Arnthor exchanges swords with Able and dies winning the River Battle of Greenflood.",
-          "refs": [2]
+          "refs": [5]
         }
       ]
     },
@@ -610,7 +639,7 @@
       "name": "Bold Berthold",
       "stops": ["Utgard (Jotunland)", "Irringsmouth & Celidon", "Greenflood"],
       "note": "Rescued from giant captivity by Toug and Svon, defends Marder’s pass with Able, and is healed after fighting at Greenflood.",
-      "refs": [1, 0, 2],
+      "refs": [0, 1, 6],
       "time": "The Wizard · Ch. 2–40",
       "visits": [
         {
@@ -619,7 +648,7 @@
           "label": "Rescued from giants",
           "locator": "The Wizard · Ch. 2",
           "note": "Toug and Svon free blind Berthold from his giant captors near Utgard.",
-          "refs": [1]
+          "refs": [0]
         },
         {
           "id": "k2-berthold/pass",
@@ -627,7 +656,7 @@
           "label": "Holding Marder’s pass",
           "locator": "The Wizard · Ch. 7–13",
           "note": "Berthold and Gerda keep camp with Able at the Southern Mountain Pass.",
-          "refs": [0]
+          "refs": [1]
         },
         {
           "id": "k2-berthold/greenflood",
@@ -635,7 +664,7 @@
           "label": "Healed at Greenflood",
           "locator": "The Wizard · Ch. 40",
           "note": "Berthold stands with Celidon’s army at Greenflood where Able heals his wounds.",
-          "refs": [2]
+          "refs": [6]
         }
       ]
     },
@@ -643,7 +672,7 @@
       "name": "Queen Disiri",
       "stops": ["Moss-Wood Glade", "Irringsmouth & Celidon", "Moss-Wood Glade", "Court of Michael"],
       "note": "Meets Able during the war in Celidon, joins the Aelf muster, welcomes Able to live with her in Aelfrice, and shares in Michael’s grace.",
-      "refs": [0, 2],
+      "refs": [2, 6, 9],
       "time": "The Wizard · Ch. 20–40",
       "visits": [
         {
@@ -652,7 +681,7 @@
           "label": "Queen in Aelfrice",
           "locator": "The Wizard · Ch. 20",
           "note": "Disiri meets Able when he flies Ulfa back to Glennidam.",
-          "refs": [0]
+          "refs": [9]
         },
         {
           "id": "k2-disiri/redhall",
@@ -660,7 +689,7 @@
           "label": "Reunion at Redhall",
           "locator": "The Wizard · Ch. 28",
           "note": "Disiri reunites with Able near Redhall before the Kingsdoom tournament.",
-          "refs": [0]
+          "refs": [2]
         },
         {
           "id": "k2-disiri/choice",
@@ -668,7 +697,7 @@
           "label": "Able’s blood gift",
           "locator": "The Wizard · Ch. 40",
           "note": "After Greenflood, Able gives Disiri his blood and chooses to stay with her.",
-          "refs": [2]
+          "refs": [6]
         },
         {
           "id": "k2-disiri/grace",
@@ -676,7 +705,7 @@
           "label": "Under Michael’s grace",
           "locator": "The Wizard · Ch. 40",
           "note": "Michael’s closing summons extends mercy across Able’s bond with Disiri.",
-          "refs": [2]
+          "refs": [6]
         }
       ]
     },
@@ -684,7 +713,7 @@
       "name": "The Black Caan (Osterlings)",
       "stops": ["Kingsdoom & Thortower", "Greenflood"],
       "note": "Warlord of the invading Osterling army who overruns Kingsdoom after Celidon’s victory at Five Fates and is slain at Greenflood.",
-      "refs": [0, 2],
+      "refs": [3, 6],
       "time": "The Wizard · Ch. 35–40",
       "visits": [
         {
@@ -693,7 +722,7 @@
           "label": "Occupation of Kingsdoom",
           "locator": "The Wizard · Ch. 35–36",
           "note": "While Able and Escan are below, Osterling forces overrun Kingsdoom and besiege Redhall.",
-          "refs": [0]
+          "refs": [3]
         },
         {
           "id": "k2-caan/greenflood",
@@ -701,7 +730,7 @@
           "label": "Slain at Greenflood",
           "locator": "The Wizard · Ch. 40",
           "note": "Summoned Aelf and Celidon’s army break the Osterlings and slay the Black Caan.",
-          "refs": [2]
+          "refs": [6]
         }
       ]
     },
@@ -709,7 +738,7 @@
       "name": "Embassy at Utgard",
       "stops": ["Utgard (Jotunland)", "Kingsdoom & Thortower"],
       "note": "Diplomatic mission embroiled in King Gilling’s death, Schildstarr’s ambush, and Setr’s Fog Labyrinth attack on the retreat to Celidon.",
-      "refs": [1, 0],
+      "refs": [0, 8],
       "time": "The Wizard · Ch. 3–26",
       "members": ["Sir Able of the High Heart", "Lord Beel", "Lady Idnn", "Toug", "Svon", "Sir Garvaon", "Baki"],
       "visits": [
@@ -719,7 +748,7 @@
           "label": "Crisis and battle",
           "locator": "The Wizard · Ch. 3–23",
           "note": "The embassy treats with Gilling, survives rebel siege, and breaks free with Marder’s relief.",
-          "refs": [1, 0]
+          "refs": [0]
         },
         {
           "id": "k2-embassy/south",
@@ -727,7 +756,7 @@
           "label": "Retreat to Celidon",
           "locator": "The Wizard · Ch. 24–26",
           "note": "Surviving Setr in the Fog Labyrinth, the embassy regains Celidon.",
-          "refs": [0]
+          "refs": [8]
         }
       ]
     },
@@ -735,7 +764,7 @@
       "name": "Able’s Kingsdoom Retinue",
       "stops": ["Utgard (Jotunland)", "Kingsdoom & Thortower"],
       "note": "Able’s companions marching south from Jotunland to Kingsdoom for the royal tournament, Sir Loth’s trial by arms, and Able’s jailing.",
-      "refs": [0],
+      "refs": [2],
       "time": "The Wizard · Ch. 27–34",
       "members": ["Sir Able of the High Heart", "Pouk Badeye", "Toug", "Svon", "Mani", "Baki"],
       "visits": [
@@ -745,7 +774,7 @@
           "label": "South from the mountains",
           "locator": "The Wizard · Ch. 27–28",
           "note": "With Utgard treasure in hand, Able’s followers ride south toward Celidon’s capital.",
-          "refs": [0]
+          "refs": [2]
         },
         {
           "id": "k2-retinue/capital",
@@ -753,15 +782,18 @@
           "label": "Tournament and trial",
           "locator": "The Wizard · Ch. 29–34",
           "note": "At Kingsdoom Able enters the lists, defeats Sir Loth, and faces Arnthor.",
-          "refs": [0]
+          "refs": [2]
         }
       ]
     },
     {
       "name": "Descent into Aelfrice",
-      "stops": ["Kingsdoom & Thortower", "Moss-Wood Glade", "Threshold of the Most Low God", "Kingsdoom & Thortower"],
-      "note": "Able and Lord Escan descend from Thortower through Aelfrice to the Most Low God and return to a war-torn Kingsdoom in chapters 35–36.",
-      "refs": [0],
+      "stops": [
+        "Kingsdoom & Thortower", "Thortower Deep Stairs", "Setr’s Fire-Cavern", "Threshold of the Most Low God",
+        "Kingsdoom & Thortower"
+      ],
+      "note": "Able and Lord Escan descend Thortower’s deepest stairs through Aelfrice and Muspel to confront the Most Low God in Niflheim, emerging half a year later into fallen Kingsdoom.",
+      "refs": [3],
       "time": "The Wizard · Ch. 35–36",
       "members": ["Sir Able of the High Heart", "Lord Escan"],
       "visits": [
@@ -771,23 +803,31 @@
           "label": "Leaving Thortower",
           "locator": "The Wizard · Ch. 35",
           "note": "Released by Arnthor after weeks below, Able sets out with Lord Escan.",
-          "refs": [0]
+          "refs": [3]
         },
         {
-          "id": "k2-descent/aelfrice",
-          "place": "Moss-Wood Glade",
-          "label": "Through Aelfrice",
+          "id": "k2-descent/aelfrice-stairs",
+          "place": "Thortower Deep Stairs",
+          "label": "Below Thortower’s 12th level",
           "locator": "The Wizard · Ch. 35",
-          "note": "The two descend into the hidden paths of Aelfrice beneath Mythgarthr.",
-          "refs": [0]
+          "note": "Descending past Thortower’s twelfth dungeon level, Able leads Lord Escan into Aelfrice and downward toward the sulfur crevice.",
+          "refs": [3]
+        },
+        {
+          "id": "k2-descent/aelfrice-muspel",
+          "place": "Setr’s Fire-Cavern",
+          "label": "Crossing sixth-world Muspel",
+          "locator": "The Wizard · Ch. 35",
+          "note": "Through the sulfurous border they cross fiery Muspel and follow an inescapable downward slope into Niflheim.",
+          "refs": [3]
         },
         {
           "id": "k2-descent/niflheim",
           "place": "Threshold of the Most Low God",
           "label": "Threshold below",
           "locator": "The Wizard · Ch. 35",
-          "note": "At the cold nadir, Able and Escan confront the Most Low God.",
-          "refs": [0]
+          "note": "At the frozen seventh world of Niflheim, Able and Lord Escan confront the Most Low God on his ice throne; their half-day trip spans winter to high summer above.",
+          "refs": [3]
         },
         {
           "id": "k2-descent/return",
@@ -795,25 +835,25 @@
           "label": "Changed Kingsdoom",
           "locator": "The Wizard · Ch. 35–36",
           "note": "Returning above, they find the Osterling war has overtaken Kingsdoom.",
-          "refs": [0]
+          "refs": [3]
         }
       ]
     },
     {
       "name": "Host of Celidon",
-      "stops": ["Burning Mountain", "Greenflood"],
-      "note": "Able’s company joins Arnthor’s host at Burning Mountain after relieving Redhall and marches to the decisive battle at Greenflood.",
-      "refs": [0, 2],
+      "stops": ["Mountain of Fire (Burning Mountain)", "Greenflood"],
+      "note": "Able’s company joins Arnthor’s host at Mountain of Fire (Burning Mountain) after relieving Redhall and marches to the decisive battle at Greenflood.",
+      "refs": [4, 5],
       "time": "The Wizard · Ch. 37–40",
       "members": ["Sir Able of the High Heart", "King Arnthor", "Lord Escan", "Toug", "Svon", "Pouk Badeye", "Bold Berthold"],
       "visits": [
         {
           "id": "k2-host/burning",
-          "place": "Burning Mountain",
-          "label": "Muster at Burning Mountain",
+          "place": "Mountain of Fire (Burning Mountain)",
+          "label": "Muster at Mountain of Fire (Burning Mountain)",
           "locator": "The Wizard · Ch. 37–38",
-          "note": "Able’s party rejoins Arnthor’s army at Burning Mountain and recruits Prince Smiler.",
-          "refs": [0, 2]
+          "note": "Able’s party rejoins Arnthor’s army at Mountain of Fire (Burning Mountain) and recruits Prince Smiler.",
+          "refs": [4]
         },
         {
           "id": "k2-host/greenflood",
@@ -821,7 +861,7 @@
           "label": "Victory on Greenflood",
           "locator": "The Wizard · Ch. 39–40",
           "note": "Backed by summoned Aelf, Celidon’s host breaks the Osterlings at Greenflood.",
-          "refs": [2]
+          "refs": [5]
         }
       ]
     }
