@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,773 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,808 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1646 connections, including 272 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1650 connections, including 275 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -15,14 +15,14 @@ The reader’s **Links** view lets you inspect 1646 connections, including 272 j
 | [The Realm of the Elderlings](#elderlings) | braid | 16 books | 59 | 9 |
 | [Earthsea](#earthsea) | chronicle | 6 books | 35 | 8 |
 | [The Faithful and the Fallen](#banished) | braid | 7 books | 43 | 9 |
-| [Malazan](#malazan) | chronicle | 32 books | 73 | 22 |
+| [Malazan](#malazan) | chronicle | 32 books | 76 | 22 |
 | [The Black Company](#black-company) | braid | 10 books | 41 | 10 |
 | [The Second Apocalypse](#second-apocalypse) | chronicle | 7 books | 63 | 12 |
 | [The Chronicles of Thomas Covenant](#covenant) | warp · dilation | 10 books | 58 | 10 |
 | [The Elric Saga](#elric) | cycle | 6 books | 45 | 8 |
 | [Empire of Salt](#empire-of-salt) | braid | 3 books | 29 | 5 |
 | [The Green Bone Saga](#green-bone) | braid | 3 books | 45 | 8 |
-| [The Wizard Knight](#wizard-knight) | warp · dilation | 2 books | 74 | 9 |
+| [The Wizard Knight](#wizard-knight) | warp · dilation | 2 books | 75 | 10 |
 | [Gormenghast](#gormenghast) | chronicle | 3 books | 39 | 8 |
 | [The Books of Babel](#babel) | braid | 4 books | 43 | 8 |
 | [Piranesi](#piranesi) | clock | 1 book | 29 | 5 |
@@ -30,7 +30,7 @@ The reader’s **Links** view lets you inspect 1646 connections, including 272 j
 | [Little, Big](#little-big) | warp · narrative | 6 parts | 41 | 5 |
 | [The Ægypt Cycle](#aegypt) | warp · dilation | 4 books | 43 | 5 |
 | [Between Two Fires](#between-two-fires) | chronicle | 1 book | 35 | 6 |
-| [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 43 | 8 |
+| [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 47 | 8 |
 | [The Dying Earth](#dying-earth) | chronicle | 4 books | 37 | 9 |
 | [The Solar Cycle](#solar-cycle) | cycle | 12 books | 58 | 18 |
 | [The Sun Eater](#sun-eater) | warp · dilation | 7 books | 50 | 17 |
@@ -56,7 +56,7 @@ The reader’s **Links** view lets you inspect 1646 connections, including 272 j
 | [The Count of Monte Cristo](#monte-cristo) | chronicle | 3 parts | 39 | 8 |
 | [Dracula](#dracula) | chronicle | 3 parts | 35 | 11 |
 | [The Name of the Rose](#name-of-the-rose) | clock | 3 parts | 42 | 12 |
-| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 31 | 11 |
+| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 55 | 13 |
 | [Blood Meridian](#blood-meridian) | chronicle | 1 book | 38 | 5 |
 | [The Border Trilogy](#border-trilogy) | warp · narrative | 3 books | 48 | 5 |
 | [Suttree](#suttree) | chronicle | 1 book | 38 | 3 |
@@ -144,7 +144,7 @@ The reader’s **Links** view lets you inspect 1646 connections, including 272 j
 | [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 76 | 16 |
 | [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 84 | 10 |
 | [Snow Crash](#snow-crash) | clock | 1 book | 71 | 6 |
-| [The Sorcerer’s House](#sorcerers-house) | chronicle | 1 book | 47 | 7 |
+| [The Sorcerer’s House](#sorcerers-house) | warp · narrative | 1 book | 50 | 8 |
 | [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
 | [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 83 | 9 |
 | [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 77 | 12 |
@@ -1501,13 +1501,11 @@ The 277 seconds after the pool include the conversation. Neither the change of h
 <a id="sorcerers-house"></a>
 ## [The Sorcerer’s House](../data/sorcerers-house-timeline/geography.json)
 
-The 44 letters of the 2010 Tor edition set print order, while internal clues separate event time: the Lakeshore dinner split across Letters 23, 25 and 26 around Shell’s Letter 24, and Doris’s Letter 42 recalling Letter 41’s siege.
+Textual anchors only—never invented calendar months: January parole (L11), July first laundry payment (L20), September parole hearing (L6), and seven-year legal death (L44, Compiler’s Note).
 
-Movements span Medicine Man (Riverman Inn, Black House, Martha Murrey’s office, Lakeshore Drive, the Skotos Strip) and the adjacent realm of Faerie entered through the marsh and Black House’s doors.
+The Compiler stripped every date (p. 299); main-story spacing is strictly ordinal, Letters 21 and 42 sit out of sequence, and the duel between Letters 41 and 44 occurs off-stage.
 
-The letters omit fixed calendar dates, so Story Time uses continuous letter-index coordinates to preserve relative order and simultaneous nights without inventing dates; Letter 44’s authorship remains explicitly disputed.
-
-[Source 1](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 1–44>) · [Source 4](<https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA20&vq=deed>) · [Source 5](<https://books.google.com/books?id=QXHEG4KIiyAC&pg=PA197&vq=Iron%20Mike>) · [Source 6](<https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-34-37/>) · [Source 7](<https://duchyofcumberbatch.wordpress.com/2015/06/22/the-sorcerers-house-letters-41-44/>) · [Source 8](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note>)
+[Source 1](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 1–44, pp. 9–297>) · [Source 5](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”, pp. 137–153 (July credit anchor)>) · [Source 6](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 21, “Who Was He?”, pp. 155–157 (chronological inversion)>) · [Source 7](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”, pp. 197–198 (Iron Mike, -6 mos)>) · [Source 8](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 34–38, pp. 241–270 (Martha’s 40 yrs & unmailed L37)>) · [Source 9](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 41–43, pp. 275–294 (siege night & L42 overlap)>) · [Source 11](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note, pp. 299–300 (+7 to +9 yrs & omitted dates)>)
 
 <a id="space-trilogy"></a>
 ## [The Space Trilogy](../data/space-trilogy-timeline/geography.json)
