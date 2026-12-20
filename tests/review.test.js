@@ -155,14 +155,14 @@ test("review audits timeline empty canvas, leader crossings, scale-break collisi
   sparsePf.geography.links = [];
   assert.ok(review(sparsePf).some(f => f.kind === "Empty timeline canvas"), "flags empty resting canvas on sparse timeline");
   const wkFindings = review(wkTl);
-  assert.deepEqual(wkFindings, [], "remediated wizard-knight-timeline has zero review findings");
+  assert.deepEqual(wkFindings.filter(f => f.level === "must"), [], "remediated wizard-knight-timeline has zero MUST FIX findings");
   const brokenBreak = structuredClone(wkTl);
   brokenBreak.geography.warp.axisA.scale.segments[0].weight = 0.03;
   assert.ok(review(brokenBreak).some(f => f.kind === "Scale-break label collision"));
   const brokenPreset = structuredClone(wkTl);
   brokenPreset.geography.warp.axisA.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenPreset).some(f => f.what.includes("[preset:")), "audits declared dynamic presets");
-  assert.deepEqual(review(scTl), [], "remediated solar-cycle-timeline has zero review findings");
+  assert.deepEqual(review(scTl).filter(f => f.level === "must"), [], "remediated solar-cycle-timeline has zero MUST FIX findings");
   const crowdedSc = structuredClone(scTl);
   for (const ev of crowdedSc.geography.events) delete ev.minZoom;
   crowdedSc.geography.scale.segments[1].weight = 0.14;

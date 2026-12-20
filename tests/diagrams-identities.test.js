@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const dark = require("../data/dark-genealogy/geography.json");
 const solar = require("../data/solar-cycle-genealogy/geography.json");
+const { isPrintCitation } = require("../tools/cite-check");
 
 const person = (g, id) => g.nodes.find((e) => e.id === id);
 const edge = (g, a, b) => g.edges.find((e) => e.from === a && e.to === b);
@@ -11,7 +12,13 @@ test("Every Dark and Solar Cycle identity has evidence in the right catalogue", 
   for (const g of [dark, solar]) {
     for (const node of g.nodes) {
       assert.ok(node.locator && node.note && node.refs.length, node.id);
-      for (const ref of node.refs) assert.match(g.sources[ref], /^https?:\/\//);
+      for (const ref of node.refs) {
+        const src = g.sources[ref];
+        assert.ok(
+          typeof src === "string" && (/^https?:\/\//.test(src) || isPrintCitation(src)),
+          `${node.id}: source[${ref}] must be an HTTP(S) URL or structured print citation`,
+        );
+      }
       for (const form of node.forms || []) assert.ok(form.context, form.name);
     }
   }

@@ -1,5 +1,9 @@
-const blockedDomains = ["supersummary.com", "litcharts.com", "sparknotes.com", "shmoop.com",
-  "gradesaver.com", "en.wikipedia.org", "reddit.com"];
+const blockedDomains = [
+  "supersummary.com", "litcharts.com", "sparknotes.com", "shmoop.com",
+  "gradesaver.com", "en.wikipedia.org", "reddit.com",
+  "libris.ro", "pdfcoffee.com", "oceanofpdf.com", "dokumen.pub",
+  "scribd.com", "anyflip.com",
+];
 function weakDomain(url) {
   if (typeof url !== "string") return null;
   if (url.startsWith("//")) url = "https:" + url;

@@ -5,6 +5,7 @@ const path = require("node:path");
 const { parseArgs } = require("node:util");
 const { compile, defaultSpec } = require("../engine/spec");
 const { weakDomain, weakLinks } = require("./citation-domains");
+const { isPrintCitation } = require("./cite-check");
 
 const original = "0d0aa65ca81de29a97ad4d29796865ac3e98d89f";
 const referenceFile = path.resolve(__dirname, "../research/depth-reference.json");
@@ -36,35 +37,180 @@ const layers = {
 };
 const core = new Set("nodes astrolabe.nodes edges entities vectors stages entries actions columns rows motifs states stations cues".split(" "));
 
+const normSpace = s => String(s || "").trim().replace(/\s+/g, " ");
+const PRINT_LOCATOR_SPLIT = /,?\s+(?=(?:ch(?:ap(?:ter)?)?s?\.?\s*\d+|pp?\.?\s*\d+|letters?\s*\d+|book\s+[ivxlcdm\d]+|part\s+[ivxlcdm\d]+|act\s+[ivxlcdm\d]+|scene\s+\d+|canto\s+[ivxlcdm\d]+|prologue|epilogue|compiler[’']?s?\s+note|appendix)\b)/i;
+
+function splitPrintCitation(raw) {
+  const s = normSpace(raw);
+  if (!isPrintCitation(s)) return null;
+  const m = PRINT_LOCATOR_SPLIT.exec(s);
+  if (m && m.index > 0) {
+    return {
+      edition: s.slice(0, m.index).replace(/[,;:\s]+$/, ""),
+      locator: s.slice(m.index).replace(/^[,;:\s]+/, ""),
+    };
+  }
+  return { edition: s, locator: "" };
+}
+
+// Track B sheets (zero web URLs, citing printed editions) earn credit for
+// distinct (edition, locator) print citations across geography.sources,
+// books[*].sources, and cited item locators — never forcing web URL padding.
+function trackBSources(w) {
+  const g = w.geography || {};
+  const geoSources = (g.sources || []).map(normSpace).filter(Boolean);
+  const bookSources = (w.books || []).flatMap(b => b.sources || []).map(normSpace).filter(Boolean);
+  const allSources = [...geoSources, ...bookSources];
+  if (!allSources.length || allSources.some(s => /https?:\/\//i.test(s))) return null;
+  if (!allSources.some(isPrintCitation)) return null;
+
+  const pairs = new Set();
+  const editionHasLocator = new Set();
+  const bareEditions = new Set();
+  const addPair = (edition, locator) => {
+    const ed = edition.toLowerCase();
+    const loc = normSpace(locator).toLowerCase();
+    if (loc) {
+      editionHasLocator.add(ed);
+      pairs.add(ed + " || " + loc);
+    } else {
+      bareEditions.add(ed);
+    }
+  };
+
+  for (const s of allSources) {
+    const parsed = splitPrintCitation(s);
+    if (parsed) addPair(parsed.edition, parsed.locator);
+  }
+
+  const addItemRefs = (refs, locator, srcList, fallbackList) => {
+    if (!Array.isArray(refs) || typeof locator !== "string" || !locator.trim()) return;
+    for (const r of refs) {
+      const raw = srcList?.[r] ?? fallbackList?.[r];
+      const parsed = raw ? splitPrintCitation(raw) : null;
+      if (parsed) addPair(parsed.edition, locator);
+    }
+  };
+
+  for (const list of [g.nodes, g.edges, g.events, g.links]) {
+    for (const item of list || []) addItemRefs(item?.refs, item?.locator, g.sources);
+  }
+  if (Array.isArray(g.spec)) {
+    for (const m of g.spec) addItemRefs(m?.refs, m?.locator, g.sources);
+  } else if (g.spec && typeof g.spec === "object") {
+    const walk = node => {
+      if (!node || typeof node !== "object") return;
+      if (Array.isArray(node)) { node.forEach(walk); return; }
+      addItemRefs(node.refs, node.locator, g.sources);
+      for (const v of Object.values(node)) if (v && typeof v === "object") walk(v);
+    };
+    walk(g.spec);
+  }
+  for (const b of w.books || []) {
+    for (const rt of b.routes || []) {
+      for (const v of rt.visits || []) {
+        const refs = Array.isArray(v.refs) && v.refs.length ? v.refs : rt.refs;
+        addItemRefs(refs, v.locator, b.sources, g.sources);
+      }
+    }
+  }
+  for (const ed of bareEditions) {
+    if (!editionHasLocator.has(ed)) pairs.add(ed + " || ");
+  }
+  return pairs.size;
+}
+
+function unionLinkCount(unions) {
+  let n = 0;
+  for (const u of unions || []) {
+    const p = length(u.partners), c = length(u.children);
+    if (p >= 2) n += 1;
+    n += c;
+  }
+  return n;
+}
+
+function genealogyComponents(g) {
+  const nodes = g.nodes || [];
+  if (!nodes.length) return 0;
+  const adj = new Map(nodes.map(n => [n.id, new Set()]));
+  const link = (a, b) => {
+    if (a && b && a !== b && adj.has(a) && adj.has(b)) {
+      adj.get(a).add(b);
+      adj.get(b).add(a);
+    }
+  };
+  for (const e of g.edges || []) link(e.from, e.to);
+  for (const u of g.unions || []) {
+    const members = [...(u.partners || []), ...(u.children || [])].filter(id => adj.has(id));
+    for (let i = 1; i < members.length; i++) link(members[0], members[i]);
+  }
+  const byCapsule = new Map();
+  for (const n of nodes) {
+    if (!n.capsule) continue;
+    const list = byCapsule.get(n.capsule) || [];
+    list.push(n.id);
+    byCapsule.set(n.capsule, list);
+  }
+  for (const members of byCapsule.values()) {
+    for (let i = 1; i < members.length; i++) link(members[0], members[i]);
+  }
+  const seen = new Set();
+  let components = 0;
+  for (const n of nodes) {
+    if (seen.has(n.id)) continue;
+    components++;
+    const stack = [n.id];
+    seen.add(n.id);
+    while (stack.length) {
+      for (const next of adj.get(stack.pop())) {
+        if (!seen.has(next)) { seen.add(next); stack.push(next); }
+      }
+    }
+  }
+  return components;
+}
+
 function family(archetype) {
   if (archetype === "diagram:board") return archetype;
   return archetype.startsWith("diagram:") ? "diagram:*" : archetype.split(":")[0];
 }
 function measure(w, dirBytes) {
   const g = w.geography, land = w.land || {};
-  const routes = w.books.flatMap(b => b.routes);
-  const urls = distinct([...(g.sources || []), ...w.books.flatMap(b => b.sources || [])]);
+  const routes = (w.books || []).flatMap(b => b.routes || []);
+  const urls = distinct([...(g.sources || []), ...(w.books || []).flatMap(b => b.sources || [])]);
   const board = g.archetype === "board" ? g.spec : [];
   const coasts = (land.coast || []).map(polygon => distinct(polygon.map(p => JSON.stringify(p))).length);
   const terrain = ["rivers", "hills", "ridges"].flatMap(k => land[k] || []);
   const chart = g.chart || "land";
   const archetype = g.archetype ? chart + ":" + g.archetype : chart;
+  const printSources = trackBSources(w);
   const metrics = {
     routes: routes.length, stops: routes.reduce((n, r) => n + r.stops.length, 0),
-    passages: length(w.passages), sources: length(g.sources), relief: terrain.length, survey: !!g.survey,
+    passages: length(w.passages), sources: printSources ?? length(g.sources), relief: terrain.length, survey: !!g.survey,
     events: length(g.events), tracks: length(g.tracks),
     links: length(g.links), structures: length(g.structures), spec: Object.keys(g.spec || {}).length, dirBytes,
   };
   if (chart === "land") metrics.coastVertices = coasts;
   if (g.archetype === "braid") metrics.strands = length(g.ribbons);
   if (g.brief) metrics.brief = true;
-  if (g.chart === "genealogy") Object.assign(metrics, {
-    nodes: length(g.nodes), unions: length(g.unions), houses: length(g.houses), edges: length(g.edges),
-    edgeKinds: distinct((g.edges || []).map(e => e.kind)).length,
-    annotations: length(g.annotations),
-    capsules: distinct((g.nodes || []).map(n => n.capsule).filter(Boolean)).length,
-    forms: (g.nodes || []).reduce((n, x) => n + length(x.forms), 0),
-  });
+  if (g.chart === "genealogy") {
+    const kinds = new Set((g.edges || []).map(e => e.kind).filter(Boolean));
+    for (const u of g.unions || []) {
+      if (length(u.partners) >= 2) kinds.add("marriage");
+      if (length(u.children) > 0) kinds.add("parent");
+    }
+    Object.assign(metrics, {
+      nodes: length(g.nodes), unions: length(g.unions), unionLinks: unionLinkCount(g.unions),
+      houses: length(g.houses), edges: length(g.edges),
+      edgeKinds: kinds.size,
+      annotations: length(g.annotations),
+      capsules: distinct((g.nodes || []).map(n => n.capsule).filter(Boolean)).length,
+      forms: (g.nodes || []).reduce((n, x) => n + length(x.forms), 0),
+      genealogyOrphans: genealogyOrphans(g).length,
+      genealogyComponents: genealogyComponents(g),
+    });
+  }
   if (family(archetype) === "diagram:*") {
     if (!Object.hasOwn(layers, g.archetype)) throw Error("No depth rules for " + archetype);
     const names = layers[g.archetype].split(" ");
@@ -96,7 +242,8 @@ function floors(chart, m) {
     case "timeline": return { events: 28, [chart === "timeline:braid" ? "strands" : "tracks"]: 3, links: 4, routesOrStops: [5, 40], sources: 6 };
     case "genealogy": {
       if (m?.brief) return { nodes: 12, edges: 8, edgeKinds: 2, sources: 6 };
-      const compact = m?.dirBytes < 28 * 1024 && Object.entries(graph).every(([k, n]) => m[k] >= n);
+      const compact = m?.dirBytes < 28 * 1024 && Object.entries(graph).every(([k, n]) =>
+        (k === "edges" ? m.edges + (m.unionLinks || 0) : m[k]) >= n);
       return { nodes: 10, edges: 6, edgeKinds: 2, sources: 6, ...(compact ? graph : { dirBytes: 28 * 1024 }) };
     }
     case "elevation": return m?.brief
@@ -126,6 +273,11 @@ function evaluate(metrics, required) {
       missing += Math.max(0, Math.min(routes - metrics.routes, stops - metrics.stops));
       if (metrics.routes < routes && metrics.stops < stops)
         failed.push("routes: " + metrics.routes + " < " + routes + " and stops: " + metrics.stops + " < " + stops);
+    } else if (k === "edges") {
+      // Credit clean union partner-to-child links alongside raw edges when evaluating genealogy connectivity.
+      const extra = Number.isFinite(metrics.unionLinks) ? metrics.unionLinks
+        : required.unions === undefined && Number.isFinite(metrics.unions) ? metrics.unions : 0;
+      minimum(k, metrics.edges + extra, floor);
     } else if (k === "coastVertices") {
       // An inland sheet has no coast to test. Extra polygons cannot offset a box.
       if (metrics.coastVertices.length) minimum(k, Math.min(...metrics.coastVertices), floor);
@@ -145,7 +297,8 @@ function integrity(w, metrics, required) {
       failures.push("distinct " + key + ": " + count + " < " + required[key]);
   }
   const g = w.geography;
-  verify("sources", distinct(g.sources.map(s => s.trim().replace(/\s+/g, " "))).length);
+  const distinctSources = trackBSources(w) ?? distinct((g.sources || []).map(normSpace)).length;
+  verify("sources", distinctSources);
   if (required.routes || required.routesOrStops) {
     // The same places can carry two readings. Keep both only when the
     // evidence differs. A two-stop scene counts only with separate cited
@@ -521,4 +674,4 @@ if (require.main === module) {
     if (!values.write && !values.check && (pass !== sheets || result.plates.length)) process.exitCode = 1;
   }
 }
-module.exports = { audit, checkNewMap, classify, coverage, craftChecks, directoryBytes, evaluate, floors, integrity, scopeCoverage, storyFloors, measure, medians, report, summary, format, thresholds, pct, family };
+module.exports = { audit, checkNewMap, classify, coverage, craftChecks, directoryBytes, evaluate, floors, genealogyComponents, genealogyOrphans, integrity, scopeCoverage, storyFloors, trackBSources, unionLinkCount, measure, medians, report, summary, format, thresholds, pct, family };

@@ -12,6 +12,7 @@ const { renderThumbSVG, plateLimit, plateStyle } = require("./build");
 const { typeWidth } = require("./type");
 const map = require("../atlas/cartography");
 const diagram = require("../atlas/render/diagram");
+const board = require("../atlas/render/diagram-15-board");
 
 const [, , W, H] = map.world;
 const MAPS = new Set(["land", "stars", "elevation"]);
@@ -40,36 +41,132 @@ function transform(value) {
   return m;
 }
 
+// Sample an SVG elliptical arc (W3C SVG 1.1 F.6.5/F.6.6) into polyline points.
+function sampleArc(x1, y1, rxIn, ryIn, phiDeg, largeArc, sweep, x2, y2, go) {
+  if (Math.hypot(x2 - x1, y2 - y1) < 1e-9) return;
+  let rx = Math.abs(rxIn), ry = Math.abs(ryIn);
+  if (rx < 1e-9 || ry < 1e-9) { go(x2, y2); return; }
+  const phi = (phiDeg * Math.PI) / 180, cos = Math.cos(phi), sin = Math.sin(phi);
+  const dx2 = (x1 - x2) / 2, dy2 = (y1 - y2) / 2;
+  const x1p = cos * dx2 + sin * dy2, y1p = -sin * dx2 + cos * dy2;
+  const lambda = (x1p * x1p) / (rx * rx) + (y1p * y1p) / (ry * ry);
+  if (lambda > 1) { const s = Math.sqrt(lambda); rx *= s; ry *= s; }
+  const rx2 = rx * rx, ry2 = ry * ry, x1p2 = x1p * x1p, y1p2 = y1p * y1p;
+  const num = Math.max(0, rx2 * ry2 - rx2 * y1p2 - ry2 * x1p2);
+  const den = rx2 * y1p2 + ry2 * x1p2;
+  const coef = (Boolean(largeArc) === Boolean(sweep) ? -1 : 1) * Math.sqrt(den > 1e-12 ? num / den : 0);
+  const cxp = (coef * rx * y1p) / ry, cyp = (-coef * ry * x1p) / rx;
+  const cx = cos * cxp - sin * cyp + (x1 + x2) / 2, cy = sin * cxp + cos * cyp + (y1 + y2) / 2;
+  const ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+  const ux = (x1p - cxp) / rx, uy = (y1p - cyp) / ry;
+  const vx = (-x1p - cxp) / rx, vy = (-y1p - cyp) / ry;
+  const theta1 = ang(1, 0, ux, uy);
+  let dTheta = ang(ux, uy, vx, vy);
+  if (!sweep && dTheta > 0) dTheta -= 2 * Math.PI;
+  if (sweep && dTheta < 0) dTheta += 2 * Math.PI;
+  const steps = Math.max(4, Math.ceil((Math.abs(dTheta) / (Math.PI / 2)) * 8));
+  for (let k = 1; k <= steps; k++) {
+    if (k === steps) { go(x2, y2); break; }
+    const a = theta1 + (dTheta * k) / steps;
+    const ca = rx * Math.cos(a), sa = ry * Math.sin(a);
+    go(cx + cos * ca - sin * sa, cy + sin * ca + cos * sa);
+  }
+}
+
+// Parse numbers for an SVG path command, supporting compact 0/1 flags on A/a.
+function pathNumbers(op, args) {
+  if (op !== "A") return (args.match(/-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/gi) || []).map(Number);
+  const out = [];
+  let i = 0;
+  const skip = () => { while (i < args.length && /[\s,]/.test(args[i])) i++; };
+  const readNum = () => {
+    skip();
+    const m = /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/i.exec(args.slice(i));
+    if (!m) return null;
+    i += m[0].length;
+    return Number(m[0]);
+  };
+  const readFlag = () => {
+    skip();
+    if (args[i] !== "0" && args[i] !== "1") return null;
+    return Number(args[i++]);
+  };
+  while (i < args.length) {
+    skip();
+    if (i >= args.length) break;
+    const rx = readNum(), ry = readNum(), rot = readNum(), la = readFlag(), sw = readFlag(), ex = readNum(), ey = readNum();
+    if ([rx, ry, rot, la, sw, ex, ey].some(v => v === null)) break;
+    out.push(rx, ry, rot, la, sw, ex, ey);
+  }
+  return out;
+}
+
+function sampleBezier(p, go) {
+  for (let t = 0.125; t <= 1; t += 0.125) {
+    let q = p;
+    while (q.length > 1) q = q.slice(1).map((b, k) => [q[k][0] + (b[0] - q[k][0]) * t, q[k][1] + (b[1] - q[k][1]) * t]);
+    go(...q[0]);
+  }
+}
+
 // The renderers write absolute commands, with a few relative ones in symbols.
 function strokes(d) {
   const out = [];
-  let pts = null, x = 0, y = 0;
+  let pts = null, x = 0, y = 0, cp = null, prevOp = "";
   const go = (a, b) => pts.push([x = a, y = b]);
   for (const [, letter, args] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
-    const n = (args.match(/-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g) || []).map(Number);
     const op = letter.toUpperCase(), rel = letter !== op;
     const size = { M: 2, L: 2, T: 2, H: 1, V: 1, Q: 4, S: 4, C: 6, A: 7, Z: 0 }[op];
+    if (size === undefined) continue;
     if (op === "Z") {
       if (pts?.length) go(...pts[0]);
+      cp = null;
+      prevOp = "Z";
       continue;
     }
+    const n = pathNumbers(op, args);
     for (let i = 0; i + size <= n.length; i += size) {
       const v = n.slice(i, i + size), ox = rel ? x : 0, oy = rel ? y : 0;
       if (op === "M" && !i) {
         x = v[0] + ox;
         y = v[1] + oy;
         out.push(pts = [[x, y]]);
+        cp = null;
+        prevOp = "M";
       } else if (!pts) return out;
-      else if (op === "H") go(v[0] + ox, y);
-      else if (op === "V") go(x, v[0] + oy);
-      else if (op === "Q" || op === "C") {
-        const p = [[x, y], ...Array.from({ length: size / 2 }, (_, k) => [v[2 * k] + ox, v[2 * k + 1] + oy])];
-        for (let t = 0.125; t <= 1; t += 0.125) {
-          let q = p;
-          while (q.length > 1) q = q.slice(1).map((b, k) => [q[k][0] + (b[0] - q[k][0]) * t, q[k][1] + (b[1] - q[k][1]) * t]);
-          go(...q[0]);
-        }
-      } else go(v.at(-2) + ox, v.at(-1) + oy);
+      else if (op === "H") { go(v[0] + ox, y); cp = null; prevOp = "H"; }
+      else if (op === "V") { go(x, v[0] + oy); cp = null; prevOp = "V"; }
+      else if (op === "Q") {
+        const c = [v[0] + ox, v[1] + oy], end = [v[2] + ox, v[3] + oy];
+        sampleBezier([[x, y], c, end], go);
+        cp = c;
+        prevOp = "Q";
+      } else if (op === "T") {
+        const c = prevOp === "Q" || prevOp === "T" ? [2 * x - cp[0], 2 * y - cp[1]] : [x, y];
+        const end = [v[0] + ox, v[1] + oy];
+        sampleBezier([[x, y], c, end], go);
+        cp = c;
+        prevOp = "T";
+      } else if (op === "C") {
+        const c1 = [v[0] + ox, v[1] + oy], c2 = [v[2] + ox, v[3] + oy], end = [v[4] + ox, v[5] + oy];
+        sampleBezier([[x, y], c1, c2, end], go);
+        cp = c2;
+        prevOp = "C";
+      } else if (op === "S") {
+        const c1 = prevOp === "C" || prevOp === "S" ? [2 * x - cp[0], 2 * y - cp[1]] : [x, y];
+        const c2 = [v[0] + ox, v[1] + oy], end = [v[2] + ox, v[3] + oy];
+        sampleBezier([[x, y], c1, c2, end], go);
+        cp = c2;
+        prevOp = "S";
+      } else if (op === "A") {
+        sampleArc(x, y, v[0], v[1], v[2], v[3], v[4], v[5] + ox, v[6] + oy, go);
+        cp = null;
+        prevOp = "A";
+      } else {
+        go(v.at(-2) + ox, v.at(-1) + oy);
+        cp = null;
+        prevOp = "L";
+      }
     }
   }
   return out;
@@ -368,6 +465,36 @@ function reviewPlaces(world, plate, drawn, add) {
     if (inside([s.x, s.y, s.x, s.y], grow(plaque.box, 4)))
       add("must", "Place under the title plaque", `${quote(s.name)} at ${spot(s.x, s.y)}`, "Move geography.cartouche to bare ground.");
   }
+  if (g.chart === "elevation" && plaque && g.structures?.length) {
+    const BUILDING = new Set(["masonry", "roof", "cutaway", "foundation", "scaffold", "glass", "metal"]);
+    const pointInPoly = ([px, py], poly) => {
+      let insidePoly = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const [xi, yi] = poly[i], [xj, yj] = poly[j];
+        if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) insidePoly = !insidePoly;
+      }
+      return insidePoly;
+    };
+    const shrunk = grow(plaque.box, -3);
+    const hits = [];
+    for (const s of g.structures) {
+      if (!BUILDING.has(s.kind) || !Array.isArray(s.points) || s.points.length < 3) continue;
+      const sb = extent(s.points);
+      const sw = sb[2] - sb[0], sh = sb[3] - sb[1];
+      if ((sw > 1200 && sh > 500) || (sw < 30 && sh < 30)) continue;
+      const [ox, oy] = shared(sb, plaque.box);
+      if (ox <= 6 || oy <= 6) continue;
+      const touches = s.points.some(p => inside([...p, ...p], shrunk)) ||
+        corners(shrunk).some(c => pointInPoly(c, s.points)) ||
+        passage([...s.points, s.points[0]], shrunk).total >= 8;
+      if (touches) hits.push(`${s.kind} (${Math.round(ox)}×${Math.round(oy)})`);
+    }
+    if (hits.length) {
+      add("look", "Cartouche over structure",
+        `the title plaque at ${where(plaque.box)} overlaps ${count(hits.length, "building structure")}: ${list(hits, 4)}`,
+        "Move geography.cartouche into open sky clear of roofs and masonry.");
+    }
+  }
 }
 
 function reviewLines(world, plate, drawn, cards, add) {
@@ -439,7 +566,139 @@ function reviewLines(world, plate, drawn, cards, add) {
   if (found.length > Math.max(4, lines.length * 0.12))
     add("look", "Crossing lines", `${count(found.length, "crossing")} among ${lines.length} lines: ${found.slice(0, 4).join("; ")}`,
       "Put people who are joined side by side, and children under their parents.");
+
+  // Genealogy zoom-1 orphan nodes, hidden minZoom > 1 edge ratio, and exterior perimeter wire detours.
+  const visNodes = geom.nodes.filter(n => !n._hidden && (n.minZoom ?? 1) <= 1);
+  const allEdges = (geom.edges || []).filter(e => !e._hidden);
+  const visEdges = allEdges.filter(e => (e.minZoom ?? 1) <= 1);
+  const hiddenEdges = allEdges.filter(e => (e.minZoom ?? 1) > 1);
+  const visUnions = (geom.unions || []).filter(u => !u._hidden && (u.minZoom ?? 1) <= 1);
+  if (visNodes.length >= 10) {
+    const connected = new Set();
+    for (const e of visEdges) {
+      if (e.from !== e.to) { connected.add(e.from); connected.add(e.to); }
+    }
+    for (const u of visUnions) {
+      const members = [...u.partnerNodes, ...u.childNodes];
+      if (members.length > 1) for (const n of members) connected.add(n.id);
+    }
+    const orphans = visNodes.filter(n => !connected.has(n.id));
+    if (orphans.length) {
+      add("look", "Zoom-1 orphan nodes",
+        `${count(orphans.length, "node")} of ${visNodes.length} have no visible edge or union at zoom 1: ${list(orphans.map(n => `${quote(n.name)} (${n.id})`), 6)}`,
+        "Connect isolated cards with zoom-1 edges or unions, or promote key links to minZoom 1.");
+    }
+  }
+  if (allEdges.length > 0 && hiddenEdges.length / allEdges.length > 0.4) {
+    add("look", "Hidden genealogy edges",
+      `${hiddenEdges.length} of ${allEdges.length} edges (${Math.round((hiddenEdges.length / allEdges.length) * 100)}%) are hidden behind minZoom > 1`,
+      "Keep primary kinship links visible at zoom 1 so the resting tree reads without zooming.");
+  }
+  if (visNodes.length >= 2) {
+    const x0 = Math.min(...visNodes.map(n => n._rect.x));
+    const y0 = Math.min(...visNodes.map(n => n._rect.y));
+    const x1 = Math.max(...visNodes.map(n => n._rect.x + n._rect.w));
+    const y1 = Math.max(...visNodes.map(n => n._rect.y + n._rect.h));
+    const detours = [];
+    for (const e of visEdges) {
+      if (!Array.isArray(e.pts) || e.pts.length < 2) continue;
+      let len = 0, maxOut = 0;
+      for (let i = 1; i < e.pts.length; i++) len += Math.hypot(e.pts[i][0] - e.pts[i - 1][0], e.pts[i][1] - e.pts[i - 1][1]);
+      for (const [px, py] of e.pts) maxOut = Math.max(maxOut, x0 - px, px - x1, y0 - py, py - y1);
+      if ((len > 800 && maxOut > 45) || maxOut > 60) {
+        detours.push(`the line from ${name(e.from)} to ${name(e.to)} (${Math.round(len)}u, ${Math.round(maxOut)}u outside card frame)`);
+      }
+    }
+    if (detours.length) {
+      add("look", "Perimeter wire detour",
+        `${count(detours.length, "edge")} detour${detours.length === 1 ? "s" : ""} outside the card frame: ${list(detours, 4)}`,
+        "Place related cards closer together instead of routing long wires round the sheet perimeter.");
+    }
+  }
   return found.length;
+}
+
+function reviewBoard(world, add) {
+  const g = world.geography;
+  if (g.chart !== "diagram" || g.archetype !== "board" || !Array.isArray(g.spec)) return;
+  const defaultHyp = (g.hypotheses || []).find(h => h.default)?.id || null;
+  const tagList = v => Array.isArray(v) ? v.map(String) : typeof v === "string" && v.trim() ? [v.trim()] : [];
+  const hitWhen = cond => {
+    if (!cond || typeof cond !== "object") return false;
+    const checks = [["lens", null], ["hypothesis", defaultHyp], ["mode", defaultHyp], ["focus", null]].filter(([k]) => cond[k] !== undefined);
+    return checks.length > 0 && checks.every(([k, active]) => active && tagList(cond[k]).includes(active));
+  };
+  const resting = g.spec.filter(m =>
+    !m.onFocus && !(m.when?.show === "only" && !hitWhen(m.when)) && !(m.when?.show === "hide" && hitWhen(m.when)),
+  );
+  const laid = board.layout(resting, world);
+
+  // 1. Non-orthogonal board link crossings
+  const links = laid.marks.filter(m => m.kind === "link" && Array.isArray(m.pieces) && m.pieces.length);
+  const isOrthSeg = (p0, p1) => Math.abs(p1[0] - p0[0]) < 1 || Math.abs(p1[1] - p0[1]) < 1;
+  const endsOf = l => {
+    const first = l.pieces[0]?.[0], last = l.pieces.at(-1)?.at(-1);
+    return [first, last].filter(Boolean);
+  };
+  const crosses = [];
+  for (let i = 0; i < links.length; i++) {
+    const a = links[i], aEnds = endsOf(a);
+    const aEndIds = new Set((a.ends || []).map(e => e?.id).filter(Boolean));
+    for (let j = i + 1; j < links.length; j++) {
+      const b = links[j];
+      if (a.bend === "elbow" && b.bend === "elbow") continue;
+      if ((b.ends || []).some(e => e?.id && aEndIds.has(e.id))) continue;
+      const bEnds = endsOf(b);
+      if (aEnds.some(p => bEnds.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 4))) continue;
+      let hit = null;
+      for (const p of a.pieces) {
+        for (const q of b.pieces) {
+          for (let r = 1; r < p.length && !hit; r++) {
+            for (let s = 1; s < q.length && !hit; s++) {
+              if (isOrthSeg(p[r - 1], p[r]) && isOrthSeg(q[s - 1], q[s])) continue;
+              hit = crossing([p[r - 1], p[r]], [q[s - 1], q[s]]);
+            }
+          }
+          if (hit) break;
+        }
+        if (hit) break;
+      }
+      if (hit) {
+        const label = l => l.name ? quote(l.name) : l.id || l.ends.map(e => e?.name || e?.id || "?").join(" → ");
+        crosses.push(`${label(a)} and ${label(b)} at ${spot(...hit)}`);
+      }
+    }
+  }
+  if (crosses.length) {
+    add("look", "Crossing board links",
+      `${count(crosses.length, "non-orthogonal link crossing")} among ${links.length} board links: ${crosses.slice(0, 4).join("; ")}`,
+      "Reorder connected marks or use elbow/via routing so diagonal or curved links do not cross.");
+  }
+
+  // 2. Sparse board cards (large cards whose text fills a tiny fraction of the card area and height)
+  const sparse = [];
+  for (const m of laid.marks) {
+    if (m.kind !== "card" || m.shape === "plain" || !Array.isArray(m.box)) continue;
+    const [, , bw, bh] = m.box;
+    const area = bw * bh;
+    if (bw < 180 || bh < 130 || area < 26000) continue;
+    let textArea = 0, minY = Infinity, maxY = -Infinity;
+    for (const t of m.texts || []) {
+      const b = extent(t.quad);
+      textArea += Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]);
+      if (b[1] < minY) minY = b[1];
+      if (b[3] > maxY) maxY = b[3];
+    }
+    const textSpanY = maxY > minY ? maxY - minY : 0;
+    if (textSpanY < bh * 0.28 && textArea < area * 0.08) {
+      sparse.push(`${quote(m.title || m.name || m.id || "card")} (${Math.round(bw)}×${Math.round(bh)})`);
+    }
+  }
+  if (sparse.length) {
+    add("look", "Sparse board card",
+      `${count(sparse.length, "large card")} mostly empty: ${list(sparse, 4)}`,
+      "Tighten card dimensions to its text, or add concrete detail from the book.");
+  }
 }
 
 function reviewCards(cards, add) {
@@ -583,7 +842,7 @@ function reviewContent(world, plate, add) {
 // Babel has its ledgers, so anything in the work’s own titles is allowed.
 const jargon = ("analytical apparatus archetypal archetype archival audit canonical dataset dialectic dichotomy dossier epistemic " +
   "evidenced heuristic interlocking invariant ledger liminal matrix metadata nexus ontological ontology paradigm provenance regime schema " +
-  "substrate taxonomy tapestry topological topology trajectory typology vector witness").split(" ");
+  "substrate taxonomy tapestry telemetry topological topology trajectory typology vector").split(" ");
 const aboutData = /\b(?:un)?verified\b|\bdata ?sets?\b|\bmetadata\b|\bevidence (?:chain|tier|level|code|rail|table)|\b(?:canonical|confirmed|disputed|inferred) (?:tie|edge|node|link|status|claim|certainty)|\bthis (?:entry|record|node|edge|event) (?:is|was|has|records|marks|encodes)|\bconfidence (?:level|score|tier)|\b(?:high|low|medium) confidence\b/i;
 const skipKeys = new Set(["id", "kind", "status", "certainty", "sources", "refs", "house", "era", "eras", "archetype", "chart", "segment", "track", "books",
   "stops", "aliases", "routeNames", "members", "place", "hash", "from", "to", "partners", "children", "capsule", "ratio", "epistemic", "faction", "locator"]);
@@ -652,13 +911,13 @@ function reviewTimeline(world, plate, add, tag = "") {
   const events = allEvents.filter(ev => (ev._effMinZoom ?? ev.minZoom ?? 1) <= 1);
   const whereTag = tag ? ` [${tag}]` : "";
 
-  // 1. Event-card text overlap (checks both zoom-1 landmarks and zoomed-in detail labels)
+  // 1. Event-card text overlap (checks zoom-1 visible events so minZoom > 1 labels do not false-collide at zoom 1)
   const overlaps = [];
-  for (let i = 0; i < allEvents.length; i++) {
-    const a = allEvents[i];
+  for (let i = 0; i < events.length; i++) {
+    const a = events[i];
     if (!a._labelBox) continue;
-    for (let j = i + 1; j < allEvents.length; j++) {
-      const b = allEvents[j];
+    for (let j = i + 1; j < events.length; j++) {
+      const b = events[j];
       if (!b._labelBox) continue;
       const ov = shared(a._labelBox, b._labelBox);
       if (Math.min(ov[0], ov[1]) >= 2) {
@@ -670,6 +929,28 @@ function reviewTimeline(world, plate, add, tag = "") {
     add("must", "Timeline label overlap",
       `${count(overlaps.length, "overlapping event label")}${whereTag}: ${overlaps.slice(0, 4).join("; ")}`,
       "Shorten event names, spread dense beats, or move major pivots into outer callout gutters.");
+  }
+
+  // 1b. Timeline link risers / paths slicing through unrelated event labels
+  const linkSlices = [];
+  for (const l of geom.links || []) {
+    if (l._hidden || (l._effMinZoom ?? l.minZoom ?? 1) > 1) continue;
+    const pts = Array.isArray(l.pts) && l.pts.length >= 2 ? l.pts : l.d ? strokes(l.d).flat() : [];
+    if (pts.length < 2) continue;
+    for (const ev of events) {
+      if (!ev._labelBox || ev.id === l.from || ev.id === l.to) continue;
+      const hit = passage(pts, grow(ev._labelBox, -1));
+      if (hit.total >= 6) {
+        const fromName = geom.eventById?.get(l.from)?.name || l.from;
+        const toName = geom.eventById?.get(l.to)?.name || l.to;
+        linkSlices.push(`${quote(fromName)} → ${quote(toName)} slices ${quote(ev.name)} at ${spot(hit.at.x, hit.at.y)}`);
+      }
+    }
+  }
+  if (linkSlices.length) {
+    add("look", "Link through timeline label",
+      `${count(linkSlices.length, "timeline link collision")}${whereTag}: ${linkSlices.slice(0, 4).join("; ")}`,
+      "Move event labels out of link riser columns, or shift highway risers clear of label boxes.");
   }
 
   // 2. Crossing leader elbows (on labels visible at resting zoom 1)
@@ -842,6 +1123,7 @@ function review(source) {
   reviewType(world, plate, drawn, cards, add);
   reviewCards(cards, add);
   reviewLines(world, plate, drawn, cards, add);
+  reviewBoard(world, add);
   reviewSpace(world, drawn, add);
   reviewTimeline(world, plate, add);
   reviewDynamicAndInk(world, add);
@@ -890,4 +1172,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { review, marks };
+module.exports = { review, marks, strokes };
