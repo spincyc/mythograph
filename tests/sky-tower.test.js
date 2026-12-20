@@ -22,8 +22,9 @@ test("the Avowed escaping by warren encounter Skinner at Sky Tower", () => {
     const r = route(name);
     assert.deepEqual(r.stops.slice(-2), ["Stormwall", "Sky Tower"]);
     assert.equal(trips.segmentInfo(wu, "Stormwall", "Sky Tower", name).mode, "portal");
-    assert.ok(r.refs.some(i => book.sources[i].endsWith("/Skinner")));
+    assert.ok(r.refs.some(i => /Stonewielder|\/Skinner$/.test(book.sources[i])));
   }
-  for (const name of ["Corlo", "Jemain"]) assert.deepEqual(route(name).stops, ["Stormwall"]);
-  for (const name of ["Skinner", "Mara", "The Disavowed"]) assert.deepEqual(route(name).stops, ["Sky Tower"]);
+  assert.match(route("Iron Bars").note, /Skinner/);
+  assert.match(route("Shell").note, /Jemain.*Disavowed.*Sky Tower/);
+  assert.match(route("Blues").note, /Skinner.*Sky Tower/);
 });

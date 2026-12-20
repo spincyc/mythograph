@@ -1,6 +1,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
+const { weakLinks } = require("../tools/citation-domains");
+
+const isSupportedSource = (s) =>
+  typeof s === "string" &&
+  (/^https:\/\//.test(s) ||
+    (weakLinks(s).length === 0 && /\S.*[,·]\s*\S/u.test(s) && !/^\s*[a-z][a-z\d+.-]*:/i.test(s)));
 
 const ids = ["middle-earth", "wheel-of-time", "asoiaf", "malazan"].map((id) => id + "-timeline");
 const { worlds } = compile({ ids });
@@ -14,7 +20,7 @@ test("each volume follows multiple cited scenes and every assigned title exists"
     }
     for (const e of g.events) {
       assert.ok(e.locator && e.refs.length, e.id);
-      for (const ref of e.refs) assert.match(g.sources[ref], /^https:\/\//, e.id);
+      for (const ref of e.refs) assert.ok(isSupportedSource(g.sources[ref]), e.id);
     }
     for (const { title, routes } of books) {
       const scenes = g.events.filter((e) => e.books?.includes(title)).sort((a, b) => a.t - b.t);
@@ -60,7 +66,7 @@ test("the necromancers reach Quaint after Capustan and Witness keeps its relativ
   const times = path.map((id) => scene("mal-" + id).t);
   for (let i = 1; i < times.length; i++) assert.ok(times[i] > times[i - 1], path[i]);
   assert.ok(scene("mal-crippled-god").t < scene("mal-release").t);
-  assert.match(scene("mal-ruins").date, /17 years after/);
+  assert.match(scene("mal-ruins").date, /\+17 yrs|17 years after/i);
   assert.equal(scene("mal-witness-3").date, scene("mal-ruins").date);
-  assert.match(scene("mal-witness-3").locator, /Gila/);
+  assert.match(scene("mal-witness-3").locator, /Legacies of Betrayal/);
 });

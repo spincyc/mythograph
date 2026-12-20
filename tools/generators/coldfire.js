@@ -1540,19 +1540,17 @@ function buildTimeline() {
       series: COLLECTION_TITLE,
       unit: "book",
       sources: [
-        BSR("Prologue, pp. 11–19"),
         DOM("pp. 246–294"),
       ],
       limits: "First published in 2012 and revised in 2023 inside Nightborn: Coldfire Rising; set in Erna Year 613 A.S.",
       routes: [
         makeRoute("Tarrant’s Claim of Dominion", { major: true, tint: "#7c2f3b", time: "Year 613", note: "First published in 2012 and revised in 2023; set in Erna Year 613 A.S., when Tarrant turns centuries of exile into mastery of Jahanna." }, [
-          ["Merentha sacrifice", "Black Sun Rising, Prologue, p. 11; Dominion, p. 246", "Tarrant’s ancient pact beneath Merentha leaves him hunting fear across homeless centuries.", [0, 1]],
-          ["Forest Dominion", "Dominion, pp. 247, 263", "Entering Jahanna in Year 613, he tames the dark whirlpool and binds feral Amoril.", [1]],
-          ["Faith spared in Jahanna", "Dominion, p. 293", "He sends the surviving Church knight south as living proof of his new domain.", [1]],
+          ["Forest Dominion", "Dominion, pp. 247, 263", "Entering Jahanna in Year 613, he tames the dark whirlpool and binds feral Amoril.", [0]],
+          ["Faith spared in Jahanna", "Dominion, p. 293", "He sends the surviving Church knight south as living proof of his new domain.", [0]],
         ]),
         makeRoute("Faith’s Forest Ordeal", { tint: "#9b7024", time: "Year 613", note: "A fae-immune Church demon-hunter discovers the Forbidden Forest now has a sovereign." }, [
-          ["Forest Dominion", "Dominion, p. 251", "Church hunters enter Jahanna unaware its wild dark fae has found a master.", [1]],
-          ["Faith spared in Jahanna", "Dominion, pp. 293–294", "Sole survivor of her company, Faith walks out bearing Tarrant’s warning south.", [1]],
+          ["Forest Dominion", "Dominion, p. 251", "Church hunters enter Jahanna unaware its wild dark fae has found a master.", [0]],
+          ["Faith spared in Jahanna", "Dominion, pp. 293–294", "Sole survivor of her company, Faith walks out bearing Tarrant’s warning south.", [0]],
         ]),
       ],
     },
@@ -1575,9 +1573,10 @@ function buildTimeline() {
           ["Senzei steals Fire", "Black Sun Rising, Ch. 34, p. 386", "Obsession with adept sight consumes Senzei in stolen Solar Fire.", [1]],
           ["Lema quake & dawn walk", "Black Sun Rising, Ch. 44–45, pp. 543–565", "Quakes level the Citadel while Tarrant endures sunrise to return Ciani’s mind.", [2]],
         ]),
-        makeRoute("Rakh Archives & Lost Fire", { tint: "#3f6d48", time: "41 – c. 950 A.S.", note: "Historical roots in Jaggonath’s vaults explaining the rakh, bound Fire, and Lema’s stronghold." }, [
+        makeRoute("Rakh Archives & Lost Fire", { tint: "#3f6d48", time: "41 – c. 950 A.S.", note: "Historical roots in Jaggonath’s vaults explaining the rakh, Merentha’s pact, bound Fire, and Lema’s stronghold." }, [
           ["Rakhi’s declaration", "Black Sun Rising, Ch. 12, p. 104", "Early anthropology sets the rakh on a rapid path toward human form.", [0]],
           ["Rakh humanization sketch", "Black Sun Rising, Ch. 12, p. 104", "Ninety years later, archive drawings prove human belief reshaped native flesh.", [0]],
+          ["Merentha sacrifice", "Black Sun Rising, Prologue, p. 11", "Tarrant’s ancient pact beneath Merentha leaves him hunting fear across homeless centuries.", [0]],
           ["Great War & Fire lost", "Black Sun Rising, Ch. 12, p. 112", "Failed war against Jahanna leaves only one crystal vial of bound sunlight.", [0]],
           ["Citadel of Storms", "Black Sun Rising, Ch. 44, p. 543", "An eastern exile builds a crystal fortress over seismic faults with Calesta.", [2]],
         ]),
@@ -1643,6 +1642,40 @@ function buildTimeline() {
       ],
     },
   ];
+
+  // Ensure each volume's primary arc route (routes[0]) covers every event tagged to
+  // that volume in chronological order, reusing each book's own route-perspective visits.
+  for (const b of books) {
+    const visitByStop = new Map();
+    for (const r of b.routes) {
+      r.stops.forEach((stop, i) => {
+        if (!visitByStop.has(stop) && r.visits?.[i]) visitByStop.set(stop, r.visits[i]);
+      });
+    }
+    const volEvents = events.filter((e) => e.books.includes(b.title)).sort((a, c) => a.t - c.t);
+    const lead = b.routes[0];
+    const rSlug = lead.visits?.[0]?.id?.split("/")[0] || "arc";
+    const refSet = new Set(lead.refs || []);
+    lead.stops = [];
+    lead.visits = [];
+    for (const ev of volEvents) {
+      const base = visitByStop.get(ev.name);
+      const v = base
+        ? { ...base, id: `${rSlug}/${ev.id}`, refs: [...(base.refs || [0])] }
+        : {
+            id: `${rSlug}/${ev.id}`,
+            place: ev.name,
+            label: ev.name,
+            locator: ev.locator,
+            note: `${b.title}: ${ev.note}`,
+            refs: [0],
+          };
+      lead.stops.push(ev.name);
+      lead.visits.push(v);
+      for (const ri of v.refs) refSet.add(ri);
+    }
+    lead.refs = [...refSet].sort((a, c) => a - c);
+  }
 
   const dynamicActors = [
     { id: "almea", label: "Almea Tarrant", color: "#7c2f3b", trackId: "hunter-fae", kind: "character" },
@@ -1757,7 +1790,7 @@ function buildTimeline() {
   const tlGeo = {
     chart: "timeline",
     archetype: "chronicle",
-    calendar: "A.S. (After Sacrifice)",
+    calendar: "Erna · AS means After the Sacrifice",
     cartouche: [262, 854],
     sources: GEO_SOURCES,
     keyLabels: {

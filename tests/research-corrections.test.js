@@ -109,7 +109,7 @@ test("Bax reports the deed twice, while the final signature stays disputed", () 
 test("The flood north of Culvern follows the earlier fighting at Silver Lake", () => {
   const flood = timeline("malazan").scene["mal-witness-1"];
   assert.deepEqual(flood.books, ["The God Is Not Willing"]);
-  assert.match(flood.note, /After.*Silver Lake.*second battle.*north of Culvern/);
+  assert.match(flood.note, /rising seas.*Culvern.*Malazan marines/i);
 });
 
 test("Natural Selection and Blue Space agree about the first move", () => {

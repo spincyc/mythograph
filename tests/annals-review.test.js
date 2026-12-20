@@ -104,15 +104,18 @@ test("Avan joins after the gate, and the three Tower rescuers differ from the ea
   assert.ok(route("elric", "Stormbringer", "Melnibonéan Fleet").members.includes("Moonglum"));
 });
 
-test("Casca’s sacrifice has one date and a reading position in each telling", () => {
-  const first = event("cf-casca-sacrifice"), retelling = event("cf-casca-nightborn");
-  assert.equal(first.t, retelling.t);
-  assert.deepEqual(first.books, ["When True Night Falls"]);
-  assert.deepEqual(retelling.books, ["Nightborn: Coldfire Rising"]);
-  assert.equal(book("coldfire-timeline", first.books[0]).routes[0].stops[0], first.name);
-  assert.equal(book("coldfire-timeline", retelling.books[0]).routes[0].stops.at(-1), retelling.name);
-  assert.ok(first.readingOrder < event("cf-dominion-faith").readingOrder);
-  assert.ok(event("cf-night-attacks").readingOrder < retelling.readingOrder);
+test("Casca’s sacrifice has one date shared across both volumes while Nightborn continues past Day 13", () => {
+  const casca = event("cf-casca-sacrifice");
+  assert.equal(casca.t, 13);
+  assert.equal(casca.date, "Day 13 (0/1 A.S.)");
+  assert.deepEqual(casca.books, ["Nightborn: Coldfire Rising", "When True Night Falls"]);
+  assert.equal(book("coldfire-timeline", "When True Night Falls").routes[0].stops[0], casca.name);
+  const nightbornStops = book("coldfire-timeline", "Nightborn: Coldfire Rising").routes[0].stops;
+  assert.ok(nightbornStops.includes(casca.name), "Nightborn includes Casca’s sacrifice");
+  assert.ok(nightbornStops.indexOf(casca.name) < nightbornStops.length - 1, "Nightborn spans past Day 13 into Year 1–2");
+  assert.ok(casca.readingOrder < event("cf-dominion-faith").readingOrder);
+  assert.ok(event("cf-dominion-faith").readingOrder < event("cf-true-night").readingOrder);
+  assert.ok(event("cf-true-night").readingOrder < event("cf-proto-rakh").readingOrder);
   assert.match(event("cf-dominion-faith").readingSegment, /2012/);
 });
 

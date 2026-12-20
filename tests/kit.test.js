@@ -147,12 +147,16 @@ test("a family tree hangs children under their parents, keeps cards apart and re
   assert.match(tangled.layout().crossings.join("\n"), /Old Man to Grandchild (crosses|runs through)/);
   assert.equal(bands(rows, ["One", "Two", "Three"])[1].top, 360);
 
-  const bad = tree({ rows: [200] });
-  bad.person("x", 0, "X");
-  bad.person("y", 0, "Y");
-  bad.person("z", 0, "Z");
-  bad.marry("x", "z");
-  assert.throws(() => bad.layout(), /write them one after the other/);
+  const bridged = tree({ rows: [200] });
+  bridged.person("x", 0, "X");
+  bridged.person("y", 0, "Y");
+  bridged.person("z", 0, "Z");
+  bridged.marry("x", "z");
+  const bridgeLayout = bridged.layout();
+  assert.equal(bridgeLayout.unions.length, 1);
+  assert.equal(bridgeLayout.unions[0].bridge, true, "non-adjacent same-generation partners bridge through the gutter");
+  assert.ok(bridgeLayout.unions[0].at[1] > 200, "gutter bridge sits clear below row 0");
+  assert.deepEqual(bridgeLayout.crossings, []);
   assert.throws(() => tree({ rows: [200] }).person("p", 3, "P"), /there is no row 3/);
 });
 

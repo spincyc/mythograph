@@ -38,7 +38,7 @@ test("the on-demand list retains each work and question without shipping researc
     assert.equal(record.question, work.question);
     assert.equal(record.sheet, work.atlas || work.sheet);
     assert.ok(record.author && record.category);
-    assert.ok(Object.keys(record).every(k => ["id", "title", "question", "author", "category", "sheet", "year", "circa", "yearLabel", "genre", "authorGroup", "authorSort"].includes(k)));
+    assert.ok(Object.keys(record).every(k => ["id", "title", "question", "author", "category", "sheet", "year", "circa", "yearLabel", "genre", "authorGroup", "authorSort", "cert", "certRank"].includes(k)));
     if (works[record.id]?.notes) assert.equal(record.sheet, undefined);
   }
   const selected = curate({ ...source, entries: [entries[0]] }, worlds);

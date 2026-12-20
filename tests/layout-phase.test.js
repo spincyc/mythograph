@@ -5,7 +5,7 @@ const { compile } = require("../tools/data");
 const { review, marks } = require("../tools/review");
 const { typeWidth } = require("../tools/type");
 
-const ids = ["covenant-phase", "coldfire-phase", "foundation-phase", "three-body-phase",
+const ids = ["covenant-phase", "foundation-phase", "three-body-phase",
   "firefall-phase", "gravitys-rainbow-phase"];
 const { worlds } = compile({ ids });
 const draw = (w, style, dynamicView) =>
@@ -31,7 +31,7 @@ function linkSamples(scene) {
   return points;
 }
 
-test("phase plots keep labels, transition lines and cards clear across all six works", () => {
+test("phase plots keep labels, transition lines and cards clear across all five works", () => {
   for (const w of worlds) {
     assert.deepEqual(review(w).filter(f => /^(Type |Cards over|Line through|Small type)/.test(f.kind)), [], w.id);
     const scene = draw(w, "parchment");

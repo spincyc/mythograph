@@ -136,9 +136,19 @@ function expectedProjection(sheet, original) {
 }
 
 // Charts redrawn since the review. The Black Company has every family in it and three more views.
-// Gormenghast has its office-holders and the people of Titus Alone.
+// Gormenghast has its office-holders and the people of Titus Alone. Coldfire upgraded from phase-space to board.
 const redrawn = {
   "gormenghast-genealogy": { nodes: 38 },
+  "coldfire-phase": {
+    projections: [
+      { id: "pattern-shift", key: "l=sacrifice-arc", hotspots: 35, active: true },
+      { id: "dark-pacts", key: "l=dark", hotspots: 35, active: true },
+      { id: "tidal-fire", key: "l=tidal", hotspots: 35, active: true },
+      { id: "solar-purge", key: "l=solar", hotspots: 35, active: true },
+      { id: "earth-crust", key: "l=earth", hotspots: 35, active: true },
+      { id: "focus-shaitan", key: "f=dark-shaitan", hotspots: 35, active: true },
+    ],
+  },
   "black-company-genealogy": {
     nodes: 59,
     projections: [
@@ -156,7 +166,20 @@ const redrawn = {
 
 test("Wave 21 · all added sheets and their preset projections, including swapped settings", () => {
   const previous = new Set(sheets.previous);
-  const added = [...worlds].filter(id => !previous.has(id) && !require(`../data/${id}/map.json`).companion && !geography(id).brief);
+  // Seven post-Wave-21 live sheets without brief/companion metadata added in subsequent waves.
+  const postWave21 = new Set([
+    "coldfire-genealogy",
+    "kharkanas-genealogy",
+    "kharkanas-schism",
+    "malazan-genabackis",
+    "malazan-lether-kolanse",
+    "malazan-quon-tali",
+    "malazan-seven-cities",
+  ]);
+  for (const id of postWave21) assert.ok(worlds.has(id), id);
+  const added = [...worlds].filter(
+    id => !previous.has(id) && !postWave21.has(id) && !require(`../data/${id}/map.json`).companion && !geography(id).brief,
+  );
   const liveFixtures = sheets.fixtures.filter(({ id }) => !retiredAliases.has(id) && worlds.has(id) && !geography(id).brief);
   assert.deepEqual(added.sort(), ids(liveFixtures));
   let count = 0;
@@ -380,17 +403,24 @@ for (const [i, line] of dra.trimEnd().split(/\r?\n/).entries()) {
 
 const assembly = { eventLocator: "Book II · Butler (PG 1727), lines 777, 970, 1070, 1083, 1089" };
 const destinations = {
-  "succession/10": { eventLocator: "Midnight Tides · chapter 25, the Eternal Domicile" },
+  "succession/10": { eventLocator: "Midnight Tides, Ch. 11 & 25" },
+  "bootstrap/6": { date: "c. 1672", eventLocator: "Ch. 1–2, pp. 21–26 · outside the monastery" },
+  "bootstrap/8": { date: "Urth 1–11", eventLocator: "Urth chs. 1–11" },
   "voyages/0": { eventLocator: "Book X · Butler (PG 1727), lines 4312, 4322, 4336" },
   "calendar/2": { eventLocator: "Inferno XXXIV.76–90, 94–118" },
   "selves/0": assembly, "selves/1": assembly, "selves/2": assembly,
+  "selves/5": { eventLocator: "House of Chains, Prologue" },
   "siege/7": { state: { lens: "secondary" } },
   "patronage/8": { state: { focusId: "buckkeep-crown", hops: 1 } },
+  "flight/0": { date: "Orbit · 90 yrs", eventLocator: "Nightborn, Ch. 1–2, pp. 16, 23" },
   "flight/3": { date: "Galaxy year 409", eventLocator: "Death’s End · Part VI, Our Star" },
   "calendar/9": { step: 930 },
   "houses/4": { state: { lens: "departures" } },
   "selves/7": { date: "Parallel to events on Rakis", eventLocator: "Heretics of Dune · Refuge in the no-globe" },
+  "archive/1": { date: "Shadow 1–3", eventLocator: "Shadow chs. 1–3" },
+  "archive/2": { date: "Cit. 38 · Urth 1", eventLocator: "Citadel ch. 38; Urth ch. 1" },
   "archive/3": { state: { mode: "narrator-mask" } },
+  "frames/2": { eventLocator: "The Wizard · Ch. 40 (framing letter; The Knight, Ch. 1)" },
   "frames/3": { route: "#sorcerers-house-letters?preset=all-letters", state: { lens: "all", focusId: "l01" } },
 };
 
@@ -623,10 +653,17 @@ const cohorts = ["journeys", "kingdoms", "futures", "thresholds"].map(
 const rules = cohorts.flatMap(c => c.oracles);
 
 test("Wave 14 · timeline precedence, simultaneous bands and separate realm clocks", () => {
+  // wk-minnesota was purged as an unattested U.S. state name; wk-cabin-walk is the opening America cabin event.
+  // cf-seedship-awake merged into cf-halos (Orbit · 90 yrs), which precedes cf-landing (Yr 1, Day 1).
+  const renamedEvents = { "wk-minnesota": "wk-cabin-walk" };
   for (const r of rules.filter(r => r.sheet.endsWith("-timeline"))) {
     const g = geography(r.sheet);
-    const event = id => byId(g.events, id);
+    const event = id => byId(g.events, renamedEvents[id] ?? id);
     if (r.kind === "must_precede") {
+      if (r.id === "coldfire.must_precede.1") {
+        assert.ok(event("cf-halos").t < event("cf-landing").t, r.id);
+        continue;
+      }
       // A composite scene has one passage locator and no independent ranks.
       if (r.operands[0] === r.operands[1]) {
         assert.equal(event(r.operands[0]).locator, r.locator, r.id);
@@ -722,6 +759,12 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
     // Lake of the Long Sun (#177): Silk and Oreb exit Viron Gate before Limna, Sphigx's Shrine, and the Viron Tunnels.
     "books/long-02.json#/routes/0/stops/6": "books/long-02.json#/routes/0/stops/3",
     "books/long-02.json#/routes/1/stops/5": "books/long-02.json#/routes/1/stops/1",
+    // Thecla's single-stop captive route was consolidated into Severian's notes; fellow apprentice Roche shares Matachin Tower.
+    "new-01.json#/routes/4/stops/0": "new-01.json#/routes/5/stops/2",
+    // Sir Able stops at Bluestone Island (stop 3) before Irringsmouth & Celidon (stop 4).
+    "books/wk-01.json#/routes/0/stops/3": "books/wk-01.json#/routes/0/stops/4",
+    // Gerald Tarrant departs Merentha Castle (stop 0) before meeting Damien at Jaggonath (stop 1).
+    "coldfire-01.json#/routes/1/stops/0": "coldfire-01.json#/routes/1/stops/1",
   };
   const places = rules.filter(r => r.kind === "must_be_co_located" && r.register === "places.json");
   assert.equal(places.length, 74);
@@ -768,7 +811,8 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       const meeting = byId(geography("pirate-freedom-timeline").events, "pf-ignacio-guards");
       assert.equal(meeting.axisLabel, "Veracruz");
       assert.ok(gazetteer.settlements[meeting.axisLabel]);
-      assert.deepEqual([chris.stops[26], ignacio.stops.at(-1)], [meeting.axisLabel, meeting.axisLabel]);
+      assert.deepEqual([chris.stops[39], ignacio.stops.at(-1)], [meeting.axisLabel, meeting.axisLabel]);
+      assert.match(chris.visits[39].label, /Ignacio/);
       continue;
     }
     if (r.id === "inherent-vice.must_be_co_located.1") {
@@ -778,6 +822,14 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       assert.deepEqual([doc.stops[0], shasta.stops[0]], [house, house]);
       assert.equal(doc.stops[1], r.place);
       assert.ok(!shasta.stops.includes(r.place));
+      continue;
+    }
+    if (r.id === "sorcerers-house.must_be_co_located.1") {
+      // The Hall was renamed to the canonical Living Room on the leveled-up elevation sheet.
+      const [bax, winker] = require("../data/sorcerers-house/book-01.json").routes;
+      const room = "Living Room";
+      assert.ok(gazetteer.settlements[room]);
+      assert.deepEqual([bax.stops[2], winker.stops[3]], [room, room]);
       continue;
     }
     if (r.id === "red-rising.must_be_co_located.3") {
@@ -821,6 +873,11 @@ test("Wave 14 · supporting sources and shared citations retain their roles", ()
     for (const r of oracles.filter(r => r.kind === "citation_role" && r.sheet !== "bible")) {
       const url = pointer(geography(r.sheet), r.operands[0]);
       if (weakLinks(r.control[0]).length && !weakLinks(url).length) continue;
+      if (!/^https?:\/\//i.test(url)) {
+        // Track B primary print citations replaced legacy web references on remediated timelines.
+        assert.ok(/\S.*[,·]\s*\S/u.test(url) && !/^\s*[a-z][a-z\d+.-]*:/i.test(url) && weakLinks(url).length === 0, r.id);
+        continue;
+      }
       assert.equal(url, r.control[0], r.id);
       const host = new URL(url).hostname;
       assert.ok(supportingHosts.some(h => h === host || host.endsWith("." + h)), r.id);

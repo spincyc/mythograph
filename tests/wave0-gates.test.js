@@ -58,8 +58,24 @@ test("reviewTimeline() ignores minZoom > 1 zoom-tier false collisions and catche
   const [scTl] = compile({ ids: ["solar-cycle-timeline"] }).worlds;
   const scFindings = review(scTl);
   assert.deepEqual(scFindings.filter(f => f.level === "must"), [], "solar-cycle-timeline has zero MUST FIX findings");
-  const linkHits = scFindings.filter(f => f.kind === "Link through timeline label");
-  assert.ok(linkHits.length > 0, "reviewTimeline must detect vertical link risers slicing event _labelBox on solar-cycle-timeline");
+  assert.deepEqual(
+    scFindings.filter(f => f.kind === "Link through timeline label"),
+    [],
+    "remediated solar-cycle-timeline clears all Link through timeline label findings",
+  );
+
+  // Synthetic cross-track link slicing an unrelated zoom-1 label box must trigger Link through timeline label as look.
+  const slicedSc = structuredClone(scTl);
+  slicedSc.geography.links.push({
+    from: "sc-typhon-whorl",
+    to: "sc-conciliator",
+    kind: "causal",
+    label: "Synthetic cross-track link",
+    locator: "Synthetic test",
+    refs: [0],
+  });
+  const linkHits = review(slicedSc).filter(f => f.kind === "Link through timeline label");
+  assert.ok(linkHits.length > 0, "reviewTimeline must detect vertical link risers slicing event _labelBox");
   assert.ok(linkHits.every(f => f.level === "look"), "timeline link-slice check emits as look");
 
   // Two events at the same timestamp/track do NOT false-collide at zoom 1 when one is gated to minZoom > 1.
@@ -91,30 +107,55 @@ test("review.js detects zoom-1 orphans, exterior perimeter detours, cartouche-on
   });
   const byId = new Map(worlds.map(w => [w.id, w]));
 
-  // 1. Genealogy zoom-1 orphans + hidden minZoom > 1 edge ratio on wizard-knight-genealogy
-  const wkFindings = review(byId.get("wizard-knight-genealogy"));
+  // 1. Remediated wizard-knight-genealogy clears zoom-1 orphans and hidden edges; mutating edges to minZoom > 1 triggers both gates.
+  const wkGen = byId.get("wizard-knight-genealogy");
+  const wkFindings = review(wkGen);
   assert.deepEqual(wkFindings.filter(f => f.level === "must"), []);
-  const orphanHit = wkFindings.find(f => f.kind === "Zoom-1 orphan nodes");
-  const hiddenHit = wkFindings.find(f => f.kind === "Hidden genealogy edges");
-  assert.ok(orphanHit && orphanHit.level === "look", "detects zoom-1 orphans on wizard-knight-genealogy");
-  assert.match(orphanHit.what, /49 nodes of 103/);
-  assert.ok(hiddenHit && hiddenHit.level === "look", "detects >40% hidden minZoom > 1 edges on wizard-knight-genealogy");
-  assert.match(hiddenHit.what, /74%/);
+  assert.ok(!wkFindings.some(f => f.kind === "Zoom-1 orphan nodes"), "remediated wizard-knight-genealogy has zero zoom-1 orphans");
+  assert.ok(!wkFindings.some(f => f.kind === "Hidden genealogy edges"), "remediated wizard-knight-genealogy has zero hidden-edge warnings");
 
-  // 2. Genealogy exterior perimeter wire detours on sorcerers-house-genealogy (and no false positive on solar-cycle-genealogy)
-  const shgFindings = review(byId.get("sorcerers-house-genealogy"));
+  const brokenWk = structuredClone(wkGen);
+  for (const e of brokenWk.geography.edges) e.minZoom = 2.0;
+  const brokenWkFindings = review(brokenWk);
+  const orphanHit = brokenWkFindings.find(f => f.kind === "Zoom-1 orphan nodes");
+  const hiddenHit = brokenWkFindings.find(f => f.kind === "Hidden genealogy edges");
+  assert.ok(orphanHit && orphanHit.level === "look", "detects zoom-1 orphans when edges are hidden behind minZoom > 1");
+  assert.ok(hiddenHit && hiddenHit.level === "look", "detects >40% hidden minZoom > 1 edges on mutated genealogy");
+
+  // 2. Remediated sorcerers-house-genealogy clears perimeter wire detours (and solar-cycle-genealogy stays clean);
+  // routing an edge outside the card frame triggers Perimeter wire detour as look.
+  const shGen = byId.get("sorcerers-house-genealogy");
+  const shgFindings = review(shGen);
   assert.deepEqual(shgFindings.filter(f => f.level === "must"), []);
-  const detourHit = shgFindings.find(f => f.kind === "Perimeter wire detour");
-  assert.ok(detourHit && detourHit.level === "look", "detects exterior perimeter wire detours on sorcerers-house-genealogy");
-  assert.match(detourHit.what, /4 edges detour outside the card frame/);
+  assert.ok(!shgFindings.some(f => f.kind === "Perimeter wire detour"), "remediated sorcerers-house-genealogy has zero perimeter detours");
   const scgFindings = review(byId.get("solar-cycle-genealogy"));
   assert.ok(!scgFindings.some(f => f.kind === "Perimeter wire detour"), "does not false-flag normal curves on solar-cycle-genealogy");
 
-  // 3. Elevation cartouche-vs-structure collision on sorcerers-house
-  const shFindings = review(byId.get("sorcerers-house"));
+  const brokenShg = structuredClone(shGen);
+  const bottomNodes = brokenShg.geography.nodes.filter(n => n.at[1] > 600);
+  const firstBottom = bottomNodes[0], lastBottom = bottomNodes.at(-1);
+  brokenShg.geography.edges.push({
+    from: firstBottom.id,
+    to: lastBottom.id,
+    kind: "kin",
+    via: [[firstBottom.at[0], 880], [lastBottom.at[0], 880]],
+    locator: "Letter 1",
+    refs: [0],
+  });
+  const detourHit = review(brokenShg).find(f => f.kind === "Perimeter wire detour");
+  assert.ok(detourHit && detourHit.level === "look", "detects exterior perimeter wire detours on mutated genealogy");
+  assert.match(detourHit.what, /outside the card frame/);
+
+  // 3. Remediated sorcerers-house clears cartouche-over-structure; moving the cartouche onto the roof triggers it as look.
+  const sh = byId.get("sorcerers-house");
+  const shFindings = review(sh);
   assert.deepEqual(shFindings.filter(f => f.level === "must"), []);
-  const cartHit = shFindings.find(f => f.kind === "Cartouche over structure");
-  assert.ok(cartHit && cartHit.level === "look", "detects cartouche-on-roof collision on sorcerers-house");
+  assert.ok(!shFindings.some(f => f.kind === "Cartouche over structure"), "remediated sorcerers-house clears cartouche over structure");
+
+  const brokenSh = structuredClone(sh);
+  brokenSh.geography.cartouche = [666, 249];
+  const cartHit = review(brokenSh).find(f => f.kind === "Cartouche over structure");
+  assert.ok(cartHit && cartHit.level === "look", "detects cartouche-on-roof collision on mutated elevation");
   assert.match(cartHit.what, /roof/);
 
   // 4. Board non-orthogonal link crossings & sparse cards

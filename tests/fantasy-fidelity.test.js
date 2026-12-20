@@ -96,7 +96,7 @@ test("Gylf and Old Man Toug join Able before his ascent to Skai", () => {
     assert.match(hound.note, /hound/);
     assert.match(route(d, "Old Man Toug").note, /guide/);
     assert.ok(!route(d, "Glennidam Household").members.includes("Gylf"));
-    cited(d, hound, "the-knight-chapters-10-14");
+    cited(d, hound, "The Knight (Tor Books, 2004), Chs. 10–14");
   }
   const g = timeline("wizard-knight");
   assert.ok(event(g, "wk-gylf").t < event(g, "wk-griffin-ascent").t);
@@ -120,8 +120,8 @@ test("the 2010 Sorcerer's House letters wheel and chronology separate correspond
     assert.ok(m.name.startsWith("Letter " + n + " · "), m.id + " name carries its number");
     assert.ok(m.refs.includes(0), m.id + " cites the edition");
     const dist = Math.hypot(m.at[0] - seal.at[0], m.at[1] - seal.at[1]);
-    if (n <= 43) assert.ok(Math.abs(dist - 274) < 2, m.id + " lies on the correspondent rim");
-    else assert.ok(dist > 320 && m.at[1] < seal.at[1] - 300, "Letter 44 stands outside the rim at 12 o'clock");
+    if (n <= 43) assert.ok(Math.abs(dist - 230) < 2, m.id + " lies on the correspondent rim");
+    else assert.ok(dist > 280 && m.at[1] < seal.at[1] - 280, "Letter 44 stands outside the rim at 12 o'clock");
   }
   const georgeCords = g.spec.filter((m) => m.mark === "link" && Array.isArray(m.lens) && m.lens.includes("george") && (Array.isArray(m.from) || Array.isArray(m.to)));
   assert.equal(georgeCords.filter((l) => Array.isArray(l.from) && /^l\d\d$/.test(String(l.to))).length, 14, "14 outgoing cords from Bax to George");
@@ -131,26 +131,26 @@ test("the 2010 Sorcerer's House letters wheel and chronology separate correspond
     const { from, to } = g.spec.find((m) => m.id === id);
     return [from, to];
   }), [["l02", "l34"], ["l37", "l44"], ["l41", "l44"]]);
-  assert.ok(g.spec.find((m) => m.id === "l02").refs.includes(1), "the deed letter cites the deed page");
-  assert.ok(g.spec.find((m) => m.id === "l24").refs.includes(2), "Shell’s report cites Iron Mike");
-  assert.match(g.spec.find((m) => m.id === "silence").text, /challenge, Letter 37/);
+  assert.ok(g.spec.find((m) => m.id === "l02").refs.some(i => /Black House deed/.test(g.sources[i])), "the deed letter cites the deed page");
+  assert.ok(g.spec.find((m) => m.id === "l24").refs.some(i => /Iron Mike/.test(g.sources[i])), "Shell’s report cites Iron Mike");
+  assert.match(g.spec.find((m) => m.id === "silence").text, /challenge.*#?37/);
   // The closing letter stays disputed, and the Compiler’s Note is kept apart from it.
   const l44 = letters.find((m) => m.id === "l44");
   assert.match(l44.name, /Home! · Signed George/);
   assert.match(l44.note, /disputed/);
   const compiler = g.spec.find((m) => m.id === "compiler");
   assert.match(compiler.text, /p\. 299/);
-  assert.match(compiler.note, /authorship of Letter 44 open/);
-  assert.ok(compiler.refs.includes(4));
+  assert.match(compiler.note, /leaves Letter 44 open/);
+  assert.ok(compiler.refs.some(i => /Compiler’s Note/.test(g.sources[i])));
   assert.match(g.spec.find((m) => m.id === "as-printed").text, /p\. 295 · the compiler prints it as George’s/);
   // Event chronology lives cleanly on the companion sorcerers-house-timeline sheet:
   // Lakeshore dinner (L23/25/26) clusters in story time before Shell’s L24 report, and L42 looks back to siege night L41.
   assert.ok(tl.events.length >= 44, "chronology covers all 44 letters and simultaneous nights");
   const e23 = event(tl, "sh-lakeshore"), e24 = event(tl, "sh-shell"), e25 = event(tl, "sh-mary"), e26 = event(tl, "sh-wolves");
-  assert.ok(e23.t < e25.t && e25.t < e26.t && e26.t < e24.t, "Lakeshore drive clusters in story time apart from Shell’s L24");
-  assert.ok(e23.readingOrder < e24.readingOrder && e24.readingOrder < e25.readingOrder, "readingOrder preserves printed L23 < L24 < L25");
+  assert.ok(e24.t < e23.t && e23.t < e25.t && e25.t < e26.t, "Shell’s L24 flashback (−6 mos) precedes Lakeshore Night A (L23/25/26) in story time");
+  assert.ok(e23.order < e24.order && e24.order < e25.order && e25.order < e26.order, "printed order preserves L23 < L24 < L25 < L26");
   const siege = event(tl, "sh-midnight-siege"), doris = event(tl, "sh-doris-return");
-  assert.ok(Math.abs(doris.t - siege.t) < 0.5 && doris.readingOrder > siege.readingOrder, "Doris’s L42 reports siege night from later in readingOrder");
+  assert.ok(doris.t < siege.t && doris.order > siege.order, "Doris’s L42 retrograde postscript precedes L41 in story time while printed after it");
 });
 
 test("Flay returns from exile to face Swelter", () => {

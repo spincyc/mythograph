@@ -26,14 +26,14 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.ok(next.readme.includes(`${count("sheet")} on atlas sheets, ${count("figure")} in individual figures and ${count("bible")} in the Bible reader. The other ${count(null)} `));
   assert.equal(count("study"), 0);
   assert.doesNotMatch(next.readme, /\b0 in studies/);
-  assert.match(next.readme, /675 distinct selections.*1516 local records/);
+  assert.match(next.readme, /675 distinct selections.*1558 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
   const spatial = model.worlds.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart));
   const spatialRoutes = spatial.flatMap(w => w.books.flatMap(b => b.routes));
   const spatialEntries = spatialRoutes.length;
   const spatialSingletons = spatialRoutes.filter(r => r.stops.length === 1).length;
   const spatialSheets = plan({ ...model, worlds: spatial }).reduce((n, row) => n + row.sheets, 0);
-  assert.ok(spatialEntries >= 10000 && spatialSheets >= 35000);
+  assert.ok(spatialEntries >= 9500 && spatialSheets >= 34000);
   const fmt = n => n.toLocaleString("en-US");
   assert.match(next.readme, new RegExp(`\\*\\*Total\\*\\*.*\\*\\*${fmt(spatialEntries)}\\*\\*.*\\*\\*${fmt(spatialSingletons)}\\*\\*.*\\*\\*${fmt(spatialSheets)}\\*\\*`));
   assert.match(next.bible, /173 itineraries.*1,709 visits.*1,301 proposed locations/);

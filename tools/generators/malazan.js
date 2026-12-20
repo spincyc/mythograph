@@ -2379,7 +2379,7 @@ function buildTimeline() {
       { name: "Midnight Tides · Arc", time: "1159 – c. 1161 BS · disputed", stops: ["Sword in the ice", "Rhulad returns", "Edur take Letheras"], refs: [0], note: "Rhulad claims the Crippled God’s sword, rises in gold-fused flesh, and conquers Letheras." },
     ]),
     mkVol("vol-13-gardens-of-the-moon.json", "Gardens of the Moon", "Malazan Book of the Fallen", [`${CITE.gotm}, Prologue, Ch. 2 & 22`, `${CITE.hoc}, Ch. 26`, `${CITE.bh}, Ch. 7 & 23`, `${CITE.rg}, Ch. 22`, `${CITE.dod}, Ch. 23`, `${CITE.tcg}, Ch. 24`], [
-      { name: "Gardens of the Moon · Arc", time: "1154–1163 BS", stops: ["Paran above the Mouse", "Pale falls", "The Finnest House"], refs: [0], note: "From Malaz’s Mouse Quarter to the fall of Pale and Raest’s capture in Darujhistan." },
+      { name: "Gardens of the Moon · Arc", time: "1154–1163 BS", stops: ["Surly takes power", "Paran above the Mouse", "Pale falls", "The Finnest House"], refs: [0], note: "From Laseen’s Shadow Moon takeover and Malaz’s Mouse Quarter to the fall of Pale and Raest’s capture in Darujhistan." },
       { name: "Fiddler", time: "Pale to the Spire", stops: ["Pale falls", "The Finnest House", "Tavore faces Sha’ik", "Fire at Y’Ghatan", "Tavore breaks with Laseen", "Beak’s sacrifice", "Nah’ruk collision", "Kaminsod released"], refs: [0, 1, 2, 3, 4, 5], note: "Bridgeburner sapper Fiddler endures from Pale through Y’Ghatan and Lether to Kolanse’s Spire." },
     ]),
     mkVol("vol-14-deadhouse-gates.json", "Deadhouse Gates", "Malazan Book of the Fallen", [`${CITE.dg}, Ch. 2–24`], [

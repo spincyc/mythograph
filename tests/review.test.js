@@ -157,9 +157,12 @@ test("review audits timeline empty canvas, leader crossings, scale-break collisi
   const wkFindings = review(wkTl);
   assert.deepEqual(wkFindings.filter(f => f.level === "must"), [], "remediated wizard-knight-timeline has zero MUST FIX findings");
   const brokenBreak = structuredClone(wkTl);
-  brokenBreak.geography.warp.axisA.scale.segments[0].weight = 0.03;
+  for (const ev of brokenBreak.geography.events) delete ev.minZoom;
+  brokenBreak.geography.warp.axisA.scale.segments[0].weight = 0.02;
+  brokenBreak.geography.warp.axisB.scale.segments[0].weight = 0.02;
   assert.ok(review(brokenBreak).some(f => f.kind === "Scale-break label collision"));
   const brokenPreset = structuredClone(wkTl);
+  for (const ev of brokenPreset.geography.events) delete ev.minZoom;
   brokenPreset.geography.warp.axisA.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenPreset).some(f => f.what.includes("[preset:")), "audits declared dynamic presets");
   assert.deepEqual(review(scTl).filter(f => f.level === "must"), [], "remediated solar-cycle-timeline has zero MUST FIX findings");

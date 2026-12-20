@@ -82,8 +82,8 @@ test("Dominion distinguishes publication, revision and Erna dates", () => {
   const b = book("coldfire-timeline", 2);
   assert.equal(b.routes[0].time, "Year 613");
   assert.match(b.routes[0].note, /2012.*revised.*2023/);
-  assert.match(book("coldfire", 5).limits, /2012.*revised.*2023/);
-  cited(b, b.routes[0], /friedman-interview/);
+  assert.match(book("coldfire", 2).limits, /2012.*revised.*2023/);
+  cited(b, b.routes[0], /Dominion, in Nightborn: Coldfire Rising \(DAW Books, 2023\)/);
 });
 
 test("Cugel encounters Pharesm between Magnatz and the pilgrims", () => {
@@ -110,7 +110,7 @@ test("Krait encounters Horn on Blue before the lander leaves for Green", () => {
   assert.ok(pit.t < death.t && death.t < event("solar-cycle", "sc-whorl-return").t);
   assert.match(pit.note, /disputed/);
   assert.equal(death.kind, "death");
-  cited(data("solar-cycle-timeline"), pit, /propagule/);
+  cited(data("solar-cycle-timeline"), pit, /On Blue’s Waters/);
   assert.ok(data("solar-cycle-timeline").links.some(l => l.from === "sc-silk-stays" && l.to === death.id));
   const blanko = event("solar-cycle", "sc-blanko-war");
   const dorp = event("solar-cycle", "sc-dorp");

@@ -1,5 +1,11 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { weakLinks } = require("../tools/citation-domains");
+
+const isSupportedSource = (s) =>
+  typeof s === "string" &&
+  (/^https:\/\/|; checked against an unofficial /.test(s) ||
+    (weakLinks(s).length === 0 && /\S.*[,·]\s*\S/u.test(s) && !/^\s*[a-z][a-z\d+.-]*:/i.test(s)));
 
 function sheet(id) {
   const dir = "../data/" + id + "-timeline/";
@@ -13,7 +19,7 @@ test("Each scene has evidence, a locator and a stop in the correct volume", () =
   for (const id of ["piranesi", "bas-lag", "little-big", "aegypt", "between-two-fires", "coldfire", "dying-earth"]) {
     const { g, books } = sheet(id);
     for (const item of [g.chronology, ...g.events, ...g.links]) {
-      assert.ok(item.refs.length && item.refs.every(i => /^https:\/\/|; checked against an unofficial /.test(g.sources[i])), id);
+      assert.ok(item.refs.length && item.refs.every(i => isSupportedSource(g.sources[i])), id);
       if (item !== g.chronology) assert.ok(item.locator.length > 3, id);
     }
     for (const book of books) {
@@ -72,10 +78,11 @@ test("The return to Normandy follows the damaged Avignon, with no assumed reset"
   assert.ok(!g.links.some(l => l.kind === "time-loop"));
 });
 
-test("Coldfire uses the author's AS calendar and separates the two family massacres", () => {
+test("Coldfire uses the author's A.S. calendar and separates the two family massacres", () => {
   const { event, books } = sheet("coldfire");
-  assert.equal(event("cf-church-founding").date, "305 AS");
-  assert.equal(event("cf-dominion-amoril").date, "613 AS");
+  assert.equal(event("cf-casca-sacrifice").date, "Day 13 (0/1 A.S.)");
+  assert.equal(event("cf-schism").date, "c. 315 A.S.");
+  assert.equal(event("cf-dominion-amoril").date, "613 A.S.");
   assert.ok(event("cf-merentha-sacrifice").t < event("cf-merentha-massacre").t);
   assert.ok(event("cf-mount-shaitan").t < event("cf-riven-born").t);
   assert.equal(books[3].routes[0].stops[0], event("cf-casca-sacrifice").name);

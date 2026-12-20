@@ -1,6 +1,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
+const { weakLinks } = require("../tools/citation-domains");
+
+const isSupportedSource = (s) =>
+  typeof s === "string" &&
+  weakLinks(s).length === 0 &&
+  (/^https:\/\//.test(s) || (/\S.*[,·]\s*\S/u.test(s) && !/^\s*[a-z][a-z\d+.-]*:/i.test(s)));
 
 const world = compile({ ids: ["malazan-genealogy"] }).worlds[0];
 const { nodes, edges, unions, sources } = world.geography;
@@ -9,9 +15,9 @@ const edge = (from, to) => edges.find((e) => e.from === from && e.to === to);
 
 test("Malazan cards each have an identifiable passage and a source", () => {
   for (const n of nodes) {
-    assert.ok(n.locator.includes(" · "), n.name);
+    assert.ok(n.locator.includes(" · ") || n.locator.includes(", "), n.name);
     assert.ok(n.refs.length, n.name);
-    for (const ref of n.refs) assert.match(sources[ref], /^https:\/\//, n.name);
+    for (const ref of n.refs) assert.ok(isSupportedSource(sources[ref]), n.name);
   }
   const cards = new Set(nodes.map((n) => n.name));
   for (const r of world.books[0].routes) {
@@ -50,7 +56,7 @@ test("repeated names, contested parentage and adoptive relationships survive com
   assert.ok(edge("nimander-purake", "anomander-rake"));
   assert.ok(edge("anomander-rake", "nimander-golit"));
   assert.equal(edge("anomander-rake", "phaed").certainty, "disputed");
-  assert.equal(unions.find((u) => u.children?.includes("phaed")).certainty, "disputed");
+  assert.equal(unions.find((u) => u.children?.includes("phaed")), undefined);
   for (const child of ["envy", "spite", "malice"]) {
     assert.equal(edge("olar-ethil", child).certainty, "disputed");
     assert.equal(edge("draconus", child).kind, "parent");

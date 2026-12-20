@@ -138,7 +138,7 @@ test("Malazan separates the printed date of Trull’s exile from its place in th
   assert.ok(trull.t > at("midnight-tides"));
   assert.equal(trull.tAlt, at("karsa-raid"));
   assert.match(trull.altDate, /1159/);
-  assert.ok(sources(g, trull).some((s) => s.includes("/houseofchains/")));
+  assert.ok(sources(g, trull).some((s) => /House of Chains|\/houseofchains\//.test(s)));
   assert.equal(g.axis.ticks.find((t) => t.label === "1154 BS").t, at("night-of-knives"));
   assert.equal(byId(g.events, "mal-karsa-raid").tAlt, at("siege-pale"));
   assert.doesNotMatch(JSON.stringify(sheets.get("malazan-timeline").books), /1139/);

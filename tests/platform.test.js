@@ -64,7 +64,7 @@ test("shape and data omissions compile to a complete offline map with no raster 
 
 test("every library plate is complete, repeatable and within the budget for its kind", (t) => {
   const { worlds } = compile();
-  assert.equal(worlds.length, 760);
+  assert.equal(worlds.length, 770);
   const largest = {};
   for (const world of worlds) {
     const svg = renderThumbSVG(world);
