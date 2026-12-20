@@ -17,7 +17,6 @@ const { buildBlueGreen } = require("./solar-cycle/blue-green");
 const { buildGenealogy } = require("./solar-cycle/genealogy");
 const { buildTimeline } = require("./solar-cycle/timeline");
 const { buildEpistemicBoard } = require("./solar-cycle/epistemic-board");
-const { syncCitationsJson } = require("./solar-cycle/citations");
 
 const REPO = path.resolve(__dirname, "../..");
 
@@ -28,7 +27,6 @@ function main() {
   buildGenealogy(REPO);
   buildTimeline(REPO);
   buildEpistemicBoard(REPO);
-  syncCitationsJson(REPO);
   console.log("Generated all 6 Solar Cycle sheets deterministically.");
 }
 

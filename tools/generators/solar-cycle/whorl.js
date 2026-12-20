@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { PRINT, PROOFS, SEC } = require("./citations");
+const { PRINT } = require("./citations");
 
 function writeJSON(p, obj) {
   fs.writeFileSync(p, JSON.stringify(obj, null, 2) + "\n", "utf8");
@@ -9,6 +9,14 @@ function writeJSON(p, obj) {
 
 function round1(v) {
   return Math.round(v * 10) / 10;
+}
+
+function shiftPts(pts, dx, dy = 0) {
+  return pts.map(([x, y]) => [round1(x + dx), round1(y + dy)]);
+}
+
+function mirrorXPts(pts, axisSum) {
+  return pts.map(([x, y]) => [round1(axisSum - x), round1(y)]);
 }
 
 function chamferRect(pts, c = 1.6) {
@@ -29,12 +37,10 @@ function chamferRect(pts, c = 1.6) {
 }
 
 function vaultedPier(x0, x1, yTop, yBot, springY = 892, spread = 18) {
-  // Symmetrical masonry pier + concave quarter-ellipse vault spandrels left and right
   const ry = springY - yTop;
   const steps = 5;
   const rightHaunch = [];
   for (let i = 1; i <= steps; i++) {
-    // Center at (x1 + spread, springY): sweeps from (x1 + spread, yTop) down to (x1, springY)
     const t = ((steps - i) / steps) * (Math.PI / 2);
     rightHaunch.push([
       round1((x1 + spread) - spread * Math.cos(t)),
@@ -43,7 +49,6 @@ function vaultedPier(x0, x1, yTop, yBot, springY = 892, spread = 18) {
   }
   const leftHaunch = [];
   for (let i = 0; i < steps; i++) {
-    // Center at (x0 - spread, springY): sweeps from (x0, springY) up to (x0 - spread, yTop)
     const t = (i / steps) * (Math.PI / 2);
     leftHaunch.push([
       round1((x0 - spread) + spread * Math.cos(t)),
@@ -64,39 +69,141 @@ function buildWhorl(repo) {
   const dir = path.join(repo, "data/solar-whorl");
 
   // =========================================================================
-  // 1. ARCHITECTURAL CUTAWAY GEOMETRY FROM whorl-base.json (f8781f97~1)
-  //    Preserves the full engraved cutaway: 22 architectural objects, 2 vessels,
-  //    8 clouds, 7 strata, RADIAL axis gauge, longitudinal cylinder + transverse
-  //    end-cap key + enlarged Viron hillside & vaulted subterranean tunnels.
-  //    Refinements:
-  //      - Rename shrine object label to Sphigx's Shrine
-  //      - Chamfer the 12 Coldsleep Vault stasis pods into 8-vertex cryo-capsules
-  //      - Upgrade the 9 plain tunnel piers into vaulted masonry pier-arches
-  //      - Open the flooded west-shore Limna Cavern Quay into Viron Tunnels
-  //      - Add faceted rock relief onto Mountains That Look at Mountains
+  // 1. ARCHITECTURAL CUTAWAY GEOMETRY FROM whorl-base.json
+  //    Preserves the engraved cutaway style, RADIAL gauge, chamfered cryo-pods,
+  //    vaulted tunnel piers, Limna Cavern Quay, and Transverse End-Cap Key.
+  //    Canon repairs:
+  //      - Move Mountains That Look at Mountains from West Pole to ring Mainframe
+  //        at East Pole (Return ch. 4 confirms they ring Mainframe at East Pole).
+  //      - Reorder cylinder floor cleanly West -> East:
+  //          West Pole -> Trivigaunte (south-azimuthal offset noted on End-Cap Key)
+  //          -> Limna & Lake Limna + Scylla's Shrine -> Viron Gate
+  //          -> Mountains That Look at Mountains -> Mainframe & Lander Bays.
+  //      - Restore Scylla's Shrine (Lake chs. 6-8) and promote it to zoom-1 visible.
+  //      - Add East-Pole rotating Shade Ribbon along Long Sun Plasma Tube (Exodus ch. 16).
   // =========================================================================
   const base = JSON.parse(fs.readFileSync(path.join(__dirname, "whorl-base.json"), "utf8"));
 
-  const objects = base.objects.map(o =>
-    o.label === "Scylla’s Shrine" ? { ...o, label: "Sphigx’s Shrine" } : { ...o }
-  );
+  // Reorder upper-cylinder architectural objects cleanly West -> East:
+  //   0..2: Viron Gate cluster (+396 -> x=794, 832, 868)
+  //   3:    Scylla's Shrine (stay Scylla's Shrine! -> [692, 422])
+  //   4:    Lake Limna (-60 -> [572, 428])
+  //   5:    Limna (-288 -> [460, 422])
+  //   6..7: Trivigaunte + Mooring Mast (-656 -> x=294, 360)
+  //   8..21: Lower Viron hillside cutaway unchanged
+  const objects = base.objects.map((o, i) => {
+    const copy = { ...o, at: Array.isArray(o.at) ? [...o.at] : o.at };
+    if (i <= 2) {
+      copy.at = [round1(copy.at[0] + 396), copy.at[1]];
+    } else if (i === 3) {
+      copy.label = "Scylla’s Shrine";
+      copy.at = [692, 422];
+    } else if (i === 4) {
+      copy.at = [round1(copy.at[0] - 60), copy.at[1]];
+    } else if (i === 5) {
+      copy.at = [round1(copy.at[0] - 288), copy.at[1]];
+    } else if (i === 6 || i === 7) {
+      copy.at = [round1(copy.at[0] - 656), copy.at[1]];
+    }
+    return copy;
+  });
 
-  // Refine structures in place while preserving exact layer paint order
+  // Shift upper airships into the open central-west air corridor between Trivigaunte & Viron
+  const vessels = [
+    { at: [538, 326], scale: 1.02, kind: "dirigible", flip: false },
+    { at: [388, 314], scale: 0.62, kind: "skiff", flip: false },
+  ];
+
+  // Transform structures cleanly in paint order
+  const MTN_AXIS = 1326; // mirrors [198..364] -> [962..1128] hugging Mainframe (1148)
   const structures = [];
   for (let i = 0; i < base.structures.length; i++) {
     const s = base.structures[i];
-    if (i >= 39 && i <= 50) {
-      // 12 Coldsleep Vault cryo-capsules (8-vertex chamfered steel pods)
-      structures.push({ ...s, points: chamferRect(s.points, 1.6) });
+
+    // Mountains That Look at Mountains (lower s[8] & inverted upper s[9]) -> East Pole around Mainframe
+    if (i === 8 || i === 9) {
+      structures.push({ ...s, points: mirrorXPts(s.points, MTN_AXIS) });
+      if (i === 9) {
+        // Warm engraved shadow facets mirrored onto East Pole Mountains (lower & inverted)
+        const facets = [
+          [[218, 336], [232, 352], [236, 408], [212, 394]],
+          [[254, 326], [276, 356], [282, 422], [248, 422]],
+          [[298, 338], [322, 378], [344, 396], [364, 422], [312, 422]],
+          [[218, 180], [236, 164], [238, 108], [212, 122]],
+          [[258, 188], [284, 154], [282, 94], [248, 94]],
+          [[312, 168], [342, 126], [364, 94], [316, 94]],
+        ];
+        for (const pts of facets) {
+          structures.push({ kind: "foundation", tint: "#b89f72", points: mirrorXPts(pts, MTN_AXIS) });
+        }
+      }
       continue;
     }
+
+    // Shift western inverted skylands left (-120) so ceiling stays balanced west-to-east
+    if (i === 10 || (i >= 21 && i <= 24)) {
+      structures.push({ ...s, points: shiftPts(s.points, -120) });
+      continue;
+    }
+    // Shift Grandecitta left (-80 -> x=486..620)
+    if (i >= 12 && i <= 20) {
+      structures.push({ ...s, points: shiftPts(s.points, -80) });
+      continue;
+    }
+    // Shift eastern inverted skylands left (-125 -> x=635..937) to clear East Pole inverted mountains (962..1128)
+    if (i === 11 || (i >= 25 && i <= 30)) {
+      structures.push({ ...s, points: shiftPts(s.points, -125) });
+      continue;
+    }
+    // Add rotating East-Pole Shade Ribbon right after Long Sun top bar (s[34])
+    if (i === 34) {
+      structures.push({ ...s });
+      structures.push({
+        kind: "roof",
+        tint: "#48423c",
+        points: [[528, 269], [1120, 269], [1120, 276], [516, 276]],
+      });
+      continue;
+    }
+    // Viron Gate foundation (s[35]) -> shifted east (+396 -> x=776..888)
+    if (i === 35) {
+      structures.push({ ...s, points: shiftPts(s.points, 396) });
+      continue;
+    }
+    // Lake Limna shore & water (s[36], s[37]) -> shifted west (-60 -> x=484..664)
+    if (i === 36 || i === 37) {
+      structures.push({ ...s, points: shiftPts(s.points, -60) });
+      if (i === 37) {
+        // Ayuntamiento submarine silhouette submerged in Lake Limna
+        structures.push({
+          kind: "metal",
+          tint: "#5a6b6e",
+          points: [[534, 434], [552, 434], [556, 437], [552, 440], [534, 440], [530, 437]],
+        });
+      }
+      continue;
+    }
+    // Coldsleep Vaults chamber & Airlock (s[38], s[51..52]) -> shifted east (+106 -> flush inside hull bulge below Scylla's Shrine!)
+    if (i === 38 || i === 51 || i === 52) {
+      structures.push({ ...s, points: shiftPts(s.points, 106) });
+      continue;
+    }
+    // 12 Coldsleep Vault cryo-capsules (s[39..50]) -> shifted east (+106) and chamfered into 8-vertex pods
+    if (i >= 39 && i <= 50) {
+      structures.push({ ...s, points: chamferRect(shiftPts(s.points, 106), 1.6) });
+      continue;
+    }
+    // Trivigaunte foundation (s[53]) -> shifted west (-656 -> x=232..414)
+    if (i === 53) {
+      structures.push({ ...s, points: shiftPts(s.points, -656) });
+      continue;
+    }
+    // Lower Viron Tunnels gallery extended west to flooded Limna Cavern Quay
     if (i === 74) {
-      // Extend Viron Tunnels gallery west to x = 42 for the flooded Limna Cavern Quay
       structures.push({
         ...s,
         points: [[42, 876], [1020, 876], [1020, 918], [42, 918]],
       });
-      // Flooded subterranean quay pool + stone landing step + arched cavern water-gate
       structures.push({
         kind: "water",
         points: [[42, 898], [94, 898], [98, 904], [98, 918], [42, 918], [42, 904]],
@@ -114,29 +221,35 @@ function buildWhorl(repo) {
       });
       continue;
     }
+    // Vaulted masonry tunnel piers
     if (i >= 75 && i <= 83) {
-      // Vaulted masonry pier + arched spandrel haunches
       const xs = s.points.map(p => p[0]);
       const x0 = Math.min(...xs), x1 = Math.max(...xs);
       structures.push({ ...s, points: vaultedPier(x0, x1, 876, 916, 890, 18) });
       continue;
     }
     structures.push({ ...s });
-    if (i === 9) {
-      // Add warm engraved shadow facets onto Mountains That Look at Mountains (lower & inverted)
-      structures.push(
-        { kind: "foundation", tint: "#b89f72", points: [[218, 336], [232, 352], [236, 408], [212, 394]] },
-        { kind: "foundation", tint: "#b89f72", points: [[254, 326], [276, 356], [282, 422], [248, 422]] },
-        { kind: "foundation", tint: "#b89f72", points: [[298, 338], [322, 378], [344, 396], [364, 422], [312, 422]] },
-        { kind: "foundation", tint: "#b89f72", points: [[218, 180], [236, 164], [238, 108], [212, 122]] },
-        { kind: "foundation", tint: "#b89f72", points: [[258, 188], [284, 154], [282, 94], [248, 94]] },
-        { kind: "foundation", tint: "#b89f72", points: [[312, 168], [342, 126], [364, 94], [316, 94]] },
-      );
+    // On Transverse End-Cap Key (after s[90]), add south-azimuthal Trivigaunte marker block on 4:30 inner rim
+    if (i === 90) {
+      structures.push({
+        kind: "masonry",
+        points: [[1274, 703], [1284, 703], [1284, 713], [1274, 713]],
+      });
     }
   }
 
-  // Update the tunnel deck/wall lines to match the western Limna Cavern Quay extension (x = 42)
+  // Update lines to match shifted vaults, Scylla's Shrine drop shaft, Viron drop framing, and western Limna Cavern Quay
   const lines = base.lines.map((l, i) => {
+    if (i === 36) return { ...l, points: shiftPts(l.points, -60) };
+    if (i >= 37 && i <= 43) return { ...l, points: shiftPts(l.points, 106) };
+    // Shrine-to-Coldsleep vertical shaft directly under Scylla's Shrine (x=692)
+    if (i === 44) return { ...l, points: [[692, 422], [692, 450]] };
+    if (i === 45) return { ...l, points: [[692, 466], [704, 466]] };
+    if (i === 46 || i === 47) return { ...l, points: shiftPts(l.points, 106) };
+    // Viron zoom framing lines drop cleanly clear of Exterior Airlock [796, 886]
+    if (i === 54) return { ...l, points: [[796, 424], [796, 514]] };
+    if (i === 55) return { ...l, points: [[886, 424], [886, 514]] };
+    // Lower tunnel gallery west extension
     if (i === 59) return { ...l, points: [[42, 876], [1020, 876]] };
     if (i === 60) return { ...l, points: [[42, 918], [1020, 918]] };
     if (i === 61) return { ...l, points: [[42, 876], [42, 918]] };
@@ -144,7 +257,7 @@ function buildWhorl(repo) {
     return { ...l };
   });
 
-  // Verify zero micro-primitive stuffing before emitting
+  // Guard against micro-primitive stuffing
   const structCount = structures.length;
   const microRect4 = structures.filter(s => {
     const pts = s.points || [];
@@ -161,7 +274,7 @@ function buildWhorl(repo) {
   }
 
   // =========================================================================
-  // 2. geography.json
+  // 2. geography.json (100% Track B primary Tor + Gate of Horn citations)
   // =========================================================================
   const geoSources = [
     PRINT.nightside,
@@ -169,16 +282,7 @@ function buildWhorl(repo) {
     PRINT.calde,
     PRINT.exodus,
     PRINT.returnWhorl,
-    PROOFS.orpine,
-    PROOFS.mamelta,
-    PROOFS.gulo,
-    PROOFS.alambrera,
-    PROOFS.kraitEnd,
     PRINT.gateHorn,
-    SEC.wikiLongSun,
-    SEC.ultanBriah,
-    SEC.ultanAugur,
-    SEC.bookOfSilk,
   ];
 
   const geography = {
@@ -190,13 +294,13 @@ function buildWhorl(repo) {
     scale: { label: "CYLINDER & VIRON CUTAWAY · ESTIMATED" },
     note:
       "Longitudinal cutaway of Typhon’s cylindrical generation starship (the Whorl), transverse end-cap ring key, and enlarged Viron hillside and vaulted sub-surface tunnels. " +
-      "Inside the hull, the axial Long Sun plasma rod and rotating Shade Bar illuminate inverted Skylands above and Viron, retreating Lake Limna (with Sphigx’s Shrine opening to the sub-hull vaults and the flooded west-shore Limna Cavern Quay), Trivigaunte, Mainframe, and the East Pole Lander Bays below. " +
-      "Blood dies at Caldé’s Palace in Caldé of the Long Sun (never in Lake), and Quetzal’s Last Advice at the Exit Windows separates Horn’s Blue landing from Auk’s Green departure.",
+      "From West Pole (automated eye clinic) east across Trivigaunte (set azimuthally south on the cylinder wall), Limna, Lake Limna, Scylla’s Shrine (dropping to the sub-hull vaults and flooded Limna Cavern Quay), and Viron, the Mountains That Look at Mountains ring Mainframe and the East Pole Lander Bays (Return ch. 4). " +
+      "An axial Long Sun plasma tube and East-Pole rotating Shade Ribbon illuminate inverted Skylands above; Blood dies at Caldé’s Palace in Caldé ch. 10, and Quetzal’s Last Advice at the Exit Windows (Exodus ch. 16) separates Horn’s Blue landing from Auk’s Green departure.",
     sources: geoSources,
     panels: base.panels,
     strata: base.strata,
     axis: base.axis,
-    vessels: base.vessels,
+    vessels,
     clouds: base.clouds,
     objects,
     structures,
@@ -205,18 +309,17 @@ function buildWhorl(repo) {
   writeJSON(path.join(dir, "geography.json"), geography);
 
   // =========================================================================
-  // 3. places.json (all 16 core settlements visited; 8 secondary route stops
-  //    in estimates to keep the 1x resting plate crisp; full architectural titles
-  //    including Grandecitta & Palatine + 15 zoom-in details)
+  // 3. places.json (17 zoom-1 settlements including Scylla's Shrine; clean West->East layout)
   // =========================================================================
   const places = {
     settlements: {
       "West Pole": [192, 258, 0, -28, 1],
-      "Mountains That Look at Mountains": [268, 356, 12, -24],
-      "Viron Gate": [434, 398, 0, -34, 1],
-      "Lake Limna": [628, 434, 0, -22, 1],
-      "Limna": [748, 412, 12, 4],
-      "Trivigaunte": [972, 398, 0, -28, 1],
+      "Trivigaunte": [294, 398, 0, -32, 1],
+      "Limna": [460, 412, -16, -24],
+      "Lake Limna": [572, 434, 0, -28, 1],
+      "Scylla’s Shrine": [692, 414, 0, -34, 1],
+      "Viron Gate": [832, 398, 0, -36, 1],
+      "Mountains That Look at Mountains": [1038, 354, -22, -26],
       "Mainframe": [1188, 258, -48, -22, 1],
       "Lander Bays": [1256, 344, 12, 50, 1],
       "Orilla": [142, 834, 0, -24],
@@ -229,10 +332,9 @@ function buildWhorl(repo) {
       "Viron Tunnels": [540, 896, 16, 4, 1],
     },
     estimates: {
-      "Sphigx’s Shrine": [528, 414],
-      "Coldsleep Vaults": [532, 466],
-      "Exterior Airlock": [656, 480],
-      "Trivigaunte Airship": [842, 316],
+      "Coldsleep Vaults": [638, 466],
+      "Exterior Airlock": [762, 480],
+      "Trivigaunte Airship": [538, 326],
       "Exit Windows": [1324, 258],
       "Palaestra": [340, 820],
       "Trivigaunte Embassy": [1014, 730],
@@ -240,11 +342,11 @@ function buildWhorl(repo) {
     },
     titles: {
       "The Whorl · Longitudinal Cylinder Cutaway": [674, 28, 0, 12.5, "tier"],
-      "Grandecitta": [630, 158, 0, 10.2, "region"],
-      "Inverted Skylands": [864, 146, 0, 10.5, "tier"],
-      "Long Sun Plasma Tube": [674, 232, 0, 10.2, "chamber"],
-      "Airship Lanes": [916, 288, 0, 10.2, "region"],
-      "Sub-Hull Vaults & Airlock": [592, 504, 0, 9.2, "chamber"],
+      "Grandecitta": [552, 158, 0, 10.2, "region"],
+      "Inverted Skylands": [776, 146, 0, 10.5, "tier"],
+      "Long Sun Plasma Tube": [674, 231, 0, 10.2, "chamber"],
+      "Airship Lanes": [636, 298, 0, 10.0, "region"],
+      "Sub-Hull Vaults & Airlock": [686, 507, 0, 9.2, "chamber"],
       "East Pole Launch Cone": [1292, 70, 0, 9.4, "tier"],
       "Viron · Hillside & Sub-Surface Cutaway": [248, 550, 0, 12.2, "tier"],
       "Sun Street Quarter": [278, 696, 0, 9.6, "region"],
@@ -254,16 +356,18 @@ function buildWhorl(repo) {
       "Skylands": [1224, 624, 0, 8.2, "chamber"],
       "Long Sun": [1224, 694, 0, 8.0, "chamber"],
       "Viron · Limna": [1224, 728, 0, 8.0, "chamber"],
+      "Trivigaunte · South Rim": [1224, 782, 0, 7.6, "chamber"],
     },
     details: {
-      "Shade Bar (Nightside Screen)": { at: [472, 241], minZoom: 1.65, kind: "landmark", offset: [0, -10] },
-      "Sacred Window Hospital": { at: [196, 280], minZoom: 1.75, kind: "landmark", offset: [10, 4] },
+      "Shade Ribbon (East Pylon)": { at: [834, 273], minZoom: 1.55, kind: "landmark", offset: [0, 14] },
+      "West Pole Clinic (Pig’s Eye)": { at: [196, 280], minZoom: 1.7, kind: "landmark", offset: [10, 4] },
       "West Pole Emitter": { at: [216, 258], minZoom: 1.85, kind: "station", offset: [0, 16] },
       "East Pole Emitter": { at: [1134, 258], minZoom: 1.85, kind: "station", offset: [0, 16] },
-      "Sphigx’s Shrine (Tunnel Drop)": { at: [528, 414], minZoom: 1.55, kind: "ruin", offset: [0, -12] },
-      "Coldsleep Stasis Pods": { at: [532, 466], minZoom: 1.6, kind: "station", offset: [0, -12] },
-      "Exterior Airlock Viewport": { at: [656, 480], minZoom: 1.65, kind: "station", offset: [12, 4] },
-      "Trivigaunte Mooring Mast": { at: [1023, 352], minZoom: 1.7, kind: "port", offset: [9, 3] },
+      "Scylla’s Shrine (Tunnel Drop)": { at: [692, 414], minZoom: 1.65, kind: "ruin", offset: [0, -14] },
+      "Ayuntamiento Submarine": { at: [543, 437], minZoom: 1.65, kind: "port", offset: [0, 14] },
+      "Coldsleep Stasis Pods": { at: [638, 466], minZoom: 1.6, kind: "station", offset: [0, -12] },
+      "Exterior Airlock Viewport": { at: [762, 480], minZoom: 1.65, kind: "station", offset: [12, 4] },
+      "Trivigaunte Mooring Mast": { at: [360, 352], minZoom: 1.7, kind: "port", offset: [9, 3] },
       "Lander 1st & 17 Cradles": { at: [1264, 321], minZoom: 1.75, kind: "station", offset: [-9, -8] },
       "Quetzal’s Advice: Blue vs. Green": { at: [1316, 286], minZoom: 1.6, kind: "landmark", offset: [-12, 10] },
       "Mucor’s Cellar": { at: [616, 768], minZoom: 1.6, kind: "ruin", offset: [10, 3] },
@@ -277,10 +381,10 @@ function buildWhorl(repo) {
       "Sun Street & Orilla": [18, 690, 470, 256],
       "Palatine & Civic Core": [468, 560, 586, 386],
       "Viron (Enlarged Cutaway)": [14, 526, 1044, 422],
-      "West Pole & Mountains": [20, 24, 380, 486],
-      "Viron & Lake Limna": [340, 190, 456, 322],
-      "Trivigaunte & Airship Lanes": [700, 170, 410, 340],
-      "Mainframe & Lander Bays": [1060, 30, 326, 480],
+      "West Pole & Trivigaunte": [20, 24, 410, 486],
+      "Lake Limna, Shrine & Viron": [420, 190, 500, 322],
+      "East Pole Mountains & Mainframe": [920, 30, 466, 480],
+      "Airship Lanes & Skylands": [320, 90, 580, 280],
       "The Whorl (Longitudinal)": [14, 14, 1372, 502],
     },
     within: {},
@@ -288,51 +392,53 @@ function buildWhorl(repo) {
   writeJSON(path.join(dir, "places.json"), places);
 
   // =========================================================================
-  // 4. passages.json (clean portal arcs across y = 520 between upper cylinder
-  //    & lower Viron cutaway, plus #177 Sphigx's Shrine -> Viron Tunnels and
-  //    #178 Lake Limna -> Limna Cavern Quay -> Viron Tunnels)
+  // 4. passages.json (updated for West->East cylinder layout & Scylla's Shrine)
   // =========================================================================
   const passages = [
     // Cross-panel portals (Upper Whorl <-> Lower Viron Cutaway across y = 520)
-    { from: "Viron Gate", to: "Sun Street Manteion", via: [[362, 508], [308, 628]], mode: "portal" },
-    { from: "Viron Gate", to: "Caldé’s Palace", via: [[496, 514], [748, 582]], mode: "portal" },
-    { from: "Viron Gate", to: "Viron Tunnels", via: [[456, 518], [504, 712]], mode: "portal" },
-    { from: "Viron Gate", to: "Blood’s Villa", via: [[478, 514], [556, 608]], mode: "portal" },
-    { from: "Viron Gate", to: "Ayuntamiento", via: [[488, 514], [692, 594]], mode: "portal" },
-    { from: "Viron Gate", to: "Grand Manteion", via: [[482, 514], [634, 596]], mode: "portal" },
-    { from: "Viron Gate", to: "Orilla", via: [[338, 514], [218, 668]], mode: "portal" },
-    { from: "Viron Tunnels", to: "Coldsleep Vaults", via: [[486, 738], [492, 540]], mode: "portal" },
-    { from: "Sphigx’s Shrine", to: "Viron Tunnels", via: [[528, 516], [534, 720]], mode: "portal" },
-    { from: "Lake Limna", to: "Limna Cavern Quay", via: [[440, 518], [116, 740]], mode: "portal" },
-    { from: "Blood’s Villa", to: "Coldsleep Vaults", via: [[584, 596], [552, 518]], mode: "portal" },
-    { from: "Blood’s Villa", to: "Trivigaunte Airship", via: [[706, 558], [784, 434]], mode: "portal" },
-    { from: "Blood’s Villa", to: "Mountains That Look at Mountains", via: [[478, 578], [346, 444]], mode: "portal" },
-    { from: "Caldé’s Palace", to: "Mountains That Look at Mountains", via: [[640, 544], [358, 436]], mode: "portal" },
-    { from: "Blood’s Villa", to: "West Pole", via: [[412, 536], [268, 386]], mode: "portal" },
-    // Upper cylinder routes
-    { from: "Coldsleep Vaults", to: "Exterior Airlock", via: [[598, 470]], mode: "land" },
-    { from: "Exterior Airlock", to: "Viron Gate", via: [[560, 456], [462, 436]], mode: "land" },
-    { from: "Exterior Airlock", to: "Limna", via: [[712, 464]], mode: "land" },
-    { from: "Coldsleep Vaults", to: "Limna", via: [[640, 458]], mode: "land" },
-    { from: "Viron Gate", to: "Limna", via: [[588, 412]], mode: "land" },
-    { from: "Viron Gate", to: "Lake Limna", via: [[524, 418]], mode: "land" },
-    { from: "Limna", to: "Lake Limna", via: [[694, 424]], mode: "sea" },
-    { from: "Limna", to: "Sphigx’s Shrine", via: [[638, 410]], mode: "land" },
-    { from: "Lake Limna", to: "Sphigx’s Shrine", via: [[574, 426]], mode: "sea" },
-    { from: "Sphigx’s Shrine", to: "Viron Gate", via: [[482, 406]], mode: "land" },
-    { from: "Viron Gate", to: "Trivigaunte Airship", via: [[584, 344], [724, 322]], mode: "air" },
-    { from: "Trivigaunte", to: "Trivigaunte Airship", via: [[946, 354], [898, 328]], mode: "air" },
-    { from: "Trivigaunte Airship", to: "Mainframe", via: [[982, 294], [1100, 274]], mode: "air" },
-    { from: "Trivigaunte Airship", to: "Lander Bays", via: [[1018, 332], [1156, 342]], mode: "air" },
+    { from: "Viron Gate", to: "Sun Street Manteion", via: [[640, 514], [380, 628]], mode: "portal" },
+    { from: "Viron Gate", to: "Caldé’s Palace", via: [[856, 514], [912, 592]], mode: "portal" },
+    { from: "Viron Gate", to: "Viron Tunnels", via: [[760, 518], [628, 712]], mode: "portal" },
+    { from: "Viron Gate", to: "Blood’s Villa", via: [[768, 514], [678, 608]], mode: "portal" },
+    { from: "Viron Gate", to: "Ayuntamiento", via: [[838, 514], [846, 594]], mode: "portal" },
+    { from: "Viron Gate", to: "Grand Manteion", via: [[804, 514], [768, 596]], mode: "portal" },
+    { from: "Viron Gate", to: "Orilla", via: [[540, 514], [250, 668]], mode: "portal" },
+    { from: "Viron Tunnels", to: "Coldsleep Vaults", via: [[640, 720], [700, 540]], mode: "portal" },
+    { from: "Scylla’s Shrine", to: "Viron Tunnels", via: [[680, 516], [610, 720]], mode: "portal" },
+    { from: "Lake Limna", to: "Limna Cavern Quay", via: [[400, 518], [116, 740]], mode: "portal" },
+    { from: "Blood’s Villa", to: "Coldsleep Vaults", via: [[664, 596], [712, 518]], mode: "portal" },
+    { from: "Blood’s Villa", to: "Trivigaunte Airship", via: [[584, 558], [556, 434]], mode: "portal" },
+    { from: "Blood’s Villa", to: "Mountains That Look at Mountains", via: [[800, 560], [970, 444]], mode: "portal" },
+    { from: "Caldé’s Palace", to: "Mountains That Look at Mountains", via: [[966, 544], [1018, 436]], mode: "portal" },
+    { from: "Viron Tunnels", to: "West Pole", via: [[340, 620], [220, 420]], mode: "portal" },
+    { from: "Caldé’s Palace", to: "West Pole", via: [[560, 540], [250, 390]], mode: "portal" },
+    { from: "Blood’s Villa", to: "West Pole", via: [[412, 536], [244, 386]], mode: "portal" },
+    // Upper cylinder routes (West -> East: West Pole -> Trivigaunte -> Limna -> Lake Limna -> Scylla's Shrine -> Viron Gate -> Mountains -> Mainframe -> Lander Bays -> Exit Windows)
+    { from: "Coldsleep Vaults", to: "Exterior Airlock", via: [[790, 472]], mode: "land" },
+    { from: "Exterior Airlock", to: "Viron Gate", via: [[844, 444]], mode: "land" },
+    { from: "Exterior Airlock", to: "Limna", via: [[650, 462]], mode: "land" },
+    { from: "Coldsleep Vaults", to: "Limna", via: [[594, 452]], mode: "land" },
+    { from: "Viron Gate", to: "Limna", via: [[640, 404]], mode: "land" },
+    { from: "Viron Gate", to: "Lake Limna", via: [[712, 416]], mode: "land" },
+    { from: "Viron Gate", to: "Scylla’s Shrine", via: [[762, 406]], mode: "land" },
+    { from: "Limna", to: "Lake Limna", via: [[516, 424]], mode: "sea" },
+    { from: "Limna", to: "Scylla’s Shrine", via: [[576, 404]], mode: "land" },
+    { from: "Lake Limna", to: "Scylla’s Shrine", via: [[634, 424]], mode: "sea" },
+    { from: "Viron Gate", to: "Trivigaunte Airship", via: [[704, 344]], mode: "air" },
+    { from: "Trivigaunte", to: "Trivigaunte Airship", via: [[410, 356]], mode: "air" },
+    { from: "Trivigaunte Airship", to: "Mainframe", via: [[856, 298]], mode: "air" },
+    { from: "Trivigaunte Airship", to: "Lander Bays", via: [[912, 336]], mode: "air" },
+    { from: "Mountains That Look at Mountains", to: "Viron Gate", via: [[934, 384]], mode: "land" },
+    { from: "Mountains That Look at Mountains", to: "Mainframe", via: [[1118, 306]], mode: "land" },
     { from: "Mainframe", to: "Lander Bays", via: [[1224, 304]], mode: "land" },
     { from: "Lander Bays", to: "Exit Windows", via: [[1296, 304]], mode: "air" },
-    { from: "Viron Gate", to: "Lander Bays", via: [[728, 396], [1082, 390]], mode: "land" },
-    { from: "Viron Gate", to: "Mainframe", via: [[796, 380], [1096, 330]], mode: "land" },
-    { from: "Coldsleep Vaults", to: "Lander Bays", via: [[846, 444], [1142, 416]], mode: "land" },
-    { from: "Viron Gate", to: "Mountains That Look at Mountains", via: [[352, 384]], mode: "land" },
-    { from: "Mountains That Look at Mountains", to: "West Pole", via: [[224, 312]], mode: "land" },
-    { from: "West Pole", to: "Mainframe", via: [[542, 296], [890, 294]], mode: "air" },
-    { from: "West Pole", to: "Lander Bays", via: [[584, 342], [978, 356]], mode: "air" },
+    { from: "Viron Gate", to: "Lander Bays", via: [[1040, 392]], mode: "land" },
+    { from: "Viron Gate", to: "Mainframe", via: [[1012, 336]], mode: "land" },
+    { from: "Coldsleep Vaults", to: "Lander Bays", via: [[1016, 438]], mode: "land" },
+    { from: "Viron Gate", to: "West Pole", via: [[500, 336]], mode: "air" },
+    { from: "West Pole", to: "Mainframe", via: [[674, 294]], mode: "air" },
+    { from: "West Pole", to: "Lander Bays", via: [[720, 346]], mode: "air" },
+    { from: "West Pole", to: "Exit Windows", via: [[740, 298], [1160, 292]], mode: "air" },
     // Lower Viron hillside & vaulted tunnel routes
     { from: "Limna Cavern Quay", to: "Viron Tunnels", via: [[260, 896]], mode: "land" },
     { from: "Palaestra", to: "Sun Street Manteion", via: [[302, 814]], mode: "land" },
@@ -347,30 +453,66 @@ function buildWhorl(repo) {
     { from: "Trivigaunte Embassy", to: "Viron Tunnels", via: [[980, 836], [834, 896]], mode: "land" },
   ];
   writeJSON(path.join(dir, "passages.json"), passages);
-  // =========================================================================
-  // 5. FIVE BOOK FILES (ZERO "Stop N" LOCATORS, ZERO 1-STOP ROUTES,
-  //    BLOOD'S DEATH FIXED IN CALDÉ, READINGS #176-#179 IMPLEMENTED)
-  // =========================================================================
 
-  // --- Book 1: Nightside the Long Sun (#176 Oreb found alive at Sun Street; Crane tends wing) ---
+  // =========================================================================
+  // 5. FIVE BOOK FILES (100% TRACK B CITATIONS, VERIFIED CHAPTER BOUNDS,
+  //    SCYLLA'S SHRINE RESTORED, BLOOD DIES IN CALDÉ CH. 10)
+  // =========================================================================
+  function slug(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/^[^a-z]/, "v-$&") || "stop";
+  }
+  function normalizeBook(doc) {
+    for (const r of doc.routes) {
+      if (!Array.isArray(r.visits)) continue;
+      const rSlug = slug(r.name);
+      r.visits = r.visits.map((v, j) => {
+        const place = r.stops[j];
+        return {
+          id: `${rSlug}/${slug(place)}-${j + 1}`,
+          place,
+          label: place,
+          locator: v.locator,
+          note: v.note,
+          refs: v.refs,
+        };
+      });
+    }
+    const used = new Set();
+    for (const r of doc.routes) {
+      for (const idx of (r.refs || [])) used.add(idx);
+      for (const v of (r.visits || [])) for (const idx of (v.refs || [])) used.add(idx);
+    }
+    const kept = doc.sources.map((_, i) => i).filter(i => used.has(i));
+    if (kept.length < doc.sources.length) {
+      const remap = new Map(kept.map((o, n) => [o, n]));
+      doc.sources = kept.map(i => doc.sources[i]);
+      for (const r of doc.routes) {
+        if (Array.isArray(r.refs)) r.refs = r.refs.filter(i => remap.has(i)).map(i => remap.get(i));
+        if (Array.isArray(r.visits)) for (const v of r.visits) if (Array.isArray(v.refs)) v.refs = v.refs.filter(i => remap.has(i)).map(i => remap.get(i));
+      }
+    }
+    return doc;
+  }
+
+  // --- Book 1: Nightside the Long Sun (chs. 1-13) ---
   const long01 = {
     title: "Nightside the Long Sun",
     series: "The Book of the Long Sun",
-    sources: [PRINT.nightside, PROOFS.orpine, PRINT.gateHorn, SEC.ultanAugur, SEC.wikiLongSun, SEC.mbcNightside],
+    sources: [PRINT.nightside, PRINT.litany, PRINT.gateHorn],
     routes: [
       {
         name: "Patera Silk",
         stops: ["Palaestra", "Sun Street Manteion", "Orilla", "Blood’s Villa", "Sun Street Manteion", "Orchid’s House", "Sun Street Manteion"],
         note: "Enlightened on the ball court, Silk buys Oreb, breaks into Blood’s hilltop villa with Auk’s aid, returns to Sun Street to find Oreb alive (tended by Dr. Crane), and answers Chenille’s cry at Orchid’s House.",
-        refs: [0, 1, 3],
+        refs: [0, 1],
         visits: [
           { stop: 0, locator: "Nightside · ch. 1", note: "On the Palaestra ball court, Silk receives the Outsider’s sudden enlightenment before young Horn and his schoolboys.", refs: [0] },
-          { stop: 1, locator: "Nightside · chs. 2–3", note: "Silk chooses Oreb the night chough over a catachrest at market (ch. 2) and learns from chem Maytera Marble and human sibyls Maytera Rose and Maytera Mint that Blood has bought the manteion.", refs: [0, 3] },
+          { stop: 1, locator: "Nightside · chs. 2–3", note: "Silk chooses Oreb the night chough at market (ch. 2) and learns from chem Maytera Marble and human sibyls Maytera Rose and Maytera Mint that Blood has bought the manteion.", refs: [0, 2] },
           { stop: 2, locator: "Nightside · ch. 4", note: "In lower Orilla, Auk the thief agrees to guide Silk up the slope toward Blood’s walled estate.", refs: [0] },
-          { stop: 3, locator: "Nightside · chs. 5–7", note: "Silk scales Blood’s Villa by night, enters through the skylight, startles Hyacinth, glimpses cellar-bound Mucor, and flees believing Oreb dead.", refs: [0, 5] },
-          { stop: 4, locator: "Nightside · chs. 8–9", note: "Back at Sun Street Manteion, Silk and Dr. Crane discover Oreb still alive; Crane splints the chough’s injured wing.", refs: [0, 3] },
+          { stop: 3, locator: "Nightside · chs. 5–7", note: "Silk scales Blood’s Villa by night, enters through the skylight, startles Hyacinth, glimpses cellar-bound Mucor, and flees believing Oreb dead.", refs: [0] },
+          { stop: 4, locator: "Nightside · chs. 8–9", note: "Back at Sun Street Manteion, Silk and Dr. Crane discover Oreb still alive; Crane splints the chough’s injured wing.", refs: [0, 2] },
           { stop: 5, locator: "Nightside · chs. 10–12", note: "Summoned to Orchid’s House on Lamp Street for an exorcism, Silk hears Chenille’s cry and discovers Orpine murdered.", refs: [0, 1] },
-          { stop: 6, locator: "Nightside · ch. 13", note: "Returning to Sun Street, Silk faces Prolocutor Patera Quetzal’s summons while planning how to ransom the manteion.", refs: [0] },
+          { stop: 6, locator: "Nightside · ch. 13", note: "As night ends over Viron, Silk confronts the crisis around his manteion while Dr. Crane returns to his infirmary.", refs: [0] },
         ],
       },
       {
@@ -381,14 +523,14 @@ function buildWhorl(repo) {
         visits: [
           { stop: 0, locator: "Nightside · ch. 6", note: "Attends Blood’s hillside compound while Musk hunts the skylight intruder.", refs: [0] },
           { stop: 1, locator: "Nightside · chs. 8–9", note: "Helps Silk discover Oreb alive at Sun Street Manteion and tends the chough’s broken wing.", refs: [0] },
-          { stop: 2, locator: "Nightside · ch. 11", note: "Checks Orchid’s House as intrigue thickens between Lamp Street and Blood’s estate.", refs: [0, 1] },
+          { stop: 2, locator: "Nightside · chs. 11–13", note: "Checks Orchid’s House before returning to lock his infirmary door as intrigue thickens across Viron.", refs: [0, 1] },
         ],
       },
       {
         name: "Auk",
         stops: ["Orilla", "Blood’s Villa", "Sun Street Manteion"],
         note: "Orilla burglar who leads Silk up to Blood’s wall and waits at Sun Street for Silk’s return.",
-        refs: [0, 5],
+        refs: [0],
         visits: [
           { stop: 0, locator: "Nightside · ch. 4", note: "Recruited in Orilla to show Silk the back approaches up the slope.", refs: [0] },
           { stop: 1, locator: "Nightside · ch. 5", note: "Guides Silk to Blood’s garden wall before Silk climbs inside alone.", refs: [0] },
@@ -416,12 +558,12 @@ function buildWhorl(repo) {
         name: "Blood",
         stops: ["Sun Street Manteion", "Blood’s Villa"],
         note: "Viron’s crime boss purchases Sun Street Manteion, inspects the chapterhouse before Silk’s sibyls, and returns to his walled hillside estate.",
-        refs: [0, 5],
+        refs: [0],
       },
       {
         name: "Patera Quetzal",
         stops: ["Grand Manteion", "Sun Street Manteion"],
-        note: "Viron’s gaunt Prolocutor—secretly a disguised inhumu from Green—leaves Coadjutor Remora at the Grand Manteion to summon Silk at Sun Street.",
+        note: "Viron’s gaunt Prolocutor—secretly a disguised inhumu from Green—leaves Coadjutor Remora at the Grand Manteion and watches Silk’s rising unrest at Sun Street.",
         refs: [0, 2],
       },
       {
@@ -432,78 +574,42 @@ function buildWhorl(repo) {
       },
     ],
   };
-  function slug(s) {
-    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/^[^a-z]/, "v-$&") || "stop";
-  }
-  function normalizeBook(doc) {
-    for (const r of doc.routes) {
-      if (!Array.isArray(r.visits)) continue;
-      const rSlug = slug(r.name);
-      r.visits = r.visits.map((v, j) => {
-        const place = r.stops[j];
-        return {
-          id: `${rSlug}/${slug(place)}-${j + 1}`,
-          place,
-          label: place,
-          locator: v.locator,
-          note: v.note,
-          refs: v.refs,
-        };
-      });
-    }
-    // Prune any unused sources and remap refs cleanly
-    const used = new Set();
-    for (const r of doc.routes) {
-      for (const idx of (r.refs || [])) used.add(idx);
-      for (const v of (r.visits || [])) for (const idx of (v.refs || [])) used.add(idx);
-    }
-    const kept = doc.sources.map((_, i) => i).filter(i => used.has(i));
-    if (kept.length < doc.sources.length) {
-      const remap = new Map(kept.map((o, n) => [o, n]));
-      doc.sources = kept.map(i => doc.sources[i]);
-      for (const r of doc.routes) {
-        if (Array.isArray(r.refs)) r.refs = r.refs.filter(i => remap.has(i)).map(i => remap.get(i));
-        if (Array.isArray(r.visits)) for (const v of r.visits) if (Array.isArray(v.refs)) v.refs = v.refs.filter(i => remap.has(i)).map(i => remap.get(i));
-      }
-    }
-    return doc;
-  }
   writeJSON(path.join(dir, "books/long-01.json"), normalizeBook(long01));
 
-  // --- Book 2: Lake of the Long Sun (#177 Sphigx's Shrine BEFORE vaults; BLOOD STILL ALIVE here!) ---
+  // --- Book 2: Lake of the Long Sun (chs. 1-13; Scylla's Shrine restored!) ---
   const long02 = {
     title: "Lake of the Long Sun",
     series: "The Book of the Long Sun",
-    sources: [PRINT.lake, PROOFS.mamelta, PRINT.gateHorn, SEC.ultanBriah, SEC.wikiLongSun, SEC.mbcLake],
+    sources: [PRINT.lake, PRINT.litany, PRINT.gateHorn],
     routes: [
       {
         name: "Patera Silk",
         stops: [
           "Sun Street Manteion", "Orchid’s House", "Ayuntamiento", "Viron Gate",
-          "Limna", "Sphigx’s Shrine", "Viron Tunnels", "Coldsleep Vaults",
+          "Limna", "Scylla’s Shrine", "Viron Tunnels", "Coldsleep Vaults",
           "Exterior Airlock", "Limna", "Lake Limna",
         ],
-        note: "Silk walks from Limna to Sphigx’s Shrine, where the opening floor drops him into the sub-hull tunnels and Coldsleep Vaults; there he rescues awakened Sleeper Mamelta and sees stars through the Exterior Airlock.",
-        refs: [0, 1, 5],
+        note: "Silk walks from Limna to Scylla’s Shrine (chs. 6–8), where the opening floor drops him into the sub-hull tunnels and Coldsleep Vaults; there he rescues awakened Sleeper Mamelta and sees stars through the Exterior Airlock.",
+        refs: [0, 1],
         visits: [
-          { stop: 0, locator: "Lake · ch. 1", note: "Leaves Sun Street Manteion (where Maytera Rose nears death and passes her prosthetic hand to Maytera Marble).", refs: [0] },
+          { stop: 0, locator: "Lake · ch. 1", note: "Leaves Sun Street Manteion where Maytera Rose nears death before her living parts pass to chem Maytera Marble.", refs: [0] },
           { stop: 1, locator: "Lake · ch. 2", note: "Confers on Lamp Street as Trivigaunti espionage intensifies.", refs: [0] },
           { stop: 2, locator: "Lake · ch. 3", note: "Faces Viron’s oligarchs at the Ayuntamiento before slipping beyond the walls.", refs: [0] },
-          { stop: 3, locator: "Lake · ch. 4", note: "Exits Viron Gate along the retreating bed of Lake Limna.", refs: [0, 5] },
-          { stop: 4, locator: "Lake · ch. 5", note: "Reaches Limna on the Pilgrim’s Way, where Oreb points out a man who seems to vanish along the shore.", refs: [0, 5] },
-          { stop: 5, locator: "Lake · chs. 6–7", note: "Reaches Sphigx’s Shrine on foot before the vaults: the floor opens beneath him to reveal the sub-hull tunnels.", refs: [0, 5] },
-          { stop: 6, locator: "Lake · ch. 8", note: "Descends through the dark sub-hull galleries beneath Viron (where inactive chem Hammerstone lies waiting).", refs: [0] },
+          { stop: 3, locator: "Lake · ch. 4", note: "Exits Viron Gate along the retreating bed of Lake Limna.", refs: [0] },
+          { stop: 4, locator: "Lake · ch. 5", note: "Reaches Limna on the Pilgrim’s Way, where Oreb points out a figure vanishing along the shore.", refs: [0] },
+          { stop: 5, locator: "Lake · chs. 6–8", note: "Reaches lacustral Scylla’s Shrine on foot before the vaults: Scylla’s stony lips open in the floor to drop him into the sub-hull tunnels.", refs: [0] },
+          { stop: 6, locator: "Lake · ch. 8", note: "Descends through the dark sub-hull galleries beneath Viron where inactive chem Hammerstone lies waiting.", refs: [0] },
           { stop: 7, locator: "Lake · ch. 9", note: "Finds the ancient colonist Mamelta revived from stasis by Mucor inside the Coldsleep Vaults.", refs: [0, 1] },
           { stop: 8, locator: "Lake · ch. 10", note: "Peers through the Exterior Airlock viewport and sees real stars beyond the Whorl’s hull.", refs: [0, 1] },
-          { stop: 9, locator: "Lake · ch. 11", note: "Leads Mamelta back out toward Limna’s shore.", refs: [0, 1] },
-          { stop: 10, locator: "Lake · chs. 12–13", note: "Crosses Lake Limna’s waters as crisis and Trivigaunti fliers close in on Viron.", refs: [0, 5] },
+          { stop: 9, locator: "Lake · ch. 11", note: "Leads Mamelta back out toward Limna’s shore as Echidna’s purge of Pas is uncovered.", refs: [0, 1] },
+          { stop: 10, locator: "Lake · chs. 12–13", note: "Crosses Lake Limna’s waters as crisis and Trivigaunti fliers close in on Viron.", refs: [0] },
         ],
       },
       {
         name: "Oreb",
-        stops: ["Sun Street Manteion", "Viron Gate", "Limna", "Sphigx’s Shrine", "Viron Tunnels", "Coldsleep Vaults", "Limna", "Lake Limna"],
-        note: "Flies out with Silk past Viron Gate along the Pilgrim’s Way, posing the sighting puzzle at Sphigx’s Shrine before darting through the subterranean vaults and out over Lake Limna.",
-        refs: [0, 5],
+        stops: ["Sun Street Manteion", "Viron Gate", "Limna", "Scylla’s Shrine", "Viron Tunnels", "Coldsleep Vaults", "Limna", "Lake Limna"],
+        note: "Flies out with Silk past Viron Gate along the Pilgrim’s Way, posing the sighting riddle at Scylla’s Shrine before darting through the subterranean vaults and out over Lake Limna.",
+        refs: [0],
       },
       {
         name: "Mamelta",
@@ -514,14 +620,14 @@ function buildWhorl(repo) {
       {
         name: "Auk",
         stops: ["Orilla", "Viron Tunnels", "Viron Gate", "Lake Limna", "Limna"],
-        note: "Guided through the sub-hull tunnels by a divine presence, Auk emerges beyond Viron Gate and follows Chenille along the retreating shoreline of Lake Limna (where Chenille’s disputed splash turns out to be a falling flier, not a giant fish).",
-        refs: [0, 5],
+        note: "Guided through the sub-hull tunnels, Auk emerges beyond Viron Gate and follows Chenille along the retreating shoreline of Lake Limna.",
+        refs: [0],
       },
       {
         name: "Chenille",
         stops: ["Orchid’s House", "Trivigaunte Embassy", "Viron Tunnels", "Viron Gate", "Lake Limna", "Limna"],
         note: "Reports to Trivigaunti handlers before descending into the tunnels, emerging beyond Viron Gate and skirting Lake Limna with Auk.",
-        refs: [0, 5],
+        refs: [0],
       },
       {
         name: "Mucor",
@@ -532,13 +638,13 @@ function buildWhorl(repo) {
       {
         name: "Blood",
         stops: ["Blood’s Villa", "Ayuntamiento", "Blood’s Villa"],
-        note: "Still alive and dangerous throughout Lake of the Long Sun, Blood maneuvers with Viron’s councilors and hunts his escaped prisoner Mucor while Musk prowls Orilla; Blood’s fatal clash with Silk occurs later in Caldé of the Long Sun.",
+        note: "Still alive and dangerous throughout Lake of the Long Sun, Blood maneuvers with Viron’s councilors and hunts Mucor; Blood’s fatal clash with Silk occurs later in Caldé ch. 10.",
         refs: [0, 2],
       },
       {
         name: "Maytera Marble",
         stops: ["Sun Street Manteion", "Blood’s Villa", "Sun Street Manteion"],
-        note: "After human sibyl Maytera Rose dies at Sun Street, chem Maytera Marble receives Rose’s replacement hand and parts, carrying unsettling echoes of Rose’s memories.",
+        note: "After human sibyl Maytera Rose dies, chem Maytera Marble receives Rose’s hand and living parts, carrying unsettling echoes of Rose’s memories.",
         refs: [0, 2],
       },
       {
@@ -569,36 +675,36 @@ function buildWhorl(repo) {
   };
   writeJSON(path.join(dir, "books/long-02.json"), normalizeBook(long02));
 
-  // --- Book 3: Caldé of the Long Sun (#178 Shared Limna boat -> Cavern Quay -> Tunnels; BLOOD DIES HERE!) ---
+  // --- Book 3: Caldé of the Long Sun (chs. 1-10 & Epilogue; Blood slain in ch. 10!) ---
   const long03 = {
     title: "Caldé of the Long Sun",
     series: "The Book of the Long Sun",
-    sources: [PRINT.calde, PROOFS.gulo, PROOFS.alambrera, PRINT.gateHorn, SEC.wikiLongSun, SEC.mbcCalde],
+    sources: [PRINT.calde, PRINT.epiphany, PRINT.gateHorn],
     routes: [
       {
         name: "Patera Silk",
         stops: ["Lake Limna", "Limna Cavern Quay", "Viron Tunnels", "Caldé’s Palace", "Grand Manteion", "Ayuntamiento", "Viron Gate", "Trivigaunte Airship"],
-        note: "Returning across Lake Limna to Viron, Silk is acclaimed Caldé of Viron in defiance of the Ayuntamiento, confronts and slays Blood during the siege at Caldé’s Palace (chs. 12–13), and ascends with Hyacinth and Oreb onto General Saba’s unnamed Trivigaunte airship.",
-        refs: [0, 1, 2, 5],
+        note: "Returning across Lake Limna to Viron, Silk is acclaimed Caldé of Viron, confronts and slays Blood at Caldé’s Palace (ch. 10), and ascends with Hyacinth and Oreb onto General Saba’s Trivigaunte airship.",
+        refs: [0, 1],
         visits: [
           { stop: 0, locator: "Caldé · ch. 1", note: "Crosses Lake Limna’s waters as Scylla’s talus works the western shore.", refs: [0] },
           { stop: 1, locator: "Caldé · ch. 1", note: "Enters the west-shore cavern quay beneath the cliffs before climbing back into Viron.", refs: [0] },
           { stop: 2, locator: "Caldé · chs. 2–3", note: "Moves through the subterranean Viron Tunnels as insurrection breaks out above.", refs: [0, 1] },
-          { stop: 3, locator: "Caldé · chs. 4–13", note: "Acclaimed Caldé of Viron; during the city siege, Silk confronts Blood at Caldé’s Palace and strikes the crime lord down (Blood dies here in Caldé, chs. 12–13).", refs: [0, 2, 5] },
-          { stop: 4, locator: "Caldé · ch. 6", note: "Rallies clergy and citizens at the Grand Manteion against the oligarchs.", refs: [0] },
-          { stop: 5, locator: "Caldé · ch. 9", note: "Defies the crumbling Ayuntamiento while Trivigaunte airships loom overhead.", refs: [0] },
-          { stop: 6, locator: "Caldé · ch. 15", note: "Exits past Viron Gate under parley with Hyacinth and Oreb.", refs: [0] },
-          { stop: 7, locator: "Caldé · ch. 16", note: "Taken aboard General Saba’s unnamed Trivigaunte dirigible hovering above Viron.", refs: [0, 5] },
+          { stop: 3, locator: "Caldé · chs. 4–10", note: "Acclaimed Caldé of Viron; during the city siege, Silk confronts Blood at Caldé’s Palace and kills him in ch. 10.", refs: [0, 1] },
+          { stop: 4, locator: "Caldé · ch. 5", note: "Rallies clergy and citizens at the Grand Manteion against the oligarchs.", refs: [0] },
+          { stop: 5, locator: "Caldé · ch. 7", note: "Defies the crumbling Ayuntamiento while Trivigaunte airships approach overhead.", refs: [0] },
+          { stop: 6, locator: "Caldé · ch. 9", note: "Parleys beyond Viron Gate as Trivigaunti forces press the perimeter.", refs: [0] },
+          { stop: 7, locator: "Caldé · ch. 10 & Epilogue", note: "Taken aboard General Saba’s unnamed Trivigaunte dirigible hovering above Viron.", refs: [0] },
         ],
       },
       {
         name: "Blood",
         stops: ["Blood’s Villa", "Caldé’s Palace"],
-        note: "Viron’s crime lord marches from his walled estate to confront Silk at Caldé’s Palace during the siege, where Silk kills him (chs. 12–13)—his death in Caldé of the Long Sun, not Lake.",
-        refs: [0, 2, 5],
+        note: "Viron’s crime lord marches from his walled estate to confront Silk at Caldé’s Palace during the siege, where Silk kills him in Caldé ch. 10 (never in Lake).",
+        refs: [0, 1],
         visits: [
-          { stop: 0, locator: "Caldé · ch. 10", note: "Mobilizes his faction at Blood’s hilltop villa during the siege of Viron.", refs: [0] },
-          { stop: 1, locator: "Caldé · chs. 12–13", note: "Confronts Silk at Caldé’s Palace and is struck down and killed by Silk.", refs: [0, 2, 5] },
+          { stop: 0, locator: "Caldé · ch. 8", note: "Mobilizes his faction at Blood’s hilltop villa during the siege of Viron.", refs: [0] },
+          { stop: 1, locator: "Caldé · ch. 10", note: "Confronts Silk at Caldé’s Palace and is struck down and killed by Silk.", refs: [0, 1] },
         ],
       },
       {
@@ -611,7 +717,7 @@ function buildWhorl(repo) {
           { stop: 1, locator: "Caldé · ch. 1", note: "Rows across Lake Limna in the shared crossing toward the western cliffs.", refs: [0] },
           { stop: 2, locator: "Caldé · ch. 1", note: "Reaches Limna Cavern Quay, where Oreb flutters to Auk’s shoulder and Scylla’s talus transfers them into the tunnel mouth.", refs: [0] },
           { stop: 3, locator: "Caldé · chs. 2–5", note: "Navigates the subterranean Viron Tunnels into the besieged city.", refs: [0, 1] },
-          { stop: 4, locator: "Caldé · ch. 11", note: "Rallies Orilla’s underworld against the oligarchs and foreign invaders.", refs: [0] },
+          { stop: 4, locator: "Caldé · ch. 8", note: "Rallies Orilla’s underworld against the oligarchs and foreign invaders.", refs: [0] },
         ],
       },
       {
@@ -623,14 +729,14 @@ function buildWhorl(repo) {
       {
         name: "Oreb",
         stops: ["Limna", "Lake Limna", "Limna Cavern Quay", "Viron Tunnels", "Caldé’s Palace", "Viron Gate", "Trivigaunte Airship"],
-        note: "Shares the ch. 1 boat crossing across Lake Limna—flapping his injured wing to Auk’s shoulder at the cavern quay—rejoins Caldé Silk at the palace, and flies onto the Trivigaunte airship.",
-        refs: [0, 5],
+        note: "Shares the ch. 1 boat crossing across Lake Limna, rejoins Caldé Silk at the palace, and flies onto the Trivigaunte airship.",
+        refs: [0],
       },
       {
         name: "Maytera Mint",
         stops: ["Sun Street Manteion", "Grand Manteion", "Blood’s Villa", "Viron Tunnels"],
-        note: "Ridden by Echidna’s martial fire as General Mint, the human bio sibyl marches citizen rebels from Sun Street and the Grand Manteion through Blood’s Villa into the subterranean Viron Tunnels alongside Remora, Incus, and Hammerstone.",
-        refs: [0, 1, 5],
+        note: "Ridden by Echidna’s martial fire as General Mint, the human bio sibyl marches citizen rebels from Sun Street and the Grand Manteion through Blood’s Villa into the subterranean Viron Tunnels.",
+        refs: [0, 1],
       },
       {
         name: "Hammerstone",
@@ -641,8 +747,8 @@ function buildWhorl(repo) {
       {
         name: "Maytera Marble",
         stops: ["Sun Street Manteion", "Blood’s Villa", "Viron Tunnels"],
-        note: "Leaves Sun Street to find Mucor, joins Mint’s and Incus’s column beneath Blood’s Villa, and meets Hammerstone in the tunnels.",
-        refs: [0, 3],
+        note: "Carrying Maytera Rose’s transplanted organs (ch. 2), Marble leaves Sun Street to find Mucor, joins Mint’s column beneath Blood’s Villa, and meets Hammerstone in the tunnels.",
+        refs: [0, 2],
       },
       {
         name: "Patera Remora",
@@ -654,82 +760,82 @@ function buildWhorl(repo) {
         name: "Hyacinth",
         stops: ["Orchid’s House", "Caldé’s Palace", "Viron Gate", "Trivigaunte Airship"],
         note: "Leaves Lamp Street to join Caldé Silk at the palace as his beloved and ascends beside him onto General Saba’s airship.",
-        refs: [0, 5],
+        refs: [0],
       },
       {
         name: "General Saba",
         stops: ["Trivigaunte", "Trivigaunte Airship", "Viron Gate", "Trivigaunte Airship"],
-        note: "Commands the unnamed Trivigaunte military dirigible intervening over Viron and brings Caldé Silk aboard.",
-        refs: [0, 5],
+        note: "Commands the unnamed Trivigaunte military dirigible intervening over Viron (chs. 8–10) and brings Caldé Silk aboard.",
+        refs: [0],
       },
       {
         name: "Horn & Nettle",
         stops: ["Sun Street Manteion", "Caldé’s Palace", "Viron Gate"],
         note: "Horn and his devoted wife Nettle endure the street fighting in Viron, serve Silk’s cause, and prepare for the coming Exodus.",
-        refs: [0, 3],
+        refs: [0, 2],
       },
       {
         name: "Patera Quetzal",
         stops: ["Grand Manteion", "Ayuntamiento", "Viron Tunnels"],
         note: "The concealed inhumu Prolocutor intrigues among Viron’s councilors and stalks the dark subterranean passages.",
-        refs: [0, 3],
+        refs: [0, 2],
       },
     ],
   };
   writeJSON(path.join(dir, "books/long-03.json"), normalizeBook(long03));
 
-  // --- Book 4: Exodus from the Long Sun (#179 Quetzal's Last Advice: Blue vs. Green) ---
+  // --- Book 4: Exodus from the Long Sun (chs. 1-16, My Defense & Afterward) ---
   const long04 = {
     title: "Exodus from the Long Sun",
     series: "The Book of the Long Sun",
-    sources: [PRINT.exodus, PROOFS.gulo, PRINT.gateHorn, SEC.ultanAugur, SEC.wikiLongSun, SEC.mbcExodus],
+    sources: [PRINT.exodus, PRINT.epiphany, PRINT.gateHorn],
     routes: [
       {
         name: "Patera Silk",
         stops: ["Trivigaunte Airship", "Mainframe", "Lander Bays", "Mainframe"],
-        note: "Ascends aboard Saba’s airship to Mainframe at the East Pole, confronts Pas and the dying gods of Heaven, oversees the Exodus at the Lander Bays, and stays behind aboard the Whorl with Hyacinth.",
-        refs: [0, 2, 5],
+        note: "Ascends aboard Saba’s airship to Mainframe at the East Pole, restores Pas with Auk’s recovered fragment, oversees the Exodus at the Lander Bays, and stays behind aboard the Whorl with Hyacinth.",
+        refs: [0, 2],
         visits: [
           { stop: 0, locator: "Exodus · chs. 1–4", note: "Rides General Saba’s airship upward through the interior sky with Hyacinth and Oreb.", refs: [0] },
           { stop: 1, locator: "Exodus · chs. 5–11", note: "Enters Mainframe’s crystal core and uncovers Pas’s long-planned Exodus to Blue and Green.", refs: [0, 2] },
-          { stop: 2, locator: "Exodus · chs. 12–16", note: "Guides Viron’s evacuees into the East Pole Lander Bays while Quetzal is unmasked and slain.", refs: [0, 5] },
-          { stop: 3, locator: "Exodus · chs. 17–18", note: "Remains aboard the darkening Whorl with Hyacinth as the landers depart.", refs: [0, 5] },
+          { stop: 2, locator: "Exodus · chs. 12–15", note: "Guides Viron’s evacuees toward the East Pole Lander Bays while Quetzal is unmasked.", refs: [0] },
+          { stop: 3, locator: "Exodus · ch. 16 & Afterward", note: "Remains aboard the darkening Whorl with Hyacinth as the landers cast off.", refs: [0] },
         ],
       },
       {
         name: "Horn & Nettle (Blue Exodus)",
         stops: ["Viron Gate", "Lander Bays", "Exit Windows"],
-        note: "Quetzal’s Last Advice: dying inhumu Quetzal urges the settlers toward Green (an interpretation sees prey for his kind), but Horn, Nettle, Remora, Maytera Marble, and Mucor reject Green and their lander’s monitor carries them down to Blue.",
-        refs: [0, 2, 5],
+        note: "Quetzal’s Last Advice: dying inhumu Quetzal urges the settlers toward Green, but Horn, Nettle, Remora, Maytera Marble, and Mucor reject Green and their lander’s monitor carries them down to Blue.",
+        refs: [0, 2],
         visits: [
           { stop: 0, locator: "Exodus · ch. 12", note: "Horn, Nettle, and Viron’s refugees march east from Viron Gate toward the launch cradles.", refs: [0] },
           { stop: 1, locator: "Exodus · ch. 15", note: "Board an Exodus lander alongside Remora, Marble, and Mucor.", refs: [0] },
-          { stop: 2, locator: "Exodus · chs. 17–18", note: "Quetzal’s Last Advice rejected: Horn’s lander exits through the windows bound for Blue, not Green.", refs: [0, 5] },
+          { stop: 2, locator: "Exodus · ch. 16 & Afterward", note: "Quetzal’s Last Advice rejected: Horn’s lander exits through the windows bound for Blue, not Green.", refs: [0] },
         ],
       },
       {
         name: "Auk & Chenille (Green Exodus)",
         stops: ["Viron Tunnels", "Coldsleep Vaults", "Lander Bays", "Exit Windows"],
-        note: "Leading thieves and awakened Sleepers through the sub-hull vaults to the Lander Bays, Auk and Chenille depart through the Exit Windows directly toward Green’s jungles (without rejecting Quetzal’s advice).",
-        refs: [0, 2, 5],
+        note: "After helping recover Pas’s fragment from Patera Jerboa (ch. 9), Auk and Chenille lead thieves and awakened Sleepers to the Lander Bays and depart directly for Green’s jungles.",
+        refs: [0, 2],
         visits: [
           { stop: 0, locator: "Exodus · ch. 9", note: "Auk and Chenille guide thieves and survivors through the subterranean galleries.", refs: [0] },
           { stop: 1, locator: "Exodus · ch. 11", note: "Gather awakened Sleepers from the Coldsleep Vaults beneath the hull.", refs: [0] },
           { stop: 2, locator: "Exodus · ch. 15", note: "Reach the East Pole Lander Bays and board a descent craft.", refs: [0] },
-          { stop: 3, locator: "Exodus · ch. 17", note: "Depart through the Exit Windows bound for Green’s jungles.", refs: [0, 5] },
+          { stop: 3, locator: "Exodus · ch. 16", note: "Depart through the Exit Windows bound for Green’s jungles.", refs: [0] },
         ],
       },
       {
         name: "Oreb",
         stops: ["Trivigaunte Airship", "Mainframe", "Lander Bays", "Exit Windows"],
         note: "Accompanies Silk to Mainframe and slips out with the Exodus landers toward Blue.",
-        refs: [0, 5],
+        refs: [0],
       },
       {
         name: "Hyacinth",
         stops: ["Trivigaunte Airship", "Mainframe", "Lander Bays", "Mainframe"],
         note: "Rides the airship to Mainframe with Silk and refuses to board the descent landers, binding both of them to the Whorl.",
-        refs: [0, 5],
+        refs: [0],
       },
       {
         name: "Maytera Mint",
@@ -740,74 +846,80 @@ function buildWhorl(repo) {
       {
         name: "Patera Remora & Maytera Marble",
         stops: ["Viron Tunnels", "Grand Manteion", "Viron Gate", "Lander Bays", "Exit Windows"],
-        note: "Emerge from the tunnels with Mucor and Patera Incus to guide Viron’s surviving clergy east to the Lander Bays and down to Blue (leaving Marble’s husband Hammerstone and half-finished chem daughter Olivine aboard the Whorl).",
-        refs: [0, 2, 5],
+        note: "Emerge from the tunnels with Mucor and Patera Incus to guide Viron’s surviving clergy east to the Lander Bays and down to Blue, leaving Hammerstone and Olivine aboard the Whorl.",
+        refs: [0, 2],
       },
       {
         name: "Hammerstone",
         stops: ["Viron Tunnels", "Viron Gate", "Mainframe"],
-        note: "After wedding Maytera Marble and co-creating Olivine, the chem soldier remains aboard the Whorl’s mechanical levels as the Exodus departs.",
+        note: "After wedding Maytera Marble and co-creating Olivine (ch. 14), the chem soldier remains aboard the Whorl’s mechanical levels as the Exodus departs.",
         refs: [0, 2],
       },
       {
         name: "Patera Quetzal",
         stops: ["Viron Tunnels", "Viron Gate", "Trivigaunte Airship"],
-        note: "Unmasked at last as a winged blood-drinking inhumu from Green, the former Prolocutor is slain during the Exodus upheaval after offering his parting counsel.",
-        refs: [0, 5],
+        note: "Unmasked at last as a winged blood-drinking inhumu from Green (chs. 11–13), the former Prolocutor is slain after offering his parting counsel in My Defense.",
+        refs: [0],
       },
     ],
   };
   writeJSON(path.join(dir, "books/long-04.json"), normalizeBook(long04));
 
-  // --- Book 5: Return to the Whorl (Silkhorn's return inside the darkening cylinder) ---
+  // --- Book 5: Return to the Whorl (chs. 1-20 & Afterword; preserved selection-identity!) ---
   const short03 = {
     title: "Return to the Whorl",
     series: "The Book of the Short Sun · Whorl Arc",
-    sources: [PRINT.returnWhorl, PROOFS.kraitEnd, PRINT.gateHorn, SEC.propagule, SEC.fakeGeek, SEC.bookOfSilk],
+    sources: [PRINT.returnWhorl, PRINT.gateHorn],
     routes: [
       {
         name: "Silkhorn",
-        stops: ["Viron Gate", "Sun Street Manteion", "Caldé’s Palace", "Blood’s Villa", "Mountains That Look at Mountains", "West Pole", "Lander Bays", "Exit Windows"],
-        note: "After Horn’s fatal wound on Green, Silkhorn revisits silent Sun Street and Caldé Bison’s palace (where Olivine still lives), treks west with Oreb, blind Pig, and Hound past the Mountains That Look at Mountains to the West Pole, and returns to Blue.",
-        refs: [0, 1, 3, 4],
+        stops: ["Mountains That Look at Mountains", "Viron Gate", "Blood’s Villa", "Sun Street Manteion", "Caldé’s Palace", "Viron Tunnels", "West Pole", "Exit Windows"],
+        note: "Descending from the East Pole Mountains That Look at Mountains to ruined Old Viron with blind Pig, Hound, and Oreb (chs. 4–14), Silkhorn meets Bison and Olivine, flies in Hari Mau’s lander to the West Pole eye clinic (ch. 18), and returns to Blue.",
+        refs: [0, 1],
         visits: [
-          { stop: 0, locator: "Return · ch. 7", note: "Re-enters ruined Old Viron past Viron Gate inside the darkening cylinder.", refs: [0] },
-          { stop: 1, locator: "Return · ch. 8", note: "Revisits the quiet, echoing Sun Street Manteion of Silk’s youth.", refs: [0] },
-          { stop: 2, locator: "Return · ch. 9", note: "Visits Caldé’s Palace, where Bison now rules after Maytera Mint and Marble’s half-finished chem daughter Olivine lives on.", refs: [0, 5] },
-          { stop: 3, locator: "Return · ch. 10", note: "Passes Blood’s ruined hillside villa where Mucor’s astral warnings reach from Blue.", refs: [0] },
-          { stop: 4, locator: "Return · chs. 12–14", note: "Treks west across the Mountains That Look at Mountains with Oreb, blind Pig, and Hound.", refs: [0, 3] },
-          { stop: 5, locator: "Return · ch. 15", note: "Reaches the cold West Pole emitter near the far end-cap.", refs: [0, 4] },
-          { stop: 6, locator: "Return · ch. 17", note: "Old Viron’s authorities arrange descent passage at the East Pole Lander Bays.", refs: [0] },
-          { stop: 7, locator: "Return · ch. 18", note: "Exits back toward Blue (and Gaon) as the narrative frame converges on the Blanko scroll.", refs: [0, 1] },
+          { stop: 0, locator: "Return · ch. 4", note: "Confirms the Mountains That Look at Mountains ring Mainframe around the East Pole as he descends with blind Pig toward Viron.", refs: [0] },
+          { stop: 1, locator: "Return · ch. 6", note: "Enters darkened Old Viron past Viron Gate alongside Pig, Hound, and Oreb.", refs: [0] },
+          { stop: 2, locator: "Return · ch. 8", note: "Stumbles dripping into Blood’s ruined reception hall in abandoned Viron.", refs: [0] },
+          { stop: 3, locator: "Return · ch. 10", note: "Walks silent Sun Street with Pig as buried memories of Silk’s youth surface.", refs: [0, 1] },
+          { stop: 4, locator: "Return · chs. 12–14", note: "Visits Olivine and Caldé Bison (with Mint) at the palace, learning Hari Mau’s party guards a lander.", refs: [0, 1] },
+          { stop: 5, locator: "Return · ch. 16", note: "Parleys with Hari Mau above the tunnels and insists on flying to the West Pole before returning to Blue.", refs: [0] },
+          { stop: 6, locator: "Return · ch. 18", note: "Flies in Hari Mau’s damaged lander to the West Pole clinic where blind Pig receives a new blue eye.", refs: [0] },
+          { stop: 7, locator: "Return · ch. 18", note: "Casts off from the Whorl toward Blue as the Short Sun blazes to the left.", refs: [0] },
         ],
       },
       {
         name: "Oreb",
-        stops: ["Viron Gate", "Sun Street Manteion", "Blood’s Villa", "Mountains That Look at Mountains", "West Pole", "Lander Bays", "Exit Windows"],
-        note: "The aged night chough flies back through the dim cylinder beside Silkhorn from Old Viron to the West Pole and out again toward Blue.",
-        refs: [0, 3],
+        stops: ["Mountains That Look at Mountains", "Viron Gate", "Blood’s Villa", "Sun Street Manteion", "West Pole", "Exit Windows"],
+        note: "The aged night chough flies beside Silkhorn from the East Pole Mountains into Old Viron, to the West Pole clinic, and back down toward Blue.",
+        refs: [0],
       },
       {
         name: "Pig & Hound",
-        stops: ["Viron Gate", "Blood’s Villa", "Caldé’s Palace", "Mountains That Look at Mountains", "West Pole"],
-        note: "Massive blind Pig (subtly linked to Silk’s own Mainframe aspect) and Endroad shopkeeper Hound accompany Silkhorn and Oreb through ruined Viron toward the West Pole.",
-        refs: [0, 3, 4],
+        stops: ["Mountains That Look at Mountains", "Viron Gate", "Blood’s Villa", "Caldé’s Palace", "West Pole"],
+        note: "Massive blind Pig (ridden by divine Silk in ch. 18) and Endroad shopkeeper Hound guide Silkhorn from East Pole into Old Viron until Pig gains sight at the West Pole clinic.",
+        refs: [0, 1],
       },
       {
         name: "Hammerstone",
         stops: ["Viron Tunnels", "Viron Gate", "Mainframe"],
         note: "Remaining aboard the aging Whorl beside Olivine’s memory, Hammerstone keeps watch across the mechanical decks.",
-        refs: [0, 5],
+        refs: [0, 1],
       },
       {
         name: "Mucor (Astral Warning)",
         stops: ["Blood’s Villa", "Sun Street Manteion"],
         note: "From Mucor’s Rock on Blue, Mucor projects her spirit back into Blood’s ruined estate and the Sun Street chapterhouse.",
-        refs: [0, 2],
+        refs: [0, 1],
       },
     ],
   };
   writeJSON(path.join(dir, "books/short-03.json"), normalizeBook(short03));
+
+  // Sync map.json subtitle/title cleanly while preserving title="The Solar Cycle" and exact book order
+  const mapPath = path.join(dir, "map.json");
+  const mapDoc = JSON.parse(fs.readFileSync(mapPath, "utf8"));
+  mapDoc.title = "The Solar Cycle";
+  writeJSON(mapPath, mapDoc);
 }
 
 module.exports = { buildWhorl };

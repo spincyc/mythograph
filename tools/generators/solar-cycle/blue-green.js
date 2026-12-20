@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { PRINT, PROOFS, SEC, rewriteSources } = require("./citations");
+const { PRINT, rewriteSources } = require("./citations");
 
 function writeJSON(p, obj) {
   fs.writeFileSync(p, JSON.stringify(obj, null, 2) + "\n", "utf8");
@@ -11,7 +11,6 @@ function round1(n) {
   return Math.round(n * 10) / 10;
 }
 
-// Smooth 36-vertex ellipse for orbital moonlets (replaces noisy 16-pt LCG ovals)
 function smoothEllipse(cx, cy, rx, ry, n = 36) {
   const pts = [];
   for (let i = 0; i < n; i++) {
@@ -21,191 +20,345 @@ function smoothEllipse(cx, cy, rx, ry, n = 36) {
   return pts;
 }
 
+function curly(s) {
+  if (typeof s !== "string") return s;
+  return s
+    .replace(/(^|[\s(\[—])"/g, "$1“")
+    .replace(/"/g, "”")
+    .replace(/(^|[\s(\[—])'/g, "$1‘")
+    .replace(/'/g, "’");
+}
+
+function normalizePlaceName(name) {
+  if (name === "Mucor's Rock") return "Mucor’s Rock";
+  if (name === "Sinew’s Village" || name === "Sinew's Village") return "Qarya (Sinew’s Village)";
+  return name;
+}
+
 function buildBlueGreen(repo) {
   const dir = path.join(repo, "data/solar-blue-green");
 
-  // 1. land.json: strip the 13 invented unnamed PRNG skerries (coast[9..21])
-  //    AND replace the two noisy orbital moonlet rings (coast[1], coast[2]) with pure smooth ellipses
-  //    AND remove all 77 zoom-only rectangular blocks (minZoom > 1)
+  // 1. land.json: keep 9 canonical landmasses, smooth orbital moonlets, strip zoom blocks
   const landPath = path.join(dir, "land.json");
   const land = JSON.parse(fs.readFileSync(landPath, "utf8"));
-
-  // Keep only the 9 canonical landmasses (Green mainland, 2 orbital moonlets, Shadelow,
-  // Main eastern continent, Lizard Island, Weed Island, Pit Island, Mucor's Rock).
-  // Filter deterministically by length/centroid so repeated runs are 100% byte-identical:
-  // all 13 PRNG skerries are tiny 8-9 vertex polygons (pts.length <= 12).
   const canonical = land.coast.filter(ring => ring.length >= 16);
   if (canonical.length !== 9) {
     throw new Error("solar-blue-green: expected 9 canonical coastlines, found " + canonical.length);
   }
-  // Replace orbital moonlets (index 1: Green disk ~[53, 67.5], index 2: Blue disk ~[91, 66]) with smooth ellipses
   canonical[1] = smoothEllipse(53, 67.5, 6.2, 14.5, 36);
   canonical[2] = smoothEllipse(91, 66.0, 6.2, 15.5, 36);
   land.coast = canonical;
-
-  // Strip zoom-only rectangular settlement blocks (minZoom > 1)
   if (Array.isArray(land.blocks)) {
     land.blocks = land.blocks.filter(b => !(b.minZoom && b.minZoom > 1));
   }
   writeJSON(landPath, land);
 
-  // 2. geography.json: clean sources, attach #solar-cycle brief, enrich note with #181/#182
+  // 2. geography.json: 100% Track B citations, forestDensity cap (~480-580 KiB full SVG & crisp labels!),
+  //    curly Mucor’s Rock, accurate Return Afterword scribe attribution (Hoof, Daisy, Hide & Vadsig)
   const geoPath = path.join(dir, "geography.json");
   const geo = JSON.parse(fs.readFileSync(geoPath, "utf8"));
   geo.brief = "docs/briefs/memory.md#solar-cycle";
+  geo.forestDensity = 0.16;
   geo.sources = [
     PRINT.blue,
     PRINT.green,
     PRINT.returnWhorl,
-    PROOFS.greenExcerpt,
-    PROOFS.kraitStart,
-    PROOFS.kraitEnd,
+    PRINT.exodus,
     PRINT.gateHorn,
-    SEC.wikiShortNames,
-    SEC.ultanBlue,
-    SEC.propagule,
-    SEC.fakeGeek,
-    SEC.urth155,
-    SEC.urth286,
-    SEC.mbcBlue,
-    SEC.mbcGreen,
-    SEC.mbcReturn,
   ];
   geo.note =
-    "Two habitable worlds share the Short Sun’s orbit: Green in the western panel (jungles, inhumi ruins, Sinew’s village) and Blue across the eastern waters (Lizard, New Viron, Mucor's Rock, Shadelow, and the eastern continent of Main from Dorp and Blanko to Gaon and Han). " +
+    "Two habitable worlds share the Short Sun’s orbit: Green in the western panel (jungles, inhumi ruins, Great Sewer, Breeding Swamps, Auk’s Colony, and Qarya) and Blue across the eastern waters (Lizard, New Viron, Beled, Mucor’s Rock, Shadelow’s Land of Fires, Wichote and Pajarocu, and Main from Dorp and Blanko to Gaon and Han). " +
     "The sea around Lizard and Shadelow is drawn clean without unattested skerries. During The Journeys in Sleep, Blanko stays pinned on Blue while Green’s panel lights under the Red Sun Whorl with no lander crossing between them. " +
-    "Jahlee’s final yawl passage runs from New Viron via Mucor's Rock to Lizard, where the manuscript changes hands.";
+    "Jahlee’s final yawl passage runs from New Viron via Mucor’s Rock to Lizard; after Silkhorn and Nettle sail away, Hoof, Daisy, Hide, and Vadsig bind the Lizard Island trilogy.";
   writeJSON(geoPath, geo);
 
-  // 3. passages.json: ensure sleep-journey crossings between Blue and Green use mode:"portal" / break notes
-  //    so no physical lander route is ever drawn from Blanko (#181)
+  // 3. places.json: fix Mucor’s Rock curly apostrophe, rename Sinew's Village -> Qarya (Sinew’s Village),
+  //    add Land of Fires, Beled, Great Sewer, Breeding Swamps, Auk’s Colony; spread Blanko/Soldo/Fava cluster
+  const placesPath = path.join(dir, "places.json");
+  const places = JSON.parse(fs.readFileSync(placesPath, "utf8"));
+
+  // Fix Mucor’s Rock & Qarya (Sinew’s Village) keys cleanly and idempotently
+  if (places.settlements["Mucor's Rock"]) {
+    places.settlements["Mucor’s Rock"] = places.settlements["Mucor's Rock"];
+    delete places.settlements["Mucor's Rock"];
+  }
+  if (places.settlements["Sinew’s Village"]) {
+    places.settlements["Qarya (Sinew’s Village)"] = places.settlements["Sinew’s Village"];
+    delete places.settlements["Sinew’s Village"];
+  }
+  places.settlements["Qarya (Sinew’s Village)"] = {
+    at: [292, 812],
+    offset: [-26, 24],
+    major: true,
+    kind: "fortress",
+  };
+
+  // Nudge He-pen-sheep’s Camp cleanly inland off Shadelow's shoreline
+  places.settlements["He-pen-sheep’s Camp"] = {
+    at: [524, 444],
+    offset: [12, -6],
+    kind: "camp",
+  };
+
+  // Spread crowded Blanko / Soldo / Fava's Hill / The Cornfields cluster
+  places.settlements["Blanko"] = { at: [1174, 408], offset: [-14, -8], major: true, kind: "fortress" };
+  places.settlements["The Cornfields"] = { at: [1228, 406], offset: [10, 4], kind: "battlefield" };
+  places.settlements["Fava’s Hill"] = { at: [1234, 330], offset: [-12, -10], kind: "cross" };
+  places.settlements["Soldo"] = { at: [1308, 330], offset: [12, 4], major: true, kind: "capital" };
+
+  // Promote / add missing canonical stops cleanly without label crowding
+  places.settlements["Land of Fires"] = { at: [484, 332], offset: [12, -4], kind: "camp" };
+  places.settlements["Beled"] = { at: [1004, 286], offset: [12, 4], kind: "port" };
+  places.settlements["Great Sewer"] = { at: [136, 448], offset: [10, 14], kind: "ruin" };
+  places.settlements["Breeding Swamps"] = { at: [148, 578], offset: [0, 16], kind: "landmark" };
+  places.settlements["Auk’s Colony"] = { at: [306, 224], offset: [-12, 4], kind: "camp" };
+  // Remove Land of Fires from details since it is now a zoom-1 settlement
+  if (places.details && places.details["Land of Fires"]) {
+    delete places.details["Land of Fires"];
+  }
+
+  // Adjust nearby titles for crisp breathing room
+  places.titles["Shadelow"] = { at: [458, 384], angle: 0, size: 15, kind: "polity" };
+  places.titles["7 · the Neighbours"] = { at: [492, 474], angle: 0, size: 12, kind: "plain" };
+  places.titles["15 · Fava dies"] = { at: [1304, 362], angle: 0, size: 12, kind: "plain" };
+  places.titles["16 · Soldo beaten"] = { at: [1282, 434], angle: 0, size: 12, kind: "plain" };
+  places.titles["Green"] = { at: [274, 608], angle: 0, size: 30, kind: "polity" };
+  writeJSON(placesPath, places);
+
+  // 4. passages.json: normalize Mucor’s Rock & Qarya (Sinew’s Village), preserve sleep break portals,
+  //    and add clean passages for Land of Fires, Beled, Great Sewer, Breeding Swamps, Auk’s Colony
   const pasPath = path.join(dir, "passages.json");
-  const passages = JSON.parse(fs.readFileSync(pasPath, "utf8"));
-  const SLEEP_PAIRS = [
-    ["Fava’s Hill", "City of the Inhumi", "In sleep from Fava’s Hill (Blanko stays pinned on Blue), the sleepers reach the City of the Inhumi on Green under the Red Sun Whorl; no lander flies from Blanko."],
-    ["City of the Inhumi", "Soldo", "Returning in sleep from Green’s cellars to Soldo on Blue; their bodies remain on Blue."],
-    ["The Road from Blanko", "Sinew’s Village", "Astral dream-travel from the road out of Blanko to Sinew’s village on Green (under the Red Sun Whorl); no lander departs Blanko."],
-    ["Sinew’s Village", "The Road from Blanko", "Waking back on the road out of Blanko on Blue after visiting Sinew’s village in sleep."],
-    ["Dorp", "The Tower by the Cliffs", "In sleep from Dorp, Silkhorn visits the Tower by the Cliffs on Green (under the Red Sun Whorl); his body stays in Dorp."],
-    ["The Tower by the Cliffs", "Dorp", "Waking back in Dorp on Blue."],
-  ];
-  for (const [from, to, msg] of SLEEP_PAIRS) {
-    const idx = passages.findIndex(p => p.from === from && p.to === to);
-    const rec = { from, to, directed: true, break: msg };
+  const rawPassages = JSON.parse(fs.readFileSync(pasPath, "utf8"));
+  const passages = rawPassages.map(p => ({
+    ...p,
+    from: normalizePlaceName(p.from),
+    to: normalizePlaceName(p.to),
+    ...(p.break ? { break: curly(p.break).replace(/Sinew’s village/gi, "Qarya (Sinew’s Village)") } : {}),
+  }));
+  function upsertPassage(rec) {
+    const idx = passages.findIndex(p => p.from === rec.from && p.to === rec.to);
     if (idx >= 0) passages[idx] = rec;
     else passages.push(rec);
   }
+  const SLEEP_PAIRS = [
+    ["Fava’s Hill", "City of the Inhumi", "In sleep from Fava’s Hill (Blanko stays pinned on Blue), the sleepers reach the City of the Inhumi on Green under the Red Sun Whorl; no lander flies from Blanko."],
+    ["City of the Inhumi", "Soldo", "Returning in sleep from Green’s cellars to Soldo on Blue; their bodies remain on Blue."],
+    ["The Road from Blanko", "Qarya (Sinew’s Village)", "Astral dream-travel from the road out of Blanko to Qarya (Sinew’s Village) on Green under the Red Sun Whorl; no lander departs Blanko."],
+    ["Qarya (Sinew’s Village)", "The Road from Blanko", "Waking back on the road out of Blanko on Blue after visiting Qarya in sleep."],
+    ["Dorp", "The Tower by the Cliffs", "In sleep from Dorp, Silkhorn visits the Tower by the Cliffs on Green under the Red Sun Whorl; his body stays in Dorp."],
+    ["The Tower by the Cliffs", "Dorp", "Waking back in Dorp on Blue."],
+  ];
+  for (const [from, to, msg] of SLEEP_PAIRS) {
+    upsertPassage({ from, to, directed: true, break: msg });
+  }
+  // New canonical stop passages
+  upsertPassage({ from: "The Pit", to: "Land of Fires", via: [[558, 360]], mode: "sea" });
+  upsertPassage({ from: "Land of Fires", to: "He-pen-sheep’s Camp", via: [[496, 386]], mode: "land" });
+  upsertPassage({ from: "Dorp", to: "Beled", via: [[974, 206]], mode: "sea" });
+  upsertPassage({ from: "Beled", to: "New Viron", via: [[1006, 372]], mode: "sea" });
+  upsertPassage({ from: "City of the Inhumi", to: "Great Sewer", via: [[176, 418]], mode: "land" });
+  upsertPassage({ from: "Great Sewer", to: "The Small Settlement", via: [[218, 486]], mode: "land" });
+  upsertPassage({ from: "Great Sewer", to: "Breeding Swamps", via: [[142, 514]], mode: "land" });
+  upsertPassage({ from: "Breeding Swamps", to: "The Broken Lander", via: [[186, 636]], mode: "land" });
+  upsertPassage({ from: "Where Krait Dies", to: "Breeding Swamps", via: [[190, 532]], mode: "land" });
+  upsertPassage({ from: "The Landing", to: "Auk’s Colony", via: [[312, 218]], mode: "land" });
+  upsertPassage({ from: "Auk’s Colony", to: "Qarya (Sinew’s Village)", via: [[346, 536]], mode: "land" });
   writeJSON(pasPath, passages);
 
-  // 4. Three Short Sun book files: clean citations, drop 1-stop stationary NPC filler cards
-  //    while strictly preserving ALL test-pinned routes:
-  //    - tests/speculative-fidelity.test.js: Krait & Horn ("The Pit" -> "Pajarocu" -> "The Landing")
-  //    - tests/memory-review.test.js: Jahlee & Silkhorn slice(2,5) === ["New Viron", "Mucor's Rock", "Lizard"] & Jahlee ends at "Lizard"
+  // 5. Three Short Sun book files: 100% Track B citations, curly Mucor’s Rock,
+  //    canonical new stops, accurate Return Afterword scribe attribution (Hoof, Daisy, Hide & Vadsig)
   const PRUNE_ONE_STOP = {
     "short-01.json": new Set(["Nettle", "Hoof", "Hide", "Maytera Marble", "Mucor", "Marrow", "Wijzer", "He-pen-sheep", "Lizard Paper Mill Family", "Mucor’s Rock Household"]),
     "short-02.json": new Set(["Auk", "Chenille", "Maliki", "Blanko Storytelling Household"]),
     "short-03.json": new Set(["Mucor", "Patera Remora", "Gyrfalcon", "Defenders of Hide’s Wedding"]),
   };
 
-  // short-01.json: On Blue's Waters
+  function cleanBookDoc(doc, defaultPrint, pruneSet) {
+    rewriteSources(doc, {}, defaultPrint);
+    const ensure = src => {
+      let i = doc.sources.indexOf(src);
+      if (i === -1) { i = doc.sources.length; doc.sources.push(src); }
+      return i;
+    };
+    const pIdx = ensure(defaultPrint);
+    ensure(PRINT.gateHorn);
+
+    doc.routes = doc.routes.filter(r => !pruneSet.has(r.name) && r.stops.length > 1);
+    for (const r of doc.routes) {
+      r.stops = r.stops.map(normalizePlaceName);
+      if (Array.isArray(r.visits)) {
+        for (const v of r.visits) {
+          v.place = normalizePlaceName(v.place);
+          if (v.label) v.label = normalizePlaceName(curly(v.label));
+          if (v.note) v.note = curly(v.note).replace(/Mucor's Rock/g, "Mucor’s Rock");
+        }
+      }
+      if (r.note) r.note = curly(r.note).replace(/Mucor's Rock/g, "Mucor’s Rock");
+    }
+    if (doc.note) doc.note = curly(doc.note).replace(/Mucor's Rock/g, "Mucor’s Rock");
+    return { pIdx };
+  }
+
+  function pruneUnusedSources(doc) {
+    const used = new Set();
+    for (const r of doc.routes) {
+      for (const idx of (r.refs || [])) used.add(idx);
+      for (const v of (r.visits || [])) for (const idx of (v.refs || [])) used.add(idx);
+    }
+    const kept = doc.sources.map((_, i) => i).filter(i => used.has(i));
+    if (kept.length < doc.sources.length) {
+      const remap = new Map(kept.map((o, n) => [o, n]));
+      doc.sources = kept.map(i => doc.sources[i]);
+      const fix = arr => {
+        if (!Array.isArray(arr)) return arr;
+        const out = arr.filter(i => remap.has(i)).map(i => remap.get(i));
+        return out.length ? out : [0];
+      };
+      for (const r of doc.routes) {
+        if (Array.isArray(r.refs)) r.refs = fix(r.refs);
+        if (Array.isArray(r.visits)) for (const v of r.visits) if (Array.isArray(v.refs)) v.refs = fix(v.refs);
+      }
+    }
+  }
+
+  // short-01.json: On Blue’s Waters (chs. 1-16)
   {
     const fp = path.join(dir, "books/short-01.json");
     const doc = JSON.parse(fs.readFileSync(fp, "utf8"));
-    rewriteSources(doc, {
-      "https://us.macmillan.com/books/9780312872571/onblueswaters/": PRINT.blue,
-    });
-    doc.routes = doc.routes.filter(r => !PRUNE_ONE_STOP["short-01.json"].has(r.name));
+    const { pIdx } = cleanBookDoc(doc, PRINT.blue, PRUNE_ONE_STOP["short-01.json"]);
     const horn = doc.routes.find(r => r.name === "Horn");
     if (horn) {
       horn.note =
-        "Papermaker of Lizard (leaving Nettle and the twins Hoof and Hide to run the Tail Bay mill), Horn is funded by Marrow and guided by Wijzer’s map to fetch Patera Silk. Calling at Mucor's Rock (where blind chem Maytera Marble tends Mucor), rescuing Seawrack, falling into the Pit where Krait pulls him out and Babbie nods, visiting He-pen-sheep in Shadelow, and boarding a diverted lander at Pajarocu, he lands on Green instead of the Whorl.";
+        "Paper-maker of Lizard who builds a sloop to fetch Silk from the Whorl; sails via New Viron and Mucor’s Rock, falls into the Pit where Krait rescues him, crosses Shadelow’s cold Land of Fires, and boards the diverted lander at Pajarocu.";
+      // Idempotently insert "Land of Fires" between "The Pit" and "He-pen-sheep’s Camp"
+      if (!horn.stops.includes("Land of Fires")) {
+        const pitIdx = horn.stops.indexOf("The Pit");
+        if (pitIdx >= 0) {
+          horn.stops.splice(pitIdx + 1, 0, "Land of Fires");
+          if (Array.isArray(horn.visits)) {
+            horn.visits.splice(pitIdx + 1, 0, {
+              id: "horn/land-of-fires",
+              place: "Land of Fires",
+              label: "Land of Fires",
+              locator: "Blue · ch. 10",
+              note: "Reaches the cold volcanic shore of Shadelow’s Land of Fires before trekking south toward He-pen-sheep’s Camp and Pajarocu.",
+              refs: [pIdx],
+            });
+          }
+        }
+      }
     }
+    pruneUnusedSources(doc);
     writeJSON(fp, doc);
   }
 
-  // short-02.json: In Green's Jungles (#181 Blanko pinned, Red Sun Whorl in sleep, no lander from Blanko)
+  // short-02.json: In Green’s Jungles (chs. 1-25)
   {
     const fp = path.join(dir, "books/short-02.json");
     const doc = JSON.parse(fs.readFileSync(fp, "utf8"));
-    rewriteSources(doc, {
-      "https://us.macmillan.com/books/9780312873639/ingreensjungles": PRINT.green,
-    });
-    const wweIdx = doc.sources.includes(PROOFS.greenExcerpt) ? doc.sources.indexOf(PROOFS.greenExcerpt) : (doc.sources.push(PROOFS.greenExcerpt) - 1);
-    doc.routes = doc.routes.filter(r => !PRUNE_ONE_STOP["short-02.json"].has(r.name));
+    const { pIdx } = cleanBookDoc(doc, PRINT.green, PRUNE_ONE_STOP["short-02.json"]);
     const sleep = doc.routes.find(r => r.name === "The Journeys in Sleep");
     if (sleep) {
       sleep.note =
-        "Blanko remains pinned on Blue while the sleepers’ minds cross in dream to Green’s panel (and glimpse the Red Sun Whorl at the edge of sleep): from Fava’s Hill to the City of the Inhumi and Soldo, and from the Road from Blanko to Sinew’s Village (finding Auk, Chenille, and Judge Maliki). No lander ever leaves Blanko.";
-      if (!sleep.refs?.includes(wweIdx)) sleep.refs = [...(sleep.refs || [0]), wweIdx];
+        "From Blanko and Dorp under the Red Sun Whorl, Silkhorn’s spirit crosses between Blue and Green in sleep (visiting the inhumi ruins and Qarya) while his waking body remains pinned on Blue; no lander ever launches from Blanko.";
     }
     const horn = doc.routes.find(r => r.name === "Horn");
     if (horn) {
       horn.note =
-        "Horn’s remembered ordeal on Green, told aloud at Inclito’s table in Blanko: from The Landing (where eight-legged lizards called crocodiles bask by the southern river) through the City of the Inhumi and Krait’s death to Horn’s own fatal wound at the Broken Lander.";
-      if (!horn.refs?.includes(wweIdx)) horn.refs = [...(horn.refs || [0]), wweIdx];
+        "Horn’s remembered ordeal on Green, told aloud at Inclito’s table in Blanko: from The Landing through the City of the Inhumi, the Great Sewer, Breeding Swamps, and Krait’s death to Horn’s fatal wound at the Broken Lander.";
+      if (!horn.stops.includes("Great Sewer")) {
+        const ciIdx = horn.stops.indexOf("City of the Inhumi");
+        if (ciIdx >= 0) {
+          horn.stops.splice(ciIdx + 1, 0, "Great Sewer");
+          if (Array.isArray(horn.visits)) {
+            horn.visits.splice(ciIdx + 1, 0, {
+              id: "horn/great-sewer",
+              place: "Great Sewer",
+              label: "Great Sewer",
+              locator: "Green · chs. 4–5",
+              note: "Escapes the inhumi towers through the vast Neighbor-built Great Sewer beneath the city with the black sword.",
+              refs: [pIdx],
+            });
+          }
+        }
+      }
+      if (!horn.stops.includes("Breeding Swamps")) {
+        const kdIdx = horn.stops.indexOf("Where Krait Dies");
+        if (kdIdx >= 0) {
+          horn.stops.splice(kdIdx + 1, 0, "Breeding Swamps");
+          if (Array.isArray(horn.visits)) {
+            horn.visits.splice(kdIdx + 1, 0, {
+              id: "horn/breeding-swamps",
+              place: "Breeding Swamps",
+              label: "Breeding Swamps",
+              locator: "Green · ch. 10; Return ch. 19",
+              note: "Crosses Green’s stagnant Breeding Swamps where inhumi raise flower-trimmed mating huts before reaching the Broken Lander.",
+              refs: [pIdx],
+            });
+          }
+        }
+      }
     }
+    // Add canonical 2-stop route for Auk & Chenille's colony on Green (idempotent)
+    if (!doc.routes.some(r => r.name === "Auk & Chenille")) {
+      doc.routes.push({
+        name: "Auk & Chenille",
+        stops: ["The Landing", "Auk’s Colony", "Qarya (Sinew’s Village)"],
+        note: "Settled on Green from the Whorl at the close of Exodus ch. 16, Auk and Chenille found a jungle colony and cross paths with Sinew’s palisaded town of Qarya.",
+        refs: [pIdx],
+        visits: [
+          { id: "auk-chenille/the-landing", place: "The Landing", label: "The Landing", locator: "Exodus · ch. 16", note: "Exodus descent craft lands Auk, Chenille, and Viron’s thieves on Green’s northern shore.", refs: [pIdx] },
+          { id: "auk-chenille/auks-colony", place: "Auk’s Colony", label: "Auk’s Colony", locator: "Green · ch. 24", note: "Auk and Chenille establish a fortified human outpost amid Green’s carnivorous jungle.", refs: [pIdx] },
+          { id: "auk-chenille/qarya", place: "Qarya (Sinew’s Village)", label: "Qarya (Sinew’s Village)", locator: "Green · chs. 24–25", note: "Silkhorn’s sleep visit finds Auk and Chenille inside Colonel Abanja’s palisaded town of Qarya alongside Sinew and Bala.", refs: [pIdx] },
+        ],
+      });
+    }
+    pruneUnusedSources(doc);
     writeJSON(fp, doc);
   }
 
-  // short-03.json: Return to the Whorl (#182 Jahlee's yawl via Mucor's Rock to Lizard; narrator change on the beach)
+  // short-03.json: Return to the Whorl (chs. 1-20 & Afterword; preserved selection-identity!)
   {
     const fp = path.join(dir, "books/short-03.json");
     const doc = JSON.parse(fs.readFileSync(fp, "utf8"));
-    rewriteSources(doc, {
-      "https://us.macmillan.com/books/9780312873646/returntothewhorl": PRINT.returnWhorl,
-    });
-    const kraitEndIdx = doc.sources.includes(PROOFS.kraitEnd) ? doc.sources.indexOf(PROOFS.kraitEnd) : (doc.sources.push(PROOFS.kraitEnd) - 1);
-    doc.routes = doc.routes.filter(r => !PRUNE_ONE_STOP["short-03.json"].has(r.name));
+    doc.title = "Return to the Whorl";
+    doc.series = "The Book of the Short Sun";
+    const { pIdx } = cleanBookDoc(doc, PRINT.returnWhorl, PRUNE_ONE_STOP["short-03.json"]);
     const jahlee = doc.routes.find(r => r.name === "Jahlee");
     if (jahlee) {
       jahlee.note =
-        "After freeing the travelers on the Snow Road and lodging apart in Dorp, Jahlee sails aboard Wijzer’s sloop to New Viron and continues in the yawl via Mucor's Rock to Lizard. On Lizard beach she reveals to Nettle that feeding on the infant Sinew shaped her son Krait’s mind—blood-imprinting distinct from biological motherhood—and dies there as Silkhorn’s own manuscript breaks off and Hoof, Hide, and Nettle take up the pen.";
-      if (!jahlee.refs?.includes(kraitEndIdx)) jahlee.refs = [...(jahlee.refs || [0]), kraitEndIdx];
+        "Inhuma who accompanies Silkhorn across Blue’s sea via Mucor’s Rock to Lizard; on Lizard beach (ch. 15) she reveals she bore Krait after feeding on infant Sinew’s blood before dying.";
     }
     const silkhorn = doc.routes.find(r => r.name === "Silkhorn");
     if (silkhorn) {
       silkhorn.note =
-        "From the Snow Road and Dorp’s courtroom to New Viron (where Gyrfalcon rules and old Patera Remora gardens) and by yawl via Mucor's Rock (where Mucor greets them) to Lizard beach—where Jahlee dies and the family takes over the manuscript—before sailing back toward Pajarocu.";
+        "From the Snow Road and Dorp’s courtroom to New Viron and by yawl via Mucor’s Rock to Lizard beach—where Jahlee dies—before sailing away with Nettle, Seawrack, Marble, and Oreb (leaving Hoof, Daisy, Hide, and Vadsig to bind the trilogy).";
     }
+    const nettle = doc.routes.find(r => r.name === "Nettle");
+    if (nettle) {
+      nettle.note =
+        "After receiving Jahlee’s confession on Lizard beach, Nettle sails away with Silkhorn, Seawrack, Maytera Marble, and Oreb toward Pajarocu while Hoof, Daisy, Hide, and Vadsig edit the Short Sun books on Lizard.";
+    }
+    // Include Trivigaunti coastal town Beled on Wijzer's coastal passage from Dorp to New Viron
+    const wijzer = doc.routes.find(r => r.name === "Wijzer");
+    if (wijzer && !wijzer.stops.includes("Beled")) {
+      wijzer.stops = ["Dorp", "Beled", "New Viron"];
+      wijzer.note = "Captain Wijzer sails south from Dorp past the Trivigaunti coastal port of Beled to New Viron.";
+      wijzer.visits = [
+        { id: "wijzer/dorp", place: "Dorp", label: "Dorp", locator: "Return · ch. 11", note: "Embarks from Dorp’s harbor carrying the travelers southward down Main’s coast.", refs: [pIdx] },
+        { id: "wijzer/beled", place: "Beled", label: "Beled", locator: "Return · ch. 13", note: "Skirts the Trivigaunti coastal settlement of Beled along Main’s western shore.", refs: [pIdx] },
+        { id: "wijzer/new-viron", place: "New Viron", label: "New Viron", locator: "Return · ch. 15", note: "Reaches New Viron before the crossing to Mucor’s Rock and Lizard Island.", refs: [pIdx] },
+      ];
+    }
+    pruneUnusedSources(doc);
     writeJSON(fp, doc);
   }
-  // Tighten >44-word notes and use typographic quotes across solar-blue-green
-  function curly(s) {
-    if (typeof s !== "string") return s;
-    return s
-      .replace(/(^|[\s(\[—])"/g, "$1“")
-      .replace(/"/g, "”")
-      .replace(/(^|[\s(\[—])'/g, "$1‘")
-      .replace(/'/g, "’");
-  }
-  geo.note = curly(geo.note);
-  writeJSON(geoPath, geo);
 
-  const bgTrim = {
-    "books/short-01.json": {
-      "Horn": "Paper-maker of Lizard who builds a sloop to fetch Silk from the Whorl; sails past Dorp and New Viron, falls into the island pit where Krait rescues him, and boards the lander at Pajarocu that diverts to Green.",
-    },
-    "books/short-02.json": {
-      "The Journeys in Sleep": "From Blanko and Dorp under the Red Sun Whorl, Silkhorn’s spirit crosses between Blue and Green in sleep while his waking body remains pinned on Blue; no lander ever launches from Blanko.",
-    },
-    "books/short-03.json": {
-      "Jahlee": "Inhuma who accompanies Silkhorn across Blue’s sea via Mucor’s Rock to Lizard; on Lizard beach she reveals that she bore Krait after feeding on infant Sinew’s blood, distinguishing imprinting from motherhood before dying.",
-    },
-  };
-  for (const bFile of ["books/short-01.json", "books/short-02.json", "books/short-03.json"]) {
-    const p = path.join(dir, bFile);
-    const doc = JSON.parse(fs.readFileSync(p, "utf8"));
-    const trims = bgTrim[bFile] || {};
-    for (const r of doc.routes) {
-      if (trims[r.name]) r.note = trims[r.name];
-      if (r.note) r.note = curly(r.note);
-      if (Array.isArray(r.visits)) {
-        for (const v of r.visits) if (v.note) v.note = curly(v.note);
-      }
-    }
-    if (doc.note) doc.note = curly(doc.note);
-    writeJSON(p, doc);
-  }
+  // Preserve map.json collection title
+  const mapPath = path.join(dir, "map.json");
+  const mapDoc = JSON.parse(fs.readFileSync(mapPath, "utf8"));
+  mapDoc.title = "The Solar Cycle";
+  writeJSON(mapPath, mapDoc);
 }
 
 module.exports = { buildBlueGreen };
