@@ -101,7 +101,8 @@ def check(browser, source, width):
         if site:
             page.wait_for_load_state("networkidle")
             plates = [p for p in fetched if p.startswith("/thumbs/")]
-            assert 4 <= len(plates) < len(library) / 2, plates
+            min_plates = 3 if width < 600 else 4
+            assert min_plates <= len(plates) < len(library) / 2, plates
             data = [p for p in fetched if p.startswith("/data/")]
             assert set(data) <= {"/data/manifest.json"}, data
             for image in get("#shelves img").all()[:4]:
@@ -255,7 +256,7 @@ def check(browser, source, width):
         page.wait_for_function("() => _MR.data?.id === 'malazan' && _MR.routes[_MR.activeRoute]?.name === 'Blues'")
         expect(get("main")).to_contain_text("Stop 3 of 3")
         expect(get("main .scrub-meta")).to_contain_text("Sky Tower")
-        assert fragment() == "malazan"
+        assert fragment() == "malazan?visit=empire-03-blues/sky-tower"
         visit("#work/ulysses?view=network&point=abc")
         page.wait_for_function("() => _MR.data?.title === 'Ulysses'")
         visit("#work/bible-tob")

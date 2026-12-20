@@ -1353,9 +1353,23 @@ function buildGenealogy() {
     { id: "teblor-witness", label: "Teblor, Wickan & Witness · Orlong & Bridgeburners", left: 856, right: 1380, top: 504, bottom: 924, kind: "house", tint: "#2b7a57" },
   ];
 
+  const eraForHouse = {
+    "tiste-dark": "Kharkanas & Elder Age",
+    purake: "Kharkanas & Elder Age",
+    drukorlat: "Kharkanas & Elder Age",
+    urusander: "Kharkanas & Elder Age",
+    sengar: "Lether & Elder Age",
+    "jaghut-imass": "Lether & Elder Age",
+    beddict: "Lether & Elder Age",
+    paran: "Malazan Empire",
+    silverfox: "Malazan Empire",
+    "shadow-empire": "Malazan Empire",
+    "teblor-witness": "Malazan Empire · Witness",
+  };
+
   const N = (id, name, house, at, epithet, locator, refs, note, extra = {}) => ({
     id, name, kind: extra.kind || "person", house, epithet,
-    era: extra.era || "Malazan World Era", status: extra.status || "canonical",
+    era: extra.era || eraForHouse[house] || "Malazan World Era", status: extra.status || "canonical",
     major: Boolean(extra.major), note, at, locator, refs,
     generation: extra.generation ?? 1, eraOrder: extra.eraOrder ?? 3,
     eraSpan: extra.eraSpan || [2, 5], faction: extra.faction || house,
