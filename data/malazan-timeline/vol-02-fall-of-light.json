@@ -1,28 +1,41 @@
 {
   "title": "Fall of Light",
   "series": "The Kharkanas Trilogy",
-  "sources": [
-    "https://us.macmillan.com/books/9780765323644/falloflight/",
-    "https://malazan.fandom.com/wiki/Endest_Silann",
-    "https://www.reddit.com/r/Malazan/comments/1ixay6j/fall_of_light_chapter_26_summary/",
-    "https://www.reddit.com/r/Malazan/comments/128w8pu"
-  ],
+  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
+  "sources": ["Steven Erikson, Fall of Light (Tor), Ch. 10 & 26"],
   "routes": [
     {
       "name": "Fall of Light · Arc",
-      "stops": [
-        "March on Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "Urusander’s Legion advances on Kharkanas. Hunn Raal’s supporters want Urusander to replace Draconus at Mother Dark’s side. After the Liosan victory at Tarns, Mother Dark and Urusander take their thrones in Kharkanas. Urusander acknowledges his son’s right to inherit. Renarr later kills him in private.",
-      "refs": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "time": "Winter of civil war – After the march"
+      "time": "Tiste civil war",
+      "stops": ["March on Kharkanas", "Valley of Tarns", "Renarr kills Urusander"],
+      "refs": [0],
+      "note": "Urusander’s Legion fights at the Valley of Tarns; Mother Dark names him Father Light before Renarr strikes.",
+      "visits": [
+        {
+          "id": "fall-of-light-arc/mal-legion",
+          "place": "March on Kharkanas",
+          "label": "Winter of civil war",
+          "locator": "Fall of Light, Ch. 10",
+          "note": "March on Kharkanas (Winter of civil war) marks this stage of Fall of Light · Arc in Fall of Light, Ch. 10.",
+          "refs": [0]
+        },
+        {
+          "id": "fall-of-light-arc/mal-fall-light",
+          "place": "Valley of Tarns",
+          "label": "End of Fall of Light",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Valley of Tarns (End of Fall of Light) marks this stage of Fall of Light · Arc in Fall of Light, Ch. 26.",
+          "refs": [0]
+        },
+        {
+          "id": "fall-of-light-arc/mal-urusander-slain",
+          "place": "Renarr kills Urusander",
+          "label": "After elevation · Ch. 26",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Renarr kills Urusander (After elevation · Ch. 26) marks this stage of Fall of Light · Arc in Fall of Light, Ch. 26.",
+          "refs": [0]
+        }
+      ]
     }
-  ],
-  "limits": "The arc follows scenes from this volume in story order."
+  ]
 }

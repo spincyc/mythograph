@@ -1,71 +1,124 @@
 {
   "title": "Gardens of the Moon",
   "series": "Malazan Book of the Fallen",
+  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
   "sources": [
-    "https://malazanexplorer.com/pages/sources/01-gardens-of-the-moon",
-    "https://www.supersummary.com/gardens-of-the-moon/summary/",
-    "https://malazan.fandom.com/wiki/Timeline",
-    "https://en.wikipedia.org/wiki/Gardens_of_the_Moon",
-    "https://malazan.fandom.com/wiki/Inconsistencies",
-    "https://en.wikipedia.org/wiki/House_of_Chains",
-    "https://malazanexplorer.com/pages/sources/04-house-of-chains",
-    "https://en.wikipedia.org/wiki/The_Bonehunters",
-    "https://www.malazanexplorer.com/pages/sources/06-the-bonehunters",
-    "https://www.malazanexplorer.com/pages/sources/07-reapers-gale",
-    "https://en.wikipedia.org/wiki/Reaper%27s_Gale",
-    "https://malazanexplorer.com/pages/sources/09-dust-of-dreams",
-    "https://malazanexplorer.com/pages/sources/10-the-crippled-god",
-    "https://en.wikipedia.org/wiki/The_Crippled_God",
-    "https://us.macmillan.com/books/9781250458490/gardensofthemoon/"
+    "Steven Erikson, Gardens of the Moon (Tor), Prologue, Ch. 2 & 22",
+    "Steven Erikson, House of Chains (Tor), Ch. 26",
+    "Steven Erikson, The Bonehunters (Tor), Ch. 7 & 23",
+    "Steven Erikson, Reaper’s Gale (Tor), Ch. 22",
+    "Steven Erikson, Dust of Dreams (Tor), Ch. 23",
+    "Steven Erikson, The Crippled God (Tor), Ch. 24"
   ],
   "routes": [
     {
       "name": "Gardens of the Moon · Arc",
-      "stops": [
-        "Paran above the Mouse",
-        "Pale falls",
-        "The Finnest House"
-      ],
-      "note": "From the heights at Mock’s Hold, Ganoes Paran watches the Mouse Quarter burn below. He tells Whiskeyjack he wants to be a soldier. The Jaghut Tyrant Raest threatens Darujhistan. A new Azath house grows in the city and traps him.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        14
-      ],
-      "time": "1154 BS – After Pale"
+      "time": "1154–1163 BS",
+      "stops": ["Paran above the Mouse", "Pale falls", "The Finnest House"],
+      "refs": [0],
+      "note": "From Malaz’s Mouse Quarter to the fall of Pale and Raest’s capture in Darujhistan.",
+      "visits": [
+        {
+          "id": "gardens-of-the-moon-arc/mal-mouse",
+          "place": "Paran above the Mouse",
+          "label": "1154 BS",
+          "locator": "Gardens of the Moon, Prologue",
+          "note": "Paran above the Mouse (1154 BS) marks this stage of Gardens of the Moon · Arc in Gardens of the Moon, Prologue.",
+          "refs": [0]
+        },
+        {
+          "id": "gardens-of-the-moon-arc/mal-siege-pale",
+          "place": "Pale falls",
+          "label": "1163 BS",
+          "locator": "Gardens of the Moon, Ch. 2",
+          "note": "Pale falls (1163 BS) marks this stage of Gardens of the Moon · Arc in Gardens of the Moon, Ch. 2.",
+          "refs": [0]
+        },
+        {
+          "id": "gardens-of-the-moon-arc/mal-raest",
+          "place": "The Finnest House",
+          "label": "1163 BS · Fête",
+          "locator": "Gardens of the Moon, Ch. 22",
+          "note": "The Finnest House (1163 BS · Fête) marks this stage of Gardens of the Moon · Arc in Gardens of the Moon, Ch. 22.",
+          "refs": [0]
+        }
+      ]
     },
     {
       "name": "Fiddler",
+      "time": "Pale to the Spire",
       "stops": [
-        "Pale falls",
-        "The Finnest House",
-        "Tavore faces Sha’ik",
-        "Fire at Y’Ghatan",
-        "Tavore breaks with Laseen",
-        "Beak’s sacrifice",
-        "Nah’ruk collision",
-        "Kaminsod released"
+        "Pale falls", "The Finnest House", "Tavore faces Sha’ik", "Fire at Y’Ghatan", "Tavore breaks with Laseen",
+        "Beak’s sacrifice", "Nah’ruk collision", "Kaminsod released"
       ],
-      "note": "Fiddler survives Pale and campaigns in Seven Cities, Lether and Kolanse. The last stand is at the barrow.",
-      "refs": [
-        1,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-      ],
-      "time": "1163 BS – After the Spire"
+      "refs": [0, 1, 2, 3, 4, 5],
+      "note": "Bridgeburner sapper Fiddler endures from Pale through Y’Ghatan and Lether to Kolanse’s Spire.",
+      "visits": [
+        {
+          "id": "fiddler/mal-siege-pale",
+          "place": "Pale falls",
+          "label": "1163 BS",
+          "locator": "Gardens of the Moon, Ch. 2",
+          "note": "Pale falls (1163 BS) marks this stage of Fiddler in Gardens of the Moon, Ch. 2.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "fiddler/mal-raest",
+          "place": "The Finnest House",
+          "label": "1163 BS · Fête",
+          "locator": "Gardens of the Moon, Ch. 22",
+          "note": "The Finnest House (1163 BS · Fête) marks this stage of Fiddler in Gardens of the Moon, Ch. 22.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "fiddler/mal-raraku-fall",
+          "place": "Tavore faces Sha’ik",
+          "label": "1164 BS",
+          "locator": "House of Chains, Ch. 26",
+          "note": "Tavore faces Sha’ik (1164 BS) marks this stage of Fiddler in House of Chains, Ch. 26.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "fiddler/mal-yghatan-bonehunters",
+          "place": "Fire at Y’Ghatan",
+          "label": "1164 BS (+58 days)",
+          "locator": "The Bonehunters, Ch. 1–7",
+          "note": "Fire at Y’Ghatan (1164 BS (+58 days)) marks this stage of Fiddler in The Bonehunters, Ch. 1–7.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "fiddler/mal-malaz",
+          "place": "Tavore breaks with Laseen",
+          "label": "Late 1164 BS",
+          "locator": "The Bonehunters, Ch. 23–24",
+          "note": "Tavore breaks with Laseen (Late 1164 BS) marks this stage of Fiddler in The Bonehunters, Ch. 23–24.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "fiddler/mal-beak",
+          "place": "Beak’s sacrifice",
+          "label": "1165 BS",
+          "locator": "Reaper’s Gale, Ch. 22",
+          "note": "Beak’s sacrifice (1165 BS) marks this stage of Fiddler in Reaper’s Gale, Ch. 22.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "fiddler/mal-dust-dreams",
+          "place": "Nah’ruk collision",
+          "label": "c. 1166 BS",
+          "locator": "Dust of Dreams, Ch. 23–24",
+          "note": "Nah’ruk collision (c. 1166 BS) marks this stage of Fiddler in Dust of Dreams, Ch. 23–24.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        },
+        {
+          "id": "fiddler/mal-release",
+          "place": "Kaminsod released",
+          "label": "After the Spire",
+          "locator": "The Crippled God, Ch. 24",
+          "note": "Kaminsod released (After the Spire) marks this stage of Fiddler in The Crippled God, Ch. 24.",
+          "refs": [0, 1, 2, 3, 4, 5]
+        }
+      ]
     }
-  ],
-  "limits": "The arc follows scenes from this volume in story order. Named routes can cross into other volumes to follow a character."
+  ]
 }

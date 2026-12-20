@@ -1,28 +1,33 @@
 {
   "title": "The Wurms of Blearmouth",
   "series": "Bauchelain and Korbal Broach",
-  "sources": [
-    "https://malazan.fandom.com/wiki/Sater",
-    "https://us.macmillan.com/books/9781466860704/thewurmsofblearmouth/",
-    "https://camelotbooks.com/the-wurms-of-blearmouth.html",
-    "https://malazan.fandom.com/wiki/Suggested_reading_order"
-  ],
+  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
+  "sources": ["Steven Erikson, The Wurms of Blearmouth (Tor), Parts I–IV"],
   "routes": [
     {
       "name": "The Wurms of Blearmouth · Arc",
-      "stops": [
-        "Wreck off Spendrugle",
-        "Beach at Blearmouth"
-      ],
-      "note": "The Suncurl is wrecked on the reef off Spendrugle. Captain Sater goes missing. Reese and the two necromancers reach the beach below the village. Their next known meeting with the main cast is in Capustan.",
-      "refs": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "time": "After the voyage – Before Capustan"
+      "time": "Before Capustan",
+      "stops": ["Wreck off Spendrugle", "Beach at Blearmouth"],
+      "refs": [0],
+      "note": "Shipwrecked off Spendrugle, the necromancers survive Blearmouth before travelling inland to Capustan.",
+      "visits": [
+        {
+          "id": "the-wurms-of-blearmouth-arc/mal-wreck",
+          "place": "Wreck off Spendrugle",
+          "label": "After the voyage",
+          "locator": "The Wurms of Blearmouth, Part I",
+          "note": "Wreck off Spendrugle (After the voyage) marks this stage of The Wurms of Blearmouth · Arc in The Wurms of Blearmouth, Part I.",
+          "refs": [0]
+        },
+        {
+          "id": "the-wurms-of-blearmouth-arc/mal-wurms-blearmouth",
+          "place": "Beach at Blearmouth",
+          "label": "Before Capustan",
+          "locator": "The Wurms of Blearmouth, Parts I–IV",
+          "note": "Beach at Blearmouth (Before Capustan) marks this stage of The Wurms of Blearmouth · Arc in The Wurms of Blearmouth, Parts I–IV.",
+          "refs": [0]
+        }
+      ]
     }
-  ],
-  "limits": "The arc follows scenes from this volume in story order. The seven novellas use relative order. Their positions against imperial years are approximate."
+  ]
 }

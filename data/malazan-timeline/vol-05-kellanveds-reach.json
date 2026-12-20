@@ -1,32 +1,33 @@
 {
   "title": "Kellanved’s Reach",
   "series": "Path to Ascendancy",
-  "sources": [
-    "https://us.macmillan.com/books/9781466868601/kellanvedsreach/",
-    "https://en.wikipedia.org/wiki/Kellanved%27s_Reach",
-    "https://malazan.fandom.com/wiki/Timeline",
-    "https://malazan.fandom.com/wiki/Inconsistencies",
-    "https://www.reddit.com/r/Malazan/comments/12gyozi",
-    "https://www.reddit.com/r/Malazan/comments/1avik20"
-  ],
+  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
+  "sources": ["Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 12 & 20"],
   "routes": [
     {
       "name": "Kellanved’s Reach · Arc",
-      "stops": [
-        "Army of Dust and Bone",
-        "Empire proclaimed"
-      ],
-      "note": "Kellanved draws Dancer away from the mainland wars to search other realms for the legendary army. At the proclamation Heboric explains the custom of counting from the ruler’s birth. Kellanved claims to be seventy. The resulting calendar cannot tell us how long he actually ruled.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "time": "Before proclamation – Before Laseen · contested"
+      "time": "Empire founding",
+      "stops": ["Army of Dust & Bone", "Empire proclaimed"],
+      "refs": [0],
+      "note": "Kellanved commands the T’lan Imass across Quon Tali and proclaims the Empire, claiming age seventy.",
+      "visits": [
+        {
+          "id": "kellanved-s-reach-arc/mal-dust",
+          "place": "Army of Dust & Bone",
+          "label": "Before proclamation",
+          "locator": "Kellanved’s Reach, Ch. 12",
+          "note": "Army of Dust & Bone (Before proclamation) marks this stage of Kellanved’s Reach · Arc in Kellanved’s Reach, Ch. 12.",
+          "refs": [0]
+        },
+        {
+          "id": "kellanved-s-reach-arc/mal-kellanveds-reach",
+          "place": "Empire proclaimed",
+          "label": "c. 1058 BS · contested",
+          "locator": "Kellanved’s Reach, Ch. 20; GotM, Prologue",
+          "note": "Empire proclaimed (c. 1058 BS · contested) marks this stage of Kellanved’s Reach · Arc in Kellanved’s Reach, Ch. 20; GotM, Prologue.",
+          "refs": [0]
+        }
+      ]
     }
-  ],
-  "limits": "The arc follows scenes from this volume in story order."
+  ]
 }

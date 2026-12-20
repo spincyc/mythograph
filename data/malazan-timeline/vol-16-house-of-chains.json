@@ -1,83 +1,148 @@
 {
   "title": "House of Chains",
   "series": "Malazan Book of the Fallen",
+  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
   "sources": [
-    "https://malazan.fandom.com/wiki/Timeline",
-    "https://us.macmillan.com/books/9780765348814/houseofchains/",
-    "https://malazan.fandom.com/wiki/Inconsistencies",
-    "https://en.wikipedia.org/wiki/House_of_Chains",
-    "https://malazan.fandom.com/wiki/House_of_Chains/Prologue",
-    "https://malazanexplorer.com/pages/sources/05-midnight-tides",
-    "https://malazanexplorer.com/pages/sources/04-house-of-chains",
-    "https://en.wikipedia.org/wiki/The_Bonehunters",
-    "https://www.malazanexplorer.com/pages/sources/06-the-bonehunters",
-    "https://www.malazanexplorer.com/pages/sources/07-reapers-gale",
-    "https://en.wikipedia.org/wiki/Reaper%27s_Gale",
-    "https://malazanexplorer.com/pages/sources/09-dust-of-dreams",
-    "https://malazanexplorer.com/pages/sources/10-the-crippled-god",
-    "https://en.wikipedia.org/wiki/The_Crippled_God"
+    "Steven Erikson, House of Chains (Tor), Prologue & Ch. 1–26",
+    "Steven Erikson, The Bonehunters (Tor), Ch. 7 & 23",
+    "Steven Erikson, Reaper’s Gale (Tor), Ch. 24",
+    "Steven Erikson, Dust of Dreams (Tor), Ch. 23",
+    "Steven Erikson, The Crippled God (Tor), Ch. 8–24"
   ],
   "routes": [
     {
       "name": "House of Chains · Arc",
-      "stops": [
-        "Raid on Silver Lake",
-        "Trull Shorn in the Nascent",
-        "Tavore faces Sha’ik"
-      ],
-      "note": "House of Chains opens Karsa’s story in 1159. Soon afterwards his captors refer to Pale’s fall, which Gardens of the Moon places in 1163. Tavore’s Fourteenth reaches Raraku. Tavore kills Sha’ik without recognizing her sister Felisin. Water returns to the desert.",
-      "refs": [
-        2,
-        3,
-        1,
-        4,
-        5,
-        6
-      ],
-      "time": "1159 BS · disputed – After the Chain of Dogs"
+      "time": "1159–1164 BS · disputed",
+      "stops": ["Raid on Silver Lake", "Trull Shorn in the Nascent", "Tavore faces Sha’ik"],
+      "refs": [0],
+      "note": "Karsa’s raid and Trull’s Shorning converge on Raraku where Tavore slays Felisin and the desert floods.",
+      "visits": [
+        {
+          "id": "house-of-chains-arc/mal-karsa-raid",
+          "place": "Raid on Silver Lake",
+          "label": "1159 BS · disputed",
+          "locator": "House of Chains, Ch. 1",
+          "note": "Raid on Silver Lake (1159 BS · disputed) marks this stage of House of Chains · Arc in House of Chains, Ch. 1.",
+          "refs": [0]
+        },
+        {
+          "id": "house-of-chains-arc/mal-trull-shorn",
+          "place": "Trull Shorn in the Nascent",
+          "label": "After Letheras · disputed",
+          "locator": "House of Chains, Prologue",
+          "note": "Trull Shorn in the Nascent (After Letheras · disputed) marks this stage of House of Chains · Arc in House of Chains, Prologue.",
+          "refs": [0]
+        },
+        {
+          "id": "house-of-chains-arc/mal-raraku-fall",
+          "place": "Tavore faces Sha’ik",
+          "label": "1164 BS",
+          "locator": "House of Chains, Ch. 26",
+          "note": "Tavore faces Sha’ik (1164 BS) marks this stage of House of Chains · Arc in House of Chains, Ch. 26.",
+          "refs": [0]
+        }
+      ]
     },
     {
       "name": "Tavore Paran",
+      "time": "Raraku to Kolanse",
       "stops": [
-        "Tavore faces Sha’ik",
-        "Fire at Y’Ghatan",
-        "Tavore breaks with Laseen",
-        "Rhulad’s final death",
-        "Nah’ruk collision",
-        "Tavore’s plan",
-        "Kaminsod released"
+        "Tavore faces Sha’ik", "Fire at Y’Ghatan", "Tavore breaks with Laseen", "Rhulad’s final death",
+        "Nah’ruk collision", "Tavore’s plan", "Kaminsod released"
       ],
-      "note": "Tavore leads the Fourteenth out of Seven Cities and takes the Bonehunters across the Glass Desert.",
-      "refs": [
-        3,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-      ],
-      "time": "After the Chain of Dogs – After the Spire"
+      "refs": [0, 1, 2, 3, 4],
+      "note": "Adjunct Tavore guides the 14th Army from Raraku through Y’Ghatan and Lether to free Kaminsod.",
+      "visits": [
+        {
+          "id": "tavore-paran/mal-raraku-fall",
+          "place": "Tavore faces Sha’ik",
+          "label": "1164 BS",
+          "locator": "House of Chains, Ch. 26",
+          "note": "Tavore faces Sha’ik (1164 BS) marks this stage of Tavore Paran in House of Chains, Ch. 26.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "tavore-paran/mal-yghatan-bonehunters",
+          "place": "Fire at Y’Ghatan",
+          "label": "1164 BS (+58 days)",
+          "locator": "The Bonehunters, Ch. 1–7",
+          "note": "Fire at Y’Ghatan (1164 BS (+58 days)) marks this stage of Tavore Paran in The Bonehunters, Ch. 1–7.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "tavore-paran/mal-malaz",
+          "place": "Tavore breaks with Laseen",
+          "label": "Late 1164 BS",
+          "locator": "The Bonehunters, Ch. 23–24",
+          "note": "Tavore breaks with Laseen (Late 1164 BS) marks this stage of Tavore Paran in The Bonehunters, Ch. 23–24.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "tavore-paran/mal-reapers-gale",
+          "place": "Rhulad’s final death",
+          "label": "1165 BS",
+          "locator": "Reaper’s Gale, Ch. 22–24",
+          "note": "Rhulad’s final death (1165 BS) marks this stage of Tavore Paran in Reaper’s Gale, Ch. 22–24.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "tavore-paran/mal-dust-dreams",
+          "place": "Nah’ruk collision",
+          "label": "c. 1166 BS",
+          "locator": "Dust of Dreams, Ch. 23–24",
+          "note": "Nah’ruk collision (c. 1166 BS) marks this stage of Tavore Paran in Dust of Dreams, Ch. 23–24.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "tavore-paran/mal-parley",
+          "place": "Tavore’s plan",
+          "label": "Before Glass Desert",
+          "locator": "The Crippled God, Ch. 8–10",
+          "note": "Tavore’s plan (Before Glass Desert) marks this stage of Tavore Paran in The Crippled God, Ch. 8–10.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "tavore-paran/mal-release",
+          "place": "Kaminsod released",
+          "label": "After the Spire",
+          "locator": "The Crippled God, Ch. 24",
+          "note": "Kaminsod released (After the Spire) marks this stage of Tavore Paran in The Crippled God, Ch. 24.",
+          "refs": [0, 1, 2, 3, 4]
+        }
+      ]
     },
     {
       "name": "Karsa Orlong",
-      "stops": [
-        "Raid on Silver Lake",
-        "Tavore faces Sha’ik",
-        "Rhulad’s final death"
-      ],
-      "note": "Karsa’s path leads from Silver Lake to Raraku and his challenge to Rhulad.",
-      "refs": [
-        2,
-        3,
-        6,
-        9,
-        10
-      ],
-      "time": "1159 BS · disputed – Fall of Letheras"
+      "time": "Silver Lake to Letheras",
+      "stops": ["Raid on Silver Lake", "Tavore faces Sha’ik", "Rhulad’s final death"],
+      "refs": [0, 2],
+      "note": "Karsa descends from Silver Lake to Raraku and crosses the ocean to end Rhulad Sengar.",
+      "visits": [
+        {
+          "id": "karsa-orlong/mal-karsa-raid",
+          "place": "Raid on Silver Lake",
+          "label": "1159 BS · disputed",
+          "locator": "House of Chains, Ch. 1",
+          "note": "Raid on Silver Lake (1159 BS · disputed) marks this stage of Karsa Orlong in House of Chains, Ch. 1.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "karsa-orlong/mal-raraku-fall",
+          "place": "Tavore faces Sha’ik",
+          "label": "1164 BS",
+          "locator": "House of Chains, Ch. 26",
+          "note": "Tavore faces Sha’ik (1164 BS) marks this stage of Karsa Orlong in House of Chains, Ch. 26.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "karsa-orlong/mal-reapers-gale",
+          "place": "Rhulad’s final death",
+          "label": "1165 BS",
+          "locator": "Reaper’s Gale, Ch. 22–24",
+          "note": "Rhulad’s final death (1165 BS) marks this stage of Karsa Orlong in Reaper’s Gale, Ch. 22–24.",
+          "refs": [0, 2]
+        }
+      ]
     }
-  ],
-  "limits": "The arc follows scenes from this volume in story order. Named routes can cross into other volumes to follow a character."
+  ]
 }

@@ -1,61 +1,99 @@
 {
   "title": "Forge of Darkness",
   "series": "The Kharkanas Trilogy",
+  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
   "sources": [
-    "https://malazan.fandom.com/wiki/Forge_of_Darkness/Chapter_1",
-    "https://reactormag.com/malazan-refresher-forge-of-darkness/",
-    "https://malazan.fandom.com/wiki/Andarist",
-    "https://malazan.fandom.com/wiki/Endest_Silann",
-    "https://www.supersummary.com/gardens-of-the-moon/summary/",
-    "https://en.wikipedia.org/wiki/Gardens_of_the_Moon",
-    "https://malazan.fandom.com/wiki/Inconsistencies",
-    "https://www.supersummary.com/memories-of-ice/summary/",
-    "https://www.malazanexplorer.com/pages/sources/03-memories-of-ice",
-    "https://malazanexplorer.com/pages/sources/08-toll-the-hounds",
-    "https://reactormag.com/malazan-reread-of-the-fallen-toll-the-hounds-chapter-twenty-three/",
-    "https://www.reddit.com/r/Malazan/comments/1d7emqr"
+    "Steven Erikson, Forge of Darkness (Tor), Ch. 1–26",
+    "Steven Erikson, Fall of Light (Tor), Ch. 26",
+    "Steven Erikson, Gardens of the Moon (Tor), Ch. 2",
+    "Steven Erikson, Memories of Ice (Tor), Ch. 24",
+    "Steven Erikson, Toll the Hounds (Tor), Ch. 23"
   ],
   "routes": [
     {
       "name": "Forge of Darkness · Arc",
-      "stops": [
-        "Arathan meets his father",
-        "Enesdia’s wedding party"
-      ],
-      "note": "Draconus comes home to Dracons Hold. His son Arathan learns that he is to join his father on the journey to the Azathanai. Soldiers disguised as Deniers kill Enesdia at the new home she was to share with Andarist. Her brother Kadaspala discovers the aftermath.",
-      "refs": [
-        0,
-        1,
-        2,
-        11
-      ],
-      "time": "Before the civil war – Before the split"
+      "time": "Before the Sundering",
+      "stops": ["Arathan meets his father", "Enesdia’s wedding"],
+      "refs": [0],
+      "note": "Draconus’s household and Enesdia’s ambushed wedding shatter Kharkanas into civil war.",
+      "visits": [
+        {
+          "id": "forge-of-darkness-arc/mal-arathan",
+          "place": "Arathan meets his father",
+          "label": "Before the civil war",
+          "locator": "Forge of Darkness, Ch. 1",
+          "note": "Arathan meets his father (Before the civil war) marks this stage of Forge of Darkness · Arc in Forge of Darkness, Ch. 1.",
+          "refs": [0]
+        },
+        {
+          "id": "forge-of-darkness-arc/mal-forge-darkness",
+          "place": "Enesdia’s wedding",
+          "label": "Before the split",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Enesdia’s wedding (Before the split) marks this stage of Forge of Darkness · Arc in Forge of Darkness, Ch. 15.",
+          "refs": [0]
+        }
+      ]
     },
     {
       "name": "Anomander Rake",
+      "time": "Kharkanas to Darujhistan",
       "stops": [
-        "Enesdia’s wedding party",
-        "Valley of Tarns",
-        "Pale falls",
-        "Coral falls",
-        "Hood enters Darujhistan",
+        "Enesdia’s wedding", "Valley of Tarns", "Pale falls", "Coral falls", "Hood enters Darujhistan",
         "Rake’s last duel"
       ],
-      "note": "Anomander’s story crosses from the Tiste civil war to Pale and Coral. His last duel takes him inside Dragnipur.",
-      "refs": [
-        2,
-        1,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "time": "Before the split – After Hood · year disputed"
+      "refs": [0, 1, 2, 3, 4],
+      "note": "From Kharkanas’s fracture to Moon’s Spawn and his self-sacrifice inside Dragnipur.",
+      "visits": [
+        {
+          "id": "anomander-rake/mal-forge-darkness",
+          "place": "Enesdia’s wedding",
+          "label": "Before the split",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Enesdia’s wedding (Before the split) marks this stage of Anomander Rake in Forge of Darkness, Ch. 15.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "anomander-rake/mal-fall-light",
+          "place": "Valley of Tarns",
+          "label": "End of Fall of Light",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Valley of Tarns (End of Fall of Light) marks this stage of Anomander Rake in Fall of Light, Ch. 26.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "anomander-rake/mal-siege-pale",
+          "place": "Pale falls",
+          "label": "1163 BS",
+          "locator": "Gardens of the Moon, Ch. 2",
+          "note": "Pale falls (1163 BS) marks this stage of Anomander Rake in Gardens of the Moon, Ch. 2.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "anomander-rake/mal-pannion-coral",
+          "place": "Coral falls",
+          "label": "1164 BS",
+          "locator": "Memories of Ice, Ch. 24–25",
+          "note": "Coral falls (1164 BS) marks this stage of Anomander Rake in Memories of Ice, Ch. 24–25.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "anomander-rake/mal-hood",
+          "place": "Hood enters Darujhistan",
+          "label": "Years post-Capustan",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Hood enters Darujhistan (Years post-Capustan) marks this stage of Anomander Rake in Toll the Hounds, Ch. 21.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "anomander-rake/mal-toll-hounds",
+          "place": "Rake’s last duel",
+          "label": "c. 1166 BS · disputed",
+          "locator": "Toll the Hounds, Ch. 5 & 23",
+          "note": "Rake’s last duel (c. 1166 BS · disputed) marks this stage of Anomander Rake in Toll the Hounds, Ch. 5 & 23.",
+          "refs": [0, 1, 2, 3, 4]
+        }
+      ]
     }
-  ],
-  "limits": "The arc follows scenes from this volume in story order. Named routes can cross into other volumes to follow a character."
+  ]
 }

@@ -23,7 +23,7 @@ test("The proclamation starts the imperial count at seventy and leaves earlier t
   for (const [title, stage] of stages) {
     const volume = book(title);
     assert.match(volume.limits, /claimed age|claims that age/);
-    assert.ok(sources(volume, "Kellanved").some(url => url.includes("pg=PT416")));
+    assert.ok(sources(volume, "Kellanved").some(s => /Kellanved’s Reach.*Ch\. 20.*seventy-year proclamation/.test(s)));
     for (const { name, time } of volume.routes) {
       assert.match(time, stage, title + " · " + name);
       assert.doesNotMatch(time, /\d{4}|\bBS\b/, title + " · " + name);
@@ -38,7 +38,7 @@ test("The Silver Lake heading and the report of Pale’s fall cannot date a four
   const volume = book("House of Chains");
   assert.equal(route(volume, "Uryd raiders").time, raid.date);
   assert.match(volume.limits, /1159 BS.*Pale.*1163/);
-  assert.ok(sources(volume, "Karsa Orlong").some(url => url.endsWith("/Inconsistencies")));
+  assert.ok(sources(volume, "Karsa Orlong").some(s => /House of Chains.*Ch\. 1.*Gardens of the Moon.*Ch\. 2.*1159–1163 BS heading conflict/.test(s)));
   for (const { time, name } of volume.routes) {
     assert.doesNotMatch(time, /1159[–-]/, name);
     if (/1159|raid/i.test(time)) assert.match(time, /disputed/, name);
@@ -53,6 +53,6 @@ test("The two Harllos do not settle the interval from Capustan to Darujhistan", 
   assert.ok(route(earlier, "Harllo"));
   assert.equal(event("mal-toll-hounds").certainty, "disputed");
   assert.match(later.limits, /five.*Capustan.*1164.*1167/);
-  assert.ok(sources(later, "Harllo (younger)").some(url => url.endsWith("/Inconsistencies")));
+  assert.ok(sources(later, "Harllo (younger)").some(s => /Toll the Hounds.*Ch\. 5.*Memories of Ice.*Ch\. 16.*Harllo’s age conflict/.test(s)));
   for (const { name, time } of later.routes) assert.match(time, /1167 BS.*disputed/, name);
 });

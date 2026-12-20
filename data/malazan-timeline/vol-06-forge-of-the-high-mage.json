@@ -1,24 +1,33 @@
 {
   "title": "Forge of the High Mage",
   "series": "Path to Ascendancy",
-  "sources": [
-    "https://us.macmillan.com/books/9781250788627/forgeofthehighmage/",
-    "https://cdn.penguin.co.uk/dam-assets/books/9781787632554/9781787632554-sample.pdf#page=28"
-  ],
+  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
+  "sources": ["Ian C. Esslemont, Forge of the High Mage (Tor), Prologue, Ch. 2 & Epilogue"],
   "routes": [
     {
       "name": "Forge of the High Mage · Arc",
-      "stops": [
-        "Orders for Falar",
-        "Tayschrenn marches north"
-      ],
-      "note": "With Quon Tali still unsettled, Kellanved orders a northern invasion. Dujek must piece together an army for the expedition. Kellanved takes the fleet north. Dujek leads the land force through Eagle Summit Pass in the Fenn Range. Nightchill volunteers herself and Tayschrenn for the march with Dassem.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "After proclamation – Falar campaign"
+      "time": "Falar campaign",
+      "stops": ["Orders for Falar", "Tayschrenn marches north"],
+      "refs": [0],
+      "note": "Jhistal priests drown Kynarl as Kellanved, Tayschrenn, and Cartheron Crust campaign across Falar.",
+      "visits": [
+        {
+          "id": "forge-of-the-high-mage-arc/mal-falar",
+          "place": "Orders for Falar",
+          "label": "After proclamation",
+          "locator": "Forge of the High Mage, Prologue & Ch. 2",
+          "note": "Orders for Falar (After proclamation) marks this stage of Forge of the High Mage · Arc in Forge of the High Mage, Prologue & Ch. 2.",
+          "refs": [0]
+        },
+        {
+          "id": "forge-of-the-high-mage-arc/mal-forge-high-mage",
+          "place": "Tayschrenn marches north",
+          "label": "Falar campaign",
+          "locator": "Forge of the High Mage, Epilogue",
+          "note": "Tayschrenn marches north (Falar campaign) marks this stage of Forge of the High Mage · Arc in Forge of the High Mage, Epilogue.",
+          "refs": [0]
+        }
+      ]
     }
-  ],
-  "limits": "The arc follows scenes from this volume in story order."
+  ]
 }

@@ -1,43 +1,46 @@
 {
   "title": "Blood Follows",
   "series": "Bauchelain and Korbal Broach",
+  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
   "sources": [
-    "https://books.google.com/books/about/Blood_Follows.html?id=HscuvgAACAAJ",
-    "https://malazan.fandom.com/wiki/Bauchelain",
-    "https://malazan.fandom.com/wiki/Sater",
-    "https://malazan.fandom.com/wiki/Suggested_reading_order",
-    "https://malazan.fandom.com/wiki/The_Lees_of_Laughter%27s_End",
-    "https://reactormag.com/malazan-reread-of-the-fallen-the-lees-of-laughters-end-part-two/",
-    "https://camelotbooks.com/the-wurms-of-blearmouth.html",
-    "https://us.macmillan.com/books/9781466860704/thewurmsofblearmouth/",
-    "https://www.supersummary.com/memories-of-ice/summary/",
-    "https://www.malazanexplorer.com/pages/sources/03-memories-of-ice",
-    "https://www.fantasticfiction.com/e/steven-erikson/healthy-dead.htm",
-    "https://en.wikipedia.org/wiki/The_Healthy_Dead",
-    "https://us.macmillan.com/books/9780765324252/crackdpottrail/",
-    "https://us.macmillan.com/books/9781250768148/thefiendsofnightmaria/",
-    "https://read.macmillan.com/lp/fiends-of-nightmaria-by-steven-erikson/",
-    "https://malazan.fandom.com/wiki/Unnamed_characters",
-    "https://malazan.fandom.com/wiki/Burok",
-    "https://reactormag.com/malazan-reread-of-the-fallen-orb-sceptre-throne-chapter-fifteen/",
-    "https://reactormag.com/malazan-reread-of-the-fallen-orb-sceptre-throne-chapter-sixteen/"
+    "Steven Erikson, Blood Follows (Tor), Parts I–III",
+    "Steven Erikson, The Lees of Laughter’s End (Tor), Parts I–III",
+    "Steven Erikson, The Wurms of Blearmouth (Tor), Parts I–IV",
+    "Steven Erikson, The Healthy Dead (Tor), Parts I–IV",
+    "Steven Erikson, Crack’d Pot Trail (Tor), Parts I–IV",
+    "Steven Erikson, The Fiends of Nightmaria (Tor), Parts I–III",
+    "Steven Erikson, Upon a Dark of Evil Overlords (Subterranean Press, 2020), Parts I–III",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor), Ch. 1"
   ],
   "routes": [
     {
       "name": "Blood Follows · Arc",
-      "stops": [
-        "Reese loses his job",
-        "A notice in Moll"
-      ],
-      "note": "A killer in Lamentable Moll claims Emancipor Reese’s employer. The murder leaves Reese looking for work. A notice in Fishmonger’s Round offers work to a manservant. Reese signs on with Bauchelain and Korbal Broach.",
-      "refs": [
-        0,
-        1
-      ],
-      "time": "Moll · before Capustan – After the murder"
+      "time": "Moll · before Capustan",
+      "stops": ["Reese loses his job", "A notice in Moll"],
+      "refs": [0],
+      "note": "Emancipor Reese enters Bauchelain and Korbal Broach’s service during Lamentable Moll’s killings.",
+      "visits": [
+        {
+          "id": "blood-follows-arc/mal-murder",
+          "place": "Reese loses his job",
+          "label": "Moll · before Capustan",
+          "locator": "Blood Follows, Part I",
+          "note": "Reese loses his job (Moll · before Capustan) marks this stage of Blood Follows · Arc in Blood Follows, Part I.",
+          "refs": [0]
+        },
+        {
+          "id": "blood-follows-arc/mal-blood-follows",
+          "place": "A notice in Moll",
+          "label": "Before Capustan",
+          "locator": "Blood Follows, Parts I–III",
+          "note": "A notice in Moll (Before Capustan) marks this stage of Blood Follows · Arc in Blood Follows, Parts I–III.",
+          "refs": [0]
+        }
+      ]
     },
     {
       "name": "Bauchelain",
+      "time": "Moll to Earbeford",
       "stops": [
         "A notice in Moll",
         "Aboard the Suncurl",
@@ -52,30 +55,106 @@
         "Bauchelain’s price",
         "Antsy seeks the wreck"
       ],
-      "note": "Reese’s employers visit Capustan between Blearmouth and Quaint. Crack’d Pot Trail follows their pursuers. Bauchelain meets Antsy after Hood’s departure, but the order of that meeting and the later novellas is uncertain.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18
-      ],
-      "time": "Moll to Moon’s Spawn · relative order"
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "note": "Full chronological flight of Bauchelain, Korbal Broach, and Reese from Moll through Capustan, Quaint, Farrog, and Earbeford.",
+      "visits": [
+        {
+          "id": "bauchelain/mal-blood-follows",
+          "place": "A notice in Moll",
+          "label": "Before Capustan",
+          "locator": "Blood Follows, Parts I–III",
+          "note": "A notice in Moll (Before Capustan) marks this stage of Bauchelain in Blood Follows, Parts I–III.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-lees-laughter",
+          "place": "Aboard the Suncurl",
+          "label": "After Moll",
+          "locator": "The Lees of Laughter’s End, Part I",
+          "note": "Aboard the Suncurl (After Moll) marks this stage of Bauchelain in The Lees of Laughter’s End, Part I.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-lich",
+          "place": "Undead on deck",
+          "label": "Voyage from Moll",
+          "locator": "The Lees of Laughter’s End, Part III",
+          "note": "Undead on deck (Voyage from Moll) marks this stage of Bauchelain in The Lees of Laughter’s End, Part III.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-wurms-blearmouth",
+          "place": "Beach at Blearmouth",
+          "label": "Before Capustan",
+          "locator": "The Wurms of Blearmouth, Parts I–IV",
+          "note": "Beach at Blearmouth (Before Capustan) marks this stage of Bauchelain in The Wurms of Blearmouth, Parts I–IV.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-capustan",
+          "place": "Siege of Capustan",
+          "label": "1164 BS (2 mos. post-Fête)",
+          "locator": "Memories of Ice, Ch. 16",
+          "note": "Siege of Capustan (1164 BS (2 mos. post-Fête)) marks this stage of Bauchelain in Memories of Ice, Ch. 16.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-healthy-dead",
+          "place": "Health rules in Quaint",
+          "label": "After Capustan",
+          "locator": "The Healthy Dead, Parts I–IV",
+          "note": "Health rules in Quaint (After Capustan) marks this stage of Bauchelain in The Healthy Dead, Parts I–IV.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-gold",
+          "place": "Gold for bad habits",
+          "label": "Quaint",
+          "locator": "The Healthy Dead, Part III",
+          "note": "Gold for bad habits (Quaint) marks this stage of Bauchelain in The Healthy Dead, Part III.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-crackd-pot",
+          "place": "Hunters take the trail",
+          "label": "After Quaint",
+          "locator": "Crack’d Pot Trail, Parts I–IV",
+          "note": "Hunters take the trail (After Quaint) marks this stage of Bauchelain in Crack’d Pot Trail, Parts I–IV.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-crown",
+          "place": "A king in Farrog",
+          "label": "After the trail",
+          "locator": "The Fiends of Nightmaria, Part I",
+          "note": "A king in Farrog (After the trail) marks this stage of Bauchelain in The Fiends of Nightmaria, Part I.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-fiends-nightmaria",
+          "place": "Nightmaria’s envoy",
+          "label": "Farrog",
+          "locator": "The Fiends of Nightmaria, Parts I–III",
+          "note": "Nightmaria’s envoy (Farrog) marks this stage of Bauchelain in The Fiends of Nightmaria, Parts I–III.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-evil-overlords",
+          "place": "Bauchelain’s price",
+          "label": "Siege of Earbeford",
+          "locator": "Upon a Dark of Evil Overlords, Parts I–III",
+          "note": "Bauchelain’s price (Siege of Earbeford) marks this stage of Bauchelain in Upon a Dark of Evil Overlords, Parts I–III.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        },
+        {
+          "id": "bauchelain/mal-wreckage",
+          "place": "Antsy seeks the wreck",
+          "label": "~2 yrs post-Coral",
+          "locator": "Orb Sceptre Throne, Ch. 1",
+          "note": "Antsy seeks the wreck (~2 yrs post-Coral) marks this stage of Bauchelain in Orb Sceptre Throne, Ch. 1.",
+          "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+        }
+      ]
     }
-  ],
-  "limits": "The arc follows scenes from this volume in story order. Named routes can cross into other volumes to follow a character. The seven novellas use relative order. Their positions against imperial years are approximate."
+  ]
 }

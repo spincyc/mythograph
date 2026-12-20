@@ -1,69 +1,115 @@
 {
   "title": "Dancer’s Lament",
   "series": "Path to Ascendancy",
+  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
   "sources": [
-    "https://reactormag.com/building-an-empire-ian-c-esslemonts-malazan-prequel-dancers-lament/",
-    "https://malazan.fandom.com/wiki/Timeline",
-    "https://www.publishersweekly.com/978-0-7653-7946-7",
-    "https://www.penguin.co.uk/books/421794/deadhouse-landing-by-esslemont-ian-c/9781473510593",
-    "https://malazan.fandom.com/wiki/Deadhouse_Landing",
-    "https://malazan.fandom.com/wiki/Path_to_Ascendancy",
-    "https://us.macmillan.com/books/9781466868601/kellanvedsreach/",
-    "https://en.wikipedia.org/wiki/Kellanved%27s_Reach",
-    "https://malazan.fandom.com/wiki/Inconsistencies",
-    "https://us.macmillan.com/books/9781250788627/forgeofthehighmage/",
-    "https://malazan.fandom.com/wiki/Night_of_Knives",
-    "https://reactormag.com/the-malazan-re-read-of-the-fallen-night-of-knives-chapter-6-and-epilogue/",
-    "https://reactormag.com/excerpts-malazan-ian-cameron-esslemont-dancers-lament-chapter-1/",
-    "https://www.reddit.com/r/Malazan/comments/1gwpbws",
-    "https://www.reddit.com/r/Malazan/comments/95wv3b/timeline_of_the_malazan_saga/"
+    "Ian C. Esslemont, Dancer’s Lament (Tor), Ch. 1–22",
+    "Ian C. Esslemont, Deadhouse Landing (Tor), Ch. 7",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 20",
+    "Ian C. Esslemont, Forge of the High Mage (Tor), Ch. 2",
+    "Ian C. Esslemont, Night of Knives (Tor), Ch. 6"
   ],
   "routes": [
     {
       "name": "Dancer’s Lament · Arc",
-      "stops": [
-        "Dorin meets Wu",
-        "Driven out of Li Heng"
-      ],
-      "note": "Dorin Rav meets the mage who calls himself Wu beneath the Seti Plains. In Li Heng the pair set their sights on the city’s underworld. Dorin, now called Dancer, and Wu are expelled. Their first bid for a power base has failed.",
-      "refs": [
-        0,
-        1,
-        12,
-        13,
-        14
-      ],
-      "time": "Before the empire – After the takeover attempt"
+      "time": "Before the empire",
+      "stops": ["Dorin meets Wu", "Driven out of Li Heng"],
+      "refs": [0],
+      "note": "Dorin Rav trails Dal Hon mage Wu along the Trunk Road into besieged Li Heng.",
+      "visits": [
+        {
+          "id": "dancer-s-lament-arc/mal-dancers-lament",
+          "place": "Dorin meets Wu",
+          "label": "Before the empire",
+          "locator": "Dancer’s Lament, Ch. 1–10",
+          "note": "Dorin meets Wu (Before the empire) marks this stage of Dancer’s Lament · Arc in Dancer’s Lament, Ch. 1–10.",
+          "refs": [0]
+        },
+        {
+          "id": "dancer-s-lament-arc/mal-expelled",
+          "place": "Driven out of Li Heng",
+          "label": "After the siege",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Driven out of Li Heng (After the siege) marks this stage of Dancer’s Lament · Arc in Dancer’s Lament, Ch. 22.",
+          "refs": [0]
+        }
+      ]
     },
     {
       "name": "Kellanved",
+      "time": "Li Heng to 1154 BS",
       "stops": [
-        "Dorin meets Wu",
-        "Driven out of Li Heng",
-        "Exiles on Malaz",
-        "Taking Malaz Island",
-        "Army of Dust and Bone",
-        "Empire proclaimed",
-        "Orders for Falar",
-        "Surly takes power"
+        "Dorin meets Wu", "Driven out of Li Heng", "Exiles on Malaz", "Taking Malaz Island", "Army of Dust & Bone",
+        "Empire proclaimed", "Orders for Falar", "Surly takes power"
       ],
-      "note": "Dorin’s partner Wu takes power as Kellanved. The night of the coup ends his public reign.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ],
-      "time": "Before the empire – 1154 BS"
+      "refs": [0, 1, 2, 3, 4],
+      "note": "Wu rises from Li Heng exile to Emperor Kellanved before ascending under the Shadow Moon.",
+      "visits": [
+        {
+          "id": "kellanved/mal-dancers-lament",
+          "place": "Dorin meets Wu",
+          "label": "Before the empire",
+          "locator": "Dancer’s Lament, Ch. 1–10",
+          "note": "Dorin meets Wu (Before the empire) marks this stage of Kellanved in Dancer’s Lament, Ch. 1–10.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "kellanved/mal-expelled",
+          "place": "Driven out of Li Heng",
+          "label": "After the siege",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Driven out of Li Heng (After the siege) marks this stage of Kellanved in Dancer’s Lament, Ch. 22.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "kellanved/mal-napans",
+          "place": "Exiles on Malaz",
+          "label": "After Li Heng",
+          "locator": "Deadhouse Landing, Prologue",
+          "note": "Exiles on Malaz (After Li Heng) marks this stage of Kellanved in Deadhouse Landing, Prologue.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "kellanved/mal-deadhouse-landing",
+          "place": "Taking Malaz Island",
+          "label": "During Mock’s rule",
+          "locator": "Deadhouse Landing, Ch. 7–19",
+          "note": "Taking Malaz Island (During Mock’s rule) marks this stage of Kellanved in Deadhouse Landing, Ch. 7–19.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "kellanved/mal-dust",
+          "place": "Army of Dust & Bone",
+          "label": "Before proclamation",
+          "locator": "Kellanved’s Reach, Ch. 12",
+          "note": "Army of Dust & Bone (Before proclamation) marks this stage of Kellanved in Kellanved’s Reach, Ch. 12.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "kellanved/mal-kellanveds-reach",
+          "place": "Empire proclaimed",
+          "label": "c. 1058 BS · contested",
+          "locator": "Kellanved’s Reach, Ch. 20; GotM, Prologue",
+          "note": "Empire proclaimed (c. 1058 BS · contested) marks this stage of Kellanved in Kellanved’s Reach, Ch. 20; GotM, Prologue.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "kellanved/mal-falar",
+          "place": "Orders for Falar",
+          "label": "After proclamation",
+          "locator": "Forge of the High Mage, Prologue & Ch. 2",
+          "note": "Orders for Falar (After proclamation) marks this stage of Kellanved in Forge of the High Mage, Prologue & Ch. 2.",
+          "refs": [0, 1, 2, 3, 4]
+        },
+        {
+          "id": "kellanved/mal-night-of-knives",
+          "place": "Surly takes power",
+          "label": "1154 BS · Year 96",
+          "locator": "Night of Knives, Ch. 6; GotM, Prologue",
+          "note": "Surly takes power (1154 BS · Year 96) marks this stage of Kellanved in Night of Knives, Ch. 6; GotM, Prologue.",
+          "refs": [0, 1, 2, 3, 4]
+        }
+      ]
     }
-  ],
-  "limits": "The arc follows scenes from this volume in story order. Named routes can cross into other volumes to follow a character."
+  ]
 }
