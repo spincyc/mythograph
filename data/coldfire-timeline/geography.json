@@ -1,1746 +1,1041 @@
 {
   "chart": "timeline",
-  "archetype": "chronicle",
-  "cartouche": [
-    290,
-    36
-  ],
-  "calendar": "Erna · AS means After the Sacrifice",
+  "note": "Three piecewise-scaled bands span ninety orbital years and twenty landing days, twelve centuries of Forest dominion and eastern isolation, and the 1246–1249 trilogy climax. Zooming in reveals twenty-two secondary beats alongside twenty-five resting milestones.",
   "sources": [
-    "https://en.wikipedia.org/wiki/Coldfire_Trilogy",
-    "https://en.wikipedia.org/wiki/Black_Sun_Rising",
-    "https://en.wikipedia.org/wiki/When_True_Night_Falls",
-    "https://en.wikipedia.org/wiki/Crown_of_Shadows",
-    "https://merentha.org/faq.asp",
-    "https://www.goodreads.com/series/40358-the-coldfire-trilogy",
-    "https://fantasyhotlist.blogspot.com/2023/07/new-c-s-friedman-interview.html",
-    "https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising",
-    "https://www.patreon.com/csfriedman/posts/history-of-erna-175250867",
-    "https://www.sffworld.com/2023/07/c-s-friedman-interview-nightborn-coldfire-trilogy/",
-    "https://www.sffworld.com/2023/07/a-brief-appreciation-of-the-coldfire-trilogy-by-c-s-friedman/",
-    "https://merentha.org/dictionary_wtnf.asp",
-    "https://fantasyhotlist.blogspot.com/2023/03/?m=0",
-    "https://www.fantasticfiction.com/f/c-s-friedman/dominion.htm",
-    "https://www.publishersweekly.com/9780886776640"
+    "C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Ch. 1–2, pp. 13–31",
+    "C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Ch. 3–10, pp. 32–118",
+    "C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Ch. 17–18, pp. 179–192",
+    "C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Ch. 19–23, pp. 193–236",
+    "C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Epilogue, pp. 237–242",
+    "C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), pp. 246–294",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Prologue, pp. 11–19",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 1–12, pp. 21–120",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 21–28, pp. 191–308",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 34 & 44–45, pp. 386–574",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Prologue & Ch. 1–15, pp. 11–205",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 25–39, pp. 315–541",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 47–49, pp. 607–641",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Prologue & Ch. 1–19, pp. 14–217",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 25 & 36–40, pp. 252–457",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 41–45, pp. 458–496"
   ],
-  "note": "The First Sacrifice, Tarrant’s family sacrifice and a later massacre at Merentha are three different events. The final bargain gives the Hunter thirty-one days.",
+  "archetype": "chronicle",
+  "calendar": "A.S. (After Sacrifice)",
+  "cartouche": [262, 854],
+  "keyLabels": {
+    "apocalypse": "Pattern shift",
+    "divergence": "Pact / schism",
+    "convergence": "Pact / schism",
+    "world-hop": "Descent to Hell",
+    "discovery": "Discovery",
+    "death": "Death"
+  },
+  "chronology": {
+    "basis": "Anchored to Colony Commander Logs (Days 1–20, Year 2), Year 613 (Dominion), 41 and 131 A.S. archive entries, 1047 and 1182–1183 truce records, and Damien Vryce’s 5 March 1247 A.S. report.",
+    "uncertainty": "Mid-millennium dates (Merentha sacrifice, Church schism, Great War, Third Expedition, Citadel of Storms) derive from retrospective century spans and carry uncertainty brackets; external paratext dates are omitted from primary claims.",
+    "travel": "Novatlantis eastbound passage spans five midmonths; the storm-detoured westbound return spans ten to eleven months.",
+    "refs": [0, 4, 5, 6, 7, 10, 13]
+  },
   "scale": {
-    "unit": "era",
-    "xLeft": 160,
-    "xRight": 1368,
-    "breakGap": 18,
+    "unit": "A.S. (After Sacrifice)",
+    "xLeft": 136,
+    "xRight": 1362,
+    "breakGap": 28,
     "segments": [
-      {
-        "id": "first-colony",
-        "t0": 0,
-        "t1": 100,
-        "weight": 1.3,
-        "mode": "linear",
-        "breakAfter": true
-      },
-      {
-        "id": "tarrant-fall",
-        "t0": 100,
-        "t1": 200,
-        "weight": 1,
-        "mode": "linear",
-        "breakAfter": true
-      },
-      {
-        "id": "jahanna-mastery",
-        "t0": 200,
-        "t1": 300,
-        "weight": 1,
-        "mode": "linear",
-        "breakAfter": true
-      },
-      {
-        "id": "merentha-slaughter",
-        "t0": 300,
-        "t1": 400,
-        "weight": 0.8,
-        "mode": "linear"
-      },
-      {
-        "id": "rakh-blacklands",
-        "t0": 400,
-        "t1": 500,
-        "weight": 2.4,
-        "mode": "linear"
-      },
-      {
-        "id": "shaitan-reshaping",
-        "t0": 500,
-        "t1": 600,
-        "weight": 2.4,
-        "mode": "linear"
-      }
+      { "id": "landing", "t0": -5.4, "t1": 28.5, "weight": 0.27, "mode": "linear", "breakAfter": true },
+      { "id": "centuries", "t0": -120, "t1": 1365, "weight": 0.34, "mode": "linear", "breakAfter": true },
+      { "id": "trilogy", "t0": 1246.05, "t1": 1250.35, "weight": 0.39, "mode": "linear" }
     ]
   },
   "axis": {
+    "y": 122,
+    "xLeft": 136,
+    "xRight": 1362,
+    "label": "Erna chronology",
     "ticks": [
-      {
-        "t": 8,
-        "segment": "first-colony",
-        "label": "Before AS",
-        "major": true
-      },
-      {
-        "t": 108,
-        "segment": "tarrant-fall",
-        "label": "305–418 AS",
-        "major": true
-      },
-      {
-        "t": 208,
-        "segment": "jahanna-mastery",
-        "label": "613–719 AS",
-        "major": true
-      },
-      {
-        "t": 308,
-        "segment": "merentha-slaughter",
-        "label": "Before the hunt",
-        "major": true
-      },
-      {
-        "t": 408,
-        "segment": "rakh-blacklands",
-        "label": "Books I–II",
-        "major": true
-      },
-      {
-        "t": 508,
-        "segment": "shaitan-reshaping",
-        "label": "Book III",
-        "major": true
-      }
+      { "t": -2.4, "segment": "landing", "label": "Orbit" },
+      { "t": 1.4, "segment": "landing", "label": "Day 1", "major": true },
+      { "t": 7, "segment": "landing", "label": "Day 7" },
+      { "t": 13, "segment": "landing", "label": "Day 13", "sublabel": "0/1 A.S.", "major": true },
+      { "t": 20, "segment": "landing", "label": "Day 20" },
+      { "t": 24.5, "segment": "landing", "label": "Yr 2", "major": true },
+      { "t": 41, "segment": "centuries", "label": "41 A.S." },
+      { "t": 345, "segment": "centuries", "label": "c. 345", "major": true },
+      { "t": 613, "segment": "centuries", "label": "613 A.S.", "major": true },
+      { "t": 747, "segment": "centuries", "label": "c. 747" },
+      { "t": 950, "segment": "centuries", "label": "c. 950" },
+      { "t": 1183, "segment": "centuries", "label": "1183", "major": true },
+      { "t": 1246.76, "segment": "trilogy", "label": "Oct 1246", "major": true },
+      { "t": 1247.34, "segment": "trilogy", "label": "Mar 1247" },
+      { "t": 1248.2, "segment": "trilogy", "label": "1248", "major": true },
+      { "t": 1249.15, "segment": "trilogy", "label": "1249", "major": true },
+      { "t": 1249.98, "segment": "trilogy", "label": "Late 1249" }
     ]
   },
   "eras": [
     {
-      "id": "first-colony",
-      "label": "First colony",
-      "dates": "Before AS",
-      "t0": 0,
-      "t1": 100,
-      "segment": "first-colony",
-      "kind": "epoch"
+      "id": "era-landing",
+      "label": "THE LANDING",
+      "shortLabel": "Year 1–2",
+      "dates": "Orbit, Days 1–20 & Yr 2",
+      "t0": -5.4,
+      "t1": 28.5,
+      "segment": "landing",
+      "yTop": 144,
+      "yBottom": 758,
+      "kind": "prologue",
+      "tint": "#d6e2e5"
     },
     {
-      "id": "tarrant-fall",
-      "label": "Church & Prophet",
-      "dates": "305–418 AS",
-      "t0": 100,
-      "t1": 200,
-      "segment": "tarrant-fall",
-      "kind": "era"
+      "id": "era-sacrifice",
+      "label": "AGE OF SACRIFICE & DOMINION",
+      "shortLabel": "Centuries A.S.",
+      "dates": "41–1183 A.S.",
+      "t0": -120,
+      "t1": 1365,
+      "segment": "centuries",
+      "yTop": 144,
+      "yBottom": 758,
+      "kind": "epoch",
+      "tint": "#e8dfd5"
     },
     {
-      "id": "jahanna-mastery",
-      "label": "Jahanna",
-      "dates": "613–719 AS",
-      "t0": 200,
-      "t1": 300,
-      "segment": "jahanna-mastery",
-      "kind": "era"
-    },
-    {
-      "id": "merentha-slaughter",
-      "label": "Merentha",
-      "dates": "Before the hunt",
-      "t0": 300,
-      "t1": 400,
-      "segment": "merentha-slaughter",
-      "kind": "era"
-    },
-    {
-      "id": "rakh-blacklands",
-      "label": "West to East",
-      "dates": "Books I–II",
-      "t0": 400,
-      "t1": 500,
-      "segment": "rakh-blacklands",
-      "kind": "era"
-    },
-    {
-      "id": "shaitan-reshaping",
-      "label": "The final bargain",
-      "dates": "Book III",
-      "t0": 500,
-      "t1": 600,
-      "segment": "shaitan-reshaping",
-      "kind": "apocalypse"
+      "id": "era-trilogy",
+      "label": "THE PATTERN BROKEN & REMADE",
+      "shortLabel": "Trilogy",
+      "dates": "1246–1249 A.S.",
+      "t0": 1246.05,
+      "t1": 1250.35,
+      "segment": "trilogy",
+      "yTop": 144,
+      "yBottom": 758,
+      "kind": "era",
+      "tint": "#e1dce8"
     }
   ],
   "tracks": [
     {
-      "id": "western-continent",
-      "label": "Western Continent & Merentha",
-      "sublabel": "First Colony",
-      "kind": "world",
-      "tint": "#9c3543"
-    },
-    {
-      "id": "jahanna-shaitan",
-      "label": "Jahanna & Mount Shaitan",
-      "sublabel": "The Hunter’s Keep & Hell",
-      "kind": "realm",
-      "tint": "#286d8a"
-    },
-    {
-      "id": "rakh-eastern",
-      "label": "Rakhlands & Eastern Continent",
-      "sublabel": "The Canopy and the Prince",
-      "kind": "world",
-      "tint": "#2b7a57"
-    },
-    {
-      "id": "fae-iezu-track",
-      "label": "Fae Ecology & Iezu",
-      "sublabel": "Casca, Calesta & Fae Reshaping",
+      "id": "colony-church",
+      "label": "Colony & Church",
+      "sublabel": "Survival, schism, crusade",
+      "yTop": 170,
+      "yBottom": 356,
       "kind": "faction",
-      "tint": "#b57d18"
+      "tint": "#9b7024"
+    },
+    {
+      "id": "hunter-fae",
+      "label": "Tarrant & Pattern",
+      "sublabel": "Sacrifice, Forest, Shaitan",
+      "yTop": 368,
+      "yBottom": 554,
+      "kind": "personal",
+      "tint": "#7c2f3b"
+    },
+    {
+      "id": "rakh-iezu",
+      "label": "Rakh, East & Iezu",
+      "sublabel": "Canopy, exiles, alien brood",
+      "yTop": 566,
+      "yBottom": 754,
+      "kind": "realm",
+      "tint": "#3f6d48"
     }
   ],
   "spans": [
     {
-      "id": "sp-1",
-      "label": "The Hunter’s long life",
-      "track": "jahanna-shaitan",
-      "t0": 154,
-      "t1": 562,
-      "kind": "lifespan",
-      "books": [
-        "Dominion",
-        "Black Sun Rising",
-        "When True Night Falls",
-        "Crown of Shadows"
-      ],
-      "note": "The bargain predates the conquest of the Forest. The confrontation at Shaitan brings this form of immortality to an end.",
-      "actors": [
-        "tarrant"
-      ],
-      "readingRange": [
-        2,
-        30
-      ]
-    },
-    {
-      "id": "sp-2",
-      "label": "The eastern mission",
-      "track": "rakh-eastern",
-      "t0": 453,
-      "t1": 496,
-      "kind": "quest",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "The travelers trace the corruption south and return north after the Prince’s defeat.",
-      "actors": [
-        "damien",
-        "tarrant",
-        "hesseth",
-        "jenseny"
-      ],
-      "readingRange": [
-        15,
-        22
-      ]
-    },
-    {
-      "id": "sp-3",
-      "label": "Inside the reprieve",
-      "track": "fae-iezu-track",
-      "t0": 533,
-      "t1": 562,
+      "id": "sp-crisis",
+      "label": "Landing crisis",
+      "track": "colony-church",
+      "t0": 1.4,
+      "t1": 20,
+      "segment": "landing",
       "kind": "era",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "The mountain confrontation occurs inside the thirty-one-day window. The endpoint marks the confrontation, not a dated expiry.",
-      "actors": [
-        "tarrant",
-        "damien",
-        "calesta"
-      ],
-      "readingRange": [
-        27,
-        30
-      ]
+      "tint": "#3a6b78",
+      "books": ["Nightborn: Coldfire Rising"]
+    },
+    {
+      "id": "sp-wandering",
+      "label": "Centuries adrift",
+      "track": "hunter-fae",
+      "t0": 350,
+      "t1": 613,
+      "t0Range": [320, 380],
+      "segment": "centuries",
+      "certainty": "inferred",
+      "kind": "exile",
+      "tint": "#7c2f3b",
+      "books": ["Dominion"]
+    },
+    {
+      "id": "sp-dominion",
+      "label": "Dominion of the Forest",
+      "track": "hunter-fae",
+      "t0": 613,
+      "t1": 1205,
+      "segment": "centuries",
+      "kind": "reign",
+      "tint": "#623878",
+      "books": ["Dominion", "Crown of Shadows"]
+    },
+    {
+      "id": "sp-isolation",
+      "label": "Eastern isolation (800 yrs)",
+      "track": "rakh-iezu",
+      "t0": 360,
+      "t1": 1200,
+      "t0Range": [330, 410],
+      "segment": "centuries",
+      "certainty": "inferred",
+      "kind": "era",
+      "tint": "#1b5f5c",
+      "books": ["When True Night Falls"]
+    },
+    {
+      "id": "sp-bsr",
+      "label": "Lema quest",
+      "track": "colony-church",
+      "t0": 1246.76,
+      "t1": 1247.34,
+      "segment": "trilogy",
+      "kind": "quest",
+      "tint": "#235480",
+      "books": ["Black Sun Rising"]
+    },
+    {
+      "id": "sp-wtnf",
+      "label": "Novatlantis & East",
+      "track": "rakh-iezu",
+      "t0": 1247.34,
+      "t1": 1248.62,
+      "segment": "trilogy",
+      "kind": "voyage",
+      "tint": "#1b5f5c",
+      "books": ["When True Night Falls"]
+    },
+    {
+      "id": "sp-cos",
+      "label": "War of Shadows",
+      "track": "hunter-fae",
+      "t0": 1249.05,
+      "t1": 1249.98,
+      "segment": "trilogy",
+      "kind": "war",
+      "tint": "#9a2d22",
+      "books": ["Crown of Shadows"]
     }
   ],
   "events": [
     {
-      "id": "cf-seedship-awake",
-      "name": "Aboard the seedship",
-      "t": 13,
-      "date": "Before landing",
-      "era": "first-colony",
-      "track": "western-continent",
-      "kind": "milestone",
-      "books": [
-        "Nightborn: Coldfire Rising"
-      ],
-      "note": "Commander Leon Case rouses a small group, including chief medic Lise Perez. The order of awakening worries her.",
-      "locator": "Nightborn: Coldfire Rising · Opening · Lise wakes",
-      "refs": [
-        7
-      ],
-      "segment": "first-colony",
-      "major": true,
-      "readingOrder": 39,
-      "readingSegment": "2023 · Nightborn",
-      "axisLabel": "Seedship",
-      "actors": [
-        "casca"
-      ],
-      "narrativeRole": "main"
-    },
-    {
       "id": "cf-halos",
       "name": "The missing destination",
-      "t": 29,
-      "date": "Briefing in orbit",
-      "era": "first-colony",
-      "track": "western-continent",
+      "t": -2.4,
+      "segment": "landing",
+      "track": "colony-church",
+      "date": "Orbit · 90 yrs",
       "kind": "revelation",
-      "books": [
-        "Nightborn: Coldfire Rising"
-      ],
-      "note": "The original target could not support the settlers. Case reveals that the ship has carried them roughly forty thousand light-years from Earth.",
-      "locator": "Nightborn: Coldfire Rising · Observation chamber · Halos III",
-      "refs": [
-        7
-      ],
-      "segment": "first-colony",
-      "readingOrder": 40,
-      "readingSegment": "2023 · Nightborn",
-      "axisLabel": "Orbit · Halos",
-      "actors": [
-        "casca"
-      ],
-      "narrativeRole": "main"
+      "offset": [32, 22],
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Ch. 1–2, pp. 16, 23",
+      "refs": [0],
+      "actors": ["case", "casca"],
+      "note": "After Halos III proves uninhabitable, the seedship wanders forty thousand light-years and stalls ninety years in orbit over Erna."
     },
     {
       "id": "cf-landing",
-      "name": "The settlers land",
-      "t": 46,
-      "date": "First colony",
-      "era": "first-colony",
-      "track": "western-continent",
+      "name": "Seedship lands",
+      "t": 1.4,
+      "segment": "landing",
+      "track": "colony-church",
+      "date": "Yr 1, Day 1",
       "kind": "milestone",
-      "books": [
-        "Nightborn: Coldfire Rising"
-      ],
-      "note": "The isolated colonists have no supplies or reinforcements coming from Earth.",
-      "locator": "Nightborn: Coldfire Rising · Arrival on Erna",
-      "refs": [
-        6,
-        9
-      ],
-      "segment": "first-colony",
-      "readingOrder": 41,
-      "readingSegment": "2023 · Nightborn",
-      "axisLabel": "First Colony",
-      "actors": [
-        "casca"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "cf-night-attacks",
-      "name": "Nightmares take form",
-      "t": 63,
-      "date": "After landing",
-      "era": "first-colony",
-      "track": "fae-iezu-track",
-      "kind": "milestone",
-      "books": [
-        "Nightborn: Coldfire Rising"
-      ],
-      "note": "The settlers must work out why their own fears can become lethal before anyone knows how to control the fae.",
-      "locator": "Nightborn: Coldfire Rising · The colony’s first terrors",
-      "refs": [
-        6,
-        9,
-        12
-      ],
-      "segment": "first-colony",
-      "readingOrder": 42,
-      "readingSegment": "2023 · Nightborn",
-      "axisLabel": "First Terrors",
-      "actors": [
-        "casca"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "cf-casca-nightborn",
-      "name": "Casca’s First Sacrifice",
-      "t": 86,
-      "date": "Origin of the AS calendar",
-      "era": "first-colony",
-      "track": "fae-iezu-track",
-      "kind": "milestone",
-      "books": [
-        "Nightborn: Coldfire Rising"
-      ],
-      "note": "The botanist’s act establishes the special force of sacrifice in dealings with the fae. The second trilogy novel tells this foundational episode in its prologue.",
-      "locator": "Nightborn: Coldfire Rising · Ian Casca’s response to the crisis",
-      "refs": [
-        6,
-        8,
-        11,
-        12
-      ],
-      "segment": "first-colony",
       "major": true,
-      "readingOrder": 43,
-      "readingSegment": "2023 · Nightborn",
-      "axisLabel": "0 AS · Sacrifice",
-      "actors": [
-        "casca"
-      ],
-      "narrativeRole": "main"
+      "offset": [18, -22],
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Ch. 2, p. 29",
+      "refs": [0],
+      "actors": ["case", "perez"],
+      "note": "Of two hundred colonists, sixteen die leaving stasis; 184 survivors land beside an inland river during an earthquake."
+    },
+    {
+      "id": "cf-tia-reyes",
+      "name": "Tia Reyes killed",
+      "t": 2.8,
+      "segment": "landing",
+      "track": "hunter-fae",
+      "date": "Day 2",
+      "kind": "death",
+      "minZoom": 1.45,
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Ch. 3, p. 34",
+      "refs": [1],
+      "actors": ["tia"],
+      "note": "Geologist Tia Reyes falls at the southwest treeline, the colony’s first victim of manifested dark-fae terror."
+    },
+    {
+      "id": "cf-moons",
+      "name": "Moons named",
+      "t": 4.2,
+      "segment": "landing",
+      "track": "colony-church",
+      "date": "Day 3",
+      "kind": "discovery",
+      "minZoom": 1.45,
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Ch. 5, p. 59",
+      "refs": [1],
+      "actors": ["case"],
+      "note": "Colonists vote to name the three moons Domina, Prima, and Loki; Loki is later renamed Casca."
+    },
+    {
+      "id": "cf-true-night",
+      "name": "First True Night",
+      "t": 5.5,
+      "segment": "landing",
+      "track": "hunter-fae",
+      "date": "Day 5",
+      "kind": "revelation",
+      "offset": [8, -20],
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Ch. 8, p. 86",
+      "refs": [1],
+      "actors": ["casca"],
+      "note": "Four minutes without sun, Core, or moons awaken Ian Casca’s fae-sight and sharpen manifested nightmares."
+    },
+    {
+      "id": "cf-names-fae",
+      "name": "Casca names the fae",
+      "t": 7.8,
+      "segment": "landing",
+      "track": "hunter-fae",
+      "date": "Day 7",
+      "kind": "discovery",
+      "minZoom": 1.45,
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Ch. 10, pp. 108, 112",
+      "refs": [1],
+      "actors": ["casca", "lin"],
+      "note": "Ian Casca names Erna’s responsive energy fae while Danika Lin raises the settlement’s first sanctuary tent."
     },
     {
       "id": "cf-casca-sacrifice",
-      "name": "The founding retold",
-      "t": 86,
-      "date": "Origin of the AS calendar",
-      "era": "first-colony",
-      "track": "fae-iezu-track",
-      "kind": "milestone",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "The prologue recounts Casca’s First Sacrifice. Nightborn returns to this same event in its account of the founding.",
-      "locator": "When True Night Falls · prologue",
-      "refs": [
-        6,
-        8,
-        11,
-        12
-      ],
-      "segment": "first-colony",
+      "name": "First Sacrifice",
+      "t": 13,
+      "segment": "landing",
+      "track": "hunter-fae",
+      "date": "Day 13 (0/1 A.S.)",
+      "kind": "apocalypse",
       "major": true,
-      "readingOrder": 14,
-      "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "Prologue · 0 AS",
-      "actors": [
-        "casca"
-      ],
-      "narrativeRole": "prologue"
+      "offset": [0, 22],
+      "books": ["Nightborn: Coldfire Rising", "When True Night Falls"],
+      "locator": "Nightborn, Ch. 17, p. 181; WTNF, Prologue, p. 11",
+      "refs": [2, 10],
+      "actors": ["casca", "case"],
+      "note": "During twelve minutes of True Night, Casca blasts the landing module to bind humanity via Sacrifice; Nightborn revises the 1993 prologue’s three-thousand count to 184."
     },
     {
-      "id": "cf-church-founding",
-      "name": "The Church founded",
-      "t": 116,
-      "date": "305 AS",
-      "era": "tarrant-fall",
-      "track": "western-continent",
+      "id": "cf-blood-wards",
+      "name": "Angie’s blood-wards",
+      "t": 15.6,
+      "segment": "landing",
+      "track": "colony-church",
+      "date": "Day 15",
+      "kind": "discovery",
+      "minZoom": 1.45,
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Ch. 19, p. 193",
+      "refs": [3],
+      "actors": ["carmelo"],
+      "note": "As Terran electronics collapse under panic, Angela Carmelo cuts her palm to empower earth-fae palisade wards."
+    },
+    {
+      "id": "cf-case-sacrifice",
+      "name": "Leon Case’s sacrifice",
+      "t": 17.8,
+      "segment": "landing",
+      "track": "colony-church",
+      "date": "Day 17",
+      "kind": "death",
+      "major": true,
+      "offset": [4, -20],
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Ch. 21, p. 217",
+      "refs": [3],
+      "actors": ["case", "carmelo"],
+      "note": "Commander Leon Case yields his life by spearhead in the southern field so his blood permanently seals the camp wards."
+    },
+    {
+      "id": "cf-council-ban",
+      "name": "Blood sacrifice banned",
+      "t": 20.4,
+      "segment": "landing",
+      "track": "colony-church",
+      "date": "Day 20",
       "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "The Church seeks to direct human faith toward changing Erna. Its founder will become the very Hunter Damien meets.",
-      "locator": "Black Sun Rising · Background · Friedman’s History of Erna, 305",
-      "refs": [
-        8,
-        11
-      ],
-      "segment": "tarrant-fall",
-      "readingOrder": 1,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "305 AS",
-      "actors": [
-        "tarrant"
-      ],
-      "narrativeRole": "appendix"
+      "minZoom": 1.45,
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Ch. 23, p. 236",
+      "refs": [3],
+      "actors": ["carmelo"],
+      "note": "Angela Carmelo becomes Second Commander as the Council formally outlaws further blood sacrifice."
+    },
+    {
+      "id": "cf-proto-rakh",
+      "name": "Proto-rakh sighted",
+      "t": 24.2,
+      "segment": "landing",
+      "track": "rakh-iezu",
+      "date": "Year 2",
+      "kind": "discovery",
+      "offset": [-26, -16],
+      "books": ["Nightborn: Coldfire Rising"],
+      "locator": "Nightborn, Epilogue, pp. 238–242",
+      "refs": [4],
+      "actors": ["rachkovsky", "carmelo", "rakhi"],
+      "note": "Anton Rachkovsky becomes Third Commander while Carmelo and Pravida Rakhi sight intelligent proto-rakh beyond the treeline."
+    },
+    {
+      "id": "cf-rakhi-41",
+      "name": "Rakhi’s declaration",
+      "t": 41,
+      "segment": "centuries",
+      "track": "rakh-iezu",
+      "date": "41 A.S.",
+      "kind": "discovery",
+      "offset": [32, -20],
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 12, p. 104",
+      "refs": [7],
+      "actors": ["rakhi"],
+      "note": "Pravida Rakhi names the rakh Erna’s highest native species, accelerating fae-driven humanization recorded in Cathedral archives."
+    },
+    {
+      "id": "cf-rakhi-131",
+      "name": "Rakh humanization sketch",
+      "t": 131,
+      "segment": "centuries",
+      "track": "rakh-iezu",
+      "date": "131 A.S.",
+      "kind": "discovery",
+      "minZoom": 1.45,
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 12, p. 104",
+      "refs": [7],
+      "actors": ["rakhi"],
+      "note": "An archive sketch dated 131 A.S. records rapid rakh physical humanization following Rakhi’s 41 A.S. declaration."
+    },
+    {
+      "id": "cf-schism",
+      "name": "Church schism & voyages",
+      "t": 315,
+      "tRange": [290, 355],
+      "segment": "centuries",
+      "track": "colony-church",
+      "date": "c. 315 A.S.",
+      "kind": "divergence",
+      "certainty": "inferred",
+      "offset": [0, -20],
+      "books": ["When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 15, p. 198",
+      "refs": [10],
+      "actors": ["tarrant"],
+      "note": "The unified Church divides into Western Matriarchy and Eastern Patriarchate as Lopescu and Nyquist voyages settle the Eastern Continent."
     },
     {
       "id": "cf-merentha-sacrifice",
-      "name": "Tarrant’s sacrifice",
-      "t": 154,
-      "date": "Nine centuries before Damien",
-      "era": "tarrant-fall",
-      "track": "western-continent",
-      "kind": "death",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "Tarrant kills his wife and children to prolong his life. The later books reveal that he spared an heir.",
-      "locator": "Black Sun Rising · Prologue · Almea at Merentha",
-      "refs": [
-        0,
-        10,
-        11
-      ],
-      "segment": "tarrant-fall",
+      "name": "Merentha sacrifice",
+      "t": 345,
+      "tRange": [325, 365],
+      "segment": "centuries",
+      "track": "hunter-fae",
+      "date": "c. 345 A.S.",
+      "kind": "apocalypse",
       "major": true,
       "certainty": "inferred",
-      "readingOrder": 2,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "Prologue · Merentha",
-      "actors": [
-        "tarrant"
-      ],
-      "narrativeRole": "prologue"
-    },
-    {
-      "id": "cf-canopy",
-      "name": "The Canopy appears",
-      "t": 188,
-      "date": "418 AS",
-      "era": "tarrant-fall",
-      "track": "rakh-eastern",
-      "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "The surviving Rakh withdraw across the mountains. A barrier that interferes with Working isolates them.",
-      "locator": "Black Sun Rising · Background · History of Erna, the Rakh withdrawal",
-      "refs": [
-        8
-      ],
-      "segment": "tarrant-fall",
-      "readingOrder": 3,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "418 AS",
-      "actors": [
-        "hesseth"
-      ],
-      "narrativeRole": "appendix"
+      "offset": [0, 22],
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Prologue, pp. 11–18",
+      "refs": [6],
+      "actors": ["tarrant", "almea"],
+      "note": "Nine centuries before 1246, Neocount Gerald Tarrant slays Almea, Tory, and Alix to seal his compact with the Unnamed, sparing Eric."
     },
     {
       "id": "cf-dominion-amoril",
-      "name": "Tarrant enters Jahanna",
-      "t": 209,
-      "date": "613 AS",
-      "era": "jahanna-mastery",
-      "track": "jahanna-shaitan",
+      "name": "Forest Dominion",
+      "t": 613,
+      "segment": "centuries",
+      "track": "hunter-fae",
+      "date": "613 A.S.",
       "kind": "milestone",
-      "books": [
-        "Dominion"
-      ],
-      "note": "The former Prophet heads north to test himself against the power said to consume everyone who enters.",
-      "locator": "Dominion · The approach to the Forest",
-      "refs": [
-        6,
-        7,
-        8,
-        13
-      ],
-      "segment": "jahanna-mastery",
       "major": true,
-      "readingOrder": 35,
-      "readingSegment": "2012 · Dominion (613 AS)",
-      "axisLabel": "613 AS · Forest",
-      "actors": [
-        "tarrant"
-      ],
-      "narrativeRole": "main"
+      "offset": [0, -22],
+      "books": ["Dominion"],
+      "locator": "Dominion, pp. 246–263",
+      "refs": [5],
+      "actors": ["tarrant", "amoril"],
+      "note": "Ending centuries adrift, Tarrant crosses the Serpent Straits, binds Amoril, masters the Forest’s whirlpool, and transcends drinking blood."
     },
     {
       "id": "cf-dominion-faith",
-      "name": "Faith tries to get out",
-      "t": 223,
-      "date": "613 AS · parallel account",
-      "era": "jahanna-mastery",
-      "track": "jahanna-shaitan",
-      "kind": "milestone",
-      "books": [
-        "Dominion"
-      ],
-      "note": "The last survivor of her company has a peculiar advantage. The fae does not respond to her. Her path runs counter to Tarrant’s.",
-      "locator": "Dominion · Faith’s account · the surviving knight",
-      "refs": [
-        7,
-        12
-      ],
-      "segment": "jahanna-mastery",
-      "readingOrder": 36,
-      "readingSegment": "2012 · Dominion (613 AS)",
-      "axisLabel": "613 AS · Faith",
-      "actors": [
-        "faith"
-      ],
-      "narrativeRole": "main"
+      "name": "Faith spared in Jahanna",
+      "t": 642,
+      "segment": "centuries",
+      "track": "colony-church",
+      "date": "613 A.S.",
+      "kind": "revelation",
+      "minZoom": 1.45,
+      "books": ["Dominion"],
+      "locator": "Dominion, pp. 251, 293",
+      "refs": [5],
+      "actors": ["faith", "tarrant"],
+      "note": "After Niklause falls, Tarrant tests fae-immune Church knight Faith and sends her south to warn that the Forest is claimed."
     },
     {
-      "id": "cf-amoril",
-      "name": "Amoril joins Tarrant",
-      "t": 238,
-      "date": "613 AS",
-      "era": "jahanna-mastery",
-      "track": "jahanna-shaitan",
-      "kind": "milestone",
-      "books": [
-        "Dominion"
-      ],
-      "note": "The novella shows how Amoril comes into the service of the future Hunter.",
-      "locator": "Dominion · The encounter with Amoril",
-      "refs": [
-        7,
-        12
-      ],
-      "segment": "jahanna-mastery",
-      "readingOrder": 37,
-      "readingSegment": "2012 · Dominion (613 AS)",
-      "axisLabel": "613 AS · Amoril",
-      "actors": [
-        "tarrant"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "cf-forest",
-      "name": "Master of the Forest",
-      "t": 251,
-      "date": "613 AS",
-      "era": "jahanna-mastery",
-      "track": "jahanna-shaitan",
-      "kind": "milestone",
-      "books": [
-        "Dominion"
-      ],
-      "note": "Tarrant imposes his own order on the Forest. A later church campaign against it belongs to another generation.",
-      "locator": "Dominion · The mastery of Jahanna",
-      "refs": [
-        7,
-        8,
-        12
-      ],
-      "segment": "jahanna-mastery",
-      "readingOrder": 38,
-      "readingSegment": "2012 · Dominion (613 AS)",
-      "axisLabel": "613 AS · Master",
-      "actors": [
-        "tarrant"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "cf-campaign",
-      "name": "The failed church campaign",
-      "t": 272,
-      "date": "673 AS",
-      "era": "jahanna-mastery",
-      "track": "western-continent",
-      "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "A church army fails to overcome the power Tarrant established in the Forest sixty years earlier.",
-      "locator": "Black Sun Rising · Background · History of Erna, the war against darkness",
-      "refs": [
-        8
-      ],
-      "segment": "jahanna-mastery",
-      "readingOrder": 4,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "673 AS",
-      "actors": [
-        "tarrant"
-      ],
-      "narrativeRole": "appendix"
-    },
-    {
-      "id": "cf-treaty",
-      "name": "The Treaty of Jaggonath",
-      "t": 290,
-      "date": "719 AS",
-      "era": "jahanna-mastery",
-      "track": "western-continent",
-      "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "The Church and competing religious groups agree to fight the spreading danger together.",
-      "locator": "Black Sun Rising · Background · History of Erna, the treaty",
-      "refs": [
-        8
-      ],
-      "segment": "jahanna-mastery",
-      "readingOrder": 5,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "719 AS",
-      "actors": [
-        "damien"
-      ],
-      "narrativeRole": "appendix"
-    },
-    {
-      "id": "cf-merentha-massacre",
-      "name": "Andrys finds his family",
-      "t": 346,
-      "date": "Before the final campaign",
-      "era": "merentha-slaughter",
-      "track": "western-continent",
-      "kind": "death",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Generations after the first family sacrifice, a descendant claims Gerald’s forbidden title. Gerald kills the household but spares Andrys. The recollection has no firm date against Damien’s earlier journeys.",
-      "locator": "Crown of Shadows · Andrys’s family history · Merentha",
-      "refs": [
-        0,
-        10
-      ],
-      "segment": "merentha-slaughter",
+      "id": "cf-great-war",
+      "name": "Great War & Fire lost",
+      "t": 735,
+      "tRange": [700, 760],
+      "segment": "centuries",
+      "track": "colony-church",
+      "date": "c. 735 A.S.",
+      "kind": "battle",
       "certainty": "inferred",
-      "readingOrder": 23,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Andrys Spared",
-      "actors": [
-        "tarrant",
-        "andrys"
-      ],
-      "narrativeRole": "flashback"
+      "offset": [0, -20],
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 12, p. 112",
+      "refs": [7],
+      "actors": ["tarrant"],
+      "note": "The Church crusade against Jahanna fails, bound Solar Fire is nearly lost, and seismic shifts move the Stekkis from Merentha to Kale."
     },
     {
-      "id": "cf-jaggonath",
-      "name": "Damien reaches Jaggonath",
-      "t": 404,
-      "date": "Trilogy opening",
-      "era": "rakh-blacklands",
-      "track": "western-continent",
+      "id": "cf-iso-exile",
+      "name": "Third Expedition exile",
+      "t": 747,
+      "tRange": [725, 770],
+      "segment": "centuries",
+      "track": "rakh-iezu",
+      "date": "c. 747 A.S.",
+      "kind": "divergence",
+      "certainty": "inferred",
+      "offset": [-10, 22],
+      "books": ["When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 47, p. 608",
+      "refs": [12],
+      "actors": ["iso-rashi"],
+      "note": "Survivors of a shattered Eastern expedition flee south into the Black Lands, where Iso Rashi builds an undying body-stealing reign."
+    },
+    {
+      "id": "cf-lema-citadel",
+      "name": "Citadel of Storms",
+      "t": 950,
+      "tRange": [920, 980],
+      "segment": "centuries",
+      "track": "rakh-iezu",
+      "date": "c. 950 A.S.",
       "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "Damien arrives to teach sorcery in a Church divided over its use.",
-      "locator": "Black Sun Rising · The priest’s teaching mission",
-      "refs": [
-        1
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 6,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "Jaggonath",
-      "actors": [
-        "damien"
-      ],
-      "narrativeRole": "main"
+      "certainty": "inferred",
+      "offset": [14, -20],
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 44, p. 543",
+      "refs": [9],
+      "actors": ["calesta"],
+      "note": "An Eastern sorceress raises the crystalline Citadel of Storms atop a triple plate junction with daemon Calesta as bound servant."
+    },
+    {
+      "id": "cf-truce-1047",
+      "name": "Forest truce broken",
+      "t": 1047,
+      "segment": "centuries",
+      "track": "hunter-fae",
+      "date": "1047 A.S.",
+      "kind": "battle",
+      "minZoom": 1.45,
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 18, p. 183",
+      "refs": [13],
+      "actors": ["tarrant"],
+      "note": "First recorded breach of the informal Forest truce ends with twenty trespassers’ heads impaled along the treeline."
+    },
+    {
+      "id": "cf-mordreth",
+      "name": "Mordreth Massacre",
+      "t": 1183,
+      "segment": "centuries",
+      "track": "hunter-fae",
+      "date": "1182–1183 A.S.",
+      "kind": "battle",
+      "offset": [-26, -20],
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 18, p. 183",
+      "refs": [13],
+      "actors": ["tarrant"],
+      "note": "Arson at the Forest border provokes the Hunter’s slaughter of Mordreth, cementing centuries of coastal dread."
     },
     {
       "id": "cf-ciani-attack",
-      "name": "Ciani loses her memories",
-      "t": 410,
-      "date": "After Damien meets her",
-      "era": "rakh-blacklands",
-      "track": "western-continent",
+      "name": "Ciani loses memories",
+      "t": 1246.58,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "Oct 1246",
+      "kind": "battle",
+      "minZoom": 1.45,
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 8, p. 80",
+      "refs": [7],
+      "actors": ["ciani", "damien", "senzei"],
+      "note": "Soul-eaters raid Ciani’s Jaggonath shop and strip away her adept memories, sparking the northern quest."
+    },
+    {
+      "id": "cf-jaggonath",
+      "name": "Jaggonath departure",
+      "t": 1246.76,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "5 Oct 1246",
       "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "Senzei tells Damien that Ciani survived the attack. Her missing abilities and memories set the pursuit in motion.",
-      "locator": "Black Sun Rising · The shop explosion",
-      "refs": [
-        1,
-        10
-      ],
-      "segment": "rakh-blacklands",
       "major": true,
-      "readingOrder": 7,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "Shop Blast",
-      "actors": [
-        "damien",
-        "ciani"
-      ],
-      "narrativeRole": "main"
+      "offset": [32, -20],
+      "books": ["Black Sun Rising", "When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 1, p. 26",
+      "refs": [7, 10],
+      "actors": ["damien", "ciani", "senzei"],
+      "note": "Damien Vryce, Ciani, and Senzei depart Jaggonath to recover Ciani’s mind, soon forced into partnership with the Hunter."
     },
     {
-      "id": "cf-inn",
-      "name": "Another attack at the inn",
-      "t": 416,
-      "date": "Near the Forest",
-      "era": "rakh-blacklands",
-      "track": "jahanna-shaitan",
-      "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "The man posing as the Hunter’s servant loses control and feeds on Ciani. Damien and Senzei follow her into the Forest.",
-      "locator": "Black Sun Rising · The travelers’ encounter with Tarrant",
-      "refs": [
-        1
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 8,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "Forest Inn",
-      "actors": [
-        "damien",
-        "ciani",
-        "tarrant"
-      ],
-      "narrativeRole": "main"
+      "id": "cf-morgot-ambush",
+      "name": "Morgot inn ambush",
+      "t": 1246.84,
+      "segment": "trilogy",
+      "track": "hunter-fae",
+      "date": "Oct 1246",
+      "kind": "battle",
+      "minZoom": 1.45,
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 21, p. 191",
+      "refs": [8],
+      "actors": ["tarrant", "damien", "ciani"],
+      "note": "Doubled raiders ambush the party on volcanic Morgot; Tarrant carries Ciani north into Jahanna."
     },
     {
-      "id": "cf-hunters-pact",
-      "name": "The Hunter identifies himself",
-      "t": 422,
-      "date": "At the keep",
-      "era": "rakh-blacklands",
-      "track": "jahanna-shaitan",
+      "id": "cf-keep-reveal",
+      "name": "Hunter’s identity revealed",
+      "t": 1246.92,
+      "segment": "trilogy",
+      "track": "hunter-fae",
+      "date": "Oct 1246",
       "kind": "revelation",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "Gerald Tarrant is both the Hunter and the Church’s founder. He offers help on condition that he joins the pursuit.",
-      "locator": "Black Sun Rising · The Prophet’s offer",
-      "refs": [
-        1,
-        9
-      ],
-      "segment": "rakh-blacklands",
-      "major": true,
-      "readingOrder": 9,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "Hunter’s Keep",
-      "actors": [
-        "tarrant",
-        "damien"
-      ],
-      "narrativeRole": "main"
+      "minZoom": 1.45,
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 25, p. 248",
+      "refs": [8],
+      "actors": ["damien", "tarrant", "amoril"],
+      "note": "Inside Night’s Keep, Damien learns his host is the Prophet turned Hunter and accepts an uneasy alliance."
     },
     {
-      "id": "cf-rakhlands-crossing",
+      "id": "cf-canopy-cross",
       "name": "Crossing the Canopy",
-      "t": 428,
-      "date": "On entering the Rakhlands",
-      "era": "rakh-blacklands",
-      "track": "rakh-eastern",
+      "t": 1246.99,
+      "segment": "trilogy",
+      "track": "rakh-iezu",
+      "date": "Nov 1246",
       "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "The crossing nearly kills Tarrant. Damien lets the Hunter draw strength from his fear.",
-      "locator": "Black Sun Rising · The failing bond with the fae",
-      "refs": [
-        1,
-        10
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 10,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "Canopy",
-      "actors": [
-        "tarrant",
-        "damien"
-      ],
-      "narrativeRole": "main"
+      "minZoom": 1.45,
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 28, p. 292",
+      "refs": [8],
+      "actors": ["damien", "tarrant", "ciani", "senzei"],
+      "note": "Sailing from Sattin, the four brave the nightmare-warping Canopy to enter the River Achron gorge."
     },
     {
       "id": "cf-senzei",
-      "name": "Calesta’s traps",
-      "t": 434,
-      "date": "In the Rakhlands",
-      "era": "rakh-blacklands",
-      "track": "fae-iezu-track",
+      "name": "Senzei steals Fire",
+      "t": 1247.06,
+      "segment": "trilogy",
+      "track": "rakh-iezu",
+      "date": "Dec 1246",
       "kind": "death",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "Calesta exploits Senzei’s desire to become an Adept and traps Tarrant with an image of his murdered wife.",
-      "locator": "Black Sun Rising · The image of Almea",
-      "refs": [
-        1
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 11,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "Calesta’s Trap",
-      "actors": [
-        "tarrant",
-        "calesta",
-        "senzei"
-      ],
-      "narrativeRole": "main"
+      "offset": [-4, -22],
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 34, p. 386",
+      "refs": [9],
+      "actors": ["senzei", "calesta"],
+      "note": "Behind the Canopy, Senzei steals the Church’s crystal vial of Solar Fire and burns alive seeking adept sight."
     },
     {
-      "id": "cf-house-of-storms",
-      "name": "The Keeper falls",
-      "t": 440,
-      "date": "After Tarrant’s capture",
-      "era": "rakh-blacklands",
-      "track": "rakh-eastern",
-      "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "Damien frees Tarrant. An earthquake undoes the Keeper’s defenses, and daylight threatens the Hunter during their escape.",
-      "locator": "Black Sun Rising · The fault beneath the stronghold",
-      "refs": [
-        1
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 12,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "Keeper Falls",
-      "actors": [
-        "damien",
-        "tarrant"
-      ],
-      "narrativeRole": "main"
+      "id": "cf-dawn-walk",
+      "name": "Lema quake & dawn walk",
+      "t": 1247.18,
+      "segment": "trilogy",
+      "track": "hunter-fae",
+      "date": "Feb 1247",
+      "kind": "revelation",
+      "major": true,
+      "offset": [0, -22],
+      "books": ["Black Sun Rising"],
+      "locator": "Black Sun Rising, Ch. 44–45, pp. 543–565",
+      "refs": [9],
+      "actors": ["tarrant", "damien", "ciani"],
+      "note": "Tarrant breaks Lema’s tectonic wards and walks into morning sunlight to save Damien and restore Ciani’s memories."
     },
     {
-      "id": "cf-invitation",
-      "name": "An invitation east",
-      "t": 446,
-      "date": "Back at the village",
-      "era": "rakh-blacklands",
-      "track": "rakh-eastern",
+      "id": "cf-sattin-report",
+      "name": "Sattin report",
+      "t": 1247.34,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "5 Mar 1247",
       "kind": "milestone",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "Ciani stays with the Rakh. Tarrant reappears alive and Damien asks him to cross the ocean.",
-      "locator": "Black Sun Rising · Ciani’s decision",
-      "refs": [
-        1
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 13,
-      "readingSegment": "1991 · Black Sun Rising",
-      "axisLabel": "Voyage East",
-      "actors": [
-        "damien",
-        "tarrant",
-        "ciani"
-      ],
-      "narrativeRole": "main"
+      "offset": [4, 20],
+      "books": ["When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 1, p. 26",
+      "refs": [10],
+      "actors": ["damien", "hesseth"],
+      "note": "Damien signs his report to Patriarch Jaxom IV in Sattin before travelling east to Faraday to sail across Novatlantis."
     },
     {
       "id": "cf-golden-glory",
-      "name": "Landfall in the east",
-      "t": 453,
-      "date": "After the ocean crossing",
-      "era": "rakh-blacklands",
-      "track": "rakh-eastern",
+      "name": "Golden Glory reaches Mercia",
+      "t": 1247.52,
+      "segment": "trilogy",
+      "track": "rakh-iezu",
+      "date": "Mid 1247",
       "kind": "milestone",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "Damien, Hesseth and Tarrant encounter a society that appears to have tamed the influence of the fae.",
-      "locator": "When True Night Falls · The eastern shore",
-      "refs": [
-        0,
-        10
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 15,
-      "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "Eastern Shore",
-      "actors": [
-        "damien",
-        "tarrant",
-        "hesseth"
-      ],
-      "narrativeRole": "main"
+      "minZoom": 1.45,
+      "books": ["When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 2–6, pp. 44–102",
+      "refs": [10],
+      "actors": ["damien", "tarrant", "hesseth"],
+      "note": "After five midmonths crossing the volcanic ocean, Captain Lio Rozca steers through the Eastern Gate into Mercia."
     },
     {
-      "id": "cf-mercia-matria",
-      "name": "The Matria’s disguise",
-      "t": 459,
-      "date": "During the inquiry",
-      "era": "rakh-blacklands",
-      "track": "rakh-eastern",
+      "id": "cf-matria-disguise",
+      "name": "Matria’s secret blood",
+      "t": 1247.66,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "Late 1247",
       "kind": "revelation",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "Tidal fae conceals the Rakh identity of the Matria and her circle. The trail leads south.",
-      "locator": "When True Night Falls · The eastern Church",
-      "refs": [
-        0,
-        10
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 16,
-      "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "Matria",
-      "actors": [
-        "damien",
-        "tarrant",
-        "hesseth"
-      ],
-      "narrativeRole": "main"
+      "minZoom": 1.45,
+      "books": ["When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 12, p. 170",
+      "refs": [10],
+      "actors": ["damien", "matria", "toshida"],
+      "note": "Eastern Matrias conceal rakhene tidal ancestry; Damien and Hesseth flee Mercia southward ahead of pursuit."
     },
     {
-      "id": "cf-blacklands-march",
+      "id": "cf-jenseny-rescued",
       "name": "Jenseny rescued",
-      "t": 465,
-      "date": "On the southern journey",
-      "era": "rakh-blacklands",
-      "track": "rakh-eastern",
+      "t": 1247.76,
+      "segment": "trilogy",
+      "track": "rakh-iezu",
+      "date": "Late 1247",
       "kind": "milestone",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "A child who escaped after her father was replaced joins the travelers. Her ability to work tidal fae matters to the Prince.",
-      "locator": "When True Night Falls · The missing girl",
-      "refs": [
-        0,
-        10,
-        11
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 17,
-      "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "Jenseny",
-      "actors": [
-        "damien",
-        "tarrant",
-        "jenseny",
-        "hesseth"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "cf-offer",
-      "name": "The Prince’s bargain",
-      "t": 471,
-      "date": "While the party is divided",
-      "era": "rakh-blacklands",
-      "track": "fae-iezu-track",
-      "kind": "milestone",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "The Prince offers immortality if Tarrant will lead his companions into a trap.",
-      "locator": "When True Night Falls · The offer to Tarrant",
-      "refs": [
-        0,
-        10
-      ],
-      "segment": "rakh-blacklands",
-      "certainty": "inferred",
-      "readingOrder": 18,
-      "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "Prince’s Offer",
-      "actors": [
-        "tarrant",
-        "calesta"
-      ],
-      "narrativeRole": "main"
+      "minZoom": 1.45,
+      "books": ["When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 27, p. 336",
+      "refs": [11],
+      "actors": ["damien", "tarrant", "hesseth", "jenseny"],
+      "note": "In the Valley of Mists, Tarrant strikes the Terata ritual to free Damien, Hesseth, and tidal-sensitive Jenseny."
     },
     {
       "id": "cf-hesseth",
-      "name": "Hesseth’s sacrifice",
-      "t": 477,
-      "date": "After the white trees",
-      "era": "rakh-blacklands",
-      "track": "rakh-eastern",
+      "name": "Hesseth falls",
+      "t": 1247.92,
+      "segment": "trilogy",
+      "track": "rakh-iezu",
+      "date": "Early 1248",
       "kind": "death",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "Hesseth gives her life to save Jenseny. Tarrant rejoins the survivors at nightfall.",
-      "locator": "When True Night Falls · Flight from the pursuing beasts",
-      "refs": [
-        0,
-        10
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 19,
-      "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "White Trees",
-      "actors": [
-        "hesseth",
-        "jenseny",
-        "damien"
-      ],
-      "narrativeRole": "main"
+      "offset": [0, -22],
+      "books": ["When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 39, p. 540",
+      "refs": [11],
+      "actors": ["hesseth", "damien", "jenseny"],
+      "note": "Western rakh guide Hesseth sa-Restrath dies defending Jenseny at the Blacklands chasm while Damien prays over her."
     },
     {
-      "id": "cf-transfer",
-      "name": "The Prince changes bodies",
-      "t": 483,
-      "date": "At the crystal palace",
-      "era": "rakh-blacklands",
-      "track": "fae-iezu-track",
-      "kind": "milestone",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "Damien’s attack fails when the Prince transfers into his Rakh captain. Jenseny obtains the hidden knife.",
-      "locator": "When True Night Falls · Damien attacks the Prince",
-      "refs": [
-        0,
-        10
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 20,
-      "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "Crystal Palace",
-      "actors": [
-        "damien",
-        "jenseny"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "cf-crystal-palace",
-      "name": "Jenseny binds the Prince",
-      "t": 489,
-      "date": "During the next transfer",
-      "era": "rakh-blacklands",
-      "track": "rakh-eastern",
-      "kind": "death",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "Jenseny binds the Prince to herself as he enters her body. Her death prevents him from escaping again.",
-      "locator": "When True Night Falls · The proposed new host",
-      "refs": [
-        0,
-        10
-      ],
-      "segment": "rakh-blacklands",
+      "id": "cf-jenseny",
+      "name": "Jenseny’s sacrifice",
+      "t": 1248.36,
+      "segment": "trilogy",
+      "track": "rakh-iezu",
+      "date": "Mid 1248",
+      "kind": "apocalypse",
       "major": true,
-      "readingOrder": 21,
-      "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "Prince Bound",
-      "actors": [
-        "jenseny",
-        "damien",
-        "tarrant"
-      ],
-      "narrativeRole": "main"
+      "offset": [0, 22],
+      "books": ["When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 47, p. 607",
+      "refs": [12],
+      "actors": ["jenseny", "iso-rashi", "katassah"],
+      "note": "Jenseny Kierstaad channels tidal Light in voluntary death, incinerating Iso Rashi inside Katassah’s body."
     },
     {
-      "id": "cf-oath",
-      "name": "A purge averted",
-      "t": 496,
-      "date": "After returning north",
-      "era": "rakh-blacklands",
-      "track": "fae-iezu-track",
-      "kind": "milestone",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "Tarrant shares a vision of the Church’s possible fall. Preventing the slaughter costs him his standing with the Unnamed.",
-      "locator": "When True Night Falls · The warning to the new leader",
-      "refs": [
-        0
-      ],
-      "segment": "rakh-blacklands",
-      "readingOrder": 22,
-      "readingSegment": "1993 · When True Night Falls",
-      "axisLabel": "Purge Averted",
-      "actors": [
-        "tarrant",
-        "damien"
-      ],
-      "narrativeRole": "main"
+      "id": "cf-divining",
+      "name": "Divining breaks pact",
+      "t": 1248.62,
+      "segment": "trilogy",
+      "track": "hunter-fae",
+      "date": "Late 1248",
+      "kind": "divergence",
+      "major": true,
+      "offset": [-12, 22],
+      "books": ["When True Night Falls"],
+      "locator": "When True Night Falls, Ch. 49, p. 631",
+      "refs": [12],
+      "actors": ["tarrant", "toshida", "damien"],
+      "note": "Mercia burns its Matria and elevates Andir Toshida; Tarrant’s merciful Divining ruptures his nine-century compact with the Unnamed."
     },
     {
-      "id": "cf-southern-voyage",
-      "name": "Back in Jaggonath",
-      "t": 505,
-      "date": "After the eastern journey",
-      "era": "shaitan-reshaping",
-      "track": "western-continent",
-      "kind": "milestone",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Damien and Gerald agree to work together against Calesta.",
-      "locator": "Crown of Shadows · The renewed alliance",
-      "refs": [
-        3,
-        14
-      ],
-      "segment": "shaitan-reshaping",
-      "readingOrder": 24,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Jaggonath",
-      "actors": [
-        "damien",
-        "tarrant",
-        "calesta"
-      ],
-      "narrativeRole": "main"
+      "id": "cf-merentha-massacre",
+      "name": "Eighth Merentha purge",
+      "t": 1248.86,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "Late 1248",
+      "kind": "battle",
+      "offset": [-10, -22],
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Prologue & Ch. 2, pp. 14, 40",
+      "refs": [13],
+      "actors": ["andrys", "tarrant"],
+      "note": "While Damien sails west, Gerald’s eighth family purge wipes out Merentha; lone survivor Andrys rides five days to Jaggonath."
     },
     {
-      "id": "cf-jaggonath-siege",
-      "name": "The Patriarch’s gift",
-      "t": 513,
-      "date": "Back in the west",
-      "era": "shaitan-reshaping",
-      "track": "western-continent",
-      "kind": "revelation",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Damien discovers the Patriarch’s suppressed power. Gerald brings it to the Patriarch’s attention.",
-      "locator": "Crown of Shadows · The concealed Adept",
-      "refs": [
-        0,
-        3
-      ],
-      "segment": "shaitan-reshaping",
-      "readingOrder": 25,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Patriarch",
-      "actors": [
-        "damien",
-        "tarrant",
-        "patriarch"
-      ],
-      "narrativeRole": "main"
+      "id": "cf-faraday-tsunami",
+      "name": "Faraday tsunami landfall",
+      "t": 1249.02,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "Early 1249",
+      "kind": "battle",
+      "minZoom": 1.45,
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 1, p. 37",
+      "refs": [13],
+      "actors": ["damien", "tarrant"],
+      "note": "After eleven months at sea aboard God’s Mercy, Damien and Tarrant reach Faraday battered by a Calesta-masked tsunami."
     },
     {
       "id": "cf-unnamed-judgment",
-      "name": "The Unnamed takes Gerald",
-      "t": 523,
-      "date": "After the disclosure",
-      "era": "shaitan-reshaping",
-      "track": "jahanna-shaitan",
-      "kind": "milestone",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Already in danger after averting the purge, Gerald is dragged to Hell.",
-      "locator": "Crown of Shadows · Gerald’s punishment",
-      "refs": [
-        3
-      ],
-      "segment": "shaitan-reshaping",
-      "readingOrder": 26,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Dragged to Hell",
-      "actors": [
-        "tarrant"
-      ],
-      "narrativeRole": "main"
+      "name": "Unnamed claims Tarrant",
+      "t": 1249.14,
+      "segment": "trilogy",
+      "track": "hunter-fae",
+      "date": "Early 1249",
+      "kind": "battle",
+      "minZoom": 1.45,
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 15–19, pp. 158–194",
+      "refs": [13],
+      "actors": ["tarrant", "jaxom"],
+      "note": "After exposing Patriarch Jaxom IV’s latent gift, Tarrant is dragged down into Hell by the Unnamed."
     },
     {
       "id": "cf-hell-bargain",
-      "name": "A thirty-one-day reprieve",
-      "t": 533,
-      "date": "Day of the bargain",
-      "era": "shaitan-reshaping",
-      "track": "jahanna-shaitan",
-      "kind": "milestone",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Damien secures Gerald’s release. In thirty-one days the pact sustaining his immortal life will end.",
-      "locator": "Crown of Shadows · Damien and Karril · the Unnamed",
-      "refs": [
-        3
-      ],
-      "segment": "shaitan-reshaping",
-      "major": true,
-      "readingOrder": 27,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "31-Day Bargain",
-      "actors": [
-        "damien",
-        "tarrant"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "cf-andrys-hunt",
-      "name": "Andrys joins the campaign",
-      "t": 543,
-      "date": "Meanwhile in the west",
-      "era": "shaitan-reshaping",
-      "track": "western-continent",
-      "kind": "milestone",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "The surviving descendant joins the campaign against the Hunter. This pursuit overlaps Damien’s mission.",
-      "locator": "Crown of Shadows · The Patriarch’s expedition",
-      "refs": [
-        0,
-        3
-      ],
-      "segment": "shaitan-reshaping",
-      "certainty": "inferred",
-      "readingOrder": 28,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "West Pursuit",
-      "actors": [
-        "andrys",
-        "patriarch"
-      ],
-      "narrativeRole": "main"
+      "name": "One-longmonth reprieve",
+      "t": 1249.26,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "Early 1249",
+      "kind": "revelation",
+      "offset": [44, 20],
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 19, pp. 195, 216",
+      "refs": [13],
+      "actors": ["damien", "karril", "tarrant"],
+      "note": "Guided by Karril into the abyss, Damien confronts the Unnamed and wins Tarrant one longmonth (thirty-one days) of reprieve."
     },
     {
       "id": "cf-renunciation",
-      "name": "Damien gives up the priesthood",
-      "t": 552,
-      "date": "Before the mountain",
-      "era": "shaitan-reshaping",
-      "track": "western-continent",
-      "kind": "milestone",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "After repeated challenges to his faith Damien chooses to leave the priesthood.",
-      "locator": "Crown of Shadows · The break with the Church",
-      "refs": [
-        3
-      ],
-      "segment": "shaitan-reshaping",
-      "certainty": "inferred",
-      "readingOrder": 29,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Vows Left",
-      "actors": [
-        "damien"
-      ],
-      "narrativeRole": "main"
+      "name": "Damien leaves priesthood",
+      "t": 1249.39,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "1249 A.S.",
+      "kind": "divergence",
+      "minZoom": 1.45,
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 25, p. 259",
+      "refs": [14],
+      "actors": ["damien", "tarrant"],
+      "note": "Damien casts off Church office to ride north via Seth and Gastine Pass beside Tarrant."
     },
     {
       "id": "cf-mount-shaitan",
-      "name": "Gerald confronts Calesta",
-      "t": 562,
-      "date": "During the reprieve",
-      "era": "shaitan-reshaping",
-      "track": "jahanna-shaitan",
-      "kind": "milestone",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Gerald confronts the Iezu of sadism with an act of self-sacrifice. Calesta cannot survive the opposing emotion.",
-      "locator": "Crown of Shadows · Mount Shaitan · the sacrifice",
-      "refs": [
-        0,
-        3
-      ],
-      "segment": "shaitan-reshaping",
+      "name": "Shaitan self-sacrifice",
+      "t": 1249.55,
+      "segment": "trilogy",
+      "track": "hunter-fae",
+      "date": "Mid 1249",
+      "kind": "convergence",
       "major": true,
-      "readingOrder": 30,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Mount Shaitan",
-      "actors": [
-        "tarrant",
-        "calesta",
-        "damien"
-      ],
-      "narrativeRole": "main"
+      "offset": [0, -22],
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 36–38, pp. 361–422",
+      "refs": [14],
+      "actors": ["tarrant", "damien", "calesta", "mother"],
+      "note": "Tarrant binds and kills Calesta via self-sacrifice; the Mother of the Iezu resurrects him mortal and Damien heals his heart."
     },
     {
-      "id": "cf-riven-born",
-      "name": "Riven Forrest born",
-      "t": 570,
-      "date": "After Calesta falls",
-      "era": "shaitan-reshaping",
-      "track": "fae-iezu-track",
-      "kind": "birth",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Mother separates the part of Gerald that fed on pain and fear into a new Iezu. Gerald returns to human life.",
-      "locator": "Crown of Shadows · Mother and the Hunter",
-      "refs": [
-        3
-      ],
-      "segment": "shaitan-reshaping",
-      "readingOrder": 31,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Riven Born",
-      "actors": [
-        "tarrant",
-        "riven"
-      ],
-      "narrativeRole": "main"
+      "id": "cf-amoril-slain",
+      "name": "Amoril slain at Keep",
+      "t": 1249.64,
+      "segment": "trilogy",
+      "track": "hunter-fae",
+      "date": "Mid 1249",
+      "kind": "death",
+      "minZoom": 1.45,
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 39, p. 440",
+      "refs": [14],
+      "actors": ["andrys", "narilka", "amoril"],
+      "note": "As Jahanna loses its master, Narilka and Andrys defeat Amoril atop Black Keep’s parapet."
     },
     {
-      "id": "cf-library",
-      "name": "Andrys confronts Gerald",
-      "t": 578,
-      "date": "Back in the Forest",
-      "era": "shaitan-reshaping",
-      "track": "jahanna-shaitan",
+      "id": "cf-staged-death",
+      "name": "Staged Hunter beheading",
+      "t": 1249.7,
+      "segment": "trilogy",
+      "track": "hunter-fae",
+      "date": "Mid 1249",
       "kind": "revelation",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Andrys finds Gerald and Damien recovering the Hunter’s notes. Damien leaves before the apparent killing.",
-      "locator": "Crown of Shadows · The library and the severed head",
-      "refs": [
-        3
-      ],
-      "segment": "shaitan-reshaping",
-      "readingOrder": 32,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Forest Library",
-      "actors": [
-        "andrys",
-        "tarrant",
-        "damien"
-      ],
-      "narrativeRole": "main"
+      "minZoom": 1.45,
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 40, p. 443",
+      "refs": [14],
+      "actors": ["tarrant", "andrys", "damien"],
+      "note": "In the underground library, mortal Tarrant stages his own death with Andrys, surrendering the Hunter’s name forever."
     },
     {
       "id": "cf-jaxom-reshaping",
-      "name": "The Patriarch’s sacrifice",
-      "t": 585,
-      "date": "Before the final encounter",
-      "era": "shaitan-reshaping",
-      "track": "fae-iezu-track",
-      "kind": "death",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "The Patriarch gives his life to make lasting the new risk that accompanies Working.",
-      "locator": "Crown of Shadows · The change in the fae",
-      "refs": [
-        3
-      ],
-      "segment": "shaitan-reshaping",
+      "name": "Jaxom’s Lethe offering",
+      "t": 1249.8,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "1249 A.S.",
+      "kind": "apocalypse",
       "major": true,
-      "readingOrder": 33,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Fae Reshaped",
-      "actors": [
-        "patriarch"
-      ],
-      "narrativeRole": "main"
+      "offset": [-16, -22],
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 41–42, pp. 458–465",
+      "refs": [15],
+      "actors": ["jaxom"],
+      "note": "After Black Keep falls at solar noon, Patriarch Jaxom IV yields his life in the River Lethe, confirming Self-Sacrifice as Erna’s Pattern."
     },
     {
-      "id": "cf-stranger",
-      "name": "A stranger’s suggestion",
-      "t": 595,
-      "date": "Closing encounter",
-      "era": "shaitan-reshaping",
-      "track": "western-continent",
-      "kind": "revelation",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "The stranger describes in the third person how relinquishing a former identity could make a death convincing. Friedman identifies the speaker as Gerald in an archived answer. She leaves open what sort of man he will become.",
-      "locator": "Crown of Shadows · The young man and Damien",
-      "refs": [
-        3,
-        4
-      ],
-      "segment": "shaitan-reshaping",
-      "certainty": "disputed",
-      "readingOrder": 34,
-      "readingSegment": "1995 · Crown of Shadows",
-      "axisLabel": "Closing Hint",
-      "actors": [
-        "damien",
-        "tarrant"
-      ],
-      "narrativeRole": "epilogue"
+      "id": "cf-merentha-wedding",
+      "name": "Merentha wedding",
+      "t": 1249.9,
+      "segment": "trilogy",
+      "track": "colony-church",
+      "date": "Late 1249",
+      "kind": "milestone",
+      "minZoom": 1.45,
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 43, p. 473",
+      "refs": [15],
+      "actors": ["andrys", "narilka", "karril", "saris"],
+      "note": "Andrys Tarrant and Narilka Lessing wed at Merentha with Iezu Karril and Saris in attendance."
+    },
+    {
+      "id": "cf-riven-born",
+      "name": "Riven & Black Ridge",
+      "t": 1250,
+      "segment": "trilogy",
+      "track": "rakh-iezu",
+      "date": "Late 1249",
+      "kind": "milestone",
+      "offset": [-16, 20],
+      "books": ["Crown of Shadows"],
+      "locator": "Crown of Shadows, Ch. 44–45, pp. 480–490",
+      "refs": [15],
+      "actors": ["riven", "tarrant", "damien"],
+      "note": "Riven Forrest emerges from the Hunter’s spark while nameless mortal Tarrant parts from Damien above the burning Forest."
     }
   ],
   "links": [
     {
-      "from": "cf-night-attacks",
-      "to": "cf-casca-nightborn",
+      "from": "cf-casca-sacrifice",
+      "to": "cf-merentha-sacrifice",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "First Sacrifice",
-      "shortLabel": "First Sacrifice",
-      "books": [
-        "Nightborn: Coldfire Rising"
-      ],
-      "note": "The settlers’ fears prompt Casca’s response.",
-      "locator": "Nightborn: Coldfire Rising · Ian Casca’s response to the crisis · also When True Night Falls, prologue",
-      "refs": [
-        6,
-        9,
-        11
-      ]
-    },
-    {
-      "from": "cf-church-founding",
-      "to": "cf-hunters-pact",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "One founder",
-      "shortLabel": "One founder",
-      "books": [
-        "Black Sun Rising"
-      ],
-      "note": "Damien discovers that the Prophet and the Hunter are the same man.",
-      "locator": "Black Sun Rising · The Prophet’s offer",
-      "refs": [
-        1,
-        11
-      ]
+      "label": "Pattern of Sacrifice",
+      "channel": "inline",
+      "locator": "Nightborn, Ch. 17; Black Sun Rising, Prologue",
+      "refs": [2, 6],
+      "note": "Casca’s destruction of the landing module locks Erna into answering sacrifice, enabling Tarrant’s dark compact."
     },
     {
       "from": "cf-merentha-sacrifice",
-      "to": "cf-merentha-massacre",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "An heir spared",
-      "shortLabel": "An heir spared",
-      "books": [
-        "Black Sun Rising",
-        "Crown of Shadows"
-      ],
-      "note": "Andrys descends from the child spared in the earlier generation.",
-      "locator": "Crown of Shadows · Andrys’s family history · Merentha",
-      "refs": [
-        0,
-        10
-      ]
-    },
-    {
-      "from": "cf-invitation",
-      "to": "cf-golden-glory",
+      "to": "cf-dominion-amoril",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Eastward",
-      "shortLabel": "Eastward",
-      "books": [
-        "Black Sun Rising",
-        "When True Night Falls"
-      ],
-      "note": "Ciani stays behind as the travelers turn east.",
-      "locator": "When True Night Falls · The eastern shore",
-      "refs": [
-        0,
-        1
-      ]
+      "label": "Forest claim",
+      "channel": "inline",
+      "locator": "Dominion, p. 246",
+      "refs": [5],
+      "note": "Centuries after his Merentha pact, Tarrant channels his undeath to claim Dominion over Jahanna."
     },
     {
-      "from": "cf-transfer",
-      "to": "cf-crystal-palace",
+      "from": "cf-rakhi-41",
+      "to": "cf-lema-citadel",
       "kind": "causal",
-      "certainty": "canonical",
-      "label": "Last host",
-      "shortLabel": "Last host",
-      "books": [
-        "When True Night Falls"
-      ],
-      "note": "Jenseny uses the next transfer to prevent another escape.",
-      "locator": "When True Night Falls · The proposed new host",
-      "refs": [
-        0
-      ]
+      "label": "rakh era",
+      "channel": "inline",
+      "curve": 108,
+      "locator": "Black Sun Rising, Ch. 12 & 44",
+      "refs": [7, 9],
+      "note": "Rakhi’s 41 A.S. declaration catalyzes fae-driven rakh evolution across the centuries before Lema."
     },
     {
-      "from": "cf-unnamed-judgment",
+      "from": "cf-iso-exile",
+      "to": "cf-jenseny",
+      "kind": "causal",
+      "label": "reign ends",
+      "channel": "inline",
+      "curve": -132,
+      "locator": "When True Night Falls, Ch. 47",
+      "refs": [12],
+      "note": "Iso Rashi’s five-century body-stealing dominion finally ends in Jenseny’s voluntary tidal fire."
+    },
+    {
+      "from": "cf-divining",
       "to": "cf-hell-bargain",
       "kind": "world-hop",
-      "certainty": "canonical",
-      "label": "Into Hell",
-      "shortLabel": "Into Hell",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Damien seeks Karril’s help to reach the Unnamed.",
-      "locator": "Crown of Shadows · Damien and Karril · the Unnamed",
-      "refs": [
-        3
-      ]
+      "label": "Descent to Hell",
+      "channel": "inline",
+      "curve": -54,
+      "locator": "When True Night Falls, Ch. 49; Crown of Shadows, Ch. 19",
+      "refs": [12, 13],
+      "note": "Breaking his compact in Mercia exposes Tarrant to the Unnamed, forcing Damien’s descent with Karril."
+    },
+    {
+      "from": "cf-divining",
+      "to": "cf-mount-shaitan",
+      "kind": "causal",
+      "label": "pact broken",
+      "channel": "inline",
+      "locator": "Crown of Shadows, Ch. 36",
+      "refs": [12, 14],
+      "note": "Voiding the Unnamed’s protection drives Tarrant to his final reckoning with Calesta on Mount Shaitan."
+    },
+    {
+      "from": "cf-jenseny",
+      "to": "cf-mount-shaitan",
+      "kind": "foreshadow",
+      "label": "self-sacrifice",
+      "channel": "inline",
+      "locator": "When True Night Falls, Ch. 47; Crown of Shadows, Ch. 36",
+      "refs": [12, 14],
+      "note": "Jenseny’s voluntary death proves self-sacrifice can shatter parasitic sorcery, prefiguring Shaitan."
     },
     {
       "from": "cf-mount-shaitan",
-      "to": "cf-riven-born",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "A new Iezu",
-      "shortLabel": "A new Iezu",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "Mother separates the Hunter from Gerald after his sacrifice.",
-      "locator": "Crown of Shadows · Mother and the Hunter",
-      "refs": [
-        3
-      ]
-    },
-    {
-      "from": "cf-library",
-      "to": "cf-stranger",
-      "kind": "foreshadow",
-      "certainty": "inferred",
-      "label": "A death questioned",
-      "shortLabel": "A death questioned",
-      "books": [
-        "Crown of Shadows"
-      ],
-      "note": "The closing suggestion makes the evidence of the library scene less conclusive.",
-      "locator": "Crown of Shadows · The young man and Damien",
-      "refs": [
-        3
-      ]
+      "to": "cf-jaxom-reshaping",
+      "kind": "causal",
+      "label": "New Pattern",
+      "channel": "top",
+      "locator": "Crown of Shadows, Ch. 42",
+      "refs": [14, 15],
+      "note": "Tarrant’s Shaitan offering silences old coercive magic; Jaxom IV’s Lethe sacrifice seals the new Pattern."
     }
-  ],
-  "chronology": {
-    "basis": "The colony and the revised Dominion precede the original trilogy in story time. Friedman’s supplementary History of Erna dates the Church to 305 AS and Jahanna to 613 AS. Scenes labelled as background come from those notes.",
-    "uncertainty": "The trilogy opens its first two books with returns to different centuries. The main journeys use relative dates rather than speculative calendar months. The deadline in the last book starts with the bargain in Hell.",
-    "refs": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      3
-    ],
-    "travel": "The prologue to When True Night Falls revisits the colony’s sacrifice. During the eastern campaign the Prince changes bodies, then the last book separates the mortal Tarrant from the new Iezu."
-  },
-  "dynamic": {
-    "defaultProjection": "story",
-    "projections": [
-      "story",
-      "reading"
-    ],
-    "timeUnit": "After the Sacrifice (AS)",
-    "playheadLabel": "Era / AS",
-    "bookOrder": [
-      "Black Sun Rising",
-      "When True Night Falls",
-      "Crown of Shadows",
-      "Dominion",
-      "Nightborn: Coldfire Rising"
-    ],
-    "actors": [
-      {
-        "id": "tarrant",
-        "label": "Gerald Tarrant / The Hunter",
-        "color": "#286d8a",
-        "kind": "character"
-      },
-      {
-        "id": "damien",
-        "label": "Damien Vryce",
-        "color": "#9c3543",
-        "kind": "character"
-      },
-      {
-        "id": "calesta",
-        "label": "Calesta",
-        "color": "#6b242c",
-        "kind": "character"
-      },
-      {
-        "id": "jenseny",
-        "label": "Jenseny",
-        "color": "#2b7a57",
-        "kind": "character"
-      },
-      {
-        "id": "andrys",
-        "label": "Andrys Tarrant",
-        "color": "#7a5428",
-        "kind": "character"
-      },
-      {
-        "id": "ciani",
-        "label": "Ciani",
-        "color": "#8a4b76",
-        "kind": "character"
-      },
-      {
-        "id": "hesseth",
-        "label": "Hesseth",
-        "color": "#4a7a5c",
-        "kind": "character"
-      },
-      {
-        "id": "casca",
-        "label": "Ian Casca & Colonists",
-        "color": "#b57d18",
-        "kind": "group"
-      },
-      {
-        "id": "patriarch",
-        "label": "The Patriarch",
-        "color": "#5f4b8b",
-        "kind": "character"
-      },
-      {
-        "id": "faith",
-        "label": "Faith",
-        "color": "#8a4a1f",
-        "kind": "character"
-      },
-      {
-        "id": "senzei",
-        "label": "Senzei Reese",
-        "color": "#215993",
-        "kind": "character"
-      },
-      {
-        "id": "riven",
-        "label": "Riven Forrest",
-        "color": "#6d3c82",
-        "kind": "character"
-      }
-    ],
-    "presets": [
-      {
-        "id": "trilogy-campaign",
-        "label": "Original trilogy campaign (books I–III)",
-        "note": "Zooms onto Damien and Tarrant’s continuous campaign from Jaggonath through the Eastern Continent to Mount Shaitan.",
-        "projection": "story",
-        "books": [
-          "Black Sun Rising",
-          "When True Night Falls",
-          "Crown of Shadows"
-        ],
-        "domain": [
-          400,
-          600
-        ],
-        "fitAxes": true
-      },
-      {
-        "id": "thirty-one-day-reprieve",
-        "label": "31-Day Reprieve & Fae Reshaping (CoS)",
-        "note": "Focuses on Gerald’s thirty-one-day bargain with the Unnamed, Calesta’s fall, and the reshaping of Erna’s fae.",
-        "projection": "story",
-        "books": [
-          "Crown of Shadows"
-        ],
-        "domain": [
-          500,
-          600
-        ],
-        "fitAxes": true
-      },
-      {
-        "id": "first-colony",
-        "label": "First colony & Casca’s sacrifice (Nightborn)",
-        "note": "Isolates the seedship awakening, landing on Erna, and the First Sacrifice that anchors the AS calendar.",
-        "projection": "story",
-        "books": [
-          "Nightborn: Coldfire Rising"
-        ],
-        "domain": [
-          0,
-          100
-        ],
-        "fitAxes": true
-      },
-      {
-        "id": "master-of-jahanna",
-        "label": "Master of Jahanna (Dominion · 613 AS)",
-        "note": "Traces Tarrant’s and Faith’s counter-journeys in the Forest of Jahanna in 613 AS.",
-        "projection": "story",
-        "books": [
-          "Dominion"
-        ],
-        "domain": [
-          200,
-          265
-        ],
-        "fitAxes": true
-      },
-      {
-        "id": "publication-order",
-        "label": "Publication Reading Order (1991 → 2023)",
-        "note": "Orders the five works as readers encountered them: the original trilogy (1991–1995), Dominion (2012), and Nightborn (2023).",
-        "projection": "reading"
-      }
-    ]
-  }
+  ]
 }
