@@ -83,10 +83,21 @@ def check(browser, source, width):
         expect(get("#openVisualStudies")).to_have_count(0)
         library = page.evaluate("""() => _MR.libraryEntries().map(e => ({
             id: e.id, title: e.title, author: e.authorGroup, genre: e.genre,
-            year: e.year, kinds: [...e.kinds], sheets: (e.sheets || []).length
+            year: e.year, cert: e.cert, certRank: e.certRank,
+            kinds: [...e.kinds], sheets: (e.sheets || []).length
         }))""")
         expect(entries).to_have_count(48)
         assert not any(k in {"figure", "study"} for e in library for k in e["kinds"]), "retired kinds must not appear"
+        # Default landing page sorts by certification highest-first with visible full-text seal badges.
+        full_text_count = sum(1 for e in library if e["cert"] == "full-text")
+        assert full_text_count >= 7, full_text_count
+        expect(get("#sortBy")).to_have_value("certification")
+        expect(get("#corpusStats")).to_contain_text(f"{full_text_count} full-text certified")
+        first_certs = entries.evaluate_all("els => els.map(e => e.dataset.cert)")
+        assert first_certs[:full_text_count] == ["full-text"] * full_text_count, first_certs[:full_text_count + 3]
+        expect(get("#shelves .cert-badge.cert-full-text")).to_have_count(full_text_count)
+        expect(get("#shelves .cert-badge.cert-full-text").first).to_be_visible()
+        expect(get("#shelves .cert-badge.cert-full-text").first).to_contain_text("Full-text")
         if site:
             page.wait_for_load_state("networkidle")
             plates = [p for p in fetched if p.startswith("/thumbs/")]
@@ -139,7 +150,31 @@ def check(browser, source, width):
         get("#catalogReset").click()
         assert fragment() == ""
 
-        # Grouping by Author, Era (with earliest BCE sort), Genre, and dense List view + short deep links.
+        # Grouping by Certification, Author, Era (with earliest BCE sort), Genre, and filtering by cert + short deep links.
+        get("#groupBy").select_option("certification")
+        assert fragment() == "/by/certification"
+        expect(get(".shelf-head h2").first).to_have_text("Full-text certified")
+        expect(get("#jumpBar button").first).to_contain_text("Full-text")
+        expect(get(".shelf-head").first).to_have_css("position", "sticky")
+        fits()
+        visit("#/by/certification")
+        expect(get("#groupBy")).to_have_value("certification")
+        expect(get(".shelf-head h2").first).to_have_text("Full-text certified")
+        fits()
+
+        get("#groupBy").select_option("none")
+        get("#certFilter").select_option("full-text")
+        assert fragment() == "/cert/full-text"
+        expect(entries).to_have_count(full_text_count)
+        expect(get("#shelves .cert-badge.cert-full-text")).to_have_count(full_text_count)
+        fits()
+        visit("#/cert/full-text")
+        expect(get("#certFilter")).to_have_value("full-text")
+        expect(entries).to_have_count(full_text_count)
+        fits()
+        get("#catalogReset").click()
+        assert fragment() == ""
+
         get("#groupBy").select_option("author")
         assert fragment() == "/by/author"
         expect(get("#jumpBar button").first).to_have_text("A")
@@ -185,15 +220,28 @@ def check(browser, source, width):
         get("#finder .close").click()
         get("#catalogReset").click()
 
-        # Dense list view loads all collections cleanly in title order.
+        # Dense list view verifies default certification order AND switching to title A-Z order.
         get('#viewMode [data-mode="list"]').click()
         assert fragment() == "/view/list"
+        all_batches(len(library), step=80)
+        fits()
+        listed_cert = [re.sub(r"^(The|An?) ", "", t) for t in names.all_text_contents()]
+        expected_cert = page.evaluate("""items => [...items]
+            .sort((a, b) => (b.certRank - a.certRank) ||
+                new Intl.Collator("en", {numeric: true, sensitivity: "base"}).compare(
+                    a.title.replace(/^(?:An?|The) /i, ""), b.title.replace(/^(?:An?|The) /i, "")))
+            .map(e => e.title.replace(/^(?:An?|The) /i, ""))""", library)
+        assert listed_cert == expected_cert
+        page.evaluate("document.getElementById('library').scrollTop = 0")
+        get("#sortBy").select_option("title")
+        assert fragment() == "/sort/title/view/list"
         all_batches(len(library), step=80)
         listed = [re.sub(r"^(The|An?) ", "", t) for t in names.all_text_contents()]
         titles = [re.sub(r"^(The|An?) ", "", e["title"]) for e in library]
         ordered = page.evaluate("""titles => titles.sort(
             new Intl.Collator("en", {numeric: true, sensitivity: "base"}).compare)""", titles)
         assert listed == ordered
+        get("#catalogReset").click()
         get('#viewMode [data-mode="grid"]').click()
 
         # Earlier addresses for a sheet, at its volume, visit, journey, stop, and Bible book.

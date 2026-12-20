@@ -189,8 +189,8 @@
 }
 .catalog-filter-wrap {
   position: relative;
-  flex: 1 1 250px;
-  min-width: 210px;
+  flex: 1 1 190px;
+  min-width: 170px;
 }
 .catalog-filter-wrap svg {
   position: absolute;
@@ -221,6 +221,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 10px;
+  flex: 1 1 auto;
+}
+.bar-controls #viewMode {
+  margin-left: auto;
 }
 .ctrl-field {
   display: inline-flex;
@@ -234,12 +238,12 @@
 }
 .ctrl-field select {
   height: 38px;
-  padding: 0 26px 0 10px;
+  padding: 0 24px 0 9px;
   border: 1px solid #a99c7d;
   border-radius: 5px;
   background: var(--paper);
   color: var(--pine);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -416,9 +420,17 @@
   border-bottom: 3px double var(--rule);
   padding: 7px 0;
 }
+.shelf-title-wrap { min-width: 0; }
 .shelf-head h2 {
   font: 700 22px/1.2 var(--display);
   color: var(--pine);
+}
+.shelf-desc {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+  font-weight: 400;
 }
 .shelf-count {
   font-size: 12px;
@@ -426,6 +438,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--brass-dark);
   letter-spacing: 0.03em;
+  flex: none;
+  white-space: nowrap;
 }
 .shelf + .shelf { margin-top: 26px; }
 
@@ -438,11 +452,60 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 7px;
+  gap: 5px 8px;
   font-size: 12px;
   line-height: 1.35;
   color: var(--brass-dark);
   font-weight: 600;
+}
+.holding-meta-details {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+}
+.cert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1.5px 7px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  font: 700 10.5px/1.35 var(--sans);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex: none;
+}
+.cert-star {
+  color: var(--gold);
+  font-size: 10.5px;
+  line-height: 1;
+}
+.cert-full-text {
+  background: var(--pine);
+  border-color: var(--brass);
+  color: #f6dfb0;
+  box-shadow: inset 0 1px 0 rgba(228, 191, 116, 0.22);
+}
+.cert-primary {
+  background: #e4efe9;
+  border-color: #8eb1a4;
+  color: #16463f;
+}
+.cert-secondary {
+  background: #efe7d6;
+  border-color: #c5b696;
+  color: #544c3c;
+}
+.cert-notice {
+  background: #ece6d8;
+  border-color: #b9ab8e;
+  border-style: dashed;
+  color: #4f5851;
+}
+.holding.is-full-text .plate {
+  border-color: var(--brass);
 }
 .holding-year { font-variant-numeric: tabular-nums; }
 .holding-genre { color: var(--muted); font-weight: 600; }
@@ -535,7 +598,7 @@
 /* Dense editorial list / index view */
 .index .holding {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 295px;
+  grid-template-columns: minmax(0, 1fr) 260px;
   align-items: center;
   gap: 6px 18px;
   padding: 9px 6px;
@@ -544,7 +607,7 @@
 .index .holding:hover { background: rgba(251, 247, 238, 0.72); }
 .index .holding > a:first-child {
   display: grid;
-  grid-template-columns: minmax(220px, 1.55fr) minmax(160px, 1fr) 175px;
+  grid-template-columns: minmax(200px, 1.35fr) minmax(145px, 0.85fr) minmax(225px, 1.15fr);
   align-items: baseline;
   gap: 3px 16px;
 }
@@ -559,7 +622,7 @@
 }
 .index .holding > a:has(.holding-parts) {
   grid-column: 1 / -1;
-  grid-template-columns: minmax(180px, 1.45fr) minmax(130px, 0.95fr) minmax(130px, 0.85fr) auto;
+  grid-template-columns: minmax(180px, 1.3fr) minmax(130px, 0.85fr) minmax(215px, 1.1fr) auto;
 }
 .index a .holding-parts { grid-column: 4; grid-row: 1 / 3; align-self: center; }
 .index .holding-parts { justify-content: flex-end; }
@@ -617,12 +680,14 @@
   #catalogFilter { height: 44px; font-size: 16px; }
   .bar-controls {
     display: grid;
-    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.12fr) minmax(0, 1.12fr);
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
     gap: 6px;
     width: 100%;
   }
+  .bar-controls #viewMode { margin-left: 0; }
   .ctrl-field { min-width: 0; flex-direction: column; align-items: stretch; gap: 2px; font-size: 10.5px; }
-  .ctrl-field select { width: 100%; min-width: 0; height: 44px; padding: 0 18px 0 6px; font-size: 12px; }
+  .ctrl-field select { width: 100%; min-width: 0; height: 44px; padding: 0 14px 0 6px; font-size: 12px; }
+  .shelf-desc { font-size: 12px; }
   .seg-group button, .share-btn, #kinds button, #catalogStatus button { min-height: 44px; }
   #libraryNotice a { display: inline-flex; align-items: center; min-height: 44px; }
   #viewMode { grid-column: 1 / -1; width: 100%; }

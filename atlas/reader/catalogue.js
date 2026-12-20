@@ -1,7 +1,8 @@
 // The library. A scalable, scannable corpus browser supporting instant filter,
-// grouping by Author / Genre / Publication era, chronological & alphabetical
-// sorting, uniform editorial plate grid + dense list view, jump strip, and
-// short shareable deep links.
+// 4-tier editorial certification ordering & filtering, grouping by
+// Certification / Author / Genre / Publication era, chronological &
+// alphabetical sorting, uniform editorial plate grid + dense list view, jump
+// strip, and short shareable deep links.
 ((MR) => {
   const { map, renderer, esc, $, clamp, fold, option, formatYear, eraOf, genreSlug, ERAS } = MR;
 
@@ -13,6 +14,36 @@
     bible: "Bible",
     research: "Research only",
   };
+  const DEFAULT_CERTIFICATIONS = [
+    {
+      id: "full-text",
+      label: "Full-text certified",
+      short: "Full-text",
+      rank: 3,
+      description: "Generated directly from complete primary-text crawls with verified passage receipts.",
+    },
+    {
+      id: "primary",
+      label: "Primary text",
+      short: "Primary",
+      rank: 2,
+      description: "Grounded directly in public-domain primary texts or clean printed edition citations.",
+    },
+    {
+      id: "secondary",
+      label: "Reference & guides",
+      short: "Reference",
+      rank: 1,
+      description: "Synthesized primarily from chapter guides, rereads, wikis, and secondary reference sources.",
+    },
+    {
+      id: "notice",
+      label: "Research note",
+      short: "Note",
+      rank: 0,
+      description: "Catalogued work with research notes and no drawn atlas sheet.",
+    },
+  ];
   const CHART_KIND = { genealogy: "tree", timeline: "timeline", diagram: "diagram" };
   const byTitle = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
   const mounted = new Map();
@@ -20,8 +51,9 @@
   let allWorks = false, records, loading, moreObserver;
   let entries = [];
   let view = "grid"; // "grid" | "list"
-  let groupBy = "none"; // "none" | "author" | "genre" | "date"
-  let sortBy = "title"; // "title" | "author" | "date-asc" | "date-desc"
+  let groupBy = "none"; // "none" | "certification" | "author" | "genre" | "date"
+  let sortBy = "certification"; // "certification" | "title" | "author" | "date-asc" | "date-desc"
+  let cert = "";
   let genre = "";
   let kind = "";
   let query = "";
@@ -29,6 +61,26 @@
   let activeShown = [];
   let activeAppend = null;
   let activeGroups = [];
+
+  function certificationTiers() {
+    const tiers = MR.atlasData?.catalogue?.certifications;
+    return Array.isArray(tiers) && tiers.length ? tiers : DEFAULT_CERTIFICATIONS;
+  }
+
+  function certInfo(id) {
+    const tiers = certificationTiers();
+    return tiers.find((t) => t.id === id) || tiers.find((t) => t.id === "secondary") || DEFAULT_CERTIFICATIONS[2];
+  }
+
+  function renderCertBadge(certId) {
+    const tier = certInfo(certId);
+    const title = tier.label + (tier.description ? " — " + tier.description : "");
+    if (tier.id === "full-text") {
+      return `<span class="cert-badge cert-full-text" title="${esc(title)}"><span class="cert-star" aria-hidden="true">★</span> Full-text</span>`;
+    }
+    const text = tier.id === "primary" ? "Primary text" : tier.short;
+    return `<span class="cert-badge cert-${esc(tier.id)}" title="${esc(title)}">${esc(text)}</span>`;
+  }
 
   function chartKeyFor(item) {
     const ch = item.geography?.chart || item.chart || "land";
@@ -60,13 +112,23 @@
 
   function resolveMeta(title, fallback = {}) {
     const m = MR.atlasData?.catalogue?.meta?.[title];
-    if (m) return m;
+    if (m) {
+      const tier = certInfo(m.cert || (fallback.kind === "bible" ? "full-text" : "secondary"));
+      return {
+        ...m,
+        cert: tier.id,
+        certRank: Number.isInteger(m.certRank) ? m.certRank : tier.rank,
+      };
+    }
     const author = String(fallback.author || "").split(" · ")[0].trim() || "Traditional & Anonymous";
+    const tier = certInfo(fallback.cert || (fallback.kind === "bible" ? "full-text" : "secondary"));
     return {
       year: Number.isInteger(fallback.year) ? fallback.year : 2000,
       genre: fallback.genre || fallback.category || "Fantasy",
       authorGroup: fallback.authorGroup || author,
       authorSort: fallback.authorSort || fallbackAuthorSort(author),
+      cert: tier.id,
+      certRank: tier.rank,
       ...(fallback.circa ? { circa: true } : {}),
       ...(fallback.yearLabel ? { yearLabel: fallback.yearLabel } : {}),
     };
@@ -77,6 +139,7 @@
       scope: allWorks ? "all" : "library",
       group: groupBy,
       sort: sortBy,
+      cert,
       genre,
       kind,
       view,
@@ -91,7 +154,8 @@
     const params = {};
     if (state.scope === "all") params.scope = "all";
     if (state.group !== "none") params.group = state.group;
-    if (state.sort !== "title") params.sort = state.sort;
+    if (state.sort !== "certification") params.sort = state.sort;
+    if (state.cert) params.cert = state.cert;
     if (state.genre) params.genre = state.genre;
     if (state.kind) params.kind = state.kind;
     if (state.view !== "grid") params.view = state.view;
@@ -141,7 +205,8 @@
     const parts = partsFor(e, href);
     const el = document.createElement("li");
     const textOnly = e.kind === "research" || Boolean(e.chapters);
-    el.className = "holding" + (textOnly ? " text-only" : "");
+    el.className = "holding" + (textOnly ? " text-only" : "") + (e.cert === "full-text" ? " is-full-text" : "");
+    el.dataset.cert = e.cert || "secondary";
     if (e.workId) el.dataset.work = e.workId;
     const plate = view === "list" || textOnly ? "" : `<span class="plate">${mountedPlate(sheet, e.img)}</span>`;
     const single = parts.length === 1 && href === parts[0][0];
@@ -156,9 +221,11 @@
     if (e.yearText) metaBits.push(`<span class="holding-year">${esc(e.yearText)}</span>`);
     if (e.genre) metaBits.push(`<span class="holding-genre">${esc(e.genre)}</span>`);
     if (n && view === "grid") metaBits.push(`<span>${esc(n > 1 ? n + " sheets" : sheetLabel(sheet))}</span>`);
-    const metaHtml = metaBits.length
-      ? `<span class="holding-meta">${metaBits.join('<span class="holding-sep" aria-hidden="true">·</span>')}</span>`
+    const badgeHtml = renderCertBadge(e.cert);
+    const detailsHtml = metaBits.length
+      ? `<span class="holding-meta-details">${metaBits.join('<span class="holding-sep" aria-hidden="true">·</span>')}</span>`
       : "";
+    const metaHtml = `<span class="holding-meta">${badgeHtml}${detailsHtml}</span>`;
     el.innerHTML = `<a href="${esc(href)}">${plate}
       <strong>${esc(e.title)}</strong>
       <span class="holding-author">${esc(e.author)}</span>
@@ -215,6 +282,8 @@
     return register.map((w, i) => {
       const code = works[w.id]?.bible;
       const source = sheets.get(w.sheet) || (code && bible) || { kind: "research", kinds: new Set(["research"]) };
+      const itemCert = w.cert || (source.kind === "research" ? "notice" : source.cert || "secondary");
+      const itemTier = certInfo(itemCert);
       const item = {
         ...source,
         workId: w.id,
@@ -227,6 +296,8 @@
         yearLabel: w.yearLabel ?? source.yearLabel,
         authorGroup: w.authorGroup || source.authorGroup || w.author,
         authorSort: w.authorSort || source.authorSort || fallbackAuthorSort(w.author),
+        cert: itemTier.id,
+        certRank: Number.isInteger(w.certRank) ? w.certRank : itemTier.rank,
         question: w.question || (source.title === w.title ? source.question : undefined),
         kinds: new Set([...source.kinds]),
       };
@@ -254,6 +325,13 @@
   }
 
   function compareItems(a, b, mode = sortBy) {
+    if (mode === "certification") {
+      return (
+        (b.certRank ?? 0) - (a.certRank ?? 0) ||
+        byTitle.compare(a.sortTitle, b.sortTitle) ||
+        a.order - b.order
+      );
+    }
     if (mode === "author") {
       return (
         byTitle.compare(a.authorSort, b.authorSort) ||
@@ -278,6 +356,18 @@
   }
 
   function groupSpec(e) {
+    if (groupBy === "certification") {
+      const tier = certInfo(e.cert);
+      return {
+        key: tier.id,
+        label: tier.label,
+        short: tier.short,
+        description: tier.description,
+        sortKey: -tier.rank,
+        anchor: "grp-c-" + tier.id,
+        jumpKey: tier.id,
+      };
+    }
     if (groupBy === "author") {
       const letter = (fold(e.authorSort)[0] || "#").toUpperCase().replace(/[^A-Z]/, "#");
       return {
@@ -346,7 +436,7 @@
       return;
     }
 
-    if (groupBy === "genre" || groupBy === "date") {
+    if (groupBy === "certification" || groupBy === "genre" || groupBy === "date") {
       bar.hidden = groups.length < 2;
       if (bar.hidden) return;
       for (const g of groups) {
@@ -467,7 +557,7 @@
           const section = document.createElement("li");
           section.className = "shelf";
           section.id = group.anchor;
-          section.innerHTML = `<div class="shelf-head"><h2>${esc(group.label)}</h2><span class="shelf-count">${MR.count(group.items.length, allWorks ? "work" : "collection")}</span></div><ul class="${classes}"></ul>`;
+          section.innerHTML = `<div class="shelf-head"><div class="shelf-title-wrap"><h2>${esc(group.label)}</h2>${group.description ? `<p class="shelf-desc">${esc(group.description)}</p>` : ""}</div><span class="shelf-count">${MR.count(group.items.length, allWorks ? "work" : "collection")}</span></div><ul class="${classes}"></ul>`;
           list.append(section);
           container = section.lastElementChild;
         }
@@ -499,21 +589,44 @@
     }
   }
 
+  function refreshCertOptions(source) {
+    const sel = $("certFilter");
+    if (!sel) return;
+    const counts = new Map();
+    for (const e of source) counts.set(e.cert, (counts.get(e.cert) || 0) + 1);
+    const tiers = certificationTiers();
+    sel.innerHTML =
+      option("", "All certification") +
+      tiers
+        .map((t) => {
+          const c = counts.get(t.id) || 0;
+          return option(t.id, c ? `${t.label} (${MR.number(c)})` : t.label);
+        })
+        .join("");
+    sel.value = cert;
+    if ($("certField")) {
+      const distinct = new Set(entries.map((e) => e.cert)).size;
+      $("certField").hidden = distinct < 2 && !allWorks && !cert;
+    }
+  }
+
   function applyCatalogView() {
     const pending = allWorks && !records;
     const source = allWorks ? records || [] : entries;
+    refreshCertOptions(source);
     const words = fold(query).split(" ").filter(Boolean);
     const shown = source.filter(
       (e) =>
         (!kind || e.kinds.has(kind)) &&
+        (!cert || e.cert === cert) &&
         (!genre || e.genre === genre) &&
         words.every((w) => e.text.includes(w)),
     );
 
     if (groupBy === "none") {
-      if (words.length && sortBy === "title") {
+      if (words.length && (sortBy === "title" || sortBy === "certification")) {
         const phrase = words.join(" ");
-        shown.sort((a, b) => Number(b.name.includes(phrase)) - Number(a.name.includes(phrase)) || compareItems(a, b, "title"));
+        shown.sort((a, b) => Number(b.name.includes(phrase)) - Number(a.name.includes(phrase)) || compareItems(a, b, sortBy));
       } else {
         shown.sort((a, b) => compareItems(a, b, sortBy));
       }
@@ -531,10 +644,13 @@
     }
     if ($("groupBy")) $("groupBy").value = groupBy;
     if ($("sortBy")) $("sortBy").value = sortBy;
+    if ($("certFilter")) $("certFilter").value = cert;
     if ($("categories")) $("categories").value = genre;
 
-    const filtered = Boolean(kind || genre || words.length || groupBy !== "none" || sortBy !== "title" || allWorks);
-    const narrowed = Boolean(kind || genre || words.length);
+    const filtered = Boolean(
+      kind || cert || genre || words.length || groupBy !== "none" || sortBy !== "certification" || allWorks,
+    );
+    const narrowed = Boolean(kind || cert || genre || words.length);
     $("catalogReset").hidden = !filtered;
     $("catalogMatchCount").textContent = pending
       ? "Loading all works…"
@@ -557,15 +673,24 @@
     return list.find((g) => genreSlug(g) === slugged) || "";
   }
 
+  function matchCertParam(raw) {
+    if (!raw) return "";
+    const normalized = String(raw).trim().toLowerCase();
+    return certificationTiers().find((t) => t.id === normalized)?.id || "";
+  }
+
   function showEntries(params = {}) {
     const before = MR.formatLibraryHash(libraryState());
     allWorks = Boolean(MR.atlasData.catalogue && params.scope === "all");
     kind = Object.hasOwn(KINDS, params.kind) && (params.kind !== "research" || allWorks) ? params.kind : "";
+    cert = matchCertParam(params.cert);
     genre = matchGenreParam(params.genre || params.shelf || "");
     query = params.q || "";
     const rawGroup = params.group || (params.view === "subject" ? "genre" : "none");
-    groupBy = ["none", "author", "genre", "date"].includes(rawGroup) ? rawGroup : "none";
-    sortBy = ["title", "author", "date-asc", "date-desc"].includes(params.sort) ? params.sort : "title";
+    groupBy = ["none", "certification", "author", "genre", "date"].includes(rawGroup) ? rawGroup : "none";
+    sortBy = ["certification", "title", "author", "date-asc", "date-desc"].includes(params.sort)
+      ? params.sort
+      : "certification";
     const rawView = params.view === "index" ? "list" : params.view === "plates" ? "grid" : params.view;
     view = ["grid", "list"].includes(rawView) ? rawView : "grid";
     $("catalogFilter").value = query;
@@ -576,6 +701,7 @@
   function filter(change) {
     ({
       kind = kind,
+      cert = cert,
       genre = genre,
       query = query,
       view = view,
@@ -595,8 +721,10 @@
     if (stats) {
       const sheetCount = MR.worlds.length;
       const colCount = entries.length;
+      const fullTextCount = catalogue?.fullTextCount ?? entries.filter((e) => e.cert === "full-text").length;
       const parts = [MR.count(colCount, "collection"), MR.count(sheetCount, "sheet")];
       if (catalogue?.works) parts.push(MR.count(catalogue.works, "work"));
+      if (fullTextCount > 0) parts.push(`${MR.number(fullTextCount)} full-text certified`);
       stats.textContent = parts.join(" · ");
     }
     if (!catalogue) return;
@@ -797,7 +925,16 @@
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
         e.preventDefault();
         $("catalogFilter").value = "";
-        filter({ allWorks: false, kind: "", genre: "", query: "", groupBy: "none", sortBy: "title", view: "grid" });
+        filter({
+          allWorks: false,
+          kind: "",
+          cert: "",
+          genre: "",
+          query: "",
+          groupBy: "none",
+          sortBy: "certification",
+          view: "grid",
+        });
         $("library").scrollTo({ top: 0, behavior: MR.prefersReducedMotion() ? "auto" : "smooth" });
       };
     }
@@ -816,20 +953,23 @@
     if ($("groupBy")) {
       $("groupBy").onchange = (e) => {
         const nextGroup = e.target.value;
-        // Selecting Era grouping naturally pairs with earliest-first when still on default title sort.
-        const nextSort = nextGroup === "date" && sortBy === "title" ? "date-asc" : sortBy;
+        // Selecting Era grouping naturally pairs with earliest-first when still on default sort.
+        const nextSort = nextGroup === "date" && (sortBy === "certification" || sortBy === "title") ? "date-asc" : sortBy;
         filter({ groupBy: nextGroup, sortBy: nextSort });
       };
     }
     if ($("sortBy")) {
       $("sortBy").onchange = (e) => filter({ sortBy: e.target.value });
     }
+    if ($("certFilter")) {
+      $("certFilter").onchange = (e) => filter({ cert: e.target.value });
+    }
     $("categories").onchange = (e) => filter({ genre: e.target.value });
     $("catalogFilter").oninput = (e) => filter({ query: e.target.value });
     $("catalogDeeper").onclick = () => MR.find({ query: query.trim() });
     $("catalogReset").onclick = () => {
       $("catalogFilter").value = "";
-      filter({ allWorks: false, kind: "", genre: "", query: "", groupBy: "none", sortBy: "title" });
+      filter({ allWorks: false, kind: "", cert: "", genre: "", query: "", groupBy: "none", sortBy: "certification" });
       $("catalogFilter").focus();
     };
     if ($("copyCatalogLink")) {

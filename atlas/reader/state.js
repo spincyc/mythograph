@@ -549,7 +549,7 @@ var _MR = (() => {
       .replace(/^-+|-+$/g, "");
   };
 
-  const LANDING_KEYS = new Set(["by", "sort", "genre", "kind", "view", "all", "q"]);
+  const LANDING_KEYS = new Set(["by", "sort", "cert", "genre", "kind", "view", "all", "q"]);
   const SHORT_PARAM_TO_KEY = {
     s: "style",
     r: "region",
@@ -616,6 +616,7 @@ var _MR = (() => {
       const val = safeDecode(segs[++i]);
       if (k === "by") params.group = val;
       else if (k === "sort") params.sort = val;
+      else if (k === "cert") params.cert = val;
       else if (k === "genre") params.genre = val;
       else if (k === "kind") params.kind = val;
       else if (k === "view") params.view = val;
@@ -725,7 +726,8 @@ var _MR = (() => {
     const segs = [];
     if (state.scope === "all") segs.push("all");
     if (state.group && state.group !== "none") segs.push("by/" + encodeURIComponent(state.group));
-    if (state.sort && state.sort !== "title") segs.push("sort/" + encodeURIComponent(state.sort));
+    if (state.sort && state.sort !== "certification") segs.push("sort/" + encodeURIComponent(state.sort));
+    if (state.cert) segs.push("cert/" + encodeURIComponent(state.cert));
     if (state.genre) segs.push("genre/" + encodeURIComponent(MR.genreSlug(state.genre)));
     if (state.kind) segs.push("kind/" + encodeURIComponent(state.kind));
     if (state.view && state.view !== "grid") segs.push("view/" + encodeURIComponent(state.view));

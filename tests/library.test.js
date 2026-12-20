@@ -33,6 +33,21 @@ test("the published library omits retired figures and visual studies while keepi
   for (const w of register.filter(w => destination(w) === "sheet")) assert.ok(sheets.has(w.atlas || w.sheet), w.id);
   assert.equal(withdrawn.length, 15);
   for (const w of withdrawn) assert.ok(!w.atlas && !w.sheet && !w.bible && !figures.has(w.id), w.id);
+  assert.deepEqual(offered.catalogue.certifications.map(c => [c.id, c.rank]), [
+    ["full-text", 3],
+    ["primary", 2],
+    ["secondary", 1],
+    ["notice", 0],
+  ]);
+  assert.ok(offered.catalogue.fullTextCount >= 7);
+  for (const [title, m] of Object.entries(offered.catalogue.meta)) {
+    assert.ok(["full-text", "primary", "secondary"].includes(m.cert), title + " cert");
+    assert.ok(Number.isInteger(m.certRank) && m.certRank >= 1 && m.certRank <= 3, title + " certRank");
+  }
+  for (const w of offered.links.register) {
+    assert.ok(["full-text", "primary", "secondary", "notice"].includes(w.cert), w.id + " cert");
+    assert.ok(Number.isInteger(w.certRank) && w.certRank >= 0 && w.certRank <= 3, w.id + " certRank");
+  }
 });
 
 test("every earlier work address has one place to go in the published site", () => {
