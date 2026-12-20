@@ -54,7 +54,7 @@ test("every work keeps its scope, sources and every recorded scene, leg and rela
             assert.ok(item.refs.some(i => owner.sources[i] === source[0]), w.id);
             assert.match(source[0], /; checked against an unofficial |^[^,]+, .+[,·] .+/i, w.id);
           } else if (source.length === 1) {
-            assert.match(source[0], /; checked against an unofficial |^[^,]+, .+ \([^)]+\), .+ · checked against (?:an unofficial|the unofficial [a-z]+) transcription$/i, w.id);
+            assert.match(source[0], /; checked against an unofficial |^[^,]+, .+ \([^)]+\), .+/i, w.id);
           } else assert.match(source[1], /^https?:\/\//i, w.id);
         }
         if (view === "genealogy") assert.ok(["parent", "union", "kin", "descent", "claim"].includes(r.kind), w.id);

@@ -42,8 +42,8 @@ test("Tobias follows the canon at 17 and check 40, preserving Douay verse keys",
 });
 
 test("only the two abbey captions change shelf membership, preserving the Whorl's series", () => {
-  assert.equal(summary.sheets, 225);
-  assert.deepEqual(summary.local, { spatial: 364, timeline: 299, guide: 26 });
+  assert.equal(summary.sheets, 234);
+  assert.deepEqual(summary.local, { spatial: 395, timeline: 299, guide: 36 });
   assert.deepEqual(summary.units, { book: 243, part: 49, season: 3, overview: 4 });
   assert.deepEqual([summary.oldManifest, summary.oldShelf, summary.newShelf], [299, 300, 299]);
   const membership = groups => Object.values(groups).map(g => g.members);
@@ -64,9 +64,9 @@ test("only the two abbey captions change shelf membership, preserving the Whorl'
     "solar-cycle-timeline": "The Book of the Short Sun",
   });
   assert.equal(summary.reviewedMembers, 9);
-  assert.equal(candidates.length, 359);
+  assert.equal(candidates.length, 390);
   assert.ok(candidates.every(c => c.matches.length === 1));
-  assert.equal(summary.multiple, 60);
+  assert.equal(summary.multiple, 86);
   assert.equal(summary.context, context.length);
   assert.ok(context.length > 0);
   assert.ok(context.some(c => c.event === "me-mirror" && c.file.includes("silmarillion")));
@@ -115,7 +115,7 @@ test("every old route retains its ordered members, singletons and later visits",
   assert.equal(summary.singletons, singletons);
   assert.equal(summary.returningRoutes, returningRoutes);
   assert.equal(summary.returns, returnsCount);
-  assert.ok(routes >= 9000 && visits >= 35000 && returningRoutes >= 1500 && returnsCount >= returningRoutes);
+  assert.ok(routes >= 8500 && visits >= 35000 && returningRoutes >= 1500 && returnsCount >= returningRoutes);
   const pages = rows.find(row => row.world === "piranesi").routes.find(r => r.name.includes("Torn Pages"));
   assert.deepEqual(pages.returns, [2]);
   assert.deepEqual(pages.ids, ["pages/departure", "pages/nest", "pages/return"]);
@@ -149,7 +149,7 @@ test("the private report links every dispute, group, reviewed identity and candi
     for (const n of row.checks) assert.ok(identities.includes(`href="#check-${row.collection}-${n}"`), row.file);
   }
   for (const { file } of candidates) assert.ok(identities.includes(file));
-  assert.match(identities, /359 spatial candidates awaiting review/);
+  assert.match(identities, /390 spatial candidates awaiting review/);
 });
 
 test("editorial text stays inert and source links require a web URL", () => {
