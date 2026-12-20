@@ -1,963 +1,140 @@
 {
   "settlements": {
-    "Havana": {
-      "at": [
-        595,
-        234
-      ],
-      "offset": [
-        -10,
-        -8
-      ],
-      "major": true,
-      "kind": "capital"
-    },
-    "Miami": {
-      "at": [
-        675,
-        130
-      ],
-      "offset": [
-        9,
-        2
-      ],
-      "kind": "port"
-    },
-    "Port Royal": {
-      "at": [
-        798,
-        442
-      ],
-      "offset": [
-        11,
-        6
-      ],
-      "major": true,
-      "kind": "port"
-    },
-    "Tortuga": {
-      "at": [
-        947,
-        358
-      ],
-      "offset": [
-        0,
-        -18
-      ],
-      "major": true,
-      "kind": "port"
-    },
-    "Fat Virgin Island": {
-      "at": [
-        1258,
-        420
-      ],
-      "offset": [
-        9,
-        -7
-      ]
-    },
-    "Veracruz": {
-      "at": [
-        87,
-        392
-      ],
-      "offset": [
-        11,
-        2
-      ],
-      "major": true,
-      "kind": "port"
-    },
-    "Portobelo": {
-      "at": [
-        694,
-        778
-      ],
-      "offset": [
-        11,
-        -8
-      ],
-      "major": true,
-      "kind": "port"
-    },
-    "Río Hato": {
-      "at": [
-        675,
-        825
-      ],
-      "offset": [
-        -10,
-        6
-      ]
-    },
-    "Pearl Islands": {
-      "at": [
-        618,
-        658
-      ],
-      "offset": [
-        14,
-        4
-      ]
-    },
-    "Darien": {
-      "at": [
-        757,
-        824
-      ],
-      "offset": [
-        9,
-        4
-      ],
-      "kind": "camp"
-    },
-    "Maracaibo": {
-      "at": [
-        990,
-        734
-      ],
-      "offset": [
-        10,
-        4
-      ],
-      "kind": "port"
-    },
-    "Gulf of Saint Blaise": {
-      "at": [
-        722,
-        779
-      ],
-      "offset": [
-        11,
-        -4
-      ],
-      "minZoom": 1.6,
-      "kind": "port"
-    },
-    "Spanish Town (Virgin Gorda)": {
-      "at": [
-        1259,
-        437
-      ],
-      "offset": [
-        -10,
-        8
-      ],
-      "minZoom": 2,
-      "kind": "port"
-    }
+    "Miami": { "at": [458.1, 273.8], "offset": [9, 3], "kind": "port" },
+    "Havana": { "at": [414.6, 331.7], "offset": [-10, -8], "major": true, "kind": "capital" },
+    "Our Lady of Bethlehem": { "at": [429.6, 336.5], "offset": [-10, 14], "major": true, "kind": "temple" },
+    "Western Cuba": { "at": [374.2, 355.2], "offset": [-10, 11], "minZoom": 1.5 },
+    "Veracruz": { "at": [131.1, 407.1], "offset": [10, 4], "major": true, "kind": "port" },
+    "Mexico City": { "at": [70, 397.3], "offset": [-6, -12], "kind": "capital" },
+    "Port Royal": { "at": [528.4, 444.2], "offset": [10, 5], "major": true, "kind": "port" },
+    "Long Bay": { "at": [514.4, 446.5], "offset": [-10, 12], "minZoom": 1.5, "kind": "port" },
+    "Tortuga": { "at": [610.4, 395.8], "offset": [9, -9], "major": true, "kind": "fortress" },
+    "Santo Domingo": { "at": [671.6, 426.9], "offset": [9, 8], "kind": "port" },
+    "Big Cayemite": { "at": [591.7, 427.8], "offset": [-10, -8], "minZoom": 1.5 },
+    "Île à Vache": { "at": [594.8, 439.2], "offset": [-10, 12], "minZoom": 1.5 },
+    "Virgin Gorda": { "at": [784.6, 417.4], "offset": [-10, -10], "kind": "port" },
+    "Spanish Town (Virgin Gorda)": { "at": [784.2, 420.1], "offset": [-10, 12], "minZoom": 1.9, "kind": "port" },
+    "Pearl Islands": { "at": [391, 565], "offset": [10, 3], "kind": "landmark" },
+    "Managua": { "at": [330.6, 570.5], "offset": [-10, 4] },
+    "Puntarenas": { "at": [360.1, 618.1], "offset": [-10, 10], "kind": "port" },
+    "Portobello": { "at": [471.8, 627.9], "offset": [-10, -10], "major": true, "kind": "fortress" },
+    "Gulf of Saint Blaise": { "at": [489.7, 627.5], "offset": [10, -8], "minZoom": 1.45, "kind": "port" },
+    "Santa Maria": { "at": [504.2, 659.1], "offset": [10, 7], "kind": "camp" },
+    "Rio Hato": { "at": [460.9, 653.7], "offset": [-10, 13], "kind": "port" },
+    "Curaçao": { "at": [699.7, 564], "offset": [10, 3], "kind": "port" },
+    "Maracaibo": { "at": [644.2, 599.1], "offset": [10, 5], "major": true, "kind": "fortress" },
+    "New Jersey": { "at": [1001.5, 191.4], "offset": [10, 2], "major": true, "kind": "port" },
+    "Coruña": { "at": [1352.8, 171.5], "offset": [-10, -8], "major": true, "kind": "port" },
+    "Strait of Magellan": { "at": [1018.8, 778.4], "offset": [10, 4], "major": true, "kind": "pass" },
+    "Saddle Islands": { "at": [914.6, 447.9], "offset": [10, -7], "kind": "landmark" },
+    "Off Callao": { "at": [983, 520.2], "offset": [-10, 5], "kind": "port" },
+    "Rio Hato (Pacific)": { "at": [969.3, 391.5], "offset": [10, 11], "kind": "port" },
+    "Miami (Flight)": { "at": [969.2, 282.1], "offset": [9, 3], "minZoom": 1.5, "kind": "port" }
   },
   "estimates": {
-    "Our Lady of Bethlehem": [
-      579,
-      245
-    ],
-    "Hispaniola Buccaneer Coast": [
-      929,
-      374
-    ],
-    "Valentin’s Cave": [
-      953,
-      385
-    ],
-    "Parlay Clearing": [
-      973,
-      394
-    ],
-    "Vanderhorst’s Plantation": [
-      1265,
-      433
-    ],
-    "Caribbean Sea Lanes (Capture)": [
-      457,
-      286
-    ],
-    "Rosa Capture Grounds": [
-      1028,
-      486
-    ],
-    "Santa Lucia Grounds": [
-      947,
-      552
-    ],
-    "Guzmán Galley Grounds": [
-      796,
-      616
-    ],
-    "Bay of Campeche (Shipwreck)": [
-      173,
-      352
-    ],
-    "Atlantic Passage (to Spain)": [
-      1352,
-      256
-    ],
-    "South Atlantic Exit": [
-      1371,
-      712
-    ],
-    "South America Approach": [
-      741,
-      928
-    ],
-    "Northern Approach (to New Jersey)": [
-      704,
-      36
-    ]
+    "Hurricane Wreck": [226.8, 359.3],
+    "Hispaniola Buccaneer Coast": [629.9, 400.2],
+    "Valentin’s Cave": [636.5, 409.7],
+    "Parlay Clearing": [652.6, 402.4],
+    "Vanderhorst’s Plantation": [790.7, 428.7],
+    "Rosa Capture Grounds": [696.7, 468.6],
+    "Santa Lucía Grounds": [628.6, 487.5],
+    "Guzman Galley Grounds": [543.7, 523.1],
+    "Mid-Atlantic Capture": [1178.6, 265],
+    "Pacific Battle": [971.3, 430.3],
+    "Saint Teresa’s": [984.1, 182.6],
+    "Holy Family": [985.7, 204]
   },
   "details": {
-    "Castillo del Morro (Havana)": {
-      "at": [
-        597,
-        232
-      ],
-      "minZoom": 2.5,
-      "kind": "fort"
-    },
-    "Havana Wharves": {
-      "at": [
-        594,
-        236
-      ],
-      "minZoom": 2.8,
-      "kind": "port"
-    },
-    "Florida Reef": {
-      "at": [
-        644,
-        174
-      ],
-      "minZoom": 2.1,
-      "kind": "landmark"
-    },
-    "Dry Tortugas": {
-      "at": [
-        576,
-        174
-      ],
-      "minZoom": 2.3,
-      "kind": "landmark"
-    },
-    "Old Bahama Channel": {
-      "at": [
-        742,
-        268
-      ],
-      "minZoom": 1.9,
-      "kind": "pass"
-    },
-    "Cape San Antonio": {
-      "at": [
-        504,
-        284
-      ],
-      "minZoom": 2.2,
-      "kind": "landmark"
-    },
-    "Yucatán Channel": {
-      "at": [
-        462,
-        294
-      ],
-      "minZoom": 1.8,
-      "kind": "pass"
-    },
-    "Cabo Catoche": {
-      "at": [
-        419,
-        296
-      ],
-      "minZoom": 2.2,
-      "kind": "landmark"
-    },
-    "San Juan de Ulúa": {
-      "at": [
-        89,
-        391
-      ],
-      "minZoom": 2.6,
-      "kind": "fort"
-    },
-    "Campeche Bank": {
-      "at": [
-        286,
-        306
-      ],
-      "minZoom": 2,
-      "kind": "landmark"
-    },
-    "Cape Maisí": {
-      "at": [
-        898,
-        350
-      ],
-      "minZoom": 2.2,
-      "kind": "landmark",
-      "offset": [
-        7,
-        4
-      ]
-    },
-    "Tortuga Channel": {
-      "at": [
-        942,
-        361
-      ],
-      "minZoom": 2.3,
-      "kind": "pass",
-      "offset": [
-        -8,
-        -2
-      ]
-    },
-    "Jamaica Channel": {
-      "at": [
-        866,
-        424
-      ],
-      "minZoom": 1.9,
-      "kind": "pass"
-    },
-    "Fort Charles (Port Royal)": {
-      "at": [
-        799,
-        444
-      ],
-      "minZoom": 2.7,
-      "kind": "fort"
-    },
-    "Pedro Bank": {
-      "at": [
-        755,
-        474
-      ],
-      "minZoom": 2.2,
-      "kind": "landmark"
-    },
-    "Cape Tiburón": {
-      "at": [
-        885,
-        426
-      ],
-      "minZoom": 2.2,
-      "kind": "landmark"
-    },
-    "Fort de Rocher (Tortuga)": {
-      "at": [
-        948,
-        356
-      ],
-      "minZoom": 2.7,
-      "kind": "fort"
-    },
-    "Port-de-Paix": {
-      "at": [
-        946,
-        363
-      ],
-      "minZoom": 2.5,
-      "kind": "port",
-      "offset": [
-        7,
-        4
-      ]
-    },
-    "Silver Bank": {
-      "at": [
-        1063,
-        336
-      ],
-      "minZoom": 2.1,
-      "kind": "landmark"
-    },
-    "Mona Passage": {
-      "at": [
-        1129,
-        430
-      ],
-      "minZoom": 1.9,
-      "kind": "pass"
-    },
-    "Castillo San Felipe del Morro (San Juan)": {
-      "at": [
-        1192,
-        419
-      ],
-      "minZoom": 2.7,
-      "kind": "fort"
-    },
-    "Anegada Passage": {
-      "at": [
-        1298,
-        418
-      ],
-      "minZoom": 1.9,
-      "kind": "pass"
-    },
-    "Cabo Gracias a Dios": {
-      "at": [
-        565,
-        560
-      ],
-      "minZoom": 2.2,
-      "kind": "landmark"
-    },
-    "Fort San Lorenzo (Chagres)": {
-      "at": [
-        681,
-        787
-      ],
-      "minZoom": 2.6,
-      "kind": "fort"
-    },
-    "Camino Real (Isthmus)": {
-      "at": [
-        696,
-        789
-      ],
-      "minZoom": 2.5,
-      "kind": "pass"
-    },
-    "Old Panama Ruins": {
-      "at": [
-        706,
-        797
-      ],
-      "minZoom": 2.7,
-      "kind": "ruin",
-      "offset": [
-        7,
-        -4
-      ]
-    },
-    "Castillo San Felipe (Cartagena)": {
-      "at": [
-        849,
-        742
-      ],
-      "minZoom": 2.6,
-      "kind": "fort"
-    },
-    "Gulf of Venezuela": {
-      "at": [
-        1014,
-        692
-      ],
-      "minZoom": 2.1,
-      "kind": "pass"
-    },
-    "Punta Mala": {
-      "at": [
-        664,
-        868
-      ],
-      "minZoom": 2.1,
-      "kind": "landmark",
-      "offset": [
-        -7,
-        4
-      ]
-    },
-    "Matanzas": {
-      "at": [
-        623,
-        238
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        10,
-        -3
-      ]
-    },
-    "Trinidad": {
-      "at": [
-        682,
-        288
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        -9,
-        12
-      ]
-    },
-    "Isle of Pines": {
-      "at": [
-        577,
-        292
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        -9,
-        6
-      ]
-    },
-    "Santiago de Cuba": {
-      "at": [
-        835,
-        359
-      ],
-      "minZoom": 1.35,
-      "kind": "port",
-      "offset": [
-        -10,
-        12
-      ]
-    },
-    "Baracoa": {
-      "at": [
-        884,
-        346
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        0,
-        -11
-      ]
-    },
-    "Key West": {
-      "at": [
-        616,
-        178
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        -9,
-        4
-      ]
-    },
-    "Nassau": {
-      "at": [
-        779,
-        158
-      ],
-      "minZoom": 1.35,
-      "kind": "port",
-      "offset": [
-        11,
-        2
-      ]
-    },
-    "Great Inagua": {
-      "at": [
-        928,
-        318
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        9,
-        -3
-      ]
-    },
-    "Grand Cayman": {
-      "at": [
-        636,
-        388
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        -9,
-        4
-      ]
-    },
-    "Cap-Français": {
-      "at": [
-        969,
-        370
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        8,
-        -11
-      ]
-    },
-    "Petit-Goâve": {
-      "at": [
-        944,
-        423
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        9,
-        4
-      ]
-    },
-    "Santo Domingo": {
-      "at": [
-        1054,
-        421
-      ],
-      "minZoom": 1.35,
-      "kind": "port",
-      "offset": [
-        11,
-        10
-      ]
-    },
-    "Île-à-Vache": {
-      "at": [
-        916,
-        437
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        -9,
-        11
-      ]
-    },
-    "San Juan": {
-      "at": [
-        1193,
-        421
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        0,
-        -11
-      ]
-    },
-    "St. Thomas": {
-      "at": [
-        1237,
-        426
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        0,
-        17
-      ]
-    },
-    "St. Kitts": {
-      "at": [
-        1318,
-        468
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        -9,
-        4
-      ]
-    },
-    "Antigua": {
-      "at": [
-        1352,
-        477
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        0,
-        -13
-      ]
-    },
-    "Guadeloupe": {
-      "at": [
-        1361,
-        510
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        -10,
-        5
-      ]
-    },
-    "Campeche": {
-      "at": [
-        294,
-        366
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        -9,
-        4
-      ]
-    },
-    "Mérida": {
-      "at": [
-        327,
-        321
-      ],
-      "minZoom": 1.55,
-      "kind": "town",
-      "offset": [
-        9,
-        4
-      ]
-    },
-    "Belize": {
-      "at": [
-        380,
-        460
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        9,
-        3
-      ]
-    },
-    "Trujillo": {
-      "at": [
-        462,
-        523
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        0,
-        -10
-      ]
-    },
-    "Cartagena": {
-      "at": [
-        847,
-        744
-      ],
-      "minZoom": 1.35,
-      "kind": "port",
-      "offset": [
-        -11,
-        -3
-      ]
-    },
-    "Santa Marta": {
-      "at": [
-        895,
-        710
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        -9,
-        -6
-      ]
-    },
-    "Curaçao": {
-      "at": [
-        1089,
-        676
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        9,
-        -4
-      ]
-    },
-    "La Guaira": {
-      "at": [
-        1163,
-        736
-      ],
-      "minZoom": 1.55,
-      "kind": "port",
-      "offset": [
-        9,
-        -6
-      ]
-    },
-    "Providencia": {
-      "at": [
-        631,
-        626
-      ],
-      "minZoom": 1.55,
-      "kind": "fort",
-      "offset": [
-        9,
-        4
-      ]
-    },
-    "Panama City": {
-      "at": [
-        699,
-        801
-      ],
-      "offset": [
-        11,
-        2
-      ],
-      "kind": "ruin"
-    }
-  },
-  "regions": {
-    "Cuba & Florida Straits": [
-      445,
-      90,
-      495,
-      315
-    ],
-    "Havana & Our Lady of Bethlehem": [
-      515,
-      165,
-      195,
-      150
-    ],
-    "Yucatán & Gulf of New Spain": [
-      30,
-      230,
-      495,
-      345
-    ],
-    "Jamaica & Port Royal": [
-      610,
-      355,
-      315,
-      210
-    ],
-    "Hispaniola & Tortuga": [
-      845,
-      295,
-      285,
-      215
-    ],
-    "Puerto Rico & Fat Virgin Island": [
-      1120,
-      340,
-      275,
-      210
-    ],
-    "Bahamas & Old Bahama Channel": [
-      620,
-      95,
-      390,
-      270
-    ],
-    "Windward Passage & Eastern Cuba": [
-      785,
-      275,
-      250,
-      200
-    ],
-    "Spanish Main & Maracaibo": [
-      790,
-      625,
-      430,
-      215
-    ],
-    "Isthmus of Panama, Río Hato & Pearl Islands": [
-      580,
-      725,
-      275,
-      230
-    ],
-    "Central Caribbean Sea Lanes": [
-      620,
-      370,
-      520,
-      320
-    ]
+    "Castillo del Morro (Havana)": { "at": [415.9, 330.4], "minZoom": 2.5, "kind": "fort" },
+    "Havana Wharves": { "at": [414.2, 332.5], "minZoom": 2.8, "kind": "port" },
+    "Florida Reef": { "at": [441.6, 298.5], "minZoom": 2.1, "kind": "landmark" },
+    "Dry Tortugas": { "at": [404.6, 298.4], "minZoom": 2.3, "kind": "landmark" },
+    "Old Bahama Channel": { "at": [495.6, 349.7], "minZoom": 1.9, "kind": "pass" },
+    "Cape San Antonio": { "at": [364.6, 358.3], "minZoom": 2.2, "kind": "landmark" },
+    "Yucatán Channel": { "at": [341.3, 363.3], "minZoom": 1.8, "kind": "pass" },
+    "Cabo Catoche": { "at": [317.5, 363.8], "minZoom": 2.2, "kind": "landmark" },
+    "San Juan de Ulúa": { "at": [132.2, 406.5], "minZoom": 2.6, "kind": "fort" },
+    "Campeche Bank": { "at": [244, 366.6], "minZoom": 2, "kind": "landmark" },
+    "Cape Maisí": { "at": [582.8, 392.3], "minZoom": 2.2, "kind": "landmark", "offset": [7, 4] },
+    "Tortuga Channel": { "at": [607.6, 397.3], "minZoom": 2.3, "kind": "pass", "offset": [-8, -2] },
+    "Jamaica Channel": { "at": [566.4, 433.2], "minZoom": 1.9, "kind": "pass" },
+    "Fort Charles (Port Royal)": { "at": [529.1, 445.1], "minZoom": 2.7, "kind": "fort" },
+    "Pedro Bank": { "at": [504.5, 461.9], "minZoom": 2.2, "kind": "landmark" },
+    "Cape Tiburón": { "at": [577, 433.9], "minZoom": 2.2, "kind": "landmark" },
+    "Fort de Rocher (Tortuga)": { "at": [610.7, 394.5], "minZoom": 2.7, "kind": "fort" },
+    "Port-de-Paix": { "at": [609.9, 398.3], "minZoom": 2.5, "kind": "port", "offset": [7, 4] },
+    "Silver Bank": { "at": [673.9, 380.5], "minZoom": 2.1, "kind": "landmark" },
+    "Mona Passage": { "at": [713.8, 429.4], "minZoom": 1.9, "kind": "pass" },
+    "Castillo San Felipe del Morro (San Juan)": { "at": [748.6, 421.1], "minZoom": 2.7, "kind": "fort" },
+    "Anegada Passage": { "at": [807.9, 415.7], "minZoom": 1.9, "kind": "pass" },
+    "Cabo Gracias a Dios": { "at": [397, 509.1], "minZoom": 2.2, "kind": "landmark" },
+    "Fort San Lorenzo (Chagres)": { "at": [463.8, 633], "minZoom": 2.6, "kind": "fort" },
+    "Camino Real (Isthmus)": { "at": [472.7, 634.1], "minZoom": 2.5, "kind": "pass" },
+    "Old Panama Ruins": { "at": [478.6, 638.4], "minZoom": 2.7, "kind": "ruin", "offset": [7, -4] },
+    "Castillo San Felipe (Cartagena)": { "at": [561.7, 606.6], "minZoom": 2.6, "kind": "fort" },
+    "Gulf of Venezuela": { "at": [656.5, 575.5], "minZoom": 2.1, "kind": "pass" },
+    "Punta Mala": { "at": [454.1, 677.4], "minZoom": 2.1, "kind": "landmark", "offset": [-7, 4] },
+    "Matanzas": { "at": [430.2, 333.7], "minZoom": 1.55, "kind": "port", "offset": [10, -3] },
+    "Trinidad": { "at": [462.6, 361], "minZoom": 1.55, "kind": "port", "offset": [-9, 12] },
+    "Isle of Pines": { "at": [404.7, 363.1], "minZoom": 1.55, "kind": "port", "offset": [-9, 6] },
+    "Santiago de Cuba": { "at": [547.9, 398.4], "minZoom": 1.35, "kind": "port", "offset": [-10, 12] },
+    "Baracoa": { "at": [574.9, 390.4], "minZoom": 1.55, "kind": "port", "offset": [0, -11] },
+    "Key West": { "at": [426.4, 300.7], "minZoom": 1.55, "kind": "port", "offset": [-9, 4] },
+    "Nassau": { "at": [514.6, 288.9], "minZoom": 1.35, "kind": "port", "offset": [11, 2] },
+    "Great Inagua": { "at": [598.9, 374.2], "minZoom": 1.55, "kind": "port", "offset": [9, -3] },
+    "Grand Cayman": { "at": [437.3, 415.6], "minZoom": 1.55, "kind": "port", "offset": [-9, 4] },
+    "Cap-Français": { "at": [622.7, 401.6], "minZoom": 1.55, "kind": "port", "offset": [8, -11] },
+    "Petit-Goâve": { "at": [610, 431], "minZoom": 1.55, "kind": "port", "offset": [9, 4] },
+    "San Juan": { "at": [749.3, 421.9], "minZoom": 1.55, "kind": "port", "offset": [0, -11] },
+    "St. Thomas": { "at": [774.2, 422.8], "minZoom": 1.55, "kind": "port", "offset": [0, 17] },
+    "St. Kitts": { "at": [821.4, 441.8], "minZoom": 1.55, "kind": "port", "offset": [-9, 4] },
+    "Campeche": { "at": [247, 399.5], "minZoom": 1.55, "kind": "port", "offset": [-9, 4] },
+    "Mérida": { "at": [266.4, 375.7], "minZoom": 1.55, "kind": "town", "offset": [9, 4] },
+    "Belize": { "at": [293.1, 452.5], "minZoom": 1.55, "kind": "port", "offset": [9, 3] },
+    "Trujillo": { "at": [338.6, 487.9], "minZoom": 1.55, "kind": "port", "offset": [0, -10] },
+    "Cartagena": { "at": [560.6, 607.7], "minZoom": 1.35, "kind": "port", "offset": [-11, -3] },
+    "Santa Marta": { "at": [587.9, 588.3], "minZoom": 1.55, "kind": "port", "offset": [-9, -6] },
+    "La Guaira": { "at": [744.6, 594.3], "minZoom": 1.55, "kind": "port", "offset": [9, -6] },
+    "Providencia": { "at": [434.6, 545.1], "minZoom": 1.55, "kind": "fort", "offset": [9, 4] },
+    "Panama City": { "at": [474.5, 640.4], "minZoom": 1.8, "kind": "ruin", "offset": [11, 2] },
+    "Lake Bayana": { "at": [488.1, 637.2], "minZoom": 1.8, "kind": "landmark" },
+    "Pigeon Island": { "at": [644.9, 592.3], "minZoom": 1.8, "kind": "fort" },
+    "Gibraltar": { "at": [657.3, 629.3], "minZoom": 1.8, "kind": "village" },
+    "Cape Dame Marie": { "at": [577.9, 429.3], "minZoom": 1.8, "kind": "landmark" },
+    "Cádiz": { "at": [1364.1, 214.5], "minZoom": 1.6, "kind": "port" },
+    "Tierra del Fuego": { "at": [1031.1, 785], "minZoom": 1.6, "kind": "landmark" },
+    "Lima": { "at": [986, 519.9], "minZoom": 1.7, "kind": "town" },
+    "Cape Horn": { "at": [1038.2, 796.2], "minZoom": 1.7, "kind": "landmark" }
   },
   "titles": {
-    "Caribbean Sea": [
-      950,
-      565,
-      -7,
-      30,
-      "sea"
-    ],
-    "Gulf of Mexico": [
-      335,
-      130,
-      -4,
-      27,
-      "sea"
-    ],
-    "Atlantic Ocean": [
-      1145,
-      305,
-      -8,
-      25,
-      "sea"
-    ],
-    "Pacific Ocean": [
-      485,
-      865,
-      12,
-      22,
-      "sea"
-    ],
-    "Spanish Main": [
-      1072,
-      816,
-      -5,
-      20
-    ],
-    "New Spain": [
-      78,
-      456,
-      26,
-      15.5
-    ],
-    "Yucatán": [
-      355,
-      385,
-      -4,
-      15
-    ],
-    "Cuba": [
-      736,
-      293,
-      24,
-      15.5
-    ],
-    "Hispaniola": [
-      1038,
-      394,
-      11,
-      12
-    ],
-    "Jamaica": [
-      780,
-      410,
-      0,
-      11.5
-    ],
-    "Bahamas": [
-      855,
-      218,
-      34,
-      15,
-      "region"
-    ],
-    "Florida Straits": [
-      650,
-      196,
-      -24,
-      11,
-      "sea"
-    ],
-    "Windward Passage": [
-      903,
-      382,
-      -58,
-      10,
-      "sea"
-    ],
-    "Gulf of Panama": [
-      735,
-      882,
-      0,
-      12,
-      "sea"
-    ]
+    "GULF OF MEXICO": { "at": [254.2, 291.3], "size": 15, "kind": "sea" },
+    "FLORIDA": { "at": [422.2, 224.4], "size": 10.5, "kind": "polity" },
+    "BAHAMAS": { "at": [535.8, 289.6], "size": 10, "kind": "polity", "angle": 34 },
+    "CARIBBEAN SEA": { "at": [573, 517.9], "size": 16, "kind": "sea" },
+    "NEW SPAIN": { "at": [109.1, 326.6], "size": 13.5, "kind": "polity" },
+    "YUCATÁN": { "at": [278, 406.2], "size": 10.5, "kind": "polity" },
+    "SPANISH MAIN": { "at": [608.9, 682.9], "size": 13, "kind": "polity" },
+    "CUBA": { "at": [490.9, 367.2], "size": 11.5, "kind": "polity", "angle": 16 },
+    "HISPANIOLA": { "at": [644.2, 420.3], "size": 10.5, "kind": "polity" },
+    "Windward Passage": { "at": [586.6, 368.1], "size": 9.5, "kind": "sea", "angle": -34 },
+    "Gulf of Mosquitoes": { "at": [429.7, 609.5], "size": 9.5, "kind": "sea" },
+    "Gulf of Campeche": { "at": [192.9, 382.6], "size": 9.5, "kind": "sea" },
+    "PACIFIC OCEAN": { "at": [153.6, 688.7], "size": 14, "kind": "sea", "angle": 16 },
+    "20xx PARISH FRAME": { "at": [987.3, 166.2], "size": 10, "kind": "polity" },
+    "Mid-Atlantic Capture": { "at": [1178.6, 279.4], "size": 10, "kind": "sea" },
+    "SOUTH PACIFIC": { "at": [923.2, 645.4], "size": 14.5, "kind": "sea", "angle": -72 },
+    "ATLANTIC OCEAN": { "at": [1208, 375], "size": 15, "kind": "sea", "angle": 28 },
+    "SOUTH ATLANTIC": { "at": [1274.8, 667.4], "size": 13.5, "kind": "sea", "angle": 24 },
+    "SOUTH AMERICA": { "at": [1093.1, 541.6], "size": 14, "kind": "polity" },
+    "SPAIN": { "at": [1357.1, 193.9], "size": 12, "kind": "polity" },
+    "Outer voyages · smaller scale": { "at": [1134, 922], "size": 11, "kind": "chamber" }
   },
-  "within": {
-    "Vanderhorst’s Plantation": "Fat Virgin Island"
+  "regions": {
+    "Caribbean & Spanish Main": [0, 0, 868, 960],
+    "Atlantic, Pacific & Modern Frame": [868, 0, 532, 960],
+    "Cuba, Hispaniola & Jamaica": [310, 290, 510, 310],
+    "Darien & Maracaibo": [320, 560, 440, 340],
+    "Strait of Magellan & Peru": [876, 360, 460, 560]
   }
 }
