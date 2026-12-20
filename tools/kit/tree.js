@@ -50,7 +50,7 @@ function pierces([a, b], [x, y, w, h], m = 2) {
 // the mark of their marriage.
 function tree({ rows, left = 36, right = 1364, gap = 18, couple = 40 } = {}) {
   if (!Array.isArray(rows) || !rows.length) throw Error("tree({ rows: [y of the first generation, y of the second, ...] })");
-  const people = [], byId = new Map(), unions = [], edges = [];
+  const people = [], byId = new Map(), unions = [], edges = [], eras = [], presets = [];
   const who = (id) => { const p = byId.get(id); if (!p) throw Error(`No one is called ${id}. Write person("${id}", ...) first`); return p; };
 
   // more: house, major, dates, note, locator, refs, kind, status, aliases ...
@@ -66,6 +66,21 @@ function tree({ rows, left = 36, right = 1364, gap = 18, couple = 40 } = {}) {
   const marry = (a, b, kids = [], more = {}) => unions.push({ partners: [a, b], children: kids, kind: "marriage", ...more });
   // kind: "kin", "foster", "adoptive", "ancestor", "secret-parent", "substitution", ...
   const link = (from, to, kind = "kin", more = {}) => edges.push({ from, to, kind, ...more });
+  // Optional dynamic metadata passthrough for era rails & presets.
+  function era(idOrObj, label, more = {}) {
+    const entry = typeof idOrObj === "object" && idOrObj !== null
+      ? { order: eras.length + 1, ...idOrObj }
+      : { id: idOrObj, label, order: eras.length + 1, ...more };
+    eras.push(entry);
+    return entry;
+  }
+  function preset(idOrObj, label, more = {}) {
+    const entry = typeof idOrObj === "object" && idOrObj !== null
+      ? { ...idOrObj }
+      : { id: idOrObj, label, ...more };
+    presets.push(entry);
+    return entry;
+  }
 
   function layout({ rounds = 80 } = {}) {
     for (const u of unions) [...u.partners, ...u.children].forEach(who);
@@ -75,14 +90,19 @@ function tree({ rows, left = 36, right = 1364, gap = 18, couple = 40 } = {}) {
     const order = rows.map((_, r) => people.filter((p) => p.row === r).map((p) => p.id));
     const side = (u) => u.partners.map(who).every((p) => p.row === who(u.partners[0]).row);
 
-    // Partners in one row move as one unit.
+    // Adjacent partners in one row move as one unit; non-adjacent same-row partners route via gutter bridge.
     const paired = new Set();
+    const bridged = new Set();
     for (const u of unions) {
       if (!side(u)) continue;
       const [a, b] = u.partners, row = order[who(a).row], i = row.indexOf(a), j = row.indexOf(b);
-      if (Math.abs(i - j) !== 1) throw Error(`${who(a).name} and ${who(b).name} marry in the same row, so write them one after the other (now ${Math.abs(i - j) - 1} people stand between them)`);
-      paired.add(row[Math.min(i, j)] + "|" + row[Math.max(i, j)]);
+      if (Math.abs(i - j) === 1) {
+        paired.add(row[Math.min(i, j)] + "|" + row[Math.max(i, j)]);
+      } else {
+        bridged.add(u);
+      }
     }
+    const isTightPair = (u) => side(u) && !bridged.has(u);
     const units = order.map((row) => {
       const out = [];
       row.forEach((id, i) => {
@@ -103,7 +123,7 @@ function tree({ rows, left = 36, right = 1364, gap = 18, couple = 40 } = {}) {
     });
 
     const unionX = (u) => {
-      if (!side(u)) return mean(u.partners.map((id) => x.get(id)));
+      if (!isTightPair(u)) return mean(u.partners.map((id) => x.get(id)));
       const [a, b] = [...u.partners].sort((p, q) => x.get(p) - x.get(q));
       return (x.get(a) + width.get(a) / 2 + x.get(b) - width.get(b) / 2) / 2;
     };
@@ -115,7 +135,7 @@ function tree({ rows, left = 36, right = 1364, gap = 18, couple = 40 } = {}) {
       for (const u of parentsOf(id)) add(unionX(u) + x.get(id) - mean(u.children.map((c) => x.get(c))), 1);
       for (const u of partOf(id)) {
         if (u.children.length) add(x.get(id) + mean(u.children.map((c) => x.get(c))) - unionX(u), 1);
-        if (!side(u)) for (const o of u.partners) if (o !== id) add(x.get(o), 0.5);
+        if (!isTightPair(u)) for (const o of u.partners) if (o !== id) add(x.get(o), 0.5);
       }
       for (const e of edges) if (e.from === id || e.to === id) add(x.get(e.from === id ? e.to : e.from), 0.15);
       if (!weight) add(x.get(id), 0.05);
@@ -149,15 +169,35 @@ function tree({ rows, left = 36, right = 1364, gap = 18, couple = 40 } = {}) {
     // Where each line goes, for the renderer and for the list of crossings.
     const at = (id) => [round(x.get(id)), rows[who(id).row]];
     const box = (id) => { const [cx, cy] = at(id), w = width.get(id), h = height.get(id); return [cx - w / 2, cy - h / 2, w, h]; };
+    const gutterSlots = new Map();
     const outUnions = unions.map((u) => {
-      const { partners, children, ...rest } = u, same = side(u);
-      const ux = round(unionX(u)), uy = same ? rows[who(partners[0]).row] : round(mean(partners.map((p) => at(p)[1])));
-      return { partners, ...(children.length && { children }), ...rest, at: [ux, uy] };
+      const { partners, children, ...rest } = u, same = side(u), isBridge = bridged.has(u);
+      const ux = round(unionX(u));
+      let uy;
+      if (isBridge) {
+        const rowIdx = who(partners[0]).row;
+        const slot = gutterSlots.get(rowIdx) || 0;
+        gutterSlots.set(rowIdx, slot + 1);
+        const maxBottom = Math.max(...partners.map((p) => box(p)[1] + box(p)[3]));
+        const minTop = Math.min(...partners.map((p) => box(p)[1]));
+        const useAbove = !children.length && rowIdx === rows.length - 1 && rowIdx > 0;
+        uy = round(useAbove ? minTop - 16 - slot * 12 : maxBottom + 14 + slot * 12);
+      } else {
+        uy = same ? rows[who(partners[0]).row] : round(mean(partners.map((p) => at(p)[1])));
+      }
+      return { partners, ...(children.length && { children }), ...(isBridge && { bridge: true }), ...rest, at: [ux, uy] };
     });
     // Buses that share the space between two rows step apart when they overlap.
     const lanes = new Map();
     outUnions.filter((u) => u.children && u.busY === undefined).forEach((u) => {
-      const top = Math.max(...u.partners.map((p) => box(p)[1] + box(p)[3])), bottom = Math.min(...u.children.map((c) => box(c)[1]));
+      const partnerBottom = Math.max(...u.partners.map((p) => box(p)[1] + box(p)[3]));
+      const top = u.bridge ? Math.max(partnerBottom, u.at[1] + 9) : partnerBottom;
+      const bottom = Math.min(...u.children.map((c) => box(c)[1]));
+      if (bottom <= top + 10) {
+        // Paradox or upward/same-row child: clamp bus cleanly just below parent row
+        u.busY = round(top + 12);
+        return;
+      }
       const xs = [u.at[0], ...u.children.map((c) => at(c)[0])], span = [Math.min(...xs), Math.max(...xs)], key = top + "," + bottom;
       if (!lanes.has(key)) lanes.set(key, { top, bottom, list: [] });
       lanes.get(key).list.push({ u, span });
@@ -179,7 +219,15 @@ function tree({ rows, left = 36, right = 1364, gap = 18, couple = 40 } = {}) {
     const name = (id) => who(id).name;
     outUnions.forEach((u) => {
       const tag = u.partners.map(name).join(" and ");
-      if (!side(u)) u.partners.forEach((p) => draw("the marriage of " + tag, u.partners, [at(p), u.at]));
+      if (u.bridge) {
+        u.partners.forEach((p) => {
+          const [px, py, pw, ph] = box(p);
+          const cx = px + pw / 2, cy = py + ph / 2;
+          const ax = round(cx + Math.sign(u.at[0] - cx) * pw / 4);
+          const ay = round(u.at[1] < cy ? py - 1.5 : py + ph + 1.5);
+          draw("the marriage of " + tag, u.partners, [[ax, ay], [ax, u.at[1]], u.at]);
+        });
+      } else if (!side(u)) u.partners.forEach((p) => draw("the marriage of " + tag, u.partners, [at(p), u.at]));
       if (!u.children) return;
       const owner = "the children of " + tag, kin = [...u.partners, ...u.children];
       draw(owner, kin, [u.at, [u.at[0], u.busY]]);
@@ -201,10 +249,11 @@ function tree({ rows, left = 36, right = 1364, gap = 18, couple = 40 } = {}) {
     });
 
     const nodes = people.map(({ row, ...p }) => ({ ...p, at: at(p.id), generation: row }));
-    return { nodes, unions: outUnions, edges, crossings: [...found], box };
+    const dynamic = eras.length || presets.length ? { ...(eras.length && { eras: [...eras] }), ...(presets.length && { presets: [...presets] }) } : undefined;
+    return { nodes, unions: outUnions, edges, ...(dynamic && { dynamic }), crossings: [...found], box };
   }
 
-  return { person, marry, link, layout, people };
+  return { person, marry, link, era, preset, layout, people };
 }
 
 // A tinted strip behind each row, labelled. half is how far it reaches above and below the row.

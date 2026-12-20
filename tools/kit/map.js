@@ -76,16 +76,64 @@ function simplify(points, reach) {
 }
 const area = (p) => Math.abs(p.reduce((s, [x, y], i) => { const [a, b] = p[(i + 1) % p.length]; return s + x * b - a * y; }, 0)) / 2;
 
+// Subdivide the longest edges of a small polygon until it meets minVertices (default 5).
+function ensureMinVertices(pts, minVertices = 5, decimals = 1) {
+  if (!Array.isArray(pts) || pts.length < 3) return pts;
+  const out = pts.map(([x, y]) => [x, y]);
+  const fmt = (n) => Math.round(n * 10 ** decimals) / 10 ** decimals;
+  let guard = 0;
+  while (out.length < minVertices && guard++ < minVertices * 3) {
+    let bestIdx = 0, bestLen = -1;
+    for (let i = 0; i < out.length; i++) {
+      const a = out[i], b = out[(i + 1) % out.length];
+      const d = dist(a, b);
+      if (d > bestLen) { bestLen = d; bestIdx = i; }
+    }
+    if (bestLen <= 1e-6) break;
+    const a = out[bestIdx], b = out[(bestIdx + 1) % out.length];
+    out.splice(bestIdx + 1, 0, [fmt((a[0] + b[0]) / 2), fmt((a[1] + b[1]) / 2)]);
+  }
+  return out;
+}
+
+// Fast bounding-box intersection check against [left, top, width, height] (or [x0, y0, x1, y1] when rectIsCorners).
+function inBounds(pts, box, rectIsCorners = false) {
+  if (!Array.isArray(pts) || !pts.length || !box) return false;
+  const [x0, y0, x1, y1] = rectIsCorners ? box : [box[0], box[1], box[0] + box[2], box[1] + box[3]];
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (let i = 0; i < pts.length; i++) {
+    const [px, py] = pts[i];
+    if (px < minX) minX = px;
+    if (px > maxX) maxX = px;
+    if (py < minY) minY = py;
+    if (py > maxY) maxY = py;
+  }
+  return maxX >= x0 && minX <= x1 && maxY >= y0 && minY <= y1;
+}
+
 // ---- coasts and rivers from Natural Earth ----
 // Reads a GeoJSON file, keeps what lies in the bounds and simplifies it, all in degrees.
 // reach is the most a shore may move. islands: the smallest area kept, in square degrees.
-function trace(file, bounds, { reach = 0.1, islands = reach * reach * 8, names } = {}) {
+function trace(file, bounds, { reach = 0.1, islands = reach * reach * 8, names, minVertices = 5 } = {}) {
   const out = { land: [], water: [], rivers: [] }, two = (p) => p.map(([x, y]) => [Math.round(x * 100) / 100, Math.round(y * 100) / 100]);
-  const ring = (points, list) => { const p = clip(points, bounds); if (p.length < 3 || area(p) < islands) return; const half = Math.floor(p.length / 2), s = [...simplify(p.slice(0, half + 1), reach).slice(0, -1), ...simplify([...p.slice(half), p[0]], reach).slice(0, -1)]; if (s.length > 2) list.push(two(s)); };
+  const ring = (points, list, enforceFloor = false) => {
+    if (!inBounds(points, bounds, true)) return;
+    const p = clip(points, bounds);
+    if (p.length < 3 || area(p) < islands) return;
+    const half = Math.floor(p.length / 2);
+    let s = [...simplify(p.slice(0, half + 1), reach).slice(0, -1), ...simplify([...p.slice(half), p[0]], reach).slice(0, -1)];
+    if (s.length > 2) {
+      if (enforceFloor && minVertices > 3) s = ensureMinVertices(s, minVertices, 2);
+      list.push(two(s));
+    }
+  };
   for (const { geometry: g, properties } of JSON.parse(fs.readFileSync(file, "utf8")).features) {
     if (!g || (names && !names.includes(properties.name))) continue;
-    if (/Polygon/.test(g.type)) for (const poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates) { ring(poly[0], out.land); poly.slice(1).forEach((hole) => ring(hole, out.water)); }
-    if (/LineString/.test(g.type)) for (const l of g.type === "LineString" ? [g.coordinates] : g.coordinates) cut(l, bounds).forEach((piece) => out.rivers.push(two(simplify(piece, reach))));
+    if (/Polygon/.test(g.type)) for (const poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates) { ring(poly[0], out.land, true); poly.slice(1).forEach((hole) => ring(hole, out.water, false)); }
+    if (/LineString/.test(g.type)) for (const l of g.type === "LineString" ? [g.coordinates] : g.coordinates) {
+      if (!inBounds(l, bounds, true)) continue;
+      cut(l, bounds).forEach((piece) => out.rivers.push(two(simplify(piece, reach))));
+    }
   }
   return out;
 }
@@ -94,8 +142,26 @@ const corners = ([x, y, w, h]) => [x, y, x + w, y + h];
 // box such as the panel the map fills. A strip that runs past 180 degrees gets the next
 // turn of the globe as well. smallest drops islands of less area, in square units.
 const turns = (p) => (p.kind === "flat" ? [-360, 0, 360] : [0]);
-const shores = (p, outlines, { smallest = 6, box = p.box } = {}) => turns(p).flatMap((turn) => outlines.map((o) => clip(o.map(([lon, lat]) => p.at(lon + turn, lat)), corners(box)).map((q) => q.map(round))).filter((o) => o.length > 2 && area(o) >= smallest));
-const streams = (p, lines, { box = p.box } = {}) => turns(p).flatMap((turn) => lines.flatMap((l) => cut(l.map(([lon, lat]) => p.at(lon + turn, lat)), corners(box)).map((q) => q.map((v) => v.map(round)))));
+const shores = (p, outlines, { smallest = 6, box = p.box, minVertices = 5 } = {}) => {
+  const cBox = corners(box);
+  return turns(p).flatMap((turn) =>
+    outlines
+      .map((o) => o.map(([lon, lat]) => p.at(lon + turn, lat)))
+      .filter((proj) => inBounds(proj, cBox, true))
+      .map((proj) => clip(proj, cBox).map((q) => q.map(round)))
+      .filter((o) => o.length > 2 && area(o) >= smallest)
+      .map((o) => (minVertices > 3 ? ensureMinVertices(o, minVertices, 1) : o)),
+  );
+};
+const streams = (p, lines, { box = p.box } = {}) => {
+  const cBox = corners(box);
+  return turns(p).flatMap((turn) =>
+    lines
+      .map((l) => l.map(([lon, lat]) => p.at(lon + turn, lat)))
+      .filter((proj) => inBounds(proj, cBox, true))
+      .flatMap((proj) => cut(proj, cBox).map((q) => q.map((v) => v.map(round)))),
+  );
+};
 // A journey through points in degrees, as a soft line on the sheet.
 const path = (p, stops, { step = 14, straight = false } = {}) => { const q = stops.map(([lon, lat]) => p.at(lon, lat)); return (straight ? q : smooth(q, step)).map((v) => v.map(round)); };
 
@@ -137,7 +203,7 @@ function town(at, { cols = 5, rows = 4, block = [34, 24], street = 7, turn = 0, 
   return { blocks, spot };
 }
 
-module.exports = { flat, conic, polar, scale, clip, cut, simplify, trace, shores, streams, path, panel, range, wood, town };
+module.exports = { flat, conic, polar, scale, clip, cut, simplify, ensureMinVertices, inBounds, trace, shores, streams, path, panel, range, wood, town };
 
 // node tools/kit/map.js FILE.geojson W,S,E,N REACH prints a traced piece of the world.
 if (require.main === module) {

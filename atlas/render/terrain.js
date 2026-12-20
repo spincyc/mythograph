@@ -212,13 +212,153 @@ const AtlasTerrain = ((base) => {
     mask.fill(0, b0, b1);
   }
 
+  function polyArea(pts) {
+    if (!pts || pts.length < 3) return 0;
+    let sum = 0;
+    for (let i = 0, n = pts.length; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      const ax = a[0] < 0 ? 0 : a[0] > 1400 ? 1400 : a[0];
+      const ay = a[1] < 0 ? 0 : a[1] > 960 ? 960 : a[1];
+      const bx = b[0] < 0 ? 0 : b[0] > 1400 ? 1400 : b[0];
+      const by = b[1] < 0 ? 0 : b[1] > 960 ? 960 : b[1];
+      sum += ax * by - bx * ay;
+    }
+    return Math.abs(sum) * 0.5;
+  }
+
+  // Extend outer sheet boundaries for bleed while keeping internal panel divider edges exact.
+  function cellBleedRect(cell) {
+    const [x, y, w, h] = cell;
+    const x0 = x <= 0.5 ? -100 : x;
+    const y0 = y <= 0.5 ? -100 : y;
+    const x1 = x + w >= 1399.5 ? 1500 : x + w;
+    const y1 = y + h >= 959.5 ? 1060 : y + h;
+    return [x0, y0, x1 - x0, y1 - y0];
+  }
+
+  function cellIndexForPts(pts, cells) {
+    if (!cells || cells.length <= 1 || !pts || !pts.length) return 0;
+    let sx = 0, sy = 0;
+    for (let i = 0; i < pts.length; i++) {
+      sx += pts[i][0];
+      sy += pts[i][1];
+    }
+    const cx = Math.min(1399.5, Math.max(0.5, sx / pts.length));
+    const cy = Math.min(959.5, Math.max(0.5, sy / pts.length));
+    for (let i = 0; i < cells.length; i++) {
+      const [x, y, w, h] = cells[i];
+      if (cx >= x && cy >= y && cx <= x + w && cy <= y + h) return i;
+    }
+    return 0;
+  }
+
+  // Exact Sutherland-Hodgman polygon clip against a panel rect, dropping redundant collinear border runs.
+  function clipPolyToRect(pts, rectBox) {
+    if (!pts || pts.length < 3 || !rectBox) return pts;
+    const [x0, y0, cw, ch] = rectBox;
+    const x1 = x0 + cw, y1 = y0 + ch;
+    const sides = [[0, x0, 1], [1, y0, 1], [0, x1, -1], [1, y1, -1]];
+    let cur = pts;
+    for (let s = 0; s < 4; s++) {
+      if (!cur.length) return [];
+      const [axis, limit, sign] = sides[s];
+      const next = [];
+      for (let i = 0; i < cur.length; i++) {
+        const p = cur[i];
+        const q = cur[(i + cur.length - 1) % cur.length];
+        const pIn = sign * (p[axis] - limit) >= 0;
+        const qIn = sign * (q[axis] - limit) >= 0;
+        if (pIn !== qIn) {
+          const denom = p[axis] - q[axis];
+          const t = Math.abs(denom) > 1e-9 ? (limit - q[axis]) / denom : 0;
+          const m = [q[0] + (p[0] - q[0]) * t, q[1] + (p[1] - q[1]) * t];
+          m[axis] = limit;
+          next.push(m);
+        }
+        if (pIn) next.push(p);
+      }
+      cur = next;
+    }
+    const dedup = [];
+    for (let i = 0; i < cur.length; i++) {
+      const p = cur[i], prev = dedup[dedup.length - 1];
+      if (!prev || Math.hypot(p[0] - prev[0], p[1] - prev[1]) > 0.4) dedup.push(p);
+    }
+    if (dedup.length > 2 && Math.hypot(dedup[0][0] - dedup[dedup.length - 1][0], dedup[0][1] - dedup[dedup.length - 1][1]) <= 0.4) dedup.pop();
+    if (dedup.length < 3) return [];
+    const cleaned = [];
+    for (let i = 0; i < dedup.length; i++) {
+      const a = dedup[(i + dedup.length - 1) % dedup.length];
+      const b = dedup[i];
+      const c = dedup[(i + 1) % dedup.length];
+      const onBorder =
+        ((Math.abs(b[0] - x0) < 0.05 || Math.abs(b[0] - x1) < 0.05) && Math.abs(a[0] - b[0]) < 0.05 && Math.abs(b[0] - c[0]) < 0.05) ||
+        ((Math.abs(b[1] - y0) < 0.05 || Math.abs(b[1] - y1) < 0.05) && Math.abs(a[1] - b[1]) < 0.05 && Math.abs(b[1] - c[1]) < 0.05);
+      if (!onBorder) cleaned.push(b);
+    }
+    return cleaned.length >= 3 ? cleaned : dedup;
+  }
+
+  // Exact Liang-Barsky polyline clip against a panel rect, returning the longest clipped run inside.
+  function clipPolylineToRect(pts, rectBox) {
+    if (!pts || pts.length < 2 || !rectBox) return pts;
+    const [x0, y0, cw, ch] = rectBox;
+    const x1 = x0 + cw, y1 = y0 + ch;
+    const pieces = [];
+    let run = [];
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      let s = 0, e = 1;
+      const checks = [[-dx, a[0] - x0], [dx, x1 - a[0]], [-dy, a[1] - y0], [dy, y1 - a[1]]];
+      for (let k = 0; k < 4; k++) {
+        const [p, q] = checks[k];
+        if (p === 0) {
+          if (q < 0) { e = -1; break; }
+        } else if (p < 0) {
+          s = Math.max(s, q / p);
+        } else {
+          e = Math.min(e, q / p);
+        }
+      }
+      if (s >= e) {
+        if (run.length > 1) pieces.push(run);
+        run = [];
+        continue;
+      }
+      const pStart = [a[0] + dx * s, a[1] + dy * s];
+      const pEnd = [a[0] + dx * e, a[1] + dy * e];
+      if (s > 0 || !run.length) {
+        if (run.length > 1) pieces.push(run);
+        run = [pStart];
+      }
+      run.push(pEnd);
+    }
+    if (run.length > 1) pieces.push(run);
+    if (!pieces.length) return [];
+    pieces.sort((a, b) => polyLength(b) - polyLength(a));
+    return pieces[0];
+  }
+
   // Generate one deterministic LOD tier of woodland trees using O(1) bitmask checks.
-  function generateTreesLod(forestPolys, forestBoxes, scale, lod, hasCoast, coastMask, lakeMask, lakeEdgeIdx, forestMask, edgeOut) {
+  // Automatically adapts grid spacing when total forest area / small symbolScale would exceed the sheet stamp cap.
+  function generateTreesLod(forestPolys, forestBoxes, scale, lod, hasCoast, coastMask, lakeMask, lakeEdgeIdx, forestMask, edgeOut, forestDensity = 1) {
     if (!forestPolys.length) return [];
     const treeRand = random(lod === 0 ? 3803 : 3804);
+    const density = Math.max(0.05, Math.min(2, Number.isFinite(forestDensity) ? forestDensity : 1));
     const treeMult = Math.sqrt(scale);
-    const stepX = Math.max(5.5, 7.2 * treeMult);
-    const stepY = Math.max(4.8, 6.2 * treeMult);
+    let stepX = Math.max(5.5, 7.2 * treeMult) / Math.sqrt(density);
+    let stepY = Math.max(4.8, 6.2 * treeMult) / Math.sqrt(density);
+    const maxTrees = lod === 0 ? 1800 : 1200;
+    const totalArea = forestPolys.reduce((s, p) => s + polyArea(p), 0);
+    const estCount = (totalArea / (stepX * stepY)) * (lod === 0 ? 0.86 : 0.65);
+    let sizeBoost = 1;
+    if (estCount > maxTrees) {
+      const widen = Math.sqrt(estCount / maxTrees);
+      stepX *= widen;
+      stepY *= widen;
+      sizeBoost = Math.min(1.22, Math.pow(widen, 0.28));
+    }
     const lakeTreeClear = 4.5 * scale;
     const out = [];
     let singleMask = null;
@@ -235,14 +375,17 @@ const AtlasTerrain = ((base) => {
         buildPolyMask(singleWrap, 1400, 960, singleMask);
         activeMask = singleMask;
       }
-      for (let y = box[1]; y < box[3]; y += stepY) {
-        for (let x = box[0]; x < box[2]; x += stepX) {
+      const bx0 = Math.max(0, box[0]), bx1 = Math.min(1400, box[2]);
+      const by0 = Math.max(0, box[1]), by1 = Math.min(960, box[3]);
+      for (let y = by0; y < by1; y += stepY) {
+        for (let x = bx0; x < bx1; x += stepX) {
           if (lod === 0) {
             const tx = x + treeRand() * stepX * 1.1;
             const ty = y + treeRand() * stepY * 0.92;
             if (treeRand() >= 0.14) {
-              const sz = (0.48 + treeRand() * 0.5) * treeMult;
+              const sz = (0.48 + treeRand() * 0.5) * treeMult * sizeBoost;
               const kind = Math.floor(treeRand() * 8);
+              if (tx < -12 || tx > 1412 || ty < -12 || ty > 972) continue;
               if (!maskTest(activeMask, tx, ty)) continue;
               if (hasCoast && !maskTest(coastMask, tx, ty)) continue;
               if (lakeMask && (maskTest(lakeMask, tx, ty) || closestOnEdgeIndex(lakeEdgeIdx, tx, ty, lakeTreeClear, edgeOut))) continue;
@@ -252,8 +395,9 @@ const AtlasTerrain = ((base) => {
             if (treeRand() < 0.65) {
               const ux = x + (0.45 + treeRand() * 0.8) * stepX;
               const uy = y + (0.45 + treeRand() * 0.8) * stepY;
-              const sz = (0.4 + treeRand() * 0.42) * treeMult;
+              const sz = (0.4 + treeRand() * 0.42) * treeMult * sizeBoost;
               const kind = Math.floor(treeRand() * 8);
+              if (ux < -12 || ux > 1412 || uy < -12 || uy > 972) continue;
               if (!maskTest(activeMask, ux, uy)) continue;
               if (hasCoast && !maskTest(coastMask, ux, uy)) continue;
               if (lakeMask && (maskTest(lakeMask, ux, uy) || closestOnEdgeIndex(lakeEdgeIdx, ux, uy, lakeTreeClear, edgeOut))) continue;
@@ -265,13 +409,20 @@ const AtlasTerrain = ((base) => {
       if (overlaps) clearMaskRows(singleMask, box);
     }
     out.sort((a, b) => a[1] - b[1]);
+    // Hard safety cap preserving uniform deterministic vertical distribution
+    if (out.length > Math.ceil(maxTrees * 1.15)) {
+      const capped = new Array(maxTrees);
+      const stride = out.length / maxTrees;
+      for (let i = 0; i < maxTrees; i++) capped[i] = out[Math.floor(i * stride)];
+      return capped;
+    }
     return out;
   }
 
   function populateLod(geom, targetLod, lakeMask, lakeEdgeIdx, forestMask, edgeOut) {
     const input = geom._lodInput;
     if (!input) return geom;
-    const { ridges, scale, survey } = input;
+    const { ridges, scale, survey, forestDensity } = input;
     const cur = geom._maxLod ?? 0;
 
     if (cur < 1 && targetLod >= 1) {
@@ -288,6 +439,7 @@ const AtlasTerrain = ((base) => {
           lakeEdgeIdx,
           forestMask,
           edgeOut,
+          forestDensity,
         );
       }
     }
@@ -324,80 +476,111 @@ const AtlasTerrain = ((base) => {
     const hasCoast = land.coast.length > 0;
     const coastRand = random(7346);
     const cells = panelCells(geo.panels);
+    const hasPanels = Boolean(cells && cells.length > 1);
+    const bleedRects = hasPanels ? cells.map(cellBleedRect) : null;
     const edgeOut = { d2: 0, qx: 0, qy: 0, t: 0 };
 
-    function clampToPanel(pts, rawPoly) {
-      if (!cells || !rawPoly.length) return pts;
-      let sx = 0, sy = 0;
-      for (const p of rawPoly) {
-        sx += p[0];
-        sy += p[1];
-      }
-      const cx = sx / rawPoly.length, cy = sy / rawPoly.length;
-      const cell = cells.find(([x, y, w, h]) => cx >= x && cy >= y && cx <= x + w && cy <= y + h);
-      if (!cell) return pts;
-      const [x0, y0, cw, ch] = cell;
-      const x1 = x0 + cw, y1 = y0 + ch;
-      return pts.map(([x, y]) => [Math.min(x1, Math.max(x0, x)), Math.min(y1, Math.max(y0, y))]);
+    function clipToPanel(pts, rawPoly) {
+      if (!hasPanels || !rawPoly.length) return { pts, panel: 0 };
+      const pi = cellIndexForPts(rawPoly, cells);
+      const clipped = clipPolyToRect(pts, bleedRects[pi]);
+      return { pts: clipped.length >= 3 ? clipped : pts, panel: pi };
     }
 
     const survey = !!geo.survey;
-    const coastPolys = hasCoast
-      ? survey
-        ? land.coast.map((p) => clampToPanel(p, p))
-        : land.coast.map((p) => clampToPanel(organicPoints(p, coastRand, 0.28, true, 2.7, "coast"), p))
+    const coastTagged = hasCoast
+      ? land.coast.map((p) => {
+          const raw = survey ? p : organicPoints(p, coastRand, 0.28, true, 2.7, "coast");
+          return clipToPanel(raw, p);
+        })
       : [];
+    const coastPolys = coastTagged.map((c) => c.pts);
     const coastBoxes = coastPolys.map(polyBox);
-    const coastPath = hasCoast
-      ? coastPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("")
-      : "M-100,-100H1500V1060H-100Z";
+    const polyPath = (p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true));
+    const coastPath = hasCoast ? coastPolys.map(polyPath).join("") : "M-100,-100H1500V1060H-100Z";
+    const panelCoastPaths = hasPanels
+      ? cells.map((_, pi) => coastTagged.filter((c) => c.panel === pi).map((c) => polyPath(c.pts)).join(""))
+      : null;
     const coastMask = hasCoast ? buildPolyMask(coastPolys) : null;
     const coastEdgeIdx = hasCoast ? buildEdgeIndex(coastPolys, 32) : null;
 
     const lakeRand = random(5113);
-    const lakePolys = survey ? land.lakes : land.lakes.map((p) => organicPoints(p, lakeRand, 0.24, true, 3.0, "lake"));
+    const lakeTagged = land.lakes.map((p) => {
+      const raw = survey ? p : organicPoints(p, lakeRand, 0.24, true, 3.0, "lake");
+      return clipToPanel(raw, p);
+    });
+    const lakePolys = lakeTagged.map((l) => l.pts);
     const lakeBoxes = lakePolys.map(polyBox);
-    const lakePath = lakePolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
+    const lakePath = lakePolys.map(polyPath).join("");
+    const panelLakePaths = hasPanels
+      ? cells.map((_, pi) => lakeTagged.filter((l) => l.panel === pi).map((l) => polyPath(l.pts)).join(""))
+      : null;
     const lakeMask = lakePolys.length ? buildPolyMask(lakePolys) : null;
     const lakeEdgeIdx = lakePolys.length ? buildEdgeIndex(lakePolys, 32) : null;
 
     const riverRand = random(6197);
-    const riverGeoms = land.rivers.map((raw) => {
-      const pts = survey ? raw.slice() : organicPoints(raw, riverRand, 0.17, false, 3.2, "river");
-      if (!survey && pts.length >= 2 && hasCoast) {
-        const end = pts[pts.length - 1], prev = pts[pts.length - 2];
-        if (maskTest(coastMask, end[0], end[1])) {
-          const snapped = snapEndpoint(end, prev, coastEdgeIdx, lakeEdgeIdx, edgeOut);
-          if (snapped) pts.push(snapped);
+    const riverGeoms = land.rivers
+      .map((raw) => {
+        const pi = hasPanels ? cellIndexForPts(raw, cells) : 0;
+        let pts = survey ? raw.slice() : organicPoints(raw, riverRand, 0.17, false, 3.2, "river");
+        if (hasPanels) {
+          const clipped = clipPolylineToRect(pts, bleedRects[pi]);
+          if (clipped.length >= 2) pts = clipped;
         }
-      }
-      const len = polyLength(pts);
-      const tiers = splitTaper(pts);
-      return { pts, len, tiers };
-    });
+        if (!survey && pts.length >= 2 && hasCoast) {
+          const end = pts[pts.length - 1], prev = pts[pts.length - 2];
+          if (maskTest(coastMask, end[0], end[1])) {
+            const snapped = snapEndpoint(end, prev, coastEdgeIdx, lakeEdgeIdx, edgeOut);
+            if (snapped) {
+              if (!hasPanels || (snapped[0] >= bleedRects[pi][0] && snapped[0] <= bleedRects[pi][0] + bleedRects[pi][2] && snapped[1] >= bleedRects[pi][1] && snapped[1] <= bleedRects[pi][1] + bleedRects[pi][3])) {
+                pts.push(snapped);
+              }
+            }
+          }
+        }
+        const len = polyLength(pts);
+        const tiers = splitTaper(pts);
+        return { pts, len, tiers, _panel: pi };
+      })
+      .filter((r) => r.pts.length >= 2);
 
     const forestRand = random(37);
-    const forestPolys = survey ? land.forests : land.forests.map((p) => organicPoints(p, forestRand, 0.34, true, 3.4, "forest"));
+    const forestTagged = land.forests.map((p) => {
+      const raw = survey ? p : organicPoints(p, forestRand, 0.34, true, 3.4, "forest");
+      return clipToPanel(raw, p);
+    });
+    const forestPolys = forestTagged.map((f) => f.pts);
     const forestBoxes = forestPolys.map(polyBox);
-    const forestPath = forestPolys.length
-      ? forestPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("")
-      : "";
+    const forestPath = forestPolys.length ? forestPolys.map(polyPath).join("") : "";
+    const panelForestPaths = hasPanels
+      ? cells.map((_, pi) => forestTagged.filter((f) => f.panel === pi).map((f) => polyPath(f.pts)).join(""))
+      : null;
     const forestMask = forestPolys.length ? buildPolyMask(forestPolys) : null;
 
     const desertRand = random(8819);
-    const desertPolys = (land.deserts || []).map((p) =>
-      survey ? p : clampToPanel(organicPoints(p, desertRand, 0.3, true, 4.0, "desert"), p),
-    );
+    const desertTagged = (land.deserts || []).map((p) => {
+      const raw = survey ? p : organicPoints(p, desertRand, 0.3, true, 4.0, "desert");
+      return clipToPanel(raw, p);
+    });
+    const desertPolys = desertTagged.map((d) => d.pts);
     const desertBoxes = desertPolys.map(polyBox);
-    const desertPath = desertPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
+    const desertPath = desertPolys.map(polyPath).join("");
+    const panelDesertPaths = hasPanels
+      ? cells.map((_, pi) => desertTagged.filter((d) => d.panel === pi).map((d) => polyPath(d.pts)).join(""))
+      : null;
     const desertMask = desertPolys.length ? buildPolyMask(desertPolys) : null;
 
     const marshRand = random(9127);
-    const marshPolys = (land.marshes || []).map((p) =>
-      survey ? p : clampToPanel(organicPoints(p, marshRand, 0.3, true, 4.0, "marsh"), p),
-    );
+    const marshTagged = (land.marshes || []).map((p) => {
+      const raw = survey ? p : organicPoints(p, marshRand, 0.3, true, 4.0, "marsh");
+      return clipToPanel(raw, p);
+    });
+    const marshPolys = marshTagged.map((m) => m.pts);
     const marshBoxes = marshPolys.map(polyBox);
-    const marshPath = marshPolys.map((p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
+    const marshPath = marshPolys.map(polyPath).join("");
+    const panelMarshPaths = hasPanels
+      ? cells.map((_, pi) => marshTagged.filter((m) => m.panel === pi).map((m) => polyPath(m.pts)).join(""))
+      : null;
     const marshMask = marshPolys.length ? buildPolyMask(marshPolys) : null;
 
     function computeInsetQuad(pts, margin) {
@@ -426,14 +609,19 @@ const AtlasTerrain = ((base) => {
     }
 
     const blockGeoms = (land.blocks || []).map((b) => {
-      const insetPts = computeInsetQuad(b.points, b.kind === "civic" ? 2.2 : 3.2);
+      const pi = hasPanels ? cellIndexForPts(b.points, cells) : 0;
+      const pts = hasPanels ? clipPolyToRect(b.points, bleedRects[pi]) : b.points;
+      const usePts = pts.length >= 3 ? pts : b.points;
+      const insetPts = computeInsetQuad(usePts, b.kind === "civic" ? 2.2 : 3.2);
       // Only omitted hatches use the survey defaults. Both painters consume this geometry.
       const automatic = !survey ? "none" : b.kind === "civic" || b.kind === "cemetery" ? "cross" : "diagonal";
       return {
         ...b,
+        points: usePts,
+        _panel: pi,
         hatch: b.hatch === false ? "none" : b.hatch ?? automatic,
-        d: pointsToPath(b.points, true),
-        box: polyBox(b.points),
+        d: pointsToPath(usePts, true),
+        box: polyBox(usePts),
         insetPts,
         insetD: insetPts ? pointsToPath(insetPts, true) : "",
       };
@@ -446,11 +634,13 @@ const AtlasTerrain = ((base) => {
     const urbanRoadSet = new Set(["avenue", "street", "lane", "rail", "tram", "canal"]);
     const roadGeoms = (land.roads || []).map((r) => {
       const kind = r.kind || "road";
+      const pi = hasPanels ? cellIndexForPts(r.points, cells) : 0;
+      const clipped = hasPanels ? clipPolylineToRect(r.points, bleedRects[pi]) : r.points;
+      const pts = clipped.length >= 2 ? clipped : r.points;
       const straight = survey || urbanRoadSet.has(kind);
-      const cubics = straight ? [] : catmullRomCubics(r.points, false, 0.5);
+      const cubics = straight ? [] : catmullRomCubics(pts, false, 0.5);
       let midPt = null, angle = 0;
       if (straight) {
-        const pts = r.points;
         const mi = Math.floor(pts.length / 2);
         const a = pts[Math.max(0, mi - 1)], b = pts[Math.min(pts.length - 1, mi)];
         midPt = [(a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5];
@@ -466,17 +656,19 @@ const AtlasTerrain = ((base) => {
       return {
         name: r.name || "",
         kind,
+        _panel: pi,
         minZoom: r.minZoom ?? 1.8,
         straight,
-        points: r.points,
+        points: pts,
         cubics,
-        d: straight ? pointsToPath(r.points, false) : cubicsToPath(cubics, false),
+        d: straight ? pointsToPath(pts, false) : cubicsToPath(cubics, false),
         midPt,
         angle,
       };
     });
 
     const scale = geo.symbolScale || 1;
+    const forestDensity = geo.forestDensity ?? 1;
     const sqrtScale = Math.sqrt(scale);
 
     // LOD 0 peaks (primary spine + flanking foothills); LOD 1/2 populated immediately if targetLod > 0 or lazily via ensureLod().
@@ -520,7 +712,7 @@ const AtlasTerrain = ((base) => {
 
     // LOD 0 trees (skipped on surveyed urban maps so city parks render cleanly)
     const treesLod0 = !survey
-      ? generateTreesLod(forestPolys, forestBoxes, scale, 0, hasCoast, coastMask, lakeMask, lakeEdgeIdx, forestMask, edgeOut)
+      ? generateTreesLod(forestPolys, forestBoxes, scale, 0, hasCoast, coastMask, lakeMask, lakeEdgeIdx, forestMask, edgeOut, forestDensity)
       : [];
 
     // Culled ocean waves (strictly in open sea outside 18u coast buffer, 0 on inland maps)
@@ -623,6 +815,12 @@ const AtlasTerrain = ((base) => {
     const geom = {
       survey,
       hasCoast,
+      panelCells: hasPanels ? cells : null,
+      panelCoastPaths,
+      panelLakePaths,
+      panelForestPaths,
+      panelDesertPaths,
+      panelMarshPaths,
       coastPolys,
       coastBoxes,
       coastPath,
@@ -654,7 +852,7 @@ const AtlasTerrain = ((base) => {
       grass,
       _landMask: coastMask,
       _maxLod: 0,
-      _lodInput: { ridges: land.ridges, scale, survey },
+      _lodInput: { ridges: land.ridges, scale, survey, forestDensity },
     };
 
     if (targetLod > 0) {
@@ -722,10 +920,27 @@ const AtlasTerrain = ((base) => {
     return d;
   }
 
-  function definitions(c, assets, symbols, coastPath, panels, hasBlocks, survey, hasForests) {
+  function definitions(c, assets, symbols, geom, panels) {
     const fade = c.fade || "#6a4726";
     const cells = panelCells(panels);
+    const hasPanels = Boolean(cells && cells.length > 1);
+    const hasBlocks = !!(geom.blockGeoms && geom.blockGeoms.length);
+    const survey = geom.survey;
+    const hasForests = geom.forestPolys.length > 0;
     const panelClips = cells ? cells.map((box, i) => `<clipPath id="panel${i}">${rect(...box)}</clipPath>`).join("") : "";
+    const panelLandDefs = hasPanels
+      ? cells
+          .map((_, i) => {
+            const pCoast = geom.panelCoastPaths?.[i] || "";
+            const landDef = pCoast ? `${path(pCoast, `id="land_p${i}"`)}<clipPath id="clipLand_p${i}"><use href="#land_p${i}"/></clipPath>` : "";
+            const pForest = geom.panelForestPaths?.[i] || "";
+            const fDef = pForest ? path(pForest, `id="forests_p${i}"`) : "";
+            return landDef + fDef;
+          })
+          .join("")
+      : geom.forestPath
+        ? path(geom.forestPath, 'id="forests"')
+        : "";
     const blockDefs = hasBlocks
       ? `<pattern id="blkDiag" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 3.25H6.5" stroke="${c.pen}" stroke-width=".46" opacity="${c.ink ? 0.24 : 0.165}"/></pattern>` +
         `<pattern id="blkCross" width="7.5" height="7.5" patternUnits="userSpaceOnUse"><path d="M0 0L7.5 7.5M7.5 0L0 7.5" stroke="${c.pen}" stroke-width=".44" opacity="${c.ink ? 0.24 : 0.18}"/></pattern>` +
@@ -748,11 +963,13 @@ const AtlasTerrain = ((base) => {
       ? `<pattern id="inkWater" width="14" height="3.6" patternUnits="userSpaceOnUse"><path d="M0 1.8H14" stroke="${c.water}" stroke-width=".44" opacity=".25"/></pattern>` +
         `<pattern id="inkForest" width="10" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2.2" r=".42" fill="${c.pen}" opacity=".14"/><circle cx="7" cy="6.6" r=".42" fill="${c.pen}" opacity=".14"/></pattern>`
       : "";
+    const landDefRoot =
+      hasPanels && geom.hasCoast
+        ? `<g id="land">${cells.map((_, i) => (geom.panelCoastPaths?.[i] ? `<use href="#land_p${i}"/>` : "")).join("")}</g>`
+        : `${path(geom.coastPath, 'id="land"')}<clipPath id="clipLand"><use href="#land"/></clipPath>`;
     return `<defs>
       ${symbols}
-      ${path(coastPath, 'id="land"')}
-      <clipPath id="clipLand"><use href="#land"/></clipPath>
-      ${panelClips}${blockDefs}${canopyPatterns}${inkPatterns}
+      ${panelClips}${panelLandDefs}${landDefRoot}${blockDefs}${canopyPatterns}${inkPatterns}
       <radialGradient id="landTint"><stop stop-color="${c.landCenter}"/><stop offset=".78" stop-color="${c.landMiddle}"/><stop offset="1" stop-color="${c.landEdge}"/></radialGradient>
       <radialGradient id="ocean" cx=".47" cy=".45" r=".76"><stop stop-color="${c.oceanCenter}"/><stop offset="1" stop-color="${c.oceanEdge}"/></radialGradient>
       <radialGradient id="fade"><stop offset=".68" stop-color="${fade}" stop-opacity="0"/><stop offset="1" stop-color="${fade}" stop-opacity=".26"/></radialGradient>
@@ -785,7 +1002,7 @@ const AtlasTerrain = ((base) => {
     return sea;
   }
 
-  function shoreline(c, geom, flags) {
+  function shoreline(c, geom, flags, landRef = "land") {
     if (!geom.hasCoast || !flags.showTerrain || !flags.showWater) return "";
     let out = "";
     if (c.layers.shore && !c.ink) {
@@ -799,9 +1016,9 @@ const AtlasTerrain = ((base) => {
         ];
         for (const [w, col, op, isobath] of shelves) {
           if (isobath) {
-            out += use("land", 0, 0, 1, `stroke="${c.water}" stroke-width="${round(w + 1.2)}" opacity=".12"`);
+            out += use(landRef, 0, 0, 1, `stroke="${c.water}" stroke-width="${round(w + 1.2)}" opacity=".12"`);
           }
-          out += use("land", 0, 0, 1, `stroke="${col}" stroke-width="${w}" opacity="${op}"`);
+          out += use(landRef, 0, 0, 1, `stroke="${col}" stroke-width="${w}" opacity="${op}"`);
         }
       } else {
         const bands = [
@@ -813,7 +1030,7 @@ const AtlasTerrain = ((base) => {
           [5, 0.18],
         ];
         out += bands
-          .map(([w, op]) => use("land", 0, 0, 1, `stroke="${c.shore}" stroke-width="${w}" opacity="${op}"`))
+          .map(([w, op]) => use(landRef, 0, 0, 1, `stroke="${c.shore}" stroke-width="${w}" opacity="${op}"`))
           .join("");
       }
     }
@@ -830,16 +1047,16 @@ const AtlasTerrain = ((base) => {
         out += rings
           .map(
             ([w, op, gap]) =>
-              use("land", 0, 0, 1, `stroke="${c.water}" stroke-width="${w}" opacity="${op}"`) +
-              use("land", 0, 0, 1, `stroke="${c.foam}" stroke-width="${round(Math.max(0.4, w - gap))}" opacity="1"`),
+              use(landRef, 0, 0, 1, `stroke="${c.water}" stroke-width="${w}" opacity="${op}"`) +
+              use(landRef, 0, 0, 1, `stroke="${c.foam}" stroke-width="${round(Math.max(0.4, w - gap))}" opacity="1"`),
           )
           .join("");
       } else {
         out += [20, 12, 5.5]
           .map(
             (w) =>
-              use("land", 0, 0, 1, `stroke="${c.water}" stroke-width="${w}" opacity=".17"`) +
-              use("land", 0, 0, 1, `stroke="${c.foam}" stroke-width="${w - 1.4}" opacity=".42"`),
+              use(landRef, 0, 0, 1, `stroke="${c.water}" stroke-width="${w}" opacity=".17"`) +
+              use(landRef, 0, 0, 1, `stroke="${c.foam}" stroke-width="${w - 1.4}" opacity=".42"`),
           )
           .join("");
       }
@@ -847,10 +1064,10 @@ const AtlasTerrain = ((base) => {
     return group('fill="none" stroke-linejoin="round"', out);
   }
 
-  function riversMarkup(c, geom) {
+  function riversMarkup(c, riverGeoms) {
     const rw = c.weights.river;
     const tiers = ["", "", ""];
-    for (const r of geom.riverGeoms) {
+    for (const r of riverGeoms) {
       const [p0, p1, p2] = r.tiers;
       if (p0) tiers[0] += smoothPolyPath(p0, false);
       if (p1) tiers[1] += smoothPolyPath(p1, false);
@@ -864,36 +1081,36 @@ const AtlasTerrain = ((base) => {
       halo += path(tiers[i], `stroke="${c.paper}" stroke-width="${round(widths[i] + (c.modern ? 1.0 : 1.4))}" opacity="${haloOp}"`);
       ink += path(tiers[i], `stroke="${c.water}" stroke-width="${round(widths[i])}"`);
     }
-    return group('fill="none" stroke-linecap="round" stroke-linejoin="round"', halo + ink);
+    return halo || ink ? group('fill="none" stroke-linecap="round" stroke-linejoin="round"', halo + ink) : "";
   }
 
-  function lakesMarkup(c, geom) {
-    if (!geom.lakePath) return "";
+  function lakesMarkup(c, lakePath) {
+    if (!lakePath) return "";
     if (c.ink) {
       return (
-        path(geom.lakePath, `fill="${c.paper}" stroke="none"`) +
-        path(geom.lakePath, `fill="url(#inkWater)" stroke="${c.water}" stroke-width="1.05" stroke-linejoin="round"`) +
-        path(geom.lakePath, `fill="none" stroke="${c.water}" stroke-width="3.2" opacity=".16" stroke-linejoin="round"`)
+        path(lakePath, `fill="${c.paper}" stroke="none"`) +
+        path(lakePath, `fill="url(#inkWater)" stroke="${c.water}" stroke-width="1.05" stroke-linejoin="round"`) +
+        path(lakePath, `fill="none" stroke="${c.water}" stroke-width="3.2" opacity=".16" stroke-linejoin="round"`)
       );
     }
-    let body = path(geom.lakePath, `fill="${c.sea}" stroke="${c.water}" stroke-width=".95" stroke-linejoin="round"`);
+    let body = path(lakePath, `fill="${c.sea}" stroke="${c.water}" stroke-width=".95" stroke-linejoin="round"`);
     body += path(
-      geom.lakePath,
+      lakePath,
       `fill="none" stroke="${c.shore}" stroke-width="${c.modern ? "2.6" : "3.2"}" opacity="${c.modern ? ".36" : ".28"}" stroke-linejoin="round"`,
     );
     return body;
   }
 
-  function blocksMarkup(c, geom, zoomRatio = 1, box = null) {
-    if (!geom.blockGeoms?.length) return "";
+  function blocksMarkup(c, blockGeoms, survey, zoomRatio = 1, box = null) {
+    if (!blockGeoms?.length) return "";
     const maxMinZ = Math.max(1.5, zoomRatio);
-    const civicMaxMinZ = geom.survey ? Math.max(2.4, zoomRatio) : maxMinZ;
+    const civicMaxMinZ = survey ? Math.max(2.4, zoomRatio) : maxMinZ;
     const x0 = box ? box[0] - 20 : -Infinity;
     const y0 = box ? box[1] - 20 : -Infinity;
     const x1 = box ? box[0] + box[2] + 20 : Infinity;
     const y1 = box ? box[1] + box[3] + 20 : Infinity;
     let out = "";
-    for (const b of geom.blockGeoms) {
+    for (const b of blockGeoms) {
       const lim = b.kind === "civic" ? civicMaxMinZ : maxMinZ;
       if ((b.minZoom ?? 1) > lim) continue;
       if (box && (b.box[2] < x0 || b.box[0] > x1 || b.box[3] < y0 || b.box[1] > y1)) continue;
@@ -919,7 +1136,7 @@ const AtlasTerrain = ((base) => {
         out += path(b.d, `fill="url(#${pat})" stroke="none"`);
       }
       // Ordnance Survey / Baedeker block-inset architectural courtyard or plinth framing
-      if (geom.survey && b.insetD) {
+      if (survey && b.insetD) {
         if (isCivic) {
           out += path(b.insetD, `fill="none" stroke="${c.pen}" stroke-width=".45" stroke-opacity=".46"`);
         } else if (!isCem) {
@@ -930,12 +1147,12 @@ const AtlasTerrain = ((base) => {
     return out;
   }
 
-  function roadsMarkup(c, geom, zoomRatio = 1) {
-    if (!geom.roadGeoms.length) return "";
+  function roadsMarkup(c, roadGeoms, survey, zoomRatio = 1) {
+    if (!roadGeoms.length) return "";
     const ss = zoomRatio > 1.45 ? 1 / Math.pow(zoomRatio, 0.56) : 1;
     let out = "";
 
-    const hw = geom.roadGeoms.filter((r) => r.kind === "highway").map((r) => r.d).join("");
+    const hw = roadGeoms.filter((r) => r.kind === "highway").map((r) => r.d).join("");
     if (hw) {
       const rw = 1.35 * ss;
       const alpha = zoomRatio > 1.45 ? Math.min(0.88, 0.48 + (zoomRatio - 1.45) * 0.32) : 0.48;
@@ -948,7 +1165,7 @@ const AtlasTerrain = ((base) => {
     }
 
     // Standard fantasy/regional roads (matches Canvas2D atlas/canvas.js:1969-1989)
-    const roads = geom.roadGeoms.filter((r) => r.kind === "road").map((r) => r.d).join("");
+    const roads = roadGeoms.filter((r) => r.kind === "road").map((r) => r.d).join("");
     if (roads) {
       const rw = 1.02 * ss;
       const alpha = zoomRatio > 1.45 ? Math.min(0.88, 0.52 + (zoomRatio - 1.45) * 0.32) : 0.52;
@@ -961,7 +1178,7 @@ const AtlasTerrain = ((base) => {
     }
 
     // Backcountry tracks & trails (matches Canvas2D atlas/canvas.js:1969-1989)
-    const tracks = geom.roadGeoms.filter((r) => r.kind === "track").map((r) => r.d).join("");
+    const tracks = roadGeoms.filter((r) => r.kind === "track").map((r) => r.d).join("");
     if (tracks) {
       const rw = 0.8 * ss;
       const alpha = zoomRatio > 1.45 ? Math.min(0.82, 0.44 + (zoomRatio - 1.45) * 0.3) : 0.44;
@@ -973,47 +1190,47 @@ const AtlasTerrain = ((base) => {
         );
     }
 
-    const canals = geom.roadGeoms.filter((r) => r.kind === "canal").map((r) => r.d).join("");
+    const canals = roadGeoms.filter((r) => r.kind === "canal").map((r) => r.d).join("");
     if (canals) {
       out +=
         path(canals, `stroke="${c.water}" stroke-width="${round(2.6 * ss)}" opacity=".88"`) +
         path(canals, `stroke="${c.ink ? "#ffffff" : c.sea}" stroke-width="${round(1.25 * ss)}"`);
     }
-    const avenues = geom.roadGeoms.filter((r) => r.kind === "avenue").map((r) => r.d).join("");
+    const avenues = roadGeoms.filter((r) => r.kind === "avenue").map((r) => r.d).join("");
     if (avenues) {
       out +=
         path(avenues, `stroke="${c.pen}" stroke-width="${round(2.15 * ss)}" opacity="${c.ink ? 0.72 : 0.56}"`) +
         path(avenues, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width="${round(1.15 * ss)}"`);
     }
     const streetMaxZ = Math.max(2.4, zoomRatio);
-    const streets = geom.roadGeoms.filter((r) => r.kind === "street" && r.minZoom <= streetMaxZ).map((r) => r.d).join("");
+    const streets = roadGeoms.filter((r) => r.kind === "street" && r.minZoom <= streetMaxZ).map((r) => r.d).join("");
     if (streets) {
       out +=
         path(streets, `stroke="${c.pen}" stroke-width="${round(1.15 * ss)}" opacity="${c.ink ? 0.54 : 0.44}"`) +
         path(streets, `stroke="${c.ink ? "#ffffff" : c.paper}" stroke-width="${round(0.55 * ss)}" opacity=".84"`);
     }
     const lanes =
-      geom.survey || zoomRatio >= 2.2
-        ? geom.roadGeoms.filter((r) => r.kind === "lane" && (geom.survey || r.minZoom <= zoomRatio)).map((r) => r.d).join("")
+      survey || zoomRatio >= 2.2
+        ? roadGeoms.filter((r) => r.kind === "lane" && (survey || r.minZoom <= zoomRatio)).map((r) => r.d).join("")
         : "";
     if (lanes) {
       out += path(lanes, `stroke="${c.pen}" stroke-width="${round(0.46 * ss)}" opacity="${c.ink ? 0.36 : 0.3}"`);
     }
     const tramMaxZ = Math.max(2.2, zoomRatio);
-    const trams = geom.roadGeoms.filter((r) => r.kind === "tram" && r.minZoom <= tramMaxZ).map((r) => r.d).join("");
+    const trams = roadGeoms.filter((r) => r.kind === "tram" && r.minZoom <= tramMaxZ).map((r) => r.d).join("");
     if (trams) {
       out += path(
         trams,
         `stroke="${c.ink ? c.pen : c.water}" stroke-width="${round(0.8 * ss)}" stroke-dasharray="${round(3 * ss)} ${round(2.4 * ss)}" opacity=".72"`,
       );
     }
-    const rails = geom.roadGeoms.filter((r) => r.kind === "rail").map((r) => r.d).join("");
+    const rails = roadGeoms.filter((r) => r.kind === "rail").map((r) => r.d).join("");
     if (rails) {
       out +=
         path(rails, `stroke="${c.pen}" stroke-width="${round(1.05 * ss)}" opacity=".82"`) +
         path(rails, `stroke="${c.pen}" stroke-width="${round(2.8 * ss)}" stroke-dasharray="${round(1 * ss)} ${round(4.2 * ss)}" opacity=".62"`);
     }
-    const walls = geom.roadGeoms.filter((r) => r.kind === "wall").map((r) => r.d).join("");
+    const walls = roadGeoms.filter((r) => r.kind === "wall").map((r) => r.d).join("");
     if (walls) {
       out +=
         path(walls, `stroke="${c.paper}" stroke-width="${round(3.4 * ss)}" stroke-linecap="butt" stroke-linejoin="miter" opacity=".64"`) +
@@ -1024,8 +1241,8 @@ const AtlasTerrain = ((base) => {
     return out ? group('fill="none" stroke-linecap="round" stroke-linejoin="round"', out) : "";
   }
 
-  function sealanesMarkup(c, geom) {
-    const lanes = geom.roadGeoms.filter((r) => r.kind === "sealane").map((r) => r.d).join("");
+  function sealanesMarkup(c, roadGeoms) {
+    const lanes = roadGeoms.filter((r) => r.kind === "sealane").map((r) => r.d).join("");
     if (!lanes) return "";
     return path(
       lanes,
@@ -1033,41 +1250,58 @@ const AtlasTerrain = ((base) => {
     );
   }
 
-  function biomesMarkup(c, geom) {
+  function inBox(pt, box) {
+    return !box || (pt[0] >= box[0] && pt[0] <= box[0] + box[2] && pt[1] >= box[1] && pt[1] <= box[1] + box[3]);
+  }
+
+  function biomesMarkup(c, geom, panelIdx = -1, cellBox = null) {
     let out = "";
-    if (geom.desertPath) {
+    const dPath = panelIdx >= 0 ? geom.panelDesertPaths?.[panelIdx] || "" : geom.desertPath;
+    if (dPath) {
       if (!c.ink && !c.modern) {
         out +=
-          path(geom.desertPath, `fill="#dfb87a" opacity=".24"`) +
-          path(geom.desertPath, `fill="none" stroke="#dfb87a" stroke-width="10" opacity=".12" stroke-linejoin="round"`);
+          path(dPath, `fill="#dfb87a" opacity=".24"`) +
+          path(dPath, `fill="none" stroke="#dfb87a" stroke-width="10" opacity=".12" stroke-linejoin="round"`);
       }
-      if (geom.dunes.length) {
+      const dunes = cellBox ? geom.dunes.filter((p) => inBox(p, cellBox)) : geom.dunes;
+      const dots = cellBox ? geom.sandDots.filter((p) => inBox(p, cellBox)) : geom.sandDots;
+      if (dunes.length) {
         out += path(
-          duneBatchPath(geom.dunes),
+          duneBatchPath(dunes),
           `fill="none" stroke="${c.ink ? c.pen : c.trim}" stroke-width="${c.ink ? ".5" : ".55"}" stroke-linecap="round" opacity="${c.modern ? ".22" : c.ink ? ".46" : ".38"}"`,
         );
       }
-      if (geom.sandDots.length) {
+      if (dots.length) {
         out += path(
-          sandDotBatchPath(geom.sandDots),
+          sandDotBatchPath(dots),
           `fill="none" stroke="${c.ink ? c.pen : c.trim}" stroke-width="${c.ink ? ".7" : ".75"}" stroke-linecap="round" opacity="${c.modern ? ".18" : c.ink ? ".34" : ".28"}"`,
         );
       }
     }
-    if (geom.marshPath) {
+    const mPath = panelIdx >= 0 ? geom.panelMarshPaths?.[panelIdx] || "" : geom.marshPath;
+    if (mPath) {
       if (!c.ink && !c.modern) {
         out +=
-          path(geom.marshPath, `fill="${c.forest}" opacity=".20"`) +
-          path(geom.marshPath, `fill="none" stroke="${c.forest}" stroke-width="8" opacity=".10" stroke-linejoin="round"`);
+          path(mPath, `fill="${c.forest}" opacity=".20"`) +
+          path(mPath, `fill="none" stroke="${c.forest}" stroke-width="8" opacity=".10" stroke-linejoin="round"`);
       }
-      if (geom.reeds.length) {
+      const reeds = cellBox ? geom.reeds.filter((p) => inBox(p, cellBox)) : geom.reeds;
+      if (reeds.length) {
         out += path(
-          reedBatchPath(geom.reeds),
+          reedBatchPath(reeds),
           `fill="none" stroke="${c.ink ? c.pen : c.water}" stroke-width="${c.ink ? ".46" : ".52"}" stroke-linecap="round" opacity="${c.modern ? ".24" : c.ink ? ".48" : ".42"}"`,
         );
       }
     }
     return out;
+  }
+
+  function intersectBoxes(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    const x0 = Math.max(a[0], b[0]), y0 = Math.max(a[1], b[1]);
+    const x1 = Math.min(a[0] + a[2], b[0] + b[2]), y1 = Math.min(a[1] + a[3], b[1] + b[3]);
+    return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : [x0, y0, 0, 0];
   }
 
   function renderGlyphUses(items, prefix, maxLod, glyphScale, box, pad) {
@@ -1086,71 +1320,82 @@ const AtlasTerrain = ((base) => {
     return out;
   }
 
-  function mainland(c, data, geom, flags, box, zoomRatio) {
+  function mainland(c, data, geom, flags, box, zoomRatio, panelIdx = -1, cellBox = null) {
     const { relief } = data;
     const { layers } = c;
+    const landRef = panelIdx >= 0 ? `land_p${panelIdx}` : "land";
+    const clipRef = panelIdx >= 0 ? `clipLand_p${panelIdx}` : "clipLand";
+    const forestRef = panelIdx >= 0 ? `forests_p${panelIdx}` : "forests";
+    const hasPanelForest = panelIdx >= 0 ? Boolean(geom.panelForestPaths?.[panelIdx]) : Boolean(geom.forestPath);
+    const activeBox = cellBox ? intersectBoxes(box, cellBox) : box;
+    const pBlocks = panelIdx >= 0 ? (geom.blockGeoms || []).filter((b) => b._panel === panelIdx) : geom.blockGeoms;
+    const pRoads = panelIdx >= 0 ? geom.roadGeoms.filter((r) => r._panel === panelIdx) : geom.roadGeoms;
+    const pRivers = panelIdx >= 0 ? geom.riverGeoms.filter((r) => r._panel === panelIdx) : geom.riverGeoms;
+    const pLakePath = panelIdx >= 0 ? geom.panelLakePaths?.[panelIdx] || "" : geom.lakePath;
+
     let body =
       c.usesRelief && relief && flags.showTerrain
         ? `<image width="1400" height="960" href="${relief}"/>`
         : rect(...world, `fill="${c.base === "tint" || (c.usesRelief && !flags.showTerrain) ? "url(#landTint)" : c.paper}"`);
     if (flags.showTerrain) {
       if (layers.wash && geom.hasCoast) {
-        body += use("land", 0, 0, 1, `stroke="${c.wash}" fill="none" stroke-width="13" opacity=".2"`);
+        body += use(landRef, 0, 0, 1, `stroke="${c.wash}" fill="none" stroke-width="13" opacity=".2"`);
       } else if (c.ink && geom.hasCoast) {
-        body += use("land", 0, 0, 1, `stroke="${c.pen}" fill="none" stroke-width="3.2" opacity=".08"`);
+        body += use(landRef, 0, 0, 1, `stroke="${c.pen}" fill="none" stroke-width="3.2" opacity=".08"`);
       }
       if (layers.grass && geom.grass.length) {
-        body += path(grassBatchPath(geom.grass), `fill="none" stroke="${c.green}" stroke-width=".55" opacity=".46"`);
+        const gPts = cellBox ? geom.grass.filter((p) => inBox(p, cellBox)) : geom.grass;
+        if (gPts.length) body += path(grassBatchPath(gPts), `fill="none" stroke="${c.green}" stroke-width=".55" opacity=".46"`);
       }
-      if (geom.blockGeoms?.length) body += blocksMarkup(c, geom, zoomRatio, box);
-      body += biomesMarkup(c, geom);
-      if (geom.forestPolys.length) {
-        const fPath = geom.forestPath ?? geom.forestPolys.map((p) => (geom.survey ? pointsToPath(p, true) : smoothPolyPath(p, true))).join("");
+      if (pBlocks?.length) body += blocksMarkup(c, pBlocks, geom.survey, zoomRatio, activeBox);
+      body += biomesMarkup(c, geom, panelIdx, cellBox);
+      if (hasPanelForest) {
         if (layers.forest) {
           if (geom.survey) {
             body +=
-              path(fPath, `fill="${c.ink ? "#eaeaea" : c.forest}" opacity="${c.ink ? 0.72 : 0.36}"`) +
-              (!c.ink ? path(fPath, 'fill="url(#surveyPark)" stroke="none"') : "") +
-              path(fPath, `fill="none" stroke="${c.ink ? c.pen : c.green}" stroke-width=".78" opacity=".68" stroke-linejoin="round"`);
+              use(forestRef, 0, 0, 1, `fill="${c.ink ? "#eaeaea" : c.forest}" opacity="${c.ink ? 0.72 : 0.36}"`) +
+              (!c.ink ? use(forestRef, 0, 0, 1, 'fill="url(#surveyPark)" stroke="none"') : "") +
+              use(forestRef, 0, 0, 1, `fill="none" stroke="${c.ink ? c.pen : c.green}" stroke-width=".78" opacity=".68" stroke-linejoin="round"`);
           } else if (c.modern) {
             body +=
-              path(fPath, `fill="${c.forest}" opacity=".32"`) +
-              path(fPath, 'fill="url(#reliefForest)" stroke="none"') +
-              path(fPath, `fill="none" stroke="${c.forest}" stroke-width="5.2" opacity=".14" stroke-linejoin="round"`) +
-              path(fPath, `fill="none" stroke="${c.green}" stroke-width=".7" opacity=".34" stroke-linejoin="round"`);
+              use(forestRef, 0, 0, 1, `fill="${c.forest}" opacity=".32"`) +
+              use(forestRef, 0, 0, 1, 'fill="url(#reliefForest)" stroke="none"') +
+              use(forestRef, 0, 0, 1, `fill="none" stroke="${c.forest}" stroke-width="5.2" opacity=".14" stroke-linejoin="round"`) +
+              use(forestRef, 0, 0, 1, `fill="none" stroke="${c.green}" stroke-width=".7" opacity=".34" stroke-linejoin="round"`);
           } else {
             body +=
-              path(fPath, `fill="${c.forest}" opacity=".36"`) +
-              path(fPath, `fill="none" stroke="${c.forest}" stroke-width="5.5" opacity=".16" stroke-linejoin="round"`);
+              use(forestRef, 0, 0, 1, `fill="${c.forest}" opacity=".36"`) +
+              use(forestRef, 0, 0, 1, `fill="none" stroke="${c.forest}" stroke-width="5.5" opacity=".16" stroke-linejoin="round"`);
           }
         } else if (c.ink && !geom.survey) {
-          body += path(fPath, 'fill="url(#inkForest)" stroke="none"');
+          body += use(forestRef, 0, 0, 1, 'fill="url(#inkForest)" stroke="none"');
         }
       }
     }
     // Physical z-order: highways/roads -> rivers -> lakes -> hills -> trees -> peaks
-    if (flags.showNetworks && geom.roadGeoms.length) body += roadsMarkup(c, geom, zoomRatio);
-    if (flags.showWater && layers.rivers && geom.riverGeoms.length) body += riversMarkup(c, geom);
-    if (flags.showWater && layers.lakes && geom.lakePath) body += lakesMarkup(c, geom);
+    if (flags.showNetworks && pRoads.length) body += roadsMarkup(c, pRoads, geom.survey, zoomRatio);
+    if (flags.showWater && layers.rivers && pRivers.length) body += riversMarkup(c, pRivers);
+    if (flags.showWater && layers.lakes && pLakePath) body += lakesMarkup(c, pLakePath);
 
     if (flags.showTerrain) {
       const targetLod = zoomRatio >= 3.0 ? 2 : zoomRatio >= 1.45 ? 1 : 0;
       if (targetLod > 0 && (geom._maxLod ?? 2) < targetLod) ensureLod(geom, targetLod);
       const glyphScale = zoomRatio > 1.45 ? 1 / Math.pow(zoomRatio, 0.65) : 1;
+      const glyphPad = cellBox ? 2 : 26;
 
       if (layers.peaks && geom.hills?.length) {
-        body += renderGlyphUses(geom.hills, "hill", Math.min(1, targetLod), glyphScale, box, 35);
+        body += renderGlyphUses(geom.hills, "hill", Math.min(1, targetLod), glyphScale, activeBox, cellBox ? 2 : 35);
       }
       if (layers.trees && geom.trees.length) {
         const treeSrc = targetLod === 0 && geom.treesByLod ? geom.treesByLod[0] : geom.trees;
-        body += renderGlyphUses(treeSrc, "tree", Math.min(1, targetLod), glyphScale, box, 26);
+        body += renderGlyphUses(treeSrc, "tree", Math.min(1, targetLod), glyphScale, activeBox, glyphPad);
       }
       if (layers.peaks && geom.peaks.length) {
         const peakSrc = targetLod === 0 && geom.peaksByLod ? geom.peaksByLod[0] : geom.peaks;
-        body += renderGlyphUses(peakSrc, "peak", targetLod, glyphScale, box, 40);
+        body += renderGlyphUses(peakSrc, "peak", targetLod, glyphScale, activeBox, cellBox ? 2 : 40);
       }
     }
-    return group('clip-path="url(#clipLand)"', body);
+    return group(`clip-path="url(#${clipRef})"`, body);
   }
 
   function resolveFlags(opts) {
@@ -1171,22 +1416,35 @@ const AtlasTerrain = ((base) => {
     const flags = resolveFlags(opts);
     const box = opts.box && opts.box !== world ? opts.box : null;
     const zoomRatio = opts.zoomRatio ?? (box ? Math.max(1, world[2] / Math.max(1, box[2])) : 1);
+    const cells = geom.panelCells;
 
-    let body = definitions(
-      c,
-      assets,
-      symbols,
-      geom.coastPath,
-      geo.panels,
-      !!(geom.blockGeoms && geom.blockGeoms.length),
-      geom.survey,
-      geom.forestPolys.length > 0,
-    );
-    let surface =
-      ocean(c, geo, geom, flags) +
-      shoreline(c, geom, flags) +
-      (flags.showNetworks ? sealanesMarkup(c, geom) : "") +
-      mainland(c, data, geom, flags, box, zoomRatio);
+    let body = definitions(c, assets, symbols, geom, geo.panels);
+    let surface = ocean(c, geo, geom, flags);
+    if (cells && cells.length > 1) {
+      for (let pi = 0; pi < cells.length; pi++) {
+        const cellBox = cells[pi];
+        const pRoads = geom.roadGeoms.filter((r) => r._panel === pi);
+        const hasPanelCoast = Boolean(geom.panelCoastPaths?.[pi]);
+        let pBody = "";
+        if (hasPanelCoast) pBody += shoreline(c, geom, flags, `land_p${pi}`);
+        if (flags.showNetworks) pBody += sealanesMarkup(c, pRoads);
+        if (!geom.hasCoast || hasPanelCoast) {
+          pBody += mainland(c, data, geom, flags, box, zoomRatio, geom.hasCoast ? pi : -1, cellBox);
+        }
+        if (layers.coast && hasPanelCoast) {
+          pBody += use(`land_p${pi}`, 0, 0, 1, `fill="none" stroke="${c.pen}" stroke-width="${weights.coast}" stroke-linejoin="round"`);
+        }
+        if (pBody) surface += group(`clip-path="url(#panel${pi})"`, pBody);
+      }
+    } else {
+      surface +=
+        shoreline(c, geom, flags) +
+        (flags.showNetworks ? sealanesMarkup(c, geom.roadGeoms) : "") +
+        mainland(c, data, geom, flags, box, zoomRatio);
+      if (layers.coast && geom.hasCoast) {
+        surface += use("land", 0, 0, 1, `fill="none" stroke="${c.pen}" stroke-width="${weights.coast}" stroke-linejoin="round"`);
+      }
+    }
     if (layers.boundaries && flags.showBoundaries && geom.boundaryCurves.length) {
       let bPaths = "";
       for (const b of geom.boundaryCurves) {
@@ -1198,9 +1456,6 @@ const AtlasTerrain = ((base) => {
           path(b.d, `stroke="${c.boundary}" stroke-dasharray="7 3 1.4 3" fill="none" stroke-width="${weights.boundary}" stroke-linecap="round" stroke-linejoin="round"`);
       }
       surface += bPaths;
-    }
-    if (layers.coast && geom.hasCoast) {
-      surface += use("land", 0, 0, 1, `fill="none" stroke="${c.pen}" stroke-width="${weights.coast}" stroke-linejoin="round"`);
     }
     if (layers.texture && assets.grain) {
       surface += rect(...world, 'fill="url(#paper)" opacity=".78"') + rect(...world, 'fill="url(#fade)"');

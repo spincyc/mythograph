@@ -6,7 +6,8 @@ const { round, dist } = require("./shapes");
 const { sources: validateSources } = require("../../engine/geography");
 
 // The largest plate the library takes for each kind of chart, in KB of SVG.
-const LIMIT = { land: 48, genealogy: 96, timeline: 96, diagram: 224, stars: 224, elevation: 320 };
+// Illustrated land sheets (with structures or lines) receive 128 KB, synced with tools/build.js plateLimit().
+const LIMIT = { land: 48, landIllustrated: 128, genealogy: 96, timeline: 96, diagram: 224, stars: 224, elevation: 320 };
 
 // JSON that a person can read: points and short records stay on one line.
 function text(v, indent = 0) {
@@ -80,7 +81,7 @@ function checkSource(value) {
 }
 
 // Everything wrong with a sheet that can be seen without drawing it.
-function faults({ id, name, note, sources = [], geography = {}, places = {}, passages = [], books = [] }) {
+function faults({ id, name, note, sources = [], anchors = {}, geography = {}, places = {}, passages = [], books = [] }) {
   const out = [], say = (ok, what) => ok || out.push(what);
   say(/^[a-z][a-z0-9-]*$/.test(id || ""), "id: use lowercase letters, digits and hyphens");
   say(name, "name: the sheet needs one");
@@ -88,15 +89,30 @@ function faults({ id, name, note, sources = [], geography = {}, places = {}, pas
   const bibliography = geography.sources ?? sources;
   say(bibliography.length, "sources: list at least one");
   for (const s of bibliography) say(checkSource(s), `sources: ${s} is not a web address or a printed citation`);
-  const spots = { ...places.settlements, ...places.estimates }, at = (v) => (Array.isArray(v) ? v : v.at);
+  const spots = { ...places.settlements, ...places.estimates };
+  const resolveAt = (v) => {
+    if (typeof v === "string") return anchors[v];
+    const raw = Array.isArray(v) ? v : v?.at;
+    if (typeof raw === "string") return anchors[raw];
+    return Array.isArray(raw) && raw.length >= 2 && Number.isFinite(raw[0]) && Number.isFinite(raw[1]) ? raw : null;
+  };
+  const minZoomOf = (v) => (Array.isArray(v) ? Number(v[5]) || 1 : Number(v?.minZoom) || 1);
   const stops = new Set([...Object.keys(spots), ...(geography.nodes || []).map((n) => n.name), ...(geography.events || []).map((e) => e.name), ...(geography.stops || []).map((s) => s.name)]);
   for (const k of Object.keys(places.settlements || {})) say(!places.estimates || !(k in places.estimates), `places: ${k} is both a settlement and an estimate`);
   for (const [k, v] of [...Object.entries(spots), ...Object.entries(places.titles || {})]) {
-    const [x, y] = at(v);
+    const pt = resolveAt(v);
+    if (!pt) {
+      const ref = typeof v === "string" ? v : v?.at;
+      say(false, `places: ${k} has an unknown anchor or invalid coordinate (${ref})`);
+      continue;
+    }
+    const [x, y] = pt;
     say(x > 14 && x < 1386 && y > 14 && y < 946, `places: ${k} at ${round(x)}, ${round(y)} is outside the frame`);
   }
-  const near = Object.entries(spots).filter(([, v]) => !(v.minZoom > 1));
-  near.forEach(([a, p], i) => near.slice(i + 1).forEach(([b, q]) => say(dist(at(p), at(q)) > 9, `places: ${a} and ${b} stand on top of each other`)));
+  const near = Object.entries(spots)
+    .map(([k, v]) => [k, v, resolveAt(v)])
+    .filter(([, v, pt]) => pt && !(minZoomOf(v) > 1));
+  near.forEach(([a, , p], i) => near.slice(i + 1).forEach(([b, , q]) => say(dist(p, q) > 9, `places: ${a} and ${b} stand on top of each other`)));
   const legs = new Set(passages.flatMap((p) => [p.from + " → " + p.to, ...(p.directed ? [] : [p.to + " → " + p.from])])), walked = new Set();
   for (const p of passages) say(p.break || p.via?.length, `passages: ${p.from} → ${p.to} needs via, with at least one bend`);
   for (const p of passages) for (const k of [p.from, p.to]) say(stops.has(k), `passages: no place called ${k}`);
@@ -118,12 +134,18 @@ function faults({ id, name, note, sources = [], geography = {}, places = {}, pas
   return out;
 }
 
-// sheet: id, name, title, author, category, preview, layout, note, sources, geography,
+// sheet: id, name, title, author, category, preview, layout, anchors, lead, levels, allLevels, preferDark, note, sources, geography,
 // scene (a part, for an elevation sheet), land, places, passages, books.
 // Returns { dir, spec, bytes, limit }.
 function writeSheet(dir, sheet) {
   const { scene, land, places = {}, passages = [], books = [], note, sources } = sheet, chart = sheet.geography?.chart || "land";
-  const geography = { chart, note, sources, ...sheet.geography };
+  const geography = {
+    chart,
+    note,
+    sources,
+    ...(sheet.preferDark !== undefined ? { preferDark: sheet.preferDark } : {}),
+    ...sheet.geography,
+  };
   if (scene) {
     const drawn = tidy(scene);
     geography.structures = [...(geography.structures || []), ...drawn.structures];
@@ -133,23 +155,37 @@ function writeSheet(dir, sheet) {
   if (wrong.length) throw Error("The sheet was not written.\n  " + wrong.join("\n  "));
   const files = { "geography.json": geography, ...(land && { "land.json": land }), "places.json": places, ...(passages.length && { "passages.json": passages }) };
   books.forEach((b, i) => { files[`book-${String(i + 1).padStart(2, "0")}.json`] = b; });
-  const keep = ["title", "author", "category", "companion", "preview", "layout"].filter((k) => sheet[k] !== undefined);
+  const keep = ["title", "author", "category", "companion", "preview", "layout", "anchors", "lead", "levels", "allLevels"].filter((k) => sheet[k] !== undefined);
   const map = { version: 1, id: sheet.id, name: sheet.name, ...Object.fromEntries(keep.map((k) => [k, sheet[k]])), ...Object.fromEntries(Object.keys(files).filter((f) => !f.startsWith("book")).map((f) => [f.slice(0, -5), f])), books: Object.keys(files).filter((f) => f.startsWith("book")) };
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (/^book-\d\d\.json$/.test(f) && !files[f]) fs.rmSync(path.join(dir, f));
   for (const [name, value] of Object.entries({ "map.json": map, ...files })) writeJSON(path.join(dir, name), value);
   return { dir, spec: path.join(dir, "map.json"), ...weigh(path.join(dir, "map.json")) };
 }
+function sheetLimit(world) {
+  const geo = world.geography || {};
+  const chart = geo.chart || "land";
+  if (chart === "land" && (geo.structures?.length || geo.lines?.length)) return LIMIT.landIllustrated * 1024;
+  return LIMIT[chart] * 1024;
+}
+function defaultStyle(world) {
+  if (world.geography?.preferDark) {
+    if (world.styles.relief) return "relief";
+    const darkKey = Object.keys(world.styles).find((k) => world.styles[k]?.dark);
+    if (darkKey) return darkKey;
+  }
+  return Object.keys(world.styles)[0];
+}
 // Compiles the sheet and weighs the plate the library would show.
 function weigh(spec) {
-  const { worlds } = require("../data").compile({ spec }), chart = worlds[0].geography.chart;
+  const { worlds } = require("../data").compile({ spec });
   const bytes = Buffer.byteLength(require("../build").renderThumbSVG(worlds[0]));
-  return { bytes, limit: LIMIT[chart] * 1024 };
+  return { bytes, limit: sheetLimit(worlds[0]) };
 }
 // The whole sheet as the reader first draws it, with its words, as one SVG to look at.
 // more is SVG to lay over it.
 function picture(spec, more = "") {
   const { worlds, shared } = require("../data").library({ spec: path.resolve(spec), vectorOnly: true }), w = worlds[0];
-  const plate = require("../../atlas/cartography").plate({ ...w, assets: shared }, Object.keys(w.styles)[0]);
+  const plate = require("../../atlas/cartography").plate({ ...w, assets: shared }, defaultStyle(w));
   const body = (plate.ground + plate.labelsAt([0, 0, 1400, 960], 1)).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, "&amp;");
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 960" width="1400" height="960"><style>${shared.font}text{font-family:Cartographer,Georgia,serif}</style>${body}${more}</svg>`;
 }

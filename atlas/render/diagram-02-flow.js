@@ -449,17 +449,27 @@
       return minRibbonHalf;
     };
 
-    // Secondary companion ribbon helper (rides neatly along the upper rim of the primary ribbon)
+    // Secondary companion ribbon helper (rides neatly along the upper rim of the primary ribbon;
+    // supports non-monotonic surges and sharp cliff drops via consecutive same-x points, beforeValue/afterValue/dropTo, or cliff/step flags)
     let secPts = [];
     let secMaxVal = 1;
     const secMaxH = num(secRibbonSpec?.maxHeight, 54);
     const secMinH = num(secRibbonSpec?.minHeight, 6);
     const secGap = num(secRibbonSpec?.seamGap, 3.2);
     if (hasSecRibbon) {
-      secPts = secRibbonSpec.profile.map((p) => ({
-        ...p,
-        x: p.stage ? xOf(p.stage, p.dx || 0) : r2(num(p.x, spineLeft + 24)),
-      }));
+      for (const p of secRibbonSpec.profile) {
+        const px = p.stage ? xOf(p.stage, p.dx || 0) : r2(num(p.x, spineLeft + 24));
+        if (Number.isFinite(p.beforeValue)) {
+          secPts.push({ ...p, value: p.beforeValue, label: p.beforeLabel, _cliffEdge: "before", x: px });
+          secPts.push({ ...p, _cliffEdge: "after", x: px });
+        } else if (Number.isFinite(p.afterValue) || Number.isFinite(p.dropTo)) {
+          const post = Number.isFinite(p.afterValue) ? p.afterValue : p.dropTo;
+          secPts.push({ ...p, _cliffEdge: "before", x: px });
+          secPts.push({ ...p, value: post, label: p.afterLabel, _cliffEdge: "after", x: px });
+        } else {
+          secPts.push({ ...p, x: px });
+        }
+      }
       secMaxVal = Math.max(1, num(secRibbonSpec.maxValue, 0), ...secPts.map((p) => num(p.value, 0)));
     }
     const secHeight = (val) => {
@@ -467,21 +477,45 @@
       if (v <= 0) return 0;
       return Math.max(secMinH, (v / secMaxVal) * secMaxH);
     };
+    const secValAtX = (x) => {
+      if (!hasSecRibbon || !secPts.length) return { val: 0, maxVal: 0 };
+      if (x < secPts[0].x - 4 || x > secPts[secPts.length - 1].x + 4) return { val: 0, maxVal: 0 };
+      let val = secPts[0].value;
+      let peak = 0;
+      let matched = false;
+      for (let i = 0; i < secPts.length; i++) {
+        if (Math.abs(secPts[i].x - x) <= 0.6 && Number.isFinite(secPts[i].value)) {
+          peak = Math.max(peak, secPts[i].value);
+          val = secPts[i].value;
+          matched = true;
+        }
+      }
+      if (matched) return { val, maxVal: peak };
+      for (let i = 0; i < secPts.length - 1; i++) {
+        const a = secPts[i];
+        const b = secPts[i + 1];
+        if (!Number.isFinite(a.value) || !Number.isFinite(b.value)) continue;
+        if (x >= a.x && x <= b.x && b.x - a.x > 0.5) {
+          const isStep = Boolean(b.cliff || b.step || b.transition === "cliff" || b.transition === "step");
+          if (isStep) {
+            const dropW = Math.min(8, (b.x - a.x) * 0.14);
+            const t = x < b.x - dropW ? 0 : (x - (b.x - dropW)) / Math.max(0.001, dropW);
+            const v = a.value + (b.value - a.value) * t;
+            return { val: v, maxVal: Math.max(v, Math.abs(x - b.x) < dropW ? Math.max(a.value, b.value) : v) };
+          }
+          const t = (x - a.x) / (b.x - a.x);
+          const v = a.value + (b.value - a.value) * t;
+          return { val: v, maxVal: v };
+        }
+      }
+      return { val, maxVal: val };
+    };
     const secTopAtX = (x) => {
       const baseTop = ribbonMidY - ribbonHalfAtX(x);
       if (!hasSecRibbon || !secPts.length) return baseTop;
       if (x < secPts[0].x - 4 || x > secPts[secPts.length - 1].x + 4) return baseTop;
-      let val = secPts[0].value;
-      for (let i = 0; i < secPts.length - 1; i++) {
-        const a = secPts[i];
-        const b = secPts[i + 1];
-        if (x >= a.x && x <= b.x) {
-          const t = (x - a.x) / Math.max(0.001, b.x - a.x);
-          val = a.value + (b.value - a.value) * t;
-          break;
-        }
-      }
-      return baseTop - secGap - secHeight(val);
+      const { maxVal: v } = secValAtX(x);
+      return baseTop - secGap - secHeight(v);
     };
 
     // Relation badge palette for Band III Mirror
@@ -1206,30 +1240,107 @@
       // 5B. Optional Secondary Companion Ribbon (e.g., Malazan Refugee Column)
       if (hasSecRibbon) {
         scene.withAlpha(streamAlpha("secondary"), () => {
-          for (let i = 0; i < secPts.length - 1; i++) {
-            const a = secPts[i];
-            const b = secPts[i + 1];
-            if (!Number.isFinite(a.value) || !Number.isFinite(b.value) || breaks.some((br) => a.x < br.x && b.x > br.x)) continue;
-            const dx = b.x - a.x;
-            const c1x = r2(a.x + dx * 0.42);
-            const c2x = r2(b.x - dx * 0.42);
-            const aBot = r2(ribbonMidY - ribbonHalfAtX(a.x) - secGap);
-            const bBot = r2(ribbonMidY - ribbonHalfAtX(b.x) - secGap);
-            const aTop = r2(aBot - secHeight(a.value));
-            const bTop = r2(bBot - secHeight(b.value));
+          // Precompute top/bottom coordinates and Fritsch-Carlson monotone-preserving Hermite slopes
+          // so non-monotonic surges rise smoothly without staircase flattening and cliff drops stay crisp with zero overshoot.
+          const geomPts = secPts.map((pt) => {
+            const bot = r2(ribbonMidY - ribbonHalfAtX(pt.x) - secGap);
+            const h = Number.isFinite(pt.value) ? secHeight(pt.value) : 0;
+            return { pt, x: pt.x, bot, top: r2(bot - h), h };
+          });
+          const secSlopes = new Array(geomPts.length).fill(0);
+          const isStepSeg = (i) => {
+            const a = geomPts[i], b = geomPts[i + 1];
+            return b.x - a.x <= 1 || Boolean(b.pt.cliff || b.pt.step || b.pt.transition === "cliff" || b.pt.transition === "step") ||
+              breaks.some((br) => a.x < br.x && b.x > br.x);
+          };
+          for (let i = 1; i < geomPts.length - 1; i++) {
+            const prev = geomPts[i - 1], cur = geomPts[i], next = geomPts[i + 1];
+            if (!Number.isFinite(prev.pt.value) || !Number.isFinite(cur.pt.value) || !Number.isFinite(next.pt.value)) continue;
+            if (isStepSeg(i - 1) || isStepSeg(i)) continue;
+            const dx0 = cur.x - prev.x, dx1 = next.x - cur.x;
+            if (dx0 <= 1 || dx1 <= 1) continue;
+            const s0 = (cur.top - prev.top) / dx0;
+            const s1 = (next.top - cur.top) / dx1;
+            if (s0 * s1 > 0) {
+              // Weighted harmonic mean preserves monotonicity at surges/drops without flat shelves or overshoot
+              const w0 = 2 * dx1 + dx0, w1 = dx1 + 2 * dx0;
+              secSlopes[i] = (w0 + w1) / (w0 / s0 + w1 / s1);
+            }
+          }
 
-            const polyD = `M${a.x} ${aTop}C${c1x} ${aTop} ${c2x} ${bTop} ${b.x} ${bTop}L${b.x} ${bBot}C${c2x} ${bBot} ${c1x} ${aBot} ${a.x} ${aBot}Z`;
+          for (let i = 0; i < geomPts.length - 1; i++) {
+            const gA = geomPts[i], gB = geomPts[i + 1];
+            const a = gA.pt, b = gB.pt;
+            if (!Number.isFinite(a.value) || !Number.isFinite(b.value) || breaks.some((br) => a.x < br.x && b.x > br.x)) continue;
+            if (a.value <= 0 && b.value <= 0) continue;
+            const dx = gB.x - gA.x;
+            const aBot = gA.bot, bBot = gB.bot, aTop = gA.top, bTop = gB.top;
+
+            // Instantaneous vertical cliff or surge at the same stage (dx <= 1)
+            if (dx <= 1) {
+              if (Math.abs(bTop - aTop) >= 0.5) {
+                scene.path(`M${gA.x} ${aTop}L${gB.x} ${bTop}`, {
+                  fill: "none",
+                  stroke: sStroke,
+                  sw: 1.35,
+                  cap: "round",
+                  layer: "bands",
+                });
+              }
+              continue;
+            }
+
+            const isCliff = Boolean(b.cliff || b.step || b.transition === "cliff" || b.transition === "step");
+            // Bottom seam tracks any intermediate primary-ribbon profile bends so the seam stays flush
+            const midPrims = profilePts.filter((p) => p.x > gA.x + 2 && p.x < gB.x - 2);
+            let botRevD;
+            let botFwdD;
+            if (midPrims.length) {
+              const seam = [
+                [gA.x, aBot],
+                ...midPrims.map((p) => [p.x, r2(ribbonMidY - halfHeight(p.value) - secGap)]),
+                [gB.x, bBot],
+              ];
+              botFwdD = `M${seam[0][0]} ${seam[0][1]}` + seam.slice(1).map(([x, y]) => `L${x} ${y}`).join("");
+              botRevD = [...seam].reverse().slice(1).map(([x, y]) => `L${x} ${y}`).join("");
+            } else {
+              const bc1x = r2(gA.x + dx * 0.42);
+              const bc2x = r2(gB.x - dx * 0.42);
+              botFwdD = `M${gA.x} ${aBot}C${bc1x} ${aBot} ${bc2x} ${bBot} ${gB.x} ${bBot}`;
+              botRevD = `C${bc2x} ${bBot} ${bc1x} ${aBot} ${gA.x} ${aBot}`;
+            }
+
+            let topSegD;
+            if (isCliff) {
+              // Hold pre-cliff height across the reach, then execute a sharp cliff drop right at stage b
+              const dropW = Math.min(8, dx * 0.14);
+              const preX = r2(gB.x - dropW);
+              const preBot = r2(ribbonMidY - ribbonHalfAtX(preX) - secGap);
+              const preTop = r2(preBot - secHeight(a.value));
+              const m1x = r2(gA.x + (preX - gA.x) * 0.45);
+              const m2x = r2(preX - (preX - gA.x) * 0.45);
+              topSegD = `M${gA.x} ${aTop}C${m1x} ${aTop} ${m2x} ${preTop} ${preX} ${preTop}L${gB.x} ${bTop}`;
+            } else {
+              const c1x = r2(gA.x + dx / 3);
+              const c2x = r2(gB.x - dx / 3);
+              const c1y = r2(aTop + (secSlopes[i] * dx) / 3);
+              const c2y = r2(bTop - (secSlopes[i + 1] * dx) / 3);
+              topSegD = `M${gA.x} ${aTop}C${c1x} ${c1y} ${c2x} ${c2y} ${gB.x} ${bTop}`;
+            }
+
+            const polyD = `${topSegD}L${gB.x} ${bBot}${botRevD}Z`;
             scene.path(polyD, { fill: sGrad, fillOp: T.ink ? 0.32 : 1, stroke: "none", layer: "bands" });
             if (T.ink && secHatch) {
               scene.path(polyD, { fill: secHatch, stroke: "none", layer: "bands" });
             }
-            scene.path(`M${a.x} ${aTop}C${c1x} ${aTop} ${c2x} ${bTop} ${b.x} ${bTop}`, {
+            scene.path(topSegD, {
               fill: "none",
               stroke: sStroke,
               sw: 1.15,
+              join: "round",
               layer: "bands",
             });
-            scene.path(`M${a.x} ${aBot}C${c1x} ${aBot} ${c2x} ${bBot} ${b.x} ${bBot}`, {
+            scene.path(botFwdD, {
               fill: "none",
               stroke: sStroke,
               sw: 0.8,
@@ -1238,25 +1349,42 @@
             });
           }
 
-          // Secondary ribbon count labels
+          // Secondary ribbon count labels & optional cliff/surge delta annotations
           const secContrast = contrastOnFill(sFill, T);
           const countSpans = [];
           for (const sp of secPts) {
-            if (!Number.isFinite(sp.value) || !sp.label) continue;
-            const lx = sp.labelStage ? xOf(sp.labelStage, sp.labelDx || 0) : r2(sp.x + num(sp.labelDx, 0));
-            const h = secHeight(sp.value);
-            const bot = ribbonMidY - ribbonHalfAtX(lx) - secGap;
-            const ly = r2(bot - h * 0.5 + 3.2);
-            const size = h >= 24 ? 10.2 : 9.0;
-            const radius = estWidth(sp.label, size) * 0.55 + 6;
-            countSpans.push([lx - radius, lx + radius]);
-            scene.text(sp.label, lx, ly, {
-              size,
-              fill: T.ink ? "#121212" : secContrast.fg,
-              halo: T.ink ? "#ffffff" : secContrast.halo,
-              haloW: T.ink ? 3.2 : 2.2,
-              layer: "labels",
-            });
+            if (!Number.isFinite(sp.value)) continue;
+            if (sp.label) {
+              const lx = sp.labelStage ? xOf(sp.labelStage, sp.labelDx || 0) : r2(sp.x + num(sp.labelDx, 0));
+              const h = secHeight(sp.value);
+              const bot = ribbonMidY - ribbonHalfAtX(lx) - secGap;
+              const outside = h < 14;
+              const ly = outside ? r2(bot - h - 4.5) : r2(bot - h * 0.5 + 3.2);
+              const size = h >= 24 ? 10.2 : 9.0;
+              const radius = estWidth(sp.label, size) * 0.55 + 6;
+              countSpans.push([lx - radius, lx + radius]);
+              scene.text(sp.label, lx, ly, {
+                size,
+                fill: outside ? (T.ink ? "#121212" : T.text(secRibbonSpec.color || T.trim)) : (T.ink ? "#121212" : secContrast.fg),
+                halo: outside ? T.paper : (T.ink ? "#ffffff" : secContrast.halo),
+                haloW: T.ink ? 3.2 : 2.4,
+                layer: "labels",
+              });
+            }
+            const deltaText = sp.dropLabel || sp.deltaLabel;
+            if (deltaText && sp._cliffEdge !== "after") {
+              const lx = r2(sp.x + num(sp.dropDx, 4));
+              const topY = secTopAtX(sp.x);
+              scene.text(deltaText, lx, r2(topY - 6 + num(sp.dropDy, 0)), {
+                size: 8.6,
+                italic: true,
+                anchor: "start",
+                fill: T.ink ? "#121212" : T.accent,
+                halo: T.paper,
+                haloW: 2.6,
+                layer: "labels",
+              });
+            }
           }
           if (secRibbonSpec.banner) {
             const bn = secRibbonSpec.banner;
@@ -1266,7 +1394,8 @@
             const bx = nearestGap(desired, first + radius, last - radius,
               countSpans.map(([left, right]) => [left - radius, right + radius]));
             const bot = ribbonMidY - ribbonHalfAtX(bx) - secGap;
-            const h = secHeight(bn.value || secMaxVal * 0.85);
+            const actualVal = secValAtX(bx).val;
+            const h = secHeight(Number.isFinite(bn.value) ? Math.min(bn.value, actualVal || bn.value) : (actualVal || secMaxVal * 0.85));
             scene.text(bn.text, bx, r2(bot - h * 0.5 + num(bn.dy, 3.2)), {
               size: 9.2,
               italic: true,
@@ -2411,7 +2540,9 @@
         const prevSt = stageIdx > 0 ? stages[stageIdx - 1] : null;
         // Only report an observation at this stage, including a detached
         // continuation. Interpolating geometry cannot establish a headcount.
-        const secPoint = hasSecRibbon && secPts.find((p) => p.stage === st.id);
+        const secStagePts = hasSecRibbon ? secPts.filter((p) => p.stage === st.id && Number.isFinite(p.value)) : [];
+        const secPoint = secStagePts.length ? secStagePts[secStagePts.length - 1] : null;
+        const secPrePoint = secStagePts.length >= 2 ? secStagePts[0] : null;
         const continuation = hasSecRibbon && strandsSpec
           .find((strand) => strand.scaleMode === "secondary")
           ?.waypoints?.find((p) => p.stage === st.id);
@@ -2453,7 +2584,12 @@
           });
         }
         if (Number.isFinite(secValue)) {
-          metrics.push({ label: secRibbonSpec.unit, value: formatCount(secValue) });
+          const secDelta = secPrePoint ? secPoint.value - secPrePoint.value : 0;
+          metrics.push({
+            label: secRibbonSpec.unit,
+            value: formatCount(secValue),
+            ...(secDelta ? { delta: (secDelta > 0 ? "+" : "-") + formatCount(Math.abs(secDelta)) } : {}),
+          });
         }
         if (metricSpec?.unit && Number.isFinite(st.metric)) {
           const mDelta = !st.breakBefore && Number.isFinite(prevSt?.metric) ? st.metric - prevSt.metric : 0;

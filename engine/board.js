@@ -259,7 +259,7 @@ function faults(marks, about = {}, places = marks.map((_, i) => i)) {
   const texts = all.flatMap(m => (m.texts || []).map(t => ({ ...t, m })));
   const cards = all.filter(m => m.kind === "card" || m.kind === "cartouche");
   const dots = all.filter(m => m.kind === "dot");
-  const links = all.filter(m => m.kind === "link" && !m.short);
+  const links = all.filter(m => m.kind === "link" && !m.short && !m.hidden);
   const objects = all.filter(m => m.object);
   const solid = m => m.kind === "cartouche" || (m.kind === "card" && m.shape !== "plain");
   // The title plate is always drawn last, so whatever it touches has to move.
@@ -268,6 +268,7 @@ function faults(marks, about = {}, places = marks.map((_, i) => i)) {
   const round = m => Array.from({ length: 12 }, (_, k) => [m.at[0] + m.r * Math.cos(k * Math.PI / 6), m.at[1] + m.r * Math.sin(k * Math.PI / 6)]);
 
   for (const m of all) {
+    if (m.hidden) continue;
     if (m.over) {
       const [w, h] = m.over.need.map(Math.ceil), [bw, bh] = m.over.has.map(Math.floor);
       add(m, `its words need ${w} by ${h} and the card is ${bw} by ${bh}; enlarge the card, cut words, or lower size (never below ${LEAST})`);
@@ -376,6 +377,36 @@ function apart([x, y], [ax, ay], [bx, by]) {
   return Math.hypot(x - ax - t * dx, y - ay - t * dy);
 }
 
+function whenTagList(v) {
+  if (Array.isArray(v)) return v.map(String);
+  if (typeof v === "string" && v.trim()) return [v.trim()];
+  return [];
+}
+
+function matchesCond(cond, state) {
+  if (!cond || typeof cond !== "object") return false;
+  const checks = [
+    ["lens", state.lens],
+    ["hypothesis", state.hypothesis],
+    ["mode", state.mode],
+    ["focus", state.focus],
+  ].filter(([k]) => cond[k] !== undefined);
+  if (!checks.length) return false;
+  return checks.every(([k, active]) => active && whenTagList(cond[k]).includes(active));
+}
+
+// Keep links only when both string endpoints exist in the active mark subset.
+function pruneDanglingLinks(marks, idxList) {
+  const present = new Set(idxList.map(i => marks[i].id).filter(Boolean));
+  return idxList.filter(i => {
+    const m = marks[i];
+    if (m.mark !== "link") return true;
+    if (typeof m.from === "string" && !present.has(m.from)) return false;
+    if (typeof m.to === "string" && !present.has(m.to)) return false;
+    return true;
+  });
+}
+
 // Parse a board and lay it out once. The marks that a reader can open become places to find.
 function board(spec, at, sourceCount, about) {
   const { marks, places } = read(spec, at, sourceCount);
@@ -386,10 +417,70 @@ function board(spec, at, sourceCount, about) {
     expect(!names.has(m.name), at + "[" + places[m.i] + "]", say(marks[m.i], places[m.i]) + ": the name " + JSON.stringify(m.name) + " is already used; give one of them a name of its own");
     names.set(m.name, m);
   }
-  const restIdx = marks.map((m, i) => (m.when?.show === "only" ? -1 : i)).filter(i => i >= 0);
+  const restIdx = pruneDanglingLinks(marks, marks.map((m, i) => (m.when?.show === "only" ? -1 : i)).filter(i => i >= 0));
   const found = faults(restIdx.map(i => marks[i]), about, restIdx.map(i => places[i]));
+
+  // Validate conditional when.show === "only" marks under each declared trigger state without breaking resting checks.
+  const onlyMarks = marks.filter(m => m.when?.show === "only");
+  if (onlyMarks.length) {
+    const seenStates = new Set();
+    const condStates = [];
+    for (const m of onlyMarks) {
+      const w = m.when;
+      const lensVals = whenTagList(w.lens);
+      const hypVals = whenTagList(w.hypothesis);
+      const modeVals = whenTagList(w.mode);
+      const focusVals = whenTagList(w.focus);
+      const st = {
+        lens: lensVals[0] || null,
+        hypothesis: hypVals[0] || null,
+        mode: modeVals[0] || hypVals[0] || null,
+        focus: focusVals[0] || null,
+      };
+      const key = JSON.stringify(st);
+      if (!seenStates.has(key)) {
+        seenStates.add(key);
+        condStates.push(st);
+      }
+    }
+    const foundSet = new Set(found);
+    for (const st of condStates) {
+      const activeOnlyIdx = marks
+        .map((m, i) => (m.when?.show === "only" && matchesCond(m.when, st) ? i : -1))
+        .filter(i => i >= 0);
+      if (!activeOnlyIdx.length) continue;
+      // Include conditional marks plus any non-hidden endpoints they link to (so conditional links resolve cleanly
+      // without falsely colliding lens overlay arcs against dimmed background spokes on the resting plate).
+      const needIds = new Set();
+      for (const i of activeOnlyIdx) {
+        const m = marks[i];
+        if (m.mark === "link") {
+          if (typeof m.from === "string") needIds.add(m.from);
+          if (typeof m.to === "string") needIds.add(m.to);
+        }
+      }
+      const subsetSet = new Set(activeOnlyIdx);
+      marks.forEach((m, i) => {
+        if (subsetSet.has(i)) return;
+        const cond = m.when;
+        if (cond?.show === "only") return;
+        if (cond?.show === "hide" && matchesCond(cond, st)) return;
+        if (m.id && needIds.has(m.id)) subsetSet.add(i);
+      });
+      const subsetIdx = pruneDanglingLinks(marks, [...subsetSet].sort((a, b) => a - b));
+      const onlyPlaceSet = new Set(activeOnlyIdx.map(i => "spec[" + places[i] + "]"));
+      for (const msg of faults(subsetIdx.map(i => marks[i]), about, subsetIdx.map(i => places[i]))) {
+        // Only report faults involving the conditional marks themselves (resting marks were already checked above).
+        if (![...onlyPlaceSet].some(tag => msg.includes(tag))) continue;
+        if (!foundSet.has(msg)) {
+          foundSet.add(msg);
+          found.push(msg);
+        }
+      }
+    }
+  }
   expect(!found.length, at, found.length + (found.length === 1 ? " fault" : " faults") + " on the sheet\n  " + found.slice(0, 12).join("\n  ") + (found.length > 12 ? `\n  and ${found.length - 12} more` : ""));
-  const middle = m => m.kind === "link" ? m.pts[m.pts.length >> 1] : m.kind === "dot" ? m.at : [m.box[0] + m.box[2] / 2, m.box[1] + m.box[3] / 2];
+  const middle = m => m.kind === "link" ? (m.pts.length ? m.pts[m.pts.length >> 1] : [700, 480]) : m.kind === "dot" ? m.at : [m.box[0] + m.box[2] / 2, m.box[1] + m.box[3] / 2];
   return { marks, stops: open.map(m => ({ name: m.name, at: middle(m).map(n => Math.round(n * 10) / 10) })) };
 }
 

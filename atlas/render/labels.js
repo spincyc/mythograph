@@ -58,10 +58,11 @@ const AtlasLabels = ((base) => {
 
     const fontSize = size * scale * c.font.titleScale * (kind === "polity" ? 1.02 : kind === "region" || kind === "tier" ? 0.92 : 1);
     const tracking = upper ? fontSize * (kind === "arm" || kind === "tier" ? 0.16 : 0.115) : fontSize * 0.04;
-    // Soft translucent ocean-blended halo for sea labels (eliminates jarring flat sea halo boxes).
+    // Soft translucent ocean-blended halo for sea labels; stronger parchment halo over dark forests/mountains.
     const haloColor = kind === "sea" ? (c.ink ? c.paper : c.oceanCenter || c.sea) : c.paper;
-    const haloOpacity = kind === "sea" ? (c.ink ? 0.96 : 0.54) : c.ink ? 0.98 : 0.86;
-    const haloWidth = (c.ink ? (isItalic ? 3.2 : 3.8) : isItalic ? 2.6 : 3.1) * scale;
+    const denseTerrain = kind === "forest" || kind === "range" || kind === "marsh";
+    const haloOpacity = kind === "sea" ? (c.ink ? 0.96 : 0.54) : c.ink ? 0.98 : denseTerrain ? 0.96 : 0.93;
+    const haloWidth = (c.ink ? (isItalic ? 3.2 : 3.8) : denseTerrain ? 3.7 : isItalic ? 3.2 : 3.6) * scale;
     return { isItalic, upper, fill, fontSize, tracking, haloColor, haloOpacity, haloWidth };
   }
 
@@ -623,8 +624,8 @@ const AtlasLabels = ((base) => {
       content += text(t.display, t.x, t.y, st.fontSize, attrs);
     }
     if (!c.layers.markers && !c.layers.names) return content;
-    const haloW = c.elevation ? "3.6" : c.ink ? "3.8" : "3.1";
-    const haloOp = c.elevation ? (c.dark ? 0.9 : 0.92) : c.ink ? 0.98 : 0.86;
+    const haloW = c.elevation ? "3.6" : c.ink ? "3.8" : "3.3";
+    const haloOp = c.elevation ? (c.dark ? 0.9 : 0.92) : c.ink ? 0.98 : 0.91;
     const halo = `paint-order="stroke" stroke="${c.paper}" stroke-width="${haloW}" stroke-opacity="${haloOp}"`;
     for (const d of placed.details) {
       let mark = c.layers.markers ? detailMarker(c, d.x, d.y, d.kind) : "";

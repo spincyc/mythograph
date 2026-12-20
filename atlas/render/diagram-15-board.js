@@ -8,16 +8,46 @@ const AtlasBoard = ((S, registry, late) => {
   // Advance widths of the two bundled faces, in thousandths of the type size, from space to tilde.
   const roman = "234 263 302 526 422 574 716 150 309 309 448 398 222 323 207 351 477 332 402 394 456 409 465 429 489 465 207 232 407 468 407 339 729 716 595 681 705 552 522 731 764 342 339 655 545 857 735 766 553 766 698 515 643 703 660 911 647 619 605 274 351 274 392 398 213 421 516 425 510 418 305 451 509 263 263 491 268 777 526 489 513 502 379 337 336 505 440 685 440 427 405 289 168 283 443".split(" ").map(Number);
   const italic = "234 219 331 441 394 526 760 136 287 287 448 398 231 305 204 305 445 291 370 350 430 374 423 390 440 424 204 222 407 468 407 295 726 603 548 587 628 525 484 632 674 327 305 615 502 739 654 654 522 654 628 467 553 619 597 830 580 533 554 251 305 250 353 363 166 441 445 346 448 352 266 385 452 247 246 414 244 682 472 405 406 419 351 311 299 472 443 625 427 450 344 262 152 263 443".split(" ").map(Number);
-  const other = { "Æ": 888, "æ": 589, "Œ": 1000, "œ": 722, "Ø": 789, "ø": 477, "ß": 579, "–": 515, "—": 830, "‘": 188, "’": 188, "“": 359, "”": 359, "…": 675, "•": 324, "·": 206, "×": 399, "½": 612, "¼": 607, "¾": 596, "°": 332, "§": 488, "£": 432 };
+  const other = {
+    "Æ": 888, "æ": 589, "Œ": 1000, "œ": 722, "Ø": 789, "ø": 477, "ß": 579,
+    "þ": 496, "Þ": 549, "ð": 470, "Ð": 705, "ł": 280, "Ł": 560, "đ": 510, "Đ": 705, "ı": 263, "İ": 342,
+    "–": 515, "—": 830, "‘": 188, "’": 188, "“": 359, "”": 359, "«": 440, "»": 440, "‹": 260, "›": 260,
+    "…": 675, "•": 324, "·": 206, "×": 399, "÷": 520, "±": 398, "∓": 398, "−": 520,
+    "½": 612, "¼": 607, "¾": 596, "°": 332, "′": 220, "″": 380, "‰": 920,
+    "§": 488, "¶": 657, "†": 460, "‡": 460, "£": 432, "€": 520, "¥": 560, "©": 760, "®": 760, "™": 760, "¡": 263, "¿": 339, "¬": 560,
+    "⁰": 360, "¹": 340, "²": 340, "³": 340, "⁴": 360, "⁵": 360, "⁶": 360, "⁷": 360, "⁸": 360, "⁹": 360, "⁺": 340, "⁻": 340,
+    "₀": 360, "₁": 360, "₂": 360, "₃": 360, "₄": 360, "₅": 360, "₆": 360, "₇": 360, "₈": 360, "₉": 360,
+    "→": 820, "←": 820, "↑": 540, "↓": 540, "↔": 860, "⇄": 860, "⇆": 860, "↗": 780, "↘": 780, "↙": 780, "↖": 780,
+    "⇒": 840, "⇐": 840, "⇔": 880, "↦": 840, "↻": 760, "↺": 760,
+    "∞": 780, "≠": 560, "≈": 540, "∼": 540, "≡": 560, "≤": 560, "≥": 560, "≪": 780, "≫": 780, "∝": 660, "‖": 420,
+    "√": 580, "∂": 520, "∇": 680, "∑": 680, "∏": 720, "∫": 440,
+    "∈": 580, "∉": 580, "⊂": 580, "⊃": 580, "⊆": 580, "⊇": 580, "∪": 620, "∩": 620, "∅": 620, "∀": 620, "∃": 560,
+    "∧": 580, "∨": 580, "⊕": 740, "⊗": 740, "⊥": 620, "∠": 620,
+    "△": 660, "▽": 660, "◇": 620, "◆": 620, "◎": 740, "◈": 680, "○": 660, "●": 660, "□": 660, "■": 660,
+    "★": 720, "☆": 720, "✶": 700, "✦": 680, "✧": 680,
+    "Α": 716, "Β": 595, "Γ": 540, "Δ": 680, "Ε": 552, "Ζ": 605, "Η": 764, "Θ": 766, "Ι": 342, "Κ": 655, "Λ": 680, "Μ": 857,
+    "Ν": 735, "Ξ": 620, "Ο": 766, "Π": 740, "Ρ": 553, "Σ": 640, "Τ": 643, "Υ": 660, "Φ": 780, "Χ": 647, "Ψ": 780, "Ω": 760,
+    "α": 540, "β": 520, "γ": 460, "δ": 500, "ε": 440, "ζ": 450, "η": 530, "θ": 500, "ι": 280, "κ": 500, "λ": 510, "μ": 540,
+    "ν": 470, "ξ": 450, "ο": 490, "π": 560, "ρ": 510, "σ": 520, "ς": 440, "τ": 430, "υ": 500, "φ": 580, "χ": 490, "ψ": 640, "ω": 680,
+  };
 
   function measure(str, size, { italic: slant = false, ls = 0 } = {}) {
     const face = slant ? italic : roman;
     const chars = [...String(str).normalize("NFD").replace(/\p{M}/gu, "")];
-    return chars.reduce((sum, ch) => sum + (face[ch.charCodeAt(0) - 32] ?? other[ch] ?? 600), 0) / 1000 * size +
+    return chars.reduce((sum, ch) => {
+      const code = ch.charCodeAt(0);
+      const w = (code >= 32 && code <= 126 ? face[code - 32] : undefined) ?? other[ch] ?? 600;
+      return sum + w;
+    }, 0) / 1000 * size +
       Math.max(0, chars.length - 1) * ls;
   }
 
-  const measurable = ch => ch === "\n" || ch in other || /^[ -~\p{M}]+$/u.test(ch.normalize("NFD"));
+  const measurable = ch => {
+    if (ch === "\n" || ch in other) return true;
+    const base = ch.normalize("NFD").replace(/\p{M}/gu, "");
+    if (!base) return true;
+    return [...base].every(c => c in other || (c.charCodeAt(0) >= 32 && c.charCodeAt(0) <= 126));
+  };
 
   function wrap(str, width, size, opts) {
     return String(str).split("\n").flatMap(row => {
@@ -365,15 +395,18 @@ const AtlasBoard = ((S, registry, late) => {
     },
   };
 
-  // Where a link may end: a point, or the edge of a mark.
+  // Where a link may end: a point, or the edge of a mark. Returns null if the endpoint is hidden.
   function target(end, byId) {
     if (Array.isArray(end)) return { box: [...end, 0, 0], holds: () => false };
-    const m = byId.get(end), { box, r } = m;
+    const m = byId.get(end);
+    if (!m) return null;
+    const { box, r } = m;
     return { m, box, holds: r === undefined ? pad => p => within(p, box, pad) : pad => p => Math.hypot(p[0] - m.at[0], p[1] - m.at[1]) <= r + 2 + pad };
   }
 
   function thread(m, byId) {
     const [A, B] = [m.from, m.to].map(end => target(end, byId)), via = m.via || [];
+    if (!A || !B) return { ends: [A?.m || null, B?.m || null], pts: [], pieces: [], strokes: [], texts: [], short: true, hidden: true, box: [0, 0, 0, 0] };
     const [a, b] = [mid(A.box), mid(B.box)], bend = m.bend || "straight", arrow = m.arrow || "none";
     let pts = bend === "elbow" ? elbow(A.box, B.box, via) : [a, ...via, b];
     if (bend === "arc") {
@@ -504,7 +537,9 @@ const AtlasBoard = ((S, registry, late) => {
       m.texts.forEach(t => p.words(t, "labels", printBadge ? { ink: "pen", halo: p.T.paper, haloW: 4 } : {}));
     },
     link(scene, m, p) {
+      if (m.hidden || !m.pieces?.length) return;
       const weight = m.weight ?? 1.4, pieces = m.pieces.filter(s => s.length > 1), arrow = m.arrow || "none";
+      if (!pieces.length) return;
       if (arrow === "end" || arrow === "both") pieces.push(p.tip(pieces.pop(), m.tint, weight, "links"));
       if (arrow === "start" || arrow === "both") pieces.unshift(p.tip(pieces.shift().reverse(), m.tint, weight, "links"));
       for (const s of pieces) p.stroke(s, { tint: m.tint, line: m.line, weight }, "links");
@@ -626,14 +661,16 @@ const AtlasBoard = ((S, registry, late) => {
     const activeLens = view?.lens && view.lens !== "all" ? String(view.lens) : null;
     const hypIds = new Set((geo?.hypotheses || []).map(h => h.id));
     const defaultHyp = (geo?.hypotheses || []).find(h => h.default)?.id || null;
-    const activeMode = view?.mode ? String(view.mode) : (defaultHyp || "all");
-    const activeHyp = view?.hypothesis
-      ? String(view.hypothesis)
-      : (hypIds.has(activeMode) || rawMarks.some(m => tagList(m.hypothesis).includes(activeMode)) ? activeMode : null);
+    const explicitMode = view?.mode ? String(view.mode) : null;
+    const explicitHyp = view?.hypothesis ? String(view.hypothesis) : null;
+    const activeMode = explicitMode || explicitHyp || defaultHyp || "all";
+    const activeHyp = explicitHyp
+      ? (explicitHyp === "all" ? null : explicitHyp)
+      : (activeMode !== "all" && (hypIds.has(activeMode) || rawMarks.some(m => tagList(m.hypothesis).includes(activeMode))) ? activeMode : null);
     const state = { lens: activeLens, hypothesis: activeHyp, mode: activeMode !== "all" ? activeMode : null, focus };
 
     const triggers = new Set(rawMarks.filter(m => m.onFocus).map(m => m.onFocus));
-    const out = [];
+    const pre = [];
     for (const m of rawMarks) {
       if (m.onFocus && m.onFocus !== focus && (!focus || m.id !== focus)) continue;
       const cond = m.when;
@@ -650,21 +687,29 @@ const AtlasBoard = ((S, registry, late) => {
           ...(cond.alpha !== undefined ? { _whenAlpha: cond.alpha } : {}),
         };
       }
-      out.push(next);
+      pre.push(next);
     }
-    return { marks: out, triggers, state, hypIds };
+    const visibleIds = new Set(pre.filter(m => m.id).map(m => m.id));
+    const out = pre.filter(m => {
+      if (m.mark !== "link") return true;
+      if (typeof m.from === "string" && !visibleIds.has(m.from)) return false;
+      if (typeof m.to === "string" && !visibleIds.has(m.to)) return false;
+      return true;
+    });
+    return { marks: out, triggers, state, hypIds, explicitAll: Boolean((explicitMode === "all" || explicitHyp === "all") && defaultHyp) };
   }
 
   registry.register("board", function build(scene, spec, c, geo, data, view) {
     // A focus-only link or conditional mark has no ink, hit area or related entries until active.
     const rawMarks = Array.isArray(spec) ? spec : [];
-    const { marks: shown, triggers, state } = resolveBoardMarks(rawMarks, geo, view);
+    const { marks: shown, triggers, state, explicitAll } = resolveBoardMarks(rawMarks, geo, view);
     const focus = state.focus;
     const p = painter(scene, c), laid = layout(shown, about(geo, data));
     const keep = focus ? lit(laid, focus) : null;
     const books = view?.activeBooks?.length ? new Set(view.activeBooks) : null;
     ground(scene, p.T);
     for (const m of laid.marks) {
+      if (m.hidden) continue;
       const src = shown[m.i] || {};
       const mLenses = tagList(src.lens);
       const mHyps = tagList(src.hypothesis);
@@ -678,7 +723,7 @@ const AtlasBoard = ((S, registry, late) => {
     }
     if (laid.title) draw.cartouche(scene, laid.title, p);
     frame(scene, c, p.T);
-    for (const m of laid.marks) if (m.note) hit(scene, laid, m, p.T, triggers);
+    for (const m of laid.marks) if (m.note && !m.hidden) hit(scene, laid, m, p.T, triggers);
     const on = keep && laid.byId.get(focus);
     const activeHypObj = state.hypothesis ? (geo?.hypotheses || []).find(h => h.id === state.hypothesis) : null;
     const geometry = { kind: "board", archetype: "board" };
@@ -696,13 +741,13 @@ const AtlasBoard = ((S, registry, late) => {
         ? { title: activeHypObj.label, subtitle: activeHypObj.locator || "", summary: activeHypObj.label, metrics: [], note: activeHypObj.note || "" }
         : null;
     scene.setMeta({
-      dynamicActive: Boolean(keep || books || state.lens || state.hypothesis || state.mode),
+      dynamicActive: Boolean(keep || books || state.lens || state.hypothesis || state.mode || explicitAll),
       readout,
       geometry,
     });
   });
 
-  return { layout, measure, measurable, outline, about, bounds, corners, within, length, hues, styles, palette };
+  return { layout, measure, measurable, outline, about, bounds, corners, within, length, hues, styles, palette, resolveBoardMarks };
 })(
   typeof module !== "undefined" ? require("./diagram-00-scene").AtlasScene : AtlasScene,
   typeof module !== "undefined" ? require("./diagram-00-scene").AtlasDiagramRegistry : AtlasDiagramRegistry,

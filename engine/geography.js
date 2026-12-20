@@ -113,12 +113,13 @@ function geometry(spec, file, origin = file, options = {}) {
               "spans",
               "events",
               "links",
+              "keyLabels",
               "annotations",
               "dynamic",
             ]
           : diagram
             ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic", "legend", "hypotheses"]
-            : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "symbolScale", "climate", "scale", "survey", "polar", "night"];
+            : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "symbolScale", "forestDensity", "climate", "scale", "survey", "polar", "night"];
   record(g, at, ["chart", "sources", "note", "allEstimated", "brief", "composition", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
@@ -379,7 +380,7 @@ function geometry(spec, file, origin = file, options = {}) {
     const houseIds = new Set();
     if (Object.hasOwn(g, "keyLabels")) {
       const loc = at + ".keyLabels";
-      record(g.keyLabels, loc, ["possession", "substitution"]);
+      record(g.keyLabels, loc, [...new Set([...edgeKinds, ...unionKinds])]);
       geography.keyLabels = Object.fromEntries(
         Object.entries(g.keyLabels).map(([kind, label]) => [kind, string(label, loc + "." + kind)]),
       );
@@ -940,6 +941,13 @@ function geometry(spec, file, origin = file, options = {}) {
 
     if (Object.hasOwn(g, "calendar")) {
       geography.calendar = string(g.calendar, at + ".calendar");
+    }
+    if (Object.hasOwn(g, "keyLabels")) {
+      const loc = at + ".keyLabels";
+      record(g.keyLabels, loc);
+      geography.keyLabels = Object.fromEntries(
+        Object.entries(g.keyLabels).map(([kind, label]) => [string(kind, loc), string(label, loc + "." + kind)]),
+      );
     }
     if (Object.hasOwn(g, "chronology")) {
       const loc = at + ".chronology";
@@ -2017,7 +2025,7 @@ function geometry(spec, file, origin = file, options = {}) {
         g.dynamic.presets !== undefined
           ? list(g.dynamic.presets, loc + ".presets", 1).map((pr, i) => {
               const pLoc = loc + ".presets[" + i + "]";
-              record(pr, pLoc, ["id", "label", "note", "mode", "step", "lens", "focusId", "hops", "filterIds", "view"]);
+              record(pr, pLoc, ["id", "label", "note", "mode", "hypothesis", "step", "lens", "focusId", "hops", "filterIds", "view"]);
               const id = string(pr.id, pLoc + ".id");
               expect(dynSlugRe.test(id), pLoc + ".id", "invalid preset id " + id);
               expect(!presetIdSet.has(id), pLoc + ".id", "duplicate preset id " + id);
@@ -2027,6 +2035,7 @@ function geometry(spec, file, origin = file, options = {}) {
                 mode = string(pr.mode, pLoc + ".mode");
                 if (modes) expect(modeIdSet.has(mode), pLoc + ".mode", "unknown mode " + mode);
               }
+              const hypothesis = pr.hypothesis !== undefined ? string(pr.hypothesis, pLoc + ".hypothesis") : undefined;
               let step;
               if (pr.step !== undefined) {
                 step =
@@ -2052,6 +2061,7 @@ function geometry(spec, file, origin = file, options = {}) {
                 label: string(pr.label, pLoc + ".label"),
                 ...(pr.note !== undefined ? { note: string(pr.note, pLoc + ".note") } : {}),
                 ...(mode !== undefined ? { mode } : {}),
+                ...(hypothesis !== undefined ? { hypothesis } : {}),
                 ...(step !== undefined ? { step } : {}),
                 ...(pr.lens !== undefined ? { lens: string(pr.lens, pLoc + ".lens") } : {}),
                 ...(pr.focusId !== undefined ? { focusId: string(pr.focusId, pLoc + ".focusId") } : {}),
@@ -2198,7 +2208,7 @@ function geometry(spec, file, origin = file, options = {}) {
     });
   }
   if (Object.hasOwn(g, "lines")) {
-    const lineKinds = ["wall", "deck", "shaft", "cable", "canal", "rail", "guide"];
+    const lineKinds = ["wall", "deck", "shaft", "cable", "canal", "rail", "guide", "thread", "stair"];
     geography.lines = list(g.lines, at + ".lines").map((item, i) => {
       const loc = at + ".lines[" + i + "]";
       if (Array.isArray(item)) return { points: line(item, loc, 2, true), kind: "wall" };
@@ -2338,6 +2348,8 @@ function geometry(spec, file, origin = file, options = {}) {
   }
   if (Object.hasOwn(g, "symbolScale"))
     geography.symbolScale = number(g.symbolScale, at + ".symbolScale", 0.01, 10);
+  if (Object.hasOwn(g, "forestDensity"))
+    geography.forestDensity = number(g.forestDensity, at + ".forestDensity", 0.05, 2);
   if (Object.hasOwn(g, "ships"))
     geography.ships = list(g.ships, at + ".ships").map((v, i) => {
       const key = at + ".ships[" + i + "]";

@@ -971,12 +971,14 @@ const AtlasTimelineLayout = ((base) => {
   }
 
   // ── 4-Stage Deterministic 2D Anti-Collision Event Label & Stem Placer (Multi-Scale minZoom-Aware) ──
-  function placeEventLabels(geom, obstacles, plotBounds, linkSegments, softGrid = null) {
+  function placeEventLabels(geom, obstacles, plotBounds, linkSegments, softGrid = null, risers = []) {
     const events = geom.events || [];
     const hardGrid = createBoxGrid(32);
-    const labelGrid = createBoxGrid(32);
+    let labelGrid = createBoxGrid(32);
     const linkSegGrid = createSegGrid(32);
-    const stemSegGrid = createSegGrid(32);
+    let stemSegGrid = createSegGrid(32);
+    const enforceMono = !geom.dialMeta && geom.warpMeta?.mode !== "narrative";
+    const activeRisers = Array.isArray(risers) ? risers : [];
 
     const effMinZ = (item) => item?._effMinZoom ?? item?.minZoom ?? 1;
     const baseEvents = events.filter((ev) => effMinZ(ev) <= 1);
@@ -1015,6 +1017,109 @@ const AtlasTimelineLayout = ((base) => {
 
     const PAD = 2.5;
     const measureCache = new Map();
+    const trackKeyOf = (ev) => `${ev.track || "__default__"}|${effMinZ(ev) > 1 ? 1 : 0}`;
+    const placedByTrack = new Map();
+
+    // Precompute bounding boxes of zoom-1 visible links for fast O(1) unrelated link-slice checks
+    const visibleLinks = (geom.links || [])
+      .filter((l) => !l._hidden && effMinZ(l) <= 1 && Array.isArray(l.pts) && l.pts.length >= 2)
+      .map((l) => {
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (let i = 0; i < l.pts.length; i++) {
+          const [px, py] = l.pts[i];
+          if (px < x0) x0 = px;
+          if (px > x1) x1 = px;
+          if (py < y0) y0 = py;
+          if (py > y1) y1 = py;
+        }
+        return { from: l.from, to: l.to, pts: l.pts, box: [x0, y0, x1, y1], highway: !!l._highway };
+      });
+
+    function segBoxOverlapLen(a, b, box) {
+      const x0 = box[0] + 1, y0 = box[1] + 1, x1 = box[2] - 1, y1 = box[3] - 1;
+      if (x1 <= x0 || y1 <= y0) return 0;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      let s = 0, e = 1;
+      const checks = [[-dx, a[0] - x0], [dx, x1 - a[0]], [-dy, a[1] - y0], [dy, y1 - a[1]]];
+      for (let k = 0; k < 4; k++) {
+        const [p, q] = checks[k];
+        if (p === 0) {
+          if (q < 0) return 0;
+        } else if (p < 0) {
+          s = Math.max(s, q / p);
+        } else {
+          e = Math.min(e, q / p);
+        }
+      }
+      return s < e ? Math.hypot(dx, dy) * (e - s) : 0;
+    }
+
+    function unrelatedLinkSlices(ev, box) {
+      if (!visibleLinks.length) return 0;
+      let hits = 0;
+      for (let i = 0; i < visibleLinks.length; i++) {
+        const lk = visibleLinks[i];
+        if (lk.from === ev.id || lk.to === ev.id) continue;
+        const lb = lk.box;
+        if (lb[2] < box[0] + 1 || lb[0] > box[2] - 1 || lb[3] < box[1] + 1 || lb[1] > box[3] - 1) continue;
+        let total = 0;
+        for (let k = 1; k < lk.pts.length; k++) {
+          total += segBoxOverlapLen(lk.pts[k - 1], lk.pts[k], box);
+          if (total >= 5) { hits++; break; }
+        }
+      }
+      return hits;
+    }
+
+    const primaryBreaks = geom.scaleBreaks || [];
+    const secBreaks = (geom.secondaryAxes || []).flatMap((ax) => ax.breaks || []);
+    function hitsScaleBreak(ev, box) {
+      const brs = ev._trackObj?._axisTag === "B" && secBreaks.length ? secBreaks : primaryBreaks;
+      for (let i = 0; i < brs.length; i++) {
+        const br = brs[i];
+        const bx0 = br.x0 ?? br.x - 8;
+        const bx1 = br.x1 ?? br.x + 8;
+        if (box[0] < bx1 - 0.5 && box[2] > bx0 + 0.5) return true;
+      }
+      return false;
+    }
+
+    function riserCrossCount(ev, box) {
+      if (!activeRisers.length) return { unrelated: 0, own: 0 };
+      let unrelated = 0, own = 0;
+      for (let i = 0; i < activeRisers.length; i++) {
+        const rs = activeRisers[i];
+        if (rs.x > box[0] + 1 && rs.x < box[2] - 1 && rs.y1 > box[1] + 1 && rs.y0 < box[3] - 1) {
+          if (ev && (rs.from === ev.id || rs.to === ev.id)) own++;
+          else unrelated++;
+        }
+      }
+      return { unrelated, own };
+    }
+
+    function monoViolation(ev, box) {
+      if (!enforceMono) return false;
+      const list = placedByTrack.get(trackKeyOf(ev));
+      if (!list || !list.length) return false;
+      const cx = (box[0] + box[2]) * 0.5;
+      const cy = (box[1] + box[3]) * 0.5;
+      const ex = ev.at[0], ey = ev.at[1];
+      for (let i = 0; i < list.length; i++) {
+        const other = list[i];
+        if (other === ev || !other._labelBox) continue;
+        if (Math.abs(other.at[1] - ey) > 24) continue;
+        const ox = other.at[0];
+        if (Math.abs(ox - ex) <= 2) continue;
+        const ob = other._labelBox;
+        const ocy = (ob[1] + ob[3]) * 0.5;
+        const sameRow = Math.min(box[3], ob[3]) - Math.max(box[1], ob[1]) > -3 || Math.abs(cy - ocy) < 16;
+        if (!sameRow) continue;
+        const ocx = (ob[0] + ob[2]) * 0.5;
+        if (ox < ex - 2 && cx < ocx - 0.5) return true;
+        if (ox > ex + 2 && cx > ocx + 0.5) return true;
+      }
+      return false;
+    }
 
     function commit(ev, choice) {
       ev._lines = choice.lines;
@@ -1034,6 +1139,10 @@ const AtlasTimelineLayout = ((base) => {
       ];
       labelGrid.add(choice.box);
       if (choice.stem) stemSegGrid.addPolyline(choice.stem);
+      const tk = trackKeyOf(ev);
+      if (!placedByTrack.has(tk)) placedByTrack.set(tk, []);
+      const arr = placedByTrack.get(tk);
+      if (!arr.includes(ev)) arr.push(ev);
     }
 
     function measureLabel(ev, scale = 1, singleLine = false, maxBoxW = 0) {
@@ -1067,15 +1176,15 @@ const AtlasTimelineLayout = ((base) => {
       return res;
     }
 
-    function tryPlace(ev, env, scale = 1) {
+    function tryPlaceWithMeasure(ev, env, m, wrapPen = 0) {
       const [ex, ey] = ev.at;
       const r = ev.major ? 6.8 : 4.4;
-      const envW = env ? env[2] - env[0] : 0;
-      const m = measureLabel(ev, scale, false, envW);
       const env0 = env[0], env1 = env[1], env2 = env[2], env3 = env[3];
       const halfBoxH = m.boxH * 0.5;
       const halfBoxW = m.boxW * 0.5;
       const sideDx = r + 7;
+      const topFlushDy = env1 + m.boxH - ey - PAD;
+      const botFlushDy = env3 - m.boxH - ey + PAD;
       const headCands = [
         { dx: 0, dy: ev.major ? -14 : -12, align: "middle", above: true, tier: 0 },
         { dx: 0, dy: ev.major ? 15 : 14, align: "middle", above: false, tier: 0 },
@@ -1086,28 +1195,81 @@ const AtlasTimelineLayout = ((base) => {
         { dx: sideDx, dy: 13, align: "start", above: false, tier: 0.35 },
         { dx: -sideDx, dy: 13, align: "end", above: false, tier: 0.4 },
         ...(ev.major ? [
-          { dx: 0, dy: Math.max(-36, env1 + m.boxH - ey - PAD), align: "middle", above: true, tier: 0.45 },
-          { dx: 0, dy: Math.min(36, env3 - m.boxH - ey + PAD), align: "middle", above: false, tier: 0.48 },
+          { dx: 0, dy: Math.max(-46, topFlushDy), align: "middle", above: true, tier: 0.45 },
+          { dx: 0, dy: Math.min(46, botFlushDy), align: "middle", above: false, tier: 0.48 },
         ] : []),
       ];
 
+      // Add riser-clearing horizontal nudge candidates whenever a vertical riser or steep link passes nearby
+      const riserCands = [];
+      const pushRiserX = (rx) => {
+        const dxRight = rx + 5 + PAD - ex;
+        const dxLeft = rx - 5 - PAD - ex;
+        const dTop1 = ev.major ? -14 : -12;
+        const dBot1 = ev.major ? 15 : 14;
+        riserCands.push(
+          { dx: dxRight, dy: dTop1, align: "start", above: true, tier: 0.3 },
+          { dx: dxRight, dy: dBot1, align: "start", above: false, tier: 0.3 },
+          { dx: dxRight, dy: -halfBoxH, align: "start", above: null, tier: 0.35 },
+          { dx: dxRight, dy: -32, align: "start", above: true, tier: 0.8 },
+          { dx: dxRight, dy: 34, align: "start", above: false, tier: 0.8 },
+          { dx: dxRight, dy: topFlushDy, align: "start", above: true, tier: 1.1 },
+          { dx: dxRight, dy: botFlushDy, align: "start", above: false, tier: 1.1 },
+          { dx: dxLeft, dy: dTop1, align: "end", above: true, tier: 0.3 },
+          { dx: dxLeft, dy: dBot1, align: "end", above: false, tier: 0.3 },
+          { dx: dxLeft, dy: -halfBoxH, align: "end", above: null, tier: 0.35 },
+          { dx: dxLeft, dy: -32, align: "end", above: true, tier: 0.8 },
+          { dx: dxLeft, dy: 34, align: "end", above: false, tier: 0.8 },
+          { dx: dxLeft, dy: topFlushDy, align: "end", above: true, tier: 1.1 },
+          { dx: dxLeft, dy: botFlushDy, align: "end", above: false, tier: 1.1 },
+        );
+      };
+      if (activeRisers.length) {
+        for (let ri = 0; ri < activeRisers.length; ri++) {
+          const rs = activeRisers[ri];
+          if (rs.from === ev.id || rs.to === ev.id) continue;
+          if (Math.abs(rs.x - ex) > halfBoxW + 56) continue;
+          if (rs.y1 < ey - 72 || rs.y0 > ey + 72) continue;
+          pushRiserX(rs.x);
+        }
+      }
+      if (visibleLinks.length) {
+        for (let li = 0; li < visibleLinks.length; li++) {
+          const lk = visibleLinks[li];
+          if (lk.highway || lk.from === ev.id || lk.to === ev.id) continue;
+          const lb = lk.box;
+          if (lb[2] < ex - halfBoxW - 44 || lb[0] > ex + halfBoxW + 44 || lb[3] < ey - 56 || lb[1] > ey + 56) continue;
+          // Sample link x near ey to clear near-vertical / diagonal links cleanly
+          for (let k = 1; k < lk.pts.length; k++) {
+            const p0 = lk.pts[k - 1], p1 = lk.pts[k];
+            const minY = Math.min(p0[1], p1[1]), maxY = Math.max(p0[1], p1[1]);
+            if (maxY < ey - 48 || minY > ey + 48) continue;
+            const mx = (p0[0] + p1[0]) * 0.5;
+            if (Math.abs(mx - ex) <= halfBoxW + 44) {
+              pushRiserX(mx);
+              break;
+            }
+          }
+        }
+      }
+
       let best = null;
       const tmpBox = [0, 0, 0, 0];
-      const evalCand = (dx, dy, align, above, tier) => {
-        const minLx = align === "middle" ? env0 + halfBoxW : align === "end" ? env0 + m.boxW : env0;
-        const maxLx = align === "middle" ? env2 - halfBoxW : align === "start" ? env2 - m.boxW : env2;
+      const evalCand = (dx, dy, align, above, tier, allowMonoFallback = false) => {
+        const minLx = align === "middle" ? env0 + halfBoxW : align === "end" ? env0 + m.boxW - PAD : env0 + PAD;
+        const maxLx = align === "middle" ? env2 - halfBoxW : align === "start" ? env2 - m.boxW + PAD : env2 - PAD;
         if (minLx > maxLx) return false;
         const lx = clamp(ex + dx, minLx, maxLx);
         const x0 = align === "start" ? lx - PAD : align === "end" ? lx - m.textW - PAD : lx - m.textW * 0.5 - PAD;
         const x1 = x0 + m.boxW;
         const y0 = above === true ? ey + dy - m.boxH + PAD : above === false ? ey + dy - PAD : ey + dy;
         const y1 = y0 + m.boxH;
-        if (x0 < env0 || x1 > env2 || y0 < env1 || y1 > env3) return false;
+        if (x0 < env0 - 0.1 || x1 > env2 + 0.1 || y0 < env1 - 0.1 || y1 > env3 + 0.1) return false;
 
         // Monotonic lower-bound early pruning BEFORE grid/soft/crossing queries (all remaining penalties >= 0!)
         const absDx = Math.abs(lx - ex);
         const wanderPen = absDx > 95 ? (absDx - 95) * 2.5 : 0;
-        const baseCost = Math.abs(dy) + absDx * 2.0 + wanderPen + tier * 6;
+        const baseCost = wrapPen + Math.abs(dy) + absDx * 2.0 + wanderPen + tier * 6;
         if (best && baseCost >= best.cost) return false;
 
         tmpBox[0] = x0;
@@ -1115,8 +1277,20 @@ const AtlasTimelineLayout = ((base) => {
         tmpBox[2] = x1;
         tmpBox[3] = y1;
         if (labelGrid.hasOverlap(tmpBox, 1.5) || hardGrid.hasOverlap(tmpBox, 1)) return false;
+        if (hitsScaleBreak(ev, tmpBox)) return false;
 
-        const softPen = softGrid ? softGrid.penalty(tmpBox) : 0;
+        const isMonoBad = monoViolation(ev, tmpBox);
+        if (isMonoBad && !allowMonoFallback) return false;
+
+        const riserHits = riserCrossCount(ev, tmpBox);
+        const linkHits = unrelatedLinkSlices(ev, tmpBox);
+        const unrelatedSlices = riserHits.unrelated + linkHits;
+        const softPen =
+          (softGrid ? softGrid.penalty(tmpBox) : 0) +
+          riserHits.unrelated * 520 +
+          riserHits.own * 25 +
+          linkHits * 1150 +
+          (isMonoBad ? 3200 : 0);
         const costAfterSoft = baseCost + softPen;
         if (best && costAfterSoft >= best.cost) return false;
 
@@ -1130,14 +1304,14 @@ const AtlasTimelineLayout = ((base) => {
             if (labelGrid.hasOverlap(sb, -0.5)) { stemHitsBox = 1; break; }
           }
         }
-        const costAfterStem = costAfterSoft + stemCross * 120 + stemHitsBox * 220;
+        const costAfterStem = costAfterSoft + stemCross * 1900 + stemHitsBox * 500;
         if (best && costAfterStem >= best.cost) return false;
 
         const linkCross = stem ? linkSegGrid.countCrossings(stem) : 0;
         const cost = costAfterStem + linkCross * 12;
         if (!best || cost < best.cost) {
-          best = { lx, y0, box: [x0, y0, x1, y1], align, ...m, stem, cost, softPen };
-          if (cost < 17 && stemCross === 0 && softPen === 0) return true;
+          best = { lx, y0, box: [x0, y0, x1, y1], align, ...m, stem, cost, softPen, unrelatedSlices };
+          if (cost < 17 && stemCross === 0 && softPen === 0 && unrelatedSlices === 0) return true;
         }
         return false;
       };
@@ -1146,21 +1320,76 @@ const AtlasTimelineLayout = ((base) => {
         const c = headCands[i];
         if (evalCand(c.dx, c.dy, c.align, c.above, c.tier)) return best;
       }
+      for (let i = 0; i < riserCands.length; i++) {
+        const c = riserCands[i];
+        if (evalCand(c.dx, c.dy, c.align, c.above, c.tier)) return best;
+      }
       for (let i = 0; i < STATIC_CANDS.length; i++) {
         const c = STATIC_CANDS[i];
         if (evalCand(c.dx, c.useHalfH ? -halfBoxH : c.dy, c.align, c.above, c.tier)) return best;
+      }
+      // Also probe flush-top / flush-bottom envelope shelves across horizontal nudges when crowded
+      if (!best || best.unrelatedSlices > 0) {
+        for (const dx of [0, -24, 24, -56, 56, -92, 92, -130, 130]) {
+          const align = dx > 12 ? "start" : dx < -12 ? "end" : "middle";
+          if (topFlushDy < 0 && evalCand(dx, topFlushDy, align, true, 1.4)) return best;
+          if (botFlushDy > 0 && evalCand(dx, botFlushDy, align, false, 1.4)) return best;
+        }
+      }
+      return best;
+    }
+
+    function tryPlace(ev, env, scale = 1) {
+      const envW = env ? env[2] - env[0] : 0;
+      const mDefault = measureLabel(ev, scale, false, envW);
+      let best = tryPlaceWithMeasure(ev, env, mDefault, 0);
+      // If a riser/link slices the wide 1-line label, nothing fit, or the label had to wander far
+      // from its anchor dot (> ~35px) to fit, try compact 2-line wraps that fit cleanly in narrow corridors.
+      if ((!best || best.unrelatedSlices > 0 || best.cost > 85) && String(ev.name || "").includes(" ")) {
+        const [ex, ey] = ev.at;
+        const widths = [];
+        // Compute exact corridor width between unrelated vertical risers bracketing ex
+        let leftWall = env[0], rightWall = env[2];
+        for (let ri = 0; ri < activeRisers.length; ri++) {
+          const rs = activeRisers[ri];
+          if (rs.from === ev.id || rs.to === ev.id) continue;
+          if (rs.y1 < ey - 72 || rs.y0 > ey + 72) continue;
+          if (rs.x < ex && rs.x > leftWall) leftWall = rs.x;
+          if (rs.x > ex && rs.x < rightWall) rightWall = rs.x;
+        }
+        const corridorW = rightWall - leftWall - 8;
+        if (corridorW >= 42 && corridorW < mDefault.boxW - 4) widths.push(corridorW);
+        for (const w of [88, 68, 52, 44]) {
+          if (w < mDefault.boxW - 4) widths.push(w);
+        }
+        const triedW = new Set([Math.round(mDefault.boxW)]);
+        for (const wCap of widths) {
+          const mAlt = measureLabel(ev, scale, false, wCap);
+          const kw = Math.round(mAlt.boxW);
+          if (triedW.has(kw) || mAlt.boxW >= mDefault.boxW - 3) continue;
+          triedW.add(kw);
+          const cand = tryPlaceWithMeasure(ev, env, mAlt, 18);
+          if (cand && (!best || cand.cost < best.cost)) {
+            best = cand;
+            if (best.unrelatedSlices === 0 && best.cost < 65) break;
+          }
+        }
       }
       return best;
     }
 
     function placeBatch(batch) {
       const unresolved = [];
+      const fallbackMap = new Map();
       // Stage 2: Scoped to track+segment envelope at 100% font size
       for (const ev of batch) {
         const env = ev._labelEnv || plotBounds;
         const best = tryPlace(ev, env, 1);
-        if (best) commit(ev, best);
-        else unresolved.push(ev);
+        if (best && best.unrelatedSlices === 0) commit(ev, best);
+        else {
+          if (best) fallbackMap.set(ev, best);
+          unresolved.push(ev);
+        }
       }
 
       // Stage 3: Relax scale inside segment envelope first so labels stay clear of // scale breaks;
@@ -1169,11 +1398,22 @@ const AtlasTimelineLayout = ((base) => {
       for (const ev of unresolved) {
         const segEnv = ev._labelEnv || plotBounds;
         const trackEnv = ev._trackEnv || plotBounds;
-        let best = tryPlace(ev, segEnv, 0.90);
-        if (!best) best = tryPlace(ev, segEnv, 0.84);
-        if (!best && segEnv === trackEnv) best = tryPlace(ev, trackEnv, 0.88);
-        if (best) commit(ev, best);
-        else stillUnresolved.push(ev);
+        const cached = fallbackMap.get(ev);
+        let best = cached && !labelGrid.hasOverlap(cached.box, 1.5) ? cached : null;
+        for (const [eBox, sc] of [[segEnv, 1], [segEnv, 0.90], [segEnv, 0.84]]) {
+          if (sc === 1 && best) continue;
+          const cand = tryPlace(ev, eBox, sc);
+          if (cand && (!best || cand.cost < best.cost)) {
+            best = cand;
+            if (best.unrelatedSlices === 0) break;
+          }
+        }
+        if (best && best.unrelatedSlices === 0) commit(ev, best);
+        else {
+          if (best) fallbackMap.set(ev, best);
+          else fallbackMap.delete(ev);
+          stillUnresolved.push(ev);
+        }
       }
 
       // Stage 4: Guaranteed zero-overlap shelf scan with strict branch-and-bound pruning
@@ -1196,6 +1436,30 @@ const AtlasTimelineLayout = ((base) => {
           yCandidates.sort((a, b) => Math.abs(a + halfH - ey) - Math.abs(b + halfH - ey));
           let bestCand = null;
           const r = ev.major ? 6.5 : 4.8;
+          const evalScanBox = (x0, y0, yCost) => {
+            const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
+            if (labelGrid.hasOverlap(box, 1) || hardGrid.hasOverlap(box, 0.5)) return false;
+            const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
+            if (bestCand && distCost >= bestCand.sc) return false;
+            const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
+            const stem = buildLeaderStem(ex, ey, r, box, above);
+            const stemCross = stem ? stemSegGrid.countCrossings(stem) : 0;
+            const riserHits = riserCrossCount(ev, box);
+            const softPen =
+              (softGrid ? softGrid.penalty(box) : 0) +
+              riserHits.unrelated * 520 +
+              riserHits.own * 25 +
+              unrelatedLinkSlices(ev, box) * 1150 +
+              (hitsScaleBreak(ev, box) ? 4500 : 0) +
+              (monoViolation(ev, box) ? 5000 : 0) +
+              stemCross * 2200;
+            const sc = distCost + softPen;
+            if (!bestCand || sc < bestCand.sc) {
+              bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
+              if (softPen === 0 && distCost < 80) return true;
+            }
+            return false;
+          };
           for (let yi = 0; yi < yCandidates.length; yi++) {
             const y0 = yCandidates[yi];
             const yCost = Math.abs(y0 + halfH - ey);
@@ -1205,57 +1469,17 @@ const AtlasTimelineLayout = ((base) => {
             for (let dx = 0; dx <= 640; dx += 10) {
               if (bestCand && yCost + Math.max(0, dx - 10) * 1.4 >= bestCand.sc) break;
               if (dx === 0) {
-                const x0 = clamp(ex - halfW, minX0, maxX0);
-                const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
-                if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
-                  const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
-                  if (!bestCand || distCost < bestCand.sc) {
-                    const softPen = softGrid ? softGrid.penalty(box) : 0;
-                    const sc = distCost + softPen;
-                    if (!bestCand || sc < bestCand.sc) {
-                      const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
-                      const stem = buildLeaderStem(ex, ey, r, box, above);
-                      bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
-                      if (softPen === 0 && distCost < 80) return bestCand;
-                    }
-                  }
-                }
+                if (evalScanBox(clamp(ex - halfW, minX0, maxX0), y0, yCost)) return bestCand;
               } else {
                 if (!posDone) {
                   const rawP = ex + dx - halfW;
                   const x0 = rawP >= maxX0 ? ((posDone = true), maxX0) : rawP < minX0 ? minX0 : rawP;
-                  const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
-                  if (!bestCand || distCost < bestCand.sc) {
-                    const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
-                    if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
-                      const softPen = softGrid ? softGrid.penalty(box) : 0;
-                      const sc = distCost + softPen;
-                      if (!bestCand || sc < bestCand.sc) {
-                        const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
-                        const stem = buildLeaderStem(ex, ey, r, box, above);
-                        bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
-                        if (softPen === 0 && distCost < 80) return bestCand;
-                      }
-                    }
-                  }
+                  if (evalScanBox(x0, y0, yCost)) return bestCand;
                 }
                 if (!negDone) {
                   const rawN = ex - dx - halfW;
                   const x0 = rawN <= minX0 ? ((negDone = true), minX0) : rawN > maxX0 ? maxX0 : rawN;
-                  const distCost = yCost + Math.abs(x0 + halfW - ex) * 1.4;
-                  if (!bestCand || distCost < bestCand.sc) {
-                    const box = [x0, y0, x0 + m.boxW, y0 + m.boxH];
-                    if (!labelGrid.hasOverlap(box, 1) && !hardGrid.hasOverlap(box, 0.5)) {
-                      const softPen = softGrid ? softGrid.penalty(box) : 0;
-                      const sc = distCost + softPen;
-                      if (!bestCand || sc < bestCand.sc) {
-                        const above = y0 + m.boxH < ey ? true : y0 > ey ? false : null;
-                        const stem = buildLeaderStem(ex, ey, r, box, above);
-                        bestCand = { lx: x0 + halfW, y0, box, align: "middle", ...m, stem, sc };
-                        if (softPen === 0 && distCost < 80) return bestCand;
-                      }
-                    }
-                  }
+                  if (evalScanBox(x0, y0, yCost)) return bestCand;
                 }
                 if (posDone && negDone) break;
               }
@@ -1268,10 +1492,23 @@ const AtlasTimelineLayout = ((base) => {
         const segW = segEnv[2] - segEnv[0];
         const mSegWrap = measureLabel(ev, 0.90, false, segW);
         const mSegTight = measureLabel(ev, 0.84, false, segW);
+        const mSegNarrow = String(ev.name || "").includes(" ") ? measureLabel(ev, 0.84, false, 58) : null;
         const mWrap = measureLabel(ev, 0.86, false);
         const mSingle = measureLabel(ev, 0.86, true);
+        const pickBetter = (a, b) => {
+          if (!a) return b;
+          if (!b) return a;
+          const ca = a.sc ?? a.cost ?? Infinity;
+          const cb = b.sc ?? b.cost ?? Infinity;
+          return cb < ca ? b : a;
+        };
+        const cachedFb = fallbackMap.get(ev);
+        placed = cachedFb && !labelGrid.hasOverlap(cachedFb.box, 1.5) ? cachedFb : null;
+        if (!placed) placed = tryPlace(ev, segEnv, 1) || tryPlace(ev, segEnv, 0.90) || tryPlace(ev, segEnv, 0.84);
         if (segEnv !== trackEnv) {
-          placed = scanInEnv(segEnv, mSegWrap) || scanInEnv(segEnv, mSegTight);
+          placed = pickBetter(placed, scanInEnv(segEnv, mSegWrap));
+          if (mSegNarrow) placed = pickBetter(placed, scanInEnv(segEnv, mSegNarrow));
+          placed = pickBetter(placed, scanInEnv(segEnv, mSegTight));
         }
         if (!placed) placed = tryPlace(ev, trackEnv, 0.94) || tryPlace(ev, trackEnv, 0.86);
         if (!placed) placed = scanInEnv(trackEnv, mWrap) || scanInEnv(trackEnv, mSingle);
@@ -1286,11 +1523,108 @@ const AtlasTimelineLayout = ((base) => {
       }
     }
 
+    // Post-placement horizontal/vertical nudge pass: shift any label still pierced by a highway riser or unrelated link
+    function nudgeClearOfRisers(batch) {
+      if ((!activeRisers.length && !visibleLinks.length) || !batch.length) return false;
+      let movedAny = false;
+      const otherBoxesAndStems = (skipEv) => {
+        const g = createBoxGrid(32);
+        const sg = createSegGrid(32);
+        for (const e of events) {
+          if (e === skipEv) continue;
+          if (e._labelBox) g.add(e._labelBox);
+          if (e._stem) sg.addPolyline(e._stem);
+        }
+        return { g, sg };
+      };
+      for (const ev of batch) {
+        if (!ev._labelBox) continue;
+        const box = ev._labelBox;
+        const curSlices = riserCrossCount(ev, box).unrelated + unrelatedLinkSlices(ev, box);
+        if (curSlices === 0) continue;
+        const bw = box[2] - box[0], bh = box[3] - box[1];
+        const env = ev._labelEnv || plotBounds;
+        const hit = activeRisers.find(
+          (rs) => rs.from !== ev.id && rs.to !== ev.id && rs.x > box[0] + 1.5 && rs.x < box[2] - 1.5 && rs.y1 > box[1] + 1 && rs.y0 < box[3] - 1,
+        );
+        const cands = [];
+        if (hit) {
+          cands.push([hit.x + 5, box[1]], [hit.x - 5 - bw, box[1]]);
+        }
+        // Also collect exact horizontal clearances past any slicing unrelated link segment
+        for (let li = 0; li < visibleLinks.length; li++) {
+          const lk = visibleLinks[li];
+          if (lk.from === ev.id || lk.to === ev.id) continue;
+          const lb = lk.box;
+          if (lb[2] < box[0] + 1 || lb[0] > box[2] - 1 || lb[3] < box[1] + 1 || lb[1] > box[3] - 1) continue;
+          for (let k = 1; k < lk.pts.length; k++) {
+            if (segBoxOverlapLen(lk.pts[k - 1], lk.pts[k], box) >= 2) {
+              const sx = (lk.pts[k - 1][0] + lk.pts[k][0]) * 0.5;
+              cands.push([sx + 4, box[1]], [sx - 4 - bw, box[1]]);
+              break;
+            }
+          }
+        }
+        // Try nearby horizontal & vertical offsets (including flipping above/below spine)
+        const flipY = box[3] < ev.at[1] ? ev.at[1] + 12 : ev.at[1] - bh - 10;
+        for (const dy of [0, -10, 10, -22, 22, -36, 36, flipY - box[1]]) {
+          const ny0 = box[1] + dy;
+          if (ny0 < env[1] || ny0 + bh > env[3]) continue;
+          for (const dx of [0, 8, -8, 16, -16, 28, -28, 46, -46, 72, -72]) {
+            if (dx === 0 && dy === 0) continue;
+            cands.push([box[0] + dx, ny0]);
+          }
+        }
+        const { g: others, sg: otherStems } = otherBoxesAndStems(ev);
+        let bestMove = null;
+        for (let ci = 0; ci < cands.length; ci++) {
+          const [nx0, ny0] = cands[ci];
+          const nBox = [round(nx0), round(ny0), round(nx0 + bw), round(ny0 + bh)];
+          if (nBox[0] < env[0] || nBox[2] > env[2] || nBox[1] < env[1] || nBox[3] > env[3]) continue;
+          if (hitsScaleBreak(ev, nBox)) continue;
+          const slices = riserCrossCount(ev, nBox).unrelated + unrelatedLinkSlices(ev, nBox);
+          if (slices >= curSlices) continue;
+          if (others.hasOverlap(nBox, 1) || hardGrid.hasOverlap(nBox, 0.5)) continue;
+          if (monoViolation(ev, nBox)) continue;
+          const above = nBox[3] < ev.at[1] ? true : nBox[1] > ev.at[1] ? false : null;
+          const stem = buildLeaderStem(ev.at[0], ev.at[1], ev.major ? 6.8 : 4.4, nBox, above);
+          if (stem && otherStems.countCrossings(stem) > 0) continue;
+          const score = slices * 1000 + Math.abs(nBox[0] + bw / 2 - ev.at[0]) * 1.4 + Math.abs(nBox[1] + bh / 2 - ev.at[1]);
+          if (!bestMove || score < bestMove.score) bestMove = { nBox, stem, score };
+        }
+        if (bestMove) {
+          const { nBox, stem } = bestMove;
+          const dxShift = nBox[0] - box[0];
+          const dyShift = nBox[1] - box[1];
+          ev._lx = round(ev._lx + dxShift);
+          ev._ly = round(ev._ly + dyShift);
+          ev._labelBox = nBox;
+          ev._stem = stem;
+          ev._hitBox = [
+            round(Math.min(ev.at[0] - 9, nBox[0])),
+            round(Math.min(ev.at[1] - 9, nBox[1])),
+            round(Math.max(ev.at[0] + 9, nBox[2])),
+            round(Math.max(ev.at[1] + 9, nBox[3])),
+          ];
+          movedAny = true;
+        }
+      }
+      return movedAny;
+    }
+
     // Pass A: Tier 1 (zoom-1 overview landmarks) claim clean geometry first
     const orderedBase = [...baseEvents].sort(
       (a, b) => (b.major ? 1 : 0) - (a.major ? 1 : 0) || (b._degree || 0) - (a._degree || 0) || a.at[0] - b.at[0],
     );
     placeBatch(orderedBase);
+    if (nudgeClearOfRisers(orderedBase)) {
+      labelGrid = createBoxGrid(32);
+      stemSegGrid = createSegGrid(32);
+      for (const ev of orderedBase) {
+        if (ev._labelBox) labelGrid.add(ev._labelBox);
+        if (ev._stem) stemSegGrid.addPolyline(ev._stem);
+      }
+    }
 
     // Pass B: Tier 2+ (detail beats revealed on zoom-in) fit into open pockets without displacing Tier 1
     if (detailEvents.length) {
@@ -1312,6 +1646,7 @@ const AtlasTimelineLayout = ((base) => {
         (a, b) => effMinZ(a) - effMinZ(b) || (b.major ? 1 : 0) - (a.major ? 1 : 0) || (b._degree || 0) - (a._degree || 0) || a.at[0] - b.at[0],
       );
       placeBatch(orderedDetail);
+      nudgeClearOfRisers(orderedDetail);
     }
 
     return hardGrid.boxes;
@@ -3831,6 +4166,7 @@ const AtlasTimelineLayout = ((base) => {
     for (const dm of geom.dilationMarkers || []) {
       if (dm._box) softGrid.add(dm._box[0], dm._box[1], dm._box[2], dm._box[3], 180);
     }
+    const highwayRisers = [];
     for (const l of geom.links || []) {
       if ((l._effMinZoom ?? l.minZoom ?? 1) > 1) continue;
       if (l._highway && l.pts && l.pts.length >= 2) {
@@ -3839,18 +4175,15 @@ const AtlasTimelineLayout = ((base) => {
         if (yBus !== undefined) {
           const syTop = Math.min(pStart[1], yBus), syBot = Math.max(pStart[1], yBus);
           const eyTop = Math.min(pEnd[1], yBus), eyBot = Math.max(pEnd[1], yBus);
-          if (syBot - syTop > 14) {
-            const trimStart = l._highway === "top" ? [syTop, syBot - 10] : [syTop + 10, syBot];
-            softGrid.add(pStart[0] - 3.5, trimStart[0], pStart[0] + 3.5, trimStart[1], 195);
+          if (syBot - syTop > 10) {
+            const trimStart = l._highway === "top" ? [syTop, syBot - 5] : [syTop + 5, syBot];
+            highwayRisers.push({ x: pStart[0], y0: trimStart[0], y1: trimStart[1], from: l.from, to: l.to });
           }
-          if (eyBot - eyTop > 14) {
-            const trimEnd = l._highway === "top" ? [eyTop, eyBot - 10] : [eyTop + 10, eyBot];
-            softGrid.add(pEnd[0] - 3.5, trimEnd[0], pEnd[0] + 3.5, trimEnd[1], 195);
+          if (eyBot - eyTop > 10) {
+            const trimEnd = l._highway === "top" ? [eyTop, eyBot - 5] : [eyTop + 5, eyBot];
+            highwayRisers.push({ x: pEnd[0], y0: trimEnd[0], y1: trimEnd[1], from: l.from, to: l.to });
           }
         }
-      } else if (l.pts && l.pts.length >= 2) {
-        const wt = l.kind === "causal" || l.kind === "foreshadow" ? 55 : 115;
-        softGrid.addPolyline(l.pts, 2.8, wt, 13);
       }
     }
     for (const ra of geom.readingArcs || []) {
@@ -3858,8 +4191,15 @@ const AtlasTimelineLayout = ((base) => {
     }
 
     const linkSegments = (geom.links || []).map((l) => l.pts).filter((p) => p && p.length >= 2);
-    const reserved = placeEventLabels(geom, obstacles, plotBounds, linkSegments, softGrid);
-    if (guide) placeChronologyNote(geom, guide, reserved, softGrid);
+    const reserved = placeEventLabels(geom, obstacles, plotBounds, linkSegments, softGrid, highwayRisers);
+    if (guide) {
+      for (const rs of highwayRisers) softGrid.add(rs.x - 4, rs.y0, rs.x + 4, rs.y1, 360);
+      for (const l of geom.links || []) {
+        if ((l._effMinZoom ?? l.minZoom ?? 1) > 1 || l._highway || !l.pts || l.pts.length < 2) continue;
+        softGrid.addPolyline(l.pts, 2.8, l.kind === "causal" || l.kind === "foreshadow" ? 55 : 115, 13);
+      }
+      placeChronologyNote(geom, guide, reserved, softGrid);
+    }
   }
 
   // ── Build Cycle Loop Chain for Live Comet Playhead ──

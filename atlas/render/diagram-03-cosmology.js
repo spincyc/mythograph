@@ -246,7 +246,7 @@
     }
   }
 
-  // Fit and draw circular-arc text safely within an angular span
+  // Fit and draw circular-arc text safely within an angular span (with optional curved halo backing for shattered shards)
   function drawFittedArcText(scene, str, cx, cy, r, midDeg, spanDeg, baseSize, minSize, st = {}) {
     const s = String(str ?? "").trim();
     if (!s || r <= 6) return;
@@ -260,7 +260,22 @@
       else sz = Math.max(minSize, sz - 0.35);
     }
     const text = estWidth(s, sz, { italic, ls: curLs }) > availPx ? truncate(s, availPx, sz, { italic, ls: curLs }) : s;
-    scene.arcText(text, cx, cy, r, midDeg, { ...st, size: r1(sz), ls: r2(curLs) });
+    const { arcBacking, ...textSt } = st;
+    if (arcBacking) {
+      const bw = estWidth(text, sz, { italic, ls: curLs });
+      const halfDeg = Math.min(spanDeg * 0.49, ((bw * 0.5 + (arcBacking.padX ?? 5.5)) / r) * (180 / Math.PI));
+      if (halfDeg > 0.5) {
+        scene.path(arcPath(cx, cy, r, midDeg - halfDeg, midDeg + halfDeg, false), {
+          fill: "none",
+          stroke: arcBacking.color,
+          sw: r1(sz + (arcBacking.padY ?? 4.2)),
+          cap: "round",
+          opacity: arcBacking.opacity ?? 0.84,
+          layer: textSt.layer || "labels",
+        });
+      }
+    }
+    scene.arcText(text, cx, cy, r, midDeg, { ...textSt, size: r1(sz), ls: r2(curLs) });
   }
 
   function buildCosmology(scene, spec, c, geo, data, dv = null) {
@@ -1334,7 +1349,14 @@
 
           const primaryFill = T.ink ? "#121212" : T.dark ? (s.shattered ? colorMix(sCol, "#ffffff", 0.84) : T.pen) : T.pen;
           const aspectFill = T.ink ? "#3a3a3a" : T.dark ? colorMix(sCol, "#ffffff", 0.4) : sTextCol;
-          const haloOpts = s.shattered ? { halo: haloCol, haloW: T.ink ? 2.5 : 3.2 } : {};
+          const backingCol = T.ink ? "#ffffff" : T.dark ? colorMix(T.paper, "#060b12", 0.65) : colorMix(T.paper, T.panel, 0.45);
+          const haloOpts = s.shattered
+            ? {
+                halo: haloCol,
+                haloW: T.ink ? 2.8 : 3.4,
+                arcBacking: { color: backingCol, opacity: T.ink ? 0.92 : T.dark ? 0.84 : 0.86, padX: 5.5, padY: 4.4 },
+              }
+            : {};
           const effectiveSpan = s.shattered ? Math.max(20, s.spanDeg - 7) : s.spanDeg;
 
           if (lines && lines.length >= 2) {

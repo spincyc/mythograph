@@ -401,18 +401,71 @@ const AtlasElevation = ((base, elevObjs) => {
     return out;
   }
 
+  function drawStairSVG(pts, c, w) {
+    let out = "";
+    const stroke = c.dark ? c.accent : c.pen;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy);
+      if (len < 1) continue;
+      if (Math.abs(dx) >= 4 && Math.abs(dy) >= 4) {
+        // Diagonal cutaway flight: stepped horizontal treads & vertical risers + soffit stringer
+        const steps = Math.max(2, Math.round(len / 7));
+        const sx = dx / steps, sy = dy / steps;
+        let stepD = `M${round(a[0])},${round(a[1])}`;
+        for (let k = 0; k < steps; k++) {
+          const x1 = a[0] + sx * (k + 1), y1 = a[1] + sy * (k + 1);
+          stepD += `H${round(x1)}V${round(y1)}`;
+        }
+        const nx = (-dy / len) * 2.6, ny = (dx / len) * 2.6;
+        const sign = ny > 0 ? 1 : -1;
+        out +=
+          path(stepD, `fill="none" stroke="${stroke}" stroke-width="${round(w * 0.85)}" stroke-linejoin="miter" opacity=".9"`) +
+          path(
+            `M${round(a[0] + nx * sign)},${round(a[1] + ny * sign)}L${round(b[0] + nx * sign)},${round(b[1] + ny * sign)}`,
+            `fill="none" stroke="${stroke}" stroke-width="${round(w * 0.6)}" opacity=".65"`,
+          );
+      } else {
+        // Horizontal or vertical flight: parallel rails with crisp stair treads
+        const half = 2.4;
+        const nx = (-dy / len) * half, ny = (dx / len) * half;
+        out += path(
+          `M${round(a[0] + nx)},${round(a[1] + ny)}L${round(b[0] + nx)},${round(b[1] + ny)}` +
+            `M${round(a[0] - nx)},${round(a[1] - ny)}L${round(b[0] - nx)},${round(b[1] - ny)}`,
+          `fill="none" stroke="${stroke}" stroke-width="${round(w * 0.72)}" opacity=".85"`,
+        );
+        const steps = Math.max(2, Math.floor(len / 4.5));
+        let treads = "";
+        for (let k = 1; k < steps; k++) {
+          const t = k / steps;
+          const rx = a[0] + dx * t, ry = a[1] + dy * t;
+          treads += `M${round(rx - nx)},${round(ry - ny)}L${round(rx + nx)},${round(ry + ny)}`;
+        }
+        if (treads) out += path(treads, `fill="none" stroke="${stroke}" stroke-width="${round(w * 0.58)}" opacity=".72"`);
+      }
+    }
+    return out;
+  }
+
   function linesMarkup(c, lineGeoms, zoomRatio = 1) {
     const maxMinZ = Math.max(1.35, zoomRatio);
     let out = "";
     for (const l of lineGeoms) {
       if (l.minZoom > maxMinZ) continue;
-      const w = l.weight ?? (l.kind === "deck" ? 2.2 : l.kind === "wall" ? 1.5 : l.kind === "canal" ? 2.0 : 1.05);
+      const w = l.weight ?? (l.kind === "deck" ? 2.2 : l.kind === "wall" ? 1.5 : l.kind === "canal" ? 2.0 : l.kind === "thread" ? 0.9 : 1.05);
       if (l.kind === "deck") {
         out +=
           path(l.d, `fill="none" stroke="${c.stoneShade}" stroke-width="${round(w + 2.4)}" stroke-linecap="butt"`) +
           path(l.d, `fill="none" stroke="${c.pen}" stroke-width="${round(w * 0.72)}" stroke-linecap="butt"`);
       } else if (l.kind === "shaft") {
         out += drawShaftSVG(l.points, c, w);
+      } else if (l.kind === "stair") {
+        out += drawStairSVG(l.points, c, w);
+      } else if (l.kind === "thread") {
+        out +=
+          path(l.d, `fill="none" stroke="${c.paper}" stroke-width="${round(w + 1.4)}" stroke-linecap="round" opacity="${c.dark ? ".45" : ".65"}"`) +
+          path(l.d, `fill="none" stroke="${c.ink ? c.pen : c.accent || c.trim}" stroke-width="${round(w)}" stroke-dasharray="2.4 2.2" stroke-linecap="round" opacity=".88"`);
       } else if (l.kind === "cable") {
         out += path(l.d, `fill="none" stroke="${c.dark ? c.accent : c.trim}" stroke-width="${round(w * 0.8)}" stroke-dasharray="3 2.5" opacity=".78"`);
       } else if (l.kind === "canal") {

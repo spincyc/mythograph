@@ -107,6 +107,7 @@
     if (ch === "diagram") {
       return {
         mode: null,
+        hypothesis: null,
         lens: null,
         focusId: null,
         hops: 1,
@@ -632,10 +633,11 @@
     }
     if (ch === "diagram") {
       if (preset.mode && dv.mode !== preset.mode) return false;
+      if (preset.hypothesis && dv.hypothesis !== preset.hypothesis) return false;
       if (preset.lens && dv.lens !== preset.lens) return false;
       if (preset.focusId && dv.focusId !== preset.focusId) return false;
       if (preset.step != null && dv.step !== preset.step) return false;
-      return Boolean(preset.mode || preset.lens || preset.focusId || preset.step != null);
+      return Boolean(preset.mode || preset.hypothesis || preset.lens || preset.focusId || preset.step != null);
     }
     return false;
   }
@@ -936,7 +938,7 @@
       }));
     } else if (ch === "diagram") {
       const defMode = ctrl.defaultMode || ctrl.modes?.[0]?.id || "all";
-      const activeMode = dv.mode || defMode;
+      const activeMode = dv.mode || dv.hypothesis || defMode;
       if (ctrl.modes?.length > 1) {
         modeButtons = ctrl.modes.map((m) => ({
           attr: `data-dyn-dmode="${esc(m.id)}"`,
@@ -1345,11 +1347,13 @@
 
     if (ch === "diagram") {
       if (preset.mode) base.mode = preset.mode;
+      if (preset.hypothesis) base.hypothesis = preset.hypothesis;
       if (preset.step != null) base.step = preset.step;
       if (preset.lens) base.lens = preset.lens;
       if (preset.focusId) base.focusId = preset.focusId;
       if (preset.hops != null) base.hops = preset.hops === 2 ? 2 : 1;
       if (Array.isArray(preset.filterIds)) base.filterIds = [...preset.filterIds];
+      if (preset.view && typeof preset.view === "object") Object.assign(base, preset.view);
       updateDynamicView(base, { tier: 1, refit: true, force: true });
     }
   }
@@ -1719,7 +1723,7 @@
         }
         if (d.dynDmode !== undefined) {
           const defMode = MR.dynamicControls?.defaultMode || "all";
-          return updateDynamicView({ mode: d.dynDmode === defMode ? null : d.dynDmode }, { tier: 1, refit: true });
+          return updateDynamicView({ mode: d.dynDmode === defMode ? null : d.dynDmode, hypothesis: null }, { tier: 1, refit: true });
         }
         if (d.dynFit !== undefined) {
           return updateDynamicView({ fitAxes: d.dynFit === "1" }, { tier: 1, refit: true });
@@ -1900,15 +1904,22 @@
     const preset = resolvePreset(ctrl, params.preset);
     if (preset) {
       if (preset.mode) base.mode = preset.mode;
+      if (preset.hypothesis) base.hypothesis = preset.hypothesis;
       if (preset.step != null) base.step = preset.step;
       if (preset.lens) base.lens = preset.lens;
       if (preset.focusId) base.focusId = preset.focusId;
       if (preset.hops != null) base.hops = preset.hops === 2 ? 2 : 1;
       if (Array.isArray(preset.filterIds)) base.filterIds = [...preset.filterIds];
+      if (preset.view && typeof preset.view === "object") Object.assign(base, preset.view);
     }
     if (params.mode) {
       const defMode = ctrl?.defaultMode || "all";
-      base.mode = params.mode === "all" || params.mode === "default" || params.mode === defMode ? null : String(params.mode);
+      const keepAll = params.mode === "all" && defMode !== "all" && (!ctrl || ctrl.modes?.some((m) => m.id === "all"));
+      base.mode = params.mode === "default" || params.mode === defMode || (params.mode === "all" && !keepAll) ? null : String(params.mode);
+    }
+    if (params.hypothesis ?? params.hyp) {
+      const rawHyp = String(params.hypothesis ?? params.hyp).trim();
+      base.hypothesis = !rawHyp || rawHyp === "default" ? null : rawHyp;
     }
     if (params.step !== undefined && params.step !== "") {
       const n = Number(params.step);

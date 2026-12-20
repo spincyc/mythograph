@@ -499,8 +499,9 @@ const AtlasDiagram = ((sceneMod, registry) => {
       const lensIds = [];
       const seenLens = new Set();
       for (const m of marks) {
-        const vals = Array.isArray(m?.lens) ? m.lens : typeof m?.lens === "string" ? [m.lens] : [];
-        for (const v of vals) {
+        const direct = Array.isArray(m?.lens) ? m.lens : typeof m?.lens === "string" ? [m.lens] : [];
+        const cond = Array.isArray(m?.when?.lens) ? m.when.lens : typeof m?.when?.lens === "string" ? [m.when.lens] : [];
+        for (const v of [...direct, ...cond]) {
           if (!v || seenLens.has(v)) continue;
           seenLens.add(v);
           lensIds.push(String(v));
@@ -799,170 +800,6 @@ const AtlasDiagram = ((sceneMod, registry) => {
       }
       out.entities = ents;
       out.clickAction = "isolate";
-    } else if (arch === "itinerary") {
-      const samples = Array.isArray(sp.samples) ? sp.samples : Array.isArray(sp.stops) ? sp.stops : [];
-      const travelers = Array.isArray(sp.travelers) ? sp.travelers : [];
-      const stations = Array.isArray(sp.stations) ? sp.stations : [];
-      out.defaultMode = "all";
-      out.modes = [
-        { id: "all", label: "Full Itinerary" },
-        { id: "verified-only", label: "Verified Stops" },
-        { id: "dwells", label: "Confirmed Dwells" },
-      ];
-      if (samples.length) {
-        out.scrubber = {
-          kind: "stage",
-          label: "Itinerary Step",
-          min: 0,
-          max: samples.length - 1,
-          step: 1,
-          nullable: true,
-          stops: samples.map((s, idx) => ({
-            value: idx,
-            id: String(s.id || `s-${idx}`),
-            label: cleanLabel(s.label || s.place || `Stop ${idx + 1}`),
-            detail: cleanLabel(s.locator || s.clock || ""),
-          })),
-        };
-      }
-      out.lenses = [
-        { id: "all", label: "All Travelers", group: "traveler" },
-        ...travelers.map((t) => ({ id: String(t.id), label: cleanLabel(t.name || t.id), group: "traveler" })),
-        ...stations.slice(0, 8).map((st) => ({ id: String(st.id || st.name), label: cleanLabel(st.name || st.id), group: "station" })),
-      ];
-      out.entities = samples.map((s, idx) => ({ id: String(s.id || `s-${idx}`), label: cleanLabel(s.label || s.place || s.id), kind: "sample" }));
-      out.clickAction = "scrub";
-    } else if (arch === "ledger") {
-      const entries = Array.isArray(sp.entries) ? sp.entries : Array.isArray(sp.transfers) ? sp.transfers : [];
-      const accounts = Array.isArray(sp.accounts) ? sp.accounts : Array.isArray(sp.actors) ? sp.actors : [];
-      out.defaultMode = "all";
-      out.modes = [
-        { id: "all", label: "Full Ledger" },
-        { id: "verified-transfers", label: "Observed Transfers" },
-        { id: "claims-only", label: "Offers & Claims" },
-        { id: "disputed", label: "Disputed Items" },
-      ];
-      if (entries.length) {
-        out.scrubber = {
-          kind: "stage",
-          label: "Ledger Entry",
-          min: 0,
-          max: entries.length - 1,
-          step: 1,
-          nullable: true,
-          stops: entries.map((e, idx) => ({
-            value: idx,
-            id: String(e.id || `e-${idx}`),
-            label: cleanLabel(`${e.asset || "Entry"} · ${e.kind || ""}`),
-            detail: cleanLabel(e.locator || ""),
-          })),
-        };
-      }
-      out.lenses = [
-        { id: "all", label: "All Accounts", group: "account" },
-        ...accounts.map((a) => ({ id: String(a.id || a.name), label: cleanLabel(a.name || a.id), group: "account" })),
-      ];
-      out.entities = entries.map((e, idx) => ({ id: String(e.id || `e-${idx}`), label: cleanLabel(e.asset || e.id), kind: "entry" }));
-      out.clickAction = "scrub";
-    } else if (arch === "testimony") {
-      const actions = Array.isArray(sp.actions) ? sp.actions : Array.isArray(sp.steps) ? sp.steps : [];
-      const carriers = Array.isArray(sp.carriers) ? sp.carriers : [];
-      const witnesses = Array.isArray(sp.witnesses) ? sp.witnesses : [];
-      out.defaultMode = "all";
-      out.modes = [
-        { id: "all", label: "All Testimony" },
-        { id: "firsthand-only", label: "Attested Access" },
-        { id: "disputed-highlight", label: "Gaps & Disputes" },
-        { id: "channel-trace", label: "Carrier Copies" },
-      ];
-      if (actions.length) {
-        out.scrubber = {
-          kind: "stage",
-          label: "Disclosure Step",
-          min: 0,
-          max: actions.length - 1,
-          step: 1,
-          nullable: true,
-          stops: actions.map((a, idx) => ({
-            value: idx,
-            id: String(a.id || `a-${idx}`),
-            label: cleanLabel(`${a.actor || "Witness"} · ${a.kind || ""}`),
-            detail: cleanLabel(a.locator || ""),
-          })),
-        };
-      }
-      out.lenses = [
-        { id: "all", label: "All Carriers & Witnesses", group: "carrier" },
-        ...carriers.map((cr) => ({ id: String(cr.id), label: cleanLabel(cr.label || cr.id), group: "carrier" })),
-        ...witnesses.map((w) => ({ id: String(w.id || w.name), label: cleanLabel(w.name || w.id), group: "witness" })),
-      ];
-      out.entities = [...carriers.map((cr) => ({ id: String(cr.id), label: cleanLabel(cr.label || cr.id), kind: "carrier" })), ...witnesses.map((w) => ({ id: String(w.id || w.name), label: cleanLabel(w.name || w.id), kind: "witness" }))];
-      out.clickAction = "trace";
-    } else if (arch === "forks") {
-      const states = Array.isArray(sp.states) ? sp.states : Array.isArray(sp.nodes) ? sp.nodes : [];
-      const stages = Array.isArray(sp.stages) ? sp.stages : [];
-      out.defaultMode = "all";
-      out.modes = [
-        { id: "all", label: "All Branches" },
-        { id: "canonical-only", label: "Enacted Only" },
-        { id: "counterfactual", label: "Counterfactuals" },
-        { id: "flip-assumption", label: "Flip Assumption" },
-      ];
-      if (stages.length || states.length) {
-        const stopCount = stages.length || Math.min(8, states.length);
-        out.scrubber = {
-          kind: "stage",
-          label: "Decision Stage",
-          min: 0,
-          max: Math.max(0, stopCount - 1),
-          step: 1,
-          nullable: true,
-          stops: stages.length
-            ? stages.map((st, idx) => ({ value: idx, id: String(st.id || `st-${idx}`), label: cleanLabel(st.label || `Stage ${idx + 1}`), detail: "" }))
-            : states.slice(0, stopCount).map((st, idx) => ({ value: idx, id: String(st.id || `st-${idx}`), label: cleanLabel(st.label || st.id), detail: cleanLabel(st.locator || "") })),
-        };
-      }
-      out.lenses = [
-        { id: "all", label: "All Outcomes", group: "mode" },
-        { id: "enacted", label: "Enacted", group: "mode" },
-        { id: "predicted", label: "Forecast / Predicted", group: "mode" },
-        { id: "averted", label: "Averted", group: "mode" },
-        { id: "disputed", label: "Disputed / Open", group: "mode" },
-      ];
-      out.entities = states.map((st) => ({ id: String(st.id), label: cleanLabel(st.label || st.id), kind: "state" }));
-      out.clickAction = "trace";
-    } else if (arch === "score") {
-      const cues = Array.isArray(sp.cues) ? sp.cues : [];
-      const staves = Array.isArray(sp.staves) ? sp.staves : [];
-      out.defaultMode = "all";
-      out.modes = [
-        { id: "all", label: "Full Score" },
-        { id: "cues-only", label: "Stage Cues Only" },
-        { id: "voices-only", label: "Spoken Voices" },
-        { id: "recollections", label: "Reports & Echoes" },
-      ];
-      if (cues.length) {
-        out.scrubber = {
-          kind: "stage",
-          label: "Cue Measure",
-          min: 0,
-          max: cues.length - 1,
-          step: 1,
-          nullable: true,
-          stops: cues.map((q, idx) => ({
-            value: idx,
-            id: String(q.id || `q-${idx}`),
-            label: cleanLabel(q.sound || q.agent || `Cue ${idx + 1}`),
-            detail: cleanLabel(q.locator || (q.line != null ? `Line ${q.line}` : "")),
-          })),
-        };
-      }
-      out.lenses = [
-        { id: "all", label: "All Staves", group: "stave" },
-        ...staves.map((st) => ({ id: String(st.id), label: cleanLabel(st.label || st.id), group: "stave" })),
-      ];
-      out.entities = cues.map((q, idx) => ({ id: String(q.id || `q-${idx}`), label: cleanLabel(q.sound || q.agent || q.id), kind: "cue" }));
-      out.clickAction = "scrub";
     }
 
     return out;
@@ -1009,6 +846,7 @@ const AtlasDiagram = ((sceneMod, registry) => {
   function normalizeDynamicView(geo, raw) {
     const empty = {
       mode: null,
+      hypothesis: null,
       lens: null,
       focusId: null,
       hops: 1,
@@ -1021,7 +859,7 @@ const AtlasDiagram = ((sceneMod, registry) => {
     const controls = geo ? describeControls(geo) : null;
     const defMode = controls?.defaultMode || "all";
 
-    // Resolve canonical mode (supporting clean R4/R5 aliases)
+    // Resolve canonical mode (supporting clean R4/R5 aliases; preserve explicit "all" when defaultMode !== "all")
     let rawMode = raw.mode;
     if (rawMode === undefined || rawMode === null) {
       if (raw.epistemicMode !== undefined) rawMode = raw.epistemicMode;
@@ -1031,7 +869,12 @@ const AtlasDiagram = ((sceneMod, registry) => {
       else if (raw.projection !== undefined && raw.projection !== "default") rawMode = raw.projection;
     }
     let mode = typeof rawMode === "string" ? rawMode.trim() : null;
-    if (!mode || mode === "default" || mode === "all" || mode === defMode) mode = null;
+    const keepAll = mode === "all" && defMode !== "all" && (!controls || controls.modes?.some((m) => m.id === "all"));
+    if (!mode || mode === "default" || mode === defMode || (mode === "all" && !keepAll)) mode = null;
+
+    // Resolve canonical hypothesis (preserved through presets & explicit view patches)
+    let hypothesis = typeof raw.hypothesis === "string" ? raw.hypothesis.trim() : null;
+    if (!hypothesis || hypothesis === "default" || (hypothesis === "all" && defMode === "all")) hypothesis = null;
 
     // Resolve canonical lens
     let rawLens = raw.lens;
@@ -1110,7 +953,7 @@ const AtlasDiagram = ((sceneMod, registry) => {
 
     const playhead = normalizePlayhead(raw.playhead);
 
-    const view = { mode, lens, focusId, hops, filterIds, step, playhead };
+    const view = { mode, hypothesis, lens, focusId, hops, filterIds, step, playhead };
     if (geo?.archetype === "board" && Array.isArray(raw.activeBooks) && raw.activeBooks.length)
       view.activeBooks = [...new Set(raw.activeBooks)].sort();
     return view;
@@ -1126,6 +969,7 @@ const AtlasDiagram = ((sceneMod, registry) => {
     const n = normalizeDynamicView(geo, raw);
     const parts = [];
     if (n.mode) parts.push("m=" + n.mode);
+    if (n.hypothesis) parts.push("y=" + n.hypothesis);
     if (n.lens) parts.push("l=" + n.lens);
     if (n.focusId) parts.push("f=" + n.focusId);
     if (n.activeBooks) parts.push("b=" + JSON.stringify(n.activeBooks));

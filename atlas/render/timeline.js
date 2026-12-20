@@ -1055,6 +1055,11 @@ const AtlasTimeline = ((base, layout) => {
     if (!geo) return [];
     const items = [];
     const seen = new Set();
+    const kl = geo.keyLabels || {};
+    const labelFor = (keys, fallback) => {
+      for (const k of keys) if (kl[k]) return kl[k];
+      return fallback;
+    };
     const push = (id, kind, label, col, extra = {}) => {
       if (seen.has(id)) return;
       seen.add(id);
@@ -1067,32 +1072,32 @@ const AtlasTimeline = ((base, layout) => {
     const hasLk = (k) => lks.some((l) => l.kind === k);
 
     if (geo.archetype === "warp" && geo.warp?.mode === "narrative") {
-      push("sc-fwd", "line", "Forward reading", c.ink ? c.pen : c.jump, { dash: null });
-      push("sc-back", "line", "Flashback", c.ink ? c.pen : c.retrograde || c.loop, { dash: [4, 2.5] });
+      push("sc-fwd", "line", labelFor(["forward", "sc-fwd"], "Forward reading"), c.ink ? c.pen : c.jump, { dash: null });
+      push("sc-back", "line", labelFor(["flashback", "sc-back"], "Flashback"), c.ink ? c.pen : c.retrograde || c.loop, { dash: [4, 2.5] });
     }
     if (geo.archetype === "warp" && geo.warp?.mode === "dilation") {
-      push("wd-band", "swatch", "Time dilation", c.ink ? c.pen : c.jump || c.trim);
+      push("wd-band", "swatch", labelFor(["dilation", "wd-band"], "Time dilation"), c.ink ? c.pen : c.jump || c.trim);
       if ((geo.warp.correspondences || []).some((cw) => cw.kind === "portal" || cw.from)) {
-        push("wd-portal", "line", "Portal chord", c.ink ? c.pen : c.worldHop || c.accent, { dash: [4, 2.5] });
+        push("wd-portal", "line", labelFor(["portal", "wd-portal"], "Portal chord"), c.ink ? c.pen : c.worldHop || c.accent, { dash: [4, 2.5] });
       }
     }
     if ((geo.synchronies || []).length) {
-      push("ck-sync", "bar", "Synchrony", c.ink ? c.pen : c.synchrony || c.accent);
+      push("ck-sync", "bar", labelFor(["synchrony", "ck-sync"], "Synchrony"), c.ink ? c.pen : c.synchrony || c.accent);
     }
     if (ers.some((e) => e.kind === "contested")) {
-      push("era-contested", "hatch", "Contested era", c.grid);
+      push("era-contested", "hatch", labelFor(["contested", "era-contested"], "Contested era"), c.grid);
     }
-    if (hasLk("time-jump")) push("lk-jump", "glyph", "Time jump", linkColor(c, "time-jump"), { glyph: "↻" });
-    if (hasLk("time-loop") || hasLk("bootstrap")) push("lk-loop", "glyph", "Time loop", linkColor(c, "bootstrap"), { glyph: "∞" });
-    if (hasLk("world-hop")) push("lk-hop", "glyph", "World hop", linkColor(c, "world-hop"), { glyph: "⑂" });
-    if (hasLk("retrograde")) push("lk-retro", "glyph", "Retrograde", linkColor(c, "retrograde"), { glyph: "↺" });
-    if (hasLk("hibernation")) push("lk-stasis", "glyph", "Stasis leap", linkColor(c, "hibernation"), { glyph: "❄" });
-    if (hasEv("apocalypse")) push("ev-apoc", "apocalypse", "Apocalypse", eventColor(c, "apocalypse"));
-    if (hasEv("paradox")) push("ev-paradox", "diamond", "Paradox", eventColor(c, "paradox"));
-    if (hasEv("jump") && !seen.has("lk-jump")) push("ev-jump", "diamond", "Jump", eventColor(c, "jump"));
-    if (hasEv("divergence") || hasEv("convergence")) push("ev-split", "diamond", "Split / Merge", eventColor(c, "divergence"));
-    if (hasEv("discovery") || hasEv("revelation")) push("ev-disc", "star4", "Discovery", eventColor(c, "discovery"));
-    if (hasEv("death")) push("ev-death", "death", "Death", eventColor(c, "death"));
+    if (hasLk("time-jump")) push("lk-jump", "glyph", labelFor(["time-jump", "lk-jump"], "Time jump"), linkColor(c, "time-jump"), { glyph: "↻" });
+    if (hasLk("time-loop") || hasLk("bootstrap")) push("lk-loop", "glyph", labelFor(["time-loop", "bootstrap", "lk-loop"], "Time loop"), linkColor(c, "bootstrap"), { glyph: "∞" });
+    if (hasLk("world-hop")) push("lk-hop", "glyph", labelFor(["world-hop", "lk-hop"], "World hop"), linkColor(c, "world-hop"), { glyph: "⑂" });
+    if (hasLk("retrograde")) push("lk-retro", "glyph", labelFor(["retrograde", "lk-retro"], "Retrograde"), linkColor(c, "retrograde"), { glyph: "↺" });
+    if (hasLk("hibernation")) push("lk-stasis", "glyph", labelFor(["hibernation", "lk-stasis"], "Stasis leap"), linkColor(c, "hibernation"), { glyph: "❄" });
+    if (hasEv("apocalypse")) push("ev-apoc", "apocalypse", labelFor(["apocalypse", "ev-apoc"], "Apocalypse"), eventColor(c, "apocalypse"));
+    if (hasEv("paradox")) push("ev-paradox", "diamond", labelFor(["paradox", "ev-paradox"], "Paradox"), eventColor(c, "paradox"));
+    if (hasEv("jump") && !seen.has("lk-jump")) push("ev-jump", "diamond", labelFor(["jump", "ev-jump"], "Jump"), eventColor(c, "jump"));
+    if (hasEv("divergence") || hasEv("convergence")) push("ev-split", "diamond", labelFor(["divergence", "convergence", "ev-split"], "Split / Merge"), eventColor(c, "divergence"));
+    if (hasEv("discovery") || hasEv("revelation")) push("ev-disc", "star4", labelFor(["discovery", "revelation", "ev-disc"], "Discovery"), eventColor(c, "discovery"));
+    if (hasEv("death")) push("ev-death", "death", labelFor(["death", "ev-death"], "Death"), eventColor(c, "death"));
     return items;
   }
 

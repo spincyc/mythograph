@@ -33,7 +33,7 @@ const AtlasGenealogy = ((base, scene) => {
     doppelganger: { label: "Doppelganger", glyph: "≡", dash: [6, 2.5], width: 1.75, arrow: false, group: "loop", layer: "overlay" },
     counterpart: { label: "Counterpart", glyph: "⇄", dash: [4, 3], width: 1.65, arrow: false, group: "loop", layer: "overlay" },
     oath: { label: "Oath / Fealty", glyph: "◇", dash: [5, 2.5], width: 1.5, arrow: true, group: "union", layer: "structural" },
-    patronage: { label: "Patronage", glyph: "∼", dash: [4, 2.5], width: 1.45, arrow: true, group: "union", layer: "structural" },
+    patronage: { label: "Patronage", glyph: "§", dash: [4, 2.5], width: 1.45, arrow: true, group: "union", layer: "structural" },
     professed: { label: "Professed / Vow", glyph: "†", dash: [2.5, 2.5], width: 1.5, arrow: true, group: "divine", layer: "structural" },
   };
 
@@ -70,7 +70,7 @@ const AtlasGenealogy = ((base, scene) => {
         "identity", "composite", "possession", "creation", "eugenics", "clone", "reclone",
         "memory-transfer", "blood-imprint", "doppelganger", "counterpart",
         "substitution", "bootstrap", "world-split", "time-loop", "recursive-liaison",
-        "reincarnation", "divine", "fragment", "soul-link",
+        "reincarnation", "divine",
       ]),
       unions: new Set(["breeding", "crossworld"]),
       capsules: true,
@@ -849,7 +849,7 @@ const AtlasGenealogy = ((base, scene) => {
     const r0 = fromNode._rect, r1 = toNode._rect;
     const meta = EDGE_META[edge.kind] || EDGE_META.parent;
     const isParentish =
-      (edge.kind === "parent" || edge.kind === "adoptive" || edge.kind === "foster" || edge.kind === "secret-parent" || edge.kind === "eugenics" || edge.kind === "divine") &&
+      (edge.kind === "parent" || edge.kind === "biological" || edge.kind === "adoptive" || edge.kind === "foster" || edge.kind === "secret-parent" || edge.kind === "eugenics" || edge.kind === "divine") &&
       edge.curve === undefined;
     if (isParentish && r1.cy > r0.cy + 26 && Math.abs(r1.cx - r0.cx) < 260) {
       const sx = r0.cx, sy = round(r0.y + r0.h + 1);
@@ -4183,7 +4183,42 @@ const AtlasGenealogy = ((base, scene) => {
         u._opacity = 0;
         continue;
       }
-      const states = [...u.partnerNodes, ...u.childNodes].map((m) => m._eraState);
+      const visChildren = (u.childNodes || []).filter((cn) => !cn._hidden);
+      if (eraMode === "progressive" && u.childNodes?.length) {
+        if (!visChildren.length) {
+          u.childDropD = "";
+          u.childSegs = [];
+        } else if (visChildren.length < u.childNodes.length) {
+          const [ux, uy] = u.at;
+          const minChildTop = Math.min(...visChildren.map((cn) => cn._rect.y));
+          const busY =
+            u.busY !== undefined
+              ? round(u.busY)
+              : minChildTop > uy + 14
+                ? round(uy + (minChildTop - uy) * 0.52)
+                : round(uy + 16);
+          const xs = visChildren.map((cn) => cn._rect.cx);
+          const minX = Math.min(ux, ...xs);
+          const maxX = Math.max(ux, ...xs);
+          let dropD = `M${round(ux)} ${round(uy)}V${busY}`;
+          if (maxX - minX > 1) dropD += `M${round(minX)} ${busY}H${round(maxX)}`;
+          const segs = [];
+          for (const cn of visChildren) {
+            const ex = cn._rect.cx;
+            const ey = cn._rect.y > busY ? round(cn._rect.y - 1.5) : round(cn._rect.y + cn._rect.h + 1.5);
+            dropD += `M${round(ex)} ${busY}V${ey}`;
+            segs.push({
+              node: cn,
+              pts: [[ux, uy], [ux, busY], [ex, busY], [ex, ey]],
+              end: [ex, ey],
+              down: cn._rect.y > busY,
+            });
+          }
+          u.childDropD = dropD;
+          u.childSegs = segs;
+        }
+      }
+      const states = [...u.partnerNodes, ...visChildren].map((m) => m._eraState);
       if (states.every((s) => s === "future")) {
         u._opacity = Math.min(u._opacity ?? 1, 0.10);
       } else if (states.some((s) => s === "active")) {
@@ -4377,12 +4412,13 @@ const AtlasGenealogy = ((base, scene) => {
       }
       let fs = 7.4;
       while (fs > 6.3 && estWidth(s.shortLabel, fs, s.active ? 1.05 : 1) > s.w) fs = round(fs - 0.25);
+      const stopLabelCol = s.active ? c.pen : !c.dark && !c.ink ? "#5c3a16" : c.trim;
       svg += text(
         s.shortLabel,
         s.x,
         eraRail.y + eraRail.h - 5.2,
         fs,
-        `fill="${s.active ? c.pen : c.trim}" font-weight="${s.active ? 700 : 500}" opacity="${s.active ? "1" : ".85"}"`,
+        `fill="${stopLabelCol}" font-weight="${s.active ? 700 : 600}" opacity="${s.active ? "1" : ".96"}"`,
       );
     }
     // Right-aligned telemetry chip
@@ -4516,12 +4552,22 @@ const AtlasGenealogy = ((base, scene) => {
         const lblUpper = b.label.toUpperCase();
         const hdrSize = estWidth(lblUpper, 9.0) + lblUpper.length * 1.1 > w - 20 ? 7.8 : 9.0;
         const track = hdrSize > 8.2 ? 1.2 : 0.7;
+        const bandLabelCol =
+          c.ink
+            ? c.pen
+            : !c.dark
+              ? scene.luminance(accentCol) > 0.24
+                ? scene.colorMix(accentCol, c.pen, 0.42)
+                : accentCol
+              : scene.luminance(accentCol) < 0.36
+                ? scene.colorMix(accentCol, c.pen, 0.38)
+                : accentCol;
         bandSvg += text(
           lblUpper,
           b.left + 10,
           b.top + 16,
           hdrSize,
-          `text-anchor="start" fill="${accentCol}" letter-spacing="${track}" opacity=".94"`,
+          `text-anchor="start" fill="${bandLabelCol}" font-weight="700" letter-spacing="${track}" opacity="1"`,
         );
       }
       out += group("", bandSvg);
@@ -4685,9 +4731,11 @@ const AtlasGenealogy = ((base, scene) => {
             `rx="${rx + 1.5}" fill="none" stroke="${accent}" stroke-width=".75" stroke-dasharray="${n.kind === "clone" ? "3 2" : "none"}" opacity=".75"`,
           );
         }
-        card += rect(r.x + 1, r.y + 1, 3.8, r.h - 2, `rx="1.5" fill="${accent}" opacity="${c.ink ? ".7" : ".9"}"`);
+        const barFill = n.solid ? paint.text : accent;
+        const barOp = n.solid ? ".38" : c.ink ? ".7" : ".9";
+        card += rect(r.x + 1, r.y + 1, 3.8, r.h - 2, `rx="1.5" fill="${barFill}" opacity="${barOp}"`);
         if (n.kind === "composite") {
-          card += rect(r.x + r.w - 4.8, r.y + 1, 3.8, r.h - 2, `rx="1.5" fill="${c.ink ? c.pen : c.water}" opacity=".85"`);
+          card += rect(r.x + r.w - 4.8, r.y + 1, 3.8, r.h - 2, `rx="1.5" fill="${n.solid ? paint.text : c.ink ? c.pen : c.water}" opacity="${n.solid ? ".42" : ".85"}"`);
         }
         const badgeGlyph =
           n.kind === "god"
@@ -4706,7 +4754,8 @@ const AtlasGenealogy = ((base, scene) => {
                         ? "◌"
                         : "";
         if (badgeGlyph) {
-          card += text(badgeGlyph, r.x + r.w - 9, r.y + 10.5, 9.2, `fill="${accent}" font-weight="700" opacity=".94"`);
+          const badgeFill = n.solid ? paint.text : accent;
+          card += text(badgeGlyph, r.x + r.w - 9, r.y + 10.5, 9.2, `fill="${badgeFill}" font-weight="700" opacity=".96"`);
         }
 
         const nameY = r.nameY ?? (r.sub ? r.y + (n.major ? 14.8 : 13.8) : r.cy + 3.6);
@@ -4767,10 +4816,11 @@ const AtlasGenealogy = ((base, scene) => {
     const showOverlays = forceOnto || !disp || disp.genealogyOverlays !== false;
     const seen = new Set();
     const items = [];
-    const push = (glyph, label, col) => {
-      if (!glyph || seen.has(glyph)) return;
-      seen.add(glyph);
-      items.push({ glyph, label, color: col });
+    const kl = geo.keyLabels || {};
+    const push = (kind, glyph, label, col) => {
+      if (!glyph || seen.has(kind)) return;
+      seen.add(kind);
+      items.push({ kind, glyph, label, color: col });
     };
     const uList = (geo.unions || []).filter((u) => !u._hidden);
     const eList = (geo.edges || []).filter((e) => !e._hidden);
@@ -4778,34 +4828,35 @@ const AtlasGenealogy = ((base, scene) => {
     const hasUnion = (k) => uList.some((u) => u.kind === k);
     const hasEdge = (k) => eList.some((e) => e.kind === k && (showOverlays || !isOverlayEdge(e)));
 
-    if (hasUnion("marriage") || hasEdge("marriage")) push("=", "union", unionColor(c, "marriage"));
-    if (hasUnion("liaison") || hasEdge("liaison") || hasEdge("recursive-liaison")) push("≈", "liaison", unionColor(c, "liaison"));
-    if (hasEdge("secret-parent") || hasUnion("secret")) push("?", "secret", edgeColor(c, "secret-parent"));
-    if (hasEdge("identity")) push("≡", "identity", edgeColor(c, "identity"));
-    if (hasEdge("substitution")) push("⇄", geo.keyLabels?.substitution || "takes the place of", edgeColor(c, "substitution"));
-    if (hasEdge("composite") || nList.some((n) => n.kind === "composite")) push("⊕", "fusion", edgeColor(c, "composite"));
-    if (hasEdge("possession")) push("✦", geo.keyLabels?.possession || "possession", edgeColor(c, "possession"));
-    if (hasEdge("bootstrap") || hasEdge("time-loop") || nList.some((n) => n.kind === "paradox")) push("∞", "paradox", edgeColor(c, "bootstrap"));
-    if (hasEdge("reincarnation")) push("↻", "reincarnation", edgeColor(c, "reincarnation"));
-    if (hasEdge("world-split") || hasUnion("crossworld")) push("⑂", "split", edgeColor(c, "world-split"));
-    if (hasEdge("eugenics") || hasUnion("breeding")) push("◈", "eugenics", edgeColor(c, "eugenics"));
-    if (hasEdge("clone") || nList.some((n) => n.kind === "clone")) push("◎", "clone", edgeColor(c, "clone"));
-    if (hasEdge("divine") || nList.some((n) => n.kind === "god")) push("✶", "divine", edgeColor(c, "divine"));
-    if (hasEdge("adoptive") || hasEdge("foster")) push("◇", "adoptive", edgeColor(c, "adoptive"));
-    if (hasEdge("ancestor")) push("⋮", "ancestor", edgeColor(c, "ancestor"));
-    if (hasEdge("kin")) push("∼", "kin", edgeColor(c, "kin"));
-    if (hasEdge("creation")) push("✧", "created", edgeColor(c, "creation"));
-    if (hasEdge("reclone")) push("◎", geo.keyLabels?.reclone || "re-cloning", edgeColor(c, "reclone"));
-    if (hasEdge("memory-transfer")) push("◈", geo.keyLabels?.["memory-transfer"] || "memory transfer", edgeColor(c, "memory-transfer"));
-    if (hasEdge("blood-imprint")) push("◆", geo.keyLabels?.["blood-imprint"] || "blood-imprint", edgeColor(c, "blood-imprint"));
-    if (hasEdge("doppelganger")) push("≡", geo.keyLabels?.doppelganger || "doppelganger", edgeColor(c, "doppelganger"));
-    if (hasEdge("counterpart")) push("⇄", geo.keyLabels?.counterpart || "counterpart", edgeColor(c, "counterpart"));
-    if (hasEdge("oath")) push("◇", geo.keyLabels?.oath || "oath", edgeColor(c, "oath"));
-    if (hasEdge("patronage")) push("∼", geo.keyLabels?.patronage || "patronage", edgeColor(c, "patronage"));
-    if (hasEdge("professed")) push("†", geo.keyLabels?.professed || "professed", edgeColor(c, "professed"));
+    if (hasUnion("marriage") || hasEdge("marriage")) push("marriage", "=", kl.marriage || "union", unionColor(c, "marriage"));
+    if (hasUnion("liaison") || hasEdge("liaison") || hasEdge("recursive-liaison")) push("liaison", "≈", kl.liaison || kl["recursive-liaison"] || "liaison", unionColor(c, "liaison"));
+    if (hasEdge("biological")) push("biological", "•", kl.biological || "biological", edgeColor(c, "biological"));
+    if (hasEdge("secret-parent") || hasUnion("secret")) push("secret-parent", "?", kl["secret-parent"] || kl.secret || "secret", edgeColor(c, "secret-parent"));
+    if (hasEdge("identity")) push("identity", "≡", kl.identity || "identity", edgeColor(c, "identity"));
+    if (hasEdge("substitution")) push("substitution", "⇄", kl.substitution || "takes the place of", edgeColor(c, "substitution"));
+    if (hasEdge("composite") || nList.some((n) => n.kind === "composite")) push("composite", "⊕", kl.composite || "fusion", edgeColor(c, "composite"));
+    if (hasEdge("possession")) push("possession", "✦", kl.possession || "possession", edgeColor(c, "possession"));
+    if (hasEdge("bootstrap") || hasEdge("time-loop") || nList.some((n) => n.kind === "paradox")) push("paradox", "∞", kl.bootstrap || kl["time-loop"] || "paradox", edgeColor(c, "bootstrap"));
+    if (hasEdge("reincarnation")) push("reincarnation", "↻", kl.reincarnation || "reincarnation", edgeColor(c, "reincarnation"));
+    if (hasEdge("world-split") || hasUnion("crossworld")) push("world-split", "⑂", kl["world-split"] || kl.crossworld || "split", edgeColor(c, "world-split"));
+    if (hasEdge("eugenics") || hasUnion("breeding")) push("eugenics", "◈", kl.eugenics || kl.breeding || "eugenics", edgeColor(c, "eugenics"));
+    if (hasEdge("clone") || nList.some((n) => n.kind === "clone")) push("clone", "◎", kl.clone || "clone", edgeColor(c, "clone"));
+    if (hasEdge("divine") || nList.some((n) => n.kind === "god")) push("divine", "✶", kl.divine || "divine", edgeColor(c, "divine"));
+    if (hasEdge("adoptive") || hasEdge("foster")) push("adoptive", "◇", kl.adoptive || kl.foster || "adoptive", edgeColor(c, "adoptive"));
+    if (hasEdge("ancestor")) push("ancestor", "⋮", kl.ancestor || "ancestor", edgeColor(c, "ancestor"));
+    if (hasEdge("kin")) push("kin", "∼", kl.kin || "kin", edgeColor(c, "kin"));
+    if (hasEdge("creation")) push("creation", "✧", kl.creation || "created", edgeColor(c, "creation"));
+    if (hasEdge("reclone")) push("reclone", "◎", kl.reclone || "re-cloning", edgeColor(c, "reclone"));
+    if (hasEdge("memory-transfer")) push("memory-transfer", "◈", kl["memory-transfer"] || "memory transfer", edgeColor(c, "memory-transfer"));
+    if (hasEdge("blood-imprint")) push("blood-imprint", "◆", kl["blood-imprint"] || "blood-imprint", edgeColor(c, "blood-imprint"));
+    if (hasEdge("doppelganger")) push("doppelganger", "≡", kl.doppelganger || "doppelganger", edgeColor(c, "doppelganger"));
+    if (hasEdge("counterpart")) push("counterpart", "⇄", kl.counterpart || "counterpart", edgeColor(c, "counterpart"));
+    if (hasEdge("oath")) push("oath", "◇", kl.oath || "oath", edgeColor(c, "oath"));
+    if (hasEdge("patronage")) push("patronage", "§", kl.patronage || "patronage", edgeColor(c, "patronage"));
+    if (hasEdge("professed")) push("professed", "†", kl.professed || "professed", edgeColor(c, "professed"));
     const incest = hasUnion("incest");
     const believed = eList.some((e) => e.certainty === "false-belief") || uList.some((u) => u.certainty === "false-belief");
-    if (incest || believed) push("×", incest && believed ? "incest or false belief" : incest ? "incest" : "false belief", unionColor(c, "incest"));
+    if (incest || believed) push("incest", "×", kl.incest || (incest && believed ? "incest or false belief" : incest ? "incest" : "false belief"), unionColor(c, "incest"));
     return items;
   }
 
