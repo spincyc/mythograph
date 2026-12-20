@@ -1,0 +1,67 @@
+# Mythograph — Agent Entrypoint
+
+Authoritative contributor router for `spincyc/mythograph`. Read this before editing sheets, generators, schemas, or documentation.
+
+## Workspace & Branch Rules
+
+- Defer to the parent workspace `AGENTS.md`: work on `main` (do not switch or rename branches in a managed workspace), commit locally only when authorized, and never push without explicit user approval.
+- Put all transient drafts, preview crops, evidence scratchpads, and temporary files in `.scratch/`.
+- **Never** edit `<!-- guide ... -->` generated blocks in `README.md` or `docs/` by hand — regenerate them with `node tools/guide.js` and verify with `node tools/guide.js --check`.
+- **Never** run `node tools/export.js` without `--plan` (a full export writes ~18 GB).
+
+## Canonical Documentation Map
+
+Follow this authority order — one owner per concern:
+
+| Topic | Canonical Document | Use For |
+| --- | --- | --- |
+| Craft & workflow | [docs/briefs/README.md](docs/briefs/README.md) | End-to-end authoring steps, 8 visual standards, sourcing policy, 4-quadrant visual critique, registration |
+| Form selection & sizing | [docs/briefs/forms.md](docs/briefs/forms.md) | Choosing among the 7 forms, composition rules, sizes, JSON examples, failure modes |
+| Procedural drawing API | [docs/kit.md](docs/kit.md) | `tools/kit/*` shapes/figures/buildings/map/tree/board helpers, genealogy cookbook, plate limits & traps |
+| Schema & compiler spec | [docs/maps.md](docs/maps.md) | Exhaustive JSON fields for all 6 chart types, 15 diagram archetypes (`board` + 14 analytical), `review.js` checks |
+| Styles & themes | [docs/styles.md](docs/styles.md) | Style inheritance, palette tokens, and layer toggles across all 6 chart families |
+| Build, CLI & release | [README.md](README.md#build-your-own-atlas) | `tools/build.js`, `Makefile` targets, terrain relief, browser checks, parallel `patches/` workflow |
+
+> [!NOTE]
+> **Historical baseline audits (not live policy or counts):** [docs/visual-review.md](docs/visual-review.md), [docs/reader-review.md](docs/reader-review.md), [docs/integration-plan.md](docs/integration-plan.md), [docs/normalization.md](docs/normalization.md), and [docs/inventory.md](docs/inventory.md) record an earlier `ba46f3b` baseline. Do not take live sheet counts or deprecated multi-mode builder requirements from them.
+
+## Authoring & Registration Contract
+
+1. **Generators live in `tools/generators/<id>.js`** (committed so redraws stay reproducible; keep throwaway experiments in `.scratch/`). Prefer `tools/kit/*` helpers over hand-typing geometry JSON.
+2. **Stage admission is fail-closed via `data/<id>/STAGE`** (`note`, `wip`, `beta`, `live`, or `off`). `data/collection.json` discovers sheets automatically (`"maps": "*/map.json"`). Run `make status` to inspect stages and `STAGE=beta make site` to preview beta sheets.
+3. **Shared register updates**:
+   - **Parallel waves:** Modify only the group's sheet directories, `tools/generators/`, and group regression test; put shared register changes (`maps`, `works`, `plates`, `citations`, `taxonomy`) in `patches/<group>.json` and integrate once with `make merge-patches` (see [README.md](README.md#drawing-in-parallel)).
+   - **Single-sheet direct registration:** Set `data/<id>/STAGE`, update `data/works/<subject>.json` (`sheet` and `book`), add any required third-party map licence attribution in `docs/volume-plates.md`, and run `node tools/guide.js`.
+4. **Depth & craft balance:** `make depth-audit` (`tools/depth.js`) enforces structural floors and family byte percentiles. Close any gap with substantive, sourced literary content — **never** pad JSON or add unsupported routes/decoration merely to clear a byte rank.
+5. **Visual inspection is mandatory:** Render plates and 4 quadrant crops with `tools/preview.py` and open the images across desktop, phone, and alternate styles (`Ink` / `Obsidian` / `Blueprint`). Clear every `MUST FIX` from `tools/review.js`.
+
+## Primary-Text Sourcing & Anti-Leakage Policy
+
+- **Prefer primary texts:** Whenever a public-domain edition or legally owned offline primary edition (or private local text corpus) is available, read the primary text itself rather than relying on secondary summaries or fan wikis. Use secondary sources only when primary text is unavailable, corroborate across two sources, and mark uncertainty explicitly.
+- **Public citations:** Use HTTP/HTTPS URLs or plain printed citations (`Author, Title (Edition), chapter/section`). Both are accepted by `engine/geography.js` and `tools/kit/write.js`.
+- **Hard copyright & privacy boundary (every public file — JSON, JS, SVG, tests, docs):**
+  - **Strictly `<12` consecutive verbatim words** from any copyrighted source text — write plain original prose.
+  - **Zero** private repository names, local filesystem paths, local ebook filenames, raw ebook/PDF files, copyrighted maps/images, or internal verification hashes.
+
+## Essential Commands
+
+Run from the repository root (`spincyc/mythograph/`):
+
+```sh
+# Sheet validation, layout review, and visual preview
+node tools/check.js --id <id>
+node tools/review.js <id> --all
+python3 tools/preview.py <id>
+python3 tools/preview.py <id> --crop 0,0,700,480
+python3 tools/preview.py <id> --reader --select journey=<name> --all-styles --check-back
+
+# Corpus-wide editorial, guide, depth, and test gates
+make status
+node tools/check.js
+node tools/lint-canon.js
+node tools/guide.js --check
+make depth-audit
+node --test tests/<suite>.test.js       # targeted test
+make check                              # all sheets, register, canon lint, Node tests
+make verify                             # full CI Pages gate (check + site + budgets + browser checks)
+```

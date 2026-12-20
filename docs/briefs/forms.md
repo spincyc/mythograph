@@ -1,6 +1,6 @@
 # The forms, and how to make each one well
 
-Read [How to draw a work](README.md) first. This page says what each form is for, how big things should be, what the data looks like, and how it usually goes wrong. [Map specifications](../maps.md) lists every field.
+Read [How to draw a work](README.md) first. This page says what each form is for, how big things should be, what the data looks like, and how it usually goes wrong. [The drawing kit](../kit.md) documents the procedural helpers and traps; [Map specifications](../maps.md) lists every field.
 
 ## Which form
 
@@ -26,7 +26,7 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Use it** when the order of places and the ground between them shape the story. **Do not use it** for a book that names four towns and never travels. Draw the house or the family instead.
 
-**Compose.** Let the land fill the sheet. Crop it so that the main journey runs along the longest diagonal. The kit’s `flat` and `conic` maps are always north-up; only `polar` can be turned, with `up`. An invented land with no compass in the book needs none on the sheet: leave out the compass and the scale bar, and say why in the note. Put the title box and the compass in the sea or an empty corner, never over land that matters. If two areas need different scales, divide the sheet with `panels` (separator positions, such as `"panels": {"x": [933]}`), project each area into its own box with the kit’s `map.js`, give each box its own scale bar as text, and say “Scales differ” under the title. Mark a place that lies off the sheet with a small arrow and its name at the edge, toward it. Panel lines always run the full width or height of the sheet, so plan insets as whole columns or rows. A route that jumps from one panel to another needs a passage with `break`. For a large area use the kit’s `conic` or `polar` projection, never longitude and latitude as a flat grid. To show a quantity along a road, as Minard did for Napoleon’s army, draw it with `ribbon(points, from, to)` from the kit: a band whose width changes along its length. Let the country fade or run off the edge where the book stops knowing it.
+**Compose.** Let the land fill the sheet. Crop it so that the main journey runs along the longest diagonal. The kit’s `flat` and `conic` maps are always north-up, and `geography.compass` always draws north at the top (it cannot be rotated); only `polar` can be turned, with `up`, paired with `"polar": true` for a polar graticule rosette. An invented land with no compass in the book needs none on the sheet: leave out the compass and the scale bar, and say why in the note. Put the title box and the compass in the sea or an empty corner, never over land that matters. Leave `"survey": true` off maps of countries or worlds, since it makes the library classify the sheet as an Urban Survey. If two areas need different scales, divide the sheet with `panels` (separator positions, such as `"panels": {"x": [933]}`), project each area into its own box with the kit’s `map.js`, give each box its own scale bar as text, and say “Scales differ” under the title. Mark a place that lies off the sheet with a small arrow and its name at the edge, toward it. Panel lines always run the full width or height of the sheet, so plan insets as whole columns or rows. A route that jumps from one panel to another needs a passage with `break`. For a large area use the kit’s `conic` or `polar` projection, never longitude and latitude as a flat grid. To show a quantity along a road, as Minard did for Napoleon’s army, draw it with `ribbon(points, from, to)` from the kit: a band whose width changes along its length. Let the country fade or run off the edge where the book stops knowing it. Remember that static library plates do not draw `books[].routes`: put key roads, rails or sea lanes in `land.roads` if they belong on the resting plate, and keep plain land plates under 48 KiB (128 KiB when `geography.structures` or `geography.lines` are present — see [Limits and traps](../kit.md#limits-and-traps)).
 
 **Sizes.**
 
@@ -34,7 +34,7 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 | --- | --- |
 | Name of a country or sea | 18 to 30 |
 | Region, range, river | 12 to 18, with `angle` following the thing |
-| Numbered caption (“3 · Babbie leaps aboard”) | 12, kind `plain` |
+| Numbered caption (“3 · Babbie leaps aboard”) | 12, kind `plain` (topographic plain style: mixed-case italic trim; omit `kind` for upright uppercase headings) |
 | Main places | `major: true`, 3 to 8 of them |
 | Other places | 12 to 40 |
 | Small places for a closer look | in `details`, with `minZoom` 1.5 to 2.5 |
@@ -71,7 +71,7 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Use it** when streets, distances on foot and districts matter: London, Petersburg, Dublin, an invented city with known quarters.
 
-**Compose.** Set `"survey": true` and `"layout": "urban"`. Draw the river and the main streets first, because they carry the eye. Show blocks only around the streets the book uses and let the rest fade out. Use an inset for the two or three streets where most of the story happens. Turn the city if a long river or avenue then lies across the sheet, and turn the compass with it.
+**Compose.** Set `"survey": true` and `"layout": "urban"`. Draw the river and the main streets first, because they carry the eye. Show blocks only around the streets the book uses and let the rest fade out. Use an inset for the two or three streets where most of the story happens. Keep the city north-up whenever you use `geography.compass`, which always draws north at the top and cannot be rotated; if a long river or avenue genuinely calls for turning the plan, omit `geography.compass`, draw a rotated north arrow in `geography.structures`/`geography.lines`, and state the orientation in the note.
 
 **Real cities** come from open map data with its licence line, or from a dated public-domain map you cite. Use the street plan of the book’s own time. Say which streets no longer exist.
 
@@ -85,7 +85,7 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Numbers.** In the kit a person is 16 units tall at scale 1. Draw the main scenes at scale 1.2 to 1.6, so that people stand 19 to 26 units tall, and size everything else from them. Main walls have a `weight` of 2 to 2.6, inner lines 1 to 1.4, fine hatching 0.5 with `minZoom` 1.5. Use four or five quiet tints and one strong colour for the thing that matters. Four to eight rooms, scenes or levels is a good number. Two or three words name a room. Four to eight is a count of scenes: one large building may hold more rooms. When the book gives heights or depths (a mine shaft, a tower’s steps), fix one rule such as “1 unit = 1 metre”, keep every building on the sheet to it, draw a scale as part of the scene, and state the rule in the note.
 
-**Make it** from `shapes.js` and `figures.js` in [the kit](../kit.md). Write one function for each scene. Keep the whole sheet under about 300 KB of SVG, which `review.js` reports.
+**Make it** from `shapes.js` and `figures.js` in [the kit](../kit.md). Write one function for each scene. Keep the whole sheet under the 320 KiB elevation plate budget (aim under ~300 KiB for breathing room), which `review.js` and `tools/kit/write.js` report.
 
 **Goes wrong** as: labelled empty boxes; furniture floating; people all in the same pose; horizontal bands named “Tier III”; decoration that comes from no page of the book; a building nobody could enter.
 
@@ -114,9 +114,11 @@ Places, regions and journeys work as on a map. A journey through a house is a pe
 | Second line of a card (`epithet`) | two to four words that say who this is: “Leto’s father” |
 | Colours | 4 to 8 houses |
 
-Use `unions` for every couple with children, so that the children hang from one line. Use single `edges` for everything else. Work out on paper which couple links which families before you place a card. Most crossings are decided there. Count them with `review.js`. Below one for every ten people is good.
+Use `unions` for every couple with children, so that the children hang from one line. Use single `edges` for everything else, and lay rows out with `tree.js` in [the kit](../kit.md#treejs). Work out on paper which couple links which families before you place a card. Most crossings are decided there. Count them with `review.js`. Below one for every ten people is good.
 
-The tree has no line for a killing, a curse or an oath. When those are the point, as in a house where kin kill kin, draw the family as a [board](#board): a card for each person, plain links for descent and marriage, and red links for the killings, each with a note and a line reference. Say in the sheet note that the board is a family tree.
+The tree already supports oaths and fealty (`oath`), patronage (`patronage`), vows (`professed`), external ties (`bond`), and speculative or Wolfean transmission edges (`biological`, `reclone`, `memory-transfer`, `blood-imprint`, `doppelganger`, `counterpart`, `composite`, `possession`, `reincarnation`, `identity`, `substitution`, `time-loop`, `bootstrap`, `world-split`, `divine`, `creation`, `recursive-liaison`), plus `solid`/`size` hierarchy, multi-form `forms` (`{ name, kind, context }`), `capsule` grouping, and era-gated `dynamic.presets` — see [the genealogy cookbook](../kit.md#genealogy-primitives-cookbook) and [Map specifications](../maps.md#coordinates-and-geography). What the tree still has no line for are killings, curses, or purely plot-driven betrayals. When those are the point — as in a house where kin kill kin — draw the family as a [board](#board): a card for each person, plain links for descent and marriage, and red links for the killings, each with a note and a locator. Say in the sheet note that the board is a family tree.
+
+**Journeys and tours.** Every node auto-registers as a routable stop, and `books[].routes` drive the Explorer’s tour controls (numbering cards in narrative or lineage order). Give main characters or lineages substantive tours across the tree rather than leaving `routes` empty whenever the work has a narrative sequence to follow.
 
 **Certainty.** Use `inferred` for what is only implied, `disputed` where the book or its readers disagree, `false-belief` for a parentage that characters believe and the book disproves. Say which in the note.
 
@@ -139,6 +141,17 @@ The tree has no line for a killing, a curse or an oath. When those are the point
 
 **Goes wrong** as: dots in a spiral; every system the same; a tangle of lanes; names invented to fill space.
 
+```json
+{ "chart": "stars", "allEstimated": true, "core": [640, 460],
+  "orbits": [ { "center": [640, 460], "rx": 220, "ry": 140, "kind": "zone", "name": "Inner Rim" } ],
+  "lanes": [ { "points": [[420, 460], [640, 460], [890, 380]], "kind": "hyperlane", "name": "Guild Route" } ],
+  "bodies": [ { "at": [890, 380], "r": 18, "kind": "terrestrial", "tint": "#d9a65b", "name": "Arrakis" } ],
+  "note": "Schematic arrangement; interstellar distances are not to scale.",
+  "sources": ["Frank Herbert, Dune (Chilton, 1965), Appendix IV"] }
+```
+
+Put systems and worlds in `places.settlements` (matching route `stops` in `books[]`) and see [Coordinates and geography](../maps.md#coordinates-and-geography) for `arms`, `belts`, and body kinds.
+
 ## Timeline
 
 **Use it** when the order of telling differs from the order of events, when a single day is the book, or when two clocks run at different speeds. **Do not use it** to list the plot.
@@ -158,6 +171,26 @@ Choose the kind by the shape of time in the book:
 
 **Goes wrong** as: a row of dots with diagonal names; events spread evenly though the story crowds them; links everywhere; a scale in “steps”.
 
+```json
+{ "chart": "timeline", "archetype": "chronicle", "cartouche": [290, 36],
+  "calendar": "Third Age years (Shire Reckoning)",
+  "scale": { "unit": "year", "xLeft": 150, "xRight": 1350,
+    "segments": [ { "id": "war", "t0": 3018, "t1": 3019, "weight": 3, "mode": "linear" } ] },
+  "tracks": [ { "id": "ring", "label": "Ring-bearer", "yTop": 180, "yBottom": 420, "kind": "thread" } ],
+  "events": [
+    { "id": "bag-end", "name": "Leaving Bag End", "t": 3018.7, "track": "ring", "date": "23 Sept 3018",
+      "major": true, "note": "Frodo sets out from Hobbiton at dusk.", "locator": "Book I, Ch. 3", "refs": [0] },
+    { "id": "bree", "name": "The Prancing Pony", "t": 3018.75, "track": "ring", "date": "29 Sept 3018",
+      "note": "Frodo meets Strider at Bree.", "locator": "Book I, Ch. 9", "refs": [0] }
+  ],
+  "links": [ { "from": "bag-end", "to": "bree", "kind": "causal", "label": "Pursuit by Black Riders",
+    "note": "Nazgul track the Ring east from the Shire.", "locator": "Book I, Ch. 3–9", "refs": [0] } ],
+  "chronology": { "basis": "Appendix B, The Tale of Years.", "uncertainty": "Exact hour of departure is not stated.", "refs": [0] },
+  "note": "Major dates follow Appendix B.", "sources": ["J. R. R. Tolkien, The Lord of the Rings (1955), Appendix B"] }
+```
+
+Every event auto-registers as a routable stop for `books[].routes` lifelines. See [Coordinates and geography](../maps.md#coordinates-and-geography) for `clock`, `warp`, `cycle`, `braid`, `spans`, and `synchronies`.
+
 ## Board
 
 **Use it** for a picture that no other form can hold. The author built a pattern (ten days of ten tales). A thing passes from hand to hand. One voice contains another. Do not use it for anything that is really a place, a family or a date.
@@ -170,7 +203,7 @@ The program gives you plain marks (bands, cards, dots, links, rules, text, shape
 
 **Goes wrong** as: a slide of boxes and arrows; every box full of text; a wheel; a grid in which each cell says “Primary”; a legend longer than the picture.
 
-**Write it.** A board is one `geography.json` with `"chart": "diagram"`, `"archetype": "board"`, a `subtitle`, `cartouche` (the centre of the title box), `sources` and a `spec`: a list of marks drawn in order. The marks are `grid`, `band`, `rule`, `axis`, `card`, `dot`, `link`, `text`, `shape` and `key`. Their fields and a small complete example are in the [boards section of the map format](../maps.md#boards). Start from `examples/board/decameron.json` (a pattern) or `examples/board/frankenstein.json` (voices inside voices), and draw one with `python tools/preview.py --spec <file>`.
+**Write it.** A board is one `geography.json` with `"chart": "diagram"`, `"archetype": "board"`, a `subtitle`, `cartouche` (the centre of the title box), `sources` and a `spec`: a list of marks drawn in order. The marks are `grid`, `band`, `rule`, `axis`, `card`, `dot`, `link`, `text`, `shape` and `key`, with optional `lens`, `hypothesis` and `when` fields paired with top-level `geography.hypotheses` and `geography.dynamic` for interactive layers. Their fields and a small complete example are in the [boards section of the map format](../maps.md#boards), and reusable mark generators (`correspondenceComb`, `nestedFrames`, `foldingInset`, and `chordWheel` — reserve `chordWheel` strictly for genuinely cyclic or interlaced structures, never a decorative wheel) live in [tools/kit/board.js](../kit.md#boardjs). Start from `examples/board/decameron.json` (a pattern) or `examples/board/frankenstein.json` (voices inside voices), and draw one with `python3 tools/preview.py --spec <file>`.
 
 - **Order.** Bands first, then rules, then cards and dots, then links, then text. Whatever comes later is drawn on top.
 - **Grids.** For anything in rows and columns, declare a `grid` and place marks by `cell`. Never work out boxes by hand.

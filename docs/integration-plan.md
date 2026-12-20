@@ -1,5 +1,8 @@
 # Mythograph · A reading plan for the expanded atlas
 
+> [!NOTE]
+> **Historical baseline audit (`ba46f3b`).** This document is a point-in-time snapshot from an earlier corpus baseline and is **not** a live count or current authoring specification. For current sheet counts, see [README.md](../README.md#collection); for current authoring and schema rules, start with [AGENTS.md](../AGENTS.md), [docs/briefs/README.md](briefs/README.md), and [docs/maps.md](maps.md).
+
 [Find any source](readings/by-source.md) · [Review checklist](readings/README.md#checks) · [Visual decisions](visual-review.md) · [Natural history studies](natural-histories.html) · [Normalization](normalization.md) · [Reader and build](reader-review.md)
 
 **Start with the torn pages in *Piranesi*.** A reader follows them from a hall to a nest and back. At the return, the atlas opens the older interview the pages make legible. The floor stays in place. The date changes. The reader can see why. This small sequence tests the map, repeated visits, two kinds of time, the evidentiary value of a gull’s nest and the reader’s ability to return to a precise scene.

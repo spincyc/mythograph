@@ -12,7 +12,7 @@ The [research index](docs/works.md) covers 694 works in 32 subjects and 235 rese
 
 The [web reader](https://spincyc.github.io/mythograph/) loads sheets as you open them. Use **Save offline** for the library or **Save current world offline** for one sheet. Wait for **Saved offline** before disconnecting. If you see **Partial · Retry**, reconnect and select the same button to fetch missing files. You can also download a standalone edition from [Releases](https://github.com/spincyc/mythograph/releases).
 
-To create a map, try the [example atlas](https://spincyc.github.io/mythograph/examples/) and follow the [map specification guide](docs/maps.md). [Style definitions](docs/styles.md) apply across maps.
+To create or redraw a sheet, start with [AGENTS.md](AGENTS.md), the [authoring handbook](docs/briefs/README.md), [form craft guide](docs/briefs/forms.md) and [drawing kit](docs/kit.md). For schemas, themes and a minimal demo, see the [example atlas](https://spincyc.github.io/mythograph/examples/), [map specification guide](docs/maps.md) and [style definitions](docs/styles.md).
 
 **Expect spoilers throughout.** Names, relationships, annotations, search results and sources can reveal the end of a work. Volume selection changes the emphasis of a sheet.
 
@@ -365,6 +365,8 @@ The release workflow builds the downloadable readers, relief cache and optional 
 
 ## Build your own atlas
 
+For sheet craft, form selection, procedural drawing helpers and registration rules, start with [AGENTS.md](AGENTS.md), [docs/briefs/README.md](docs/briefs/README.md), [docs/briefs/forms.md](docs/briefs/forms.md) and [docs/kit.md](docs/kit.md).
+
 Use Node.js 26 from the repository root. The JavaScript uses only Node built-ins. Node alone can build the examples, run `tools/check.js` and build any `--vector-only` atlas offline.
 
 ```sh
@@ -412,7 +414,7 @@ Open the standalone HTML file directly in a browser. To try the site, run `pytho
 | How an element is drawn across all maps | [Rendering modules](atlas/render/), [Canvas modules](atlas/canvas/) or [journeys](atlas/journeys.js) |
 | How users explore the compiled data | [Reader modules](atlas/reader/), [HTML template](atlas/index.html) and [reader styles](atlas/reader/tokens.css) |
 
-See the [map specification](docs/maps.md) and [style guide](docs/styles.md) for all available fields, examples and extension points.
+See [AGENTS.md](AGENTS.md), the [authoring handbook](docs/briefs/README.md), [form guide](docs/briefs/forms.md), [drawing kit](docs/kit.md), [map specification](docs/maps.md) and [style guide](docs/styles.md) for craft rules, helper APIs, schema fields and extension points.
 
 ### Parallel builds
 

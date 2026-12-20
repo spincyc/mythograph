@@ -1,5 +1,8 @@
 # What the plates actually say
 
+> [!NOTE]
+> **Historical baseline audit (`ba46f3b`).** This document is a point-in-time snapshot from an earlier corpus baseline and is **not** a live count or current authoring specification. For current sheet counts, see [README.md](../README.md#collection); for current authoring and schema rules, start with [AGENTS.md](../AGENTS.md), [docs/briefs/README.md](briefs/README.md), and [docs/maps.md](maps.md).
+
 [Integration plan](integration-plan.md) · [Source reviews](readings/README.md) · [Natural history studies](natural-histories.html)
 
 > See the [implementation status](integration-plan.md#implementation-status) for changes since this review, including the Piranesi scene strip and the revised transmission layout.

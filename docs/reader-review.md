@@ -1,5 +1,8 @@
 # Can I get back to the same reading?
 
+> [!NOTE]
+> **Historical baseline audit (`ba46f3b`).** This document is a point-in-time snapshot from an earlier corpus baseline and is **not** a live count or current authoring specification. For current sheet counts, see [README.md](../README.md#collection); for current authoring and schema rules, start with [AGENTS.md](../AGENTS.md), [docs/briefs/README.md](briefs/README.md), and [docs/maps.md](maps.md).
+
 [Integration plan](integration-plan.md) · [Visual review](visual-review.md) · [Source readings](readings/README.md)
 
 > See the [current implementation](integration-plan.md#implementation-status) and [browser checks](../README.md#browser-checks) for the reader changes since this baseline.

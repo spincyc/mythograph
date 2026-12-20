@@ -1,6 +1,6 @@
 # The drawing kit
 
-`tools/kit` draws sheets from short scripts. A script places people, furniture, buildings, coasts or family cards with plain calls, then writes a sheet folder that [`tools/build.js`](maps.md) reads like any other. Every shape, figure and building is on the contact sheet below, with the call or option that drew it. The examples show the map and tree parts at work.
+`tools/kit` draws sheets from short scripts. A script places people, furniture, buildings, coasts or family cards with plain calls, then writes a sheet folder that [`tools/build.js`](maps.md) reads like any other. For the full craft workflow, form selection, and `STAGE`/generator registration rules, read [AGENTS.md](../AGENTS.md), [How to draw a work](briefs/README.md), and [The forms](briefs/forms.md). Every shape, figure and building is on the contact sheet below, with the call or option that drew it. The examples show the map and tree parts at work.
 
 ![Every part of the kit](kit.jpg)
 
@@ -96,7 +96,7 @@ Declarative mark generators for `diagram:board` plates (`tools/kit/board.js`). E
 | `correspondenceComb({ box, letters, hubs })` | Ordered letter strip along a spine with dashed missing-letter notches and routed addressee/correspondent hubs |
 | `nestedFrames({ box, frames, inset })` | Concentric framed bands for stories-within-stories or nested architectural shells |
 | `foldingInset({ box, title, stations, folds })` | Framed inset for non-Euclidean interiors or portal folds with threshold stations and curved cross-fold links |
-| `chordWheel({ center, rx, ry, nodes, chords })` | Polar ring of stations with inward-bowed quadratic chords for cyclic or interlaced motifs |
+| `chordWheel({ center, rx, ry, nodes, chords })` | Polar ring of stations with inward-bowed quadratic chords — reserve strictly for genuinely cyclic or interlaced structures, never a decorative wheel (see [forms.md](briefs/forms.md#board)) |
 
 `diagram:board` marks also accept optional `lens` (string or list of strings), `hypothesis` (string or list of strings), and `when` (`{ lens, hypothesis, mode, focus, show: "only" | "hide", tint, line, weight, alpha }`). Paired with top-level `geography.hypotheses` and `geography.dynamic.presets`, one plate can toggle competing readings or isolate thematic layers cleanly across SVG and Canvas2D.
 
@@ -106,7 +106,7 @@ Declarative mark generators for `diagram:board` plates (`tools/kit/board.js`). E
 
 - **Wolfean & speculative transmission edges (`edge.kind`):** Beyond `parent`, `marriage`, and `secret-parent`, use `biological`, `reclone`, `memory-transfer`, `blood-imprint`, `doppelganger`, `counterpart`, `oath`, `patronage`, and `professed` so distinct transmission channels keep distinct strokes, glyphs, legend entries, and edge lenses.
 - **Visual hierarchy (`solid`, `size`, `major`):** Set `solid: true` and `size: 13..16` on anchor figures (such as Severian or Silk) so key cards read at plate scale while minor figures recede.
-- **Multi-form identities (`forms`, `capsules`):** Attach `forms: [{ kind: "alias" | "title" | "disguise" | "transformation", name, note }]` to keep one person on one card across masks and offices, or group co-hosted/composite figures with a shared `capsule`.
+- **Multi-form identities (`forms`, `capsules`):** Attach `forms: [{ name, kind, context }]` (`kind` in `"name" | "alias" | "title" | "disguise" | "transformation" | "incarnation" | "identity"`, plus optional `certainty`, `refs`, `era`, `eraOrder`) to keep one person on one card across masks and offices, or group co-hosted/composite figures with a shared `capsule`.
 - **Epistemic discipline (`certainty: "false-belief"`, `annotations`):** Mark narrated-but-false kinships with `certainty: "false-belief"` (excluded from vertical descent and marked `×` in the key) and use `annotations` for archival margin notes.
 - **Reading-gate progressive disclosure (`eraOrder` / `eraSpan` + `dynamic.presets`):** Author era-indexed presets so readers can inspect who is known at Volume I versus after late reveals.
 - **Rank-inconsistent descent:** In lineage cone views, the renderer checks signed-path consistency (`g(child) - g(parent) = 1` across direct-descent edges); on cycles or multi-generation diamond contradictions, numeric `GEN ±N` tags are automatically suppressed in favor of layout levels and a `"Rank inconsistent"` (or `"∞ Paradox return"`) notice.
@@ -116,13 +116,13 @@ Declarative mark generators for `diagram:board` plates (`tools/kit/board.js`). E
 | Call | Does |
 | --- | --- |
 | `finish(sheet)` | The last line of a generator: writes the folder and `picture.svg`, and prints the plate's weight against its limit |
-| `writeSheet(dir, sheet)` | Tidies the scene, checks the sheet and writes it. It refuses, and writes nothing, if an id, name, note or web source is missing, a place is off the sheet or on top of another, a route names an unknown stop, or an elevation leg has no passage. |
-| `faults(sheet)`, `tidy(part)`, `weigh(spec)`, `picture(spec)`, `LIMIT` | The checks alone; rounding and joining strokes; the plate's bytes; the picture; the limits in KB |
+| `writeSheet(dir, sheet)` | Tidies the scene, checks the sheet and writes it. It refuses, and writes nothing, if an id, name, note or source (HTTP/HTTPS URL or printed citation) is missing, a place is off the sheet or on top of another, a route names an unknown stop, or an elevation leg has no passage. |
+| `faults(sheet)`, `tidy(part)`, `weigh(spec)`, `picture(spec)`, `LIMIT` | The checks alone; rounding and joining strokes; the plate's bytes; the picture; base limits in KiB (`LIMIT.land` is 48 KiB; `tools/build.js:plateLimit()` and `tools/review.js` raise land maps with `geography.structures` or `geography.lines` to 128 KiB) |
 | `node tools/kit/sheet.js [out.jpg]` | The contact sheet |
 
 ## A scene in eight steps
 
-1. **Read for facts.** Download the Project Gutenberg text and list what it fixes: how many rooms, their order and colours, what stands where, who is present at the moment you draw. Note each chapter. What the text leaves open you will invent; say so in the sheet's `note`.
+1. **Read for facts.** Work from a primary edition — a public-domain text (Project Gutenberg, Wikisource, Internet Archive) or a legally owned offline edition / private local text corpus — and list what the text fixes: how many rooms, their order and colours, what stands where, who is present at the moment you draw. Note each chapter, keep all public prose original (`<12` consecutive verbatim words from any copyrighted source), and say in the sheet's `note` what the text leaves open (see [How to draw a work](briefs/README.md#2-gather-the-evidence) for sourcing and `tools/generators/` + `STAGE` registration).
 2. **Choose one moment and one cut.** A cutaway shows the inside of one building at one time. Decide the ground line, the floor levels and the order of rooms, and write them as named numbers at the top of the script: `FLOOR = 598`.
 3. **Lay the rooms by arithmetic.** Compute each room's left and right edge in a loop from its width, so one change moves the rest. Never type a coordinate that another can be worked out from.
 4. **Draw back to front.** Sky, far hills and town; then the building's mass (`wall`, `roof`, `tower`); then each room (`shape(..., "cutaway")`), its windows and hangings; then furniture; then people. Later shapes cover earlier ones.
@@ -149,7 +149,7 @@ Write people row by row, oldest first. Within a row they stand in the order writ
 
 ## Limits and traps
 
-- The library allows 48 KiB for a land map, 128 KiB for a land map with structures or drawn lines, 96 KiB for a tree or timeline, 224 KiB for a diagram or star chart and 320 KiB for an elevation. `finish` prints the weight. A dressed person costs about 3 KB, a plain one under half a KB, a rank of a crowd about 1 KB. Save weight with crowds, plain figures or `minZoom` on small lines.
+- The library allows 48 KiB for a plain land map, **128 KiB** for an illustrated land map that includes `geography.structures` or `geography.lines` (`tools/build.js:plateLimit()` and `tools/review.js`), 96 KiB for a tree or timeline, 224 KiB for a diagram or star chart and 320 KiB for an elevation. Note that `tools/kit/write.js`'s `LIMIT.land` constant prints against the 48 KiB base figure even on illustrated land maps, whereas `tools/review.js` and the site builder enforce 128 KiB when structures or lines are present. A dressed person costs about 3 KB, a plain one under half a KB, a rank of a crowd about 1 KB. Save weight with crowds, plain figures or `minZoom` on small lines.
 - Land maps clip roads to the land. A frame or scale bar drawn as roads over the sea does not show. Use `geography.panels` for frames and `geography.scale` for the one scale bar, which sits in the cartouche.
 - `geography.panels` lines run the full height or width of the sheet, and the coast is cut to each panel.
 - `survey: true` gives a land map straight coasts and civic marks, but the library then calls it a city map. Leave it out for a map of countries.

@@ -2,7 +2,7 @@
 
 This folder says, for each of the 694 works in the register, what picture to make and how. Each work belongs to one of 235 groups, and each group has one brief. The [queue](queue.md) lists every work with its brief, in the order to take them.
 
-You need three pages to do a job: this one, [the forms](forms.md), and the brief. Read all three to the end before you draw anything. One brief is one job.
+You need three pages to do a job: this one, [the forms](forms.md), and the brief (see [AGENTS.md](../../AGENTS.md) for the repository entrypoint and [the drawing kit](../kit.md) for helper APIs). Read all three to the end before you draw anything. One brief is one job.
 
 The brief has already made the hard choices: what the picture is, why, where things go, who and what must be on it, and which sources prove it. Follow it. If you find that the brief is wrong about the book, the book wins. Correct the brief in the same change and say so in your report.
 
@@ -34,7 +34,7 @@ What was rejected, and why: tables dressed as diagrams, the same boxed layout fo
 
 ## Before you start
 
-Work in your own checkout, on its own branch or detached. Put every temporary file in `.scratch/`. Then:
+Work on `main` in your active clone (per [AGENTS.md](../../AGENTS.md) and the workspace rules — do not switch or rename branches in a managed workspace). Put temporary files, drafts, evidence tables and preview images in `.scratch/`. Then:
 
 ```sh
 node --version                         # 26 or later
@@ -74,8 +74,9 @@ Make `.scratch/<brief>/evidence.md` with one table:
 
 Rules for sources:
 
-- **Old books** (published before 1930, or an old translation): read the text itself on Project Gutenberg, Wikisource or the Internet Archive. Search the text for every name. Cite the edition and the chapter.
-- **Books still in copyright**: use the publisher’s excerpt, the author’s pages, interviews, chapter guides, rereads, reviews and the fan wiki. Read two sources for anything that matters. Never look for or use a pirated copy. Never quote more than a few words.
+- **Primary texts first (public-domain and legally owned editions):** Whenever you have direct access to a primary edition — a public-domain text (Project Gutenberg, Wikisource or the Internet Archive) or a legally owned offline copy / private local text corpus — read the primary text itself rather than relying on secondary summaries or fan wikis. Search the text for every name and event, and cite the printed edition and chapter or section (for example, `Author, Title (Edition), Ch. 4` or `Part II, §12`).
+- **Hard copyright and anti-leakage ceiling (every public file):** Never reproduce **12 or more consecutive verbatim words** from any copyrighted work anywhere in the public repository (JSON, JS, SVG, tests or docs). Paraphrase every event, place and note in plain original prose. Never commit raw ebook/PDF files, copyrighted maps or images, private repository names, local filesystem paths, local ebook filenames or internal verification hashes.
+- **Secondary sources (only when primary text is unavailable):** When no primary edition is available, use the publisher’s excerpt, the author’s pages, interviews, chapter guides, rereads, reviews and established wikis. Read two sources for anything that matters, mark uncertainty (`partly` or `guess`) explicitly, and never look for or use a pirated copy.
 - **Published maps of invented places** are in copyright. Use them to learn what is north of what. Never trace them or copy their layout.
 - Your own memory tells you what to look for. It is not a source.
 - A page that looks machine-written (Bookey, SoBrief and similar) proves nothing.
@@ -90,7 +91,7 @@ Before any detail, place the big shapes from the brief’s composition on the 14
 
 ### 4. Write a generator, not the JSON by hand
 
-Write one short script, `.scratch/<brief>/make.js`, that holds the facts in a compact form and writes the sheet’s files. Start from the example in `examples/kit/` nearest to your form. Use the parts in [the drawing kit](../kit.md) for coasts, arrows, people, ships, houses and trees. You will redraw at least four times, and a script makes each time cheap.
+Write a reusable generator script under `tools/generators/<id>.js` (committed alongside the sheet so redraws and regressions stay reproducible; keep throwaway experiments and working notes in `.scratch/<brief>/`). Start from the example in `examples/kit/` nearest to your form. Use the parts in [the drawing kit](../kit.md) for coasts, arrows, people, ships, houses and trees. Calling `finish()` writes to `.scratch/kit/<id>/` by default, or straight to a sheet folder passed as an argument (`node tools/generators/<id>.js data/<id>`). You will redraw at least four times, and a script makes each time cheap.
 
 ### 5. Draw everything
 
@@ -135,7 +136,7 @@ Fix the worst thing first, then look again. Expect four rounds at least, and mor
 Write them last, when you know what the picture shows.
 
 - **Title**: the place or the idea, as the book would name it. “Flint’s Island”, not “Treasure Island · Spatial Analysis”.
-- **Sheet note**: at most 120 words, or longer only for a numbered order of events. Say what is shown, what the book gives, and what is a guess.
+- **Sheet note**: aim for at most 120 words (`review.js` warns over 150), or longer only for a numbered order of events. Say what is shown, what the book gives, and what is a guess.
 - **Notes** on people, places and journeys: two or three sentences, under 45 words. Say who does what. Present tense.
 - **Captions on the sheet**: seven words at most. “Krait dies”, “Horn sails by night”.
 - **Where it is in the book**: “Ch. 13–15”, “Book 7, §136”, “S2E4”.
@@ -153,28 +154,30 @@ Curly quotes. No exclamation marks. No words about the sheet’s own data. Every
 
 For a **new sheet**, in this order:
 
-1. Copy the folder your script wrote (`.scratch/kit/<id>/` by default) to `data/<id>/`, leaving out `picture.svg`. It holds `map.json`, `geography.json`, `places.json`, `passages.json`, `land.json` for a map, and one file for each volume named in the `books` list of `map.json`. In `map.json` set `"companion"` to the group id named in the brief.
-2. Set `data/<id>/STAGE` to `wip` while drafting, `beta` for preview (`STAGE=beta make site`), or `live` to publish. Directories without `STAGE` are ignored.
-3. In `data/works/<subject>.json`, give each work of the group `"sheet": "<id>"` and `"book": "<its title exactly as in books/>"`.
-4. Add a row for the sheet to the table in `README.md`, next to similar ones. The numbers are filled in for you.
-5. Add a sentence to the list of companion sheets in `docs/volume-plates.md`, and the licence line if you used map data that needs one.
-6. Run `node tools/guide.js`. It rewrites the counts in the documents.
+1. Write the sheet folder to `data/<id>/` from your generator in `tools/generators/<id>.js` (leaving out `picture.svg`). It holds `map.json`, `geography.json`, `places.json`, `passages.json`, `land.json` for a map, and one file for each volume named in the `books` list of `map.json`. In `map.json` set `"companion"` to the group ID named in the brief.
+2. Set `data/<id>/STAGE` to `wip` while drafting, `beta` for preview (`STAGE=beta make site`), or `live` to publish (`note` and `off` keep research or retired folders out of the build; check with `make status`). `data/collection.json` discovers sheets automatically by `STAGE` (`"maps": "*/map.json"`), so directories without `STAGE` are ignored.
+3. Update shared registers according to your workflow:
+   - **Parallel wave (`make tasks`):** Do not edit `data/works/`, `data/plates/`, `data/taxonomy.json`, `data/citations.json` or `README.md` directly. Keep changes to your sheet directories, `tools/generators/`, your regression test and `patches/<group>.json`, then integrate once with `make merge-patches` (see [Drawing in parallel](../../README.md#drawing-in-parallel)).
+   - **Direct single-sheet registration:** In `data/works/<subject>.json`, give each work of the group `"sheet": "<id>"` and `"book": "<its title exactly as in books/>"`. Add a licence line in `docs/volume-plates.md` only if you used external map data that requires attribution. **Never hand-edit `<!-- guide ... -->` blocks** in `README.md` — run `node tools/guide.js` to regenerate catalog tables and counts automatically from the live `STAGE` sheets.
+4. Check structural depth with `make depth-audit` (or `node tools/depth.js`). Meet depth floors with substantive, sourced literary additions — never pad JSON or add unsupported routes merely to raise byte counts.
 
 For a **redrawn sheet**, keep the sheet’s id and every place, person and event id that is still right. People have linked to them. List the ones you drop.
 
-Run `node tools/guide.js` if you added a new public sheet row to `README.md`, and verify with `make test`. Never weaken a test that checks a fact about a book. If a fact was wrong, correct it and say what you read.
+Run `node tools/guide.js` after adding or changing live sheets and verify with `make test`. Never weaken a test that checks a fact about a book. If a fact was wrong, correct it and say what you read.
 
 Add one test for the new sheet that checks what the book says about it, such as “the island is nine miles by five” or “Jane reaches Whitcross after Thornfield”. `tests/companion-sheets.test.js` has examples.
 
 ### 10. Check it in the reader
 
 ```sh
+node tools/check.js --id <id>
+node tools/review.js <id> --all
 node tools/check.js
 node tools/lint-canon.js
 node tools/guide.js --check
-PYTHON=python node --test tests/*.test.js   # up to ten minutes
-python tools/preview.py <id> --reader
-python tools/preview.py <id> --reader --select journey=<a journey in the brief>
+make test                              # or node --test tests/<suite>.test.js
+python3 tools/preview.py <id> --reader
+python3 tools/preview.py <id> --reader --select journey=<a journey in the brief> --all-styles --check-back
 ```
 
 `--select` also takes `node=<id>` on a family tree, `event=<id>` on a timeline, `item=<id>` on a board and `visit=<route>/<visit>`. Look at all four pictures: desktop and phone, at rest and with a selection. Try each volume. If choosing a volume lights up nothing, or the whole sheet, the volumes are not done.
