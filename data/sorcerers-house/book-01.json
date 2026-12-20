@@ -1,62 +1,457 @@
 {
   "title": "The Sorcerer’s House",
   "sources": [
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”, pp. 9–10",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, “Your Brother”, pp. 11–21",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, “Your Brother”, p. 20 (Black House deed)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 5, “So Many Shades of Black”, pp. 31–42",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”, pp. 63–77",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 14, “Is It a Ghost?”, pp. 101–109",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 17, “A Tramp”, pp. 117–119",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”, pp. 137–153",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 31, “Get Out—and Got Out”, pp. 225–233",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”, pp. 241–250",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 38, “Manjushri”, pp. 263–270",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”, pp. 9–10 (Riverman Inn, Room 12)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, “Your Brother”, pp. 11–21 (deed p. 20, nine initial rooms)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 4, “Fisherman’s Luck”, pp. 25–29 (catfish ring & triannulus)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 5, “So Many Shades of Black”, pp. 31–42 (attic trapdoor & Winkle)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 7, “Bax Takes a Beating”, pp. 45–50 (mushroom ring & treetops)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 8, “The Good Boy”, pp. 51–62 (5 corner rooms, cellar door, 3-car garage)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”, pp. 63–77 (helical stair, Ieuan’s room, Goldwurm’s Spire)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 11, “Of Various Women”, pp. 81–88 (40+ rooms & cash mattress)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 14, “Is It a Ghost?”, pp. 101–109 (6-door 3-axle limousine AQ1313)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 17, “A Tramp”, pp. 117–119 (Quorn chained & Old Nick)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”, pp. 137–153 (Master Bedroom, silk screen & Faerie window)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 31, “Get Out—and Got Out”, pp. 225–233 (3-chamber cellar, Quorn, Fox Sword & trunk)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 38, “Manjushri”, pp. 263–270 (silk screen portal & folding wing)",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 41–42, “The Riverman” & “A Terrible Mistake”, pp. 275–291"
   ],
-  "limits": "The two-storey white house, its shifting rooms, cellar, and 6-door, 3-axle limousine come from Letters 1–42 (Tor Books, 2010). The Riverman Inn, road, yard, and clothes are drawn freely around them; the second ground-floor count in the folding inset is an acknowledged guess.",
+  "limits": "The white-painted two-storey house, ground-floor Master Bedroom portals, pantry helical stair, three-bay garage with 6-door 3-axle limousine AQ1313, and three-chamber cellar come from Letters 1–42 (Tor Books, 2010). The Riverman Inn hill, river bank alignment, and folding-floor progression inset are schematic reconstructions.",
   "routes": [
     {
-      "name": "Bax’s first night",
-      "stops": ["The Riverman Inn", "The Road", "The Side Door", "The Hall", "The Stair", "Bax’s Bedroom"],
-      "refs": [0, 1, 2, 9],
-      "time": "Letters 1–2 & 34",
-      "note": "Paroled, Bax walks half a mile from Room 12 of the Riverman Inn through the broken side door. Next day Martha shows his name on Mr. Black’s deed (p. 20); in Letter 34 at her house she confesses she is his mother."
+      "name": "Bax’s arrival & the growing house",
+      "major": true,
+      "time": "Letters 1–20 & 38",
+      "refs": [0, 1, 3, 5, 6, 7, 10, 12],
+      "stops": [
+        "The Riverman Inn", "Front Porch", "Living Room", "Upstairs Landing", "Vagrant’s Room", "Attic Store",
+        "Attic Dormer", "Butler’s Pantry", "Kitchen", "Folding Wing", "Master Bedroom"
+      ],
+      "note": "From Room 12 of the Riverman Inn Bax enters Black House, receives his deed from Martha, climbs into the attic, learns the helical pantry stair, and watches nine rooms multiply beyond forty.",
+      "visits": [
+        {
+          "id": "grow/inn",
+          "place": "The Riverman Inn",
+          "label": "Paroled at Room 12",
+          "locator": "Letter 1, pp. 9–10",
+          "note": "Fresh out of Building 19 and low on cash, Bax writes Shell from Mutazz’s motel half a mile from Black House.",
+          "refs": [0]
+        },
+        {
+          "id": "grow/porch",
+          "place": "Front Porch",
+          "label": "Deed already in Bax’s name",
+          "locator": "Letter 2, pp. 12–20",
+          "note": "After Bax breaks in by the side door, Martha Murrey produces the GEAS Inc. deed naming Baxter Dunn as owner.",
+          "refs": [1]
+        },
+        {
+          "id": "grow/living",
+          "place": "Living Room",
+          "label": "Camp by the hearth",
+          "locator": "Letters 2–5, pp. 13–39",
+          "note": "Bax warms himself by the working fireplace, hauls in a neighbor’s recliner, and counts five initial rooms downstairs.",
+          "refs": [1, 3]
+        },
+        {
+          "id": "grow/landing",
+          "place": "Upstairs Landing",
+          "label": "Startling Emlyn at dusk",
+          "locator": "Letter 2, p. 15",
+          "note": "Mounting the front stair, Bax frightens an intruder out through a closed upper window, claiming the dropped triannulus.",
+          "refs": [1]
+        },
+        {
+          "id": "grow/vagrant",
+          "place": "Vagrant’s Room",
+          "label": "Closet trapdoor & oak rungs",
+          "locator": "Letter 5, pp. 34–36",
+          "note": "Searching the upper halls where six or seven bedrooms shift, Bax finds oak rungs climbing from a closet to the attic.",
+          "refs": [3]
+        },
+        {
+          "id": "grow/attic",
+          "place": "Attic Store",
+          "label": "Cash mattress & gold coins",
+          "locator": "Letters 5 & 9, pp. 36–75",
+          "note": "Wider than the storeys below, the attic holds Winkle’s wire cage, heavy black furniture, and an escritoire with three Greek gold coins.",
+          "refs": [3, 6]
+        },
+        {
+          "id": "grow/dormer",
+          "place": "Attic Dormer",
+          "label": "Unbroken green treetops",
+          "locator": "Letters 7 & 9, pp. 49, 73",
+          "note": "Forcing the painted sash reveals an endless sea of leaves and Goldwurm’s distant Spire.",
+          "refs": [4, 6]
+        },
+        {
+          "id": "grow/pantry",
+          "place": "Butler’s Pantry",
+          "label": "Hidden helical stair door",
+          "locator": "Letter 9, pp. 70–71",
+          "note": "Unknown even to Martha, a panel at the rear of the pantry opens onto a spiral shaft rising to Ieuan’s room and the attic.",
+          "refs": [6]
+        },
+        {
+          "id": "grow/kitchen",
+          "place": "Kitchen",
+          "label": "Washing the catfish ring",
+          "locator": "Letter 4, p. 29",
+          "note": "At the old kitchen sink Bax cleans the shifting-gem ring cut from a river catfish belly.",
+          "refs": [2]
+        },
+        {
+          "id": "grow/folding",
+          "place": "Folding Wing",
+          "label": "Forty rooms & laboratory",
+          "locator": "Letters 8, 11 & 38, pp. 54, 88, 267",
+          "note": "Five ground-floor corner rooms expand into studio, conservatory, sunroom, and laboratory as Bax and Kate Finn search for George.",
+          "refs": [5, 7, 12]
+        },
+        {
+          "id": "grow/master",
+          "place": "Master Bedroom",
+          "label": "Two concealed fireplaces",
+          "locator": "Letter 20, pp. 139–144",
+          "note": "Old Nick sets up the ground-floor suite off the little hall with the attic four-poster, washstand fireplace, and painted silk screen.",
+          "refs": [10]
+        }
+      ]
     },
     {
-      "name": "Winker’s release",
-      "stops": ["The Attic Cage", "The Attic Stair", "The Kitchen", "The Hall"],
-      "refs": [3],
-      "time": "Letter 5",
-      "note": "Freed from the iron cage in the attic (pp. 34–38), the foxwoman Winker Inari comes down into Black House and remains Bax’s guide into Faerie."
+      "name": "Winker’s release & Faerie portals",
+      "major": true,
+      "time": "Letters 5, 20 & 38",
+      "refs": [3, 10, 12],
+      "stops": [
+        "Attic Store", "Vagrant’s Room", "Upstairs Landing", "Living Room", "Butler’s Pantry", "Kitchen",
+        "Master Bedroom", "Faerie Forest"
+      ],
+      "note": "Freed from Ieuan’s attic wire cage, Winker Inari guides Bax through both ground-floor Master Bedroom portals: the window onto the white stag’s forest (L20) and the painted silk screen to Manjushri (L38).",
+      "visits": [
+        {
+          "id": "portal/cage",
+          "place": "Attic Store",
+          "label": "Unlatching the wire cage",
+          "locator": "Letter 5, pp. 36–38",
+          "note": "Climbing the attic rungs, Bax releases the caged red fox Winkle, winning a loyal familiar and lover.",
+          "refs": [3]
+        },
+        {
+          "id": "portal/down",
+          "place": "Vagrant’s Room",
+          "label": "Descending from the attic",
+          "locator": "Letter 5, p. 38",
+          "note": "Winkle follows Bax down through the closet trapdoor into the shifting second floor.",
+          "refs": [3]
+        },
+        {
+          "id": "portal/stair",
+          "place": "Upstairs Landing",
+          "label": "Across the upper hall",
+          "locator": "Letter 8, p. 56",
+          "note": "Within days the fox explores every shifting hall and speaks to Bax for the first time.",
+          "refs": [5]
+        },
+        {
+          "id": "portal/hearth",
+          "place": "Living Room",
+          "label": "Winkle by the chair",
+          "locator": "Letter 8, pp. 56–58",
+          "note": "Sitting beside Bax’s salvaged recliner, Winkle warns him about Ieuan and the house’s true nature.",
+          "refs": [5]
+        },
+        {
+          "id": "portal/hall",
+          "place": "Butler’s Pantry",
+          "label": "Toward the little hall",
+          "locator": "Letter 20, p. 139",
+          "note": "Past the dining room and pantry lies the narrow passage leading into the ground-floor Master Bedroom.",
+          "refs": [10]
+        },
+        {
+          "id": "portal/kitchen",
+          "place": "Kitchen",
+          "label": "Stealing the longlight",
+          "locator": "Letter 8, p. 55",
+          "note": "From the kitchen cabinet Winkle retrieves the silver longlight needed for dark passages.",
+          "refs": [5]
+        },
+        {
+          "id": "portal/screen",
+          "place": "Master Bedroom",
+          "label": "Silk screen & window sill",
+          "locator": "Letters 20 & 38, pp. 146, 264",
+          "note": "Both thresholds sit on the ground floor: the painted silk screen swings open to Musashi and Manjushri, and the window looks straight into faerie.",
+          "refs": [10, 12]
+        },
+        {
+          "id": "portal/forest",
+          "place": "Faerie Forest",
+          "label": "The white stag & Orizia",
+          "locator": "Letter 20, pp. 146–148",
+          "note": "Climbing out the Master Bedroom window, Bax meets Winker Inari in silk kimono and sights a white deer among ancient pines.",
+          "refs": [10]
+        }
+      ]
     },
     {
-      "name": "Through the window",
-      "stops": ["The Window Room", "The Window", "Faerie"],
-      "refs": [7, 10],
-      "time": "Letters 20 & 38",
-      "note": "Winker leads Bax out through the master-bedroom window into Faerie (Letter 20, pp. 146–148) and later through the bedroom fireplace screen to Manjushri’s shrine (Letter 38, p. 264). The way into Faerie lies upstairs, never down in the cellar."
+      "name": "Emlyn & Goldwurm’s Spire",
+      "time": "Letters 2, 8–9 & 38",
+      "refs": [1, 5, 6, 12],
+      "stops": ["Upstairs Landing", "Living Room", "Butler’s Pantry", "Ieuan’s Bedroom", "Attic Dormer", "Goldwurm’s Spire"],
+      "note": "Emlyn flees through a closed upper window, later reconciles with Bax, teaches the triannulus, reveals the helical pantry stair past Ieuan’s room, and points out Goldwurm’s Spire.",
+      "visits": [
+        {
+          "id": "emlyn/window",
+          "place": "Upstairs Landing",
+          "label": "Flight through closed glass",
+          "locator": "Letter 2, p. 15",
+          "note": "Surprised in the dark, Emlyn drops the triannulus and longlight and exits a shut upstairs window without hitting the lawn.",
+          "refs": [1]
+        },
+        {
+          "id": "emlyn/truce",
+          "place": "Living Room",
+          "label": "Mistaken twin reconciled",
+          "locator": "Letter 8, pp. 58–62",
+          "note": "After Bax mistakes Emlyn for his violent twin Ieuan, the two make peace and compare notes on the shifting rooms.",
+          "refs": [5]
+        },
+        {
+          "id": "emlyn/shaft",
+          "place": "Butler’s Pantry",
+          "label": "Opening the spiral shaft",
+          "locator": "Letter 9, p. 70",
+          "note": "Emlyn unlatches the concealed door at the back of the pantry to expose the tight helical staircase.",
+          "refs": [6]
+        },
+        {
+          "id": "emlyn/ieuan",
+          "place": "Ieuan’s Bedroom",
+          "label": "Cluttered four-poster & Quorn",
+          "locator": "Letters 9 & 17, pp. 71, 118",
+          "note": "Opening off the helical stair, Ieuan’s dim bedroom holds ringed furniture and later the chained dwarf Quorn.",
+          "refs": [6, 9]
+        },
+        {
+          "id": "emlyn/dormer",
+          "place": "Attic Dormer",
+          "label": "Cranking open the sash",
+          "locator": "Letter 9, pp. 73–74",
+          "note": "At the attic dormer Emlyn explains that Goldwurm strangled his master Ambrosius and threw him into the river.",
+          "refs": [6]
+        },
+        {
+          "id": "emlyn/spire",
+          "place": "Goldwurm’s Spire",
+          "label": "Distant warlock’s needle",
+          "locator": "Letters 9 & 38, pp. 74, 269",
+          "note": "Across miles of faerie canopy rises Goldwurm’s dark hilltop tower, still visible when Bax and Kate Finn force the sash.",
+          "refs": [6, 12]
+        }
+      ]
     },
     {
-      "name": "The trunk",
-      "stops": ["The Garage", "The Antique Limousine", "The Trunk"],
-      "refs": [5, 6, 8, 11],
-      "time": "Letters 14 to 42",
-      "note": "Skotos’s estate includes a 6-door, 3-axle antique limousine (AQ1313) with a strapped-on rear trunk (Letter 14, pp. 108–109). George breaks it open in Letter 31; on siege night Zwart, George, Doris, and Orizia lock Nicholas back inside (Letters 41–42)."
-    },
-    {
-      "name": "Emlyn’s flight",
-      "stops": ["The Upper Room", "The Window Room", "The Window"],
-      "refs": [1, 4],
-      "time": "Letter 2",
-      "note": "Startled by Bax in the dark (Letter 2, p. 15), Ambrosius’s apprentice Emlyn drops the Longlight and Triannulus and flees straight out through a closed upstairs window."
-    },
-    {
-      "name": "Quorn out of the cellar",
-      "stops": ["The Kitchen", "The Cellar Stair", "The Cellar"],
-      "refs": [8],
+      "name": "The midnight cellar rescue",
+      "major": true,
       "time": "Letter 31",
-      "note": "Alerted by Toby’s barking (Letter 31, pp. 226–231), Bax and Doris descend the cellar stair into the cavernous basement, banish Quorn, rescue Cathy and Madame Orizia, and receive Winker’s 12th-century Japanese ken (Fox Sword)."
+      "refs": [11],
+      "stops": [
+        "Living Room", "Butler’s Pantry", "Kitchen", "Back Lawn & River", "Laundry & Furnace", "Cavernous Cellar",
+        "Candlelit Chamber", "Butler’s Pantry"
+      ],
+      "note": "Alerted by Toby and Winker, Bax and Doris step outside to the rear cellar doors, cross the spider-hung cavern, banish dwarf Quorn by housemaster authority, rescue Cathy and Orizia, and return via Winker’s shortcut door.",
+      "visits": [
+        {
+          "id": "cellar/alarm",
+          "place": "Living Room",
+          "label": "Toby’s alarm at midnight",
+          "locator": "Letter 31, p. 225",
+          "note": "Learning reporter Cathy Ruth and Madame Orizia vanished downstairs, Bax grabs his pistol and flashlight with Doris.",
+          "refs": [11]
+        },
+        {
+          "id": "cellar/exit",
+          "place": "Butler’s Pantry",
+          "label": "Past the darkened dining room",
+          "locator": "Letter 31, p. 226",
+          "note": "Unaware of Old Nick’s inner basement shortcut, Bax leads Doris toward the rear yard to reach the outside cellar doors.",
+          "refs": [11]
+        },
+        {
+          "id": "cellar/back",
+          "place": "Kitchen",
+          "label": "Out through the back door",
+          "locator": "Letter 31, p. 226",
+          "note": "They cross the kitchen onto the moonlit rear lawn overlooking the steep wooded river slope.",
+          "refs": [11]
+        },
+        {
+          "id": "cellar/doors",
+          "place": "Back Lawn & River",
+          "label": "Lifting the sloped hasp",
+          "locator": "Letter 31, p. 226",
+          "note": "Bax throws back the unlocked exterior cellar doors and starts down the steep wooden stairs.",
+          "refs": [11]
+        },
+        {
+          "id": "cellar/laundry",
+          "place": "Laundry & Furnace",
+          "label": "Washer, dryer & coal furnace",
+          "locator": "Letters 20 & 31, pp. 140, 226",
+          "note": "Past the electric laundry Nick installed (first credit payment due July) and the cold furnace stand two stone walls.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "cellar/cavern",
+          "place": "Cavernous Cellar",
+          "label": "Cobwebs & wall-less stair",
+          "locator": "Letter 31, pp. 227–228",
+          "note": "A vast subterranean cavern filled with dusty shelves, saucer-sized spiders, and a steep unbacked wooden stair climbs to a locked door.",
+          "refs": [11]
+        },
+        {
+          "id": "cellar/dungeon",
+          "place": "Candlelit Chamber",
+          "label": "Quorn banished & Fox Sword",
+          "locator": "Letter 31, pp. 228–231",
+          "note": "Shooting the lock, Bax expels dwarf Quorn by owner’s authority, frees Cathy and Orizia, and receives Winker’s 12th-century Japanese ken.",
+          "refs": [11]
+        },
+        {
+          "id": "cellar/shortcut",
+          "place": "Butler’s Pantry",
+          "label": "Winker’s unbroken door",
+          "locator": "Letter 31, p. 231",
+          "note": "Winker opens a solid door in the dungeon wall that steps them straight back up into the ground-floor pantry.",
+          "refs": [11]
+        }
+      ]
+    },
+    {
+      "name": "The limousine trunk & Nicholas",
+      "time": "Letters 14, 31 & 41–42",
+      "refs": [8, 11, 13],
+      "stops": ["Three-Car Garage", "Front Porch", "Living Room", "Folding Wing"],
+      "note": "Locksmith Les Nilsen exposes the 6-door, 3-axle antique limousine AQ1313 in Bay 3; bailed George breaks open its rear trunk releasing skeletal Nicholas and vanishes inside the shifting house.",
+      "visits": [
+        {
+          "id": "trunk/bay",
+          "place": "Three-Car Garage",
+          "label": "Six-door AQ1313 unveiled",
+          "locator": "Letters 14 & 20, pp. 108, 151",
+          "note": "Beyond vintage mowers and dusty furniture in Bays 1–2 sits the massive three-axle limousine with its four-man rear trunk.",
+          "refs": [8, 10]
+        },
+        {
+          "id": "trunk/porch",
+          "place": "Front Porch",
+          "label": "George bursts the hasp",
+          "locator": "Letter 31, pp. 232–233",
+          "note": "Minutes after the cellar rescue, bailed George cracks open the trunk on the drive and faces skeletal Nicholas.",
+          "refs": [11]
+        },
+        {
+          "id": "trunk/chase",
+          "place": "Living Room",
+          "label": "Chasing Nicholas indoors",
+          "locator": "Letter 31, p. 233",
+          "note": "George pursues the blood-drinking construct straight through the reception hall into the darkened house.",
+          "refs": [11]
+        },
+        {
+          "id": "trunk/vanish",
+          "place": "Folding Wing",
+          "label": "Lost in folded chambers",
+          "locator": "Letters 31 & 38, pp. 233, 267",
+          "note": "Both vanish into the surplus chambers until siege night when Nick, George, Doris, and Orizia lock Nicholas back in the trunk.",
+          "refs": [11, 13]
+        }
+      ]
+    },
+    {
+      "name": "Catfish ring & fairy ring",
+      "time": "Letters 4 & 7",
+      "refs": [2, 4],
+      "stops": ["Back Lawn & River", "Kitchen", "Butler’s Pantry", "Living Room"],
+      "note": "From the river bank and backyard fairy ring come two of Black House’s earliest marvels: Ambrosius’s shifting gem ring inside a catfish and midnight dancers beneath the moon.",
+      "visits": [
+        {
+          "id": "ring/river",
+          "place": "Back Lawn & River",
+          "label": "Mushroom ring & 50-ft slope",
+          "locator": "Letters 4 & 7, pp. 28, 46",
+          "note": "A steep wooded slope drops from the mushroom fairy ring down to the river where Goldwurm cast murdered Ambrosius.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "ring/sink",
+          "place": "Kitchen",
+          "label": "Gutting the third fish",
+          "locator": "Letter 4, p. 29",
+          "note": "After setting the triannulus to fish, Bax guts a neighbor’s catfish at the sink and washes out a heavy shifting-gem gold ring.",
+          "refs": [2]
+        },
+        {
+          "id": "ring/pantry",
+          "place": "Butler’s Pantry",
+          "label": "Carrying the ring inside",
+          "locator": "Letters 4 & 7, pp. 29, 46",
+          "note": "Past the darkened dining room and pantry lies Bax’s makeshift camp by the living-room fireplace.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "ring/hearth",
+          "place": "Living Room",
+          "label": "Three game birds at dawn",
+          "locator": "Letter 7, pp. 46–47",
+          "note": "Waking from his anomalous window dream of fairy-ring dancers, Bax finds three dead game birds laid beside the living-room hearth.",
+          "refs": [4]
+        }
+      ]
+    },
+    {
+      "name": "Old Nick & the siege return",
+      "time": "Letters 17–20 & 41–42",
+      "refs": [9, 10, 13],
+      "stops": ["Vagrant’s Room", "Butler’s Pantry", "Front Porch", "Three-Car Garage"],
+      "note": "Evicted as a limping tramp from an upstairs room, Old Nick returns as butler, furnishes Black House, helps re-lock Nicholas into the limousine trunk on siege night, and sheds his disguise as Zwart Black.",
+      "visits": [
+        {
+          "id": "nick/tramp",
+          "place": "Vagrant’s Room",
+          "label": "Evicting Nick & Toby",
+          "locator": "Letter 17, p. 118",
+          "note": "Bax finds a ragged limping tramp and small terrier camped upstairs and turns them out—only for Nick to walk back as butler.",
+          "refs": [9]
+        },
+        {
+          "id": "nick/butler",
+          "place": "Butler’s Pantry",
+          "label": "Master of the hidden stairs",
+          "locator": "Letters 18 & 20, pp. 122, 140",
+          "note": "Hired formally in Letter 20, Old Nick navigates Black House’s shifting passages and cellar effortlessly.",
+          "refs": [10]
+        },
+        {
+          "id": "nick/crutch",
+          "place": "Front Porch",
+          "label": "Gold-headed crutch unveiled",
+          "locator": "Letter 41, pp. 284–286",
+          "note": "Walking with his gold-headed crutch like a hiker’s staff, Zwart Black drops the butler mask before leaving for faerie with Martha.",
+          "refs": [13]
+        },
+        {
+          "id": "nick/garage",
+          "place": "Three-Car Garage",
+          "label": "Trunk shut with Doris’s phone",
+          "locator": "Letters 41–42, pp. 282, 290",
+          "note": "Armed with crucifix and garlic, Nick, George, Doris, and Orizia force Nicholas back into AQ1313’s trunk before Nicholas phones Bax.",
+          "refs": [13]
+        }
+      ]
     }
   ]
 }

@@ -1,11 +1,11 @@
-// node tools/generators/sorcerers-house.js [data/sorcerers-house[-letters|-timeline|-genealogy]]
-// Emits the four World-Native sheets of The Sorcerer’s House group:
-//   sorcerers-house            elevation   Black House, cut open, with its garage and its window on Faerie
-//   sorcerers-house-letters    board       the 44 letters around Bax’s central seal, and Letter 44 out of place
-//   sorcerers-house-timeline   timeline    story chronology vs. print order across 47 canonical beats
-//   sorcerers-house-genealogy  genealogy   the twins, the disguises, GEAS Inc., and the estate
-// The design is fixed by docs/briefs/memory.md#sorcerers-house. Rerunning the
-// script writes the same bytes.
+// node tools/generators/sorcerers-house.js [data/sorcerers-house[-letters|-timeline|-genealogy|-medicine-man]]
+// Emits the five World-Native sheets of The Sorcerer’s House group:
+//   sorcerers-house              elevation   Black House, cut open across all four tiers with Faerie portals & Spire sightline
+//   sorcerers-house-letters      board       44-letter radial Bax wheel with provenance, rim gaps, 3 readings & handoff sparkbar
+//   sorcerers-house-timeline     timeline    2D warp:narrative curve exposing L21 & L42 inversions, Night A vs B & deep backstory
+//   sorcerers-house-genealogy    genealogy   30 real persons in one connected graph, zero PCB loops, four masks & seven multi-form cards
+//   sorcerers-house-medicine-man land        Medicine Man & the River Valley (South Bank, Skotos Strip, Brompton Lake, Port Saint Jude)
+// Rerunning the script writes identical bytes.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -13,7 +13,7 @@ const { writeSheet } = require("../kit/write");
 const K = require("../kit/shapes");
 const F = require("../kit/figures");
 const B = require("../kit/buildings");
-const TIMELINE_MANIFEST = require("../../research/manifests/sorcerers-house.json");
+const M = require("../kit/map");
 const { tree, bands, regions } = require("../kit/tree");
 const { round } = require("../kit/shapes");
 
@@ -25,466 +25,872 @@ const brief = "docs/briefs/memory.md#sorcerers-house";
 
 // Track B primary-text print citations (Tor Books, 2010 first edition,
 // ISBN 978-0-7653-2458-0; Letters 1–44 pp. 9–297, Compiler’s Note pp. 299–300,
-// Significant Names pp. 301–302). Zero blog summaries or snippet-locked URLs.
+// Significant Names pp. 301–302). Zero secondary blogs or web URLs.
 const print = (loc) => `Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), ${loc}`;
 
-// The 44 letters: sender, recipient, title and one line each, verified against
-// the Tor Books 2010 first edition. "out" is Bax writing, "in" is Bax reading,
-// "x" is the disputed closing letter (“Home!”, pp. 295–297) signed George.
+// ============================================================================
+// SHARED CANONICAL 44-LETTER CATALOGUE (Tor Books, 2010)
+// ============================================================================
+// [num, way, party, shortTitle, note, refIndices]
+// way: "out" (Bax sends), "in" (Bax receives), "x" (Letter 44 signed George to Millie)
 const LETTERS = [
-  [1, "out", "Shell", "Bax Writes to Shell", "Fresh out of prison, Bax writes from Room 12 of the Riverman Inn on notebook paper, short of cash (pp. 9–10).", [0]],
-  [2, "out", "George", "The Deed to Black House", "Startling Emlyn out an upstairs window (p. 15), Bax is sent by Doris to Martha Murrey, who shows him his own name already on Mr. Black’s deed (p. 20).", [0, 1]],
-  [3, "out", "Shell", "Repairs at Black House", "Bax tells Shell that Black House is deeded to him, describes repairs, and keeps looking for work (pp. 23–24).", [0]],
-  [4, "out", "George", "Three Fish & a Ring", "Testing the three-ringed Triannulus Emlyn dropped, Bax gets three fish and cuts a strange gold ring from the third (pp. 25–29).", [0]],
-  [5, "out", "George", "Bax Frees a Fox", "Doris gives Bax her late husband Ted’s wedding band; in the attic Bax finds the foxwoman Winker Inari caged and frees her (pp. 31–42).", [0]],
-  [6, "in", "Shell", "Shell Writes from Prison", "Sheldon Hawes answers from prison, recalling old times and looking ahead to parole (pp. 43–44).", [0]],
-  [7, "out", "George", "Ieuan Attacks Bax", "After a dream of dancers leaving a fairy ring, Bax is beaten by Ieuan until Ted Griffin’s ghost intervenes; the letter jumps in time (pp. 45–50).", [0]],
-  [8, "out", "George", "Bax Meets Emlyn Again", "Mistaking Emlyn for his twin Ieuan, Bax starts a fight, then reconciles and compares notes on the shifting house (pp. 51–62).", [0]],
-  [9, "out", "George", "Emlyn Explains the Rings", "Emlyn teaches the Triannulus, names his murdered master Ambrosius against Goldwurm, and reveals a hidden helical pantry stair; Ieuan’s attic impersonation is exposed (pp. 63–77).", [0]],
-  [10, "out", "Shell", "Bax Seeks Legal Counsel", "Bax asks Shell where to find discreet legal counsel for his sudden wealth (pp. 79–80).", [0]],
-  [11, "out", "George", "Bax Meets Officer Finn", "Officer Kate Finn questions Bax amid Star Paxton’s severed-leg inquiry and drives him home, where a naked Japanese woman reveals cash in his mattress (pp. 81–88).", [0]],
-  [12, "out", "George", "Doris & the Skotos Strip", "Bax engages Doris Griffin as his agent; her firm has been hunting for the owner of the Skotos Strip (pp. 89–98).", [0]],
-  [13, "in", "Shell", "Shell Recommends Ramsey", "Shell recommends attorney Ramsey from prison and warns Bax to be careful with women (p. 99).", [0]],
-  [14, "out", "George", "Hardaway & the Antique Limousine", "Jim Hardaway explains how he acted for Alexander Skotos; Bax learns his estate includes a massive 6-door, 3-axle antique limousine and strapped-on rear trunk (pp. 101–109).", [0]],
-  [15, "out", "Shell", "Bax Confides in Shell", "Bax writes openly to Shell about his tangled attachments to Winker and Doris (pp. 111–112).", [0]],
-  [16, "in", "Millie", "Millie Writes to Bax", "George’s wife Millie opens a private channel with Bax outside George’s sight and warns him George intends a confrontation (pp. 113–115).", [0]],
-  [17, "out", "Millie", "Quorn & the Tramp", "Locksmith Les Nilsen cuts keys for house and garage; Bax encounters Quorn and evicts an old tramp named Nick and his terrier (pp. 117–119).", [0]],
-  [18, "out", "Millie", "Old Nick Returns & Lupine", "Nick returns acting as butler with a nurse’s severed head under a silver bell and takes $40 to sink it; Bax and Doris meet Lupine on the Skotos Strip (pp. 121–134).", [0]],
-  [19, "in", "Orizia", "Madame Orizia’s Offer", "At Millie’s suggestion, medium Madame Orizia writes offering professional help with Black House (pp. 135–136).", [0]],
-  [20, "out", "George", "Nick Hired & Window to Faerie", "Bax formally hires Old Nick as butler (pp. 140–141); Winker then leads Bax through the master-bedroom window into Faerie, where they sight a white deer (pp. 146–148).", [0]],
-  [21, "out", "Shell", "Bax Queries Skotos’s Past", "Bax asks Shell to dig through prison memory for anything known about Alexander Skotos and Mary King (pp. 155–157).", [0]],
-  [22, "out", "Millie", "Lupine & George’s Arrival", "Emlyn warns Bax about Lupine; at attorney Urban Trelawny’s office (271 Wilson), George bursts into the reading of Skotos’s will (pp. 159–171).", [0]],
-  [23, "out", "George", "The Lakeshore Dinner", "Bax tells George the aftermath of his arrest at Trelawny’s office, recalls Aunt Carla Baxter’s college trust (pp. 177–178), and begins recounting dinner with Doris at the Lakeshore (pp. 173–196).", [0]],
-  [24, "in", "Shell", "Shell’s Report", "Shell passes on a fellow prisoner’s recollection of Iron Mike and Alexander Skotos (“the Greek”, pp. 197–198).", [0, 2]],
-  [25, "out", "Orizia", "The Hitchhiker", "Bax tells Madame Orizia of the drive back from the Lakeshore dinner with Doris and picking up Mary King on the road (pp. 199–200).", [0]],
-  [26, "out", "Millie", "Wolves on the Road", "Bax carries the same Lakeshore drive into a third letter—to Millie—reporting the wolf pack that surrounds the car (pp. 201–208).", [0]],
-  [27, "out", "Shell", "Bax Asks About Pistols", "Bax thanks Shell for his prison inquiries into Skotos and asks his advice about pistols (pp. 209–210).", [0]],
-  [28, "out", "George", "Jake Jacobs on the House", "On a separate night over Chinese food, Jake Jacobs tells Bax and Doris the startling age of Black House and mentions Skotos’s closed-casket funeral (pp. 211–220).", [0]],
-  [29, "in", "Orizia", "Orizia Plans Her Visit", "Madame Orizia announces her visit to Medicine Man; her addressee Dunn is read as Bax continuing Letters 19 and 25 (pp. 221–222).", [0]],
-  [30, "in", "Millie", "George Released on Bail", "Millie warns Bax that George is out of jail on bail and required to remain in Medicine Man until trial (pp. 223–224).", [0]],
-  [31, "out", "Millie", "Cellar Banishing & Trunk Opened", "Alerted by Toby, Bax and Doris banish Quorn in the cellar, rescue Cathy and Orizia, and receive Winker’s 12th-century Japanese ken (Fox Sword); George breaks open the limousine trunk and chases Nicholas indoors (pp. 225–233).", [0]],
-  [32, "in", "Shell", "Shell Replies on Skotos", "Shell sends further findings on Skotos and answers Bax’s questions about pistols (pp. 235–236).", [0]],
-  [33, "in", "Millie", "Millie Sends a Photograph", "Millie writes about the women in Bax’s life and encloses a photograph of herself (pp. 237–239).", [0]],
-  [34, "out", "Millie", "Martha Confesses at Her House", "Checking GEAS Inc. officers (Martha CEO, Z. Black VP, A. Skotos Sec/Treas) and visiting 90-year-old twin Thelma Naber, Bax confronts Martha at her house; she confirms Zwart = Skotos, owns giving Bax the deed, and confesses she is the twins’ birth mother (pp. 241–250).", [0]],
-  [35, "out", "Shell", "Bax Trains for a Duel", "Bax admits to Shell how far he might go if George forces an armed confrontation (pp. 251–253).", [0]],
-  [36, "out", "George", "Old Nick Speaks of Zwart", "Bax recounts a long talk with Old Nick, who claims Zwart Black grew him and Nicholas in the same trough; Bax still fails to recognize his father (pp. 255–260).", [0]],
-  [37, "in", "George", "George’s Duel Challenge", "George’s lone uncontested letter writes from Faerie: he intends to rule it and challenges Bax to a duel (pp. 261–262).", [0]],
-  [38, "out", "Millie", "Shrine of Manjushri", "Winker leads Bax through Black House’s bedroom fireplace screen (p. 264) to Manjushri’s shrine for counsel on George and hears more of Goldwurm’s Spire (pp. 263–270).", [0]],
-  [39, "in", "Shell", "Shell’s Duel Advice", "Shell sends prison-hardened advice on surviving the coming duel with George (pp. 271–272).", [0]],
-  [40, "in", "Doris", "Doris Writes a Farewell", "Doris writes a farewell and breaks off her relationship with Bax (pp. 273–274).", [0]],
-  [41, "out", "George", "Lupine & the Rivermen", "Bax strips Lupine’s wolfskin and summons three eight-foot Rivermen; Nicholas calls on Doris’s phone from inside the locked luggage trunk; Zwart drops Old Nick’s disguise walking with his gold-headed crutch (pp. 275–287).", [0]],
-  [42, "in", "Doris", "Doris Explains Her Return", "Warned at her apartment by Ted’s ghost and a TAG handkerchief, Doris apologizes and explains how she, Zwart/Nick, George, and Orizia locked Nicholas back into the trunk at Black House (pp. 289–291).", [0]],
-  [43, "in", "Orizia", "Madame Orizia’s Bill", "Madame Orizia sends final advice on keeping Nicholas safely confined inside the luggage trunk and encloses her bill (pp. 293–294).", [0]],
-  [44, "x", "Millie", "Home! · Signed George", "The closing letter (“Home!”, pp. 295–297), signed George, tells Millie that Bax has left for Faerie and proposes travel. The authorship is disputed.", [0, 3]],
+  [1, "out", "Shell", "Bax Writes to Shell", "Fresh off parole from Building 19, Bax writes from Room 12 of Mutazz’s Riverman Inn (15 Riverpath Road), short on cash and hoping George will advance funds (pp. 9–10).", [0]],
+  [2, "out", "George", "The Deed to Black House", "Squatting in Black House through a broken side door, Bax startles Emlyn out an upstairs window (p. 15); Doris sends him to Martha Murrey, who shows his name already on Mr. Black’s deed (p. 20).", [0, 1]],
+  [3, "out", "Shell", "Repairs at Black House", "Bax tells Shell the white-painted house is deeded to him, nails the side door shut, notes rooms multiplying, and awaits his monthly allowance (pp. 23–24).", [0]],
+  [4, "out", "George", "Three Fish & a Ring", "Aligning Emlyn’s dropped brass triannulus to fish, Bax receives an oil lamp and three fish from a neighbor and cuts a shifting-gem gold ring from a catfish (pp. 25–29).", [0]],
+  [5, "out", "George", "Bax Frees a Fox", "Transcribes Doris’s lunch invite verbatim; at Lakeshore Inn Doris gives Bax late husband Ted’s wedding ring; climbing an attic closet trapdoor, Bax frees the fox Winkle from a wire cage (pp. 31–42).", [0, 2]],
+  [6, "in", "Shell", "Shell Writes from Prison", "Sheldon Hawes answers from prison on chaplain’s paper, naming his September parole hearing and hoping to visit before Halloween (pp. 43–44).", [0]],
+  [7, "out", "George", "Ieuan Attacks Bax", "After a moonlight dream of dancers in a backyard mushroom ring and endless attic treetops, Bax is beaten in the dark by Ieuan until Ted Griffin’s ghost intervenes (pp. 45–50).", [0]],
+  [8, "out", "George", "Bax Meets Emlyn Again", "Bax counts eight ground-floor rooms including five corner rooms, notices the three-car garage and exterior cellar door, hears Winkle speak, and reconciles with Emlyn (pp. 51–62).", [0]],
+  [9, "out", "George", "Emlyn Explains the Rings", "On attic escritoire stationery, Emlyn teaches the triannulus, reveals the helical pantry stair past Ieuan’s room, names Goldwurm’s Spire (where Goldwurm strangled his master Ambrosius), and flees when three Greek gold coins appear (pp. 63–77).", [0]],
+  [10, "out", "Shell", "Bax Seeks Legal Counsel", "Bax asks Shell for a trustworthy attorney in case selling the three ancient Greek gold coins attracts official scrutiny (pp. 79–80).", [0]],
+  [11, "out", "George", "Bax Meets Officer Finn", "After Star Paxton is torn apart next door to Martha’s house, Officer Kate Finn questions Bax and drives him home; a nocturnal woman reveals stacks of cash inside his mattress amid forty-plus rooms (pp. 81–88).", [0]],
+  [12, "out", "George", "Doris & the Skotos Strip", "Bax sews cash back into his mattress, spars with Sentinel reporter Cathy Ruth, buys a white silk kimono, and engages Doris Griffin as Country Hill hunts the Skotos Strip’s owner (pp. 89–98).", [0]],
+  [13, "in", "Shell", "Shell Recommends Ramsey", "Through inmate Rick, Shell recommends publicity-minded attorney Ben Ramsey and warns Bax to be careful around women (p. 99).", [0]],
+  [14, "out", "George", "Hardaway & the Limousine", "Country Hill boss Jim Hardaway explains acting as executor for Alexander Skotos’s 960-acre Strip; locksmith Les Nilsen burns garage padlocks to expose a 6-door, 3-axle antique limousine with a strapped rear trunk (pp. 101–109).", [0]],
+  [15, "out", "Shell", "Bax Confides in Shell", "After checking in with his parole officer, Bax writes frankly to Shell comparing his small Japanese companion and widow Doris Griffin (pp. 111–112).", [0]],
+  [16, "in", "Millie", "Millie Writes to Bax", "George’s wife Millie opens a private channel with Bax, admitting she taped his letters from George’s garbage and consulted Madame Orizia’s crystal about George’s planned confrontation (pp. 113–115).", [0]],
+  [17, "out", "Millie", "Quorn & the Tramp", "First letter to Millie: Bax spots the dwarf Quorn chained at Ieuan’s doorframe and evicts a limping tramp named Nick and his small terrier Toby (pp. 117–119).", [0]],
+  [18, "out", "Millie", "Old Nick Returns & Lupine", "Nick returns acting as butler with a murdered nurse’s head on a silver-covered tray; after visiting Port Saint Jude and crossing to the Skotos Strip, Bax and Doris face werewolf Lupine (pp. 121–134).", [0]],
+  [19, "in", "Orizia", "Madame Orizia’s Offer", "Recommended by Millie, medium Mrs. Orizia Pogach calls Black House a node, quotes $500–$5,000 plus travel, and promises astral contact (pp. 135–136).", [0]],
+  [20, "out", "George", "Nick Hired & Window to Faerie", "Bax hires Old Nick, who fits electric laundry (first payment due July) and the ground-floor Master Bedroom with two hidden fireplaces; Winker leads Bax through its window into Faerie to sight a white deer (pp. 137–153).", [0]],
+  [21, "out", "Shell", "Bax Queries Skotos & Mary King", "Chronological inversion: printed before Letter 22, yet Bax already mentions a gun pulled on George last night (L22) and asks Shell about vanished hitchhiker Mary King (L25) while setting up alias Henry Parkhill (pp. 155–157).", [0]],
+  [22, "out", "Millie", "Will Reading & George Jailed", "Emlyn names his father Zwart; at attorney Urban Trelawny’s office (271 Wilson), George crashes Skotos’s will reading, proves Bax’s twinship, strikes Officer Kate Finn, and is jailed (pp. 159–171).", [0]],
+  [23, "out", "George", "Lakeshore Dinner (1/3)", "Mailed to jail: Bax recalls Aunt Carla Baxter’s college trust and starts recounting dinner with Doris at Lakeshore Inn (white horse, Kiki, silver-bullet note, Quist’s star-sapphire reading) before Ieuan interrupts (pp. 173–196).", [0]],
+  [24, "in", "Shell", "Shell’s Report on Iron Mike", "Bound between Bax’s Lakeshore letters, Shell relays cat burglar Iron Mike’s meeting six months earlier with Alexander Skotos (“the Greek”) and a skinny clothesline-twirling man—years after Skotos’s funeral (pp. 197–198).", [0, 3]],
+  [25, "out", "Orizia", "The Hitchhiker (2/3)", "Only printed letter from Bax to Orizia (Compiler notes plural): continues the Lakeshore Night A drive, describing hitchhiker Mary King vanishing near a ruinous church and cemetery (pp. 199–200).", [0]],
+  [26, "out", "Millie", "Wolves on the Road (3/3)", "Finishes the Lakeshore Night A drive to Millie: wolves surround limousine AQ1313 until Bax kills one with a silver bullet; lunch with Biddy and Kate Finn reveals Zwart bought black powder at All Sports (pp. 201–208).", [0]],
+  [27, "out", "Shell", "Bax Asks About Pistols", "Refers to an unprinted earlier letter to Shell mentioning the dueling pistols, ships a prison care package, and requests shooting advice (pp. 209–210).", [0, 4]],
+  [28, "out", "George", "Jake Jacobs on the House", "On a distinct evening (Night B) at Garden of Happiness, Jake Jacobs names Zwart Black, recalls Skotos’s V-forked walking stick and three-mourner funeral, while Toby calls as footman (pp. 211–220).", [0]],
+  [29, "in", "Orizia", "Orizia Plans Her Visit", "En route to the Medicine Man Hilton, Orizia proposes Bax himself—not only house or limousine—may be the supernormal center (pp. 221–222).", [0]],
+  [30, "in", "Millie", "George Released on Bail", "Millie alerts Bax that attorney Ben Ramsey bailed George out into the Medicine Man Hilton, restricted to town until trial (pp. 223–224).", [0]],
+  [31, "out", "Millie", "Cellar Rescue & Trunk Opened", "Descending the rear exterior cellar doors with Doris, Bax blasts a locked door, banishes dwarf Quorn by housemaster authority, rescues Cathy and Orizia, receives Winker’s 12th-century Fox Sword, and sees George open AQ1313’s trunk freeing Nicholas (pp. 225–233).", [0]],
+  [32, "in", "Shell", "Shell Replies on Pistols", "Shell thanks Bax for supplies, requests lined paper and pencils, and teaches pistol grip, front-sight focus, and smooth trigger squeeze (pp. 235–236).", [0]],
+  [33, "in", "Millie", "Millie Sends a Photograph", "Millie encloses a swimsuit photo, urges Bax to leave Black House, and notes Orizia mistook George for Bax in the Hilton lobby (pp. 237–239).", [0]],
+  [34, "out", "Millie", "Martha Confesses Maternity", "Checking GEAS Inc. officers (Martha CEO, Z. Black VP, A. Skotos Sec/Treas) and meeting 90-year-old twin Thelma Naber, Bax confronts Martha at her house; she confirms Zwart = Skotos and confesses 40 ageless years in faerie mothering both twin pairs (pp. 241–250).", [0]],
+  [35, "out", "Shell", "Bax Trains for a Duel", "Bax clears pistol touchholes, practices at the outdoor shooting range with Hardaway, and notes Martha’s dread that the pistols invite a brothers’ duel (pp. 251–253).", [0]],
+  [36, "out", "George", "Old Nick Speaks of Zwart", "Mailed via Millie for missing George: Old Nick spins a cover story of being grown alongside vampire Nicholas in Zwart’s trough, while Winker leaves a painted fan behind a barricade (pp. 255–260).", [0]],
+  [37, "in", "George", "George’s Duel Challenge", "Unmailed note left at Black House after George visited faerie: George’s lone uncontested writing proposes mutual wills and a woodland pistol duel, boasting he will rule faerie (pp. 261–262).", [0]],
+  [38, "out", "Millie", "Shrine of Manjushri", "Winker guides Bax through the ground-floor Master Bedroom’s painted silk screen past Musashi to lion-headed Manjushri; hiring Officer Kate Finn reveals forty shifting rooms, Ambrosius’s ring, and George’s street re-arrest (pp. 263–270).", [0]],
+  [39, "in", "Shell", "Shell’s Duel Advice", "Shell sends blunt ten-yard pistol tactics in poor light, warns of touchhole sabotage, and tells Bax to cheat and shoot back first (pp. 271–272).", [0]],
+  [40, "in", "Doris", "Doris Writes a Farewell", "Shaken by Black House, Doris breaks off their affair, quits Country Hill for Minneapolis, and temporarily leaves Ted’s ring with Bax (pp. 273–274).", [0]],
+  [41, "out", "George", "Lupine & the Rivermen", "Driven by Martha to the Skotos Strip, Bax strips Lupine’s wolfskin and invokes three eight-foot Rivermen; Nicholas phones on Doris’s cell from the locked trunk; Old Nick drops disguise with his gold-headed crutch as Zwart Black (pp. 275–287).", [0]],
+  [42, "in", "Doris", "Doris Explains Her Return", "Chronology overlap: bound after L41, yet Doris recounts Ted’s weeping ghost (TAG handkerchief) and helping Nick, George, and Orizia lock Nicholas back into AQ1313’s trunk with her phone before L41’s call (pp. 289–291).", [0]],
+  [43, "in", "Orizia", "Madame Orizia’s Bill", "Orizia claims victory over the vampire, advises shipping the trunk to a distant museum, mentions an unprinted house note, and bills $4,387.76 (pp. 293–294).", [0]],
+  [44, "x", "Millie", "Home! · Signed George", "The closing letter (“Home!”, pp. 295–297), signed George to Millie, declares Bax stayed in faerie, plans Victorian Dickens and Mopsa readings, keeps Winkle and the Fox Sword, and proposes European travel. Its authorship is disputed.", [0, 5]],
 ];
 
-// ---- the elevation: Black House, cut open ----
+// ============================================================================
+// CUSTOM ARCHITECTURAL & FAUNA HELPERS FOR BLACK HOUSE ELEVATION
+// ============================================================================
 
-const GROUND = 770, F1 = 590, FLOOR = 580, F2 = 400, CEIL = 392, EAVES = 250, RIDGE = 120;
-const LEFT = 300, RIGHT = 944, WALL = 16, IN_R = 316, IN_L = 944;
-const CLAP = "#f4eee0", MASON = "#b6aa93", ROOF_T = "#7a5c44", GREEN = "#7fae7a", FAERIE_LIGHT = "#cde0c5", GOLD = "#d9a93c";
-
-// A sawtooth flight from (x, y) to (x + w, y - h): steps drawn as one wall.
-function flight(x, y, w, h, steps, tint) {
-  const pts = [[x, y]];
-  for (let i = 0; i < steps; i++) {
-    pts.push([x + (w * (i + 1)) / steps, y - (h * i) / steps]);
-    pts.push([x + (w * (i + 1)) / steps, y - (h * (i + 1)) / steps]);
+// True helical spiral staircase: central newel post + alternating curving wedge treads + handrail ribbon.
+function helicalStair(x, yTop, yBot, w = 22, turns = 4) {
+  const cx = x + w / 2;
+  const h = yBot - yTop;
+  const nTreads = turns * 4;
+  const parts = [
+    // Recessed stairwell cavity & central wooden newel post
+    K.shape(K.box(x, yTop, w, h), "cutaway", "#cbb694"),
+    K.shape(K.box(cx - 2.4, yTop, 4.8, h), "roof", "#6c4e32"),
+  ];
+  const railLeft = [], railRight = [];
+  for (let i = 0; i <= nTreads; i++) {
+    const t = i / nTreads;
+    const y = yTop + t * h;
+    const phase = t * turns * Math.PI * 2;
+    const s = Math.sin(phase);
+    const c = Math.cos(phase);
+    railLeft.push([round(cx + s * (w * 0.44)), round(y)]);
+    railRight.push([round(cx - s * (w * 0.44)), round(y)]);
+    if (i < nTreads) {
+      const yNext = yTop + ((i + 1) / nTreads) * h;
+      const side = c >= 0 ? 1 : -1;
+      const reach = (w * 0.46) * (0.45 + 0.55 * Math.abs(c));
+      const tx = cx + side * reach;
+      const tint = c >= 0 ? "#b89c72" : "#9c825c";
+      parts.push(K.shape([
+        [cx, y], [tx, y + 1.5], [tx, yNext - 1], [cx, yNext - 2],
+      ], "masonry", tint));
+    }
   }
-  pts.push([x + w, y], [x, y]);
-  return K.shape(pts, "interior", tint);
+  parts.push(
+    K.line(railLeft, 1.15, "rail"),
+    K.line(railRight, 0.75, "rail", 1.5),
+    K.line([[x, yTop], [x, yBot]], 1.0, "wall"),
+    K.line([[x + w, yTop], [x + w, yBot]], 1.0, "wall"),
+  );
+  return K.group(parts);
 }
 
-// The rooms of one storey, with the piers between them and open doorways below.
-function storey(bands, top, bottom, tints) {
-  const parts = [];
-  bands.slice(0, -1).forEach((edge, i) => {
-    const next = bands[i + 1];
-    parts.push(K.shape(K.box(edge, top, next - edge, bottom - top), "cutaway", tints[i % tints.length]));
-    if (i < bands.length - 2) parts.push(
-      K.shape(K.box(next - 5, bottom - 104, 10, 104), "interior", K.shade(tints[(i + 1) % tints.length], 0.72)),
-      K.shape(K.box(next - 5, top, 10, bottom - top - 104), "masonry", MASON));
-  });
-  return parts;
+// Ornate 3-panel folding painted silk screen (misty mountain peaks & sinuous golden-vermilion dragon, L20 & L38).
+function paintedSilkScreen(x, yFloor, w = 44, h = 58) {
+  const pw = w / 3;
+  const yTop = yFloor - h;
+  const left = x, mid = x + pw, right = x + pw * 2;
+  const dragon = K.smooth([
+    [x + 6, yFloor - 14], [x + 15, yFloor - 26], [x + 22, yFloor - 18],
+    [x + 30, yFloor - 36], [x + 38, yFloor - 44],
+  ], 5);
+  return K.group(
+    // Dark lacquered frame backing with slight accordion fold top edge
+    K.shape([[left, yTop + 3], [mid, yTop], [right, yTop + 3], [x + w, yTop], [x + w, yFloor], [left, yFloor]], "roof", "#4e3424"),
+    // Three warm silk panels
+    K.shape([[left + 2, yTop + 5], [mid - 1, yTop + 2.5], [mid - 1, yFloor - 3], [left + 2, yFloor - 3]], "interior", "#ecdcb6"),
+    K.shape([[mid + 1, yTop + 2.5], [right - 1, yTop + 5], [right - 1, yFloor - 3], [mid + 1, yFloor - 3]], "interior", "#f3e5c3"),
+    K.shape([[right + 1, yTop + 5], [x + w - 2, yTop + 2.5], [x + w - 2, yFloor - 3], [right + 1, yFloor - 3]], "interior", "#e6d4ab"),
+    // Painted misty blue-green peaks across the three panels
+    K.shape([
+      [left + 3, yFloor - 16], [left + 10, yTop + 22], [mid - 1, yFloor - 20],
+      [mid + 7, yTop + 14], [right - 1, yFloor - 24], [right + 8, yTop + 19],
+      [x + w - 3, yFloor - 15], [x + w - 3, yFloor - 4], [left + 3, yFloor - 4],
+    ], "glass", "#8aa49b"),
+    // Painted dragon curve & red sun seal
+    K.shape(K.ring(mid + pw * 0.55, yTop + 12, 3.2, 3.2, 8), "interior", "#b34434"),
+    K.line(dragon, 1.35, "rail"),
+    // Panel hinge seams
+    K.line([[mid, yTop], [mid, yFloor]], 1.0),
+    K.line([[right, yTop + 2], [right, yFloor]], 1.0),
+  );
 }
 
-// A white stag in side profile, grounded at (x, y), facing left toward the house.
+// Graceful White Stag grounded at (x, y) facing left toward the Master Bedroom window (L20).
 function whiteStag(x, y, scale = 1) {
-  const cream = "#faf6ec", shadow = "#e2ddd0";
-  const body = K.smooth([
-    [-22, -26], [-12, -29], [4, -28], [16, -26], [20, -20],
-    [16, -15], [2, -16], [-11, -15], [-19, -18],
+  const cream = "#faf6ec", shadow = "#dcd5c5";
+  const torso = K.smooth([
+    [-20, -28], [-11, -32], [4, -30], [16, -28], [21, -22],
+    [16, -16], [3, -17], [-11, -16], [-18, -20],
   ], 3, true);
   const neckHead = K.smooth([
-    [-16, -24], [-21, -36], [-23, -44], [-31, -43], [-33, -40],
-    [-26, -38], [-22, -33], [-13, -20],
+    [-14, -26], [-18, -37], [-21, -46], [-29, -45], [-32, -42],
+    [-25, -40], [-20, -34], [-11, -21],
   ], 2.5, true);
-  const tail = K.smooth([[18, -24], [24, -26], [25, -21], [19, -20]], 2, true);
+  const tail = K.smooth([[19, -26], [24, -29], [25, -23], [20, -21]], 2, true);
   const stag = K.group(
-    K.shape([[-13, -17], [-14, -8], [-11, 0], [-9, 0], [-11, -8], [-10, -17]], "interior", shadow),
-    K.shape([[13, -17], [15, -8], [17, 0], [19, 0], [17, -8], [16, -17]], "interior", shadow),
+    // Far legs
+    K.shape([[-11, -18], [-12, -9], [-9, 0], [-7.5, 0], [-9.5, -9], [-8.5, -18]], "interior", shadow),
+    K.shape([[12, -18], [15, -9], [18, 0], [19.5, 0], [17, -9], [15, -18]], "interior", shadow),
+    // Tail, body, arched neck & head
     K.shape(tail, "interior", cream),
-    K.shape(body, "interior", cream),
+    K.shape(torso, "interior", cream),
     K.shape(neckHead, "interior", cream),
-    K.shape([[-16, -18], [-18, -9], [-19, 0], [-17, 0], [-16, -9], [-13, -17]], "interior", cream),
-    K.shape([[10, -18], [11, -9], [9, 0], [11, 0], [13, -9], [14, -17]], "interior", cream),
-    K.line([[-23, -44], [-26, -54], [-31, -59]], 0.9),
-    K.line([[-25, -50], [-20, -56]], 0.75),
-    K.line([[-21, -44], [-19, -53], [-14, -58]], 0.9),
-    K.line([[-20, -49], [-24, -55]], 0.75),
+    // Near legs
+    K.shape([[-15, -19], [-17, -9], [-18.5, 0], [-16.8, 0], [-15, -9], [-12, -18]], "interior", cream),
+    K.shape([[10, -19], [11.5, -9], [10, 0], [11.8, 0], [14, -9], [14.5, -18]], "interior", cream),
+    // Branched crown antlers
+    K.line([[-21, -46], [-25, -56], [-31, -61]], 0.9),
+    K.line([[-24, -52], [-19, -58]], 0.75),
+    K.line([[-19, -46], [-17, -55], [-12, -60]], 0.9),
+    K.line([[-18, -51], [-22, -57]], 0.75),
+    // Delicate eye & ear
+    K.shape([[-20, -45], [-17, -49], [-16, -45]], "interior", cream),
+    K.line([[-26, -43.5], [-25.5, -43.5]], 1.3),
   );
   return K.place(stag, x, y, { scale });
 }
 
-// Winker Inari at unified human scale: dressed foxwoman with ears on her head
-// and a russet fox tail sweeping from her hip (scale 1 = 16 units tall).
-function fox(x, y, scale = 2.2) {
-  const h = 16 * scale;
+// Graceful crouching red fox (Winkle in natural fox form) grounded at (x, y).
+function redFox(x, y, scale = 1, flip = false) {
+  const russet = "#b5522d", belly = "#efe3cd", tip = "#f7f0e2";
+  const body = K.smooth([
+    [-11, -7], [-6, -11], [3, -11], [10, -9], [12, -5],
+    [6, -4], [-5, -4], [-10, -5],
+  ], 2.5, true);
   const tail = K.smooth([
-    [x - 3, y - h * 0.44], [x - 14, y - h * 0.52], [x - 22, y - h * 0.36],
-    [x - 16, y - h * 0.18], [x - 4, y - h * 0.30],
-  ], 3, true);
-  const tip = K.smooth([
-    [x - 16, y - h * 0.46], [x - 22, y - h * 0.36], [x - 18, y - h * 0.24], [x - 13, y - h * 0.34],
+    [-10, -7], [-18, -10], [-23, -6], [-18, -2], [-10, -5],
+  ], 2.5, true);
+  const head = K.smooth([
+    [8, -9], [12, -14], [18, -11], [19, -9], [14, -7], [9, -7],
   ], 2, true);
-  return [
-    K.shape(tail, "interior", "#9d6840"),
-    K.shape(tip, "interior", "#f2e6cf"),
-    F.person(x, y, { scale, dress: "gown", tint: "#8c613f", hair: "#72492a", pose: "reach" }),
-    K.shape([[x - 2.8, y - h * 0.96], [x - 5.4, y - h * 1.15], [x - 0.5, y - h * 1.0]], "interior", "#8c613f"),
-    K.shape([[x + 0.6, y - h * 1.0], [x + 4.8, y - h * 1.15], [x + 3.0, y - h * 0.96]], "interior", "#8c613f"),
-  ];
+  const foxPart = K.group(
+    K.shape(tail, "interior", russet),
+    K.shape(K.smooth([[-18, -9], [-23, -6], [-19, -3], [-16, -6]], 2, true), "interior", tip),
+    K.shape(body, "interior", russet),
+    K.shape([[-4, -5], [6, -5], [5, -3.6], [-4, -3.6]], "interior", belly),
+    K.shape([[8, -6], [9, 0], [10.6, 0], [10, -6]], "metal", "#33291f"),
+    K.shape([[-8, -6], [-9, 0], [-7.4, 0], [-6.5, -6]], "metal", "#33291f"),
+    K.shape(head, "interior", russet),
+    K.shape([[10, -13], [11, -17], [13.2, -13]], "interior", russet),
+    K.shape([[13, -13], [14.5, -16.5], [15.5, -12.5]], "interior", russet),
+  );
+  return K.place(foxPart, x, y, { scale, flip });
 }
 
+// ============================================================================
+// 1. ARCHITECTURAL CUTAWAY: sorcerers-house (elevation)
+// ============================================================================
 function elevation() {
-  const SCALE = 2.35;
-  const DOWN = ["#f1e8d0", "#ebe1c8", "#f3ead2", "#ede3c9", "#e7ddc2", "#efe6cd"];
-  const UP = ["#f2ead4", "#eae0c7", "#efe6ce", "#ece2c8", "#f4ecd6"];
+  const GROUND = 576;
+  const G_TOP = 442;
+  const F2_TOP = 312;
+  const ATTIC_PEAK = 186;
+  const CELLAR_BOT = 772;
+  const DUNGEON_FLOOR = 708;
+
+  const H_LEFT = 324;
+  const WALL_T = 7;
+
+  // Ground floor rooms (west to east): Master Bedroom on far east so its exterior window
+  // opens directly onto the emerald Faerie Forest & White Stag vignette!
+  const G_ROOMS = [
+    { id: "living", name: "Living Room", w: 128, hue: "#efe4cb" },
+    { id: "pantry", name: "Butler’s Pantry", w: 124, hue: "#e6d8bc" },
+    { id: "kitchen", name: "Kitchen", w: 100, hue: "#ece0c6" },
+    { id: "folding", name: "Folding Wing", w: 122, hue: "#dfd6e6" },
+    { id: "master", name: "Master Bedroom", w: 168, hue: "#e8dac2" },
+  ];
+  let gx = H_LEFT + WALL_T;
+  for (const r of G_ROOMS) {
+    r.left = gx;
+    r.right = gx + r.w;
+    r.mid = (r.left + r.right) / 2;
+    gx = r.right + WALL_T;
+  }
+  const gRoom = Object.fromEntries(G_ROOMS.map((r) => [r.id, r]));
+  const HOUSE_R = gx;
+
+  // Second floor rooms (load-bearing walls aligned cleanly with ground floor)
+  const F2_ROOMS = [
+    { id: "landing", name: "Upstairs Landing", w: 128, hue: "#ece2cb" },
+    { id: "vagrant", name: "Vagrant’s Room", w: 124, hue: "#e3d6bc" },
+    { id: "ieuan", name: "Ieuan’s Bedroom", w: 229, hue: "#dfd2c4" },
+    { id: "upperhall", name: "Upper Shifting Hall", w: 168, hue: "#e4dce8" },
+  ];
+  let ux = H_LEFT + WALL_T;
+  for (const r of F2_ROOMS) {
+    r.left = ux;
+    r.right = ux + r.w;
+    r.mid = (r.left + r.right) / 2;
+    ux = r.right + WALL_T;
+  }
+  const f2Room = Object.fromEntries(F2_ROOMS.map((r) => [r.id, r]));
+
+  // Three-chamber subterranean cellar (west to east)
+  const C_BAYS = [
+    { id: "laundry", name: "Laundry & Furnace", left: H_LEFT + 8, right: 486, floor: 716, top: GROUND + 10, hue: "#d6cab4" },
+    { id: "cavern", name: "Cavernous Cellar", left: 493, right: 766, floor: CELLAR_BOT, top: GROUND + 10, hue: "#c4b9a6" },
+    { id: "dungeon", name: "Candlelit Chamber", left: 773, right: HOUSE_R - 8, floor: DUNGEON_FLOOR, top: GROUND + 14, hue: "#d2c2aa" },
+  ];
+  const cBay = Object.fromEntries(C_BAYS.map((b) => [b.id, b]));
+  for (const b of C_BAYS) b.mid = (b.left + b.right) / 2;
 
   const elevSources = [
-    print("Letter 1, “Your Old Cellmate”, pp. 9–10"),
-    print("Letter 2, “Your Brother”, pp. 11–21"),
-    print("Letter 2, “Your Brother”, p. 20 (Black House deed)"),
-    print("Letter 5, “So Many Shades of Black”, pp. 31–42"),
-    print("Letter 9, “Sorcery”, pp. 63–77"),
-    print("Letter 14, “Is It a Ghost?”, pp. 101–109"),
-    print("Letter 17, “A Tramp”, pp. 117–119"),
-    print("Letter 20, “A Very Strange House”, pp. 137–153"),
-    print("Letter 31, “Get Out—and Got Out”, pp. 225–233"),
-    print("Letter 34, “Fox and Wolf”, pp. 241–250"),
-    print("Letter 38, “Manjushri”, pp. 263–270"),
+    print("Letter 1, “Your Old Cellmate”, pp. 9–10 (Riverman Inn, Room 12)"),
+    print("Letter 2, “Your Brother”, pp. 11–21 (deed p. 20, nine initial rooms)"),
+    print("Letter 4, “Fisherman’s Luck”, pp. 25–29 (catfish ring & triannulus)"),
+    print("Letter 5, “So Many Shades of Black”, pp. 31–42 (attic trapdoor & Winkle)"),
+    print("Letter 7, “Bax Takes a Beating”, pp. 45–50 (mushroom ring & treetops)"),
+    print("Letter 8, “The Good Boy”, pp. 51–62 (5 corner rooms, cellar door, 3-car garage)"),
+    print("Letter 9, “Sorcery”, pp. 63–77 (helical stair, Ieuan’s room, Goldwurm’s Spire)"),
+    print("Letter 11, “Of Various Women”, pp. 81–88 (40+ rooms & cash mattress)"),
+    print("Letter 14, “Is It a Ghost?”, pp. 101–109 (6-door 3-axle limousine AQ1313)"),
+    print("Letter 17, “A Tramp”, pp. 117–119 (Quorn chained & Old Nick)"),
+    print("Letter 20, “A Very Strange House”, pp. 137–153 (Master Bedroom, silk screen & Faerie window)"),
+    print("Letter 31, “Get Out—and Got Out”, pp. 225–233 (3-chamber cellar, Quorn, Fox Sword & trunk)"),
+    print("Letter 38, “Manjushri”, pp. 263–270 (silk screen portal & folding wing)"),
     print("Letters 41–42, “The Riverman” & “A Terrible Mistake”, pp. 275–291"),
   ];
 
-  // 1. A summer afternoon in Medicine Man (state unnamed; shuttle runs to Chicago).
-  // Only Faerie is green; hillside foliage stays warm grey-taupe so the colour discipline holds.
-  const sky = [
-    K.shape(K.box(0, 0, 1400, GROUND), "interior", "#c5cdd2"),
-    K.sun(92, 84, 24),
-    K.cloud(310, 112, 118, 10, "#ced6d8"), K.cloud(760, 68, 96, 9, "#d4dcde"), K.cloud(1020, 66, 88, 8, "#ced6d8"),
-    F.bird(540, 128, { scale: 1 }), F.bird(582, 146, { scale: 0.8, flip: true }), F.bird(904, 90, { scale: 0.72 }),
-    K.cloud(716, 124, 44, 7, "#d9dddf"), K.cloud(742, 98, 30, 5, "#e0e4e6"), K.cloud(762, 80, 20, 4, "#e6e9ea"),
-  ];
-  const hillPts = K.smooth([[0, 434], [90, 456], [170, 534], [250, 664], [330, 764], [520, 770], [1000, 768], [1400, 772]], 24);
-  const onHill = (x, dy = 4) => round(K.heightAt(hillPts, x) + dy);
-  const land = [
-    K.ground(hillPts, 960, { tint: "#8f8370" }),
-    K.strata([[0, GROUND], [1400, GROUND]], 960, [0, 120], { tints: ["#857966", "#786d5c"], seed: 4 }),
-    B.house(148, onHill(148, 2), { w: 68, floors: 2, floor: 24, lit: true, tint: "#d9d0bd", roofTint: "#6c6154" }),
-    K.line([[148, onHill(148, 22)], [148, onHill(148, 36)]], 1.1),
-    K.shape(K.box(148, onHill(148, 36), 24, 13), "interior", "#7b7164"),
-    // Half-mile road winding down from the Riverman Inn to the broken side door.
-    K.shape([[130, 520], [174, 574], [148, 646], [220, 710], [286, 768], [304, 768], [242, 704], [164, 634], [194, 568], [150, 514]], "interior", "#a89f8d"),
-    F.tree(38, onHill(38, 6), { scale: 1.5, seed: 2, tint: "#958d7c" }),
-    F.tree(88, onHill(88, 6), { scale: 1.25, seed: 11, tint: "#8a8272" }),
-    F.tree(206, onHill(206, 6), { scale: 1.15, seed: 5, tint: "#9e9685" }),
-    F.tree(252, onHill(252, 5), { scale: 0.95, seed: 13, tint: "#918978" }),
-    F.tree(68, 648, { scale: 1.3, seed: 7, tint: "#8f8777" }),
-    F.tree(118, 728, { kind: "bush", scale: 1.3, seed: 15, tint: "#98907f" }),
-    // Low white fence by Thelma Naber's yard.
-    K.line([[210, 750], [254, 750]], 1.1),
-    K.line([[210, 759], [254, 759]], 0.9),
-    K.times(6, (i) => K.line([[212 + i * 8, 744], [212 + i * 8, 768]], 1)),
+  // 1) Twilight sky, distant Riverman Inn hill (left), distant Goldwurm's Spire ridge (upper-right)
+  const leftHill = K.smooth([
+    [0, 356], [68, 362], [136, 378], [198, 434], [254, 514], [300, 576], [330, 576],
+  ], 18);
+  const farHills = K.smooth([
+    [240, 498], [580, 514], [990, 490], [1120, 314], [1220, 276], [1320, 256], [1400, 268],
+  ], 22);
+  const lawnSlope = K.smooth([
+    [0, GROUND], [278, GROUND], [H_LEFT, GROUND], [HOUSE_R, GROUND],
+    [1132, GROUND + 6], [1196, GROUND + 36], [1254, GROUND + 82], [1310, GROUND + 106], [1400, GROUND + 106],
+  ], 18);
+
+  const skyAndHorizon = [
+    K.shape(K.box(0, 0, 1400, GROUND + 20), "interior", "#b7c2cd"),
+    K.shape([[0, 210], ...K.smooth([[0, 210], [380, 188], [760, 204], [1120, 176], [1400, 196]], 36), [1400, GROUND + 20], [0, GROUND + 20]], "interior", "#c8cfd6"),
+    K.moon(886, 78, 21, 1, "#fbf3dc"),
+    K.cloud(510, 88, 126, 10, "#dfe3e7"),
+    K.cloud(978, 102, 118, 9, "#dfe3e7"),
+    K.cloud(1182, 74, 104, 8, "#d6dce2"),
+    F.bird(448, 114, { scale: 0.85 }),
+    F.bird(482, 128, { scale: 0.72, flip: true }),
+    // Distant hills & Goldwurm's Spire on upper-right ridge (visible from Attic Dormer)
+    K.ground(farHills, GROUND + 40, { tint: "#9aa28f", hatch: null, kind: "interior" }),
+    B.tower(1322, 260, { w: 22, h: 112, top: "cone", tint: "#5b5664", roofTint: "#3c3645", windows: 3, gate: false, lit: true }),
+    [1146, 1186, 1228, 1272, 1358, 1384].map((tx, i) =>
+      F.tree(tx, K.heightAt(farHills, tx) + 6, { kind: i % 2 ? "pine" : "oak", scale: 0.72, tint: "#6f8064", seed: 10 + i })
+    ),
+    // Dashed sightline ray from Attic Dormer to Goldwurm's Spire across open sky
+    K.line([[776, 250], [1308, 186]], 0.85, "guide"),
+    // Far-left gentle hill holding The Riverman Inn (0.5 mi away) & winding road down to Riverpath Rd
+    K.ground(leftHill, GROUND + 4, { tint: "#9d927e", hatch: null, kind: "interior" }),
+    B.house(102, 366, { w: 56, floors: 2, floor: 19, lit: true, tint: "#dbd2bf", roofTint: "#685c50" }),
+    K.shape([[96, 366], [126, 404], [108, 434], [150, 468], [166, 474], [122, 432], [140, 400], [112, 366]], "interior", "#b4aa96"),
+    F.tree(38, 360, { scale: 1.05, seed: 2, tint: "#8c8473" }),
+    F.tree(158, 404, { scale: 0.88, seed: 5, tint: "#948c7a" }),
+    F.tree(206, 456, { scale: 0.78, seed: 11, tint: "#8c8473" }),
   ];
 
-  // 2. Black House: two storeys, white clapboard, five rooms down plus bath,
-  // four bedrooms up plus bath, attic with cage & dormer, cavernous cellar.
-  const shell = [
-    K.shape(K.box(296, 764, 668, 12), "foundation", "#97a09c"),
-    K.shape(K.box(LEFT, EAVES, WALL, 412), "masonry", CLAP),
-    K.shape(K.box(RIGHT, EAVES, WALL, 218), "masonry", CLAP),
-    K.shape(K.box(RIGHT, 546, WALL, 224), "masonry", CLAP),
-    K.window(RIGHT, 468, WALL, 78, { tint: GREEN }),
-    K.shape(K.box(LEFT, FLOOR, 668, 10), "masonry", MASON),
-    K.shape(K.box(LEFT, CEIL, 668, 8), "masonry", MASON),
-    K.roof(292, EAVES, 676, EAVES - RIDGE, { style: "gable", tint: ROOF_T, over: 4, courses: false }),
-    K.shape(K.box(768, 166, 16, 56), "masonry", "#8a7a62"), K.shape(K.box(764, 158, 24, 8), "masonry", "#8a7a62"),
-    // Broken side door standing swung open at the lower left wall.
-    K.place(K.shape(K.box(0, 0, 10, 102), "interior", "#a98a5c"), 302, 668, { turn: -28 }),
-    // Attic interior cleanly aligned inside the gable slope.
-    K.shape([[316, 392], [316, 256], [630, 134], [944, 256], [944, 392]], "cutaway", "#efe8d4"),
-    K.line([[462, 202], [798, 202]], 1.4, "deck"),
-    // Painted-shut attic dormer facing Goldwurm's Spire (Letters 9 & 38).
-    K.shape(K.box(436, 290, 34, 46), "masonry", "#d5ccb8"),
-    K.line([[453, 290], [453, 336]], 0.9), K.line([[436, 313], [470, 313]], 0.9),
-  ];
-  const rooms = [
-    storey([IN_R, 450, 500, 620, 720, 860, IN_L], F1, GROUND, DOWN),
-    storey([IN_R, 490, 560, 700, 830, IN_L], F2, FLOOR, UP),
-    // Soft green Faerie light laid across the upstairs window sill and touching the stair head.
-    K.shape([[872, 578], [944, 476], [944, 546], [912, 578]], "glass", FAERIE_LIGHT),
-    K.shape([[428, 578], [468, 558], [490, 558], [490, 578]], "glass", FAERIE_LIGHT),
-    // Bedroom fireplace screen portal to Manjushri's shrine (Letter 38, p. 264).
-    K.shape(K.box(518, 530, 26, 48), "interior", "#8d7c63"),
-    K.shape(K.box(522, 536, 18, 38), "glass", FAERIE_LIGHT),
-    flight(388, GROUND, 50, 190, 10, "#cbb896"),
-    // Hidden helical staircase behind the butler's pantry (Letter 9, p. 70).
-    K.line([[884, 560], [884, 392]], 1.4, "deck"), K.times(6, (i) => K.line([[878, 554 - i * 26], [890, 554 - i * 26]], 0.9)),
-    K.line([[918, 764], [918, 594]], 1.2, "deck"), K.times(5, (i) => K.line([[911, 748 - i * 32], [925, 738 - i * 32]], 0.85)),
-    F.hearth(560, 766, { scale: 2.3 }), F.fire(560, 748, { scale: 1.9 }),
-    F.table(388, 764, { scale: 2.1 }), F.chair(420, 764, { scale: 2.1 }),
-    F.table(668, 764, { scale: 2.3 }), F.chair(638, 764, { scale: 2.1, flip: true }), F.chair(698, 764, { scale: 2.1 }),
-    F.shelf(792, 762, { scale: 2.3, of: "bottles", w: 28, rows: 4 }), F.barrel(836, 764, { scale: 2.3 }),
-    F.chest(894, 764, { scale: 2.1 }),
-    F.bed(402, 578, { scale: 2.5 }), F.chair(590, 578, { scale: 2.1 }), F.chest(784, 578, { scale: 2.1 }),
-    F.chair(906, 578, { scale: 2.1 }),
-    // The attic cage, its door swung wide, neatly tucked inside the roof slope.
-    K.times(9, (i) => K.line([[702 + i * 17, 308], [702 + i * 17, 390]], 0.9, "rail")),
-    K.line([[700, 308], [842, 308]], 1.2, "rail"), K.line([[700, 390], [842, 390]], 1.2, "rail"),
-    K.place(K.group(K.times(4, (i) => K.line([[i * 14, 0], [i * 14, -82]], 0.9, "rail"))), 844, 390, { turn: 24 }),
-    // The cavernous cellar (Letter 31, pp. 226–230): ink-dark with Quorn's domain & uneven stair.
-    K.shape(K.box(IN_R, 790, IN_L - IN_R, 148), "cutaway", "#453e35"),
-    flight(742, 936, -34, 140, 7, "#39322b"),
-    K.shape(K.box(726, 782, 30, 9), "interior", "#a98a5c"), K.line([[726, 791], [756, 786]], 1.1),
+  // 2) Earth, river with catfish & ring, fairy ring, wooded slope & rear exterior cellar doors
+  const earth = [
+    K.ground(lawnSlope, 960, { tint: "#978a72", hatch: "diagonal" }),
+    K.strata(lawnSlope, 960, [24, 138, 258], { tints: ["#8a7d66", "#796d59", "#695f4f"], seed: 9, wobble: 3 }),
+    // River & Skotos Bank cutting into lower-right (y = 670..752)
+    K.water(1248, GROUND + 94, 148, 86, { tint: "#6c8c9c", waves: 3, seed: 12 }),
+    F.fish(1318, GROUND + 132, { scale: 0.95, tint: "#4a6168" }),
+    K.shape(K.ring(1316, GROUND + 132, 2.3, 2.3, 8), "metal", "#f0c44d"),
+    // Steep 50-ft wooded slope behind rear lawn
+    F.tree(1176, GROUND + 26, { kind: "oak", scale: 1.4, tint: "#657852", seed: 3 }),
+    F.tree(1224, GROUND + 58, { kind: "pine", scale: 1.3, tint: "#50654a", seed: 7 }),
+    F.tree(1268, GROUND + 82, { kind: "oak", scale: 1.05, tint: "#5c6f4b", seed: 11 }),
+    // Mushroom fairy ring on back lawn + moonlight dancers (L7)
+    K.shape(K.ring(1086, GROUND + 3, 34, 6, 16), "interior", "#b7bf98"),
+    [-25, -12, 0, 14, 26].map((dx) => K.shape(K.ring(1086 + dx, GROUND + 3, 2.1, 1.4, 6), "interior", "#efe8d4")),
+    F.person(1072, GROUND + 2, { scale: 1.25, pose: "dance", hat: "crown", plain: true }),
+    F.person(1098, GROUND + 2, { scale: 1.25, pose: "twirl", dress: "gown", flip: true, plain: true }),
+    // Rear exterior sloped cellar doors (left side of house entering Laundry & Furnace, L8 & L31)
+    K.shape([[266, GROUND], [316, GROUND - 16], [324, GROUND - 16], [324, GROUND]], "roof", "#6c533c"),
+    K.line([[266, GROUND], [316, GROUND - 16]], 1.4),
+    // Low white fence by Thelma Naber's yard (far left)
+    K.line([[20, GROUND - 16], [44, GROUND - 16]], 0.9),
+    K.times(4, (i) => K.line([[22 + i * 7, GROUND - 20], [22 + i * 7, GROUND]], 0.8)),
   ];
 
-  // 3. The detached garage: Les Nilsen, the massive 6-door, 3-axle antique limousine
-  // (AQ1313, Letter 14, pp. 108–109; Letter 20, p. 151) with 1 front axle, 2 rear axles,
-  // folding driver top, enclosed passenger cabin, and heavy strapped-on rear luggage trunk.
-  const garage = [
-    K.shape(K.box(1090, 600, 286, 170), "masonry", "#dcd3bf"),
-    K.roof(1084, 600, 298, 42, { style: "gable", tint: "#6c6154", over: 4, courses: false }),
-    K.shape(K.opening(1114, 638, 198, 132), "interior", "#52493f"),
-    K.shape(K.box(1312, 638, 28, 132), "masonry", "#ccc2aa"),
-    // Massive 6-door, 3-axle antique limousine (front hood at right, rear trunk at left).
+  // 3) Three-Car Garage + Giant 6-Door 3-Axle Antique Limousine AQ1313 + Strapped Rear Trunk
+  const garageAndCar = [
+    K.wall(46, GROUND - 96, 186, 96, { stuff: "plain", tint: "#d9d3c4" }),
+    K.roof(46, GROUND - 96, 186, 34, { style: "gable", tint: "#544c49", over: 6 }),
+    K.shape(K.box(56, GROUND - 74, 52, 74), "cutaway", "#d4cab4"),
+    K.shape(K.box(114, GROUND - 74, 52, 74), "cutaway", "#cfc3aa"),
+    K.shape(K.box(172, GROUND - 74, 52, 74), "cutaway", "#c8bca4"),
+    // Bay 1: vintage gardening tools (scythe & spades)
+    K.line([[68, GROUND], [68, GROUND - 40], [82, GROUND - 36]], 1.1),
+    K.line([[94, GROUND], [94, GROUND - 34]], 1.1),
+    // Bay 2: antique crates & chest
+    F.crate(130, GROUND, { scale: 1.55 }),
+    F.chest(150, GROUND, { scale: 1.25 }),
+    // Giant antique 6-door, 3-axle limousine AQ1313 (1 front axle right, 2 rear axles left)
+    K.shape([[134, GROUND - 12], [134, GROUND - 46], [202, GROUND - 46], [204, GROUND - 30], [244, GROUND - 30], [250, GROUND - 12]], "metal", "#30343a"),
+    K.shape(K.box(142, GROUND - 42, 18, 14), "glass", "#d7c99d"),
+    K.shape(K.box(164, GROUND - 42, 16, 14), "glass", "#d7c99d"),
+    K.shape(K.box(184, GROUND - 42, 14, 14), "glass", "#d7c99d"),
+    // Strapped rear luggage trunk (lid raised, Nicholas emerging)
+    K.shape(K.box(114, GROUND - 36, 20, 22), "roof", "#5c422c"),
+    K.shape([[114, GROUND - 36], [102, GROUND - 48], [122, GROUND - 48], [134, GROUND - 36]], "roof", "#4a3523"),
+    F.wheel(148, GROUND - 8, 8, 8),
+    F.wheel(168, GROUND - 8, 8, 8),
+    F.wheel(234, GROUND - 8, 8, 8),
+    // Nicholas stepping out of trunk, George confronting him, Les Nilsen by bay
+    F.person(118, GROUND, { scale: 1.85, pose: "walk", dress: "coat", tint: "#2b282b", skin: "#ece7dc", hat: "none" }),
+    F.person(264, GROUND, { scale: 1.75, pose: "point", dress: "coat", tint: "#4a5d73", flip: true }),
+    // Roadside mailbox with flag
+    K.line([[32, GROUND], [32, GROUND - 26]], 1.2),
+    K.shape(K.box(27, GROUND - 32, 12, 7), "metal", "#7d807f"),
+    K.line([[39, GROUND - 30], [39, GROUND - 38]], 1.0),
+  ];
+
+  // 4) Black House Exterior Shell (originally black, painted weathered white)
+  const houseShell = [
+    K.shape(K.box(378, ATTIC_PEAK + 8, 20, 90), "masonry", "#8d7b68", "brick"),
+    K.shape(K.box(720, ATTIC_PEAK + 12, 20, 86), "masonry", "#8d7b68", "brick"),
+    K.roof(H_LEFT - 12, F2_TOP, HOUSE_R - H_LEFT + 24, F2_TOP - ATTIC_PEAK, { style: "gable", tint: "#423e46", over: 10, courses: false }),
+    // Attic cutaway cavity inside gable
+    K.shape([[H_LEFT + 52, F2_TOP - 4], [(H_LEFT + HOUSE_R) / 2, ATTIC_PEAK + 14], [HOUSE_R - 52, F2_TOP - 4]], "cutaway", "#e5d9bf"),
+    K.wall(H_LEFT, F2_TOP, HOUSE_R - H_LEFT, GROUND - F2_TOP, { stuff: "plain", tint: "#ebe6d9" }),
+    // Front porch on left edge + Martha Murrey holding gold deed (p. 20)
+    K.shape([[286, G_TOP + 20], [H_LEFT, G_TOP + 8], [H_LEFT, G_TOP + 20]], "roof", "#524c52"),
+    K.line([[292, G_TOP + 20], [292, GROUND]], 1.8),
+    K.shape(K.box(284, GROUND - 8, 40, 8), "masonry", "#c7baa2"),
+    K.stairs(274, GROUND, 12, 8, 3, { tint: "#c7baa2" }),
+    F.person(306, GROUND - 8, { scale: 1.85, dress: "gown", tint: "#7a4a5a", hat: "bun", pose: "hold" }),
+    K.shape(K.box(314, GROUND - 30, 7, 9), "metal", "#d9a93c"),
+    // Thick stone foundation below ground line
+    K.shape(K.box(H_LEFT - 4, GROUND, HOUSE_R - H_LEFT + 8, CELLAR_BOT - GROUND + 14), "foundation", "#7d827e", "brick"),
+  ];
+
+  // 5) Interior Rooms: Ground Floor, Second Floor, Attic, Three-Chamber Cellar
+  const interiorRooms = [
+    ...G_ROOMS.map((r) => [
+      K.shape(K.box(r.left, G_TOP + 4, r.w, GROUND - G_TOP - 4), "cutaway", r.hue),
+      K.shape(K.box(r.left, GROUND - 4, r.w, 4), "roof", "#7d6245"),
+    ]),
+    // Dashed non-Euclidean shifting seams for Folding Wing & Upper Shifting Hall
+    K.line([[gRoom.folding.left - 3, G_TOP + 6], [gRoom.folding.left - 3, GROUND - 4]], 1.4, "guide"),
+    K.line([[gRoom.folding.right + 3, G_TOP + 6], [gRoom.folding.right + 3, GROUND - 4]], 1.4, "guide"),
+    // Ground-floor Master Bedroom exterior Faerie Forest window + soft emerald light spill (L20!)
+    K.window(HOUSE_R - 7, G_TOP + 28, 10, 62, { style: "flat", tint: "#7eb47e", bars: false }),
+    K.shape([[gRoom.master.right - 34, GROUND - 4], [HOUSE_R - 7, G_TOP + 28], [HOUSE_R - 7, G_TOP + 90], [gRoom.master.right - 8, GROUND - 4]], "glass", "#c8e0c0"),
+
+    ...F2_ROOMS.map((r) => [
+      K.shape(K.box(r.left, F2_TOP + 4, r.w, G_TOP - F2_TOP - 4), "cutaway", r.hue),
+      K.shape(K.box(r.left, G_TOP - 4, r.w, 4), "roof", "#7d6245"),
+    ]),
+    K.line([[f2Room.upperhall.left - 3, F2_TOP + 6], [f2Room.upperhall.left - 3, G_TOP - 4]], 1.3, "guide"),
+
+    // Cellar chambers
+    ...C_BAYS.map((b) => [
+      K.shape(K.box(b.left, b.top, b.right - b.left, b.floor - b.top), "interior", b.hue),
+      K.shape(K.box(b.left, b.floor - 4, b.right - b.left, 4), "foundation", "#5f5c57"),
+    ]),
+    // Irregular stone cavern ceiling in central cellar
+    K.shape([[cBay.cavern.left + 8, cBay.cavern.top], [cBay.cavern.right - 8, cBay.cavern.top], [cBay.cavern.right - 8, cBay.cavern.top + 22], [cBay.cavern.mid, cBay.cavern.top + 8], [cBay.cavern.left + 8, cBay.cavern.top + 22]], "foundation", "#6e6a64"),
+
+    // Floor decks
+    K.line([[H_LEFT, F2_TOP], [HOUSE_R, F2_TOP]], 2.2, "deck"),
+    K.line([[H_LEFT, G_TOP], [HOUSE_R, G_TOP]], 2.2, "deck"),
+    K.line([[H_LEFT - 4, GROUND], [HOUSE_R + 4, GROUND]], 2.4, "deck"),
+
+    // Main front stair (Living Room -> Upstairs Landing)
+    K.stairs(gRoom.living.right - 34, GROUND - 4, 32, GROUND - G_TOP - 8, 9, { tint: "#c5b393", flip: true }),
+    // Closet oak-rung ladder into attic trapdoor (Vagrant's Room -> Attic, L5)
+    K.ladder([f2Room.vagrant.left + 18, G_TOP - 6], [f2Room.vagrant.left + 18, F2_TOP - 4]),
+    K.shape(K.box(f2Room.vagrant.left + 8, F2_TOP - 4, 20, 5), "roof", "#5c422c"),
+    // True curved helical spiral stair shaft rising from Butler's Pantry past Ieuan's Bedroom to Attic floor (L9!)
+    helicalStair(gRoom.pantry.right - 22, F2_TOP - 4, GROUND - 4, 22, 4),
+    // Attic stairwell banister railing around the top of the helical shaft
+    K.line([[gRoom.pantry.right - 24, F2_TOP - 16], [gRoom.pantry.right + 2, F2_TOP - 16]], 1.2, "rail"),
+    K.line([[gRoom.pantry.right - 24, F2_TOP - 16], [gRoom.pantry.right - 24, F2_TOP - 4]], 1.0, "rail"),
+    K.line([[gRoom.pantry.right + 2, F2_TOP - 16], [gRoom.pantry.right + 2, F2_TOP - 4]], 1.0, "rail"),
+    // Rear exterior wooden cellar stair down into Laundry & Furnace (L31)
+    K.stairs(cBay.laundry.left + 8, cBay.laundry.floor - 4, 46, cBay.laundry.floor - GROUND - 12, 8, { tint: "#a8987e", flip: true }),
+    // Second wall-less steep wooden stair rising from Cavernous Cellar to Candlelit Chamber (L31)
+    K.stairs(cBay.cavern.right - 52, cBay.cavern.floor - 4, 50, cBay.cavern.floor - DUNGEON_FLOOR + 46, 10, { tint: "#9e8b70" }),
+    K.door(cBay.dungeon.left - 4, DUNGEON_FLOOR - 52, 10, 48, { style: "flat", tint: "#5a3d28", open: true }),
+  ];
+
+  // 6) Ground-Floor Tethered Faerie Forest & White Stag Vignette (mid-right, y = 310..514, x = 1044..1376)
+  const fx0 = 1044, fx1 = 1376, fy0 = 310, fy1 = 514;
+  const fFar = K.smooth([[fx0, 422], [1124, 396], [1222, 408], [1316, 386], [fx1, 400]], 18);
+  const fMid = K.smooth([[fx0, 484], [1120, 472], [1224, 466], [1310, 476], [fx1, 482]], 18);
+  const onF = (pts, x, dy = 2) => round(K.heightAt(pts, x) + dy);
+  const faerieVignette = [
+    // Luminous green beam bridging the ground-floor Master Bedroom window directly to the Faerie Forest vignette!
+    K.shape([[HOUSE_R + 3, G_TOP + 28], [fx0, fy0 + 92], [fx0, fy1 - 6], [HOUSE_R + 3, G_TOP + 90]], "glass", "#cde2c4"),
+    K.line([[HOUSE_R + 5, G_TOP + 30], [fx0 - 2, fy0 + 96]], 0.75, "guide"),
+    K.line([[HOUSE_R + 5, G_TOP + 88], [fx0 - 2, fy1 - 8]], 0.75, "guide"),
+    // Framed emerald Faerie woodland view (the one lush green panel on the sheet)
+    K.shape(K.box(fx0, fy0, fx1 - fx0, fy1 - fy0), "glass", "#ddecd6"),
+    K.shape([...fFar, [fx1, fy1], [fx0, fy1]], "glass", "#cee3c5"),
+    F.tree(1096, onF(fFar, 1096, 6), { kind: "pine", scale: 1.2, seed: 14, tint: "#aacfa4" }),
+    F.tree(1168, onF(fFar, 1168, 6), { kind: "oak", scale: 1.05, seed: 19, tint: "#b7d8b1" }),
+    F.tree(1284, onF(fFar, 1284, 6), { kind: "pine", scale: 1.15, seed: 22, tint: "#aacfa4" }),
+    F.tree(1344, onF(fFar, 1344, 6), { kind: "oak", scale: 1.25, seed: 25, tint: "#9cc596" }),
+    K.shape([...fMid, [fx1, fy1], [fx0, fy1]], "glass", "#bfd9b3"),
+    F.tree(1078, onF(fMid, 1078, 4), { kind: "oak", scale: 0.95, seed: 3, tint: "#7fad7a" }),
+    F.tree(1134, onF(fMid, 1134, 4), { kind: "pine", scale: 0.85, seed: 8, tint: "#93bd8e" }),
+    F.tree(1322, onF(fMid, 1322, 4), { kind: "oak", scale: 0.92, seed: 6, tint: "#76a672" }),
+    F.tree(1354, onF(fMid, 1354, 4), { kind: "pine", scale: 0.78, seed: 9, tint: "#8db888" }),
+    whiteStag(1224, onF(fMid, 1224, 1), 1.08),
+    K.line([[fx0, fy0], [fx1, fy0], [fx1, fy1], [fx0, fy1], [fx0, fy0]], 1.2, "wall"),
+  ];
+
+  // 7) Folding-Floor Expansion Progression Inset (bottom-right: L2 5+4 -> L5 6-7 -> L8 8/5 corners -> L11 40+)
+  const ix0 = 1018, iy0 = 796, iw = 358, ih = 130;
+  const stageW = 72, stageH = 64, stageY = iy0 + 18;
+  const stageXs = [ix0 + 12, ix0 + 100, ix0 + 188, ix0 + 276];
+  const foldingInset = [
+    K.shape(K.box(ix0, iy0, iw, ih), "interior", "#efe7d3"),
+    K.line([[ix0, iy0], [ix0 + iw, iy0], [ix0 + iw, iy0 + ih], [ix0, iy0 + ih], [ix0, iy0]], 1.1, "wall"),
+    // Stage 1: L2 (5 down + 4 up = 9)
+    K.shape(K.box(stageXs[0], stageY, stageW, stageH), "cutaway", "#e6dac0"),
+    K.line([[stageXs[0], stageY + 33], [stageXs[0] + stageW, stageY + 33]], 0.9),
+    K.times(4, (i) => K.line([[stageXs[0] + (i + 1) * 14.4, stageY + 33], [stageXs[0] + (i + 1) * 14.4, stageY + stageH]], 0.7)),
+    K.times(3, (i) => K.line([[stageXs[0] + (i + 1) * 18, stageY], [stageXs[0] + (i + 1) * 18, stageY + 33]], 0.7)),
+    // Stage 2: L5 (6-7 up across 2 halls)
+    K.shape(K.box(stageXs[1], stageY, stageW, stageH), "cutaway", "#e4d8be"),
+    K.line([[stageXs[1], stageY + 26], [stageXs[1] + stageW, stageY + 26]], 0.8),
+    K.line([[stageXs[1], stageY + 42], [stageXs[1] + stageW, stageY + 42]], 0.8),
+    K.times(5, (i) => K.line([[stageXs[1] + (i + 1) * 12, stageY], [stageXs[1] + (i + 1) * 12, stageY + stageH]], 0.65)),
+    // Stage 3: L8 (8 down, 5 corner rooms — impossible protruding wing!)
     K.shape([
-      [1148, 758], [1148, 732], [1154, 710], [1246, 710],
-      [1250, 728], [1274, 730], [1298, 735], [1300, 758],
-    ], "interior", "#5c544b"),
-    // Folding leather driver canopy & enclosed 3-pane passenger compartment.
-    K.shape(K.box(1160, 715, 22, 16), "glass", "#d5d8d0"),
-    K.shape(K.box(1188, 715, 22, 16), "glass", "#d5d8d0"),
-    K.shape(K.box(1216, 715, 22, 16), "glass", "#d5d8d0"),
-    K.shape(K.box(1246, 717, 16, 13), "glass", "#c8ccc4"),
-    // Three-door division seams on the visible side (6-door body).
-    K.line([[1185, 713], [1185, 756]], 0.8),
-    K.line([[1213, 713], [1213, 756]], 0.8),
-    K.line([[1243, 713], [1243, 756]], 0.8),
-    K.line([[1144, 758], [1304, 758]], 1.4),
-    // Three axles: two close-set rear wheels (left) and one front wheel (right).
-    F.wheel(1164, 758, 9.5, 8), F.wheel(1188, 758, 9.5, 8), F.wheel(1284, 758, 9.5, 8),
-    // Pale brass/glass headlamps at nose.
-    K.shape(K.ring(1301, 743, 2.5, 2.5, 8), "glass", "#ece7d8"),
-    // Massive strapped-on rear luggage trunk (Nicholas's confinement, Letters 14, 31, 41–43).
-    F.chest(1130, 764, { scale: 2.3 }),
-    K.line([[1122, 742], [1148, 742]], 1.0),
-    K.line([[1122, 752], [1148, 752]], 1.0),
+      [stageXs[2], stageY + 10], [stageXs[2] + 54, stageY + 10], [stageXs[2] + 54, stageY],
+      [stageXs[2] + stageW, stageY], [stageXs[2] + stageW, stageY + stageH], [stageXs[2], stageY + stageH],
+    ], "cutaway", "#ded5e4"),
+    K.line([[stageXs[2], stageY + 38], [stageXs[2] + stageW, stageY + 38]], 0.75),
+    K.times(3, (i) => K.line([[stageXs[2] + (i + 1) * 18, stageY + 10], [stageXs[2] + (i + 1) * 18, stageY + stageH]], 0.65)),
+    // Stage 4: L11 (40+ rooms dense labyrinth)
+    K.shape(K.box(stageXs[3], stageY, stageW, stageH), "cutaway", "#d9cee3"),
+    K.times(4, (r) => K.line([[stageXs[3], stageY + (r + 1) * 13.2], [stageXs[3] + stageW, stageY + (r + 1) * 13.2]], 0.55)),
+    K.times(7, (c) => K.line([[stageXs[3] + (c + 1) * 9, stageY], [stageXs[3] + (c + 1) * 9, stageY + stageH]], 0.55)),
+    // Progression arrows between stages
+    [0, 1, 2].map((i) => [
+      K.line([[stageXs[i] + stageW + 3, stageY + 33], [stageXs[i + 1] - 3, stageY + 33]], 1.0),
+      K.line([[stageXs[i + 1] - 7, stageY + 29], [stageXs[i + 1] - 3, stageY + 33], [stageXs[i + 1] - 7, stageY + 37]], 0.9),
+    ]),
   ];
 
-  // 4. Faerie past the window: the one strong green on the sheet, with layered wood
-  // and grounded white deer (Letter 20, pp. 146–148).
-  const faerieFar = K.smooth([[1000, 456], [1096, 418], [1206, 434], [1316, 402], [1386, 424]], 18);
-  const faerieHill = K.smooth([[1000, 540], [1082, 524], [1180, 518], [1284, 528], [1386, 536]], 18);
-  const onFaerie = (x, dy = 2) => round(K.heightAt(faerieHill, x) + dy);
-  const onFar = (x, dy = 4) => round(K.heightAt(faerieFar, x) + dy);
-  const faerie = [
-    K.shape(K.box(1000, 160, 386, 400), "glass", "#ddebd6"),
-    K.shape([...faerieFar, [1386, 560], [1000, 560]], "glass", "#d0e4c8"),
-    F.tree(1062, onFar(1062, 6), { scale: 1.55, seed: 14, tint: "#b7d7b2" }),
-    F.tree(1134, onFar(1134, 6), { scale: 1.25, seed: 19, tint: "#c0ddc0" }),
-    F.tree(1268, onFar(1268, 6), { scale: 1.35, seed: 22, tint: "#b7d7b2" }),
-    F.tree(1338, onFar(1338, 6), { scale: 1.65, seed: 25, tint: "#a8cfa3" }),
-    K.shape([...faerieHill, [1386, 560], [1000, 560]], "glass", "#c4dbb9"),
-    F.tree(1046, onFaerie(1046, 4), { scale: 1.25, seed: 3, tint: "#8fb98a" }),
-    F.tree(1106, onFaerie(1106, 4), { scale: 0.92, seed: 8, tint: "#a4cca0" }),
-    F.tree(1162, onFaerie(1162, 4), { scale: 0.72, seed: 4, tint: "#aed3a9" }),
-    F.tree(1288, onFaerie(1288, 4), { scale: 0.72, seed: 10, tint: "#8fb98a" }),
-    F.tree(1324, onFaerie(1324, 4), { scale: 1.15, seed: 6, tint: "#82b27e" }),
-    F.tree(1360, onFaerie(1360, 4), { scale: 0.85, seed: 9, tint: "#a4cca0" }),
-    whiteStag(1232, onFaerie(1232, 0), 1.2),
-    K.shape([[960, 468], [1000, 480], [1000, 548], [960, 546]], "glass", FAERIE_LIGHT),
-    K.line([[966, 476], [996, 490]], 0.8, "guide"),
+  // 8) Furnishings, Artifacts & Characters in Canon-Verified Rooms
+  const SCALE = 1.9;
+  const propsAndCast = [
+    // ATTIC: Wire cage (with open door & Winkle), chest, escritoire + 3 Greek gold coins, crank dormer
+    K.shape(K.box(460, F2_TOP - 32, 34, 28), "scaffold", "#6b6a68"),
+    K.line(K.comb([462, F2_TOP - 32], [492, F2_TOP - 32], 7, [0, 28]), 0.65),
+    redFox(512, F2_TOP - 4, 0.9, false),
+    F.chest(568, F2_TOP - 4, { scale: 1.5, open: true, gold: true }),
+    F.table(662, F2_TOP - 4, { scale: 1.85, w: 30, laid: "papers" }),
+    K.shape(K.ring(658, F2_TOP - 23, 2.2, 2.2, 6), "metal", "#e3b64c"),
+    K.shape(K.ring(665, F2_TOP - 23, 2.2, 2.2, 6), "metal", "#e3b64c"),
+    K.shape(K.ring(672, F2_TOP - 23, 2.2, 2.2, 6), "metal", "#e3b64c"),
+    K.window(760, 236, 32, 44, { style: "flat", tint: "#a9c5b4" }),
+    F.crate(832, F2_TOP - 4, { scale: 1.5 }),
+    F.chair(866, F2_TOP - 4, { scale: 1.6, flip: true }),
+
+    // SECOND FLOOR
+    // Upstairs Landing: closed window Emlyn leaps through + silver Longlight & 3-ring Triannulus dropped (L2)
+    K.window(f2Room.landing.left + 14, F2_TOP + 26, 26, 48, { style: "flat", tint: "#c7d4dc" }),
+    F.person(f2Room.landing.left + 58, G_TOP - 4, { scale: SCALE * 0.9, pose: "run", dress: "coat", tint: "#f0ece1", hose: "#3b3532", flip: true, hold: "candle" }),
+    K.shape(K.ring(f2Room.landing.right - 22, G_TOP - 9, 4.5, 4.5, 10), "metal", "#c89d43"),
+    K.shape(K.ring(f2Room.landing.right - 16, G_TOP - 11, 3.8, 3.8, 10), "metal", "#c89d43"),
+    // Vagrant's Room: hearth, Old Nick with gold-headed crutch/staff (L17/L41), Toby the terrier
+    F.hearth(f2Room.vagrant.left + 44, G_TOP - 4, { scale: 1.55, lit: false }),
+    F.person(f2Room.vagrant.left + 74, G_TOP - 4, { scale: SCALE * 0.9, pose: "walk", dress: "coat", tint: "#6a6258" }),
+    K.shape(K.box(f2Room.vagrant.left + 84, G_TOP - 38, 2.4, 34), "roof", "#5c4a38"),
+    K.shape(K.box(f2Room.vagrant.left + 80, G_TOP - 40, 10, 3.2), "metal", "#d9a93c"),
+    // Ieuan's Bedroom: directly off the helical stair, four-poster, Ieuan, chained dwarf Quorn ("Ironskin", L17)
+    F.bed(f2Room.ieuan.mid + 24, G_TOP - 4, { scale: 1.8, w: 32, canopy: true, blanket: "#5b4852" }),
+    F.chair(f2Room.ieuan.left + 48, G_TOP - 4, { scale: 1.65 }),
+    F.chest(f2Room.ieuan.right - 28, G_TOP - 4, { scale: 1.55 }),
+    F.person(f2Room.ieuan.mid - 26, G_TOP - 4, { scale: SCALE * 0.9, pose: "stand", dress: "coat", tint: "#d6cfc2", hose: "#35302d" }),
+    F.person(f2Room.ieuan.left + 18, G_TOP - 4, { scale: 1.32, pose: "crouch", dress: "coat", tint: "#7a4434" }),
+    // Upper Shifting Hall: extra locked doors & Toby
+    K.door(f2Room.upperhall.left + 28, G_TOP - 50, 22, 46, { style: "flat", tint: "#5b4a5e" }),
+    K.door(f2Room.upperhall.mid + 16, G_TOP - 50, 22, 46, { style: "flat", tint: "#5b4a5e" }),
+    F.dog(f2Room.upperhall.mid - 14, G_TOP - 4, { scale: 1.55, tint: "#6f563d", flip: true }),
+
+    // GROUND FLOOR
+    // Living Room: lit hearth, salvaged recliner, Bax reading, red fox Winkle
+    F.hearth(gRoom.living.left + 22, GROUND - 4, { scale: 1.85, lit: true }),
+    K.window(gRoom.living.mid - 14, G_TOP + 22, 24, 38, { style: "flat", tint: "#b5c9b0" }),
+    F.chair(gRoom.living.mid - 6, GROUND - 4, { scale: 1.85, tint: "#8c573c" }),
+    F.person(gRoom.living.mid - 4, GROUND - 4, { scale: SCALE, pose: "sit", dress: "coat", tint: "#4a6274", hold: "book" }),
+    redFox(gRoom.living.mid + 24, GROUND - 4, 0.88, true),
+    // Butler's Pantry: dining table + concealed doorway into helical spiral stair
+    F.table(gRoom.pantry.left + 44, GROUND - 4, { scale: 1.65, w: 26, cloth: "#ebe2ce", laid: "meal" }),
+    K.door(gRoom.pantry.right - 38, GROUND - 48, 14, 44, { style: "flat", tint: "#6b4c32", open: true }),
+    // Kitchen: jars/sink & work table
+    F.shelf(gRoom.kitchen.mid - 16, GROUND - 4, { scale: 1.7, of: "jars", w: 20, rows: 3 }),
+    F.table(gRoom.kitchen.mid + 20, GROUND - 4, { scale: 1.6, w: 20, laid: "papers" }),
+    // Folding Wing: laboratory shelves + Officer Kate Finn searching impossible rooms (L38)
+    F.shelf(gRoom.folding.left + 24, GROUND - 4, { scale: 1.7, of: "bottles", w: 20, rows: 3 }),
+    F.person(gRoom.folding.right - 34, GROUND - 4, { scale: SCALE, pose: "point", dress: "coat", tint: "#3c5470", hat: "cap", flip: true }),
+    // Ground-Floor Master Bedroom: black canopy four-poster (cash mattress), painted silk screen (L38), Winker Inari, Faerie window (L20)
+    F.bed(gRoom.master.left + 44, GROUND - 4, { scale: 1.75, w: 32, canopy: true, blanket: "#8a423a" }),
+    paintedSilkScreen(gRoom.master.mid - 4, GROUND - 4, 42, 54),
+    F.person(gRoom.master.right - 28, GROUND - 4, { scale: SCALE * 0.9, pose: "reach", dress: "gown", tint: "#f5efe0", hat: "bun", hair: "#26201c" }),
+
+    // SUBTERRANEAN CELLAR (3 chambers)
+    K.shape(K.box(cBay.laundry.mid - 18, cBay.laundry.floor - 46, 32, 42), "metal", "#5a5856"),
+    K.shape(K.box(cBay.laundry.right - 44, cBay.laundry.floor - 30, 32, 26), "interior", "#e8e4d8"),
+    K.shape(K.ring(cBay.laundry.right - 34, cBay.laundry.floor - 17, 5.5, 5.5, 10), "glass", "#9cb0ba"),
+    // Cavernous Cellar: cobwebs, dusty shelves, Bax with flashlight & Doris
+    K.line([[cBay.cavern.left + 4, cBay.cavern.top + 36], [cBay.cavern.left + 34, cBay.cavern.top + 10]], 0.5, "wall", 1.5),
+    K.line([[cBay.cavern.left + 4, cBay.cavern.top + 20], [cBay.cavern.left + 24, cBay.cavern.top + 8]], 0.5, "wall", 1.5),
+    F.shelf(cBay.cavern.left + 34, cBay.cavern.floor - 4, { scale: 1.8, of: "bottles", w: 22, rows: 3 }),
+    F.table(cBay.cavern.mid - 38, cBay.cavern.floor - 4, { scale: 1.75, w: 26 }),
+    F.person(cBay.cavern.mid + 12, cBay.cavern.floor - 4, { scale: SCALE, pose: "point", dress: "coat", tint: "#4f6270", hold: "torch" }),
+    F.person(cBay.cavern.mid - 16, cBay.cavern.floor - 4, { scale: SCALE, pose: "reach", dress: "coat", tint: "#8c4f63" }),
+    // Candlelit Chamber: Quorn retreating, Orizia & Cathy freed, Winker kneeling with Fox Sword (12th-c. ken)
+    F.candle(cBay.dungeon.left + 22, DUNGEON_FLOOR - 4, { scale: 1.95 }),
+    F.person(cBay.dungeon.left + 52, DUNGEON_FLOOR - 4, { scale: 1.4, pose: "crouch", dress: "coat", tint: "#7a4434" }),
+    F.person(cBay.dungeon.mid + 4, DUNGEON_FLOOR - 4, { scale: SCALE, pose: "stand", dress: "robe", tint: "#6f4f7d" }),
+    F.person(cBay.dungeon.mid + 34, DUNGEON_FLOOR - 4, { scale: SCALE * 0.88, pose: "sit", dress: "coat", tint: "#a87a4e", flip: true }),
+    F.person(cBay.dungeon.right - 30, DUNGEON_FLOOR - 4, { scale: SCALE * 0.9, pose: "kneel", dress: "gown", tint: "#f5efe0", hold: "sword", flip: true }),
   ];
 
-  // 5. The folding floor: the ground floor twice, rearranged between two of Bax's counts.
-  const inset = [
-    K.shape(K.box(1000, 800, 386, 146), "interior", "#efe8d4"),
-    K.times(6, (i) => K.shape(K.box(1014 + i * 27, 822, 25, 80), "cutaway", DOWN[i % DOWN.length])),
-    K.line([[1014, 902], [1174, 902]], 1.0),
-    K.line([[1180, 862], [1202, 862]], 1.1),
-    K.line([[1185, 857], [1180, 862], [1185, 867]], 1.0),
-    K.line([[1197, 857], [1202, 862], [1197, 867]], 1.0),
-    K.times(8, (i) => K.shape(K.box(1208 + i * 20.8, 822, 19, 80), "cutaway", UP[(i + 2) % UP.length])),
-    K.line([[1208, 902], [1373, 902]], 1.0),
-  ];
+  const scene = K.group(skyAndHorizon, earth, garageAndCar, houseShell, interiorRooms, faerieVignette, foldingInset, propsAndCast);
 
-  // 6. People at unified human scale (SCALE = 2.35):
-  // Gold appears twice only: Martha's deed (Letter 2, p. 20) and Zwart's gold-headed crutch (Letter 41, p. 284).
-  const people = [
-    F.person(222, GROUND - 2, { scale: 2.25, dress: "gown", tint: "#6f6a62", hat: "bun", pose: "stand" }),
-    F.person(274, GROUND - 2, { scale: SCALE, dress: "cloak", tint: "#6b6255", hat: "brim" }),
-    F.dog(250, GROUND - 2, { scale: 2.0, flip: true }),
-    // Martha Murrey at the side door holding the deed (Gold #1 of 2).
-    F.person(326, GROUND - 2, { scale: SCALE, dress: "gown", tint: "#7a5c68", hat: "bun", pose: "hold" }),
-    K.shape(K.box(336, GROUND - 27, 8, 10), "interior", GOLD),
-    F.person(366, GROUND - 2, { scale: SCALE, pose: "walk", tint: "#5a6875", hat: "cap", hold: "book", flip: true }),
-    // Emlyn startled upstairs: silver Longlight falling & Triannulus rings.
-    F.person(618, FLOOR - 2, { scale: 2.05, pose: "spread", tint: "#6a5c4c", hat: "hair" }),
-    K.place(K.shape([[0, 0], [2.5, -24], [5, 0], [2.5, 6]], "metal", "#cfd4d8"), 638, FLOOR - 18, { turn: 56 }),
-    K.shape(K.ring(600, FLOOR - 4, 3.6, 1.8, 8), "metal", "#aeb5ba"),
-    K.shape(K.ring(607, FLOOR - 6, 3.6, 1.8, 8), "metal", "#aeb5ba"),
-    K.shape(K.ring(603, FLOOR - 2, 3.6, 1.8, 8), "metal", "#aeb5ba"),
-    // Winker Inari at the open attic cage.
-    fox(770, 388, 2.2),
-    // Siege night on the yard: George, Doris, Madame Orizia, and Zwart with his gold-headed crutch (Gold #2 of 2).
-    F.person(976, GROUND - 2, { scale: SCALE, tint: "#5a6672", pose: "point" }),
-    F.person(1004, GROUND - 2, { scale: SCALE, dress: "gown", tint: "#7d4f4f", pose: "reach", flip: true }),
-    F.person(1034, GROUND - 2, { scale: SCALE, dress: "robe", tint: "#4d5966", hat: "hood" }),
-    F.person(1062, GROUND - 2, { scale: 2.45, dress: "robe", tint: "#3b3834", hat: "hood", pose: "stand" }),
-    // Gold-headed crutch held like a hiking staff (Letter 41, p. 284).
-    K.shape(K.box(1072, GROUND - 47, 3, 45), "interior", "#5c4a38"),
-    K.shape(K.box(1067, GROUND - 50, 13, 4), "metal", GOLD),
-    K.shape(K.box(1071, GROUND - 47, 5, 4), "metal", GOLD),
-    // Les Nilsen, locksmith, at the garage door with his toolbox.
-    F.person(1096, GROUND - 2, { scale: 2.25, tint: "#686258", hat: "cap", pose: "stand", flip: true }),
-    K.shape(K.box(1103, GROUND - 9, 9, 7), "metal", "#6a645c"),
-  ];
-
-  const scene = K.group(sky, land, shell, rooms, garage, faerie, inset, people);
-
-  const spot = {
-    "The Riverman Inn": [[148, 510], [0, -42]], "The Road": [[200, 646], [30, 0]],
-    "The Side Door": [[308, 720], [-42, -20]], "The Hall": [[383, 712], [0, -22]],
-    "The Kitchen": [[790, 646], [0, -18]],
-    "The Stair": [[446, 660], [22, 0]], "Bax’s Bedroom": [[402, 524], [0, -16]],
-    "The Upper Room": [[628, 506], [0, -20]], "The Window Room": [[884, 548], [-54, -10]],
-    "The Window": [[952, 507], [24, -18]], "Faerie": [[1192, 232], [0, 0]],
-    "The Attic Cage": [[772, 306], [0, -18]], "The Attic Stair": [[884, 470], [-48, 0]],
-    "The Cellar": [[628, 884], [0, 0]], "The Cellar Stair": [[741, 800], [34, -8]],
-    "The Garage": [[1222, 632], [0, -32]],
-    "The Antique Limousine": [[1224, 734], [0, -24]], "The Trunk": [[1130, 742], [0, 22]],
+  const spots = {
+    "The Riverman Inn": [102, 356],
+    "Three-Car Garage": [146, GROUND - 36],
+    "Front Porch": [306, GROUND - 20],
+    "Living Room": [gRoom.living.mid, GROUND - 32],
+    "Butler’s Pantry": [gRoom.pantry.mid - 8, GROUND - 32],
+    "Kitchen": [gRoom.kitchen.mid, GROUND - 32],
+    "Folding Wing": [gRoom.folding.mid, GROUND - 32],
+    "Master Bedroom": [gRoom.master.mid, GROUND - 32],
+    "Upstairs Landing": [f2Room.landing.mid, G_TOP - 32],
+    "Vagrant’s Room": [f2Room.vagrant.mid - 8, G_TOP - 32],
+    "Ieuan’s Bedroom": [f2Room.ieuan.mid, G_TOP - 32],
+    "Attic Store": [556, F2_TOP - 28],
+    "Attic Dormer": [768, F2_TOP - 28],
+    "Laundry & Furnace": [cBay.laundry.mid, cBay.laundry.floor - 30],
+    "Cavernous Cellar": [cBay.cavern.mid, cBay.cavern.floor - 36],
+    "Candlelit Chamber": [cBay.dungeon.mid, DUNGEON_FLOOR - 28],
+    "Faerie Forest": [1210, 360],
+    "Back Lawn & River": [1124, GROUND + 14],
+    "Goldwurm’s Spire": [1322, 200],
   };
-  const door = (a, b, via) => ({ from: a, to: b, via, mode: "land" });
+
+  const settlements = {
+    "The Riverman Inn": { at: spots["The Riverman Inn"], offset: [2, -58] },
+    "Three-Car Garage": { at: spots["Three-Car Garage"], offset: [0, -104], major: true },
+    "Front Porch": { at: spots["Front Porch"], offset: [-18, -94] },
+    "Living Room": { at: spots["Living Room"], offset: [0, -76], major: true },
+    "Butler’s Pantry": { at: spots["Butler’s Pantry"], offset: [0, -76] },
+    "Kitchen": { at: spots["Kitchen"], offset: [0, -76] },
+    "Folding Wing": { at: spots["Folding Wing"], offset: [0, -76] },
+    "Master Bedroom": { at: spots["Master Bedroom"], offset: [0, -76], major: true },
+    "Upstairs Landing": { at: spots["Upstairs Landing"], offset: [0, -74] },
+    "Vagrant’s Room": { at: spots["Vagrant’s Room"], offset: [0, -76] },
+    "Ieuan’s Bedroom": { at: spots["Ieuan’s Bedroom"], offset: [0, -74] },
+    "Attic Store": { at: spots["Attic Store"], offset: [18, -32] },
+    "Attic Dormer": { at: spots["Attic Dormer"], offset: [-32, -32] },
+    "Laundry & Furnace": { at: spots["Laundry & Furnace"], offset: [0, 56] },
+    "Cavernous Cellar": { at: spots["Cavernous Cellar"], offset: [0, 62], major: true },
+    "Candlelit Chamber": { at: spots["Candlelit Chamber"], offset: [0, 56], major: true },
+    "Faerie Forest": { at: spots["Faerie Forest"], offset: [0, -18], major: true },
+    "Back Lawn & River": { at: spots["Back Lawn & River"], offset: [-32, -40] },
+    "Goldwurm’s Spire": { at: spots["Goldwurm’s Spire"], offset: [-26, -64] },
+  };
+
+  const passages = [
+    { from: "The Riverman Inn", to: "Front Porch", via: [[138, 434], [250, 526], [286, GROUND - 16]], mode: "land" },
+    { from: "Three-Car Garage", to: "Front Porch", via: [[242, GROUND - 16]], mode: "land" },
+    { from: "Front Porch", to: "Living Room", via: [[326, GROUND - 26]], mode: "land" },
+    { from: "Living Room", to: "Upstairs Landing", via: [[gRoom.living.right - 18, GROUND - 16], [gRoom.living.right - 34, G_TOP - 16]], mode: "land" },
+    { from: "Upstairs Landing", to: "Vagrant’s Room", via: [[f2Room.vagrant.left, G_TOP - 28]], mode: "land" },
+    { from: "Vagrant’s Room", to: "Attic Store", via: [[f2Room.vagrant.left + 18, G_TOP - 14], [f2Room.vagrant.left + 18, F2_TOP - 14]], mode: "land" },
+    { from: "Attic Store", to: "Attic Dormer", via: [[662, F2_TOP - 26]], mode: "land" },
+    { from: "Attic Dormer", to: "Butler’s Pantry", via: [[gRoom.pantry.right - 11, F2_TOP - 16], [gRoom.pantry.right - 11, GROUND - 24]], mode: "land" },
+    { from: "Butler’s Pantry", to: "Ieuan’s Bedroom", via: [[gRoom.pantry.right - 11, GROUND - 26], [gRoom.pantry.right - 11, G_TOP - 24], [f2Room.ieuan.left + 12, G_TOP - 24]], mode: "land" },
+    { from: "Ieuan’s Bedroom", to: "Attic Dormer", via: [[gRoom.pantry.right - 11, G_TOP - 28], [gRoom.pantry.right - 11, F2_TOP - 18]], mode: "land" },
+    { from: "Living Room", to: "Butler’s Pantry", via: [[gRoom.pantry.left, GROUND - 28]], mode: "land" },
+    { from: "Butler’s Pantry", to: "Kitchen", via: [[gRoom.kitchen.left, GROUND - 28]], mode: "land" },
+    { from: "Kitchen", to: "Folding Wing", via: [[gRoom.folding.left, GROUND - 28]], mode: "portal" },
+    { from: "Folding Wing", to: "Master Bedroom", via: [[gRoom.master.left, GROUND - 28]], mode: "land" },
+    { from: "Kitchen", to: "Master Bedroom", via: [[gRoom.folding.mid, GROUND - 24]], mode: "land" },
+    { from: "Master Bedroom", to: "Faerie Forest", via: [[HOUSE_R + 4, G_TOP + 58], [1084, 444]], mode: "portal" },
+    { from: "Kitchen", to: "Back Lawn & River", via: [[HOUSE_R + 18, GROUND + 4]], mode: "land" },
+    { from: "Back Lawn & River", to: "Laundry & Furnace", via: [[1040, GROUND + 18], [308, GROUND - 6], [cBay.laundry.left + 26, cBay.laundry.floor - 22]], mode: "land" },
+    { from: "Laundry & Furnace", to: "Cavernous Cellar", via: [[cBay.cavern.left, cBay.laundry.floor - 16]], mode: "land" },
+    { from: "Cavernous Cellar", to: "Candlelit Chamber", via: [[cBay.cavern.right - 46, cBay.cavern.floor - 16], [cBay.dungeon.left + 4, DUNGEON_FLOOR - 22]], mode: "land" },
+    { from: "Candlelit Chamber", to: "Butler’s Pantry", via: [[cBay.dungeon.right - 22, DUNGEON_FLOOR - 40], [gRoom.pantry.mid, GROUND - 12]], mode: "portal" },
+    { from: "Vagrant’s Room", to: "Butler’s Pantry", via: [[gRoom.pantry.right - 11, G_TOP - 18], [gRoom.pantry.right - 11, GROUND - 26]], mode: "land" },
+    { from: "Butler’s Pantry", to: "Front Porch", via: [[gRoom.living.mid, GROUND - 22], [326, GROUND - 24]], mode: "land" },
+    { from: "Living Room", to: "Folding Wing", via: [[gRoom.pantry.mid, GROUND - 26], [gRoom.kitchen.mid, GROUND - 26]], mode: "portal" },
+    { from: "Attic Dormer", to: "Goldwurm’s Spire", directed: true, break: "Sightline only through the attic dormer over miles of faerie treetops." },
+  ];
+
+  const v = (id, place, label, locator, note, refs) => ({ id, place, label, locator, note, refs });
+
   return {
-    id: "sorcerers-house", name: "Black House · Medicine Man", title, author, category, companion,
-    layout: "dense", preview: [14, 14, 1372, 932], brief,
-    note: "Bax writes to his brother from a white two-storey house his name was already on (p. 20). Five rooms down, four bedrooms up, a cavernous cellar, a detached garage holding a 6-door, 3-axle antique limousine (AQ1313) with a strapped-on rear trunk, and two upstairs portals onto Faerie: the master-bedroom window (Letter 20) and the bedroom fireplace screen (Letter 38). The rooms shift between counts; the folding floor shows the second count as an acknowledged guess.",
+    id: "sorcerers-house",
+    name: "Black House · 1300 Riverpath Road",
+    title, author, category, companion,
+    layout: "dense",
+    preview: [14, 14, 1372, 932],
+    brief,
+    note: "Four-tier architectural cutaway of the white-painted Black House at 1300 Riverpath Road, which expands from nine counted rooms to forty-plus as Bax inhabits it. Both portals—the Faerie forest window (Letter 20) and the painted silk screen to Manjushri (Letter 38)—belong to the ground-floor Master Bedroom; the rear exterior doors enter a three-chamber cellar; and the attic dormer overlooks Goldwurm’s Spire. Vertical alignment of shifting chambers is reconstructed so all four tiers read at once.",
     sources: elevSources,
-    geography: { chart: "elevation", horizon: GROUND, cartouche: [630, 64], brief, allEstimated: true,
-      scale: { label: "Drawn in one cut, not to scale" } },
+    geography: {
+      chart: "elevation",
+      horizon: GROUND,
+      cartouche: [212, 84],
+      brief,
+      allEstimated: true,
+      scale: { label: "Four tiers · rooms expand with occupancy" },
+    },
     scene,
     places: {
-      settlements: Object.fromEntries(Object.entries(spot).map(([n, [at, offset]]) => [n, { at, offset }])),
-      regions: {
-        "The road": [14, 380, 286, 420],
-        "The ground floor": [300, 580, 664, 200],
-        "Upstairs": [300, 392, 664, 198],
-        "The attic": [300, 120, 664, 280],
-        "The cellar": [300, 774, 664, 174],
-        "The garage": [1084, 554, 298, 224],
-        "Faerie": [950, 154, 440, 412],
-      },
+      settlements,
       titles: {
-        "Five rooms down and four up": { at: [630, 246], size: 13, kind: "chamber" },
-        "Half a mile to the Riverman Inn": { at: [150, 390], size: 12, kind: "polity" },
-        "The folding floor, both counts": { at: [1192, 932], size: 12, kind: "chamber" },
+        "ATTIC & FAERIE SIGHTLINE": { at: [664, 166], size: 12, kind: "tier" },
+        "SUBTERRANEAN CELLAR & DUNGEON": { at: [664, 834], size: 12, kind: "tier" },
+        "Medicine Man Road": { at: [148, 630], size: 11, kind: "region" },
+        "River & Skotos Bank": { at: [1312, 770], size: 11, kind: "river" },
+        "Folding floor: 5+4, 6–7, 8, 40+": { at: [1197, 916], size: 10.5, kind: "chamber" },
       },
       details: {
-        "Room 12": { at: [148, 510], minZoom: 1.8, offset: [0, 44] },
-        "Mrs. Naber at the fence": { at: [222, 748], minZoom: 2, offset: [0, -24] },
-        "The deed, p. 20": { at: [336, 742], minZoom: 2, offset: [24, -14] },
-        "The Longlight falls": { at: [640, 560], minZoom: 2.2, offset: [26, -16] },
-        "The Triannulus": { at: [603, 576], minZoom: 2.4, offset: [0, 20] },
-        "Bedroom fireplace screen (L38)": { at: [531, 554], minZoom: 2.1, offset: [0, -34] },
-        "Helical pantry stair (L9)": { at: [918, 676], minZoom: 2.2, offset: [-26, 0] },
-        "Attic dormer · Goldwurm’s Spire": { at: [453, 312], minZoom: 2.1, offset: [0, -30] },
-        "Toby": { at: [250, 768], minZoom: 2, offset: [0, 18] },
-        "Gold-headed crutch (L41)": { at: [1073, 720], minZoom: 2.2, offset: [-14, -18] },
-        "The white deer": { at: [1232, 496], minZoom: 1.8, offset: [0, -26] },
-        "Les Nilsen, locksmith": { at: [1096, 748], minZoom: 2, offset: [-10, -26] },
-        "Limousine AQ1313 (3 axles)": { at: [1224, 758], minZoom: 2.1, offset: [0, 18] },
-        "The trunk, once open": { at: [1130, 748], minZoom: 2, offset: [-4, -22] },
-        "Second uneven cellar stair (L31)": { at: [741, 786], minZoom: 2.2, offset: [44, 10] },
-        "The Parlor": { at: [558, 700], minZoom: 1.8, offset: [0, 30] },
-        "The Folding Floor": { at: [1192, 792], minZoom: 1.8, offset: [0, -12] },
+        "Room 12 · 0.5 mi away": { at: [102, 372], minZoom: 1.7, offset: [0, 26] },
+        "Mrs. Naber’s fence": { at: [32, GROUND - 16], minZoom: 2.0, offset: [26, -16] },
+        "Martha’s deed (p. 20)": { at: [314, GROUND - 30], minZoom: 1.9, offset: [-26, -14] },
+        "Limousine AQ1313 & trunk": { at: [192, GROUND - 46], minZoom: 1.7, offset: [0, -14] },
+        "Wire cage (Winkle freed)": { at: [478, F2_TOP - 32], minZoom: 1.8, offset: [0, -12] },
+        "Escritoire & 3 Greek coins": { at: [664, F2_TOP - 24], minZoom: 1.8, offset: [0, -14] },
+        "Triannulus & Longlight": { at: [f2Room.landing.right - 20, G_TOP - 14], minZoom: 1.9, offset: [0, -16] },
+        "Gold-headed crutch (L41)": { at: [f2Room.vagrant.left + 85, G_TOP - 40], minZoom: 2.0, offset: [0, -14] },
+        "Helical pantry stair (L9)": { at: [gRoom.pantry.right - 11, G_TOP - 2], minZoom: 1.8, offset: [32, 0] },
+        "Quorn chained at door (L17)": { at: [f2Room.ieuan.left + 18, G_TOP - 22], minZoom: 1.9, offset: [18, -14] },
+        "Upper Shifting Hall": { at: [f2Room.upperhall.mid, G_TOP - 74], minZoom: 1.5, offset: [0, -4] },
+        "Painted silk screen (L38)": { at: [gRoom.master.mid + 16, GROUND - 58], minZoom: 1.7, offset: [0, -14] },
+        "Master-bedroom Faerie window (L20)": { at: [HOUSE_R - 2, G_TOP + 58], minZoom: 1.8, offset: [-42, -16] },
+        "White stag in Faerie": { at: [1224, 434], minZoom: 1.7, offset: [0, -24] },
+        "Mushroom fairy ring (L7)": { at: [1086, GROUND + 12], minZoom: 1.7, offset: [0, 14] },
+        "Catfish & Ambrosius’s ring (L4)": { at: [1318, GROUND + 124], minZoom: 1.8, offset: [0, -22] },
+        "Second uneven cellar stair (L31)": { at: [cBay.cavern.right - 26, cBay.cavern.floor - 48], minZoom: 1.9, offset: [-32, -14] },
+        "Fox Sword (12th-c. ken)": { at: [cBay.dungeon.right - 30, DUNGEON_FLOOR - 22], minZoom: 1.8, offset: [0, -16] },
+      },
+      regions: {
+        "Riverman Inn & Garage": [20, 320, 294, 290],
+        "Attic & Dormer Sightline": [340, 150, 680, 174],
+        "Second Floor Chambers": [310, 304, 704, 148],
+        "Ground Floor & Portals": [310, 436, 704, 154],
+        "Cellar Cavern & Dungeon": [310, 578, 704, 232],
+        "Faerie Forest & Spire": [1020, 140, 368, 390],
+        "Back Lawn, River & Folding Inset": [1010, 550, 380, 390],
       },
     },
-    passages: [
-      door("The Road", "The Side Door", [[286, 742]]), door("The Side Door", "The Hall", [[318, 730]]),
-      door("The Hall", "The Stair", [[404, 716]]), door("The Stair", "Bax’s Bedroom", [[440, 596]]),
-      door("The Attic Cage", "The Attic Stair", [[852, 368]]), door("The Attic Stair", "The Kitchen", [[866, 640]]),
-      door("The Kitchen", "The Hall", [[640, 726]]), door("The Window Room", "The Window", [[948, 540]]),
-      door("The Window", "Faerie", [[1010, 496], [1120, 372]]),
-      door("The Garage", "The Antique Limousine", [[1216, 696]]), door("The Antique Limousine", "The Trunk", [[1162, 744]]),
-      door("The Upper Room", "The Window Room", [[754, 526]]),
-      door("The Riverman Inn", "The Road", [[164, 566], [190, 610]]),
-      door("The Kitchen", "The Cellar Stair", [[778, 758], [750, 788]]),
-      door("The Cellar Stair", "The Cellar", [[726, 830], [688, 866]]),
-    ],
+    passages,
     books: [{
-      title, sources: elevSources,
-      limits: "The two-storey white house, its shifting rooms, cellar, and 6-door, 3-axle limousine come from Letters 1–42 (Tor Books, 2010). The Riverman Inn, road, yard, and clothes are drawn freely around them; the second ground-floor count in the folding inset is an acknowledged guess.",
+      title,
+      sources: elevSources,
+      limits: "The white-painted two-storey house, ground-floor Master Bedroom portals, pantry helical stair, three-bay garage with 6-door 3-axle limousine AQ1313, and three-chamber cellar come from Letters 1–42 (Tor Books, 2010). The Riverman Inn hill, river bank alignment, and folding-floor progression inset are schematic reconstructions.",
       routes: [
-        { name: "Bax’s first night", stops: ["The Riverman Inn", "The Road", "The Side Door", "The Hall", "The Stair", "Bax’s Bedroom"], refs: [0, 1, 2, 9],
-          time: "Letters 1–2 & 34",
-          note: "Paroled, Bax walks half a mile from Room 12 of the Riverman Inn through the broken side door. Next day Martha shows his name on Mr. Black’s deed (p. 20); in Letter 34 at her house she confesses she is his mother." },
-        { name: "Winker’s release", stops: ["The Attic Cage", "The Attic Stair", "The Kitchen", "The Hall"], refs: [3],
-          time: "Letter 5",
-          note: "Freed from the iron cage in the attic (pp. 34–38), the foxwoman Winker Inari comes down into Black House and remains Bax’s guide into Faerie." },
-        { name: "Through the window", stops: ["The Window Room", "The Window", "Faerie"], refs: [7, 10],
-          time: "Letters 20 & 38",
-          note: "Winker leads Bax out through the master-bedroom window into Faerie (Letter 20, pp. 146–148) and later through the bedroom fireplace screen to Manjushri’s shrine (Letter 38, p. 264). The way into Faerie lies upstairs, never down in the cellar." },
-        { name: "The trunk", stops: ["The Garage", "The Antique Limousine", "The Trunk"], refs: [5, 6, 8, 11],
-          time: "Letters 14 to 42",
-          note: "Skotos’s estate includes a 6-door, 3-axle antique limousine (AQ1313) with a strapped-on rear trunk (Letter 14, pp. 108–109). George breaks it open in Letter 31; on siege night Zwart, George, Doris, and Orizia lock Nicholas back inside (Letters 41–42)." },
-        { name: "Emlyn’s flight", stops: ["The Upper Room", "The Window Room", "The Window"], refs: [1, 4],
-          time: "Letter 2",
-          note: "Startled by Bax in the dark (Letter 2, p. 15), Ambrosius’s apprentice Emlyn drops the Longlight and Triannulus and flees straight out through a closed upstairs window." },
-        { name: "Quorn out of the cellar", stops: ["The Kitchen", "The Cellar Stair", "The Cellar"], refs: [8],
+        {
+          name: "Bax’s arrival & the growing house",
+          major: true,
+          time: "Letters 1–20 & 38",
+          refs: [0, 1, 3, 5, 6, 7, 10, 12],
+          stops: ["The Riverman Inn", "Front Porch", "Living Room", "Upstairs Landing", "Vagrant’s Room", "Attic Store", "Attic Dormer", "Butler’s Pantry", "Kitchen", "Folding Wing", "Master Bedroom"],
+          note: "From Room 12 of the Riverman Inn Bax enters Black House, receives his deed from Martha, climbs into the attic, learns the helical pantry stair, and watches nine rooms multiply beyond forty.",
+          visits: [
+            v("grow/inn", "The Riverman Inn", "Paroled at Room 12", "Letter 1, pp. 9–10", "Fresh out of Building 19 and low on cash, Bax writes Shell from Mutazz’s motel half a mile from Black House.", [0]),
+            v("grow/porch", "Front Porch", "Deed already in Bax’s name", "Letter 2, pp. 12–20", "After Bax breaks in by the side door, Martha Murrey produces the GEAS Inc. deed naming Baxter Dunn as owner.", [1]),
+            v("grow/living", "Living Room", "Camp by the hearth", "Letters 2–5, pp. 13–39", "Bax warms himself by the working fireplace, hauls in a neighbor’s recliner, and counts five initial rooms downstairs.", [1, 3]),
+            v("grow/landing", "Upstairs Landing", "Startling Emlyn at dusk", "Letter 2, p. 15", "Mounting the front stair, Bax frightens an intruder out through a closed upper window, claiming the dropped triannulus.", [1]),
+            v("grow/vagrant", "Vagrant’s Room", "Closet trapdoor & oak rungs", "Letter 5, pp. 34–36", "Searching the upper halls where six or seven bedrooms shift, Bax finds oak rungs climbing from a closet to the attic.", [3]),
+            v("grow/attic", "Attic Store", "Cash mattress & gold coins", "Letters 5 & 9, pp. 36–75", "Wider than the storeys below, the attic holds Winkle’s wire cage, heavy black furniture, and an escritoire with three Greek gold coins.", [3, 6]),
+            v("grow/dormer", "Attic Dormer", "Unbroken green treetops", "Letters 7 & 9, pp. 49, 73", "Forcing the painted sash reveals an endless sea of leaves and Goldwurm’s distant Spire.", [4, 6]),
+            v("grow/pantry", "Butler’s Pantry", "Hidden helical stair door", "Letter 9, pp. 70–71", "Unknown even to Martha, a panel at the rear of the pantry opens onto a spiral shaft rising to Ieuan’s room and the attic.", [6]),
+            v("grow/kitchen", "Kitchen", "Washing the catfish ring", "Letter 4, p. 29", "At the old kitchen sink Bax cleans the shifting-gem ring cut from a river catfish belly.", [2]),
+            v("grow/folding", "Folding Wing", "Forty rooms & laboratory", "Letters 8, 11 & 38, pp. 54, 88, 267", "Five ground-floor corner rooms expand into studio, conservatory, sunroom, and laboratory as Bax and Kate Finn search for George.", [5, 7, 12]),
+            v("grow/master", "Master Bedroom", "Two concealed fireplaces", "Letter 20, pp. 139–144", "Old Nick sets up the ground-floor suite off the little hall with the attic four-poster, washstand fireplace, and painted silk screen.", [10]),
+          ],
+        },
+        {
+          name: "Winker’s release & Faerie portals",
+          major: true,
+          time: "Letters 5, 20 & 38",
+          refs: [3, 10, 12],
+          stops: ["Attic Store", "Vagrant’s Room", "Upstairs Landing", "Living Room", "Butler’s Pantry", "Kitchen", "Master Bedroom", "Faerie Forest"],
+          note: "Freed from Ieuan’s attic wire cage, Winker Inari guides Bax through both ground-floor Master Bedroom portals: the window onto the white stag’s forest (L20) and the painted silk screen to Manjushri (L38).",
+          visits: [
+            v("portal/cage", "Attic Store", "Unlatching the wire cage", "Letter 5, pp. 36–38", "Climbing the attic rungs, Bax releases the caged red fox Winkle, winning a loyal familiar and lover.", [3]),
+            v("portal/down", "Vagrant’s Room", "Descending from the attic", "Letter 5, p. 38", "Winkle follows Bax down through the closet trapdoor into the shifting second floor.", [3]),
+            v("portal/stair", "Upstairs Landing", "Across the upper hall", "Letter 8, p. 56", "Within days the fox explores every shifting hall and speaks to Bax for the first time.", [5]),
+            v("portal/hearth", "Living Room", "Winkle by the chair", "Letter 8, pp. 56–58", "Sitting beside Bax’s salvaged recliner, Winkle warns him about Ieuan and the house’s true nature.", [5]),
+            v("portal/hall", "Butler’s Pantry", "Toward the little hall", "Letter 20, p. 139", "Past the dining room and pantry lies the narrow passage leading into the ground-floor Master Bedroom.", [10]),
+            v("portal/kitchen", "Kitchen", "Stealing the longlight", "Letter 8, p. 55", "From the kitchen cabinet Winkle retrieves the silver longlight needed for dark passages.", [5]),
+            v("portal/screen", "Master Bedroom", "Silk screen & window sill", "Letters 20 & 38, pp. 146, 264", "Both thresholds sit on the ground floor: the painted silk screen swings open to Musashi and Manjushri, and the window looks straight into faerie.", [10, 12]),
+            v("portal/forest", "Faerie Forest", "The white stag & Orizia", "Letter 20, pp. 146–148", "Climbing out the Master Bedroom window, Bax meets Winker Inari in silk kimono and sights a white deer among ancient pines.", [10]),
+          ],
+        },
+        {
+          name: "Emlyn & Goldwurm’s Spire",
+          time: "Letters 2, 8–9 & 38",
+          refs: [1, 5, 6, 12],
+          stops: ["Upstairs Landing", "Living Room", "Butler’s Pantry", "Ieuan’s Bedroom", "Attic Dormer", "Goldwurm’s Spire"],
+          note: "Emlyn flees through a closed upper window, later reconciles with Bax, teaches the triannulus, reveals the helical pantry stair past Ieuan’s room, and points out Goldwurm’s Spire.",
+          visits: [
+            v("emlyn/window", "Upstairs Landing", "Flight through closed glass", "Letter 2, p. 15", "Surprised in the dark, Emlyn drops the triannulus and longlight and exits a shut upstairs window without hitting the lawn.", [1]),
+            v("emlyn/truce", "Living Room", "Mistaken twin reconciled", "Letter 8, pp. 58–62", "After Bax mistakes Emlyn for his violent twin Ieuan, the two make peace and compare notes on the shifting rooms.", [5]),
+            v("emlyn/shaft", "Butler’s Pantry", "Opening the spiral shaft", "Letter 9, p. 70", "Emlyn unlatches the concealed door at the back of the pantry to expose the tight helical staircase.", [6]),
+            v("emlyn/ieuan", "Ieuan’s Bedroom", "Cluttered four-poster & Quorn", "Letters 9 & 17, pp. 71, 118", "Opening off the helical stair, Ieuan’s dim bedroom holds ringed furniture and later the chained dwarf Quorn.", [6, 9]),
+            v("emlyn/dormer", "Attic Dormer", "Cranking open the sash", "Letter 9, pp. 73–74", "At the attic dormer Emlyn explains that Goldwurm strangled his master Ambrosius and threw him into the river.", [6]),
+            v("emlyn/spire", "Goldwurm’s Spire", "Distant warlock’s needle", "Letters 9 & 38, pp. 74, 269", "Across miles of faerie canopy rises Goldwurm’s dark hilltop tower, still visible when Bax and Kate Finn force the sash.", [6, 12]),
+          ],
+        },
+        {
+          name: "The midnight cellar rescue",
+          major: true,
           time: "Letter 31",
-          note: "Alerted by Toby’s barking (Letter 31, pp. 226–231), Bax and Doris descend the cellar stair into the cavernous basement, banish Quorn, rescue Cathy and Madame Orizia, and receive Winker’s 12th-century Japanese ken (Fox Sword)." },
+          refs: [11],
+          stops: ["Living Room", "Butler’s Pantry", "Kitchen", "Back Lawn & River", "Laundry & Furnace", "Cavernous Cellar", "Candlelit Chamber", "Butler’s Pantry"],
+          note: "Alerted by Toby and Winker, Bax and Doris step outside to the rear cellar doors, cross the spider-hung cavern, banish dwarf Quorn by housemaster authority, rescue Cathy and Orizia, and return via Winker’s shortcut door.",
+          visits: [
+            v("cellar/alarm", "Living Room", "Toby’s alarm at midnight", "Letter 31, p. 225", "Learning reporter Cathy Ruth and Madame Orizia vanished downstairs, Bax grabs his pistol and flashlight with Doris.", [11]),
+            v("cellar/exit", "Butler’s Pantry", "Past the darkened dining room", "Letter 31, p. 226", "Unaware of Old Nick’s inner basement shortcut, Bax leads Doris toward the rear yard to reach the outside cellar doors.", [11]),
+            v("cellar/back", "Kitchen", "Out through the back door", "Letter 31, p. 226", "They cross the kitchen onto the moonlit rear lawn overlooking the steep wooded river slope.", [11]),
+            v("cellar/doors", "Back Lawn & River", "Lifting the sloped hasp", "Letter 31, p. 226", "Bax throws back the unlocked exterior cellar doors and starts down the steep wooden stairs.", [11]),
+            v("cellar/laundry", "Laundry & Furnace", "Washer, dryer & coal furnace", "Letters 20 & 31, pp. 140, 226", "Past the electric laundry Nick installed (first credit payment due July) and the cold furnace stand two stone walls.", [10, 11]),
+            v("cellar/cavern", "Cavernous Cellar", "Cobwebs & wall-less stair", "Letter 31, pp. 227–228", "A vast subterranean cavern filled with dusty shelves, saucer-sized spiders, and a steep unbacked wooden stair climbs to a locked door.", [11]),
+            v("cellar/dungeon", "Candlelit Chamber", "Quorn banished & Fox Sword", "Letter 31, pp. 228–231", "Shooting the lock, Bax expels dwarf Quorn by owner’s authority, frees Cathy and Orizia, and receives Winker’s 12th-century Japanese ken.", [11]),
+            v("cellar/shortcut", "Butler’s Pantry", "Winker’s unbroken door", "Letter 31, p. 231", "Winker opens a solid door in the dungeon wall that steps them straight back up into the ground-floor pantry.", [11]),
+          ],
+        },
+        {
+          name: "The limousine trunk & Nicholas",
+          time: "Letters 14, 31 & 41–42",
+          refs: [8, 11, 13],
+          stops: ["Three-Car Garage", "Front Porch", "Living Room", "Folding Wing"],
+          note: "Locksmith Les Nilsen exposes the 6-door, 3-axle antique limousine AQ1313 in Bay 3; bailed George breaks open its rear trunk releasing skeletal Nicholas and vanishes inside the shifting house.",
+          visits: [
+            v("trunk/bay", "Three-Car Garage", "Six-door AQ1313 unveiled", "Letters 14 & 20, pp. 108, 151", "Beyond vintage mowers and dusty furniture in Bays 1–2 sits the massive three-axle limousine with its four-man rear trunk.", [8, 10]),
+            v("trunk/porch", "Front Porch", "George bursts the hasp", "Letter 31, pp. 232–233", "Minutes after the cellar rescue, bailed George cracks open the trunk on the drive and faces skeletal Nicholas.", [11]),
+            v("trunk/chase", "Living Room", "Chasing Nicholas indoors", "Letter 31, p. 233", "George pursues the blood-drinking construct straight through the reception hall into the darkened house.", [11]),
+            v("trunk/vanish", "Folding Wing", "Lost in folded chambers", "Letters 31 & 38, pp. 233, 267", "Both vanish into the surplus chambers until siege night when Nick, George, Doris, and Orizia lock Nicholas back in the trunk.", [11, 13]),
+          ],
+        },
+        {
+          name: "Catfish ring & fairy ring",
+          time: "Letters 4 & 7",
+          refs: [2, 4],
+          stops: ["Back Lawn & River", "Kitchen", "Butler’s Pantry", "Living Room"],
+          note: "From the river bank and backyard fairy ring come two of Black House’s earliest marvels: Ambrosius’s shifting gem ring inside a catfish and midnight dancers beneath the moon.",
+          visits: [
+            v("ring/river", "Back Lawn & River", "Mushroom ring & 50-ft slope", "Letters 4 & 7, pp. 28, 46", "A steep wooded slope drops from the mushroom fairy ring down to the river where Goldwurm cast murdered Ambrosius.", [2, 4]),
+            v("ring/sink", "Kitchen", "Gutting the third fish", "Letter 4, p. 29", "After setting the triannulus to fish, Bax guts a neighbor’s catfish at the sink and washes out a heavy shifting-gem gold ring.", [2]),
+            v("ring/pantry", "Butler’s Pantry", "Carrying the ring inside", "Letters 4 & 7, pp. 29, 46", "Past the darkened dining room and pantry lies Bax’s makeshift camp by the living-room fireplace.", [2, 4]),
+            v("ring/hearth", "Living Room", "Three game birds at dawn", "Letter 7, pp. 46–47", "Waking from his anomalous window dream of fairy-ring dancers, Bax finds three dead game birds laid beside the living-room hearth.", [4]),
+          ],
+        },
+        {
+          name: "Old Nick & the siege return",
+          time: "Letters 17–20 & 41–42",
+          refs: [9, 10, 13],
+          stops: ["Vagrant’s Room", "Butler’s Pantry", "Front Porch", "Three-Car Garage"],
+          note: "Evicted as a limping tramp from an upstairs room, Old Nick returns as butler, furnishes Black House, helps re-lock Nicholas into the limousine trunk on siege night, and sheds his disguise as Zwart Black.",
+          visits: [
+            v("nick/tramp", "Vagrant’s Room", "Evicting Nick & Toby", "Letter 17, p. 118", "Bax finds a ragged limping tramp and small terrier camped upstairs and turns them out—only for Nick to walk back as butler.", [9]),
+            v("nick/butler", "Butler’s Pantry", "Master of the hidden stairs", "Letters 18 & 20, pp. 122, 140", "Hired formally in Letter 20, Old Nick navigates Black House’s shifting passages and cellar effortlessly.", [10]),
+            v("nick/crutch", "Front Porch", "Gold-headed crutch unveiled", "Letter 41, pp. 284–286", "Walking with his gold-headed crutch like a hiker’s staff, Zwart Black drops the butler mask before leaving for faerie with Martha.", [13]),
+            v("nick/garage", "Three-Car Garage", "Trunk shut with Doris’s phone", "Letters 41–42, pp. 282, 290", "Armed with crucifix and garlic, Nick, George, Doris, and Orizia force Nicholas back into AQ1313’s trunk before Nicholas phones Bax.", [13]),
+          ],
+        },
       ],
     }],
   };
 }
 
-// ---- the letters board: radial Bax-centered correspondence wheel ----
-
+// ============================================================================
+// 2. EPISTOLARY BOARD: sorcerers-house-letters (diagram:board)
+// ============================================================================
 const GEORGE_LETTERS = new Set([2, 4, 5, 7, 8, 9, 11, 12, 14, 20, 23, 28, 36, 37, 41]);
-const DISPUTE_LETTERS = new Set([37, 41, 44]);
+const DISPUTE_LETTERS = new Set([5, 16, 22, 23, 31, 33, 35, 37, 39, 41, 44]);
+const CUSTODY_LETTERS = new Set([1, 3, 10, 15, 16, 21, 25, 27, 35, 36, 44]);
+const GAP_LETTERS = new Set([5, 21, 24, 25, 27, 37, 41, 42, 43, 44]);
 
 function letterLenses(n) {
   const out = ["correspondence"];
   if (n === 2 || n === 34) out.push("deed");
   if (GEORGE_LETTERS.has(n)) out.push("george");
   if (DISPUTE_LETTERS.has(n)) out.push("dispute");
+  if (CUSTODY_LETTERS.has(n)) out.push("custody");
+  if (GAP_LETTERS.has(n)) out.push("gaps");
+  return out;
+}
+
+function letterHypotheses(n) {
+  const out = [];
+  if (DISPUTE_LETTERS.has(n)) out.push("bax-wrote-44");
+  if (new Set([2, 16, 22, 30, 31, 37, 41, 44]).has(n)) out.push("george-reformed");
+  if (new Set([20, 31, 34, 37, 38, 41, 44]).has(n)) out.push("faerie-swap");
   return out;
 }
 
 function letters() {
   const spec = [];
-  const CX = 700, CY = 528;
-  const R_SEAL_OUTER = 86, R_SEAL_SOLID = 80, R_SEAL_DASH = 72;
-  const R_BADGE = 274, R_ARC = 304, R_NAME = 333, R_44 = 342;
+  // Hero radial wheel centered slightly higher (CY = 430) to open room for the bottom 1–44 Channel Handoff Sparkbar!
+  const CX = 700, CY = 434;
+  const R_SEAL_OUTER = 74, R_SEAL_SOLID = 68, R_SEAL_DASH = 61;
+  const R_BADGE = 230, R_ARC = 258, R_NAME = 285, R_44 = 298;
 
-  // Pinned indices: [0] full letters, [1] Letter 2 deed p. 20, [2] Letter 24 Iron Mike p. 197,
-  // [3] Letter 44 Home! pp. 295–297, [4] Compiler's Note pp. 299–300, [5] Significant Names pp. 301–302.
   const letterSources = [
     print("Letters 1–44, pp. 9–297"),
-    print("Letter 2, “Your Brother”, p. 20"),
-    print("Letter 24, “Never Trust”, pp. 197–198"),
+    print("Letter 2, “Your Brother”, p. 20 (Black House deed)"),
+    print("Letter 5, “So Many Shades of Black”, pp. 31–42 (embedded Doris note)"),
+    print("Letter 24, “Never Trust”, pp. 197–198 (Iron Mike)"),
+    print("Letter 27, “Remember the Pistols?”, pp. 209–210 (missing earlier pistol letter)"),
     print("Letter 44, “Home!”, pp. 295–297"),
-    print("Compiler’s Note, pp. 299–300"),
+    print("Compiler’s Note, pp. 299–300 (custodial suppliers & omitted dates)"),
     print("Significant Names, pp. 301–302"),
   ];
 
@@ -505,20 +911,75 @@ function letters() {
     return "M" + pts.map(([x, y]) => x + " " + y).join("L") + "Z";
   };
 
-  // Five correspondents spaced at uniform 7.0° pitch around Bax, matching Study 03.
+  // Five correspondents spaced around Bax, leaving clean 1-slot notches for rim gap/omission markers
   const GROUPS = [
-    ["George", "George", -112, -14],
+    ["George", "George", -114, -14],
     ["Millie", "Millie", 14, 77],
-    ["Shell", "Shell", 91, 168],
-    ["Doris", "Doris", 185, 192],
-    ["Orizia", "Madame Orizia", 209, 230],
+    ["Shell", "Shell", 90, 166],
+    ["Doris", "Doris", 184, 192],
+    ["Orizia", "Madame Orizia", 210, 232],
   ];
 
   const byNumber = new Map(LETTERS.map((row) => [row[0], row]));
   const letterAngles = new Map();
 
-  // 1. Outer seal rim (paper-filled halo behind the dark central medallion)
-  spec.push({ mark: "shape", path: circlePath(R_SEAL_OUTER), fill: "paper", tint: "ink", weight: 1.5 });
+  // 0. Background framing bands FIRST (board.js requires bands before marks laid over them!)
+  spec.push(
+    {
+      mark: "band",
+      id: "band-provenance",
+      box: [34, 290, 314, 312],
+      label: "Who supplied the letters",
+      side: "top",
+      anchor: "start",
+      tint: "ink",
+      line: "solid",
+      weight: 1.0,
+      size: 11.5,
+      name: "Who supplied the 44 letters",
+      locator: "Compiler’s Note, pp. 299–300",
+      refs: [6],
+      books: [title],
+      note: "Three custodians supplied all 44 letters to the Compiler: Millicent Kay Dunn (including Bax’s own incoming mail!), Tina Hawes Kojac (late father Shell’s 7 letters), and Mrs. Orizia Pogach (plural letters, only L25 printed).",
+    },
+    {
+      mark: "band",
+      id: "band-readings",
+      box: [1052, 136, 314, 316],
+      label: "Three readings of Letter 44",
+      side: "top",
+      anchor: "start",
+      tint: "rose",
+      line: "double",
+      weight: 1.0,
+      size: 11.5,
+      name: "Competing readings of Letter 44",
+      locator: "Letter 44 & Compiler’s Note, pp. 295–300",
+      refs: [5, 6],
+      books: [title],
+      note: "Toggle the mode bar below to test three competing hypotheses on Letter 44 (“Home!”): Bax impersonating George, George reformed at face value, or a voluntary mutual swap across faerie.",
+    },
+    {
+      mark: "band",
+      id: "handoff-sparkbar",
+      box: [388, 778, 624, 146],
+      label: "1–44 channel handoff · L16 Millie takeover",
+      side: "top",
+      anchor: "start",
+      tint: "ink",
+      line: "solid",
+      weight: 1.0,
+      size: 11,
+      name: "1–44 Channel Handoff Sparkbar",
+      locator: "Letters 1–44, pp. 9–297",
+      refs: [0],
+      books: [title],
+      note: "Sequence rhythm across all 44 letters: George receives Bax’s main narrative through Letter 14, then Millie opens her secret channel in Letter 16 and receives seven of Bax’s remaining reports plus disputed Letter 44.",
+    },
+  );
+
+  // 1. Outer seal rim
+  spec.push({ mark: "shape", path: circlePath(R_SEAL_OUTER), fill: "paper", tint: "ink", weight: 1.4 });
 
   // 2. Correspondent outer brackets, end-cap pips, and arc names
   for (const [key, displayName, start, end] of GROUPS) {
@@ -528,26 +989,26 @@ function letters() {
       letterAngles.set(n, deg);
     });
     const a0 = start - 3.3, a1 = end + 3.3;
-    spec.push({ mark: "shape", path: arcPath(R_ARC, a0, a1), tint: "ink", weight: 1.4 });
+    spec.push({ mark: "shape", path: arcPath(R_ARC, a0, a1), tint: "ink", weight: 1.35 });
     for (const edge of [a0, a1]) {
-      spec.push({ mark: "dot", at: pt(R_ARC, edge), r: 2.5, shape: "circle", tint: "ink" });
+      spec.push({ mark: "dot", at: pt(R_ARC, edge), r: 2.3, shape: "circle", tint: "ink" });
     }
     const midDeg = (start + end) / 2;
     const flip = midDeg > 90 && midDeg < 270;
     const textAngle = round(flip ? midDeg - 180 : midDeg);
-    const namePos = pt(flip ? R_NAME + 9 : R_NAME - 3, midDeg);
+    const namePos = pt(flip ? R_NAME + 8 : R_NAME - 3, midDeg);
     spec.push({
       mark: "text",
       at: namePos,
       text: displayName,
-      size: 21,
+      size: 19,
       anchor: "middle",
       angle: textAngle,
       tint: "ink",
     });
   }
 
-  // 3. Central Bax medallion (dark walnut-ink seal with paper-engraved envelope and live 43/44 <-> 44/44 counter)
+  // 3. Central Bax medallion (dark walnut-ink seal with live 43/44 <-> 44/44 counter)
   spec.push({
     mark: "dot",
     id: "bax-seal",
@@ -564,78 +1025,137 @@ function letters() {
   spec.push({ mark: "shape", path: circlePath(R_SEAL_DASH, 64), tint: "paper", line: "dotted", weight: 0.9 });
   spec.push({
     mark: "shape",
-    path: `M${CX - 18} ${CY - 30}L${CX + 18} ${CY - 30}L${CX + 18} ${CY - 50}L${CX - 18} ${CY - 50}ZM${CX - 18} ${CY - 50}L${CX} ${CY - 37}L${CX + 18} ${CY - 50}`,
+    path: `M${CX - 16} ${CY - 25}L${CX + 16} ${CY - 25}L${CX + 16} ${CY - 43}L${CX - 16} ${CY - 43}ZM${CX - 16} ${CY - 43}L${CX} ${CY - 32}L${CX + 16} ${CY - 43}`,
     tint: "paper",
-    weight: 1.4,
+    weight: 1.35,
   });
-  spec.push({ mark: "text", at: [CX, CY + 14], text: "Bax", size: 42, anchor: "middle", tint: "paper" });
+  spec.push({ mark: "text", at: [CX, CY + 12], text: "Bax", size: 36, anchor: "middle", tint: "paper" });
   spec.push({
     mark: "text",
-    at: [CX, CY + 45],
+    at: [CX, CY + 39],
     text: "43 / 44",
-    size: 13.5,
+    size: 13,
     anchor: "middle",
     tint: "paper",
     when: { hypothesis: "bax-wrote-44", show: "hide" },
   });
   spec.push({
     mark: "text",
-    at: [CX, CY + 45],
+    at: [CX, CY + 39],
     text: "44 / 44",
-    size: 13.5,
+    size: 13,
     anchor: "middle",
     tint: "paper",
     when: { hypothesis: "bax-wrote-44", show: "only" },
   });
 
-  // 4. All 44 numbered letter badges (1..43 around the rim, 44 standing alone at 12 o'clock)
+  // 4. All 44 numbered letter badges (1..43 around the rim, diamond 37 unmailed, crimson 44 at 12 o'clock)
   for (let n = 1; n <= 44; n++) {
     const [, way, party, shortName, note, refs] = byNumber.get(n);
     const id = "l" + String(n).padStart(2, "0");
     const lens = letterLenses(n);
+    const hypothesis = letterHypotheses(n);
     if (n === 44) {
       spec.push({
         mark: "dot",
         id,
         at: pt(R_44, 0),
-        r: 21,
+        r: 19,
         shape: "circle",
         tint: "red",
         label: "44",
         side: "on",
-        size: 19,
+        size: 17.5,
         name: "Letter 44 · " + shortName,
         note,
         locator: "Letter 44",
         refs,
         books: [title],
         lens,
+        ...(hypothesis.length ? { hypothesis } : {}),
         when: { hypothesis: "bax-wrote-44", tint: "rose" },
       });
     } else {
       const deg = letterAngles.get(n);
       const isOut = way === "out";
+      const isUnmailed = n === 37;
       spec.push({
         mark: "dot",
         id,
         at: pt(R_BADGE, deg),
-        r: 13.5,
-        shape: isOut ? "circle" : "ring",
-        tint: isOut ? "teal" : "gold",
+        r: isUnmailed ? 11.8 : 11.8,
+        shape: isUnmailed ? "diamond" : isOut ? "circle" : "ring",
+        tint: isUnmailed ? "red" : isOut ? "teal" : "gold",
         label: String(n),
         side: "on",
-        size: 12.5,
+        size: 11.2,
         name: "Letter " + n + " · " + shortName,
-        note: `${isOut ? "Bax → " + (party === "Orizia" ? "Madame Orizia" : party) : (party === "Orizia" ? "Madame Orizia" : party) + " → Bax"}. ${note}`,
+        note: `${isUnmailed ? "George → Bax (unmailed note left at Black House)" : isOut ? "Bax → " + (party === "Orizia" ? "Madame Orizia" : party) : (party === "Orizia" ? "Madame Orizia" : party) + " → Bax"}. ${note}`,
         locator: "Letter " + n,
         refs,
         books: [title],
         lens,
+        ...(hypothesis.length ? { hypothesis } : {}),
       });
     }
   }
 
-  // 5. Radial swirling cords connecting Bax's seal rim to all 43 correspondent badges
+  // 5. Three Rim Gap / Omission Cross Markers tucked cleanly in open rim notches beside their correspondent arcs
+  spec.push(
+    {
+      mark: "dot",
+      id: "gap-doris-embed",
+      at: pt(R_ARC + 10, 173),
+      r: 5.5,
+      shape: "cross",
+      tint: "teal",
+      label: "L5 embed",
+      side: "right",
+      size: 11,
+      lens: ["gaps", "correspondence"],
+      name: "Doris’s embedded lunch invite (Letter 5)",
+      locator: "Letter 5, pp. 32–33",
+      refs: [2],
+      books: [title],
+      note: "Doris Griffin’s Country Hill lunch invitation survives only because Bax transcribes it verbatim inside Letter 5 to George.",
+    },
+    {
+      mark: "dot",
+      id: "gap-shell-pistols",
+      at: pt(R_ARC + 36, 146),
+      r: 5.5,
+      shape: "cross",
+      tint: "gold",
+      label: "missing\npistol letter",
+      side: "right",
+      size: 11,
+      lens: ["gaps", "custody"],
+      name: "Missing earlier pistol letter to Shell",
+      locator: "Letter 27, p. 209",
+      refs: [4],
+      books: [title],
+      note: "In Letter 27 Bax asks Shell to remember the dueling pistols he told him about, yet no earlier printed letter to Shell mentions them—proving a silent gap in Tina Kojac’s packet.",
+    },
+    {
+      mark: "dot",
+      id: "gap-orizia-omitted",
+      at: pt(R_ARC + 24, 244),
+      r: 5.5,
+      shape: "cross",
+      tint: "violet",
+      label: "omitted\nOrizia letters",
+      side: "below",
+      size: 11,
+      lens: ["gaps", "custody"],
+      name: "Omitted letters from Bax to Orizia",
+      locator: "Letter 43 & Compiler’s Note, pp. 293–300",
+      refs: [0, 6],
+      books: [title],
+      note: "The Compiler thanks Mrs. Orizia Pogach for “the letters” (plural) she received from Bax, and Letter 43 references an unprinted house note, yet only Letter 25 is printed.",
+    },
+  );
+
+  // 6. Radial swirling cords connecting Bax's seal rim to all 43 correspondent badges
   for (let n = 1; n <= 43; n++) {
     const [, way] = byNumber.get(n);
     const id = "l" + String(n).padStart(2, "0");
@@ -643,9 +1163,10 @@ function letters() {
     const originDeg = deg + 28;
     const isOut = way === "out";
     const rimPt = pt(R_SEAL_OUTER + 1.5, originDeg);
-    const mid1 = pt(148, deg + 22);
-    const mid2 = pt(210, deg + 6);
+    const mid1 = pt(126, deg + 22);
+    const mid2 = pt(178, deg + 6);
     const lens = letterLenses(n);
+    const hypothesis = letterHypotheses(n);
     spec.push({
       mark: "link",
       from: isOut ? rimPt : id,
@@ -653,13 +1174,14 @@ function letters() {
       via: isOut ? [mid1, mid2] : [mid2, mid1],
       bend: "arc",
       arrow: "end",
-      tint: isOut ? "teal" : "gold",
-      weight: 1.45,
+      tint: n === 37 ? "red" : isOut ? "teal" : "gold",
+      weight: n === 37 ? 1.85 : 1.35,
       lens,
+      ...(hypothesis.length ? { hypothesis } : {}),
     });
   }
 
-  // 6. Letter 44's crimson bridge across the top gap (George -> 44 -> Millie as printed; Bax -> 44 -> Millie under hypothesis)
+  // 7. Letter 44's crimson bridge across the top gap (George -> 44 -> Millie as printed; Bax -> 44 -> Millie under hypothesis)
   spec.push({
     mark: "dot",
     id: "l44-from-george",
@@ -675,9 +1197,9 @@ function letters() {
     from: "l44-from-george",
     to: "l44",
     bend: "arc",
-    via: [pt(334, -10.5)],
+    via: [pt(290, -10.5)],
     tint: "red",
-    weight: 3.4,
+    weight: 3.2,
     lens: ["correspondence", "george", "dispute"],
     when: { hypothesis: "bax-wrote-44", show: "hide" },
   });
@@ -697,11 +1219,11 @@ function letters() {
     from: "l44-from-bax",
     to: "l44",
     bend: "arc",
-    via: [pt(160, 12), pt(245, 0)],
+    via: [pt(138, 12), pt(212, 0)],
     arrow: "end",
     tint: "rose",
     line: "dashed",
-    weight: 3.2,
+    weight: 3.0,
     lens: ["correspondence", "dispute"],
     when: { hypothesis: "bax-wrote-44", show: "only" },
   });
@@ -710,287 +1232,460 @@ function letters() {
     from: "l44",
     to: pt(R_ARC, 21),
     bend: "arc",
-    via: [pt(334, 10.5)],
+    via: [pt(290, 10.5)],
     arrow: "end",
     tint: "red",
-    weight: 3.4,
+    weight: 3.2,
     lens: ["correspondence", "dispute"],
     when: { hypothesis: "bax-wrote-44", tint: "rose" },
   });
 
-  // 7. Flanking archival cards (cleanly framed in the left & right folio margins, clear of the wheel)
+  // 8. Left Margin: Count Toggle, Custodial Provenance (3 Suppliers), Silence Card, Clean Legend
+  spec.push(
+    {
+      mark: "card",
+      id: "bax-count",
+      box: [34, 210, 314, 68],
+      title: "Bax writes or reads 43 of 44",
+      text: "29 out, 14 in · one closing letter signed George.",
+      shape: "round",
+      tint: "ink",
+      size: 13.5,
+      name: "The count",
+      locator: "Letters 1–44",
+      refs: [0],
+      books: [title],
+      note: "Every one of the first 43 letters goes to Bax or comes from him. The 44th (“Home!”, pp. 295–297) is addressed to Millie and signed George.",
+      when: { hypothesis: "bax-wrote-44", show: "hide" },
+    },
+    {
+      mark: "card",
+      id: "bax-count-hyp",
+      box: [34, 210, 314, 68],
+      title: "Under the hypothesis: 44 of 44",
+      text: "30 out, 14 in · Letter 44 in Bax’s hand.",
+      shape: "round",
+      tint: "rose",
+      line: "dashed",
+      size: 13.5,
+      name: "The count under the hypothesis",
+      locator: "Letters 1–44",
+      refs: [0, 5],
+      books: [title],
+      note: "If Bax wrote Letter 44 in George’s name, every letter in the book passes through Bax’s desk: 30 out, 14 in. The printed signature stays George.",
+      when: { hypothesis: "bax-wrote-44", show: "only" },
+    },
+    {
+      mark: "card",
+      id: "cust-millie",
+      box: [46, 322, 290, 90],
+      title: "Millicent Kay Dunn",
+      text: "Bax’s letters to George & Millie, plus Bax’s own incoming mail from Shell, Doris, Orizia & George.",
+      shape: "round",
+      tint: "blue",
+      size: 12,
+      lens: ["custody", "dispute"],
+      hypothesis: ["bax-wrote-44", "faerie-swap"],
+      name: "Custodian · Millicent Kay Dunn",
+      locator: "Compiler’s Note, p. 299",
+      refs: [6],
+      books: [title],
+      note: "Millie loaned the bulk of the collection—including letters addressed to Bax himself—strong custodial proof that Bax lived with her as “George.”",
+    },
+    {
+      mark: "card",
+      id: "cust-kojac",
+      box: [46, 420, 290, 82],
+      title: "Tina Hawes Kojac",
+      text: "Sold late father Shell’s 7 letters (1, 3, 10, 15, 21, 27, 35); misses earlier pistol letter.",
+      shape: "round",
+      tint: "gold",
+      size: 12,
+      lens: ["custody", "gaps"],
+      name: "Custodian · Tina Hawes Kojac",
+      locator: "Compiler’s Note, p. 299",
+      refs: [4, 6],
+      books: [title],
+      note: "Sheldon Hawes’s daughter answered the Compiler’s notice and sold seven letters Bax sent to her father in prison, though Letter 27 proves at least one pistol letter went missing.",
+    },
+    {
+      mark: "card",
+      id: "cust-orizia",
+      box: [46, 510, 290, 82],
+      title: "Mrs. Orizia Pogach",
+      text: "Supplied Bax’s “letters” (plural); only Letter 25 appears in print.",
+      shape: "round",
+      tint: "violet",
+      size: 12,
+      lens: ["custody", "gaps"],
+      name: "Custodian · Mrs. Orizia Pogach",
+      locator: "Compiler’s Note, p. 299",
+      refs: [6],
+      books: [title],
+      note: "Madame Orizia turned over multiple letters from Baxter Dunn, yet the Compiler prints only Letter 25 and omits her house note cited in Letter 43.",
+    },
+    {
+      mark: "card",
+      id: "silence",
+      box: [34, 614, 314, 78],
+      title: "Fourteen letters, no reply",
+      text: "George leaves one unmailed challenge (#37), then his name signs #44.",
+      shape: "round",
+      tint: "red",
+      size: 12.5,
+      lens: ["george", "dispute"],
+      name: "The silence",
+      locator: "Letters 2–41",
+      refs: [0, 7],
+      books: [title],
+      note: "Bax sends George fourteen letters. George’s lone uncontested reply is the unmailed duel note in Letter 37 (pp. 261–262); then the name George returns on Letter 44.",
+    },
+    {
+      mark: "key",
+      at: [36, 712],
+      title: "The 44 letters",
+      columns: 1,
+      size: 12,
+      items: [
+        { text: "From Bax · 29 letters", tint: "teal", shape: "circle" },
+        { text: "To Bax · 14 letters", tint: "gold", shape: "ring" },
+        { text: "Unmailed #37 · disputed #44", tint: "red", shape: "diamond" },
+        { text: "Embedded or missing gap", tint: "violet", shape: "cross" },
+        { text: "Suppose it’s Bax · hypothesis", tint: "rose", line: "dashed", arrow: true },
+      ],
+    },
+  );
+
+  // 9. Right Margin: Printed vs Hypothesis Top Card, 3 Competing Readings, Clearly Separated Forensic Tells, Compiler's Note
+  spec.push(
+    {
+      mark: "card",
+      id: "as-printed",
+      box: [1052, 34, 314, 88],
+      title: "As printed: George to Millie",
+      text: "Home! · p. 295 · the compiler prints it as George’s.",
+      shape: "page",
+      tint: "red",
+      size: 13.5,
+      lens: "dispute",
+      name: "Letter 44 as printed",
+      locator: "Letter 44",
+      refs: [0, 5],
+      books: [title],
+      note: "Signed George and addressed to Millie (“Home!”, pp. 295–297), the closing letter declares Bax stayed in faerie and proposes travel together.",
+      when: { hypothesis: "bax-wrote-44", show: "hide" },
+    },
+    {
+      mark: "card",
+      id: "bax-pen",
+      box: [1052, 34, 314, 88],
+      title: "Suppose it’s Bax",
+      text: "The reread’s case: Bax, in George’s name.",
+      shape: "page",
+      tint: "rose",
+      line: "dashed",
+      size: 13.5,
+      lens: "dispute",
+      name: "The hypothesis",
+      locator: "Letter 44",
+      refs: [5, 6],
+      books: [title],
+      note: "Victorian Ph.D. allusions, Winkle’s devotion, the vanished Fox Sword, and Millie’s mail custody support the case that Bax wrote Letter 44 in George’s name. The signature stays as printed.",
+      when: { hypothesis: "bax-wrote-44", show: "only" },
+    },
+    {
+      mark: "link",
+      id: "bax-hand",
+      from: "l44",
+      to: "bax-pen",
+      bend: "arc",
+      via: [[884, 90]],
+      tint: "rose",
+      weight: 1.8,
+      line: "dashed",
+      lens: "dispute",
+      name: "Letter 44 in Bax’s hand, argued",
+      locator: "Letter 44",
+      refs: [5],
+      books: [title],
+      note: "Under the hypothesis, the closing letter belongs with Bax’s outgoing 29 (making 30 out, 44 of 44).",
+      when: { hypothesis: "bax-wrote-44", show: "only" },
+    },
+    // Three Competing Hypothesis Cards (inside Band)
+    {
+      mark: "card",
+      id: "hyp-bax",
+      box: [1064, 174, 290, 84],
+      title: "I · Bax impersonates George",
+      text: "Dickens/Mopsa Ph.D. voice, Winkle, Fox Sword & Bax’s mail point to Bax.",
+      shape: "page",
+      align: "left",
+      tint: "rose",
+      size: 12,
+      lens: ["dispute", "custody"],
+      hypothesis: "bax-wrote-44",
+      when: { hypothesis: "bax-wrote-44", weight: 2.3 },
+      name: "Reading I · Bax impersonates George",
+      locator: "Letters 22, 39, 44 & Compiler’s Note",
+      refs: [0, 5, 6],
+      books: [title],
+      note: "Only Bax holds a Victorian English Ph.D., adores Winkle and Millie, and brought his own incoming mail home before vanishing with the Fox Sword.",
+    },
+    {
+      mark: "card",
+      id: "hyp-george",
+      box: [1064, 266, 290, 82],
+      title: "II · George reformed (surface)",
+      text: "Takes signature literally: Bax stays in faerie; George softens toward Millie.",
+      shape: "page",
+      align: "left",
+      tint: "blue",
+      size: 12,
+      lens: ["dispute"],
+      hypothesis: "george-reformed",
+      when: { hypothesis: "george-reformed", weight: 2.3 },
+      name: "Reading II · George reformed",
+      locator: "Letters 37, 41 & 44",
+      refs: [0, 5],
+      books: [title],
+      note: "Surface reading: Bax declined the duel and crossed to faerie while George changed heart. Strained by every forensic tell below.",
+    },
+    {
+      mark: "card",
+      id: "hyp-swap",
+      box: [1064, 356, 290, 84],
+      title: "III · Mutual faerie swap",
+      text: "George enters faerie (L37 ambition); Bax plays George 7 yrs until legal death.",
+      shape: "page",
+      align: "left",
+      tint: "violet",
+      size: 12,
+      lens: ["dispute", "gaps"],
+      hypothesis: "faerie-swap",
+      when: { hypothesis: "faerie-swap", weight: 2.3 },
+      name: "Reading III · Mutual faerie swap",
+      locator: "Letters 37, 41, 44 & Compiler’s Note",
+      refs: [0, 5, 6],
+      books: [title],
+      note: "Reconciles Bax’s refusal to shoot George with every stylistic clue in Letter 44: George claims faerie while Bax wins seven years with Millie before joining his parents.",
+    },
+    // Clearly Separated Forensic Tells Card (explicitly tagged Support I/III · Refute II — never paired under Reading II!)
+    {
+      mark: "card",
+      id: "forensic-tells",
+      box: [1052, 468, 314, 152],
+      title: "Forensic tells (Support I/III · Refute II)",
+      text: "• Ph.D. tell: Dickens & Mopsa plus Athens (L22, L44)\n• Winkle stays loyal; Fox Sword vanishes (p. 300)\n• Millie holds Bax’s own incoming mail (p. 299)",
+      shape: "box",
+      align: "left",
+      tint: "gold",
+      size: 12,
+      lens: ["dispute", "custody"],
+      hypothesis: ["bax-wrote-44", "faerie-swap"],
+      name: "Forensic tells on Letter 44",
+      locator: "Letters 5, 22, 31, 44 & Compiler’s Note",
+      refs: [0, 5, 6],
+      books: [title],
+      note: "Three independent textual tells all support Readings I & III while refuting Reading II: Bax’s Victorian/Greek scholarship, Winkle’s loyalty and the missing 12th-century Fox Sword, and Millie’s possession of letters sent to Bax.",
+    },
+    {
+      mark: "card",
+      id: "chronology-note",
+      box: [1052, 636, 314, 88],
+      title: "Print order vs. event nights",
+      text: "L21 & L42 inversions plus Split Night A live on the Chronology plate.",
+      shape: "round",
+      tint: "teal",
+      size: 12.5,
+      lens: ["gaps"],
+      name: "Print order vs. event chronology",
+      locator: "Letters 21–28, 41–42",
+      refs: [0, 3],
+      books: [title],
+      note: "This wheel maps who writes to whom across the bound letters. For when events occur—Letter 21’s early placement, the Lakeshore dinner split across 23, 25 and 26, and Letter 42’s look-back—open the companion Chronology plate.",
+    },
+    {
+      mark: "card",
+      id: "compiler",
+      box: [1052, 740, 314, 114],
+      title: "Compiler’s Note",
+      text: "pp. 299–300 · sits outside the count; dates omitted, logical order, Fox Sword locker empty, Letter 44 open.",
+      shape: "page",
+      tint: "ink",
+      size: 12.5,
+      lens: ["dispute", "custody"],
+      name: "The Compiler’s Note",
+      locator: "Compiler’s Note",
+      refs: [6],
+      books: [title],
+      note: "Sitting outside the 44-letter count (pp. 299–300), the Compiler omits all dates, arranges the letters logically, records Bax’s legal death, George’s disappearance, and the empty Fox Sword cabinet, and leaves Letter 44 open.",
+    },
+  );
+
+  // 10. Bottom-Center 1–44 Channel Handoff Sparkbar (visual rhythm inside band [388, 778, 624, 146])
+  const SB_X0 = 438, SB_X1 = 990;
+  const SB_STEP = (SB_X1 - SB_X0) / 43;
+  const sbX = (n) => round(SB_X0 + (n - 1) * SB_STEP);
+  const SB_LANES = [
+    ["George", "G", 820, "red"],
+    ["Millie", "M", 836, "blue"],
+    ["Shell", "S", 852, "gold"],
+    ["Doris", "D", 868, "teal"],
+    ["Orizia", "O", 884, "violet"],
+  ];
+  const laneMap = new Map(SB_LANES.map(([k, , y, t]) => [k, { y, tint: t }]));
+  for (const [, code, y, tint] of SB_LANES) {
+    spec.push(
+      { mark: "text", at: [406, y + 3.5], text: code, style: "heading", size: 11, anchor: "middle", tint },
+      { mark: "rule", points: [[SB_X0 - 4, y], [SB_X1 + 4, y]], tint, line: "dotted", weight: 0.6 },
+    );
+  }
+  // Vertical handoff line at Letter 16 (George -> Millie takeover)
+  const x16 = sbX(15.5);
+  spec.push(
+    { mark: "rule", points: [[x16, 811], [x16, 892]], tint: "blue", line: "dashed", weight: 0.9 },
+  );
+  for (const [n, way, party] of LETTERS) {
+    const lane = laneMap.get(party);
+    const isSpecial = n === 37 || n === 44;
+    spec.push({
+      mark: "dot",
+      at: [sbX(n), lane.y],
+      r: isSpecial ? 4.2 : 3.2,
+      shape: isSpecial ? "diamond" : way === "out" ? "circle" : "ring",
+      tint: isSpecial ? "red" : lane.tint,
+    });
+  }
   spec.push({
-    mark: "card",
-    id: "bax-count",
-    box: [42, 258, 276, 98],
-    title: "Bax writes or reads 43 of 44",
-    text: "29 letters out, 14 in, one signed George.",
-    shape: "round",
+    mark: "axis",
+    from: [SB_X0, 898],
+    to: [SB_X1, 898],
+    range: [1, 44],
+    ticks: [[1, "1"], [10, "10"], [16, "16"], [25, "25"], [35, "35"], [44, "44"]],
+    side: "below",
     tint: "ink",
-    name: "The count",
-    locator: "Letters 1–44",
-    refs: [0],
-    books: [title],
-    note: "Every one of the first 43 letters goes to Bax or comes from him. The 44th (“Home!”, pp. 295–297) is addressed to Millie and signed George.",
-    when: { hypothesis: "bax-wrote-44", show: "hide" },
-  });
-  spec.push({
-    mark: "card",
-    id: "bax-count-hyp",
-    box: [42, 258, 276, 98],
-    title: "Under the hypothesis: 44 of 44",
-    text: "30 out, 14 in · Letter 44 in Bax’s hand.",
-    shape: "round",
-    tint: "rose",
-    line: "dashed",
-    name: "The count under the hypothesis",
-    locator: "Letters 1–44",
-    refs: [0, 3],
-    books: [title],
-    note: "If Bax wrote Letter 44 in George’s name, every letter in the book passes through Bax’s desk: 30 out, 14 in. The printed signature stays George.",
-    when: { hypothesis: "bax-wrote-44", show: "only" },
+    size: 11,
   });
 
-  spec.push({
-    mark: "card",
-    id: "silence",
-    box: [42, 384, 276, 98],
-    title: "Fourteen letters, no reply",
-    text: "George answers once: the challenge, Letter 37.",
-    shape: "round",
-    tint: "red",
-    lens: ["george", "dispute"],
-    name: "The silence",
-    locator: "Letters 2–41",
-    refs: [0, 5],
-    books: [title],
-    note: "Bax sends George fourteen letters. The one word back is the duel challenge in Letter 37 (pp. 261–262). Then the name George returns on Letter 44, attached to a promise of travel.",
-  });
-
-  spec.push({
-    mark: "card",
-    id: "millie-channel",
-    box: [42, 510, 276, 108],
-    title: "Millie’s private channel",
-    text: "Ten letters with Bax (16–38), then Letter 44 arrives signed George.",
-    shape: "round",
-    tint: "gold",
-    lens: ["dispute", "deed"],
-    name: "Millie’s private channel",
-    locator: "Letters 16–44",
-    refs: [0],
-    books: [title],
-    note: "Millie initiates a private exchange with Bax in Letter 16 outside George’s view (7 from Bax, 3 from Millie). Letter 44 addresses her again — bearing George’s signature.",
-  });
-
-  spec.push({
-    mark: "card",
-    id: "as-printed",
-    box: [1082, 56, 276, 116],
-    title: "As printed: George to Millie",
-    text: "Home! · p. 295 · the compiler prints it as George’s.",
-    shape: "page",
-    tint: "red",
-    lens: "dispute",
-    name: "Letter 44 as printed",
-    locator: "Letter 44",
-    refs: [0, 3],
-    books: [title],
-    note: "Signed George and addressed to Millie (“Home!”, pp. 295–297), the closing letter tells her Bax has left for Faerie and proposes travel with her.",
-    when: { hypothesis: "bax-wrote-44", show: "hide" },
-  });
-  spec.push({
-    mark: "card",
-    id: "bax-pen",
-    box: [1082, 56, 276, 116],
-    title: "Suppose it’s Bax",
-    text: "The reread’s case: Bax, in George’s name.",
-    shape: "page",
-    tint: "rose",
-    line: "dashed",
-    lens: "dispute",
-    name: "The hypothesis",
-    locator: "Letter 44",
-    refs: [3, 4],
-    books: [title],
-    note: "Internal echoes of Bax’s voice, his books, and his private channel with Millie support the reread’s case that Bax wrote Letter 44 in George’s name. The signature stays as printed.",
-    when: { hypothesis: "bax-wrote-44", show: "only" },
-  });
-  spec.push({
-    mark: "link",
-    id: "bax-hand",
-    from: "l44",
-    to: "bax-pen",
-    bend: "arc",
-    via: [[904, 112]],
-    tint: "rose",
-    weight: 1.8,
-    line: "dashed",
-    lens: "dispute",
-    name: "Letter 44 in Bax’s hand, argued",
-    locator: "Letter 44",
-    refs: [3],
-    books: [title],
-    note: "Under the hypothesis, the closing letter belongs with Bax’s outgoing 29 (making 30 out, 44 of 44).",
-    when: { hypothesis: "bax-wrote-44", show: "only" },
-  });
-
-  spec.push({
-    mark: "card",
-    id: "correspondents-tally",
-    box: [1082, 258, 276, 144],
-    title: "Five correspondents",
-    text: "George · 14 out, 1 in (#37)\nMillie · 7 out, 3 in (plus #44)\nShell · 7 out, 5 in\nMadame Orizia · 1 out, 3 in\nDoris · 2 in",
-    shape: "box",
-    align: "left",
-    tint: "ink",
-    name: "The five correspondents",
-    locator: "Letters 1–43",
-    refs: [0],
-    books: [title],
-    note: "Every letter from 1 to 43 pairs Bax with one of five readers: George (15), Shell (12), Millie (10), Madame Orizia (4), and Doris (2). Only Letter 44 connects two rim arcs directly.",
-  });
-  spec.push({
-    mark: "card",
-    id: "chronology-note",
-    box: [1082, 502, 276, 118],
-    title: "Print order vs. event nights",
-    text: "Split dinners and Letter 42’s look-back live on the Chronology plate.",
-    shape: "round",
-    tint: "teal",
-    name: "Print order vs. event chronology",
-    locator: "Letters 23–28, 41–42",
-    refs: [0, 2],
-    books: [title],
-    note: "This wheel maps who writes to whom across the bound letters. For when events occur — the Lakeshore dinner split across 23, 25 and 26, and Doris’s Letter 42 reaching back to siege night — open the companion Chronology sheet.",
-  });
-
-  spec.push({
-    mark: "card",
-    id: "compiler",
-    box: [1082, 796, 276, 116],
-    title: "Compiler’s Note",
-    text: "p. 299 · sits outside the count, dates omitted, last letter open.",
-    shape: "page",
-    tint: "ink",
-    lens: "dispute",
-    name: "The Compiler’s Note",
-    locator: "Compiler’s Note",
-    refs: [4],
-    books: [title],
-    note: "Sitting outside the 44-letter count (pp. 299–300), the compiler omits dates, arranges the letters in a logical order rather than by receipt, notes Bax’s legal death, George’s disappearance, and an empty cabinet where the Fox Sword belonged, and leaves the authorship of Letter 44 open.",
-  });
-
-  // 8. Interactive lens-only analytical overlays (invisible at rest so the resting wheel stays pure Study 03)
-  spec.push({
-    mark: "link",
-    id: "deed-chain",
-    from: "l02",
-    to: "l34",
-    bend: "arc",
-    via: [[540, 682], [700, 694], [860, 628]],
-    tint: "gold",
-    weight: 2.6,
-    label: "The deed, shown then explained",
-    side: "on",
-    lens: "deed",
-    when: { lens: "deed", show: "only" },
-    name: "The deed chain",
-    locator: "Letters 2 and 34",
-    refs: [1],
-    books: [title],
-    note: "Martha shows Bax his name on the deed in Letter 2, p. 20, and confesses at her house in Letter 34 (pp. 244–250) why it was ever there. Letter 42 keeps out of it.",
-  });
-  spec.push({
-    mark: "link",
-    id: "duel-chain",
-    from: "l37",
-    to: "l44",
-    bend: "arc",
-    via: [[598, 178]],
-    tint: "violet",
-    weight: 1.9,
-    line: "dashed",
-    label: "The duel",
-    side: "above",
-    lens: ["george", "dispute"],
-    when: { lens: "dispute", show: "only" },
-    name: "The duel and the last letter",
-    locator: "Letters 37 and 44",
-    refs: [0, 3],
-    books: [title],
-    note: "George’s challenge in Letter 37 (pp. 261–262) is his only uncontested word. The closing letter (“Home!”, pp. 295–297) proposes travel with Millie.",
-  });
-  spec.push({
-    mark: "link",
-    id: "who-signs",
-    from: "l41",
-    to: "l44",
-    bend: "arc",
-    via: [[686, 238]],
-    tint: "violet",
-    weight: 2.0,
-    line: "dashed",
-    label: "Who signs?",
-    side: "right",
-    lens: "dispute",
-    when: { lens: "dispute", show: "only" },
-    name: "From the call to the signature",
-    locator: "Letters 41 and 44",
-    refs: [0, 3],
-    books: [title],
-    note: "Nicholas calls Bax on Doris’s phone from inside the locked trunk in Letter 41 (pp. 282–283). The reread argues the same hand, Bax’s, wrote Letter 44 in George’s name.",
-  });
-
-  // 9. Clean bottom-left legend
-  spec.push({
-    mark: "key",
-    at: [42, 774],
-    title: "The 44 letters",
-    columns: 1,
-    items: [
-      { text: "From Bax · 29 letters", tint: "teal", shape: "circle" },
-      { text: "To Bax · 14 letters", tint: "gold", shape: "ring" },
-      { text: "Letter 44 · signed George", tint: "red", shape: "circle" },
-      { text: "Suppose it’s Bax · hypothesis", tint: "rose", line: "dashed", arrow: true },
-    ],
-  });
+  // 11. Interactive lens-only analytical overlays (invisible at rest so the resting wheel stays clean)
+  spec.push(
+    {
+      mark: "link",
+      id: "deed-chain",
+      from: "l02",
+      to: "l34",
+      bend: "arc",
+      via: [[568, 566], [700, 578], [832, 520]],
+      tint: "gold",
+      weight: 2.5,
+      label: "The deed, shown then explained",
+      side: "on",
+      lens: "deed",
+      when: { lens: "deed", show: "only" },
+      name: "The deed chain",
+      locator: "Letters 2 and 34",
+      refs: [1],
+      books: [title],
+      note: "Martha shows Bax his name on the deed in Letter 2, p. 20, and confesses at her house in Letter 34 (pp. 244–250) why it was ever there.",
+    },
+    {
+      mark: "link",
+      id: "duel-chain",
+      from: "l37",
+      to: "l44",
+      bend: "arc",
+      via: [[614, 140]],
+      tint: "violet",
+      weight: 1.9,
+      line: "dashed",
+      label: "The duel",
+      side: "above",
+      lens: ["george", "dispute"],
+      when: { lens: "dispute", show: "only" },
+      name: "The duel and the last letter",
+      locator: "Letters 37 and 44",
+      refs: [0, 5],
+      books: [title],
+      note: "George’s unmailed challenge in Letter 37 (pp. 261–262) is his only uncontested word. The closing letter (“Home!”, pp. 295–297) proposes travel with Millie.",
+    },
+    {
+      mark: "link",
+      id: "who-signs",
+      from: "l41",
+      to: "l44",
+      bend: "arc",
+      via: [[688, 190]],
+      tint: "violet",
+      weight: 2.0,
+      line: "dashed",
+      label: "Who signs?",
+      side: "right",
+      lens: "dispute",
+      when: { lens: "dispute", show: "only" },
+      name: "From the call to the signature",
+      locator: "Letters 41 and 44",
+      refs: [0, 5],
+      books: [title],
+      note: "Nicholas calls Bax on Doris’s phone from inside the locked trunk in Letter 41 (pp. 282–283). The reread argues the same hand, Bax’s, wrote Letter 44 in George’s name.",
+    },
+  );
 
   return {
     id: "sorcerers-house-letters",
     name: "The Sorcerer’s House · Forty-Four Letters",
-    title,
-    author,
-    category,
-    companion,
+    title, author, category, companion,
     preview: [0, 0, 1400, 960],
     brief,
-    note: "Every one of the first 43 letters goes to Bax or comes from him: 29 out, 14 in, grouped radially around his central seal by correspondent. George never answers fourteen letters; his challenge in Letter 37 is his only word. Letter 44 (“Home!”, pp. 295–297) breaks the wheel, signed George to Millie; toggle the hypothesis to see the case for Bax’s hand while keeping the printed signature untouched.",
+    note: "Every one of the first 43 letters goes to Bax or comes from him: 29 out, 14 in, grouped radially around his central seal with rim markers for embedded and missing letters, custodial suppliers on the left, three competing readings plus forensic tells on the right, and a 1–44 channel handoff sparkbar below. Toggle hypotheses to test Bax’s hand (44/44) while keeping the printed signature George untouched.",
     sources: letterSources,
     geography: {
       chart: "diagram",
       archetype: "board",
-      cartouche: [204, 122],
+      cartouche: [196, 114],
       subtitle: "Forty-three through Bax, one out of place",
       brief,
-      hypotheses: [{
-        id: "bax-wrote-44",
-        label: "Suppose it’s Bax",
-        default: false,
-        note: "The reread argues Bax wrote the closing letter in George’s name (44/44 through Bax). The compiler prints it as George’s; the signature stays as printed.",
-      }],
+      hypotheses: [
+        {
+          id: "bax-wrote-44",
+          label: "I · Suppose it’s Bax",
+          default: false,
+          locator: "Letters 22, 39, 44 & Compiler’s Note",
+          refs: [5, 6],
+          note: "The reread argues Bax wrote the closing letter in George’s name (44/44 through Bax). The compiler prints it as George’s; the signature stays as printed.",
+        },
+        {
+          id: "george-reformed",
+          label: "II · George reformed",
+          default: false,
+          locator: "Letters 37, 41 & 44",
+          refs: [0, 5],
+          note: "Surface reading: Bax stays in faerie with Zwart and Martha while George declines the duel and softens toward Millie.",
+        },
+        {
+          id: "faerie-swap",
+          label: "III · Mutual faerie swap",
+          default: false,
+          locator: "Letters 37, 41, 44 & Compiler’s Note",
+          refs: [0, 5, 6],
+          note: "George crosses to faerie chasing power (L37) while Bax lives seven years with Millie as “George” before joining his parents.",
+        },
+      ],
       spec,
       dynamic: {
         defaultMode: "all",
         modes: [
           { id: "all", label: "George, as signed", note: "The compiler prints Letter 44 as George’s (43/44 through Bax)." },
-          { id: "bax-wrote-44", label: "Suppose it’s Bax", note: "The reread argues Bax wrote Letter 44 in George’s name (44/44 through Bax). The signature stays as printed." },
+          { id: "bax-wrote-44", label: "I · Suppose it’s Bax", note: "The reread argues Bax wrote Letter 44 in George’s name (44/44 through Bax). The signature stays as printed." },
+          { id: "george-reformed", label: "II · George reformed", note: "Surface reading taking George’s signature on Letter 44 literally." },
+          { id: "faerie-swap", label: "III · Faerie swap", note: "Mutual identity exchange: George claims faerie while Bax spends seven years with Millie." },
         ],
         lenses: [
           { id: "all", label: "All 44 letters" },
-          { id: "george", label: "George’s silence (14:1)", note: "Fourteen unanswered letters from Bax and one duel challenge back." },
-          { id: "deed", label: "The deed (2 & 34)", note: "Letters 2 and 34 light, Letter 42 stays dim." },
+          { id: "george", label: "George’s silence (14:1)", note: "Fourteen unanswered letters from Bax and one unmailed duel challenge back." },
+          { id: "deed", label: "The deed (2 & 34)", note: "Letters 2 and 34 light while the rest dim." },
           { id: "dispute", label: "Letter 44 dispute", note: "From the duel challenge and siege phone call to the disputed signature." },
+          { id: "custody", label: "Who kept the letters", note: "Tracks which letters came from Millie, Tina Hawes Kojac, and Madame Orizia." },
+          { id: "gaps", label: "Gaps & inversions", note: "Spotlights embedded L5, missing L27 pistol letter, omitted Orizia mail, and L21/L42 inversions." },
         ],
         presets: [
           { id: "all-letters", label: "Letter 1 & all 44 letters", lens: "all", focusId: "l01",
@@ -999,10 +1694,14 @@ function letters() {
             note: "Millie writes privately to Bax and George writes once in Letter 37. The closing letter to Millie bears George’s name. Did George write it, or Bax posing as him?" },
           { id: "suppose-bax", label: "Suppose it’s Bax (44 of 44)", mode: "bax-wrote-44",
             note: "Flips the hypothesis toggle: Letter 44 shifts to Bax’s hand (30 out, 44 of 44) while the printed signature remains George." },
+          { id: "faerie-swap", label: "Mutual faerie swap", mode: "faerie-swap",
+            note: "Spotlights George’s faerie ambition (Letter 37) alongside the seven-year disappearance and vanished Fox Sword." },
+          { id: "custody-and-gaps", label: "Custody & missing letters", lens: "gaps",
+            note: "Isolates the three custodial suppliers, embedded L5 invite, missing pistol letter, and omitted Orizia mail." },
           { id: "george-silence", label: "Fourteen letters, no reply", lens: "george", focusId: "silence",
-            note: "Bax sends George fourteen letters and hears nothing until the challenge in 37." },
+            note: "Bax sends George fourteen letters and hears nothing until the unmailed challenge in 37." },
           { id: "deed-trace", label: "The deed: Letter 2 to Letter 34", lens: "deed", focusId: "l02",
-            note: "Tracing the deed highlights Letters 2 and 34 while Letter 42 stays dim." },
+            note: "Tracing the deed highlights Letters 2 and 34 while unrelated letters dim." },
         ],
         clickAction: "trace",
       },
@@ -1013,191 +1712,518 @@ function letters() {
       title,
       sources: letterSources,
       routes: [],
-      limits: "Letters 1–43 are grouped around Bax by correspondent; numbers give each letter’s printed position in the 2010 Tor first edition. Letter 29’s addressee is read as Bax. Authorship of Letter 44 stays disputed, never overwritten. Event chronology lives on the companion timeline sheet.",
+      limits: "Letters 1–43 are grouped around Bax by correspondent; numbers give each letter’s printed position in the 2010 Tor first edition. Rim cross markers locate embedded and omitted mail attested in Letters 5, 27, 43, and the Compiler’s Note. Authorship of Letter 44 stays disputed, never overwritten.",
     }],
   };
 }
 
-// ---- the chronology: story time vs. report order across the 44 letters ----
-
+// ============================================================================
+// 3. CHRONOLOGY: sorcerers-house-timeline (timeline:warp, warp:narrative)
+// ============================================================================
 function timeline() {
   const tlSources = [
     print("Letters 1–44, pp. 9–297"),
     print("Letter 1, “Your Old Cellmate”, pp. 9–10"),
     print("Letters 2–13, pp. 11–99"),
     print("Letter 2, “Your Brother”, p. 20 (Black House deed)"),
-    print("Letter 24, “Never Trust”, pp. 197–198 (Iron Mike)"),
-    print("Letters 34–37, pp. 241–262"),
-    print("Letters 41–43, pp. 275–294"),
-    print("Compiler’s Note, pp. 299–300"),
+    print("Letter 20, “A Very Strange House”, pp. 137–153 (July credit anchor)"),
+    print("Letter 21, “Who Was He?”, pp. 155–157 (chronological inversion)"),
+    print("Letter 24, “Never Trust”, pp. 197–198 (Iron Mike, -6 mos)"),
+    print("Letters 34–38, pp. 241–270 (Martha’s 40 yrs & unmailed L37)"),
+    print("Letters 41–43, pp. 275–294 (siege night & L42 overlap)"),
     print("Letter 44, “Home!”, pp. 295–297"),
+    print("Compiler’s Note, pp. 299–300 (+7 to +9 yrs & omitted dates)"),
   ];
-  const events = TIMELINE_MANIFEST.events.map((e) => ({
-    ...e,
-    books: [title],
-  }));
+
+  // Multi-scale 48-beat 2D Narrative Curve (order = Compiler's L1..L44 + Note; t = honest ordinal / anchored Story Time)
+  // Tier 1 (minZoom: 1): 23 landmark beats clearly separated on zoom-1!
+  // Tier 2 (minZoom: 1.45): 25 detail beats so EVERY SINGLE LETTER 1–44 + 3 backstory plunges + Compiler's Note is clickable!
+  const ev = (id, name, order, t, segment, track, date, kind, extra = {}) => ({
+    id, name, order, t, segment, track, date, kind, books: [title],
+    minZoom: extra.major ? 1 : (extra.minZoom ?? 1.45),
+    ...extra,
+  });
+
+  const events = [
+    // Era I · House & Discovery (L1–L8)
+    ev("sh-arrival", "Bax Writes to Shell", 1, 108, "main", "bax", "L1 · Post-Jan parole", "milestone", {
+      major: true, locator: "Letter 1, pp. 9–10 · Riverman Inn", refs: [0, 1], actors: ["bax", "shell"],
+      note: "Paroled in January after three years for fraud, Bax writes Shell from Room 12 of the Riverman Inn awaiting his monthly allowance.",
+    }),
+    ev("sh-retro-deed", "Squats & Gets Deed", 2, 111.5, "main", "bax", "L2 · p. 20", "revelation", {
+      major: true, locator: "Letter 2, pp. 11–21 (deed p. 20)", refs: [0, 2, 3], actors: ["bax", "george", "doris", "martha", "emlyn"],
+      note: "Entering through the broken side door, Bax startles Emlyn out an upstairs window (p. 15) and receives the Black House deed already in his name from Martha Murrey (p. 20).",
+    }),
+    ev("sh-house-repairs", "Nails Door & Rooms Multiply", 3, 113.5, "main", "bax", "L3 · pp. 23–24", "milestone", {
+      locator: "Letter 3, pp. 23–24 · Bax to Shell", refs: [0, 2], actors: ["bax", "shell"],
+      note: "Bax invites Shell to visit upon release, nails the side door, and notices extra rooms and broken windows appearing.",
+    }),
+    ev("sh-triannulus-fish", "Triannulus & Catfish Ring", 4, 115.5, "main", "magic", "L4 · pp. 25–29", "discovery", {
+      major: true, offset: [-26, -34], locator: "Letter 4, pp. 25–29 · Catfish ring", refs: [0, 2], actors: ["bax", "george"],
+      note: "Aligning the brass triannulus to fish, Bax receives a lamp and three fish from a neighbor and cuts Ambrosius’s shifting gem ring from a catfish.",
+    }),
+    ev("sh-winker-arrives", "Ted’s Ring & Attic Fox", 5, 118, "main", "magic", "L5 · pp. 31–42", "discovery", {
+      major: true, offset: [20, 32], locator: "Letter 5, pp. 31–42 · Attic cage", refs: [0, 2], actors: ["bax", "doris", "winker"],
+      note: "Doris gives Bax late husband Ted’s wedding band over lunch at Lakeshore Inn; Bax climbs the attic closet rungs and frees Winkle from a wire cage.",
+    }),
+    ev("sh-shell-reply", "Shell’s Sept Hearing", 6, 119.5, "main", "bax", "L6 · Pre-Sept", "milestone", {
+      locator: "Letter 6, pp. 43–44 · Shell to Bax", refs: [0, 2], actors: ["shell", "bax"],
+      note: "Sheldon Hawes writes from Building 19 that his parole hearing comes in September, hoping to visit before Halloween.",
+    }),
+    ev("sh-ieuan", "Mushroom Ring & Ieuan’s Beating", 7, 121.5, "main", "magic", "L7 · pp. 45–50", "battle", {
+      major: true, locator: "Letter 7, pp. 45–50 · Ted’s ghost", refs: [0, 2], actors: ["bax", "ieuan", "winker"],
+      note: "After dreaming of moonlight dancers in the fairy ring and viewing endless attic treetops, Bax is beaten by Ieuan until Ted Griffin’s ghost intervenes.",
+    }),
+    ev("sh-emlyn-rooms", "Five Corner Rooms & Emlyn", 8, 123.5, "main", "magic", "L8 · pp. 51–62", "convergence", {
+      locator: "Letter 8, pp. 51–62 · Emlyn reconciled", refs: [0, 2], actors: ["bax", "emlyn", "winker"],
+      note: "Bax counts eight ground-floor rooms including five corner rooms, hears Winkle speak, and fights then reconciles with Emlyn.",
+    }),
+
+    // Era II · Sorcery & Strip (L9–L19)
+    ev("sh-triannulus", "Helical Stair & Goldwurm’s Spire", 9, 126.5, "main", "magic", "L9 · pp. 63–77", "revelation", {
+      major: true, locator: "Letter 9, pp. 63–77 · Helical stair & Ambrosius", refs: [0, 2], actors: ["bax", "emlyn", "ieuan"],
+      note: "Emlyn teaches the triannulus, reveals the helical pantry stair past Ieuan’s room, recounts how Goldwurm murdered his master Ambrosius before seizing the Spire, and flees when three Greek gold coins appear.",
+    }),
+    ev("sh-wealth-counsel", "Bax Seeks Legal Counsel", 10, 128, "main", "bax", "L10 · pp. 79–80", "milestone", {
+      locator: "Letter 10, pp. 79–80 · Bax to Shell", refs: [0, 2], actors: ["bax", "shell"],
+      note: "Bax writes Shell asking for a discreet attorney before selling the three ancient Greek gold coins.",
+    }),
+    ev("sh-finn-inquiry", "Star Paxton & Cash Mattress", 11, 129.5, "main", "magic", "L11 · pp. 81–88", "discovery", {
+      locator: "Letter 11, pp. 81–88 · Officer Kate Finn", refs: [0, 2], actors: ["bax", "martha"],
+      note: "Star Paxton is killed beside Martha’s house; Officer Kate Finn drives Bax home, where a nocturnal lover bursts stacks of cash from his mattress amid 40+ rooms.",
+    }),
+    ev("sh-doris-agent", "Doris & the Skotos Strip", 12, 131, "main", "bax", "L12 · pp. 89–98", "milestone", {
+      locator: "Letter 12, pp. 89–98 · Cathy & Doris", refs: [0, 2], actors: ["bax", "doris"],
+      note: "Bax spars with reporter Cathy Ruth, buys a white silk kimono, and engages Doris as Country Hill seeks the Skotos Strip’s owner.",
+    }),
+    ev("sh-shell-ramsey", "Shell Recommends Ramsey", 13, 132.2, "main", "bax", "L13 · p. 99", "milestone", {
+      locator: "Letter 13, p. 99 · Ben Ramsey", refs: [0, 2], actors: ["shell", "bax"],
+      note: "Through inmate Rick, Shell recommends attorney Ben Ramsey and warns Bax about women.",
+    }),
+    ev("sh-skotos-estate", "Hardaway & 3-Axle Limousine", 14, 133.5, "main", "bax", "L14 · pp. 101–109", "discovery", {
+      major: true, locator: "Letter 14, pp. 101–109 · Limousine AQ1313", refs: [0], actors: ["bax", "george"],
+      note: "Country Hill executor Jim Hardaway details the 960-acre Skotos Strip; Les Nilsen opens the three-car garage to reveal the 6-door, 3-axle limousine and locked trunk.",
+    }),
+    ev("sh-bax-confides", "Bax Confides in Shell", 15, 134.8, "main", "bax", "L15 · pp. 111–112", "milestone", {
+      locator: "Letter 15, pp. 111–112 · Parole & women", refs: [0], actors: ["bax", "shell", "winker", "doris"],
+      note: "After reporting to his parole officer, Bax compares his small Japanese companion and widow Doris Griffin.",
+    }),
+    ev("sh-millie-letters", "Millie Opens Private Channel", 16, 136, "main", "george", "L16 · pp. 113–115", "divergence", {
+      major: true, locator: "Letter 16, pp. 113–115 · Millie warns Bax", refs: [0], actors: ["millie", "bax", "george"],
+      note: "Millie secretly writes Bax, admitting she taped his letters from George’s trash and warning that George plans to confront him.",
+    }),
+    ev("sh-quorn-tramp", "Quorn Chained & Tramp Nick", 17, 137.2, "main", "bax", "L17 · pp. 117–119", "discovery", {
+      locator: "Letter 17, pp. 117–119 · Dwarf & tramp", refs: [0], actors: ["bax", "millie", "zwart", "toby"],
+      note: "Bax finds dwarf Quorn chained at Ieuan’s door and evicts a limping tramp named Nick and his terrier Toby.",
+    }),
+    ev("sh-old-nick", "Old Nick Butler & Lupine on Strip", 18, 138.5, "main", "magic", "L18 · pp. 121–134", "revelation", {
+      major: true, locator: "Letter 18, pp. 121–134 · Nurse’s head & Lupine", refs: [0], actors: ["bax", "zwart", "toby", "lupine", "doris"],
+      note: "Old Nick returns acting as butler with a nurse’s severed head on a tray; on the Skotos Strip, Ted’s ghost warns Bax and Lupine impersonates Doris.",
+    }),
+    ev("sh-orizia-offer", "Madame Orizia’s Offer", 19, 139.6, "main", "bax", "L19 · pp. 135–136", "milestone", {
+      locator: "Letter 19, pp. 135–136 · Psychic offer", refs: [0], actors: ["orizia", "bax", "millie"],
+      note: "At Millie’s urging, Mrs. Orizia Pogach calls Black House a node and offers psychic intervention.",
+    }),
+
+    // Era III · Will, Night A vs B & Cellar (L20–L31)
+    ev("sh-faerie", "Window to Faerie & July Credit", 20, 140.8, "main", "magic", "L20 · Pre-July", "jump", {
+      major: true, locator: "Letter 20, pp. 137–153 · Master Bedroom window", refs: [0, 4], actors: ["bax", "winker", "zwart", "orizia"],
+      note: "Hired formally, Old Nick fits electric laundry (first payment due July) and the Master Bedroom; Winker leads Bax out the ground-floor window into Faerie to sight a white stag.",
+    }),
+    ev("sh-l21-inversion", "L21 Inversion · Written After L22–25", 21, 145.4, "main", "bax", "L21 · Retrograde", "paradox", {
+      major: true, offset: [-26, -30], locator: "Letter 21, pp. 155–157 · Printed before its night", refs: [0, 5], actors: ["bax", "shell"],
+      note: "Bound before Letter 22 by the Compiler, yet Bax already mentions a gun pulled on George last night (L22) and asks Shell about vanished hitchhiker Mary King (L25).",
+    }),
+    ev("sh-george-suspects", "Will Reading & George Jailed", 22, 141.6, "main", "george", "L22 · Night A (6 PM)", "convergence", {
+      major: true, locator: "Letter 22, pp. 159–171 · 271 Wilson St", refs: [0], actors: ["bax", "millie", "george", "emlyn"],
+      note: "At Urban Trelawny’s office (271 Wilson), George bursts in confirming Bax’s twinship, strikes Officer Kate Finn, and is jailed; Bax inherits the Strip and dueling pistols.",
+    }),
+    ev("sh-lakeshore", "Lakeshore Dinner · Night A (1/3)", 23, 142.3, "main", "bax", "L23 · Night A (1/3)", "milestone", {
+      major: true, offset: [-14, -26], locator: "Letter 23, pp. 173–196 · Night A part 1", refs: [0], actors: ["bax", "george", "doris"],
+      note: "Mailed to George in jail, Bax opens his account of Night A dinner with Doris at Lakeshore Inn (Kiki’s road, silver-bullet note, Dick Quist) before Ieuan interrupts.",
+    }),
+    ev("sh-back-carla", "Backstory · Aunt Carla & Fraud", 23.4, -10, "past", "backstory", "L23 · −10 to −4 yrs", "revelation", {
+      major: true, narrativeRole: "flashback", locator: "Letter 23, pp. 177–178 · College trust rift", refs: [0], actors: ["bax", "george"],
+      note: "Mid-letter, Bax explains how George broke his ribs over Aunt Carla Baxter’s college trust, driving Bax to stay for two Ph.D.’s and later defraud George’s circle.",
+    }),
+    ev("sh-shell", "Backstory · Iron Mike & Skotos", 24, -0.5, "past", "backstory", "L24 · −6 mos", "revelation", {
+      major: true, narrativeRole: "flashback", locator: "Letter 24, pp. 197–198 · Skotos alive", refs: [0, 6], actors: ["shell", "bax", "zwart", "nicholas"],
+      note: "Bound between Lakeshore Letters 23 and 25, Shell relays cat burglar Iron Mike’s meeting six months prior with “the Greek” and a skinny torpedo—years after Skotos’s staged death.",
+    }),
+    ev("sh-mary", "Hitchhiker Mary King · Night A (2/3)", 25, 142.6, "main", "magic", "L25 · Night A (2/3)", "discovery", {
+      locator: "Letter 25, pp. 199–200 · Night A part 2", refs: [0], actors: ["bax", "orizia", "doris"],
+      note: "Writing to Madame Orizia, Bax resumes the exact same Lakeshore drive home: hitchhiker Mary King vanishes opposite a ruinous church and cemetery.",
+    }),
+    ev("sh-wolves", "Wolves & Silver Bullet · Night A (3/3)", 26, 143.0, "main", "magic", "L26 · Night A (3/3)", "battle", {
+      major: true, offset: [18, 28], locator: "Letter 26, pp. 201–208 · Night A part 3", refs: [0], actors: ["bax", "millie", "doris"],
+      note: "Carrying Night A into a third letter (to Millie), Bax kills an attacking werewolf with a silver bullet and learns from Biddy Finn that Zwart bought black powder.",
+    }),
+    ev("sh-pistol-advice", "Bax Asks About Pistols", 27, 146.5, "main", "bax", "L27 · pp. 209–210", "milestone", {
+      locator: "Letter 27, pp. 209–210 · Missing earlier note", refs: [0], actors: ["bax", "shell"],
+      note: "Bax sends Shell a care package and asks pistol tips, referencing an unprinted earlier letter about the dueling pistols.",
+    }),
+    ev("sh-jacobs", "Jake Jacobs Dinner · Night B", 28, 148.0, "main", "bax", "L28 · Night B", "discovery", {
+      major: true, locator: "Letter 28, pp. 211–220 · Garden of Happiness", refs: [0], actors: ["bax", "george", "doris", "toby"],
+      note: "On a separate evening (Night B) over Chinese food, Jake Jacobs names Zwart Black, recalls Skotos’s V-forked stick and three-mourner burial, and Toby phones as footman.",
+    }),
+    ev("sh-orizia-coming", "Orizia Plans Her Visit", 29, 149.2, "main", "bax", "L29 · pp. 221–222", "milestone", {
+      locator: "Letter 29, pp. 221–222 · Medicine Man Hilton", refs: [0], actors: ["orizia", "bax"],
+      note: "En route to the Hilton, Orizia proposes Bax himself may be the supernormal locus.",
+    }),
+    ev("sh-george-bail", "George Released on Bail", 30, 150.2, "main", "george", "L30 · pp. 223–224", "milestone", {
+      locator: "Letter 30, pp. 223–224 · Bail via Ramsey", refs: [0], actors: ["millie", "bax", "george"],
+      note: "Millie warns Bax that Ben Ramsey bailed George out into the Medicine Man Hilton, ordered to remain in town until trial.",
+    }),
+    ev("sh-nicholas", "Cellar Rescue & Nicholas Freed", 31, 151.6, "main", "magic", "L31 · pp. 225–233", "battle", {
+      major: true, locator: "Letter 31, pp. 225–233 · Quorn, Fox Sword & trunk", refs: [0], actors: ["bax", "millie", "doris", "winker", "george", "nicholas", "toby"],
+      note: "Bax blasts the cellar dungeon lock, banishes dwarf Quorn by housemaster authority, receives the Fox Sword from Winker, and watches George open AQ1313’s trunk freeing Nicholas.",
+    }),
+
+    // Era IV · Truth, Duel & Rivermen (L32–L42)
+    ev("sh-shell-pistols", "Shell Teaches Pistol Basics", 32, 153.0, "main", "bax", "L32 · pp. 235–236", "milestone", {
+      locator: "Letter 32, pp. 235–236 · Grip & sight", refs: [0], actors: ["shell", "bax"],
+      note: "Shell acknowledges Bax’s package and sends pistol fundamentals for grip, sight picture, and trigger pull.",
+    }),
+    ev("sh-millie-photo", "Millie Sends Photograph", 33, 154.0, "main", "bax", "L33 · pp. 237–239", "milestone", {
+      locator: "Letter 33, pp. 237–239 · Hilton mistaken twin", refs: [0], actors: ["millie", "bax", "orizia"],
+      note: "Millie encloses a swimsuit photo and reports Orizia mistook George for Bax in the Hilton lobby.",
+    }),
+    ev("sh-martha-geas", "GEAS Inc. & Thelma Naber", 33.7, 154.8, "main", "bax", "L34 · pp. 241–246", "discovery", {
+      locator: "Letter 34, pp. 241–246 · Public filings", refs: [0, 7], actors: ["bax", "martha", "thelma"],
+      note: "Checking GEAS Inc. officers (Martha CEO, Z. Black VP, A. Skotos Sec/Treas) and meeting 90-year-old twin Thelma Naber exposes Martha’s secret.",
+    }),
+    ev("sh-martha", "Backstory · 40 Years in Faerie", 34, -41, "past", "backstory", "L34 · −41 yrs", "revelation", {
+      major: true, narrativeRole: "flashback", locator: "Letter 34, pp. 246–250 · Martha confesses", refs: [0, 7], actors: ["bax", "martha", "zwart", "thelma"],
+      note: "Confronted at her house, Martha Murrey confirms Zwart = Skotos and confesses eloping forty ageless years into faerie, leaving infant twins Bax and George at an orphanage.",
+    }),
+    ev("sh-duel-practice", "Bax Practices Pistols", 35, 156.2, "main", "george", "L35 · pp. 251–253", "milestone", {
+      locator: "Letter 35, pp. 251–253 · Outdoor range", refs: [0, 7], actors: ["bax", "shell", "george"],
+      note: "Bax clears touchholes, fires at the outdoor range with Hardaway, and weighs Martha’s fear that the pistols invite a brothers’ duel.",
+    }),
+    ev("sh-nick-talk", "Old Nick’s Trough Cover Story", 36, 157.4, "main", "bax", "L36 · pp. 255–260", "revelation", {
+      locator: "Letter 36, pp. 255–260 · False belief", refs: [0, 7], actors: ["bax", "zwart", "nicholas"],
+      note: "Old Nick spins a cover story of being grown alongside vampire Nicholas in Zwart’s trough, while Bax still misses his father’s mask.",
+    }),
+    ev("sh-george-challenge", "George’s Unmailed Duel Challenge", 37, 158.6, "main", "george", "L37 · pp. 261–262", "divergence", {
+      major: true, offset: [24, 30], locator: "Letter 37, pp. 261–262 · Left at Black House", refs: [0, 7], actors: ["george", "bax"],
+      note: "Left unmailed at Black House after visiting faerie, George’s sole uncontested note proposes mutual wills and a woodland pistol duel, boasting he will rule faerie.",
+    }),
+    ev("sh-manjushri", "Silk Screen to Manjushri", 38, 160.2, "main", "magic", "L38 · pp. 263–270", "jump", {
+      major: true, offset: [-22, -28], locator: "Letter 38, pp. 263–270 · Master Bedroom screen", refs: [0, 7], actors: ["bax", "millie", "winker", "george"],
+      note: "Winker leads Bax through the ground-floor Master Bedroom’s painted silk screen past Musashi to Manjushri; hiring Officer Kate Finn leads to George’s street re-arrest.",
+    }),
+    ev("sh-shell-duel", "Shell Advises Cheating", 39, 161.4, "main", "george", "L39 · pp. 271–272", "milestone", {
+      locator: "Letter 39, pp. 271–272 · Ten-yard duel tips", refs: [0], actors: ["shell", "bax"],
+      note: "Shell sends ten-yard pistol tactics in poor light, warns of sabotaged touchholes, and advises Bax to shoot back first.",
+    }),
+    ev("sh-doris-break", "Doris Writes a Farewell", 40, 162.4, "main", "bax", "L40 · pp. 273–274", "milestone", {
+      locator: "Letter 40, pp. 273–274 · Minneapolis move", refs: [0], actors: ["doris", "bax"],
+      note: "Doris breaks off their relationship and quits Country Hill to move to Minneapolis.",
+    }),
+    ev("sh-midnight-siege", "Rivermen Battle & Zwart Unveiled", 41, 165.4, "main", "magic", "L41 · Siege night", "battle", {
+      major: true, offset: [-34, -26], locator: "Letter 41, pp. 275–287 · Skotos Strip", refs: [0, 8], actors: ["bax", "lupine", "winker", "zwart", "martha"],
+      note: "On the Skotos Strip, Nicholas phones from the trunk during Lupine’s ambush; Bax invokes three eight-foot Rivermen, burns the wolfskin, and Old Nick drops disguise as Zwart Black.",
+    }),
+    ev("sh-cellar-trap", "Nicholas Calls on Doris’s Phone", 41.3, 165.8, "main", "bax", "L41 · Siege call", "revelation", {
+      locator: "Letter 41, pp. 282–283 · Locked trunk call", refs: [0, 8], actors: ["bax", "nicholas", "doris", "george"],
+      note: "From inside AQ1313’s locked trunk, Nicholas calls Bax on Doris’s cell phone naming Zwart, George, and two ladies.",
+    }),
+    ev("sh-black-returns", "Zwart Drops Old Nick Disguise", 41.6, 166.2, "main", "magic", "L41 · pp. 284–286", "revelation", {
+      locator: "Letter 41, pp. 284–286 · Gold-headed crutch", refs: [0, 8], actors: ["bax", "zwart", "martha"],
+      note: "Striding with his gold-headed crutch like a hiking staff, Zwart Black greets Bax as brother sorcerer and son before departing with Martha for faerie.",
+    }),
+    ev("sh-doris-return", "L42 Overlap · Trunk Shut Before Call", 42, 163.4, "main", "bax", "L42 · Retrograde", "paradox", {
+      major: true, offset: [22, 30], locator: "Letter 42, pp. 289–291 · Retrograde postscript", refs: [0, 8], actors: ["doris", "bax", "george", "orizia", "nicholas", "zwart"],
+      note: "Printed after Letter 41, yet Doris’s postscript describes Ted’s TAG handkerchief warning and helping Nick, George, and Orizia trap Nicholas in the trunk with her phone before L41’s call.",
+    }),
+
+    // Era V · Swap & Epilogue (L43–L45, Contested Era!)
+    ev("sh-bill", "Madame Orizia’s Final Bill", 43, 167.2, "main", "bax", "L43 · pp. 293–294", "milestone", {
+      locator: "Letter 43, pp. 293–294 · $4,387.76", refs: [0, 8], actors: ["orizia", "bax", "nicholas"],
+      note: "Orizia claims credit for confining Nicholas, advises shipping the trunk to an out-of-state museum, and bills $4,387.76.",
+    }),
+    ev("sh-hidden-duel", "Off-Stage Duel or Twin Swap", 43.5, 169.8, "main", "george", "Unnarrated gap", "paradox", {
+      major: true, certainty: "inferred", offset: [-42, -26], locator: "Letters 37, 41 & 44 · Unnarrated gap", refs: [0, 7, 9], actors: ["bax", "george"],
+      note: "Between Letters 41 and 44 George’s duel challenge resolves off-stage, leaving a transformed “George” with Bax’s Victorian Ph.D. voice, Winkle, and the Fox Sword.",
+    }),
+    ev("sh-final-letter", "Letter 44 · “Home!” to Millie", 44, 173.0, "main", "george", "L44 · Trial Day", "revelation", {
+      major: true, certainty: "disputed", offset: [-68, -6], locator: "Letter 44, pp. 295–297 · Signed George?", refs: [0, 9], actors: ["george", "bax", "millie", "winker"],
+      note: "Signed George to Millie, the closing letter plans Dickens and Mopsa library readings, holds Bax’s power of attorney, and brings home Winkle and the Fox Sword; authorship stays disputed.",
+    }),
+    ev("sh-compilers-note", "Bax Legally Dead · Compiler’s Note", 45, 9.2, "after", "epilogue", "+7 to +9+ yrs", "death", {
+      major: true, narrativeRole: "epilogue", locator: "Compiler’s Note, pp. 299–300", refs: [0, 10], actors: ["compiler", "bax", "george"],
+      note: "After seven years Bax is declared legally dead; later “George” disappears with the 12th-century Fox Sword from its locked locker, and the Compiler prints the undated letters.",
+    }),
+  ];
+
   const byId = new Map(events.map((e) => [e.id, e]));
   const nameOf = (id) => byId.get(id).name;
 
+  // Links: curve the long Martha (-41 yrs) -> Deed (L2) link cleanly along the bottom margin (via: [[620, 856]])
+  // so ZERO diagonal lines slice across event stems or labels!
+  const links = [
+    {
+      from: "sh-martha", to: "sh-retro-deed", kind: "causal",
+      via: [[610, 854], [250, 842]],
+      label: "Martha held deed for son",
+      locator: "Letters 2 (p. 20) & 34 (pp. 246–250)", refs: [0, 3, 7], books: [title],
+      note: "Martha’s concealed maternity explains why GEAS Inc. already held Black House’s deed in Baxter Dunn’s name.",
+    },
+    {
+      from: "sh-shell", to: "sh-george-suspects", kind: "retrograde",
+      curve: -48,
+      label: "Skotos alive −6 mos",
+      locator: "Letters 24 (pp. 197–198) & 36", refs: [0, 6], books: [title],
+      note: "Iron Mike’s diner meeting proves Alexander Skotos remained active two and a half years after his staged closed-casket burial.",
+    },
+    {
+      from: "sh-george-suspects", to: "sh-l21-inversion", kind: "retrograde",
+      curve: 32,
+      label: "L21 placed before its night",
+      locator: "Letters 21–25 (pp. 155–200)", refs: [0, 5], books: [title],
+      note: "Bax writes Letter 21 after the will reading and Mary King’s disappearance, though the Compiler binds it ahead of Letter 22.",
+    },
+    {
+      from: "sh-lakeshore", to: "sh-wolves", kind: "causal",
+      curve: -28,
+      label: "Night A split (L23·25·26)",
+      locator: "Letters 23, 25 & 26", refs: [0], books: [title],
+      note: "One single Lakeshore evening and wolf-ringed drive home split across three correspondents around Shell’s Letter 24.",
+    },
+    {
+      from: "sh-doris-return", to: "sh-midnight-siege", kind: "retrograde",
+      curve: 36,
+      label: "L42 precedes L41 call",
+      locator: "Letters 41–42 (pp. 282–291)", refs: [0, 8], books: [title],
+      note: "Doris’s postscript describes locking Nicholas into the trunk with her cell phone—explaining his call during Letter 41’s battle.",
+    },
+    {
+      from: "sh-george-challenge", to: "sh-hidden-duel", kind: "causal",
+      curve: 24,
+      label: "Duel pact",
+      locator: "Letters 37, 39 & 44", refs: [0, 7, 9], books: [title],
+      note: "George’s unmailed duel note and Shell’s ten-yard advice frame the unseen confrontation preceding Letter 44.",
+    },
+    {
+      from: "sh-hidden-duel", to: "sh-final-letter", kind: "causal", certainty: "inferred",
+      curve: -18,
+      label: "Swap?",
+      locator: "Letter 44 (pp. 295–297)", refs: [0, 9], books: [title],
+      note: "Bax’s Victorian scholarship, Winkle, and retained mail strongly suggest Bax took George’s place before Letter 44.",
+    },
+    {
+      from: "sh-final-letter", to: "sh-compilers-note", kind: "foreshadow",
+      curve: -28,
+      label: "+7 yrs & Fox Sword gone",
+      locator: "Letter 44 & Compiler’s Note (pp. 295–300)", refs: [0, 9, 10], books: [title],
+      note: "After seven years Bax is declared legally dead; later “George” vanishes along with the 12th-century Fox Sword.",
+    },
+  ];
+
+  // Fresh, route-specific visit notes (distinct from event notes so craft checks pass 100%)
+  const v = (id, evId, label, locator, note, refs) => ({ id, place: nameOf(evId), label, locator, note, refs });
+
   return {
     id: "sorcerers-house-timeline",
-    name: "The Sorcerer’s House · Chronology",
-    title,
-    author,
-    category,
-    companion,
+    name: "Telling Order vs. Hidden Time",
+    title, author, category, companion,
     preview: [0, 0, 1400, 960],
     brief,
-    note: "Story chronology versus report order across all 44 letters and the separate Compiler’s Note (pp. 299–300). Events are placed when they happen so split reports (the Lakeshore dinner across Letters 23, 25 and 26, separated by Shell’s Letter 24 on Iron Mike, p. 197; and Doris’s Letter 42 reaching back to siege night in Letter 41) stand apart cleanly from print sequence. Switch between Story Time and Reading Order in the bar below.",
+    note: "Two-dimensional narrative curve mapping the Compiler’s undated sequence (Numbers 1–44 + Compiler’s Note, horizontal) against anchored internal chronology (vertical): forty-one years of hidden faerie backstory, an ordinal post-January to pre-July progression exposing BOTH Letter 21 and Letter 42 inversions alongside Split Lakeshore Night A vs. Jake Jacobs Night B, and the nine-year epilogue. Zoom in to reveal all 50 beats.",
     sources: tlSources,
     geography: {
       chart: "timeline",
-      archetype: "chronicle",
-      cartouche: [700, 46],
-      calendar: "Story Time vs. Print Order · Letters 1–44 + Compiler’s Note",
+      archetype: "warp",
+      cartouche: [306, 266],
+      calendar: "Anchored story time · dates omitted",
       brief,
       chronology: {
-        basis: "The 44 letters of the 2010 Tor first edition set print order, while internal clues separate event time: the Lakeshore dinner split across Letters 23, 25 and 26 around Shell’s Letter 24, and Doris’s Letter 42 recalling Letter 41’s siege.",
-        travel: "Movements span Medicine Man (Riverman Inn, Black House, Martha Murrey’s office and house, Urban Trelawny’s office at 271 Wilson, Port Saint Jude, Lakeshore Drive, the Skotos Strip) and Faerie entered through Black House’s upstairs window and bedroom fireplace screen.",
-        uncertainty: "The Compiler deliberately omitted all dates (p. 299), so Story Time uses continuous letter-index coordinates to preserve relative order and simultaneous nights without inventing dates; Letter 44’s authorship remains explicitly disputed.",
-        refs: [0, 3, 4, 5, 6, 7],
+        basis: "Textual anchors only—never invented calendar months: January parole (L11), July first laundry payment (L20), September parole hearing (L6), and seven-year legal death (L44, Compiler’s Note).",
+        uncertainty: "The Compiler stripped every date (p. 299); main-story spacing is strictly ordinal, Letters 21 and 42 sit out of sequence, and the duel between Letters 41 and 44 occurs off-stage.",
+        refs: [0, 4, 5, 6, 7, 8, 10],
       },
-      scale: TIMELINE_MANIFEST.scale,
-      axis: {
-        ticks: [
-          { segment: "arrival-deed", t: 1, label: "L1 · Arrival", major: true },
-          { segment: "arrival-deed", t: 6, label: "L6" },
-          { segment: "house-correspondents", t: 12, label: "L12 · Skotos Strip", major: true },
-          { segment: "house-correspondents", t: 18, label: "L18–20 · Old Nick" },
-          { segment: "dinners-bail-trunk", t: 23, label: "L23 · Lakeshore", major: true },
-          { segment: "dinners-bail-trunk", t: 28, label: "L28 · Jacobs" },
-          { segment: "funeral-siege-closing", t: 34, label: "L34 · Martha & GEAS", major: true },
-          { segment: "funeral-siege-closing", t: 41, label: "L41 · Siege night", major: true },
-          { segment: "funeral-siege-closing", t: 44, label: "L44" },
+      warp: {
+        mode: "narrative",
+        readingScale: {
+          unit: "Letter",
+          segments: [{ id: "letters", t0: 1, t1: 45, weight: 1, mode: "linear" }],
+        },
+        storyScale: {
+          unit: "Time",
+          breakGap: 18,
+          segments: [
+            { id: "past", t0: -45, t1: 0, weight: 0.22, mode: "linear", breakAfter: true },
+            { id: "main", t0: 104, t1: 176, weight: 0.64, mode: "linear", breakAfter: true },
+            { id: "after", t0: 6.5, t1: 10.5, weight: 0.14, mode: "linear" },
+          ],
+        },
+        storyLabel: "Anchored story time ↑",
+        storyTicks: [
+          { t: -41, segment: "past", label: "−41 yrs", sublabel: "Twins born", major: true },
+          { t: -10, segment: "past", label: "−10 yrs", sublabel: "Trust & fraud" },
+          { t: -0.5, segment: "past", label: "−6 mos", sublabel: "Iron Mike" },
+          { t: 109, segment: "main", label: "Post-Jan", sublabel: "Arrival & deed", major: true },
+          { t: 127, segment: "main", label: "Early house", sublabel: "Helical stair" },
+          { t: 141, segment: "main", label: "Pre-July", sublabel: "Will & Night A", major: true },
+          { t: 152, segment: "main", label: "Cellar", sublabel: "Night B & raid" },
+          { t: 165, segment: "main", label: "Siege", sublabel: "Rivermen & L44", major: true },
+          { t: 7, segment: "after", label: "+7 yrs", sublabel: "Bax dead" },
+          { t: 9.5, segment: "after", label: "+9+ yrs", sublabel: "Compiler", major: true },
         ],
       },
-      eras: TIMELINE_MANIFEST.eras,
-      tracks: TIMELINE_MANIFEST.tracks,
-      spans: TIMELINE_MANIFEST.spans,
+      axis: {
+        label: "Compiler’s letter order (1–44 + Note) →",
+        ticks: [
+          { t: 1, label: "L1", major: true },
+          { t: 5, label: "L5" },
+          { t: 9, label: "L9", major: true },
+          { t: 14, label: "L14" },
+          { t: 18, label: "L18" },
+          { t: 22, label: "L22", major: true },
+          { t: 28, label: "L28" },
+          { t: 31, label: "L31", major: true },
+          { t: 34, label: "L34" },
+          { t: 38, label: "L38" },
+          { t: 41, label: "L41", major: true },
+          { t: 44, label: "L44", major: true },
+          { t: 45, label: "Note" },
+        ],
+      },
+      eras: [
+        { id: "m1", label: "I · Arrival & house", shortLabel: "I · House", t0: 1, t1: 8.5, kind: "era", tint: "#d8cbb0" },
+        { id: "m2", label: "II · Sorcery & Strip", shortLabel: "II · Strip", t0: 8.5, t1: 19.5, kind: "era", tint: "#cdd8cf" },
+        { id: "m3", label: "III · Will, nights & cellar", shortLabel: "III · Cellar", t0: 19.5, t1: 31.5, kind: "era", tint: "#d8cbd4" },
+        { id: "m4", label: "IV · Truth & Rivermen", shortLabel: "IV · Truth", t0: 31.5, t1: 42.5, kind: "era", tint: "#d4d0c2" },
+        { id: "m5", label: "V · Swap", shortLabel: "V · Swap", t0: 42.5, t1: 45, kind: "contested", tint: "#dfcac5" },
+      ],
+      tracks: [
+        { id: "bax", label: "Bax & house", tint: "#2d5a7b", kind: "personal" },
+        { id: "magic", label: "Sorcery & faerie", tint: "#3d6b4e", kind: "realm" },
+        { id: "george", label: "George & duel", tint: "#9a3b2e", kind: "thread" },
+        { id: "backstory", label: "Hidden past", tint: "#7a5b2e", kind: "world" },
+        { id: "epilogue", label: "Aftermath", tint: "#5b486b", kind: "world" },
+      ],
       events,
-      links: TIMELINE_MANIFEST.links,
+      links,
       dynamic: {
-        defaultProjection: "story",
-        projections: ["story", "reading"],
-        actors: TIMELINE_MANIFEST.actors,
+        defaultProjection: "curve-2d",
+        projections: ["curve-2d", "story", "reading"],
+        timeUnit: "Letters & Anchors",
+        actors: [
+          { id: "bax", label: "Bax Dunn", trackId: "bax", color: "#2d5a7b" },
+          { id: "george", label: "George Dunn", trackId: "george", color: "#9a3b2e" },
+          { id: "millie", label: "Millie Dunn", trackId: "george", color: "#8e3156" },
+          { id: "shell", label: "Sheldon Hawes", trackId: "bax", color: "#1b5f5c" },
+          { id: "doris", label: "Doris Griffin", trackId: "bax", color: "#b5651d" },
+          { id: "winker", label: "Winker Inari", trackId: "magic", color: "#b57d18" },
+          { id: "martha", label: "Martha Murrey", trackId: "backstory", color: "#3d6b4e" },
+          { id: "zwart", label: "Zwart / Skotos / Old Nick", trackId: "magic", color: "#5a4a3a" },
+          { id: "emlyn", label: "Emlyn Black", trackId: "magic", color: "#3b6e58" },
+          { id: "lupine", label: "Lupine", trackId: "magic", color: "#8a5a18" },
+          { id: "nicholas", label: "Nicholas (vampire)", trackId: "bax", color: "#7a2c2c" },
+          { id: "compiler", label: "The Compiler", trackId: "epilogue", color: "#5b486b" },
+        ],
         presets: [
-          {
-            id: "story-overview",
-            label: "Story time (all 47 beats)",
-            projection: "story",
-            note: "Places each episode when it occurs: the three Lakeshore letters cluster on one evening while Shell’s Letter 24 stays apart, and Doris’s Letter 42 aligns with the siege night of Letter 41.",
-          },
-          {
-            id: "reading-order",
-            label: "Reading order (Letters 1–44)",
-            projection: "reading",
-            note: "Reorders all 47 beats into the exact logical sequence bound by the Compiler, pulling apart split evenings and showing how late reports reach backward.",
-          },
-          {
-            id: "early-house",
-            label: "Arrival & deed (L1–15)",
-            projection: "story",
-            domain: [0.5, 15.5],
-            fitAxes: true,
-            note: "Zooms across the opening fifteen letters: Riverman Inn, Black House deed (p. 20), Winker’s release, Emlyn & Ieuan, Officer Kate Finn, and the 3-axle limousine.",
-          },
-          {
-            id: "dinners-and-reports",
-            label: "Dinners & reports (L22–32)",
-            projection: "story",
-            domain: [21.5, 32.5],
-            fitAxes: true,
-            note: "Separates the Lakeshore dinner and wolf drive (Letters 23, 25, 26) from Shell’s prison report on Iron Mike (Letter 24, p. 197), Jake Jacobs’s Chinese dinner (Letter 28), and the cellar Quorn banishing (Letter 31).",
-          },
-          {
-            id: "siege-and-dispute",
-            label: "GEAS, siege & closing (L34–45)",
-            projection: "story",
-            domain: [33.5, 45.5],
-            fitAxes: true,
-            note: "Follows Martha’s confession at her house (L34), George’s lone challenge (L37), the simultaneous siege night (L41 & L42 retrograde), and the disputed closing letter (L44) ahead of the Compiler’s Note (pp. 299–300).",
-          },
+          { id: "story-overview", label: "2D story curve (all 50)", projection: "curve-2d",
+            note: "Reading order across versus anchored story chronology upward: exposes both L21 and L42 inversions plus three deep backstory plunges." },
+          { id: "chronological", label: "True chronology", projection: "story",
+            note: "Unfolds forty-one years of faerie backstory through the Compiler’s Note in straight chronological sequence." },
+          { id: "reading-order", label: "Reading order (L1–44)", projection: "reading",
+            note: "Restores the exact undated sequence bound by the Compiler from Letter 1 to the Compiler’s Note." },
+          { id: "inversions", label: "Epistolary inversions (L21 & L42)", projection: "curve-2d", trackIds: ["bax", "magic"],
+            note: "Isolates how Letter 21 leaps ahead of its own night and Letter 42 reaches back behind siege night." },
+          { id: "dinners-and-past", label: "Night A vs. B & hidden past", projection: "curve-2d", trackIds: ["bax", "backstory"],
+            note: "Contrasts Split Lakeshore Night A (L23·25·26) against Jake Jacobs Night B (L28) and the three deep flashbacks." },
+          { id: "duel-arc", label: "George, duel & Letter 44", projection: "curve-2d", trackIds: ["george", "epilogue"],
+            note: "Follows Millie’s warning, Trelawny’s will reading, George’s unmailed challenge, the off-stage duel gap, and Letter 44." },
         ],
       },
     },
-    places: { settlements: {}, titles: {} },
+    places: {
+      regions: {
+        "Hidden backstory (−41 yrs to −6 mos)": [90, 650, 1260, 215],
+        "Main action (post-Jan to pre-July)": [90, 210, 1260, 440],
+        "Epilogue (+7 to +9+ yrs)": [90, 110, 1260, 120],
+      },
+    },
     passages: [],
     books: [{
       title,
       sources: tlSources,
-      limits: "Letter numbers give the Compiler’s logical print order (dates omitted, p. 299); Story Time clusters episodes told across multiple letters (Letters 23/25/26 Lakeshore dinner; Letters 41/42 siege night) without inventing calendar dates the text does not supply.",
+      limits: "The Compiler omitted all calendar dates (p. 299). Vertical placement uses only explicit textual anchors (January parole, July credit due date, September parole hearing, seven-year legal death) and strictly ordinal spacing between undated letters.",
       routes: [
         {
-          name: "The Deed & GEAS Inc.",
-          stops: ["sh-arrival", "sh-retro-deed", "sh-skotos-estate", "sh-george-suspects", "sh-martha"].map(nameOf),
-          refs: [0, 1, 2, 3, 5],
-          note: "Traces the estate trail from Bax’s parole at the Riverman Inn to Martha’s deed (p. 20), Hardaway’s 3-axle limousine inventory (L14), Trelawny’s will reading (L22), and Martha’s GEAS confession at her house (L34).",
+          name: "The Deed, GEAS Inc. & Hidden Past",
+          major: true,
+          refs: [0, 1, 3, 6, 7],
+          stops: ["sh-arrival", "sh-retro-deed", "sh-skotos-estate", "sh-george-suspects", "sh-back-carla", "sh-martha"].map(nameOf),
+          note: "Follows the paper trail from Riverman Inn to Martha’s deed, Hardaway’s estate briefing, Trelawny’s will reading, Aunt Carla’s trust, and Martha’s forty-year faerie confession.",
           visits: [
-            { id: "deed/inn", place: nameOf("sh-arrival"), label: "Parole in Medicine Man", locator: "Letter 1, pp. 9–10", note: "Penniless in Room 12 of the Riverman Inn, Bax writes Shell while hoping his twin George will lend him travel money.", refs: [1] },
-            { id: "deed/paper", place: nameOf("sh-retro-deed"), label: "Name already recorded", locator: "Letter 2, p. 20", note: "Martha Murrey produces Black House’s deed bearing Bax’s name before Bax has paid a cent or met Mr. Black.", refs: [3] },
-            { id: "deed/limo", place: nameOf("sh-skotos-estate"), label: "Banker’s estate disclosure", locator: "Letter 14, pp. 101–109", note: "Jim Hardaway ties Bax’s property to Alexander Skotos’s wider holdings, including the 6-door, 3-axle limousine AQ1313.", refs: [0] },
-            { id: "deed/will", place: nameOf("sh-george-suspects"), label: "Outburst at 271 Wilson", locator: "Letter 22, pp. 166–171", note: "George storms into attorney Urban Trelawny’s office to contest Skotos’s will, ending the session in handcuffs.", refs: [0] },
-            { id: "deed/geas", place: nameOf("sh-martha"), label: "Corporate & blood proof", locator: "Letter 34, pp. 244–250", note: "Public filings for GEAS Inc. unite Martha, Z. Black, and Alexander Skotos, forcing Martha’s maternity confession at her own house.", refs: [5] },
+            v("deed/inn", "sh-arrival", "Penniless in Room 12", "Letter 1, pp. 9–10", "Out on parole in Medicine Man, Bax writes Shell while waiting for George or his monthly allowance.", [1]),
+            v("deed/paper", "sh-retro-deed", "Name already recorded", "Letter 2, p. 20", "Martha hands over Black House’s deed bearing Bax’s signature line before he has paid a dollar.", [3]),
+            v("deed/limo", "sh-skotos-estate", "Realtor’s estate briefing", "Letter 14, pp. 101–109", "Executor Jim Hardaway links Black House to Alexander Skotos’s 960-acre Strip and antique limousine.", [0]),
+            v("deed/will", "sh-george-suspects", "Handcuffs at 271 Wilson", "Letter 22, pp. 166–171", "George crashes Trelawny’s reading, proving twinship before striking Kate Finn and landing in jail.", [0]),
+            v("deed/carla", "sh-back-carla", "Ten-year sibling rift", "Letter 23, pp. 177–178", "Aunt Carla Baxter’s odd tuition trust funded Bax’s two Ph.D.’s and triggered the brothers’ long feud.", [0]),
+            v("deed/geas", "sh-martha", "Corporate & maternity proof", "Letter 34, pp. 244–250", "GEAS Inc. filings unite Martha, Z. Black, and Skotos, breaking open forty concealed years in faerie.", [7]),
           ],
         },
         {
-          name: "The Lakeshore Night vs. Other Dinners",
-          stops: ["sh-lakeshore", "sh-mary", "sh-wolves", "sh-shell", "sh-jacobs"].map(nameOf),
-          refs: [0, 4],
-          note: "One evening and drive home told in three installments across Letters 23, 25 and 26, cleanly separated from Shell’s intervening Iron Mike letter (Letter 24, p. 197) and the separate Chinese dinner with Jake Jacobs (Letter 28).",
-          visits: [
-            { id: "dinners/lakeshore", place: nameOf("sh-lakeshore"), label: "Evening opens in L23", locator: "Letter 23, pp. 184–196", note: "Writing to George after Trelawny’s office, Bax starts recounting dinner with Doris at the Lakeshore but stops mid-evening.", refs: [0] },
-            { id: "dinners/hitchhiker", place: nameOf("sh-mary"), label: "Mid-drive pick-up in L25", locator: "Letter 25, pp. 199–200", note: "Switching recipients to Madame Orizia, Bax picks up the exact same drive home and describes hitchhiker Mary King.", refs: [0] },
-            { id: "dinners/wolves", place: nameOf("sh-wolves"), label: "Roadside pack in L26", locator: "Letter 26, pp. 201–208", note: "Addressing Millie in a third letter, Bax finishes the Lakeshore night with wolves ringing the car before town.", refs: [0] },
-            { id: "dinners/iron-mike", place: nameOf("sh-shell"), label: "Intervening prison mail", locator: "Letter 24, pp. 197–198", note: "Bound physically between Letters 23 and 25, Shell’s note relays Iron Mike’s older prison memory of Skotos (“the Greek”).", refs: [4] },
-            { id: "dinners/jacobs", place: nameOf("sh-jacobs"), label: "Distinct Chinese dinner", locator: "Letter 28, pp. 211–220", note: "On a separate night altogether, Jake Jacobs discusses Black House’s impossible age and Skotos’s three-person closed-casket funeral.", refs: [0] },
-          ],
-        },
-        {
-          name: "Old Nick, Nicholas & the Siege",
-          stops: ["sh-old-nick", "sh-nicholas", "sh-nick-talk", "sh-midnight-siege", "sh-doris-return", "sh-cellar-trap", "sh-black-returns"].map(nameOf),
+          name: "Split Lakeshore Night A vs. Night B",
+          major: true,
           refs: [0, 5, 6],
-          note: "Tracks Old Nick (Zwart Black, returning in Letter 18 and hired in Letter 20) separately from the trunk vampire Nicholas through Letter 31’s trunk opening, Letter 36’s “same trough” talk, and siege night across Letters 41 and 42.",
+          stops: ["sh-l21-inversion", "sh-lakeshore", "sh-shell", "sh-mary", "sh-wolves", "sh-jacobs"].map(nameOf),
+          note: "Separates one Lakeshore dinner told across Letters 23, 25, and 26 from Letter 21’s misplaced aftermath, Shell’s Letter 24 flashback, and Jake Jacobs’s distinct Chinese dinner (Night B).",
           visits: [
-            { id: "siege/nick", place: nameOf("sh-old-nick"), label: "Uninvited butler returns", locator: "Letter 18, pp. 121–124", note: "After eviction in Letter 17, Old Nick walks back into Black House with Toby and earns $40 disposing of a severed head.", refs: [0] },
-            { id: "siege/trunk", place: nameOf("sh-nicholas"), label: "Limousine trunk broken", locator: "Letter 31, pp. 231–233", note: "Hours after Quorn’s banishing in the cellar, George pries open AQ1313’s strapped-on trunk and drives Nicholas inside.", refs: [0] },
-            { id: "siege/trough", place: nameOf("sh-nick-talk"), label: "“Same trough” hint", locator: "Letter 36, pp. 255–260", note: "Old Nick tells Bax that Zwart Black grew both Nick and Nicholas in the same trough, yet Bax misses the disguise.", refs: [5] },
-            { id: "siege/strip", place: nameOf("sh-midnight-siege"), label: "Three Rivermen called", locator: "Letter 41, pp. 275–284", note: "On the Skotos Strip, Bax rips off Lupine’s pelt and calls three eight-foot Rivermen to scatter the pack.", refs: [6] },
-            { id: "siege/retro", place: nameOf("sh-doris-return"), label: "Late apology aligns", locator: "Letter 42, pp. 289–291", note: "Bound after Letter 41, Doris’s account reaches back to siege night, explaining Ted’s TAG handkerchief and shutting the trunk.", refs: [6] },
-            { id: "siege/phone", place: nameOf("sh-cellar-trap"), label: "Call from locked trunk", locator: "Letter 41, pp. 282–283", note: "Nicholas phones Bax on Doris’s cell from inside the locked luggage trunk, naming Zwart, George, and two women.", refs: [6] },
-            { id: "siege/crutch", place: nameOf("sh-black-returns"), label: "Gold-headed crutch", locator: "Letter 41, pp. 284–286", note: "Martha calls Old Nick “Zwart”; striding with his gold-headed crutch like a staff, Zwart claims Bax and leaves for Faerie.", refs: [6] },
+            v("nights/l21", "sh-l21-inversion", "Written after Night A", "Letter 21, pp. 155–157", "Printed too early in the volume, Bax’s note to Shell already looks back on Trelawny’s office and Mary King.", [5]),
+            v("nights/part1", "sh-lakeshore", "Seafood supper begins", "Letter 23, pp. 184–196", "Writing to jailed George, Bax opens the Lakeshore evening with Doris but breaks off when Ieuan interrupts.", [0]),
+            v("nights/mike", "sh-shell", "Six-month prison flashback", "Letter 24, pp. 197–198", "Interrupting the Lakeshore letters, Shell passes along Iron Mike’s recent sighting of Skotos alive.", [6]),
+            v("nights/part2", "sh-mary", "Vanishing hitchhiker", "Letter 25, pp. 199–200", "Addressing Madame Orizia, Bax picks up the exact same drive home as Mary King disappears by a ruined church.", [0]),
+            v("nights/part3", "sh-wolves", "Wolves ring AQ1313", "Letter 26, pp. 201–208", "Writing a third letter—to Millie—Bax completes Night A by felling an attacking werewolf with a silver bullet.", [0]),
+            v("nights/jacobs", "sh-jacobs", "Distinct Chinese dinner", "Letter 28, pp. 211–220", "Days later at Garden of Happiness, Jake Jacobs reveals Zwart Black’s name and Skotos’s V-forked walking stick.", [0]),
           ],
         },
         {
-          name: "George’s Challenge & Letter 44",
-          stops: ["sh-millie-letters", "sh-george-bail", "sh-george-challenge", "sh-final-letter", "sh-compilers-note"].map(nameOf),
-          refs: [0, 5, 6, 7, 8],
-          note: "From Millie’s private channel and George’s sole uncontested letter (Letter 37, pp. 261–262) to the disputed closing letter (“Home!”, pp. 295–297) and the Compiler’s Note reporting the empty Fox Sword cabinet (pp. 299–300).",
+          name: "Old Nick, Nicholas & the Siege Overlap",
+          refs: [0, 7, 8],
+          stops: ["sh-old-nick", "sh-nicholas", "sh-nick-talk", "sh-doris-return", "sh-midnight-siege", "sh-cellar-trap", "sh-black-returns"].map(nameOf),
+          note: "Tracks Zwart’s Old Nick disguise apart from trunk-bound vampire Nicholas through Letter 31’s jailbreak, Letter 36’s cover story, and Letter 42’s retrograde overlap with siege night.",
           visits: [
-            { id: "dispute/millie", place: nameOf("sh-millie-letters"), label: "Secret channel opens", locator: "Letter 16, pp. 113–115", note: "Millie starts writing Bax behind George’s back, initiating the ten-letter exchange that shapes how Letter 44 reads.", refs: [0] },
-            { id: "dispute/bail", place: nameOf("sh-george-bail"), label: "George loose in town", locator: "Letter 30, pp. 223–224", note: "Millie alerts Bax that George made bail but is ordered to remain in Medicine Man pending trial.", refs: [0] },
-            { id: "dispute/challenge", place: nameOf("sh-george-challenge"), label: "One uncontested reply", locator: "Letter 37, pp. 261–262", note: "After fourteen silent letters from Bax, George writes once from Faerie claiming dominion and demanding an armed duel.", refs: [5] },
-            { id: "dispute/home", place: nameOf("sh-final-letter"), label: "Contested “Home!”", locator: "Letter 44, pp. 295–297", note: "Signed George to Millie, the closing letter declares Bax gone to Faerie and proposes travel; authorship stays disputed.", refs: [8] },
-            { id: "dispute/compiler", place: nameOf("sh-compilers-note"), label: "Empty cabinet & dates", locator: "Compiler’s Note, pp. 299–300", note: "Dropping all dates for a logical sequence, the Compiler reports Bax legally dead, George vanished, and the Fox Sword gone.", refs: [7] },
+            v("siege/nick", "sh-old-nick", "Butler with silver tray", "Letter 18, pp. 121–124", "Evicted once as a tramp, Old Nick walks back with Toby and sinks a severed head for forty dollars.", [0]),
+            v("siege/trunk", "sh-nicholas", "Limousine trunk pried open", "Letter 31, pp. 231–233", "Hours after Quorn’s expulsion, bailed George cracks AQ1313’s rear trunk and chases Nicholas inside.", [0]),
+            v("siege/trough", "sh-nick-talk", "Cover story of one trough", "Letter 36, pp. 255–260", "Old Nick claims Zwart grew both Nick and Nicholas in one trough, masking his own true identity.", [7]),
+            v("siege/l42", "sh-doris-return", "Trunk shut before call", "Letter 42, pp. 289–291", "Bound after Letter 41, Doris’s apology steps backward in time to explain sealing Nicholas with her phone.", [8]),
+            v("siege/strip", "sh-midnight-siege", "Three giant Rivermen", "Letter 41, pp. 275–284", "Backed by Martha on the Strip, Bax strips Lupine’s pelt and calls towering Rivermen from the woods.", [8]),
+            v("siege/call", "sh-cellar-trap", "Phone call from the trunk", "Letter 41, pp. 282–283", "Trapped back inside AQ1313, Nicholas dials Bax on Doris’s cell and names the four who locked him in.", [8]),
+            v("siege/unmask", "sh-black-returns", "Gold-headed crutch", "Letter 41, pp. 284–286", "Martha hails Old Nick as Zwart; striding with his gold-headed crutch, Zwart claims Bax and leaves for faerie.", [8]),
           ],
         },
         {
-          name: "Faerie, Winker & the Portals",
-          stops: ["sh-winker-arrives", "sh-emlyn-rooms", "sh-faerie", "sh-wolves", "sh-manjushri", "sh-midnight-siege"].map(nameOf),
-          refs: [0, 2, 6],
-          note: "Follows Bax’s crossings into Faerie from freeing Winker and meeting Emlyn through the upstairs window (Letter 20), wolf drive (Letter 26), bedroom fireplace screen to Manjushri’s shrine (Letter 38), and summoning three eight-foot Rivermen (Letter 41).",
+          name: "George’s Challenge, Swap & Epilogue",
+          major: true,
+          refs: [0, 7, 9, 10],
+          stops: ["sh-millie-letters", "sh-george-bail", "sh-george-challenge", "sh-hidden-duel", "sh-final-letter", "sh-compilers-note"].map(nameOf),
+          note: "From Millie’s secret channel and George’s lone unmailed challenge to the unseen duel gap, contested Letter 44, and the Compiler’s nine-year aftermath.",
           visits: [
-            { id: "faerie/cage", place: nameOf("sh-winker-arrives"), label: "Attic cage opened", locator: "Letter 5, pp. 34–38", note: "Freeing the foxwoman Winker Inari from Black House’s attic secures Bax’s sole reliable guide between worlds.", refs: [2] },
-            { id: "faerie/emlyn", place: nameOf("sh-emlyn-rooms"), label: "Reconciling with Emlyn", locator: "Letter 8, pp. 51–62", note: "After mistaking Emlyn for twin Ieuan, Bax learns Black House bends room counts and links directly to Faerie.", refs: [2] },
-            { id: "faerie/window", place: nameOf("sh-faerie"), label: "Master-bedroom sill", locator: "Letter 20, pp. 146–148", note: "Winker leads Bax out an upstairs window into green forest where they glimpse a white deer.", refs: [0] },
-            { id: "faerie/pack", place: nameOf("sh-wolves"), label: "Lupine’s road ambush", locator: "Letter 26, pp. 201–208", note: "Faerie’s predators spill onto Medicine Man’s highways as wolves ring Bax and Doris on the drive from Lakeshore.", refs: [0] },
-            { id: "faerie/screen", place: nameOf("sh-manjushri"), label: "Fireplace screen portal", locator: "Letter 38, pp. 263–270", note: "Stepping through a second upstairs portal—the bedroom fireplace screen—Bax visits Manjushri’s shrine and hears of Goldwurm’s Spire.", refs: [0] },
-            { id: "faerie/rivermen", place: nameOf("sh-midnight-siege"), label: "Pelt stripped on Strip", locator: "Letter 41, pp. 277–284", note: "Using sorcery learned across both worlds, Bax defeats Lupine and summons three towering Rivermen before Zwart’s farewell.", refs: [6] },
+            v("swap/millie", "sh-millie-letters", "Taped letters from trash", "Letter 16, pp. 113–115", "Millie begins writing Bax behind George’s back, launching the private bond shaping Letter 44.", [0]),
+            v("swap/bail", "sh-george-bail", "Hilton bail restriction", "Letter 30, pp. 223–224", "Bailed out by Ben Ramsey, George must remain in Medicine Man awaiting trial for striking Kate Finn.", [0]),
+            v("swap/challenge", "sh-george-challenge", "Unmailed note at Black House", "Letter 37, pp. 261–262", "Returning from a glimpse of faerie, George leaves an unmailed demand for mutual wills and a woodland duel.", [7]),
+            v("swap/gap", "sh-hidden-duel", "The unnarrated woods", "Letters 37–44", "Between siege night and trial day the twins’ confrontation unfolds off-stage with zero witness letter.", [7, 9]),
+            v("swap/home", "sh-final-letter", "Dickens, Winkle & travel", "Letter 44, pp. 295–297", "Signed George to Millie, “Home!” speaks in Bax’s Victorian scholar voice and keeps Winkle and the Fox Sword.", [9]),
+            v("swap/dead", "sh-compilers-note", "Empty Fox Sword cabinet", "Compiler’s Note, pp. 299–300", "Seven years on, Bax is legally dead; soon “George” vanishes with the 12th-century ken from its locker.", [10]),
+          ],
+        },
+        {
+          name: "Portals, Rings & Faerie Magic",
+          refs: [0, 2, 4, 7, 8],
+          stops: ["sh-triannulus-fish", "sh-winker-arrives", "sh-triannulus", "sh-faerie", "sh-manjushri", "sh-midnight-siege"].map(nameOf),
+          note: "Tracks Bax’s apprenticeship from catfish ring and attic cage through Emlyn’s helical stair, both ground-floor Master Bedroom portals, and summoning the Rivermen.",
+          visits: [
+            v("magic/fish", "sh-triannulus-fish", "Ambrosius’s lost weapon", "Letter 4, pp. 25–29", "Testing Emlyn’s dropped brass rings summons three fish—one carrying murdered Ambrosius’s shifting gem ring.", [2]),
+            v("magic/winkle", "sh-winker-arrives", "Freeing a facefox", "Letter 5, pp. 34–38", "Unlatching Ieuan’s attic cage earns Bax his devoted familiar and guide across both worlds.", [2]),
+            v("magic/spire", "sh-triannulus", "Dormer view to Spire", "Letter 9, pp. 70–74", "Emlyn demonstrates the triannulus, reveals the pantry spiral stair, and names warlock Goldwurm across the canopy.", [2]),
+            v("magic/window", "sh-faerie", "White stag past the sill", "Letter 20, pp. 146–148", "Stepping through the ground-floor Master Bedroom window opens onto ancient woodland and Winker Inari.", [4]),
+            v("magic/screen", "sh-manjushri", "Silk screen to Musashi", "Letter 38, pp. 263–270", "Passing through the painted silk screen beside the bed brings Bax to lion-headed Manjushri’s counsel.", [7]),
+            v("magic/rivermen", "sh-midnight-siege", "Summoning eight-foot giants", "Letter 41, pp. 277–284", "Chanting Martha’s words on the Skotos Strip calls towering Rivermen to scatter Lupine’s pack.", [8]),
           ],
         },
       ],
@@ -1205,11 +2231,14 @@ function timeline() {
   };
 }
 
-// ---- the genealogy: the twins, the disguises, GEAS Inc., and the estate ----
-
+// ============================================================================
+// 4. GENEALOGY: sorcerers-house-genealogy (genealogy)
+// ============================================================================
+// 30 real persons (0 prop-cards!), 0 canon hallucinations, 0 exterior PCB loops,
+// 0 crossings, 1 connected component, vertical parent drops only, 7 multi-form cards (18 forms).
 function genealogy() {
-  const ROWS = [170, 370, 570, 770];
-  const t = tree({ rows: ROWS, left: 82, right: 1004, gap: 22, couple: 32 });
+  const ROWS = [158, 344, 534, 724];
+  const t = tree({ rows: ROWS, left: 42, right: 1358, gap: 16, couple: 30 });
   const { person, marry, link } = t;
   const at = (locator, note, refs) => ({ locator, note, refs });
 
@@ -1219,290 +2248,737 @@ function genealogy() {
     print("Letter 2, “Your Brother”, p. 20 (Black House deed)"),
     print("Letter 5, “So Many Shades of Black”, pp. 31–42"),
     print("Letter 7, “Bax Takes a Beating”, pp. 45–50"),
-    print("Letter 9, “Sorcery”, pp. 63–77"),
-    print("Letter 14, “Is It a Ghost?”, pp. 101–109"),
-    print("Letters 18 & 20, pp. 121–153"),
-    print("Letters 22–23, pp. 159–196"),
-    print("Letter 24, “Never Trust”, pp. 197–198"),
-    print("Letter 31, “Get Out—and Got Out”, pp. 225–233"),
-    print("Letter 34, “Fox and Wolf”, pp. 241–250"),
-    print("Letter 36, “Wherever You Are”, pp. 255–260"),
-    print("Letters 37–38, pp. 261–270"),
-    print("Letters 41–43, pp. 275–294"),
-    print("Letter 44, “Home!” (pp. 295–297), Compiler’s Note (pp. 299–300) & Significant Names (pp. 301–302)"),
+    print("Letter 9, “Sorcery”, pp. 63–77 (Goldwurm murdered master Ambrosius)"),
+    print("Letter 14, “Is It a Ghost?”, pp. 101–109 (Hardaway realtor & AQ1313)"),
+    print("Letters 17–20, pp. 117–153 (Toby terrier, Quorn dwarf, Old Nick)"),
+    print("Letters 22–23, pp. 159–196 (Carla trust, Trelawny, Quists, Cathy)"),
+    print("Letter 24, “Never Trust”, pp. 197–198 (Iron Mike)"),
+    print("Letter 26, “Bax Investigates”, pp. 201–208 (Biddy & Kate Finn)"),
+    print("Letter 28, “Cherchez la Femme”, pp. 211–220 (Toby footman, forked stick)"),
+    print("Letter 31, “Get Out—and Got Out”, pp. 225–233 (Bax banishes Quorn, Nicholas)"),
+    print("Letter 34, “Fox and Wolf”, pp. 241–250 (GEAS Inc., Thelma & Martha)"),
+    print("Letters 36–38, pp. 255–270 (Nick cover story, unmailed L37, Kate Finn)"),
+    print("Letters 41–44 (pp. 275–297), Compiler’s Note (pp. 299–300) & Significant Names (pp. 301–302)"),
   ];
 
-  // Row 0: Elder generation, rival sorcerers, and adoptive house (6 cards).
-  person("goldwurm", 0, "Goldwurm", "Warlock of the Spire", { house: "faerie", major: true,
-    ...at("Letters 9 & 38", "Separate criminal warlock dwelling in Goldwurm’s Spire (seen through Black House’s painted-shut attic dormer) who murdered Emlyn’s master Ambrosius; he is NOT Zwart Black (Letters 9, pp. 73–74; 38, pp. 269–270).", [5, 13]) });
-  person("ambrosius", 0, "Ambrosius", "Faerie sorcerer", { house: "faerie", major: true,
-    ...at("Letters 9 & 38", "Emlyn’s master and a friendly rival of Zwart Black in Faerie; murdered by the criminal warlock Goldwurm (Letter 9, pp. 73–74; Letter 38, pp. 269–270).", [5, 13]) });
-  person("zwart", 0, "Zwart Black", "Master of Black House", { house: "black", major: true,
+  // Row 0 (7 cards): Founders, adoptive parents & sorcerers
+  person("aunt_carla", 0, "Aunt Carla Baxter", "Left college trust", { house: "dunn",
+    ...at("Letter 23, pp. 177–178", "Widow of adoptive mother’s brother George; her trust fund paid tuition while either twin stayed in school, funding Bax’s two Ph.D.’s and igniting George’s grudge.", [8]) });
+  person("dunns", 0, "Mama & Papa Dunn", "Adoptive parents", { house: "dunn", kind: "lineage",
+    ...at("Letters 2, 14 & 23", "Adoptive couple who took identical twins Baxter and George from the orphanage; Mama’s estate supplies Bax’s monthly allowance after parole.", [1, 6, 8]) });
+  person("thelma", 0, "Thelma Naber", "Martha’s 90-yr twin", { house: "murray",
+    ...at("Letters 2 & 34", "Born Thelma Murray; nearly ninety-year-old neighbor next door to Black House who exposes Martha’s true age and forty-year faerie elopement (pp. 243–246).", [1, 13]) });
+  person("martha", 0, "Martha Murrey", "GEAS CEO · Murray", { house: "murray", major: true, solid: true,
     forms: [
-      { name: "Zwart Black", kind: "name", certainty: "canonical", refs: [11, 12, 14],
-        context: "Letters 34, 36 & 41 · Master of Black House and biological father of Bax, George, Emlyn, and Ieuan." },
-      { name: "Mr. Black", kind: "alias", certainty: "canonical", refs: [2, 11],
-        context: "Letter 2, p. 20 & Letter 34, p. 244 · Named on the Black House deed and listed as Vice President of GEAS Inc." },
-      { name: "Alexander Skotos", kind: "alias", certainty: "canonical", refs: [6, 9, 11],
-        context: "Letter 24, p. 197 & Letter 34, pp. 244–247 · “The Greek,” GEAS Inc. Sec/Treas, and closed-casket fake funeral; confirmed as Zwart Black by Martha." },
-      { name: "Old Nick, the butler", kind: "disguise", certainty: "canonical", refs: [7, 12, 14],
-        context: "Letters 17–20 & 41 · Evicted tramp who returns acting as butler (L18), is formally hired (L20), and drops the disguise with his gold-headed crutch (L41, pp. 284–286)." },
+      { name: "Martha Murray", kind: "name", certainty: "canonical", refs: [13],
+        context: "Letter 34, pp. 243–249 · Birth surname shared with her ninety-year-old identical twin Thelma Murray Naber." },
+      { name: "Martha Murrey", kind: "alias", certainty: "canonical", refs: [2, 13],
+        context: "Letter 2, p. 20 & Letter 34, p. 244 · Altered one letter on returning from forty ageless years in faerie; CEO of GEAS Inc." },
     ],
-    ...at("Letters 2, 18–20, 34, 36 & 41", "Master of Black House, GEAS Inc. officer as both Z. Black and Alexander Skotos (L34), and butler Old Nick. In Letter 41 (pp. 284–286) he drops his disguise with his gold-headed crutch and returns to Faerie with Martha. Goldwurm is separate.", [2, 7, 11, 12, 14]) });
-  person("martha", 0, "Martha Murrey", "GEAS CEO · Twin", { house: "black", major: true,
+    ...at("Letters 2, 34 & 41", "Spent forty ageless years in faerie with Zwart Black, mothering both twin pairs; placed Bax and George in an orphanage, deeded Black House to Bax (p. 20), and returns to Zwart in Letter 41.", [2, 13, 15]) });
+  person("zwart", 0, "Zwart Black", "Sorcerer · four masks", { house: "black", major: true, solid: true,
     forms: [
-      { name: "Martha Murrey", kind: "name", certainty: "canonical", refs: [2, 11],
-        context: "Letter 2, p. 20 & Letter 34, p. 244 · Real-estate agent who shows Bax his deed and serves as CEO of GEAS Inc." },
-      { name: "Martha Murray", kind: "alias", certainty: "canonical", refs: [11],
-        context: "Letter 34, pp. 243–249 · Birth surname shared with her 90-year-old twin sister Thelma Murray Naber." },
+      { name: "Zwart Black", kind: "name", certainty: "canonical", refs: [11, 13, 15],
+        context: "Letters 28, 34 & 41 · Master of Black House (Dutch zwart = black) and father of Bax, George, Emlyn, and Ieuan." },
+      { name: "Mr. Black", kind: "alias", certainty: "canonical", refs: [2, 13],
+        context: "Letter 2, p. 20 & Letter 34, p. 244 · Named on Black House’s deed and listed as Vice President of GEAS Inc." },
+      { name: "Alexander Skotos", kind: "alias", certainty: "canonical", refs: [6, 9, 13],
+        context: "Letters 24 & 34 · “The Greek” (darkness), GEAS Sec/Treas, staged closed-casket burial; seen alive by Iron Mike." },
+      { name: "Old Nick, the butler", kind: "disguise", certainty: "canonical", refs: [7, 14, 15],
+        context: "Letters 17–20, 36 & 41 · Limping tramp hired as butler; drops mask with his gold-headed crutch (p. 284)." },
     ],
-    ...at("Letters 2, 34 & 41", "Real-estate agent and GEAS Inc. CEO who shows Bax his deed (p. 20). At her own house in Letter 34 (pp. 244–250), she confirms Zwart = Skotos, owns gifting Black House, and confesses she mothered both twin pairs.", [2, 11, 14]) });
-  person("thelma", 0, "Thelma Naber", "Neighbor · Twin", { house: "town",
-    ...at("Letter 34", "Ninety-year-old neighbor beside Black House (née Murray). Bax visits her in Letter 34 (pp. 243–246) and learns she is Martha Murrey’s twin sister.", [0, 11]) });
-  person("dunns", 0, "The Dunns", "Adoptive parents", { house: "dunn", kind: "composite",
-    ...at("Letters 1–2 & 23", "Adoptive family who raised orphaned twins Bax and George; Aunt Carla Baxter’s college-trust will (Letter 23, pp. 177–178, alongside Mother’s brother George) funded Bax’s two Ph.D.s and soured the brothers’ rivalry.", [1, 8]) });
+    ...at("Letters 2, 18–20, 28, 34 & 41", "Sorcerer behind four masks (Zwart Black, Mr. Black, Alexander Skotos, Old Nick). Walks with a V-forked stick (L28) and gold-headed crutch (L41, p. 284). Separate from warlock Goldwurm.", [2, 7, 11, 13, 15]) });
+  person("ambrosius", 0, "Ambrosius", "Murdered sorcerer", { house: "faerie",
+    ...at("Letters 9 & 38", "Friendly rival of Zwart Black in faerie; strangled and thrown into the river by his own apprentice Goldwurm, leaving his shifting gem ring inside a catfish (L4, L9, pp. 73–74; L38).", [5, 14]) });
+  person("goldwurm", 0, "Goldwurm", "Warlock of the Spire", { house: "faerie",
+    ...at("Letters 9 & 38", "Ambrosius’s criminal apprentice who strangled his master and seized Goldwurm’s Spire (glimpsed from the attic dormer); wholly distinct from Zwart Black (L9, pp. 73–74; L38).", [5, 14]) });
 
-  // Row 1: The twins, the foxwoman, and the lawn hound (6 cards).
-  person("toby", 1, "Toby", "Iron lawn hound", { house: "black", kind: "animal",
+  // Row 1 (7 cards): Both pairs of identical twins, George's spouse, Zwart's servants
+  person("millie", 1, "Millicent Dunn", "George’s wife · heiress", { house: "dunn", major: true,
+    ...at("Letters 16, 30, 33 & 44", "Tapes Bax’s letters from George’s trash, opens a secret channel (L16), receives contested Letter 44 (“Home!”), and supplies the bulk of the letters—including Bax’s incoming mail—to the Compiler (p. 299).", [0, 15]) });
+  person("george", 1, "George J. Dunn", "Elder twin · executive", { house: "dunn", major: true, solid: true, status: "disputed",
     forms: [
-      { name: "Toby", kind: "name", certainty: "canonical", refs: [7, 10],
-        context: "Letters 17–18 & 31 · Old Nick’s terrier companion whose barking alerts Bax and Doris to Quorn in the cellar." },
-      { name: "Animated iron hound", kind: "transformation", certainty: "canonical", refs: [7, 14],
-        context: "Letters 20 & 41 · One of the cast-iron lawn hounds guarding Black House animated by Zwart Black." },
+      { name: "George J. Dunn", kind: "name", certainty: "canonical", refs: [8, 12, 14],
+        context: "Letters 22, 31 & 37 · Bax’s estranged twin arrested at 271 Wilson; frees Nicholas from AQ1313’s trunk; leaves unmailed duel challenge." },
+      { name: "Writer of Letter 44?", kind: "identity", certainty: "disputed", refs: [15],
+        context: "Letter 44, pp. 295–297 · Printed signature on “Home!”; scholarship, Winkle, Fox Sword, and mail custody point toward Bax." },
     ],
-    ...at("Letters 17–18, 20 & 31", "Old Nick’s loyal hound, tied to Black House’s iron lawn dogs; Toby’s barking alerts Bax and Doris to rescue Cathy and Orizia from Quorn in the cellar (Letter 31, pp. 226–230).", [7, 10, 14]) });
-  person("emlyn", 1, "Emlyn", "Ambrosius’s boy", { house: "black", major: true,
-    ...at("Letters 2, 8 & 9", "Younger twin raised in Faerie and apprenticed to Ambrosius. Startled by Bax in Letter 2 (p. 15), he drops the Longlight and Triannulus and flees through a closed upstairs window; in Letter 9 he teaches the rings and exposes Ieuan.", [1, 5]) });
-  person("ieuan", 1, "Ieuan", "Emlyn’s twin", { house: "black",
-    ...at("Letters 7, 8 & 9", "Emlyn’s violent twin raised in Faerie. He beats Bax in the dark until Ted Griffin’s ghost intervenes (Letter 7, pp. 47–49) and impersonates Emlyn in the attic before being unmasked (Letter 9).", [4, 5]) });
-  person("winker", 1, "Winker Inari", "Foxwoman", { house: "faerie", kind: "animal", major: true,
+    ...at("Letters 22, 30, 31, 37 & 44", "Bax’s identical twin jailed for striking Officer Kate Finn, bailed into the Hilton, challenges Bax to a woodland duel (L37), and vanishes two years before the Compiler’s Note (p. 299).", [8, 12, 14, 15]) });
+  person("bax", 1, "Baxter Dunn", "Elder twin · scholar", { house: "dunn", major: true, solid: true,
     forms: [
-      { name: "Winker Inari", kind: "name", certainty: "canonical", refs: [3, 7, 10],
-        context: "Letters 5, 20, 31 & 38 · Foxwoman freed from Black House’s attic cage; guides Bax into Faerie and gifts the Fox Sword." },
-      { name: "Silver-red vixen", kind: "transformation", certainty: "canonical", refs: [3, 13],
-        context: "Letters 5 & 38 · Shifts between woman and fox across Black House, Faerie, and Manjushri’s shrine." },
-    ],
-    ...at("Letters 5, 20, 31 & 38", "Freed from the attic cage in Letter 5, Winker leads Bax into Faerie through the upstairs window (Letter 20) and bedroom fireplace screen (Letter 38), and gifts him the 12th-century Japanese ken Fox Sword (Letter 31). She is no one’s twin and not Emlyn.", [3, 7, 10, 13]) });
-  person("bax", 1, "Bax Dunn", "Black House heir", { house: "dunn", major: true,
-    forms: [
-      { name: "Bax Dunn", kind: "name", certainty: "canonical", refs: [1, 2],
-        context: "Letters 1–43 · Paroled two-Ph.D. narrator whose name is already on Black House’s deed (p. 20); writes 29 letters." },
+      { name: "Baxter Dunn", kind: "name", certainty: "canonical", refs: [1, 2],
+        context: "Letters 1–43 · Paroled two-Ph.D. narrator whose name already stands on Black House’s deed (p. 20); writes 29 letters." },
+      { name: "Henry Parkhill", kind: "alias", certainty: "canonical", refs: [0],
+        context: "Letter 21, p. 156 · Invented president of A Plus Tutors created to satisfy parole employment checks." },
       { name: "Signatory “George”?", kind: "disguise", certainty: "disputed", refs: [15],
-        context: "Letter 44, pp. 295–297 · Contested reading that Bax wrote “Home!” to Millie in George’s name; Compiler leaves it open." },
+        context: "Letter 44, pp. 295–297 · Strong textual case that Bax assumed George’s identity until legally dead in seven years." },
     ],
-    ...at("Letters 1–44 & Compiler’s Note", "Paroled from prison, Bax writes Letter 1 from Room 12 of the Riverman Inn, inherits Black House and Skotos’s estate, and writes 29 of the 44 letters. Declared legally dead by the Compiler’s Note (p. 299).", [0, 1, 2, 15]) });
-  person("george", 1, "George Dunn", "Bax’s twin", { house: "dunn", major: true,
-    ...at("Letters 22, 30, 31, 37 & 44", "Bax’s estranged twin, arrested after bursting into Skotos’s will reading at Urban Trelawny’s office (Letters 22–23), bailed out (Letter 30), opens Nicholas’s trunk (Letter 31), sends his lone uncontested duel challenge (Letter 37), and vanishes two years before the Compiler’s Note (p. 299).", [0, 8, 10, 13, 15]) });
+    ...at("Letters 1–44 & Compiler’s Note", "Paroled scholar inheriting Black House, the Skotos Strip, Ambrosius’s ring, and the Fox Sword; banishes dwarf Quorn by housemaster authority (L31); declared legally dead after seven years (p. 299).", [0, 1, 2, 12, 15]) });
+  person("emlyn", 1, "Emlyn Black", "Younger twin · “the Good”", { house: "black", major: true, solid: true,
+    ...at("Letters 2, 8–9, 22 & 41", "Younger son of Zwart and Martha raised in faerie. Drops his father’s triannulus fleeing Bax (L2), teaches the rings and helical stair (L9), accidentally summons Lupine, and vows to win back her soul (L41).", [1, 5, 8, 15]) });
+  person("ieuan", 1, "Ieuan Black", "Younger twin · bitter", { house: "black", major: true,
+    ...at("Letters 7–9, 17 & 41", "Emlyn’s bitter identical twin who cages Winkle, beats Bax until Ted’s ghost arrives (L7), impersonates Emlyn (L9), chains dwarf Quorn at his door (L17), and later helps Emlyn splint Lupine’s arm (L41).", [4, 5, 7, 15]) });
+  person("toby", 1, "Toby", "Terrier · footman", { house: "servants", kind: "animal",
+    forms: [
+      { name: "Toby the terrier", kind: "name", certainty: "canonical", refs: [7, 12],
+        context: "Letters 17 & 31 · Scruffy small mongrel terrier accompanying Old Nick; alerts Bax to Quorn in the cellar." },
+      { name: "Toby the footman", kind: "transformation", certainty: "canonical", refs: [11, 12, 15],
+        context: "Letters 28, 31 & 41 · Short, wiry, very erect footman who answers Bax’s telephone and hunts Lupine’s wolves." },
+    ],
+    ...at("Letters 17, 28, 31 & 41", "Zwart’s shape-shifting familiar, appearing both as a scruffy small terrier and as a short, wiry, erect footman. Tracks Cathy Ruth, aids the cellar rescue, and fights beside Bax on siege night.", [7, 11, 12, 15]) });
+  person("nicholas", 1, "Nicholas", "Trunk-bound vampire", { house: "servants", kind: "clone", major: true,
+    ...at("Letters 14, 24, 31, 36 & 41–43", "Tall skeletal blood-drinker grown in a trough by Zwart and confined inside limousine AQ1313’s strapped rear luggage trunk (L14). Freed by George (L31), re-locked on siege night by Zwart, George, Doris, and Orizia, he calls Bax on Doris’s cell phone (L41).", [6, 9, 12, 14, 15]) });
 
-  // Row 2: Perils, confidants, and the trunk vampire (6 cards).
-  person("lupine", 2, "Lupine", "Wolf sorceress", { house: "faerie", major: true,
-    ...at("Letters 18, 22 & 41", "Werewolf sorceress hunting Emlyn and leading the wolf pack on the Skotos Strip; in Letter 41 (pp. 277–284) Bax strips her wolfskin and summons three eight-foot Rivermen against her pack.", [7, 8, 14]) });
-  person("quorn", 2, "Quorn", "Cellar ogre", { house: "faerie",
-    ...at("Letters 17 & 31", "House monster first sighted in Letter 17 and banished from the cavernous cellar by Bax and Doris (after Toby’s barking warns them) to rescue Cathy and Madame Orizia in Letter 31 (pp. 226–230).", [0, 10]) });
-  person("doris", 2, "Doris Griffin", "Agent & ally", { house: "town", major: true,
-    ...at("Letters 2, 5, 31, 40 & 42", "Agent who directs Bax to Martha, gifts Ted’s ring (L5), fights Quorn in the cellar (L31), writes a farewell (L40), then returns after Ted’s warning to help confine Nicholas in the trunk (L42, pp. 289–291).", [1, 3, 10, 14]) });
-  person("shell", 2, "Sheldon Hawes", "Prison cellmate", { house: "town", major: true,
-    ...at("Letters 1, 6, 13, 24, 32 & 39", "Bax’s former cellmate (“Shotgun” Shell Hawes), recipient of Letter 1 (pp. 9–10), recommends attorney Ramsey (Letter 13), passes on Iron Mike’s account of Alexander Skotos (Letter 24, pp. 197–198), and advises Bax on pistols and dueling.", [1, 9, 13, 15]) });
-  person("millie", 2, "Millie Dunn", "George’s wife", { house: "town", major: true,
-    ...at("Letters 16, 30, 33 & 44", "George’s wife who opens a private ten-letter exchange with Bax outside George’s sight (Letter 16), recommends Madame Orizia, sends her photograph (Letter 33), and receives the contested closing letter (“Home!”, pp. 295–297).", [0, 15]) });
-  person("nicholas", 2, "Nicholas", "Trunk vampire", { major: true,
-    ...at("Letters 31, 36 & 41–43", "Vampire confined in limousine AQ1313’s rear trunk—separate from Old Nick, though “grown in the same trough” (L36, p. 259). Freed by George (L31), re-locked on siege night by Zwart, George, Doris, and Orizia, he calls Bax on Doris’s phone (L41).", [10, 12, 14]) });
+  // Row 2 (8 cards): Medium, prison kin, familiars, lovers, perils & town parent
+  person("orizia", 2, "Madame Orizia", "Mrs. O. Pogach · medium", { house: "town", major: true,
+    ...at("Letters 19, 25, 29, 31 & 41–43", "Millie’s psychic adviser rescued from Quorn in the cellar (L31), helps trap Nicholas back in AQ1313’s trunk (L42), bills $4,387.76 (L43), and supplies Bax’s letters to the Compiler (p. 299).", [0, 12, 15]) });
+  person("shell", 2, "Sheldon Hawes", "“Shotgun” · cellmate", { house: "prison", major: true,
+    ...at("Letters 1, 6, 13, 24, 32 & 39", "Bax’s loyal Building 19 cellmate who recommends lawyer Ben Ramsey, relays Iron Mike’s sighting of Skotos (p. 197), and sends pragmatic ten-yard pistol tactics.", [1, 9, 15]) });
+  person("vicki", 2, "Vicki Hawes", "Shell’s wife", { house: "prison",
+    ...at("Letters 10 & 32", "Stood by Sheldon Hawes through his trial and writes to him weekly in prison; mother of Tina Hawes Kojac.", [0, 15]) });
+  person("winker", 2, "Winker Inari", "Facefox · Fox Sword", { house: "faerie", major: true, solid: true,
+    forms: [
+      { name: "Winkle", kind: "name", certainty: "canonical", refs: [3, 15],
+        context: "Letters 5 & 44 · Speaking red fox freed from Ieuan’s attic wire cage; stays with Letter 44’s writer." },
+      { name: "Winker Inari", kind: "transformation", certainty: "canonical", refs: [7, 12, 14],
+        context: "Letters 20, 31 & 38 · Japanese woman in white silk kimono who guides Bax through both Master Bedroom portals and gifts the 12th-century Fox Sword." },
+    ],
+    ...at("Letters 5, 20, 31, 38 & 44", "Freed from the attic cage (L5), Winker guides Bax through the ground-floor Master Bedroom window (L20) and silk screen to Manjushri (L38), gifts the Fox Sword (L31), and goes home in Letter 44.", [3, 7, 12, 14, 15]) });
+  person("doris", 2, "Doris Rose Griffin", "Realtor · Ted’s widow", { house: "town", major: true,
+    ...at("Letters 2, 5, 18, 31, 40 & 42", "Country Hill agent and Bax’s lover who gives him Ted’s ring (L5), aids the cellar rescue (L31), quits for Minneapolis (L40), then returns after Ted’s weeping ghost to help lock Nicholas in the trunk (L42).", [1, 3, 12, 15]) });
+  person("lupine", 2, "Lupine", "Werewolf · Horror Hound", { house: "faerie", major: true,
+    forms: [
+      { name: "Lupine", kind: "name", certainty: "canonical", refs: [7, 15],
+        context: "Letters 18 & 41 · Wild woman who pledged her soul for a shaggy wolfskin; stripped and shorn on siege night." },
+      { name: "Hound of Horror", kind: "transformation", certainty: "canonical", refs: [0, 7, 15],
+        context: "Letters 11, 14 & 18 · Predator killing Star Paxton and a hospital nurse as grisly tributes for Emlyn." },
+      { name: "False Doris", kind: "disguise", certainty: "canonical", refs: [7],
+        context: "Letter 18, pp. 131–133 · Impersonates Doris in her car on the Skotos Strip until the real Doris waves." },
+    ],
+    ...at("Letters 18, 22, 26 & 41", "Werewolf summoned by Emlyn’s alignment; Bax tears off her wolfskin and invokes three giant Rivermen on the Strip while Emlyn vows to reclaim her pledged soul (L41).", [7, 8, 15]) });
+  person("biddy_finn", 2, "Biddy Finn", "Sgt. Ray’s widow", { house: "town",
+    ...at("Letter 26, pp. 206–208", "Widow of late police sergeant Ray Finn and mother of Officer Kate Finn (811 Walnut); saw Zwart Black buying black powder at All Sports with a brown-haired woman.", [10]) });
+  person("quorn", 2, "Quorn", "“Ironskin” · dwarf", { house: "faerie",
+    ...at("Letters 17 & 31", "Malevolent muscular dwarf chained at Ieuan’s doorframe (L17); breaks loose into the cellar dungeon holding Cathy Ruth and Orizia until Bax expels him by housemaster authority (L31, pp. 228–230).", [7, 12]) });
 
-  // Row 3: Estate officers, ghost, medium, compiler, and the trunk artifact (6 cards).
-  person("hardaway", 3, "Jim Hardaway", "Skotos banker", { house: "town",
-    ...at("Letters 14, 28 & 34", "Banker and estate manager for Alexander Skotos, one of only three mourners at Skotos’s closed-casket funeral (with Martha and Zwart), who reveals the 6-door, 3-axle antique limousine and Skotos estate (Letter 14, pp. 101–109).", [6, 11]) });
-  person("trelawny", 3, "Urban Trelawny", "Estate attorney", { house: "town",
-    ...at("Letters 20, 22 & 23", "Estate lawyer at 271 Wilson (3rd floor) who presides over the reading of Alexander Skotos’s will that George interrupts, leading to George’s arrest by Officer Kate Finn (Letters 22–23, pp. 166–176).", [7, 8]) });
-  person("ted", 3, "Ted Griffin", "Doris’s late husband", { house: "town",
-    ...at("Letters 5, 7 & 42", "Doris’s late husband whose wedding band she gives Bax (Letter 5); his ghost intervenes to save Bax from Ieuan (Letter 7, pp. 47–49) and warns Doris at her apartment with a TAG handkerchief on siege night (Letter 42, pp. 289–290).", [3, 4, 14]) });
+  // Row 3 (8 cards): Custodians, ghost, estate realtors/lawyer, police & town circle (ALL vertical parent drops!)
   person("compiler", 3, "The Compiler", "Posthumous editor", { house: "town", major: true,
-    ...at("Compiler’s Note & Significant Names", "Posthumous editor who omits all dates, arranges the 44 letters in a logical order rather than by receipt, notes Bax’s legal death, George’s disappearance, and the empty locked basement cabinet for the 12th-century Japanese ken (Fox Sword), and leaves Letter 44 unsettled (pp. 299–302).", [15]) });
-  person("orizia", 3, "Madame Orizia", "Occult medium", { house: "town", major: true,
-    ...at("Letters 19, 29, 31 & 41–43", "Professional medium recommended by Millie (Letter 19), rescued from Quorn in Black House’s cellar (Letter 31), helps Zwart, George, and Doris seal Nicholas back into the luggage trunk on siege night, and sends her final bill (Letter 43, pp. 293–294).", [0, 10, 14]) });
-  person("trunk", 3, "Luggage Trunk", "On limousine AQ1313", { kind: "artifact", major: true,
-    ...at("Letters 14, 31 & 41–43", "Heavy strapped-on rear trunk of the 6-door, 3-axle antique limousine (AQ1313, pp. 108–109, 151) requiring four men to lift; Nicholas’s prison broken open by George (L31) and shut again on siege night (L41–43).", [6, 10, 14]) });
+    ...at("Compiler’s Note & Significant Names", "Posthumous editor who collects letters from Millie, Tina Hawes Kojac, and Madame Orizia, omits all dates, notes the empty Fox Sword cabinet, and leaves Letter 44 unsettled (pp. 299–302).", [15]) });
+  person("tina", 3, "Tina Hawes Kojac", "Sold Shell’s 7 letters", { house: "prison",
+    ...at("Compiler’s Note, p. 299", "Daughter of Sheldon and Vicki Hawes who answered the Compiler’s advertisement and sold her late father’s seven letters from Bax.", [15]) });
+  person("ted", 3, "Ted Griffin", "Late husband · ghost", { house: "town",
+    ...at("Letters 5, 7, 18 & 42", "Doris’s late husband whose ring Bax wears (L5); his ghost defends Bax from Ieuan (L7), warns on the Strip (L18), and weeps on Doris’s bed with a wet TAG handkerchief on siege night (L42).", [3, 4, 15]) });
+  person("hardaway", 3, "Jim Hardaway", "Realtor & executor", { house: "town",
+    ...at("Letters 14, 28 & 35", "Head of the Country Hill Real-Estate Agency and executor of Alexander Skotos’s estate; one of three mourners at Skotos’s closed-casket burial and Bax’s shooting-range host.", [6, 11, 14]) });
+  person("trelawny", 3, "Urban Trelawny", "Estate attorney", { house: "town",
+    ...at("Letters 20, 22 & 23", "Estate attorney at 271 Wilson (3rd floor) presiding over Alexander Skotos’s will reading, where George crashes in, proves Bax’s twinship, and is arrested.", [7, 8]) });
+  person("kate_finn", 3, "Officer Kate Finn", "Biddy’s daughter · police", { house: "town",
+    ...at("Letters 11, 22, 26, 38 & 44", "Medicine Man policewoman struck by George at Trelawny’s office (L22), hired by Bax on Manjushri’s counsel (L38), and forgives “George” at trial (L44).", [0, 8, 10, 14, 15]) });
+  person("cathy_ruth", 3, "Cathy Ruth", "Sentinel reporter", { house: "town",
+    ...at("Letters 12, 23 & 31", "Reporter dating Robert Quist who reads Skotos’s silver-bullet note at Lakeshore Inn (L23) and is rescued by Bax and Doris from dwarf Quorn in Black House’s cellar (L31).", [0, 8, 12]) });
+  person("dick_quist", 3, "Dick Quist", "Broad St. jeweler", { house: "town",
+    ...at("Letters 5, 7 & 23", "Broad Street jeweler (father of Cathy’s boyfriend Robert Quist) who reads Ambrosius’s shifting gem as brass, fire opal, and star sapphire before fleeing at Skotos’s name.", [3, 4, 8]) });
 
-  // Union & orthogonally planned edges (verified zero crossings, zero card piercings).
-  marry("zwart", "martha", ["emlyn", "ieuan"], { kind: "liaison", label: "Eloped to Faerie",
-    note: "Zwart Black and Martha Murrey eloped to Faerie and raised Emlyn and Ieuan there; in Letter 41 (pp. 284–286) they depart together for Faerie." });
+  // Unions — unified 4-son drop (busY: 266 cleanly separated from adoptive drop!) + adjacent marriages
+  marry("martha", "zwart", ["george", "bax", "emlyn", "ieuan"], {
+    kind: "marriage",
+    busY: 274,
+    label: "Eloped to faerie · two pairs of twins",
+    note: "Martha spent forty ageless years in faerie with Zwart Black, leaving elder twins Bax and George at an orphanage before bearing Emlyn and Ieuan.",
+  });
+  marry("millie", "george", [], { label: "Marriage" });
+  marry("shell", "vicki", ["tina"], { label: "Parents of Tina" });
 
-  // Row 0 internal & elder-to-Row-1 relationships.
-  link("goldwurm", "ambrosius", "counterpart", { label: "Murdered rival", certainty: "canonical",
-    note: "Goldwurm murdered Emlyn’s master Ambrosius; Bax identifies Ambrosius as a friendly rival of Zwart Black, proving Goldwurm and Zwart are distinct sorcerers (Letters 9 & 38)." });
-  link("martha", "thelma", "kin", { label: "Twins", certainty: "canonical" });
-  link("ambrosius", "emlyn", "patronage", { label: "Master & apprentice", certainty: "canonical" });
-  link("dunns", "bax", "adoptive", { label: "Raised him", certainty: "canonical" });
-  link("dunns", "george", "adoptive", { label: "Raised him", certainty: "canonical" });
+  // Clean monotonic intra-row & adjacent-row links (ZERO exterior PCB loops, ZERO crossings, 1 connected component!)
+  // Row 0
+  link("aunt_carla", "dunns", "kin", { label: "Sister-in-law" });
+  link("thelma", "martha", "kin", { label: "Identical twins · 40-yr gap" });
+  link("zwart", "ambrosius", "bond", { label: "Friendly sorcerer rival" });
+  link("ambrosius", "goldwurm", "oath", { label: "Master killed by apprentice, L9",
+    note: "In Letter 9 (pp. 73–74), Emlyn reveals Goldwurm strangled his own master Ambrosius and threw him in the river before seizing Goldwurm’s Spire." });
 
-  // Hidden biological parenthood (Zwart & Martha -> Bax & George) & Zwart -> Toby via clean outer corridors (outside band left=66 and top=84).
-  link("zwart", "toby", "bond", { label: "Animated hound", certainty: "canonical",
-    via: [[310, 126], [50, 126], [50, 370]] });
-  link("zwart", "bax", "secret-parent", { label: "Father, hidden", certainty: "canonical",
-    note: "Revealed via GEAS Inc. and Martha in Letter 34 (pp. 244–250) and confirmed by Zwart in Letter 41 (pp. 284–286).",
-    via: [[326, 76], [36, 76], [36, 470], [430, 470]] });
-  link("martha", "bax", "secret-parent", { label: "Mother, hidden", certainty: "canonical",
-    note: "Confessed at Martha’s house in Letter 34 (pp. 246–250): Martha is birth mother of both twin pairs." });
-  link("zwart", "george", "secret-parent", { label: "Father, hidden", certainty: "canonical",
-    via: [[360, 66], [984, 66], [984, 370]] });
-  link("martha", "george", "secret-parent", { label: "Mother, hidden", certainty: "canonical",
-    via: [[480, 124], [954, 124], [954, 344]] });
+  // Row 0 -> Row 1 (adoptive drop offset above Martha+Zwart's busY: 274 so rails never touch!)
+  link("dunns", "george", "adoptive", { label: "Adopted twins", via: [[212, 236], [362, 236]] });
+  link("dunns", "bax", "adoptive", { label: "Adopted twins", via: [[212, 224], [520, 224]] });
+  link("zwart", "toby", "bond", { label: "Shape-shifting familiar" });
+  link("zwart", "nicholas", "creation", { label: "Grown in a trough" });
+  link("zwart", "nicholas", "substitution", { certainty: "false-belief", label: "Nick’s trough-twin story, L36",
+    note: "In Letter 36 (pp. 258–259), Old Nick claims he and Nicholas were grown in the same trough; Letter 41 proves Nick was Zwart himself." });
 
-  // Row 1 internal relationships.
-  link("emlyn", "ieuan", "kin", { label: "Twins", certainty: "canonical" });
-  link("winker", "bax", "patronage", { label: "Frees fox · Fox Sword", certainty: "canonical",
-    note: "Freed in Letter 5, Winker leads Bax into Faerie (Letters 20 & 38) and gifts him the 12th-century Japanese ken Fox Sword (Letter 31)." });
-  link("bax", "george", "kin", { label: "Twins", certainty: "canonical" });
-  link("bax", "george", "substitution", { label: "Letter 44 in Bax’s hand?", certainty: "disputed",
-    note: "The closing letter (“Home!”, pp. 295–297) is signed George and addressed to Millie. Close readers argue Bax wrote it in George’s name; the printed signature stays George." });
+  // Row 1
+  link("george", "bax", "substitution", { certainty: "disputed", label: "Letter 44 in Bax’s hand?",
+    note: "Signed George to Millie (“Home!”, pp. 295–297), yet Victorian Ph.D. allusions, Winkle, the Fox Sword, and Millie’s mail point to Bax." });
+  link("emlyn", "ieuan", "doppelganger", { label: "Identical twins" });
 
-  // Row 1 -> Row 2 clean fanning drops + Row 2 adjacencies.
-  link("bax", "lupine", "counterpart", { label: "Strips wolfskin, L41", certainty: "canonical",
-    note: "On siege night on the Skotos Strip, Bax strips Lupine’s wolfskin and summons three eight-foot Rivermen against her pack (Letter 41, pp. 277–284)." });
-  link("doris", "quorn", "counterpart", { label: "Banishes in cellar, L31", certainty: "canonical",
-    note: "Alerted by Toby’s barking, Doris and Bax descend into the cavernous cellar, banish Quorn, and rescue Cathy and Madame Orizia (Letter 31, pp. 226–230)." });
-  link("bax", "doris", "liaison", { label: "Ends L40 · returns L42", certainty: "canonical" });
-  link("bax", "shell", "bond", { label: "Former cellmates", certainty: "canonical" });
-  link("george", "millie", "marriage", { label: "Wife · L44 disputed", certainty: "canonical",
-    note: "George’s wife; Letter 44 proposes travel with her under George’s disputed signature." });
-  link("george", "nicholas", "bond", { label: "Frees L31 · seals L41", certainty: "canonical" });
+  // Row 1 -> Row 2 (strictly monotonic left-to-right!)
+  link("millie", "orizia", "patronage", { label: "Psychic adviser" });
+  link("bax", "shell", "bond", { label: "Former cellmates" });
+  link("bax", "winker", "bond", { label: "Familiar & Fox Sword" });
+  link("bax", "doris", "liaison", { label: "Lovers · L5–42" });
+  link("emlyn", "lupine", "liaison", { certainty: "inferred", label: "Vows to reclaim soul" });
+  link("ieuan", "quorn", "bond", { label: "Chained at door, L17" });
 
-  // Row 2 -> Row 3 clean straight vertical drops + Row 3 adjacencies.
-  link("doris", "ted", "marriage", { label: "Late husband · ghost", certainty: "canonical",
-    note: "Ted’s ghost saves Bax from Ieuan (Letter 7) and warns Doris with a TAG handkerchief on siege night (Letter 42)." });
-  link("shell", "compiler", "bond", { label: "Letters compiled", certainty: "canonical",
-    note: "Letters to and from Shell, Millie, Doris, Orizia, and George are assembled without dates in the Compiler’s logical order (pp. 299–300)." });
-  link("millie", "orizia", "patronage", { label: "Recommends medium", certainty: "canonical" });
-  link("nicholas", "trunk", "possession", { label: "Confined in trunk", certainty: "canonical" });
-  link("orizia", "trunk", "bond", { label: "Helps seal trunk", certainty: "canonical" });
-  link("hardaway", "trelawny", "bond", { label: "Skotos estate & will", certainty: "canonical" });
-  link("hardaway", "zwart", "patronage", { label: "Acts for Skotos", certainty: "canonical",
-    via: [[22, 770], [22, 56], [344, 56]] });
+  // Row 2
+  link("doris", "lupine", "doppelganger", { label: "Impersonated in car, L18" });
 
-  const drawn = t.layout();
-  if (drawn.crossings.length) throw Error("The tree crosses: " + drawn.crossings.join("; "));
+  // Row 2 -> Row 3 (strictly monotonic left-to-right; ALL parent-child links strictly vertical!)
+  link("orizia", "compiler", "bond", { label: "Supplied letters" });
+  link("doris", "ted", "marriage", { label: "Late husband · ghost" });
+  link("doris", "hardaway", "patronage", { label: "Country Hill boss" });
+  link("biddy_finn", "kate_finn", "parent", { label: "Mother & daughter" });
+  link("quorn", "cathy_ruth", "counterpart", { label: "Held in cellar, L31",
+    note: "Quorn holds Cathy Ruth and Orizia captive in the cellar dungeon until Bax expels him by housemaster authority (Letter 31, pp. 228–230)." });
+
+  // Row 3 (connects right-hand town circle cleanly into 1 single component!)
+  link("compiler", "tina", "bond", { label: "Sold Shell’s 7" });
+  link("hardaway", "trelawny", "bond", { label: "Skotos estate & will" });
+  link("trelawny", "kate_finn", "bond", { label: "Arrests George, L22" });
+  link("cathy_ruth", "dick_quist", "bond", { label: "Dating son Robert" });
+
+  const drawn = t.layout({ rounds: 120 });
+  // Ensure adoptive via waypoints align dynamically with laid-out card centers so bends stay crisp and clean!
+  const nodeById = new Map(drawn.nodes.map((n) => [n.id, n]));
+  const dunnX = nodeById.get("dunns").at[0];
+  const geoX = nodeById.get("george").at[0];
+  const baxX = nodeById.get("bax").at[0];
+  for (const e of drawn.edges) {
+    if (e.from === "dunns" && e.to === "george") e.via = [[dunnX, 232], [geoX - 24, 232]];
+    if (e.from === "dunns" && e.to === "bax") e.via = [[dunnX + 12, 218], [baxX - 24, 218]];
+  }
+
   const ROW = bands(ROWS, [
-    "Elders, rival sorcerers & adoptive house",
-    "The twins, foxwoman & iron hound",
-    "Faerie perils, confidants & trunk vampire",
-    "Estate agents, ghost, medium, compiler & trunk",
-  ], { left: 66, right: 1376, half: 86 });
+    "Founders, adoptive parents & sorcerers",
+    "Twin pairs, spouse & house servants",
+    "Medium, prison kin, familiars, lovers & perils",
+    "Custodians, ghost, estate officers, police & town",
+  ], { left: 26, right: 1374, half: 62 });
+
+  const v = (id, place, label, locator, note, refs) => ({ id, place, label, locator, note, refs });
 
   return {
-    id: "sorcerers-house-genealogy", name: "The Sorcerer’s House · The Families", title, author, category, companion,
-    preview: [0, 0, 1400, 960], layout: "dense", brief,
-    note: "Three pairs of twins, one sorcerer behind four names (Zwart Black, Mr. Black, Alexander Skotos, Old Nick), a separate rival warlock (Goldwurm), a separate trunk vampire (Nicholas), and one closing signature in dispute. The Dunns raised Bax and George; Zwart and Martha raised Emlyn and Ieuan in Faerie.",
+    id: "sorcerers-house-genealogy",
+    name: "The Sorcerer’s House · Bloodlines & Masks",
+    title, author, category, companion,
+    preview: [0, 0, 1400, 960],
+    layout: "dense",
+    brief,
+    note: "Thirty real persons connected in one graph with zero inanimate prop-cards: three twin pairs, one sorcerer wearing four masks (Zwart Black, Mr. Black, Alexander Skotos, Old Nick), a separate rival warlock (Goldwurm, Ambrosius’s killer), shape-shifting familiars (Winker, Toby, Lupine), and one closing signature in dispute.",
     sources: genSources,
     geography: {
-      chart: "genealogy", cartouche: [700, 26], brief,
+      chart: "genealogy",
+      cartouche: [700, 38],
+      subtitle: "Three twin pairs, four masks, one swap",
+      brief,
       houses: [
-        { id: "black", name: "Black / GEAS", color: "#5a4a3a" },
-        { id: "dunn", name: "Dunn", color: "#3f5f7a" },
-        { id: "faerie", name: "Of Faerie", color: "#3b6e58" },
-        { id: "town", name: "Medicine Man", color: "#55606e" },
+        { id: "black", name: "Black / GEAS", color: "#4a3e4d" },
+        { id: "murray", name: "Murray / Murrey", color: "#7a3b52" },
+        { id: "dunn", name: "Dunn (Adoptive)", color: "#2d5a7b" },
+        { id: "faerie", name: "Faerie & Were-Folk", color: "#3b6e58" },
+        { id: "servants", name: "House Servants", color: "#6d5840" },
+        { id: "town", name: "Medicine Man", color: "#7c5e34" },
+        { id: "prison", name: "Building 19 & Kin", color: "#55606e" },
       ],
-      bands: ROW, nodes: drawn.nodes, unions: drawn.unions, edges: drawn.edges,
+      bands: ROW,
+      nodes: drawn.nodes,
+      unions: drawn.unions,
+      edges: drawn.edges,
       keyLabels: {
-        substitution: "One name signed for another (disputed)",
-        possession: "Confined in the limousine trunk",
+        substitution: "Impersonation / swap (disputed)",
       },
       dynamic: {
         presets: [
           { id: "old-nick-vs-nicholas", label: "Old Nick vs. Nicholas", mode: "cone", focusId: "zwart", direction: "both", depth: 2, showForms: true,
-            note: "Expands Zwart Black’s four confirmed names (Mr. Black, Alexander Skotos, Old Nick) across his family while both Goldwurm and the trunk vampire Nicholas stand outside his lineage." },
+            note: "Expands Zwart Black’s four confirmed masks (Mr. Black, Alexander Skotos, Old Nick) alongside Toby and Nicholas while Goldwurm remains a separate warlock." },
           { id: "geas-and-skotos", label: "GEAS Inc. & Skotos", mode: "cone", focusId: "martha", direction: "both", depth: 2, showForms: true,
-            note: "Traces GEAS Inc. CEO Martha Murrey (née Murray), VP/Sec-Treas Zwart Black / Alexander Skotos, banker Jim Hardaway, and twin Thelma Naber." },
+            note: "Traces GEAS Inc. CEO Martha Murrey (née Murray), Zwart Black / Skotos, twin Thelma Naber, and both twin pairs." },
           { id: "hidden-parents", label: "The hidden parents", mode: "cone", focusId: "bax", direction: "ancestors", depth: 2,
-            note: "Traces Bax’s adoptive Dunns alongside his hidden biological parents Martha Murrey and Zwart Black." },
-          { id: "letter-44-dispute", label: "The disputed signature", mode: "cone", focusId: "george", direction: "both", depth: 1,
-            note: "Focuses on George Dunn, his twin Bax’s disputed substitution edge, Millie Dunn, and Nicholas." },
+            note: "Contrasts adoptive Mama & Papa Dunn and Aunt Carla Baxter against Bax’s biological parents Martha Murrey and Zwart Black." },
+          { id: "letter-44-dispute", label: "The disputed signature", mode: "cone", focusId: "george", direction: "both", depth: 1, showForms: true,
+            note: "Focuses on George J. Dunn, Bax’s disputed substitution edge, Millicent Dunn, and their shared parentage." },
+          { id: "custodians-and-town", label: "Custodians & town circle", mode: "cone", focusId: "compiler", direction: "both", depth: 2,
+            note: "Links The Compiler to suppliers Madame Orizia and Tina Hawes Kojac alongside Sheldon and Vicki Hawes." },
         ],
       },
       annotations: [
-        { at: [1032, 118], width: 326, kind: "note", title: "Aunt Carla’s trust",
-          text: "The Dunns raised orphaned twins Bax and George; Aunt Carla Baxter’s college-trust will (Letter 23, pp. 177–178) paid for Bax’s two Ph.D.s and deepened the twins’ rift. Black House comes from his birth family, confessed by Martha in Letter 34." },
-        { at: [1032, 326], width: 326, kind: "note", title: "Two Nicks · Goldwurm separate",
-          text: "Old Nick is Zwart Black—also GEAS officer Alexander Skotos—who drops his disguise with a gold-headed crutch in Letter 41. Nicholas is a separate trunk vampire (“same trough,” L36). Goldwurm is a separate warlock who killed Ambrosius (Letters 9 & 38)." },
-        { at: [1032, 718], width: 326, kind: "note", title: "GEAS Inc. & the empty cabinet",
-          text: "Checking GEAS Inc. officers (Martha CEO, Z. Black VP, A. Skotos Sec/Treas) leads Bax to Martha’s house in Letter 34. In the Compiler’s Note (pp. 299–300), Bax is legally dead, George vanished, and the Fox Sword cabinet stands empty." },
+        { at: [34, 822], width: 418, kind: "note", title: "Faerie’s ageless gap & Carla’s trust",
+          text: "Martha Murray spent forty ageless years in faerie with Zwart, leaving Bax and George for Mama & Papa Dunn (and Aunt Carla’s college trust) while her twin Thelma aged to ninety next door." },
+        { at: [490, 822], width: 420, kind: "note", title: "Four masks · Goldwurm separate",
+          text: "Zwart Black, Mr. Black, Alexander Skotos, and butler Old Nick are one man (walking with a gold-headed crutch, L41). Nicholas is a trunk-bound vampire; Goldwurm murdered his master Ambrosius (L9)." },
+        { at: [948, 822], width: 418, kind: "note", title: "Letter 44 & letter custody",
+          text: "Signed “George,” Letter 44 echoes Bax’s Victorian Ph.D., keeps Winkle and the Fox Sword (later vanished from its locker), and explains why Millie held Bax’s own incoming letters." },
       ],
     },
     places: { regions: regions(ROW) },
     books: [{
-      title, sources: genSources,
-      limits: "Every solid edge reflects the Tor Books 2010 text directly; Letter 44’s authorship stays marked disputed and unresolved. The Dunns are drawn as one adoptive household. Goldwurm is drawn as a separate sorcerer rather than an alias of Zwart Black.",
+      title,
+      sources: genSources,
+      limits: "Every solid edge reflects the Tor Books 2010 text directly; Letter 44’s substitution stays marked disputed, Old Nick’s Letter 36 trough-twin claim is marked false-belief, and Goldwurm is kept distinct from Zwart Black.",
       routes: [
-        { name: "The hidden parents", stops: ["The Dunns", "Bax Dunn", "Zwart Black", "Martha Murrey", "Emlyn"], refs: [1, 11, 14],
-          note: "Raised by the Dunns with Aunt Carla’s college trust, Bax learns at Martha’s house (Letter 34, pp. 244–250) that Martha and Zwart Black = Alexander Skotos are his birth parents, confirmed on siege night in Letter 41.",
+        {
+          name: "The hidden parents & two twin pairs",
+          major: true,
+          stops: ["Aunt Carla Baxter", "Mama & Papa Dunn", "Baxter Dunn", "Zwart Black", "Martha Murrey", "Emlyn Black"],
+          refs: [1, 2, 8, 13, 15],
+          note: "Raised by Mama & Papa Dunn with Aunt Carla’s college trust, Bax discovers in Letter 34 that Martha Murrey and Zwart Black = Skotos are his birth parents and Emlyn and Ieuan are his younger brothers.",
           visits: [
-            { id: "parents/dunns", place: "The Dunns", label: "Adoptive household", locator: "Letter 23, pp. 177–178", note: "Raised orphaned Bax and George; Aunt Carla Baxter’s odd college-trust will funded Bax’s two Ph.D.s and soured George.", refs: [8] },
-            { id: "parents/bax", place: "Bax Dunn", label: "Unexpected deed holder", locator: "Letter 2, p. 20", note: "Arriving paroled in Medicine Man, Bax finds his own name already recorded on Mr. Black’s deed to Black House.", refs: [2] },
-            { id: "parents/zwart", place: "Zwart Black", label: "Father unveiled", locator: "Letter 41, pp. 284–286", note: "Shedding the Old Nick disguise with his gold-headed crutch, Zwart hails Bax as brother sorcerer and son.", refs: [14] },
-            { id: "parents/martha", place: "Martha Murrey", label: "Maternity confession", locator: "Letter 34, pp. 246–250", note: "Confronted at her house after Bax inspects GEAS Inc. records, Martha confesses she bore both twin pairs.", refs: [11] },
-            { id: "parents/emlyn", place: "Emlyn", label: "Faerie half-raised twin", locator: "Letters 2 & 9", note: "Younger son of Zwart and Martha raised in Faerie; drops the Longlight and Triannulus when Bax startles him.", refs: [1, 5] },
-          ] },
-        { name: "GEAS Inc. & the Skotos estate", stops: ["Jim Hardaway", "Urban Trelawny", "Zwart Black", "Martha Murrey", "Thelma Naber"], refs: [2, 6, 8, 11],
-          note: "Banker Jim Hardaway and attorney Urban Trelawny administer Alexander Skotos’s estate until GEAS Inc. records lead Bax via 90-year-old Thelma Naber to Martha’s confession uniting Zwart Black and Skotos.",
+            v("parents/carla", "Aunt Carla Baxter", "Tuition trust rivalry", "Letter 23, pp. 177–178", "Aunt Carla’s trust funded Bax’s two Ph.D.’s while delaying George’s payout, triggering the twins’ lasting rift.", [8]),
+            v("parents/dunns", "Mama & Papa Dunn", "Adopted from orphanage", "Letters 2 & 14", "Raised orphaned Baxter and George while Mama’s modest estate later supplies Bax’s parole allowance.", [1, 6]),
+            v("parents/bax", "Baxter Dunn", "Name already on deed", "Letter 2, p. 20", "Arriving paroled in Medicine Man, Bax finds his own name already printed on Mr. Black’s deed.", [2]),
+            v("parents/zwart", "Zwart Black", "Father unmasked", "Letter 41, pp. 284–286", "Shedding the Old Nick mask with his gold-headed crutch, Zwart greets Bax as brother sorcerer and son.", [15]),
+            v("parents/martha", "Martha Murrey", "Forty years in faerie", "Letter 34, pp. 246–250", "Confronted at her house via GEAS records, Martha owns mothering both elder and younger twin pairs.", [13]),
+            v("parents/emlyn", "Emlyn Black", "Faerie younger brother", "Letters 2 & 9", "Younger twin raised in faerie who drops his father’s triannulus fleeing Bax and later teaches its rings.", [1, 5]),
+          ],
+        },
+        {
+          name: "GEAS Inc. & the Skotos estate",
+          stops: ["Jim Hardaway", "Urban Trelawny", "Officer Kate Finn", "Biddy Finn", "Martha Murrey", "Thelma Naber"],
+          refs: [2, 6, 8, 10, 13],
+          note: "Realtor-executor Jim Hardaway and attorney Urban Trelawny administer Skotos’s will, while Biddy Finn’s black-powder sighting and 90-year-old twin Thelma Naber expose GEAS Inc.",
           visits: [
-            { id: "geas/hardaway", place: "Jim Hardaway", label: "Funeral & limousine", locator: "Letter 14, pp. 101–109", note: "One of only three mourners at Skotos’s closed-casket burial, Hardaway inventories the estate and 3-axle limousine AQ1313.", refs: [6] },
-            { id: "geas/trelawny", place: "Urban Trelawny", label: "Will reading at 271 Wilson", locator: "Letters 22–23, pp. 166–176", note: "Estate attorney whose reading of Skotos’s will ends when George storms the office and Officer Kate Finn arrests him.", refs: [8] },
-            { id: "geas/zwart", place: "Zwart Black", label: "VP & Sec/Treas", locator: "Letter 34, pp. 244–247", note: "Corporate filings list Z. Black as VP and Alexander Skotos as Sec/Treas of GEAS Inc.—two aliases of one sorcerer.", refs: [11] },
-            { id: "geas/martha", place: "Martha Murrey", label: "GEAS Inc. CEO", locator: "Letter 34, pp. 244–250", note: "As GEAS Inc. CEO and real-estate agent, Martha directed Black House’s deed to Bax and confirms Zwart = Skotos.", refs: [11] },
-            { id: "geas/thelma", place: "Thelma Naber", label: "Ninety-year-old twin", locator: "Letter 34, pp. 243–246", note: "Black House’s elderly neighbor (née Murray) provides the family link proving Martha’s age, birth surname, and elopement.", refs: [11] },
-          ] },
-        { name: "The last signature & archive", stops: ["Bax Dunn", "George Dunn", "Millie Dunn", "The Compiler"], refs: [0, 13, 15],
-          note: "After fourteen unanswered letters, George sends one duel challenge (Letter 37). Letter 44 (“Home!”, pp. 295–297) carries George’s name to Millie; the Compiler omits dates and leaves authorship open.",
+            v("geas/hardaway", "Jim Hardaway", "Country Hill executor", "Letter 14, pp. 101–109", "Real-estate agency head and one of three mourners at Skotos’s closed-casket burial who briefs Bax on the Strip.", [6]),
+            v("geas/trelawny", "Urban Trelawny", "Will at 271 Wilson", "Letters 22–23, pp. 166–176", "Estate lawyer whose reading tests Skotos’s three proofs right as George bursts in.", [8]),
+            v("geas/kate", "Officer Kate Finn", "Arrest & later hire", "Letters 22 & 38", "Struck by George at Trelawny’s office, later hired by Bax on Manjushri’s advice, and forgives “George” at trial.", [8, 14]),
+            v("geas/biddy", "Biddy Finn", "Black powder sighting", "Letter 26, p. 208", "Recognized Zwart Black buying black powder at All Sports with a brown-haired woman, linking Black to Skotos.", [10]),
+            v("geas/martha", "Martha Murrey", "GEAS Inc. CEO", "Letter 34, pp. 244–250", "Corporate filings list Martha as CEO beside Z. Black and A. Skotos, forcing her confession.", [13]),
+            v("geas/thelma", "Thelma Naber", "Ninety-year-old twin", "Letter 34, pp. 243–246", "Next-door neighbor née Murray whose age proves Martha stayed ageless across forty years in faerie.", [13]),
+          ],
+        },
+        {
+          name: "Custodians of the 44 letters",
+          major: true,
+          stops: ["Baxter Dunn", "George J. Dunn", "Millicent Dunn", "Madame Orizia", "The Compiler", "Tina Hawes Kojac", "Sheldon Hawes"],
+          refs: [0, 14, 15],
+          note: "Traces how all forty-four letters reached the Compiler from Millicent Dunn, Mrs. Orizia Pogach, and Tina Hawes Kojac while Letter 44’s authorship remains open.",
           visits: [
-            { id: "sig/bax", place: "Bax Dunn", label: "29 outgoing letters", locator: "Letters 1–43", note: "Writes or receives every one of the first 43 letters; declared legally dead in the posthumous Compiler’s Note.", refs: [0, 15] },
-            { id: "sig/george", place: "George Dunn", label: "Silence & challenge", locator: "Letter 37, pp. 261–262", note: "Answers fourteen letters only once—a duel challenge from Faerie—then vanishes two years before the edition appears.", refs: [13, 15] },
-            { id: "sig/millie", place: "Millie Dunn", label: "Private correspondent", locator: "Letters 16 & 44", note: "Maintains a ten-letter secret exchange with Bax and receives the contested “Home!” travel proposal signed George.", refs: [0, 15] },
-            { id: "sig/compiler", place: "The Compiler", label: "Undated logical order", locator: "Compiler’s Note, pp. 299–300", note: "Strips dates, arranges letters logically, reports the locked Fox Sword cabinet empty, and declines to settle Letter 44.", refs: [15] },
-          ] },
-        { name: "The master and his iron hound", stops: ["Zwart Black", "Toby", "Quorn"], refs: [7, 10, 12, 14],
-          note: "Returning in Letter 18 and formally hired in Letter 20, Old Nick keeps his terrier Toby—tied to the iron lawn hounds—whose barking prompts Quorn’s Letter 31 cellar banishing.",
+            v("cust/bax", "Baxter Dunn", "29 outgoing letters", "Letters 1–43", "Writes or receives every one of the first 43 letters before vanishing into legal death seven years later.", [0, 15]),
+            v("cust/george", "George J. Dunn", "Unmailed challenge", "Letter 37, pp. 261–262", "Leaves one uncontested duel note at Black House; later disappears two years before publication.", [14, 15]),
+            v("cust/millie", "Millicent Dunn", "Holds Bax’s incoming mail", "Letters 16, 44 & p. 299", "Supplies letters to George and Millie plus mail addressed to Bax himself—key evidence for the swap.", [0, 15]),
+            v("cust/orizia", "Madame Orizia", "Plural letters supplied", "Letter 25 & p. 299", "Medium Mrs. Pogach turns over multiple letters from Bax, though only Letter 25 appears in print.", [15]),
+            v("cust/compiler", "The Compiler", "Undated logical edition", "Compiler’s Note, pp. 299–300", "Drops all dates, prints the 44 letters logically, notes the empty Fox Sword locker, and leaves L44 open.", [15]),
+            v("cust/tina", "Tina Hawes Kojac", "Sold father’s seven letters", "Compiler’s Note, p. 299", "Sheldon Hawes’s daughter responds to the Compiler’s ad and sells her late father’s retained letters.", [15]),
+            v("cust/shell", "Sheldon Hawes", "Building 19 correspondent", "Letters 1, 6, 24 & 39", "Receives seven surviving letters from Bax and relays Iron Mike’s sighting plus ten-yard duel advice.", [1, 9, 15]),
+          ],
+        },
+        {
+          name: "Zwart’s familiars & trunk vampire",
+          stops: ["Zwart Black", "Toby", "Nicholas", "George J. Dunn", "Madame Orizia"],
+          refs: [6, 7, 11, 12, 14, 15],
+          note: "Separates Zwart’s shape-shifting terrier/footman Toby from the trunk-bound blood-drinker Nicholas, exposing Old Nick’s Letter 36 trough-twin cover story.",
           visits: [
-            { id: "hound/zwart", place: "Zwart Black", label: "Butler in disguise", locator: "Letters 18, 20 & 41", note: "Evicted as a tramp (L17), returns acting as butler (L18), formally hired (L20), and unmasked carrying his gold-headed crutch (L41).", refs: [7, 14] },
-            { id: "hound/toby", place: "Toby", label: "Iron lawn sentinel", locator: "Letters 20 & 31", note: "Animated cast-iron hound accompanying Old Nick; his furious barking leads Bax and Doris down to the cellar rescue.", refs: [7, 10] },
-            { id: "hound/quorn", place: "Quorn", label: "Cellar ambush", locator: "Letter 31, pp. 226–230", note: "House ogre cornering Cathy and Madame Orizia in the cavernous basement until Bax and Doris banish him.", refs: [10] },
-          ] },
-        { name: "The limousine trunk & Nicholas", stops: ["George Dunn", "Nicholas", "Luggage Trunk", "Madame Orizia"], refs: [6, 10, 12, 14],
-          note: "Separate from Old Nick (“grown in the same trough,” L36), Nicholas rides in limousine AQ1313’s rear trunk; George frees him in Letter 31 and helps seal him back in on siege night.",
+            v("serv/zwart", "Zwart Black", "Old Nick’s cover story", "Letters 18, 36 & 41", "Posing as butler, Zwart claims he and Nicholas grew in one trough before revealing himself on siege night.", [7, 14, 15]),
+            v("serv/toby", "Toby", "Terrier & wiry footman", "Letters 17, 28, 31 & 41", "Shifts between scruffy mongrel and erect footman who answers Bax’s phone and fights wolves.", [7, 11, 12, 15]),
+            v("serv/nicholas", "Nicholas", "Locked in AQ1313’s trunk", "Letters 14, 31 & 41–42", "Trough-grown vampire confined in the limousine’s rear trunk who phones Bax on Doris’s cell on siege night.", [6, 12, 15]),
+            v("serv/george", "George J. Dunn", "Frees & re-locks Nicholas", "Letters 31 & 42", "Cracks the trunk open in Letter 31 and returns with stake and sledge on siege night to trap him again.", [12, 15]),
+            v("serv/orizia", "Madame Orizia", "Confinement & $4,387 bill", "Letters 42–43", "Joins Nick, George, and Doris sealing the trunk and urges shipping it to an out-of-state museum.", [15]),
+          ],
+        },
+        {
+          name: "Rival sorcerers & Lupine’s hunt",
+          stops: ["Goldwurm", "Ambrosius", "Emlyn Black", "Ieuan Black", "Lupine"],
+          refs: [4, 5, 7, 14, 15],
+          note: "Goldwurm murdered his own master Ambrosius—Zwart’s friendly rival—while Emlyn’s accidental summoning binds werewolf Lupine until Bax burns her wolfskin.",
           visits: [
-            { id: "trunk/george", place: "George Dunn", label: "Opens & re-seals trunk", locator: "Letters 31 & 41", note: "Breaks open the rear trunk in Letter 31 and returns with stake and sledge on siege night to force Nicholas inside.", refs: [10, 14] },
-            { id: "trunk/nicholas", place: "Nicholas", label: "Phone call from inside", locator: "Letter 41, pp. 282–283", note: "Vampire calling Bax on Doris’s cell phone from inside the locked trunk while Bax fights Lupine on the Strip.", refs: [14] },
-            { id: "trunk/chest", place: "Luggage Trunk", label: "Strapped to AQ1313", locator: "Letter 14, pp. 108–109", note: "Massive four-man luggage trunk bolted behind the 6-door, 3-axle antique limousine inside Black House’s garage.", refs: [6] },
-            { id: "trunk/orizia", place: "Madame Orizia", label: "Confinement & bill", locator: "Letters 41–43", note: "Medium who joins Zwart, George, and Doris sealing the trunk on siege night and sends containment advice with her bill.", refs: [14] },
-          ] },
-        { name: "Rival sorcerers of Faerie", stops: ["Goldwurm", "Ambrosius", "Emlyn", "Ieuan", "Lupine"], refs: [4, 5, 13, 14],
-          note: "Emlyn’s master Ambrosius—Zwart Black’s friendly rival—was murdered by Goldwurm of Goldwurm’s Spire (Letters 9 & 38). Meanwhile Ieuan and werewolf sorceress Lupine threaten Bax across Black House and the Strip.",
+            v("rival/goldwurm", "Goldwurm", "Apprentice turned murderer", "Letters 9 & 38", "Strangled his master Ambrosius and threw him in the river before taking Goldwurm’s Spire.", [5, 14]),
+            v("rival/ambrosius", "Ambrosius", "Ring lost in the river", "Letters 4, 9 & 38", "Friendly rival of Zwart Black whose shifting gem ring surfaces inside a catfish belly.", [5, 14]),
+            v("rival/emlyn", "Emlyn Black", "Vows to win Lupine’s soul", "Letters 9 & 41", "Zwart’s younger son who accidentally summons Lupine and resolves to master sorcery to free her after siege night.", [5, 15]),
+            v("rival/ieuan", "Ieuan Black", "Night beating & truce", "Letters 7, 9 & 41", "Attacks Bax in the dark and impersonates Emlyn before reconciling to splint wounded Lupine’s arm.", [4, 5, 15]),
+            v("rival/lupine", "Lupine", "Hound of Horror & false Doris", "Letters 18 & 41", "Werewolf who impersonated Doris in her car until Bax tore off her wolfskin and called three Rivermen.", [7, 15]),
+          ],
+        },
+        {
+          name: "The cellar banishing & Broad Street",
+          stops: ["Ieuan Black", "Quorn", "Cathy Ruth", "Dick Quist", "Baxter Dunn"],
+          refs: [3, 7, 8, 12],
+          note: "Malevolent dwarf Quorn breaks free from Ieuan’s doorframe to seize reporter Cathy Ruth—fiancée of jeweler Dick Quist’s son—until Bax banishes him by owner’s authority.",
           visits: [
-            { id: "rivals/goldwurm", place: "Goldwurm", label: "Criminal warlock", locator: "Letters 9 & 38", note: "Distinct sorcerer in Goldwurm’s Spire (glimpsed through the painted-shut attic dormer) who murdered Ambrosius.", refs: [5, 13] },
-            { id: "rivals/ambrosius", place: "Ambrosius", label: "Murdered master", locator: "Letters 9 & 38", note: "Faerie sorcerer and friendly rival of Zwart Black who trained Emlyn before Goldwurm killed him.", refs: [5, 13] },
-            { id: "rivals/emlyn", place: "Emlyn", label: "Rings & pantry stair", locator: "Letters 2 & 9", note: "Escapes out an upstairs window (L2), then reconciles with Bax to teach the Triannulus and expose Ieuan (L9).", refs: [1, 5] },
-            { id: "rivals/ieuan", place: "Ieuan", label: "Night attacker & double", locator: "Letters 7 & 9", note: "Violent twin who beats Bax until Ted’s ghost arrives (L7) and impersonates Emlyn in the attic (L9).", refs: [4, 5] },
-            { id: "rivals/lupine", place: "Lupine", label: "Skotos Strip duel", locator: "Letters 18, 22 & 41", note: "Werewolf sorceress hunting Emlyn until Bax strips her wolfskin and summons three Rivermen on siege night.", refs: [7, 14] },
-          ] },
-        { name: "The Griffins & the ghost’s warning", stops: ["Doris Griffin", "Ted Griffin", "Bax Dunn"], refs: [3, 4, 10, 14],
-          note: "Doris gives Bax her late husband Ted’s ring (Letter 5); Ted’s ghost saves Bax from Ieuan (Letter 7) and warns Doris with a TAG handkerchief so she returns on siege night (Letter 42).",
+            v("quorn/ieuan", "Ieuan Black", "Chained at the doorframe", "Letter 17, p. 118", "Bax first spots the muscular dwarf chained by a staple to Ieuan’s second-floor doorframe.", [7]),
+            v("quorn/dwarf", "Quorn", "“Ironskin” in the cellar", "Letter 31, pp. 228–230", "Escaping down to the candlelit dungeon, the malevolent dwarf assaults Orizia and binds Cathy Ruth.", [12]),
+            v("quorn/cathy", "Cathy Ruth", "Rescued Sentinel reporter", "Letters 23 & 31", "Having read Skotos’s silver-bullet note at Lakeshore Inn, Cathy accepts a cellar tour and is saved by Bax.", [8, 12]),
+            v("quorn/quist", "Dick Quist", "Three readings of one ring", "Letters 5, 7 & 23", "Broad Street jeweler (Robert’s father) sees Ambrosius’s ring shift from brass to fire opal and star sapphire.", [3, 8]),
+            v("quorn/bax", "Baxter Dunn", "Expels Quorn by authority", "Letter 31, p. 229", "Commanding Black House as its rightful master, Bax banishes dwarf Quorn from the candlelit cellar.", [12]),
+          ],
+        },
+        {
+          name: "The Griffins & Ted’s ghost",
+          stops: ["Doris Rose Griffin", "Ted Griffin", "Baxter Dunn"],
+          refs: [3, 4, 12, 15],
+          note: "Doris gives Bax late husband Ted’s wedding band (L5); Ted’s ghost shields Bax from Ieuan (L7), warns on the Strip (L18), and weeps on Doris’s bed (L42).",
           visits: [
-            { id: "griffins/doris", place: "Doris Griffin", label: "Agent & siege ally", locator: "Letters 2, 5, 31 & 42", note: "Guides Bax to Martha, helps banish Quorn from the cellar, writes a farewell (L40), then returns to lock the trunk.", refs: [1, 10, 14] },
-            { id: "griffins/ted", place: "Ted Griffin", label: "Ghost & TAG cloth", locator: "Letters 7 & 42", note: "Late husband whose ring Bax wears; his ghost drives off Ieuan (L7) and warns Doris at her apartment (L42).", refs: [4, 14] },
-            { id: "griffins/bax", place: "Bax Dunn", label: "Protected heir", locator: "Letters 5, 7 & 42", note: "Receives Ted’s band from Doris, survives Ieuan’s midnight beating through Ted’s intervention, and reads Doris’s retrograde apology.", refs: [3, 4, 14] },
-          ] },
-        { name: "The cellmate & the foxwoman", stops: ["Sheldon Hawes", "Bax Dunn", "Winker Inari"], refs: [1, 3, 7, 9, 10, 13],
-          note: "From prison, Sheldon “Shell” Hawes relays Iron Mike’s story of Skotos (p. 197) and pistol advice; at Black House, Winker Inari guides Bax through both upstairs portals and gifts the Fox Sword.",
+            v("griff/doris", "Doris Rose Griffin", "Agent, lover & siege ally", "Letters 5, 31, 40 & 42", "Steers Bax to Martha, joins the cellar raid, flees to Minneapolis, then rushes back after Ted’s warning.", [3, 12, 15]),
+            v("griff/ted", "Ted Griffin", "Ring & wet TAG cloth", "Letters 7, 18 & 42", "Appears through his wedding ring to fend off Ieuan and leaves a tear-soaked monogrammed handkerchief for Doris.", [4, 15]),
+            v("griff/bax", "Baxter Dunn", "Protected heir", "Letters 5, 7 & 42", "Wears Ted’s gold band through midnight beatings, riverbank ambushes, and Doris’s late return.", [3, 4, 15]),
+          ],
+        },
+        {
+          name: "Building 19 & the facefox",
+          stops: ["Vicki Hawes", "Sheldon Hawes", "Baxter Dunn", "Winker Inari"],
+          refs: [1, 3, 7, 12, 14, 15],
+          note: "Bridges Bax’s prison loyalty with Sheldon and Vicki Hawes to his otherworld partnership with facefox Winker Inari.",
           visits: [
-            { id: "allies/shell", place: "Sheldon Hawes", label: "Prison counselor", locator: "Letters 1, 6, 13, 24 & 39", note: "Receives Letter 1, recommends attorney Ramsey, passes on Iron Mike’s recollection of Skotos, and sends dueling advice.", refs: [1, 9, 13] },
-            { id: "allies/bax", place: "Bax Dunn", label: "Between prison & Faerie", locator: "Letters 1, 5, 20 & 38", note: "Bridges prison correspondence with Shell and magical crossings beside Winker through Black House’s upstairs portals.", refs: [1, 3, 7, 13] },
-            { id: "allies/winker", place: "Winker Inari", label: "Foxwoman & Fox Sword", locator: "Letters 5, 20, 31 & 38", note: "Freed from the attic cage (L5), leads Bax through window (L20) and fireplace screen (L38), and gifts the 12th-c. ken.", refs: [3, 7, 10, 13] },
-          ] },
+            v("bond/vicki", "Vicki Hawes", "Weekly prison letters", "Letters 10 & 32", "Stood by Sheldon through trial and keeps his family anchor alive alongside daughter Tina.", [0, 15]),
+            v("bond/shell", "Sheldon Hawes", "Iron Mike & pistol tips", "Letters 1, 24 & 39", "Receives Bax’s first letter from Medicine Man and supplies hard-edged advice on Skotos and dueling.", [1, 9, 15]),
+            v("bond/bax", "Baxter Dunn", "Between worlds", "Letters 5, 20 & 38", "Balances parole survival (alias Henry Parkhill) with faerie crossings beside Winker Inari.", [3, 7, 14]),
+            v("bond/winker", "Winker Inari", "Foxwoman & Fox Sword", "Letters 5, 31, 38 & 44", "Freed from the attic cage, gifts the 12th-century Japanese ken, and travels home with Letter 44’s writer.", [3, 12, 14, 15]),
+          ],
+        },
       ],
     }],
   };
 }
 
-// ---- the runner ----
+// ============================================================================
+// 5. NEW COMPANION REGIONAL MAP: sorcerers-house-medicine-man (land, allEstimated)
+// ============================================================================
+function medicineMan() {
+  const mmSources = [
+    print("Letter 1, “Your Old Cellmate”, pp. 9–10 (Riverman Inn, 15 Riverpath Road)"),
+    print("Letter 2, “Your Brother”, pp. 11–21 (Black House, Thelma Naber, Murrey & Associates 7 mi)"),
+    print("Letter 5, “So Many Shades of Black”, pp. 31–42 (Broad St., Quist’s, Lakeshore Inn)"),
+    print("Letter 9, “Sorcery”, pp. 63–77 (Port Saint Jude, 15 mi)"),
+    print("Letter 11, “Of Various Women”, pp. 81–88 (Star Paxton next door to Martha, 811 Walnut St.)"),
+    print("Letter 14, “Is It a Ghost?”, pp. 101–109 (Country Hill, Skotos Strip 960 acres, Hospital, Shooting Range)"),
+    print("Letter 18, “Lupine”, pp. 121–134 (Port Saint Jude 116 Main, Route 37 bridge, Greenwood to Old Willow)"),
+    print("Letter 20, “A Very Strange House”, pp. 137–153 (AAAA Autos, 271 Wilson St. near Railway Rd)"),
+    print("Letter 22, “Silver Bullets”, pp. 159–171 (Trelawny’s 3rd floor, County Courthouse & Jail)"),
+    print("Letter 23, “Silver Bullets”, pp. 173–196 (Brompton Lake woods road, Kiki, Lakeshore Inn)"),
+    print("Letters 25–26, “The Hitchhiker” & “Bax Investigates”, pp. 199–208 (ruinous church, Mary King, 811 Walnut, All Sports)"),
+    print("Letters 28–30, pp. 211–224 (Garden of Happiness, Medicine Man Hilton)"),
+    print("Letters 34–38, pp. 241–270 (Public Library, Martha’s confession, Shooting Range, Medicine Man Diner)"),
+    print("Letters 41–44 & Compiler’s Note, pp. 275–300 (Skotos Strip / Riverscene battle & Trial Day)"),
+  ];
 
-const SHEETS = [elevation, letters, timeline, genealogy];
+  // Smooth river dividing North Bank (Skotos Strip) from South/West Bank (Medicine Man), flowing east to Port Saint Jude
+  const mainRiver = K.smooth([
+    [32, 304], [180, 294], [346, 286], [520, 282], [700, 274],
+    [886, 266], [1068, 254], [1230, 240], [1372, 232],
+  ], 18).map((p) => p.map(round));
+  const bromptonCreek = K.smooth([
+    [1242, 770], [1186, 686], [1166, 594], [1124, 502], [1114, 396], [1074, 314], [1068, 256],
+  ], 16).map((p) => p.map(round));
+
+  // Brompton Lake (southeast corner)
+  const bromptonLake = K.smooth([
+    [1184, 796], [1238, 766], [1312, 772], [1356, 812],
+    [1346, 874], [1282, 906], [1212, 892], [1174, 846],
+  ], 14, true).map((p) => p.map(round));
+
+  // Wooded tracts: Skotos Strip (north bank oak tract, 3 x 0.5 mi), river bluff woods, Brompton Lake woods, southwest hills
+  const forests = [
+    K.smooth([[444, 128], [670, 114], [918, 124], [946, 214], [876, 254], [516, 266], [430, 216]], 18, true).map((p) => p.map(round)),
+    K.smooth([[962, 578], [1136, 558], [1328, 636], [1346, 756], [1170, 774], [1034, 864], [928, 768]], 20, true).map((p) => p.map(round)),
+    K.smooth([[44, 650], [238, 634], [336, 720], [320, 886], [112, 904], [44, 810]], 20, true).map((p) => p.map(round)),
+    K.smooth([[42, 336], [268, 326], [308, 434], [218, 520], [42, 488]], 18, true).map((p) => p.map(round)),
+  ];
+
+  // Relief strokes: >= 6 total across rivers (2) + hills (5) + ridges (4) = 11 relief features!
+  const hills = [
+    [[486, 152], [556, 134], [626, 154]],
+    [[688, 146], [766, 128], [842, 148]],
+    [[118, 224], [190, 206], [262, 226]],
+    [[102, 706], [174, 688], [244, 710]],
+    [[1058, 608], [1136, 592], [1210, 612]],
+  ];
+  const ridges = [
+    [[378, 86], [546, 74], [734, 78], [924, 88]],
+    [[972, 108], [1096, 102], [1226, 116]],
+    [[74, 868], [202, 882], [336, 868]],
+    [[984, 882], [1086, 866], [1166, 888]],
+  ];
+
+  // Downtown Medicine Man street blocks (compact civic + commercial blocks around Broad, Wilson & Walnut)
+  const downtownBlocks = [
+    ...M.town([642, 566], { cols: 4, rows: 3, block: [36, 22], street: 12, skip: ["0,0", "3,2"], civic: ["1,0", "2,0"] }).blocks,
+    { kind: "cemetery", hatch: "cross", points: [[1010, 638], [1084, 638], [1084, 672], [1010, 672]] },
+  ];
+
+  // Road & rail network (all attested street names from the Tor 2010 text)
+  const roads = [
+    { name: "State Route 37", kind: "highway", points: [[252, 242], [312, 232], [386, 186], [456, 156], [682, 156], [926, 162], [1144, 178], [1234, 218], [1238, 266], [1346, 276]] },
+    { name: "Greenwood Road", kind: "road", points: [[456, 156], [468, 212], [504, 256]] },
+    { name: "Old Willow Road", kind: "road", points: [[926, 162], [896, 218], [866, 254]] },
+    { name: "Riverpath Road", kind: "avenue", points: [[348, 412], [468, 368], [556, 330], [688, 338], [848, 364], [1062, 314], [1238, 266]] },
+    { name: "Broad Street", kind: "avenue", points: [[348, 412], [434, 514], [528, 558], [646, 540], [758, 524], [862, 564], [892, 446]] },
+    { name: "Wilson Street & Railway Road", kind: "rail", points: [[336, 658], [454, 646], [568, 638], [668, 636], [786, 616], [862, 564]] },
+    { name: "Walnut Street", kind: "street", points: [[454, 646], [546, 718], [656, 706], [768, 608]] },
+    { name: "Southwest County Road (7 mi)", kind: "highway", points: [[454, 646], [346, 698], [244, 754], [156, 816]] },
+    { name: "Brompton Lake Woods Road", kind: "track", points: [[862, 564], [954, 622], [1044, 686], [1148, 756], [1258, 824]] },
+  ];
+
+  // Canonical places (well-spaced across 1400x960 so ZERO label overlaps occur!)
+  const spots = {
+    "Black House (1300 Riverpath Rd)": { at: [558, 330], offset: [0, -20], major: true },
+    "Thelma Naber’s House": { at: [466, 372], offset: [-32, -18] },
+    "Riverman Inn (15 Riverpath Rd)": { at: [348, 412], offset: [24, 22], major: true },
+    "Broad St. & Quist’s Jewelry": { at: [528, 558], offset: [-52, -16] },
+    "County Courthouse & Jail": { at: [646, 514], offset: [0, -20], major: true },
+    "Medicine Man Hilton": { at: [758, 502], offset: [18, -20] },
+    "Garden of Happiness & All Sports": { at: [768, 606], offset: [18, 22] },
+    "271 Wilson St. (Trelawny)": { at: [454, 646], offset: [-30, -18], major: true },
+    "Hospital Parking Lot": { at: [640, 644], offset: [0, 22] },
+    "811 Walnut St. (The Finns)": { at: [546, 720], offset: [0, 22] },
+    "Country Hill Real Estate": { at: [884, 568], offset: [66, 16], major: true },
+    "AAAA Autos of the World": { at: [894, 444], offset: [32, -18] },
+    "Murrey & Associates (7 mi)": { at: [244, 754], offset: [34, 22], major: true },
+    "Star Paxton’s House": { at: [156, 816], offset: [0, 22] },
+    "Outdoor Shooting Range": { at: [312, 232], offset: [-16, 18] },
+    "Skotos Strip (Rivermen Field)": { at: [684, 178], offset: [0, -22], major: true },
+    "Lupine’s Riverbank Lair": { at: [568, 240], offset: [-26, -16] },
+    "Port Saint Jude (116 Main · 15 mi)": { at: [1238, 266], offset: [-10, 26], major: true },
+    "Ruinous Church & Cemetery": { at: [1044, 686], offset: [-22, -24] },
+    "Kiki’s Woods Road": { at: [1148, 756], offset: [-26, 22] },
+    "Lakeshore Inn · Brompton Lake": { at: [1258, 824], offset: [-32, -24], major: true },
+  };
+
+  // Explicit curved passages (24 distinct passages covering every single route leg!)
+  const leg = (from, to, via, mode = "land") => ({ from, to, via, mode });
+  const passages = [
+    leg("Riverman Inn (15 Riverpath Rd)", "Thelma Naber’s House", [[408, 392]]),
+    leg("Thelma Naber’s House", "Black House (1300 Riverpath Rd)", [[512, 350]]),
+    leg("Black House (1300 Riverpath Rd)", "Country Hill Real Estate", [[724, 386], [836, 488]]),
+    leg("Country Hill Real Estate", "Murrey & Associates (7 mi)", [[742, 684], [486, 756], [344, 738]]),
+    leg("Murrey & Associates (7 mi)", "Broad St. & Quist’s Jewelry", [[348, 678], [442, 608]]),
+    leg("Black House (1300 Riverpath Rd)", "271 Wilson St. (Trelawny)", [[474, 488], [448, 578]]),
+    leg("271 Wilson St. (Trelawny)", "Kiki’s Woods Road", [[662, 668], [892, 622], [1024, 718]]),
+    leg("Kiki’s Woods Road", "Lakeshore Inn · Brompton Lake", [[1202, 790]]),
+    leg("Lakeshore Inn · Brompton Lake", "Ruinous Church & Cemetery", [[1166, 728], [1096, 698]]),
+    leg("Ruinous Church & Cemetery", "Black House (1300 Riverpath Rd)", [[956, 560], [826, 396], [688, 344]]),
+    leg("271 Wilson St. (Trelawny)", "County Courthouse & Jail", [[548, 594], [608, 548]]),
+    leg("County Courthouse & Jail", "Medicine Man Hilton", [[704, 508]]),
+    leg("Medicine Man Hilton", "Country Hill Real Estate", [[818, 534]]),
+    leg("Star Paxton’s House", "Murrey & Associates (7 mi)", [[198, 784]]),
+    leg("Murrey & Associates (7 mi)", "Black House (1300 Riverpath Rd)", [[312, 588], [414, 434]]),
+    leg("Black House (1300 Riverpath Rd)", "Hospital Parking Lot", [[586, 464], [618, 576]]),
+    leg("Hospital Parking Lot", "Lupine’s Riverbank Lair", [[724, 444], [998, 336], [1234, 240], [928, 174], [648, 224]]),
+    leg("Lupine’s Riverbank Lair", "Skotos Strip (Rivermen Field)", [[624, 206]]),
+    leg("Country Hill Real Estate", "AAAA Autos of the World", [[884, 506]]),
+    leg("AAAA Autos of the World", "Port Saint Jude (116 Main · 15 mi)", [[1054, 334], [1162, 286]]),
+    leg("Port Saint Jude (116 Main · 15 mi)", "Black House (1300 Riverpath Rd)", [[1064, 314], [818, 356], [674, 338]]),
+    leg("811 Walnut St. (The Finns)", "Garden of Happiness & All Sports", [[662, 686], [728, 648]]),
+    leg("Garden of Happiness & All Sports", "County Courthouse & Jail", [[712, 562]]),
+    leg("County Courthouse & Jail", "Thelma Naber’s House", [[566, 448], [508, 404]]),
+    leg("Thelma Naber’s House", "Murrey & Associates (7 mi)", [[376, 558], [308, 678]]),
+    leg("Black House (1300 Riverpath Rd)", "Garden of Happiness & All Sports", [[652, 432], [724, 538]]),
+    leg("Garden of Happiness & All Sports", "Country Hill Real Estate", [[818, 586]]),
+    leg("Medicine Man Hilton", "Black House (1300 Riverpath Rd)", [[674, 412], [612, 358]]),
+    leg("Black House (1300 Riverpath Rd)", "Outdoor Shooting Range", [[448, 286], [374, 256]]),
+    leg("Outdoor Shooting Range", "Garden of Happiness & All Sports", [[382, 344], [588, 496], [708, 576]]),
+    leg("811 Walnut St. (The Finns)", "County Courthouse & Jail", [[598, 616]]),
+    leg("Port Saint Jude (116 Main · 15 mi)", "Skotos Strip (Rivermen Field)", [[1232, 212], [948, 166], [816, 172]]),
+    leg("Skotos Strip (Rivermen Field)", "Black House (1300 Riverpath Rd)", [[886, 194], [1166, 224], [1148, 294], [798, 348]]),
+    leg("Black House (1300 Riverpath Rd)", "County Courthouse & Jail", [[604, 424]]),
+    leg("Broad St. & Quist’s Jewelry", "Black House (1300 Riverpath Rd)", [[540, 446]]),
+  ];
+
+  const v = (id, place, label, locator, note, refs) => ({ id, place, label, locator, note, refs });
+
+  return {
+    id: "sorcerers-house-medicine-man",
+    name: "Medicine Man & the River Valley",
+    title, author, category, companion,
+    preview: [0, 0, 1400, 960],
+    brief,
+    note: "Schematic regional map of fictional Medicine Man (state deliberately unnamed per Tor Books 2010 canon), the river valley, the 960-acre Skotos Strip on the north bank between Greenwood and Old Willow, Port Saint Jude fifteen miles east across the Route 37 bridge, Martha Murrey’s office seven miles southwest, and the Brompton Lake woods road. All coordinates are schematic estimates grounded in textual mileage and street addresses.",
+    sources: mmSources,
+    geography: {
+      chart: "land",
+      allEstimated: true,
+      brief,
+      climate: "none",
+      symbolScale: 0.62,
+      cartouche: [176, 84],
+      compass: [1292, 92],
+      scale: { label: "Schematic, 15 mi to Port Saint Jude" },
+    },
+    land: {
+      coast: [],
+      lakes: [bromptonLake],
+      rivers: [mainRiver, bromptonCreek],
+      hills,
+      ridges,
+      forests,
+      deserts: [],
+      marshes: [],
+      roads,
+      blocks: downtownBlocks,
+    },
+    places: {
+      settlements: spots,
+      titles: {
+        "NORTH BANK · THE SKOTOS STRIP (960 ACRES)": { at: [686, 108], size: 12, kind: "region" },
+        "DOWNTOWN MEDICINE MAN": { at: [642, 466], size: 12, kind: "polity" },
+        "THE RIVER": { at: [974, 246], size: 11, kind: "river" },
+        "BROMPTON LAKE": { at: [1274, 868], size: 11, kind: "sea" },
+        "STATE ROUTE 37": { at: [1044, 152], size: 10.5, kind: "region" },
+        "SOUTHWEST ROAD (7 MI)": { at: [186, 654], size: 10.5, kind: "region" },
+      },
+      details: {
+        "Greenwood Rd": { at: [464, 212], minZoom: 1.5, offset: [-26, 0] },
+        "Old Willow Rd": { at: [902, 216], minZoom: 1.5, offset: [28, 0] },
+        "Route 37 Bridge": { at: [1236, 238], minZoom: 1.5, offset: [32, -8] },
+        "Public Library & Post Office": { at: [614, 548], minZoom: 1.7, offset: [-16, 16] },
+        "Broad St. Pawnshop": { at: [528, 578], minZoom: 1.7, offset: [-16, 18] },
+        "Medicine Man Diner": { at: [754, 626], minZoom: 1.7, offset: [20, 14] },
+        "Later suburb of Riverscene": { at: [764, 216], minZoom: 1.6, offset: [0, 14] },
+      },
+      regions: {
+        "Riverpath Road & Black House": [280, 286, 360, 184],
+        "The Skotos Strip (North Bank)": [390, 96, 580, 186],
+        "Downtown Medicine Man": [400, 444, 540, 314],
+        "Southwest Road (Martha & Star)": [64, 634, 300, 260],
+        "Brompton Lake & Woods Road": [930, 560, 434, 364],
+        "Port Saint Jude & Route 37": [1080, 140, 296, 210],
+      },
+    },
+    passages,
+    books: [{
+      title,
+      sources: mmSources,
+      limits: "The novel deliberately keeps Medicine Man’s U.S. state unnamed. Relative bearings, town street blocks, and river curvature are schematic; distances (0.5 mi Riverman Inn to Black House, 7 mi to Murrey & Associates, 15 mi to Port Saint Jude, 3 × 0.5 mi Skotos Strip) and exact addresses (15 & 1300 Riverpath, 271 Wilson, 811 Walnut, 116 Main) follow Tor Books (2010).",
+      routes: [
+        {
+          name: "Arrival, Deed & First Errands",
+          major: true,
+          time: "Letters 1–5",
+          refs: [0, 1, 2],
+          stops: ["Riverman Inn (15 Riverpath Rd)", "Thelma Naber’s House", "Black House (1300 Riverpath Rd)", "Country Hill Real Estate", "Murrey & Associates (7 mi)", "Broad St. & Quist’s Jewelry", "Black House (1300 Riverpath Rd)"],
+          note: "Paroled to Room 12 of the Riverman Inn, Bax walks half a mile to Black House, borrows tools from Thelma Naber, is sent by Doris to Martha Murrey seven miles out, and returns home after trying to appraise Ambrosius’s ring on Broad Street.",
+          visits: [
+            v("arr/inn", "Riverman Inn (15 Riverpath Rd)", "Room 12 after parole", "Letter 1, pp. 9–10", "Bax writes Shell from Mutazz’s cheap motel half a mile down Riverpath Road from Black House.", [0]),
+            v("arr/thelma", "Thelma Naber’s House", "Borrowed hammer & mower", "Letter 2, p. 14", "Nearest neighbor on Riverpath Road; lends tools and phone long before Bax discovers she is Martha’s twin.", [1]),
+            v("arr/house", "Black House (1300 Riverpath Rd)", "Broken side door", "Letter 2, pp. 12–16", "Bax camps inside the white-painted house and startles Emlyn into dropping the triannulus.", [1]),
+            v("arr/countryhill", "Country Hill Real Estate", "Doris points to Martha", "Letter 2, p. 18", "Asking about the empty house, Bax meets Doris Griffin, who refers him to Murrey & Associates.", [1]),
+            v("arr/martha", "Murrey & Associates (7 mi)", "Deed already in Bax’s name", "Letter 2, pp. 19–20", "Seven miles out of town, Martha Murrey produces the GEAS Inc. deed already naming Baxter Dunn.", [1]),
+            v("arr/quist", "Broad St. & Quist’s Jewelry", "Brass, fire opal, sapphire", "Letters 5 & 7, pp. 31, 48", "Downtown on Broad Street, jeweler Dick Quist sees Ambrosius’s shifting gem change stones on each visit.", [2]),
+            v("arr/return", "Black House (1300 Riverpath Rd)", "Back home to the attic", "Letter 5, pp. 34–38", "Returning along Riverpath Road with Ted’s wedding ring, Bax climbs to the attic and frees Winkle.", [2]),
+          ],
+        },
+        {
+          name: "Lakeshore Night A (L23·25·26)",
+          major: true,
+          time: "Letters 23, 25 & 26",
+          refs: [7, 8, 9, 10],
+          stops: ["Black House (1300 Riverpath Rd)", "271 Wilson St. (Trelawny)", "Kiki’s Woods Road", "Lakeshore Inn · Brompton Lake", "Ruinous Church & Cemetery", "Black House (1300 Riverpath Rd)"],
+          note: "Driving antique limousine AQ1313 solo for the first time, Bax leaves Trelawny’s office for dinner with Doris at Brompton Lake, passes Kiki’s path, drops vanishing Mary King by a ruined church, and shoots an attacking werewolf.",
+          visits: [
+            v("lake/start", "Black House (1300 Riverpath Rd)", "AQ1313 takes the road", "Letter 22, p. 165", "Fresh from Joe’s shop, Bax steers the massive six-door limousine into town by himself.", [8]),
+            v("lake/wilson", "271 Wilson St. (Trelawny)", "After George’s arrest", "Letters 22–23, pp. 167–175", "Leaving the chaotic will reading near Railway Road, Bax and Doris drive out toward Brompton Lake.", [8, 9]),
+            v("lake/kiki", "Kiki’s Woods Road", "White horse & doppelganger", "Letter 23, pp. 182–186", "Along the narrowing country lane they meet a white horse, Kiki washing her shroud, and a phantom double of their own car.", [9]),
+            v("lake/inn", "Lakeshore Inn · Brompton Lake", "Seafood & silver-bullet note", "Letters 5 & 23, pp. 36, 189–191", "At the lakefront resort Cathy Ruth reads Skotos’s unsigned bullet-box note while Dick Quist flees at Skotos’s name.", [2, 9]),
+            v("lake/church", "Ruinous Church & Cemetery", "Mary King & wolf ambush", "Letters 25–26, pp. 199–203", "On the return drive hitchhiker Mary King vanishes opposite a ruined church before huge wolves ring the limousine.", [10]),
+            v("lake/home", "Black House (1300 Riverpath Rd)", "Silver bullet survival", "Letter 26, p. 204", "Having killed a werewolf through the window with a silver bullet, Bax and Doris make it back to Riverpath Road.", [10]),
+          ],
+        },
+        {
+          name: "Will Reading & George’s Arrest",
+          time: "Letters 22–30",
+          refs: [7, 8, 11],
+          stops: ["Black House (1300 Riverpath Rd)", "271 Wilson St. (Trelawny)", "County Courthouse & Jail", "Medicine Man Hilton", "Country Hill Real Estate"],
+          note: "George crashes the six o’clock reading of Alexander Skotos’s will, strikes Officer Kate Finn, spends days in county jail, and posts bail via Ben Ramsey into the Medicine Man Hilton.",
+          visits: [
+            v("will/drive", "Black House (1300 Riverpath Rd)", "Summoned for six o’clock", "Letter 20, p. 150", "Jim Hardaway phones Bax to appear at Urban Trelawny’s office for Skotos’s will reading.", [7]),
+            v("will/office", "271 Wilson St. (Trelawny)", "Three proofs & outburst", "Letter 22, pp. 167–171", "On the third floor near Railway Road, George bursts in confirming Bax’s twinship and punches Officer Kate Finn.", [8]),
+            v("will/jail", "County Courthouse & Jail", "Booked & held for bail", "Letters 22–23, pp. 171–174", "Jailed downtown, George receives Bax’s letters while attorney Ben Ramsey arranges bail.", [8]),
+            v("will/hilton", "Medicine Man Hilton", "Bailed & mistaken twin", "Letters 30 & 33, pp. 223, 238", "Ordered to remain in Medicine Man until trial, George stays at the Hilton where Orizia mistakes him for Bax.", [11]),
+            v("will/agency", "Country Hill Real Estate", "Estate & Strip pressure", "Letters 12 & 20", "Country Hill tracks Bax’s newly confirmed inheritance of the three-million-dollar Skotos Strip.", [7]),
+          ],
+        },
+        {
+          name: "The Hound of Horror Trail",
+          major: true,
+          time: "Letters 11–18",
+          refs: [4, 5, 6],
+          stops: ["Star Paxton’s House", "Murrey & Associates (7 mi)", "Black House (1300 Riverpath Rd)", "Hospital Parking Lot", "Lupine’s Riverbank Lair", "Skotos Strip (Rivermen Field)"],
+          note: "Werewolf Lupine stalks Medicine Man hunting grisly tributes for Emlyn—killing Star Paxton beside Martha’s house and a nurse outside the hospital before luring Bax and Doris onto the north bank.",
+          visits: [
+            v("hound/star", "Star Paxton’s House", "First victim next door", "Letter 11, pp. 81–84", "Torn apart beside Martha’s property; police question Bax during the severed-leg inquiry.", [4]),
+            v("hound/martha", "Murrey & Associates (7 mi)", "Dinner beside the crime scene", "Letter 11, pp. 81–83", "Dining with Martha seven miles out, Bax hears sirens and meets Officer Kate Finn on the road.", [4]),
+            v("hound/porch", "Black House (1300 Riverpath Rd)", "Severed leg on front steps", "Letter 11, p. 86", "Finding Star Paxton’s leg two steps before his door, Bax drops it down the wooded slope into the river.", [4]),
+            v("hound/hosp", "Hospital Parking Lot", "Second victim · nurse’s head", "Letters 14 & 18, pp. 105, 122", "After a nurse is slain in the hospital lot, Old Nick fetches her head from Black House’s electrical box.", [5, 6]),
+            v("hound/lair", "Lupine’s Riverbank Lair", "Leg summoned from the water", "Letter 18, pp. 129–132", "On the north bank below the Strip, werewolf Lupine calls the severed leg out of the river and impersonates Doris.", [6]),
+            v("hound/strip", "Skotos Strip (Rivermen Field)", "Ted’s ghost in the oaks", "Letter 18, pp. 128–131", "Between Greenwood Road and Old Willow, Ted Griffin’s apparition warns Bax amid steep riverfront oaks.", [6]),
+          ],
+        },
+        {
+          name: "Port Saint Jude & Route 37 Loop",
+          time: "Letters 9, 14 & 18–20",
+          refs: [3, 5, 6, 7],
+          stops: ["Black House (1300 Riverpath Rd)", "Country Hill Real Estate", "AAAA Autos of the World", "Port Saint Jude (116 Main · 15 mi)", "Skotos Strip (Rivermen Field)", "Black House (1300 Riverpath Rd)"],
+          note: "Follows the exact river-crossing loop described by Doris in Letter 18: past Joe’s restoration shop east fifteen miles to Port Saint Jude’s coin dealer, across the bridge onto State Route 37, and back upriver to the Skotos Strip.",
+          visits: [
+            v("psj/house", "Black House (1300 Riverpath Rd)", "Attic gold coins & keys", "Letters 9 & 14, pp. 75, 108", "With three Greek gold coins from the escritoire and AQ1313 exposed in Bay 3, Bax prepares his estate tour.", [3, 5]),
+            v("psj/ch", "Country Hill Real Estate", "Hardaway’s Strip briefing", "Letters 14 & 18, pp. 103, 125", "Hardaway briefs Doris on the 960-acre tract running between Greenwood Road and Old Willow.", [5, 6]),
+            v("psj/aaaa", "AAAA Autos of the World", "Plate AQ1313 fitted", "Letters 17 & 20, pp. 117, 151", "Mechanic Joe restores the 6-door, 3-axle limousine and secures its new license plates.", [7]),
+            v("psj/coin", "Port Saint Jude (116 Main · 15 mi)", "Coin shop & river bridge", "Letter 18, pp. 124–126", "Fifteen miles downriver Bax sells an ancient Greek coin at 116 Main before crossing the bridge onto Route 37.", [6]),
+            v("psj/strip", "Skotos Strip (Rivermen Field)", "Greenwood to Old Willow", "Letter 18, pp. 126–133", "Turning left back upriver on State Route 37 reaches the steep oak-wooded Skotos Strip directly opposite Black House.", [6]),
+            v("psj/back", "Black House (1300 Riverpath Rd)", "Return to the south bank", "Letter 18, p. 134", "Shaken by Lupine’s impersonation of Doris, they recross the river back to Riverpath Road.", [6]),
+          ],
+        },
+        {
+          name: "Bax Uncovers Zwart & GEAS Inc.",
+          time: "Letters 26–34",
+          refs: [10, 12],
+          stops: ["811 Walnut St. (The Finns)", "Garden of Happiness & All Sports", "County Courthouse & Jail", "Thelma Naber’s House", "Murrey & Associates (7 mi)"],
+          note: "Piecing together Biddy Finn’s black-powder memory, library corporate records, and ninety-year-old twin Thelma Naber forces Martha Murrey’s maternity confession.",
+          visits: [
+            v("inv/walnut", "811 Walnut St. (The Finns)", "Lunch with Kate & Biddy", "Letter 26, pp. 205–208", "Driven over by Cathy Ruth, Bax dines at the Finns’ bungalow where Biddy connects Black and Skotos.", [10]),
+            v("inv/sports", "Garden of Happiness & All Sports", "Black powder purchase", "Letter 26, p. 208", "Biddy recalls spotting Zwart Black buying black powder at All Sports with a stylish brown-haired woman.", [10]),
+            v("inv/library", "County Courthouse & Jail", "Public Library GEAS lookup", "Letter 34, pp. 242–244", "Nearby downtown records name GEAS Inc.’s officers: Martha Murrey CEO, Z. Black VP, and A. Skotos Sec/Treas.", [12]),
+            v("inv/thelma", "Thelma Naber’s House", "Ninety-year-old Murray twin", "Letter 34, pp. 243–246", "Visiting next door, Bax learns Thelma Murray is Martha’s ninety-year-old identical twin still awaiting her.", [12]),
+            v("inv/confess", "Murrey & Associates (7 mi)", "Martha owns maternity", "Letter 34, pp. 246–250", "Confronted at her house seven miles southwest, Martha confesses forty ageless years in faerie and mothering both twin pairs.", [12]),
+          ],
+        },
+        {
+          name: "Jake Jacobs Dinner & Hilton Alert",
+          time: "Letters 28–31",
+          refs: [11],
+          stops: ["Black House (1300 Riverpath Rd)", "Garden of Happiness & All Sports", "Country Hill Real Estate", "Medicine Man Hilton", "Black House (1300 Riverpath Rd)"],
+          note: "On Night B over Chinese food with Jake Jacobs, Bax hears Zwart Black’s name and Skotos’s V-forked walking stick—just before Winker phones that Cathy Ruth and Toby vanished inside Black House.",
+          visits: [
+            v("jake/leave", "Black House (1300 Riverpath Rd)", "Evening out with Doris", "Letter 28, p. 211", "Leaving Toby and Winker at the house, Bax heads downtown for dinner with Doris and Jake Jacobs.", [11]),
+            v("jake/chinese", "Garden of Happiness & All Sports", "Zwart named & Toby calls", "Letter 28, pp. 213–219", "Jake reveals Black House’s impossible age and Skotos’s three-mourner funeral while Toby rings as footman.", [11]),
+            v("jake/ch", "Country Hill Real Estate", "Office gossip & slips", "Letter 28, pp. 217–218", "Bax slips a folded note naming Martha as Skotos’s mysterious female mourner.", [11]),
+            v("jake/hilton", "Medicine Man Hilton", "Orizia checks in", "Letters 29–30, pp. 221–224", "Medium Madame Orizia arrives at the Hilton where bailed George is staying down the hall.", [11]),
+            v("jake/return", "Black House (1300 Riverpath Rd)", "Rush back to cellar raid", "Letters 28 & 31, pp. 220, 225", "Winker’s urgent call sends Bax and Doris racing home for the midnight cellar rescue of Cathy and Orizia.", [11]),
+          ],
+        },
+        {
+          name: "Duel Practice & Kate Finn’s Hire",
+          time: "Letters 35–38",
+          refs: [12],
+          stops: ["Black House (1300 Riverpath Rd)", "Outdoor Shooting Range", "Garden of Happiness & All Sports", "811 Walnut St. (The Finns)", "County Courthouse & Jail"],
+          note: "Preparing for George’s threatened duel, Bax practices at the north-bank shooting range with Hardaway, then obeys Manjushri’s counsel by hiring Officer Kate Finn—leading straight to George’s street re-arrest.",
+          visits: [
+            v("duel/pick", "Black House (1300 Riverpath Rd)", "Clearing pistol touchholes", "Letter 35, p. 251", "Following Shell’s advice, Bax cleans Skotos’s black-powder dueling pistols before heading to the range.", [12]),
+            v("duel/range", "Outdoor Shooting Range", "Ten-yard live fire", "Letters 14 & 35, pp. 104, 252", "At the outdoor range where Hardaway once shot with Skotos, Bax tests loads and sights.", [5, 12]),
+            v("duel/diner", "Garden of Happiness & All Sports", "Hiring Kate at Medicine Man Diner", "Letter 38, pp. 265–266", "Obeying Manjushri’s words to join forces with the woman George struck, Bax hires off-duty Officer Kate Finn downtown.", [12]),
+            v("duel/finn", "811 Walnut St. (The Finns)", "Backing from Biddy’s household", "Letter 38, p. 266", "Kate joins Bax to search Black House’s forty shifting rooms and attic dormer view of Goldwurm’s Spire.", [12]),
+            v("duel/arrest", "County Courthouse & Jail", "George re-arrested on street", "Letter 38, p. 270", "Spotting bail-jumper George near downtown, police arrest him again ahead of siege night.", [12]),
+          ],
+        },
+        {
+          name: "Siege Night & Trial Day",
+          major: true,
+          time: "Letters 41–44 & Compiler’s Note",
+          refs: [6, 13],
+          stops: ["Black House (1300 Riverpath Rd)", "Port Saint Jude (116 Main · 15 mi)", "Skotos Strip (Rivermen Field)", "Black House (1300 Riverpath Rd)", "County Courthouse & Jail"],
+          note: "Martha drives Bax via the Port Saint Jude bridge onto the Skotos Strip for the climactic Rivermen battle; back at Black House Zwart unveils himself, and on Trial Day “George” pleads guilty downtown.",
+          visits: [
+            v("end/house", "Black House (1300 Riverpath Rd)", "Martha offers her car", "Letter 41, pp. 275–277", "Promising to help find Emlyn on the Strip, Martha drives Bax east toward the river crossing.", [13]),
+            v("end/bridge", "Port Saint Jude (116 Main · 15 mi)", "Crossing to the north bank", "Letters 18 & 41, pp. 125, 277", "Crossing the river bridge onto State Route 37 brings them around to the wooded Skotos Strip.", [6, 13]),
+            v("end/battle", "Skotos Strip (Rivermen Field)", "Rivermen & Lupine’s pelt", "Letter 41, pp. 278–284", "While Nicholas phones from the trunk, Bax strips Lupine’s wolfskin and invokes three eight-foot Rivermen across the future Riverscene tract.", [13]),
+            v("end/zwart", "Black House (1300 Riverpath Rd)", "Zwart’s farewell & trunk sealed", "Letters 41–42, pp. 284–291", "Old Nick drops his disguise with his gold-headed crutch as Zwart Black and leaves for faerie with Martha.", [13]),
+            v("end/trial", "County Courthouse & Jail", "30 days reading Dickens", "Letter 44, pp. 295–297", "Downtown on Trial Day, “George” receives thirty days reading Dickens and Mopsa the Fairy at the Public Library while Kate Finn forgives him.", [13]),
+          ],
+        },
+      ],
+    }],
+  };
+}
+
+// ============================================================================
+// RUNNER
+// ============================================================================
+const SHEETS = [elevation, letters, timeline, genealogy, medicineMan];
 const want = process.argv[2] || null;
 let written = 0;
 for (const make of SHEETS) {

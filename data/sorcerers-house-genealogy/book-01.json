@@ -6,337 +6,414 @@
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, “Your Brother”, p. 20 (Black House deed)",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 5, “So Many Shades of Black”, pp. 31–42",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 7, “Bax Takes a Beating”, pp. 45–50",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”, pp. 63–77",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 14, “Is It a Ghost?”, pp. 101–109",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 18 & 20, pp. 121–153",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 22–23, pp. 159–196",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”, pp. 197–198",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 31, “Get Out—and Got Out”, pp. 225–233",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”, pp. 241–250",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 36, “Wherever You Are”, pp. 255–260",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 37–38, pp. 261–270",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 41–43, pp. 275–294",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home!” (pp. 295–297), Compiler’s Note (pp. 299–300) & Significant Names (pp. 301–302)"
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”, pp. 63–77 (Goldwurm murdered master Ambrosius)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 14, “Is It a Ghost?”, pp. 101–109 (Hardaway realtor & AQ1313)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 17–20, pp. 117–153 (Toby terrier, Quorn dwarf, Old Nick)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 22–23, pp. 159–196 (Carla trust, Trelawny, Quists, Cathy)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”, pp. 197–198 (Iron Mike)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 26, “Bax Investigates”, pp. 201–208 (Biddy & Kate Finn)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 28, “Cherchez la Femme”, pp. 211–220 (Toby footman, forked stick)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 31, “Get Out—and Got Out”, pp. 225–233 (Bax banishes Quorn, Nicholas)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”, pp. 241–250 (GEAS Inc., Thelma & Martha)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 36–38, pp. 255–270 (Nick cover story, unmailed L37, Kate Finn)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 41–44 (pp. 275–297), Compiler’s Note (pp. 299–300) & Significant Names (pp. 301–302)"
   ],
-  "limits": "Every solid edge reflects the Tor Books 2010 text directly; Letter 44’s authorship stays marked disputed and unresolved. The Dunns are drawn as one adoptive household. Goldwurm is drawn as a separate sorcerer rather than an alias of Zwart Black.",
+  "limits": "Every solid edge reflects the Tor Books 2010 text directly; Letter 44’s substitution stays marked disputed, Old Nick’s Letter 36 trough-twin claim is marked false-belief, and Goldwurm is kept distinct from Zwart Black.",
   "routes": [
     {
-      "name": "The hidden parents",
-      "stops": ["The Dunns", "Bax Dunn", "Zwart Black", "Martha Murrey", "Emlyn"],
-      "refs": [1, 11, 14],
-      "note": "Raised by the Dunns with Aunt Carla’s college trust, Bax learns at Martha’s house (Letter 34, pp. 244–250) that Martha and Zwart Black = Alexander Skotos are his birth parents, confirmed on siege night in Letter 41.",
+      "name": "The hidden parents & two twin pairs",
+      "major": true,
+      "stops": ["Aunt Carla Baxter", "Mama & Papa Dunn", "Baxter Dunn", "Zwart Black", "Martha Murrey", "Emlyn Black"],
+      "refs": [1, 2, 8, 13, 15],
+      "note": "Raised by Mama & Papa Dunn with Aunt Carla’s college trust, Bax discovers in Letter 34 that Martha Murrey and Zwart Black = Skotos are his birth parents and Emlyn and Ieuan are his younger brothers.",
       "visits": [
         {
-          "id": "parents/dunns",
-          "place": "The Dunns",
-          "label": "Adoptive household",
+          "id": "parents/carla",
+          "place": "Aunt Carla Baxter",
+          "label": "Tuition trust rivalry",
           "locator": "Letter 23, pp. 177–178",
-          "note": "Raised orphaned Bax and George; Aunt Carla Baxter’s odd college-trust will funded Bax’s two Ph.D.s and soured George.",
+          "note": "Aunt Carla’s trust funded Bax’s two Ph.D.’s while delaying George’s payout, triggering the twins’ lasting rift.",
           "refs": [8]
         },
         {
+          "id": "parents/dunns",
+          "place": "Mama & Papa Dunn",
+          "label": "Adopted from orphanage",
+          "locator": "Letters 2 & 14",
+          "note": "Raised orphaned Baxter and George while Mama’s modest estate later supplies Bax’s parole allowance.",
+          "refs": [1, 6]
+        },
+        {
           "id": "parents/bax",
-          "place": "Bax Dunn",
-          "label": "Unexpected deed holder",
+          "place": "Baxter Dunn",
+          "label": "Name already on deed",
           "locator": "Letter 2, p. 20",
-          "note": "Arriving paroled in Medicine Man, Bax finds his own name already recorded on Mr. Black’s deed to Black House.",
+          "note": "Arriving paroled in Medicine Man, Bax finds his own name already printed on Mr. Black’s deed.",
           "refs": [2]
         },
         {
           "id": "parents/zwart",
           "place": "Zwart Black",
-          "label": "Father unveiled",
+          "label": "Father unmasked",
           "locator": "Letter 41, pp. 284–286",
-          "note": "Shedding the Old Nick disguise with his gold-headed crutch, Zwart hails Bax as brother sorcerer and son.",
-          "refs": [14]
+          "note": "Shedding the Old Nick mask with his gold-headed crutch, Zwart greets Bax as brother sorcerer and son.",
+          "refs": [15]
         },
         {
           "id": "parents/martha",
           "place": "Martha Murrey",
-          "label": "Maternity confession",
+          "label": "Forty years in faerie",
           "locator": "Letter 34, pp. 246–250",
-          "note": "Confronted at her house after Bax inspects GEAS Inc. records, Martha confesses she bore both twin pairs.",
-          "refs": [11]
+          "note": "Confronted at her house via GEAS records, Martha owns mothering both elder and younger twin pairs.",
+          "refs": [13]
         },
         {
           "id": "parents/emlyn",
-          "place": "Emlyn",
-          "label": "Faerie half-raised twin",
+          "place": "Emlyn Black",
+          "label": "Faerie younger brother",
           "locator": "Letters 2 & 9",
-          "note": "Younger son of Zwart and Martha raised in Faerie; drops the Longlight and Triannulus when Bax startles him.",
+          "note": "Younger twin raised in faerie who drops his father’s triannulus fleeing Bax and later teaches its rings.",
           "refs": [1, 5]
         }
       ]
     },
     {
       "name": "GEAS Inc. & the Skotos estate",
-      "stops": ["Jim Hardaway", "Urban Trelawny", "Zwart Black", "Martha Murrey", "Thelma Naber"],
-      "refs": [2, 6, 8, 11],
-      "note": "Banker Jim Hardaway and attorney Urban Trelawny administer Alexander Skotos’s estate until GEAS Inc. records lead Bax via 90-year-old Thelma Naber to Martha’s confession uniting Zwart Black and Skotos.",
+      "stops": ["Jim Hardaway", "Urban Trelawny", "Officer Kate Finn", "Biddy Finn", "Martha Murrey", "Thelma Naber"],
+      "refs": [2, 6, 8, 10, 13],
+      "note": "Realtor-executor Jim Hardaway and attorney Urban Trelawny administer Skotos’s will, while Biddy Finn’s black-powder sighting and 90-year-old twin Thelma Naber expose GEAS Inc.",
       "visits": [
         {
           "id": "geas/hardaway",
           "place": "Jim Hardaway",
-          "label": "Funeral & limousine",
+          "label": "Country Hill executor",
           "locator": "Letter 14, pp. 101–109",
-          "note": "One of only three mourners at Skotos’s closed-casket burial, Hardaway inventories the estate and 3-axle limousine AQ1313.",
+          "note": "Real-estate agency head and one of three mourners at Skotos’s closed-casket burial who briefs Bax on the Strip.",
           "refs": [6]
         },
         {
           "id": "geas/trelawny",
           "place": "Urban Trelawny",
-          "label": "Will reading at 271 Wilson",
+          "label": "Will at 271 Wilson",
           "locator": "Letters 22–23, pp. 166–176",
-          "note": "Estate attorney whose reading of Skotos’s will ends when George storms the office and Officer Kate Finn arrests him.",
+          "note": "Estate lawyer whose reading tests Skotos’s three proofs right as George bursts in.",
           "refs": [8]
         },
         {
-          "id": "geas/zwart",
-          "place": "Zwart Black",
-          "label": "VP & Sec/Treas",
-          "locator": "Letter 34, pp. 244–247",
-          "note": "Corporate filings list Z. Black as VP and Alexander Skotos as Sec/Treas of GEAS Inc.—two aliases of one sorcerer.",
-          "refs": [11]
+          "id": "geas/kate",
+          "place": "Officer Kate Finn",
+          "label": "Arrest & later hire",
+          "locator": "Letters 22 & 38",
+          "note": "Struck by George at Trelawny’s office, later hired by Bax on Manjushri’s advice, and forgives “George” at trial.",
+          "refs": [8, 14]
+        },
+        {
+          "id": "geas/biddy",
+          "place": "Biddy Finn",
+          "label": "Black powder sighting",
+          "locator": "Letter 26, p. 208",
+          "note": "Recognized Zwart Black buying black powder at All Sports with a brown-haired woman, linking Black to Skotos.",
+          "refs": [10]
         },
         {
           "id": "geas/martha",
           "place": "Martha Murrey",
           "label": "GEAS Inc. CEO",
           "locator": "Letter 34, pp. 244–250",
-          "note": "As GEAS Inc. CEO and real-estate agent, Martha directed Black House’s deed to Bax and confirms Zwart = Skotos.",
-          "refs": [11]
+          "note": "Corporate filings list Martha as CEO beside Z. Black and A. Skotos, forcing her confession.",
+          "refs": [13]
         },
         {
           "id": "geas/thelma",
           "place": "Thelma Naber",
           "label": "Ninety-year-old twin",
           "locator": "Letter 34, pp. 243–246",
-          "note": "Black House’s elderly neighbor (née Murray) provides the family link proving Martha’s age, birth surname, and elopement.",
-          "refs": [11]
+          "note": "Next-door neighbor née Murray whose age proves Martha stayed ageless across forty years in faerie.",
+          "refs": [13]
         }
       ]
     },
     {
-      "name": "The last signature & archive",
-      "stops": ["Bax Dunn", "George Dunn", "Millie Dunn", "The Compiler"],
-      "refs": [0, 13, 15],
-      "note": "After fourteen unanswered letters, George sends one duel challenge (Letter 37). Letter 44 (“Home!”, pp. 295–297) carries George’s name to Millie; the Compiler omits dates and leaves authorship open.",
+      "name": "Custodians of the 44 letters",
+      "major": true,
+      "stops": [
+        "Baxter Dunn", "George J. Dunn", "Millicent Dunn", "Madame Orizia", "The Compiler", "Tina Hawes Kojac",
+        "Sheldon Hawes"
+      ],
+      "refs": [0, 14, 15],
+      "note": "Traces how all forty-four letters reached the Compiler from Millicent Dunn, Mrs. Orizia Pogach, and Tina Hawes Kojac while Letter 44’s authorship remains open.",
       "visits": [
         {
-          "id": "sig/bax",
-          "place": "Bax Dunn",
+          "id": "cust/bax",
+          "place": "Baxter Dunn",
           "label": "29 outgoing letters",
           "locator": "Letters 1–43",
-          "note": "Writes or receives every one of the first 43 letters; declared legally dead in the posthumous Compiler’s Note.",
+          "note": "Writes or receives every one of the first 43 letters before vanishing into legal death seven years later.",
           "refs": [0, 15]
         },
         {
-          "id": "sig/george",
-          "place": "George Dunn",
-          "label": "Silence & challenge",
+          "id": "cust/george",
+          "place": "George J. Dunn",
+          "label": "Unmailed challenge",
           "locator": "Letter 37, pp. 261–262",
-          "note": "Answers fourteen letters only once—a duel challenge from Faerie—then vanishes two years before the edition appears.",
-          "refs": [13, 15]
+          "note": "Leaves one uncontested duel note at Black House; later disappears two years before publication.",
+          "refs": [14, 15]
         },
         {
-          "id": "sig/millie",
-          "place": "Millie Dunn",
-          "label": "Private correspondent",
-          "locator": "Letters 16 & 44",
-          "note": "Maintains a ten-letter secret exchange with Bax and receives the contested “Home!” travel proposal signed George.",
+          "id": "cust/millie",
+          "place": "Millicent Dunn",
+          "label": "Holds Bax’s incoming mail",
+          "locator": "Letters 16, 44 & p. 299",
+          "note": "Supplies letters to George and Millie plus mail addressed to Bax himself—key evidence for the swap.",
           "refs": [0, 15]
         },
         {
-          "id": "sig/compiler",
+          "id": "cust/orizia",
+          "place": "Madame Orizia",
+          "label": "Plural letters supplied",
+          "locator": "Letter 25 & p. 299",
+          "note": "Medium Mrs. Pogach turns over multiple letters from Bax, though only Letter 25 appears in print.",
+          "refs": [15]
+        },
+        {
+          "id": "cust/compiler",
           "place": "The Compiler",
-          "label": "Undated logical order",
+          "label": "Undated logical edition",
           "locator": "Compiler’s Note, pp. 299–300",
-          "note": "Strips dates, arranges letters logically, reports the locked Fox Sword cabinet empty, and declines to settle Letter 44.",
+          "note": "Drops all dates, prints the 44 letters logically, notes the empty Fox Sword locker, and leaves L44 open.",
+          "refs": [15]
+        },
+        {
+          "id": "cust/tina",
+          "place": "Tina Hawes Kojac",
+          "label": "Sold father’s seven letters",
+          "locator": "Compiler’s Note, p. 299",
+          "note": "Sheldon Hawes’s daughter responds to the Compiler’s ad and sells her late father’s retained letters.",
+          "refs": [15]
+        },
+        {
+          "id": "cust/shell",
+          "place": "Sheldon Hawes",
+          "label": "Building 19 correspondent",
+          "locator": "Letters 1, 6, 24 & 39",
+          "note": "Receives seven surviving letters from Bax and relays Iron Mike’s sighting plus ten-yard duel advice.",
+          "refs": [1, 9, 15]
+        }
+      ]
+    },
+    {
+      "name": "Zwart’s familiars & trunk vampire",
+      "stops": ["Zwart Black", "Toby", "Nicholas", "George J. Dunn", "Madame Orizia"],
+      "refs": [6, 7, 11, 12, 14, 15],
+      "note": "Separates Zwart’s shape-shifting terrier/footman Toby from the trunk-bound blood-drinker Nicholas, exposing Old Nick’s Letter 36 trough-twin cover story.",
+      "visits": [
+        {
+          "id": "serv/zwart",
+          "place": "Zwart Black",
+          "label": "Old Nick’s cover story",
+          "locator": "Letters 18, 36 & 41",
+          "note": "Posing as butler, Zwart claims he and Nicholas grew in one trough before revealing himself on siege night.",
+          "refs": [7, 14, 15]
+        },
+        {
+          "id": "serv/toby",
+          "place": "Toby",
+          "label": "Terrier & wiry footman",
+          "locator": "Letters 17, 28, 31 & 41",
+          "note": "Shifts between scruffy mongrel and erect footman who answers Bax’s phone and fights wolves.",
+          "refs": [7, 11, 12, 15]
+        },
+        {
+          "id": "serv/nicholas",
+          "place": "Nicholas",
+          "label": "Locked in AQ1313’s trunk",
+          "locator": "Letters 14, 31 & 41–42",
+          "note": "Trough-grown vampire confined in the limousine’s rear trunk who phones Bax on Doris’s cell on siege night.",
+          "refs": [6, 12, 15]
+        },
+        {
+          "id": "serv/george",
+          "place": "George J. Dunn",
+          "label": "Frees & re-locks Nicholas",
+          "locator": "Letters 31 & 42",
+          "note": "Cracks the trunk open in Letter 31 and returns with stake and sledge on siege night to trap him again.",
+          "refs": [12, 15]
+        },
+        {
+          "id": "serv/orizia",
+          "place": "Madame Orizia",
+          "label": "Confinement & $4,387 bill",
+          "locator": "Letters 42–43",
+          "note": "Joins Nick, George, and Doris sealing the trunk and urges shipping it to an out-of-state museum.",
           "refs": [15]
         }
       ]
     },
     {
-      "name": "The master and his iron hound",
-      "stops": ["Zwart Black", "Toby", "Quorn"],
-      "refs": [7, 10, 12, 14],
-      "note": "Returning in Letter 18 and formally hired in Letter 20, Old Nick keeps his terrier Toby—tied to the iron lawn hounds—whose barking prompts Quorn’s Letter 31 cellar banishing.",
+      "name": "Rival sorcerers & Lupine’s hunt",
+      "stops": ["Goldwurm", "Ambrosius", "Emlyn Black", "Ieuan Black", "Lupine"],
+      "refs": [4, 5, 7, 14, 15],
+      "note": "Goldwurm murdered his own master Ambrosius—Zwart’s friendly rival—while Emlyn’s accidental summoning binds werewolf Lupine until Bax burns her wolfskin.",
       "visits": [
         {
-          "id": "hound/zwart",
-          "place": "Zwart Black",
-          "label": "Butler in disguise",
-          "locator": "Letters 18, 20 & 41",
-          "note": "Evicted as a tramp (L17), returns acting as butler (L18), formally hired (L20), and unmasked carrying his gold-headed crutch (L41).",
-          "refs": [7, 14]
-        },
-        {
-          "id": "hound/toby",
-          "place": "Toby",
-          "label": "Iron lawn sentinel",
-          "locator": "Letters 20 & 31",
-          "note": "Animated cast-iron hound accompanying Old Nick; his furious barking leads Bax and Doris down to the cellar rescue.",
-          "refs": [7, 10]
-        },
-        {
-          "id": "hound/quorn",
-          "place": "Quorn",
-          "label": "Cellar ambush",
-          "locator": "Letter 31, pp. 226–230",
-          "note": "House ogre cornering Cathy and Madame Orizia in the cavernous basement until Bax and Doris banish him.",
-          "refs": [10]
-        }
-      ]
-    },
-    {
-      "name": "The limousine trunk & Nicholas",
-      "stops": ["George Dunn", "Nicholas", "Luggage Trunk", "Madame Orizia"],
-      "refs": [6, 10, 12, 14],
-      "note": "Separate from Old Nick (“grown in the same trough,” L36), Nicholas rides in limousine AQ1313’s rear trunk; George frees him in Letter 31 and helps seal him back in on siege night.",
-      "visits": [
-        {
-          "id": "trunk/george",
-          "place": "George Dunn",
-          "label": "Opens & re-seals trunk",
-          "locator": "Letters 31 & 41",
-          "note": "Breaks open the rear trunk in Letter 31 and returns with stake and sledge on siege night to force Nicholas inside.",
-          "refs": [10, 14]
-        },
-        {
-          "id": "trunk/nicholas",
-          "place": "Nicholas",
-          "label": "Phone call from inside",
-          "locator": "Letter 41, pp. 282–283",
-          "note": "Vampire calling Bax on Doris’s cell phone from inside the locked trunk while Bax fights Lupine on the Strip.",
-          "refs": [14]
-        },
-        {
-          "id": "trunk/chest",
-          "place": "Luggage Trunk",
-          "label": "Strapped to AQ1313",
-          "locator": "Letter 14, pp. 108–109",
-          "note": "Massive four-man luggage trunk bolted behind the 6-door, 3-axle antique limousine inside Black House’s garage.",
-          "refs": [6]
-        },
-        {
-          "id": "trunk/orizia",
-          "place": "Madame Orizia",
-          "label": "Confinement & bill",
-          "locator": "Letters 41–43",
-          "note": "Medium who joins Zwart, George, and Doris sealing the trunk on siege night and sends containment advice with her bill.",
-          "refs": [14]
-        }
-      ]
-    },
-    {
-      "name": "Rival sorcerers of Faerie",
-      "stops": ["Goldwurm", "Ambrosius", "Emlyn", "Ieuan", "Lupine"],
-      "refs": [4, 5, 13, 14],
-      "note": "Emlyn’s master Ambrosius—Zwart Black’s friendly rival—was murdered by Goldwurm of Goldwurm’s Spire (Letters 9 & 38). Meanwhile Ieuan and werewolf sorceress Lupine threaten Bax across Black House and the Strip.",
-      "visits": [
-        {
-          "id": "rivals/goldwurm",
+          "id": "rival/goldwurm",
           "place": "Goldwurm",
-          "label": "Criminal warlock",
+          "label": "Apprentice turned murderer",
           "locator": "Letters 9 & 38",
-          "note": "Distinct sorcerer in Goldwurm’s Spire (glimpsed through the painted-shut attic dormer) who murdered Ambrosius.",
-          "refs": [5, 13]
+          "note": "Strangled his master Ambrosius and threw him in the river before taking Goldwurm’s Spire.",
+          "refs": [5, 14]
         },
         {
-          "id": "rivals/ambrosius",
+          "id": "rival/ambrosius",
           "place": "Ambrosius",
-          "label": "Murdered master",
-          "locator": "Letters 9 & 38",
-          "note": "Faerie sorcerer and friendly rival of Zwart Black who trained Emlyn before Goldwurm killed him.",
-          "refs": [5, 13]
+          "label": "Ring lost in the river",
+          "locator": "Letters 4, 9 & 38",
+          "note": "Friendly rival of Zwart Black whose shifting gem ring surfaces inside a catfish belly.",
+          "refs": [5, 14]
         },
         {
-          "id": "rivals/emlyn",
-          "place": "Emlyn",
-          "label": "Rings & pantry stair",
-          "locator": "Letters 2 & 9",
-          "note": "Escapes out an upstairs window (L2), then reconciles with Bax to teach the Triannulus and expose Ieuan (L9).",
-          "refs": [1, 5]
+          "id": "rival/emlyn",
+          "place": "Emlyn Black",
+          "label": "Vows to win Lupine’s soul",
+          "locator": "Letters 9 & 41",
+          "note": "Zwart’s younger son who accidentally summons Lupine and resolves to master sorcery to free her after siege night.",
+          "refs": [5, 15]
         },
         {
-          "id": "rivals/ieuan",
-          "place": "Ieuan",
-          "label": "Night attacker & double",
-          "locator": "Letters 7 & 9",
-          "note": "Violent twin who beats Bax until Ted’s ghost arrives (L7) and impersonates Emlyn in the attic (L9).",
-          "refs": [4, 5]
+          "id": "rival/ieuan",
+          "place": "Ieuan Black",
+          "label": "Night beating & truce",
+          "locator": "Letters 7, 9 & 41",
+          "note": "Attacks Bax in the dark and impersonates Emlyn before reconciling to splint wounded Lupine’s arm.",
+          "refs": [4, 5, 15]
         },
         {
-          "id": "rivals/lupine",
+          "id": "rival/lupine",
           "place": "Lupine",
-          "label": "Skotos Strip duel",
-          "locator": "Letters 18, 22 & 41",
-          "note": "Werewolf sorceress hunting Emlyn until Bax strips her wolfskin and summons three Rivermen on siege night.",
-          "refs": [7, 14]
+          "label": "Hound of Horror & false Doris",
+          "locator": "Letters 18 & 41",
+          "note": "Werewolf who impersonated Doris in her car until Bax tore off her wolfskin and called three Rivermen.",
+          "refs": [7, 15]
         }
       ]
     },
     {
-      "name": "The Griffins & the ghost’s warning",
-      "stops": ["Doris Griffin", "Ted Griffin", "Bax Dunn"],
-      "refs": [3, 4, 10, 14],
-      "note": "Doris gives Bax her late husband Ted’s ring (Letter 5); Ted’s ghost saves Bax from Ieuan (Letter 7) and warns Doris with a TAG handkerchief so she returns on siege night (Letter 42).",
+      "name": "The cellar banishing & Broad Street",
+      "stops": ["Ieuan Black", "Quorn", "Cathy Ruth", "Dick Quist", "Baxter Dunn"],
+      "refs": [3, 7, 8, 12],
+      "note": "Malevolent dwarf Quorn breaks free from Ieuan’s doorframe to seize reporter Cathy Ruth—fiancée of jeweler Dick Quist’s son—until Bax banishes him by owner’s authority.",
       "visits": [
         {
-          "id": "griffins/doris",
-          "place": "Doris Griffin",
-          "label": "Agent & siege ally",
-          "locator": "Letters 2, 5, 31 & 42",
-          "note": "Guides Bax to Martha, helps banish Quorn from the cellar, writes a farewell (L40), then returns to lock the trunk.",
-          "refs": [1, 10, 14]
+          "id": "quorn/ieuan",
+          "place": "Ieuan Black",
+          "label": "Chained at the doorframe",
+          "locator": "Letter 17, p. 118",
+          "note": "Bax first spots the muscular dwarf chained by a staple to Ieuan’s second-floor doorframe.",
+          "refs": [7]
         },
         {
-          "id": "griffins/ted",
+          "id": "quorn/dwarf",
+          "place": "Quorn",
+          "label": "“Ironskin” in the cellar",
+          "locator": "Letter 31, pp. 228–230",
+          "note": "Escaping down to the candlelit dungeon, the malevolent dwarf assaults Orizia and binds Cathy Ruth.",
+          "refs": [12]
+        },
+        {
+          "id": "quorn/cathy",
+          "place": "Cathy Ruth",
+          "label": "Rescued Sentinel reporter",
+          "locator": "Letters 23 & 31",
+          "note": "Having read Skotos’s silver-bullet note at Lakeshore Inn, Cathy accepts a cellar tour and is saved by Bax.",
+          "refs": [8, 12]
+        },
+        {
+          "id": "quorn/quist",
+          "place": "Dick Quist",
+          "label": "Three readings of one ring",
+          "locator": "Letters 5, 7 & 23",
+          "note": "Broad Street jeweler (Robert’s father) sees Ambrosius’s ring shift from brass to fire opal and star sapphire.",
+          "refs": [3, 8]
+        },
+        {
+          "id": "quorn/bax",
+          "place": "Baxter Dunn",
+          "label": "Expels Quorn by authority",
+          "locator": "Letter 31, p. 229",
+          "note": "Commanding Black House as its rightful master, Bax banishes dwarf Quorn from the candlelit cellar.",
+          "refs": [12]
+        }
+      ]
+    },
+    {
+      "name": "The Griffins & Ted’s ghost",
+      "stops": ["Doris Rose Griffin", "Ted Griffin", "Baxter Dunn"],
+      "refs": [3, 4, 12, 15],
+      "note": "Doris gives Bax late husband Ted’s wedding band (L5); Ted’s ghost shields Bax from Ieuan (L7), warns on the Strip (L18), and weeps on Doris’s bed (L42).",
+      "visits": [
+        {
+          "id": "griff/doris",
+          "place": "Doris Rose Griffin",
+          "label": "Agent, lover & siege ally",
+          "locator": "Letters 5, 31, 40 & 42",
+          "note": "Steers Bax to Martha, joins the cellar raid, flees to Minneapolis, then rushes back after Ted’s warning.",
+          "refs": [3, 12, 15]
+        },
+        {
+          "id": "griff/ted",
           "place": "Ted Griffin",
-          "label": "Ghost & TAG cloth",
-          "locator": "Letters 7 & 42",
-          "note": "Late husband whose ring Bax wears; his ghost drives off Ieuan (L7) and warns Doris at her apartment (L42).",
-          "refs": [4, 14]
+          "label": "Ring & wet TAG cloth",
+          "locator": "Letters 7, 18 & 42",
+          "note": "Appears through his wedding ring to fend off Ieuan and leaves a tear-soaked monogrammed handkerchief for Doris.",
+          "refs": [4, 15]
         },
         {
-          "id": "griffins/bax",
-          "place": "Bax Dunn",
+          "id": "griff/bax",
+          "place": "Baxter Dunn",
           "label": "Protected heir",
           "locator": "Letters 5, 7 & 42",
-          "note": "Receives Ted’s band from Doris, survives Ieuan’s midnight beating through Ted’s intervention, and reads Doris’s retrograde apology.",
-          "refs": [3, 4, 14]
+          "note": "Wears Ted’s gold band through midnight beatings, riverbank ambushes, and Doris’s late return.",
+          "refs": [3, 4, 15]
         }
       ]
     },
     {
-      "name": "The cellmate & the foxwoman",
-      "stops": ["Sheldon Hawes", "Bax Dunn", "Winker Inari"],
-      "refs": [1, 3, 7, 9, 10, 13],
-      "note": "From prison, Sheldon “Shell” Hawes relays Iron Mike’s story of Skotos (p. 197) and pistol advice; at Black House, Winker Inari guides Bax through both upstairs portals and gifts the Fox Sword.",
+      "name": "Building 19 & the facefox",
+      "stops": ["Vicki Hawes", "Sheldon Hawes", "Baxter Dunn", "Winker Inari"],
+      "refs": [1, 3, 7, 12, 14, 15],
+      "note": "Bridges Bax’s prison loyalty with Sheldon and Vicki Hawes to his otherworld partnership with facefox Winker Inari.",
       "visits": [
         {
-          "id": "allies/shell",
+          "id": "bond/vicki",
+          "place": "Vicki Hawes",
+          "label": "Weekly prison letters",
+          "locator": "Letters 10 & 32",
+          "note": "Stood by Sheldon through trial and keeps his family anchor alive alongside daughter Tina.",
+          "refs": [0, 15]
+        },
+        {
+          "id": "bond/shell",
           "place": "Sheldon Hawes",
-          "label": "Prison counselor",
-          "locator": "Letters 1, 6, 13, 24 & 39",
-          "note": "Receives Letter 1, recommends attorney Ramsey, passes on Iron Mike’s recollection of Skotos, and sends dueling advice.",
-          "refs": [1, 9, 13]
+          "label": "Iron Mike & pistol tips",
+          "locator": "Letters 1, 24 & 39",
+          "note": "Receives Bax’s first letter from Medicine Man and supplies hard-edged advice on Skotos and dueling.",
+          "refs": [1, 9, 15]
         },
         {
-          "id": "allies/bax",
-          "place": "Bax Dunn",
-          "label": "Between prison & Faerie",
-          "locator": "Letters 1, 5, 20 & 38",
-          "note": "Bridges prison correspondence with Shell and magical crossings beside Winker through Black House’s upstairs portals.",
-          "refs": [1, 3, 7, 13]
+          "id": "bond/bax",
+          "place": "Baxter Dunn",
+          "label": "Between worlds",
+          "locator": "Letters 5, 20 & 38",
+          "note": "Balances parole survival (alias Henry Parkhill) with faerie crossings beside Winker Inari.",
+          "refs": [3, 7, 14]
         },
         {
-          "id": "allies/winker",
+          "id": "bond/winker",
           "place": "Winker Inari",
           "label": "Foxwoman & Fox Sword",
-          "locator": "Letters 5, 20, 31 & 38",
-          "note": "Freed from the attic cage (L5), leads Bax through window (L20) and fireplace screen (L38), and gifts the 12th-c. ken.",
-          "refs": [3, 7, 10, 13]
+          "locator": "Letters 5, 31, 38 & 44",
+          "note": "Freed from the attic cage, gifts the 12th-century Japanese ken, and travels home with Letter 44’s writer.",
+          "refs": [3, 12, 14, 15]
         }
       ]
     }

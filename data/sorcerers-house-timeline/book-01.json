@@ -5,295 +5,336 @@
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”, pp. 9–10",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 2–13, pp. 11–99",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, “Your Brother”, p. 20 (Black House deed)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”, pp. 197–198 (Iron Mike)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 34–37, pp. 241–262",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 41–43, pp. 275–294",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note, pp. 299–300",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home!”, pp. 295–297"
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”, pp. 137–153 (July credit anchor)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 21, “Who Was He?”, pp. 155–157 (chronological inversion)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”, pp. 197–198 (Iron Mike, -6 mos)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 34–38, pp. 241–270 (Martha’s 40 yrs & unmailed L37)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 41–43, pp. 275–294 (siege night & L42 overlap)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home!”, pp. 295–297",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note, pp. 299–300 (+7 to +9 yrs & omitted dates)"
   ],
-  "limits": "Letter numbers give the Compiler’s logical print order (dates omitted, p. 299); Story Time clusters episodes told across multiple letters (Letters 23/25/26 Lakeshore dinner; Letters 41/42 siege night) without inventing calendar dates the text does not supply.",
+  "limits": "The Compiler omitted all calendar dates (p. 299). Vertical placement uses only explicit textual anchors (January parole, July credit due date, September parole hearing, seven-year legal death) and strictly ordinal spacing between undated letters.",
   "routes": [
     {
-      "name": "The Deed & GEAS Inc.",
+      "name": "The Deed, GEAS Inc. & Hidden Past",
+      "major": true,
+      "refs": [0, 1, 3, 6, 7],
       "stops": [
-        "Bax Writes to Shell", "The Deed to Black House", "Hardaway & the 3-Axle Limousine",
-        "George Interrupts the Will", "Martha Confesses at Her House"
+        "Bax Writes to Shell", "Squats & Gets Deed", "Hardaway & 3-Axle Limousine", "Will Reading & George Jailed",
+        "Backstory · Aunt Carla & Fraud", "Backstory · 40 Years in Faerie"
       ],
-      "refs": [0, 1, 2, 3, 5],
-      "note": "Traces the estate trail from Bax’s parole at the Riverman Inn to Martha’s deed (p. 20), Hardaway’s 3-axle limousine inventory (L14), Trelawny’s will reading (L22), and Martha’s GEAS confession at her house (L34).",
+      "note": "Follows the paper trail from Riverman Inn to Martha’s deed, Hardaway’s estate briefing, Trelawny’s will reading, Aunt Carla’s trust, and Martha’s forty-year faerie confession.",
       "visits": [
         {
           "id": "deed/inn",
           "place": "Bax Writes to Shell",
-          "label": "Parole in Medicine Man",
+          "label": "Penniless in Room 12",
           "locator": "Letter 1, pp. 9–10",
-          "note": "Penniless in Room 12 of the Riverman Inn, Bax writes Shell while hoping his twin George will lend him travel money.",
+          "note": "Out on parole in Medicine Man, Bax writes Shell while waiting for George or his monthly allowance.",
           "refs": [1]
         },
         {
           "id": "deed/paper",
-          "place": "The Deed to Black House",
+          "place": "Squats & Gets Deed",
           "label": "Name already recorded",
           "locator": "Letter 2, p. 20",
-          "note": "Martha Murrey produces Black House’s deed bearing Bax’s name before Bax has paid a cent or met Mr. Black.",
+          "note": "Martha hands over Black House’s deed bearing Bax’s signature line before he has paid a dollar.",
           "refs": [3]
         },
         {
           "id": "deed/limo",
-          "place": "Hardaway & the 3-Axle Limousine",
-          "label": "Banker’s estate disclosure",
+          "place": "Hardaway & 3-Axle Limousine",
+          "label": "Realtor’s estate briefing",
           "locator": "Letter 14, pp. 101–109",
-          "note": "Jim Hardaway ties Bax’s property to Alexander Skotos’s wider holdings, including the 6-door, 3-axle limousine AQ1313.",
+          "note": "Executor Jim Hardaway links Black House to Alexander Skotos’s 960-acre Strip and antique limousine.",
           "refs": [0]
         },
         {
           "id": "deed/will",
-          "place": "George Interrupts the Will",
-          "label": "Outburst at 271 Wilson",
+          "place": "Will Reading & George Jailed",
+          "label": "Handcuffs at 271 Wilson",
           "locator": "Letter 22, pp. 166–171",
-          "note": "George storms into attorney Urban Trelawny’s office to contest Skotos’s will, ending the session in handcuffs.",
+          "note": "George crashes Trelawny’s reading, proving twinship before striking Kate Finn and landing in jail.",
+          "refs": [0]
+        },
+        {
+          "id": "deed/carla",
+          "place": "Backstory · Aunt Carla & Fraud",
+          "label": "Ten-year sibling rift",
+          "locator": "Letter 23, pp. 177–178",
+          "note": "Aunt Carla Baxter’s odd tuition trust funded Bax’s two Ph.D.’s and triggered the brothers’ long feud.",
           "refs": [0]
         },
         {
           "id": "deed/geas",
-          "place": "Martha Confesses at Her House",
-          "label": "Corporate & blood proof",
+          "place": "Backstory · 40 Years in Faerie",
+          "label": "Corporate & maternity proof",
           "locator": "Letter 34, pp. 244–250",
-          "note": "Public filings for GEAS Inc. unite Martha, Z. Black, and Alexander Skotos, forcing Martha’s maternity confession at her own house.",
-          "refs": [5]
-        }
-      ]
-    },
-    {
-      "name": "The Lakeshore Night vs. Other Dinners",
-      "stops": [
-        "Lakeshore Dinner (1/3)", "Hitchhiker Mary King (2/3)", "Wolves Surround the Car (3/3)",
-        "Shell on Iron Mike", "Jake Jacobs Dinner"
-      ],
-      "refs": [0, 4],
-      "note": "One evening and drive home told in three installments across Letters 23, 25 and 26, cleanly separated from Shell’s intervening Iron Mike letter (Letter 24, p. 197) and the separate Chinese dinner with Jake Jacobs (Letter 28).",
-      "visits": [
-        {
-          "id": "dinners/lakeshore",
-          "place": "Lakeshore Dinner (1/3)",
-          "label": "Evening opens in L23",
-          "locator": "Letter 23, pp. 184–196",
-          "note": "Writing to George after Trelawny’s office, Bax starts recounting dinner with Doris at the Lakeshore but stops mid-evening.",
-          "refs": [0]
-        },
-        {
-          "id": "dinners/hitchhiker",
-          "place": "Hitchhiker Mary King (2/3)",
-          "label": "Mid-drive pick-up in L25",
-          "locator": "Letter 25, pp. 199–200",
-          "note": "Switching recipients to Madame Orizia, Bax picks up the exact same drive home and describes hitchhiker Mary King.",
-          "refs": [0]
-        },
-        {
-          "id": "dinners/wolves",
-          "place": "Wolves Surround the Car (3/3)",
-          "label": "Roadside pack in L26",
-          "locator": "Letter 26, pp. 201–208",
-          "note": "Addressing Millie in a third letter, Bax finishes the Lakeshore night with wolves ringing the car before town.",
-          "refs": [0]
-        },
-        {
-          "id": "dinners/iron-mike",
-          "place": "Shell on Iron Mike",
-          "label": "Intervening prison mail",
-          "locator": "Letter 24, pp. 197–198",
-          "note": "Bound physically between Letters 23 and 25, Shell’s note relays Iron Mike’s older prison memory of Skotos (“the Greek”).",
-          "refs": [4]
-        },
-        {
-          "id": "dinners/jacobs",
-          "place": "Jake Jacobs Dinner",
-          "label": "Distinct Chinese dinner",
-          "locator": "Letter 28, pp. 211–220",
-          "note": "On a separate night altogether, Jake Jacobs discusses Black House’s impossible age and Skotos’s three-person closed-casket funeral.",
-          "refs": [0]
-        }
-      ]
-    },
-    {
-      "name": "Old Nick, Nicholas & the Siege",
-      "stops": [
-        "Old Nick Returns as Butler",
-        "Cellar Banishing & Trunk Opened",
-        "Old Nick Speaks of Zwart",
-        "Battle on the Skotos Strip",
-        "Trunk Shut (Reported in L42)",
-        "Nicholas Calls on Doris’s Phone",
-        "Zwart Drops Old Nick Disguise"
-      ],
-      "refs": [0, 5, 6],
-      "note": "Tracks Old Nick (Zwart Black, returning in Letter 18 and hired in Letter 20) separately from the trunk vampire Nicholas through Letter 31’s trunk opening, Letter 36’s “same trough” talk, and siege night across Letters 41 and 42.",
-      "visits": [
-        {
-          "id": "siege/nick",
-          "place": "Old Nick Returns as Butler",
-          "label": "Uninvited butler returns",
-          "locator": "Letter 18, pp. 121–124",
-          "note": "After eviction in Letter 17, Old Nick walks back into Black House with Toby and earns $40 disposing of a severed head.",
-          "refs": [0]
-        },
-        {
-          "id": "siege/trunk",
-          "place": "Cellar Banishing & Trunk Opened",
-          "label": "Limousine trunk broken",
-          "locator": "Letter 31, pp. 231–233",
-          "note": "Hours after Quorn’s banishing in the cellar, George pries open AQ1313’s strapped-on trunk and drives Nicholas inside.",
-          "refs": [0]
-        },
-        {
-          "id": "siege/trough",
-          "place": "Old Nick Speaks of Zwart",
-          "label": "“Same trough” hint",
-          "locator": "Letter 36, pp. 255–260",
-          "note": "Old Nick tells Bax that Zwart Black grew both Nick and Nicholas in the same trough, yet Bax misses the disguise.",
-          "refs": [5]
-        },
-        {
-          "id": "siege/strip",
-          "place": "Battle on the Skotos Strip",
-          "label": "Three Rivermen called",
-          "locator": "Letter 41, pp. 275–284",
-          "note": "On the Skotos Strip, Bax rips off Lupine’s pelt and calls three eight-foot Rivermen to scatter the pack.",
-          "refs": [6]
-        },
-        {
-          "id": "siege/retro",
-          "place": "Trunk Shut (Reported in L42)",
-          "label": "Late apology aligns",
-          "locator": "Letter 42, pp. 289–291",
-          "note": "Bound after Letter 41, Doris’s account reaches back to siege night, explaining Ted’s TAG handkerchief and shutting the trunk.",
-          "refs": [6]
-        },
-        {
-          "id": "siege/phone",
-          "place": "Nicholas Calls on Doris’s Phone",
-          "label": "Call from locked trunk",
-          "locator": "Letter 41, pp. 282–283",
-          "note": "Nicholas phones Bax on Doris’s cell from inside the locked luggage trunk, naming Zwart, George, and two women.",
-          "refs": [6]
-        },
-        {
-          "id": "siege/crutch",
-          "place": "Zwart Drops Old Nick Disguise",
-          "label": "Gold-headed crutch",
-          "locator": "Letter 41, pp. 284–286",
-          "note": "Martha calls Old Nick “Zwart”; striding with his gold-headed crutch like a staff, Zwart claims Bax and leaves for Faerie.",
-          "refs": [6]
-        }
-      ]
-    },
-    {
-      "name": "George’s Challenge & Letter 44",
-      "stops": [
-        "Millie Opens Private Channel", "George Released on Bail", "George’s Duel Challenge",
-        "Home! · Signed George?", "Compiler’s Note"
-      ],
-      "refs": [0, 5, 6, 7, 8],
-      "note": "From Millie’s private channel and George’s sole uncontested letter (Letter 37, pp. 261–262) to the disputed closing letter (“Home!”, pp. 295–297) and the Compiler’s Note reporting the empty Fox Sword cabinet (pp. 299–300).",
-      "visits": [
-        {
-          "id": "dispute/millie",
-          "place": "Millie Opens Private Channel",
-          "label": "Secret channel opens",
-          "locator": "Letter 16, pp. 113–115",
-          "note": "Millie starts writing Bax behind George’s back, initiating the ten-letter exchange that shapes how Letter 44 reads.",
-          "refs": [0]
-        },
-        {
-          "id": "dispute/bail",
-          "place": "George Released on Bail",
-          "label": "George loose in town",
-          "locator": "Letter 30, pp. 223–224",
-          "note": "Millie alerts Bax that George made bail but is ordered to remain in Medicine Man pending trial.",
-          "refs": [0]
-        },
-        {
-          "id": "dispute/challenge",
-          "place": "George’s Duel Challenge",
-          "label": "One uncontested reply",
-          "locator": "Letter 37, pp. 261–262",
-          "note": "After fourteen silent letters from Bax, George writes once from Faerie claiming dominion and demanding an armed duel.",
-          "refs": [5]
-        },
-        {
-          "id": "dispute/home",
-          "place": "Home! · Signed George?",
-          "label": "Contested “Home!”",
-          "locator": "Letter 44, pp. 295–297",
-          "note": "Signed George to Millie, the closing letter declares Bax gone to Faerie and proposes travel; authorship stays disputed.",
-          "refs": [8]
-        },
-        {
-          "id": "dispute/compiler",
-          "place": "Compiler’s Note",
-          "label": "Empty cabinet & dates",
-          "locator": "Compiler’s Note, pp. 299–300",
-          "note": "Dropping all dates for a logical sequence, the Compiler reports Bax legally dead, George vanished, and the Fox Sword gone.",
+          "note": "GEAS Inc. filings unite Martha, Z. Black, and Skotos, breaking open forty concealed years in faerie.",
           "refs": [7]
         }
       ]
     },
     {
-      "name": "Faerie, Winker & the Portals",
+      "name": "Split Lakeshore Night A vs. Night B",
+      "major": true,
+      "refs": [0, 5, 6],
       "stops": [
-        "Bax Frees Winker", "Bax Meets Emlyn Again", "Nick Hired & Window to Faerie",
-        "Wolves Surround the Car (3/3)", "Shrine of Manjushri", "Battle on the Skotos Strip"
+        "L21 Inversion · Written After L22–25",
+        "Lakeshore Dinner · Night A (1/3)",
+        "Backstory · Iron Mike & Skotos",
+        "Hitchhiker Mary King · Night A (2/3)",
+        "Wolves & Silver Bullet · Night A (3/3)",
+        "Jake Jacobs Dinner · Night B"
       ],
-      "refs": [0, 2, 6],
-      "note": "Follows Bax’s crossings into Faerie from freeing Winker and meeting Emlyn through the upstairs window (Letter 20), wolf drive (Letter 26), bedroom fireplace screen to Manjushri’s shrine (Letter 38), and summoning three eight-foot Rivermen (Letter 41).",
+      "note": "Separates one Lakeshore dinner told across Letters 23, 25, and 26 from Letter 21’s misplaced aftermath, Shell’s Letter 24 flashback, and Jake Jacobs’s distinct Chinese dinner (Night B).",
       "visits": [
         {
-          "id": "faerie/cage",
-          "place": "Bax Frees Winker",
-          "label": "Attic cage opened",
-          "locator": "Letter 5, pp. 34–38",
-          "note": "Freeing the foxwoman Winker Inari from Black House’s attic secures Bax’s sole reliable guide between worlds.",
-          "refs": [2]
+          "id": "nights/l21",
+          "place": "L21 Inversion · Written After L22–25",
+          "label": "Written after Night A",
+          "locator": "Letter 21, pp. 155–157",
+          "note": "Printed too early in the volume, Bax’s note to Shell already looks back on Trelawny’s office and Mary King.",
+          "refs": [5]
         },
         {
-          "id": "faerie/emlyn",
-          "place": "Bax Meets Emlyn Again",
-          "label": "Reconciling with Emlyn",
-          "locator": "Letter 8, pp. 51–62",
-          "note": "After mistaking Emlyn for twin Ieuan, Bax learns Black House bends room counts and links directly to Faerie.",
-          "refs": [2]
-        },
-        {
-          "id": "faerie/window",
-          "place": "Nick Hired & Window to Faerie",
-          "label": "Master-bedroom sill",
-          "locator": "Letter 20, pp. 146–148",
-          "note": "Winker leads Bax out an upstairs window into green forest where they glimpse a white deer.",
+          "id": "nights/part1",
+          "place": "Lakeshore Dinner · Night A (1/3)",
+          "label": "Seafood supper begins",
+          "locator": "Letter 23, pp. 184–196",
+          "note": "Writing to jailed George, Bax opens the Lakeshore evening with Doris but breaks off when Ieuan interrupts.",
           "refs": [0]
         },
         {
-          "id": "faerie/pack",
-          "place": "Wolves Surround the Car (3/3)",
-          "label": "Lupine’s road ambush",
-          "locator": "Letter 26, pp. 201–208",
-          "note": "Faerie’s predators spill onto Medicine Man’s highways as wolves ring Bax and Doris on the drive from Lakeshore.",
-          "refs": [0]
-        },
-        {
-          "id": "faerie/screen",
-          "place": "Shrine of Manjushri",
-          "label": "Fireplace screen portal",
-          "locator": "Letter 38, pp. 263–270",
-          "note": "Stepping through a second upstairs portal—the bedroom fireplace screen—Bax visits Manjushri’s shrine and hears of Goldwurm’s Spire.",
-          "refs": [0]
-        },
-        {
-          "id": "faerie/rivermen",
-          "place": "Battle on the Skotos Strip",
-          "label": "Pelt stripped on Strip",
-          "locator": "Letter 41, pp. 277–284",
-          "note": "Using sorcery learned across both worlds, Bax defeats Lupine and summons three towering Rivermen before Zwart’s farewell.",
+          "id": "nights/mike",
+          "place": "Backstory · Iron Mike & Skotos",
+          "label": "Six-month prison flashback",
+          "locator": "Letter 24, pp. 197–198",
+          "note": "Interrupting the Lakeshore letters, Shell passes along Iron Mike’s recent sighting of Skotos alive.",
           "refs": [6]
+        },
+        {
+          "id": "nights/part2",
+          "place": "Hitchhiker Mary King · Night A (2/3)",
+          "label": "Vanishing hitchhiker",
+          "locator": "Letter 25, pp. 199–200",
+          "note": "Addressing Madame Orizia, Bax picks up the exact same drive home as Mary King disappears by a ruined church.",
+          "refs": [0]
+        },
+        {
+          "id": "nights/part3",
+          "place": "Wolves & Silver Bullet · Night A (3/3)",
+          "label": "Wolves ring AQ1313",
+          "locator": "Letter 26, pp. 201–208",
+          "note": "Writing a third letter—to Millie—Bax completes Night A by felling an attacking werewolf with a silver bullet.",
+          "refs": [0]
+        },
+        {
+          "id": "nights/jacobs",
+          "place": "Jake Jacobs Dinner · Night B",
+          "label": "Distinct Chinese dinner",
+          "locator": "Letter 28, pp. 211–220",
+          "note": "Days later at Garden of Happiness, Jake Jacobs reveals Zwart Black’s name and Skotos’s V-forked walking stick.",
+          "refs": [0]
+        }
+      ]
+    },
+    {
+      "name": "Old Nick, Nicholas & the Siege Overlap",
+      "refs": [0, 7, 8],
+      "stops": [
+        "Old Nick Butler & Lupine on Strip",
+        "Cellar Rescue & Nicholas Freed",
+        "Old Nick’s Trough Cover Story",
+        "L42 Overlap · Trunk Shut Before Call",
+        "Rivermen Battle & Zwart Unveiled",
+        "Nicholas Calls on Doris’s Phone",
+        "Zwart Drops Old Nick Disguise"
+      ],
+      "note": "Tracks Zwart’s Old Nick disguise apart from trunk-bound vampire Nicholas through Letter 31’s jailbreak, Letter 36’s cover story, and Letter 42’s retrograde overlap with siege night.",
+      "visits": [
+        {
+          "id": "siege/nick",
+          "place": "Old Nick Butler & Lupine on Strip",
+          "label": "Butler with silver tray",
+          "locator": "Letter 18, pp. 121–124",
+          "note": "Evicted once as a tramp, Old Nick walks back with Toby and sinks a severed head for forty dollars.",
+          "refs": [0]
+        },
+        {
+          "id": "siege/trunk",
+          "place": "Cellar Rescue & Nicholas Freed",
+          "label": "Limousine trunk pried open",
+          "locator": "Letter 31, pp. 231–233",
+          "note": "Hours after Quorn’s expulsion, bailed George cracks AQ1313’s rear trunk and chases Nicholas inside.",
+          "refs": [0]
+        },
+        {
+          "id": "siege/trough",
+          "place": "Old Nick’s Trough Cover Story",
+          "label": "Cover story of one trough",
+          "locator": "Letter 36, pp. 255–260",
+          "note": "Old Nick claims Zwart grew both Nick and Nicholas in one trough, masking his own true identity.",
+          "refs": [7]
+        },
+        {
+          "id": "siege/l42",
+          "place": "L42 Overlap · Trunk Shut Before Call",
+          "label": "Trunk shut before call",
+          "locator": "Letter 42, pp. 289–291",
+          "note": "Bound after Letter 41, Doris’s apology steps backward in time to explain sealing Nicholas with her phone.",
+          "refs": [8]
+        },
+        {
+          "id": "siege/strip",
+          "place": "Rivermen Battle & Zwart Unveiled",
+          "label": "Three giant Rivermen",
+          "locator": "Letter 41, pp. 275–284",
+          "note": "Backed by Martha on the Strip, Bax strips Lupine’s pelt and calls towering Rivermen from the woods.",
+          "refs": [8]
+        },
+        {
+          "id": "siege/call",
+          "place": "Nicholas Calls on Doris’s Phone",
+          "label": "Phone call from the trunk",
+          "locator": "Letter 41, pp. 282–283",
+          "note": "Trapped back inside AQ1313, Nicholas dials Bax on Doris’s cell and names the four who locked him in.",
+          "refs": [8]
+        },
+        {
+          "id": "siege/unmask",
+          "place": "Zwart Drops Old Nick Disguise",
+          "label": "Gold-headed crutch",
+          "locator": "Letter 41, pp. 284–286",
+          "note": "Martha hails Old Nick as Zwart; striding with his gold-headed crutch, Zwart claims Bax and leaves for faerie.",
+          "refs": [8]
+        }
+      ]
+    },
+    {
+      "name": "George’s Challenge, Swap & Epilogue",
+      "major": true,
+      "refs": [0, 7, 9, 10],
+      "stops": [
+        "Millie Opens Private Channel",
+        "George Released on Bail",
+        "George’s Unmailed Duel Challenge",
+        "Off-Stage Duel or Twin Swap",
+        "Letter 44 · “Home!” to Millie",
+        "Bax Legally Dead · Compiler’s Note"
+      ],
+      "note": "From Millie’s secret channel and George’s lone unmailed challenge to the unseen duel gap, contested Letter 44, and the Compiler’s nine-year aftermath.",
+      "visits": [
+        {
+          "id": "swap/millie",
+          "place": "Millie Opens Private Channel",
+          "label": "Taped letters from trash",
+          "locator": "Letter 16, pp. 113–115",
+          "note": "Millie begins writing Bax behind George’s back, launching the private bond shaping Letter 44.",
+          "refs": [0]
+        },
+        {
+          "id": "swap/bail",
+          "place": "George Released on Bail",
+          "label": "Hilton bail restriction",
+          "locator": "Letter 30, pp. 223–224",
+          "note": "Bailed out by Ben Ramsey, George must remain in Medicine Man awaiting trial for striking Kate Finn.",
+          "refs": [0]
+        },
+        {
+          "id": "swap/challenge",
+          "place": "George’s Unmailed Duel Challenge",
+          "label": "Unmailed note at Black House",
+          "locator": "Letter 37, pp. 261–262",
+          "note": "Returning from a glimpse of faerie, George leaves an unmailed demand for mutual wills and a woodland duel.",
+          "refs": [7]
+        },
+        {
+          "id": "swap/gap",
+          "place": "Off-Stage Duel or Twin Swap",
+          "label": "The unnarrated woods",
+          "locator": "Letters 37–44",
+          "note": "Between siege night and trial day the twins’ confrontation unfolds off-stage with zero witness letter.",
+          "refs": [7, 9]
+        },
+        {
+          "id": "swap/home",
+          "place": "Letter 44 · “Home!” to Millie",
+          "label": "Dickens, Winkle & travel",
+          "locator": "Letter 44, pp. 295–297",
+          "note": "Signed George to Millie, “Home!” speaks in Bax’s Victorian scholar voice and keeps Winkle and the Fox Sword.",
+          "refs": [9]
+        },
+        {
+          "id": "swap/dead",
+          "place": "Bax Legally Dead · Compiler’s Note",
+          "label": "Empty Fox Sword cabinet",
+          "locator": "Compiler’s Note, pp. 299–300",
+          "note": "Seven years on, Bax is legally dead; soon “George” vanishes with the 12th-century ken from its locker.",
+          "refs": [10]
+        }
+      ]
+    },
+    {
+      "name": "Portals, Rings & Faerie Magic",
+      "refs": [0, 2, 4, 7, 8],
+      "stops": [
+        "Triannulus & Catfish Ring",
+        "Ted’s Ring & Attic Fox",
+        "Helical Stair & Goldwurm’s Spire",
+        "Window to Faerie & July Credit",
+        "Silk Screen to Manjushri",
+        "Rivermen Battle & Zwart Unveiled"
+      ],
+      "note": "Tracks Bax’s apprenticeship from catfish ring and attic cage through Emlyn’s helical stair, both ground-floor Master Bedroom portals, and summoning the Rivermen.",
+      "visits": [
+        {
+          "id": "magic/fish",
+          "place": "Triannulus & Catfish Ring",
+          "label": "Ambrosius’s lost weapon",
+          "locator": "Letter 4, pp. 25–29",
+          "note": "Testing Emlyn’s dropped brass rings summons three fish—one carrying murdered Ambrosius’s shifting gem ring.",
+          "refs": [2]
+        },
+        {
+          "id": "magic/winkle",
+          "place": "Ted’s Ring & Attic Fox",
+          "label": "Freeing a facefox",
+          "locator": "Letter 5, pp. 34–38",
+          "note": "Unlatching Ieuan’s attic cage earns Bax his devoted familiar and guide across both worlds.",
+          "refs": [2]
+        },
+        {
+          "id": "magic/spire",
+          "place": "Helical Stair & Goldwurm’s Spire",
+          "label": "Dormer view to Spire",
+          "locator": "Letter 9, pp. 70–74",
+          "note": "Emlyn demonstrates the triannulus, reveals the pantry spiral stair, and names warlock Goldwurm across the canopy.",
+          "refs": [2]
+        },
+        {
+          "id": "magic/window",
+          "place": "Window to Faerie & July Credit",
+          "label": "White stag past the sill",
+          "locator": "Letter 20, pp. 146–148",
+          "note": "Stepping through the ground-floor Master Bedroom window opens onto ancient woodland and Winker Inari.",
+          "refs": [4]
+        },
+        {
+          "id": "magic/screen",
+          "place": "Silk Screen to Manjushri",
+          "label": "Silk screen to Musashi",
+          "locator": "Letter 38, pp. 263–270",
+          "note": "Passing through the painted silk screen beside the bed brings Bax to lion-headed Manjushri’s counsel.",
+          "refs": [7]
+        },
+        {
+          "id": "magic/rivermen",
+          "place": "Rivermen Battle & Zwart Unveiled",
+          "label": "Summoning eight-foot giants",
+          "locator": "Letter 41, pp. 277–284",
+          "note": "Chanting Martha’s words on the Skotos Strip calls towering Rivermen to scatter Lupine’s pack.",
+          "refs": [8]
         }
       ]
     }
