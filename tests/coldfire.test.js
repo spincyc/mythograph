@@ -2,10 +2,16 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 const depth = require("../tools/depth");
-const { prepare } = require("../atlas/render/genealogy");
+const Cartography = require("../atlas/cartography");
+const AtlasTimelineLayout = require("../atlas/render/timeline-layout");
+const AtlasTimeline = require("../atlas/render/timeline");
+const AtlasGenealogy = require("../atlas/render/genealogy");
+const AtlasDiagram = require("../atlas/render/diagram");
+const { prepare } = AtlasGenealogy;
 const { checkCitationEntry, isPrintCitation } = require("../tools/cite-check");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -63,11 +69,24 @@ test("coldfire map preserves canonical Erna topology, painterly Year 1 inset, la
   assert.ok(w.places.titles["INLAND SEA"], "missing Inland Sea title");
   // Northern Shelf orientation: Sattin < Hade < Asmody < Faraday (eastward)
   assert.ok(s.Sattin[0] < s.Hade[0] && s.Hade[0] < s.Asmody[0] && s.Asmody[0] < s.Faraday[0]);
-  // Dominion (Year 613) must not route through anachronistic Black Keep
+  // Dominion (Year 613) must not route through anachronistic Black Keep and distinguishes 2012/2023 vs Year 613
   const dom = w.books.find((b) => b.title === "Dominion");
+  assert.match(dom.limits, /2012.*revised.*2023/);
+  assert.match(dom.limits, /Year 613 A\.S\./);
   for (const r of dom.routes) {
     assert.ok(!r.stops.includes("Black Keep"), `Dominion route ${r.name} must not use anachronistic Black Keep`);
   }
+  // Canonical book filenames in data/coldfire/
+  const mapSpec = JSON.parse(fs.readFileSync(path.join(DATA, "coldfire", "map.json"), "utf8"));
+  assert.deepEqual(mapSpec.books, [
+    "prequel-01.json",
+    "prequel-02.json",
+    "coldfire-01.json",
+    "coldfire-02.json",
+    "coldfire-03.json",
+  ]);
+  for (const f of mapSpec.books) assert.ok(fs.existsSync(path.join(DATA, "coldfire", f)), `missing data/coldfire/${f}`);
+  assert.equal(fs.readdirSync(path.join(DATA, "coldfire")).filter((f) => /^book-\d\d\.json$/.test(f)).length, 0);
   // When True Night Falls Blacklands direction: Hellsport in -> Iso Rashi's Citadel -> Freeshore out
   const wtnfDamien = w.books.find((b) => b.title === "When True Night Falls").routes.find((r) => r.name === "Damien Kilcannon Vryce");
   assert.ok(wtnfDamien.stops.indexOf("Hellsport") < wtnfDamien.stops.indexOf("Iso Rashi’s Citadel"));
@@ -143,7 +162,27 @@ test("coldfire-timeline preserves cf-halos, uses two-tier multi-scale beats, Wav
   // Zero unflagged Patreon dates in primary event dates
   for (const e of g.events) {
     assert.doesNotMatch(e.date || "", /\b(?:305|418|673|719)\b/, `unflagged Patreon date on ${e.id}`);
+    assert.ok(Number.isInteger(e.readingOrder) && e.readingOrder >= 1, `missing readingOrder on ${e.id}`);
+    assert.ok(typeof e.readingSegment === "string" && e.readingSegment.length > 0, `missing readingSegment on ${e.id}`);
   }
+  assert.ok(ev("cf-casca-sacrifice").readingOrder < ev("cf-dominion-faith").readingOrder);
+  assert.match(ev("cf-dominion-faith").readingSegment, /2012/);
+  // Canonical book filenames in data/coldfire-timeline/
+  const tlMapSpec = JSON.parse(fs.readFileSync(path.join(DATA, "coldfire-timeline", "map.json"), "utf8"));
+  assert.deepEqual(tlMapSpec.books, [
+    "vol-01-nightborn-coldfire-rising.json",
+    "vol-02-dominion.json",
+    "vol-03-black-sun-rising.json",
+    "vol-04-when-true-night-falls.json",
+    "vol-05-crown-of-shadows.json",
+  ]);
+  for (const f of tlMapSpec.books) assert.ok(fs.existsSync(path.join(DATA, "coldfire-timeline", f)), `missing data/coldfire-timeline/${f}`);
+  assert.equal(fs.readdirSync(path.join(DATA, "coldfire-timeline")).filter((f) => /^book-\d\d\.json$/.test(f)).length, 0);
+  // Dominion route distinguishes 2012/2023 publication history vs Erna Year 613
+  const tlDom = w.books.find((b) => b.title === "Dominion");
+  assert.equal(tlDom.routes[0].time, "Year 613");
+  assert.match(tlDom.routes[0].note, /2012.*revised.*2023/);
+  assert.match(tlDom.routes[0].note, /Year 613 A\.S\./);
 });
 
 test("coldfire-phase is upgraded to parchment Economy of the Fae diagram:board with >=50 marks and fixed Phase II/Senzei", () => {
@@ -177,6 +216,173 @@ test("all four Coldfire sheets achieve 0 MUST / 0 LOOK in review.js and 100% PAS
     for (const s of [...(w.geography.sources || []), ...w.books.flatMap((b) => b.sources || [])]) {
       assert.ok(isPrintCitation(s), `${id} non-print citation: ${s}`);
       assert.deepEqual(checkCitationEntry(s, { sheet: id, group: "coldfire" }), [], `${id} citation finding on ${s}`);
+    }
+  }
+});
+
+function createMockCtx() {
+  let depthCount = 0;
+  let calls = 0;
+  const check = (v, name) => {
+    if (typeof v === "number") assert.ok(Number.isFinite(v), `Non-finite ${name}: ${v}`);
+  };
+  return {
+    canvas: { width: 1400, height: 960 },
+    save() { depthCount++; calls++; },
+    restore() { depthCount--; assert.ok(depthCount >= 0, "Canvas restore underflow"); calls++; },
+    beginPath() { calls++; },
+    closePath() { calls++; },
+    moveTo(x, y) { check(x, "moveTo.x"); check(y, "moveTo.y"); calls++; },
+    lineTo(x, y) { check(x, "lineTo.x"); check(y, "lineTo.y"); calls++; },
+    bezierCurveTo(a, b, c, d, e, f) { [a, b, c, d, e, f].forEach((n) => check(n, "bezier")); calls++; },
+    quadraticCurveTo(a, b, c, d) { [a, b, c, d].forEach((n) => check(n, "quad")); calls++; },
+    arc(x, y, r, s, e) { [x, y, r, s, e].forEach((n) => check(n, "arc")); calls++; },
+    ellipse(x, y, rx, ry) { [x, y, rx, ry].forEach((n) => check(n, "ellipse")); calls++; },
+    rect(x, y, w, h) { [x, y, w, h].forEach((n) => check(n, "rect")); calls++; },
+    roundRect(x, y, w, h) { [x, y, w, h].forEach((n) => check(n, "roundRect")); calls++; },
+    fillRect(x, y, w, h) { [x, y, w, h].forEach((n) => check(n, "fillRect")); calls++; },
+    strokeRect(x, y, w, h) { [x, y, w, h].forEach((n) => check(n, "strokeRect")); calls++; },
+    fill() { calls++; },
+    stroke() { calls++; },
+    clip() { calls++; },
+    setLineDash() { calls++; },
+    translate(x, y) { check(x, "tx"); check(y, "ty"); calls++; },
+    rotate(a) { check(a, "rot"); calls++; },
+    scale(x, y) { check(x, "sx"); check(y, "sy"); calls++; },
+    fillText(t, x, y) { assert.ok(!String(t).includes("undefined"), `undefined text: ${t}`); check(x, "tx"); check(y, "ty"); calls++; },
+    strokeText(t, x, y) { check(x, "stx"); check(y, "sty"); calls++; },
+    measureText(t) { return { width: String(t || "").length * 6 }; },
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+    createPattern() { return {}; },
+    setTransform() {},
+    get depth() { return depthCount; },
+    get calls() { return calls; },
+  };
+}
+
+function createCanvasHarness() {
+  const ctx = vm.createContext({
+    Cartography,
+    AtlasTimelineLayout,
+    AtlasTimeline,
+    AtlasGenealogy,
+    AtlasDiagram,
+    Journeys: { compute: () => ({ legs: [], badges: [] }) },
+    window: {},
+    document: {
+      createElement: () => ({
+        width: 1400,
+        height: 960,
+        getContext: () => Object.assign(createMockCtx(), {
+          createImageData: (w, h) => ({ data: new Uint8ClampedArray(Math.max(1, w * h * 4)) }),
+          putImageData() {},
+        }),
+      }),
+    },
+    console, Math, Number, Set, Map, Array, Object, String, Boolean, JSON, WeakMap, Float32Array,
+    devicePixelRatio: 1,
+    Path2D: class FakePath2D { constructor(d) { this.d = d; } },
+  });
+  for (const mod of ["core.js", "genealogy.js", "timeline.js", "diagram.js"]) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, "atlas/canvas", mod), "utf8"), ctx);
+  }
+  return vm.runInContext(
+    fs.readFileSync(path.join(ROOT, "atlas/canvas/hit.js"), "utf8") + "\n({ AtlasCanvas, _AtlasCanvasInternals });",
+    ctx,
+  );
+}
+
+test("dynamic visual forms sweep passes across coldfire-timeline, coldfire-genealogy, and coldfire-phase", () => {
+  const { _AtlasCanvasInternals: AC } = createCanvasHarness();
+
+  // 1. Timeline dynamic projections, actors, playhead & presets
+  {
+    const w = byId["coldfire-timeline"];
+    const geo = w.geography;
+    assert.ok(geo.dynamic, "coldfire-timeline missing dynamic metadata");
+    assert.ok(Array.isArray(geo.dynamic.projections) && geo.dynamic.projections.length >= 2);
+    assert.ok(Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 4);
+    assert.equal(geo.dynamic.actors.length, 29);
+    const trackIds = new Set(geo.tracks.map((t) => t.id));
+    for (const a of geo.dynamic.actors) {
+      assert.ok(trackIds.has(a.trackId), `actor ${a.id} has invalid trackId ${a.trackId}`);
+    }
+    assert.equal(AtlasTimelineLayout.dynamicViewKey(geo, null), "");
+    assert.equal(AtlasTimelineLayout.dynamicViewKey(geo, { playhead: { norm: 0.5 } }), "");
+    const controls = AtlasTimelineLayout.describeControls(geo);
+    assert.ok(controls.projections.length >= 2 && controls.presets.length >= 4);
+
+    for (const proj of geo.dynamic.projections) {
+      const geom = AtlasTimelineLayout.prepare(geo, { projection: proj });
+      assert.ok(geom.events.length > 0, `coldfire-timeline ${proj} produced 0 events`);
+      for (const ev of geom.events) {
+        if (!ev._hidden && ev.at) {
+          assert.ok(Number.isFinite(ev.at[0]) && Number.isFinite(ev.at[1]), `NaN on ${ev.id}`);
+        }
+      }
+      const sample = AtlasTimelineLayout.samplePlayhead(geom, { norm: 0.45 });
+      assert.ok(sample && typeof sample.primaryLabel === "string");
+      const mctx = createMockCtx();
+      AC.drawTimelinePlayhead(mctx, w.styles.parchment, geom, { norm: 0.45 }, 1);
+      assert.equal(mctx.depth, 0);
+    }
+
+    for (const preset of geo.dynamic.presets) {
+      const geom = AtlasTimelineLayout.prepare(geo, preset);
+      assert.ok(!geom.emptyState, `coldfire-timeline preset ${preset.id} produced emptyState`);
+      const plate = Cartography.plate({ ...w, assets: { font: "", grain: "" } }, "parchment", {
+        dynamicView: preset,
+        playhead: { norm: 0.5 },
+      });
+      assert.ok(plate.ground && !plate.ground.includes("NaN") && !plate.ground.includes("undefined"), `SVG dirty on ${preset.id}`);
+    }
+  }
+
+  // 2. Genealogy dynamic panels, eras, cones, lenses, SVG & Canvas2D
+  {
+    const w = byId["coldfire-genealogy"];
+    const geo = w.geography;
+    assert.ok(geo.dynamic, "coldfire-genealogy missing dynamic metadata");
+    assert.ok(Array.isArray(geo.dynamic.eras) && geo.dynamic.eras.length >= 3);
+    assert.ok(Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 4);
+    assert.equal(AtlasGenealogy.dynamicViewKey(geo, null), "");
+    const controls = AtlasGenealogy.describeControls(geo);
+    assert.ok(controls.panels.length >= 2 && controls.eras.length >= 3 && controls.presets.length >= 4);
+
+    for (const preset of geo.dynamic.presets) {
+      const geom = AtlasGenealogy.prepare(geo, preset);
+      assert.ok(geom.nodes.length > 0, `coldfire-genealogy preset ${preset.id} has 0 nodes`);
+      if (preset.mode === "cone") assert.ok(geom.axisRuler, `cone preset ${preset.id} missing axisRuler`);
+      if (preset.mode === "era") assert.ok(geom.eraRail, `era preset ${preset.id} missing eraRail`);
+      const svg = AtlasGenealogy.render(w.styles.parchment, geo, geom, { dynamicView: preset });
+      assert.ok(svg && !svg.includes("NaN") && !svg.includes("undefined"), `SVG dirty on ${preset.id}`);
+      const mctx = createMockCtx();
+      AC.drawGenealogyBase(mctx, w.styles.parchment, w, geom, [0, 0, 1400, 960], { dynamicView: preset });
+      assert.equal(mctx.depth, 0);
+      assert.ok(mctx.calls > 20);
+    }
+  }
+
+  // 3. Board diagram dynamic lenses, active presets, SVG & Canvas2D
+  {
+    const w = byId["coldfire-phase"];
+    const geo = w.geography;
+    assert.ok(geo.dynamic && Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 4);
+    assert.equal(AtlasDiagram.dynamicViewKey(geo, null), "");
+    assert.equal(AtlasDiagram.dynamicViewKey(geo, { playhead: { norm: 0.5 } }), "");
+    const controls = AtlasDiagram.describeControls(geo);
+    assert.ok(controls.presets.length >= 4 && !JSON.stringify(controls).includes('"undefined"'));
+
+    for (const preset of geo.dynamic.presets) {
+      const geom = AtlasDiagram.prepare(geo, preset);
+      const scene = AtlasDiagram.buildScene(w.styles.parchment, geo, geom, w, { dynamicView: preset });
+      assert.equal(scene.meta.dynamicActive, true, `coldfire-phase preset ${preset.id} should activate dynamic scene`);
+      const plate = Cartography.plate({ ...w, assets: { font: "", grain: "" } }, "parchment", { dynamicView: preset });
+      assert.ok(plate.ground && !plate.ground.includes("NaN") && !plate.ground.includes("undefined"), `SVG dirty on ${preset.id}`);
+      const mctx = createMockCtx();
+      AC.drawDiagramBase(mctx, w.styles.parchment, w, geom, [0, 0, 1400, 960], { dynamicView: preset });
+      assert.equal(mctx.depth, 0);
     }
   }
 });

@@ -13,7 +13,7 @@ const path = require("node:path");
 const { round, smooth, rough } = require("../kit/shapes");
 const { range, wood } = require("../kit/map");
 const { tree } = require("../kit/tree");
-const { writeSheet, writeJSON, weigh } = require("../kit/write");
+const { writeSheet, writeJSON, faults, weigh } = require("../kit/write");
 
 const ROOT = path.resolve(__dirname, "../..");
 const DATA = path.join(ROOT, "data");
@@ -28,6 +28,24 @@ const BOOK_TITLES = {
   BSR: "Black Sun Rising",
   WTNF: "When True Night Falls",
   COS: "Crown of Shadows",
+};
+
+// Canonical book filenames required by tools/inventory.js and research/verification-v6/v7.
+const BOOK_FILES = {
+  coldfire: [
+    "prequel-01.json",
+    "prequel-02.json",
+    "coldfire-01.json",
+    "coldfire-02.json",
+    "coldfire-03.json",
+  ],
+  "coldfire-timeline": [
+    "vol-01-nightborn-coldfire-rising.json",
+    "vol-02-dominion.json",
+    "vol-03-black-sun-rising.json",
+    "vol-04-when-true-night-falls.json",
+    "vol-05-crown-of-shadows.json",
+  ],
 };
 
 // Track B DAW Books primary-edition citations across all five works.
@@ -476,7 +494,7 @@ function buildMap() {
         DOM("Amoril restored and bound, pp. 263–278"),
         DOM("Faith spared at the Forest heart, pp. 279–294"),
       ],
-      limits: "Friedman first published Dominion in 2012; this route follows the revised Year 613 text in Nightborn: Coldfire Rising (DAW Books, 2023), staying in the primeval Forest before Black Keep exists.",
+      limits: "Friedman first published Dominion in 2012 and revised it for Nightborn: Coldfire Rising (DAW Books, 2023); the story is set in Erna Year 613 A.S. in the primeval Forest before Black Keep exists.",
       routes: [
         makeRoute("Gerald Tarrant (Year 613)", { major: true, tint: "#7c2f3b", time: "Year 613 A.S.", note: "After centuries of homelessness, Tarrant crosses the Serpent Straits, binds Amoril, masters the Forest’s whirlpool, and transcends physical blood." }, [
           ["Serpent Straits", "Dominion, p. 246", "Crosses the northern straits in Year 613 after centuries adrift, drawn by a wild whirlpool of dark fae.", [0]],
@@ -863,9 +881,9 @@ function buildGenealogy() {
     house: "tarrant", dates: "c. 300–1249 A.S.", major: true,
     locator: "Black Sun Rising, Prologue, p. 11", refs: [3, 4, 8, 11, 12],
     forms: [
-      { name: "Neocount of Merentha", kind: "title", context: "Prophet of the Law and founder of the unified Church", refs: [4] },
-      { name: "The Hunter", kind: "transformation", context: "Undead master of the Forbidden Forest bound to the Unnamed", refs: [3, 4] },
-      { name: "Nameless Youth", kind: "identity", context: "Mortal survivor who surrenders his Hunter name at Black Keep", refs: [12] },
+      { name: "Neocount of Merentha", kind: "title", context: "Prophet of the Law and founder of the unified Church", refs: [4], eraOrder: 1 },
+      { name: "The Hunter", kind: "transformation", context: "Undead master of the Forbidden Forest bound to the Unnamed", refs: [3, 4], eraOrder: 2 },
+      { name: "Nameless Youth", kind: "identity", context: "Mortal survivor who surrenders his Hunter name at Black Keep", refs: [12], eraOrder: 4 },
     ],
     note: "Prophet of the Law who slays his wife and younger children to seal a pact with the Unnamed, claims the Forest in 613 A.S., and breaks his bargain on Mount Shaitan.",
   });
@@ -982,10 +1000,127 @@ function buildGenealogy() {
   findEdge("mother", "riven").via = [[xSarisCalesta, 404], [xSarisCalesta, 526], [xRivenRight, 526], [xRivenRight, 692]];
 
   // Re-run layout to verify 0 crossings and 0 pierced cards!
-  const { nodes, unions, edges, crossings } = g.layout();
+  const { nodes: rawNodes, unions, edges, crossings } = g.layout();
   if (crossings.length) {
     console.warn("Genealogy warnings:", crossings);
   }
+
+  // Assign deterministic era membership matching the 5 chronological strata,
+  // with multi-era spans for immortals & alien-born Iezu.
+  const MULTI_ERA_SPANS = {
+    gerald: [1, 4],
+    unnamed: [1, 4],
+    mother: [1, 4],
+    amoril: [2, 4],
+    karril: [2, 4],
+    calesta: [2, 4],
+    "master-lema": [2, 3],
+  };
+  const nodes = rawNodes.map((n) => (
+    MULTI_ERA_SPANS[n.id]
+      ? { ...n, eraSpan: MULTI_ERA_SPANS[n.id] }
+      : { ...n, eraOrder: n.generation }
+  ));
+
+  const dynamic = {
+    eras: [
+      {
+        id: "landing",
+        label: "Year 1–2 · landing founders",
+        shortLabel: "Landing",
+        order: 0,
+        dates: "Year 1–2 A.S.",
+        note: "Original Terran colonists of the seedship landing, Ian Casca’s First Sacrifice, and Leon Case’s blood-wards.",
+      },
+      {
+        id: "pact-dominion",
+        label: "c. 345–613 A.S. · pact & Dominion",
+        shortLabel: "Pact & Dominion",
+        order: 1,
+        dates: "c. 345–613 A.S.",
+        note: "Gerald Tarrant’s Merentha compact with the Unnamed, Year 613 Forest Dominion, and the Mother of the Iezu.",
+      },
+      {
+        id: "centuries-brood",
+        label: "345–950 A.S. · heirs & Iezu brood",
+        shortLabel: "Heirs & Iezu",
+        order: 2,
+        dates: "345–950 A.S.",
+        note: "Spared eldest Eric Tarrant, bound retainer Amoril, the Master of Lema, and the alien-born Iezu.",
+      },
+      {
+        id: "trilogy-elders",
+        label: "1246–1248 A.S. · Church, rakh & East",
+        shortLabel: "1246–1248",
+        order: 3,
+        dates: "1246–1248 A.S.",
+        note: "Patriarch Jaxom IV, western adepts, Protectorate kin, Mercia’s Matria, and five-century exile Iso Rashi.",
+      },
+      {
+        id: "new-pattern",
+        label: "1248–1249 A.S. · heirs & new Pattern",
+        shortLabel: "New Pattern",
+        order: 4,
+        dates: "1248–1249 A.S.",
+        note: "Damien Vryce, Andrys and Narilka at Merentha, Jenseny’s tidal sacrifice, and Riven Forrest.",
+      },
+    ],
+    lenses: ["all", "blood", "political", "ontological"],
+    presets: [
+      {
+        id: "tarrant-lineage-cone",
+        label: "Gerald Tarrant · lineage & pacts",
+        note: "Traces the Hunter’s Merentha family, nine-century compact with the Unnamed, Amoril’s oath, Damien’s alliance, and Riven Forrest’s spark.",
+        mode: "cone",
+        focusId: "gerald",
+        direction: "both",
+        depth: 2,
+        edgeLens: "all",
+        showForms: true,
+      },
+      {
+        id: "iezu-pacts-lens",
+        label: "Dark-fae pacts, possession & Iezu",
+        note: "Isolates supernatural bargains, Iso Rashi’s seizure of Katassah, Pattern shifts, and the Mother’s Iezu spawns.",
+        mode: "atlas",
+        edgeLens: "ontological",
+        showForms: true,
+      },
+      {
+        id: "blood-dynasties-lens",
+        label: "House Tarrant & kinship ties",
+        note: "Highlights bloodlines, the five household unions, and nine centuries from Eric Tarrant to Reginal, Samiel, and Andrys.",
+        mode: "atlas",
+        edgeLens: "blood",
+      },
+      {
+        id: "landing-founders-panel",
+        label: "Year 1–2 · landing founders",
+        note: "Expands the nine original Terran colonists linking Leon Case, Annalise Perez, Ian Casca, Danika Lin, Angela Carmelo, and Pravida Rakhi.",
+        mode: "panel",
+        panelId: "b-landing",
+        edgeLens: "all",
+      },
+      {
+        id: "new-pattern-panel",
+        label: "1248–1249 · heirs & new Pattern",
+        note: "Focuses on Damien Vryce, Andrys and Narilka at Merentha, Jenseny Kierstaad, Andir Toshida, Katassah, and Riven Forrest.",
+        mode: "panel",
+        panelId: "b-pattern",
+        edgeLens: "all",
+      },
+      {
+        id: "trilogy-era-scrubber",
+        label: "1246–1248 · trilogy elders cohort",
+        note: "Steps the era rail to the trilogy’s opening crisis across Patriarch Jaxom IV, Hesseth, Ciani, Iso Rashi, and the Eastern Matria.",
+        mode: "era",
+        era: "trilogy-elders",
+        eraMode: "cohort",
+        edgeLens: "all",
+        showForms: true,
+      },
+    ],
+  };
 
   const bands = [
     { id: "b-landing", label: "YEAR 1–2 · LANDING FOUNDERS", left: 16, right: 1384, top: 82, bottom: 184, kind: "era", tint: "#c5d8dc" },
@@ -1136,6 +1271,7 @@ function buildGenealogy() {
     nodes,
     unions,
     edges,
+    dynamic,
   };
 
   assertAllSourcesCited("coldfire-genealogy/geo", GEO_SOURCES, genGeo);
@@ -1295,6 +1431,69 @@ function buildTimeline() {
     { id: "cf-riven-born", name: "Riven & Black Ridge", t: 1250.00, segment: "trilogy", track: "rakh-iezu", date: "Late 1249", kind: "milestone", offset: [-16, 20], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 44–45, pp. 480–490", refs: [15], actors: ["riven", "tarrant", "damien"], note: "Riven Forrest emerges from the Hunter’s spark while nameless mortal Tarrant parts from Damien above the burning Forest." },
   ];
 
+  // Publication-order reading sequence across all 47 events (1991 -> 1993 -> 1995 -> 2012 -> 2023)
+  const READING_META = {
+    // 1991 · Black Sun Rising (1..12)
+    "cf-merentha-sacrifice": [1, "1991 · Black Sun Rising"],
+    "cf-ciani-attack": [2, "1991 · Black Sun Rising"],
+    "cf-rakhi-41": [3, "1991 · Black Sun Rising"],
+    "cf-rakhi-131": [4, "1991 · Black Sun Rising"],
+    "cf-great-war": [5, "1991 · Black Sun Rising"],
+    "cf-jaggonath": [6, "1991 · Black Sun Rising"],
+    "cf-morgot-ambush": [7, "1991 · Black Sun Rising"],
+    "cf-keep-reveal": [8, "1991 · Black Sun Rising"],
+    "cf-canopy-cross": [9, "1991 · Black Sun Rising"],
+    "cf-senzei": [10, "1991 · Black Sun Rising"],
+    "cf-lema-citadel": [11, "1991 · Black Sun Rising"],
+    "cf-dawn-walk": [12, "1991 · Black Sun Rising"],
+    // 1993 · When True Night Falls (13..22)
+    "cf-casca-sacrifice": [13, "1993 · When True Night Falls"],
+    "cf-sattin-report": [14, "1993 · When True Night Falls"],
+    "cf-golden-glory": [15, "1993 · When True Night Falls"],
+    "cf-matria-disguise": [16, "1993 · When True Night Falls"],
+    "cf-schism": [17, "1993 · When True Night Falls"],
+    "cf-jenseny-rescued": [18, "1993 · When True Night Falls"],
+    "cf-hesseth": [19, "1993 · When True Night Falls"],
+    "cf-iso-exile": [20, "1993 · When True Night Falls"],
+    "cf-jenseny": [21, "1993 · When True Night Falls"],
+    "cf-divining": [22, "1993 · When True Night Falls"],
+    // 1995 · Crown of Shadows (23..35)
+    "cf-merentha-massacre": [23, "1995 · Crown of Shadows"],
+    "cf-faraday-tsunami": [24, "1995 · Crown of Shadows"],
+    "cf-truce-1047": [25, "1995 · Crown of Shadows"],
+    "cf-mordreth": [26, "1995 · Crown of Shadows"],
+    "cf-unnamed-judgment": [27, "1995 · Crown of Shadows"],
+    "cf-hell-bargain": [28, "1995 · Crown of Shadows"],
+    "cf-renunciation": [29, "1995 · Crown of Shadows"],
+    "cf-mount-shaitan": [30, "1995 · Crown of Shadows"],
+    "cf-amoril-slain": [31, "1995 · Crown of Shadows"],
+    "cf-staged-death": [32, "1995 · Crown of Shadows"],
+    "cf-jaxom-reshaping": [33, "1995 · Crown of Shadows"],
+    "cf-merentha-wedding": [34, "1995 · Crown of Shadows"],
+    "cf-riven-born": [35, "1995 · Crown of Shadows"],
+    // 2012 · Dominion (revised 2023; set in Erna Year 613 A.S.) (36..37)
+    "cf-dominion-amoril": [36, "2012 · Dominion (613 A.S.)"],
+    "cf-dominion-faith": [37, "2012 · Dominion (613 A.S.)"],
+    // 2023 · Nightborn: Coldfire Rising (38..47)
+    "cf-halos": [38, "2023 · Nightborn"],
+    "cf-landing": [39, "2023 · Nightborn"],
+    "cf-tia-reyes": [40, "2023 · Nightborn"],
+    "cf-moons": [41, "2023 · Nightborn"],
+    "cf-true-night": [42, "2023 · Nightborn"],
+    "cf-names-fae": [43, "2023 · Nightborn"],
+    "cf-blood-wards": [44, "2023 · Nightborn"],
+    "cf-case-sacrifice": [45, "2023 · Nightborn"],
+    "cf-council-ban": [46, "2023 · Nightborn"],
+    "cf-proto-rakh": [47, "2023 · Nightborn"],
+  };
+
+  for (const ev of events) {
+    const rm = READING_META[ev.id];
+    if (!rm) throw Error(`coldfire-timeline: missing READING_META for ${ev.id}`);
+    ev.readingOrder = rm[0];
+    ev.readingSegment = rm[1];
+  }
+
   // Clean causal & thematic arcs routed completely clear of Hesseth Falls and all resting labels!
   const links = [
     { from: "cf-casca-sacrifice", to: "cf-merentha-sacrifice", kind: "causal", label: "Pattern of Sacrifice", channel: "inline", locator: "Nightborn, Ch. 17; Black Sun Rising, Prologue", refs: [2, 6], note: "Casca’s destruction of the landing module locks Erna into answering sacrifice, enabling Tarrant’s dark compact." },
@@ -1344,8 +1543,9 @@ function buildTimeline() {
         BSR("Prologue, pp. 11–19"),
         DOM("pp. 246–294"),
       ],
+      limits: "First published in 2012 and revised in 2023 inside Nightborn: Coldfire Rising; set in Erna Year 613 A.S.",
       routes: [
-        makeRoute("Tarrant’s Claim of Dominion", { major: true, tint: "#7c2f3b", time: "Year 613", note: "First published in 2012 and revised in 2023 as Year 613; Tarrant turns centuries of exile into mastery of Jahanna." }, [
+        makeRoute("Tarrant’s Claim of Dominion", { major: true, tint: "#7c2f3b", time: "Year 613", note: "First published in 2012 and revised in 2023; set in Erna Year 613 A.S., when Tarrant turns centuries of exile into mastery of Jahanna." }, [
           ["Merentha sacrifice", "Black Sun Rising, Prologue, p. 11; Dominion, p. 246", "Tarrant’s ancient pact beneath Merentha leaves him hunting fear across homeless centuries.", [0, 1]],
           ["Forest Dominion", "Dominion, pp. 247, 263", "Entering Jahanna in Year 613, he tames the dark whirlpool and binds feral Amoril.", [1]],
           ["Faith spared in Jahanna", "Dominion, p. 293", "He sends the surviving Church knight south as living proof of his new domain.", [1]],
@@ -1444,6 +1644,116 @@ function buildTimeline() {
     },
   ];
 
+  const dynamicActors = [
+    { id: "almea", label: "Almea Tarrant", color: "#7c2f3b", trackId: "hunter-fae", kind: "character" },
+    { id: "amoril", label: "Amoril", color: "#5c3d75", trackId: "hunter-fae", kind: "character" },
+    { id: "andrys", label: "Andrys Tarrant", color: "#9a2d22", trackId: "colony-church", kind: "character" },
+    { id: "calesta", label: "Calesta", color: "#6b242c", trackId: "rakh-iezu", kind: "character" },
+    { id: "carmelo", label: "Angela Carmelo", color: "#3f6d48", trackId: "colony-church", kind: "character" },
+    { id: "casca", label: "Ian Casca", color: "#8c3b46", trackId: "hunter-fae", kind: "character" },
+    { id: "case", label: "Leonid Case", color: "#3a6b78", trackId: "colony-church", kind: "character" },
+    { id: "ciani", label: "Ciani of Faraday", color: "#1b5f5c", trackId: "rakh-iezu", kind: "character" },
+    { id: "damien", label: "Damien Vryce", color: "#235480", trackId: "colony-church", kind: "character" },
+    { id: "faith", label: "Faith", color: "#9b7024", trackId: "colony-church", kind: "character" },
+    { id: "hesseth", label: "Hesseth sa-Restrath", color: "#3f6d48", trackId: "rakh-iezu", kind: "character" },
+    { id: "iso-rashi", label: "Iso Rashi", color: "#6f4e37", trackId: "rakh-iezu", kind: "character" },
+    { id: "jaxom", label: "Patriarch Jaxom IV", color: "#9b7024", trackId: "colony-church", kind: "character" },
+    { id: "jenseny", label: "Jenseny Kierstaad", color: "#2b7a78", trackId: "rakh-iezu", kind: "character" },
+    { id: "karril", label: "Karril", color: "#5c3d75", trackId: "rakh-iezu", kind: "character" },
+    { id: "katassah", label: "Katassah", color: "#6f4e37", trackId: "rakh-iezu", kind: "character" },
+    { id: "lin", label: "Danika Lin", color: "#9b7024", trackId: "colony-church", kind: "character" },
+    { id: "matria", label: "Matria of Mercia", color: "#8e3156", trackId: "colony-church", kind: "character" },
+    { id: "mother", label: "Mother of the Iezu", color: "#5c3d75", trackId: "rakh-iezu", kind: "character" },
+    { id: "narilka", label: "Narilka Lessing", color: "#b06a24", trackId: "colony-church", kind: "character" },
+    { id: "perez", label: "Annalise Perez", color: "#487f8c", trackId: "colony-church", kind: "character" },
+    { id: "rachkovsky", label: "Anton Rachkovsky", color: "#3a6b78", trackId: "colony-church", kind: "character" },
+    { id: "rakhi", label: "Pravida Rakhi", color: "#5a7c3a", trackId: "rakh-iezu", kind: "character" },
+    { id: "riven", label: "Riven Forrest", color: "#623878", trackId: "rakh-iezu", kind: "character" },
+    { id: "saris", label: "Saris", color: "#5c3d75", trackId: "rakh-iezu", kind: "character" },
+    { id: "senzei", label: "Senzei Reese", color: "#b06a24", trackId: "rakh-iezu", kind: "character" },
+    { id: "tarrant", label: "Gerald Tarrant", color: "#7c2f3b", trackId: "hunter-fae", kind: "character" },
+    { id: "tia", label: "Tia Reyes", color: "#8c3b46", trackId: "hunter-fae", kind: "character" },
+    { id: "toshida", label: "Andir Toshida", color: "#9b7024", trackId: "colony-church", kind: "character" },
+  ];
+
+  // Verify exact parity between actors referenced on events/spans and dynamic.actors
+  const declaredActors = new Set(dynamicActors.map((a) => a.id));
+  const usedActors = new Set([
+    ...events.flatMap((e) => e.actors || []),
+    ...spans.flatMap((s) => s.actors || []),
+  ]);
+  for (const a of usedActors) {
+    if (!declaredActors.has(a)) throw Error(`coldfire-timeline: undeclared actor ${a}`);
+  }
+  for (const a of declaredActors) {
+    if (!usedActors.has(a)) throw Error(`coldfire-timeline: unused actor ${a}`);
+  }
+
+  const tlDynamic = {
+    defaultProjection: "story",
+    projections: ["story", "reading"],
+    timeUnit: "A.S. (After Sacrifice)",
+    playheadLabel: "Era / A.S.",
+    bookOrder: [
+      BOOK_TITLES.BSR,
+      BOOK_TITLES.WTNF,
+      BOOK_TITLES.COS,
+      BOOK_TITLES.DOM,
+      BOOK_TITLES.NB,
+    ],
+    actors: dynamicActors,
+    presets: [
+      {
+        id: "trilogy-campaign",
+        label: "Trilogy campaign (1246–1249 A.S.)",
+        note: "Zooms onto Damien and Tarrant’s continuous campaign across Black Sun Rising, When True Night Falls, and Crown of Shadows.",
+        projection: "story",
+        books: [BOOK_TITLES.BSR, BOOK_TITLES.WTNF, BOOK_TITLES.COS],
+        domain: [1246.4, 1250.15],
+        fitAxes: true,
+      },
+      {
+        id: "first-colony",
+        label: "Year 1 landing & First Sacrifice (Nightborn)",
+        note: "Isolates the seedship orbit, landing crisis, Casca’s First Sacrifice, blood-wards, and Year 2 proto-rakh sighting.",
+        projection: "story",
+        books: [BOOK_TITLES.NB],
+        fitAxes: true,
+      },
+      {
+        id: "dominion-613",
+        label: "Master of Jahanna (Dominion · 613 A.S.)",
+        note: "Focuses on Tarrant’s Year 613 claim over the Forbidden Forest, Amoril’s binding, and Faith’s spared escape.",
+        projection: "story",
+        books: [BOOK_TITLES.DOM],
+        fitAxes: true,
+      },
+      {
+        id: "tarrant-arc",
+        label: "Gerald Tarrant & the Pattern",
+        note: "Traces the Hunter’s nine-century arc from Merentha’s vault through Forest Dominion and the Mercian Divining to Mount Shaitan.",
+        projection: "story",
+        actor: "tarrant",
+        fitAxes: true,
+      },
+      {
+        id: "thirty-one-day-reprieve",
+        label: "31-day reprieve & new Pattern (CoS)",
+        note: "Zooms onto the 1248–1249 endgame from Merentha’s eighth purge through Hell’s reprieve and Mount Shaitan to Jaxom’s Lethe offering.",
+        projection: "story",
+        books: [BOOK_TITLES.COS],
+        domain: [1248.7, 1250.15],
+        fitAxes: true,
+      },
+      {
+        id: "publication-order",
+        label: "Publication reading order (1991 → 2023)",
+        note: "Reorders all forty-seven scenes as readers encountered them: the original trilogy (1991–1995), Dominion (2012, revised 2023), and Nightborn (2023).",
+        projection: "reading",
+      },
+    ],
+  };
+
   const tlGeo = {
     chart: "timeline",
     archetype: "chronicle",
@@ -1472,6 +1782,7 @@ function buildTimeline() {
     spans,
     events,
     links,
+    dynamic: tlDynamic,
   };
 
   assertAllSourcesCited("coldfire-timeline/geo", GEO_SOURCES, tlGeo);
@@ -1916,6 +2227,103 @@ function buildBoard() {
     },
   ];
 
+  // Attach lens tags to every named mark on the board (zero visual change to base plate!)
+  const BOARD_LENSES = {
+    "band-solar": ["solar"],
+    "band-tidal": ["tidal"],
+    "band-earth": ["earth"],
+    "band-dark": ["dark"],
+    "solar-great-war": ["solar"],
+    "solar-senzei": ["solar"],
+    "solar-dawn": ["solar", "sacrifice-arc"],
+    "solar-keep": ["solar"],
+    "tidal-rakh": ["tidal"],
+    "tidal-matrias": ["tidal"],
+    "tidal-isorashi": ["tidal"],
+    "tidal-jenseny": ["tidal", "sacrifice-arc"],
+    "earth-wards": ["earth", "sacrifice-arc"],
+    "earth-canopy": ["earth"],
+    "earth-coldfire": ["earth"],
+    "earth-divining": ["earth", "sacrifice-arc"],
+    "earth-lethe": ["earth", "sacrifice-arc"],
+    "dark-nightborn": ["dark"],
+    "dark-casca": ["dark", "sacrifice-arc"],
+    "dark-merentha": ["dark", "sacrifice-arc"],
+    "dark-dominion": ["dark", "sacrifice-arc"],
+    "dark-shaitan": ["dark", "sacrifice-arc"],
+    "lnk-casca-merentha": ["dark", "sacrifice-arc"],
+    "lnk-merentha-dominion": ["dark", "sacrifice-arc"],
+    "lnk-dominion-divining": ["dark", "earth", "sacrifice-arc"],
+    "lnk-divining-shaitan": ["earth", "dark", "sacrifice-arc"],
+    "lnk-shaitan-lethe": ["dark", "earth", "sacrifice-arc"],
+    "lnk-isorashi-jenseny": ["tidal"],
+    "lnk-jenseny-lethe": ["tidal", "earth", "sacrifice-arc"],
+    "lnk-dawn-keep": ["solar"],
+    "ax-year1": ["dark", "earth"],
+    "ax-casca": ["dark", "sacrifice-arc"],
+    "ax-pacts": ["dark", "tidal", "sacrifice-arc"],
+    "ax-rupture": ["tidal", "earth", "sacrifice-arc"],
+    "ax-newpattern": ["dark", "earth", "sacrifice-arc"],
+  };
+  for (const m of spec) {
+    if (m.id && BOARD_LENSES[m.id]) m.lens = BOARD_LENSES[m.id];
+  }
+
+  const boardDynamic = {
+    defaultMode: "all",
+    modes: [
+      { id: "all", label: "Full economy", note: "All four fae strata and their causal bargains across twelve centuries." },
+    ],
+    lenses: [
+      { id: "all", label: "All four fae strata" },
+      { id: "sacrifice-arc", label: "Coercive to self-sacrifice shift", note: "Traces the pattern shift from Casca’s First Sacrifice through Merentha, Dominion, Jenseny, and the Mercian Divining to Mount Shaitan and the Lethe." },
+      { id: "solar", label: "Solar fae · light & fire", note: "Great War liquid Fire, Senzei’s theft, Tarrant’s Lema dawn walk, and the solar-noon ruin of Black Keep." },
+      { id: "tidal", label: "Tidal fae · lunar webs", note: "Rakh tidal sight, Mercian Matrias’ concealed blood, Iso Rashi’s body-theft, and Jenseny Kierstaad’s voluntary fire." },
+      { id: "earth", label: "Earth fae · crustal currents", note: "Palisade blood-wards, Canopy and Lema quakes, the Mercian Divining, and Patriarch Jaxom IV’s River Lethe offering." },
+      { id: "dark", label: "Dark fae · True Night & pacts", note: "Year 1 terrors, Casca’s module blast, the Merentha blood compact, Forest Dominion, and Mount Shaitan." },
+    ],
+    presets: [
+      {
+        id: "pattern-shift",
+        label: "Casca’s sacrifice to new Pattern",
+        lens: "sacrifice-arc",
+        note: "Isolates the causal bargain chain from Ian Casca’s coercive Pattern through Merentha, Dominion, Jenseny’s tidal fire, and Tarrant’s Divining to Mount Shaitan and the River Lethe.",
+      },
+      {
+        id: "dark-pacts",
+        label: "Dark fae · True Night & pacts",
+        lens: "dark",
+        note: "Spotlights inadvertent Year 1 terrors, Casca’s First Sacrifice, the Merentha compact, Year 613 Forest Dominion, and Tarrant’s identity death.",
+      },
+      {
+        id: "tidal-fire",
+        label: "Tidal fae · rakh instinct & Jenseny",
+        lens: "tidal",
+        note: "Highlights rakh lunar webs, the Eastern Matrias’ hidden ancestry, Iso Rashi’s five-century body-theft, and Jenseny’s voluntary tidal fire.",
+      },
+      {
+        id: "solar-purge",
+        label: "Solar fae · bound Fire to noon ruin",
+        lens: "solar",
+        note: "Follows sunlight’s cost from the Great War vial and Senzei’s fatal theft to Tarrant’s Lema dawn walk and Black Keep’s noon purge.",
+      },
+      {
+        id: "earth-crust",
+        label: "Earth fae · wards, quakes & Lethe",
+        lens: "earth",
+        note: "Focuses on Case and Carmelo’s blood-wards, Canopy and Lema tectonic shocks, Tarrant’s Mercian Divining, and Jaxom IV’s River Lethe offering.",
+      },
+      {
+        id: "focus-shaitan",
+        label: "Mount Shaitan · breaking the compact",
+        lens: "all",
+        focusId: "dark-shaitan",
+        note: "Centers Mount Shaitan and its direct links from the Mercian Divining to Jaxom IV’s River Lethe confirmation while dimming unrelated cards.",
+      },
+    ],
+    clickAction: "trace",
+  };
+
   const boardGeo = {
     chart: "diagram",
     archetype: "board",
@@ -1924,6 +2332,7 @@ function buildBoard() {
     sources: GEO_SOURCES,
     note: "Erna’s fae answers across four strata—Solar, Tidal, Earth, and Dark—each exacting a distinct price. Across twelve centuries the world shifts from inadvertent Year 1 terrors and Ian Casca’s coercive Pattern of Sacrifice to voluntary self-sacrifice on Mount Shaitan and in the River Lethe.",
     spec,
+    dynamic: boardDynamic,
   };
 
   assertAllSourcesCited("coldfire-phase/geo", GEO_SOURCES, boardGeo);
@@ -2003,6 +2412,50 @@ function prefixBookVisits(books) {
   return books;
 }
 
+function emitNamedSheet(dir, sheet, bookFiles) {
+  const { land, places = {}, passages = [], books = [], note, sources } = sheet;
+  const chart = sheet.geography?.chart || "land";
+  const geography = {
+    chart,
+    note,
+    sources,
+    ...(sheet.preferDark !== undefined ? { preferDark: sheet.preferDark } : {}),
+    ...sheet.geography,
+  };
+  const wrong = faults({ ...sheet, geography });
+  if (wrong.length) throw Error("The sheet was not written.\n  " + wrong.join("\n  "));
+  if (bookFiles.length !== books.length) {
+    throw Error(`${sheet.id}: expected ${books.length} book filenames, got ${bookFiles.length}`);
+  }
+  const files = {
+    "geography.json": geography,
+    ...(land && { "land.json": land }),
+    "places.json": places,
+    ...(passages.length && { "passages.json": passages }),
+  };
+  books.forEach((b, i) => { files[bookFiles[i]] = b; });
+  const keepFields = ["title", "author", "category", "companion", "preview", "layout", "anchors", "lead", "levels", "allLevels"]
+    .filter((k) => sheet[k] !== undefined);
+  const nonBookKeys = Object.keys(files).filter((f) => !bookFiles.includes(f));
+  const mapSpec = {
+    version: 1,
+    id: sheet.id,
+    name: sheet.name,
+    ...Object.fromEntries(keepFields.map((k) => [k, sheet[k]])),
+    ...Object.fromEntries(nonBookKeys.map((f) => [f.slice(0, -5), f])),
+    books: bookFiles,
+  };
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [name, value] of Object.entries({ "map.json": mapSpec, ...files })) {
+    writeJSON(path.join(dir, name), value);
+  }
+  const keep = new Set(["map.json", ...Object.keys(files)]);
+  cleanLegacyBookFiles(dir, keep);
+  writeLiveStage(dir);
+  const mapPath = path.join(dir, "map.json");
+  return { dir, spec: mapPath, ...weigh(mapPath) };
+}
+
 function main() {
   const sheets = [
     buildMap(),
@@ -2016,6 +2469,9 @@ function main() {
     const dir = path.join(DATA, sheet.id);
     if (sheet.geography?.archetype === "board") {
       const res = emitBoard(dir, sheet);
+      console.log(`Wrote ${sheet.id}/map.json (${Math.round(res.bytes / 1024)} KB / ${res.limit / 1024} KB)`);
+    } else if (BOOK_FILES[sheet.id]) {
+      const res = emitNamedSheet(dir, sheet, BOOK_FILES[sheet.id]);
       console.log(`Wrote ${sheet.id}/map.json (${Math.round(res.bytes / 1024)} KB / ${res.limit / 1024} KB)`);
     } else {
       const res = writeSheet(dir, sheet);

@@ -747,7 +747,7 @@ function reviewSpace(world, drawn, add) {
       }
     }
   }
-  for (const key of chart === "land" ? ["coast", "lakes", "rivers", "ridges", "hills"] : []) (world.land[key] || []).forEach(trace);
+  for (const key of chart === "land" ? ["coast", "lakes", "rivers", "ridges", "hills", "forests"] : []) (world.land[key] || []).forEach(trace);
   const bare = ink.map(n => n < 1);
   const empty = bare.filter(Boolean).length;
   // A focal silhouette (radial, vertical world-tree, or centered board) uses

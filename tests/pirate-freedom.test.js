@@ -8,6 +8,9 @@ const { blocking } = require("../tools/tasks");
 const depth = require("../tools/depth");
 const genealogy = require("../atlas/render/genealogy");
 const timeline = require("../atlas/render/timeline");
+const timelineLayout = require("../atlas/render/timeline-layout");
+const diagram = require("../atlas/render/diagram");
+const Cartography = require("../atlas/cartography");
 
 const ROOT = path.resolve(__dirname, "..");
 const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
@@ -159,6 +162,21 @@ test("dual-era cycle timeline preserves pf-gate-slip, open return loop, top/bott
   const geom = timeline.prepare(geography);
   assert.ok(Boolean(geom.channels.top) && Boolean(geom.channels.bottom), "both top and bottom jump highways active");
 
+  // Strict X(t) monotonicity across the 340-year break (platform.test.js invariant)
+  const gPrep = timelineLayout.prepare(geography);
+  let inversions = 0;
+  for (let i = 0; i < gPrep.events.length; i++) {
+    const a = gPrep.events[i];
+    if (a.t === undefined || a.prologue) continue;
+    for (let j = i + 1; j < gPrep.events.length; j++) {
+      const b = gPrep.events[j];
+      if (b.t === undefined || b.prologue) continue;
+      if (a.t < b.t - 0.1 && a.at[0] > b.at[0] + 0.5) inversions++;
+      if (b.t < a.t - 0.1 && b.at[0] > a.at[0] + 0.5) inversions++;
+    }
+  }
+  assert.equal(inversions, 0, "X(t) must be strictly monotonic across both timeline segments");
+
   const byId = new Map(geography.events.map((e) => [e.id, e]));
   assert.ok(byId.get("pf-gate-slip"), "preserves pf-gate-slip referenced by data/comparisons.json");
   assert.ok(byId.get("pf-summers-recall"), "includes Ch. 1 summers memory check");
@@ -208,6 +226,21 @@ test("new pirate-freedom-board renders Ships, Masks & Seams on the exact 115,170
   }
   const bytes = depth.directoryBytes(path.join(ROOT, "data", "pirate-freedom-board"));
   assert.ok(bytes >= 24 * 1024, `expected >= 24 KiB board dirBytes, got ${bytes}`);
+
+  // Dynamic lenses & presets matching dynamic-visual-forms.test.js invariants
+  assert.ok(geography.dynamic && Array.isArray(geography.dynamic.lenses) && geography.dynamic.lenses.length >= 4);
+  assert.ok(Array.isArray(geography.dynamic.presets) && geography.dynamic.presets.length >= 4);
+  assert.equal(diagram.dynamicViewKey(geography, null), "");
+  assert.equal(diagram.dynamicViewKey(geography, { playhead: { norm: 0.5 } }), "");
+  const controls = diagram.describeControls(geography);
+  assert.ok(controls.presets.length >= 4 && !JSON.stringify(controls).includes('"undefined"'));
+  for (const preset of geography.dynamic.presets) {
+    const geom = diagram.prepare(geography, preset);
+    const scene = diagram.buildScene(bd.styles.parchment, geography, geom, bd, { dynamicView: preset });
+    assert.equal(scene.meta.dynamicActive, true, `preset ${preset.id} must activate dynamic scene`);
+    const plate = Cartography.plate({ ...bd, assets: { font: "", grain: "" } }, "parchment", { dynamicView: preset });
+    assert.ok(plate.ground && !plate.ground.includes("NaN") && !plate.ground.includes("undefined"), `preset ${preset.id} SVG clean`);
+  }
 });
 
 test("all four Pirate Freedom sheets pass review (0 MUST / 0 LOOK) and depth.js floors (atOrAboveP25, 0 weak)", () => {

@@ -2119,7 +2119,11 @@ function timeline() {
           { id: "martha", label: "Martha Murrey", trackId: "backstory", color: "#3d6b4e" },
           { id: "zwart", label: "Zwart / Skotos / Old Nick", trackId: "magic", color: "#5a4a3a" },
           { id: "emlyn", label: "Emlyn Black", trackId: "magic", color: "#3b6e58" },
+          { id: "ieuan", label: "Ieuan Black", trackId: "magic", color: "#5c4a3d" },
           { id: "lupine", label: "Lupine", trackId: "magic", color: "#8a5a18" },
+          { id: "toby", label: "Toby (terrier / footman)", trackId: "magic", color: "#6d5840" },
+          { id: "orizia", label: "Madame Orizia", trackId: "bax", color: "#6f4f7d" },
+          { id: "thelma", label: "Thelma Naber", trackId: "backstory", color: "#7a3b52" },
           { id: "nicholas", label: "Nicholas (vampire)", trackId: "bax", color: "#7a2c2c" },
           { id: "compiler", label: "The Compiler", trackId: "epilogue", color: "#5b486b" },
         ],
@@ -2262,13 +2266,13 @@ function genealogy() {
   ];
 
   // Row 0 (7 cards): Founders, adoptive parents & sorcerers
-  person("aunt_carla", 0, "Aunt Carla Baxter", "Left college trust", { house: "dunn",
+  person("aunt_carla", 0, "Aunt Carla Baxter", "Left college trust", { house: "dunn", eraOrder: 1,
     ...at("Letter 23, pp. 177–178", "Widow of adoptive mother’s brother George; her trust fund paid tuition while either twin stayed in school, funding Bax’s two Ph.D.’s and igniting George’s grudge.", [8]) });
-  person("dunns", 0, "Mama & Papa Dunn", "Adoptive parents", { house: "dunn", kind: "lineage",
+  person("dunns", 0, "Mama & Papa Dunn", "Adoptive parents", { house: "dunn", kind: "lineage", eraOrder: 1,
     ...at("Letters 2, 14 & 23", "Adoptive couple who took identical twins Baxter and George from the orphanage; Mama’s estate supplies Bax’s monthly allowance after parole.", [1, 6, 8]) });
-  person("thelma", 0, "Thelma Naber", "Martha’s 90-yr twin", { house: "murray",
+  person("thelma", 0, "Thelma Naber", "Martha’s 90-yr twin", { house: "murray", eraOrder: 1,
     ...at("Letters 2 & 34", "Born Thelma Murray; nearly ninety-year-old neighbor next door to Black House who exposes Martha’s true age and forty-year faerie elopement (pp. 243–246).", [1, 13]) });
-  person("martha", 0, "Martha Murrey", "GEAS CEO · Murray", { house: "murray", major: true, solid: true,
+  person("martha", 0, "Martha Murrey", "GEAS CEO · Murray", { house: "murray", major: true, solid: true, eraOrder: 1,
     forms: [
       { name: "Martha Murray", kind: "name", certainty: "canonical", refs: [13],
         context: "Letter 34, pp. 243–249 · Birth surname shared with her ninety-year-old identical twin Thelma Murray Naber." },
@@ -2276,7 +2280,7 @@ function genealogy() {
         context: "Letter 2, p. 20 & Letter 34, p. 244 · Altered one letter on returning from forty ageless years in faerie; CEO of GEAS Inc." },
     ],
     ...at("Letters 2, 34 & 41", "Spent forty ageless years in faerie with Zwart Black, mothering both twin pairs; placed Bax and George in an orphanage, deeded Black House to Bax (p. 20), and returns to Zwart in Letter 41.", [2, 13, 15]) });
-  person("zwart", 0, "Zwart Black", "Sorcerer · four masks", { house: "black", major: true, solid: true,
+  person("zwart", 0, "Zwart Black", "Sorcerer · four masks", { house: "black", major: true, solid: true, eraOrder: 1,
     forms: [
       { name: "Zwart Black", kind: "name", certainty: "canonical", refs: [11, 13, 15],
         context: "Letters 28, 34 & 41 · Master of Black House (Dutch zwart = black) and father of Bax, George, Emlyn, and Ieuan." },
@@ -2288,15 +2292,15 @@ function genealogy() {
         context: "Letters 17–20, 36 & 41 · Limping tramp hired as butler; drops mask with his gold-headed crutch (p. 284)." },
     ],
     ...at("Letters 2, 18–20, 28, 34 & 41", "Sorcerer behind four masks (Zwart Black, Mr. Black, Alexander Skotos, Old Nick). Walks with a V-forked stick (L28) and gold-headed crutch (L41, p. 284). Separate from warlock Goldwurm.", [2, 7, 11, 13, 15]) });
-  person("ambrosius", 0, "Ambrosius", "Murdered sorcerer", { house: "faerie",
+  person("ambrosius", 0, "Ambrosius", "Murdered sorcerer", { house: "faerie", eraOrder: 1,
     ...at("Letters 9 & 38", "Friendly rival of Zwart Black in faerie; strangled and thrown into the river by his own apprentice Goldwurm, leaving his shifting gem ring inside a catfish (L4, L9, pp. 73–74; L38).", [5, 14]) });
-  person("goldwurm", 0, "Goldwurm", "Warlock of the Spire", { house: "faerie",
+  person("goldwurm", 0, "Goldwurm", "Warlock of the Spire", { house: "faerie", eraOrder: 1,
     ...at("Letters 9 & 38", "Ambrosius’s criminal apprentice who strangled his master and seized Goldwurm’s Spire (glimpsed from the attic dormer); wholly distinct from Zwart Black (L9, pp. 73–74; L38).", [5, 14]) });
 
   // Row 1 (7 cards): Both pairs of identical twins, George's spouse, Zwart's servants
-  person("millie", 1, "Millicent Dunn", "George’s wife · heiress", { house: "dunn", major: true,
+  person("millie", 1, "Millicent Dunn", "George’s wife · heiress", { house: "dunn", major: true, eraOrder: 2,
     ...at("Letters 16, 30, 33 & 44", "Tapes Bax’s letters from George’s trash, opens a secret channel (L16), receives contested Letter 44 (“Home!”), and supplies the bulk of the letters—including Bax’s incoming mail—to the Compiler (p. 299).", [0, 15]) });
-  person("george", 1, "George J. Dunn", "Elder twin · executive", { house: "dunn", major: true, solid: true, status: "disputed",
+  person("george", 1, "George J. Dunn", "Elder twin · executive", { house: "dunn", major: true, solid: true, status: "disputed", eraOrder: 3,
     forms: [
       { name: "George J. Dunn", kind: "name", certainty: "canonical", refs: [8, 12, 14],
         context: "Letters 22, 31 & 37 · Bax’s estranged twin arrested at 271 Wilson; frees Nicholas from AQ1313’s trunk; leaves unmailed duel challenge." },
@@ -2304,7 +2308,7 @@ function genealogy() {
         context: "Letter 44, pp. 295–297 · Printed signature on “Home!”; scholarship, Winkle, Fox Sword, and mail custody point toward Bax." },
     ],
     ...at("Letters 22, 30, 31, 37 & 44", "Bax’s identical twin jailed for striking Officer Kate Finn, bailed into the Hilton, challenges Bax to a woodland duel (L37), and vanishes two years before the Compiler’s Note (p. 299).", [8, 12, 14, 15]) });
-  person("bax", 1, "Baxter Dunn", "Elder twin · scholar", { house: "dunn", major: true, solid: true,
+  person("bax", 1, "Baxter Dunn", "Elder twin · scholar", { house: "dunn", major: true, solid: true, eraOrder: 2,
     forms: [
       { name: "Baxter Dunn", kind: "name", certainty: "canonical", refs: [1, 2],
         context: "Letters 1–43 · Paroled two-Ph.D. narrator whose name already stands on Black House’s deed (p. 20); writes 29 letters." },
@@ -2314,11 +2318,11 @@ function genealogy() {
         context: "Letter 44, pp. 295–297 · Strong textual case that Bax assumed George’s identity until legally dead in seven years." },
     ],
     ...at("Letters 1–44 & Compiler’s Note", "Paroled scholar inheriting Black House, the Skotos Strip, Ambrosius’s ring, and the Fox Sword; banishes dwarf Quorn by housemaster authority (L31); declared legally dead after seven years (p. 299).", [0, 1, 2, 12, 15]) });
-  person("emlyn", 1, "Emlyn Black", "Younger twin · “the Good”", { house: "black", major: true, solid: true,
+  person("emlyn", 1, "Emlyn Black", "Younger twin · “the Good”", { house: "black", major: true, solid: true, eraOrder: 2,
     ...at("Letters 2, 8–9, 22 & 41", "Younger son of Zwart and Martha raised in faerie. Drops his father’s triannulus fleeing Bax (L2), teaches the rings and helical stair (L9), accidentally summons Lupine, and vows to win back her soul (L41).", [1, 5, 8, 15]) });
-  person("ieuan", 1, "Ieuan Black", "Younger twin · bitter", { house: "black", major: true,
+  person("ieuan", 1, "Ieuan Black", "Younger twin · bitter", { house: "black", major: true, eraOrder: 2,
     ...at("Letters 7–9, 17 & 41", "Emlyn’s bitter identical twin who cages Winkle, beats Bax until Ted’s ghost arrives (L7), impersonates Emlyn (L9), chains dwarf Quorn at his door (L17), and later helps Emlyn splint Lupine’s arm (L41).", [4, 5, 7, 15]) });
-  person("toby", 1, "Toby", "Terrier · footman", { house: "servants", kind: "animal",
+  person("toby", 1, "Toby", "Terrier · footman", { house: "servants", kind: "animal", eraOrder: 2,
     forms: [
       { name: "Toby the terrier", kind: "name", certainty: "canonical", refs: [7, 12],
         context: "Letters 17 & 31 · Scruffy small mongrel terrier accompanying Old Nick; alerts Bax to Quorn in the cellar." },
@@ -2326,17 +2330,17 @@ function genealogy() {
         context: "Letters 28, 31 & 41 · Short, wiry, very erect footman who answers Bax’s telephone and hunts Lupine’s wolves." },
     ],
     ...at("Letters 17, 28, 31 & 41", "Zwart’s shape-shifting familiar, appearing both as a scruffy small terrier and as a short, wiry, erect footman. Tracks Cathy Ruth, aids the cellar rescue, and fights beside Bax on siege night.", [7, 11, 12, 15]) });
-  person("nicholas", 1, "Nicholas", "Trunk-bound vampire", { house: "servants", kind: "clone", major: true,
+  person("nicholas", 1, "Nicholas", "Trunk-bound vampire", { house: "servants", kind: "clone", major: true, eraOrder: 3,
     ...at("Letters 14, 24, 31, 36 & 41–43", "Tall skeletal blood-drinker grown in a trough by Zwart and confined inside limousine AQ1313’s strapped rear luggage trunk (L14). Freed by George (L31), re-locked on siege night by Zwart, George, Doris, and Orizia, he calls Bax on Doris’s cell phone (L41).", [6, 9, 12, 14, 15]) });
 
   // Row 2 (8 cards): Medium, prison kin, familiars, lovers, perils & town parent
-  person("orizia", 2, "Madame Orizia", "Mrs. O. Pogach · medium", { house: "town", major: true,
+  person("orizia", 2, "Madame Orizia", "Mrs. O. Pogach · medium", { house: "town", major: true, eraOrder: 2,
     ...at("Letters 19, 25, 29, 31 & 41–43", "Millie’s psychic adviser rescued from Quorn in the cellar (L31), helps trap Nicholas back in AQ1313’s trunk (L42), bills $4,387.76 (L43), and supplies Bax’s letters to the Compiler (p. 299).", [0, 12, 15]) });
-  person("shell", 2, "Sheldon Hawes", "“Shotgun” · cellmate", { house: "prison", major: true,
+  person("shell", 2, "Sheldon Hawes", "“Shotgun” · cellmate", { house: "prison", major: true, eraOrder: 2,
     ...at("Letters 1, 6, 13, 24, 32 & 39", "Bax’s loyal Building 19 cellmate who recommends lawyer Ben Ramsey, relays Iron Mike’s sighting of Skotos (p. 197), and sends pragmatic ten-yard pistol tactics.", [1, 9, 15]) });
-  person("vicki", 2, "Vicki Hawes", "Shell’s wife", { house: "prison",
+  person("vicki", 2, "Vicki Hawes", "Shell’s wife", { house: "prison", eraOrder: 2,
     ...at("Letters 10 & 32", "Stood by Sheldon Hawes through his trial and writes to him weekly in prison; mother of Tina Hawes Kojac.", [0, 15]) });
-  person("winker", 2, "Winker Inari", "Facefox · Fox Sword", { house: "faerie", major: true, solid: true,
+  person("winker", 2, "Winker Inari", "Facefox · Fox Sword", { house: "faerie", major: true, solid: true, eraOrder: 2,
     forms: [
       { name: "Winkle", kind: "name", certainty: "canonical", refs: [3, 15],
         context: "Letters 5 & 44 · Speaking red fox freed from Ieuan’s attic wire cage; stays with Letter 44’s writer." },
@@ -2344,9 +2348,9 @@ function genealogy() {
         context: "Letters 20, 31 & 38 · Japanese woman in white silk kimono who guides Bax through both Master Bedroom portals and gifts the 12th-century Fox Sword." },
     ],
     ...at("Letters 5, 20, 31, 38 & 44", "Freed from the attic cage (L5), Winker guides Bax through the ground-floor Master Bedroom window (L20) and silk screen to Manjushri (L38), gifts the Fox Sword (L31), and goes home in Letter 44.", [3, 7, 12, 14, 15]) });
-  person("doris", 2, "Doris Rose Griffin", "Realtor · Ted’s widow", { house: "town", major: true,
+  person("doris", 2, "Doris Rose Griffin", "Realtor · Ted’s widow", { house: "town", major: true, eraOrder: 2,
     ...at("Letters 2, 5, 18, 31, 40 & 42", "Country Hill agent and Bax’s lover who gives him Ted’s ring (L5), aids the cellar rescue (L31), quits for Minneapolis (L40), then returns after Ted’s weeping ghost to help lock Nicholas in the trunk (L42).", [1, 3, 12, 15]) });
-  person("lupine", 2, "Lupine", "Werewolf · Horror Hound", { house: "faerie", major: true,
+  person("lupine", 2, "Lupine", "Werewolf · Horror Hound", { house: "faerie", major: true, eraOrder: 2,
     forms: [
       { name: "Lupine", kind: "name", certainty: "canonical", refs: [7, 15],
         context: "Letters 18 & 41 · Wild woman who pledged her soul for a shaggy wolfskin; stripped and shorn on siege night." },
@@ -2356,27 +2360,27 @@ function genealogy() {
         context: "Letter 18, pp. 131–133 · Impersonates Doris in her car on the Skotos Strip until the real Doris waves." },
     ],
     ...at("Letters 18, 22, 26 & 41", "Werewolf summoned by Emlyn’s alignment; Bax tears off her wolfskin and invokes three giant Rivermen on the Strip while Emlyn vows to reclaim her pledged soul (L41).", [7, 8, 15]) });
-  person("biddy_finn", 2, "Biddy Finn", "Sgt. Ray’s widow", { house: "town",
+  person("biddy_finn", 2, "Biddy Finn", "Sgt. Ray’s widow", { house: "town", eraOrder: 3,
     ...at("Letter 26, pp. 206–208", "Widow of late police sergeant Ray Finn and mother of Officer Kate Finn (811 Walnut); saw Zwart Black buying black powder at All Sports with a brown-haired woman.", [10]) });
-  person("quorn", 2, "Quorn", "“Ironskin” · dwarf", { house: "faerie",
+  person("quorn", 2, "Quorn", "“Ironskin” · dwarf", { house: "faerie", eraOrder: 2,
     ...at("Letters 17 & 31", "Malevolent muscular dwarf chained at Ieuan’s doorframe (L17); breaks loose into the cellar dungeon holding Cathy Ruth and Orizia until Bax expels him by housemaster authority (L31, pp. 228–230).", [7, 12]) });
 
   // Row 3 (8 cards): Custodians, ghost, estate realtors/lawyer, police & town circle (ALL vertical parent drops!)
-  person("compiler", 3, "The Compiler", "Posthumous editor", { house: "town", major: true,
+  person("compiler", 3, "The Compiler", "Posthumous editor", { house: "town", major: true, eraOrder: 4,
     ...at("Compiler’s Note & Significant Names", "Posthumous editor who collects letters from Millie, Tina Hawes Kojac, and Madame Orizia, omits all dates, notes the empty Fox Sword cabinet, and leaves Letter 44 unsettled (pp. 299–302).", [15]) });
-  person("tina", 3, "Tina Hawes Kojac", "Sold Shell’s 7 letters", { house: "prison",
+  person("tina", 3, "Tina Hawes Kojac", "Sold Shell’s 7 letters", { house: "prison", eraOrder: 4,
     ...at("Compiler’s Note, p. 299", "Daughter of Sheldon and Vicki Hawes who answered the Compiler’s advertisement and sold her late father’s seven letters from Bax.", [15]) });
-  person("ted", 3, "Ted Griffin", "Late husband · ghost", { house: "town",
+  person("ted", 3, "Ted Griffin", "Late husband · ghost", { house: "town", eraOrder: 1,
     ...at("Letters 5, 7, 18 & 42", "Doris’s late husband whose ring Bax wears (L5); his ghost defends Bax from Ieuan (L7), warns on the Strip (L18), and weeps on Doris’s bed with a wet TAG handkerchief on siege night (L42).", [3, 4, 15]) });
-  person("hardaway", 3, "Jim Hardaway", "Realtor & executor", { house: "town",
+  person("hardaway", 3, "Jim Hardaway", "Realtor & executor", { house: "town", eraOrder: 2,
     ...at("Letters 14, 28 & 35", "Head of the Country Hill Real-Estate Agency and executor of Alexander Skotos’s estate; one of three mourners at Skotos’s closed-casket burial and Bax’s shooting-range host.", [6, 11, 14]) });
-  person("trelawny", 3, "Urban Trelawny", "Estate attorney", { house: "town",
+  person("trelawny", 3, "Urban Trelawny", "Estate attorney", { house: "town", eraOrder: 3,
     ...at("Letters 20, 22 & 23", "Estate attorney at 271 Wilson (3rd floor) presiding over Alexander Skotos’s will reading, where George crashes in, proves Bax’s twinship, and is arrested.", [7, 8]) });
-  person("kate_finn", 3, "Officer Kate Finn", "Biddy’s daughter · police", { house: "town",
+  person("kate_finn", 3, "Officer Kate Finn", "Biddy’s daughter · police", { house: "town", eraOrder: 3,
     ...at("Letters 11, 22, 26, 38 & 44", "Medicine Man policewoman struck by George at Trelawny’s office (L22), hired by Bax on Manjushri’s counsel (L38), and forgives “George” at trial (L44).", [0, 8, 10, 14, 15]) });
-  person("cathy_ruth", 3, "Cathy Ruth", "Sentinel reporter", { house: "town",
+  person("cathy_ruth", 3, "Cathy Ruth", "Sentinel reporter", { house: "town", eraOrder: 3,
     ...at("Letters 12, 23 & 31", "Reporter dating Robert Quist who reads Skotos’s silver-bullet note at Lakeshore Inn (L23) and is rescued by Bax and Doris from dwarf Quorn in Black House’s cellar (L31).", [0, 8, 12]) });
-  person("dick_quist", 3, "Dick Quist", "Broad St. jeweler", { house: "town",
+  person("dick_quist", 3, "Dick Quist", "Broad St. jeweler", { house: "town", eraOrder: 3,
     ...at("Letters 5, 7 & 23", "Broad Street jeweler (father of Cathy’s boyfriend Robert Quist) who reads Ambrosius’s shifting gem as brass, fire opal, and star sapphire before fleeing at Skotos’s name.", [3, 4, 8]) });
 
   // Unions — unified 4-son drop (busY: 266 cleanly separated from adoptive drop!) + adjacent marriages
@@ -2486,6 +2490,17 @@ function genealogy() {
         substitution: "Impersonation / swap (disputed)",
       },
       dynamic: {
+        lenses: ["all", "blood", "political", "ontological"],
+        eras: [
+          { id: "faerie-backstory", label: "Faerie & Backstory", shortLabel: "Backstory", order: 1, dates: "−41 yrs to −6 mos",
+            note: "Martha and Zwart’s forty ageless years in faerie, Ambrosius’s murder by Goldwurm, Aunt Carla’s college trust, and the Dunns adopting Bax and George." },
+          { id: "arrival-letters", label: "Letters 1–20 · Arrival", shortLabel: "L1–20 Arrival", order: 2, dates: "Letters 1–20",
+            note: "Bax arrives on parole, receives Black House’s deed, frees Winkle, reconciles with Emlyn, opens Millie’s channel, and hires Old Nick." },
+          { id: "nights-cellar", label: "Letters 21–40 · Nights & Cellar", shortLabel: "L21–40 Cellar", order: 3, dates: "Letters 21–40",
+            note: "Trelawny’s will reading, George’s arrest and bail, Lakeshore Night A, Quorn’s cellar banishing, Nicholas freed from AQ1313, and Martha’s confession." },
+          { id: "letter-44-aftermath", label: "Letter 44 & Aftermath", shortLabel: "L44 & After", order: 4, dates: "L41–44 & +9 yrs",
+            note: "Rivermen siege, Zwart unmasked, disputed Letter 44 (“Home!”), seven-year legal death, and the Compiler gathering letters from Millie, Orizia, and Tina." },
+        ],
         presets: [
           { id: "old-nick-vs-nicholas", label: "Old Nick vs. Nicholas", mode: "cone", focusId: "zwart", direction: "both", depth: 2, showForms: true,
             note: "Expands Zwart Black’s four confirmed masks (Mr. Black, Alexander Skotos, Old Nick) alongside Toby and Nicholas while Goldwurm remains a separate warlock." },
@@ -2495,6 +2510,10 @@ function genealogy() {
             note: "Contrasts adoptive Mama & Papa Dunn and Aunt Carla Baxter against Bax’s biological parents Martha Murrey and Zwart Black." },
           { id: "letter-44-dispute", label: "The disputed signature", mode: "cone", focusId: "george", direction: "both", depth: 1, showForms: true,
             note: "Focuses on George J. Dunn, Bax’s disputed substitution edge, Millicent Dunn, and their shared parentage." },
+          { id: "twin-pairs-panel", label: "Twin pairs & house servants", mode: "panel", panelId: "row-1", showForms: true,
+            note: "Expands Row 1 across the plate: both identical twin pairs (George/Bax and Emlyn/Ieuan), Millie, Toby, and Nicholas." },
+          { id: "nights-cellar-era", label: "Era · Nights & cellar crisis", mode: "era", eraIndex: 2, eraMode: "cumulative", showForms: true,
+            note: "Advances the era rail through Trelawny’s will reading, the cellar rescue, Nicholas’s release, and the Medicine Man witnesses." },
           { id: "custodians-and-town", label: "Custodians & town circle", mode: "cone", focusId: "compiler", direction: "both", depth: 2,
             note: "Links The Compiler to suppliers Madame Orizia and Tina Hawes Kojac alongside Sheldon and Vicki Hawes." },
         ],

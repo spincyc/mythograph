@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const diagram = require("../atlas/render/diagram");
+const genealogy = require("../atlas/render/genealogy");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 const depth = require("../tools/depth");
@@ -119,6 +120,21 @@ test("genealogy purges all canon hallucinations, deletes prop-cards, and forms o
   assert.equal(nodeMap.get("zwart").forms.length, 4, "Zwart keeps all 4 forms including Mr. Black");
   assert.ok(nodeMap.get("bax").forms.some((f) => /Henry Parkhill/.test(f.name)), "Bax includes Henry Parkhill alias");
   assert.ok(nodeMap.get("lupine").forms.length >= 3, "Lupine includes Hound of Horror & False Doris");
+
+  // Dynamic eras, panels, cones & presets matching dynamic-visual-forms.test.js
+  assert.ok(g.dynamic && Array.isArray(g.dynamic.eras) && g.dynamic.eras.length >= 3);
+  assert.ok(Array.isArray(g.dynamic.presets) && g.dynamic.presets.length >= 4);
+  assert.equal(genealogy.dynamicViewKey(g, null), "");
+  const controls = genealogy.describeControls(g);
+  assert.ok(controls.panels.length >= 2 && controls.eras.length >= 3 && controls.presets.length >= 4);
+  for (const preset of g.dynamic.presets) {
+    const geom = genealogy.prepare(g, preset);
+    assert.ok(geom.nodes.length > 0, `preset ${preset.id} renders >0 nodes`);
+    if (preset.mode === "cone") assert.ok(geom.axisRuler, `cone ${preset.id} exposes axisRuler`);
+    if (preset.mode === "era") assert.ok(geom.eraRail, `era ${preset.id} exposes eraRail`);
+    const svg = genealogy.render(w.styles.parchment, g, geom, { dynamicView: preset });
+    assert.ok(svg && !svg.includes("NaN") && !svg.includes("undefined"), `preset ${preset.id} SVG clean`);
+  }
 });
 
 test("elevation cutaway anchors cartouche in open sky, ground-floor portals, 3-chamber cellar, and route visits", () => {
@@ -163,6 +179,18 @@ test("warp timeline exposes both L21 and L42 inversions, honest y-ticks, and mul
 
   const visits = w.books[0].routes.reduce((n, r) => n + (r.visits?.length || 0), 0);
   assert.ok(visits >= 28, `timeline route visits (${visits} >= 28)`);
+
+  // Every actor referenced on events is declared in dynamic.actors with a real trackId
+  const trackIds = new Set(g.tracks.map((t) => t.id));
+  const actorIds = new Set(g.dynamic.actors.map((a) => a.id));
+  for (const actor of g.dynamic.actors) {
+    assert.ok(trackIds.has(actor.trackId), `actor ${actor.id} trackId ${actor.trackId} exists in tracks`);
+  }
+  for (const ev of g.events) {
+    for (const a of ev.actors || []) {
+      assert.ok(actorIds.has(a), `event ${ev.id} actor ${a} declared in dynamic.actors`);
+    }
+  }
 });
 
 test("new Medicine Man & River Valley map covers all major valley locales and clears land floors", () => {

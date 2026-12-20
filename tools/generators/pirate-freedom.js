@@ -1623,7 +1623,7 @@ function buildTimeline() {
     breakGap: 28,
     segments: [
       { id: "c17", t0: 0, t1: 44, weight: 0.60, mode: "linear", breakAfter: true },
-      { id: "c21", t0: 0, t1: 18, weight: 0.40, mode: "linear" },
+      { id: "c21", t0: 100, t1: 118, weight: 0.40, mode: "linear" },
     ],
   };
 
@@ -1640,11 +1640,11 @@ function buildTimeline() {
       { t: 29, segment: "c17", label: "+29 mo", sublabel: "Portobello", major: true },
       { t: 35, segment: "c17", label: "+35 mo", sublabel: "Pacific" },
       { t: 41, segment: "c17", label: "c. 1675", sublabel: "Veracruz", major: true },
-      { t: 0.6, segment: "c21", label: "20xx · Y0", sublabel: "Rescue", major: true },
-      { t: 5.2, segment: "c21", label: "Y+6", sublabel: "Age 26" },
-      { t: 8.2, segment: "c21", label: "Y+8", sublabel: "Age 28", major: true },
-      { t: 11.4, segment: "c21", label: "Y+11", sublabel: "Cuba", major: true },
-      { t: 17.0, segment: "c21", label: "Y+17", sublabel: "Drift", major: true },
+      { t: 100.6, segment: "c21", label: "20xx · Y0", sublabel: "Rescue", major: true },
+      { t: 105.2, segment: "c21", label: "Y+6", sublabel: "Age 26" },
+      { t: 108.2, segment: "c21", label: "Y+8", sublabel: "Age 28", major: true },
+      { t: 111.4, segment: "c21", label: "Y+11", sublabel: "Cuba", major: true },
+      { t: 117.0, segment: "c21", label: "Y+17", sublabel: "Drift", major: true },
     ],
   };
 
@@ -1658,8 +1658,8 @@ function buildTimeline() {
   // 3 Shaded era bands across the dual-segment calendar
   const eras = [
     { id: "era-17c", label: "Seventeenth-century career (post-Morgan Panama)", t0: 0, t1: 44, segment: "c17", yTop: 222, yBottom: 794, kind: "cycle" },
-    { id: "era-21c-pcc", label: "20xx · PCC in power", t0: 0, t1: 10.4, segment: "c21", yTop: 222, yBottom: 794, kind: "era" },
-    { id: "era-21c-post", label: "Post-PCC Cuba", t0: 10.4, t1: 18, segment: "c21", yTop: 222, yBottom: 794, kind: "contested" },
+    { id: "era-21c-pcc", label: "20xx · PCC in power", t0: 100, t1: 110.4, segment: "c21", yTop: 222, yBottom: 794, kind: "era" },
+    { id: "era-21c-post", label: "Post-PCC Cuba", t0: 110.4, t1: 118, segment: "c21", yTop: 222, yBottom: 794, kind: "contested" },
   ];
 
   // 8 Contextual duration spans
@@ -1668,10 +1668,10 @@ function buildTimeline() {
     { id: "sp-windward", label: "New Ark, Windward & Hispaniola", track: "colonial-sea", t0: 10.2, t1: 15.8, segment: "c17", kind: "voyage", books: [TITLE], actors: ["chris", "burt", "valentin"], note: "Prize command on New Ark, jib sail on Windward, marooning on Hispaniola, and hunting with Valentin and Melind (Ch. 6–9)." },
     { id: "sp-fleet", label: "Portobello, Maracaibo & Pacific", track: "colonial-sea", t0: 27.6, t1: 38.2, segment: "c17", kind: "war", books: [TITLE], actors: ["chris", "burt", "azuka", "lesage"], note: "Allied fleet raids across Darien, Venezuela, Magellan, Saddle Islands, and Callao end in Lesage’s ambush (Ch. 25–33)." },
     { id: "sp-mask", label: "Eight-chapter Estrellita mask", track: "households-parish", t0: 16.0, t1: 23.6, segment: "c17", kind: "quest", books: [TITLE], actors: ["chris", "novia", "azuka"], note: "Chris assumes disguised Sabina is maid Estrellita until flushing the real maid from Castillo Blanco’s pantry (Ch. 10–18)." },
-    { id: "sp-seminary", label: "Mexico, U.S. & seminary", track: "households-parish", t0: 1.2, t1: 5.8, segment: "c21", kind: "exile", books: [TITLE], actors: ["chris"], note: "Works Mexican boats, crosses into the United States, completes seminary without Cuban records, and is ordained at twenty-six (Ch. 14, 34)." },
-    { id: "sp-writing", label: "Writing the confession", track: "households-parish", t0: 6.8, t1: 10.2, segment: "c21", kind: "era", books: [TITLE], actors: ["chris", "ignacio"], note: "Father Chris composes his memoir across Saint Teresa’s, Holy Family, and the plane to Miami (Preface, Ch. 1–34)." },
+    { id: "sp-seminary", label: "Mexico, U.S. & seminary", track: "households-parish", t0: 101.2, t1: 105.8, segment: "c21", kind: "exile", books: [TITLE], actors: ["chris"], note: "Works Mexican boats, crosses into the United States, completes seminary without Cuban records, and is ordained at twenty-six (Ch. 14, 34)." },
+    { id: "sp-writing", label: "Writing the confession", track: "households-parish", t0: 106.8, t1: 110.2, segment: "c21", kind: "era", books: [TITLE], actors: ["chris", "ignacio"], note: "Father Chris composes his memoir across Saint Teresa’s, Holy Family, and the plane to Miami (Preface, Ch. 1–34)." },
     { id: "sp-ignacio-c17", label: "Brother Ignacio’s attested 1672–75 path", track: "monastery-loop", t0: 1.8, t1: 39.2, segment: "c17", kind: "exile", books: [TITLE], actors: ["ignacio"], note: "Having followed young Chris into colonial Havana and lost his roast chicken, Brother Ignacio works his way to Veracruz to guard Sabina (Ch. 1, 34)." },
-    { id: "sp-novitiate", label: "Our Lady of Bethlehem", track: "monastery-loop", t0: 11.4, t1: 17.2, segment: "c21", kind: "cycle", books: [TITLE], actors: ["chris", "ignacio"], note: "Young Christopher boards at the Cuban abbey beside Brother Ignacio as wristwatches vanish and Latin Mass returns (Ch. 1)." },
+    { id: "sp-novitiate", label: "Our Lady of Bethlehem", track: "monastery-loop", t0: 111.4, t1: 117.2, segment: "c21", kind: "cycle", books: [TITLE], actors: ["chris", "ignacio"], note: "Young Christopher boards at the Cuban abbey beside Brother Ignacio as wristwatches vanish and Latin Mass returns (Ch. 1)." },
   ];
 
   const ev = (id, name, seg, t, track, kind, date, axisLabel, readingOrder, actors, locator, note, cites, extra = {}) => ({
@@ -1724,7 +1724,7 @@ function buildTimeline() {
     ev("pf-burt-hoard", "Burt killed · maps passed", "c17", 38.2, "colonial-sea", "death", "c. 1675", "Ch. 33 · Hoard", 43, ["chris", "burt"], "Ch. 33–34, pp. 303–308 · Rio Hato", "Mortally wounded in Lesage’s ambush, Capt. Burt dies smiling after handing Chris his coat-pocket maps to an earlier Caribbean Pearl Islands hoard.", [CITE.CH33, CITE.CH34, CITE.GLOSSARY]),
     ev("pf-overland-ride", "Overland ride via Puntarenas", "c17", 39.4, "colonial-sea", "milestone", "c. 1675", "Ch. 34", 44, ["chris", "novia"], "Ch. 34, pp. 307–308 · Puntarenas, Managua & Mexico City", "Fleeing Rio Hato on horseback as Don Crisóforo and Señora de Vega, Chris and pregnant Sabina reunite with Mahu at Puntarenas and reach Veracruz.", [CITE.CH34], { minZoom: 1.45 }),
     ev("pf-hurricane-wreck", "Solo sloop hurricane", "c17", 41.4, "colonial-sea", "jump", "c. 1675", "Ch. 34 · Wreck", 47, ["chris"], "Ch. 34, pp. 311–312 · Gulf of Mexico", "Five days out alone from Veracruz seeking Burt’s Pearl Islands hoard, an early hurricane wrecks Chris’s sloop and hurls him three centuries forward.", [CITE.CH34], { major: true }),
-    ev("pf-gulf-return", "Fishermen with a radio", "c21", 0.6, "colonial-sea", "jump", "20xx · Y0", "Gulf Rescue", 48, ["chris"], "Ch. 34, p. 312 · Mexican Gulf rescue", "Clinging to a sloop ringbolt, young Chris is hauled aboard by Mexican fishermen listening to a weather radio while Cuban communists still hold power.", [CITE.CH34], { major: true }),
+    ev("pf-gulf-return", "Fishermen with a radio", "c21", 100.6, "colonial-sea", "jump", "20xx · Y0", "Gulf Rescue", 48, ["chris"], "Ch. 34, p. 312 · Mexican Gulf rescue", "Clinging to a sloop ringbolt, young Chris is hauled aboard by Mexican fishermen listening to a weather radio while Cuban communists still hold power.", [CITE.CH34], { major: true }),
 
     // ---- Track 2: 1670s Households/Masks (left) + 20xx Parish Frame (right) ----
     ev("pf-spain-estrellita", "Coruña & Sabina’s parrot", "c17", 6.8, "households-parish", "milestone", "c. 1672", "Ch. 4", 10, ["chris", "novia"], "Ch. 4, pp. 43–50 · Coruña", "Delivering Señor’s parrots in Coruña, Chris serenades maid Estrellita with a priest’s guitar, planting the memory that misleads him for eight chapters.", [CITE.CH04]),
@@ -1736,15 +1736,15 @@ function buildTimeline() {
     ev("pf-maracaibo", "Council & sack of Maracaibo", "c17", 32.6, "households-parish", "battle", "c. 1674", "Ch. 27–30", 37, ["chris", "novia", "burt"], "Ch. 27–30, pp. 255–285 · Lake Maracaibo", "Sabina sharpens the attack with three sharp objections in council before the allied crews outflank Pigeon Island and sack Maracaibo.", [CITE.CH27, CITE.CH28, CITE.CH30]),
     ev("pf-veracruz-wedding", "Chris weds Sabina in Veracruz", "c17", 39.2, "households-parish", "milestone", "c. 1675", "Ch. 34 · Vows", 45, ["chris", "novia"], "Ch. 34, pp. 308–310 · Veracruz", "Riding pregnant across Central America, Sabina marries Chris before the water-carrying priest while her midwife predicts childbirth in six weeks.", [CITE.CH34], { major: true }),
 
-    ev("pf-seminary", "Ordained at twenty-six", "c21", 4.6, "households-parish", "milestone", "Age 26", "Seminary", 23, ["chris"], "Ch. 14, pp. 139–140; Ch. 34, p. 312 · ordination", "Accepted by seminary without Cuban records, Chris is ordained a Catholic priest at twenty-six and assigned to Saint Teresa’s Youth Center.", [CITE.CH14, CITE.CH34]),
-    ev("pf-bishop-scully", "Bishop Scully interview", "c21", 5.8, "households-parish", "milestone", "Age 28", "Ch. 14", 26, ["chris"], "Ch. 14, pp. 139–140 · chancery", "Bishop Scully notes Chris is a twenty-eight-year-old widower—Chris privately reflects his wife has been dead hundreds of years.", [CITE.CH14], { minZoom: 1.45 }),
-    ev("pf-preface", "Rectory confession opens book", "c21", 7.0, "households-parish", "milestone", "Age 28", "Preface", 1, ["chris"], "Preface, pp. 13–16 · Saint Teresa’s", "Admitting he killed a man with a handspike, Father Chris promises a penitent to write out his full confession and mail it when safe.", [CITE.PREFACE], { major: true }),
-    ev("pf-summers-recall", "The summers never came", "c21", 8.0, "households-parish", "revelation", "Ch. 1 check", "Memory Check", 2, ["chris"], "Ch. 1, p. 18 · retrospective correction", "Mid-chapter, Father Chris interrupts his boyhood narrative to admit his father never came back to collect him for those promised summers.", [CITE.CH01], { minZoom: 1.45 }),
-    ev("pf-monorail-pull", "Resisting the N.J. monorail", "c21", 8.6, "households-parish", "paradox", "Ch. 24", "Monorail", 32, ["chris"], "Ch. 24, p. 224 · Holy Family", "Pastoring rural Holy Family, Chris resists taking the monorail to New Jersey lest meeting his father and young self erase Sabina.", [CITE.CH24], { minZoom: 1.45 }),
-    ev("pf-capt-cos-web", "“Capt. Cos” web garble", "c21", 9.1, "households-parish", "discovery", "Ch. 27", "Capt. Cos", 35, ["chris"], "Ch. 27, p. 256 · online search", "Searching pirate history online, Father Chris finds a garbled entry on “Capt. Cos” sailing solo from Havana instead of Veracruz.", [CITE.CH27], { minZoom: 1.45 }),
-    ev("pf-midnight-mass", "Christmas Eve midnight mass", "c21", 9.6, "households-parish", "milestone", "Ch. 30", "Ch. 30", 38, ["chris"], "Ch. 30, p. 279 · Holy Family", "Father Chris preaches Christmas Eve midnight mass at Holy Family on being careful in God’s service while awaiting news from Cuba.", [CITE.CH30], { minZoom: 1.45 }),
-    ev("pf-priest-miami", "PCC falls · flight to Miami", "c21", 10.2, "households-parish", "revelation", "Age 28", "Miami Flight", 49, ["chris", "ignacio"], "Ch. 24, 34, p. 312 · flight to Miami", "When Cuban communism falls and flights resume, Father Chris finishes his confession aboard the flight to Miami before his Havana connection.", [CITE.CH24, CITE.CH34], { major: true }),
-    ev("pf-ignacio-plan", "The plan to return", "c21", 11.4, "households-parish", "paradox", "Prospective", "Prospective", 50, ["chris", "ignacio", "novia"], "Ch. 34, p. 312 · Ignacio’s future", "He states his plan to enter Our Lady of Bethlehem as Brother Ignacio, follow his younger self back, and rejoin Sabina; the crossing remains unnarrated.", [CITE.CH34, CITE.CONTASTORIE], { certainty: "inferred" }),
+    ev("pf-seminary", "Ordained at twenty-six", "c21", 104.6, "households-parish", "milestone", "Age 26", "Seminary", 23, ["chris"], "Ch. 14, pp. 139–140; Ch. 34, p. 312 · ordination", "Accepted by seminary without Cuban records, Chris is ordained a Catholic priest at twenty-six and assigned to Saint Teresa’s Youth Center.", [CITE.CH14, CITE.CH34]),
+    ev("pf-bishop-scully", "Bishop Scully interview", "c21", 105.8, "households-parish", "milestone", "Age 28", "Ch. 14", 26, ["chris"], "Ch. 14, pp. 139–140 · chancery", "Bishop Scully notes Chris is a twenty-eight-year-old widower—Chris privately reflects his wife has been dead hundreds of years.", [CITE.CH14], { minZoom: 1.45 }),
+    ev("pf-preface", "Rectory confession opens book", "c21", 107.0, "households-parish", "milestone", "Age 28", "Preface", 1, ["chris"], "Preface, pp. 13–16 · Saint Teresa’s", "Admitting he killed a man with a handspike, Father Chris promises a penitent to write out his full confession and mail it when safe.", [CITE.PREFACE], { major: true }),
+    ev("pf-summers-recall", "The summers never came", "c21", 108.0, "households-parish", "revelation", "Ch. 1 check", "Memory Check", 2, ["chris"], "Ch. 1, p. 18 · retrospective correction", "Mid-chapter, Father Chris interrupts his boyhood narrative to admit his father never came back to collect him for those promised summers.", [CITE.CH01], { minZoom: 1.45 }),
+    ev("pf-monorail-pull", "Resisting the N.J. monorail", "c21", 108.6, "households-parish", "paradox", "Ch. 24", "Monorail", 32, ["chris"], "Ch. 24, p. 224 · Holy Family", "Pastoring rural Holy Family, Chris resists taking the monorail to New Jersey lest meeting his father and young self erase Sabina.", [CITE.CH24], { minZoom: 1.45 }),
+    ev("pf-capt-cos-web", "“Capt. Cos” web garble", "c21", 109.1, "households-parish", "discovery", "Ch. 27", "Capt. Cos", 35, ["chris"], "Ch. 27, p. 256 · online search", "Searching pirate history online, Father Chris finds a garbled entry on “Capt. Cos” sailing solo from Havana instead of Veracruz.", [CITE.CH27], { minZoom: 1.45 }),
+    ev("pf-midnight-mass", "Christmas Eve midnight mass", "c21", 109.6, "households-parish", "milestone", "Ch. 30", "Ch. 30", 38, ["chris"], "Ch. 30, p. 279 · Holy Family", "Father Chris preaches Christmas Eve midnight mass at Holy Family on being careful in God’s service while awaiting news from Cuba.", [CITE.CH30], { minZoom: 1.45 }),
+    ev("pf-priest-miami", "PCC falls · flight to Miami", "c21", 110.2, "households-parish", "revelation", "Age 28", "Miami Flight", 49, ["chris", "ignacio"], "Ch. 24, 34, p. 312 · flight to Miami", "When Cuban communism falls and flights resume, Father Chris finishes his confession aboard the flight to Miami before his Havana connection.", [CITE.CH24, CITE.CH34], { major: true }),
+    ev("pf-ignacio-plan", "The plan to return", "c21", 111.4, "households-parish", "paradox", "Prospective", "Prospective", 50, ["chris", "ignacio", "novia"], "Ch. 34, p. 312 · Ignacio’s future", "He states his plan to enter Our Lady of Bethlehem as Brother Ignacio, follow his younger self back, and rejoin Sabina; the crossing remains unnarrated.", [CITE.CH34, CITE.CONTASTORIE], { certainty: "inferred" }),
 
     // ---- Track 3: Monastery & Brother Ignacio loop (1670s Ignacio path + 20xx Abbey) ----
     ev("pf-ignacio-chicken", "Ignacio loses roast chicken", "c17", 1.8, "monastery-loop", "paradox", "c. 1672", "Ch. 1, 34", 46, ["ignacio", "chris"], "Ch. 1, pp. 23–24; Ch. 34, pp. 310–311 · colonial Havana", "Having followed young Chris out the abbey gate into colonial Havana, Brother Ignacio is the lanky man whose roast chicken starving Chris steals.", [CITE.CH01, CITE.CH34]),
@@ -1752,10 +1752,10 @@ function buildTimeline() {
     ev("pf-ignacio-guards", "Ignacio in Veracruz", "c17", 39.2, "monastery-loop", "convergence", "c. 1675", "Veracruz", 46, ["chris", "ignacio", "novia"], "Ch. 34, pp. 310–311 · Veracruz", "Chris hires Brother Ignacio in Veracruz to guard pregnant Sabina; Ignacio jokes about the Havana chicken and Sabina notes their uncanny likeness.", [CITE.CH34], { major: true }),
     ev("pf-planned-voyage", "Planned treasure voyage", "c17", 42.6, "monastery-loop", "divergence", "Unwritten", "Unwritten", 51, ["ignacio", "novia"], "Ch. 34, p. 312 · prospective branch", "Written in future tense aboard the plane, digging up Burt’s Pearl Islands gold and sailing round the world with Sabina lies beyond the final page.", [CITE.CH34], { certainty: "inferred" }),
 
-    ev("pf-nj-cuba", "A casino in Havana", "c21", 11.2, "monastery-loop", "milestone", "Post-PCC", "Boyhood", 3, ["chris"], "Ch. 1, p. 18 · post-PCC Havana", "After Cuban communism falls, Chris’s father moves from New Jersey to run a Havana casino and boards ten-year-old Chris with the monks.", [CITE.CH01]),
-    ev("pf-monastery", "Working with Ignacio", "c21", 13.4, "monastery-loop", "milestone", "Novitiate", "Novitiate", 4, ["chris", "ignacio"], "Ch. 1, pp. 18–20 · Our Lady of Bethlehem", "When boarding closes and his father stops returning, young Chris enters the novitiate, herding pigs and gardening beside silent Brother Ignacio.", [CITE.CH01], { major: true }),
-    ev("pf-abbot-gate", "The Abbot & the gate", "c21", 15.2, "monastery-loop", "milestone", "Departure", "The Gate", 4, ["chris", "ignacio"], "Ch. 1, pp. 20–21 · abbey gate", "Released by the cobbler’s son who serves as Abbot, impatient Chris waves back at silently weeping Brother Ignacio.", [CITE.CH01], { minZoom: 1.45 }),
-    ev("pf-monastery-drift", "Watches vanish · drift", "c21", 17.2, "monastery-loop", "jump", "Novitiate", "Time Drift", 4, ["chris", "ignacio"], "Ch. 1, pp. 19–21; Ch. 34, p. 312 · Our Lady of Bethlehem", "Wristwatches vanish, Fr. Patrizio disappears, Latin replaces Spanish Mass, and both young Chris and older Ignacio slip silently back to the 1670s.", [CITE.CH01, CITE.CH34], { major: true }),
+    ev("pf-nj-cuba", "A casino in Havana", "c21", 111.2, "monastery-loop", "milestone", "Post-PCC", "Boyhood", 3, ["chris"], "Ch. 1, p. 18 · post-PCC Havana", "After Cuban communism falls, Chris’s father moves from New Jersey to run a Havana casino and boards ten-year-old Chris with the monks.", [CITE.CH01]),
+    ev("pf-monastery", "Working with Ignacio", "c21", 113.4, "monastery-loop", "milestone", "Novitiate", "Novitiate", 4, ["chris", "ignacio"], "Ch. 1, pp. 18–20 · Our Lady of Bethlehem", "When boarding closes and his father stops returning, young Chris enters the novitiate, herding pigs and gardening beside silent Brother Ignacio.", [CITE.CH01], { major: true }),
+    ev("pf-abbot-gate", "The Abbot & the gate", "c21", 115.2, "monastery-loop", "milestone", "Departure", "The Gate", 4, ["chris", "ignacio"], "Ch. 1, pp. 20–21 · abbey gate", "Released by the cobbler’s son who serves as Abbot, impatient Chris waves back at silently weeping Brother Ignacio.", [CITE.CH01], { minZoom: 1.45 }),
+    ev("pf-monastery-drift", "Watches vanish · drift", "c21", 117.2, "monastery-loop", "jump", "Novitiate", "Time Drift", 4, ["chris", "ignacio"], "Ch. 1, pp. 19–21; Ch. 34, p. 312 · Our Lady of Bethlehem", "Wristwatches vanish, Fr. Patrizio disappears, Latin replaces Spanish Mass, and both young Chris and older Ignacio slip silently back to the 1670s.", [CITE.CH01, CITE.CH34], { major: true }),
   ];
 
   // Top + bottom highways + crisp causal/bootstrap links
@@ -2314,6 +2314,7 @@ function buildBoard() {
       label: "Modern confessional frame (20xx)",
       size: 12.5,
       anchor: "start",
+      lens: ["frame", "ignacio"],
     }),
     claim("band-ships", "Ch. 2–34", "Chris moves through eight successive vessels and disguises—from foremast boy on Santa Charita to flagship captain of Castillo Blanco and Santa Sabina—beside Lesage’s treacherous Bretagne.", [CITE.CH02, CITE.CH09, CITE.CH15, CITE.CH22, CITE.CH34], {
       mark: "band",
@@ -2323,6 +2324,7 @@ function buildBoard() {
       label: "Successive ships, masks, and captures",
       size: 12.5,
       anchor: "start",
+      lens: ["ships", "vaults"],
     }),
     claim("band-seams", "Preface, Ch. 1, 13, 17–23, 27, 34", "Ordered left-to-right under their chapters: memory and confession hinges (Ch. 1–13), Castillo Blanco’s twin vaults (Ch. 15–23), and the Capt. Cos garble plus six Ignacio identity clues (Ch. 27–34).", [CITE.PREFACE, CITE.CH01, CITE.CH13, CITE.CH18, CITE.CH23, CITE.CH27, CITE.CH34], {
       mark: "band",
@@ -2332,159 +2334,160 @@ function buildBoard() {
       label: "Structural seams & bootstrap clues",
       size: 12.5,
       anchor: "start",
+      lens: ["vaults", "ignacio"],
     }),
 
     // --- LAYER 2: Frame spine & parish shift markers (all positioned at true chapter word x) ---
-    { mark: "rule", points: [[xCh("Pref") + 20, 238], [xCh("34"), 238]], tint: "blue", weight: 2.0 },
-    { mark: "rule", points: [[xOf(chStart["20"]), 202], [xOf(chStart["20"]), 278]], tint: "blue", line: "dashed", weight: 1.0 },
-    { mark: "text", at: [520, 196], style: "caption", size: 11, text: "Saint Teresa’s (Ch. 1–20)", tint: "blue" },
-    { mark: "text", at: [1090, 196], style: "caption", size: 11, text: "Holy Family (Ch. 20–34)", tint: "blue" },
+    { mark: "rule", points: [[xCh("Pref") + 20, 238], [xCh("34"), 238]], tint: "blue", weight: 2.0, lens: ["frame"] },
+    { mark: "rule", points: [[xOf(chStart["20"]), 202], [xOf(chStart["20"]), 278]], tint: "blue", line: "dashed", weight: 1.0, lens: ["frame"] },
+    { mark: "text", at: [520, 196], style: "caption", size: 11, text: "Saint Teresa’s (Ch. 1–20)", tint: "blue", lens: ["frame"] },
+    { mark: "text", at: [1090, 196], style: "caption", size: 11, text: "Holy Family (Ch. 20–34)", tint: "blue", lens: ["frame"] },
 
     claim("fr-preface", "Preface, pp. 13–16", "Admits killing a shipmate with an iron-tipped handspike to a penitent and vows to mail the full confession when safe; see timeline beat pf-preface.", [CITE.PREFACE], {
       mark: "dot", at: [xCh("Pref") + 20, 238], r: 5.8, shape: "circle", tint: "red",
-      label: "Pref · Handspike", side: "below", size: 11,
+      label: "Pref · Handspike", side: "below", size: 11, lens: ["frame", "vaults"],
     }),
     claim("fr-monastery", "Ch. 1, pp. 18–21", "Interrupts his boyhood memory to admit the promised summers never came, recalls wristwatches vanishing, and sees Brother Ignacio weep at the abbey gate.", [CITE.CH01], {
       mark: "dot", at: [xCh("1") + 38, 238], r: 5.2, shape: "diamond", tint: "red",
-      label: "Ch. 1 · Gate & summers", side: "above", size: 11,
+      label: "Ch. 1 · Gate & summers", side: "above", size: 11, lens: ["frame", "ignacio"],
     }),
     claim("fr-logbook", "Ch. 6, pp. 62–66", "Reading 16xx dates in New Ark’s captured logbook proves Chris has left the twenty-first century behind.", [CITE.CH06], {
       mark: "dot", at: [xCh("6"), 238], r: 5, shape: "square", tint: "blue",
-      label: "Ch. 6 · 16xx", side: "below", size: 11,
+      label: "Ch. 6 · 16xx", side: "below", size: 11, lens: ["frame", "ships"],
     }),
     claim("fr-rital", "Ch. 13, p. 130", "Breaking Chris out of Rosa’s hold, Azuka calls him “rital”—modern 20th-century French slang for an Italian learned from Lesage.", [CITE.CH13], {
       mark: "dot", at: [xCh("13") - 12, 238], r: 5.4, shape: "diamond", tint: "red",
-      label: "Ch. 13 · “Rital”", side: "above", size: 11,
+      label: "Ch. 13 · “Rital”", side: "above", size: 11, lens: ["frame", "vaults"],
     }),
     claim("fr-scully", "Ch. 14, pp. 139–140", "Bishop Scully notes Chris was ordained at twenty-six, is twenty-eight, and lost his wife; Chris reflects she died centuries ago.", [CITE.CH14], {
       mark: "dot", at: [xCh("14") + 16, 238], r: 5.2, shape: "circle", tint: "blue",
-      label: "Ch. 14 · Scully", side: "below", size: 11,
+      label: "Ch. 14 · Scully", side: "below", size: 11, lens: ["frame"],
     }),
     claim("fr-holy", "Ch. 20–22, pp. 191–210", "Replaces retiring pastor Fr. Wahl at rural Holy Family while awaiting political collapse in Cuba.", [CITE.CH20, CITE.CH22], {
       mark: "dot", at: [xCh("20") + 44, 238], r: 5.2, shape: "circle", tint: "blue",
-      label: "Ch. 20 · Holy Family", side: "above", size: 11,
+      label: "Ch. 20 · Holy Family", side: "above", size: 11, lens: ["frame"],
     }),
     claim("fr-valentin", "Ch. 21, pp. 204–205", "Finds Valentin and dog Francine shot dead in their mountain cave after Lesage posts a bounty; killer remains unsettled.", [CITE.CH21], {
       mark: "dot", at: [xCh("21") + 32, 238], r: 5, shape: "square", tint: "red",
-      label: "Ch. 21 · Cave", side: "below", size: 11,
+      label: "Ch. 21 · Cave", side: "below", size: 11, lens: ["frame", "vaults"],
     }),
     claim("fr-monorail", "Ch. 24, p. 224", "Resists taking the monorail to New Jersey lest meeting his father and young self erase his past and Sabina.", [CITE.CH24], {
       mark: "dot", at: [xCh("24") + 10, 238], r: 5.6, shape: "diamond", tint: "red",
-      label: "Ch. 24 · Monorail", side: "below", size: 11,
+      label: "Ch. 24 · Monorail", side: "below", size: 11, lens: ["frame", "ignacio"],
     }),
     claim("fr-cos", "Ch. 27, p. 256", "Finds his own garbled pirate biography online (“Capt. Cos or Kruss”) misplacing his solo launch from Veracruz to Havana.", [CITE.CH27], {
       mark: "dot", at: [xCh("27"), 238], r: 5.4, shape: "square", tint: "red",
-      label: "Ch. 27 · Capt. Cos", side: "above", size: 11,
+      label: "Ch. 27 · Capt. Cos", side: "above", size: 11, lens: ["frame", "ignacio"],
     }),
     claim("fr-xmas", "Ch. 30, p. 279", "Preaches Christmas Eve midnight mass at Holy Family on being careful in God’s service.", [CITE.CH30], {
       mark: "dot", at: [xCh("30"), 238], r: 5, shape: "circle", tint: "blue",
-      label: "Ch. 30 · Mass", side: "below", size: 11,
+      label: "Ch. 30 · Mass", side: "below", size: 11, lens: ["frame"],
     }),
     claim("fr-plane", "Ch. 34, p. 312", "Finishes the manuscript aloft to Miami before his Havana layover, planning to enter the abbey as Brother Ignacio.", [CITE.CH34], {
       mark: "dot", at: [xCh("34"), 238], r: 6.2, shape: "diamond", tint: "red",
-      label: "Ch. 34 · Plane", side: "above", size: 11,
+      label: "Ch. 34 · Plane", side: "above", size: 11, lens: ["frame", "ignacio"],
     }),
 
     // --- LAYER 3: Eight ships aligned directly over their true chapter word spans ---
-    { mark: "shape", object: "ship", at: [148, 354], scale: 0.72 },
-    { mark: "shape", object: "ship", at: [534, 354], scale: 0.80 },
-    { mark: "shape", object: "ship", at: [754, 354], scale: 0.86 },
-    { mark: "shape", object: "ship", at: [1016, 354], scale: 0.86 },
-    { mark: "shape", object: "ship", at: [1264, 354], scale: 0.62 },
+    { mark: "shape", object: "ship", at: [148, 354], scale: 0.72, lens: ["ships"] },
+    { mark: "shape", object: "ship", at: [534, 354], scale: 0.80, lens: ["ships", "vaults"] },
+    { mark: "shape", object: "ship", at: [754, 354], scale: 0.86, lens: ["ships", "vaults"] },
+    { mark: "shape", object: "ship", at: [1016, 354], scale: 0.86, lens: ["ships"] },
+    { mark: "shape", object: "ship", at: [1264, 354], scale: 0.62, lens: ["ships", "ignacio"] },
 
     claim("sh-charita", "Ch. 2–5, pp. 26–58", "Spanish merchant brig sailing Havana, Veracruz, and Coruña; captured mid-Atlantic by Capt. Burt and refitted as Weald.", [CITE.CH02, CITE.CH03, CITE.CH04, CITE.CH05], {
       mark: "card", box: [74, 370, 148, 62], shape: "box", tint: "teal",
-      title: "1 · Santa Charita", text: "Foremast to Burt’s Weald",
+      title: "1 · Santa Charita", text: "Foremast to Burt’s Weald", lens: ["ships"],
     }),
     claim("sh-new-ark", "Ch. 6–7, pp. 62–75", "Renamed Spanish slaver Duquesa de Corruna; Chris reads 16xx dates, frees Mahu and Big Ned, and sells her in Port Royal.", [CITE.CH06, CITE.CH07], {
       mark: "card", box: [232, 466, 144, 62], shape: "box", tint: "green",
-      title: "2 · New Ark", text: "Prize capt. · 16xx log",
+      title: "2 · New Ark", text: "Prize capt. · 16xx log", lens: ["ships"],
     }),
     claim("sh-windward", "Ch. 7, pp. 75–79", "Jamaica-rigged sloop where Chris turns Fr. Luis’s geometry into a triangular jib before handing her to Burt.", [CITE.CH07], {
       mark: "card", box: [292, 370, 146, 62], shape: "box", tint: "green",
-      title: "3 · Windward", text: "Invents jib · marooned",
+      title: "3 · Windward", text: "Invents jib · marooned", lens: ["ships"],
     }),
     claim("sh-magdelena", "Ch. 9–17, pp. 98–170", "20-gun Spanish warship cut out at Santo Domingo; Sabina reveals herself in disguise; later commanded by Rombeau.", [CITE.CH09, CITE.CH10, CITE.CH17], {
       mark: "card", box: [460, 370, 148, 62], shape: "box", tint: "gold",
-      title: "4 · Magdelena", text: "Cut out · Novia aboard",
+      title: "4 · Magdelena", text: "Cut out · Novia aboard", lens: ["ships", "vaults"],
     }),
     claim("sh-rosa", "Ch. 12–13, pp. 119–132", "Chris frees Willy aboard Rosa; during recapture Azuka breaks him free (calling him “rital”) and Chris kills Michet with a handspike.", [CITE.CH12, CITE.CH13], {
       mark: "card", box: [484, 466, 148, 62], shape: "box", tint: "orange",
-      title: "5 · Rosa", text: "First prize · Michet dies",
+      title: "5 · Rosa", text: "First prize · Michet dies", lens: ["ships", "vaults"],
     }),
     claim("sh-castillo", "Ch. 15–23, pp. 149–222", "Sleek white galley that outruns Santa Lucía; conceals both real Estrellita in the stern pantry and strangler Jaime in the keel vault before burning.", [CITE.CH15, CITE.CH17, CITE.CH18, CITE.CH20, CITE.CH23], {
       mark: "card", box: [664, 370, 180, 62], shape: "box", tint: "red",
-      title: "6 · Castillo Blanco", text: "Twin vaults · burned",
+      title: "6 · Castillo Blanco", text: "Twin vaults · burned", lens: ["ships", "vaults"],
     }),
     claim("sh-sabina", "Ch. 22–33, pp. 214–299", "Captured as San Vincente de Zaragozza and renamed for Sabina; runs Portobello, sacks Maracaibo, forces Magellan, and sinks off Panama.", [CITE.CH22, CITE.CH25, CITE.CH30, CITE.CH31, CITE.CH33], {
       mark: "card", box: [906, 370, 220, 62], shape: "box", tint: "violet",
-      title: "7 · Santa Sabina", text: "Portobello · Magellan · sunk",
+      title: "7 · Santa Sabina", text: "Portobello · Magellan · sunk", lens: ["ships"],
     }),
     claim("sh-bretagne", "Ch. 21, 33–34, pp. 204, 302–304", "Former mate Lesage posts a bounty on Valentin, skips Portobello with a fake rudder fault, and massacres Burt’s camp at Rio Hato.", [CITE.CH21, CITE.CH33], {
       mark: "card", box: [962, 466, 164, 62], shape: "box", tint: "ink", line: "dashed",
-      title: "Lesage’s Bretagne", text: "Ambush at Rio Hato",
+      title: "Lesage’s Bretagne", text: "Ambush at Rio Hato", lens: ["ships", "vaults"],
     }),
     claim("sh-sloop", "Ch. 34, pp. 311–312", "Single-handed jib-rigged sloop bought in Veracruz for Burt’s Pearl Islands gold; wrecked in an early hurricane five days out.", [CITE.CH34], {
       mark: "card", box: [1192, 370, 142, 62], shape: "round", tint: "red",
-      title: "8 · Solo sloop", text: "Veracruz into storm",
+      title: "8 · Solo sloop", text: "Veracruz into storm", lens: ["ships", "ignacio"],
     }),
 
     // Ship succession links (clean non-crossing sequence)
-    { mark: "link", from: "sh-charita", to: "sh-new-ark", bend: "elbow", arrow: "end", tint: "teal", weight: 1.4 },
-    { mark: "link", from: "sh-new-ark", to: "sh-windward", bend: "straight", arrow: "end", tint: "green", weight: 1.4 },
-    { mark: "link", from: "sh-windward", to: "sh-magdelena", bend: "straight", arrow: "end", tint: "gold", line: "dashed", weight: 1.4 },
-    { mark: "link", from: "sh-magdelena", to: "sh-rosa", bend: "straight", arrow: "end", tint: "orange", weight: 1.3 },
-    { mark: "link", from: "sh-magdelena", to: "sh-castillo", bend: "straight", arrow: "end", tint: "red", weight: 1.5 },
-    { mark: "link", from: "sh-castillo", to: "sh-sabina", bend: "straight", arrow: "end", tint: "violet", weight: 1.5 },
-    { mark: "link", from: "sh-sabina", to: "sh-bretagne", bend: "straight", arrow: "end", tint: "ink", line: "dashed", weight: 1.3 },
-    { mark: "link", from: "sh-sabina", to: "sh-sloop", bend: "straight", arrow: "end", tint: "red", line: "dashed", weight: 1.5 },
+    { mark: "link", from: "sh-charita", to: "sh-new-ark", bend: "elbow", arrow: "end", tint: "teal", weight: 1.4, lens: ["ships"] },
+    { mark: "link", from: "sh-new-ark", to: "sh-windward", bend: "straight", arrow: "end", tint: "green", weight: 1.4, lens: ["ships"] },
+    { mark: "link", from: "sh-windward", to: "sh-magdelena", bend: "straight", arrow: "end", tint: "gold", line: "dashed", weight: 1.4, lens: ["ships"] },
+    { mark: "link", from: "sh-magdelena", to: "sh-rosa", bend: "straight", arrow: "end", tint: "orange", weight: 1.3, lens: ["ships", "vaults"] },
+    { mark: "link", from: "sh-magdelena", to: "sh-castillo", bend: "straight", arrow: "end", tint: "red", weight: 1.5, lens: ["ships", "vaults"] },
+    { mark: "link", from: "sh-castillo", to: "sh-sabina", bend: "straight", arrow: "end", tint: "violet", weight: 1.5, lens: ["ships"] },
+    { mark: "link", from: "sh-sabina", to: "sh-bretagne", bend: "straight", arrow: "end", tint: "ink", line: "dashed", weight: 1.3, lens: ["ships"] },
+    { mark: "link", from: "sh-sabina", to: "sh-sloop", bend: "straight", arrow: "end", tint: "red", line: "dashed", weight: 1.5, lens: ["ships", "ignacio"] },
 
     // --- LAYER 4: Three Axis-Aligned Structural Seam Columns (ZERO crossings!) ---
     // Column 1 (Left, Ch. 1–13): Summers glitch, “Rital”/Valentin anachronism, and Preface/Ch. 13 Michet confession hinge
     claim("seam-summers", "Ch. 1, p. 18", "Father Chris interrupts his own boyhood recollection to admit his father never returned for the promised eight-week summers—first warning of memory’s gaps.", [CITE.CH01], {
       mark: "card", box: [74, 598, 224, 66], shape: "page", tint: "blue",
-      title: "Summers glitch (Ch. 1)", text: "Boyhood memory corrects itself",
+      title: "Summers glitch (Ch. 1)", text: "Boyhood memory corrects itself", lens: ["frame", "ignacio"],
     }),
     claim("seam-michet", "Preface, pp. 13–16; Ch. 13, pp. 129–132", "The unnamed handspike murder confessed in Saint Teresa’s rectory proves to be insolent Michet’s killing aboard Rosa halfway through the book.", [CITE.PREFACE, CITE.CH13], {
       mark: "card", box: [314, 598, 260, 66], shape: "page", tint: "orange",
-      title: "Confession hinge (Pref., Ch. 13)", text: "Handspike murder opens the book",
+      title: "Confession hinge (Pref., Ch. 13)", text: "Handspike murder opens the book", lens: ["frame", "vaults"],
     }),
     claim("seam-rital", "Ch. 13, p. 130; Ch. 21, p. 205", "Azuka calls Chris “rital” (20th-c. French slang from Lesage); eight chapters later Valentin and Francine are found shot dead after Lesage’s bounty.", [CITE.CH13, CITE.CH21], {
       mark: "card", box: [314, 678, 260, 66], shape: "page", tint: "teal",
-      title: "“Rital” & cave (Ch. 13, 21)", text: "Modern French slang · Valentin shot",
+      title: "“Rital” & cave (Ch. 13, 21)", text: "Modern French slang · Valentin shot", lens: ["vaults"],
     }),
 
     // Column 2 (Center, Ch. 15–23): Twin Vaults of Castillo Blanco directly below 6 · Castillo Blanco!
-    { mark: "rule", points: [[596, 671], [888, 671]], tint: "red", line: "dashed", weight: 1.2 },
+    { mark: "rule", points: [[596, 671], [888, 671]], tint: "red", line: "dashed", weight: 1.2, lens: ["vaults"] },
     claim("seam-pantry", "Ch. 17–18, pp. 166–176", "A fake pistol-test flushes real Estrellita from Don José’s stern pantry; touching her soft hands reveals Novia is Señora Sabina Guzman.", [CITE.CH17, CITE.CH18], {
       mark: "card", box: [604, 598, 276, 66], shape: "page", tint: "rose",
-      title: "Upper pantry vault (Ch. 17–18)", text: "Real Estrellita · breaks Novia’s mask",
+      title: "Upper pantry vault (Ch. 17–18)", text: "Real Estrellita · breaks Novia’s mask", lens: ["vaults"],
     }),
     claim("seam-keel", "Ch. 20–23, pp. 191–222", "Concealed near Castillo Blanco’s keel, stowaway Jaime Guzman strangles Ben Benson and Don José before burning silently on deck, widowing Sabina.", [CITE.CH20, CITE.CH23], {
       mark: "card", box: [604, 678, 276, 66], shape: "page", tint: "red",
-      title: "Lower keel vault (Ch. 20–23)", text: "Stowaway Jaime · solves “curse”",
+      title: "Lower keel vault (Ch. 20–23)", text: "Stowaway Jaime · solves “curse”", lens: ["vaults"],
     }),
 
     // Column 3 (Right, Ch. 27–34): “Capt. Cos” garble directly below Ch. 27, Face/Chicken proof & Open return directly below 8 · Solo sloop!
     claim("seam-cos", "Ch. 27, p. 256; Ch. 34, p. 311", "A modern website recalls “Capt. Cos or Kruss” sailing solo from Havana with a wife-lieutenant, distorting Chris’s actual solo departure from Veracruz.", [CITE.CH27, CITE.CH34], {
       mark: "card", box: [908, 598, 232, 66], shape: "page", tint: "gold",
-      title: "“Capt. Cos” garble (Ch. 27)", text: "Web Havana · text Veracruz",
+      title: "“Capt. Cos” garble (Ch. 27)", text: "Web Havana · text Veracruz", lens: ["frame", "ignacio"],
     }),
     claim("seam-ignacio", "Ch. 1, 24, 34, pp. 21, 224, 310–311", "Beat-up face, watch, height, stolen Havana chicken, and Sabina’s gaze prove Brother Ignacio is already older Chris stepping in for Veracruz.", [CITE.CH01, CITE.CH24, CITE.CH34], {
       mark: "card", box: [908, 678, 232, 66], shape: "page", tint: "teal",
-      title: "Face & chicken (Ch. 1, 34)", text: "Brother Ignacio is older Chris",
+      title: "Face & chicken (Ch. 1, 34)", text: "Brother Ignacio is older Chris", lens: ["ignacio"],
     }),
     claim("seam-open", "Ch. 33–34, pp. 303, 312", "Written in future tense aboard the Miami flight, Father Chris’s return to Havana and recovery of Burt’s Pearl Islands hoard remain outside the final page.", [CITE.CH33, CITE.CH34], {
       mark: "card", box: [1156, 598, 178, 146], shape: "round", tint: "violet", line: "dashed",
-      title: "Open return (Ch. 34)", text: "Miami flight ends before Havana; Burt’s Pearl Islands hoard waits",
+      title: "Open return (Ch. 34)", text: "Miami flight ends before Havana; Burt’s Pearl Islands hoard waits", lens: ["frame", "ignacio"],
     }),
 
     // Clean straight vertical guide drops from Bands 1 & 2 into Band 3 — ZERO crossings!
-    { mark: "link", from: "sh-rosa", to: "seam-michet", bend: "elbow", via: [[558, 548], [444, 548]], arrow: "end", line: "dotted", tint: "orange", weight: 1.3 },
-    { mark: "link", from: "sh-castillo", to: "seam-pantry", bend: "straight", arrow: "end", line: "dotted", tint: "rose", weight: 1.3 },
-    { mark: "link", from: "fr-cos", to: "seam-cos", bend: "elbow", via: [[xCh("27"), 280], [1158, 280], [1158, 554], [1024, 554]], arrow: "end", line: "dotted", tint: "gold", weight: 1.2 },
-    { mark: "link", from: "sh-sloop", to: "seam-open", bend: "straight", arrow: "end", line: "dashed", tint: "violet", weight: 1.4 },
-    { mark: "link", from: "seam-ignacio", to: "seam-open", bend: "straight", arrow: "end", line: "dashed", tint: "teal", weight: 1.3 },
+    { mark: "link", from: "sh-rosa", to: "seam-michet", bend: "elbow", via: [[558, 548], [444, 548]], arrow: "end", line: "dotted", tint: "orange", weight: 1.3, lens: ["ships", "vaults"] },
+    { mark: "link", from: "sh-castillo", to: "seam-pantry", bend: "straight", arrow: "end", line: "dotted", tint: "rose", weight: 1.3, lens: ["ships", "vaults"] },
+    { mark: "link", from: "fr-cos", to: "seam-cos", bend: "elbow", via: [[xCh("27"), 280], [1158, 280], [1158, 554], [1024, 554]], arrow: "end", line: "dotted", tint: "gold", weight: 1.2, lens: ["frame", "ignacio"] },
+    { mark: "link", from: "sh-sloop", to: "seam-open", bend: "straight", arrow: "end", line: "dashed", tint: "violet", weight: 1.4, lens: ["ships", "ignacio"] },
+    { mark: "link", from: "seam-ignacio", to: "seam-open", bend: "straight", arrow: "end", line: "dashed", tint: "teal", weight: 1.3, lens: ["ignacio"] },
 
     // --- LAYER 4b: Compact Key (left) + 6-Clue Brother Ignacio Identity Checklist (right) ---
     {
@@ -2500,30 +2503,30 @@ function buildBoard() {
         { text: "Cut, ambush, or slip", line: "dashed", arrow: true, tint: "red" },
       ],
     },
-    { mark: "text", at: [530, 768], style: "heading", size: 11, anchor: "start", text: "Six clues tying Ignacio to older Chris", tint: "teal" },
+    { mark: "text", at: [530, 768], style: "heading", size: 11, anchor: "start", text: "Six clues tying Ignacio to older Chris", tint: "teal", lens: ["ignacio"] },
     claim("clue-watch", "Ch. 1, p. 19", "Wristwatches quietly vanish inside Our Lady of Bethlehem while Brother Ignacio tends pigs beside young Chris.", [CITE.CH01], {
       mark: "card", box: [530, 782, 126, 48], shape: "round", tint: "teal", size: 11,
-      title: "1 · Watch", text: "Ch. 1 drift",
+      title: "1 · Watch", text: "Ch. 1 drift", lens: ["ignacio"],
     }),
     claim("clue-height", "Ch. 3, p. 34; Ch. 24, p. 224", "Chris’s father had him genetically engineered for height; both Father Chris and Brother Ignacio stand noticeably tall and thin.", [CITE.CH03, CITE.CH24], {
       mark: "card", box: [664, 782, 126, 48], shape: "round", tint: "teal", size: 11,
-      title: "2 · Height", text: "Ch. 3, 24",
+      title: "2 · Height", text: "Ch. 3, 24", lens: ["ignacio"],
     }),
     claim("clue-face", "Ch. 24, p. 224; Ch. 34, p. 310", "Father Chris’s self-described “beat-up face” matches Veracruz’s tall, thin Brother Ignacio; Sabina sees the likeness instantly.", [CITE.CH24, CITE.CH34], {
       mark: "card", box: [798, 782, 128, 48], shape: "round", tint: "teal", size: 11,
-      title: "3 · Face", text: "Ch. 24, 34",
+      title: "3 · Face", text: "Ch. 24, 34", lens: ["ignacio"],
     }),
     claim("clue-chicken", "Ch. 1, p. 24; Ch. 34, p. 311", "Ignacio tells young Chris in Veracruz that Chris still owes him the spit-roasted Havana chicken Chris stole after leaving the abbey.", [CITE.CH01, CITE.CH34], {
       mark: "card", box: [934, 782, 128, 48], shape: "round", tint: "teal", size: 11,
-      title: "4 · Chicken", text: "Ch. 1, 34",
+      title: "4 · Chicken", text: "Ch. 1, 34", lens: ["ignacio"],
     }),
     claim("clue-father", "Ch. 34, p. 311", "Chris calls Brother Ignacio his “second father” and hires him to guard pregnant Sabina—unknowingly leaving his child to his older self.", [CITE.CH34], {
       mark: "card", box: [1070, 782, 128, 48], shape: "round", tint: "teal", size: 11,
-      title: "5 · Father", text: "Ch. 34",
+      title: "5 · Father", text: "Ch. 34", lens: ["ignacio"],
     }),
     claim("clue-goombah", "Ch. 34, p. 310", "Spotting Ignacio in Veracruz, Sicilian-American Chris greets him “Goombah!”—marking kinship before recognizing himself.", [CITE.CH34], {
       mark: "card", box: [1206, 782, 128, 48], shape: "round", tint: "teal", size: 11,
-      title: "6 · “Goombah”", text: "Ch. 34",
+      title: "6 · “Goombah”", text: "Ch. 34", lens: ["ignacio"],
     }),
 
     // --- LAYER 5: Proportional 115,170-Word Chapter Axis ---
@@ -2547,6 +2550,30 @@ function buildBoard() {
     note: curly("A structural diagram of Pirate Freedom plotted against exact chapter length across Preface and Chapters 1 to 34 (115,170 words, Tor Books 2007). The top band tracks Father Chris’s modern parish intrusions as Cuban politics shift; the center aligns his eight vessels with their narrative span; the bottom opens the book’s hidden seams—memory glitches, Michet’s handspike murder, “rital,” Castillo Blanco’s twin vaults, the Capt. Cos garble, and six clues tying Brother Ignacio to older Chris."),
     sources: src.list,
     spec,
+    dynamic: {
+      defaultMode: "all",
+      modes: [{ id: "all", label: "Full board" }],
+      lenses: [
+        { id: "all", label: "All bands & seams" },
+        { id: "frame", label: "Confessional frame (20xx)", note: "Father Chris’s parish intrusions from Saint Teresa’s through Holy Family and the Miami flight." },
+        { id: "ships", label: "Ship succession", note: "Eight vessels plus Lesage’s Bretagne aligned to exact chapter word spans." },
+        { id: "vaults", label: "Vaults, masks & “rital”", note: "Castillo Blanco’s twin vaults, Estrellita’s unmasking, Michet’s murder, and Azuka’s modern French slang." },
+        { id: "ignacio", label: "Ignacio & bootstrap clues", note: "Six textual clues linking Brother Ignacio to older Father Chris alongside the open return." },
+      ],
+      presets: [
+        { id: "all-seams", label: "All seams · Preface hinge", lens: "all", focusId: "fr-preface",
+          note: "Opens on Father Chris’s Preface handspike confession across the full 115,170-word chapter board." },
+        { id: "confessional-frame", label: "Confessional frame (20xx)", lens: "frame",
+          note: "Isolates Father Chris’s modern parish intrusions across Saint Teresa’s, Holy Family, Capt. Cos, and the Miami flight." },
+        { id: "ship-succession", label: "Ship succession (8 vessels)", lens: "ships",
+          note: "Traces Chris’s ships from Santa Charita and New Ark through Magdelena, Castillo Blanco, Santa Sabina, and the solo sloop." },
+        { id: "vault-masks", label: "Castillo Blanco vaults & masks", lens: "vaults",
+          note: "Spotlights Don José’s stern pantry, stowaway Jaime’s keel vault, Estrellita’s soft hands, Michet’s killing, and “rital.”" },
+        { id: "ignacio-clues", label: "Ignacio & six bootstrap clues", lens: "ignacio",
+          note: "Highlights watch, height, beat-up face, Havana chicken, “second father,” and “Goombah” beside the open return." },
+      ],
+      clickAction: "trace",
+    },
   };
 
   const places = {

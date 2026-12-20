@@ -1502,10 +1502,30 @@ function buildGenealogy() {
 
     N("kellanved", "Kellanved / Shadowthrone", "shadow-empire", [82, 712], "Wu · Emperor · Ammanas", "Deadhouse Landing, Ch. 7; GotM, Ch. 4", [2, 12, 15, 16, 17],
       "Dal Hon mage Wu who claims Malaz Island, founds the Empire, and ascends in 1154 BS as Shadowthrone.",
-      { kind: "god", major: true, generation: 0, eraOrder: 2, eraSpan: [1, 5], forms: [{ name: "Wu", kind: "alias", context: "Dal Hon mage in Li Heng" }, { name: "Emperor Kellanved", kind: "title", context: "Founder of the Malazan Empire" }, { name: "Shadowthrone (Ammanas)", kind: "transformation", context: "King of High House Shadow" }] }),
+      {
+        kind: "god", major: true, generation: 0, eraOrder: 2, eraSpan: [1, 5],
+        aliases: ["Wu", "Kellanved", "Shadowthrone", "Ammanas"],
+        routeNames: ["Wu", "Kellanved", "Shadowthrone", "Ammanas"],
+        forms: [
+          { name: "Wu", kind: "alias", context: "Dal Hon mage in Li Heng" },
+          { name: "Kellanved", kind: "name", context: "Founder and Emperor of the Malazan Empire" },
+          { name: "Shadowthrone", kind: "transformation", context: "King of High House Shadow" },
+          { name: "Ammanas", kind: "title", context: "Name used by gods and ascendants" },
+        ],
+      }),
     N("dancer", "Dancer / Cotillion", "shadow-empire", [232, 712], "Dorin Rav · The Rope", "Dancer’s Lament, Prelude; GotM, Ch. 11", [2, 12, 15, 16],
       "Talian assassin Dorin Rav who partners with Kellanved and ascends in 1154 BS as Cotillion, Patron of Assassins.",
-      { kind: "god", major: true, generation: 0, eraOrder: 2, eraSpan: [1, 5], forms: [{ name: "Dorin Rav", kind: "name", context: "Talian youth on the Seti Plains" }, { name: "Dancer", kind: "alias", context: "Master Assassin of Malaz" }, { name: "Cotillion (The Rope)", kind: "transformation", context: "Assassin of High House Shadow" }] }),
+      {
+        kind: "god", major: true, generation: 0, eraOrder: 2, eraSpan: [1, 5],
+        aliases: ["Dorin Rav", "Dancer", "Cotillion", "The Rope"],
+        routeNames: ["Dorin Rav", "Dancer", "Cotillion", "The Rope"],
+        forms: [
+          { name: "Dorin Rav", kind: "name", context: "Talian youth on the Seti Plains" },
+          { name: "Dancer", kind: "alias", context: "Master Assassin of Malaz" },
+          { name: "Cotillion", kind: "transformation", context: "Assassin of High House Shadow" },
+          { name: "The Rope", kind: "title", context: "Patron of Assassins" },
+        ],
+      }),
     N("felisin-younger", "Felisin Younger", "house-paran", [356, 712], "Va’Shaik (NLF)", "House of Chains, Ch. 7; NLF, Ch. 5 & 14", [5, 7, 19],
       "Orphan adopted by Sha’ik Reborn in Raraku who rises as goddess Va’Shaik in Hanar Ara and dies in G’danisban.",
       { generation: 2, eraOrder: 4, eraSpan: [3, 5], forms: [{ name: "Felisin Younger", kind: "name", context: "Adopted daughter of Felisin Paran" }, { name: "Va’Shaik", kind: "transformation", context: "Goddess of the Apocalyptic cult (NLF)" }] }),
@@ -2224,6 +2244,19 @@ function buildTimeline() {
     events,
     links,
     dynamic: {
+      defaultProjection: "story",
+      projections: ["story", "reading"],
+      timeUnit: "Burn’s Sleep",
+      playheadLabel: "Burn’s Sleep",
+      actors: [
+        { id: "kellanved", label: "Kellanved / Shadowthrone", color: "#286d8a", trackId: "quon-tali", kind: "character" },
+        { id: "dancer", label: "Dancer / Cotillion", color: "#156076", trackId: "quon-tali", kind: "character" },
+        { id: "laseen", label: "Surly / Empress Laseen", color: "#3a527a", trackId: "quon-tali", kind: "character" },
+        { id: "karsa", label: "Karsa Orlong", color: "#7c5331", trackId: "genabackis", kind: "character" },
+        { id: "rake", label: "Anomander Rake", color: "#2b7a57", trackId: "genabackis", kind: "character" },
+        { id: "rhulad", label: "Rhulad Sengar", color: "#6a3c85", trackId: "lether-kolanse", kind: "character" },
+        { id: "trull", label: "Trull Sengar", color: "#2e646c", trackId: "lether-kolanse", kind: "character" },
+      ],
       presets: [
         {
           id: "botf-core-10",

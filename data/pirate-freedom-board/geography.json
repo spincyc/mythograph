@@ -64,7 +64,8 @@
       "line": "solid",
       "label": "Modern confessional frame (20xx)",
       "size": 12.5,
-      "anchor": "start"
+      "anchor": "start",
+      "lens": ["frame", "ignacio"]
     },
     {
       "id": "band-ships",
@@ -77,7 +78,8 @@
       "line": "solid",
       "label": "Successive ships, masks, and captures",
       "size": 12.5,
-      "anchor": "start"
+      "anchor": "start",
+      "lens": ["ships", "vaults"]
     },
     {
       "id": "band-seams",
@@ -90,17 +92,26 @@
       "line": "dashed",
       "label": "Structural seams & bootstrap clues",
       "size": 12.5,
-      "anchor": "start"
+      "anchor": "start",
+      "lens": ["vaults", "ignacio"]
     },
-    { "mark": "rule", "points": [[88,238], [1317.2,238]], "tint": "blue", "weight": 2 },
-    { "mark": "rule", "points": [[812.2,202], [812.2,278]], "tint": "blue", "line": "dashed", "weight": 1 },
+    { "mark": "rule", "points": [[88,238], [1317.2,238]], "tint": "blue", "weight": 2, "lens": ["frame"] },
+    {
+      "mark": "rule",
+      "points": [[812.2,202], [812.2,278]],
+      "tint": "blue",
+      "line": "dashed",
+      "weight": 1,
+      "lens": ["frame"]
+    },
     {
       "mark": "text",
       "at": [520, 196],
       "style": "caption",
       "size": 11,
       "text": "Saint Teresa’s (Ch. 1–20)",
-      "tint": "blue"
+      "tint": "blue",
+      "lens": ["frame"]
     },
     {
       "mark": "text",
@@ -108,7 +119,8 @@
       "style": "caption",
       "size": 11,
       "text": "Holy Family (Ch. 20–34)",
-      "tint": "blue"
+      "tint": "blue",
+      "lens": ["frame"]
     },
     {
       "id": "fr-preface",
@@ -122,7 +134,8 @@
       "tint": "red",
       "label": "Pref · Handspike",
       "side": "below",
-      "size": 11
+      "size": 11,
+      "lens": ["frame", "vaults"]
     },
     {
       "id": "fr-monastery",
@@ -136,7 +149,8 @@
       "tint": "red",
       "label": "Ch. 1 · Gate & summers",
       "side": "above",
-      "size": 11
+      "size": 11,
+      "lens": ["frame", "ignacio"]
     },
     {
       "id": "fr-logbook",
@@ -150,7 +164,8 @@
       "tint": "blue",
       "label": "Ch. 6 · 16xx",
       "side": "below",
-      "size": 11
+      "size": 11,
+      "lens": ["frame", "ships"]
     },
     {
       "id": "fr-rital",
@@ -164,7 +179,8 @@
       "tint": "red",
       "label": "Ch. 13 · “Rital”",
       "side": "above",
-      "size": 11
+      "size": 11,
+      "lens": ["frame", "vaults"]
     },
     {
       "id": "fr-scully",
@@ -178,7 +194,8 @@
       "tint": "blue",
       "label": "Ch. 14 · Scully",
       "side": "below",
-      "size": 11
+      "size": 11,
+      "lens": ["frame"]
     },
     {
       "id": "fr-holy",
@@ -192,7 +209,8 @@
       "tint": "blue",
       "label": "Ch. 20 · Holy Family",
       "side": "above",
-      "size": 11
+      "size": 11,
+      "lens": ["frame"]
     },
     {
       "id": "fr-valentin",
@@ -206,7 +224,8 @@
       "tint": "red",
       "label": "Ch. 21 · Cave",
       "side": "below",
-      "size": 11
+      "size": 11,
+      "lens": ["frame", "vaults"]
     },
     {
       "id": "fr-monorail",
@@ -220,7 +239,8 @@
       "tint": "red",
       "label": "Ch. 24 · Monorail",
       "side": "below",
-      "size": 11
+      "size": 11,
+      "lens": ["frame", "ignacio"]
     },
     {
       "id": "fr-cos",
@@ -234,7 +254,8 @@
       "tint": "red",
       "label": "Ch. 27 · Capt. Cos",
       "side": "above",
-      "size": 11
+      "size": 11,
+      "lens": ["frame", "ignacio"]
     },
     {
       "id": "fr-xmas",
@@ -248,7 +269,8 @@
       "tint": "blue",
       "label": "Ch. 30 · Mass",
       "side": "below",
-      "size": 11
+      "size": 11,
+      "lens": ["frame"]
     },
     {
       "id": "fr-plane",
@@ -262,13 +284,14 @@
       "tint": "red",
       "label": "Ch. 34 · Plane",
       "side": "above",
-      "size": 11
+      "size": 11,
+      "lens": ["frame", "ignacio"]
     },
-    { "mark": "shape", "object": "ship", "at": [148, 354], "scale": 0.72 },
-    { "mark": "shape", "object": "ship", "at": [534, 354], "scale": 0.8 },
-    { "mark": "shape", "object": "ship", "at": [754, 354], "scale": 0.86 },
-    { "mark": "shape", "object": "ship", "at": [1016, 354], "scale": 0.86 },
-    { "mark": "shape", "object": "ship", "at": [1264, 354], "scale": 0.62 },
+    { "mark": "shape", "object": "ship", "at": [148, 354], "scale": 0.72, "lens": ["ships"] },
+    { "mark": "shape", "object": "ship", "at": [534, 354], "scale": 0.8, "lens": ["ships", "vaults"] },
+    { "mark": "shape", "object": "ship", "at": [754, 354], "scale": 0.86, "lens": ["ships", "vaults"] },
+    { "mark": "shape", "object": "ship", "at": [1016, 354], "scale": 0.86, "lens": ["ships"] },
+    { "mark": "shape", "object": "ship", "at": [1264, 354], "scale": 0.62, "lens": ["ships", "ignacio"] },
     {
       "id": "sh-charita",
       "locator": "Ch. 2–5, pp. 26–58",
@@ -279,7 +302,8 @@
       "shape": "box",
       "tint": "teal",
       "title": "1 · Santa Charita",
-      "text": "Foremast to Burt’s Weald"
+      "text": "Foremast to Burt’s Weald",
+      "lens": ["ships"]
     },
     {
       "id": "sh-new-ark",
@@ -291,7 +315,8 @@
       "shape": "box",
       "tint": "green",
       "title": "2 · New Ark",
-      "text": "Prize capt. · 16xx log"
+      "text": "Prize capt. · 16xx log",
+      "lens": ["ships"]
     },
     {
       "id": "sh-windward",
@@ -303,7 +328,8 @@
       "shape": "box",
       "tint": "green",
       "title": "3 · Windward",
-      "text": "Invents jib · marooned"
+      "text": "Invents jib · marooned",
+      "lens": ["ships"]
     },
     {
       "id": "sh-magdelena",
@@ -315,7 +341,8 @@
       "shape": "box",
       "tint": "gold",
       "title": "4 · Magdelena",
-      "text": "Cut out · Novia aboard"
+      "text": "Cut out · Novia aboard",
+      "lens": ["ships", "vaults"]
     },
     {
       "id": "sh-rosa",
@@ -327,7 +354,8 @@
       "shape": "box",
       "tint": "orange",
       "title": "5 · Rosa",
-      "text": "First prize · Michet dies"
+      "text": "First prize · Michet dies",
+      "lens": ["ships", "vaults"]
     },
     {
       "id": "sh-castillo",
@@ -339,7 +367,8 @@
       "shape": "box",
       "tint": "red",
       "title": "6 · Castillo Blanco",
-      "text": "Twin vaults · burned"
+      "text": "Twin vaults · burned",
+      "lens": ["ships", "vaults"]
     },
     {
       "id": "sh-sabina",
@@ -351,7 +380,8 @@
       "shape": "box",
       "tint": "violet",
       "title": "7 · Santa Sabina",
-      "text": "Portobello · Magellan · sunk"
+      "text": "Portobello · Magellan · sunk",
+      "lens": ["ships"]
     },
     {
       "id": "sh-bretagne",
@@ -364,7 +394,8 @@
       "tint": "ink",
       "line": "dashed",
       "title": "Lesage’s Bretagne",
-      "text": "Ambush at Rio Hato"
+      "text": "Ambush at Rio Hato",
+      "lens": ["ships", "vaults"]
     },
     {
       "id": "sh-sloop",
@@ -376,7 +407,8 @@
       "shape": "round",
       "tint": "red",
       "title": "8 · Solo sloop",
-      "text": "Veracruz into storm"
+      "text": "Veracruz into storm",
+      "lens": ["ships", "ignacio"]
     },
     {
       "mark": "link",
@@ -385,7 +417,8 @@
       "bend": "elbow",
       "arrow": "end",
       "tint": "teal",
-      "weight": 1.4
+      "weight": 1.4,
+      "lens": ["ships"]
     },
     {
       "mark": "link",
@@ -394,7 +427,8 @@
       "bend": "straight",
       "arrow": "end",
       "tint": "green",
-      "weight": 1.4
+      "weight": 1.4,
+      "lens": ["ships"]
     },
     {
       "mark": "link",
@@ -404,7 +438,8 @@
       "arrow": "end",
       "tint": "gold",
       "line": "dashed",
-      "weight": 1.4
+      "weight": 1.4,
+      "lens": ["ships"]
     },
     {
       "mark": "link",
@@ -413,7 +448,8 @@
       "bend": "straight",
       "arrow": "end",
       "tint": "orange",
-      "weight": 1.3
+      "weight": 1.3,
+      "lens": ["ships", "vaults"]
     },
     {
       "mark": "link",
@@ -422,7 +458,8 @@
       "bend": "straight",
       "arrow": "end",
       "tint": "red",
-      "weight": 1.5
+      "weight": 1.5,
+      "lens": ["ships", "vaults"]
     },
     {
       "mark": "link",
@@ -431,7 +468,8 @@
       "bend": "straight",
       "arrow": "end",
       "tint": "violet",
-      "weight": 1.5
+      "weight": 1.5,
+      "lens": ["ships"]
     },
     {
       "mark": "link",
@@ -441,7 +479,8 @@
       "arrow": "end",
       "tint": "ink",
       "line": "dashed",
-      "weight": 1.3
+      "weight": 1.3,
+      "lens": ["ships"]
     },
     {
       "mark": "link",
@@ -451,7 +490,8 @@
       "arrow": "end",
       "tint": "red",
       "line": "dashed",
-      "weight": 1.5
+      "weight": 1.5,
+      "lens": ["ships", "ignacio"]
     },
     {
       "id": "seam-summers",
@@ -463,7 +503,8 @@
       "shape": "page",
       "tint": "blue",
       "title": "Summers glitch (Ch. 1)",
-      "text": "Boyhood memory corrects itself"
+      "text": "Boyhood memory corrects itself",
+      "lens": ["frame", "ignacio"]
     },
     {
       "id": "seam-michet",
@@ -475,7 +516,8 @@
       "shape": "page",
       "tint": "orange",
       "title": "Confession hinge (Pref., Ch. 13)",
-      "text": "Handspike murder opens the book"
+      "text": "Handspike murder opens the book",
+      "lens": ["frame", "vaults"]
     },
     {
       "id": "seam-rital",
@@ -487,9 +529,17 @@
       "shape": "page",
       "tint": "teal",
       "title": "“Rital” & cave (Ch. 13, 21)",
-      "text": "Modern French slang · Valentin shot"
+      "text": "Modern French slang · Valentin shot",
+      "lens": ["vaults"]
     },
-    { "mark": "rule", "points": [[596,671], [888,671]], "tint": "red", "line": "dashed", "weight": 1.2 },
+    {
+      "mark": "rule",
+      "points": [[596,671], [888,671]],
+      "tint": "red",
+      "line": "dashed",
+      "weight": 1.2,
+      "lens": ["vaults"]
+    },
     {
       "id": "seam-pantry",
       "locator": "Ch. 17–18, pp. 166–176",
@@ -500,7 +550,8 @@
       "shape": "page",
       "tint": "rose",
       "title": "Upper pantry vault (Ch. 17–18)",
-      "text": "Real Estrellita · breaks Novia’s mask"
+      "text": "Real Estrellita · breaks Novia’s mask",
+      "lens": ["vaults"]
     },
     {
       "id": "seam-keel",
@@ -512,7 +563,8 @@
       "shape": "page",
       "tint": "red",
       "title": "Lower keel vault (Ch. 20–23)",
-      "text": "Stowaway Jaime · solves “curse”"
+      "text": "Stowaway Jaime · solves “curse”",
+      "lens": ["vaults"]
     },
     {
       "id": "seam-cos",
@@ -524,7 +576,8 @@
       "shape": "page",
       "tint": "gold",
       "title": "“Capt. Cos” garble (Ch. 27)",
-      "text": "Web Havana · text Veracruz"
+      "text": "Web Havana · text Veracruz",
+      "lens": ["frame", "ignacio"]
     },
     {
       "id": "seam-ignacio",
@@ -536,7 +589,8 @@
       "shape": "page",
       "tint": "teal",
       "title": "Face & chicken (Ch. 1, 34)",
-      "text": "Brother Ignacio is older Chris"
+      "text": "Brother Ignacio is older Chris",
+      "lens": ["ignacio"]
     },
     {
       "id": "seam-open",
@@ -549,7 +603,8 @@
       "tint": "violet",
       "line": "dashed",
       "title": "Open return (Ch. 34)",
-      "text": "Miami flight ends before Havana; Burt’s Pearl Islands hoard waits"
+      "text": "Miami flight ends before Havana; Burt’s Pearl Islands hoard waits",
+      "lens": ["frame", "ignacio"]
     },
     {
       "mark": "link",
@@ -560,7 +615,8 @@
       "arrow": "end",
       "line": "dotted",
       "tint": "orange",
-      "weight": 1.3
+      "weight": 1.3,
+      "lens": ["ships", "vaults"]
     },
     {
       "mark": "link",
@@ -570,7 +626,8 @@
       "arrow": "end",
       "line": "dotted",
       "tint": "rose",
-      "weight": 1.3
+      "weight": 1.3,
+      "lens": ["ships", "vaults"]
     },
     {
       "mark": "link",
@@ -581,7 +638,8 @@
       "arrow": "end",
       "line": "dotted",
       "tint": "gold",
-      "weight": 1.2
+      "weight": 1.2,
+      "lens": ["frame", "ignacio"]
     },
     {
       "mark": "link",
@@ -591,7 +649,8 @@
       "arrow": "end",
       "line": "dashed",
       "tint": "violet",
-      "weight": 1.4
+      "weight": 1.4,
+      "lens": ["ships", "ignacio"]
     },
     {
       "mark": "link",
@@ -601,7 +660,8 @@
       "arrow": "end",
       "line": "dashed",
       "tint": "teal",
-      "weight": 1.3
+      "weight": 1.3,
+      "lens": ["ignacio"]
     },
     {
       "mark": "key",
@@ -623,7 +683,8 @@
       "size": 11,
       "anchor": "start",
       "text": "Six clues tying Ignacio to older Chris",
-      "tint": "teal"
+      "tint": "teal",
+      "lens": ["ignacio"]
     },
     {
       "id": "clue-watch",
@@ -636,7 +697,8 @@
       "tint": "teal",
       "size": 11,
       "title": "1 · Watch",
-      "text": "Ch. 1 drift"
+      "text": "Ch. 1 drift",
+      "lens": ["ignacio"]
     },
     {
       "id": "clue-height",
@@ -649,7 +711,8 @@
       "tint": "teal",
       "size": 11,
       "title": "2 · Height",
-      "text": "Ch. 3, 24"
+      "text": "Ch. 3, 24",
+      "lens": ["ignacio"]
     },
     {
       "id": "clue-face",
@@ -662,7 +725,8 @@
       "tint": "teal",
       "size": 11,
       "title": "3 · Face",
-      "text": "Ch. 24, 34"
+      "text": "Ch. 24, 34",
+      "lens": ["ignacio"]
     },
     {
       "id": "clue-chicken",
@@ -675,7 +739,8 @@
       "tint": "teal",
       "size": 11,
       "title": "4 · Chicken",
-      "text": "Ch. 1, 34"
+      "text": "Ch. 1, 34",
+      "lens": ["ignacio"]
     },
     {
       "id": "clue-father",
@@ -688,7 +753,8 @@
       "tint": "teal",
       "size": 11,
       "title": "5 · Father",
-      "text": "Ch. 34"
+      "text": "Ch. 34",
+      "lens": ["ignacio"]
     },
     {
       "id": "clue-goombah",
@@ -701,7 +767,8 @@
       "tint": "teal",
       "size": 11,
       "title": "6 · “Goombah”",
-      "text": "Ch. 34"
+      "text": "Ch. 34",
+      "lens": ["ignacio"]
     },
     {
       "mark": "axis",
@@ -731,5 +798,68 @@
       "label": "Chapters by length (115,170 words)",
       "size": 11
     }
-  ]
+  ],
+  "dynamic": {
+    "defaultMode": "all",
+    "modes": [
+      { "id": "all", "label": "Full board" }
+    ],
+    "lenses": [
+      { "id": "all", "label": "All bands & seams" },
+      {
+        "id": "frame",
+        "label": "Confessional frame (20xx)",
+        "note": "Father Chris’s parish intrusions from Saint Teresa’s through Holy Family and the Miami flight."
+      },
+      {
+        "id": "ships",
+        "label": "Ship succession",
+        "note": "Eight vessels plus Lesage’s Bretagne aligned to exact chapter word spans."
+      },
+      {
+        "id": "vaults",
+        "label": "Vaults, masks & “rital”",
+        "note": "Castillo Blanco’s twin vaults, Estrellita’s unmasking, Michet’s murder, and Azuka’s modern French slang."
+      },
+      {
+        "id": "ignacio",
+        "label": "Ignacio & bootstrap clues",
+        "note": "Six textual clues linking Brother Ignacio to older Father Chris alongside the open return."
+      }
+    ],
+    "presets": [
+      {
+        "id": "all-seams",
+        "label": "All seams · Preface hinge",
+        "lens": "all",
+        "focusId": "fr-preface",
+        "note": "Opens on Father Chris’s Preface handspike confession across the full 115,170-word chapter board."
+      },
+      {
+        "id": "confessional-frame",
+        "label": "Confessional frame (20xx)",
+        "lens": "frame",
+        "note": "Isolates Father Chris’s modern parish intrusions across Saint Teresa’s, Holy Family, Capt. Cos, and the Miami flight."
+      },
+      {
+        "id": "ship-succession",
+        "label": "Ship succession (8 vessels)",
+        "lens": "ships",
+        "note": "Traces Chris’s ships from Santa Charita and New Ark through Magdelena, Castillo Blanco, Santa Sabina, and the solo sloop."
+      },
+      {
+        "id": "vault-masks",
+        "label": "Castillo Blanco vaults & masks",
+        "lens": "vaults",
+        "note": "Spotlights Don José’s stern pantry, stowaway Jaime’s keel vault, Estrellita’s soft hands, Michet’s killing, and “rital.”"
+      },
+      {
+        "id": "ignacio-clues",
+        "label": "Ignacio & six bootstrap clues",
+        "lens": "ignacio",
+        "note": "Highlights watch, height, beat-up face, Havana chicken, “second father,” and “Goombah” beside the open return."
+      }
+    ],
+    "clickAction": "trace"
+  }
 }

@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { plate } = require("../atlas/cartography");
+const AtlasGenealogy = require("../atlas/render/genealogy");
+const AtlasDiagram = require("../atlas/render/diagram");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
@@ -175,6 +177,22 @@ test("wizard-knight-genealogy is planar with ~50 pure people, 100% epithets, 0 o
   assert.deepEqual(geo.nodes.filter((n) => !connected.has(n.id)).map((n) => n.id), [], "0 zoom-1 orphans");
   const findings = review(worldOf("wizard-knight-genealogy"));
   assert.equal(findings.filter((f) => /Crossing|orphan|Hidden/.test(f.kind)).length, 0);
+
+  // Dynamic eras, panels, cones & presets matching dynamic-visual-forms.test.js
+  assert.ok(geo.dynamic && Array.isArray(geo.dynamic.eras) && geo.dynamic.eras.length >= 3);
+  assert.ok(Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 4);
+  assert.equal(AtlasGenealogy.dynamicViewKey(geo, null), "");
+  const controls = AtlasGenealogy.describeControls(geo);
+  assert.ok(controls.panels.length >= 2 && controls.eras.length >= 3 && controls.presets.length >= 4);
+  const wGen = worldOf("wizard-knight-genealogy");
+  for (const preset of geo.dynamic.presets) {
+    const geom = AtlasGenealogy.prepare(geo, preset);
+    assert.ok(geom.nodes.length > 0, `preset ${preset.id} renders >0 nodes`);
+    if (preset.mode === "cone") assert.ok(geom.axisRuler, `cone ${preset.id} exposes axisRuler`);
+    if (preset.mode === "era") assert.ok(geom.eraRail, `era ${preset.id} exposes eraRail`);
+    const svg = AtlasGenealogy.render(wGen.styles.parchment, geo, geom, { dynamicView: preset });
+    assert.ok(svg && !svg.includes("NaN") && !svg.includes("undefined"), `preset ${preset.id} SVG clean`);
+  }
 });
 
 test("wizard-knight-timeline fixes all five canonical hallucinations, preserves wk-letter, and calibrates 5 funnels + Mimir loop", () => {
@@ -216,6 +234,22 @@ test("wizard-knight-oaths promotes the Eterne & Oaths board with >50 marks, >=24
   assert.ok(hasLink("oath-parka", "able-hub") && !hasLink("oath-parka", "campfire-break"), "Parka/Thiazi boons no longer mis-wired to campfire breach");
   assert.ok(books.flatMap((b) => b.routes).length >= 4);
   assert.ok(books.flatMap((b) => b.routes).every((r) => (r.visits?.length || 0) === r.stops.length));
+
+  // Dynamic lenses & presets matching dynamic-visual-forms.test.js
+  assert.ok(geography.dynamic && Array.isArray(geography.dynamic.lenses) && geography.dynamic.lenses.length >= 4);
+  assert.ok(Array.isArray(geography.dynamic.presets) && geography.dynamic.presets.length >= 4);
+  assert.equal(AtlasDiagram.dynamicViewKey(geography, null), "");
+  assert.equal(AtlasDiagram.dynamicViewKey(geography, { playhead: { norm: 0.5 } }), "");
+  const controls = AtlasDiagram.describeControls(geography);
+  assert.ok(controls.presets.length >= 4 && !JSON.stringify(controls).includes('"undefined"'));
+  const wOaths = worldOf("wizard-knight-oaths");
+  for (const preset of geography.dynamic.presets) {
+    const geom = AtlasDiagram.prepare(geography, preset);
+    const scene = AtlasDiagram.buildScene(wOaths.styles.parchment, geography, geom, wOaths, { dynamicView: preset });
+    assert.equal(scene.meta.dynamicActive, true, `preset ${preset.id} activates dynamic scene`);
+    const p = plate({ ...wOaths, assets: { font: "", grain: "" } }, "parchment", { dynamicView: preset });
+    assert.ok(p.ground && !p.ground.includes("NaN") && !p.ground.includes("undefined"), `preset ${preset.id} SVG clean`);
+  }
 });
 
 test("all five Wizard Knight sheets pass review.js (0/0) and depth.js floors (1.000, 0 weak)", () => {

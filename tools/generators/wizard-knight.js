@@ -1236,11 +1236,11 @@ function buildGenealogy() {
 
   // Row 0 — Primordial Powers & Founders (6)
   person("ymir", 0, "Ymir", "Frost Giant", {
-    house: "jotun", kind: "god",
+    house: "jotun", kind: "god", eraOrder: 1,
     ...cite([8], "The Wizard, Ch. 4", "Primordial giant of Skai whose body became Mythgarthr; his surviving remnant Bergelmir endures."),
   });
   person("valfather", 0, "The Valfather", "King of Skai", {
-    house: "skai", kind: "god", major: true,
+    house: "skai", kind: "god", major: true, eraOrder: 1,
     forms: [
       { name: "Wanderer", kind: "disguise", context: "Mortal traveler guise in Mythgarthr", refs: [8, 14] },
       { name: "Hern the Hunter", kind: "title", context: "Master of the black hound Gylf", refs: [2, 8] },
@@ -1248,108 +1248,108 @@ function buildGenealogy() {
     ...cite([8, 14], "The Wizard, Ch. 4–5, 40", "Ruler of Skai who binds Able to an oath of restraint and descends to the campfire when Able heals his friends."),
   });
   person("frigg", 0, "Queen Frigg", "Queen of Skai", {
-    house: "skai", kind: "god",
+    house: "skai", kind: "god", eraOrder: 1,
     ...cite([8], "The Wizard, Ch. 4", "Consort of the Valfather in Castle Skai; mother of Thunor, the Lady of Folkvanger, and Lothur."),
   });
   person("pholsung", 0, "King Pholsung", "Royal Ancestor", {
-    house: "celidon",
+    house: "celidon", eraOrder: 1,
     ...cite([4, 11], "The Knight, Ch. 48", "Ancient king of Celidon, grandfather of both Baron Beel and King Arnthor."),
   });
   person("weland", 0, "King Weland", "Smith of Eterne", {
-    house: "aelf",
+    house: "aelf", eraOrder: 1,
     ...cite([1], "The Knight, Ch. 9, 37", "Mortal smith who became King of the Fire Aelf and forged six broken blades before hammering Eterne."),
   });
   person("kulili", 0, "Kulili", "Mother of Aelf", {
-    house: "aelf", kind: "composite",
+    house: "aelf", kind: "composite", eraOrder: 1,
     ...cite([3], "The Knight, Ch. 24–27", "Collective sea-dwelling mother who shaped Moss, Fire, Sea, Earth, and Ice Aelf from spirits and earth."),
   });
 
   // Row 1 — Overcyns, Dragon Parents, Fire Aelf & Mortal Parents (13)
   person("bergelmir", 1, "Bergelmir", "Ymir’s Remnant", {
-    house: "jotun",
+    house: "jotun", eraOrder: 1,
     ...cite([8], "The Wizard, Ch. 4 & Glossary", "Surviving part of slain Ymir from whom the royal Angrborn line of King Gilling descends."),
   });
   person("gylf", 1, "Gylf", "Hern’s Hound", {
-    house: "skai", kind: "animal",
+    house: "skai", kind: "animal", eraOrder: 2,
     ...cite([2, 12], "The Knight, Ch. 11; The Wizard, Ch. 36", "Great black hound of Hern the Hunter who joins Able in Celidon and grows bull-tall in the storm at Redhall."),
   });
   person("lothur", 1, "Lothur", "Trickster", {
-    house: "skai", kind: "god",
+    house: "skai", kind: "god", eraOrder: 1,
     forms: [{ name: "Giver of Three Wishes", kind: "alias", context: "Tempts Able to break his oath", refs: [12] }],
     ...cite([8, 12], "The Wizard, Ch. 4, 37", "Youngest son of Skai who fathered the Angrborn with Angr and tempts Able with three wishes before Greenflood."),
   });
   person("angr", 1, "Angr", "Angrborn Mother", {
-    house: "jotun", kind: "god",
+    house: "jotun", kind: "god", eraOrder: 1,
     ...cite([8], "The Wizard, Ch. 4 & Glossary", "Giantess mother of the Angrborn, banished with her children from Skai to cold Jotunland."),
   });
   person("beel", 1, "Baron Beel", "Royal Kin", {
-    house: "celidon",
+    house: "celidon", eraOrder: 2,
     ...cite([4], "The Knight, Ch. 48", "Grandson of King Pholsung, first cousin to Arnthor, envoy to Utgard, and father of Queen Idnn."),
   });
   person("uthor", 1, "King Uthor", "Celidon King", {
-    house: "celidon",
+    house: "celidon", eraOrder: 1,
     ...cite([10, 11], "The Wizard, Ch. 32–34", "Son of King Pholsung who fathered Setr, Morcaine, and Arnthor with a water dragon of Muspel."),
   });
   person("margygr", 1, "Water Dragon", "Margygr", {
-    house: "muspel", kind: "animal",
+    house: "muspel", kind: "animal", eraOrder: 1,
     ...cite([10, 11], "The Wizard, Ch. 32–34", "Shapechanging Muspel sea dragon who bore Setr, Princess Morcaine, and King Arnthor in Aelfrice."),
   });
   person("uri", 1, "Uri", "Fire Aelf", {
-    house: "aelf",
+    house: "aelf", eraOrder: 2,
     ...cite([3, 11], "The Knight, Ch. 23; The Wizard, Ch. 34", "Fire Aelf shaped by Kulili who steals the thirsting Sixth-Fate sword from its seven-chained chest."),
   });
   person("baki", 1, "Baki", "Fire Aelf", {
-    house: "aelf",
+    house: "aelf", eraOrder: 2,
     ...cite([3, 8], "The Knight, Ch. 23; The Wizard, Ch. 10", "Fire Aelf healed by Toug who renounces Setr and swears a cross-world oath by mortals."),
   });
   person("berthold-sr", 1, "Berthold Sr.", "Griffinsford", {
-    house: "mortal",
+    house: "mortal", eraOrder: 1,
     ...cite([0, 9], "The Knight, Ch. 3; The Wizard, Ch. 22", "Berthold the Black of Griffinsford; husband of Mag and father of Bold Berthold and original Able."),
   });
   person("mag", 1, "Mag", "Able’s Mother", {
-    house: "mortal", major: true,
+    house: "mortal", major: true, eraOrder: 1,
     forms: [
       { name: "Voice inside Lady Lynnet", kind: "incarnation", context: "Speaks as Mag and recalls America", certainty: "inferred", refs: [9, 13] },
     ],
     ...cite([3, 9, 13], "The Knight, Ch. 27; The Wizard, Ch. 22, 38", "Abducted by Setr to the Isle of Glas where she took poison, yet speaks again through Lady Lynnet."),
   });
   person("leifr", 1, "Lord Leifr", "Goldenlawn", {
-    house: "mortal",
+    house: "mortal", eraOrder: 3,
     ...cite([9, 10], "The Wizard, Ch. 22, 27–28", "Noble master of manticore-gated Goldenlawn; husband of Lady Lis and father of Lady Lynnet."),
   });
   person("lis", 1, "Lady Lis", "Goldenlawn", {
-    house: "mortal",
+    house: "mortal", eraOrder: 3,
     ...cite([10], "The Wizard, Ch. 27–28", "Lady of Goldenlawn, wife of Lord Leifr and mother of Lynnet, Kirsten, and Leesha."),
   });
 
   // Row 2 — Queens, Kings, Dragons, Aelf & Knights (12; Morcaine directly under Uthor + Margygr beside Arnthor & Setr!)
   person("gilling", 2, "King Gilling", "Utgard King", {
-    house: "jotun", major: true,
+    house: "jotun", major: true, eraOrder: 3,
     ...cite([6, 8], "The Knight, Ch. 62; The Wizard, Ch. 6, 20", "Angrborn king of Utgard descended from Bergelmir; marries Lady Idnn and is slain by Sir Garvaon."),
   });
   person("idnn", 2, "Queen Idnn", "Jotunhome", {
-    house: "celidon", major: true,
+    house: "celidon", major: true, eraOrder: 3,
     ...cite([4, 12], "The Knight, Ch. 48; The Wizard, Ch. 14–36", "Daughter of Baron Beel who weds Gilling, commands Jotunhome, weds Sir Svon, and makes Payn Baron."),
   });
   person("svon", 2, "Sir Svon", "Obr’s Son", {
-    house: "celidon",
+    house: "celidon", eraOrder: 3,
     ...cite([4, 8, 12], "The Wizard, Ch. 5, 29, 36", "Younger son of Baron Obr knighted by Able with Eterne; weds Queen Idnn and knights Toug."),
   });
   person("gaynor", 2, "Queen Gaynor", "Arnthor’s Queen", {
-    house: "celidon",
+    house: "celidon", eraOrder: 4,
     ...cite([10, 11], "The Wizard, Ch. 30–35", "Queen of Celidon married to King Arnthor; grants Able her favor in the lists and fears Arnthor’s wrath."),
   });
   person("arnthor", 2, "King Arnthor", "High King", {
-    house: "celidon", major: true,
+    house: "celidon", major: true, eraOrder: 4,
     forms: [{ name: "Sea Aelf Fosterling", kind: "identity", context: "Born and reared in Aelfrice", refs: [11] }],
     ...cite([11, 13, 14], "The Wizard, Ch. 33–40", "Dragon-born High King of Celidon who trades Eterne for the Sixth-Fate blade and slays the Black Caan."),
   });
   person("morcaine", 2, "Duchess Morcaine", "Of Ringwood", {
-    house: "celidon",
+    house: "celidon", eraOrder: 4,
     ...cite([10, 11], "The Wizard, Ch. 28, 32–34", "Dragon-born full sister of King Arnthor and Setr, born in Aelfrice and reared by Sea Aelf."),
   });
   person("setr", 2, "Setr / Garsecg", "Dragon-Prince", {
-    house: "muspel", major: true,
+    house: "muspel", major: true, eraOrder: 2,
     forms: [
       { name: "Garsecg", kind: "disguise", context: "Sea Aelf guise ruling Fire Aelf", refs: [3] },
       { name: "Setr the Dragon", kind: "transformation", context: "Muspel dragon strangled by Vil", refs: [3, 13] },
@@ -1357,12 +1357,12 @@ function buildGenealogy() {
     ...cite([3, 11], "The Knight, Ch. 22–30; The Wizard, Ch. 26", "Firstborn of King Uthor and the water dragon; full brother of Arnthor and Morcaine, strangled by Vil."),
   });
   person("disiri", 2, "Queen Disiri", "Moss Aelf", {
-    house: "aelf", major: true,
+    house: "aelf", major: true, eraOrder: 2,
     forms: [{ name: "Mortal-Flesh Queen", kind: "transformation", context: "Made human by Able’s gift of blood", refs: [14] }],
     ...cite([0, 1, 14], "The Knight, Ch. 1, 9; The Wizard, Ch. 40", "Moss Aelf queen who switched Art for original Able, knights him, and becomes human through his blood."),
   });
   person("able", 2, "Sir Able (Art)", "Arthur Ormsby", {
-    house: "america", major: true,
+    house: "america", major: true, eraOrder: 2,
     forms: [
       { name: "Art", kind: "name", context: "American boy who crossed the downs", refs: [0, 14] },
       { name: "King Able", kind: "title", context: "Ruler of Utgard and Overcyn", refs: [12, 14] },
@@ -1370,98 +1370,98 @@ function buildGenealogy() {
     ...cite([0, 1, 14], "The Knight, Ch. 1; The Wizard, Ch. 40", "American boy Arthur Ormsby switched into Mythgarthr, grown into a giant knight and Overcyn."),
   });
   person("bold-berthold", 2, "Bold Berthold", "Squire & Knight", {
-    house: "mortal", major: true,
+    house: "mortal", major: true, eraOrder: 2,
     forms: [
       { name: "Ben (Truth Helm)", kind: "identity", context: "Seen as Art’s brother at River Battle", certainty: "inferred", refs: [14] },
     ],
     ...cite([0, 14], "The Knight, Ch. 3; The Wizard, Ch. 40", "Son of Berthold and Mag; weds Gerda, fosters Heimir and Hela, and appears as Ben through the old helm."),
   });
   person("lynnet", 2, "Lady Lynnet", "Goldenlawn", {
-    house: "mortal",
+    house: "mortal", eraOrder: 3,
     ...cite([9, 10, 12, 13], "The Wizard, Ch. 22, 27, 36, 38", "Daughter of Lord Leifr and Lady Lis, wed to blind conjurer Vil; inhabited by Mag’s returning voice."),
   });
   person("vil", 2, "Vil", "Blind Conjurer", {
-    house: "mortal",
+    house: "mortal", eraOrder: 3,
     ...cite([12, 13], "The Wizard, Ch. 26, 36", "Blind conjurer who strangles Setr with Parka’s bowstring, marries Lady Lynnet, and fathers Etela."),
   });
 
   // Row 3 — Marshals, Vassals, Wyrm, Counterparts & Households (11)
   person("wiliga", 3, "Wiliga", "Payn’s Mother", {
-    house: "mortal",
+    house: "mortal", eraOrder: 1,
     ...cite([12], "The Wizard, Ch. 36 & Glossary", "Lord Escan’s former lover who died bearing Payn; foresters Hrolfr and Amabel saved and raised the child."),
   });
   person("escan", 3, "Lord Escan", "Earl Marshal", {
-    house: "celidon", major: true,
+    house: "celidon", major: true, eraOrder: 4,
     ...cite([11, 12], "The Wizard, Ch. 29–36", "Earl Marshal of Sevengates who descends with Able to Niflheim and acknowledges Lord Payn as his heir."),
   });
   person("marder", 3, "Duke Marder", "Sheerwall", {
-    house: "celidon",
+    house: "celidon", eraOrder: 2,
     ...cite([5, 8], "The Knight, Ch. 34, 43; The Wizard, Ch. 14", "Northern duke of Sheerwall who binds Able to hold the pass before freeing him as the Black Knight."),
   });
   person("ravd", 3, "Sir Ravd", "Of Redhall", {
-    house: "celidon",
+    house: "celidon", eraOrder: 2,
     ...cite([1], "The Knight, Ch. 4–6; The Wizard, Ch. 27", "Knight of Redhall who first shelters young Able, teaches him knightly manners, and leaves him Redhall."),
   });
   person("grengarm", 3, "Grengarm", "Muspel Wyrm", {
-    house: "muspel", kind: "animal",
+    house: "muspel", kind: "animal", eraOrder: 2,
     ...cite([7, 13], "The Knight, Ch. 68–69; The Wizard, Ch. 38", "Wyrm of Muspel who hoarded Eterne beneath the Grotto of the Griffin, fell to Able, and fathered Smiler."),
   });
   person("orig-able", 3, "Original Able", "Swapped Boy", {
-    house: "mortal", status: "inferred",
+    house: "mortal", status: "inferred", eraOrder: 2,
     ...cite([9], "The Wizard, Ch. 22 & Glossary", "Natural younger son of Berthold the Black and Mag, swapped by Disiri when she brought Art across."),
   });
   person("ben", 3, "Ben Ormsby", "Brother", {
-    house: "america",
+    house: "america", eraOrder: 2,
     ...cite([0, 14], "The Knight, Ch. 1; The Wizard, Ch. 40", "Art’s brother in America to whom both books are addressed as a letter entrusted to Michael."),
   });
   person("gerda", 3, "Gerda", "Former Thrall", {
-    house: "mortal",
+    house: "mortal", eraOrder: 2,
     ...cite([6, 14], "The Knight, Ch. 64; The Wizard, Ch. 40", "Former thrall of Angrborn Hymir and mother of Mice Heimir and Hela; freed and wed by Bold Berthold."),
   });
   person("hymir", 3, "Hymir", "Angrborn", {
-    house: "jotun",
+    house: "jotun", eraOrder: 2,
     ...cite([6], "The Knight, Ch. 64", "Angrborn farmer of Jotunland who held Gerda as thrall and fathered half-giant Mice Heimir and Hela."),
   });
   person("etela", 3, "Etela", "Lynnet’s Child", {
-    house: "mortal",
+    house: "mortal", eraOrder: 3,
     ...cite([9, 12], "The Wizard, Ch. 22, 27, 36", "Daughter of Lady Lynnet and blind conjurer Vil; serves Able at Utgard and is betrothed to Sir Toug."),
   });
   person("old-toug", 3, "Old Man Toug", "Glennidam", {
-    house: "mortal",
+    house: "mortal", eraOrder: 2,
     ...cite([2], "The Knight, Ch. 12", "Elder villager of Glennidam (distinct from young Sir Toug); father of Ulfa and Sir Toug."),
   });
 
   // Row 4 — Heirs, Vassals, Mice & Glennidam Youth (8)
   person("payn", 4, "Lord Payn", "Jotunhome Baron", {
-    house: "celidon",
+    house: "celidon", eraOrder: 4,
     ...cite([12], "The Wizard, Ch. 36", "Natural son of Lord Escan and Wiliga, raised by Hrolfr and Amabel, created Baron of Jotunhome by Queen Idnn."),
   });
   person("garvaon", 4, "Sir Garvaon", "Finefield", {
-    house: "celidon",
+    house: "celidon", eraOrder: 2,
     ...cite([5], "The Knight, Ch. 51–58; The Wizard, Ch. 26", "Vassal knight of Finefield, widower of Volla; binds Able by archery boon, slays Gilling, and falls fighting Setr."),
   });
   person("smiler", 4, "Smiler", "Dragon Prince", {
-    house: "muspel",
+    house: "muspel", eraOrder: 4,
     ...cite([13], "The Wizard, Ch. 38 & Glossary", "Dragon-born son of Grengarm who commands the Lothurling Dragon Soldiers and joins Able before Greenflood."),
   });
   person("heimir", 4, "Heimir", "Half-Angrborn", {
-    house: "jotun",
+    house: "jotun", eraOrder: 3,
     ...cite([6, 14], "The Knight, Ch. 64; The Wizard, Ch. 7, 40", "Half-Angrborn son of Hymir and Gerda, fostered by Bold Berthold after escaping Jotunland."),
   });
   person("hela", 4, "Hela", "Half-Angrborn", {
-    house: "jotun",
+    house: "jotun", eraOrder: 3,
     ...cite([6, 14], "The Knight, Ch. 64; The Wizard, Ch. 7, 40", "Half-Angrborn daughter of Hymir and Gerda, rescued from Jotunland and fostered by Bold Berthold."),
   });
   person("toug", 4, "Sir Toug", "Able’s Squire", {
-    house: "mortal",
+    house: "mortal", eraOrder: 2,
     ...cite([1, 12], "The Knight, Ch. 8–9; The Wizard, Ch. 36", "Younger Toug of Glennidam, squire to Able and Svon, knighted by Prince Svon and betrothed to Etela."),
   });
   person("ulfa", 4, "Ulfa", "Toug’s Sister", {
-    house: "mortal",
+    house: "mortal", eraOrder: 2,
     ...cite([1, 8], "The Knight, Ch. 8; The Wizard, Ch. 10", "Daughter of Old Man Toug who weds Pouk Badeye and swears the cross-world oath with Fire Aelf Baki."),
   });
   person("pouk", 4, "Pouk Badeye", "Able’s Squire", {
-    house: "mortal",
+    house: "mortal", eraOrder: 2,
     ...cite([3, 14], "The Knight, Ch. 15, 30; The Wizard, Ch. 40", "One-eyed mariner rescued from Muspel by Able and Thunrolf; weds Ulfa and fights at Greenflood."),
   });
 
@@ -1582,6 +1582,33 @@ function buildGenealogy() {
         text: "Disiri brought American boy Art across the downs in place of Mag’s younger son Able. Through the old helm at the River Battle, Bold Berthold appears as Ben himself, while Mag’s voice returns inside Lady Lynnet.",
       },
     ],
+    dynamic: {
+      lenses: ["all", "blood", "political", "ontological"],
+      eras: [
+        { id: "mythic-roots", label: "Mythic Roots & Founders", shortLabel: "Mythic Roots", order: 1, dates: "Before The Knight",
+          note: "Primordial Ymir and Bergelmir, Valfather and Frigg in Skai, ancient King Pholsung of Celidon, smith Weland, and sea-mother Kulili." },
+        { id: "the-knight", label: "The Knight · Aelfrice & Celidon", shortLabel: "The Knight", order: 2, dates: "The Knight, Chs. 1–69",
+          note: "Art’s changeling switch with Original Able, Queen Disiri’s accolade, Garsecg/Setr and Fire Aelf Uri and Baki, Celidon’s lords, and Grengarm’s fall." },
+        { id: "skai-utgard", label: "The Wizard · Skai & Utgard", shortLabel: "Skai & Utgard", order: 3, dates: "The Wizard, Chs. 1–26",
+          note: "King Gilling and Queen Idnn at Utgard, Sir Svon’s knighting, Goldenlawn’s Lord Leifr, Lady Lis, Lady Lynnet, Vil, and Mice Heimir and Hela." },
+        { id: "kingsdoom-greenflood", label: "Kingsdoom & River Battle", shortLabel: "Greenflood", order: 4, dates: "The Wizard, Chs. 27–40",
+          note: "High King Arnthor, Queen Gaynor, Duchess Morcaine, Earl Marshal Escan, Baron Payn, and Grengarm’s Dragon Prince Smiler at Greenflood." },
+      ],
+      presets: [
+        { id: "able-changeling-cone", label: "Able’s changeling web", mode: "cone", focusId: "able", direction: "both", depth: 2, showForms: true,
+          note: "Traces Art/Sir Able’s links to Queen Disiri, Original Able, Ben Ormsby, Bold Berthold, and Mag’s Griffinsford household." },
+        { id: "dragon-blood-cone", label: "Dragon blood of Celidon", mode: "cone", focusId: "arnthor", direction: "both", depth: 2, showForms: true,
+          note: "Shows King Uthor and the Muspel water dragon as parents of High King Arnthor, Duchess Morcaine, and Setr / Garsecg." },
+        { id: "queens-kings-panel", label: "Queens, kings & changelings", mode: "panel", panelId: "row-2", showForms: true,
+          note: "Expands the central generation across the full plate: Gilling, Idnn, Svon, Arnthor, Morcaine, Setr, Disiri, Able, Berthold, Lynnet, and Vil." },
+        { id: "greenflood-era", label: "Era · Kingsdoom & Greenflood", mode: "era", eraIndex: 3, eraMode: "cumulative", showForms: true,
+          note: "Advances the era rail through The Wizard’s final act—bringing Arnthor, Escan, Payn, and Smiler into the seven-world network." },
+        { id: "ontological-masks", label: "Switches, masks & spirit return", mode: "atlas", edgeLens: "ontological", showForms: true,
+          note: "Isolates changeling switches, Bold Berthold’s truth-helm likeness to Ben, Mag’s voice inside Lynnet, and Kulili’s Aelf creations." },
+        { id: "oaths-and-fealty", label: "Oaths, vassals & crowns", mode: "atlas", edgeLens: "political",
+          note: "Highlights sworn fealty across Celidon’s lords, royal marriages, and Earl Marshal Escan’s baronial line." },
+      ],
+    },
   };
 
   const places = {
@@ -2245,12 +2272,13 @@ function buildOaths() {
   ];
 
   // World-tier badge helper: colored diamond perched cleanly above top-right corner of a card
-  const tierDot = (x, y, tint) => ({
+  const tierDot = (x, y, tint, lens) => ({
     mark: "dot",
     at: [x, y - 9],
     r: 4,
     shape: "diamond",
     tint,
+    ...(lens ? { lens } : {}),
   });
 
   const spec = [
@@ -2280,6 +2308,7 @@ function buildOaths() {
       text: "In Wolfe’s seven worlds, each realm swears by the world above it: mortals swear by Skai while Fire Aelf swear by mortals. Higher vows outrank mortal fealty until Able breaks restraint to heal his friends.",
       locator: "The Wizard, Chs. 4, 10 & 40",
       refs: [8, 9, 15],
+      lens: ["restraint", "fealty"],
       note: "Mortals invoke the Overcyns of Skai while Fire Aelf Baki swears by Toug, Ulfa, and Able; this seven-world ladder governs every vow Able keeps or breaks.",
     },
 
@@ -2303,6 +2332,7 @@ function buildOaths() {
       size: 13,
       locator: "The Knight, Chs. 9, 68; The Wizard, Chs. 9, 34, 39–40",
       refs: [1, 7, 9, 12, 14, 15],
+      lens: ["eterne", "sixth-fate"],
       note: "Two rival blades converge at Greenflood: indestructible Eterne forged from Skai steel, and the Old Caan’s thirsting sword stolen from a seven-chained chest.",
     },
     {
@@ -2315,6 +2345,7 @@ function buildOaths() {
       size: 13,
       locator: "The Knight, Chs. 9–58; The Wizard, Chs. 5–40",
       refs: [1, 2, 4, 6, 8, 12, 13, 15],
+      lens: ["restraint", "fealty"],
       note: "Aelf covenants, mortal fealty, royal boons, and three severe tests of the Valfather’s restraint converge on Sir Able until love breaks his Skai oath.",
     },
 
@@ -2322,84 +2353,84 @@ function buildOaths() {
     {
       mark: "card", id: "zio", box: [56, 256, 152, 74], tint: "blue", size: 11,
       title: "Zio of Skai", text: "Casts white-hot steel and tongs to earth.",
-      locator: "The Knight, Chs. 9 & 44", refs: [1, 5],
+      locator: "The Knight, Chs. 9 & 44", refs: [1, 5], lens: ["eterne"],
       note: "The Skai Overcyn of war and craft sends celestial steel and tongs down to Mythgarthr, giving Weland the metal for Eterne.",
     },
     {
       mark: "card", id: "weland", box: [242, 256, 156, 74], tint: "orange", size: 11,
       title: "King Weland", text: "Forges six broken swords and seventh Eterne.",
-      locator: "The Knight, Chs. 9 & 37", refs: [1, 4],
+      locator: "The Knight, Chs. 9 & 37", refs: [1, 4], lens: ["eterne"],
       note: "Mortal smith who became King of the Fire Aelf; after six swords break, he hammers Eterne, haunted by unworthy bearers.",
     },
     {
       mark: "card", id: "skoll", box: [432, 256, 156, 74], tint: "ink", size: 11,
       title: "Sir Skoll and wyrm", text: "Grengarm kills Skoll; hoards Eterne in well.",
-      locator: "The Knight, Ch. 68", refs: [7],
+      locator: "The Knight, Ch. 68", refs: [7], lens: ["eterne"],
       note: "Sir Skoll carries Eterne until Grengarm slays him and sinks the blade and gold mail into the Aelfrice well beneath the Grotto of the Griffin.",
     },
     {
       mark: "card", id: "able-eterne", box: [622, 256, 160, 74], tint: "gold", size: 11,
       title: "Sir Able draws her", text: "Slays Grengarm; bears her 20 yrs in Skai.",
-      locator: "The Knight, Chs. 68–69; The Wizard, Ch. 5", refs: [7, 8],
+      locator: "The Knight, Chs. 68–69; The Wizard, Ch. 5", refs: [7, 8], lens: ["eterne"],
       note: "Able recovers Eterne from the well, summons her phantom knights against Grengarm, carries her in Skai, and knights Svon with her.",
     },
     {
       mark: "card", id: "leort", box: [816, 256, 152, 74], tint: "green", size: 11,
       title: "Sir Leort", text: "Draws Eterne at pass; kneels, returns her.",
-      locator: "The Wizard, Ch. 9", refs: [9],
+      locator: "The Wizard, Ch. 9", refs: [9], lens: ["eterne"],
       note: "When Able tries to yield the pass fight, the Knight of the Leopards draws Eterne before the phantoms, recognizes Able’s right, and returns her.",
     },
     {
       mark: "card", id: "arnthor-hold", box: [1002, 256, 154, 74], tint: "red", size: 11,
       title: "King Arnthor", text: "Seizes Eterne in tower; cannot draw her.",
-      locator: "The Wizard, Chs. 33 & 39", refs: [12, 14],
+      locator: "The Wizard, Chs. 33 & 39", refs: [12, 14], lens: ["eterne", "sixth-fate"],
       note: "Imprisoning Able, Arnthor takes Eterne, loses and recovers her in the Forest Fight, yet her scabbard refuses to let him draw the blade.",
     },
     {
       mark: "card", id: "river-exchange", box: [1190, 256, 154, 74], tint: "gold", size: 11,
       title: "River Battle", text: "Arnthor restores Eterne; Able wins the field.",
-      locator: "The Wizard, Chs. 39–40", refs: [14, 15],
+      locator: "The Wizard, Chs. 39–40", refs: [14, 15], lens: ["eterne", "sixth-fate"],
       note: "On the eve of Greenflood, dying Arnthor returns Eterne to her rightful knight so Able can lead Celidon’s coalition to victory.",
     },
 
     // World-tier diamond pips perched cleanly above upper register cards
-    tierDot(196, 256, "blue"),
-    tierDot(386, 256, "orange"),
-    tierDot(576, 256, "ink"),
-    tierDot(770, 256, "gold"),
-    tierDot(956, 256, "ink"),
-    tierDot(1144, 256, "ink"),
-    tierDot(1332, 256, "gold"),
+    tierDot(196, 256, "blue", ["eterne"]),
+    tierDot(386, 256, "orange", ["eterne"]),
+    tierDot(576, 256, "ink", ["eterne"]),
+    tierDot(770, 256, "gold", ["eterne"]),
+    tierDot(956, 256, "ink", ["eterne"]),
+    tierDot(1144, 256, "ink", ["eterne", "sixth-fate"]),
+    tierDot(1332, 256, "gold", ["eterne", "sixth-fate"]),
 
     // --- UPPER REGISTER: Row 2 (Six Fates + Rival Foil Blade + Sword Motif, y=384..458) ---
     {
       mark: "card", id: "six-fates", box: [56, 384, 214, 74], tint: "ink", shape: "round", size: 11,
       title: "The Six Fates", text: "Old Caan’s six sons: five fall; the sixth awaits the blade.",
-      locator: "The Wizard, Ch. 37", refs: [13],
+      locator: "The Wizard, Ch. 37", refs: [13], lens: ["sixth-fate"],
       note: "Duke Marder recounts how five Tijanamirs met foretold deaths while the Black Caan, Sixth Tijanamir, fears only the chained sword.",
     },
     {
       mark: "card", id: "old-caan-chest", box: [314, 384, 242, 74], tint: "rose", size: 11,
       title: "Seven-chained chest", text: "Old Caan locks the blade fated to kill the Sixth.",
-      locator: "The Wizard, Chs. 34 & 37", refs: [12, 13],
+      locator: "The Wizard, Chs. 34 & 37", refs: [12, 13], lens: ["sixth-fate"],
       note: "Prophesied to end the Sixth Tijanamir, the thirsting sword is sealed by the Old Caan inside an iron chest bound with seven chains.",
     },
     {
       mark: "card", id: "uri-theft", box: [600, 384, 260, 74], tint: "orange", size: 11,
       title: "Uri’s stolen blade", text: "Fire Aelf steals the thirsting sword as a trap.",
-      locator: "The Wizard, Chs. 34 & 39", refs: [12, 14],
+      locator: "The Wizard, Chs. 34 & 39", refs: [12, 14], lens: ["sixth-fate"],
       note: "Fire Aelf Uri breaks the seven-chained chest and passes the blood-hungry blade to Able in Thortower’s dungeon.",
     },
     {
       mark: "card", id: "arnthor-sixth", box: [904, 384, 252, 74], tint: "red", size: 11,
       title: "Exchange and sixth fate", text: "Arnthor takes thirsting blade; kills Black Caan.",
-      locator: "The Wizard, Chs. 39–40", refs: [14, 15],
+      locator: "The Wizard, Chs. 39–40", refs: [14, 15], lens: ["sixth-fate"],
       note: "Trading Eterne back to Able, Arnthor accepts the Old Caan’s sword and slays the Black Caan at Greenflood before dying of his wound.",
     },
     // Engraved sword ornament beside Exchange (y=414..422, right corner of upper band!)
-    { mark: "rule", points: [[1196, 412], [1338, 412]], tint: "gold", weight: 2.2 },
-    { mark: "rule", points: [[1216, 400], [1216, 424]], tint: "gold", weight: 2.2 },
-    { mark: "rule", points: [[1328, 408], [1342, 412], [1328, 416]], tint: "gold", weight: 1.6 },
+    { mark: "rule", points: [[1196, 412], [1338, 412]], tint: "gold", weight: 2.2, lens: ["eterne"] },
+    { mark: "rule", points: [[1216, 400], [1216, 424]], tint: "gold", weight: 2.2, lens: ["eterne"] },
+    { mark: "rule", points: [[1328, 408], [1342, 412], [1328, 416]], tint: "gold", weight: 1.6, lens: ["eterne"] },
     {
       mark: "text",
       at: [1268, 444],
@@ -2407,18 +2438,19 @@ function buildOaths() {
       anchor: "middle",
       width: 150,
       text: "Eterne · Mother of Swords",
+      lens: ["eterne"],
     },
 
     // Upper Register Links (strictly orthogonal, 0 crossings!)
-    { mark: "link", from: "zio", to: "weland", tint: "gold", arrow: "end", weight: 2 },
-    { mark: "link", from: "weland", to: "skoll", tint: "gold", arrow: "end", weight: 2 },
-    { mark: "link", from: "skoll", to: "able-eterne", tint: "gold", arrow: "end", weight: 2 },
-    { mark: "link", from: "able-eterne", to: "leort", tint: "gold", arrow: "end", weight: 2 },
-    { mark: "link", from: "leort", to: "arnthor-hold", tint: "gold", arrow: "end", weight: 2 },
-    { mark: "link", from: "arnthor-hold", to: "river-exchange", tint: "gold", arrow: "end", weight: 2 },
-    { mark: "link", from: "six-fates", to: "old-caan-chest", tint: "ink", line: "dotted", arrow: "end", weight: 1.5 },
-    { mark: "link", from: "old-caan-chest", to: "uri-theft", tint: "red", line: "dashed", arrow: "end", weight: 1.8 },
-    { mark: "link", from: "uri-theft", to: "arnthor-sixth", tint: "red", line: "dashed", arrow: "end", weight: 1.8 },
+    { mark: "link", from: "zio", to: "weland", tint: "gold", arrow: "end", weight: 2, lens: ["eterne"] },
+    { mark: "link", from: "weland", to: "skoll", tint: "gold", arrow: "end", weight: 2, lens: ["eterne"] },
+    { mark: "link", from: "skoll", to: "able-eterne", tint: "gold", arrow: "end", weight: 2, lens: ["eterne"] },
+    { mark: "link", from: "able-eterne", to: "leort", tint: "gold", arrow: "end", weight: 2, lens: ["eterne"] },
+    { mark: "link", from: "leort", to: "arnthor-hold", tint: "gold", arrow: "end", weight: 2, lens: ["eterne"] },
+    { mark: "link", from: "arnthor-hold", to: "river-exchange", tint: "gold", arrow: "end", weight: 2, lens: ["eterne", "sixth-fate"] },
+    { mark: "link", from: "six-fates", to: "old-caan-chest", tint: "ink", line: "dotted", arrow: "end", weight: 1.5, lens: ["sixth-fate"] },
+    { mark: "link", from: "old-caan-chest", to: "uri-theft", tint: "red", line: "dashed", arrow: "end", weight: 1.8, lens: ["sixth-fate"] },
+    { mark: "link", from: "uri-theft", to: "arnthor-sixth", tint: "red", line: "dashed", arrow: "end", weight: 1.8, lens: ["sixth-fate"] },
     {
       mark: "link",
       id: "sword-swap",
@@ -2433,6 +2465,7 @@ function buildOaths() {
       side: "right",
       locator: "The Wizard, Ch. 39",
       refs: [14],
+      lens: ["eterne", "sixth-fate"],
       note: "Each king receives the sword forged for his fate: Able regains Eterne while Arnthor takes the cursed blade made for the Black Caan.",
     },
 
@@ -2440,25 +2473,25 @@ function buildOaths() {
     {
       mark: "card", id: "oath-disiri", box: [56, 526, 278, 72], tint: "green", size: 11,
       title: "Disiri’s accolade and vow", text: "Swears obedience to Disiri; refuses lesser steel.",
-      locator: "The Knight, Chs. 9 & 15", refs: [1],
+      locator: "The Knight, Chs. 9 & 15", refs: [1], lens: ["fealty", "eterne"],
       note: "Knighted in Aelfrice by Queen Disiri, Able pledges obedience and refuses every lesser sword until he wins Eterne.",
     },
     {
       mark: "card", id: "oath-kulili", box: [56, 616, 278, 72], tint: "teal", size: 11,
       title: "Garsecg’s Kulili oath", text: "Swears to fight Kulili; honors word unarmed.",
-      locator: "The Knight, Chs. 23, 27 & 30", refs: [2, 3],
+      locator: "The Knight, Chs. 23, 27 & 30", refs: [2, 3], lens: ["fealty"],
       note: "Bound to Setr in Sea Aelf guise, Able faces Kulili unarmed and honors his vow without murdering the Aelf mother; Setr spares Pouk to keep it alive.",
     },
     {
       mark: "card", id: "oath-parka", box: [56, 706, 278, 72], tint: "violet", size: 11,
       title: "Parka’s cord and Thiazi’s boons", text: "Kleos bowstring slays Setr; riddles heal Lynnet.",
-      locator: "The Knight, Ch. 1; The Wizard, Chs. 21–26", refs: [0, 10, 11],
+      locator: "The Knight, Ch. 1; The Wizard, Chs. 21–26", refs: [0, 10, 11], lens: ["fealty"],
       note: "Parka’s Kleos cord enables blind Vil to strangle Setr in Aelfrice, while Thiazi’s three-question boon heals Lynnet and opens Lost Love.",
     },
     {
       mark: "card", id: "oath-baki", box: [56, 818, 278, 72], tint: "orange", size: 11,
       title: "Toug, Ulfa, and Baki’s vow", text: "Humans swear by Skai; Fire Aelf swears by mortals.",
-      locator: "The Wizard, Ch. 10", refs: [9],
+      locator: "The Wizard, Ch. 10", refs: [9], lens: ["fealty", "restraint"],
       note: "Toug and Ulfa invoke the Overcyns of Skai while Fire Aelf Baki swears by mortals, renouncing Setr and proving the vertical oath law.",
     },
 
@@ -2466,38 +2499,38 @@ function buildOaths() {
     {
       mark: "card", id: "able-hub", box: [506, 526, 388, 72], tint: "gold", shape: "round", size: 11.5,
       title: "Sir Able of the High Heart", text: "Boy, giant knight, Utgard king, and Overcyn bound across seven worlds.",
-      locator: "The Knight, Ch. 9; The Wizard, Chs. 5 & 40", refs: [1, 8, 15],
+      locator: "The Knight, Ch. 9; The Wizard, Chs. 5 & 40", refs: [1, 8, 15], lens: ["restraint", "fealty"],
       note: "Every crisis turns on honoring overlapping vows across seven worlds without abandoning mortal love.",
     },
     {
       mark: "card", id: "oath-valfather", box: [474, 622, 452, 74], tint: "blue", line: "double", size: 11.5,
       title: "Valfather’s oath of restraint", text: "Swears never to spend Overcyn power in Mythgarthr; tested in chains, winter storm, and Lothur’s wishes.",
-      locator: "The Wizard, Chs. 5, 35–37", refs: [8, 12, 13],
+      locator: "The Wizard, Chs. 5, 35–37", refs: [8, 12, 13], lens: ["restraint"],
       note: "Returning from twenty years in Skai, Able binds himself never to use Overcyn power below—the tragic hinge of The Wizard.",
     },
     // Explicit Tests & Cracks of Valfather’s Restraint (38px gaps above & below for clean labels!)
     {
       mark: "card", id: "oath-thortower", box: [454, 734, 154, 70], tint: "ink", size: 11,
       title: "Thortower chains", text: "Endures welded iron; keeps oath.",
-      locator: "The Wizard, Ch. 35", refs: [12],
+      locator: "The Wizard, Ch. 35", refs: [12], lens: ["restraint"],
       note: "Strong enough to snap welded dungeon gyves, Able starves in silence rather than break his word until Arnthor releases him.",
     },
     {
       mark: "card", id: "test-redhall", box: [622, 734, 156, 70], tint: "rose", size: 11,
       title: "Redhall storm", text: "Summer cold cracks oath; loses Cloud.",
-      locator: "The Wizard, Ch. 36", refs: [13],
+      locator: "The Wizard, Ch. 36", refs: [13], lens: ["restraint"],
       note: "At besieged Redhall, Able cracks his Skai oath slightly to summon cold for Idnn’s Skjaldmeyjar; as mild justice, Cloud leaves him.",
     },
     {
       mark: "card", id: "test-lothur", box: [792, 734, 154, 70], tint: "violet", size: 11,
       title: "Lothur’s 3 wishes", text: "Refuses food, troops, and Cloud.",
-      locator: "The Wizard, Ch. 37", refs: [13],
+      locator: "The Wizard, Ch. 37", refs: [13], lens: ["restraint"],
       note: "Before Greenflood, trickster Lothur offers provisions, five hundred men, and Cloud to tempt Able into an open breach; Able refuses.",
     },
     {
       mark: "card", id: "campfire-break", box: [474, 842, 452, 74], tint: "red", size: 11.5,
       title: "Oath broken for love and blood", text: "Heals eight friends after River Battle; Valfather descends; Able’s blood makes Disiri mortal.",
-      locator: "The Wizard, Ch. 40", refs: [15],
+      locator: "The Wizard, Ch. 40", refs: [15], lens: ["restraint"],
       note: "Able openly spends Overcyn power to heal Berthold, Gerda, Lynnet, Gylf, Uns, Wistan, Vil, and Pouk, answering to the Valfather by the campfire.",
     },
 
@@ -2505,55 +2538,55 @@ function buildOaths() {
     {
       mark: "card", id: "oath-marder", box: [1066, 526, 278, 72], tint: "ink", size: 11,
       title: "Marder’s fealty and pass", text: "Swears to hold the pass; fights Leort, Woddet, Marder.",
-      locator: "The Knight, Chs. 34, 43; The Wizard, Chs. 9–14", refs: [4, 5, 9],
+      locator: "The Knight, Chs. 34, 43; The Wizard, Chs. 9–14", refs: [4, 5, 9], lens: ["fealty"],
       note: "Provisional fealty unto death binds Able to hold the northern pass until Duke Marder finally frees him as the Black Knight.",
     },
     {
       mark: "card", id: "oath-garvaon", box: [1066, 616, 278, 72], tint: "rose", size: 11,
       title: "Garvaon’s archery boon", text: "Bars Able from wooing Idnn until she refuses him.",
-      locator: "The Knight, Chs. 51–58; The Wizard, Ch. 26", refs: [6, 11],
+      locator: "The Knight, Chs. 51–58; The Wizard, Ch. 26", refs: [6, 11], lens: ["fealty"],
       note: "Garvaon’s archery boon bars Able’s courtship, leaving Idnn free to wed King Gilling and Sir Svon; Garvaon falls fighting Setr.",
     },
     {
       mark: "card", id: "oath-idnn", box: [1066, 706, 278, 72], tint: "gold", size: 11,
       title: "Queen Idnn’s royal boons", text: "Frees party; returns Berthold; makes Payn Baron.",
-      locator: "The Wizard, Chs. 23–27 & 36", refs: [11, 13],
+      locator: "The Wizard, Chs. 23–27 & 36", refs: [11, 13], lens: ["fealty"],
       note: "Idnn wields royal boons as statecraft—securing departure from Schildstarr, returning Berthold and Gerda, and ennobling Lord Escan’s son Payn.",
     },
     {
       mark: "card", id: "oath-svon-toug", box: [1066, 818, 278, 72], tint: "blue", size: 11,
       title: "Knighting of Svon and Toug", text: "Able dubs Svon with Eterne; Toug serves as squire.",
-      locator: "The Wizard, Chs. 5 & 36", refs: [8, 13],
+      locator: "The Wizard, Chs. 5 & 36", refs: [8, 13], lens: ["fealty", "eterne"],
       note: "Able knights Svon with Eterne before phantom witnesses; Prince Svon marries Queen Idnn and later knights young Sir Toug.",
     },
 
     // World-tier diamond pips perched cleanly above lower register cards
-    tierDot(322, 526, "green"),
-    tierDot(322, 616, "teal"),
-    tierDot(322, 706, "violet"),
-    tierDot(322, 818, "orange"),
-    tierDot(1332, 526, "ink"),
-    tierDot(1332, 616, "ink"),
-    tierDot(1332, 706, "ink"),
-    tierDot(1332, 818, "ink"),
+    tierDot(322, 526, "green", ["fealty", "eterne"]),
+    tierDot(322, 616, "teal", ["fealty"]),
+    tierDot(322, 706, "violet", ["fealty"]),
+    tierDot(322, 818, "orange", ["fealty", "restraint"]),
+    tierDot(1332, 526, "ink", ["fealty"]),
+    tierDot(1332, 616, "ink", ["fealty"]),
+    tierDot(1332, 706, "ink", ["fealty"]),
+    tierDot(1332, 818, "ink", ["fealty", "eterne"]),
 
     // Lower Register Links (ALL strictly orthogonal/elbow in open gutters x=334..454 and x=946..1066; 0 crossings!)
-    { mark: "link", from: "oath-disiri", to: "able-hub", tint: "green", arrow: "end", label: "obedience", side: "above", weight: 1.6 },
-    { mark: "link", from: "oath-kulili", to: "able-hub", via: [[422, 652], [422, 578]], bend: "elbow", tint: "teal", arrow: "end", label: "mercy", side: "above", labelAt: 0.72, weight: 1.6 },
-    { mark: "link", from: "oath-parka", to: "able-hub", via: [[376, 742], [376, 590]], bend: "elbow", tint: "violet", arrow: "end", label: "boons", side: "left", labelAt: 0.56, weight: 1.6 },
-    { mark: "link", from: "oath-baki", to: "oath-valfather", via: [[438, 854], [438, 672]], bend: "elbow", tint: "orange", arrow: "end", label: "hierarchy", side: "above", labelAt: 0.24, weight: 1.6 },
+    { mark: "link", from: "oath-disiri", to: "able-hub", tint: "green", arrow: "end", label: "obedience", side: "above", weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-kulili", to: "able-hub", via: [[422, 652], [422, 578]], bend: "elbow", tint: "teal", arrow: "end", label: "mercy", side: "above", labelAt: 0.72, weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-parka", to: "able-hub", via: [[376, 742], [376, 590]], bend: "elbow", tint: "violet", arrow: "end", label: "boons", side: "left", labelAt: 0.56, weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-baki", to: "oath-valfather", via: [[438, 854], [438, 672]], bend: "elbow", tint: "orange", arrow: "end", label: "hierarchy", side: "above", labelAt: 0.24, weight: 1.6, lens: ["fealty", "restraint"] },
 
-    { mark: "link", from: "oath-marder", to: "able-hub", tint: "ink", arrow: "end", label: "fealty", side: "above", weight: 1.6 },
-    { mark: "link", from: "oath-garvaon", to: "able-hub", via: [[978, 652], [978, 578]], bend: "elbow", tint: "rose", arrow: "end", label: "bar", side: "above", labelAt: 0.72, weight: 1.6 },
-    { mark: "link", from: "oath-idnn", to: "able-hub", via: [[1024, 742], [1024, 590]], bend: "elbow", tint: "gold", arrow: "end", label: "boons", side: "right", labelAt: 0.56, weight: 1.6 },
-    { mark: "link", from: "oath-svon-toug", to: "oath-idnn", tint: "blue", arrow: "end", weight: 1.6 },
+    { mark: "link", from: "oath-marder", to: "able-hub", tint: "ink", arrow: "end", label: "fealty", side: "above", weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-garvaon", to: "able-hub", via: [[978, 652], [978, 578]], bend: "elbow", tint: "rose", arrow: "end", label: "bar", side: "above", labelAt: 0.72, weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-idnn", to: "able-hub", via: [[1024, 742], [1024, 590]], bend: "elbow", tint: "gold", arrow: "end", label: "boons", side: "right", labelAt: 0.56, weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-svon-toug", to: "oath-idnn", tint: "blue", arrow: "end", weight: 1.6, lens: ["fealty"] },
 
     // Center Spine & Restraint Tests (honest causality: Thortower & Lothur reinforce Valfather; Redhall cracks toward Campfire!)
-    { mark: "link", from: "able-hub", to: "oath-valfather", tint: "blue", arrow: "end", weight: 2.2 },
-    { mark: "link", from: "oath-thortower", to: "oath-valfather", tint: "violet", line: "dotted", arrow: "end", label: "kept", side: "left", weight: 1.7 },
-    { mark: "link", from: "test-lothur", to: "oath-valfather", tint: "violet", line: "dotted", arrow: "end", label: "resisted", side: "right", weight: 1.7 },
-    { mark: "link", from: "oath-valfather", to: "test-redhall", tint: "red", line: "dashed", arrow: "end", weight: 2.0 },
-    { mark: "link", from: "test-redhall", to: "campfire-break", tint: "red", line: "dashed", arrow: "end", weight: 2.2 },
+    { mark: "link", from: "able-hub", to: "oath-valfather", tint: "blue", arrow: "end", weight: 2.2, lens: ["restraint"] },
+    { mark: "link", from: "oath-thortower", to: "oath-valfather", tint: "violet", line: "dotted", arrow: "end", label: "kept", side: "left", weight: 1.7, lens: ["restraint"] },
+    { mark: "link", from: "test-lothur", to: "oath-valfather", tint: "violet", line: "dotted", arrow: "end", label: "resisted", side: "right", weight: 1.7, lens: ["restraint"] },
+    { mark: "link", from: "oath-valfather", to: "test-redhall", tint: "red", line: "dashed", arrow: "end", weight: 2.0, lens: ["restraint"] },
+    { mark: "link", from: "test-redhall", to: "campfire-break", tint: "red", line: "dashed", arrow: "end", weight: 2.2, lens: ["restraint"] },
   ];
 
   const geography = {
@@ -2565,6 +2598,30 @@ function buildOaths() {
     sources,
     note: "Traces the twin engines of The Wizard Knight: the hand-to-hand provenance of Eterne against the Old Caan’s Sixth-Fate sword (upper register), and the competing seven-world oaths, boons, and restraint tests converging on Sir Able until love breaks his Skai vow (lower register).",
     spec,
+    dynamic: {
+      defaultMode: "all",
+      modes: [{ id: "all", label: "Full board" }],
+      lenses: [
+        { id: "all", label: "All swords & oaths" },
+        { id: "eterne", label: "Provenance of Eterne", note: "Zio’s celestial steel and King Weland’s seventh sword passing through Skoll, Able, Leort, Arnthor, and Greenflood." },
+        { id: "sixth-fate", label: "Sixth-Fate blade & swap", note: "The Old Caan’s seven-chained chest, Uri’s dungeon theft, and Arnthor exchanging Eterne for the thirsting blade." },
+        { id: "restraint", label: "Valfather’s restraint & breach", note: "Able’s Skai vow tested by Thortower’s chains, Lothur’s three wishes, Redhall’s crack, and the campfire healing." },
+        { id: "fealty", label: "Aelf vows, fealty & boons", note: "Seven-world covenants (Disiri, Kulili, Parka, Baki) alongside mortal fealty and royal boons (Marder, Garvaon, Idnn, Svon)." },
+      ],
+      presets: [
+        { id: "all-oaths", label: "Sir Able & seven-world vows", lens: "all", focusId: "able-hub",
+          note: "Opens on Sir Able of the High Heart at the center of Eterne’s provenance above and seven-world vows below." },
+        { id: "eterne-provenance", label: "Provenance of Eterne", lens: "eterne",
+          note: "Follows the Mother of Swords from Zio of Skai and King Weland through Skoll, Able, Sir Leort, Arnthor, and the River Battle." },
+        { id: "sixth-fate-swap", label: "Sixth-Fate blade & sword swap", lens: "sixth-fate",
+          note: "Isolates the Old Caan’s seven-chained chest, Fire Aelf Uri’s theft, and Arnthor trading Eterne to slay the Black Caan." },
+        { id: "valfather-restraint", label: "Tests & breach of restraint", lens: "restraint",
+          note: "Traces Valfather’s Skai restraint across welded dungeon chains, Lothur’s three wishes, Redhall’s summer cold, and the campfire breach." },
+        { id: "fealty-and-boons", label: "Aelf vows, fealty & royal boons", lens: "fealty",
+          note: "Contrasts Aelfrice and Kleos covenants (Disiri, Kulili, Parka, Baki) with Celidon fealty and royal boons (Marder, Garvaon, Idnn, Svon)." },
+      ],
+      clickAction: "trace",
+    },
   };
 
   const book1 = {
