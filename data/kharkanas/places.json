@@ -1,550 +1,84 @@
 {
   "settlements": {
-    "Sedis": [
-      605,
-      151,
-      11,
-      4,
-      0,
-      1,
-      "fortress"
-    ],
-    "Riven": [
-      470,
-      275,
-      14,
-      4,
-      1,
-      1,
-      "city"
-    ],
-    "Abara Delack": [
-      517,
-      422,
-      -13,
-      1
-    ],
-    "Delack": [
-      530,
-      402,
-      9,
-      1,
-      0,
-      1,
-      "city"
-    ],
-    "Toras": [
-      646,
-      477,
-      0,
-      15
-    ],
-    "Bahann": [
-      737,
-      378,
-      -12,
-      4
-    ],
-    "Esthala": [
-      767,
-      413,
-      -11,
-      5
-    ],
-    "Tulla Hold": [
-      764,
-      537,
-      -12,
-      -2,
-      1,
-      1,
-      "fortress"
-    ],
-    "Hust Hold": [
-      913,
-      578,
-      -10,
-      2,
-      1,
-      1,
-      "fortress"
-    ],
-    "Dracons Hold": [
-      794,
-      334,
-      -13,
-      5,
-      1,
-      1,
-      "fortress"
-    ],
-    "Enes Hold": [
-      812,
-      379,
-      12,
-      4,
-      1,
-      1,
-      "fortress"
-    ],
-    "Durav": [
-      815,
-      429,
-      11,
-      4
-    ],
-    "Andarist’s House": [
-      819,
-      464,
-      -11,
-      3
-    ],
-    "Purake Hold": [
-      849,
-      494,
-      11,
-      2,
-      1,
-      1,
-      "fortress"
-    ],
-    "Dreth": [
-      873,
-      524,
-      12,
-      2
-    ],
-    "Vanut Hold": [
-      962,
-      626,
-      10,
-      3,
-      0,
-      1,
-      "fortress"
-    ],
-    "Kharkanas": [
-      1011,
-      655,
-      13,
-      2,
-      1,
-      1,
-      "capital"
-    ],
-    "Manaleth": [
-      1010,
-      522,
-      12,
-      1
-    ],
-    "Yedan": [
-      1030,
-      591,
-      11,
-      3
-    ],
-    "Yannis": [
-      1081,
-      564,
-      10,
-      4
-    ],
-    "Neret Sorr": [
-      1207,
-      489,
-      0,
-      -18,
-      1,
-      1,
-      "city"
-    ],
-    "Lorat": [
-      1055,
-      689,
-      11,
-      1
-    ],
-    "Haran": [
-      1102,
-      709,
-      10,
-      2
-    ],
-    "Menand": [
-      1019,
-      727,
-      -12,
-      2
-    ],
-    "Misharn": [
-      1104,
-      744,
-      12,
-      3
-    ]
+    "Haut’s Keep": { "at": [205, 198], "offset": [11, 4], "major": true, "kind": "fortress" },
+    "Omtose Phellack": { "at": [142, 355], "offset": [11, -6], "major": true, "kind": "ruin" },
+    "Azathanai Village": { "at": [275, 422], "offset": [0, -14], "kind": "landmark" },
+    "Bareth Solitude": { "at": [385, 450], "offset": [0, 20], "kind": "landmark" },
+    "Tower of Hate": { "at": [138, 502], "offset": [11, 4], "major": true, "kind": "fortress" },
+    "Spar of Andii": { "at": [195, 610], "offset": [11, 4], "kind": "landmark" },
+    "Hood’s Camp": { "at": [145, 725], "offset": [11, 4], "major": true, "kind": "camp" },
+    "Sedis": { "at": [604, 134], "offset": [11, -6], "kind": "fortress" },
+    "Riven": { "at": [476, 266], "offset": [11, 4], "major": true, "kind": "city" },
+    "Abara Delack": { "at": [518, 398], "offset": [11, 4], "major": true, "kind": "city" },
+    "Toras": { "at": [615, 468], "offset": [0, 15], "kind": "landmark" },
+    "Bahann": { "at": [676, 344], "offset": [-11, 4], "kind": "landmark" },
+    "Esthala": { "at": [692, 398], "offset": [-11, 4], "kind": "landmark" },
+    "Tulla Hold": { "at": [680, 526], "offset": [-11, 4], "major": true, "kind": "fortress" },
+    "Dracons Hold": { "at": [768, 286], "offset": [11, -8], "major": true, "kind": "fortress" },
+    "Enes Hold": { "at": [792, 342], "offset": [11, 4], "kind": "fortress" },
+    "Durav": { "at": [806, 396], "offset": [-11, 4], "kind": "landmark" },
+    "Andarist’s House": { "at": [812, 448], "offset": [-11, 4], "kind": "landmark" },
+    "Purake Hold": { "at": [838, 496], "offset": [-11, 10], "major": true, "kind": "fortress" },
+    "Hust Hold": { "at": [878, 566], "offset": [-11, 0], "major": true, "kind": "fortress" },
+    "Vanut Hold": { "at": [926, 616], "offset": [10, -8], "kind": "fortress" },
+    "Kharkanas": { "at": [982, 658], "offset": [12, 2], "major": true, "kind": "capital" },
+    "The Mines": { "at": [785, 688], "offset": [-11, 4], "kind": "landmark" },
+    "Hust Legion Camp": { "at": [822, 795], "offset": [11, 4], "major": true, "kind": "camp" },
+    "Lorat": { "at": [1045, 702], "offset": [11, 4], "kind": "landmark" },
+    "Menand": { "at": [986, 756], "offset": [-11, 4], "kind": "landmark" },
+    "Haran": { "at": [1128, 728], "offset": [11, 4], "kind": "landmark" },
+    "Misharn": { "at": [1094, 798], "offset": [11, 4], "kind": "landmark" },
+    "Youth Forest": { "at": [922, 412], "offset": [56, -24], "kind": "camp" },
+    "Manaleth": { "at": [975, 502], "offset": [11, 4], "kind": "landmark" },
+    "Yedan": { "at": [1028, 568], "offset": [-11, -8], "kind": "temple" },
+    "Yannis": { "at": [1102, 534], "offset": [11, -8], "kind": "temple" },
+    "Valley of Tarns": { "at": [1092, 622], "offset": [16, 18], "major": true, "kind": "battlefield" },
+    "Neret Sorr": { "at": [1224, 488], "offset": [11, 4], "major": true, "kind": "city" },
+    "Wardens’ Fort": { "at": [1086, 294], "offset": [-11, -8], "major": true, "kind": "fortress" },
+    "Vitr Shore": { "at": [1225, 272], "offset": [-11, 14], "major": true, "kind": "landmark" },
+    "Ruined Temple": { "at": [1142, 128], "offset": [-11, 4], "major": true, "kind": "ruin" }
   },
   "titles": {
-    "Riven West Marches": [
-      410,
-      212,
-      -15,
-      20
-    ],
-    "Bareth Solitude": [
-      261,
-      478,
-      -12,
-      22
-    ],
-    "Jaghut Odhan": [
-      144,
-      358,
-      0,
-      17
-    ],
-    "Dorssan Ryl": [
-      789,
-      232,
-      68,
-      16,
-      "river"
-    ],
-    "Glimmer Fate": [
-      1253,
-      229,
-      52,
-      18,
-      "plain"
-    ],
-    "Youth Forest": [
-      946,
-      444,
-      63,
-      18,
-      "forest"
-    ],
-    "Old Forest": [
-      909,
-      608,
-      8,
-      13,
-      "forest"
-    ],
-    "The Mines": [
-      843,
-      665,
-      41,
-      16,
-      "range"
-    ],
-    "The Forgings": [
-      880,
-      642,
-      22,
-      14,
-      "range"
-    ],
-    "Suruth Common": [
-      971,
-      695,
-      8,
-      13,
-      "forest"
-    ]
-  },
-  "regions": {
-    "Dorssan Ryl": [
-      664,
-      139,
-      563,
-      667
-    ],
-    "Riven West Marches": [
-      187,
-      67,
-      573,
-      356
-    ],
-    "Bareth Solitude": [
-      27,
-      239,
-      539,
-      375
-    ],
-    "Dracons Hold": [
-      679,
-      242,
-      313,
-      223
-    ],
-    "Abara Delack": [
-      340,
-      307,
-      357,
-      253
-    ],
-    "Purake Hold": [
-      724,
-      390,
-      290,
-      189
-    ],
-    "Hust Hold": [
-      685,
-      465,
-      355,
-      234
-    ],
-    "Neret Sorr": [
-      980,
-      354,
-      374,
-      289
-    ],
-    "Kharkanas": [
-      807,
-      489,
-      438,
-      294
-    ],
-    "Glimmer Fate": [
-      1039,
-      31,
-      346,
-      355
-    ]
-  },
-  "estimates": {
-    "Bareth Solitude": [
-      261,
-      452
-    ],
-    "Azathanai village": [
-      169,
-      416
-    ],
-    "Omtose Phellack": [
-      78,
-      374
-    ],
-    "Jaghut Odhan": [
-      119,
-      415
-    ],
-    "Western road": [
-      476,
-      368
-    ],
-    "Tulla estate": [
-      855,
-      563
-    ],
-    "Hust camp": [
-      928,
-      766
-    ],
-    "Mining pits": [
-      830,
-      644
-    ],
-    "Youth Forest": [
-      927,
-      391
-    ],
-    "Drukorlas estate": [
-      535,
-      443
-    ],
-    "Wedding road": [
-      828,
-      445
-    ],
-    "Hust forge": [
-      883,
-      632
-    ],
-    "Northern road": [
-      1006,
-      610
-    ],
-    "Camp outside Kharkanas": [
-      982,
-      626
-    ],
-    "Spar of Andii": [
-      110,
-      456
-    ],
-    "Valley of Tarns": [
-      1063,
-      627
-    ],
-    "Suruth Common": [
-      972,
-      680
-    ],
-    "Dorssan Ryl": [
-      804,
-      357
-    ],
-    "Glimmer Fate": [
-      1268,
-      195
-    ]
+    "Arudine Hills": { "at": [200, 92], "angle": 2, "size": 15, "kind": "range" },
+    "Herelech River": { "at": [255, 290], "angle": -36, "size": 11.5, "kind": "river" },
+    "Jaghut Odhan": { "at": [262, 692], "angle": 0, "size": 15, "kind": "region" },
+    "Riven West Marches": { "at": [448, 182], "angle": -14, "size": 15, "kind": "range" },
+    "Dorssan Ryl": { "at": [754, 212], "angle": 66, "size": 13, "kind": "river" },
+    "Old Forest": { "at": [876, 616], "angle": 4, "size": 11.5, "kind": "forest" },
+    "The Forgings": { "at": [842, 652], "angle": 16, "size": 12.5, "kind": "plain" },
+    "Suruth Common": { "at": [936, 718], "angle": 4, "size": 11, "kind": "forest" },
+    "Glimmer Fate": { "at": [1006, 214], "angle": 8, "size": 16, "kind": "plain" },
+    "Sea of Vitr": { "at": [1316, 178], "angle": 0, "size": 19, "kind": "sea" },
+    "Kurald Galain": { "at": [918, 294], "angle": 0, "size": 17, "kind": "polity" },
+    "← Western Sea · Ilnap Strand": { "at": [145, 892], "angle": 0, "size": 11.5, "kind": "sea" },
+    "↑ Grey Shore": { "at": [1106, 44], "angle": 0, "size": 12, "kind": "region" },
+    "↓ Forulkan Border": { "at": [815, 916], "angle": 0, "size": 12.5, "kind": "region" }
   },
   "details": {
-    "Citadel of Darkness": {
-      "at": [
-        1002,
-        646
-      ],
-      "minZoom": 2.1,
-      "kind": "fort"
-    },
-    "Kurald Gate": {
-      "at": [
-        996,
-        668
-      ],
-      "minZoom": 2.2,
-      "kind": "landmark"
-    },
-    "Hust Foundry": {
-      "at": [
-        898,
-        608
-      ],
-      "minZoom": 2.2,
-      "kind": "fort"
-    },
-    "Dorssan Crossing": {
-      "at": [
-        814,
-        496
-      ],
-      "minZoom": 2.1,
-      "kind": "bridge"
-    },
-    "Old Forest Glade": {
-      "at": [
-        922,
-        616
-      ],
-      "minZoom": 2.4,
-      "kind": "landmark"
-    },
-    "Suruth Crossing": {
-      "at": [
-        984,
-        668
-      ],
-      "minZoom": 2.4,
-      "kind": "bridge"
-    },
-    "Riven Marches": {
-      "at": [
-        442,
-        236
-      ],
-      "minZoom": 2.2,
-      "kind": "fort"
-    },
-    "Bareth Rim": {
-      "at": [
-        324,
-        424
-      ],
-      "minZoom": 2.3,
-      "kind": "pass"
-    },
-    "Wardens’ Keep": {
-      "at": [
-        1152,
-        514
-      ],
-      "minZoom": 2.2,
-      "kind": "fort"
-    },
-    "Vitr Shore": {
-      "at": [
-        1225,
-        295
-      ],
-      "minZoom": 2.4,
-      "kind": "landmark"
-    },
-    "Dracons Bridge": {
-      "at": [
-        785,
-        355
-      ],
-      "minZoom": 2.3,
-      "kind": "bridge"
-    },
-    "Purake Gate": {
-      "at": [
-        841,
-        480
-      ],
-      "minZoom": 2.4,
-      "kind": "fort"
-    },
-    "Tarn Overlook": {
-      "at": [
-        1090,
-        598
-      ],
-      "minZoom": 2.5,
-      "kind": "pass"
-    },
-    "Jaghut Cairn": {
-      "at": [
-        156,
-        336
-      ],
-      "minZoom": 2.5,
-      "kind": "ruin"
-    },
-    "Tulla Crossing": {
-      "at": [
-        754,
-        516
-      ],
-      "minZoom": 2.3,
-      "kind": "bridge"
-    },
-    "Minehead": {
-      "at": [
-        852,
-        678
-      ],
-      "minZoom": 2.4,
-      "kind": "landmark"
-    },
-    "Delack Ford": {
-      "at": [
-        517,
-        386
-      ],
-      "minZoom": 2.4,
-      "kind": "bridge"
-    },
-    "Misharn Watch": {
-      "at": [
-        1135,
-        742
-      ],
-      "minZoom": 2.5,
-      "kind": "fort"
-    }
+    "Citadel of Darkness": { "at": [974, 646], "minZoom": 2, "kind": "fort", "offset": [-10, -8] },
+    "Grand Bridge": { "at": [966, 666], "minZoom": 1.9, "kind": "bridge", "offset": [-10, 12] },
+    "Azathanai Bridge": { "at": [762, 304], "minZoom": 1.9, "kind": "bridge", "offset": [-10, 10] },
+    "Hust Foundry": { "at": [866, 580], "minZoom": 2, "kind": "fort", "offset": [-10, 10] },
+    "Purake Gate": { "at": [832, 482], "minZoom": 2.2, "kind": "fort", "offset": [-8, -6] },
+    "Tulla Crossing": { "at": [672, 508], "minZoom": 2.2, "kind": "bridge", "offset": [-8, -6] },
+    "Minehead": { "at": [776, 704], "minZoom": 2.1, "kind": "landmark", "offset": [-8, 10] },
+    "Dreth (frontispiece)": { "at": [858, 528], "minZoom": 2.4, "kind": "landmark", "offset": [8, 4] },
+    "Drukorlas Estate": { "at": [532, 418], "minZoom": 2, "kind": "fort", "offset": [8, 10] },
+    "Riven Keep": { "at": [464, 250], "minZoom": 2, "kind": "fort", "offset": [-8, -6] },
+    "Bareth Rim": { "at": [342, 404], "minZoom": 2.1, "kind": "pass", "offset": [8, -6] },
+    "Tarn Overlook": { "at": [1114, 596], "minZoom": 2.2, "kind": "pass", "offset": [8, -6] },
+    "Jaghut Cairn": { "at": [152, 326], "minZoom": 2.2, "kind": "ruin", "offset": [8, -6] },
+    "Misharn Watch": { "at": [1124, 796], "minZoom": 2.3, "kind": "fort", "offset": [8, 4] },
+    "Outer Reach Post": { "at": [1148, 256], "minZoom": 2, "kind": "fort", "offset": [8, -6] },
+    "Delack Ford": { "at": [516, 376], "minZoom": 2.2, "kind": "bridge", "offset": [8, -6] }
   },
-  "within": {
-    "Camp outside Kharkanas": "Kharkanas",
-    "Azathanai village": "Bareth Solitude",
-    "Spar of Andii": "Jaghut Odhan",
-    "Hust forge": "Hust Hold",
-    "Tulla estate": "Tulla Hold",
-    "Drukorlas estate": "Abara Delack"
-  }
+  "regions": {
+    "Kharkanas & Dorssan Ryl": [640, 240, 440, 560],
+    "Western Jaghut Lands": [36, 76, 460, 720],
+    "Riven West Marches": [350, 80, 380, 390],
+    "Eastern Light & Vitr": [890, 60, 480, 620],
+    "Hust Mines & South": [640, 560, 560, 360]
+  },
+  "estimates": {},
+  "within": {}
 }

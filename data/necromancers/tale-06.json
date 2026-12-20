@@ -2,515 +2,408 @@
   "title": "The Fiends of Nightmaria",
   "series": "Bauchelain and Korbal Broach",
   "sources": [
-    "https://malazan.fandom.com/wiki/The_Fiends_of_Nightmaria",
-    "https://malazan.fandom.com/wiki/Bauchelain",
-    "https://malazan.fandom.com/wiki/Royal_Palace_of_Farrog",
-    "https://malazan.fandom.com/wiki/Korbal_Broach",
-    "https://malazan.fandom.com/wiki/Party_of_Five",
-    "https://malazan.fandom.com/wiki/Indifferent_God",
-    "https://malazan.fandom.com/wiki/Emancipor_Reese",
-    "https://malazan.fandom.com/wiki/Ophal_D%27Neeth_Flatroq",
-    "https://malazan.fandom.com/wiki/N%27Gorm_the_Lesser",
-    "https://malazan.fandom.com/wiki/Nightmaria",
-    "https://us.macmillan.com/books/9781250768148/thefiendsofnightmaria/",
-    "https://malazan.fandom.com/wiki/Binfun",
-    "https://malazan.fandom.com/wiki/Shartorial_Infelance",
-    "https://malazan.fandom.com/wiki/Brash_Phluster",
-    "https://malazan.fandom.com/wiki/Apto_Canavalian",
-    "https://malazan.fandom.com/wiki/Avas_Didion_Flicker",
-    "https://malazan.fandom.com/wiki/Relish_Chanter",
-    "https://malazan.fandom.com/wiki/Tiny_Chanter",
-    "https://malazan.fandom.com/wiki/Tulgord_Vise",
-    "https://malazan.fandom.com/wiki/Steck_Marynd",
-    "https://malazan.fandom.com/wiki/Flail_Their_Limbs",
-    "https://malazan.fandom.com/wiki/Midge_Chanter",
-    "https://malazan.fandom.com/wiki/Plaintly_Grasp",
-    "https://malazan.fandom.com/wiki/Barunko",
-    "https://malazan.fandom.com/wiki/Symondenalian_Niksos",
-    "https://malazan.fandom.com/wiki/Le_Groutt",
-    "https://malazan.fandom.com/wiki/Mortari",
-    "https://malazan.fandom.com/wiki/Lurma_Spilibus",
-    "https://malazan.fandom.com/wiki/Dam_Loudly_Heer",
-    "https://malazan.fandom.com/wiki/Farrog"
+    "Steven Erikson, The Fiends of Nightmaria (Tor, 2016), Part 1, Embassy & Dungeon",
+    "Steven Erikson, The Fiends of Nightmaria (Tor, 2016), Part 1, Throne & Crypts",
+    "Steven Erikson, The Fiends of Nightmaria (Tor, 2016), Part 1, Postern & Tunnels",
+    "Steven Erikson, The Fiends of Nightmaria (Tor, 2016), Part 2, Flight from Farrog"
   ],
-  "limits": "The rooms of the palace are all in the book. How they are stacked is a guess, from what is said to be above or below. The army marching on Farrog is out of sight.",
+  "limits": "Palace tiers, Nightmarian Embassy, dungeons, and postern tunnels are stacked schematically from spatial cues in The Fiends of Nightmaria (Tor, 2016).",
   "routes": [
     {
       "name": "Bauchelain",
       "stops": [
-        "Farrog ferry",
-        "Farrog",
-        "Throne room",
-        "Conjuration chamber",
-        "Throne room",
-        "Palace stables",
+        "Farrog ferry", "Farrog", "Throne room", "Conjuration chamber", "Throne room", "Palace stables",
         "Farrog gate"
       ],
       "note": "He cuts off the king’s head and takes the throne. In the crypts he summons demons to look for a lost god. A war he started comes back at him, and he leaves by the city gate with his sword alight.",
-      "refs": [
-        1,
-        2
-      ],
-      "time": "Straight after the Great Dry · sections 3 to 31"
+      "refs": [0, 1, 2, 3],
+      "time": "Straight after the Great Dry · sections 3 to 31",
+      "visits": [
+        {
+          "id": "fon-bauchelain/v1",
+          "place": "Farrog ferry",
+          "label": "Stepping off the ferry",
+          "locator": "Part 1",
+          "note": "Arriving from the Great Dry, Bauchelain steps into Farrog with the captured god.",
+          "refs": [0]
+        },
+        {
+          "id": "fon-bauchelain/v2",
+          "place": "Farrog",
+          "label": "Usurping the city",
+          "locator": "Part 1",
+          "note": "He swiftly deposes King N’Gorm the Lesser and claims Farrog’s crown.",
+          "refs": [1]
+        },
+        {
+          "id": "fon-bauchelain/v3",
+          "place": "Throne room",
+          "label": "King Bauchelain’s throne",
+          "locator": "Part 1",
+          "note": "Receiving scaled Nightmarian Ambassador Ophal, he hears war declared.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "fon-bauchelain/v4",
+          "place": "Conjuration chamber",
+          "label": "Summoning a demon prince",
+          "locator": "Part 1",
+          "note": "In the conjuration crypt he calls a demon prince to hunt the escaped god.",
+          "refs": [1]
+        },
+        {
+          "id": "fon-bauchelain/v5",
+          "place": "Throne room",
+          "label": "Leaving an enthroned mouse",
+          "locator": "Part 1",
+          "note": "Bauchelain leaves a demonic mouse upon the throne as a parting joke.",
+          "refs": [1]
+        },
+        {
+          "id": "fon-bauchelain/v6",
+          "place": "Palace stables",
+          "label": "Coach in the stables",
+          "locator": "Part 1",
+          "note": "Reese readies the black carriage as Farrog erupts into chaos.",
+          "refs": [2]
+        },
+        {
+          "id": "fon-bauchelain/v7",
+          "place": "Farrog gate",
+          "label": "Flaming warren flight",
+          "locator": "Part 2",
+          "note": "With Farrog burning behind them, Bauchelain drives straight into a flaming warren.",
+          "refs": [3]
+        }
+      ]
     },
     {
       "name": "Korbal Broach",
-      "stops": [
-        "Farrog ferry",
-        "Farrog",
-        "Dungeons",
-        "Throne room",
-        "Chamber of Collections"
-      ],
+      "stops": ["Farrog ferry", "Farrog", "Dungeons", "Throne room", "Chamber of Collections"],
       "note": "He makes himself Grand Bishop, beheads the priests and locks a god in the cellar. He keeps his collection below the palace, and flies away as a crow when the army comes.",
-      "refs": [
-        3,
-        4,
-        5
-      ],
-      "time": "Straight after the Great Dry · sections 3 to 21"
+      "refs": [0, 1, 2, 3],
+      "time": "Straight after the Great Dry · sections 3 to 21",
+      "visits": [
+        {
+          "id": "fon-broach/v1",
+          "place": "Farrog ferry",
+          "label": "Arrival at Farrog",
+          "locator": "Part 1",
+          "note": "Broach lands off the dusk ferry beside Bauchelain.",
+          "refs": [0]
+        },
+        {
+          "id": "fon-broach/v2",
+          "place": "Farrog",
+          "label": "Grand Bishop’s purge",
+          "locator": "Part 1",
+          "note": "He names himself Grand Bishop and beheads the cathedral clergy.",
+          "refs": [1]
+        },
+        {
+          "id": "fon-broach/v3",
+          "place": "Dungeons",
+          "label": "Caging the Indifferent God",
+          "locator": "Part 1",
+          "note": "Broach locks the ferryman-bound god in the deepest dungeon.",
+          "refs": [1]
+        },
+        {
+          "id": "fon-broach/v4",
+          "place": "Throne room",
+          "label": "Royal council",
+          "locator": "Part 1",
+          "note": "He attends King Bauchelain briefly in the throne room.",
+          "refs": [1]
+        },
+        {
+          "id": "fon-broach/v5",
+          "place": "Chamber of Collections",
+          "label": "Chamber of Collections",
+          "locator": "Part 1–2",
+          "note": "Preserving Dam Loudly Heer’s head below, Broach rides the fire updrafts as a crow.",
+          "refs": [2, 3]
+        }
+      ]
     },
     {
       "name": "Emancipor Reese",
       "stops": [
-        "Farrog ferry",
-        "Farrog",
-        "Throne room",
-        "Conjuration chamber",
-        "Throne room",
-        "Palace stables",
+        "Farrog ferry", "Farrog", "Throne room", "Conjuration chamber", "Throne room", "Palace stables",
         "Farrog gate"
       ],
       "note": "He listens to the king think aloud, is used as bait for a demon prince, shows in the ambassador, and gets the carriage ready in a hurry.",
-      "refs": [
-        6,
-        7
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 3 to 31"
     },
     {
       "name": "Indifferent God",
-      "stops": [
-        "Farrog ferry",
-        "Farrog",
-        "Dungeons",
-        "Palace tunnels"
-      ],
+      "stops": ["Farrog ferry", "Farrog", "Dungeons", "Palace tunnels"],
       "note": "Locked up inside the ferryman, he slips out of the body and drifts through the cellars in search of another. The one he finds is not dignified.",
-      "refs": [
-        5
-      ],
+      "refs": [0, 2],
       "time": "Straight after the Great Dry · sections 3 to 23"
     },
     {
       "name": "N’Gorm the Lesser",
-      "stops": [
-        "Throne room"
-      ],
-      "note": "King of Farrog until the ferry comes in.",
-      "refs": [
-        1,
-        8
-      ],
+      "stops": ["Throne room", "Torture chamber"],
+      "note": "Deposed King of Farrog whose severed head ends up hanging as a grim trophy inside Royal Torturer Binfun’s chamber.",
+      "refs": [0, 1],
       "time": "Straight after the Great Dry · section 3"
     },
     {
       "name": "Ophal D’Neeth Flatroq",
-      "stops": [
-        "Nightmarian embassy",
-        "Throne room",
-        "Nightmarian embassy"
-      ],
+      "stops": ["Nightmarian embassy", "Throne room", "Nightmarian embassy"],
       "note": "The ambassador of Nightmaria, scaly, stooped and homesick. He brings the king a declaration of war.",
-      "refs": [
-        7,
-        9,
-        10
-      ],
-      "time": "Straight after the Great Dry · sections 1 to 16"
-    },
-    {
-      "name": "Binfun",
-      "stops": [
-        "Torture chamber"
-      ],
-      "note": "The royal torturer, proud of his work until the seneschal stabs him.",
-      "refs": [
-        11,
-        12
-      ],
-      "time": "Straight after the Great Dry · sections 4 to 10"
+      "refs": [0, 1],
+      "time": "Straight after the Great Dry · sections 1 to 16",
+      "visits": [
+        {
+          "id": "fon-ophal/v1",
+          "place": "Nightmarian embassy",
+          "label": "Nightmarian Embassy",
+          "locator": "Part 1",
+          "note": "Courier Beetle Praata brings the war declaration to scaled Ambassador Ophal.",
+          "refs": [0]
+        },
+        {
+          "id": "fon-ophal/v2",
+          "place": "Throne room",
+          "label": "Declaring war at court",
+          "locator": "Part 1",
+          "note": "Ophal confronts usurper King Bauchelain over Pin Dollop’s caravan raids.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "fon-ophal/v3",
+          "place": "Nightmarian embassy",
+          "label": "Return to the embassy",
+          "locator": "Part 1",
+          "note": "His duty discharged, Ophal retreats to the dank embassy as Nightmaria marches.",
+          "refs": [0]
+        }
+      ]
     },
     {
       "name": "Shartorial Infelance",
-      "stops": [
-        "Royal palace",
-        "Torture chamber",
-        "Armoury",
-        "Palace tunnels",
-        "Apothecary",
-        "Throne room"
-      ],
-      "note": "The seneschal changes sides, kills the torturer and leads the prisoners up through the palace to the throne.",
-      "refs": [
-        12
-      ],
+      "stops": ["Royal palace", "Torture chamber", "Armoury", "Palace tunnels", "Apothecary", "Throne room"],
+      "note": "Switching sides, the seneschal stabs Royal Torturer Binfun in the dungeon, frees the prisoners from the rack, and leads them upward through the armory and tunnels to the throne.",
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 4 to 28"
     },
     {
       "name": "Brash Phluster",
-      "stops": [
-        "Farrog",
-        "Torture chamber",
-        "Armoury",
-        "Palace tunnels",
-        "Apothecary",
-        "Farrog"
-      ],
+      "stops": ["Farrog", "Torture chamber", "Armoury", "Palace tunnels", "Apothecary", "Farrog"],
       "note": "He has won the prize and been arrested for it. Freed, he lingers over a potion and walks out of the palace alone.",
-      "refs": [
-        13
-      ],
+      "refs": [0, 2],
       "time": "Straight after the Great Dry · sections 4 to 24"
     },
     {
       "name": "Apto Canavalian",
-      "stops": [
-        "Torture chamber",
-        "Armoury",
-        "Palace tunnels",
-        "Apothecary",
-        "Farrog"
-      ],
+      "stops": ["Torture chamber", "Armoury", "Palace tunnels", "Apothecary", "Farrog"],
       "note": "The judge is freed with the others and runs when demons reach the apothecary.",
-      "refs": [
-        14
-      ],
+      "refs": [0, 2],
       "time": "Straight after the Great Dry · sections 4 to 23"
     },
     {
-      "name": "Avas Didion Flicker",
-      "stops": [
-        "Farrog"
-      ],
-      "note": "He has already left the city with Relish Chanter, and nobody knows where for.",
-      "refs": [
-        15,
-        16
-      ],
-      "time": "Straight after the Great Dry · before section 4"
-    },
-    {
-      "name": "Relish Chanter",
-      "stops": [
-        "Farrog"
-      ],
-      "note": "Gone with Flicker before the tale begins. Her brothers talk of little else.",
-      "refs": [
-        16,
-        17
-      ],
-      "time": "Straight after the Great Dry · before section 4"
-    },
-    {
       "name": "Tulgord Vise",
-      "stops": [
-        "Torture chamber",
-        "Armoury",
-        "Palace tunnels",
-        "Apothecary",
-        "Throne room"
-      ],
+      "stops": ["Torture chamber", "Armoury", "Palace tunnels", "Apothecary", "Throne room"],
       "note": "Freed from the torturer, he fights thieves in a tunnel and demons among the medicines, and finds the throne taken by a mouse.",
-      "refs": [
-        12,
-        18
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 4 to 28"
     },
     {
       "name": "Steck Marynd",
-      "stops": [
-        "Torture chamber",
-        "Armoury",
-        "Palace tunnels",
-        "Apothecary",
-        "Throne room"
-      ],
-      "note": "He shoots the mouse on the throne. It is a demon, and it grows until the palace comes down.",
-      "refs": [
-        2,
-        19
-      ],
+      "stops": ["Torture chamber", "Armoury", "Palace tunnels", "Apothecary", "Throne room"],
+      "note": "Freed from Binfun’s rack, Steck climbs through tunnels and apothecary to shoot the enthroned demonic mouse, which swells until Farrog’s royal palace collapses.",
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 4 to 28"
     },
     {
       "name": "Tiny Chanter",
-      "stops": [
-        "Torture chamber",
-        "Armoury",
-        "Palace tunnels",
-        "Apothecary",
-        "Throne room"
-      ],
-      "note": "He survived the cliff and the river. He does not listen when a demon prince tells him to leave the mouse alone.",
-      "refs": [
-        17,
-        20
-      ],
+      "stops": ["Torture chamber", "Armoury", "Palace tunnels", "Apothecary", "Throne room"],
+      "note": "Surviving the Great Dry cliff while sister Relish rides off with Flicker, Tiny breaks free of Binfun’s rack and ignores Flail Their Limbs’s warning over the enthroned mouse.",
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 4 to 28"
     },
     {
       "name": "Flea Chanter",
-      "stops": [
-        "Torture chamber",
-        "Armoury",
-        "Palace tunnels",
-        "Apothecary",
-        "Throne room"
-      ],
+      "stops": ["Torture chamber", "Armoury", "Palace tunnels", "Apothecary", "Throne room"],
       "note": "He goes with his brothers from the cells to the throne.",
-      "refs": [
-        17,
-        21
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 4 to 28"
     },
     {
       "name": "Midge Chanter",
-      "stops": [
-        "Torture chamber",
-        "Armoury",
-        "Palace tunnels",
-        "Apothecary",
-        "Throne room"
-      ],
+      "stops": ["Torture chamber", "Armoury", "Palace tunnels", "Apothecary", "Throne room"],
       "note": "He goes with his brothers from the cells to the throne.",
-      "refs": [
-        17,
-        21
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 4 to 28"
     },
     {
       "name": "Plaintly Grasp",
       "stops": [
-        "Pink’s Tavern",
-        "Royal palace",
-        "Postern",
-        "Palace tunnels",
-        "Chamber of Collections",
-        "Palace tunnels",
-        "Postern",
-        "Farrog"
+        "Pink’s Tavern", "Royal palace", "Postern", "Palace tunnels", "Chamber of Collections", "Palace tunnels",
+        "Postern", "Farrog"
       ],
       "note": "She gathers the old gang at her table in Pink’s Tavern and declares the job a success when they are handed their leader’s head.",
-      "refs": [
-        4,
-        22
-      ],
-      "time": "Straight after the Great Dry · sections 2 to 26"
+      "refs": [0, 2, 3],
+      "time": "Straight after the Great Dry · sections 2 to 26",
+      "visits": [
+        {
+          "id": "fon-plaintly/v1",
+          "place": "Pink’s Tavern",
+          "label": "Pink’s Tavern muster",
+          "locator": "Part 1",
+          "note": "Plaintly Grasp gathers six burglars calling themselves the Party of Five.",
+          "refs": [2]
+        },
+        {
+          "id": "fon-plaintly/v2",
+          "place": "Royal palace",
+          "label": "Spiked palace wall",
+          "locator": "Part 1",
+          "note": "Barunko hurls climbers onto the corpse-spiked citadel battlements.",
+          "refs": [2]
+        },
+        {
+          "id": "fon-plaintly/v3",
+          "place": "Postern",
+          "label": "Postern gate picked",
+          "locator": "Part 1",
+          "note": "Lurma Spilibus picks the rusted postern lock into the foundations.",
+          "refs": [2]
+        },
+        {
+          "id": "fon-plaintly/v4",
+          "place": "Palace tunnels",
+          "label": "Underground tunnels",
+          "locator": "Part 1",
+          "note": "They clash with freed Nehemothanai prisoners in the dark passages.",
+          "refs": [2]
+        },
+        {
+          "id": "fon-plaintly/v5",
+          "place": "Chamber of Collections",
+          "label": "Guildmaster’s head",
+          "locator": "Part 1",
+          "note": "Inside Broach’s chamber they recover only Dam Loudly Heer’s severed head.",
+          "refs": [2]
+        },
+        {
+          "id": "fon-plaintly/v6",
+          "place": "Palace tunnels",
+          "label": "Flight through tunnels",
+          "locator": "Part 1",
+          "note": "Haunted by the escaped god, the gang races back toward the gate.",
+          "refs": [2]
+        },
+        {
+          "id": "fon-plaintly/v7",
+          "place": "Postern",
+          "label": "Back out the postern",
+          "locator": "Part 1",
+          "note": "They slip clear of the crumbling citadel foundations.",
+          "refs": [2]
+        },
+        {
+          "id": "fon-plaintly/v8",
+          "place": "Farrog",
+          "label": "Wrong getaway carriage",
+          "locator": "Part 1–2",
+          "note": "Declaring the heist a triumph, they hide inside a fleeing coach.",
+          "refs": [2, 3]
+        }
+      ]
     },
     {
       "name": "Barunko",
       "stops": [
-        "Pink’s Tavern",
-        "Royal palace",
-        "Postern",
-        "Palace tunnels",
-        "Chamber of Collections",
-        "Palace tunnels",
-        "Postern",
-        "Farrog"
+        "Pink’s Tavern", "Royal palace", "Postern", "Palace tunnels", "Chamber of Collections", "Palace tunnels",
+        "Postern", "Farrog"
       ],
       "note": "The muscle. On the way out he works out that the Party of Five has always had six people in it.",
-      "refs": [
-        4,
-        23
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 2 to 26"
     },
     {
       "name": "Symondenalian Niksos",
       "stops": [
-        "Pink’s Tavern",
-        "Royal palace",
-        "Postern",
-        "Palace tunnels",
-        "Chamber of Collections",
-        "Palace tunnels",
-        "Postern",
-        "Farrog"
+        "Pink’s Tavern", "Royal palace", "Postern", "Palace tunnels", "Chamber of Collections", "Palace tunnels",
+        "Postern", "Farrog"
       ],
       "note": "The knife. He uses it on Brash Phluster when the two groups run into each other in a tunnel.",
-      "refs": [
-        4,
-        24
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 2 to 26"
     },
     {
       "name": "Le Groutt",
       "stops": [
-        "Pink’s Tavern",
-        "Royal palace",
-        "Postern",
-        "Palace tunnels",
-        "Chamber of Collections",
-        "Palace tunnels",
-        "Postern",
-        "Farrog"
+        "Pink’s Tavern", "Royal palace", "Postern", "Palace tunnels", "Chamber of Collections", "Palace tunnels",
+        "Postern", "Farrog"
       ],
       "note": "A climber. Barunko throws him at the top of the palace wall, where there are spikes.",
-      "refs": [
-        4,
-        25
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 2 to 26"
     },
     {
       "name": "Mortari",
       "stops": [
-        "Pink’s Tavern",
-        "Royal palace",
-        "Postern",
-        "Palace tunnels",
-        "Chamber of Collections",
-        "Palace tunnels",
-        "Postern",
-        "Farrog"
+        "Pink’s Tavern", "Royal palace", "Postern", "Palace tunnels", "Chamber of Collections", "Palace tunnels",
+        "Postern", "Farrog"
       ],
       "note": "Le Groutt’s partner. Barunko throws him at the palace wall as well, and he is never quite the same.",
-      "refs": [
-        4,
-        26
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 2 to 26"
     },
     {
       "name": "Lurma Spilibus",
       "stops": [
-        "Pink’s Tavern",
-        "Royal palace",
-        "Postern",
-        "Palace tunnels",
-        "Chamber of Collections",
-        "Palace tunnels",
-        "Postern",
-        "Farrog"
+        "Pink’s Tavern", "Royal palace", "Postern", "Palace tunnels", "Chamber of Collections", "Palace tunnels",
+        "Postern", "Farrog"
       ],
       "note": "The fingers of the party. She picks the lock of the old gate after the climbing goes wrong.",
-      "refs": [
-        4,
-        27
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 2 to 26"
     },
     {
       "name": "Dam Loudly Heer",
-      "stops": [
-        "Dungeons",
-        "Chamber of Collections"
-      ],
+      "stops": ["Dungeons", "Chamber of Collections"],
       "note": "Head of the Thieves’ Guild, arrested two days earlier. When her rescuers arrive the head is all there is to rescue.",
-      "refs": [
-        4,
-        28
-      ],
+      "refs": [0, 2],
       "time": "Straight after the Great Dry · sections 2 to 18"
     },
     {
       "name": "Flail Their Limbs",
-      "stops": [
-        "Conjuration chamber",
-        "Dungeons",
-        "Throne room"
-      ],
+      "stops": ["Conjuration chamber", "Dungeons", "Throne room"],
       "note": "A demon prince called away from dinner to hunt for the missing god. He fails, and goes up to warn the hunters about the mouse.",
-      "refs": [
-        20
-      ],
+      "refs": [1, 3],
       "time": "Straight after the Great Dry · sections 9 to 27"
     },
     {
-      "name": "Enthroned demonic mouse",
-      "stops": [
-        "Throne room"
-      ],
-      "note": "Bauchelain’s last joke on Farrog.",
-      "refs": [
-        2,
-        20
-      ],
-      "time": "Straight after the Great Dry · sections 27 and 28"
-    },
-    {
       "name": "The household in power",
-      "members": [
-        "Bauchelain",
-        "Korbal Broach",
-        "Emancipor Reese"
-      ],
-      "stops": [
-        "Farrog ferry",
-        "Farrog",
-        "Throne room"
-      ],
+      "members": ["Bauchelain", "Korbal Broach", "Emancipor Reese"],
+      "stops": ["Farrog ferry", "Farrog", "Throne room"],
       "note": "King, Grand Bishop and manservant, a few hours after stepping off the ferry.",
-      "refs": [
-        1,
-        29
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · section 3"
     },
     {
       "name": "Nehemothanai",
-      "members": [
-        "Tulgord Vise",
-        "Steck Marynd",
-        "Tiny Chanter",
-        "Flea Chanter",
-        "Midge Chanter"
-      ],
-      "stops": [
-        "Torture chamber",
-        "Armoury",
-        "Palace tunnels",
-        "Apothecary",
-        "Throne room"
-      ],
+      "members": ["Tulgord Vise", "Steck Marynd", "Tiny Chanter", "Flea Chanter", "Midge Chanter"],
+      "stops": ["Torture chamber", "Armoury", "Palace tunnels", "Apothecary", "Throne room"],
       "note": "Let out by the seneschal, the hunters go up through the palace to a throne room their enemies have just left.",
-      "refs": [
-        12,
-        20
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 4 to 28"
     },
     {
       "name": "Party of Five",
-      "members": [
-        "Barunko",
-        "Symondenalian Niksos",
-        "Le Groutt",
-        "Lurma Spilibus",
-        "Mortari",
-        "Plaintly Grasp"
-      ],
+      "members": ["Barunko", "Symondenalian Niksos", "Le Groutt", "Lurma Spilibus", "Mortari", "Plaintly Grasp"],
       "stops": [
-        "Pink’s Tavern",
-        "Royal palace",
-        "Postern",
-        "Palace tunnels",
-        "Chamber of Collections",
-        "Palace tunnels",
-        "Postern",
-        "Farrog"
+        "Pink’s Tavern", "Royal palace", "Postern", "Palace tunnels", "Chamber of Collections", "Palace tunnels",
+        "Postern", "Farrog"
       ],
       "note": "Six thieves fail to climb the palace wall, go in by an old back gate, wander the tunnels and come out with a head. They hide in a passing carriage, which is the wrong one.",
-      "refs": [
-        4,
-        22
-      ],
+      "refs": [0, 3],
       "time": "Straight after the Great Dry · sections 2 to 26"
     }
   ]

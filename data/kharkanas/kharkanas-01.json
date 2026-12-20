@@ -2,961 +2,882 @@
   "title": "Forge of Darkness",
   "series": "The Kharkanas Trilogy",
   "sources": [
-    "https://malazan.fandom.com/wiki/Forge_of_Darkness/Chapter_1",
-    "https://www.reddit.com/r/Malazan/comments/1cwphit",
-    "https://malazan.fandom.com/wiki/Forge_of_Darkness/Chapter_8",
-    "https://malazan.fandom.com/wiki/Olar_Ethil",
-    "https://malazan.fandom.com/wiki/Gothos",
-    "https://www.reddit.com/r/Malazan/comments/1degkm9/forge_of_darkness_chapter_20_summary/",
-    "https://malazan.fandom.com/wiki/Draconus",
-    "https://malazan.fandom.com/wiki/Feren",
-    "https://www.reddit.com/r/Malazan/comments/1dagbjt",
-    "https://www.reddit.com/r/Malazan/comments/1ddrgqe",
-    "https://malazan.fandom.com/wiki/Galak",
-    "https://malazan.fandom.com/wiki/Haut",
-    "https://malazan.fandom.com/wiki/Korya_Delath",
-    "https://www.reddit.com/r/Malazan/comments/1d9npzb",
-    "https://malazan.fandom.com/wiki/Forge_of_Darkness/Chapter_6",
-    "https://malazan.fandom.com/wiki/Forge_of_Darkness/Chapter_9",
-    "https://malazan.fandom.com/wiki/Gripp_Galas",
-    "https://www.reddit.com/r/Malazan/comments/1d2ydns",
-    "https://www.reddit.com/r/Malazan/comments/1d853oq",
-    "https://malazan.fandom.com/wiki/Sandalath_Drukorlat",
-    "https://malazan.fandom.com/wiki/Nerys_Drukorlat",
-    "https://malazan.fandom.com/wiki/Wreneck",
-    "https://malazan.fandom.com/wiki/Sukul_Ankhadu",
-    "https://www.reddit.com/r/Malazan/comments/1d2uugs",
-    "https://malazan.fandom.com/wiki/Forge_of_Darkness/Chapter_14",
-    "https://malazan.fandom.com/wiki/Enesdia",
-    "https://malazan.fandom.com/wiki/Ephalla",
-    "https://malazan.fandom.com/wiki/Anomander_Rake",
-    "https://malazan.fandom.com/wiki/Andarist",
-    "https://malazan.fandom.com/wiki/Hust_Henarald",
-    "https://malazan.fandom.com/wiki/T%27riss",
-    "https://malazan.fandom.com/wiki/Resh",
-    "https://malazan.fandom.com/wiki/Caplo_Dreem",
-    "https://malazan.fandom.com/wiki/Syntara",
-    "https://www.reddit.com/r/Malazan/comments/1ddj5qu",
-    "https://malazan.fandom.com/wiki/Renarr",
-    "https://reactormag.com/malazan-reread-of-the-fallen-forge-of-darkness-chapter-two/",
-    "https://malazan.fandom.com/wiki/Hunn_Raal"
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 1–3",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 4–6",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 7–9",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 10–12",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 13–15",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 16–18",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 19–20"
   ],
+  "limits": "Bearings follow prose rides and the regional frontispiece map; southern Forulkan lands and the western Ilnap sea strand lie off-sheet.",
   "routes": [
     {
       "name": "Arathan",
-      "stops": [
-        "Dracons Hold",
-        "Bareth Solitude",
-        "Azathanai village",
-        "Omtose Phellack"
-      ],
-      "note": "After crossing the Solitude with his father, Arathan stays in the Empty City to help Gothos write his Folly.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
+      "major": true,
+      "tint": "#6a4a7a",
+      "time": "Ch. 1, 5, 8, 11, 16, 20",
+      "refs": [0, 1, 2, 3, 5, 6],
+      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village", "Omtose Phellack", "Tower of Hate"],
+      "note": "Draconus takes his bastard son west across Bareth Solitude, past Olar Ethil’s wrath, and leaves him in Gothos’s keeping.",
+      "visits": [
+        {
+          "id": "fod-arathan/v1",
+          "place": "Dracons Hold",
+          "label": "Departure from Dracons Hold",
+          "locator": "Ch. 1",
+          "note": "Arathan rides out of his father’s northern keep beside Sagander and Raskan’s escort.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-arathan/v2",
+          "place": "Bareth Solitude",
+          "label": "Crossing Bareth Solitude",
+          "locator": "Ch. 5",
+          "note": "The column crosses the cobble beach ridges of the ancient dry seabed.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-arathan/v3",
+          "place": "Azathanai Village",
+          "label": "Encounter with Olar Ethil",
+          "locator": "Ch. 8–11",
+          "note": "Olar Ethil confronts father and son and denies any maternal claim on Arathan.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "fod-arathan/v4",
+          "place": "Omtose Phellack",
+          "label": "The Empty City",
+          "locator": "Ch. 16",
+          "note": "Draconus leads Arathan into ruined Omtose Phellack to free Hood from ice.",
+          "refs": [5]
+        },
+        {
+          "id": "fod-arathan/v5",
+          "place": "Tower of Hate",
+          "label": "Ward of Gothos",
+          "locator": "Ch. 16–20",
+          "note": "Arathan remains at the white Tower of Hate to serve Gothos.",
+          "refs": [5, 6]
+        }
+      ]
     },
     {
       "name": "Draconus",
-      "stops": [
-        "Dracons Hold",
-        "Bareth Solitude",
-        "Azathanai village",
-        "Omtose Phellack",
-        "Kharkanas"
-      ],
-      "note": "He leaves Arathan with Gothos and returns to Mother Dark bearing the Terondai. His return is shown only by its endpoints.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        6,
-        4
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
+      "major": true,
+      "tint": "#5c3b5e",
+      "time": "Ch. 1, 5, 8, 16, 20",
+      "refs": [0, 1, 2, 5, 6],
+      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village", "Omtose Phellack", "Kharkanas"],
+      "note": "Leaving Arathan in Jaghut lands after confronting Errastas and Kilmandaros, Draconus returns to Mother Dark with the Terondai.",
+      "visits": [
+        {
+          "id": "fod-draconus/v1",
+          "place": "Dracons Hold",
+          "label": "Consort leaves Dracons",
+          "locator": "Ch. 1",
+          "note": "Srela’s adopted heir rides west across the Azathanai bridge to settle Elder accounts.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-draconus/v2",
+          "place": "Bareth Solitude",
+          "label": "West across the Solitude",
+          "locator": "Ch. 5",
+          "note": "Draconus presses onward with Raskan, Rint, and Feren after Sagander’s injury.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-draconus/v3",
+          "place": "Azathanai Village",
+          "label": "Reckoning over Karish",
+          "locator": "Ch. 8, 16",
+          "note": "Draconus faces Olar Ethil and warns Kilmandaros of her son’s murder of Karish.",
+          "refs": [2, 5]
+        },
+        {
+          "id": "fod-draconus/v4",
+          "place": "Omtose Phellack",
+          "label": "Omtose Phellack pact",
+          "locator": "Ch. 16",
+          "note": "He leaves Arathan with Gothos in the Empty City.",
+          "refs": [5]
+        },
+        {
+          "id": "fod-draconus/v5",
+          "place": "Kharkanas",
+          "label": "Return to the Citadel",
+          "locator": "Ch. 20",
+          "note": "Draconus returns to Mother Dark in Kharkanas to carve the Gate of Darkness.",
+          "refs": [6]
+        }
+      ]
     },
     {
       "name": "Raskan",
-      "stops": [
-        "Dracons Hold",
-        "Bareth Solitude",
-        "Azathanai village"
-      ],
-      "note": "The sergeant leads the riders to ruins in the Solitude in chapter 8. He dies after the encounter with Olar Ethil.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        7
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
+      "tint": "#7a5c44",
+      "time": "Ch. 1, 5, 8",
+      "refs": [0, 1, 2],
+      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village"],
+      "note": "The Bordersword sergeant escorts Draconus across Bareth Solitude and dies after facing Olar Ethil in the western ruins.",
+      "visits": [
+        {
+          "id": "fod-raskan/v1",
+          "place": "Dracons Hold",
+          "label": "Escort musters",
+          "locator": "Ch. 1",
+          "note": "Sergeant Raskan commands the Borderswords detailed to ride west.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-raskan/v2",
+          "place": "Bareth Solitude",
+          "label": "Dry seabed march",
+          "locator": "Ch. 5",
+          "note": "Raskan guides the party across Bareth Solitude after sending Sagander back.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-raskan/v3",
+          "place": "Azathanai Village",
+          "label": "Raskan’s end",
+          "locator": "Ch. 8",
+          "note": "He falls after the Azathanai encounter west of the Solitude.",
+          "refs": [2]
+        }
+      ]
     },
     {
-      "name": "Rint",
-      "stops": [
-        "Dracons Hold",
-        "Bareth Solitude",
-        "Azathanai village",
-        "Riven",
-        "Dracons Hold"
-      ],
-      "note": "Rint turns back with Feren, finds Riven devastated and rides against Dracons Hold in chapter 19.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        7,
-        8,
-        9
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering to Eve of War"
+      "name": "Rint & Feren",
+      "tint": "#8a523c",
+      "time": "Ch. 1, 8, 17–19",
+      "refs": [0, 2, 5, 6],
+      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village", "Riven", "Dracons Hold"],
+      "note": "Surviving the western escort, Rint and Feren return to find Riven massacred and ride with Borderswords against Dracons Hold.",
+      "visits": [
+        {
+          "id": "fod-rint-feren/v1",
+          "place": "Dracons Hold",
+          "label": "Riding out with Draconus",
+          "locator": "Ch. 1",
+          "note": "Rint and Feren leave Dracons Hold under Sergeant Raskan.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-rint-feren/v2",
+          "place": "Bareth Solitude",
+          "label": "Across Bareth Solitude",
+          "locator": "Ch. 5",
+          "note": "They push into the barren western flats with Arathan.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-rint-feren/v3",
+          "place": "Azathanai Village",
+          "label": "Olar Ethil’s omen",
+          "locator": "Ch. 8",
+          "note": "Olar Ethil reveals Feren’s pregnancy before the pair turn east.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-rint-feren/v4",
+          "place": "Riven",
+          "label": "Massacre at Riven",
+          "locator": "Ch. 17–18",
+          "note": "They find Riven slaughtered by raiders disguised as Dracons Houseblades.",
+          "refs": [5]
+        },
+        {
+          "id": "fod-rint-feren/v5",
+          "place": "Dracons Hold",
+          "label": "Bordersword assault",
+          "locator": "Ch. 19",
+          "note": "Rint and Feren ride with angry Borderswords upon Dracons Hold.",
+          "refs": [6]
+        }
+      ]
     },
     {
-      "name": "Feren",
-      "stops": [
-        "Dracons Hold",
-        "Bareth Solitude",
-        "Azathanai village",
-        "Riven",
-        "Dracons Hold"
-      ],
-      "note": "Olar Ethil reveals Feren’s pregnancy. Back at Riven, Feren joins the Borderswords riding on the hold.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        7,
-        8,
-        9
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering to Eve of War"
-    },
-    {
-      "name": "Galak",
-      "stops": [
-        "Dracons Hold",
-        "Abara Delack",
-        "Riven",
-        "Dracons Hold"
-      ],
-      "note": "He takes the wounded tutor to Abara Delack in chapter 5. The reunion with the returning escort before Riven has no fixed location.",
-      "refs": [
-        0,
-        1,
-        10,
-        8,
-        9
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering to Eve of War"
-    },
-    {
-      "name": "Ville",
-      "stops": [
-        "Dracons Hold",
-        "Abara Delack",
-        "Riven",
-        "Dracons Hold"
-      ],
-      "note": "He takes the wounded tutor to Abara Delack in chapter 5. The reunion with the returning escort before Riven has no fixed location.",
-      "refs": [
-        0,
-        1,
-        10,
-        8,
-        9
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering to Eve of War"
+      "name": "Galak & Ville",
+      "tint": "#70564a",
+      "time": "Ch. 5, 17–19",
+      "refs": [1, 5, 6],
+      "stops": ["Dracons Hold", "Abara Delack", "Riven", "Dracons Hold"],
+      "note": "Detailed to carry injured tutor Sagander to Abara Delack, the two Borderswords rejoin their troop at ruined Riven.",
+      "visits": [
+        {
+          "id": "fod-galak-ville/v1",
+          "place": "Dracons Hold",
+          "label": "Detached from escort",
+          "locator": "Ch. 1, 5",
+          "note": "Galak and Ville ride west with Draconus until Sagander’s accident.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "fod-galak-ville/v2",
+          "place": "Abara Delack",
+          "label": "Monks of Abara Delack",
+          "locator": "Ch. 5",
+          "note": "They deliver the wounded tutor to the healers at Abara Delack.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-galak-ville/v3",
+          "place": "Riven",
+          "label": "Ruins of Riven",
+          "locator": "Ch. 17",
+          "note": "They meet the returning escort amid Riven’s dead.",
+          "refs": [5]
+        },
+        {
+          "id": "fod-galak-ville/v4",
+          "place": "Dracons Hold",
+          "label": "March on Dracons",
+          "locator": "Ch. 19",
+          "note": "Convinced of Draconus’s guilt, they join the raid on his keep.",
+          "refs": [6]
+        }
+      ]
     },
     {
       "name": "Sagander",
-      "stops": [
-        "Dracons Hold",
-        "Abara Delack"
-      ],
-      "note": "An accident cuts short his journey. Two Borderswords take him to the monks at Abara Delack.",
-      "refs": [
-        0,
-        1,
-        10
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Draconus’s escort",
-      "stops": [
-        "Dracons Hold",
-        "Bareth Solitude",
-        "Azathanai village"
-      ],
-      "note": "The party splits before Abara Delack. Raskan, Rint and Feren continue west with father and son.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        10
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering",
-      "members": [
-        "Draconus",
-        "Arathan",
-        "Raskan",
-        "Rint",
-        "Feren",
-        "Galak",
-        "Ville",
-        "Sagander"
+      "tint": "#7d6844",
+      "time": "Ch. 1, 5, 18",
+      "refs": [0, 1, 5],
+      "stops": ["Dracons Hold", "Abara Delack"],
+      "note": "Arathan’s pompous tutor loses a leg on the road west and is left with the monks of Abara Delack.",
+      "visits": [
+        {
+          "id": "fod-sagander/v1",
+          "place": "Dracons Hold",
+          "label": "Tutor at Dracons Hold",
+          "locator": "Ch. 1",
+          "note": "Sagander rides out lecturing young Arathan.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-sagander/v2",
+          "place": "Abara Delack",
+          "label": "Left at Abara Delack",
+          "locator": "Ch. 5",
+          "note": "Galak and Ville carry him maimed to the monks of Abara Delack.",
+          "refs": [1]
+        }
       ]
     },
     {
-      "name": "Borderswords",
-      "stops": [
-        "Riven",
-        "Dracons Hold"
-      ],
-      "note": "After the massacre at Riven Keep the surviving riders muster against Dracons Hold.",
-      "refs": [
-        10,
-        7,
-        8,
-        9
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War",
-      "members": [
-        "Galak",
-        "Ville",
-        "Rint",
-        "Feren"
+      "name": "Haut & Korya Delath",
+      "major": true,
+      "tint": "#4c6278",
+      "time": "Ch. 3, 8, 16",
+      "refs": [0, 2, 5],
+      "stops": ["Haut’s Keep", "Spar of Andii", "Omtose Phellack"],
+      "note": "The northern Jaghut lord rides with his Tiste hostage Korya from the Arudine Hills to the Spar and Omtose Phellack.",
+      "visits": [
+        {
+          "id": "fod-haut-korya/v1",
+          "place": "Haut’s Keep",
+          "label": "Beneath the Arudine Hills",
+          "locator": "Ch. 3",
+          "note": "Haut tutors Korya Delath in his northernmost keep beside the Herelech.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-haut-korya/v2",
+          "place": "Spar of Andii",
+          "label": "Karish at the Spar",
+          "locator": "Ch. 8",
+          "note": "Korya discovers murdered Karish after Errastas and Sechul strike.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-haut-korya/v3",
+          "place": "Omtose Phellack",
+          "label": "Counsel in Omtose Phellack",
+          "locator": "Ch. 16",
+          "note": "Haut explains K’rul’s free blood-warrens on the road to the Empty City.",
+          "refs": [5]
+        }
       ]
-    },
-    {
-      "name": "Olar Ethil",
-      "stops": [
-        "Azathanai village"
-      ],
-      "note": "She confronts Draconus and his son at an Azathanai settlement west of the Tiste lands.",
-      "refs": [
-        3,
-        7
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Gothos",
-      "stops": [
-        "Omtose Phellack"
-      ],
-      "note": "At the Tower of Hate he receives Draconus and takes on a new assistant.",
-      "refs": [
-        4,
-        6
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
     },
     {
       "name": "Hood",
-      "stops": [
-        "Omtose Phellack",
-        "Jaghut Odhan"
-      ],
-      "note": "Draconus frees Hood in the city. The last point represents the vast gathering on the Odhan.",
-      "refs": [
-        4,
-        11,
-        12
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Korya Delath",
-      "stops": [
-        "Jaghut Odhan",
-        "Spar of Andii",
-        "Omtose Phellack"
-      ],
-      "note": "She leaves her teacher’s tower and finds Karish at the Spar. A visit to Varandas precedes the Empty City.",
-      "refs": [
-        11,
-        12,
-        2,
-        13
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Haut",
-      "stops": [
-        "Jaghut Odhan",
-        "Spar of Andii",
-        "Omtose Phellack"
-      ],
-      "note": "He takes Korya south to the Spar and then to Omtose Phellack in search of answers.",
-      "refs": [
-        11,
-        12,
-        2,
-        13
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Haut and his hostage",
-      "stops": [
-        "Jaghut Odhan",
-        "Spar of Andii",
-        "Omtose Phellack"
-      ],
-      "note": "The Odhan marks the area of Haut’s tower. The Spar and the city are schematic western landmarks.",
-      "refs": [
-        11,
-        12,
-        13
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering",
-      "members": [
-        "Haut",
-        "Korya Delath"
+      "tint": "#4f4169",
+      "time": "Ch. 16, 20",
+      "refs": [5, 6],
+      "stops": ["Omtose Phellack", "Hood’s Camp"],
+      "note": "After Karish’s murder, Hood leaves Omtose Phellack to gather Jaghut and mortal allies for his war against Death.",
+      "visits": [
+        {
+          "id": "fod-hood/v1",
+          "place": "Omtose Phellack",
+          "label": "Roused in the Empty City",
+          "locator": "Ch. 16",
+          "note": "Draconus confronts the mourning Jaghut lord in Omtose Phellack.",
+          "refs": [5]
+        },
+        {
+          "id": "fod-hood/v2",
+          "place": "Hood’s Camp",
+          "label": "Muster on the Odhan",
+          "locator": "Ch. 16–20",
+          "note": "Hood begins assembling his vast host across the western Jaghut Odhan.",
+          "refs": [5, 6]
+        }
       ]
     },
     {
-      "name": "Orfantal",
-      "stops": [
-        "Drukorlas estate",
-        "Toras",
-        "Tulla Hold",
-        "Kharkanas"
-      ],
-      "note": "The caravan camps near Toras and below Tulla Hold. Gripp brings the boy through the ambush to Hish in Kharkanas.",
-      "refs": [
-        14,
-        15,
-        16,
-        17,
-        18
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Haral",
-      "stops": [
-        "Drukorlas estate",
-        "Toras",
-        "Tulla Hold"
-      ],
-      "note": "He travels with Orfantal past Toras and Tulla. His final stand farther down the road gives the boy time to escape.",
-      "refs": [
-        14,
-        15,
-        16,
-        17,
-        18
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Gripp Galas",
-      "stops": [
-        "Drukorlas estate",
-        "Toras",
-        "Tulla Hold",
-        "Kharkanas",
-        "Andarist’s House",
-        "Kharkanas"
-      ],
-      "note": "Gripp saves Orfantal, takes him to the capital, then rides with Hish to the wedding site and returns to the city.",
-      "refs": [
-        14,
-        15,
-        16,
-        17,
-        18,
-        5
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Orfantal’s escort",
-      "stops": [
-        "Drukorlas estate",
-        "Toras",
-        "Tulla Hold",
-        "Kharkanas"
-      ],
-      "note": "Chapters 6 and 9 place the caravan at Toras and Tulla. Only Gripp and Orfantal complete this route together.",
-      "refs": [
-        14,
-        15,
-        16,
-        17,
-        18
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering",
-      "members": [
-        "Orfantal",
-        "Gripp Galas",
-        "Haral"
+      "name": "T’riss & Faror Hend",
+      "major": true,
+      "tint": "#2e6b6b",
+      "time": "Ch. 4, 7, 9, 12",
+      "refs": [1, 2, 3],
+      "stops": ["Vitr Shore", "Wardens’ Fort", "Yannis", "Yedan", "Kharkanas"],
+      "note": "Walking out of the caustic Sea of Vitr, T’riss crosses the Outer Reach, wakes the Shake river god, and confronts Mother Dark.",
+      "visits": [
+        {
+          "id": "fod-triss/v1",
+          "place": "Vitr Shore",
+          "label": "Emergence from the Vitr",
+          "locator": "Ch. 4",
+          "note": "T’riss steps unharmed from the silver caustic waves onto the shore.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-triss/v2",
+          "place": "Wardens’ Fort",
+          "label": "Wardens of Glimmer Fate",
+          "locator": "Ch. 4",
+          "note": "Faror Hend escorts the strange Azathanai past the Outer Reach post.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-triss/v3",
+          "place": "Yannis",
+          "label": "Sons of Yannis",
+          "locator": "Ch. 7, 9",
+          "note": "She rides south-west from Yannis past the Shake monastery.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-triss/v4",
+          "place": "Yedan",
+          "label": "River god awakened",
+          "locator": "Ch. 9",
+          "note": "East of Yedan near Youth Forest, T’riss stirs the dead river god.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-triss/v5",
+          "place": "Kharkanas",
+          "label": "Flood in Kharkanas",
+          "locator": "Ch. 9, 12",
+          "note": "T’riss enters Kharkanas as water surges through the Citadel avenues.",
+          "refs": [2, 3]
+        }
       ]
     },
     {
-      "name": "Risp",
-      "stops": [
-        "Tulla Hold",
-        "Riven"
-      ],
-      "note": "She searches the ravine near Tulla for Gripp. By chapter 17 she is leading the deception at Riven Keep.",
-      "refs": [
-        17,
-        8
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
-    },
-    {
-      "name": "Captain Silann",
-      "stops": [
-        "Tulla Hold",
-        "Riven"
-      ],
-      "note": "He reports the attack on Orfantal’s caravan near Tulla and later searches Riven Keep.",
-      "refs": [
-        16,
-        17,
-        8
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
-    },
-    {
-      "name": "Riven raiders",
-      "stops": [
-        "Tulla Hold",
-        "Riven"
-      ],
-      "note": "The soldiers involved in the caravan killings later appear at Riven disguised as Draconus’s Houseblades. Only the two operations are mapped.",
-      "refs": [
-        17,
-        8,
-        10
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War",
-      "members": [
-        "Risp",
-        "Captain Silann"
-      ]
-    },
-    {
-      "name": "Sandalath Drukorlat",
-      "stops": [
-        "Drukorlas estate",
-        "Dracons Hold"
-      ],
-      "note": "Nerys sends her daughter to Dracons Hold as a hostage. Ivis accompanies her on the final approach.",
-      "refs": [
-        19,
-        20,
-        14
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Nerys Drukorlat",
-      "stops": [
-        "Drukorlas estate"
-      ],
-      "note": "She remains above Abara Delack after sending her daughter and grandson away.",
-      "refs": [
-        20
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Wreneck",
-      "stops": [
-        "Drukorlas estate"
-      ],
-      "note": "He helps Orfantal prepare for the caravan, then stays behind at the estate.",
-      "refs": [
-        14,
-        21
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Sukul Ankhadu",
-      "stops": [
-        "Tulla Hold"
-      ],
-      "note": "She visits Orfantal’s camp below the keep and later investigates the attack with Rancept.",
-      "refs": [
-        22,
-        23,
-        17
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Rancept",
-      "stops": [
-        "Tulla Hold"
-      ],
-      "note": "The castellan accompanies Sukul beyond Tulla Keep.",
-      "refs": [
-        22,
-        17
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Ivis",
-      "stops": [
-        "Dracons Hold"
-      ],
-      "note": "The captain receives Sandalath and commands the Houseblades during the attack on the hold.",
-      "refs": [
-        14,
-        9
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
-    },
-    {
-      "name": "Envy",
-      "stops": [
-        "Dracons Hold"
-      ],
-      "note": "Sandalath encounters Draconus’s daughters during the upheaval in his household.",
-      "refs": [
-        19,
-        9
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
-    },
-    {
-      "name": "Spite",
-      "stops": [
-        "Dracons Hold"
-      ],
-      "note": "Sandalath encounters Draconus’s daughters during the upheaval in his household.",
-      "refs": [
-        19,
-        9
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
-    },
-    {
-      "name": "Malice",
-      "stops": [
-        "Dracons Hold"
-      ],
-      "note": "Sandalath encounters Draconus’s daughters during the upheaval in his household.",
-      "refs": [
-        19,
-        9
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
-    },
-    {
-      "name": "Enesdia",
-      "stops": [
-        "Enes Hold",
-        "Andarist’s House"
-      ],
-      "note": "In chapter 14 she steps down from the carriage at her new home before the wedding party comes under attack.",
-      "refs": [
-        24,
-        25
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Ephalla",
-      "stops": [
-        "Enes Hold",
-        "Andarist’s House"
-      ],
-      "note": "She accompanies the bride to Andarist’s house and defends her there.",
-      "refs": [
-        24,
-        26
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Jaen Enes",
-      "stops": [
-        "Enes Hold",
-        "Andarist’s House"
-      ],
-      "note": "Jaen investigates smoke over the forest before accompanying his daughter to her new home.",
-      "refs": [
-        24
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Cryl Durav",
-      "stops": [
-        "Enes Hold",
-        "Wedding road",
-        "Andarist’s House"
-      ],
-      "note": "Cryl leaves the procession on Jaen’s orders, then races back to the house. The road point marks the separation approximately.",
-      "refs": [
-        24
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "House Enes delegation",
-      "stops": [
-        "Enes Hold",
-        "Andarist’s House"
-      ],
-      "note": "The bridal carriage reaches the house. The attack takes place before the ceremony.",
-      "refs": [
-        24,
-        26,
-        25
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering",
-      "members": [
-        "Enesdia",
-        "Ephalla",
-        "Jaen Enes",
-        "Cryl Durav"
+      "name": "Anomander Rake",
+      "major": true,
+      "tint": "#354b72",
+      "time": "Ch. 2–3, 9, 14–15, 20",
+      "refs": [0, 2, 4, 6],
+      "stops": ["Purake Hold", "Andarist’s House", "Kharkanas", "Andarist’s House", "Kharkanas"],
+      "note": "Eldest Purake son who receives T’riss in Kharkanas, names Henarald’s silent blade Vengeance over Enesdia’s body, and breaks with Andarist.",
+      "visits": [
+        {
+          "id": "fod-anomander/v1",
+          "place": "Purake Hold",
+          "label": "Purake lands yielded",
+          "locator": "Ch. 2–3",
+          "note": "Lord Nimander relinquishes Purake Hold to Mother Dark for his three sons.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-anomander/v2",
+          "place": "Andarist’s House",
+          "label": "Hearthstone laid",
+          "locator": "Ch. 2",
+          "note": "Anomander meets Caladan Brood at Andarist’s new wedding house.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-anomander/v3",
+          "place": "Kharkanas",
+          "label": "Citadel court",
+          "locator": "Ch. 9, 12",
+          "note": "He defends Mother Dark’s court as T’riss floods Kharkanas.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "fod-anomander/v4",
+          "place": "Andarist’s House",
+          "label": "Naming of Vengeance",
+          "locator": "Ch. 15",
+          "note": "Over murdered Enesdia, Anomander names his sword Vengeance against Andarist’s Grief.",
+          "refs": [4]
+        },
+        {
+          "id": "fod-anomander/v5",
+          "place": "Kharkanas",
+          "label": "Return to Kharkanas",
+          "locator": "Ch. 20",
+          "note": "Estranged from Andarist, Anomander returns to the capital on war’s eve.",
+          "refs": [6]
+        }
       ]
     },
     {
       "name": "Andarist",
-      "stops": [
-        "Andarist’s House",
-        "Kharkanas",
-        "Andarist’s House"
-      ],
-      "note": "The hearth is laid at his house. After the events at the Citadel he returns to find the wedding party slain.",
-      "refs": [
-        27,
-        28,
-        23,
-        18
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Anomander Rake",
-      "stops": [
-        "Andarist’s House",
-        "Kharkanas",
-        "Andarist’s House",
-        "Kharkanas"
-      ],
-      "note": "He meets Brood at the new hearth, receives T’riss in Kharkanas and rides to the wedding. Chapter 20 places him back in the capital.",
-      "refs": [
-        27,
-        23,
-        18,
-        5
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
+      "tint": "#445c82",
+      "time": "Ch. 2, 9, 14–15",
+      "refs": [0, 2, 4],
+      "stops": ["Purake Hold", "Andarist’s House", "Kharkanas", "Andarist’s House"],
+      "note": "Second son of Nimander who lays his wedding hearth, attends the Citadel, and returns to find Enesdia and Lord Jaen murdered.",
+      "visits": [
+        {
+          "id": "fod-andarist/v1",
+          "place": "Purake Hold",
+          "label": "House Purake",
+          "locator": "Ch. 2–3",
+          "note": "Andarist prepares to leave his father’s hold for his bride.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-andarist/v2",
+          "place": "Andarist’s House",
+          "label": "New wedding house",
+          "locator": "Ch. 2",
+          "note": "Brood sets the hearthstone for Andarist and Enesdia.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-andarist/v3",
+          "place": "Kharkanas",
+          "label": "Summoned to Kharkanas",
+          "locator": "Ch. 9",
+          "note": "He stands beside his brothers at the Citadel.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-andarist/v4",
+          "place": "Andarist’s House",
+          "label": "Wedding slaughter",
+          "locator": "Ch. 15",
+          "note": "Finding Enesdia slain, Andarist pleads for Grief and turns from Anomander.",
+          "refs": [4]
+        }
+      ]
     },
     {
       "name": "Silchas Ruin",
-      "stops": [
-        "Kharkanas",
-        "Andarist’s House",
-        "Kharkanas"
-      ],
-      "note": "He accompanies his brothers to the wedding site and returns to the capital.",
-      "refs": [
-        23,
-        18,
-        5
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
+      "tint": "#586d8a",
+      "time": "Ch. 3, 15, 20",
+      "refs": [0, 4, 6],
+      "stops": ["Purake Hold", "Kharkanas", "Andarist’s House", "Kharkanas"],
+      "note": "Alabaster-skinned Purake brother who rides to the wedding slaughter and returns to Kharkanas to face coming civil war.",
+      "visits": [
+        {
+          "id": "fod-silchas/v1",
+          "place": "Purake Hold",
+          "label": "Andii adoption",
+          "locator": "Ch. 3",
+          "note": "Silchas takes Mother Dark’s blessing alongside Anomander and Andarist.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-silchas/v2",
+          "place": "Kharkanas",
+          "label": "Citadel counsel",
+          "locator": "Ch. 9",
+          "note": "He gauges rising unrest among the noble Houses.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-silchas/v3",
+          "place": "Andarist’s House",
+          "label": "Aftermath of Enesdia’s murder",
+          "locator": "Ch. 15",
+          "note": "Silchas rides north to find House Enes butchered.",
+          "refs": [4]
+        },
+        {
+          "id": "fod-silchas/v4",
+          "place": "Kharkanas",
+          "label": "Capital garrison",
+          "locator": "Ch. 20",
+          "note": "He returns to Kharkanas as news of the Hust poisoning breaks.",
+          "refs": [6]
+        }
+      ]
     },
     {
-      "name": "Hish Tulla",
-      "stops": [
-        "Kharkanas",
-        "Andarist’s House",
-        "Kharkanas"
-      ],
-      "note": "She receives Orfantal in the city and comforts Andarist at his house. By chapter 20 she is back in Kharkanas.",
-      "refs": [
-        16,
-        18,
-        5
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Sons of Darkness",
-      "stops": [
-        "Kharkanas",
-        "Andarist’s House"
-      ],
-      "note": "The brothers leave the capital for the wedding. Their paths divide after Andarist and Anomander quarrel.",
-      "refs": [
-        23,
-        18,
-        28
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering",
-      "members": [
-        "Anomander Rake",
-        "Silchas Ruin",
-        "Andarist"
+      "name": "Enesdia & Jaen Enes",
+      "tint": "#4a7359",
+      "time": "Ch. 2, 14–15",
+      "refs": [0, 4],
+      "stops": ["Durav", "Enes Hold", "Andarist’s House"],
+      "note": "With House Durav hostage Cryl, Lord Jaen escorts Enesdia to her wedding house, where Hunn Raal’s hired killers strike.",
+      "visits": [
+        {
+          "id": "fod-enesdia/v1",
+          "place": "Durav",
+          "label": "Hostage from Durav",
+          "locator": "Ch. 2",
+          "note": "Cryl Durav’s long fostersage links House Durav to House Enes.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-enesdia/v2",
+          "place": "Enes Hold",
+          "label": "Procession from Enes Hold",
+          "locator": "Ch. 14",
+          "note": "Jaen Enes and Enesdia depart their estate in the bridal carriage.",
+          "refs": [4]
+        },
+        {
+          "id": "fod-enesdia/v3",
+          "place": "Andarist’s House",
+          "label": "Murder at the hearth",
+          "locator": "Ch. 14–15",
+          "note": "Raal’s assassins kill Enesdia, Lord Jaen, and maid Ephalla before the ceremony.",
+          "refs": [4]
+        }
       ]
     },
     {
       "name": "Kadaspala",
-      "stops": [
-        "Neret Sorr",
-        "Andarist’s House"
-      ],
-      "note": "He paints Urusander’s portrait at Neret Sorr. The next fixed point is the scene of his sister’s death.",
-      "refs": [
-        14,
-        18
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Caladan Brood",
-      "stops": [
-        "Andarist’s House"
-      ],
-      "note": "The High Mason sets the hearthstone at Andarist’s new house.",
-      "refs": [
-        27
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Grizzin Farl",
-      "stops": [
-        "Andarist’s House",
-        "Kharkanas"
-      ],
-      "note": "He witnesses the brothers’ grief. Chapter 20 places him at the Citadel.",
-      "refs": [
-        18,
-        5
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Kellaras",
-      "stops": [
-        "Hust forge",
-        "Kharkanas"
-      ],
-      "note": "He carries Anomander’s request to Henarald at the forge in chapter 6. The captain is back at the Citadel by chapter 9.",
-      "refs": [
-        14,
-        23,
-        18
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Hust Henarald",
-      "stops": [
-        "Hust forge",
-        "Kharkanas"
-      ],
-      "note": "The smith receives Kellaras at the forge and delivers the commission in Kharkanas. The First Forge lies outside this route.",
-      "refs": [
-        14,
-        29,
-        18
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Galar Baras",
-      "stops": [
-        "Hust forge",
-        "Kharkanas",
-        "Hust camp"
-      ],
-      "note": "He meets Kellaras at the forge, accompanies Henarald at court and rides to the silent Hust encampment.",
-      "refs": [
-        14,
-        18,
-        9
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
-    },
-    {
-      "name": "Toras Redone",
-      "stops": [
-        "Hust forge",
-        "Hust camp"
-      ],
-      "note": "She leaves the forge to rejoin her legion south of the capital. Hunn Raal visits her tent in chapter 19.",
-      "refs": [
-        14,
-        18,
-        9
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
-    },
-    {
-      "name": "Mother Dark",
-      "stops": [
-        "Kharkanas"
-      ],
-      "note": "T’riss visits the goddess in the Chamber of Night.",
-      "refs": [
-        15,
-        30
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "T’riss",
-      "stops": [
-        "Yannis",
-        "Kharkanas"
-      ],
-      "note": "From the distant Vitr she comes to the Yan monastery and then to Mother Dark. Only the last leg is shown.",
-      "refs": [
-        30,
-        31,
-        32,
-        23
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Caplo Dreem",
-      "stops": [
-        "Yannis",
-        "Kharkanas"
-      ],
-      "note": "Mother Sheccanto sends him from Yannis with T’riss. Anomander bars his way at the Citadel.",
-      "refs": [
-        32,
-        23
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Resh",
-      "stops": [
-        "Yannis",
-        "Kharkanas"
-      ],
-      "note": "T’riss insists that the warlock join her escort to Kharkanas.",
-      "refs": [
-        31,
-        23
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering"
-    },
-    {
-      "name": "Yan escort",
-      "stops": [
-        "Yannis",
-        "Kharkanas"
-      ],
-      "note": "The monks take T’riss from Mother Sheccanto’s monastery to the capital.",
-      "refs": [
-        32,
-        31,
-        23
-      ],
-      "time": "Age of Mother Dark · Pre-Sundering",
-      "members": [
-        "T’riss",
-        "Caplo Dreem",
-        "Resh"
+      "tint": "#6e4e6e",
+      "time": "Ch. 6, 15",
+      "refs": [1, 4],
+      "stops": ["Neret Sorr", "Andarist’s House"],
+      "note": "The painter finishes Vatha Urusander’s portrait in Neret Sorr, then arrives at Andarist’s house and blinds himself in grief.",
+      "visits": [
+        {
+          "id": "fod-kadaspala/v1",
+          "place": "Neret Sorr",
+          "label": "Portrait of Urusander",
+          "locator": "Ch. 6",
+          "note": "Kadaspala paints the general’s likeness at Neret Sorr.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-kadaspala/v2",
+          "place": "Andarist’s House",
+          "label": "Blinded by madness",
+          "locator": "Ch. 15",
+          "note": "Confronted with his sister’s corpse, Kadaspala puts out his own eyes.",
+          "refs": [4]
+        }
       ]
     },
     {
-      "name": "Syntara",
-      "stops": [
-        "Kharkanas",
-        "Neret Sorr"
-      ],
-      "note": "After meeting T’riss the priestess seeks sanctuary with the Legion and leads followers to Neret Sorr.",
-      "refs": [
-        33,
-        23
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
+      "name": "Hust Henarald & Kellaras",
+      "major": true,
+      "tint": "#8c5230",
+      "time": "Ch. 3, 6, 15",
+      "refs": [0, 1, 4],
+      "stops": ["Kharkanas", "Vanut Hold", "Hust Hold", "Kharkanas"],
+      "note": "Kellaras rides through Old Forest past Vanut Hold to Hust Forge, where scarred master smith Henarald forges Anomander’s silent blade.",
+      "visits": [
+        {
+          "id": "fod-henarald/v1",
+          "place": "Kharkanas",
+          "label": "Anomander’s commission",
+          "locator": "Ch. 3",
+          "note": "Captain Kellaras rides north-west from Kharkanas carrying Purake’s request.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-henarald/v2",
+          "place": "Vanut Hold",
+          "label": "Road past Vanut Hold",
+          "locator": "Ch. 3",
+          "note": "The road follows Dorssan Ryl past Vanut Hold into Old Forest.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-henarald/v3",
+          "place": "Hust Hold",
+          "label": "Hust Forge",
+          "locator": "Ch. 3, 6",
+          "note": "Henarald shapes screaming Hust iron and crafts one silent sword.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "fod-henarald/v4",
+          "place": "Kharkanas",
+          "label": "Delivery to the Citadel",
+          "locator": "Ch. 15",
+          "note": "Henarald brings the finished sword to Kharkanas.",
+          "refs": [4]
+        }
+      ]
     },
     {
-      "name": "Vatha Urusander",
-      "stops": [
-        "Neret Sorr"
-      ],
-      "note": "He sits for Kadaspala at Neret Sorr and later receives the priestess of Light.",
-      "refs": [
-        14,
-        33,
-        34
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
+      "name": "Galar Baras & Toras Redone",
+      "tint": "#995c34",
+      "time": "Ch. 3, 15, 19–20",
+      "refs": [0, 4, 6],
+      "stops": ["Hust Hold", "Kharkanas", "The Mines", "Hust Legion Camp"],
+      "note": "From Hust Forge and the Citadel, Galar Baras rides south to the iron mines and discovers three thousand Hust soldiers poisoned.",
+      "visits": [
+        {
+          "id": "fod-galar-toras/v1",
+          "place": "Hust Hold",
+          "label": "Hust Great House",
+          "locator": "Ch. 3",
+          "note": "Galar Baras welcomes Kellaras at Hust Hold north-west of Kharkanas.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-galar-toras/v2",
+          "place": "Kharkanas",
+          "label": "Citadel court",
+          "locator": "Ch. 15",
+          "note": "Baras accompanies Henarald before riding south.",
+          "refs": [4]
+        },
+        {
+          "id": "fod-galar-toras/v3",
+          "place": "The Mines",
+          "label": "Iron mines of the south",
+          "locator": "Ch. 15, 19",
+          "note": "The mines lie leagues south of Kharkanas, guarded by Toras Redone’s Legion.",
+          "refs": [4, 6]
+        },
+        {
+          "id": "fod-galar-toras/v4",
+          "place": "Hust Legion Camp",
+          "label": "Three thousand poisoned",
+          "locator": "Ch. 19–20",
+          "note": "Laced wine slaughters the Hust Legion; Toras Redone survives.",
+          "refs": [6]
+        }
+      ]
     },
     {
-      "name": "Renarr",
-      "stops": [
-        "Yannis",
-        "Neret Sorr"
-      ],
-      "note": "Her return from the Yan monastery precedes her encounter with Osserc near Neret Sorr.",
-      "refs": [
-        35
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
+      "name": "Orfantal",
+      "major": true,
+      "tint": "#8a5a3c",
+      "time": "Ch. 3, 6, 9, 13",
+      "refs": [0, 1, 2, 4],
+      "stops": ["Abara Delack", "Toras", "Tulla Hold", "Kharkanas"],
+      "note": "Sandalath’s young son rides east from Abara Delack past Toras and cliffside Tulla Hold, surviving an ambush to reach Kharkanas.",
+      "visits": [
+        {
+          "id": "fod-orfantal/v1",
+          "place": "Abara Delack",
+          "label": "Leaving Drukorlas estate",
+          "locator": "Ch. 3",
+          "note": "Nerys Drukorlat dispatches Orfantal east to keep his birth quiet.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-orfantal/v2",
+          "place": "Toras",
+          "label": "Caravan camp at Toras",
+          "locator": "Ch. 6",
+          "note": "Orfantal’s caravan camps near Toras under Haral and Gripp Galas.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-orfantal/v3",
+          "place": "Tulla Hold",
+          "label": "Ambush below Tulla Hold",
+          "locator": "Ch. 9",
+          "note": "Sukul Ankhadu visits the camp; Haral dies holding off Risp’s raiders.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-orfantal/v4",
+          "place": "Kharkanas",
+          "label": "Refuge with Hish Tulla",
+          "locator": "Ch. 13",
+          "note": "Gripp Galas delivers Orfantal safely to Hish in Kharkanas.",
+          "refs": [4]
+        }
+      ]
     },
     {
-      "name": "Hunn Raal",
-      "stops": [
-        "Neret Sorr",
-        "Kharkanas",
-        "Hust camp"
-      ],
-      "note": "He leaves Urusander’s court, petitions for an audience in Kharkanas and brings wine to the Hust camp. The northern detour is omitted.",
-      "refs": [
-        36,
-        14,
-        23,
-        9,
-        37
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
+      "name": "Sandalath Drukorlat",
+      "tint": "#78495c",
+      "time": "Ch. 3, 6, 13",
+      "refs": [0, 1, 4],
+      "stops": ["Abara Delack", "Dracons Hold"],
+      "note": "Dispatched by her mother Nerys from Abara Delack, Sandalath enters Dracons Hold as noble hostage and meets Ivis and the triplets.",
+      "visits": [
+        {
+          "id": "fod-sandalath/v1",
+          "place": "Abara Delack",
+          "label": "Sent from Abara Delack",
+          "locator": "Ch. 3",
+          "note": "Nerys Drukorlat sends her daughter north to bind House Dracons.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-sandalath/v2",
+          "place": "Dracons Hold",
+          "label": "Hostage at Dracons Hold",
+          "locator": "Ch. 6, 13",
+          "note": "Captain Ivis receives Sandalath inside Draconus’s haunted keep.",
+          "refs": [1, 4]
+        }
+      ]
     },
     {
-      "name": "Spinnock Durav",
-      "stops": [
-        "Glimmer Fate"
-      ],
-      "note": "Chapter 20 follows the Wardens near the Vitr. The grassland stands for their patrol area.",
-      "refs": [
-        5
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
+      "name": "Gripp Galas & Hish Tulla",
+      "tint": "#47695c",
+      "time": "Ch. 6, 9, 15, 20",
+      "refs": [1, 2, 4, 6],
+      "stops": ["Tulla Hold", "Kharkanas", "Andarist’s House", "Kharkanas"],
+      "note": "Gripp saves Orfantal near Tulla Hold, delivers him to Hish in Kharkanas, and rides with her to comfort grieving Andarist.",
+      "visits": [
+        {
+          "id": "fod-gripp-hish/v1",
+          "place": "Tulla Hold",
+          "label": "Escape from the ravine",
+          "locator": "Ch. 9",
+          "note": "Gripp eludes Risp’s killers below Tulla Hold.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-gripp-hish/v2",
+          "place": "Kharkanas",
+          "label": "Hish Tulla’s household",
+          "locator": "Ch. 9",
+          "note": "Hish takes Orfantal into her care in Kharkanas.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-gripp-hish/v3",
+          "place": "Andarist’s House",
+          "label": "Mourning at the wedding house",
+          "locator": "Ch. 15",
+          "note": "Hish comforts Andarist after the slaughter of House Enes.",
+          "refs": [4]
+        },
+        {
+          "id": "fod-gripp-hish/v4",
+          "place": "Kharkanas",
+          "label": "Return to capital",
+          "locator": "Ch. 20",
+          "note": "Both return to Kharkanas as civil war erupts.",
+          "refs": [6]
+        }
+      ]
     },
     {
-      "name": "Calat Hustain",
-      "stops": [
-        "Glimmer Fate"
-      ],
-      "note": "Chapter 20 follows the Wardens near the Vitr. The grassland stands for their patrol area.",
-      "refs": [
-        5
-      ],
-      "time": "Age of Mother Dark · Eve of Civil War"
+      "name": "Risp & Riven Raiders",
+      "tint": "#8f3b32",
+      "time": "Ch. 9, 17",
+      "refs": [2, 5],
+      "stops": ["Tulla Hold", "Riven"],
+      "note": "Raal’s kinswoman Risp hunts Gripp below Tulla Hold before leading false-flag killers disguised as Dracons Houseblades at Riven.",
+      "visits": [
+        {
+          "id": "fod-risp/v1",
+          "place": "Tulla Hold",
+          "label": "Caravan slaughter near Tulla",
+          "locator": "Ch. 9",
+          "note": "Risp searches the ravine for survivors of Orfantal’s escort.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-risp/v2",
+          "place": "Riven",
+          "label": "False-flag massacre at Riven",
+          "locator": "Ch. 17",
+          "note": "Wearing Dracons emblems, the raiders butcher Riven to frame Draconus.",
+          "refs": [5]
+        }
+      ]
+    },
+    {
+      "name": "Spinnock Durav & Wardens",
+      "tint": "#3e646e",
+      "time": "Ch. 4, 18",
+      "refs": [1, 5],
+      "stops": ["Durav", "Wardens’ Fort", "Vitr Shore"],
+      "note": "From House Durav, Spinnock rides east with Calat Hustain and Finarra Stone to guard Glimmer Fate against the Sea of Vitr.",
+      "visits": [
+        {
+          "id": "fod-spinnock/v1",
+          "place": "Durav",
+          "label": "Son of House Durav",
+          "locator": "Ch. 4",
+          "note": "Spinnock Durav takes service with the Outer Reach Wardens.",
+          "refs": [1]
+        },
+        {
+          "id": "fod-spinnock/v2",
+          "place": "Wardens’ Fort",
+          "label": "Outer Reach garrison",
+          "locator": "Ch. 4, 18",
+          "note": "Calat Hustain’s Wardens hold their fort on barren Glimmer Fate.",
+          "refs": [1, 5]
+        },
+        {
+          "id": "fod-spinnock/v3",
+          "place": "Vitr Shore",
+          "label": "Patrol along the Vitr",
+          "locator": "Ch. 4",
+          "note": "Spinnock tests his blade against the caustic shore.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Urusander’s Legion Captains",
+      "tint": "#a67521",
+      "time": "Ch. 2, 7, 12, 19",
+      "refs": [0, 2, 3, 6],
+      "stops": ["Bahann", "Esthala", "Menand", "Lorat", "Neret Sorr"],
+      "note": "Disbanded veteran officers from Houses Bahann, Esthala, Menand, and Lorat rally to Neret Sorr as Syntara proclaims Father Light.",
+      "visits": [
+        {
+          "id": "fod-captains/v1",
+          "place": "Bahann",
+          "label": "House Bahann",
+          "locator": "Ch. 2",
+          "note": "Hallyd Bahann leaves his western hold to rejoin veteran comrades.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-captains/v2",
+          "place": "Esthala",
+          "label": "House Esthala",
+          "locator": "Ch. 2",
+          "note": "Lesser House officers chafe at highborn privilege along Dorssan Ryl.",
+          "refs": [0]
+        },
+        {
+          "id": "fod-captains/v3",
+          "place": "Menand",
+          "label": "House Menand",
+          "locator": "Ch. 7",
+          "note": "Infayen Menand marches from the southern holds toward the Legion.",
+          "refs": [2]
+        },
+        {
+          "id": "fod-captains/v4",
+          "place": "Lorat",
+          "label": "House Lorat",
+          "locator": "Ch. 12",
+          "note": "Tathe Lorat joins the veteran factions gathering east of Kharkanas.",
+          "refs": [3]
+        },
+        {
+          "id": "fod-captains/v5",
+          "place": "Neret Sorr",
+          "label": "Neret Sorr muster",
+          "locator": "Ch. 9, 19",
+          "note": "Syntara elevates reluctant Vatha Urusander to Father Light in Neret Sorr.",
+          "refs": [2, 6]
+        }
+      ]
     }
-  ],
-  "limits": "The western crossing and the patrol at Glimmer Fate use broad regional markers. Lines connect documented scenes and skip uncertain detours, including travel beyond the Vitr shore. Camps, the wedding road and the site of the Spar are approximate."
+  ]
 }

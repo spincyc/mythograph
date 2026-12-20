@@ -2,872 +2,578 @@
   "title": "Fall of Light",
   "series": "The Kharkanas Trilogy",
   "sources": [
-    "https://malazan.fandom.com/wiki/Fall_of_Light/Chapter_11",
-    "https://malazan.fandom.com/wiki/Fall_of_Light/Chapter_21",
-    "https://www.reddit.com/r/Malazan/comments/1iug8ld",
-    "https://www.reddit.com/r/Malazan/comments/1ixay6j/fall_of_light_chapter_26_summary/",
-    "https://malazan.fandom.com/wiki/Renarr",
-    "https://malazan.fandom.com/wiki/Fall_of_Light/Chapter_7",
-    "https://malazan.fandom.com/wiki/Fall_of_Light",
-    "https://malazan.fandom.com/wiki/Fall_of_Light/Chapter_19",
-    "https://malazan.fandom.com/wiki/Fall_of_Light/Chapter_8",
-    "https://malazan.fandom.com/wiki/Fall_of_Light/Chapter_18",
-    "https://www.reddit.com/r/Malazan/comments/1fuq2bi",
-    "https://www.reddit.com/r/Malazan/comments/1eyu4be",
-    "https://malazan.fandom.com/wiki/Fall_of_Light/Chapter_9",
-    "https://malazan.fandom.com/wiki/Fall_of_Light/Chapter_16",
-    "https://www.reddit.com/r/Malazan/comments/1ibm15y/fall_of_light_chapter_16_summary/",
-    "https://malazan.fandom.com/wiki/Korlat",
-    "https://malazan.fandom.com/wiki/Fall_of_Light/Chapter_4",
-    "https://www.reddit.com/r/Malazan/comments/1ies2uk",
-    "https://www.reddit.com/r/Malazan/comments/1i2zzjl",
-    "https://malazan.fandom.com/wiki/Gethol",
-    "https://www.reddit.com/r/Malazan/comments/1ewm2a1"
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 1–3",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 4–6",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 7–10",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 11–14",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 15–18",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 19–22",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 23–26"
   ],
+  "limits": "Tracks the civil war through the Valley of Tarns and Citadel climax, Scabandari’s Vitr march, and Hood’s western muster.",
   "routes": [
     {
       "name": "Vatha Urusander",
-      "stops": [
-        "Neret Sorr",
-        "Valley of Tarns",
-        "Kharkanas"
-      ],
-      "note": "He marches from Neret Sorr to Tarns, then takes his place beside Mother Dark at the Citadel.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
+      "major": true,
+      "tint": "#a67521",
+      "time": "Ch. 1, 7, 11, 24–26",
+      "refs": [0, 2, 3, 6],
+      "stops": ["Neret Sorr", "Wardens’ Fort", "Neret Sorr", "Valley of Tarns", "Kharkanas"],
+      "note": "Father Light crushes the Wardens, breaks the Andii at Tarns, weds Mother Dark in the Citadel, and dies beneath Renarr’s dagger.",
+      "visits": [
+        {
+          "id": "fol-urusander/v1",
+          "place": "Neret Sorr",
+          "label": "Reluctant commander",
+          "locator": "Ch. 1, 7",
+          "note": "At Neret Sorr, Urusander accepts responsibility for his radicalized Legion.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "fol-urusander/v2",
+          "place": "Wardens’ Fort",
+          "label": "Breaking of the Wardens",
+          "locator": "Ch. 1",
+          "note": "Urusander’s force shatters the Outer Reach Wardens in winter.",
+          "refs": [0]
+        },
+        {
+          "id": "fol-urusander/v3",
+          "place": "Neret Sorr",
+          "label": "Return to Neret Sorr",
+          "locator": "Ch. 11",
+          "note": "Syntara and Hunn Raal build a militant court around him.",
+          "refs": [3]
+        },
+        {
+          "id": "fol-urusander/v4",
+          "place": "Valley of Tarns",
+          "label": "Victory at Tarns",
+          "locator": "Ch. 24–26",
+          "note": "Urusander’s Legion overwhelms the Houseblades and rebuilt Hust Legion.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-urusander/v5",
+          "place": "Kharkanas",
+          "label": "Hollow wedding & assassination",
+          "locator": "Ch. 26",
+          "note": "After clasping Mother Dark’s hand in the Throne Room, Urusander is stabbed beneath his shoulder blade by Renarr.",
+          "refs": [6]
+        }
+      ]
     },
     {
       "name": "Renarr",
-      "stops": [
-        "Neret Sorr",
-        "Kharkanas"
-      ],
-      "note": "She attends Urusander at the keep. The final audience with her adoptive father follows the wedding in Kharkanas.",
-      "refs": [
-        0,
-        4,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
+      "major": true,
+      "tint": "#9c3832",
+      "time": "Ch. 1, 11, 24, 26",
+      "refs": [0, 3, 6],
+      "stops": ["Neret Sorr", "Valley of Tarns", "Kharkanas"],
+      "note": "Adopted daughter of Father Light who follows him from Neret Sorr to the Citadel and kills him with a dagger for justice.",
+      "visits": [
+        {
+          "id": "fol-renarr/v1",
+          "place": "Neret Sorr",
+          "label": "Counter-chronicle in Neret Sorr",
+          "locator": "Ch. 1, 11",
+          "note": "Renarr watches Syntara’s court and doubts Urusander’s search for justice.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "fol-renarr/v2",
+          "place": "Valley of Tarns",
+          "label": "March after Tarns",
+          "locator": "Ch. 24–26",
+          "note": "She enters the fallen capital a step behind Father Light.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-renarr/v3",
+          "place": "Kharkanas",
+          "label": "Dagger in the Citadel",
+          "locator": "Ch. 26",
+          "note": "After the hollow marriage, Renarr sinks her knife beneath Urusander’s left shoulder blade in his quarters.",
+          "refs": [6]
+        }
+      ]
     },
     {
       "name": "Hunn Raal",
-      "stops": [
-        "Neret Sorr",
-        "Valley of Tarns",
-        "Kharkanas"
-      ],
-      "note": "From the Legion’s headquarters he goes to Tarns. He later yields the sceptre to Urusander in the throne room.",
-      "refs": [
-        5,
-        0,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Urusander’s Legion",
-      "stops": [
-        "Neret Sorr",
-        "Valley of Tarns",
-        "Kharkanas"
-      ],
-      "note": "The march brings the Legion to the valley chosen by Silchas. The last leg follows its leaders into the capital.",
-      "refs": [
-        6,
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)",
-      "members": [
-        "Vatha Urusander",
-        "Hunn Raal",
-        "Renarr"
+      "major": true,
+      "tint": "#b87a24",
+      "time": "Ch. 1, 7, 11, 17, 24–26",
+      "refs": [0, 2, 3, 4, 6],
+      "stops": ["Neret Sorr", "Yannis", "Neret Sorr", "Valley of Tarns", "Kharkanas"],
+      "note": "Self-proclaimed Mortal Sword of Light who strikes the Shake, marches to Tarns, and is forced by Mother Dark to yield his sceptre.",
+      "visits": [
+        {
+          "id": "fol-hunn-raal/v1",
+          "place": "Neret Sorr",
+          "label": "Mortal Sword of Light",
+          "locator": "Ch. 1, 11",
+          "note": "Hunn Raal claims Elemental Light sorcery and dominates the Legion.",
+          "refs": [0, 3]
+        },
+        {
+          "id": "fol-hunn-raal/v2",
+          "place": "Yannis",
+          "label": "Raid on the Shake",
+          "locator": "Ch. 17",
+          "note": "Legion raiders murder the Shake elders at Yannis Monastery.",
+          "refs": [4]
+        },
+        {
+          "id": "fol-hunn-raal/v3",
+          "place": "Neret Sorr",
+          "label": "Host assembled",
+          "locator": "Ch. 19",
+          "note": "Raal marshals the captains at Neret Sorr for the western push.",
+          "refs": [5]
+        },
+        {
+          "id": "fol-hunn-raal/v4",
+          "place": "Valley of Tarns",
+          "label": "Battle of Tarns",
+          "locator": "Ch. 24–26",
+          "note": "He rides in triumph as Light breaks the highborn ranks.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-hunn-raal/v5",
+          "place": "Kharkanas",
+          "label": "Sceptre surrendered",
+          "locator": "Ch. 26",
+          "note": "Under Mother Dark’s cold gaze in the Throne Room, Raal yields the sceptre of Light to Urusander.",
+          "refs": [6]
+        }
       ]
     },
     {
-      "name": "Syntara",
-      "stops": [
-        "Neret Sorr"
-      ],
-      "note": "At the Temple of Light she dictates to Sagander. The map stops at the last confirmed location.",
-      "refs": [
-        0,
-        7
-      ],
-      "time": "Age of Mother Dark · Civil War"
+      "name": "Anomander & Caladan Brood",
+      "major": true,
+      "tint": "#354b72",
+      "time": "Ch. 2, 4, 9, 16, 24–26",
+      "refs": [0, 1, 2, 4, 6],
+      "stops": ["Andarist’s House", "Youth Forest", "Dracons Hold", "Kharkanas", "Valley of Tarns"],
+      "note": "Seeking estranged Andarist, Anomander and Brood cross Youth Forest, witness Dracons Hold burn, and lower the Andii standard at Tarns.",
+      "visits": [
+        {
+          "id": "fol-anomander-brood/v1",
+          "place": "Andarist’s House",
+          "label": "Trail of Andarist",
+          "locator": "Ch. 2",
+          "note": "Anomander and Caladan Brood search north from the deserted wedding house.",
+          "refs": [0]
+        },
+        {
+          "id": "fol-anomander-brood/v2",
+          "place": "Youth Forest",
+          "label": "Denier winter woods",
+          "locator": "Ch. 4",
+          "note": "They cross snowbound Youth Forest amid Denier pogroms.",
+          "refs": [1]
+        },
+        {
+          "id": "fol-anomander-brood/v3",
+          "place": "Dracons Hold",
+          "label": "Burning of Dracons Hold",
+          "locator": "Ch. 9, 16",
+          "note": "Olar Ethil entombs Envy and Spite as Sandalath flees with newborn Korlat.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "fol-anomander-brood/v4",
+          "place": "Kharkanas",
+          "label": "Regrouping outside Kharkanas",
+          "locator": "Ch. 24",
+          "note": "Anomander, Brood, and Ivis’s Houseblades camp before the capital.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-anomander-brood/v5",
+          "place": "Valley of Tarns",
+          "label": "Standard lowered",
+          "locator": "Ch. 26",
+          "note": "After Ivis falls and Draconus vanishes, Anomander lowers his banner to yield Vengeance to Andarist.",
+          "refs": [6]
+        }
+      ]
     },
     {
-      "name": "Sheltatha Lore",
-      "stops": [
-        "Neret Sorr"
-      ],
-      "note": "At Neret Sorr she meets Renarr and listens to Urusander discuss restitution.",
-      "refs": [
-        0,
-        7
-      ],
-      "time": "Age of Mother Dark · Civil War"
+      "name": "Silchas Ruin & Citadel Council",
+      "tint": "#4f5e80",
+      "time": "Ch. 2, 18, 24–26",
+      "refs": [0, 4, 6],
+      "stops": ["Kharkanas", "Valley of Tarns", "Kharkanas", "Valley of Tarns"],
+      "note": "Silchas surveys the Valley of Tarns with Rise Herat and Emral Lanear before leading the rebuilt Hust Legion into battle.",
+      "visits": [
+        {
+          "id": "fol-silchas-council/v1",
+          "place": "Kharkanas",
+          "label": "Citadel intrigue",
+          "locator": "Ch. 2",
+          "note": "Emral Lanear and Rise Herat plot to sacrifice Draconus as Mother Dark retreats.",
+          "refs": [0]
+        },
+        {
+          "id": "fol-silchas-council/v2",
+          "place": "Valley of Tarns",
+          "label": "Survey of the valley",
+          "locator": "Ch. 24",
+          "note": "Silchas inspects the basin where Urusander first mustered his Legion.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-silchas-council/v3",
+          "place": "Kharkanas",
+          "label": "Final muster at Kharkanas",
+          "locator": "Ch. 24",
+          "note": "Silchas rides back to coordinate the capital’s defence.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-silchas-council/v4",
+          "place": "Valley of Tarns",
+          "label": "Line breaks at Tarns",
+          "locator": "Ch. 26",
+          "note": "Silchas fights alongside the Hust until the Andii field collapses.",
+          "refs": [6]
+        }
+      ]
     },
     {
-      "name": "Sagander",
-      "stops": [
-        "Neret Sorr"
-      ],
-      "note": "The former tutor serves as Syntara’s historian in Neret Sorr.",
-      "refs": [
-        0
-      ],
-      "time": "Age of Mother Dark · Civil War"
+      "name": "Draconus & Endest Silann",
+      "tint": "#5c3b5e",
+      "time": "Ch. 2, 18, 26",
+      "refs": [0, 4, 6],
+      "stops": ["Kharkanas", "Valley of Tarns"],
+      "note": "Leaving Mother Dark beside his unfinished wagon and chains, Draconus rides with priest Endest Silann to fight at Tarns and vanishes.",
+      "visits": [
+        {
+          "id": "fol-draconus-endest/v1",
+          "place": "Kharkanas",
+          "label": "Chamber of Night & wagon",
+          "locator": "Ch. 2, 18",
+          "note": "Mother Dark sees through Endest’s bleeding palms and embraces Draconus by his chained wagon.",
+          "refs": [0, 4]
+        },
+        {
+          "id": "fol-draconus-endest/v2",
+          "place": "Valley of Tarns",
+          "label": "Charge at Tarns",
+          "locator": "Ch. 26",
+          "note": "Draconus leads his Houseblades beside dying Ivis, then disappears from the field.",
+          "refs": [6]
+        }
+      ]
+    },
+    {
+      "name": "Rebuilt Hust Legion",
+      "major": true,
+      "tint": "#8c5230",
+      "time": "Ch. 3, 21, 24–26",
+      "refs": [0, 5, 6],
+      "stops": ["Hust Hold", "The Mines", "Hust Legion Camp", "Misharn", "Haran", "Lorat", "Valley of Tarns"],
+      "note": "Toras Redone, Galar Baras, Prazek Goul, and Dathenar march convict-conscripted Hust soldiers north-east past Misharn and Haran to Tarns.",
+      "visits": [
+        {
+          "id": "fol-hust-legion/v1",
+          "place": "Hust Hold",
+          "label": "Toras Redone’s recovery",
+          "locator": "Ch. 21",
+          "note": "Galar Baras rides from Hust Hold with Toras Redone to resume command.",
+          "refs": [5]
+        },
+        {
+          "id": "fol-hust-legion/v2",
+          "place": "The Mines",
+          "label": "Mine convicts armed",
+          "locator": "Ch. 3, 8",
+          "note": "Convicts drawn from the Hust mines fill the poisoned Legion’s ranks.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "fol-hust-legion/v3",
+          "place": "Hust Legion Camp",
+          "label": "Hust camp drilled",
+          "locator": "Ch. 21",
+          "note": "Sergeants Prazek and Dathenar drill the raw soldiers south of Kharkanas.",
+          "refs": [5]
+        },
+        {
+          "id": "fol-hust-legion/v4",
+          "place": "Misharn",
+          "label": "March across Misharn",
+          "locator": "Ch. 24",
+          "note": "The column skirts the southern plain of Misharn.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-hust-legion/v5",
+          "place": "Haran",
+          "label": "Past Haran",
+          "locator": "Ch. 24",
+          "note": "The Hust Legion swings east of Haran along the lower Dorssan Ryl.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-hust-legion/v6",
+          "place": "Lorat",
+          "label": "Past Lorat",
+          "locator": "Ch. 24",
+          "note": "Faror Hend brings capital orders directing the Legion north toward Tarns.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-hust-legion/v7",
+          "place": "Valley of Tarns",
+          "label": "Stand at Valley of Tarns",
+          "locator": "Ch. 26",
+          "note": "The convict Hust hold until Urusander’s veterans break the field.",
+          "refs": [6]
+        }
+      ]
+    },
+    {
+      "name": "Kellaras, Hish Tulla & Gripp",
+      "tint": "#47695c",
+      "time": "Ch. 8, 18, 24–26",
+      "refs": [2, 4, 6],
+      "stops": ["Tulla Hold", "Kharkanas", "Valley of Tarns"],
+      "note": "From cliffside Tulla Hold, Kellaras, Hish, Gripp Galas, and Pelk reach Kharkanas before Kellaras rides out to Tarns.",
+      "visits": [
+        {
+          "id": "fol-kellaras-hish/v1",
+          "place": "Tulla Hold",
+          "label": "Departure from Tulla",
+          "locator": "Ch. 8",
+          "note": "Hish Tulla leaves her estate after hosting disillusioned Sharenas Ankhadu.",
+          "refs": [2]
+        },
+        {
+          "id": "fol-kellaras-hish/v2",
+          "place": "Kharkanas",
+          "label": "Defence of Kharkanas",
+          "locator": "Ch. 18, 24",
+          "note": "Gripp and Pelk find Hish preparing for war in the capital.",
+          "refs": [4, 6]
+        },
+        {
+          "id": "fol-kellaras-hish/v3",
+          "place": "Valley of Tarns",
+          "label": "Riding out to Tarns",
+          "locator": "Ch. 24–26",
+          "note": "Kellaras rides beside Silchas Ruin into the Valley of Tarns.",
+          "refs": [6]
+        }
+      ]
     },
     {
       "name": "Sharenas Ankhadu",
-      "stops": [
-        "Neret Sorr",
-        "Tulla estate"
-      ],
-      "note": "Hish recalls hosting Sharenas in chapter 8. Her later escape west into unnamed woodland is left unplotted.",
-      "refs": [
-        6,
-        5,
-        8,
-        0
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Silchas Ruin",
-      "stops": [
-        "Kharkanas",
-        "Valley of Tarns",
-        "Kharkanas",
-        "Camp outside Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "He surveys Tarns with Rise and Emral, returns to the Citadel and rides out with Kellaras to meet his brother before battle.",
-      "refs": [
-        6,
-        9,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Rise Herat",
-      "stops": [
-        "Kharkanas",
-        "Valley of Tarns",
-        "Kharkanas"
-      ],
-      "note": "The historian surveys the field with Silchas and Emral in chapter 24. He watches events from the capital in chapter 26.",
-      "refs": [
-        6,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Emral Lanear",
-      "stops": [
-        "Kharkanas",
-        "Valley of Tarns",
-        "Kharkanas"
-      ],
-      "note": "She visits the valley with Silchas and later asks Mother Dark for news of the fight.",
-      "refs": [
-        6,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Survey of Tarns",
-      "stops": [
-        "Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "In chapter 24 Silchas surveys the valley where the Tiste made their first camp.",
-      "refs": [
-        6,
-        2
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)",
-      "members": [
-        "Silchas Ruin",
-        "Rise Herat",
-        "Emral Lanear"
+      "tint": "#9c6b3b",
+      "time": "Ch. 4, 7–8",
+      "refs": [1, 2],
+      "stops": ["Neret Sorr", "Tulla Hold"],
+      "note": "Disgusted by cousin Hunn Raal’s crimes, Sharenas kills Serap and visits Hish Tulla where sister Sukul is held hostage.",
+      "visits": [
+        {
+          "id": "fol-sharenas/v1",
+          "place": "Neret Sorr",
+          "label": "Break with Hunn Raal",
+          "locator": "Ch. 4, 7",
+          "note": "Sharenas slays Serap in revulsion at Raal’s treacheries in Neret Sorr.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "fol-sharenas/v2",
+          "place": "Tulla Hold",
+          "label": "Hosted at Tulla Hold",
+          "locator": "Ch. 8",
+          "note": "Hish Tulla receives Sharenas near her hostage sister Sukul.",
+          "refs": [2]
+        }
       ]
     },
     {
-      "name": "Kellaras",
-      "stops": [
-        "Kharkanas",
-        "Tulla estate",
-        "Northern road",
-        "Kharkanas",
-        "Camp outside Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "After visiting Hish he parts from Gripp’s party north of the capital and returns to the Citadel. He later joins Silchas at the camp and rides to Tarns.",
-      "refs": [
-        8,
-        10,
-        9,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Hish Tulla",
-      "stops": [
-        "Tulla estate",
-        "Northern road",
-        "Kharkanas"
-      ],
-      "note": "She leaves her country estate with Kellaras’s party. Gripp and Pelk find her preparing for battle in the city.",
-      "refs": [
-        8,
-        10,
-        9,
-        2
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Gripp Galas",
-      "stops": [
-        "Tulla estate",
-        "Northern road",
-        "Camp outside Kharkanas",
-        "Kharkanas"
-      ],
-      "note": "He parts from Kellaras north of the capital and later rides beside Ivis and Anomander. He and Pelk go on to find Hish.",
-      "refs": [
-        8,
-        10,
-        9,
-        2
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Pelk",
-      "stops": [
-        "Tulla estate",
-        "Northern road",
-        "Camp outside Kharkanas",
-        "Kharkanas"
-      ],
-      "note": "After the party separates she accompanies Gripp. They return with Anomander’s column and seek out Hish in the city.",
-      "refs": [
-        8,
-        10,
-        9,
-        2
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Kellaras’s party",
-      "stops": [
-        "Tulla estate",
-        "Northern road"
-      ],
-      "note": "Kellaras, Hish, Gripp and Pelk travel together until the parting north of Kharkanas. Both points are approximate.",
-      "refs": [
-        8,
-        10,
-        9
-      ],
-      "time": "Age of Mother Dark · Civil War",
-      "members": [
-        "Kellaras",
-        "Hish Tulla",
-        "Gripp Galas",
-        "Pelk"
+      "name": "Finarra Stone, Resh & Caplo",
+      "tint": "#3e706a",
+      "time": "Ch. 4, 14, 18, 25",
+      "refs": [1, 3, 4, 6],
+      "stops": ["Wardens’ Fort", "Yannis", "Yedan", "Kharkanas"],
+      "note": "Wielding Henarald’s silent sword, Finarra rides from the Wardens to the Shake monasteries and follows warlock Resh into the Terondai.",
+      "visits": [
+        {
+          "id": "fol-finarra-resh/v1",
+          "place": "Wardens’ Fort",
+          "label": "Wardens scattered",
+          "locator": "Ch. 4",
+          "note": "After the Outer Reach defeat, Finarra rides south-west.",
+          "refs": [1]
+        },
+        {
+          "id": "fol-finarra-resh/v2",
+          "place": "Yannis",
+          "label": "Monks of Yannis",
+          "locator": "Ch. 14",
+          "note": "She witnesses the Shake priesthood under Legion pressure.",
+          "refs": [3]
+        },
+        {
+          "id": "fol-finarra-resh/v3",
+          "place": "Yedan",
+          "label": "Joining Resh & Caplo",
+          "locator": "Ch. 14, 18",
+          "note": "Finarra joins warlock Resh and assassin Caplo Dreem leaving Yedan.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "fol-finarra-resh/v4",
+          "place": "Kharkanas",
+          "label": "Entering the Terondai",
+          "locator": "Ch. 25",
+          "note": "While Caplo hunts Draconus, Finarra follows Resh through the Gate of Darkness.",
+          "refs": [6]
+        }
       ]
     },
     {
-      "name": "Prazek Goul",
-      "stops": [
-        "Kharkanas",
-        "Hust camp",
-        "Valley of Tarns"
-      ],
-      "note": "Silchas transfers him to the Hust. After helping to train the new legion he leads its soldiers in the retreat at Tarns.",
-      "refs": [
-        6,
-        8,
-        1,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Dathenar",
-      "stops": [
-        "Kharkanas",
-        "Hust camp",
-        "Valley of Tarns"
-      ],
-      "note": "Silchas transfers him to the Hust. After helping to train the new legion he leads its soldiers in the retreat at Tarns.",
-      "refs": [
-        6,
-        8,
-        1,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "The two sergeants",
-      "stops": [
-        "Kharkanas",
-        "Hust camp",
-        "Valley of Tarns"
-      ],
-      "note": "Anomander’s sergeants join the Hust as lieutenants. Faror finds them together after the fighting.",
-      "refs": [
-        6,
-        8,
-        1,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)",
-      "members": [
-        "Prazek Goul",
-        "Dathenar"
+      "name": "Yedan Narad & Glyph",
+      "tint": "#2b6e65",
+      "time": "Ch. 4, 17",
+      "refs": [1, 4],
+      "stops": ["Youth Forest", "Manaleth", "Yedan"],
+      "note": "Amid Denier pogroms in Youth Forest, hunter Glyph names deserter Narad the Watch and speaks the shoreline’s old name: Emurlahn.",
+      "visits": [
+        {
+          "id": "fol-narad-glyph/v1",
+          "place": "Youth Forest",
+          "label": "Denier camp in Youth Forest",
+          "locator": "Ch. 4",
+          "note": "Glyph names Narad Yedan and teaches the word Emurlahn for a narrow shore.",
+          "refs": [1]
+        },
+        {
+          "id": "fol-narad-glyph/v2",
+          "place": "Manaleth",
+          "label": "Past Manaleth",
+          "locator": "Ch. 17",
+          "note": "Denier survivors skirt the eastern edge of the woods.",
+          "refs": [4]
+        },
+        {
+          "id": "fol-narad-glyph/v3",
+          "place": "Yedan",
+          "label": "Shadow on the Shake road",
+          "locator": "Ch. 17",
+          "note": "Their flight nears Yedan as Legion raids shatter the Shake elders.",
+          "refs": [4]
+        }
       ]
     },
     {
-      "name": "Galar Baras",
-      "stops": [
-        "Hust camp",
-        "Hust forge",
-        "Hust camp",
-        "Valley of Tarns"
-      ],
-      "note": "He commands the new legion and returns from the forge with Toras in chapter 21. Faror reports his fate after the battle.",
-      "refs": [
-        11,
-        1,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Toras Redone",
-      "stops": [
-        "Hust forge",
-        "Hust camp",
-        "Valley of Tarns"
-      ],
-      "note": "She rides from the forge with Galar, resumes command and orders the march. The final pin covers the whole field.",
-      "refs": [
-        1,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Faror Hend",
-      "stops": [
-        "Hust camp",
-        "Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "She meets Galar and later brings orders from the city gates directing the Hust to Tarns.",
-      "refs": [
-        11,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Hust Legion",
-      "stops": [
-        "Mining pits",
-        "Hust camp",
-        "Valley of Tarns"
-      ],
-      "note": "Convicts recruited from the mines form the bulk of the new legion. Its officers join at different stages before the march to Tarns.",
-      "refs": [
-        6,
-        8,
-        1,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)",
-      "members": [
-        "Galar Baras",
-        "Toras Redone",
-        "Prazek Goul",
-        "Dathenar",
-        "Faror Hend"
+      "name": "Scabandari & K’rul",
+      "major": true,
+      "tint": "#476a4b",
+      "time": "Ch. 22",
+      "refs": [5],
+      "stops": ["Sedis", "Vitr Shore", "Ruined Temple"],
+      "note": "Deserter Scabandari tracks Osserc north past the acidic Vitr, joins K’rul and Skillen Droe at the ruined temple, and faces the Grey Shore.",
+      "visits": [
+        {
+          "id": "fol-scabandari-krul/v1",
+          "place": "Sedis",
+          "label": "Desertion from Sedis",
+          "locator": "Ch. 22",
+          "note": "Scabandari leaves the northern frontier in pursuit of Osserc.",
+          "refs": [5]
+        },
+        {
+          "id": "fol-scabandari-krul/v2",
+          "place": "Vitr Shore",
+          "label": "Along the caustic Vitr",
+          "locator": "Ch. 22",
+          "note": "Eleint pour through Starvald Demelain above the silver sea.",
+          "refs": [5]
+        },
+        {
+          "id": "fol-scabandari-krul/v3",
+          "place": "Ruined Temple",
+          "label": "Pact at the ruined temple",
+          "locator": "Ch. 22",
+          "note": "K’rul and Skillen Droe meet Scabandari; rescuing Osserc from Ardata, he turns toward the Grey Shore.",
+          "refs": [5]
+        }
       ]
     },
     {
-      "name": "Anomander Rake",
-      "stops": [
-        "Dracons Hold",
-        "Camp outside Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "His search for Andarist brings him to Dracons Hold. He regroups with Ivis outside the city and goes to Tarns.",
-      "refs": [
-        6,
-        12,
-        13,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Caladan Brood",
-      "stops": [
-        "Dracons Hold",
-        "Camp outside Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "Brood accompanies Anomander to Dracons Hold and the outskirts of Kharkanas. He offers his help at Tarns.",
-      "refs": [
-        12,
-        13,
-        14,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Ivis",
-      "stops": [
-        "Dracons Hold",
-        "Camp outside Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "The captain brings his Houseblades within sight of Kharkanas and takes the field beside Draconus.",
-      "refs": [
-        12,
-        13,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Wreneck",
-      "stops": [
-        "Dracons Hold",
-        "Camp outside Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "He meets Anomander in a forest and reaches Dracons Hold. He later sees Silchas outside the city and meets Threadbare after battle.",
-      "refs": [
-        12,
-        13,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Yalad",
-      "stops": [
-        "Dracons Hold",
-        "Camp outside Kharkanas"
-      ],
-      "note": "At Dracons Hold he serves as gate sergeant. Outside Kharkanas, Ivis orders him to make camp.",
-      "refs": [
-        12,
-        2
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Dracons Hold column",
-      "stops": [
-        "Dracons Hold",
-        "Camp outside Kharkanas"
-      ],
-      "note": "Ivis and Anomander bring the column to the outskirts of Kharkanas. Gripp and Pelk ride at its head on the final approach.",
-      "refs": [
-        12,
-        13,
-        2
-      ],
-      "time": "Age of Mother Dark · Civil War",
-      "members": [
-        "Ivis",
-        "Yalad",
-        "Anomander Rake",
-        "Caladan Brood",
-        "Wreneck",
-        "Gripp Galas",
-        "Pelk"
+      "name": "Arathan, Gethol & Hood",
+      "major": true,
+      "tint": "#6a4a7a",
+      "time": "Ch. 6, 13, 23",
+      "refs": [1, 3, 6],
+      "stops": ["Tower of Hate", "Omtose Phellack", "Tower of Hate", "Hood’s Camp"],
+      "note": "From Gothos’s tower Arathan greets freed Gethol after five centuries underground and marches to Hood’s vast army against Death.",
+      "visits": [
+        {
+          "id": "fol-arathan-hood/v1",
+          "place": "Tower of Hate",
+          "label": "Gothos’s keeper",
+          "locator": "Ch. 6",
+          "note": "Arathan serves Gothos while Thel Akai, Dog-Runners, and Ilnap gather westward.",
+          "refs": [1]
+        },
+        {
+          "id": "fol-arathan-hood/v2",
+          "place": "Omtose Phellack",
+          "label": "Empty City omens",
+          "locator": "Ch. 13",
+          "note": "Arathan and Korya’s party pass through Omtose Phellack.",
+          "refs": [3]
+        },
+        {
+          "id": "fol-arathan-hood/v3",
+          "place": "Tower of Hate",
+          "label": "Return of Gethol",
+          "locator": "Ch. 23",
+          "note": "Gothos’s brother Gethol emerges after five centuries beneath the earth.",
+          "refs": [6]
+        },
+        {
+          "id": "fol-arathan-hood/v4",
+          "place": "Hood’s Camp",
+          "label": "Hood’s war on Death",
+          "locator": "Ch. 6, 23",
+          "note": "Arathan joins the polyglot army mustering under Hood’s banner.",
+          "refs": [1, 6]
+        }
       ]
     },
     {
-      "name": "Draconus",
-      "stops": [
-        "Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "From the Citadel he goes out to Tarns and joins Ivis at the front.",
-      "refs": [
-        6,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Endest Silann",
-      "stops": [
-        "Kharkanas",
-        "Valley of Tarns"
-      ],
-      "note": "The priest’s work at court gives way to the defence of the Andii at Tarns.",
-      "refs": [
-        6,
-        2,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Mother Dark",
-      "stops": [
-        "Kharkanas"
-      ],
-      "note": "She receives Emral during the battle and Urusander after it.",
-      "refs": [
-        6,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Grizzin Farl",
-      "stops": [
-        "Kharkanas"
-      ],
-      "note": "He stays at court and tells Emral when Mother Dark will receive her.",
-      "refs": [
-        6,
-        3
-      ],
-      "time": "Age of Mother Dark · Civil War (Battle of Tarns)"
-    },
-    {
-      "name": "Orfantal",
-      "stops": [
-        "Kharkanas"
-      ],
-      "note": "In the Citadel, Orfantal discusses his wolves and the limits of their protection.",
-      "refs": [
-        10
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Sandalath Drukorlat",
-      "stops": [
-        "Dracons Hold"
-      ],
-      "note": "Wreneck finds her again at Dracons Hold. Her story here includes the birth of Korlat.",
-      "refs": [
-        12,
-        13,
-        15
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Korlat",
-      "stops": [
-        "Dracons Hold"
-      ],
-      "note": "Her birth fixes the first point of her story at Dracons Hold.",
-      "refs": [
-        13,
-        15
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Envy",
-      "stops": [
-        "Dracons Hold"
-      ],
-      "note": "She observes Anomander’s arrival with Wreneck and remains near her sister during the crisis at the hold.",
-      "refs": [
-        12,
-        13,
-        14
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Spite",
-      "stops": [
-        "Dracons Hold"
-      ],
-      "note": "She observes Anomander’s arrival with Wreneck and remains near her sister during the crisis at the hold.",
-      "refs": [
-        12,
-        13,
-        14
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Caplo Dreem",
-      "stops": [
-        "Yedan",
-        "Kharkanas"
-      ],
-      "note": "He sets out from Yedan and later approaches the Chamber of Night alone.",
-      "refs": [
-        16,
-        9,
-        17
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Resh",
-      "stops": [
-        "Yedan",
-        "Kharkanas"
-      ],
-      "note": "The warlock leaves Yedan with Caplo and Ruvera. In the capital he enters the Terondai.",
-      "refs": [
-        16,
-        9,
-        17
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Finarra Stone",
-      "stops": [
-        "Yedan",
-        "Kharkanas"
-      ],
-      "note": "She joins the monks near Yedan and follows Resh through the Terondai at Kharkanas.",
-      "refs": [
-        16,
-        9,
-        17
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Journey to the Terondai",
-      "stops": [
-        "Yedan",
-        "Kharkanas"
-      ],
-      "note": "The travellers approach Kharkanas as a dragon flies away. Only Resh and Finarra pass through the gate.",
-      "refs": [
-        16,
-        9,
-        17
-      ],
-      "time": "Age of Mother Dark · Civil War",
-      "members": [
-        "Resh",
-        "Caplo Dreem",
-        "Finarra Stone"
-      ]
-    },
-    {
-      "name": "Narad",
-      "stops": [
-        "Youth Forest"
-      ],
-      "note": "Chapter 4 places him in the Deniers’ camp in the Youth Forest.",
-      "refs": [
-        16
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Glyph",
-      "stops": [
-        "Youth Forest"
-      ],
-      "note": "Denier hunters gather at his call in the forest.",
-      "refs": [
-        16
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Kagamandra Tulas",
-      "stops": [
-        "Glimmer Fate"
-      ],
-      "note": "He camps in Glimmer Fate and seeks out Calat Hustain in chapter 4.",
-      "refs": [
-        16
-      ],
-      "time": "Age of Mother Dark · Civil War (Winter)"
-    },
-    {
-      "name": "Calat Hustain",
-      "stops": [
-        "Glimmer Fate"
-      ],
-      "note": "The grassland marker covers the Wardens’ winter quarters and their watch on the distant storm.",
-      "refs": [
-        16,
-        18
-      ],
-      "time": "Age of Mother Dark · Civil War (Winter)"
-    },
-    {
-      "name": "Bursa",
-      "stops": [
-        "Glimmer Fate"
-      ],
-      "note": "The grassland marker covers the Wardens’ winter quarters and their watch on the distant storm.",
-      "refs": [
-        16,
-        18
-      ],
-      "time": "Age of Mother Dark · Civil War (Winter)"
-    },
-    {
-      "name": "Spinnock Durav",
-      "stops": [
-        "Glimmer Fate"
-      ],
-      "note": "The grassland marker covers the Wardens’ winter quarters and their watch on the distant storm.",
-      "refs": [
-        16,
-        18
-      ],
-      "time": "Age of Mother Dark · Civil War (Winter)"
-    },
-    {
-      "name": "Wardens of the Outer Reach",
-      "stops": [
-        "Glimmer Fate"
-      ],
-      "note": "The survivors watch a dragon from their winter quarters beside Glimmer Fate. The fort’s exact location is uncertain.",
-      "refs": [
-        16,
-        18
-      ],
-      "time": "Age of Mother Dark · Civil War (Winter)",
-      "members": [
-        "Calat Hustain",
-        "Bursa",
-        "Spinnock Durav"
-      ]
-    },
-    {
-      "name": "Arathan",
-      "stops": [
-        "Omtose Phellack"
-      ],
-      "note": "He remains at the Empty City before setting out with Korya and the others.",
-      "refs": [
-        19,
-        20
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Korya Delath",
-      "stops": [
-        "Omtose Phellack"
-      ],
-      "note": "Her time in the Jaghut city ends with plans to return to Kurald Galain.",
-      "refs": [
-        19,
-        20
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Ifayle",
-      "stops": [
-        "Omtose Phellack"
-      ],
-      "note": "The Dog-Runner joins the party preparing to travel east from the city.",
-      "refs": [
-        19,
-        20
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Gethol",
-      "stops": [
-        "Omtose Phellack"
-      ],
-      "note": "Released from the Azath House, he takes leave of Gothos and joins the travellers.",
-      "refs": [
-        19,
-        20
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "Gothos",
-      "stops": [
-        "Omtose Phellack"
-      ],
-      "note": "His brother Gethol bids him farewell at Omtose Phellack.",
-      "refs": [
-        19,
-        20
-      ],
-      "time": "Age of Mother Dark · Civil War"
-    },
-    {
-      "name": "The return party",
-      "stops": [
-        "Omtose Phellack"
-      ],
-      "note": "The departure point is known. Their intended destination in Kurald Galain remains outside this book’s itinerary.",
-      "refs": [
-        19,
-        20
-      ],
-      "time": "Age of Mother Dark · Civil War",
-      "members": [
-        "Arathan",
-        "Korya Delath",
-        "Ifayle",
-        "Gethol"
+      "name": "Sandalath & Newborn Korlat",
+      "tint": "#78495c",
+      "time": "Ch. 16, 20, 25–26",
+      "refs": [4, 5, 6],
+      "stops": ["Dracons Hold", "Kharkanas"],
+      "note": "Impregnated by Draconus’s poisoned Finnest as Dracons Hold burns, Sandalath escapes with rapidly growing Korlat to Orfantal in Kharkanas.",
+      "visits": [
+        {
+          "id": "fol-sandalath-korlat/v1",
+          "place": "Dracons Hold",
+          "label": "Birth in burning Dracons",
+          "locator": "Ch. 16",
+          "note": "Sandalath walks out of the blazing keep carrying Eleint-touched infant Korlat.",
+          "refs": [4]
+        },
+        {
+          "id": "fol-sandalath-korlat/v2",
+          "place": "Kharkanas",
+          "label": "Orfantal’s care in Kharkanas",
+          "locator": "Ch. 25–26",
+          "note": "Brother Orfantal receives newborn Korlat at the Citadel.",
+          "refs": [6]
+        }
       ]
     }
-  ],
-  "limits": "The valley, camps, Tulla estate and parting north of Kharkanas are approximate. Tarns represents the whole battlefield. The western city and Glimmer Fate are regional markers. The map stops at gates and omits the distant Jheleck lands."
+  ]
 }

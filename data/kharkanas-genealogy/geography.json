@@ -1,0 +1,849 @@
+{
+  "chart": "genealogy",
+  "cartouche": [700, 46],
+  "subtitle": "Tiste houses, Azathanai & Jaghut kin",
+  "sources": [
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 1–3",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 4–6",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 8–9",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 11–15",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 16–20",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 1–4",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 6–10",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 11–14",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 16–22",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 23–26"
+  ],
+  "note": "Bloodlines, adoptions, oaths, and divine ties from Forge of Darkness and Fall of Light. Grizzin Farl fathers both Errastas (by another mother) and Sechul Lath (with Kilmandaros). Lord Nimander yields Purake lands to Mother Dark, who adopts all three sons; Endest Silann serves without Purake blood.",
+  "keyLabels": { "possession": "sees through", "blood-imprint": "blood murder", "counterpart": "rival powers" },
+  "houses": [
+    { "id": "elder", "name": "Azathanai & Jaghut", "color": "#5c4a78" },
+    { "id": "dracons", "name": "House Dracons", "color": "#733749" },
+    { "id": "citadel", "name": "Mother Dark & Citadel", "color": "#32424d" },
+    { "id": "purake", "name": "House Purake", "color": "#364f78" },
+    { "id": "noble", "name": "Enes, Tulla & Drukorlat", "color": "#3f6952" },
+    { "id": "hust", "name": "House Hust", "color": "#7f4a2a" },
+    { "id": "light", "name": "Urusander & Light", "color": "#9c7224" }
+  ],
+  "bands": [
+    {
+      "id": "row-0",
+      "label": "Elder powers & founders",
+      "left": 24,
+      "right": 1376,
+      "top": 118,
+      "bottom": 218,
+      "kind": "generation"
+    },
+    {
+      "id": "row-1",
+      "label": "Azathanai, Jaghut & patriarchs",
+      "left": 24,
+      "right": 1376,
+      "top": 286,
+      "bottom": 386,
+      "kind": "generation"
+    },
+    {
+      "id": "row-2",
+      "label": "Purake brothers, Citadel & triplets",
+      "left": 24,
+      "right": 1376,
+      "top": 464,
+      "bottom": 564,
+      "kind": "generation"
+    },
+    {
+      "id": "row-3",
+      "label": "Heirs, House Hust & Light",
+      "left": 24,
+      "right": 1376,
+      "top": 644,
+      "bottom": 744,
+      "kind": "generation"
+    },
+    {
+      "id": "row-4",
+      "label": "Children & Light cousins",
+      "left": 24,
+      "right": 1376,
+      "top": 808,
+      "bottom": 908,
+      "kind": "generation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "haut",
+      "name": "Haut",
+      "epithet": "Jaghut lord",
+      "house": "elder",
+      "locator": "FoD Ch. 3, 16; FoL Ch. 6",
+      "note": "Jaghut keeper of the northernmost hold near the Arudine Hills who tutors hostage Korya Delath.",
+      "refs": [0, 4, 6],
+      "at": [153.1, 168],
+      "generation": 0
+    },
+    {
+      "id": "hood",
+      "name": "Hood",
+      "epithet": "Lord of Grief",
+      "house": "elder",
+      "major": true,
+      "locator": "FoD Ch. 16; FoL Ch. 6, 23",
+      "note": "Jaghut lord who raises an army to war against Death after his mate Karish is murdered.",
+      "refs": [4, 6, 9],
+      "at": [238.1, 168],
+      "generation": 0
+    },
+    {
+      "id": "karish",
+      "name": "Karish",
+      "epithet": "Slain mate",
+      "house": "elder",
+      "locator": "FoD Ch. 8, 11",
+      "note": "Jaghut mate of Hood, lured and murdered by Errastas and Sechul Lath to bind power in blood.",
+      "refs": [2, 3],
+      "at": [336.1, 168],
+      "generation": 0
+    },
+    {
+      "id": "grizzin",
+      "name": "Grizzin Farl",
+      "epithet": "The Protector",
+      "house": "elder",
+      "kind": "god",
+      "locator": "FoD Ch. 5, 8, 16; FoL Ch. 10",
+      "note": "Thel Akai halfblood Azathanai and father of both Errastas and half-brother Sechul Lath; mate to Kilmandaros.",
+      "refs": [1, 2, 4, 6],
+      "at": [421.1, 168],
+      "generation": 0
+    },
+    {
+      "id": "kilmandaros",
+      "name": "Kilmandaros",
+      "epithet": "Elder Azathanai",
+      "house": "elder",
+      "kind": "god",
+      "locator": "FoD Ch. 5, 8, 16",
+      "note": "Fierce Azathanai mate to Grizzin Farl and mother of Sechul Lath alone; mourns Errastas’s sway over her son.",
+      "refs": [1, 2, 4],
+      "at": [519.1, 168],
+      "generation": 0
+    },
+    {
+      "id": "srela",
+      "name": "Srela",
+      "epithet": "Dracons founder",
+      "house": "dracons",
+      "locator": "FoD Ch. 1",
+      "note": "Founder who raised House Dracons to Greater rank and adopted Draconus as her heir.",
+      "refs": [0],
+      "at": [655.2, 168],
+      "generation": 0
+    },
+    {
+      "id": "mother-dark",
+      "name": "Mother Dark",
+      "epithet": "Sovereign of Night",
+      "house": "citadel",
+      "kind": "god",
+      "major": true,
+      "solid": true,
+      "locator": "FoD Ch. 3, 9; FoL Ch. 2, 18, 26",
+      "note": "Ruler of Kurald Galain who adopts Nimander’s three sons as Andii and retreats inside the Chamber of Night.",
+      "refs": [0, 2, 5, 8, 9],
+      "at": [853, 168],
+      "generation": 0
+    },
+    {
+      "id": "brood",
+      "name": "Caladan Brood",
+      "epithet": "High Mason",
+      "house": "elder",
+      "kind": "god",
+      "major": true,
+      "locator": "FoD Ch. 2; FoL Ch. 2, 16, 26",
+      "note": "Azathanai master stone-carver who takes Anomander’s blood-vow and rides beside him through winter.",
+      "refs": [0, 5, 8, 9],
+      "at": [984.4, 168],
+      "generation": 0
+    },
+    {
+      "id": "korya",
+      "name": "Korya Delath",
+      "epithet": "Haut’s hostage",
+      "house": "noble",
+      "locator": "FoD Ch. 3, 8, 16; FoL Ch. 6",
+      "note": "Noble Tiste girl fostered under Jaghut lord Haut; finds murdered Karish and studies doll sorcery.",
+      "refs": [0, 2, 4, 6],
+      "at": [128.8, 336],
+      "generation": 1
+    },
+    {
+      "id": "triss",
+      "name": "T’riss",
+      "epithet": "Born of Vitr",
+      "house": "elder",
+      "kind": "god",
+      "locator": "FoD Ch. 4, 9; FoL Ch. 25",
+      "note": "Azathanai who walks from the caustic Sea of Vitr, wakes the Shake river god, and challenges Mother Dark.",
+      "refs": [1, 2, 9],
+      "at": [213.8, 336],
+      "generation": 1
+    },
+    {
+      "id": "krul",
+      "name": "K’rul",
+      "epithet": "Maker of Warrens",
+      "house": "elder",
+      "kind": "god",
+      "major": true,
+      "locator": "FoD Ch. 16; FoL Ch. 5, 22",
+      "note": "Azathanai once called Keruli who bleeds free warrens into the world, opposing Errastas’s bound blood-sorcery.",
+      "refs": [4, 5, 8],
+      "at": [299.8, 336],
+      "generation": 1
+    },
+    {
+      "id": "errastas",
+      "name": "Errastas",
+      "epithet": "First progeny",
+      "house": "elder",
+      "kind": "god",
+      "locator": "FoD Ch. 8, 16",
+      "note": "Grizzin Farl’s first progeny by another mother; leads paternal half-brother Sechul Lath to slay Karish.",
+      "refs": [2, 4],
+      "at": [385.8, 336],
+      "generation": 1
+    },
+    {
+      "id": "sechul",
+      "name": "Sechul Lath",
+      "epithet": "Half-brother",
+      "house": "elder",
+      "kind": "god",
+      "locator": "FoD Ch. 8, 16",
+      "note": "Son of Grizzin Farl and Kilmandaros, paternal half-brother to Errastas; aids Karish’s murder.",
+      "refs": [2, 4],
+      "at": [470.8, 336],
+      "generation": 1
+    },
+    {
+      "id": "olar",
+      "name": "Olar Ethil",
+      "epithet": "Fire Azathanai",
+      "house": "elder",
+      "kind": "god",
+      "locator": "FoD Ch. 11; FoL Ch. 10, 16",
+      "note": "Azathanai of fire and mother of Draconus’s triplet daughters; denies motherhood of Arathan.",
+      "refs": [3, 6, 8],
+      "at": [555.8, 336],
+      "generation": 1
+    },
+    {
+      "id": "draconus",
+      "name": "Draconus",
+      "epithet": "Suzerain of Night",
+      "house": "dracons",
+      "kind": "god",
+      "major": true,
+      "solid": true,
+      "locator": "FoD Ch. 1, 16; FoL Ch. 2, 18, 26",
+      "note": "Azathanai Consort to Mother Dark and Srela’s adopted heir; carves the Terondai and builds a chained wagon.",
+      "refs": [0, 4, 5, 8, 9],
+      "at": [655.2, 336],
+      "generation": 1
+    },
+    {
+      "id": "gothos",
+      "name": "Gothos",
+      "epithet": "Lord of Hate",
+      "house": "elder",
+      "major": true,
+      "locator": "FoD Ch. 16; FoL Ch. 6, 23",
+      "note": "Solitary Jaghut scholar of the Tower of Hate who takes Draconus’s bastard Arathan into his keeping.",
+      "refs": [4, 6, 9],
+      "at": [741.5, 336],
+      "generation": 1
+    },
+    {
+      "id": "gethol",
+      "name": "Gethol",
+      "epithet": "Gothos’s brother",
+      "house": "elder",
+      "locator": "FoL Ch. 13, 23",
+      "note": "Brother of Gothos who returns to the Tower of Hate after five centuries buried beneath the earth.",
+      "refs": [7, 9],
+      "at": [826.5, 336],
+      "generation": 1
+    },
+    {
+      "id": "nimander",
+      "name": "Lord Nimander",
+      "epithet": "Purake patriarch",
+      "house": "purake",
+      "locator": "FoD Ch. 3, 18",
+      "note": "Father of Anomander, Silchas Ruin, and Andarist; relinquishes Purake lands to Mother Dark.",
+      "refs": [0, 4],
+      "at": [1070.2, 336],
+      "generation": 1
+    },
+    {
+      "id": "jaen",
+      "name": "Jaen Enes",
+      "epithet": "Lord of Enes",
+      "house": "noble",
+      "locator": "FoD Ch. 2, 14–15",
+      "note": "Proud father of Enesdia and painter Kadaspala; murdered with his daughter at the wedding site.",
+      "refs": [0, 3],
+      "at": [1296.5, 336],
+      "generation": 1
+    },
+    {
+      "id": "nerys",
+      "name": "Nerys Drukorlat",
+      "epithet": "Abara widow",
+      "house": "noble",
+      "locator": "FoD Ch. 3, 6",
+      "note": "War widow of Abara Delack who sends Sandalath to Dracons Hold and hides Orfantal’s birth.",
+      "refs": [0, 1],
+      "at": [358.6, 514],
+      "generation": 2
+    },
+    {
+      "id": "envy",
+      "name": "Envy",
+      "epithet": "Elder triplet",
+      "house": "dracons",
+      "locator": "FoD Ch. 1; FoL Ch. 9, 16",
+      "note": "Cruel triplet daughter of Draconus and Olar Ethil; helps kill Malice and is entombed by her mother.",
+      "refs": [0, 6, 8],
+      "at": [446.4, 514],
+      "generation": 2
+    },
+    {
+      "id": "spite",
+      "name": "Spite",
+      "epithet": "Envy’s twin",
+      "house": "dracons",
+      "locator": "FoD Ch. 1; FoL Ch. 9, 16",
+      "note": "Twin to Envy and daughter of Draconus and Olar Ethil; helps break Dracons Hold.",
+      "refs": [0, 6, 8],
+      "at": [531.4, 514],
+      "generation": 2
+    },
+    {
+      "id": "malice",
+      "name": "Malice",
+      "epithet": "Slain triplet",
+      "house": "dracons",
+      "locator": "FoD Ch. 1; FoL Ch. 9, 16",
+      "note": "Youngest of Draconus’s triplet daughters, slain by Envy and Spite and burned in a bread oven.",
+      "refs": [0, 6, 8],
+      "at": [616.4, 514],
+      "generation": 2
+    },
+    {
+      "id": "arathan",
+      "name": "Arathan",
+      "epithet": "Draconus’s son",
+      "house": "dracons",
+      "major": true,
+      "locator": "FoD Ch. 1, 5, 11; FoL Ch. 6, 23",
+      "note": "Bastard son of Draconus by an unknown mother; fostered by Gothos and joins Hood’s war.",
+      "refs": [0, 1, 3, 6, 9],
+      "at": [701.4, 514],
+      "generation": 2
+    },
+    {
+      "id": "endest",
+      "name": "Endest Silann",
+      "epithet": "Citadel priest",
+      "house": "citadel",
+      "locator": "FoD Ch. 9; FoL Ch. 2, 18, 26",
+      "note": "Citadel priest whose bleeding hands let Mother Dark watch Kharkanas; holds no Purake blood.",
+      "refs": [2, 5, 8, 9],
+      "at": [786.4, 514],
+      "generation": 2
+    },
+    {
+      "id": "emral",
+      "name": "Emral Lanear",
+      "epithet": "High Priestess",
+      "house": "citadel",
+      "locator": "FoL Ch. 2, 24, 26",
+      "note": "High Priestess of Mother Dark who plots with Rise Herat to sacrifice Draconus and appease Light.",
+      "refs": [5, 9],
+      "at": [871.4, 514],
+      "generation": 2
+    },
+    {
+      "id": "anomander",
+      "name": "Anomander",
+      "epithet": "First Son",
+      "house": "purake",
+      "major": true,
+      "solid": true,
+      "locator": "FoD Ch. 2, 15; FoL Ch. 24–26",
+      "note": "Eldest son of Nimander, adopted by Mother Dark; names Hust Henarald’s silent blade Vengeance.",
+      "refs": [0, 3, 9],
+      "at": [984.4, 514],
+      "generation": 2
+    },
+    {
+      "id": "silchas",
+      "name": "Silchas Ruin",
+      "epithet": "White brother",
+      "house": "purake",
+      "major": true,
+      "locator": "FoD Ch. 3, 20; FoL Ch. 2, 26",
+      "note": "Alabaster-skinned son of Nimander, adopted by Mother Dark; rebuilds the Hust Legion and fights at Tarns.",
+      "refs": [0, 4, 5, 9],
+      "at": [1070.2, 514],
+      "generation": 2
+    },
+    {
+      "id": "andarist",
+      "name": "Andarist",
+      "epithet": "Purake brother",
+      "house": "purake",
+      "major": true,
+      "locator": "FoD Ch. 2, 15; FoL Ch. 26",
+      "note": "Second son of Nimander, adopted by Mother Dark and betrothed to Enesdia; breaks with Anomander over Vengeance.",
+      "refs": [0, 3, 9],
+      "at": [1156, 514],
+      "generation": 2
+    },
+    {
+      "id": "enesdia",
+      "name": "Enesdia",
+      "epithet": "Slain bride",
+      "house": "noble",
+      "locator": "FoD Ch. 2, 14–15",
+      "note": "Daughter of Jaen Enes murdered in her wedding house by Hunn Raal’s killers before wedding Andarist.",
+      "refs": [0, 3],
+      "at": [1254, 514],
+      "generation": 2
+    },
+    {
+      "id": "kadaspala",
+      "name": "Kadaspala",
+      "epithet": "Blinded painter",
+      "house": "noble",
+      "locator": "FoD Ch. 2, 6, 15; FoL Ch. 7, 9",
+      "note": "Portrait painter of House Enes who paints Urusander and blinds himself after Enesdia’s murder.",
+      "refs": [0, 1, 3, 6],
+      "at": [1339, 514],
+      "generation": 2
+    },
+    {
+      "id": "galdan",
+      "name": "Galdan",
+      "epithet": "Exiled lover",
+      "house": "noble",
+      "locator": "FoD Ch. 3",
+      "note": "Lowborn lover of Sandalath exiled by Nerys Drukorlat into Jaghut lands; father of Orfantal.",
+      "refs": [0],
+      "at": [314.9, 694],
+      "generation": 3
+    },
+    {
+      "id": "sandalath",
+      "name": "Sandalath",
+      "epithet": "Dracons hostage",
+      "house": "noble",
+      "locator": "FoD Ch. 3, 13; FoL Ch. 16, 26",
+      "note": "Daughter of Nerys held at Dracons Hold; bears Orfantal to Galdan and Korlat via Draconus’s Finnest.",
+      "refs": [0, 3, 8, 9],
+      "at": [412.9, 694],
+      "generation": 3
+    },
+    {
+      "id": "henarald",
+      "name": "Hust Henarald",
+      "epithet": "Master smith",
+      "house": "hust",
+      "major": true,
+      "locator": "FoD Ch. 3, 15; FoL Ch. 15",
+      "note": "Scarred master smith of screaming Hust iron; father of Calat Hustain and Finarra Stone.",
+      "refs": [0, 3, 8],
+      "at": [501.4, 694],
+      "generation": 3
+    },
+    {
+      "id": "ivis",
+      "name": "Ivis",
+      "epithet": "Dracons captain",
+      "house": "hust",
+      "locator": "FoD Ch. 1; FoL Ch. 9, 26",
+      "note": "Master-at-arms of Dracons Hold carrying Hust blood on his father’s side; falls at Valley of Tarns.",
+      "refs": [0, 6, 9],
+      "at": [589.9, 694],
+      "generation": 3
+    },
+    {
+      "id": "finarra",
+      "name": "Finarra Stone",
+      "epithet": "Warden captain",
+      "house": "hust",
+      "locator": "FoD Ch. 4; FoL Ch. 4, 14, 25",
+      "note": "Daughter of Hust Henarald wielding his silent sword; follows warlock Resh into the Terondai.",
+      "refs": [1, 5, 7, 9],
+      "at": [674.9, 694],
+      "generation": 3
+    },
+    {
+      "id": "calat",
+      "name": "Calat Hustain",
+      "epithet": "Warden chief",
+      "house": "hust",
+      "locator": "FoD Ch. 3, 18; FoL Ch. 4",
+      "note": "Son of Hust Henarald commanding the Outer Reach Wardens; married to Toras Redone.",
+      "refs": [0, 4, 5],
+      "at": [759.9, 694],
+      "generation": 3
+    },
+    {
+      "id": "toras",
+      "name": "Toras Redone",
+      "epithet": "Hust commander",
+      "house": "hust",
+      "locator": "FoD Ch. 3, 19; FoL Ch. 21, 26",
+      "note": "Commander of the Hust Legion and wife of Calat Hustain; survives the poisoning of three thousand soldiers.",
+      "refs": [0, 4, 8, 9],
+      "at": [857.9, 694],
+      "generation": 3
+    },
+    {
+      "id": "syntara",
+      "name": "Syntara",
+      "epithet": "Priestess of Light",
+      "house": "light",
+      "locator": "FoD Ch. 9, 19; FoL Ch. 7, 11",
+      "note": "High Priestess who proclaims reluctant Vatha Urusander Father Light and directs Sagander’s chronicle.",
+      "refs": [2, 4, 6, 7],
+      "at": [942.9, 694],
+      "generation": 3
+    },
+    {
+      "id": "urusander",
+      "name": "Vatha Urusander",
+      "epithet": "Father Light",
+      "house": "light",
+      "major": true,
+      "solid": true,
+      "locator": "FoD Ch. 2, 12; FoL Ch. 1, 11, 26",
+      "note": "Forulkan War general crowned Father Light; weds Mother Dark in the Citadel and is slain by Renarr.",
+      "refs": [0, 3, 5, 7, 9],
+      "at": [1036.7, 694],
+      "generation": 3
+    },
+    {
+      "id": "hish",
+      "name": "Hish Tulla",
+      "epithet": "Lady of Tulla",
+      "house": "noble",
+      "locator": "FoD Ch. 9, 15; FoL Ch. 8, 24",
+      "note": "Lady of cliffside Tulla Hold who keeps Sukul Ankhadu as hostage and shelters young Orfantal.",
+      "refs": [2, 3, 6, 9],
+      "at": [1151.8, 694],
+      "generation": 3
+    },
+    {
+      "id": "tathe",
+      "name": "Tathe Lorat",
+      "epithet": "House Lorat",
+      "house": "light",
+      "locator": "FoD Ch. 12; FoL Ch. 11",
+      "note": "Legion captain wed to Hallyd Bahann and mother of Sheltatha Lore.",
+      "refs": [3, 7],
+      "at": [1236.8, 694],
+      "generation": 3
+    },
+    {
+      "id": "orfantal",
+      "name": "Orfantal",
+      "epithet": "Sandalath’s son",
+      "house": "noble",
+      "locator": "FoD Ch. 3, 9; FoL Ch. 10, 26",
+      "note": "Son of Sandalath and Galdan sent to serve the Citadel; takes newborn sister Korlat into his care.",
+      "refs": [0, 2, 6, 9],
+      "at": [363.9, 858],
+      "generation": 4
+    },
+    {
+      "id": "korlat",
+      "name": "Korlat",
+      "epithet": "Finnest daughter",
+      "house": "dracons",
+      "locator": "FoL Ch. 16, 20, 25–26",
+      "note": "Rapidly growing daughter borne by Sandalath after Draconus’s poisoned Finnest manifests in burning Dracons Hold.",
+      "refs": [8, 9],
+      "at": [534, 858],
+      "generation": 4
+    },
+    {
+      "id": "osserc",
+      "name": "Osserc",
+      "epithet": "Urusander’s son",
+      "house": "light",
+      "locator": "FoD Ch. 2, 12; FoL Ch. 22",
+      "note": "Natural son of Vatha Urusander, manipulated by Hunn Raal and later rescued from Ardata by Scabandari.",
+      "refs": [0, 3, 8],
+      "at": [806.9, 858],
+      "generation": 4
+    },
+    {
+      "id": "renarr",
+      "name": "Renarr",
+      "epithet": "Slays Urusander",
+      "house": "light",
+      "locator": "FoL Ch. 1, 11, 26",
+      "note": "Adopted daughter of Father Light who follows him into the Citadel and sinks a dagger beneath his shoulder blade.",
+      "refs": [5, 7, 9],
+      "at": [891.9, 858],
+      "generation": 4
+    },
+    {
+      "id": "hunn-raal",
+      "name": "Hunn Raal",
+      "epithet": "Mortal Sword",
+      "house": "light",
+      "major": true,
+      "locator": "FoD Ch. 2, 19; FoL Ch. 1, 11, 26",
+      "note": "Issgin-line officer who poisons the Hust Legion, proclaims himself Mortal Sword, and yields the sceptre to Urusander.",
+      "refs": [0, 4, 5, 7, 9],
+      "at": [976.9, 858],
+      "generation": 4
+    },
+    {
+      "id": "serap",
+      "name": "Serap",
+      "epithet": "Raal’s cousin",
+      "house": "light",
+      "locator": "FoD Ch. 4; FoL Ch. 1, 4",
+      "note": "Second cousin to Hunn Raal and Legion officer; killed by Sharenas Ankhadu in revulsion at Raal’s schemes.",
+      "refs": [1, 5],
+      "at": [1061.9, 858],
+      "generation": 4
+    },
+    {
+      "id": "sharenas",
+      "name": "Sharenas Ankhadu",
+      "epithet": "Legion captain",
+      "house": "light",
+      "locator": "FoD Ch. 4, 9; FoL Ch. 4, 8",
+      "note": "Cousin to Hunn Raal and sister of Sukul; slays Serap and breaks with Light’s treacheries.",
+      "refs": [1, 2, 5, 6],
+      "at": [1155.5, 858],
+      "generation": 4
+    },
+    {
+      "id": "sukul",
+      "name": "Sukul Ankhadu",
+      "epithet": "Tulla hostage",
+      "house": "light",
+      "locator": "FoD Ch. 9; FoL Ch. 10",
+      "note": "Younger sister of Captain Sharenas Ankhadu kept as noble hostage in cliffside Tulla Hold.",
+      "refs": [2, 6],
+      "at": [1250.6, 858],
+      "generation": 4
+    },
+    {
+      "id": "sheltatha",
+      "name": "Sheltatha Lore",
+      "epithet": "Tathe’s daughter",
+      "house": "light",
+      "locator": "FoL Ch. 1, 11",
+      "note": "Daughter of Tathe Lorat tutored by Sagander before Infayen Menand claims her for the Temple of Light.",
+      "refs": [5, 7],
+      "at": [1338.1, 858],
+      "generation": 4
+    }
+  ],
+  "unions": [
+    {
+      "partners": ["hood", "karish"],
+      "kind": "marriage",
+      "label": "Mates",
+      "note": "Errastas and Sechul Lath slay Karish, sparking Hood’s war against Death.",
+      "at": [287.1, 168]
+    },
+    {
+      "partners": ["grizzin", "kilmandaros"],
+      "children": ["sechul"],
+      "kind": "liaison",
+      "label": "Mates",
+      "note": "Grizzin Farl and Kilmandaros are parents of Sechul Lath; Errastas is Grizzin Farl’s older son by another mother.",
+      "at": [470.1, 168],
+      "busY": 252
+    },
+    {
+      "partners": ["draconus", "mother-dark"],
+      "kind": "liaison",
+      "label": "Consort",
+      "color": "#5e2b4b",
+      "weight": 3,
+      "note": "Draconus serves as Consort to Mother Dark and carves the Terondai.",
+      "at": [754.1, 252]
+    },
+    {
+      "partners": ["olar", "draconus"],
+      "children": ["envy", "spite", "malice"],
+      "kind": "liaison",
+      "label": "Triplets",
+      "note": "Olar Ethil claims Envy, Spite, and oven-slain Malice as her blood.",
+      "at": [604.8, 336],
+      "busY": 425.5
+    },
+    {
+      "partners": ["andarist", "enesdia"],
+      "kind": "marriage",
+      "label": "Betrothed",
+      "note": "Enesdia is murdered in her wedding house before she can wed Andarist.",
+      "at": [1205, 514]
+    },
+    {
+      "partners": ["galdan", "sandalath"],
+      "children": ["orfantal"],
+      "kind": "liaison",
+      "label": "Exiled lover",
+      "at": [363.9, 694],
+      "busY": 776
+    },
+    { "partners": ["calat", "toras"], "kind": "marriage", "label": "Married", "at": [808.9, 694] }
+  ],
+  "edges": [
+    { "from": "haut", "to": "hood", "kind": "kin", "label": "Jaghut" },
+    { "from": "haut", "to": "korya", "kind": "foster", "label": "Hostage" },
+    {
+      "from": "errastas",
+      "to": "karish",
+      "kind": "blood-imprint",
+      "label": "Slays Karish",
+      "via": [[368,258], [350,258]]
+    },
+    { "from": "triss", "to": "krul", "kind": "kin", "label": "Azathanai" },
+    { "from": "krul", "to": "errastas", "kind": "counterpart", "label": "Free vs. blood" },
+    {
+      "from": "grizzin",
+      "to": "errastas",
+      "kind": "parent",
+      "label": "First progeny",
+      "via": [[409,240], [398,240]]
+    },
+    { "from": "sechul", "to": "olar", "kind": "kin", "label": "Azathanai" },
+    { "from": "srela", "to": "draconus", "kind": "adoptive", "label": "Adopted heir" },
+    { "from": "gothos", "to": "gethol", "kind": "kin", "label": "Brothers" },
+    {
+      "from": "draconus",
+      "to": "arathan",
+      "kind": "secret-parent",
+      "label": "Unknown mother",
+      "via": [[687,434], [697,434]]
+    },
+    { "from": "gothos", "to": "arathan", "kind": "foster", "label": "Kept by Gothos", "via": [[732,448], [717,448]] },
+    {
+      "from": "mother-dark",
+      "to": "endest",
+      "kind": "possession",
+      "label": "Sees through",
+      "via": [[829,258], [910,258], [910,424], [786,424]]
+    },
+    {
+      "from": "mother-dark",
+      "to": "emral",
+      "kind": "oath",
+      "label": "High Priestess",
+      "via": [[841,248], [918,248], [918,436], [871,436]]
+    },
+    {
+      "from": "mother-dark",
+      "to": "anomander",
+      "kind": "adoptive",
+      "label": "Andii",
+      "via": [[877,214], [944,214], [944,572], [984,572]]
+    },
+    {
+      "from": "mother-dark",
+      "to": "silchas",
+      "kind": "adoptive",
+      "via": [[865,226], [935,226], [935,584], [1070,584]]
+    },
+    {
+      "from": "mother-dark",
+      "to": "andarist",
+      "kind": "adoptive",
+      "via": [[853,238], [926,238], [926,596], [1156,596]]
+    },
+    { "from": "nimander", "to": "anomander", "kind": "parent", "via": [[1056,424], [998,424]] },
+    { "from": "nimander", "to": "silchas", "kind": "parent", "via": [[1070,434], [1070,434]] },
+    { "from": "nimander", "to": "andarist", "kind": "parent", "via": [[1084,444], [1156,444]] },
+    { "from": "brood", "to": "anomander", "kind": "oath", "label": "Blood-vow", "via": [[984,446], [968,446]] },
+    { "from": "jaen", "to": "enesdia", "kind": "parent", "via": [[1287,430], [1254,430]] },
+    { "from": "jaen", "to": "kadaspala", "kind": "parent", "via": [[1307,430], [1339,430]] },
+    { "from": "nerys", "to": "sandalath", "kind": "parent" },
+    { "from": "sandalath", "to": "korlat", "kind": "parent", "via": [[423,782], [520,782]] },
+    {
+      "from": "draconus",
+      "to": "korlat",
+      "kind": "divine",
+      "label": "Finnest birth",
+      "layer": "overlay",
+      "certainty": "canonical",
+      "via": [[677,438], [659,438], [659,594], [455,594], [455,782], [548,782]]
+    },
+    { "from": "arathan", "to": "ivis", "kind": "oath", "label": "Dracons ward", "via": [[693,608], [590,608]] },
+    { "from": "henarald", "to": "ivis", "kind": "ancestor", "label": "Hust blood" },
+    { "from": "henarald", "to": "finarra", "kind": "parent", "via": [[513,744], [675,744]] },
+    { "from": "henarald", "to": "calat", "kind": "parent", "via": [[497,756], [760,756]] },
+    { "from": "toras", "to": "syntara", "kind": "counterpart", "label": "Civil war" },
+    { "from": "syntara", "to": "urusander", "kind": "patronage", "label": "Crowns" },
+    { "from": "urusander", "to": "osserc", "kind": "parent", "via": [[1015,770], [807,770]] },
+    { "from": "urusander", "to": "renarr", "kind": "adoptive", "label": "Adopted", "via": [[1027,782], [892,782]] },
+    {
+      "from": "urusander",
+      "to": "hunn-raal",
+      "kind": "oath",
+      "label": "Mortal Sword",
+      "via": [[1039,794], [977,794]]
+    },
+    { "from": "urusander", "to": "tathe", "kind": "oath", "label": "Captain", "via": [[1055,646], [1237,646]] },
+    { "from": "hunn-raal", "to": "serap", "kind": "kin", "label": "Cousins" },
+    { "from": "serap", "to": "sharenas", "kind": "kin", "label": "Cousins" },
+    { "from": "sharenas", "to": "sukul", "kind": "kin", "label": "Sisters" },
+    { "from": "hish", "to": "sukul", "kind": "patronage", "label": "Hostage", "via": [[1152,778], [1251,778]] },
+    { "from": "tathe", "to": "sheltatha", "kind": "parent", "via": [[1237,778], [1338,778]] }
+  ],
+  "annotations": [
+    {
+      "at": [1062, 126],
+      "width": 300,
+      "kind": "note",
+      "title": "The Andii adoption",
+      "text": "Lord Nimander yields all Purake lands to Mother Dark, who adopts Anomander, Silchas Ruin, and Andarist as Children of Night."
+    },
+    {
+      "at": [32, 494],
+      "width": 264,
+      "kind": "note",
+      "title": "Paternal half-brothers",
+      "text": "Grizzin Farl is father to both Errastas and Sechul Lath; Kilmandaros is mother to Sechul Lath alone (FoD Ch. 8 & 16)."
+    },
+    {
+      "at": [32, 672],
+      "width": 224,
+      "kind": "note",
+      "title": "Arathan & Korlat",
+      "text": "Arathan’s mother is unknown and is not Olar Ethil. Korlat springs from Draconus’s poisoned Finnest in burning Dracons Hold."
+    },
+    {
+      "at": [32, 834],
+      "width": 272,
+      "kind": "note",
+      "title": "Father Light’s end",
+      "text": "After the hollow Citadel wedding in Fall of Light Ch. 26, Renarr kills her adoptive father Urusander with a dagger."
+    }
+  ]
+}
