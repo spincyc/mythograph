@@ -37,7 +37,7 @@ test("long scale captions wrap into the rail in both clock rows", () => {
       for (const line of lines) assert.ok(x + typeWidth(line, size, false, tracking) <= geom.railRight, line);
     }
   }
-  const geom = prepare("wizard-knight");
+  const geom = prepare("mason-dixon");
   for (const [tag, breaks] of [["A", geom.scaleBreaks], ["B", geom.secondaryAxes[0].breaks]]) {
     const ys = geom.tracks.filter(t => t._axisTag === tag).map(t => t._spineY);
     const bands = geom.trackBreaks.filter(b => b.ys.includes(ys[0]));
@@ -85,8 +85,8 @@ test("a chronology note uses the cited reading and leaves all plotted marks clea
   }
 });
 test("warp:dilation weights track heights by density, prunes empty resting tracks, and separates major event typography", () => {
-  const wk = worlds.find(w => w.id === "wizard-knight-timeline");
-  const baseGeo = wk.geography;
+  const md = worlds.find(w => w.id === "mason-dixon-timeline");
+  const baseGeo = md.geography;
   const geom = timeline.prepare(baseGeo);
   const bTracks = geom.tracks.filter(t => t._axisTag === "B");
   if (bTracks.length >= 2) {

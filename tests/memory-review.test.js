@@ -14,27 +14,24 @@ const route = (id, name, book = -1) => sheet(id).books.at(book).routes.find(r =>
 test("the elder guides Able while the younger Toug waits at the grotto and rides the Griffin", () => {
   const { events, dynamic } = sheet("wizard-knight-timeline").geography;
   assert.ok(dynamic.actors.some(a => a.id === "old-toug" && a.label === "Old Man Toug"));
-  for (const id of ["wk-glennidam", "wk-well-eterne", "wk-grengarm"]) {
+  for (const id of ["wk-k-gylf-trade", "wk-k-eterne-grotto", "wk-k-grengarm-skai"]) {
     const { actors } = events.find(e => e.id === id);
-    assert.equal(actors.includes("toug"), id !== "wk-glennidam");
-    assert.equal(actors.includes("old-toug"), id === "wk-glennidam");
+    assert.equal(actors.includes("toug"), id !== "wk-k-gylf-trade");
+    assert.equal(actors.includes("old-toug"), id === "wk-k-gylf-trade");
   }
 });
 
 test("Able and Escan return to Kingsdoom after the descent on both sheets", () => {
-  for (const [id, start, city] of [
-    ["wizard-knight-worlds", "Threshold of the Most Low God", "Kingsdoom & Thortower"],
-    ["wizard-knight-mythgarthr", "Thortower", "Kingsdoom"],
-  ]) {
-    for (const name of ["Sir Able of the High Heart", "Lord Escan", "Descent into Aelfrice"]) {
-      const r = route(id, name);
-      const i = r.stops.indexOf(start);
-      assert.ok(i >= 0);
-      assert.equal(r.stops[i + 1], city);
-      if (name !== "Descent into Aelfrice") assert.ok(r.stops.indexOf("Mountain of Fire (Burning Mountain)") > i + 1);
-      if (start === "Thortower") assert.match(breakBefore(sheet(id), r, i + 1), /lower worlds/);
-    }
-  }
+  const wRoute = route("wizard-knight-worlds", "Able & Lord Escan — Down to Niflheim");
+  const wIdx = wRoute.stops.indexOf("Niflheim Ice Throne");
+  assert.ok(wIdx >= 0);
+  assert.equal(wRoute.stops.at(-1), "Thortower Upper Hall");
+  const lRoute = route("wizard-knight-mythgarthr", "Able — Redhall, Thortower & the River Battle");
+  const lIdx = lRoute.stops.indexOf("Thortower");
+  assert.ok(lIdx >= 0);
+  assert.equal(lRoute.stops[lIdx + 1], "Kingsdoom");
+  assert.ok(lRoute.stops.indexOf("Mountain of Fire") > lIdx + 1);
+  assert.match(breakBefore(sheet("wizard-knight-mythgarthr"), lRoute, lIdx + 1), /lower worlds/);
 });
 
 test("Jahlee's final crossing ends on Lizard before the family continues the manuscript", () => {

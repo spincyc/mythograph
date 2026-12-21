@@ -90,17 +90,19 @@ test("The eve of Sen’s burial opens Jade War, sixteen months after Lan’s bur
 });
 
 test("Gylf and Old Man Toug join Able before his ascent to Skai", () => {
-  for (const id of ["wizard-knight-worlds", "wizard-knight-mythgarthr"]) {
-    const d = data(id + "/books/wk-01");
-    const hound = route(d, "Gylf");
-    assert.match(hound.note, /hound/);
-    assert.match(route(d, "Old Man Toug").note, /guide/);
-    assert.ok(!route(d, "Glennidam Household").members.includes("Gylf"));
-    cited(d, hound, "The Knight (Tor Books, 2004), Chs. 10–14");
-  }
+  const landB1 = data("wizard-knight-mythgarthr/books/wk-01");
+  const comp = route(landB1, "Gylf & Pouk — Trail of the Companion");
+  assert.match(comp.note, /hound/);
+  const gylfVisit = comp.visits.find((v) => /Gylf/.test(v.label) && /Bodachan|hound/i.test(v.note));
+  assert.ok(gylfVisit, "Gylf’s Bodachan trade appears in Book 1");
+  cited(landB1, gylfVisit, "The Knight (Tor Essentials omnibus, 2020), Chapter 11");
+  const ableB1 = route(landB1, "Able — Bluestone to the Western Sea");
+  const oldTougVisit = ableB1.visits.find((v) => /Old Man Toug/.test(v.note));
+  assert.ok(oldTougVisit, "Old Man Toug appears before sea departure in Book 1");
+  cited(landB1, oldTougVisit, "The Knight (Tor Essentials omnibus, 2020), Chapter 12");
   const g = timeline("wizard-knight");
-  assert.ok(event(g, "wk-gylf").t < event(g, "wk-griffin-ascent").t);
-  assert.doesNotMatch(event(g, "wk-skai-battles").note, /winning.*Gylf/);
+  assert.ok(event(g, "wk-k-gylf-trade").t < event(g, "wk-k-grengarm-skai").t);
+  assert.doesNotMatch(event(g, "wk-w-20yr-skai").note, /winning.*Gylf/);
 });
 
 test("the 2010 Sorcerer's House letters dossier and chronology separate correspondence from event time", () => {

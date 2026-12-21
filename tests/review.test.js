@@ -145,7 +145,9 @@ test("focal compositions allow intentional negative space without triggering Bar
 });
 
 test("review audits timeline empty canvas, leader crossings, scale-break collisions, dynamic presets, and ink mode", () => {
-  const [pfTl, wkTl, scTl] = compile({ ids: ["pirate-freedom-timeline", "wizard-knight-timeline", "solar-cycle-timeline"] }).worlds;
+  const [pfTl, wkTl, scTl] = compile({
+    ids: ["pirate-freedom-timeline", "wizard-knight-timeline", "solar-cycle-timeline"],
+  }).worlds;
   const pfFindings = review(pfTl);
   assert.deepEqual(pfFindings, [], "remediated pirate-freedom-timeline has zero review findings");
   const sparsePf = structuredClone(pfTl);
@@ -155,17 +157,15 @@ test("review audits timeline empty canvas, leader crossings, scale-break collisi
   sparsePf.geography.links = [];
   assert.ok(review(sparsePf).some(f => f.kind === "Empty timeline canvas"), "flags empty resting canvas on sparse timeline");
   const wkFindings = review(wkTl);
-  assert.deepEqual(wkFindings.filter(f => f.level === "must"), [], "remediated wizard-knight-timeline has zero MUST FIX findings");
+  assert.deepEqual(wkFindings, [], "remediated wizard-knight-timeline has zero review findings");
   const brokenBreak = structuredClone(wkTl);
   for (const ev of brokenBreak.geography.events) delete ev.minZoom;
-  brokenBreak.geography.warp.axisA.scale.segments[0].weight = 0.02;
-  brokenBreak.geography.warp.axisA.scale.segments[1].weight = 0.02;
-  brokenBreak.geography.warp.axisB.scale.segments[0].weight = 0.02;
-  brokenBreak.geography.warp.axisB.scale.segments[1].weight = 0.02;
+  brokenBreak.geography.scale.segments[0].weight = 0.02;
+  brokenBreak.geography.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenBreak).some(f => f.kind === "Scale-break label collision"));
   const brokenPreset = structuredClone(wkTl);
   for (const ev of brokenPreset.geography.events) delete ev.minZoom;
-  brokenPreset.geography.warp.axisA.scale.segments[1].weight = 0.02;
+  brokenPreset.geography.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenPreset).some(f => f.what.includes("[preset:")), "audits declared dynamic presets");
   assert.deepEqual(review(scTl).filter(f => f.level === "must"), [], "remediated solar-cycle-timeline has zero MUST FIX findings");
   const crowdedSc = structuredClone(scTl);

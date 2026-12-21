@@ -1,358 +1,342 @@
 {
   "chart": "genealogy",
   "brief": "docs/briefs/memory.md#wizard-knight",
-  "cartouche": [700, 54],
-  "subtitle": "Kinship, dragon blood, and changeling switches",
-  "note": "Fifty individual figures linked across Skai, Jotunland, Celidon, Aelfrice, Muspel, and America with zero hidden edges and zero line crossings. Solid lines record stated blood, marriage, and fealty; dashed marks trace the changeling switch, the helm of truth, and Mag’s returning voice inside Lady Lynnet.",
-  "sources": [
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 1–3, “Dear Ben”–“Spiny Orange”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 4–9, “Sir Ravd”–“A Wizard Knight”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 10–14, “Frost”–“The Broken Sword”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 22–27, “Garsecg”–“Kulili”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 43–48, “The War Way”–“Too Much Honor”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 49–58, “The Sons of the Angrborn”–“Back to the Ashes”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 59–67, “In Jotunland”–“You Lose Track”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 68–69, “In the Grotto of the Griffin”–“Grengarm”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 1–5, “I’m a Knight”–“Confidences”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Ch. 22, “Lost Loves”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 27–32, “Redhall”–“Trial by Arms”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 33–35, “Under Thortower”–“Down”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 36–37, “The Fight Before the Gate”–“Five Fates and Three Wishes”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 38–39, “Dragon Soldiers”–“It Thirsts”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Ch. 40, “The River Battle”"
-  ],
-  "keyLabels": {
-    "substitution": "Changeling switch / helm of truth",
-    "possession": "Spirit return (Mag in Lynnet)",
-    "blood-imprint": "Blood gift (Disiri → Able)"
-  },
+  "subtitle": "The Wizard Knight · Seven-World Pedigree",
+  "cartouche": [270, 36],
   "houses": [
-    { "id": "skai", "name": "Overcyns & Skai", "color": "#3f5f7a" },
-    { "id": "jotun", "name": "Ymir & Angrborn", "color": "#5c6d7a" },
-    { "id": "celidon", "name": "House of Pholsung", "color": "#8a3b2e" },
-    { "id": "muspel", "name": "Dragons of Muspel", "color": "#a35028" },
-    { "id": "aelf", "name": "Kulili & Aelf", "color": "#2f6b56" },
-    { "id": "mortal", "name": "Celidon Households", "color": "#7c6336" },
-    { "id": "america", "name": "Ormsby (America)", "color": "#5e4a78" }
+    {
+      "id": "upper",
+      "name": "Elysion & Skai",
+      "color": "#8b6d29",
+      "note": "Beings of the three highest worlds: Elysion, Kleos, and Skai, including Valfather’s household, his Valkyrie, and his hound and steed."
+    },
+    {
+      "id": "giants",
+      "name": "Jotunland",
+      "color": "#4a6a7d",
+      "note": "Frost Giants and Angrborn descending from primal Ymir, Bergelmir, and mother Angr across Utgard and Jotunland."
+    },
+    {
+      "id": "celidon",
+      "name": "House of Celidon",
+      "color": "#8e3535",
+      "note": "Royal heirs of King Pholsung and King Uthor’s dragon-blooded children alongside Celidon’s dukes, barons, and Earl Marshal."
+    },
+    {
+      "id": "griffinsford",
+      "name": "Griffinsford",
+      "color": "#2f6b47",
+      "note": "Black Berthold and Mag’s woodsmen family, the changeling knot linking Lost Able, Art, and Ben, and Gerda’s half-giant children."
+    },
+    {
+      "id": "aelfrice",
+      "name": "Aelfrice & Below",
+      "color": "#74457c",
+      "note": "Kulili and the Aelf she shaped beneath Mythgarthr, Grengarm of the Griffin Grotto, and the blasphemous entity of Niflheim."
+    },
+    {
+      "id": "companions",
+      "name": "Companions",
+      "color": "#7b5836",
+      "note": "Glennidam’s Toug household, Goldenlawn’s heirs, and the sworn knights and servants who ride beside Sir Able."
+    }
   ],
   "bands": [
     {
-      "id": "row-0",
-      "label": "Primordial powers and royal founders",
-      "left": 18,
-      "right": 873,
-      "top": 120,
-      "bottom": 220,
+      "id": "band-upper",
+      "label": "Worlds 1–2 · Elysion, Kleos & First Progenitors",
+      "left": 20,
+      "right": 1380,
+      "top": 66,
+      "bottom": 196,
+      "kind": "world"
+    },
+    {
+      "id": "band-elders",
+      "label": "Skai hall, giant roots and royal kin",
+      "left": 20,
+      "right": 1380,
+      "top": 202,
+      "bottom": 334,
+      "kind": "realm"
+    },
+    {
+      "id": "band-courts",
+      "label": "Skai Kin, Utgard, Jotunhome & Griffinsford Parents",
+      "left": 20,
+      "right": 1380,
+      "top": 340,
+      "bottom": 472,
       "kind": "generation"
     },
     {
-      "id": "row-1",
-      "label": "Overcyns, dragon parents, Aelf, and mortal elders",
-      "left": 18,
-      "right": 1382,
-      "top": 276,
-      "bottom": 376,
+      "id": "band-heirs",
+      "label": "Dragon heirs, captors and changeling kin",
+      "left": 20,
+      "right": 1380,
+      "top": 478,
+      "bottom": 614,
       "kind": "generation"
     },
     {
-      "id": "row-2",
-      "label": "Queens, kings, dragons, knights, and changelings",
-      "left": 18,
-      "right": 1382,
-      "top": 438,
-      "bottom": 538,
+      "id": "band-principal",
+      "label": "Principal generation · Sir Able and companions",
+      "left": 20,
+      "right": 1380,
+      "top": 620,
+      "bottom": 752,
       "kind": "generation"
     },
     {
-      "id": "row-3",
-      "label": "Marshals, vassals, wyrms, and households",
-      "left": 18,
-      "right": 1382,
-      "top": 600,
-      "bottom": 700,
-      "kind": "generation"
-    },
-    {
-      "id": "row-4",
-      "label": "Heirs, Mice, and Glennidam youth",
-      "left": 18,
-      "right": 1382,
-      "top": 760,
-      "bottom": 860,
-      "kind": "generation"
+      "id": "band-below",
+      "label": "Worlds 5–7 · Aelfrice, Muspel and Niflheim",
+      "left": 20,
+      "right": 1380,
+      "top": 758,
+      "bottom": 900,
+      "kind": "world"
     }
   ],
   "nodes": [
     {
-      "id": "ymir",
-      "name": "Ymir",
-      "epithet": "Frost Giant",
-      "house": "jotun",
-      "kind": "god",
-      "eraOrder": 1,
-      "refs": [8],
-      "locator": "The Wizard, Ch. 4",
-      "note": "Primordial giant of Skai whose body became Mythgarthr; his surviving remnant Bergelmir endures.",
-      "at": [63, 170],
-      "generation": 0
-    },
-    {
-      "id": "frigg",
-      "name": "Queen Frigg",
-      "epithet": "Queen of Skai",
-      "house": "skai",
-      "kind": "god",
-      "eraOrder": 1,
-      "refs": [8],
-      "locator": "The Wizard, Ch. 4",
-      "note": "Consort of the Valfather in Castle Skai; mother of Thunor, the Lady of Folkvanger, and Lothur.",
-      "at": [149, 170],
-      "generation": 0
-    },
-    {
-      "id": "valfather",
-      "name": "The Valfather",
-      "epithet": "King of Skai",
-      "house": "skai",
-      "kind": "god",
-      "major": true,
-      "eraOrder": 1,
-      "forms": [
-        { "name": "Wanderer", "kind": "disguise", "context": "Mortal traveler guise in Mythgarthr", "refs": [8, 14] },
-        { "name": "Hern the Hunter", "kind": "title", "context": "Master of the black hound Gylf", "refs": [2, 8] }
-      ],
-      "refs": [8, 14],
-      "locator": "The Wizard, Ch. 4–5, 40",
-      "note": "Ruler of Skai who binds Able to an oath of restraint and descends to the campfire when Able heals his friends.",
-      "at": [250.4, 170],
-      "generation": 0
-    },
-    {
       "id": "pholsung",
       "name": "King Pholsung",
-      "epithet": "Royal Ancestor",
+      "epithet": "Old King of Celidon",
       "house": "celidon",
-      "eraOrder": 1,
-      "refs": [4, 11],
-      "locator": "The Knight, Ch. 48",
-      "note": "Ancient king of Celidon, grandfather of both Baron Beel and King Arnthor.",
-      "at": [491.2, 170],
+      "w": 108,
+      "eraSpan": [1, 4],
+      "note": "Former King of Celidon, grandfather of Lord Beel and reigning King Arnthor, and great-grandfather of Idnn.",
+      "locator": "The Knight · Glossary; Ch. 48",
+      "refs": [0, 1],
+      "at": [210.3, 128],
       "generation": 0
     },
     {
-      "id": "weland",
-      "name": "King Weland",
-      "epithet": "Smith of Eterne",
-      "house": "aelf",
-      "eraOrder": 1,
-      "refs": [1],
-      "locator": "The Knight, Ch. 9, 37",
-      "note": "Mortal smith who became King of the Fire Aelf and forged six broken blades before hammering Eterne.",
-      "at": [719.5, 170],
+      "id": "ymir",
+      "name": "Ymir",
+      "epithet": "First giant · Old Night",
+      "house": "giants",
+      "w": 112,
+      "eraSpan": [1, 4],
+      "note": "Primal giant cast down from Kleos whose slain frame formed Mythgarthr and whose remnant Bergelmir began giant royalty.",
+      "locator": "The Wizard · Glossary; Ch. 4, 20",
+      "refs": [2, 3, 4],
+      "at": [530.6, 128],
       "generation": 0
     },
     {
-      "id": "kulili",
-      "name": "Kulili",
-      "epithet": "Mother of Aelf",
-      "house": "aelf",
-      "kind": "composite",
-      "eraOrder": 1,
-      "refs": [3],
-      "locator": "The Knight, Ch. 24–27",
-      "note": "Collective sea-dwelling mother who shaped Moss, Fire, Sea, Earth, and Ice Aelf from spirits and earth.",
-      "at": [805.5, 170],
+      "id": "parka",
+      "name": "Parka",
+      "epithet": "Fate-cutter · Kleos",
+      "house": "upper",
+      "kind": "god",
+      "w": 104,
+      "eraSpan": [1, 4],
+      "note": "Kleos dweller who outranks Valfather, names boy Able of the High Heart, and gives him a fate-thread bowstring and three seeds.",
+      "locator": "The Knight · Ch. 1; The Wizard · Ch. 26",
+      "refs": [5, 6, 7],
+      "at": [740.1, 128],
       "generation": 0
+    },
+    {
+      "id": "most_high_god",
+      "name": "Most High God",
+      "epithet": "Elysion · World 1",
+      "house": "upper",
+      "kind": "god",
+      "w": 112,
+      "eraSpan": [1, 4],
+      "note": "Infinite sovereign of Elysion who made the seven worlds; mortals often mistake Skai’s Valfather for him.",
+      "locator": "The Knight · Ch. 11; The Wizard · Ch. 35",
+      "refs": [8, 2, 9],
+      "at": [887.1, 128],
+      "generation": 0
+    },
+    {
+      "id": "michael",
+      "name": "Sir Michael",
+      "epithet": "Exiled Kleos knight",
+      "house": "upper",
+      "kind": "god",
+      "w": 108,
+      "eraSpan": [1, 4],
+      "note": "Knight exiled from Kleos who compels Valfather to kneel at his pool and later carries Art’s letter to Ben.",
+      "locator": "The Knight · Ch. 44; The Wizard · Ch. 40",
+      "refs": [10, 11],
+      "at": [1036.1, 128],
+      "generation": 0
+    },
+    {
+      "id": "garvaon",
+      "name": "Sir Garvaon",
+      "epithet": "Finefield knight",
+      "house": "companions",
+      "w": 96,
+      "eraSpan": [2, 3],
+      "note": "Lord Beel’s senior knight and widower of Volla who secretly loves Idnn; slain by Setr and lifted to Skai by Alvit. His hand in Gilling’s stabbing remains inferred.",
+      "locator": "The Knight · Ch. 47, 56–57; The Wizard · Ch. 26–27",
+      "refs": [12, 13, 14, 7, 15],
+      "at": [166, 264],
+      "generation": 1
+    },
+    {
+      "id": "lord_beel",
+      "name": "Lord Beel",
+      "epithet": "Pholsung’s grandson",
+      "house": "celidon",
+      "major": true,
+      "w": 108,
+      "eraSpan": [2, 4],
+      "note": "Baron, adept, and former Exchequer; grandson of King Pholsung and first cousin to King Arnthor, who sends him as envoy to Utgard.",
+      "locator": "The Knight · Ch. 48, 50, 54; The Wizard · Ch. 23",
+      "refs": [1, 16, 17, 18],
+      "at": [317, 264],
+      "generation": 1
     },
     {
       "id": "bergelmir",
       "name": "Bergelmir",
-      "epithet": "Ymir’s Remnant",
-      "house": "jotun",
-      "eraOrder": 1,
-      "refs": [8],
-      "locator": "The Wizard, Ch. 4 & Glossary",
-      "note": "Surviving part of slain Ymir from whom the royal Angrborn line of King Gilling descends.",
-      "at": [63, 326],
-      "generation": 1
-    },
-    {
-      "id": "lothur",
-      "name": "Lothur",
-      "epithet": "Trickster",
-      "house": "skai",
-      "kind": "god",
-      "eraOrder": 1,
-      "forms": [
-        {
-          "name": "Giver of Three Wishes",
-          "kind": "alias",
-          "context": "Tempts Able to break his oath",
-          "refs": [12]
-        }
-      ],
-      "refs": [8, 12],
-      "locator": "The Wizard, Ch. 4, 37",
-      "note": "Youngest son of Skai who fathered the Angrborn with Angr and tempts Able with three wishes before Greenflood.",
-      "at": [149, 326],
+      "epithet": "Remnant of Ymir",
+      "house": "giants",
+      "w": 98,
+      "eraSpan": [1, 4],
+      "note": "Living remnant of Ymir cited by Schildstarr as the ancestral root of Utgard’s royal giant kings.",
+      "locator": "The Wizard · Glossary; Ch. 14",
+      "refs": [2, 19],
+      "at": [453.1, 264],
       "generation": 1
     },
     {
       "id": "angr",
       "name": "Angr",
-      "epithet": "Angrborn Mother",
-      "house": "jotun",
+      "epithet": "Mother of Angrborn",
+      "house": "giants",
+      "w": 102,
+      "eraSpan": [1, 4],
+      "note": "Ancestral giantess from whom all Angrborn and the hidden Daughters of Angr trace their lineage; coupled with Lothur in Skai.",
+      "locator": "The Wizard · Ch. 4, 21",
+      "refs": [0, 3, 20],
+      "at": [568.1, 264],
+      "generation": 1
+    },
+    {
+      "id": "alvit",
+      "name": "Alvit",
+      "epithet": "Valkyrie of Skai",
+      "house": "upper",
       "kind": "god",
-      "eraOrder": 1,
-      "refs": [8],
-      "locator": "The Wizard, Ch. 4 & Glossary",
-      "note": "Giantess mother of the Angrborn, banished with her children from Skai to cold Jotunland.",
-      "at": [245, 326],
+      "w": 98,
+      "eraSpan": [2, 4],
+      "note": "Shield-maiden riding for Valfather who catches Able midair after Grengarm’s fall, binds him by kiss and vow, and later lifts Garvaon to Skai.",
+      "locator": "The Knight · Ch. 69; The Wizard · Ch. 19, 26",
+      "refs": [21, 22, 7],
+      "at": [693.1, 264],
       "generation": 1
     },
     {
-      "id": "gylf",
-      "name": "Gylf",
-      "epithet": "Hern’s Hound",
-      "house": "skai",
-      "kind": "animal",
-      "eraOrder": 2,
-      "refs": [2, 12],
-      "locator": "The Knight, Ch. 11; The Wizard, Ch. 36",
-      "note": "Great black hound of Hern the Hunter who joins Able in Celidon and grows bull-tall in the storm at Redhall.",
-      "at": [331, 326],
+      "id": "valfather",
+      "name": "Valfather",
+      "epithet": "King of Skai",
+      "house": "upper",
+      "kind": "god",
+      "major": true,
+      "w": 98,
+      "eraSpan": [1, 4],
+      "forms": [
+        {
+          "name": "The Wanderer",
+          "kind": "alias",
+          "context": "Cloaked guest in Utgard who blesses Idnn and names Able Drakoritter.",
+          "eraOrder": 3
+        },
+        {
+          "name": "Hern the Hunter",
+          "kind": "alias",
+          "context": "Master of the nocturnal Wild Hunt and Gylf’s Skai pack.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Bright Shadow",
+          "kind": "transformation",
+          "context": "True aspect exposed through Setr’s old helm at Greenflood.",
+          "eraOrder": 4
+        }
+      ],
+      "note": "One-eyed Overcyn king of Skai who serves Parka, kneels to Michael, lends Able Cloud and Gylf, and appears under Setr’s helm as a bright shadow.",
+      "locator": "The Knight · Ch. 44; The Wizard · Ch. 20, 40",
+      "refs": [10, 2, 4, 11],
+      "at": [826.1, 264],
       "generation": 1
     },
     {
-      "id": "beel",
-      "name": "Baron Beel",
-      "epithet": "Royal Kin",
-      "house": "celidon",
-      "eraOrder": 2,
-      "refs": [4],
-      "locator": "The Knight, Ch. 48",
-      "note": "Grandson of King Pholsung, first cousin to Arnthor, envoy to Utgard, and father of Queen Idnn.",
-      "at": [417, 326],
+      "id": "frigg",
+      "name": "Frigg",
+      "epithet": "Queen of Skai",
+      "house": "upper",
+      "kind": "god",
+      "w": 92,
+      "eraSpan": [1, 4],
+      "note": "Queen of Skai, wife of Valfather, and mother of Thunor.",
+      "locator": "The Wizard · Glossary",
+      "refs": [2],
+      "at": [955.1, 264],
       "generation": 1
     },
     {
       "id": "uthor",
       "name": "King Uthor",
-      "epithet": "Celidon King",
+      "epithet": "Dragon sire",
       "house": "celidon",
-      "eraOrder": 1,
-      "refs": [10, 11],
-      "locator": "The Wizard, Ch. 32–34",
-      "note": "Son of King Pholsung who fathered Setr, Morcaine, and Arnthor with a water dragon of Muspel.",
-      "at": [565.4, 326],
-      "generation": 1
+      "eraSpan": [1, 4],
+      "note": "Late King of Celidon whose union with a Muspel water-dragon produced Setr, Morcaine, and Arnthor.",
+      "locator": "The Wizard · Ch. 28, 33, 37",
+      "refs": [23, 24, 25],
+      "at": [103.7, 402],
+      "generation": 2
     },
     {
-      "id": "margygr",
-      "name": "Water Dragon",
-      "epithet": "Margygr",
-      "house": "muspel",
-      "kind": "animal",
-      "eraOrder": 1,
-      "refs": [10, 11],
-      "locator": "The Wizard, Ch. 32–34",
-      "note": "Shapechanging Muspel sea dragon who bore Setr, Princess Morcaine, and King Arnthor in Aelfrice.",
-      "at": [661.4, 326],
-      "generation": 1
+      "id": "muspel_dragon",
+      "name": "Muspel Dragon",
+      "epithet": "Water-dragon",
+      "house": "celidon",
+      "eraSpan": [1, 4],
+      "note": "Water-dragon of Muspel who bore Setr, Princess Morcaine, and King Arnthor to King Uthor; emblemized on Morcaine’s barding.",
+      "locator": "The Wizard · Glossary; Ch. 28, 32",
+      "refs": [2, 23, 26],
+      "at": [217.1, 402],
+      "generation": 2
     },
     {
-      "id": "uri",
-      "name": "Uri",
-      "epithet": "Fire Aelf",
-      "house": "aelf",
-      "eraOrder": 2,
-      "refs": [3, 11],
-      "locator": "The Knight, Ch. 23; The Wizard, Ch. 34",
-      "note": "Fire Aelf shaped by Kulili who steals the thirsting Sixth-Fate sword from its seven-chained chest.",
-      "at": [747.4, 326],
-      "generation": 1
-    },
-    {
-      "id": "baki",
-      "name": "Baki",
-      "epithet": "Fire Aelf",
-      "house": "aelf",
-      "eraOrder": 2,
-      "refs": [3, 8],
-      "locator": "The Knight, Ch. 23; The Wizard, Ch. 10",
-      "note": "Fire Aelf healed by Toug who renounces Setr and swears a cross-world oath by mortals.",
-      "at": [833.4, 326],
-      "generation": 1
-    },
-    {
-      "id": "berthold-sr",
-      "name": "Berthold Sr.",
-      "epithet": "Griffinsford",
-      "house": "mortal",
-      "eraOrder": 1,
-      "refs": [0, 9],
-      "locator": "The Knight, Ch. 3; The Wizard, Ch. 22",
-      "note": "Berthold the Black of Griffinsford; husband of Mag and father of Bold Berthold and original Able.",
-      "at": [919.4, 326],
-      "generation": 1
-    },
-    {
-      "id": "mag",
-      "name": "Mag",
-      "epithet": "Able’s Mother",
-      "house": "mortal",
+      "id": "svon",
+      "name": "Prince Svon",
+      "epithet": "Baron Obr’s son",
+      "house": "celidon",
       "major": true,
-      "eraOrder": 1,
+      "eraSpan": [2, 4],
       "forms": [
         {
-          "name": "Voice inside Lady Lynnet",
-          "kind": "incarnation",
-          "context": "Speaks as Mag and recalls America",
-          "certainty": "inferred",
-          "refs": [9, 13]
+          "name": "Squire Svon",
+          "kind": "title",
+          "context": "Younger son of Baron Obr serving Sir Ravd and then Able.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Sir Svon",
+          "kind": "title",
+          "context": "Knighted by Able with Eterne before entering Utgard.",
+          "eraOrder": 3
+        },
+        {
+          "name": "Prince Svon",
+          "kind": "title",
+          "context": "Husband of Queen Idnn who dubs Sir Toug at Redhall.",
+          "eraOrder": 4
         }
       ],
-      "refs": [3, 9, 13],
-      "locator": "The Knight, Ch. 27; The Wizard, Ch. 22, 38",
-      "note": "Abducted by Setr to the Isle of Glas where she took poison, yet speaks again through Lady Lynnet.",
-      "at": [1015.4, 326],
-      "generation": 1
-    },
-    {
-      "id": "leifr",
-      "name": "Lord Leifr",
-      "epithet": "Goldenlawn",
-      "house": "mortal",
-      "eraOrder": 3,
-      "refs": [9, 10],
-      "locator": "The Wizard, Ch. 22, 27–28",
-      "note": "Noble master of manticore-gated Goldenlawn; husband of Lady Lis and father of Lady Lynnet.",
-      "at": [1101.4, 326],
-      "generation": 1
-    },
-    {
-      "id": "lis",
-      "name": "Lady Lis",
-      "epithet": "Goldenlawn",
-      "house": "mortal",
-      "eraOrder": 3,
-      "refs": [10],
-      "locator": "The Wizard, Ch. 27–28",
-      "note": "Lady of Goldenlawn, wife of Lord Leifr and mother of Lynnet, Kirsten, and Leesha.",
-      "at": [1197.4, 326],
-      "generation": 1
-    },
-    {
-      "id": "gilling",
-      "name": "King Gilling",
-      "epithet": "Utgard King",
-      "house": "jotun",
-      "major": true,
-      "eraOrder": 3,
-      "refs": [6, 8],
-      "locator": "The Knight, Ch. 62; The Wizard, Ch. 6, 20",
-      "note": "Angrborn king of Utgard descended from Bergelmir; marries Lady Idnn and is slain by Sir Garvaon.",
-      "at": [149, 488],
+      "note": "Younger son of Baron Obr and distant kin of Lord Beel; former squire of Sir Ravd and Able, dosed with Baki’s blood, and wed to Queen Idnn.",
+      "locator": "The Knight · Ch. 48; The Wizard · Ch. 5, 12, 36",
+      "refs": [1, 27, 28, 29],
+      "at": [311.6, 402],
       "generation": 2
     },
     {
@@ -361,181 +345,272 @@
       "epithet": "Jotunhome",
       "house": "celidon",
       "major": true,
-      "eraOrder": 3,
-      "refs": [4, 12],
-      "locator": "The Knight, Ch. 48; The Wizard, Ch. 14–36",
-      "note": "Daughter of Baron Beel who weds Gilling, commands Jotunhome, weds Sir Svon, and makes Payn Baron.",
-      "at": [245, 488],
+      "eraSpan": [2, 4],
+      "note": "Lord Beel’s daughter and Pholsung’s great-granddaughter; her tribute marriage to King Gilling crowns her monarch of hidden Jotunhome before she weds Prince Svon.",
+      "locator": "The Knight · Ch. 54; The Wizard · Ch. 16, 36",
+      "refs": [17, 19, 30, 29],
+      "at": [423.6, 402],
       "generation": 2
     },
     {
-      "id": "svon",
-      "name": "Sir Svon",
-      "epithet": "Obr’s Son",
-      "house": "celidon",
-      "eraOrder": 3,
-      "refs": [4, 8, 12],
-      "locator": "The Wizard, Ch. 5, 29, 36",
-      "note": "Younger son of Baron Obr knighted by Able with Eterne; weds Queen Idnn and knights Toug.",
-      "at": [341, 488],
+      "id": "king_gilling",
+      "name": "King Gilling",
+      "epithet": "Utgard king",
+      "house": "giants",
+      "major": true,
+      "eraSpan": [2, 3],
+      "note": "Angrborn King of Utgard of Ymir’s blood who weds Idnn unconsummated, dies after a second stabbing, and is succeeded by King Schildstarr.",
+      "locator": "The Wizard · Ch. 12, 14, 20",
+      "refs": [28, 19, 4, 31],
+      "at": [535.6, 402],
+      "generation": 2
+    },
+    {
+      "id": "angrboda",
+      "name": "Angrboda",
+      "epithet": "Angr’s daughter",
+      "house": "giants",
+      "eraSpan": [1, 4],
+      "note": "Giantess daughter of Angr dwelling in Skai as the wife of Lothur.",
+      "locator": "The Wizard · Ch. 24, 38",
+      "refs": [32, 33],
+      "at": [628.6, 402],
+      "generation": 2
+    },
+    {
+      "id": "lothur",
+      "name": "Lothur",
+      "epithet": "Fox of Skai",
+      "house": "upper",
+      "kind": "god",
+      "eraSpan": [1, 4],
+      "note": "Youngest and most devious Overcyn, called Valfather’s son by some and a Kleos exile by others; wed Angrboda, coupled with Angr, and grants Able three wishes.",
+      "locator": "The Wizard · Ch. 4, 24, 37",
+      "refs": [3, 32, 25],
+      "at": [740.6, 402],
+      "generation": 2
+    },
+    {
+      "id": "thunor",
+      "name": "Thunor",
+      "epithet": "Eldest son",
+      "house": "upper",
+      "kind": "god",
+      "eraSpan": [1, 4],
+      "note": "Valfather and Frigg’s eldest son, husband of Sif, and hammer-bearing war leader who taught Able giant-growth in Skai.",
+      "locator": "The Wizard · Glossary; Ch. 3, 24",
+      "refs": [2, 34, 32],
+      "at": [833.6, 402],
+      "generation": 2
+    },
+    {
+      "id": "the_lady",
+      "name": "The Lady",
+      "epithet": "Folkvangr",
+      "house": "upper",
+      "kind": "god",
+      "eraSpan": [1, 4],
+      "note": "Valfather’s youngest daughter and sovereign of Folkvangr, who swore eternal friendship to Able and shares slain heroes with her father.",
+      "locator": "The Knight · Glossary; The Wizard · Ch. 3",
+      "refs": [0, 2, 34],
+      "at": [926.6, 402],
+      "generation": 2
+    },
+    {
+      "id": "berthold_black",
+      "name": "Berthold the Black",
+      "epithet": "Griffinsford",
+      "house": "griffinsford",
+      "eraSpan": [1, 4],
+      "note": "Griffinsford woodsman remembered by Bold Berthold as Black Berthold; husband of Mag and father of Bold Berthold and the lost infant Able.",
+      "locator": "The Knight · Ch. 3; The Wizard · Ch. 22, 38",
+      "refs": [35, 36, 33],
+      "at": [1028.1, 402],
+      "generation": 2
+    },
+    {
+      "id": "mag",
+      "name": "Mag",
+      "epithet": "Abducted mother",
+      "house": "griffinsford",
+      "eraSpan": [1, 4],
+      "note": "Mother of Bold Berthold and lost infant Able; carried off to the Isle of Glas where her bones and testament lie, yet her presence lingers in Lady Lynnet.",
+      "locator": "The Knight · Ch. 3, 24; The Wizard · Ch. 22, 40",
+      "refs": [35, 37, 36, 11],
+      "at": [1148.6, 402],
       "generation": 2
     },
     {
       "id": "gaynor",
       "name": "Queen Gaynor",
-      "epithet": "Arnthor’s Queen",
+      "epithet": "Virgin queen",
       "house": "celidon",
-      "eraOrder": 4,
-      "refs": [10, 11],
-      "locator": "The Wizard, Ch. 30–35",
-      "note": "Queen of Celidon married to King Arnthor; grants Able her favor in the lists and fears Arnthor’s wrath.",
-      "at": [427.1, 488],
-      "generation": 2
+      "eraSpan": [4, 4],
+      "note": "Queen of Celidon confined by jealous courtiers; confesses her marriage to King Arnthor remained unconsummated, bestows her white favor on Able, and faces an open succession.",
+      "locator": "The Wizard · Ch. 30, 32, 38",
+      "refs": [38, 26, 33],
+      "at": [67.1, 542],
+      "generation": 3
     },
     {
       "id": "arnthor",
       "name": "King Arnthor",
-      "epithet": "High King",
+      "epithet": "Dragon king",
       "house": "celidon",
       "major": true,
-      "eraOrder": 4,
-      "forms": [
-        { "name": "Sea Aelf Fosterling", "kind": "identity", "context": "Born and reared in Aelfrice", "refs": [11] }
-      ],
-      "refs": [11, 13, 14],
-      "locator": "The Wizard, Ch. 33–40",
-      "note": "Dragon-born High King of Celidon who trades Eterne for the Sixth-Fate blade and slays the Black Caan.",
-      "at": [523.1, 488],
-      "generation": 2
+      "eraSpan": [2, 4],
+      "note": "Sea-Aelf-reared king of Celidon with storm-black dragon eyes and sorcerous command; swaps Eterne for the Sixth Fate blade, slays the Black Caan at Greenflood, and is cremated.",
+      "locator": "The Wizard · Ch. 33, 39–40",
+      "refs": [0, 24, 39, 11],
+      "at": [179.1, 542],
+      "generation": 3
     },
     {
       "id": "morcaine",
-      "name": "Duchess Morcaine",
-      "epithet": "Of Ringwood",
+      "name": "Princess Morcaine",
+      "epithet": "Ringwood",
       "house": "celidon",
-      "eraOrder": 4,
-      "refs": [10, 11],
-      "locator": "The Wizard, Ch. 28, 32–34",
-      "note": "Dragon-born full sister of King Arnthor and Setr, born in Aelfrice and reared by Sea Aelf.",
-      "at": [617.7, 488],
-      "generation": 2
+      "major": true,
+      "eraSpan": [2, 4],
+      "note": "Duchess of Ringwood and Aelfrice-born daughter of Uthor; rescued from Grengarm’s altar by Able, dwells at will in Glas, and shows serpentine lower coils under Setr’s helm.",
+      "locator": "The Knight · Ch. 69; The Wizard · Ch. 28, 32, 37",
+      "refs": [21, 23, 26, 25],
+      "at": [285.8, 542],
+      "generation": 3
     },
     {
-      "id": "setr",
+      "id": "setr_garsecg",
       "name": "Setr / Garsecg",
-      "epithet": "Dragon-Prince",
-      "house": "muspel",
+      "epithet": "Blue dragon",
+      "house": "celidon",
       "major": true,
-      "eraOrder": 2,
-      "forms": [
-        { "name": "Garsecg", "kind": "disguise", "context": "Sea Aelf guise ruling Fire Aelf", "refs": [3] },
-        {
-          "name": "Setr the Dragon",
-          "kind": "transformation",
-          "context": "Muspel dragon strangled by Vil",
-          "refs": [3, 13]
-        }
-      ],
-      "refs": [3, 11],
-      "locator": "The Knight, Ch. 22–30; The Wizard, Ch. 26",
-      "note": "Firstborn of King Uthor and the water dragon; full brother of Arnthor and Morcaine, strangled by Vil.",
-      "at": [716.7, 488],
-      "generation": 2
-    },
-    {
-      "id": "disiri",
-      "name": "Queen Disiri",
-      "epithet": "Moss Aelf",
-      "house": "aelf",
-      "major": true,
-      "eraOrder": 2,
+      "status": "disputed",
+      "w": 112,
+      "eraSpan": [2, 4],
       "forms": [
         {
-          "name": "Mortal-Flesh Queen",
+          "name": "Setr",
+          "kind": "name",
+          "context": "Firstborn Muspel-dragon son of Uthor and overlord of the Fire Aelf.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Garsecg",
+          "kind": "alias",
+          "context": "Thin blue-glass Aelf aspect at Glas; K:ch66 and W:ch11 keep Setr/Garsecg duality unsettled.",
+          "certainty": "disputed",
+          "eraOrder": 2
+        },
+        {
+          "name": "Blue Dragon",
           "kind": "transformation",
-          "context": "Made human by Able’s gift of blood",
-          "refs": [14]
+          "context": "Colossal dragon strangled on Aelfrice’s shore by Vil and Etela.",
+          "eraOrder": 3
         }
       ],
-      "refs": [0, 1, 14],
-      "locator": "The Knight, Ch. 1, 9; The Wizard, Ch. 40",
-      "note": "Moss Aelf queen who switched Art for original Able, knights him, and becomes human through his blood.",
-      "at": [807.8, 488],
-      "generation": 2
+      "note": "Firstborn dragon brother of Morcaine and Arnthor. Glossaries equate Garsecg with Setr’s Aelf alias, yet K:ch66 and W:ch11 preserve a live wingless-versus-winged duality.",
+      "locator": "The Knight · Ch. 26, 66; The Wizard · Ch. 11, 26",
+      "refs": [40, 41, 2, 42, 7],
+      "at": [409.4, 542],
+      "generation": 3
     },
     {
-      "id": "able",
-      "name": "Sir Able (Art)",
-      "epithet": "Arthur Ormsby",
-      "house": "america",
-      "major": true,
-      "eraOrder": 2,
-      "forms": [
-        { "name": "Art", "kind": "name", "context": "American boy who crossed the downs", "refs": [0, 14] },
-        { "name": "King Able", "kind": "title", "context": "Ruler of Utgard and Overcyn", "refs": [12, 14] }
-      ],
-      "refs": [0, 1, 14],
-      "locator": "The Knight, Ch. 1; The Wizard, Ch. 40",
-      "note": "American boy Arthur Ormsby switched into Mythgarthr, grown into a giant knight and Overcyn.",
-      "at": [895.6, 488],
-      "generation": 2
+      "id": "lord_thiazi",
+      "name": "Lord Thiazi",
+      "epithet": "Utgard wizard",
+      "house": "giants",
+      "eraSpan": [3, 4],
+      "note": "Angrborn chief minister and sorcerer of Utgard serving Gilling and then Schildstarr; keeper of the Room of Lost Love and broker of Toug’s alternating slave boon.",
+      "locator": "The Wizard · Ch. 19, 21–23",
+      "refs": [22, 20, 18],
+      "at": [542.9, 542],
+      "generation": 3
     },
     {
-      "id": "bold-berthold",
+      "id": "hymir",
+      "name": "Hymir",
+      "epithet": "Gerda’s captor",
+      "house": "giants",
+      "eraSpan": [2, 3],
+      "note": "Deceased Angrborn giant who abducted Gerda, fathered full-giant Hyndle, and sired half-giant Mice Heimir and Hela upon her.",
+      "locator": "The Knight · Glossary; Ch. 64; The Wizard · Ch. 13",
+      "refs": [0, 43, 44],
+      "at": [665.9, 542],
+      "generation": 3
+    },
+    {
+      "id": "gerda",
+      "name": "Gerda",
+      "epithet": "Wife & mother",
+      "house": "griffinsford",
+      "eraSpan": [2, 4],
+      "note": "Bold Berthold’s abducted betrothed, enslaved by Hymir and Hyndle; mother of Heimir and Hela, later wed to Berthold and rejuvenated by Able at Greenflood.",
+      "locator": "The Knight · Ch. 64–65; The Wizard · Ch. 16, 40",
+      "refs": [43, 45, 30, 11],
+      "at": [777.9, 542],
+      "generation": 3
+    },
+    {
+      "id": "bold_berthold",
       "name": "Bold Berthold",
-      "epithet": "Squire & Knight",
-      "house": "mortal",
+      "epithet": "Outlaw woodsman",
+      "house": "griffinsford",
       "major": true,
-      "eraOrder": 2,
-      "forms": [
-        {
-          "name": "Ben (Truth Helm)",
-          "kind": "identity",
-          "context": "Seen as Art’s brother at River Battle",
-          "certainty": "inferred",
-          "refs": [14]
-        }
-      ],
-      "refs": [0, 14],
-      "locator": "The Knight, Ch. 3; The Wizard, Ch. 40",
-      "note": "Son of Berthold and Mag; weds Gerda, fosters Heimir and Hela, and appears as Ben through the old helm.",
-      "at": [985, 488],
-      "generation": 2
+      "eraSpan": [2, 4],
+      "note": "Son of Berthold the Black and Mag, older brother of lost Able, husband of Gerda, and slayer of Schildstarr; distinct from Ben despite Setr’s helm vision at Greenflood.",
+      "locator": "The Knight · Ch. 3, 65; The Wizard · Ch. 40",
+      "refs": [35, 45, 11],
+      "at": [892.2, 542],
+      "generation": 3
+    },
+    {
+      "id": "lost_able",
+      "name": "Lost Able",
+      "epithet": "Swapped infant",
+      "house": "griffinsford",
+      "status": "inferred",
+      "w": 94,
+      "eraSpan": [1, 4],
+      "note": "Mag’s natural infant son and Bold Berthold’s younger brother, swapped out by Disiri for Art and remembered by Mag’s presence in Lynnet as visiting her on Glas.",
+      "locator": "The Knight · Ch. 3; The Wizard · Glossary; Ch. 22, 38",
+      "refs": [35, 2, 36, 33],
+      "at": [1027, 542],
+      "generation": 3
     },
     {
       "id": "lynnet",
       "name": "Lady Lynnet",
       "epithet": "Goldenlawn",
-      "house": "mortal",
-      "eraOrder": 3,
-      "refs": [9, 10, 12, 13],
-      "locator": "The Wizard, Ch. 22, 27, 36, 38",
-      "note": "Daughter of Lord Leifr and Lady Lis, wed to blind conjurer Vil; inhabited by Mag’s returning voice.",
-      "at": [1123.2, 488],
-      "generation": 2
+      "house": "companions",
+      "eraSpan": [3, 4],
+      "note": "Daughter of Lord Leifr and Lady Lis, mother of Etela, and wife of blind Vil; enslaved by smith Logi and distinct from Mag even though Mag lingers within her.",
+      "locator": "The Wizard · Ch. 22, 35, 38, 40",
+      "refs": [36, 9, 33, 11],
+      "at": [1128, 542],
+      "generation": 3
     },
     {
       "id": "vil",
       "name": "Vil",
-      "epithet": "Blind Conjurer",
-      "house": "mortal",
-      "eraOrder": 3,
-      "refs": [12, 13],
-      "locator": "The Wizard, Ch. 26, 36",
-      "note": "Blind conjurer who strangles Setr with Parka’s bowstring, marries Lady Lynnet, and fathers Etela.",
-      "at": [1219.2, 488],
-      "generation": 2
+      "epithet": "Blind smith",
+      "house": "companions",
+      "eraSpan": [3, 4],
+      "note": "Blind slave smith freed from Logi who strangles Setr with Parka’s bowstring, marries Lady Lynnet to rebuild Goldenlawn, and is probably Etela’s father.",
+      "locator": "The Wizard · Glossary; Ch. 23, 26, 35",
+      "refs": [2, 18, 7, 9],
+      "at": [1240, 542],
+      "generation": 3
     },
     {
-      "id": "wiliga",
-      "name": "Wiliga",
-      "epithet": "Payn’s Mother",
-      "house": "mortal",
-      "eraOrder": 1,
-      "refs": [12],
-      "locator": "The Wizard, Ch. 36 & Glossary",
-      "note": "Lord Escan’s former lover who died bearing Payn; foresters Hrolfr and Amabel saved and raised the child.",
-      "at": [341.1, 650],
+      "id": "old_man_toug",
+      "name": "Old Man Toug",
+      "epithet": "Glennidam",
+      "house": "companions",
+      "eraSpan": [2, 2],
+      "note": "Glennidam woodsman who guides Able against Jer’s Free Company; father and namesake of young Toug and Ulfa, strictly distinct from his son.",
+      "locator": "The Knight · Ch. 12–14",
+      "refs": [46, 47, 48],
+      "at": [1333, 542],
       "generation": 3
     },
     {
@@ -543,488 +618,1031 @@
       "name": "Lord Escan",
       "epithet": "Earl Marshal",
       "house": "celidon",
-      "major": true,
-      "eraOrder": 4,
-      "refs": [11, 12],
-      "locator": "The Wizard, Ch. 29–36",
-      "note": "Earl Marshal of Sevengates who descends with Able to Niflheim and acknowledges Lord Payn as his heir.",
-      "at": [437.1, 650],
-      "generation": 3
+      "eraSpan": [4, 4],
+      "note": "Earl Marshal of Celidon who worships the Most Low God in Niflheim, leaves a rapturous double seated in Aelfrice, and secretly fathers Payn on deceased Wiliga.",
+      "locator": "The Wizard · Ch. 29, 31, 35–36",
+      "refs": [49, 50, 9, 29],
+      "at": [179.1, 682],
+      "generation": 4
     },
     {
       "id": "marder",
       "name": "Duke Marder",
       "epithet": "Sheerwall",
       "house": "celidon",
-      "eraOrder": 2,
-      "refs": [5, 8],
-      "locator": "The Knight, Ch. 34, 43; The Wizard, Ch. 14",
-      "note": "Northern duke of Sheerwall who binds Able to hold the pass before freeing him as the Black Knight.",
-      "at": [523.1, 650],
-      "generation": 3
-    },
-    {
-      "id": "ravd",
-      "name": "Sir Ravd",
-      "epithet": "Of Redhall",
-      "house": "celidon",
-      "eraOrder": 2,
-      "refs": [1],
-      "locator": "The Knight, Ch. 4–6; The Wizard, Ch. 27",
-      "note": "Knight of Redhall who first shelters young Able, teaches him knightly manners, and leaves him Redhall.",
-      "at": [609.1, 650],
-      "generation": 3
-    },
-    {
-      "id": "grengarm",
-      "name": "Grengarm",
-      "epithet": "Muspel Wyrm",
-      "house": "muspel",
-      "kind": "animal",
-      "eraOrder": 2,
-      "refs": [7, 13],
-      "locator": "The Knight, Ch. 68–69; The Wizard, Ch. 38",
-      "note": "Wyrm of Muspel who hoarded Eterne beneath the Grotto of the Griffin, fell to Able, and fathered Smiler.",
-      "at": [716.7, 650],
-      "generation": 3
-    },
-    {
-      "id": "orig-able",
-      "name": "Original Able",
-      "epithet": "Swapped Boy",
-      "house": "mortal",
-      "status": "inferred",
-      "eraOrder": 2,
-      "refs": [9],
-      "locator": "The Wizard, Ch. 22 & Glossary",
-      "note": "Natural younger son of Berthold the Black and Mag, swapped by Disiri when she brought Art across.",
-      "at": [811.1, 650],
-      "generation": 3
-    },
-    {
-      "id": "ben",
-      "name": "Ben Ormsby",
-      "epithet": "Brother",
-      "house": "america",
-      "eraOrder": 2,
-      "refs": [0, 14],
-      "locator": "The Knight, Ch. 1; The Wizard, Ch. 40",
-      "note": "Art’s brother in America to whom both books are addressed as a letter entrusted to Michael.",
-      "at": [898.2, 650],
-      "generation": 3
-    },
-    {
-      "id": "gerda",
-      "name": "Gerda",
-      "epithet": "Former Thrall",
-      "house": "mortal",
-      "eraOrder": 2,
-      "refs": [6, 14],
-      "locator": "The Knight, Ch. 64; The Wizard, Ch. 40",
-      "note": "Former thrall of Angrborn Hymir and mother of Mice Heimir and Hela; freed and wed by Bold Berthold.",
-      "at": [984.2, 650],
-      "generation": 3
-    },
-    {
-      "id": "hymir",
-      "name": "Hymir",
-      "epithet": "Angrborn",
-      "house": "jotun",
-      "eraOrder": 2,
-      "refs": [6],
-      "locator": "The Knight, Ch. 64",
-      "note": "Angrborn farmer of Jotunland who held Gerda as thrall and fathered half-giant Mice Heimir and Hela.",
-      "at": [1080.2, 650],
-      "generation": 3
-    },
-    {
-      "id": "etela",
-      "name": "Etela",
-      "epithet": "Lynnet’s Child",
-      "house": "mortal",
-      "eraOrder": 3,
-      "refs": [9, 12],
-      "locator": "The Wizard, Ch. 22, 27, 36",
-      "note": "Daughter of Lady Lynnet and blind conjurer Vil; serves Able at Utgard and is betrothed to Sir Toug.",
-      "at": [1166.2, 650],
-      "generation": 3
-    },
-    {
-      "id": "old-toug",
-      "name": "Old Man Toug",
-      "epithet": "Glennidam",
-      "house": "mortal",
-      "eraOrder": 2,
-      "refs": [2],
-      "locator": "The Knight, Ch. 12",
-      "note": "Elder villager of Glennidam (distinct from young Sir Toug); father of Ulfa and Sir Toug.",
-      "at": [1252.2, 650],
-      "generation": 3
-    },
-    {
-      "id": "payn",
-      "name": "Lord Payn",
-      "epithet": "Jotunhome Baron",
-      "house": "celidon",
-      "eraOrder": 4,
-      "refs": [12],
-      "locator": "The Wizard, Ch. 36",
-      "note": "Natural son of Lord Escan and Wiliga, raised by Hrolfr and Amabel, created Baron of Jotunhome by Queen Idnn.",
-      "at": [389.1, 810],
+      "major": true,
+      "eraSpan": [2, 4],
+      "forms": [
+        {
+          "name": "Duke of Sheerwall",
+          "kind": "title",
+          "context": "Able’s feudal liege and veteran of the Battle of Five Fates.",
+          "eraOrder": 2
+        },
+        {
+          "name": "The Black Knight",
+          "kind": "disguise",
+          "context": "Third pass challenger testing Able’s incorruptibility.",
+          "eraOrder": 3
+        }
+      ],
+      "note": "Duke of Sheerwall who accepts Able’s fealty, grants him Redhall, tests him in the pass as the Black Knight, and cremates King Arnthor’s body.",
+      "locator": "The Knight · Ch. 34; The Wizard · Ch. 13–14, 40",
+      "refs": [51, 44, 19, 11],
+      "at": [325.5, 682],
       "generation": 4
     },
     {
-      "id": "garvaon",
-      "name": "Sir Garvaon",
-      "epithet": "Finefield",
-      "house": "celidon",
-      "eraOrder": 2,
-      "refs": [5],
-      "locator": "The Knight, Ch. 51–58; The Wizard, Ch. 26",
-      "note": "Vassal knight of Finefield, widower of Volla; binds Able by archery boon, slays Gilling, and falls fighting Setr.",
-      "at": [523.1, 810],
-      "generation": 4
-    },
-    {
-      "id": "smiler",
-      "name": "Smiler",
-      "epithet": "Dragon Prince",
-      "house": "muspel",
-      "eraOrder": 4,
-      "refs": [13],
-      "locator": "The Wizard, Ch. 38 & Glossary",
-      "note": "Dragon-born son of Grengarm who commands the Lothurling Dragon Soldiers and joins Able before Greenflood.",
-      "at": [716.7, 810],
-      "generation": 4
-    },
-    {
-      "id": "heimir",
-      "name": "Heimir",
-      "epithet": "Half-Angrborn",
-      "house": "jotun",
-      "eraOrder": 3,
-      "refs": [6, 14],
-      "locator": "The Knight, Ch. 64; The Wizard, Ch. 7, 40",
-      "note": "Half-Angrborn son of Hymir and Gerda, fostered by Bold Berthold after escaping Jotunland.",
-      "at": [983, 810],
+      "id": "woddet",
+      "name": "Sir Woddet",
+      "epithet": "Golden Sun",
+      "house": "companions",
+      "eraSpan": [2, 4],
+      "note": "Sheerwall champion of East Hall and Second Knight in the pass; healed after Able’s altar sacrifice and bound in mutual devotion to half-giantess Hela.",
+      "locator": "The Knight · Ch. 42; The Wizard · Ch. 11, 24, 38",
+      "refs": [52, 42, 32, 33],
+      "at": [471.9, 682],
       "generation": 4
     },
     {
       "id": "hela",
       "name": "Hela",
-      "epithet": "Half-Angrborn",
-      "house": "jotun",
-      "eraOrder": 3,
-      "refs": [6, 14],
-      "locator": "The Knight, Ch. 64; The Wizard, Ch. 7, 40",
-      "note": "Half-Angrborn daughter of Hymir and Gerda, rescued from Jotunland and fostered by Bold Berthold.",
-      "at": [1069, 810],
+      "epithet": "Half-giant Mouse",
+      "house": "griffinsford",
+      "eraSpan": [2, 4],
+      "note": "Yellow-haired half-giant daughter of Hymir and Gerda, stepdaughter of Bold Berthold, and devoted protector who carries wounded Sir Woddet from single combat.",
+      "locator": "The Knight · Ch. 64; The Wizard · Ch. 7, 13, 38",
+      "refs": [43, 53, 44, 33],
+      "at": [604.3, 682],
+      "generation": 4
+    },
+    {
+      "id": "heimir",
+      "name": "Heimir",
+      "epithet": "Half-giant Mouse",
+      "house": "griffinsford",
+      "eraSpan": [2, 4],
+      "note": "Half-giant son of Hymir and Gerda driven out by full-giant half-brother Hyndle; fiercely guards his mother and enters Hela and Woddet’s service.",
+      "locator": "The Knight · Ch. 64; The Wizard · Ch. 7, 27",
+      "refs": [43, 53, 15],
+      "at": [697.3, 682],
+      "generation": 4
+    },
+    {
+      "id": "ben",
+      "name": "Ben",
+      "epithet": "Art’s brother",
+      "house": "griffinsford",
+      "eraSpan": [2, 4],
+      "note": "Art’s older brother in America and recipient of his two-volume letter; remains distinct from Bold Berthold even after Setr’s helm shows Ben beside young Gerda.",
+      "locator": "The Knight · Ch. 1; The Wizard · Ch. 38, 40",
+      "refs": [5, 33, 11],
+      "at": [788.3, 682],
+      "generation": 4
+    },
+    {
+      "id": "able_art",
+      "name": "Sir Able (Art)",
+      "epithet": "Arthur Ormsby",
+      "house": "griffinsford",
+      "major": true,
+      "solid": true,
+      "size": 15,
+      "w": 122,
+      "eraSpan": [1, 4],
+      "forms": [
+        {
+          "name": "Boy Able",
+          "kind": "name",
+          "context": "Boy crossing from America into Aelfrice and Parka’s cave.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Sir Able of the High Heart",
+          "kind": "title",
+          "context": "Name bestowed by Parka and knighted by Queen Disiri.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Drakoritter",
+          "kind": "alias",
+          "context": "Title held across twenty years fighting giants in Skai.",
+          "eraOrder": 3
+        },
+        {
+          "name": "Art (Arthur Ormsby)",
+          "kind": "identity",
+          "context": "True signature closing the letter from Aelfrice.",
+          "eraOrder": 4
+        }
+      ],
+      "note": "Narrator writing to Ben from Aelfrice; swapped into Disiri’s garden as a child, knighted in Mythgarthr, forged over twenty years in Skai, and distinct from Lost Able.",
+      "locator": "The Knight · Ch. 1, 9; The Wizard · Ch. 3, 40",
+      "refs": [5, 54, 34, 11],
+      "at": [919.3, 682],
+      "generation": 4
+    },
+    {
+      "id": "etela",
+      "name": "Etela",
+      "epithet": "Lynnet’s daughter",
+      "house": "companions",
+      "eraSpan": [3, 4],
+      "note": "Daughter of Lady Lynnet and probably blind Vil; rescued from Logi’s forge by Toug, guides Vil to strangle Setr, and plans to marry Sir Toug.",
+      "locator": "The Wizard · Ch. 16, 26, 36",
+      "refs": [30, 7, 29],
+      "at": [1034.6, 682],
       "generation": 4
     },
     {
       "id": "toug",
       "name": "Sir Toug",
-      "epithet": "Able’s Squire",
-      "house": "mortal",
-      "eraOrder": 2,
-      "refs": [1, 12],
-      "locator": "The Knight, Ch. 8–9; The Wizard, Ch. 36",
-      "note": "Younger Toug of Glennidam, squire to Able and Svon, knighted by Prince Svon and betrothed to Etela.",
-      "at": [1155, 810],
+      "epithet": "White griffin",
+      "house": "companions",
+      "major": true,
+      "eraSpan": [2, 4],
+      "forms": [
+        {
+          "name": "Young Toug",
+          "kind": "name",
+          "context": "Glennidam boy held unaged and mute by Disiri in Aelfrice.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Sir Toug",
+          "kind": "title",
+          "context": "White-griffin knight dubbed by Prince Svon at Redhall.",
+          "eraOrder": 4
+        }
+      ],
+      "note": "Son of Old Man Toug and younger brother of Ulfa, strictly separate from his father; wields Sword Breaker, heals Baki with his blood, and weds Etela.",
+      "locator": "The Knight · Ch. 8, 69; The Wizard · Ch. 4, 36",
+      "refs": [55, 21, 3, 29],
+      "at": [1128, 682],
       "generation": 4
     },
     {
       "id": "ulfa",
       "name": "Ulfa",
-      "epithet": "Toug’s Sister",
-      "house": "mortal",
-      "eraOrder": 2,
-      "refs": [1, 8],
-      "locator": "The Knight, Ch. 8; The Wizard, Ch. 10",
-      "note": "Daughter of Old Man Toug who weds Pouk Badeye and swears the cross-world oath with Fire Aelf Baki.",
-      "at": [1241, 810],
+      "epithet": "Toug’s sister",
+      "house": "companions",
+      "eraSpan": [2, 4],
+      "note": "Elder daughter of Old Man Toug and sister of young Toug; recovers broken Battlemaid, marries Pouk, and is flown home to Glennidam by Able.",
+      "locator": "The Knight · Ch. 8, 14; The Wizard · Ch. 10, 18",
+      "refs": [55, 48, 56, 57],
+      "at": [1221, 682],
       "generation": 4
     },
     {
       "id": "pouk",
-      "name": "Pouk Badeye",
-      "epithet": "Able’s Squire",
-      "house": "mortal",
-      "eraOrder": 2,
-      "refs": [3, 14],
-      "locator": "The Knight, Ch. 15, 30; The Wizard, Ch. 40",
-      "note": "One-eyed mariner rescued from Muspel by Able and Thunrolf; weds Ulfa and fights at Greenflood.",
-      "at": [1337, 810],
+      "name": "Pouk",
+      "epithet": "Sailor servant",
+      "house": "companions",
+      "eraSpan": [2, 4],
+      "note": "One-eyed Irringsmouth topman and Able’s loyal servingman; marries Ulfa, endures Utgard captivity beside her, and fights at Redhall and Greenflood.",
+      "locator": "The Knight · Ch. 15, 28; The Wizard · Ch. 16, 18",
+      "refs": [58, 59, 30, 57],
+      "at": [1333, 682],
       "generation": 4
+    },
+    {
+      "id": "most_low_god",
+      "name": "Most Low God",
+      "epithet": "World 7 · Niflheim",
+      "house": "aelfrice",
+      "kind": "god",
+      "eraSpan": [1, 4],
+      "note": "Toad-and-dragon entity in freezing Niflheim worshipped by Lord Escan; routed in fire and earthquake when claiming to be the Most High God.",
+      "locator": "The Wizard · Ch. 35",
+      "refs": [9],
+      "at": [129.9, 824],
+      "generation": 5
+    },
+    {
+      "id": "payn",
+      "name": "Lord Payn",
+      "epithet": "Escan’s secret son",
+      "house": "celidon",
+      "eraSpan": [4, 4],
+      "note": "Confidential clerk revealed as Lord Escan’s unlawful son by deceased Wiliga; created Baron of Jotunhome by Queen Idnn and named heir to Sevengates.",
+      "locator": "The Wizard · Ch. 29, 36–37",
+      "refs": [49, 29, 25],
+      "at": [228.3, 824],
+      "generation": 5
+    },
+    {
+      "id": "grengarm",
+      "name": "Grengarm",
+      "epithet": "Grotto dragon",
+      "house": "aelfrice",
+      "eraSpan": [2, 4],
+      "forms": [
+        {
+          "name": "Dragon",
+          "kind": "transformation",
+          "context": "Winged dragon slain midair by Able with Eterne.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Bleeding Dwarf",
+          "kind": "disguise",
+          "context": "Diminished shape taken beside Morcaine’s grotto altar.",
+          "eraOrder": 2
+        }
+      ],
+      "note": "Dragon of He-who-smiles guarding Eterne at the Grotto of the Griffin; held Morcaine on his altar until slain midair by Able.",
+      "locator": "The Knight · Ch. 68–69; The Wizard · Glossary",
+      "refs": [60, 21, 2],
+      "at": [588.9, 824],
+      "generation": 5
+    },
+    {
+      "id": "smiler",
+      "name": "He-who-smiles",
+      "epithet": "Dragon Prince",
+      "house": "companions",
+      "eraSpan": [4, 4],
+      "note": "Osterling Dragon Prince whose dragon was Grengarm; commands Dragon Soldiers, allies with Arnthor, and hails Able as Scatter of the Dragon’s Blood.",
+      "locator": "The Wizard · Glossary; Ch. 38–39",
+      "refs": [2, 33, 39],
+      "at": [682.8, 824],
+      "generation": 5
+    },
+    {
+      "id": "gylf",
+      "name": "Gylf",
+      "epithet": "Hound of Skai",
+      "house": "upper",
+      "kind": "animal",
+      "eraSpan": [2, 4],
+      "forms": [
+        {
+          "name": "Brown Hound",
+          "kind": "disguise",
+          "context": "Large dog traded by the Bodachan for infant Ossar.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Black Skai Beast",
+          "kind": "transformation",
+          "context": "Giant fanged wolf-hound of Valfather’s Wild Hunt.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Golden Dog",
+          "kind": "identity",
+          "context": "Carnelian-eyed hound revealed by Setr’s old helm.",
+          "eraOrder": 4
+        }
+      ],
+      "note": "Speaking hound strayed from Valfather’s Skai pack, fostered by Bodachan, and lent to Able until Valfather’s recall.",
+      "locator": "The Knight · Ch. 11, 39, 44; The Wizard · Ch. 30, 40",
+      "refs": [8, 61, 10, 38, 11],
+      "at": [776.6, 824],
+      "generation": 5
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud",
+      "epithet": "Skai flying steed",
+      "house": "upper",
+      "kind": "animal",
+      "eraSpan": [3, 4],
+      "forms": [
+        {
+          "name": "Flying Mare",
+          "kind": "disguise",
+          "context": "Cloud-colored mount gifted to Able in Skai.",
+          "eraOrder": 3
+        },
+        {
+          "name": "Horned Skai Steed",
+          "kind": "transformation",
+          "context": "Grows a white forehead horn in Mythgarthr.",
+          "eraOrder": 4
+        }
+      ],
+      "note": "Telepathic Skai steed explicitly not a mortal horse, gifted by Valfather to Able and recalled to Skai before Greenflood.",
+      "locator": "The Wizard · Ch. 3, 28, 36, 40",
+      "refs": [34, 23, 29, 11],
+      "at": [869.6, 824],
+      "generation": 5
+    },
+    {
+      "id": "disiri",
+      "name": "Queen Disiri",
+      "epithet": "Moss Aelf queen",
+      "house": "aelfrice",
+      "major": true,
+      "eraSpan": [1, 4],
+      "forms": [
+        {
+          "name": "Playmate Girl",
+          "kind": "name",
+          "context": "Childhood friend in Aelfrice’s tree-towered garden.",
+          "eraOrder": 1
+        },
+        {
+          "name": "Queen Disiri",
+          "kind": "title",
+          "context": "Moss Aelf queen who knights Able and binds him.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Blood-Embodied Woman",
+          "kind": "transformation",
+          "context": "Retains human form under Setr’s helm after drinking Art’s blood.",
+          "eraOrder": 4
+        }
+      ],
+      "note": "Moss Aelf queen shaped by Kulili who swapped Berthold’s brother for Art, knights Able, and becomes real even under Setr’s helm after drinking Art’s blood.",
+      "locator": "The Knight · Ch. 7, 9; The Wizard · Ch. 40",
+      "refs": [62, 54, 2, 11],
+      "at": [965.3, 824],
+      "generation": 5
+    },
+    {
+      "id": "kulili",
+      "name": "Kulili",
+      "epithet": "Root-mother",
+      "house": "aelfrice",
+      "kind": "god",
+      "eraSpan": [1, 4],
+      "note": "Abyssal root-thread sea dragon beneath Aelfrice who formed the Aelf from trees, beasts, and herself after humans seen overhead, before her creations drove her below.",
+      "locator": "The Knight · Ch. 27, 63; The Wizard · Ch. 26–27",
+      "refs": [63, 64, 7, 15],
+      "at": [1087, 824],
+      "generation": 5
+    },
+    {
+      "id": "baki",
+      "name": "Baki",
+      "epithet": "Fire Aelf · healer",
+      "house": "aelfrice",
+      "eraSpan": [2, 4],
+      "forms": [
+        {
+          "name": "Khimaira",
+          "kind": "transformation",
+          "context": "Winged guard bound by Setr on Glas’s opal stair.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Fire Aelf",
+          "kind": "name",
+          "context": "Copper-skinned Aelf maiden whose blood heals Able.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Red-Haired Maid",
+          "kind": "disguise",
+          "context": "Human guise worn in Utgard and at Redhall.",
+          "eraOrder": 3
+        }
+      ],
+      "note": "Fire Aelf maiden enslaved by Setr; heals wounded Able with her blood, is healed in turn by Toug’s blood, and doses bruised Svon before gaining freedom at Setr’s death.",
+      "locator": "The Knight · Ch. 23, 33; The Wizard · Ch. 4, 12, 28",
+      "refs": [65, 66, 3, 28, 23],
+      "at": [1206, 824],
+      "generation": 5
+    },
+    {
+      "id": "uri",
+      "name": "Uri",
+      "epithet": "Fire Aelf · thief",
+      "house": "aelfrice",
+      "eraSpan": [2, 4],
+      "forms": [
+        {
+          "name": "Khimaira",
+          "kind": "transformation",
+          "context": "Winged guard captured beside Baki on Glas’s stair.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Fire Aelf",
+          "kind": "name",
+          "context": "Non-kin sister of Baki bound as Setr’s slave.",
+          "eraOrder": 2
+        },
+        {
+          "name": "Flame & Offal",
+          "kind": "identity",
+          "context": "Elemental reality exposed through Setr’s old helm.",
+          "eraOrder": 4
+        }
+      ],
+      "note": "Fire Aelf companion whom Baki calls sister without literal kinship; spies for Setr, appears as flame and offal under the helm, and steals the Sixth Fate sword.",
+      "locator": "The Knight · Ch. 23, 59; The Wizard · Ch. 30, 34",
+      "refs": [65, 67, 38, 68],
+      "at": [1313, 824],
+      "generation": 5
     }
   ],
   "unions": [
     {
-      "partners": ["frigg", "valfather"],
-      "children": ["lothur"],
-      "kind": "marriage",
-      "note": "Rulers of Skai; parents of Thunor, the Lady of Folkvanger, and Lothur.",
-      "at": [197, 170],
-      "busY": 248.5
-    },
-    {
-      "partners": ["lothur", "angr"],
-      "children": ["gilling"],
-      "kind": "marriage",
-      "label": "Angrborn line",
-      "note": "Lothur and Angr sire the Angrborn banished to Jotunland.",
-      "at": [197, 326],
-      "busY": 406.5
-    },
-    {
-      "partners": ["gilling", "idnn"],
-      "kind": "marriage",
-      "label": "First marriage",
-      "note": "King Gilling weds Lady Idnn in Utgard.",
-      "at": [197, 488]
-    },
-    {
-      "partners": ["idnn", "svon"],
-      "kind": "marriage",
-      "label": "Second marriage",
-      "note": "After Gilling’s death, Queen Idnn marries Prince Svon.",
-      "at": [293, 488]
-    },
-    {
-      "partners": ["uthor", "margygr"],
-      "children": ["arnthor", "morcaine", "setr"],
-      "kind": "marriage",
-      "label": "Born in Aelfrice",
-      "note": "King Uthor and the Muspel water dragon sire Setr, Morcaine, and Arnthor.",
-      "at": [613.4, 326],
-      "busY": 406.5
+      "partners": ["uthor", "muspel_dragon"],
+      "children": ["arnthor", "morcaine", "setr_garsecg"],
+      "kind": "liaison",
+      "busY": 448,
+      "certainty": "canonical",
+      "label": "Royal dragon union",
+      "note": "King Uthor of Celidon and a Muspel water-dragon produce Setr (firstborn dragon), Princess Morcaine, and King Arnthor.",
+      "at": [159.7, 402]
     },
     {
       "partners": ["gaynor", "arnthor"],
       "kind": "marriage",
-      "label": "Royal consort",
-      "note": "Queen Gaynor marries High King Arnthor of Celidon.",
-      "at": [475.1, 488]
+      "certainty": "canonical",
+      "label": "Unconsummated marriage",
+      "note": "Royal marriage of King Arnthor and Queen Gaynor; Gaynor explicitly confesses the union remained unconsummated and childless.",
+      "at": [123.1, 542]
     },
     {
-      "partners": ["berthold-sr", "mag"],
-      "children": ["bold-berthold"],
+      "partners": ["svon", "idnn"],
       "kind": "marriage",
-      "note": "Griffinsford household of Berthold the Black and Mag.",
-      "at": [967.4, 326],
-      "busY": 407
+      "certainty": "canonical",
+      "label": "Queen & prince consort",
+      "note": "Queen Idnn weds Sir Svon after Gilling’s death, making him Prince Svon of Jotunhome before the siege of Redhall.",
+      "at": [367.6, 402]
     },
     {
-      "partners": ["leifr", "lis"],
-      "children": ["lynnet"],
+      "partners": ["idnn", "king_gilling"],
       "kind": "marriage",
-      "note": "Noble parents of Goldenlawn.",
-      "at": [1149.4, 326],
-      "busY": 407
+      "certainty": "canonical",
+      "label": "Tribute marriage",
+      "note": "Unconsummated diplomatic wedding in Utgard making Idnn Queen of Jotunland and sovereign monarch of hidden Jotunhome.",
+      "at": [479.6, 402]
+    },
+    {
+      "partners": ["angrboda", "lothur"],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Skai marriage",
+      "note": "Overcyn Lothur dwells wed to the giantess Angrboda in Skai.",
+      "at": [684.6, 402]
+    },
+    {
+      "partners": ["valfather", "frigg"],
+      "children": ["thunor", "the_lady"],
+      "kind": "marriage",
+      "busY": 310,
+      "certainty": "canonical",
+      "label": "King & queen of Skai",
+      "note": "Valfather and Queen Frigg rule Skai; Thunor is Valfather’s eldest son and The Lady of Folkvangr his youngest daughter.",
+      "at": [892.1, 264]
+    },
+    {
+      "partners": ["berthold_black", "mag"],
+      "children": ["bold_berthold", "lost_able"],
+      "kind": "marriage",
+      "busY": 448,
+      "certainty": "canonical",
+      "label": "Griffinsford family",
+      "note": "Berthold the Black and Mag bore Bold Berthold and infant Able before Mag was carried off to the Isle of Glas.",
+      "at": [1092.6, 402]
+    },
+    {
+      "partners": ["hymir", "gerda"],
+      "children": ["hela", "heimir"],
+      "kind": "liaison",
+      "busY": 590,
+      "certainty": "canonical",
+      "label": "Captive union",
+      "note": "Angrborn giant Hymir abducted Gerda and sired half-giant Mouse children Heimir and Hela upon her.",
+      "at": [721.9, 542]
+    },
+    {
+      "partners": ["gerda", "bold_berthold"],
+      "kind": "marriage",
+      "certainty": "canonical",
+      "label": "Reunited spouses",
+      "note": "Childhood betrothed reunited as slaves in Jotunland, freed by Able, wed, and restored to youth around the Greenflood campfire.",
+      "at": [833.9, 542]
     },
     {
       "partners": ["lynnet", "vil"],
-      "children": ["etela"],
       "kind": "marriage",
-      "note": "Lady Lynnet and blind conjurer Vil wed and raise Etela.",
-      "at": [1171.2, 488],
-      "busY": 569
-    },
-    {
-      "partners": ["wiliga", "escan"],
-      "children": ["payn"],
-      "kind": "liaison",
-      "label": "Raised by Hrolfr",
-      "note": "Wiliga dies bearing Escan’s son Payn, raised by Hrolfr and Amabel.",
-      "at": [389.1, 650],
-      "busY": 730.5
-    },
-    {
-      "partners": ["gerda", "hymir"],
-      "children": ["heimir", "hela"],
-      "kind": "liaison",
-      "label": "Half-Angrborn Mice",
-      "note": "Angrborn Hymir fathers Mice Heimir and Hela on thrall Gerda.",
-      "at": [1032.2, 650],
-      "busY": 730
+      "certainty": "canonical",
+      "label": "Goldenlawn marriage",
+      "note": "Freed from Logi’s forge, Lady Lynnet marries blind Vil to rebuild Goldenlawn together.",
+      "at": [1184, 542]
     },
     {
       "partners": ["ulfa", "pouk"],
       "kind": "marriage",
-      "label": "Wed at Utgard",
-      "note": "Ulfa marries Pouk Badeye.",
-      "at": [1289, 810]
+      "certainty": "canonical",
+      "label": "Devoted marriage",
+      "note": "Ulfa and Able’s sailor servant Pouk wed and endure giant captivity side by side before reuniting in Celidon.",
+      "at": [1277, 682]
     }
   ],
   "edges": [
-    { "from": "ymir", "to": "bergelmir", "kind": "parent", "label": "Surviving remnant" },
-    { "from": "bergelmir", "to": "gilling", "kind": "ancestor", "label": "Royal line" },
-    { "from": "valfather", "to": "gylf", "kind": "oath", "label": "Hern’s hound" },
-    { "from": "pholsung", "to": "beel", "kind": "ancestor", "label": "Grandson" },
-    { "from": "pholsung", "to": "uthor", "kind": "parent", "label": "Son" },
-    { "from": "beel", "to": "idnn", "kind": "parent", "label": "Daughter" },
-    { "from": "arnthor", "to": "escan", "kind": "oath", "label": "Earl Marshal" },
-    { "from": "arnthor", "to": "marder", "kind": "oath", "label": "Northern Duke" },
-    { "from": "arnthor", "to": "ravd", "kind": "oath", "label": "Celidon knight" },
-    { "from": "marder", "to": "garvaon", "kind": "oath", "label": "Finefield vassal" },
-    { "from": "setr", "to": "grengarm", "kind": "counterpart", "label": "Muspel wyrms" },
-    { "from": "weland", "to": "uri", "kind": "patronage", "label": "Fire Aelf king" },
-    { "from": "kulili", "to": "uri", "kind": "creation", "label": "Shaped Aelf" },
-    { "from": "kulili", "to": "baki", "kind": "creation", "label": "Shaped Aelf" },
+    {
+      "from": "most_high_god",
+      "to": "parka",
+      "kind": "divine",
+      "certainty": "canonical",
+      "label": "World 1 to Kleos",
+      "note": "Kleos stands one tier below Elysion, giving Parka authority above Skai’s Overcyns."
+    },
+    {
+      "from": "most_high_god",
+      "to": "michael",
+      "kind": "divine",
+      "certainty": "canonical",
+      "label": "Elysion exile",
+      "note": "Sir Michael is a knight sent down from Kleos, the second world beneath Elysion."
+    },
+    {
+      "from": "parka",
+      "to": "valfather",
+      "kind": "patronage",
+      "certainty": "canonical",
+      "label": "Kleos authority",
+      "note": "Able affirms that Kleos-born Parka outranks Skai’s Valfather, who serves her."
+    },
+    {
+      "from": "valfather",
+      "to": "alvit",
+      "kind": "patronage",
+      "certainty": "canonical",
+      "label": "Valkyrie liege",
+      "note": "Alvit rides as Valfather’s shield-maiden, collecting fallen warriors for Skai."
+    },
+    {
+      "from": "valfather",
+      "to": "lothur",
+      "kind": "divine",
+      "certainty": "disputed",
+      "label": "Disputed son",
+      "note": "Conflicting accounts call Lothur Valfather’s youngest son or an original exile from Kleos."
+    },
+    {
+      "from": "ymir",
+      "to": "bergelmir",
+      "kind": "ancestor",
+      "certainty": "canonical",
+      "label": "Surviving remnant",
+      "note": "Bergelmir was the living remnant of primal Ymir from whom Utgard’s giant kings descend."
+    },
+    {
+      "from": "ymir",
+      "to": "angr",
+      "kind": "ancestor",
+      "certainty": "canonical",
+      "label": "Giant bloodline",
+      "note": "Hela and Thiazi trace Angr’s lineage back to primal Ymir and the Giants of Old Night."
+    },
+    {
+      "from": "bergelmir",
+      "to": "king_gilling",
+      "kind": "ancestor",
+      "certainty": "canonical",
+      "label": "Royal giant blood",
+      "note": "King Gilling’s royal legitimacy descends from Bergelmir and Ymir’s blood."
+    },
+    {
+      "from": "angr",
+      "to": "angrboda",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Daughter of Angr",
+      "note": "Angrboda is identified as a daughter of ancestral giantess Angr."
+    },
+    {
+      "from": "king_gilling",
+      "to": "lord_thiazi",
+      "kind": "patronage",
+      "certainty": "canonical",
+      "label": "Chief minister",
+      "note": "Lord Thiazi serves King Gilling as chief minister and sorcerer before backing Schildstarr."
+    },
+    {
+      "from": "lord_thiazi",
+      "to": "hymir",
+      "kind": "kin",
+      "certainty": "canonical",
+      "label": "Angrborn kin",
+      "note": "Both Lord Thiazi and Hymir belong to the Angrborn descendants of mother Angr."
+    },
+    {
+      "from": "pholsung",
+      "to": "uthor",
+      "kind": "parent",
+      "certainty": "inferred",
+      "via": [[210.3,174], [103.7,174]],
+      "label": "Elder royal son",
+      "note": "Inferred from Beel’s statement that Pholsung was grandfather to both Beel and King Arnthor, whose royal father was Uthor."
+    },
+    {
+      "from": "pholsung",
+      "to": "lord_beel",
+      "kind": "ancestor",
+      "certainty": "canonical",
+      "label": "Grandson",
+      "note": "King Pholsung’s younger son fathered Lord Beel, making Beel first cousin to King Arnthor."
+    },
+    {
+      "from": "lord_beel",
+      "to": "garvaon",
+      "kind": "patronage",
+      "certainty": "canonical",
+      "label": "Sworn escort",
+      "note": "Sir Garvaon commands Lord Beel’s escort and swears always to stand beside him despite fearing Beel’s magic."
+    },
+    {
+      "from": "lord_beel",
+      "to": "idnn",
+      "kind": "parent",
+      "certainty": "canonical",
+      "label": "Father & daughter",
+      "note": "Widowed Baron Beel raised Idnn alone and delivered her to Utgard hoping to restore royal blood to his branch."
+    },
+    {
+      "from": "arnthor",
+      "to": "escan",
+      "kind": "patronage",
+      "certainty": "canonical",
+      "label": "Earl Marshal",
+      "note": "Lord Escan serves King Arnthor as Earl Marshal and senior counselor at Thortower."
+    },
+    {
+      "from": "arnthor",
+      "to": "marder",
+      "kind": "patronage",
+      "certainty": "canonical",
+      "label": "Royal deputy",
+      "note": "King Arnthor elevates Duke Marder of Sheerwall as his deputy for the southern campaign."
+    },
+    {
+      "from": "marder",
+      "to": "woddet",
+      "kind": "patronage",
+      "certainty": "canonical",
+      "label": "Sheerwall knight",
+      "note": "Sir Woddet rides as Duke Marder’s most trusted Sheerwall champion in the pass and south."
+    },
+    {
+      "from": "escan",
+      "to": "most_low_god",
+      "kind": "oath",
+      "certainty": "canonical",
+      "label": "Niflheim worship",
+      "note": "Beneath Thortower, Lord Escan kneels in Niflheim to worship the Most Low God and hears its whispered secret."
+    },
+    {
+      "from": "escan",
+      "to": "payn",
+      "kind": "secret-parent",
+      "certainty": "canonical",
+      "curve": -12,
+      "label": "Secret natural son",
+      "note": "Lord Escan confesses Payn is his unlawful son by deceased Wiliga and names the newly baroned youth heir to Sevengates."
+    },
+    {
+      "from": "bold_berthold",
+      "to": "ben",
+      "kind": "counterpart",
+      "certainty": "disputed",
+      "label": "Helm vision mirror",
+      "note": "Through Setr’s old helm by Greenflood’s campfire, Bold Berthold vanishes and Art sees Ben beside young Gerda; Art offers no explanation."
+    },
+    {
+      "from": "lost_able",
+      "to": "able_art",
+      "kind": "substitution",
+      "certainty": "inferred",
+      "label": "Changeling swap",
+      "note": "Disiri swapped Mag’s infant Able for Art, who later takes his place beside Berthold while remaining distinct from Mag’s lost son."
+    },
+    {
+      "from": "ben",
+      "to": "able_art",
+      "kind": "kin",
+      "certainty": "canonical",
+      "label": "Earth brothers",
+      "note": "Art writes his entire two-volume letter from Aelfrice to his elder Earth brother Ben."
+    },
+    {
+      "from": "mag",
+      "to": "lynnet",
+      "kind": "possession",
+      "certainty": "inferred",
+      "label": "Lingering presence",
+      "note": "Mag’s presence enters Lynnet on the Isle of Glas, speaking through her on the march and remaining with cured Lynnet after Greenflood."
+    },
+    {
+      "from": "lynnet",
+      "to": "etela",
+      "kind": "parent",
+      "certainty": "canonical",
+      "curve": 14,
+      "label": "Mother & daughter",
+      "note": "Lady Lynnet is Etela’s mother; both are freed from giant smith Logi’s house-forge in Utgard."
+    },
+    {
+      "from": "vil",
+      "to": "etela",
+      "kind": "parent",
+      "certainty": "inferred",
+      "curve": -14,
+      "label": "Probable father",
+      "note": "Both the glossary and Idnn’s report hedge that blind Vil is probably Etela’s father."
+    },
+    {
+      "from": "old_man_toug",
+      "to": "toug",
+      "kind": "parent",
+      "certainty": "canonical",
+      "curve": 14,
+      "label": "Father & namesake",
+      "note": "Old Man Toug explicitly names young Toug his boy and namesake, refuting any time-dilation conflation."
+    },
+    {
+      "from": "old_man_toug",
+      "to": "ulfa",
+      "kind": "parent",
+      "certainty": "canonical",
+      "curve": -14,
+      "label": "Father & daughter",
+      "note": "Old Man Toug fights beside his elder daughter Ulfa against Jer’s Free Company."
+    },
+    {
+      "from": "etela",
+      "to": "toug",
+      "kind": "bond",
+      "certainty": "canonical",
+      "label": "Betrothed",
+      "note": "Rescued by Toug in Utgard, Etela grows to womanhood beside him and agrees to marry him."
+    },
+    {
+      "from": "woddet",
+      "to": "hela",
+      "kind": "bond",
+      "certainty": "canonical",
+      "label": "Devoted bond",
+      "note": "Half-giantess Hela swears never to leave Sir Woddet and bears him wounded from the field."
+    },
+    {
+      "from": "smiler",
+      "to": "grengarm",
+      "kind": "bond",
+      "certainty": "canonical",
+      "label": "Prince & dragon",
+      "note": "He-who-smiles was the Osterling Dragon Prince whose dragon was Grengarm."
+    },
+    {
+      "from": "able_art",
+      "to": "smiler",
+      "kind": "ancestor",
+      "certainty": "disputed",
+      "curve": 14,
+      "label": "Hailed ancestor",
+      "note": "He-who-smiles addresses Able as Scatter of the Dragon’s Blood and his ultimate ancestor, a claim Able never explains."
+    },
+    {
+      "from": "able_art",
+      "to": "gylf",
+      "kind": "bond",
+      "certainty": "canonical",
+      "label": "Sworn hound",
+      "note": "Traded to Able by the Bodachan until Valfather whistles, Gylf guards Able across Mythgarthr and Jotunland."
+    },
+    {
+      "from": "able_art",
+      "to": "cloud",
+      "kind": "bond",
+      "certainty": "canonical",
+      "label": "Telepathic mount",
+      "note": "Valfather’s flying steed carries Able across sky and Dream until recalled to Skai before Greenflood."
+    },
+    {
+      "from": "able_art",
+      "to": "disiri",
+      "kind": "blood-imprint",
+      "certainty": "canonical",
+      "label": "Embodying blood",
+      "note": "Art cuts his arm at Greenflood and feeds Disiri human blood until she stands real even under Setr’s old helm."
+    },
+    {
+      "from": "baki",
+      "to": "able_art",
+      "kind": "blood-imprint",
+      "certainty": "canonical",
+      "label": "Healing blood",
+      "note": "Fire Aelf Baki heals bruised Able overnight at Sheerwall when he drinks her blood."
+    },
+    {
+      "from": "toug",
+      "to": "baki",
+      "kind": "blood-imprint",
+      "certainty": "canonical",
+      "label": "Reversing blood",
+      "note": "At Able’s urging, Toug feeds his blood to broken-backed Baki, binding her as his sworn worshipper."
+    },
     {
       "from": "kulili",
       "to": "disiri",
       "kind": "creation",
-      "label": "Shaped Aelf",
-      "via": [[790,270], [790,410], [795,410]]
-    },
-    { "from": "disiri", "to": "able", "kind": "blood-imprint", "label": "Blood gift", "via": [[852,438]] },
-    { "from": "able", "to": "orig-able", "kind": "substitution", "label": "Changeling swap" },
-    { "from": "able", "to": "ben", "kind": "kin", "label": "Brothers" },
-    {
-      "from": "bold-berthold",
-      "to": "ben",
-      "kind": "substitution",
-      "label": "Helm of truth",
-      "certainty": "inferred"
-    },
-    { "from": "bold-berthold", "to": "gerda", "kind": "marriage", "label": "Weds Gerda" },
-    { "from": "mag", "to": "lynnet", "kind": "possession", "label": "Spirit return", "certainty": "inferred" },
-    { "from": "grengarm", "to": "smiler", "kind": "parent", "label": "Dragon Prince" },
-    { "from": "etela", "to": "toug", "kind": "oath", "label": "Betrothed", "via": [[1157,734], [1138,734]] },
-    { "from": "old-toug", "to": "toug", "kind": "parent", "label": "Son", "via": [[1238,716], [1172,716]] },
-    { "from": "old-toug", "to": "ulfa", "kind": "parent", "label": "Daughter" }
-  ],
-  "vignettes": [
-    {
-      "name": "Letter to Ben",
-      "note": "Art (Arthur Ormsby) writes both volumes from Aelfrice to his brother Ben through Michael of Kleos.",
-      "locator": "The Knight, Ch. 1; The Wizard, Ch. 40",
-      "refs": [0, 14],
-      "marks": [
-        {
-          "path": "M 72 34 L 102 34 L 102 54 L 72 54 Z M 72 34 L 87 46 L 102 34",
-          "stroke": "#8c3b38",
-          "weight": 1.3
-        },
-        { "text": "Dear Ben · letter from Aelfrice", "at": [218, 48], "size": 11, "italic": true, "fill": "#6e4e3a" }
-      ]
+      "certainty": "canonical",
+      "label": "Shaped by Kulili",
+      "note": "Kulili displays molding Disiri and the Moss Aelf from forest elements and her own pearly substance."
     },
     {
-      "name": "Eterne and Seven Worlds",
-      "note": "Weland’s seventh sword binds Skai steel, Fire Aelf craft, and Celidon’s dragon-blooded crown.",
-      "locator": "The Knight, Ch. 9, 68; The Wizard, Ch. 39",
-      "refs": [1, 7],
-      "marks": [
-        { "path": "M 1320 28 L 1320 58 M 1308 38 L 1332 38", "stroke": "#5f4c7a", "weight": 1.4 },
-        {
-          "text": "Eterne · seven-world bloodlines",
-          "at": [1186, 48],
-          "size": 11,
-          "italic": true,
-          "fill": "#5f4c7a"
-        }
-      ]
+      "from": "kulili",
+      "to": "baki",
+      "kind": "creation",
+      "certainty": "canonical",
+      "label": "Shaped by Kulili",
+      "note": "Baki confesses the Fire Aelf were made by Kulili to love her before rebelling and driving her into the abyss."
+    },
+    {
+      "from": "baki",
+      "to": "uri",
+      "kind": "bond",
+      "certainty": "canonical",
+      "label": "Non-kin sisters",
+      "note": "Uri clarifies she and Baki are not literal sisters; both Fire Aelf served Setr as winged Khimairae."
     }
   ],
-  "annotations": [
-    {
-      "at": [891, 126],
-      "width": 491,
-      "kind": "note",
-      "title": "The changeling switch",
-      "text": "Disiri brought American boy Art across the downs in place of Mag’s younger son Able. Through the old helm at the River Battle, Bold Berthold appears as Ben himself, while Mag’s voice returns inside Lady Lynnet."
-    }
-  ],
+  "keyLabels": { "possession": "cohabitation", "substitution": "changeling swap" },
   "dynamic": {
-    "lenses": ["all", "blood", "political", "ontological"],
     "eras": [
       {
-        "id": "mythic-roots",
-        "label": "Mythic Roots & Founders",
-        "shortLabel": "Mythic Roots",
+        "id": "ancient-roots",
+        "label": "Elder age and myths",
+        "shortLabel": "Elder age",
         "order": 1,
-        "dates": "Before The Knight",
-        "note": "Primordial Ymir and Bergelmir, Valfather and Frigg in Skai, ancient King Pholsung of Celidon, smith Weland, and sea-mother Kulili."
+        "dates": "Before Vol. 1",
+        "note": "Elysion, Kleos, Skai, primal giants, Kulili’s shaping of the Aelf, and Celidon’s elder kings."
       },
       {
-        "id": "the-knight",
-        "label": "The Knight · Aelfrice & Celidon",
+        "id": "knight-arc",
+        "label": "Vol. 1 · The Knight",
         "shortLabel": "The Knight",
         "order": 2,
-        "dates": "The Knight, Chs. 1–69",
-        "note": "Art’s changeling switch with Original Able, Queen Disiri’s accolade, Garsecg/Setr and Fire Aelf Uri and Baki, Celidon’s lords, and Grengarm’s fall."
+        "dates": "Years 1–5",
+        "note": "Able’s arrival, Disiri’s accolade, Garsecg at Glas, Sheerwall fealty, Beel’s embassy, and Grengarm."
       },
       {
-        "id": "skai-utgard",
-        "label": "The Wizard · Skai & Utgard",
-        "shortLabel": "Skai & Utgard",
+        "id": "wizard-utgard",
+        "label": "Vol. 2 · Utgard & Glas",
+        "shortLabel": "Utgard & Glas",
         "order": 3,
-        "dates": "The Wizard, Chs. 1–26",
-        "note": "King Gilling and Queen Idnn at Utgard, Sir Svon’s knighting, Goldenlawn’s Lord Leifr, Lady Lis, Lady Lynnet, Vil, and Mice Heimir and Hela."
+        "dates": "Years 5–6",
+        "note": "Skai return, Toug’s blood-healing, Gilling’s court, Mag’s scroll, and Setr’s death on Aelfrice’s shore."
       },
       {
-        "id": "kingsdoom-greenflood",
-        "label": "Kingsdoom & River Battle",
+        "id": "greenflood-reveals",
+        "label": "Thortower & Greenflood",
         "shortLabel": "Greenflood",
         "order": 4,
-        "dates": "The Wizard, Chs. 27–40",
-        "note": "High King Arnthor, Queen Gaynor, Duchess Morcaine, Earl Marshal Escan, Baron Payn, and Grengarm’s Dragon Prince Smiler at Greenflood."
+        "dates": "Year 6 & Frame",
+        "note": "Uthor’s dragon children, Escan’s secret heir, Setr’s old helm, and Art’s letter from Aelfrice."
       }
     ],
     "presets": [
       {
-        "id": "able-changeling-cone",
-        "label": "Able’s changeling web",
-        "mode": "cone",
-        "focusId": "able",
-        "direction": "both",
-        "depth": 2,
-        "showForms": true,
-        "note": "Traces Art/Sir Able’s links to Queen Disiri, Original Able, Ben Ormsby, Bold Berthold, and Mag’s Griffinsford household."
+        "id": "all-realms",
+        "label": "All Realms & Reveals",
+        "note": "Full seven-world pedigree showing bloodlines, unions, oaths, and identity masks.",
+        "mode": "atlas",
+        "edgeLens": "all",
+        "showForms": false
       },
       {
-        "id": "dragon-blood-cone",
-        "label": "Dragon blood of Celidon",
-        "mode": "cone",
-        "focusId": "arnthor",
-        "direction": "both",
-        "depth": 2,
-        "showForms": true,
-        "note": "Shows King Uthor and the Muspel water dragon as parents of High King Arnthor, Duchess Morcaine, and Setr / Garsecg."
-      },
-      {
-        "id": "queens-kings-panel",
-        "label": "Queens, kings & changelings",
-        "mode": "panel",
-        "panelId": "row-2",
-        "showForms": true,
-        "note": "Expands the central generation across the full plate: Gilling, Idnn, Svon, Arnthor, Morcaine, Setr, Disiri, Able, Berthold, Lynnet, and Vil."
-      },
-      {
-        "id": "greenflood-era",
-        "label": "Era · Kingsdoom & Greenflood",
+        "id": "vol1-knight",
+        "label": "Vol. 1: The Knight",
+        "note": "Isolates lineages and disguises disclosed before Able returns from Skai.",
         "mode": "era",
-        "eraIndex": 3,
+        "era": "knight-arc",
         "eraMode": "cumulative",
-        "showForms": true,
-        "note": "Advances the era rail through The Wizard’s final act—bringing Arnthor, Escan, Payn, and Smiler into the seven-world network."
+        "edgeLens": "all",
+        "showForms": true
       },
       {
-        "id": "ontological-masks",
-        "label": "Switches, masks & spirit return",
+        "id": "bloodlines-hybrids",
+        "label": "Bloodlines & Hybrids",
+        "note": "Focuses on royal dragon descent, giant ancestry, marriages, and concealed parentage.",
+        "mode": "atlas",
+        "edgeLens": "blood",
+        "showForms": false
+      },
+      {
+        "id": "oaths-mirrors",
+        "label": "Oaths, Masks & Mirrors",
+        "note": "Isolates changeling swaps, blood covenants, possession, creation, and helm counterparts.",
         "mode": "atlas",
         "edgeLens": "ontological",
-        "showForms": true,
-        "note": "Isolates changeling switches, Bold Berthold’s truth-helm likeness to Ben, Mag’s voice inside Lynnet, and Kulili’s Aelf creations."
+        "showForms": true
       },
       {
-        "id": "oaths-and-fealty",
-        "label": "Oaths, vassals & crowns",
-        "mode": "atlas",
-        "edgeLens": "political",
-        "note": "Highlights sworn fealty across Celidon’s lords, royal marriages, and Earl Marshal Escan’s baronial line."
+        "id": "able-cone",
+        "label": "Sir Able’s Lineage Cone",
+        "note": "Centers on Art’s changeling knot, sworn companions, and blood covenants.",
+        "mode": "cone",
+        "focusId": "able_art",
+        "direction": "both",
+        "depth": 2,
+        "edgeLens": "all",
+        "showForms": true
       }
     ]
-  }
+  },
+  "annotations": [
+    {
+      "at": [1124, 92],
+      "width": 244,
+      "kind": "note",
+      "title": "Seven-world authority",
+      "text": "Elysion and Kleos outrank Skai, where Valfather kneels to Michael and serves Parka. Below, four blood covenants bind Baki, Able, Toug, Svon, and Disiri."
+    },
+    {
+      "at": [1046, 224],
+      "width": 322,
+      "kind": "paradox",
+      "title": "The changeling and helm mirror",
+      "text": "Disiri swapped Mag’s infant Able for Art. Under Setr’s helm at Greenflood, Bold Berthold appears as Ben beside young Gerda, while Mag lingers within Lady Lynnet."
+    },
+    {
+      "at": [288, 782],
+      "width": 246,
+      "kind": "warning",
+      "title": "Dragon heirs and regicide",
+      "text": "Uthor and a Muspel dragon bore Setr (Garsecg in Aelf form), Morcaine, and Arnthor, whose marriage to Gaynor went unconsummated. Garvaon’s hand in Gilling’s death stays inferred."
+    }
+  ],
+  "note": "Traces fifty-six named figures across the seven worlds of Gene Wolfe’s The Wizard Knight, ordered from Elysion and Kleos down through Skai, Jotunland, Celidon, Griffinsford, and Aelfrice to Muspel and Niflheim. Multi-form beings occupy single cards with ordered guise histories, while contested identities remain visibly separate: Old Man Toug from Sir Toug, Lost Able from Art, Bold Berthold from Ben, and Mag from Lady Lynnet. Dotted and dashed links separate unconfirmed claims from sworn kin, marking Lothur’s parentage, Vil’s probable paternity of Etela, and the bond between Garsecg and Setr.",
+  "sources": [
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Glossary (Significant Names)",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 48, “Too Much Honor”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Glossary (Significant Names)",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 4, “Toug’s Miracle”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 20, “That Was King Gilling”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 1, “Dear Ben”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 25, “The First Item”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 26, “Sea Dragons”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 11, “Gylf”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 35, “Down”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 44, “Michael”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 40, “The River Battle”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 47, “Good Master Crol”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 56, “Ashes in the Pass”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 57, “Garvaon’s Boon”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 27, “Redhall”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 50, “Who Told My Daughter?”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 54, “Idnn”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 23, “The Battle of Utgard”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 14, “Utgard and the Plain”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 21, “A Bargain with Thiazi”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 69, “Grengarm”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 19, “Toug’s Boon”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 28, “Morcaine and More Magic”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 33, “Under Thortower”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 37, “Five Fates and Three Wishes”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 32, “Trial by Arms”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 5, “Confidences”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 12, “By Combat”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 36, “The Fight Before the Gate”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 16, “Into Danger”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 25, “Lost”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 24, “A Ride After Supper”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 38, “Dragon Soldiers”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 3, “A Green Knight from Skai”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 3, “Spiny Orange”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 22, “Lost Loves”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 24, “Sunshine”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 30, “Morcaine’s Summons”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 39, “It Thirsts”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 26, “The Second Item, and the Third”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 66, “Which Am I?”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 11, “The Second Knight”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 64, “A Blind Man with a White Beard”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 13, “The Third Knight”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 65, “I’ll Free You”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 12, “Old Man Toug”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 13, “Caesura”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 14, “The Broken Sword”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 29, “Lord Escan”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 31, “A Snack with Lord Escan”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 34, “Being a Knight”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 42, “I Am a Hero”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 7, “Hela and Heimir”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 9, “A Wizard Knight”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 8, “Ulfa and Toug”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 10, “Oaths and Ill Mews”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 18, “Night”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 15, “Pouk”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 28, “Three Years”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 68, “In the Grotto of the Griffin”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 39, “Magic in the Air”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 7, “Disiri”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 27, “Kulili”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 63, “The Plain of Jotunland”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 23, “On the Stair”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 33, “Drink Drink”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 59, “In Jotunland”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 34, “My New Sword”"
+  ]
 }

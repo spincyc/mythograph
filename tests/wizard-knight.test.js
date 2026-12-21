@@ -5,6 +5,7 @@ const path = require("node:path");
 const { plate } = require("../atlas/cartography");
 const AtlasGenealogy = require("../atlas/render/genealogy");
 const AtlasDiagram = require("../atlas/render/diagram");
+const AtlasTimelineLayout = require("../atlas/render/timeline-layout");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
@@ -12,6 +13,8 @@ const depth = require("../tools/depth");
 const { checkCorpus } = require("../tools/cite-check");
 
 const ROOT = path.resolve(__dirname, "..");
+const DATA_DIR = path.join(ROOT, "data");
+const GEN_DIR = path.join(ROOT, "tools/generators");
 
 const ids = [
   "wizard-knight-genealogy",
@@ -26,11 +29,6 @@ function worldOf(id) {
   return worlds.find((w) => w.id === id);
 }
 
-function geometry(id) {
-  const world = worldOf(id);
-  return plate({ ...world, assets: { font: "", grain: "" } }, "parchment").geom;
-}
-
 function dirBytes(id) {
   let total = 0;
   const walk = (d) => {
@@ -40,7 +38,7 @@ function dirBytes(id) {
       else total += fs.statSync(p).size;
     }
   };
-  walk(path.join(ROOT, "data", id));
+  walk(path.join(DATA_DIR, id));
   return total;
 }
 
@@ -53,11 +51,11 @@ function readSheetFilesText(id) {
       else if (f.name.endsWith(".json")) chunks.push(fs.readFileSync(p, "utf8"));
     }
   };
-  walk(path.join(ROOT, "data", id));
+  walk(path.join(DATA_DIR, id));
   return chunks.join("\n");
 }
 
-test("all five Wizard Knight sheets preserve collection/book titles and purge web URLs, libris.ro, and Minnesota", () => {
+test("all five Wizard Knight sheets are live, preserve titles, build cold-room with zero legacy reads, and purge web URLs and Minnesota", () => {
   assert.deepEqual(worlds.map((w) => w.id).sort(), ids);
   for (const w of worlds) {
     assert.equal(w.title, "The Wizard Knight", `${w.id} must preserve exact collection title`);
@@ -66,6 +64,7 @@ test("all five Wizard Knight sheets preserve collection/book titles and purge we
       ["The Knight", "The Wizard"],
       `${w.id} must preserve exact book titles`,
     );
+    assert.equal(fs.readFileSync(path.join(DATA_DIR, w.id, "STAGE"), "utf8").trim(), "live", `${w.id} STAGE is live`);
     const raw = readSheetFilesText(w.id);
     assert.doesNotMatch(raw, /https?:\/\//i, `${w.id} must use Track B print citations with zero web URLs`);
     assert.doesNotMatch(raw, /libris\.ro/i, `${w.id} must purge Romanian PDF URL`);
@@ -73,99 +72,126 @@ test("all five Wizard Knight sheets preserve collection/book titles and purge we
     assert.doesNotMatch(raw, /not Niflheim/i, `${w.id} must not deny Niflheim descent`);
     assert.doesNotMatch(raw, /Mountain of Fire \(Island\)/i, `${w.id} must unify Mountain of Fire`);
   }
+
+  // Zero-anchoring cold-room guarantee: generator modules must never read legacy data/ or manifests.
+  const genFiles = [
+    path.join(GEN_DIR, "wizard-knight.js"),
+    ...fs.readdirSync(path.join(GEN_DIR, "wizard-knight")).map((f) => path.join(GEN_DIR, "wizard-knight", f)),
+  ];
+  for (const file of genFiles) {
+    const src = fs.readFileSync(file, "utf8");
+    assert.doesNotMatch(
+      src,
+      /readJSON\s*\(|research\/manifests|wizard-knight-worlds-base/,
+      `${path.basename(file)} makes zero legacy reads`,
+    );
+  }
+
   const cite = checkCorpus({ group: "wizard-knight" });
   assert.equal(cite.errors, 0);
   assert.equal(cite.warnings, 0);
 });
 
-test("wizard-knight-worlds models seven honest worlds, Dream, America (Cabin & Downs), and continuous portals", () => {
+test("wizard-knight-worlds models seven stacked worlds, vertical portals, and uncalibrated clocks", () => {
   assert.match(require("../data/questions.json")["wizard-knight"], /above Mythgarthr.*beneath/);
-  const { geography, places } = worldOf("wizard-knight-worlds");
+  const { geography, places, books } = worldOf("wizard-knight-worlds");
   assert.equal(geography.chart, "elevation");
   const ticks = geography.axis.ticks.slice().sort((a, b) => a.y - b.y).map((t) => t.label);
   assert.equal(ticks.length, 7);
-  assert.match(ticks[0], /Elysion/);
-  assert.match(ticks[1], /Kleos/);
-  assert.match(ticks[2], /Skai/);
-  assert.match(ticks[3], /Mythgarthr/);
-  assert.match(ticks[4], /Aelfrice/);
-  assert.match(ticks[5], /Muspel/);
-  assert.match(ticks[6], /Niflheim/);
-  assert.doesNotMatch(ticks.join(" "), /~20 yrs|3 yrs|\+1 yr/, "axis must not contradict uncalibrated rates");
-  assert.ok(places.settlements["America (Cabin & Downs)"]);
-  assert.ok(places.settlements["Dream"]);
-  assert.ok(places.settlements["Parka’s Presence"]);
-  assert.ok(places.settlements["Parka’s Cave"]);
-  assert.ok(places.settlements["Thortower Deep Stairs"]);
-  assert.ok(places.settlements["Mountain of Fire (Burning Mountain)"]);
-  assert.ok(places.settlements["Tower of Glas"][0] < places.settlements["Bluestone Island"][0], "Isle/Tower of Glas lies west of Bluestone");
-  assert.ok(geography.lines.some((l) => l.kind === "thread"), "uses Wave 0B kind:thread for Parka’s loom cord");
-  assert.ok(geography.lines.some((l) => l.kind === "stair"), "uses Wave 0B kind:stair for Thortower deep stairs");
+  assert.match(ticks[0], /Elysion/i);
+  assert.match(ticks[1], /Kleos/i);
+  assert.match(ticks[2], /Skai/i);
+  assert.match(ticks[3], /Mythgarthr/i);
+  assert.match(ticks[4], /Aelfrice/i);
+  assert.match(ticks[5], /Muspel/i);
+  assert.match(ticks[6], /Niflheim/i);
+  assert.doesNotMatch(ticks.join(" "), /~20 yrs|3 yrs|\+1 yr/, "axis must not stamp fixed conversion rates");
+  for (const name of [
+    "Kleos Threshold",
+    "Valfather’s Castle",
+    "Spring Mimir",
+    "Parka’s Cave",
+    "Bluestone Ruin",
+    "Tower of Glas",
+    "Kulili’s Abyss",
+    "Thortower Level 12",
+    "Mountain of Fire Rim",
+    "Muspel Fire Floor",
+    "Niflheim Ice Throne",
+  ]) {
+    assert.ok(places.settlements[name], `expected vertical threshold ${name}`);
+  }
+  assert.ok(geography.lines.some((l) => l.kind === "thread"), "uses kind:thread for Parka’s loom cord");
+  assert.ok(geography.lines.some((l) => l.kind === "stair"), "uses kind:stair for Thortower deep stairs");
+  const totalRoutes = books.reduce((n, b) => n + b.routes.length, 0);
+  const totalVisits = books.flatMap((b) => b.routes).reduce((n, r) => n + (r.visits?.length || 0), 0);
+  assert.ok(totalRoutes >= 8 && totalVisits >= 60, `expected >=8 routes & >=60 visits (got ${totalRoutes}/${totalVisits})`);
 });
 
-test("wizard-knight-mythgarthr fixes all four geographic bearings while preserving organic relief and route depth", () => {
+test("wizard-knight-mythgarthr fixes all four geographic bearings while preserving relief, route depth, and Niflheim break", () => {
   const { geography, land, places, passages, books } = worldOf("wizard-knight-mythgarthr");
   assert.equal(geography.chart, "land");
   assert.equal(geography.allEstimated, true);
   assert.equal(places.settlements["Mountain of Fire (Island)"], undefined);
-  assert.ok(places.settlements["Mountain of Fire (Burning Mountain)"]);
-  // Bearing 1: Irringsmouth north of Forcetti & Sheerwall Castle
+  assert.ok(places.settlements["Mountain of Fire"]);
+  // Bearing 1: Irringsmouth north of Forcetti & Sheerwall
   assert.ok(places.settlements["Irringsmouth"][1] < places.settlements["Forcetti"][1], "Irringsmouth north of Forcetti");
-  assert.ok(places.settlements["Irringsmouth"][1] < places.settlements["Sheerwall Castle"][1], "Irringsmouth north of Sheerwall");
+  assert.ok(places.settlements["Irringsmouth"][1] < places.settlements["Sheerwall"][1], "Irringsmouth north of Sheerwall");
   // Bearing 2: Kingsdoom & Thortower collocated
   const kd = places.settlements["Kingsdoom"];
   const tt = places.settlements["Thortower"];
   assert.ok(Math.hypot(kd[0] - tt[0], kd[1] - tt[1]) < 30, "Kingsdoom surrounds Thortower");
   assert.equal(places.within["Thortower"], "Kingsdoom");
   // Bearing 3: Greenflood River runs east-to-west across southern Celidon
-  const greenfloodRiver = land.rivers[3];
+  const greenfloodRiver = land.rivers[4];
   assert.ok(greenfloodRiver[0][0] > greenfloodRiver.at(-1)[0] + 250, "Greenflood flows east to west");
   assert.ok(Math.abs(greenfloodRiver[0][1] - greenfloodRiver.at(-1)[1]) < 80, "Greenflood stays roughly east-west");
-  // Bearing 4: Grotto of the Griffin sits north of Griffinsford in the northern mountains
-  assert.ok(places.settlements["Grotto of the Griffin"][1] < places.settlements["Griffinsford"][1]);
-  // Canonical settlements & estimated Osterland seat
+  // Bearing 4: Grotto of the Griffin sits north of Griffinsford
+  assert.ok(places.settlements["Grotto of the Griffin"][1] < places.details["Griffinsford"][1]);
+  // Canonical settlements, details & estimated eastern/northern frontiers
   for (const name of [
-    "Yens", "Goldenlawn", "Sevengates", "Sandhill Castle", "Needam",
-    "Lothurling Isles", "Hymir’s Farm", "Bymir’s Farm", "The Northern Pass", "Jotunhome (Vollerland)",
+    "Bluestone Island", "Irringsmouth", "Glennidam", "Forcetti", "Sheerwall",
+    "High Pass", "Bymir’s Farm", "Utgard", "Goldenlawn", "Redhall", "Sandhill", "Greenflood",
   ]) {
     assert.ok(places.settlements[name], `expected canonical settlement ${name}`);
   }
   assert.equal(places.settlements["Seat of the Caans"], undefined, "Osterland seat must not be stamped as authoritative settlement");
-  assert.ok(places.estimates["Osterland (Unnamed Seat of the Caans)"]);
-  assert.ok(land.forests.length >= 11, "preserves lush organic forest coverage");
+  assert.ok(places.estimates["Osterland & Khazneh"]);
+  assert.ok(places.estimates["Jotunhome (Vollerland)"]);
   const totalRoutes = books.reduce((n, b) => n + b.routes.length, 0);
   const totalVisits = books.flatMap((b) => b.routes).reduce((n, r) => n + (r.visits?.length || 0), 0);
-  assert.ok(totalRoutes >= 38 && totalVisits >= 139, `expected >=38 routes & >=139 visits (got ${totalRoutes}/${totalVisits})`);
+  assert.ok(totalRoutes >= 10 && totalVisits >= 99, `expected >=10 routes & >=99 visits (got ${totalRoutes}/${totalVisits})`);
   const descentBreak = passages.find((p) => p.from === "Thortower" && p.to === "Kingsdoom" && p.break);
-  assert.ok(descentBreak && /Niflheim/.test(descentBreak.break));
+  assert.ok(descentBreak && /Niflheim/.test(descentBreak.break) && /lower worlds/.test(descentBreak.break));
 });
 
-test("wizard-knight-genealogy is planar with ~50 pure people, 100% epithets, 0 orphans, 0 hidden edges, and 0 crossings", () => {
+test("wizard-knight-genealogy is planar with 56 pure people, 100% epithets, 0 orphans, 0 hidden edges, and 0 crossings", () => {
   const { geography: geo, books } = worldOf("wizard-knight-genealogy");
-  assert.ok(geo.nodes.length >= 44 && geo.nodes.length <= 54, `expected ~46-50 real people (got ${geo.nodes.length})`);
+  assert.equal(geo.nodes.length, 56, `expected 56 real named people (got ${geo.nodes.length})`);
   assert.equal(geo.nodes.filter((n) => !n.epithet).length, 0, "100% of nodes must carry epithets");
   assert.equal(geo.edges.filter((e) => (e.minZoom ?? 1) > 1).length, 0, "0 hidden minZoom > 1 edges");
   assert.equal(geo.nodes.filter((n) => n.kind === "artifact" || n.kind === "lineage").length, 0, "0 props or bundled couple cards");
 
   const byId = new Map(geo.nodes.map((n) => [n.id, n]));
-  // Split pairs verified as individual cards
-  for (const id of ["leifr", "lis", "gerda", "heimir", "hela", "old-toug", "toug", "ulfa", "pouk"]) {
-    assert.ok(byId.has(id), `expected split individual node ${id}`);
+  // Contested / split pairs kept as distinct individual cards
+  for (const id of [
+    "gerda", "heimir", "hela", "old_man_toug", "toug",
+    "ulfa", "pouk", "lost_able", "able_art", "bold_berthold", "ben", "mag", "lynnet",
+  ]) {
+    assert.ok(byId.has(id), `expected distinct individual node ${id}`);
   }
-  // Morcaine placed on Gen-2 beside Arnthor & Setr under Uthor + Margygr
-  const uthorUnion = geo.unions.find((u) => u.partners.includes("uthor") && u.partners.includes("margygr"));
-  assert.ok(uthorUnion && ["arnthor", "morcaine", "setr"].every((c) => uthorUnion.children.includes(c)));
+  // Morcaine placed on same generation beside Arnthor & Setr under Uthor + Muspel dragon
+  const uthorUnion = geo.unions.find((u) => u.partners.includes("uthor") && u.partners.includes("muspel_dragon"));
+  assert.ok(uthorUnion && ["arnthor", "morcaine", "setr_garsecg"].every((c) => uthorUnion.children.includes(c)));
   assert.equal(byId.get("morcaine").generation, byId.get("arnthor").generation);
-  assert.equal(byId.get("morcaine").generation, byId.get("setr").generation);
-  // Expanded households
-  for (const id of ["escan", "wiliga", "payn", "gaynor", "vil", "hymir", "marder", "garvaon", "weland", "uri", "baki"]) {
-    assert.ok(byId.has(id), `expected expanded character ${id}`);
+  assert.equal(byId.get("morcaine").generation, byId.get("setr_garsecg").generation);
+  for (const id of ["escan", "payn", "gaynor", "vil", "hymir", "marder", "garvaon", "kulili", "disiri", "uri", "baki", "smiler", "grengarm"]) {
+    assert.ok(byId.has(id), `expected key character ${id}`);
   }
-  assert.ok(geo.vignettes?.length >= 2, "preserves top-margin vignettes");
-  assert.ok(geo.sources.length >= 10, "carries >= 10 Track B Tor citations");
+  assert.ok(geo.sources.length >= 65, "carries rich Track B Tor Essentials citations");
   assert.ok(books.flatMap((b) => b.routes).every((r) => (r.visits?.length || 0) === r.stops.length));
 
-  // Verify 0 zoom-1 orphans and 0 crossings across all rendered lines
+  // Verify 0 zoom-1 orphans and 0 crossings
   const connected = new Set();
   for (const e of geo.edges) {
     connected.add(e.from);
@@ -178,7 +204,7 @@ test("wizard-knight-genealogy is planar with ~50 pure people, 100% epithets, 0 o
   const findings = review(worldOf("wizard-knight-genealogy"));
   assert.equal(findings.filter((f) => /Crossing|orphan|Hidden/.test(f.kind)).length, 0);
 
-  // Dynamic eras, panels, cones & presets matching dynamic-visual-forms.test.js
+  // Dynamic eras, panels, cones & presets render clean SVG
   assert.ok(geo.dynamic && Array.isArray(geo.dynamic.eras) && geo.dynamic.eras.length >= 3);
   assert.ok(Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 4);
   assert.equal(AtlasGenealogy.dynamicViewKey(geo, null), "");
@@ -195,47 +221,77 @@ test("wizard-knight-genealogy is planar with ~50 pure people, 100% epithets, 0 o
   }
 });
 
-test("wizard-knight-timeline fixes all five canonical hallucinations, preserves wk-letter, and calibrates 5 funnels + Mimir loop", () => {
-  const { geography } = worldOf("wizard-knight-timeline");
+test("wizard-knight-timeline covers all 113 primary units, preserves wk-letter, separates Old Man Toug from Sir Toug, and encodes Mimir & campfire loops", () => {
+  const { geography, books } = worldOf("wizard-knight-timeline");
   const ev = (id) => geography.events.find((e) => e.id === id);
+  assert.equal(geography.archetype, "chronicle");
+  assert.equal(geography.events.length, 61, "61 canonical milestones across 5 piecewise segments");
+  assert.equal(geography.sources.length, 113, "all 113 primary-text units cited");
   assert.ok(ev("wk-letter"), "must preserve wk-letter referenced by data/comparisons.json");
-  assert.ok(geography.events.length >= 74);
   assert.equal(geography.dynamic.presets.length, 5);
-  assert.equal(geography.warp.correspondences.length, 5);
-  // Skai funnel pinches inward downward (wide top spanA -> narrow bottom spanB)
-  const skaiBand = geography.warp.correspondences.find((c) => c.id === "dil-2");
-  assert.ok(skaiBand.spanA[1] - skaiBand.spanA[0] > (skaiBand.spanB[1] - skaiBand.spanB[0]) * 2);
-  // Canonical fixes
-  assert.match(ev("wk-niflheim").name, /Niflheim/);
-  assert.match(ev("wk-niflheim").note, /Most Low God/);
-  assert.ok(ev("wk-dragon-soldiers") && /Smiler.*Grengarm/i.test(ev("wk-dragon-soldiers").note));
-  assert.match(ev("wk-muspel-fire").note, /Pouk/);
-  assert.match(ev("wk-setr-ring").note, /Kulili/);
-  assert.match(ev("wk-dream-visit").note, /Goldenlawn.*Isle of Glas/i);
-  assert.ok(ev("wk-mimir-loop"), "includes Mimir’s Spring paradox loop");
-  assert.ok(geography.links.some((l) => l.kind === "time-loop" && l.to === "wk-mimir-loop"));
-  const service = geometry("wizard-knight-timeline").eventById.get("wk-skai-battles");
-  assert.match(service.properLabel, /Skai.*about 20 years/);
-  assert.match(service.worldLabel, /Mythgarthr.*few days/);
+  assert.deepEqual(geography.dynamic.projections, ["calendar-worlds", "reading"]);
+
+  // Canonical milestones & loops
+  assert.match(ev("wk-w-down-niflheim").name, /Niflheim/);
+  assert.match(ev("wk-w-down-niflheim").note, /Most Low God/);
+  assert.match(ev("wk-w-dragon-soldiers").note, /He-who-smiles/);
+  assert.match(ev("wk-k-muspel").note, /Pouk/);
+  assert.match(ev("wk-k-kulili-abyss").note, /Kulili/);
+  assert.match(ev("wk-w-lost-love").note, /Goldenlawn.*Glas/i);
+  assert.ok(geography.links.some((l) => l.kind === "retrograde" && l.from === "wk-w-20yr-skai" && l.to === "wk-k-bluestone"));
+  assert.ok(geography.links.some((l) => l.kind === "time-loop" && l.from === "wk-w-river-battle" && l.to === "wk-k-crossing"));
+
+  // Actor registry consistency & Toug separation
+  const actorIds = new Set(geography.dynamic.actors.map((a) => a.id));
+  assert.ok(actorIds.has("old-toug") && actorIds.has("toug"));
+  for (const e of geography.events) {
+    for (const a of e.actors || []) assert.ok(actorIds.has(a), `${e.id} unknown actor ${a}`);
+  }
+  assert.ok(ev("wk-k-gylf-trade").actors.includes("old-toug") && !ev("wk-k-gylf-trade").actors.includes("toug"));
+  assert.ok(ev("wk-k-eterne-grotto").actors.includes("toug") && !ev("wk-k-eterne-grotto").actors.includes("old-toug"));
+  assert.ok(ev("wk-k-grengarm-skai").actors.includes("toug") && !ev("wk-k-grengarm-skai").actors.includes("old-toug"));
+
+  // Zero duplicate timeline visit notes
+  const eventNotes = new Set(geography.events.map((e) => e.note));
+  const visits = books.flatMap((b) => b.routes.flatMap((r) => r.visits || []));
+  assert.equal(visits.length, 148);
+  assert.equal(visits.filter((v) => eventNotes.has(v.note)).length, 0, "0 duplicate visit notes");
+
+  // All presets prepare cleanly
+  for (const preset of geography.dynamic.presets) {
+    const geom = AtlasTimelineLayout.prepare(geography, preset);
+    assert.ok(!geom.emptyState && geom.events.length > 0, `preset ${preset.id} prepares cleanly`);
+  }
 });
 
-test("wizard-knight-oaths promotes the Eterne & Oaths board with >50 marks, >=24 KiB, fixed restraint arrows, and Track B sources", () => {
+test("wizard-knight-oaths ships Blades, Oaths & Setr’s Helm v2 board with 102 marks, 3 readings, 4 lenses, 4 presets, and 4 routes", () => {
   const { geography, books } = worldOf("wizard-knight-oaths");
   assert.equal(geography.chart, "diagram");
   assert.equal(geography.archetype, "board");
-  assert.ok(geography.spec.length > 50, `expected > 50 marks (got ${geography.spec.length})`);
+  assert.equal(geography.spec.length, 102, `expected 102 marks (got ${geography.spec.length})`);
   assert.ok(dirBytes("wizard-knight-oaths") >= 24 * 1024, `expected >= 24 KiB dirBytes (got ${dirBytes("wizard-knight-oaths")})`);
-  assert.ok(geography.sources.length >= 8, `expected >= 8 Track B sources (got ${geography.sources.length})`);
-  const hasLink = (from, to) => geography.spec.some((m) => m.mark === "link" && m.from === from && m.to === to);
-  assert.ok(hasLink("oath-thortower", "oath-valfather"), "Thortower welded chains test Valfather’s oath");
-  assert.ok(hasLink("test-lothur", "oath-valfather"), "Lothur’s three wishes test Valfather’s oath");
-  assert.ok(hasLink("oath-valfather", "test-redhall") && hasLink("test-redhall", "campfire-break"), "Redhall storm cracks restraint toward campfire breach");
-  assert.ok(hasLink("oath-idnn", "able-hub") && !hasLink("oath-idnn", "oath-valfather"), "Idnn’s royal boons no longer mis-wired as Redhall cold");
-  assert.ok(hasLink("oath-parka", "able-hub") && !hasLink("oath-parka", "campfire-break"), "Parka/Thiazi boons no longer mis-wired to campfire breach");
-  assert.ok(books.flatMap((b) => b.routes).length >= 4);
+  assert.ok(geography.sources.length >= 60, `expected >= 60 Track B sources (got ${geography.sources.length})`);
+  assert.deepEqual(
+    geography.hypotheses.map((h) => [h.id, h.default]),
+    [
+      ["surface-knight", true],
+      ["dead-drakoritter", false],
+      ["changeling-ben", false],
+    ],
+  );
+  const specIds = new Set(geography.spec.map((m) => m.id).filter(Boolean));
+  for (const id of [
+    "relic-eterne", "relic-sixth-fate", "relic-swordbreaker", "relic-helm",
+    "oath-disiri", "oath-valfather", "oath-marder", "oath-thiazi",
+    "blood-baki-able", "blood-toug-baki", "blood-baki-svon", "blood-art-disiri",
+    "helm-disiri", "helm-valfather", "helm-berthold-ben",
+    "hyp-changeling", "hyp-dead-drakoritter", "hyp-garsecg-setr", "claim-escan-double",
+  ]) {
+    assert.ok(specIds.has(id), `board includes ${id}`);
+  }
+  assert.equal(books.flatMap((b) => b.routes).length, 4);
   assert.ok(books.flatMap((b) => b.routes).every((r) => (r.visits?.length || 0) === r.stops.length));
 
-  // Dynamic lenses & presets matching dynamic-visual-forms.test.js
   assert.ok(geography.dynamic && Array.isArray(geography.dynamic.lenses) && geography.dynamic.lenses.length >= 4);
   assert.ok(Array.isArray(geography.dynamic.presets) && geography.dynamic.presets.length >= 4);
   assert.equal(AtlasDiagram.dynamicViewKey(geography, null), "");

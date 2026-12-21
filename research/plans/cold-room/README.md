@@ -16,3 +16,4 @@ Canonical directory for the per-book cold-room full-text protocol, reusable temp
 | --- | --- | --- | --- |
 | *Pirate Freedom* (`pirate-freedom`) | [`books/pirate-freedom.md`](books/pirate-freedom.md) | Pilot complete (4 sheets) | [`evaluations/pirate-freedom.md`](evaluations/pirate-freedom.md) |
 | *The Sorcerer's House* (`sorcerers-house`) | [`books/sorcerers-house.md`](books/sorcerers-house.md) | Complete (5 sheets) | [`evaluations/sorcerers-house.md`](evaluations/sorcerers-house.md) |
+| *The Wizard Knight* (`wizard-knight`) | [`books/wizard-knight.md`](books/wizard-knight.md) | Complete (5 sheets) | [`evaluations/wizard-knight.md`](evaluations/wizard-knight.md) |

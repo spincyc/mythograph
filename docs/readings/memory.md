@@ -14,7 +14,7 @@
 <a id="reading-142"></a>
 ### The Knight
 
-[Record](../../data/wizard-knight-timeline/geography.json#L714) · [View](../../data/wizard-knight-timeline/vol-01-the-knight.json) · [Wave 41](../../research/verification-v6/memory.md#wizard-knight) · [Wave 42](../../research/verification-v7/speculative.md#wizard-knight)
+[Record](../../data/wizard-knight-timeline/geography.json) · [View](../../data/wizard-knight-timeline/vol-01-the-knight.json) · [Wave 41](../../research/verification-v6/memory.md#wizard-knight) · [Wave 42](../../research/verification-v7/speculative.md#wizard-knight)
 
 Checks [1 correct · partial](../../research/verification-v7/speculative.md#wizard-knight-1), [2 retain · partial](../../research/verification-v7/speculative.md#wizard-knight-2), [5](../../research/verification-v6/memory.md#wizard-knight-5)
 
@@ -24,12 +24,12 @@ Toug’s route follows him from the well to the pursuit of Grengarm. Yet the tim
 
 **Try it** · Filtering by young Toug finds chapters 68 and 69 and excludes the chapter 12 offer. The elder’s filter reverses those results.
 
-**Kinds and names** · In chapters 68–69 the Griffin names the grotto as its former home and carries Able and Toug over the sea. A species plate could pair the creature’s testimony with its witnessed flight. One encounter leaves the native range of griffins open. [The Duchy of Cumberbatch · Knight Notes, chapters 68–69, commentary](https://duchyofcumberbatch.wordpress.com/2015/03/11/wk-commentaries-the-knight-chapters-68-69/)
+**Kinds and names** · In chapters 68–69 the Griffin names the grotto as its former home and carries Able and Toug over the sea. A species plate could pair the creature’s testimony with its witnessed flight. One encounter leaves the native range of griffins open. *Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapters 68–69, “In the Grotto of the Griffin” and “Grengarm”*.
 
 <a id="reading-143"></a>
 ### The Wizard
 
-[Record](../../data/wizard-knight-mythgarthr/books/wk-02.json#L273) · [View](../../data/wizard-knight-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#wizard-knight) · [Wave 42](../../research/verification-v7/speculative.md#wizard-knight)
+[Record](../../data/wizard-knight-mythgarthr/books/wk-02.json) · [View](../../data/wizard-knight-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#wizard-knight) · [Wave 42](../../research/verification-v7/speculative.md#wizard-knight)
 
 Checks [3 correct · partial](../../research/verification-v7/speculative.md#wizard-knight-3), [4 retain · partial](../../research/verification-v7/speculative.md#wizard-knight-4)
 
@@ -39,7 +39,7 @@ Both maps have Able and Escan emerge at Burning Mountain. The timeline preserves
 
 **Try it** · Step through the descent on either map. Kingsdoom must reappear before Burning Mountain for both travellers.
 
-**Another question** · When Smiler joins Able in chapter 38, change his allegiance marker on a family tree. Show the dragon father and human mothers attributed to Smiler and his brothers, leaving the father’s identity uncertain. Their shared ancestry does not establish a new species. [Knight Notes · The Wizard, chapter 38, The Dragon Soldiers · commentary](https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-38-40/)
+**Another question** · When Smiler joins Able in chapter 38, change his allegiance marker on a family tree. Show the dragon father and human mothers attributed to Smiler and his brothers, leaving the father’s identity uncertain. Their shared ancestry does not establish a new species. *Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 38, “Dragon Soldiers”*.
 
 <a id="sorcerers-house"></a>
 <a id="reading-144"></a>

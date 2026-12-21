@@ -1,76 +1,120 @@
 [
-  { "from": "Bluestone Island", "to": "Irringsmouth", "mode": "sea", "via": [[384,352]] },
-  { "from": "Bluestone Island", "to": "Glennidam", "mode": "portal", "via": [[484,378], [588,392]] },
-  { "from": "Irringsmouth", "to": "Griffinsford", "mode": "river", "via": [[492,364]] },
-  { "from": "Griffinsford", "to": "Glennidam", "mode": "land", "via": [[610,386]] },
-  { "from": "Glennidam", "to": "Free Companies’ Camp", "mode": "land", "via": [[574,412]] },
-  { "from": "Free Companies’ Camp", "to": "Irringsmouth", "mode": "land", "via": [[452,388]] },
-  { "from": "Irringsmouth", "to": "Glennidam", "mode": "land", "via": [[534,384]] },
-  { "from": "Irringsmouth", "to": "Forcetti", "mode": "sea", "via": [[364,422]] },
-  { "from": "Forcetti", "to": "Yens", "mode": "sea", "via": [[378,540]] },
-  { "from": "Yens", "to": "Isle of Glas", "mode": "sea", "via": [[324,574]] },
-  { "from": "Irringsmouth", "to": "Isle of Glas", "mode": "sea", "via": [[322,462], [258,520]] },
+  { "from": "Bluestone Island", "to": "Irringsmouth", "mode": "sea", "via": [[486,298]] },
+  { "from": "Irringsmouth", "to": "Bold Berthold’s Hut", "mode": "land", "via": [[574,282]] },
+  { "from": "Bold Berthold’s Hut", "to": "Glennidam", "mode": "land", "via": [[684,274]] },
+  { "from": "Glennidam", "to": "Outlaws’ Cave", "mode": "land", "via": [[846,274]] },
+  { "from": "Outlaws’ Cave", "to": "Irringsmouth", "mode": "land", "via": [[824,302], [656,304], [574,298]] },
+  { "from": "Irringsmouth", "to": "Western Sea Battle", "mode": "sea", "via": [[454,328]] },
+  {
+    "from": "Western Sea Battle",
+    "to": "Isle of Glas",
+    "directed": true,
+    "break": "Able leaps overboard with three Kelpies into Aelfrice, swimming with Garsecg to the fire-opal stair of Setr’s Tower of Glas."
+  },
   {
     "from": "Isle of Glas",
-    "to": "Mountain of Fire (Burning Mountain)",
+    "to": "Open Sea Return",
     "directed": true,
-    "break": "Able descends the Tower of Glas into Aelfrice, honors his Kulili oath, and surfaces off southern Celidon three years later."
+    "break": "Diving Glas’s hidden valley pool into Kulili’s abyss, Able resurfaces in Mythgarthr’s sea three years later beside weathered Western Trader."
   },
   {
-    "from": "Mountain of Fire (Burning Mountain)",
+    "from": "Western Sea Battle",
+    "to": "Open Sea Return",
+    "directed": true,
+    "break": "Three years elapse aboard Western Trader off Needam while Able lingers in Aelfrice and Gylf snaps Garsecg’s chain."
+  },
+  { "from": "Open Sea Return", "to": "Mountain of Fire", "mode": "sea", "via": [[466,824], [534,838]] },
+  {
+    "from": "Mountain of Fire",
     "to": "Forcetti",
     "mode": "sea",
-    "via": [[458,796], [358,656], [358,536]]
+    "via": [[494,782], [486,662], [496,542], [478,444]]
   },
-  { "from": "Forcetti", "to": "Sheerwall Castle", "mode": "land", "via": [[448,474]] },
-  { "from": "Sheerwall Castle", "to": "East Hall", "mode": "land", "via": [[514,462]] },
-  { "from": "Sheerwall Castle", "to": "Finefield", "mode": "land", "via": [[504,490]] },
-  { "from": "Finefield", "to": "Cottage in the Forest", "mode": "land", "via": [[612,434]] },
-  { "from": "East Hall", "to": "Cottage in the Forest", "mode": "land", "via": [[624,412]] },
-  { "from": "Sheerwall Castle", "to": "Cottage in the Forest", "mode": "land", "via": [[584,412]] },
-  { "from": "Cottage in the Forest", "to": "Grotto of the Griffin", "mode": "land", "via": [[650,320]] },
-  { "from": "Cottage in the Forest", "to": "Utgard", "mode": "land", "via": [[742,266], [792,204]] },
-  { "from": "Grotto of the Griffin", "to": "Utgard", "mode": "land", "via": [[706,224], [776,178]] },
-  { "from": "The Northern Pass", "to": "Utgard", "mode": "land", "via": [[794,214]] },
-  { "from": "The Northern Pass", "to": "Hymir’s Farm", "mode": "land", "via": [[706,240]] },
-  { "from": "Hymir’s Farm", "to": "Utgard", "mode": "land", "via": [[742,168]] },
-  { "from": "The Northern Pass", "to": "Bymir’s Farm", "mode": "land", "via": [[850,244]] },
-  { "from": "Bymir’s Farm", "to": "Utgard", "mode": "land", "via": [[888,174]] },
-  { "from": "Utgard", "to": "Jotunhome (Vollerland)", "mode": "land", "via": [[948,138]] },
-  { "from": "Jotunhome (Vollerland)", "to": "The Northern Pass", "mode": "land", "via": [[968,222], [860,268]] },
-  { "from": "Sheerwall Castle", "to": "Utgard", "mode": "land", "via": [[642,344], [750,244]] },
-  { "from": "Utgard", "to": "Fog Labyrinth", "mode": "land", "via": [[822,190]] },
-  { "from": "Fog Labyrinth", "to": "Kingsdoom", "mode": "land", "via": [[724,392], [658,536], [602,636]] },
-  { "from": "Fog Labyrinth", "to": "Goldenlawn", "mode": "land", "via": [[732,386]] },
-  { "from": "Goldenlawn", "to": "Kingsdoom", "mode": "land", "via": [[606,616]] },
-  { "from": "Utgard", "to": "Kingsdoom", "mode": "land", "via": [[746,368], [674,524], [606,636]] },
-  { "from": "Isle of Glas", "to": "Utgard", "mode": "portal", "via": [[348,326], [624,218]] },
-  { "from": "Kingsdoom", "to": "Sheerwall Castle", "mode": "land", "via": [[520,586]] },
-  { "from": "Kingsdoom", "to": "Grotto of the Griffin", "mode": "land", "via": [[644,504], [634,384]] },
-  { "from": "Kingsdoom", "to": "Thortower", "mode": "land", "via": [[553,687]], "directed": true },
+  { "from": "Forcetti", "to": "Sheerwall", "mode": "land", "via": [[618,404]] },
+  { "from": "Sheerwall", "to": "Nukara’s Farm", "mode": "land", "via": [[652,438]] },
+  { "from": "Nukara’s Farm", "to": "Forcetti", "mode": "land", "via": [[586,434]] },
+  { "from": "Sheerwall", "to": "Michael’s Pool", "mode": "land", "via": [[706,396]] },
+  { "from": "Michael’s Pool", "to": "Huld’s Cottage", "mode": "land", "via": [[774,352]] },
+  { "from": "Huld’s Cottage", "to": "High Pass", "mode": "land", "via": [[830,268]] },
+  { "from": "High Pass", "to": "Plain of Jotunland", "mode": "land", "via": [[778,166]] },
+  { "from": "Plain of Jotunland", "to": "Bymir’s Farm", "mode": "land", "via": [[786,128]] },
+  {
+    "from": "Bymir’s Farm",
+    "to": "Grotto of the Griffin",
+    "directed": true,
+    "break": "Able slips from Bymir’s woods into Aelfrice, finds unaged mute Toug, and rides double through mountain gorges to the Griffin’s headwaters."
+  },
+  {
+    "from": "Grotto of the Griffin",
+    "to": "Bymir’s Farm",
+    "directed": true,
+    "break": "Alvit lifts Able from dying Grengarm to Skai, where twenty years pass in under two Mythgarthr months before he drops back at Bymir’s Farm."
+  },
+  { "from": "Kingsdoom", "to": "Redhall", "mode": "land", "via": [[718,534], [806,514]] },
+  { "from": "Redhall", "to": "Goldenlawn", "mode": "land", "via": [[874,464]] },
+  { "from": "Goldenlawn", "to": "Huld’s Cottage", "mode": "land", "via": [[842,376]] },
+  { "from": "Sheerwall", "to": "High Pass", "mode": "land", "via": [[748,352], [818,286]] },
+  { "from": "High Pass", "to": "Utgard", "mode": "land", "via": [[868,146], [858,104]] },
+  { "from": "Utgard", "to": "Bymir’s Farm", "mode": "land", "via": [[850,106]] },
+  { "from": "Bymir’s Farm", "to": "High Pass", "mode": "land", "via": [[848,174]] },
+  { "from": "Plain of Jotunland", "to": "Utgard", "mode": "land", "via": [[772,92]] },
+  { "from": "Utgard", "to": "Glennidam", "mode": "air", "via": [[756,152], [744,212]] },
+  { "from": "Glennidam", "to": "Plain of Jotunland", "mode": "air", "via": [[726,202]] },
+  {
+    "from": "Plain of Jotunland",
+    "to": "Isle of Glas",
+    "directed": true,
+    "break": "Freezing fog splits the retreating column; Toug’s party is carried to Aelfrice’s shore while Able follows Gylf’s baying down wooded cliffs facing the Tower of Glas."
+  },
+  {
+    "from": "Isle of Glas",
+    "to": "High Pass",
+    "directed": true,
+    "break": "After Setr falls on Aelfrice’s shingle beach, Uri guides Able, Svon, Toug, Etela, Lynnet, and Vil back onto Mythgarthr’s War Way."
+  },
+  { "from": "High Pass", "to": "Goldenlawn", "mode": "air", "via": [[876,304], [880,368]] },
+  { "from": "Kingsdoom", "to": "Thortower", "directed": true, "mode": "land", "via": [[597,555]] },
   {
     "from": "Thortower",
     "to": "Kingsdoom",
     "directed": true,
-    "break": "Descent into the lower worlds (Aelfrice, Muspel, and Niflheim) — see The Seven Worlds and Timeline (wk-niflheim)"
+    "break": "Driving Escan down Thortower’s twelfth dungeon floor through lower worlds (Aelfrice, Muspel, and Niflheim) vaults half a day from spring shoots into high-summer sacked Kingsdoom."
   },
-  { "from": "Kingsdoom", "to": "Redhall", "mode": "land", "via": [[606,646]] },
-  { "from": "Kingsdoom", "to": "Sevengates", "mode": "land", "via": [[676,682]] },
-  { "from": "Sevengates", "to": "Redhall", "mode": "land", "via": [[732,640]] },
-  { "from": "Redhall", "to": "Sandhill Castle", "mode": "land", "via": [[664,680]] },
-  { "from": "Sandhill Castle", "to": "Mountain of Fire (Burning Mountain)", "mode": "land", "via": [[640,810]] },
-  { "from": "Kingsdoom", "to": "Mountain of Fire (Burning Mountain)", "mode": "land", "via": [[584,778]] },
-  { "from": "Mountain of Fire (Burning Mountain)", "to": "Redhall", "mode": "land", "via": [[644,736]] },
-  { "from": "Mountain of Fire (Burning Mountain)", "to": "Greenflood", "mode": "land", "via": [[690,844]] },
-  { "from": "Redhall", "to": "Greenflood", "mode": "land", "via": [[712,716]] },
-  { "from": "Utgard", "to": "Redhall", "mode": "land", "via": [[746,372], [684,498]] },
-  { "from": "Redhall", "to": "Irringsmouth", "mode": "land", "via": [[534,480]] },
+  { "from": "Redhall", "to": "Irringsmouth", "mode": "land", "via": [[818,416], [744,342], [612,306]] },
+  { "from": "Irringsmouth", "to": "Forcetti", "mode": "land", "via": [[528,350]] },
+  { "from": "Forcetti", "to": "Thortower", "mode": "land", "via": [[568,476], [608,536]] },
+  { "from": "Thortower", "to": "Mountain of Fire", "mode": "land", "via": [[606,654], [602,738]] },
+  { "from": "Mountain of Fire", "to": "Burning Mountain Camp", "mode": "land", "via": [[656,804]] },
+  { "from": "Burning Mountain Camp", "to": "Coastal Cliff Road", "mode": "land", "via": [[718,844]] },
+  { "from": "Coastal Cliff Road", "to": "Greenflood", "mode": "land", "via": [[816,876], [898,834], [924,782]] },
   {
-    "from": "Osterland (Unnamed Seat of the Caans)",
-    "to": "Sevengates",
+    "from": "Grotto of the Griffin",
+    "to": "Plain of Jotunland",
     "mode": "land",
-    "via": [[1022,608], [906,650]]
+    "via": [[738,224], [822,204], [768,162]]
   },
-  { "from": "Lothurling Isles", "to": "Needam", "mode": "sea", "via": [[204,676], [344,846]] },
-  { "from": "Needam", "to": "Greenflood", "mode": "sea", "via": [[592,888], [692,868]] }
+  { "from": "Redhall", "to": "Greenflood", "mode": "land", "via": [[812,542], [732,604], [784,682], [862,716]] },
+  {
+    "from": "Plain of Jotunland",
+    "to": "Jotunhome (Vollerland)",
+    "directed": true,
+    "break": "Daughters of Angr rally out of hidden Jotunhome to Queen Idnn’s standard; Able never sets foot inside Vollerland itself."
+  },
+  {
+    "from": "Jotunhome (Vollerland)",
+    "to": "Utgard",
+    "directed": true,
+    "break": "Queen Idnn’s Skjaldmeyjar converge with Duke Marder’s column approaching Utgard across the frozen northern marches."
+  },
+  { "from": "High Pass", "to": "Redhall", "mode": "land", "via": [[860,344], [892,432]] },
+  {
+    "from": "Redhall",
+    "to": "Mountain of Fire",
+    "directed": true,
+    "break": "While Queen Idnn and Prince Svon withdraw toward cooler northern hills, Duke Marder joins King Arnthor’s southern campaign at Burning Mountain."
+  },
+  { "from": "Mountain of Fire", "to": "Greenflood", "mode": "land", "via": [[732,766], [834,750]] },
+  { "from": "Thortower", "to": "Osterland & Khazneh", "mode": "land", "via": [[846,568], [1054,526], [1166,488]] },
+  { "from": "Coastal Cliff Road", "to": "Sandhill", "mode": "land", "via": [[834,882]] },
+  { "from": "Sandhill", "to": "Greenflood", "mode": "land", "via": [[936,788]] }
 ]

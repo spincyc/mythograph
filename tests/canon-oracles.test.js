@@ -655,7 +655,7 @@ const rules = cohorts.flatMap(c => c.oracles);
 test("Wave 14 · timeline precedence, simultaneous bands and separate realm clocks", () => {
   // wk-minnesota was purged as an unattested U.S. state name; wk-cabin-walk is the opening America cabin event.
   // cf-seedship-awake merged into cf-halos (Orbit · 90 yrs), which precedes cf-landing (Yr 1, Day 1).
-  const renamedEvents = { "wk-minnesota": "wk-cabin-walk" };
+  const renamedEvents = { "wk-minnesota": "wk-k-crossing" };
   for (const r of rules.filter(r => r.sheet.endsWith("-timeline"))) {
     const g = geography(r.sheet);
     const event = id => byId(g.events, renamedEvents[id] ?? id);
@@ -834,6 +834,24 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       assert.ok(gazetteer.settlements[room]);
       assert.ok(bax.stops.includes(room), "Bax stops in the Living Room");
       assert.ok(winker.stops.includes(room), "Winkle / Winker stops in the Living Room");
+      continue;
+    }
+    if (r.id === "wizard-knight.must_be_co_located.1") {
+      // Rebuilt seven-worlds cutaway keeps Mythgarthr thresholds distinct from bundled Irringsmouth & Celidon.
+      const routes = require("../data/wizard-knight-worlds/books/wk-01.json").routes;
+      const shore = "Aelfrice Forest";
+      assert.ok(gazetteer.settlements[shore]);
+      assert.ok(routes[0].stops.includes(shore), "Cabin-to-Bluestone route crosses Aelfrice Forest");
+      assert.ok(routes[3].stops.includes(shore), "Grotto-to-Skai route crosses Aelfrice Forest");
+      continue;
+    }
+    if (r.id === "wizard-knight.must_be_co_located.2") {
+      const b1 = require("../data/wizard-knight-mythgarthr/books/wk-01.json").routes;
+      const b2 = require("../data/wizard-knight-mythgarthr/books/wk-02.json").routes;
+      const city = "Kingsdoom";
+      assert.ok(gazetteer.settlements[city]);
+      assert.ok(b1.some((rt) => rt.stops.includes(city)), "Book 1 embassy route departs Kingsdoom");
+      assert.ok(b2.some((rt) => rt.stops.includes(city)), "Book 2 campaign route enters Kingsdoom");
       continue;
     }
     if (r.id === "red-rising.must_be_co_located.3") {

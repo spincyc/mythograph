@@ -1,137 +1,190 @@
 {
   "title": "The Wizard",
+  "unit": "book",
   "sources": [
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 1–5, “I’m a Knight”–“Confidences”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 6–14, “Utgard!”–“Utgard and the Plain”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 33–35, “Under Thortower”–“Down”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 36–37, “The Fight Before the Gate”–“Five Fates and Three Wishes”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 38–39, “Dragon Soldiers”–“It Thirsts”",
-    "Gene Wolfe, The Wizard (Tor Books, 2004), Ch. 40, “The River Battle”"
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 3, “A Green Knight from Skai”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 36, “The Fight Before the Gate”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 4, “Toug’s Miracle”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 12, “By Combat”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 34, “My New Sword”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 39, “It Thirsts”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 40, “The River Battle”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 27, “Redhall”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 28, “Morcaine and More Magic”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 30, “Morcaine’s Summons”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 31, “A Snack with Lord Escan”"
   ],
   "routes": [
     {
-      "name": "Tests & Breach of Valfather’s Restraint",
-      "stops": [
-        "Valfather’s oath of restraint", "Toug, Ulfa, and Baki’s vow", "Thortower chains", "Redhall storm",
-        "Lothur’s 3 wishes", "Oath broken for love and blood"
+      "name": "Blood chain and Greenflood swap",
+      "major": true,
+      "tint": "#9c3543",
+      "time": "The Wizard · Ch. 3–40",
+      "note": "Follows Cloud’s sky gift, the three Volume 2 blood covenants, Uri’s stolen Sixth Fate blade, and King Arnthor’s fatal swap at Greenflood.",
+      "refs": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
       ],
-      "refs": [0, 1, 2, 3, 5],
-      "note": "Able endures welded chains and rejects Lothur’s wishes, cracks his Skai oath slightly at Redhall, and finally breaks it openly to heal eight friends.",
+      "stops": [
+        "Valfather’s Compact",
+        "2 · Toug → Baki",
+        "3 · Baki → Svon",
+        "Sixth Fate blade",
+        "4 · Art → Disiri"
+      ],
       "visits": [
         {
-          "id": "o2-re/valf",
-          "place": "Valfather’s oath of restraint",
-          "label": "Skai covenant",
-          "locator": "The Wizard, Ch. 5",
-          "note": "Returning from Skai, Able swears never to spend Overcyn power in Mythgarthr.",
-          "refs": [0]
+          "id": "ob2-bld/valfather",
+          "place": "Valfather’s Compact",
+          "label": "Restraint compact from Skai",
+          "locator": "The Wizard · Ch. 3, 36",
+          "note": "Valfather lends winged Cloud on condition Able restrain his Skai powers, a promise Able breaks to raise snow at Redhall’s besieged gate.",
+          "refs": [
+            0,
+            1
+          ]
         },
         {
-          "id": "o2-re/baki",
-          "place": "Toug, Ulfa, and Baki’s vow",
-          "label": "Seven-world ladder",
-          "locator": "The Wizard, Ch. 10",
-          "note": "Humans swear by Skai while Fire Aelf Baki swears by mortals.",
-          "refs": [1]
+          "id": "ob2-bld/toug-baki",
+          "place": "2 · Toug → Baki",
+          "label": "Toug revives wounded Baki",
+          "locator": "The Wizard · Ch. 4",
+          "note": "In Bymir’s dark barn, Toug cups his own human blood for dying Baki, reversing Sheerwall’s debt and binding her oath to him.",
+          "refs": [
+            2
+          ]
         },
         {
-          "id": "o2-re/chains",
-          "place": "Thortower chains",
-          "label": "Starvation test kept",
-          "locator": "The Wizard, Ch. 35",
-          "note": "Chained on Thortower’s twelfth level, Able refuses to snap iron and keeps his oath.",
-          "refs": [2]
+          "id": "ob2-bld/baki-svon",
+          "place": "3 · Baki → Svon",
+          "label": "Blood slipped into Svon’s cup",
+          "locator": "The Wizard · Ch. 12",
+          "note": "During Utgard’s winter siege, Baki drops Fire Aelf blood into Sir Svon’s wine to mend him before the dark hall melee.",
+          "refs": [
+            3
+          ]
         },
         {
-          "id": "o2-re/redhall",
-          "place": "Redhall storm",
-          "label": "First crack costs Cloud",
-          "locator": "The Wizard, Ch. 36",
-          "note": "Summoning summer cold for Idnn’s giantesses breaks restraint slightly and costs Cloud.",
-          "refs": [3]
+          "id": "ob2-bld/sixth-fate",
+          "place": "Sixth Fate blade",
+          "label": "Ice-Aelf sword traded for Eterne",
+          "locator": "The Wizard · Ch. 34, 39–40",
+          "note": "Uri steals the thirsting blade from seven chains; Arnthor trades Eterne back for it at Greenflood and dies slaying the Black Caan.",
+          "refs": [
+            4,
+            5,
+            6
+          ]
         },
         {
-          "id": "o2-re/lothur",
-          "place": "Lothur’s 3 wishes",
-          "label": "Temptation refused",
-          "locator": "The Wizard, Ch. 37",
-          "note": "Able refuses Lothur’s offers of food, five hundred men, and Cloud.",
-          "refs": [3]
-        },
-        {
-          "id": "o2-re/break",
-          "place": "Oath broken for love and blood",
-          "label": "Campfire healing",
-          "locator": "The Wizard, Ch. 40",
-          "note": "Able openly breaks restraint to heal eight companions and answers to the Valfather.",
-          "refs": [5]
+          "id": "ob2-bld/art-disiri",
+          "place": "4 · Art → Disiri",
+          "label": "Art feeds Disiri lasting flesh",
+          "locator": "The Wizard · Ch. 40",
+          "note": "After Greenflood’s victory, Art feeds Disiri his own blood until Setr’s helm reflects a living woman beside the stream.",
+          "refs": [
+            6
+          ]
         }
       ]
     },
     {
-      "name": "The Exchange of Swords & Sixth Fate",
-      "stops": [
-        "Sir Leort", "King Arnthor", "The Six Fates", "Seven-chained chest", "Uri’s stolen blade",
-        "Exchange and sixth fate", "River Battle"
+      "name": "Setr’s Old Helm visions",
+      "tint": "#3e5c8a",
+      "time": "The Wizard · Ch. 27–40",
+      "note": "Steps through every glamour stripped away by Setr’s iron helm across Redhall, Kingsdoom’s lists, and the Greenflood ford.",
+      "refs": [
+        7,
+        9,
+        10,
+        6
       ],
-      "refs": [1, 2, 3, 4, 5],
-      "note": "Leort returns Eterne, Arnthor cannot draw her, and swapping Eterne for Uri’s stolen Sixth-Fate blade seals victory at Greenflood.",
+      "stops": [
+        "Setr’s Old Helm",
+        "Uri & Baki · Coal",
+        "Org · Shadow → Vermin",
+        "Gylf · Dog → Gold",
+        "Valfather · bright shadow",
+        "Disiri · Mud → Bride",
+        "Berthold → Ben & Gerda"
+      ],
       "visits": [
         {
-          "id": "o2-ex/leort",
-          "place": "Sir Leort",
-          "label": "Returns Eterne at pass",
-          "locator": "The Wizard, Ch. 9",
-          "note": "Sir Leort draws Eterne before the phantoms and kneels to return her to Able.",
-          "refs": [1]
+          "id": "ob2-hlm/helm",
+          "place": "Setr’s Old Helm",
+          "label": "Borda brings Setr’s iron helm",
+          "locator": "The Wizard · Ch. 27, 40",
+          "note": "Received at Redhall and finally sunk into dawn-lit Greenflood, the battered iron helm strips illusions from spirits, beasts, and gods.",
+          "refs": [
+            7,
+            6
+          ]
         },
         {
-          "id": "o2-ex/arnthor",
-          "place": "King Arnthor",
-          "label": "Seizes Eterne",
-          "locator": "The Wizard, Ch. 33",
-          "note": "Arnthor confiscates Eterne upon arresting Able, yet cannot pull her from the scabbard.",
-          "refs": [2]
+          "id": "ob2-hlm/uri-baki",
+          "place": "Uri & Baki · Coal",
+          "label": "Fire Aelf exposed as coal",
+          "locator": "The Wizard · Ch. 28, 30",
+          "note": "Looking through the visor exposes glowing Uri and Baki as dark coals and offal shaped by Kulili’s craft.",
+          "refs": [
+            8,
+            9
+          ]
         },
         {
-          "id": "o2-ex/fates",
-          "place": "The Six Fates",
-          "label": "Prophecy of six sons",
-          "locator": "The Wizard, Ch. 37",
-          "note": "Five Tijanamirs have fallen; only the sixth fears the chained sword.",
-          "refs": [3]
+          "id": "ob2-hlm/org",
+          "place": "Org · Shadow → Vermin",
+          "label": "Cellar ogre seen as vermin",
+          "locator": "The Wizard · Ch. 30–31",
+          "note": "Beneath the helm’s gaze, unseen cellar servant Org shifts into a swarming predator that sends King Arnthor fleeing upstairs.",
+          "refs": [
+            9,
+            10
+          ]
         },
         {
-          "id": "o2-ex/chest",
-          "place": "Seven-chained chest",
-          "label": "Locked blade",
-          "locator": "The Wizard, Ch. 34",
-          "note": "Old Caan seals the thirsting blade beneath seven iron chains.",
-          "refs": [2]
+          "id": "ob2-hlm/gylf",
+          "place": "Gylf · Dog → Gold",
+          "label": "Shaggy dog revealed in gold",
+          "locator": "The Wizard · Ch. 31",
+          "note": "Where mortals see a gaunt black hound, the iron helm shows Skai’s golden hunter walking at Able’s heel.",
+          "refs": [
+            10
+          ]
         },
         {
-          "id": "o2-ex/uri",
-          "place": "Uri’s stolen blade",
-          "label": "Stolen in Thortower",
-          "locator": "The Wizard, Ch. 34",
-          "note": "Uri breaks the chest and hands the blood-hungry sword to imprisoned Able.",
-          "refs": [2]
+          "id": "ob2-hlm/valfather",
+          "place": "Valfather · bright shadow",
+          "label": "Valfather’s bright shadow",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Above Greenflood’s battlefield, the helm reduces even Skai’s high sovereign to a bright shadow cast down from higher realms.",
+          "refs": [
+            6
+          ]
         },
         {
-          "id": "o2-ex/swap",
-          "place": "Exchange and sixth fate",
-          "label": "Kings trade blades",
-          "locator": "The Wizard, Ch. 39",
-          "note": "Arnthor returns Eterne and takes the Sixth-Fate blade to slay the Black Caan.",
-          "refs": [4]
+          "id": "ob2-hlm/disiri",
+          "place": "Disiri · Mud → Bride",
+          "label": "Mud spirit turned living bride",
+          "locator": "The Wizard · Ch. 40",
+          "note": "First revealed as mossy river clay, Disiri stands reflected as a true mortal bride once she drinks Art’s blood.",
+          "refs": [
+            6
+          ]
         },
         {
-          "id": "o2-ex/battle",
-          "place": "River Battle",
-          "label": "Victory on Greenflood",
-          "locator": "The Wizard, Ch. 40",
-          "note": "Wielding Eterne, Able leads Celidon’s coalition and summoned Aelf to victory.",
-          "refs": [5]
+          "id": "ob2-hlm/ben",
+          "place": "Berthold → Ben & Gerda",
+          "label": "Berthold glimpsed as Ben",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Seeing rejuvenated Bold Berthold beside young Gerda as Ben by a campfire triggers the opening sentence of Volume 1.",
+          "refs": [
+            6
+          ]
         }
       ]
     }

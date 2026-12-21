@@ -1,111 +1,188 @@
 {
   "title": "The Knight",
+  "unit": "book",
   "sources": [
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 1–3, “Dear Ben”–“Spiny Orange”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 4–9, “Sir Ravd”–“A Wizard Knight”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 22–27, “Garsecg”–“Kulili”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 28–31, “Three Years”–“Back to Sea”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 32–42, “The Marshal’s Tower”–“I Am a Hero”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 49–58, “The Sons of the Angrborn”–“Back to the Ashes”",
-    "Gene Wolfe, The Knight (Tor Books, 2004), Chs. 68–69, “In the Grotto of the Griffin”–“Grengarm”"
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 1, “Dear Ben”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 2, “The Ruined Town”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 51, “Archery”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 4, “Sir Ravd”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 14, “The Broken Sword”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 16, “The Western Trader”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 20, “Sword Breaker”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 69, “Grengarm”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 68, “In the Grotto of the Griffin”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 7, “Disiri”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 9, “A Wizard Knight”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 27, “Kulili”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 33, “Drink Drink”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 34, “Being a Knight”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 43, “The War Way”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 57, “Garvaon’s Boon”"
   ],
   "routes": [
     {
-      "name": "Forging & Quest for Eterne",
-      "stops": ["Zio of Skai", "King Weland", "Sir Skoll and wyrm", "Disiri’s accolade and vow", "Sir Able draws her"],
-      "refs": [1, 6],
-      "note": "From celestial steel cast out of Skai and hammered by Weland to Disiri’s vow and Able drawing Eterne from Grengarm’s well.",
+      "name": "Weapons and relics of The Knight",
+      "major": true,
+      "tint": "#9e7226",
+      "time": "The Knight · Ch. 1–69",
+      "note": "Follows Able’s cut bow, Parka’s fate-thread bowstring, Ravd’s broken sword, Mori’s steel mace, and the drawing of Eterne from the Griffin’s well.",
+      "refs": [
+        0,
+        3,
+        5,
+        2,
+        8,
+        7
+      ],
+      "stops": [
+        "Spiny-Orange Bow",
+        "Parka’s Bowstring",
+        "Battlemaid",
+        "Sword Breaker",
+        "Eterne"
+      ],
       "visits": [
         {
-          "id": "o1-et/zio",
-          "place": "Zio of Skai",
-          "label": "Steel from Skai",
-          "locator": "The Knight, Chs. 9 & 44",
-          "note": "Zio casts white-hot steel and the first tongs down to Mythgarthr.",
-          "refs": [1]
+          "id": "ob1-rel/bow",
+          "place": "Spiny-Orange Bow",
+          "label": "Spiny-orange bow and three seeds",
+          "locator": "The Knight · Ch. 1–2",
+          "note": "Parka turns the boy’s cut stave into an unstrung bow and hands him three seeds that carry his fate across Mythgarthr.",
+          "refs": [
+            0,
+            1
+          ]
         },
         {
-          "id": "o1-et/weland",
-          "place": "King Weland",
-          "label": "Seventh blade forged",
-          "locator": "The Knight, Ch. 9",
-          "note": "Six blades shatter before Weland completes indestructible Eterne.",
-          "refs": [1]
+          "id": "ob1-rel/bowstring",
+          "place": "Parka’s Bowstring",
+          "label": "Parka’s whispering cord",
+          "locator": "The Knight · Ch. 1, 51",
+          "note": "Wound from Parka’s loom in Aelfrice, the cord splits a target boulder and brings down a mountain cliff before Beel’s embassy.",
+          "refs": [
+            0,
+            2
+          ]
         },
         {
-          "id": "o1-et/skoll",
-          "place": "Sir Skoll and wyrm",
-          "label": "Lost beneath the well",
-          "locator": "The Knight, Ch. 68",
-          "note": "Grengarm slays Sir Skoll and hoards Eterne under the Grotto of the Griffin.",
-          "refs": [6]
+          "id": "ob1-rel/battlemaid",
+          "place": "Battlemaid",
+          "label": "Ravd’s stamped blade",
+          "locator": "The Knight · Ch. 4, 14",
+          "note": "Sir Ravd’s sword breaks in the outlaw raid; Able recovers the hilt from Jer’s cave before turning south toward the sea.",
+          "refs": [
+            3,
+            4
+          ]
         },
         {
-          "id": "o1-et/disiri",
-          "place": "Disiri’s accolade and vow",
-          "label": "Refuses lesser steel",
-          "locator": "The Knight, Ch. 9",
-          "note": "Knighted by Disiri, Able pledges to wield no sword lesser than Eterne.",
-          "refs": [1]
+          "id": "ob1-rel/swordbreaker",
+          "place": "Sword Breaker",
+          "label": "Mori’s steel mace",
+          "locator": "The Knight · Ch. 16, 20, 69",
+          "note": "Bought in Irringsmouth and kept oiled in cedar aboard Western Trader, the mace shatters a mutinous captain’s blade and passes to Toug.",
+          "refs": [
+            5,
+            6,
+            7
+          ]
         },
         {
-          "id": "o1-et/able",
-          "place": "Sir Able draws her",
-          "label": "Wins Eterne",
-          "locator": "The Knight, Chs. 68–69",
-          "note": "Able retrieves Eterne from the Aelfrice well and slays Grengarm in midair.",
-          "refs": [6]
+          "id": "ob1-rel/eterne",
+          "place": "Eterne",
+          "label": "Eterne drawn from cold water",
+          "locator": "The Knight · Ch. 68–69",
+          "note": "Diving beneath the Grotto of the Griffin yields golden armor and the mother of swords just before Grengarm strikes aloft.",
+          "refs": [
+            8,
+            7
+          ]
         }
       ]
     },
     {
-      "name": "Oaths of Aelfrice & Sheerwall",
-      "stops": [
-        "Parka’s cord and Thiazi’s boons", "Garsecg’s Kulili oath", "Marder’s fealty and pass",
-        "Garvaon’s archery boon", "Sir Able of the High Heart"
+      "name": "Oaths and first blood of The Knight",
+      "tint": "#2e6b6b",
+      "time": "The Knight · Ch. 7–69",
+      "note": "Traces the sworn promises binding Able to Disiri, Kulili, Fire Aelf Baki, Duke Marder, Sir Garvaon, and Valkyrie Alvit.",
+      "refs": [
+        10,
+        11,
+        12,
+        13,
+        15,
+        7
       ],
-      "refs": [0, 2, 3, 4, 5],
-      "note": "Before ascending to Skai, Able accumulates binding promises to Parka, Garsecg, Duke Marder, and Sir Garvaon.",
+      "stops": [
+        "Disiri’s Accolade",
+        "Sea Aelf Vow",
+        "1 · Baki → Able",
+        "Marder’s pass oath",
+        "Garvaon’s Boon",
+        "Alvit’s battle oath"
+      ],
       "visits": [
         {
-          "id": "o1-oa/parka",
-          "place": "Parka’s cord and Thiazi’s boons",
-          "label": "Parka’s fate-cord",
-          "locator": "The Knight, Ch. 1",
-          "note": "Parka bites off a bowstring in the sea cave that will later strangle Setr.",
-          "refs": [0]
+          "id": "ob1-oath/disiri",
+          "place": "Disiri’s Accolade",
+          "label": "Moss-Aelf accolade",
+          "locator": "The Knight · Ch. 7–9",
+          "note": "Moss-Aelf Queen Disiri restores Able’s held-back years, dubs him knight in Aelfrice, and claims young Toug out of mortal seasons.",
+          "refs": [
+            9,
+            10
+          ]
         },
         {
-          "id": "o1-oa/kulili",
-          "place": "Garsecg’s Kulili oath",
-          "label": "Word given on the stair",
-          "locator": "The Knight, Chs. 23 & 30",
-          "note": "Able swears to face Kulili; Setr spares Pouk in Muspel to preserve that oath.",
-          "refs": [2, 3]
+          "id": "ob1-oath/kulili",
+          "place": "Sea Aelf Vow",
+          "label": "Root truce in the abyss",
+          "locator": "The Knight · Ch. 27",
+          "note": "Floating under Glas’s freezing pool, Able bargains with coiled Kulili and learns how the Aelf were shaped after humans above.",
+          "refs": [
+            11
+          ]
         },
         {
-          "id": "o1-oa/marder",
-          "place": "Marder’s fealty and pass",
-          "label": "Pass-holding oath",
-          "locator": "The Knight, Chs. 34 & 43",
-          "note": "Provisional fealty binds Able to hold a northern pass until ice closes Forcetti.",
-          "refs": [4]
+          "id": "ob1-oath/baki-blood",
+          "place": "1 · Baki → Able",
+          "label": "Midnight blood at Sheerwall",
+          "locator": "The Knight · Ch. 33",
+          "note": "Broken in Sheerwall’s Marshal’s Tower, Able drinks Fire Aelf Baki’s burning blood and heals overnight, opening the four-part blood chain.",
+          "refs": [
+            12
+          ]
         },
         {
-          "id": "o1-oa/garvaon",
-          "place": "Garvaon’s archery boon",
-          "label": "Courtship bar",
-          "locator": "The Knight, Ch. 57",
-          "note": "Garvaon’s boon bars Able from wooing Idnn until she rejects Garvaon.",
-          "refs": [5]
+          "id": "ob1-oath/marder",
+          "place": "Marder’s pass oath",
+          "label": "Holding the pass until ice",
+          "locator": "The Knight · Ch. 34, 43",
+          "note": "Swearing fealty to Duke Marder commits the green knight to guard Celidon’s northern mountain pass until harbor ice forms.",
+          "refs": [
+            13,
+            14
+          ]
         },
         {
-          "id": "o1-oa/able",
-          "place": "Sir Able of the High Heart",
-          "label": "Bound knight",
-          "locator": "The Knight, Ch. 69",
-          "note": "Bearing every pledge intact, Able rides inverted with Alvit to Skai.",
-          "refs": [5]
+          "id": "ob1-oath/garvaon",
+          "place": "Garvaon’s Boon",
+          "label": "Boon barring courtship",
+          "locator": "The Knight · Ch. 57",
+          "note": "Spending an owed boon beside Pouk’s pass ashes, widower Garvaon forbids Able from courting bride-tribute Lady Idnn.",
+          "refs": [
+            15
+          ]
+        },
+        {
+          "id": "ob1-oath/alvit",
+          "place": "Alvit’s battle oath",
+          "label": "Alvit catches falling Able",
+          "locator": "The Knight · Ch. 69",
+          "note": "Tumbling inverted from dying Grengarm’s back, Able falls straight into Valkyrie Alvit’s saddle and rides upward into Skai.",
+          "refs": [
+            7
+          ]
         }
       ]
     }

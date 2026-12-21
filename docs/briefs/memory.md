@@ -184,51 +184,52 @@ All blog summaries, storefront excerpts, snippet-locked Google Books links, and 
 
 ### The picture
 
-*The Wizard Knight* is two volumes — *The Knight* (69 chapters) and *The Wizard* (40 chapters) — cast as a long letter written by a boy from America named Able to his older brother Ben back at their cabin in an unnamed rural American downland. The hero sheet `wizard-knight-worlds` shows the seven stacked realms as one organic vertical landscape: frozen Niflheim and the Threshold of the Most Low God at the base, volcanic Muspel and Setr’s Fire-Cavern above, Aelfrice’s Moss-Wood Glade, Well of Eterne, Weland’s Forge, and submerged Tower of Glas beneath Mythgarthr’s horizon (with America’s cabin and downs on the left threshold and Dream’s pale mist on the right), rising through Skai (Valfather’s Castle, Skai Marches) and Kleos (Court of Michael, Parka’s Presence) to Elysion’s quiet luminous crown.
+*The Wizard Knight* spans two volumes — *The Knight* (Epigraph, Glossary, 69 chapters) and *The Wizard* (Epigraph, Glossary, 40 chapters) — framed as a retrospective letter written from slow-time Aelfrice by Arthur Ormsby (“Able”) to his older brother Ben. All five sheets are rebuilt ground-up under the 113-unit cold-room protocol (`research/plans/cold-room/books/wizard-knight.md`) directly from the Tor Essentials omnibus edition (2020; orig. 2004, ISBN 978-1-250-23744-6) with pure Track B chapter citations and zero legacy reads.
 
 ### Composition
 
-Five coordinated sheets carry the two volumes without repeating one another:
+Five coordinated cold-room sheets carry all 113 units without duplicating one another:
 
-- **`wizard-knight-worlds` (`cutaway`).** Full-canvas vertical cross-section of the seven realms (`Elysion`, `Kleos`, `Skai`, `Mythgarthr`, `Aelfrice`, `Muspel`, `Niflheim`) with America and Dream on the middle plane, continuous vertical shafts (Well of Eterne, Thortower Deep Stairs, Magma Chimney), and explicit uncalibrated-rate notes beside Skai, Aelfrice, Muspel, and Niflheim.
-- **`wizard-knight-mythgarthr` (`map`).** Western-facing Mythgarthr mainland (`Irringsmouth`, `Celidon`, `Jotunland`, `Mountains of the North`, `Mountains of the Sun`, `Osterland` east, `Kingsdoom`, `Thortower`, `Greenflood`, and coastal `Mountain of Fire (Burning Mountain)`) plus offshore western islands (`Bluestone Island`, `Lothurling Isles`, `Isle of Glas`, `Needam`), breaking Able’s and Escan’s Thortower descent before reopening at Kingsdoom.
-- **`wizard-knight-genealogy` (`family tree`, retiring `wizard-knight-cosmology` via alias).** Five clean generations of 50 pure people (50/50 epithets, 7 houses, 12 unions, 25 edges, 0 orphans, 0 hidden edges, 0 crossings), highlighting the changeling switch (Able/Art, Ben Ormsby, Bold Berthold, Mag/Lady Lynnet), Setr/Garsecg, Grengarm/Smiler, and Overcyns/Aelf/Angrborn lineages.
-- **`wizard-knight-timeline` (`timeline`).** Dual-clock `timeline:warp` chart balancing Axis A (Other Worlds: Skai & Kleos, America & Dream, and Lower Worlds) against Axis B (Mythgarthr) with five calibrated time-dilation funnels (`Aelfrice · weeks ≈ 3 yrs`, `Muspel · days = +1 yr`, `Skai · ~20 yrs = days`, `Niflheim · ½ day = 6 mos`, `Aelfrice letter · seasons pass`) plus Mimir’s Spring Loop and the open Letter to Ben (`wk-letter`).
-- **`wizard-knight-oaths` (`board`).** Analytical board tracing **Oaths, Fealty & the Provenance of Eterne** across two aligned bands: the seven-world provenance of Eterne and the Six Fates sword swap above, and Sir Able’s competing vows (Disiri, Garsecg, Parka, Valfather’s oath of restraint, Marder, Garvaon, Idnn) below.
+- **`wizard-knight-worlds` (`cutaway`).** Full-canvas vertical cross-section of all seven stacked realms (`1 · ELYSION` through `7 · NIFLHEIM`) with Mythgarthr’s coastal threshold, Parka’s Cave, Bluestone Ruin, Tower of Glas, Kulili’s Abyss, Thortower Level 12, Round Tower, Mountain of Fire Rim, Sulfurous Crevice, Muspel Fire Floor, and Niflheim Ice Throne, connected by vertical threads (`kind: "thread"`) and stairs (`kind: "stair"`) across 8 routes (`60` visits) and 44 passages without inventing numerical clock multipliers.
+- **`wizard-knight-mythgarthr` (`map`).** Western-facing Mythgarthr mainland (`allEstimated: true`) fixing all four textual bearings: `Irringsmouth` north of `Forcetti` and `Sheerwall`, collocated `Kingsdoom` and `Thortower` (`within: { Thortower: "Kingsdoom" }`), east-to-west `Greenflood`, and `Grotto of the Griffin` north of `Griffinsford`, flanked by `Bluestone Island`, `Isle of Glas`, `Jotunhome (Vollerland)`, and `Osterland & Khazneh` across 10 routes (`99` visits) and 53 passages including the directed `Thortower -> Kingsdoom` Niflheim time-skip break.
+- **`wizard-knight-genealogy` (`family tree`, keeping `wizard-knight-cosmology` retired via alias).** Fifty-six named figures across seven worlds (`100%` epithets, `11` unions, `40` edges, `0` crossings, `0` zoom-1 orphans, `0` hidden edges, `0` prop cards), placing Morcaine, Arnthor, and Setr on one generation under King Uthor and the Muspel dragon mother, separating contested pairs (`old_man_toug`/`toug`, `lost_able`/`able_art`, `bold_berthold`/`ben`, `mag`/`lynnet`, `leifr`/`lis`, `gerda`/`heimir`/`hela`, `ulfa`/`pouk`), and providing 5 live dynamic presets across 6 companion tours (`46` visits).
+- **`wizard-knight-timeline` (`timeline:chronicle`).** Four world-speed tracks (`Skai & Kleos`, `Mythgarthr`, `Aelfrice, Muspel & Niflheim`, `Earth & letter frame`) across 5 piecewise segments with 4 `//` dilation breaks, `61` events covering all `113/113` primary units, `7` spans, `12` links (including Mimir’s self-summoning `retrograde` loop and Greenflood’s `time-loop` back to the opening salutation), immutable `wk-letter`, `15` dynamic actors separating `old-toug` from `toug`, `2` projections (`calendar-worlds`, `reading`), `5` presets, and `10` routes (`148` unique visits, `0` duplicate notes).
+- **`wizard-knight-oaths` (`board`).** Analytical v2 board tracing **Blades, Oaths & Setr’s Helm** across four bands (`102` marks, `77` clickable claims, `68` Track B sources, `4` routes): eight relic custody chains (Eterne, Sixth Fate blade, Sword Breaker, Spiny-Orange Bow, Parka’s Bowstring, Battlemaid, Cloud, Setr’s Old Helm), eight binding oaths beside the four-stage blood chain (`Baki -> Able -> Toug -> Baki -> Svon -> Art -> Disiri`), six Setr’s Old Helm true-sight visions, and four competing readings/seams with 3 live hypotheses (`surface-knight`, `dead-drakoritter`, `changeling-ben`), 4 lenses, and 4 presets.
 
 ### What must be on it
 
-- Seven stacked realms (Elysion, Kleos, Skai, Mythgarthr, Aelfrice, Muspel, Niflheim), with America (Cabin & Downs) and Dream flanking Mythgarthr on the middle plane and zero invented architecture or unattested U.S. state names.
-- Both brothers (Ben Ormsby in America and Bold Berthold in Mythgarthr), the changeling switch (Original Able vs. Sir Able / Art), Mag’s return inside Lady Lynnet, and Prince Smiler’s allegiance.
-- Separate cards and places for Old Man Toug of Glennidam vs. Sir Toug, Setr/Garsecg’s single-dragon identity, and unified coastal `Mountain of Fire (Burning Mountain)` (`The Knight` Ch. 29–31 and `The Wizard` Ch. 36–37).
-- Thortower’s Ch. 35 deep descent down through Aelfrice and Muspel to Niflheim’s Threshold of the Most Low God, Ch. 7 `wk-disiri-gift` before Ch. 9 `wk-eterne-pledge`, Ch. 68 `wk-well-eterne` before Ch. 69 `wk-grengarm`, and separate Book 1 sea returns (*Western Trader* Ch. 28 and Muspel return Ch. 31 before Sheerwall).
+- Seven stacked realms (`Elysion`, `Kleos`, `Skai`, `Mythgarthr`, `Aelfrice`, `Muspel`, `Niflheim`) with zero invented U.S. state names (`Minnesota`) and zero fixed numerical time-conversion tables.
+- Both brothers (Ben in America and Bold Berthold in Mythgarthr), the changeling knot (Lost Able vs. Art / Able), Mag’s return inside Lady Lynnet, Escan’s Aelfrice double, and Prince Smiler’s Dragon Soldiers alliance.
+- Strict separation of Old Man Toug (`old-toug`, Glennidam) vs. Sir Toug (`toug`, Grotto & Griffin), unified coastal Mountain of Fire, and Thortower Level 12’s Ch. 35 descent through Aelfrice and Muspel to Niflheim’s Most Low God reopening at sacked high-summer Kingsdoom before Burning Mountain.
+- Pure Track B Tor Essentials omnibus (2020; orig. 2004) primary-text citations covering all 113 units across the 5-sheet suite, with zero web URLs, zero pirated PDFs, and zero legacy data reads.
 
 ### Words
 
-- `wizard-knight-worlds`: “The Seven Worlds”, subtitle “The Wizard Knight — Gene Wolfe”, ledger note stating that time slows going down across realms without a fixed conversion table.
-- `wizard-knight-mythgarthr`: “Mythgarthr”, regional label “OSTERLAND” across the east, coastal `Mountain of Fire (Burning Mountain)` at the southern gulf.
-- `wizard-knight-genealogy`: “Bloodlines, Switches & Masks”, keeping Ben’s unconfirmed letter, the changeling switch, and Smiler’s parentage plain.
-- `wizard-knight-timeline`: “The Wizard Knight · Timeline”, labeling the Niflheim descent and keeping the Letter to Ben open without a U-turn arrow.
-- `wizard-knight-oaths`: “Oaths, Fealty & the Provenance of Eterne”, tracing the sword exchange and Valfather’s oath of restraint.
+- `wizard-knight-worlds`: “The Seven Worlds & Vertical Thresholds”, subtitle “The Wizard Knight — Gene Wolfe”, explicit note that time slows going down without a fixed conversion table.
+- `wizard-knight-mythgarthr`: “Mythgarthr”, regional labels `CELIDON`, `JOTUNLAND`, `OSTERLAND`, collocated `Kingsdoom` and `Thortower`, coastal `Mountain of Fire`.
+- `wizard-knight-genealogy`: “Bloodlines, Switches, Forms & Oaths”, keeping Ben’s unconfirmed letter, the changeling knot, and Smiler’s parentage plain.
+- `wizard-knight-timeline`: “Seven-World Time & Able’s Letter”, preserving `wk-letter` and separating `Old Man Toug` from `Sir Toug`.
+- `wizard-knight-oaths`: “Blades, Oaths & Setr’s Helm”, tracing eight relics, eight oaths, four blood covenants, six helm visions, and three competing readings.
 
 ### Sources
 
 | Source | Use it for |
 | --- | --- |
-| Gene Wolfe, *The Knight* (Tor Books, 2004), Ch. 1–69 | Pure Track B primary-text citations for Book 1 plot, realms, lineages, oaths, and voyage sequence |
-| Gene Wolfe, *The Wizard* (Tor Books, 2004), Ch. 1–40 | Pure Track B primary-text citations for Book 2 return, Skai embassy, Thortower descent to Niflheim, Mountain of Fire rally, Greenflood Battle, and Smiler |
+| Gene Wolfe, *The Knight* (Tor Essentials omnibus, 2020; orig. 2004, ISBN 978-1-250-23744-6), Epigraph, Glossary, Ch. 1–69 | Pure Track B primary-text citations across all 71 Volume 1 units |
+| Gene Wolfe, *The Wizard* (Tor Essentials omnibus, 2020; orig. 2004, ISBN 978-1-250-23744-6), Epigraph, Glossary, Ch. 1–40 | Pure Track B primary-text citations across all 42 Volume 2 units |
+| `research/plans/cold-room/books/wizard-knight.md` | 113-unit cold-room execution plan and verification audit |
 
 ### Traps
 
-- Never invent a U.S. state name (such as Minnesota) for Able’s cabin, numerical time-dilation multipliers, or Greco-Gothic architecture on the seven-world cutaway.
+- Never invent a U.S. state name (such as Minnesota) for Able’s cabin, numerical time-dilation multipliers, or unattested architecture on the seven-world cutaway.
 - Never collapse Old Man Toug into young Sir Toug, split Mountain of Fire into a separate offshore island from Burning Mountain, or deny the Ch. 35 descent reaches Niflheim.
-- Never confirm delivery of the Letter to Ben, and never ship a tangled >100-node genealogy with zoom-1 orphans or hidden edges.
+- Never confirm delivery of the Letter to Ben, and never ship a tangled genealogy with zoom-1 orphans, hidden edges, or prop cards.
 - Never cite pirated PDFs, personal blog commentaries, storefronts, or bare Google Books catalog URLs.
 
 ### Done when
 
-- All five sheets (`wizard-knight-worlds`, `wizard-knight-mythgarthr`, `wizard-knight-genealogy`, `wizard-knight-timeline`, `wizard-knight-oaths`) render cleanly in parchment and ink with zero `review.js` findings, zero card piercings, zero genealogy orphans or crossings, and zero scale-break label collisions.
-- `wizard-knight-cosmology` is retired via `data/collection.json` alias to `wizard-knight-genealogy`.
+- All five sheets (`wizard-knight-worlds`, `wizard-knight-mythgarthr`, `wizard-knight-genealogy`, `wizard-knight-timeline`, `wizard-knight-oaths`) regenerate byte-identically from modular `tools/generators/wizard-knight.js` with zero legacy reads and clear `review.js` (`0` MUST FIX, `0` LOOK AT) and `depth.js` (`1.000`, `0` weak).
+- `wizard-knight-cosmology` stays retired via `data/collection.json` alias to `wizard-knight-genealogy`.
 - `node tools/cite-check.js --group wizard-knight`, `node tools/lint-canon.js`, `node tools/depth.js --check`, and `tests/wizard-knight.test.js` all pass with zero errors.
 
 ---

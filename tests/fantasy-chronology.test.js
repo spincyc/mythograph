@@ -83,8 +83,8 @@ test("Independent witnesses and framing devices keep their own dates", () => {
   assert.match(event(sa, "sa-golgotterath").date, /4132/);
   assert.ok(event("babel", "bab-adam-nebos-trial").t < event("babel", "bab-pelphia-secret").t);
   assert.equal(books("babel")[3].routes[0].stops[0], event("babel", "bab-adam-nebos-trial").name);
-  assert.match(event("wizard-knight", "wk-western-trader").date, /Three years/);
-  assert.match(event("wizard-knight", "wk-cloud-utgard").date, /Days/);
+  assert.match(event("wizard-knight", "wk-k-three-years").name, /Three years/i);
+  assert.match(event("wizard-knight", "wk-w-able-returns").note, /two Mythgarthr months/i);
   assert.match(event("gormenghast", "gh-flay-swelter").date, /Four nights/);
   assert.match(event("gormenghast", "gh-fuchsia").note, /slips/);
 });
