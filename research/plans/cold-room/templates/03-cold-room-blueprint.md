@@ -23,21 +23,24 @@ For each proposed sheet, fill out this contract table. **Every sheet must answer
 | --- | --- | --- | --- | --- |
 
 ### Form-Specific Design Rules (Derived from Stage 2, Never from Legacy)
-- **Geographic Map (`land` / `elevation` / `stars`):**
+- **Geographic Map & Cutaway (`land` / `elevation` / `stars`):**
+  - **Single-Character Continuous Route Law:** Lead every volume with `routes[0]` tracing the protagonist's **complete unbroken arc** across the sheet, followed by individual solo routes for each major companion or antagonist whose path diverges. Never shatter a protagonist into partial chapter-chunk sub-routes (`"Act I"`, `"Part II"`, `"Early travels"`), and never bundle unrelated travelers into grab-bag multi-character routes. Model unexplained reappearances strictly as `break` passages.
   - Every settlement pin is visited by at least one route; reference-only landmarks belong in `places.details`.
-  - Every recurring traveler/group route traces **all** verified multi-chapter stops (not a truncated mid-book slice) and models unexplained reappearances strictly as `break` passages.
   - Fictional sites, sea-battle grounds, and off-map approaches sit explicitly in `estimates`.
+  - **Illuminated-Folio Cutaway Standard (`elevation`):** Match `beowulf` / `yggdrasil` / `xibalba` craft (`horizon: 958` off-canvas groundline, full-bleed painted sky & carved subterranean geology, dark-ground chiaroscuro, `shade()`/`hatch` facets, 5–6 cohesive pigment families, and `smooth()`/`ribbon()` sculpted creatures and foliage). Explicitly forbid flat horizontal `strata` bars, lollipop circle-on-stick trees, sawtooth zigzag icicles, toy triangular castles, and copy-pasted geometric stick creatures.
   - Use Natural Earth vectors (for real-world settings) ONLY as raw base coastlines; author every place, passage, route, visit, and citation freshly from Stage 2.
 - **Lineage / Cast / Mask Network (`genealogy`):**
   - Build the cast roster from Matrix 2 (real recurring characters + verified disguises/roles), NOT from abstract meta-concepts (`reader`, `book`, `loot`).
   - Use `forms` and `capsules` for one person's roles/aliases rather than bloating the canvas with 5–10 extra meta-cards when real characters are missing!
   - Separate `canonical`, `inferred`, `disputed`, and `false-belief` edges cleanly; guarantee `0` card piercings and `0` crossings at 1x zoom.
+  - **Connected Zoom-1 Geometry:** Keep every band/quadrant visibly connected at resting 1x zoom (never hide core cross-band narrative ties behind `minZoom > 1`), vary band layout to fit the book's actual structure instead of repeating a cookie-cutter `2×2` rectangular box grid across works, apply `solid`/`size` hierarchy to anchor figures, and add top-margin `vignettes` where emblem art clarifies realms or houses.
 - **Chronology (`timeline:cycle` / `warp` / `braid` / `chronicle` / `clock`):**
   - Derive event sequence directly from Matrix 1 (Triple Sequence), covering **all four phases** plus framing interruptions and retrospective corrections.
-  - Every route visit carries fresh, route-perspective prose (`0%` duplicate notes against `events[].note`).
+  - Lead with `routes[0]` as a complete narrative/chronological tour plus individual single-character lifelines (no grab-bag unrelated character bundles); every route visit carries fresh, route-perspective prose (`0%` duplicate notes against `events[].note`).
   - Never close an open/unnarrated time loop (`closedLoop: false`, `closed: false`).
 - **World-Native Analytical Board (`diagram:board` v2) — When Justified:**
   - Justified whenever the Stage 2 Cross-Index reveals a rich cross-chapter **epistemic / unreliable-confession / clue-custody / ship-and-ledger** structure that neither a map, family tree, nor timeline can show side-by-side (e.g., juxtaposing narrator surface claims vs. contradicting chapter clues, ship capture/renaming custody chains, and interactive contested-hypothesis toggles!).
+  - **Anti-Box-Slide Standard:** Never default to generic stacked horizontal bands of rectangular cards and straight arrows. Anchor the plate in a world-native iconic motif using `shape` marks or `tools/kit/board.js` helpers (`correspondenceComb`, `nestedFrames`, `foldingInset`), and author `3–5` curated `books[].routes` step-through tours (never `routes: []`).
   - Every mark is clickable, carries an exact primary chapter+page locator, and links cleanly across sibling sheets (`#sheet?event=...`, `#sheet?node=...`, `#sheet?visit=...`).
 
 ---
@@ -72,5 +75,6 @@ Check these Mythograph engine and gate constraints upfront to avoid avoidable co
   - Zero `Link through timeline label` vertical riser collisions; check all presets (including reading-order projection) for crossing leader elbows.
   - Zero exterior perimeter detours, card piercings, or cartouche-on-roof collisions.
 - **Cross-sheet deep links:** Every `#sheet?event=...`, `#sheet?node=...`, `#sheet?item=...`, or `#sheet?visit=...` link must pass `node tools/lint-canon.js` with `0 errors`.
+- **Side-by-side PNG benchmark gate:** Render and inspect every finished plate next to the strongest sibling model sheet of its form (`beowulf`/`yggdrasil`/`xibalba` for cutaways, `treasure-island`/`solar-blue-green` for maps, `dune-genealogy` for trees, `examples/board/` for boards). Reject and redraw any clipart elevation, generic box-slide board, zoom-1 severed genealogy quadrant, or fragmented protagonist route before proceeding to Stage 5.
 - **Interactive reader screenshots:** Capture Canvas2D land maps via `tools/world.py` (`ChromiumCDP`) rather than `--virtual-time-budget` so async Canvas2D plate rendering settles before screenshotting.
 - **Public-repo hygiene:** Keep all public files (`research/plans/cold-room/`, `docs/`, `data/`, `tools/`) free of private corpus repo names and local paths (use `$CORPUS_DIR` in docs).

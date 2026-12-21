@@ -34,9 +34,23 @@ Compare the cold-room output against the pre-rewrite baseline (`HEAD` before rew
 | **3. Cross-Chapter Index Payoff** | | Callbacks, disguises, vessel renamings, object custody, narrator contradictions linked across chapters | |
 | **4. Clean-Slate Independence (Zero Anchoring)** | | Built strictly from Stage 1–3; legacy defects & stale scaffolding discarded rather than patched | |
 | **5. Epistemic Rigor (4-Tier Separation)** | | `canonical` / `inferred` / `disputed` / `false-belief` cleanly separated; narrator spin never stated as fact | |
-| **6. Visual Craft & 5-Second Clarity (Real PNG QA)** | | Cover-the-title, layout balance, zero overlaps/crossings/card piercings, legible desktop & mobile reader | |
+| **6. Visual Craft & 5-Second Clarity (Benchmark PNG QA)** | | Side-by-side PNG craft against form benchmarks (`beowulf`/`yggdrasil`/`xibalba`, `treasure-island`, `dune-genealogy`, `examples/board/`); world-native board silhouette; connected zoom-1 tree bands; desktop & mobile legibility | |
 | **7. Mechanical Gates & Test Integrity** | | `check.js`, `review.js`, `depth.js`, `cite-check.js`, `lint-canon.js`, `check_leakage.py`, `node --test`, idempotence | |
-| **8. Reader Navigation & Cross-Sheet Cohesion** | | Cross-sheet deep links work seamlessly inside the rewritten UI; zero orphaned targets | |
+| **8. Reader Navigation, Route Continuity & Cohesion** | | Single-character unbroken protagonist route per volume + solo companion routes (no chapter-chunk splitting or grab-bag bundles); curated board tours (`routes.length >= 3`); working cross-sheet deep links | |
+
+### Automatic Score Caps (Anti-Rubber-Stamp Rules)
+
+Green `review.js`, `depth.js`, and `node --test` scores count on **Axis 7 only** and MUST NEVER inflate Axis 6 or Axis 8:
+
+- **Cap Axis 6 at `<= 2 / 5` (blocks `GO`)** if ANY sheet in the suite:
+  - ships an `elevation` plate that reads like flat clipart / "MS Paint" side by side with `beowulf`, `yggdrasil`, and `xibalba` (flat horizontal `strata` bars, cloned stick creatures, lollipop trees, sawtooth zigzags);
+  - repeats a generic stacked-boxes-and-arrows `diagram:board` layout with no world-native iconic motif; or
+  - hides core cross-band genealogy edges behind `minZoom > 1` so quadrants appear visually severed at resting 1× zoom.
+- **Cap Axis 8 at `<= 2 / 5` (blocks `GO`)** if ANY sheet in the suite:
+  - fragments a protagonist's journey on a `land` or `elevation` sheet into chapter-chunk sub-routes instead of providing one continuous protagonist route per volume (`routes[0]`);
+  - bundles unrelated travelers who move separately into grab-bag multi-character routes; or
+  - ships a sequential `diagram:board` with empty `routes: []`.
+- **Mandatory Remediation:** Any score `<= 2 / 5` on Axis 6 or Axis 8 forces a `REMEDIATE` verdict and a concrete remediation plan under `research/plans/cold-room/remediation/<group>.md` before scaling to the next book.
 
 ---
 

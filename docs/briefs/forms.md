@@ -10,7 +10,7 @@ The brief names the form. This table shows why, in case the brief has to change.
 | --- | --- | --- |
 | Where people go, over real or invented ground | [Map](#map) | `treasure-island`, `tain`, `solar-blue-green` |
 | A city you could walk | [City map](#city-map) | `sherlock-holmes`, `mrs-dalloway`, `bas-lag-new-crobuzon` |
-| What is above, below, inside or behind: a house, ship, tower, hill, underworld | [Cutaway](#cutaway) | `necromancers`, `piranesi`, `sorcerers-house` |
+| What is above, below, inside or behind: a house, ship, tower, hill, underworld | [Cutaway](#cutaway) | `beowulf`, `yggdrasil`, `xibalba`, `necromancers`, `piranesi` |
 | Who is whose child, wife, heir, copy or murderer | [Family tree](#family-tree) | `dune-genealogy`, `asoiaf-genealogy`, `gormenghast-genealogy` |
 | Travel between worlds or stars | [Star chart](#star-chart) | `dune-imperium`, `sun-eater` |
 | When things happen, and the order in which we are told | [Timeline](#timeline) | `aeneid-timeline`, `ulysses-timeline`, `dark-timeline` |
@@ -54,9 +54,9 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Coastline inheritance and biome shape.** Any justified sub-regional `land` map must crop and affine-project verified coordinates from its parent `land.json` rather than redrawing coastlines freehand. Never wrap a sparse 20–30-point ellipse in `smooth` and `rough` to fabricate a 200-vertex floating coastline, and never build `land.forests` or `land.deserts` from 4-point axis-aligned rectangles.
 
-**Journeys.** One route for each person or party whose path differs, for each volume. Name it for the traveller: “Jim, taking the ship”. Give every leg a bend in `passages`, so that ships go round capes and riders use roads. When the book loses sight of someone, use a `break` with a plain reason. Do not invent the missing leg.
+**Journeys.** Lead every volume with **one continuous protagonist route** (`routes[0]`) tracing their complete arc across the sheet, followed by individual single-character routes for each major companion or antagonist whose path diverges. Never split a protagonist’s journey into partial chapter-chunk sub-routes (“Act I”, “Part II”, “Early travels”), and never bundle characters who travel separately into one grab-bag route. Name each route for the traveller (“Jim Hawkins”, “Sir Able of the High Heart”). Give every leg a bend in `passages`, so that ships go round capes and riders use roads. When the book loses sight of someone, use a `break` with a plain reason. Do not invent the missing leg.
 
-**Goes wrong** as: an egg-shaped island in the middle of an empty sea; an over-subdivided oval coast or 4-corner rectangular forests; a duplicate regional sheet for a theater already zoomable on the world map; mountains in a straight row; names scattered evenly; every place the same size; journeys as straight lines crossing the sea; a compass larger than the country.
+**Goes wrong** as: an egg-shaped island in the middle of an empty sea; an over-subdivided oval coast or 4-corner rectangular forests; a duplicate regional sheet for a theater already zoomable on the world map; a protagonist fractured into chapter-chunk sub-routes; unrelated travellers bundled into one route; mountains in a straight row; names scattered evenly; every place the same size; journeys as straight lines crossing the sea; a compass larger than the country.
 
 ```json
 { "chart": "land", "allEstimated": true, "compass": [1130, 790], "cartouche": [1130, 120],
@@ -94,9 +94,11 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Numbers.** In the kit a person is 16 units tall at scale 1. Draw the main scenes at scale 1.2 to 1.6, so that people stand 19 to 26 units tall, and size everything else from them. Main walls have a `weight` of 2 to 2.6, inner lines 1 to 1.4, fine hatching 0.5 with `minZoom` 1.5. Use four or five quiet tints and one strong colour for the thing that matters. Four to eight rooms, scenes or levels is a good number. Two or three words name a room. Four to eight is a count of scenes: one large building may hold more rooms. When the book gives heights or depths (a mine shaft, a tower’s steps), fix one rule such as “1 unit = 1 metre”, keep every building on the sheet to it, draw a scale as part of the scene, and state the rule in the note.
 
+**Illuminated-folio craft.** For mythic cosmologies, multi-realm worlds, dramatic landscapes, and atmospheric interiors, match the craft of `beowulf`, `yggdrasil`, and `xibalba` — all rendered by the same `elevation` engine: push the mechanical groundline off-canvas (`horizon: 958`) and paint full-bleed atmospheric skies, overlapping curved mountain or cloud ridges, and carved subterranean rock strata instead of stacking flat horizontal `strata` rectangles or dashed divider bars. Work in dark-ground chiaroscuro (deep indigo, slate, or umber backdrops with `shade()` and `hatch` facets) so lit halls, fires, waters, and spires illuminate the plate. Hold to **5–6 cohesive pigment families** instead of dozens of ad-hoc flat tints, and sculpt organic creatures, waves, and foliage with `smooth()` and `ribbon()` curves. **Never** ship copy-pasted triangular stick-creatures, lollipop circle-on-stick tree rows, sawtooth zigzag icicles, toy triangle-roof castles, or flat horizontal colour stripes.
+
 **Make it** from `shapes.js` and `figures.js` in [the kit](../kit.md). Write one function for each scene. Keep the whole sheet under the 320 KiB elevation plate budget (aim under ~300 KiB for breathing room), which `review.js` and `tools/kit/write.js` report.
 
-**Goes wrong** as: labelled empty boxes; furniture floating; people all in the same pose; horizontal bands named “Tier III”; decoration that comes from no page of the book; a building nobody could enter.
+**Goes wrong** as: labelled empty boxes; flat clipart silhouettes (copy-pasted stick creatures, lollipop trees, sawtooth zigzags, stacked horizontal `strata` bars); furniture floating; people all in the same pose; horizontal bands named “Tier III”; a single protagonist split into partial sub-routes; decoration that comes from no page of the book; a building nobody could enter.
 
 ```json
 { "chart": "elevation", "horizon": 735, "note": "…", "sources": ["…"],
@@ -104,7 +106,7 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
   "lines": [ { "kind": "deck", "weight": 2.4, "points": [[346, 578], [870, 578]] } ] }
 ```
 
-Places, regions and journeys work as on a map. A journey through a house is a person going from room to room in story order.
+Places, regions and journeys follow the same [single-character continuous route rule](#map) as maps: lead each volume with one unbroken protagonist route (`routes[0]`) through the rooms or worlds in story order, plus individual routes for major companions — never shatter one character’s journey into sub-routes.
 
 ## Family tree
 
@@ -127,11 +129,13 @@ Use `unions` for every couple with children, so that the children hang from one 
 
 The tree already supports oaths and fealty (`oath`), patronage (`patronage`), vows (`professed`), external ties (`bond`), and speculative or Wolfean transmission edges (`biological`, `reclone`, `memory-transfer`, `blood-imprint`, `doppelganger`, `counterpart`, `composite`, `possession`, `reincarnation`, `identity`, `substitution`, `time-loop`, `bootstrap`, `world-split`, `divine`, `creation`, `recursive-liaison`), plus `solid`/`size` hierarchy, multi-form `forms` (`{ name, kind, context }`), `capsule` grouping, and era-gated `dynamic.presets` — see [the genealogy cookbook](../kit.md#genealogy-primitives-cookbook) and [Map specifications](../maps.md#coordinates-and-geography). What the tree still has no line for are killings, curses, or purely plot-driven betrayals. When those are the point — as in a house where kin kill kin — draw the family as a [board](#board): a card for each person, plain links for descent and marriage, and red links for the killings, each with a note and a locator. Say in the sheet note that the board is a family tree.
 
+**Zoom-1 cohesion and band geometry.** Keep every band or quadrant visibly linked to the main network at resting 1× zoom — never hide core cross-band narrative ties behind `minZoom > 1` so that lower quadrants appear visually severed. Vary band geometry to mirror the book’s actual houses, generations, or eras rather than repeating a cookie-cutter 2×2 rectangular box grid across works. Use `solid: true` and stepped `size` to distinguish anchor figures from minor cast, and add top-margin `vignettes` where emblem art clarifies houses or realms.
+
 **Journeys and tours.** Every node auto-registers as a routable stop, and `books[].routes` drive the Explorer’s tour controls (numbering cards in narrative or lineage order). Give main characters or lineages substantive tours across the tree rather than leaving `routes` empty whenever the work has a narrative sequence to follow.
 
 **Certainty.** Use `inferred` for what is only implied, `disputed` where the book or its readers disagree, `false-belief` for a parentage that characters believe and the book disproves. Say which in the note.
 
-**Goes wrong** as: forty cards with a dozen links; long lines running behind other people; a servant or friend added to fill a gap; titles instead of names; one person twice; a spoiler hidden in an epithet but missing from the links.
+**Goes wrong** as: forty cards with a dozen links; severed lower quadrants whose cross-band links are hidden behind `minZoom > 1`; a cookie-cutter 2×2 rectangular box grid repeated across works; long lines running behind other people; a servant or friend added to fill a gap; titles instead of names; one person twice; a spoiler hidden in an epithet but missing from the links.
 
 ```json
 { "id": "anirul", "name": "Anirul Corrino", "epithet": "Shaddam’s wife", "house": "bene-gesserit", "at": [258, 186],
@@ -206,11 +210,11 @@ Every event auto-registers as a routable stop for `books[].routes` lifelines. Se
 
 The program gives you plain marks (bands, cards, dots, links, rules, text, shapes) and refuses a board whose text does not fit, whose labels collide or whose lines run through cards. It gives you no composition. That is the brief’s job and yours.
 
-**Compose.** Find the two directions that mean something, such as the order of the book across and the people down. Put every mark where both are true. Make the pattern visible before any word is read: squint, and it should still be there. Draw the thing itself when there is one: the letter as a page, the house as a house, the necklace as its stones. Use colour for one distinction only.
+**Compose.** Find the two directions that mean something, such as the order of the book across and the people down. Put every mark where both are true. Make the pattern visible before any word is read: squint, and it should still be there. Draw the thing itself when there is one: the letter as a page, the house as a house, the necklace as its stones. Anchor the plate in a world-native iconic motif using `shape` marks or `tools/kit/board.js` helpers (`correspondenceComb`, `nestedFrames`, `foldingInset`) rather than defaulting to stacked horizontal bands of rectangular boxes across sibling works. Use colour for one distinction only, and pair clickable marks with 3–5 curated `books[].routes` step-through tours rather than shipping empty `routes: []` when the board traces a sequence.
 
 **Numbers.** 30 to 150 marks. At most 12 words on any card, and most marks with no words at all. Three sizes of type. One title box. A key only if there are more than three kinds of mark.
 
-**Goes wrong** as: a slide of boxes and arrows; every box full of text; a wheel; a grid in which each cell says “Primary”; a legend longer than the picture.
+**Goes wrong** as: a slide of boxes and arrows; identical stacked rectangular bands repeated across works; empty `routes: []` on a sequential board; every box full of text; a wheel; a grid in which each cell says “Primary”; a legend longer than the picture.
 
 **Write it.** A board is one `geography.json` with `"chart": "diagram"`, `"archetype": "board"`, a `subtitle`, `cartouche` (the centre of the title box), `sources` and a `spec`: a list of marks drawn in order. The marks are `grid`, `band`, `rule`, `axis`, `card`, `dot`, `link`, `text`, `shape` and `key`, with optional `lens`, `hypothesis` and `when` fields paired with top-level `geography.hypotheses` and `geography.dynamic` for interactive layers. Their fields and a small complete example are in the [boards section of the map format](../maps.md#boards), and reusable mark generators (`correspondenceComb`, `nestedFrames`, `foldingInset`, and `chordWheel` — reserve `chordWheel` strictly for genuinely cyclic or interlaced structures, never a decorative wheel) live in [tools/kit/board.js](../kit.md#boardjs). Start from `examples/board/decameron.json` (a pattern) or `examples/board/frankenstein.json` (voices inside voices), and draw one with `python3 tools/preview.py --spec <file>`.
 

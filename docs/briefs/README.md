@@ -8,10 +8,13 @@ The brief has already made the hard choices: what the picture is, why, where thi
 
 ## What good looks like
 
-Open these six before you start. They set the level. `python tools/preview.py <id>` draws any of them.
+Open these model sheets before you start. They set the level. `python tools/preview.py <id>` draws any of them.
 
 | Sheet | What to learn from it |
 | --- | --- |
+| `beowulf` | Full-bleed dark-ground chiaroscuro (`horizon: 958`), faceted stone relief, lit hall and barrow interiors, and an organic coiled dragon sculpted with `smooth` and `ribbon` curves. |
+| `yggdrasil` | Layered mythic realms painted as one continuous illustrated landscape — atmospheric sky, carved subterranean geology, and cohesive pigment families instead of stacked horizontal rectangles. |
+| `xibalba` | Vertical descent through carved caverns with strong light-against-dark contrast and crisp, followable subterranean routes. |
 | `necromancers` | Seven tales, seven scenes. Each shows the one place that makes that tale what it is, cut open so you can see who is where. |
 | `dune-genealogy` | Three ages read downward. Couples share one line to their children. The plan that failed is drawn beside the son who was born. |
 | `solar-blue-green` | One man’s map. Detail only where he went, numbers for the order of events, and the shores run off the sheet where nobody knows more. |
@@ -25,10 +28,10 @@ They have eight things in common. Your sheet needs all eight.
 2. **One idea, seen in five seconds.** The largest thing on the sheet is the thing the book turns on.
 3. **Everything on it is true to the text.** Each place, person and link has a source you read and a chapter or scene. A guess is marked as a guess.
 4. **Someone who loves the book finds what they look for.** The main people and places are all there, under the names the book uses.
-5. **It is easy to read.** No label touches another. No line crosses a card it does not belong to. Nothing important is smaller than the labels on the six models.
+5. **It is easy to read.** No label touches another. No line crosses a card it does not belong to. Nothing important is smaller than the labels on the model sheets.
 6. **It is composed.** Related things are close together. There is one clear way through. There is room to breathe, and no large empty quarter.
 7. **The words are plain.** A note says what happens, in two or three short sentences.
-8. **It works in the reader.** Choosing a volume, a person or a journey lights up something worth seeing, on a desktop and on a phone.
+8. **It works in the reader.** Choosing a volume, a person or a journey lights up something worth seeing, on a desktop and on a phone. On a map or cutaway, selecting the protagonist follows one unbroken path per volume, never fractured chapter-chunk sub-routes.
 
 What was rejected, and why: tables dressed as diagrams, the same boxed layout for every book, a wheel because wheels look mystical, axes nobody can measure, a chart of one chapter for a nine-book series, five lonely cards on a large sheet, notes about “witnesses” and “ledgers”. Do not make these again.
 
@@ -114,8 +117,9 @@ Open the picture at full size. Then look at each quarter enlarged, with `--crop 
 6. What would someone who loves this book say is missing or wrong?
 7. Which part looks drawn by a machine in a hurry? Straight coasts, evenly spaced hills, ten identical boxes, a line through a word.
 8. Does the silhouette match the parent map and canonical cartography? Compare any regional sheet side by side against its collection’s world map, and inspect zoomed `--crop` renders of major `places.regions` boxes.
+9. Put the rendered PNG side by side with the strongest model sheet of the same form (`beowulf` / `yggdrasil` / `xibalba` for cutaways, `treasure-island` / `solar-blue-green` for maps, `dune-genealogy` for trees, `examples/board/` for boards). Does the craft hold up at arm’s length, or does it read like flat clipart, a repeated slide of boxes and arrows, a severed zoom-1 tree grid, or a protagonist’s path shattered into sub-routes?
 
-`review.js` finds collisions, empty areas, blob coastlines, rectangular biomes, templated visits and bad wording. Clear everything under MUST FIX. It cannot tell you whether the picture is good. The eight questions can.
+`review.js` finds collisions, empty areas, blob coastlines, rectangular biomes, templated visits and bad wording. Clear everything under MUST FIX. It cannot tell you whether the picture is good. The nine questions can — never let clean `review.js` or `depth.js` output rubber-stamp flat clipart artwork or broken route UX.
 
 ### 7. Redraw
 
@@ -130,6 +134,9 @@ Fix the worst thing first, then look again. Expect four rounds at least, and mor
 | Everything the same size | Choose three sizes: the subject, the main people or places, the rest. |
 | A flat, even map | Make the land do what the story says: the hard pass, the wide river, the long empty stretch. |
 | A coast that looks cut with scissors | Use `rough` from the kit, with small heads and bays, and more detail near the places that matter. |
+| An elevation looks like flat clipart | Set `horizon: 958` and paint full-bleed sky, layered ridges, and carved subterranean ground instead of flat `strata` bars. Use dark-ground chiaroscuro, `shade()` rock facets, 5–6 cohesive pigment families, and `smooth()` / `ribbon()` sculpted forms — never copy-pasted stick creatures, lollipop trees, or sawtooth zigzags. |
+| A protagonist is split into sub-routes or strangers share one route | Merge all of the protagonist’s stops in that volume into one unbroken route (`routes[0]`), and give each major companion or antagonist their own solo route. |
+| A board repeats stacked boxes or a tree looks severed at 1× zoom | Give the board a world-native iconic motif (`shape` marks or `tools/kit/board.js` helpers) plus curated `books[].routes`; on trees, keep core cross-band ties visible at zoom 1 instead of hiding them behind `minZoom > 1`. |
 | It looks like a table | It is a table. Find the place, the body, the road or the family inside the facts and draw that. |
 
 ### 8. Write the words
@@ -191,6 +198,8 @@ All of these are true, and you have checked each one yourself:
 - [ ] Every item in the brief’s contents list is drawn, or you have written down why not.
 - [ ] Every “Done when” line in the brief is true.
 - [ ] You looked at the picture at least four times and can say what changed each time.
+- [ ] You compared the rendered PNG side by side with the strongest model sheet of its form (no flat clipart elevations, repeated box-slide boards, or severed zoom-1 trees).
+- [ ] Every volume on a map or cutaway leads with one continuous protagonist route plus solo routes for major companions (no chapter-chunk sub-routes or grab-bag bundles).
 - [ ] `review.js` reports nothing under MUST FIX.
 - [ ] Every place, person, event and journey has a note and a source.
 - [ ] All tests pass.
