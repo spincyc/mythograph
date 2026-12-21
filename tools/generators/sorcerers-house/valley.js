@@ -3,8 +3,7 @@
 "use strict";
 
 const path = require("path");
-const { round, smooth, group, place, shape, line } = require("../../kit/shapes");
-const { town } = require("../../kit/map");
+const { round, smooth, group, shape, line } = require("../../kit/shapes");
 const { house, bridge } = require("../../kit/buildings");
 const { faults, weigh, tidy } = require("../../kit/write");
 const {
@@ -380,27 +379,40 @@ function buildValley(outBase) {
     24
   );
 
-  // ---- 5. TOPOGRAPHY: Rolling Midwestern river-valley bluffs & glacial moraines (no alpine peaks) ----
+  // ---- 5. TOPOGRAPHY: Sculpted Midwestern river-valley bluffs & glacial moraines (no alpine peaks) ----
   const hills = [
-    // North-bank bluff slopes rising above Route 37 & across Big Woods
-    smoothLine([[468, 108], [542, 96], [612, 110]], 24),
-    smoothLine([[752, 118], [834, 104], [916, 122]], 24),
-    smoothLine([[435, 224], [510, 212], [588, 224], [648, 216]], 24),
-    smoothLine([[724, 246], [802, 236], [876, 250], [946, 242]], 24),
-    smoothLine([[1038, 268], [1114, 256], [1182, 274]], 24),
-    // Far northeast uplands
-    smoothLine([[1076, 98], [1142, 86], [1202, 104]], 24),
-    // South-central rolling uplands (Country Hill -> Martha's -> Gun Range)
-    smoothLine([[416, 542], [492, 526], [562, 546]], 24),
-    smoothLine([[736, 616], [818, 602], [898, 620], [964, 606]], 24),
-    smoothLine([[728, 822], [816, 804], [906, 824], [968, 812]], 24),
-    smoothLine([[588, 878], [676, 862], [758, 882]], 24),
-    // West & northwest valley swells
-    smoothLine([[48, 304], [98, 292], [142, 306]], 20),
-    smoothLine([[46, 694], [94, 678], [134, 696]], 20),
-    // Far southeast bluffs
-    smoothLine([[1268, 636], [1328, 622], [1372, 638]], 22),
-    smoothLine([[1258, 838], [1322, 822], [1368, 840]], 22),
+    // North-bank Skotos Strip stepped bluff escarpments rising above Route 37 & oak slopes
+    smoothLine([[432, 224], [508, 210], [586, 224], [652, 214]], 22),
+    smoothLine([[468, 244], [546, 232], [628, 246]], 22),
+    smoothLine([[714, 244], [792, 230], [872, 246], [952, 236]], 22),
+    smoothLine([[742, 266], [824, 254], [906, 268]], 22),
+    smoothLine([[1012, 264], [1088, 250], [1164, 268]], 22),
+    smoothLine([[1042, 294], [1104, 282], [1156, 298]], 20),
+    // Big Woods & northern upland glacial swells
+    smoothLine([[468, 108], [542, 94], [616, 110]], 22),
+    smoothLine([[504, 152], [568, 140], [632, 154]], 22),
+    smoothLine([[752, 112], [834, 96], [918, 116]], 22),
+    smoothLine([[786, 162], [866, 148], [944, 166]], 22),
+    smoothLine([[1076, 98], [1146, 84], [1214, 104]], 22),
+    smoothLine([[1104, 148], [1174, 134], [1238, 152]], 22),
+    // South-bank Riverpath escarpment & inland valley terrace steps
+    smoothLine([[412, 488], [486, 474], [564, 490], [636, 480]], 22),
+    smoothLine([[426, 542], [502, 526], [578, 546]], 22),
+    smoothLine([[694, 548], [776, 534], [858, 550], [936, 538]], 22),
+    smoothLine([[736, 616], [818, 600], [902, 620], [972, 606]], 22),
+    smoothLine([[762, 672], [842, 658], [924, 676]], 22),
+    smoothLine([[728, 822], [816, 804], [906, 824], [974, 810]], 22),
+    smoothLine([[588, 878], [676, 862], [762, 882]], 22),
+    // Brompton Lake glacial moraine rim & western valley swells
+    smoothLine([[44, 298], [96, 286], [148, 302]], 20),
+    smoothLine([[42, 518], [88, 506], [134, 522]], 20),
+    smoothLine([[46, 694], [96, 678], [138, 696]], 20),
+    smoothLine([[206, 906], [284, 892], [364, 910], [438, 898]], 22),
+    smoothLine([[498, 722], [566, 708], [632, 726]], 22),
+    // Port Saint Jude eastern valley bluffs
+    smoothLine([[1238, 386], [1302, 372], [1362, 388]], 22),
+    smoothLine([[1268, 636], [1328, 622], [1374, 638]], 22),
+    smoothLine([[1258, 838], [1322, 822], [1370, 840]], 22),
   ];
 
   // Omit jagged alpine mountain ridges so the relief stays authentically Midwestern river-bluff terrain
@@ -657,26 +669,38 @@ function buildValley(outBase) {
     },
   ];
 
-  // Crisp civic street grids in Medicine Man and Port Saint Jude
-  const mmTown = town([246, 372], {
-    cols: 5,
-    rows: 4,
-    block: [28, 20],
-    street: 7,
-    turn: -4,
-    skip: ["0,0", "4,0", "0,3", "4,3", "2,0"],
-    civic: ["3,1", "2,1", "3,2"],
+  // Organic historic Midwestern river-town block clusters following Broad, Wilson, Walnut & Main Streets
+  // (replaces mechanical identical square waffle with varied storefront, civic-square, and riverfront parcels).
+  const blockPoly = (pts, kind = "district", hatch) => ({
+    points: pts.map(([x, y]) => [round(x), round(y)]),
+    kind,
+    ...(hatch ? { hatch } : {}),
   });
-  const psjTown = town([1174, 518], {
-    cols: 3,
-    rows: 2,
-    block: [22, 16],
-    street: 6,
-    turn: 12,
-    skip: ["2,0"],
-    civic: ["1,0"],
-  });
-  const blocks = [...mmTown.blocks, ...psjTown.blocks];
+  const blocks = [
+    // Medicine Man — northern civic & railfront tier (Wilson St, Courthouse/Library, Police HQ)
+    blockPoly([[212, 314], [244, 308], [245, 332], [212, 336]], "district"),
+    blockPoly([[262, 308], [304, 314], [302, 344], [262, 342]], "civic", "horizontal"), // Courthouse & Library Square
+    blockPoly([[312, 316], [348, 326], [344, 350], [310, 346]], "civic", "horizontal"), // Police HQ & Jail parcel
+    // Medicine Man — Broad Street commercial spine (varied narrow & deep downtown blocks)
+    blockPoly([[158, 358], [190, 348], [194, 372], [162, 380]], "district"),
+    blockPoly([[202, 346], [244, 348], [244, 370], [202, 368]], "district"),
+    blockPoly([[260, 352], [300, 356], [298, 382], [260, 380]], "civic", "horizontal"), // Downtown commercial square
+    blockPoly([[308, 358], [344, 364], [340, 392], [306, 386]], "district"), // Hilton & east Broad frontage
+    // Medicine Man — south-central residential & Country Hill / Garden of Happiness tier
+    blockPoly([[174, 390], [210, 384], [214, 412], [178, 416]], "district"),
+    blockPoly([[220, 382], [246, 384], [246, 416], [220, 414]], "district"), // Country Hill Real Estate block
+    blockPoly([[262, 392], [304, 396], [302, 424], [262, 422]], "district"), // Garden of Happiness block
+    blockPoly([[312, 400], [344, 404], [340, 434], [310, 430]], "district"),
+    // Medicine Man — Walnut Street southern neighborhood parcels
+    blockPoly([[178, 436], [214, 436], [214, 456], [178, 456]], "district"),
+    blockPoly([[224, 438], [264, 440], [264, 458], [224, 458]], "district"),
+    // Port Saint Jude — riverfront bridgehead & 116 Main Street wharf parcels
+    blockPoly([[1126, 486], [1154, 494], [1150, 514], [1122, 506]], "district"),
+    blockPoly([[1162, 496], [1196, 506], [1190, 526], [1156, 516]], "civic", "horizontal"), // 116 Main civic & coin-shop block
+    blockPoly([[1204, 508], [1234, 518], [1228, 536], [1198, 528]], "district"),
+    blockPoly([[1152, 524], [1186, 534], [1180, 550], [1146, 540]], "district"),
+    blockPoly([[1194, 536], [1224, 546], [1218, 560], [1188, 550]], "district"),
+  ];
 
   const land = {
     coast: [], // Full-sheet inland Midwestern river valley — zero floating oval blobs!
@@ -708,12 +732,19 @@ function buildValley(outBase) {
     blocks,
   };
 
-  // ---- 7. SUBTLE ARCHITECTURAL LANDMARKS (Port Saint Jude bridge, Black House & Lakeshore silhouettes) ----
+  // ---- 7. ARCHITECTURAL LANDMARKS (Port Saint Jude bridge, white clapboard Black House, Riverman & Lakeshore Inns) ----
   const scene = tidy(
     group(
-      bridge(1160, 472, { w: 68, h: 14, arches: 3, hump: 4, scale: 0.56, turn: 16 }),
-      house(514, 404, { w: 28, floors: 2, floor: 13, roofs: "gable", tint: "#4a433d", roofTint: "#2d2621", lit: true, scale: 0.48 }),
-      house(392, 744, { w: 32, floors: 1, floor: 13, roofs: "hip", tint: "#d6c39c", roofTint: "#6e4e35", lit: true, scale: 0.46 })
+      // Port Saint Jude stone-arch river bridge spanning north & south banks
+      bridge(1160, 470, { w: 84, h: 16, arches: 3, hump: 4.5, scale: 0.66, turn: 16 }),
+      // Riverman Inn low roadside motel wing at 15 Riverpath
+      house(432, 386, { w: 26, floors: 1, floor: 10, roofs: "hip", tint: "#d8c49e", roofTint: "#6e543f", lit: true, scale: 0.42 }),
+      // The Black House (1300 Riverpath): canonical white-painted masonry with steep dark slate gable roof
+      house(514, 404, { w: 30, floors: 2, floor: 13, roofs: "gable", tint: "#efe8d8", roofTint: "#4a515c", lit: true, scale: 0.52 }),
+      // Lakeshore Inn & tiny timber pier jutting onto Brompton Lake
+      house(392, 744, { w: 34, floors: 1, floor: 13, roofs: "hip", tint: "#dcc9a4", roofTint: "#6b4b32", lit: true, scale: 0.48 }),
+      line([[392, 744], [392, 756]], 1.4, "deck"),
+      line([[387, 754], [397, 754]], 1.1, "deck")
     )
   );
 
@@ -735,7 +766,7 @@ function buildValley(outBase) {
     "Medicine Man Airport": { at: [114, 598], offset: [10, 4], kind: "landmark" },
 
     // South-bank Riverpath Road, Inland & North-bank hubs
-    "Riverman Inn (15 Riverpath)": { at: [432, 382], offset: [-10, -8], kind: "landmark" },
+    "Riverman Inn (15 Riverpath)": { at: [432, 382], offset: [0, -14], kind: "illustrated" },
     "The Black House (1300 Riverpath)": { at: [514, 398], offset: [12, 4], major: true, kind: "illustrated" },
     "Old Mrs. Naber’s": { at: [548, 444], offset: [10, 6], kind: "landmark" },
     "House Two Miles Downriver": { at: [664, 456], offset: [10, 6], kind: "landmark" },
@@ -775,7 +806,7 @@ function buildValley(outBase) {
     "Brompton Lake": [356, 804, -5, 15, "sea"],
     "Skotos Strip Oak Woods": [804, 266, 6, 11, "forest"],
     "South-Bank Floodplain": [918, 456, 8, 12, "marsh"],
-    "Medicine Man": [196, 266, 0, 15, "polity"],
+    "Medicine Man": [182, 232, 0, 15.5, "polity"],
     "Port Saint Jude": [1214, 438, 0, 14, "polity"],
     "Route 37 · North Bank": [1038, 306, 16, 11, "plain"],
   };

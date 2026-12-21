@@ -23,12 +23,13 @@
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41, “The Riverman”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 8, “The Good Boy”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 42, “A Terrible Mistake”",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 22, “Silver Bullets”",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 23, “Silver Bullets” (second)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 26, “Bax Investigates”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 37, “The Challenge”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note"
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 22, “Silver Bullets”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 23, “Silver Bullets” (second)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 43, “Final Report”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 26, “Bax Investigates”"
   ],
   "routes": [
     {
@@ -1052,599 +1053,6 @@
       ]
     },
     {
-      "name": "Emlyn & Ieuan Black",
-      "tint": "#5b487a",
-      "time": "Letters 2 to 23 · Faerie-raised twin sons",
-      "note": "Zwart’s archaic faerie-raised twin sons claim the upper rooms, teach Bax triannulus numen, chain Quorn at Ieuan’s door, and expose the hidden spiral staircase.",
-      "refs": [
-        0,
-        4,
-        18,
-        5,
-        9,
-        20,
-        21
-      ],
-      "stops": [
-        "Closed-Window Room",
-        "Living Room",
-        "Roadside Mailbox & Driveway",
-        "Butler’s Pantry",
-        "Hidden Helical Stair",
-        "Ieuan’s Bedroom",
-        "Attic",
-        "Goldwurm’s Spire"
-      ],
-      "visits": [
-        {
-          "id": "twins/closed-window",
-          "place": "Closed-Window Room",
-          "label": "Emlyn’s closed-window fifteen-foot leap",
-          "locator": "Letters 2 & 8 · Breeches and smashed pane",
-          "note": "Caught prowling before dawn in wide sleeves and breeches, Emlyn drops the brass triannulus and escapes past a latched upper sash; Ieuan later shatters a pane.",
-          "refs": [
-            0,
-            18
-          ],
-          "links": [
-            {
-              "label": "Timeline · Squatting and deed",
-              "hash": "#sorcerers-house-timeline?event=sh-squat-deed"
-            },
-            {
-              "label": "Letters · Letter 2",
-              "hash": "#sorcerers-house-letters?item=l02"
-            }
-          ]
-        },
-        {
-          "id": "twins/parley",
-          "place": "Living Room",
-          "label": "Triannulus lesson and carpet spit",
-          "locator": "Letters 8, 9, 22 & 23 · Coal fire and warnings",
-          "note": "Emlyn lights the longlight from hearth coals to explain numen and later reports a male severed head; bitter Ieuan visits during a draft and spits on the rug.",
-          "refs": [
-            18,
-            5,
-            20,
-            21
-          ],
-          "links": [
-            {
-              "label": "Timeline · Parley with Emlyn",
-              "hash": "#sorcerers-house-timeline?event=sh-emlyn-parley"
-            },
-            {
-              "label": "Letters · Letter 22",
-              "hash": "#sorcerers-house-letters?item=l22"
-            }
-          ]
-        },
-        {
-          "id": "twins/mail-flag",
-          "place": "Roadside Mailbox & Driveway",
-          "label": "Meeting the summer postman",
-          "locator": "Letter 9 · Archaic clothes in daylight",
-          "note": "Stepping out into bright sunshine wearing archaic breeches beside Bax and Winkle, Emlyn watches the mail carrier drop the rusty mailbox flag and leave a check.",
-          "refs": [
-            5
-          ],
-          "links": [
-            {
-              "label": "Timeline · Helical stair and coins",
-              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
-            },
-            {
-              "label": "Letters · Letter 9",
-              "hash": "#sorcerers-house-letters?item=l09"
-            }
-          ]
-        },
-        {
-          "id": "twins/secret-pantry",
-          "place": "Butler’s Pantry",
-          "label": "Opening the overlooked stair door",
-          "locator": "Letter 9 · Back of the butler’s pantry",
-          "note": "Tired of climbing closet ladders to hunt Winkle, Emlyn unlatches a concealed rear pantry door giving direct access to the house’s hidden spiral shaft.",
-          "refs": [
-            5
-          ],
-          "links": [
-            {
-              "label": "Timeline · Helical stair and coins",
-              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
-            },
-            {
-              "label": "Letters · Letter 9",
-              "hash": "#sorcerers-house-letters?item=l09"
-            }
-          ]
-        },
-        {
-          "id": "twins/impostor",
-          "place": "Hidden Helical Stair",
-          "label": "Ieuan’s imposture exposed",
-          "locator": "Letter 9 · Failing the George Dunn test",
-          "note": "Posing as his gentle twin on the corkscrew landing, Ieuan slips by calling Winkle male and accepting the name George Dunn before fleeing past biting teeth.",
-          "refs": [
-            5
-          ],
-          "links": [
-            {
-              "label": "Timeline · Helical stair and coins",
-              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
-            },
-            {
-              "label": "Letters · Letter 9",
-              "hash": "#sorcerers-house-letters?item=l09"
-            }
-          ]
-        },
-        {
-          "id": "twins/ieuan-den",
-          "place": "Ieuan’s Bedroom",
-          "label": "Dead fox, rabbit, and chained Quorn",
-          "locator": "Letters 9 & 17 · Crowded upper chamber",
-          "note": "Inside a cluttered room ringed by antiques, a dead fox and rabbit lie beside Ieuan’s bed; days later Bax finds an iron door staple chaining dwarf Quorn.",
-          "refs": [
-            5,
-            9
-          ],
-          "links": [
-            {
-              "label": "Timeline · Evicting Old Nick",
-              "hash": "#sorcerers-house-timeline?event=sh-evict-nick"
-            },
-            {
-              "label": "Letters · Letter 17",
-              "hash": "#sorcerers-house-letters?item=l17"
-            }
-          ]
-        },
-        {
-          "id": "twins/gold-alarm",
-          "place": "Attic",
-          "label": "Horror over three gold coins",
-          "locator": "Letter 9 · Runaway money entanglement",
-          "note": "When Bax lifts three Greek gold coins from an antique escritoire drawer after prematurely snuffing the longlight, horrified Emlyn bolts from the attic.",
-          "refs": [
-            5
-          ],
-          "links": [
-            {
-              "label": "Timeline · Helical stair and coins",
-              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
-            },
-            {
-              "label": "Letters · Letter 9",
-              "hash": "#sorcerers-house-letters?item=l09"
-            }
-          ]
-        },
-        {
-          "id": "twins/spire-lore",
-          "place": "Goldwurm’s Spire",
-          "label": "Naming Ambrosius’s killer",
-          "locator": "Letter 9 · Distant hilltop needle",
-          "note": "Pointing past the crank-opened dormer across endless green canopy, Emlyn tells Bax that warlock Goldwurm strangled Ambrosius yet still hunts his sorcerous weapon.",
-          "refs": [
-            5
-          ],
-          "links": [
-            {
-              "label": "Timeline · Helical stair and coins",
-              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
-            },
-            {
-              "label": "Letters · Letter 9",
-              "hash": "#sorcerers-house-letters?item=l09"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Quorn & Nicholas the Butler",
-      "tint": "#6c4a3a",
-      "time": "Letters 14 to 42 · Chained dwarf and trapped homunculus",
-      "note": "Two distinct housebound perils—Ieuan’s collared captive Quorn and Zwart’s trough-grown vampire Nicholas—break loose inside 1300 Riverpath before defeat.",
-      "refs": [
-        8,
-        9,
-        16,
-        12,
-        14,
-        17,
-        19
-      ],
-      "stops": [
-        "Ieuan’s Bedroom",
-        "Locked Candlelit Room",
-        "Three-Bay Garage",
-        "Roadside Mailbox & Driveway",
-        "Front Porch & Reception",
-        "Living Room",
-        "Three-Bay Garage"
-      ],
-      "visits": [
-        {
-          "id": "perils/quorn-chained",
-          "place": "Ieuan’s Bedroom",
-          "label": "Dwarf chained at door staple",
-          "locator": "Letter 17 · Steel collar and curses",
-          "note": "When Ieuan clears out his dead animals, he leaves ugly muscular Quorn tethered to an iron staple on the bedroom frame snatching angrily at Bax’s belt.",
-          "refs": [
-            9
-          ],
-          "links": [
-            {
-              "label": "Timeline · Evicting Old Nick",
-              "hash": "#sorcerers-house-timeline?event=sh-evict-nick"
-            },
-            {
-              "label": "Letters · Letter 17",
-              "hash": "#sorcerers-house-letters?item=l17"
-            }
-          ]
-        },
-        {
-          "id": "perils/quorn-expelled",
-          "place": "Locked Candlelit Room",
-          "label": "Ironskin broken by owner’s word",
-          "locator": "Letter 31 · Expelled from the cellar",
-          "note": "Wearing a snapped chain in a candlelit vault, Quorn laughs off a misfiring flintlock yet turns gray and flees the instant house-master Bax commands him out.",
-          "refs": [
-            12
-          ],
-          "links": [
-            {
-              "label": "Timeline · Cellar cavern and Nicholas",
-              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
-            },
-            {
-              "label": "Letters · Letter 31",
-              "hash": "#sorcerers-house-letters?item=l31"
-            }
-          ]
-        },
-        {
-          "id": "perils/trunk-sealed",
-          "place": "Three-Bay Garage",
-          "label": "Rattling and scratching inside AQ1313",
-          "locator": "Letters 14, 20 & 28 · Four-man luggage trunk",
-          "note": "Sealed inside the vintage limousine’s strapped rear trunk in Bay 3, Nicholas rattles during restoration and scratches loudly when locksmith Les picks the lock.",
-          "refs": [
-            8,
-            16
-          ],
-          "links": [
-            {
-              "label": "Timeline · Garage limousine opened",
-              "hash": "#sorcerers-house-timeline?event=sh-garage-limousine"
-            },
-            {
-              "label": "Letters · Letter 14",
-              "hash": "#sorcerers-house-letters?item=l14"
-            }
-          ]
-        },
-        {
-          "id": "perils/trunk-opened",
-          "place": "Roadside Mailbox & Driveway",
-          "label": "Skeletal butler freed on driveway",
-          "locator": "Letter 31 · Rusty clasps unbuckled",
-          "note": "Ignoring Bax’s shout after the cellar rescue, George throws back the limousine trunk straps, releasing a tall skeletal figure in rusty black with burning eyes.",
-          "refs": [
-            12
-          ],
-          "links": [
-            {
-              "label": "Timeline · Cellar cavern and Nicholas",
-              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
-            },
-            {
-              "label": "Letters · Letter 31",
-              "hash": "#sorcerers-house-letters?item=l31"
-            }
-          ]
-        },
-        {
-          "id": "perils/butler-entry",
-          "place": "Front Porch & Reception",
-          "label": "Bowing as Nicholas the butler",
-          "locator": "Letter 31 · Marching indoors",
-          "note": "Bowing stiffly in the headlights, the gaunt creature announces himself as Nicholas, the butler, and strides straight through the front entrance into the shadows.",
-          "refs": [
-            12
-          ],
-          "links": [
-            {
-              "label": "Timeline · Cellar cavern and Nicholas",
-              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
-            },
-            {
-              "label": "Letters · Letter 31",
-              "hash": "#sorcerers-house-letters?item=l31"
-            }
-          ]
-        },
-        {
-          "id": "perils/house-prowl",
-          "place": "Living Room",
-          "label": "Vanishing into expanding rooms",
-          "locator": "Letters 31 & 36 · Pursued indoors",
-          "note": "Pursued across the dark parlor by furious George, the blood-drinking homunculus melts into the house’s shifting corridors before raiding families two miles downriver.",
-          "refs": [
-            12,
-            14
-          ],
-          "links": [
-            {
-              "label": "Letters · Letter 36",
-              "hash": "#sorcerers-house-letters?item=l36"
-            },
-            {
-              "label": "Letters · Vampire capture splits",
-              "hash": "#sorcerers-house-letters?item=split-vampire"
-            }
-          ]
-        },
-        {
-          "id": "perils/trunk-relocked",
-          "place": "Three-Bay Garage",
-          "label": "Cornered and locked back inside",
-          "locator": "Letters 41–42 · Calling Bax from confinement",
-          "note": "Driven back into the trunk by Zwart, George, Doris, and Orizia, trapped Nicholas phones Bax on Doris’s handset moments before the butler turns the key.",
-          "refs": [
-            17,
-            19
-          ],
-          "links": [
-            {
-              "label": "Timeline · Trapping Nicholas in trunk",
-              "hash": "#sorcerers-house-timeline?event=sh-nicholas-capture"
-            },
-            {
-              "label": "Letters · Letter 42",
-              "hash": "#sorcerers-house-letters?item=l42"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Doris, Cathy, Orizia & Kate",
-      "tint": "#3c6e7a",
-      "time": "Letters 5 to 38 · Four mortal witnesses",
-      "note": "Four outside witnesses—realtor Doris, reporter Cathy, psychic Orizia, and Officer Kate Finn—corroborate the cellar horrors, forest portal, and Goldwurm’s Spire.",
-      "refs": [
-        3,
-        7,
-        11,
-        22,
-        12,
-        15
-      ],
-      "stops": [
-        "Roadside Mailbox & Driveway",
-        "Living Room",
-        "Laundry Room",
-        "Vast Subterranean Cavern",
-        "Locked Candlelit Room",
-        "Butler’s Pantry",
-        "Master Bedroom",
-        "Primeval Faerie Forest",
-        "Attic",
-        "Goldwurm’s Spire"
-      ],
-      "visits": [
-        {
-          "id": "women/doris-honks",
-          "place": "Roadside Mailbox & Driveway",
-          "label": "Sedan pickups and lawn escape",
-          "locator": "Letters 5, 12 & 31 · Driveway departures",
-          "note": "Doris honks outside to drive Bax to Lakeshore and Country Hill, and later rams George’s bumper across the dark lawn rushing injured Cathy to emergency care.",
-          "refs": [
-            3,
-            7,
-            12
-          ],
-          "links": [
-            {
-              "label": "Timeline · Releasing Winkle",
-              "hash": "#sorcerers-house-timeline?event=sh-lakeshore-winkle"
-            },
-            {
-              "label": "Letters · Letter 5",
-              "hash": "#sorcerers-house-letters?item=l05"
-            }
-          ]
-        },
-        {
-          "id": "women/cathy-visits",
-          "place": "Living Room",
-          "label": "Cathy Ruth accepts cellar tour",
-          "locator": "Letters 12 & 26 · Returning Skotos’s note",
-          "note": "Sentinel reporter Cathy returns Skotos’s unsigned silver-bullet note after meeting Lupine in the parlor and rashly enters the house alone before midnight.",
-          "refs": [
-            7,
-            22
-          ],
-          "links": [
-            {
-              "label": "Timeline · Cathy and Hardaway",
-              "hash": "#sorcerers-house-timeline?event=sh-cathy-hardaway"
-            },
-            {
-              "label": "Letters · Letter 26",
-              "hash": "#sorcerers-house-letters?item=l26"
-            }
-          ]
-        },
-        {
-          "id": "women/cellar-entry",
-          "place": "Laundry Room",
-          "label": "Doris descends in high heels",
-          "locator": "Letter 31 · Borrowed trousers in cellar",
-          "note": "Dressed in Bax’s old shirt and trousers yet keeping her heels, worried Doris descends the open bulkhead steps past the new washer and dryer with a flashlight.",
-          "refs": [
-            12
-          ],
-          "links": [
-            {
-              "label": "Timeline · Cellar cavern and Nicholas",
-              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
-            },
-            {
-              "label": "Letters · Letter 31",
-              "hash": "#sorcerers-house-letters?item=l31"
-            }
-          ]
-        },
-        {
-          "id": "women/rat-attack",
-          "place": "Vast Subterranean Cavern",
-          "label": "Giant rat tangles Doris’s hair",
-          "locator": "Letter 31 · Weeping amid cobwebs",
-          "note": "When a monstrous rat latches onto Doris’s hair among saucer-sized spiders, she begs to turn back, pushing them up steep unfamiliar wooden stairs toward screams.",
-          "refs": [
-            12
-          ],
-          "links": [
-            {
-              "label": "Timeline · Cellar cavern and Nicholas",
-              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
-            },
-            {
-              "label": "Letters · Letter 31",
-              "hash": "#sorcerers-house-letters?item=l31"
-            }
-          ]
-        },
-        {
-          "id": "women/rescued",
-          "place": "Locked Candlelit Room",
-          "label": "Orizia and Cathy freed from Quorn",
-          "locator": "Letter 31 · Bound behind the dwarf",
-          "note": "Bax drives Quorn off half-naked Madame Orizia—who waives her fee in shock—and cuts away the cords binding assaulted reporter Cathy Ruth in the rear corner.",
-          "refs": [
-            12
-          ],
-          "links": [
-            {
-              "label": "Timeline · Cellar cavern and Nicholas",
-              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
-            },
-            {
-              "label": "Letters · Letter 31",
-              "hash": "#sorcerers-house-letters?item=l31"
-            }
-          ]
-        },
-        {
-          "id": "women/pantry-escape",
-          "place": "Butler’s Pantry",
-          "label": "Escorted straight to ground floor",
-          "locator": "Letter 31 · Out the unbroken door",
-          "note": "Winker leads Doris, shaken Cathy, and shivering Orizia straight out of the candlelit cellar through the butler’s pantry toward the dark front yard.",
-          "refs": [
-            12
-          ],
-          "links": [
-            {
-              "label": "Timeline · Cellar cavern and Nicholas",
-              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
-            },
-            {
-              "label": "Letters · Letter 31",
-              "hash": "#sorcerers-house-letters?item=l31"
-            }
-          ]
-        },
-        {
-          "id": "women/orizia-trance",
-          "place": "Master Bedroom",
-          "label": "Astral threshold and impossible rooms",
-          "locator": "Letters 20 & 38 · Two witnesses indoors",
-          "note": "Orizia’s spirit self crosses out past the bedroom sash; days later, hired Officer Kate Finn searches a bewildering suite of studios, conservatory, and laboratory.",
-          "refs": [
-            11,
-            15
-          ],
-          "links": [
-            {
-              "label": "Timeline · Primeval forest portal",
-              "hash": "#sorcerers-house-timeline?event=sh-forest-portal"
-            },
-            {
-              "label": "Letters · Letter 20",
-              "hash": "#sorcerers-house-letters?item=l20"
-            }
-          ]
-        },
-        {
-          "id": "women/orizia-forest",
-          "place": "Primeval Faerie Forest",
-          "label": "Blind trance restored in glade",
-          "locator": "Letter 20 · Naming Winker a fox",
-          "note": "Groping blindly in astral trance until Bax grips her arm, Orizia mistakes him for George, names Winker a fox spirit, and later vanishes behind Old Nick.",
-          "refs": [
-            11
-          ],
-          "links": [
-            {
-              "label": "Timeline · Primeval forest portal",
-              "hash": "#sorcerers-house-timeline?event=sh-forest-portal"
-            },
-            {
-              "label": "Letters · Letter 20",
-              "hash": "#sorcerers-house-letters?item=l20"
-            }
-          ]
-        },
-        {
-          "id": "women/kate-attic",
-          "place": "Attic",
-          "label": "Kate forces open painted dormer",
-          "locator": "Letter 38 · Testing for trick glass",
-          "note": "Suspecting optical trickery when Bax brings her beneath the roof, off-duty Officer Kate Finn pries open the painted sash and feels real wind off the trees.",
-          "refs": [
-            15
-          ],
-          "links": [
-            {
-              "label": "Timeline · Manjushri and the Spire",
-              "hash": "#sorcerers-house-timeline?event=sh-manjushri-spire"
-            },
-            {
-              "label": "Letters · Letter 38",
-              "hash": "#sorcerers-house-letters?item=l38"
-            }
-          ]
-        },
-        {
-          "id": "women/kate-spire",
-          "place": "Goldwurm’s Spire",
-          "label": "Police silence over the needle tower",
-          "locator": "Letter 38 · Sea-serpent vow",
-          "note": "Warning that townsfolk would torch the house if they saw Goldwurm’s hilltop tower, Kate compares the spire to unreported ship-log monsters and vows silence.",
-          "refs": [
-            15
-          ],
-          "links": [
-            {
-              "label": "Timeline · Manjushri and the Spire",
-              "hash": "#sorcerers-house-timeline?event=sh-manjushri-spire"
-            },
-            {
-              "label": "Letters · Letter 38",
-              "hash": "#sorcerers-house-letters?item=l38"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "George J. Dunn",
       "tint": "#4e6c45",
       "time": "Letters 31 to 44 & Compiler’s Note · Confrontation and aftermath",
@@ -1652,10 +1060,11 @@
       "refs": [
         12,
         14,
-        23,
+        20,
         17,
         19,
-        25
+        21,
+        22
       ],
       "stops": [
         "Roadside Mailbox & Driveway",
@@ -1714,7 +1123,7 @@
           "note": "After the butler shows him Skotos’s cased flintlock dueling pistols and loading kit, George leaves a letter demanding a lethal shootout with mutual wills.",
           "refs": [
             14,
-            23
+            20
           ],
           "links": [
             {
@@ -1755,8 +1164,8 @@
           "locator": "Letters 37 & 44 · Unnarrated non-duel",
           "note": "George names the big woods for their shootout; Letter 44 later calls it an anticlimax leaving a disputed question of which twin emerged wearing George’s name.",
           "refs": [
-            23,
-            24
+            20,
+            21
           ],
           "links": [
             {
@@ -1776,7 +1185,7 @@
           "locator": "Compiler’s Note · Both twins vanished",
           "note": "A decade onward, property files confirm Bax held 1300 Riverpath before being declared dead, while George vanished two years ago and the house turned private.",
           "refs": [
-            25
+            22
           ],
           "links": [
             {
@@ -1786,6 +1195,903 @@
             {
               "label": "Letters · Compiler’s Note",
               "hash": "#sorcerers-house-letters?item=u45-compiler"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Emlyn Black",
+      "tint": "#5b487a",
+      "time": "Letters 2 to 22 · Gentle faerie-raised sorcerer",
+      "note": "Ambrosius’s boy apprentice flees through a closed upper pane, teaches Bax three-by-three numen by hearth coals, exposes the pantry door, and names warlock Goldwurm.",
+      "refs": [
+        0,
+        18,
+        5,
+        23
+      ],
+      "stops": [
+        "Closed-Window Room",
+        "Living Room",
+        "Roadside Mailbox & Driveway",
+        "Butler’s Pantry",
+        "Attic",
+        "Goldwurm’s Spire"
+      ],
+      "visits": [
+        {
+          "id": "emlyn/closed-window",
+          "place": "Closed-Window Room",
+          "label": "Fifteen-foot closed-window leap",
+          "locator": "Letter 2 · Archaic sleeves and triannulus",
+          "note": "Startled before dawn wearing wide white sleeves and breeches, young Emlyn drops the brass triannulus and passes straight through the latched upper window.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Timeline · Squatting and deed",
+              "hash": "#sorcerers-house-timeline?event=sh-squat-deed"
+            },
+            {
+              "label": "Letters · Letter 2",
+              "hash": "#sorcerers-house-letters?item=l02"
+            }
+          ]
+        },
+        {
+          "id": "emlyn/numen-parley",
+          "place": "Living Room",
+          "label": "Triannulus lesson and Lupine warning",
+          "locator": "Letters 8, 9 & 22 · Hearth coals",
+          "note": "Lighting his taper from living-room coals, Emlyn teaches Bax three-by-three numen, identifies disguise-master Zwart Black, and confesses accidentally summoning Lupine.",
+          "refs": [
+            18,
+            5,
+            23
+          ],
+          "links": [
+            {
+              "label": "Timeline · Parley with Emlyn",
+              "hash": "#sorcerers-house-timeline?event=sh-emlyn-parley"
+            },
+            {
+              "label": "Letters · Letter 8",
+              "hash": "#sorcerers-house-letters?item=l08"
+            }
+          ]
+        },
+        {
+          "id": "emlyn/mail-flag",
+          "place": "Roadside Mailbox & Driveway",
+          "label": "Meeting the summer postman",
+          "locator": "Letter 9 · Archaic breeches in daylight",
+          "note": "Stepping into bright sunshine beside Bax and Winkle, Emlyn watches the rural mail carrier drop the rusty roadside flag and leave an allowance check.",
+          "refs": [
+            5
+          ],
+          "links": [
+            {
+              "label": "Timeline · Helical stair and coins",
+              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
+            },
+            {
+              "label": "Letters · Letter 9",
+              "hash": "#sorcerers-house-letters?item=l09"
+            }
+          ]
+        },
+        {
+          "id": "emlyn/pantry-door",
+          "place": "Butler’s Pantry",
+          "label": "Opening the overlooked stair door",
+          "locator": "Letter 9 · Secret pantry shortcut",
+          "note": "Tired of climbing narrow closet ladders while hunting Winkle, Emlyn unlatches a concealed rear pantry door giving straight access to the spiral shaft.",
+          "refs": [
+            5
+          ],
+          "links": [
+            {
+              "label": "Timeline · Helical stair and coins",
+              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
+            },
+            {
+              "label": "Letters · Letter 9",
+              "hash": "#sorcerers-house-letters?item=l09"
+            }
+          ]
+        },
+        {
+          "id": "emlyn/gold-alarm",
+          "place": "Attic",
+          "label": "Horror over three gold coins",
+          "locator": "Letter 9 · Runaway money entanglement",
+          "note": "When Bax lifts three Greek gold coins from an escritoire drawer after prematurely snuffing the longlight, alarmed Emlyn bolts from the attic floor.",
+          "refs": [
+            5
+          ],
+          "links": [
+            {
+              "label": "Timeline · Helical stair and coins",
+              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
+            },
+            {
+              "label": "Letters · Letter 9",
+              "hash": "#sorcerers-house-letters?item=l09"
+            }
+          ]
+        },
+        {
+          "id": "emlyn/spire-lore",
+          "place": "Goldwurm’s Spire",
+          "label": "Naming Ambrosius’s killer",
+          "locator": "Letter 9 · Distant hilltop needle",
+          "note": "Pointing past the crank-opened attic dormer over miles of treetops, Emlyn explains that warlock Goldwurm strangled his master Ambrosius and hunts his weapon.",
+          "refs": [
+            5
+          ],
+          "links": [
+            {
+              "label": "Timeline · Helical stair and coins",
+              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
+            },
+            {
+              "label": "Letters · Letter 9",
+              "hash": "#sorcerers-house-letters?item=l09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ieuan Black",
+      "tint": "#733955",
+      "time": "Letters 7 to 23 · Bitter faerie twin",
+      "note": "Emlyn’s colder twin beats Bax hunting the triannulus, shatters an upstairs pane, fails his helical-stair imposture, and chains malevolent Quorn inside his bedroom.",
+      "refs": [
+        4,
+        18,
+        5,
+        9,
+        24
+      ],
+      "stops": [
+        "Closed-Window Room",
+        "Living Room",
+        "Hidden Helical Stair",
+        "Ieuan’s Bedroom"
+      ],
+      "visits": [
+        {
+          "id": "ieuan/smashed-pane",
+          "place": "Closed-Window Room",
+          "label": "Shattering the upstairs window",
+          "locator": "Letter 8 · Broken second-floor glass",
+          "note": "Unlike his gentle brother who slipped past the latched sash, angry Ieuan smashes a second-floor pane while prowling the upper chambers for Winkle.",
+          "refs": [
+            18
+          ],
+          "links": [
+            {
+              "label": "Timeline · Parley with Emlyn",
+              "hash": "#sorcerers-house-timeline?event=sh-emlyn-parley"
+            },
+            {
+              "label": "Letters · Letter 8",
+              "hash": "#sorcerers-house-letters?item=l08"
+            }
+          ]
+        },
+        {
+          "id": "ieuan/beating-spit",
+          "place": "Living Room",
+          "label": "Night assault and carpet insult",
+          "locator": "Letters 7 & 23 · Parlor confrontations",
+          "note": "Ieuan beats Bax hunting the hat-shelf triannulus until a vanishing ringed rescuer intervenes; weeks later he steps in during a draft and spits onto the rug.",
+          "refs": [
+            4,
+            24
+          ],
+          "links": [
+            {
+              "label": "Timeline · Ieuan’s assault",
+              "hash": "#sorcerers-house-timeline?event=sh-ieuan-beating"
+            },
+            {
+              "label": "Letters · Letter 7",
+              "hash": "#sorcerers-house-letters?item=l07"
+            }
+          ]
+        },
+        {
+          "id": "ieuan/impostor-stair",
+          "place": "Hidden Helical Stair",
+          "label": "Imposture exposed on corkscrew",
+          "locator": "Letter 9 · Failing the George test",
+          "note": "Posing as Emlyn near the spiral stairhead, Ieuan slips by calling Winkle male and accepting the name George Dunn before fleeing down past biting fox teeth.",
+          "refs": [
+            5
+          ],
+          "links": [
+            {
+              "label": "Timeline · Helical stair and coins",
+              "hash": "#sorcerers-house-timeline?event=sh-helical-coins"
+            },
+            {
+              "label": "Letters · Letter 9",
+              "hash": "#sorcerers-house-letters?item=l09"
+            }
+          ]
+        },
+        {
+          "id": "ieuan/bedroom-den",
+          "place": "Ieuan’s Bedroom",
+          "label": "Dead animals and collared dwarf",
+          "locator": "Letters 9 & 17 · Crowded upper chamber",
+          "note": "Inside a cluttered chamber ringed with black antiques, a dead fox and rabbit lie by his bed before Ieuan clears them out and chains Quorn to the jamb.",
+          "refs": [
+            5,
+            9
+          ],
+          "links": [
+            {
+              "label": "Timeline · Evicting Old Nick",
+              "hash": "#sorcerers-house-timeline?event=sh-evict-nick"
+            },
+            {
+              "label": "Letters · Letter 17",
+              "hash": "#sorcerers-house-letters?item=l17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Quorn",
+      "tint": "#6c4a3a",
+      "time": "Letters 17 & 31 · Collared ironskin dwarf",
+      "note": "Tethered by Ieuan to an upstairs door staple, malevolent dwarf Quorn breaks loose into the candlelit cellar before house-master Bax banishes him by command.",
+      "refs": [
+        9,
+        12
+      ],
+      "stops": [
+        "Ieuan’s Bedroom",
+        "Locked Candlelit Room"
+      ],
+      "visits": [
+        {
+          "id": "quorn/chained-jamb",
+          "place": "Ieuan’s Bedroom",
+          "label": "Collared at the door staple",
+          "locator": "Letter 17 · Steel collar and curses",
+          "note": "Left tethered by Ieuan to a heavy iron staple driven into the bedroom door frame, ugly muscular Quorn lunges and snatches angrily at Bax’s belt.",
+          "refs": [
+            9
+          ],
+          "links": [
+            {
+              "label": "Timeline · Evicting Old Nick",
+              "hash": "#sorcerers-house-timeline?event=sh-evict-nick"
+            },
+            {
+              "label": "Letters · Letter 17",
+              "hash": "#sorcerers-house-letters?item=l17"
+            }
+          ]
+        },
+        {
+          "id": "quorn/cellar-banished",
+          "place": "Locked Candlelit Room",
+          "label": "Ironskin broken by owner’s word",
+          "locator": "Letter 31 · Expelled from the cellar",
+          "note": "Wearing a snapped chain over bound captives, Quorn laughs off a misfiring flintlock yet turns gray and bolts the instant owner Bax orders him out.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nicholas the Butler",
+      "tint": "#4a3b47",
+      "time": "Letters 14 to 42 · Trough-grown vampire butler",
+      "note": "Kept separate from Zwart Black, the skeletal homunculus sealed inside AQ1313’s rear trunk breaks loose on George’s arrival before being cornered and locked back inside.",
+      "refs": [
+        8,
+        16,
+        12,
+        14,
+        17,
+        19
+      ],
+      "stops": [
+        "Three-Bay Garage",
+        "Roadside Mailbox & Driveway",
+        "Front Porch & Reception",
+        "Living Room",
+        "Three-Bay Garage"
+      ],
+      "visits": [
+        {
+          "id": "nicholas/trunk-sealed",
+          "place": "Three-Bay Garage",
+          "label": "Rattling inside strapped trunk",
+          "locator": "Letters 14 & 28 · Bay 3 confinement",
+          "note": "Confined inside the antique limousine’s heavy four-man rear luggage trunk, Nicholas rattles during restoration and scratches violently when locksmith Les picks the lock.",
+          "refs": [
+            8,
+            16
+          ],
+          "links": [
+            {
+              "label": "Timeline · Garage limousine opened",
+              "hash": "#sorcerers-house-timeline?event=sh-garage-limousine"
+            },
+            {
+              "label": "Letters · Letter 14",
+              "hash": "#sorcerers-house-letters?item=l14"
+            }
+          ]
+        },
+        {
+          "id": "nicholas/trunk-freed",
+          "place": "Roadside Mailbox & Driveway",
+          "label": "Freed from buckled leather straps",
+          "locator": "Letter 31 · George opens the rack",
+          "note": "When skeptical George ignores Bax’s shouts and unbuckles the trunk on the dark driveway, a tall skeletal figure in rusty black rises with burning eyes.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "nicholas/porch-bow",
+          "place": "Front Porch & Reception",
+          "label": "Bowing as Nicholas the butler",
+          "locator": "Letter 31 · Marching through the door",
+          "note": "Bowing stiffly in the headlights, the gaunt homunculus announces himself as Nicholas, the butler, and stalks straight through the open front door into shadow.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "nicholas/parlor-escape",
+          "place": "Living Room",
+          "label": "Vanishing into expanding rooms",
+          "locator": "Letters 31 & 36 · Pursued indoors",
+          "note": "Chased across the dark parlor by furious George, the blood-drinking butler melts into the house’s shifting rooms before raiding households two miles downriver.",
+          "refs": [
+            12,
+            14
+          ],
+          "links": [
+            {
+              "label": "Letters · Letter 36",
+              "hash": "#sorcerers-house-letters?item=l36"
+            },
+            {
+              "label": "Letters · Vampire capture splits",
+              "hash": "#sorcerers-house-letters?item=split-vampire"
+            }
+          ]
+        },
+        {
+          "id": "nicholas/trunk-relocked",
+          "place": "Three-Bay Garage",
+          "label": "Cornered and phoning from trunk",
+          "locator": "Letters 41–42 · Locked back inside",
+          "note": "Driven back into the strapped trunk by Zwart, George, Doris, and Orizia, trapped Nicholas calls Bax on Doris’s phone moments before the key turns.",
+          "refs": [
+            17,
+            19
+          ],
+          "links": [
+            {
+              "label": "Timeline · Trapping Nicholas in trunk",
+              "hash": "#sorcerers-house-timeline?event=sh-nicholas-capture"
+            },
+            {
+              "label": "Letters · Letter 42",
+              "hash": "#sorcerers-house-letters?item=l42"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Doris Rose Griffin",
+      "tint": "#3c6e7a",
+      "time": "Letters 5 to 42 · Country Hill realtor and ally",
+      "note": "Shrewd tattooed realtor Doris picks Bax up along the driveway, braves spiders and a giant rat in the cellar abyss, and returns armed to help lock Nicholas’s trunk.",
+      "refs": [
+        3,
+        7,
+        12,
+        17,
+        19
+      ],
+      "stops": [
+        "Roadside Mailbox & Driveway",
+        "Laundry Room",
+        "Vast Subterranean Cavern",
+        "Locked Candlelit Room",
+        "Butler’s Pantry",
+        "Three-Bay Garage"
+      ],
+      "visits": [
+        {
+          "id": "doris/driveway-pickups",
+          "place": "Roadside Mailbox & Driveway",
+          "label": "Sedan pickups and lawn escape",
+          "locator": "Letters 5, 12 & 31 · Driveway departures",
+          "note": "Doris honks outside to drive Bax to Lakeshore and Country Hill, and later rams George’s car across the dark lawn rushing injured Cathy to emergency care.",
+          "refs": [
+            3,
+            7,
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Releasing Winkle",
+              "hash": "#sorcerers-house-timeline?event=sh-lakeshore-winkle"
+            },
+            {
+              "label": "Letters · Letter 5",
+              "hash": "#sorcerers-house-letters?item=l05"
+            }
+          ]
+        },
+        {
+          "id": "doris/laundry-heels",
+          "place": "Laundry Room",
+          "label": "Descending stairs in high heels",
+          "locator": "Letter 31 · Borrowed shirt and flashlight",
+          "note": "Wearing Bax’s old shirt and trousers while keeping her heels, worried Doris climbs down the open bulkhead steps past the cold furnace and new laundry machines.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "doris/cavern-rat",
+          "place": "Vast Subterranean Cavern",
+          "label": "Giant rat tangles her hair",
+          "locator": "Letter 31 · Panic amid giant spiders",
+          "note": "When a monstrous rat latches onto her hair under cobwebbed rock, weeping Doris begs to turn back before climbing steep uneven stairs toward cellar screams.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "doris/candlelit-witness",
+          "place": "Locked Candlelit Room",
+          "label": "Witnessing Quorn’s expulsion",
+          "locator": "Letter 31 · Tending injured survivors",
+          "note": "Holding her beam on the splintered doorway as Bax banishes Quorn, Doris steps inside to steady weeping Orizia and help unbound reporter Cathy Ruth walk.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "doris/pantry-climb",
+          "place": "Butler’s Pantry",
+          "label": "Direct escape up pantry steps",
+          "locator": "Letter 31 · Skipping the dark cavern",
+          "note": "Grateful to bypass the spider-haunted abyss, Doris follows Winker straight out the unbroken cellar doorway into the pantry toward her parked sedan.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "doris/garage-trap",
+          "place": "Three-Bay Garage",
+          "label": "Armed return at the trunk",
+          "locator": "Letters 41–42 · Locking vampire Nicholas",
+          "note": "Turned back by late Ted’s weeping apparition, Doris takes a pistol from Zwart and helps George and Orizia herd Nicholas inside the limousine trunk.",
+          "refs": [
+            17,
+            19
+          ],
+          "links": [
+            {
+              "label": "Timeline · Trapping Nicholas in trunk",
+              "hash": "#sorcerers-house-timeline?event=sh-nicholas-capture"
+            },
+            {
+              "label": "Letters · Letter 42",
+              "hash": "#sorcerers-house-letters?item=l42"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Madame Orizia Pogach",
+      "tint": "#7e5185",
+      "time": "Letters 20 to 43 · Astral psychic and claimant",
+      "note": "Combining genuine astral sight with shameless invoicing, Madame Orizia crosses the bedroom portal in trance, survives Quorn’s cellar, and joins the trunk capture before billing solo credit.",
+      "refs": [
+        11,
+        12,
+        17,
+        19,
+        25
+      ],
+      "stops": [
+        "Master Bedroom",
+        "Primeval Faerie Forest",
+        "Locked Candlelit Room",
+        "Butler’s Pantry",
+        "Three-Bay Garage"
+      ],
+      "visits": [
+        {
+          "id": "orizia/bedroom-threshold",
+          "place": "Master Bedroom",
+          "label": "Astral crossing past the sill",
+          "locator": "Letter 20 · Spirit arrival at 1300",
+          "note": "Fulfilling her promised psychic contact, Orizia projects into the master bedroom’s portal threshold, crossing out through the tall window into another wood.",
+          "refs": [
+            11
+          ],
+          "links": [
+            {
+              "label": "Timeline · Primeval forest portal",
+              "hash": "#sorcerers-house-timeline?event=sh-forest-portal"
+            },
+            {
+              "label": "Letters · Letter 20",
+              "hash": "#sorcerers-house-letters?item=l20"
+            }
+          ]
+        },
+        {
+          "id": "orizia/forest-trance",
+          "place": "Primeval Faerie Forest",
+          "label": "Blind trance among white deer",
+          "locator": "Letter 20 · Naming Winker a fox",
+          "note": "Groping blindly until Bax grips her arm, astral Orizia mistakes him for George, names Winker Inari a fox spirit, and vanishes behind agile Old Nick.",
+          "refs": [
+            11
+          ],
+          "links": [
+            {
+              "label": "Timeline · Primeval forest portal",
+              "hash": "#sorcerers-house-timeline?event=sh-forest-portal"
+            },
+            {
+              "label": "Letters · Letter 20",
+              "hash": "#sorcerers-house-letters?item=l20"
+            }
+          ]
+        },
+        {
+          "id": "orizia/cellar-captive",
+          "place": "Locked Candlelit Room",
+          "label": "Rescued half-naked from Quorn",
+          "locator": "Letter 31 · Waiving her fee in shock",
+          "note": "Trapped in the candlelit vault after flying to Medicine Man, shaken half-naked Orizia begs Bax for clothes and swears she will waive her psychic fee.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "orizia/pantry-retreat",
+          "place": "Butler’s Pantry",
+          "label": "Escorted out to ground level",
+          "locator": "Letter 31 · Shivering upstairs exit",
+          "note": "Wrapped hastily after the cellar ordeal, Orizia climbs behind Winker from the candlelit room into the butler’s pantry and retreats toward the front lawn.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "orizia/trunk-invoice",
+          "place": "Three-Bay Garage",
+          "label": "Trunk capture and inflated bill",
+          "locator": "Letters 41–43 · False solo claim",
+          "note": "Assisting Zwart, George, and Doris as Nicholas is locked inside AQ1313’s trunk, Orizia promptly mails Bax an inflated invoice claiming sole credit for the trap.",
+          "refs": [
+            17,
+            19,
+            25
+          ],
+          "links": [
+            {
+              "label": "Timeline · Trapping Nicholas in trunk",
+              "hash": "#sorcerers-house-timeline?event=sh-nicholas-capture"
+            },
+            {
+              "label": "Letters · Letter 43",
+              "hash": "#sorcerers-house-letters?item=l43"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cathy Ruth",
+      "tint": "#9e6d36",
+      "time": "Letters 12 to 31 · Sentinel reporter",
+      "note": "Medicine Man Sentinel reporter Cathy Ruth fences with Bax in the parlor, rashly returns for a solo tour, endures Quorn’s cellar captivity, and escapes to emergency care.",
+      "refs": [
+        7,
+        26,
+        12
+      ],
+      "stops": [
+        "Living Room",
+        "Locked Candlelit Room",
+        "Butler’s Pantry",
+        "Roadside Mailbox & Driveway"
+      ],
+      "visits": [
+        {
+          "id": "cathy/parlor-bargain",
+          "place": "Living Room",
+          "label": "Exclusive bargain and silver note",
+          "locator": "Letters 12 & 26 · Returning Skotos’s slip",
+          "note": "Coerced by Bax into an exclusive bargain, Sentinel reporter Cathy meets Lupine in the parlor, returns Skotos’s unsigned note, and ventures inside alone before midnight.",
+          "refs": [
+            7,
+            26
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cathy and Hardaway",
+              "hash": "#sorcerers-house-timeline?event=sh-cathy-hardaway"
+            },
+            {
+              "label": "Letters · Letter 26",
+              "hash": "#sorcerers-house-letters?item=l26"
+            }
+          ]
+        },
+        {
+          "id": "cathy/cellar-bound",
+          "place": "Locked Candlelit Room",
+          "label": "Cut free from Quorn’s cords",
+          "locator": "Letter 31 · Bound behind the dwarf",
+          "note": "Found bruised and tied behind Quorn inside the candlelit vault, injured Cathy Ruth is cut free once Bax expels the dwarf by house ownership.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "cathy/pantry-rescue",
+          "place": "Butler’s Pantry",
+          "label": "Supported up the pantry stair",
+          "locator": "Letter 31 · Leaving the cellar vault",
+          "note": "Leaning on Bax and Doris after Winker opens the unbroken cellar door, battered Cathy climbs directly into the butler’s pantry toward safety outside.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "cathy/driveway-hospital",
+          "place": "Roadside Mailbox & Driveway",
+          "label": "Rushed past George’s blocking car",
+          "locator": "Letter 31 · Midnight emergency drive",
+          "note": "Helped into Doris’s sedan as George tries blocking the exit, shaken Cathy speeds across the front turf toward Medicine Man’s emergency ward.",
+          "refs": [
+            12
+          ],
+          "links": [
+            {
+              "label": "Timeline · Cellar cavern and Nicholas",
+              "hash": "#sorcerers-house-timeline?event=sh-cellar-nicholas"
+            },
+            {
+              "label": "Letters · Letter 31",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Officer Kate Finn",
+      "tint": "#2e5e7a",
+      "time": "Letters 11 & 38 · Patrol officer and ally",
+      "note": "Driving Bax home on Star Paxton’s murder night, young Officer Kate Finn returns off-duty per Manjushri’s oracle to inspect the expanding house and Goldwurm’s Spire.",
+      "refs": [
+        6,
+        15
+      ],
+      "stops": [
+        "Front Porch & Reception",
+        "Master Bedroom",
+        "Attic",
+        "Goldwurm’s Spire"
+      ],
+      "visits": [
+        {
+          "id": "kate/patrol-dropoff",
+          "place": "Front Porch & Reception",
+          "label": "Driving Bax home on patrol",
+          "locator": "Letter 11 · Star Paxton murder night",
+          "note": "Escorting Bax back from Martha Murrey’s yard after Star Paxton’s slaying, Officer Kate Finn drops him at the dark porch minutes before he finds the severed leg.",
+          "refs": [
+            6
+          ],
+          "links": [
+            {
+              "label": "Timeline · Star Paxton slain",
+              "hash": "#sorcerers-house-timeline?event=sh-star-paxton"
+            },
+            {
+              "label": "Letters · Letter 11",
+              "hash": "#sorcerers-house-letters?item=l11"
+            }
+          ]
+        },
+        {
+          "id": "kate/impossible-tour",
+          "place": "Master Bedroom",
+          "label": "Touring impossible extra rooms",
+          "locator": "Letter 38 · Off-duty inspection",
+          "note": "Hired off-duty following Manjushri’s counsel, Kate Finn walks through studios, conservatory, and laboratory suites far too vast to fit within the white outer walls.",
+          "refs": [
+            15
+          ],
+          "links": [
+            {
+              "label": "Timeline · Manjushri and the Spire",
+              "hash": "#sorcerers-house-timeline?event=sh-manjushri-spire"
+            },
+            {
+              "label": "Letters · Letter 38",
+              "hash": "#sorcerers-house-letters?item=l38"
+            }
+          ]
+        },
+        {
+          "id": "kate/attic-dormer",
+          "place": "Attic",
+          "label": "Prying open the painted sash",
+          "locator": "Letter 38 · Testing for trick glass",
+          "note": "Suspecting optical illusions beneath the dark rafters, Kate pries open the painted attic dormer and feels live cool wind sweeping in off endless forest.",
+          "refs": [
+            15
+          ],
+          "links": [
+            {
+              "label": "Timeline · Manjushri and the Spire",
+              "hash": "#sorcerers-house-timeline?event=sh-manjushri-spire"
+            },
+            {
+              "label": "Letters · Letter 38",
+              "hash": "#sorcerers-house-letters?item=l38"
+            }
+          ]
+        },
+        {
+          "id": "kate/spire-vow",
+          "place": "Goldwurm’s Spire",
+          "label": "Police silence over the spire",
+          "locator": "Letter 38 · Sea-serpent log vow",
+          "note": "Warning that townsfolk would torch 1300 Riverpath if they saw Goldwurm’s hilltop tower, Kate likens the spire to unreported ship-log monsters and vows silence.",
+          "refs": [
+            15
+          ],
+          "links": [
+            {
+              "label": "Timeline · Manjushri and the Spire",
+              "hash": "#sorcerers-house-timeline?event=sh-manjushri-spire"
+            },
+            {
+              "label": "Letters · Letter 38",
+              "hash": "#sorcerers-house-letters?item=l38"
             }
           ]
         }

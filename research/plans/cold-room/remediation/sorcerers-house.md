@@ -1,6 +1,6 @@
 # P1 Cold-Room Remediation Plan — *The Sorcerer’s House*
 
-- **Group:** `sorcerers-house` (`5` live sheets) · **Priority:** **P1 (Second)**
+- **Group:** `sorcerers-house` (`5` live sheets) · **Priority:** **P1 (Second)** · **Status:** **COMPLETE (2026-12-21)**
 - **Master Plan:** [`README.md`](README.md) · **Baseline Commit:** `f58e7670` · **Evaluation:** [`../evaluations/sorcerers-house.md`](../evaluations/sorcerers-house.md)
 - **Primary Corpus Proof:** All `46` units (`Letters 1–44`, `Compiler’s Note`, `Significant Names`) remain verified in `$CORPUS_DIR/extractions/sorcerers-house/cold-room/`; no re-extraction is required.
 
@@ -62,7 +62,7 @@
 
 ## 3. Verification & Visual Sign-Off Checklist
 
-- [ ] Side-by-side Chromium PNG sign-off of `sorcerers-house` against `beowulf`/`yggdrasil`/`xibalba` (verifying all 3 portal vignettes, cellar glow, and hillside contours) and `sorcerers-house-letters` / `sorcerers-house-genealogy` at full plate + 4 quadrants + desktop/phone reader.
-- [ ] Preserve all Wave 21 `frames/3` (`all-letters`) & `frames/4` (`trace-letter-44`) witnesses, `Living Room` co-location oracle, and `46/46` primary unit coverage.
-- [ ] Pass `review.js` (`[]`), `depth.js` (`1.000`, `0` weak), `cite-check.js --group sorcerers-house` (`0/0`), `lint-canon.js` (`0` errors), full-corpus `check_leakage.py` (`0` spans `>= 12` words), byte-idempotence, and full `node --test`.
-- [ ] Update `evaluations/sorcerers-house.md` with post-remediation scores.
+- [x] Side-by-side Chromium PNG sign-off of `sorcerers-house` (`horizon: 958`, `1,195` structs, `229.1 / 320 KiB` SVG, all 3 portal vignettes, glowing cellar vaults, twilight sky, and 12 unbundled solo routes across 3 redraw rounds) against `beowulf`/`yggdrasil`/`xibalba`, `sorcerers-house-letters` (`61.5 / 224 KiB` SVG, `correspondenceComb`, Orizia’s refracting prism, focal `L44` wax-seal & Fox Sword *ken*, 4 curated tours across 3 rounds) against `wizard-knight-oaths`, `sorcerers-house-genealogy` (`44.9 / 96 KiB` SVG, 5 horizontal generational bands, `46/46` zoom-1 edges, `0` hidden, `1` orthogonal crossover, 5 solid anchors, 2 engraved masthead vignettes across 3 rounds) against `wizard-knight-genealogy`, plus 2-round visual QA on `medicine-man` and `timeline` (full plate + 4 quadrants + Ink style + desktop/phone reader).
+- [x] Preserved all Wave 21 `frames/3` (`all-letters`) & `frames/4` (`trace-letter-44`) witnesses, `Living Room` co-location oracle (`routes[0]` Baxter Dunn & `routes[1]` Winkle / Winker Inari), `61` canonical board IDs, `42` named cast, `40` timeline events, and `46/46` primary unit coverage.
+- [x] Passed `check.js`, `review.js --all` (`0/0` on all 5 sheets), `depth.js` (`1.000`, `0` weak on all 5), `cite-check.js --group sorcerers-house` (`0/0`), `lint-canon.js` (`771 sheets, 0 errors`), `guide.js --check`, full-corpus `check_leakage.py` (`0` spans `>= 12` words across `6,161,046` n-grams), byte-idempotence, and full `node --test tests/*.test.js`.
+- [x] Updated `evaluations/sorcerers-house.md` (and private corpus mirror) with post-remediation metrics and honest re-scored rubric (`39 / 40 = 4.88 / 5`, `GO`).

@@ -93,6 +93,17 @@ test("letters board indexes all 46 units, preserves Wave 21 presets, and keeps L
     assert.ok(specIds.has(id), `board includes ${id}`);
   }
   assert.equal(w.geography.sources.length, 46, "all 46 primary-text units cited");
+
+  // P1 craft & tour locks: correspondenceComb + iconic sculpted shapes + 4 curated step-through routes.
+  const lettersSrc = fs.readFileSync(path.join(GEN_DIR, "sorcerers-house", "letters.js"), "utf8");
+  assert.match(lettersSrc, /correspondenceComb/, "letters board uses tools/kit/board.js correspondenceComb");
+  const shapeCount = w.geography.spec.filter((m) => m.mark === "shape").length;
+  assert.ok(shapeCount >= 20, `letters board uses iconic sculpted shape motifs (${shapeCount} >= 20)`);
+  const boardRoutes = w.books[0].routes;
+  assert.equal(boardRoutes.length, 4, "letters board ships 4 curated step-through tours");
+  const boardVisits = boardRoutes.reduce((n, r) => n + (r.visits?.length || 0), 0);
+  assert.ok(boardVisits >= 30, `letters board ships rich authored tour visits (${boardVisits} >= 30)`);
+  for (const r of boardRoutes) assert.equal(r.visits?.length, r.stops.length, `${r.name} has visit per stop`);
 });
 
 test("genealogy purges all canon hallucinations, keeps 42 named figures, and forms one connected graph", () => {
@@ -102,6 +113,10 @@ test("genealogy purges all canon hallucinations, keeps 42 named figures, and for
 
   assert.equal(depth.genealogyComponents(g), 1, "one connected component");
   assert.equal(depth.genealogyOrphans(g).length, 0, "zero zoom-1 orphans");
+  assert.equal(g.edges.filter((e) => (e.minZoom ?? 1) > 1).length, 0, "all 46 genealogy edges visible at zoom 1");
+  assert.equal(g.bands.length, 5, "5 full-width horizontal generational bands (no 2×2 box grid)");
+  assert.equal(g.vignettes?.length, 2, "2 engraved masthead vignettes");
+  assert.ok(g.nodes.filter((n) => n.solid).length >= 5, "5 primary solid anchor cards");
   assert.equal(g.nodes.length, 42, "42 named cast figures");
   assert.ok(!g.nodes.some((n) => /trunk/i.test(n.name)), "no Luggage Trunk prop-card");
 
@@ -152,8 +167,10 @@ test("genealogy purges all canon hallucinations, keeps 42 named figures, and for
   }
 });
 
-test("elevation cutaway anchors cartouche in open sky, ground-floor portals, 3-chamber cellar, and route visits", () => {
+test("elevation cutaway anchors cartouche in open sky, horizon 958 chiaroscuro, ground-floor portals, 3-chamber cellar, and 12 solo routes", () => {
   const w = byId.get("sorcerers-house");
+  assert.equal(w.geography.horizon, 958, "full-bleed painted elevation uses horizon: 958");
+  assert.ok(w.geography.structures.length >= 1000, `rich illuminated-folio structures (${w.geography.structures.length} >= 1000)`);
   assert.ok(w.geography.cartouche[0] < 260 && w.geography.cartouche[1] < 120, "cartouche sits in open left sky");
   const allPlaces = [...Object.keys(w.places.settlements), ...Object.keys(w.places.estimates || {})];
   for (const needle of [
@@ -164,9 +181,12 @@ test("elevation cutaway anchors cartouche in open sky, ground-floor portals, 3-c
     assert.ok(allPlaces.some((p) => p.includes(needle)), `elevation includes ${needle}`);
   }
   const routes = w.books[0].routes;
-  assert.ok(routes.length >= 6, "at least 6 routes");
+  assert.equal(routes[0].name, "Baxter Dunn", "leads with unbroken protagonist Baxter Dunn");
+  assert.equal(routes[1].name, "Winkle / Winker Inari", "routes[1] keeps Winkle / Winker Inari for co-location oracle");
+  assert.ok(routes.length >= 12, `at least 12 unbundled single-character routes (${routes.length} >= 12)`);
+  assert.ok(!routes.some((r) => /&/.test(r.name)), "zero grab-bag multi-character bundle routes");
   const totalVisits = routes.reduce((n, r) => n + (r.visits?.length || 0), 0);
-  assert.ok(totalVisits >= 60, `rich route visits (${totalVisits} >= 60)`);
+  assert.ok(totalVisits >= 80, `rich route visits (${totalVisits} >= 80)`);
   for (const r of routes) assert.ok(r.visits?.length === r.stops.length, `${r.name} has visit per stop`);
 });
 
@@ -195,8 +215,15 @@ test("chronicle timeline exposes L24 flashback, L34/L33 reversal, L41/L42 simult
   assert.match(evById.get("sh-ambrosius-murder").note, /Goldwurm/i);
   assert.ok(!/from Faerie/i.test(evById.get("sh-george-challenge").note), "L37 is not written from Faerie");
 
-  const visits = w.books[0].routes.reduce((n, r) => n + (r.visits?.length || 0), 0);
-  assert.ok(visits >= 70, `timeline route visits (${visits} >= 70)`);
+  const tlRoutes = w.books[0].routes;
+  assert.equal(tlRoutes[0].name, "The Sorcerer’s House — Complete Chronology", "leads with 40-event complete chronology tour");
+  assert.equal(tlRoutes[0].stops.length, 40, "complete chronology covers all 40 events in reading order");
+  assert.ok(tlRoutes.length >= 11, `complete chronology + unbundled solo lifelines (${tlRoutes.length} >= 11)`);
+  assert.ok(!tlRoutes.some((r) => /&/.test(r.name)), "zero composite multi-character lifeline bundles");
+  const eventNotes = new Set(g.events.map((e) => e.note));
+  const allVisits = tlRoutes.flatMap((r) => r.visits || []);
+  assert.ok(allVisits.length >= 130, `timeline route visits (${allVisits.length} >= 130)`);
+  assert.equal(allVisits.filter((v) => eventNotes.has(v.note)).length, 0, "0 duplicate visit notes vs event notes");
 
   // Every actor referenced on events is declared in dynamic.actors with a valid color/id.
   const actorIds = new Set(g.dynamic.actors.map((a) => a.id));

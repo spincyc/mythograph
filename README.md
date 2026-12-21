@@ -65,7 +65,7 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **307 literary and screen collections** contain **771 sheets** with 2,481 named regions and zones. Explore the 257 geographical sheets below, the [163 timelines](docs/chronology.md), or the [82 genealogies and 269 analytical diagrams](docs/representations.md).
+The **307 literary and screen collections** contain **771 sheets** with 2,482 named regions and zones. Explore the 257 geographical sheets below, the [163 timelines](docs/chronology.md), or the [82 genealogies and 269 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **675 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1548 local records, including 679 geographical selections, 460 timeline selections, 127 genealogy guides and 282 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -288,7 +288,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [The Signal-Man · Down the cutting](data/signal-man/map.json) | Elevation | 1 | 4 | 4 | 0 | 0 | 27 |
 | [The Adventurous Simplicissimus · The book at sea](data/simplicissimus/map.json) | Land | 1 | 3 | 11 | 0 | 0 | 45 |
 | [Snow Crash · One pizza, two couriers](data/snow-crash/map.json) | Urban Survey | 1 | 0 | 12 | 0 | 0 | 39 |
-| [The Sorcerer's House · Baxendale House](data/sorcerers-house/map.json) | Elevation | 1 | 4 | 7 | 0 | 0 | 36 |
+| [The Sorcerer's House · Baxendale House](data/sorcerers-house/map.json) | Elevation | 1 | 4 | 12 | 0 | 0 | 51 |
 | [The Sorcerer’s House · Medicine Man & the River Valley](data/sorcerers-house-medicine-man/map.json) | Land | 1 | 5 | 9 | 0 | 0 | 45 |
 | [The Space Trilogy · The fourth ring](data/space-trilogy/map.json) | Star Chart | 3 | 4 | 4 | 0 | 0 | 27 |
 | [The Sprawl trilogy · Where the body goes](data/sprawl-crossings/map.json) | Land | 3 | 5 | 9 | 0 | 0 | 45 |
@@ -328,7 +328,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [Winesburg, Ohio · Light on the snow](data/winesburg-land/map.json) | Urban Survey | 1 | 0 | 13 | 0 | 0 | 42 |
 | [Written on the Dark · Ice in Orane](data/written-on-the-dark/map.json) | Elevation | 1 | 11 | 11 | 0 | 0 | 69 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 4 | 16 | 0 | 0 | 63 |
-| **Total** |  | **679** | **1,669** | **9,588** | **1,373** | **1,095** | **34,542** |
+| **Total** |  | **679** | **1,669** | **9,593** | **1,373** | **1,095** | **34,557** |
 
 <!-- /guide -->
 

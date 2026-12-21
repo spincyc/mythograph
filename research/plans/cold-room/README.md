@@ -15,7 +15,7 @@ Canonical directory for the per-book cold-room full-text protocol, reusable temp
 | Book / Group | Plan | Status | Evaluation | Remediation Plan |
 | --- | --- | --- | --- | --- |
 | *Pirate Freedom* (`pirate-freedom`) | [`books/pirate-freedom.md`](books/pirate-freedom.md) | Pilot complete · **P2 remediation queued** | [`evaluations/pirate-freedom.md`](evaluations/pirate-freedom.md) | [`remediation/pirate-freedom.md`](remediation/pirate-freedom.md) |
-| *The Sorcerer's House* (`sorcerers-house`) | [`books/sorcerers-house.md`](books/sorcerers-house.md) | Complete · **P1 remediation queued** | [`evaluations/sorcerers-house.md`](evaluations/sorcerers-house.md) | [`remediation/sorcerers-house.md`](remediation/sorcerers-house.md) |
+| *The Sorcerer's House* (`sorcerers-house`) | [`books/sorcerers-house.md`](books/sorcerers-house.md) | Complete · **P1 remediated** | [`evaluations/sorcerers-house.md`](evaluations/sorcerers-house.md) | [`remediation/sorcerers-house.md`](remediation/sorcerers-house.md) |
 | *The Wizard Knight* (`wizard-knight`) | [`books/wizard-knight.md`](books/wizard-knight.md) | Complete · **P0 remediated** | [`evaluations/wizard-knight.md`](evaluations/wizard-knight.md) | [`remediation/wizard-knight.md`](remediation/wizard-knight.md) |
 
 ## Cross-Suite Visual Craft & Route UX Remediation
