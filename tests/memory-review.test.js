@@ -22,11 +22,15 @@ test("the elder guides Able while the younger Toug waits at the grotto and rides
 });
 
 test("Able and Escan return to Kingsdoom after the descent on both sheets", () => {
-  const wRoute = route("wizard-knight-worlds", "Able & Lord Escan — Down to Niflheim");
-  const wIdx = wRoute.stops.indexOf("Niflheim Ice Throne");
-  assert.ok(wIdx >= 0);
-  assert.equal(wRoute.stops.at(-1), "Thortower Upper Hall");
-  const lRoute = route("wizard-knight-mythgarthr", "Able — Redhall, Thortower & the River Battle");
+  const wEscan = route("wizard-knight-worlds", "Lord Escan");
+  const wEscanIdx = wEscan.stops.indexOf("Niflheim Ice Throne");
+  assert.ok(wEscanIdx >= 0);
+  assert.equal(wEscan.stops.at(-1), "Thortower Upper Hall");
+  const wAble = route("wizard-knight-worlds", "Sir Able of the High Heart");
+  const wAbleIdx = wAble.stops.indexOf("Niflheim Ice Throne");
+  assert.ok(wAbleIdx >= 0);
+  assert.ok(wAble.stops.indexOf("Thortower Upper Hall", wAbleIdx) > wAbleIdx);
+  const lRoute = route("wizard-knight-mythgarthr", "Sir Able of the High Heart");
   const lIdx = lRoute.stops.indexOf("Thortower");
   assert.ok(lIdx >= 0);
   assert.equal(lRoute.stops[lIdx + 1], "Kingsdoom");

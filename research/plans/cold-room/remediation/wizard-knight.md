@@ -1,6 +1,6 @@
 # P0 Cold-Room Remediation Plan — *The Wizard Knight*
 
-- **Group:** `wizard-knight` (`5` live sheets) · **Priority:** **P0 (First)**
+- **Group:** `wizard-knight` (`5` live sheets) · **Priority:** **P0 (First)** · **Status:** **COMPLETE (2026-12-21)**
 - **Master Plan:** [`README.md`](README.md) · **Baseline Commit:** `104cf143` · **Evaluation:** [`../evaluations/wizard-knight.md`](../evaluations/wizard-knight.md)
 - **Primary Corpus Proof:** All `113` units remain verified in `$CORPUS_DIR/extractions/wizard-knight/cold-room/`; no re-extraction is required. This remediation rebuilds presentation craft, elevation illustration quality, and reader route UX while preserving `100%` unit coverage and all canon locks.
 
@@ -80,7 +80,7 @@
 
 ## 3. Verification & Visual Sign-Off Checklist
 
-- [ ] Render `wizard-knight-worlds` full plate + 4 quadrant crops + Ink style + desktop/phone interactive reader via Chromium CDP and compare **directly side-by-side** against `beowulf`, `yggdrasil`, and `xibalba` across at least 3 redraw rounds.
-- [ ] Verify single-click continuity: selecting `Sir Able of the High Heart` in either volume traces his complete journey end-to-end on both `wizard-knight-worlds` and `wizard-knight-mythgarthr`.
-- [ ] Pass `review.js` (`[]`), `depth.js` (`1.000`, `0` weak), `cite-check.js --group wizard-knight` (`0/0`), `lint-canon.js` (`0` errors), `guide.js --check`, byte-idempotence, full-corpus `check_leakage.py` (`0` spans `>= 12` words), and full `node --test tests/*.test.js`.
-- [ ] Update `evaluations/wizard-knight.md` with post-remediation metrics and honest re-scored rubric.
+- [x] Render `wizard-knight-worlds` full plate + 4 quadrant crops + Ink style + desktop/phone interactive reader via Chromium CDP and compare **directly side-by-side** against `beowulf`, `yggdrasil`, and `xibalba` across at least 3 redraw rounds (`801` structs, `229.3 / 320 KiB` SVG, `horizon: 958`, `0` flat strata bars).
+- [x] Verify single-click continuity: selecting `Sir Able of the High Heart` in either volume traces his complete journey end-to-end on both `wizard-knight-worlds` (`24`/`32` stops + 7 solo cast routes/vol) and `wizard-knight-mythgarthr` (`24`/`24` stops + solo cast routes + automatic cross-book linking).
+- [x] Pass `review.js` (`[]`), `depth.js` (`1.000`, `0` weak), `cite-check.js --group wizard-knight` (`0/0`), `lint-canon.js` (`0` errors), `guide.js --check`, byte-idempotence, full-corpus `check_leakage.py` (`0` spans `>= 12` words across `6,161,046` n-grams), and full `node --test tests/*.test.js` (`2,319 pass, 0 fail, 5 Playwright-gated skips`).
+- [x] Update `evaluations/wizard-knight.md` with post-remediation metrics and honest re-scored rubric (`39 / 40 = 4.88 / 5`, `GO`).

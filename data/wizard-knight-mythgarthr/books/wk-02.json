@@ -42,25 +42,50 @@
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 6, “Utgard”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 8, “Mani’s Owners”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 10, “Oaths and Ill Mews”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 12, “By Combat”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 15, “Giant’s Blood”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 12, “By Combat”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Glossary (Significant Names)"
   ],
   "routes": [
     {
-      "name": "Able — Pass Defense, Utgard & Glas",
+      "name": "Sir Able of the High Heart",
       "major": true,
       "tint": "#2b5c8a",
-      "time": "Ch. 3–27 · Late autumn to winter, Years 5–6",
-      "note": "Returning from twenty years in Skai astride Cloud, Able holds the High Pass against three knights, flies Ulfa home to Glennidam, battles at Utgard, and rescues Toug below Glas.",
-      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      "time": "Ch. 3–40 · Late autumn, Year 5 to high summer, Year 6",
+      "note": "Returning from twenty years in Skai astride Cloud, Able holds the High Pass, relieves Utgard, rescues Toug below Glas, descends Thortower to Niflheim, and wins on Greenflood.",
+      "refs": [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
+        29, 30, 31, 32, 33
+      ],
       "stops": [
-        "Grotto of the Griffin", "Bymir’s Farm", "High Pass", "Plain of Jotunland", "Utgard", "Glennidam",
-        "Plain of Jotunland", "Utgard", "Plain of Jotunland", "Isle of Glas", "High Pass"
+        "Grotto of the Griffin",
+        "Bymir’s Farm",
+        "High Pass",
+        "Plain of Jotunland",
+        "Utgard",
+        "Glennidam",
+        "Plain of Jotunland",
+        "Utgard",
+        "Plain of Jotunland",
+        "Isle of Glas",
+        "High Pass",
+        "Goldenlawn",
+        "Redhall",
+        "Kingsdoom",
+        "Thortower",
+        "Kingsdoom",
+        "Redhall",
+        "Irringsmouth",
+        "Forcetti",
+        "Thortower",
+        "Mountain of Fire",
+        "Burning Mountain Camp",
+        "Coastal Cliff Road",
+        "Greenflood"
       ],
       "visits": [
         {
-          "id": "w-able1/grotto-departure",
+          "id": "w-able/grotto-departure",
           "place": "Grotto of the Griffin",
           "label": "Ascent after Grengarm’s fall",
           "locator": "The Knight · Ch. 69 / The Wizard · Ch. 3",
@@ -71,9 +96,9 @@
           ]
         },
         {
-          "id": "w-able1/bymir-return",
+          "id": "w-able/bymir-return",
           "place": "Bymir’s Farm",
-          "label": "Grassfire return & Toug’s miracle",
+          "label": "Grassfire return and Toug’s miracle",
           "locator": "The Wizard · Ch. 3–5",
           "note": "Dropping back in green-and-gold panoply on Cloud, Able fires the millet field to rout Angrborn, guides Toug’s blood-healing of Baki, and enters Dream before dubbing Sir Svon.",
           "refs": [1, 2, 3],
@@ -85,9 +110,9 @@
           ]
         },
         {
-          "id": "w-able1/high-pass-knights",
+          "id": "w-able/high-pass-knights",
           "place": "High Pass",
-          "label": "Three knights in the snowy pass",
+          "label": "Three knights in snowy pass",
           "locator": "The Wizard · Ch. 7, 9, 11, 13–14",
           "note": "Sheltering half-giants Hela and Heimir, Able unhorses Sir Leort, heals Sir Woddet by horse sacrifice, and meets Black Knight Marder who releases his winter vow.",
           "refs": [4, 5, 6, 7, 8],
@@ -98,7 +123,7 @@
           ]
         },
         {
-          "id": "w-able1/jotunland-idnn",
+          "id": "w-able/jotunland-idnn",
           "place": "Plain of Jotunland",
           "label": "Jotunhome’s sovereign on the plain",
           "locator": "The Wizard · Ch. 14, 16",
@@ -112,7 +137,7 @@
           ]
         },
         {
-          "id": "w-able1/utgard-night",
+          "id": "w-able/utgard-night",
           "place": "Utgard",
           "label": "Midnight sky descent to Utgard",
           "locator": "The Wizard · Ch. 17–18",
@@ -120,7 +145,7 @@
           "refs": [10, 11]
         },
         {
-          "id": "w-able1/glennidam-flight",
+          "id": "w-able/glennidam-flight",
           "place": "Glennidam",
           "label": "Storm-sky flight with Ulfa",
           "locator": "The Wizard · Ch. 18",
@@ -131,17 +156,17 @@
           ]
         },
         {
-          "id": "w-able1/jotunland-camp",
+          "id": "w-able/jotunland-camp",
           "place": "Plain of Jotunland",
-          "label": "Riverside camp & march north",
+          "label": "Riverside camp and march north",
           "locator": "The Wizard · Ch. 18–20",
           "note": "Descending above the storm to Idnn’s cold riverside camp where Uns washes shirts, Able scouts a bowshot ahead as Marder’s column advances toward Utgard.",
           "refs": [11, 12, 13]
         },
         {
-          "id": "w-able1/utgard-battle",
+          "id": "w-able/utgard-battle",
           "place": "Utgard",
-          "label": "Room of Lost Love & Utgard battle",
+          "label": "Room of Lost Love and Utgard",
           "locator": "The Wizard · Ch. 20–23",
           "note": "After Gilling’s noon murder, Able enters Thiazi’s Room of Lost Love to read Mag’s testament on Glas, then breaks Schildstarr’s ambush in the defile south of Utgard.",
           "refs": [13, 14, 15, 16],
@@ -153,7 +178,7 @@
           ]
         },
         {
-          "id": "w-able1/jotunland-fog",
+          "id": "w-able/jotunland-fog",
           "place": "Plain of Jotunland",
           "label": "Freezing fog splits the host",
           "locator": "The Wizard · Ch. 23–25",
@@ -161,9 +186,9 @@
           "refs": [16, 17, 18]
         },
         {
-          "id": "w-able1/glas-dragons",
+          "id": "w-able/glas-dragons",
           "place": "Isle of Glas",
-          "label": "Phantom longships & Setr’s end",
+          "label": "Phantom longships and Setr’s end",
           "locator": "The Wizard · Ch. 26",
           "note": "Tracing Gylf’s baying down Aelfrice’s cliffs facing the Tower of Glas, Able raises Eterne’s ghost ships to save Toug while Vil and Etela strangle Setr; Alvit lifts Garvaon.",
           "refs": [19],
@@ -173,37 +198,15 @@
           ]
         },
         {
-          "id": "w-able1/pass-cairn",
+          "id": "w-able/pass-cairn",
           "place": "High Pass",
-          "label": "Garvaon’s cairn on the War Way",
+          "label": "Garvaon’s cairn and sky inversion",
           "locator": "The Wizard · Ch. 26–27",
-          "note": "Led back out of Aelfrice by Uri, the reunited Celidon column bears Sir Garvaon’s corpse southward over the War Way pass.",
+          "note": "Led out of Aelfrice by Uri with Sir Garvaon’s corpse, Able rides south over the War Way before soaring on Cloud toward Skai’s inverted border.",
           "refs": [19, 20]
-        }
-      ]
-    },
-    {
-      "name": "Able — Redhall, Thortower & the River Battle",
-      "major": true,
-      "tint": "#9e4228",
-      "time": "Ch. 27–40 · Winter to high summer, Year 6",
-      "note": "Claiming Redhall and Setr’s Old Helm, Able fights Trial by Arms at Thortower, descends to Niflheim, relieves Redhall, allies with Smiler, and wins the River Battle on Greenflood.",
-      "refs": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
-      "stops": [
-        "High Pass", "Goldenlawn", "Redhall", "Kingsdoom", "Thortower", "Kingsdoom", "Redhall", "Irringsmouth",
-        "Forcetti", "Thortower", "Mountain of Fire", "Burning Mountain Camp", "Coastal Cliff Road", "Greenflood"
-      ],
-      "visits": [
-        {
-          "id": "w-able2/high-pass-flight",
-          "place": "High Pass",
-          "label": "Sky inversion above the War Way",
-          "locator": "The Wizard · Ch. 27",
-          "note": "Breaking ahead of the southern march on Cloud, Able soars toward the inverted Skai boundary before stooping down to the royal Kingsdoom road.",
-          "refs": [20]
         },
         {
-          "id": "w-able2/goldenlawn",
+          "id": "w-able/goldenlawn",
           "place": "Goldenlawn",
           "label": "Past Lynnet’s empty manor",
           "locator": "The Wizard · Ch. 27",
@@ -211,11 +214,11 @@
           "refs": [20]
         },
         {
-          "id": "w-able2/redhall-helm",
+          "id": "w-able/redhall-helm",
           "place": "Redhall",
-          "label": "Setr’s Old Helm & Disiri’s parting",
+          "label": "Setr’s Old Helm and Disiri’s parting",
           "locator": "The Wizard · Ch. 27–28",
-          "note": "Taking possession of Sir Ravd’s Redhall, Able receives Borda’s truth-showing helm, parts sorrowfully from Disiri across three snowy meadows, and rebuffs Princess Morcaine.",
+          "note": "Taking possession of Sir Ravd’s Redhall, Able receives Borda’s truth-showing Setr’s Old Helm, parts sorrowfully from Disiri across three snowy meadows, and rebuffs Princess Morcaine.",
           "refs": [20, 21],
           "links": [
             { "label": "Redhall & Setr’s Old Helm", "hash": "#wizard-knight-timeline?event=wk-w-redhall-helm" },
@@ -224,9 +227,9 @@
           ]
         },
         {
-          "id": "w-able2/kingsdoom-inn",
+          "id": "w-able/kingsdoom-inn",
           "place": "Kingsdoom",
-          "label": "Harbor quay & royal lodging",
+          "label": "Harbor quay and royal lodging",
           "locator": "The Wizard · Ch. 28, 30",
           "note": "After a week’s leisurely ride south with Wistan, Pouk, Uns, and Gylf, Able lodges at an inn near unwalled Kingsdoom’s broad thoroughfares and quays.",
           "refs": [21, 22],
@@ -235,11 +238,11 @@
           ]
         },
         {
-          "id": "w-able2/thortower-niflheim",
+          "id": "w-able/thortower-niflheim",
           "place": "Thortower",
-          "label": "Trial by Arms, cell & Niflheim stair",
+          "label": "Trial by arms, cell and Niflheim",
           "locator": "The Wizard · Ch. 29–35",
-          "note": "Slaying Morcaine’s undead Sir Loth in Trial by Arms, Able is jailed where Uri steals the Sixth Fate blade, then drives Escan down level twelve into Aelfrice, Muspel, and Niflheim.",
+          "note": "Slaying Morcaine’s undead Sir Loth in trial by arms, Able is jailed where Uri steals the Sixth Fate blade, then drives Escan down level twelve into Aelfrice, Muspel, and Niflheim.",
           "refs": [23, 22, 24, 25, 26, 27, 28],
           "links": [
             { "label": "Trial by Arms against Loth", "hash": "#wizard-knight-timeline?event=wk-w-trial-arms" },
@@ -253,15 +256,15 @@
           ]
         },
         {
-          "id": "w-able2/kingsdoom-sacked",
+          "id": "w-able/kingsdoom-sacked",
           "place": "Kingsdoom",
-          "label": "High-summer ruin & secret cliff tunnel",
+          "label": "High-summer ruin and cliff tunnel",
           "locator": "The Wizard · Ch. 36",
           "note": "Surfacing from half a day below straight into high summer, Able finds Kingsdoom burned by Osterlings and infiltrates Thortower through Escan’s cliff door for the stolen sword.",
           "refs": [29]
         },
         {
-          "id": "w-able2/redhall-siege",
+          "id": "w-able/redhall-siege",
           "place": "Redhall",
           "label": "Storm sally before Redhall’s gate",
           "locator": "The Wizard · Ch. 36",
@@ -273,15 +276,15 @@
           ]
         },
         {
-          "id": "w-able2/irringsmouth-muster",
+          "id": "w-able/irringsmouth-muster",
           "place": "Irringsmouth",
-          "label": "Shipless port & peasant muster",
+          "label": "Shipless port and peasant muster",
           "locator": "The Wizard · Ch. 37",
           "note": "Finding Irringsmouth gutted and empty of ships, Able buys spare horses, arms vengeful countrymen and fighting women, and turns south down rough coastal tracks.",
           "refs": [30]
         },
         {
-          "id": "w-able2/forcetti-skirmish",
+          "id": "w-able/forcetti-skirmish",
           "place": "Forcetti",
           "label": "Ambush of two hundred Osterlings",
           "locator": "The Wizard · Ch. 37",
@@ -289,17 +292,17 @@
           "refs": [30]
         },
         {
-          "id": "w-able2/thortower-org",
+          "id": "w-able/thortower-org",
           "place": "Thortower",
-          "label": "Storming Rooks’ Tower & calling Org",
+          "label": "Storming Rooks’ Tower for Org",
           "locator": "The Wizard · Ch. 37",
           "note": "Filling Thortower’s moat past the burned drawbridge, Able’s column clears cannibal Osterling guards from Rooks’ Tower and brings hugely grown Org out of the cellar.",
           "refs": [30]
         },
         {
-          "id": "w-able2/burning-mountain",
+          "id": "w-able/burning-mountain",
           "place": "Mountain of Fire",
-          "label": "Arnthor’s camp & Six Fates tale",
+          "label": "Arnthor’s camp and Six Fates",
           "locator": "The Wizard · Ch. 37",
           "note": "After two weeks of desert night fights backed by Khimairae and Fire Aelf, Able reaches wounded King Arnthor and hears Marder tell the Six Fates prophecy.",
           "refs": [30],
@@ -308,9 +311,9 @@
           ]
         },
         {
-          "id": "w-able2/burning-camp",
+          "id": "w-able/burning-camp",
           "place": "Burning Mountain Camp",
-          "label": "Greenflood bridge & Lothur’s curtain",
+          "label": "Greenflood bridge and Lothur’s curtain",
           "locator": "The Wizard · Ch. 37–38",
           "note": "Covering the six-day bridging of Greenflood, Able halts beneath the volcano’s red glow, refuses Morcaine’s crown offer, and buys food, troops, and Cloud from fire-crowned Lothur.",
           "refs": [30, 31],
@@ -319,9 +322,9 @@
           ]
         },
         {
-          "id": "w-able2/coastal-cliff-road",
+          "id": "w-able/coastal-cliff-road",
           "place": "Coastal Cliff Road",
-          "label": "Ironmouth’s duel & Smiler snatched aloft",
+          "label": "Ironmouth’s duel and Smiler aloft",
           "locator": "The Wizard · Ch. 38",
           "note": "Ten days south along sea cliffs, Ironmouth hurls Able over the edge onto massive white Cloud; Able swoops back to kidnap Smiler skyward, forcing the Dragon Soldiers’ alliance.",
           "refs": [31],
@@ -333,9 +336,9 @@
           ]
         },
         {
-          "id": "w-able2/greenflood-battle",
+          "id": "w-able/greenflood-battle",
           "place": "Greenflood",
-          "label": "River Battle, eight healings & Aelfrice",
+          "label": "Greenflood battle, healings and Aelfrice",
           "locator": "The Wizard · Ch. 39–40",
           "note": "Swapping the thirsting sword for Eterne, Able wades East Ford summoning 2,000 Aelf, heals eight companions, feeds Disiri his blood, drops Setr’s helm in the dawn stream, and enters Aelfrice.",
           "refs": [32, 33],
@@ -350,11 +353,11 @@
       ]
     },
     {
-      "name": "Toug & Sir Svon — Utgard to Redhall",
+      "name": "Sir Toug",
       "tint": "#3d7a5c",
-      "time": "Ch. 1–36, 40 · Autumn Year 5 to summer Year 6",
-      "note": "Armed with Sword Breaker, Toug humbles Svon on the Jotunland plain, heals Baki by blood, survives Utgard’s siege to free Etela, fights at Redhall, and charges Greenflood’s rear.",
-      "refs": [0, 34, 35, 1, 2, 3, 36, 37, 38, 39, 40, 9, 10, 12, 13, 16, 17, 18, 19, 20, 29, 30, 33],
+      "time": "Ch. 1–27, 36–40 · Autumn, Year 5 to high summer, Year 6",
+      "note": "Armed with Sword Breaker, Toug humbles Svon, heals Baki with his own blood, slays giant smith Logi inside Utgard, wins knighthood at Redhall, and charges Greenflood’s rear.",
+      "refs": [0, 34, 35, 1, 2, 3, 36, 37, 38, 39, 9, 10, 12, 13, 16, 17, 18, 19, 20, 29, 30, 33],
       "stops": [
         "Grotto of the Griffin", "Plain of Jotunland", "Bymir’s Farm", "Utgard", "Plain of Jotunland",
         "Isle of Glas", "High Pass", "Redhall", "Greenflood"
@@ -363,9 +366,9 @@
         {
           "id": "w-toug/grotto-start",
           "place": "Grotto of the Griffin",
-          "label": "Bearing Sword Breaker north",
+          "label": "Carrying Able’s mace north",
           "locator": "The Knight · Ch. 69 / The Wizard · Ch. 1",
-          "note": "Left with Able’s Lothuring mace and lame stallion Laemphalt after Able ascends into Skai, young Toug rides north over the mountains to find Lord Beel’s train.",
+          "note": "Left with Able’s Lothuring mace and lame stallion Laemphalt after Able ascends into Skai, young Toug rides north over the mountains seeking Lord Beel’s train.",
           "refs": [0, 34],
           "links": [
             { "label": "Sword Breaker passes to Toug", "hash": "#wizard-knight-oaths?item=relic-swordbreaker" }
@@ -385,9 +388,9 @@
         {
           "id": "w-toug/bymir-miracle",
           "place": "Bymir’s Farm",
-          "label": "Loft blood-healing & Svon’s knighting",
+          "label": "Loft blood-healing of Baki",
           "locator": "The Wizard · Ch. 3–5",
-          "note": "Charging beside returned Able through the burning millet, Toug heals dying Fire Aelf Baki with his own blood in the barn loft and sees Eterne dub Sir Svon.",
+          "note": "Charging beside returned Able through burning millet, Toug cups his own human blood for dying Fire Aelf Baki in the barn loft and takes Able’s white-griffin shield.",
           "refs": [1, 2, 3],
           "links": [
             { "label": "Toug’s miracle in the loft", "hash": "#wizard-knight-timeline?event=wk-w-toug-miracle" },
@@ -395,17 +398,14 @@
           ]
         },
         {
-          "id": "w-toug/utgard-siege",
+          "id": "w-toug/utgard-forge",
           "place": "Utgard",
-          "label": "Wall climb, banquet melee & Logi’s forge",
-          "locator": "The Wizard · Ch. 6, 8, 10, 12, 14–20, 23",
-          "note": "Inside Utgard’s giant keep, Toug scales the icy ivy tower with Baki, Svon drinks Baki’s blood in the dark melee, Toug kills smith Logi to rescue Etela, and wins Thiazi’s boon.",
-          "refs": [36, 37, 38, 39, 40, 9, 10, 12, 13, 16],
+          "label": "Ivy climb, Logi’s forge and boon",
+          "locator": "The Wizard · Ch. 6, 8, 10, 15–17, 19–20, 23",
+          "note": "Scaling Utgard’s icy ivy tower beside Baki, Toug swears Baki’s Skai oath with Ulfa, slays giant smith Logi to free Etela, and wins Thiazi’s alternating slave boon.",
+          "refs": [36, 37, 38, 39, 9, 10, 12, 13, 16],
           "links": [
-            { "label": "Embassy enters Utgard", "hash": "#wizard-knight-timeline?event=wk-w-utgard-split" },
-            { "label": "Utgard banquet combat", "hash": "#wizard-knight-timeline?event=wk-w-utgard-combat" },
             { "label": "Toug’s alternating slave boon", "hash": "#wizard-knight-timeline?event=wk-w-tougs-boon" },
-            { "label": "Baki doses Sir Svon", "hash": "#wizard-knight-oaths?item=blood-baki-svon" },
             { "label": "Thiazi’s alternating boon", "hash": "#wizard-knight-oaths?item=oath-thiazi" }
           ]
         },
@@ -414,15 +414,15 @@
           "place": "Plain of Jotunland",
           "label": "Straying off-road in gray fog",
           "locator": "The Wizard · Ch. 23–25",
-          "note": "Marching south after the Utgard defile battle, Toug, Etela, Lady Lynnet, and blind Vil lose Able’s campfire in freezing fog and cross unknowingly into Aelfrice.",
+          "note": "Guiding Etela, Lady Lynnet, and blind Vil south from Utgard’s defile, Toug loses Able’s campfire in freezing fog and drifts unknowingly down into Aelfrice.",
           "refs": [16, 17, 18]
         },
         {
           "id": "w-toug/glas-rescue",
           "place": "Isle of Glas",
-          "label": "Rescue below the Tower of Glas",
+          "label": "Evacuated below Setr’s tower",
           "locator": "The Wizard · Ch. 26",
-          "note": "Taken off the beach beneath Setr’s tower by Eterne’s oared ghost ship, Toug’s companions rejoin riding Svon on the shingle as Vil and Etela strangle Setr.",
+          "note": "Wounded guarding his freed companions beneath the Tower of Glas, Toug is lifted aboard Eterne’s phantom longship while Vil and Etela strangle Setr ashore.",
           "refs": [19],
           "links": [
             { "label": "Rescue at the Tower of Glas", "hash": "#wizard-knight-timeline?event=wk-w-sea-dragons" }
@@ -431,17 +431,17 @@
         {
           "id": "w-toug/high-pass",
           "place": "High Pass",
-          "label": "South over the border ridge",
+          "label": "Escorting freed captives south",
           "locator": "The Wizard · Ch. 27",
-          "note": "Bearing Sir Garvaon’s body down the War Way out of Jotunland, Sir Svon and Toug escort the freed slaves back toward Celidon.",
+          "note": "Leading Etela, blind Vil, and Lady Lynnet down the War Way out of Jotunland, Toug helps carry Sir Garvaon’s corpse past the border pass.",
           "refs": [20]
         },
         {
-          "id": "w-toug/redhall-sally",
+          "id": "w-toug/redhall-knighting",
           "place": "Redhall",
-          "label": "Prince Svon & Sir Toug hold Redhall",
+          "label": "Dubbed Sir Toug before siege",
           "locator": "The Wizard · Ch. 36",
-          "note": "Wed to Queen Idnn and having knighted Sir Toug, Prince Svon holds Redhall against Osterling catapults until Able’s summer squall unleashes their decisive gate sally.",
+          "note": "Formally dubbed Sir Toug by Prince Svon under white-griffin arms, Toug fights at Redhall’s gate as Able’s summer snow-squall breaks the Osterling ring.",
           "refs": [29],
           "links": [
             { "label": "Fight before Redhall’s gate", "hash": "#wizard-knight-timeline?event=wk-w-redhall-gate" }
@@ -450,9 +450,9 @@
         {
           "id": "w-toug/greenflood-charge",
           "place": "Greenflood",
-          "label": "Sir Toug’s rear envelopment",
+          "label": "Enveloping the Osterling rear",
           "locator": "The Wizard · Ch. 36–37, 40",
-          "note": "While Prince Svon escorts Queen Idnn north toward cooler hills, Sir Toug marches south with Able and rides beside Sir Rober to shatter the Osterling rear at Greenflood.",
+          "note": "Marching south from Redhall beside Able, Sir Toug rides with Sir Rober to smash the Osterling rear across Greenflood and pledges marriage to Etela.",
           "refs": [29, 30, 33],
           "links": [
             { "label": "The River Battle on Greenflood", "hash": "#wizard-knight-timeline?event=wk-w-river-battle" }
@@ -461,41 +461,137 @@
       ]
     },
     {
-      "name": "Queen Idnn & Duke Marder — Jotunland Campaign",
-      "tint": "#7b4c8e",
-      "time": "Ch. 13–40 · Winter Year 5 to high summer Year 6",
-      "note": "Duke Marder rides north as the Black Knight to join Queen Idnn’s flight from Utgard, rallies the Daughters of Angr, relieves Utgard, defends Redhall, and cremates King Arnthor.",
-      "refs": [7, 8, 9, 12, 41, 17, 13, 16, 18, 20, 29, 28, 30, 32, 33],
+      "name": "Prince Svon",
+      "tint": "#3b6d8c",
+      "time": "Ch. 1–27, 36 · Autumn, Year 5 to summer, Year 6",
+      "note": "Humbled by Toug on Jotunland’s plain, Svon is knighted with Eterne, drinks Baki’s blood in Utgard’s dark melee, weds Queen Idnn, and defends Redhall’s gate against Osterlings.",
+      "refs": [34, 35, 1, 3, 36, 40, 12, 13, 16, 17, 18, 19, 20, 29],
       "stops": [
-        "Sheerwall", "High Pass", "Plain of Jotunland", "Jotunhome (Vollerland)", "Utgard", "Plain of Jotunland",
-        "High Pass", "Redhall", "Mountain of Fire", "Greenflood"
+        "Plain of Jotunland", "Bymir’s Farm", "Utgard", "Plain of Jotunland", "Isle of Glas", "High Pass",
+        "Redhall"
       ],
       "visits": [
         {
-          "id": "w-idnn/sheerwall-marder",
-          "place": "Sheerwall",
-          "label": "Duke Marder rides as Black Knight",
-          "locator": "The Wizard · Ch. 13",
-          "note": "Disguised in plain black harness with a single herald, Duke Marder rides north out of Sheerwall to test his vassal Able’s sworn vigil in the snow.",
-          "refs": [7]
+          "id": "w-svon/jotunland-start",
+          "place": "Plain of Jotunland",
+          "label": "Unhorsed before Lord Beel’s camp",
+          "locator": "The Wizard · Ch. 1–2",
+          "note": "Having joined kin Lord Beel’s embassy after leaving Able at Sheerwall, proud Squire Svon suffers a bloody nose when young Toug unhorses him on brown hills.",
+          "refs": [34, 35],
+          "links": [
+            { "label": "Toug humbles Squire Svon", "hash": "#wizard-knight-timeline?event=wk-w-toug-svon" }
+          ]
         },
         {
-          "id": "w-idnn/high-pass-meet",
+          "id": "w-svon/bymir-knighting",
+          "place": "Bymir’s Farm",
+          "label": "Knighted Sir Svon with Eterne",
+          "locator": "The Wizard · Ch. 3, 5",
+          "note": "Watching returned Able rout Angrborn raiders through burning millet, humbled Svon kneels at Bymir’s Farm to receive knighthood directly from Able’s sword Eterne.",
+          "refs": [1, 3],
+          "links": [
+            { "label": "Embassy enters Utgard", "hash": "#wizard-knight-timeline?event=wk-w-utgard-split" }
+          ]
+        },
+        {
+          "id": "w-svon/utgard-wine",
+          "place": "Utgard",
+          "label": "Baki’s blood-wine in dark melee",
+          "locator": "The Wizard · Ch. 6, 12, 19–20, 23",
+          "note": "Entering Utgard with Beel’s train, bruised Sir Svon drains the wine cup Toug shares—secretly spiked with Baki’s Fire Aelf blood—gaining golden strength through the breakout.",
+          "refs": [36, 40, 12, 13, 16],
+          "links": [
+            { "label": "Utgard banquet combat", "hash": "#wizard-knight-timeline?event=wk-w-utgard-combat" },
+            { "label": "Baki doses Sir Svon", "hash": "#wizard-knight-oaths?item=blood-baki-svon" }
+          ]
+        },
+        {
+          "id": "w-svon/jotunland-fog",
+          "place": "Plain of Jotunland",
+          "label": "Riding beside Garvaon in fog",
+          "locator": "The Wizard · Ch. 23–25",
+          "note": "When blinding winter mist swallows the muddy War Way south of Utgard, Sir Svon keeps saddle beside Sir Garvaon searching for Able and Toug.",
+          "refs": [16, 17, 18]
+        },
+        {
+          "id": "w-svon/glas-shore",
+          "place": "Isle of Glas",
+          "label": "Shingle arrival and Garvaon’s death",
+          "locator": "The Wizard · Ch. 26",
+          "note": "Emerging onto Aelfrice’s pebble beach beside Sir Garvaon, Svon witnesses dragon Setr slay Garvaon moments before blind Vil and Etela strangle the monster.",
+          "refs": [19],
+          "links": [
+            { "label": "Sea dragons & Setr’s death", "hash": "#wizard-knight-timeline?event=wk-w-sea-dragons" }
+          ]
+        },
+        {
+          "id": "w-svon/high-pass",
           "place": "High Pass",
-          "label": "Queen Idnn flees south to the pass",
+          "label": "Bearing Garvaon over the ridge",
+          "locator": "The Wizard · Ch. 27",
+          "note": "Guided back onto Mythgarthr’s War Way by Uri, Sir Svon helps carry fallen Sir Garvaon’s corpse southward through the mountain pass into Celidon.",
+          "refs": [20]
+        },
+        {
+          "id": "w-svon/redhall-prince",
+          "place": "Redhall",
+          "label": "Prince consort holding Redhall’s gate",
+          "locator": "The Wizard · Ch. 36",
+          "note": "Newly wed to Queen Idnn as Prince Svon, he knights Sir Toug, leads the gate sally through Able’s snow-squall, and then escorts Idnn north toward cooler hills.",
+          "refs": [29],
+          "links": [
+            { "label": "Victory before Redhall’s gate", "hash": "#wizard-knight-timeline?event=wk-w-redhall-gate" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Queen Idnn",
+      "tint": "#9a4c6e",
+      "time": "Ch. 1–27, 36 · Autumn, Year 5 to summer, Year 6",
+      "note": "Wed unconsummated to King Gilling in Utgard, Queen Idnn flees south, rallies the hidden Daughters of Angr from Vollerland, breaks Schildstarr’s blockade, and defends Redhall beside Svon.",
+      "refs": [34, 35, 36, 38, 40, 7, 8, 9, 12, 41, 17, 13, 16, 18, 20, 29],
+      "stops": [
+        "Plain of Jotunland", "Utgard", "High Pass", "Plain of Jotunland", "Jotunhome (Vollerland)", "Utgard",
+        "Plain of Jotunland", "High Pass", "Redhall"
+      ],
+      "visits": [
+        {
+          "id": "w-idnn/jotunland-embassy",
+          "place": "Plain of Jotunland",
+          "label": "Receiving young Toug on plain",
+          "locator": "The Wizard · Ch. 1–2",
+          "note": "Advancing on Utgard with her father’s foot-weary embassy, Lady Idnn welcomes young Toug after his duel with Svon before crossing into the giant capital.",
+          "refs": [34, 35]
+        },
+        {
+          "id": "w-idnn/utgard-wedding",
+          "place": "Utgard",
+          "label": "Unconsummated crown in Utgard",
+          "locator": "The Wizard · Ch. 6, 10, 12–13",
+          "note": "Wed unconsummated to Angrborn King Gilling inside Utgard’s hall, newly crowned Queen Idnn escapes south with Sir Leort after chaos erupts in the dark banquet.",
+          "refs": [36, 38, 40, 7],
+          "links": [
+            { "label": "Embassy enters Utgard", "hash": "#wizard-knight-timeline?event=wk-w-utgard-split" }
+          ]
+        },
+        {
+          "id": "w-idnn/high-pass-flight",
+          "place": "High Pass",
+          "label": "Three-night flight to the pass",
           "locator": "The Wizard · Ch. 13–14",
-          "note": "Sleeping three nights in the saddle after wedding King Gilling, Queen Idnn rides south beside Sir Leort into the pass just as Marder releases Able’s oath.",
+          "note": "Sleeping three straight nights in the saddle fleeing Utgard beside Sir Leort, Queen Idnn rides into the snowy pass just as Black Knight Marder frees Able’s oath.",
           "refs": [7, 8],
           "links": [
             { "label": "Black Knight releases pass", "hash": "#wizard-knight-timeline?event=wk-w-marder-pass" }
           ]
         },
         {
-          "id": "w-idnn/jotunland-plain",
+          "id": "w-idnn/jotunland-standard",
           "place": "Plain of Jotunland",
           "label": "Queen Idnn’s winter standard",
           "locator": "The Wizard · Ch. 14, 16, 19",
-          "note": "Marching north again onto the frozen plain beside Marder, Woddet, and Leort, Idnn reveals her royal standing among the wise women of Jotunhome.",
+          "note": "Turning north again onto the frozen plain beside Able and Marder, Idnn reveals that marrying Gilling made her sovereign over the hidden wise women of Jotunhome.",
           "refs": [8, 9, 12],
           "links": [
             { "label": "Idnn’s Jotunhome authority", "hash": "#wizard-knight-timeline?event=wk-w-jotunhome-logi" }
@@ -506,15 +602,15 @@
           "place": "Jotunhome (Vollerland)",
           "label": "Daughters of Angr muster",
           "locator": "The Wizard · Glossary, Ch. 16, 24",
-          "note": "From hidden Vollerland — never seen by Able — armed Daughters of Angr answer Queen Idnn’s call, swelling her northern Skjaldmeyjar guard.",
+          "note": "Out of hidden Vollerland—unseen by Able—armed Daughters of Angr answer Queen Idnn’s royal call, swelling her northern Skjaldmeyjar guard.",
           "refs": [41, 9, 17]
         },
         {
-          "id": "w-idnn/utgard-relief",
+          "id": "w-idnn/utgard-gate",
           "place": "Utgard",
-          "label": "Relieving Beel at Utgard’s defile",
+          "label": "Dropping over Utgard’s Great Gate",
           "locator": "The Wizard · Ch. 20, 23",
-          "note": "Idnn drops over Utgard’s Great Gate astride Cloud while Duke Marder, Woddet, Leort, Hela, and Heimir smash Schildstarr’s Angrborn blockade one league south of the walls.",
+          "note": "Descending over Utgard’s Great Gate astride Cloud, Queen Idnn rallies Beel’s trapped household and brings her shield-maidens out through the defile victory over Schildstarr.",
           "refs": [13, 16],
           "links": [
             { "label": "Battle of Utgard", "hash": "#wizard-knight-timeline?event=wk-w-battle-utgard" }
@@ -523,47 +619,123 @@
         {
           "id": "w-idnn/jotunland-retreat",
           "place": "Plain of Jotunland",
-          "label": "Wanderer’s pledge & fog march",
+          "label": "Wanderer’s pledge and fog march",
           "locator": "The Wizard · Ch. 24–25",
-          "note": "Retreating through slush and mud along the War Way, Idnn confides her secret pledge to the Wanderer before freezing mist scatters the column.",
+          "note": "Retreating through slush and mud along the War Way, Idnn confides her secret pledge to the cloaked Wanderer before freezing fog scatters the host.",
           "refs": [17, 18]
         },
         {
           "id": "w-idnn/high-pass-return",
           "place": "High Pass",
-          "label": "Allied crossing back into Celidon",
+          "label": "Leading shield-maidens into Celidon",
           "locator": "The Wizard · Ch. 27",
-          "note": "Duke Marder, Lord Beel, Queen Idnn, and the Daughters of Angr file south past Garvaon’s cairn while routed Sons of Angr scatter.",
+          "note": "Escorted by her father Beel and armed Daughters of Angr, Queen Idnn leads her northern column southward over the border ridge past Garvaon’s cairn.",
           "refs": [20]
         },
         {
           "id": "w-idnn/redhall-stand",
           "place": "Redhall",
-          "label": "Skjaldmeyjar hold Redhall",
+          "label": "Skjaldmeyjar hold Redhall’s walls",
           "locator": "The Wizard · Ch. 36",
-          "note": "Newly wed to Prince Svon, Queen Idnn defends Redhall with twenty-eight Daughters of Angr against Osterling siege towers until Able’s snow-squall breaks the ring.",
+          "note": "Wed to Prince Svon and naming clerk Payn Baron of Jotunhome, Idnn holds Redhall with twenty-eight Daughters of Angr until Able’s snow-squall breaks the siege.",
           "refs": [29],
           "links": [
             { "label": "Redhall gate victory", "hash": "#wizard-knight-timeline?event=wk-w-redhall-gate" }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Duke Marder",
+      "tint": "#445e4b",
+      "time": "Ch. 13–27, 35–40 · Winter, Year 5 to high summer, Year 6",
+      "note": "Disguised as the Black Knight, Duke Marder tests Able’s pass vigil, relieves Utgard, joins King Arnthor’s southern war as deputy, and conceals the slain king’s pyre at Greenflood.",
+      "refs": [7, 8, 9, 12, 13, 16, 17, 18, 20, 28, 29, 30, 32, 33],
+      "stops": [
+        "Sheerwall", "High Pass", "Plain of Jotunland", "Utgard", "Plain of Jotunland", "High Pass", "Redhall",
+        "Mountain of Fire", "Greenflood"
+      ],
+      "visits": [
+        {
+          "id": "w-marder/sheerwall",
+          "place": "Sheerwall",
+          "label": "Riding north as Black Knight",
+          "locator": "The Wizard · Ch. 13",
+          "note": "Clad in plain black harness with a single herald, Duke Marder departs Sheerwall in midwinter to test whether vassal Able keeps his sworn mountain vigil.",
+          "refs": [7]
         },
         {
-          "id": "w-idnn/burning-marder",
+          "id": "w-marder/high-pass-test",
+          "place": "High Pass",
+          "label": "Testing Able and freeing oath",
+          "locator": "The Wizard · Ch. 13–14",
+          "note": "After Able refuses bribery and stands ready to joust, Duke Marder raises his visor, releases Able’s winter oath, and joins fleeing Queen Idnn’s relief column.",
+          "refs": [7, 8],
+          "links": [
+            { "label": "Duke Marder releases the pass", "hash": "#wizard-knight-timeline?event=wk-w-marder-pass" },
+            { "label": "Pass vigil released", "hash": "#wizard-knight-oaths?item=oath-marder" }
+          ]
+        },
+        {
+          "id": "w-marder/jotunland-advance",
+          "place": "Plain of Jotunland",
+          "label": "Commanding Celidon’s winter march",
+          "locator": "The Wizard · Ch. 14, 16, 19–20",
+          "note": "Marshaling Sir Woddet, Sir Leort, Hela, and Heimir across frozen hills, Duke Marder leads Celidon’s cavalry north toward Utgard’s besieged embassy.",
+          "refs": [8, 9, 12, 13]
+        },
+        {
+          "id": "w-marder/utgard-defile",
+          "place": "Utgard",
+          "label": "Smashing Schildstarr in the defile",
+          "locator": "The Wizard · Ch. 23",
+          "note": "One league south of Utgard’s walls, Duke Marder’s knights and half-giant allies shatter King Schildstarr’s Angrborn blockade to open Beel’s escape road.",
+          "refs": [16],
+          "links": [
+            { "label": "Battle of Utgard", "hash": "#wizard-knight-timeline?event=wk-w-battle-utgard" }
+          ]
+        },
+        {
+          "id": "w-marder/jotunland-thaw",
+          "place": "Plain of Jotunland",
+          "label": "Withdrawing through thaw and mist",
+          "locator": "The Wizard · Ch. 24–25",
+          "note": "Guiding the main Celidon column south through slush and unseasonable thaw, Marder keeps order when freezing fog divides the retreating army.",
+          "refs": [17, 18]
+        },
+        {
+          "id": "w-marder/high-pass-south",
+          "place": "High Pass",
+          "label": "Allied crossing past Garvaon’s cairn",
+          "locator": "The Wizard · Ch. 27",
+          "note": "Leading reunited Celidon knights south past Garvaon’s cairn as beaten Sons of Angr scatter, Duke Marder brings his northern force safely home.",
+          "refs": [20]
+        },
+        {
+          "id": "w-marder/redhall-return",
+          "place": "Redhall",
+          "label": "Returning south for eastern war",
+          "locator": "The Wizard · Ch. 27",
+          "note": "Descending through central Celidon past Redhall—the manor he granted Able—Marder hastens to answer King Arnthor’s summons against the Osterling invasion.",
+          "refs": [20]
+        },
+        {
+          "id": "w-marder/burning-mountain",
           "place": "Mountain of Fire",
-          "label": "Marder invested as royal deputy",
+          "label": "Royal deputy and Six Fates",
           "locator": "The Wizard · Ch. 35–37",
-          "note": "While Idnn and Svon retire north to cooler hills, white-bearded Marder fights through the eastern disaster and receives King Arnthor’s sword as deputy at Burning Mountain.",
+          "note": "White-bearded Marder fights beside Arnthor through the eastern disaster, receives the wounded king’s sword as deputy at Burning Mountain, and recounts the Six Fates prophecy.",
           "refs": [28, 29, 30],
           "links": [
             { "label": "Marder tells the Six Fates", "hash": "#wizard-knight-timeline?event=wk-w-five-fates" }
           ]
         },
         {
-          "id": "w-idnn/greenflood-pyre",
+          "id": "w-marder/greenflood-pyre",
           "place": "Greenflood",
-          "label": "Concealing Arnthor’s pyre & knighting Wistan",
+          "label": "Hiding Arnthor’s pyre and Wistan",
           "locator": "The Wizard · Ch. 39–40",
-          "note": "Leading Celidon’s main line across Greenflood, Marder hides Arnthor’s body from all eyes to burn it on broken weapons and later knights Wistan.",
+          "note": "Leading Celidon’s main line across Greenflood, Marder hides slain King Arnthor’s body from all eyes to burn it on broken weapons and later knights Wistan.",
           "refs": [32, 33],
           "links": [
             { "label": "The River Battle on Greenflood", "hash": "#wizard-knight-timeline?event=wk-w-river-battle" }
@@ -572,10 +744,10 @@
       ]
     },
     {
-      "name": "King Arnthor — Eastern War to Greenflood",
+      "name": "King Arnthor",
       "tint": "#8c5f20",
-      "time": "Ch. 11, 32–40 · Autumn Year 5 to high summer Year 6",
-      "note": "Aelfrice-born King Arnthor campaigns across the Mountains of the Sun, storms Burning Mountain, seals Smiler’s pact, and dies slaying the Black Caan at Greenflood’s West Ford.",
+      "time": "Ch. 11, 32–40 · Autumn, Year 5 to high summer, Year 6",
+      "note": "Aelfrice-born King Arnthor campaigns across the Mountains of the Sun, breaks Able’s irons, storms Burning Mountain, seals Smiler’s pact, and dies slaying the Black Caan at Greenflood.",
       "refs": [25, 26, 6, 28, 31, 32, 30, 33],
       "stops": [
         "Thortower", "Osterland & Khazneh", "Thortower", "Mountain of Fire", "Burning Mountain Camp",
@@ -585,7 +757,7 @@
         {
           "id": "w-arnthor/thortower-court",
           "place": "Thortower",
-          "label": "Trial by Arms & banquet arrest",
+          "label": "Trial by arms and banquet arrest",
           "locator": "The Wizard · Ch. 32–33",
           "note": "Back from his autumn raid on Osterland, King Arnthor presides over Able’s victory against Sir Loth, receives Disiri’s warning in hall, and locks Able below ground.",
           "refs": [25, 26],
@@ -596,7 +768,7 @@
         {
           "id": "w-arnthor/osterland-war",
           "place": "Osterland & Khazneh",
-          "label": "Eastern passes & Forest Fight",
+          "label": "Eastern passes and Forest Fight",
           "locator": "The Wizard · Ch. 11, 35, 38–39",
           "note": "Where Celidon once broke five Caans and looted Khazneh, Arnthor loses the eastern passes and Eterne, then retakes Eterne burning the Black Caan’s camp in the Forest Fight.",
           "refs": [6, 28, 31, 32],
@@ -621,7 +793,7 @@
         {
           "id": "w-arnthor/burning-mountain",
           "place": "Mountain of Fire",
-          "label": "Volcano retaken & Setr acknowledged",
+          "label": "Volcano retaken and Setr owned",
           "locator": "The Wizard · Ch. 37",
           "note": "Storming Burning Mountain on foot at heavy cost, wounded Arnthor claims Aelfrice kinship with Setr, Morcaine, and Able, bars Setr’s helm from his sight, and elevates Marder.",
           "refs": [30],
@@ -635,7 +807,7 @@
         {
           "id": "w-arnthor/burning-camp",
           "place": "Burning Mountain Camp",
-          "label": "Blocked north & six-day bridge",
+          "label": "Blocked north and six-day bridge",
           "locator": "The Wizard · Ch. 37",
           "note": "Yielding the volcano on Able’s counsel, Arnthor is forced down the shore by the Black Caan, bridges Greenflood across six grueling days, and camps under crimson smoke.",
           "refs": [30]
@@ -654,7 +826,7 @@
         {
           "id": "w-arnthor/sandhill",
           "place": "Sandhill",
-          "label": "Inland march & Sir Leort’s arrival",
+          "label": "Inland march and Sir Leort’s arrival",
           "locator": "The Wizard · Ch. 38",
           "note": "Turning inland north and east from stripped coasts toward upper Greenflood, Arnthor’s recovering host welcomes Sir Leort riding out from siege-tested Sandhill two days below the river.",
           "refs": [31]
@@ -662,7 +834,7 @@
         {
           "id": "w-arnthor/greenflood-death",
           "place": "Greenflood",
-          "label": "Sixth Fate sword & mutual slaying",
+          "label": "Sixth Fate sword and mutual slaying",
           "locator": "The Wizard · Ch. 39–40",
           "note": "Restoring Eterne for the gray-gleaming Sixth Fate blade, Arnthor turns the Osterlings’ Muspel dragons at West Ford, kills the Black Caan at water’s edge, and dies in victory.",
           "refs": [32, 33],
@@ -670,6 +842,131 @@
             { "label": "Arnthor swaps for thirsting blade", "hash": "#wizard-knight-timeline?event=wk-w-sword-swap" },
             { "label": "Arnthor slays the Black Caan", "hash": "#wizard-knight-timeline?event=wk-w-river-battle" },
             { "label": "Sixth Fate blade fulfilled", "hash": "#wizard-knight-oaths?item=relic-sixth-fate" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lord Escan",
+      "tint": "#525a82",
+      "time": "Ch. 29–40 · Winter to high summer, Year 6",
+      "note": "Earl Marshal Lord Escan parleys at Kingsdoom, descends Thortower to Niflheim leaving an Aelfrice double behind, names Payn heir at Redhall, and rides south toward Greenflood.",
+      "refs": [23, 24, 25, 26, 28, 29, 30, 32, 33],
+      "stops": ["Kingsdoom", "Thortower", "Kingsdoom", "Redhall", "Greenflood"],
+      "visits": [
+        {
+          "id": "w-escan/kingsdoom-lists",
+          "place": "Kingsdoom",
+          "label": "Yeartide lists and supper parley",
+          "locator": "The Wizard · Ch. 29, 31",
+          "note": "Probing Able’s lineage at Kingsdoom’s winter lists, Earl Marshal Lord Escan shares supper, warns of Osterling war, and conceals his devotion to World 7.",
+          "refs": [23, 24],
+          "links": [
+            { "label": "Escan & Morcaine at court", "hash": "#wizard-knight-timeline?event=wk-w-escan-morcaine" }
+          ]
+        },
+        {
+          "id": "w-escan/thortower-stair",
+          "place": "Thortower",
+          "label": "Driven down Thortower’s twelfth stair",
+          "locator": "The Wizard · Ch. 32–33, 35",
+          "note": "Overseeing Thortower’s subterranean cells after Able’s arrest, Escan is forced at swordpoint down level twelve through Aelfrice and Muspel to kneel in Niflheim.",
+          "refs": [25, 26, 28],
+          "links": [
+            { "label": "Descent to Niflheim (World 7)", "hash": "#wizard-knight-timeline?event=wk-w-down-niflheim" },
+            { "label": "Lord Escan’s Aelfrice double", "hash": "#wizard-knight-oaths?item=claim-escan-double" }
+          ]
+        },
+        {
+          "id": "w-escan/kingsdoom-tunnel",
+          "place": "Kingsdoom",
+          "label": "Sacked capital and cliff door",
+          "locator": "The Wizard · Ch. 35–36",
+          "note": "Having left a rapturous seated twin beside Aelfrice’s waves, shaken Escan climbs into high-summer burned Kingsdoom and opens his secret cliff tunnel to recover Able’s sword.",
+          "refs": [28, 29]
+        },
+        {
+          "id": "w-escan/redhall-heir",
+          "place": "Redhall",
+          "label": "Gate sally and naming Payn heir",
+          "locator": "The Wizard · Ch. 36",
+          "note": "Riding beside Able to shatter the Osterling siege at Redhall’s gate, Escan owns confidential clerk Payn as his son by Wiliga and names him heir to Sevengates.",
+          "refs": [29],
+          "links": [
+            { "label": "Victory before Redhall’s gate", "hash": "#wizard-knight-timeline?event=wk-w-redhall-gate" }
+          ]
+        },
+        {
+          "id": "w-escan/greenflood-march",
+          "place": "Greenflood",
+          "label": "Delivering sword chain south",
+          "locator": "The Wizard · Ch. 36–37, 39–40",
+          "note": "Marshaling loyal riders south from Redhall toward King Arnthor’s campaign, Lord Escan helps carry the stolen Ice-Aelf sword chain toward the river showdown on Greenflood.",
+          "refs": [29, 30, 32, 33],
+          "links": [
+            { "label": "Sixth Fate blade chain", "hash": "#wizard-knight-oaths?item=relic-sixth-fate" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Princess Morcaine",
+      "tint": "#7a3b5c",
+      "time": "Ch. 28–38 · Winter to summer, Year 6",
+      "note": "Dragon-blooded Duchess of Ringwood confronts Able at Redhall, fields undead Sir Loth in Thortower’s lists, follows Arnthor to Burning Mountain, and hosts Lothur behind her curtain.",
+      "refs": [21, 22, 25, 30, 31],
+      "stops": ["Redhall", "Kingsdoom", "Thortower", "Mountain of Fire", "Burning Mountain Camp"],
+      "visits": [
+        {
+          "id": "w-morcaine/redhall",
+          "place": "Redhall",
+          "label": "Duchess of Ringwood tests Able",
+          "locator": "The Wizard · Ch. 28",
+          "note": "Riding from Ringwood to Able’s new manor, Aelfrice-born Princess Morcaine reveals herself as the captive freed from Grengarm’s altar and summons Able southward.",
+          "refs": [21],
+          "links": [
+            { "label": "Redhall & Setr’s Old Helm", "hash": "#wizard-knight-timeline?event=wk-w-redhall-helm" }
+          ]
+        },
+        {
+          "id": "w-morcaine/kingsdoom",
+          "place": "Kingsdoom",
+          "label": "Summoning Able to city apartments",
+          "locator": "The Wizard · Ch. 30",
+          "note": "Holding princely quarters in Kingsdoom during the Yeartide tourney, Morcaine sends her summons to Able while pressing her claim as Daughter of King Uthor.",
+          "refs": [22],
+          "links": [
+            { "label": "Escan & Morcaine at court", "hash": "#wizard-knight-timeline?event=wk-w-escan-morcaine" }
+          ]
+        },
+        {
+          "id": "w-morcaine/thortower",
+          "place": "Thortower",
+          "label": "Fielding undead Sir Loth",
+          "locator": "The Wizard · Ch. 32",
+          "note": "Beneath Thortower’s banners displaying her Muspel water-dragon lineage, Princess Morcaine enters reanimated corpse Sir Loth against Able in trial by arms.",
+          "refs": [25],
+          "links": [
+            { "label": "Trial by Arms against Loth", "hash": "#wizard-knight-timeline?event=wk-w-trial-arms" }
+          ]
+        },
+        {
+          "id": "w-morcaine/mountain-fire",
+          "place": "Mountain of Fire",
+          "label": "Retreating south with Arnthor’s host",
+          "locator": "The Wizard · Ch. 37",
+          "note": "After the Black Caan sacks Kingsdoom, Morcaine accompanies her wounded dragon-eyed brother Arnthor to Burning Mountain, where Arnthor acknowledges their shared blood with Setr.",
+          "refs": [30]
+        },
+        {
+          "id": "w-morcaine/burning-camp",
+          "place": "Burning Mountain Camp",
+          "label": "Crown offer and Lothur’s curtain",
+          "locator": "The Wizard · Ch. 37–38",
+          "note": "Beneath the volcano’s crimson smoke, Morcaine offers Able marriage and Celidon’s crown, then parts her pavilion curtain so Skai Overcyn Lothur can barter three wishes.",
+          "refs": [30, 31],
+          "links": [
+            { "label": "Six Fates & Lothur’s three wishes", "hash": "#wizard-knight-timeline?event=wk-w-five-fates" }
           ]
         }
       ]

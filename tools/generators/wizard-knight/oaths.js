@@ -1,6 +1,7 @@
 // Stage 4 cold-room generator for Sheet 5: wizard-knight-oaths (diagram:board v2).
-// Blades, Oaths & Setr's Helm: custody chains, binding covenants, true-sight reveals,
-// and competing interpretive lenses derived solely from the primary-text extraction.
+// Blades, Oaths & Setr's Helm: heraldic artifact plate pairing sculpted sword silhouettes,
+// two paired oath pillars, a circular four-stage blood covenant ring, Setr's winged great-helm
+// visor split, and folded manuscript folios for Art's two-volume letter.
 "use strict";
 
 const path = require("path");
@@ -9,7 +10,6 @@ const {
   TITLE,
   AUTHOR,
   CATEGORY,
-  COMPANION,
   CITE,
   IDS,
   writeJSON,
@@ -25,140 +25,616 @@ const BOOK_W = "The Wizard";
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
+// Smooth cubic-Bezier circle using uppercase M/C/Z commands for diagram:board shape marks.
+function circlePath(cx, cy, r) {
+  const k = r * 0.55228475;
+  return [
+    `M${r1(cx)} ${r1(cy - r)}`,
+    `C${r1(cx + k)} ${r1(cy - r)} ${r1(cx + r)} ${r1(cy - k)} ${r1(cx + r)} ${r1(cy)}`,
+    `C${r1(cx + r)} ${r1(cy + k)} ${r1(cx + k)} ${r1(cy + r)} ${r1(cx)} ${r1(cy + r)}`,
+    `C${r1(cx - k)} ${r1(cy + r)} ${r1(cx - r)} ${r1(cy + k)} ${r1(cx - r)} ${r1(cy)}`,
+    `C${r1(cx - r)} ${r1(cy - k)} ${r1(cx - k)} ${r1(cy - r)} ${r1(cx)} ${r1(cy - r)}Z`,
+  ].join("");
+}
+
+// Sculpted luminous greatsword silhouette for Eterne pointing right toward Greenflood swap (cx=700, cy=246).
+function eterneBodyPath() {
+  return [
+    // Faceted sunburst wheel pommel + tapered two-hand grip + sweeping arched quillons + broad blade to spear point
+    "M418 246",
+    "L429 239",
+    "C433 231 447 231 451 239",
+    "L457 240",
+    "L496 238",
+    "L500 225",
+    "Q504 211 518 206",
+    "Q512 217 513 228",
+    "L515 234",
+    "L527 233",
+    "L646 237",
+    "Q664 239 678 246",
+    "Q664 253 646 255",
+    "L527 259",
+    "L515 258",
+    "L513 264",
+    "Q512 275 518 286",
+    "Q504 281 500 267",
+    "L496 254",
+    "L457 252",
+    "L451 253",
+    "C447 261 433 261 429 253",
+    "Z",
+  ].join(" ");
+}
+
+function eterneBevelPath() {
+  // Bright sunlit upper blade bevel + pommel lozenge jewel
+  return [
+    "M517 246 L523 236 L645 239 L674 246 Z",
+    "M434 246 L440 240 L446 246 L440 252 Z",
+  ].join(" ");
+}
+
+function eterneEngravingPath() {
+  // Central fuller channel, crossguard collar, grip cord wraps, and sunlit glint rays
+  return [
+    "M517 246 H666",
+    "M524 244 H622",
+    "M524 248 H622",
+    "M504 235 V257",
+    "M461 240 L466 252",
+    "M470 239 L475 253",
+    "M479 239 L484 253",
+    "M488 239 L493 253",
+    "M566 227 L572 220",
+    "M606 228 L612 221",
+    "M642 230 L648 224",
+    "M566 265 L572 272",
+    "M606 264 L612 271",
+    "M642 262 L648 268",
+  ].join(" ");
+}
+
+// Sculpted frost-edged Ice-Aelf blade for Sixth Fate Blade pointing left toward Greenflood swap (722, 246).
+function sixthFateBodyPath() {
+  return [
+    // Horned Ice-Aelf pommel + angular grip + swept-back thorn quillons + recurved frost-notched blade
+    "M982 234",
+    "L970 241",
+    "L965 233",
+    "L952 239",
+    "L908 240",
+    "L904 226",
+    "Q908 213 922 206",
+    "Q898 212 891 228",
+    "L886 235",
+    "Q812 229 748 238",
+    "Q733 240 722 246",
+    "Q738 255 756 256",
+    "L768 251",
+    "L782 257",
+    "L796 252",
+    "L812 258",
+    "L830 253",
+    "L886 257",
+    "L891 264",
+    "Q898 280 922 286",
+    "Q908 279 904 266",
+    "L908 252",
+    "L952 253",
+    "L965 259",
+    "L970 251",
+    "L982 258",
+    "L974 246",
+    "Z",
+  ].join(" ");
+}
+
+function sixthFateFrostPath() {
+  // Cold frost-etched upper bevel + sharp pommel core
+  return [
+    "M882 246 L878 237 Q808 233 726 246 Z",
+    "M955 246 L962 240 L968 246 L962 252 Z",
+  ].join(" ");
+}
+
+function sixthFateEngravingPath() {
+  // Jagged blood-vein channel + severed chain-link motifs evoking the seven-chained chest
+  return [
+    "M882 246 L848 243 L832 249 L804 243 L786 249 L734 246",
+    "M918 241 V251",
+    "M928 241 V251",
+    "M938 241 V251",
+    "M868 224 C874 218 885 218 890 224",
+    "M854 227 C860 222 868 222 872 226",
+    "M868 268 C874 274 885 274 890 268",
+    "M854 265 C860 270 868 270 872 266",
+  ].join(" ");
+}
+
+// Central Greenflood Swap Heraldic Medallion between the two blade tips at (700, 246).
+function swapMedallionPath() {
+  return [
+    "M700 222 L719 236 L719 256 L700 270 L681 256 L681 236 Z",
+  ].join(" ");
+}
+
+function swapWaveDetailPath() {
+  // Opposing river-swap chevrons inside the Greenflood lozenge
+  return [
+    "M689 241 H710 L705 236",
+    "M711 251 H690 L695 256",
+    "M696 229 L700 226 L704 229",
+    "M696 263 L700 266 L704 263",
+  ].join(" ");
+}
+
+// Sculpted crimson blood-drop chalice sigil inside the circular blood covenant ring at (1070, 506).
+function bloodDropPath(cx, cy) {
+  return [
+    `M${r1(cx)} ${r1(cy - 18)}`,
+    `C${r1(cx + 6)} ${r1(cy - 8)} ${r1(cx + 12)} ${r1(cy + 1)} ${r1(cx + 12)} ${r1(cy + 8)}`,
+    `C${r1(cx + 12)} ${r1(cy + 15)} ${r1(cx + 7)} ${r1(cy + 20)} ${r1(cx)} ${r1(cy + 20)}`,
+    `C${r1(cx - 7)} ${r1(cy + 20)} ${r1(cx - 12)} ${r1(cy + 15)} ${r1(cx - 12)} ${r1(cy + 8)}`,
+    `C${r1(cx - 12)} ${r1(cy + 1)} ${r1(cx - 6)} ${r1(cy - 8)} ${r1(cx)} ${r1(cy - 18)}Z`,
+  ].join(" ");
+}
+
+function bloodDropHighlightPath(cx, cy) {
+  // Delicate inner specular crescent on the crimson blood drop
+  return [
+    `M${r1(cx - 3)} ${r1(cy - 4)}`,
+    `C${r1(cx - 7)} ${r1(cy + 3)} ${r1(cx - 7)} ${r1(cy + 11)} ${r1(cx - 2)} ${r1(cy + 14)}`,
+    `C${r1(cx - 4)} ${r1(cy + 9)} ${r1(cx - 4)} ${r1(cy + 2)} ${r1(cx - 3)} ${r1(cy - 4)}Z`,
+  ].join(" ");
+}
+
+// Architectural heraldic pediment & plinth framing each paired oath pillar (no heavy box).
+function oathPillarPediment(x0, x1, topY, botY) {
+  const xm = (x0 + x1) / 2;
+  return [
+    `M${r1(x0)} ${r1(topY + 11)} L${r1(xm)} ${r1(topY)} L${r1(x1)} ${r1(topY + 11)}`,
+    `M${r1(x0 + 6)} ${r1(topY + 15)} H${r1(x1 - 6)}`,
+    `M${r1(x0 + 6)} ${r1(botY)} H${r1(x1 - 6)}`,
+    `M${r1(x0)} ${r1(botY + 5)} H${r1(x1)}`,
+  ].join(" ");
+}
+
+// Sculpted Winged Great-Helm Silhouette (Setr's Old Helm) centered at cx=316, y: 700..922.
+function helmWingsPath() {
+  // Sweeping Nordic/valkyrie iron wings springing from the helm brow (x: 230..402)
+  return [
+    // Left wing
+    "M274 756",
+    "Q250 732 232 698",
+    "Q244 720 236 734",
+    "L254 738",
+    "L241 753",
+    "L259 756",
+    "L247 770",
+    "L264 771",
+    "L256 783",
+    "Q268 784 274 779",
+    "Z",
+    // Right wing (mirror across x=316)
+    "M358 756",
+    "Q382 732 400 698",
+    "Q388 720 396 734",
+    "L378 738",
+    "L391 753",
+    "L373 756",
+    "L385 770",
+    "L368 771",
+    "L376 783",
+    "Q364 784 358 779",
+    "Z",
+  ].join(" ");
+}
+
+function helmBodyPath() {
+  // Gothic/Nordic great-helm: ridged crown, flared brow, tapered armored cheek-plates, beveled gorget skirt
+  return [
+    "M316 706",
+    "L324 714",
+    "C348 716 364 732 366 758",
+    "L363 870",
+    "L372 890",
+    "L352 904",
+    "L316 922",
+    "L280 904",
+    "L260 890",
+    "L269 870",
+    "L266 758",
+    "C268 732 284 716 308 714",
+    "Z",
+  ].join(" ");
+}
+
+function helmGlamourHalfPath() {
+  // Luminous left half of the helm face contrasting Surface Glamour (left) with weathered iron True-Sight (right)
+  return [
+    "M316 710",
+    "L309 717",
+    "C287 719 271 734 269 758",
+    "L272 869",
+    "L264 888",
+    "L282 901",
+    "L316 918",
+    "Z",
+  ].join(" ");
+}
+
+function helmVisorSlitsPath() {
+  // Sharp armored T-visor eye slits + central breath cleft
+  return [
+    "M276 781 L311 786 V796 L278 792 Z",
+    "M356 781 L321 786 V796 L354 792 Z",
+    "M313 798 H319 V866 L316 876 L313 866 Z",
+  ].join(" ");
+}
+
+function helmDetailPath() {
+  // Central nasal spine, riveted brow reinforcement, cheek breath-vents, gorget bevel, and wing quills
+  return [
+    "M316 706 V922",
+    "M268 762 Q316 752 364 762",
+    "M268 770 Q316 761 364 770",
+    "M280 764 V768 M296 761 V765 M336 761 V765 M352 764 V768",
+    "M283 814 H301 M284 826 H301 M285 838 H300 M287 850 H300",
+    "M331 814 H349 M331 826 H348 M332 838 H347 M332 850 H345",
+    "M269 870 Q316 888 363 870",
+    "M264 889 Q316 907 368 889",
+    "M271 759 L243 721 M271 766 L250 747 M271 773 L256 765",
+    "M361 759 L389 721 M361 766 L382 747 M361 773 L376 765",
+  ].join(" ");
+}
+
+function helmSightRaysPath(rowCenters) {
+  // 6 paired dotted sight-rays stopping cleanly outside the winged helm contour on both flanks
+  const leftRim = [234, 240, 260, 262, 262, 268];
+  const rightRim = [398, 392, 372, 370, 370, 364];
+  return rowCenters
+    .map((yc, i) => `M216 ${r1(yc)} H${leftRim[i]} M${rightRim[i]} ${r1(yc)} H424`)
+    .join(" ");
+}
+
 function buildSpec(src) {
   const spec = [];
   const c = (s) => curly(s);
   const refs = (list) => src.refs(list);
 
-  // ── Layout Constants (1400 x 960 sheet; all marks inside x: 28..1372, y: 28..932) ──
-  // Cartouche at [222, 98] occupies x: 33..411, y: 29.2..166.8.
-  const HEADER_Y = 30;
-  const HEADER_H = 136;
+  // ============================================================================
+  // LAYER 1: BACKGROUND HERALDIC SHAPES, EMBLEMS & ARCHITECTURAL FRAMING
+  // (Listed first so cards, dots, and text sit cleanly above with zero overlaps.)
+  // ============================================================================
 
-  // Band I: Eight Relics & Custody Chains (y: 176..344, 9.2px parchment clearance under cartouche)
-  const B1_X = 32, B1_Y = 176, B1_W = 1336, B1_H = 168;
-  // Band II: Oaths & Boons (left) + Four Blood Covenants (right) (y: 356..562)
-  const B2_Y = 356, B2_H = 206;
-  const B2A_X = 32, B2A_W = 842;
-  const B2B_X = 888, B2B_W = 480;
-  // Band III: Setr's Old Helm (y: 574..726)
-  const B3_X = 32, B3_Y = 574, B3_W = 1336, B3_H = 152;
-  // Band IV: Competing Readings & Structural Seams (y: 738..928)
-  const B4_X = 32, B4_Y = 738, B4_W = 1336, B4_H = 190;
-
-  // ── 1. BANDS (ordered first so all cards, dots, links, and text sit cleanly above) ──
+  // ── 1a. Header thin framing rules (open parchment header; no spreadsheet cages) ──
+  // Avoid tint: "ink" on rule/shape/page strokes because diagram-15-board.js maps T["ink"] in Ink style.
   spec.push(
     {
-      mark: "band",
-      box: [428, HEADER_Y, 468, HEADER_H],
-      label: c("Board key · tints and link signals"),
-      side: "top",
-      anchor: "start",
-      tint: "ink",
-      line: "solid",
-      weight: 1.0,
-      size: 11.5,
-    },
-    {
-      mark: "band",
-      box: [910, HEADER_Y, 458, HEADER_H],
-      label: c("Three competing readings"),
-      side: "top",
-      anchor: "start",
-      tint: "violet",
-      line: "solid",
-      weight: 1.0,
-      size: 11.5,
-    },
-    {
-      mark: "band",
-      id: "band-relics",
-      name: c("Band I · Eight Relics and Custody Chains"),
-      box: [B1_X, B1_Y, B1_W, B1_H],
-      label: c("I · Eight relics and custody chains"),
-      side: "top",
-      anchor: "start",
+      mark: "rule",
+      points: [[424, 52], [890, 52]],
       tint: "gold",
-      line: "solid",
+      line: "dotted",
       weight: 1.1,
-      size: 12,
-      lens: ["blood-blades", "true-sight"],
-      locator: c("The Knight ch. 1–69; The Wizard ch. 3–40"),
-      note: c("Eight weapons, mounts, and artifacts pass from hand to hand across Celidon, Aelfrice, Skai, and Greenflood, linking Able’s boyhood transgression directly to Arnthor’s final stand."),
-      refs: refs([CITE.K01, CITE.K68, CITE.W26, CITE.W39, CITE.W40]),
     },
     {
-      mark: "band",
-      id: "band-oaths",
-      name: c("Band II-A · Eight Binding Oaths and Boons"),
-      box: [B2A_X, B2_Y, B2A_W, B2_H],
-      label: c("II-A · Eight binding oaths and boons"),
-      side: "top",
-      anchor: "start",
-      tint: "teal",
-      line: "solid",
-      weight: 1.1,
-      size: 12,
-      lens: ["blood-blades"],
-      locator: c("The Knight ch. 7–69; The Wizard ch. 5–37"),
-      note: c("Paired covenants across Aelfrice, Skai, Celidon, and Utgard bind knightly honor to supernatural debt, driving every detour, silence, and wager across both volumes."),
-      refs: refs([CITE.K09, CITE.K34, CITE.K69, CITE.W05, CITE.W10, CITE.W19]),
-    },
-    {
-      mark: "band",
-      id: "band-blood",
-      name: c("Band II-B · Four Blood Covenants"),
-      box: [B2B_X, B2_Y, B2B_W, B2_H],
-      label: c("II-B · Four blood covenants"),
-      side: "top",
-      anchor: "start",
-      tint: "red",
-      line: "solid",
-      weight: 1.1,
-      size: 12,
-      lens: ["blood-blades", "true-sight"],
-      locator: c("The Knight ch. 33; The Wizard ch. 4, 12, 40"),
-      note: c("Four exchanges of Fire Aelf and human blood trace a full inversion from Sheerwall to Greenflood, mirroring Able and Sir Toug while giving Disiri lasting flesh."),
-      refs: refs([CITE.K33, CITE.W04, CITE.W12, CITE.W40]),
-    },
-    {
-      mark: "band",
-      id: "band-helm",
-      name: c("Band III · Setr’s helm: true-sight"),
-      box: [B3_X, B3_Y, B3_W, B3_H],
-      label: c("III · Setr’s old helm: surface and true-sight"),
-      side: "top",
-      anchor: "start",
-      tint: "blue",
-      line: "solid",
-      weight: 1.1,
-      size: 12,
-      books: [BOOK_W],
-      lens: ["true-sight"],
-      locator: c("The Wizard ch. 27–40"),
-      note: c("Setr’s battered iron helm strips away glamours across six companions and gods, exposing clay, vermin, diminished light, and Ben’s face beside young Gerda."),
-      refs: refs([CITE.W27, CITE.W30, CITE.W36, CITE.W37, CITE.W40]),
-    },
-    {
-      mark: "band",
-      id: "band-seams",
-      name: c("Band IV · Competing Readings and Structural Seams"),
-      box: [B4_X, B4_Y, B4_W, B4_H],
-      label: c("IV · Competing readings and structural seams"),
-      side: "top",
-      anchor: "start",
+      mark: "rule",
+      points: [[912, 52], [1368, 52]],
       tint: "violet",
       line: "solid",
       weight: 1.1,
-      size: 12,
-      lens: ["open-mysteries"],
-      locator: c("The Knight Glossary–ch. 69; The Wizard Glossary–ch. 40"),
-      note: c("Four unresolved mysteries sit directly above four textual seams in Able’s Aelfrice letter, preserving live tension between surface chronicle, Skai death, and changeling doubling."),
-      refs: refs([CITE.K_GLOSS, CITE.W_GLOSS, CITE.W16, CITE.W27, CITE.W35, CITE.W40]),
     }
   );
 
-  // ── 2. HEADER LENS SUMMARY CARDS (inside x: 910..1368, y: 30..166) ──
+  // ── 1b. Tier I flanking section rules + Heroic Converging Sword Silhouettes ──
+  spec.push(
+    {
+      mark: "rule",
+      points: [[32, 184], [526, 184]],
+      tint: "gold",
+      line: "solid",
+      weight: 1.0,
+    },
+    {
+      mark: "rule",
+      points: [[874, 184], [1368, 184]],
+      tint: "red",
+      line: "solid",
+      weight: 1.0,
+    },
+    // Eterne — luminous greatsword (left, pointing right to Greenflood swap)
+    {
+      mark: "shape",
+      path: eterneBodyPath(),
+      fill: "gold",
+      tint: "gold",
+      line: "solid",
+      weight: 1.4,
+      lens: ["blood-blades", "open-mysteries"],
+      hypothesis: ["surface-knight", "dead-drakoritter"],
+    },
+    {
+      mark: "shape",
+      path: eterneBevelPath(),
+      fill: "paper",
+      tint: "gold",
+      line: "solid",
+      weight: 0.85,
+      lens: ["blood-blades", "open-mysteries"],
+      hypothesis: ["surface-knight", "dead-drakoritter"],
+    },
+    {
+      mark: "shape",
+      path: eterneEngravingPath(),
+      tint: "gold",
+      line: "solid",
+      weight: 0.85,
+      lens: ["blood-blades", "open-mysteries"],
+      hypothesis: ["surface-knight", "dead-drakoritter"],
+    },
+    // Sixth Fate Blade — frost-edged Ice-Aelf sword (right, pointing left to Greenflood swap)
+    {
+      mark: "shape",
+      path: sixthFateBodyPath(),
+      fill: "red",
+      tint: "red",
+      line: "solid",
+      weight: 1.4,
+      books: [BOOK_W],
+      lens: ["blood-blades", "open-mysteries"],
+      hypothesis: ["surface-knight", "dead-drakoritter"],
+    },
+    {
+      mark: "shape",
+      path: sixthFateFrostPath(),
+      fill: "paper",
+      tint: "red",
+      line: "solid",
+      weight: 0.85,
+      books: [BOOK_W],
+      lens: ["blood-blades", "open-mysteries"],
+      hypothesis: ["surface-knight", "dead-drakoritter"],
+    },
+    {
+      mark: "shape",
+      path: sixthFateEngravingPath(),
+      tint: "red",
+      line: "solid",
+      weight: 0.85,
+      books: [BOOK_W],
+      lens: ["blood-blades", "open-mysteries"],
+      hypothesis: ["surface-knight", "dead-drakoritter"],
+    },
+    // Central Greenflood Swap Emblem (clickable centerpiece lozenge)
+    {
+      mark: "shape",
+      id: "emblem-greenflood-swap",
+      name: c("Greenflood pavilion blade swap"),
+      path: swapMedallionPath(),
+      fill: "paper",
+      tint: "gold",
+      line: "solid",
+      weight: 1.4,
+      books: [BOOK_W],
+      lens: ["blood-blades", "open-mysteries"],
+      hypothesis: ["surface-knight", "dead-drakoritter"],
+      locator: c("The Wizard ch. 39–40"),
+      note: c("Inside the royal pavilion before Greenflood, King Arnthor returns Eterne and takes Uri’s thirsting Ice-Aelf blade, sealing both their fates on the riverbank."),
+      refs: refs([CITE.W39, CITE.W40]),
+    },
+    {
+      mark: "shape",
+      path: swapWaveDetailPath(),
+      tint: "red",
+      line: "solid",
+      weight: 1.15,
+      books: [BOOK_W],
+      lens: ["blood-blades", "open-mysteries"],
+      hypothesis: ["surface-knight", "dead-drakoritter"],
+    }
+  );
+
+  // ── 1c. Tier II-Left Architectural Oath Pillars (pediment + plinth + central divider) ──
+  spec.push(
+    {
+      mark: "rule",
+      points: [[32, 410], [750, 410]],
+      tint: "teal",
+      line: "solid",
+      weight: 1.0,
+    },
+    {
+      mark: "shape",
+      path: oathPillarPediment(34, 382, 416, 642),
+      tint: "teal",
+      line: "solid",
+      weight: 1.0,
+      lens: ["blood-blades"],
+    },
+    {
+      mark: "shape",
+      path: oathPillarPediment(400, 748, 416, 642),
+      tint: "gold",
+      line: "solid",
+      weight: 1.0,
+      lens: ["blood-blades"],
+    },
+    {
+      mark: "rule",
+      points: [[391, 422], [391, 646]],
+      tint: "teal",
+      line: "dotted",
+      weight: 1.0,
+      lens: ["blood-blades"],
+    }
+  );
+
+  // ── 1d. Tier II-Right Circular Double-Ring Blood Covenant Emblem (cx=1070, cy=532) ──
+  const BLOOD_CX = 1070;
+  const BLOOD_CY = 532;
+  spec.push(
+    {
+      mark: "rule",
+      points: [[774, 412], [1368, 412]],
+      tint: "red",
+      line: "solid",
+      weight: 1.0,
+    },
+    // Outer crimson heraldic ring (R = 96)
+    {
+      mark: "shape",
+      path: circlePath(BLOOD_CX, BLOOD_CY, 96),
+      fill: "red",
+      tint: "red",
+      line: "solid",
+      weight: 1.5,
+      lens: ["blood-blades", "true-sight"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+    },
+    // Inner paper cutout ring (R = 82) creating a crisp 14px engraved crimson annulus
+    {
+      mark: "shape",
+      path: circlePath(BLOOD_CX, BLOOD_CY, 82),
+      fill: "paper",
+      tint: "red",
+      line: "solid",
+      weight: 1.1,
+      lens: ["blood-blades", "true-sight"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+    },
+    // Inner dashed orbit thread (R = 72)
+    {
+      mark: "shape",
+      path: circlePath(BLOOD_CX, BLOOD_CY, 72),
+      tint: "rose",
+      line: "dashed",
+      weight: 0.9,
+      lens: ["blood-blades", "true-sight"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+    },
+    // Clickable central crimson blood-drop sigil + inner specular glint
+    {
+      mark: "shape",
+      id: "emblem-blood-inversion",
+      name: c("Circular blood covenant inversion"),
+      path: bloodDropPath(BLOOD_CX, BLOOD_CY - 22),
+      fill: "red",
+      tint: "red",
+      line: "solid",
+      weight: 1.15,
+      lens: ["blood-blades", "true-sight"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+      locator: c("The Knight ch. 33; The Wizard ch. 4, 12, 40"),
+      note: c("Four exchanges of Fire Aelf and human blood trace a full inversion from Sheerwall to Greenflood, mirroring Able and Toug while giving Disiri lasting flesh."),
+      refs: refs([CITE.K33, CITE.W04, CITE.W12, CITE.W40]),
+    },
+    {
+      mark: "shape",
+      path: bloodDropHighlightPath(BLOOD_CX, BLOOD_CY - 22),
+      fill: "paper",
+      tint: "red",
+      line: "none",
+      lens: ["blood-blades", "true-sight"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+    }
+  );
+
+  // ── 1e. Tier III-Left Setr's Old Helm Winged Great-Helm Visor Silhouette ──
+  const HELM_ROW_Y = [708, 745, 782, 819, 856, 893];
+  const HELM_ROW_H = 31;
+  const HELM_ROW_CY = HELM_ROW_Y.map((y) => y + HELM_ROW_H / 2);
+
+  spec.push(
+    {
+      mark: "rule",
+      points: [[32, 676], [750, 676]],
+      tint: "blue",
+      line: "solid",
+      weight: 1.0,
+    },
+    // Dotted sightlines radiating across both flanks of the great-helm
+    {
+      mark: "shape",
+      path: helmSightRaysPath(HELM_ROW_CY),
+      tint: "blue",
+      line: "dotted",
+      weight: 1.15,
+      books: [BOOK_W],
+      lens: ["true-sight"],
+    },
+    // Winged crest flanking the helm brow
+    {
+      mark: "shape",
+      path: helmWingsPath(),
+      fill: "blue",
+      tint: "blue",
+      line: "solid",
+      weight: 1.3,
+      books: [BOOK_W],
+      lens: ["true-sight"],
+    },
+    // Great-helm battered iron silhouette (clickable centerpiece; tint: "blue" stays crisp #161616 in Ink style)
+    {
+      mark: "shape",
+      id: "emblem-setr-visor",
+      name: c("Setr’s iron great-helm visor"),
+      path: helmBodyPath(),
+      fill: "ink",
+      tint: "blue",
+      line: "solid",
+      weight: 1.65,
+      books: [BOOK_W],
+      lens: ["true-sight"],
+      locator: c("The Wizard ch. 27–30, 36–40"),
+      note: c("Battered Jotunland iron worn through Redhall, Kingsdoom, and Greenflood splits outward glamour on the left from spiritual true-sight on the right."),
+      refs: refs([CITE.W27, CITE.W30, CITE.W36, CITE.W37, CITE.W40]),
+    },
+    // Pale glamour half vs. shadowed true-sight half across the helm's face
+    {
+      mark: "shape",
+      path: helmGlamourHalfPath(),
+      fill: "paper",
+      tint: "blue",
+      line: "none",
+      books: [BOOK_W],
+      lens: ["true-sight"],
+    },
+    // Piercing T-visor eye slits & cleft
+    {
+      mark: "shape",
+      path: helmVisorSlitsPath(),
+      fill: "blue",
+      tint: "blue",
+      line: "solid",
+      weight: 1.2,
+      books: [BOOK_W],
+      lens: ["true-sight"],
+    },
+    // Nasal dividing ridge, brow rivets, cheek breath-vents, gorget, and wing quills
+    {
+      mark: "shape",
+      path: helmDetailPath(),
+      tint: "blue",
+      line: "solid",
+      weight: 0.95,
+      books: [BOOK_W],
+      lens: ["true-sight"],
+    }
+  );
+
+  // ── 1f. Tier III-Right Art's Letter Divider Rule ──
+  spec.push({
+    mark: "rule",
+    points: [[774, 676], [1368, 676]],
+    tint: "violet",
+    line: "solid",
+    weight: 1.0,
+  });
+
+  // ============================================================================
+  // LAYER 2: INTERACTIVE READING CARDS (HEADER TOP-RIGHT)
+  // ============================================================================
   const lensCards = [
     {
       id: "lens-surface-knight",
@@ -194,17 +670,17 @@ function buildSpec(src) {
     },
   ];
   lensCards.forEach((lc, idx) => {
-    const x = 922 + idx * 147;
+    const x = 914 + idx * 154;
     spec.push({
       mark: "card",
       id: lc.id,
       name: lc.title,
-      box: [x, 70, 139, 76],
+      box: [x, 66, 146, 66],
       title: lc.title,
       text: lc.text,
       shape: "box",
       tint: lc.tint,
-      weight: 1.2,
+      weight: 1.25,
       size: 13,
       hypothesis: lc.hypothesis,
       ...(lc.when ? { when: lc.when } : {}),
@@ -214,38 +690,16 @@ function buildSpec(src) {
     });
   });
 
-  // ── 3. BAND I CARDS & CUSTODY OUTCOME DOTS (8 relics + 8 dots) ──
-  // Ordered so all 3 horizontal relic links join adjacent cards (0-1, 1-2, 3-4) with zero crossings.
-  const b1Gaps = [40, 40, 12, 40, 12, 12, 12]; // sum = 168; 8 * 143 = 1144; total = 1312 inside 1336
-  const B1_CARD_W = 143;
-  const B1_CARD_Y = 204;
-  const B1_CARD_H = 62;
-  const B1_DOT_Y = 302;
-
-  const relics = [
-    {
-      id: "relic-swordbreaker",
-      title: c("Sword Breaker"),
-      text: c("Mori → Able → Toug"),
-      tint: "green",
-      lens: ["blood-blades"],
-      hypothesis: ["surface-knight", "changeling-ben"],
-      locator: c("The Knight ch. 15, 20, 69; The Wizard ch. 15"),
-      note: c("Unfileable Lothuring steel-bar mace bought from Master Mori; shatters the Osterling captain’s blade, survives in Kerl’s cedar chest, and passes to Sir Toug."),
-      refs: refs([CITE.K15, CITE.K18, CITE.K20, CITE.K28, CITE.K69, CITE.W15]),
-      dot: {
-        id: "custody-swordbreaker",
-        name: c("Sword Breaker · Sir Toug’s Arm"),
-        label: c("Sir Toug’s arm"),
-        shape: "circle",
-        tint: "green",
-        locator: c("The Knight ch. 69; The Wizard ch. 15, 36"),
-        note: c("Reclaimed after Wistan confiscates it, the mace anchors Toug’s rise as Able’s knightly double through Utgard, Glas, and the Redhall gate."),
-        refs: refs([CITE.K69, CITE.W15, CITE.W36]),
-      },
-    },
+  // ============================================================================
+  // LAYER 3: TIER I — HEROIC BLADES & FLANKING RELIC MEDALLIONS (8 relics + 8 dots)
+  // ============================================================================
+  const relicSpecs = [
+    // Centerpiece Hero Blade Cards (sitting directly under the two sculpted swords)
     {
       id: "relic-eterne",
+      box: [466, 288, 178, 52],
+      shape: "box",
+      weight: 1.5,
       title: c("Eterne"),
       text: c("Well → Able → Arnthor"),
       tint: "gold",
@@ -256,8 +710,10 @@ function buildSpec(src) {
       refs: refs([CITE.K_GLOSS, CITE.K68, CITE.K69, CITE.W26, CITE.W33, CITE.W39, CITE.W40]),
       dot: {
         id: "custody-eterne",
-        name: c("Eterne · River Battle"),
-        label: c("River Battle"),
+        name: c("Eterne · River battle"),
+        label: c("River battle"),
+        at: [555, 364],
+        side: "below",
         shape: "diamond",
         tint: "gold",
         books: [BOOK_W],
@@ -268,6 +724,9 @@ function buildSpec(src) {
     },
     {
       id: "relic-sixth-fate",
+      box: [756, 288, 178, 52],
+      shape: "box",
+      weight: 1.5,
       title: c("Sixth Fate blade"),
       text: c("Chest → Uri → Arnthor"),
       tint: "red",
@@ -281,6 +740,8 @@ function buildSpec(src) {
         id: "custody-sixth-fate",
         name: c("Sixth Fate Blade · Slays Black Caan"),
         label: c("Slays Black Caan"),
+        at: [845, 364],
+        side: "below",
         shape: "diamond",
         tint: "red",
         books: [BOOK_W],
@@ -289,8 +750,12 @@ function buildSpec(src) {
         refs: refs([CITE.W39, CITE.W40]),
       },
     },
+    // Left Flanking Triad (rounded pill medallions)
     {
       id: "relic-bow",
+      box: [34, 202, 176, 50],
+      shape: "round",
+      weight: 1.25,
       title: c("Spiny-Orange Bow"),
       text: c("America → Celidon"),
       tint: "green",
@@ -303,6 +768,8 @@ function buildSpec(src) {
         id: "custody-bow",
         name: c("Spiny-Orange Bow · Three Seeds"),
         label: c("Three seeds"),
+        at: [122, 280],
+        side: "below",
         shape: "square",
         tint: "green",
         books: [BOOK_K],
@@ -312,7 +779,36 @@ function buildSpec(src) {
       },
     },
     {
+      id: "relic-swordbreaker",
+      box: [236, 202, 176, 50],
+      shape: "round",
+      weight: 1.25,
+      title: c("Sword Breaker"),
+      text: c("Mori → Able → Toug"),
+      tint: "green",
+      lens: ["blood-blades"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+      locator: c("The Knight ch. 15, 20, 69; The Wizard ch. 15"),
+      note: c("Unfileable Lothuring steel-bar mace bought from Master Mori; shatters the Osterling captain’s blade, survives in Kerl’s cedar chest, and passes to Sir Toug."),
+      refs: refs([CITE.K15, CITE.K18, CITE.K20, CITE.K28, CITE.K69, CITE.W15]),
+      dot: {
+        id: "custody-swordbreaker",
+        name: c("Sword Breaker · Sir Toug’s Arm"),
+        label: c("Sir Toug’s arm"),
+        at: [324, 280],
+        side: "below",
+        shape: "circle",
+        tint: "green",
+        locator: c("The Knight ch. 69; The Wizard ch. 15, 36"),
+        note: c("Reclaimed after Wistan confiscates it, the mace anchors Toug’s rise as Able’s knightly double through Utgard, Glas, and the Redhall gate."),
+        refs: refs([CITE.K69, CITE.W15, CITE.W36]),
+      },
+    },
+    {
       id: "relic-bowstring",
+      box: [164, 320, 184, 50],
+      shape: "round",
+      weight: 1.25,
       title: c("Parka’s Bowstring"),
       text: c("Parka → Able → Vil"),
       tint: "violet",
@@ -325,6 +821,8 @@ function buildSpec(src) {
         id: "custody-bowstring",
         name: c("Parka’s Bowstring · Strangles Setr"),
         label: c("Strangles Setr"),
+        at: [126, 345],
+        side: "left",
         shape: "diamond",
         tint: "violet",
         books: [BOOK_W],
@@ -333,8 +831,12 @@ function buildSpec(src) {
         refs: refs([CITE.W26, CITE.W40]),
       },
     },
+    // Right Flanking Triad (rounded pill medallions)
     {
       id: "relic-battlemaid",
+      box: [988, 202, 176, 50],
+      shape: "round",
+      weight: 1.25,
       title: c("Battlemaid"),
       text: c("Lut → Ravd → Ulfa"),
       tint: "ink",
@@ -348,6 +850,8 @@ function buildSpec(src) {
         id: "custody-battlemaid",
         name: c("Battlemaid · Lost After Outlaws’ Cave"),
         label: c("Lost · Knight 15"),
+        at: [1076, 280],
+        side: "below",
         shape: "cross",
         tint: "ink",
         books: [BOOK_K],
@@ -358,6 +862,9 @@ function buildSpec(src) {
     },
     {
       id: "relic-cloud",
+      box: [1190, 202, 176, 50],
+      shape: "round",
+      weight: 1.25,
       title: c("Cloud"),
       text: c("Valfather → Able → Skai"),
       tint: "blue",
@@ -371,6 +878,8 @@ function buildSpec(src) {
         id: "custody-cloud",
         name: c("Cloud · Recalled to Skai"),
         label: c("Recalled to Skai"),
+        at: [1278, 280],
+        side: "below",
         shape: "ring",
         tint: "blue",
         books: [BOOK_W],
@@ -381,6 +890,9 @@ function buildSpec(src) {
     },
     {
       id: "relic-helm",
+      box: [1052, 320, 184, 50],
+      shape: "round",
+      weight: 1.25,
       title: c("Setr’s Old Helm"),
       text: c("Setr → Borda → Able"),
       tint: "teal",
@@ -394,6 +906,8 @@ function buildSpec(src) {
         id: "custody-helm",
         name: c("Setr’s Old Helm · Cast in River"),
         label: c("Cast in river"),
+        at: [1274, 345],
+        side: "right",
         shape: "cross",
         tint: "teal",
         books: [BOOK_W],
@@ -404,21 +918,17 @@ function buildSpec(src) {
     },
   ];
 
-  const b1Centers = [];
-  let curX = 44;
-  relics.forEach((rel, idx) => {
-    const cx = r1(curX + B1_CARD_W / 2);
-    b1Centers.push(cx);
+  relicSpecs.forEach((rel) => {
     spec.push({
       mark: "card",
       id: rel.id,
       name: rel.title,
-      box: [r1(curX), B1_CARD_Y, B1_CARD_W, B1_CARD_H],
+      box: rel.box,
       title: rel.title,
       text: rel.text,
-      shape: "box",
+      shape: rel.shape,
       tint: rel.tint,
-      weight: 1.2,
+      weight: rel.weight,
       size: 13,
       ...(rel.books ? { books: rel.books } : {}),
       lens: rel.lens,
@@ -431,12 +941,12 @@ function buildSpec(src) {
       mark: "dot",
       id: rel.dot.id,
       name: rel.dot.name,
-      at: [cx, B1_DOT_Y],
+      at: rel.dot.at,
       r: 5.5,
       shape: rel.dot.shape,
       tint: rel.dot.tint,
       label: rel.dot.label,
-      side: "below",
+      side: rel.dot.side,
       size: 11.5,
       ...(rel.dot.books ? { books: rel.dot.books } : {}),
       lens: rel.lens,
@@ -445,21 +955,20 @@ function buildSpec(src) {
       note: rel.dot.note,
       refs: rel.dot.refs,
     });
-    curX += B1_CARD_W + (b1Gaps[idx] || 0);
   });
 
-  // ── 4. BAND II-A CARDS: EIGHT BINDING OATHS & BOONS (4 cols x 2 rows) ──
-  const B2A_CARD_W = 192;
-  const B2A_CARD_H = 56;
-  const B2A_GAP_X = 14;
-  const B2A_X0 = 48;
-  const B2_ROW1_Y = 398;
-  const B2_ROW2_Y = 486;
+  // ============================================================================
+  // LAYER 4: TIER II-LEFT — TWO BALANCED OATH PILLARS (Aelfrice & Skai | Celidon & Utgard)
+  // ============================================================================
+  const OATH_W = 166;
+  const OATH_H = 54;
+  const OATH_R1_Y = 464;
+  const OATH_R2_Y = 578;
 
   const oaths = [
-    // Col 0: Aelfrice
+    // Pillar 1: Aelfrice & Skai (x: 38..378)
     {
-      col: 0, row: 0,
+      x: 38, y: OATH_R1_Y,
       id: "oath-disiri",
       title: c("Disiri’s Accolade"),
       text: c("Knight 7, 9 · Quest & fealty"),
@@ -472,7 +981,7 @@ function buildSpec(src) {
       refs: refs([CITE.K07, CITE.K08, CITE.K09]),
     },
     {
-      col: 0, row: 1,
+      x: 38, y: OATH_R2_Y,
       id: "oath-kulili",
       title: c("Sea Aelf Vow"),
       text: c("Knight 21, 30 · War on Kulili"),
@@ -484,9 +993,8 @@ function buildSpec(src) {
       note: c("Wounded on the Western Sea, Able leaps to Aelfrice and nods to Garsecg, swearing to fight root-mother Kulili—only to withhold enmity when meeting her."),
       refs: refs([CITE.K21, CITE.K22, CITE.K27, CITE.K30]),
     },
-    // Col 1: Skai
     {
-      col: 1, row: 0,
+      x: 212, y: OATH_R1_Y,
       id: "oath-alvit",
       title: c("Alvit’s battle oath"),
       text: c("Knight 69 · Winter & Old Night"),
@@ -499,7 +1007,7 @@ function buildSpec(src) {
       refs: refs([CITE.K69]),
     },
     {
-      col: 1, row: 1,
+      x: 212, y: OATH_R2_Y,
       id: "oath-valfather",
       title: c("Valfather’s Compact"),
       text: c("Wizard 5–37 · Broken at Redhall"),
@@ -511,9 +1019,9 @@ function buildSpec(src) {
       note: c("Forbids Able from using Skai power in Mythgarthr; he breaks it to chill Redhall for Idnn’s Skjaldmeyjar and again to heal eight companions at Greenflood."),
       refs: refs([CITE.W05, CITE.W24, CITE.W36, CITE.W37, CITE.W40]),
     },
-    // Col 2: Celidon
+    // Pillar 2: Celidon & Utgard (x: 404..744)
     {
-      col: 2, row: 0,
+      x: 404, y: OATH_R1_Y,
       id: "oath-marder",
       title: c("Marder’s pass oath"),
       text: c("Knight 34–Wizard 14 · Hold pass"),
@@ -525,7 +1033,7 @@ function buildSpec(src) {
       refs: refs([CITE.K34, CITE.K48, CITE.W13, CITE.W14]),
     },
     {
-      col: 2, row: 1,
+      x: 404, y: OATH_R2_Y,
       id: "oath-garvaon",
       title: c("Garvaon’s Boon"),
       text: c("Knight 53, 57 · Bars Idnn suit"),
@@ -537,9 +1045,8 @@ function buildSpec(src) {
       note: c("Winning an archery wager on the mountain trail, Sir Garvaon spends his reserved boon to bar Able from courting Lady Idnn—exposing his own quiet devotion."),
       refs: refs([CITE.K53, CITE.K57, CITE.K58]),
     },
-    // Col 3: Utgard
     {
-      col: 3, row: 0,
+      x: 578, y: OATH_R1_Y,
       id: "oath-baki-skai",
       title: c("Baki’s Skai Oath"),
       text: c("Wizard 10 · Hearts’ desires"),
@@ -552,7 +1059,7 @@ function buildSpec(src) {
       refs: refs([CITE.W10, CITE.W15]),
     },
     {
-      col: 3, row: 1,
+      x: 578, y: OATH_R2_Y,
       id: "oath-thiazi",
       title: c("Thiazi’s Slave Boon"),
       text: c("Wizard 19 · Alternating picks"),
@@ -567,19 +1074,17 @@ function buildSpec(src) {
   ];
 
   oaths.forEach((o) => {
-    const x = B2A_X0 + o.col * (B2A_CARD_W + B2A_GAP_X);
-    const y = o.row === 0 ? B2_ROW1_Y : B2_ROW2_Y;
     spec.push({
       mark: "card",
       id: o.id,
       name: o.title,
-      box: [x, y, B2A_CARD_W, B2A_CARD_H],
+      box: [o.x, o.y, OATH_W, OATH_H],
       title: o.title,
       text: o.text,
       shape: "box",
       tint: o.tint,
-      weight: 1.15,
-      size: 13,
+      weight: 1.2,
+      size: 12.5,
       ...(o.books ? { books: o.books } : {}),
       lens: o.lens,
       hypothesis: o.hypothesis,
@@ -589,15 +1094,13 @@ function buildSpec(src) {
     });
   });
 
-  // ── 5. BAND II-B CARDS: FOUR-STAGE BLOOD-COVENANT CHAIN (2x2 clockwise U-chain) ──
-  const B2B_CARD_W = 190;
-  const B2B_CARD_H = 56;
-  const B2B_L_X = 904;
-  const B2B_R_X = 1162; // 68px horizontal gap for labeled arrows
-
+  // ============================================================================
+  // LAYER 5: TIER II-RIGHT — FOUR BLOOD COVENANT NODES (N / E / S / W ON RING)
+  // ============================================================================
   const bloods = [
+    // North
     {
-      x: B2B_L_X, y: B2_ROW1_Y,
+      box: [981, 416, 178, 46],
       id: "blood-baki-able",
       title: c("1 · Baki → Able"),
       text: c("Knight 33 · Lists healing"),
@@ -609,8 +1112,9 @@ function buildSpec(src) {
       note: c("Battered in Forcetti’s lists, Able drinks Fire Aelf Baki’s hot blood at Sheerwall; he heals overnight as his diction shifts toward formal knightly gravity."),
       refs: refs([CITE.K33, CITE.K34]),
     },
+    // East
     {
-      x: B2B_R_X, y: B2_ROW1_Y,
+      box: [1186, 509, 178, 46],
       id: "blood-toug-baki",
       title: c("2 · Toug → Baki"),
       text: c("Wizard 4 · Fire-blood repaid"),
@@ -622,8 +1126,9 @@ function buildSpec(src) {
       note: c("Able directs young Toug to feed Baki human blood at Bymir’s Farm, instantly mending her broken spine and softening her coppery skin toward human flesh."),
       refs: refs([CITE.W04]),
     },
+    // South
     {
-      x: B2B_R_X, y: B2_ROW2_Y,
+      box: [981, 602, 178, 46],
       id: "blood-baki-svon",
       title: c("3 · Baki → Svon"),
       text: c("Wizard 12 · Utgard wine cup"),
@@ -635,8 +1140,9 @@ function buildSpec(src) {
       note: c("Baki pours her own fire-blood into wine meant for Toug during Utgard’s dark melee; Toug gives the cup to wounded Svon, fueling Svon’s golden stature."),
       refs: refs([CITE.W12, CITE.W36]),
     },
+    // West
     {
-      x: B2B_L_X, y: B2_ROW2_Y,
+      box: [776, 509, 178, 46],
       id: "blood-art-disiri",
       title: c("4 · Art → Disiri"),
       text: c("Wizard 40 · Embodies Queen"),
@@ -655,13 +1161,13 @@ function buildSpec(src) {
       mark: "card",
       id: b.id,
       name: b.title,
-      box: [b.x, b.y, B2B_CARD_W, B2B_CARD_H],
+      box: b.box,
       title: b.title,
       text: b.text,
       shape: "round",
       tint: b.tint,
-      weight: 1.3,
-      size: 13,
+      weight: 1.35,
+      size: 12.5,
       books: b.books,
       lens: b.lens,
       hypothesis: b.hypothesis,
@@ -671,40 +1177,15 @@ function buildSpec(src) {
     });
   });
 
-  // ── 6. BAND III CARDS & WITNESS DOTS: SETR'S OLD HELM (6 cols aligned to Band II & IV) ──
-  const B3_CARD_W = 204;
-  const B3_CARD_H = 58;
-  const B3_GAP_X = 16;
-  const B3_X0 = 48;
-  const B3_CARD_Y = 604;
-  const B3_DOT_Y = 694;
-
+  // ============================================================================
+  // LAYER 6: TIER III-LEFT — SETR'S OLD HELM VISOR SPLIT (6 glamour dots | 6 true-sight pills)
+  // Ordered to align Valfather (row 1) with hyp-dead-drakoritter and Berthold (row 6) with hyp-changeling.
+  // ============================================================================
   const helms = [
-    {
-      id: "helm-uri-baki",
-      title: c("Uri & Baki · Coal"),
-      text: c("Wizard 30, 36 · Flame & earth"),
-      tint: "orange",
-      lens: ["true-sight"],
-      hypothesis: ["surface-knight", "changeling-ben"],
-      locator: c("The Wizard ch. 30, 36"),
-      note: c("Beneath the iron visor, radiant Fire Aelf collapse into their base stuff: Uri burns as flame and rotting tripes, while Baki shows earth, coals, and beast-flesh."),
-      refs: refs([CITE.W30, CITE.W36]),
-      dot: {
-        id: "sight-uri-baki",
-        name: c("Helm Witness · Molded by Kulili"),
-        label: c("Molded by Kulili"),
-        shape: "diamond",
-        tint: "orange",
-        locator: c("The Knight ch. 27; The Wizard ch. 28, 36"),
-        note: c("Baki vanishes the moment Able puts the helm on at Redhall, confirming Kulili’s confession that she sculpted Aelf from clay, trees, and beasts."),
-        refs: refs([CITE.K27, CITE.W28, CITE.W36]),
-      },
-    },
     {
       id: "helm-valfather",
       title: c("Valfather · bright shadow"),
-      text: c("Wizard 40 · Diminished god"),
+      glamour: c("One-eyed Skai king"),
       tint: "blue",
       lens: ["true-sight", "open-mysteries"],
       hypothesis: ["surface-knight", "dead-drakoritter"],
@@ -713,8 +1194,7 @@ function buildSpec(src) {
       refs: refs([CITE.W40]),
       dot: {
         id: "sight-valfather",
-        name: c("Helm Witness · Diminished Skai Light"),
-        label: c("Diminished light"),
+        name: c("Helm witness · diminished Skai light"),
         shape: "ring",
         tint: "blue",
         locator: c("The Knight ch. 44; The Wizard ch. 35, 40"),
@@ -724,8 +1204,8 @@ function buildSpec(src) {
     },
     {
       id: "helm-gylf",
-      title: c("Gylf · Dog → Gold"),
-      text: c("Wizard 30, 39 · Carnelian beast"),
+      title: c("Gylf · golden Skai hound"),
+      glamour: c("Gaunt black storm-dog"),
       tint: "gold",
       lens: ["true-sight"],
       hypothesis: ["surface-knight", "dead-drakoritter"],
@@ -734,8 +1214,7 @@ function buildSpec(src) {
       refs: refs([CITE.W30, CITE.W39]),
       dot: {
         id: "sight-gylf",
-        name: c("Helm Witness · Wild Hunt Hound"),
-        label: c("Wild Hunt hound"),
+        name: c("Helm witness · Wild Hunt hound"),
         shape: "circle",
         tint: "gold",
         locator: c("The Knight ch. 11; The Wizard ch. 39–40"),
@@ -744,9 +1223,29 @@ function buildSpec(src) {
       },
     },
     {
+      id: "helm-uri-baki",
+      title: c("Uri & Baki · coals and flame"),
+      glamour: c("Fire Aelf glamour"),
+      tint: "orange",
+      lens: ["true-sight"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+      locator: c("The Wizard ch. 30, 36"),
+      note: c("Beneath the iron visor, radiant Fire Aelf collapse into their base stuff: Uri burns as flame and rotting tripes, while Baki shows earth, coals, and beast-flesh."),
+      refs: refs([CITE.W30, CITE.W36]),
+      dot: {
+        id: "sight-uri-baki",
+        name: c("Helm witness · molded by Kulili"),
+        shape: "diamond",
+        tint: "orange",
+        locator: c("The Knight ch. 27; The Wizard ch. 28, 36"),
+        note: c("Baki vanishes the moment Able puts the helm on at Redhall, confirming Kulili’s confession that she sculpted Aelf from clay, trees, and beasts."),
+        refs: refs([CITE.K27, CITE.W28, CITE.W36]),
+      },
+    },
+    {
       id: "helm-org",
-      title: c("Org · Shadow → Vermin"),
-      text: c("Wizard 30 · Swarming crawler"),
+      title: c("Org · swarming cellar vermin"),
+      glamour: c("Unseen cellar shadow"),
       tint: "ink",
       lens: ["true-sight"],
       hypothesis: ["surface-knight", "changeling-ben"],
@@ -755,8 +1254,7 @@ function buildSpec(src) {
       refs: refs([CITE.K41, CITE.W12, CITE.W30, CITE.W33]),
       dot: {
         id: "sight-org",
-        name: c("Helm Witness · Cellar Predator"),
-        label: c("Cellar predator"),
+        name: c("Helm witness · cellar predator"),
         shape: "square",
         tint: "ink",
         locator: c("The Knight ch. 40–41; The Wizard ch. 30, 33"),
@@ -766,8 +1264,8 @@ function buildSpec(src) {
     },
     {
       id: "helm-disiri",
-      title: c("Disiri · Mud → Bride"),
-      text: c("Wizard 40 · Flesh after blood"),
+      title: c("Disiri · mud → living bride"),
+      glamour: c("Moss-Aelf queen"),
       tint: "rose",
       lens: ["true-sight", "blood-blades"],
       hypothesis: ["surface-knight", "changeling-ben"],
@@ -776,8 +1274,7 @@ function buildSpec(src) {
       refs: refs([CITE.K07, CITE.W08, CITE.W40]),
       dot: {
         id: "sight-disiri",
-        name: c("Helm Witness · River Holds Human"),
-        label: c("River holds human"),
+        name: c("Helm witness · river holds human"),
         shape: "diamond",
         tint: "rose",
         locator: c("The Wizard ch. 40"),
@@ -788,7 +1285,7 @@ function buildSpec(src) {
     {
       id: "helm-berthold-ben",
       title: c("Berthold → Ben & Gerda"),
-      text: c("Wizard 40 · Campfire reveal"),
+      glamour: c("Healed Bold Berthold"),
       tint: "violet",
       lens: ["true-sight", "open-mysteries"],
       hypothesis: ["surface-knight", "changeling-ben"],
@@ -797,8 +1294,7 @@ function buildSpec(src) {
       refs: refs([CITE.K01, CITE.K03, CITE.W40]),
       dot: {
         id: "sight-berthold-ben",
-        name: c("Helm Witness · Closes Opening Line"),
-        label: c("Opens The Knight"),
+        name: c("Helm witness · opens The Knight"),
         shape: "diamond",
         tint: "violet",
         locator: c("The Knight ch. 1; The Wizard ch. 40"),
@@ -809,18 +1305,37 @@ function buildSpec(src) {
   ];
 
   helms.forEach((hm, idx) => {
-    const x = B3_X0 + idx * (B3_CARD_W + B3_GAP_X);
-    const cx = r1(x + B3_CARD_W / 2);
+    const y = HELM_ROW_Y[idx];
+    const cy = HELM_ROW_CY[idx];
+    // Left flank: Surface Glamour label pinned to witness dot
+    spec.push({
+      mark: "dot",
+      id: hm.dot.id,
+      name: hm.dot.name,
+      at: [204, cy],
+      r: 5.5,
+      shape: hm.dot.shape,
+      tint: hm.dot.tint,
+      label: hm.glamour,
+      side: "left",
+      size: 12,
+      books: [BOOK_W],
+      lens: hm.lens,
+      hypothesis: hm.hypothesis,
+      locator: hm.dot.locator,
+      note: hm.dot.note,
+      refs: hm.dot.refs,
+    });
+    // Right flank: Sleek True-Sight pill badge
     spec.push({
       mark: "card",
       id: hm.id,
       name: hm.title,
-      box: [x, B3_CARD_Y, B3_CARD_W, B3_CARD_H],
+      box: [432, y, 314, HELM_ROW_H],
       title: hm.title,
-      text: hm.text,
-      shape: "box",
+      shape: "round",
       tint: hm.tint,
-      weight: 1.2,
+      weight: 1.25,
       size: 12.5,
       books: [BOOK_W],
       lens: hm.lens,
@@ -829,64 +1344,22 @@ function buildSpec(src) {
       note: hm.note,
       refs: hm.refs,
     });
-    spec.push({
-      mark: "dot",
-      id: hm.dot.id,
-      name: hm.dot.name,
-      at: [cx, B3_DOT_Y],
-      r: 5.5,
-      shape: hm.dot.shape,
-      tint: hm.dot.tint,
-      label: hm.dot.label,
-      side: "below",
-      size: 11.5,
-      books: [BOOK_W],
-      lens: hm.lens,
-      hypothesis: hm.hypothesis,
-      locator: hm.dot.locator,
-      note: hm.dot.note,
-      refs: hm.dot.refs,
-    });
   });
 
-  // ── 7. BAND IV CARDS: COMPETING READINGS & STRUCTURAL SEAMS (4 cols x 2 rows) ──
-  const B4_CARD_W = 314;
-  const B4_CARD_H = 54;
-  const B4_GAP_X = 16;
-  const B4_X0 = 48;
-  const B4_ROW1_Y = 778;
-  const B4_ROW2_Y = 864;
+  // ============================================================================
+  // LAYER 7: TIER III-RIGHT — EIGHT FOLDED MANUSCRIPT FOLIOS (shape: "page")
+  // Facing pairs: Open Mysteries (left, x: 778..1046) <- Structural Seams (right, x: 1098..1366)
+  // ============================================================================
+  const FOLIO_W = 268;
+  const FOLIO_H = 48;
+  const FOLIO_L_X = 778;
+  const FOLIO_R_X = 1098;
+  const FOLIO_ROWS = [708, 764, 820, 876];
 
-  const seams = [
-    // Col 0: Dragons & Split Doubles
+  const folios = [
+    // Row 0: Skai Death & Composite Narration
     {
-      col: 0, row: 0,
-      id: "hyp-garsecg-setr",
-      title: c("Garsecg vs. Setr"),
-      text: c("One dragon or two aspects"),
-      tint: "teal",
-      lens: ["open-mysteries"],
-      hypothesis: ["surface-knight", "changeling-ben"],
-      locator: c("The Knight ch. 22, 26, 66; The Wizard ch. 11, 26"),
-      note: c("Glossaries equate Garsecg with Setr’s Aelf alias, yet blue-glass wingless Garsecg holds flying Setr in his jaws in dream and splits royal witness accounts."),
-      refs: refs([CITE.K22, CITE.K26, CITE.K66, CITE.W11, CITE.W26, CITE.W33]),
-    },
-    {
-      col: 0, row: 1,
-      id: "claim-escan-double",
-      title: c("Escan’s Aelfrice Double"),
-      text: c("Seated self & Payn’s heirship"),
-      tint: "orange",
-      books: [BOOK_W],
-      lens: ["open-mysteries"],
-      hypothesis: ["surface-knight", "changeling-ben"],
-      locator: c("The Wizard ch. 35–36"),
-      note: c("After kneeling to Niflheim’s most low god, Earl Marshal Escan leaves a rapturous counterpart feasting in Aelfrice and quietly names bastard Payn heir to Sevengates."),
-      refs: refs([CITE.W29, CITE.W35, CITE.W36]),
-    },
-    // Col 1: Skai Death & Composite Narration
-    {
-      col: 1, row: 0,
+      row: 0, side: "left",
       id: "hyp-dead-drakoritter",
       title: c("Dead Hero Returned"),
       text: c("Living knight or Skai revenant"),
@@ -898,7 +1371,7 @@ function buildSpec(src) {
       refs: refs([CITE.K69, CITE.W03, CITE.W20, CITE.W22]),
     },
     {
-      col: 1, row: 1,
+      row: 0, side: "right",
       id: "claim-pov-slips",
       title: c("Composite POV Slips"),
       text: c("“My old sword belt” in Toug"),
@@ -910,9 +1383,9 @@ function buildSpec(src) {
       note: c("Third-person Utgard chapters focalize Toug, Svon, and Mani, yet slips like “my old sword belt” and “we were silhouetted” betray Art writing every page."),
       refs: refs([CITE.W01, CITE.W02, CITE.W05, CITE.W16, CITE.W20]),
     },
-    // Col 2: Gilling's Murder & Unresolved Succession
+    // Row 1: Gilling's Murder & Unresolved Succession
     {
-      col: 2, row: 0,
+      row: 1, side: "left",
       id: "hyp-gilling-murder",
       title: c("Gilling’s Two Wounds"),
       text: c("Garvaon’s love or dark melee"),
@@ -925,11 +1398,11 @@ function buildSpec(src) {
       refs: refs([CITE.W12, CITE.W20, CITE.W25, CITE.W26, CITE.W27]),
     },
     {
-      col: 2, row: 1,
+      row: 1, side: "right",
       id: "claim-open-endings",
       title: c("Unresolved succession"),
       text: c("Vacant throne & open fates"),
-      tint: "ink",
+      tint: "orange",
       books: [BOOK_W],
       lens: ["open-mysteries"],
       hypothesis: ["surface-knight", "dead-drakoritter"],
@@ -937,9 +1410,35 @@ function buildSpec(src) {
       note: c("Arnthor’s hidden pyre leaves Celidon crownless while the fates of Gaynor, Morcaine, Woddet, Hela, Leort, Smiler, and Org stay deliberately unclosed."),
       refs: refs([CITE.W36, CITE.W38, CITE.W40]),
     },
-    // Col 3: Changeling Identity & Aelfrice Glossaries
+    // Row 2: Dragons & Split Doubles
     {
-      col: 3, row: 0,
+      row: 2, side: "left",
+      id: "hyp-garsecg-setr",
+      title: c("Garsecg vs. Setr"),
+      text: c("One dragon or two aspects"),
+      tint: "teal",
+      lens: ["open-mysteries"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+      locator: c("The Knight ch. 22, 26, 66; The Wizard ch. 11, 26"),
+      note: c("Glossaries equate Garsecg with Setr’s Aelf alias, yet blue-glass wingless Garsecg holds flying Setr in his jaws in dream and splits royal witness accounts."),
+      refs: refs([CITE.K22, CITE.K26, CITE.K66, CITE.W11, CITE.W26, CITE.W33]),
+    },
+    {
+      row: 2, side: "right",
+      id: "claim-escan-double",
+      title: c("Escan’s Aelfrice Double"),
+      text: c("Seated self & Payn’s heirship"),
+      tint: "orange",
+      books: [BOOK_W],
+      lens: ["open-mysteries"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+      locator: c("The Wizard ch. 35–36"),
+      note: c("After kneeling to Niflheim’s most low god, Earl Marshal Escan leaves a rapturous counterpart feasting in Aelfrice and quietly names bastard Payn heir to Sevengates."),
+      refs: refs([CITE.W29, CITE.W35, CITE.W36]),
+    },
+    // Row 3: Changeling Identity & Aelfrice Glossaries
+    {
+      row: 3, side: "left",
       id: "hyp-changeling",
       title: c("Art / Able / Ben"),
       text: c("Changeling swap vs. helm sight"),
@@ -951,7 +1450,7 @@ function buildSpec(src) {
       refs: refs([CITE.K01, CITE.K03, CITE.K44, CITE.W22, CITE.W38, CITE.W40]),
     },
     {
-      col: 3, row: 1,
+      row: 3, side: "right",
       id: "claim-glossaries",
       title: c("Two Aelfrice Glossaries"),
       text: c("Post-plot frame & swap note"),
@@ -964,39 +1463,45 @@ function buildSpec(src) {
     },
   ];
 
-  seams.forEach((sm) => {
-    const x = B4_X0 + sm.col * (B4_CARD_W + B4_GAP_X);
-    const y = sm.row === 0 ? B4_ROW1_Y : B4_ROW2_Y;
+  folios.forEach((f) => {
+    const x = f.side === "left" ? FOLIO_L_X : FOLIO_R_X;
+    const y = FOLIO_ROWS[f.row];
     spec.push({
       mark: "card",
-      id: sm.id,
-      name: sm.title,
-      box: [x, y, B4_CARD_W, B4_CARD_H],
-      title: sm.title,
-      text: sm.text,
-      shape: sm.row === 0 ? "box" : "page",
-      tint: sm.tint,
+      id: f.id,
+      name: f.title,
+      box: [x, y, FOLIO_W, FOLIO_H],
+      title: f.title,
+      text: f.text,
+      shape: "page",
+      align: "left",
+      tint: f.tint,
       weight: 1.2,
-      size: 13,
-      ...(sm.books ? { books: sm.books } : {}),
-      lens: sm.lens,
-      hypothesis: sm.hypothesis,
-      locator: sm.locator,
-      note: sm.note,
-      refs: sm.refs,
+      size: 12.5,
+      ...(f.books ? { books: f.books } : {}),
+      lens: f.lens,
+      hypothesis: f.hypothesis,
+      locator: f.locator,
+      note: f.note,
+      refs: f.refs,
     });
   });
 
-  // ── 8. LINKS (all resting links first, then conditional hypothesis links) ──
-  // 8a. Band I vertical custody stems (card -> outcome dot)
-  relics.forEach((rel) => {
+  // ============================================================================
+  // LAYER 8: LINKS (Curved arc custody arrows, oath arcs, circular blood loop,
+  // horizontal folio seam arrows, and conditional competing-reading threads)
+  // ============================================================================
+
+  // 8a. Tier I custody stems (relic medallion -> fate dot)
+  // Use tint: "gold" on Battlemaid's stem so Ink style renders a crisp #161616 stroke.
+  relicSpecs.forEach((rel) => {
     spec.push({
       mark: "link",
       from: rel.id,
       to: rel.dot.id,
       bend: "straight",
       arrow: "end",
-      tint: rel.tint,
+      tint: rel.tint === "ink" ? "gold" : rel.tint,
       weight: 1.3,
       ...(rel.books ? { books: rel.books } : {}),
       lens: rel.lens,
@@ -1004,7 +1509,7 @@ function buildSpec(src) {
     });
   });
 
-  // 8b. Band I horizontal cross-relic handoff links (between adjacent cards only)
+  // 8b. Tier I curved cross-relic handoff & swap links
   spec.push(
     {
       mark: "link",
@@ -1012,10 +1517,11 @@ function buildSpec(src) {
       name: c("Eterne → Sword Breaker · Toug Doubling"),
       from: "relic-eterne",
       to: "relic-swordbreaker",
-      bend: "straight",
+      via: [[422, 286]],
+      bend: "arc",
       arrow: "end",
       tint: "green",
-      weight: 1.6,
+      weight: 1.65,
       books: [BOOK_K],
       lens: ["blood-blades"],
       hypothesis: ["surface-knight", "changeling-ben"],
@@ -1029,10 +1535,14 @@ function buildSpec(src) {
       name: c("Eterne ⇄ Sixth Fate · Royal Pavilion Swap"),
       from: "relic-eterne",
       to: "relic-sixth-fate",
-      bend: "straight",
+      via: [[700, 298]],
+      bend: "arc",
       arrow: "both",
       tint: "red",
-      weight: 1.8,
+      weight: 1.85,
+      label: c("swap"),
+      side: "below",
+      size: 11.5,
       books: [BOOK_W],
       lens: ["blood-blades", "open-mysteries"],
       hypothesis: ["surface-knight", "dead-drakoritter"],
@@ -1046,10 +1556,11 @@ function buildSpec(src) {
       name: c("Spiny-Orange Bow ⇄ Parka’s Bowstring"),
       from: "relic-bow",
       to: "relic-bowstring",
-      bend: "straight",
+      via: [[212, 284]],
+      bend: "arc",
       arrow: "both",
       tint: "violet",
-      weight: 1.6,
+      weight: 1.65,
       books: [BOOK_K],
       lens: ["blood-blades"],
       hypothesis: ["surface-knight", "changeling-ben"],
@@ -1059,7 +1570,7 @@ function buildSpec(src) {
     }
   );
 
-  // 8c. Band II-A vertical paired oath links
+  // 8c. Tier II-Left graceful curved oath pillar links (lyre-bowed arcs per pillar)
   spec.push(
     {
       mark: "link",
@@ -1067,10 +1578,14 @@ function buildSpec(src) {
       name: c("Aelfrice Covenants · Disiri to Kulili"),
       from: "oath-disiri",
       to: "oath-kulili",
-      bend: "straight",
+      via: [[102, 548]],
+      bend: "arc",
       arrow: "end",
       tint: "teal",
-      weight: 1.4,
+      weight: 1.5,
+      label: c("sea vow"),
+      side: "right",
+      size: 11,
       books: [BOOK_K],
       lens: ["blood-blades"],
       hypothesis: ["surface-knight", "changeling-ben"],
@@ -1084,10 +1599,14 @@ function buildSpec(src) {
       name: c("Skai Covenants · Alvit to Valfather"),
       from: "oath-alvit",
       to: "oath-valfather",
-      bend: "straight",
+      via: [[314, 548]],
+      bend: "arc",
       arrow: "end",
       tint: "blue",
-      weight: 1.4,
+      weight: 1.5,
+      label: c("Skai return"),
+      side: "left",
+      size: 11,
       lens: ["blood-blades", "open-mysteries"],
       hypothesis: ["surface-knight", "dead-drakoritter"],
       locator: c("The Knight ch. 69; The Wizard ch. 5, 24"),
@@ -1100,10 +1619,14 @@ function buildSpec(src) {
       name: c("Celidon Compacts · Marder to Garvaon"),
       from: "oath-marder",
       to: "oath-garvaon",
-      bend: "straight",
+      via: [[468, 548]],
+      bend: "arc",
       arrow: "end",
       tint: "gold",
-      weight: 1.4,
+      weight: 1.5,
+      label: c("north road"),
+      side: "right",
+      size: 11,
       lens: ["blood-blades"],
       hypothesis: ["surface-knight", "dead-drakoritter"],
       locator: c("The Knight ch. 34, 48, 57"),
@@ -1116,10 +1639,14 @@ function buildSpec(src) {
       name: c("Utgard Liberation · Baki to Thiazi"),
       from: "oath-baki-skai",
       to: "oath-thiazi",
-      bend: "straight",
+      via: [[680, 548]],
+      bend: "arc",
       arrow: "end",
       tint: "orange",
-      weight: 1.4,
+      weight: 1.5,
+      label: c("slave picks"),
+      side: "left",
+      size: 11,
       books: [BOOK_W],
       lens: ["blood-blades"],
       hypothesis: ["surface-knight", "changeling-ben"],
@@ -1129,7 +1656,7 @@ function buildSpec(src) {
     }
   );
 
-  // 8d. Band II-B clockwise four-stage blood covenant chain + inversion echo
+  // 8d. Tier II-Right Circular Four-Stage Blood Covenant Loop (4 curved crimson quadrant arcs)
   spec.push(
     {
       mark: "link",
@@ -1137,10 +1664,11 @@ function buildSpec(src) {
       name: c("Blood Chain 1→2 · Fire Blood Repaid"),
       from: "blood-baki-able",
       to: "blood-toug-baki",
-      bend: "straight",
+      via: [[1216, 454]],
+      bend: "arc",
       arrow: "end",
       tint: "red",
-      weight: 1.8,
+      weight: 1.9,
       label: c("repaid"),
       side: "above",
       size: 11.5,
@@ -1156,10 +1684,14 @@ function buildSpec(src) {
       name: c("Blood Chain 2→3 · Cup Passed to Svon"),
       from: "blood-toug-baki",
       to: "blood-baki-svon",
-      bend: "straight",
+      via: [[1216, 610]],
+      bend: "arc",
       arrow: "end",
       tint: "orange",
-      weight: 1.8,
+      weight: 1.9,
+      label: c("wine cup"),
+      side: "below",
+      size: 11.5,
       books: [BOOK_W],
       lens: ["blood-blades"],
       hypothesis: ["surface-knight", "changeling-ben"],
@@ -1173,10 +1705,11 @@ function buildSpec(src) {
       name: c("Blood Chain 3→4 · Embodiment at Greenflood"),
       from: "blood-baki-svon",
       to: "blood-art-disiri",
-      bend: "straight",
+      via: [[924, 610]],
+      bend: "arc",
       arrow: "end",
       tint: "rose",
-      weight: 1.8,
+      weight: 1.9,
       label: c("final"),
       side: "below",
       size: 11.5,
@@ -1191,13 +1724,17 @@ function buildSpec(src) {
       mark: "link",
       id: "link-blood-1-4",
       name: c("Blood Inversion · Aelf to Human Reversed"),
-      from: "blood-baki-able",
-      to: "blood-art-disiri",
-      bend: "straight",
-      arrow: "end",
+      from: "blood-art-disiri",
+      to: "blood-baki-able",
+      via: [[924, 454]],
+      bend: "arc",
+      arrow: "both",
       line: "dashed",
       tint: "rose",
-      weight: 1.3,
+      weight: 1.45,
+      label: c("inverted"),
+      side: "above",
+      size: 11.5,
       lens: ["blood-blades", "true-sight"],
       hypothesis: ["surface-knight", "changeling-ben"],
       locator: c("The Knight ch. 33; The Wizard ch. 40"),
@@ -1206,41 +1743,8 @@ function buildSpec(src) {
     }
   );
 
-  // 8e. Band III vertical true-sight stems (card -> witness dot)
-  helms.forEach((hm) => {
-    spec.push({
-      mark: "link",
-      from: hm.id,
-      to: hm.dot.id,
-      bend: "straight",
-      arrow: "end",
-      tint: hm.tint,
-      weight: 1.3,
-      books: [BOOK_W],
-      lens: hm.lens,
-      hypothesis: hm.hypothesis,
-    });
-  });
-
-  // 8f. Band IV vertical forensic seam links (Row 2 textual seam -> Row 1 interpretive reading)
+  // 8e. Tier III-Right facing folio links (Right Structural Seam -> Left Open Mystery)
   spec.push(
-    {
-      mark: "link",
-      id: "link-seam-split",
-      name: c("Split Beings · Garsecg and Escan’s Double"),
-      from: "claim-escan-double",
-      to: "hyp-garsecg-setr",
-      bend: "straight",
-      arrow: "end",
-      line: "dashed",
-      tint: "teal",
-      weight: 1.5,
-      lens: ["open-mysteries"],
-      hypothesis: ["surface-knight", "changeling-ben"],
-      locator: c("The Knight ch. 66; The Wizard ch. 35"),
-      note: c("Escan leaving a seated rapturous self behind in Aelfrice illuminates how one royal dragon can walk both Aelfrice’s stairs as Garsecg and Muspel as Setr."),
-      refs: refs([CITE.K66, CITE.W11, CITE.W35]),
-    },
     {
       mark: "link",
       id: "link-seam-drakoritter",
@@ -1278,6 +1782,23 @@ function buildSpec(src) {
     },
     {
       mark: "link",
+      id: "link-seam-split",
+      name: c("Split Beings · Garsecg and Escan’s Double"),
+      from: "claim-escan-double",
+      to: "hyp-garsecg-setr",
+      bend: "straight",
+      arrow: "end",
+      line: "dashed",
+      tint: "teal",
+      weight: 1.5,
+      lens: ["open-mysteries"],
+      hypothesis: ["surface-knight", "changeling-ben"],
+      locator: c("The Knight ch. 66; The Wizard ch. 35"),
+      note: c("Escan leaving a seated rapturous self behind in Aelfrice illuminates how one royal dragon can walk both Aelfrice’s stairs as Garsecg and Muspel as Setr."),
+      refs: refs([CITE.K66, CITE.W11, CITE.W35]),
+    },
+    {
+      mark: "link",
       id: "link-seam-changeling",
       name: c("Frame Admission · Changeling and Glossaries"),
       from: "claim-glossaries",
@@ -1295,7 +1816,7 @@ function buildSpec(src) {
     }
   );
 
-  // 8g. Conditional cross-band thesis links (appear ONLY when a competing reading is toggled)
+  // 8f. Conditional cross-zone thesis links (appear ONLY when a competing reading is toggled)
   spec.push(
     {
       mark: "link",
@@ -1303,7 +1824,7 @@ function buildSpec(src) {
       name: c("Skai Arc · Compact to Bright Shadow"),
       from: "oath-valfather",
       to: "helm-valfather",
-      via: [[438, 574]],
+      via: [[416, 680]],
       bend: "arc",
       arrow: "end",
       line: "dashed",
@@ -1322,8 +1843,7 @@ function buildSpec(src) {
       name: c("Shadow God to Returned Hero"),
       from: "helm-valfather",
       to: "hyp-dead-drakoritter",
-      via: [[462, 696], [468, 754]],
-      bend: "arc",
+      bend: "straight",
       arrow: "end",
       line: "dashed",
       tint: "blue",
@@ -1341,7 +1861,8 @@ function buildSpec(src) {
       name: c("Broken Oath to Wild Hunt Hound"),
       from: "oath-valfather",
       to: "helm-gylf",
-      bend: "straight",
+      via: [[396, 668], [416, 742]],
+      bend: "arc",
       arrow: "end",
       line: "dashed",
       tint: "gold",
@@ -1359,7 +1880,8 @@ function buildSpec(src) {
       name: c("Baki’s Pact to First Blood Debt"),
       from: "oath-baki-skai",
       to: "blood-baki-able",
-      bend: "straight",
+      via: [[836, 424]],
+      bend: "arc",
       arrow: "both",
       line: "dashed",
       tint: "red",
@@ -1377,7 +1899,8 @@ function buildSpec(src) {
       name: c("Art’s Blood to Disiri’s True Sight"),
       from: "blood-art-disiri",
       to: "helm-disiri",
-      bend: "straight",
+      via: [[760, 680], [758, 848]],
+      bend: "arc",
       arrow: "end",
       line: "dashed",
       tint: "rose",
@@ -1395,8 +1918,7 @@ function buildSpec(src) {
       name: c("Campfire Vision to Changeling Knot"),
       from: "helm-berthold-ben",
       to: "hyp-changeling",
-      via: [[1346, 694], [1346, 754]],
-      bend: "arc",
+      bend: "straight",
       arrow: "end",
       line: "dashed",
       tint: "violet",
@@ -1410,51 +1932,211 @@ function buildSpec(src) {
     }
   );
 
-  // ── 9. COLUMN CAPTIONS (clean typographic cues inside Band II-A and Band IV) ──
-  const b2aCols = [
-    { col: 0, text: c("Aelfrice"), tint: "teal" },
-    { col: 1, text: c("Skai"), tint: "blue" },
-    { col: 2, text: c("Celidon"), tint: "gold" },
-    { col: 3, text: c("Utgard"), tint: "orange" },
-  ];
-  b2aCols.forEach((col) => {
-    const cx = r1(B2A_X0 + col.col * (B2A_CARD_W + B2A_GAP_X) + B2A_CARD_W / 2);
-    spec.push({
+  // ============================================================================
+  // LAYER 9: SECTION HEADINGS, PILLAR CAPTIONS, EMBLEM LABELS & BOARD KEY
+  // ============================================================================
+  spec.push(
+    // Header labels
+    {
       mark: "text",
-      at: [cx, 389],
-      text: col.text,
+      at: [426, 44],
+      text: c("Board key · tints and link signals"),
+      style: "heading",
+      anchor: "start",
+      size: 11.5,
+    },
+    {
+      mark: "text",
+      at: [914, 44],
+      text: c("Three competing readings"),
+      style: "heading",
+      anchor: "start",
+      tint: "violet",
+      size: 11.5,
+    },
+    {
+      mark: "text",
+      at: [1140, 152],
+      text: c("Switch readings in View to trace hidden threads"),
       style: "caption",
       anchor: "middle",
-      tint: col.tint,
-      size: 11,
-    });
-  });
-
-  const b4Cols = [
-    { col: 0, text: c("Dragons and doubles"), tint: "teal" },
-    { col: 1, text: c("Skai and voice"), tint: "blue" },
-    { col: 2, text: c("Murder and crown"), tint: "red" },
-    { col: 3, text: c("Changeling and frame"), tint: "violet" },
-  ];
-  b4Cols.forEach((col) => {
-    const cx = r1(B4_X0 + col.col * (B4_CARD_W + B4_GAP_X) + B4_CARD_W / 2);
-    spec.push({
+      tint: "violet",
+      size: 11.5,
+    },
+    // Tier I centered heroic heading + Greenflood swap caption
+    {
       mark: "text",
-      at: [cx, 769],
-      text: col.text,
+      at: [700, 188],
+      text: c("I · Blades and relics of custody"),
+      style: "heading",
+      anchor: "middle",
+      tint: "gold",
+      size: 12,
+    },
+    {
+      mark: "text",
+      at: [700, 209],
+      text: c("Greenflood swap"),
       style: "caption",
       anchor: "middle",
-      tint: col.tint,
+      tint: "red",
       size: 11,
-    });
-  });
+    },
+    // Tier II-Left Oaths heading + two pillar banners + four realm labels
+    {
+      mark: "text",
+      at: [34, 403],
+      text: c("II · Eight binding oaths and boons"),
+      style: "heading",
+      anchor: "start",
+      tint: "teal",
+      size: 12,
+    },
+    {
+      mark: "text",
+      at: [208, 442],
+      text: c("Aelfrice & Skai · otherworld vows"),
+      style: "caption",
+      anchor: "middle",
+      tint: "teal",
+      size: 11.5,
+    },
+    {
+      mark: "text",
+      at: [574, 442],
+      text: c("Celidon & Utgard · mortal compacts"),
+      style: "caption",
+      anchor: "middle",
+      tint: "gold",
+      size: 11.5,
+    },
+    {
+      mark: "text",
+      at: [121, 457],
+      text: c("Aelfrice"),
+      style: "caption",
+      anchor: "middle",
+      tint: "teal",
+      size: 11,
+    },
+    {
+      mark: "text",
+      at: [295, 457],
+      text: c("Skai"),
+      style: "caption",
+      anchor: "middle",
+      tint: "blue",
+      size: 11,
+    },
+    {
+      mark: "text",
+      at: [487, 457],
+      text: c("Celidon"),
+      style: "caption",
+      anchor: "middle",
+      tint: "gold",
+      size: 11,
+    },
+    {
+      mark: "text",
+      at: [661, 457],
+      text: c("Utgard"),
+      style: "caption",
+      anchor: "middle",
+      tint: "orange",
+      size: 11,
+    },
+    // Tier II-Right Circular Blood Loop heading + center medallion text
+    {
+      mark: "text",
+      at: [776, 403],
+      text: c("III · Circular blood covenant loop"),
+      style: "heading",
+      anchor: "start",
+      tint: "red",
+      size: 12,
+    },
+    {
+      mark: "text",
+      at: [BLOOD_CX, BLOOD_CY + 14],
+      text: c("Aelf ↔ human"),
+      style: "label",
+      anchor: "middle",
+      tint: "red",
+      size: 12,
+    },
+    {
+      mark: "text",
+      at: [BLOOD_CX, BLOOD_CY + 30],
+      text: c("blood inverted"),
+      style: "caption",
+      anchor: "middle",
+      tint: "rose",
+      size: 11,
+    },
+    // Tier III-Left Setr's Helm Visor Split heading + left/right column captions
+    {
+      mark: "text",
+      at: [34, 669],
+      text: c("IV · Setr’s old helm · visor split"),
+      style: "heading",
+      anchor: "start",
+      tint: "blue",
+      size: 12,
+    },
+    {
+      mark: "text",
+      at: [126, 696],
+      text: c("Surface glamour"),
+      style: "caption",
+      anchor: "middle",
+      size: 12,
+    },
+    {
+      mark: "text",
+      at: [589, 696],
+      text: c("True-sight through iron visor"),
+      style: "caption",
+      anchor: "middle",
+      tint: "blue",
+      size: 12,
+    },
+    // Tier III-Right Art's Letter Folios heading + facing page captions
+    {
+      mark: "text",
+      at: [776, 669],
+      text: c("V · Art’s letter · readings and seams"),
+      style: "heading",
+      anchor: "start",
+      tint: "violet",
+      size: 12,
+    },
+    {
+      mark: "text",
+      at: [912, 696],
+      text: c("Open mysteries"),
+      style: "caption",
+      anchor: "middle",
+      tint: "violet",
+      size: 12,
+    },
+    {
+      mark: "text",
+      at: [1232, 696],
+      text: c("Seams in Art’s letter"),
+      style: "caption",
+      anchor: "middle",
+      tint: "gold",
+      size: 12,
+    }
+  );
 
-  // ── 10. KEY MARK (inside Header Key Band x: 428..896, y: 30..166) ──
+  // Compact open Board Key in Header Center (x: 432..888, y: 64..156)
   spec.push({
     mark: "key",
-    at: [448, 66],
+    at: [432, 64],
     columns: 2,
-    width: 228,
+    width: 234,
     size: 12,
     items: [
       { text: c("Blades and relics"), tint: "gold" },
@@ -1513,8 +2195,8 @@ function buildOathsBoard(outBase) {
     archetype: "board",
     brief: BRIEF,
     subtitle: c("Relic custody, covenants & true-sight"),
-    cartouche: [222, 98],
-    note: c("A visual guide to the weapons, oaths, and helm visions in Gene Wolfe’s The Wizard Knight. Band I tracks eight weapons, mounts, and artifacts from Parka’s Cave and Irringsmouth to the River Battle. Band II maps eight binding oaths across four realms beside the four-stage blood chain linking Baki, Able, Toug, Svon, and Disiri. Band III pairs surface appearances with what Setr’s Old Helm exposes at Redhall, Kingsdoom, and Greenflood. Band IV sets four competing readings directly above their textual seams. Toggle the three readings or thematic presets to isolate individual custody, true-sight, and changeling threads."),
+    cartouche: [218, 98],
+    note: c("An illustrated armorial guide to the relics, vows, and visions of Gene Wolfe’s The Wizard Knight. Above, Eterne and the Sixth Fate blade converge upon the Greenflood swap flanked by six relic medallions. Mid-left pairs eight oaths across Aelfrice, Skai, Celidon, and Utgard beside a circular crimson ring tracing the four-stage blood inversion from Baki and Able to Art and Disiri. Below left, Setr’s winged great-helm visor divides outward glamour from true-sight across six witnesses. Below right, eight folded folios pair Art’s textual seams with open mysteries; switch readings in View to trace hidden threads."),
     sources: src.list,
     hypotheses,
     dynamic: {
@@ -1536,11 +2218,11 @@ function buildOathsBoard(outBase) {
 
   const places = {
     regions: {
-      [c("Eight Relics & Custody")]: [24, 168, 1352, 184],
-      [c("Binding Oaths & Boons")]: [24, 348, 860, 222],
-      [c("Four Blood Covenants")]: [880, 348, 496, 222],
-      [c("Setr’s Old Helm")]: [24, 566, 1352, 168],
-      [c("Readings & Structural Seams")]: [24, 730, 1352, 206],
+      [c("Blades & Relics of Custody")]: [24, 172, 1352, 218],
+      [c("Binding Oaths & Boons")]: [24, 392, 736, 262],
+      [c("Circular Blood Covenant")]: [766, 392, 610, 262],
+      [c("Setr’s Old Helm Visor")]: [24, 658, 736, 278],
+      [c("Art’s Letter & Seams")]: [766, 658, 610, 278],
     },
   };
 

@@ -161,7 +161,7 @@ const ERAS = [
 const PRESETS = [
   {
     id: "all-realms",
-    label: "All Realms & Reveals",
+    label: "All realms & reveals",
     note: curly("Full seven-world pedigree showing bloodlines, unions, oaths, and identity masks."),
     mode: "atlas",
     edgeLens: "all",
@@ -179,7 +179,7 @@ const PRESETS = [
   },
   {
     id: "bloodlines-hybrids",
-    label: "Bloodlines & Hybrids",
+    label: "Bloodlines & hybrids",
     note: curly("Focuses on royal dragon descent, giant ancestry, marriages, and concealed parentage."),
     mode: "atlas",
     edgeLens: "blood",
@@ -187,7 +187,7 @@ const PRESETS = [
   },
   {
     id: "oaths-mirrors",
-    label: "Oaths, Masks & Mirrors",
+    label: "Oaths, masks & mirrors",
     note: curly("Isolates changeling swaps, blood covenants, possession, creation, and helm counterparts."),
     mode: "atlas",
     edgeLens: "ontological",
@@ -195,7 +195,7 @@ const PRESETS = [
   },
   {
     id: "able-cone",
-    label: "Sir Able’s Lineage Cone",
+    label: "Sir Able’s lineage cone",
     note: curly("Centers on Art’s changeling knot, sworn companions, and blood covenants."),
     mode: "cone",
     focusId: "able_art",
@@ -325,7 +325,9 @@ function buildGenealogy(outBase) {
     house: "upper",
     kind: "god",
     major: true,
-    w: 98,
+    solid: true,
+    size: 14,
+    w: 104,
     eraSpan: [1, 4],
     forms: [
       makeForm("The Wanderer", "alias", "Cloaked guest in Utgard who blesses Idnn and names Able Drakoritter.", { eraOrder: 3 }),
@@ -447,6 +449,9 @@ function buildGenealogy(outBase) {
   addPerson("arnthor", 3, "King Arnthor", "Dragon king", {
     house: "celidon",
     major: true,
+    solid: true,
+    size: 14,
+    w: 106,
     eraSpan: [2, 4],
     note: "Sea-Aelf-reared king of Celidon with storm-black dragon eyes and sorcerous command; swaps Eterne for the Sixth Fate blade, slays the Black Caan at Greenflood, and is cremated.",
     locator: "The Wizard · Ch. 33, 39–40",
@@ -463,8 +468,10 @@ function buildGenealogy(outBase) {
   addPerson("setr_garsecg", 3, "Setr / Garsecg", "Blue dragon", {
     house: "celidon",
     major: true,
+    solid: true,
+    size: 13,
     status: "disputed",
-    w: 112,
+    w: 118,
     eraSpan: [2, 4],
     forms: [
       makeForm("Setr", "name", "Firstborn Muspel-dragon son of Uthor and overlord of the Fire Aelf.", { eraOrder: 2 }),
@@ -696,6 +703,9 @@ function buildGenealogy(outBase) {
   addPerson("disiri", 5, "Queen Disiri", "Moss Aelf queen", {
     house: "aelfrice",
     major: true,
+    solid: true,
+    size: 14,
+    w: 108,
     eraSpan: [1, 4],
     forms: [
       makeForm("Playmate Girl", "name", "Childhood friend in Aelfrice’s tree-towered garden.", { eraOrder: 1 }),
@@ -709,6 +719,10 @@ function buildGenealogy(outBase) {
   addPerson("kulili", 5, "Kulili", "Root-mother", {
     house: "aelfrice",
     kind: "god",
+    major: true,
+    solid: true,
+    size: 13,
+    w: 94,
     eraSpan: [1, 4],
     note: "Abyssal root-thread sea dragon beneath Aelfrice who formed the Aelf from trees, beasts, and herself after humans seen overhead, before her creations drove her below.",
     locator: "The Knight · Ch. 27, 63; The Wizard · Ch. 26–27",
@@ -1077,21 +1091,23 @@ function buildGenealogy(outBase) {
       [nodeMap.get("uthor").at[0], BUS_Y[0]],
     ];
   }
-  // Row 3: clear space between Lord Thiazi and Hymir for kin medallion
-  shiftX("lord_thiazi", -30);
+  // Row 3: clear space between Setr/Garsecg, Lord Thiazi, and Hymir for kin medallion
+  shiftX("lord_thiazi", -14);
   // Row 4: clear space between Ben and Sir Able (Art) for kin medallion
   shiftX("hela", -14);
   shiftX("heimir", -14);
   shiftX("ben", -16);
-  // Row 5: clear space around Kulili's creation medallions (Disiri <- Kulili -> Baki)
-  shiftX("grengarm", -22);
-  shiftX("smiler", -22);
-  shiftX("gylf", -22);
-  shiftX("cloud", -22);
-  shiftX("disiri", -20);
-  shiftX("kulili", 8);
-  shiftX("baki", 34);
-  shiftX("uri", 48);
+  // Row 5: balance Most Low God/Payn on left of Annotation 3, and give Grengarm..Uri crisp medallion spacing inside x <= 1368
+  shiftX("most_low_god", -34);
+  shiftX("payn", -34);
+  shiftX("grengarm", -4);
+  shiftX("smiler", 4);
+  shiftX("gylf", 2);
+  shiftX("cloud", 0);
+  shiftX("disiri", -2);
+  shiftX("kulili", 16);
+  shiftX("baki", 28);
+  shiftX("uri", 36);
 
   // Build name lookup for route validation
   const nameById = new Map(laid.nodes.map((n) => [n.id, n.name]));
@@ -1118,11 +1134,61 @@ function buildGenealogy(outBase) {
       text: curly("Disiri swapped Mag’s infant Able for Art. Under Setr’s helm at Greenflood, Bold Berthold appears as Ben beside young Gerda, while Mag lingers within Lady Lynnet."),
     },
     {
-      at: [288, 782],
-      width: 246,
+      at: [268, 780],
+      width: 244,
       kind: "warning",
       title: "Dragon heirs and regicide",
       text: curly("Uthor and a Muspel dragon bore Setr (Garsecg in Aelf form), Morcaine, and Arnthor, whose marriage to Gaynor went unconsummated. Garvaon’s hand in Gilling’s death stays inferred."),
+    },
+  ];
+
+  // Two crisp engraved top-margin vignettes in open parchment right of the cartouche (y = 15..59, zero overlaps)
+  const vignettes = [
+    {
+      name: curly("The Seven-World Stack"),
+      locator: curly("The Knight · Glossary; The Wizard · Glossary"),
+      refs: r(CITE.K_GLOSS, CITE.W_GLOSS),
+      note: curly("Orders the seven stacked worlds from Elysion and Kleos down through Skai, Mythgarthr, Aelfrice, Muspel, and Niflheim, where upper clocks race and lower realms slow."),
+      marks: [
+        // Vertical world-axis spine and flanking engraved bracket rails (cx = 560)
+        { path: "M560 19 L560 57", stroke: "trim", weight: 0.9 },
+        { path: "M536 20 L530 24 L530 52 L536 56", stroke: "trim", weight: 0.85 },
+        { path: "M584 20 L590 24 L590 52 L584 56", stroke: "trim", weight: 0.85 },
+        // Radiant zenith star above World 1 Elysion
+        { path: "M560 14.4 L561.1 16.5 L563.3 17 L561.1 17.5 L560 19.6 L558.9 17.5 L556.7 17 L558.9 16.5 Z", fill: "#8b6d29", stroke: "pen", weight: 0.4 },
+        // Seven tapered horizontal world bars (Elysion -> Kleos -> Skai -> Mythgarthr -> Aelfrice -> Muspel -> Niflheim)
+        { path: "M548 20.5 L572 20.5 L572 23.1 L548 23.1 Z", fill: "#8b6d29", stroke: "pen", weight: 0.5 },
+        { path: "M544 26 L576 26 L576 28.6 L544 28.6 Z", fill: "#b28d3b", stroke: "pen", weight: 0.5 },
+        { path: "M540 31.5 L580 31.5 L580 34.1 L540 34.1 Z", fill: "#4a6a7d", stroke: "pen", weight: 0.5 },
+        { path: "M536 37 L584 37 L584 40.4 L536 40.4 Z", fill: "#2f6b47", stroke: "pen", weight: 0.7 },
+        { path: "M540 43.3 L580 43.3 L580 45.9 L540 45.9 Z", fill: "#74457c", stroke: "pen", weight: 0.5 },
+        { path: "M544 48.8 L576 48.8 L576 51.4 L544 51.4 Z", fill: "#8e3535", stroke: "pen", weight: 0.5 },
+        { path: "M548 54.3 L572 54.3 L572 56.9 L548 56.9 Z", fill: "#3a4f5e", stroke: "pen", weight: 0.5 },
+        { text: curly("The Seven-World Stack"), at: [716, 33], size: 13, fill: "pen", spacing: 0.5 },
+        { text: curly("Elysion to Niflheim · fast skies, slow depths"), at: [716, 50], size: 11, italic: true, fill: "trim" },
+      ],
+    },
+    {
+      name: curly("The Helm & Changeling Knot"),
+      locator: curly("The Knight · Ch. 1; The Wizard · Ch. 40"),
+      refs: r(CITE.K01, CITE.W40),
+      note: curly("Emblem of Setr’s true-sight helm and Disiri’s changeling swap, where Art replaces Lost Able and Greenflood’s campfire mirrors Bold Berthold as Earth brother Ben."),
+      marks: [
+        // Stylized horned true-sight helm (cx = 1084)
+        { path: "M1071 30 C1060 26 1054 20 1058 16 C1062 19 1068 22 1075 25 Z", fill: "#d9c9a6", stroke: "pen", weight: 0.85 },
+        { path: "M1097 30 C1108 26 1114 20 1110 16 C1106 19 1100 22 1093 25 Z", fill: "#d9c9a6", stroke: "pen", weight: 0.85 },
+        { path: "M1069 39 L1070 29 C1071 21 1077 18 1084 18 C1091 18 1097 21 1098 29 L1099 39 L1093 44 L1090 37 L1078 37 L1075 44 Z", fill: "#4a6a7d", stroke: "pen", weight: 0.9 },
+        { path: "M1070 31 L1098 31", stroke: "paper", weight: 0.95 },
+        { path: "M1084 18 L1084 41", stroke: "paper", weight: 0.95 },
+        { path: "M1074 33.5 L1081 33.5", stroke: "pen", weight: 1.3 },
+        { path: "M1087 33.5 L1094 33.5", stroke: "pen", weight: 1.3 },
+        // Interlaced dual-brother changeling knot beneath the helm
+        { path: "M1084 51 C1078 44.5 1063 45.5 1063 51.5 C1063 57.5 1078 58.5 1084 51 Z", stroke: "#2f6b47", weight: 1.65 },
+        { path: "M1084 51 C1090 44.5 1105 45.5 1105 51.5 C1105 57.5 1090 58.5 1084 51 Z", stroke: "#8e3535", weight: 1.65 },
+        { path: "M1084 48.2 L1086.8 51 L1084 53.8 L1081.2 51 Z", fill: "#8b6d29", stroke: "pen", weight: 0.5 },
+        { text: curly("The Helm & Changeling Knot"), at: [1242, 33], size: 13, fill: "pen", spacing: 0.5 },
+        { text: curly("Art & Lost Able · Berthold mirrored as Ben"), at: [1242, 50], size: 11, italic: true, fill: "trim" },
+      ],
     },
   ];
 
@@ -1130,7 +1196,8 @@ function buildGenealogy(outBase) {
     chart: "genealogy",
     brief: BRIEF,
     subtitle: curly("The Wizard Knight · Seven-World Pedigree"),
-    cartouche: [270, 36],
+    cartouche: [164, 36],
+    vignettes,
     houses: HOUSES,
     bands: BANDS,
     nodes: laid.nodes,

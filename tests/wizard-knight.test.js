@@ -92,10 +92,12 @@ test("all five Wizard Knight sheets are live, preserve titles, build cold-room w
   assert.equal(cite.warnings, 0);
 });
 
-test("wizard-knight-worlds models seven stacked worlds, vertical portals, and uncalibrated clocks", () => {
+test("wizard-knight-worlds models seven stacked worlds, illuminated full-bleed elevation, continuous protagonist routes, and uncalibrated clocks", () => {
   assert.match(require("../data/questions.json")["wizard-knight"], /above Mythgarthr.*beneath/);
   const { geography, places, books } = worldOf("wizard-knight-worlds");
   assert.equal(geography.chart, "elevation");
+  assert.equal(geography.horizon, 958, "pushes mechanical groundline off-canvas for full-bleed illuminated folio");
+  assert.equal((geography.strata || []).length, 0, "zero flat horizontal strata bars");
   const ticks = geography.axis.ticks.slice().sort((a, b) => a.y - b.y).map((t) => t.label);
   assert.equal(ticks.length, 7);
   assert.match(ticks[0], /Elysion/i);
@@ -123,9 +125,19 @@ test("wizard-knight-worlds models seven stacked worlds, vertical portals, and un
   }
   assert.ok(geography.lines.some((l) => l.kind === "thread"), "uses kind:thread for Parka’s loom cord");
   assert.ok(geography.lines.some((l) => l.kind === "stair"), "uses kind:stair for Thortower deep stairs");
+  // Continuous single-character protagonist journeys lead both volumes
+  assert.equal(books[0].routes[0].name, "Sir Able of the High Heart");
+  assert.ok(books[0].routes[0].stops.length >= 20, "Book 1 Able follows one continuous arc");
+  assert.equal(books[0].routes[0].stops[0], "America (Cabin)");
+  assert.equal(books[0].routes[0].stops.at(-1), "Valfather’s Castle");
+  assert.equal(books[1].routes[0].name, "Sir Able of the High Heart");
+  assert.ok(books[1].routes[0].stops.length >= 24, "Book 2 Able follows one continuous arc");
+  assert.equal(books[1].routes[0].stops[0], "Valfather’s Castle");
+  assert.ok(books[1].routes[0].stops.includes("Niflheim Ice Throne"));
+  assert.equal(books[1].routes[0].stops.at(-1), "Kleos Threshold");
   const totalRoutes = books.reduce((n, b) => n + b.routes.length, 0);
   const totalVisits = books.flatMap((b) => b.routes).reduce((n, r) => n + (r.visits?.length || 0), 0);
-  assert.ok(totalRoutes >= 8 && totalVisits >= 60, `expected >=8 routes & >=60 visits (got ${totalRoutes}/${totalVisits})`);
+  assert.ok(totalRoutes >= 16 && totalVisits >= 115, `expected >=16 routes & >=115 visits (got ${totalRoutes}/${totalVisits})`);
 });
 
 test("wizard-knight-mythgarthr fixes all four geographic bearings while preserving relief, route depth, and Niflheim break", () => {
@@ -158,9 +170,13 @@ test("wizard-knight-mythgarthr fixes all four geographic bearings while preservi
   assert.equal(places.settlements["Seat of the Caans"], undefined, "Osterland seat must not be stamped as authoritative settlement");
   assert.ok(places.estimates["Osterland & Khazneh"]);
   assert.ok(places.estimates["Jotunhome (Vollerland)"]);
+  assert.equal(books[0].routes[0].name, "Sir Able of the High Heart");
+  assert.ok(books[0].routes[0].stops.length >= 20, "Book 1 Able follows one continuous arc on Mythgarthr");
+  assert.equal(books[1].routes[0].name, "Sir Able of the High Heart");
+  assert.ok(books[1].routes[0].stops.length >= 20, "Book 2 Able follows one continuous arc on Mythgarthr");
   const totalRoutes = books.reduce((n, b) => n + b.routes.length, 0);
   const totalVisits = books.flatMap((b) => b.routes).reduce((n, r) => n + (r.visits?.length || 0), 0);
-  assert.ok(totalRoutes >= 10 && totalVisits >= 99, `expected >=10 routes & >=99 visits (got ${totalRoutes}/${totalVisits})`);
+  assert.ok(totalRoutes >= 17 && totalVisits >= 154, `expected >=17 routes & >=154 visits (got ${totalRoutes}/${totalVisits})`);
   const descentBreak = passages.find((p) => p.from === "Thortower" && p.to === "Kingsdoom" && p.break);
   assert.ok(descentBreak && /Niflheim/.test(descentBreak.break) && /lower worlds/.test(descentBreak.break));
 });
@@ -189,6 +205,8 @@ test("wizard-knight-genealogy is planar with 56 pure people, 100% epithets, 0 or
     assert.ok(byId.has(id), `expected key character ${id}`);
   }
   assert.ok(geo.sources.length >= 65, "carries rich Track B Tor Essentials citations");
+  assert.equal(geo.vignettes?.length, 2, "carries 2 top-margin engraved vignettes");
+  assert.ok(geo.nodes.filter((n) => n.solid).length >= 6, "promotes 6+ multi-world solid anchors");
   assert.ok(books.flatMap((b) => b.routes).every((r) => (r.visits?.length || 0) === r.stops.length));
 
   // Verify 0 zoom-1 orphans and 0 crossings
@@ -254,7 +272,7 @@ test("wizard-knight-timeline covers all 113 primary units, preserves wk-letter, 
   // Zero duplicate timeline visit notes
   const eventNotes = new Set(geography.events.map((e) => e.note));
   const visits = books.flatMap((b) => b.routes.flatMap((r) => r.visits || []));
-  assert.equal(visits.length, 148);
+  assert.equal(visits.length, 161);
   assert.equal(visits.filter((v) => eventNotes.has(v.note)).length, 0, "0 duplicate visit notes");
 
   // All presets prepare cleanly
@@ -264,11 +282,12 @@ test("wizard-knight-timeline covers all 113 primary units, preserves wk-letter, 
   }
 });
 
-test("wizard-knight-oaths ships Blades, Oaths & Setr’s Helm v2 board with 102 marks, 3 readings, 4 lenses, 4 presets, and 4 routes", () => {
+test("wizard-knight-oaths ships iconic Blades, Oaths & Setr’s Helm v2 board with 132 marks, drawn silhouettes, 3 readings, 4 lenses, 4 presets, and 4 routes", () => {
   const { geography, books } = worldOf("wizard-knight-oaths");
   assert.equal(geography.chart, "diagram");
   assert.equal(geography.archetype, "board");
-  assert.equal(geography.spec.length, 102, `expected 102 marks (got ${geography.spec.length})`);
+  assert.equal(geography.spec.length, 132, `expected 132 marks (got ${geography.spec.length})`);
+  assert.ok(geography.spec.filter((m) => m.mark === "shape").length >= 8, "uses iconic drawn shape silhouettes");
   assert.ok(dirBytes("wizard-knight-oaths") >= 24 * 1024, `expected >= 24 KiB dirBytes (got ${dirBytes("wizard-knight-oaths")})`);
   assert.ok(geography.sources.length >= 60, `expected >= 60 Track B sources (got ${geography.sources.length})`);
   assert.deepEqual(

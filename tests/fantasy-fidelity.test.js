@@ -91,12 +91,12 @@ test("The eve of Sen’s burial opens Jade War, sixteen months after Lan’s bur
 
 test("Gylf and Old Man Toug join Able before his ascent to Skai", () => {
   const landB1 = data("wizard-knight-mythgarthr/books/wk-01");
-  const comp = route(landB1, "Gylf & Pouk — Trail of the Companion");
+  const comp = route(landB1, "Gylf");
   assert.match(comp.note, /hound/);
   const gylfVisit = comp.visits.find((v) => /Gylf/.test(v.label) && /Bodachan|hound/i.test(v.note));
   assert.ok(gylfVisit, "Gylf’s Bodachan trade appears in Book 1");
   cited(landB1, gylfVisit, "The Knight (Tor Essentials omnibus, 2020), Chapter 11");
-  const ableB1 = route(landB1, "Able — Bluestone to the Western Sea");
+  const ableB1 = route(landB1, "Sir Able of the High Heart");
   const oldTougVisit = ableB1.visits.find((v) => /Old Man Toug/.test(v.note));
   assert.ok(oldTougVisit, "Old Man Toug appears before sea departure in Book 1");
   cited(landB1, oldTougVisit, "The Knight (Tor Essentials omnibus, 2020), Chapter 12");

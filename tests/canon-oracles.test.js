@@ -837,12 +837,14 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       continue;
     }
     if (r.id === "wizard-knight.must_be_co_located.1") {
-      // Rebuilt seven-worlds cutaway keeps Mythgarthr thresholds distinct from bundled Irringsmouth & Celidon.
+      // Rebuilt seven-worlds cutaway keeps Mythgarthr thresholds distinct from bundled Irringsmouth & Celidon,
+      // and follows Sir Able continuously across Aelfrice Forest (arrival, knighting, and late Toug recovery).
       const routes = require("../data/wizard-knight-worlds/books/wk-01.json").routes;
       const shore = "Aelfrice Forest";
       assert.ok(gazetteer.settlements[shore]);
-      assert.ok(routes[0].stops.includes(shore), "Cabin-to-Bluestone route crosses Aelfrice Forest");
-      assert.ok(routes[3].stops.includes(shore), "Grotto-to-Skai route crosses Aelfrice Forest");
+      assert.equal(routes[0].name, "Sir Able of the High Heart");
+      assert.ok(routes[0].stops.filter((s) => s === shore).length >= 2, "Continuous Book 1 Able crosses Aelfrice Forest on arrival and Toug recovery");
+      assert.ok(routes.find((rt) => rt.name === "Sir Toug").stops.includes(shore), "Sir Toug shares Aelfrice Forest");
       continue;
     }
     if (r.id === "wizard-knight.must_be_co_located.2") {

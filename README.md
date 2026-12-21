@@ -150,8 +150,8 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [The Sun Eater · Emesh](data/sun-eater-emesh/map.json) | Land (Planetary) | 1 | 4 | 34 | 9 | 3 | 117 |
 | [The Sun Eater · Worlds of the Imperium](data/sun-eater-worlds/map.json) | Land (6-Planet Atlas) | 7 | 6 | 106 | 21 | 15 | 339 |
 | [The Wheel of Time](data/wheel-of-time/map.json) | Land | 15 | 18 | 352 | 49 | 63 | 1,113 |
-| [The Wizard Knight · Mythgarthr](data/wizard-knight-mythgarthr/map.json) | Land | 2 | 6 | 10 | 0 | 0 | 51 |
-| [The Wizard Knight · The Seven Worlds](data/wizard-knight-worlds/map.json) | Elevation (Cosmology) | 2 | 6 | 8 | 0 | 0 | 45 |
+| [The Wizard Knight · Mythgarthr](data/wizard-knight-mythgarthr/map.json) | Land | 2 | 6 | 17 | 0 | 0 | 72 |
+| [The Wizard Knight · The Seven Worlds](data/wizard-knight-worlds/map.json) | Elevation (Cosmology) | 2 | 6 | 16 | 0 | 0 | 69 |
 | [Ulysses](data/ulysses/map.json) | Urban Survey (1904) | 6 | 9 | 59 | 11 | 10 | 207 |
 | [Vineland · Northern California & Vineland County](data/vineland/map.json) | Land (2-Panel) | 1 | 9 | 28 | 4 | 0 | 114 |
 | [A Brightness Long Ago · The fourth errand](data/a-brightness-long-ago/map.json) | Urban Survey | 1 | 7 | 17 | 0 | 0 | 75 |
@@ -328,7 +328,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [Winesburg, Ohio · Light on the snow](data/winesburg-land/map.json) | Urban Survey | 1 | 0 | 13 | 0 | 0 | 42 |
 | [Written on the Dark · Ice in Orane](data/written-on-the-dark/map.json) | Elevation | 1 | 11 | 11 | 0 | 0 | 69 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 4 | 16 | 0 | 0 | 63 |
-| **Total** |  | **679** | **1,669** | **9,573** | **1,373** | **1,095** | **34,497** |
+| **Total** |  | **679** | **1,669** | **9,588** | **1,373** | **1,095** | **34,542** |
 
 <!-- /guide -->
 
