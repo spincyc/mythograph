@@ -225,3 +225,333 @@ test("semantic craftChecks catch micro-primitives, duplicate notes, fake presets
   };
   assert.deepEqual(craftChecks(gen), ["craft: 1 orphaned node (c)"]);
 });
+
+function makeOval(cx, cy, rx, ry, n) {
+  return Array.from({ length: n }, (_, i) => {
+    const a = (2 * Math.PI * i) / n;
+    return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
+  });
+}
+
+function makeIndentedCoast(cx, cy, r, n) {
+  return Array.from({ length: n }, (_, i) => {
+    const a = (2 * Math.PI * i) / n;
+    const mod = 1 + 0.42 * Math.sin(5 * a) + 0.25 * Math.cos(9 * a);
+    return [cx + r * mod * Math.cos(a), cy + r * 0.7 * mod * Math.sin(a)];
+  });
+}
+
+function makeOrganicBiome(x, y, s) {
+  // Strongly non-convex C-shaped woodland patch (low rectFill and low solidity).
+  return [
+    [x, y], [x + 120 * s, y], [x + 120 * s, y + 28 * s],
+    [x + 32 * s, y + 28 * s], [x + 32 * s, y + 92 * s],
+    [x + 120 * s, y + 92 * s], [x + 120 * s, y + 120 * s], [x, y + 120 * s],
+  ];
+}
+
+test("Gate 1: templated visit notes fail craftChecks and lose Track B print-citation credit", () => {
+  const { craftChecks, trackBSources } = require("../tools/depth");
+  const places = ["Aren", "Hissar", "Ehrlitan", "Pale", "Capustan", "Darujhistan", "Unta", "Malaz", "Letheras", "Kolanse"];
+  const templatedVisits = places.map((pl, i) => ({
+    place: pl,
+    locator: `Ch. ${i + 1}`,
+    refs: [0],
+    note: i < 5
+      ? `Fiddler passes through ${pl} during Chapter ${i + 1}.`
+      : `Kalam reaches ${pl} (Book ${i + 1}).`,
+  }));
+  const bad = {
+    id: "bad-visits",
+    geography: { chart: "land", sources: ["Author, Novel (Press, 2000)"] },
+    books: [{ sources: ["Author, Novel (Press, 2000)"], routes: [{ stops: places, refs: [0], visits: templatedVisits }] }],
+  };
+  assert.ok(craftChecks(bad).some(f => f.includes("templated visit notes")));
+  // Boilerplate >= 40% visits earn zero per-visit print citation credit, leaving only the 1 bare edition.
+  assert.equal(trackBSources(bad), 1);
+
+  // Mixed sheet (6 boilerplate + 4 authored = 60%): boilerplate visits are excluded while authored visits still count.
+  const authoredNotes = [
+    "She burns the dispatches before the harbour watch boards the brig.",
+    "The bridge collapses under the siege train during the spring thaw.",
+    "He bargains with the toll-keeper for mules and winter boots.",
+    "At dusk the garrison surrenders the outer gate without firing.",
+  ];
+  const mixed = structuredClone(bad);
+  for (let i = 0; i < 4; i++) mixed.books[0].routes[0].visits[i].note = authoredNotes[i];
+  assert.ok(craftChecks(mixed).some(f => f.includes("templated visit notes")));
+  assert.equal(trackBSources(mixed), 4);
+
+  // Clean authored visits pass craftChecks and earn full Track B print citation credit.
+  const goodNotes = [
+    ...authoredNotes,
+    "They shelter in the ruined mill until the cavalry patrol rides east.",
+    "The ferryman refuses coin and demands the sealed iron ring instead.",
+    "Smoke rises from the granaries as the southern vanguard enters the valley.",
+    "Two scouts retrieve the cached map from beneath the limestone cairn.",
+    "Rain floods the causeway and forces the column onto the chalk ridge.",
+    "The envoy delivers the treaty terms to the council at dawn.",
+  ];
+  const good = structuredClone(bad);
+  good.books[0].routes[0].visits.forEach((v, i) => { v.note = goodNotes[i]; });
+  assert.deepEqual(craftChecks(good), []);
+  assert.equal(trackBSources(good), 10);
+
+  // Co-located verbatim prose reused at the same place across acts is not flagged as a template.
+  const colocated = structuredClone(good);
+  for (let i = 0; i < 5; i++) {
+    colocated.books[0].routes[0].visits[i].place = "Deep Nook";
+    colocated.books[0].routes[0].visits[i].note = "Ariel hides the royal ship in the narrow inlet while the crew sleeps below hatches.";
+  }
+  assert.deepEqual(craftChecks(colocated), []);
+});
+
+test("Gate 2 & Gate 3: craftChecks catch over-subdivided floating blob coasts and rectangular biome patches", () => {
+  const { craftChecks } = require("../tools/depth");
+  const blobCoast = makeOval(700, 480, 320, 220, 140);
+  const organicCoast = makeIndentedCoast(700, 480, 260, 140);
+  const rectBiomes = [
+    [[200, 200], [340, 200], [340, 310], [200, 310]],
+    [[500, 300], [660, 300], [660, 420], [500, 420]],
+  ];
+  const organicBiomes = [makeOrganicBiome(200, 200, 1), makeOrganicBiome(500, 300, 1)];
+
+  // Bad floating blob + rectangular biomes fail both checks.
+  const badLand = {
+    geography: { chart: "land" },
+    land: { coast: [blobCoast], forests: rectBiomes, deserts: [] },
+    books: [],
+  };
+  const badFindings = craftChecks(badLand);
+  assert.ok(badFindings.some(f => f.includes("over-subdivided blob coastline")));
+  assert.ok(badFindings.some(f => f.includes("rectangular biome patches")));
+
+  // Good organic indented coastline + irregular biomes pass cleanly.
+  const goodLand = {
+    geography: { chart: "land" },
+    land: { coast: [organicCoast], forests: organicBiomes, deserts: [] },
+    books: [],
+  };
+  assert.deepEqual(craftChecks(goodLand), []);
+
+  // Urban survey maps are exempt from both non-survey land geometry checks.
+  const surveyLand = { ...badLand, geography: { chart: "land", survey: true } };
+  assert.deepEqual(craftChecks(surveyLand), []);
+
+  // Frame-bleeding continents (border edge >= 5% of perimeter) are not floating blobs.
+  const frameBleed = [
+    [350, -10], [1410, -10], [1410, 880],
+    ...Array.from({ length: 120 }, (_, i) => {
+      const t = i / 119;
+      const a = Math.PI * 0.5 + t * Math.PI * 0.5;
+      return [1410 + 1060 * Math.cos(a), -10 + 890 * Math.sin(a)];
+    }),
+  ];
+  const bleedLand = { geography: { chart: "land" }, land: { coast: [frameBleed], forests: organicBiomes }, books: [] };
+  assert.deepEqual(craftChecks(bleedLand), []);
+
+  // Low-vertex oval (< 100 vertices) does not fail depth craftChecks.
+  const lowVertOval = { geography: { chart: "land" }, land: { coast: [makeOval(700, 480, 320, 220, 40)], forests: organicBiomes }, books: [] };
+  assert.deepEqual(craftChecks(lowVertOval), []);
+});
+
+test("Gate 4: redundantRegionalLandCheck flags duplicate same-group land sheets with 0 minZoom>1 places", () => {
+  const { redundantRegionalLandCheck } = require("../tools/depth");
+  const parent = {
+    id: "world-main",
+    geography: { chart: "land" },
+    places: {
+      settlements: { A: [100, 100, 9, 4, 1, 1], B: [200, 200, 9, 4, 1, 1], C: [300, 300, 9, 4, 0, 1.8], D: [400, 400, 9, 4] },
+      details: { E: [150, 150, 2.2, "town"] },
+      estimates: { F: [250, 250] },
+    },
+  };
+  const redundantChild = {
+    id: "world-region",
+    geography: { chart: "land" },
+    places: {
+      settlements: { A: [100, 100, 9, 4, 1, 1], B: [200, 200, 9, 4, 1, 1], C: [300, 300, 9, 4], NewTown: [500, 500, 9, 4] },
+      details: {},
+      estimates: {},
+    },
+  };
+  // 3/4 (75% >= 60%) overlap + 0 minZoom>1 places -> flagged.
+  const hit = redundantRegionalLandCheck(redundantChild, [parent, redundantChild]);
+  assert.ok(hit && hit.includes("redundant regional land map") && hit.includes("world-main"));
+  // Parent itself is never flagged.
+  assert.equal(redundantRegionalLandCheck(parent, [parent, redundantChild]), null);
+
+  // Adding a compact-tuple minZoom > 1 settlement or detail clears the check.
+  const withTupleZoom = structuredClone(redundantChild);
+  withTupleZoom.places.settlements.NewTown = [500, 500, 9, 4, 0, 1.9];
+  assert.equal(redundantRegionalLandCheck(withTupleZoom, [parent, withTupleZoom]), null);
+
+  const withDetailZoom = structuredClone(redundantChild);
+  withDetailZoom.places.details = { Ridge: [520, 520, 2.1, "pass"] };
+  assert.equal(redundantRegionalLandCheck(withDetailZoom, [parent, withDetailZoom]), null);
+
+  // Object-form minZoom > 1 also clears the check.
+  const withObjZoom = structuredClone(redundantChild);
+  withObjZoom.places.settlements.NewTown = { at: [500, 500], minZoom: 1.8 };
+  assert.equal(redundantRegionalLandCheck(withObjZoom, [parent, withObjZoom]), null);
+
+  // Distinct epoch / scaleJump rationale or urban survey exempts the child.
+  const epochChild = { ...structuredClone(redundantChild), geography: { chart: "land", epoch: "First Age" } };
+  assert.equal(redundantRegionalLandCheck(epochChild, [parent, epochChild]), null);
+  const scaleChild = { ...structuredClone(redundantChild), geography: { chart: "land", scaleJump: "10x bay" } };
+  assert.equal(redundantRegionalLandCheck(scaleChild, [parent, scaleChild]), null);
+  const surveyChild = { ...structuredClone(redundantChild), geography: { chart: "land", survey: true } };
+  assert.equal(redundantRegionalLandCheck(surveyChild, [parent, surveyChild]), null);
+
+  // Low overlap (< 60%) passes cleanly (e.g., distinct continent or world).
+  const distinctChild = {
+    id: "world-other",
+    geography: { chart: "land" },
+    places: { settlements: { A: [100, 100, 9, 4], X: [200, 200, 9, 4], Y: [300, 300, 9, 4], Z: [400, 400, 9, 4] }, details: {}, estimates: {} },
+  };
+  assert.equal(redundantRegionalLandCheck(distinctChild, [parent, distinctChild]), null);
+});
+
+test("Loophole A: parenthetical boilerplate templates and stub phrases fail craftChecks", () => {
+  const { boilerplateVisits, craftChecks, trackBSources, visitNoteSkeleton } = require("../tools/depth");
+  const sk1 = visitNoteSkeleton("Siege of Pale (1163 BS) marks this stage of Gardens of the Moon · Ch. 2.");
+  const sk2 = visitNoteSkeleton("Fall of Capustan (1164 BS, winter) marks this stage of Memories of Ice · Ch. 14.");
+  assert.equal(sk1, sk2, "parenthetical clauses collapse into (<X>) without double-wrapping");
+  assert.ok(sk1.includes("(<X>)") && !sk1.includes("(<<X>>)"), sk1);
+
+  const stageVisits = Array.from({ length: 10 }, (_, i) => ({
+    place: `Stage ${i + 1}`,
+    locator: `Ch. ${i + 1}`,
+    refs: [0],
+    note: `Event ${i + 1} (Year ${1160 + i} BS, note ${i}) marks this stage of Volume One · Ch. ${i + 1}.`,
+  }));
+  const stageSheet = {
+    id: "stage-template",
+    geography: { chart: "timeline", sources: ["Author, Saga (Press, 2000)"] },
+    books: [{ sources: ["Author, Saga (Press, 2000)"], routes: [{ stops: stageVisits.map(v => v.place), refs: [0], visits: stageVisits }] }],
+  };
+  assert.equal(boilerplateVisits(stageSheet).flaggedCount, 10);
+  assert.ok(craftChecks(stageSheet).some(f => f.includes("templated visit notes")));
+  assert.equal(trackBSources(stageSheet), 1);
+
+  const anchorVisits = Array.from({ length: 10 }, (_, i) => ({
+    place: `Beat ${i + 1}`,
+    locator: `Ch. ${i + 1}`,
+    refs: [0],
+    note: `Beat ${i + 1} (c. ${1680 + i}): Unique lead ${i} anchors Ch. ${i + 1}, pp. ${10 + i} along the two-century cycle.`,
+  }));
+  const anchorSheet = {
+    id: "anchor-template",
+    geography: { chart: "timeline", sources: ["Author, Novel (Press, 2007)"] },
+    books: [{ sources: ["Author, Novel (Press, 2007)"], routes: [{ stops: anchorVisits.map(v => v.place), refs: [0], visits: anchorVisits }] }],
+  };
+  assert.equal(boilerplateVisits(anchorSheet).flaggedCount, 10);
+  assert.ok(craftChecks(anchorSheet).some(f => f.includes("templated visit notes")));
+});
+
+test("Loophole B: cross-route duplicate visits and genealogy node-note copy-paste fail craftChecks", () => {
+  const { craftChecks, duplicateGenealogyNotes, duplicateVisits } = require("../tools/depth");
+  const sharedNotes = [
+    "Early death at the treeline proves the forest turns fear into flesh.",
+    "Total eclipse strips away torchlight and exposes the living currents.",
+    "They bargain with the harbour captain for a winter crossing east.",
+    "The vault door yields only after the priest surrenders the silver seal.",
+    "Ash drifts across the harbor as the rebel brig slips past the boom.",
+  ];
+  const uniqueNotes = [
+    "She burns the ledgers before the watch breaks down the attic door.",
+    "Two scouts retrieve the surveyor’s rod from the dry cistern.",
+    "He crosses the salt flats on foot after the pack mule founders.",
+    "The council splits over whether to open the sluice gates at dawn.",
+    "Rain washes out the mountain road and strands the artillery train.",
+  ];
+  // 5 notes duplicated verbatim across 2 routes (10/15 = 67% >= 40%) -> fails craftChecks.
+  const dupSheet = {
+    id: "dup-routes",
+    geography: { chart: "timeline", events: [] },
+    books: [{
+      routes: [
+        { stops: sharedNotes.map((_, i) => `e${i}`), visits: sharedNotes.map((note, i) => ({ place: `e${i}`, note })) },
+        {
+          stops: [...sharedNotes, ...uniqueNotes].map((_, i) => `e${i}`),
+          visits: [...sharedNotes, ...uniqueNotes].map((note, i) => ({ place: `e${i}`, note })),
+        },
+      ],
+    }],
+  };
+  const dv = duplicateVisits(dupSheet);
+  assert.equal(dv.total, 15);
+  assert.equal(dv.dupCount, 10);
+  assert.ok(craftChecks(dupSheet).some(f => f.includes("duplicate visit notes across routes/stops")));
+
+  // Genealogy visits copying nodes[*].note verbatim (> 25% on >= 4 visits) -> fails craftChecks.
+  const genNodes = [
+    { id: "n1", name: "Alpha", note: "Founder of the northern line who forged the iron treaty." },
+    { id: "n2", name: "Beta", note: "Second heir who broke the pact during the siege." },
+    { id: "n3", name: "Gamma", note: "Youngest sibling exiled beyond the frozen strait." },
+    { id: "n4", name: "Delta", note: "Adopted ward who recovered the broken standard." },
+  ];
+  const badGen = {
+    id: "dup-gen",
+    geography: {
+      chart: "genealogy",
+      nodes: genNodes,
+      edges: [{ from: "n1", to: "n2", kind: "parent" }, { from: "n2", to: "n3", kind: "parent" }, { from: "n3", to: "n4", kind: "adoptive" }],
+    },
+    books: [{
+      routes: [{
+        stops: ["n1", "n2", "n3", "n4"],
+        visits: genNodes.map(n => ({ place: n.id, note: n.note })),
+      }],
+    }],
+  };
+  assert.equal(duplicateGenealogyNotes(badGen).matched, 4);
+  assert.ok(craftChecks(badGen).some(f => f.includes("duplicate route/genealogy notes")));
+
+  const goodGen = structuredClone(badGen);
+  goodGen.books[0].routes[0].visits.forEach((v, i) => { v.note = `Scene-specific action ${i + 1} during chapter ${i + 2}.`; });
+  assert.equal(duplicateGenealogyNotes(goodGen).matched, 0);
+  assert.deepEqual(craftChecks(goodGen), []);
+});
+
+test("Loophole C: inset rectangles cannot hide floating blobs, and pebble-island oval clusters fail craftChecks", () => {
+  const { craftChecks, floatingBlobCoastStats, pebbleIslandCoastStats } = require("../tools/depth");
+  // Large 4-vertex inset rectangle (area = 300,000, Q = 0.78? No, 600x500 -> Q = 0.779, S = 1, N = 4 < 100)
+  // plus a smaller (area ~ 80,000) N=120 floating blob landmass: blob MUST still be caught!
+  const insetRect = [[100, 100], [700, 100], [700, 600], [100, 600]];
+  const hiddenBlob = makeOval(1050, 500, 180, 140, 120);
+  const maskedLand = {
+    geography: { chart: "land" },
+    land: { coast: [insetRect, hiddenBlob], forests: [], deserts: [] },
+    books: [],
+  };
+  const stats = floatingBlobCoastStats(maskedLand);
+  assert.ok(stats && stats.N === 120 && stats.floating && stats.Q >= 0.70 && stats.S >= 0.93);
+  assert.ok(craftChecks(maskedLand).some(f => f.includes("over-subdivided blob coastline")));
+
+  // 14 tiny floating smooth ovals (area ~ 450, N = 20) -> caught by pebbleIslandCoastStats & craftChecks.
+  const pebbles = Array.from({ length: 14 }, (_, i) =>
+    makeOval(150 + (i % 7) * 140, 200 + Math.floor(i / 7) * 200, 14, 10, 20),
+  );
+  const pebbleLand = {
+    geography: { chart: "land" },
+    land: { coast: [makeIndentedCoast(700, 650, 240, 140), ...pebbles], forests: [], deserts: [] },
+    books: [],
+  };
+  const pStats = pebbleIslandCoastStats(pebbleLand);
+  assert.equal(pStats.pebbleCount, 14);
+  assert.equal(pStats.share, 1);
+  assert.ok(craftChecks(pebbleLand).some(f => f.includes("pebble-island oval clusters")));
+
+  // Small angular islands (N = 8 < 16) are NOT flagged as over-subdivided oval pebbles.
+  const angularIslets = Array.from({ length: 14 }, (_, i) =>
+    makeOval(150 + (i % 7) * 140, 200 + Math.floor(i / 7) * 200, 14, 10, 8),
+  );
+  const cleanIslets = {
+    geography: { chart: "land" },
+    land: { coast: [makeIndentedCoast(700, 650, 240, 140), ...angularIslets], forests: [], deserts: [] },
+    books: [],
+  };
+  assert.equal(pebbleIslandCoastStats(cleanIslets).pebbleCount, 0);
+  assert.deepEqual(craftChecks(cleanIslets), []);
+});

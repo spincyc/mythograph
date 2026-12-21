@@ -45,9 +45,18 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Invented ground.** Write down every statement of direction, distance and travelling time in the book, and place things so that all of them hold. Add a test for them. Then give the land a reason: rivers run from hills to the sea, roads go round mountains, towns stand at crossings and harbours. Everything you made up is an `estimate`, and the note says so.
 
+**Zoom first, split last.** Never split a world map into separate continent- or region-scale `land` sheets when the theater already zooms inside `<= 4×` on the collection’s parent map: the reader zooms smoothly to `44×` with 3-tier vector LOD, and `relief-hd` renders natively at `4×` (`5600 × 3840`). Refine `places.regions`, `places.details`, and `minZoom` tiers on the world map instead. Add a second geographic sheet **only** when it crosses one of four qualitative thresholds that camera zoom cannot solve:
+
+1. **Urban street plan (`>= 10×`, `survey: true`):** Streets, walls, canals, quarters, and foot-travel geography.
+2. **Projection change (`elevation` cutaway):** Vertical interior or cross-sectional space.
+3. **Distinct epoch or sunk landmass:** A coastline that physically cannot coexist on the parent world plate.
+4. **True raster/polygon ceiling (`> 6×` zoom):** A small bay, island, or fortress precinct whose parent polygon lacks geometric resolution for individual approaches or siege lines.
+
+**Coastline inheritance and biome shape.** Any justified sub-regional `land` map must crop and affine-project verified coordinates from its parent `land.json` rather than redrawing coastlines freehand. Never wrap a sparse 20–30-point ellipse in `smooth` and `rough` to fabricate a 200-vertex floating coastline, and never build `land.forests` or `land.deserts` from 4-point axis-aligned rectangles.
+
 **Journeys.** One route for each person or party whose path differs, for each volume. Name it for the traveller: “Jim, taking the ship”. Give every leg a bend in `passages`, so that ships go round capes and riders use roads. When the book loses sight of someone, use a `break` with a plain reason. Do not invent the missing leg.
 
-**Goes wrong** as: an egg-shaped island in the middle of an empty sea; mountains in a straight row; names scattered evenly; every place the same size; journeys as straight lines crossing the sea; a compass larger than the country.
+**Goes wrong** as: an egg-shaped island in the middle of an empty sea; an over-subdivided oval coast or 4-corner rectangular forests; a duplicate regional sheet for a theater already zoomable on the world map; mountains in a straight row; names scattered evenly; every place the same size; journeys as straight lines crossing the sea; a compass larger than the country.
 
 ```json
 { "chart": "land", "allEstimated": true, "compass": [1130, 790], "cartouche": [1130, 120],

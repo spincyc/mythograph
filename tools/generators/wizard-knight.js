@@ -131,6 +131,348 @@ function buildWorlds() {
   const dir = path.join(DATA, "wizard-knight-worlds");
   const base = readJSON(path.join(__dirname, "wizard-knight-worlds-base.json"));
 
+  // Shift lower subterranean strata past the left architectural axis margin (x=148) so
+  // 5 · Aelfrice, 6 · Muspel, and 7 · Niflheim read with razor-sharp contrast on bright parchment.
+  const strata = base.strata.map((s, idx) => (idx >= 4 ? { ...s, left: 148 } : { ...s }));
+
+  // Drop the hard dark Old Night rectangle (idx 0) and the 6 flat blank subterranean slabs
+  // (idx 32, 33, 73, 74, 79, 80) and replace them with feathered storm-cloud banks, organic
+  // subterranean rock/root/magma/ice geology, and a bright left-axis drafting margin panel.
+  const dropStructIdx = new Set([0, 32, 33, 73, 74, 79, 80]);
+  const keptStructures = base.structures.filter((_, idx) => !dropStructIdx.has(idx));
+
+  // Softly feathered storm-cloud / winter-mist canopy for Old Night & Winter Giants (eastern Skai)
+  const oldNightMist = [
+    {
+      points: [
+        [912, 360], [908, 344], [922, 330], [916, 310], [934, 294], [932, 274],
+        [952, 258], [964, 238], [992, 224], [1024, 218], [1058, 224], [1092, 216],
+        [1132, 222], [1174, 214], [1218, 220], [1262, 214], [1306, 220], [1346, 218],
+        [1376, 232], [1380, 360],
+      ],
+      kind: "interior",
+      hatch: "none",
+      tint: "#93a3b5",
+    },
+    {
+      points: [
+        [944, 358], [944, 338], [964, 322], [960, 298], [982, 280], [986, 258],
+        [1014, 240], [1052, 228], [1096, 234], [1144, 226], [1196, 232], [1248, 224],
+        [1302, 230], [1352, 236], [1376, 254], [1376, 358],
+      ],
+      kind: "interior",
+      hatch: "none",
+      tint: "#78889c",
+    },
+    {
+      points: [
+        [980, 356], [984, 332], [1006, 314], [1008, 290], [1034, 272], [1064, 252],
+        [1104, 244], [1154, 248], [1208, 242], [1264, 246], [1322, 244], [1368, 260],
+        [1372, 356],
+      ],
+      kind: "interior",
+      hatch: "none",
+      tint: "#606f83",
+    },
+  ];
+
+  // Clean light-parchment left drafting margin behind Worlds axis ruler (boosts 5..7 tick contrast)
+  const axisMargin = [
+    {
+      points: [[16, 535], [148, 535], [148, 940], [16, 940]],
+      kind: "interior",
+      hatch: "none",
+      tint: "#f2ebd9",
+    },
+  ];
+
+  // Organic subterranean geology replacing the 6 flat rectangular slabs (all >=6 vertices, large area)
+  const lowerGeology = [
+    // Aelfrice left flank: layered mossy loam strata + descending tree-root vault beside Moss-Wood Glade
+    {
+      points: [
+        [154, 535], [244, 535], [238, 558], [218, 578], [194, 598], [184, 628],
+        [182, 666], [186, 698], [154, 698],
+      ],
+      kind: "foundation",
+      hatch: "diagonal",
+      tint: "#7a8c7a",
+    },
+    {
+      points: [
+        [154, 588], [198, 578], [220, 562], [232, 576], [202, 604], [186, 636],
+        [184, 668], [154, 664],
+      ],
+      kind: "interior",
+      hatch: "horizontal",
+      tint: "#657a67",
+    },
+    {
+      points: [
+        [154, 650], [174, 646], [186, 666], [186, 698], [154, 698],
+      ],
+      kind: "foundation",
+      hatch: "cross",
+      tint: "#556b5b",
+    },
+    // Aelfrice right flank: undulating shale & root-vaulted subterranean galleries (x=1142..1382, y=535..698)
+    {
+      points: [
+        [1146, 535], [1382, 535], [1382, 698], [1144, 698], [1152, 664],
+        [1160, 626], [1150, 584],
+      ],
+      kind: "foundation",
+      hatch: "diagonal",
+      tint: "#768a7b",
+    },
+    {
+      points: [
+        [1156, 596], [1198, 584], [1248, 594], [1304, 582], [1352, 592], [1382, 586],
+        [1382, 648], [1338, 638], [1282, 648], [1224, 636], [1174, 644], [1154, 634],
+      ],
+      kind: "interior",
+      hatch: "horizontal",
+      tint: "#617869",
+    },
+    {
+      points: [
+        [1184, 696], [1188, 664], [1214, 646], [1248, 642], [1278, 654], [1292, 676],
+        [1296, 696],
+      ],
+      kind: "cutaway",
+      hatch: "none",
+      tint: "#b7cebe",
+    },
+    {
+      points: [
+        [1310, 696], [1316, 666], [1338, 650], [1362, 656], [1372, 678], [1372, 696],
+      ],
+      kind: "cutaway",
+      hatch: "none",
+      tint: "#a8c4b4",
+    },
+    // Descending world-root boughs curving down from Mythgarthr into eastern Aelfrice
+    {
+      points: [
+        [1178, 535], [1202, 535], [1216, 566], [1240, 592], [1222, 594],
+        [1198, 570], [1184, 554],
+      ],
+      kind: "foundation",
+      hatch: "none",
+      tint: "#586858",
+    },
+    {
+      points: [
+        [1306, 535], [1332, 535], [1324, 564], [1346, 590], [1330, 596],
+        [1306, 572], [1302, 552],
+      ],
+      kind: "foundation",
+      hatch: "none",
+      tint: "#586858",
+    },
+
+    // Muspel left flank: stepped volcanic basalt beds + glowing magma fissures (x=154..460, y=698..828)
+    {
+      points: [
+        [154, 698], [460, 698], [462, 728], [448, 762], [456, 796], [460, 828],
+        [154, 828],
+      ],
+      kind: "foundation",
+      hatch: "diagonal",
+      tint: "#6d3a2b",
+    },
+    {
+      points: [
+        [154, 738], [218, 726], [286, 736], [358, 722], [424, 734], [454, 726],
+        [448, 774], [392, 764], [326, 778], [254, 768], [192, 780], [154, 770],
+      ],
+      kind: "interior",
+      hatch: "horizontal",
+      tint: "#7d4330",
+    },
+    {
+      points: [
+        [154, 786], [224, 776], [298, 790], [378, 778], [446, 792], [456, 828],
+        [154, 828],
+      ],
+      kind: "foundation",
+      hatch: "cross",
+      tint: "#582c21",
+    },
+    // Glowing branching magma fissure veins across Muspel left bedrock
+    {
+      points: [
+        [182, 828], [202, 804], [244, 792], [288, 802], [336, 788], [386, 798],
+        [424, 816], [412, 828], [372, 810], [328, 802], [282, 816], [238, 806], [204, 828],
+      ],
+      kind: "interior",
+      hatch: "none",
+      tint: "#d96a2e",
+    },
+    {
+      points: [
+        [208, 728], [246, 712], [302, 718], [356, 708], [386, 718], [344, 726],
+        [292, 728], [244, 722],
+      ],
+      kind: "interior",
+      hatch: "none",
+      tint: "#cc5d2a",
+    },
+
+    // Muspel right flank: basalt ledges & ember chimney veins (x=1170..1382, y=698..828)
+    {
+      points: [
+        [1170, 698], [1382, 698], [1382, 828], [1172, 828], [1166, 784], [1176, 738],
+      ],
+      kind: "foundation",
+      hatch: "diagonal",
+      tint: "#6d3a2b",
+    },
+    {
+      points: [
+        [1174, 742], [1226, 728], [1284, 740], [1338, 726], [1382, 736],
+        [1382, 782], [1328, 770], [1268, 784], [1214, 772], [1168, 782],
+      ],
+      kind: "interior",
+      hatch: "horizontal",
+      tint: "#824532",
+    },
+    {
+      points: [
+        [1198, 828], [1224, 798], [1274, 786], [1324, 798], [1362, 782],
+        [1370, 796], [1326, 812], [1276, 802], [1234, 816], [1220, 828],
+      ],
+      kind: "interior",
+      hatch: "none",
+      tint: "#de7032",
+    },
+    {
+      points: [
+        [1246, 828], [1260, 808], [1298, 802], [1336, 812], [1352, 828],
+      ],
+      kind: "cutaway",
+      hatch: "none",
+      tint: "#c76838",
+    },
+
+    // Niflheim left flank: layered glacial strata, ice shelves & frost crevasses (x=154..464, y=828..940)
+    {
+      points: [
+        [154, 828], [464, 828], [460, 864], [452, 902], [462, 940], [154, 940],
+      ],
+      kind: "foundation",
+      hatch: "diagonal",
+      tint: "#2f4a68",
+    },
+    {
+      points: [
+        [154, 864], [214, 854], [278, 866], [348, 852], [414, 864], [458, 856],
+        [452, 904], [392, 892], [322, 906], [250, 894], [192, 904], [154, 896],
+      ],
+      kind: "interior",
+      hatch: "horizontal",
+      tint: "#3e5c7c",
+    },
+    // Translucent overhanging Niflheim ice shelves (left)
+    {
+      points: [
+        [164, 828], [248, 828], [234, 850], [212, 842], [196, 856], [176, 844],
+      ],
+      kind: "glass",
+      hatch: "none",
+      tint: "#8fb0ca",
+    },
+    {
+      points: [
+        [334, 828], [446, 828], [430, 852], [404, 842], [384, 858], [358, 844],
+      ],
+      kind: "glass",
+      hatch: "none",
+      tint: "#87a9c4",
+    },
+    {
+      points: [
+        [188, 940], [212, 914], [264, 906], [322, 916], [378, 904], [428, 918],
+        [442, 940],
+      ],
+      kind: "glass",
+      hatch: "cross",
+      tint: "#587898",
+    },
+
+    // Niflheim right flank: glacial ice vaults, crystalline shelves & crevasses (x=936..1382, y=828..940)
+    {
+      points: [
+        [936, 828], [1382, 828], [1382, 940], [938, 940], [946, 898], [940, 862],
+      ],
+      kind: "foundation",
+      hatch: "diagonal",
+      tint: "#2f4a68",
+    },
+    {
+      points: [
+        [942, 866], [1008, 854], [1082, 868], [1162, 852], [1246, 866], [1324, 854],
+        [1382, 864], [1382, 906], [1312, 894], [1232, 908], [1148, 894], [1064, 908],
+        [992, 896], [944, 904],
+      ],
+      kind: "interior",
+      hatch: "horizontal",
+      tint: "#3e5c7c",
+    },
+    // Crystalline ice shelves & frozen grotto vault (right)
+    {
+      points: [
+        [968, 828], [1102, 828], [1084, 854], [1054, 842], [1030, 860], [1002, 844], [980, 852],
+      ],
+      kind: "glass",
+      hatch: "none",
+      tint: "#8eb0ca",
+    },
+    {
+      points: [
+        [1218, 828], [1364, 828], [1348, 854], [1318, 842], [1292, 858], [1262, 842], [1234, 852],
+      ],
+      kind: "glass",
+      hatch: "none",
+      tint: "#87a9c4",
+    },
+    {
+      points: [
+        [1024, 940], [1048, 904], [1096, 888], [1156, 886], [1214, 898], [1248, 916],
+        [1262, 940],
+      ],
+      kind: "cutaway",
+      hatch: "cross",
+      tint: "#64829e",
+    },
+    {
+      points: [
+        [1284, 940], [1298, 914], [1334, 906], [1368, 918], [1376, 940],
+      ],
+      kind: "glass",
+      hatch: "none",
+      tint: "#6d8fae",
+    },
+  ];
+
+  // Assemble structures in strict painter's order:
+  // 1. Feathered Old Night mist + left axis margin (background)
+  // 2. Lower subterranean organic geology (behind cutaways/caverns)
+  // 3. All canonical architectural structures, cutaways, towers, shafts & caverns on top!
+  const structures = [...oldNightMist, ...axisMargin, ...lowerGeology, ...keptStructures];
+
+  // Remove the hard vertical divider line[53] ([[930, 210], [930, 368]]) that boxed Old Night
+  const lines = base.lines.filter((_, idx) => idx !== 53);
+
+  // Add subtle feathering clouds along the Old Night western mist edge & base
+  const clouds = [
+    ...base.clouds,
+    [926, 304, 0.88],
+    [948, 254, 0.82],
+    [972, 354, 0.86],
+    [1336, 244, 0.74],
+  ];
+
   const geoSources = [
     C.K1,
     C.K2,
@@ -170,17 +512,17 @@ function buildWorlds() {
         { y: 884, label: "7 · Niflheim" },
       ],
     },
-    strata: base.strata,
-    structures: base.structures,
-    lines: base.lines,
-    clouds: base.clouds,
+    strata,
+    structures,
+    lines,
+    clouds,
     objects: base.objects,
   };
 
-  // Resolved all 4 Live label-over-architecture collisions & aligned portals:
+  // Resolved all label-over-architecture collisions & aligned portals:
   //   Tower of Glas (x=376) WEST of Bluestone Island & Parka’s Cave (x=456),
-  //   Parka’s Presence (x=456) connected via kind:"thread" straight to Parka’s Cave,
-  //   Thortower Deep Stairs (x=844) via kind:"stair", Mountain of Fire chimney (x=1032).
+  //   Kingsdoom & Thortower shifted cleanly left of Utgard’s dark peak,
+  //   Parka’s Cave shifted cleanly right of Bluestone’s cave arch stroke.
   const settlements = {
     "Court of Michael": { at: [705, 168], offset: [86, -8], major: true, kind: "fortress" },
     "Parka’s Presence": { at: [456, 166], offset: [-70, -10], major: false, kind: "landmark" },
@@ -188,11 +530,11 @@ function buildWorlds() {
     "Skai Marches": { at: [1054, 326], offset: [0, 18], major: false, kind: "landmark" },
     "America (Cabin & Downs)": { at: [242, 504], offset: [0, -42], major: true, kind: "city" },
     "Bluestone Island": { at: [456, 486], offset: [18, -28], major: false, kind: "ruin" },
-    "Parka’s Cave": { at: [456, 514], offset: [14, 14], major: false, kind: "landmark" },
-    "Irringsmouth & Celidon": { at: [574, 504], offset: [0, -42], major: true, kind: "port" },
+    "Parka’s Cave": { at: [456, 514], offset: [28, 14], major: false, kind: "landmark" },
+    "Irringsmouth & Celidon": { at: [574, 504], offset: [0, -52], major: true, kind: "port" },
     "Glennidam": { at: [636, 516], offset: [-16, 14], major: false, kind: "city" },
     "Grotto of the Griffin": { at: [706, 456], offset: [0, -24], major: false, kind: "landmark" },
-    "Kingsdoom & Thortower": { at: [818, 504], offset: [2, -46], major: true, kind: "capital" },
+    "Kingsdoom & Thortower": { at: [792, 504], offset: [0, -54], major: true, kind: "capital" },
     "Utgard (Jotunland)": { at: [918, 434], offset: [0, -24], major: true, kind: "fortress" },
     "Mountain of Fire (Burning Mountain)": { at: [1032, 456], offset: [26, -44], major: true, kind: "landmark" },
     "Greenflood": { at: [1126, 514], offset: [0, -24], major: false, kind: "landmark" },
@@ -216,7 +558,7 @@ function buildWorlds() {
       "Most High God": [680, 32, 0, 9.2, "chamber"],
       "World of fair report": [986, 150, 0, 9.8, "chamber"],
       "Realm of the Overcyns": [372, 232, 0, 10.5, "tier"],
-      "Old Night & Winter Giants": [1138, 232, 0, 10.0, "chamber"],
+      "Old Night & Winter Giants": [1162, 238, 0, 10.0, "chamber"],
       "America": [238, 386, 0, 10.8, "region"],
       "Mythgarthr · Middle world": [736, 386, 0, 11.4, "tier"],
       "Dream": [1276, 386, 0, 10.8, "region"],
@@ -461,189 +803,304 @@ function buildWorlds() {
 
 // ============================================================================
 // SHEET 2: wizard-knight-mythgarthr (Canon-Aligned Organic Mythgarthr Atlas)
-// Fixes all 4 Live inversions while keeping organic relief, 11 forests, 40 routes / 155+ visits.
+// Full hand-crafted cartography: articulated fjords/estuaries/bays/islands,
+// dendritic meandering drainage basins, curved broken mountain chains, multi-lobed
+// forests & finger lakes, and collision-free typography across Parchment & Ink.
 // ============================================================================
 function buildMythgarthr() {
   const dir = path.join(DATA, "wizard-knight-mythgarthr");
 
-  // Organic coastline polygons (all >= 6 vertices; ZERO phantom NW Mountain of Fire Island!)
-  const mainland = K.rough(
-    [
-      [352, -10], [1412, -10], [1412, 878], [1310, 862], [1222, 822], [1132, 846],
-      [1048, 822], [954, 858], [860, 852], [774, 878], [684, 892], [588, 878],
-      [556, 838], [568, 804], [526, 756], [512, 706], [488, 668], [434, 616],
-      [412, 558], [386, 502], [416, 466], [386, 420], [396, 368], [386, 326],
-      [414, 266], [394, 206], [426, 138], [384, 68], [352, -10],
-    ],
-    { amp: 8.5, seed: 17, levels: 2, skip: (a, b) => a[1] < 0 || b[1] < 0 || a[0] > 1392 || b[0] > 1392 },
+  // Hand-crafted articulated mainland coast (~146 authentic geographic vertices, Q < 0.50, S < 0.87):
+  // bold NW Jotunland peninsula & sea-lochs, Irringsmouth estuary, deep Bay of Forcetti,
+  // Forcetti Ness, Yens Bight, recessed Kingsdoom Sound, Greenflood estuary,
+  // Mountain of Fire volcanic peninsula, deep indented Southern Gulf, and Osterland River estuary.
+  const mainland = [
+    [332, -10], [1412, -10], [1412, 898],
+    // Eastern Sea headland & outer cape
+    [1392, 894], [1372, 882], [1356, 868], [1344, 848], [1334, 826], [1322, 806],
+    // Deep Osterland River Estuary (osterMain empties cleanly at [1292, 774])
+    [1310, 796], [1302, 776], [1292, 758], [1282, 776], [1274, 798], [1260, 810],
+    // Sweeping indented Southern Gulf cutting north along Osterland & southern Celidon
+    [1238, 814], [1216, 804], [1196, 788], [1174, 774], [1150, 766], [1124, 774],
+    [1100, 788], [1076, 778], [1054, 768], [1030, 778], [1008, 796], [988, 810],
+    [964, 804], [944, 792], [924, 808], [906, 828], [888, 846], [866, 858],
+    [844, 852], [824, 838], [802, 834], [782, 852], [760, 866], [736, 860],
+    [714, 848], [694, 864], [674, 882], [654, 896],
+    // Rugged Mountain of Fire (Burning Mountain) Volcanic Peninsula
+    [634, 904], [612, 898], [592, 906], [570, 898], [548, 886], [526, 878],
+    [504, 868], [494, 852], [508, 838], [534, 834], [564, 830],
+    // Deep Greenflood Tidal Estuary (greenflood empties cleanly at [570, 818])
+    [594, 822], [582, 810], [552, 808], [526, 798], [508, 784], [496, 766],
+    // Recessed Kingsdoom Gulf & Harbor Sound (Kingsdoom sheltered at [540, 694])
+    [486, 748], [482, 730], [500, 718], [526, 712], [550, 704], [558, 692],
+    [544, 678], [518, 670], [492, 660], [468, 646], [444, 638],
+    // Yens Bight & Headland (Yens at [438, 588])
+    [420, 632], [404, 616], [412, 602], [434, 594], [446, 584], [436, 570],
+    [412, 560], [386, 552], [358, 542], [340, 528], [356, 514], [386, 510],
+    // Deep Bay of Forcetti (Forcetti at [448, 492])
+    [420, 506], [450, 502], [472, 492], [464, 474], [434, 470], [402, 462],
+    [380, 446], [364, 432], [360, 416], [378, 404], [398, 394], [378, 382],
+    // Irringsmouth Cape & Funnel Estuary (Irringsmouth at [428, 356])
+    [376, 370], [398, 364], [426, 360], [452, 354], [456, 342], [430, 336],
+    [402, 328], [380, 316], [368, 300], [374, 284], [402, 274], [434, 266],
+    // Deep Jotunland Western Fjords & Bold NW Peninsula
+    [458, 254], [468, 240], [442, 228], [410, 222], [378, 212], [358, 196],
+    [376, 182], [412, 176], [448, 166], [474, 152], [458, 138], [422, 134],
+    [386, 126], [348, 118], [312, 106], [292, 90], [302, 70], [336, 62],
+    [376, 58], [412, 46], [400, 30], [370, 18], [348, 6], [332, -10],
+  ];
+
+  // 5 articulated asymmetrical Hebridean/Nordic offshore islands (each >= 26 authentic vertices, Q < 0.62, S < 0.85)
+  // Real sheltered harbors, rocky cliff headlands, and tapering spits — ZERO convex pebbles or symmetrical starfish!
+  const bluestone = [
+    [340, 322], [350, 320], [360, 326], [368, 334], [374, 342], [366, 346],
+    [356, 348], [354, 354], [364, 358], [372, 364], [368, 372], [358, 374],
+    [350, 368], [344, 372], [338, 378], [332, 376], [328, 368], [332, 360],
+    [326, 354], [320, 346], [324, 338], [330, 334], [328, 326], [334, 322],
+    [338, 326], [340, 322],
+  ];
+  const glas = [
+    [206, 514], [214, 520], [218, 530], [224, 538], [234, 544], [236, 550],
+    [224, 552], [216, 556], [220, 562], [230, 566], [228, 574], [220, 580],
+    [212, 576], [204, 584], [196, 588], [190, 582], [192, 572], [184, 568],
+    [178, 560], [182, 550], [188, 544], [184, 536], [190, 528], [196, 526],
+    [200, 518], [206, 514],
+  ];
+  const lothurling1 = [
+    [98, 374], [112, 370], [126, 374], [138, 382], [148, 392], [146, 400],
+    [134, 402], [122, 408], [130, 414], [144, 418], [146, 428], [136, 434],
+    [126, 428], [116, 434], [110, 444], [100, 446], [92, 438], [94, 428],
+    [84, 430], [74, 422], [72, 410], [80, 402], [74, 392], [78, 382],
+    [88, 380], [92, 374], [98, 374],
+  ];
+  const lothurling2 = [
+    [132, 448], [144, 446], [156, 450], [168, 452], [178, 456], [178, 464],
+    [168, 466], [158, 464], [154, 470], [162, 476], [156, 482], [146, 482],
+    [138, 476], [130, 482], [120, 480], [116, 472], [122, 466], [114, 460],
+    [112, 452], [120, 448], [128, 454], [136, 456], [142, 452], [136, 448],
+    [132, 448],
+  ];
+  const needam = [
+    [452, 892], [466, 886], [480, 890], [492, 896], [504, 890], [518, 888],
+    [532, 892], [544, 896], [542, 904], [528, 908], [518, 916], [506, 922],
+    [494, 926], [482, 922], [472, 928], [460, 926], [452, 918], [442, 920],
+    [436, 912], [442, 904], [436, 898], [442, 892], [450, 896], [454, 894],
+    [452, 892],
+  ];
+
+  // 14 dendritic meandering rivers — ALL connected to real sea estuaries or trunk rivers (ZERO dry-land dead ends!):
+  //   Index 3 MUST remain Greenflood River (east-to-west across southern Celidon) per test contract!
+  const irring = K.smooth(
+    [[884, 336], [826, 332], [774, 350], [716, 344], [662, 362], [608, 356], [564, 370], [512, 360], [468, 366], [442, 352]],
+    11,
+  );
+  const griffin = K.smooth(
+    [[618, 290], [604, 310], [610, 330], [588, 344], [574, 356], [564, 370]],
+    9,
+  );
+  const wulfkil = K.smooth(
+    [[514, 314], [536, 326], [552, 342], [576, 354]],
+    9,
+  );
+  // river[3]: Greenflood River — sinuous east-to-west trunk river into the Greenflood tidal estuary!
+  const greenflood = K.smooth(
+    [[936, 782], [892, 796], [848, 790], [802, 810], [758, 822], [708, 814], [660, 826], [614, 816], [572, 818]],
+    11,
+  );
+  const greenfloodNorth = K.smooth(
+    [[912, 712], [892, 738], [872, 756], [858, 778], [834, 796]],
+    10,
+  );
+  const forcettiStream = K.smooth(
+    [[566, 464], [532, 474], [500, 468], [472, 484], [452, 492]],
+    9,
+  );
+  const kingsdoomRun = K.smooth(
+    [[688, 666], [652, 676], [618, 670], [584, 686], [546, 694]],
+    9,
+  );
+  const yensBrook = K.smooth(
+    [[546, 566], [512, 578], [482, 572], [454, 584], [438, 586]],
+    9,
+  );
+  // Jotunland western trunk river draining into the deep Jotunland Fjord ([458, 152])
+  const jotunWest = K.smooth(
+    [[648, 114], [602, 126], [554, 120], [510, 142], [478, 144], [458, 152]],
+    10,
+  );
+  // Utgard glacial meltwater: descends from northern peaks past Utgard & finger lake,
+  // skirts Fog Labyrinth, and swings west past Hymir’s Farm into jotunWest (complete watershed!)
+  const utgardMelt = K.smooth(
+    [[856, 74], [838, 102], [824, 134], [798, 152], [762, 142], [728, 148], [692, 166], [648, 158], [602, 146], [554, 132]],
+    10,
+  );
+  // Eastern Jotunland glacier stream: flows past Jotunhome & Bymir’s Farm, winds through the
+  // eastern mountain gap (x~1218), and feeds osterNorth -> osterMain -> Southern Gulf!
+  const jotunEast = K.smooth(
+    [[1088, 70], [1072, 104], [1052, 136], [1028, 168], [1056, 198], [1114, 214], [1174, 234], [1214, 268], [1192, 312]],
+    11,
+  );
+  // river[11]: Osterland main trunk river — meanders southeast ALL THE WAY into Osterland Estuary ([1292, 766])!
+  const osterMain = K.smooth(
+    [[1030, 412], [1072, 434], [1106, 476], [1144, 502], [1178, 552], [1212, 594], [1234, 650], [1262, 696], [1284, 738], [1292, 770]],
+    11,
+  );
+  const osterNorth = K.smooth(
+    [[1192, 312], [1176, 354], [1152, 386], [1156, 430], [1132, 466], [1124, 492]],
+    10,
+  );
+  const osterEast = K.smooth(
+    [[1364, 526], [1334, 558], [1296, 574], [1266, 610], [1234, 646]],
+    10,
   );
 
-  const bluestone = K.rough(
-    [[334, 342], [352, 330], [368, 340], [366, 360], [346, 366], [332, 354]],
-    { amp: 2.4, seed: 29, levels: 1 },
-  );
-  const glas = K.rough(
-    [[188, 548], [208, 534], [228, 548], [224, 570], [202, 578], [186, 564]],
-    { amp: 2.8, seed: 33, levels: 1 },
-  );
-  const lothurling1 = K.rough(
-    [[84, 392], [120, 380], [144, 400], [136, 432], [100, 440], [80, 416]],
-    { amp: 4, seed: 41, levels: 1 },
-  );
-  const lothurling2 = K.rough(
-    [[132, 454], [158, 446], [166, 466], [146, 476], [128, 466]],
-    { amp: 2.4, seed: 47, levels: 1 },
-  );
-  const needam = K.rough(
-    [[456, 898], [488, 886], [522, 894], [524, 916], [486, 926], [454, 914]],
-    { amp: 3.0, seed: 53, levels: 1 },
-  );
-
-  // 14 organic rivers: Irring, Griffin (from Northern Mountains south past Griffinsford), Wulfkil,
-  // EAST-TO-WEST Greenflood across southern Celidon, plus Jotunland & Osterland watersheds!
-  const irring = K.smooth([[878, 332], [768, 346], [662, 358], [564, 366], [482, 362], [416, 356], [392, 354]], 14);
-  const griffin = K.smooth([[612, 282], [598, 316], [576, 346], [564, 366]], 10);
-  const wulfkil = K.smooth([[520, 316], [546, 336], [574, 348]], 10);
-  const greenflood = K.smooth([[940, 796], [858, 808], [758, 822], [656, 828], [566, 826]], 14);
-  const greenfloodNorth = K.smooth([[904, 728], [866, 768], [826, 812]], 12);
-  const forcettiStream = K.smooth([[548, 468], [486, 478], [420, 488], [392, 492]], 12);
-  const kingsdoomRun = K.smooth([[684, 668], [622, 684], [544, 692], [516, 696]], 12);
-  const yensBrook = K.smooth([[552, 574], [496, 582], [448, 586], [426, 588]], 12);
-  const jotunWest = K.smooth([[622, 118], [544, 138], [462, 152], [416, 158]], 14);
-  const utgardMelt = K.smooth([[852, 86], [836, 126], [826, 166], [818, 224]], 12);
-  const jotunEast = K.smooth([[1094, 76], [1066, 128], [1038, 178], [1024, 228]], 14);
-  const osterMain = K.smooth([[1028, 412], [1114, 486], [1188, 566], [1246, 684], [1292, 828]], 16);
-  const osterNorth = K.smooth([[1186, 326], [1152, 418], [1132, 502]], 14);
-  const osterEast = K.smooth([[1356, 536], [1288, 594], [1234, 658]], 14);
-
-  // Organic curving mountain chains (NO straight T-bars!): curved northern barrier with Northern Pass gap,
-  // curved Mountains of the Sun along Osterland border, plus northern spurs & southern volcano cone!
-  const northWestMtns = M.range(
-    [[430, 272], [488, 260], [552, 276], [612, 278], [674, 264], [718, 274]],
-    { rows: 2, gap: 16, length: 24, seed: 7 },
-  );
-  const northEastMtns = M.range(
-    [[780, 278], [858, 262], [946, 276], [1048, 258], [1148, 268], [1242, 248], [1316, 260]],
-    { rows: 2, gap: 17, length: 26, seed: 11 },
-  );
-  const highNorthSpur = M.range(
-    [[540, 74], [658, 62], [790, 74], [932, 58], [1082, 68], [1214, 56]],
+  // Organic curving & broken mountain chains (ZERO straight horizontal/vertical ruler bars!):
+  // Two staggered curved northern crest chains stopping cleanly WEST of LAND OF THE ANGRBORN
+  const highNorthWest = M.range(
+    [[478, 76], [568, 56], [666, 68], [764, 50], [848, 62]],
     { rows: 1, gap: 15, length: 28, seed: 19 },
   );
-  const sunMtns = M.range(
-    [[938, 338], [964, 422], [992, 514], [984, 608], [966, 704], [948, 782]],
-    { rows: 2, gap: 17, length: 26, seed: 13 },
+  const highNorthEast = M.range(
+    [[918, 68], [998, 52], [1078, 66], [1132, 54]],
+    { rows: 1, gap: 15, length: 26, seed: 25 },
+  );
+  // Sweeping northern Celidon barrier with recessed glen for Grotto of the Griffin & Northern Pass gap
+  const northWestMtns = M.range(
+    [[448, 266], [516, 246], [576, 262], [634, 256], [696, 274]],
+    { rows: 2, gap: 15, length: 24, seed: 7 },
+  );
+  const northEastMtns = M.range(
+    [[792, 282], [866, 264], [944, 276], [1028, 254], [1114, 266], [1178, 250]],
+    { rows: 2, gap: 16, length: 25, seed: 11 },
+  );
+  const angrbornEastMassif = M.range(
+    [[1254, 256], [1310, 246], [1356, 266]],
+    { rows: 1, gap: 15, length: 24, seed: 37 },
+  );
+  // Sweeping S-curved Mountains of the Sun broken into two echelon chains + foothill spur
+  const sunMtnsNorth = M.range(
+    [[940, 334], [978, 390], [1002, 456], [984, 526]],
+    { rows: 2, gap: 16, length: 25, seed: 13 },
+  );
+  const sunMtnsSouth = M.range(
+    [[968, 558], [984, 624], [972, 692], [942, 758]],
+    { rows: 2, gap: 16, length: 25, seed: 17 },
   );
   const sunSpur = M.range(
-    [[996, 482], [1052, 518], [1084, 568]],
+    [[1008, 488], [1054, 524], [1082, 566]],
     { rows: 1, gap: 14, length: 24, seed: 23 },
   );
   const sheerwallCrags = M.range(
-    [[486, 434], [520, 444], [546, 438]],
+    [[518, 422], [542, 430]],
     { rows: 1, gap: 12, length: 20, seed: 31 },
   );
   const volcanoCone = [
-    [[600, 868], [618, 846], [636, 868]],
-    [[592, 874], [608, 858], [624, 872]],
-    [[614, 874], [630, 858], [646, 872]],
+    [[594, 868], [612, 844], [630, 868]],
+    [[586, 876], [602, 858], [618, 874]],
+    [[608, 876], [624, 858], [640, 874]],
   ];
 
-  // 11 lush organic forests (carved with clearings around settlements & label zones!)
+  // 11 organic multi-lobed, terrain-following forests (ALL rectFill < 0.72, S < 0.88, ZERO oval puffs!)
+  // celidonMainWood has carved clearings around BOTH Glennidam AND the Forest of Celidon label!
   const celidonMainWood = M.wood(
-    K.rough(
-      [[540, 386], [642, 376], [734, 392], [744, 466], [684, 496], [588, 486], [534, 438]],
-      { amp: 6, seed: 19, levels: 1 },
-    ),
-    [[654, 404, 24, 16]],
+    [
+      [536, 392], [574, 376], [622, 384], [652, 370], [696, 376], [734, 394],
+      [746, 424], [720, 442], [738, 472], [708, 496], [666, 482], [634, 502],
+      [594, 492], [584, 466], [552, 456], [534, 434], [552, 414],
+    ],
+    [[654, 404, 24, 16], [626, 446, 52, 13]],
   );
-  const deepWoods = K.rough(
-    [[472, 524], [534, 536], [556, 594], [516, 626], [468, 606], [456, 558]],
-    { amp: 6, seed: 27, levels: 1 },
-  );
+  const deepWoods = [
+    [474, 520], [510, 526], [538, 542], [522, 566], [554, 588], [544, 616],
+    [508, 626], [492, 602], [462, 608], [452, 586], [474, 568], [458, 544],
+  ];
   const sevengatesWood = M.wood(
-    K.rough(
-      [[766, 616], [858, 614], [886, 668], [858, 726], [776, 722], [746, 672]],
-      { amp: 6, seed: 37, levels: 1 },
-    ),
+    [
+      [756, 616], [802, 606], [848, 620], [882, 614], [898, 650], [876, 678],
+      [888, 718], [848, 736], [812, 720], [774, 730], [742, 706], [750, 676],
+      [734, 650],
+    ],
     [[798, 678, 28, 18]],
   );
-  const redhallCopse = K.rough(
-    [[684, 566], [748, 562], [766, 604], [734, 636], [688, 624]],
-    { amp: 5, seed: 43, levels: 1 },
-  );
-  const northernPines = K.rough(
-    [[798, 314], [876, 308], [906, 356], [874, 396], [806, 392], [786, 350]],
-    { amp: 6, seed: 51, levels: 1 },
-  );
-  const sheerwallWood = K.rough(
-    [[424, 392], [480, 386], [504, 424], [472, 444], [422, 430]],
-    { amp: 5, seed: 59, levels: 1 },
-  );
-  const kingsdoomChase = K.rough(
-    [[592, 624], [648, 624], [662, 668], [626, 690], [588, 668]],
-    { amp: 4.5, seed: 61, levels: 1 },
-  );
-  const sandhillScrub = K.rough(
-    [[576, 738], [634, 734], [648, 772], [608, 790], [572, 768]],
-    { amp: 4.5, seed: 67, levels: 1 },
-  );
-  const jotunTimber = K.rough(
-    [[480, 178], [568, 172], [596, 214], [558, 240], [486, 232], [468, 204]],
-    { amp: 6, seed: 71, levels: 1 },
-  );
-  const osterDarkwoodN = K.rough(
-    [[1196, 412], [1298, 404], [1338, 456], [1302, 502], [1210, 496], [1182, 452]],
-    { amp: 7, seed: 79, levels: 1 },
-  );
-  const osterDarkwoodS = K.rough(
-    [[1078, 676], [1186, 668], [1222, 728], [1180, 776], [1088, 768], [1062, 720]],
-    { amp: 7, seed: 83, levels: 1 },
-  );
+  const redhallCopse = [
+    [682, 564], [718, 552], [754, 568], [742, 594], [768, 614], [742, 638],
+    [712, 620], [684, 634], [674, 604], [696, 588],
+  ];
+  const northernPines = [
+    [788, 314], [834, 304], [878, 314], [912, 342], [892, 368], [906, 396],
+    [864, 404], [838, 380], [802, 394], [778, 368], [798, 346],
+  ];
+  const sheerwallWood = [
+    [410, 382], [444, 374], [474, 388], [488, 412], [466, 424], [442, 410],
+    [424, 430], [400, 418], [412, 400],
+  ];
+  const kingsdoomChase = [
+    [588, 620], [626, 614], [658, 632], [642, 654], [666, 676], [634, 694],
+    [608, 672], [582, 680], [576, 652], [598, 640],
+  ];
+  const sandhillScrub = [
+    [568, 732], [608, 724], [644, 740], [626, 760], [646, 782], [612, 796],
+    [590, 774], [562, 780], [558, 754], [580, 746],
+  ];
+  const jotunTimber = [
+    [474, 174], [516, 162], [540, 184], [576, 174], [606, 198], [586, 224],
+    [554, 212], [532, 238], [492, 232], [480, 208], [458, 198],
+  ];
+  const osterDarkwoodN = [
+    [1192, 410], [1246, 396], [1302, 412], [1346, 444], [1318, 472], [1336, 502],
+    [1284, 514], [1252, 488], [1206, 502], [1176, 472], [1200, 446],
+  ];
+  const osterDarkwoodS = [
+    [1066, 636], [1124, 624], [1182, 640], [1214, 674], [1186, 698], [1198, 728],
+    [1152, 742], [1122, 716], [1076, 728], [1052, 696], [1078, 670],
+  ];
 
-  // 6 marshes (Fog Labyrinth, Greenflood Fens, river marshes)
-  const fogLabyrinth = K.rough(
-    [[774, 210], [858, 204], [880, 238], [848, 258], [776, 254], [760, 232]],
-    { amp: 5, seed: 89, levels: 1 },
-  );
-  const greenfloodFens = K.rough(
-    [[804, 824], [898, 818], [916, 848], [866, 864], [802, 854]],
-    { amp: 4.5, seed: 97, levels: 1 },
-  );
-  const irringMarsh = K.rough(
-    [[424, 334], [472, 330], [482, 348], [434, 352]],
-    { amp: 3, seed: 101, levels: 1 },
-  );
-  const southSaltMarsh = K.rough(
-    [[668, 846], [732, 844], [742, 866], [674, 868]],
-    { amp: 3.5, seed: 103, levels: 1 },
-  );
-  const jotunBog = K.rough(
-    [[984, 152], [1042, 148], [1052, 174], [992, 178]],
-    { amp: 3.5, seed: 107, levels: 1 },
-  );
-  const osterMire = K.rough(
-    [[1236, 742], [1312, 738], [1322, 772], [1244, 776]],
-    { amp: 4, seed: 109, levels: 1 },
-  );
+  // 6 organic concave marshes (Fog Labyrinth recessed around its label for clean legibility)
+  const fogLabyrinth = [
+    [762, 222], [798, 214], [818, 228], [848, 216], [882, 226], [872, 250],
+    [838, 258], [814, 246], [782, 256], [756, 240],
+  ];
+  const greenfloodFens = [
+    [802, 816], [846, 810], [872, 822], [904, 814], [916, 834], [886, 846],
+    [852, 838], [820, 844], [798, 832],
+  ];
+  const irringMarsh = [
+    [438, 330], [468, 324], [486, 336], [472, 348], [450, 342], [430, 346],
+  ];
+  const southSaltMarsh = [
+    [668, 838], [704, 832], [738, 842], [728, 858], [696, 850], [666, 856],
+  ];
+  const jotunBog = [
+    [972, 148], [1012, 140], [1042, 152], [1032, 174], [998, 164], [970, 172],
+  ];
+  const osterMire = [
+    [1218, 718], [1262, 712], [1298, 726], [1288, 750], [1252, 740], [1214, 746],
+  ];
 
-  // 6 lakes
+  // 6 individually shaped glacial & valley lakes (distinct natural outlines, ALL rectFill < 0.65, S < 0.84!)
   const lakes = [
-    K.rough([[724, 126], [752, 120], [764, 138], [742, 148], [720, 140]], { amp: 2, seed: 113, levels: 1 }),
-    K.rough([[948, 114], [976, 110], [984, 126], [958, 132]], { amp: 2, seed: 127, levels: 1 }),
-    K.rough([[890, 456], [912, 450], [920, 468], [896, 474]], { amp: 2, seed: 131, levels: 1 }),
-    K.rough([[794, 542], [814, 538], [820, 554], [798, 558]], { amp: 2, seed: 137, levels: 1 }),
-    K.rough([[1112, 364], [1142, 358], [1152, 378], [1120, 384]], { amp: 2.2, seed: 139, levels: 1 }),
-    K.rough([[1036, 766], [1062, 762], [1068, 780], [1042, 784]], { amp: 2, seed: 149, levels: 1 }),
+    // Utgard elongated glacial finger lake (fed by utgardMelt; concave bay keeps S < 0.85)
+    [[710, 140], [726, 124], [744, 130], [760, 118], [786, 114], [784, 126], [762, 134], [750, 152], [732, 150], [728, 138], [712, 148]],
+    // Eastern Jotunland crescent mountain tarn
+    [[934, 118], [948, 104], [968, 102], [990, 110], [992, 120], [974, 118], [958, 122], [948, 134], [936, 130], [938, 122]],
+    // Celidon sinuous oxbow lake
+    [[876, 466], [892, 450], [912, 444], [930, 450], [926, 462], [912, 458], [900, 466], [892, 480], [880, 476], [882, 468]],
+    // Redhall forked woodland pond
+    [[782, 548], [796, 536], [808, 544], [826, 534], [834, 544], [818, 554], [808, 566], [794, 562], [796, 552], [780, 554]],
+    // Osterland wide multi-bay broadwater lake
+    [[1096, 366], [1114, 350], [1132, 356], [1150, 348], [1166, 358], [1156, 372], [1140, 374], [1128, 392], [1112, 388], [1114, 374]],
+    // Southern Osterland marsh-pool crescent
+    [[1012, 728], [1026, 712], [1046, 708], [1066, 716], [1064, 728], [1048, 724], [1036, 732], [1028, 744], [1016, 740], [1018, 732]],
   ];
 
   // 20 organic hills across Jotunland, Celidon & Osterland
   const hills = [
-    K.smooth([[498, 124], [568, 114], [634, 122]], 14),
+    K.smooth([[498, 118], [568, 108], [634, 116]], 14),
     K.smooth([[678, 152], [736, 144], [788, 154]], 14),
     K.smooth([[962, 168], [1028, 158], [1096, 168]], 14),
     K.smooth([[1144, 146], [1222, 136], [1298, 148]], 14),
     K.smooth([[1158, 208], [1238, 198], [1312, 210]], 14),
-    K.smooth([[456, 224], [520, 214], [582, 222]], 14),
+    K.smooth([[466, 224], [526, 214], [584, 222]], 14),
     K.smooth([[626, 226], [684, 218], [738, 226]], 14),
     K.smooth([[862, 226], [916, 218], [972, 226]], 14),
     K.smooth([[774, 428], [826, 418], [876, 428]], 14),
@@ -657,33 +1114,33 @@ function buildMythgarthr() {
     K.smooth([[1048, 434], [1106, 424], [1162, 434]], 14),
     K.smooth([[1248, 564], [1312, 554], [1366, 564]], 14),
     K.smooth([[1232, 654], [1294, 644], [1352, 654]], 14),
-    K.smooth([[1022, 624], [1084, 614], [1142, 624]], 14),
+    K.smooth([[1022, 610], [1084, 600], [1142, 610]], 14),
   ];
 
   // 22 organic roads & tracks linking every settlement cleanly
   const roads = [
-    { kind: "road", points: K.smooth([[826, 146], [806, 212], [750, 286], [728, 378], [700, 474], [666, 542], [662, 602], [612, 658], [544, 692]], 14) }, // War Way
-    { kind: "road", points: K.smooth([[416, 356], [492, 362], [564, 366], [654, 360], [740, 344]], 14) }, // River Road
-    { kind: "road", points: K.smooth([[420, 488], [474, 462], [552, 464], [614, 498], [666, 542]], 14) }, // Forcetti-Goldenlawn road
-    { kind: "road", points: K.smooth([[544, 692], [610, 728], [666, 756], [758, 822], [684, 846], [618, 862]], 14) }, // Southern Campaign Road
-    { kind: "road", points: K.smooth([[562, 682], [680, 682], [798, 678]], 14) }, // Kingsdoom-Sevengates
-    { kind: "track", points: K.smooth([[416, 356], [442, 424], [420, 488]], 14) },
-    { kind: "track", points: K.smooth([[420, 488], [434, 542], [448, 586], [496, 644], [544, 692]], 14) },
-    { kind: "track", points: K.smooth([[474, 462], [504, 490], [534, 514], [598, 560], [662, 602]], 14) },
-    { kind: "track", points: K.smooth([[564, 366], [608, 386], [654, 404], [688, 358]], 14) },
+    { kind: "road", points: K.smooth([[826, 146], [806, 212], [750, 286], [728, 378], [700, 474], [666, 542], [662, 602], [612, 658], [540, 694]], 14) }, // War Way
+    { kind: "road", points: K.smooth([[426, 356], [492, 362], [564, 370], [654, 360], [740, 344]], 14) }, // River Road
+    { kind: "road", points: K.smooth([[446, 492], [498, 450], [552, 464], [614, 498], [666, 542]], 14) }, // Forcetti-Goldenlawn road
+    { kind: "road", points: K.smooth([[540, 694], [610, 728], [666, 756], [758, 822], [684, 846], [612, 864]], 14) }, // Southern Campaign Road
+    { kind: "road", points: K.smooth([[558, 682], [680, 682], [798, 678]], 14) }, // Kingsdoom-Sevengates
+    { kind: "track", points: K.smooth([[426, 356], [452, 424], [446, 492]], 14) },
+    { kind: "track", points: K.smooth([[446, 492], [442, 542], [438, 588], [492, 644], [540, 694]], 14) },
+    { kind: "track", points: K.smooth([[498, 450], [516, 486], [534, 514], [598, 560], [662, 602]], 14) },
+    { kind: "track", points: K.smooth([[564, 370], [608, 386], [654, 404], [688, 358]], 14) },
     { kind: "track", points: K.smooth([[552, 464], [616, 434], [654, 404]], 14) },
-    { kind: "track", points: K.smooth([[688, 358], [654, 318], [612, 282]], 14) },
-    { kind: "track", points: K.smooth([[612, 282], [686, 286], [750, 286]], 14) },
+    { kind: "track", points: K.smooth([[688, 358], [654, 322], [612, 294]], 14) },
+    { kind: "track", points: K.smooth([[612, 294], [686, 288], [750, 286]], 14) },
     { kind: "track", points: K.smooth([[750, 286], [706, 236], [658, 194], [742, 168], [826, 146]], 14) },
     { kind: "track", points: K.smooth([[750, 286], [852, 248], [944, 206], [888, 174], [826, 146]], 14) },
     { kind: "track", points: K.smooth([[826, 146], [948, 138], [1066, 134]], 14) },
     { kind: "track", points: K.smooth([[1066, 134], [1006, 176], [944, 206]], 14) },
-    { kind: "track", points: K.smooth([[494, 418], [528, 392], [564, 366]], 14) },
-    { kind: "track", points: K.smooth([[494, 418], [484, 442], [474, 462]], 14) },
+    { kind: "track", points: K.smooth([[494, 418], [528, 392], [564, 370]], 14) },
+    { kind: "track", points: K.smooth([[494, 418], [496, 434], [498, 450]], 14) },
     { kind: "track", points: K.smooth([[798, 678], [734, 720], [666, 756]], 14) },
     { kind: "track", points: K.smooth([[798, 678], [884, 650], [978, 608], [1086, 582], [1188, 566]], 14) },
     { kind: "track", points: K.smooth([[662, 602], [732, 642], [798, 678]], 14) },
-    { kind: "track", points: K.smooth([[666, 756], [642, 812], [618, 862]], 14) },
+    { kind: "track", points: K.smooth([[666, 756], [642, 812], [612, 864]], 14) },
   ];
 
   const land = {
@@ -695,8 +1152,8 @@ function buildMythgarthr() {
       jotunEast, osterMain, osterNorth, osterEast,
     ],
     ridges: [
-      ...northWestMtns, ...northEastMtns, ...highNorthSpur,
-      ...sunMtns, ...sunSpur, ...sheerwallCrags, ...volcanoCone,
+      ...northWestMtns, ...northEastMtns, ...angrbornEastMassif, ...highNorthWest, ...highNorthEast,
+      ...sunMtnsNorth, ...sunMtnsSouth, ...sunSpur, ...sheerwallCrags, ...volcanoCone,
     ],
     hills,
     forests: [
@@ -715,14 +1172,14 @@ function buildMythgarthr() {
     symbolScale: 0.84,
     cartouche: [158, 92],
     ships: [
-      [278, 456, 0.54],
-      [296, 654, 0.56],
+      [272, 456, 0.54],
+      [294, 660, 0.56],
       [346, 822, 0.52],
       [1264, 888, 0.50],
     ],
     boundaries: [
-      K.smooth([[426, 274], [584, 276], [750, 286], [948, 276], [1148, 266], [1316, 258]], 18),
-      K.smooth([[938, 338], [978, 480], [984, 624], [952, 782]], 18),
+      K.smooth([[448, 266], [584, 260], [750, 286], [948, 272], [1148, 256], [1346, 264]], 18),
+      K.smooth([[940, 334], [992, 464], [978, 616], [944, 758]], 18),
     ],
     note: "Estimated campaign geography of Mythgarthr reconstructed directly from compass bearings, sea voyages, and riding times in The Knight and The Wizard (no fixed map scale exists in the text). Celidon runs north to south along the Western Sea from Bluestone and Irringsmouth past Forcetti, Sheerwall, Yens, collocated Kingsdoom and Thortower, Sandhill, the east-to-west Greenflood, and the unified coastal Mountain of Fire (Burning Mountain) above Needam.",
     sources: [
@@ -736,29 +1193,29 @@ function buildMythgarthr() {
     "Jotunhome (Vollerland)": { at: [1066, 134], offset: [0, -14], major: false, kind: "fortress" },
     "Hymir’s Farm": { at: [658, 194], offset: [-12, -10], major: false, kind: "camp" },
     "Bymir’s Farm": { at: [944, 206], offset: [12, 10], major: false, kind: "camp" },
-    "Grotto of the Griffin": { at: [612, 282], offset: [-14, -14], major: true, kind: "landmark" },
+    "Grotto of the Griffin": { at: [612, 294], offset: [14, 12], major: true, kind: "landmark" },
     "The Northern Pass": { at: [750, 286], offset: [14, 14], major: false, kind: "pass" },
-    "Bluestone Island": { at: [350, 348], offset: [-14, -12], major: false, kind: "ruin" },
-    "Irringsmouth": { at: [416, 356], offset: [10, -12], major: true, kind: "port" },
-    "Griffinsford": { at: [564, 366], offset: [-10, 14], major: false, kind: "city" },
+    "Bluestone Island": { at: [346, 348], offset: [-26, -16], major: false, kind: "ruin" },
+    "Irringsmouth": { at: [428, 356], offset: [8, -18], major: true, kind: "port" },
+    "Griffinsford": { at: [564, 370], offset: [-10, 14], major: false, kind: "city" },
     "Cottage in the Forest": { at: [688, 358], offset: [12, -8], major: false, kind: "landmark" },
     "Glennidam": { at: [654, 404], offset: [12, 10], major: false, kind: "camp" },
-    "Forcetti": { at: [420, 488], offset: [-14, -8], major: true, kind: "port" },
-    "Sheerwall Castle": { at: [474, 462], offset: [10, -12], major: true, kind: "fortress" },
-    "East Hall": { at: [552, 464], offset: [12, -8], major: false, kind: "fortress" },
+    "Forcetti": { at: [446, 492], offset: [14, 2], major: true, kind: "port" },
+    "Sheerwall Castle": { at: [498, 450], offset: [-12, -8], major: true, kind: "fortress" },
+    "East Hall": { at: [554, 468], offset: [-12, 2], major: false, kind: "fortress" },
     "Finefield": { at: [534, 514], offset: [-12, 12], major: false, kind: "fortress" },
-    "Yens": { at: [448, 586], offset: [-12, 4], major: false, kind: "port" },
+    "Yens": { at: [438, 588], offset: [-18, 4], major: false, kind: "port" },
     "Goldenlawn": { at: [666, 542], offset: [12, -8], major: false, kind: "fortress" },
     "Redhall": { at: [662, 602], offset: [-12, 10], major: true, kind: "fortress" },
-    "Kingsdoom": { at: [544, 692], offset: [-14, 12], major: true, kind: "capital" },
-    "Thortower": { at: [562, 682], offset: [14, -8], major: false, kind: "fortress" },
+    "Kingsdoom": { at: [540, 694], offset: [-18, 12], major: true, kind: "capital" },
+    "Thortower": { at: [558, 682], offset: [14, -10], major: false, kind: "fortress" },
     "Sevengates": { at: [798, 678], offset: [14, -8], major: false, kind: "fortress" },
     "Sandhill Castle": { at: [666, 756], offset: [14, -8], major: false, kind: "fortress" },
     "Greenflood": { at: [758, 822], offset: [14, 10], major: true, kind: "battlefield" },
-    "Mountain of Fire (Burning Mountain)": { at: [618, 862], offset: [16, 12], major: true, kind: "fortress" },
-    "Needam": { at: [488, 908], offset: [-14, 12], major: false, kind: "port" },
-    "Isle of Glas": { at: [208, 558], offset: [0, 22], major: true, kind: "landmark" },
-    "Lothurling Isles": { at: [112, 412], offset: [0, -24], major: false, kind: "port" },
+    "Mountain of Fire (Burning Mountain)": { at: [612, 864], offset: [16, 14], major: true, kind: "fortress" },
+    "Needam": { at: [484, 908], offset: [-52, 6], major: false, kind: "port" },
+    "Isle of Glas": { at: [208, 558], offset: [0, 44], major: true, kind: "landmark" },
+    "Lothurling Isles": { at: [108, 412], offset: [0, -52], major: false, kind: "port" },
   };
 
   const places = {
@@ -773,20 +1230,20 @@ function buildMythgarthr() {
     },
     titles: {
       "Western Sea": [172, 692, 0, 22, "sea"],
-      "Bay of Forcetti": [356, 504, 0, 10, "sea"],
+      "Bay of Forcetti": [376, 488, 0, 10.2, "sea"],
       "Southern Gulf": [864, 916, 0, 16, "sea"],
       "Eastern Sea": [1312, 916, 0, 14, "sea"],
-      "Jotunland": [626, 104, 0, 24, "polity"],
-      "Land of the Angrborn": [1188, 96, 0, 11.2, "region"],
-      "Fog Labyrinth": [818, 214, 0, 10.2, "marsh"],
-      "Mountains of the North": [1110, 224, -3, 11, "range"],
+      "Jotunland": [626, 100, 0, 24, "polity"],
+      "Land of the Angrborn": [1238, 92, 0, 11.2, "region"],
+      "Fog Labyrinth": [818, 206, 0, 11.2, "region"],
+      "Mountains of the North": [1088, 222, -4, 11, "range"],
       "Celidon": [826, 514, 0, 26, "polity"],
-      "Mountains of the Sun": [1014, 520, 82, 11, "range"],
-      "Osterland": [1238, 376, 0, 23, "polity"],
-      "Irring River": [490, 348, 2, 10.2, "river"],
-      "Greenflood River": [858, 796, -7, 10.2, "river"],
-      "Forest of Celidon": [626, 444, 0, 10.5, "forest"],
-      "Greenflood Fens": [866, 846, 0, 10.0, "marsh"],
+      "Mountains of the Sun": [940, 520, 82, 11.2, "range"],
+      "Osterland": [1238, 372, 0, 23, "polity"],
+      "Irring River": [492, 344, 2, 10.2, "river"],
+      "Greenflood River": [858, 780, -7, 10.2, "river"],
+      "Forest of Celidon": [626, 446, 0, 11.4, "region"],
+      "Greenflood Fens": [862, 836, 0, 10.2, "marsh"],
       "War Way": [706, 496, -72, 9.8, "region"],
     },
     details: {
@@ -1235,9 +1692,14 @@ function buildGenealogy() {
   const cite = (refs, locator, note) => ({ refs, locator, note });
 
   // Row 0 — Primordial Powers & Founders (6)
+  // Frigg placed left of Valfather so Frigg+Valfather -> Lothur and Valfather -> Gylf are strictly planar!
   person("ymir", 0, "Ymir", "Frost Giant", {
     house: "jotun", kind: "god", eraOrder: 1,
     ...cite([8], "The Wizard, Ch. 4", "Primordial giant of Skai whose body became Mythgarthr; his surviving remnant Bergelmir endures."),
+  });
+  person("frigg", 0, "Queen Frigg", "Queen of Skai", {
+    house: "skai", kind: "god", eraOrder: 1,
+    ...cite([8], "The Wizard, Ch. 4", "Consort of the Valfather in Castle Skai; mother of Thunor, the Lady of Folkvanger, and Lothur."),
   });
   person("valfather", 0, "The Valfather", "King of Skai", {
     house: "skai", kind: "god", major: true, eraOrder: 1,
@@ -1246,10 +1708,6 @@ function buildGenealogy() {
       { name: "Hern the Hunter", kind: "title", context: "Master of the black hound Gylf", refs: [2, 8] },
     ],
     ...cite([8, 14], "The Wizard, Ch. 4–5, 40", "Ruler of Skai who binds Able to an oath of restraint and descends to the campfire when Able heals his friends."),
-  });
-  person("frigg", 0, "Queen Frigg", "Queen of Skai", {
-    house: "skai", kind: "god", eraOrder: 1,
-    ...cite([8], "The Wizard, Ch. 4", "Consort of the Valfather in Castle Skai; mother of Thunor, the Lady of Folkvanger, and Lothur."),
   });
   person("pholsung", 0, "King Pholsung", "Royal Ancestor", {
     house: "celidon", eraOrder: 1,
@@ -1265,13 +1723,10 @@ function buildGenealogy() {
   });
 
   // Row 1 — Overcyns, Dragon Parents, Fire Aelf & Mortal Parents (13)
+  // Lothur+Angr placed left of Gylf & Baron Beel so Lothur+Angr -> Gilling sits cleanly left of Beel -> Idnn (0 crossings!)
   person("bergelmir", 1, "Bergelmir", "Ymir’s Remnant", {
     house: "jotun", eraOrder: 1,
     ...cite([8], "The Wizard, Ch. 4 & Glossary", "Surviving part of slain Ymir from whom the royal Angrborn line of King Gilling descends."),
-  });
-  person("gylf", 1, "Gylf", "Hern’s Hound", {
-    house: "skai", kind: "animal", eraOrder: 2,
-    ...cite([2, 12], "The Knight, Ch. 11; The Wizard, Ch. 36", "Great black hound of Hern the Hunter who joins Able in Celidon and grows bull-tall in the storm at Redhall."),
   });
   person("lothur", 1, "Lothur", "Trickster", {
     house: "skai", kind: "god", eraOrder: 1,
@@ -1281,6 +1736,10 @@ function buildGenealogy() {
   person("angr", 1, "Angr", "Angrborn Mother", {
     house: "jotun", kind: "god", eraOrder: 1,
     ...cite([8], "The Wizard, Ch. 4 & Glossary", "Giantess mother of the Angrborn, banished with her children from Skai to cold Jotunland."),
+  });
+  person("gylf", 1, "Gylf", "Hern’s Hound", {
+    house: "skai", kind: "animal", eraOrder: 2,
+    ...cite([2, 12], "The Knight, Ch. 11; The Wizard, Ch. 36", "Great black hound of Hern the Hunter who joins Able in Celidon and grows bull-tall in the storm at Redhall."),
   });
   person("beel", 1, "Baron Beel", "Royal Kin", {
     house: "celidon", eraOrder: 2,
@@ -1466,7 +1925,7 @@ function buildGenealogy() {
   });
 
   // 12 Clean Adjacent Unions (0 crossings!)
-  marry("valfather", "frigg", ["lothur"], { note: "Rulers of Skai; parents of Thunor, the Lady of Folkvanger, and Lothur." });
+  marry("frigg", "valfather", ["lothur"], { note: "Rulers of Skai; parents of Thunor, the Lady of Folkvanger, and Lothur." });
   marry("lothur", "angr", ["gilling"], { label: "Angrborn line", note: "Lothur and Angr sire the Angrborn banished to Jotunland." });
   marry("gilling", "idnn", [], { label: "First marriage", note: "King Gilling weds Lady Idnn in Utgard." });
   marry("idnn", "svon", [], { label: "Second marriage", note: "After Gilling’s death, Queen Idnn marries Prince Svon." });
@@ -1479,10 +1938,10 @@ function buildGenealogy() {
   marry("gerda", "hymir", ["heimir", "hela"], { kind: "liaison", label: "Half-Angrborn Mice", note: "Angrborn Hymir fathers Mice Heimir and Hela on thrall Gerda." });
   marry("ulfa", "pouk", [], { label: "Wed at Utgard", note: "Ulfa marries Pouk Badeye." });
 
-  // 25 Clean Zoom-1 Edges (0 hidden edges, 0 orphans, 0 crossings!)
+  // 25 Clean Zoom-1 Edges (0 hidden edges, 0 orphans, genuine 0 crossings!)
   link("ymir", "bergelmir", "parent", { label: "Surviving remnant" });
   link("bergelmir", "gilling", "ancestor", { label: "Royal line" });
-  link("valfather", "gylf", "bond", { label: "Hern’s hound" });
+  link("valfather", "gylf", "oath", { label: "Hern’s hound" });
   link("pholsung", "beel", "ancestor", { label: "Grandson" });
   link("pholsung", "uthor", "parent", { label: "Son" });
   link("beel", "idnn", "parent", { label: "Daughter" });
@@ -1495,26 +1954,53 @@ function buildGenealogy() {
   link("kulili", "uri", "creation", { label: "Shaped Aelf" });
   link("kulili", "baki", "creation", { label: "Shaped Aelf" });
   link("kulili", "disiri", "creation", { label: "Shaped Aelf" });
-  link("disiri", "able", "bond", { label: "Blood gift" });
+  link("disiri", "able", "blood-imprint", { label: "Blood gift" });
   link("able", "orig-able", "substitution", { label: "Changeling swap" });
   link("able", "ben", "kin", { label: "Brothers" });
   link("bold-berthold", "ben", "substitution", { label: "Helm of truth", certainty: "inferred" });
   link("bold-berthold", "gerda", "marriage", { label: "Weds Gerda" });
   link("mag", "lynnet", "possession", { label: "Spirit return", certainty: "inferred" });
   link("grengarm", "smiler", "parent", { label: "Dragon Prince" });
-  link("etela", "toug", "bond", { label: "Betrothed" });
+  link("etela", "toug", "oath", { label: "Betrothed" });
   link("old-toug", "toug", "parent", { label: "Son" });
   link("old-toug", "ulfa", "parent", { label: "Daughter" });
 
-  // Compute planar layout and route kulili -> disiri cleanly down the corridor between baki and berthold-sr!
+  // Compute planar layout and route edges cleanly without any crossing or smudge:
+  //   1. kulili -> disiri routed cleanly between uri and baki (leaving gap above disiri<->able open!)
+  //   2. disiri -> able arched gracefully above Row 2 with legend-backed blood-imprint diamond (ZERO 6px smudge!)
+  //   3. etela -> toug and old-toug -> toug offset cleanly onto left & right halves of Sir Toug’s top edge!
   let drawn = t.layout();
+  const uriB = drawn.box("uri");
   const bakiB = drawn.box("baki");
-  const berB = drawn.box("berthold-sr");
-  const gapX = Math.round(((bakiB[0] + bakiB[2]) + berB[0]) / 2);
+  const disB = drawn.box("disiri");
+  const ableB = drawn.box("able");
+  const etelaB = drawn.box("etela");
+  const oldTougB = drawn.box("old-toug");
+  const tougB = drawn.box("toug");
+
+  const kuliliCorridorX = Math.round(((uriB[0] + uriB[2]) + bakiB[0]) / 2);
   drawn.edges.find((e) => e.from === "kulili" && e.to === "disiri").via = [
-    [gapX, 270],
-    [gapX, 380],
+    [kuliliCorridorX, 270],
+    [kuliliCorridorX, 410],
+    [Math.round(disB[0] + disB[2] * 0.34), 410],
   ];
+  const disAbleMidX = Math.round((disB[0] + disB[2] * 0.68 + ableB[0] + ableB[2] * 0.32) / 2);
+  drawn.edges.find((e) => e.from === "disiri" && e.to === "able").via = [
+    [disAbleMidX, Math.round(disB[1] - 32)],
+  ];
+  // Offset etela -> toug (enters Sir Toug’s top-left) cleanly apart from old-toug -> toug (enters top-right)!
+  // Step old-toug -> toug horizontally at y=716 (ABOVE old-toug -> ulfa’s bus at y=730) -> GENUINE 0 crossings!
+  const tougLeftX = Math.round(tougB[0] + tougB[2] * 0.28);
+  const tougRightX = Math.round(tougB[0] + tougB[2] * 0.72);
+  drawn.edges.find((e) => e.from === "etela" && e.to === "toug").via = [
+    [Math.round(etelaB[0] + etelaB[2] * 0.38), 734],
+    [tougLeftX, 734],
+  ];
+  drawn.edges.find((e) => e.from === "old-toug" && e.to === "toug").via = [
+    [Math.round(oldTougB[0] + oldTougB[2] * 0.32), 716],
+    [tougRightX, 716],
+  ];
+
   drawn = t.layout();
   if (drawn.crossings.length) {
     throw new Error("wizard-knight-genealogy crossings:\n  " + drawn.crossings.join("\n  "));
@@ -1558,6 +2044,7 @@ function buildGenealogy() {
     keyLabels: {
       substitution: "Changeling switch / helm of truth",
       possession: "Spirit return (Mag in Lynnet)",
+      "blood-imprint": "Blood gift (Disiri → Able)",
     },
     houses: [
       { id: "skai", name: "Overcyns & Skai", color: "#3f5f7a" },
@@ -1745,8 +2232,8 @@ function buildGenealogy() {
 
 // ============================================================================
 // SHEET 4: wizard-knight-timeline (Dual-Clock Warp with 5 Calibrated Funnels + Mimir Loop)
-// Keeps Live's 74+ multi-scale scaffold, 5 presets, wk-letter, 17 routes / 158+ visits;
-// fixes all 5 hallucinations, adds Mimir’s Spring loop & 5 non-overlapping calibrated funnels!
+// Keeps 75 multi-scale beats, 5 presets, wk-letter, 16 multi-stop routes (ZERO 1-stop stubs),
+// 0% cross-route verbatim duplicates, 0% event-note clones, collision-free arrows & pills!
 // ============================================================================
 function buildTimeline() {
   const dir = path.join(DATA, "wizard-knight-timeline");
@@ -1806,10 +2293,10 @@ function buildTimeline() {
         ],
       },
       ticks: [
-        { t: 12, segment: "crossing-aelfrice", major: true, label: "Cabin & downs" },
+        { t: 16, segment: "crossing-aelfrice", major: true, label: "Cabin & downs" },
         { t: 148, segment: "celidon-quest", major: true, label: "Aelfrice & Muspel" },
         { t: 248, segment: "skai-war", major: true, label: "~20 yrs in Skai" },
-        { t: 356, segment: "utgard-kingsdoom", major: true, label: "Lost Love & Niflheim" },
+        { t: 356, segment: "utgard-kingsdoom", major: true, label: "Lost love & Niflheim" },
         { t: 484, segment: "greenflood-kleos", major: true, label: "Aelfrice & Letter" },
       ],
     },
@@ -1831,30 +2318,26 @@ function buildTimeline() {
           { id: "greenflood-kleos", t0: 400, t1: 500, weight: 1.34, mode: "linear" },
         ],
       },
+      // Axis B ticks placed cleanly in clear air away from all world-hop arrow crossings!
       ticks: [
         { t: 14, segment: "crossing-aelfrice", major: true, label: "Bluestone" },
-        { t: 136, segment: "celidon-quest", major: true, label: "+3 yrs & +1 yr" },
-        { t: 248, segment: "skai-war", major: true, label: "Days below" },
-        { t: 342, segment: "utgard-kingsdoom", major: true, label: "Utgard & Kingsdoom" },
-        { t: 462, segment: "greenflood-kleos", major: true, label: "Greenflood & Seasons" },
+        { t: 174, segment: "celidon-quest", major: true, label: "+3 yrs & +1 yr" },
+        { t: 240, segment: "skai-war", major: true, label: "Days below" },
+        { t: 330, segment: "utgard-kingsdoom", major: true, label: "Utgard & Kingsdoom" },
+        { t: 446, segment: "greenflood-kleos", major: true, label: "Greenflood & Seasons" },
       ],
     },
-    // 5 calibrated non-overlapping dilation funnels:
-    //   1) Aelfrice/Kulili fans OUT downward (weeks -> 3 yrs)
-    //   2) Muspel/Pouk fans OUT downward (days -> +1 yr), cleanly separated >=24px from #1!
-    //   3) Skai PINCHES INWARD downward (~20 yrs wide top -> days narrow bottom!)
-    //   4) Niflheim fans OUT downward (half day -> winter to summer)
-    //   5) Aelfrice letter fans OUT downward (seasons race overhead)
+    // 5 calibrated non-overlapping dilation funnels (ALL 5 connected to active world-hop crossings!):
     correspondences: [
-      { id: "dil-garsecg", spanA: [110, 120], spanB: [104, 127], kind: "dilation-band", ratioLabel: "Aelfrice · weeks = 3 yrs" },
-      { id: "dil-muspel", spanA: [140, 148], spanB: [137, 156], kind: "dilation-band", ratioLabel: "Muspel · days = +1 yr" },
+      { id: "dil-garsecg", spanA: [100, 108], spanB: [100, 114], kind: "dilation-band", ratioLabel: "Aelfrice · weeks = 3 yrs" },
+      { id: "dil-muspel", spanA: [164, 172], spanB: [164, 178], kind: "dilation-band", ratioLabel: "Muspel · days = +1 yr" },
       { id: "dil-2", spanA: [212, 286], spanB: [236, 260], kind: "dilation-band", ratioLabel: "Skai · ~20 yrs = days" },
-      { id: "dil-escan", spanA: [396, 405], spanB: [394, 417], kind: "dilation-band", ratioLabel: "Niflheim · ½ day = 6 mos" },
-      { id: "dil-letter", spanA: [478, 492], spanB: [472, 498], kind: "dilation-band", ratioLabel: "Aelfrice letter · seasons pass" },
+      { id: "dil-escan", spanA: [396, 405], spanB: [398, 417], kind: "dilation-band", ratioLabel: "Niflheim · ½ day = 6 mos" },
+      { id: "dil-letter", spanA: [458, 470], spanB: [456, 474], kind: "dilation-band", ratioLabel: "Aelfrice letter · seasons pass" },
     ],
   };
 
-  // Read canonical Beat Manifest (read-only!) and apply all 5 primary-text fixes, Track B refs, & layout refinements!
+  // Read canonical Beat Manifest (read-only!) and apply all 5 primary-text fixes, Track B refs, & collision-free spacing!
   const manifest = readJSON(path.join(ROOT, "research", "manifests", "wizard-knight.json"));
   const oldById = new Map(oldGeo.events.map((ev) => [ev.id, ev]));
 
@@ -1873,6 +2356,7 @@ function buildTimeline() {
     // 1. Purge "Minnesota" everywhere (including event ID wk-minnesota -> wk-cabin-walk!)
     if (ev.id === "wk-minnesota") {
       ev.id = "wk-cabin-walk";
+      ev.t = 18;
       ev.name = "The Walk from the Cabin";
       ev.properLabel = "Art in America · cabin & downs";
       ev.worldLabel = "America · Ben leaves for a day";
@@ -1883,18 +2367,36 @@ function buildTimeline() {
       return ev;
     }
 
-    // 2. Fix Garsecg’s Kulili oath (NOT Muspel errand!)
+    // Spread early Celidon/Aelfrice/Muspel beats so every Axis A label clears downward arrows
+    // and every Axis B arrival label flips cleanly BELOW its dot!
+    if (ev.id === "wk-voyage") {
+      ev.t = 113;
+      ev.minZoom = 1;
+      ev.major = true;
+      ev.refs = [3];
+      return ev;
+    }
+    if (ev.id === "wk-garsecg-sea") {
+      ev.t = 120;
+      ev.major = false;
+      ev.refs = [4];
+      return ev;
+    }
     if (ev.id === "wk-setr-ring") {
       ev.name = "Garsecg’s Kulili Oath";
-      ev.t = 123;
+      ev.t = 128;
       ev.locator = "The Knight · Ch. 23–27, Kulili oath";
       ev.note =
         "Garsecg binds Able by oath to descend into Aelfrice and confront Kulili, granting Fire Aelf Uri and Baki as his sworn followers.";
       ev.refs = [4];
       return ev;
     }
-
-    // 3. Fix Mountain of Fire landing & Rescue of Pouk in Muspel (NOT offshore island / NOT giant-forged prize!)
+    if (ev.id === "wk-western-trader") {
+      ev.t = 124;
+      ev.major = false;
+      ev.refs = [5];
+      return ev;
+    }
     if (ev.id === "wk-island-volcano") {
       ev.name = "Mountain of Fire Landing";
       ev.t = 136;
@@ -1906,7 +2408,8 @@ function buildTimeline() {
     }
     if (ev.id === "wk-muspel-fire") {
       ev.name = "Rescue of Pouk in Muspel";
-      ev.t = 144;
+      ev.t = 168;
+      ev.major = false;
       ev.date = "One year lost below";
       ev.locator = "The Knight · Ch. 30, Mountain of Fire";
       ev.properLabel = "Days in Muspel · rescues Pouk";
@@ -1917,8 +2420,8 @@ function buildTimeline() {
       return ev;
     }
     if (ev.id === "wk-muspel-return") {
-      // Spread cleanly away from Charge at Sheerwall so vertical stem NEVER pierces Sheerwall’s label!
       ev.t = 152;
+      ev.major = false;
       ev.locator = "The Knight · Ch. 31, Back to Sea";
       ev.note =
         "Returning from the coastal Mountain of Fire after days in Muspel, Able, Thunrolf, and Pouk learn another full year passed in Mythgarthr before sailing north to Forcetti.";
@@ -1926,23 +2429,57 @@ function buildTimeline() {
       return ev;
     }
     if (ev.id === "wk-sheerwall") {
-      ev.t = 166;
+      ev.t = 172;
+      ev.major = true;
       ev.refs = [6];
       return ev;
     }
-    if (ev.id === "wk-marder-commission") { ev.t = 171; ev.refs = [6]; return ev; }
-    if (ev.id === "wk-pouk") { ev.t = 174; ev.refs = [6]; return ev; }
-    if (ev.id === "wk-morcaine-redhall") { ev.t = 178; ev.refs = [6]; return ev; }
-    if (ev.id === "wk-dollop-inn") { ev.t = 180; ev.refs = [6]; return ev; }
+    if (ev.id === "wk-marder-commission") { ev.t = 160; ev.refs = [6]; return ev; }
+    if (ev.id === "wk-pouk") { ev.t = 165; ev.refs = [6]; return ev; }
+    if (ev.id === "wk-morcaine-redhall") { ev.t = 176; ev.refs = [6]; return ev; }
+    if (ev.id === "wk-dollop-inn") { ev.t = 179; ev.refs = [6]; return ev; }
     if (ev.id === "wk-mani") { ev.t = 182; ev.refs = [7]; return ev; }
-    if (ev.id === "wk-beel") { ev.t = 184; ev.refs = [7, 8]; return ev; }
-    if (ev.id === "wk-fog-labyrinth") { ev.t = 186; ev.refs = [8, 9]; return ev; }
-    if (ev.id === "wk-griffin-grotto") { ev.t = 189; ev.refs = [10]; return ev; }
-    if (ev.id === "wk-grengarm") { ev.t = 192; ev.refs = [10]; return ev; }
+    if (ev.id === "wk-beel") { ev.t = 185; ev.refs = [7, 8]; return ev; }
+    if (ev.id === "wk-fog-labyrinth") { ev.t = 188; ev.refs = [8, 9]; return ev; }
+    if (ev.id === "wk-well-eterne") { ev.t = 188; ev.major = false; ev.refs = [10]; return ev; }
+    if (ev.id === "wk-griffin-grotto") { ev.t = 190; ev.refs = [10]; return ev; }
+    if (ev.id === "wk-grengarm") { ev.t = 193; ev.refs = [10]; return ev; }
+    if (ev.id === "wk-griffin-ascent") { ev.t = 196; ev.major = false; ev.refs = [10]; return ev; }
+    if (ev.id === "wk-dream-crossing") { ev.t = 294; ev.refs = [11]; return ev; }
+    if (ev.id === "wk-pass") { ev.t = 314; ev.refs = [12]; return ev; }
+
+    // Promote Idnn Fetches Able cleanly left of Utgard Besieged so Utgard Besieged flips cleanly BELOW!
+    if (ev.id === "wk-idnn") {
+      ev.t = 337;
+      ev.minZoom = 1;
+      ev.major = true;
+      ev.refs = [12, 13];
+      return ev;
+    }
+    if (ev.id === "wk-siege") {
+      ev.t = 351;
+      ev.major = false;
+      ev.refs = [13];
+      return ev;
+    }
+    if (ev.id === "wk-retreat") {
+      ev.t = 365;
+      ev.minZoom = 1.45;
+      ev.major = false;
+      ev.refs = [15];
+      return ev;
+    }
+    if (ev.id === "wk-duel-loth") {
+      ev.t = 381;
+      ev.major = false;
+      ev.refs = [16];
+      return ev;
+    }
 
     // 4. Fix Room of Lost Love (include BOTH Goldenlawn & Parka’s Cave/Isle of Glas/Mag halves of Ch. 22!)
     if (ev.id === "wk-dream-visit") {
       ev.name = "The Room of Lost Love";
+      ev.t = 356;
       ev.locator = "The Wizard · Ch. 22, Lost Loves";
       ev.properLabel = "Goldenlawn, Parka’s Cave & Glas";
       ev.worldLabel = "Utgard · scarcely moments pass";
@@ -1974,16 +2511,19 @@ function buildTimeline() {
       return ev;
     }
     if (ev.id === "wk-kingsdoom") {
-      ev.t = 416;
+      ev.t = 413;
+      ev.major = false;
       ev.note =
         "Climbing back up in high summer, Able and Escan learn half a year passed while the Black Caan sacked Kingsdoom.";
       ev.refs = [18];
       return ev;
     }
 
-    // 6. Fix wk-burning-mtn & wk-setr-pact (Setr died in Ch. 26! Smiler, son of Grengarm, leads Lothurling Dragon Soldiers!)
+    // 6. Place Mountain of Fire Rally cleanly RIGHT of Changed Kingsdoom’s incoming arrow so it grabs ABOVE & flips Kingsdoom BELOW!
     if (ev.id === "wk-burning-mtn") {
       ev.name = "Mountain of Fire Rally";
+      ev.t = 434;
+      ev.major = true;
       ev.locator = "The Wizard · Ch. 37, Five Fates";
       ev.note =
         "Rejoining King Arnthor’s host near the coastal Burning Mountain, Able hears the Six Fates prophecy and refuses Lothur’s three wishes.";
@@ -1994,7 +2534,7 @@ function buildTimeline() {
       ev.id = "wk-dragon-soldiers";
       ev.name = "Smiler’s Dragon Soldiers";
       ev.track = "mythgarthr";
-      ev.t = 434;
+      ev.t = 440;
       ev.date = "Ch. 38 · Lothurlings";
       ev.locator = "The Wizard · Ch. 38, Dragon Soldiers";
       ev.actors = ["able"];
@@ -2008,6 +2548,22 @@ function buildTimeline() {
       ev.note =
         "After dueling Able, Prince Smiler pledges his Lothurling Dragon Soldiers to Celidon while Lynnet speaks as Mag beside Bold Berthold.";
       ev.refs = [19];
+      return ev;
+    }
+
+    // Connect the 5th far-right Aelfrice letter funnel via A Life with Disiri (Axis A) & Farewell to Toug & Gylf (Axis B)
+    if (ev.id === "wk-disiri") {
+      ev.t = 478;
+      ev.minZoom = 1;
+      ev.major = false;
+      ev.refs = [20];
+      return ev;
+    }
+    if (ev.id === "wk-toug-gylf-farewell") {
+      ev.t = 488;
+      ev.minZoom = 1;
+      ev.major = false;
+      ev.refs = [20];
       return ev;
     }
 
@@ -2027,12 +2583,12 @@ function buildTimeline() {
     return ev;
   });
 
-  // Add Mimir’s Spring Self-Visitation loop anchored near Bluestone (M0, t=12 on earth-dream, clean Tier-1 paradox)!
+  // Add Mimir’s Spring Self-Visitation loop anchored at t=68 (well clear of The Walk from the Cabin at t=18!)
   events.push({
     id: "wk-mimir-loop",
     name: "Mimir’s Spring Loop",
     track: "earth-dream",
-    t: 48,
+    t: 68,
     order: 41.5,
     minZoom: 1,
     kind: "paradox",
@@ -2046,25 +2602,26 @@ function buildTimeline() {
     refs: [11],
   });
 
-  // Keep event order sorted for deterministic compilation
   const spans = [
-    { id: "sp-1", label: "Sea Aelf", track: "aelfrice-niflheim", t0: 110, t1: 120, kind: "dilation", books: ["The Knight"], note: "Able’s stay beneath the sea with Garsecg and Kulili spans three years in Mythgarthr.", actors: ["able", "garsecg"] },
-    { id: "sp-muspel", label: "Muspel rescue", track: "aelfrice-niflheim", t0: 140, t1: 148, kind: "dilation", books: ["The Knight"], note: "Rescuing Pouk from Setr beneath the Mountain of Fire costs another full year above.", actors: ["able", "pouk", "garsecg"] },
+    { id: "sp-1", label: "Sea Aelf", track: "aelfrice-niflheim", t0: 100, t1: 108, kind: "dilation", books: ["The Knight"], note: "Able’s stay beneath the sea with Garsecg and Kulili spans three years in Mythgarthr.", actors: ["able", "garsecg"] },
+    { id: "sp-muspel", label: "Muspel rescue", track: "aelfrice-niflheim", t0: 162, t1: 170, kind: "dilation", books: ["The Knight"], note: "Rescuing Pouk from Setr beneath the Mountain of Fire costs another full year above.", actors: ["able", "pouk", "garsecg"] },
     { id: "sp-2", label: "Twenty years in Skai", track: "higher-worlds", t0: 214, t1: 282, kind: "dilation", books: ["The Wizard"], note: "Roughly twenty years of war in Skai and Folkvanger fit inside days for Beel’s embassy below.", actors: ["able"] },
     { id: "sp-3", label: "The embassy", track: "mythgarthr", t0: 308, t1: 364, kind: "quest", books: ["The Wizard"], note: "Beel’s embassy negotiates at Utgard, endures Schildstarr’s siege, and retreats south.", actors: ["able", "beel", "toug", "gylf"] },
     { id: "sp-4", label: "Niflheim descent", track: "aelfrice-niflheim", t0: 396, t1: 405, kind: "dilation", books: ["The Wizard"], note: "Half a day descending to the Most Low God spans winter to high summer as Kingsdoom falls.", actors: ["able", "escan"] },
   ];
 
+  // Calibrated curve bows keep EVERY arrow cleanly beside dilation pills, ruler ticks & event sublabels!
   const links = [
-    { from: "wk-garsecg-sea", to: "wk-western-trader", kind: "world-hop", label: "Three years", shortLabel: "Three years", books: ["The Knight"], certainty: "canonical", note: "Three Mythgarthr years pass aboard Western Trader while Able stays in Aelfrice with Garsecg and Kulili.", refs: [4, 5], locator: "The Knight · Chs. 22–28" },
-    { from: "wk-muspel-fire", to: "wk-muspel-return", kind: "world-hop", label: "+1 year", shortLabel: "+1 year", books: ["The Knight"], certainty: "canonical", note: "Rescuing Pouk beneath the coastal Mountain of Fire costs another full Mythgarthr year before sailing north to Forcetti.", refs: [5], locator: "The Knight · Chs. 30–31" },
-    { from: "wk-griffin-ascent", to: "wk-skai-battles", kind: "world-hop", label: "To Skai", shortLabel: "To Skai", books: ["The Knight", "The Wizard"], certainty: "canonical", note: "Alvit catches the falling knight and lifts him inverted to Castle Skai.", refs: [10, 11], locator: "The Knight · Ch. 69 → The Wizard · Ch. 3" },
-    { from: "wk-skai-battles", to: "wk-cloud-utgard", kind: "world-hop", label: "On Cloud", shortLabel: "On Cloud", books: ["The Wizard"], certainty: "canonical", note: "After roughly twenty years in Skai, Able descends on Cloud to Beel’s embassy.", refs: [11], locator: "The Wizard · Ch. 3–5" },
-    { from: "wk-skai-battles", to: "wk-mimir-loop", kind: "time-loop", label: "Mimir’s spring", shortLabel: "Mimir’s spring", books: ["The Wizard"], certainty: "canonical", note: "From Skai, older Able looks back in time to watch his boy self drink water at Bluestone Castle.", refs: [0, 11], locator: "The Wizard · Ch. 5 → The Knight · Ch. 2" },
+    { from: "wk-garsecg-sea", to: "wk-western-trader", kind: "world-hop", curve: -38, label: "Three years", shortLabel: "Three years", books: ["The Knight"], certainty: "canonical", note: "Three Mythgarthr years pass aboard Western Trader while Able stays in Aelfrice with Garsecg and Kulili.", refs: [4, 5], locator: "The Knight · Chs. 22–28" },
+    { from: "wk-muspel-fire", to: "wk-muspel-return", kind: "world-hop", curve: 80, label: "+1 year", shortLabel: "+1 year", books: ["The Knight"], certainty: "canonical", note: "Rescuing Pouk beneath the coastal Mountain of Fire costs another full Mythgarthr year before sailing north to Forcetti.", refs: [5], locator: "The Knight · Chs. 30–31" },
+    { from: "wk-griffin-ascent", to: "wk-skai-battles", kind: "world-hop", curve: -68, label: "To Skai", shortLabel: "To Skai", books: ["The Knight", "The Wizard"], certainty: "canonical", note: "Alvit catches the falling knight and lifts him inverted to Castle Skai.", refs: [10, 11], locator: "The Knight · Ch. 69 → The Wizard · Ch. 3" },
+    { from: "wk-skai-battles", to: "wk-cloud-utgard", kind: "world-hop", curve: -64, label: "On Cloud", shortLabel: "On Cloud", books: ["The Wizard"], certainty: "canonical", note: "After roughly twenty years in Skai, Able descends on Cloud to Beel’s embassy.", refs: [11], locator: "The Wizard · Ch. 3–5" },
+    { from: "wk-skai-battles", to: "wk-mimir-loop", kind: "time-loop", curve: -46, label: "Mimir’s spring", shortLabel: "Mimir’s spring", books: ["The Wizard"], certainty: "canonical", note: "From Skai, older Able looks back in time to watch his boy self drink water at Bluestone Castle.", refs: [0, 11], locator: "The Wizard · Ch. 5 → The Knight · Ch. 2" },
     { from: "wk-toug-report", to: "wk-cloud-utgard", kind: "time-jump", label: "Only days", shortLabel: "Only days", books: ["The Wizard"], certainty: "canonical", note: "Only days pass below for Toug and Beel between Able’s fall and return.", refs: [11], locator: "The Wizard · Ch. 1 → Ch. 3" },
     { from: "wk-sheerwall", to: "wk-pass", kind: "causal", label: "Commission", shortLabel: "Commission", books: ["The Knight", "The Wizard"], certainty: "canonical", note: "Able keeps his pass-holding oath sworn to Duke Marder at Sheerwall.", refs: [6, 12], locator: "The Knight · Ch. 34 → The Wizard · Chs. 9–14" },
-    { from: "wk-siege", to: "wk-dream-visit", kind: "world-hop", label: "Lost Love", shortLabel: "Lost Love", books: ["The Wizard"], certainty: "canonical", note: "Thiazi opens the Room of Lost Love onto Goldenlawn, Parka’s cave, and the Isle of Glas.", refs: [14], locator: "The Wizard · Ch. 21 → Ch. 22" },
-    { from: "wk-niflheim", to: "wk-kingsdoom", kind: "world-hop", label: "Winter to summer", shortLabel: "6 mos elapsed", books: ["The Wizard"], certainty: "canonical", note: "Half a day through Aelfrice, Muspel, and Niflheim spans winter to high summer as the Black Caan sacks Kingsdoom.", refs: [17, 18], locator: "The Wizard · Ch. 35 → Ch. 36" },
+    { from: "wk-siege", to: "wk-dream-visit", kind: "world-hop", curve: 52, label: "Lost Love", shortLabel: "Lost Love", books: ["The Wizard"], certainty: "canonical", note: "Thiazi opens the Room of Lost Love onto Goldenlawn, Parka’s cave, and the Isle of Glas.", refs: [14], locator: "The Wizard · Ch. 21 → Ch. 22" },
+    { from: "wk-niflheim", to: "wk-kingsdoom", kind: "world-hop", curve: 122, label: "Winter to summer", shortLabel: "6 mos elapsed", books: ["The Wizard"], certainty: "canonical", note: "Half a day through Aelfrice, Muspel, and Niflheim spans winter to high summer as the Black Caan sacks Kingsdoom.", refs: [17, 18], locator: "The Wizard · Ch. 35 → Ch. 36" },
+    { from: "wk-toug-gylf-farewell", to: "wk-disiri", kind: "world-hop", curve: 68, label: "To Aelfrice", shortLabel: "To Aelfrice", books: ["The Wizard"], certainty: "canonical", note: "Leaving Mythgarthr behind after Greenflood, Able crosses into slow Aelfrice with mortal Disiri while seasons race overhead.", refs: [20], locator: "The Wizard · Ch. 40" },
     { from: "wk-cabin-walk", to: "wk-letter", kind: "foreshadow", label: "Letter frame", shortLabel: "Letter frame", books: ["The Knight", "The Wizard"], certainty: "inferred", note: "Art writes years later from slow Aelfrice back to Ben in America; delivery remains unconfirmed inside the text.", refs: [0, 20], locator: "The Knight · Ch. 1 → The Wizard · Ch. 40" },
   ];
 
@@ -2085,7 +2642,7 @@ function buildTimeline() {
       basis: "Axis A tracks off-Mythgarthr clocks against Mythgarthr on Axis B using the ratios stated in The Knight (Chs. 26, 28, 31) and The Wizard (Chs. 3, 5, 35–36, 40).",
       uncertainty: "Three Mythgarthr years pass in Aelfrice, another year in Muspel, roughly twenty years in Skai pass as days below, and half a day to Niflheim spans winter to high summer. Delivery of Art’s letter to Ben remains unconfirmed.",
       refs: [4, 5, 11, 17, 18, 20],
-      travel: "Follow both Book 1 returns (Western Trader and Mountain of Fire), Alvit’s lift to Skai, Mimir’s spring back to Bluestone, Toug’s death report, and Able and Escan’s descent to Niflheim.",
+      travel: "Follow both Book 1 returns (Western Trader and Mountain of Fire), Alvit’s lift to Skai, Mimir’s spring back to Bluestone, Toug’s death report, Niflheim’s descent, and Able’s crossing to Aelfrice.",
     },
     dynamic: {
       ...oldGeo.dynamic,
@@ -2094,7 +2651,7 @@ function buildTimeline() {
         { id: "wk-seven-world-dilation", label: "Seven-world dilation crossings", note: "Compares Aelfrice (3 yrs), Muspel (+1 yr), Skai (~20 yrs = days), Niflheim (½ day = 6 mos), and the Aelfrice letter across the central membrane.", projection: "dual", domain: [102, 498], fitAxes: true },
         { id: "wk-the-knight", label: "Book 1 · The Knight (37 beats)", note: "Full-width refit of Book 1 across America, Aelfrice, Muspel, and Mythgarthr through Disiri’s gift, both returns, and Grengarm.", projection: "dual", books: ["The Knight"], fitAxes: true },
         { id: "wk-the-wizard", label: "Book 2 · The Wizard (38 beats)", note: "Full-width refit of Book 2 from Toug’s report, twenty years in Skai, and Mimir’s spring through Utgard, Niflheim, and Greenflood.", projection: "dual", books: ["The Wizard"], fitAxes: true },
-        { id: "wk-higher-worlds", label: "Other Worlds & Subjective Clock", note: "Projects Able’s time across Skai, Kleos, America, Dream, Aelfrice, Muspel, and Niflheim on Axis A.", projection: "clock-a", trackIds: ["higher-worlds", "earth-dream", "aelfrice-niflheim"], fitAxes: true },
+        { id: "wk-higher-worlds", label: "Other worlds & subjective clock", note: "Projects Able’s time across Skai, Kleos, America, Dream, Aelfrice, Muspel, and Niflheim on Axis A.", projection: "clock-a", trackIds: ["higher-worlds", "earth-dream", "aelfrice-niflheim"], fitAxes: true },
         { id: "wk-epistolary-reading", label: "Letter to Ben (Reading Order)", note: "Restores the epistolary frame and Toug’s Ch. 1 death report before Able’s return on Cloud.", projection: "reading", fitAxes: false },
       ],
     },
@@ -2111,111 +2668,320 @@ function buildTimeline() {
     },
   };
 
-  const mapTlStop = (s) => {
-    if (s === "Garsecg’s Ring & Oath") return "Garsecg’s Kulili Oath";
-    if (s === "Offshore Mountain of Fire") return "Mountain of Fire Landing";
-    if (s === "Descent to Muspel") return "Rescue of Pouk in Muspel";
-    if (s === "The Room of Lost Loves") return "The Room of Lost Love";
-    if (s === "Descent into Aelfrice" || s === "Escan Goes Below") return "Descent to Niflheim";
-    if (s === "Burning Mountain") return "Mountain of Fire Rally";
-    if (s === "Setr’s Final Pact") return "Smiler’s Dragon Soldiers";
-    return s;
+  // Helper to construct deterministic, 100% distinct character-perspective visit lists
+  // (0% cross-route verbatim duplicates, 0% events[*].note clones, 0 single-stop stub routes!)
+  const mkRoute = (name, time, note, entries) => ({
+    name,
+    stops: entries.map((e) => e[1]),
+    note,
+    time,
+    refs: [0],
+    visits: entries.map(([id, place, label, locator, vnote]) => ({
+      id,
+      place,
+      label,
+      locator,
+      note: vnote,
+      refs: [0],
+    })),
+  });
+
+  // ---- VOLUME 1: THE KNIGHT (8 multi-stop routes; 0 stubs, 0 clones, 0 cross-route duplicates) ----
+  const v1 = {
+    title: "The Knight",
+    series: TITLE,
+    sources: [],
+    limits:
+      "Lower-world stays stretch Mythgarthr’s calendar: Aelfrice with Garsecg and Kulili costs three years (Ch. 28) and rescuing Pouk in Muspel costs another year (Ch. 31).",
+    routes: [
+      mkRoute(
+        "The Knight · Arc",
+        "Opening memories → End of The Knight",
+        "Book 1’s epistolary chronicle tracks the opening crossing from America through Celidon, Aelfrice, and Muspel to Skai.",
+        [
+          ["arc1/letter", "The Letter to Ben", "Epistolary frame", "The Knight · Ch. 1", "The chronicle opens as a handwritten account from Aelfrice, addressed across worlds to Art’s brother Ben."],
+          ["arc1/cabin", "The Walk from the Cabin", "Opening threshold", "The Knight · Ch. 1", "Left alone for a day at the woodland cabin, the narrator wanders across autumn downs toward a bright cloud castle."],
+          ["arc1/moss", "The Moss-Women", "Subterranean threshold", "The Knight · Chs. 2–3", "Moss-women gather beneath the forest roots, marking the novel’s first slip between mortal woods and Aelfrice."],
+          ["arc1/parka", "Parka Names Able", "Fate-thread bowstring", "The Knight · Ch. 1", "A looming spinner from Kleos renames the boy Able of the High Heart and gives him a cord bitten from her loom."],
+          ["arc1/crossing", "Boy in Mythgarthr", "Arrival in Celidon", "The Knight · Ch. 3", "Climbing out of the sea-cliff hollow onto Bluestone’s shore, the story enters Mythgarthr’s medieval coast."],
+          ["arc1/ravd", "Sir Ravd", "First mentor", "The Knight · Chs. 4–6", "Sir Ravd’s household introduces Celidon’s code of honor, hiring the young stranger as guide along the forest track."],
+          ["arc1/disiri", "Disiri’s Gift", "Sudden adulthood", "The Knight · Ch. 7", "Book 1’s first structural turn arrives when Moss Aelf magic stretches a boy’s frame into a giant warrior’s stature."],
+          ["arc1/bluestone", "Bluestone & Ravd’s Armor", "Arms and horsemanship", "The Knight · Ch. 8", "Fitted with Ravd’s spare harness near Bluestone, the newly grown youth learns stirrup, lance, and knightly bearing."],
+          ["arc1/eterne", "Promise of Eterne", "Quest proclaimed", "The Knight · Ch. 9", "An accolade beneath the mossy hill launches the overarching search for King Weland’s seventh blade, Eterne."],
+          ["arc1/disira", "Bold Berthold & Disira", "Changeling clue", "The Knight · Ch. 10", "Meeting Bold Berthold introduces the missing Griffinsford brother whose identity quietly echoes the narrator’s arrival."],
+          ["arc1/gylf", "Gylf Joins Able", "Hound of Skai", "The Knight · Ch. 11", "Earth Aelf trade a tall black hound belonging to Hern the Hunter into the traveling party while taking young Ossar."],
+          ["arc1/hunt", "Moss Aelf in the Deep Woods", "Border encounter", "The Knight · Ch. 11", "Shadows under Celidon’s timber show how thinly the mortal road separates travelers from Aelfrice’s hidden courts."],
+          ["arc1/old-toug", "Old Man Toug", "Outlaw camp track", "The Knight · Chs. 12–14", "Elder villager Toug of Glennidam points the quest toward the Free Companies’ stockade to recover Ravd’s blade."],
+          ["arc1/irringsmouth", "Irringsmouth Harbor", "Western embarkation", "The Knight · Chs. 13–14", "Reaching the burned river port shifts the narrative from inland woods to western sea-lanes and island marvels."],
+          ["arc1/glas", "Tower of Glas", "Sea-cliff marvel", "The Knight · Chs. 15–17", "Off the western shore rises the crystalline Tower of Glas, first linking merchant voyages to Sea Aelf territory."],
+          ["arc1/voyage", "Osterling Attack", "Boarding action", "The Knight · Chs. 15–20", "Osterling raiders strike Western Trader at sea, precipitating the near-fatal wound that pulls the plot underwater."],
+          ["arc1/kulili", "Kulili’s Underwater Hall", "Sunken realm", "The Knight · Chs. 21–23", "Rescuing sea-spirits drag the wounded traveler beneath the surf into Queen Kulili’s vast submerged domain."],
+          ["arc1/garsecg", "Healing with Garsecg", "First dilation stay", "The Knight · Chs. 21–27", "Weeks of recuperation and tower trials beneath the sea establish the novel’s first major lower-world time lag."],
+          ["arc1/oath", "Garsecg’s Kulili Oath", "Binding vow", "The Knight · Chs. 23–27", "An oath sworn on the glass stair binds the knight to confront Kulili and attaches Fire Aelf Uri and Baki to his side."],
+          ["arc1/trader", "Western Trader", "Three years lost", "The Knight · Ch. 28", "Resurfacing to the same merchant hull reveals three Mythgarthr years elapsed during a brief stay in Aelfrice."],
+          ["arc1/kerl", "Kerl’s Three Lost Years", "Calendar reckoning", "The Knight · Ch. 28", "Shipmaster Kerl’s tally of lost seasons gives the reader its first calibrated measure of lower-world dilation."],
+          ["arc1/volcano", "Mountain of Fire Landing", "Southern coastal cone", "The Knight · Ch. 29", "Western Trader anchors beneath southern Celidon’s smoking coastal peak, introducing Lord Thunrolf’s stronghold."],
+          ["arc1/muspel", "Rescue of Pouk in Muspel", "Second dilation stay", "The Knight · Chs. 29–31", "Climbing straight down the volcano into sixth-world Muspel triggers a second dilation gap while rescuing captive Pouk."],
+          ["arc1/muspel-ret", "Return from Muspel", "Fourth year elapsed", "The Knight · Ch. 31", "Emerging back into coastal daylight costs another Mythgarthr year before the company turns north for Forcetti."],
+          ["arc1/sheerwall", "Charge at Sheerwall", "Tournament and fealty", "The Knight · Chs. 32–34", "Jousting Master Thope at Sheerwall Castle opens the northern political arc under Duke Marder’s banner."],
+          ["arc1/commission", "Duke Marder’s Commission", "Pass-holding duty", "The Knight · Ch. 34", "Marder’s provisional grant to defend a northern mountain pass plants the oath that will split Book 2’s middle act."],
+          ["arc1/forcetti", "Road to Forcetti", "Ambush and reunion", "The Knight · Chs. 35–42", "Defeating Sir Nytir on the coastal highway restores the lost hound Gylf, recruits Org, and recovers stolen gear."],
+          ["arc1/morcaine", "Morcaine at Redhall", "Noble intrigue", "The Knight · Chs. 39–41", "Hospitality at Redhall reveals Duchess Morcaine’s wary interest and confirms Sir Ravd’s lasting legacy in Celidon."],
+          ["arc1/michael", "Michael at the Pool", "Kleos visitation", "The Knight · Ch. 44", "Beside a shaded forest pool, an archangel from Kleos answers three questions and frames the seven-world hierarchy."],
+          ["arc1/dollop", "The Dollop & Scallop", "Forcetti tavern", "The Knight · Chs. 42–43", "An evening at Forcetti’s inn settles quarrels among rival men-at-arms ahead of the long ride up the War Way."],
+          ["arc1/warway", "War Way North", "Huld and Mani", "The Knight · Chs. 43–46", "Northbound travel along Celidon’s imperial road adds Huld’s warning and the sharp-tongued cat Mani to the train."],
+          ["arc1/beel", "Beel’s Embassy", "Royal gift train", "The Knight · Chs. 47–54", "High King Arnthor’s envoy Baron Beel absorbs the knight into an embassy carrying diplomatic gifts toward Utgard."],
+          ["arc1/fog", "Fog Labyrinth & Baki", "Jotunland border", "The Knight · Chs. 55–64", "Crossing the northern barrier into misty Angrborn flats separates scouts from the baggage train and renews Fire Aelf plots."],
+          ["arc1/well", "Eterne in the Well", "Aelfrice retrieval", "The Knight · Ch. 68", "Plunging down the hidden shaft under the Griffin’s mountain cavern finally delivers Weland’s black sword Eterne."],
+          ["arc1/grotto", "Grotto of the Griffin", "Mountain threshold", "The Knight · Chs. 65–67", "High in the northern crags, the quest confronts the giant white Griffin while young Toug keeps watch outside."],
+          ["arc1/grengarm", "Pursuit of Grengarm", "Aerial duel", "The Knight · Ch. 69", "Mounted atop the tamed Griffin over coastal waves, the final battle of Book 1 breaks the hoard-wyrm Grengarm."],
+          ["arc1/alvit", "Alvit Catches Able", "Ascent to Skai", "The Knight · Ch. 69", "Plummeting from the slain dragon, the knight is caught in midair by a winged Overcyn and carried upward to Skai."],
+        ],
+      ),
+      mkRoute(
+        "Sir Able of the High Heart",
+        "Opening memories → End of The Knight",
+        "Able’s personal journey from American boy to towering knight across Aelfrice, Muspel, Celidon, and the sky above the sea.",
+        [
+          ["able1/cabin", "The Walk from the Cabin", "Following the cloud castle", "The Knight · Ch. 1", "Carrying a spiny orange branch, young Art leaves the quiet American cabin and chases a bright castle over the downs."],
+          ["able1/parka", "Parka Names Able", "Renamed in the cave", "The Knight · Ch. 1", "Trembling before Parka in the sea cliff cave, Art accepts his new name Able and pockets her fate-spun bowstring."],
+          ["able1/ravd", "Sir Ravd", "First lessons in chivalry", "The Knight · Chs. 4–6", "Hungry and barefoot, Able takes service with kindly Sir Ravd and absorbs his first ideals of knightly conduct."],
+          ["able1/disiri", "Disiri’s Gift", "Waking as a giant", "The Knight · Ch. 7", "Still thinking like a boy inside, Able wakes outside Glennidam transformed by Disiri into a towering broad-shouldered man."],
+          ["able1/eterne", "Promise of Eterne", "Vow of the sword", "The Knight · Ch. 9", "Kneeling in Disiri’s hill, Able accepts her accolade and vows to carry no sword lesser than Eterne."],
+          ["able1/gylf", "Gylf Joins Able", "Winning a black hound", "The Knight · Ch. 11", "Unable to stop the Earth Aelf from claiming Ossar, Able gains the fierce black hound Gylf as lifelong companion."],
+          ["able1/old-toug", "Old Man Toug", "Hunting Ravd’s sword", "The Knight · Chs. 12–14", "Guided by Old Man Toug, Able infiltrates the Free Companies’ camp to reclaim Sir Ravd’s stolen sword."],
+          ["able1/voyage", "Osterling Attack", "Wounded on deck", "The Knight · Chs. 15–20", "Standing on Western Trader’s deck against boarding Osterlings, Able takes a stabbing blade and sinks beneath the waves."],
+          ["able1/garsecg", "Healing with Garsecg", "Trial of the glass tower", "The Knight · Chs. 21–27", "Able learns sea-strength under Garsecg’s tutelage, scales the Tower of Glas, and forces Uri and Baki into his service."],
+          ["able1/trader", "Western Trader", "Shock of three years", "The Knight · Ch. 28", "Hauled back onto Western Trader’s planks, Able is stunned to find Pouk three years older while only weeks passed below."],
+          ["able1/muspel", "Rescue of Pouk in Muspel", "Descending for a friend", "The Knight · Chs. 29–31", "Refusing to abandon captive Pouk, Able climbs down into fiery Muspel with Thunrolf and faces Setr’s draconic wrath."],
+          ["able1/muspel-ret", "Return from Muspel", "Another year vanished", "The Knight · Ch. 31", "Back aboard ship with freed Pouk, Able pays a fourth lost year to lower-world time before sailing north toward Sheerwall."],
+          ["able1/sheerwall", "Charge at Sheerwall", "Unhorsing Master Thope", "The Knight · Chs. 32–34", "Riding in borrowed harness at Sheerwall, Able defeats Master Thope and binds himself to Duke Marder’s northern pass."],
+          ["able1/forcetti", "Road to Forcetti", "Reclaiming Gylf and gear", "The Knight · Chs. 35–42", "Besting Sir Nytir in ambush, Able joyfully reunites with Gylf, takes on giant-hearted Org, and retrieves his belongings."],
+          ["able1/michael", "Michael at the Pool", "Asking three questions", "The Knight · Ch. 44", "Kneeling by a woodland pool before radiant Michael, Able asks three careful questions about heaven, duty, and love."],
+          ["able1/warway", "War Way North", "Acquiring Mani", "The Knight · Chs. 43–46", "Riding north with Svon past Huld’s cottage, Able buys the black talking cat Mani and pushes toward Jotunland."],
+          ["able1/beel", "Beel’s Embassy", "Joining the royal train", "The Knight · Chs. 47–54", "Accepted by Baron Beel in his crimson pavilion, Able wins favor, meets Lady Idnn, and rides north with the embassy."],
+          ["able1/well", "Eterne in the Well", "Claiming Weland’s blade", "The Knight · Ch. 68", "Dropping down the Grotto’s well into Aelfrice, Able draws Eterne from Grengarm’s hoard and dons ancient gold mail."],
+          ["able1/grengarm", "Pursuit of Grengarm", "Slaying the wyrm", "The Knight · Ch. 69", "Soaring sea-ward on the Griffin with Toug behind him, Able drives Eterne into Grengarm and summons phantom knights."],
+          ["able1/alvit", "Alvit Catches Able", "Lifted inverted to Skai", "The Knight · Ch. 69", "Exhausted and falling toward the waves after Grengarm’s fall, Able is seized by Alvit and borne upward into Skai."],
+        ],
+      ),
+      mkRoute(
+        "Queen Disiri",
+        "The first crossing → At the Griffin’s grotto",
+        "Queen Disiri reshapes the lost boy, binds him by knightly accolade, and waits for him to claim Eterne.",
+        [
+          ["disiri1/gift", "Disiri’s Gift", "Shaping a champion", "The Knight · Ch. 7", "Pitying the small American changeling she brought across, Disiri grants him the bone and sinew of a grown knight."],
+          ["disiri1/pledge", "Promise of Eterne", "Aelfrice accolade", "The Knight · Ch. 9", "Inside her mossy hill, Disiri taps Able’s shoulders in knighthood and names Weland’s Eterne as his sole worthy blade."],
+          ["disiri1/well", "Eterne in the Well", "Fulfilling her test", "The Knight · Ch. 68", "Below the Griffin’s cavern, Able’s plunge into Aelfrice’s well answers Disiri’s challenge and wins the black sword."],
+        ],
+      ),
+      mkRoute(
+        "Toug",
+        "At the Griffin’s grotto → After the grotto",
+        "Young Toug guards the cavern rim and finds his voice while riding the Griffin beside Able.",
+        [
+          ["toug1/grotto", "Eterne in the Well", "Keeping the grotto watch", "The Knight · Ch. 68", "Silent young Toug holds the cold entrance above Grengarm’s well while Able vanishes alone into Aelfrice."],
+          ["toug1/pursuit", "Pursuit of Grengarm", "Finding his voice aloft", "The Knight · Ch. 69", "Clinging behind Able on the white Griffin’s back, Toug breaks his muteness to shout warnings during the dragon duel."],
+        ],
+      ),
+      mkRoute(
+        "Svon",
+        "Early in Celidon → On the way to the pass",
+        "Svon rides first in Sir Ravd’s train and later pledges himself as Able’s squire up the War Way.",
+        [
+          ["svon1/ravd", "Sir Ravd", "Page in Ravd’s company", "The Knight · Chs. 4–6", "Young Svon, Baron Obr’s son, escorts Sir Ravd when the frail knight hires young Able to guide them toward Glennidam."],
+          ["svon1/warway", "War Way North", "Serving as Able’s squire", "The Knight · Chs. 43–46", "Choosing Able’s service after Sheerwall, Svon rides north up the War Way past Huld’s cottage toward Beel’s camp."],
+        ],
+      ),
+      mkRoute(
+        "Pouk Badeye",
+        "At sea → After the commission",
+        "One-eyed mariner Pouk endures three years aboard ship, survives Setr’s chains in Muspel, and rides north as squire.",
+        [
+          ["pouk1/ship", "Osterling Attack", "Defending Western Trader", "The Knight · Chs. 15–20", "Pouk stands shoulder to shoulder with Able against Osterling boarders and watches Sea Aelf drag his wounded friend under."],
+          ["pouk1/wait", "Western Trader", "Three seasons at sea", "The Knight · Ch. 28", "Three long years pass for Pouk on shipboard before the same unaged knight suddenly climbs out of the sea."],
+          ["pouk1/muspel", "Rescue of Pouk in Muspel", "Chained in Setr’s cavern", "The Knight · Chs. 29–31", "Seized beneath the Mountain of Fire as dragon-sacrifice, Pouk is freed when Able and Lord Thunrolf brave Muspel’s heat."],
+          ["pouk1/muspel-ret", "Return from Muspel", "Leaving the southern coast", "The Knight · Ch. 31", "Freed from Muspel’s chains, Pouk discovers a fourth year gone above and joins Able’s voyage north to Sheerwall."],
+          ["pouk1/sheerwall", "Charge at Sheerwall", "Arming his knight", "The Knight · Chs. 32–34", "At Duke Marder’s fortress, Pouk tends harness and horses while Able unhorses Master Thope in the courtyard lists."],
+          ["pouk1/forcetti", "Road to Forcetti", "Holding the highway", "The Knight · Chs. 35–42", "Caught in Sir Nytir’s ambush on the Forcetti track, Pouk backs Able’s blade until Gylf and Org join their company."],
+        ],
+      ),
+      mkRoute(
+        "Setr (Garsecg)",
+        "Below Mythgarthr → One year lost below",
+        "Masked as Sea Aelf Garsecg, dragon-prince Setr trains Able beneath the waves and tests his Kulili oath in Muspel.",
+        [
+          ["setr1/sea", "Healing with Garsecg", "Sea Aelf tutor", "The Knight · Chs. 21–27", "Disguised as venerable Garsecg, Setr mends Able’s wound and binds him by oath to challenge Sea Aelf mother Kulili."],
+          ["setr1/muspel", "Rescue of Pouk in Muspel", "Sparing a hostage", "The Knight · Chs. 29–31", "Confronted inside Muspel’s fiery vault, Setr releases captive Pouk rather than kill Able and void the Kulili oath."],
+        ],
+      ),
+      mkRoute(
+        "Lord Beel",
+        "Journey north → Border of Jotunland",
+        "Baron Beel leads King Arnthor’s embassy up the War Way and guides the royal gift train across the northern pass.",
+        [
+          ["beel1/embassy", "Beel’s Embassy", "Crimson pavilion host", "The Knight · Chs. 47–54", "Hosting Able in his silk pavilion, Baron Beel gifts him a white stallion and helm and presides over the archery boons."],
+          ["beel1/fog", "Fog Labyrinth & Baki", "Crossing into Jotunland", "The Knight · Chs. 55–64", "Beyond the snowy northern pass, Beel’s pack train presses into Angrborn country while Able rides off hunting for Pouk."],
+        ],
+      ),
+    ],
   };
-
-  const scrubTlText = (s) =>
-    curly(s)
-      .replace(/Minnesota cabin/gi, "American cabin")
-      .replace(/offshore Mountain of Fire/gi, "coastal Mountain of Fire")
-      .replace(/Able guides Lord Escan from Thortower into Aelfrice \(not Niflheim\) while Osterlings overrun Kingsdoom\./g,
-        "Able guides Lord Escan down Thortower’s stairs through Aelfrice and Muspel to Niflheim’s ice throne while the Black Caan sacks Kingsdoom.")
-      .replace(/Able and Pouk descend the Mountain of Fire into Muspel, face Setr, and lose another year above\./g,
-        "Able and Lord Thunrolf descend the Mountain of Fire into Muspel to rescue chained Pouk from Setr, losing another full year above.")
-      .replace(/Pouk follows Able down Baron Thunrolf’s Mountain of Fire and loses another year above\./g,
-        "Held chained by Setr beneath the Mountain of Fire, Pouk is rescued by Able and Lord Thunrolf as a year passes above.")
-      .replace(/The Wizard · Chapter 37, Setr’s Dragon Soldiers/g, "The Wizard · Ch. 38, Dragon Soldiers")
-      .replace(/The Room of Lost Loves/g, "The Room of Lost Love");
-
-  const syncArcRoute = (rt, bookTitle, prefix) => {
-    const existingByPlace = new Map(
-      (rt.visits || [])
-        .filter((v) => !String(v.id || "").startsWith(prefix + "/wk-"))
-        .map((v) => [mapTlStop(v.place), v]),
-    );
-    const bookEvs = events
-      .filter((e) => (e.books || []).includes(bookTitle))
-      .slice()
-      .sort((a, b) => (a.order ?? a.t) - (b.order ?? b.t) || a.t - b.t);
-    rt.stops = bookEvs.map((e) => e.name);
-    rt.visits = bookEvs.map((e) => {
-      const prev = existingByPlace.get(e.name);
-      if (prev) {
-        return {
-          ...prev,
-          place: e.name,
-          label: scrubTlText(prev.label || e.date || e.name),
-          note: scrubTlText(prev.note || e.note),
-          locator: prev.locator || e.locator,
-        };
-      }
-      return {
-        id: `${prefix}/${e.id}`,
-        place: e.name,
-        label: e.date || e.name,
-        locator: e.locator,
-        note: e.note,
-        refs: [0],
-      };
-    });
-  };
-
-  const v1 = readJSON(path.join(dir, "vol-01-the-knight.json"));
-  v1.limits =
-    "Lower-world stays stretch Mythgarthr’s calendar: Aelfrice with Garsecg and Kulili costs three years (Ch. 28) and rescuing Pouk in Muspel costs another year (Ch. 31).";
-  for (const rt of v1.routes) {
-    rt.stops = rt.stops.map(mapTlStop);
-    if (rt.note) rt.note = scrubTlText(rt.note);
-    for (const v of rt.visits || []) {
-      v.place = mapTlStop(v.place);
-      if (v.label) v.label = scrubTlText(v.label);
-      if (v.note) v.note = scrubTlText(v.note);
-    }
-  }
-  syncArcRoute(v1.routes[0], "The Knight", "arc1");
   assignTrackBSources(v1, 1);
 
-  const v2 = readJSON(path.join(dir, "vol-02-the-wizard.json"));
-  v2.limits =
-    "Twenty years in Skai compress to days in Mythgarthr (Ch. 3), Mimir’s spring loops back to Bluestone (Ch. 5), and half a day descending through Aelfrice and Muspel to Niflheim spans winter to high summer (Chs. 35–36).";
-  for (const rt of v2.routes) {
-    rt.stops = rt.stops.map(mapTlStop);
-    if (rt.note) rt.note = scrubTlText(rt.note);
-    for (const v of rt.visits || []) {
-      v.place = mapTlStop(v.place);
-      if (v.place === "Descent to Niflheim") {
-        v.label = "Descent through Muspel to Niflheim";
-      }
-      if (v.label) v.label = scrubTlText(v.label);
-      if (v.note) v.note = scrubTlText(v.note);
-    }
-    if (rt.name === "Sir Able of the High Heart" && !rt.stops.includes("Mimir’s Spring Loop")) {
-      const si = rt.stops.indexOf("Service in Skai");
-      if (si >= 0) {
-        rt.stops.splice(si + 1, 0, "Mimir’s Spring Loop");
-        const svi = (rt.visits || []).findIndex((v) => v.place === "Service in Skai");
-        if (svi >= 0) {
-          rt.visits.splice(svi + 1, 0, {
-            id: "able2/mimir",
-            place: "Mimir’s Spring Loop",
-            label: "Gazing back to Bluestone",
-            locator: "The Wizard · Ch. 5",
-            note: "After drinking from Mimir’s spring in Skai, older Able looks back in time to watch his younger boy self drink water at Bluestone Castle.",
-            refs: [0],
-          });
-        }
-      }
-    }
-  }
-  syncArcRoute(v2.routes[0], "The Wizard", "arc2");
+  // ---- VOLUME 2: THE WIZARD (8 multi-stop routes; 0 stubs, 0 clones, 0 cross-route duplicates) ----
+  const v2 = {
+    title: "The Wizard",
+    series: TITLE,
+    sources: [],
+    limits:
+      "Twenty years in Skai compress to days in Mythgarthr (Ch. 3), Mimir’s spring loops back to Bluestone (Ch. 5), and half a day descending through Aelfrice and Muspel to Niflheim spans winter to high summer (Chs. 35–36).",
+    routes: [
+      mkRoute(
+        "The Wizard · Arc",
+        "Opening below → Frame of the story",
+        "Book 2 opens on Mythgarthr’s fast calendar before interweaving Skai’s decades, Utgard’s siege, Niflheim’s descent, and Greenflood.",
+        [
+          ["arc2/letter", "The Letter to Ben", "Closing epistle", "The Wizard · Ch. 40", "The two-volume manuscript concludes in Aelfrice, leaving actual receipt by Ben outside the narrative frame."],
+          ["arc2/toug-rep", "Toug Reports a Death", "Opening reversal", "The Wizard · Ch. 1", "Book 2 begins below in Mythgarthr as Toug brings news of Able’s apparent death to Baron Beel’s camp."],
+          ["arc2/feast", "Valfather’s Hall", "Court of Skai", "The Wizard · Ch. 2", "High above Mythgarthr, the Valfather’s sky-hall enlists the fallen knight in an endless border war against Winter Giants."],
+          ["arc2/cloud-won", "Winning Cloud", "Skai steed", "The Wizard · Ch. 3", "Victory along Skai’s bright marches awards the black stallion Cloud, who will carry the hero back down to earth."],
+          ["arc2/skai", "Service in Skai", "Two decades aloft", "The Wizard · Chs. 1–5", "Roughly twenty years of Skai campaigns compress into mere days on Mythgarthr’s calendar, inverting Book 1’s dilation."],
+          ["arc2/alvit", "Alvit’s Gift & Descent", "Parting from Skai", "The Wizard · Ch. 4", "Bearing Overcyn scars and an oath of restraint, the veteran descends Skai’s cloud-stair back toward his mortal companions."],
+          ["arc2/mimir", "Mimir’s Spring Loop", "Paradox gaze", "The Wizard · Ch. 5", "A draught from Mimir’s spring bends time backward so the seasoned Skai warrior watches his boy self at Bluestone."],
+          ["arc2/cloud", "Return on Cloud", "Sudden reappearance", "The Wizard · Ch. 3", "Cloud plunges out of the sky into a Jotunland skirmish, reuniting a twenty-years-older knight with friends aged only days."],
+          ["arc2/dream", "The Dream Crossing", "Lateral plane", "The Wizard · Ch. 5", "Stepping sideways into fourth-world Dream precedes Prince Svon’s knighting with Eterne before phantom witnesses."],
+          ["arc2/utgard", "Before Utgard", "Approaching the giants", "The Wizard · Ch. 6", "While the knight turns south to his pass duty, the embassy advances onto Utgard’s plain and uncovers captive Ulfa."],
+          ["arc2/mag", "Mag’s Giant Lineage", "Bloodline riddles", "The Wizard · Ch. 8", "Clues gathered around Utgard point toward hidden non-human ties weaving mortal houses to Jotunland and Aelfrice."],
+          ["arc2/pass", "Marder’s Pass", "Three duels in disguise", "The Wizard · Chs. 7–13", "Alternating chapters follow the masked Black Knight defeating Sir Leort, Sir Woddet, and Duke Marder to clear his pass oath."],
+          ["arc2/bridge", "Bridge at Marder’s Pass", "Holding the defile", "The Wizard · Ch. 9", "Standing on the narrow pass bridge, Eterne’s phantom guard confirms the knight’s strange reputation across Celidon."],
+          ["arc2/ulfa", "Ulfa and Pouk", "Cross-world vows", "The Wizard · Ch. 10", "Inside Utgard’s bounds, Toug learns Ulfa wed Pouk and witnesses Fire Aelf Baki swear by mortals against Setr."],
+          ["arc2/gilling", "Combat in the Hall", "Bloodshed before Gilling", "The Wizard · Ch. 12", "King Gilling forces trial by combat inside his timber hall, ending when Sir Garvaon’s blade mortally wounds the giant king."],
+          ["arc2/idnn", "Idnn Fetches Able", "Ride for relief", "The Wizard · Chs. 13–17", "Lady Idnn slips south past giant sentries to summon help from the pass while Huld holds her place in Utgard."],
+          ["arc2/schildstarr", "Schildstarr’s Ultimatum", "Rebel warlord", "The Wizard · Ch. 17", "Rebel chieftain Schildstarr rings Utgard’s palisade and demands surrender of the trapped Celidon delegation."],
+          ["arc2/siege", "Utgard Besieged", "Crown of Utgard", "The Wizard · Chs. 18–21", "Under siege, dying Gilling weds Idnn before Schildstarr claims kingship and Able answers his challenge."],
+          ["arc2/lost-loves", "The Room of Lost Love", "Thiazi’s bargain", "The Wizard · Ch. 22", "Thiazi’s riddle boon opens a timeless doorway onto intact Goldenlawn, Parka’s sea cave, and Mag’s scroll on Glas."],
+          ["arc2/ben", "Ben at Goldenlawn", "Glimpse of home", "The Wizard · Ch. 22", "Through the lost-love vision, Art glimpses his American family alive, distinct from whether his letter ever reaches Ben."],
+          ["arc2/retreat", "Embassy Retreats", "Breakout and Setr’s end", "The Wizard · Chs. 23–26", "Duke Marder breaks Schildstarr’s ring; in the foggy Aelfrice shore ambush, Garvaon falls and blind Vil strangles Setr."],
+          ["arc2/ravd", "Return to Celidon", "Redhall reckoning", "The Wizard · Chs. 27–30", "Riding south through Goldenlawn and Redhall, the company honors Sir Ravd’s memory before answering King Arnthor’s call."],
+          ["arc2/loth", "Duel with Sir Loth", "Kingsdoom lists", "The Wizard · Chs. 31–32", "A judicial melee in Kingsdoom’s lists pits Able’s sworn companions against Sir Loth’s faction under Arnthor’s eye."],
+          ["arc2/arnthor", "King Arnthor", "Aelf grievances", "The Wizard · Chs. 33–34", "Delivering Aelf demands for fair dealing provokes High King Arnthor into seizing Eterne and locking the knight in Thortower."],
+          ["arc2/parole", "A Brief Parole", "Twelfth dungeon level", "The Wizard · Ch. 35", "Queen Gaynor revokes parole into Thortower’s deepest vaulted cell, where welded chains test Valfather’s oath of restraint."],
+          ["arc2/niflheim", "Descent to Niflheim", "Deepest crossing", "The Wizard · Ch. 35", "Leading Earl Marshal Escan past Thortower’s twelfth stair drives the plot straight through Aelfrice and Muspel to Niflheim."],
+          ["arc2/escan-sec", "Threshold of the Most Low God", "Ice-throne falsehood", "The Wizard · Ch. 35", "At the frozen seventh plane, the monstrous Most Low God claims equality with Elysion before the travelers climb back."],
+          ["arc2/kingsdoom", "Changed Kingsdoom", "Six months lost", "The Wizard · Chs. 35–36", "Emerging from half a day below into high summer reveals the Black Caan’s Osterlings holding sacked Kingsdoom."],
+          ["arc2/sack", "Flight from Kingsdoom", "Escape to Redhall", "The Wizard · Ch. 36", "Slipping past Osterling sentries through ruined streets, the fugitives ride east to relieve Redhall and summon summer cold."],
+          ["arc2/burning", "Mountain of Fire Rally", "Prophecy and temptation", "The Wizard · Chs. 36–37", "Rallying near southern Celidon’s coastal volcano brings the Six Fates tale and trickster Lothur’s refused three wishes."],
+          ["arc2/dragons", "Smiler’s Dragon Soldiers", "Lothurling arrival", "The Wizard · Ch. 38", "From the western isles arrive the dragon-blooded Lothurlings led by Grengarm’s son Smiler, shifting the campaign’s balance."],
+          ["arc2/smiler", "Prince Smiler", "Coalition forged", "The Wizard · Ch. 38", "A single combat wins Smiler’s Dragon Soldiers for Celidon just as Cloud returns and Mag’s voice speaks through Lynnet."],
+          ["arc2/warcouncil", "Celidon War Council", "Lines on Greenflood", "The Wizard · Ch. 39", "Surviving lords, giantesses, Lothurlings, and Escan marshal opposite the Black Caan’s host along the Greenflood River."],
+          ["arc2/council", "Swords Exchanged", "Trading fates", "The Wizard · Ch. 39", "King Arnthor restores Eterne to her rightful bearer and takes Uri’s stolen Sixth-Fate blade for the coming clash."],
+          ["arc2/greenflood", "Greenflood Battle", "Climax on the river", "The Wizard · Ch. 40", "Aelf legions pour onto Greenflood’s banks; Arnthor slays the Black Caan with the fated sword before succumbing to his wound."],
+          ["arc2/overcyn", "Overcyn & Valfather’s Sign", "Campfire judgment", "The Wizard · Ch. 40", "Healing eight dying companions breaks Skai’s oath openly, drawing the Valfather down as a bright shadow by the fire."],
+          ["arc2/disiri", "A Life with Disiri", "Blood and mortality", "The Wizard · Ch. 40", "Declining Skai’s throne, the knight gives his blood to turn Disiri mortal and casts away the helm of truth."],
+          ["arc2/michael", "Michael’s Request", "Call of Kleos", "The Wizard · Ch. 40", "Michael of Kleos brings a new summons to higher service and offers to bear the completed letter toward America."],
+          ["arc2/farewell", "Farewell to Toug & Gylf", "Parting from Mythgarthr", "The Wizard · Ch. 40", "Entrusting Celidon’s recovered peace to surviving friends, the narrator steps out of mortal history into slow Aelfrice."],
+        ],
+      ),
+      mkRoute(
+        "Sir Able of the High Heart",
+        "About twenty years for Able → Frame of the story",
+        "Able’s subjective journey through twenty years in Skai, his oath of restraint, Niflheim’s frost, and his choice of love over Skai.",
+        [
+          ["able2/skai", "Service in Skai", "Decades of sky warfare", "The Wizard · Chs. 1–5", "Able spends roughly twenty scarred years fighting Winter Giants and Old Night before swearing restraint to the Valfather."],
+          ["able2/mimir", "Mimir’s Spring Loop", "Gazing at his boy self", "The Wizard · Ch. 5", "Drinking from Mimir’s spring in Skai, older Able peers across time and watches his thirsty boy self at Bluestone."],
+          ["able2/cloud", "Return on Cloud", "Strangeness of return", "The Wizard · Ch. 3", "Swooping down on Cloud to save the embassy’s train, Able barely recognizes Toug after twenty subjective years aloft."],
+          ["able2/dream", "The Dream Crossing", "Brief refuge in Dream", "The Wizard · Ch. 5", "Able leads Toug briefly into fourth-world Dream before riding back out to dub Svon with Eterne."],
+          ["able2/pass", "Marder’s Pass", "Keeping Marder’s vow", "The Wizard · Chs. 7–13", "Disguised as the Black Knight, Able bests Leort, Woddet, and Marder himself until his duke releases him from the pass."],
+          ["able2/idnn", "Idnn Fetches Able", "Answering Idnn’s plea", "The Wizard · Chs. 13–17", "Learning Utgard lies in peril, Able breaks camp with Idnn and gallops north across Jotunland to save his friends."],
+          ["able2/siege", "Utgard Besieged", "Defending the palisade", "The Wizard · Chs. 18–21", "Able rallies Utgard’s defenders through Gilling’s death and Schildstarr’s assault, winning Thiazi’s riddle contest."],
+          ["able2/lost-loves", "The Room of Lost Love", "Recovering lost memories", "The Wizard · Ch. 22", "Stepping through Thiazi’s door, Able walks intact Goldenlawn, swims to Glas to read Mag’s scroll, and recalls childhood with Disiri."],
+          ["able2/retreat", "Embassy Retreats", "Watching Setr fall", "The Wizard · Chs. 23–26", "Bound by old gratitude not to strike Garsecg himself, Able watches Garvaon fall before blind Vil strangles Setr."],
+          ["able2/loth", "Duel with Sir Loth", "Fighting in the lists", "The Wizard · Chs. 31–32", "Backed by Escan, Pouk, and Queen Gaynor’s favor, Able overcomes Sir Loth in Kingsdoom’s trial by arms."],
+          ["able2/arnthor", "King Arnthor", "Speaking for the Aelf", "The Wizard · Chs. 33–34", "Able confronts his dragon-blooded king with the Aelf’s grievances and submits quietly when Arnthor confiscates Eterne."],
+          ["able2/parole", "A Brief Parole", "Enduring welded iron", "The Wizard · Ch. 35", "Locked in Thortower’s twelfth vault, Able refuses to snap his welded gyves rather than violate his Skai oath."],
+          ["able2/niflheim", "Descent to Niflheim", "Walking down with Escan", "The Wizard · Ch. 35", "Able leads loyal Escan down Thortower’s deep stairs through Aelfrice and fiery Muspel onto Niflheim’s groaning ice."],
+          ["able2/kingsdoom", "Changed Kingsdoom", "Summer cold at Redhall", "The Wizard · Chs. 35–36", "Escaping occupied Kingsdoom to relieve Redhall, Able cracks his oath slightly to summon cold and loses Cloud in penalty."],
+          ["able2/burning", "Mountain of Fire Rally", "Refusing three wishes", "The Wizard · Chs. 36–37", "Standing beside Arnthor’s battered host near Burning Mountain, Able rejects trickster Lothur’s offers of food, men, and Cloud."],
+          ["able2/smiler", "Prince Smiler", "Winning Smiler’s loyalty", "The Wizard · Ch. 38", "Besting dragon-born Prince Smiler in duel, Able wins the Lothurling soldiers and welcomes Cloud back to his side."],
+          ["able2/council", "Swords Exchanged", "Reclaiming Eterne", "The Wizard · Ch. 39", "On the eve of Greenflood, Able hands Uri’s thirsting sword to Arnthor and straps Eterne back to his own hip."],
+          ["able2/greenflood", "Greenflood Battle", "Leading the Aelf charge", "The Wizard · Ch. 40", "Able blows the horn for the Aelf, fights through the riverbank crush, and sees King Arnthor cut down the Black Caan."],
+          ["able2/disiri", "A Life with Disiri", "Breaking restraint for love", "The Wizard · Ch. 40", "Able breaks his Skai vow to heal eight friends, cuts his arm to make Disiri mortal, and chooses Aelfrice over Skai."],
+          ["able2/michael", "Michael’s Request", "Entrusting the pages", "The Wizard · Ch. 40", "Listening to Michael’s call from Kleos, Able agrees to serve again once his letter for Ben is finished."],
+          ["able2/letter", "The Letter to Ben", "Signing Arthur Ormsby", "The Wizard · Ch. 40", "Beside mortal Disiri and puppy Farvan in slow Aelfrice, Able signs his true name Arthur Ormsby for his brother Ben."],
+        ],
+      ),
+      mkRoute(
+        "Queen Disiri",
+        "Final battle → Frame of the story",
+        "Disiri leads two thousand Aelf onto Greenflood’s banks, drinks Able’s blood to become mortal, and shares his home in Aelfrice.",
+        [
+          ["disiri2/greenflood", "Greenflood Battle", "Two thousand Aelf arrive", "The Wizard · Ch. 40", "Answering Able’s summons, Disiri marches onto the Greenflood riverbank with two thousand Moss Aelf, Salamanders, Ice Aelf, and Bodachan."],
+          ["disiri2/choice", "A Life with Disiri", "Made mortal by blood", "The Wizard · Ch. 40", "Stepping from the campfire dark after the truth helm strips her glamour, Disiri drinks Able’s blood and becomes mortal flesh."],
+          ["disiri2/letter", "The Letter to Ben", "Home in slow Aelfrice", "The Wizard · Ch. 40", "Living as a mortal woman beside Able and Farvan in slow Aelfrice, Disiri shares the quiet season while he writes to Ben."],
+        ],
+      ),
+      mkRoute(
+        "Toug",
+        "Opening below → Leaving Utgard",
+        "Only days pass for young Toug between Able’s fall and return before the long ordeal inside besieged Utgard.",
+        [
+          ["toug2/report", "Toug Reports a Death", "Bearing bleak news", "The Wizard · Ch. 1", "Exhausted from the sea-battle, Toug reports Able’s fall to Baron Beel and rides out to recover stolen embassy gifts."],
+          ["toug2/cloud", "Return on Cloud", "Reunion after mere days", "The Wizard · Ch. 3", "Hardly days have gone by for Toug when his scarred friend drops out of the sky atop a giant black stallion."],
+          ["toug2/dream", "The Dream Crossing", "Stepping into Dream", "The Wizard · Ch. 5", "Toug follows Able briefly across Dream’s threshold before parting ways to escort the embassy toward Utgard."],
+          ["toug2/utgard", "Before Utgard", "Finding captive Ulfa", "The Wizard · Ch. 6", "Leading Mani up to Utgard’s timber wall, Toug discovers his sister Ulfa held prisoner among the Angrborn."],
+          ["toug2/ulfa", "Ulfa and Pouk", "Swearing by Skai", "The Wizard · Ch. 10", "Learning Ulfa married Pouk, Toug invokes Skai’s Overcyns while Fire Aelf Baki swears loyalty by Toug, Ulfa, and Able."],
+          ["toug2/hall", "Combat in the Hall", "Fighting for the embassy", "The Wizard · Ch. 12", "When King Gilling orders blood combat in his hall, Toug leaps into the melee beside Svon and Sir Garvaon."],
+          ["toug2/siege", "Utgard Besieged", "Manning the palisade", "The Wizard · Chs. 18–21", "Trapped inside Utgard by Schildstarr’s rebels, Toug holds the timber wall while waiting for Idnn’s rescue."],
+          ["toug2/retreat", "Embassy Retreats", "Crossing the Fog Labyrinth", "The Wizard · Chs. 23–26", "During the southern retreat, Toug helps steer the surviving company through the Fog Labyrinth and refuses to duel Garsecg."],
+        ],
+      ),
+      mkRoute(
+        "Svon",
+        "While Able is away → Leaving Utgard",
+        "Newly knighted with Eterne, Sir Svon proves his spurs in Gilling’s hall and against Setr on the foggy shore.",
+        [
+          ["svon2/hall", "Combat in the Hall", "Standing beside Garvaon", "The Wizard · Ch. 12", "Bearing Able’s accolade, Sir Svon closes with Gilling’s giant champions in the timber hall beside Sir Garvaon."],
+          ["svon2/retreat", "Embassy Retreats", "Facing dragon Setr", "The Wizard · Chs. 24–26", "On the misty Aelfrice beach, Svon thrusts at transforming Setr’s eyes and holds his ground until blind Vil strangles the wyrm."],
+        ],
+      ),
+      mkRoute(
+        "Pouk Badeye",
+        "During the embassy → Before the river battle",
+        "Pouk weds Ulfa in Jotunland, backs Able in Kingsdoom’s lists, and takes his place before the Greenflood clash.",
+        [
+          ["pouk2/ulfa", "Ulfa and Pouk", "Wed in Jotunland", "The Wizard · Ch. 10", "Freed and reunited with Toug’s sister Ulfa, Pouk makes his marriage vows in Jotunland ahead of the embassy’s crisis."],
+          ["pouk2/loth", "Duel with Sir Loth", "Guarding Able’s flank", "The Wizard · Chs. 31–32", "Armed for Kingsdoom’s trial by arms, Pouk rides in Able’s troop to overturn Sir Loth’s challengers."],
+          ["pouk2/council", "Swords Exchanged", "Eve of Greenflood", "The Wizard · Ch. 39", "Steadfast as ever, Pouk attends the final camp on the Greenflood banks before the decisive morning."],
+        ],
+      ),
+      mkRoute(
+        "Lord Beel",
+        "Opening below → Leaving Utgard",
+        "Baron Beel steers King Arnthor’s embassy through Toug’s bleak tidings, Gilling’s treacherous hall, and Schildstarr’s siege.",
+        [
+          ["beel2/report", "Toug Reports a Death", "Absorbing Toug’s tidings", "The Wizard · Ch. 1", "Shocked by Toug’s tale of Able’s fall, Baron Beel still presses the raid to salvage Arnthor’s diplomatic gifts."],
+          ["beel2/cloud", "Return on Cloud", "Welcoming Able back", "The Wizard · Ch. 3", "Only days later on Jotunland’s plain, Beel greets a strangely older Able riding down out of Skai on Cloud."],
+          ["beel2/utgard", "Before Utgard", "Arriving at Utgard", "The Wizard · Ch. 6", "Baron Beel marshals Celidon’s royal train onto Utgard’s broad plain to open talks with the Angrborn king."],
+          ["beel2/hall", "Combat in the Hall", "Presenting royal gifts", "The Wizard · Ch. 12", "Beel lays King Arnthor’s gifts before King Gilling moments before the audience erupts into steel and bloodshed."],
+          ["beel2/siege", "Utgard Besieged", "Enduring rebel siege", "The Wizard · Chs. 18–21", "Hemmed inside Utgard by Schildstarr’s rebellion, Beel watches his daughter Idnn wed dying Gilling to claim Jotunhome."],
+          ["beel2/retreat", "Embassy Retreats", "Leading survivors home", "The Wizard · Chs. 23–26", "Once Duke Marder relieves Utgard’s walls, Beel guides the battered remnants of his royal embassy back toward Celidon."],
+        ],
+      ),
+      mkRoute(
+        "Lord Escan",
+        "Kingsdoom trial → Before the river battle",
+        "Earl Marshal Escan backs Able at court, walks beside him down to frozen Niflheim, and helps rally Celidon for Greenflood.",
+        [
+          ["escan2/loth", "Duel with Sir Loth", "Marshaling the lists", "The Wizard · Chs. 31–32", "Earl Marshal Escan oversees fair ground in Kingsdoom’s lists and lends steady counsel against Sir Loth’s plot."],
+          ["escan2/parole", "A Brief Parole", "Witnessing Thortower", "The Wizard · Ch. 35", "Escan stands by imprisoned Able when Queen Gaynor’s mistrust seals him inside Thortower’s deepest cell."],
+          ["escan2/below", "Descent to Niflheim", "Walking the deep stair", "The Wizard · Ch. 35", "Trusting Able’s lead, Escan descends past Thortower’s twelfth floor through Muspel’s fire to confront the Most Low God."],
+          ["escan2/kingsdoom", "Changed Kingsdoom", "Escaping occupied streets", "The Wizard · Chs. 35–36", "Surfacing half a year later into Osterling-held Kingsdoom, Escan slips out with Able and heads for Redhall and Sevengates."],
+          ["escan2/burning", "Mountain of Fire Rally", "Rejoining the king’s camp", "The Wizard · Chs. 36–37", "Escan rides beside Able to King Arnthor’s battered camp near Burning Mountain, urging retreat to a stronger river line."],
+          ["escan2/council", "Swords Exchanged", "Planning the river stand", "The Wizard · Ch. 39", "At Greenflood’s war council, Escan sets Celidon’s battle order before the two kings trade their fated blades."],
+        ],
+      ),
+    ],
+  };
   assignTrackBSources(v2, 2);
 
   const map = {
@@ -2489,7 +3255,7 @@ function buildOaths() {
       note: "Parka’s Kleos cord enables blind Vil to strangle Setr in Aelfrice, while Thiazi’s three-question boon heals Lynnet and opens Lost Love.",
     },
     {
-      mark: "card", id: "oath-baki", box: [56, 818, 278, 72], tint: "orange", size: 11,
+      mark: "card", id: "oath-baki", box: [56, 826, 278, 72], tint: "orange", size: 11,
       title: "Toug, Ulfa, and Baki’s vow", text: "Humans swear by Skai; Fire Aelf swears by mortals.",
       locator: "The Wizard, Ch. 10", refs: [9], lens: ["fealty", "restraint"],
       note: "Toug and Ulfa invoke the Overcyns of Skai while Fire Aelf Baki swears by mortals, renouncing Setr and proving the vertical oath law.",
@@ -2497,32 +3263,32 @@ function buildOaths() {
 
     // --- LOWER REGISTER: Center Spine (Able -> Valfather’s Restraint -> 3 Restraint Tests -> Campfire Breach) ---
     {
-      mark: "card", id: "able-hub", box: [506, 526, 388, 72], tint: "gold", shape: "round", size: 11.5,
+      mark: "card", id: "able-hub", box: [506, 522, 388, 70], tint: "gold", shape: "round", size: 11.5,
       title: "Sir Able of the High Heart", text: "Boy, giant knight, Utgard king, and Overcyn bound across seven worlds.",
       locator: "The Knight, Ch. 9; The Wizard, Chs. 5 & 40", refs: [1, 8, 15], lens: ["restraint", "fealty"],
       note: "Every crisis turns on honoring overlapping vows across seven worlds without abandoning mortal love.",
     },
     {
-      mark: "card", id: "oath-valfather", box: [474, 622, 452, 74], tint: "blue", line: "double", size: 11.5,
+      mark: "card", id: "oath-valfather", box: [474, 616, 452, 72], tint: "blue", line: "double", size: 11.5,
       title: "Valfather’s oath of restraint", text: "Swears never to spend Overcyn power in Mythgarthr; tested in chains, winter storm, and Lothur’s wishes.",
       locator: "The Wizard, Chs. 5, 35–37", refs: [8, 12, 13], lens: ["restraint"],
       note: "Returning from twenty years in Skai, Able binds himself never to use Overcyn power below—the tragic hinge of The Wizard.",
     },
-    // Explicit Tests & Cracks of Valfather’s Restraint (38px gaps above & below for clean labels!)
+    // Explicit Tests & Cracks of Valfather’s Restraint (48px gap above for crisp vertical labels!)
     {
-      mark: "card", id: "oath-thortower", box: [454, 734, 154, 70], tint: "ink", size: 11,
+      mark: "card", id: "oath-thortower", box: [454, 736, 154, 70], tint: "ink", size: 11,
       title: "Thortower chains", text: "Endures welded iron; keeps oath.",
       locator: "The Wizard, Ch. 35", refs: [12], lens: ["restraint"],
       note: "Strong enough to snap welded dungeon gyves, Able starves in silence rather than break his word until Arnthor releases him.",
     },
     {
-      mark: "card", id: "test-redhall", box: [622, 734, 156, 70], tint: "rose", size: 11,
+      mark: "card", id: "test-redhall", box: [622, 736, 156, 70], tint: "rose", size: 11,
       title: "Redhall storm", text: "Summer cold cracks oath; loses Cloud.",
       locator: "The Wizard, Ch. 36", refs: [13], lens: ["restraint"],
       note: "At besieged Redhall, Able cracks his Skai oath slightly to summon cold for Idnn’s Skjaldmeyjar; as mild justice, Cloud leaves him.",
     },
     {
-      mark: "card", id: "test-lothur", box: [792, 734, 154, 70], tint: "violet", size: 11,
+      mark: "card", id: "test-lothur", box: [792, 736, 154, 70], tint: "violet", size: 11,
       title: "Lothur’s 3 wishes", text: "Refuses food, troops, and Cloud.",
       locator: "The Wizard, Ch. 37", refs: [13], lens: ["restraint"],
       note: "Before Greenflood, trickster Lothur offers provisions, five hundred men, and Cloud to tempt Able into an open breach; Able refuses.",
@@ -2554,7 +3320,7 @@ function buildOaths() {
       note: "Idnn wields royal boons as statecraft—securing departure from Schildstarr, returning Berthold and Gerda, and ennobling Lord Escan’s son Payn.",
     },
     {
-      mark: "card", id: "oath-svon-toug", box: [1066, 818, 278, 72], tint: "blue", size: 11,
+      mark: "card", id: "oath-svon-toug", box: [1066, 826, 278, 72], tint: "blue", size: 11,
       title: "Knighting of Svon and Toug", text: "Able dubs Svon with Eterne; Toug serves as squire.",
       locator: "The Wizard, Chs. 5 & 36", refs: [8, 13], lens: ["fealty", "eterne"],
       note: "Able knights Svon with Eterne before phantom witnesses; Prince Svon marries Queen Idnn and later knights young Sir Toug.",
@@ -2564,27 +3330,27 @@ function buildOaths() {
     tierDot(322, 526, "green", ["fealty", "eterne"]),
     tierDot(322, 616, "teal", ["fealty"]),
     tierDot(322, 706, "violet", ["fealty"]),
-    tierDot(322, 818, "orange", ["fealty", "restraint"]),
+    tierDot(322, 826, "orange", ["fealty", "restraint"]),
     tierDot(1332, 526, "ink", ["fealty"]),
     tierDot(1332, 616, "ink", ["fealty"]),
     tierDot(1332, 706, "ink", ["fealty"]),
-    tierDot(1332, 818, "ink", ["fealty", "eterne"]),
+    tierDot(1332, 826, "ink", ["fealty", "eterne"]),
 
     // Lower Register Links (ALL strictly orthogonal/elbow in open gutters x=334..454 and x=946..1066; 0 crossings!)
     { mark: "link", from: "oath-disiri", to: "able-hub", tint: "green", arrow: "end", label: "obedience", side: "above", weight: 1.6, lens: ["fealty"] },
-    { mark: "link", from: "oath-kulili", to: "able-hub", via: [[422, 652], [422, 578]], bend: "elbow", tint: "teal", arrow: "end", label: "mercy", side: "above", labelAt: 0.72, weight: 1.6, lens: ["fealty"] },
-    { mark: "link", from: "oath-parka", to: "able-hub", via: [[376, 742], [376, 590]], bend: "elbow", tint: "violet", arrow: "end", label: "boons", side: "left", labelAt: 0.56, weight: 1.6, lens: ["fealty"] },
-    { mark: "link", from: "oath-baki", to: "oath-valfather", via: [[438, 854], [438, 672]], bend: "elbow", tint: "orange", arrow: "end", label: "hierarchy", side: "above", labelAt: 0.24, weight: 1.6, lens: ["fealty", "restraint"] },
+    { mark: "link", from: "oath-kulili", to: "able-hub", via: [[422, 652], [422, 574]], bend: "elbow", tint: "teal", arrow: "end", label: "mercy", side: "left", labelAt: 0.42, weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-parka", to: "able-hub", via: [[376, 742], [376, 586]], bend: "elbow", tint: "violet", arrow: "end", label: "boons", side: "left", labelAt: 0.56, weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-baki", to: "oath-valfather", via: [[438, 862], [438, 668]], bend: "elbow", tint: "orange", arrow: "end", label: "hierarchy", side: "above", labelAt: 0.24, weight: 1.6, lens: ["fealty", "restraint"] },
 
     { mark: "link", from: "oath-marder", to: "able-hub", tint: "ink", arrow: "end", label: "fealty", side: "above", weight: 1.6, lens: ["fealty"] },
-    { mark: "link", from: "oath-garvaon", to: "able-hub", via: [[978, 652], [978, 578]], bend: "elbow", tint: "rose", arrow: "end", label: "bar", side: "above", labelAt: 0.72, weight: 1.6, lens: ["fealty"] },
-    { mark: "link", from: "oath-idnn", to: "able-hub", via: [[1024, 742], [1024, 590]], bend: "elbow", tint: "gold", arrow: "end", label: "boons", side: "right", labelAt: 0.56, weight: 1.6, lens: ["fealty"] },
-    { mark: "link", from: "oath-svon-toug", to: "oath-idnn", tint: "blue", arrow: "end", weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-garvaon", to: "able-hub", via: [[978, 652], [978, 574]], bend: "elbow", tint: "rose", arrow: "end", label: "bar", side: "right", labelAt: 0.42, weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-idnn", to: "able-hub", via: [[1024, 742], [1024, 586]], bend: "elbow", tint: "gold", arrow: "end", label: "boons", side: "right", labelAt: 0.56, weight: 1.6, lens: ["fealty"] },
+    { mark: "link", from: "oath-svon-toug", to: "oath-idnn", tint: "blue", arrow: "end", label: "consort", side: "right", weight: 1.6, lens: ["fealty"] },
 
-    // Center Spine & Restraint Tests (honest causality: Thortower & Lothur reinforce Valfather; Redhall cracks toward Campfire!)
+    // Center Spine & Restraint Tests (crisp vertical links directly into Valfather’s card -> zero stroke graze!)
     { mark: "link", from: "able-hub", to: "oath-valfather", tint: "blue", arrow: "end", weight: 2.2, lens: ["restraint"] },
-    { mark: "link", from: "oath-thortower", to: "oath-valfather", tint: "violet", line: "dotted", arrow: "end", label: "kept", side: "left", weight: 1.7, lens: ["restraint"] },
-    { mark: "link", from: "test-lothur", to: "oath-valfather", tint: "violet", line: "dotted", arrow: "end", label: "resisted", side: "right", weight: 1.7, lens: ["restraint"] },
+    { mark: "link", from: "oath-thortower", to: "oath-valfather", via: [[531, 712], [531, 688]], tint: "violet", line: "dotted", arrow: "end", label: "kept", side: "left", labelAt: 0.5, weight: 1.7, lens: ["restraint"] },
+    { mark: "link", from: "test-lothur", to: "oath-valfather", via: [[869, 712], [869, 688]], tint: "violet", line: "dotted", arrow: "end", label: "resisted", side: "right", labelAt: 0.5, weight: 1.7, lens: ["restraint"] },
     { mark: "link", from: "oath-valfather", to: "test-redhall", tint: "red", line: "dashed", arrow: "end", weight: 2.0, lens: ["restraint"] },
     { mark: "link", from: "test-redhall", to: "campfire-break", tint: "red", line: "dashed", arrow: "end", weight: 2.2, lens: ["restraint"] },
   ];

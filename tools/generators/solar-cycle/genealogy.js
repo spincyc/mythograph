@@ -191,7 +191,7 @@ function buildGenealogy(repo) {
       eraOrder: 1,
       epithet: "Exultant & Alzabo Memory",
       locator: "Shadow chs. 6–13; Claw ch. 11",
-      note: "Exultant prisoner loved by Severian in the Matachin Tower; her memories are absorbed by Severian through the alzabo meal at Vodalus’s camp (never House Absolute).",
+      note: "Exultant prisoner loved by Severian in the Matachin Tower; her memories are absorbed by Severian through the alzabo meal at Vodalus’s forest camp (Claw ch. 11).",
       refs: [0, 1, 12],
     },
     {
@@ -407,7 +407,7 @@ function buildGenealogy(repo) {
     {
       id: "hyacinth",
       name: "Hyacinth",
-      at: [884, 330], w: 92,
+      at: [890, 330], w: 92,
       house: "whorl",
       kind: "person",
       status: "canonical",
@@ -433,7 +433,7 @@ function buildGenealogy(repo) {
     {
       id: "chenille",
       name: "Chenille",
-      at: [666, 452], w: 104,
+      at: [664, 452], w: 102,
       house: "whorl",
       kind: "person",
       status: "canonical",
@@ -446,7 +446,7 @@ function buildGenealogy(repo) {
     {
       id: "tussah",
       name: "Caldé Tussah",
-      at: [780, 412], w: 96,
+      at: [766, 402], w: 94,
       house: "whorl",
       kind: "person",
       status: "canonical",
@@ -459,7 +459,7 @@ function buildGenealogy(repo) {
     {
       id: "patera_silk",
       name: "Patera Silk",
-      at: [884, 452], w: 96,
+      at: [890, 464], w: 94,
       house: "whorl",
       kind: "person",
       major: true,
@@ -477,12 +477,12 @@ function buildGenealogy(repo) {
     {
       id: "maytera_mint",
       name: "Maytera Mint",
-      at: [544, 566], w: 80,
+      at: [544, 566], w: 78,
       house: "whorl",
       kind: "person",
       status: "canonical",
       eraOrder: 4,
-      epithet: "Human sibyl · General",
+      epithet: "Human sibyl · Gen.",
       locator: "Nightside ch. 3; Caldé chs. 4–10; Exodus ch. 16",
       note: "Distinct human bio sibyl of Sun Street (never merged with Rose or Marble); ridden by Echidna as General Mint and succeeding Silk as Caldé of Viron.",
       refs: [5, 7, 8, 13],
@@ -494,7 +494,7 @@ function buildGenealogy(repo) {
     {
       id: "patera_pike",
       name: "Patera Pike",
-      at: [662, 566], w: 86,
+      at: [676, 566], w: 86,
       house: "whorl",
       kind: "person",
       status: "canonical",
@@ -507,7 +507,7 @@ function buildGenealogy(repo) {
     {
       id: "maytera_rose",
       name: "Maytera Rose",
-      at: [792, 566], w: 98,
+      at: [798, 566], w: 96,
       house: "whorl",
       kind: "person",
       status: "canonical",
@@ -520,7 +520,7 @@ function buildGenealogy(repo) {
     {
       id: "moly",
       name: "Molybdenum",
-      at: [898, 566], w: 94,
+      at: [900, 566], w: 92,
       house: "whorl",
       kind: "ai",
       status: "canonical",
@@ -533,20 +533,20 @@ function buildGenealogy(repo) {
     {
       id: "blood",
       name: "Blood",
-      at: [662, 696], w: 88,
+      at: [676, 696], w: 88,
       house: "whorl",
       kind: "person",
       status: "canonical",
       eraOrder: 4,
       epithet: "Crime boss · slain Caldé 10",
       locator: "Nightside ch. 3; Caldé ch. 10",
-      note: "Secret son of Maytera Rose and Patera Pike, adoptive guardian of Mucor; confronts Silk at Caldé’s Palace in Caldé ch. 10 (never Lake) and is killed there.",
+      note: "Secret son of Maytera Rose and Patera Pike, adoptive guardian of Mucor; confronts Silk at Caldé’s Palace in Caldé ch. 10 and is killed there.",
       refs: [5, 7, 13],
     },
     {
       id: "maytera_marble",
       name: "Maytera Marble",
-      at: [780, 696], w: 98,
+      at: [790, 696], w: 96,
       house: "whorl",
       kind: "ai",
       major: true,
@@ -566,7 +566,7 @@ function buildGenealogy(repo) {
     {
       id: "hammerstone",
       name: "Hammerstone",
-      at: [898, 696], w: 94,
+      at: [900, 696], w: 92,
       house: "whorl",
       kind: "ai",
       status: "canonical",
@@ -592,7 +592,7 @@ function buildGenealogy(repo) {
     {
       id: "mucor",
       name: "Mucor",
-      at: [662, 796], w: 90,
+      at: [676, 796], w: 88,
       house: "whorl",
       kind: "person",
       status: "canonical",
@@ -605,7 +605,7 @@ function buildGenealogy(repo) {
     {
       id: "olivine",
       name: "Olivine",
-      at: [780, 796], w: 98,
+      at: [790, 796], w: 96,
       house: "whorl",
       kind: "ai",
       status: "canonical",
@@ -618,7 +618,7 @@ function buildGenealogy(repo) {
     {
       id: "quetzal",
       name: "Patera Quetzal",
-      at: [894, 796], w: 98,
+      at: [898, 796], w: 94,
       house: "whorl",
       kind: "person",
       status: "canonical",
@@ -646,7 +646,7 @@ function buildGenealogy(repo) {
     {
       id: "the_mother",
       name: "The Mother",
-      at: [1316, 118], w: 96,
+      at: [1310, 180], w: 94,
       house: "blue-green",
       kind: "god",
       status: "canonical",
@@ -686,7 +686,7 @@ function buildGenealogy(repo) {
     {
       id: "seawrack",
       name: "Seawrack",
-      at: [1316, 212], w: 96,
+      at: [1310, 260], w: 94,
       house: "blue-green",
       kind: "person",
       status: "canonical",
@@ -877,14 +877,14 @@ function buildGenealogy(repo) {
     {
       id: "u-silk-hyacinth",
       partners: ["patera_silk", "hyacinth"],
-      at: [884, 388],
+      at: [890, 396],
       kind: "marriage",
       label: "Marriage in Viron",
     },
     {
       id: "u-rose-pike",
       partners: ["patera_pike", "maytera_rose"],
-      at: [724, 566],
+      at: [736, 566],
       kind: "secret",
       children: ["blood"],
       label: "Secret parentage of Blood",
@@ -893,7 +893,7 @@ function buildGenealogy(repo) {
     {
       id: "u-marble-hammerstone",
       partners: ["maytera_marble", "hammerstone"],
-      at: [840, 696],
+      at: [845, 696],
       kind: "marriage",
       label: "Chem marriage aboard the Whorl",
       children: ["olivine"],
@@ -939,7 +939,7 @@ function buildGenealogy(repo) {
     { from: "scylla", to: "oreb", kind: "possession", certainty: "canonical", label: "Carries a fragment", locator: "Exodus ch. 16", refs: [8, 11] },
     { from: "kypris", to: "chenille", kind: "possession", certainty: "canonical", crossRow: true, via: [[812, 376], [700, 376]], label: "Mainframe riding", locator: "Nightside ch. 11", refs: [5, 13] },
     { from: "kypris", to: "hyacinth", kind: "possession", certainty: "disputed", label: "Possible riding", locator: "Exodus ch. 12", refs: [8, 13] },
-    { from: "mucor", to: "chenille", kind: "possession", certainty: "canonical", crossRow: true, via: [[612, 744], [612, 508]], label: "Astral entry", locator: "Nightside ch. 11", refs: [5, 13] },
+    { from: "mucor", to: "chenille", kind: "possession", certainty: "canonical", crossRow: true, via: [[624, 720], [624, 530]], label: "Astral entry", locator: "Nightside ch. 11", refs: [5, 13] },
     { from: "tussah", to: "patera_silk", kind: "adoptive", certainty: "canonical", label: "Ordered embryo; adopted heir", locator: "Exodus ch. 13", refs: [8, 13] },
     { from: "tussah", to: "chenille", kind: "parent", certainty: "canonical", label: "Biological daughter", locator: "Exodus ch. 13", refs: [8, 13] },
     { from: "blood", to: "mucor", kind: "adoptive", certainty: "canonical", label: "Adoption reported by Crane", locator: "Nightside ch. 9", refs: [5, 13] },
@@ -947,7 +947,7 @@ function buildGenealogy(repo) {
     { from: "maytera_marble", to: "mucor", kind: "kin", certainty: "inferred", label: "Grandmother via Rose’s memories", locator: "Exodus ch. 15", refs: [8, 13] },
     { from: "moly", to: "maytera_marble", kind: "substitution", certainty: "canonical", label: "Name claimed by Marble", locator: "Caldé ch. 8", refs: [7, 8] },
     { from: "moly", to: "hammerstone", kind: "liaison", certainty: "canonical", label: "Former sweethearts", locator: "Exodus ch. 14", refs: [8, 13] },
-    { from: "auk", to: "chenille", kind: "liaison", certainty: "canonical", crossRow: true, via: [[594, 738], [594, 496]], label: "Partners to Green", locator: "Exodus ch. 16", refs: [8, 10] },
+    { from: "auk", to: "chenille", kind: "liaison", certainty: "canonical", crossRow: true, via: [[600, 738], [600, 496]], label: "Partners to Green", locator: "Exodus ch. 16", refs: [8, 10] },
 
     // Blue & Green (Sinew -blood-imprint-> Jahlee + Jahlee -parent-> Krait NEVER skips Jahlee!)
     { from: "smoothbone", to: "horn", kind: "parent", certainty: "canonical", label: "Viron father & son", locator: "On Blue’s Waters ch. 1", refs: [9] },
@@ -959,7 +959,7 @@ function buildGenealogy(repo) {
     { from: "jahlee", to: "krait", kind: "parent", certainty: "canonical", label: "Biological mother & son", locator: "Return ch. 15", refs: [11] },
     { from: "jahlee", to: "fava", kind: "parent", certainty: "inferred", label: "Young inhuma daughter", locator: "In Green’s Jungles ch. 15", refs: [10, 11] },
     { from: "silkhorn", to: "fava", kind: "blood-imprint", certainty: "canonical", crossRow: true, via: [[980, 526], [980, 720]], label: "Blood-imprinted in Blanko", locator: "In Green’s Jungles ch. 15", refs: [10] },
-    { from: "horn", to: "krait", kind: "adoptive", certainty: "canonical", crossRow: true, via: [[1096, 166], [1180, 166], [1180, 86], [1372, 86], [1372, 766]], label: "Horn regards Krait as son", locator: "On Blue’s Waters ch. 9", refs: [9, 10] },
+    { from: "horn", to: "krait", kind: "adoptive", certainty: "canonical", crossRow: true, via: [[1096, 166], [1160, 166], [1160, 144], [1370, 144], [1370, 766]], label: "Horn regards Krait as son", locator: "On Blue’s Waters ch. 9", refs: [9, 10] },
     { from: "silkhorn", to: "jahlee", kind: "adoptive", certainty: "canonical", label: "Travels as his daughter", locator: "Return ch. 4", refs: [11] },
     { from: "quetzal", to: "jahlee", kind: "kin", certainty: "inferred", crossRow: true, via: [[966, 826], [1182, 826]], label: "Fellow inhumi of Green", locator: "Exodus ch. 13; Return ch. 15", refs: [8, 11] },
   ];
@@ -983,7 +983,7 @@ function buildGenealogy(repo) {
     {
       at: [34, 862],
       title: "Alzabo & time-loop succession",
-      text: "Thecla’s alzabo meal happens at Vodalus’s camp (Claw ch. 11), never House Absolute; Severian meets his own past, flood, and prior-loop selves.",
+      text: "Severian absorbs Thecla’s memories at Vodalus’s forest camp (Claw ch. 11) and later meets his own past, flood, and prior-loop selves.",
       kind: "note",
       width: 434,
     },

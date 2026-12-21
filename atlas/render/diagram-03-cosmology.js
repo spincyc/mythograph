@@ -265,12 +265,24 @@
       const bw = estWidth(text, sz, { italic, ls: curLs });
       const halfDeg = Math.min(spanDeg * 0.49, ((bw * 0.5 + (arcBacking.padX ?? 5.5)) / r) * (180 / Math.PI));
       if (halfDeg > 0.5) {
-        scene.path(arcPath(cx, cy, r, midDeg - halfDeg, midDeg + halfDeg, false), {
+        const backD = arcPath(cx, cy, r, midDeg - halfDeg, midDeg + halfDeg, false);
+        const backSw = r1(sz + (arcBacking.padY ?? 4.2));
+        if (arcBacking.border) {
+          scene.path(backD, {
+            fill: "none",
+            stroke: arcBacking.border.color,
+            sw: r1(backSw + (arcBacking.border.extra ?? 1.8)),
+            cap: "round",
+            opacity: arcBacking.border.opacity ?? 0.42,
+            layer: textSt.layer || "labels",
+          });
+        }
+        scene.path(backD, {
           fill: "none",
           stroke: arcBacking.color,
-          sw: r1(sz + (arcBacking.padY ?? 4.2)),
+          sw: backSw,
           cap: "round",
-          opacity: arcBacking.opacity ?? 0.84,
+          opacity: arcBacking.opacity ?? 0.94,
           layer: textSt.layer || "labels",
         });
       }
@@ -1350,11 +1362,17 @@
           const primaryFill = T.ink ? "#121212" : T.dark ? (s.shattered ? colorMix(sCol, "#ffffff", 0.84) : T.pen) : T.pen;
           const aspectFill = T.ink ? "#3a3a3a" : T.dark ? colorMix(sCol, "#ffffff", 0.4) : sTextCol;
           const backingCol = T.ink ? "#ffffff" : T.dark ? colorMix(T.paper, "#060b12", 0.65) : colorMix(T.paper, T.panel, 0.45);
+          // Avoid per-glyph text halo on arcText (subsequent glyphs' halos overwrite preceding letters);
+          // rely on an opaque curved pill ribbon above the fault cracks so letters stay sharp and un-sliced.
           const haloOpts = s.shattered
             ? {
-                halo: haloCol,
-                haloW: T.ink ? 2.8 : 3.4,
-                arcBacking: { color: backingCol, opacity: T.ink ? 0.92 : T.dark ? 0.84 : 0.86, padX: 5.5, padY: 4.4 },
+                arcBacking: {
+                  color: backingCol,
+                  opacity: T.ink ? 0.98 : T.dark ? 0.95 : 0.96,
+                  padX: 7.0,
+                  padY: 5.2,
+                  border: { color: sStroke, opacity: T.ink ? 0.42 : T.dark ? 0.48 : 0.36, extra: 1.8 },
+                },
               }
             : {};
           const effectiveSpan = s.shattered ? Math.max(20, s.spanDeg - 7) : s.spanDeg;

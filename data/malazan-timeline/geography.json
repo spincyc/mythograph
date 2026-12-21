@@ -50,10 +50,10 @@
     "breakGap": 20,
     "segments": [
       { "id": "kharkanas-mythic", "t0": 0, "t1": 100, "weight": 1.38, "mode": "linear", "breakAfter": true },
-      { "id": "elder-cataclysms", "t0": 100, "t1": 200, "weight": 1.35, "mode": "linear", "breakAfter": true },
+      { "id": "elder-cataclysms", "t0": 100, "t1": 200, "weight": 1.55, "mode": "linear", "breakAfter": true },
       { "id": "path-ascendancy", "t0": 200, "t1": 300, "weight": 1.45, "mode": "linear" },
-      { "id": "pale-whirlwind", "t0": 300, "t1": 400, "weight": 3.05, "mode": "linear" },
-      { "id": "bonehunters-guard", "t0": 400, "t1": 500, "weight": 2.05, "mode": "linear" },
+      { "id": "pale-whirlwind", "t0": 300, "t1": 400, "weight": 2.95, "mode": "linear" },
+      { "id": "bonehunters-guard", "t0": 400, "t1": 500, "weight": 1.95, "mode": "linear" },
       { "id": "kolanse-endgame", "t0": 500, "t1": 600, "weight": 1.85, "mode": "linear", "breakAfter": true },
       { "id": "witness-decade", "t0": 600, "t1": 700, "weight": 1.35, "mode": "linear" }
     ]
@@ -61,8 +61,8 @@
   "axis": {
     "ticks": [
       { "t": 32, "segment": "kharkanas-mythic", "label": "Kharkanas", "major": true },
-      { "t": 128, "segment": "elder-cataclysms", "label": "-298,665", "major": true },
-      { "t": 180, "segment": "elder-cataclysms", "label": "Epoch", "major": true },
+      { "t": 118, "segment": "elder-cataclysms", "label": "-298,665", "major": true },
+      { "t": 188, "segment": "elder-cataclysms", "label": "Epoch", "major": true },
       { "t": 214, "segment": "path-ascendancy", "label": "Seti Plains", "major": true },
       { "t": 268, "segment": "path-ascendancy", "label": "c. 1058 BS", "major": true },
       { "t": 310, "segment": "pale-whirlwind", "label": "1154 BS", "major": true },
@@ -244,7 +244,7 @@
       "id": "sp-6",
       "label": "Rhulad to the Spire",
       "track": "lether-kolanse",
-      "t0": 345,
+      "t0": 338,
       "t1": 576,
       "kind": "war",
       "books": ["Midnight Tides", "Reaper’s Gale", "Dust of Dreams", "The Crippled God"],
@@ -255,7 +255,7 @@
       "label": "The necromancers",
       "track": "necromancers",
       "t0": 313,
-      "t1": 474,
+      "t1": 465,
       "kind": "voyage",
       "books": [
         "Blood Follows", "The Lees of Laughter’s End", "The Wurms of Blearmouth", "The Healthy Dead",
@@ -360,7 +360,7 @@
     {
       "id": "mal-tellann",
       "name": "33rd Jaghut War",
-      "t": 128,
+      "t": 134,
       "segment": "elder-cataclysms",
       "era": "elder-cataclysms",
       "track": "elder-realms",
@@ -379,7 +379,7 @@
     {
       "id": "mal-assail-elder",
       "name": "Lamatath & 51st War",
-      "t": 142,
+      "t": 152,
       "segment": "elder-cataclysms",
       "era": "elder-cataclysms",
       "track": "lether-kolanse",
@@ -397,7 +397,7 @@
     {
       "id": "mal-fall-kaminsod",
       "name": "Fall of Kaminsod",
-      "t": 155,
+      "t": 172,
       "segment": "elder-cataclysms",
       "era": "elder-cataclysms",
       "track": "elder-realms",
@@ -416,7 +416,7 @@
     {
       "id": "mal-curses",
       "name": "Kallor & the Three",
-      "t": 166,
+      "t": 182,
       "segment": "elder-cataclysms",
       "era": "elder-cataclysms",
       "track": "elder-realms",
@@ -434,12 +434,12 @@
     {
       "id": "mal-burns-sleep",
       "name": "Burn’s Sleep begins",
-      "t": 180,
+      "t": 192,
       "segment": "elder-cataclysms",
       "era": "elder-cataclysms",
       "track": "elder-realms",
       "kind": "milestone",
-      "date": "Epoch of Burn’s Sleep",
+      "date": "Burn’s Sleep epoch",
       "books": ["Memories of Ice"],
       "locator": "Memories of Ice, Ch. 1",
       "refs": [17],
@@ -602,7 +602,7 @@
     {
       "id": "mal-kiska",
       "name": "Kiska’s warning",
-      "t": 304,
+      "t": 302,
       "segment": "pale-whirlwind",
       "era": "pale-whirlwind",
       "track": "quon-tali",
@@ -640,7 +640,7 @@
     {
       "id": "mal-mouse",
       "name": "Paran above the Mouse",
-      "t": 312,
+      "t": 318,
       "segment": "pale-whirlwind",
       "era": "pale-whirlwind",
       "track": "quon-tali",
@@ -764,7 +764,7 @@
     {
       "id": "mal-sword",
       "name": "Sword in the ice",
-      "t": 344,
+      "t": 338,
       "segment": "pale-whirlwind",
       "era": "pale-whirlwind",
       "track": "lether-kolanse",
@@ -804,7 +804,7 @@
     {
       "id": "mal-return",
       "name": "Rhulad returns",
-      "t": 348,
+      "t": 347,
       "segment": "pale-whirlwind",
       "era": "pale-whirlwind",
       "track": "lether-kolanse",
@@ -822,7 +822,7 @@
     {
       "id": "mal-midnight-tides",
       "name": "Edur take Letheras",
-      "t": 352,
+      "t": 356,
       "segment": "pale-whirlwind",
       "era": "pale-whirlwind",
       "track": "lether-kolanse",
@@ -842,7 +842,7 @@
     {
       "id": "mal-trull-shorn",
       "name": "Trull Shorn in the Nascent",
-      "t": 361,
+      "t": 365,
       "segment": "pale-whirlwind",
       "era": "pale-whirlwind",
       "track": "lether-kolanse",
@@ -1013,7 +1013,7 @@
     {
       "id": "mal-healthy-dead",
       "name": "Health rules in Quaint",
-      "t": 407,
+      "t": 405,
       "segment": "bonehunters-guard",
       "era": "bonehunters-guard",
       "track": "necromancers",
@@ -1030,7 +1030,7 @@
     {
       "id": "mal-gold",
       "name": "Gold for bad habits",
-      "t": 412,
+      "t": 413,
       "segment": "bonehunters-guard",
       "era": "bonehunters-guard",
       "track": "necromancers",
@@ -1067,7 +1067,7 @@
     {
       "id": "mal-crackd-pot",
       "name": "Hunters take the trail",
-      "t": 425,
+      "t": 421,
       "segment": "bonehunters-guard",
       "era": "bonehunters-guard",
       "track": "necromancers",
@@ -1084,7 +1084,7 @@
     {
       "id": "mal-flicker",
       "name": "Flicker’s stories",
-      "t": 432,
+      "t": 429,
       "segment": "bonehunters-guard",
       "era": "bonehunters-guard",
       "track": "necromancers",
@@ -1120,7 +1120,7 @@
     {
       "id": "mal-crown",
       "name": "A king in Farrog",
-      "t": 442,
+      "t": 437,
       "segment": "bonehunters-guard",
       "era": "bonehunters-guard",
       "track": "necromancers",
@@ -1156,7 +1156,7 @@
     {
       "id": "mal-fiends-nightmaria",
       "name": "Nightmaria’s envoy",
-      "t": 450,
+      "t": 445,
       "segment": "bonehunters-guard",
       "era": "bonehunters-guard",
       "track": "necromancers",
@@ -1231,7 +1231,7 @@
     {
       "id": "mal-tearful",
       "name": "Earbeford musters",
-      "t": 466,
+      "t": 454,
       "segment": "bonehunters-guard",
       "era": "bonehunters-guard",
       "track": "necromancers",
@@ -1267,7 +1267,7 @@
     {
       "id": "mal-evil-overlords",
       "name": "Bauchelain’s price",
-      "t": 476,
+      "t": 463,
       "segment": "bonehunters-guard",
       "era": "bonehunters-guard",
       "track": "necromancers",
@@ -1401,7 +1401,7 @@
       "era": "kolanse-endgame",
       "track": "lether-kolanse",
       "kind": "revelation",
-      "date": "Before Glass Desert",
+      "date": "Before Kolanse",
       "books": ["The Crippled God"],
       "locator": "The Crippled God, Ch. 8–10",
       "refs": [26],
@@ -1798,7 +1798,7 @@
       "from": "mal-yghatan-bonehunters",
       "to": "mal-malaz",
       "kind": "causal",
-      "label": "Leaving Seven Cities",
+      "label": "Sailing from Y’Ghatan",
       "locator": "The Bonehunters, Ch. 23",
       "refs": [19],
       "note": "Emerging from burning Y’Ghatan, the Bonehunters sail to Malaz City.",
@@ -1953,7 +1953,7 @@
         "note": "Switches Karsa’s raid (1163 BS from Pale) and Trull’s Shorning (1159 BS Tor prologue) to expose printed heading conflicts.",
         "projection": "story",
         "books": ["House of Chains", "Midnight Tides", "Gardens of the Moon"],
-        "domain": [340, 376],
+        "domain": [334, 376],
         "variantDate": true,
         "fitAxes": true
       },

@@ -8,21 +8,22 @@ const diagram = require("../atlas/render/diagram");
 
 const ALL_MALAZAN_IDS = [
   "malazan",
-  "malazan-seven-cities",
-  "malazan-genabackis",
-  "malazan-quon-tali",
-  "malazan-lether-kolanse",
+  "malazan-darujhistan",
+  "malazan-capustan",
+  "malazan-yghatan",
+  "malazan-malaz-city",
+  "malazan-moons-spawn",
   "malazan-genealogy",
   "malazan-timeline",
   "malazan-chain-flow",
   "malazan-cosmology",
 ];
 
-const REGIONAL_IDS = [
-  "malazan-seven-cities",
-  "malazan-genabackis",
-  "malazan-quon-tali",
-  "malazan-lether-kolanse",
+const URBAN_SURVEY_IDS = [
+  "malazan-darujhistan",
+  "malazan-capustan",
+  "malazan-yghatan",
+  "malazan-malaz-city",
 ];
 
 const { worlds } = compile({ ids: ALL_MALAZAN_IDS });
@@ -76,7 +77,7 @@ test("Chain of Dogs flow plate enforces primary-text figures and preserves deep-
   assert.ok(JSON.stringify(s.ledger).includes("50–60,000"));
 });
 
-test("Stonewielder Blues route and all nine sheets preserve collection title and deep links", () => {
+test("Stonewielder Blues route, harvested world-map zoom places, aliases, and scale-jump locales hold", () => {
   for (const w of worlds) {
     assert.equal(w.title, "Malazan", w.id);
   }
@@ -86,16 +87,43 @@ test("Stonewielder Blues route and all nine sheets preserve collection title and
   assert.equal(blues.stops.length, 3);
   assert.equal(blues.stops[2], "Sky Tower");
 
-  // Four regional theater zoom maps
-  for (const id of REGIONAL_IDS) {
+  // All 16 harvested regional landmarks live on the canonical zoomed world map
+  const harvested = [
+    "Anibar Forest", "Samon Valley", "Sanimon Valley", "Tathimon Ridge",
+    "Teblor Escarpment", "Nathii Plain", "Mourning",
+    "Kynarl", "Dariyal (Nap)",
+    "Hiroth Villages", "Kaschan Inlet", "Refugium", "Barghast Camps",
+    "Nah’ruk Battleground", "Kolanse Spire", "First Shore",
+  ];
+  for (const place of harvested) {
+    assert.ok(worldMap.places.details[place], `harvested detail missing on malazan: ${place}`);
+  }
+  assert.ok(worldMap.places.regions["Seven Cities"]);
+  assert.ok(worldMap.places.regions["Genabackis"]);
+  assert.ok(worldMap.places.regions["Quon Tali"]);
+  assert.ok(worldMap.places.regions["Lether & Kolanse"]);
+
+  // Retired continent-duplicate IDs redirect cleanly to theater zoom presets on malazan
+  const collection = require("../data/collection.json");
+  assert.equal(collection.aliases["malazan-seven-cities"], "malazan/r:Seven%20Cities");
+  assert.equal(collection.aliases["malazan-genabackis"], "malazan/r:Genabackis");
+  assert.equal(collection.aliases["malazan-quon-tali"], "malazan/r:Quon%20Tali");
+  assert.equal(collection.aliases["malazan-lether-kolanse"], "malazan/r:Lether%20%26%20Kolanse");
+
+  // Four scale-jump urban surveys (survey: true) and one vertical cutaway (elevation)
+  for (const id of URBAN_SURVEY_IDS) {
     const r = byId(id);
     assert.equal(r.geography.chart || "land", "land", id);
+    assert.equal(r.geography.survey, true, `${id} must be an urban survey`);
     const totalRoutes = r.books.reduce((n, b) => n + b.routes.length, 0);
     const totalStops = r.books.reduce((n, b) => n + b.routes.reduce((m, rt) => m + rt.stops.length, 0), 0);
-    assert.ok(totalRoutes >= 30, `${id} routes=${totalRoutes}`);
-    assert.ok(totalStops >= 110, `${id} stops=${totalStops}`);
-    assert.ok(r.passages.length >= 18, `${id} passages=${r.passages.length}`);
+    assert.ok(totalRoutes >= 12, `${id} routes=${totalRoutes}`);
+    assert.ok(totalStops >= 70, `${id} stops=${totalStops}`);
+    assert.ok(r.passages.length >= 30, `${id} passages=${r.passages.length}`);
   }
+  const spawn = byId("malazan-moons-spawn");
+  assert.equal(spawn.geography.chart, "elevation");
+  assert.ok(spawn.geography.structures.length >= 350);
 });
 
 test("Malazan genealogy is zero-orphan, preserves silverfox preset, and integrates World Era lineages", () => {
@@ -147,7 +175,7 @@ test("Malazan cosmology spans World Era with Quick Ben, Bidithal, Tennes, Elder 
   assert.doesNotMatch(serialized, /\b(?:Ontology|Matrix)\b/);
 });
 
-test("all nine Malazan sheets clear visual review, depth floors, and zero weak links", () => {
+test("all ten Malazan sheets clear visual review, depth floors, craft checks, and zero weak links", () => {
   for (const w of worlds) {
     assert.deepEqual(review(w), [], `review findings on ${w.id}`);
     const row = depth.measure(w, depth.directoryBytes(path.resolve(__dirname, "../data", w.id)));

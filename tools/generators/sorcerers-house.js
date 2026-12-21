@@ -558,7 +558,7 @@ function elevation() {
     // GROUND FLOOR
     // Living Room: lit hearth, salvaged recliner, Bax reading, red fox Winkle
     F.hearth(gRoom.living.left + 22, GROUND - 4, { scale: 1.85, lit: true }),
-    K.window(gRoom.living.mid - 14, G_TOP + 22, 24, 38, { style: "flat", tint: "#b5c9b0" }),
+    K.window(gRoom.living.mid - 14, G_TOP + 34, 24, 36, { style: "flat", tint: "#b5c9b0" }),
     F.chair(gRoom.living.mid - 6, GROUND - 4, { scale: 1.85, tint: "#8c573c" }),
     F.person(gRoom.living.mid - 4, GROUND - 4, { scale: SCALE, pose: "sit", dress: "coat", tint: "#4a6274", hold: "book" }),
     redFox(gRoom.living.mid + 24, GROUND - 4, 0.88, true),
@@ -599,45 +599,47 @@ function elevation() {
 
   const spots = {
     "The Riverman Inn": [102, 356],
-    "Three-Car Garage": [146, GROUND - 36],
-    "Front Porch": [306, GROUND - 20],
-    "Living Room": [gRoom.living.mid, GROUND - 32],
-    "Butler’s Pantry": [gRoom.pantry.mid - 8, GROUND - 32],
-    "Kitchen": [gRoom.kitchen.mid, GROUND - 32],
-    "Folding Wing": [gRoom.folding.mid, GROUND - 32],
-    "Master Bedroom": [gRoom.master.mid, GROUND - 32],
-    "Upstairs Landing": [f2Room.landing.mid, G_TOP - 32],
-    "Vagrant’s Room": [f2Room.vagrant.mid - 8, G_TOP - 32],
-    "Ieuan’s Bedroom": [f2Room.ieuan.mid, G_TOP - 32],
-    "Attic Store": [556, F2_TOP - 28],
-    "Attic Dormer": [768, F2_TOP - 28],
-    "Laundry & Furnace": [cBay.laundry.mid, cBay.laundry.floor - 30],
-    "Cavernous Cellar": [cBay.cavern.mid, cBay.cavern.floor - 36],
-    "Candlelit Chamber": [cBay.dungeon.mid, DUNGEON_FLOOR - 28],
+    "Three-Car Garage": [140, GROUND - 62],
+    "Front Porch": [306, G_TOP + 42],
+    "Living Room": [gRoom.living.left + 30, GROUND - 74],
+    "Butler’s Pantry": [gRoom.pantry.left + 51, GROUND - 56],
+    "Kitchen": [gRoom.kitchen.mid + 9, GROUND - 56],
+    "Folding Wing": [gRoom.folding.mid, GROUND - 56],
+    "Master Bedroom": [gRoom.master.mid, GROUND - 80],
+    "Upstairs Landing": [f2Room.landing.mid + 12, G_TOP - 76],
+    "Vagrant’s Room": [f2Room.vagrant.left + 58, G_TOP - 72],
+    "Ieuan’s Bedroom": [f2Room.ieuan.left + 64, G_TOP - 58],
+    "Upper Shifting Hall": [f2Room.upperhall.mid, G_TOP - 52],
+    "Attic Store": [574, F2_TOP - 36],
+    "Attic Dormer": [716, F2_TOP - 38],
+    "Laundry & Furnace": [cBay.laundry.mid, cBay.laundry.floor - 72],
+    "Cavernous Cellar": [cBay.cavern.mid, cBay.cavern.floor - 76],
+    "Candlelit Chamber": [cBay.dungeon.left + 88, DUNGEON_FLOOR - 66],
     "Faerie Forest": [1210, 360],
-    "Back Lawn & River": [1124, GROUND + 14],
+    "Back Lawn & River": [1132, GROUND + 14],
     "Goldwurm’s Spire": [1322, 200],
   };
 
   const settlements = {
-    "The Riverman Inn": { at: spots["The Riverman Inn"], offset: [2, -58] },
-    "Three-Car Garage": { at: spots["Three-Car Garage"], offset: [0, -104], major: true },
-    "Front Porch": { at: spots["Front Porch"], offset: [-18, -94] },
-    "Living Room": { at: spots["Living Room"], offset: [0, -76], major: true },
-    "Butler’s Pantry": { at: spots["Butler’s Pantry"], offset: [0, -76] },
-    "Kitchen": { at: spots["Kitchen"], offset: [0, -76] },
-    "Folding Wing": { at: spots["Folding Wing"], offset: [0, -76] },
-    "Master Bedroom": { at: spots["Master Bedroom"], offset: [0, -76], major: true },
-    "Upstairs Landing": { at: spots["Upstairs Landing"], offset: [0, -74] },
-    "Vagrant’s Room": { at: spots["Vagrant’s Room"], offset: [0, -76] },
-    "Ieuan’s Bedroom": { at: spots["Ieuan’s Bedroom"], offset: [0, -74] },
-    "Attic Store": { at: spots["Attic Store"], offset: [18, -32] },
-    "Attic Dormer": { at: spots["Attic Dormer"], offset: [-32, -32] },
-    "Laundry & Furnace": { at: spots["Laundry & Furnace"], offset: [0, 56] },
-    "Cavernous Cellar": { at: spots["Cavernous Cellar"], offset: [0, 62], major: true },
-    "Candlelit Chamber": { at: spots["Candlelit Chamber"], offset: [0, 56], major: true },
+    "The Riverman Inn": { at: spots["The Riverman Inn"], offset: [0, -58] },
+    "Three-Car Garage": { at: spots["Three-Car Garage"], offset: [0, -78], major: true },
+    "Front Porch": { at: spots["Front Porch"], offset: [-14, -22] },
+    "Living Room": { at: spots["Living Room"], offset: [4, -40], major: true },
+    "Butler’s Pantry": { at: spots["Butler’s Pantry"], offset: [0, -58] },
+    "Kitchen": { at: spots["Kitchen"], offset: [0, -58] },
+    "Folding Wing": { at: spots["Folding Wing"], offset: [0, -58] },
+    "Master Bedroom": { at: spots["Master Bedroom"], offset: [0, -34], major: true },
+    "Upstairs Landing": { at: spots["Upstairs Landing"], offset: [0, -30] },
+    "Vagrant’s Room": { at: spots["Vagrant’s Room"], offset: [0, -34] },
+    "Ieuan’s Bedroom": { at: spots["Ieuan’s Bedroom"], offset: [8, -48] },
+    "Upper Shifting Hall": { at: spots["Upper Shifting Hall"], offset: [0, -54] },
+    "Attic Store": { at: spots["Attic Store"], offset: [0, -24] },
+    "Attic Dormer": { at: spots["Attic Dormer"], offset: [0, -24] },
+    "Laundry & Furnace": { at: spots["Laundry & Furnace"], offset: [0, 100] },
+    "Cavernous Cellar": { at: spots["Cavernous Cellar"], offset: [0, 102], major: true },
+    "Candlelit Chamber": { at: spots["Candlelit Chamber"], offset: [0, 96], major: true },
     "Faerie Forest": { at: spots["Faerie Forest"], offset: [0, -18], major: true },
-    "Back Lawn & River": { at: spots["Back Lawn & River"], offset: [-32, -40] },
+    "Back Lawn & River": { at: spots["Back Lawn & River"], offset: [0, -52] },
     "Goldwurm’s Spire": { at: spots["Goldwurm’s Spire"], offset: [-26, -64] },
   };
 
@@ -663,7 +665,8 @@ function elevation() {
     { from: "Laundry & Furnace", to: "Cavernous Cellar", via: [[cBay.cavern.left, cBay.laundry.floor - 16]], mode: "land" },
     { from: "Cavernous Cellar", to: "Candlelit Chamber", via: [[cBay.cavern.right - 46, cBay.cavern.floor - 16], [cBay.dungeon.left + 4, DUNGEON_FLOOR - 22]], mode: "land" },
     { from: "Candlelit Chamber", to: "Butler’s Pantry", via: [[cBay.dungeon.right - 22, DUNGEON_FLOOR - 40], [gRoom.pantry.mid, GROUND - 12]], mode: "portal" },
-    { from: "Vagrant’s Room", to: "Butler’s Pantry", via: [[gRoom.pantry.right - 11, G_TOP - 18], [gRoom.pantry.right - 11, GROUND - 26]], mode: "land" },
+    { from: "Vagrant’s Room", to: "Upper Shifting Hall", via: [[f2Room.ieuan.mid, G_TOP - 22]], mode: "portal" },
+    { from: "Upper Shifting Hall", to: "Butler’s Pantry", via: [[gRoom.pantry.right - 11, G_TOP - 18], [gRoom.pantry.right - 11, GROUND - 26]], mode: "portal" },
     { from: "Butler’s Pantry", to: "Front Porch", via: [[gRoom.living.mid, GROUND - 22], [326, GROUND - 24]], mode: "land" },
     { from: "Living Room", to: "Folding Wing", via: [[gRoom.pantry.mid, GROUND - 26], [gRoom.kitchen.mid, GROUND - 26]], mode: "portal" },
     { from: "Attic Dormer", to: "Goldwurm’s Spire", directed: true, break: "Sightline only through the attic dormer over miles of faerie treetops." },
@@ -693,7 +696,7 @@ function elevation() {
       settlements,
       titles: {
         "ATTIC & FAERIE SIGHTLINE": { at: [664, 166], size: 12, kind: "tier" },
-        "SUBTERRANEAN CELLAR & DUNGEON": { at: [664, 834], size: 12, kind: "tier" },
+        "SUBTERRANEAN CELLAR & DUNGEON": { at: [664, 866], size: 12, kind: "tier" },
         "Medicine Man Road": { at: [148, 630], size: 11, kind: "region" },
         "River & Skotos Bank": { at: [1312, 770], size: 11, kind: "river" },
         "Folding floor: 5+4, 6–7, 8, 40+": { at: [1197, 916], size: 10.5, kind: "chamber" },
@@ -709,7 +712,6 @@ function elevation() {
         "Gold-headed crutch (L41)": { at: [f2Room.vagrant.left + 85, G_TOP - 40], minZoom: 2.0, offset: [0, -14] },
         "Helical pantry stair (L9)": { at: [gRoom.pantry.right - 11, G_TOP - 2], minZoom: 1.8, offset: [32, 0] },
         "Quorn chained at door (L17)": { at: [f2Room.ieuan.left + 18, G_TOP - 22], minZoom: 1.9, offset: [18, -14] },
-        "Upper Shifting Hall": { at: [f2Room.upperhall.mid, G_TOP - 74], minZoom: 1.5, offset: [0, -4] },
         "Painted silk screen (L38)": { at: [gRoom.master.mid + 16, GROUND - 58], minZoom: 1.7, offset: [0, -14] },
         "Master-bedroom Faerie window (L20)": { at: [HOUSE_R - 2, G_TOP + 58], minZoom: 1.8, offset: [-42, -16] },
         "White stag in Faerie": { at: [1224, 434], minZoom: 1.7, offset: [0, -24] },
@@ -765,7 +767,7 @@ function elevation() {
           visits: [
             v("portal/cage", "Attic Store", "Unlatching the wire cage", "Letter 5, pp. 36–38", "Climbing the attic rungs, Bax releases the caged red fox Winkle, winning a loyal familiar and lover.", [3]),
             v("portal/down", "Vagrant’s Room", "Descending from the attic", "Letter 5, p. 38", "Winkle follows Bax down through the closet trapdoor into the shifting second floor.", [3]),
-            v("portal/stair", "Upstairs Landing", "Across the upper hall", "Letter 8, p. 56", "Within days the fox explores every shifting hall and speaks to Bax for the first time.", [5]),
+            v("portal/stair", "Upstairs Landing", "Across the upper landing", "Letter 8, p. 56", "Exploring the upper corridor after his release, the fox first speaks aloud to startled Bax.", [5]),
             v("portal/hearth", "Living Room", "Winkle by the chair", "Letter 8, pp. 56–58", "Sitting beside Bax’s salvaged recliner, Winkle warns him about Ieuan and the house’s true nature.", [5]),
             v("portal/hall", "Butler’s Pantry", "Toward the little hall", "Letter 20, p. 139", "Past the dining room and pantry lies the narrow passage leading into the ground-floor Master Bedroom.", [10]),
             v("portal/kitchen", "Kitchen", "Stealing the longlight", "Letter 8, p. 55", "From the kitchen cabinet Winkle retrieves the silver longlight needed for dark passages.", [5]),
@@ -836,10 +838,11 @@ function elevation() {
           name: "Old Nick & the siege return",
           time: "Letters 17–20 & 41–42",
           refs: [9, 10, 13],
-          stops: ["Vagrant’s Room", "Butler’s Pantry", "Front Porch", "Three-Car Garage"],
+          stops: ["Vagrant’s Room", "Upper Shifting Hall", "Butler’s Pantry", "Front Porch", "Three-Car Garage"],
           note: "Evicted as a limping tramp from an upstairs room, Old Nick returns as butler, furnishes Black House, helps re-lock Nicholas into the limousine trunk on siege night, and sheds his disguise as Zwart Black.",
           visits: [
             v("nick/tramp", "Vagrant’s Room", "Evicting Nick & Toby", "Letter 17, p. 118", "Bax finds a ragged limping tramp and small terrier camped upstairs and turns them out—only for Nick to walk back as butler.", [9]),
+            v("nick/upperhall", "Upper Shifting Hall", "Locked doors & multiplying rooms", "Letters 5 & 17, pp. 34, 118", "Past the vagrant’s room runs the shifting upper hall where extra bedrooms and locked doors appear beside Toby.", [3, 9]),
             v("nick/butler", "Butler’s Pantry", "Master of the hidden stairs", "Letters 18 & 20, pp. 122, 140", "Hired formally in Letter 20, Old Nick navigates Black House’s shifting passages and cellar effortlessly.", [10]),
             v("nick/crutch", "Front Porch", "Gold-headed crutch unveiled", "Letter 41, pp. 284–286", "Walking with his gold-headed crutch like a hiker’s staff, Zwart Black drops the butler mask before leaving for faerie with Martha.", [13]),
             v("nick/garage", "Three-Car Garage", "Trunk shut with Doris’s phone", "Letters 41–42, pp. 282, 290", "Armed with crucifix and garlic, Nick, George, Doris, and Orizia force Nicholas back into AQ1313’s trunk before Nicholas phones Bax.", [13]),
@@ -2666,126 +2669,164 @@ function medicineMan() {
     print("Letters 41–44 & Compiler’s Note, pp. 275–300 (Skotos Strip / Riverscene battle & Trial Day)"),
   ];
 
-  // Smooth river dividing North Bank (Skotos Strip) from South/West Bank (Medicine Man), flowing east to Port Saint Jude
+  // Meandering river running continuously edge-to-edge (-20..1420), separating North Bank (Skotos Strip) from South Bank (Medicine Man)
   const mainRiver = K.smooth([
-    [32, 304], [180, 294], [346, 286], [520, 282], [700, 274],
-    [886, 266], [1068, 254], [1230, 240], [1372, 232],
+    [-20, 294], [90, 306], [216, 316], [348, 296], [486, 276],
+    [626, 274], [768, 288], [912, 294], [1054, 274], [1188, 250],
+    [1310, 234], [1420, 224],
   ], 18).map((p) => p.map(round));
   const bromptonCreek = K.smooth([
-    [1242, 770], [1186, 686], [1166, 594], [1124, 502], [1114, 396], [1074, 314], [1068, 256],
+    [1224, 770], [1192, 712], [1196, 646], [1156, 586],
+    [1146, 514], [1106, 444], [1112, 368], [1072, 312], [1054, 274],
   ], 16).map((p) => p.map(round));
 
-  // Brompton Lake (southeast corner)
+  // Brompton Lake (multi-lobed cove/peninsula valley lake, Q < 0.72)
   const bromptonLake = K.smooth([
-    [1184, 796], [1238, 766], [1312, 772], [1356, 812],
-    [1346, 874], [1282, 906], [1212, 892], [1174, 846],
-  ], 14, true).map((p) => p.map(round));
+    [1224, 766], [1252, 778], [1284, 768], [1314, 784], [1292, 812],
+    [1336, 804], [1368, 824], [1362, 862], [1334, 886], [1296, 868],
+    [1278, 908], [1238, 916], [1214, 890], [1184, 904], [1154, 878],
+    [1172, 846], [1216, 848], [1226, 822], [1192, 804], [1204, 780],
+  ], 12, true).map((p) => p.map(round));
 
-  // Wooded tracts: Skotos Strip (north bank oak tract, 3 x 0.5 mi), river bluff woods, Brompton Lake woods, southwest hills
+  // Three concave, multi-lobed river-bluff woodlands (rectFill < 0.68, Q < 0.65); purposeless floating western oval removed!
   const forests = [
-    K.smooth([[444, 128], [670, 114], [918, 124], [946, 214], [876, 254], [516, 266], [430, 216]], 18, true).map((p) => p.map(round)),
-    K.smooth([[962, 578], [1136, 558], [1328, 636], [1346, 756], [1170, 774], [1034, 864], [928, 768]], 20, true).map((p) => p.map(round)),
-    K.smooth([[44, 650], [238, 634], [336, 720], [320, 886], [112, 904], [44, 810]], 20, true).map((p) => p.map(round)),
-    K.smooth([[42, 336], [268, 326], [308, 434], [218, 520], [42, 488]], 18, true).map((p) => p.map(round)),
+    // 0: Skotos Strip oak bluff tract (deep concave bays along Greenwood Rd, Old Willow Rd & river meanders)
+    K.smooth([
+      [426, 178], [462, 134], [534, 128], [588, 168], [648, 120],
+      [718, 122], [776, 162], [848, 132], [932, 136], [964, 176],
+      [918, 212], [958, 252], [900, 282], [846, 250], [790, 274],
+      [726, 232], [656, 256], [584, 224], [520, 258], [468, 224], [430, 234],
+    ], 14, true).map((p) => p.map(round)),
+    // 1: Brompton Creek & Lake woods (concave L-lobed valley woodland indented around Ruinous Church & Woods Road)
+    K.smooth([
+      [1048, 526], [1124, 510], [1184, 562], [1256, 578], [1346, 628],
+      [1362, 704], [1312, 744], [1246, 748], [1218, 702], [1174, 748],
+      [1132, 814], [1142, 888], [1072, 904], [1002, 864], [954, 804],
+      [1018, 764], [1082, 722], [1110, 656], [1092, 594],
+    ], 14, true).map((p) => p.map(round)),
+    // 2: Southwest county woods (concave valley flanks framing Southwest Road while leaving Murrey & Star Paxton clear)
+    K.smooth([
+      [42, 654], [96, 634], [148, 678], [218, 652], [286, 682],
+      [226, 718], [164, 748], [264, 780], [322, 846], [268, 904],
+      [196, 868], [124, 902], [52, 868], [102, 814], [42, 756],
+    ], 14, true).map((p) => p.map(round)),
   ];
 
-  // Relief strokes: >= 6 total across rivers (2) + hills (5) + ridges (4) = 11 relief features!
+  // Gentle river-valley bluffs (zero Tolkien alpine mountain ranges on a 21st-c. Midwest town!)
   const hills = [
-    [[486, 152], [556, 134], [626, 154]],
-    [[688, 146], [766, 128], [842, 148]],
-    [[118, 224], [190, 206], [262, 226]],
-    [[102, 706], [174, 688], [244, 710]],
-    [[1058, 608], [1136, 592], [1210, 612]],
+    [[424, 96], [516, 88], [608, 98]],
+    [[746, 94], [848, 88], [944, 100]],
+    [[1014, 118], [1106, 112], [1192, 126]],
+    [[72, 366], [148, 356], [220, 372]],
+    [[78, 568], [156, 558], [234, 574]],
+    [[648, 864], [748, 856], [844, 870]],
   ];
-  const ridges = [
-    [[378, 86], [546, 74], [734, 78], [924, 88]],
-    [[972, 108], [1096, 102], [1226, 116]],
-    [[74, 868], [202, 882], [336, 868]],
-    [[984, 882], [1086, 866], [1166, 888]],
-  ];
+  const ridges = [];
 
-  // Downtown Medicine Man street blocks (compact civic + commercial blocks around Broad, Wilson & Walnut)
+  // Downtown Medicine Man street blocks aligned strictly inside street corridors (Broad y=530, Center y=572, Wilson y=616)
+  const blk = (x0, y0, x1, y1, kind = "district", extra = {}) => ({
+    kind,
+    points: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]],
+    ...extra,
+  });
+  const colXs = [[548, 590], [602, 644], [656, 698], [710, 752]];
   const downtownBlocks = [
-    ...M.town([642, 566], { cols: 4, rows: 3, block: [36, 22], street: 12, skip: ["0,0", "3,2"], civic: ["1,0", "2,0"] }).blocks,
-    { kind: "cemetery", hatch: "cross", points: [[1010, 638], [1084, 638], [1084, 672], [1010, 672]] },
+    // Row 0 (Civic row north of Broad St. y=530): County Courthouse & Public Library
+    blk(colXs[1][0], 496, colXs[1][1], 520, "civic"),
+    blk(colXs[2][0], 496, colXs[2][1], 520, "civic"),
+    // Row 1 (Commercial blocks between Broad St. y=530 and Center St. y=572)
+    ...colXs.map(([x0, x1]) => blk(x0, 540, x1, 564, "district")),
+    // Row 2 (Commercial blocks between Center St. y=572 and Wilson St. y=616)
+    ...colXs.map(([x0, x1]) => blk(x0, 580, x1, 604, "district")),
+    // Old cemetery north of Ruinous Church (clear of road & label)
+    blk(1018, 636, 1076, 668, "cemetery", { hatch: "cross" }),
   ];
 
-  // Road & rail network (all attested street names from the Tor 2010 text)
+  // Road & rail network (aligned strictly along street corridors; main arteries extend cleanly to borders)
   const roads = [
-    { name: "State Route 37", kind: "highway", points: [[252, 242], [312, 232], [386, 186], [456, 156], [682, 156], [926, 162], [1144, 178], [1234, 218], [1238, 266], [1346, 276]] },
-    { name: "Greenwood Road", kind: "road", points: [[456, 156], [468, 212], [504, 256]] },
-    { name: "Old Willow Road", kind: "road", points: [[926, 162], [896, 218], [866, 254]] },
-    { name: "Riverpath Road", kind: "avenue", points: [[348, 412], [468, 368], [556, 330], [688, 338], [848, 364], [1062, 314], [1238, 266]] },
-    { name: "Broad Street", kind: "avenue", points: [[348, 412], [434, 514], [528, 558], [646, 540], [758, 524], [862, 564], [892, 446]] },
-    { name: "Wilson Street & Railway Road", kind: "rail", points: [[336, 658], [454, 646], [568, 638], [668, 636], [786, 616], [862, 564]] },
-    { name: "Walnut Street", kind: "street", points: [[454, 646], [546, 718], [656, 706], [768, 608]] },
-    { name: "Southwest County Road (7 mi)", kind: "highway", points: [[454, 646], [346, 698], [244, 754], [156, 816]] },
-    { name: "Brompton Lake Woods Road", kind: "track", points: [[862, 564], [954, 622], [1044, 686], [1148, 756], [1258, 824]] },
+    { name: "State Route 37", kind: "highway", points: [[-20, 236], [186, 236], [292, 232], [384, 178], [462, 152], [684, 148], [924, 154], [1144, 174], [1236, 214], [1238, 256], [1420, 268]] },
+    { name: "Greenwood Road", kind: "road", points: [[462, 152], [474, 212], [504, 262]] },
+    { name: "Old Willow Road", kind: "road", points: [[924, 154], [898, 218], [872, 276]] },
+    { name: "Riverpath Road", kind: "avenue", points: [[348, 412], [466, 368], [558, 326], [688, 336], [894, 344], [1072, 304], [1238, 256]] },
+    { name: "Broad Street", kind: "avenue", points: [[348, 412], [432, 488], [504, 530], [774, 530], [836, 542], [884, 558], [894, 434], [894, 344]] },
+    { name: "Center Street", kind: "street", points: [[540, 572], [764, 572]] },
+    { kind: "street", points: [[596, 496], [596, 616]] },
+    { kind: "street", points: [[650, 496], [650, 616]] },
+    { kind: "street", points: [[704, 496], [704, 616]] },
+    { name: "Wilson Street & Railway Road", kind: "rail", points: [[-20, 616], [414, 616], [792, 616], [884, 558], [1052, 404], [1238, 256], [1420, 240]] },
+    { name: "Walnut Street", kind: "street", points: [[414, 616], [528, 722], [632, 712], [650, 616]] },
+    { name: "Southwest County Road (7 mi)", kind: "highway", points: [[414, 616], [324, 686], [236, 750], [148, 816], [-20, 916]] },
+    { name: "Brompton Lake Woods Road", kind: "track", points: [[884, 558], [964, 622], [1048, 692], [1144, 758], [1218, 830]] },
   ];
 
-  // Canonical places (well-spaced across 1400x960 so ZERO label overlaps occur!)
+  // Canonical places with modern civic kinds and generous clearance in both Parchment and Ink
   const spots = {
-    "Black House (1300 Riverpath Rd)": { at: [558, 330], offset: [0, -20], major: true },
-    "Thelma Naber’s House": { at: [466, 372], offset: [-32, -18] },
-    "Riverman Inn (15 Riverpath Rd)": { at: [348, 412], offset: [24, 22], major: true },
-    "Broad St. & Quist’s Jewelry": { at: [528, 558], offset: [-52, -16] },
-    "County Courthouse & Jail": { at: [646, 514], offset: [0, -20], major: true },
-    "Medicine Man Hilton": { at: [758, 502], offset: [18, -20] },
-    "Garden of Happiness & All Sports": { at: [768, 606], offset: [18, 22] },
-    "271 Wilson St. (Trelawny)": { at: [454, 646], offset: [-30, -18], major: true },
-    "Hospital Parking Lot": { at: [640, 644], offset: [0, 22] },
-    "811 Walnut St. (The Finns)": { at: [546, 720], offset: [0, 22] },
-    "Country Hill Real Estate": { at: [884, 568], offset: [66, 16], major: true },
-    "AAAA Autos of the World": { at: [894, 444], offset: [32, -18] },
-    "Murrey & Associates (7 mi)": { at: [244, 754], offset: [34, 22], major: true },
-    "Star Paxton’s House": { at: [156, 816], offset: [0, 22] },
-    "Outdoor Shooting Range": { at: [312, 232], offset: [-16, 18] },
-    "Skotos Strip (Rivermen Field)": { at: [684, 178], offset: [0, -22], major: true },
-    "Lupine’s Riverbank Lair": { at: [568, 240], offset: [-26, -16] },
-    "Port Saint Jude (116 Main · 15 mi)": { at: [1238, 266], offset: [-10, 26], major: true },
-    "Ruinous Church & Cemetery": { at: [1044, 686], offset: [-22, -24] },
-    "Kiki’s Woods Road": { at: [1148, 756], offset: [-26, 22] },
-    "Lakeshore Inn · Brompton Lake": { at: [1258, 824], offset: [-32, -24], major: true },
+    "Black House (1300 Riverpath Rd)": { at: [558, 326], offset: [0, -14], major: true, kind: "landmark" },
+    "Thelma Naber’s House": { at: [466, 368], offset: [-14, -10], kind: "landmark" },
+    "Riverman Inn (15 Riverpath Rd)": { at: [348, 412], offset: [-14, 14], major: true, kind: "landmark" },
+    "Broad St. & Quist’s Jewelry": { at: [504, 530], offset: [-14, -10], kind: "city" },
+    "County Courthouse & Jail": { at: [624, 492], offset: [0, -14], major: true, kind: "city" },
+    "Medicine Man Hilton": { at: [786, 496], offset: [12, -8], kind: "city" },
+    "Garden of Happiness & All Sports": { at: [792, 616], offset: [10, 18], kind: "city" },
+    "271 Wilson St. (Trelawny)": { at: [414, 616], offset: [-14, -14], major: true, kind: "city" },
+    "Hospital Parking Lot": { at: [624, 650], offset: [0, 18], kind: "city" },
+    "811 Walnut St. (The Finns)": { at: [528, 722], offset: [0, 18], kind: "landmark" },
+    "Country Hill Real Estate": { at: [884, 558], offset: [14, 4], major: true, kind: "city" },
+    "AAAA Autos of the World": { at: [894, 434], offset: [14, 4], kind: "landmark" },
+    "Murrey & Associates (7 mi)": { at: [236, 750], offset: [16, 16], major: true, kind: "city" },
+    "Star Paxton’s House": { at: [148, 816], offset: [12, 16], kind: "landmark" },
+    "Outdoor Shooting Range": { at: [292, 232], offset: [-14, 16], kind: "landmark" },
+    "Skotos Strip (Rivermen Field)": { at: [684, 186], offset: [0, -14], major: true, kind: "landmark" },
+    "Lupine’s Riverbank Lair": { at: [568, 244], offset: [-14, -10], kind: "landmark" },
+    "Port Saint Jude (116 Main · 15 mi)": { at: [1238, 256], offset: [0, 26], major: true, kind: "port" },
+    "Ruinous Church & Cemetery": { at: [1048, 692], offset: [-14, 16], kind: "ruin" },
+    "Kiki’s Woods Road": { at: [1144, 758], offset: [-14, 14], kind: "landmark" },
+    "Lakeshore Inn · Brompton Lake": { at: [1218, 830], offset: [-14, 12], major: true, kind: "port" },
   };
 
-  // Explicit curved passages (24 distinct passages covering every single route leg!)
+  // Explicit curved passages covering every route leg cleanly
   const leg = (from, to, via, mode = "land") => ({ from, to, via, mode });
   const passages = [
-    leg("Riverman Inn (15 Riverpath Rd)", "Thelma Naber’s House", [[408, 392]]),
-    leg("Thelma Naber’s House", "Black House (1300 Riverpath Rd)", [[512, 350]]),
+    leg("Riverman Inn (15 Riverpath Rd)", "Thelma Naber’s House", [[408, 390]]),
+    leg("Riverman Inn (15 Riverpath Rd)", "Black House (1300 Riverpath Rd)", [[448, 366], [508, 344]]),
+    leg("Thelma Naber’s House", "Black House (1300 Riverpath Rd)", [[512, 348]]),
     leg("Black House (1300 Riverpath Rd)", "Country Hill Real Estate", [[724, 386], [836, 488]]),
     leg("Country Hill Real Estate", "Murrey & Associates (7 mi)", [[742, 684], [486, 756], [344, 738]]),
-    leg("Murrey & Associates (7 mi)", "Broad St. & Quist’s Jewelry", [[348, 678], [442, 608]]),
-    leg("Black House (1300 Riverpath Rd)", "271 Wilson St. (Trelawny)", [[474, 488], [448, 578]]),
-    leg("271 Wilson St. (Trelawny)", "Kiki’s Woods Road", [[662, 668], [892, 622], [1024, 718]]),
-    leg("Kiki’s Woods Road", "Lakeshore Inn · Brompton Lake", [[1202, 790]]),
-    leg("Lakeshore Inn · Brompton Lake", "Ruinous Church & Cemetery", [[1166, 728], [1096, 698]]),
+    leg("Murrey & Associates (7 mi)", "Broad St. & Quist’s Jewelry", [[348, 678], [434, 594]]),
+    leg("Black House (1300 Riverpath Rd)", "271 Wilson St. (Trelawny)", [[464, 474], [428, 558]]),
+    leg("271 Wilson St. (Trelawny)", "Kiki’s Woods Road", [[662, 642], [892, 622], [1024, 718]]),
+    leg("Kiki’s Woods Road", "Lakeshore Inn · Brompton Lake", [[1182, 794]]),
+    leg("Lakeshore Inn · Brompton Lake", "Ruinous Church & Cemetery", [[1142, 742], [1092, 710]]),
+    leg("Lakeshore Inn · Brompton Lake", "Black House (1300 Riverpath Rd)", [[1082, 634], [898, 464], [716, 356]]),
+    leg("Lakeshore Inn · Brompton Lake", "Port Saint Jude (116 Main · 15 mi)", [[1186, 628], [1166, 444], [1214, 336]]),
     leg("Ruinous Church & Cemetery", "Black House (1300 Riverpath Rd)", [[956, 560], [826, 396], [688, 344]]),
-    leg("271 Wilson St. (Trelawny)", "County Courthouse & Jail", [[548, 594], [608, 548]]),
-    leg("County Courthouse & Jail", "Medicine Man Hilton", [[704, 508]]),
-    leg("Medicine Man Hilton", "Country Hill Real Estate", [[818, 534]]),
-    leg("Star Paxton’s House", "Murrey & Associates (7 mi)", [[198, 784]]),
+    leg("271 Wilson St. (Trelawny)", "County Courthouse & Jail", [[518, 566], [584, 520]]),
+    leg("County Courthouse & Jail", "Medicine Man Hilton", [[706, 494]]),
+    leg("Medicine Man Hilton", "Country Hill Real Estate", [[834, 524]]),
+    leg("Star Paxton’s House", "Murrey & Associates (7 mi)", [[192, 782]]),
     leg("Murrey & Associates (7 mi)", "Black House (1300 Riverpath Rd)", [[312, 588], [414, 434]]),
-    leg("Black House (1300 Riverpath Rd)", "Hospital Parking Lot", [[586, 464], [618, 576]]),
+    leg("Black House (1300 Riverpath Rd)", "Hospital Parking Lot", [[582, 464], [608, 578]]),
+    leg("Hospital Parking Lot", "AAAA Autos of the World", [[754, 608], [848, 522]]),
     leg("Hospital Parking Lot", "Lupine’s Riverbank Lair", [[724, 444], [998, 336], [1234, 240], [928, 174], [648, 224]]),
-    leg("Lupine’s Riverbank Lair", "Skotos Strip (Rivermen Field)", [[624, 206]]),
-    leg("Country Hill Real Estate", "AAAA Autos of the World", [[884, 506]]),
-    leg("AAAA Autos of the World", "Port Saint Jude (116 Main · 15 mi)", [[1054, 334], [1162, 286]]),
-    leg("Port Saint Jude (116 Main · 15 mi)", "Black House (1300 Riverpath Rd)", [[1064, 314], [818, 356], [674, 338]]),
-    leg("811 Walnut St. (The Finns)", "Garden of Happiness & All Sports", [[662, 686], [728, 648]]),
-    leg("Garden of Happiness & All Sports", "County Courthouse & Jail", [[712, 562]]),
-    leg("County Courthouse & Jail", "Thelma Naber’s House", [[566, 448], [508, 404]]),
+    leg("Lupine’s Riverbank Lair", "Skotos Strip (Rivermen Field)", [[624, 210]]),
+    leg("Country Hill Real Estate", "AAAA Autos of the World", [[888, 496]]),
+    leg("AAAA Autos of the World", "Port Saint Jude (116 Main · 15 mi)", [[1054, 334], [1162, 282]]),
+    leg("AAAA Autos of the World", "Lakeshore Inn · Brompton Lake", [[984, 558], [1096, 688]]),
+    leg("Port Saint Jude (116 Main · 15 mi)", "Black House (1300 Riverpath Rd)", [[1064, 310], [818, 354], [674, 336]]),
+    leg("811 Walnut St. (The Finns)", "Garden of Happiness & All Sports", [[662, 686], [736, 650]]),
+    leg("Garden of Happiness & All Sports", "County Courthouse & Jail", [[716, 558]]),
+    leg("County Courthouse & Jail", "Thelma Naber’s House", [[554, 440], [504, 396]]),
     leg("Thelma Naber’s House", "Murrey & Associates (7 mi)", [[376, 558], [308, 678]]),
-    leg("Black House (1300 Riverpath Rd)", "Garden of Happiness & All Sports", [[652, 432], [724, 538]]),
-    leg("Garden of Happiness & All Sports", "Country Hill Real Estate", [[818, 586]]),
+    leg("Black House (1300 Riverpath Rd)", "Garden of Happiness & All Sports", [[652, 432], [734, 538]]),
+    leg("Garden of Happiness & All Sports", "Country Hill Real Estate", [[838, 588]]),
     leg("Medicine Man Hilton", "Black House (1300 Riverpath Rd)", [[674, 412], [612, 358]]),
-    leg("Black House (1300 Riverpath Rd)", "Outdoor Shooting Range", [[448, 286], [374, 256]]),
+    leg("Black House (1300 Riverpath Rd)", "Outdoor Shooting Range", [[448, 286], [368, 256]]),
     leg("Outdoor Shooting Range", "Garden of Happiness & All Sports", [[382, 344], [588, 496], [708, 576]]),
-    leg("811 Walnut St. (The Finns)", "County Courthouse & Jail", [[598, 616]]),
-    leg("Port Saint Jude (116 Main · 15 mi)", "Skotos Strip (Rivermen Field)", [[1232, 212], [948, 166], [816, 172]]),
+    leg("811 Walnut St. (The Finns)", "County Courthouse & Jail", [[584, 616]]),
+    leg("Port Saint Jude (116 Main · 15 mi)", "Skotos Strip (Rivermen Field)", [[1232, 212], [948, 166], [816, 174]]),
     leg("Skotos Strip (Rivermen Field)", "Black House (1300 Riverpath Rd)", [[886, 194], [1166, 224], [1148, 294], [798, 348]]),
-    leg("Black House (1300 Riverpath Rd)", "County Courthouse & Jail", [[604, 424]]),
-    leg("Broad St. & Quist’s Jewelry", "Black House (1300 Riverpath Rd)", [[540, 446]]),
+    leg("Black House (1300 Riverpath Rd)", "County Courthouse & Jail", [[592, 412]]),
+    leg("Broad St. & Quist’s Jewelry", "Black House (1300 Riverpath Rd)", [[532, 436]]),
   ];
 
   const v = (id, place, label, locator, note, refs) => ({ id, place, label, locator, note, refs });
@@ -2796,10 +2837,11 @@ function medicineMan() {
     title, author, category, companion,
     preview: [0, 0, 1400, 960],
     brief,
-    note: "Schematic regional map of fictional Medicine Man (state deliberately unnamed per Tor Books 2010 canon), the river valley, the 960-acre Skotos Strip on the north bank between Greenwood and Old Willow, Port Saint Jude fifteen miles east across the Route 37 bridge, Martha Murrey’s office seven miles southwest, and the Brompton Lake woods road. All coordinates are schematic estimates grounded in textual mileage and street addresses.",
+    note: "Schematic town-and-valley survey of fictional Medicine Man (state deliberately unnamed per Tor Books 2010 canon), the river valley, the 960-acre Skotos Strip on the north bank between Greenwood and Old Willow, Port Saint Jude fifteen miles east across the Route 37 bridge, Martha Murrey’s office seven miles southwest, and the Brompton Lake woods road. All coordinates are schematic estimates grounded in textual mileage and street addresses.",
     sources: mmSources,
     geography: {
       chart: "land",
+      survey: true,
       allEstimated: true,
       brief,
       climate: "none",
@@ -2823,19 +2865,19 @@ function medicineMan() {
     places: {
       settlements: spots,
       titles: {
-        "NORTH BANK · THE SKOTOS STRIP (960 ACRES)": { at: [686, 108], size: 12, kind: "region" },
-        "DOWNTOWN MEDICINE MAN": { at: [642, 466], size: 12, kind: "polity" },
-        "THE RIVER": { at: [974, 246], size: 11, kind: "river" },
-        "BROMPTON LAKE": { at: [1274, 868], size: 11, kind: "sea" },
-        "STATE ROUTE 37": { at: [1044, 152], size: 10.5, kind: "region" },
-        "SOUTHWEST ROAD (7 MI)": { at: [186, 654], size: 10.5, kind: "region" },
+        "NORTH BANK · THE SKOTOS STRIP (960 ACRES)": { at: [686, 110], size: 12, kind: "region" },
+        "DOWNTOWN MEDICINE MAN": { at: [648, 456], size: 12, kind: "polity" },
+        "THE RIVER": { at: [978, 266], size: 11, kind: "river" },
+        "BROMPTON LAKE": { at: [1302, 856], size: 11, kind: "sea" },
+        "STATE ROUTE 37": { at: [1044, 150], size: 10.5, kind: "region" },
+        "SOUTHWEST ROAD (7 MI)": { at: [186, 636], size: 10.5, kind: "region" },
       },
       details: {
-        "Greenwood Rd": { at: [464, 212], minZoom: 1.5, offset: [-26, 0] },
+        "Greenwood Rd": { at: [472, 212], minZoom: 1.5, offset: [-26, 0] },
         "Old Willow Rd": { at: [902, 216], minZoom: 1.5, offset: [28, 0] },
-        "Route 37 Bridge": { at: [1236, 238], minZoom: 1.5, offset: [32, -8] },
-        "Public Library & Post Office": { at: [614, 548], minZoom: 1.7, offset: [-16, 16] },
-        "Broad St. Pawnshop": { at: [528, 578], minZoom: 1.7, offset: [-16, 18] },
+        "Route 37 Bridge": { at: [1236, 236], minZoom: 1.5, offset: [32, -8] },
+        "Public Library & Post Office": { at: [677, 508], minZoom: 1.7, offset: [16, -12] },
+        "Broad St. Pawnshop": { at: [524, 548], minZoom: 1.7, offset: [-16, 16] },
         "Medicine Man Diner": { at: [754, 626], minZoom: 1.7, offset: [20, 14] },
         "Later suburb of Riverscene": { at: [764, 216], minZoom: 1.6, offset: [0, 14] },
       },
@@ -2987,6 +3029,36 @@ function medicineMan() {
             v("end/battle", "Skotos Strip (Rivermen Field)", "Rivermen & Lupine’s pelt", "Letter 41, pp. 278–284", "While Nicholas phones from the trunk, Bax strips Lupine’s wolfskin and invokes three eight-foot Rivermen across the future Riverscene tract.", [13]),
             v("end/zwart", "Black House (1300 Riverpath Rd)", "Zwart’s farewell & trunk sealed", "Letters 41–42, pp. 284–291", "Old Nick drops his disguise with his gold-headed crutch as Zwart Black and leaves for faerie with Martha.", [13]),
             v("end/trial", "County Courthouse & Jail", "30 days reading Dickens", "Letter 44, pp. 295–297", "Downtown on Trial Day, “George” receives thirty days reading Dickens and Mopsa the Fairy at the Public Library while Kate Finn forgives him.", [13]),
+          ],
+        },
+        {
+          name: "Doris Griffin’s Errands & Return",
+          time: "Letters 2, 5, 18, 23, 40 & 42",
+          refs: [1, 2, 6, 9, 13],
+          stops: ["Country Hill Real Estate", "Black House (1300 Riverpath Rd)", "Lakeshore Inn · Brompton Lake", "Port Saint Jude (116 Main · 15 mi)", "Skotos Strip (Rivermen Field)", "Black House (1300 Riverpath Rd)"],
+          note: "From her Country Hill desk Doris introduces Bax to Lakeshore Inn, drives him east to Port Saint Jude and the Skotos Strip, quits town after Black House unnerves her, and hurries back after Ted’s weeping ghost warns of siege night.",
+          visits: [
+            v("doris/desk", "Country Hill Real Estate", "First office referral", "Letters 2 & 5, pp. 18, 32", "Doris fields Bax’s inquiry on Black House and leaves a handwritten lunch invitation at his door.", [1, 2]),
+            v("doris/visit", "Black House (1300 Riverpath Rd)", "Lunch note & cellar raid", "Letters 5 & 31, pp. 32, 225", "She becomes Bax’s lover and stands beside him through the midnight cellar rescue of Cathy and Orizia.", [2, 13]),
+            v("doris/lake", "Lakeshore Inn · Brompton Lake", "Ted’s wedding band", "Letters 5 & 23, pp. 36, 189", "Over lunch at Brompton Lake, Doris slips late husband Ted’s gold wedding ring onto Bax’s finger.", [2, 9]),
+            v("doris/psj", "Port Saint Jude (116 Main · 15 mi)", "Coin appraisal & bridge", "Letter 18, pp. 124–126", "Doris guides Bax fifteen miles east to sell a Greek gold coin before crossing the Route 37 bridge.", [6]),
+            v("doris/strip", "Skotos Strip (Rivermen Field)", "False Doris in the car", "Letter 18, pp. 128–133", "Walking the oak bluffs opposite Black House, Doris waves frantically as Lupine impersonates her in her car.", [6]),
+            v("doris/return", "Black House (1300 Riverpath Rd)", "Wet TAG handkerchief warning", "Letter 42, pp. 289–291", "After quitting for Minneapolis, Doris rushes back on Ted’s ghostly warning to help seal Nicholas in AQ1313’s trunk.", [13]),
+          ],
+        },
+        {
+          name: "Old Nick & Limousine AQ1313",
+          time: "Letters 14, 17–20, 22 & 41–42",
+          refs: [0, 5, 6, 7, 13],
+          stops: ["Riverman Inn (15 Riverpath Rd)", "Black House (1300 Riverpath Rd)", "Hospital Parking Lot", "AAAA Autos of the World", "Lakeshore Inn · Brompton Lake", "Black House (1300 Riverpath Rd)"],
+          note: "Posing first as a limping vagrant along Riverpath Road, Old Nick (Zwart Black) enters Black House as butler, fetches grim evidence from the hospital lot, oversees Joe’s overhaul of limousine AQ1313, and seals Nicholas in its rear trunk on siege night.",
+          visits: [
+            v("nick/road", "Riverman Inn (15 Riverpath Rd)", "Tramp along Riverpath", "Letters 1 & 17, pp. 9, 118", "Toby and a limping tramp appear on the quiet Riverpath corridor between the motel and Black House.", [0, 7]),
+            v("nick/hired", "Black House (1300 Riverpath Rd)", "Butler hired & garage keys", "Letters 14, 17–20, pp. 108, 137", "Once Les Nilsen burns the garage padlocks exposing AQ1313, Bax hires Old Nick to fit the ground-floor suite.", [5, 7]),
+            v("nick/hosp", "Hospital Parking Lot", "Nurse’s severed head", "Letter 18, p. 122", "After Lupine kills a nurse outside the hospital, Old Nick delivers the grim parcel found by the meter box.", [6]),
+            v("nick/joe", "AAAA Autos of the World", "Three-axle overhaul", "Letters 17 & 20, pp. 117, 151", "Mechanic Joe tunes the vintage six-door, three-axle limousine and attaches plate AQ1313.", [7]),
+            v("nick/roadtest", "Lakeshore Inn · Brompton Lake", "First solo night drive", "Letters 23 & 26, pp. 182, 203", "On Brompton Lake’s wooded lane the heavy armored limousine carries Bax and Doris safely through a wolf ambush.", [13]),
+            v("nick/unmask", "Black House (1300 Riverpath Rd)", "Trunk locked & crutch lifted", "Letters 41–42, pp. 284–291", "Helping trap Nicholas back inside AQ1313’s trunk with Doris’s phone, Old Nick reveals himself as Zwart Black.", [13]),
           ],
         },
       ],

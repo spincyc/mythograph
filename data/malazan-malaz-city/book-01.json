@@ -1,0 +1,346 @@
+{
+  "title": "Deadhouse Landing",
+  "series": "Path to Ascendancy",
+  "limits": "Pre-Empire Malaz City (~1058 BS): Wu and Dancer claim Smiley’s Tavern, probe the Deadhouse, withstand Geffen and the Napan raid across the river bridges, and seize Mock’s Hold.",
+  "sources": [
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Prologue & Ch. 1–4",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 5–12",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 13–17",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 18–19 & Epilogue"
+  ],
+  "routes": [
+    {
+      "name": "Wu & Dancer — Seizing Malaz",
+      "major": true,
+      "time": "Pre-Empire (~1058 BS)",
+      "tint": "#2b5b84",
+      "stops": [
+        "Smiley’s Tavern", "The Deadhouse", "Centre Docks", "The Deadhouse", "Smiley’s Tavern", "Rampart Way",
+        "Mock’s Hold"
+      ],
+      "note": "Wu and Dancer turn Smiley’s into their base, walk the Deadhouse yard despite its guardians, acquire the ship Twisted at the wharf, and climb Rampart Way to oust Mock’s captains.",
+      "refs": [0, 1, 2, 3],
+      "visits": [
+        {
+          "id": "dl-wu/smileys-base",
+          "place": "Smiley’s Tavern",
+          "label": "Buying the waterfront bar",
+          "locator": "Ch. 1–2",
+          "note": "Wu refuses to change the bar’s ridiculous name while Dancer circles the alleys to shake pursuit and Urko cooks in back.",
+          "refs": [0]
+        },
+        {
+          "id": "dl-wu/deadhouse-probe",
+          "place": "The Deadhouse",
+          "label": "Walking the haunted yard",
+          "locator": "Ch. 3–4",
+          "note": "Word spreads along the quays that the odd Dal Honese mage has walked straight into the Deadhouse grounds unharmed.",
+          "refs": [0]
+        },
+        {
+          "id": "dl-wu/twisted-wharf",
+          "place": "Centre Docks",
+          "label": "Acquiring the Twisted",
+          "locator": "Ch. 4",
+          "note": "Wu strolls to the lonely far end of the pier with Cartheron trailing behind and points his walking stick at the shunned ship Twisted.",
+          "refs": [0]
+        },
+        {
+          "id": "dl-wu/deadhouse-passage",
+          "place": "The Deadhouse",
+          "label": "Bringing Tayschrenn through",
+          "locator": "Ch. 17–18",
+          "note": "Kellanved pulls exhausted Tayschrenn out through the Azath House so pursuing priests believe him entombed, pushing past scowling Faro and Trenech.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "dl-wu/smileys-muster",
+          "place": "Smiley’s Tavern",
+          "label": "Muster before the climb",
+          "locator": "Ch. 19",
+          "note": "With Geffen dead and half Lee’s crew allied to them, Kellanved leaves wounded Cartheron under guard at Smiley’s and gathers fifty fighters.",
+          "refs": [3]
+        },
+        {
+          "id": "dl-wu/rampart-climb",
+          "place": "Rampart Way",
+          "label": "Puffing up the switchbacks",
+          "locator": "Ch. 19",
+          "note": "Kellanved, Dancer, Dassem, Tayschrenn, Surly, and Lee wind up the cliff staircase while Lubben yields the arched gate tunnel above.",
+          "refs": [3]
+        },
+        {
+          "id": "dl-wu/mocks-hall",
+          "place": "Mock’s Hold",
+          "label": "Claiming command of Malaz",
+          "locator": "Ch. 19 & Epilogue",
+          "note": "Claiming captain’s rank through ownership of the Twisted, Kellanved names himself admiral; Lee slays Guran in the hall and the crew packs out of Smiley’s.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Sureth & the Napan Crew",
+      "major": true,
+      "time": "Pre-Empire (~1058 BS)",
+      "tint": "#8b3a3a",
+      "stops": ["Malaz Bay", "Centre Docks", "Smiley’s Tavern", "Coop’s Hanged Man Inn", "Rampart Way", "Mock’s Hold"],
+      "note": "Exiled Napans Sureth, Cartheron, Urko, and Hawl land in Malaz Harbour, turn Smiley’s into an underworld rival to Geffen, recruit Nedurian at Coop’s, and ascend to Mock’s Hold.",
+      "refs": [0, 1, 2, 3],
+      "visits": [
+        {
+          "id": "dl-surly/bay-arrival",
+          "place": "Malaz Bay",
+          "label": "Honest Avarice enters harbour",
+          "locator": "Ch. 4",
+          "note": "After surviving an ambush at sea, Cartheron drops anchor in Malaz Harbour and scans the depleted privateer fleet.",
+          "refs": [0]
+        },
+        {
+          "id": "dl-surly/docks-watch",
+          "place": "Centre Docks",
+          "label": "Pier toughs and repairs",
+          "locator": "Ch. 4 & Ch. 15",
+          "note": "Cartheron carries his kitbag up the pier past Geffen’s lounging street toughs, and later heats pitch beside the Twisted as Surly marches out with guards.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "dl-surly/smileys-stand",
+          "place": "Smiley’s Tavern",
+          "label": "Holding the boarded-up bar",
+          "locator": "Ch. 4, 13 & 17",
+          "note": "Surly keeps watch behind Smiley’s windows beside Urko and Nedurian, refusing to flee when Napan raiders storm the town.",
+          "refs": [0, 2]
+        },
+        {
+          "id": "dl-surly/coops-parley",
+          "place": "Coop’s Hanged Man Inn",
+          "label": "Meeting Nedurian at Coop’s",
+          "locator": "Ch. 12",
+          "note": "Urko and a scarred serving-girl slip into Coop’s low-ceilinged booth, where retired mage Nedurian offers his services to Smiley’s faction.",
+          "refs": [1]
+        },
+        {
+          "id": "dl-surly/rampart-ascent",
+          "place": "Rampart Way",
+          "label": "Marching up in force",
+          "locator": "Ch. 19",
+          "note": "Surly climbs Rampart Way alongside Kellanved, Dancer, and Lee after breaking Geffen’s grip on the waterfront black market.",
+          "refs": [3]
+        },
+        {
+          "id": "dl-surly/hold-council",
+          "place": "Mock’s Hold",
+          "label": "Watching Lee’s duel",
+          "locator": "Ch. 19",
+          "note": "Inside Mock’s great hall Surly nods silent consent for Lee to answer Captain Guran’s knife challenge on Kellanved’s behalf.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Dassem Ultor at the Bridges",
+      "major": true,
+      "time": "Pre-Empire (~1058 BS)",
+      "tint": "#6d5232",
+      "stops": ["Smiley’s Tavern", "Stonemason’s Bridge", "Smiley’s Tavern", "Rampart Way", "Mock’s Hold"],
+      "note": "Choosing the narrowest river span, Dassem Ultor holds Stonemason’s Bridge single-handedly through the storm against Napan columns before leading the final march up Rampart Way.",
+      "refs": [2, 3],
+      "visits": [
+        {
+          "id": "dl-dassem/war-council",
+          "place": "Smiley’s Tavern",
+          "label": "Picking the narrowest span",
+          "locator": "Ch. 17",
+          "note": "As wind-devils lash the streets and Jack marks three south-channel bridges as choke points, Dassem asks which arch is narrowest.",
+          "refs": [2]
+        },
+        {
+          "id": "dl-dassem/bridge-stand",
+          "place": "Stonemason’s Bridge",
+          "label": "Solo vigil on the arch",
+          "locator": "Ch. 17–18",
+          "note": "Standing alone a quarter way up the wet stone arch while Lee’s gang watches from an alley, Dassem turns back two Napan columns until pink dawn.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "dl-dassem/return-smileys",
+          "place": "Smiley’s Tavern",
+          "label": "Winning Lee’s defection",
+          "locator": "Ch. 18",
+          "note": "Blood-crusted yet unbroken after dawn, Dassem walks back to the shattered common room of Smiley’s with Lee’s crew swearing to his side.",
+          "refs": [3]
+        },
+        {
+          "id": "dl-dassem/rampart-lead",
+          "place": "Rampart Way",
+          "label": "Vanguard on the cliff stairs",
+          "locator": "Ch. 19",
+          "note": "Dassem leads the main party up the rain-slick switchbacks of Rampart Way ahead of wounded Dancer and puffing Kellanved.",
+          "refs": [3]
+        },
+        {
+          "id": "dl-dassem/hold-challenge",
+          "place": "Mock’s Hold",
+          "label": "Offering to fight Guran",
+          "locator": "Ch. 19",
+          "note": "When Captain Guran selects Lee as Kellanved’s champion in the great hall, Dassem steps forward to take her place until she insists on fighting.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Tattersail & Mock’s Fall",
+      "major": false,
+      "time": "Pre-Empire (~1058 BS)",
+      "tint": "#7a4d7b",
+      "stops": ["Mock’s Hold", "Rampart Way", "The Deadhouse", "The Lightings", "Mock’s Hold"],
+      "note": "After Agayla hangs a dark woven banner in Mock’s hall, Tattersail flees Mock’s banquet down Rampart Way, meets Agayla by the Deadhouse square, and returns at dawn to leave him.",
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "dl-sail/east-battlements",
+          "place": "Mock’s Hold",
+          "label": "Parley on the east wall",
+          "locator": "Ch. 2 & Ch. 5",
+          "note": "Tattersail joins pirate admiral Mock on the east battlements above the harbour and later recoils from Agayla’s ominous woven hall-hanging.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "dl-sail/rampart-flight",
+          "place": "Rampart Way",
+          "label": "Tearing her gown in flight",
+          "locator": "Ch. 15",
+          "note": "Sensing a storm of power below, Tattersail bolts from Mock’s dinner table, rips the hem off her dress, and races down Rampart Way.",
+          "refs": [2]
+        },
+        {
+          "id": "dl-sail/deadhouse-square",
+          "place": "The Deadhouse",
+          "label": "Watching the Azath gate",
+          "locator": "Ch. 15",
+          "note": "Beside Agayla in the small square facing the Deadhouse, Tattersail watches Wu speak with short guardian Faro before a shockwave knocks her out.",
+          "refs": [2]
+        },
+        {
+          "id": "dl-sail/manor-return",
+          "place": "The Lightings",
+          "label": "Predawn walk through the manors",
+          "locator": "Ch. 15",
+          "note": "Waking sodden with dew in the silent street, Tattersail nurses a splitting headache through the Manor House district toward the cliff.",
+          "refs": [2]
+        },
+        {
+          "id": "dl-sail/hold-parting",
+          "place": "Mock’s Hold",
+          "label": "Ending ties with Mock",
+          "locator": "Ch. 15",
+          "note": "Slipping past sleepy predawn guards to the top floor, Tattersail discards the ruined gown and tells a shaken Mock they are finished.",
+          "refs": [2]
+        }
+      ]
+    },
+    {
+      "name": "Nedurian, Geffen & the Mages",
+      "major": false,
+      "time": "Pre-Empire (~1058 BS)",
+      "tint": "#4f6d4a",
+      "stops": ["Centre Docks", "Golden Gyrfalcon", "Market Quarter", "Agayla’s Shop", "Obo’s Tower"],
+      "note": "Retired mage Nedurian fishes at the high wharf until Geffen’s thugs drag him to the Golden Gyrfalcon; later Agayla fetches him from the Market Quarter to meet fearsome Obo.",
+      "refs": [0, 1, 2],
+      "visits": [
+        {
+          "id": "dl-ned/wharf-line",
+          "place": "Centre Docks",
+          "label": "Fishing off the high wharf",
+          "locator": "Prologue & Ch. 3",
+          "note": "Nedurian drops a fishing line from the harbour wharf and senses Mock’s Vane shiver far above before Geffen’s brawlers corner him.",
+          "refs": [0]
+        },
+        {
+          "id": "dl-ned/gyrfalcon",
+          "place": "Golden Gyrfalcon",
+          "label": "Reading a haunted dagger",
+          "locator": "Ch. 3",
+          "note": "Escorted upstairs past seven guards at Geffen’s coarse waterfront gambling hall, Nedurian examines a strange dagger that terrifies the crime boss.",
+          "refs": [0]
+        },
+        {
+          "id": "dl-ned/market-bench",
+          "place": "Market Quarter",
+          "label": "Apple on the market bench",
+          "locator": "Ch. 5",
+          "note": "Sitting in the sunny square of the Market Quarter listening to old gossips, Nedurian spots Agayla glaring from up the cobbled street.",
+          "refs": [1]
+        },
+        {
+          "id": "dl-ned/reach-lane",
+          "place": "Agayla’s Shop",
+          "label": "Watching the darkening bay",
+          "locator": "Ch. 17",
+          "note": "Before Agayla’s shop on the east-west cobbled lane down to the waterfront, Nedurian sees a blur of Warren fury skimming in from northeast.",
+          "refs": [2]
+        },
+        {
+          "id": "dl-ned/obo-meeting",
+          "place": "Obo’s Tower",
+          "label": "Summoned before Obo",
+          "locator": "Ch. 5",
+          "note": "Pacing briskly beside Agayla, Nedurian meets the bald, bony scarecrow Obo—a name spoken only in whispers among mainland mages.",
+          "refs": [1]
+        }
+      ]
+    },
+    {
+      "name": "Tayschrenn & the Overland Flank",
+      "major": false,
+      "time": "Pre-Empire (~1058 BS)",
+      "tint": "#445d6e",
+      "stops": ["Malaz River Mouth", "The Deadhouse", "Smiley’s Tavern", "Old Upper", "Mock’s Hold"],
+      "note": "As a wounded rival crawls out of the salt-marsh delta at dawn, Kellanved leads Tayschrenn from the Deadhouse to Smiley’s while Dujek and Jack circle overland behind Mock’s Hold.",
+      "refs": [3],
+      "visits": [
+        {
+          "id": "dl-flank/salt-marsh",
+          "place": "Malaz River Mouth",
+          "label": "Dawn stir in the salt marsh",
+          "locator": "Ch. 18",
+          "note": "Seabirds burst over the swampy river delta as a mud-caked, throat-wounded combatant hauls himself onto a sandbar and vanishes into darkness.",
+          "refs": [3]
+        },
+        {
+          "id": "dl-flank/azath-exit",
+          "place": "The Deadhouse",
+          "label": "Stepping out into sunlight",
+          "locator": "Ch. 18",
+          "note": "Tayschrenn wakes leaning against the gritty Deadhouse wall beside Kellanved, who hustles him past the halberd-bearing guardian at the gate.",
+          "refs": [3]
+        },
+        {
+          "id": "dl-flank/smileys-plan",
+          "place": "Smiley’s Tavern",
+          "label": "Dividing the assault force",
+          "locator": "Ch. 19",
+          "note": "At Smiley’s Kellanved sends Jack and Tocaras with twenty fighters and Dujek and Choss with twenty more to flank the citadel from inland.",
+          "refs": [3]
+        },
+        {
+          "id": "dl-flank/old-upper",
+          "place": "Old Upper",
+          "label": "Overland march behind the city",
+          "locator": "Ch. 19",
+          "note": "Setting out before nightfall, Dujek and Jack lead their flanking companies overland past the western terraces to climb behind Mock’s Hold.",
+          "refs": [3]
+        },
+        {
+          "id": "dl-flank/hold-rear",
+          "place": "Mock’s Hold",
+          "label": "Closing the rear approaches",
+          "locator": "Ch. 19",
+          "note": "Securing the landward rim above the Hold, the flanking columns seal off escape as Kellanved’s main party walks into the hall.",
+          "refs": [3]
+        }
+      ]
+    }
+  ]
+}

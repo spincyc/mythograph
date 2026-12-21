@@ -94,7 +94,10 @@ function buildUrth(repo) {
   placesDoc.settlements["Matachin Tower"] = [748, 698, -12, -6, 0, 1, "fortress"];
   placesDoc.settlements["Citadel"] = [766, 706, 12, -2, 1, 1, "fortress"];
   placesDoc.settlements["Necropolis"] = [744, 722, -12, 10, 0, 1, "ruin"];
-  placesDoc.settlements["Old Nessus"] = [705, 798, -10, 6, 0, 1, "ruin"];
+  placesDoc.settlements["Old Nessus"] = [705, 798, 12, 4, 0, 1, "ruin"];
+
+  // Northern frontier: clear Northern jungle and Ascian camp tent peak south of boundaries[1]
+  placesDoc.settlements["Ascian camp"] = [778, 47, -12, 5, 0, 1, "camp"];
 
   // NE mountain cluster spacing
   placesDoc.settlements["Mount Typhon"] = [1017, 164, -12, -4, 0, 1, "landmark"];
@@ -108,8 +111,9 @@ function buildUrth(repo) {
   placesDoc.settlements["Brook Madregot"] = [1054, 266, 11, 3, 0, 1, "landmark"];
 
   // De-overlap Ctesiphon's Cross & add equatorial Ascia/Uroboros + polar Glacies/Ice Isles titles
+  placesDoc.titles["Northern jungle"] = [878, 48, -2, 16, "forest"];
   placesDoc.titles["Ctesiphon’s Cross"] = [622, 588, -10, 10.5, "region"];
-  placesDoc.titles["Ascia"] = [648, 28, -2, 16, "region"];
+  placesDoc.titles["Ascia"] = [640, 30, -2, 16, "region"];
   placesDoc.titles["River Uroboros"] = [1258, 48, 6, 12.5, "river"];
   delete placesDoc.titles["To the Southern Isles"];
   placesDoc.titles["Ice Isles · Glacies"] = [258, 926, 0, 14, "sea"];

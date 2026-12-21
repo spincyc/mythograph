@@ -113,8 +113,9 @@ Open the picture at full size. Then look at each quarter enlarged, with `--crop 
 5. Can I follow each line from one end to the other with a finger?
 6. What would someone who loves this book say is missing or wrong?
 7. Which part looks drawn by a machine in a hurry? Straight coasts, evenly spaced hills, ten identical boxes, a line through a word.
+8. Does the silhouette match the parent map and canonical cartography? Compare any regional sheet side by side against its collection’s world map, and inspect zoomed `--crop` renders of major `places.regions` boxes.
 
-`review.js` finds collisions, empty areas and bad wording. Clear everything under MUST FIX. It cannot tell you whether the picture is good. The seven questions can.
+`review.js` finds collisions, empty areas, blob coastlines, rectangular biomes, templated visits and bad wording. Clear everything under MUST FIX. It cannot tell you whether the picture is good. The eight questions can.
 
 ### 7. Redraw
 
@@ -140,6 +141,7 @@ Write them last, when you know what the picture shows.
 - **Notes** on people, places and journeys: two or three sentences, under 45 words. Say who does what. Present tense.
 - **Captions on the sheet**: seven words at most. “Krait dies”, “Horn sails by night”.
 - **Where it is in the book**: “Ch. 13–15”, “Book 7, §136”, “S2E4”.
+- **No programmatic fallback or templated visit notes**: Every `visit.note` must narrate an actual scene in original prose. Never emit mechanical fallback templates such as “X passes through Y during Z” or “X reaches Y (Book)”. If a route stop lacks an authored scene note and chapter locator, omit `visits` on that route rather than padding JSON.
 
 | Not this | This |
 | --- | --- |
@@ -159,7 +161,7 @@ For a **new sheet**, in this order:
 3. Update shared registers according to your workflow:
    - **Parallel wave (`make tasks`):** Do not edit `data/works/`, `data/plates/`, `data/taxonomy.json`, `data/citations.json` or `README.md` directly. Keep changes to your sheet directories, `tools/generators/`, your regression test and `patches/<group>.json`, then integrate once with `make merge-patches` (see [Drawing in parallel](../../README.md#drawing-in-parallel)).
    - **Direct single-sheet registration:** In `data/works/<subject>.json`, give each work of the group `"sheet": "<id>"` and `"book": "<its title exactly as in books/>"`. Add a licence line in `docs/volume-plates.md` only if you used external map data that requires attribution. **Never hand-edit `<!-- guide ... -->` blocks** in `README.md` — run `node tools/guide.js` to regenerate catalog tables and counts automatically from the live `STAGE` sheets.
-4. Check structural depth with `make depth-audit` (or `node tools/depth.js`). Meet depth floors with substantive, sourced literary additions — never pad JSON or add unsupported routes merely to raise byte counts.
+4. Check structural depth with `make depth-audit` (or `node tools/depth.js`). Meet depth floors with substantive, sourced literary additions — never pad JSON with smoothed oval coastlines, 4-corner rectangular biomes, unsupported routes, or programmatic fallback / templated visit notes merely to raise byte counts.
 
 For a **redrawn sheet**, keep the sheet’s id and every place, person and event id that is still right. People have linked to them. List the ones you drop.
 

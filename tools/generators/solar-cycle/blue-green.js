@@ -45,9 +45,17 @@ function buildBlueGreen(repo) {
   if (canonical.length !== 9) {
     throw new Error("solar-blue-green: expected 9 canonical coastlines, found " + canonical.length);
   }
-  canonical[1] = smoothEllipse(53, 67.5, 6.2, 14.5, 36);
-  canonical[2] = smoothEllipse(91, 66.0, 6.2, 15.5, 36);
+  canonical[1] = smoothEllipse(56.5, 66.0, 10.5, 10.5, 36);
+  canonical[2] = smoothEllipse(87.5, 66.0, 10.5, 10.5, 36);
   land.coast = canonical;
+  // Soften The Pit island woodland (forests[2]) into an organic lobed contour (rectFill < 0.72)
+  if (Array.isArray(land.forests) && land.forests.length > 2) {
+    land.forests[2] = [
+      [626, 404], [634, 384], [652, 370], [670, 386], [696, 368],
+      [710, 392], [692, 410], [708, 434], [682, 446], [662, 426],
+      [636, 442], [638, 418],
+    ];
+  }
   if (Array.isArray(land.blocks)) {
     land.blocks = land.blocks.filter(b => !(b.minZoom && b.minZoom > 1));
   }
@@ -93,11 +101,27 @@ function buildBlueGreen(repo) {
     kind: "fortress",
   };
 
-  // Nudge He-pen-sheep’s Camp cleanly inland off Shadelow's shoreline
+  // Fix coastal & border label clips cleanly inland
+  places.settlements["The Landing"] = {
+    at: [316, 172],
+    offset: [0, 16],
+    kind: "landmark",
+  };
   places.settlements["He-pen-sheep’s Camp"] = {
-    at: [524, 444],
-    offset: [12, -6],
+    at: [472, 458],
+    offset: [0, 14],
     kind: "camp",
+  };
+  places.settlements["The Nadi Landing"] = {
+    at: [1112, 690],
+    offset: [10, -10],
+    kind: "landmark",
+  };
+  places.settlements["New Viron"] = {
+    at: [1026, 458],
+    offset: [12, -14],
+    major: true,
+    kind: "port",
   };
 
   // Spread crowded Blanko / Soldo / Fava's Hill / The Cornfields cluster
@@ -107,7 +131,7 @@ function buildBlueGreen(repo) {
   places.settlements["Soldo"] = { at: [1308, 330], offset: [12, 4], major: true, kind: "capital" };
 
   // Promote / add missing canonical stops cleanly without label crowding
-  places.settlements["Land of Fires"] = { at: [484, 332], offset: [12, -4], kind: "camp" };
+  places.settlements["Land of Fires"] = { at: [464, 344], offset: [0, 16], kind: "camp" };
   places.settlements["Beled"] = { at: [1004, 286], offset: [12, 4], kind: "port" };
   places.settlements["Great Sewer"] = { at: [136, 448], offset: [10, 14], kind: "ruin" };
   places.settlements["Breeding Swamps"] = { at: [148, 578], offset: [0, 16], kind: "landmark" };
@@ -118,8 +142,8 @@ function buildBlueGreen(repo) {
   }
 
   // Adjust nearby titles for crisp breathing room
-  places.titles["Shadelow"] = { at: [458, 384], angle: 0, size: 15, kind: "polity" };
-  places.titles["7 · the Neighbours"] = { at: [492, 474], angle: 0, size: 12, kind: "plain" };
+  places.titles["Shadelow"] = { at: [458, 392], angle: 0, size: 15, kind: "polity" };
+  places.titles["7 · the Neighbours"] = { at: [506, 488], angle: 0, size: 12, kind: "plain" };
   places.titles["15 · Fava dies"] = { at: [1304, 362], angle: 0, size: 12, kind: "plain" };
   places.titles["16 · Soldo beaten"] = { at: [1282, 434], angle: 0, size: 12, kind: "plain" };
   places.titles["Green"] = { at: [274, 608], angle: 0, size: 30, kind: "polity" };

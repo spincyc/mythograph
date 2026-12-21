@@ -9,6 +9,14 @@
 const { parseArgs } = require("node:util");
 const { compile } = require("./data");
 const { renderThumbSVG, plateLimit, plateStyle } = require("./build");
+const {
+  boilerplateVisits,
+  duplicateGenealogyNotes,
+  duplicateVisits,
+  floatingBlobCoastStats,
+  pebbleIslandCoastStats,
+  rectangularBiomeStats,
+} = require("./depth");
 const { typeWidth } = require("./type");
 const map = require("../atlas/cartography");
 const diagram = require("../atlas/render/diagram");
@@ -902,6 +910,65 @@ function reviewWords(world, add) {
       !prose.includes(run) && words(run).filter(w => small.has(w.toLowerCase())).length >= 2));
   if (wrong.length) add("look", "Capitals in a heading", `${count(wrong.length, "heading")}: ${list(wrong.map(s => quote(s.text)), 5)}`,
     "Capitalise the first word and proper names only.");
+  const bp = boilerplateVisits(world);
+  if (bp.total >= 10 && bp.share >= 0.25) {
+    add(
+      bp.share >= 0.40 ? "must" : "look",
+      "Templated visit notes",
+      `${bp.flaggedCount} of ${bp.total} visits (${Math.round(bp.share * 100)}%) repeat a boilerplate template${bp.topSkeleton ? `, led by ${quote(bp.topSkeleton)}` : ""}`,
+      "Write distinct, text-grounded prose for each scene, or omit visits on routine transit legs.",
+    );
+  }
+  const dv = duplicateVisits(world);
+  if (dv.total >= 10 && dv.share >= 0.25) {
+    add(
+      dv.diffStopShare >= 0.40 ? "must" : "look",
+      "Duplicate visit notes",
+      `${dv.dupCount} of ${dv.total} visits (${Math.round(dv.share * 100)}%) repeat identical prose across routes or stops${dv.topNote ? `, led by ${quote(dv.topNote)}` : ""}`,
+      "Write each route’s own perspective or merge overlapping routes instead of copying identical visit notes.",
+    );
+  }
+  const dg = duplicateGenealogyNotes(world);
+  if (dg.total >= 4 && dg.share > 0.25) {
+    add(
+      "must",
+      "Duplicate genealogy notes",
+      `${dg.matched} of ${dg.total} visits (${Math.round(dg.share * 100)}%) copy genealogy node notes verbatim`,
+      "Write visit notes specific to each route step instead of copying card notes verbatim.",
+    );
+  }
+}
+
+function reviewLandGeometry(world, add) {
+  const g = world.geography || {};
+  if ((g.chart || "land") !== "land" || g.survey) return;
+  const blob = floatingBlobCoastStats(world);
+  if (blob && blob.floating && blob.Q >= 0.70 && blob.S >= 0.93) {
+    add(
+      blob.N >= 100 ? "must" : "look",
+      "Blob coastline",
+      `floating coast polygon is near-oval (Q=${blob.Q.toFixed(2)}, solidity=${blob.S.toFixed(2)}, ${blob.N} vertices)`,
+      "Project verified parent coastlines or sculpt real bays, headlands, and peninsulas instead of smoothing an oval.",
+    );
+  }
+  const peb = pebbleIslandCoastStats(world);
+  if (peb.pebbleCount >= 8 && peb.share >= 0.35) {
+    add(
+      "look",
+      "Pebble island ovals",
+      `${peb.pebbleCount} of ${peb.smallCount} small floating islands (${Math.round(peb.share * 100)}%) are over-subdivided near-ovals`,
+      "Sculpt distinct island silhouettes or drop decorative smooth-oval pebbles.",
+    );
+  }
+  const biome = rectangularBiomeStats(world);
+  if (biome.total >= 2 && biome.share > 0.75) {
+    add(
+      biome.share >= 0.90 ? "must" : "look",
+      "Rectangular biome patches",
+      `${biome.rectCount} of ${biome.total} forest/desert patches (${Math.round(biome.share * 100)}%) are near-rectangular boxes`,
+      "Draw irregular, terrain-following woodland and desert shapes instead of 4-corner rectangles.",
+    );
+  }
 }
 
 function reviewTimeline(world, plate, add, tag = "") {
@@ -1125,6 +1192,7 @@ function review(source) {
   reviewLines(world, plate, drawn, cards, add);
   reviewBoard(world, add);
   reviewSpace(world, drawn, add);
+  reviewLandGeometry(world, add);
   reviewTimeline(world, plate, add);
   reviewDynamicAndInk(world, add);
   const bytes = Buffer.byteLength(renderThumbSVG(world)), limit = plateLimit(world);

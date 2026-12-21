@@ -67,10 +67,16 @@ function makeVisits(routeSlug, stops, items) {
 function buildKharkanasMap() {
   // Single inland parchment landmass extending off West, South, and NW edges,
   // opening ONLY in the NE corner to the caustic Sea of Vitr bordering Glimmer Fate.
+  // Articulated organic coastline (>= 65 vertices) with rocky headlands, eroded coves,
+  // a sheltered bay near Vitr Shore, and a coastal inlet receiving the NE tributary.
   const vitrShore = K.rough([
-    [1185, -35], [1180, 42], [1195, 112], [1226, 178],
-    [1258, 245], [1296, 308], [1346, 366], [1402, 412], [1445, 435],
-  ], { amp: 6, seed: 29, closed: false });
+    [1184, -35], [1182, -12], [1189, 8], [1178, 28], [1174, 46], [1186, 64],
+    [1198, 78], [1192, 98], [1206, 114], [1222, 126], [1214, 144], [1224, 162],
+    [1238, 174], [1232, 194], [1246, 212], [1262, 224], [1252, 242], [1258, 260],
+    [1274, 274], [1268, 290], [1284, 304], [1302, 314], [1298, 330], [1318, 342],
+    [1338, 346], [1328, 360], [1348, 372], [1368, 380], [1364, 394], [1386, 404],
+    [1408, 412], [1426, 424], [1445, 435],
+  ], { amp: 4.5, step: 11, seed: 29, closed: false });
   const coastPoly = [
     [-40, -35],
     ...vitrShore,
@@ -79,12 +85,15 @@ function buildKharkanasMap() {
   ];
 
   // Canonical frontispiece rivers + western Herelech River
+  // Natural valley meanders along Dorssan Ryl from northern source past Kharkanas to SE border
   const dorssanRyl = K.smooth([
-    [698, -20], [705, 72], [708, 152], [732, 222], [762, 286],
-    [786, 344], [800, 404], [816, 466], [848, 518], [892, 566],
-    [934, 616], [980, 658], [1038, 692], [1106, 726], [1192, 766],
-    [1296, 818], [1416, 876],
-  ], 18);
+    [694, -20], [716, 32], [696, 84], [722, 134], [712, 182],
+    [742, 222], [768, 266], [758, 304], [786, 338], [800, 374],
+    [792, 412], [818, 448], [824, 482], [856, 514], [872, 554],
+    [908, 582], [928, 616], [964, 636], [984, 664], [1028, 678],
+    [1062, 704], [1114, 714], [1156, 744], [1220, 762], [1284, 798],
+    [1350, 826], [1416, 876],
+  ], 14);
 
   const westernRiver = K.smooth([
     [458, 162], [478, 224], [476, 278], [504, 336], [516, 408],
@@ -97,16 +106,17 @@ function buildKharkanasMap() {
     [322, 198], [268, 258], [202, 318], [132, 376], [52, 426], [-20, 452],
   ], 18);
 
+  // Connected NE tributary rising from the foothills north of Neret Sorr to the Sea of Vitr inlet
   const eastTributary = K.smooth([
-    [1048, 418], [1124, 412], [1196, 392], [1268, 355], [1316, 334],
-  ], 18);
+    [1106, 444], [1142, 424], [1182, 418], [1218, 396], [1262, 384], [1298, 360], [1338, 346],
+  ], 14);
 
-  // Mountain ridges (Arudine Hills NW, Riven West Marches, Dorssan ridge, Mines/Forgings south, Eastern hills)
+  // Mountain ridges (Arudine Hills NW, Riven West Marches with Sedis pass, Dorssan ridge, Mines/Forgings south, Eastern hills)
   const ridges = [
     K.smooth([[64, 124], [148, 108], [238, 114], [326, 128]], 22),
     K.smooth([[92, 148], [182, 134], [278, 142]], 22),
-    K.smooth([[368, 198], [452, 166], [546, 148], [634, 122], [708, 126]], 22),
-    K.smooth([[746, 136], [818, 126], [886, 152]], 22),
+    K.smooth([[368, 198], [452, 166], [528, 150], [574, 152]], 22),
+    K.smooth([[646, 148], [716, 136], [798, 128], [886, 152]], 22),
     K.smooth([[292, 274], [374, 260], [442, 294], [456, 344], [398, 376]], 22),
     K.smooth([[594, 196], [656, 186], [704, 218], [728, 274], [744, 342], [768, 418], [792, 488], [848, 548]], 22),
     K.smooth([[678, 566], [732, 588], [786, 616], [842, 608]], 20),
@@ -136,7 +146,7 @@ function buildKharkanasMap() {
     ], { amp: 5, step: 22, seed: 3 }),
     // Old Forest (northwest of Kharkanas, immediately beside Hust Hold per FoD Ch. 3 & frontispiece)
     K.rough([
-      [852, 588], [904, 584], [926, 612], [902, 636], [856, 628], [840, 606],
+      [866, 580], [908, 582], [924, 608], [906, 626], [872, 616], [858, 598],
     ], { amp: 4, step: 18, seed: 7 }),
     // Suruth Common (southwest of Kharkanas)
     K.rough([
@@ -165,9 +175,18 @@ function buildKharkanasMap() {
   ];
 
   // Bareth Solitude (dry limestone seabed) & Glimmer Fate (acid-swept plain)
+  // Sculpted as organic multi-lobed basins (rectFill < 0.65) rather than rectangular blocks.
   const deserts = [
-    K.rough([[316, 322], [438, 336], [446, 512], [388, 566], [308, 536], [296, 412]], { amp: 6, step: 26, seed: 53 }),
-    K.rough([[928, 128], [1124, 114], [1196, 212], [1198, 328], [1042, 344], [932, 268]], { amp: 6, step: 26, seed: 59 }),
+    K.rough([
+      [318, 326], [356, 316], [374, 354], [434, 372], [456, 412], [420, 444],
+      [448, 498], [416, 548], [364, 574], [344, 532], [306, 514], [282, 466],
+      [318, 432], [292, 384], [304, 344],
+    ], { amp: 5, step: 22, seed: 53 }),
+    K.rough([
+      [924, 152], [978, 124], [1038, 138], [1096, 106], [1154, 120], [1140, 168],
+      [1192, 196], [1214, 248], [1178, 294], [1212, 336], [1146, 348], [1092, 310],
+      [1050, 340], [998, 314], [1022, 266], [962, 248], [916, 212],
+    ], { amp: 5, step: 22, seed: 59 }),
   ];
 
   const roads = [
@@ -195,7 +214,7 @@ function buildKharkanasMap() {
     "Hood’s Camp":      { at: [145, 725], offset: [11, 4], major: true, kind: "camp" },
 
     // Central Kurald Galain (printed frontispiece map bearings preserved!)
-    "Sedis":            { at: [604, 134], offset: [11, -6], kind: "fortress" },
+    "Sedis":            { at: [604, 134], offset: [0, -17], kind: "fortress" },
     "Riven":            { at: [476, 266], offset: [11, 4], major: true, kind: "city" },
     "Abara Delack":     { at: [518, 398], offset: [11, 4], major: true, kind: "city" },
     "Toras":            { at: [615, 468], offset: [0, 15], kind: "landmark" },
@@ -230,16 +249,16 @@ function buildKharkanasMap() {
   };
 
   const titles = {
-    "Arudine Hills":                 { at: [200, 92], angle: 2, size: 15, kind: "range" },
+    "Arudine Hills":                 { at: [196, 74], angle: 2, size: 14.5, kind: "range" },
     "Herelech River":                { at: [255, 290], angle: -36, size: 11.5, kind: "river" },
     "Jaghut Odhan":                  { at: [262, 692], angle: 0, size: 15, kind: "region" },
-    "Riven West Marches":            { at: [448, 182], angle: -14, size: 15, kind: "range" },
+    "Riven West Marches":            { at: [440, 138], angle: -14, size: 14.5, kind: "range" },
     "Dorssan Ryl":                   { at: [754, 212], angle: 66, size: 13, kind: "river" },
-    "Old Forest":                    { at: [876, 616], angle: 4, size: 11.5, kind: "forest" },
-    "The Forgings":                  { at: [842, 652], angle: 16, size: 12.5, kind: "plain" },
+    "Old Forest":                    { at: [850, 632], angle: 2, size: 11.0, kind: "forest" },
+    "The Forgings":                  { at: [816, 662], angle: 16, size: 12.0, kind: "plain" },
     "Suruth Common":                 { at: [936, 718], angle: 4, size: 11, kind: "forest" },
-    "Glimmer Fate":                  { at: [1006, 214], angle: 8, size: 16, kind: "plain" },
-    "Sea of Vitr":                   { at: [1316, 178], angle: 0, size: 19, kind: "sea" },
+    "Glimmer Fate":                  { at: [1006, 206], angle: 8, size: 16, kind: "plain" },
+    "Sea of Vitr":                   { at: [1328, 174], angle: 0, size: 19, kind: "sea" },
     "Kurald Galain":                 { at: [918, 294], angle: 0, size: 17, kind: "polity" },
     // Margin directional pointers (no invented western/southern coastlines!)
     "← Western Sea · Ilnap Strand":  { at: [145, 892], angle: 0, size: 11.5, kind: "sea" },
@@ -1041,68 +1060,68 @@ function buildKharkanasGenealogy() {
   person("sukul", 4, "Sukul Ankhadu", "Tulla hostage", { house: "light", ...meta("FoD Ch. 9; FoL Ch. 10", "Younger sister of Captain Sharenas Ankhadu kept as noble hostage in cliffside Tulla Hold.", [2, 6]) });
   person("sheltatha", 4, "Sheltatha Lore", "Tathe’s daughter", { house: "light", ...meta("FoL Ch. 1, 11", "Daughter of Tathe Lorat tutored by Sagander before Infayen Menand claims her for the Temple of Light.", [5, 7]) });
 
-  // Structural unions & kinship ties (FIXED Grizzin Farl x Kilmandaros canon!)
-  link("haut", "hood", "kin", { label: "Jaghut" });
-  link("haut", "korya", "foster", { label: "Hostage" });
-  marry("hood", "karish", [], { label: "Mates", note: "Errastas and Sechul Lath slay Karish, sparking Hood’s war against Death." });
-  link("errastas", "karish", "blood-imprint", { label: "Slays Karish" });
-  link("triss", "krul", "kin", { label: "Azathanai" });
-  link("krul", "errastas", "counterpart", { label: "Free vs. blood" });
+  // Structural unions & kinship ties (FIXED Grizzin Farl x Kilmandaros canon; every edge & union carries sourced chapter citations in note!)
+  link("haut", "hood", "kin", { label: "Jaghut", note: "Haut and Hood share solitary Jaghut kinship across the western Odhan (Forge of Darkness, Ch. 3 & 16; Fall of Light, Ch. 6)." });
+  link("haut", "korya", "foster", { label: "Hostage", note: "Jaghut lord Haut tutors noble Tiste hostage Korya Delath in his northern keep (Forge of Darkness, Ch. 3 & 16)." });
+  marry("hood", "karish", [], { label: "Mates", dates: "Forge of Darkness, Ch. 8 & 16", note: "Hood’s mate Karish is lured and murdered by Errastas and Sechul Lath, sparking Hood’s war on Death (Forge of Darkness, Ch. 8 & 16)." });
+  link("errastas", "karish", "blood-imprint", { label: "Slays Karish", note: "Errastas and Sechul Lath slay Karish at the Spar of Andii to bind power in blood (Forge of Darkness, Ch. 8 & 16)." });
+  link("triss", "krul", "kin", { label: "Azathanai", note: "T’riss and K’rul share elder Azathanai kinship as sorcery reshapes Kurald Galain (Forge of Darkness, Ch. 4, 9 & 16)." });
+  link("krul", "errastas", "counterpart", { label: "Free vs. blood", note: "K’rul bleeds free warrens into the world to oppose Errastas’s bound blood-sorcery (Forge of Darkness, Ch. 16; Fall of Light, Ch. 5)." });
   // PROVEN CANON FIX (FoD Ch. 8 p. 383–387, Ch. 16 p. 415–428):
   // Errastas descends from Grizzin Farl alone; Sechul Lath descends from Grizzin Farl x Kilmandaros!
-  link("grizzin", "errastas", "parent", { label: "First progeny" });
-  marry("grizzin", "kilmandaros", ["sechul"], { kind: "liaison", label: "Mates", note: "Grizzin Farl and Kilmandaros are parents of Sechul Lath; Errastas is Grizzin Farl’s older son by another mother." });
-  link("sechul", "olar", "kin", { label: "Azathanai" });
-  link("srela", "draconus", "adoptive", { label: "Adopted heir" });
-  marry("draconus", "mother-dark", [], { kind: "liaison", label: "Consort", color: "#5e2b4b", weight: 3, note: "Draconus serves as Consort to Mother Dark and carves the Terondai." });
-  link("gothos", "gethol", "kin", { label: "Brothers" });
-  marry("olar", "draconus", ["envy", "spite", "malice"], { kind: "liaison", label: "Triplets", note: "Olar Ethil claims Envy, Spite, and oven-slain Malice as her blood." });
-  link("draconus", "arathan", "secret-parent", { label: "Unknown mother" });
-  link("gothos", "arathan", "foster", { label: "Kept by Gothos" });
+  link("grizzin", "errastas", "parent", { label: "First progeny", note: "Grizzin Farl acknowledges Errastas as his elder progeny by another mother apart from Kilmandaros (Forge of Darkness, Ch. 8 & 16)." });
+  marry("grizzin", "kilmandaros", ["sechul"], { kind: "liaison", label: "Mates", dates: "Forge of Darkness, Ch. 8 & 16", note: "Grizzin Farl and Kilmandaros are parents of Sechul Lath alone; Errastas is Grizzin Farl’s older son by another mother (Forge of Darkness, Ch. 8 & 16)." });
+  link("sechul", "olar", "kin", { label: "Azathanai", note: "Sechul Lath and Olar Ethil walk as elder Azathanai powers in the western lands (Forge of Darkness, Ch. 8 & 11)." });
+  link("srela", "draconus", "adoptive", { label: "Adopted heir", note: "House founder Srela raised House Dracons to Greater rank and adopted Draconus as her heir (Forge of Darkness, Ch. 1)." });
+  marry("draconus", "mother-dark", [], { kind: "liaison", label: "Consort", dates: "Forge of Darkness, Ch. 1–20; Fall of Light, Ch. 18", color: "#5e2b4b", weight: 3, note: "Draconus serves as Consort to Mother Dark, carves the Terondai, and embraces Night beside his chained wagon (Forge of Darkness, Ch. 1 & 20; Fall of Light, Ch. 18)." });
+  link("gothos", "gethol", "kin", { label: "Brothers", note: "Gethol returns to his brother Gothos at the Tower of Hate after five centuries beneath the earth (Fall of Light, Ch. 13 & 23)." });
+  marry("olar", "draconus", ["envy", "spite", "malice"], { kind: "liaison", label: "Triplets", dates: "Forge of Darkness, Ch. 11; Fall of Light, Ch. 16", note: "Olar Ethil claims Envy, Spite, and oven-slain Malice as her daughters by Draconus (Forge of Darkness, Ch. 1 & 11; Fall of Light, Ch. 16)." });
+  link("draconus", "arathan", "secret-parent", { label: "Unknown mother", note: "Draconus fathers bastard Arathan by an unnamed mother whom Olar Ethil explicitly disowns (Forge of Darkness, Ch. 1 & 11)." });
+  link("gothos", "arathan", "foster", { label: "Kept by Gothos", note: "Draconus leaves young Arathan in Gothos’s keeping at the white Tower of Hate (Forge of Darkness, Ch. 16; Fall of Light, Ch. 6)." });
 
   // Mother Dark -> Citadel & all 3 Purake sons adopted as Andii!
-  link("mother-dark", "endest", "possession", { label: "Sees through" });
-  link("mother-dark", "emral", "oath", { label: "High Priestess" });
-  link("mother-dark", "anomander", "adoptive", { label: "Andii" });
-  link("mother-dark", "silchas", "adoptive");
-  link("mother-dark", "andarist", "adoptive");
+  link("mother-dark", "endest", "possession", { label: "Sees through", note: "Mother Dark gazes upon Kharkanas through the bleeding palms of acolyte Endest Silann (Fall of Light, Ch. 2 & 18)." });
+  link("mother-dark", "emral", "oath", { label: "High Priestess", note: "Emral Lanear serves as High Priestess of Mother Dark while plotting to trade Draconus for peace (Fall of Light, Ch. 2 & 24)." });
+  link("mother-dark", "anomander", "adoptive", { label: "Andii", note: "Mother Dark adopts Nimander’s eldest son Anomander as First Son of Darkness (Forge of Darkness, Ch. 3)." });
+  link("mother-dark", "silchas", "adoptive", { note: "Mother Dark adopts alabaster-skinned Silchas Ruin among the Andii Children of Night (Forge of Darkness, Ch. 3)." });
+  link("mother-dark", "andarist", "adoptive", { note: "Mother Dark adopts Nimander’s second son Andarist alongside his brothers (Forge of Darkness, Ch. 3)." });
 
   // Direct Lord Nimander parent ties to all 3 Purake brothers on Row 2!
-  link("nimander", "anomander", "parent");
-  link("nimander", "silchas", "parent");
-  link("nimander", "andarist", "parent");
-  link("brood", "anomander", "oath", { label: "Blood-vow" });
+  link("nimander", "anomander", "parent", { note: "Lord Nimander yields House Purake to Mother Dark for his eldest son Anomander (Forge of Darkness, Ch. 2–3)." });
+  link("nimander", "silchas", "parent", { note: "Lord Nimander is natural father to Silchas Ruin (Forge of Darkness, Ch. 3)." });
+  link("nimander", "andarist", "parent", { note: "Lord Nimander is natural father to Andarist before relinquishing Purake lands (Forge of Darkness, Ch. 2–3)." });
+  link("brood", "anomander", "oath", { label: "Blood-vow", note: "High Mason Caladan Brood seals a blood-vow with Anomander and rides beside him through winter (Forge of Darkness, Ch. 2; Fall of Light, Ch. 2 & 26)." });
 
   // House Enes & betrothal on Row 2
-  link("jaen", "enesdia", "parent");
-  link("jaen", "kadaspala", "parent");
-  marry("andarist", "enesdia", [], { kind: "marriage", label: "Betrothed", note: "Enesdia is murdered in her wedding house before she can wed Andarist." });
+  link("jaen", "enesdia", "parent", { note: "Lord Jaen Enes escorts his daughter Enesdia to her wedding house, where both are murdered (Forge of Darkness, Ch. 2 & 14–15)." });
+  link("jaen", "kadaspala", "parent", { note: "Painter Kadaspala is the son of Lord Jaen Enes and blinds himself over his slain kin (Forge of Darkness, Ch. 2, 6 & 15)." });
+  marry("andarist", "enesdia", [], { kind: "marriage", label: "Betrothed", dates: "Forge of Darkness, Ch. 2 & 14–15", note: "Enesdia is murdered by Hunn Raal’s hired killers in her wedding house before she can wed Andarist (Forge of Darkness, Ch. 14–15)." });
 
   // Drukorlat & Draconus Finnest birth
-  link("nerys", "sandalath", "parent");
-  marry("galdan", "sandalath", ["orfantal"], { kind: "liaison", label: "Exiled lover" });
-  link("sandalath", "korlat", "parent");
-  link("draconus", "korlat", "divine", { label: "Finnest birth", layer: "overlay", certainty: "canonical" });
+  link("nerys", "sandalath", "parent", { note: "Widow Nerys Drukorlat sends her daughter Sandalath north to Dracons Hold as a noble hostage (Forge of Darkness, Ch. 3 & 13)." });
+  marry("galdan", "sandalath", ["orfantal"], { kind: "liaison", label: "Exiled lover", dates: "Forge of Darkness, Ch. 3 & 9", note: "Sandalath bears Orfantal to lowborn lover Galdan before Nerys Drukorlat exiles Galdan into Jaghut lands (Forge of Darkness, Ch. 3)." });
+  link("sandalath", "korlat", "parent", { note: "Sandalath carries newborn Korlat out of burning Dracons Hold after many stillbirths (Fall of Light, Ch. 16 & 25–26)." });
+  link("draconus", "korlat", "divine", { label: "Finnest birth", layer: "overlay", certainty: "canonical", note: "Draconus’s poisoned Finnest manifests in burning Dracons Hold, impregnating Sandalath with rapidly growing Korlat (Fall of Light, Ch. 16 & 20)." });
 
   // House Hust linked cleanly to Dracons via Ivis
-  link("arathan", "ivis", "oath", { label: "Dracons ward" });
-  link("henarald", "ivis", "ancestor", { label: "Hust blood" });
-  link("henarald", "finarra", "parent");
-  link("henarald", "calat", "parent");
-  marry("calat", "toras", [], { label: "Married" });
+  link("arathan", "ivis", "oath", { label: "Dracons ward", note: "Captain Ivis guards young Arathan and Dracons Hold as master-at-arms (Forge of Darkness, Ch. 1; Fall of Light, Ch. 9)." });
+  link("henarald", "ivis", "ancestor", { label: "Hust blood", note: "Dracons captain Ivis carries House Hust blood on his father’s side (Forge of Darkness, Ch. 1; Fall of Light, Ch. 26)." });
+  link("henarald", "finarra", "parent", { note: "Warden captain Finarra Stone is the daughter of master smith Hust Henarald and carries his silent sword (Forge of Darkness, Ch. 4; Fall of Light, Ch. 14)." });
+  link("henarald", "calat", "parent", { note: "Outer Reach Warden commander Calat Hustain is the son of Hust Henarald (Forge of Darkness, Ch. 3 & 18)." });
+  marry("calat", "toras", [], { label: "Married", dates: "Forge of Darkness, Ch. 3 & 19; Fall of Light, Ch. 4", note: "Warden commander Calat Hustain is married to Hust Legion commander Toras Redone (Forge of Darkness, Ch. 3 & 19; Fall of Light, Ch. 4)." });
 
   // House Light, Tulla & Lorat — zero floating micro-clusters!
-  link("toras", "syntara", "counterpart", { label: "Civil war" });
-  link("syntara", "urusander", "patronage", { label: "Crowns" });
-  link("urusander", "osserc", "parent");
-  link("urusander", "renarr", "adoptive", { label: "Adopted" });
-  link("urusander", "hunn-raal", "oath", { label: "Mortal Sword" });
-  link("urusander", "tathe", "oath", { label: "Captain" });
-  link("hunn-raal", "serap", "kin", { label: "Cousins" });
-  link("serap", "sharenas", "kin", { label: "Cousins" });
-  link("sharenas", "sukul", "kin", { label: "Sisters" });
-  link("hish", "sukul", "patronage", { label: "Hostage" });
-  link("tathe", "sheltatha", "parent");
+  link("toras", "syntara", "counterpart", { label: "Civil war", note: "Hust commander Toras Redone opposes High Priestess Syntara’s militant Temple of Light in the civil war (Forge of Darkness, Ch. 19; Fall of Light, Ch. 11 & 26)." });
+  link("syntara", "urusander", "patronage", { label: "Crowns", note: "High Priestess Syntara proclaims reluctant general Vatha Urusander Father Light at Neret Sorr (Forge of Darkness, Ch. 9 & 19; Fall of Light, Ch. 7)." });
+  link("urusander", "osserc", "parent", { note: "Osserc is the natural son whom Vatha Urusander names as his heir (Forge of Darkness, Ch. 12; Fall of Light, Ch. 22 & 26)." });
+  link("urusander", "renarr", "adoptive", { label: "Adopted", note: "Adopted daughter Renarr follows Father Light into Kharkanas and slays him with a dagger for justice (Fall of Light, Ch. 1, 11 & 26)." });
+  link("urusander", "hunn-raal", "oath", { label: "Mortal Sword", note: "Hunn Raal proclaims himself Mortal Sword of Light before Mother Dark forces him to yield the sceptre to Urusander (Fall of Light, Ch. 1, 11 & 26)." });
+  link("urusander", "tathe", "oath", { label: "Captain", note: "Veteran captain Tathe Lorat rallies to Urusander’s Legion at Neret Sorr (Forge of Darkness, Ch. 12; Fall of Light, Ch. 11)." });
+  link("hunn-raal", "serap", "kin", { label: "Cousins", note: "Serap serves as Legion officer and second cousin to Hunn Raal before Sharenas slays him (Forge of Darkness, Ch. 4; Fall of Light, Ch. 1 & 4)." });
+  link("serap", "sharenas", "kin", { label: "Cousins", note: "Disgusted by Raal’s treacheries, Captain Sharenas Ankhadu kills her cousin Serap and flees Neret Sorr (Fall of Light, Ch. 4)." });
+  link("sharenas", "sukul", "kin", { label: "Sisters", note: "Sukul Ankhadu is the younger sister of Captain Sharenas Ankhadu, kept hostage at Tulla Hold (Forge of Darkness, Ch. 9; Fall of Light, Ch. 8 & 10)." });
+  link("hish", "sukul", "patronage", { label: "Hostage", note: "Lady Hish Tulla keeps Sukul Ankhadu as noble hostage in cliffside Tulla Hold (Forge of Darkness, Ch. 9; Fall of Light, Ch. 8 & 10)." });
+  link("tathe", "sheltatha", "parent", { note: "Tathe Lorat is the mother of Sheltatha Lore, whom Infayen Menand claims for the Temple of Light (Fall of Light, Ch. 1 & 11)." });
 
   const drawn = t.layout();
 
@@ -1121,11 +1140,35 @@ function buildKharkanasGenealogy() {
     n.eraSpan = [minEra, Math.max(minEra, maxEra)];
   }
 
-  // Shift left half of Row 2 left by 28px into open left margin to give Mother Dark a 35px crossing-free alley!
-  const shiftLeft = new Set(["nerys", "envy", "spite", "malice", "arathan", "endest", "emral"]);
-  for (const n of drawn.nodes) if (shiftLeft.has(n.id)) n.at[0] -= 28;
+  // Targeted horizontal spacing refinements (preserving 0 exact crossings & clean badge margins):
+  // - Row 1: shift korya, triss, krul left by 22px (and haut by 14px) so K’rul ⇄ Errastas has 29px clearance!
+  // - Row 2: shift left half left by 28px into open left margin for Mother Dark’s crossing-free alley.
+  // - Row 3: widen Sandalath <-> Hust Henarald corridor to 27px for Draconus -> Korlat, AND widen
+  //          Toras Redone <-> Syntara gap to 29px so the ⇄ badge sits cleanly between cards!
+  const xShifts = new Map([
+    ["haut", -14],
+    ["korya", -22], ["triss", -22], ["krul", -22],
+    ["nerys", -28], ["envy", -28], ["spite", -28], ["malice", -28], ["arathan", -28], ["endest", -28], ["emral", -28],
+    ["galdan", -10], ["sandalath", -10],
+    ["henarald", 10], ["ivis", 10], ["finarra", 10], ["calat", 10], ["toras", 10],
+    ["syntara", 32], ["urusander", 32], ["hish", 32], ["tathe", 32],
+    ["orfantal", -10],
+  ]);
+  for (const n of drawn.nodes) {
+    const dx = xShifts.get(n.id) || 0;
+    if (dx) n.at[0] += dx;
+  }
+  for (const u of drawn.unions) {
+    const d0 = xShifts.get(u.partners[0]) || 0;
+    const d1 = xShifts.get(u.partners[1]) || 0;
+    if (d0 || d1) u.at[0] += Math.round((d0 + d1) / 2);
+  }
   const origBox = drawn.box;
-  const boxOf = (id) => { const b = origBox(id); return shiftLeft.has(id) ? [b[0] - 28, b[1], b[2], b[3]] : b; };
+  const boxOf = (id) => {
+    const b = origBox(id);
+    const dx = xShifts.get(id) || 0;
+    return [b[0] + dx, b[1], b[2], b[3]];
+  };
   const nodeById = new Map(drawn.nodes.map((n) => [n.id, n]));
   const cx = (id) => nodeById.get(id).at[0];
   const lEdge = (id) => boxOf(id)[0];
@@ -1417,11 +1460,11 @@ function buildKharkanasGenealogy() {
         width: 264,
         kind: "note",
         title: "Paternal half-brothers",
-        text: "Grizzin Farl is father to both Errastas and Sechul Lath; Kilmandaros is mother to Sechul Lath alone (FoD Ch. 8 & 16).",
+        text: "Grizzin Farl is father to both Errastas and Sechul Lath; Kilmandaros is mother to Sechul Lath alone (Forge of Darkness, Ch. 8 & 16).",
       },
       {
         at: [32, 672],
-        width: 224,
+        width: 214,
         kind: "note",
         title: "Arathan & Korlat",
         text: "Arathan’s mother is unknown and is not Olar Ethil. Korlat springs from Draconus’s poisoned Finnest in burning Dracons Hold.",
@@ -1431,7 +1474,7 @@ function buildKharkanasGenealogy() {
         width: 272,
         kind: "note",
         title: "Father Light’s end",
-        text: "After the hollow Citadel wedding in Fall of Light Ch. 26, Renarr kills her adoptive father Urusander with a dagger.",
+        text: "After the hollow Citadel wedding in Fall of Light, Ch. 26, Renarr kills her adoptive father Urusander with a dagger.",
       },
     ],
     dynamic: {
@@ -1449,7 +1492,7 @@ function buildKharkanasGenealogy() {
           label: "Forge of Darkness",
           shortLabel: "Forge",
           order: 1,
-          dates: "FoD Ch. 1–20",
+          dates: "Forge of Darkness, Ch. 1–20",
           note: "Andii adoption, Karish’s murder, Enesdia’s wedding slaughter, and the Hust wine poisoning.",
         },
         {
@@ -1457,7 +1500,7 @@ function buildKharkanasGenealogy() {
           label: "Winter War & Terondai",
           shortLabel: "Winter War",
           order: 2,
-          dates: "FoL Ch. 1–18",
+          dates: "Fall of Light, Ch. 1–18",
           note: "Mother Dark’s withdrawal, Dracons Hold burning, Korlat’s Finnest birth, and Hood’s muster.",
         },
         {
@@ -1465,7 +1508,7 @@ function buildKharkanasGenealogy() {
           label: "Tarns & Citadel Climax",
           shortLabel: "Tarns & End",
           order: 3,
-          dates: "FoL Ch. 22–26",
+          dates: "Fall of Light, Ch. 22–26",
           note: "Battle of the Valley of Tarns, hollow Citadel wedding, Renarr’s dagger, and Grey Shore.",
         },
       ],
@@ -1818,7 +1861,7 @@ function buildKharkanasSchism() {
       r: 6,
       shape: "diamond",
       tint: "red",
-      label: "3,000 Hust poisoned · FoD Ch. 19",
+      label: "3,000 Hust poisoned · Ch. 19",
       side: "right",
       size: 11.2,
       lens: ["light", "shocks"],
@@ -1866,7 +1909,7 @@ function buildKharkanasSchism() {
       r: 6,
       shape: "diamond",
       tint: "gold",
-      label: "Wardens shattered · FoL Ch. 1",
+      label: "Wardens shattered · Ch. 1",
       side: "right",
       size: 11.2,
       lens: ["light"],
@@ -1929,7 +1972,7 @@ function buildKharkanasSchism() {
       mark: "card",
       id: "climax-renarr-dagger",
       box: [1024, 344, 316, 48],
-      title: "Renarr kills Father Light · FoL Ch. 26",
+      title: "Renarr kills Father Light · Ch. 26",
       text: "Dagger beneath shoulder blade in Citadel quarters",
       shape: "round",
       tint: "red",
@@ -1982,7 +2025,7 @@ function buildKharkanasSchism() {
       r: 6,
       shape: "diamond",
       tint: "violet",
-      label: "Vengeance / Grief · FoD Ch. 15",
+      label: "Vengeance / Grief · Ch. 15",
       side: "right",
       size: 11.2,
       lens: ["darkness"],
@@ -2063,7 +2106,7 @@ function buildKharkanasSchism() {
       r: 6,
       shape: "diamond",
       tint: "violet",
-      label: "Unfinished wagon & chains · FoL Ch. 18",
+      label: "Unfinished wagon & chains · Ch. 18",
       side: "right",
       size: 11.2,
       lens: ["darkness", "climax"],
@@ -2160,7 +2203,7 @@ function buildKharkanasSchism() {
       r: 6,
       shape: "diamond",
       tint: "teal",
-      label: "Yedan Narad & Emurlahn · FoL Ch. 4",
+      label: "Yedan Narad & Emurlahn · Ch. 4",
       side: "right",
       size: 11.2,
       lens: ["shadow"],
@@ -2209,7 +2252,7 @@ function buildKharkanasSchism() {
       r: 6,
       shape: "diamond",
       tint: "teal",
-      label: "Starvald Demelain opens · FoL Ch. 22",
+      label: "Starvald Demelain opens · Ch. 22",
       side: "right",
       size: 11.2,
       lens: ["shadow", "climax"],
@@ -2250,11 +2293,11 @@ function buildKharkanasSchism() {
     { mark: "link", id: "l-krul-emur", from: "shadow-krul", to: "shadow-emurlahn", arrow: "end", tint: "teal", weight: 2, lens: ["shadow"], locator: "Fall of Light, Ch. 4, 17", refs: [5, 7], note: "Awakened shrines and Denier pogroms forge a third people on the shore." },
     { mark: "link", id: "l-emur-grey", from: "shadow-emurlahn", to: "shadow-shores", arrow: "end", tint: "teal", weight: 2, lens: ["shadow", "climax"], locator: "Fall of Light, Ch. 22–23", refs: [8], note: "Shadow’s narrow shore draws dragons and Scabandari northward." },
 
-    // --- On-Plate Labeled Red Shock Pills (aligned cleanly beside each red shock alley!) ---
+    // --- On-Plate Labeled Red Shock Pills (wired inline along each red shock arrow!) ---
     {
       mark: "card",
       id: "pill-shock-1",
-      box: [386, 422, 232, 28],
+      box: [396, 422, 238, 28],
       title: "Poison & wedding → Citadel plot",
       shape: "round",
       tint: "red",
@@ -2268,7 +2311,7 @@ function buildKharkanasSchism() {
     {
       mark: "card",
       id: "pill-shock-2",
-      box: [386, 674, 232, 28],
+      box: [430, 674, 236, 28],
       title: "River god wakes → Legion recall",
       shape: "round",
       tint: "red",
@@ -2282,7 +2325,7 @@ function buildKharkanasSchism() {
     {
       mark: "card",
       id: "pill-shock-3",
-      box: [728, 422, 238, 28],
+      box: [740, 422, 244, 28],
       title: "Houseblades march → Tarns clash",
       shape: "round",
       tint: "red",
@@ -2296,7 +2339,7 @@ function buildKharkanasSchism() {
     {
       mark: "card",
       id: "pill-shock-4",
-      box: [728, 674, 238, 28],
+      box: [766, 674, 242, 28],
       title: "Shake assassin → Chained wagon",
       shape: "round",
       tint: "red",
@@ -2308,13 +2351,30 @@ function buildKharkanasSchism() {
       note: "Shake assassin Caplo Dreem hunts Draconus beside his unfinished wagon and chains.",
     },
 
-    // --- Cross-Faction Red Dashed Shock Links (routed orthogonally via elbow!) ---
+    // --- Cross-Faction Red Dashed Shock Links (routed directly THROUGH each shock pill!) ---
+    {
+      mark: "link",
+      id: "shock-raal-pill",
+      name: "Hust poison sparks plot",
+      from: "light-raal",
+      to: "pill-shock-1",
+      via: [[620, 304]],
+      bend: "elbow",
+      line: "dashed",
+      tint: "red",
+      weight: 1.7,
+      lens: ["shocks"],
+      locator: "Fall of Light, Ch. 2, 10",
+      refs: [5, 6],
+      note: "Hunn Raal’s murders and the Hust poisoning trigger the Citadel conspiracy.",
+    },
     {
       mark: "link",
       id: "shock-raal-dark",
-      from: "light-raal",
+      name: "Plot reaches Citadel",
+      from: "pill-shock-1",
       to: "dark-withdraws",
-      via: [[624, 304], [624, 514]],
+      via: [[620, 514]],
       bend: "elbow",
       line: "dashed",
       arrow: "end",
@@ -2323,14 +2383,31 @@ function buildKharkanasSchism() {
       lens: ["shocks"],
       locator: "Fall of Light, Ch. 2, 10",
       refs: [5, 6],
-      note: "Hunn Raal’s murders and the Hust poisoning drive Emral Lanear’s Citadel conspiracy.",
+      note: "Emral Lanear and Rise Herat conspire inside the Citadel to trade Draconus for peace.",
+    },
+    {
+      mark: "link",
+      id: "shock-krul-pill",
+      name: "River god wakes",
+      from: "shadow-krul",
+      to: "pill-shock-2",
+      via: [[650, 766]],
+      bend: "elbow",
+      line: "dashed",
+      tint: "red",
+      weight: 1.7,
+      lens: ["shocks"],
+      locator: "Forge of Darkness, Ch. 12, 18",
+      refs: [2, 3],
+      note: "T’riss waking the Shake river god sends shockwaves out of Shadow’s shrines.",
     },
     {
       mark: "link",
       id: "shock-krul-light",
-      from: "shadow-krul",
+      name: "Pretext for Legion recall",
+      from: "pill-shock-2",
       to: "light-father",
-      via: [[648, 766], [648, 306]],
+      via: [[650, 306]],
       bend: "elbow",
       line: "dashed",
       arrow: "end",
@@ -2339,14 +2416,31 @@ function buildKharkanasSchism() {
       lens: ["shocks"],
       locator: "Forge of Darkness, Ch. 12, 18",
       refs: [2, 3],
-      note: "T’riss waking the river god hands Hunn Raal the excuse to mobilize Urusander’s Legion.",
+      note: "Hunn Raal seizes upon the flood as pretext to mobilize Urusander’s Legion.",
+    },
+    {
+      mark: "link",
+      id: "shock-dark-pill",
+      name: "Houseblades march east",
+      from: "dark-withdraws",
+      to: "pill-shock-3",
+      via: [[970, 514]],
+      bend: "elbow",
+      line: "dashed",
+      tint: "red",
+      weight: 1.7,
+      lens: ["shocks", "climax"],
+      locator: "Fall of Light, Ch. 24–26",
+      refs: [9],
+      note: "Andii Houseblades and the convict Hust Legion march east out of Kharkanas.",
     },
     {
       mark: "link",
       id: "shock-dark-tarns",
-      from: "dark-withdraws",
+      name: "Clash at Tarns",
+      from: "pill-shock-3",
       to: "light-tarns",
-      via: [[972, 514], [972, 304]],
+      via: [[970, 304]],
       bend: "elbow",
       line: "dashed",
       arrow: "end",
@@ -2355,14 +2449,31 @@ function buildKharkanasSchism() {
       lens: ["shocks", "climax"],
       locator: "Fall of Light, Ch. 24–26",
       refs: [9],
-      note: "Andii Houseblades and the convict Hust Legion march from Kharkanas to face Father Light.",
+      note: "The highborn and Hust hosts collide with Father Light’s Legion at the Valley of Tarns.",
+    },
+    {
+      mark: "link",
+      id: "shock-emur-pill",
+      name: "Caplo tracks Draconus",
+      from: "shadow-emurlahn",
+      to: "pill-shock-4",
+      via: [[994, 766]],
+      bend: "elbow",
+      line: "dashed",
+      tint: "red",
+      weight: 1.7,
+      lens: ["shocks", "climax"],
+      locator: "Fall of Light, Ch. 18, 25",
+      refs: [7, 9],
+      note: "Shake assassin Caplo Dreem leaves the Yedan road hunting Draconus.",
     },
     {
       mark: "link",
       id: "shock-emur-wagon",
-      from: "shadow-emurlahn",
+      name: "Hunt reaches chained wagon",
+      from: "pill-shock-4",
       to: "dark-wagon",
-      via: [[994, 766], [994, 554]],
+      via: [[994, 554]],
       bend: "elbow",
       line: "dashed",
       arrow: "end",
@@ -2371,7 +2482,7 @@ function buildKharkanasSchism() {
       lens: ["shocks", "climax"],
       locator: "Fall of Light, Ch. 18, 25",
       refs: [7, 9],
-      note: "Caplo Dreem tracks Draconus from the Shake road to the Citadel and chained wagon.",
+      note: "Caplo Dreem tracks Draconus toward the Citadel and his unfinished chained wagon.",
     },
   ];
 
@@ -2381,9 +2492,9 @@ function buildKharkanasSchism() {
       name: "Forging of Darkness & iron",
       major: true,
       refs: [0, 2, 4],
-      stops: ["Consort & Citadel", "Andii sons adopted", "Terondai & Vengeance", "Vengeance / Grief · FoD Ch. 15", "Terondai · Gate of Darkness"],
+      stops: ["Consort & Citadel", "Andii sons adopted", "Terondai & Vengeance", "Vengeance / Grief · Ch. 15", "Terondai · Gate of Darkness"],
       note: "Traces how Draconus’s gifts and Henarald’s silent blade deepen Darkness while breaking Anomander from Andarist.",
-      visits: makeVisits("sch-dark-fod", ["Consort & Citadel", "Andii sons adopted", "Terondai & Vengeance", "Vengeance / Grief · FoD Ch. 15", "Terondai · Gate of Darkness"], [
+      visits: makeVisits("sch-dark-fod", ["Consort & Citadel", "Andii sons adopted", "Terondai & Vengeance", "Vengeance / Grief · Ch. 15", "Terondai · Gate of Darkness"], [
         { label: "Draconus at court", locator: "Ch. 1–2", note: "Highborn Holds resent Mother Dark’s Azathanai Consort.", refs: [0] },
         { label: "Purake sons adopted", locator: "Ch. 3", note: "Mother Dark names Nimander’s three sons Children of Night.", refs: [0] },
         { label: "Iron and gate", locator: "Ch. 15", note: "Henarald finishes his silent blade as Draconus shapes his gift.", refs: [2] },
@@ -2395,9 +2506,9 @@ function buildKharkanasSchism() {
       name: "Poisoned wine & blood-warrens",
       major: true,
       refs: [0, 1, 2, 3, 4],
-      stops: ["Disbanded Legion", "Hunn Raal’s treacheries", "3,000 Hust poisoned · FoD Ch. 19", "Stirring borders", "Blood-warrens & T’riss", "K’rul opens free warrens · Ch. 16"],
+      stops: ["Disbanded Legion", "Hunn Raal’s treacheries", "3,000 Hust poisoned · Ch. 19", "Stirring borders", "Blood-warrens & T’riss", "K’rul opens free warrens · Ch. 16"],
       note: "Follows Raal’s covert war against the Hust alongside K’rul’s free sorcery and T’riss’s arrival from the Vitr.",
-      visits: makeVisits("sch-poison-fod", ["Disbanded Legion", "Hunn Raal’s treacheries", "3,000 Hust poisoned · FoD Ch. 19", "Stirring borders", "Blood-warrens & T’riss", "K’rul opens free warrens · Ch. 16"], [
+      visits: makeVisits("sch-poison-fod", ["Disbanded Legion", "Hunn Raal’s treacheries", "3,000 Hust poisoned · Ch. 19", "Stirring borders", "Blood-warrens & T’riss", "K’rul opens free warrens · Ch. 16"], [
         { label: "Veterans sidelined", locator: "Ch. 2", note: "Urusander’s disbanded officers nurse grievance at Neret Sorr.", refs: [0] },
         { label: "Covert killings", locator: "Ch. 15, 19", note: "Hunn Raal engineers the wedding slaughter and Hust poisoning.", refs: [2, 4] },
         { label: "Hust Legion broken", locator: "Ch. 19", note: "Three thousand Hust soldiers die from laced wine.", refs: [4] },
@@ -2413,9 +2524,9 @@ function buildKharkanasSchism() {
       name: "From Father Light to Renarr’s dagger",
       major: true,
       refs: [0, 1, 4],
-      stops: ["High House Light rises", "Wardens shattered · FoL Ch. 1", "Battle of Tarns", "Citadel wedding", "Renarr kills Father Light · FoL Ch. 26"],
+      stops: ["High House Light rises", "Wardens shattered · Ch. 1", "Battle of Tarns", "Citadel wedding", "Renarr kills Father Light · Ch. 26"],
       note: "Follows Urusander’s reluctant ascent from Neret Sorr through Tarns to his hollow wedding and assassination by Renarr.",
-      visits: makeVisits("sch-light-fol", ["High House Light rises", "Wardens shattered · FoL Ch. 1", "Battle of Tarns", "Citadel wedding", "Renarr kills Father Light · FoL Ch. 26"], [
+      visits: makeVisits("sch-light-fol", ["High House Light rises", "Wardens shattered · Ch. 1", "Battle of Tarns", "Citadel wedding", "Renarr kills Father Light · Ch. 26"], [
         { label: "Syntara’s proclamation", locator: "Ch. 1, 7", note: "High Priestess Syntara crowns Urusander Father Light.", refs: [0, 1] },
         { label: "Outer Reach crushed", locator: "Ch. 1", note: "Urusander’s Legion breaks Calat Hustain’s Wardens in winter.", refs: [0] },
         { label: "Field of Tarns", locator: "Ch. 24–26", note: "Light shatters the Houseblades and convict-filled Hust.", refs: [4] },
@@ -2427,9 +2538,9 @@ function buildKharkanasSchism() {
       name: "The withdrawal of Night",
       major: true,
       refs: [0, 2, 4],
-      stops: ["Chamber of Night", "Endest Silann bleeds sight · Ch. 2", "Dracons Hold burns; Korlat born · Ch. 16", "Chained wagon & surrender", "Unfinished wagon & chains · FoL Ch. 18", "Ivis falls; Vengeance yielded · Ch. 26"],
+      stops: ["Chamber of Night", "Endest Silann bleeds sight · Ch. 2", "Dracons Hold burns; Korlat born · Ch. 16", "Chained wagon & surrender", "Unfinished wagon & chains · Ch. 18", "Ivis falls; Vengeance yielded · Ch. 26"],
       note: "Traces Mother Dark’s retreat behind the Terondai, Draconus’s chained wagon, and Anomander lowering the Andii banner.",
-      visits: makeVisits("sch-dark-fol", ["Chamber of Night", "Endest Silann bleeds sight · Ch. 2", "Dracons Hold burns; Korlat born · Ch. 16", "Chained wagon & surrender", "Unfinished wagon & chains · FoL Ch. 18", "Ivis falls; Vengeance yielded · Ch. 26"], [
+      visits: makeVisits("sch-dark-fol", ["Chamber of Night", "Endest Silann bleeds sight · Ch. 2", "Dracons Hold burns; Korlat born · Ch. 16", "Chained wagon & surrender", "Unfinished wagon & chains · Ch. 18", "Ivis falls; Vengeance yielded · Ch. 26"], [
         { label: "Priestly intrigue", locator: "Ch. 2", note: "Emral Lanear and Rise Herat plot to trade Draconus for peace.", refs: [0] },
         { label: "Living vessel", locator: "Ch. 2", note: "Mother Dark sees Kharkanas through Endest Silann’s wounded palms.", refs: [0] },
         { label: "Dracons collapses", locator: "Ch. 16", note: "Olar Ethil buries Envy and Spite as Sandalath bears Korlat.", refs: [2] },
@@ -2441,9 +2552,9 @@ function buildKharkanasSchism() {
     {
       name: "The naming of Emurlahn",
       refs: [0, 2, 3],
-      stops: ["Emurlahn named", "Yedan Narad & Emurlahn · FoL Ch. 4", "Yannis elders murdered · Ch. 17", "Grey Shore & Hood’s War", "Starvald Demelain opens · FoL Ch. 22"],
+      stops: ["Emurlahn named", "Yedan Narad & Emurlahn · Ch. 4", "Yannis elders murdered · Ch. 17", "Grey Shore & Hood’s War", "Starvald Demelain opens · Ch. 22"],
       note: "Follows Denier pogroms and Shake exile into the naming of Shadow’s shoreline as dragons breach Starvald Demelain.",
-      visits: makeVisits("sch-shadow-fol", ["Emurlahn named", "Yedan Narad & Emurlahn · FoL Ch. 4", "Yannis elders murdered · Ch. 17", "Grey Shore & Hood’s War", "Starvald Demelain opens · FoL Ch. 22"], [
+      visits: makeVisits("sch-shadow-fol", ["Emurlahn named", "Yedan Narad & Emurlahn · Ch. 4", "Yannis elders murdered · Ch. 17", "Grey Shore & Hood’s War", "Starvald Demelain opens · Ch. 22"], [
         { label: "Third people born", locator: "Ch. 4", note: "Survivors caught between Light and Darkness gather in the woods.", refs: [0] },
         { label: "Old word for shore", locator: "Ch. 4", note: "Glyph names Narad the Watch and speaks the word Emurlahn.", refs: [0] },
         { label: "Shake shrine broken", locator: "Ch. 17", note: "Legion raiders slay Sheccanto and Skelenal at Yannis.", refs: [2] },

@@ -166,15 +166,16 @@ const redrawn = {
 
 test("Wave 21 · all added sheets and their preset projections, including swapped settings", () => {
   const previous = new Set(sheets.previous);
-  // Seven post-Wave-21 live sheets without brief/companion metadata added in subsequent waves.
+  // Eight post-Wave-21 live sheets without brief/companion metadata added in subsequent waves.
   const postWave21 = new Set([
     "coldfire-genealogy",
     "kharkanas-genealogy",
     "kharkanas-schism",
-    "malazan-genabackis",
-    "malazan-lether-kolanse",
-    "malazan-quon-tali",
-    "malazan-seven-cities",
+    "malazan-capustan",
+    "malazan-darujhistan",
+    "malazan-malaz-city",
+    "malazan-moons-spawn",
+    "malazan-yghatan",
   ]);
   for (const id of postWave21) assert.ok(worlds.has(id), id);
   const added = [...worlds].filter(

@@ -21,7 +21,11 @@
     "Gene Wolfe, The Wizard (Tor Books, 2004), Chs. 38–39, “Dragon Soldiers”–“It Thirsts”",
     "Gene Wolfe, The Wizard (Tor Books, 2004), Ch. 40, “The River Battle”"
   ],
-  "keyLabels": { "substitution": "Changeling switch / helm of truth", "possession": "Spirit return (Mag in Lynnet)" },
+  "keyLabels": {
+    "substitution": "Changeling switch / helm of truth",
+    "possession": "Spirit return (Mag in Lynnet)",
+    "blood-imprint": "Blood gift (Disiri → Able)"
+  },
   "houses": [
     { "id": "skai", "name": "Overcyns & Skai", "color": "#3f5f7a" },
     { "id": "jotun", "name": "Ymir & Angrborn", "color": "#5c6d7a" },
@@ -36,7 +40,7 @@
       "id": "row-0",
       "label": "Primordial powers and royal founders",
       "left": 18,
-      "right": 901,
+      "right": 873,
       "top": 120,
       "bottom": 220,
       "kind": "generation"
@@ -93,6 +97,19 @@
       "generation": 0
     },
     {
+      "id": "frigg",
+      "name": "Queen Frigg",
+      "epithet": "Queen of Skai",
+      "house": "skai",
+      "kind": "god",
+      "eraOrder": 1,
+      "refs": [8],
+      "locator": "The Wizard, Ch. 4",
+      "note": "Consort of the Valfather in Castle Skai; mother of Thunor, the Lady of Folkvanger, and Lothur.",
+      "at": [149, 170],
+      "generation": 0
+    },
+    {
       "id": "valfather",
       "name": "The Valfather",
       "epithet": "King of Skai",
@@ -107,20 +124,7 @@
       "refs": [8, 14],
       "locator": "The Wizard, Ch. 4–5, 40",
       "note": "Ruler of Skai who binds Able to an oath of restraint and descends to the campfire when Able heals his friends.",
-      "at": [179.4, 170],
-      "generation": 0
-    },
-    {
-      "id": "frigg",
-      "name": "Queen Frigg",
-      "epithet": "Queen of Skai",
-      "house": "skai",
-      "kind": "god",
-      "eraOrder": 1,
-      "refs": [8],
-      "locator": "The Wizard, Ch. 4",
-      "note": "Consort of the Valfather in Castle Skai; mother of Thunor, the Lady of Folkvanger, and Lothur.",
-      "at": [280.7, 170],
+      "at": [250.4, 170],
       "generation": 0
     },
     {
@@ -132,7 +136,7 @@
       "refs": [4, 11],
       "locator": "The Knight, Ch. 48",
       "note": "Ancient king of Celidon, grandfather of both Baron Beel and King Arnthor.",
-      "at": [504.7, 170],
+      "at": [491.2, 170],
       "generation": 0
     },
     {
@@ -144,7 +148,7 @@
       "refs": [1],
       "locator": "The Knight, Ch. 9, 37",
       "note": "Mortal smith who became King of the Fire Aelf and forged six broken blades before hammering Eterne.",
-      "at": [748, 170],
+      "at": [719.5, 170],
       "generation": 0
     },
     {
@@ -157,7 +161,7 @@
       "refs": [3],
       "locator": "The Knight, Ch. 24–27",
       "note": "Collective sea-dwelling mother who shaped Moss, Fire, Sea, Earth, and Ice Aelf from spirits and earth.",
-      "at": [834, 170],
+      "at": [805.5, 170],
       "generation": 0
     },
     {
@@ -170,19 +174,6 @@
       "locator": "The Wizard, Ch. 4 & Glossary",
       "note": "Surviving part of slain Ymir from whom the royal Angrborn line of King Gilling descends.",
       "at": [63, 326],
-      "generation": 1
-    },
-    {
-      "id": "gylf",
-      "name": "Gylf",
-      "epithet": "Hern’s Hound",
-      "house": "skai",
-      "kind": "animal",
-      "eraOrder": 2,
-      "refs": [2, 12],
-      "locator": "The Knight, Ch. 11; The Wizard, Ch. 36",
-      "note": "Great black hound of Hern the Hunter who joins Able in Celidon and grows bull-tall in the storm at Redhall.",
-      "at": [149, 326],
       "generation": 1
     },
     {
@@ -203,7 +194,7 @@
       "refs": [8, 12],
       "locator": "The Wizard, Ch. 4, 37",
       "note": "Youngest son of Skai who fathered the Angrborn with Angr and tempts Able with three wishes before Greenflood.",
-      "at": [235, 326],
+      "at": [149, 326],
       "generation": 1
     },
     {
@@ -216,6 +207,19 @@
       "refs": [8],
       "locator": "The Wizard, Ch. 4 & Glossary",
       "note": "Giantess mother of the Angrborn, banished with her children from Skai to cold Jotunland.",
+      "at": [245, 326],
+      "generation": 1
+    },
+    {
+      "id": "gylf",
+      "name": "Gylf",
+      "epithet": "Hern’s Hound",
+      "house": "skai",
+      "kind": "animal",
+      "eraOrder": 2,
+      "refs": [2, 12],
+      "locator": "The Knight, Ch. 11; The Wizard, Ch. 36",
+      "note": "Great black hound of Hern the Hunter who joins Able in Celidon and grows bull-tall in the storm at Redhall.",
       "at": [331, 326],
       "generation": 1
     },
@@ -240,7 +244,7 @@
       "refs": [10, 11],
       "locator": "The Wizard, Ch. 32–34",
       "note": "Son of King Pholsung who fathered Setr, Morcaine, and Arnthor with a water dragon of Muspel.",
-      "at": [592.3, 326],
+      "at": [565.4, 326],
       "generation": 1
     },
     {
@@ -253,7 +257,7 @@
       "refs": [10, 11],
       "locator": "The Wizard, Ch. 32–34",
       "note": "Shapechanging Muspel sea dragon who bore Setr, Princess Morcaine, and King Arnthor in Aelfrice.",
-      "at": [688.3, 326],
+      "at": [661.4, 326],
       "generation": 1
     },
     {
@@ -265,7 +269,7 @@
       "refs": [3, 11],
       "locator": "The Knight, Ch. 23; The Wizard, Ch. 34",
       "note": "Fire Aelf shaped by Kulili who steals the thirsting Sixth-Fate sword from its seven-chained chest.",
-      "at": [774.3, 326],
+      "at": [747.4, 326],
       "generation": 1
     },
     {
@@ -277,7 +281,7 @@
       "refs": [3, 8],
       "locator": "The Knight, Ch. 23; The Wizard, Ch. 10",
       "note": "Fire Aelf healed by Toug who renounces Setr and swears a cross-world oath by mortals.",
-      "at": [860.3, 326],
+      "at": [833.4, 326],
       "generation": 1
     },
     {
@@ -289,7 +293,7 @@
       "refs": [0, 9],
       "locator": "The Knight, Ch. 3; The Wizard, Ch. 22",
       "note": "Berthold the Black of Griffinsford; husband of Mag and father of Bold Berthold and original Able.",
-      "at": [946.3, 326],
+      "at": [919.4, 326],
       "generation": 1
     },
     {
@@ -311,7 +315,7 @@
       "refs": [3, 9, 13],
       "locator": "The Knight, Ch. 27; The Wizard, Ch. 22, 38",
       "note": "Abducted by Setr to the Isle of Glas where she took poison, yet speaks again through Lady Lynnet.",
-      "at": [1042.3, 326],
+      "at": [1015.4, 326],
       "generation": 1
     },
     {
@@ -323,7 +327,7 @@
       "refs": [9, 10],
       "locator": "The Wizard, Ch. 22, 27–28",
       "note": "Noble master of manticore-gated Goldenlawn; husband of Lady Lis and father of Lady Lynnet.",
-      "at": [1128.3, 326],
+      "at": [1101.4, 326],
       "generation": 1
     },
     {
@@ -335,7 +339,7 @@
       "refs": [10],
       "locator": "The Wizard, Ch. 27–28",
       "note": "Lady of Goldenlawn, wife of Lord Leifr and mother of Lynnet, Kirsten, and Leesha.",
-      "at": [1224.3, 326],
+      "at": [1197.4, 326],
       "generation": 1
     },
     {
@@ -348,7 +352,7 @@
       "refs": [6, 8],
       "locator": "The Knight, Ch. 62; The Wizard, Ch. 6, 20",
       "note": "Angrborn king of Utgard descended from Bergelmir; marries Lady Idnn and is slain by Sir Garvaon.",
-      "at": [182.3, 488],
+      "at": [149, 488],
       "generation": 2
     },
     {
@@ -361,7 +365,7 @@
       "refs": [4, 12],
       "locator": "The Knight, Ch. 48; The Wizard, Ch. 14–36",
       "note": "Daughter of Baron Beel who weds Gilling, commands Jotunhome, weds Sir Svon, and makes Payn Baron.",
-      "at": [278.3, 488],
+      "at": [245, 488],
       "generation": 2
     },
     {
@@ -373,7 +377,7 @@
       "refs": [4, 8, 12],
       "locator": "The Wizard, Ch. 5, 29, 36",
       "note": "Younger son of Baron Obr knighted by Able with Eterne; weds Queen Idnn and knights Toug.",
-      "at": [374.3, 488],
+      "at": [341, 488],
       "generation": 2
     },
     {
@@ -385,7 +389,7 @@
       "refs": [10, 11],
       "locator": "The Wizard, Ch. 30–35",
       "note": "Queen of Celidon married to King Arnthor; grants Able her favor in the lists and fears Arnthor’s wrath.",
-      "at": [460.4, 488],
+      "at": [427.1, 488],
       "generation": 2
     },
     {
@@ -401,7 +405,7 @@
       "refs": [11, 13, 14],
       "locator": "The Wizard, Ch. 33–40",
       "note": "Dragon-born High King of Celidon who trades Eterne for the Sixth-Fate blade and slays the Black Caan.",
-      "at": [556.4, 488],
+      "at": [523.1, 488],
       "generation": 2
     },
     {
@@ -413,7 +417,7 @@
       "refs": [10, 11],
       "locator": "The Wizard, Ch. 28, 32–34",
       "note": "Dragon-born full sister of King Arnthor and Setr, born in Aelfrice and reared by Sea Aelf.",
-      "at": [651, 488],
+      "at": [617.7, 488],
       "generation": 2
     },
     {
@@ -435,7 +439,7 @@
       "refs": [3, 11],
       "locator": "The Knight, Ch. 22–30; The Wizard, Ch. 26",
       "note": "Firstborn of King Uthor and the water dragon; full brother of Arnthor and Morcaine, strangled by Vil.",
-      "at": [750, 488],
+      "at": [716.7, 488],
       "generation": 2
     },
     {
@@ -456,7 +460,7 @@
       "refs": [0, 1, 14],
       "locator": "The Knight, Ch. 1, 9; The Wizard, Ch. 40",
       "note": "Moss Aelf queen who switched Art for original Able, knights him, and becomes human through his blood.",
-      "at": [841.1, 488],
+      "at": [807.8, 488],
       "generation": 2
     },
     {
@@ -473,7 +477,7 @@
       "refs": [0, 1, 14],
       "locator": "The Knight, Ch. 1; The Wizard, Ch. 40",
       "note": "American boy Arthur Ormsby switched into Mythgarthr, grown into a giant knight and Overcyn.",
-      "at": [928.9, 488],
+      "at": [895.6, 488],
       "generation": 2
     },
     {
@@ -495,7 +499,7 @@
       "refs": [0, 14],
       "locator": "The Knight, Ch. 3; The Wizard, Ch. 40",
       "note": "Son of Berthold and Mag; weds Gerda, fosters Heimir and Hela, and appears as Ben through the old helm.",
-      "at": [1018.3, 488],
+      "at": [985, 488],
       "generation": 2
     },
     {
@@ -507,7 +511,7 @@
       "refs": [9, 10, 12, 13],
       "locator": "The Wizard, Ch. 22, 27, 36, 38",
       "note": "Daughter of Lord Leifr and Lady Lis, wed to blind conjurer Vil; inhabited by Mag’s returning voice.",
-      "at": [1139.1, 488],
+      "at": [1123.2, 488],
       "generation": 2
     },
     {
@@ -519,7 +523,7 @@
       "refs": [12, 13],
       "locator": "The Wizard, Ch. 26, 36",
       "note": "Blind conjurer who strangles Setr with Parka’s bowstring, marries Lady Lynnet, and fathers Etela.",
-      "at": [1235.1, 488],
+      "at": [1219.2, 488],
       "generation": 2
     },
     {
@@ -531,7 +535,7 @@
       "refs": [12],
       "locator": "The Wizard, Ch. 36 & Glossary",
       "note": "Lord Escan’s former lover who died bearing Payn; foresters Hrolfr and Amabel saved and raised the child.",
-      "at": [374.4, 650],
+      "at": [341.1, 650],
       "generation": 3
     },
     {
@@ -544,7 +548,7 @@
       "refs": [11, 12],
       "locator": "The Wizard, Ch. 29–36",
       "note": "Earl Marshal of Sevengates who descends with Able to Niflheim and acknowledges Lord Payn as his heir.",
-      "at": [470.4, 650],
+      "at": [437.1, 650],
       "generation": 3
     },
     {
@@ -556,7 +560,7 @@
       "refs": [5, 8],
       "locator": "The Knight, Ch. 34, 43; The Wizard, Ch. 14",
       "note": "Northern duke of Sheerwall who binds Able to hold the pass before freeing him as the Black Knight.",
-      "at": [556.4, 650],
+      "at": [523.1, 650],
       "generation": 3
     },
     {
@@ -568,7 +572,7 @@
       "refs": [1],
       "locator": "The Knight, Ch. 4–6; The Wizard, Ch. 27",
       "note": "Knight of Redhall who first shelters young Able, teaches him knightly manners, and leaves him Redhall.",
-      "at": [642.4, 650],
+      "at": [609.1, 650],
       "generation": 3
     },
     {
@@ -581,7 +585,7 @@
       "refs": [7, 13],
       "locator": "The Knight, Ch. 68–69; The Wizard, Ch. 38",
       "note": "Wyrm of Muspel who hoarded Eterne beneath the Grotto of the Griffin, fell to Able, and fathered Smiler.",
-      "at": [733.5, 650],
+      "at": [716.7, 650],
       "generation": 3
     },
     {
@@ -594,7 +598,7 @@
       "refs": [9],
       "locator": "The Wizard, Ch. 22 & Glossary",
       "note": "Natural younger son of Berthold the Black and Mag, swapped by Disiri when she brought Art across.",
-      "at": [820.6, 650],
+      "at": [811.1, 650],
       "generation": 3
     },
     {
@@ -606,7 +610,7 @@
       "refs": [0, 14],
       "locator": "The Knight, Ch. 1; The Wizard, Ch. 40",
       "note": "Art’s brother in America to whom both books are addressed as a letter entrusted to Michael.",
-      "at": [907.7, 650],
+      "at": [898.2, 650],
       "generation": 3
     },
     {
@@ -618,7 +622,7 @@
       "refs": [6, 14],
       "locator": "The Knight, Ch. 64; The Wizard, Ch. 40",
       "note": "Former thrall of Angrborn Hymir and mother of Mice Heimir and Hela; freed and wed by Bold Berthold.",
-      "at": [993.7, 650],
+      "at": [984.2, 650],
       "generation": 3
     },
     {
@@ -630,7 +634,7 @@
       "refs": [6],
       "locator": "The Knight, Ch. 64",
       "note": "Angrborn farmer of Jotunland who held Gerda as thrall and fathered half-giant Mice Heimir and Hela.",
-      "at": [1089.7, 650],
+      "at": [1080.2, 650],
       "generation": 3
     },
     {
@@ -642,7 +646,7 @@
       "refs": [9, 12],
       "locator": "The Wizard, Ch. 22, 27, 36",
       "note": "Daughter of Lady Lynnet and blind conjurer Vil; serves Able at Utgard and is betrothed to Sir Toug.",
-      "at": [1175.7, 650],
+      "at": [1166.2, 650],
       "generation": 3
     },
     {
@@ -654,7 +658,7 @@
       "refs": [2],
       "locator": "The Knight, Ch. 12",
       "note": "Elder villager of Glennidam (distinct from young Sir Toug); father of Ulfa and Sir Toug.",
-      "at": [1261.7, 650],
+      "at": [1252.2, 650],
       "generation": 3
     },
     {
@@ -666,7 +670,7 @@
       "refs": [12],
       "locator": "The Wizard, Ch. 36",
       "note": "Natural son of Lord Escan and Wiliga, raised by Hrolfr and Amabel, created Baron of Jotunhome by Queen Idnn.",
-      "at": [422.4, 810],
+      "at": [389.1, 810],
       "generation": 4
     },
     {
@@ -678,7 +682,7 @@
       "refs": [5],
       "locator": "The Knight, Ch. 51–58; The Wizard, Ch. 26",
       "note": "Vassal knight of Finefield, widower of Volla; binds Able by archery boon, slays Gilling, and falls fighting Setr.",
-      "at": [556.4, 810],
+      "at": [523.1, 810],
       "generation": 4
     },
     {
@@ -690,7 +694,7 @@
       "refs": [13],
       "locator": "The Wizard, Ch. 38 & Glossary",
       "note": "Dragon-born son of Grengarm who commands the Lothurling Dragon Soldiers and joins Able before Greenflood.",
-      "at": [733.5, 810],
+      "at": [716.7, 810],
       "generation": 4
     },
     {
@@ -756,11 +760,11 @@
   ],
   "unions": [
     {
-      "partners": ["valfather", "frigg"],
+      "partners": ["frigg", "valfather"],
       "children": ["lothur"],
       "kind": "marriage",
       "note": "Rulers of Skai; parents of Thunor, the Lady of Folkvanger, and Lothur.",
-      "at": [232.7, 170],
+      "at": [197, 170],
       "busY": 248.5
     },
     {
@@ -769,7 +773,7 @@
       "kind": "marriage",
       "label": "Angrborn line",
       "note": "Lothur and Angr sire the Angrborn banished to Jotunland.",
-      "at": [283, 326],
+      "at": [197, 326],
       "busY": 406.5
     },
     {
@@ -777,14 +781,14 @@
       "kind": "marriage",
       "label": "First marriage",
       "note": "King Gilling weds Lady Idnn in Utgard.",
-      "at": [230.3, 488]
+      "at": [197, 488]
     },
     {
       "partners": ["idnn", "svon"],
       "kind": "marriage",
       "label": "Second marriage",
       "note": "After Gilling’s death, Queen Idnn marries Prince Svon.",
-      "at": [326.3, 488]
+      "at": [293, 488]
     },
     {
       "partners": ["uthor", "margygr"],
@@ -792,7 +796,7 @@
       "kind": "marriage",
       "label": "Born in Aelfrice",
       "note": "King Uthor and the Muspel water dragon sire Setr, Morcaine, and Arnthor.",
-      "at": [640.3, 326],
+      "at": [613.4, 326],
       "busY": 406.5
     },
     {
@@ -800,14 +804,14 @@
       "kind": "marriage",
       "label": "Royal consort",
       "note": "Queen Gaynor marries High King Arnthor of Celidon.",
-      "at": [508.4, 488]
+      "at": [475.1, 488]
     },
     {
       "partners": ["berthold-sr", "mag"],
       "children": ["bold-berthold"],
       "kind": "marriage",
       "note": "Griffinsford household of Berthold the Black and Mag.",
-      "at": [994.3, 326],
+      "at": [967.4, 326],
       "busY": 407
     },
     {
@@ -815,7 +819,7 @@
       "children": ["lynnet"],
       "kind": "marriage",
       "note": "Noble parents of Goldenlawn.",
-      "at": [1176.3, 326],
+      "at": [1149.4, 326],
       "busY": 407
     },
     {
@@ -823,7 +827,7 @@
       "children": ["etela"],
       "kind": "marriage",
       "note": "Lady Lynnet and blind conjurer Vil wed and raise Etela.",
-      "at": [1187.1, 488],
+      "at": [1171.2, 488],
       "busY": 569
     },
     {
@@ -832,7 +836,7 @@
       "kind": "liaison",
       "label": "Raised by Hrolfr",
       "note": "Wiliga dies bearing Escan’s son Payn, raised by Hrolfr and Amabel.",
-      "at": [422.4, 650],
+      "at": [389.1, 650],
       "busY": 730.5
     },
     {
@@ -841,7 +845,7 @@
       "kind": "liaison",
       "label": "Half-Angrborn Mice",
       "note": "Angrborn Hymir fathers Mice Heimir and Hela on thrall Gerda.",
-      "at": [1041.7, 650],
+      "at": [1032.2, 650],
       "busY": 730
     },
     {
@@ -855,7 +859,7 @@
   "edges": [
     { "from": "ymir", "to": "bergelmir", "kind": "parent", "label": "Surviving remnant" },
     { "from": "bergelmir", "to": "gilling", "kind": "ancestor", "label": "Royal line" },
-    { "from": "valfather", "to": "gylf", "kind": "bond", "label": "Hern’s hound" },
+    { "from": "valfather", "to": "gylf", "kind": "oath", "label": "Hern’s hound" },
     { "from": "pholsung", "to": "beel", "kind": "ancestor", "label": "Grandson" },
     { "from": "pholsung", "to": "uthor", "kind": "parent", "label": "Son" },
     { "from": "beel", "to": "idnn", "kind": "parent", "label": "Daughter" },
@@ -867,8 +871,14 @@
     { "from": "weland", "to": "uri", "kind": "patronage", "label": "Fire Aelf king" },
     { "from": "kulili", "to": "uri", "kind": "creation", "label": "Shaped Aelf" },
     { "from": "kulili", "to": "baki", "kind": "creation", "label": "Shaped Aelf" },
-    { "from": "kulili", "to": "disiri", "kind": "creation", "label": "Shaped Aelf", "via": [[903,270], [903,380]] },
-    { "from": "disiri", "to": "able", "kind": "bond", "label": "Blood gift" },
+    {
+      "from": "kulili",
+      "to": "disiri",
+      "kind": "creation",
+      "label": "Shaped Aelf",
+      "via": [[790,270], [790,410], [795,410]]
+    },
+    { "from": "disiri", "to": "able", "kind": "blood-imprint", "label": "Blood gift", "via": [[852,438]] },
     { "from": "able", "to": "orig-able", "kind": "substitution", "label": "Changeling swap" },
     { "from": "able", "to": "ben", "kind": "kin", "label": "Brothers" },
     {
@@ -881,8 +891,8 @@
     { "from": "bold-berthold", "to": "gerda", "kind": "marriage", "label": "Weds Gerda" },
     { "from": "mag", "to": "lynnet", "kind": "possession", "label": "Spirit return", "certainty": "inferred" },
     { "from": "grengarm", "to": "smiler", "kind": "parent", "label": "Dragon Prince" },
-    { "from": "etela", "to": "toug", "kind": "bond", "label": "Betrothed" },
-    { "from": "old-toug", "to": "toug", "kind": "parent", "label": "Son" },
+    { "from": "etela", "to": "toug", "kind": "oath", "label": "Betrothed", "via": [[1157,734], [1138,734]] },
+    { "from": "old-toug", "to": "toug", "kind": "parent", "label": "Son", "via": [[1238,716], [1172,716]] },
     { "from": "old-toug", "to": "ulfa", "kind": "parent", "label": "Daughter" }
   ],
   "vignettes": [
@@ -919,8 +929,8 @@
   ],
   "annotations": [
     {
-      "at": [919, 126],
-      "width": 463,
+      "at": [891, 126],
+      "width": 491,
       "kind": "note",
       "title": "The changeling switch",
       "text": "Disiri brought American boy Art across the downs in place of Mag’s younger son Able. Through the old helm at the River Battle, Bold Berthold appears as Ben himself, while Mag’s voice returns inside Lady Lynnet."

@@ -183,19 +183,72 @@ function buildWhorl(repo) {
       }
       continue;
     }
-    // Coldsleep Vaults chamber & Airlock (s[38], s[51..52]) -> shifted east (+106 -> flush inside hull bulge below Scylla's Shrine!)
-    if (i === 38 || i === 51 || i === 52) {
+    // Coldsleep Vaults chamber (s[38]) widened (+12px right -> 466..610 -> +106 => 572..716)
+    // so all 12 chamfered pods sit symmetrically inside 6 equal bays with generous wall clearance!
+    if (i === 38) {
+      structures.push({ ...s, points: shiftPts([[466, 450], [610, 450], [610, 480], [466, 480]], 106) });
+      continue;
+    }
+    if (i === 51 || i === 52) {
       structures.push({ ...s, points: shiftPts(s.points, 106) });
       continue;
     }
-    // 12 Coldsleep Vault cryo-capsules (s[39..50]) -> shifted east (+106) and chamfered into 8-vertex pods
+    // 12 Coldsleep Vault cryo-capsules (s[39..50]) centered inside 6 equal 24px bays (5px margin all around)
     if (i >= 39 && i <= 50) {
-      structures.push({ ...s, points: chamferRect(shiftPts(s.points, 106), 1.6) });
+      const idx = i - 39;
+      const col = Math.floor(idx / 2);
+      const row = idx % 2;
+      const px0 = 471 + col * 24;
+      const px1 = px0 + 14;
+      const py0 = row === 0 ? 455 : 468;
+      const py1 = py0 + 7;
+      structures.push({
+        ...s,
+        points: chamferRect(shiftPts([[px0, py0], [px1, py0], [px1, py1], [px0, py1]], 106), 1.6),
+      });
       continue;
     }
     // Trivigaunte foundation (s[53]) -> shifted west (-656 -> x=232..414)
     if (i === 53) {
       structures.push({ ...s, points: shiftPts(s.points, -656) });
+      continue;
+    }
+    // East-Pole lower Lander Bay scaffold (base s[57] -> geo s[65]) & pods (s[58..61]):
+    // trimmed strictly inside the curved East-Pole outer hull contour so zero wireframes protrude into sky
+    if (i === 57) {
+      structures.push({
+        ...s,
+        points: [[1232, 304], [1284, 304], [1276, 354], [1258, 386], [1232, 386]],
+      });
+      continue;
+    }
+    if (i === 58) {
+      structures.push({ ...s, points: [[1236, 312], [1274, 312], [1274, 330], [1236, 330]] });
+      continue;
+    }
+    if (i === 59) {
+      structures.push({ ...s, points: [[1236, 344], [1268, 344], [1268, 362], [1236, 362]] });
+      continue;
+    }
+    if (i === 60) {
+      structures.push({ ...s, points: [[1274, 314], [1284, 321], [1274, 328]] });
+      continue;
+    }
+    if (i === 61) {
+      structures.push({ ...s, points: [[1268, 346], [1277, 353], [1268, 360]] });
+      continue;
+    }
+    // East-Pole upper launch scaffold (base s[62] -> geo s[70]) & upper cradle (s[63]):
+    // trimmed strictly inside the curved East-Pole outer hull contour
+    if (i === 62) {
+      structures.push({
+        ...s,
+        points: [[1232, 138], [1264, 138], [1280, 184], [1284, 212], [1232, 212]],
+      });
+      continue;
+    }
+    if (i === 63) {
+      structures.push({ ...s, points: [[1236, 154], [1266, 154], [1272, 170], [1236, 170]] });
       continue;
     }
     // Lower Viron Tunnels gallery extended west to flooded Limna Cavern Quay
@@ -238,14 +291,25 @@ function buildWhorl(repo) {
     }
   }
 
-  // Update lines to match shifted vaults, Scylla's Shrine drop shaft, Viron drop framing, and western Limna Cavern Quay
+  // Update lines to match anchored West-Pole struts, widened vaults, Scylla's Shrine drop shaft,
+  // Viron drop framing, western Limna Cavern Quay, and End-Cap 4:30 Trivigaunte pointer
   const lines = base.lines.map((l, i) => {
+    // Anchor the two West-Pole diagonal struts cleanly into the inner hull ceiling/floor
+    if (i === 22) return { ...l, points: [[204, 224], [256.5, 94]] };
+    if (i === 23) return { ...l, points: [[204, 292], [256.5, 422]] };
     if (i === 36) return { ...l, points: shiftPts(l.points, -60) };
-    if (i >= 37 && i <= 43) return { ...l, points: shiftPts(l.points, 106) };
-    // Shrine-to-Coldsleep vertical shaft directly under Scylla's Shrine (x=692)
+    // Widened Coldsleep Vault chamber perimeter & 5 equal bay dividers (shifted +106)
+    if (i === 37) return { ...l, points: shiftPts([[466, 450], [610, 450], [610, 480], [466, 480], [466, 450]], 106) };
+    if (i >= 38 && i <= 42) {
+      const dx = 490 + (i - 38) * 24;
+      return { ...l, points: shiftPts([[dx, 452], [dx, 478]], 106) };
+    }
+    if (i === 43) return { ...l, points: shiftPts([[586, 452], [586, 478]], 106) };
+    // Shrine-to-Coldsleep vertical shaft directly under Scylla's Shrine (x=692) into chamber roof (y=450)
     if (i === 44) return { ...l, points: [[692, 422], [692, 450]] };
-    if (i === 45) return { ...l, points: [[692, 466], [704, 466]] };
-    if (i === 46 || i === 47) return { ...l, points: shiftPts(l.points, 106) };
+    if (i === 45) return { ...l, points: [[686, 450], [698, 450]] };
+    if (i === 46) return { ...l, points: [[716, 468], [736, 468]] };
+    if (i === 47) return { ...l, points: shiftPts(l.points, 106) };
     // Viron zoom framing lines drop cleanly clear of Exterior Airlock [796, 886]
     if (i === 54) return { ...l, points: [[796, 424], [796, 514]] };
     if (i === 55) return { ...l, points: [[886, 424], [886, 514]] };
@@ -256,6 +320,8 @@ function buildWhorl(repo) {
     if (i === 63) return { ...l, points: [[124, 912], [1012, 912]] };
     return { ...l };
   });
+  // Leader line tying the 4:30 Trivigaunte marker block on the Transverse End-Cap Key to its label
+  lines.push({ kind: "guide", points: [[1284, 712], [1312, 742]] });
 
   // Guard against micro-primitive stuffing
   const structCount = structures.length;
@@ -291,7 +357,7 @@ function buildWhorl(repo) {
     brief: "docs/briefs/memory.md#solar-cycle",
     horizon: base.horizon,
     cartouche: base.cartouche,
-    scale: { label: "CYLINDER & VIRON CUTAWAY · ESTIMATED" },
+    scale: { label: "CYLINDER & VIRON CUTAWAY" },
     note:
       "Longitudinal cutaway of Typhon’s cylindrical generation starship (the Whorl), transverse end-cap ring key, and enlarged Viron hillside and vaulted sub-surface tunnels. " +
       "From West Pole (automated eye clinic) east across Trivigaunte (set azimuthally south on the cylinder wall), Limna, Lake Limna, Scylla’s Shrine (dropping to the sub-hull vaults and flooded Limna Cavern Quay), and Viron, the Mountains That Look at Mountains ring Mainframe and the East Pole Lander Bays (Return ch. 4). " +
@@ -299,7 +365,7 @@ function buildWhorl(repo) {
     sources: geoSources,
     panels: base.panels,
     strata: base.strata,
-    axis: base.axis,
+    axis: { ...base.axis, x: 48, label: "DIAMETER" },
     vessels,
     clouds: base.clouds,
     objects,
@@ -320,9 +386,9 @@ function buildWhorl(repo) {
       "Scylla’s Shrine": [692, 414, 0, -34, 1],
       "Viron Gate": [832, 398, 0, -36, 1],
       "Mountains That Look at Mountains": [1038, 354, -22, -26],
-      "Mainframe": [1188, 258, -48, -22, 1],
+      "Mainframe": [1188, 258, -58, -26, 1],
       "Lander Bays": [1256, 344, 12, 50, 1],
-      "Orilla": [142, 834, 0, -24],
+      "Orilla": [142, 834, 0, -40],
       "Sun Street Manteion": [264, 804, 0, -68, 1],
       "Orchid’s House": [428, 784, 0, -44],
       "Blood’s Villa": [624, 704, 0, -48, 1],
@@ -332,7 +398,7 @@ function buildWhorl(repo) {
       "Viron Tunnels": [540, 896, 16, 4, 1],
     },
     estimates: {
-      "Coldsleep Vaults": [638, 466],
+      "Coldsleep Vaults": [644, 466],
       "Exterior Airlock": [762, 480],
       "Trivigaunte Airship": [538, 326],
       "Exit Windows": [1324, 258],
@@ -345,32 +411,32 @@ function buildWhorl(repo) {
       "Grandecitta": [552, 158, 0, 10.2, "region"],
       "Inverted Skylands": [776, 146, 0, 10.5, "tier"],
       "Long Sun Plasma Tube": [674, 231, 0, 10.2, "chamber"],
+      "Shade Ribbon": [892, 286, 0, 8.2, "chamber"],
       "Airship Lanes": [636, 298, 0, 10.0, "region"],
       "Sub-Hull Vaults & Airlock": [686, 507, 0, 9.2, "chamber"],
       "East Pole Launch Cone": [1292, 70, 0, 9.4, "tier"],
       "Viron · Hillside & Sub-Surface Cutaway": [248, 550, 0, 12.2, "tier"],
       "Sun Street Quarter": [278, 696, 0, 9.6, "region"],
       "Palatine": [520, 722, 0, 9.4, "region"],
+      "Mucor’s Cellar": [682, 771, 0, 7.6, "chamber"],
       "Civic & Ecclesiastical Crown": [846, 566, 0, 10.4, "region"],
       "Transverse End-Cap Key": [1224, 548, 0, 11.2, "tier"],
       "Skylands": [1224, 624, 0, 8.2, "chamber"],
       "Long Sun": [1224, 694, 0, 8.0, "chamber"],
       "Viron · Limna": [1224, 728, 0, 8.0, "chamber"],
-      "Trivigaunte · South Rim": [1224, 782, 0, 7.6, "chamber"],
+      "Trivigaunte": [1330, 754, 0, 7.8, "chamber"],
     },
     details: {
-      "Shade Ribbon (East Pylon)": { at: [834, 273], minZoom: 1.55, kind: "landmark", offset: [0, 14] },
       "West Pole Clinic (Pig’s Eye)": { at: [196, 280], minZoom: 1.7, kind: "landmark", offset: [10, 4] },
       "West Pole Emitter": { at: [216, 258], minZoom: 1.85, kind: "station", offset: [0, 16] },
       "East Pole Emitter": { at: [1134, 258], minZoom: 1.85, kind: "station", offset: [0, 16] },
       "Scylla’s Shrine (Tunnel Drop)": { at: [692, 414], minZoom: 1.65, kind: "ruin", offset: [0, -14] },
       "Ayuntamiento Submarine": { at: [543, 437], minZoom: 1.65, kind: "port", offset: [0, 14] },
-      "Coldsleep Stasis Pods": { at: [638, 466], minZoom: 1.6, kind: "station", offset: [0, -12] },
+      "Coldsleep Stasis Pods": { at: [644, 466], minZoom: 1.6, kind: "station", offset: [0, -12] },
       "Exterior Airlock Viewport": { at: [762, 480], minZoom: 1.65, kind: "station", offset: [12, 4] },
       "Trivigaunte Mooring Mast": { at: [360, 352], minZoom: 1.7, kind: "port", offset: [9, 3] },
       "Lander 1st & 17 Cradles": { at: [1264, 321], minZoom: 1.75, kind: "station", offset: [-9, -8] },
       "Quetzal’s Advice: Blue vs. Green": { at: [1316, 286], minZoom: 1.6, kind: "landmark", offset: [-12, 10] },
-      "Mucor’s Cellar": { at: [616, 768], minZoom: 1.6, kind: "ruin", offset: [10, 3] },
       "Lamp Street": { at: [430, 804], minZoom: 1.75, kind: "town", offset: [0, 12] },
       "Shrunken Limna Shore": { at: [58, 862], minZoom: 1.75, kind: "port", offset: [0, -12] },
       "Cavern Quay (Scylla’s Talus)": { at: [72, 896], minZoom: 1.55, kind: "port", offset: [12, 4] },
@@ -700,7 +766,7 @@ function buildWhorl(repo) {
       {
         name: "Blood",
         stops: ["Blood’s Villa", "Caldé’s Palace"],
-        note: "Viron’s crime lord marches from his walled estate to confront Silk at Caldé’s Palace during the siege, where Silk kills him in Caldé ch. 10 (never in Lake).",
+        note: "Viron’s crime lord marches from his walled estate to confront Silk at Caldé’s Palace during the siege, where Silk kills him in Caldé ch. 10.",
         refs: [0, 1],
         visits: [
           { stop: 0, locator: "Caldé · ch. 8", note: "Mobilizes his faction at Blood’s hilltop villa during the siege of Viron.", refs: [0] },

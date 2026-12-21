@@ -67,9 +67,10 @@ test("reviewTimeline() ignores minZoom > 1 zoom-tier false collisions and catche
   // Synthetic cross-track link slicing an unrelated zoom-1 label box must trigger Link through timeline label as look.
   const slicedSc = structuredClone(scTl);
   slicedSc.geography.links.push({
-    from: "sc-typhon-whorl",
-    to: "sc-conciliator",
+    from: "sc-apu-punchau",
+    to: "sc-lake-limna",
     kind: "causal",
+    channel: "top",
     label: "Synthetic cross-track link",
     locator: "Synthetic test",
     refs: [0],

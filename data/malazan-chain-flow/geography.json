@@ -2,7 +2,7 @@
   "chart": "diagram",
   "archetype": "flow",
   "preferDark": false,
-  "kicker": "MYTHOGRAPH · SEVEN CITIES CAMPAIGN & CHRONICLE PLATE",
+  "kicker": "SEVEN CITIES CAMPAIGN · 1164 BS",
   "subtitle": "Four hundred leagues from Hissar to Aren",
   "edition": "STEVEN ERIKSON (2000)",
   "note": "Over four hundred leagues from Hissar to Aren, refugees surge from ten thousand to forty thousand and nearly fifty thousand, suffer over twenty thousand slain at Vathar Ford, and reach Aren thirty thousand strong with Duiker. Coltaine’s Seventh Army and five thousand Wickans dwindle to five thousand at Sanimon and fall outside Aren’s gates before Pormqual surrenders ten thousand fresh garrison troops on the Aren Way.",
@@ -110,6 +110,8 @@
         "placeLines": ["Hissar", "Breakout"],
         "date": "Start",
         "chapter": "Ch. 2–6",
+        "locator": "Deadhouse Gates, Ch. 2–6",
+        "refs": [0],
         "weight": 1,
         "strength": 9000,
         "phase": "breakout",
@@ -124,6 +126,8 @@
         "placeLines": ["Bat’rol &", "Dryj Spring"],
         "date": "Month 1",
         "chapter": "Ch. 7–8",
+        "locator": "Deadhouse Gates, Ch. 7–8",
+        "refs": [1],
         "weight": 1,
         "strength": 8500,
         "phase": "breakout",
@@ -138,6 +142,8 @@
         "placeLines": ["Sekala", "Crossing"],
         "date": "Month 3",
         "chapter": "Ch. 10",
+        "locator": "Deadhouse Gates, Ch. 10",
+        "refs": [2],
         "weight": 1.06,
         "strength": 7800,
         "phase": "reloe",
@@ -152,6 +158,8 @@
         "placeLines": ["Samon Tel", "& P’atha"],
         "date": "Month 4",
         "chapter": "Ch. 12–13",
+        "locator": "Deadhouse Gates, Ch. 12–13",
+        "refs": [3],
         "weight": 1.02,
         "strength": 7200,
         "phase": "reloe",
@@ -166,6 +174,8 @@
         "placeLines": ["Gelor", "Ridge"],
         "date": "Month 4",
         "chapter": "Ch. 13",
+        "locator": "Deadhouse Gates, Ch. 13",
+        "refs": [3],
         "weight": 1.05,
         "strength": 6600,
         "phase": "reloe",
@@ -180,6 +190,8 @@
         "placeLines": ["Vathar", "Crossing"],
         "date": "Month 5",
         "chapter": "Ch. 15–19",
+        "locator": "Deadhouse Gates, Ch. 15–19",
+        "refs": [4, 5, 6],
         "weight": 1.12,
         "strength": 5400,
         "phase": "vathar",
@@ -194,6 +206,8 @@
         "placeLines": ["Vathar", "Forest"],
         "date": "Month 5",
         "chapter": "Ch. 18",
+        "locator": "Deadhouse Gates, Ch. 18",
+        "refs": [5],
         "weight": 1,
         "strength": 5100,
         "phase": "vathar",
@@ -208,6 +222,8 @@
         "placeLines": ["Sanimon", "& Geleen"],
         "date": "Month 6",
         "chapter": "Ch. 19–20",
+        "locator": "Deadhouse Gates, Ch. 19–20",
+        "refs": [6, 7],
         "weight": 1.08,
         "strength": 5000,
         "phase": "rearguard",
@@ -222,6 +238,8 @@
         "placeLines": ["Tathimon", "Ridge"],
         "date": "Final Week",
         "chapter": "Ch. 20",
+        "locator": "Deadhouse Gates, Ch. 20",
+        "refs": [7],
         "weight": 1.02,
         "strength": 1100,
         "phase": "rearguard",
@@ -236,6 +254,8 @@
         "placeLines": ["Gates of", "Aren"],
         "date": "Final Day",
         "chapter": "Ch. 21",
+        "locator": "Deadhouse Gates, Ch. 21",
+        "refs": [8],
         "weight": 1.06,
         "strength": 0,
         "phase": "rearguard",
@@ -250,6 +270,8 @@
         "placeLines": ["Aren Way", "Aftermath"],
         "date": "Next Day",
         "chapter": "Ch. 22–24",
+        "locator": "Deadhouse Gates, Ch. 22–24",
+        "refs": [9],
         "weight": 1.48,
         "breakBefore": true,
         "breakGap": 26,
@@ -290,8 +312,8 @@
         { "stage": "vathar-crossing", "dx": 8, "value": 5400, "phase": "vathar", "label": "~5,400", "labelDx": 46 },
         { "stage": "vathar-forest", "value": 5100, "phase": "vathar" },
         { "stage": "sanimon-geleen", "dx": -6, "value": 5000, "phase": "vathar", "fracture": true },
-        { "stage": "sanimon-geleen", "dx": 8, "value": 5000, "phase": "rearguard", "label": "~5,000", "labelDx": 48 },
-        { "stage": "tathimon", "value": 1100, "phase": "rearguard", "label": "1,100", "labelDx": 42 },
+        { "stage": "sanimon-geleen", "dx": 8, "value": 5000, "phase": "rearguard", "label": "~5,000", "labelDx": 10 },
+        { "stage": "tathimon", "value": 1100, "phase": "rearguard", "label": "1,100", "labelDx": -6 },
         {
           "stage": "aren-barrow",
           "dx": -4,
@@ -304,8 +326,8 @@
       "banners": [
         {
           "stage": "batrol-dryj",
-          "dx": 12,
-          "yOffset": 19,
+          "dx": 16,
+          "yOffset": 17,
           "phase": "breakout",
           "lines": ["5k Wickans + 3/5 7th Legion"]
         },
@@ -324,9 +346,9 @@
       "seamGap": 3.5,
       "maxValue": 52000,
       "profile": [
-        { "stage": "hissar", "value": 10000, "label": "~10k", "labelDx": 26 },
+        { "stage": "hissar", "value": 10000, "label": "~10k", "labelDx": 0 },
         { "stage": "batrol-dryj", "value": 40000, "label": "~40k", "labelDx": 10 },
-        { "stage": "sekala", "value": 30000, "label": "~30k", "labelDx": 6 },
+        { "stage": "sekala", "value": 30000, "label": "~30k", "labelDx": 18 },
         { "stage": "samon-patha", "value": 50000, "label": "~50k peak", "labelDx": 8 },
         { "stage": "gelor-ridge", "value": 48000 },
         {
@@ -335,13 +357,13 @@
           "value": 28000,
           "cliff": true,
           "dropLabel": "-20k+ Vathar ambush",
-          "dropDx": 6,
-          "dropDy": 5,
+          "dropDx": 8,
+          "dropDy": 2,
           "afterLabel": "~28k",
           "labelDx": 22
         },
         { "stage": "vathar-forest", "value": 29000 },
-        { "stage": "sanimon-geleen", "dx": -4, "value": 30000, "label": "~30k", "labelDx": -16 }
+        { "stage": "sanimon-geleen", "dx": -4, "value": 30000, "label": "~30k", "labelDx": -30 }
       ],
       "banner": { "stage": "gelor-ridge", "dx": -52, "dy": 4, "value": 46000, "text": "Refugee Train (Surges & Vathar Drop)" }
     },
@@ -422,7 +444,7 @@
         ],
         "notes": [
           { "stage": "batrol-dryj", "dx": 42, "yOffset": -118, "text": "Wickan Crow-Omen gathers" },
-          { "stage": "aren-barrow", "dx": -52, "yOffset": -18, "text": "Squint’s mercy arrow" }
+          { "stage": "aren-barrow", "dx": -24, "yOffset": -19, "text": "Squint’s mercy arrow" }
         ],
         "finale": {
           "stage": "aren-barrow",
@@ -442,31 +464,33 @@
       {
         "id": "art-bottle",
         "label": "RELIC CUSTODY · GLASS SOUL-BOTTLE",
+        "y": 138,
         "badgeStage": "hissar",
         "badgeDx": -6,
         "color": "#1f5a7a",
         "stops": [
           {
             "stage": "vathar-crossing",
-            "text": "Silanda evacuates wounded (Gesler, Stormy & Truth)",
+            "text": "Silanda evacuates wounded",
             "align": "end",
             "labelDx": -10,
+            "labelDy": -6,
             "note": "Coastal marines Gesler, Stormy, and Truth bring the scorched ship Silanda up the Vathar to pull wounded Seventh Army survivors toward Aren."
           },
           {
             "stage": "sanimon-geleen",
             "text": "Coltaine gives bottle to Duiker",
-            "align": "middle",
-            "labelDx": 0,
-            "labelDy": -8,
+            "align": "start",
+            "labelDx": 10,
+            "labelDy": -6,
             "note": "At Sanimon (Ch. 19), Coltaine tears the glass soul-bottle from his neck and hangs it on Imperial Historian Duiker before staying behind."
           },
           {
             "stage": "aren-way",
             "text": "Irp & Rudd save soul",
             "align": "end",
-            "labelDx": 20,
-            "labelDy": -8,
+            "labelDx": -10,
+            "labelDy": -6,
             "note": "Baruk’s bhok’arala servants Irp and Rudd retrieve Duiker’s body and glass soul-bottle from the crucified line along Aren Way."
           }
         ]
@@ -619,7 +643,7 @@
       ],
       "callouts": [
         { "stage": "hissar", "value": 400, "label": "400 lg to Aren", "dy": 14, "align": "start" },
-        { "stage": "sekala", "value": 240, "label": "240 lg left", "dy": 14 },
+        { "stage": "sekala", "value": 240, "label": "240 lg left", "dy": -10 },
         { "stage": "aren-barrow", "value": 0, "label": "0 lg · Aren Gates", "dy": -7 }
       ],
       "secondary": {
@@ -628,8 +652,8 @@
         "domain": [0, 72],
         "color": "#9c2f24",
         "callouts": [
-          { "stage": "sekala", "value": 36, "label": "~35k Reloe", "dy": -9 },
-          { "stage": "vathar-crossing", "value": 56, "label": "50–60k combined", "dy": 14 }
+          { "stage": "sekala", "value": 36, "label": "~35k Reloe", "dy": 14 },
+          { "stage": "vathar-crossing", "value": 56, "label": "50–60k combined", "dy": -9 }
         ]
       }
     },

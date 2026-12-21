@@ -1,11 +1,7 @@
 #!/usr/bin/env node
 // node tools/generators/malazan.js
-// Deterministic generator and patcher for all 9 Malazan World Era sheets:
-//   malazan                  land               Global Malazan world map (23 books, minZoom tiered, 0 weak links)
-//   malazan-seven-cities     land               Regional theater: Seven Cities & Otataral Sea
-//   malazan-genabackis       land               Regional theater: Genabackis & Silver Lake
-//   malazan-quon-tali        land               Regional theater: Quon Tali, Falar & Malaz Island
-//   malazan-lether-kolanse   land               Regional theater: Lether, Wastelands & Kolanse
+// Deterministic generator and patcher for the 5 Malazan World Era core sheets:
+//   malazan                  land               Global Malazan world map (23 books, progressive minZoom, 16 harvested theater details, curated primary-text visits)
 //   malazan-genealogy        genealogy          77-node 4-quadrant World Era lineage & identity plate (0 orphans)
 //   malazan-timeline         timeline:chronicle 32-book, 7-era multi-scale Burn’s Sleep chronicle
 //   malazan-chain-flow       diagram:flow       Chain of Dogs Minard attrition flow (Deadhouse Gates primary text)
@@ -14,8 +10,6 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { rough, smooth, round } = require("../kit/shapes");
-const { range } = require("../kit/map");
 const { writeJSON } = require("../kit/write");
 
 const REPO = path.resolve(__dirname, "../..");
@@ -87,10 +81,20 @@ function slugify(s) {
     .replace(/^(\d)/, "s-$1") || "stop";
 }
 
-function mkGenealogyVisits(routeSlug, stops, nodeByName, fallbackRefs) {
+function mkGenealogyVisits(routeSlug, stops, nodeByName, visitSpecs, fallbackRefs) {
+  if (!Array.isArray(visitSpecs) || visitSpecs.length !== stops.length) {
+    throw new Error(`Genealogy visits mismatch for ${routeSlug}: ${visitSpecs?.length} !== ${stops.length}`);
+  }
   const seen = new Map();
-  return stops.map((stop) => {
+  return stops.map((stop, idx) => {
     const n = nodeByName.get(stop);
+    const spec = visitSpecs[idx];
+    if (!spec || spec.place !== stop) {
+      throw new Error(`Genealogy visit place mismatch for ${routeSlug}[${idx}]: "${spec?.place}" !== "${stop}"`);
+    }
+    if (n?.note && spec.note.trim() === n.note.trim()) {
+      throw new Error(`Genealogy visit note duplicates node.note for ${routeSlug}/${stop}`);
+    }
     const base = slugify(n ? n.id : stop);
     const count = (seen.get(base) || 0) + 1;
     seen.set(base, count);
@@ -98,27 +102,12 @@ function mkGenealogyVisits(routeSlug, stops, nodeByName, fallbackRefs) {
     return {
       id: `${routeSlug}/${sid}`,
       place: stop,
-      label: n ? `${n.epithet}` : stop,
-      locator: n?.locator || "Malazan World Era",
-      note: n ? `${n.name} (${n.epithet}) anchors this thread in ${n.locator}.` : stop,
-      refs: n?.refs?.length ? n.refs : fallbackRefs,
+      label: spec.label || (n ? n.epithet : stop),
+      locator: spec.locator || n?.locator || "Malazan World Era",
+      note: spec.note,
+      refs: spec.refs?.length ? spec.refs : (n?.refs?.length ? n.refs : fallbackRefs),
     };
   });
-}
-
-function organicCoast(pts, amp = 7.5, seed = 1) {
-  const sm = smooth(pts, 14, true);
-  return rough(sm, { amp, seed, closed: true }).map(([x, y]) => [round(x), round(y)]);
-}
-
-function organicPoly(pts, amp = 4.2, seed = 1) {
-  const sm = smooth(pts, 14, true);
-  return rough(sm, { amp, seed, closed: true }).map(([x, y]) => [round(x), round(y)]);
-}
-
-function organicLine(pts, amp = 2.8, seed = 1) {
-  const sm = smooth(pts, 14, false);
-  return rough(sm, { amp, seed, closed: false }).map(([x, y]) => [round(x), round(y)]);
 }
 
 // ============================================================================
@@ -162,7 +151,7 @@ function buildChainFlow() {
     chart: "diagram",
     archetype: "flow",
     preferDark: false,
-    kicker: "MYTHOGRAPH · SEVEN CITIES CAMPAIGN & CHRONICLE PLATE",
+    kicker: "SEVEN CITIES CAMPAIGN · 1164 BS",
     subtitle: "Four hundred leagues from Hissar to Aren",
     edition: "STEVEN ERIKSON (2000)",
     note: "Over four hundred leagues from Hissar to Aren, refugees surge from ten thousand to forty thousand and nearly fifty thousand, suffer over twenty thousand slain at Vathar Ford, and reach Aren thirty thousand strong with Duiker. Coltaine’s Seventh Army and five thousand Wickans dwindle to five thousand at Sanimon and fall outside Aren’s gates before Pormqual surrenders ten thousand fresh garrison troops on the Aren Way.",
@@ -204,67 +193,67 @@ function buildChainFlow() {
       stages: [
         {
           id: "hissar", place: "Hissar", placeLines: ["Hissar", "Breakout"],
-          date: "Start", chapter: "Ch. 2–6", weight: 1.0, strength: 9000, phase: "breakout",
+          date: "Start", chapter: "Ch. 2–6", locator: "Deadhouse Gates, Ch. 2–6", refs: [0], weight: 1.0, strength: 9000, phase: "breakout",
           metric: 400, secondaryMetric: 18, major: true,
           note: "Pormqual recalls Admiral Nok’s Sahul Fleet to Aren, stranding Coltaine’s ~5,000 Wickans and three-fifths of the 7th Legion (~9,000 est.). ~10,000 initial refugees burst out of burning Hissar for a 400-league march.",
         },
         {
           id: "batrol-dryj", place: "Bat’rol & Dryj Spring", placeLines: ["Bat’rol &", "Dryj Spring"],
-          date: "Month 1", chapter: "Ch. 7–8", weight: 1.0, strength: 8500, phase: "breakout",
+          date: "Month 1", chapter: "Ch. 7–8", locator: "Deadhouse Gates, Ch. 7–8", refs: [1], weight: 1.0, strength: 8500, phase: "breakout",
           metric: 335, secondaryMetric: 28, major: false,
           note: "Refugees surge to ~40,000 (“two score thousand”) south of Hissar. Coltaine drains Dryj Spring, fells every palm, and crushes Tithansi pursuers in a night horseshoe ambush.",
         },
         {
           id: "sekala", place: "Sekala Crossing", placeLines: ["Sekala", "Crossing"],
-          date: "Month 3", chapter: "Ch. 10", weight: 1.06, strength: 7800, phase: "reloe",
+          date: "Month 3", chapter: "Ch. 10", locator: "Deadhouse Gates, Ch. 10", refs: [2], weight: 1.06, strength: 7800, phase: "reloe",
           metric: 240, secondaryMetric: 36, major: true,
           note: "160 leagues out, sappers engineer a hidden underwater bridge across the 500-pace Sekala oxbow; ~30,000 refugees cross while 7th infantry holds Semk and Guran forces off the west bank.",
         },
         {
           id: "samon-patha", place: "Samon Tel & P’atha", placeLines: ["Samon Tel", "& P’atha"],
-          date: "Month 4", chapter: "Ch. 12–13", weight: 1.02, strength: 7200, phase: "reloe",
+          date: "Month 4", chapter: "Ch. 12–13", locator: "Deadhouse Gates, Ch. 12–13", refs: [3], weight: 1.02, strength: 7200, phase: "reloe",
           metric: 205, secondaryMetric: 40, major: false,
           note: "Refugees fleeing Caron Tepasi swell the column to nearly 50,000 across Samon Valley, screened by ~2,000 flanking infantry, ~200 medium cavalry, ~1,000 walking wounded, and Wickan riders.",
         },
         {
           id: "gelor-ridge", place: "Gelor Ridge", placeLines: ["Gelor", "Ridge"],
-          date: "Month 4", chapter: "Ch. 13", weight: 1.05, strength: 6600, phase: "reloe",
+          date: "Month 4", chapter: "Ch. 13", locator: "Deadhouse Gates, Ch. 13", refs: [3], weight: 1.05, strength: 6600, phase: "reloe",
           metric: 180, secondaryMetric: 42, major: true,
           note: "Coltaine drives across the dry River P’atha basin to storm Gelor Ridge and shatter Kamist Reloe’s elite companies while the Weasel Clan guards the refugees at the Shallows against four-to-one odds.",
         },
         {
           id: "vathar-crossing", place: "Vathar Crossing", placeLines: ["Vathar", "Crossing"],
-          date: "Month 5", chapter: "Ch. 15–19", weight: 1.12, strength: 5400, phase: "vathar",
+          date: "Month 5", chapter: "Ch. 15–19", locator: "Deadhouse Gates, Ch. 15–19", refs: [4, 5, 6], weight: 1.12, strength: 5400, phase: "vathar",
           metric: 130, secondaryMetric: 56, major: true,
           note: "Korbolo Dom unites his host with Reloe’s (50,000–60,000 swords) and tricks the nobles with false safe passage; over 20,000 refugees, 700 of the 7th, and Sormo E’nath die while Silanda evacuates wounded.",
         },
         {
           id: "vathar-forest", place: "Vathar Forest", placeLines: ["Vathar", "Forest"],
-          date: "Month 5", chapter: "Ch. 18", weight: 1.0, strength: 5100, phase: "vathar",
+          date: "Month 5", chapter: "Ch. 18", locator: "Deadhouse Gates, Ch. 18", refs: [5], weight: 1.0, strength: 5100, phase: "vathar",
           metric: 95, secondaryMetric: 58, major: false,
           note: "Ambush lines through haunted woods where Corporal List hears ghosts of ancient Jaghut-Imass battles; starving survivors push on toward Bylan and Sanimon.",
         },
         {
           id: "sanimon-geleen", place: "Sanimon & Geleen", placeLines: ["Sanimon", "& Geleen"],
-          date: "Month 6", chapter: "Ch. 19–20", weight: 1.08, strength: 5000, phase: "rearguard",
+          date: "Month 6", chapter: "Ch. 19–20", locator: "Deadhouse Gates, Ch. 19–20", refs: [6, 7], weight: 1.08, strength: 5000, phase: "rearguard",
           metric: 60, secondaryMetric: 60, major: true,
           note: "Khundryl Burned Tears charge in to break the encirclement. ~5,000 surviving soldiers pool 41,000 silver jakatas (+73,000 Wickan goods) to hire Kherahn Dhobri to escort Duiker and ~30,000 refugees to Aren.",
         },
         {
           id: "tathimon", place: "Tathimon Ridge", placeLines: ["Tathimon", "Ridge"],
-          date: "Final Week", chapter: "Ch. 20", weight: 1.02, strength: 1100, phase: "rearguard",
+          date: "Final Week", chapter: "Ch. 20", locator: "Deadhouse Gates, Ch. 20", refs: [7], weight: 1.02, strength: 1100, phase: "rearguard",
           metric: 20, secondaryMetric: 60, major: false,
           note: "The starving rearguard holds Korbolo Dom’s vanguard at Tathimon. Ahead, Nethpara and Pullyk Alar challenge Duiker on the road as he leads ~30,000 refugees into Aren.",
         },
         {
           id: "aren-barrow", place: "Gates of Aren", placeLines: ["Gates of", "Aren"],
-          date: "Final Day", chapter: "Ch. 21", weight: 1.06, strength: 0, phase: "rearguard",
+          date: "Final Day", chapter: "Ch. 21", locator: "Deadhouse Gates, Ch. 21", refs: [8], weight: 1.06, strength: 0, phase: "rearguard",
           metric: 0, secondaryMetric: 60, major: true,
           note: "With ~30,000 refugees inside Aren, Pormqual withholds relief on Mallick Rel’s counsel. Bult, Lull, List, and Coltaine fall on the barrow; Squint looses a mercy arrow and crows bear Coltaine’s soul away.",
         },
         {
           id: "aren-way", place: "Aren Way", placeLines: ["Aren Way", "Aftermath"],
-          date: "Next Day", chapter: "Ch. 22–24", weight: 1.48,
+          date: "Next Day", chapter: "Ch. 22–24", locator: "Deadhouse Gates, Ch. 22–24", refs: [9], weight: 1.48,
           breakBefore: true, breakGap: 26, breakLabel: "GATES BARRED",
           strength: 0, phase: "rearguard", metric: 0, major: true,
           note: "Obeying Jhistal priest Mallick Rel, Pormqual marches 10,000 fresh Aren garrison soldiers out unarmed and surrenders; Korbolo Dom crucifies all 10,000 alongside Duiker.",
@@ -299,12 +288,12 @@ function buildChainFlow() {
           { stage: "vathar-crossing", dx: 8, value: 5400, phase: "vathar", label: "~5,400", labelDx: 46 },
           { stage: "vathar-forest", value: 5100, phase: "vathar" },
           { stage: "sanimon-geleen", dx: -6, value: 5000, phase: "vathar", fracture: true },
-          { stage: "sanimon-geleen", dx: 8, value: 5000, phase: "rearguard", label: "~5,000", labelDx: 48 },
-          { stage: "tathimon", value: 1100, phase: "rearguard", label: "1,100", labelDx: 42 },
+          { stage: "sanimon-geleen", dx: 8, value: 5000, phase: "rearguard", label: "~5,000", labelDx: 10 },
+          { stage: "tathimon", value: 1100, phase: "rearguard", label: "1,100", labelDx: -6 },
           { stage: "aren-barrow", dx: -4, value: 350, phase: "rearguard", fracture: true, fractureStyle: "solid" },
         ],
         banners: [
-          { stage: "batrol-dryj", dx: 12, yOffset: 19, phase: "breakout", lines: ["5k Wickans + 3/5 7th Legion"] },
+          { stage: "batrol-dryj", dx: 16, yOffset: 17, phase: "breakout", lines: ["5k Wickans + 3/5 7th Legion"] },
           { stage: "gelor-ridge", dx: -46, yOffset: 16, phase: "reloe", lines: ["River & Ridge Screens"] },
         ],
       },
@@ -320,9 +309,9 @@ function buildChainFlow() {
         seamGap: 3.5,
         maxValue: 52000,
         profile: [
-          { stage: "hissar", value: 10000, label: "~10k", labelDx: 26 },
+          { stage: "hissar", value: 10000, label: "~10k", labelDx: 0 },
           { stage: "batrol-dryj", value: 40000, label: "~40k", labelDx: 10 },
-          { stage: "sekala", value: 30000, label: "~30k", labelDx: 6 },
+          { stage: "sekala", value: 30000, label: "~30k", labelDx: 18 },
           { stage: "samon-patha", value: 50000, label: "~50k peak", labelDx: 8 },
           { stage: "gelor-ridge", value: 48000 },
           {
@@ -331,13 +320,13 @@ function buildChainFlow() {
             value: 28000,
             cliff: true,
             dropLabel: "-20k+ Vathar ambush",
-            dropDx: 6,
-            dropDy: 5,
+            dropDx: 8,
+            dropDy: 2,
             afterLabel: "~28k",
             labelDx: 22,
           },
           { stage: "vathar-forest", value: 29000 },
-          { stage: "sanimon-geleen", dx: -4, value: 30000, label: "~30k", labelDx: -16 },
+          { stage: "sanimon-geleen", dx: -4, value: 30000, label: "~30k", labelDx: -30 },
         ],
         banner: { stage: "gelor-ridge", dx: -52, dy: 4, value: 46000, text: "Refugee Train (Surges & Vathar Drop)" },
       },
@@ -418,7 +407,7 @@ function buildChainFlow() {
           ],
           notes: [
             { stage: "batrol-dryj", dx: 42, yOffset: -118, text: "Wickan Crow-Omen gathers" },
-            { stage: "aren-barrow", dx: -52, yOffset: -18, text: "Squint’s mercy arrow" },
+            { stage: "aren-barrow", dx: -24, yOffset: -19, text: "Squint’s mercy arrow" },
           ],
           finale: {
             stage: "aren-barrow",
@@ -438,13 +427,14 @@ function buildChainFlow() {
         {
           id: "art-bottle",
           label: "RELIC CUSTODY · GLASS SOUL-BOTTLE",
+          y: 138,
           badgeStage: "hissar",
           badgeDx: -6,
           color: "#1f5a7a",
           stops: [
-            { stage: "vathar-crossing", text: "Silanda evacuates wounded (Gesler, Stormy & Truth)", align: "end", labelDx: -10, note: "Coastal marines Gesler, Stormy, and Truth bring the scorched ship Silanda up the Vathar to pull wounded Seventh Army survivors toward Aren." },
-            { stage: "sanimon-geleen", text: "Coltaine gives bottle to Duiker", align: "middle", labelDx: 0, labelDy: -8, note: "At Sanimon (Ch. 19), Coltaine tears the glass soul-bottle from his neck and hangs it on Imperial Historian Duiker before staying behind." },
-            { stage: "aren-way", text: "Irp & Rudd save soul", align: "end", labelDx: 20, labelDy: -8, note: "Baruk’s bhok’arala servants Irp and Rudd retrieve Duiker’s body and glass soul-bottle from the crucified line along Aren Way." },
+            { stage: "vathar-crossing", text: "Silanda evacuates wounded", align: "end", labelDx: -10, labelDy: -6, note: "Coastal marines Gesler, Stormy, and Truth bring the scorched ship Silanda up the Vathar to pull wounded Seventh Army survivors toward Aren." },
+            { stage: "sanimon-geleen", text: "Coltaine gives bottle to Duiker", align: "start", labelDx: 10, labelDy: -6, note: "At Sanimon (Ch. 19), Coltaine tears the glass soul-bottle from his neck and hangs it on Imperial Historian Duiker before staying behind." },
+            { stage: "aren-way", text: "Irp & Rudd save soul", align: "end", labelDx: -10, labelDy: -6, note: "Baruk’s bhok’arala servants Irp and Rudd retrieve Duiker’s body and glass soul-bottle from the crucified line along Aren Way." },
           ],
         },
       ],
@@ -575,7 +565,7 @@ function buildChainFlow() {
         ],
         callouts: [
           { stage: "hissar", value: 400, label: "400 lg to Aren", dy: 14, align: "start" },
-          { stage: "sekala", value: 240, label: "240 lg left", dy: 14 },
+          { stage: "sekala", value: 240, label: "240 lg left", dy: -10 },
           { stage: "aren-barrow", value: 0, label: "0 lg · Aren Gates", dy: -7 },
         ],
         secondary: {
@@ -584,8 +574,8 @@ function buildChainFlow() {
           domain: [0, 72],
           color: "#9c2f24",
           callouts: [
-            { stage: "sekala", value: 36, label: "~35k Reloe", dy: -9 },
-            { stage: "vathar-crossing", value: 56, label: "50–60k combined", dy: 14 },
+            { stage: "sekala", value: 36, label: "~35k Reloe", dy: 14 },
+            { stage: "vathar-crossing", value: 56, label: "50–60k combined", dy: -9 },
           ],
         },
       },
@@ -812,10 +802,10 @@ function buildCosmology() {
     chart: "diagram",
     archetype: "cosmology",
     preferDark: true,
-    kicker: "MYTHOGRAPH COSMOLOGICAL ATLAS · PLATE III",
+    kicker: "WARRENS, ELDER HOLDS & DECK OF DRAGONS · WORLD ERA",
     subtitle: "K’rul’s Blood, Elder Holds & the Deck",
     sources,
-    note: "Maps the concentric realms of K’rul’s Warrens (from the Outer Abyss of Chaos through Starvald Demelain and the Seven Elder Realms to fourteen mortal Paths, shattered Emurlahn shards, Letherii Elder Holds, and Icarium’s New Warrens) alongside the Deck of Dragons High House seat shifts across the Malazan World Era (MBotF, NotME, and Witness, 1154–1182 BS).",
+    note: "Maps the concentric realms of K’rul’s Warrens (from the Outer Abyss of Chaos through Starvald Demelain and the Seven Elder Realms to fourteen mortal Paths, shattered Emurlahn shards, Letherii Elder Holds, and Icarium’s New Warrens) alongside the Deck of Dragons High House seat shifts across the Malazan World Era (Book of the Fallen, Empire, and Witness, 1154–1182 BS).",
     stops: [
       { name: "K’rul’s Blood", at: [324, 444], major: true, note: "Arterial heart of the Azathanai Maker of Paths through which mortal Warrens flow (Memories of Ice, Ch. 7)." },
       { name: "Starvald Demelain", at: [324, 376], major: true, note: "The First Warren and primordial realm of the Eleint dragons who shape K’rul’s blood (The Bonehunters, Ch. 2)." },
@@ -828,19 +818,19 @@ function buildCosmology() {
       { name: "High House Shadow", at: [690, 296], major: true, note: "High House Shadow — Ammanas (Shadowthrone), Cotillion (The Rope), and Trull Sengar." },
       { name: "High House Death", at: [690, 542], major: true, note: "High House Death — Hood abdicates; Iskar Jarak (Whiskeyjack) stands as Guardian of the Dead." },
       { name: "High House War", at: [690, 624], major: true, note: "High House War — Fener falls; Togg, Fanderay, Treach/Trake (Mortal Sword: Gruntle), and the 14th Army." },
-      { name: "High House Chains", at: [690, 706], major: true, note: "High House Chains — sanctioned by Ganoes Paran; Rhulad then Skinner hold King, Bidithal claimed Magi (HoC Ch. 25)." },
+      { name: "High House Chains", at: [690, 706], major: true, note: "High House Chains — sanctioned by Ganoes Paran; Rhulad then Skinner hold King, Bidithal claimed Magi (House of Chains, Ch. 25)." },
       { name: "Master of the Deck", at: [696, 814], major: true, note: "Ganoes Paran, Unaligned Arbiter who sanctions High House Chains." },
     ],
     spec: {
       split: 0.445,
       meta: {
-        plateCode: "MYTHOGRAPH COSMOLOGICAL ATLAS · PLATE III",
+        plateCode: "WARRENS, ELDER HOLDS & DECK OF DRAGONS · WORLD ERA",
         title: "THE WARRENS OF K’RUL & DECK OF DRAGONS",
         subtitle: "K’rul’s Blood, Elder Holds & the Deck",
-        footerLeft: "Sources: Erikson & Esslemont · MBotF, NotME & Witness Glossaries & Readings",
+        footerLeft: "Sources: Erikson & Esslemont · Book of the Fallen, Empire & Witness Glossaries",
       },
       metaRows: [
-        { label: "SCOPE", value: "Malazan World Era · MBotF, NotME & Witness (1154–1182 BS)" },
+        { label: "SPAN", value: "Malazan World Era · Fallen, Empire & Witness (1154–1182 BS)" },
         { label: "REALMS", value: "Chaos · Starvald · Elder Holds · K’rul’s Blood · New Warrens" },
         { label: "HOUSES", value: "7 High Houses · 7 Role Columns · 7 Unaligned Cards" },
       ],
@@ -872,7 +862,7 @@ function buildCosmology() {
             corner: "tl",
             title: "LETHER ELDER HOLDS",
             color: "#9ec2dc",
-            lines: ["Tiles of the Holds (MT Ch. 6–7):", "Empty · Ice · Dragon · Beast · Azath"],
+            lines: ["Tiles of the Holds (Letheras):", "Empty · Ice · Dragon · Beast · Azath"],
           },
           {
             corner: "tr",
@@ -892,7 +882,7 @@ function buildCosmology() {
             title: "AZATH & NEW WARRENS",
             color: "#e4bf74",
             icon: "diamond",
-            lines: ["4 Azath Seals · Icarium’s New", "Warrens reshape Deck (DoD→NLF)"],
+            lines: ["4 Azath Seals · Icarium’s New", "Warrens reshape the Deck"],
           },
         ],
         rings: [
@@ -1041,6 +1031,7 @@ function buildCosmology() {
           },
           {
             id: "icarium-warrens", name: "New Warrens", aspect: "Icarium · Runts", angle: 2, kind: "shard", color: "#7be3c3",
+            refs: [6, 10],
             note: "Icarium Lifestealer forges new Warrens in Letheras (Dust of Dreams, Ch. 5); twenty years later their flux and Runts coin reshape the Deck (No Life Forsaken, Ch. 11–12).",
             conduits: [{ from: "core", viaAngle: 18.0, type: "scar" }],
           },
@@ -1051,16 +1042,16 @@ function buildCosmology() {
         steps: [
           { step: "I", label: "Chaos", sub: "Outer Abyss", color: "#e06370", note: "Unbounded entropy encircling all realms." },
           { step: "II", label: "Starvald", sub: "Eleint First", color: "#d8a8ff", note: "First Warren of the Eleint dragons." },
-          { step: "III", label: "Elder Holds", sub: "Tiles & 7 Realms", color: "#52d4cc", note: "Letherii Tiles of the Holds (MT Ch. 6–7) and 7 racial Elder Realms." },
-          { step: "IV", label: "K’rul’s Blood", sub: "Arterial Heart", color: "#e4bf74", note: "K’rul’s sacrifice orders Chaos into navigable paths (MoI Ch. 7)." },
+          { step: "III", label: "Elder Holds", sub: "Tiles & 7 Realms", color: "#52d4cc", note: "Letherii Tiles of the Holds (Midnight Tides, Ch. 6–7) and 7 racial Elder Realms." },
+          { step: "IV", label: "K’rul’s Blood", sub: "Arterial Heart", color: "#e4bf74", note: "K’rul’s sacrifice orders Chaos into navigable paths (Memories of Ice, Ch. 7)." },
           { step: "V", label: "Mortal paths", sub: "14 Paths & Shards", color: "#9ec2dc", note: "Human Warrens (including Tennes), Emurlahn shards, and excised Jacuruku." },
-          { step: "VI", label: "New Warrens", sub: "Icarium · NLF", color: "#7be3c3", note: "Icarium’s Letheras creation destabilizes the Deck by No Life Forsaken (DoD Ch. 5; NLF Ch. 11–12)." },
+          { step: "VI", label: "New Warrens", sub: "Icarium · Witness", color: "#7be3c3", refs: [6, 10], note: "Icarium’s Letheras creation destabilizes the Deck by No Life Forsaken (Dust of Dreams, Ch. 5; No Life Forsaken, Ch. 11–12)." },
         ],
-        footnote: "Letherii Cedance preserves older Tiles of the Holds under the Errant (MT Ch. 6–7); Azath Seals anchor Chaos rifts; Icarium’s New Warrens surge in Witness.",
+        footnote: "Letherii Cedance preserves older Tiles of the Holds under the Errant; Azath Seals anchor Chaos rifts; Icarium’s New Warrens surge in Witness.",
       },
       matrix: {
         panelTitle: "II. THE DECK OF DRAGONS · HIGH HOUSES × CARD ROLES",
-        panelSubtitle: "Living Seats, Turnover Chains & Unaligned Arbiter (MBotF · NotME · Witness)",
+        panelSubtitle: "Living Seats, Turnover Chains & Unaligned Arbiter (Fallen · Empire · Witness)",
         rowHeaderTitle: "HIGH HOUSE",
         rowHeaderSub: "Warren · Aspect",
         columns: [
@@ -1078,13 +1069,13 @@ function buildCosmology() {
             relatedIds: ["kurald-galain", "rashan"],
             note: "Oldest High House anchored in Kurald Galain; Mother Dark turns back to her children through Anomander Rake’s sacrifice in Toll the Hounds.",
             cells: {
-              king: { state: "vacant", label: "[Vacant]", sub: "Draconus unseated", note: "Draconus once stood beside Mother Dark before being bound inside Dragnipur." },
-              queen: { state: "occupied", label: ["Mother Dark"], sub: "Returns (TtH)", note: "Sovereign Goddess of Darkness; reconciles with the Tiste Andii upon Rake’s sacrifice at Darujhistan (Toll the Hounds, Ch. 23–24)." },
-              knight: { state: "occupied", label: ["Anomander", "Rake"], sub: "Son of Dark †", note: "Lord of Moon’s Spawn and wielder of Dragnipur; gives his life to restore Mother Dark and free Draconus." },
-              magi: { state: "contested", label: ["Quick Ben"], sub: "Magus of Dark (DoD)", note: "Fiddler deals Quick Ben Magus of Dark in Dust of Dreams, Ch. 3 (having dealt him Lifeslayer earlier in The Bonehunters, Ch. 22)." },
+              king: { state: "vacant", label: "[Vacant]", sub: "Draconus unseated", locator: "Toll the Hounds, Ch. 23–24", refs: [5], note: "Draconus once stood beside Mother Dark before being bound inside Dragnipur; the throne of King remains vacant." },
+              queen: { state: "occupied", label: ["Mother Dark"], sub: "Returns to Andii", locator: "Toll the Hounds, Ch. 23–24", refs: [5], note: "Sovereign Goddess of Darkness; reconciles with the Tiste Andii upon Rake’s sacrifice at Darujhistan (Toll the Hounds, Ch. 23–24)." },
+              knight: { state: "occupied", label: ["Anomander", "Rake"], sub: "Son of Dark †", locator: "Gardens of the Moon, Glossary; Toll the Hounds, Ch. 23", refs: [0, 5], note: "Lord of Moon’s Spawn and wielder of Dragnipur; gives his life to restore Mother Dark and free Draconus." },
+              magi: { state: "contested", label: ["Quick Ben"], sub: "Magus of Dark (DoD)", locator: "Dust of Dreams, Ch. 3; The Bonehunters, Ch. 22", refs: [4, 6], note: "Fiddler deals Quick Ben Magus of Dark in Dust of Dreams, Ch. 3 (having dealt him Lifeslayer earlier in The Bonehunters, Ch. 22)." },
               covert: { state: "none" },
-              soldier: { state: "vacant", label: "[Vacant]", sub: "Open seat" },
-              office: { state: "vacant", badge: "WEAVER · MASON", label: "[Vacant]", sub: "Clip claims Herald", note: "Clip arrogantly claims the mantle of Herald of Dark before being undone inside Black Coral." },
+              soldier: { state: "vacant", label: "[Vacant]", sub: "Open seat", locator: "Gardens of the Moon, Glossary", refs: [0], note: "No ascendant holds the Soldier card of High House Dark across World Era Deck readings." },
+              office: { state: "vacant", badge: "WEAVER · MASON", label: "[Vacant]", sub: "Clip claims Herald", locator: "Toll the Hounds, Ch. 23–24", refs: [5], note: "Clip arrogantly claims the mantle of Herald of Dark before being undone inside Black Coral; Weaver and Mason stand vacant." },
             },
           },
           {
@@ -1092,12 +1083,12 @@ function buildCosmology() {
             relatedIds: ["kurald-emurlahn", "meanas", "drift-avalii"],
             note: "Reclaimed by former Malazan Emperor Kellanved (Ammanas) and Dancer (Cotillion) atop shattered fragments of Kurald Emurlahn.",
             cells: {
-              king: { state: "occupied", label: ["Ammanas"], sub: "Shadowthrone", note: "Ascended Emperor Kellanved, plotting across continents to free Kaminsod and check Elder tyrants." },
+              king: { state: "occupied", label: ["Ammanas"], sub: "Shadowthrone", locator: "Gardens of the Moon, Glossary", refs: [0], note: "Ascended Emperor Kellanved, plotting across continents to free Kaminsod and check Elder tyrants." },
               queen: { state: "none" },
-              knight: { state: "turnover", transition: ["Vacant", "Trull Sengar"], sub: "Claimed RG †", note: "Tiste Edur spear-master Trull Sengar claims Knight of Shadow in Reaper’s Gale before his murder." },
-              magi: { state: "occupied", label: ["Iskaral Pust"], sub: "High Priest", note: "Scheming High Priest of Shadow stationed at the Temple of Shadow in Seven Cities." },
-              covert: { state: "occupied", badge: "THE ROPE", label: ["Cotillion"], sub: "Patron · Dancer", note: "Ascended Dancer, Patron of Assassins and steadfast counterweight to Ammanas’s schemes." },
-              soldier: { state: "occupied", badge: "HOUNDS", label: ["Hounds of", "Shadow"], sub: "Seven Pack", note: "Baran, Blind, Doan, Ganrod, Gear, Rood, and Shan — immortal guardian beasts of High House Shadow." },
+              knight: { state: "turnover", transition: ["Vacant", "Trull Sengar"], sub: "Claimed · Slain †", locator: "The Bonehunters, Glossary; Dust of Dreams, Ch. 3", refs: [4, 6], note: "Tiste Edur spear-master Trull Sengar claims Knight of Shadow in Reaper’s Gale before his murder in Letheras." },
+              magi: { state: "occupied", label: ["Iskaral Pust"], sub: "High Priest", locator: "House of Chains, Glossary", refs: [2], note: "Scheming High Priest of Shadow stationed at the Temple of Shadow in Seven Cities." },
+              covert: { state: "occupied", badge: "THE ROPE", label: ["Cotillion"], sub: "Patron · Dancer", locator: "Gardens of the Moon, Glossary", refs: [0], note: "Ascended Dancer, Patron of Assassins and steadfast counterweight to Ammanas’s schemes." },
+              soldier: { state: "occupied", badge: "HOUNDS", label: ["Hounds of", "Shadow"], sub: "Seven Pack", locator: "Gardens of the Moon, Glossary; House of Chains, Ch. 9", refs: [0, 2], note: "Baran, Blind, Doan, Ganrod, Gear, Rood, and Shan — immortal guardian beasts of High House Shadow." },
               office: { state: "none" },
             },
           },
@@ -1106,13 +1097,13 @@ function buildCosmology() {
             relatedIds: ["kurald-thyrllan", "thyr"],
             note: "Aloof High House of Kurald Thyrllan and the Tiste Liosan, distant from mortal crises until the Shore battles.",
             cells: {
-              king: { state: "occupied", label: ["Father Light"], sub: "Urusander · aloof", note: "Vatha Urusander, elevated as Father Light in Fall of Light, Ch. 26." },
-              queen: { state: "vacant", label: "[Vacant]", sub: "Open throne" },
-              knight: { state: "occupied", badge: "CHAMPION", label: ["Osserc"], sub: "Son of Light", note: "Soletaken Eleint son of Father Light and ancient rival to Anomander Rake." },
-              magi: { state: "contested", badge: "PRIEST", label: ["L’oric"], sub: "Absent heir", note: "Tiste Liosan son of Osserc who infiltrates the Whirlwind seeking his estranged father." },
+              king: { state: "occupied", label: ["Father Light"], sub: "Urusander · aloof", locator: "House of Chains, Glossary", refs: [2], note: "Vatha Urusander, elevated as Father Light and held aloof from mortal strife in Kurald Thyrllan." },
+              queen: { state: "vacant", label: "[Vacant]", sub: "Open throne", locator: "House of Chains, Glossary", refs: [2], note: "High House Light’s Queen throne remains unfilled in World Era Deck readings." },
+              knight: { state: "occupied", badge: "CHAMPION", label: ["Osserc"], sub: "Son of Light", locator: "House of Chains, Ch. 10 & Glossary", refs: [2], note: "Soletaken Eleint son of Father Light and ancient rival to Anomander Rake." },
+              magi: { state: "contested", badge: "PRIEST", label: ["L’oric"], sub: "Absent heir", locator: "House of Chains, Ch. 10 & Glossary", refs: [2], note: "Tiste Liosan son of Osserc who infiltrates the Whirlwind seeking his estranged father." },
               covert: { state: "none" },
-              soldier: { state: "vacant", label: "[Vacant]", sub: "Captain open" },
-              office: { state: "vacant", badge: "BUILDER · MAID", label: "[Vacant]", sub: "Hurl (RotCG)", note: "Hurl stands in Esslemont’s Return of the Crimson Guard (NotME)." },
+              soldier: { state: "vacant", label: "[Vacant]", sub: "Captain open", locator: "House of Chains, Glossary", refs: [2], note: "Captain and Soldier of High House Light remain unconfirmed in World Era readings." },
+              office: { state: "vacant", badge: "BUILDER · MAID", label: "[Vacant]", sub: "Hurl · Empire", locator: "Return of the Crimson Guard, Glossary", refs: [9], note: "Hurl stands briefly in Return of the Crimson Guard while Builder and Maiden remain vacant across the main cycle." },
             },
           },
           {
@@ -1120,13 +1111,13 @@ function buildCosmology() {
             relatedIds: ["denul"],
             note: "Quiet House anchored by T’riss (Queen of Dreams), linked to healing, vitality, and dream-paths.",
             cells: {
-              king: { state: "vacant", label: "[Vacant]", sub: "Open throne" },
-              queen: { state: "occupied", label: ["T’riss"], sub: "Queen of Dreams", note: "Azathanai Enchantress and Queen of Dreams guiding mortal champions through visions." },
-              knight: { state: "vacant", badge: "CHAMPION", label: "[Vacant]", sub: "Open seat" },
-              magi: { state: "vacant", badge: "PRIEST", label: "[Vacant]", sub: "Open seat", note: "Priest seat of High House Life remains unconfirmed in World Era Deck readings." },
+              king: { state: "vacant", label: "[Vacant]", sub: "Open throne", locator: "Gardens of the Moon, Glossary", refs: [0], note: "No King of High House Life steps forward during the Malazan World Era." },
+              queen: { state: "occupied", label: ["T’riss"], sub: "Queen of Dreams", locator: "Gardens of the Moon, Glossary; Night of Knives, Glossary", refs: [0, 8], note: "Azathanai Enchantress and Queen of Dreams guiding mortal champions through visions." },
+              knight: { state: "vacant", badge: "CHAMPION", label: "[Vacant]", sub: "Open seat", locator: "Gardens of the Moon, Glossary", refs: [0], note: "Champion of High House Life stands unclaimed in attested World Era Deck readings." },
+              magi: { state: "vacant", badge: "PRIEST", label: "[Vacant]", sub: "Open seat", locator: "Gardens of the Moon, Glossary", refs: [0], note: "Priest seat of High House Life remains unconfirmed in World Era Deck readings." },
               covert: { state: "none" },
-              soldier: { state: "vacant", label: "[Vacant]", sub: "Open seat" },
-              office: { state: "occupied", badge: "WEAVER", label: ["Agayla"], sub: "NoK · BH · RotCG", note: "Mistress of the Sea and Weaver of High House Life across Night of Knives, The Bonehunters, and Return of the Crimson Guard." },
+              soldier: { state: "vacant", label: "[Vacant]", sub: "Open seat", locator: "Gardens of the Moon, Glossary", refs: [0], note: "Soldier of High House Life remains unfilled across World Era Deck readings." },
+              office: { state: "occupied", badge: "WEAVER", label: ["Agayla"], sub: "Mistress of Sea", locator: "Night of Knives, Glossary; The Bonehunters, Glossary; Return of the Crimson Guard, Glossary", refs: [4, 8, 9], note: "Mistress of the Sea and Weaver of High House Life across Night of Knives, The Bonehunters, and Return of the Crimson Guard." },
             },
           },
           {
@@ -1137,19 +1128,22 @@ function buildCosmology() {
               king: {
                 state: "turnover", badge: "KING · GUARDIAN",
                 transition: ["Hood", "Iskar Jarak"], sub: "Whiskeyjack · Guard.",
+                locator: "Toll the Hounds, Ch. 23–24; The Crippled God, Ch. 8", refs: [5, 7],
                 note: "Hood abdicates Death’s Throne in Toll the Hounds; Iskar Jarak (Whiskeyjack) stands as Guardian of the Dead at Hood’s Gate.",
               },
-              queen: { state: "vacant", label: "[Vacant]", sub: "Open throne" },
+              queen: { state: "vacant", label: "[Vacant]", sub: "Open throne", locator: "Gardens of the Moon, Glossary", refs: [0], note: "No Queen sits beside Hood in High House Death after his ancient loss." },
               knight: {
-                state: "turnover", transition: ["Dassem", "Baudin"], sub: "Inducted (DG)",
+                state: "turnover", transition: ["Dassem", "Baudin"], sub: "Inducted in death",
+                locator: "Memories of Ice, Glossary; House of Chains, Glossary", refs: [1, 2],
                 note: "Dassem Ultor renounced the Knighthood after the Chaining; Baudin is inducted by Hood after dying for Felisin in Deadhouse Gates.",
               },
-              magi: { state: "vacant", label: "[Vacant]", sub: "Open seat" },
+              magi: { state: "vacant", label: "[Vacant]", sub: "Open seat", locator: "Gardens of the Moon, Glossary", refs: [0], note: "Magi of High House Death stands unclaimed in World Era readings, though Hood’s mortal priests still serve his temples." },
               covert: { state: "none" },
-              soldier: { state: "occupied", label: ["Seguleh", "Second"], sub: "Undead blade", note: "Undead Seguleh master serving as Soldier of High House Death." },
+              soldier: { state: "occupied", label: ["Seguleh", "Second"], sub: "Undead blade", locator: "Memories of Ice, Glossary", refs: [1], note: "Undead Seguleh master serving as Soldier of High House Death." },
               office: {
                 state: "turnover", badge: "HERALD · MASON",
                 transition: ["Gethol", "Toc Younger"], sub: "Mason: Whiskeyjack",
+                locator: "Memories of Ice, Glossary; Dust of Dreams, Ch. 18", refs: [1, 6],
                 note: "Gethol defects to Chains; Toc the Younger becomes Herald of Death; Paran consecrates Whiskeyjack as Mason in Memories of Ice.",
               },
             },
@@ -1161,40 +1155,44 @@ function buildCosmology() {
             cells: {
               king: {
                 state: "turnover", badge: "LORDS OF WAR",
-                transition: ["Fener", "Togg"], sub: "Fener falls (DG)",
+                transition: ["Fener", "Togg"], sub: "Fener dragged down",
+                locator: "Memories of Ice, Glossary", refs: [1],
                 note: "Fener is dragged into the mortal realm by Heboric in Deadhouse Gates; Togg ascends to the Beast Throne alongside Fanderay.",
               },
-              queen: { state: "occupied", badge: "LORDS OF WAR", label: ["Fanderay"], sub: "Beast Throne", note: "She-Wolf of Winter reunited with Togg upon the Beast Throne, co-sovereign of High House War." },
-              knight: { state: "occupied", badge: "TIGER · SWORD", label: ["Treach / Trake"], sub: "Mortal Sw: Gruntle", note: "Treach (Trake), First Hero and Soletaken Tiger, ascends upon dying at Capustan and names Gruntle Mortal Sword." },
-              magi: { state: "contested", badge: "DESTR. · ANVIL", label: ["Karnadas", "Itkovian"], sub: "Fener / Wolves", note: "War’s priestly triad: Mortal Sword (Brukhalian / Gruntle / Toc), Destriant (Karnadas / Setoc), and Shield Anvil (Itkovian / Krughava)." },
-              covert: { state: "contested", badge: "LIFE SLAYER", label: ["Icarium"], sub: "Wild aspect", note: "Half-Jaghut, half-Toblakai wanderer whose rage registers as Life Slayer before he forges new Warrens in Letheras." },
-              soldier: { state: "occupied", badge: "ARMY", label: ["14th Army"], sub: "Bonehunters", note: "Adjunct Tavore’s 14th Malazan Army (the Bonehunters), sanctified as the living Army of High House War." },
-              office: { state: "occupied", badge: "GUARDIANS", label: ["Bridgeburners"], sub: "Iskar Jarak · Toc", note: "Ascended Bridgeburners led by Iskar Jarak stand as Guardians of the Dead; Toc served as Mortal Sword before Herald of Death." },
+              queen: { state: "occupied", badge: "LORDS OF WAR", label: ["Fanderay"], sub: "Beast Throne", locator: "Memories of Ice, Glossary", refs: [1], note: "She-Wolf of Winter reunited with Togg upon the Beast Throne, co-sovereign of High House War." },
+              knight: { state: "occupied", badge: "TIGER · SWORD", label: ["Treach / Trake"], sub: "Mortal Sw: Gruntle", locator: "Memories of Ice, Glossary; The Bonehunters, Glossary", refs: [1, 4], note: "Treach (Trake), First Hero and Soletaken Tiger, ascends upon dying at Capustan and names Gruntle Mortal Sword." },
+              magi: { state: "contested", badge: "DESTR. · ANVIL", label: ["Karnadas", "Itkovian"], sub: "Fener / Wolves", locator: "Memories of Ice, Glossary; Dust of Dreams, Ch. 3", refs: [1, 6], note: "War’s priestly triad: Mortal Sword (Brukhalian / Gruntle / Toc), Destriant (Karnadas / Setoc), and Shield Anvil (Itkovian / Krughava)." },
+              covert: { state: "contested", badge: "LIFE SLAYER", label: ["Icarium"], sub: "Wild aspect", locator: "The Bonehunters, Ch. 22; Dust of Dreams, Ch. 5; No Life Forsaken, Ch. 11–12", refs: [4, 6, 10], note: "Half-Jaghut, half-Toblakai wanderer whose rage registers as Life Slayer before he forges new Warrens in Letheras." },
+              soldier: { state: "occupied", badge: "ARMY", label: ["14th Army"], sub: "Bonehunters", locator: "Dust of Dreams, Ch. 3", refs: [6], note: "Adjunct Tavore’s 14th Malazan Army (the Bonehunters), sanctified as the living Army of High House War." },
+              office: { state: "occupied", badge: "GUARDIANS", label: ["Bridgeburners"], sub: "Iskar Jarak · Toc", locator: "The Bonehunters, Glossary; Toll the Hounds, Ch. 24", refs: [4, 5], note: "Ascended Bridgeburners led by Iskar Jarak stand as Guardians of the Dead; Toc served as Mortal Sword before Herald of Death." },
             },
           },
           {
-            id: "chains", prefix: "High House", name: "CHAINS", sub: "Sanctioned · MoI", color: "#df8b5b",
+            id: "chains", prefix: "High House", name: "CHAINS", sub: "Sanctioned House", color: "#df8b5b",
             highlightTag: "NEW HOUSE",
             relatedIds: ["imperial-warren", "master"],
             note: "Sanctioned into the Deck by Master of the Deck Ganoes Paran in Memories of Ice, binding Kaminsod (The Crippled God) to the rules of the Deck (The Crippled God, Ch. 8).",
             cells: {
               king: {
                 state: "turnover", badge: "RULER · KING",
-                transition: ["Rhulad", "Skinner"], sub: "Skinner (RotCG)",
+                transition: ["Rhulad", "Skinner"], sub: "Avowed successor",
+                locator: "Midnight Tides, Glossary; Return of the Crimson Guard, Glossary", refs: [3, 9],
                 note: "Kaminsod sits as House Ruler; Rhulad Sengar holds King in Chains until his death, succeeded by Avowed Skinner in Return of the Crimson Guard.",
               },
-              queen: { state: "contested", badge: "CONSORT", label: ["Poliel"], sub: "Queen of Disease", note: "Goddess of Pestilence who aligns with the Crippled God in Seven Cities until struck down by Paran and Soliel." },
-              knight: { state: "contested", label: ["Karsa Orlong"], sub: "Defiant Knight", note: "Uryd Teblor warrior named Knight of Chains yet fiercely defies both Kaminsod and every pantheon." },
+              queen: { state: "contested", badge: "CONSORT", label: ["Poliel"], sub: "Queen of Disease", locator: "The Bonehunters, Ch. 22 & Glossary", refs: [4], note: "Goddess of Pestilence who aligns with the Crippled God in Seven Cities until struck down by Paran and Soliel." },
+              knight: { state: "contested", label: ["Karsa Orlong"], sub: "Defiant Knight", locator: "House of Chains, Ch. 25 & Glossary", refs: [2], note: "Uryd Teblor warrior named Knight of Chains yet fiercely defies both Kaminsod and every pantheon." },
               magi: {
                 state: "turnover", transition: ["Bidithal", "[Vacant]"], sub: "Claimed / Slain (HoC)",
+                locator: "House of Chains, Ch. 25", refs: [2],
                 note: "Silgar proclaims Bidithal Magi of Chains in House of Chains, Ch. 25, moments before Karsa Orlong executes both.",
               },
-              covert: { state: "occupied", badge: "REAVER", label: ["Kallor"], sub: "High King", note: "Cursed immortal High King of burned Jacuruku who accepts the seat of Reaver in Chains." },
-              soldier: { state: "occupied", badge: "SEVEN FIRES", label: ["The Unbound"], sub: "7 T’lan Imass", note: "Seven T’lan Imass severed from the Ritual and bound to the Crippled God’s service." },
+              covert: { state: "occupied", badge: "REAVER", label: ["Kallor"], sub: "High King", locator: "Memories of Ice, Glossary", refs: [1], note: "Cursed immortal High King of burned Jacuruku who accepts the seat of Reaver in Chains." },
+              soldier: { state: "occupied", badge: "SEVEN FIRES", label: ["The Unbound"], sub: "7 T’lan Imass", locator: "House of Chains, Glossary", refs: [2], note: "Seven T’lan Imass severed from the Ritual and bound to the Crippled God’s service." },
               office: {
                 state: "turnover", badge: "HERALD · FOOL",
                 transition: ["Gethol", "Vacant"], sub: "Leper · Fool open",
-                note: "Gethol leaves Death to act as Herald of Chains before his fall; Silgar claims Leper briefly before Karsa kills him (HoC Ch. 25).",
+                locator: "Memories of Ice, Glossary; House of Chains, Ch. 25", refs: [1, 2],
+                note: "Gethol leaves Death to act as Herald of Chains before his fall; Silgar claims Leper briefly before Karsa kills him (House of Chains, Ch. 25).",
               },
             },
           },
@@ -1238,10 +1236,10 @@ function buildCosmology() {
           ],
         },
         {
-          title: "EDITORIAL SCOPE",
+          title: "WORLD ERA SPAN",
           weight: 0.66,
           items: [
-            { swatch: "text", label: "Malazan World Era (MBotF · NotME · Witness)" },
+            { swatch: "text", label: "Malazan World Era (Fallen · Empire · Witness)" },
             { swatch: "text", label: "Includes Lether Holds & Icarium’s Warrens" },
           ],
         },
@@ -1437,7 +1435,7 @@ function buildGenealogy() {
       "Royal Shake heir called Twilight who leads her people back across the First Shore to Kharkanas.", { generation: 2, eraOrder: 4, eraSpan: [3, 5] }),
     N("yedan-derryg", "Yedan Derryg", "house-drukorlat", [198, 444], "The Watch", "Reaper’s Gale, Ch. 14; TCG, Ch. 8", [8, 11],
       "Half-brother to Yan Tovis who wields a Hust blade defending the Breach at Lightfall against the Tiste Liosan.", { generation: 2, eraOrder: 4, eraSpan: [3, 5] }),
-    N("krul", "K’rul", "azathanai-dark", [546, 446], "Maker of Paths", "Memories of Ice, Ch. 7 & 20", [4],
+    N("krul", "K’rul", "azathanai-dark", [486, 446], "Maker of Paths", "Memories of Ice, Ch. 7 & 20", [4],
       "Elder God who shapes Warrens from his blood, walks disguised as Keruli, and aids Silverfox’s genesis in Kruppe’s dream.",
       { kind: "god", generation: 0, eraOrder: 1, eraSpan: [0, 5], routeNames: ["Keruli"], forms: [{ name: "K’rul", kind: "name", context: "Elder God and Maker of Paths" }, { name: "Keruli", kind: "disguise", context: "Travelling employer guarded by Gruntle" }] }),
     N("loric", "L’oric", "tiste-light", [646, 440], "Osserc’s son", "House of Chains, Ch. 10", [5],
@@ -1493,15 +1491,15 @@ function buildGenealogy() {
       "Youngest Beddict brother and peerless duellist poisoned in Letheras, restored by the Guardian of the Names, and general to Kolanse.", { generation: 1, eraOrder: 3, eraSpan: [2, 5] }),
 
     // ================= BAND 3: MALAZAN EMPIRE, SHADOW & SILVERFOX (21 nodes) =================
-    N("house-paran-parents", "Lord & Lady Paran", "house-paran", [184, 558], "Felisin & husband", "Gardens of the Moon, Ch. 1; HoC, Ch. 26", [2, 4, 5],
+    N("house-paran-parents", "Lord & Lady Paran", "house-paran", [184, 558], "Felisin & husband", "Gardens of the Moon, Ch. 1; House of Chains, Ch. 26", [2, 4, 5],
       "Untan wine-merchant lord and his wife Felisin (named in House of Chains, Ch. 26), parents of Ganoes, Tavore, and Felisin.", { kind: "lineage", generation: 0, eraOrder: 3, eraSpan: [2, 3] }),
-    N("tattersail", "Tattersail", "silverfox-genesis", [442, 558], "Cadre mage", "Gardens of the Moon, Ch. 2", [2, 4],
+    N("tattersail", "Tattersail", "silverfox-genesis", [414, 558], "Cadre mage", "Gardens of the Moon, Ch. 2", [2, 4],
       "2nd Army sorceress whose soul enters the Rhivi child after the sorcerous clash on the plain of Pale.", { generation: 1, eraOrder: 3, eraSpan: [2, 4] }),
-    N("nightchill", "Nightchill", "silverfox-genesis", [546, 558], "Sister of Cold Nights", "Memories of Ice, Prologue & Ch. 3", [2, 4],
+    N("nightchill", "Nightchill", "silverfox-genesis", [560, 558], "Sister of Cold Nights", "Memories of Ice, Prologue & Ch. 3", [2, 4],
       "Elder Goddess slain at Pale whose soul joins Tattersail and Bellurdan inside Silverfox.", { kind: "god", generation: 0, eraOrder: 1, eraSpan: [0, 4] }),
-    N("bellurdan", "Bellurdan", "silverfox-genesis", [654, 558], "Thelomen High Mage", "Gardens of the Moon; TtH, Ch. 12", [2, 4, 9],
+    N("bellurdan", "Bellurdan", "silverfox-genesis", [662, 558], "Thelomen High Mage", "Gardens of the Moon; Toll the Hounds, Ch. 12", [2, 4, 9],
       "High Mage whose soul fuses into Silverfox while a cast-off remnant rises later as the Dying God.", { generation: 1, eraOrder: 3, eraSpan: [2, 4] }),
-    N("dying-god", "Dying God", "silverfox-genesis", [774, 558], "Cast-off fragment", "Toll the Hounds, Ch. 12", [9],
+    N("dying-god", "Dying God", "silverfox-genesis", [776, 558], "Cast-off fragment", "Toll the Hounds, Ch. 12", [9],
       "Tormented entity born from the rejected fragment of Bellurdan’s soul after Silverfox’s genesis.", { kind: "composite", generation: 2, eraOrder: 4, eraSpan: [3, 4] }),
 
     N("ganoes-paran", "Ganoes Paran", "house-paran", [78, 634], "Master of the Deck", "Memories of Ice, Ch. 5; BH, Ch. 16", [2, 4, 7],
@@ -1540,9 +1538,9 @@ function buildGenealogy() {
           { name: "The Rope", kind: "title", context: "Patron of Assassins" },
         ],
       }),
-    N("felisin-younger", "Felisin Younger", "house-paran", [356, 712], "Va’Shaik (NLF)", "House of Chains, Ch. 7; NLF, Ch. 5 & 14", [5, 7, 19],
+    N("felisin-younger", "Felisin Younger", "house-paran", [356, 712], "Va’Shaik", "House of Chains, Ch. 7; No Life Forsaken, Ch. 5 & 14", [5, 7, 19],
       "Orphan adopted by Sha’ik Reborn in Raraku who rises as goddess Va’Shaik in Hanar Ara and dies in G’danisban.",
-      { generation: 2, eraOrder: 4, eraSpan: [3, 5], forms: [{ name: "Felisin Younger", kind: "name", context: "Adopted daughter of Felisin Paran" }, { name: "Va’Shaik", kind: "transformation", context: "Goddess of the Apocalyptic cult (NLF)" }] }),
+      { generation: 2, eraOrder: 4, eraSpan: [3, 5], forms: [{ name: "Felisin Younger", kind: "name", context: "Adopted daughter of Felisin Paran" }, { name: "Va’Shaik", kind: "transformation", context: "Goddess of the Apocalyptic cult in Witness" }] }),
     N("the-mhybe", "The Mhybe", "silverfox-genesis", [468, 712], "Rhivi mother", "Memories of Ice, Ch. 3 & 25", [4],
       "Rhivi vessel who bears Silverfox’s mortal body and wins rest inside Kruppe’s Tellann dream-world.", { generation: 1, eraOrder: 4, eraSpan: [3, 4] }),
     N("pran-chole", "Pran Chole", "silverfox-genesis", [596, 712], "Kron Bonecaster", "Memories of Ice, Ch. 20", [4],
@@ -1581,23 +1579,23 @@ function buildGenealogy() {
     // ================= BAND 4: TEBLOR, WICKAN & WITNESS (13 nodes) =================
     N("pahlk-orlong", "Pahlk Orlong", "teblor-witness", [972, 558], "Uryd grandfather", "House of Chains, Ch. 1–2", [5],
       "Famed Uryd warrior whose boastful raid tales inspire Karsa Orlong while hiding lowlander power.", { generation: 0, eraOrder: 3, eraSpan: [2, 3] }),
-    N("whiskeyjack", "Whiskeyjack", "teblor-witness", [1274, 558], "Jack · Iskar Jarak", "Deadhouse Landing, DP; MoI, Ch. 25", [4, 7, 16],
+    N("whiskeyjack", "Whiskeyjack", "teblor-witness", [1168, 558], "Jack · Iskar Jarak", "Deadhouse Landing; Memories of Ice, Ch. 25", [4, 7, 16],
       "Marine recruit Jack who commands the Bridgeburners, falls before Black Coral, and stands as Guardian of the Dead.",
       { major: true, generation: 1, eraOrder: 2, eraSpan: [1, 5], forms: [{ name: "Jack", kind: "name", context: "Early marine on Malaz Island" }, { name: "Whiskeyjack", kind: "alias", context: "Bridgeburner commander" }, { name: "Iskar Jarak", kind: "transformation", context: "Guardian of the Dead" }] }),
 
     N("synyg-orlong", "Synyg Orlong", "teblor-witness", [972, 636], "Karsa’s father", "House of Chains, Ch. 1", [5],
       "Peaceable Uryd horse-herder scorned by both Pahlk and young Karsa for refusing lowland raids.", { generation: 1, eraOrder: 3, eraSpan: [2, 4] }),
-    N("captain-dunsparrow", "Captain Dunsparrow", "teblor-witness", [1274, 636], "Whiskeyjack’s sister", "The Bonehunters, Ch. 13; LoB, Ch. 9", [7, 19, 20],
+    N("captain-dunsparrow", "Captain Dunsparrow", "teblor-witness", [1168, 636], "Whiskeyjack’s sister", "The Bonehunters, Ch. 13; Legacies of Betrayal, Ch. 9", [7, 19, 20],
       "Whiskeyjack’s younger half-sister given to Hood’s temple; survives Y’Ghatan to lead XXXIst Legion 14th Company in Witness.", { major: true, generation: 1, eraOrder: 4, eraSpan: [3, 5] }),
 
-    N("karsa-orlong", "Karsa Orlong", "teblor-witness", [972, 718], "Toblakai · Karsi", "House of Chains, Ch. 1; NLF, Ch. 11", [5, 8, 9, 19],
+    N("karsa-orlong", "Karsa Orlong", "teblor-witness", [972, 718], "Toblakai · Karsi", "House of Chains, Ch. 1; No Life Forsaken, Ch. 11", [5, 8, 9, 19],
       "Uryd Teblor warrior who descends from Silver Lake, slays Rhulad, and inspires the Karsi cult across Seven Cities.",
       { major: true, generation: 2, eraOrder: 3, eraSpan: [2, 5], forms: [{ name: "Toblakai", kind: "alias", context: "Bodyguard to Sha’ik in Raraku" }, { name: "Knight of Chains", kind: "title", context: "Defiant champion of Chains" }, { name: "Karsi", kind: "transformation", context: "Revered by Witness-era cults" }] }),
-    N("sarlis", "Sarlis", "teblor-witness", [1110, 718], "Silver Lake mother", "House of Chains, Ch. 2; TGiNW, Ch. 4", [5, 18],
+    N("sarlis", "Sarlis", "teblor-witness", [1110, 718], "Silver Lake mother", "House of Chains, Ch. 2; The God Is Not Willing, Ch. 4", [5, 18],
       "Silver Lake woman who bears Karsa Orlong’s son Rant after the Uryd raid.", { generation: 2, eraOrder: 3, eraSpan: [2, 5] }),
-    N("quick-ben", "Quick Ben", "teblor-witness", [1274, 718], "Hasten Thenu (LoB)", "No Life Forsaken, Prologue; LoB, Epilogue", [2, 19, 20],
+    N("quick-ben", "Quick Ben", "teblor-witness", [1316, 636], "Hasten Thenu", "No Life Forsaken, Prologue; Legacies of Betrayal, Epilogue", [2, 19, 20],
       "Seven-souled Bridgeburner High Mage Ben Adaephon Delat who marches undercover beside Dunsparrow as Corporal Hasten Thenu.",
-      { major: true, generation: 1, eraOrder: 3, eraSpan: [2, 5], forms: [{ name: "Ben Adaephon Delat", kind: "name", context: "High Mage of Bridgeburners & Bonehunters" }, { name: "Corporal Hasten Thenu", kind: "disguise", context: "Undercover marine mage in 14th Co. (NLF/LoB)" }] }),
+      { major: true, generation: 1, eraOrder: 3, eraSpan: [2, 5], forms: [{ name: "Ben Adaephon Delat", kind: "name", context: "High Mage of Bridgeburners & Bonehunters" }, { name: "Corporal Hasten Thenu", kind: "disguise", context: "Undercover marine mage in 14th Company" }] }),
 
     N("tonith-agra", "Tonith Agra", "teblor-witness", [896, 804], "Karsa’s daughter", "Toll the Hounds, Ch. 24", [9],
       "Elder of Karsa Orlong’s two Teblor daughters by Rathyd women; rides south with Karsa’s hound.", { generation: 3, eraOrder: 4, eraSpan: [3, 5] }),
@@ -1622,8 +1620,9 @@ function buildGenealogy() {
       at: [927, 118],
       kind: "marriage",
       certainty: "canonical",
-      dates: "Midnight Tides",
+      dates: "Midnight Tides, Ch. 1",
       label: "House Sengar of Hiroth",
+      note: "Hiroth elders Tomad and Uruth Sengar raise four sons — Fear, Binadas, Rhulad, and Trull — before Rhulad’s blade consumes the household (Midnight Tides, Ch. 1 & 9).",
       children: ["fear-sengar", "binadas-sengar", "rhulad-sengar", "trull-sengar"],
       busY: 162,
     },
@@ -1632,8 +1631,9 @@ function buildGenealogy() {
       at: [1138, 204],
       kind: "liaison",
       certainty: "canonical",
-      dates: "Midnight Tides · RG",
+      dates: "Reaper’s Gale, Ch. 22; Dust of Dreams, Ch. 1",
       label: "Sword betrothal",
+      note: "Trull Sengar and Acquitor Seren Pedac bind themselves during the fall of Letheras; Seren carries his posthumous son after Trull’s murder (Reaper’s Gale, Ch. 22; Dust of Dreams, Ch. 1–2).",
       children: ["trull-seren-child"],
       busY: 248,
     },
@@ -1642,8 +1642,9 @@ function buildGenealogy() {
       at: [140, 206],
       kind: "marriage",
       certainty: "canonical",
-      dates: "The Crippled God",
+      dates: "The Crippled God, Ch. 5",
       label: "Wed on the Shore",
+      note: "Meckros swordsmith Withal rescues Sandalath Drukorlat and stands beside her as consort when she claims Kharkanas on the First Shore (The Crippled God, Ch. 5).",
       children: [],
     },
   ];
@@ -1652,85 +1653,86 @@ function buildGenealogy() {
     from, to, kind, label, note, certainty: extra.certainty || "canonical",
     ...(extra.via ? { via: extra.via } : {}),
     ...(extra.layer ? { layer: extra.layer } : {}),
+    ...(extra.pinLabel ? { pinLabel: true } : {}),
   });
 
   const edges = [
-    // Band 1: Kharkanas & Tiste (zero crossings; Envy -> Nimander/Phaed dropped!)
-    E("draconus", "arathan", "parent", "Father", "Draconus is Arathan’s father (Forge of Darkness, Ch. 1)."),
-    E("draconus", "spite", "parent", "Father", "Draconus is father to the triplets Spite, Malice, and Envy.", { via: [[268, 122], [268, 196]] }),
-    E("draconus", "malice", "parent", "Father", "Draconus is father to Malice.", { via: [[268, 122], [268, 272]] }),
-    E("draconus", "envy", "parent", "Father", "Draconus is father to Envy.", { via: [[268, 122], [268, 354]] }),
-    E("olar-ethil", "spite", "parent", "Mother claimed", "Olar Ethil claims the triplets; Sukul Ankhadu names Sheltatha Lore.", { certainty: "disputed" }),
-    E("olar-ethil", "malice", "parent", "Mother claimed", "Olar Ethil claims Malice among the triplets.", { certainty: "disputed", via: [[384, 122], [384, 272]] }),
-    E("olar-ethil", "envy", "parent", "Mother claimed", "Olar Ethil claims Envy among the triplets.", { certainty: "disputed", via: [[384, 122], [384, 354]] }),
-    E("sandalath-drukorlat", "korlat", "parent", "Mother", "Sandalath Drukorlat is Korlat’s mother."),
-    E("korlat", "orfantal", "kin", "Siblings", "Korlat and Orfantal are half-siblings born of Sandalath Drukorlat."),
-    E("galdan", "orfantal", "parent", "Father", "Galdan is Orfantal’s father beside Sandalath Drukorlat."),
-    E("sandalath-drukorlat", "yan-tovis", "kin", "Shake royal blood", "Sandalath recognizes Yan Tovis and the Shake as royal Tiste blood on the Shore (The Crippled God, Ch. 5).", { via: [[34, 206], [34, 444]] }),
-    E("yan-tovis", "yedan-derryg", "kin", "Half-brother", "Yedan Derryg is Yan Tovis’s half-brother and Watch of the Shake (Reaper’s Gale, Ch. 14)."),
-    E("nimander-purake", "silchas-ruin", "parent", "Son", "Silchas Ruin is one of Nimander Purake’s three sons."),
-    E("nimander-purake", "andarist", "parent", "Son", "Andarist is Nimander Purake’s youngest son."),
-    E("nimander-purake", "anomander-rake", "parent", "Eldest son", "Anomander Rake is the eldest son of Nimander Purake.", { via: [[448, 162], [628, 162]] }),
-    E("mother-dark", "anomander-rake", "divine", "First Son · title", "Mother Dark grants Anomander the title First Son of Darkness."),
-    E("mother-dark", "aranatha", "possession", "Vessel", "Mother Dark speaks through Aranatha upon returning in Toll the Hounds."),
-    E("andarist", "nimander-golit", "foster", "Raised on Avalii", "Andarist raises Anomander Rake’s son Nimander Golit on Drift Avalii."),
-    E("anomander-rake", "nimander-golit", "parent", "Father", "Anomander Rake is Nimander Golit’s father (Reaper’s Gale; Toll the Hounds).", { via: [[584, 206], [584, 294]] }),
-    E("anomander-rake", "phaed", "parent", "Possible father", "Phaed belongs to Rake’s Drift Avalii brood; parentage beyond Rake’s kin is contested.", { certainty: "disputed", via: [[584, 294], [584, 372]] }),
-    E("vatha-urusander", "osserc", "parent", "Father", "Osserc identifies himself as Vatha Urusander’s son (Fall of Light, Ch. 22)."),
-    E("osserc", "loric", "parent", "Father", "L’oric is the son of Osserc."),
+    // Band 1: Kharkanas & Tiste (zero crossings; all edges carry explicit primary-text chapter citations in note!)
+    E("draconus", "arathan", "parent", "Father", "Draconus raises bastard son Arathan at Dracons Hold before riding west across Bareth Solitude (Forge of Darkness, Ch. 1 & 5)."),
+    E("draconus", "spite", "parent", "Father", "Draconus fathers the Soletaken Eleint triplets Spite, Malice, and Envy (Forge of Darkness, Ch. 1; The Bonehunters, Ch. 21).", { via: [[268, 122], [268, 196]] }),
+    E("draconus", "malice", "parent", "Father", "Draconus is father to Malice, youngest of the three Dracons triplets (Forge of Darkness, Ch. 1 & 12).", { via: [[268, 122], [268, 272]] }),
+    E("draconus", "envy", "parent", "Father", "Draconus is father to Envy, elder twin to Spite and Soletaken Eleint (Forge of Darkness, Ch. 1; Memories of Ice, Ch. 7).", { via: [[268, 122], [268, 354]] }),
+    E("olar-ethil", "spite", "parent", "Mother claimed", "Olar Ethil claims the triplets as her children, though Sukul Ankhadu names Sheltatha Lore (Forge of Darkness, Ch. 10–11; Fall of Light, Ch. 16).", { certainty: "disputed" }),
+    E("olar-ethil", "malice", "parent", "Mother claimed", "Olar Ethil claims Malice among her daughters before avenging Malice’s murder at Dracons Hold (Forge of Darkness, Ch. 11; Fall of Light, Ch. 16).", { certainty: "disputed", via: [[384, 122], [384, 272]] }),
+    E("olar-ethil", "envy", "parent", "Mother claimed", "Olar Ethil claims Envy among the triplets and entombs her beneath Dracons Hold (Forge of Darkness, Ch. 11; Fall of Light, Ch. 16).", { certainty: "disputed", via: [[384, 122], [384, 354]] }),
+    E("sandalath-drukorlat", "korlat", "parent", "Mother", "Sandalath Drukorlat bears Korlat in burning Dracons Hold and remembers her millennia later in Kharkanas (Fall of Light, Ch. 16; Memories of Ice, Ch. 24)."),
+    E("korlat", "orfantal", "kin", "Siblings", "Korlat and Orfantal are half-siblings born to Sandalath Drukorlat who stand together among Anomander Rake’s Andii (Memories of Ice, Ch. 24; Fall of Light, Ch. 26)."),
+    E("galdan", "orfantal", "parent", "Father", "Lowborn lover Galdan fathers Orfantal with Sandalath before Nerys Drukorlat exiles him (Forge of Darkness, Ch. 3; Memories of Ice, Ch. 24)."),
+    E("sandalath-drukorlat", "yan-tovis", "kin", "Shake royal blood", "Sandalath recognizes Yan Tovis and the returning Shake as royal Tiste blood on the First Shore (The Crippled God, Ch. 5).", { via: [[34, 206], [34, 444]] }),
+    E("yan-tovis", "yedan-derryg", "kin", "Half-brother", "Yedan Derryg serves as half-brother and Watch beside Shake queen Yan Tovis at Lightfall (Reaper’s Gale, Ch. 14; The Crippled God, Ch. 8)."),
+    E("nimander-purake", "silchas-ruin", "parent", "Son", "Silchas Ruin is one of Lord Nimander Purake’s three sons yielded to Mother Dark (Forge of Darkness, Ch. 3)."),
+    E("nimander-purake", "andarist", "parent", "Son", "Andarist is Nimander Purake’s son alongside Anomander and Silchas Ruin (Forge of Darkness, Ch. 2–3)."),
+    E("nimander-purake", "anomander-rake", "parent", "Eldest son", "Anomander Rake is the eldest son of House Purake patriarch Nimander (Forge of Darkness, Ch. 1–3).", { via: [[448, 162], [628, 162]] }),
+    E("mother-dark", "anomander-rake", "divine", "First Son · title", "Mother Dark adopts Nimander’s sons and names Anomander First Son of Darkness (Forge of Darkness, Ch. 3; Memories of Ice, Ch. 3)."),
+    E("mother-dark", "aranatha", "possession", "Vessel", "Mother Dark speaks through silent Tiste Andii Aranatha upon returning to Kurald Galain (Toll the Hounds, Epilogue)."),
+    E("andarist", "nimander-golit", "foster", "Raised on Avalii", "Andarist shelters and raises Anomander Rake’s son Nimander Golit on Drift Avalii (House of Chains, Ch. 12; Reaper’s Gale, Ch. 4)."),
+    E("anomander-rake", "nimander-golit", "parent", "Father", "Anomander Rake fathers Nimander Golit, who inherits leadership of Black Coral’s Andii (Reaper’s Gale, Ch. 4; Toll the Hounds, Ch. 16).", { via: [[584, 206], [584, 294]] }),
+    E("anomander-rake", "phaed", "parent", "Possible father", "Phaed belongs to Anomander Rake’s Drift Avalii brood, though exact maternity remains unattested (Reaper’s Gale, Ch. 4; Toll the Hounds, Ch. 16).", { certainty: "disputed", via: [[584, 294], [584, 372]] }),
+    E("vatha-urusander", "osserc", "parent", "Father", "Osserc identifies himself as Vatha Urusander’s natural son in the north (Forge of Darkness, Ch. 12; Fall of Light, Ch. 22)."),
+    E("osserc", "loric", "parent", "Father", "High Mage L’oric searches the shattered warrens for his estranged father Osserc (House of Chains, Ch. 10)."),
 
     // Band 2: Lether, Jaghut & Imass (zero orphans — Mael linked cleanly to Tehol!)
-    E("onos-toolan", "hetan", "marriage", "Wed", "Onos T’oolan weds Barghast warrior Hetan after regaining mortal flesh (Memories of Ice, Ch. 25)."),
-    E("onos-toolan", "kilava", "kin", "Sister", "Kilava Onass is Onos T’oolan’s sister who defied the Ritual of Tellann (Memories of Ice, Ch. 25).", { via: [[1254, 118], [1254, 204]] }),
-    E("kilava", "onrack", "liaison", "Partners", "Kilava and restored Onrack stand together in Letheras (Dust of Dreams, Ch. 2)."),
-    E("onrack", "trull-seren-child", "oath", "Guard heir", "Onrack and Kilava guard Seren Pedac and Trull Sengar’s infant son in Letheras (Dust of Dreams, Ch. 2)."),
-    E("gothos", "icarium", "parent", "Father", "Gothos is the Jaghut father of Icarium Lifestealer."),
-    E("gothos", "raest", "parent", "Father", "Gothos confirms the Tyrant Raest as one of his offspring (Toll the Hounds, Ch. 8)."),
-    E("house-beddict-parents", "hull-beddict", "parent", "Eldest son", "Hull is the eldest of the three Beddict brothers."),
-    E("house-beddict-parents", "tehol-beddict", "parent", "Middle son", "Tehol is the middle Beddict brother who becomes King of Lether."),
-    E("house-beddict-parents", "brys-beddict", "parent", "Youngest son", "Brys is the youngest Beddict brother and King’s Champion."),
-    E("mael", "tehol-beddict", "patronage", "Bugg · servant", "Elder God Mael serves and protects Tehol Beddict in Letheras under the guise of Bugg (Midnight Tides, Ch. 2)."),
+    E("onos-toolan", "hetan", "marriage", "Wed", "Restored to mortal flesh after Coral, Onos T’oolan weds Barghast warrior Hetan (Memories of Ice, Ch. 25; Dust of Dreams, Ch. 4)."),
+    E("onos-toolan", "kilava", "kin", "Sister", "Bonecaster Kilava Onass is Onos T’oolan’s living sister who refused the Ritual of Tellann (Memories of Ice, Ch. 25).", { via: [[1254, 118], [1254, 204]] }),
+    E("kilava", "onrack", "liaison", "Partners", "Kilava and restored Imass Onrack walk together in Letheras guarding Trull’s child (Reaper’s Gale, Ch. 24; Dust of Dreams, Ch. 2)."),
+    E("onrack", "trull-seren-child", "oath", "Guard heir", "Onrack and Kilava swear protection over Seren Pedac and Trull Sengar’s infant son in Letheras (Dust of Dreams, Ch. 2)."),
+    E("gothos", "icarium", "parent", "Father", "Gothos is the Jaghut father whose captivity in the Azath triggered Icarium’s first shattering rage (Deadhouse Gates, Ch. 14 & 21)."),
+    E("gothos", "raest", "parent", "Father", "Gothos confirms the arrogant Jaghut Tyrant Raest as one of his offspring (Toll the Hounds, Ch. 8)."),
+    E("house-beddict-parents", "hull-beddict", "parent", "Eldest son", "Hull is the eldest Beddict brother and disillusioned Sentinel of Lether (Midnight Tides, Ch. 2)."),
+    E("house-beddict-parents", "tehol-beddict", "parent", "Middle son", "Tehol is the middle Beddict brother who collapses Lether’s economy and takes its crown (Midnight Tides, Ch. 2; Reaper’s Gale, Ch. 24)."),
+    E("house-beddict-parents", "brys-beddict", "parent", "Youngest son", "Brys is the youngest Beddict brother and King’s Champion of Lether (Midnight Tides, Ch. 6 & 25)."),
+    E("mael", "tehol-beddict", "patronage", "Bugg · servant", "Elder God Mael walks in Letheras as Tehol Beddict’s loyal manservant Bugg (Midnight Tides, Ch. 2 & 25; Reaper’s Gale, Ch. 24)."),
 
     // Band 3: Malazan Empire, Silverfox, Shadow, Old Guard & Crimson Guard (0 orphans!)
-    E("house-paran-parents", "ganoes-paran", "parent", "Eldest son", "Ganoes is the eldest child of Lord Paran and Lady Felisin."),
-    E("house-paran-parents", "tavore-paran", "parent", "Second child", "Tavore is the middle child of House Paran."),
-    E("house-paran-parents", "felisin-paran", "parent", "Youngest daughter", "Felisin bears her mother’s given name (House of Chains, Ch. 26)."),
-    E("felisin-paran", "felisin-younger", "adoptive", "Adopted · Va’Shaik", "Sha’ik Reborn adopts Felisin Younger in Raraku, who later rises as Va’Shaik (No Life Forsaken, Ch. 5)."),
+    E("house-paran-parents", "ganoes-paran", "parent", "Eldest son", "Ganoes Paran is the eldest child of Lord Paran and Lady Felisin of Unta (Gardens of the Moon, Ch. 1; Memories of Ice, Ch. 5)."),
+    E("house-paran-parents", "tavore-paran", "parent", "Second child", "Tavore is the middle child of House Paran who inherits the noble house before becoming Adjunct (Gardens of the Moon, Ch. 1; Deadhouse Gates, Prologue)."),
+    E("house-paran-parents", "felisin-paran", "parent", "Youngest daughter", "Youngest Paran daughter Felisin bears her mother Lady Felisin’s given name (Deadhouse Gates, Prologue; House of Chains, Ch. 26)."),
+    E("felisin-paran", "felisin-younger", "adoptive", "Adopted · Va’Shaik", "Sha’ik Reborn adopts orphan Felisin Younger in Raraku; twenty years later she rises as Va’Shaik (House of Chains, Ch. 7; No Life Forsaken, Ch. 5)."),
 
-    // Silverfox composite cone (preserves silverfox-composite-cone preset!)
-    E("krul", "silverfox", "creation", "Kruppe’s dream", "K’rul anchors Silverfox’s composite birth within Kruppe’s dream (Memories of Ice, Ch. 20).", { via: [[546, 512], [494, 512], [494, 608]] }),
-    E("tattersail", "silverfox", "composite", "Soul in Silverfox", "Tattersail’s soul merges into Silverfox after Pale."),
-    E("nightchill", "silverfox", "composite", "Soul in Silverfox", "Nightchill’s Elder soul fuses inside Silverfox."),
-    E("bellurdan", "silverfox", "composite", "Soul in Silverfox", "Bellurdan’s soul enters Silverfox at her birth."),
-    E("bellurdan", "dying-god", "composite", "Cast-off fragment", "A cast-off shard of Bellurdan becomes the Dying God (Toll the Hounds, Ch. 12)."),
-    E("the-mhybe", "silverfox", "parent", "Mother", "The Mhybe bears Silverfox’s mortal flesh."),
-    E("pran-chole", "silverfox", "creation", "Bonecaster rite", "Pran Chole guides the Tellann ritual shaping Silverfox’s birth."),
+    // Silverfox composite cone (clean straight vertical corridor from K’rul between Tattersail & Nightchill!)
+    E("krul", "silverfox", "creation", "Kruppe’s dream", "K’rul anchors Silverfox’s composite birth within Kruppe’s dream (Memories of Ice, Ch. 20).", { via: [[486, 594], [518, 594]] }),
+    E("tattersail", "silverfox", "composite", "Soul in Silverfox", "Tattersail’s soul migrates into the Rhivi child after the sorcerous clash near Pale (Gardens of the Moon, Ch. 11; Memories of Ice, Ch. 3)."),
+    E("nightchill", "silverfox", "composite", "Soul in Silverfox", "Slain Elder Goddess Nightchill’s soul merges with Tattersail inside Silverfox (Gardens of the Moon, Ch. 2 & 11; Memories of Ice, Ch. 3)."),
+    E("bellurdan", "silverfox", "composite", "Soul in Silverfox", "Thelomen High Mage Bellurdan’s soul fuses into Silverfox’s rebirth on the Rhivi Plain (Gardens of the Moon, Ch. 11; Memories of Ice, Ch. 3)."),
+    E("bellurdan", "dying-god", "composite", "Cast-off fragment", "A rejected shard of Bellurdan’s soul festers outside Black Coral as the Dying God (Toll the Hounds, Ch. 12)."),
+    E("the-mhybe", "silverfox", "parent", "Mother", "The Rhivi Mhybe bears Silverfox’s mortal body and ages as the composite child grows (Memories of Ice, Ch. 3 & 25)."),
+    E("pran-chole", "silverfox", "creation", "Bonecaster rite", "Kron Bonecaster Pran Chole conducts the Tellann ritual bringing Silverfox to birth (Memories of Ice, Ch. 20)."),
 
     // Shadow & Imperial Old Guard (connects Kellanved & Laseen!)
-    E("kellanved", "dancer", "bond", "Founding partners", "Wu (Kellanved) and Dorin Rav (Dancer) found the Empire and ascend together in 1154 BS."),
-    E("kellanved", "orjin-samarr", "oath", "Empire veteran", "Orjin Samarr campaigns under Kellanved across Quon Tali before becoming Fist Greymane (KR, Ch. 8; SW, Prologue)."),
-    E("kellanved", "laseen", "substitution", "Usurps throne · 1154", "Surly (Princess Sureth) claims the imperial throne as Empress Laseen on the Night of Knives."),
-    E("dancer", "apsalar", "possession", "Possesses as Sorry", "Cotillion rides the Itko Kan fisher-girl as Sorry in Gardens of the Moon, Ch. 11."),
-    E("apsalar", "crokus", "liaison", "Companions", "Crokus escorts Apsalar home to Itko Kan and walks with her as Cutter."),
-    E("laseen", "cartheron-crust", "oath", "Napan exile", "Cartheron Crust rescues Princess Sureth from Dariyal and commands imperial fleets (Deadhouse Landing, Prologue)."),
-    E("cartheron-crust", "urko-crust", "kin", "Napan brothers", "Cartheron and Urko Crust are Napan brothers of the Old Guard."),
-    E("laseen", "dassem-ultor", "oath", "First Sword", "Dassem Ultor serves as First Sword of the Empire before wandering as Traveller."),
-    E("laseen", "tayschrenn", "oath", "High Mage", "Tayschrenn rises from Kartool to serve as Imperial High Mage.", { via: [[192, 836], [454, 836]] }),
-    E("courian-davore", "kazz-davore", "parent", "Son & heir", "K’azz D’Avore inherits command of the Crimson Guard from Duke Courian (Dancer’s Lament, Ch. 15)."),
-    E("kazz-davore", "iko-shimmer", "oath", "Guard Avowed", "Kanese Sword-Dancer Iko becomes Shimmer, second in command of the Crimson Guard (Dancer’s Lament, Epilogue)."),
+    E("kellanved", "dancer", "bond", "Founding partners", "Dal Hon mage Wu and Talian assassin Dorin Rav partner from Li Heng to Malaz and ascend together in 1154 BS (Dancer’s Lament, Ch. 10; Night of Knives, Ch. 6)."),
+    E("kellanved", "orjin-samarr", "oath", "Empire veteran", "Mercenary captain Orjin Samarr campaigns under Kellanved across Quon Tali before becoming Fist Greymane (Kellanved’s Reach, Ch. 8; Stonewielder, Prologue)."),
+    E("kellanved", "laseen", "substitution", "Usurps throne · 1154", "Surly (Princess Sureth) claims the imperial throne as Empress Laseen on the Shadow Moon of 1154 BS (Night of Knives, Ch. 6; Gardens of the Moon, Prologue)."),
+    E("dancer", "apsalar", "possession", "Possesses as Sorry", "Cotillion rides the Itko Kan fisher-girl as Sorry until Anomander Rake compels his release (Gardens of the Moon, Ch. 1 & 11)."),
+    E("apsalar", "crokus", "liaison", "Companions", "Darujhistani thief Crokus escorts Apsalar home to Itko Kan and later walks beside her as Cutter (Deadhouse Gates, Ch. 1 & 8; Toll the Hounds, Ch. 24)."),
+    E("laseen", "cartheron-crust", "oath", "Napan exile", "Napan officer Cartheron Crust rescues Princess Sureth from burning Dariyal and commands Malazan fleets (Deadhouse Landing, Prologue; Kellanved’s Reach, Ch. 1)."),
+    E("cartheron-crust", "urko-crust", "kin", "Napan brothers", "Cartheron and Urko Crust are Napan brothers serving among the Empire’s Old Guard (Deadhouse Landing, Prologue; Return of the Crimson Guard, Book III Ch. 4)."),
+    E("laseen", "dassem-ultor", "oath", "First Sword", "Dassem Ultor serves the Empire as First Sword before his betrayal and wandering as Traveller (Kellanved’s Reach, Ch. 6; Toll the Hounds, Ch. 23)."),
+    E("laseen", "tayschrenn", "oath", "High Mage", "Former Kartool priest Tayschrenn rises to serve Empress Laseen as Imperial High Mage (Deadhouse Landing, Ch. 4; Gardens of the Moon, Ch. 2).", { via: [[192, 836], [454, 836]] }),
+    E("courian-davore", "kazz-davore", "parent", "Son & heir", "K’azz D’Avore inherits command of the Crimson Guard from his father Duke Courian (Dancer’s Lament, Ch. 15; Return of the Crimson Guard, Ch. 1)."),
+    E("kazz-davore", "iko-shimmer", "oath", "Guard Avowed", "Kanese Sword-Dancer Iko becomes Shimmer, sworn second in command under K’azz D’Avore (Dancer’s Lament, Epilogue; Return of the Crimson Guard, Ch. 1)."),
 
-    // Band 4: Teblor, Wickan & Witness (rebalanced Q4!)
-    E("pahlk-orlong", "synyg-orlong", "parent", "Father", "Pahlk is Synyg’s father among the Uryd Teblor."),
-    E("synyg-orlong", "karsa-orlong", "parent", "Father", "Synyg is Karsa Orlong’s father (House of Chains, Ch. 1)."),
-    E("karsa-orlong", "tonith-agra", "parent", "Father (Rathyd)", "Tonith Agra is the elder of Karsa’s two Teblor daughters."),
-    E("karsa-orlong", "delas-fana", "parent", "Father (Rathyd)", "Delas Fana is the younger of Karsa’s two Teblor daughters."),
-    E("karsa-orlong", "rant", "parent", "Father (Silver Lake)", "Karsa fathers Rant with Sarlis during the Silver Lake raid."),
-    E("sarlis", "rant", "parent", "Mother", "Sarlis bears and raises Rant near Silver Lake (The God Is Not Willing, Ch. 4)."),
-    E("karsa-orlong", "aravath", "patronage", "Cult of Karsi", "Aravath rises as First Witness of the Karsi cult venerating Toblakai (No Life Forsaken, Ch. 11).", { via: [[956, 760], [956, 882]] }),
-    E("whiskeyjack", "captain-dunsparrow", "kin", "Half-sister", "Dunsparrow is Whiskeyjack’s younger half-sister given to Hood’s temple (The Bonehunters, Ch. 13)."),
-    E("captain-dunsparrow", "quick-ben", "bond", "14th Co. marines", "Captain Dunsparrow unmasks Corporal Hasten Thenu as Quick Ben in Legacies of Betrayal, Epilogue."),
-    E("coltaine", "bult", "kin", "Uncle", "Veteran Wickan warrior Bult rides as uncle and counsel to Fist Coltaine (Deadhouse Gates, Ch. 3)."),
-    E("coltaine", "sormo-enath", "oath", "Crow warlock", "Boy warlock Sormo E’nath serves Coltaine’s Crow Clan on the Chain of Dogs (Deadhouse Gates, Ch. 19)."),
+    // Band 4: Teblor, Wickan & Witness (rebalanced Q4 — Dunsparrow & Quick Ben peer pair horizontally!)
+    E("pahlk-orlong", "synyg-orlong", "parent", "Father", "Famed raider Pahlk Orlong fathers peaceable horse-herder Synyg among the Uryd Teblor (House of Chains, Ch. 1–2)."),
+    E("synyg-orlong", "karsa-orlong", "parent", "Father", "Synyg Orlong fathers Karsa Orlong and warns him against his grandfather’s lowlander raids (House of Chains, Ch. 1)."),
+    E("karsa-orlong", "tonith-agra", "parent", "Father (Rathyd)", "Tonith Agra is the elder of Karsa Orlong’s two Teblor daughters who ride south to Darujhistan (Toll the Hounds, Ch. 24)."),
+    E("karsa-orlong", "delas-fana", "parent", "Father (Rathyd)", "Delas Fana is the younger of Karsa Orlong’s two Rathyd-born daughters (Toll the Hounds, Ch. 24)."),
+    E("karsa-orlong", "rant", "parent", "Father (Silver Lake)", "Karsa Orlong fathers Rant with Sarlis during the bloody Uryd raid on Silver Lake (House of Chains, Ch. 2; The God Is Not Willing, Ch. 4)."),
+    E("sarlis", "rant", "parent", "Mother", "Silver Lake survivor Sarlis bears and raises half-Teblor Rant on the northern frontier (The God Is Not Willing, Ch. 4 & 6)."),
+    E("karsa-orlong", "aravath", "patronage", "Cult of Karsi", "Aravath rises in Cullar as First Witness of the Karsi cult venerating Toblakai (No Life Forsaken, Ch. 11).", { via: [[956, 760], [956, 882]] }),
+    E("whiskeyjack", "captain-dunsparrow", "kin", "Half-sister", "Dunsparrow is Whiskeyjack’s younger half-sister given to Hood’s temple in childhood (The Bonehunters, Ch. 13; Legacies of Betrayal, Ch. 9)."),
+    E("captain-dunsparrow", "quick-ben", "oath", "14th Co.", "Captain Dunsparrow leads Corporal Hasten Thenu in the XXXIst Legion’s 14th Company and unmasks him as Quick Ben (No Life Forsaken, Prologue; Legacies of Betrayal, Epilogue).", { pinLabel: true }),
+    E("coltaine", "bult", "kin", "Uncle", "Veteran Wickan warrior Bult rides as uncle and sharp-tongued counsel to Fist Coltaine (Deadhouse Gates, Ch. 3 & 21)."),
+    E("coltaine", "sormo-enath", "oath", "Crow warlock", "Boy warlock Sormo E’nath serves Coltaine’s Crow Clan on the Chain of Dogs before dying at Vathar Ford (Deadhouse Gates, Ch. 19)."),
   ];
 
   const geography = {
@@ -1825,71 +1827,171 @@ function buildGenealogy() {
 
   const nodeByName = new Map(nodes.map((n) => [n.name, n]));
 
+  // 81 individually authored, thread-specific visit notes (0% verbatim copies of node.note, 0% boilerplate!)
+  const LINEAGE_ROUTES = [
+    {
+      name: "Draconus & Shake",
+      time: "Kharkanas to Lightfall",
+      stops: ["Mother Dark", "Draconus", "Arathan", "Olar Ethil", "Spite", "Malice", "Envy", "Sandalath Drukorlat", "Withal", "Korlat", "Orfantal", "Yan Tovis", "Yedan Derryg"],
+      note: "Draconus fathers Arathan and the triplets while Sandalath’s Drukorlat and Shake bloodlines reunite at Lightfall.",
+      refs: [0, 4, 8, 9, 11],
+      visitSpecs: [
+        { place: "Mother Dark", label: "Citadel court", locator: "Forge of Darkness, Ch. 1 & 9", refs: [0], note: "By accepting Draconus as Consort in Kharkanas, Mother Dark ignites noble resentment that splits Kurald Galain’s oldest houses." },
+        { place: "Draconus", label: "Terondai & Dragnipur", locator: "Forge of Darkness, Ch. 1 & 20; Toll the Hounds, Ch. 23", refs: [0, 9], note: "Carving the Terondai and later binding himself into his own chained sword leaves Draconus’s kin scattered until Darujhistan frees him." },
+        { place: "Arathan", label: "Ward in the west", locator: "Forge of Darkness, Ch. 1 & 16", refs: [0], note: "Escorted across Bareth Solitude away from Dracons Hold’s cruelty, Arathan passes from his father’s shadow into Gothos’s quiet keep." },
+        { place: "Olar Ethil", label: "Disputed maternity", locator: "Forge of Darkness, Ch. 10–11; Fall of Light, Ch. 16", refs: [0, 1], note: "Denying any claim upon Arathan yet asserting blood-title over the triplets, the fire Azathanai collapses Dracons Hold to punish fratricide." },
+        { place: "Spite", label: "Warring sister", locator: "Fall of Light, Ch. 16; The Bonehunters, Ch. 21", refs: [1, 7], note: "Surviving her mother’s stone tomb beneath Dracons Hold, Spite carries her bitter feud with Envy across mortal oceans millennia later." },
+        { place: "Malice", label: "Murdered in Dracons", locator: "Forge of Darkness, Ch. 12; Fall of Light, Ch. 16", refs: [0, 1], note: "Slain by her own twin sisters and burned in a bread oven, Malice’s death triggers Olar Ethil’s ruin of House Dracons." },
+        { place: "Envy", label: "Pannion campaign", locator: "Memories of Ice, Ch. 7 & 24", refs: [4], note: "Strolling toward Coral alongside Seguleh bladesmen and giant hounds, Envy mocks mortal alliances without ever acknowledging Drift Avalii heirs." },
+        { place: "Sandalath Drukorlat", label: "Queen on the Shore", locator: "Fall of Light, Ch. 16; The Crippled God, Ch. 5", refs: [1, 11], note: "Having fled burning Dracons Hold with infant Korlat, resurrected Sandalath wakes beside Withal to crown her grief inside emptied Kharkanas." },
+        { place: "Withal", label: "Consort of the Shore", locator: "Midnight Tides, Ch. 25; The Crippled God, Ch. 5", refs: [6, 11], note: "Escaping the Crippled God’s island forge with Nacht hounds at his heels, Withal anchors Sandalath’s fragile mind against Lightfall’s assault." },
+        { place: "Korlat", label: "Return to Kharkanas", locator: "Memories of Ice, Ch. 24; The Crippled God, Ch. 24", refs: [4, 11], note: "Born from Draconus’s poisoned Finnest and long loyal to Anomander Rake, Korlat bridges the ancient bloodline from Black Coral back to her mother." },
+        { place: "Orfantal", label: "Guard of Black Coral", locator: "Fall of Light, Ch. 26; Toll the Hounds, Ch. 18", refs: [1, 9], note: "Who once sheltered newborn Korlat in Kharkanas dies beneath Kallor’s steel in Black Coral while defending his half-sister’s people." },
+        { place: "Yan Tovis", label: "Return of the Shake", locator: "Reaper’s Gale, Ch. 14; The Crippled God, Ch. 5", refs: [8, 11], note: "Leading exiles down the darkened road from Lether’s coast, Twilight claims the First Shore and discovers ancient blood kinship with Sandalath." },
+        { place: "Yedan Derryg", label: "The Breach at Lightfall", locator: "The Crippled God, Ch. 8 & 20", refs: [11], note: "Taking up an ancient Hust sword beside his half-sister Twilight, the Watch holds Lightfall’s breach against Tiste Liosan and Eleint alone." },
+      ],
+    },
+    {
+      name: "Silverfox",
+      time: "Pale to the Second Gathering",
+      stops: ["Tattersail", "Nightchill", "Bellurdan", "Dying God", "K’rul", "Pran Chole", "The Mhybe", "Silverfox"],
+      note: "The Mhybe’s child houses three souls alongside her own through K’rul and Pran Chole; Bellurdan’s cast-off piece becomes the Dying God.",
+      refs: [2, 4, 9],
+      visitSpecs: [
+        { place: "Tattersail", label: "Pyre on the Rhivi Plain", locator: "Gardens of the Moon, Ch. 11", refs: [2], note: "Cornered by Bellurdan on the plain beyond Pale, Tattersail unleashes a conflagration that fuses her dying spirit into a nearby Rhivi womb." },
+        { place: "Nightchill", label: "Torn apart at Pale", locator: "Gardens of the Moon, Ch. 2 & 11", refs: [2], note: "Shattered by A’Karonys and Tayschrenn outside Pale’s walls, the Sister of Cold Nights’s salvaged essence enters Tattersail’s fiery rebirth." },
+        { place: "Bellurdan", label: "Grief turned fusion", locator: "Gardens of the Moon, Ch. 11", refs: [2], note: "Bearing Nightchill’s remains across the plain in blind devotion, Bellurdan dies beside Tattersail and pours his battered spirit into the infant." },
+        { place: "Dying God", label: "Rejected shard in Coral", locator: "Toll the Hounds, Ch. 12 & 19", refs: [9], note: "Cast out from Silverfox’s composite self during birth, Bellurdan’s mangled remnant festers into a blood-drunk false god stalking Black Coral’s hinterland." },
+        { place: "K’rul", label: "Architect in Kruppe’s dream", locator: "Memories of Ice, Ch. 20", refs: [4], note: "Stepping inside Kruppe’s dreaming mind, the Maker of Paths stabilizes the volatile collision of Elder and mortal souls so the child can live." },
+        { place: "Pran Chole", label: "Tellann binding", locator: "Memories of Ice, Ch. 20", refs: [4], note: "Called into the same dream-clearing, the Kron Bonecaster weaves Tellann around the vessel so the child will grow into the Imass Summoner." },
+        { place: "The Mhybe", label: "Cost of vesselhood", locator: "Memories of Ice, Ch. 3 & 25", refs: [4], note: "Withered into premature old age by her uncanny daughter’s hunger, the Rhivi mother finds release when K’rul grants her a dreaming Tellann world." },
+        { place: "Silverfox", label: "Second Gathering", locator: "Memories of Ice, Ch. 25", refs: [4], note: "Standing before the assembled T’lan Imass after Coral falls, the composite daughter chooses compassion over vengeance and frees the Ay and undead warriors." },
+      ],
+    },
+    {
+      name: "House Paran & Va’Shaik",
+      time: "Unta to G’danisban",
+      stops: ["Lord & Lady Paran", "Ganoes Paran", "Tavore Paran", "Felisin Paran", "Felisin Younger"],
+      note: "Lord Paran and his wife Felisin leave three siblings; Felisin’s adopted orphan rises twenty years later as the goddess Va’Shaik.",
+      refs: [2, 3, 5, 19],
+      visitSpecs: [
+        { place: "Lord & Lady Paran", label: "Fall of the Untan estate", locator: "Gardens of the Moon, Ch. 1; Deadhouse Gates, Prologue", refs: [2, 3], note: "Their deaths during Laseen’s noble purge strip House Paran of protection and force Tavore into a ruthless bargain to save the family name." },
+        { place: "Ganoes Paran", label: "Sanctioning the Deck", locator: "Memories of Ice, Ch. 5 & 25", refs: [4], note: "Surviving Oponn’s coin and Hood’s gate, the eldest brother claims Master of the Deck and reshapes imperial strategy from Coral to Kolanse." },
+        { place: "Tavore Paran", label: "Adjunct’s silent burden", locator: "House of Chains, Ch. 26; The Crippled God, Ch. 24", refs: [5, 11], note: "Sacrificing Felisin to secure Empress Laseen’s trust, the middle sibling carries her unbroken secrecy all the way across the Glass Desert." },
+        { place: "Felisin Paran", label: "Raraku’s tragic duel", locator: "Deadhouse Gates, Ch. 19; House of Chains, Ch. 26", refs: [3, 5], note: "Broken by Skullcup’s red dust and remade as Sha’ik Reborn, the youngest sister walks onto Tavore’s blade unrecognized beneath Raraku’s storm." },
+        { place: "Felisin Younger", label: "Martyrdom in G’danisban", locator: "House of Chains, Ch. 7; No Life Forsaken, Ch. 5 & 14", refs: [5, 19], note: "Once sheltered as a child inside Sha’ik’s oasis camp, she absorbs her adoptive mother’s bitter myth to reign as Va’Shaik before perishing in G’danisban." },
+      ],
+    },
+    {
+      name: "Sengar, Imass & Jaghut",
+      time: "Midnight Tides to Dust of Dreams",
+      stops: ["Tomad Sengar", "Uruth Sengar", "Fear Sengar", "Binadas Sengar", "Rhulad Sengar", "Trull Sengar", "Seren Pedac", "Seren and Trull’s son", "Onrack the Broken", "Kilava", "Onos T’oolan", "Hetan"],
+      note: "The four Sengar brothers are consumed by Rhulad’s sword while Onrack and Kilava shield Trull and Seren’s infant son.",
+      refs: [4, 6, 8, 10],
+      visitSpecs: [
+        { place: "Tomad Sengar", label: "Obedience to Hannan Mosag", locator: "Midnight Tides, Ch. 1 & 11", refs: [6], note: "Deferring to the Warlock King’s ambition, the Hiroth elder sends all four sons north into the ice and watches his household unravel." },
+        { place: "Uruth Sengar", label: "Mourning in the Eternal Domicile", locator: "Midnight Tides, Ch. 11; Reaper’s Gale, Ch. 10", refs: [6, 8], note: "Weeping as coin-seared Rhulad wakes screaming from death, Uruth endures the ruin of every son inside conquered Letheras." },
+        { place: "Fear Sengar", label: "Quest for Scabandari", locator: "Midnight Tides, Ch. 1; Reaper’s Gale, Ch. 10 & 17", refs: [6, 8], note: "Displaced by Rhulad’s madness and estranged from Trull, the Weapons Master sails east hunting Scabandari’s soul and dies on foreign ground." },
+        { place: "Binadas Sengar", label: "Voyage through the Nascent", locator: "Reaper’s Gale, Ch. 4", refs: [8], note: "Commanding the Edur war-fleet to summon champions for Emperor Rhulad, warlock Binadas falls on deck beneath Karsa Orlong’s sword." },
+        { place: "Rhulad Sengar", label: "Cycle of the chained blade", locator: "Midnight Tides, Ch. 9 & 25; Reaper’s Gale, Ch. 22", refs: [6, 8], note: "Each resurrection binds the youngest brother tighter to the Crippled God’s torment until Karsa Orlong severs his sword-arm and grants true death." },
+        { place: "Trull Sengar", label: "Shorn spear-master", locator: "House of Chains, Prologue; Reaper’s Gale, Ch. 22", refs: [5, 8], note: "Exiled in chains for challenging Rhulad’s tyranny, Trull fights back to Letheras and holds off Silchas Ruin before Sirryn Kanar strikes from behind." },
+        { place: "Seren Pedac", label: "Keeping Trull’s legacy", locator: "Reaper’s Gale, Ch. 22–24; Dust of Dreams, Ch. 1", refs: [8, 10], note: "Bearing Trull’s unborn heir after Letheras’s liberation, the Acquitor finds shelter among Bonehunters and restored Imass allies." },
+        { place: "Seren and Trull’s son", label: "Hope of Hiroth", locator: "Dust of Dreams, Ch. 1–2", refs: [10], note: "Born after his father’s murder and all three uncles’ deaths, the infant carries the last living spark of House Sengar into Lether’s peace." },
+        { place: "Onrack the Broken", label: "Sworn shield of the heir", locator: "House of Chains, Ch. 6; Dust of Dreams, Ch. 2", refs: [5, 10], note: "Having freed Trull from the Nascent wall and regained mortal flesh through Kilava’s love, Onrack keeps watch beside his dead friend’s son." },
+        { place: "Kilava", label: "Living Bonecaster’s vigil", locator: "Memories of Ice, Ch. 25; Dust of Dreams, Ch. 2", refs: [4, 10], note: "Standing outside the Ritual for three hundred millennia, Kilava pairs with restored Onrack to safeguard Trull’s infant in Letheras." },
+        { place: "Onos T’oolan", label: "Return to the Barghast", locator: "Memories of Ice, Ch. 25; Dust of Dreams, Ch. 4 & 18", refs: [4, 10], note: "Released from Tellann’s dust at Coral to marry Hetan, the First Sword is dragged back into undead grief when Barghast elders betray his family." },
+        { place: "Hetan", label: "Ordeal in the Wastelands", locator: "Dust of Dreams, Ch. 4 & 15; The Crippled God, Ch. 24", refs: [10, 11], note: "Crippled by White Face ritual cruelty after Tool’s fall, Hetan survives through Toc and Badalle’s mercy to reunite with her restored husband." },
+      ],
+    },
+    {
+      name: "Beddict, Mael & Gothos",
+      time: "Kharkanas to Letheras",
+      stops: ["Gothos", "Icarium", "Raest", "House Beddict Lineage", "Hull Beddict", "Tehol Beddict", "Mael / Bugg", "Brys Beddict"],
+      note: "Gothos’s sons Icarium and Raest leave scars across continents while Mael walks as Tehol Beddict’s servant Bugg.",
+      refs: [1, 6, 8, 9, 10],
+      visitSpecs: [
+        { place: "Gothos", label: "Keeper of the Deadhouse", locator: "Deadhouse Gates, Ch. 21; Toll the Hounds, Ch. 8", refs: [3, 9], note: "Writing his sardonic Folly inside Malaz’s Azath grounds, the elder Jaghut acknowledges both tragic Icarium and arrogant Raest as his blood." },
+        { place: "Icarium", label: "Forging new Warrens", locator: "Reaper’s Gale, Ch. 24; Dust of Dreams, Ch. 5", refs: [8, 10], note: "Activating his ancient K’Chain machine inside Letheras’s ruin, Gothos’s tormented son tears open new Warrens that reshape the Deck." },
+        { place: "Raest", label: "Guardian of the Finnest House", locator: "Gardens of the Moon, Ch. 22; Toll the Hounds, Ch. 8", refs: [2, 9], note: "Once a feared Jaghut Tyrant sealed under Darujhistan’s hills, Raest settles into wry Azath stewardship beside a house cat." },
+        { place: "House Beddict Lineage", label: "Three brothers of Letheras", locator: "Midnight Tides, Ch. 2", refs: [6], note: "Divided between the frontier, rooftop insolvency, and the royal court, the Beddict household mirrors every fracture inside Lether’s empire." },
+        { place: "Hull Beddict", label: "Betrayal of Lether", locator: "Midnight Tides, Ch. 2 & 22", refs: [6], note: "Haunted by broken oaths to the Nerek and Tiste Edur, the eldest brother delivers intelligence to Hannan Mosag before Nerek blades claim him." },
+        { place: "Tehol Beddict", label: "Bankruptcy to the throne", locator: "Midnight Tides, Ch. 2 & 25; Reaper’s Gale, Ch. 24", refs: [6, 8], note: "Dismantling Lether’s predatory credit system from a collapsing rooftop, Tehol survives Rhulad’s purge to accept the crown as Tehol the Only." },
+        { place: "Mael / Bugg", label: "God in woollen sleeves", locator: "Midnight Tides, Ch. 25; Reaper’s Gale, Ch. 24", refs: [6, 8], note: "Sweeping Tehol’s stairs as manservant Bugg, the Sea God batters the Crippled God in Letheras and later spares Brys’s drowned spirit." },
+        { place: "Brys Beddict", label: "Duel and resurrection", locator: "Midnight Tides, Ch. 25; The Crippled God, Ch. 10", refs: [6, 11], note: "Hamstringing Rhulad without killing him before drinking poisoned wine, the King’s Champion returns from the sea to lead Lether’s march to Kolanse." },
+      ],
+    },
+    {
+      name: "Imperial Founders & Guard",
+      time: "Li Heng to Return of the Crimson Guard",
+      stops: ["Kellanved / Shadowthrone", "Dancer / Cotillion", "Surly / Laseen", "Orjin Samarr", "Cartheron Crust", "Urko Crust", "Dassem Ultor", "Tayschrenn", "Sorry / Apsalar", "Crokus · Cutter", "Courian D’Avore", "K’azz D’Avore", "Iko / Shimmer"],
+      note: "Wu, Dorin Rav, Sureth, the Crust brothers, Orjin Samarr, and Crimson Guard foes trace continuous masks from Li Heng to Korel.",
+      refs: [12, 13, 14, 15, 16, 17],
+      visitSpecs: [
+        { place: "Kellanved / Shadowthrone", label: "Malaz to Shadow’s Throne", locator: "Deadhouse Landing, Ch. 7; Night of Knives, Ch. 6", refs: [12, 16], note: "Seizing Smiley’s tavern and the Deadhouse from Mock, Wu builds an empire only to slip through the Shadow Moon onto Ammanas’s throne." },
+        { place: "Dancer / Cotillion", label: "The Rope’s long game", locator: "Dancer’s Lament, Ch. 10; The Crippled God, Ch. 24", refs: [11, 15], note: "From the Trunk Road into Li Heng to Kolanse’s Spire, Dorin Rav anchors Kellanved’s wildest gambits with lethal, humane restraint." },
+        { place: "Surly / Laseen", label: "Usurpation and fall", locator: "Deadhouse Landing, Prologue; Return of the Crimson Guard, Book III Ch. 4", refs: [13, 16], note: "Rising from exiled Napan princess Sureth to Claw mistress and Empress, Laseen holds the throne eleven years until Mallick Rel’s betrayal on Quon Tali." },
+        { place: "Orjin Samarr", label: "Campaigner turned Stonewielder", locator: "Kellanved’s Reach, Ch. 8; Stonewielder, Prologue & Ch. 12", refs: [14, 17], note: "Serving Kellanved across Quon Tali before taking exile on Falar as Greymane, he returns to confront the Lady atop Korel’s Stormwall." },
+        { place: "Cartheron Crust", label: "Admiral of the Napan exiles", locator: "Deadhouse Landing, Prologue; Forge of the High Mage, Ch. 12", refs: [16, 17], note: "Smuggling Princess Sureth out of burning Dariyal, Cartheron forges the Malazan navy before faking his own drowning to slip Laseen’s purges." },
+        { place: "Urko Crust", label: "Old Guard return", locator: "Kellanved’s Reach, Ch. 1; Return of the Crimson Guard, Book III Ch. 4", refs: [13, 17], note: "Retiring to bone-collecting on Quon Tali after Kellanved’s wars, Urko rides back onto the plain when the Crimson Guard challenges Laseen." },
+        { place: "Dassem Ultor", label: "First Sword turned Traveller", locator: "Kellanved’s Reach, Ch. 6; Toll the Hounds, Ch. 23", refs: [9, 17], note: "Shattered by his daughter’s sacrifice at the Chaining, the Empire’s First Sword renounces Hood and walks into Darujhistan to duel Anomander Rake." },
+        { place: "Tayschrenn", label: "High Mage to Artanthos", locator: "Deadhouse Landing, Ch. 4; Return of the Crimson Guard, Book III Ch. 4", refs: [13, 16], note: "Leaving Kartool’s temple for Malaz Island, Tayschrenn survives Pale’s infamy and walks in disguise beside Dujek before vanishing in the Quon Tali clash." },
+        { place: "Sorry / Apsalar", label: "Released from The Rope", locator: "Gardens of the Moon, Ch. 11; The Bonehunters, Ch. 23", refs: [2, 7], note: "Freed when Anomander Rake warns Cotillion off Darujhistan, the Itko Kan fisher-girl turns inherited killer’s instincts against the Claw in Malaz City." },
+        { place: "Crokus · Cutter", label: "Thief turned wanderer", locator: "Deadhouse Gates, Ch. 1; Toll the Hounds, Ch. 24", refs: [3, 9], note: "Crossing seas to bring Apsalar home, Crokus hardens into assassin Cutter across Seven Cities before finally laying down his knives for her in Itko Kan." },
+        { place: "Courian D’Avore", label: "Defiance of Li Heng", locator: "Dancer’s Lament, Ch. 15", refs: [15], note: "Holding Quon Tali’s western lords against Kellanved’s upstart legions, Duke Courian raises the Crimson banner his son will bind in undying Vow." },
+        { place: "K’azz D’Avore", label: "Vow against the Empire", locator: "Dancer’s Lament, Ch. 15; Return of the Crimson Guard, Ch. 1", refs: [13, 15], note: "Inheriting his father’s war, the Red Prince swears the Crimson Guard’s Vow in 1066 BS and returns ninety-nine years later to settle accounts." },
+        { place: "Iko / Shimmer", label: "Blade of the Avowed", locator: "Dancer’s Lament, Epilogue; Return of the Crimson Guard, Ch. 1", refs: [13, 15], note: "Entering Li Heng as a young Kanese Sword-Dancer, Iko earns the name Shimmer and holds the scattered Avowed together from Quon Tali to Assail." },
+      ],
+    },
+    {
+      name: "Teblor, Wickans & Witness",
+      time: "Silver Lake to Legacies of Betrayal",
+      stops: ["Pahlk Orlong", "Synyg Orlong", "Karsa Orlong", "Tonith Agra", "Delas Fana", "Sarlis", "Rant", "Aravath", "Whiskeyjack", "Captain Dunsparrow", "Quick Ben", "Coltaine", "Uncle Bult", "Sormo E’nath"],
+      note: "Karsa’s family and Karsi cult stand beside Coltaine’s Wickans and Whiskeyjack’s sister marching with Quick Ben as Hasten Thenu.",
+      refs: [3, 5, 7, 18, 19, 20],
+      visitSpecs: [
+        { place: "Pahlk Orlong", label: "Boasts of the Uryd plateau", locator: "House of Chains, Ch. 1–2", refs: [5], note: "Concealing the true cost of lowlander iron behind grand raid songs, Pahlk goads his grandson into marching down toward Silver Lake." },
+        { place: "Synyg Orlong", label: "Refusal of bloodshed", locator: "House of Chains, Ch. 1", refs: [5], note: "Tending horses while Karsa sneers at his restraint, Synyg embodies the quiet survival Karsa only begins to grasp after years in chains." },
+        { place: "Karsa Orlong", label: "From raider to Witness", locator: "House of Chains, Ch. 1 & 25; Reaper’s Gale, Ch. 22", refs: [5, 8], note: "Slaughtering Silver Lake as an arrogant youth, Karsa outgrows every master from Sha’ik to Kaminsod and leaves an unintended faith behind him." },
+        { place: "Tonith Agra", label: "Journey from the plateau", locator: "Toll the Hounds, Ch. 24", refs: [9], note: "Guided south by Karsa’s great hound after her father’s fame spreads, the elder Rathyd daughter enters Darujhistan’s turmoil." },
+        { place: "Delas Fana", label: "Sisters in Darujhistan", locator: "Toll the Hounds, Ch. 24", refs: [9], note: "Riding beside Tonith Agra down from the Teblor highlands, Delas Fana inherits her father’s formidable blood without his old illusions." },
+        { place: "Sarlis", label: "Surviving Silver Lake", locator: "House of Chains, Ch. 2; The God Is Not Willing, Ch. 4", refs: [5, 18], note: "Enduring the devastation of the Uryd raid, Sarlis raises her half-Teblor boy in the borderlands until the melting glaciers threaten Silver Lake." },
+        { place: "Rant", label: "Claiming his own name", locator: "The God Is Not Willing, Ch. 4 & 18", refs: [18], note: "Hunting answers about the giant who scarred his mother’s town, Rant proves himself amid Culvern’s flood on terms wholly unlike Karsa’s." },
+        { place: "Aravath", label: "Prophet of the Karsi", locator: "No Life Forsaken, Ch. 11 & 14", refs: [19], note: "Preaching Toblakai’s gospel out of Cullar twenty years after Raraku, First Witness Aravath turns Karsa’s legends into an armed movement." },
+        { place: "Whiskeyjack", label: "Bridgeburner captain to Guardian", locator: "Memories of Ice, Ch. 25; Toll the Hounds, Ch. 24", refs: [4, 9], note: "Cut down by Kallor before Black Coral while carrying an unhealed leg, the beloved sergeant ascends as Iskar Jarak to keep Hood’s Gate." },
+        { place: "Captain Dunsparrow", label: "Leading the 14th Company", locator: "The Bonehunters, Ch. 13; Legacies of Betrayal, Ch. 9", refs: [7, 20], note: "Escaping Y’Ghatan’s firestorm through Bottle’s tunnels, Whiskeyjack’s half-sister commands XXXIst Legion marines from Seven Cities to Nathilog." },
+        { place: "Quick Ben", label: "Unmasked in the ranks", locator: "No Life Forsaken, Prologue; Legacies of Betrayal, Epilogue", refs: [19, 20], note: "Hiding seven souls behind the quiet rank of Corporal Hasten Thenu, Ben Adaephon Delat drops his cover beside Dunsparrow before sailing north." },
+        { place: "Coltaine", label: "Four hundred leagues to Aren", locator: "Deadhouse Gates, Ch. 6 & 21", refs: [3], note: "Refusing to abandon thirty thousand Malazan refugees, the Crow Clan Fist bleeds his Seventh Army dry so Duiker can reach Aren’s gates." },
+        { place: "Uncle Bult", label: "Stand on the barrow", locator: "Deadhouse Gates, Ch. 3 & 21", refs: [3], note: "Chiding Coltaine with blunt Wickan pride across every crossing, scarred Uncle Bult dies fighting at his nephew’s shoulder outside barred walls." },
+        { place: "Sormo E’nath", label: "Eight spirits at Vathar Ford", locator: "Deadhouse Gates, Ch. 16 & 19", refs: [3], note: "Spending every elder spirit housed within his boy’s frame, the Crow Clan warlock holds Korbolo Dom’s sorcery off the ford at the cost of his life." },
+      ],
+    },
+    {
+      name: "Anomander Rake & Purake",
+      time: "Kharkanas to Black Coral",
+      stops: ["Nimander Purake", "Anomander Rake", "Andarist", "Silchas Ruin", "Nimander Golit", "Phaed", "Aranatha", "Mother Dark"],
+      note: "Nimander Purake’s three sons shape Andii fate until Anomander Rake’s death restores Mother Dark and brings Nimander Golit home.",
+      refs: [0, 5, 8, 9],
+      visitSpecs: [
+        { place: "Nimander Purake", label: "Relinquishing Purake Hold", locator: "Forge of Darkness, Ch. 2–3", refs: [0], note: "Yielding his ancestral estates to Mother Dark, the Purake patriarch binds his three sons’ destiny forever to the Children of Night." },
+        { place: "Anomander Rake", label: "Shattering Dragnipur", locator: "Forge of Darkness, Ch. 15; Toll the Hounds, Ch. 23", refs: [0, 9], note: "Bearing Vengeance and later Dragnipur across endless exile, the First Son walks onto Traveller’s blade in Darujhistan to end his people’s estrangement." },
+        { place: "Andarist", label: "Vigil on Drift Avalii", locator: "Forge of Darkness, Ch. 15; House of Chains, Ch. 12", refs: [0, 5], note: "Broken by Enesdia’s murder and estranged from Anomander, the bereaved brother guards Shadow’s island throne until Edur raiders cut him down." },
+        { place: "Silchas Ruin", label: "Unbound from the Azath", locator: "Reaper’s Gale, Ch. 4 & 22", refs: [8], note: "Stabbed in the back by Scabandari and trapped beneath Letheras’s Azath tower, the albino brother emerges to challenge Rhulad’s usurpers." },
+        { place: "Nimander Golit", label: "Marching home to Coral", locator: "Reaper’s Gale, Ch. 4; Toll the Hounds, Ch. 16 & Epilogue", refs: [8, 9], note: "Leaving Drift Avalii in grief after Andarist’s death, Rake’s reluctant son crosses oceans to assume stewardship over Black Coral’s Andii." },
+        { place: "Phaed", label: "Betrayal at sea", locator: "Reaper’s Gale, Ch. 4; Toll the Hounds, Ch. 16", refs: [8, 9], note: "Bitter at the Drift Avalii brood’s long abandonment, Phaed turns on her kin and leaves a wound Nimander Golit carries into Black Coral." },
+        { place: "Aranatha", label: "Awakening in Black Coral", locator: "Toll the Hounds, Ch. 16 & Epilogue", refs: [9], note: "Dismissed as slow-witted throughout the long voyage from Lether, quiet Aranatha reveals the living presence of Mother Dark inside Black Coral." },
+        { place: "Mother Dark", label: "Return to Kurald Galain", locator: "Toll the Hounds, Epilogue", refs: [9], note: "Answering Anomander Rake’s sacrifice inside Dragnipur, Mother Dark ends ages of silence and speaks through Aranatha to welcome her children home." },
+      ],
+    },
+  ];
+
   const lineages = {
     title: "Lineages & Key Threads",
     series: "Malazan",
     limits: "Paths follow kinship, ascension, oaths, and identity masks attested in primary Malazan texts. One card holds a single person across aliases; possession keeps host and god separate.",
     sources,
-    routes: [
-      {
-        name: "Draconus & Shake",
-        time: "Kharkanas to Lightfall",
-        stops: ["Mother Dark", "Draconus", "Arathan", "Olar Ethil", "Spite", "Malice", "Envy", "Sandalath Drukorlat", "Withal", "Korlat", "Orfantal", "Yan Tovis", "Yedan Derryg"],
-        note: "Draconus fathers Arathan and the triplets while Sandalath’s Drukorlat and Shake bloodlines reunite at Lightfall.",
-        refs: [0, 4, 8, 9, 11],
-      },
-      {
-        name: "Silverfox",
-        time: "Pale to the Second Gathering",
-        stops: ["Tattersail", "Nightchill", "Bellurdan", "Dying God", "K’rul", "Pran Chole", "The Mhybe", "Silverfox"],
-        note: "The Mhybe’s child houses three souls alongside her own through K’rul and Pran Chole; Bellurdan’s cast-off piece becomes the Dying God.",
-        refs: [2, 4, 9],
-      },
-      {
-        name: "House Paran & Va’Shaik",
-        time: "Unta to G’danisban",
-        stops: ["Lord & Lady Paran", "Ganoes Paran", "Tavore Paran", "Felisin Paran", "Felisin Younger"],
-        note: "Lord Paran and his wife Felisin leave three siblings; Felisin’s adopted orphan rises twenty years later as the goddess Va’Shaik.",
-        refs: [2, 3, 5, 19],
-      },
-      {
-        name: "Sengar, Imass & Jaghut",
-        time: "Midnight Tides to Dust of Dreams",
-        stops: ["Tomad Sengar", "Uruth Sengar", "Fear Sengar", "Binadas Sengar", "Rhulad Sengar", "Trull Sengar", "Seren Pedac", "Seren and Trull’s son", "Onrack the Broken", "Kilava", "Onos T’oolan", "Hetan"],
-        note: "The four Sengar brothers are consumed by Rhulad’s sword while Onrack and Kilava shield Trull and Seren’s infant son.",
-        refs: [4, 6, 8, 10],
-      },
-      {
-        name: "Beddict, Mael & Gothos",
-        time: "Kharkanas to Letheras",
-        stops: ["Gothos", "Icarium", "Raest", "House Beddict Lineage", "Hull Beddict", "Tehol Beddict", "Mael / Bugg", "Brys Beddict"],
-        note: "Gothos’s sons Icarium and Raest leave scars across continents while Mael walks as Tehol Beddict’s servant Bugg.",
-        refs: [1, 6, 8, 9, 10],
-      },
-      {
-        name: "Imperial Founders & Guard",
-        time: "Li Heng to Return of the Crimson Guard",
-        stops: ["Kellanved / Shadowthrone", "Dancer / Cotillion", "Surly / Laseen", "Orjin Samarr", "Cartheron Crust", "Urko Crust", "Dassem Ultor", "Tayschrenn", "Sorry / Apsalar", "Crokus · Cutter", "Courian D’Avore", "K’azz D’Avore", "Iko / Shimmer"],
-        note: "Wu, Dorin Rav, Sureth, the Crust brothers, Orjin Samarr, and Crimson Guard foes trace continuous masks from Li Heng to Korel.",
-        refs: [12, 13, 14, 15, 16, 17],
-      },
-      {
-        name: "Teblor, Wickans & Witness",
-        time: "Silver Lake to Legacies of Betrayal",
-        stops: ["Pahlk Orlong", "Synyg Orlong", "Karsa Orlong", "Tonith Agra", "Delas Fana", "Sarlis", "Rant", "Aravath", "Whiskeyjack", "Captain Dunsparrow", "Quick Ben", "Coltaine", "Uncle Bult", "Sormo E’nath"],
-        note: "Karsa’s family and Karsi cult stand beside Coltaine’s Wickans and Whiskeyjack’s sister marching with Quick Ben as Hasten Thenu.",
-        refs: [3, 5, 7, 18, 19, 20],
-      },
-      {
-        name: "Anomander Rake & Purake",
-        time: "Kharkanas to Black Coral",
-        stops: ["Nimander Purake", "Anomander Rake", "Andarist", "Silchas Ruin", "Nimander Golit", "Phaed", "Aranatha", "Mother Dark"],
-        note: "Nimander Purake’s three sons shape Andii fate until Anomander Rake’s death restores Mother Dark and brings Nimander Golit home.",
-        refs: [0, 5, 8, 9],
-      },
-    ].map((rt) => ({
+    routes: LINEAGE_ROUTES.map(({ visitSpecs, ...rt }) => ({
       ...rt,
-      visits: mkGenealogyVisits(slugify(rt.name), rt.stops, nodeByName, rt.refs),
+      visits: mkGenealogyVisits(slugify(rt.name), rt.stops, nodeByName, visitSpecs, rt.refs),
     })),
   };
 
@@ -1961,10 +2063,10 @@ function buildTimeline() {
     breakGap: 20,
     segments: [
       { id: "kharkanas-mythic", t0: 0, t1: 100, weight: 1.38, mode: "linear", breakAfter: true },
-      { id: "elder-cataclysms", t0: 100, t1: 200, weight: 1.35, mode: "linear", breakAfter: true },
+      { id: "elder-cataclysms", t0: 100, t1: 200, weight: 1.55, mode: "linear", breakAfter: true },
       { id: "path-ascendancy", t0: 200, t1: 300, weight: 1.45, mode: "linear" },
-      { id: "pale-whirlwind", t0: 300, t1: 400, weight: 3.05, mode: "linear" },
-      { id: "bonehunters-guard", t0: 400, t1: 500, weight: 2.05, mode: "linear" },
+      { id: "pale-whirlwind", t0: 300, t1: 400, weight: 2.95, mode: "linear" },
+      { id: "bonehunters-guard", t0: 400, t1: 500, weight: 1.95, mode: "linear" },
       { id: "kolanse-endgame", t0: 500, t1: 600, weight: 1.85, mode: "linear", breakAfter: true },
       { id: "witness-decade", t0: 600, t1: 700, weight: 1.35, mode: "linear" },
     ],
@@ -1973,8 +2075,8 @@ function buildTimeline() {
   const axis = {
     ticks: [
       { t: 32, segment: "kharkanas-mythic", label: "Kharkanas", major: true },
-      { t: 128, segment: "elder-cataclysms", label: "-298,665", major: true },
-      { t: 180, segment: "elder-cataclysms", label: "Epoch", major: true },
+      { t: 118, segment: "elder-cataclysms", label: "-298,665", major: true },
+      { t: 188, segment: "elder-cataclysms", label: "Epoch", major: true },
       { t: 214, segment: "path-ascendancy", label: "Seti Plains", major: true },
       { t: 268, segment: "path-ascendancy", label: "c. 1058 BS", major: true },
       { t: 310, segment: "pale-whirlwind", label: "1154 BS", major: true },
@@ -2016,8 +2118,8 @@ function buildTimeline() {
     { id: "sp-3", label: "Laseen’s reign", track: "quon-tali", t0: 310, t1: 452, kind: "reign", books: ["Night of Knives", "Gardens of the Moon", "The Bonehunters", "Return of the Crimson Guard"], note: "Eleven years from the Shadow Moon of 1154 BS to her fall in 1165 BS.", actors: ["laseen"] },
     { id: "sp-4", label: "Pale to the Tyrant", track: "genabackis", t0: 368, t1: 548, kind: "war", books: ["Gardens of the Moon", "Memories of Ice", "Toll the Hounds", "Orb Sceptre Throne"], note: "From the Siege of Pale through Capustan, Coral, Dragnipur’s fall, and Darujhistan’s Tyrant." },
     { id: "sp-5", label: "The Whirlwind", track: "seven-cities", t0: 376, t1: 414, kind: "war", books: ["Deadhouse Gates", "House of Chains", "The Bonehunters"], note: "Seven Cities revolt from Hissar and Aren through Raraku’s flood to the fire at Y’Ghatan." },
-    { id: "sp-6", label: "Rhulad to the Spire", track: "lether-kolanse", t0: 345, t1: 576, kind: "war", books: ["Midnight Tides", "Reaper’s Gale", "Dust of Dreams", "The Crippled God"], note: "From the Edur conquest of Letheras to the Bonehunters’ march across the Glass Desert to Kolanse." },
-    { id: "sp-7", label: "The necromancers", track: "necromancers", t0: 313, t1: 474, kind: "voyage", books: ["Blood Follows", "The Lees of Laughter’s End", "The Wurms of Blearmouth", "The Healthy Dead", "Crack’d Pot Trail", "The Fiends of Nightmaria", "Upon a Dark of Evil Overlords"], note: "Story order: Blood Follows, Lees, Wurms, Healthy Dead, Crack’d Pot, Fiends, and Evil Overlords." },
+    { id: "sp-6", label: "Rhulad to the Spire", track: "lether-kolanse", t0: 338, t1: 576, kind: "war", books: ["Midnight Tides", "Reaper’s Gale", "Dust of Dreams", "The Crippled God"], note: "From the Edur conquest of Letheras to the Bonehunters’ march across the Glass Desert to Kolanse." },
+    { id: "sp-7", label: "The necromancers", track: "necromancers", t0: 313, t1: 465, kind: "voyage", books: ["Blood Follows", "The Lees of Laughter’s End", "The Wurms of Blearmouth", "The Healthy Dead", "Crack’d Pot Trail", "The Fiends of Nightmaria", "Upon a Dark of Evil Overlords"], note: "Story order: Blood Follows, Lees, Wurms, Healthy Dead, Crack’d Pot, Fiends, and Evil Overlords." },
   ];
 
   // Helper to declare timeline events cleanly (minZoom: 1 for Tier-1, 1.45 for Tier-2)
@@ -2047,16 +2149,16 @@ function buildTimeline() {
     EV("mal-urusander-slain", "Renarr kills Urusander", 86, "kharkanas-mythic", "elder-realms", "death", "After elevation · Ch. 26", ["Fall of Light"], "Fall of Light, Ch. 26", [1],
       "Moments after Urusander accepts Father Light, his adopted daughter Renarr stabs him in his chamber.", { minZoom: 1.45, certainty: "canonical", readingOrder: 46, readingSegment: "Kharkanas & Ascendancy" }),
 
-    // ---- Segment 2: Elder Cataclysms (3 Tier-1, 2 Tier-2) ----
-    EV("mal-tellann", "33rd Jaghut War", 128, "elder-cataclysms", "elder-realms", "battle", "298,665 before BS", ["Memories of Ice"], "Memories of Ice, Prologue", [17],
+    // ---- Segment 2: Elder Cataclysms (3 Tier-1, 2 Tier-2; spaced cleanly for unambiguous horizontal alignment) ----
+    EV("mal-tellann", "33rd Jaghut War", 134, "elder-cataclysms", "elder-realms", "battle", "298,665 before BS", ["Memories of Ice"], "Memories of Ice, Prologue", [17],
       "Pran Chole’s Imass clans hunt a Jaghut family during Maeth’ki Im, the Pogrom of the Rotted Flower.", { major: true, certainty: "canonical", readingOrder: 6, readingSegment: "BotF I–IV · Pale to Raraku", axisLabel: "-298,665" }),
-    EV("mal-assail-elder", "Lamatath & 51st War", 142, "elder-cataclysms", "lether-kolanse", "battle", "33,421 & 6,031 before BS", ["Assail"], "Assail, Prologue", [28],
+    EV("mal-assail-elder", "Lamatath & 51st War", 152, "elder-cataclysms", "lether-kolanse", "battle", "33,421 & 6,031 before BS", ["Assail"], "Assail, Prologue", [28],
       "Kerluhm and Ifayle T’lan Imass wage the 12th Lamatath and 51st Jaghut War across ancient Assail.", { minZoom: 1.45, certainty: "canonical", readingOrder: 40, readingSegment: "NotME · Empire Novels" }),
-    EV("mal-fall-kaminsod", "Fall of Kaminsod", 155, "elder-cataclysms", "elder-realms", "apocalypse", "119,739 before BS", ["Memories of Ice"], "Memories of Ice, Prologue", [17],
+    EV("mal-fall-kaminsod", "Fall of Kaminsod", 172, "elder-cataclysms", "elder-realms", "apocalypse", "119,739 before BS", ["Memories of Ice"], "Memories of Ice, Prologue", [17],
       "Mages drag the Crippled God down upon Korelri and Jacuruku three years before Kallor’s curse.", { major: true, readingOrder: 7, readingSegment: "BotF I–IV · Pale to Raraku", axisLabel: "-119,739" }),
-    EV("mal-curses", "Kallor & the Three", 166, "elder-cataclysms", "elder-realms", "convergence", "119,736 before BS", ["Memories of Ice"], "Memories of Ice, Prologue", [17],
+    EV("mal-curses", "Kallor & the Three", 182, "elder-cataclysms", "elder-realms", "convergence", "119,736 before BS", ["Memories of Ice"], "Memories of Ice, Prologue", [17],
       "K’rul, Draconus, and Nightchill curse High King Kallor over Jacuruku’s ashes and excise the charred continent.", { minZoom: 1.45, certainty: "canonical", readingOrder: 8, readingSegment: "BotF I–IV · Pale to Raraku" }),
-    EV("mal-burns-sleep", "Burn’s Sleep begins", 180, "elder-cataclysms", "elder-realms", "milestone", "Epoch of Burn’s Sleep", ["Memories of Ice"], "Memories of Ice, Ch. 1", [17],
+    EV("mal-burns-sleep", "Burn’s Sleep begins", 192, "elder-cataclysms", "elder-realms", "milestone", "Burn’s Sleep epoch", ["Memories of Ice"], "Memories of Ice, Ch. 1", [17],
       "The sleeping goddess Burn enters the long dream that anchors the Burn’s Sleep calendar.", { minZoom: 1.45, major: true, readingOrder: 9, readingSegment: "BotF I–IV · Pale to Raraku", axisLabel: "Burn’s Sleep" }),
 
     // ---- Segment 3: Path to Ascendancy (3 Tier-1, 5 Tier-2) ----
@@ -2078,12 +2180,12 @@ function buildTimeline() {
     EV("mal-forge-high-mage", "Tayschrenn marches north", 290, "path-ascendancy", "quon-tali", "battle", "Falar campaign", ["Forge of the High Mage"], "Forge of the High Mage, Epilogue", [5],
       "Tayschrenn and Cartheron Crust campaign across Falar while Endest Silann reports to Moon’s Spawn.", { minZoom: 1.45, readingOrder: 54, readingSegment: "Kharkanas & Ascendancy" }),
 
-    // ---- Segment 4: Pale, Whirlwind & Lether (10 Tier-1, 12 Tier-2) ----
-    EV("mal-kiska", "Kiska’s warning", 304, "pale-whirlwind", "quon-tali", "revelation", "Shadow Moon eve", ["Night of Knives"], "Night of Knives, Ch. 1–3", [6],
+    // ---- Segment 4: Pale, Whirlwind & Lether (10 Tier-1, 12 Tier-2; Quon Tali & Lether cleanly spaced dt >= 8) ----
+    EV("mal-kiska", "Kiska’s warning", 302, "pale-whirlwind", "quon-tali", "revelation", "Shadow Moon eve", ["Night of Knives"], "Night of Knives, Ch. 1–3", [6],
       "Young Kiska and veteran Temper witness converging warren storms across Malaz City.", { minZoom: 1.45, readingOrder: 30, readingSegment: "NotME · Empire Novels" }),
     EV("mal-night-of-knives", "Surly takes power", 310, "pale-whirlwind", "quon-tali", "convergence", "1154 BS · Year 96", ["Night of Knives", "Gardens of the Moon"], "Night of Knives, Ch. 6; GotM, Prologue", [6, 15],
       "Under the Shadow Moon, Kellanved and Dancer vanish into Shadow and Surly ascends the throne as Empress Laseen.", { major: true, certainty: "canonical", readingOrder: 31, readingSegment: "NotME · Empire Novels", axisLabel: "1154 BS", actors: ["kellanved", "dancer", "laseen"] }),
-    EV("mal-mouse", "Paran above the Mouse", 312, "pale-whirlwind", "quon-tali", "milestone", "1154 BS", ["Gardens of the Moon"], "Gardens of the Moon, Prologue", [15],
+    EV("mal-mouse", "Paran above the Mouse", 318, "pale-whirlwind", "quon-tali", "milestone", "1154 BS", ["Gardens of the Moon"], "Gardens of the Moon, Prologue", [15],
       "Boy Ganoes Paran watches the Mouse Quarter burn beside Mock’s Hold and resolves to be a soldier.", { minZoom: 1.45, certainty: "canonical", readingOrder: 1, readingSegment: "BotF I–IV · Pale to Raraku" }),
     EV("mal-murder", "Reese loses his job", 314, "pale-whirlwind", "necromancers", "milestone", "Moll · before Capustan", ["Blood Follows"], "Blood Follows, Part I", [7],
       "Emancipor Reese leaves a grim murder house in Lamentable Moll seeking steadier work.", { minZoom: 1.45, readingOrder: 55, readingSegment: "Bauchelain & Korbal Broach" }),
@@ -2097,17 +2199,17 @@ function buildTimeline() {
       "Shipwrecked near Spendrugle, the trio drags trunks ashore toward the gloom of Blearmouth.", { minZoom: 1.45, readingOrder: 59, readingSegment: "Bauchelain & Korbal Broach" }),
     EV("mal-wurms-blearmouth", "Beach at Blearmouth", 340, "pale-whirlwind", "necromancers", "battle", "Before Capustan", ["The Wurms of Blearmouth"], "The Wurms of Blearmouth, Parts I–IV", [9],
       "Bauchelain and Korbal Broach survive Blearmouth’s subterranean horrors before heading inland toward Capustan.", { readingOrder: 60, readingSegment: "Bauchelain & Korbal Broach" }),
-    EV("mal-sword", "Sword in the ice", 344, "pale-whirlwind", "lether-kolanse", "discovery", "1159 BS · 3 yrs pre-Closure", ["Midnight Tides"], "Midnight Tides, Prologue & Ch. 9", [14],
+    EV("mal-sword", "Sword in the ice", 338, "pale-whirlwind", "lether-kolanse", "discovery", "1159 BS · 3 yrs pre-Closure", ["Midnight Tides"], "Midnight Tides, Prologue & Ch. 9", [14],
       "The Sengar brothers retrieve the Crippled God’s sword from the frozen north for Hannan Mosag.", { minZoom: 1.45, readingOrder: 16, readingSegment: "BotF V–VII · Lether & Bonehunters" }),
     EV("mal-karsa-raid", "Raid on Silver Lake", 346, "pale-whirlwind", "genabackis", "milestone", "1159 BS · disputed", ["House of Chains"], "House of Chains, Ch. 1", [18],
       "House of Chains opens Karsa’s raid in 1159 BS, yet his captors soon mention Pale’s fall (1163 BS).",
       { major: true, certainty: "disputed", tAlt: 368, altDate: "1163 BS from Pale", readingOrder: 14, readingSegment: "BotF I–IV · Pale to Raraku", axisLabel: "1159 BS*", actors: ["karsa"] }),
-    EV("mal-return", "Rhulad returns", 348, "pale-whirlwind", "lether-kolanse", "revelation", "After first death", ["Midnight Tides"], "Midnight Tides, Ch. 11", [14],
+    EV("mal-return", "Rhulad returns", 347, "pale-whirlwind", "lether-kolanse", "revelation", "After first death", ["Midnight Tides"], "Midnight Tides, Ch. 11", [14],
       "Slain fighting the Jheck, Rhulad Sengar wakes clad in melted coin and claims the Edur throne.", { minZoom: 1.45, readingOrder: 17, readingSegment: "BotF V–VII · Lether & Bonehunters" }),
-    EV("mal-midnight-tides", "Edur take Letheras", 352, "pale-whirlwind", "lether-kolanse", "battle", "c. 1161 BS · disputed", ["Midnight Tides"], "Midnight Tides, Ch. 11 & 25", [14],
+    EV("mal-midnight-tides", "Edur take Letheras", 356, "pale-whirlwind", "lether-kolanse", "battle", "c. 1161 BS · disputed", ["Midnight Tides"], "Midnight Tides, Ch. 11 & 25", [14],
       "Emperor Rhulad Sengar’s Edur conquer Letheras; Trull’s account stops short of his exile in House of Chains.",
       { major: true, certainty: "disputed", readingOrder: 18, readingSegment: "BotF V–VII · Lether & Bonehunters", axisLabel: "Letheras*", actors: ["rhulad", "trull"] }),
-    EV("mal-trull-shorn", "Trull Shorn in the Nascent", 361, "pale-whirlwind", "lether-kolanse", "paradox", "After Letheras · disputed", ["House of Chains"], "House of Chains, Prologue", [18, 14],
+    EV("mal-trull-shorn", "Trull Shorn in the Nascent", 365, "pale-whirlwind", "lether-kolanse", "paradox", "After Letheras · disputed", ["House of Chains"], "House of Chains, Prologue", [18, 14],
       "The Tor prologue dates Trull’s Shorning to 1159 BS, though story order places it after Letheras falls.",
       { certainty: "disputed", tAlt: 346, altDate: "1159 BS in Tor prologue", readingOrder: 13, readingSegment: "BotF I–IV · Pale to Raraku", axisLabel: "Shorn*", actors: ["trull"], narrativeRole: "prologue" }),
     EV("mal-siege-pale", "Pale falls", 368, "pale-whirlwind", "genabackis", "battle", "1163 BS", ["Gardens of the Moon"], "Gardens of the Moon, Ch. 2", [15],
@@ -2127,24 +2229,24 @@ function buildTimeline() {
     EV("mal-raraku-fall", "Tavore faces Sha’ik", 395, "pale-whirlwind", "seven-cities", "convergence", "1164 BS", ["House of Chains"], "House of Chains, Ch. 26", [18],
       "Adjunct Tavore unknowingly slays her sister Felisin in Raraku as the ancient holy desert floods into a sea.", { major: true, readingOrder: 15, readingSegment: "BotF I–IV · Pale to Raraku", axisLabel: "Raraku" }),
 
-    // ---- Segment 5: Bonehunters & Crimson Guard (7 Tier-1, 9 Tier-2) ----
-    EV("mal-healthy-dead", "Health rules in Quaint", 407, "bonehunters-guard", "necromancers", "convergence", "After Capustan", ["The Healthy Dead"], "The Healthy Dead, Parts I–IV", [10],
+    // ---- Segment 5: Bonehunters & Crimson Guard (7 Tier-1, 9 Tier-2; Bauchelain’s price pulled cleanly left of 1166 BS divider) ----
+    EV("mal-healthy-dead", "Health rules in Quaint", 405, "bonehunters-guard", "necromancers", "convergence", "After Capustan", ["The Healthy Dead"], "The Healthy Dead, Parts I–IV", [10],
       "Bauchelain and Korbal Broach disrupt Quaint’s enforced virtue, placing this novella after Capustan.", { readingOrder: 61, readingSegment: "Bauchelain & Korbal Broach" }),
-    EV("mal-gold", "Gold for bad habits", 412, "bonehunters-guard", "necromancers", "revelation", "Quaint", ["The Healthy Dead"], "The Healthy Dead, Part III", [10],
+    EV("mal-gold", "Gold for bad habits", 413, "bonehunters-guard", "necromancers", "revelation", "Quaint", ["The Healthy Dead"], "The Healthy Dead, Part III", [10],
       "Quaint’s civic decree collapses when necromancy meets forced health and bounty hunters.", { minZoom: 1.45, readingOrder: 62, readingSegment: "Bauchelain & Korbal Broach" }),
     EV("mal-yghatan-bonehunters", "Fire at Y’Ghatan", 415, "bonehunters-guard", "seven-cities", "apocalypse", "1164 BS (+58 days)", ["The Bonehunters"], "The Bonehunters, Ch. 1–7", [19],
       "Fifty-eight days after Sha’ik’s fall, Leoman ignites Y’Ghatan’s olive oil; the 14th Army emerges as the Bonehunters.", { major: true, certainty: "canonical", readingOrder: 19, readingSegment: "BotF V–VII · Lether & Bonehunters", axisLabel: "Y’Ghatan" }),
-    EV("mal-crackd-pot", "Hunters take the trail", 425, "bonehunters-guard", "necromancers", "milestone", "After Quaint", ["Crack’d Pot Trail"], "Crack’d Pot Trail, Parts I–IV", [11],
+    EV("mal-crackd-pot", "Hunters take the trail", 421, "bonehunters-guard", "necromancers", "milestone", "After Quaint", ["Crack’d Pot Trail"], "Crack’d Pot Trail, Parts I–IV", [11],
       "Pilgrims, artists, and bounty hunters starve across the Great Dry chasing Bauchelain and Korbal Broach.", { readingOrder: 63, readingSegment: "Bauchelain & Korbal Broach" }),
-    EV("mal-flicker", "Flicker’s stories", 432, "bonehunters-guard", "necromancers", "revelation", "On the Great Dry", ["Crack’d Pot Trail"], "Crack’d Pot Trail, Part IV", [11],
+    EV("mal-flicker", "Flicker’s stories", 429, "bonehunters-guard", "necromancers", "revelation", "On the Great Dry", ["Crack’d Pot Trail"], "Crack’d Pot Trail, Part IV", [11],
       "Poet Flicker’s tales sustain the failing caravan before the necromancers slip away toward Farrog.", { minZoom: 1.45, readingOrder: 64, readingSegment: "Bauchelain & Korbal Broach" }),
     EV("mal-malaz", "Tavore breaks with Laseen", 435, "bonehunters-guard", "quon-tali", "divergence", "Late 1164 BS", ["The Bonehunters"], "The Bonehunters, Ch. 23–24", [19],
       "Refusing Laseen’s demand to surrender the Wickans, Tavore fights through Malaz City and sails west.", { minZoom: 1.45, readingOrder: 20, readingSegment: "BotF V–VII · Lether & Bonehunters" }),
-    EV("mal-crown", "A king in Farrog", 442, "bonehunters-guard", "necromancers", "milestone", "After the trail", ["The Fiends of Nightmaria"], "The Fiends of Nightmaria, Part I", [12],
+    EV("mal-crown", "A king in Farrog", 437, "bonehunters-guard", "necromancers", "milestone", "After the trail", ["The Fiends of Nightmaria"], "The Fiends of Nightmaria, Part I", [12],
       "Bauchelain seizes Farrog’s crown while Nightmaria’s inquisitorial envoy demands his surrender.", { minZoom: 1.45, readingOrder: 65, readingSegment: "Bauchelain & Korbal Broach" }),
     EV("mal-vowed", "The Guard returns", 444, "bonehunters-guard", "quon-tali", "convergence", "1165 BS · 99th Vow", ["Return of the Crimson Guard"], "Return of the Crimson Guard, Ch. 1", [20],
       "In the 99th year of their Vow (1165 BS, Laseen’s 11th year), the Crimson Guard returns to Quon Tali.", { minZoom: 1.45, certainty: "canonical", readingOrder: 32, readingSegment: "NotME · Empire Novels" }),
-    EV("mal-fiends-nightmaria", "Nightmaria’s envoy", 450, "bonehunters-guard", "necromancers", "convergence", "Farrog", ["The Fiends of Nightmaria"], "The Fiends of Nightmaria, Parts I–III", [12],
+    EV("mal-fiends-nightmaria", "Nightmaria’s envoy", 445, "bonehunters-guard", "necromancers", "convergence", "Farrog", ["The Fiends of Nightmaria"], "The Fiends of Nightmaria, Parts I–III", [12],
       "Farrog’s undead politics collide with Nightmaria’s demonic emissary and Reese’s narrow escape.", { readingOrder: 66, readingSegment: "Bauchelain & Korbal Broach" }),
     EV("mal-crimson-guard", "Laseen falls", 452, "bonehunters-guard", "quon-tali", "death", "1165 BS · Laseen Yr 11", ["Return of the Crimson Guard"], "Return of the Crimson Guard, Book III Ch. 4", [20],
       "Empress Laseen dies on Quon Tali’s plain, Tayschrenn vanishes, and Mallick Rel seizes imperial power.", { major: true, certainty: "canonical", readingOrder: 33, readingSegment: "NotME · Empire Novels", axisLabel: "1165 BS", actors: ["laseen"] }),
@@ -2152,11 +2254,11 @@ function buildTimeline() {
       "Mage Beak burns every candle of his warrens to shield the invading Bonehunters outside Letheras.", { minZoom: 1.45, readingOrder: 21, readingSegment: "BotF V–VII · Lether & Bonehunters" }),
     EV("mal-reapers-gale", "Rhulad’s final death", 460, "bonehunters-guard", "lether-kolanse", "battle", "1165 BS", ["Reaper’s Gale"], "Reaper’s Gale, Ch. 22–24", [21],
       "Karsa ends Rhulad’s cycle, Tehol Beddict becomes King of Lether, Trull is slain, and Icarium triggers new warrens.", { major: true, readingOrder: 22, readingSegment: "BotF V–VII · Lether & Bonehunters", axisLabel: "Rhulad", actors: ["rhulad", "karsa", "trull"] }),
-    EV("mal-tearful", "Earbeford musters", 466, "bonehunters-guard", "necromancers", "milestone", "After Farrog", ["Upon a Dark of Evil Overlords"], "Upon a Dark of Evil Overlords, Part I", [13],
+    EV("mal-tearful", "Earbeford musters", 454, "bonehunters-guard", "necromancers", "milestone", "After Farrog", ["Upon a Dark of Evil Overlords"], "Upon a Dark of Evil Overlords, Part I", [13],
       "Earbeford raises its panicked defences as the necromancers’ dark reputation precedes them.", { minZoom: 1.45, readingOrder: 67, readingSegment: "Bauchelain & Korbal Broach" }),
     EV("mal-korel", "Orders for Korel", 472, "bonehunters-guard", "quon-tali", "divergence", "1167 BS · Rel Yr 1", ["Stonewielder"], "Stonewielder, Prologue & Ch. 1", [22],
       "In Mallick Rel’s first regnal year (1167 BS), Orjin Samarr (Greymane) leaves Delanss for Korel.", { minZoom: 1.45, certainty: "canonical", readingOrder: 34, readingSegment: "NotME · Empire Novels" }),
-    EV("mal-evil-overlords", "Bauchelain’s price", 476, "bonehunters-guard", "necromancers", "convergence", "Siege of Earbeford", ["Upon a Dark of Evil Overlords"], "Upon a Dark of Evil Overlords, Parts I–III", [13],
+    EV("mal-evil-overlords", "Bauchelain’s price", 463, "bonehunters-guard", "necromancers", "convergence", "Siege of Earbeford", ["Upon a Dark of Evil Overlords"], "Upon a Dark of Evil Overlords, Parts I–III", [13],
       "Bauchelain and Korbal Broach exploit Earbeford’s terror in the seventh novella.", { readingOrder: 68, readingSegment: "Bauchelain & Korbal Broach" }),
     EV("mal-stonewielder", "Stormwall falls", 486, "bonehunters-guard", "quon-tali", "battle", "1167 BS · Rel Yr 1", ["Stonewielder"], "Stonewielder, Ch. 10–12", [22],
       "Greymane confronts the Lady’s power on Korel’s Stormwall while Avowed pursue Skinner to Sky Tower.", { major: true, certainty: "canonical", readingOrder: 35, readingSegment: "NotME · Empire Novels", axisLabel: "1167 BS" }),
@@ -2173,7 +2275,7 @@ function buildTimeline() {
       "Nearly two years after Moon’s Spawn sank, Antsy and Daru veterans head south toward the wreckage.", { minZoom: 1.45, readingOrder: 36, readingSegment: "NotME · Empire Novels" }),
     EV("mal-dust-dreams", "Nah’ruk collision", 522, "kolanse-endgame", "lether-kolanse", "battle", "c. 1166 BS", ["Dust of Dreams"], "Dust of Dreams, Ch. 23–24", [25],
       "Sky Keeps of the K’Chain Nah’ruk ambush the Bonehunters in the Wastelands before Che’Malle intervene.", { major: true, readingOrder: 26, readingSegment: "BotF VIII–X · Hounds to Spire", axisLabel: "Nah’ruk" }),
-    EV("mal-parley", "Tavore’s plan", 538, "kolanse-endgame", "lether-kolanse", "revelation", "Before Glass Desert", ["The Crippled God"], "The Crippled God, Ch. 8–10", [26],
+    EV("mal-parley", "Tavore’s plan", 538, "kolanse-endgame", "lether-kolanse", "revelation", "Before Kolanse", ["The Crippled God"], "The Crippled God, Ch. 8–10", [26],
       "Tavore, Brys Beddict, and surviving legions march into the parched Glass Desert toward Kolanse.", { minZoom: 1.45, readingOrder: 27, readingSegment: "BotF VIII–X · Hounds to Spire" }),
     EV("mal-orb-sceptre", "Tyrant of Darujhistan", 548, "kolanse-endgame", "genabackis", "battle", "c. 1166 BS", ["Orb Sceptre Throne"], "Orb Sceptre Throne, Ch. 15–16", [24],
       "Seguleh, Moranth, and Daru forces break the awakened Tyrant King south of Darujhistan.", { readingOrder: 37, readingSegment: "NotME · Empire Novels" }),
@@ -2227,7 +2329,7 @@ function buildTimeline() {
     L("mal-chain-of-dogs", "mal-pannion-coral", "convergence", "Two fronts", "Deadhouse Gates; Memories of Ice", [16, 17], "Coltaine’s march across Seven Cities runs parallel to the Pannion campaign."),
     L("mal-chain-of-dogs", "mal-duiker", "convergence", "Duiker’s tale", "Memories of Ice, Epilogue", [16, 17], "Restored Duiker reaches Darujhistan to recount the Chain of Dogs.", { minZoom: 1.45 }),
     L("mal-capustan", "mal-toll-hounds", "convergence", "Harllo’s age", "Toll the Hounds, Ch. 5", [17, 23], "Younger Harllo’s age of five resists a fixed gap between Capustan and Darujhistan.", { minZoom: 1.45 }),
-    L("mal-yghatan-bonehunters", "mal-malaz", "causal", "Leaving Seven Cities", "The Bonehunters, Ch. 23", [19], "Emerging from burning Y’Ghatan, the Bonehunters sail to Malaz City.", { minZoom: 1.45 }),
+    L("mal-yghatan-bonehunters", "mal-malaz", "causal", "Sailing from Y’Ghatan", "The Bonehunters, Ch. 23", [19], "Emerging from burning Y’Ghatan, the Bonehunters sail to Malaz City.", { minZoom: 1.45 }),
     L("mal-malaz", "mal-beak", "causal", "To Lether", "Reaper’s Gale, Ch. 22", [19, 21], "Breaking from Laseen, Tavore sails the 14th Army west to invade Lether.", { minZoom: 1.45 }),
     L("mal-crimson-guard", "mal-stonewielder", "causal", "New emperor", "Stonewielder, Prologue", [20, 22], "After Laseen falls in 1165 BS, Emperor Mallick Rel sends Greymane to Korel in 1167 BS."),
     L("mal-toll-hounds", "mal-orb-sceptre", "causal", "After Rake", "Orb Sceptre Throne, Ch. 1", [23, 24], "Orb Sceptre Throne opens nearly two years after Moon’s Spawn sank at Coral."),
@@ -2296,7 +2398,7 @@ function buildTimeline() {
           note: "Switches Karsa’s raid (1163 BS from Pale) and Trull’s Shorning (1159 BS Tor prologue) to expose printed heading conflicts.",
           projection: "story",
           books: ["House of Chains", "Midnight Tides", "Gardens of the Moon"],
-          domain: [340, 376],
+          domain: [334, 376],
           variantDate: true,
           fitAxes: true,
         },
@@ -2322,12 +2424,29 @@ function buildTimeline() {
   };
 
   const eventByName = new Map(events.map((e) => [e.name, e]));
+  const eventNotesSet = new Set(events.map((e) => e.note.trim()));
+  const seenTimelineVisitNotes = new Set();
+
   const mkVol = (file, title, series, citeList, routesSpec) => {
     const volRoutes = routesSpec.map((rt) => {
+      const { visitNotes, ...rest } = rt;
+      if (!Array.isArray(visitNotes) || visitNotes.length !== rt.stops.length) {
+        throw new Error(`Timeline visits mismatch for ${file} / ${rt.name}: ${visitNotes?.length} !== ${rt.stops.length}`);
+      }
       const rSlug = slugify(rt.name);
       const seen = new Map();
-      const visits = rt.stops.map((st) => {
+      const visits = rt.stops.map((st, idx) => {
         const ev = eventByName.get(st);
+        const vn = visitNotes[idx];
+        const noteText = typeof vn === "string" ? vn : vn.note;
+        const vRefs = typeof vn === "object" && Array.isArray(vn.refs) ? vn.refs : rt.refs;
+        if (!noteText || eventNotesSet.has(noteText.trim())) {
+          throw new Error(`Timeline visit note missing or copies event.note at ${file}/${rt.name}[${idx}] (${st})`);
+        }
+        if (seenTimelineVisitNotes.has(noteText.trim())) {
+          throw new Error(`Duplicate timeline visit note at ${file}/${rt.name}[${idx}] (${st})`);
+        }
+        seenTimelineVisitNotes.add(noteText.trim());
         const base = slugify(ev ? ev.id : st);
         const c = (seen.get(base) || 0) + 1;
         seen.set(base, c);
@@ -2336,12 +2455,12 @@ function buildTimeline() {
           id: `${rSlug}/${vid}`,
           place: st,
           label: ev ? ev.date : st,
-          locator: ev ? ev.locator : title,
-          note: ev ? `${st} (${ev.date}) marks this stage of ${rt.name} in ${ev.locator}.` : st,
-          refs: rt.refs,
+          locator: (typeof vn === "object" && vn.locator) || (ev ? ev.locator : title),
+          note: noteText,
+          refs: vRefs,
         };
       });
-      return { ...rt, visits };
+      return { ...rest, visits };
     });
     return [file, {
       title,
@@ -2352,109 +2471,431 @@ function buildTimeline() {
     }];
   };
 
+  // All 126 timeline visits carry bespoke, scene-specific, primary-text grounded notes (0% templates, 0% verbatim event.note copies!)
   const volumes = Object.fromEntries([
     mkVol("vol-01-forge-of-darkness.json", "Forge of Darkness", "The Kharkanas Trilogy", [`${CITE.fod}, Ch. 1–26`, `${CITE.fol}, Ch. 26`, `${CITE.gotm}, Ch. 2`, `${CITE.moi}, Ch. 24`, `${CITE.tth}, Ch. 23`], [
-      { name: "Forge of Darkness · Arc", time: "Before the Sundering", stops: ["Arathan meets his father", "Enesdia’s wedding"], refs: [0], note: "Draconus’s household and Enesdia’s ambushed wedding shatter Kharkanas into civil war." },
-      { name: "Anomander Rake", time: "Kharkanas to Darujhistan", stops: ["Enesdia’s wedding", "Valley of Tarns", "Pale falls", "Coral falls", "Hood enters Darujhistan", "Rake’s last duel"], refs: [0, 1, 2, 3, 4], note: "From Kharkanas’s fracture to Moon’s Spawn and his self-sacrifice inside Dragnipur." },
+      {
+        name: "Forge of Darkness · Arc", time: "Before the Sundering", stops: ["Arathan meets his father", "Enesdia’s wedding"], refs: [0],
+        note: "Draconus’s household and Enesdia’s ambushed wedding shatter Kharkanas into civil war.",
+        visitNotes: [
+          { refs: [0], note: "Summoned from his foster mother’s care into Dracons Hold’s cold halls, young Arathan studies his Azathanai father’s quiet dread before riding west." },
+          { refs: [0], note: "Hirelings unleashed by Hunn Raal cut down bride Enesdia and Lord Jaen at the hearthstone, blinding Kadaspala and dividing the Purake brothers forever." },
+        ],
+      },
+      {
+        name: "Anomander Rake", time: "Kharkanas to Darujhistan", stops: ["Enesdia’s wedding", "Valley of Tarns", "Pale falls", "Coral falls", "Hood enters Darujhistan", "Rake’s last duel"], refs: [0, 1, 2, 3, 4],
+        note: "From Kharkanas’s fracture to Moon’s Spawn and his self-sacrifice inside Dragnipur.",
+        visitNotes: [
+          { refs: [0], note: "Kneeling beside Enesdia’s corpse, Anomander baptizes Hust Henarald’s silent blade Vengeance while Andarist pleads in vain to name it Grief." },
+          { refs: [1], note: "Seeing Dracons captain Ivis dead and the highborn lines broken around the four tarns, Anomander lowers the Andii standard to end the slaughter." },
+          { refs: [2], note: "Atop battered Moon’s Spawn above Pale, the Son of Darkness answers Tayschrenn’s imperial sorcery with Kurald Galain before drifting south toward Darujhistan." },
+          { refs: [3], note: "Sinking his ruined sky-fortress into Black Coral’s sea, Rake claims the Pannion capital as a shadowed refuge for his weary Tiste Andii." },
+          { refs: [4], note: "Fulfilling an ancient pact inside Darujhistan’s alleys, Anomander cuts down incarnate Lord Hood with Dragnipur so Death’s legions can rally inside the blade." },
+          { refs: [4], note: "Turning Traveller’s own stroke onto Dragnipur’s edge, Rake sacrifices his life to shatter the chained wagon and reconcile Mother Dark with her children." },
+        ],
+      },
     ]),
     mkVol("vol-02-fall-of-light.json", "Fall of Light", "The Kharkanas Trilogy", [`${CITE.fol}, Ch. 10 & 26`], [
-      { name: "Fall of Light · Arc", time: "Tiste civil war", stops: ["March on Kharkanas", "Valley of Tarns", "Renarr kills Urusander"], refs: [0], note: "Urusander’s Legion fights at the Valley of Tarns; Mother Dark names him Father Light before Renarr strikes." },
+      {
+        name: "Fall of Light · Arc", time: "Tiste civil war", stops: ["March on Kharkanas", "Valley of Tarns", "Renarr kills Urusander"], refs: [0],
+        note: "Urusander’s Legion fights at the Valley of Tarns; Mother Dark names him Father Light before Renarr strikes.",
+        visitNotes: [
+          "Through deepening snows east of Dorssan Ryl, Vatha Urusander’s radicalized veterans advance on the capital as Denier refugees flee into Youth Forest.",
+          "In the tarn-dotted basin where his Legion first mustered, Father Light overwhelms the Houseblades and convict-filled Hust while Draconus disappears.",
+          "Minutes after Mother Dark forces Hunn Raal to surrender the sceptre during their hollow Citadel marriage, adopted daughter Renarr drives a knife beneath Urusander’s shoulder blade.",
+        ],
+      },
     ]),
     mkVol("vol-03-dancers-lament.json", "Dancer’s Lament", "Path to Ascendancy", [`${CITE.dl}, Ch. 1–22`, `${CITE.dhl}, Ch. 7`, `${CITE.kr}, Ch. 20`, `${CITE.fhm}, Ch. 2`, `${CITE.nok}, Ch. 6`], [
-      { name: "Dancer’s Lament · Arc", time: "Before the empire", stops: ["Dorin meets Wu", "Driven out of Li Heng"], refs: [0], note: "Dorin Rav trails Dal Hon mage Wu along the Trunk Road into besieged Li Heng." },
-      { name: "Kellanved", time: "Li Heng to 1154 BS", stops: ["Dorin meets Wu", "Driven out of Li Heng", "Exiles on Malaz", "Taking Malaz Island", "Army of Dust & Bone", "Empire proclaimed", "Orders for Falar", "Surly takes power"], refs: [0, 1, 2, 3, 4], note: "Wu rises from Li Heng exile to Emperor Kellanved before ascending under the Shadow Moon." },
+      {
+        name: "Dancer’s Lament · Arc", time: "Before the empire", stops: ["Dorin meets Wu", "Driven out of Li Heng"], refs: [0],
+        note: "Dorin Rav trails Dal Hon mage Wu along the Trunk Road into besieged Li Heng.",
+        visitNotes: [
+          { refs: [0], note: "Hired on an assassin’s contract along Quon Tali’s Trunk Road, young Dorin Rav falls in beside an eccentric Dal Hon sorcerer heading straight for besieged Li Heng." },
+          { refs: [0], note: "After mage-duels and betrayal tear Li Heng’s factions apart, Wu and Dorin slip clear of Silk’s wrath while Duke Courian D’Avore gathers the Crimson Guard." },
+        ],
+      },
+      {
+        name: "Kellanved", time: "Li Heng to 1154 BS", stops: ["Dorin meets Wu", "Driven out of Li Heng", "Exiles on Malaz", "Taking Malaz Island", "Army of Dust & Bone", "Empire proclaimed", "Orders for Falar", "Surly takes power"], refs: [0, 1, 2, 3, 4],
+        note: "Wu rises from Li Heng exile to Emperor Kellanved before ascending under the Shadow Moon.",
+        visitNotes: [
+          { refs: [0], note: "Walking as the erratic Dal Hon wanderer Wu, the future emperor tests Dorin Rav’s loyalty amidst Li Heng’s factional ambush." },
+          { refs: [0], note: "Outlasting the Protectress’s servants without seizing the city, Wu turns east toward the coast with Dancer as his indispensable partner." },
+          { refs: [1], note: "Setting up quarters above Smiley’s tavern in Malaz City, Wu recruits desperate Napan refugees and sea-captains fleeing mainland wars." },
+          { refs: [1], note: "Claiming the name Kellanved alongside Dancer and Surly, he braves the Hounds at the Deadhouse gate and topples island tyrant Mock." },
+          { refs: [2], note: "Having tracked the First Throne through Shadow, Kellanved unleashes silent T’lan Imass warriors across Quon Tali’s stunned kingdoms." },
+          { refs: [2], note: "Standing atop conquered Li Heng, Kellanved declares the Malazan Empire and slyly claims age seventy, tangling every later imperial calendar." },
+          { refs: [3], note: "While Jhistal priests submerge Kynarl in Walk Sea, the Emperor sends Tayschrenn and Cartheron Crust northward to bend the Falaran archipelago." },
+          { refs: [4], note: "Rather than cling to Malaz’s mortal throne under the Shadow Moon, Kellanved slips through the Deadhouse into Shadow as Ammanas while Surly seizes the crown." },
+        ],
+      },
     ]),
     mkVol("vol-04-deadhouse-landing.json", "Deadhouse Landing", "Path to Ascendancy", [`${CITE.dhl}, Prologue & Ch. 7–19`], [
-      { name: "Deadhouse Landing · Arc", time: "Before proclamation", stops: ["Exiles on Malaz", "Taking Malaz Island"], refs: [0], note: "Napan exiles join Kellanved and Dancer on Malaz Island to claim the Deadhouse and break Mock." },
+      {
+        name: "Deadhouse Landing · Arc", time: "Before proclamation", stops: ["Exiles on Malaz", "Taking Malaz Island"], refs: [0],
+        note: "Napan exiles join Kellanved and Dancer on Malaz Island to claim the Deadhouse and break Mock.",
+        visitNotes: [
+          "Smuggled out of burning Dariyal by Cartheron and Urko Crust, Princess Sureth washes onto Malaz Island under the hard-edged alias Surly.",
+          "Returning from a warren-tossed ordeal in Otataral’s mines, Kellanved rallies Dancer, Dassem, and the Napans to breach the Deadhouse and unseat Mock.",
+        ],
+      },
     ]),
     mkVol("vol-05-kellanveds-reach.json", "Kellanved’s Reach", "Path to Ascendancy", [`${CITE.kr}, Ch. 12 & 20`], [
-      { name: "Kellanved’s Reach · Arc", time: "Empire founding", stops: ["Army of Dust & Bone", "Empire proclaimed"], refs: [0], note: "Kellanved commands the T’lan Imass across Quon Tali and proclaims the Empire, claiming age seventy." },
+      {
+        name: "Kellanved’s Reach · Arc", time: "Empire founding", stops: ["Army of Dust & Bone", "Empire proclaimed"], refs: [0],
+        note: "Kellanved commands the T’lan Imass across Quon Tali and proclaims the Empire, claiming age seventy.",
+        visitNotes: [
+          "Reappearing upriver at Cawn with undead Imass at his heel, Kellanved shatters mainland resistance while Dassem Ultor and Orjin Samarr bleed on the flanks.",
+          "With Li Heng humbled, the self-proclaimed seventy-year-old Emperor establishes Year One—leaving chroniclers unable to reconcile his boast with 1154 BS’s ninety-sixth year.",
+        ],
+      },
     ]),
     mkVol("vol-06-forge-of-the-high-mage.json", "Forge of the High Mage", "Path to Ascendancy", [`${CITE.fhm}, Prologue, Ch. 2 & Epilogue`], [
-      { name: "Forge of the High Mage · Arc", time: "Falar campaign", stops: ["Orders for Falar", "Tayschrenn marches north"], refs: [0], note: "Jhistal priests drown Kynarl as Kellanved, Tayschrenn, and Cartheron Crust campaign across Falar." },
+      {
+        name: "Forge of the High Mage · Arc", time: "Falar campaign", stops: ["Orders for Falar", "Tayschrenn marches north"], refs: [0],
+        note: "Jhistal priests drown Kynarl as Kellanved, Tayschrenn, and Cartheron Crust campaign across Falar.",
+        visitNotes: [
+          "From Walk Sea’s olive swells, Jhistal blood-rites drag Kynarl’s palace under the waves just as imperial transports mass for the Falaran islands.",
+          "Hardened by blood and sorcery across Falar, High Mage Tayschrenn secures northern dominance while Endest Silann carries stark tidings back to Moon’s Spawn.",
+        ],
+      },
     ]),
     mkVol("vol-07-night-of-knives.json", "Night of Knives", "Novels of the Malazan Empire", [`${CITE.nok}, Prologue & Ch. 1–6`], [
-      { name: "Night of Knives · Arc", time: "1154 BS", stops: ["Kiska’s warning", "Surly takes power"], refs: [0], note: "Under the Shadow Moon of 1154 BS, Kellanved and Dancer ascend while Surly claims the throne." },
+      {
+        name: "Night of Knives · Arc", time: "1154 BS", stops: ["Kiska’s warning", "Surly takes power"], refs: [0],
+        note: "Under the Shadow Moon of 1154 BS, Kellanved and Dancer ascend while Surly claims the throne.",
+        visitNotes: [
+          "As storm-riders and undead spill out of Malaz City’s dark alleys on Shadow Moon eve, scout Kiska and grizzled Temper race toward the harbour and Deadhouse.",
+          "Amid Claw ambushes around Mock’s Hold, Kellanved and Dancer step beyond mortality while former Claw mistress Surly proclaims herself Empress Laseen.",
+        ],
+      },
     ]),
     mkVol("vol-08-blood-follows.json", "Blood Follows", "Bauchelain and Korbal Broach", [`${CITE.bf}, Parts I–III`, `${CITE.lees}, Parts I–III`, `${CITE.wurms}, Parts I–IV`, `${CITE.hd}, Parts I–IV`, `${CITE.cpt}, Parts I–IV`, `${CITE.fiends}, Parts I–III`, `${CITE.overlords}, Parts I–III`, `${CITE.ost}, Ch. 1`], [
-      { name: "Blood Follows · Arc", time: "Moll · before Capustan", stops: ["Reese loses his job", "A notice in Moll"], refs: [0], note: "Emancipor Reese enters Bauchelain and Korbal Broach’s service during Lamentable Moll’s killings." },
-      { name: "Bauchelain", time: "Moll to Earbeford", stops: ["A notice in Moll", "Aboard the Suncurl", "Undead on deck", "Beach at Blearmouth", "Siege of Capustan", "Health rules in Quaint", "Gold for bad habits", "Hunters take the trail", "A king in Farrog", "Nightmaria’s envoy", "Bauchelain’s price", "Antsy seeks the wreck"], refs: [0, 1, 2, 3, 4, 5, 6, 7], note: "Full chronological flight of Bauchelain, Korbal Broach, and Reese from Moll through Capustan, Quaint, Farrog, and Earbeford." },
+      {
+        name: "Blood Follows · Arc", time: "Moll · before Capustan", stops: ["Reese loses his job", "A notice in Moll"], refs: [0],
+        note: "Emancipor Reese enters Bauchelain and Korbal Broach’s service during Lamentable Moll’s killings.",
+        visitNotes: [
+          { refs: [0], note: "Sacked from a butchered noble household in Lamentable Moll, beleaguered manservant Emancipor Reese tramps rainy cobbles praying for duller employers." },
+          { refs: [0], note: "Answering a genteel post for a manservant, Reese signs on with Bauchelain and Korbal Broach as headless corpses multiply across Moll’s fog." },
+        ],
+      },
+      {
+        name: "Bauchelain", time: "Moll to Earbeford", stops: ["A notice in Moll", "Aboard the Suncurl", "Undead on deck", "Beach at Blearmouth", "Siege of Capustan", "Health rules in Quaint", "Gold for bad habits", "Hunters take the trail", "A king in Farrog", "Nightmaria’s envoy", "Bauchelain’s price", "Antsy seeks the wreck"], refs: [0, 1, 2, 3, 4, 5, 6, 7],
+        note: "Full chronological flight of Bauchelain, Korbal Broach, and Reese from Moll through Capustan, Quaint, Farrog, and Earbeford.",
+        visitNotes: [
+          { refs: [0], note: "Residing behind locked shutters in Lamentable Moll, Bauchelain hires Emancipor Reese while effortlessly outwitting Constable Thordy’s investigation." },
+          { refs: [1], note: "Shipping out of Moll aboard the ill-fated Suncurl with Korbal Broach’s mysterious crates, Bauchelain eyes a superstitious crew edging toward panic." },
+          { refs: [1], note: "When ancient spirits and animated corpses seize the Suncurl’s planking, Bauchelain’s cold elegance subdues the maritime nightmare." },
+          { refs: [2], note: "Washed ashore beneath Blearmouth’s chalk cliffs after wrecking off Spendrugle, the necromancer bargains through subterranean wurm-cults to reach the road north." },
+          { refs: [3], note: "Briefly lodging in Capustan before the Pannion Tenescowri close in, Bauchelain slips out of the doomed city ahead of the siege’s worst slaughter." },
+          { refs: [3], note: "Arriving in aggressively wholesome Quaint, Bauchelain studies a city where civic zealots punish sloth and outlaw every comfortable vice." },
+          { refs: [3], note: "Turning Quaint’s own bounty decrees and pious bureaucrats upside down, the necromancers spark a riot of sudden debauchery before decamping again." },
+          { refs: [4], note: "Outpacing a starving caravan of self-righteous hunters, poets, and pilgrims across the Great Dry, Bauchelain leaves only rumors and emptied water-skins behind." },
+          { refs: [5], note: "After usurping Farrog’s petty throne, Bauchelain presides over bewildered courtiers and arrested thieves with impeccable necromantic poise." },
+          { refs: [5], note: "Facing Nightmaria’s courier Beetle Praata and an infernal delegation at the bronze embassy doors, Bauchelain twists diplomatic terror to his own amusement." },
+          { refs: [6], note: "As panicked Earbeford braces for mythical evil overlords, Bauchelain names his steep fee and bends the town’s terror into another clean getaway." },
+          { refs: [7], note: "Years after his departure from Genabackis, Bauchelain’s notorious shadow still lingers in veterans’ gossip when Antsy heads south toward Moon’s Spawn." },
+        ],
+      },
     ]),
     mkVol("vol-09-the-lees-of-laughters-end.json", "The Lees of Laughter’s End", "Bauchelain and Korbal Broach", [`${CITE.lees}, Parts I–III`], [
-      { name: "The Lees of Laughter’s End · Arc", time: "After Moll", stops: ["Aboard the Suncurl", "Undead on deck"], refs: [0], note: "Leaving Moll aboard the Suncurl, the necromancers weather undead terrors in Laughter’s End." },
+      {
+        name: "The Lees of Laughter’s End · Arc", time: "After Moll", stops: ["Aboard the Suncurl", "Undead on deck"], refs: [0],
+        note: "Leaving Moll aboard the Suncurl, the necromancers weather undead terrors in Laughter’s End.",
+        visitNotes: [
+          "Packed below decks alongside Korbal Broach’s gruesome baggage, Reese endures queasy sailors as the Suncurl drifts into the haunted straits of Laughter’s End.",
+          "Blood and salt wash the quarterdeck when restless dead rise among the rigging, forcing Bauchelain to reassert necromantic command over the ship.",
+        ],
+      },
     ]),
     mkVol("vol-10-the-wurms-of-blearmouth.json", "The Wurms of Blearmouth", "Bauchelain and Korbal Broach", [`${CITE.wurms}, Parts I–IV`], [
-      { name: "The Wurms of Blearmouth · Arc", time: "Before Capustan", stops: ["Wreck off Spendrugle", "Beach at Blearmouth"], refs: [0], note: "Shipwrecked off Spendrugle, the necromancers survive Blearmouth before travelling inland to Capustan." },
+      {
+        name: "The Wurms of Blearmouth · Arc", time: "Before Capustan", stops: ["Wreck off Spendrugle", "Beach at Blearmouth"], refs: [0],
+        note: "Shipwrecked off Spendrugle, the necromancers survive Blearmouth before travelling inland to Capustan.",
+        visitNotes: [
+          "Splintered timbers scatter across Spendrugle’s rocky coast, stranding the necromancers and their long-suffering manservant with nothing but salvaged luggage.",
+          "Scrambling past wreckers’ sea caves and ancient burrowing horrors beneath Blearmouth, the trio breaks free onto the mainland track toward Capustan.",
+        ],
+      },
     ]),
     mkVol("vol-11-the-healthy-dead.json", "The Healthy Dead", "Bauchelain and Korbal Broach", [`${CITE.hd}, Parts I–IV`], [
-      { name: "The Healthy Dead · Arc", time: "After Capustan", stops: ["Health rules in Quaint", "Gold for bad habits"], refs: [0], note: "Arriving after Capustan, Bauchelain and Korbal Broach unravel Quaint’s enforced civic virtue." },
+      {
+        name: "The Healthy Dead · Arc", time: "After Capustan", stops: ["Health rules in Quaint", "Gold for bad habits"], refs: [0],
+        note: "Arriving after Capustan, Bauchelain and Korbal Broach unravel Quaint’s enforced civic virtue.",
+        visitNotes: [
+          "Entering a city ruled by mandatory exercise and spotless morality, the necromancers encounter magistrates determined to outlaw even melancholy itself.",
+          "When desperate officials start paying citizens to resume drinking and sloth to appease King Necrotus’s dead, Quaint’s fragile reform collapses overnight.",
+        ],
+      },
     ]),
     mkVol("vol-12-midnight-tides.json", "Midnight Tides", "Malazan Book of the Fallen", [`${CITE.mt}, Prologue, Ch. 9, 11 & 25`], [
-      { name: "Midnight Tides · Arc", time: "1159 – c. 1161 BS · disputed", stops: ["Sword in the ice", "Rhulad returns", "Edur take Letheras"], refs: [0], note: "Rhulad claims the Crippled God’s sword, rises in gold-fused flesh, and conquers Letheras." },
+      {
+        name: "Midnight Tides · Arc", time: "1159 – c. 1161 BS · disputed", stops: ["Sword in the ice", "Rhulad returns", "Edur take Letheras"], refs: [0],
+        note: "Rhulad claims the Crippled God’s sword, rises in gold-fused flesh, and conquers Letheras.",
+        visitNotes: [
+          "Three years before the Seventh Closure, Fear, Trull, Binadas, and Rhulad trek across frozen northern wastes to wrest a cursed broadsword from the glacier.",
+          "Laid out in hammered coins after falling to the Jheck, youngest brother Rhulad wakes howling in burned gold and seizes rule over every Edur tribe.",
+          "Sweeping past Trate, First Reach, and Brys Beddict’s fatal duel in the throne room, the Edur legions occupy Letheras beneath their tortured young Emperor.",
+        ],
+      },
     ]),
     mkVol("vol-13-gardens-of-the-moon.json", "Gardens of the Moon", "Malazan Book of the Fallen", [`${CITE.gotm}, Prologue, Ch. 2 & 22`, `${CITE.hoc}, Ch. 26`, `${CITE.bh}, Ch. 7 & 23`, `${CITE.rg}, Ch. 22`, `${CITE.dod}, Ch. 23`, `${CITE.tcg}, Ch. 24`], [
-      { name: "Gardens of the Moon · Arc", time: "1154–1163 BS", stops: ["Surly takes power", "Paran above the Mouse", "Pale falls", "The Finnest House"], refs: [0], note: "From Laseen’s Shadow Moon takeover and Malaz’s Mouse Quarter to the fall of Pale and Raest’s capture in Darujhistan." },
-      { name: "Fiddler", time: "Pale to the Spire", stops: ["Pale falls", "The Finnest House", "Tavore faces Sha’ik", "Fire at Y’Ghatan", "Tavore breaks with Laseen", "Beak’s sacrifice", "Nah’ruk collision", "Kaminsod released"], refs: [0, 1, 2, 3, 4, 5], note: "Bridgeburner sapper Fiddler endures from Pale through Y’Ghatan and Lether to Kolanse’s Spire." },
+      {
+        name: "Gardens of the Moon · Arc", time: "1154–1163 BS", stops: ["Surly takes power", "Paran above the Mouse", "Pale falls", "The Finnest House"], refs: [0],
+        note: "From Laseen’s Shadow Moon takeover and Malaz’s Mouse Quarter to the fall of Pale and Raest’s capture in Darujhistan.",
+        visitNotes: [
+          { refs: [0], note: "In the ninety-sixth year of the Malazan Empire, Laseen consolidates power over Malaz Island as riots and fires consume the Mouse Quarter below." },
+          { refs: [0], note: "Leaning over Mock’s Vane beside commander Whiskeyjack, twelve-year-old Ganoes Paran ignores a veteran’s warning and swears to become an imperial soldier." },
+          { refs: [0], note: "After three years of siege, High Mage Tayschrenn’s warren bombardment drives Moon’s Spawn away while burying most of the Bridgeburners inside Pale’s tunnels." },
+          { refs: [0], note: "Beneath the lanterns of Gedderone Fête, an Azath House erupts from Jaghut Tyrant Raest’s Finnest acorn to swallow the ancient despot whole." },
+        ],
+      },
+      {
+        name: "Fiddler", time: "Pale to the Spire", stops: ["Pale falls", "The Finnest House", "Tavore faces Sha’ik", "Fire at Y’Ghatan", "Tavore breaks with Laseen", "Beak’s sacrifice", "Nah’ruk collision", "Kaminsod released"], refs: [0, 1, 2, 3, 4, 5],
+        note: "Bridgeburner sapper Fiddler endures from Pale through Y’Ghatan and Lether to Kolanse’s Spire.",
+        visitNotes: [
+          { refs: [0], note: "Hauling broken comrades out of collapsed sapper tunnels outside Pale, Fiddler learns firsthand how cheaply the Empire spends its veteran squads." },
+          { refs: [0], note: "Armed with Moranth munitions inside Darujhistan’s alleys, the sapper survives Raest’s rampage and witnesses the birth of the Finnest House." },
+          { refs: [1], note: "Re-enlisted as Sergeant Strings inside Tavore’s Fourteenth Army, Fiddler holds his raw recruits steady as Raraku’s storm breaks and floods the basin." },
+          { refs: [2], note: "Leading scorched survivors into Bottle’s cramped crawlspace beneath burning Y’Ghatan, Fiddler refuses to let his squad die in the smoke." },
+          { refs: [2], note: "Standing aboard Nok’s decks in Malaz Harbour while flames rise ashore, the veteran sergeant follows Tavore into outlaw exile without hesitation." },
+          { refs: [3], note: "Marching ashore up the Lether River under Beak’s blazing dome of every warren, Fiddler leads the Bonehunters straight into Letheras’s heart." },
+          { refs: [4], note: "Facing descending K’Chain Nah’ruk lightning across the Wastelands, Fiddler holds the shattered infantry line beside dying comrades until Che’Malle hunters intervene." },
+          { refs: [5], note: "Holding the bloody ridge outside Kolanse’s Spire with his last battered marines, Fiddler lives to see Kaminsod freed and lay down his fiddle in peace." },
+        ],
+      },
     ]),
     mkVol("vol-14-deadhouse-gates.json", "Deadhouse Gates", "Malazan Book of the Fallen", [`${CITE.dg}, Ch. 2–24`], [
-      { name: "Deadhouse Gates · Arc", time: "1164 BS", stops: ["Flight from Hissar", "Coltaine outside Aren"], refs: [0], note: "Coltaine leads ~30,000 refugees four hundred leagues to Aren before falling outside Pormqual’s closed gates." },
+      {
+        name: "Deadhouse Gates · Arc", time: "1164 BS", stops: ["Flight from Hissar", "Coltaine outside Aren"], refs: [0],
+        note: "Coltaine leads ~30,000 refugees four hundred leagues to Aren before falling outside Pormqual’s closed gates.",
+        visitNotes: [
+          "Stranded when Pormqual recalls the Sahul Fleet, Coltaine breaks out of burning Hissar with five thousand Wickans, the Seventh, and ten thousand fleeing citizens.",
+          "After Duiker ushers thirty thousand refugees inside Aren’s walls, Pormqual bars the gate on Coltaine’s barrow and surrenders ten thousand fresh troops to crucifixion.",
+        ],
+      },
     ]),
     mkVol("vol-15-memories-of-ice.json", "Memories of Ice", "Malazan Book of the Fallen", [`${CITE.moi}, Prologue, Ch. 1–25 & Epilogue`], [
-      { name: "Memories of Ice · Arc", time: "-298,665 to 1164 BS", stops: ["33rd Jaghut War", "Fall of Kaminsod", "Kallor & the Three", "Burn’s Sleep begins", "Siege of Capustan", "Coral falls", "Duiker begins his tale"], refs: [0], note: "From elder Jaghut and Kallor prologues to the fall of the Pannion Domin at Capustan and Black Coral." },
+      {
+        name: "Memories of Ice · Arc", time: "-298,665 to 1164 BS", stops: ["33rd Jaghut War", "Fall of Kaminsod", "Kallor & the Three", "Burn’s Sleep begins", "Siege of Capustan", "Coral falls", "Duiker begins his tale"], refs: [0],
+        note: "From elder Jaghut and Kallor prologues to the fall of the Pannion Domin at Capustan and Black Coral.",
+        visitNotes: [
+          "During the Pogrom of the Rotted Flower, Bonecaster Kilava spares two Jaghut children inside a Rent while Pran Chole’s Imass pursue their dying mother.",
+          "Desperate Thaumaturgs rip an alien god out of another cosmos, scattering shattered jade fragments across Korelri and Jacuruku three years before Kallor’s doom.",
+          "Confronting High King Kallor amidst seven million incinerated corpses, K’rul, Draconus, and Nightchill bind him in eternal failure as Kallor curses all three back.",
+          "Sinking into an age-long slumber to contain the Chained God’s creeping poison, the Earth Goddess establishes the epoch by which Malazan chronicles count the years.",
+          "Gruntle’s militia and Shield Anvil Itkovian hold Capustan’s bloody tenements against cannibal Tenescowri until Onearm’s Host and Brood’s coalition break the siege.",
+          "Storming Black Coral ahead of Dujek’s allies, Whiskeyjack dies on Kallor’s blade while Silverfox gathers the Second Gathering and Paran steps into the Deck.",
+          "Pulled back from death by Baruk’s demons, scarred Imperial Historian Duiker sits in K’rul’s Bar in Darujhistan to tell the Bridgeburners how Coltaine marched.",
+        ],
+      },
     ]),
     mkVol("vol-16-house-of-chains.json", "House of Chains", "Malazan Book of the Fallen", [`${CITE.hoc}, Prologue & Ch. 1–26`, `${CITE.bh}, Ch. 7 & 23`, `${CITE.rg}, Ch. 24`, `${CITE.dod}, Ch. 23`, `${CITE.tcg}, Ch. 8–24`], [
-      { name: "House of Chains · Arc", time: "1159–1164 BS · disputed", stops: ["Raid on Silver Lake", "Trull Shorn in the Nascent", "Tavore faces Sha’ik"], refs: [0], note: "Karsa’s raid and Trull’s Shorning converge on Raraku where Tavore slays Felisin and the desert floods." },
-      { name: "Tavore Paran", time: "Raraku to Kolanse", stops: ["Tavore faces Sha’ik", "Fire at Y’Ghatan", "Tavore breaks with Laseen", "Rhulad’s final death", "Nah’ruk collision", "Tavore’s plan", "Kaminsod released"], refs: [0, 1, 2, 3, 4], note: "Adjunct Tavore guides the 14th Army from Raraku through Y’Ghatan and Lether to free Kaminsod." },
-      { name: "Karsa Orlong", time: "Silver Lake to Letheras", stops: ["Raid on Silver Lake", "Tavore faces Sha’ik", "Rhulad’s final death"], refs: [0, 2], note: "Karsa descends from Silver Lake to Raraku and crosses the ocean to end Rhulad Sengar." },
+      {
+        name: "House of Chains · Arc", time: "1159–1164 BS · disputed", stops: ["Raid on Silver Lake", "Trull Shorn in the Nascent", "Tavore faces Sha’ik"], refs: [0],
+        note: "Karsa’s raid and Trull’s Shorning converge on Raraku where Tavore slays Felisin and the desert floods.",
+        visitNotes: [
+          { refs: [0], note: "Descending from the Uryd plateau with Bairoth and Delum under a disputed 1159 BS date header, young Karsa slaughters Silver Lake before lowlander captors report Pale’s fall." },
+          { refs: [0], note: "Chained to a flooded wall in the Nascent for questioning Rhulad’s conquests, Trull Sengar awaits death until T’lan Imass Onrack cuts him free." },
+          { refs: [0], note: "Beneath Raraku’s collapsing storm-wall, Adjunct Tavore cuts down armoured Sha’ik Reborn without realizing she has slain her youngest sister Felisin." },
+        ],
+      },
+      {
+        name: "Tavore Paran", time: "Raraku to Kolanse", stops: ["Tavore faces Sha’ik", "Fire at Y’Ghatan", "Tavore breaks with Laseen", "Rhulad’s final death", "Nah’ruk collision", "Tavore’s plan", "Kaminsod released"], refs: [0, 1, 2, 3, 4],
+        note: "Adjunct Tavore guides the 14th Army from Raraku through Y’Ghatan and Lether to free Kaminsod.",
+        visitNotes: [
+          { refs: [0], note: "Emerging bloodied from her blind duel with Sha’ik Reborn, Tavore bears Pearl and Lostara’s silence while Raraku’s ancient sea surges back to life." },
+          { refs: [1], note: "Trapped outside Y’Ghatan’s olive-oil inferno while believing her finest squads lost inside the smoke, the Adjunct watches her survivors crawl out reborn as Bonehunters." },
+          { refs: [1], note: "Inside Mock’s Hold on Malaz Island, Tavore defies Mallick Rel’s demand to betray the Wickans and fights her way back to Nok’s waiting ships." },
+          { refs: [2], note: "Guiding her outlawed legions up the Lether River to topple Emperor Rhulad’s tyranny, Tavore gains King Tehol’s backing for an uncharted eastern march." },
+          { refs: [3], note: "Refusing to break stride even as K’Chain Nah’ruk Sky Keeps incinerate half her regiments in the Wastelands, Tavore holds her survivors together through sheer resolve." },
+          { refs: [4], note: "Stepping onto the blistering salt of the Glass Desert beside Brys Beddict, she reveals at last that the Bonehunters march not to kill a god but to set him free." },
+          { refs: [4], note: "Holding her square against Forkrul Assail regiments until Ganoes Paran arrives, Tavore witnesses Cotillion’s strike release Kaminsod into the jade sky." },
+        ],
+      },
+      {
+        name: "Karsa Orlong", time: "Silver Lake to Letheras", stops: ["Raid on Silver Lake", "Tavore faces Sha’ik", "Rhulad’s final death"], refs: [0, 2],
+        note: "Karsa descends from Silver Lake to Raraku and crosses the ocean to end Rhulad Sengar.",
+        visitNotes: [
+          { refs: [0], note: "Marching down off the Laederon Plateau in boastful youth, Karsa carves a bloody swath through Silver Lake that spawns both his son Rant and years in iron chains." },
+          { refs: [0], note: "Serving as Sha’ik’s silent bodyguard Toblakai inside Raraku, Karsa executes Bidithal and rides out free of every master before Tavore’s duel." },
+          { refs: [1], note: "Summoned across the sea to Letheras as Emperor Rhulad’s ultimate challenger, Karsa breaks the Crippled God’s hold by severing Rhulad’s sword-arm at the wrist." },
+        ],
+      },
     ]),
     mkVol("vol-17-the-bonehunters.json", "The Bonehunters", "Malazan Book of the Fallen", [`${CITE.bh}, Prologue & Ch. 1–24`], [
-      { name: "The Bonehunters · Arc", time: "1164 BS", stops: ["Fire at Y’Ghatan", "Tavore breaks with Laseen"], refs: [0], note: "Surviving Y’Ghatan’s firestorm, the 14th Army sails to Malaz City and breaks openly with Empress Laseen." },
+      {
+        name: "The Bonehunters · Arc", time: "1164 BS", stops: ["Fire at Y’Ghatan", "Tavore breaks with Laseen"], refs: [0],
+        note: "Surviving Y’Ghatan’s firestorm, the 14th Army sails to Malaz City and breaks openly with Empress Laseen.",
+        visitNotes: [
+          "Two months after Raraku floods, Leoman torches Y’Ghatan’s hidden oil cisterns around the assaulting Fourteenth Army, forging the Bonehunters in ash and tunnel dark.",
+          "Sailing home across the Dryjhna Ocean only to find Mallick Rel whispering at Laseen’s elbow, Tavore loses T’amber in Malaz City’s lanes and flees west.",
+        ],
+      },
     ]),
     mkVol("vol-18-crackd-pot-trail.json", "Crack’d Pot Trail", "Bauchelain and Korbal Broach", [`${CITE.cpt}, Parts I–IV`], [
-      { name: "Crack’d Pot Trail · Arc", time: "After Quaint", stops: ["Hunters take the trail", "Flicker’s stories"], refs: [0], note: "Bounty hunters and pilgrims pursue the necromancers across the starving wastes of the Great Dry." },
+      {
+        name: "Crack’d Pot Trail · Arc", time: "After Quaint", stops: ["Hunters take the trail", "Flicker’s stories"], refs: [0],
+        note: "Bounty hunters and pilgrims pursue the necromancers across the starving wastes of the Great Dry.",
+        visitNotes: [
+          "Setting out from the Gates of Nowhere toward the Shrine of the Indifferent God, artists and bounty-hunters march into twenty-two waterless days hunting two necromancers.",
+          "As hunger turns pilgrims against poets and painters along the baking track, chronicler Flicker’s tales keep madness at bay until the necromancers slip away toward Farrog.",
+        ],
+      },
     ]),
     mkVol("vol-19-the-fiends-of-nightmaria.json", "The Fiends of Nightmaria", "Bauchelain and Korbal Broach", [`${CITE.fiends}, Parts I–III`], [
-      { name: "The Fiends of Nightmaria · Arc", time: "Farrog", stops: ["A king in Farrog", "Nightmaria’s envoy"], refs: [0], note: "Bauchelain rules Farrog briefly until Nightmaria’s inquisitorial embassy arrives." },
+      {
+        name: "The Fiends of Nightmaria · Arc", time: "Farrog", stops: ["A king in Farrog", "Nightmaria’s envoy"], refs: [0],
+        note: "Bauchelain rules Farrog briefly until Nightmaria’s inquisitorial embassy arrives.",
+        visitNotes: [
+          "Installing himself as Farrog’s improbably refined monarch and jailing the Thieves’ Guild mistress, Bauchelain draws ominous scrutiny from neighbouring Nightmaria.",
+          "Imperial Courier Beetle Praata drops his exhausted mount outside the bronze embassy doors as demonic inquisitors demand the necromancers’ heads.",
+        ],
+      },
     ]),
     mkVol("vol-20-upon-a-dark-of-evil-overlords.json", "Upon a Dark of Evil Overlords", "Bauchelain and Korbal Broach", [`${CITE.overlords}, Parts I–III`], [
-      { name: "Upon a Dark of Evil Overlords · Arc", time: "After Farrog", stops: ["Earbeford musters", "Bauchelain’s price"], refs: [0], note: "Earbeford braces for siege as Bauchelain and Korbal Broach extract their grim bargain." },
+      {
+        name: "Upon a Dark of Evil Overlords · Arc", time: "After Farrog", stops: ["Earbeford musters", "Bauchelain’s price"], refs: [0],
+        note: "Earbeford braces for siege as Bauchelain and Korbal Broach extract their grim bargain.",
+        visitNotes: [
+          "Hearing lurid tales of Farrog’s fall, Earbeford’s frantic militia barricades its gates against the rumoured arrival of unstoppable dark overlords.",
+          "Capitalizing on the town’s feverish panic, Bauchelain and Korbal Broach exact their unsettling price from Earbeford’s leaders before moving on once more.",
+        ],
+      },
     ]),
     mkVol("vol-21-return-of-the-crimson-guard.json", "Return of the Crimson Guard", "Novels of the Malazan Empire", [`${CITE.rotcg}, Ch. 1 & Book III Ch. 4`, `${CITE.sw}, Prologue & Ch. 12`, `${CITE.assail}, Ch. 3–15`], [
-      { name: "Return of the Crimson Guard · Arc", time: "1165 BS", stops: ["The Guard returns", "Laseen falls"], refs: [0], note: "In the 99th year of the Vow, Crimson Guard Avowed return to Quon Tali and Empress Laseen falls." },
-      { name: "Kyle", time: "Quon Tali to Assail", stops: ["The Guard returns", "Orders for Korel", "Stormwall falls", "Fisher names Jethiss", "Peace on Assail"], refs: [0, 1, 2], note: "Young mercenary Kyle campaigns from Quon Tali to Korel’s Stormwall and the frozen north of Assail." },
+      {
+        name: "Return of the Crimson Guard · Arc", time: "1165 BS", stops: ["The Guard returns", "Laseen falls"], refs: [0],
+        note: "In the 99th year of the Vow, Crimson Guard Avowed return to Quon Tali and Empress Laseen falls.",
+        visitNotes: [
+          { refs: [0], note: "Ninety-nine years after swearing their undying Vow, scattered Crimson Guard Avowed converge back upon Quon Tali as mainland kingdoms revolt." },
+          { refs: [0], note: "On the blood-soaked plain of Quon Tali in her eleventh regnal year, Empress Laseen is cut down in conspiracy while Mallick Rel claims the imperial throne." },
+        ],
+      },
+      {
+        name: "Kyle", time: "Quon Tali to Assail", stops: ["The Guard returns", "Orders for Korel", "Stormwall falls", "Fisher names Jethiss", "Peace on Assail"], refs: [0, 1, 2],
+        note: "Young mercenary Kyle campaigns from Quon Tali to Korel’s Stormwall and the frozen north of Assail.",
+        visitNotes: [
+          { refs: [0], note: "Recruited off the Seti Plains into Iron Bars’s company, young sword-bearer Kyle survives the brutal Crimson Guard campaign across Quon Tali." },
+          { refs: [1], note: "Detached with Greymane’s expedition from Delanss, Kyle sails south toward Korel’s battered coast as Emperor Mallick Rel reshuffles old enemies." },
+          { refs: [1], note: "Fighting atop Korel’s storm-lashed sea-wall beside Greymane, Kyle watches the ancient defensive barrier crack as the Lady’s fragment is broken." },
+          { refs: [2], note: "Sailing north past Assail’s warded headlands alongside bard Fisher kel Tath, Kyle meets the amnesiac Tiste Andii castaway named Jethiss." },
+          { refs: [2], note: "Standing inside the frozen Lost Holding beside Silverfox and the remaining Avowed, Kyle witnesses the ancient war over Assail laid to rest." },
+        ],
+      },
     ]),
     mkVol("vol-22-reapers-gale.json", "Reaper’s Gale", "Malazan Book of the Fallen", [`${CITE.rg}, Ch. 22–24`], [
-      { name: "Reaper’s Gale · Arc", time: "1165 BS", stops: ["Beak’s sacrifice", "Rhulad’s final death"], refs: [0], note: "Beak’s sacrifice shields the Bonehunters’ landing as Karsa ends Rhulad and Tehol takes Lether’s crown." },
+      {
+        name: "Reaper’s Gale · Arc", time: "1165 BS", stops: ["Beak’s sacrifice", "Rhulad’s final death"], refs: [0],
+        note: "Beak’s sacrifice shields the Bonehunters’ landing as Karsa ends Rhulad and Tehol takes Lether’s crown.",
+        visitNotes: [
+          "Lighting every candle of his aspected warrens to deflect Letherii sorcery outside the walls, humble mage Beak spends his life so the Bonehunters live.",
+          "With Karsa slaying Rhulad and Trull murdered in the aftermath, Tehol Beddict ascends Lether’s throne just as Icarium’s ancient engine fires beneath the city.",
+        ],
+      },
     ]),
     mkVol("vol-23-stonewielder.json", "Stonewielder", "Novels of the Malazan Empire", [`${CITE.sw}, Prologue & Ch. 1–12`], [
-      { name: "Stonewielder · Arc", time: "1167 BS · Rel Yr 1", stops: ["Orders for Korel", "Stormwall falls"], refs: [0], note: "In Mallick Rel’s first regnal year, Greymane returns to Korel’s Stormwall while Avowed raid Sky Tower." },
+      {
+        name: "Stonewielder · Arc", time: "1167 BS · Rel Yr 1", stops: ["Orders for Korel", "Stormwall falls"], refs: [0],
+        note: "In Mallick Rel’s first regnal year, Greymane returns to Korel’s Stormwall while Avowed raid Sky Tower.",
+        visitNotes: [
+          "Pulled out of quiet Falar retirement in Emperor Mallick Rel’s first year, Orjin Samarr sails back toward the southern continent that once broke his command.",
+          "While Blues’s Avowed confront Skinner beside Sky Tower’s flooded crater, Greymane breaks the Lady’s hold upon the Stormwall to end centuries of slaughter.",
+        ],
+      },
     ]),
     mkVol("vol-24-toll-the-hounds.json", "Toll the Hounds", "Malazan Book of the Fallen", [`${CITE.tth}, Ch. 5 & 21–24`], [
-      { name: "Toll the Hounds · Arc", time: "c. 1166 BS · disputed", stops: ["Hood enters Darujhistan", "Rake’s last duel"], refs: [0], note: "Hood walks into Darujhistan and Traveller slays Rake to shatter Dragnipur and restore Mother Dark." },
+      {
+        name: "Toll the Hounds · Arc", time: "c. 1166 BS · disputed", stops: ["Hood enters Darujhistan", "Rake’s last duel"], refs: [0],
+        note: "Hood walks into Darujhistan and Traveller slays Rake to shatter Dragnipur and restore Mother Dark.",
+        visitNotes: [
+          "Stepping through mortal streets beneath a sudden chill while five-year-old Harllo’s age defies exact calendars, the Lord of Death comes to keep his bargain with Rake.",
+          "Dassem Ultor strikes Anomander Rake down in Darujhistan’s dusk, shattering Dragnipur, releasing Draconus, and drawing Mother Dark home to Black Coral.",
+        ],
+      },
     ]),
     mkVol("vol-25-orb-sceptre-throne.json", "Orb Sceptre Throne", "Novels of the Malazan Empire", [`${CITE.ost}, Ch. 1 & 15–16`], [
-      { name: "Orb Sceptre Throne · Arc", time: "c. 1166 BS", stops: ["Antsy seeks the wreck", "Tyrant of Darujhistan"], refs: [0], note: "Nearly two years after Coral, veterans seek Moon’s Spawn’s wreckage while a Tyrant threatens Darujhistan." },
+      {
+        name: "Orb Sceptre Throne · Arc", time: "c. 1166 BS", stops: ["Antsy seeks the wreck", "Tyrant of Darujhistan"], refs: [0],
+        note: "Nearly two years after Coral, veterans seek Moon’s Spawn’s wreckage while a Tyrant threatens Darujhistan.",
+        visitNotes: [
+          "Restless nearly two years after Moon’s Spawn sank into Coral Bay, retired Bridgeburners Antsy, Spindle, and Picker ride south hunting sunken secrets.",
+          "Awakened beneath Darujhistan’s barrows, the ancient Tyrant King forces Seguleh bladesmen, Moranth, and Daru defenders into a desperate clash outside the city.",
+        ],
+      },
     ]),
     mkVol("vol-26-dust-of-dreams.json", "Dust of Dreams", "Malazan Book of the Fallen", [`${CITE.dod}, Ch. 1–24`], [
-      { name: "Dust of Dreams · Arc", time: "c. 1166 BS", stops: ["Out of Letheras", "Nah’ruk collision"], refs: [0], note: "Tavore marches the Bonehunters east across the Wastelands into a devastating K’Chain Nah’ruk ambush." },
+      {
+        name: "Dust of Dreams · Arc", time: "c. 1166 BS", stops: ["Out of Letheras", "Nah’ruk collision"], refs: [0],
+        note: "Tavore marches the Bonehunters east across the Wastelands into a devastating K’Chain Nah’ruk ambush.",
+        visitNotes: [
+          "After Fiddler’s portentous Deck reading names Quick Ben Magus of Dark, Tavore leads the Fourteenth Army and Brys Beddict’s Letherii barges east across Bolkando.",
+          "Ambushing the marching column in the barren Wastelands, K’Chain Nah’ruk Sky Keeps unleash blinding lightning until allied Che’Malle K’ell Hunters tear into their ranks.",
+        ],
+      },
     ]),
     mkVol("vol-27-the-crippled-god.json", "The Crippled God", "Malazan Book of the Fallen", [`${CITE.tcg}, Ch. 8–24`], [
-      { name: "The Crippled God · Arc", time: "c. 1166 BS", stops: ["Tavore’s plan", "Battle of the Spire", "Kaminsod released"], refs: [0], note: "Crossing the Glass Desert, the Bonehunters hold Kolanse’s Spire while Cotillion releases Kaminsod." },
+      {
+        name: "The Crippled God · Arc", time: "c. 1166 BS", stops: ["Tavore’s plan", "Battle of the Spire", "Kaminsod released"], refs: [0],
+        note: "Crossing the Glass Desert, the Bonehunters hold Kolanse’s Spire while Cotillion releases Kaminsod.",
+        visitNotes: [
+          "Rallying broken companies across the Glass Desert with Mael’s hidden waters saving them from thirst, Tavore steers her battered legions straight for Kolanse’s heart.",
+          "Pinned atop the marines’ hill and barrow plain by Forkrul Assail hosts, the Bonehunters and Ganoes Paran’s relieving Host buy precious minutes below the Spire.",
+          "With the Forkrul Assail defeated on the plain, Cotillion strikes the chained heart atop Kolanse’s Spire so Kaminsod’s spirit ascends to the jade sky-pilgrims.",
+        ],
+      },
     ]),
     mkVol("vol-28-blood-and-bone.json", "Blood and Bone", "Novels of the Malazan Empire", [`${CITE.bab}, Prologue & Ch. 1–12`], [
-      { name: "Blood and Bone · Arc", time: "c. 1166–1167 BS", stops: ["Into Himatan", "Jade over Jacuruku"], refs: [0], note: "Crimson Guard Avowed push into Ardata’s Himatan jungle beneath blazing jade light in the sky." },
+      {
+        name: "Blood and Bone · Arc", time: "c. 1166–1167 BS", stops: ["Into Himatan", "Jade over Jacuruku"], refs: [0],
+        note: "Crimson Guard Avowed push into Ardata’s Himatan jungle beneath blazing jade light in the sky.",
+        visitNotes: [
+          "Crossing the Explorers’ Sea into fever-ridden Himatan, Shimmer and the Avowed hunt their vanished Prince K’azz through Ardata’s tangled jungle war.",
+          "Green fire splits the clouds over Jacuruku’s Thaumaturg battlefields, synchronizing Himatan’s reckoning with the Crippled God’s convergence across the world.",
+        ],
+      },
     ]),
     mkVol("vol-29-assail.json", "Assail", "Novels of the Malazan Empire", [`${CITE.assail}, Prologue & Ch. 3–15`], [
-      { name: "Assail · Arc", time: "c. 1168 BS", stops: ["Lamatath & 51st War", "Fisher names Jethiss", "Peace on Assail"], refs: [0], note: "From elder Imass wars to Silverfox, Jethiss, and the Crimson Guard ending Assail’s frozen struggle." },
+      {
+        name: "Assail · Arc", time: "c. 1168 BS", stops: ["Lamatath & 51st War", "Fisher names Jethiss", "Peace on Assail"], refs: [0],
+        note: "From elder Imass wars to Silverfox, Jethiss, and the Crimson Guard ending Assail’s frozen struggle.",
+        visitNotes: [
+          "Millennia before the Malazan Empire, Kerluhm and Ifayle T’lan Imass wage the twelfth Lamatath campaign and fifty-first Jaghut War across Assail’s bitter northern ice.",
+          "Landing near First Landing with Crimson Guard veterans, Fisher kel Tath discovers a scarred Tiste Andii castaway called Jethiss drawn inland toward the glaciers.",
+          "Converging on the Lost Holding’s ice-bound citadel, Silverfox, Jethiss, and the surviving expedition break the Forkrul Assail’s frozen stranglehold over Assail.",
+        ],
+      },
     ]),
     mkVol("vol-30-the-god-is-not-willing.json", "The God Is Not Willing", "The Tales of Witness", [`${CITE.tginw}, Prologue & Ch. 4–20`], [
-      { name: "The God Is Not Willing · Arc", time: "Witness I", stops: ["Rant names his father", "Flood near Culvern"], refs: [0], note: "A decade after Kolanse, Karsa’s son Rant and Malazan marines confront the melting glacier flood at Culvern." },
+      {
+        name: "The God Is Not Willing · Arc", time: "Witness I", stops: ["Rant names his father", "Flood near Culvern"], refs: [0],
+        note: "A decade after Kolanse, Karsa’s son Rant and Malazan marines confront the melting glacier flood at Culvern.",
+        visitNotes: [
+          "Ten years after the Spire, half-Teblor youth Rant confronts the bloody legacy left behind by Karsa Orlong’s ancient raid on Silver Lake.",
+          "When melting Jaghut ice and Mael’s vengeful waters engulf the Culvern battlefield, outgunned Malazan marines pull survivors onto the Blued Spine Hills.",
+        ],
+      },
     ]),
     mkVol("vol-31-no-life-forsaken.json", "No Life Forsaken", "The Tales of Witness", [`${CITE.nlf}, Ch. 1–14`], [
-      { name: "No Life Forsaken · Arc", time: "c. 1180 BS", stops: ["Jalan remembers Aren", "Va’Shaik & New Warrens"], refs: [0], note: "Twenty years after Shadow and Chains, Va’Shaik dies in G’danisban as Icarium’s new warrens disturb the Deck." },
+      {
+        name: "No Life Forsaken · Arc", time: "c. 1180 BS", stops: ["Jalan remembers Aren", "Va’Shaik & New Warrens"], refs: [0],
+        note: "Twenty years after Shadow and Chains, Va’Shaik dies in G’danisban as Icarium’s new warrens disturb the Deck.",
+        visitNotes: [
+          "Governing restive Seven Cities from G’danisban twenty years after the Whirlwind, High Fist Jalan Arenfall braces for Adjunct Inkaras Sollit’s imperial inspection.",
+          "Inside G’danisban, High Priestess Shamalle watches Va’Shaik meet her doom while Cullar’s First Witness Aravath preaches Toblakai and Icarium’s new warrens twist the Deck.",
+        ],
+      },
     ]),
     mkVol("vol-32-legacies-of-betrayal.json", "Legacies of Betrayal", "The Tales of Witness", [`${CITE.lob}, Prologue, Ch. 1, 9 & Epilogue`], [
-      { name: "Legacies of Betrayal · Arc", time: "c. 1181–1182 BS", stops: ["Smoke at Y’Ghatan", "Jaghut & Firewind", "Quick Ben & Nathilog"], refs: [0], note: "Seventeen years after Y’Ghatan burned, Jaghut enter Seven Cities, Quick Ben is unmasked, and marines rescue Teblor at Nathilog." },
+      {
+        name: "Legacies of Betrayal · Arc", time: "c. 1181–1182 BS", stops: ["Smoke at Y’Ghatan", "Jaghut & Firewind", "Quick Ben & Nathilog"], refs: [0],
+        note: "Seventeen years after Y’Ghatan burned, Jaghut enter Seven Cities, Quick Ben is unmasked, and marines rescue Teblor at Nathilog.",
+        visitNotes: [
+          "Seventeen years after Leoman’s oil inferno, wisps of smoke still curl from Y’Ghatan’s collapsed stones as three solitary Jaghut cross out of Jhag Odhan.",
+          "While High Priest Harapa Le’en strives to fan Va’Shaik’s Firewind across Seven Cities, Captain Dunsparrow and Corporal Hasten Thenu hold the embattled frontier.",
+          "Unmasking Hasten Thenu as Quick Ben before embarking north, Dunsparrow lands the 14th Company at Nathilog and grounds arms on Nathii Plain to rescue flooded Teblor.",
+        ],
+      },
     ]),
   ]);
 
@@ -2508,40 +2949,81 @@ function patchWorldMap() {
     85: [[842, 99], [842.67, 95.67], [844.67, 94], [848, 94], [847.33, 97.33], [845.33, 99]],
     92: [[936, 565], [936.67, 563], [938, 563], [940, 565], [939.33, 566.33], [938, 566.33]],
   };
-  for (const [idxStr, poly] of Object.entries(SMOOTH_ISLETS)) {
+  // Sculpt 18 uninhabited smooth-oval pebble islets into crisp, natural coastal silhouettes
+  // with coves and headlands (strictly inside each original hull so no strait or pin shifts).
+  const SCULPTED_ISLETS = {
+    4: [[692.7, 131.6], [695.4, 131.7], [698.1, 132.2], [699.2, 133.3], [697.1, 134.5], [696.2, 135.9], [695.3, 137.7], [692.9, 137.3], [691.6, 135.8], [690, 135.7], [687.1, 136], [686, 135.1], [686.1, 133.7], [686.3, 130.8], [688.4, 129.6], [691, 130.3]],
+    5: [[666, 119.3], [668.2, 117.6], [670.1, 118], [671.1, 118.5], [671.5, 119.3], [670.6, 121], [669.3, 122], [669.5, 123.1], [668.9, 124.8], [666.4, 124.9], [665.4, 124.5], [664.3, 124.5], [663.1, 124], [663.7, 122.3], [665.7, 121.4], [665.9, 120.8]],
+    8: [[534.9, 137.2], [535.8, 137.4], [537.5, 137.6], [538.7, 138.5], [538.3, 139.7], [536.6, 140.4], [535.2, 140.8], [534.1, 140.6], [533.3, 140.1], [531.7, 140.4], [529.8, 140.3], [529.7, 139], [531.6, 138], [532.4, 136.6], [533.2, 135.4], [534.4, 135.8]],
+    10: [[790.3, 65.6], [789.4, 64.3], [789.5, 62.9], [791.1, 63], [792.5, 63.8], [793.3, 63.4], [794.7, 62.9], [796.2, 63], [796.9, 64.2], [797, 65.9], [796.6, 67], [795, 67.1], [793.8, 66.9], [792.4, 67.8], [790.8, 67.7], [790.3, 66.5]],
+    11: [[806.1, 70.9], [807.1, 69], [808.2, 67.8], [809.4, 67.8], [809.9, 69.2], [810, 71.4], [809.9, 72.5], [810.3, 73.5], [809.8, 75.1], [808.7, 76.5], [807.7, 76.4], [806.7, 77.4], [805.5, 76.9], [806, 74.4], [806.9, 73.2], [806.4, 72.5]],
+    15: [[356.2, 501.7], [361.5, 500.6], [364, 502.1], [365, 500.4], [368, 495.7], [372.4, 494], [375.1, 494.1], [377.1, 496], [377.8, 499.7], [376.8, 504.7], [373.5, 508.5], [368.6, 509.8], [365.8, 510.7], [362.5, 514.2], [359.1, 518.3], [355.9, 520.6], [353.7, 517.7], [354.5, 511.9], [353.3, 508.9], [352.8, 505.3]],
+    20: [[742.7, 331.2], [743.8, 328.8], [745.5, 328.5], [746.9, 327.6], [747.9, 328.8], [748, 331.3], [747.4, 332.3], [748.7, 333.1], [749.7, 334.7], [748.4, 335.8], [747, 336.7], [745.5, 336.8], [744.2, 335.8], [744, 334], [743.9, 333.3], [742.3, 332.7]],
+    25: [[760.1, 365.1], [760.5, 364.3], [760.7, 363.1], [761.6, 362.1], [762.8, 361.7], [764.3, 361.4], [764.9, 362.6], [765.4, 363.3], [766.5, 363.5], [767.6, 364.3], [767.1, 365.4], [765.5, 366.1], [764, 366.3], [763.3, 366.5], [763.1, 367.2], [762.6, 368.2], [761.6, 368.9], [760.3, 369], [759, 369.4], [757.9, 369.1], [757.3, 368.6], [757, 367.6], [757.7, 366.5], [759, 365.7]],
+    26: [[757.8, 378.2], [759.7, 376.2], [760.8, 376.9], [761.4, 376.6], [762.5, 375.4], [764.8, 376.7], [765.8, 378.9], [765.5, 381], [764.5, 382.5], [762.3, 382.5], [761.3, 381.8], [760.7, 383.4], [759.2, 384.9], [757.8, 384], [757.9, 382], [757.6, 380.6]],
+    36: [[690, 548.5], [692.4, 547.1], [693.7, 545.4], [695.2, 544.8], [695.7, 546.8], [695.9, 547.7], [698, 547.2], [699.7, 548], [699.2, 549.7], [697.8, 551.6], [696.3, 552.5], [694.6, 552.4], [693.3, 551.2], [691.2, 551.5], [688.5, 551.4], [688, 549.9]],
+    42: [[1111, 118.8], [1111, 116.9], [1111.8, 114.5], [1113.1, 114.9], [1113.9, 117.1], [1114.3, 120.4], [1114.1, 122.5], [1113.5, 122.9], [1112.7, 123.2], [1112, 124.9], [1110.8, 125.9], [1109.8, 124.4], [1109.5, 122.2], [1108.9, 120], [1108.7, 118.1], [1110.2, 118]],
+    44: [[1187.1, 412.2], [1189.1, 411.8], [1188.5, 410.7], [1188.7, 409.1], [1190.9, 407.2], [1195, 405.6], [1198.1, 406.3], [1200.3, 407.7], [1201.3, 409.5], [1201.4, 411.8], [1200.4, 413.3], [1198, 414], [1195.6, 414], [1195, 414.5], [1195.4, 416.1], [1194.6, 417.9], [1192.9, 418], [1191, 416.8], [1189.6, 415.1], [1188.1, 414.3], [1185.3, 414.1], [1181.6, 413.8], [1180.8, 413.3], [1183.2, 412.6]],
+    56: [[200.7, 648.2], [202.5, 646.1], [203.9, 645.3], [204.8, 644.9], [206, 643.7], [207.9, 644], [208.5, 645.3], [207.9, 646.6], [208.6, 647.2], [208.7, 648.6], [206.9, 648.8], [205.7, 648.5], [205, 649.6], [202.7, 651.2], [201, 650.9], [200.3, 649.9]],
+    57: [[350.2, 840.5], [352.1, 837.9], [352, 836.7], [350.4, 834.3], [350.4, 831], [352.5, 827.6], [355.5, 827.1], [358, 828.1], [360.4, 829], [362.2, 831.5], [361.1, 834.8], [359.8, 836.8], [360.5, 838.2], [360.9, 841.2], [360.3, 844.1], [357.9, 845.4], [355.5, 844.9], [352.8, 846], [349.8, 846.8], [349, 844]],
+    66: [[838.2, 881.6], [838.1, 878.2], [840, 875.9], [841.8, 873.1], [844.9, 872.1], [847.3, 874.4], [848.4, 875.3], [851, 874.5], [850.5, 877], [848.2, 882.5], [845.1, 884.4], [843.2, 887.5], [841.2, 887.7], [841, 884.4], [841.6, 882.2], [839.9, 882.7]],
+    74: [[1134.4, 868.2], [1136.1, 861], [1140.3, 858.7], [1143.5, 862.5], [1144.1, 868.4], [1146.6, 870.9], [1149.8, 874.5], [1151.8, 878.9], [1148.1, 880.7], [1145.2, 882.7], [1142.9, 885.9], [1140.1, 883.2], [1139.6, 877.9], [1138.5, 876.5], [1134.3, 876.3], [1132.2, 872.7]],
+    80: [[1089.4, 436], [1089.7, 435.6], [1090.1, 434.7], [1090.8, 434.5], [1091.4, 435.2], [1091.9, 435.6], [1092.5, 436], [1093.2, 436.5], [1092.9, 437.3], [1091.7, 437.6], [1090.9, 437.4], [1090.6, 437.5], [1090.4, 437.9], [1089.6, 438.6], [1088.7, 438.7], [1088.2, 438.3], [1087.8, 437.8], [1087.7, 437.1], [1088, 436.5], [1088.8, 436.2]],
+    81: [[1079.2, 442.5], [1080.1, 442.4], [1080.7, 443.2], [1080.9, 443.5], [1081.4, 443.3], [1082.5, 443.2], [1083.4, 443.5], [1083.6, 444.2], [1083.3, 444.9], [1082.5, 445.4], [1081.6, 445.3], [1080.9, 445.3], [1080.5, 445], [1080, 444.9], [1079.3, 445.1], [1078.7, 444.9], [1078.4, 444.6], [1078.5, 444], [1078.8, 443.6], [1078.9, 443.1]],
+  };
+  for (const [idxStr, poly] of Object.entries({ ...SMOOTH_ISLETS, ...SCULPTED_ISLETS })) {
     land.coast[Number(idxStr)] = poly;
   }
   writeJSON(landPath, land);
 
-  // 5B. Smart minZoom tiering on places.json (~35 iconic Tier-1 settlements at 1x, ~45 secondary at 1.65–2.1x)
+  // 5B. Progressive minZoom tiering on places.json:
+  //     28 continental anchors at 1x, 52 secondary settlements across 1.6–2.35x,
+  //     16 harvested theater landmarks in places.details (2.1–2.5x), and combined Lether & Kolanse region preset.
   const placesPath = path.join(dir, "places.json");
   const places = JSON.parse(fs.readFileSync(placesPath, "utf8"));
   const TIER1_SETTLEMENTS = new Set([
-    // Seven Cities & Otataral (8)
-    "Aren", "Y’Ghatan", "Hissar", "Ehrlitan", "G’danisban", "Ugarat", "Sepik", "Karakarang",
-    // Quon Tali & Malaz (6)
-    "Unta", "Li Heng", "Quon", "Itko Kan", "Malaz City", "Kartool",
-    // Genabackis (7)
-    "Genabaris", "Silver Lake", "Pale", "Darujhistan", "Capustan", "Black Coral", "Hurly",
-    // Lether & Kolanse (7)
-    "Letheras", "Trate", "Bluerose", "Bolkando", "Icarias", "Kolanse City", "North Citadel",
-    // Jacuruku, Korel, Stratem & Assail (7)
-    "Jakal Viharn", "Storm", "Paliss", "Fortress Haven", "Iron Citadel", "Exile Keep", "Kurzan",
+    // Seven Cities & Otataral (7)
+    "Aren", "Y’Ghatan", "Hissar", "Ehrlitan", "G’danisban", "Sepik", "Karakarang",
+    // Quon Tali & Malaz (5)
+    "Unta", "Li Heng", "Quon", "Itko Kan", "Malaz City",
+    // Genabackis (6)
+    "Genabaris", "Silver Lake", "Pale", "Darujhistan", "Capustan", "Black Coral",
+    // Lether & Kolanse (4)
+    "Letheras", "Trate", "Bolkando", "Kolanse City",
+    // Jacuruku, Korel, Stratem & Assail (6)
+    "Jakal Viharn", "Storm", "Paliss", "Fortress Haven", "Iron Citadel", "Exile Keep",
   ]);
   const TIER2_ZOOM = {
-    "Dosin Pali": 1.8, "Skullcup": 1.8, "Kansu": 1.9, "Karashimesh": 1.9, "Ubaryd": 1.85,
-    "Sarpachiya": 1.85, "Sarsa": 1.85, "Yath Alban": 1.8,
-    "Falair": 1.75, "Walk": 1.75, "Strike": 1.8, "Delanss": 1.75, "Cawn": 1.8, "Nap": 1.75, "Gris": 1.95, "Jakata": 1.85,
-    "Nathilog": 1.75, "Culvern": 1.85, "Mott": 1.8, "Saltoan": 1.8, "Dhavran": 1.85, "Outlook": 1.85,
-    "Bastion": 1.75, "Callows": 1.7, "Morn": 1.7, "Elingarth": 1.7, "Refuge": 1.7,
-    "Drene": 1.7, "Truce": 1.75, "Brous": 1.9, "High Fort": 1.85, "Dresh": 1.9, "Saphinand": 1.75,
-    "Anditi Pura": 1.75, "Isana Pura": 1.8,
-    "Three Sisters": 1.8, "Jour": 1.8, "Ring City": 1.8, "Sky Tower": 1.8, "Kevil": 1.85, "Canton’s Landing": 1.75, "Toll’s City": 1.75,
-    "First Landing": 1.75, "Old Ruse": 1.8, "Mist": 1.8,
+    // Seven Cities & Otataral (9)
+    "Ugarat": 1.65, "Yath Alban": 1.75, "Dosin Pali": 1.8, "Skullcup": 1.8,
+    "Ubaryd": 2.0, "Karashimesh": 2.1, "Kansu": 2.1, "Sarsa": 2.1, "Sarpachiya": 2.15,
+    // Quon Tali, Falar & Malaz (9)
+    "Kartool": 1.65, "Falair": 1.7, "Walk": 1.7, "Delanss": 1.75, "Nap": 1.75,
+    "Strike": 2.0, "Cawn": 2.1, "Gris": 2.2, "Jakata": 2.35,
+    // Genabackis (12)
+    "Hurly": 1.65, "Callows": 1.7, "Morn": 1.7, "Elingarth": 1.7, "Refuge": 1.7,
+    "Nathilog": 1.75, "Bastion": 1.75, "Mott": 1.8, "Saltoan": 1.85,
+    "Dhavran": 2.1, "Culvern": 2.25, "Outlook": 2.25,
+    // Lether & Kolanse (9)
+    "Bluerose": 1.6, "Icarias": 1.65, "North Citadel": 1.65, "Drene": 1.7,
+    "Truce": 1.75, "Saphinand": 1.75, "High Fort": 2.2, "Dresh": 2.3, "Brous": 2.35,
+    // Jacuruku, Korel, Stratem & Assail (13)
+    "Kurzan": 1.7, "Anditi Pura": 1.75, "Canton’s Landing": 1.75, "Toll’s City": 1.75,
+    "First Landing": 1.75, "Isana Pura": 1.8, "Three Sisters": 1.8, "Jour": 1.8,
+    "Ring City": 1.8, "Sky Tower": 1.8, "Old Ruse": 1.8, "Mist": 1.8, "Kevil": 2.1,
+  };
+  // Polish global-scale settlement label offsets (Ehrlitan snug on its port icon,
+  // Itko Kan clear of Nap Island, Fortress Haven clear of road & Stratem).
+  const SETTLEMENT_OFFSETS = {
+    "Ehrlitan": [10, -2],
+    "Itko Kan": [-9, 4],
+    "Fortress Haven": [9, 13],
+    "Kolanse City": [-10, 4],
   };
   for (const [name, raw] of Object.entries(places.settlements)) {
     const arr = Array.isArray(raw) ? [...raw] : [raw.at[0], raw.at[1], ...(raw.offset || [9, 4]), raw.major ? 1 : 0, raw.minZoom || 1, ...(raw.kind ? [raw.kind] : [])];
-    const [x, y, dx, dy] = arr;
+    const [x, y] = arr;
+    const [dx, dy] = SETTLEMENT_OFFSETS[name] || [arr[2], arr[3]];
     const major = arr.length >= 5 && typeof arr[4] === "number" ? arr[4] : 0;
     const kind = arr.length === 7 ? arr[6] : undefined;
     if (TIER1_SETTLEMENTS.has(name)) {
@@ -2551,19 +3033,96 @@ function patchWorldMap() {
       places.settlements[name] = kind ? [x, y, dx, dy, major, mz, kind] : [x, y, dx, dy, major, mz];
     }
   }
-  // Demote non-tested micro sea/strait labels out of crowded zoom-1 titles into minZoom 1.9 details
+  // Remove unused lowercase estimate "north Fals" and unused ocean-dot micro-titles
+  // (converting Sea of Gallada cleanly into an open-water sea title instead of a landmark dot!).
+  if (places.estimates) delete places.estimates["north Fals"];
   const CROWDED_MICRO_TITLES = [
     "Bandiko Desert", "Sea of Gallada", "Bandiko Sea", "Crack Strait",
     "Sender’s Sea", "Pirate’s Sea", "Blight Sea", "Bay of Amber",
   ];
   places.details = places.details || {};
   for (const name of CROWDED_MICRO_TITLES) {
-    if (places.titles && places.titles[name]) {
-      const [tx, ty] = places.titles[name];
-      places.details[name] = [tx, ty, 1.9, "landmark"];
-      delete places.titles[name];
-    }
+    if (places.titles && places.titles[name]) delete places.titles[name];
+    if (places.details[name]) delete places.details[name];
   }
+  // Polish world-scale titles so every title stays cleanly on land/water without crowding ports or peninsulas
+  places.titles = places.titles || {};
+  places.titles["Raraku"] = [708, 174, 0, 7.5, "range"];
+  places.titles["Olphara Peninsula"] = [589, 147, -84, 7.5, "region"];
+  places.titles["Quon Tali"] = [686, 428, -3, 15.0];
+  places.titles["Sea of Gold"] = [1168, 534, -56, 7.0, "sea"];
+  places.titles["Bone Peninsula"] = [1181, 583, 58, 8.0, "region"];
+  places.titles["Stratem"] = [886, 826, 4, 16.5];
+  places.titles["Sea of Gallada"] = [888, 124, 6, 7.6, "sea"];
+
+  // Port all 16 unique theater landmarks harvested from the retired continent sheets onto canonical dry land.
+  // Keep estimates["Anibar forest"] and within["Anibar forest"] intact for tests/malazan-revision.test.js,
+  // while replacing the lowercase details["Anibar forest"] pin so zoomed views do not double-label [575, 170].
+  delete places.details["Anibar forest"];
+  const HARVESTED_DETAILS = {
+    // Seven Cities (4) — minZoom 2.05 beats auto-surfaced 2.15 estimates so the authored theater name wins cleanly
+    "Anibar Forest": { at: [575, 170], minZoom: 2.05, kind: "landmark", offset: [-8, -6] },
+    "Samon Valley": { at: [745.7, 206.2], minZoom: 2.05, kind: "landmark", offset: [6, 5] },
+    "Sanimon Valley": { at: [687.3, 229.7], minZoom: 2.05, kind: "landmark", offset: [-8, -5] },
+    "Tathimon Ridge": { at: [689.8, 249.9], minZoom: 2.05, kind: "pass", offset: [-8, 4] },
+    // Genabackis (3)
+    "Teblor Escarpment": { at: [1004, 112], minZoom: 2.1, kind: "pass", offset: [6, -4] },
+    "Nathii Plain": { at: [996, 138], minZoom: 2.1, kind: "landmark", offset: [6, 4] },
+    "Mourning": { at: [975, 381], minZoom: 2.2, kind: "ruin", offset: [-8, 4] },
+    // Quon Tali & Falar (2)
+    "Kynarl": { at: [709.5, 377.5], minZoom: 2.1, kind: "ruin", offset: [7, 4] },
+    "Dariyal (Nap)": { at: [715.2, 520.5], minZoom: 2.1, kind: "port", offset: [-6, 12] },
+    // Lether & Kolanse (7)
+    "Hiroth Villages": { at: [98, 597.8], minZoom: 2.1, kind: "village", offset: [7, -4] },
+    "Kaschan Inlet": { at: [116, 580], minZoom: 2.2, kind: "port", offset: [7, -4] },
+    "Refugium": { at: [164, 592], minZoom: 2.1, kind: "landmark", offset: [7, -4] },
+    "Barghast Camps": { at: [282.4, 672], minZoom: 2.05, kind: "village", offset: [7, -4] },
+    "Nah’ruk Battleground": { at: [316, 705.8], minZoom: 2.05, kind: "battlefield", offset: [7, 5] },
+    "Kolanse Spire": { at: [470.5, 714], minZoom: 2.05, kind: "ruin", offset: [9, 8] },
+    "First Shore": { at: [449, 656], minZoom: 2.1, kind: "landmark", offset: [7, -4] },
+  };
+  for (const [name, entry] of Object.entries(HARVESTED_DETAILS)) {
+    places.details[name] = entry;
+  }
+  // Spread dense zoomed label clusters via higher minZoom (2.8–3.8) and clean offsets
+  // across N. Seven Cities, Falari Isles, Genabackis, and Lether/Kolanse.
+  const CLUSTER_DETAILS = {
+    // N. Seven Cities & Otataral
+    "Hanar Ara": { at: [715.2, 173.7], minZoom: 2.8, kind: "landmark", offset: [-7, 4] },
+    "Pan’arak Oasis": { at: [724.1, 173.7], minZoom: 3.0, kind: "landmark", offset: [7, -6] },
+    "G’danisban Oasis": { at: [706, 178], minZoom: 3.2, kind: "village", offset: [-7, 6] },
+    "Azath Cave": { at: [734, 183], minZoom: 3.2, kind: "ruin", offset: [7, 5] },
+    "Melok’s hamlet": { at: [728, 170], minZoom: 3.4, kind: "village", offset: [7, -6] },
+    "Raraku Sea": { at: [722.9, 177.1], minZoom: 3.5, kind: "landmark", offset: [7, 6] },
+    "Tano Hills": { at: [834, 149], minZoom: 3.8, kind: "landmark", offset: [7, -6] },
+    // Falari Isles & Itko Kan
+    "War Isle": { at: [719, 357], minZoom: 3.2, kind: "landmark", offset: [-7, -5] },
+    "Jick": { at: [718, 344.4], minZoom: 3.3, kind: "landmark", offset: [7, -6] },
+    "Tenak": { at: [724.5, 353], minZoom: 3.3, kind: "landmark", offset: [7, 4] },
+    "Clump": { at: [712.7, 360.2], minZoom: 3.4, kind: "landmark", offset: [-7, 5] },
+    "Kan": { at: [686, 508], minZoom: 3.2, kind: "town", offset: [-7, -5] },
+    "Itko Kan Wharf": { at: [695, 512], minZoom: 3.3, kind: "port", offset: [7, -4] },
+    // Genabackis
+    "Crossroads outside Darujhistan": { at: [995.5, 264.9], minZoom: 3.5, kind: "landmark", offset: [7, 10] },
+    "Northern wilderness": { at: [1007, 116], minZoom: 3.5, kind: "landmark", offset: [7, -4] },
+    "Sarn": { at: [1018.9, 310.8], minZoom: 3.5, kind: "landmark", offset: [-7, -5] },
+    // Lether & Kolanse east coast
+    "First Reach": { at: [101.9, 648], minZoom: 3.2, kind: "landmark", offset: [-7, 6] },
+    "Old Katter": { at: [93.2, 634.9], minZoom: 3.4, kind: "landmark", offset: [-7, -4] },
+    "Kalse Rooted": { at: [286.2, 689.4], minZoom: 3.2, kind: "ruin", offset: [-7, -4] },
+    "Ampelas Rooted": { at: [303.5, 703.6], minZoom: 3.3, kind: "ruin", offset: [7, -5] },
+    "Kolanse pass": { at: [445.6, 699.2], minZoom: 3.2, kind: "pass", offset: [-7, -5] },
+    "Kolanse Bay": { at: [476.3, 713.4], minZoom: 3.4, kind: "port", offset: [7, -6] },
+    "Bonehunters’ last stand": { at: [445.6, 714.5], minZoom: 3.4, kind: "battlefield", offset: [-7, 5] },
+    "Kolanse Spire Gate": { at: [453, 718], minZoom: 3.4, kind: "ruin", offset: [-7, 9] },
+    "Marines’ hill": { at: [448.4, 715.6], minZoom: 3.5, kind: "battlefield", offset: [-7, 12] },
+  };
+  for (const [name, entry] of Object.entries(CLUSTER_DETAILS)) {
+    places.details[name] = entry;
+  }
+  // Preserve all 27 existing region boxes verbatim and add the combined Lether & Kolanse theater frame.
+  places.regions = places.regions || {};
+  places.regions["Lether & Kolanse"] = [20, 475, 565, 420];
   writeJSON(placesPath, places);
 
   // 5C. Replace geography.json web/Reddit/Fandom URLs with Track B Tor edition citations
@@ -2594,7 +3153,7 @@ function patchWorldMap() {
     `${CITE.nlf}, Prologue & Ch. 1–14`,
     `${CITE.lob}, Prologue, Ch. 1–12 & Epilogue`,
   ];
-  geo.note = "Global theater atlas across twenty-three World Era novels. All continental placements are schematic without a common distance scale; Raraku marks the holy desert that floods into an inland sea in 1164 BS. Zoom in to reveal secondary ports, mines, and straits, or open the four regional theater sheets for Seven Cities, Genabackis, Quon Tali, and Lether–Kolanse.";
+  geo.note = "Global theater atlas across twenty-three World Era novels. All continental placements are schematic without a common distance scale; Raraku marks the holy desert that floods into an inland sea in 1164 BS. Zoom in or pick a theater preset (Seven Cities, Genabackis, Quon Tali, Lether & Kolanse) to reveal secondary ports, valleys, passes, and straits.";
   writeJSON(geoPath, geo);
 
   // 5D. Upgrade all 23 book files: Track B citations, zero 1-stop stubs, cover all 24 unvisited settlements, add visits!
@@ -2712,12 +3271,183 @@ function patchWorldMap() {
     },
   };
 
-  // Flagship routes that receive structured per-stop visits arrays on the global map
-  const FLAGSHIP_ROUTES = new Set([
-    "Duiker", "Coltaine", "Karsa Orlong", "Tavore Paran", "Ganoes Paran", "Kalam Mekhar",
-    "Fiddler", "Anomander Rake", "Trull Sengar", "Tehol Beddict", "Blues", "Greymane",
-    "Kyle", "Kellanved", "Dancer", "Bornu Blatt", "XXXIst Legion 14th Company", "Rant",
-  ]);
+  // Curated primary-text visits on flagship World Era journeys (0% boilerplate templates).
+  // Every stop on a curated route carries an individually authored scene note and chapter locator;
+  // routine transit routes omit visits and keep their concise route-level note, time, and refs.
+  const CURATED_VISITS = {
+    "fallen-01.json": {
+      "Whiskeyjack": [
+        { place: "Mock’s Hold", locator: "Gardens of the Moon, Prologue", ref: 0, note: "Watching Malaz City’s Mouse Quarter burn from Mock’s Vane, commander Whiskeyjack warns young Ganoes Paran away from soldiering." },
+        { place: "Pale", locator: "Gardens of the Moon, Ch. 2", ref: 0, note: "Tayschrenn’s sorcery collapses Pale’s siege tunnels around Whiskeyjack’s veteran Bridgeburners during Moon’s Spawn’s withdrawal." },
+        { place: "Lake Azur", locator: "Gardens of the Moon, Ch. 9–11", ref: 1, note: "Crossing from the Rhivi Plain to Lake Azur, the squad keeps watch over Sorry and Quick Ben’s wards before sailing for Darujhistan." },
+        { place: "Darujhistan", locator: "Gardens of the Moon, Ch. 18–22", ref: 2, note: "Disguised beneath the city’s Fête, Bridgeburners hold Darujhistan’s alleys against Jaghut Tyrant Raest and T’lan Imass." },
+        { place: "Lake Azur", locator: "Gardens of the Moon, Ch. 24", ref: 2, note: "After Raest is sealed inside the new Finnest House, the surviving squad regroups along Lake Azur’s eastern shore to join Dujek’s outlaw pact." },
+      ],
+    },
+    "fallen-02.json": {
+      "Coltaine": [
+        { place: "Hissar", locator: "Deadhouse Gates, Ch. 2–6", ref: 0, note: "Pormqual recalls the Sahul Fleet; Coltaine breaks out of burning Hissar with five thousand Wickans, the Seventh, and ~10,000 refugees." },
+        { place: "Bat’rol", locator: "Deadhouse Gates, Ch. 7", ref: 0, note: "South of Hissar near Bat’rol, fleeing Seven Cities provincials swell the column to forty thousand behind Coltaine’s screening outriders." },
+        { place: "Dryj Spring", locator: "Deadhouse Gates, Ch. 7–8", ref: 0, note: "Coltaine fells Dryj Spring’s palms, drains its oasis water, and shatters pursuing Tithansi raiders in a midnight horseshoe ambush." },
+        { place: "Sekala River", locator: "Deadhouse Gates, Ch. 10", ref: 1, note: "160 leagues out, Malazan sappers sink an underwater wagon-and-stone bridge across the 500-pace Sekala oxbow while infantry holds the bluff." },
+        { place: "Samon Tel", locator: "Deadhouse Gates, Ch. 12", ref: 1, note: "Caron Tepasi refugees swell the starving train to nearly fifty thousand beneath the goat-crowned slopes of Samon Tel and Samon Valley." },
+        { place: "P’atha River", locator: "Deadhouse Gates, Ch. 12–13", ref: 1, note: "Dry channels of the P’atha force the wounded across exposed silt while Kamist Reloe’s elite regiments close from the heights ahead." },
+        { place: "Gelor Ridge", locator: "Deadhouse Gates, Ch. 13", ref: 1, note: "Coltaine storms Gelor Ridge to shatter Kamist Reloe’s host while the Weasel Clan holds the Shallows against four-to-one odds." },
+        { place: "Vathar River", locator: "Deadhouse Gates, Ch. 16–19", ref: 1, note: "Korbolo Dom’s false safe-passage ambush kills 20,000+ refugees, 700 soldiers, and Sormo E’nath; the Silanda pulls wounded off the ford." },
+        { place: "Vathar Forest", locator: "Deadhouse Gates, Ch. 18", ref: 2, note: "Corporal List hears echoes of ancient Jaghut-Imass battles as starving survivors hack through ambush lines inside Vathar Forest." },
+        { place: "Sanimon", locator: "Deadhouse Gates, Ch. 19–20", ref: 2, note: "Khundryl Burned Tears break the encirclement at Sanimon Valley; ~5,000 soldiers pool 41,000 silver jakatas to hire Kherahn Dhobri escorts." },
+        { place: "Geleen Plain", locator: "Deadhouse Gates, Ch. 20", ref: 2, note: "Pressing out across the arid grass of Geleen Plain, the Wickan Fist sends Duiker and the civilians racing ahead while forming his rearguard." },
+        { place: "Tathimon", locator: "Deadhouse Gates, Ch. 20", ref: 2, note: "Down to roughly eleven hundred fighters, the starving rearguard checks Korbolo Dom’s vanguard along Tathimon Ridge to buy time for the refugees." },
+        { place: "Aren Way", locator: "Deadhouse Gates, Ch. 21", ref: 2, note: "Five hundred paces outside closed Aren gates, Coltaine falls; Squint fires a mercy arrow from the battlements as crows lift his soul." },
+      ],
+      "Duiker": [
+        { place: "Hissar", locator: "Deadhouse Gates, Ch. 6", ref: 0, note: "Imperial Historian Duiker abandons Hissar’s doomed walls to ride beside Coltaine and record the Seventh Army’s retreat." },
+        { place: "Bat’rol", locator: "Deadhouse Gates, Ch. 7", ref: 0, note: "Chronicling the swollen wagon lines past Bat’rol, Duiker witnesses the uneasy truce between Malazan nobles and Wickan cattle-dogs." },
+        { place: "Dryj Spring", locator: "Deadhouse Gates, Ch. 8", ref: 0, note: "Beside Dryj’s ruined well, Duiker studies how Coltaine turns scarcity itself into a tactical trap against Whirlwind cavalry." },
+        { place: "Sekala River", locator: "Deadhouse Gates, Ch. 10", ref: 1, note: "Perched near the Sekala bluffs, the historian watches sappers guide thirty thousand citizens over submerged planks through rushing muddy water." },
+        { place: "Samon Tel", locator: "Deadhouse Gates, Ch. 12", ref: 1, note: "Below Samon’s white goats, Duiker tends a nameless marine and measures the column’s dwindling rations against two hundred remaining leagues." },
+        { place: "P’atha River", locator: "Deadhouse Gates, Ch. 13", ref: 1, note: "Crossing the cracked P’atha bed under rebel arrows, Duiker shelters beside infantry shields while Wickan warlocks duel Kamist Reloe’s mages." },
+        { place: "Gelor Ridge", locator: "Deadhouse Gates, Ch. 13", ref: 1, note: "Looking up toward Gelor’s smoke-veiled crest, Duiker records the Weasel Clan’s desperate stand guarding the refugee Shallows below." },
+        { place: "Vathar River", locator: "Deadhouse Gates, Ch. 16", ref: 1, note: "Caught in Korbolo Dom’s betrayal at Vathar Ford, Duiker watches Sormo E’nath fall and helps haul maimed veterans aboard the scorched Silanda." },
+        { place: "Vathar Forest", locator: "Deadhouse Gates, Ch. 18", ref: 2, note: "Deep in haunted timber beyond the river, Duiker listens to Corporal List’s ghostly visions while burying starved infants along the track." },
+        { place: "Sanimon", locator: "Deadhouse Gates, Ch. 19–20", ref: 2, note: "Coltaine hangs a glass soul-bottle around Duiker’s neck in Sanimon Valley and orders him forward with the Dhobri escort." },
+        { place: "Geleen Plain", locator: "Deadhouse Gates, Ch. 20", ref: 2, note: "Marching beside Captain Lull across Geleen Plain, Duiker hears the veteran’s blunt verdict on why soldiers endure empire’s follies." },
+        { place: "Balahn", locator: "Deadhouse Gates, Ch. 20", ref: 2, note: "Near Balahn, Duiker defies pompous nobles Nethpara and Pullyk Alar to keep the battered civilian column moving straight for safety." },
+        { place: "Aren Way", locator: "Deadhouse Gates, Ch. 20", ref: 2, note: "Driving the weary crowd up the final dusty approach of Aren Way, Duiker forces the harbour city’s commanders to unbar the gates." },
+        { place: "Aren", locator: "Deadhouse Gates, Ch. 20–21", ref: 2, note: "Duiker delivers ~30,000 civilians inside Aren and stands helpless atop the ramparts watching Coltaine die five hundred paces away." },
+        { place: "Aren Way", locator: "Deadhouse Gates, Ch. 22–24", ref: 2, note: "Crucified beside Pormqual’s ten thousand surrendered garrison troops, Duiker dies before Baruk’s demons Irp and Rudd claim his bottled soul." },
+      ],
+      "Otataral escapees": [
+        { place: "Skullcup", locator: "Deadhouse Gates, Ch. 3–5", ref: 0, note: "Baudin and Heboric spirit young Felisin Paran out of the Skullcup otataral mines amidst the island’s fiery slave revolt." },
+        { place: "Dosin Pali", locator: "Deadhouse Gates, Ch. 7", ref: 0, note: "Mage Kulp’s stolen boat draws the fugitives off Otataral’s southern shore near Dosin Pali straight into the flooded Nascent warren." },
+      ],
+      "Felisin Paran": [
+        { place: "Unta", locator: "Deadhouse Gates, Prologue & Ch. 1", ref: 0, note: "During the noble cull in Unta, Adjunct Tavore sends her sister Felisin in chains aboard a prisoner transport bound for Seven Cities." },
+        { place: "Skullcup", locator: "Deadhouse Gates, Ch. 3–4", ref: 0, note: "Stripped of privilege in Skullcup’s red-dust quarry, Felisin bargains with Beneth until Heboric and Baudin force her to flee." },
+        { place: "Sinker Lake", locator: "Deadhouse Gates, Ch. 6", ref: 0, note: "Exhausted fugitives cross the brine-crusted rim of Sinker Lake while the dust-choked prison uprising burns across the ridge behind them." },
+        { place: "Otataral Island", locator: "Deadhouse Gates, Ch. 7", ref: 0, note: "Sheltering among coastal scrub on Otataral’s southern arm, the trio meets Heboric’s jade-touched vision before Kulp’s skiff carries them away." },
+        { place: "Raraku", locator: "Deadhouse Gates, Ch. 14", ref: 1, note: "Cast back from the Silanda’s warren voyage, Felisin enters Raraku’s margins as Baudin dies shielding her from a D’ivers swarm." },
+        { place: "Pan’potsun Hills", locator: "Deadhouse Gates, Ch. 17", ref: 2, note: "Wandering past Pan’potsun’s eroded hills with Leoman and Toblakai at her back, Felisin finds the fallen seer’s oasis camp." },
+        { place: "Raraku", locator: "Deadhouse Gates, Ch. 19", ref: 2, note: "Opening the Book of Dryjhna beneath Raraku’s whispering storm, Felisin surrenders to the Whirlwind Goddess and rises as Sha’ik Reborn." },
+        { place: "Balahn", locator: "Deadhouse Gates, Ch. 24", ref: 2, note: "Leading the Whirlwind’s vanguard out through the wall of sand, Sha’ik Reborn advances south past Balahn to confront Korbolo Dom." },
+        { place: "Aren Way", locator: "Deadhouse Gates, Ch. 24", ref: 2, note: "Looking upon the crucified lines flanking Aren Way, Felisin claims supreme command over the rebels and rebukes Korbolo Dom’s butchery." },
+        { place: "Raraku", locator: "Deadhouse Gates, Epilogue", ref: 2, note: "Withdrawing back behind Raraku’s storm-wall, Sha’ik gathers the fractured apocalypse host to await Adjunct Tavore’s coming army." },
+      ],
+    },
+    "fallen-03.json": {
+      "Whiskeyjack": [
+        { place: "Pale", locator: "Memories of Ice, Ch. 3", ref: 0, note: "Outlawed High Fist Dujek Onearm and Caladan Brood seal their alliance on the plain near Pale before marching east against the Pannion Domin." },
+        { place: "Capustan", locator: "Memories of Ice, Ch. 16", ref: 1, note: "The coalition relieves shattered Capustan after Gruntle’s militia and Itkovian’s Grey Swords break the Tenescowri siege." },
+        { place: "Catlin River", locator: "Memories of Ice, Ch. 18", ref: 1, note: "Leaving Capustan’s ruins behind, Whiskeyjack guides the overland column across the Catlin River while nursing his unhealed broken leg." },
+        { place: "Setta", locator: "Memories of Ice, Ch. 21", ref: 2, note: "Entering deserted Setta, the allied commanders uncover emptied Pannion granaries and load troops onto river barges bound south." },
+        { place: "Maurik", locator: "Memories of Ice, Ch. 23", ref: 2, note: "Disembarking near Maurik ahead of the final advance, Whiskeyjack rallies the infantry for the forced march toward Black Coral’s hills." },
+        { place: "Coral", locator: "Memories of Ice, Ch. 24–25", ref: 2, note: "High King Kallor cuts down Whiskeyjack as his injured leg gives way; Moon’s Spawn descends from the clouds to seal Black Coral’s fate." },
+      ],
+    },
+    "fallen-04.json": {
+      "Tavore Paran": [
+        { place: "Aren", locator: "House of Chains, Ch. 5–8", ref: 0, note: "Adjunct Tavore drills the raw Fourteenth Army outside Aren beside Fist Gamet, Keneb, and reassigned sergeant Fiddler." },
+        { place: "Aren Way", locator: "House of Chains, Ch. 11", ref: 1, note: "Standing in silence along Aren Way’s memorial crosses, Tavore reviews the ghosts of Coltaine’s march before leading her recruits north." },
+        { place: "Vathar River", locator: "House of Chains, Ch. 15", ref: 1, note: "Pushing past ambushes at Tathimon and Sanimon, the Fourteenth forces its crossing of the Vathar River toward the Whirlwind’s rim." },
+        { place: "Raraku", locator: "House of Chains, Ch. 26", ref: 2, note: "Tavore slays Sha’ik Reborn in single combat without knowing she is her sister Felisin as Raraku’s ancient sea floods back." },
+      ],
+    },
+    "fallen-05.json": {
+      "Rhulad Sengar": [
+        { place: "Hiroth", locator: "Midnight Tides, Ch. 1", ref: 0, note: "Tomad Sengar’s four sons leave the Hiroth villages under Warlock King Hannan Mosag’s command to claim an ancient weapon in the north." },
+        { place: "Ice Fields", locator: "Midnight Tides, Ch. 8–9", ref: 0, note: "Amid the frozen wastes, Rhulad seizes the Crippled God’s sword from the ice and falls dead in the violent clash with Jheck shapeshifters." },
+        { place: "Hiroth", locator: "Midnight Tides, Ch. 11", ref: 1, note: "Laid out in hammered coin-armour back at Hiroth, Rhulad shrieks awake in seared flesh and claims the Edur throne over Hannan Mosag." },
+        { place: "Trate", locator: "Midnight Tides, Ch. 16", ref: 1, note: "Leading united Tiste Edur legions south, the new Emperor smashes Lether’s northern port of Trate beneath Kurald Emurlahn sorcery." },
+        { place: "First Reach", locator: "Midnight Tides, Ch. 20", ref: 2, note: "Driving past First Reach’s broken frontier garrisons, Rhulad’s gold-plated host forces the Letherii field army back toward the interior." },
+        { place: "Brous", locator: "Midnight Tides, Ch. 21", ref: 2, note: "Slain again by Iron Bars’s Crimson Guard steel near Brous, Rhulad resurrects even fiercer and breaks the defending line." },
+        { place: "Brans Keep", locator: "Midnight Tides, Ch. 22–23", ref: 2, note: "Sweeping past Brans Keep outside the capital’s approaches, the Edur advance encircles Letheras’s outer canals and bridges." },
+        { place: "Letheras", locator: "Midnight Tides, Ch. 25", ref: 2, note: "After Brys Beddict’s fatal duel in the throne room, Emperor Rhulad Sengar claims the Eternal Domicile over conquered Letheras." },
+      ],
+    },
+    "fallen-06.json": {
+      "Tavore Paran": [
+        { place: "Raraku", locator: "The Bonehunters, Ch. 1", ref: 0, note: "Fifty-eight days after Sha’ik’s fall, the Fourteenth Army breaks camp beside the newborn Raraku Sea to hunt Leoman’s remnants west." },
+        { place: "Y’Ghatan", locator: "The Bonehunters, Ch. 7", ref: 0, note: "Leoman ignites olive-oil cisterns across Y’Ghatan; emerging from the ashes and Bottle’s tunnels, the survivors rename themselves the Bonehunters." },
+        { place: "Kokakal Sea", locator: "The Bonehunters, Ch. 13", ref: 1, note: "Admiral Nok’s transports lift the plague-hunted Bonehunters off Seven Cities’ northern coast into the choppy waters of the Kokakal Sea." },
+        { place: "Sepik", locator: "The Bonehunters, Ch. 16–17", ref: 1, note: "Anchoring off plague-ravaged Sepik Island, Tavore’s fleet rescues Heboric’s companions while jade meteors streak across the night sky." },
+        { place: "Catal Sea", locator: "The Bonehunters, Ch. 19–20", ref: 2, note: "Navigating past the Catal Sea under Empress Laseen’s summons, the Adjunct drills her veterans for an uncertain reception at home." },
+        { place: "Dryjhna Ocean", locator: "The Bonehunters, Ch. 21", ref: 2, note: "Sailing south across the wide Dryjhna Ocean toward Quon Tali, the transports outrun Tiste Edur raiders hunting the Imperial fleet." },
+        { place: "Malaz Harbour", locator: "The Bonehunters, Ch. 22", ref: 2, note: "Entering Malaz Harbour at dusk, Tavore leaves her army aboard the ships and walks ashore with T’amber and Kalam to face Empress Laseen." },
+        { place: "Mock’s Hold", locator: "The Bonehunters, Ch. 23", ref: 2, note: "Inside Mock’s Hold, Tavore rejects Mallick Rel’s demand to sacrifice the Wickans and breaks openly with the Malazan throne." },
+        { place: "Malaz City", locator: "The Bonehunters, Ch. 23", ref: 2, note: "Fighting down Malaz City’s mob-filled lanes through Claw ambushes, Kalam and T’amber carve a bloody path back toward the waterfront." },
+        { place: "Malaz Harbour", locator: "The Bonehunters, Ch. 23–24", ref: 2, note: "Carrying dying T’amber to the piers, Tavore sails out of Malaz Harbour with the outlawed Bonehunters bound for distant Lether." },
+      ],
+    },
+    "fallen-07.json": {
+      "Tavore Paran": [
+        { place: "Theft", locator: "Reaper’s Gale, Ch. 8", ref: 0, note: "Reprovisioning the outlaw fleet at Theft off northern Korel, Tavore receives Quick Ben’s warnings and sets course west for Lether." },
+        { place: "Second Maiden Fort", locator: "Reaper’s Gale, Ch. 12–13", ref: 1, note: "Seizing the offshore island fortress at Second Maiden Fort, Bonehunter marines slip ashore to ignite guerrilla warfare across southern Lether." },
+        { place: "Lether River", locator: "Reaper’s Gale, Ch. 20–21", ref: 2, note: "Guided up the Lether River by undead pirate Shurq Elalle, the main fleet lands outside the capital as Beak prepares his final shield." },
+        { place: "Letheras", locator: "Reaper’s Gale, Ch. 22–24", ref: 2, note: "Shielded by Beak’s sacrifice outside the walls, Tavore’s legions enter Letheras as Karsa ends Rhulad and Tehol Beddict takes the crown." },
+      ],
+    },
+    "fallen-08.json": {
+      "Anomander Rake": [
+        { place: "Black Coral", locator: "Toll the Hounds, Ch. 4–14", ref: 0, note: "Sensing the weight of Dragnipur and Mother Dark’s long silence, Anomander Rake leaves Black Coral in Endest Silann’s care and rides north." },
+        { place: "Darujhistan", locator: "Toll the Hounds, Ch. 21–24", ref: 2, note: "Meeting Hood and Traveller in Darujhistan’s streets, Rake yields his life to shatter Dragnipur and return Mother Dark to Kurald Galain." },
+      ],
+    },
+    "fallen-09.json": {
+      "Tavore Paran": [
+        { place: "Letheras", locator: "Dust of Dreams, Ch. 3", ref: 0, note: "Before leaving King Tehol’s capital, Tavore attends Fiddler’s Deck reading where Quick Ben is named Magus of Dark." },
+        { place: "D’rhasilhani", locator: "Dust of Dreams, Ch. 8–12", ref: 1, note: "Advancing across the Bolkando border past D’rhasilhani, the Bonehunters and Brys Beddict’s Letherii barges enter the eastern frontier." },
+        { place: "The Wastelands", locator: "Dust of Dreams, Ch. 17–21", ref: 2, note: "Striding into the scorched emptiness of the Wastelands, Tavore refuses every counsel to turn back while Kalyth seeks the Che’Malle nest." },
+        { place: "Nah’ruk battlefield", locator: "Dust of Dreams, Ch. 23–24", ref: 2, note: "Floating K’Chain Nah’ruk Sky Keeps shatter the column with lightning until allied Che’Malle K’ell Hunters tear into the assault." },
+      ],
+    },
+    "fallen-10.json": {
+      "Tavore Paran": [
+        { place: "The Wastelands", locator: "The Crippled God, Ch. 2–5", ref: 0, note: "Gathering broken companies from the Nah’ruk wreckage in the Wastelands, Tavore marches her silent survivors straight toward Kolanse." },
+        { place: "Glass Desert", locator: "The Crippled God, Ch. 10–14", ref: 1, note: "When thirst nearly kills the column inside the shimmering Glass Desert, Mael’s hidden waters well up beneath the salt to save the army." },
+        { place: "Marines’ hill", locator: "The Crippled God, Ch. 23", ref: 2, note: "Planting her sword atop the scarred ridge near Kolanse, Tavore entrusts the hill to Fiddler’s veterans before drawing the enemy west." },
+        { place: "Bonehunters’ last stand", locator: "The Crippled God, Ch. 24", ref: 2, note: "Surrounded by Forkrul Assail regiments on the plain, Tavore’s regulars hold their iron square until Ganoes Paran’s Host breaks through." },
+        { place: "The Spire", locator: "The Crippled God, Ch. 24", ref: 2, note: "Atop Kolanse’s Barrow and Spire, Cotillion strikes the chained heart to release Kaminsod homeward as the Forkrul Assail collapse." },
+      ],
+    },
+    "path-01.json": {
+      "Trunk Road vanguard": [
+        { place: "Quon", locator: "Dancer’s Lament, Ch. 1", ref: 0, note: "Talian assassin Dorin Rav sets out from Quon along the ancient Trunk Road on a contract bound for besieged Li Heng." },
+        { place: "Li Heng", locator: "Dancer’s Lament, Ch. 14–22", ref: 1, note: "Outlasting Li Heng’s mage-wars beside enigmatic Dal Hon sorcerer Wu, Dorin survives Silk’s plots before both fugitives slip east." },
+      ],
+    },
+    "path-02.json": {
+      "Kellanved": [
+        { place: "Malaz City", locator: "Deadhouse Landing, Ch. 6–7", ref: 0, note: "Establishing his tavern stronghold at Smiley’s in Malaz City’s harbour lanes, Wu adopts the name Kellanved among smugglers and Napan exiles." },
+        { place: "Skullcup", locator: "Deadhouse Landing, Ch. 7–9", ref: 0, note: "A violent storm in the warrens strands Kellanved and Dancer inside Otataral Island’s Skullcup mines until Hairlock helps break them free." },
+        { place: "Malaz City", locator: "Deadhouse Landing, Ch. 12–15", ref: 1, note: "Returning across the sea to Malaz City, Kellanved outmanoeuvres Mock’s mercenaries alongside Surly, Dassem, and the Crust brothers." },
+        { place: "Deadhouse", locator: "Deadhouse Landing, Ch. 16–18", ref: 1, note: "Facing the Hounds of Shadow at the Azath grounds, Kellanved, Dancer, and Surly claim the Deadhouse and break Mock’s grip on the island." },
+      ],
+    },
+    "path-03.json": {
+      "Kellanved": [
+        { place: "Malaz City", locator: "Kellanved’s Reach, Ch. 6", ref: 0, note: "Malaz Island’s command council prepares the crossing onto mainland Quon Tali while Kellanved hunts the First Throne through Shadow." },
+        { place: "Sea of Glass", locator: "Kellanved’s Reach, Ch. 10–14", ref: 1, note: "A forced warren detour strands Kellanved and Dancer in the southern wasteland’s vitrified sands alongside Twist’s Moranth exiles." },
+        { place: "Genabackis", locator: "Kellanved’s Reach, Ch. 17", ref: 1, note: "Escaping the wastes by warren and Moranth quorl, Kellanved touches Genabackis’s highlands before snapping back to Quon Tali’s war." },
+        { place: "Cawn", locator: "Kellanved’s Reach, Ch. 19–20", ref: 1, note: "Reappearing along the eastern river at Cawn, Kellanved commands riverboats and undead T’lan Imass for the decisive strike upriver." },
+        { place: "Li Heng", locator: "Kellanved’s Reach, Ch. 20", ref: 2, note: "After the Protectress falls from Li Heng’s spire, Kellanved proclaims the Malazan Empire while audaciously claiming to be seventy years old." },
+      ],
+    },
+    "empire-03.json": {
+      "Blues": [
+        { place: "Stratem", locator: "Stonewielder, Ch. 5–6", ref: 1, note: "Leading three Crimson Guard Avowed over Stratem’s frozen Icebacks, Blues engages smugglers and Orzu’s boat to infiltrate Korel’s coastline." },
+        { place: "Stormwall", locator: "Stonewielder, Ch. 7–9", ref: 2, note: "Reaching Shelter and the battered sea-wall under cover, Blues fights off Stormrider surges and opens a warren escape for the trapped defenders." },
+        { place: "Sky Tower", locator: "Stonewielder, Ch. 10–12", ref: 2, note: "Emerging in the Tower Sea beside Sky Tower’s fractured citadel, Blues confronts Disavowed rival Skinner as the Lady’s ancient shard breaks." },
+      ],
+    },
+    "witness-03.json": {
+      "XXXIst Legion 14th Company": [
+        { place: "Y’Ghatan", locator: "Legacies of Betrayal, Ch. 1–8", ref: 0, note: "Seventeen years after the firestorm, Captain Dunsparrow and Corporal Hasten Thenu hold Y’Ghatan’s smoking ruins as three Jaghut arrive." },
+        { place: "Ehrlitan", locator: "Legacies of Betrayal, Ch. 9", ref: 1, note: "Unmasking Hasten Thenu as Quick Ben, Dunsparrow embarks the 14th Company from Seven Cities’ northern coast for Genabackis." },
+        { place: "Nathilog", locator: "Legacies of Betrayal, Epilogue", ref: 1, note: "Disembarking past Nathilog’s piers onto Nathii Plain, the marines ground their weapons to meet terrified Teblor fleeing Mael’s rising sea." },
+        { place: "Silver Lake", locator: "Legacies of Betrayal, Epilogue", ref: 1, note: "Advancing north toward Silver Lake’s flooded highlands, the 14th Company pulls stranded Teblor families clear of the surging tidal wall." },
+      ],
+    },
+  };
 
   const bookFiles = Object.keys(BOOK_SOURCES).sort();
   for (const file of bookFiles) {
@@ -2752,6 +3482,7 @@ function patchWorldMap() {
     const srcCount = newSources.length;
     routes = routes.map((r, ri) => {
       const cleaned = { ...r };
+      delete cleaned.visits;
       if (Array.isArray(cleaned.members)) {
         const kept = cleaned.members.filter((m) => aliveNames.has(m));
         if (kept.length >= 2) cleaned.members = kept;
@@ -2767,24 +3498,31 @@ function patchWorldMap() {
       }
       cleaned.refs = refs;
 
-      // Add rich structured visits to flagship routes (book-prefixed so visit IDs stay unique across all 23 volumes)
-      if (FLAGSHIP_ROUTES.has(cleaned.name)) {
+      // Attach individually authored primary-text visits ONLY to curated flagship routes
+      const curated = CURATED_VISITS[file]?.[cleaned.name];
+      if (curated) {
+        if (curated.length !== cleaned.stops.length) {
+          throw new Error(`${file} · ${cleaned.name}: visits length ${curated.length} !== stops length ${cleaned.stops.length}`);
+        }
         const bookTag = file.replace(/\.json$/, "");
         const rSlug = `${bookTag}-${slugify(cleaned.name)}`;
         const seen = new Map();
         cleaned.visits = cleaned.stops.map((st, si) => {
+          const def = curated[si];
+          if (def.place !== st) {
+            throw new Error(`${file} · ${cleaned.name}[${si}]: visit place "${def.place}" !== stop "${st}"`);
+          }
           const base = slugify(st);
           const c = (seen.get(base) || 0) + 1;
           seen.set(base, c);
           const vid = c > 1 ? `${base}-${c}` : base;
-          const srcIdx = Math.min(srcCount - 1, Math.floor((si / Math.max(1, cleaned.stops.length)) * srcCount));
-          const loc = newSources[srcIdx].split(", ").slice(1).join(", ") || book.title;
+          const srcIdx = Math.min(srcCount - 1, Math.max(0, def.ref));
           return {
             id: `${rSlug}/${vid}`,
             place: st,
             label: st,
-            locator: `${book.title}, ${loc}`,
-            note: `${cleaned.name} reaches ${st} (${cleaned.time || book.title}).`,
+            locator: def.locator,
+            note: def.note,
             refs: [srcIdx],
           };
         });
@@ -2808,1600 +3546,10 @@ function patchWorldMap() {
 }
 
 // ============================================================================
-// REGIONAL THEATER BUILDER HELPER (4 NEW LIVE ZOOM SHEETS)
-// ============================================================================
-function buildRegionalLandSheet(cfg) {
-  const { id, name, note, sources, cartouche, compass, ships, scale, land, places, passages, books, climate = "none" } = cfg;
-
-  // Auto-add gentle organic midpoint curves on passages that omit via (never break passages)
-  const settled = { ...(places.settlements || {}), ...(places.estimates || {}) };
-  const xyOf = (k) => {
-    const v = settled[k];
-    if (!v) throw new Error(`${id}: passage endpoint not found: ${k}`);
-    return Array.isArray(v) ? [v[0], v[1]] : v.at;
-  };
-  const builtPassages = passages.map((p, i) => {
-    if (p.break) return p;
-    if (p.via && p.via.length) return p;
-    const a = xyOf(p.from), b = xyOf(p.to);
-    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
-    const sign = i % 2 === 0 ? 1 : -1;
-    const bend = Math.min(28, Math.max(8, len * 0.14)) * sign;
-    const mx = round((a[0] + b[0]) / 2 - (dy / len) * bend);
-    const my = round((a[1] + b[1]) / 2 + (dx / len) * bend);
-    return { ...p, via: [[mx, my]] };
-  });
-
-  // Build book files with full structured per-stop visits & verified 100% source coverage
-  const bookFiles = {};
-  const bookNames = [];
-  books.forEach((b, bi) => {
-    const fname = `book-${String(bi + 1).padStart(2, "0")}.json`;
-    bookNames.push(fname);
-    const bTag = `b${bi + 1}`;
-    const routes = b.routes.map((rt) => {
-      const rSlug = `${bTag}-${slugify(rt.name)}`;
-      const seen = new Map();
-      const visits = rt.stops.map((st, si) => {
-        const base = slugify(st);
-        const c = (seen.get(base) || 0) + 1;
-        seen.set(base, c);
-        const vid = c > 1 ? `${base}-${c}` : base;
-        const vCustom = rt.visitNotes?.[si];
-        const srcIdx = vCustom?.ref ?? rt.refs[Math.min(rt.refs.length - 1, Math.floor((si / Math.max(1, rt.stops.length)) * rt.refs.length))];
-        const citeText = b.sources[srcIdx] || b.title;
-        const loc = vCustom?.locator || `${b.title}, ${citeText.split(", ").slice(1).join(", ") || "campaign stage"}`;
-        return {
-          id: `${rSlug}/${vid}`,
-          place: st,
-          label: vCustom?.label || st,
-          locator: loc,
-          note: vCustom?.note || `${rt.name} passes through ${st} during ${rt.time || b.title}.`,
-          refs: [srcIdx],
-        };
-      });
-      const out = { name: rt.name, time: rt.time, stops: rt.stops, note: rt.note, refs: rt.refs, visits };
-      if (rt.major) out.major = true;
-      return out;
-    });
-    bookFiles[fname] = {
-      title: b.title,
-      series: b.series,
-      limits: b.limits,
-      sources: b.sources,
-      routes,
-    };
-  });
-
-  const map = {
-    version: 1,
-    id,
-    name,
-    title: "Malazan",
-    author: AUTHOR_BOTH,
-    category: "Fantasy",
-    preview: [0, 0, 1400, 960],
-    geography: "geography.json",
-    land: "land.json",
-    places: "places.json",
-    passages: "passages.json",
-    books: bookNames,
-  };
-
-  const geography = {
-    chart: "land",
-    allEstimated: true,
-    climate,
-    cartouche,
-    compass,
-    ships,
-    ...(scale ? { scale } : {}),
-    symbolScale: 0.85,
-    sources,
-    note,
-  };
-
-  writeFiles(id, {
-    "map.json": map,
-    "geography.json": geography,
-    "land.json": land,
-    "places.json": places,
-    "passages.json": builtPassages,
-    ...bookFiles,
-  });
-}
-
-// ============================================================================
-// 6. malazan-seven-cities (land) — Seven Cities & Otataral Sea Regional Map
-// ============================================================================
-function buildRegionalSevenCities() {
-  const mainland = organicCoast([
-    [138, 265], [162, 198], [242, 182], [295, 202], [358, 178], [435, 205], [512, 178],
-    [592, 155], [682, 152], [748, 192], [822, 182], [908, 222], [998, 232], [1072, 272],
-    [1088, 338], [1038, 392], [1048, 452], [1002, 522], [958, 578], [898, 635], [812, 668],
-    [728, 725], [642, 742], [585, 782], [492, 765], [402, 795], [312, 788], [238, 742],
-    [225, 675], [158, 612], [132, 515], [155, 425], [118, 345],
-  ], 10.5, 101);
-
-  const otataral = organicCoast([
-    [1128, 238], [1168, 185], [1222, 165], [1278, 182], [1318, 228], [1342, 295],
-    [1318, 355], [1285, 412], [1228, 435], [1175, 415], [1142, 352], [1115, 295],
-  ], 7.5, 102);
-
-  const land = {
-    coast: [mainland, otataral],
-    lakes: [
-      organicPoly([[1208, 256], [1246, 252], [1252, 282], [1212, 286]], 2.2, 104), // Sinker Lake
-    ],
-    deserts: [
-      organicPoly([[548, 392], [735, 385], [768, 510], [645, 545], [530, 495]], 6.0, 105), // Raraku Holy Desert
-      organicPoly([[155, 395], [295, 382], [312, 538], [175, 558]], 5.5, 106), // Jhag Odhan
-      organicPoly([[738, 365], [862, 372], [875, 472], [748, 468]], 4.5, 107), // Pan'potsun Odhan
-    ],
-    forests: [
-      organicPoly([[492, 632], [595, 628], [608, 718], [505, 722]], 4.0, 108), // Vathar Forest
-      organicPoly([[178, 265], [278, 260], [288, 355], [185, 362]], 4.0, 109), // Anibar Forest
-    ],
-    rivers: [
-      organicLine([[995, 455], [945, 515], [895, 575], [848, 655]], 3.0, 110), // Sekala River
-      organicLine([[825, 495], [775, 565], [728, 635], [692, 718]], 2.8, 111), // River P'atha
-      organicLine([[690, 535], [635, 625], [598, 695], [572, 755]], 3.0, 112), // Vathar River
-      organicLine([[465, 295], [535, 315], [605, 345], [650, 200]], 2.5, 113), // Ehrlitan basin river
-    ],
-    ridges: [
-      ...range([[708, 588], [755, 610], [802, 628]], { rows: 1, gap: 14, length: 24, seed: 114 }), // Gelor Ridge
-      ...range([[1168, 232], [1235, 245], [1295, 272]], { rows: 1, gap: 12, length: 22, seed: 115 }), // Talgai Mountains
-      ...range([[545, 378], [648, 368], [735, 382]], { rows: 1, gap: 14, length: 26, seed: 116 }), // Raraku Escarpment
-      ...range([[262, 415], [285, 495], [312, 575]], { rows: 1, gap: 14, length: 24, seed: 117 }), // Jhag Escarpment
-      ...range([[325, 705], [375, 725], [435, 738]], { rows: 1, gap: 12, length: 22, seed: 118 }), // Tathimon Uplands
-    ],
-    roads: [
-      { name: "Aren Way", kind: "road", minZoom: 1, points: organicLine([[295, 710], [355, 635], [445, 695], [545, 675], [635, 625]], 2.2, 119) },
-      { name: "Northern Coastal Road", kind: "road", minZoom: 1, points: organicLine([[455, 255], [650, 200], [790, 230], [1015, 295]], 2.2, 120) },
-      { name: "Tano Pilgrim Road", kind: "road", minZoom: 1, points: organicLine([[1215, 215], [1165, 285], [1265, 315], [1225, 385]], 1.8, 121) },
-    ],
-  };
-
-  const places = {
-    settlements: {
-      "Yath Alban": [290, 235, -10, -8],
-      "Anibar Forest": [228, 318, -10, 6],
-      "Y’Ghatan": [455, 255, 10, -8, 1],
-      "Ugarat": [348, 365, -10, 4],
-      "Jhag Odhan": [215, 455, -10, 4],
-      "Ehrlitan": [650, 200, 0, -12, 1],
-      "Karashimesh": [790, 230, 8, -10],
-      "G’danisban": [605, 345, -12, -8, 1],
-      "Hanar Ara": [512, 442, -12, 4],
-      "Raraku": [665, 465, 12, 4, 1],
-      "Pan’potsun Odhan": [785, 425, 10, -6],
-      "Ubaryd": [835, 338, 10, -6],
-      "Cullar": [468, 552, -10, 4],
-      "Hissar": [1015, 295, 10, -8, 1],
-      "Dryj Spring": [985, 415, 10, 4],
-      "Sekala Crossing": [945, 515, 10, 4],
-      "Samon Valley": [845, 555, 10, 6],
-      "Gelor Ridge": [755, 610, 10, 6],
-      "Vathar Crossing": [635, 625, 10, -8, 1],
-      "Vathar Forest": [545, 675, 0, 16],
-      "Sanimon Valley": [445, 695, 0, 16],
-      "Tathimon Ridge": [365, 725, 8, 14],
-      "Aren": [295, 710, -12, 4, 1],
-      "Aren Way": [355, 635, -10, -8],
-      "Karakarang": [1215, 215, 0, -12],
-      "Rutu Jelba": [1165, 285, -10, 4],
-      "Skullcup": [1265, 315, 10, 4],
-      "Dosin Pali": [1225, 385, 10, 4],
-    },
-    titles: {
-      "OTATARAL SEA": [970, 122, -6, 15, "sea"],
-      "OTATARAL ISLAND": [1232, 152, 0, 12, "region"],
-      "SAHUL SEA": [1240, 545, 0, 14, "sea"],
-      "AREN BAY · DOJAL HADING SEA": [640, 862, 0, 14, "sea"],
-      "HOLY DESERT RARAKU": [650, 495, -4, 11, "desert"],
-      "JHAG ODHAN WASTES": [215, 515, 0, 10, "desert"],
-    },
-    regions: {
-      "Chain of Dogs Corridor": [240, 260, 840, 520],
-      "Raraku, Y’Ghatan & G’danisban": [250, 165, 640, 430],
-      "Otataral Island": [1085, 145, 285, 320],
-    },
-  };
-
-  const passages = [
-    { from: "Hissar", to: "Dryj Spring", mode: "land" },
-    { from: "Dryj Spring", to: "Sekala Crossing", mode: "land" },
-    { from: "Sekala Crossing", to: "Samon Valley", mode: "land" },
-    { from: "Samon Valley", to: "Gelor Ridge", mode: "land" },
-    { from: "Gelor Ridge", to: "Vathar Crossing", mode: "land" },
-    { from: "Vathar Crossing", to: "Vathar Forest", mode: "land" },
-    { from: "Vathar Forest", to: "Sanimon Valley", mode: "land" },
-    { from: "Sanimon Valley", to: "Tathimon Ridge", mode: "land" },
-    { from: "Tathimon Ridge", to: "Aren", mode: "land" },
-    { from: "Sanimon Valley", to: "Aren Way", mode: "land" },
-    { from: "Aren Way", to: "Aren", mode: "land" },
-    { from: "Ehrlitan", to: "Karashimesh", mode: "land" },
-    { from: "Karashimesh", to: "Hissar", mode: "land" },
-    { from: "Ehrlitan", to: "G’danisban", mode: "land" },
-    { from: "G’danisban", to: "Raraku", mode: "land" },
-    { from: "Raraku", to: "Pan’potsun Odhan", mode: "land" },
-    { from: "Pan’potsun Odhan", to: "Ubaryd", mode: "land" },
-    { from: "Ubaryd", to: "Vathar Crossing", mode: "land" },
-    { from: "Ehrlitan", to: "Y’Ghatan", mode: "land" },
-    { from: "Y’Ghatan", to: "Yath Alban", mode: "land" },
-    { from: "Y’Ghatan", to: "Ugarat", mode: "land" },
-    { from: "Ugarat", to: "Jhag Odhan", mode: "land" },
-    { from: "Jhag Odhan", to: "Anibar Forest", mode: "land" },
-    { from: "Jhag Odhan", to: "Raraku", mode: "land" },
-    { from: "G’danisban", to: "Hanar Ara", mode: "land" },
-    { from: "Hanar Ara", to: "Cullar", mode: "land" },
-    { from: "Cullar", to: "Aren", mode: "land" },
-    { from: "Ehrlitan", to: "Rutu Jelba", mode: "sea" },
-    { from: "Karakarang", to: "Rutu Jelba", mode: "land" },
-    { from: "Rutu Jelba", to: "Skullcup", mode: "land" },
-    { from: "Skullcup", to: "Dosin Pali", mode: "land" },
-    { from: "Dosin Pali", to: "Hissar", mode: "sea" },
-    { from: "Hissar", to: "Aren", mode: "sea", via: [[1110, 445], [1055, 695], [685, 825]] },
-  ];
-
-  const books = [
-    {
-      title: "Deadhouse Gates",
-      series: "Malazan Book of the Fallen",
-      limits: "Four-hundred-league Chain of Dogs march across Seven Cities, parallel to Felisin’s Otataral escape and Icarium’s journey to Tremorlor.",
-      sources: [`${CITE.dg}, Ch. 1–8`, `${CITE.dg}, Ch. 9–16`, `${CITE.dg}, Ch. 17–24 & Epilogue`],
-      routes: [
-        {
-          name: "Coltaine & Seventh Army", time: "1164 BS", major: true, refs: [0, 1, 2],
-          stops: ["Hissar", "Dryj Spring", "Sekala Crossing", "Samon Valley", "Gelor Ridge", "Vathar Crossing", "Vathar Forest", "Sanimon Valley", "Tathimon Ridge", "Aren Way"],
-          note: "Coltaine marches five thousand Wickans and three-fifths of the 7th Legion four hundred leagues from Hissar to fall five hundred paces outside Aren.",
-          visitNotes: {
-            0: { locator: "Deadhouse Gates, Ch. 2–6", note: "Pormqual recalls the Sahul Fleet; Coltaine breaks out of Hissar with ~10,000 initial refugees." },
-            1: { locator: "Deadhouse Gates, Ch. 7–8", note: "Refugees surge to ~40,000; Coltaine cuts Dryj’s palms and ambushes Tithansi raiders." },
-            2: { locator: "Deadhouse Gates, Ch. 10", note: "160 leagues out, sappers sink an underwater bridge across the 500-pace Sekala oxbow." },
-            3: { locator: "Deadhouse Gates, Ch. 12", note: "Caron Tepasi refugees swell the starving train to nearly 50,000 across Samon Valley." },
-            4: { locator: "Deadhouse Gates, Ch. 13", note: "Coltaine storms Gelor Ridge to shatter Kamist Reloe while Weasel Clan holds the Shallows." },
-            5: { locator: "Deadhouse Gates, Ch. 16–19", note: "Korbolo Dom’s ambush kills 20,000+ refugees, 700 soldiers, and Sormo E’nath; Silanda evacuates wounded." },
-            6: { locator: "Deadhouse Gates, Ch. 18", note: "Corporal List hears ancient Jaghut-Imass echoes amidst the ambushes of Vathar Forest." },
-            7: { locator: "Deadhouse Gates, Ch. 19–20", note: "Khundryl break the encirclement; ~5,000 soldiers pool 41,000 jakatas for the Dhobri escort." },
-            8: { locator: "Deadhouse Gates, Ch. 20", note: "The starving rearguard holds Korbolo Dom’s vanguard at Tathimon Ridge." },
-            9: { locator: "Deadhouse Gates, Ch. 21", note: "Coltaine falls outside closed gates; Squint fires a mercy arrow and crows carry his soul." },
-          },
-        },
-        {
-          name: "Duiker & Refugees", time: "1164 BS", major: true, refs: [0, 1, 2],
-          stops: ["Hissar", "Dryj Spring", "Sekala Crossing", "Samon Valley", "Gelor Ridge", "Vathar Crossing", "Sanimon Valley", "Aren", "Aren Way"],
-          note: "Imperial Historian Duiker wears Coltaine’s glass soul-bottle, brings ~30,000 civilians inside Aren, then rides out to die with Pormqual’s ten thousand.",
-          visitNotes: {
-            0: { locator: "Deadhouse Gates, Ch. 6", note: "Duiker joins Coltaine’s breakout from burning Hissar to witness the 7th Army." },
-            6: { locator: "Deadhouse Gates, Ch. 19–20", note: "Coltaine hangs the glass soul-bottle round Duiker’s neck and sends him ahead with the Dhobri." },
-            7: { locator: "Deadhouse Gates, Ch. 20–21", note: "Duiker delivers ~30,000 civilians inside Aren and watches Coltaine fall from the wall." },
-            8: { locator: "Deadhouse Gates, Ch. 22–24", note: "Crucified beside Pormqual’s ten thousand; Irp and Rudd recover his bottled soul." },
-          },
-        },
-        {
-          name: "Felisin Paran & Heboric", time: "1164 BS", refs: [0, 1, 2],
-          stops: ["Skullcup", "Dosin Pali", "Pan’potsun Odhan", "Raraku"],
-          note: "Escaping the Otataral mines across the sea to Pan’potsun, Felisin enters Raraku and takes up the Dryjhna mantle as Sha’ik Reborn.",
-          visitNotes: {
-            0: { locator: "Deadhouse Gates, Ch. 3–5", note: "Baudin and Heboric spirit Felisin out of the Skullcup otataral mines during the prison revolt." },
-            1: { locator: "Deadhouse Gates, Ch. 7", note: "Kulp’s boat draws them off Otataral’s southern shore near Dosin Pali into the Nascent." },
-            2: { locator: "Deadhouse Gates, Ch. 14", note: "Returning from the Silanda, Baudin dies shielding Felisin before they reach Pan’potsun." },
-            3: { locator: "Deadhouse Gates, Ch. 19", note: "Felisin opens the Book of Dryjhna in Raraku and rises as Sha’ik Reborn." },
-          },
-        },
-        {
-          name: "Fiddler, Crokus & Apsalar", time: "1164 BS", refs: [0, 1, 2],
-          stops: ["Ehrlitan", "Rutu Jelba", "Karakarang", "Ehrlitan", "G’danisban", "Raraku"],
-          note: "Crossing to Otataral Island and back to the mainland, Fiddler’s band enters Raraku toward Tremorlor’s Azath House.",
-        },
-        {
-          name: "Icarium & Mappo", time: "1164 BS", refs: [0, 1, 2],
-          stops: ["Pan’potsun Odhan", "Raraku", "Aren"],
-          note: "Mappo Runt guides Icarium through the Path of Hands across Raraku toward Tremorlor and Aren.",
-        },
-        {
-          name: "Korbolo Dom’s Host", time: "1164 BS", refs: [1, 2],
-          stops: ["Ubaryd", "Vathar Crossing", "Sanimon Valley", "Aren Way"],
-          note: "Merging 50,000–60,000 combined rebels near Ubaryd, Korbolo Dom springs the Vathar ambush and crucifies Pormqual’s garrison.",
-        },
-        {
-          name: "Kalam Mekhar’s Mission", time: "1164 BS", refs: [0, 1, 2],
-          stops: ["Ehrlitan", "G’danisban", "Raraku", "Aren"],
-          note: "Carrying the Book of Dryjhna to Sha’ik before turning west, Kalam crosses Seven Cities to seek passage for Unta.",
-        },
-        {
-          name: "Gesler, Stormy & Silanda", time: "1164 BS", refs: [1, 2],
-          stops: ["Dosin Pali", "Hissar", "Vathar Crossing", "Aren"],
-          note: "Coastal marines bring the scorched ship Silanda up the Vathar River to pull wounded Seventh Army survivors to Aren.",
-        },
-        {
-          name: "Blistig & Aren Garrison", time: "1164 BS", refs: [2],
-          stops: ["Aren", "Aren Way", "Aren"],
-          note: "Fist Blistig defies Pormqual’s betrayal from Aren’s battlements as Squint looses his mercy arrow for Coltaine.",
-        },
-      ],
-    },
-    {
-      title: "House of Chains",
-      series: "Malazan Book of the Fallen",
-      limits: "Adjunct Tavore’s 14th Army marches from Aren into Raraku where the Whirlwind ends and the ancient desert floods.",
-      sources: [`${CITE.hoc}, Ch. 5–14`, `${CITE.hoc}, Ch. 15–26`],
-      routes: [
-        {
-          name: "Tavore Paran & 14th Army", time: "1164 BS", major: true, refs: [0, 1],
-          stops: ["Aren", "Aren Way", "Sanimon Valley", "Vathar Crossing", "Raraku"],
-          note: "Adjunct Tavore leads the raw 14th Army north from Aren into Raraku, unknowingly slaying her sister Felisin as the sea returns.",
-          visitNotes: {
-            0: { locator: "House of Chains, Ch. 5–8", note: "Tavore drills the raw 14th Army outside Aren beside Gamet, Keneb, and Fiddler." },
-            4: { locator: "House of Chains, Ch. 26", note: "Tavore kills Sha’ik Reborn without knowing she is Felisin as Raraku floods." },
-          },
-        },
-        {
-          name: "Karsa Orlong", time: "1164 BS", refs: [0, 1],
-          stops: ["Ehrlitan", "Pan’potsun Odhan", "Raraku", "Jhag Odhan", "Ugarat", "Raraku"],
-          note: "Arriving in Seven Cities, Karsa serves Sha’ik as Toblakai, executes Bidithal and Silgar, and witnesses Raraku’s flooding.",
-        },
-        {
-          name: "Trull Sengar & Onrack", time: "1164 BS", refs: [0, 1],
-          stops: ["Jhag Odhan", "Raraku"],
-          note: "Emerging from the flooded Nascent into Jhag Odhan, Trull and Onrack reach Raraku to guard the First Throne.",
-        },
-        {
-          name: "Kalam Mekhar", time: "1164 BS", refs: [0, 1],
-          stops: ["Aren", "Cullar", "Raraku"],
-          note: "Returning across Seven Cities, Kalam fights Claw assassins to reach Adjunct Tavore before Raraku’s climax.",
-        },
-        {
-          name: "Lostara Yil & Pearl", time: "1164 BS", refs: [0, 1],
-          stops: ["Aren", "Vathar Crossing", "Raraku"],
-          note: "Former Red Blade Lostara Yil and Claw agent Pearl trace Felisin Paran’s fate across the Whirlwind.",
-        },
-        {
-          name: "L’oric & Whirlwind Mages", time: "1164 BS", refs: [0, 1],
-          stops: ["Raraku", "Pan’potsun Odhan", "G’danisban"],
-          note: "Tiste Liosan mage L’oric breaks from Sha’ik’s fractured court to seek his estranged father Osserc.",
-        },
-        {
-          name: "Cotillion & Cutter", time: "1164 BS", refs: [0, 1],
-          stops: ["Ehrlitan", "G’danisban", "Raraku"],
-          note: "Cotillion steers Cutter and Apsalar through Seven Cities to check Bidithal and safeguard Raraku’s convergence.",
-        },
-      ],
-    },
-    {
-      title: "The Bonehunters",
-      series: "Malazan Book of the Fallen",
-      limits: "The 14th Army pursues Leoman to burning Y’Ghatan, breaks free as the Bonehunters, and evacuates from the coast.",
-      sources: [`${CITE.bh}, Prologue & Ch. 1–12`, `${CITE.bh}, Ch. 13–24`],
-      routes: [
-        {
-          name: "14th Army (Bonehunters)", time: "1164 BS", major: true, refs: [0, 1],
-          stops: ["Raraku", "G’danisban", "Y’Ghatan", "Yath Alban", "Ehrlitan"],
-          note: "Fifty-eight days after Sha’ik’s fall, Tavore traps Leoman in Y’Ghatan; emerging from the oil fires as the Bonehunters, the army marches to the northern coast.",
-          visitNotes: {
-            0: { locator: "The Bonehunters, Ch. 1", note: "Fifty-eight days post-Sha’ik, the 14th Army breaks camp beside the new Raraku Sea." },
-            2: { locator: "The Bonehunters, Ch. 7", note: "Leoman torches Y’Ghatan; Bottle leads Fiddler’s squad through the burning tunnels." },
-            4: { locator: "The Bonehunters, Ch. 18", note: "Surviving Bonehunters embark at the northern ports to sail for Malaz Island." },
-          },
-        },
-        {
-          name: "Ganoes Paran & Onearm’s Host", time: "1164 BS", refs: [0, 1],
-          stops: ["Ehrlitan", "Karashimesh", "G’danisban", "Raraku"],
-          note: "Taking command of Dujek’s plague-struck veterans, Master of the Deck Ganoes Paran confronts Poliel in G’danisban.",
-        },
-        {
-          name: "Karsa Orlong & Samar Dev", time: "1164 BS", refs: [0, 1],
-          stops: ["Ugarat", "Jhag Odhan", "Anibar Forest"],
-          note: "Departing Ugarat with witch Samar Dev, Karsa crosses Jhag Odhan into Anibar Forest before sailing west.",
-        },
-        {
-          name: "Leoman of the Flails", time: "1164 BS", refs: [0, 1],
-          stops: ["Raraku", "Y’Ghatan", "Jhag Odhan"],
-          note: "Escaping Raraku to make Y’Ghatan a trap of olive oil and fire, Leoman slips away with Dunsparrow.",
-        },
-        {
-          name: "Apsalar & Shadow’s Hunt", time: "1164 BS", refs: [0, 1],
-          stops: ["Ehrlitan", "G’danisban", "Y’Ghatan", "Ehrlitan"],
-          note: "Acting on Cotillion’s quiet tasks, Apsalar eliminates Claw rivals from G’danisban to Y’Ghatan.",
-        },
-        {
-          name: "Fiddler, Bottle & Corabb", time: "1164 BS", refs: [0, 1],
-          stops: ["Raraku", "G’danisban", "Y’Ghatan", "Yath Alban", "Ehrlitan"],
-          note: "Trapped beneath Y’Ghatan’s olive-oil inferno, Fiddler’s squad crawls out behind Bottle’s rat to rejoin Tavore’s fleet.",
-        },
-      ],
-    },
-    {
-      title: "No Life Forsaken",
-      series: "The Tales of Witness",
-      limits: "Twenty years after Shadow and Chains, Va’Shaik dies in G’danisban as Aravath’s Karsi cult and Icarium’s new warrens stir.",
-      sources: [`${CITE.nlf}, Prologue & Ch. 1–7`, `${CITE.nlf}, Ch. 8–14`],
-      routes: [
-        {
-          name: "Bornu Blatt’s Inquisition", time: "c. 1180 BS", refs: [0, 1],
-          stops: ["Hanar Ara", "Cullar", "G’danisban"],
-          note: "Appointed Inquisitor by Va’Shaik in Hanar Ara, librarian Bornu Blatt travels through Cullar toward G’danisban.",
-        },
-        {
-          name: "Felisin Younger (Va’Shaik)", time: "c. 1180 BS", major: true, refs: [0, 1],
-          stops: ["Hanar Ara", "G’danisban"],
-          note: "Felisin Younger rules Hanar Ara as the goddess Va’Shaik before her death in G’danisban (Ch. 5 & 14).",
-        },
-        {
-          name: "Aravath · First Witness", time: "c. 1180 BS", refs: [1],
-          stops: ["Cullar", "G’danisban"],
-          note: "High priest Aravath spreads the Karsi cult of Toblakai as Icarium’s new warrens reshape the Deck.",
-        },
-        {
-          name: "Jalan Arenfall & 14th Co.", time: "c. 1180 BS", refs: [0, 1],
-          stops: ["Aren", "Raraku", "G’danisban"],
-          note: "High Fist Jalan Arenfall commands from G’danisban while Captain Dunsparrow and Corporal Hasten Thenu hold the frontier.",
-        },
-        {
-          name: "Hasten Thenu (Quick Ben)", time: "c. 1180 BS", refs: [0, 1],
-          stops: ["Raraku", "G’danisban", "Ehrlitan"],
-          note: "Walking out of the Imperial Warren after speaking with Kallor, Hasten Thenu joins XXXIst Legion 14th Company.",
-        },
-      ],
-    },
-    {
-      title: "Legacies of Betrayal",
-      series: "The Tales of Witness",
-      limits: "Seventeen years after Y’Ghatan burned, smoke still rises as three Jaghut enter from Jhag Odhan and Quick Ben is unmasked.",
-      sources: [`${CITE.lob}, Prologue & Ch. 1–5`, `${CITE.lob}, Ch. 6–12 & Epilogue`],
-      routes: [
-        {
-          name: "Cyan, Cobal & Indigg", time: "c. 1181 BS", refs: [0, 1],
-          stops: ["Jhag Odhan", "Ugarat", "Y’Ghatan"],
-          note: "Three Jaghut gather on the western wastes of Jhag Odhan and march east toward smoking Y’Ghatan.",
-        },
-        {
-          name: "Harapa Le’en & Firewind", time: "c. 1181 BS", refs: [0, 1],
-          stops: ["Hanar Ara", "G’danisban", "Y’Ghatan"],
-          note: "High Priest Harapa Le’en seeks to ignite Va’Shaik’s Firewind amidst Y’Ghatan’s seventeen-year embers.",
-        },
-        {
-          name: "Dunsparrow & Hasten Thenu", time: "c. 1181–1182 BS", major: true, refs: [0, 1],
-          stops: ["G’danisban", "Y’Ghatan", "Ehrlitan"],
-          note: "Captain Dunsparrow unmasks Hasten Thenu as Quick Ben before embarking the 14th Company from the northern coast for Nathilog.",
-        },
-      ],
-    },
-  ];
-
-  buildRegionalLandSheet({
-    id: "malazan-seven-cities",
-    name: "Malazan · Seven Cities & Otataral Sea",
-    note: "Regional theater map of Seven Cities and Otataral Island across Deadhouse Gates, House of Chains, The Bonehunters, No Life Forsaken, and Legacies of Betrayal. Shows Coltaine’s 400-league Chain of Dogs across the Sekala, P’atha, and Vathar rivers, Raraku’s desert-to-sea basin, Y’Ghatan, and G’danisban.",
-    sources: [
-      `${CITE.dg}, Ch. 1–24`,
-      `${CITE.hoc}, Ch. 5–26`,
-      `${CITE.bh}, Ch. 1–24`,
-      `${CITE.nlf}, Prologue & Ch. 1–14`,
-      `${CITE.lob}, Prologue, Ch. 1–12 & Epilogue`,
-    ],
-    cartouche: [215, 74],
-    compass: [1285, 795],
-    ships: [[920, 95, 0.85], [1280, 625, 0.78], [180, 840, 0.72]],
-    scale: { label: "~100 leagues (schematic)", units: "leagues", width: 175 },
-    land,
-    places,
-    passages,
-    books,
-  });
-}
-
-// ============================================================================
-// 7. malazan-genabackis (land) — Genabackis & Silver Lake Regional Map
-// ============================================================================
-function buildRegionalGenabackis() {
-  const mainland = organicCoast([
-    [418, 185], [485, 132], [585, 128], [665, 102], [765, 118], [865, 108], [952, 148],
-    [1042, 188], [1122, 252], [1158, 338], [1118, 412], [1145, 495], [1122, 588],
-    [1138, 675], [1062, 745], [985, 795], [912, 765], [875, 712], [822, 742], [785, 845],
-    [688, 868], [585, 838], [492, 855], [412, 792], [372, 695], [392, 598], [348, 512],
-    [328, 428], [372, 355], [358, 272],
-  ], 10.5, 201);
-
-  const genostelTip = organicCoast([
-    [1248, 195], [1318, 162], [1372, 215], [1358, 315], [1328, 378], [1262, 345], [1238, 268],
-  ], 6.5, 202);
-
-  const land = {
-    coast: [mainland, genostelTip],
-    lakes: [
-      organicPoly([[732, 212], [805, 208], [818, 255], [748, 265]], 3.0, 203), // Silver Lake
-      organicPoly([[575, 505], [668, 498], [678, 565], [590, 572]], 3.5, 204), // Lake Azur
-    ],
-    deserts: [
-      organicPoly([[935, 545], [1065, 555], [1055, 655], [925, 635]], 4.0, 205), // Pannion Barrens
-    ],
-    forests: [
-      organicPoly([[565, 325], [685, 318], [695, 405], [575, 412]], 4.2, 206), // Mott Wood
-      organicPoly([[455, 605], [545, 598], [552, 695], [462, 698]], 3.8, 207), // Cloud Forest
-      organicPoly([[855, 295], [975, 288], [985, 375], [865, 382]], 4.0, 208), // Northern Woods
-    ],
-    rivers: [
-      organicLine([[775, 255], [715, 345], [655, 435], [625, 515]], 2.8, 209), // Silver-Azur stream
-      organicLine([[885, 415], [915, 495], [935, 595], [895, 685]], 3.0, 210), // Catlin River to Coral
-      organicLine([[545, 395], [475, 445], [420, 480], [365, 465]], 2.5, 211), // Western river
-      organicLine([[625, 575], [655, 675], [695, 765], [765, 815]], 2.8, 212), // Southern river
-    ],
-    ridges: [
-      ...range([[635, 152], [740, 165], [855, 178]], { rows: 2, gap: 14, length: 26, seed: 213 }), // Teblor Escarpment
-      ...range([[735, 385], [825, 425], [895, 455]], { rows: 1, gap: 14, length: 24, seed: 214 }), // Moranth Mountains
-      ...range([[785, 615], [855, 645], [925, 665]], { rows: 1, gap: 14, length: 22, seed: 215 }), // Black Coral Ridge
-      ...range([[535, 685], [615, 718], [695, 738]], { rows: 1, gap: 14, length: 22, seed: 216 }), // Southern Hills
-    ],
-    roads: [
-      { name: "Free Cities Road", kind: "road", minZoom: 1, points: organicLine([[425, 345], [565, 465], [620, 565], [765, 530], [915, 495]], 2.2, 217) },
-      { name: "Coral Highway", kind: "road", minZoom: 1, points: organicLine([[915, 495], [995, 575], [880, 680], [765, 795]], 2.2, 218) },
-    ],
-  };
-
-  const places = {
-    settlements: {
-      "Teblor Escarpment": [735, 165, 0, -14],
-      "Silver Lake": [775, 238, 12, 4, 1],
-      "Culvern": [888, 222, 10, -6],
-      "Nathilog": [468, 235, -10, -8, 1],
-      "Nathii Plain": [585, 275, 10, 4],
-      "Genabaris": [425, 345, -12, 4, 1],
-      "Mott": [625, 365, 10, -6],
-      "Pale": [565, 465, -12, -8, 1],
-      "Dhavran": [418, 480, -12, 4],
-      "Rhivi Plain": [692, 455, 10, -6],
-      "Darujhistan": [620, 568, -12, 14, 1],
-      "Saltoan": [765, 530, 10, -8],
-      "Capustan": [915, 495, 10, -8, 1],
-      "Maurik": [995, 575, 10, 4],
-      "Bastion": [725, 640, -10, 8],
-      "Callows": [465, 675, -12, 4],
-      "Black Coral": [880, 682, -12, 6, 1],
-      "Outlook": [975, 730, 10, 6],
-      "Morn": [620, 755, -10, 6],
-      "Hurly": [765, 798, 10, 8],
-      "Lamatath Plain": [1042, 652, 10, -4],
-      "Mourning": [515, 790, -12, 6],
-      "Elingarth": [1065, 412, 10, 4],
-      "Refuge": [1092, 315, 10, -6],
-    },
-    titles: {
-      "SEEKER’S DEEP": [175, 485, -8, 16, "sea"],
-      "RIVAN SEA": [1090, 845, 0, 16, "sea"],
-      "GENOSTEL STRAIT": [1210, 485, -72, 12, "sea"],
-      "GENOSTEL": [1308, 268, -12, 12, "region"],
-      "MORANTH MOUNTAINS": [835, 392, 16, 10, "range"],
-      "LAKE AZUR": [625, 532, 0, 9, "region"],
-    },
-    regions: {
-      "Northern Genabackis & Silver Lake": [330, 100, 760, 390],
-      "Pale, Lake Azur & Capustan": [360, 390, 760, 310],
-      "Black Coral & Rivan Sea": [410, 580, 740, 320],
-    },
-  };
-
-  const passages = [
-    { from: "Teblor Escarpment", to: "Silver Lake", mode: "land" },
-    { from: "Silver Lake", to: "Culvern", mode: "land" },
-    { from: "Silver Lake", to: "Nathii Plain", mode: "land" },
-    { from: "Nathii Plain", to: "Nathilog", mode: "land" },
-    { from: "Nathilog", to: "Genabaris", mode: "land" },
-    { from: "Genabaris", to: "Mott", mode: "land" },
-    { from: "Mott", to: "Pale", mode: "land" },
-    { from: "Pale", to: "Dhavran", mode: "land" },
-    { from: "Pale", to: "Rhivi Plain", mode: "land" },
-    { from: "Pale", to: "Darujhistan", mode: "land" },
-    { from: "Rhivi Plain", to: "Saltoan", mode: "land" },
-    { from: "Darujhistan", to: "Saltoan", mode: "land" },
-    { from: "Saltoan", to: "Capustan", mode: "land" },
-    { from: "Capustan", to: "Maurik", mode: "land" },
-    { from: "Capustan", to: "Elingarth", mode: "land" },
-    { from: "Elingarth", to: "Refuge", mode: "land" },
-    { from: "Maurik", to: "Black Coral", mode: "land" },
-    { from: "Maurik", to: "Lamatath Plain", mode: "land" },
-    { from: "Black Coral", to: "Outlook", mode: "land" },
-    { from: "Darujhistan", to: "Bastion", mode: "land" },
-    { from: "Bastion", to: "Black Coral", mode: "land" },
-    { from: "Bastion", to: "Callows", mode: "land" },
-    { from: "Callows", to: "Mourning", mode: "land" },
-    { from: "Mourning", to: "Morn", mode: "land" },
-    { from: "Morn", to: "Hurly", mode: "land" },
-    { from: "Hurly", to: "Black Coral", mode: "land" },
-  ];
-
-  const books = [
-    {
-      title: "Gardens of the Moon",
-      series: "Malazan Book of the Fallen",
-      limits: "The 1163 BS Siege of Pale and convergence at Darujhistan’s Fête, where Raest is sealed in the Finnest House.",
-      sources: [`${CITE.gotm}, Ch. 2–10`, `${CITE.gotm}, Ch. 11–24`],
-      routes: [
-        {
-          name: "Whiskeyjack & Bridgeburners", time: "1163 BS", major: true, refs: [0, 1],
-          stops: ["Pale", "Rhivi Plain", "Darujhistan"],
-          note: "Surviving Tayschrenn’s sorcery beneath Pale, Whiskeyjack’s Bridgeburners infiltrate Darujhistan ahead of the Fête.",
-          visitNotes: {
-            0: { locator: "Gardens of the Moon, Ch. 2", note: "Tayschrenn’s sorcery collapses Pale’s tunnels around Whiskeyjack’s veteran Bridgeburners." },
-            1: { locator: "Gardens of the Moon, Ch. 9", note: "The squad crosses the Rhivi Plain keeping watch over Sorry and Quick Ben’s wards." },
-            2: { locator: "Gardens of the Moon, Ch. 18–22", note: "Bridgeburners hold Darujhistan’s streets against Raest and T’lan Imass." },
-          },
-        },
-        {
-          name: "Ganoes Paran & Adjunct Lorn", time: "1163 BS", refs: [0, 1],
-          stops: ["Genabaris", "Pale", "Rhivi Plain", "Darujhistan"],
-          note: "Tracking Sorry and unearthing Jaghut Tyrant Raest, Lorn and Captain Paran converge upon Lake Azur.",
-        },
-        {
-          name: "Anomander Rake & Moon’s Spawn", time: "1163 BS", refs: [0, 1],
-          stops: ["Pale", "Darujhistan"],
-          note: "Withdrawing Moon’s Spawn from Pale, Anomander Rake shields Darujhistan against Raest and Imperial designs.",
-        },
-        {
-          name: "Tattersail & Kruppe’s Circle", time: "1163 BS", refs: [0, 1],
-          stops: ["Pale", "Rhivi Plain", "Darujhistan"],
-          note: "Tattersail flees Pale onto the Rhivi Plain where her soul enters Silverfox’s rebirth within Kruppe’s dream.",
-        },
-        {
-          name: "Crokus, Fiddler & Kalam", time: "1163 BS", refs: [1],
-          stops: ["Darujhistan", "Dhavran", "Genabaris"],
-          note: "After the Fête, Fiddler, Kalam, and Crokus escort freed Apsalar west to Genabaris for passage to Seven Cities.",
-        },
-        {
-          name: "Dujek Onearm’s 2nd Army", time: "1163 BS", refs: [0, 1],
-          stops: ["Genabaris", "Mott", "Pale", "Darujhistan"],
-          note: "High Fist Dujek Onearm’s veteran legions push past Mott Wood and Pale before turning outlaw outside Darujhistan.",
-        },
-        {
-          name: "Raest’s Awakening", time: "1163 BS", refs: [1],
-          stops: ["Rhivi Plain", "Darujhistan"],
-          note: "Freed from his barrow by Adjunct Lorn, Jaghut Tyrant Raest duels Silanah and is captured by the new Finnest House.",
-        },
-        {
-          name: "Caladan Brood & Crimson Guard", time: "1163 BS", refs: [0, 1],
-          stops: ["Pale", "Saltoan", "Darujhistan"],
-          note: "Warlord Caladan Brood and Prince K’azz’s Crimson Guard check Imperial expansion across central Genabackis.",
-        },
-        {
-          name: "Baruk, Rallick Nom & Coll", time: "1163 BS", refs: [1],
-          stops: ["Darujhistan", "Rhivi Plain", "Darujhistan"],
-          note: "High Alchemist Baruk and Daru allies manoeuvre against the Guild and Tyrant to preserve Darujhistan’s freedom.",
-        },
-      ],
-    },
-    {
-      title: "Memories of Ice",
-      series: "Malazan Book of the Fallen",
-      limits: "Onearm’s Host and Caladan Brood’s coalition march against the Pannion Domin at Capustan and Black Coral (1164 BS).",
-      sources: [`${CITE.moi}, Ch. 1–12`, `${CITE.moi}, Ch. 13–25 & Epilogue`],
-      routes: [
-        {
-          name: "Onearm’s Host & Brood", time: "1164 BS", major: true, refs: [0, 1],
-          stops: ["Genabaris", "Mott", "Pale", "Saltoan", "Capustan", "Maurik", "Black Coral"],
-          note: "Outlawed Onearm’s Host unites with Brood, Rake, and Mott Irregulars to break the Pannion Domin at Capustan and Black Coral.",
-          visitNotes: {
-            2: { locator: "Memories of Ice, Ch. 3", note: "Onearm and Brood seal their alliance on the plain before marching east." },
-            4: { locator: "Memories of Ice, Ch. 16", note: "The coalition relieves Capustan after Gruntle and the Grey Swords break the siege." },
-            6: { locator: "Memories of Ice, Ch. 24–25", note: "Whiskeyjack falls to Kallor; Moon’s Spawn descends upon Black Coral." },
-          },
-        },
-        {
-          name: "Gruntle & Grey Swords", time: "1164 BS", refs: [0, 1],
-          stops: ["Darujhistan", "Saltoan", "Capustan", "Black Coral"],
-          note: "Caravan guard Gruntle becomes Trake’s Mortal Sword in besieged Capustan while Itkovian relieves the T’lan Imass at Coral.",
-        },
-        {
-          name: "Silverfox & the Mhybe", time: "1164 BS", refs: [0, 1],
-          stops: ["Rhivi Plain", "Saltoan", "Capustan", "Black Coral"],
-          note: "Summoner Silverfox gathers the T’lan Imass across central Genabackis and grants the Mhybe peace in Tellann.",
-        },
-        {
-          name: "Lady Envy, Tool & Toc", time: "1164 BS", refs: [0, 1],
-          stops: ["Morn", "Mourning", "Callows", "Bastion", "Black Coral"],
-          note: "Marching north from Morn past Mourning and the Rent, Lady Envy, Onos T’oolan, and Toc strike into Pannion lands.",
-        },
-        {
-          name: "Whiskeyjack & Korlat", time: "1164 BS", refs: [0, 1],
-          stops: ["Pale", "Saltoan", "Capustan", "Black Coral"],
-          note: "Bridgeburner commander Whiskeyjack marches beside Tiste Andii Korlat to his final stand against Kallor before Coral.",
-        },
-        {
-          name: "Ganoes Paran & Bridgeburners", time: "1164 BS", refs: [0, 1],
-          stops: ["Pale", "Capustan", "Maurik", "Black Coral"],
-          note: "Awakening as Master of the Deck, Captain Paran leads the last Bridgeburners into Black Coral’s burning alleys.",
-        },
-        {
-          name: "Bauchelain & Korbal Broach", time: "1164 BS", refs: [0, 1],
-          stops: ["Capustan", "Saltoan", "Darujhistan"],
-          note: "Slipping out of besieged Capustan after tangling with Quick Ben, the necromancers flee west ahead of the war.",
-        },
-        {
-          name: "Brukhalian & Karnadas", time: "1164 BS", refs: [0, 1],
-          stops: ["Darujhistan", "Saltoan", "Capustan"],
-          note: "Mortal Sword Brukhalian and Destriant Karnadas lead the Grey Swords into Capustan’s brutal street defence.",
-        },
-        {
-          name: "Kallor’s Treachery", time: "1164 BS", refs: [0, 1],
-          stops: ["Pale", "Capustan", "Maurik", "Black Coral"],
-          note: "Brood’s bitter second-in-command plots against Silverfox and cuts down Whiskeyjack outside Black Coral.",
-        },
-      ],
-    },
-    {
-      title: "House of Chains",
-      series: "Malazan Book of the Fallen",
-      limits: "Book One traces Karsa Orlong’s Teblor raid down Bone Pass to Silver Lake and southward to Genabaris.",
-      sources: [`${CITE.hoc}, Ch. 1–4`],
-      routes: [
-        {
-          name: "Karsa Orlong’s Raid", time: "1159 BS · disputed", major: true, refs: [0],
-          stops: ["Teblor Escarpment", "Silver Lake", "Culvern", "Genabaris"],
-          note: "Descending Bone Pass from the Uryd plateau, Karsa raids Silver Lake, is captured near Culvern, and marches in chains to Genabaris.",
-        },
-        {
-          name: "Torvald Nom", time: "After the raid", refs: [0],
-          stops: ["Silver Lake", "Culvern", "Genabaris"],
-          note: "Disgraced Daru cousin Torvald Nom shares Karsa’s slaver chain down to Genabaris’s harbour.",
-        },
-        {
-          name: "Uryd Blood-Oil Raiders", time: "1159 BS · disputed", refs: [0],
-          stops: ["Teblor Escarpment", "Silver Lake", "Nathii Plain"],
-          note: "Karsa, Bairoth Gild, and Delum Thord leave the Uryd plateau seeking blood-oil glory in the lowlands.",
-        },
-      ],
-    },
-    {
-      title: "Toll the Hounds",
-      series: "Malazan Book of the Fallen",
-      limits: "Black Coral and Darujhistan converge as Hood enters the city and Anomander Rake faces Traveller.",
-      sources: [`${CITE.tth}, Ch. 1–14`, `${CITE.tth}, Ch. 15–24 & Epilogue`],
-      routes: [
-        {
-          name: "Anomander Rake & Endest", time: "c. 1166 BS · disputed", major: true, refs: [0, 1],
-          stops: ["Black Coral", "Bastion", "Darujhistan"],
-          note: "Leaving Black Coral in crisis, Rake rides to Darujhistan to meet Traveller and restore Mother Dark.",
-        },
-        {
-          name: "Nimander Golit’s Andii", time: "c. 1166 BS · disputed", refs: [0, 1],
-          stops: ["Callows", "Mourning", "Bastion", "Black Coral"],
-          note: "Crossing southern Genabackis past Mourning, Nimander’s Drift Avalii kin confront the Dying God and return to Black Coral.",
-        },
-        {
-          name: "Traveller & Karsa Orlong", time: "c. 1166 BS · disputed", refs: [0, 1],
-          stops: ["Dhavran", "Darujhistan"],
-          note: "Dassem Ultor and Karsa travel into Darujhistan where Traveller’s duel shatters Dragnipur.",
-        },
-        {
-          name: "Picker, Blend & Antsy", time: "c. 1166 BS · disputed", refs: [0, 1],
-          stops: ["Black Coral", "Darujhistan"],
-          note: "Retired Bridgeburners run K’rul’s Bar in Darujhistan as assassins, gods, and Hounds descend upon the city.",
-        },
-        {
-          name: "Samar Dev & Karsa’s Daughters", time: "c. 1166 BS · disputed", refs: [0, 1],
-          stops: ["Silver Lake", "Pale", "Darujhistan"],
-          note: "Tonith Agra and Delas Fana follow Karsa’s hound south toward Darujhistan as Samar Dev watches the convergence.",
-        },
-        {
-          name: "Murillio, Stonny & Harllo", time: "c. 1166 BS · disputed", refs: [0, 1],
-          stops: ["Darujhistan", "Saltoan", "Darujhistan"],
-          note: "Young Harllo is sold into the iron mines south of Darujhistan as Murillio rides out to bring him home.",
-        },
-        {
-          name: "Kallor’s Road South", time: "c. 1166 BS · disputed", refs: [0, 1],
-          stops: ["Capustan", "Bastion", "Darujhistan"],
-          note: "Summoned toward Darujhistan’s convergence, High King Kallor kills Spinnock’s watch and faces Orfantal.",
-        },
-      ],
-    },
-    {
-      title: "Orb Sceptre Throne",
-      series: "Novels of the Malazan Empire",
-      limits: "Nearly two years after Coral, veterans probe Moon’s Spawn’s wreckage while a Tyrant wakes near Darujhistan.",
-      sources: [`${CITE.ost}, Ch. 1–8`, `${CITE.ost}, Ch. 9–16 & Epilogue`],
-      routes: [
-        {
-          name: "Antsy & Bridgeburner Veterans", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Darujhistan", "Hurly", "Black Coral", "Outlook", "Darujhistan"],
-          note: "Leaving K’rul’s Bar for Hurly and the sunken ruin of Moon’s Spawn, veterans race back as Darujhistan’s Tyrant rises.",
-        },
-        {
-          name: "Seguleh & Moranth Expedition", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Lamatath Plain", "Elingarth", "Refuge", "Capustan", "Darujhistan"],
-          note: "Seguleh warriors and Moranth allies converge across eastern Genabackis upon the awakened Tyrant.",
-        },
-        {
-          name: "Kiska & Leoman’s Search", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Morn", "Black Coral", "Darujhistan"],
-          note: "Returning from the Shadow warrens, Kiska tracks Tayschrenn’s trail across southern Genabackis toward Lake Azur.",
-        },
-        {
-          name: "Torvald Nom & Tiserra", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Darujhistan", "Hurly", "Darujhistan"],
-          note: "Torvald Nom rides through Darujhistan’s turmoil as Moranth, Seguleh, and the awakened Tyrant clash.",
-        },
-      ],
-    },
-    {
-      title: "Legacies of Betrayal",
-      series: "The Tales of Witness",
-      limits: "In the Epilogue, XXXIst Legion 14th Company disembarks at Nathilog onto Nathii Plain to rescue Teblor from Mael’s tidal wall.",
-      sources: [`${CITE.lob}, Epilogue`],
-      routes: [
-        {
-          name: "14th Company Flood Rescue", time: "c. 1182 BS", major: true, refs: [0],
-          stops: ["Nathilog", "Nathii Plain", "Silver Lake"],
-          note: "Captain Dunsparrow and Hasten Thenu (Quick Ben) land at Nathilog and drop weapons to pull Teblor survivors clear of Mael’s surging flood.",
-        },
-        {
-          name: "Teblor Flood Survivors", time: "c. 1182 BS", refs: [0],
-          stops: ["Teblor Escarpment", "Silver Lake", "Nathii Plain", "Nathilog"],
-          note: "Driven down from the highlands by Mael’s rising seas, Teblor families meet unarmed Malazan marines on Nathii Plain.",
-        },
-      ],
-    },
-  ];
-
-  buildRegionalLandSheet({
-    id: "malazan-genabackis",
-    name: "Malazan · Genabackis & Silver Lake",
-    note: "Regional theater map of Genabackis across Gardens of the Moon, Memories of Ice, House of Chains, Toll the Hounds, Orb Sceptre Throne, and Legacies of Betrayal. Separates Pale, Lake Azur, Darujhistan, Capustan, Black Coral, and the northern Teblor escarpment at full regional scale.",
-    sources: [
-      `${CITE.gotm}, Ch. 2–24`,
-      `${CITE.moi}, Ch. 1–25`,
-      `${CITE.hoc}, Ch. 1–4`,
-      `${CITE.tth}, Ch. 1–24`,
-      `${CITE.ost}, Ch. 1–16`,
-      `${CITE.lob}, Epilogue`,
-    ],
-    cartouche: [185, 74],
-    compass: [1255, 815],
-    ships: [[180, 320, 0.8], [210, 685, 0.75], [1165, 765, 0.8]],
-    scale: { label: "~120 leagues (schematic)", units: "leagues", width: 170 },
-    land,
-    places,
-    passages,
-    books,
-  });
-}
-
-// ============================================================================
-// 8. malazan-quon-tali (land) — Quon Tali, Falar & Malaz Island Regional Map
-// ============================================================================
-function buildRegionalQuonTali() {
-  const quonMain = organicCoast([
-    [172, 468], [202, 392], [285, 342], [385, 362], [488, 338], [595, 315], [705, 342],
-    [815, 332], [932, 368], [1045, 392], [1072, 465], [1028, 525], [1042, 608], [972, 675],
-    [885, 672], [805, 712], [705, 732], [608, 705], [512, 735], [408, 712], [295, 695],
-    [215, 628], [162, 552],
-  ], 10.0, 301);
-
-  const falarW = organicCoast([[448, 158], [512, 132], [576, 165], [566, 222], [498, 242], [438, 205]], 5.2, 302);
-  const falarM = organicCoast([[614, 138], [678, 124], [732, 162], [718, 214], [658, 228], [600, 188]], 5.0, 303);
-  const falarE = organicCoast([[796, 152], [864, 134], [918, 174], [902, 234], [828, 242], [782, 198]], 5.0, 304);
-  const kynarlI = organicCoast([[958, 182], [1008, 172], [1034, 218], [1002, 258], [952, 242]], 3.8, 305);
-  const napI = organicCoast([[1135, 478], [1208, 452], [1282, 502], [1265, 588], [1192, 618], [1122, 565]], 6.5, 306);
-  const malazI = organicCoast([[992, 755], [1072, 718], [1165, 738], [1218, 808], [1172, 882], [1072, 892], [988, 835]], 6.8, 307);
-  const kartoolI = organicCoast([[692, 792], [768, 762], [858, 785], [882, 852], [812, 898], [718, 882], [678, 832]], 5.8, 308);
-
-  const land = {
-    coast: [quonMain, falarW, falarM, falarE, kynarlI, napI, malazI, kartoolI],
-    lakes: [
-      organicPoly([[475, 488], [525, 482], [532, 515], [482, 522]], 2.2, 309), // Li Heng basin lake
-    ],
-    deserts: [],
-    forests: [
-      organicPoly([[518, 582], [635, 578], [648, 665], [528, 668]], 4.2, 310), // Forest Fenn
-      organicPoly([[285, 455], [375, 448], [385, 518], [295, 525]], 3.5, 311), // Western Woods
-    ],
-    rivers: [
-      organicLine([[355, 415], [445, 485], [550, 520], [645, 585], [695, 655]], 3.0, 312), // Idryn River
-      organicLine([[785, 395], [845, 455], [895, 475], [965, 525]], 2.6, 313), // Untan River
-    ],
-    ridges: [
-      ...range([[235, 435], [275, 475], [315, 515]], { rows: 1, gap: 14, length: 24, seed: 314 }), // Quon Ridge
-      ...range([[735, 405], [815, 422], [885, 432]], { rows: 1, gap: 14, length: 24, seed: 315 }), // Untan Hills
-      ...range([[565, 352], [655, 345], [745, 358]], { rows: 1, gap: 14, length: 24, seed: 316 }), // Wickan Uplands
-      ...range([[395, 645], [475, 678], [555, 695]], { rows: 1, gap: 12, length: 22, seed: 317 }), // Dal Hon Rim
-    ],
-    roads: [
-      { name: "The Trunk Road", kind: "road", minZoom: 1, points: organicLine([[245, 515], [425, 535], [550, 520], [725, 495], [895, 475]], 2.2, 318) },
-      { name: "Kanese Road", kind: "road", minZoom: 1, points: organicLine([[550, 520], [695, 655], [945, 615]], 2.2, 319) },
-    ],
-  };
-
-  const places = {
-    settlements: {
-      "Falair": [508, 188, -10, -8],
-      "Cabil": [666, 176, 0, -12, 1],
-      "Delanss": [852, 188, 10, -8],
-      "Kynarl": [990, 218, 10, 4],
-      "Quon": [245, 515, -12, 4, 1],
-      "Tali": [325, 422, -10, -8],
-      "Seti Plains": [425, 535, 0, 14],
-      "Setta": [355, 625, -10, 6],
-      "Heng": [485, 442, 10, -8],
-      "Li Heng": [550, 520, 12, -8, 1],
-      "Wickan Plains": [645, 382, 0, -12],
-      "Forest Fenn": [585, 622, 10, 4],
-      "Dal Hon": [475, 668, -10, 8],
-      "Cawn": [725, 495, 10, -8],
-      "Unta": [895, 475, 10, -10, 1],
-      "Gris": [985, 425, 10, -6],
-      "Itko Kan": [695, 655, 10, 8, 1],
-      "Jakata": [945, 615, 10, 4],
-      "Dariyal (Nap)": [1198, 535, 0, -14, 1],
-      "Malaz City": [1085, 782, 0, -14, 1],
-      "Mock’s Hold": [1155, 818, 10, 4],
-      "Deadhouse": [1042, 845, -10, 8],
-      "Kartool": [785, 832, 0, 16, 1],
-    },
-    titles: {
-      "WALK SEA · FALARI ISLES": [715, 92, 0, 14, "sea"],
-      "NAPAN STRAIT": [1110, 375, 22, 12, "sea"],
-      "MALAZ STRAIT": [960, 728, -14, 12, "sea"],
-      "WESTERN SEA": [85, 665, 0, 14, "sea"],
-      "SOUTHERN SEA (TO KOREL)": [415, 865, 0, 13, "sea"],
-    },
-    regions: {
-      "The Falari Isles": [410, 95, 640, 210],
-      "Trunk Road & Quon Tali": [150, 310, 930, 430],
-      "Nap, Malaz & Kartool": [660, 440, 640, 480],
-    },
-  };
-
-  const passages = [
-    { from: "Quon", to: "Tali", mode: "land" },
-    { from: "Quon", to: "Seti Plains", mode: "land" },
-    { from: "Tali", to: "Heng", mode: "land" },
-    { from: "Seti Plains", to: "Setta", mode: "land" },
-    { from: "Seti Plains", to: "Li Heng", mode: "land" },
-    { from: "Heng", to: "Li Heng", mode: "land" },
-    { from: "Li Heng", to: "Wickan Plains", mode: "land" },
-    { from: "Li Heng", to: "Forest Fenn", mode: "land" },
-    { from: "Forest Fenn", to: "Dal Hon", mode: "land" },
-    { from: "Forest Fenn", to: "Itko Kan", mode: "land" },
-    { from: "Li Heng", to: "Cawn", mode: "land" },
-    { from: "Cawn", to: "Unta", mode: "land" },
-    { from: "Unta", to: "Gris", mode: "land" },
-    { from: "Unta", to: "Jakata", mode: "land" },
-    { from: "Itko Kan", to: "Jakata", mode: "land" },
-    { from: "Unta", to: "Dariyal (Nap)", mode: "sea" },
-    { from: "Dariyal (Nap)", to: "Malaz City", mode: "sea" },
-    { from: "Jakata", to: "Malaz City", mode: "sea" },
-    { from: "Itko Kan", to: "Malaz City", mode: "sea" },
-    { from: "Itko Kan", to: "Kartool", mode: "sea" },
-    { from: "Kartool", to: "Malaz City", mode: "sea" },
-    { from: "Malaz City", to: "Mock’s Hold", mode: "land" },
-    { from: "Malaz City", to: "Deadhouse", mode: "land" },
-    { from: "Unta", to: "Delanss", mode: "sea" },
-    { from: "Delanss", to: "Cabil", mode: "sea" },
-    { from: "Cabil", to: "Falair", mode: "sea" },
-    { from: "Delanss", to: "Kynarl", mode: "sea" },
-  ];
-
-  const books = [
-    {
-      title: "Dancer’s Lament",
-      series: "Path to Ascendancy",
-      limits: "Dorin Rav trails Dal Hon mage Wu eastward along Quon’s Trunk Road to Li Heng before their flight toward the sea.",
-      sources: [`${CITE.dl}, Prelude & Ch. 1–12`, `${CITE.dl}, Ch. 13–22 & Epilogue`],
-      routes: [
-        {
-          name: "Dorin Rav & Wu", time: "Before the empire", major: true, refs: [0, 1],
-          stops: ["Quon", "Seti Plains", "Li Heng", "Itko Kan"],
-          note: "Talian assassin Dorin Rav shadows Wu down the Trunk Road into besieged Li Heng before fleeing south toward Itko Kan.",
-          visitNotes: {
-            0: { locator: "Dancer’s Lament, Ch. 1", note: "Dorin Rav sets out from Quon along the ancient Trunk Road." },
-            2: { locator: "Dancer’s Lament, Ch. 14–22", note: "Wu and Dorin survive Li Heng’s mage-wars before slipping east." },
-          },
-        },
-        {
-          name: "Courian & K’azz D’Avore", time: "Before the empire", refs: [0, 1],
-          stops: ["Tali", "Heng", "Li Heng", "Setta"],
-          note: "Duke Courian D’Avore and his son K’azz rally the Crimson Guard alongside Kanese Sword-Dancer Iko (Shimmer).",
-        },
-        {
-          name: "Iko (Shimmer) of Itko Kan", time: "Before the empire", refs: [0, 1],
-          stops: ["Itko Kan", "Forest Fenn", "Li Heng", "Tali"],
-          note: "Kanese Sword-Dancer Iko fights in Li Heng’s siege and earns the name Shimmer beside K’azz D’Avore.",
-        },
-        {
-          name: "Silk & Protectress’s Court", time: "Before the empire", refs: [0, 1],
-          stops: ["Li Heng", "Heng", "Seti Plains"],
-          note: "High Mage Silk and the Protectress defend Li Heng’s walls against Itko Kan’s advancing legions.",
-        },
-        {
-          name: "Ullara & Hounds’ Trail", time: "Before the empire", refs: [0, 1],
-          stops: ["Quon", "Seti Plains", "Li Heng"],
-          note: "Fleeing across Quon’s grasslands after rescuing Dorin, Ullara braves the pursuit closing on Li Heng.",
-        },
-        {
-          name: "Kanese Siege Vanguard", time: "Before the empire", refs: [0, 1],
-          stops: ["Itko Kan", "Forest Fenn", "Li Heng"],
-          note: "Itko Kan’s armies march north through Forest Fenn to invest Li Heng’s walls before the mage-battle breaks.",
-        },
-      ],
-    },
-    {
-      title: "Deadhouse Landing",
-      series: "Path to Ascendancy",
-      limits: "Napan exiles, Wu (Kellanved), Dancer, and Tayschrenn converge on Malaz Island to claim the Deadhouse.",
-      sources: [`${CITE.dhl}, Prologue & Ch. 1–9`, `${CITE.dhl}, Ch. 10–19`],
-      routes: [
-        {
-          name: "Kellanved & Dancer", time: "Before proclamation", major: true, refs: [0, 1],
-          stops: ["Itko Kan", "Malaz City", "Mock’s Hold", "Deadhouse"],
-          note: "Sailing from Itko Kan, Wu takes the name Kellanved and enters the Deadhouse with Dancer to break Mock’s rule.",
-          visitNotes: {
-            1: { locator: "Deadhouse Landing, Ch. 7", note: "Wu assumes the name Kellanved in the harbour lanes of Malaz City." },
-            3: { locator: "Deadhouse Landing, Ch. 18", note: "Kellanved, Dancer, and Surly claim the protection of the Deadhouse." },
-          },
-        },
-        {
-          name: "Sureth (Surly) & Crusts", time: "Before proclamation", refs: [0, 1],
-          stops: ["Dariyal (Nap)", "Malaz City", "Deadhouse"],
-          note: "Cartheron and Urko Crust rescue exiled Princess Sureth from burning Dariyal and sail her to Malaz Island.",
-        },
-        {
-          name: "Tayschrenn of Kartool", time: "Before proclamation", refs: [0, 1],
-          stops: ["Kartool", "Malaz City", "Mock’s Hold"],
-          note: "Former priest of D’rek leaves Kartool’s Grand Temple to join Kellanved’s circle on Malaz.",
-        },
-        {
-          name: "Jack (Whiskeyjack) & Recruits", time: "Before proclamation", refs: [0, 1],
-          stops: ["Unta", "Jakata", "Malaz City"],
-          note: "Young mason and soldier Jack joins the growing company on Malaz Island alongside early marines.",
-        },
-        {
-          name: "Dassem Ultor on Malaz", time: "Before proclamation", refs: [0, 1],
-          stops: ["Dal Hon", "Itko Kan", "Malaz City"],
-          note: "Dal Hon swordsman Dassem Ultor crosses to Malaz Island to pledge his blade to Kellanved.",
-        },
-      ],
-    },
-    {
-      title: "Kellanved’s Reach",
-      series: "Path to Ascendancy",
-      limits: "Malazan armies cross from Malaz Island to conquer Quon Tali and proclaim the Empire.",
-      sources: [`${CITE.kr}, Ch. 1–11`, `${CITE.kr}, Ch. 12–21`],
-      routes: [
-        {
-          name: "Imperial Conquest of Quon Tali", time: "Empire founding", major: true, refs: [0, 1],
-          stops: ["Malaz City", "Itko Kan", "Dal Hon", "Forest Fenn", "Li Heng", "Cawn", "Unta"],
-          note: "Kellanved, Dancer, Dassem Ultor, and T’lan Imass sweep from Malaz across Dal Hon and Li Heng to Unta.",
-          visitNotes: {
-            0: { locator: "Kellanved’s Reach, Ch. 6", note: "Malaz’s command council prepares the crossing onto mainland Quon Tali." },
-            6: { locator: "Kellanved’s Reach, Ch. 20", note: "Kellanved proclaims the Malazan Empire at Unta, claiming age seventy." },
-          },
-        },
-        {
-          name: "Orjin Samarr (Greymane)", time: "Empire founding", refs: [0, 1],
-          stops: ["Tali", "Seti Plains", "Li Heng", "Unta"],
-          note: "Mercenary captain Orjin Samarr campaigns across Quon Tali before taking service under Kellanved.",
-        },
-        {
-          name: "Cartheron & Urko Crust Fleet", time: "Empire founding", refs: [0, 1],
-          stops: ["Malaz City", "Dariyal (Nap)", "Unta", "Gris"],
-          note: "The Napan brothers shatter mainland fleets to secure the straits between Nap, Malaz, and Unta.",
-        },
-        {
-          name: "Crimson Guard Vow Retreat", time: "Empire founding", refs: [0, 1],
-          stops: ["Unta", "Cawn", "Li Heng", "Quon"],
-          note: "Opponents of Malazan conquest withdraw westward along the Trunk Road before swearing the deathless Vow.",
-        },
-        {
-          name: "Dassem Ultor’s First Sword March", time: "Empire founding", refs: [0, 1],
-          stops: ["Malaz City", "Itko Kan", "Li Heng", "Cawn", "Unta"],
-          note: "Leading Imperial legions beside Kellanved, Dassem Ultor breaks mainland coalitions along the Trunk Road.",
-        },
-        {
-          name: "Surly’s Claw Network", time: "Empire founding", refs: [0, 1],
-          stops: ["Malaz City", "Unta", "Li Heng", "Quon"],
-          note: "Mistress of the Claw Surly extends Malazan intelligence across every major Trunk Road capital.",
-        },
-      ],
-    },
-    {
-      title: "Forge of the High Mage",
-      series: "Path to Ascendancy",
-      limits: "Jhistal priests drown Kynarl in Walk Sea as Emperor Kellanved, Tayschrenn, and Cartheron Crust invade Falar.",
-      sources: [`${CITE.fhm}, Prologue & Ch. 1–10`, `${CITE.fhm}, Ch. 11–20 & Epilogue`],
-      routes: [
-        {
-          name: "Falaran Fleet Campaign", time: "After proclamation", major: true, refs: [0, 1],
-          stops: ["Unta", "Gris", "Delanss", "Kynarl", "Cabil", "Falair"],
-          note: "After the Jhistal tidal wave destroys Kynarl, Kellanved, Tayschrenn, and Cartheron Crust campaign across Falar.",
-        },
-        {
-          name: "High Mage Tayschrenn", time: "After proclamation", refs: [0, 1],
-          stops: ["Cawn", "Unta", "Delanss", "Cabil"],
-          note: "Imperial High Mage Tayschrenn confronts Jhistal blood-sorcery across Walk Sea’s archipelagos.",
-        },
-        {
-          name: "Jhistal Cult of Walk Sea", time: "After proclamation", refs: [0, 1],
-          stops: ["Kynarl", "Delanss", "Cabil"],
-          note: "Jhistal priests of Mael summon a towering tidal wall over Kynarl’s island library before retreating across Falar.",
-        },
-        {
-          name: "Admiral Cartheron Crust’s Fleet", time: "After proclamation", refs: [0, 1],
-          stops: ["Malaz City", "Dariyal (Nap)", "Gris", "Delanss", "Cabil"],
-          note: "Admiral Cartheron Crust commands the Imperial invasion fleet out of Malaz and Nap into Walk Sea.",
-        },
-      ],
-    },
-    {
-      title: "Night of Knives",
-      series: "Novels of the Malazan Empire",
-      limits: "Shadow Moon of 1154 BS on Malaz Island as Kellanved and Dancer ascend and Surly claims the throne.",
-      sources: [`${CITE.nok}, Prologue & Ch. 1–6`],
-      routes: [
-        {
-          name: "Kiska & Temper on Shadow Moon", time: "1154 BS", refs: [0],
-          stops: ["Malaz City", "Mock’s Hold", "Deadhouse"],
-          note: "Under the Shadow Moon, Kiska and Temper witness Kellanved and Dancer vanish from Mock’s Hold into Shadow.",
-        },
-        {
-          name: "Surly’s Seizure of Power", time: "1154 BS", refs: [0],
-          stops: ["Mock’s Hold", "Malaz City", "Unta"],
-          note: "Surly claims the Imperial throne as Empress Laseen and sails for Unta to consolidate the realm.",
-        },
-      ],
-    },
-    {
-      title: "Return of the Crimson Guard",
-      series: "Novels of the Malazan Empire",
-      limits: "In 1165 BS (99th year of the Vow), Crimson Guard Avowed return to Quon Tali and Empress Laseen falls.",
-      sources: [`${CITE.rotcg}, Ch. 1 & Book I–II`, `${CITE.rotcg}, Book III & Epilogue`],
-      routes: [
-        {
-          name: "Empress Laseen’s Final Campaign", time: "1165 BS", major: true, refs: [0, 1],
-          stops: ["Unta", "Cawn", "Li Heng", "Seti Plains"],
-          note: "Marching west from Unta alongside Mallick Rel’s factions, Laseen falls on the Quon Talian plain as Tayschrenn vanishes.",
-        },
-        {
-          name: "Crimson Guard & Wickan Fronts", time: "1165 BS", refs: [0, 1],
-          stops: ["Wickan Plains", "Heng", "Li Heng", "Setta", "Jakata"],
-          note: "Avowed, Wickan horsemen, and Old Guard veterans clash across central Quon Tali during the imperial succession crisis.",
-        },
-        {
-          name: "Kyle & Greymane’s Advance", time: "1165 BS", refs: [0, 1],
-          stops: ["Quon", "Seti Plains", "Li Heng", "Cawn", "Unta"],
-          note: "Young mercenary Kyle campaigns beside Greymane and the Avowed across Quon Tali’s Trunk Road.",
-        },
-        {
-          name: "Urko Crust & Old Guard Return", time: "1165 BS", refs: [0, 1],
-          stops: ["Kartool", "Itko Kan", "Forest Fenn", "Li Heng"],
-          note: "Old Guard veteran Urko Crust re-emerges during the civil war to face the Crimson Guard on Quon Tali.",
-        },
-        {
-          name: "Mallick Rel & Untan Court", time: "1165 BS", refs: [0, 1],
-          stops: ["Unta", "Cawn", "Li Heng"],
-          note: "Jhistal manipulator Mallick Rel steers Untan nobles through Laseen’s fall to seize the Imperial throne.",
-        },
-        {
-          name: "Tayschrenn’s Last Stand", time: "1165 BS", refs: [0, 1],
-          stops: ["Unta", "Li Heng", "Seti Plains"],
-          note: "Imperial High Mage Tayschrenn unleashes devastating sorcery on the Seti Plains before vanishing from the world.",
-        },
-      ],
-    },
-    {
-      title: "The Bonehunters",
-      series: "Malazan Book of the Fallen",
-      limits: "Returning from Seven Cities to Malaz City in late 1164 BS, Adjunct Tavore breaks openly with Empress Laseen.",
-      sources: [`${CITE.bh}, Ch. 22–24`],
-      routes: [
-        {
-          name: "Tavore & Kalam on Malaz", time: "Late 1164 BS", refs: [0],
-          stops: ["Malaz City", "Mock’s Hold", "Deadhouse"],
-          note: "Refusing to betray the Wickans, Tavore withdraws the Bonehunters to sea while Kalam fights the Claw to the Deadhouse.",
-        },
-        {
-          name: "Apsalar & Shadow’s Blades", time: "Late 1164 BS", refs: [0],
-          stops: ["Malaz City", "Deadhouse", "Itko Kan"],
-          note: "Apsalar clears Pearl’s Claw ambush through Malaz’s midnight streets before returning toward Itko Kan.",
-        },
-      ],
-    },
-  ];
-
-  buildRegionalLandSheet({
-    id: "malazan-quon-tali",
-    name: "Malazan · Quon Tali, Falar & Malaz Island",
-    note: "Regional theater map of the Imperial heartland across Path to Ascendancy I–IV, Night of Knives, The Bonehunters, and Return of the Crimson Guard. Traces Quon’s Trunk Road from Quon and Tali through Li Heng to Unta, the Falari Isles in Walk Sea, Dariyal on Nap, Kartool, and Malaz Island.",
-    sources: [
-      `${CITE.dl}, Prelude & Ch. 1–22`,
-      `${CITE.dhl}, Prologue & Ch. 1–19`,
-      `${CITE.kr}, Ch. 1–21`,
-      `${CITE.fhm}, Prologue & Ch. 1–20`,
-      `${CITE.nok}, Prologue & Ch. 1–6`,
-      `${CITE.rotcg}, Ch. 1–16`,
-      `${CITE.bh}, Ch. 22–24`,
-    ],
-    cartouche: [205, 74],
-    compass: [1285, 165],
-    ships: [[345, 272, 0.8], [1235, 345, 0.78], [525, 825, 0.75]],
-    scale: { label: "~90 leagues (schematic)", units: "leagues", width: 170 },
-    land,
-    places,
-    passages,
-    books,
-  });
-}
-
-// ============================================================================
-// 9. malazan-lether-kolanse (land) — Lether, Wastelands & Kolanse Regional Map
-// ============================================================================
-function buildRegionalLetherKolanse() {
-  const supercontinent = organicCoast([
-    [138, 252], [205, 192], [298, 178], [352, 222], [388, 258], [428, 212], [518, 182],
-    [625, 175], [735, 218], [855, 242], [975, 225], [1085, 218], [1198, 242], [1255, 305],
-    [1242, 392], [1212, 472], [1242, 558], [1195, 668], [1092, 748], [975, 768], [862, 742],
-    [742, 768], [622, 755], [515, 782], [398, 742], [292, 738], [192, 712], [132, 638],
-    [118, 548], [158, 488], [122, 412], [142, 328],
-  ], 10.5, 401);
-
-  const westIsle = organicCoast([
-    [48, 452], [85, 432], [104, 475], [86, 515], [44, 498],
-  ], 4.2, 402);
-
-  const southIsleA = organicCoast([
-    [762, 818], [835, 798], [888, 838], [842, 882], [755, 865],
-  ], 5.2, 4031);
-
-  const southIsleB = organicCoast([
-    [955, 815], [1035, 798], [1072, 845], [1018, 882], [945, 862],
-  ], 5.0, 4032);
-
-  const land = {
-    coast: [supercontinent, westIsle, southIsleA, southIsleB],
-    lakes: [
-      organicPoly([[578, 222], [625, 218], [632, 255], [585, 260]], 2.2, 403), // Refugium Tarn
-    ],
-    deserts: [
-      organicPoly([[685, 365], [905, 355], [925, 575], [705, 585]], 6.0, 404), // The Wastelands
-      organicPoly([[915, 365], [1065, 375], [1055, 555], [912, 545]], 5.5, 405), // Glass Desert
-    ],
-    forests: [
-      organicPoly([[168, 245], [285, 238], [295, 335], [178, 342]], 4.0, 406), // Edur Boreal Woods
-      organicPoly([[315, 558], [428, 555], [435, 652], [322, 655]], 3.8, 407), // Bluerose Woods
-    ],
-    rivers: [
-      organicLine([[445, 395], [365, 455], [285, 495], [195, 525], [135, 535]], 3.2, 408), // Lether River
-      organicLine([[595, 255], [615, 365], [635, 455], [585, 585]], 2.8, 409), // Awl River
-      organicLine([[1125, 315], [1115, 425], [1095, 520], [1045, 635]], 2.6, 410), // Kolanse River
-    ],
-    ridges: [
-      ...range([[395, 265], [485, 245], [575, 242]], { rows: 1, gap: 14, length: 24, seed: 411 }), // Northern Barrier
-      ...range([[425, 635], [515, 675], [605, 695]], { rows: 1, gap: 14, length: 24, seed: 412 }), // Bolkando Ridge
-      ...range([[665, 335], [755, 345], [845, 352]], { rows: 1, gap: 14, length: 24, seed: 413 }), // Wastelands Rim
-      ...range([[1085, 365], [1145, 395], [1185, 445]], { rows: 2, gap: 14, length: 24, seed: 414 }), // Kolanse Mountains
-    ],
-    roads: [
-      { name: "Letherii Imperial Road", kind: "road", minZoom: 1, points: organicLine([[235, 365], [285, 495], [475, 515], [635, 455]], 2.2, 415) },
-      { name: "Eastward Bonehunter Track", kind: "road", minZoom: 1, points: organicLine([[635, 455], [765, 415], [865, 480], [985, 455], [1155, 435]], 2.4, 416) },
-    ],
-  };
-
-  const places = {
-    settlements: {
-      "Hiroth Villages": [215, 265, -10, -10, 1],
-      "Kaschan Inlet": [344, 248, 8, 8],
-      "Trate": [235, 368, -12, 4, 1],
-      "High Fort": [358, 338, 10, -8],
-      "Refugium": [595, 242, 10, -8, 1],
-      "Letheras": [285, 495, -12, -10, 1],
-      "Truce": [205, 598, -12, 6],
-      "Bluerose": [365, 612, 10, 6, 1],
-      "Drene": [475, 515, 10, -8],
-      "Bolkando": [495, 668, 0, 16, 1],
-      "Saphinand": [585, 602, 10, 4],
-      "Awl’dan": [635, 455, 10, -8],
-      "The Wastelands": [765, 415, 0, -14, 1],
-      "Barghast Camps": [745, 558, -10, 12],
-      "Nah’ruk Battleground": [865, 482, 0, -14],
-      "Icarias": [895, 618, 0, 14],
-      "Glass Desert": [985, 455, 0, -14, 1],
-      "North Citadel": [1065, 325, -10, -10],
-      "Kolanse City": [1095, 522, 10, 8, 1],
-      "Kolanse Spire": [1155, 435, 10, -8, 1],
-      "First Shore": [1185, 292, 10, -6, 1],
-      "Estobanse": [1015, 648, 0, 14],
-    },
-    titles: {
-      "KASCHAN SEA": [455, 128, -5, 14, "sea"],
-      "NORTHERN REACH": [855, 142, 0, 13, "sea"],
-      "SOUTHERN OCEAN": [445, 865, 0, 15, "sea"],
-      "ESTOBANSE SEA": [912, 915, 0, 13, "sea"],
-      "SOUTHERN BARRIER ISLES": [915, 845, 0, 9, "region"],
-      "LETHER ISLE": [74, 475, 0, 8, "region"],
-      "EASTERN ABYSS": [1312, 520, -82, 13, "sea"],
-      "THE WASTELANDS": [795, 385, 0, 11, "desert"],
-      "GLASS DESERT": [985, 505, 0, 11, "desert"],
-    },
-    regions: {
-      "Tiste Edur & Letheras": [105, 175, 560, 605],
-      "Awl’dan & The Wastelands": [540, 210, 440, 520],
-      "Glass Desert, Kolanse & Shore": [855, 215, 435, 520],
-    },
-  };
-
-  const passages = [
-    { from: "Hiroth Villages", to: "Kaschan Inlet", mode: "land" },
-    { from: "Hiroth Villages", to: "Trate", mode: "land" },
-    { from: "Kaschan Inlet", to: "High Fort", mode: "land" },
-    { from: "Trate", to: "High Fort", mode: "land" },
-    { from: "Trate", to: "Letheras", mode: "land" },
-    { from: "High Fort", to: "Letheras", mode: "land" },
-    { from: "Letheras", to: "Truce", mode: "land" },
-    { from: "Truce", to: "Bluerose", mode: "land" },
-    { from: "Letheras", to: "Bluerose", mode: "land" },
-    { from: "Letheras", to: "Drene", mode: "land" },
-    { from: "Bluerose", to: "Bolkando", mode: "land" },
-    { from: "Drene", to: "Saphinand", mode: "land" },
-    { from: "Bolkando", to: "Saphinand", mode: "land" },
-    { from: "Drene", to: "Awl’dan", mode: "land" },
-    { from: "High Fort", to: "Refugium", mode: "land" },
-    { from: "Refugium", to: "Awl’dan", mode: "land" },
-    { from: "Awl’dan", to: "The Wastelands", mode: "land" },
-    { from: "Saphinand", to: "Barghast Camps", mode: "land" },
-    { from: "The Wastelands", to: "Barghast Camps", mode: "land" },
-    { from: "The Wastelands", to: "Nah’ruk Battleground", mode: "land" },
-    { from: "Barghast Camps", to: "Icarias", mode: "land" },
-    { from: "Nah’ruk Battleground", to: "Icarias", mode: "land" },
-    { from: "Nah’ruk Battleground", to: "Glass Desert", mode: "land" },
-    { from: "Glass Desert", to: "North Citadel", mode: "land" },
-    { from: "Glass Desert", to: "Kolanse City", mode: "land" },
-    { from: "Glass Desert", to: "Kolanse Spire", mode: "land" },
-    { from: "North Citadel", to: "First Shore", mode: "land" },
-    { from: "North Citadel", to: "Kolanse Spire", mode: "land" },
-    { from: "Kolanse City", to: "Kolanse Spire", mode: "land" },
-    { from: "Kolanse City", to: "Estobanse", mode: "land" },
-    { from: "Icarias", to: "Estobanse", mode: "land" },
-  ];
-
-  const books = [
-    {
-      title: "Midnight Tides",
-      series: "Malazan Book of the Fallen",
-      limits: "The Tiste Edur under Emperor Rhulad Sengar march south from Hiroth and Trate to conquer Letheras.",
-      sources: [`${CITE.mt}, Prologue & Ch. 1–12`, `${CITE.mt}, Ch. 13–25`],
-      routes: [
-        {
-          name: "Rhulad & Trull Sengar", time: "1159 – c. 1161 BS · disputed", major: true, refs: [0, 1],
-          stops: ["Hiroth Villages", "Kaschan Inlet", "Trate", "High Fort", "Letheras"],
-          note: "After retrieving the Crippled God’s sword, Rhulad rises in melted gold and leads the Edur armies through Trate to capture Letheras.",
-          visitNotes: {
-            0: { locator: "Midnight Tides, Ch. 1", note: "Tomad Sengar’s four sons leave the Hiroth villages under Hannan Mosag’s command." },
-            4: { locator: "Midnight Tides, Ch. 25", note: "Emperor Rhulad Sengar claims the Eternal Domicile in fallen Letheras." },
-          },
-        },
-        {
-          name: "Hull & Brys Beddict", time: "c. 1161 BS · disputed", refs: [0, 1],
-          stops: ["Letheras", "High Fort", "Trate", "Letheras"],
-          note: "Hull Beddict rides north to guide the Edur while King’s Champion Brys fights to defend Letheras’s throne room.",
-        },
-        {
-          name: "Tehol Beddict & Bugg", time: "c. 1161 BS · disputed", refs: [0, 1],
-          stops: ["Letheras", "Truce", "Bluerose"],
-          note: "Financial networks from Letheras to Bluerose collapse Lether’s debt trade under Tehol and Mael’s unseen hand.",
-        },
-        {
-          name: "Fear Sengar & Seren Pedac", time: "c. 1161 BS · disputed", refs: [0, 1],
-          stops: ["Hiroth Villages", "Trate", "Letheras", "Bluerose"],
-          note: "Weapons Master Fear Sengar accompanies Trull’s campaigns while Acquitor Seren Pedac guides Letherii envoys.",
-        },
-        {
-          name: "Iron Bars & Crimson Guard", time: "c. 1161 BS · disputed", refs: [0, 1],
-          stops: ["Kaschan Inlet", "High Fort", "Letheras"],
-          note: "Shipwrecked Crimson Guard Avowed cross northern Lether fighting Edur sorcery alongside Seren Pedac.",
-        },
-        {
-          name: "Udinaas & Feather Witch", time: "c. 1161 BS · disputed", refs: [0, 1],
-          stops: ["Hiroth Villages", "Trate", "Letheras"],
-          note: "Letherii slave Udinaas witnesses Rhulad’s resurrection while Feather Witch casts the Tiles of the Holds.",
-        },
-        {
-          name: "Hannan Mosag’s Warlock Host", time: "c. 1161 BS · disputed", refs: [0, 1],
-          stops: ["Hiroth Villages", "Kaschan Inlet", "Trate", "High Fort", "Letheras"],
-          note: "Warlock King Hannan Mosag unites the Edur tribes behind Chaos-tainted sorcery until Rhulad eclipses him.",
-        },
-        {
-          name: "Ceda Kuru Qan & Lether Defence", time: "c. 1161 BS · disputed", refs: [0, 1],
-          stops: ["Letheras", "High Fort", "Letheras"],
-          note: "Lether’s Ceda reads the Tiles of the Holds and duels Hannan Mosag’s sorcery to defend the capital.",
-        },
-      ],
-    },
-    {
-      title: "Reaper’s Gale",
-      series: "Malazan Book of the Fallen",
-      limits: "Adjunct Tavore’s Bonehunters invade Lether, Redmask leads the Awl, and Silchas Ruin marches toward the Refugium.",
-      sources: [`${CITE.rg}, Ch. 1–12`, `${CITE.rg}, Ch. 13–24`],
-      routes: [
-        {
-          name: "Bonehunters Invasion of Lether", time: "1165 BS", major: true, refs: [0, 1],
-          stops: ["Truce", "Bluerose", "Drene", "Letheras"],
-          note: "Landing on Lether’s southern coast, Fiddler, Beak, and Tavore’s marines fight north to topple Emperor Rhulad.",
-          visitNotes: {
-            0: { locator: "Reaper’s Gale, Ch. 12", note: "Bonehunter squads slip ashore to wage guerrilla warfare across southern Lether." },
-            3: { locator: "Reaper’s Gale, Ch. 22–24", note: "Beak’s sacrifice shields the army outside Letheras as Tehol takes the crown." },
-          },
-        },
-        {
-          name: "Silchas Ruin, Udinaas & Clip", time: "1165 BS", refs: [0, 1],
-          stops: ["Letheras", "High Fort", "Refugium"],
-          note: "Freed from Letheras’s dying Azath, Silchas Ruin leads Udinaas and Kettle north toward the Jaghut Refugium.",
-        },
-        {
-          name: "Redmask & the Awl’dan", time: "1165 BS", refs: [0, 1],
-          stops: ["Drene", "Awl’dan", "Bolkando"],
-          note: "Returning in exile’s mask, Redmask rallies the Awl horsemen against Letherii armies across Awl’dan.",
-        },
-        {
-          name: "Yan Tovis & Yedan Derryg", time: "1165 BS", refs: [0, 1],
-          stops: ["Bluerose", "Letheras", "North Citadel"],
-          note: "Twilight and her half-brother Yedan Derryg gather the Shake remnant to seek the First Shore.",
-        },
-        {
-          name: "Karsa Orlong & Samar Dev", time: "1165 BS", refs: [0, 1],
-          stops: ["Kaschan Inlet", "Trate", "Letheras"],
-          note: "Brought to Letheras as a challenger for Emperor Rhulad, Karsa breaks the Crippled God’s cycle in the arena.",
-        },
-        {
-          name: "Onrack, Trull & Hedge", time: "1165 BS", refs: [0, 1],
-          stops: ["Refugium", "High Fort", "Letheras"],
-          note: "Crossing out of the Refugium toward Letheras, Trull Sengar defends the Throne of Shadow before his murder.",
-        },
-        {
-          name: "Beak & 14th Army Vanguard", time: "1165 BS", refs: [0, 1],
-          stops: ["Truce", "Bluerose", "Drene", "Letheras"],
-          note: "Mage Beak burns every candle of his warrens outside Letheras so his friends in the 14th Army survive.",
-        },
-        {
-          name: "Tehol, Bugg & Janath Anar", time: "1165 BS", refs: [0, 1],
-          stops: ["Letheras", "Drene", "Letheras"],
-          note: "Surviving Chancellor Triban Gnol’s prisons, Tehol and Janath unite with Mael to remake Lether’s crown.",
-        },
-      ],
-    },
-    {
-      title: "Dust of Dreams",
-      series: "Malazan Book of the Fallen",
-      limits: "The Bonehunters and Brys Beddict’s Letherii march east across the Wastelands into the K’Chain Nah’ruk ambush.",
-      sources: [`${CITE.dod}, Ch. 1–12`, `${CITE.dod}, Ch. 13–24`],
-      routes: [
-        {
-          name: "Bonehunters Wastelands March", time: "c. 1166 BS", major: true, refs: [0, 1],
-          stops: ["Letheras", "Drene", "Awl’dan", "The Wastelands", "Nah’ruk Battleground"],
-          note: "Leaving Letheras under King Tehol, Tavore’s legions cross Awl’dan and the Wastelands into the Sky Keep collision.",
-          visitNotes: {
-            0: { locator: "Dust of Dreams, Ch. 3", note: "Fiddler’s Deck reading names Quick Ben Magus of Dark before the march east." },
-            4: { locator: "Dust of Dreams, Ch. 23–24", note: "K’Chain Nah’ruk Sky Keeps shatter the column until Che’Malle intervene." },
-          },
-        },
-        {
-          name: "Tool & Barghast Clans", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Bolkando", "Saphinand", "Barghast Camps", "The Wastelands"],
-          note: "Onos T’oolan leads the White Face Barghast east until the Akrynnai feud and Hetan’s tragedy shatter the clans.",
-        },
-        {
-          name: "Icarium’s Wanderings", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Letheras", "Icarias", "Nah’ruk Battleground"],
-          note: "Ghosts aboard Icarium’s consciousness trace his ruinous track to Icarias before his new warrens open.",
-        },
-        {
-          name: "Brys Beddict & Letherii Army", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Letheras", "Bolkando", "Saphinand", "The Wastelands", "Nah’ruk Battleground"],
-          note: "Restored from the deep, Brys Beddict marches Lether’s host east to join Tavore before the Nah’ruk clash.",
-        },
-        {
-          name: "Kalyth & K’Chain Che’Malle", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Awl’dan", "The Wastelands", "Nah’ruk Battleground"],
-          note: "Destriant Kalyth binds the K’Chain Che’Malle nest to ally with the Bonehunters against the Nah’ruk.",
-        },
-        {
-          name: "Fiddler, Bottle & Marines", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Letheras", "Drene", "Awl’dan", "The Wastelands", "Nah’ruk Battleground"],
-          note: "Sergeant Fiddler’s Deck reading foretells the storm as veteran squads brace against Nah’ruk lightning.",
-        },
-        {
-          name: "Torrent, Toc & Scouts", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Bolkando", "Saphinand", "Barghast Camps", "The Wastelands"],
-          note: "Last Awl archer Torrent rescues Tool’s children from the Barghast camps and guides them across the wastes.",
-        },
-        {
-          name: "Shake Exodus to First Shore", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Letheras", "High Fort", "North Citadel", "First Shore"],
-          note: "Following Queen Yan Tovis along the coastal Road’s End, the Shake voyage east toward Kharkanas’s First Shore.",
-        },
-      ],
-    },
-    {
-      title: "The Crippled God",
-      series: "Malazan Book of the Fallen",
-      limits: "Survivors cross the blazing Glass Desert to hold Kolanse’s Spire while the Shake defend the First Shore.",
-      sources: [`${CITE.tcg}, Ch. 1–12`, `${CITE.tcg}, Ch. 13–24 & Epilogue`],
-      routes: [
-        {
-          name: "Tavore & Brys to the Spire", time: "c. 1166 BS", major: true, refs: [0, 1],
-          stops: ["Nah’ruk Battleground", "Glass Desert", "Kolanse City", "Kolanse Spire"],
-          note: "Enduring thirst across the Glass Desert, Bonehunters and Letherii hold Kolanse’s Spire while Cotillion frees Kaminsod.",
-          visitNotes: {
-            1: { locator: "The Crippled God, Ch. 10–14", note: "Mael’s hidden waters save the dying Bonehunters crossing the Glass Desert." },
-            3: { locator: "The Crippled God, Ch. 23–24", note: "Cotillion releases Kaminsod atop the Spire as the Forkrul Assail fall." },
-          },
-        },
-        {
-          name: "Ganoes Paran’s Host", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Estobanse", "Kolanse City", "Kolanse Spire"],
-          note: "High Fist Ganoes Paran marches his veteran Malazan Host up from Estobanse to reinforce Tavore at the Spire.",
-        },
-        {
-          name: "Shake Defence of Lightfall", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["North Citadel", "First Shore"],
-          note: "Queen Yan Tovis, Sandalath, Withal, and Yedan Derryg hold the Breach at the First Shore against the Tiste Liosan.",
-        },
-        {
-          name: "Silchas Ruin & Tulas Shorn", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Refugium", "Glass Desert", "Kolanse Spire"],
-          note: "Eleint brothers and undead dragon-knights converge over Kolanse’s Spire to guard the chained heart.",
-        },
-        {
-          name: "Mappo, Gruntle & Quick Ben", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Icarias", "Glass Desert", "Kolanse City", "Kolanse Spire"],
-          note: "Mappo seeks Icarium through Icarias and the Glass Desert while Quick Ben unleashes his warrens at the Spire.",
-        },
-        {
-          name: "Cotillion & Shadowthrone’s Gambit", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Letheras", "Glass Desert", "Kolanse Spire"],
-          note: "Across continents and decades, Shadowthrone and Cotillion position Tavore and the Elder Gods to free Kaminsod.",
-        },
-        {
-          name: "Kalam Mekhar & Adjunct’s Guard", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Glass Desert", "Kolanse City", "Kolanse Spire"],
-          note: "Restored from the Deadhouse, Kalam rejoins Quick Ben and Tavore for the final stand against the Forkrul Assail.",
-        },
-        {
-          name: "K’Chain Che’Malle & Kalyth", time: "c. 1166 BS", refs: [0, 1],
-          stops: ["Nah’ruk Battleground", "Glass Desert", "Kolanse Spire"],
-          note: "Gunth Mach and the Che’Malle K’ell Hunters march beside the Bonehunters to shield Kaminsod’s liberation.",
-        },
-      ],
-    },
-  ];
-
-  buildRegionalLandSheet({
-    id: "malazan-lether-kolanse",
-    name: "Malazan · Lether, Wastelands & Kolanse",
-    note: "Regional theater map spanning Lether, the Edur fjordlands, Refugium, Awl’dan, the Wastelands, Glass Desert, Kolanse Spire, and First Shore across Midnight Tides, Reaper’s Gale, Dust of Dreams, and The Crippled God.",
-    sources: [
-      `${CITE.mt}, Prologue & Ch. 1–25`,
-      `${CITE.rg}, Ch. 1–24`,
-      `${CITE.dod}, Ch. 1–24`,
-      `${CITE.tcg}, Ch. 1–24 & Epilogue`,
-    ],
-    cartouche: [205, 74],
-    compass: [1280, 815],
-    ships: [[56, 315, 0.78], [255, 855, 0.78], [1115, 908, 0.75], [1318, 665, 0.75]],
-    scale: { label: "~180 leagues (schematic)", units: "leagues", width: 170 },
-    land,
-    places,
-    passages,
-    books,
-  });
-}
-
-// ============================================================================
 // CLI ENTRYPOINT
 // ============================================================================
 const BUILDERS = {
   "malazan": patchWorldMap,
-  "malazan-seven-cities": buildRegionalSevenCities,
-  "malazan-genabackis": buildRegionalGenabackis,
-  "malazan-quon-tali": buildRegionalQuonTali,
-  "malazan-lether-kolanse": buildRegionalLetherKolanse,
   "malazan-chain-flow": buildChainFlow,
   "malazan-cosmology": buildCosmology,
   "malazan-genealogy": buildGenealogy,

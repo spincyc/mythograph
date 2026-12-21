@@ -106,9 +106,12 @@ function trackBSources(w) {
     };
     walk(g.spec);
   }
+  const bp = boilerplateVisits(w);
+  const skipBoilerplate = bp.total >= 10 && bp.share >= 0.40 ? bp.flagged : null;
   for (const b of w.books || []) {
     for (const rt of b.routes || []) {
       for (const v of rt.visits || []) {
+        if (skipBoilerplate?.has(v)) continue;
         const refs = Array.isArray(v.refs) && v.refs.length ? v.refs : rt.refs;
         addItemRefs(refs, v.locator, b.sources, g.sources);
       }
@@ -361,6 +364,312 @@ function polygonStats(points) {
   return { area: (x1 - x0) * (y1 - y0), vertices: closed ? points.length - 1 : points.length };
 }
 
+function ringPoints(points) {
+  if (!Array.isArray(points) || points.length < 3) return [];
+  const last = points[points.length - 1];
+  const closed = points[0][0] === last[0] && points[0][1] === last[1];
+  return closed ? points.slice(0, -1) : points;
+}
+
+function polygonArea(points) {
+  const r = ringPoints(points);
+  if (r.length < 3) return 0;
+  let sum = 0;
+  for (let i = 0; i < r.length; i++) {
+    const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length];
+    sum += x1 * y2 - x2 * y1;
+  }
+  return Math.abs(sum) / 2;
+}
+
+function polygonPerimeter(points) {
+  const r = ringPoints(points);
+  if (r.length < 2) return 0;
+  let p = 0;
+  for (let i = 0; i < r.length; i++) {
+    const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length];
+    p += Math.hypot(x2 - x1, y2 - y1);
+  }
+  return p;
+}
+
+function polygonBboxArea(points) {
+  const r = ringPoints(points);
+  if (r.length < 3) return 0;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of r) {
+    if (x < x0) x0 = x;
+    if (y < y0) y0 = y;
+    if (x > x1) x1 = x;
+    if (y > y1) y1 = y;
+  }
+  return Math.max(0, x1 - x0) * Math.max(0, y1 - y0);
+}
+
+function convexHull(points) {
+  const p = ringPoints(points).map(([x, y]) => [x, y]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (p.length <= 2) return p;
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], hi = [];
+  for (const pt of p) {
+    while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], pt) <= 0) lo.pop();
+    lo.push(pt);
+  }
+  for (let i = p.length - 1; i >= 0; i--) {
+    const pt = p[i];
+    while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], pt) <= 0) hi.pop();
+    hi.push(pt);
+  }
+  lo.pop();
+  hi.pop();
+  return lo.concat(hi);
+}
+
+const VISIT_STUB_RE = /passes through .+ during|\breaches .+ \(|\bmarks this stage of\b|\banchors .+ along\b/i;
+const VISIT_CAP_SPAN_RE = /(?<![\p{L}\p{N}])\p{Lu}[\p{L}\p{N}’'-]*(?:(?:\s+(?:of|the|and|in|on|at|to|for|de|da|von|van|le|la|du|&))*\s+\p{Lu}[\p{L}\p{N}’'-]*)*/gu;
+const VISIT_NUM_SPAN_RE = /(?<![\p{L}\p{N}])\d+(?:[.,:–—/-]\d+)*(?:st|nd|rd|th)?(?![\p{L}\p{N}])/gi;
+
+function visitNoteSkeleton(note) {
+  return normSpace(note)
+    .replace(VISIT_CAP_SPAN_RE, "<X>")
+    .replace(VISIT_NUM_SPAN_RE, "<N>")
+    .replace(/\([^()]*\)/g, "(<X>)")
+    .replace(/(?:<X>\s*){2,}/g, "<X> ")
+    .trim();
+}
+
+function boilerplateVisits(w) {
+  const visits = (w.books || []).flatMap(b => (b.routes || []).flatMap(r => r.visits || []));
+  if (visits.length < 10) {
+    return { total: visits.length, flaggedCount: 0, share: 0, flagged: new Set(), topSkeleton: null, topCount: 0 };
+  }
+  const bySkel = new Map();
+  for (const v of visits) {
+    const sk = visitNoteSkeleton(v.note);
+    let bucket = bySkel.get(sk);
+    if (!bucket) bySkel.set(sk, bucket = []);
+    bucket.push(v);
+  }
+  const flagged = new Set();
+  let topSkeleton = null;
+  let topCount = 0;
+  for (const [sk, bucket] of bySkel.entries()) {
+    const distinctNotes = new Set(bucket.map(v => normSpace(v.note))).size;
+    const distinctPlaces = new Set(bucket.map(v => v.place || "")).size;
+    if (bucket.length >= 4 && (distinctNotes >= 2 || distinctPlaces >= 2)) {
+      for (const v of bucket) flagged.add(v);
+      if (bucket.length > topCount) {
+        topCount = bucket.length;
+        topSkeleton = sk;
+      }
+    }
+  }
+  for (const v of visits) {
+    if (VISIT_STUB_RE.test(v.note || "")) flagged.add(v);
+  }
+  return {
+    total: visits.length,
+    flaggedCount: flagged.size,
+    share: flagged.size / visits.length,
+    flagged,
+    topSkeleton,
+    topCount,
+  };
+}
+
+function duplicateVisits(w) {
+  const items = [];
+  const books = w.books || [];
+  for (let bi = 0; bi < books.length; bi++) {
+    const routes = books[bi]?.routes || [];
+    for (let ri = 0; ri < routes.length; ri++) {
+      const rKey = `${bi}:${ri}`;
+      for (const v of routes[ri]?.visits || []) {
+        const note = normSpace(v?.note);
+        if (!note) continue;
+        items.push({ v, note, rKey, place: normSpace(v?.place) });
+      }
+    }
+  }
+  if (items.length < 10) {
+    return { total: items.length, dupCount: 0, share: 0, diffStopCount: 0, diffStopShare: 0, topNote: null, topCount: 0 };
+  }
+  const byNote = new Map();
+  for (const item of items) {
+    let bucket = byNote.get(item.note);
+    if (!bucket) byNote.set(item.note, bucket = []);
+    bucket.push(item);
+  }
+  let dupCount = 0;
+  let diffStopCount = 0;
+  let topNote = null;
+  let topCount = 0;
+  for (const [note, bucket] of byNote.entries()) {
+    if (bucket.length < 2) continue;
+    const distinctRoutes = new Set(bucket.map(x => x.rKey)).size;
+    const distinctPlaces = new Set(bucket.map(x => x.place)).size;
+    if (distinctRoutes >= 2 || distinctPlaces >= 2) {
+      dupCount += bucket.length;
+      if (distinctPlaces >= 2) diffStopCount += bucket.length;
+      if (bucket.length > topCount) {
+        topCount = bucket.length;
+        topNote = note;
+      }
+    }
+  }
+  return {
+    total: items.length,
+    dupCount,
+    share: dupCount / items.length,
+    diffStopCount,
+    diffStopShare: diffStopCount / items.length,
+    topNote,
+    topCount,
+  };
+}
+
+function duplicateGenealogyNotes(w) {
+  const g = w.geography || {};
+  if (g.chart !== "genealogy") return { total: 0, matched: 0, share: 0 };
+  const nodeNotes = new Set((g.nodes || []).map(n => normSpace(n?.note)).filter(Boolean));
+  const visits = (w.books || []).flatMap(b => (b.routes || []).flatMap(r => r.visits || []));
+  if (!nodeNotes.size || !visits.length) return { total: visits.length, matched: 0, share: 0 };
+  const matched = visits.filter(v => v?.note && nodeNotes.has(normSpace(v.note))).length;
+  return { total: visits.length, matched, share: matched / visits.length };
+}
+
+function coastPolygonMetrics(pts, index = 0) {
+  const r = ringPoints(pts);
+  if (r.length < 3) return null;
+  const area = polygonArea(r);
+  const perimeter = polygonPerimeter(r);
+  const hullArea = polygonArea(convexHull(r));
+  const Q = perimeter > 0 ? (4 * Math.PI * area) / (perimeter * perimeter) : 0;
+  const S = hullArea > 0 ? area / hullArea : 0;
+  const N = new Set(r.map(([x, y]) => `${x},${y}`)).size;
+  const isEdge = ([x, y]) => x <= 10 || x >= 1390 || y <= 10 || y >= 950;
+  const edgeFrac = r.filter(isEdge).length / r.length;
+  let edgePerim = 0;
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i], b = r[(i + 1) % r.length];
+    if (isEdge(a) && isEdge(b)) edgePerim += Math.hypot(b[0] - a[0], b[1] - a[1]);
+  }
+  const edgePerimFrac = perimeter > 0 ? edgePerim / perimeter : 0;
+  return {
+    index,
+    area,
+    perimeter,
+    Q,
+    S,
+    N,
+    edgeFrac,
+    edgePerimFrac,
+    floating: edgeFrac < 0.05 && edgePerimFrac < 0.05,
+  };
+}
+
+function floatingBlobCoastStats(w) {
+  const g = w.geography || {};
+  if ((g.chart || "land") !== "land" || g.survey) return null;
+  const large = [];
+  const coasts = w.land?.coast || [];
+  for (let i = 0; i < coasts.length; i++) {
+    const stats = coastPolygonMetrics(coasts[i], i);
+    if (stats && stats.area > 30000) large.push(stats);
+  }
+  if (!large.length) return null;
+  const isBlob = s => s.floating && s.Q >= 0.70 && s.S >= 0.93;
+  const bySeverity = (a, b) => {
+    const aFail = isBlob(a) && a.N >= 100 ? 2 : isBlob(a) ? 1 : 0;
+    const bFail = isBlob(b) && b.N >= 100 ? 2 : isBlob(b) ? 1 : 0;
+    return bFail - aFail || b.area - a.area;
+  };
+  large.sort(bySeverity);
+  return large[0];
+}
+
+function pebbleIslandCoastStats(w) {
+  const g = w.geography || {};
+  if ((g.chart || "land") !== "land" || g.survey) return { smallCount: 0, pebbleCount: 0, share: 0 };
+  let smallCount = 0;
+  let pebbleCount = 0;
+  const coasts = w.land?.coast || [];
+  for (let i = 0; i < coasts.length; i++) {
+    const stats = coastPolygonMetrics(coasts[i], i);
+    if (!stats || !stats.floating || stats.area > 2000) continue;
+    smallCount++;
+    if (stats.Q >= 0.72 && stats.S >= 0.93 && stats.N >= 16) pebbleCount++;
+  }
+  return {
+    smallCount,
+    pebbleCount,
+    share: smallCount ? pebbleCount / smallCount : 0,
+  };
+}
+
+function rectangularBiomeStats(w) {
+  const g = w.geography || {};
+  if ((g.chart || "land") !== "land" || g.survey) return { total: 0, rectCount: 0, share: 0 };
+  const biomes = [...(w.land?.forests || []), ...(w.land?.deserts || [])];
+  if (biomes.length < 2) return { total: biomes.length, rectCount: 0, share: 0 };
+  let rectCount = 0;
+  for (const pts of biomes) {
+    const r = ringPoints(pts);
+    if (r.length < 3) continue;
+    const area = polygonArea(r);
+    const bbox = polygonBboxArea(r);
+    const hullArea = polygonArea(convexHull(r));
+    const rectFill = bbox > 0 ? area / bbox : 0;
+    const S = hullArea > 0 ? area / hullArea : 0;
+    if (rectFill >= 0.80 && S >= 0.88) rectCount++;
+  }
+  return { total: biomes.length, rectCount, share: rectCount / biomes.length };
+}
+
+function countZoomedPlaces(w) {
+  let n = 0;
+  for (const v of Object.values(w.places?.settlements || {})) {
+    const mz = Array.isArray(v) ? v[5] : v?.minZoom;
+    if (Number.isFinite(mz) && mz > 1) n++;
+  }
+  for (const v of Object.values(w.places?.details || {})) {
+    const mz = Array.isArray(v) ? (v.length >= 3 ? v[2] : 2) : (v?.minZoom ?? 2);
+    if (Number.isFinite(mz) && mz > 1) n++;
+  }
+  return n;
+}
+
+function redundantRegionalLandCheck(w, groupWorlds) {
+  const g = w.geography || {};
+  if ((g.chart || "land") !== "land" || g.survey) return null;
+  if (g.epoch || g.scaleJump) return null;
+  const lands = (groupWorlds || []).filter(x => (x.geography?.chart || "land") === "land" && !x.geography?.survey);
+  if (lands.length < 2) return null;
+  const placeTotal = x =>
+    Object.keys(x.places?.settlements || {}).length +
+    Object.keys(x.places?.details || {}).length +
+    Object.keys(x.places?.estimates || {}).length;
+  const parent = [...lands].sort((a, b) =>
+    placeTotal(b) - placeTotal(a) ||
+    Object.keys(b.places?.settlements || {}).length - Object.keys(a.places?.settlements || {}).length ||
+    String(a.id || "").localeCompare(String(b.id || "")),
+  )[0];
+  if (!parent || parent.id === w.id) return null;
+  const parentPlaces = new Set([
+    ...Object.keys(parent.places?.settlements || {}),
+    ...Object.keys(parent.places?.details || {}),
+    ...Object.keys(parent.places?.estimates || {}),
+  ]);
+  const settlements = Object.keys(w.places?.settlements || {});
+  if (!settlements.length) return null;
+  const overlap = settlements.filter(name => parentPlaces.has(name)).length;
+  const share = overlap / settlements.length;
+  if (share >= 0.60 && countZoomedPlaces(w) === 0) {
+    return `craft: redundant regional land map (${overlap}/${settlements.length} settlements overlap ${parent.id} with 0 minZoom>1 places)`;
+  }
+  return null;
+}
+
 function genealogyOrphans(g) {
   const nodes = g.nodes || [];
   if (nodes.length <= 1) return [];
@@ -447,11 +756,15 @@ function craftChecks(w) {
     }
   }
 
-  // 3. Anti-orphan check (genealogy & testimony diagrams)
+  // 3. Anti-orphan & anti-duplicate-note checks (genealogy & testimony diagrams)
   if (chart === "genealogy") {
     const orphans = genealogyOrphans(g);
     if (orphans.length) {
       findings.push(`craft: ${orphans.length} orphaned node${orphans.length === 1 ? "" : "s"} (${orphans.slice(0, 3).map(n => n.id).join(", ")})`);
+    }
+    const dg = duplicateGenealogyNotes(w);
+    if (dg.total >= 4 && dg.share > 0.25) {
+      findings.push(`craft: duplicate route/genealogy notes (${dg.matched}/${dg.total})`);
     }
   }
   if (chart === "diagram" && g.archetype === "testimony" && g.spec) {
@@ -478,6 +791,38 @@ function craftChecks(w) {
     );
     if (orphanWitnesses.length) {
       findings.push(`craft: ${orphanWitnesses.length} disconnected witness${orphanWitnesses.length === 1 ? "" : "es"} (${orphanWitnesses.map(wt => wt.id).join(", ")})`);
+    }
+  }
+
+  // 4. Anti-templated & anti-duplicate visit notes (all charts)
+  const bp = boilerplateVisits(w);
+  if (bp.total >= 10 && bp.share >= 0.40) {
+    findings.push(`craft: templated visit notes (${bp.flaggedCount}/${bp.total}, ${Math.round(bp.share * 100)}%)`);
+  }
+  const dv = duplicateVisits(w);
+  if (dv.total >= 10 && dv.share >= 0.40) {
+    findings.push(`craft: duplicate visit notes across routes/stops (${dv.dupCount}/${dv.total}, ${Math.round(dv.share * 100)}%)`);
+  }
+
+  // 5. Anti-blob coastline, anti-pebble-island, & anti-rectangular biome checks (non-survey land)
+  if (chart === "land" && !g.survey) {
+    const blob = floatingBlobCoastStats(w);
+    if (blob && blob.floating && blob.Q >= 0.70 && blob.S >= 0.93 && blob.N >= 100) {
+      findings.push(
+        `craft: over-subdivided blob coastline (Q=${blob.Q.toFixed(2)}, S=${blob.S.toFixed(2)}, N=${blob.N})`,
+      );
+    }
+    const peb = pebbleIslandCoastStats(w);
+    if (peb.pebbleCount >= 12 && peb.share >= 0.40) {
+      findings.push(
+        `craft: pebble-island oval clusters (${peb.pebbleCount}/${peb.smallCount}, ${Math.round(peb.share * 100)}%)`,
+      );
+    }
+    const biome = rectangularBiomeStats(w);
+    if (biome.total >= 2 && biome.share >= 0.90) {
+      findings.push(
+        `craft: rectangular biome patches (${biome.rectCount}/${biome.total}, ${Math.round(biome.share * 100)}%)`,
+      );
     }
   }
 
@@ -640,6 +985,8 @@ function audit(model, data = path.dirname(defaultSpec), baseline = read(referenc
     const { failed } = result;
     failed.push(...integrity(w, m, required));
     failed.push(...craftChecks(w));
+    const redundant = redundantRegionalLandCheck(w, byGroup[group]);
+    if (redundant) failed.push(redundant);
     if (gaps.has(sheet)) failed.push("reading access: " + gaps.get(sheet));
     failed.push(...scopeCoverage(w, m, group));
     const { status, priority, ...details } = classify(row, origin, thresholdsByFamily[chart], result, exception);
@@ -674,4 +1021,4 @@ if (require.main === module) {
     if (!values.write && !values.check && (pass !== sheets || result.plates.length)) process.exitCode = 1;
   }
 }
-module.exports = { audit, checkNewMap, classify, coverage, craftChecks, directoryBytes, evaluate, floors, genealogyComponents, genealogyOrphans, integrity, scopeCoverage, storyFloors, trackBSources, unionLinkCount, measure, medians, report, summary, format, thresholds, pct, family };
+module.exports = { audit, boilerplateVisits, checkNewMap, classify, countZoomedPlaces, coverage, craftChecks, directoryBytes, duplicateGenealogyNotes, duplicateVisits, evaluate, floatingBlobCoastStats, floors, genealogyComponents, genealogyOrphans, integrity, pebbleIslandCoastStats, rectangularBiomeStats, redundantRegionalLandCheck, scopeCoverage, storyFloors, trackBSources, unionLinkCount, visitNoteSkeleton, measure, medians, report, summary, format, thresholds, pct, family };

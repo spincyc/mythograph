@@ -26,18 +26,18 @@ function buildTimeline(repo) {
     { id: "blue-green", label: "Blue & Green", sublabel: "Short Sun · Scroll", tint: "#2b7a57", kind: "world", weight: 1.15 },
   ];
 
-  // Rebalanced 5-segment horizontal budget (44% total width for Severian + Yesod + Ushas!):
-  //   deep-past-typhon:    0.14  (// break)
-  //   whorl-exodus:        0.24  (// break)
-  //   short-sun-worlds:    0.18  (// break)
-  //   new-sun-exile:       0.26  (continuous into Autarch/Yesod/Ushas)
-  //   autarch-yesod-ushas: 0.18
+  // Rebalanced 5-segment horizontal budget giving denser narrative spans generous room:
+  //   deep-past-typhon:    0.13  (// break)
+  //   whorl-exodus:        0.25  (// break)
+  //   short-sun-worlds:    0.19  (// break)
+  //   new-sun-exile:       0.27  (continuous into Autarch/Yesod/Ushas)
+  //   autarch-yesod-ushas: 0.16
   const segments = [
-    { id: "deep-past-typhon", t0: 0, t1: 185, weight: 0.14, mode: "linear", breakAfter: true },
+    { id: "deep-past-typhon", t0: 0, t1: 185, weight: 0.13, mode: "linear", breakAfter: true },
     { id: "whorl-exodus", t0: 195, t1: 455, weight: 0.24, mode: "linear", breakAfter: true },
-    { id: "short-sun-worlds", t0: 465, t1: 675, weight: 0.18, mode: "linear", breakAfter: true },
+    { id: "short-sun-worlds", t0: 465, t1: 675, weight: 0.20, mode: "linear", breakAfter: true },
     { id: "new-sun-exile", t0: 685, t1: 880, weight: 0.26, mode: "linear" },
-    { id: "autarch-yesod-ushas", t0: 880, t1: 1000, weight: 0.18, mode: "linear" },
+    { id: "autarch-yesod-ushas", t0: 880, t1: 1000, weight: 0.17, mode: "linear" },
   ];
 
   const eras = [
@@ -46,8 +46,8 @@ function buildTimeline(repo) {
     { id: "long-sun-revolt", label: "Whorl voyage & revolt", dates: "~300 yrs (uncalibrated)", t0: 195, t1: 455, segment: "whorl-exodus", kind: "apocalypse" },
     { id: "short-sun-worlds", label: "Blue, Green & Return", dates: "Post-Exodus", t0: 465, t1: 675, segment: "short-sun-worlds", kind: "era" },
     { id: "new-sun-exile", label: "Severian’s journey", dates: "Apprentice to Lictor", t0: 685, t1: 880, segment: "new-sun-exile", kind: "era" },
-    { id: "autarch-yesod", label: "Autarch & Yesod", dates: "Decade & trial", t0: 880, t1: 952, segment: "autarch-yesod-ushas", kind: "epoch" },
-    { id: "flood-ushas", label: "Flood & Ushas dawn", dates: "New Sun arrives", t0: 952, t1: 1000, segment: "autarch-yesod-ushas", kind: "apocalypse" },
+    { id: "autarch-yesod", label: "Autarch & Yesod", dates: "Decade & trial", t0: 880, t1: 946, segment: "autarch-yesod-ushas", kind: "epoch" },
+    { id: "flood-ushas", label: "Flood & Ushas dawn", dates: "New Sun arrives", t0: 946, t1: 1000, segment: "autarch-yesod-ushas", kind: "apocalypse" },
   ];
 
   // All 58 canonical events (preserving every ID including sc-tzadkiel-ship, sc-necropolis, sc-autarch-memoir).
@@ -56,14 +56,14 @@ function buildTimeline(repo) {
     // ---- SEGMENT 1: DEEP PAST & TYPHON (t: 0..185) ----
     {
       id: "sc-apu-punchau", name: "Apu-Punchau Slain", shortName: "Apu-Punchau",
-      t: 24, readingOrder: 26, track: "urth-ushas", segment: "deep-past-typhon",
+      t: 4, readingOrder: 26, track: "urth-ushas", segment: "deep-past-typhon",
       books: ["The Urth of the New Sun"], actors: ["severian"], kind: "death", major: true,
       date: "Deep past", locator: "Urth chs. 49–50", refs: [4, 12],
       note: "Living in remote antiquity as Apu-Punchau among the builders of Stone Town, Severian is summoned forward as a shade in the Cumaean’s ritual.",
     },
     {
       id: "sc-tomb", name: "Two Bodies in the Tomb", shortName: "Tomb Bodies",
-      t: 64, readingOrder: 28, track: "corridors-yesod", segment: "deep-past-typhon",
+      t: 66, readingOrder: 28, track: "corridors-yesod", segment: "deep-past-typhon",
       books: ["The Urth of the New Sun"], actors: ["severian"], kind: "revelation",
       date: "Ancient Urth", locator: "Urth chs. 49–50", refs: [4, 12],
       note: "In the stone tomb beneath ancient Urth, Severian confronts the bodies of his own past deaths along the corridors of time.",
@@ -77,14 +77,14 @@ function buildTimeline(repo) {
     },
     {
       id: "sc-conciliator", name: "Severian as Conciliator", shortName: "Conciliator",
-      t: 106, offset: [0, -24], readingOrder: 23, track: "urth-ushas", segment: "deep-past-typhon",
+      t: 84, offset: [0, -24], readingOrder: 23, track: "urth-ushas", segment: "deep-past-typhon",
       books: ["The Urth of the New Sun"], actors: ["severian"], kind: "convergence", major: true,
       date: "Earlier Urth", locator: "Urth chs. 30–34", refs: [4, 12],
       note: "Dropped backward from Yesod into an earlier Urth, Severian heals the sick, inspires boy Ymar, and walks into his own legend as the Conciliator.",
     },
     {
       id: "sc-prison", name: "Prisoner’s Book", shortName: "Prisoner’s Book",
-      t: 158, readingOrder: 24, track: "urth-ushas", segment: "deep-past-typhon",
+      t: 181, readingOrder: 24, track: "urth-ushas", segment: "deep-past-typhon",
       books: ["The Urth of the New Sun"], actors: ["severian"], kind: "milestone",
       date: "Earlier Matachin", locator: "Urth chs. 35–40", refs: [4, 12],
       note: "Betrayed at Saltus and locked inside the Matachin Tower of an earlier age, Severian leaves the legacy that awaits his younger self.",
@@ -191,7 +191,7 @@ function buildTimeline(repo) {
     },
     {
       id: "sc-whorl-exodus", name: "Quetzal’s advice", shortName: "Exodus Landers",
-      t: 424, readingOrder: 45, track: "blue-green", segment: "whorl-exodus",
+      t: 444, readingOrder: 45, track: "the-whorl", segment: "whorl-exodus",
       books: ["Exodus from the Long Sun"], actors: ["horn", "oreb"], kind: "divergence", major: true,
       date: "Exodus 16", locator: "Exodus ch. 16 & Afterward", refs: [8, 13],
       note: "At the Exit Windows, dying inhumu Quetzal urges settlers toward Green: Horn, Nettle, Remora, Marble, and Mucor reject Green and land on Blue, while Auk and Chenille depart for Green.",
@@ -338,7 +338,7 @@ function buildTimeline(repo) {
       t: 780, readingOrder: 7, track: "urth-ushas", segment: "new-sun-exile",
       books: ["The Claw of the Conciliator"], actors: ["severian", "thecla"], kind: "revelation", major: true,
       date: "Claw 11", locator: "Claw ch. 11", refs: [1, 12],
-      note: "At Vodalus’s forest camp (never House Absolute), Severian partakes of the alzabo drug and absorbs Thecla’s living memories.",
+      note: "At Vodalus’s forest camp (Claw ch. 11), Severian partakes of the alzabo drug and absorbs Thecla’s living memories.",
     },
     {
       id: "sc-house-absolute", name: "House Absolute", shortName: "House Absolute",
@@ -435,35 +435,35 @@ function buildTimeline(repo) {
     },
     {
       id: "sc-tzadkiel-ship", name: "Aboard Tzadkiel’s Ship", shortName: "Tzadkiel’s Ship",
-      t: 924, readingOrder: 21, track: "corridors-yesod", segment: "autarch-yesod-ushas",
+      t: 916, readingOrder: 21, track: "corridors-yesod", segment: "autarch-yesod-ushas",
       books: ["The Urth of the New Sun"], actors: ["severian", "hierodules"], kind: "divergence", major: true,
       date: "Urth 1–11", locator: "Urth chs. 1–11", refs: [4, 12],
       note: "Sailing beyond Briah with Barbatus, Famulimus, and Ossipago (who live retrograde relative to Urth), Severian journeys toward Yesod.",
     },
     {
       id: "sc-ship-death", name: "Ship death", shortName: "Ship Death",
-      t: 944, offset: [0, 22], readingOrder: 27, track: "corridors-yesod", segment: "autarch-yesod-ushas",
+      t: 932, offset: [0, 22], readingOrder: 27, track: "corridors-yesod", segment: "autarch-yesod-ushas",
       books: ["The Urth of the New Sun"], actors: ["severian"], kind: "death",
       date: "Urth 12", locator: "Urth ch. 12", refs: [4, 12],
       note: "Slain during the mutiny aboard Tzadkiel’s ship and resurrected as an eidolon—the first of the bodies he later finds in the ancient tomb.",
     },
     {
       id: "sc-yesod-trial", name: "Yesod trial", shortName: "Yesod Trial",
-      t: 960, readingOrder: 22, track: "corridors-yesod", segment: "autarch-yesod-ushas",
+      t: 942, readingOrder: 22, track: "corridors-yesod", segment: "autarch-yesod-ushas",
       books: ["The Urth of the New Sun"], actors: ["severian", "hierodules"], kind: "revelation", major: true,
       date: "Urth 15–21", locator: "Urth chs. 15–21", refs: [4, 12],
       note: "Tested by Tzadkiel in Yesod, Severian wins the New Sun for Urth—knowing its arrival will drown the dying continents.",
     },
     {
       id: "sc-valeria-flood", name: "Ushas flood", shortName: "Ushas Flood",
-      t: 970, readingOrder: 25, track: "urth-ushas", segment: "autarch-yesod-ushas",
+      t: 950, readingOrder: 25, track: "urth-ushas", segment: "autarch-yesod-ushas",
       books: ["The Urth of the New Sun"], actors: ["severian"], kind: "apocalypse", major: true,
       date: "Urth 45–48", locator: "Urth chs. 45–48", refs: [4, 12],
       note: "Returning through Madregot to House Absolute, Severian warns Valeria as Juturna appears, then swims through drowned Nessus to the Citadel.",
     },
     {
       id: "sc-ushas-dawn", name: "Ushas dawn", shortName: "Ushas Dawn",
-      t: 990, readingOrder: 29, track: "urth-ushas", segment: "autarch-yesod-ushas",
+      t: 992, readingOrder: 29, track: "urth-ushas", segment: "autarch-yesod-ushas",
       books: ["The Urth of the New Sun"], actors: ["severian"], kind: "convergence", major: true,
       date: "Urth 51", locator: "Urth ch. 51", refs: [4, 12],
       note: "Emerging onto the bright islands of newborn Ushas under the New Sun, Severian completes his final pages as the world begins again.",
@@ -474,51 +474,66 @@ function buildTimeline(repo) {
     { from: "sc-typhon-whorl", to: "sc-silk-enlighten", kind: "causal", label: "300-yr voyage launches Viron’s crisis", locator: "Exodus ch. 11", refs: [6, 8] },
     { from: "sc-typhon-whorl", to: "sc-typhon-awakes", kind: "foreshadow", label: "Typhon waits in Mount Typhon", locator: "Sword ch. 25", refs: [2, 6] },
     { from: "sc-green-man", to: "sc-green-return", kind: "causal", label: "Whetstone debt repaid", locator: "Citadel ch. 31", refs: [1, 3] },
-    { from: "sc-green-return", to: "sc-green-man", kind: "retrograde", label: "Green Man travels backward from Ushas", locator: "Claw ch. 3; Citadel ch. 31", refs: [1, 3] },
-    { from: "sc-tzadkiel-ship", to: "sc-lake-diuturna", kind: "retrograde", label: "Hierodules live backward in time", locator: "Sword ch. 30; Urth ch. 14", refs: [2, 4] },
-    { from: "sc-lake-diuturna", to: "sc-stone-town", kind: "retrograde", label: "Barbatus & Famulimus retrograde", locator: "Claw ch. 29; Sword ch. 30", refs: [1, 2] },
-    { from: "sc-yesod-trial", to: "sc-conciliator", kind: "time-jump", label: "Cast back as Conciliator", locator: "Urth ch. 30", refs: [4] },
+    { from: "sc-green-return", to: "sc-green-man", kind: "retrograde", channel: "inline", curve: -48, label: "Green Man travels backward from Ushas", locator: "Claw ch. 3; Citadel ch. 31", refs: [1, 3] },
+    { from: "sc-tzadkiel-ship", to: "sc-lake-diuturna", kind: "retrograde", channel: "inline", curve: 26, label: "Hierodules live backward in time", locator: "Sword ch. 30; Urth ch. 14", refs: [2, 4] },
+    { from: "sc-lake-diuturna", to: "sc-stone-town", kind: "retrograde", channel: "inline", curve: -20, label: "Barbatus & Famulimus retrograde", locator: "Claw ch. 29; Sword ch. 30", refs: [1, 2] },
+    { from: "sc-yesod-trial", to: "sc-conciliator", kind: "time-jump", channel: "top", label: "Cast back as Conciliator", locator: "Urth ch. 30", refs: [4] },
     { from: "sc-conciliator", to: "sc-dorcas", kind: "foreshadow", label: "Claw’s thorn restores Dorcas", locator: "Shadow ch. 21; Urth ch. 34", refs: [0, 4] },
-    { from: "sc-prison", to: "sc-valeria-flood", kind: "time-jump", label: "Corridors lead to the Flood", locator: "Urth ch. 45", refs: [4] },
-    { from: "sc-valeria-flood", to: "sc-apu-punchau", kind: "time-jump", label: "Exiled into Stone Town’s past", locator: "Urth ch. 49", refs: [4] },
-    { from: "sc-apu-punchau", to: "sc-stone-town", kind: "time-loop", label: "Summoned forward as shade", locator: "Claw ch. 29; Urth ch. 50", refs: [1, 4] },
-    { from: "sc-tomb", to: "sc-ushas-dawn", kind: "time-jump", label: "Emerges onto Ushas", locator: "Urth ch. 51", refs: [4] },
+    { from: "sc-prison", to: "sc-valeria-flood", kind: "time-jump", channel: "top", label: "Corridors lead to the Flood", locator: "Urth ch. 45", refs: [4] },
+    { from: "sc-valeria-flood", to: "sc-apu-punchau", kind: "time-jump", channel: "top", label: "Exiled into Stone Town’s past", locator: "Urth ch. 49", refs: [4] },
+    { from: "sc-apu-punchau", to: "sc-stone-town", kind: "time-loop", channel: "bottom", label: "Summoned forward as shade", locator: "Claw ch. 29; Urth ch. 50", refs: [1, 4] },
+    { from: "sc-tomb", to: "sc-ushas-dawn", kind: "time-jump", channel: "bottom", label: "Emerges onto Ushas", locator: "Urth ch. 51", refs: [4] },
     { from: "sc-ship-death", to: "sc-tomb", kind: "foreshadow", channel: "bottom", label: "Eidolon body in the tomb", locator: "Urth chs. 12, 49", refs: [4] },
     { from: "sc-gondola", to: "sc-whorl-exodus", kind: "causal", label: "Ascent triggers the Exodus", locator: "Exodus ch. 16", refs: [8] },
     { from: "sc-silk-stays", to: "sc-horn-green", kind: "convergence", label: "Silk’s body & Horn’s memories fuse", locator: "In Green’s Jungles ch. 12; Return ch. 1", refs: [8, 10, 11] },
-    { from: "sc-pajarocu", to: "sc-horn-green", kind: "world-hop", label: "Diverted lander reaches Green", locator: "On Blue’s Waters ch. 16", refs: [9, 10] },
-    { from: "sc-horn-green", to: "sc-whorl-return", kind: "world-hop", label: "Silkhorn returns to the Whorl", locator: "Return ch. 4", refs: [10, 11] },
-    { from: "sc-dorp", to: "sc-silkhorn-visit", kind: "world-hop", label: "Astral visit to apprentice Severian", locator: "Return chs. 17, 19", refs: [11] },
+    { from: "sc-pajarocu", to: "sc-horn-green", kind: "world-hop", curve: 50, label: "Diverted lander reaches Green", locator: "On Blue’s Waters ch. 16", refs: [9, 10] },
+    { from: "sc-horn-green", to: "sc-whorl-return", kind: "world-hop", curve: -20, label: "Silkhorn returns to the Whorl", locator: "Return ch. 4", refs: [10, 11] },
+    { from: "sc-dorp", to: "sc-silkhorn-visit", kind: "world-hop", curve: -26, label: "Astral visit to apprentice Severian", locator: "Return chs. 17, 19", refs: [11] },
   ];
 
-  // Spread dense track runs across full segment widths & mark secondary chapter beats at minZoom 1.45
+  // Spread dense track runs across full segment widths so major plot anchors stay cleanly labeled at 1x
   const spreadTrack = (seg, track, tStart, tEnd) => {
     const list = events.filter(e => e.segment === seg && e.track === track).sort((a, b) => a.t - b.t);
     list.forEach((e, i) => {
       e.t = Math.round(tStart + (i * (tEnd - tStart)) / Math.max(1, list.length - 1));
     });
   };
-  spreadTrack("whorl-exodus", "the-whorl", 216, 434);
-  spreadTrack("short-sun-worlds", "blue-green", 482, 658);
-  spreadTrack("new-sun-exile", "urth-ushas", 704, 868);
+  spreadTrack("whorl-exodus", "the-whorl", 206, 446);
+  spreadTrack("short-sun-worlds", "blue-green", 476, 668);
+  spreadTrack("new-sun-exile", "urth-ushas", 698, 872);
 
   const pinT = {
-    "sc-whorl-exodus": 442,
-    "sc-whorl-return": 572,
-    "sc-dream": 604,
-    "sc-cilinia": 646,
-    "sc-thecla-exile": 734,
-    "sc-dorcas": 758,
-    "sc-nessus-gate": 772,
-    "sc-saltus-alzabo": 786,
-    "sc-typhon-awakes": 844,
-    "sc-lake-diuturna": 868,
+    "sc-horn-departs": 476,
+    "sc-horn-pit": 500,
+    "sc-pajarocu": 524,
+    "sc-horn-green": 554,
+    "sc-rajan-gaon": 586,
+    "sc-blanko-war": 610,
+    "sc-dorp": 634,
+    "sc-nettle": 658,
+    "sc-hide-wedding": 670,
+    "sc-whorl-return": 570,
+    "sc-dream": 594,
+    "sc-cilinia": 644,
+    "sc-valeria": 714,
+    "sc-thecla-exile": 730,
+    "sc-dorcas": 746,
+    "sc-nessus-gate": 762,
+    "sc-saltus-alzabo": 778,
+    "sc-house-absolute": 794,
+    "sc-thrax-cyriaca": 810,
+    "sc-alzabo": 822,
+    "sc-little-severian": 836,
+    "sc-typhon-awakes": 852,
+    "sc-lake-diuturna": 872,
+    "sc-stone-town": 794,
+    "sc-lazaret-ash": 844,
   };
+  // Reserve minZoom 1.45 strictly for minor transitional beats; all major plot anchors stay visible at 1x!
   const detailIds = new Set([
-    "sc-blood-villa", "sc-orchid-house", "sc-tunnels-mamelta", "sc-lemur", "sc-mint-airship",
-    "sc-horn-departs", "sc-rajan-gaon", "sc-hide-wedding",
-    "sc-valeria", "sc-nessus-gate", "sc-house-absolute", "sc-thrax-cyriaca",
-    "sc-alzabo", "sc-little-severian", "sc-lazaret",
+    "sc-oreb-found", "sc-orchid-house", "sc-tunnels-mamelta", "sc-lemur", "sc-mint", "sc-mint-airship", "sc-gondola",
+    "sc-hide-wedding",
+    "sc-alzabo", "sc-lazaret",
   ]);
   const finalEvents = events.map(e => {
     const out = { ...e };
@@ -608,28 +623,28 @@ function buildTimeline(repo) {
         id: "span-whorl-dim",
         label: "Old Viron’s dusk",
         track: "the-whorl",
-        t0: 590,
-        t1: 664,
+        t0: 572,
+        t1: 632,
         kind: "era",
         tint: "#286d8a",
         note: "After the Exodus and Silkhorn’s return, the darkening Whorl drifts on around the Short Sun.",
       },
       {
         id: "span-whorl-after",
-        label: "Repaired Whorl departs for the stars",
+        label: "Repaired Whorl departs",
         track: "the-whorl",
-        t0: 710,
-        t1: 984,
+        t0: 806,
+        t1: 924,
         kind: "voyage",
         tint: "#286d8a",
         note: "Following Silk’s departure on Blue, the repaired Whorl leaves the Short Sun system (uncalibrated against Severian’s clock).",
       },
       {
         id: "span-short-sun-after",
-        label: "Blue & Green settlements · Lizard Island edition",
+        label: "Blue & Green · Lizard Island",
         track: "blue-green",
-        t0: 710,
-        t1: 984,
+        t0: 806,
+        t1: 924,
         kind: "era",
         tint: "#2b7a57",
         note: "Hoof, Daisy, Hide, and Vadsig bind the Short Sun trilogy on Lizard Island under Caldé Blazingstar’s second year.",
@@ -776,6 +791,11 @@ function buildTimeline(repo) {
     "sc-hide-wedding": "Assembled on Lizard by Hoof, Daisy, Hide, and Vadsig, the twelve-book cycle closes under open sail after Nettle sails with Silk.",
   };
 
+  const VISIT_GLOSS_BY_VOL = {
+    "vol-04-the-citadel-of-the-autarch/sc-autarch-memoir": "The fourth novel closes as Autarch Severian completes his brown-book memoir in House Absolute before departing for Yesod.",
+    "vol-05-the-urth-of-the-new-sun/sc-autarch-memoir": "The coda opens as Severian copies his memoir from memory aboard Tzadkiel’s ship into a lead coffer for the corridors of time.",
+  };
+
   for (const [filename, title, volSources, volNote] of VOLS) {
     const volEvents = finalEvents
       .filter(e => e.books.includes(title))
@@ -786,7 +806,7 @@ function buildTimeline(repo) {
       place: e.name,
       label: e.name,
       locator: e.locator,
-      note: VISIT_GLOSS[e.id] || `Reading beat ${i + 1} in ${title}: ${e.name}.`,
+      note: VISIT_GLOSS_BY_VOL[`${volSlug}/${e.id}`] || VISIT_GLOSS[e.id] || `Reading beat ${i + 1} in ${title}: ${e.name}.`,
       refs: [0],
     }));
     const volNum = parseInt(filename.slice(4, 6), 10);

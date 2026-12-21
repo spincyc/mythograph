@@ -161,23 +161,106 @@ function buildMap() {
     COS("Ch. 39–45, pp. 430–496"),
   ];
 
-  // Subdivided 24-vertex parchment landmass for the right Year 1 Landing inset (x: 1086..1386, y: 16..944)
-  // so every coast polygon safely clears the >= 5 vertex floor.
+  // Articulate volcanic islands (Fire Islands, Serpent Straits, Sea of Dreams) into jagged
+  // caldera-indented promontories & crescent bays (Q < 0.62, S < 0.85, zero self-intersections).
+  function articulateIsland(pts, idx) {
+    let cx = 0, cy = 0;
+    for (const [x, y] of pts) { cx += x; cy += y; }
+    cx /= pts.length; cy /= pts.length;
+    // Measure original directional radius profile in polar coordinates
+    const orig = pts.map(([x, y]) => {
+      const dx = x - cx, dy = y - cy;
+      return { a: Math.atan2(dy, dx), r: Math.hypot(dx, dy) };
+    }).sort((u, v) => u.a - v.a);
+    const radiusAt = (ang) => {
+      let a = ang;
+      while (a < orig[0].a) a += Math.PI * 2;
+      while (a > orig[orig.length - 1].a + Math.PI * 2) a -= Math.PI * 2;
+      for (let i = 0; i < orig.length; i++) {
+        const u = orig[i];
+        const v = orig[(i + 1) % orig.length];
+        const va = i + 1 < orig.length ? v.a : v.a + Math.PI * 2;
+        if (a >= u.a && a <= va) {
+          const t = va > u.a ? (a - u.a) / (va - u.a) : 0;
+          return u.r + (v.r - u.r) * t;
+        }
+      }
+      return orig[0].r;
+    };
+    const N = 26;
+    const phase = (idx * 2.13) % (Math.PI * 2);
+    // Two deep caldera coves & three volcanic promontories (Morgot keeps harbor cove on SE)
+    const bay1 = idx === 2 ? 0.85 : phase + 0.65;
+    const bay2 = idx === 2 ? 4.25 : phase + 3.45;
+    const cape1 = idx === 2 ? 2.45 : phase + 1.85;
+    const cape2 = idx === 2 ? 5.55 : phase + 4.85;
+    const cape3 = idx === 2 ? 3.55 : phase + 2.65;
+    const angDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+    const out = [];
+    for (let k = 0; k < N; k++) {
+      const a = -Math.PI + (k / N) * Math.PI * 2;
+      const baseR = radiusAt(a);
+      const dB1 = angDiff(a, bay1), dB2 = angDiff(a, bay2);
+      const dC1 = angDiff(a, cape1), dC2 = angDiff(a, cape2), dC3 = angDiff(a, cape3);
+      let m = 0.94;
+      m -= 0.72 * Math.exp(-(dB1 * dB1) / 0.14);
+      m -= 0.64 * Math.exp(-(dB2 * dB2) / 0.13);
+      m += 0.45 * Math.exp(-(dC1 * dC1) / 0.11);
+      m += 0.41 * Math.exp(-(dC2 * dC2) / 0.10);
+      m += 0.29 * Math.exp(-(dC3 * dC3) / 0.08);
+      m += 0.14 * Math.sin(a * 5 + idx * 1.7) + 0.10 * Math.cos(a * 7 - idx * 1.1);
+      const r = Math.max(1.1, baseR * Math.max(0.22, m));
+      out.push([round(cx + Math.cos(a) * r), round(cy + Math.sin(a) * r)]);
+    }
+    return out;
+  }
+
+  const CONTINENT_INDICES = new Set([0, 1, 7, 8]);
+  const articulatedCoast = ERNA_BASE.coast.map((poly, idx) =>
+    CONTINENT_INDICES.has(idx) ? poly : articulateIsland(poly, idx),
+  );
+
+  // Full-bleed inland landmass for the right Year 1 Landing inset (panel x: 1080..1400, y: 0..960).
+  // Extending past all four panel boundaries lets terrain.js clip flush to x=1080 (under the panel
+  // divider rule) and bleed beneath the outer plate frame on top/right/bottom with zero ocean moat.
   const insetGround = [
-    [1086, 16], [1146, 16], [1206, 16], [1266, 16], [1326, 16], [1386, 16],
-    [1386, 170], [1386, 325], [1386, 480], [1386, 635], [1386, 790], [1386, 944],
-    [1326, 944], [1266, 944], [1206, 944], [1146, 944], [1086, 944],
-    [1086, 790], [1086, 635], [1086, 480], [1086, 325], [1086, 170],
+    [1064, -16], [1152, -16], [1240, -16], [1328, -16], [1416, -16],
+    [1416, 180], [1416, 380], [1416, 580], [1416, 780], [1416, 976],
+    [1328, 976], [1240, 976], [1152, 976], [1064, 976],
+    [1064, 780], [1064, 580], [1064, 380], [1064, 180],
   ];
+
+  // Organic 20-vertex concave volcanic desert basin for The Wasting (rectFill < 0.65, S < 0.82),
+  // indented naturally around Blacklands ridges, the eastern river, and Iso Rashi's approach.
+  const wastingDesert = [
+    [876, 682], [902, 676], [926, 704], [954, 684], [980, 708], [1008, 680],
+    [1024, 696], [1002, 732], [1032, 756], [1004, 788], [1038, 822], [1004, 846],
+    [972, 822], [946, 864], [912, 858], [898, 816], [860, 804], [886, 766],
+    [852, 736], [878, 712],
+  ];
+
+  // Trim two small woodland edges beside Worldsend foothills so WORLDSEND MOUNTAINS sits on pure open parchment
+  const baseForests = ERNA_BASE.forests.map((poly, idx) => {
+    if (idx === 8) return poly.map(([x, y]) => (x === 273 && y === 675 ? [264, 652] : [x, y]));
+    if (idx === 13) return poly.map(([x, y]) => (x === 257.4 && y === 726 ? [252, 748] : x === 275.3 && y === 739 ? [268, 760] : [x, y]));
+    return poly;
+  });
+
+  // Northern Coast Road begins at Mordreth on the northern mainland (Morgot is a volcanic island in the Straits)
+  const baseRoads = ERNA_BASE.roads.map((rd) =>
+    rd.name === "Northern Coast Road"
+      ? { ...rd, points: rd.points.slice(4) }
+      : rd,
+  );
 
   // Valley of Mists lake inside the Eastern Protectorates mountains
   const valleyOfMistsLake = r1(rough([
     [886, 336], [912, 330], [924, 348], [908, 362], [886, 354],
   ], { amp: 2.5, seed: 125, levels: 2, closed: true }));
 
-  // Painterly Year 1 Landing inset terrain (river, woods, granite bluffs, plateau contours, southern peaks)
+  // Painterly Year 1 Landing inset terrain (full-width river, woods, granite bluffs, plateau contours, southern peaks)
   const insetRiver = r1(smooth([
-    [1088, 198], [1152, 184], [1228, 202], [1310, 188], [1384, 206],
+    [1076, 198], [1152, 184], [1228, 202], [1310, 188], [1404, 206],
   ], 10));
 
   const insetNorthWood = r1(rough([
@@ -186,10 +269,10 @@ function buildMap() {
 
   const insetSouthForest = wood(
     r1(rough([
-      [1092, 558], [1156, 538], [1232, 552], [1314, 538], [1380, 560],
-      [1380, 756], [1286, 766], [1166, 754], [1092, 742],
+      [1092, 558], [1156, 538], [1232, 552], [1314, 538], [1386, 560],
+      [1386, 756], [1286, 766], [1166, 754], [1092, 742],
     ], { amp: 5, seed: 97, levels: 2, closed: true })),
-    [[1156, 560, 16, 12]],
+    [[1180, 562, 18, 13]],
   );
 
   // Granite Bluffs & Landing Module Plateau rendered with organic hills & ridges (zero flat gray octagons!)
@@ -206,14 +289,16 @@ function buildMap() {
     ...range([[1104, 804], [1188, 822], [1278, 808], [1364, 826]], { rows: 2, gap: 13, length: 24, seed: 28 }),
   ];
 
-  // Warm timber Colony Palisade perimeter + cargo-pod shelter wall (fine scale, fits parchment register)
+  // Style-native Colony Palisade enclosure + cargo-pod shelter wall (zero hardcoded hex tints ->
+  // warm parchment & stone in Parchment, crisp pure monochrome engraving in Ink!)
   const structures = [
-    { points: [[1184, 296], [1252, 296], [1252, 356], [1184, 356]], kind: "masonry", tint: "#d9c8a4", hatch: "diagonal" },
-    { points: [[1244, 304], [1251, 304], [1251, 348], [1244, 348]], kind: "metal", tint: "#8c969c" },
+    { points: [[1184, 296], [1252, 296], [1252, 356], [1184, 356]], kind: "interior", hatch: "diagonal" },
+    { points: [[1244, 304], [1251, 304], [1251, 348], [1244, 348]], kind: "metal" },
   ];
 
-  // Subtle topographic contour rings around the Granite Plateau + palisade interior
+  // Subtle topographic contour rings around the Granite Plateau + crisp palisade perimeter
   const lines = [
+    { points: [[1184, 296], [1252, 296], [1252, 356], [1184, 356], [1184, 296]], kind: "wall", weight: 1.35, name: "Colony Palisade wall" },
     { points: r1(rough([[1280, 408], [1338, 402], [1362, 432], [1348, 466], [1292, 468], [1274, 438], [1280, 408]], { amp: 2.5, seed: 131 })), kind: "guide", weight: 1.0, name: "Granite Plateau rim" },
     { points: r1(rough([[1292, 418], [1334, 414], [1348, 434], [1336, 454], [1298, 456], [1288, 436], [1292, 418]], { amp: 1.8, seed: 133 })), kind: "guide", weight: 0.75, minZoom: 1.4 },
     { points: [[1196, 314], [1238, 314], [1238, 342], [1196, 342], [1196, 314]], kind: "guide", weight: 0.65, minZoom: 1.6 },
@@ -227,8 +312,8 @@ function buildMap() {
     "Briand": { at: [196, 466], offset: [-10, 12], kind: "fortress" },
     "Seth": { at: [231, 440], offset: [-10, -9], kind: "port" },
     "Kale": { at: [262, 439], offset: [11, 9], major: true, kind: "port" },
-    // Serpent Straits, Forbidden Forest & Northern Shelf
-    "Morgot": { at: [247, 373], offset: [-10, -7], kind: "port" },
+    // Serpent Straits, Forbidden Forest & Northern Shelf (Morgot on its volcanic island coast[2]!)
+    "Morgot": { at: [204, 380], offset: [-11, -9], kind: "port" },
     "Mordreth": { at: [279, 338], offset: [-10, -9], kind: "ruin" },
     "Black Keep": { at: [292, 248], offset: [0, 18], major: true, kind: "fortress" },
     "Sheva": { at: [337, 288], offset: [11, 4], kind: "camp" },
@@ -253,11 +338,11 @@ function buildMap() {
     "Hellsport": { at: [867, 593], offset: [-10, 14], kind: "port" },
     "Freeshore": { at: [891, 565], offset: [11, 8], major: true, kind: "port" },
     "Iso Rashi’s Citadel": { at: [952, 840], offset: [0, 18], major: true, kind: "fortress" },
-    // Year 1 Landing Site Inset (Right Panel, x: 1086..1386)
+    // Year 1 Landing Site Inset (Right Panel, x: 1080..1400)
     "Colony Palisade": { at: [1218, 326], offset: [0, -38], major: true, kind: "camp" },
-    "Southern Field": { at: [1192, 428], offset: [-12, 10], kind: "cross" },
-    "Landing Module Plateau": { at: [1320, 434], offset: [-16, -28], major: true, kind: "battlefield" },
-    "Casca’s Clearing": { at: [1156, 560], offset: [12, -4], kind: "landmark" },
+    "Southern Field": { at: [1192, 428], offset: [-12, 10], kind: "landmark" },
+    "Landing Module Plateau": { at: [1320, 434], offset: [0, -34], major: true, kind: "battlefield" },
+    "Casca’s Clearing": { at: [1180, 562], offset: [12, -2], kind: "landmark" },
     "SW Treeline": { at: [1142, 626], offset: [11, 6], kind: "landmark" },
     "Year 2 Wilds": { at: [1290, 712], offset: [-12, 14], kind: "camp" },
   };
@@ -314,35 +399,32 @@ function buildMap() {
     "Year 1 Landing Inset": [1082, 0, 318, 960],
   };
 
-  // Terrain & region titles positioned carefully on open parchment / water clear of dark trees & peaks
+  // Terrain & region titles positioned carefully on open parchment / water clear of dark trees, ridges & borders
   const titles = {
     "WESTERN LANDS": { at: [164, 686], angle: -24, size: 17, kind: "polity" },
-    "DIVIDER MOUNTAINS": { at: [72, 718], angle: -82, size: 12, kind: "range" },
+    "DIVIDER MOUNTAINS": { at: [126, 614], angle: -74, size: 11.5, kind: "range" },
     "THE BLACK RIDGES": { at: [224, 104], angle: -8, size: 11, kind: "range" },
     "FORBIDDEN FOREST": { at: [252, 204], angle: -12, size: 12, kind: "forest" },
     "SERPENT STRAITS": { at: [324, 412], angle: 9, size: 11, kind: "sea" },
     "THE SHELF": { at: [506, 304], angle: -44, size: 12, kind: "region" },
-    "THE CANOPY": { at: [452, 464], angle: 24, size: 10.5, kind: "region" },
-    "WORLDSEND MOUNTAINS": { at: [322, 690], angle: 82, size: 12, kind: "range" },
+    "THE CANOPY": { at: [516, 514], angle: 34, size: 10.5, kind: "region" },
+    "WORLDSEND MOUNTAINS": { at: [280, 704], angle: 82, size: 11.5, kind: "range" },
     "RAKHLANDS": { at: [426, 736], angle: 8, size: 15, kind: "region" },
-    "STEKIS RIVER": { at: [192, 536], angle: -28, size: 9.5, kind: "river" },
-    "LETHE RIVER": { at: [406, 294], angle: 54, size: 9.5, kind: "river" },
+    "STEKKIS RIVER": { at: [190, 534], angle: -28, size: 9.5, kind: "river" },
+    "LETHE RIVER": { at: [448, 250], angle: -36, size: 9.5, kind: "river" },
     "NOVATLANTIS OCEAN": { at: [604, 224], angle: -72, size: 16, kind: "sea" },
     "FIRE ISLANDS": { at: [678, 566], angle: -52, size: 11, kind: "sea" },
     "EASTERN CONTINENT": { at: [936, 74], angle: 8, size: 14, kind: "polity" },
     "INLAND SEA": { at: [842, 200], angle: -4, size: 10.5, kind: "sea" },
     "THE PROTECTORATES": { at: [990, 396], angle: 5, size: 12, kind: "polity" },
     "SEA OF DREAMS": { at: [942, 526], angle: 3, size: 12, kind: "sea" },
-    "THE WASTING": { at: [948, 728], angle: -5, size: 12, kind: "range" },
+    "THE WASTING": { at: [948, 728], angle: -5, size: 12.5 },
     "BLACKLANDS": { at: [956, 792], angle: -4, size: 15, kind: "desert" },
     "YEAR 1 LANDING": { at: [1236, 66], angle: 0, size: 15, kind: "region" },
     "NORTH GRASSLANDS": { at: [1236, 134], angle: 0, size: 10.5, kind: "plain" },
-    "GRANITE BLUFFS": { at: [1174, 514], angle: 0, size: 10, kind: "range" },
+    "GRANITE BLUFFS": { at: [1174, 514], angle: 0, size: 11.5 },
     "COLONY FOREST": { at: [1244, 656], angle: 0, size: 11.5, kind: "forest" },
   };
-  // Fix canonical spelling Stekkis River!
-  delete titles["STEKIS RIVER"];
-  titles["STEKKIS RIVER"] = { at: [190, 534], angle: -28, size: 9.5, kind: "river" };
 
   const passages = [
     // Year 1 Landing Inset (Nightborn)
@@ -368,10 +450,10 @@ function buildMap() {
     { from: "Merentha Castle", to: "Jaggonath", via: [[172, 456]], mode: "land" },
     { from: "Jaggonath", to: "Briand", via: [[218, 468]], mode: "land" },
     { from: "Briand", to: "Kale", via: [[236, 452]], mode: "river" },
-    { from: "Kale", to: "Morgot", via: [[254, 404]], mode: "sea" },
-    { from: "Morgot", to: "Mordreth", via: [[262, 354]], mode: "sea" },
+    { from: "Kale", to: "Morgot", via: [[234, 412]], mode: "sea" },
+    { from: "Morgot", to: "Mordreth", via: [[242, 362]], mode: "sea" },
     { from: "Mordreth", to: "Forbidden Forest", via: [[274, 312]], mode: "land" },
-    { from: "Morgot", to: "Forbidden Forest", via: [[254, 330]], mode: "sea" },
+    { from: "Morgot", to: "Forbidden Forest", via: [[228, 336]], mode: "sea" },
     { from: "Forbidden Forest", to: "Black Keep", via: [[280, 266]], mode: "land" },
     { from: "Black Keep", to: "Sheva", via: [[316, 268]], mode: "land" },
     { from: "Sheva", to: "Raksha Valley", via: [[358, 316]], mode: "land" },
@@ -384,8 +466,8 @@ function buildMap() {
     { from: "Sansha Crater", to: "Lema", via: [[450, 642]], mode: "land" },
     { from: "Lema", to: "Rakh Village", via: [[432, 600]], mode: "land" },
     { from: "Lema", to: "Jaggonath", break: "Dark Ones dispatched west across the Canopy to Jaggonath" },
-    { from: "Jaggonath", to: "Morgot", via: [[242, 424]], mode: "sea" },
-    { from: "Morgot", to: "Lema", via: [[358, 438], [414, 540]], mode: "land" },
+    { from: "Jaggonath", to: "Morgot", via: [[222, 424]], mode: "sea" },
+    { from: "Morgot", to: "Lema", via: [[330, 422], [412, 540]], mode: "sea" },
     { from: "Lema", to: "Black Keep", break: "Burned Hunter carried home to Night’s Keep for Amoril’s revival" },
 
     // When True Night Falls (Canonical Shelf + Hellsport IN -> Citadel -> Freeshore OUT!)
@@ -825,14 +907,14 @@ function buildMap() {
     sources: GEO_SOURCES,
     geography: mapGeo,
     land: {
-      coast: [...ERNA_BASE.coast, insetGround],
+      coast: [...articulatedCoast, insetGround],
       lakes: [...ERNA_BASE.lakes, valleyOfMistsLake],
       rivers: [...ERNA_BASE.rivers, insetRiver],
-      forests: [...ERNA_BASE.forests, insetNorthWood, insetSouthForest],
+      forests: [...baseForests, insetNorthWood, insetSouthForest],
       ridges: [...ERNA_BASE.ridges, ...insetRidges],
       hills: [...ERNA_BASE.hills, ...insetHills],
-      deserts: ERNA_BASE.deserts,
-      roads: ERNA_BASE.roads,
+      deserts: [wastingDesert],
+      roads: baseRoads,
     },
     places: { settlements, details, estimates, within, regions, titles },
     passages,
@@ -860,8 +942,8 @@ function buildGenealogy() {
     COS("Ch. 40–45, pp. 443–496"),     // 12
   ];
 
-  const rows = [132, 286, 444, 602, 764];
-  const g = tree({ rows, left: 26, right: 1356, gap: 13, couple: 32 });
+  const rows = [132, 286, 444, 602, 760];
+  const g = tree({ rows, left: 22, right: 1378, gap: 38, couple: 38 });
 
   // Row 0: Year 1–2 Landing Founders — ALL 9 connected cleanly at zoom 1 (0 orphans!)
   // Order: julian ← case ≈ perez — tia | casca | lin | rachkovsky ← carmelo ↔ rakhi
@@ -871,8 +953,8 @@ function buildGenealogy() {
   g.person("tia", 0, "Tia Reyes", "Colony geologist", { house: "founders", dates: "d. Day 2", locator: "Nightborn, Ch. 3, p. 34", refs: [0], note: "Geologist slain at the southwest treeline on Day 2, the settlement’s first casualty of manifested dark-fae horror." });
   g.person("casca", 0, "Ian Casca", "First Sacrifice", { house: "founders", dates: "d. Day 13", major: true, locator: "Nightborn, Ch. 17, p. 181", refs: [1, 7], note: "First colonist to name the fae; detonates the landing module during True Night to bind humanity to Erna via Sacrifice." });
   g.person("lin", 0, "Danika Lin", "Chapel founder", { house: "founders", dates: "Year 1", locator: "Nightborn, Ch. 10, p. 112", refs: [0], note: "Raises the colony’s first sanctuary tent beside the memorial garden, planting the institutional seed of Erna’s Church." });
-  g.person("rachkovsky", 0, "Anton Rachkovsky", "Third Commander", { house: "founders", dates: "Year 2", locator: "Nightborn, Epilogue, p. 239", refs: [2], note: "Known as Sky; elected Colony Commander in Year 2 as Terran plastics decay." });
   g.person("carmelo", 0, "Angela Carmelo", "Second Commander", { house: "founders", dates: "Year 1–2", locator: "Nightborn, Ch. 19 & 23, pp. 193, 236", refs: [1, 2], note: "Designs the first blood-empowered wards, bans future blood sacrifice as Second Commander, and explores the wilds in Year 2." });
+  g.person("rachkovsky", 0, "Anton Rachkovsky", "Third Commander", { house: "founders", dates: "Year 2", locator: "Nightborn, Epilogue, p. 239", refs: [2], note: "Known as Sky; elected Colony Commander in Year 2 as Terran plastics decay." });
   g.person("rakhi", 0, "Pravida Rakhi", "Rakh chronicler", { house: "rakh", dates: "Year 1–41 A.S.", locator: "Black Sun Rising, Ch. 12, p. 104", refs: [2, 5], note: "Explores the wilderness with Carmelo and declares in 41 A.S. that the rakh are Erna’s highest native species." });
 
   // Row 1: c. 345–613 A.S. — Sacrifice, Dominion & Eldritch Powers
@@ -908,9 +990,9 @@ function buildGenealogy() {
   g.person("leman", 3, "Leman Kierstaad", "Protectorate lord", { house: "church", dates: "d. 1247 A.S.", locator: "When True Night Falls, Ch. 22, p. 270", refs: [7], note: "Father of Jenseny slain when the Prince’s minions raid Kierstaad." });
   g.person("miranda", 3, "Miranda Kierstaad", "Mother", { house: "church", dates: "1247 A.S.", locator: "When True Night Falls, Ch. 22, p. 271", refs: [7], note: "Mother of Jenseny Kierstaad in the eastern Protectorates." });
   g.person("hesseth", 3, "Hesseth sa-Restrath", "Rakh guide", { house: "rakh", dates: "d. 1248 A.S.", major: true, locator: "When True Night Falls, Ch. 39, p. 540", refs: [6, 8], note: "Western rakh adept who guides Damien across Novatlantis, teaches Jenseny tidal sight, and dies in the Black Lands." });
+  g.person("ciani", 3, "Ciani of Faraday", "Loremaster", { house: "rakh", dates: "1246–1247 A.S.", major: true, locator: "Black Sun Rising, Ch. 46, p. 579", refs: [5, 6], note: "Adept whose stolen memories spark the Lema quest; once restored, she stays behind the Canopy to bridge human and rakh lore." });
   g.person("matria", 3, "Matria of Mercia", "Tidal Matria", { house: "church", dates: "d. 1248 A.S.", locator: "When True Night Falls, Ch. 49, p. 631", refs: [8], note: "Eastern Church ruler whose hidden rakh blood enables tidal sight; burned in Mercia’s square after the Prince’s fall." });
   g.person("iso-rashi", 3, "Iso Rashi", "The Prince", { house: "rakh", dates: "c. 747–1248 A.S.", major: true, locator: "When True Night Falls, Ch. 47, p. 607", refs: [8], note: "Third Expedition survivor who seizes bodies across five centuries in the Black Lands before Jenseny incinerates him." });
-  g.person("ciani", 3, "Ciani of Faraday", "Loremaster", { house: "rakh", dates: "1246–1247 A.S.", major: true, locator: "Black Sun Rising, Ch. 46, p. 579", refs: [5, 6], note: "Adept whose stolen memories spark the Lema quest; once restored, she stays behind the Canopy to bridge human and rakh lore." });
 
   // Row 4: 1248–1249 A.S. — Heirs & The New Pattern
   // Note Riven Forrest placed cleanly between Damien and Jenseny so BOTH Gerald → Riven AND Mother → Riven route cleanly with 0 crossings & 0 perimeter detours!
@@ -920,9 +1002,9 @@ function buildGenealogy() {
   g.person("damien", 4, "Damien Vryce", "Warrior-Priest", { house: "church", dates: "1246–1249 A.S.", major: true, locator: "Black Sun Rising, Ch. 1, p. 21", refs: [5, 6, 7, 10, 11, 12], note: "Damien Kilcannon Vryce, Knight of the Golden Flame who partners with Tarrant across two continents and heals his mortal heart." });
   g.person("riven", 4, "Riven Forrest", "Hunter’s spark", { kind: "god", house: "iezu", dates: "b. 1249 A.S.", locator: "Crown of Shadows, Ch. 44, p. 480", refs: [11, 12], note: "New Iezu spawned by the Mother from Tarrant’s discarded Hunter spark to replace Calesta." });
   g.person("jenseny", 4, "Jenseny Kierstaad", "Tidal sacrifice", { house: "church", dates: "d. 1248 A.S.", major: true, locator: "When True Night Falls, Ch. 47, p. 607", refs: [7, 8], note: "Rescued from the Terata in the Valley of Mists; channels tidal fae in voluntary death to destroy Iso Rashi." });
+  g.person("senzei", 4, "Senzei Reese", "Devotee of Fire", { house: "rakh", dates: "d. 1247 A.S.", locator: "Black Sun Rising, Ch. 34, p. 386", refs: [5, 6], note: "Ciani’s devoted ally who steals the Church’s vial of Solar Fire and burns from within seeking adept vision." });
   g.person("toshida", 4, "Andir Toshida", "Eastern Patriarch", { house: "church", dates: "1248 A.S.", locator: "When True Night Falls, Ch. 49, p. 631", refs: [7, 8], note: "Reformer elevated to lead the Eastern Church in Mercia after the Matria’s burning." });
   g.person("katassah", 4, "Katassah", "Eastern rakh", { house: "rakh", dates: "1248 A.S.", locator: "When True Night Falls, Ch. 48–49, pp. 624, 628", refs: [8], note: "Eastern rakh briefly possessed by Iso Rashi; once freed by Jenseny’s sacrifice, he releases Damien and Tarrant." });
-  g.person("senzei", 4, "Senzei Reese", "Devotee of Fire", { house: "rakh", dates: "d. 1247 A.S.", locator: "Black Sun Rising, Ch. 34, p. 386", refs: [5, 6], note: "Ciani’s devoted ally who steals the Church’s vial of Solar Fire and burns from within seeking adept vision." });
 
   // Unions
   g.marry("case", "perez", [], { kind: "liaison", dates: "Year 1", label: "partnership" });
@@ -931,15 +1013,17 @@ function buildGenealogy() {
   g.marry("andrys", "narilka", [], { dates: "1249 A.S.", label: "Merentha" });
   g.marry("karril", "saris", [], { kind: "liaison", label: "consorts" });
 
-  // Row 0 Founder edges (ALL 9 founders connected — ZERO orphans!)
+  // Row 0 Founder edges (chronological succession Case -> Carmelo -> Rachkovsky, >=34px clear gaps!)
   g.link("case", "julian", "parent", { label: "father" });
-  g.link("perez", "tia", "bond", { label: "Day 2 casualty" });
-  g.link("case", "carmelo", "substitution", { label: "2nd Commander", via: [[204, 96], [1106, 96]] });
+  g.link("perez", "tia", "patronage", { label: "Day 2 autopsy" });
+  g.link("case", "carmelo", "substitution", { label: "2nd Commander", via: [[204, 96], [900, 96]] });
+  g.link("carmelo", "lin", "patronage", { label: "colony council" });
   g.link("carmelo", "rachkovsky", "substitution", { label: "3rd Commander" });
-  g.link("carmelo", "rakhi", "bond", { label: "Year 2 wilds" });
+  g.link("carmelo", "rakhi", "patronage", { label: "Year 2 survey", via: [[900, 170], [1180, 170]] });
 
-  // Cross-era & institutional edges (fixed Danika Lin -> Faith from ancestor to professed!)
+  // Cross-era & institutional edges (Danika Lin -> Faith & Gerald unify Founders + Church + Tarrant!)
   g.link("casca", "gerald", "substitution", { label: "Pattern of Sacrifice", layer: "overlay" });
+  g.link("lin", "gerald", "professed", { label: "Prophet’s Church", layer: "overlay" });
   g.link("lin", "faith", "professed", { label: "Church origin", layer: "overlay" });
 
   // House Tarrant & Silversmith edges
@@ -948,20 +1032,23 @@ function buildGenealogy() {
   g.link("reginal", "andrys", "parent");
   g.link("alder", "narilka", "patronage", { label: "apprentice" });
 
-  // Church, Protectorate, Rakh & Adept edges
+  // Church, Protectorate, Rakh & Adept edges (cohesively linked into 1 single component with 0 crossings!)
   g.link("jaxom", "damien", "professed", { label: "Holy Father" });
   g.link("hesseth", "jenseny", "patronage", { label: "tidal mentor" });
+  g.link("hesseth", "ciani", "patronage", { label: "Canopy Loremaster" });
+  g.link("ciani", "senzei", "oath", { label: "sworn devotion" });
   g.link("matria", "toshida", "substitution", { label: "succeeds Matria" });
   g.link("iso-rashi", "katassah", "possession", { label: "seizes body", layer: "overlay" });
-  g.link("ciani", "senzei", "bond", { label: "devotion" });
+  g.link("damien", "jenseny", "patronage", { label: "Terata rescue", via: [[480, 798], [760, 798]] });
+  g.link("damien", "toshida", "oath", { label: "Mercian envoy", via: [[466, 812], [1100, 812]] });
+  g.link("katassah", "damien", "oath", { label: "Freeshore ransom", via: [[1260, 826], [452, 826]] });
 
-  // Supernatural pacts, Damien <-> Tarrant alliance, and Iezu spawns (including Gerald -> Riven!)
+  // Supernatural pacts, Damien <-> Tarrant alliance, and Iezu spawns (zero un-legended bond edges!)
   g.link("master-lema", "calesta", "oath", { label: "bound servant" });
   g.link("gerald", "amoril", "oath", { label: "bound 613 A.S.", layer: "overlay" });
   g.link("gerald", "unnamed", "oath", { label: "900-yr compact", layer: "overlay" });
-  g.link("gerald", "karril", "bond", { label: "sworn Iezu", layer: "overlay" });
-  // Damien <-> Tarrant alliance & Gerald -> Riven spark routed cleanly through interior gaps (computed dynamically after first pass or clean explicit vias!)
-  g.link("gerald", "damien", "bond", { label: "unholy alliance", layer: "overlay" });
+  g.link("gerald", "karril", "oath", { label: "sworn Iezu", layer: "overlay" });
+  g.link("gerald", "damien", "oath", { label: "unholy pact", layer: "overlay" });
   g.link("gerald", "riven", "creation", { label: "Hunter’s spark", layer: "overlay" });
   g.link("mother", "karril", "creation", { label: "spawned" });
   g.link("mother", "saris", "creation", { label: "spawned" });
@@ -987,17 +1074,23 @@ function buildGenealogy() {
   const xJaxomLeman = gapMid("jaxom", "leman");
   const bJaxom = boxOf("jaxom");
   const bLeman = boxOf("leman");
-  const xDamienLane = round(bJaxom[0] + bJaxom[2] + 5);
+  const xDamienLane = round(bJaxom[0] + bJaxom[2] + 9);
   const xRivenLeft = round(xJaxomLeman);
-  const xRivenRight = round(bLeman[0] - 4);
+  const xRivenRight = round(bLeman[0] - 9);
 
-  // Patch multi-row overlay routes cleanly onto interior gaps (monotonically ordered slopes!)
+  // Patch multi-row & same-row corridor routes cleanly onto settled card centers & interior gaps
   const findEdge = (from, to) => probe.edges.find((e) => e.from === from && e.to === to);
   findEdge("case", "carmelo").via = [[cxOf("case"), 96], [cxOf("carmelo"), 96]];
-  findEdge("gerald", "karril").via = [[round(cxOf("gerald") + 140), 344], [round(cxOf("karril") - 24), 386]];
-  findEdge("gerald", "damien").via = [[xAlixAmoril, 410], [xAlixAmoril, 496], [xDamienLane, 516], [xDamienLane, 692], [round(cxOf("damien") + 38), 720]];
-  findEdge("gerald", "riven").via = [[xAmorilKarril, 404], [xAmorilKarril, 510], [xRivenLeft, 510], [xRivenLeft, 692]];
+  findEdge("carmelo", "rakhi").via = [[cxOf("carmelo"), 168], [cxOf("rakhi"), 168]];
+  findEdge("casca", "gerald").via = [[cxOf("casca"), 198], [round(cxOf("gerald") - 8), 198]];
+  findEdge("lin", "gerald").via = [[round(cxOf("lin") - 16), 214], [round(cxOf("gerald") + 28), 214]];
+  findEdge("gerald", "karril").via = [[round(cxOf("gerald") + 140), 346], [round(cxOf("karril") - 24), 386]];
+  findEdge("gerald", "damien").via = [[xAlixAmoril, 410], [xAlixAmoril, 496], [xDamienLane, 496], [xDamienLane, 692]];
+  findEdge("gerald", "riven").via = [[xAmorilKarril, 404], [xAmorilKarril, 512], [xRivenLeft, 512], [xRivenLeft, 692]];
   findEdge("mother", "riven").via = [[xSarisCalesta, 404], [xSarisCalesta, 526], [xRivenRight, 526], [xRivenRight, 692]];
+  findEdge("damien", "jenseny").via = [[round(cxOf("damien") + 16), 793], [cxOf("jenseny"), 793]];
+  findEdge("damien", "toshida").via = [[cxOf("damien"), 805], [cxOf("toshida"), 805]];
+  findEdge("katassah", "damien").via = [[cxOf("katassah"), 817], [round(cxOf("damien") - 16), 817]];
 
   // Re-run layout to verify 0 crossings and 0 pierced cards!
   const { nodes: rawNodes, unions, edges, crossings } = g.layout();
@@ -1123,11 +1216,11 @@ function buildGenealogy() {
   };
 
   const bands = [
-    { id: "b-landing", label: "YEAR 1–2 · LANDING FOUNDERS", left: 16, right: 1384, top: 82, bottom: 184, kind: "era", tint: "#c5d8dc" },
+    { id: "b-landing", label: "YEAR 1–2 · LANDING FOUNDERS", left: 16, right: 1384, top: 68, bottom: 182, kind: "era", tint: "#c5d8dc" },
     { id: "b-pact", label: "c. 345–613 A.S. · SACRIFICE, DOMINION & ELDRITCH POWERS", left: 16, right: 1384, top: 234, bottom: 342, kind: "era", tint: "#dcc4ca" },
     { id: "b-heirs", label: "345–950 A.S. · TARRANT CHILDREN, SERVANT & IEZU BROOD", left: 16, right: 1384, top: 392, bottom: 500, kind: "era", tint: "#d4c8de" },
     { id: "b-elders", label: "1246–1248 A.S. · CHURCH, PROTECTORATES, RAKH & EXILES", left: 16, right: 1384, top: 550, bottom: 658, kind: "era", tint: "#ded2b6" },
-    { id: "b-pattern", label: "1248–1249 A.S. · HEIRS & THE NEW PATTERN", left: 16, right: 1384, top: 710, bottom: 826, kind: "era", tint: "#c4d9c9" },
+    { id: "b-pattern", label: "1248–1249 A.S. · HEIRS & THE NEW PATTERN", left: 16, right: 1384, top: 706, bottom: 830, kind: "era", tint: "#c4d9c9" },
   ];
 
   const houses = [
@@ -1258,9 +1351,11 @@ function buildGenealogy() {
   const genGeo = {
     chart: "genealogy",
     subtitle: "Kinship, succession, Iezu spawns, and dark-fae pacts",
-    cartouche: [1106, 882],
+    cartouche: [1106, 886],
     sources: GEO_SOURCES,
     keyLabels: {
+      oath: "oath / pact",
+      patronage: "expedition / mentor",
       possession: "body seizure",
       substitution: "succession / pattern shift",
       professed: "Church office / origin",
@@ -1321,9 +1416,9 @@ function buildTimeline() {
     xRight: 1362,
     breakGap: 28,
     segments: [
-      { id: "landing", t0: -5.4, t1: 28.5, weight: 0.27, mode: "linear", breakAfter: true },
-      { id: "centuries", t0: -120, t1: 1365, weight: 0.34, mode: "linear", breakAfter: true },
-      { id: "trilogy", t0: 1246.05, t1: 1250.35, weight: 0.39, mode: "linear" },
+      { id: "landing", t0: -5.4, t1: 28.5, weight: 0.25, mode: "linear", breakAfter: true },
+      { id: "centuries", t0: -120, t1: 1365, weight: 0.29, mode: "linear", breakAfter: true },
+      { id: "trilogy", t0: 1246.35, t1: 1250.32, weight: 0.46, mode: "linear" },
     ],
   };
 
@@ -1348,15 +1443,15 @@ function buildTimeline() {
       { t: 1246.76, segment: "trilogy", label: "Oct 1246", major: true },
       { t: 1247.34, segment: "trilogy", label: "Mar 1247" },
       { t: 1248.20, segment: "trilogy", label: "1248", major: true },
-      { t: 1249.15, segment: "trilogy", label: "1249", major: true },
-      { t: 1249.98, segment: "trilogy", label: "Late 1249" },
+      { t: 1249.04, segment: "trilogy", label: "1249", major: true },
+      { t: 1250.08, segment: "trilogy", label: "Late 1249" },
     ],
   };
 
   const eras = [
     { id: "era-landing", label: "THE LANDING", shortLabel: "Year 1–2", dates: "Orbit, Days 1–20 & Yr 2", t0: -5.4, t1: 28.5, segment: "landing", yTop: 144, yBottom: 758, kind: "prologue", tint: "#d6e2e5" },
     { id: "era-sacrifice", label: "AGE OF SACRIFICE & DOMINION", shortLabel: "Centuries A.S.", dates: "41–1183 A.S.", t0: -120, t1: 1365, segment: "centuries", yTop: 144, yBottom: 758, kind: "epoch", tint: "#e8dfd5" },
-    { id: "era-trilogy", label: "THE PATTERN BROKEN & REMADE", shortLabel: "Trilogy", dates: "1246–1249 A.S.", t0: 1246.05, t1: 1250.35, segment: "trilogy", yTop: 144, yBottom: 758, kind: "era", tint: "#e1dce8" },
+    { id: "era-trilogy", label: "THE PATTERN BROKEN & REMADE", shortLabel: "Trilogy", dates: "1246–1249 A.S.", t0: 1246.35, t1: 1250.32, segment: "trilogy", yTop: 144, yBottom: 758, kind: "era", tint: "#e1dce8" },
   ];
 
   const tracks = [
@@ -1371,8 +1466,8 @@ function buildTimeline() {
     { id: "sp-dominion", label: "Dominion of the Forest", track: "hunter-fae", t0: 613, t1: 1205, segment: "centuries", kind: "reign", tint: "#623878", books: [BOOK_TITLES.DOM, BOOK_TITLES.COS] },
     { id: "sp-isolation", label: "Eastern isolation (800 yrs)", track: "rakh-iezu", t0: 360, t1: 1200, t0Range: [330, 410], segment: "centuries", certainty: "inferred", kind: "era", tint: "#1b5f5c", books: [BOOK_TITLES.WTNF] },
     { id: "sp-bsr", label: "Lema quest", track: "colony-church", t0: 1246.76, t1: 1247.34, segment: "trilogy", kind: "quest", tint: "#235480", books: [BOOK_TITLES.BSR] },
-    { id: "sp-wtnf", label: "Novatlantis & East", track: "rakh-iezu", t0: 1247.34, t1: 1248.62, segment: "trilogy", kind: "voyage", tint: "#1b5f5c", books: [BOOK_TITLES.WTNF] },
-    { id: "sp-cos", label: "War of Shadows", track: "hunter-fae", t0: 1249.05, t1: 1249.98, segment: "trilogy", kind: "war", tint: "#9a2d22", books: [BOOK_TITLES.COS] },
+    { id: "sp-wtnf", label: "Novatlantis & East", track: "rakh-iezu", t0: 1247.34, t1: 1248.54, segment: "trilogy", kind: "voyage", tint: "#1b5f5c", books: [BOOK_TITLES.WTNF] },
+    { id: "sp-cos", label: "War of Shadows", track: "hunter-fae", t0: 1248.86, t1: 1250.08, segment: "trilogy", kind: "war", tint: "#9a2d22", books: [BOOK_TITLES.COS] },
   ];
 
   // 25 Tier-1 zoom-1 headlines + 22 Tier-2 minZoom: 1.45 quiet pips = 47 events total!
@@ -1417,18 +1512,18 @@ function buildTimeline() {
     { id: "cf-jenseny-rescued", name: "Jenseny rescued", t: 1247.76, segment: "trilogy", track: "rakh-iezu", date: "Late 1247", kind: "milestone", minZoom: 1.45, books: [BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 27, p. 336", refs: [11], actors: ["damien", "tarrant", "hesseth", "jenseny"], note: "In the Valley of Mists, Tarrant strikes the Terata ritual to free Damien, Hesseth, and tidal-sensitive Jenseny." },
     { id: "cf-hesseth", name: "Hesseth falls", t: 1247.92, segment: "trilogy", track: "rakh-iezu", date: "Early 1248", kind: "death", offset: [0, -22], books: [BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 39, p. 540", refs: [11], actors: ["hesseth", "damien", "jenseny"], note: "Western rakh guide Hesseth sa-Restrath dies defending Jenseny at the Blacklands chasm while Damien prays over her." },
     { id: "cf-jenseny", name: "Jenseny’s sacrifice", t: 1248.36, segment: "trilogy", track: "rakh-iezu", date: "Mid 1248", kind: "apocalypse", major: true, offset: [0, 22], books: [BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 47, p. 607", refs: [12], actors: ["jenseny", "iso-rashi", "katassah"], note: "Jenseny Kierstaad channels tidal Light in voluntary death, incinerating Iso Rashi inside Katassah’s body." },
-    { id: "cf-divining", name: "Divining breaks pact", t: 1248.62, segment: "trilogy", track: "hunter-fae", date: "Late 1248", kind: "divergence", major: true, offset: [-12, 22], books: [BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 49, p. 631", refs: [12], actors: ["tarrant", "toshida", "damien"], note: "Mercia burns its Matria and elevates Andir Toshida; Tarrant’s merciful Divining ruptures his nine-century compact with the Unnamed." },
-    { id: "cf-merentha-massacre", name: "Eighth Merentha purge", t: 1248.86, segment: "trilogy", track: "colony-church", date: "Late 1248", kind: "battle", offset: [-10, -22], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Prologue & Ch. 2, pp. 14, 40", refs: [13], actors: ["andrys", "tarrant"], note: "While Damien sails west, Gerald’s eighth family purge wipes out Merentha; lone survivor Andrys rides five days to Jaggonath." },
-    { id: "cf-faraday-tsunami", name: "Faraday tsunami landfall", t: 1249.02, segment: "trilogy", track: "colony-church", date: "Early 1249", kind: "battle", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 1, p. 37", refs: [13], actors: ["damien", "tarrant"], note: "After eleven months at sea aboard God’s Mercy, Damien and Tarrant reach Faraday battered by a Calesta-masked tsunami." },
-    { id: "cf-unnamed-judgment", name: "Unnamed claims Tarrant", t: 1249.14, segment: "trilogy", track: "hunter-fae", date: "Early 1249", kind: "battle", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 15–19, pp. 158–194", refs: [13], actors: ["tarrant", "jaxom"], note: "After exposing Patriarch Jaxom IV’s latent gift, Tarrant is dragged down into Hell by the Unnamed." },
-    { id: "cf-hell-bargain", name: "One-longmonth reprieve", t: 1249.26, segment: "trilogy", track: "colony-church", date: "Early 1249", kind: "revelation", offset: [44, 20], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 19, pp. 195, 216", refs: [13], actors: ["damien", "karril", "tarrant"], note: "Guided by Karril into the abyss, Damien confronts the Unnamed and wins Tarrant one longmonth (thirty-one days) of reprieve." },
-    { id: "cf-renunciation", name: "Damien leaves priesthood", t: 1249.39, segment: "trilogy", track: "colony-church", date: "1249 A.S.", kind: "divergence", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 25, p. 259", refs: [14], actors: ["damien", "tarrant"], note: "Damien casts off Church office to ride north via Seth and Gastine Pass beside Tarrant." },
+    { id: "cf-divining", name: "Divining breaks pact", t: 1248.54, segment: "trilogy", track: "hunter-fae", date: "Late 1248", kind: "divergence", major: true, offset: [-12, 22], books: [BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 49, p. 631", refs: [12], actors: ["tarrant", "toshida", "damien"], note: "Mercia burns its Matria and elevates Andir Toshida; Tarrant’s merciful Divining ruptures his nine-century compact with the Unnamed." },
+    { id: "cf-merentha-massacre", name: "Eighth Merentha purge", t: 1248.68, segment: "trilogy", track: "colony-church", date: "Late 1248", kind: "battle", offset: [-38, 22], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Prologue & Ch. 2, pp. 14, 40", refs: [13], actors: ["andrys", "tarrant"], note: "While Damien sails west, Gerald’s eighth family purge wipes out Merentha; lone survivor Andrys rides five days to Jaggonath." },
+    { id: "cf-faraday-tsunami", name: "Faraday tsunami landfall", t: 1248.86, segment: "trilogy", track: "colony-church", date: "Early 1249", kind: "battle", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 1, p. 37", refs: [13], actors: ["damien", "tarrant"], note: "After eleven months at sea aboard God’s Mercy, Damien and Tarrant reach Faraday battered by a Calesta-masked tsunami." },
+    { id: "cf-unnamed-judgment", name: "Unnamed claims Tarrant", t: 1248.94, segment: "trilogy", track: "hunter-fae", date: "Early 1249", kind: "battle", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 15–19, pp. 158–194", refs: [13], actors: ["tarrant", "jaxom"], note: "After exposing Patriarch Jaxom IV’s latent gift, Tarrant is dragged down into Hell by the Unnamed." },
+    { id: "cf-hell-bargain", name: "One-longmonth reprieve", t: 1249.04, segment: "trilogy", track: "colony-church", date: "Early 1249", kind: "revelation", major: true, offset: [-32, -22], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 19, pp. 195, 216", refs: [13], actors: ["damien", "karril", "tarrant"], note: "Guided by Karril into the abyss, Damien confronts the Unnamed and wins Tarrant one longmonth (thirty-one days) of reprieve." },
+    { id: "cf-renunciation", name: "Damien leaves priesthood", t: 1249.28, segment: "trilogy", track: "colony-church", date: "1249 A.S.", kind: "divergence", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 25, p. 259", refs: [14], actors: ["damien", "tarrant"], note: "Damien casts off Church office to ride north via Seth and Gastine Pass beside Tarrant." },
     { id: "cf-mount-shaitan", name: "Shaitan self-sacrifice", t: 1249.55, segment: "trilogy", track: "hunter-fae", date: "Mid 1249", kind: "convergence", major: true, offset: [0, -22], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 36–38, pp. 361–422", refs: [14], actors: ["tarrant", "damien", "calesta", "mother"], note: "Tarrant binds and kills Calesta via self-sacrifice; the Mother of the Iezu resurrects him mortal and Damien heals his heart." },
     { id: "cf-amoril-slain", name: "Amoril slain at Keep", t: 1249.64, segment: "trilogy", track: "hunter-fae", date: "Mid 1249", kind: "death", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 39, p. 440", refs: [14], actors: ["andrys", "narilka", "amoril"], note: "As Jahanna loses its master, Narilka and Andrys defeat Amoril atop Black Keep’s parapet." },
-    { id: "cf-staged-death", name: "Staged Hunter beheading", t: 1249.70, segment: "trilogy", track: "hunter-fae", date: "Mid 1249", kind: "revelation", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 40, p. 443", refs: [14], actors: ["tarrant", "andrys", "damien"], note: "In the underground library, mortal Tarrant stages his own death with Andrys, surrendering the Hunter’s name forever." },
-    { id: "cf-jaxom-reshaping", name: "Jaxom’s Lethe offering", t: 1249.80, segment: "trilogy", track: "colony-church", date: "1249 A.S.", kind: "apocalypse", major: true, offset: [-16, -22], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 41–42, pp. 458–465", refs: [15], actors: ["jaxom"], note: "After Black Keep falls at solar noon, Patriarch Jaxom IV yields his life in the River Lethe, confirming Self-Sacrifice as Erna’s Pattern." },
-    { id: "cf-merentha-wedding", name: "Merentha wedding", t: 1249.90, segment: "trilogy", track: "colony-church", date: "Late 1249", kind: "milestone", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 43, p. 473", refs: [15], actors: ["andrys", "narilka", "karril", "saris"], note: "Andrys Tarrant and Narilka Lessing wed at Merentha with Iezu Karril and Saris in attendance." },
-    { id: "cf-riven-born", name: "Riven & Black Ridge", t: 1250.00, segment: "trilogy", track: "rakh-iezu", date: "Late 1249", kind: "milestone", offset: [-16, 20], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 44–45, pp. 480–490", refs: [15], actors: ["riven", "tarrant", "damien"], note: "Riven Forrest emerges from the Hunter’s spark while nameless mortal Tarrant parts from Damien above the burning Forest." },
+    { id: "cf-staged-death", name: "Staged Hunter beheading", t: 1249.72, segment: "trilogy", track: "hunter-fae", date: "Mid 1249", kind: "revelation", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 40, p. 443", refs: [14], actors: ["tarrant", "andrys", "damien"], note: "In the underground library, mortal Tarrant stages his own death with Andrys, surrendering the Hunter’s name forever." },
+    { id: "cf-jaxom-reshaping", name: "Jaxom’s Lethe offering", t: 1249.92, segment: "trilogy", track: "colony-church", date: "1249 A.S.", kind: "apocalypse", major: true, offset: [10, -22], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 41–42, pp. 458–465", refs: [15], actors: ["jaxom"], note: "After Black Keep falls at solar noon, Patriarch Jaxom IV yields his life in the River Lethe, confirming Self-Sacrifice as Erna’s Pattern." },
+    { id: "cf-merentha-wedding", name: "Merentha wedding", t: 1250.00, segment: "trilogy", track: "colony-church", date: "Late 1249", kind: "milestone", minZoom: 1.45, books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 43, p. 473", refs: [15], actors: ["andrys", "narilka", "karril", "saris"], note: "Andrys Tarrant and Narilka Lessing wed at Merentha with Iezu Karril and Saris in attendance." },
+    { id: "cf-riven-born", name: "Riven & Black Ridge", t: 1250.08, segment: "trilogy", track: "rakh-iezu", date: "Late 1249", kind: "milestone", offset: [-16, 20], books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 44–45, pp. 480–490", refs: [15], actors: ["riven", "tarrant", "damien"], note: "Riven Forrest emerges from the Hunter’s spark while nameless mortal Tarrant parts from Damien above the burning Forest." },
   ];
 
   // Publication-order reading sequence across all 47 events (1991 -> 1993 -> 1995 -> 2012 -> 2023)
@@ -1500,13 +1595,14 @@ function buildTimeline() {
     { from: "cf-merentha-sacrifice", to: "cf-dominion-amoril", kind: "causal", label: "Forest claim", channel: "inline", locator: "Dominion, p. 246", refs: [5], note: "Centuries after his Merentha pact, Tarrant channels his undeath to claim Dominion over Jahanna." },
     { from: "cf-rakhi-41", to: "cf-lema-citadel", kind: "causal", label: "rakh era", channel: "inline", curve: 108, locator: "Black Sun Rising, Ch. 12 & 44", refs: [7, 9], note: "Rakhi’s 41 A.S. declaration catalyzes fae-driven rakh evolution across the centuries before Lema." },
     { from: "cf-iso-exile", to: "cf-jenseny", kind: "causal", label: "reign ends", channel: "inline", curve: -132, locator: "When True Night Falls, Ch. 47", refs: [12], note: "Iso Rashi’s five-century body-stealing dominion finally ends in Jenseny’s voluntary tidal fire." },
-    { from: "cf-divining", to: "cf-hell-bargain", kind: "world-hop", label: "Descent to Hell", channel: "inline", curve: -54, locator: "When True Night Falls, Ch. 49; Crown of Shadows, Ch. 19", refs: [12, 13], note: "Breaking his compact in Mercia exposes Tarrant to the Unnamed, forcing Damien’s descent with Karril." },
+    { from: "cf-divining", to: "cf-hell-bargain", kind: "world-hop", label: "Descent to Hell", channel: "inline", curve: 58, locator: "When True Night Falls, Ch. 49; Crown of Shadows, Ch. 19", refs: [12, 13], note: "Breaking his compact in Mercia exposes Tarrant to the Unnamed, forcing Damien’s descent with Karril." },
     { from: "cf-divining", to: "cf-mount-shaitan", kind: "causal", label: "pact broken", channel: "inline", locator: "Crown of Shadows, Ch. 36", refs: [12, 14], note: "Voiding the Unnamed’s protection drives Tarrant to his final reckoning with Calesta on Mount Shaitan." },
     { from: "cf-jenseny", to: "cf-mount-shaitan", kind: "foreshadow", label: "self-sacrifice", channel: "inline", locator: "When True Night Falls, Ch. 47; Crown of Shadows, Ch. 36", refs: [12, 14], note: "Jenseny’s voluntary death proves self-sacrifice can shatter parasitic sorcery, prefiguring Shaitan." },
     { from: "cf-mount-shaitan", to: "cf-jaxom-reshaping", kind: "causal", label: "New Pattern", channel: "top", locator: "Crown of Shadows, Ch. 42", refs: [14, 15], note: "Tarrant’s Shaitan offering silences old coercive magic; Jaxom IV’s Lethe sacrifice seals the new Pattern." },
   ];
 
-  // 11 multi-stop character/arc routes with 100% distinct route-perspective visits (0% duplicate event notes!)
+  // 10 distinct character/faction routes across all 5 works (0% cross-route duplicate notes,
+  // 0% verbatim event-note clones, and consolidated single authoritative route for Dominion!)
   const books = [
     {
       title: BOOK_TITLES.NB,
@@ -1518,20 +1614,24 @@ function buildTimeline() {
         NB("Epilogue, pp. 237–242"),
       ],
       routes: [
-        makeRoute("Colony Survival Log", { major: true, tint: "#3a6b78", time: "Orbit – Year 2", note: "From orbital discovery through landing crisis, blood-wards, and Year 2 exploration." }, [
-          ["The missing destination", "Nightborn, Ch. 1–2, pp. 16, 23", "Commanders learn Halos III is lost and debate landing after ninety years stalled above Erna.", [0]],
-          ["Seedship lands", "Nightborn, Ch. 2, p. 29", "Surviving settlers touch down into an active quake with zero supply ships to follow.", [0]],
-          ["Moons named", "Nightborn, Ch. 5, p. 59", "Settlers hold a hopeful naming vote for Domina, Prima, and retrograde Loki.", [0]],
-          ["Angie’s blood-wards", "Nightborn, Ch. 19, p. 193", "With electronics ruined, Carmelo turns human blood into defensive camp sigils.", [1]],
-          ["Leon Case’s sacrifice", "Nightborn, Ch. 21, p. 217", "Case chooses death outside the fence to keep every surviving colonist shielded.", [1]],
-          ["Blood sacrifice banned", "Nightborn, Ch. 23, p. 236", "Carmelo’s Council outlaws blood magic even as it relies on Case’s sealed wards.", [1]],
-          ["Proto-rakh sighted", "Nightborn, Epilogue, p. 240", "In Year 2, Carmelo and Rakhi meet Erna’s first watching proto-rakh in the wilds.", [2]],
+        makeRoute("Colony Survival Log", { major: true, tint: "#3a6b78", time: "Orbit – Year 2", note: "Commanders Leonid Case, Angela Carmelo, and Anton Rachkovsky steer 184 settlers from orbital shock through landing losses, blood-wards, and Year 2 exploration." }, [
+          ["The missing destination", "Nightborn, Ch. 1–2, pp. 16, 23", "Waking his advance team in orbit, Commander Case confronts ninety unexplained years stalled above an uncharted world.", [0]],
+          ["Seedship lands", "Nightborn, Ch. 2, p. 29", "Eighteen hours after touchdown begins, 184 settlers unpack amidst a shaking riverbed with no follow-up ship coming.", [0]],
+          ["Tia Reyes killed", "Nightborn, Ch. 3–4, pp. 34, 48", "Case and Dr. Perez hold an uneasy autopsy after geologist Tia Reyes dies torn apart beyond the southern trees.", [0]],
+          ["Moons named", "Nightborn, Ch. 5, p. 59", "Case leads a settlement vote christening Domina, Prima, and retrograde Loki to anchor morale in unfamiliar skies.", [0]],
+          ["First True Night", "Nightborn, Ch. 8–9, pp. 86, 101", "When four minutes of total darkness lift, camp security scrambles against lifelike terrors stalking sleepless colonists.", [0]],
+          ["Casca names the fae", "Nightborn, Ch. 10, pp. 108, 112", "Case records the unanimous adoption of Ian Casca’s term fae in his Day 7 log as Dani Lin opens a sanctuary tent.", [0]],
+          ["First Sacrifice", "Nightborn, Ch. 17–18, pp. 181–189", "Racing past drugged guards into the woods, Case shoots Casca moments too late to stop the landing module’s destruction.", [1]],
+          ["Angie’s blood-wards", "Nightborn, Ch. 19, p. 193", "As Terran electronics short out in collective panic, Carmelo anchors earth-fae barriers around the fence with her own blood.", [1]],
+          ["Leon Case’s sacrifice", "Nightborn, Ch. 21, p. 217", "Choosing death beyond the palisade, Case seals the ward-line permanently with his final heartbeat so the camp endures.", [1]],
+          ["Blood sacrifice banned", "Nightborn, Ch. 23, p. 236", "Elected Second Commander, Carmelo pushes a Council statute outlawing further blood sacrifice while preserving Case’s shield.", [1]],
+          ["Proto-rakh sighted", "Nightborn, Epilogue, pp. 239–242", "With Rachkovsky sworn in as Third Commander, Carmelo walks south beside Rakhi and meets watching proto-rakh.", [2]],
         ]),
-        makeRoute("Casca & True Night", { tint: "#8c3b46", time: "Days 2–13", note: "How unguarded fears escalate across eleven days into the First Sacrifice." }, [
-          ["Tia Reyes killed", "Nightborn, Ch. 3, p. 34", "Early death at the treeline proves Erna turns human dread into flesh.", [0]],
-          ["First True Night", "Nightborn, Ch. 8, p. 86", "Total lunar eclipse strips away light and opens Casca’s eyes to living currents.", [0]],
-          ["Casca names the fae", "Nightborn, Ch. 10, p. 108", "Casca gives the planet’s energy its enduring name while Lin opens a chapel.", [0]],
-          ["First Sacrifice", "Nightborn, Ch. 17, p. 181", "Casca burns humanity’s Terran lifeline to force Erna to accept its newcomers.", [1]],
+        makeRoute("Casca & True Night", { tint: "#8c3b46", time: "Days 2–13", note: "Botanist Ian Casca’s solitary fascination with Erna’s responsive currents escalates from early fieldwork into the Day 13 blast." }, [
+          ["Tia Reyes killed", "Nightborn, Ch. 3–4, pp. 34, 51", "Working alongside the exobiology crew, Casca notices native fauna reacting unnaturally to human shock after the treeline killing.", [0]],
+          ["First True Night", "Nightborn, Ch. 8, p. 86", "Total lunar blackout strips away sky-glow and lets Casca perceive glowing, living streams flowing across the valley.", [0]],
+          ["Casca names the fae", "Nightborn, Ch. 10, p. 108", "Drawing on old Earth folklore of luring lights, Casca proposes naming the strange blue force fae at the camp assembly.", [0]],
+          ["First Sacrifice", "Nightborn, Ch. 17, pp. 181–184", "Convinced humanity must sever its Terran past to be accepted, Casca triggers the plateau charges during twelve minutes of darkness.", [1]],
         ]),
       ],
     },
@@ -1544,13 +1644,9 @@ function buildTimeline() {
       ],
       limits: "First published in 2012 and revised in 2023 inside Nightborn: Coldfire Rising; set in Erna Year 613 A.S.",
       routes: [
-        makeRoute("Tarrant’s Claim of Dominion", { major: true, tint: "#7c2f3b", time: "Year 613", note: "First published in 2012 and revised in 2023; set in Erna Year 613 A.S., when Tarrant turns centuries of exile into mastery of Jahanna." }, [
-          ["Forest Dominion", "Dominion, pp. 247, 263", "Entering Jahanna in Year 613, he tames the dark whirlpool and binds feral Amoril.", [0]],
-          ["Faith spared in Jahanna", "Dominion, p. 293", "He sends the surviving Church knight south as living proof of his new domain.", [0]],
-        ]),
-        makeRoute("Faith’s Forest Ordeal", { tint: "#9b7024", time: "Year 613", note: "A fae-immune Church demon-hunter discovers the Forbidden Forest now has a sovereign." }, [
-          ["Forest Dominion", "Dominion, p. 251", "Church hunters enter Jahanna unaware its wild dark fae has found a master.", [0]],
-          ["Faith spared in Jahanna", "Dominion, pp. 293–294", "Sole survivor of her company, Faith walks out bearing Tarrant’s warning south.", [0]],
+        makeRoute("Tarrant’s Claim of Dominion", { major: true, tint: "#7c2f3b", time: "Year 613", note: "First published in 2012 and revised in 2023; set in Erna Year 613 A.S., tracing how Gerald Tarrant binds Amoril, masters Jahanna’s whirlpool, and sends Church knight Faith south with his warning." }, [
+          ["Forest Dominion", "Dominion, pp. 246–247, 263", "Crossing the Serpent Straits in Year 613, Tarrant restores the feral wolf-adept Amoril to speech and subdues Jahanna’s wild dark whirlpool.", [0]],
+          ["Faith spared in Jahanna", "Dominion, pp. 251, 293–294", "After Niklause’s hunting party falls beneath the trees, Tarrant tests fae-immune Faith and lets her walk out as witness to his new sovereignty.", [0]],
         ]),
       ],
     },
@@ -1559,26 +1655,31 @@ function buildTimeline() {
       series: COLLECTION_TITLE,
       unit: "book",
       sources: [
-        BSR("Ch. 1–12, pp. 21–120"),
-        BSR("Ch. 21–34, pp. 191–431"),
+        BSR("Prologue & Ch. 1–12, pp. 11–120"),
+        BSR("Ch. 14–34, pp. 127–431"),
         BSR("Ch. 44–45, pp. 543–574"),
       ],
       routes: [
-        makeRoute("The Quest to Lema", { major: true, tint: "#235480", time: "Oct 1246 – Feb 1247", note: "Damien’s five-month pursuit from Ciani’s ruined shop across Jahanna and the Canopy to Lema’s dawn." }, [
-          ["Ciani loses memories", "Black Sun Rising, Ch. 8, p. 80", "Soul-eaters shatter Ciani’s craft in Jaggonath, drawing Damien into the hunt.", [0]],
-          ["Jaggonath departure", "Black Sun Rising, Ch. 14, p. 127", "Three travellers ride north along the Stekkis seeking the creature’s trail.", [0]],
-          ["Morgot inn ambush", "Black Sun Rising, Ch. 21, p. 191", "Tarrant abducts Ciani off Morgot to force Damien onto Jahanna’s ground.", [1]],
-          ["Hunter’s identity revealed", "Black Sun Rising, Ch. 25, p. 248", "Damien confronts the Church’s fallen Prophet inside Night’s Keep.", [1]],
-          ["Crossing the Canopy", "Black Sun Rising, Ch. 28, p. 292", "The uneasy four sail into rakh waters through the nightmare veil.", [1]],
-          ["Senzei steals Fire", "Black Sun Rising, Ch. 34, p. 386", "Obsession with adept sight consumes Senzei in stolen Solar Fire.", [1]],
-          ["Lema quake & dawn walk", "Black Sun Rising, Ch. 44–45, pp. 543–565", "Quakes level the Citadel while Tarrant endures sunrise to return Ciani’s mind.", [2]],
+        makeRoute("The Quest to Lema", { major: true, tint: "#235480", time: "41 A.S. – Feb 1247", note: "Damien Vryce’s complete Black Sun Rising arc: from historical rakh lore, Merentha’s prologue, and lost Solar Fire to Lema’s dawn collapse." }, [
+          ["Rakhi’s declaration", "Black Sun Rising, Ch. 12, p. 104", "Searching Cathedral archives for clues to Ciani’s attackers, Damien uncovers Pravida Rakhi’s 41 A.S. monograph on native rakh.", [0]],
+          ["Rakh humanization sketch", "Black Sun Rising, Ch. 12, p. 104", "Turning to the 131 A.S. plates beside Rakhi’s notes, Damien realizes human imagination reshaped the creatures into upright rivals.", [0]],
+          ["Merentha sacrifice", "Black Sun Rising, Prologue, pp. 11–18", "The opening prologue reveals the ancient blood oath beneath Merentha that turned a Church prophet into the undying Hunter.", [0]],
+          ["Great War & Fire lost", "Black Sun Rising, Ch. 12, p. 112", "Remembering the broken crusade against Jahanna, Damien secures the Church’s lone surviving flask of bound Solar Fire before departing.", [0]],
+          ["Citadel of Storms", "Black Sun Rising, Ch. 44, p. 543", "Reaching Lema’s heights, Damien confronts the sorceress who raised her crystal fortress centuries earlier over a triple plate junction.", [2]],
+          ["Ciani loses memories", "Black Sun Rising, Ch. 8, p. 80", "Dark raiders ambush Ciani’s Jaggonath shop and strip away her craft, compelling Damien to hunt the thief.", [0]],
+          ["Jaggonath departure", "Black Sun Rising, Ch. 14, p. 127", "Following Karril’s grim clue, Damien rides north out of the capital with wounded Ciani and anxious Senzei.", [1]],
+          ["Morgot inn ambush", "Black Sun Rising, Ch. 21, p. 191", "When doubled predators corner them on volcanic Morgot, Tarrant spirits Ciani northward to draw Damien onto his home ground.", [1]],
+          ["Hunter’s identity revealed", "Black Sun Rising, Ch. 25, p. 248", "Inside obsidian Night’s Keep, Damien unmasks his host as the Church’s apostate Prophet and swears a stark working truce.", [1]],
+          ["Crossing the Canopy", "Black Sun Rising, Ch. 28, p. 292", "Sailing east out of Sattin, the four brace their minds as the rakh-wrought veil twists dread into waking visions.", [1]],
+          ["Senzei steals Fire", "Black Sun Rising, Ch. 34, p. 386", "Desperate for the adept vision Ciani lost, Senzei takes Damien’s crystal vial of Solar Fire and burns away in snow.", [1]],
+          ["Lema quake & dawn walk", "Black Sun Rising, Ch. 44–45, pp. 543–565", "Shattering tectonic wards levels Lema’s spire while Tarrant walks into morning sunlight to return Ciani’s mind.", [2]],
         ]),
-        makeRoute("Rakh Archives & Lost Fire", { tint: "#3f6d48", time: "41 – c. 950 A.S.", note: "Historical roots in Jaggonath’s vaults explaining the rakh, Merentha’s pact, bound Fire, and Lema’s stronghold." }, [
-          ["Rakhi’s declaration", "Black Sun Rising, Ch. 12, p. 104", "Early anthropology sets the rakh on a rapid path toward human form.", [0]],
-          ["Rakh humanization sketch", "Black Sun Rising, Ch. 12, p. 104", "Ninety years later, archive drawings prove human belief reshaped native flesh.", [0]],
-          ["Merentha sacrifice", "Black Sun Rising, Prologue, p. 11", "Tarrant’s ancient pact beneath Merentha leaves him hunting fear across homeless centuries.", [0]],
-          ["Great War & Fire lost", "Black Sun Rising, Ch. 12, p. 112", "Failed war against Jahanna leaves only one crystal vial of bound sunlight.", [0]],
-          ["Citadel of Storms", "Black Sun Rising, Ch. 44, p. 543", "An eastern exile builds a crystal fortress over seismic faults with Calesta.", [2]],
+        makeRoute("Rakh Archives & Lost Fire", { tint: "#3f6d48", time: "41 – c. 950 A.S.", note: "Historical roots preserved across Jaggonath vaults and rakh memory explaining how ancient bargains set the stage for 1246." }, [
+          ["Rakhi’s declaration", "Black Sun Rising, Ch. 12, p. 104", "In 41 A.S. xenobiologist Pravida Rakhi crowns the rakh Erna’s foremost indigenous species, triggering unintended fae mimicry.", [0]],
+          ["Rakh humanization sketch", "Black Sun Rising, Ch. 12, p. 104", "Ninety years later, archive drawings record the rakh’s rapid physical convergence toward human posture and speech.", [0]],
+          ["Merentha sacrifice", "Black Sun Rising, Prologue, p. 11", "Tarrant’s ancient slaughter of Almea, Tory, and Alix anchors his centuries of dark wandering long before Forest Dominion.", [0]],
+          ["Great War & Fire lost", "Black Sun Rising, Ch. 12, p. 112", "Centuries before Damien’s birth, a ruined Forest campaign drains Church solar reserves down to one sealed crystal vial.", [0]],
+          ["Citadel of Storms", "Black Sun Rising, Ch. 44, p. 543", "An eastern adept harnesses tectonic stress and binds daemon Calesta to erect an isolated seat of stolen soul-power.", [2]],
         ]),
       ],
     },
@@ -1592,19 +1693,24 @@ function buildTimeline() {
         WTNF("Ch. 47–49, pp. 607–641"),
       ],
       routes: [
-        makeRoute("The Eastern Voyage", { major: true, tint: "#1b5f5c", time: "Mar 1247 – Late 1248", note: "From Damien’s Sattin letter across Novatlantis through Mercia’s intrigue to Tarrant’s pact-breaking Divining." }, [
-          ["First Sacrifice", "When True Night Falls, Prologue, p. 11", "The novel opens by recalling Casca’s founding destruction of Earth’s ship.", [0]],
-          ["Church schism & voyages", "When True Night Falls, Ch. 15, p. 198", "Centuries of ocean isolation separate the Five Cities from Western orthodoxy.", [0]],
-          ["Sattin report", "When True Night Falls, Ch. 1, p. 26", "Damien accounts to Jaxom IV for the Lema quest before seeking eastern passage.", [0]],
-          ["Golden Glory reaches Mercia", "When True Night Falls, Ch. 6, p. 100", "Five midmonths eastbound end inside the 600-mile Inland Sea.", [0]],
-          ["Matria’s secret blood", "When True Night Falls, Ch. 12, p. 170", "Hidden rakhene lineage drives the Matria to hunt the western visitors.", [0]],
-          ["Divining breaks pact", "When True Night Falls, Ch. 49, p. 631", "Sparing Mercia from civil slaughter voids Tarrant’s shield against the Unnamed.", [2]],
+        makeRoute("The Eastern Voyage", { major: true, tint: "#1b5f5c", time: "Mar 1247 – Late 1248", note: "Damien Vryce, Hesseth, and Tarrant sail across Novatlantis into Eastern intrigue, Blacklands loss, and Tarrant’s pact-breaking Divining." }, [
+          ["First Sacrifice", "When True Night Falls, Prologue, p. 11", "The chronicle recalls Ian Casca’s founding destruction of humanity’s Terran lifeline as the dark template looming over two continents.", [0]],
+          ["Church schism & voyages", "When True Night Falls, Ch. 15, p. 198", "In Mercian archives and speech, Damien confronts eight centuries of maritime drift splitting Eastern Matrias from Western Patriarchs.", [0]],
+          ["Third Expedition exile", "When True Night Falls, Ch. 47, p. 608", "Inside the crystal palace, Damien learns how a doomed eastern venture stranded the sorcerer who became the Blacklands’ Undying Prince.", [2]],
+          ["Jaggonath departure", "When True Night Falls, Ch. 1, p. 26", "In his opening Sattin letter, Damien dates the party’s original 5 October 1246 departure from Jaggonath to fix the eastern campaign’s chronology.", [0]],
+          ["Sattin report", "When True Night Falls, Ch. 1, p. 26", "Before boarding an ocean vessel, Damien seals his 5 March 1247 dispatch to Patriarch Jaxom IV detailing Lema’s fall.", [0]],
+          ["Golden Glory reaches Mercia", "When True Night Falls, Ch. 2–6, pp. 44–102", "Five midmonths past mid-ocean fire islands end as Captain Rozca guides Golden Glory through the Eastern Gate into Mercia.", [0]],
+          ["Matria’s secret blood", "When True Night Falls, Ch. 12, p. 170", "Uncovering the Mercian hierarchy’s concealed rakh heritage forces Damien and Hesseth to flee south ahead of Church arrest.", [0]],
+          ["Jenseny rescued", "When True Night Falls, Ch. 25–27, pp. 319–344", "Captured beside Hesseth in the Valley of Mists, Damien escapes the Terata sacrifice when Tarrant strikes in bird shape.", [1]],
+          ["Hesseth falls", "When True Night Falls, Ch. 39, p. 540", "At the Blacklands crevasse, Damien fights in vain to hold the rim and prays over dying Hesseth’s soul.", [1]],
+          ["Jenseny’s sacrifice", "When True Night Falls, Ch. 46–47, pp. 593–612", "Locked in Iso Rashi’s crystal palace until Katassah frees him, Damien witnesses Jenseny’s blinding fire shatter the Prince’s rule.", [2]],
+          ["Divining breaks pact", "When True Night Falls, Ch. 49, p. 631", "Back in Mercia after the Matria’s burning, Tarrant spends dark authority for mercy and voids his nine-century shield.", [2]],
         ]),
-        makeRoute("Jenseny & the Undying Prince", { tint: "#2b7a78", time: "c. 747 – Mid 1248", note: "How an exile’s five-century tyranny meets its end in a rescued child’s tidal fire." }, [
-          ["Third Expedition exile", "When True Night Falls, Ch. 47, p. 608", "Stranded survivors carve an undying despotism out of the southern Black Lands.", [2]],
-          ["Jenseny rescued", "When True Night Falls, Ch. 27, p. 336", "Damien and Tarrant snatch the tidal-sensitive girl from the Terata valley.", [1]],
-          ["Hesseth falls", "When True Night Falls, Ch. 39, p. 540", "Hesseth buys Jenseny’s life at the chasm, deepening the child’s resolve.", [1]],
-          ["Jenseny’s sacrifice", "When True Night Falls, Ch. 47, p. 607", "Opening herself wholly to tidal Light, Jenseny ends Iso Rashi forever.", [2]],
+        makeRoute("Jenseny & the Undying Prince", { tint: "#2b7a78", time: "c. 747 – Mid 1248", note: "From the Third Expedition’s southern exile to Jenseny Kierstaad’s flight from her slain father’s estate and final tidal reckoning." }, [
+          ["Third Expedition exile", "When True Night Falls, Ch. 47, p. 608", "Marooned survivors of a broken eastern venture establish an undying throne in the volcanic Black Lands through stolen flesh.", [2]],
+          ["Jenseny rescued", "When True Night Falls, Ch. 25–27, pp. 319–345", "Fleeing the rakh impostor holding Kierstaad, young Jenseny is snatched from Terata chains and taken under Hesseth’s care.", [1]],
+          ["Hesseth falls", "When True Night Falls, Ch. 39, p. 540", "Watching her rakh teacher give her life at the chasm hardens Jenseny’s courage before eastern soldiers drag her to the Prince.", [1]],
+          ["Jenseny’s sacrifice", "When True Night Falls, Ch. 47, p. 607", "Refusing to yield her mind to Iso Rashi, Jenseny draws full lunar fire through herself to burn him out of Katassah.", [2]],
         ]),
       ],
     },
@@ -1618,64 +1724,37 @@ function buildTimeline() {
         COS("Ch. 41–45, pp. 458–496"),
       ],
       routes: [
-        makeRoute("Damien & Tarrant to Shaitan", { major: true, tint: "#623878", time: "Early – Late 1249", note: "From tsunami-struck Faraday through Hell’s one-longmonth reprieve to Calesta’s end and Black Ridge Pass." }, [
-          ["Faraday tsunami landfall", "Crown of Shadows, Ch. 1, p. 37", "Eleven months westbound end at Faraday’s shattered sea locks.", [0]],
-          ["Unnamed claims Tarrant", "Crown of Shadows, Ch. 19, p. 194", "Revealing Jaxom’s secret leaves Tarrant open to abyssal seizure.", [0]],
-          ["One-longmonth reprieve", "Crown of Shadows, Ch. 19, p. 216", "Damien bargains face-to-face with the Unnamed for thirty-one days.", [0]],
-          ["Damien leaves priesthood", "Crown of Shadows, Ch. 25, p. 259", "Resigning Church rank frees Damien to escort Tarrant northward.", [1]],
-          ["Shaitan self-sacrifice", "Crown of Shadows, Ch. 36–38, pp. 361–422", "Selfless death destroys Calesta and returns Tarrant mortal to Damien’s hands.", [1]],
-          ["Riven & Black Ridge", "Crown of Shadows, Ch. 44–45, pp. 480–490", "A new Iezu rises as the nameless mortal bids Damien farewell.", [2]],
+        makeRoute("Damien & Tarrant to Shaitan", { major: true, tint: "#623878", time: "1047 – Late 1249", note: "Complete Crown of Shadows chronicle from Jahanna’s bloody truce history through Faraday’s tsunami, Hell’s reprieve, and Mount Shaitan to Black Ridge Pass." }, [
+          ["Forest truce broken", "Crown of Shadows, Ch. 18, p. 183", "Briefing his eighty-seven crusaders in Jaggonath, Church chroniclers cite the 1047 border executions as proof no truce holds with Jahanna.", [0]],
+          ["Mordreth Massacre", "Crown of Shadows, Ch. 18, p. 183", "Cathedral war planners recall the 1182–1183 reprisal at Mordreth as the chilling precedent hanging over any northern crossing.", [0]],
+          ["Eighth Merentha purge", "Crown of Shadows, Prologue & Ch. 2, pp. 14, 40", "Before Damien’s ship makes port, Tarrant’s eighth Merentha slaughter ignites the vengeance that will meet them at Black Keep.", [0]],
+          ["Faraday tsunami landfall", "Crown of Shadows, Ch. 1, p. 37", "Eleven months storm-detoured past the Fire Islands end in Faraday’s broken locks beneath a Calesta-veiled tidal wave.", [0]],
+          ["Unnamed claims Tarrant", "Crown of Shadows, Ch. 15–19, pp. 158–194", "Exposing Jaxom’s hidden sensitivity springs Calesta’s trap, dragging Tarrant down into Hell’s waiting grasp.", [0]],
+          ["One-longmonth reprieve", "Crown of Shadows, Ch. 19, pp. 195, 216", "Guided by Karril into abyssal dark, Damien faces the Unnamed and wins Tarrant thirty-one days of reprieve.", [0]],
+          ["Damien leaves priesthood", "Crown of Shadows, Ch. 25, p. 259", "Setting aside his golden stole frees Damien to ride north across Seth and Gastine Pass beside the doomed Hunter.", [1]],
+          ["Shaitan self-sacrifice", "Crown of Shadows, Ch. 36–38, pp. 361–422", "Following Almea’s shade up the ash cone, Tarrant binds Calesta in selfless death; the Mother wakes him mortal for Damien to heal.", [1]],
+          ["Amoril slain at Keep", "Crown of Shadows, Ch. 39, p. 440", "While Damien and mortal Tarrant descend from Shaitan, the collapsing Forest leaves Tarrant’s bound retainer vulnerable atop the keep.", [1]],
+          ["Staged Hunter beheading", "Crown of Shadows, Ch. 40, p. 443", "Rushing into Black Keep’s library to salvage Iezu records, Damien watches mortal Tarrant arrange his own execution before Andrys.", [1]],
+          ["Jaxom’s Lethe offering", "Crown of Shadows, Ch. 41–42, pp. 458–465", "As black stone shatters at solar noon, word spreads that Jaxom IV gave his life in the Lethe to anchor Erna’s shifted currents.", [2]],
+          ["Merentha wedding", "Crown of Shadows, Ch. 43, p. 473", "With the Hunter presumed dead and the Forest burning, peace returns to Merentha as its heir weds under Iezu witness.", [2]],
+          ["Riven & Black Ridge", "Crown of Shadows, Ch. 44–45, pp. 480–490", "While Riven Forrest takes shape from the discarded Hunter spark, Damien parts from his nameless friend above burning woods.", [2]],
         ]),
-        makeRoute("Andrys & the Forest Crusade", { tint: "#9a2d22", time: "1047 – Late 1249", note: "Centuries of Forest truce-breaking culminate in Merentha’s eighth purge, Amoril’s fall, and Andrys’s wedding." }, [
-          ["Forest truce broken", "Crown of Shadows, Ch. 18, p. 183", "Early border bloodshed teaches coastal towns to fear Jahanna’s edge.", [0]],
-          ["Mordreth Massacre", "Crown of Shadows, Ch. 18, p. 183", "Retaliation for border arson seals the Hunter’s terrifying reputation.", [0]],
-          ["Eighth Merentha purge", "Crown of Shadows, Prologue, p. 14", "Finding his family slain sends surviving Andrys riding for Jaggonath.", [0]],
-          ["Amoril slain at Keep", "Crown of Shadows, Ch. 39, p. 440", "With Jahanna unraveling, Andrys and Narilka cut down the bound retainer.", [1]],
-          ["Staged Hunter beheading", "Crown of Shadows, Ch. 40, p. 443", "An arranged death in the vault releases Andrys from blood vengeance.", [1]],
-          ["Merentha wedding", "Crown of Shadows, Ch. 43, p. 473", "Andrys and Narilka begin House Tarrant anew in peace.", [2]],
+        makeRoute("Andrys & the Forest Crusade", { tint: "#9a2d22", time: "1047 – Late 1249", note: "Centuries of bloody Forest truces culminate in Merentha’s eighth purge, Narilka’s parapet fight, and Andrys’s wedding." }, [
+          ["Forest truce broken", "Crown of Shadows, Ch. 18, p. 183", "Twenty impaled trespassers along Jahanna’s border teach northern towns what breaking the Forest truce costs.", [0]],
+          ["Mordreth Massacre", "Crown of Shadows, Ch. 18, p. 183", "Retaliating for border arson, the Hunter wipes out Mordreth and stamps dread onto the coast for sixty years.", [0]],
+          ["Eighth Merentha purge", "Crown of Shadows, Prologue & Ch. 2, pp. 14, 40", "Returning home to find Reginal and six siblings slain, lone survivor Andrys rides five days to Jaggonath for vengeance.", [0]],
+          ["Amoril slain at Keep", "Crown of Shadows, Ch. 39, p. 440", "As Jahanna’s shadow fails beneath the crusade’s march, Andrys and silversmith Narilka cut down Amoril on the parapet.", [1]],
+          ["Staged Hunter beheading", "Crown of Shadows, Ch. 40, p. 443", "Inside Black Keep’s subterranean vault, Andrys delivers a staged sword-stroke that breaks his blood feud without taking a mortal life.", [1]],
+          ["Merentha wedding", "Crown of Shadows, Ch. 43, p. 473", "Reclaiming his ancestral seat in peace, Andrys marries Narilka Lessing with Iezu Karril and Saris among the guests.", [2]],
         ]),
-        makeRoute("The New Pattern Sealed", { tint: "#9b7024", time: "Mid – Late 1249", note: "Voluntary self-sacrifice on Shaitan, in Black Keep’s vault, and in the River Lethe rewrites Erna’s fae." }, [
-          ["Shaitan self-sacrifice", "Crown of Shadows, Ch. 36, p. 361", "Dying without cruelty breaks Calesta and renders coercive pacts unstable.", [1]],
-          ["Staged Hunter beheading", "Crown of Shadows, Ch. 40, p. 443", "Surrendering his feared identity completes Tarrant’s break with shadow.", [1]],
-          ["Jaxom’s Lethe offering", "Crown of Shadows, Ch. 42, p. 460", "The Holy Father yields his life in sunlit water so the new Pattern holds.", [2]],
+        makeRoute("The New Pattern Sealed", { tint: "#9b7024", time: "Mid – Late 1249", note: "How three acts of willing surrender—on Shaitan, in Black Keep’s vault, and in the sunlit Lethe—remake Erna’s fae." }, [
+          ["Shaitan self-sacrifice", "Crown of Shadows, Ch. 36, p. 361", "Dying without cruelty shatters coercive sorcery across the continent, leaving old fear-forged wards unstable and mute.", [1]],
+          ["Staged Hunter beheading", "Crown of Shadows, Ch. 40, p. 443", "Voluntarily surrendering nine centuries of dark renown severs the Hunter’s name from Erna’s collective memory.", [1]],
+          ["Jaxom’s Lethe offering", "Crown of Shadows, Ch. 41–42, pp. 458–465", "After noon sunlight purges Black Keep, Patriarch Jaxom IV steps freely into the River Lethe so Self-Sacrifice endures as Erna’s Pattern.", [2]],
         ]),
       ],
     },
   ];
-
-  // Ensure each volume's primary arc route (routes[0]) covers every event tagged to
-  // that volume in chronological order, reusing each book's own route-perspective visits.
-  for (const b of books) {
-    const visitByStop = new Map();
-    for (const r of b.routes) {
-      r.stops.forEach((stop, i) => {
-        if (!visitByStop.has(stop) && r.visits?.[i]) visitByStop.set(stop, r.visits[i]);
-      });
-    }
-    const volEvents = events.filter((e) => e.books.includes(b.title)).sort((a, c) => a.t - c.t);
-    const lead = b.routes[0];
-    const rSlug = lead.visits?.[0]?.id?.split("/")[0] || "arc";
-    const refSet = new Set(lead.refs || []);
-    lead.stops = [];
-    lead.visits = [];
-    for (const ev of volEvents) {
-      const base = visitByStop.get(ev.name);
-      const v = base
-        ? { ...base, id: `${rSlug}/${ev.id}`, refs: [...(base.refs || [0])] }
-        : {
-            id: `${rSlug}/${ev.id}`,
-            place: ev.name,
-            label: ev.name,
-            locator: ev.locator,
-            note: `${b.title}: ${ev.note}`,
-            refs: [0],
-          };
-      lead.stops.push(ev.name);
-      lead.visits.push(v);
-      for (const ri of v.refs) refSet.add(ri);
-    }
-    lead.refs = [...refSet].sort((a, c) => a - c);
-  }
 
   const dynamicActors = [
     { id: "almea", label: "Almea Tarrant", color: "#7c2f3b", trackId: "hunter-fae", kind: "character" },
@@ -1857,153 +1936,156 @@ function buildBoard() {
     COS("Ch. 41–42, pp. 458–471"),      // 10
   ];
 
-  // Layout columns:
-  //   Left emblem margin: x = 36..118
-  //   Col I  (Survival & Inadvertent Cost):       x = 122..384 (width 262)
-  //   Rule 1 at x = 398
-  //   Col II (Coercive Pacts & Fracture 0–1248):  x = 412..914 (width 502: fits 2×244 or 3×158!)
-  //   Rule 2 (1248–1249 rupture) at x = 928
-  //   Col III (Self-Sacrifice & New Pattern):     x = 942..1346 (width 404)
+  // Layout columns (strictly chronological left-to-right, 0 inversions, generous 33px Col II arrow gaps,
+  // 22px clearance between Mercian Divining -> Shaitan link and the dotted 1248 rupture rule, tight card height!):
+  //   Left emblem margin: x = 36..112
+  //   Col I   (Year 1 Landing Baselines):                x = 116..326  (w = 210)
+  //   Rule 1  (Day 13 boundary):                         x = 340
+  //   Col II  (Coercive Pacts & Fracture 0–1248):        x = 354..960  (w = 606 -> 3 × 180 + 2 × 33px gaps!)
+  //   Link corridor: x = 974 | Rule 2 (1248 rupture):    x = 996       (22px clean separation!)
+  //   Col III (Self-Sacrifice & New Pattern 1248–1249):  x = 1024..1352 (w = 328)
   const spec = [
     // ---- 1. FOUR FAE STRATA BANDS (4 marks) ----
     {
       mark: "band", id: "band-solar", name: "Solar Fae Stratum",
-      box: [36, 224, 1328, 134], tint: "gold", line: "solid",
+      box: [36, 232, 1328, 118], tint: "gold", line: "solid",
       label: "Solar fae · light and fire", side: "top", anchor: "start", size: 12.5,
       locator: "Black Sun Rising, Ch. 12 & 45", refs: [4, 6, 10],
       note: "Light of sun, Core, and moons suppresses dark fae and sears the undead; bound into liquid Fire during the Great War.",
     },
     {
       mark: "band", id: "band-tidal", name: "Tidal Fae Stratum",
-      box: [36, 370, 1328, 134], tint: "teal", line: "solid",
+      box: [36, 366, 1328, 118], tint: "teal", line: "solid",
       label: "Tidal fae · lunar webs", side: "top", anchor: "start", size: 12.5,
       locator: "When True Night Falls, Ch. 46–47", refs: [7, 8],
       note: "Most tenuous yet most potent current; fatal to ordinary adepts, navigated by rakh females and rare tidal sensitives.",
     },
     {
       mark: "band", id: "band-earth", name: "Earth Fae Stratum",
-      box: [36, 516, 1328, 138], tint: "blue", line: "solid",
+      box: [36, 500, 1328, 118], tint: "blue", line: "solid",
       label: "Earth fae · crustal currents", side: "top", anchor: "start", size: 12.5,
       locator: "Nightborn, Ch. 19; Crown of Shadows, Ch. 42", refs: [2, 6, 10],
       note: "Cold blue currents across continental rock, absent over deep seas and explosive during quakes; backbone of human sorcery.",
     },
     {
       mark: "band", id: "band-dark", name: "Dark Fae Stratum",
-      box: [36, 666, 1328, 144], tint: "violet", line: "solid",
+      box: [36, 634, 1328, 122], tint: "violet", line: "solid",
       label: "Dark fae · True Night and pacts", side: "top", anchor: "start", size: 12.5,
       locator: "Nightborn, Ch. 8; Dominion, p. 247", refs: [0, 1, 3, 9],
       note: "Violet shadow-power surging during True Night and beneath perpetual canopy; fuels nightmares, undeath, and the Unnamed.",
     },
 
     // ---- 2. VERTICAL PHASE GUIDELINES (2 marks) ----
-    { mark: "rule", points: [[398, 224], [398, 822]], line: "dotted", tint: "ink", weight: 1.0 },
-    { mark: "rule", points: [[928, 224], [928, 822]], line: "dotted", tint: "red", weight: 1.4 },
+    { mark: "rule", points: [[340, 232], [340, 768]], line: "dotted", tint: "ink", weight: 1.0 },
+    { mark: "rule", points: [[996, 232], [996, 768]], line: "dotted", tint: "red", weight: 1.4 },
 
-    // ---- 3. COPPERPLATE EMBLEMS + STRATUM CAPTIONS + PRICE-LAW SUB-CAPTIONS (14 marks) ----
-    { mark: "shape", path: "M76 252L81 266L96 262L86 273L98 281L83 282L86 296L76 285L66 296L69 282L54 281L66 273L56 262L71 266Z", fill: "gold", tint: "orange", weight: 1.0 },
-    { mark: "text", at: [76, 314], style: "caption", text: "sun & fire", size: 11, tint: "orange" },
-    { mark: "text", at: [76, 332], style: "caption", text: "light vs. ash", size: 11, tint: "ink" },
+    // ---- 3. COPPERPLATE EMBLEMS + STRATUM CAPTIONS + YEAR 1 BASELINE NOTES (16 marks) ----
+    { mark: "shape", path: "M74 256L79 269L93 265L84 276L95 283L81 284L84 297L74 287L64 297L67 284L53 283L64 276L55 265L69 269Z", fill: "gold", tint: "orange", weight: 1.0 },
+    { mark: "text", at: [74, 314], style: "caption", text: "sun & fire", size: 11, tint: "orange" },
+    { mark: "text", at: [74, 331], style: "caption", text: "light vs. ash", size: 11, tint: "ink" },
+    { mark: "text", at: [221, 294], style: "caption", text: "Daylight shields settlers;\nno bound Fire until c. 735.", size: 11, width: 184, tint: "orange" },
 
-    { mark: "shape", path: "M58 400Q76 414 58 432Q68 416 58 400Z", fill: "teal", tint: "teal", weight: 1.0 },
-    { mark: "shape", path: "M75 405Q88 415 75 428Q82 416 75 405Z", fill: "paper", tint: "teal", weight: 1.0 },
-    { mark: "shape", path: "M90 410Q98 417 90 425Q94 417 90 410Z", fill: "teal", tint: "teal", weight: 0.9 },
-    { mark: "text", at: [76, 460], style: "caption", text: "three moons", size: 11, tint: "teal" },
-    { mark: "text", at: [76, 478], style: "caption", text: "lunar instinct", size: 11, tint: "ink" },
+    { mark: "shape", path: "M56 394Q74 408 56 426Q66 410 56 394Z", fill: "teal", tint: "teal", weight: 1.0 },
+    { mark: "shape", path: "M73 399Q86 409 73 422Q80 410 73 399Z", fill: "paper", tint: "teal", weight: 1.0 },
+    { mark: "shape", path: "M88 404Q96 411 88 419Q92 411 88 404Z", fill: "teal", tint: "teal", weight: 0.9 },
+    { mark: "text", at: [74, 448], style: "caption", text: "three moons", size: 11, tint: "teal" },
+    { mark: "text", at: [74, 465], style: "caption", text: "lunar instinct", size: 11, tint: "ink" },
+    { mark: "text", at: [221, 428], style: "caption", text: "Lunar currents uncharted\nuntil rakh studies (41 A.S.).", size: 11, width: 184, tint: "teal" },
 
-    { mark: "shape", path: "M50 584L64 546L75 564L88 538L102 584Z", fill: "blue", tint: "blue", weight: 1.0 },
-    { mark: "text", at: [76, 610], style: "caption", text: "cold crust", size: 11, tint: "blue" },
-    { mark: "text", at: [76, 628], style: "caption", text: "crustal blood", size: 11, tint: "ink" },
+    { mark: "shape", path: "M48 568L62 532L73 549L86 525L100 568Z", fill: "blue", tint: "blue", weight: 1.0 },
+    { mark: "text", at: [74, 587], style: "caption", text: "cold crust", size: 11, tint: "blue" },
+    { mark: "text", at: [74, 603], style: "caption", text: "crustal blood", size: 11, tint: "ink" },
 
-    { mark: "shape", path: "M56 742L62 704L68 710L72 692L76 702L80 686L84 702L88 694L94 742Z", fill: "violet", tint: "violet", weight: 1.0 },
-    { mark: "text", at: [76, 768], style: "caption", text: "true night", size: 11, tint: "violet" },
-    { mark: "text", at: [76, 786], style: "caption", text: "terror & pact", size: 11, tint: "ink" },
+    { mark: "shape", path: "M54 710L60 676L66 681L70 665L74 674L78 660L82 674L86 667L92 710Z", fill: "violet", tint: "violet", weight: 1.0 },
+    { mark: "text", at: [74, 728], style: "caption", text: "true night", size: 11, tint: "violet" },
+    { mark: "text", at: [74, 744], style: "caption", text: "terror & pact", size: 11, tint: "ink" },
 
-    // ---- 4. PHASE HEADERS ABOVE TOP BAND (4 marks, ALL <= 7 words, Phase II resolved to 0–1248!) ----
-    { mark: "text", at: [252, 208], style: "heading", text: "I · SURVIVAL & INADVERTENT COST", size: 11.5, tint: "ink" },
-    { mark: "text", at: [662, 208], style: "heading", text: "II · COERCIVE PACTS & FRACTURE (0–1248)", size: 11.5, tint: "red" },
-    { mark: "text", at: [1144, 208], style: "heading", text: "III · SELF-SACRIFICE & NEW PATTERN (1248–1249)", size: 11.5, tint: "teal" },
-    { mark: "text", at: [928, 838], style: "caption", text: "1248 rupture", size: 11, tint: "red" },
+    // ---- 4. PHASE HEADERS ABOVE TOP BAND (4 marks, ALL <= 7 words, strictly chronological!) ----
+    { mark: "text", at: [221, 214], style: "heading", text: "I · YEAR 1 LANDING BASELINES", size: 11.5, tint: "ink" },
+    { mark: "text", at: [657, 214], style: "heading", text: "II · COERCIVE PACTS & FRACTURE (0–1248)", size: 11.5, tint: "red" },
+    { mark: "text", at: [1188, 214], style: "heading", text: "III · SELF-SACRIFICE & NEW PATTERN (1248–1249)", size: 11.5, tint: "teal" },
+    { mark: "text", at: [996, 786], style: "caption", text: "1248 rupture", size: 11, tint: "red" },
 
-    // ---- 5. SOLAR FAE CARDS (4 marks; Senzei recolored gold!) ----
+    // ---- 5. SOLAR FAE CARDS (4 marks; Great War moved into Col II; Senzei gold!) ----
     {
       mark: "card", id: "solar-great-war", name: "Great War Fire Binding",
-      box: [122, 252, 262, 94], tint: "gold", shape: "box", align: "left", size: 12,
+      box: [354, 258, 180, 78], tint: "gold", shape: "box", align: "left", size: 11.5,
       title: "Great War binding (c. 735)",
-      text: "Church binds sunlight into liquid Fire; crusade fails and one vial survives.",
+      text: "Church binds sunlight into liquid Fire; one vial survives.",
       books: [BOOK_TITLES.BSR], locator: "Black Sun Rising, Ch. 12, p. 112", refs: [4],
       note: "During the failed crusade against Jahanna, Church adepts trap solar fae in water; centuries later one crystal flask remains in Jaggonath Cathedral.",
     },
     {
       mark: "card", id: "solar-senzei", name: "Senzei’s Theft of Fire",
-      box: [412, 252, 244, 94], tint: "gold", shape: "box", align: "left", size: 12,
+      box: [567, 258, 180, 78], tint: "gold", shape: "box", align: "left", size: 11.5,
       title: "Senzei’s theft (1246)",
-      text: "Non-adept takes bound Fire for vision; burns to ash from within.",
+      text: "Non-adept takes bound Fire for sight; burns to ash within.",
       books: [BOOK_TITLES.BSR], locator: "Black Sun Rising, Ch. 34, p. 386", refs: [5],
       note: "Longing for the adept sight Ciani possessed, Senzei steals Damien’s vial of bound Solar Fire and is consumed from within.",
     },
     {
       mark: "card", id: "solar-dawn", name: "Tarrant’s Dawn Walk",
-      box: [670, 252, 244, 94], tint: "gold", shape: "box", align: "left", size: 12,
+      box: [780, 258, 180, 78], tint: "gold", shape: "box", align: "left", size: 11.5,
       title: "Dawn walk (1247)",
-      text: "Hunter braves sunrise outside Lema; flesh flayed, Ciani’s mind returned.",
+      text: "Hunter braves Lema sunrise; flesh flayed, Ciani restored.",
       books: [BOOK_TITLES.BSR], locator: "Black Sun Rising, Ch. 45, p. 560", refs: [6],
       note: "To save Damien and Ciani from Calesta’s snare, Tarrant endures searing dawn light, flaying his undead flesh and restoring Ciani’s memories.",
     },
     {
       mark: "card", id: "solar-keep", name: "Noon Ruin of Black Keep",
-      box: [946, 252, 400, 94], tint: "gold", shape: "box", align: "left", size: 12,
+      box: [1024, 258, 328, 78], tint: "gold", shape: "box", align: "left", size: 11.5,
       title: "Solar noon blast of Black Keep (1249)",
-      text: "Church opens every vault to noon light before blasting the obsidian keep; prayers seal residual shadow.",
+      text: "Church opens every vault to noon light before blasting the keep; prayer seals residual shadow.",
       books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 41, p. 458", refs: [10],
       note: "Waiting for high solar noon so sunlight penetrates every cellar, Church soldiers tamp explosives with prayer to annihilate the Hunter’s stronghold.",
     },
 
-    // ---- 6. TIDAL FAE CARDS (4 marks) ----
+    // ---- 6. TIDAL FAE CARDS (4 marks; Rakh tidal sight moved into Col II!) ----
     {
       mark: "card", id: "tidal-rakh", name: "Rakh Tidal Navigation",
-      box: [122, 398, 262, 94], tint: "teal", shape: "box", align: "left", size: 12,
+      box: [354, 392, 180, 78], tint: "teal", shape: "box", align: "left", size: 11.5,
       title: "Rakh tidal sight (41–1247)",
-      text: "Rakh women weave lunar rainbow webs fatal to ordinary human adepts.",
+      text: "Rakh women read lunar webs fatal to ordinary adepts.",
       books: [BOOK_TITLES.BSR, BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 46, p. 593", refs: [4, 7],
       note: "Hesseth and eastern rakh women navigate soft and hard tides intuitively, reading currents too volatile for ordinary human sorcery.",
     },
     {
       mark: "card", id: "tidal-matrias", name: "Matrias’ Secret Blood",
-      box: [412, 398, 244, 94], tint: "teal", shape: "box", align: "left", size: 12,
-      title: "Eastern Matrias’ blood (c. 750–1248)",
-      text: "Mercian Matrias channel tides via hidden rakh blood; Mercia burns its Matria.",
+      box: [567, 392, 180, 78], tint: "teal", shape: "box", align: "left", size: 11.5,
+      title: "Eastern Matrias (to 1248)",
+      text: "Concealed rakh blood powers tides; Mercia burns its Matria.",
       books: [BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 49, p. 631", refs: [8],
       note: "For centuries Eastern Church Matrias ruled through concealed rakhene ancestry; after Iso Rashi falls, fifty thousand watch Mercia’s Matria burn.",
     },
     {
       mark: "card", id: "tidal-isorashi", name: "Iso Rashi’s Body-Theft",
-      box: [670, 398, 244, 94], tint: "teal", shape: "box", align: "left", size: 12,
-      title: "Iso Rashi’s stolen bodies (c. 747–1248)",
-      text: "Exile seizes rakh hosts across five centuries until targeting Jenseny.",
+      box: [780, 392, 180, 78], tint: "teal", shape: "box", align: "left", size: 11.5,
+      title: "Iso Rashi (c. 747–1248)",
+      text: "Exile steals rakh hosts for five centuries until Jenseny.",
       books: [BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 47, p. 607", refs: [7],
       note: "Third Expedition survivor Iso Rashi defies mortality by stealing bodies in the Black Lands, briefly possessing Katassah before seeking Jenseny.",
     },
     {
       mark: "card", id: "tidal-jenseny", name: "Jenseny’s Tidal Sacrifice",
-      box: [946, 398, 400, 94], tint: "red", shape: "box", align: "left", size: 12,
-      title: "Jenseny Kierstaad’s voluntary death (1248)",
-      text: "Child tidal-sensitive welcomes the Light to incinerate Iso Rashi inside Katassah, foreshadowing the new Pattern.",
+      box: [1024, 392, 328, 78], tint: "red", shape: "box", align: "left", size: 11.5,
+      title: "Jenseny Kierstaad’s sacrifice (1248)",
+      text: "Tidal-sensitive child welcomes Light to burn Iso Rashi from Katassah, prefiguring the new Pattern.",
       books: [BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 47, p. 607", refs: [7],
       note: "Taught by Hesseth and moved by love for her slain father and friends, Jenseny opens herself wholly to tidal fire to end Iso Rashi’s five-century reign.",
     },
 
-    // ---- 7. EARTH FAE CARDS (5 marks: Col I + 3 in Col II + Col III) ----
+    // ---- 7. EARTH FAE CARDS (5 marks: Col I Year 1 + 3 in Col II with 33px gaps + Col III) ----
     {
       mark: "card", id: "earth-wards", name: "Palisade Blood-Wards",
-      box: [122, 544, 262, 98], tint: "blue", shape: "box", align: "left", size: 12,
-      title: "Case and Carmelo’s wards (Year 1)",
+      box: [116, 526, 210, 78], tint: "blue", shape: "box", align: "left", size: 11.5,
+      title: "Case & Carmelo’s wards (Yr 1)",
       text: "Angie cuts her palm; Leon Case dies on Day 17 to seal camp wards.",
       books: [BOOK_TITLES.NB], locator: "Nightborn, Ch. 19 & 21, pp. 193, 217", refs: [2],
       note: "As Terran gear fails under fear, Angela Carmelo anchors earth-fae sigils in blood, and Commander Case gives his life to make the palisade hold.",
     },
     {
       mark: "card", id: "earth-canopy", name: "Canopy & Achron Quakes",
-      box: [412, 544, 158, 98], tint: "blue", shape: "box", align: "left", size: 11.5,
+      box: [354, 526, 180, 78], tint: "blue", shape: "box", align: "left", size: 11.5,
       title: "Canopy crossing (1246)",
       text: "Rakh barrier warps fear; gorge quakes kill mounts.",
       books: [BOOK_TITLES.BSR], locator: "Black Sun Rising, Ch. 28–30, pp. 292–316", refs: [5],
@@ -2011,57 +2093,57 @@ function buildBoard() {
     },
     {
       mark: "card", id: "earth-coldfire", name: "Coldfire & Quake Wards",
-      box: [584, 544, 158, 98], tint: "blue", shape: "box", align: "left", size: 11.5,
+      box: [567, 526, 180, 78], tint: "blue", shape: "box", align: "left", size: 11.5,
       title: "Lema quake (1247)",
-      text: "Tarrant breaks plate wards; quake levels Citadel.",
+      text: "Tarrant breaks plate wards; quake levels the Citadel.",
       books: [BOOK_TITLES.BSR], locator: "Black Sun Rising, Ch. 44, p. 543", refs: [6],
       note: "Built atop a triple tectonic junction, the Citadel of Storms collapses when Tarrant releases its seismic suppressors during Damien’s duel.",
     },
     {
       mark: "card", id: "earth-divining", name: "Tarrant’s Mercian Divining",
-      box: [756, 544, 158, 98], tint: "red", shape: "box", align: "left", size: 11.5,
+      box: [780, 526, 180, 78], tint: "red", shape: "box", align: "left", size: 11.5,
       title: "Mercian Divining (1248)",
-      text: "Mercy in Mercia voids Tarrant’s 900-yr pact.",
+      text: "Mercy in Mercia voids Tarrant’s 900-yr compact.",
       books: [BOOK_TITLES.WTNF], locator: "When True Night Falls, Ch. 49, p. 631", refs: [8],
       note: "Spending dark-and-earth authority in Mercia to halt civil slaughter rather than feed his bargain voids the Unnamed’s protection.",
     },
     {
       mark: "card", id: "earth-lethe", name: "Jaxom IV’s River Lethe Offering",
-      box: [946, 544, 400, 98], tint: "red", shape: "box", align: "left", size: 12,
+      box: [1024, 526, 328, 78], tint: "red", shape: "box", align: "left", size: 11.5,
       title: "Patriarch Jaxom IV in the Lethe (1249)",
-      text: "Holy Father yields his life in sunlit water as coercive sorcery falls mute, sealing Self-Sacrifice as Erna’s Pattern.",
+      text: "Holy Father yields his life in sunlit water as coercive magic falls mute, sealing Self-Sacrifice.",
       books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 42, p. 460", refs: [10],
       note: "Seeing futures waver after Mount Shaitan, Jaxom IV steps into the River Lethe and gives his own life so humanity’s new covenant holds.",
     },
 
-    // ---- 8. DARK FAE CARDS (5 marks: Merentha c. 345 SPLIT cleanly from Dominion 613!) ----
+    // ---- 8. DARK FAE CARDS (5 marks: Col I Year 1 + 3 in Col II with 33px arrow gaps + Col III) ----
     {
       mark: "card", id: "dark-nightborn", name: "Nightborn Terrors",
-      box: [122, 696, 262, 102], tint: "violet", shape: "box", align: "left", size: 12,
-      title: "Inadvertent nightmares (Year 1)",
-      text: "Unguarded fears slay Tia Reyes and early settlers in True Night.",
+      box: [116, 660, 210, 82], tint: "violet", shape: "box", align: "left", size: 11.5,
+      title: "Inadvertent terrors (Yr 1)",
+      text: "Unguarded fears slay Tia Reyes and settlers during True Night.",
       books: [BOOK_TITLES.NB], locator: "Nightborn, Ch. 3–13, pp. 34–144", refs: [0],
       note: "Before colonists comprehend the fae, buried Terran horror stories and grief take solid flesh outside and inside camp.",
     },
     {
       mark: "card", id: "dark-casca", name: "Ian Casca’s First Sacrifice",
-      box: [412, 696, 158, 102], tint: "red", shape: "box", align: "left", size: 11.5,
+      box: [354, 660, 180, 82], tint: "red", shape: "box", align: "left", size: 11.5,
       title: "First Sacrifice (Day 13)",
-      text: "Blasts module to force Erna’s acceptance.",
+      text: "Blasts module to force Erna’s acceptance (0/1 A.S.).",
       books: [BOOK_TITLES.NB, BOOK_TITLES.WTNF], locator: "Nightborn, Ch. 17, p. 181", refs: [1],
       note: "Burning Earth’s last lifeline during a twelve-minute True Night, Casca imprints Erna with the Pattern of Sacrifice.",
     },
     {
       mark: "card", id: "dark-merentha", name: "Merentha Pact",
-      box: [584, 696, 158, 102], tint: "red", shape: "box", align: "left", size: 11.5,
+      box: [567, 660, 180, 82], tint: "red", shape: "box", align: "left", size: 11.5,
       title: "Merentha pact (c. 345)",
-      text: "Tarrant slays wife and children for Unnamed.",
+      text: "Tarrant slays wife and children for the Unnamed.",
       books: [BOOK_TITLES.BSR], locator: "Black Sun Rising, Prologue, pp. 11–18", refs: [4],
       note: "Nine centuries before Damien, Neocount Gerald Tarrant slaughters Almea, Tory, and Alix to defy death under the Unnamed.",
     },
     {
       mark: "card", id: "dark-dominion", name: "Forest Dominion",
-      box: [756, 696, 158, 102], tint: "red", shape: "box", align: "left", size: 11.5,
+      box: [780, 660, 180, 82], tint: "red", shape: "box", align: "left", size: 11.5,
       title: "Forest Dominion (613)",
       text: "Subdues Jahanna; feeds on terror alone.",
       books: [BOOK_TITLES.DOM], locator: "Dominion, pp. 247, 263, 293", refs: [3],
@@ -2069,14 +2151,14 @@ function buildBoard() {
     },
     {
       mark: "card", id: "dark-shaitan", name: "Shaitan Binding & Identity Death",
-      box: [946, 696, 400, 102], tint: "red", shape: "box", align: "left", size: 12,
-      title: "Mount Shaitan and staged death (1249)",
-      text: "Tarrant binds Calesta via self-sacrifice, wakes mortal, and surrenders his Hunter identity to free Andrys.",
+      box: [1024, 660, 328, 82], tint: "red", shape: "box", align: "left", size: 11.5,
+      title: "Mount Shaitan & staged death (1249)",
+      text: "Tarrant binds Calesta via self-sacrifice, wakes mortal, and surrenders his Hunter name for Andrys.",
       books: [BOOK_TITLES.COS], locator: "Crown of Shadows, Ch. 36, 38, 40, pp. 361–452", refs: [9],
       note: "Dying without cruelty breaks Calesta and the compact; reborn by the Mother of the Iezu, Tarrant stages his beheading and walks away nameless.",
     },
 
-    // ---- 9. CAUSAL & PATTERN-SHIFT LINKS (8 marks, ZERO crossings!) ----
+    // ---- 9. CAUSAL & PATTERN-SHIFT LINKS (8 marks, ZERO crossings, 33px horizontal spans & 22px rupture clearance!) ----
     {
       mark: "link", id: "lnk-casca-merentha", name: "Pattern of Coercive Sacrifice",
       from: "dark-casca", to: "dark-merentha", bend: "straight", arrow: "end",
@@ -2103,7 +2185,7 @@ function buildBoard() {
     },
     {
       mark: "link", id: "lnk-divining-shaitan", name: "Reckoning on Mount Shaitan",
-      from: "earth-divining", to: "dark-shaitan", via: [[934, 593], [934, 747]], bend: "elbow", arrow: "end",
+      from: "earth-divining", to: "dark-shaitan", via: [[974, 565], [974, 701]], bend: "elbow", arrow: "end",
       tint: "red", weight: 2.0,
       books: [BOOK_TITLES.WTNF, BOOK_TITLES.COS],
       locator: "Crown of Shadows, Ch. 36, p. 361", refs: [8, 9],
@@ -2142,28 +2224,28 @@ function buildBoard() {
       note: "The same solar brilliance that scars the Hunter outside Lema finally purges Black Keep at solar noon.",
     },
 
-    // ---- 10. BOTTOM AXIS, MILESTONE DOTS & LEGEND KEY (8 marks -> total 58 marks!) ----
+    // ---- 10. BOTTOM AXIS, MILESTONE DOTS & LEGEND KEY (aligned under columns; exact card swatch!) ----
     {
-      mark: "axis", from: [122, 872], to: [1306, 872], range: [0, 3],
+      mark: "axis", from: [116, 848], to: [1316, 848], range: [0, 3],
       ticks: [
         [0, "Year 1 Landing"],
         [0.82, "First Sacrifice (0/1 A.S.)"],
-        [1.68, "Age of Pacts (345–1247)"],
-        [2.44, "Divining & Jenseny (1248)"],
+        [1.56, "Age of Pacts (345–1247)"],
+        [2.20, "Divining & Jenseny (1248)"],
         [3, "New Pattern (1249)"],
       ],
       label: "Erna’s psychoreactive price across five works",
       side: "below", tint: "ink", size: 12,
     },
-    { mark: "dot", id: "ax-year1", name: "Year 1 Baseline", at: [122, 872], r: 4.5, tint: "ink", locator: "Nightborn, Ch. 2, p. 29", refs: [0], note: "Landing trauma exposes colonists to unshielded fae before any deliberate Pattern is imprinted." },
-    { mark: "dot", id: "ax-casca", name: "First Sacrifice Pivot", at: [446, 872], r: 5.5, tint: "red", locator: "Nightborn, Ch. 17, p. 181", refs: [1], note: "Day 13 establishes the A.S. calendar and binds power to coercive sacrifice." },
-    { mark: "dot", id: "ax-pacts", name: "Age of Pacts", at: [785, 872], r: 4.5, tint: "violet", locator: "Dominion, p. 247", refs: [3], note: "Nine centuries of Forest Dominion, rakh isolation, and eastern body-theft follow Casca’s law." },
-    { mark: "dot", id: "ax-rupture", name: "1248 Rupture", at: [1085, 872], r: 5.0, tint: "teal", locator: "When True Night Falls, Ch. 47 & 49", refs: [7, 8], note: "Jenseny’s tidal death and Tarrant’s Mercian Divining crack the coercive order." },
-    { mark: "dot", id: "ax-newpattern", name: "1249 New Pattern", at: [1306, 872], r: 5.5, tint: "red", locator: "Crown of Shadows, Ch. 36 & 42", refs: [9, 10], note: "Mount Shaitan and the River Lethe seal Self-Sacrifice as Erna’s permanent foundation." },
+    { mark: "dot", id: "ax-year1", name: "Year 1 Baseline", at: [116, 848], r: 4.5, tint: "ink", locator: "Nightborn, Ch. 2, p. 29", refs: [0], note: "Landing trauma exposes colonists to unshielded fae before any deliberate Pattern is imprinted." },
+    { mark: "dot", id: "ax-casca", name: "First Sacrifice Pivot", at: [444, 848], r: 5.5, tint: "red", locator: "Nightborn, Ch. 17, p. 181", refs: [1], note: "Day 13 establishes the A.S. calendar and binds power to coercive sacrifice." },
+    { mark: "dot", id: "ax-pacts", name: "Age of Pacts", at: [740, 848], r: 4.5, tint: "violet", locator: "Dominion, p. 247", refs: [3], note: "Nine centuries of Forest Dominion, rakh isolation, and eastern body-theft follow Casca’s law." },
+    { mark: "dot", id: "ax-rupture", name: "1248 Rupture", at: [996, 848], r: 5.0, tint: "teal", locator: "When True Night Falls, Ch. 47 & 49", refs: [7, 8], note: "Jenseny’s tidal death and Tarrant’s Mercian Divining crack the coercive order." },
+    { mark: "dot", id: "ax-newpattern", name: "1249 New Pattern", at: [1316, 848], r: 5.5, tint: "red", locator: "Crown of Shadows, Ch. 36 & 42", refs: [9, 10], note: "Mount Shaitan and the River Lethe seal Self-Sacrifice as Erna’s permanent foundation." },
     {
       mark: "key", at: [908, 72], columns: 2, width: 214, size: 11.5,
       items: [
-        { text: "Pattern-turning sacrifice", shape: "square", tint: "red" },
+        { text: "Pattern-turning sacrifice", tint: "red" },
         { text: "Causal bargain chain", line: "solid", arrow: true, tint: "red" },
         { text: "Foreshadowed / broken", line: "dashed", arrow: true, tint: "teal" },
         { text: "Solar purge echo", line: "dotted", arrow: true, tint: "gold" },

@@ -42,9 +42,9 @@
     "xRight": 1362,
     "breakGap": 28,
     "segments": [
-      { "id": "landing", "t0": -5.4, "t1": 28.5, "weight": 0.27, "mode": "linear", "breakAfter": true },
-      { "id": "centuries", "t0": -120, "t1": 1365, "weight": 0.34, "mode": "linear", "breakAfter": true },
-      { "id": "trilogy", "t0": 1246.05, "t1": 1250.35, "weight": 0.39, "mode": "linear" }
+      { "id": "landing", "t0": -5.4, "t1": 28.5, "weight": 0.25, "mode": "linear", "breakAfter": true },
+      { "id": "centuries", "t0": -120, "t1": 1365, "weight": 0.29, "mode": "linear", "breakAfter": true },
+      { "id": "trilogy", "t0": 1246.35, "t1": 1250.32, "weight": 0.46, "mode": "linear" }
     ]
   },
   "axis": {
@@ -68,8 +68,8 @@
       { "t": 1246.76, "segment": "trilogy", "label": "Oct 1246", "major": true },
       { "t": 1247.34, "segment": "trilogy", "label": "Mar 1247" },
       { "t": 1248.2, "segment": "trilogy", "label": "1248", "major": true },
-      { "t": 1249.15, "segment": "trilogy", "label": "1249", "major": true },
-      { "t": 1249.98, "segment": "trilogy", "label": "Late 1249" }
+      { "t": 1249.04, "segment": "trilogy", "label": "1249", "major": true },
+      { "t": 1250.08, "segment": "trilogy", "label": "Late 1249" }
     ]
   },
   "eras": [
@@ -104,8 +104,8 @@
       "label": "THE PATTERN BROKEN & REMADE",
       "shortLabel": "Trilogy",
       "dates": "1246–1249 A.S.",
-      "t0": 1246.05,
-      "t1": 1250.35,
+      "t0": 1246.35,
+      "t1": 1250.32,
       "segment": "trilogy",
       "yTop": 144,
       "yBottom": 758,
@@ -207,7 +207,7 @@
       "label": "Novatlantis & East",
       "track": "rakh-iezu",
       "t0": 1247.34,
-      "t1": 1248.62,
+      "t1": 1248.54,
       "segment": "trilogy",
       "kind": "voyage",
       "tint": "#1b5f5c",
@@ -217,8 +217,8 @@
       "id": "sp-cos",
       "label": "War of Shadows",
       "track": "hunter-fae",
-      "t0": 1249.05,
-      "t1": 1249.98,
+      "t0": 1248.86,
+      "t1": 1250.08,
       "segment": "trilogy",
       "kind": "war",
       "tint": "#9a2d22",
@@ -842,7 +842,7 @@
     {
       "id": "cf-divining",
       "name": "Divining breaks pact",
-      "t": 1248.62,
+      "t": 1248.54,
       "segment": "trilogy",
       "track": "hunter-fae",
       "date": "Late 1248",
@@ -860,12 +860,12 @@
     {
       "id": "cf-merentha-massacre",
       "name": "Eighth Merentha purge",
-      "t": 1248.86,
+      "t": 1248.68,
       "segment": "trilogy",
       "track": "colony-church",
       "date": "Late 1248",
       "kind": "battle",
-      "offset": [-10, -22],
+      "offset": [-38, 22],
       "books": ["Crown of Shadows"],
       "locator": "Crown of Shadows, Prologue & Ch. 2, pp. 14, 40",
       "refs": [13],
@@ -877,7 +877,7 @@
     {
       "id": "cf-faraday-tsunami",
       "name": "Faraday tsunami landfall",
-      "t": 1249.02,
+      "t": 1248.86,
       "segment": "trilogy",
       "track": "colony-church",
       "date": "Early 1249",
@@ -894,7 +894,7 @@
     {
       "id": "cf-unnamed-judgment",
       "name": "Unnamed claims Tarrant",
-      "t": 1249.14,
+      "t": 1248.94,
       "segment": "trilogy",
       "track": "hunter-fae",
       "date": "Early 1249",
@@ -911,12 +911,13 @@
     {
       "id": "cf-hell-bargain",
       "name": "One-longmonth reprieve",
-      "t": 1249.26,
+      "t": 1249.04,
       "segment": "trilogy",
       "track": "colony-church",
       "date": "Early 1249",
       "kind": "revelation",
-      "offset": [44, 20],
+      "major": true,
+      "offset": [-32, -22],
       "books": ["Crown of Shadows"],
       "locator": "Crown of Shadows, Ch. 19, pp. 195, 216",
       "refs": [13],
@@ -928,7 +929,7 @@
     {
       "id": "cf-renunciation",
       "name": "Damien leaves priesthood",
-      "t": 1249.39,
+      "t": 1249.28,
       "segment": "trilogy",
       "track": "colony-church",
       "date": "1249 A.S.",
@@ -980,7 +981,7 @@
     {
       "id": "cf-staged-death",
       "name": "Staged Hunter beheading",
-      "t": 1249.7,
+      "t": 1249.72,
       "segment": "trilogy",
       "track": "hunter-fae",
       "date": "Mid 1249",
@@ -997,13 +998,13 @@
     {
       "id": "cf-jaxom-reshaping",
       "name": "Jaxom’s Lethe offering",
-      "t": 1249.8,
+      "t": 1249.92,
       "segment": "trilogy",
       "track": "colony-church",
       "date": "1249 A.S.",
       "kind": "apocalypse",
       "major": true,
-      "offset": [-16, -22],
+      "offset": [10, -22],
       "books": ["Crown of Shadows"],
       "locator": "Crown of Shadows, Ch. 41–42, pp. 458–465",
       "refs": [15],
@@ -1015,7 +1016,7 @@
     {
       "id": "cf-merentha-wedding",
       "name": "Merentha wedding",
-      "t": 1249.9,
+      "t": 1250,
       "segment": "trilogy",
       "track": "colony-church",
       "date": "Late 1249",
@@ -1032,7 +1033,7 @@
     {
       "id": "cf-riven-born",
       "name": "Riven & Black Ridge",
-      "t": 1250,
+      "t": 1250.08,
       "segment": "trilogy",
       "track": "rakh-iezu",
       "date": "Late 1249",
@@ -1096,7 +1097,7 @@
       "kind": "world-hop",
       "label": "Descent to Hell",
       "channel": "inline",
-      "curve": -54,
+      "curve": 58,
       "locator": "When True Night Falls, Ch. 49; Crown of Shadows, Ch. 19",
       "refs": [12, 13],
       "note": "Breaking his compact in Mercia exposes Tarrant to the Unnamed, forcing Damien’s descent with Karril."

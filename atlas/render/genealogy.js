@@ -32,7 +32,7 @@ const AtlasGenealogy = ((base, scene) => {
     "blood-imprint": { label: "Blood-imprint", glyph: "◆", dash: [5, 2, 1.5, 2], width: 1.75, arrow: true, group: "special", layer: "overlay" },
     doppelganger: { label: "Doppelganger", glyph: "≡", dash: [6, 2.5], width: 1.75, arrow: false, group: "loop", layer: "overlay" },
     counterpart: { label: "Counterpart", glyph: "⇄", dash: [4, 3], width: 1.65, arrow: false, group: "loop", layer: "overlay" },
-    oath: { label: "Oath / Fealty", glyph: "◇", dash: [5, 2.5], width: 1.5, arrow: true, group: "union", layer: "structural" },
+    oath: { label: "Oath / Fealty", glyph: "❖", dash: [5, 2.5], width: 1.5, arrow: true, group: "union", layer: "structural" },
     patronage: { label: "Patronage", glyph: "§", dash: [4, 2.5], width: 1.45, arrow: true, group: "union", layer: "structural" },
     professed: { label: "Professed / Vow", glyph: "†", dash: [2.5, 2.5], width: 1.5, arrow: true, group: "divine", layer: "structural" },
   };
@@ -4851,7 +4851,7 @@ const AtlasGenealogy = ((base, scene) => {
     if (hasEdge("blood-imprint")) push("blood-imprint", "◆", kl["blood-imprint"] || "blood-imprint", edgeColor(c, "blood-imprint"));
     if (hasEdge("doppelganger")) push("doppelganger", "≡", kl.doppelganger || "doppelganger", edgeColor(c, "doppelganger"));
     if (hasEdge("counterpart")) push("counterpart", "⇄", kl.counterpart || "counterpart", edgeColor(c, "counterpart"));
-    if (hasEdge("oath")) push("oath", "◇", kl.oath || "oath", edgeColor(c, "oath"));
+    if (hasEdge("oath")) push("oath", "❖", kl.oath || "oath", edgeColor(c, "oath"));
     if (hasEdge("patronage")) push("patronage", "§", kl.patronage || "patronage", edgeColor(c, "patronage"));
     if (hasEdge("professed")) push("professed", "†", kl.professed || "professed", edgeColor(c, "professed"));
     const incest = hasUnion("incest");
@@ -4895,43 +4895,102 @@ const AtlasGenealogy = ((base, scene) => {
           text(sub.toUpperCase(), cx, y + 34.5, 8.0, `fill="${c.trim}" letter-spacing="1.35"`),
       );
     }
-    // Compact House / Lineage bar (left) + Auto-Generated Active Edge-Glyph Legend (right) inside bottom neatline
+    // Compact House / Lineage bar (left) + Auto-Generated Active Edge-Glyph Legend (right) inside bottom neatline.
+    // Wraps edge-glyph pills cleanly onto a stacked row when houses + active edge kinds exceed one line.
     const houses = dyn && geom?.houses ? geom.houses : data.geography?.houses || [];
     if (c.layers.frame) {
-      let houseEnd = 24;
-      const y = 937;
-      let pills = "";
-      for (const h of houses) {
-        const w = round(estWidth(h.name, 7.9) + 21);
-        if (houseEnd + w > 1376) break;
-        const col = !c.ink && h.color ? h.color : c.trim;
-        pills +=
-          rect(houseEnd, y - 11, w, 15, `rx="3" fill="${c.card}" fill-opacity=".94" stroke="${c.grid}" stroke-width=".65"`) +
-          circle(houseEnd + 7.5, y - 3.5, 3.1, `fill="${col}"`) +
-          text(h.name, houseEnd + 14.5, y - 0.8, 7.9, `text-anchor="start" fill="${c.pen}"`);
-        houseEnd += w + 5.5;
-      }
       const keySource = dyn && geom ? geom : data.geography;
       const keyItems = activeLegendItems(c, keySource, opts);
-      if (keyItems.length) {
-        const minKeyX = houses.length ? houseEnd + 10 : 24;
-        const fitted = [];
-        let totalW = 0;
-        for (const it of keyItems) {
-          const pw = round(estWidth(it.label, 7.7) + 23);
-          const nextW = totalW + (fitted.length ? 4.5 : 0) + pw;
-          if (1376 - nextW < minKeyX) break;
-          fitted.push({ ...it, w: pw });
-          totalW = nextW;
+      const houseEntries = houses.map((h) => ({
+        h,
+        w: round(estWidth(h.name, 7.9) + 21),
+      }));
+      const keyEntries = keyItems.map((it) => ({
+        it,
+        w: round(estWidth(it.label, 7.7) + 23),
+      }));
+      const houseSingleW = houseEntries.reduce((sum, e, i) => sum + e.w + (i ? 5.5 : 0), 0);
+      const keySingleW = keyEntries.reduce((sum, e, i) => sum + e.w + (i ? 4.5 : 0), 0);
+      const fitsSingleRow =
+        24 + houseSingleW <= 1376 &&
+        (!keyEntries.length || (houses.length ? 24 + houseSingleW + 10 : 24) + keySingleW <= 1376);
+
+      let pills = "";
+      const drawHousePill = (x, y, h, w, pillH, fontSize) => {
+        const col = !c.ink && h.color ? h.color : c.trim;
+        const top = round(y - pillH + 4);
+        const cy = round(top + pillH / 2);
+        return (
+          rect(x, top, w, pillH, `rx="3" fill="${c.card}" fill-opacity=".94" stroke="${c.grid}" stroke-width=".65"`) +
+          circle(x + 7.5, cy, 3.1, `fill="${col}"`) +
+          text(h.name, x + 14.5, round(cy + fontSize * 0.34), fontSize, `text-anchor="start" fill="${c.pen}"`)
+        );
+      };
+      const drawKeyPill = (x, y, it, w, pillH, fontSize) => {
+        const top = round(y - pillH + 4);
+        const cy = round(top + pillH / 2);
+        const badgeR = pillH >= 15 ? 5.1 : 4.7;
+        return (
+          rect(x, top, w, pillH, `rx="3" fill="${c.card}" fill-opacity=".94" stroke="${it.color}" stroke-opacity=".55" stroke-width=".7"`) +
+          circle(x + 8.5, cy, badgeR, `fill="${c.paper}" stroke="${it.color}" stroke-width=".95"`) +
+          text(it.glyph, x + 8.5, round(cy + 2.4), pillH >= 15 ? 7.3 : 7.0, `fill="${it.color}" font-weight="700"`) +
+          text(it.label, x + 16.5, round(cy + fontSize * 0.34), fontSize, `text-anchor="start" fill="${c.pen}"`)
+        );
+      };
+
+      if (fitsSingleRow) {
+        let hx = 24;
+        const y = 937;
+        for (const { h, w } of houseEntries) {
+          pills += drawHousePill(hx, y, h, w, 15, 7.9);
+          hx += w + 5.5;
         }
-        let kx = round(1376 - totalW);
-        for (const it of fitted) {
-          pills +=
-            rect(kx, y - 11, it.w, 15, `rx="3" fill="${c.card}" fill-opacity=".94" stroke="${it.color}" stroke-opacity=".55" stroke-width=".7"`) +
-            circle(kx + 8.5, y - 3.5, 5.1, `fill="${c.paper}" stroke="${it.color}" stroke-width=".95"`) +
-            text(it.glyph, kx + 8.5, y - 1.1, 7.3, `fill="${it.color}" font-weight="700"`) +
-            text(it.label, kx + 16.5, y - 0.8, 7.7, `text-anchor="start" fill="${c.pen}"`);
-          kx += it.w + 4.5;
+        if (keyEntries.length) {
+          let kx = round(1376 - keySingleW);
+          for (const { it, w } of keyEntries) {
+            pills += drawKeyPill(kx, y, it, w, 15, 7.7);
+            kx += w + 4.5;
+          }
+        }
+      } else {
+        const pillH = 14;
+        const rowGap = 3.5;
+        const packRows = (entries, gap, maxW) => {
+          const rows = [];
+          let cur = [], curW = 0;
+          for (const entry of entries) {
+            const nextW = curW + (cur.length ? gap : 0) + entry.w;
+            if (cur.length && nextW > maxW) {
+              rows.push({ items: cur, totalW: curW });
+              cur = [entry];
+              curW = entry.w;
+            } else {
+              cur.push(entry);
+              curW = nextW;
+            }
+          }
+          if (cur.length) rows.push({ items: cur, totalW: curW });
+          return rows;
+        };
+        const houseRows = packRows(houseEntries, 5.0, 1352);
+        const keyRows = packRows(keyEntries, 4.5, 1352);
+        // Bottom-most row(s): houses left-aligned; directly above: edge-glyph legend right-aligned.
+        let curY = 939;
+        for (let r = houseRows.length - 1; r >= 0; r--) {
+          let hx = 24;
+          for (const { h, w } of houseRows[r].items) {
+            pills += drawHousePill(hx, curY, h, w, pillH, 7.7);
+            hx += w + 5.0;
+          }
+          curY = round(curY - pillH - rowGap);
+        }
+        for (let r = keyRows.length - 1; r >= 0; r--) {
+          let kx = round(1376 - keyRows[r].totalW);
+          for (const { it, w } of keyRows[r].items) {
+            pills += drawKeyPill(kx, curY, it, w, pillH, 7.5);
+            kx += w + 4.5;
+          }
+          curY = round(curY - pillH - rowGap);
         }
       }
       if (pills) out += group("", pills);

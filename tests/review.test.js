@@ -84,7 +84,7 @@ test("the review passes a good sheet and names each fault on a broken one", (t) 
 
   const [coast, tree] = compile({ spec: fixture(t).spec }).worlds.map(review);
   assert.deepEqual(kinds(coast, "must"), ["About the data, not the book", "Bare ground", "Name left off the sheet", "Name over another place’s mark"]);
-  assert.deepEqual(kinds(coast, "look"), ["Jargon", "Journey with one stop", "Long note", "Nothing to read", "Place no journey visits", "Source never cited", "Straight quotes"]);
+  assert.deepEqual(kinds(coast, "look"), ["Blob coastline", "Jargon", "Journey with one stop", "Long note", "Nothing to read", "Place no journey visits", "Source never cited", "Straight quotes"]);
   const said = coast.map(f => f.what);
   assert.ok(said.includes("“Far Cape” at 1396,500 has no room for its name"));
   assert.ok(said.includes("the title “THE GREAT NORTHERN HEADLANDS” at 300,216 covers the mark of “Mill” at 300,220"));
@@ -159,7 +159,9 @@ test("review audits timeline empty canvas, leader crossings, scale-break collisi
   const brokenBreak = structuredClone(wkTl);
   for (const ev of brokenBreak.geography.events) delete ev.minZoom;
   brokenBreak.geography.warp.axisA.scale.segments[0].weight = 0.02;
+  brokenBreak.geography.warp.axisA.scale.segments[1].weight = 0.02;
   brokenBreak.geography.warp.axisB.scale.segments[0].weight = 0.02;
+  brokenBreak.geography.warp.axisB.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenBreak).some(f => f.kind === "Scale-break label collision"));
   const brokenPreset = structuredClone(wkTl);
   for (const ev of brokenPreset.geography.events) delete ev.minZoom;
@@ -170,6 +172,171 @@ test("review audits timeline empty canvas, leader crossings, scale-break collisi
   for (const ev of crowdedSc.geography.events) delete ev.minZoom;
   crowdedSc.geography.scale.segments[1].weight = 0.14;
   assert.ok(review(crowdedSc).some(f => f.kind === "Crossing leader elbows"), "flags crossing leader elbows on crowded timeline");
+});
+
+test("review catches templated visit notes, floating blob coastlines, and rectangular biome patches", () => {
+  const [ti] = compile({ ids: ["treasure-island"], reliefTier: "none" }).worlds;
+  const baseline = review(ti);
+  assert.equal(baseline.filter(f => ["Templated visit notes", "Blob coastline", "Rectangular biome patches"].includes(f.kind)).length, 0);
+
+  // 1. Templated visit notes: LOOK AT at 25-39%, MUST FIX at >= 40%, clean on varied prose.
+  const stops = Object.keys(ti.places.settlements).slice(0, 10);
+  const makeVisits = (notes) => notes.map((note, i) => ({
+    id: `t/v${i}`,
+    place: stops[i % stops.length],
+    label: `Stop ${i + 1}`,
+    locator: `Ch. ${i + 1}`,
+    note,
+    refs: [0],
+    links: [],
+  }));
+  const goodNotes = [
+    "Jim climbs the masthead to spy out the northern anchorage.",
+    "Silver haggles over provisions along the damp quay.",
+    "The doctor inspects the palisade timbers for dry rot.",
+    "Ben Gunn signals from the pine ridge above the creek.",
+    "Hands steers the schooner toward the tidal sandbar.",
+    "The squire posts double sentries after the dusk musket shot.",
+    "Smollett raises the ensign above the log-house roof.",
+    "Gray slips through the brush to warn the shore party.",
+    "The tide recedes and exposes the sunken mooring chains.",
+    "They haul the bar silver down the steep gravel chute.",
+  ];
+  const lookNotes = [...goodNotes];
+  for (let i = 0; i < 3; i++) lookNotes[i] = `Jim passes through ${stops[i]} during Ch. ${i + 1}.`; // 3/10 = 30% -> look
+  const mustNotes = [...goodNotes];
+  for (let i = 0; i < 5; i++) mustNotes[i] = `Jim reaches ${stops[i]} (Ch. ${i + 1}).`; // 5/10 = 50% -> must
+
+  const withVisits = (notes) => {
+    const copy = structuredClone(ti);
+    copy.books[0].routes = [{ name: "Jim", stops: notes.map((_, i) => stops[i % stops.length]), refs: [0], note: "Voyage.", visits: makeVisits(notes) }];
+    return copy;
+  };
+  assert.equal(review(withVisits(goodNotes)).filter(f => f.kind === "Templated visit notes").length, 0);
+  assert.ok(review(withVisits(lookNotes)).some(f => f.level === "look" && f.kind === "Templated visit notes"));
+  assert.ok(review(withVisits(mustNotes)).some(f => f.level === "must" && f.kind === "Templated visit notes"));
+
+  // 2. Floating blob coastline: LOOK AT when N < 100, MUST FIX when N >= 100, clean on indented organic coast.
+  const oval = (n) => Array.from({ length: n }, (_, i) => {
+    const a = (2 * Math.PI * i) / n;
+    return [700 + 320 * Math.cos(a), 480 + 220 * Math.sin(a)];
+  });
+  const indented = Array.from({ length: 140 }, (_, i) => {
+    const a = (2 * Math.PI * i) / 140;
+    const mod = 1 + 0.42 * Math.sin(5 * a) + 0.25 * Math.cos(9 * a);
+    return [700 + 260 * mod * Math.cos(a), 480 + 180 * mod * Math.sin(a)];
+  });
+  const lowBlob = structuredClone(ti);
+  lowBlob.land.coast = [oval(48)];
+  assert.ok(review(lowBlob).some(f => f.level === "look" && f.kind === "Blob coastline"));
+  const highBlob = structuredClone(ti);
+  highBlob.land.coast = [oval(140)];
+  assert.ok(review(highBlob).some(f => f.level === "must" && f.kind === "Blob coastline"));
+  const organicCoast = structuredClone(ti);
+  organicCoast.land.coast = [indented];
+  assert.equal(review(organicCoast).filter(f => f.kind === "Blob coastline").length, 0);
+
+  // 3. Rectangular biome patches: LOOK AT when > 75% (4/5), MUST FIX when >= 90% (2/2), clean on organic shapes.
+  const boxPoly = (x, y) => [[x, y], [x + 120, y], [x + 120, y + 90], [x, y + 90]];
+  const cPoly = (x, y) => [
+    [x, y], [x + 120, y], [x + 120, y + 25], [x + 30, y + 25],
+    [x + 30, y + 85], [x + 120, y + 85], [x + 120, y + 110], [x, y + 110],
+  ];
+  const lookBiomes = structuredClone(ti);
+  lookBiomes.land.forests = [boxPoly(150, 150), boxPoly(350, 150), boxPoly(550, 150), boxPoly(750, 150), cPoly(950, 150)];
+  lookBiomes.land.deserts = [];
+  assert.ok(review(lookBiomes).some(f => f.level === "look" && f.kind === "Rectangular biome patches"));
+  const mustBiomes = structuredClone(ti);
+  mustBiomes.land.forests = [boxPoly(150, 150), boxPoly(450, 250)];
+  mustBiomes.land.deserts = [];
+  assert.ok(review(mustBiomes).some(f => f.level === "must" && f.kind === "Rectangular biome patches"));
+  const cleanBiomes = structuredClone(ti);
+  cleanBiomes.land.forests = [cPoly(150, 150), cPoly(450, 250)];
+  cleanBiomes.land.deserts = [];
+  assert.equal(review(cleanBiomes).filter(f => f.kind === "Rectangular biome patches").length, 0);
+
+  // 4. Loophole A: parenthetical stage/anchor boilerplate templates trigger Templated visit notes.
+  const stageNotes = Array.from({ length: 10 }, (_, i) =>
+    `Turning Point ${i + 1} (Year ${1160 + i} BS, act ${i}) marks this stage of Saga · Ch. ${i + 1}.`,
+  );
+  assert.ok(review(withVisits(stageNotes)).some(f => f.level === "must" && f.kind === "Templated visit notes"));
+  const anchorNotes = [...goodNotes];
+  for (let i = 0; i < 3; i++) {
+    anchorNotes[i] = `Beat ${i + 1} (c. ${1680 + i}): Distinct opening ${i} anchors Ch. ${i + 1}, pp. ${20 + i} along the cycle.`;
+  }
+  assert.ok(review(withVisits(anchorNotes)).some(f => f.level === "look" && f.kind === "Templated visit notes"));
+
+  // 5. Loophole B: cross-route duplicate visits trigger LOOK AT; cross-stop copy-paste >= 40% triggers MUST FIX.
+  const crossRoute = structuredClone(ti);
+  crossRoute.books[0].routes = [
+    { name: "Jim", stops: stops.slice(0, 6), refs: [0], note: "First.", visits: makeVisits(goodNotes.slice(0, 6)) },
+    { name: "Silver", stops: stops.slice(0, 6), refs: [0], note: "Second.", visits: makeVisits(goodNotes.slice(0, 6)) },
+  ];
+  assert.ok(review(crossRoute).some(f => f.level === "look" && f.kind === "Duplicate visit notes"));
+
+  const crossStop = structuredClone(ti);
+  const repeatedNote = "The schooner beats east through heavy rain while the deck watch trims the stays.";
+  crossStop.books[0].routes = [{
+    name: "Jim",
+    stops,
+    refs: [0],
+    note: "Voyage.",
+    visits: stops.map((pl, i) => ({
+      id: `t/d${i}`,
+      place: pl,
+      label: `Stop ${i + 1}`,
+      locator: `Ch. ${i + 1}`,
+      note: i < 5 ? repeatedNote : goodNotes[i],
+      refs: [0],
+      links: [],
+    })),
+  }];
+  assert.ok(review(crossStop).some(f => f.level === "must" && f.kind === "Duplicate visit notes"));
+
+  // 5b. Loophole B: genealogy visits verbatim copying nodes[*].note trigger MUST FIX.
+  const [iliadGen] = compile({ ids: ["iliad-genealogy"], reliefTier: "none" }).worlds;
+  const copyGen = structuredClone(iliadGen);
+  const sampleNodes = copyGen.geography.nodes.filter(n => n.note).slice(0, 4);
+  copyGen.books = [{
+    title: "Test Book",
+    sources: copyGen.geography.sources,
+    routes: [{
+      name: "Copied Walk",
+      stops: sampleNodes.map(n => n.id),
+      refs: [0],
+      note: "Route.",
+      visits: sampleNodes.map((n, i) => ({
+        id: `g/v${i}`,
+        place: n.id,
+        label: n.name,
+        locator: n.locator || `Book ${i + 1}`,
+        note: n.note,
+        refs: [0],
+        links: [],
+      })),
+    }],
+  }];
+  assert.ok(review(copyGen).some(f => f.level === "must" && f.kind === "Duplicate genealogy notes"));
+
+  // 6. Loophole C: inset box cannot hide a smaller floating blob landmass; pebble-island ovals trigger LOOK AT.
+  const maskedBlob = structuredClone(ti);
+  const insetBox = [[60, 60], [660, 60], [660, 560], [60, 560]];
+  const secondOval = Array.from({ length: 120 }, (_, i) => {
+    const a = (2 * Math.PI * i) / 120;
+    return [1020 + 180 * Math.cos(a), 480 + 140 * Math.sin(a)];
+  });
+  maskedBlob.land.coast = [insetBox, secondOval];
+  assert.ok(review(maskedBlob).some(f => f.level === "must" && f.kind === "Blob coastline"));
+
+  const pebbleSheet = structuredClone(ti);
+  const pebbles = Array.from({ length: 10 }, (_, i) =>
+    Array.from({ length: 20 }, (__, k) => {
+      const a = (2 * Math.PI * k) / 20;
+      return [200 + (i % 5) * 180 + 14 * Math.cos(a), 200 + Math.floor(i / 5) * 200 + 10 * Math.sin(a)];
+    }),
+  );
+  pebbleSheet.land.coast = [indented, ...pebbles];
+  assert.ok(review(pebbleSheet).some(f => f.level === "look" && f.kind === "Pebble island ovals"));
 });
 
 test("preview can check one linked card on desktop and phone in every style",

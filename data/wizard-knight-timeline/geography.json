@@ -49,10 +49,10 @@
         ]
       },
       "ticks": [
-        { "t": 12, "segment": "crossing-aelfrice", "major": true, "label": "Cabin & downs" },
+        { "t": 16, "segment": "crossing-aelfrice", "major": true, "label": "Cabin & downs" },
         { "t": 148, "segment": "celidon-quest", "major": true, "label": "Aelfrice & Muspel" },
         { "t": 248, "segment": "skai-war", "major": true, "label": "~20 yrs in Skai" },
-        { "t": 356, "segment": "utgard-kingsdoom", "major": true, "label": "Lost Love & Niflheim" },
+        { "t": 356, "segment": "utgard-kingsdoom", "major": true, "label": "Lost love & Niflheim" },
         { "t": 484, "segment": "greenflood-kleos", "major": true, "label": "Aelfrice & Letter" }
       ]
     },
@@ -76,24 +76,24 @@
       },
       "ticks": [
         { "t": 14, "segment": "crossing-aelfrice", "major": true, "label": "Bluestone" },
-        { "t": 136, "segment": "celidon-quest", "major": true, "label": "+3 yrs & +1 yr" },
-        { "t": 248, "segment": "skai-war", "major": true, "label": "Days below" },
-        { "t": 342, "segment": "utgard-kingsdoom", "major": true, "label": "Utgard & Kingsdoom" },
-        { "t": 462, "segment": "greenflood-kleos", "major": true, "label": "Greenflood & Seasons" }
+        { "t": 174, "segment": "celidon-quest", "major": true, "label": "+3 yrs & +1 yr" },
+        { "t": 240, "segment": "skai-war", "major": true, "label": "Days below" },
+        { "t": 330, "segment": "utgard-kingsdoom", "major": true, "label": "Utgard & Kingsdoom" },
+        { "t": 446, "segment": "greenflood-kleos", "major": true, "label": "Greenflood & Seasons" }
       ]
     },
     "correspondences": [
       {
         "id": "dil-garsecg",
-        "spanA": [110, 120],
-        "spanB": [104, 127],
+        "spanA": [100, 108],
+        "spanB": [100, 114],
         "kind": "dilation-band",
         "ratioLabel": "Aelfrice · weeks = 3 yrs"
       },
       {
         "id": "dil-muspel",
-        "spanA": [140, 148],
-        "spanB": [137, 156],
+        "spanA": [164, 172],
+        "spanB": [164, 178],
         "kind": "dilation-band",
         "ratioLabel": "Muspel · days = +1 yr"
       },
@@ -107,14 +107,14 @@
       {
         "id": "dil-escan",
         "spanA": [396, 405],
-        "spanB": [394, 417],
+        "spanB": [398, 417],
         "kind": "dilation-band",
         "ratioLabel": "Niflheim · ½ day = 6 mos"
       },
       {
         "id": "dil-letter",
-        "spanA": [478, 492],
-        "spanB": [472, 498],
+        "spanA": [458, 470],
+        "spanB": [456, 474],
         "kind": "dilation-band",
         "ratioLabel": "Aelfrice letter · seasons pass"
       }
@@ -159,8 +159,8 @@
       "id": "sp-1",
       "label": "Sea Aelf",
       "track": "aelfrice-niflheim",
-      "t0": 110,
-      "t1": 120,
+      "t0": 100,
+      "t1": 108,
       "kind": "dilation",
       "books": ["The Knight"],
       "note": "Able’s stay beneath the sea with Garsecg and Kulili spans three years in Mythgarthr.",
@@ -170,8 +170,8 @@
       "id": "sp-muspel",
       "label": "Muspel rescue",
       "track": "aelfrice-niflheim",
-      "t0": 140,
-      "t1": 148,
+      "t0": 162,
+      "t1": 170,
       "kind": "dilation",
       "books": ["The Knight"],
       "note": "Rescuing Pouk from Setr beneath the Mountain of Fire costs another full year above.",
@@ -216,7 +216,7 @@
       "id": "wk-cabin-walk",
       "name": "The Walk from the Cabin",
       "track": "earth-dream",
-      "t": 10,
+      "t": 18,
       "order": 1,
       "minZoom": 1,
       "major": true,
@@ -422,7 +422,7 @@
       "id": "wk-voyage",
       "name": "Osterling Attack",
       "track": "mythgarthr",
-      "t": 110,
+      "t": 113,
       "date": "At sea",
       "books": ["The Knight"],
       "locator": "The Knight · Chapters 18–20, Western Trader",
@@ -430,7 +430,8 @@
       "refs": [3],
       "note": "Osterling raiders strike Western Trader at sea; gravely wounded in the fighting, Able slips beneath the waves.",
       "order": 15,
-      "minZoom": 1.45
+      "minZoom": 1,
+      "major": true
     },
     {
       "id": "wk-kulili-deep",
@@ -450,13 +451,13 @@
       "id": "wk-garsecg-sea",
       "name": "Healing with Garsecg",
       "track": "aelfrice-niflheim",
-      "t": 118,
-      "major": true,
+      "t": 120,
+      "major": false,
       "date": "Below Mythgarthr",
       "books": ["The Knight"],
       "locator": "The Knight · Chapters 21–27, Sea Aelf and Garsecg",
       "actors": ["able", "garsecg"],
-      "refs": [3],
+      "refs": [4],
       "properLabel": "Healing below (uncalibrated)",
       "worldLabel": "Mythgarthr runs faster above",
       "note": "The sea-dragon Garsecg (Setr’s aspect below) heals Able’s wounds while years slip past unseen on the surface.",
@@ -467,7 +468,7 @@
       "id": "wk-setr-ring",
       "name": "Garsecg’s Kulili Oath",
       "track": "aelfrice-niflheim",
-      "t": 123,
+      "t": 128,
       "order": 18,
       "minZoom": 1.45,
       "date": "Before surfacing",
@@ -481,7 +482,7 @@
       "id": "wk-western-trader",
       "name": "Western Trader",
       "track": "mythgarthr",
-      "t": 121,
+      "t": 124,
       "date": "Three years in Mythgarthr",
       "books": ["The Knight"],
       "locator": "The Knight · Chapter 28, Western Trader",
@@ -491,7 +492,8 @@
       "worldLabel": "Mythgarthr · 3 years elapsed",
       "note": "Surfacing aboard Western Trader, Able discovers three full years have elapsed in Mythgarthr since he sank.",
       "order": 19,
-      "minZoom": 1
+      "minZoom": 1,
+      "major": false
     },
     {
       "id": "wk-kerl-reunion",
@@ -525,7 +527,7 @@
       "id": "wk-muspel-fire",
       "name": "Rescue of Pouk in Muspel",
       "track": "aelfrice-niflheim",
-      "t": 144,
+      "t": 168,
       "date": "One year lost below",
       "books": ["The Knight"],
       "locator": "The Knight · Ch. 30, Mountain of Fire",
@@ -535,7 +537,8 @@
       "worldLabel": "Mythgarthr · +1 year elapsed",
       "note": "Able and Lord Thunrolf climb down the Mountain of Fire into Muspel to rescue chained Pouk Badeye; Setr spares Pouk to keep Able’s Kulili oath alive.",
       "order": 22,
-      "minZoom": 1
+      "minZoom": 1,
+      "major": false
     },
     {
       "id": "wk-muspel-return",
@@ -557,7 +560,7 @@
       "id": "wk-sheerwall",
       "name": "Charge at Sheerwall",
       "track": "mythgarthr",
-      "t": 166,
+      "t": 172,
       "date": "After the voyage",
       "books": ["The Knight"],
       "locator": "The Knight · Chapters 32–34, Sheerwall",
@@ -567,13 +570,14 @@
       "worldLabel": "Mythgarthr · Duke Marder’s court",
       "note": "Riding to Sheerwall with Pouk and Gylf, Able breaks the Osterling line and wins Duke Marder’s attention.",
       "order": 24,
-      "minZoom": 1
+      "minZoom": 1,
+      "major": true
     },
     {
       "id": "wk-marder-commission",
       "name": "Duke Marder’s Commission",
       "track": "mythgarthr",
-      "t": 171,
+      "t": 160,
       "order": 25,
       "minZoom": 1.45,
       "date": "Sheerwall court",
@@ -587,7 +591,7 @@
       "id": "wk-pouk",
       "name": "Road to Forcetti",
       "track": "mythgarthr",
-      "t": 174,
+      "t": 165,
       "date": "After the commission",
       "books": ["The Knight"],
       "locator": "The Knight · Chapters 35–38, Forcetti",
@@ -601,7 +605,7 @@
       "id": "wk-morcaine-redhall",
       "name": "Morcaine at Redhall",
       "track": "mythgarthr",
-      "t": 178,
+      "t": 176,
       "order": 27,
       "minZoom": 1.45,
       "date": "Celidon manor",
@@ -631,7 +635,7 @@
       "id": "wk-dollop-inn",
       "name": "The Dollop & Scallop",
       "track": "mythgarthr",
-      "t": 180,
+      "t": 179,
       "order": 29,
       "minZoom": 1.45,
       "date": "Forcetti tavern",
@@ -659,7 +663,7 @@
       "id": "wk-beel",
       "name": "Beel’s Embassy",
       "track": "mythgarthr",
-      "t": 184,
+      "t": 185,
       "date": "Journey north",
       "books": ["The Knight"],
       "locator": "The Knight · Chapters 47–54, Lord Beel",
@@ -673,7 +677,7 @@
       "id": "wk-fog-labyrinth",
       "name": "Fog Labyrinth & Baki",
       "track": "mythgarthr",
-      "t": 186,
+      "t": 188,
       "order": 32,
       "minZoom": 1.45,
       "date": "Border of Jotunland",
@@ -687,8 +691,8 @@
       "id": "wk-well-eterne",
       "name": "Eterne in the Well",
       "track": "aelfrice-niflheim",
-      "t": 182,
-      "major": true,
+      "t": 188,
+      "major": false,
       "date": "At the Griffin’s grotto",
       "books": ["The Knight"],
       "locator": "The Knight · Chapter 68, Grotto of the Griffin",
@@ -702,7 +706,7 @@
       "id": "wk-griffin-grotto",
       "name": "Grotto of the Griffin",
       "track": "mythgarthr",
-      "t": 189,
+      "t": 190,
       "order": 34,
       "minZoom": 1.45,
       "date": "Young Toug’s vigil",
@@ -716,7 +720,7 @@
       "id": "wk-grengarm",
       "name": "Pursuit of Grengarm",
       "track": "mythgarthr",
-      "t": 192,
+      "t": 193,
       "date": "After the grotto",
       "books": ["The Knight"],
       "locator": "The Knight · Chapter 69, Grengarm",
@@ -730,8 +734,8 @@
       "id": "wk-griffin-ascent",
       "name": "Alvit Catches Able",
       "track": "mythgarthr",
-      "t": 195,
-      "major": true,
+      "t": 196,
+      "major": false,
       "date": "End of The Knight",
       "books": ["The Knight"],
       "locator": "The Knight · Chapter 69, the fall",
@@ -840,7 +844,7 @@
       "id": "wk-dream-crossing",
       "name": "The Dream Crossing",
       "track": "earth-dream",
-      "t": 288,
+      "t": 294,
       "date": "Before riding south",
       "books": ["The Wizard"],
       "locator": "The Wizard · Chapter 5, Dream",
@@ -884,7 +888,7 @@
       "id": "wk-pass",
       "name": "Marder’s Pass",
       "track": "mythgarthr",
-      "t": 319,
+      "t": 314,
       "date": "Pass strand",
       "books": ["The Wizard"],
       "locator": "The Wizard · Chapters 7, 9, 11, 13",
@@ -941,15 +945,16 @@
       "id": "wk-idnn",
       "name": "Idnn Fetches Able",
       "track": "mythgarthr",
-      "t": 342,
+      "t": 337,
       "date": "Following the crisis",
       "books": ["The Wizard"],
       "locator": "The Wizard · Chapters 13–17, Idnn’s ride",
       "actors": ["able"],
-      "refs": [12],
+      "refs": [12, 13],
       "note": "Idnn rides hard to summon Able back to Utgard as giant armies close around the embassy.",
       "order": 50,
-      "minZoom": 1.45
+      "minZoom": 1,
+      "major": true
     },
     {
       "id": "wk-schildstarr-threat",
@@ -969,7 +974,7 @@
       "id": "wk-siege",
       "name": "Utgard Besieged",
       "track": "mythgarthr",
-      "t": 355,
+      "t": 351,
       "date": "After Able’s arrival",
       "books": ["The Wizard"],
       "locator": "The Wizard · Chapters 18–21, siege of Utgard",
@@ -977,7 +982,8 @@
       "refs": [13],
       "note": "Able returns to command Utgard’s defense, fighting Schildstarr’s giant host across the timber walls.",
       "order": 52,
-      "minZoom": 1
+      "minZoom": 1,
+      "major": false
     },
     {
       "id": "wk-dream-visit",
@@ -1013,7 +1019,7 @@
       "id": "wk-retreat",
       "name": "Embassy Retreats",
       "track": "mythgarthr",
-      "t": 364,
+      "t": 365,
       "date": "Leaving Utgard",
       "books": ["The Wizard"],
       "locator": "The Wizard · Chapters 23–26, Fog Labyrinth",
@@ -1021,7 +1027,8 @@
       "refs": [15],
       "note": "After Schildstarr’s fall, Able leads the battered embassy back south through the Fog Labyrinth.",
       "order": 55,
-      "minZoom": 1.45
+      "minZoom": 1.45,
+      "major": false
     },
     {
       "id": "wk-ravd-grave",
@@ -1041,7 +1048,7 @@
       "id": "wk-duel-loth",
       "name": "Duel with Sir Loth",
       "track": "mythgarthr",
-      "t": 378,
+      "t": 381,
       "date": "Kingsdoom trial",
       "books": ["The Wizard"],
       "locator": "The Wizard · Chapters 31–32, trial by arms",
@@ -1049,7 +1056,8 @@
       "refs": [16],
       "note": "Brought to trial at Kingsdoom, Sir Able defeats Sir Loth in judicial combat before the royal court.",
       "order": 57,
-      "minZoom": 1
+      "minZoom": 1,
+      "major": false
     },
     {
       "id": "wk-arn",
@@ -1115,7 +1123,7 @@
       "id": "wk-kingsdoom",
       "name": "Changed Kingsdoom",
       "track": "mythgarthr",
-      "t": 416,
+      "t": 413,
       "date": "After the descent",
       "books": ["The Wizard"],
       "locator": "The Wizard · Chapters 35–36, flight from Kingsdoom",
@@ -1125,7 +1133,8 @@
       "worldLabel": "Mythgarthr · Kingsdoom transformed",
       "note": "Climbing back up in high summer, Able and Escan learn half a year passed while the Black Caan sacked Kingsdoom.",
       "order": 62,
-      "minZoom": 1
+      "minZoom": 1,
+      "major": false
     },
     {
       "id": "wk-osterling-sack",
@@ -1145,7 +1154,7 @@
       "id": "wk-burning-mtn",
       "name": "Mountain of Fire Rally",
       "track": "mythgarthr",
-      "t": 426,
+      "t": 434,
       "date": "After the flight",
       "books": ["The Wizard"],
       "locator": "The Wizard · Ch. 37, Five Fates",
@@ -1153,13 +1162,14 @@
       "refs": [18],
       "note": "Rejoining King Arnthor’s host near the coastal Burning Mountain, Able hears the Six Fates prophecy and refuses Lothur’s three wishes.",
       "order": 64,
-      "minZoom": 1
+      "minZoom": 1,
+      "major": true
     },
     {
       "id": "wk-dragon-soldiers",
       "name": "Smiler’s Dragon Soldiers",
       "track": "mythgarthr",
-      "t": 434,
+      "t": 440,
       "order": 65,
       "minZoom": 1.45,
       "date": "Ch. 38 · Lothurlings",
@@ -1244,7 +1254,7 @@
       "id": "wk-disiri",
       "name": "A Life with Disiri",
       "track": "aelfrice-niflheim",
-      "t": 477,
+      "t": 478,
       "date": "After the battle",
       "books": ["The Wizard"],
       "locator": "The Wizard · Chapter 40, Able’s choice",
@@ -1252,7 +1262,8 @@
       "refs": [20],
       "note": "Able keeps faith with Queen Disiri after the victory, uniting mortal knighthood with Aelfrice.",
       "order": 71,
-      "minZoom": 1.45
+      "minZoom": 1,
+      "major": false
     },
     {
       "id": "wk-kleos-summons",
@@ -1277,13 +1288,14 @@
       "track": "mythgarthr",
       "t": 488,
       "order": 73,
-      "minZoom": 1.45,
+      "minZoom": 1,
       "date": "Leaving the mortal realm",
       "books": ["The Wizard"],
       "locator": "The Wizard · Chapter 40, companions’ parting",
       "actors": ["able", "toug", "gylf"],
       "note": "Able entrusts Mythgarthr’s peace to Toug and his surviving companions as his mortal chapter closes.",
-      "refs": [20]
+      "refs": [20],
+      "major": false
     },
     {
       "id": "wk-letter",
@@ -1305,7 +1317,7 @@
       "id": "wk-mimir-loop",
       "name": "Mimir’s Spring Loop",
       "track": "earth-dream",
-      "t": 48,
+      "t": 68,
       "order": 41.5,
       "minZoom": 1,
       "kind": "paradox",
@@ -1323,6 +1335,7 @@
       "from": "wk-garsecg-sea",
       "to": "wk-western-trader",
       "kind": "world-hop",
+      "curve": -38,
       "label": "Three years",
       "shortLabel": "Three years",
       "books": ["The Knight"],
@@ -1335,6 +1348,7 @@
       "from": "wk-muspel-fire",
       "to": "wk-muspel-return",
       "kind": "world-hop",
+      "curve": 80,
       "label": "+1 year",
       "shortLabel": "+1 year",
       "books": ["The Knight"],
@@ -1347,6 +1361,7 @@
       "from": "wk-griffin-ascent",
       "to": "wk-skai-battles",
       "kind": "world-hop",
+      "curve": -68,
       "label": "To Skai",
       "shortLabel": "To Skai",
       "books": ["The Knight", "The Wizard"],
@@ -1359,6 +1374,7 @@
       "from": "wk-skai-battles",
       "to": "wk-cloud-utgard",
       "kind": "world-hop",
+      "curve": -64,
       "label": "On Cloud",
       "shortLabel": "On Cloud",
       "books": ["The Wizard"],
@@ -1371,6 +1387,7 @@
       "from": "wk-skai-battles",
       "to": "wk-mimir-loop",
       "kind": "time-loop",
+      "curve": -46,
       "label": "Mimir’s spring",
       "shortLabel": "Mimir’s spring",
       "books": ["The Wizard"],
@@ -1407,6 +1424,7 @@
       "from": "wk-siege",
       "to": "wk-dream-visit",
       "kind": "world-hop",
+      "curve": 52,
       "label": "Lost Love",
       "shortLabel": "Lost Love",
       "books": ["The Wizard"],
@@ -1419,6 +1437,7 @@
       "from": "wk-niflheim",
       "to": "wk-kingsdoom",
       "kind": "world-hop",
+      "curve": 122,
       "label": "Winter to summer",
       "shortLabel": "6 mos elapsed",
       "books": ["The Wizard"],
@@ -1426,6 +1445,19 @@
       "note": "Half a day through Aelfrice, Muspel, and Niflheim spans winter to high summer as the Black Caan sacks Kingsdoom.",
       "refs": [17, 18],
       "locator": "The Wizard · Ch. 35 → Ch. 36"
+    },
+    {
+      "from": "wk-toug-gylf-farewell",
+      "to": "wk-disiri",
+      "kind": "world-hop",
+      "curve": 68,
+      "label": "To Aelfrice",
+      "shortLabel": "To Aelfrice",
+      "books": ["The Wizard"],
+      "certainty": "canonical",
+      "note": "Leaving Mythgarthr behind after Greenflood, Able crosses into slow Aelfrice with mortal Disiri while seasons race overhead.",
+      "refs": [20],
+      "locator": "The Wizard · Ch. 40"
     },
     {
       "from": "wk-cabin-walk",
@@ -1444,7 +1476,7 @@
     "basis": "Axis A tracks off-Mythgarthr clocks against Mythgarthr on Axis B using the ratios stated in The Knight (Chs. 26, 28, 31) and The Wizard (Chs. 3, 5, 35–36, 40).",
     "uncertainty": "Three Mythgarthr years pass in Aelfrice, another year in Muspel, roughly twenty years in Skai pass as days below, and half a day to Niflheim spans winter to high summer. Delivery of Art’s letter to Ben remains unconfirmed.",
     "refs": [4, 5, 11, 17, 18, 20],
-    "travel": "Follow both Book 1 returns (Western Trader and Mountain of Fire), Alvit’s lift to Skai, Mimir’s spring back to Bluestone, Toug’s death report, and Able and Escan’s descent to Niflheim."
+    "travel": "Follow both Book 1 returns (Western Trader and Mountain of Fire), Alvit’s lift to Skai, Mimir’s spring back to Bluestone, Toug’s death report, Niflheim’s descent, and Able’s crossing to Aelfrice."
   },
   "dynamic": {
     "defaultProjection": "dual",
@@ -1490,7 +1522,7 @@
       },
       {
         "id": "wk-higher-worlds",
-        "label": "Other Worlds & Subjective Clock",
+        "label": "Other worlds & subjective clock",
         "note": "Projects Able’s time across Skai, Kleos, America, Dream, Aelfrice, Muspel, and Niflheim on Axis A.",
         "projection": "clock-a",
         "trackIds": ["higher-worlds", "earth-dream", "aelfrice-niflheim"],
