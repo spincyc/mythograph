@@ -1,50 +1,474 @@
 {
   "settlements": {
-    "Black House (1300 Riverpath Rd)": { "at": [558, 326], "offset": [0, -14], "major": true, "kind": "landmark" },
-    "Thelma Naber’s House": { "at": [466, 368], "offset": [-14, -10], "kind": "landmark" },
-    "Riverman Inn (15 Riverpath Rd)": { "at": [348, 412], "offset": [-14, 14], "major": true, "kind": "landmark" },
-    "Broad St. & Quist’s Jewelry": { "at": [504, 530], "offset": [-14, -10], "kind": "city" },
-    "County Courthouse & Jail": { "at": [624, 492], "offset": [0, -14], "major": true, "kind": "city" },
-    "Medicine Man Hilton": { "at": [786, 496], "offset": [12, -8], "kind": "city" },
-    "Garden of Happiness & All Sports": { "at": [792, 616], "offset": [10, 18], "kind": "city" },
-    "271 Wilson St. (Trelawny)": { "at": [414, 616], "offset": [-14, -14], "major": true, "kind": "city" },
-    "Hospital Parking Lot": { "at": [624, 650], "offset": [0, 18], "kind": "city" },
-    "811 Walnut St. (The Finns)": { "at": [528, 722], "offset": [0, 18], "kind": "landmark" },
-    "Country Hill Real Estate": { "at": [884, 558], "offset": [14, 4], "major": true, "kind": "city" },
-    "AAAA Autos of the World": { "at": [894, 434], "offset": [14, 4], "kind": "landmark" },
-    "Murrey & Associates (7 mi)": { "at": [236, 750], "offset": [16, 16], "major": true, "kind": "city" },
-    "Star Paxton’s House": { "at": [148, 816], "offset": [12, 16], "kind": "landmark" },
-    "Outdoor Shooting Range": { "at": [292, 232], "offset": [-14, 16], "kind": "landmark" },
-    "Skotos Strip (Rivermen Field)": { "at": [684, 186], "offset": [0, -14], "major": true, "kind": "landmark" },
-    "Lupine’s Riverbank Lair": { "at": [568, 244], "offset": [-14, -10], "kind": "landmark" },
-    "Port Saint Jude (116 Main · 15 mi)": { "at": [1238, 256], "offset": [0, 26], "major": true, "kind": "port" },
-    "Ruinous Church & Cemetery": { "at": [1048, 692], "offset": [-14, 16], "kind": "ruin" },
-    "Kiki’s Woods Road": { "at": [1144, 758], "offset": [-14, 14], "kind": "landmark" },
-    "Lakeshore Inn · Brompton Lake": { "at": [1218, 830], "offset": [-14, 12], "major": true, "kind": "port" }
+    "Urban Trelawny (271 Wilson)": {
+      "at": [
+        252,
+        294
+      ],
+      "offset": [
+        11,
+        -9
+      ],
+      "kind": "landmark"
+    },
+    "Police HQ & Jail": {
+      "at": [
+        332,
+        314
+      ],
+      "offset": [
+        9,
+        -4
+      ],
+      "minZoom": 1.35,
+      "kind": "landmark"
+    },
+    "Public Library & Courthouse": {
+      "at": [
+        286,
+        336
+      ],
+      "offset": [
+        9,
+        5
+      ],
+      "minZoom": 1.45,
+      "kind": "landmark"
+    },
+    "Broad Street (Pawnshop & Jewelers)": {
+      "at": [
+        196,
+        344
+      ],
+      "offset": [
+        10,
+        -7
+      ],
+      "kind": "city"
+    },
+    "Country Hill Real Estate": {
+      "at": [
+        236,
+        378
+      ],
+      "offset": [
+        -10,
+        6
+      ],
+      "minZoom": 1.45,
+      "kind": "landmark"
+    },
+    "Medicine Man Hilton": {
+      "at": [
+        328,
+        372
+      ],
+      "offset": [
+        9,
+        6
+      ],
+      "minZoom": 1.35,
+      "kind": "city"
+    },
+    "Medicine Man Diner": {
+      "at": [
+        158,
+        386
+      ],
+      "offset": [
+        -10,
+        5
+      ],
+      "minZoom": 1.45,
+      "kind": "landmark"
+    },
+    "Garden of Happiness": {
+      "at": [
+        274,
+        418
+      ],
+      "offset": [
+        9,
+        5
+      ],
+      "minZoom": 1.45,
+      "kind": "landmark"
+    },
+    "Hospital Parking Lot": {
+      "at": [
+        364,
+        436
+      ],
+      "offset": [
+        9,
+        5
+      ],
+      "kind": "landmark"
+    },
+    "Eight Eleven Walnut (Finn House)": {
+      "at": [
+        226,
+        466
+      ],
+      "offset": [
+        9,
+        5
+      ],
+      "kind": "landmark"
+    },
+    "AAAA Autos of the World": {
+      "at": [
+        132,
+        496
+      ],
+      "offset": [
+        9,
+        5
+      ],
+      "minZoom": 1.35,
+      "kind": "landmark"
+    },
+    "Medicine Man Airport": {
+      "at": [
+        114,
+        598
+      ],
+      "offset": [
+        10,
+        4
+      ],
+      "kind": "landmark"
+    },
+    "Riverman Inn (15 Riverpath)": {
+      "at": [
+        432,
+        382
+      ],
+      "offset": [
+        -10,
+        -8
+      ],
+      "kind": "landmark"
+    },
+    "The Black House (1300 Riverpath)": {
+      "at": [
+        514,
+        398
+      ],
+      "offset": [
+        12,
+        4
+      ],
+      "major": true,
+      "kind": "illustrated"
+    },
+    "Old Mrs. Naber’s": {
+      "at": [
+        548,
+        444
+      ],
+      "offset": [
+        10,
+        6
+      ],
+      "kind": "landmark"
+    },
+    "House Two Miles Downriver": {
+      "at": [
+        664,
+        456
+      ],
+      "offset": [
+        10,
+        6
+      ],
+      "kind": "landmark"
+    },
+    "Martha Murrey’s & Star Paxton’s": {
+      "at": [
+        666,
+        682
+      ],
+      "offset": [
+        10,
+        4
+      ],
+      "kind": "landmark"
+    },
+    "Gun Range Outside Town": {
+      "at": [
+        878,
+        728
+      ],
+      "offset": [
+        10,
+        4
+      ],
+      "kind": "battlefield"
+    },
+    "Port Saint Jude (116 Main)": {
+      "at": [
+        1168,
+        502
+      ],
+      "offset": [
+        -12,
+        16
+      ],
+      "major": true,
+      "kind": "port"
+    },
+    "Lakeshore Inn (Brompton Lake)": {
+      "at": [
+        392,
+        742
+      ],
+      "offset": [
+        12,
+        -6
+      ],
+      "major": true,
+      "kind": "illustrated"
+    },
+    "Skotos Strip Riverbank": {
+      "at": [
+        818,
+        372
+      ],
+      "offset": [
+        10,
+        -9
+      ],
+      "major": true,
+      "kind": "battlefield"
+    }
   },
-  "titles": {
-    "NORTH BANK · THE SKOTOS STRIP (960 ACRES)": { "at": [686, 110], "size": 12, "kind": "region" },
-    "DOWNTOWN MEDICINE MAN": { "at": [648, 456], "size": 12, "kind": "polity" },
-    "THE RIVER": { "at": [978, 266], "size": 11, "kind": "river" },
-    "BROMPTON LAKE": { "at": [1302, 856], "size": 11, "kind": "sea" },
-    "STATE ROUTE 37": { "at": [1044, 150], "size": 10.5, "kind": "region" },
-    "SOUTHWEST ROAD (7 MI)": { "at": [186, 636], "size": 10.5, "kind": "region" }
+  "estimates": {
+    "Building 19 (Prison Approach)": [
+      62,
+      434
+    ],
+    "Narrowing Woods & Kiki’s Path": [
+      242,
+      654
+    ],
+    "Ruinous Church & Cemetery": [
+      194,
+      838
+    ],
+    "Wolf-Pack Road": [
+      518,
+      842
+    ],
+    "George & Millie’s City & Lake Home": [
+      1146,
+      224
+    ]
   },
   "details": {
-    "Greenwood Rd": { "at": [472, 212], "minZoom": 1.5, "offset": [-26, 0] },
-    "Old Willow Rd": { "at": [902, 216], "minZoom": 1.5, "offset": [28, 0] },
-    "Route 37 Bridge": { "at": [1236, 236], "minZoom": 1.5, "offset": [32, -8] },
-    "Public Library & Post Office": { "at": [677, 508], "minZoom": 1.7, "offset": [16, -12] },
-    "Broad St. Pawnshop": { "at": [524, 548], "minZoom": 1.7, "offset": [-16, 16] },
-    "Medicine Man Diner": { "at": [754, 626], "minZoom": 1.7, "offset": [20, 14] },
-    "Later suburb of Riverscene": { "at": [764, 216], "minZoom": 1.6, "offset": [0, 14] }
+    "All Sports": {
+      "at": [
+        176,
+        428
+      ],
+      "offset": [
+        -8,
+        5
+      ],
+      "minZoom": 1.7,
+      "kind": "landmark"
+    },
+    "Wal-Mart": {
+      "at": [
+        148,
+        542
+      ],
+      "offset": [
+        8,
+        4
+      ],
+      "minZoom": 1.7,
+      "kind": "landmark"
+    },
+    "Medicine Man High School": {
+      "at": [
+        302,
+        476
+      ],
+      "offset": [
+        8,
+        4
+      ],
+      "minZoom": 1.8,
+      "kind": "landmark"
+    },
+    "Post Office": {
+      "at": [
+        222,
+        314
+      ],
+      "offset": [
+        -8,
+        -5
+      ],
+      "minZoom": 1.8,
+      "kind": "station"
+    },
+    "Greenwood Road": {
+      "at": [
+        688,
+        286
+      ],
+      "offset": [
+        -8,
+        -6
+      ],
+      "minZoom": 1.5,
+      "kind": "pass"
+    },
+    "Old Willow": {
+      "at": [
+        936,
+        312
+      ],
+      "offset": [
+        8,
+        -6
+      ],
+      "minZoom": 1.5,
+      "kind": "village"
+    },
+    "Port Saint Jude Bridge": {
+      "at": [
+        1162,
+        468
+      ],
+      "offset": [
+        10,
+        -8
+      ],
+      "minZoom": 1.5,
+      "kind": "bridge"
+    },
+    "Riverscene (Future Suburb)": {
+      "at": [
+        776,
+        318
+      ],
+      "offset": [
+        8,
+        -5
+      ],
+      "minZoom": 1.6,
+      "kind": "town"
+    },
+    "The Big Woods (Duel Site)": {
+      "at": [
+        548,
+        122
+      ],
+      "offset": [
+        8,
+        4
+      ],
+      "minZoom": 1.5,
+      "kind": "battlefield"
+    },
+    "Little Wood & 50-ft Slope": {
+      "at": [
+        524,
+        356
+      ],
+      "offset": [
+        8,
+        -4
+      ],
+      "minZoom": 1.6,
+      "kind": "landmark"
+    }
   },
   "regions": {
-    "Riverpath Road & Black House": [280, 286, 360, 184],
-    "The Skotos Strip (North Bank)": [390, 96, 580, 186],
-    "Downtown Medicine Man": [400, 444, 540, 314],
-    "Southwest Road (Martha & Star)": [64, 634, 300, 260],
-    "Brompton Lake & Woods Road": [930, 560, 434, 364],
-    "Port Saint Jude & Route 37": [1080, 140, 296, 210]
-  }
+    "Medicine Man Town Core": [
+      92,
+      224,
+      324,
+      326
+    ],
+    "Riverpath Road & Black House": [
+      396,
+      304,
+      356,
+      232
+    ],
+    "The Skotos Strip (Riverscene)": [
+      644,
+      214,
+      376,
+      226
+    ],
+    "Port Saint Jude Crossing": [
+      1036,
+      366,
+      310,
+      240
+    ],
+    "Brompton Lake & Warped Road": [
+      134,
+      566,
+      496,
+      344
+    ]
+  },
+  "titles": {
+    "The River": [
+      636,
+      336,
+      10,
+      14,
+      "river"
+    ],
+    "Brompton Lake": [
+      356,
+      804,
+      -5,
+      15,
+      "sea"
+    ],
+    "Skotos Strip Oak Woods": [
+      804,
+      266,
+      6,
+      11,
+      "forest"
+    ],
+    "South-Bank Floodplain": [
+      918,
+      456,
+      8,
+      12,
+      "marsh"
+    ],
+    "Medicine Man": [
+      196,
+      266,
+      0,
+      15,
+      "polity"
+    ],
+    "Port Saint Jude": [
+      1214,
+      438,
+      0,
+      14,
+      "polity"
+    ],
+    "Route 37 · North Bank": [
+      1038,
+      306,
+      16,
+      11,
+      "plain"
+    ]
+  },
+  "within": {}
 }

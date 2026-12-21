@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,790 events and 1653 links each have a locator and at least one source. The 82 genealogies have 2926 cards and 696 named forms with context. Each card identifies a scene or passage and cites its evidence. The 269 analytical diagrams use 15 forms with 290 zoomable zones and 5613 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,780 events and 1660 links each have a locator and at least one source. The 82 genealogies have 2938 cards and 691 named forms with context. Each card identifies a scene or passage and cites its evidence. The 269 analytical diagrams use 15 forms with 294 zoomable zones and 5605 indexed stops.
 
 <!-- /guide -->
 
@@ -192,7 +192,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Shadows of the Apt | [chronicle · 76](../data/shadows-of-the-apt-timeline/geography.json) | [25 / 2 / 19](../data/shadows-of-the-apt-kin/geography.json) | [board · A question of proof](../data/shadows-of-the-apt-witnesses/map.json) | — |
 | The Adventurous Simplicissimus | [chronicle · 84](../data/simplicissimus-timeline/geography.json) | — | [itinerary · Two fortnights](../data/simplicissimus-itinerary/map.json) | — |
 | Snow Crash | [clock · 71](../data/snow-crash-timeline/geography.json) | — | [board · What changes hands?](../data/snow-crash-cards/map.json) | — |
-| The Sorcerer’s House | [warp · narrative · 50](../data/sorcerers-house-timeline/geography.json) | [30 / 3 / 27](../data/sorcerers-house-genealogy/geography.json) | [board · Forty-Four Letters](../data/sorcerers-house-letters/map.json) | — |
+| The Sorcerer’s House | [chronicle · 40](../data/sorcerers-house-timeline/geography.json) | [42 / 4 / 46](../data/sorcerers-house-genealogy/geography.json) | [board · Letters, Provenance & Twin-Swap](../data/sorcerers-house-letters/map.json) | — |
 | The Space Trilogy | [warp · narrative · 24](../data/space-trilogy-timeline/geography.json) | — | [board · Reading the signs](../data/space-trilogy-signs/map.json) | — |
 | The Sprawl trilogy | [chronicle · 83](../data/sprawl-timeline/geography.json) | [27 / 3 / 19](../data/sprawl-kin/geography.json) | [board · What comes through](../data/sprawl/map.json) | — |
 | Dawnshard | [chronicle · 77](../data/stormlight-dawnshard-timeline/geography.json) | — | — | — |

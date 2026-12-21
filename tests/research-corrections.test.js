@@ -91,19 +91,19 @@ test("The final disappearance in Blood Meridian stays uncounted", () => {
 });
 
 test("Bax reports the deed twice, while the final signature stays disputed", () => {
-  const { spec } = require("../data/sorcerers-house-letters/geography.json");
+  const { spec, sources } = require("../data/sorcerers-house-letters/geography.json");
   const mark = id => spec.find(m => m.id === id);
-  const deed = mark("deed-chain");
-  assert.deepEqual([deed.from, deed.to], ["l02", "l34"]);
-  assert.match(deed.label, /shown then explained/);
-  assert.match(deed.note, /Letter 2, p\. 20/);
-  assert.ok(deed.refs.includes(1), "the deed chain cites the deed page");
-  const who = mark("who-signs");
-  assert.deepEqual([who.from, who.to], ["l41", "l44"]);
-  assert.match(who.label, /Who signs\?/);
-  assert.match(who.note, /Bax’s, wrote Letter 44 in George’s name/);
-  assert.match(mark("l44").note, /disputed/);
-  assert.match(mark("as-printed").text, /p\. 295 · the compiler prints it as George’s/);
+  const l02 = mark("l02");
+  const l34 = mark("l34");
+  assert.match(l02.note, /deed from Martha Murrey/);
+  assert.match(l34.note, /GEAS.*Martha to admit/i);
+  assert.ok(l02.refs.some(i => /Letter 2/.test(sources[i])), "Letter 2 cites primary Letter 2");
+  assert.ok(l34.refs.some(i => /Letter 34/.test(sources[i])), "Letter 34 cites primary Letter 34");
+  const l44 = mark("l44");
+  assert.match(l44.name, /Signed George/);
+  assert.match(l44.note, /authorship is disputed/);
+  assert.match(mark("swap-voice").note, /scholar Baxter Dunn/);
+  assert.match(mark("u45-compiler").note, /empty sword cabinet/);
 });
 
 test("The flood north of Culvern follows the earlier fighting at Silver Lake", () => {

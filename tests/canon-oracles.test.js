@@ -828,11 +828,12 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       continue;
     }
     if (r.id === "sorcerers-house.must_be_co_located.1") {
-      // The Hall was renamed to the canonical Living Room on the leveled-up elevation sheet.
+      // The Hall was renamed to the canonical Living Room on the elevation sheet.
       const [bax, winker] = require("../data/sorcerers-house/book-01.json").routes;
       const room = "Living Room";
       assert.ok(gazetteer.settlements[room]);
-      assert.deepEqual([bax.stops[2], winker.stops[3]], [room, room]);
+      assert.ok(bax.stops.includes(room), "Bax stops in the Living Room");
+      assert.ok(winker.stops.includes(room), "Winkle / Winker stops in the Living Room");
       continue;
     }
     if (r.id === "red-rising.must_be_co_located.3") {

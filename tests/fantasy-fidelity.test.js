@@ -103,54 +103,45 @@ test("Gylf and Old Man Toug join Able before his ascent to Skai", () => {
   assert.doesNotMatch(event(g, "wk-skai-battles").note, /winning.*Gylf/);
 });
 
-test("the 2010 Sorcerer's House letters wheel and chronology separate correspondence from event time", () => {
+test("the 2010 Sorcerer's House letters dossier and chronology separate correspondence from event time", () => {
   const g = data("sorcerers-house-letters/geography");
   const tl = timeline("sorcerers-house");
   const house = data("sorcerers-house/book-01");
   assert.doesNotMatch(JSON.stringify([g, tl, house]), /sixty-five|65[- ]letter|LXV|letters? [IVXL]+\b/i);
-  const seal = g.spec.find((m) => m.id === "bax-seal");
-  assert.ok(seal && seal.mark === "dot", "Bax stands at the center of the correspondence wheel");
   const letters = g.spec.filter((m) => /^l\d\d$/.test(m.id || ""));
   assert.equal(letters.length, 44);
-  // Letters 1..43 sit radially around Bax’s central seal; Letter 44 stands outside the rim at 12 o'clock.
   for (const m of letters) {
     const n = Number(m.id.slice(1));
-    assert.equal(m.locator, "Letter " + n);
-    assert.equal(m.label, String(n), m.id + " carries its printed letter number on the badge");
+    assert.match(m.locator, new RegExp(`^Letter ${n},`), m.id + " carries its verified locator");
+    assert.equal(m.title, "L" + n, m.id + " carries its printed letter number");
     assert.ok(m.name.startsWith("Letter " + n + " · "), m.id + " name carries its number");
-    assert.ok(m.refs.includes(0), m.id + " cites the edition");
-    const dist = Math.hypot(m.at[0] - seal.at[0], m.at[1] - seal.at[1]);
-    if (n <= 43) assert.ok(Math.abs(dist - 230) < 2, m.id + " lies on the correspondent rim");
-    else assert.ok(dist > 280 && m.at[1] < seal.at[1] - 280, "Letter 44 stands outside the rim at 12 o'clock");
+    assert.ok(m.refs.length >= 1, m.id + " cites its Tor 2010 letter");
   }
-  const georgeCords = g.spec.filter((m) => m.mark === "link" && Array.isArray(m.lens) && m.lens.includes("george") && (Array.isArray(m.from) || Array.isArray(m.to)));
-  assert.equal(georgeCords.filter((l) => Array.isArray(l.from) && /^l\d\d$/.test(String(l.to))).length, 14, "14 outgoing cords from Bax to George");
-  assert.equal(georgeCords.filter((l) => l.from === "l37" && Array.isArray(l.to)).length, 1, "1 lone incoming cord from George (#37) to Bax");
-  // The deed chain and the duel keep their own letters; the trunk call is kept apart from the deed.
-  assert.deepEqual(["deed-chain", "duel-chain", "who-signs"].map(id => {
-    const { from, to } = g.spec.find((m) => m.id === id);
-    return [from, to];
-  }), [["l02", "l34"], ["l37", "l44"], ["l41", "l44"]]);
-  assert.ok(g.spec.find((m) => m.id === "l02").refs.some(i => /Black House deed/.test(g.sources[i])), "the deed letter cites the deed page");
-  assert.ok(g.spec.find((m) => m.id === "l24").refs.some(i => /Iron Mike/.test(g.sources[i])), "Shell’s report cites Iron Mike");
-  assert.match(g.spec.find((m) => m.id === "silence").text, /challenge.*#?37/);
-  // The closing letter stays disputed, and the Compiler’s Note is kept apart from it.
+  // Exact epistolary sender breakdown: 14 outgoing Bax->George letters vs. 1 lone uncontested incoming George->Bax (#37).
+  const baxToGeorge = letters.filter((m) => m.name.includes("Bax to George"));
+  assert.equal(baxToGeorge.length, 14, "14 outgoing letters from Bax to George");
+  const georgeToBax = letters.filter((m) => m.name.includes("George to Bax"));
+  assert.deepEqual(georgeToBax.map((m) => m.id), ["l37"], "only Letter 37 is indisputably from George to Bax");
+  assert.match(g.spec.find((m) => m.id === "l02").note, /deed/);
+  assert.match(g.spec.find((m) => m.id === "l24").note, /Iron Mike/);
+  assert.match(g.spec.find((m) => m.id === "l37").note, /duel/);
+  // The closing letter stays signed George & disputed, and the Compiler's Note stays separate from it.
   const l44 = letters.find((m) => m.id === "l44");
-  assert.match(l44.name, /Home! · Signed George/);
-  assert.match(l44.note, /disputed/);
-  const compiler = g.spec.find((m) => m.id === "compiler");
-  assert.match(compiler.text, /p\. 299/);
-  assert.match(compiler.note, /leaves Letter 44 open/);
-  assert.ok(compiler.refs.some(i => /Compiler’s Note/.test(g.sources[i])));
-  assert.match(g.spec.find((m) => m.id === "as-printed").text, /p\. 295 · the compiler prints it as George’s/);
-  // Event chronology lives cleanly on the companion sorcerers-house-timeline sheet:
-  // Lakeshore dinner (L23/25/26) clusters in story time before Shell’s L24 report, and L42 looks back to siege night L41.
-  assert.ok(tl.events.length >= 44, "chronology covers all 44 letters and simultaneous nights");
-  const e23 = event(tl, "sh-lakeshore"), e24 = event(tl, "sh-shell"), e25 = event(tl, "sh-mary"), e26 = event(tl, "sh-wolves");
-  assert.ok(e24.t < e23.t && e23.t < e25.t && e25.t < e26.t, "Shell’s L24 flashback (−6 mos) precedes Lakeshore Night A (L23/25/26) in story time");
-  assert.ok(e23.order < e24.order && e24.order < e25.order && e25.order < e26.order, "printed order preserves L23 < L24 < L25 < L26");
-  const siege = event(tl, "sh-midnight-siege"), doris = event(tl, "sh-doris-return");
-  assert.ok(doris.t < siege.t && doris.order > siege.order, "Doris’s L42 retrograde postscript precedes L41 in story time while printed after it");
+  assert.match(l44.name, /“Home” · Signed George/);
+  assert.match(l44.note, /authorship is disputed/);
+  const compiler = g.spec.find((m) => m.id === "u45-compiler");
+  assert.match(compiler.locator, /pp\. 299–300/);
+  assert.ok(compiler.refs.some((i) => /Compiler’s Note/.test(g.sources[i])));
+  assert.ok(g.spec.some((m) => m.id === "u46-names"), "Significant Names glossary card is indexed separately");
+  // Companion chronicle timeline separates Shell's L24 flashback, exposes L34 before L33, and synchronizes L41 & L42.
+  assert.equal(tl.events.length, 40, "chronicle spans all 40 canonical events across 46 units");
+  const e23 = event(tl, "sh-warped-lakeshore"), e24 = event(tl, "sh-iron-mike-greek"), eSplits = event(tl, "sh-return-splits");
+  assert.ok(e24.t < e23.t && e23.t < eSplits.t, "Shell’s L24 flashback (−6 mos) precedes Lakeshore drive & split reports in story time");
+  assert.ok(e23.readingOrder < e24.readingOrder && e24.readingOrder < eSplits.readingOrder, "readingOrder preserves L23 < L24 < L25–27");
+  const e33 = event(tl, "sh-millie-photo"), e34 = event(tl, "sh-geas-motherhood");
+  assert.ok(e34.t < e33.t && e34.readingOrder > e33.readingOrder, "L34 morning precedes L33 mail lag in story time while printed after it");
+  const siege = event(tl, "sh-riverman-battle"), capture = event(tl, "sh-nicholas-capture");
+  assert.ok(Math.abs(capture.t - siege.t) <= 2 && capture.readingOrder > siege.readingOrder, "Doris’s L42 postscript converges with L41’s battle while printed after it");
 });
 
 test("Flay returns from exile to face Swelter", () => {

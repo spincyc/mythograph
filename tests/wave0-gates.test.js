@@ -133,13 +133,17 @@ test("review.js detects zoom-1 orphans, exterior perimeter detours, cartouche-on
   assert.ok(!scgFindings.some(f => f.kind === "Perimeter wire detour"), "does not false-flag normal curves on solar-cycle-genealogy");
 
   const brokenShg = structuredClone(shGen);
-  const bottomNodes = brokenShg.geography.nodes.filter(n => n.at[1] > 600);
+  const maxY = Math.max(...brokenShg.geography.nodes.map(n => n.at[1]));
+  const bottomNodes = brokenShg.geography.nodes
+    .filter(n => Math.abs(n.at[1] - maxY) < 20)
+    .sort((a, b) => a.at[0] - b.at[0]);
   const firstBottom = bottomNodes[0], lastBottom = bottomNodes.at(-1);
+  const detourY = maxY + 100;
   brokenShg.geography.edges.push({
     from: firstBottom.id,
     to: lastBottom.id,
     kind: "kin",
-    via: [[firstBottom.at[0], 880], [lastBottom.at[0], 880]],
+    via: [[firstBottom.at[0], detourY], [lastBottom.at[0], detourY]],
     locator: "Letter 1",
     refs: [0],
   });

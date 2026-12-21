@@ -1,1128 +1,1884 @@
 {
   "chart": "timeline",
-  "note": "Two-dimensional narrative curve mapping the Compiler’s undated sequence (Numbers 1–44 + Compiler’s Note, horizontal) against anchored internal chronology (vertical): forty-one years of hidden faerie backstory, an ordinal post-January to pre-July progression exposing BOTH Letter 21 and Letter 42 inversions alongside Split Lakeshore Night A vs. Jake Jacobs Night B, and the nine-year epilogue. Zoom in to reveal all 50 beats.",
-  "sources": [
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 1–44, pp. 9–297",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”, pp. 9–10",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 2–13, pp. 11–99",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, “Your Brother”, p. 20 (Black House deed)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”, pp. 137–153 (July credit anchor)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 21, “Who Was He?”, pp. 155–157 (chronological inversion)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”, pp. 197–198 (Iron Mike, -6 mos)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 34–38, pp. 241–270 (Martha’s 40 yrs & unmailed L37)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 41–43, pp. 275–294 (siege night & L42 overlap)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home!”, pp. 295–297",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note, pp. 299–300 (+7 to +9 yrs & omitted dates)"
-  ],
-  "archetype": "warp",
-  "cartouche": [306, 266],
-  "calendar": "Anchored story time · dates omitted",
+  "archetype": "chronicle",
   "brief": "docs/briefs/memory.md#sorcerers-house",
-  "chronology": {
-    "basis": "Textual anchors only—never invented calendar months: January parole (L11), July first laundry payment (L20), September parole hearing (L6), and seven-year legal death (L44, Compiler’s Note).",
-    "uncertainty": "The Compiler stripped every date (p. 299); main-story spacing is strictly ordinal, Letters 21 and 42 sit out of sequence, and the duel between Letters 41 and 44 occurs off-stage.",
-    "refs": [0, 4, 5, 6, 7, 8, 10]
-  },
-  "warp": {
-    "mode": "narrative",
-    "readingScale": {
-      "unit": "Letter",
-      "segments": [
-        { "id": "letters", "t0": 1, "t1": 45, "weight": 1, "mode": "linear" }
-      ]
-    },
-    "storyScale": {
-      "unit": "Time",
-      "breakGap": 18,
-      "segments": [
-        { "id": "past", "t0": -45, "t1": 0, "weight": 0.22, "mode": "linear", "breakAfter": true },
-        { "id": "main", "t0": 104, "t1": 176, "weight": 0.64, "mode": "linear", "breakAfter": true },
-        { "id": "after", "t0": 6.5, "t1": 10.5, "weight": 0.14, "mode": "linear" }
-      ]
-    },
-    "storyLabel": "Anchored story time ↑",
-    "storyTicks": [
-      { "t": -41, "segment": "past", "label": "−41 yrs", "sublabel": "Twins born", "major": true },
-      { "t": -10, "segment": "past", "label": "−10 yrs", "sublabel": "Trust & fraud" },
-      { "t": -0.5, "segment": "past", "label": "−6 mos", "sublabel": "Iron Mike" },
-      { "t": 109, "segment": "main", "label": "Post-Jan", "sublabel": "Arrival & deed", "major": true },
-      { "t": 127, "segment": "main", "label": "Early house", "sublabel": "Helical stair" },
-      { "t": 141, "segment": "main", "label": "Pre-July", "sublabel": "Will & Night A", "major": true },
-      { "t": 152, "segment": "main", "label": "Cellar", "sublabel": "Night B & raid" },
-      { "t": 165, "segment": "main", "label": "Siege", "sublabel": "Rivermen & L44", "major": true },
-      { "t": 7, "segment": "after", "label": "+7 yrs", "sublabel": "Bax dead" },
-      { "t": 9.5, "segment": "after", "label": "+9+ yrs", "sublabel": "Compiler", "major": true }
+  "cartouche": [
+    700,
+    36
+  ],
+  "calendar": "Midwestern contemporary calendar disrupted by faerie time dilation; all letter dates stripped by the Compiler",
+  "note": "Forty milestones across four tracks align story time, Compiler reading order, and faerie dilation across all forty-six units of The Sorcerer’s House. Stripped letter dates conceal seasonal drift (summer sunshine versus July appliance payments), backward ordering (Letter 34 occurs before mailed Letter 33), the simultaneous Letter 41/42 trunk phone call, and the disputed Letter 44 twin swap.",
+  "sources": [
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41, “The Riverman”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 26, “Bax Investigates”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 38, “Manjushri”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 14, “Is It a Ghost?”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 36, “Wherever You Are”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 23, “Silver Bullets” (second)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 28, “Cherchez la Femme”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 11, “Of Various Women”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, “Your Brother”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 3, “From One Big House to Another”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 4, “Fisherman’s Luck”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 5, “So Many Shades of Black”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 6, “Fresh Air”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 7, “Bax Takes a Beating”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 8, “The Good Boy”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 10, “Tough Question”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 12, “A Big Deal in Prospect”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 13, “Mouthpiece”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 15, “Women”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 16, “Be Careful”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 17, “A Tramp”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 18, “Lupine”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 19, “The Professional”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 21, “Who Was He?”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 22, “Silver Bullets”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 25, “The Hitchhiker”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 27, “Remember the Pistols?”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 29, “Help Is on the Way”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 30, “Freedom”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 31, “Get Out—and Got Out”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 32, “A Request”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 33, “On the Home Front”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 35, “The Duelist”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 37, “The Challenge”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 39, “Be Cool”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 40, “Dear John”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 42, “A Terrible Mistake”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 43, “Final Report”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Significant Names"
+  ],
+  "scale": {
+    "unit": "era",
+    "xLeft": 174,
+    "xRight": 1368,
+    "breakGap": 18,
+    "segments": [
+      {
+        "id": "backstory",
+        "t0": 0,
+        "t1": 100,
+        "weight": 2.15,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "early-letters",
+        "t0": 100,
+        "t1": 200,
+        "weight": 2.95,
+        "mode": "linear"
+      },
+      {
+        "id": "climax-letters",
+        "t0": 200,
+        "t1": 300,
+        "weight": 3.3,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "aftermath-archive",
+        "t0": 300,
+        "t1": 400,
+        "weight": 1.6,
+        "mode": "linear"
+      }
     ]
   },
   "axis": {
-    "label": "Compiler’s letter order (1–44 + Note) →",
     "ticks": [
-      { "t": 1, "label": "L1", "major": true },
-      { "t": 5, "label": "L5" },
-      { "t": 9, "label": "L9", "major": true },
-      { "t": 14, "label": "L14" },
-      { "t": 18, "label": "L18" },
-      { "t": 22, "label": "L22", "major": true },
-      { "t": 28, "label": "L28" },
-      { "t": 31, "label": "L31", "major": true },
-      { "t": 34, "label": "L34" },
-      { "t": 38, "label": "L38" },
-      { "t": 41, "label": "L41", "major": true },
-      { "t": 44, "label": "L44", "major": true },
-      { "t": 45, "label": "Note" }
+      {
+        "t": 18,
+        "segment": "backstory",
+        "label": "~90 yrs prior",
+        "major": true
+      },
+      {
+        "t": 74,
+        "segment": "backstory",
+        "label": "−3 yrs",
+        "major": false
+      },
+      {
+        "t": 126,
+        "segment": "early-letters",
+        "label": "Jan (L1–5)",
+        "major": true
+      },
+      {
+        "t": 172,
+        "segment": "early-letters",
+        "label": "Summer (L9–19)",
+        "major": false
+      },
+      {
+        "t": 226,
+        "segment": "climax-letters",
+        "label": "July drift (L20–30)",
+        "major": true
+      },
+      {
+        "t": 276,
+        "segment": "climax-letters",
+        "label": "Unmasking (L34–43)",
+        "major": false
+      },
+      {
+        "t": 350,
+        "segment": "aftermath-archive",
+        "label": "+7 to +9+ yrs",
+        "major": true
+      }
     ]
   },
   "eras": [
     {
-      "id": "m1",
-      "label": "I · Arrival & house",
-      "shortLabel": "I · House",
-      "t0": 1,
-      "t1": 8.5,
-      "kind": "era",
-      "tint": "#d8cbb0"
+      "id": "era-backstory",
+      "label": "Hidden decades & three masks",
+      "shortLabel": "Backstory",
+      "dates": "~90 yrs to 6 mo prior",
+      "t0": 0,
+      "t1": 100,
+      "segment": "backstory",
+      "kind": "epoch"
     },
     {
-      "id": "m2",
-      "label": "II · Sorcery & Strip",
-      "shortLabel": "II · Strip",
-      "t0": 8.5,
-      "t1": 19.5,
-      "kind": "era",
-      "tint": "#cdd8cf"
+      "id": "era-early",
+      "label": "Inheritance & growing rooms",
+      "shortLabel": "Letters 1–19",
+      "dates": "Jan to summer",
+      "t0": 100,
+      "t1": 200,
+      "segment": "early-letters",
+      "kind": "era"
     },
     {
-      "id": "m3",
-      "label": "III · Will, nights & cellar",
-      "shortLabel": "III · Cellar",
-      "t0": 19.5,
-      "t1": 31.5,
-      "kind": "era",
-      "tint": "#d8cbd4"
+      "id": "era-climax",
+      "label": "Portals, duel & unmasking",
+      "shortLabel": "Letters 20–43",
+      "dates": "July drift to riverbank",
+      "t0": 200,
+      "t1": 300,
+      "segment": "climax-letters",
+      "kind": "dilation"
     },
     {
-      "id": "m4",
-      "label": "IV · Truth & Rivermen",
-      "shortLabel": "IV · Truth",
-      "t0": 31.5,
-      "t1": 42.5,
-      "kind": "era",
-      "tint": "#d4d0c2"
-    },
-    {
-      "id": "m5",
-      "label": "V · Swap",
-      "shortLabel": "V · Swap",
-      "t0": 42.5,
-      "t1": 45,
-      "kind": "contested",
-      "tint": "#dfcac5"
+      "id": "era-aftermath",
+      "label": "Disputed swap & archive",
+      "shortLabel": "Aftermath",
+      "dates": "L44 to +9+ yrs",
+      "t0": 300,
+      "t1": 400,
+      "segment": "aftermath-archive",
+      "kind": "contested"
     }
   ],
   "tracks": [
-    { "id": "bax", "label": "Bax & house", "tint": "#2d5a7b", "kind": "personal" },
-    { "id": "magic", "label": "Sorcery & faerie", "tint": "#3d6b4e", "kind": "realm" },
-    { "id": "george", "label": "George & duel", "tint": "#9a3b2e", "kind": "thread" },
-    { "id": "backstory", "label": "Hidden past", "tint": "#7a5b2e", "kind": "world" },
-    { "id": "epilogue", "label": "Aftermath", "tint": "#5b486b", "kind": "world" }
+    {
+      "id": "bax-house",
+      "label": "Bax & the Black House",
+      "sublabel": "1300 Riverpath · 5 to 40+ rooms",
+      "kind": "personal",
+      "tint": "#9c3543"
+    },
+    {
+      "id": "letters-archive",
+      "label": "Counter-voices & archive",
+      "sublabel": "Shell · Millie · Orizia · Doris · Compiler",
+      "kind": "thread",
+      "tint": "#286d8a"
+    },
+    {
+      "id": "town-mystery",
+      "label": "Skotos estate & Medicine Man",
+      "sublabel": "Hardaway · Trelawny · Finn · Jail",
+      "kind": "realm",
+      "tint": "#2b7a57"
+    },
+    {
+      "id": "faerie-portals",
+      "label": "Faerie, portals & monsters",
+      "sublabel": "Zwart · Winkle · Lupine · Manjushri",
+      "kind": "world",
+      "tint": "#7c4d6b"
+    }
+  ],
+  "spans": [
+    {
+      "id": "sp-martha-faerie",
+      "label": "Martha’s ~40 yrs in ageless faerie",
+      "track": "faerie-portals",
+      "t0": 20,
+      "t1": 292,
+      "kind": "dilation",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "martha",
+        "zwart"
+      ],
+      "note": "Martha Murray elopes with Zwart Black into ageless faerie, returning forty years later still youthful beside her nearly ninety-year-old twin Thelma."
+    },
+    {
+      "id": "sp-skotos-decade",
+      "label": "Skotos’s 10+ yrs in town",
+      "track": "town-mystery",
+      "t0": 36,
+      "t1": 86,
+      "kind": "reign",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "zwart"
+      ],
+      "note": "Zwart lives over a decade in Medicine Man under his Alexander Skotos mask, assembling the 960-acre Strip before staging his overseas funeral."
+    },
+    {
+      "id": "sp-bax-prison",
+      "label": "Building 19 (3+ yrs)",
+      "track": "bax-house",
+      "t0": 54,
+      "t1": 98,
+      "kind": "exile",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "shell"
+      ],
+      "note": "Bax serves over three years for fraud beside cellmate Shell before arriving at Medicine Man’s Riverman Inn in January."
+    },
+    {
+      "id": "sp-house-growth",
+      "label": "Black House expands (5 to 40+ rooms)",
+      "track": "bax-house",
+      "t0": 112,
+      "t1": 292,
+      "kind": "location",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "zwart",
+        "winkle"
+      ],
+      "note": "Inhabited after fourteen empty years, 1300 Riverpath grows from five ground rooms to over forty rooms, a cellar cavern, and cross-realm portals."
+    },
+    {
+      "id": "sp-curated-archive",
+      "label": "44 letters · dates stripped by Compiler",
+      "track": "letters-archive",
+      "t0": 108,
+      "t1": 292,
+      "kind": "era",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "compiler",
+        "millie",
+        "shell",
+        "orizia",
+        "doris"
+      ],
+      "note": "All forty-four letters originate across these months before the decade-later Compiler strips Bax’s warped dates and imposes a logical order."
+    },
+    {
+      "id": "sp-seven-years",
+      "label": "7-yr legal death",
+      "track": "town-mystery",
+      "t0": 312,
+      "t1": 358,
+      "kind": "lifespan",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "george"
+      ],
+      "note": "Seven years elapse between Letter 44’s reported departure and Baxter Dunn’s legal death declaration while the Strip becomes Riverscene."
+    }
   ],
   "events": [
     {
-      "id": "sh-arrival",
-      "name": "Bax Writes to Shell",
-      "order": 1,
-      "t": 108,
-      "segment": "main",
-      "track": "bax",
-      "date": "L1 · Post-Jan parole",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 1, pp. 9–10 · Riverman Inn",
-      "refs": [0, 1],
-      "actors": ["bax", "shell"],
-      "note": "Paroled in January after three years for fraud, Bax writes Shell from Room 12 of the Riverman Inn awaiting his monthly allowance."
+      "id": "sh-murray-twins",
+      "name": "Murray identical twins born",
+      "track": "town-mystery",
+      "t": 10,
+      "offset": [
+        14,
+        -24
+      ],
+      "readingOrder": 29,
+      "date": "~90 yrs prior",
+      "axisLabel": "~90 yrs",
+      "kind": "birth",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "martha",
+        "thelma"
+      ],
+      "locator": "Letter 34, pp. 244–245; Letter 41, p. 275",
+      "refs": [
+        0,
+        1
+      ],
+      "note": "Identical sisters Thelma and Martha Murray grow up in Medicine Man; Thelma ages nearly ninety years while Martha later alters her surname spelling."
     },
     {
-      "id": "sh-retro-deed",
-      "name": "Squats & Gets Deed",
-      "order": 2,
-      "t": 111.5,
-      "segment": "main",
-      "track": "bax",
-      "date": "L2 · p. 20",
+      "id": "sh-martha-elopes",
+      "name": "Martha elopes to faerie",
+      "track": "faerie-portals",
+      "t": 20,
+      "offset": [
+        16,
+        24
+      ],
+      "readingOrder": 30,
+      "date": "~40+ yrs prior",
+      "axisLabel": "Elopement",
+      "major": true,
+      "kind": "jump",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "martha",
+        "zwart"
+      ],
+      "locator": "Letter 34, pp. 247–250; Letter 41, pp. 275, 281",
+      "refs": [
+        0,
+        1
+      ],
+      "note": "Martha Murray elopes with sorcerer Zwart Black into ageless faerie, spending roughly forty years outside mortal aging and bearing twin sons Emlyn and Ieuan."
+    },
+    {
+      "id": "sh-orphanage-twins",
+      "name": "Infant twins left at orphanage",
+      "track": "bax-house",
+      "t": 26,
+      "offset": [
+        0,
+        22
+      ],
+      "readingOrder": 31,
+      "date": "41 yrs prior",
+      "axisLabel": "Orphanage",
+      "kind": "birth",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "george",
+        "martha",
+        "zwart"
+      ],
+      "locator": "Letter 26, p. 205; Letter 34, pp. 249–250; Letter 41, p. 275",
+      "refs": [
+        2,
+        0,
+        1
+      ],
+      "note": "Martha and Zwart leave newborn identical twins Baxter and George at an orphanage, where adoptive Mama raises them ignorant of their magical lineage."
+    },
+    {
+      "id": "sh-ambrosius-murder",
+      "name": "Goldwurm kills Ambrosius",
+      "track": "faerie-portals",
+      "t": 46,
+      "offset": [
+        0,
+        -24
+      ],
+      "readingOrder": 10,
+      "date": "Decades prior",
+      "axisLabel": "Ambrosius",
+      "kind": "death",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "zwart",
+        "martha"
+      ],
+      "locator": "Letter 9, p. 71; Letter 38, p. 269",
+      "refs": [
+        3,
+        4
+      ],
+      "note": "Warlock Goldwurm strangles rival sorcerer Ambrosius and seizes his towering Spire; Ambrosius’s opal ring later passes into the river."
+    },
+    {
+      "id": "sh-nicholas-house-vacated",
+      "name": "Nicholas discharged; house vacant",
+      "track": "bax-house",
+      "t": 52,
+      "offset": [
+        0,
+        -24
+      ],
+      "readingOrder": 13,
+      "date": "40–14 yrs prior",
+      "axisLabel": "Empty 14+ yrs",
+      "kind": "milestone",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "nicholas",
+        "zwart"
+      ],
+      "locator": "Letter 14, p. 106; Letter 26, p. 205; Letter 36, p. 257",
+      "refs": [
+        5,
+        2,
+        6
+      ],
+      "note": "Trough-grown homunculus Nicholas becomes a local Halloween boogeyman after discharge; Zwart locks him in a limousine trunk and leaves 1300 Riverpath empty fourteen years."
+    },
+    {
+      "id": "sh-skotos-strip-assembled",
+      "name": "Skotos buys 960-acre Strip",
+      "track": "town-mystery",
+      "t": 60,
+      "offset": [
+        0,
+        -24
+      ],
+      "readingOrder": 14,
+      "date": "15–10 yrs prior",
+      "axisLabel": "Skotos Strip",
+      "kind": "milestone",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "zwart"
+      ],
+      "locator": "Letter 14, pp. 102–104; Letter 36, p. 258",
+      "refs": [
+        5,
+        6
+      ],
+      "note": "Living over a decade in town as Alexander Skotos, Zwart befriends realtor Jim Hardaway at a gun range and buys three miles of north-bank riverfront."
+    },
+    {
+      "id": "sh-skotos-funeral",
+      "name": "Skotos’s staged funeral",
+      "track": "town-mystery",
+      "t": 78,
+      "offset": [
+        -8,
+        22
+      ],
+      "readingOrder": 24,
+      "date": "3 yrs prior",
+      "axisLabel": "−3 yrs",
+      "major": true,
       "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 2, pp. 11–21 (deed p. 20)",
-      "refs": [0, 2, 3],
-      "actors": ["bax", "george", "doris", "martha", "emlyn"],
-      "note": "Entering through the broken side door, Bax startles Emlyn out an upstairs window (p. 15) and receives the Black House deed already in his name from Martha Murrey (p. 20)."
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "zwart",
+        "martha"
+      ],
+      "locator": "Letter 23, p. 191; Letter 28, pp. 216–218; Letter 34, p. 242; Letter 36, p. 258",
+      "refs": [
+        7,
+        8,
+        0,
+        6
+      ],
+      "note": "After faking an overseas death, Zwart Black attends his own closed-casket funeral alongside Hardaway and Martha Murrey, leaving his estate to missing heir Baxter Dunn."
     },
     {
-      "id": "sh-house-repairs",
-      "name": "Nails Door & Rooms Multiply",
-      "order": 3,
-      "t": 113.5,
-      "segment": "main",
-      "track": "bax",
-      "date": "L3 · pp. 23–24",
+      "id": "sh-bax-prison",
+      "name": "Fraud term in Building 19",
+      "track": "bax-house",
+      "t": 84,
+      "offset": [
+        -14,
+        24
+      ],
+      "readingOrder": 1,
+      "date": "3+ yrs prior",
+      "axisLabel": "Building 19",
       "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 3, pp. 23–24 · Bax to Shell",
-      "refs": [0, 2],
-      "actors": ["bax", "shell"],
-      "note": "Bax invites Shell to visit upon release, nails the side door, and notices extra rooms and broken windows appearing."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "shell"
+      ],
+      "locator": "Letter 1, p. 9; Letter 23, p. 193; Letter 38, p. 267",
+      "refs": [
+        9,
+        7,
+        4
+      ],
+      "note": "Convicted on a first fraud offense, scholar Baxter Dunn serves over three years in Building 19 beside cellmate Sheldon ‘Shotgun’ Hawes and learns forgery detection."
+    },
+    {
+      "id": "sh-iron-mike-greek",
+      "name": "‘The Greek’ grills Iron Mike",
+      "track": "letters-archive",
+      "t": 92,
+      "offset": [
+        -26,
+        -24
+      ],
+      "readingOrder": 22,
+      "date": ">6 mo prior",
+      "axisLabel": "−6 mo",
+      "kind": "revelation",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "zwart",
+        "shell"
+      ],
+      "locator": "Letter 24, pp. 197–198",
+      "refs": [
+        10
+      ],
+      "note": "More than two years after Skotos’s funeral, ‘the Greek’ and a silent clothesline-wielding torpedo pay cat burglar Iron Mike in a diner for intelligence on Bax."
+    },
+    {
+      "id": "sh-riverman-arrival",
+      "name": "Arrival at Riverman Inn",
+      "track": "town-mystery",
+      "t": 108,
+      "offset": [
+        10,
+        22
+      ],
+      "readingOrder": 2,
+      "date": "January (L1)",
+      "axisLabel": "L1 · Jan",
+      "major": true,
+      "kind": "milestone",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "shell"
+      ],
+      "locator": "Letter 1, pp. 9–10; Letter 11, p. 84",
+      "refs": [
+        9,
+        11
+      ],
+      "note": "Arriving in Medicine Man in January, paroled Bax takes Room 12 at Riverman Inn and writes Shell candidly asking for three or four hundred dollars."
+    },
+    {
+      "id": "sh-squat-deed",
+      "name": "Squats in Black House",
+      "track": "bax-house",
+      "t": 112,
+      "offset": [
+        8,
+        -24
+      ],
+      "readingOrder": 3,
+      "date": "Late winter (L2–3)",
+      "axisLabel": "L2–3",
+      "major": true,
+      "kind": "milestone",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "martha",
+        "thelma"
+      ],
+      "locator": "Letters 2–3, pp. 11–24",
+      "refs": [
+        12,
+        13
+      ],
+      "note": "Bax squats at 1300 Riverpath, sees Emlyn pass a closed pane, receives the deed from Martha, declines Mr. Black’s instructions, and counts newly appearing rooms."
     },
     {
       "id": "sh-triannulus-fish",
-      "name": "Triannulus & Catfish Ring",
-      "order": 4,
-      "t": 115.5,
-      "segment": "main",
-      "track": "magic",
-      "date": "L4 · pp. 25–29",
+      "name": "Triannulus and catfish ring",
+      "track": "faerie-portals",
+      "t": 120,
+      "offset": [
+        0,
+        22
+      ],
+      "readingOrder": 4,
+      "date": "L4 · Night",
+      "axisLabel": "L4",
       "kind": "discovery",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "offset": [-26, -34],
-      "locator": "Letter 4, pp. 25–29 · Catfish ring",
-      "refs": [0, 2],
-      "actors": ["bax", "george"],
-      "note": "Aligning the brass triannulus to fish, Bax receives a lamp and three fish from a neighbor and cuts Ambrosius’s shifting gem ring from a catfish."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax"
+      ],
+      "locator": "Letter 4, pp. 25–29",
+      "refs": [
+        14
+      ],
+      "note": "Admitting his pawned-laptop lie, Bax aligns three fish on Emlyn’s dropped triannulus, accepts three river fish at night, and extracts a shifting opal ring."
     },
     {
-      "id": "sh-winker-arrives",
-      "name": "Ted’s Ring & Attic Fox",
-      "order": 5,
-      "t": 118,
-      "segment": "main",
-      "track": "magic",
-      "date": "L5 · pp. 31–42",
+      "id": "sh-lakeshore-winkle",
+      "name": "Doris’s ring; Winkle freed",
+      "track": "bax-house",
+      "t": 126,
+      "offset": [
+        -10,
+        22
+      ],
+      "readingOrder": 5,
+      "date": "L5 · Next day",
+      "axisLabel": "L5",
+      "major": true,
       "kind": "discovery",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "offset": [20, 32],
-      "locator": "Letter 5, pp. 31–42 · Attic cage",
-      "refs": [0, 2],
-      "actors": ["bax", "doris", "winker"],
-      "note": "Doris gives Bax late husband Ted’s wedding band over lunch at Lakeshore Inn; Bax climbs the attic closet rungs and frees Winkle from a wire cage."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "doris",
+        "winkle"
+      ],
+      "locator": "Letter 5, pp. 31–42",
+      "refs": [
+        15
+      ],
+      "note": "Over lunch at Lakeshore Inn, Doris slips late Ted’s ring onto Bax and notes GEAS Inc.; home again, Bax frees talking fox Winkle from an unsoiled cage."
     },
     {
-      "id": "sh-shell-reply",
-      "name": "Shell’s Sept Hearing",
-      "order": 6,
-      "t": 119.5,
-      "segment": "main",
-      "track": "bax",
-      "date": "L6 · Pre-Sept",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 6, pp. 43–44 · Shell to Bax",
-      "refs": [0, 2],
-      "actors": ["shell", "bax"],
-      "note": "Sheldon Hawes writes from Building 19 that his parole hearing comes in September, hoping to visit before Halloween."
-    },
-    {
-      "id": "sh-ieuan",
-      "name": "Mushroom Ring & Ieuan’s Beating",
-      "order": 7,
-      "t": 121.5,
-      "segment": "main",
-      "track": "magic",
-      "date": "L7 · pp. 45–50",
-      "kind": "battle",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 7, pp. 45–50 · Ted’s ghost",
-      "refs": [0, 2],
-      "actors": ["bax", "ieuan", "winker"],
-      "note": "After dreaming of moonlight dancers in the fairy ring and viewing endless attic treetops, Bax is beaten by Ieuan until Ted Griffin’s ghost intervenes."
-    },
-    {
-      "id": "sh-emlyn-rooms",
-      "name": "Five Corner Rooms & Emlyn",
-      "order": 8,
-      "t": 123.5,
-      "segment": "main",
-      "track": "magic",
-      "date": "L8 · pp. 51–62",
-      "kind": "convergence",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 8, pp. 51–62 · Emlyn reconciled",
-      "refs": [0, 2],
-      "actors": ["bax", "emlyn", "winker"],
-      "note": "Bax counts eight ground-floor rooms including five corner rooms, hears Winkle speak, and fights then reconciles with Emlyn."
-    },
-    {
-      "id": "sh-triannulus",
-      "name": "Helical Stair & Goldwurm’s Spire",
-      "order": 9,
-      "t": 126.5,
-      "segment": "main",
-      "track": "magic",
-      "date": "L9 · pp. 63–77",
-      "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 9, pp. 63–77 · Helical stair & Ambrosius",
-      "refs": [0, 2],
-      "actors": ["bax", "emlyn", "ieuan"],
-      "note": "Emlyn teaches the triannulus, reveals the helical pantry stair past Ieuan’s room, recounts how Goldwurm murdered his master Ambrosius before seizing the Spire, and flees when three Greek gold coins appear."
-    },
-    {
-      "id": "sh-wealth-counsel",
-      "name": "Bax Seeks Legal Counsel",
-      "order": 10,
-      "t": 128,
-      "segment": "main",
-      "track": "bax",
-      "date": "L10 · pp. 79–80",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 10, pp. 79–80 · Bax to Shell",
-      "refs": [0, 2],
-      "actors": ["bax", "shell"],
-      "note": "Bax writes Shell asking for a discreet attorney before selling the three ancient Greek gold coins."
-    },
-    {
-      "id": "sh-finn-inquiry",
-      "name": "Star Paxton & Cash Mattress",
-      "order": 11,
-      "t": 129.5,
-      "segment": "main",
-      "track": "magic",
-      "date": "L11 · pp. 81–88",
-      "kind": "discovery",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 11, pp. 81–88 · Officer Kate Finn",
-      "refs": [0, 2],
-      "actors": ["bax", "martha"],
-      "note": "Star Paxton is killed beside Martha’s house; Officer Kate Finn drives Bax home, where a nocturnal lover bursts stacks of cash from his mattress amid 40+ rooms."
-    },
-    {
-      "id": "sh-doris-agent",
-      "name": "Doris & the Skotos Strip",
-      "order": 12,
-      "t": 131,
-      "segment": "main",
-      "track": "bax",
-      "date": "L12 · pp. 89–98",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 12, pp. 89–98 · Cathy & Doris",
-      "refs": [0, 2],
-      "actors": ["bax", "doris"],
-      "note": "Bax spars with reporter Cathy Ruth, buys a white silk kimono, and engages Doris as Country Hill seeks the Skotos Strip’s owner."
-    },
-    {
-      "id": "sh-shell-ramsey",
-      "name": "Shell Recommends Ramsey",
-      "order": 13,
-      "t": 132.2,
-      "segment": "main",
-      "track": "bax",
-      "date": "L13 · p. 99",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 13, p. 99 · Ben Ramsey",
-      "refs": [0, 2],
-      "actors": ["shell", "bax"],
-      "note": "Through inmate Rick, Shell recommends attorney Ben Ramsey and warns Bax about women."
-    },
-    {
-      "id": "sh-skotos-estate",
-      "name": "Hardaway & 3-Axle Limousine",
-      "order": 14,
-      "t": 133.5,
-      "segment": "main",
-      "track": "bax",
-      "date": "L14 · pp. 101–109",
-      "kind": "discovery",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 14, pp. 101–109 · Limousine AQ1313",
-      "refs": [0],
-      "actors": ["bax", "george"],
-      "note": "Country Hill executor Jim Hardaway details the 960-acre Skotos Strip; Les Nilsen opens the three-car garage to reveal the 6-door, 3-axle limousine and locked trunk."
-    },
-    {
-      "id": "sh-bax-confides",
-      "name": "Bax Confides in Shell",
-      "order": 15,
-      "t": 134.8,
-      "segment": "main",
-      "track": "bax",
-      "date": "L15 · pp. 111–112",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 15, pp. 111–112 · Parole & women",
-      "refs": [0],
-      "actors": ["bax", "shell", "winker", "doris"],
-      "note": "After reporting to his parole officer, Bax compares his small Japanese companion and widow Doris Griffin."
-    },
-    {
-      "id": "sh-millie-letters",
-      "name": "Millie Opens Private Channel",
-      "order": 16,
+      "id": "sh-shell-sept",
+      "name": "Shell’s letter; Sept. parole",
+      "track": "letters-archive",
       "t": 136,
-      "segment": "main",
-      "track": "george",
-      "date": "L16 · pp. 113–115",
-      "kind": "divergence",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 16, pp. 113–115 · Millie warns Bax",
-      "refs": [0],
-      "actors": ["millie", "bax", "george"],
-      "note": "Millie secretly writes Bax, admitting she taped his letters from George’s trash and warning that George plans to confront him."
-    },
-    {
-      "id": "sh-quorn-tramp",
-      "name": "Quorn Chained & Tramp Nick",
-      "order": 17,
-      "t": 137.2,
-      "segment": "main",
-      "track": "bax",
-      "date": "L17 · pp. 117–119",
-      "kind": "discovery",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 17, pp. 117–119 · Dwarf & tramp",
-      "refs": [0],
-      "actors": ["bax", "millie", "zwart", "toby"],
-      "note": "Bax finds dwarf Quorn chained at Ieuan’s door and evicts a limping tramp named Nick and his terrier Toby."
-    },
-    {
-      "id": "sh-old-nick",
-      "name": "Old Nick Butler & Lupine on Strip",
-      "order": 18,
-      "t": 138.5,
-      "segment": "main",
-      "track": "magic",
-      "date": "L18 · pp. 121–134",
-      "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 18, pp. 121–134 · Nurse’s head & Lupine",
-      "refs": [0],
-      "actors": ["bax", "zwart", "toby", "lupine", "doris"],
-      "note": "Old Nick returns acting as butler with a nurse’s severed head on a tray; on the Skotos Strip, Ted’s ghost warns Bax and Lupine impersonates Doris."
-    },
-    {
-      "id": "sh-orizia-offer",
-      "name": "Madame Orizia’s Offer",
-      "order": 19,
-      "t": 139.6,
-      "segment": "main",
-      "track": "bax",
-      "date": "L19 · pp. 135–136",
+      "offset": [
+        0,
+        -24
+      ],
+      "readingOrder": 6,
+      "date": "Spring (L6)",
+      "axisLabel": "L6 · Shell",
       "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 19, pp. 135–136 · Psychic offer",
-      "refs": [0],
-      "actors": ["orizia", "bax", "millie"],
-      "note": "At Millie’s urging, Mrs. Orizia Pogach calls Black House a node and offers psychic intervention."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "shell",
+        "bax"
+      ],
+      "locator": "Letter 6, pp. 43–44",
+      "refs": [
+        16
+      ],
+      "note": "In the first counter-voice letter, Shell anticipates a September parole hearing and calls the Black House ‘haunted’ though Letter 3 never used that word."
     },
     {
-      "id": "sh-faerie",
-      "name": "Window to Faerie & July Credit",
-      "order": 20,
-      "t": 140.8,
-      "segment": "main",
-      "track": "magic",
-      "date": "L20 · Pre-July",
+      "id": "sh-ieuan-beating",
+      "name": "Ieuan’s beating; ringed rescuer",
+      "track": "faerie-portals",
+      "t": 142,
+      "offset": [
+        0,
+        -24
+      ],
+      "readingOrder": 7,
+      "date": "L7 · Night",
+      "axisLabel": "L7",
+      "kind": "battle",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "doris"
+      ],
+      "locator": "Letter 7, pp. 45–50",
+      "refs": [
+        17
+      ],
+      "note": "After spotting a lawn fairy ring and endless attic treetops, Bax is beaten by Ieuan until a vanishing ringed stranger linked to Ted’s band halts the assault."
+    },
+    {
+      "id": "sh-emlyn-parley",
+      "name": "Parley with Emlyn The Good",
+      "track": "bax-house",
+      "t": 150,
+      "offset": [
+        0,
+        -24
+      ],
+      "readingOrder": 8,
+      "date": "L8 · Next day",
+      "axisLabel": "L8",
+      "kind": "revelation",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "martha",
+        "winkle"
+      ],
+      "locator": "Letter 8, pp. 51–62",
+      "refs": [
+        18
+      ],
+      "note": "Martha tends Bax’s bruises and drives him for a phone; counting five ground corners, Bax parleys upstairs with Emlyn while Winkle retrieves the stolen longlight."
+    },
+    {
+      "id": "sh-helical-coins",
+      "name": "Helical stair and gold coins",
+      "track": "faerie-portals",
+      "t": 154,
+      "offset": [
+        0,
+        24
+      ],
+      "readingOrder": 9,
+      "date": "Summer sun (L9–10)",
+      "axisLabel": "L9–10",
+      "major": true,
+      "kind": "discovery",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "shell"
+      ],
+      "locator": "Letters 9–10, pp. 63–80",
+      "refs": [
+        3,
+        19
+      ],
+      "note": "In bright summer sunshine Emlyn explains 3×3 numen; Bax finds a hidden helical stair, sights Goldwurm’s Spire, pawns one gold coin, and hides the sale from Shell."
+    },
+    {
+      "id": "sh-star-paxton",
+      "name": "Star Paxton; forty rooms",
+      "track": "town-mystery",
+      "t": 158,
+      "offset": [
+        0,
+        -24
+      ],
+      "readingOrder": 11,
+      "date": "L11 · Night",
+      "axisLabel": "L11",
+      "major": true,
+      "kind": "death",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "lupine",
+        "winkle",
+        "martha"
+      ],
+      "locator": "Letter 11, pp. 81–88",
+      "refs": [
+        11
+      ],
+      "note": "Beside Martha’s house Lupine kills Star Paxton; Officer Kate Finn drives Bax home to a severed leg, a midnight lover, mattress cash, and forty rooms by morning."
+    },
+    {
+      "id": "sh-cathy-hardaway",
+      "name": "Cathy Ruth; Skotos heir",
+      "track": "town-mystery",
+      "t": 177,
+      "offset": [
+        6,
+        22
+      ],
+      "readingOrder": 12,
+      "date": "L12–13",
+      "axisLabel": "L12–13",
+      "kind": "revelation",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "doris",
+        "shell"
+      ],
+      "locator": "Letters 12–13, pp. 89–99",
+      "refs": [
+        20,
+        21
+      ],
+      "note": "Bax coerces Sentinel reporter Cathy Ruth, buys a silk robe, learns from Doris he is Skotos’s missing heir, and receives Shell’s referral to lawyer Ben Ramsey."
+    },
+    {
+      "id": "sh-garage-limousine",
+      "name": "Garage and limousine",
+      "track": "bax-house",
+      "t": 180,
+      "offset": [
+        8,
+        24
+      ],
+      "readingOrder": 15,
+      "date": "L14–15",
+      "axisLabel": "L14–15",
+      "major": true,
+      "kind": "discovery",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "doris",
+        "nicholas",
+        "shell"
+      ],
+      "locator": "Letters 14–15, pp. 101–112",
+      "refs": [
+        5,
+        22
+      ],
+      "note": "Hardaway details the 960-acre Strip and antique pistols while locksmith Les Nilsen torches the garage, uncovering a six-wheeled limousine and locked four-man trunk."
+    },
+    {
+      "id": "sh-millie-tapes",
+      "name": "Millie tapes letters",
+      "track": "letters-archive",
+      "t": 180,
+      "offset": [
+        0,
+        22
+      ],
+      "readingOrder": 16,
+      "date": "L16 · Millie",
+      "axisLabel": "L16 · Millie",
+      "major": true,
+      "kind": "revelation",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "millie",
+        "george",
+        "orizia"
+      ],
+      "locator": "Letter 16, pp. 113–115",
+      "refs": [
+        23
+      ],
+      "note": "Millie reveals George shreds Bax’s mail into greasy garbage and plots to fly out; she tapes the sheets and sends Madame Orizia’s warning of peril."
+    },
+    {
+      "id": "sh-evict-nick",
+      "name": "Quorn chained; Nick evicted",
+      "track": "bax-house",
+      "t": 191,
+      "offset": [
+        -6,
+        -24
+      ],
+      "readingOrder": 17,
+      "date": "L17",
+      "axisLabel": "L17",
+      "kind": "milestone",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "zwart",
+        "millie"
+      ],
+      "locator": "Letter 17, pp. 117–119",
+      "refs": [
+        24
+      ],
+      "note": "Calling himself friendless to Millie despite Shell, Bax sweeps upstairs, finds dwarf Quorn chained to a staple, and evicts limping tramp Nick and terrier Toby."
+    },
+    {
+      "id": "sh-strip-lupine",
+      "name": "Warped Strip and Lupine",
+      "track": "faerie-portals",
+      "t": 194,
+      "offset": [
+        -10,
+        -24
+      ],
+      "readingOrder": 18,
+      "date": "L18–19",
+      "axisLabel": "L18–19",
+      "major": true,
       "kind": "jump",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 20, pp. 137–153 · Master Bedroom window",
-      "refs": [0, 4],
-      "actors": ["bax", "winker", "zwart", "orizia"],
-      "note": "Hired formally, Old Nick fits electric laundry (first payment due July) and the Master Bedroom; Winker leads Bax out the ground-floor window into Faerie to sight a white stag."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "zwart",
+        "lupine",
+        "doris",
+        "orizia"
+      ],
+      "locator": "Letters 18–19, pp. 121–136",
+      "refs": [
+        25,
+        26
+      ],
+      "note": "Old Nick sinks a severed head; half a mile down the Skotos Strip stretches for hours past Ted’s ghost and Lupine, while Orizia labels the house a node."
     },
     {
-      "id": "sh-l21-inversion",
-      "name": "L21 Inversion · Written After L22–25",
-      "order": 21,
-      "t": 145.4,
-      "segment": "main",
-      "track": "bax",
-      "date": "L21 · Retrograde",
+      "id": "sh-forest-portal",
+      "name": "Forest portal; astral Orizia",
+      "track": "faerie-portals",
+      "t": 208,
+      "offset": [
+        6,
+        24
+      ],
+      "readingOrder": 19,
+      "date": "July cue (L20)",
+      "axisLabel": "L20 · Portal",
+      "major": true,
+      "kind": "jump",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "zwart",
+        "winkle",
+        "orizia"
+      ],
+      "locator": "Letter 20, pp. 137–153",
+      "refs": [
+        27
+      ],
+      "note": "Nick buys appliances on July credit—clashing with summer sunshine—before Bax steps through his bedroom window into a primeval forest with Winker and astral Orizia."
+    },
+    {
+      "id": "sh-will-arrest",
+      "name": "Skotos will; George arrested",
+      "track": "town-mystery",
+      "t": 214,
+      "offset": [
+        -8,
+        -24
+      ],
+      "readingOrder": 20,
+      "date": "L21–22",
+      "axisLabel": "L21–22",
+      "major": true,
+      "kind": "milestone",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "george",
+        "zwart",
+        "shell",
+        "millie"
+      ],
+      "locator": "Letters 21–22, pp. 155–171",
+      "refs": [
+        28,
+        29
+      ],
+      "note": "Old Nick sends George just as Bax proves Skotos’s three will tests at 271 Wilson; Officer Finn arrests George, splitting Bax’s gloating and grieving accounts."
+    },
+    {
+      "id": "sh-warped-lakeshore",
+      "name": "Temporal double; silver bullets",
+      "track": "faerie-portals",
+      "t": 218,
+      "offset": [
+        8,
+        -24
+      ],
+      "readingOrder": 21,
+      "date": "L23 · Night",
+      "axisLabel": "L23",
+      "major": true,
       "kind": "paradox",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "offset": [-26, -30],
-      "locator": "Letter 21, pp. 155–157 · Printed before its night",
-      "refs": [0, 5],
-      "actors": ["bax", "shell"],
-      "note": "Bound before Letter 22 by the Compiler, yet Bax already mentions a gun pulled on George last night (L22) and asks Shell about vanished hitchhiker Mary King (L25)."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "doris"
+      ],
+      "locator": "Letter 23, pp. 173–196",
+      "refs": [
+        7
+      ],
+      "note": "Driving Skotos’s cased flintlocks south, Bax passes Kiki and an armed roadside double of himself and Doris before silver bullets and Skotos’s note surface at Lakeshore."
     },
     {
-      "id": "sh-george-suspects",
-      "name": "Will Reading & George Jailed",
-      "order": 22,
-      "t": 141.6,
-      "segment": "main",
-      "track": "george",
-      "date": "L22 · Night A (6 PM)",
-      "kind": "convergence",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
+      "id": "sh-return-splits",
+      "name": "Three split accounts",
+      "track": "letters-archive",
+      "t": 228,
+      "offset": [
+        0,
+        -24
+      ],
+      "readingOrder": 23,
+      "date": "L24–27",
+      "axisLabel": "L25–27",
       "major": true,
-      "locator": "Letter 22, pp. 159–171 · 271 Wilson St",
-      "refs": [0],
-      "actors": ["bax", "millie", "george", "emlyn"],
-      "note": "At Urban Trelawny’s office (271 Wilson), George bursts in confirming Bax’s twinship, strikes Officer Kate Finn, and is jailed; Bax inherits the Strip and dueling pistols."
+      "kind": "divergence",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "orizia",
+        "millie",
+        "shell",
+        "lupine"
+      ],
+      "locator": "Letters 24–27, pp. 197–210",
+      "refs": [
+        10,
+        30,
+        2,
+        31
+      ],
+      "note": "One drive home splits into ghost Mary King for Orizia, giant wolves plus Biddy Finn’s ‘Black powder’ for Millie, and a bare ‘animal’ for Shell."
     },
     {
-      "id": "sh-lakeshore",
-      "name": "Lakeshore Dinner · Night A (1/3)",
-      "order": 23,
-      "t": 142.3,
-      "segment": "main",
-      "track": "bax",
-      "date": "L23 · Night A (1/3)",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "offset": [-14, -26],
-      "locator": "Letter 23, pp. 173–196 · Night A part 1",
-      "refs": [0],
-      "actors": ["bax", "george", "doris"],
-      "note": "Mailed to George in jail, Bax opens his account of Night A dinner with Doris at Lakeshore Inn (Kiki’s road, silver-bullet note, Dick Quist) before Ieuan interrupts."
-    },
-    {
-      "id": "sh-back-carla",
-      "name": "Backstory · Aunt Carla & Fraud",
-      "order": 23.4,
-      "t": -10,
-      "segment": "past",
-      "track": "backstory",
-      "date": "L23 · −10 to −4 yrs",
+      "id": "sh-garden-zwart",
+      "name": "Garden dinner links Zwart",
+      "track": "town-mystery",
+      "t": 238,
+      "offset": [
+        6,
+        -24
+      ],
+      "readingOrder": 25,
+      "date": "L28–30",
+      "axisLabel": "L28–30",
       "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "narrativeRole": "flashback",
-      "locator": "Letter 23, pp. 177–178 · College trust rift",
-      "refs": [0],
-      "actors": ["bax", "george"],
-      "note": "Mid-letter, Bax explains how George broke his ribs over Aunt Carla Baxter’s college trust, driving Bax to stay for two Ph.D.’s and later defraud George’s circle."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "doris",
+        "zwart",
+        "george",
+        "orizia",
+        "millie"
+      ],
+      "locator": "Letters 28–30, pp. 211–224",
+      "refs": [
+        8,
+        32,
+        33
+      ],
+      "note": "Realtor Jake Jacobs links Zwart Black to Skotos’s overseas funeral while Toby reports the scratching trunk, Orizia flies in, and bailed George lodges at the Hilton."
     },
     {
-      "id": "sh-shell",
-      "name": "Backstory · Iron Mike & Skotos",
-      "order": 24,
-      "t": -0.5,
-      "segment": "past",
-      "track": "backstory",
-      "date": "L24 · −6 mos",
+      "id": "sh-cellar-nicholas",
+      "name": "Cellar Fox Sword; Nicholas freed",
+      "track": "bax-house",
+      "t": 242,
+      "offset": [
+        0,
+        -24
+      ],
+      "readingOrder": 26,
+      "date": "L31–32 · Night",
+      "axisLabel": "L31",
+      "major": true,
+      "kind": "battle",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "winkle",
+        "orizia",
+        "george",
+        "nicholas",
+        "shell"
+      ],
+      "locator": "Letters 31–32, pp. 225–236",
+      "refs": [
+        34,
+        35
+      ],
+      "note": "Bax expels Quorn from the subterranean cellar and receives the Fox Sword from Winker, while George unstraps the limousine trunk, freeing vampire Nicholas and vanishing indoors."
+    },
+    {
+      "id": "sh-geas-motherhood",
+      "name": "GEAS and Martha’s motherhood",
+      "track": "town-mystery",
+      "t": 247,
+      "offset": [
+        6,
+        24
+      ],
+      "readingOrder": 28,
+      "date": "L34 · Same morning",
+      "axisLabel": "L34 · Pre-L33",
+      "major": true,
       "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "narrativeRole": "flashback",
-      "locator": "Letter 24, pp. 197–198 · Skotos alive",
-      "refs": [0, 6],
-      "actors": ["shell", "bax", "zwart", "nicholas"],
-      "note": "Bound between Lakeshore Letters 23 and 25, Shell relays cat burglar Iron Mike’s meeting six months prior with “the Greek” and a skinny torpedo—years after Skotos’s staged death."
-    },
-    {
-      "id": "sh-mary",
-      "name": "Hitchhiker Mary King · Night A (2/3)",
-      "order": 25,
-      "t": 142.6,
-      "segment": "main",
-      "track": "magic",
-      "date": "L25 · Night A (2/3)",
-      "kind": "discovery",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 25, pp. 199–200 · Night A part 2",
-      "refs": [0],
-      "actors": ["bax", "orizia", "doris"],
-      "note": "Writing to Madame Orizia, Bax resumes the exact same Lakeshore drive home: hitchhiker Mary King vanishes opposite a ruinous church and cemetery."
-    },
-    {
-      "id": "sh-wolves",
-      "name": "Wolves & Silver Bullet · Night A (3/3)",
-      "order": 26,
-      "t": 143,
-      "segment": "main",
-      "track": "magic",
-      "date": "L26 · Night A (3/3)",
-      "kind": "battle",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "offset": [18, 28],
-      "locator": "Letter 26, pp. 201–208 · Night A part 3",
-      "refs": [0],
-      "actors": ["bax", "millie", "doris"],
-      "note": "Carrying Night A into a third letter (to Millie), Bax kills an attacking werewolf with a silver bullet and learns from Biddy Finn that Zwart bought black powder."
-    },
-    {
-      "id": "sh-pistol-advice",
-      "name": "Bax Asks About Pistols",
-      "order": 27,
-      "t": 146.5,
-      "segment": "main",
-      "track": "bax",
-      "date": "L27 · pp. 209–210",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 27, pp. 209–210 · Missing earlier note",
-      "refs": [0],
-      "actors": ["bax", "shell"],
-      "note": "Bax sends Shell a care package and asks pistol tips, referencing an unprinted earlier letter about the dueling pistols."
-    },
-    {
-      "id": "sh-jacobs",
-      "name": "Jake Jacobs Dinner · Night B",
-      "order": 28,
-      "t": 148,
-      "segment": "main",
-      "track": "bax",
-      "date": "L28 · Night B",
-      "kind": "discovery",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 28, pp. 211–220 · Garden of Happiness",
-      "refs": [0],
-      "actors": ["bax", "george", "doris", "toby"],
-      "note": "On a separate evening (Night B) over Chinese food, Jake Jacobs names Zwart Black, recalls Skotos’s V-forked stick and three-mourner burial, and Toby phones as footman."
-    },
-    {
-      "id": "sh-orizia-coming",
-      "name": "Orizia Plans Her Visit",
-      "order": 29,
-      "t": 149.2,
-      "segment": "main",
-      "track": "bax",
-      "date": "L29 · pp. 221–222",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 29, pp. 221–222 · Medicine Man Hilton",
-      "refs": [0],
-      "actors": ["orizia", "bax"],
-      "note": "En route to the Hilton, Orizia proposes Bax himself may be the supernormal locus."
-    },
-    {
-      "id": "sh-george-bail",
-      "name": "George Released on Bail",
-      "order": 30,
-      "t": 150.2,
-      "segment": "main",
-      "track": "george",
-      "date": "L30 · pp. 223–224",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 30, pp. 223–224 · Bail via Ramsey",
-      "refs": [0],
-      "actors": ["millie", "bax", "george"],
-      "note": "Millie warns Bax that Ben Ramsey bailed George out into the Medicine Man Hilton, ordered to remain in town until trial."
-    },
-    {
-      "id": "sh-nicholas",
-      "name": "Cellar Rescue & Nicholas Freed",
-      "order": 31,
-      "t": 151.6,
-      "segment": "main",
-      "track": "magic",
-      "date": "L31 · pp. 225–233",
-      "kind": "battle",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "locator": "Letter 31, pp. 225–233 · Quorn, Fox Sword & trunk",
-      "refs": [0],
-      "actors": ["bax", "millie", "doris", "winker", "george", "nicholas", "toby"],
-      "note": "Bax blasts the cellar dungeon lock, banishes dwarf Quorn by housemaster authority, receives the Fox Sword from Winker, and watches George open AQ1313’s trunk freeing Nicholas."
-    },
-    {
-      "id": "sh-shell-pistols",
-      "name": "Shell Teaches Pistol Basics",
-      "order": 32,
-      "t": 153,
-      "segment": "main",
-      "track": "bax",
-      "date": "L32 · pp. 235–236",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 32, pp. 235–236 · Grip & sight",
-      "refs": [0],
-      "actors": ["shell", "bax"],
-      "note": "Shell acknowledges Bax’s package and sends pistol fundamentals for grip, sight picture, and trigger pull."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "martha",
+        "thelma",
+        "zwart",
+        "doris"
+      ],
+      "locator": "Letter 34, pp. 241–250",
+      "refs": [
+        0
+      ],
+      "note": "The morning after the cellar rescue, GEAS records and ninety-year-old Thelma prove Martha Murrey is Bax’s biological mother and Zwart Black equals Skotos."
     },
     {
       "id": "sh-millie-photo",
-      "name": "Millie Sends Photograph",
-      "order": 33,
-      "t": 154,
-      "segment": "main",
-      "track": "bax",
-      "date": "L33 · pp. 237–239",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 33, pp. 237–239 · Hilton mistaken twin",
-      "refs": [0],
-      "actors": ["millie", "bax", "orizia"],
-      "note": "Millie encloses a swimsuit photo and reports Orizia mistook George for Bax in the Hilton lobby."
-    },
-    {
-      "id": "sh-martha-geas",
-      "name": "GEAS Inc. & Thelma Naber",
-      "order": 33.7,
-      "t": 154.8,
-      "segment": "main",
-      "track": "bax",
-      "date": "L34 · pp. 241–246",
-      "kind": "discovery",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 34, pp. 241–246 · Public filings",
-      "refs": [0, 7],
-      "actors": ["bax", "martha", "thelma"],
-      "note": "Checking GEAS Inc. officers (Martha CEO, Z. Black VP, A. Skotos Sec/Treas) and meeting 90-year-old twin Thelma Naber exposes Martha’s secret."
-    },
-    {
-      "id": "sh-martha",
-      "name": "Backstory · 40 Years in Faerie",
-      "order": 34,
-      "t": -41,
-      "segment": "past",
-      "track": "backstory",
-      "date": "L34 · −41 yrs",
+      "name": "Millie’s photo",
+      "track": "letters-archive",
+      "t": 254,
+      "offset": [
+        0,
+        -22
+      ],
+      "readingOrder": 27,
+      "date": "L33 · Days later",
+      "axisLabel": "L33 · Post lag",
       "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "narrativeRole": "flashback",
-      "locator": "Letter 34, pp. 246–250 · Martha confesses",
-      "refs": [0, 7],
-      "actors": ["bax", "martha", "zwart", "thelma"],
-      "note": "Confronted at her house, Martha Murrey confirms Zwart = Skotos and confesses eloping forty ageless years into faerie, leaving infant twins Bax and George at an orphanage."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "millie",
+        "orizia",
+        "george"
+      ],
+      "locator": "Letter 33, pp. 237–239",
+      "refs": [
+        36
+      ],
+      "note": "Replying by post days after Letter 31, Millie sends a swimsuit photo and relays Orizia’s Hilton twin mistake—placed out of order ahead of Letter 34."
     },
     {
-      "id": "sh-duel-practice",
-      "name": "Bax Practices Pistols",
-      "order": 35,
-      "t": 156.2,
-      "segment": "main",
-      "track": "george",
-      "date": "L35 · pp. 251–253",
+      "id": "sh-duel-prep",
+      "name": "Pistol drills and Nick’s cover",
+      "track": "bax-house",
+      "t": 268,
+      "offset": [
+        0,
+        22
+      ],
+      "readingOrder": 32,
+      "date": "L35–36",
+      "axisLabel": "L35–36",
       "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 35, pp. 251–253 · Outdoor range",
-      "refs": [0, 7],
-      "actors": ["bax", "shell", "george"],
-      "note": "Bax clears touchholes, fires at the outdoor range with Hardaway, and weighs Martha’s fear that the pistols invite a brothers’ duel."
-    },
-    {
-      "id": "sh-nick-talk",
-      "name": "Old Nick’s Trough Cover Story",
-      "order": 36,
-      "t": 157.4,
-      "segment": "main",
-      "track": "bax",
-      "date": "L36 · pp. 255–260",
-      "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 36, pp. 255–260 · False belief",
-      "refs": [0, 7],
-      "actors": ["bax", "zwart", "nicholas"],
-      "note": "Old Nick spins a cover story of being grown alongside vampire Nicholas in Zwart’s trough, while Bax still misses his father’s mask."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "zwart",
+        "winkle",
+        "shell"
+      ],
+      "locator": "Letters 35–36, pp. 251–260",
+      "refs": [
+        37,
+        6
+      ],
+      "note": "Clearing touchholes for a duel, Bax hears Old Nick’s false trough-origin cover story, admits a shot wolf turned human, and finds Winker inside a barricaded bedroom."
     },
     {
       "id": "sh-george-challenge",
-      "name": "George’s Unmailed Duel Challenge",
-      "order": 37,
-      "t": 158.6,
-      "segment": "main",
-      "track": "george",
-      "date": "L37 · pp. 261–262",
+      "name": "George’s duel",
+      "track": "letters-archive",
+      "t": 270,
+      "offset": [
+        0,
+        22
+      ],
+      "readingOrder": 33,
+      "date": "L37 · Challenge",
+      "axisLabel": "L37 · Duel",
+      "major": true,
       "kind": "divergence",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "offset": [24, 30],
-      "locator": "Letter 37, pp. 261–262 · Left at Black House",
-      "refs": [0, 7],
-      "actors": ["george", "bax"],
-      "note": "Left unmailed at Black House after visiting faerie, George’s sole uncontested note proposes mutual wills and a woodland pistol duel, boasting he will rule faerie."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "george",
+        "bax"
+      ],
+      "locator": "Letter 37, pp. 261–262",
+      "refs": [
+        38
+      ],
+      "note": "In his lone undisputed letter, George boasts an unnamed girl showed him a gold-rich realm and challenges Bax to a lethal woods pistol duel."
     },
     {
-      "id": "sh-manjushri",
-      "name": "Silk Screen to Manjushri",
-      "order": 38,
-      "t": 160.2,
-      "segment": "main",
-      "track": "magic",
-      "date": "L38 · pp. 263–270",
+      "id": "sh-manjushri-spire",
+      "name": "Manjushri portal; Finn’s tour",
+      "track": "faerie-portals",
+      "t": 279,
+      "offset": [
+        -14,
+        -24
+      ],
+      "readingOrder": 34,
+      "date": "L38–40",
+      "axisLabel": "L38–40",
+      "major": true,
       "kind": "jump",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "winkle",
+        "george",
+        "doris",
+        "shell"
+      ],
+      "locator": "Letters 38–40, pp. 263–274",
+      "refs": [
+        4,
+        39,
+        40
+      ],
+      "note": "Past the dragon screen Manjushri directs Bax to Officer Finn, who arrests George and confirms Goldwurm’s Spire, while Shell’s late tip and Doris’s breakup arrive."
+    },
+    {
+      "id": "sh-riverman-battle",
+      "name": "Rivermen battle; Zwart unmasked",
+      "track": "faerie-portals",
+      "t": 291,
+      "offset": [
+        -14,
+        24
+      ],
+      "readingOrder": 35,
+      "date": "L41 · Riverbank",
+      "axisLabel": "L41 · Battle",
       "major": true,
-      "offset": [-22, -28],
-      "locator": "Letter 38, pp. 263–270 · Master Bedroom screen",
-      "refs": [0, 7],
-      "actors": ["bax", "millie", "winker", "george"],
-      "note": "Winker leads Bax through the ground-floor Master Bedroom’s painted silk screen past Musashi to Manjushri; hiring Officer Kate Finn leads to George’s street re-arrest."
-    },
-    {
-      "id": "sh-shell-duel",
-      "name": "Shell Advises Cheating",
-      "order": 39,
-      "t": 161.4,
-      "segment": "main",
-      "track": "george",
-      "date": "L39 · pp. 271–272",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 39, pp. 271–272 · Ten-yard duel tips",
-      "refs": [0],
-      "actors": ["shell", "bax"],
-      "note": "Shell sends ten-yard pistol tactics in poor light, warns of sabotaged touchholes, and advises Bax to shoot back first."
-    },
-    {
-      "id": "sh-doris-break",
-      "name": "Doris Writes a Farewell",
-      "order": 40,
-      "t": 162.4,
-      "segment": "main",
-      "track": "bax",
-      "date": "L40 · pp. 273–274",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 40, pp. 273–274 · Minneapolis move",
-      "refs": [0],
-      "actors": ["doris", "bax"],
-      "note": "Doris breaks off their relationship and quits Country Hill to move to Minneapolis."
-    },
-    {
-      "id": "sh-midnight-siege",
-      "name": "Rivermen Battle & Zwart Unveiled",
-      "order": 41,
-      "t": 165.4,
-      "segment": "main",
-      "track": "magic",
-      "date": "L41 · Siege night",
       "kind": "battle",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "zwart",
+        "martha",
+        "winkle",
+        "lupine",
+        "nicholas"
+      ],
+      "locator": "Letter 41, pp. 275–287",
+      "refs": [
+        1
+      ],
+      "note": "At the Strip Bax summons three Rivermen with the blazing Fox Sword against Lupine’s pack, takes Nicholas’s trunk call, and sees Old Nick unmasked as Zwart Black."
+    },
+    {
+      "id": "sh-nicholas-capture",
+      "name": "Nicholas trapped",
+      "track": "letters-archive",
+      "t": 291,
+      "offset": [
+        -4,
+        -24
+      ],
+      "readingOrder": 36,
+      "date": "L42–43 · Same hour",
+      "axisLabel": "L42–43 · Trunk",
       "major": true,
-      "offset": [-34, -26],
-      "locator": "Letter 41, pp. 275–287 · Skotos Strip",
-      "refs": [0, 8],
-      "actors": ["bax", "lupine", "winker", "zwart", "martha"],
-      "note": "On the Skotos Strip, Nicholas phones from the trunk during Lupine’s ambush; Bax invokes three eight-foot Rivermen, burns the wolfskin, and Old Nick drops disguise as Zwart Black."
+      "kind": "convergence",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "doris",
+        "george",
+        "zwart",
+        "orizia",
+        "nicholas"
+      ],
+      "locator": "Letters 42–43, pp. 289–294",
+      "refs": [
+        41,
+        42
+      ],
+      "note": "Reversed by Ted’s weeping ghost, Doris joins George, Zwart, and Orizia to lock Nicholas in the trunk during the battle, refuting Orizia’s solo-credit invoice."
     },
     {
-      "id": "sh-cellar-trap",
-      "name": "Nicholas Calls on Doris’s Phone",
-      "order": 41.3,
-      "t": 165.8,
-      "segment": "main",
-      "track": "bax",
-      "date": "L41 · Siege call",
-      "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 41, pp. 282–283 · Locked trunk call",
-      "refs": [0, 8],
-      "actors": ["bax", "nicholas", "doris", "george"],
-      "note": "From inside AQ1313’s locked trunk, Nicholas calls Bax on Doris’s cell phone naming Zwart, George, and two ladies."
-    },
-    {
-      "id": "sh-black-returns",
-      "name": "Zwart Drops Old Nick Disguise",
-      "order": 41.6,
-      "t": 166.2,
-      "segment": "main",
-      "track": "magic",
-      "date": "L41 · pp. 284–286",
-      "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 41, pp. 284–286 · Gold-headed crutch",
-      "refs": [0, 8],
-      "actors": ["bax", "zwart", "martha"],
-      "note": "Striding with his gold-headed crutch like a hiking staff, Zwart Black greets Bax as brother sorcerer and son before departing with Martha for faerie."
-    },
-    {
-      "id": "sh-doris-return",
-      "name": "L42 Overlap · Trunk Shut Before Call",
-      "order": 42,
-      "t": 163.4,
-      "segment": "main",
-      "track": "bax",
-      "date": "L42 · Retrograde",
+      "id": "sh-letter44-home",
+      "name": "Letter 44: ‘Home’ swap",
+      "track": "bax-house",
+      "t": 316,
+      "offset": [
+        14,
+        -24
+      ],
+      "readingOrder": 37,
+      "date": "L44 · Post-duel",
+      "axisLabel": "L44 · ‘Home’",
+      "major": true,
       "kind": "paradox",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "offset": [22, 30],
-      "locator": "Letter 42, pp. 289–291 · Retrograde postscript",
-      "refs": [0, 8],
-      "actors": ["doris", "bax", "george", "orizia", "nicholas", "zwart"],
-      "note": "Printed after Letter 41, yet Doris’s postscript describes Ted’s TAG handkerchief warning and helping Nick, George, and Orizia trap Nicholas in the trunk with her phone before L41’s call."
-    },
-    {
-      "id": "sh-bill",
-      "name": "Madame Orizia’s Final Bill",
-      "order": 43,
-      "t": 167.2,
-      "segment": "main",
-      "track": "bax",
-      "date": "L43 · pp. 293–294",
-      "kind": "milestone",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1.45,
-      "locator": "Letter 43, pp. 293–294 · $4,387.76",
-      "refs": [0, 8],
-      "actors": ["orizia", "bax", "nicholas"],
-      "note": "Orizia claims credit for confining Nicholas, advises shipping the trunk to an out-of-state museum, and bills $4,387.76."
-    },
-    {
-      "id": "sh-hidden-duel",
-      "name": "Off-Stage Duel or Twin Swap",
-      "order": 43.5,
-      "t": 169.8,
-      "segment": "main",
-      "track": "george",
-      "date": "Unnarrated gap",
-      "kind": "paradox",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
-      "certainty": "inferred",
-      "offset": [-42, -26],
-      "locator": "Letters 37, 41 & 44 · Unnarrated gap",
-      "refs": [0, 7, 9],
-      "actors": ["bax", "george"],
-      "note": "Between Letters 41 and 44 George’s duel challenge resolves off-stage, leaving a transformed “George” with Bax’s Victorian Ph.D. voice, Winkle, and the Fox Sword."
-    },
-    {
-      "id": "sh-final-letter",
-      "name": "Letter 44 · “Home!” to Millie",
-      "order": 44,
-      "t": 173,
-      "segment": "main",
-      "track": "george",
-      "date": "L44 · Trial Day",
-      "kind": "revelation",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
-      "major": true,
       "certainty": "disputed",
-      "offset": [-68, -6],
-      "locator": "Letter 44, pp. 295–297 · Signed George?",
-      "refs": [0, 9],
-      "actors": ["george", "bax", "millie", "winker"],
-      "note": "Signed George to Millie, the closing letter plans Dickens and Mopsa library readings, holds Bax’s power of attorney, and brings home Winkle and the Fox Sword; authorship stays disputed."
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "george",
+        "bax",
+        "millie",
+        "winkle"
+      ],
+      "locator": "Letter 44, pp. 295–297",
+      "refs": [
+        43
+      ],
+      "note": "Signed ‘George,’ the final letter reports Bax stayed in faerie, yet the writer keeps Winkle and the Fox Sword, resigns work, and echoes Bax—leaving a swap open."
     },
     {
-      "id": "sh-compilers-note",
-      "name": "Bax Legally Dead · Compiler’s Note",
-      "order": 45,
-      "t": 9.2,
-      "segment": "after",
-      "track": "epilogue",
-      "date": "+7 to +9+ yrs",
-      "kind": "death",
-      "books": ["The Sorcerer’s House"],
-      "minZoom": 1,
+      "id": "sh-bax-dead",
+      "name": "Bax declared legally dead",
+      "track": "town-mystery",
+      "t": 344,
+      "offset": [
+        -12,
+        -24
+      ],
+      "readingOrder": 38,
+      "date": "+7 yrs",
+      "axisLabel": "+7 yrs",
       "major": true,
-      "narrativeRole": "epilogue",
+      "kind": "death",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "bax",
+        "compiler"
+      ],
+      "locator": "Letter 44, p. 296; Compiler’s Note, p. 299",
+      "refs": [
+        43,
+        44
+      ],
+      "note": "Seven years after vanishing into faerie, Baxter Dunn is declared legally dead while the developed Skotos Strip operates as Riverscene."
+    },
+    {
+      "id": "sh-george-vanished",
+      "name": "George and Fox Sword vanish",
+      "track": "faerie-portals",
+      "t": 372,
+      "offset": [
+        -10,
+        -24
+      ],
+      "readingOrder": 39,
+      "date": "2 yrs pre-Note",
+      "axisLabel": "−2 yrs",
+      "major": true,
+      "kind": "jump",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "george",
+        "bax",
+        "compiler"
+      ],
       "locator": "Compiler’s Note, pp. 299–300",
-      "refs": [0, 10],
-      "actors": ["compiler", "bax", "george"],
-      "note": "After seven years Bax is declared legally dead; later “George” disappears with the 12th-century Fox Sword from its locked locker, and the Compiler prints the undated letters."
+      "refs": [
+        44
+      ],
+      "note": "Two years before compilation, George vanishes and the pre-thirteenth-century Fox Sword disappears from his combination-locked lake-house cabinet."
+    },
+    {
+      "id": "sh-compiler-note",
+      "name": "Compiler strips dates; glossary split",
+      "track": "letters-archive",
+      "t": 386,
+      "offset": [
+        -22,
+        -24
+      ],
+      "readingOrder": 40,
+      "date": "+9+ yrs",
+      "axisLabel": "Compiler",
+      "major": true,
+      "kind": "revelation",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "actors": [
+        "compiler",
+        "millie",
+        "orizia"
+      ],
+      "locator": "Compiler’s Note & Significant Names, pp. 299–302",
+      "refs": [
+        44,
+        45
+      ],
+      "note": "Gathering mail from Millie, Orizia, and Tina Kojac, the Compiler strips Bax’s warped dates, imposes a logical order, and splits Zwart/Nick and Winker/Winkle in the glossary."
     }
   ],
   "links": [
     {
-      "from": "sh-martha",
-      "to": "sh-retro-deed",
-      "kind": "causal",
-      "via": [[610,854], [250,842]],
-      "label": "Martha held deed for son",
-      "locator": "Letters 2 (p. 20) & 34 (pp. 246–250)",
-      "refs": [0, 3, 7],
-      "books": ["The Sorcerer’s House"],
-      "note": "Martha’s concealed maternity explains why GEAS Inc. already held Black House’s deed in Baxter Dunn’s name."
-    },
-    {
-      "from": "sh-shell",
-      "to": "sh-george-suspects",
-      "kind": "retrograde",
-      "curve": -48,
-      "label": "Skotos alive −6 mos",
-      "locator": "Letters 24 (pp. 197–198) & 36",
-      "refs": [0, 6],
-      "books": ["The Sorcerer’s House"],
-      "note": "Iron Mike’s diner meeting proves Alexander Skotos remained active two and a half years after his staged closed-casket burial."
-    },
-    {
-      "from": "sh-george-suspects",
-      "to": "sh-l21-inversion",
-      "kind": "retrograde",
-      "curve": 32,
-      "label": "L21 placed before its night",
-      "locator": "Letters 21–25 (pp. 155–200)",
-      "refs": [0, 5],
-      "books": ["The Sorcerer’s House"],
-      "note": "Bax writes Letter 21 after the will reading and Mary King’s disappearance, though the Compiler binds it ahead of Letter 22."
-    },
-    {
-      "from": "sh-lakeshore",
-      "to": "sh-wolves",
-      "kind": "causal",
-      "curve": -28,
-      "label": "Night A split (L23·25·26)",
-      "locator": "Letters 23, 25 & 26",
-      "refs": [0],
-      "books": ["The Sorcerer’s House"],
-      "note": "One single Lakeshore evening and wolf-ringed drive home split across three correspondents around Shell’s Letter 24."
-    },
-    {
-      "from": "sh-doris-return",
-      "to": "sh-midnight-siege",
-      "kind": "retrograde",
-      "curve": 36,
-      "label": "L42 precedes L41 call",
-      "locator": "Letters 41–42 (pp. 282–291)",
-      "refs": [0, 8],
-      "books": ["The Sorcerer’s House"],
-      "note": "Doris’s postscript describes locking Nicholas into the trunk with her cell phone—explaining his call during Letter 41’s battle."
-    },
-    {
-      "from": "sh-george-challenge",
-      "to": "sh-hidden-duel",
-      "kind": "causal",
-      "curve": 24,
-      "label": "Duel pact",
-      "locator": "Letters 37, 39 & 44",
-      "refs": [0, 7, 9],
-      "books": ["The Sorcerer’s House"],
-      "note": "George’s unmailed duel note and Shell’s ten-yard advice frame the unseen confrontation preceding Letter 44."
-    },
-    {
-      "from": "sh-hidden-duel",
-      "to": "sh-final-letter",
-      "kind": "causal",
-      "certainty": "inferred",
-      "curve": -18,
-      "label": "Swap?",
-      "locator": "Letter 44 (pp. 295–297)",
-      "refs": [0, 9],
-      "books": ["The Sorcerer’s House"],
-      "note": "Bax’s Victorian scholarship, Winkle, and retained mail strongly suggest Bax took George’s place before Letter 44."
-    },
-    {
-      "from": "sh-final-letter",
-      "to": "sh-compilers-note",
+      "from": "sh-murray-twins",
+      "to": "sh-geas-motherhood",
       "kind": "foreshadow",
+      "channel": "bottom",
       "curve": -28,
-      "label": "+7 yrs & Fox Sword gone",
-      "locator": "Letter 44 & Compiler’s Note (pp. 295–300)",
-      "refs": [0, 9, 10],
-      "books": ["The Sorcerer’s House"],
-      "note": "After seven years Bax is declared legally dead; later “George” vanishes along with the 12th-century Fox Sword."
+      "label": "Identical twins",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 34, pp. 244–250; Letter 41, p. 275",
+      "refs": [
+        0,
+        1
+      ],
+      "note": "Ninety-year-old Thelma Naber exposes her youthful identical twin Martha’s forty-year faerie stay and biological motherhood."
+    },
+    {
+      "from": "sh-martha-elopes",
+      "to": "sh-riverman-battle",
+      "kind": "world-hop",
+      "channel": "bottom",
+      "label": "Forty faerie years",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 34, p. 248; Letter 41, pp. 281–286",
+      "refs": [
+        0,
+        1
+      ],
+      "note": "Eloping into ageless faerie with Zwart forty years earlier concludes with their unmasked reunion on the Skotos Strip riverbank."
+    },
+    {
+      "from": "sh-ambrosius-murder",
+      "to": "sh-triannulus-fish",
+      "kind": "foreshadow",
+      "channel": "bottom",
+      "label": "Ambrosius’s opal",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 4, p. 29; Letter 9, p. 71; Letter 38, p. 269",
+      "refs": [
+        14,
+        3,
+        4
+      ],
+      "note": "Slain rival Ambrosius’s color-shifting ring surfaces inside a catfish belly and shifts appearance across four witnesses."
+    },
+    {
+      "from": "sh-nicholas-house-vacated",
+      "to": "sh-cellar-nicholas",
+      "kind": "foreshadow",
+      "channel": "top",
+      "label": "Trunk vampire",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 14, p. 106; Letter 31, p. 232",
+      "refs": [
+        5,
+        34
+      ],
+      "note": "Sealed in the limousine trunk during the house’s vacant years, homunculus Nicholas breaks free when George unstraps the latch."
+    },
+    {
+      "from": "sh-skotos-funeral",
+      "to": "sh-iron-mike-greek",
+      "kind": "causal",
+      "channel": "inline",
+      "label": "Alive after funeral",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 24, pp. 197–198; Letter 28, p. 217; Letter 36, p. 258",
+      "refs": [
+        10,
+        8,
+        6
+      ],
+      "note": "Grilling Iron Mike over two years after Skotos’s staged funeral proves ‘the Greek’ never died overseas."
+    },
+    {
+      "from": "sh-lakeshore-winkle",
+      "to": "sh-ieuan-beating",
+      "kind": "causal",
+      "channel": "inline",
+      "label": "Ted’s ring guards",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 5, p. 38; Letter 7, pp. 48–50; Letter 18, p. 133",
+      "refs": [
+        15,
+        17,
+        25
+      ],
+      "note": "Keeping late Ted Griffin’s wedding ring summons a vanishing ringed rescuer who halts Ieuan’s beating."
+    },
+    {
+      "from": "sh-lakeshore-winkle",
+      "to": "sh-star-paxton",
+      "kind": "foreshadow",
+      "channel": "top",
+      "label": "Freed facefox",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 5, p. 41; Letter 11, pp. 86–88; Letter 20, p. 146",
+      "refs": [
+        15,
+        11,
+        27
+      ],
+      "note": "Released from an unsoiled attic cage, facefox Winkle returns at midnight in human form as Winker Inari."
+    },
+    {
+      "from": "sh-helical-coins",
+      "to": "sh-manjushri-spire",
+      "kind": "world-hop",
+      "channel": "bottom",
+      "label": "Spire seen again",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 9, p. 71; Letter 38, p. 268",
+      "refs": [
+        3,
+        4
+      ],
+      "note": "Goldwurm’s Spire first glimpsed from the attic dormer is later confirmed independently by off-duty Officer Kate Finn."
+    },
+    {
+      "from": "sh-strip-lupine",
+      "to": "sh-forest-portal",
+      "kind": "world-hop",
+      "channel": "bottom",
+      "label": "July drift",
+      "certainty": "inferred",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 9, p. 66; Letter 18, p. 129; Letter 20, p. 139",
+      "refs": [
+        3,
+        25,
+        27
+      ],
+      "note": "Hours stretching inside half a mile on the Strip precede July-credit purchases that jar against earlier summer sunshine."
+    },
+    {
+      "from": "sh-warped-lakeshore",
+      "to": "sh-return-splits",
+      "kind": "causal",
+      "channel": "inline",
+      "label": "Three accounts",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letters 23, 25–27, pp. 173–210",
+      "refs": [
+        7,
+        30,
+        2,
+        31
+      ],
+      "note": "One warped return night divides into hitchhiker Mary King for Orizia, giant wolves for Millie, and a bare ‘animal’ for Shell."
+    },
+    {
+      "from": "sh-cellar-nicholas",
+      "to": "sh-manjushri-spire",
+      "kind": "causal",
+      "channel": "top",
+      "curve": -52,
+      "label": "Fox Sword",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 31, p. 229; Letter 38, pp. 263–266",
+      "refs": [
+        34,
+        4
+      ],
+      "note": "Bestowed after Quorn’s expulsion in the cellar, the Fox Sword accompanies Bax past the dragon screen to Musashi and Manjushri."
+    },
+    {
+      "from": "sh-millie-photo",
+      "to": "sh-geas-motherhood",
+      "kind": "retrograde",
+      "channel": "inline",
+      "label": "L34 precedes L33",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letters 31, 33–34, pp. 233, 237–250",
+      "refs": [
+        34,
+        36,
+        0
+      ],
+      "note": "The Compiler prints Millie’s mailed reply ahead of Letter 34, even though Letter 34 occurs the morning immediately after Letter 31."
+    },
+    {
+      "from": "sh-duel-prep",
+      "to": "sh-riverman-battle",
+      "kind": "causal",
+      "channel": "top",
+      "label": "Nick unmasked",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 36, p. 257; Letter 41, pp. 284–286",
+      "refs": [
+        6,
+        1
+      ],
+      "note": "Old Nick’s false trough-origin cover story collapses when he walks up the riverbank as Zwart Black holding his gold-headed staff."
+    },
+    {
+      "from": "sh-riverman-battle",
+      "to": "sh-nicholas-capture",
+      "kind": "convergence",
+      "channel": "inline",
+      "label": "Simultaneous cell call",
+      "certainty": "canonical",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 41, pp. 281–283; Letter 42, pp. 290–291",
+      "refs": [
+        1,
+        41
+      ],
+      "note": "Simultaneous phone call via Doris’s cell locks Nicholas’s trunk capture at 1300 Riverpath to the exact hour of the riverbank battle."
+    },
+    {
+      "from": "sh-letter44-home",
+      "to": "sh-george-vanished",
+      "kind": "foreshadow",
+      "channel": "bottom",
+      "label": "Empty sword locker",
+      "certainty": "disputed",
+      "books": [
+        "The Sorcerer’s House"
+      ],
+      "locator": "Letter 44, pp. 295–297; Compiler’s Note, pp. 299–300",
+      "refs": [
+        43,
+        44
+      ],
+      "note": "George vanishes alongside the pre-thirteenth-century Fox Sword from a combination-locked cabinet, sharpening the open Letter 44 twin-swap question."
     }
   ],
+  "chronology": {
+    "basis": "Events follow reconstructed story sequence from the Murray twins’ birth through January’s arrival, forty-four undated letters, and the decade-later Compiler’s Note. Citations follow Tor Books (2010), pp. 9–302.",
+    "uncertainty": "The Compiler stripped all dates because over half of Bax’s dates looked wrong, erasing direct proof of faerie dilation. Relative order is pinned by internal cues, leaving Letter 44’s writer disputed.",
+    "travel": "Toggle between Story Time and Compiler’s Reading Order presets to see backstory disclosures jump to their revealing letters and Letter 33 reverse position against Letter 34.",
+    "refs": [
+      9,
+      3,
+      11,
+      25,
+      27,
+      36,
+      0,
+      1,
+      41,
+      43,
+      44,
+      45
+    ]
+  },
   "dynamic": {
-    "defaultProjection": "curve-2d",
-    "projections": ["curve-2d", "story", "reading"],
-    "timeUnit": "Letters & Anchors",
+    "defaultProjection": "calendar-worlds",
+    "projections": [
+      "calendar-worlds",
+      "reading"
+    ],
+    "timeUnit": "Reconstructed story order vs. Compiler reading order",
     "actors": [
-      { "id": "bax", "label": "Bax Dunn", "trackId": "bax", "color": "#2d5a7b" },
-      { "id": "george", "label": "George Dunn", "trackId": "george", "color": "#9a3b2e" },
-      { "id": "millie", "label": "Millie Dunn", "trackId": "george", "color": "#8e3156" },
-      { "id": "shell", "label": "Sheldon Hawes", "trackId": "bax", "color": "#1b5f5c" },
-      { "id": "doris", "label": "Doris Griffin", "trackId": "bax", "color": "#b5651d" },
-      { "id": "winker", "label": "Winker Inari", "trackId": "magic", "color": "#b57d18" },
-      { "id": "martha", "label": "Martha Murrey", "trackId": "backstory", "color": "#3d6b4e" },
-      { "id": "zwart", "label": "Zwart / Skotos / Old Nick", "trackId": "magic", "color": "#5a4a3a" },
-      { "id": "emlyn", "label": "Emlyn Black", "trackId": "magic", "color": "#3b6e58" },
-      { "id": "ieuan", "label": "Ieuan Black", "trackId": "magic", "color": "#5c4a3d" },
-      { "id": "lupine", "label": "Lupine", "trackId": "magic", "color": "#8a5a18" },
-      { "id": "toby", "label": "Toby (terrier / footman)", "trackId": "magic", "color": "#6d5840" },
-      { "id": "orizia", "label": "Madame Orizia", "trackId": "bax", "color": "#6f4f7d" },
-      { "id": "thelma", "label": "Thelma Naber", "trackId": "backstory", "color": "#7a3b52" },
-      { "id": "nicholas", "label": "Nicholas (vampire)", "trackId": "bax", "color": "#7a2c2c" },
-      { "id": "compiler", "label": "The Compiler", "trackId": "epilogue", "color": "#5b486b" }
+      {
+        "id": "bax",
+        "label": "Baxter Dunn",
+        "color": "#9c3543",
+        "kind": "character"
+      },
+      {
+        "id": "zwart",
+        "label": "Zwart Black (three masks)",
+        "color": "#7c4d6b",
+        "kind": "character"
+      },
+      {
+        "id": "martha",
+        "label": "Martha Murrey",
+        "color": "#2b7a57",
+        "kind": "character"
+      },
+      {
+        "id": "thelma",
+        "label": "Thelma Naber",
+        "color": "#5c7a64",
+        "kind": "character"
+      },
+      {
+        "id": "george",
+        "label": "George J. Dunn",
+        "color": "#4e6d8a",
+        "kind": "character"
+      },
+      {
+        "id": "millie",
+        "label": "Millicent Kay Dunn",
+        "color": "#286d8a",
+        "kind": "character"
+      },
+      {
+        "id": "winkle",
+        "label": "Winkle / Winker Inari",
+        "color": "#b57d18",
+        "kind": "character"
+      },
+      {
+        "id": "doris",
+        "label": "Doris Rose Griffin",
+        "color": "#875a2b",
+        "kind": "character"
+      },
+      {
+        "id": "shell",
+        "label": "Sheldon ‘Shotgun’ Hawes",
+        "color": "#5c6b57",
+        "kind": "character"
+      },
+      {
+        "id": "orizia",
+        "label": "Madame Orizia Pogach",
+        "color": "#7a4f66",
+        "kind": "character"
+      },
+      {
+        "id": "lupine",
+        "label": "Lupine",
+        "color": "#6b4b3e",
+        "kind": "character"
+      },
+      {
+        "id": "nicholas",
+        "label": "Nicholas the Butler",
+        "color": "#5b5368",
+        "kind": "character"
+      },
+      {
+        "id": "compiler",
+        "label": "Anonymous Compiler",
+        "color": "#646464",
+        "kind": "character"
+      }
     ],
     "presets": [
       {
-        "id": "story-overview",
-        "label": "2D story curve (all 50)",
-        "projection": "curve-2d",
-        "note": "Reading order across versus anchored story chronology upward: exposes both L21 and L42 inversions plus three deep backstory plunges."
-      },
-      {
-        "id": "chronological",
-        "label": "True chronology",
-        "projection": "story",
-        "note": "Unfolds forty-one years of faerie backstory through the Compiler’s Note in straight chronological sequence."
-      },
-      {
-        "id": "reading-order",
-        "label": "Reading order (L1–44)",
+        "id": "sh-reading-order",
+        "label": "Compiler’s reading order (L1–44)",
+        "note": "Projects all forty events in epistolary disclosure order, moving Letter 33 ahead of Letter 34 and placing backstory disclosures where the reader learns them.",
         "projection": "reading",
-        "note": "Restores the exact undated sequence bound by the Compiler from Letter 1 to the Compiler’s Note."
+        "fitAxes": false
       },
       {
-        "id": "inversions",
-        "label": "Epistolary inversions (L21 & L42)",
-        "projection": "curve-2d",
-        "trackIds": ["bax", "magic"],
-        "note": "Isolates how Letter 21 leaps ahead of its own night and Letter 42 reaches back behind siege night."
+        "id": "sh-house-portals",
+        "label": "Black House & faerie portals",
+        "note": "Isolates 1300 Riverpath’s room growth alongside the triannulus, Strip dilation, primeval forest window, Manjushri fireplace screen, and riverbank battle.",
+        "trackIds": [
+          "bax-house",
+          "faerie-portals"
+        ],
+        "fitAxes": true
       },
       {
-        "id": "dinners-and-past",
-        "label": "Night A vs. B & hidden past",
-        "projection": "curve-2d",
-        "trackIds": ["bax", "backstory"],
-        "note": "Contrasts Split Lakeshore Night A (L23·25·26) against Jake Jacobs Night B (L28) and the three deep flashbacks."
+        "id": "sh-counter-voices",
+        "label": "Counter-voices & archive seams",
+        "note": "Focuses on Shell, Millie, Orizia, George, Doris, and the Compiler—highlighting stripped dates, L33/L34 mail lag, and the simultaneous L41/L42 call.",
+        "trackIds": [
+          "letters-archive"
+        ],
+        "fitAxes": true
       },
       {
-        "id": "duel-arc",
-        "label": "George, duel & Letter 44",
-        "projection": "curve-2d",
-        "trackIds": ["george", "epilogue"],
-        "note": "Follows Millie’s warning, Trelawny’s will reading, George’s unmailed challenge, the off-stage duel gap, and Letter 44."
+        "id": "sh-climax-window",
+        "label": "Climax & unmasking (L20–43)",
+        "note": "Frames the high-density climax from the forest window portal through George’s arrest, Quorn’s cellar, GEAS motherhood, Manjushri, and Zwart’s unmasking.",
+        "domain": [
+          200,
+          300
+        ],
+        "fitAxes": true
       }
     ]
   }

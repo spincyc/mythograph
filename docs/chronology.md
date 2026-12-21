@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,790 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,780 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1653 connections, including 275 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1660 connections, including 276 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -144,7 +144,7 @@ The reader’s **Links** view lets you inspect 1653 connections, including 275 j
 | [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 76 | 16 |
 | [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 84 | 10 |
 | [Snow Crash](#snow-crash) | clock | 1 book | 71 | 6 |
-| [The Sorcerer’s House](#sorcerers-house) | warp · narrative | 1 book | 50 | 8 |
+| [The Sorcerer’s House](#sorcerers-house) | chronicle | 1 book | 40 | 15 |
 | [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
 | [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 83 | 9 |
 | [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 77 | 12 |
@@ -1501,11 +1501,13 @@ The 277 seconds after the pool include the conversation. Neither the change of h
 <a id="sorcerers-house"></a>
 ## [The Sorcerer’s House](../data/sorcerers-house-timeline/geography.json)
 
-Textual anchors only—never invented calendar months: January parole (L11), July first laundry payment (L20), September parole hearing (L6), and seven-year legal death (L44, Compiler’s Note).
+Events follow reconstructed story sequence from the Murray twins’ birth through January’s arrival, forty-four undated letters, and the decade-later Compiler’s Note. Citations follow Tor Books (2010), pp. 9–302.
 
-The Compiler stripped every date (p. 299); main-story spacing is strictly ordinal, Letters 21 and 42 sit out of sequence, and the duel between Letters 41 and 44 occurs off-stage.
+Toggle between Story Time and Compiler’s Reading Order presets to see backstory disclosures jump to their revealing letters and Letter 33 reverse position against Letter 34.
 
-[Source 1](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 1–44, pp. 9–297>) · [Source 5](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”, pp. 137–153 (July credit anchor)>) · [Source 6](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 21, “Who Was He?”, pp. 155–157 (chronological inversion)>) · [Source 7](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”, pp. 197–198 (Iron Mike, -6 mos)>) · [Source 8](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 34–38, pp. 241–270 (Martha’s 40 yrs & unmailed L37)>) · [Source 9](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letters 41–43, pp. 275–294 (siege night & L42 overlap)>) · [Source 11](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note, pp. 299–300 (+7 to +9 yrs & omitted dates)>)
+The Compiler stripped all dates because over half of Bax’s dates looked wrong, erasing direct proof of faerie dilation. Relative order is pinned by internal cues, leaving Letter 44’s writer disputed.
+
+[Source 10](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”>) · [Source 4](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”>) · [Source 12](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 11, “Of Various Women”>) · [Source 26](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 18, “Lupine”>) · [Source 28](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”>) · [Source 37](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 33, “On the Home Front”>) · [Source 1](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”>) · [Source 2](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41, “The Riverman”>) · [Source 42](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 42, “A Terrible Mistake”>) · [Source 44](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”>) · [Source 45](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note>) · [Source 46](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Significant Names>)
 
 <a id="space-trilogy"></a>
 ## [The Space Trilogy](../data/space-trilogy-timeline/geography.json)
