@@ -4,7 +4,8 @@ var _MR = (() => {
   const labelsMod = AtlasLabels;
   const trips = Journeys;
   const renderer = AtlasCanvas;
-  const { esc, world, panelCells } = map;
+  const esc = map.esc || ((s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])));
+  const { world, panelCells } = map;
 
   const $ = (id) => document.getElementById(id);
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -262,6 +263,8 @@ var _MR = (() => {
     dynamicView: null,
     dynamicPlay: { playing: false, rafId: 0, lastTs: 0, speed: 1 },
     dynamicControls: null,
+    dynamicScrubOpen: false,
+    inspectorTab: "explore",
     lastGeom: null,
     lastGeomKey: "",
 

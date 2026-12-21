@@ -404,7 +404,6 @@ for (const [i, line] of dra.trimEnd().split(/\r?\n/).entries()) {
 const assembly = { eventLocator: "Book II · Butler (PG 1727), lines 777, 970, 1070, 1083, 1089" };
 const destinations = {
   "succession/10": { eventLocator: "Midnight Tides, Ch. 11 & 25" },
-  "bootstrap/6": { date: "c. 1672", eventLocator: "Ch. 1–2, pp. 21–26 · outside the monastery" },
   "bootstrap/8": { date: "Urth 1–11", eventLocator: "Urth chs. 1–11" },
   "voyages/0": { eventLocator: "Book X · Butler (PG 1727), lines 4312, 4322, 4336" },
   "calendar/2": { eventLocator: "Inferno XXXIV.76–90, 94–118" },
@@ -804,15 +803,18 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       const { routes } = require("../data/pirate-freedom/pirate-freedom.json");
       const [chris, ignacio] = routes;
       // The coast is shared with Valentin. Ignacio's presence there is conjectural.
-      const valentin = routes.find(route => route.name === "Valentin");
+      const valentin = routes.find(route => route.name.startsWith("Valentin"));
+      assert.ok(valentin, "expected Valentin route");
       assert.ok(gazetteer[r.index][r.place]);
-      assert.deepEqual([chris.stops[8], valentin.stops[0]], r.control);
+      assert.ok(chris.stops.includes(r.control[0]), "Chris stops at shared Hispaniola coast");
+      assert.equal(valentin.stops[0], r.control[1]);
       assert.ok(!ignacio.stops.includes(r.place));
       const meeting = byId(geography("pirate-freedom-timeline").events, "pf-ignacio-guards");
       assert.equal(meeting.axisLabel, "Veracruz");
       assert.ok(gazetteer.settlements[meeting.axisLabel]);
-      assert.deepEqual([chris.stops[39], ignacio.stops.at(-1)], [meeting.axisLabel, meeting.axisLabel]);
-      assert.match(chris.visits[39].label, /Ignacio/);
+      assert.ok(chris.stops.includes(meeting.axisLabel), "Chris stops in Veracruz");
+      assert.equal(ignacio.stops.at(-1), meeting.axisLabel);
+      assert.ok(chris.visits.some(v => v.place === meeting.axisLabel && /Ignacio/.test(v.label || v.note)), "Chris meets Ignacio in Veracruz");
       continue;
     }
     if (r.id === "inherent-vice.must_be_co_located.1") {

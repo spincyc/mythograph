@@ -25,20 +25,63 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 13px;
+  gap: 8px;
+  padding: 7px 10px;
   border-bottom: 1px solid var(--line);
+  background: rgba(20, 47, 48, 0.03);
+  border-radius: var(--radius) var(--radius) 0 0;
 }
-.drawer-label {
-  font-size: 10.5px;
+.drawer-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 2.5px;
+  border-radius: 8px;
+  background: #e5e0d1;
+  flex: 1 1 auto;
+}
+.drawer-tabs button {
+  position: relative;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  gap: 6px;
+}
+.drawer-tabs button:hover { color: var(--pine); }
+.drawer-tabs button[aria-selected="true"] {
+  background: #fffdf7;
+  color: var(--ink-deep);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+.tab-badge {
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.7px;
-  text-transform: uppercase;
+  padding: 1px 5.5px;
+  border-radius: 999px;
+  background: rgba(20, 47, 48, 0.1);
   color: var(--pine);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
-.drawer-head-actions { display: flex; align-items: center; gap: 8px; }
+.drawer-tabs button[aria-selected="true"] .tab-badge {
+  background: rgba(30, 91, 83, 0.14);
+  color: var(--green);
+}
+.tab-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #c58b28;
+  flex: none;
+}
+.drawer-head-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+.drawer-pane { display: flex; flex-direction: column; }
 .mini-icon {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
   color: var(--muted);
 }
@@ -48,13 +91,179 @@
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
-  padding-bottom: 12px;
+  padding-bottom: 10px;
 }
 #drawer section {
   padding: 10px 13px;
   border-bottom: 1px solid var(--line);
 }
-#drawer section:last-child { border-bottom: 0; }
+#drawer .drawer-pane > section:last-child { border-bottom: 0; }
+
+/* Re-homed Style Switcher inside Unified View Inspector */
+#drawer #styles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  width: 100%;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #e6e1d3;
+  border: 0;
+}
+#drawer #styles button {
+  height: 29px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: var(--muted);
+  gap: 6px;
+  justify-content: center;
+}
+#drawer #styles button:hover {
+  color: var(--pine);
+  background: rgba(255, 255, 255, 0.55);
+}
+#drawer #styles button[aria-pressed="true"] {
+  background: #fffdf7;
+  color: var(--ink-deep);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+#drawer #styles .swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  flex: none;
+}
+
+/* Inline Disclosures inside Inspector (Regions, Display Layers, Plate Key) */
+#drawer section.inline-disclosure {
+  padding: 0;
+}
+.disclosure-btn {
+  width: 100%;
+  justify-content: space-between;
+  padding: 9px 13px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pine);
+  background: transparent;
+}
+.disclosure-btn:hover { background: rgba(20, 47, 48, 0.045); }
+.disclosure-btn.is-active { color: var(--green); }
+.disc-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+}
+.disc-lead > span:not(.sec-count) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.disc-lead svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  flex: none;
+}
+.disclosure-btn.is-active .disc-lead svg { color: var(--green); }
+.disc-tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.inline-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #c58b28;
+  flex: none;
+}
+.disc-chevron {
+  font-size: 11px;
+  color: var(--muted);
+  transition: transform 0.14s ease;
+}
+.disclosure-btn[aria-expanded="true"] .disc-chevron {
+  transform: rotate(180deg);
+}
+.inline-panel {
+  padding: 0 13px 11px;
+}
+.inline-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.inline-sub {
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.regions-inline .regions-list {
+  max-height: 210px;
+}
+.reset-pill {
+  background: rgba(228, 191, 116, 0.26);
+  color: #6c4d19;
+  border: 1px solid rgba(184, 129, 45, 0.42);
+  padding: 2px 8px;
+  font-size: 10.8px;
+}
+.reset-pill:hover {
+  background: rgba(228, 191, 116, 0.45);
+  color: var(--ink-deep);
+}
+
+/* Editorial Guided Reading Card */
+#visitOpening.opening-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 13px 2px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(228, 191, 116, 0.14);
+  border: 1px solid rgba(184, 129, 45, 0.34);
+  border-left: 3px solid var(--green);
+  text-decoration: none;
+  color: var(--pine);
+  line-height: 1.4;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#visitOpening.opening-card:hover {
+  background: rgba(228, 191, 116, 0.24);
+  border-color: var(--green);
+}
+.opening-kicker {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #7a571d;
+}
+.opening-body {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: #2f3a34;
+}
+.opening-cta {
+  font-size: 11.2px;
+  font-weight: 700;
+  color: var(--green);
+  margin-top: 2px;
+}
 .sec-head {
   display: flex;
   align-items: center;
@@ -68,7 +277,7 @@
   gap: 4px;
   flex: none;
 }
-h2, #drawer label {
+h2, #drawer label:not(.switch-row) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -78,6 +287,22 @@ h2, #drawer label {
   font-weight: 800;
   color: var(--muted);
   margin: 0;
+}
+#drawer label.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4.5px 0;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pine);
+}
+#drawer label.switch-row.has-sub {
+  align-items: flex-start;
+  padding: 5px 0;
 }
 .sec-count {
   font-size: 10px;
@@ -924,8 +1149,8 @@ details a span, #geoLinks span { display: block; font-size: 11px; color: var(--m
     bottom: 8px;
     width: auto;
     max-width: none;
-    height: 43dvh;
-    max-height: 43dvh;
+    height: 40dvh;
+    max-height: 40dvh;
     z-index: 24;
   }
   #drawer .drawer-scroll { padding-bottom: 14px; }

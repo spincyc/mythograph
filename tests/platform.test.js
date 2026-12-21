@@ -967,19 +967,29 @@ test("unified reader chrome eliminates raw select dropdowns and enables multi-bo
 
   const headerBlock = html.slice(html.indexOf("<header"), html.indexOf("</header>") + 9);
   const mainBlock = html.slice(html.indexOf("<main"), html.indexOf("</main>") + 7);
+  const drawerBlock = mainBlock.slice(mainBlock.indexOf('id="drawer"'), mainBlock.indexOf("</aside>") + 8);
   const controlsBrBlock = mainBlock.slice(mainBlock.indexOf('class="controls-br"'));
 
   // Zero raw native <select> elements inside reader header or stage!
   assert.doesNotMatch(headerBlock, /<select\b/, "reader header must not contain raw <select> controls");
   assert.doesNotMatch(mainBlock, /<select\b/, "reader drawer/stage must not contain raw <select> controls");
 
-  // Unified top toolbar houses Regions, Display, Key, Search, Notes, and Export consistently.
-  assert.match(headerBlock, /id="regionsBtn"/, "custom Regions popover trigger lives in unified top toolbar");
-  assert.match(headerBlock, /id="regionsMenu"/, "custom searchable Regions popover exists in header");
-  assert.match(headerBlock, /id="regionFilter"/, "Regions popover supports live search filtering");
-  assert.match(headerBlock, /id="layersBtn"/, "Display popover trigger lives in unified top toolbar");
-  assert.match(headerBlock, /id="keyToggle"/, "Key popover trigger lives in unified top toolbar");
-  assert.match(headerBlock, /id="key"/, "Map key popover lives in unified top toolbar");
+  // Top workspace header houses the single primary Artifact Switcher and global page utilities.
+  assert.match(headerBlock, /id="mapSwitch"/, "single primary Artifact Switcher lives in top workspace bar");
+  assert.match(headerBlock, /id="mapTabs"/, "single primary Artifact Switcher tablist lives in top workspace bar");
+  assert.doesNotMatch(headerBlock, /id="companions"/, "duplicate cryptic #companions strip is removed from header");
+  assert.doesNotMatch(drawerBlock, /id="mapTabs"/, "duplicate sheet switcher is removed from inspector drawer");
+
+  // Unified Inspector consolidates Style, Regions, Display Layers, Dynamic View, and Key in one home.
+  assert.match(drawerBlock, /id="tabExplore"/, "unified Inspector exposes Explore tab");
+  assert.match(drawerBlock, /id="tabView"/, "unified Inspector exposes View tab");
+  assert.match(drawerBlock, /id="styles"/, "Plate style selector lives in unified Inspector View tab");
+  assert.match(drawerBlock, /id="regionsBtn"/, "custom searchable Regions control lives in unified Inspector");
+  assert.match(drawerBlock, /id="regionsMenu"/, "custom searchable Regions panel lives in unified Inspector");
+  assert.match(drawerBlock, /id="regionFilter"/, "Regions panel supports live search filtering");
+  assert.match(drawerBlock, /id="layersBtn"/, "Display layers control lives in unified Inspector");
+  assert.match(drawerBlock, /id="keyToggle"/, "Key disclosure trigger lives in unified Inspector");
+  assert.match(drawerBlock, /id="key"/, "Map key lives in unified Inspector");
   assert.doesNotMatch(controlsBrBlock, /id="keyToggle"/, "bottom-right controls hold pure camera navigation only");
 
   // Unified multi-book Volume Selector markup & merge order in reader.

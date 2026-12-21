@@ -30,39 +30,98 @@
   }
 
   function hasOpenPopover() {
-    return !$("regionsMenu").hidden || !$("layersMenu").hidden || !$("key").hidden;
+    return false;
   }
 
-  function closePopovers(returnFocus = false) {
-    const opener = !$("regionsMenu").hidden
-      ? $("regionsBtn")
-      : !$("layersMenu").hidden
-        ? $("layersBtn")
-        : !$("key").hidden
-          ? $("keyToggle")
-          : null;
-    $("regionsMenu").hidden = true;
-    $("layersMenu").hidden = true;
-    $("key").hidden = true;
-    $("regionsBtn").setAttribute("aria-expanded", "false");
-    $("layersBtn").setAttribute("aria-expanded", "false");
-    $("keyToggle").setAttribute("aria-expanded", "false");
-    if (returnFocus && opener) opener.focus();
+  function closePopovers() {}
+
+  function toggleDisclosure(btn, panel, forceState) {
+    if (!btn || !panel) return false;
+    const open = forceState !== undefined ? Boolean(forceState) : panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    return open;
   }
 
-  function updateMobilePopoverTop() {
-    if (window.innerWidth <= 720 && MR.dom.header && !MR.dom.header.hidden) {
-      const bottom = Math.round(MR.dom.header.getBoundingClientRect().bottom + 4);
-      document.documentElement.style.setProperty("--header-h", bottom + "px");
+  function setInspectorTab(tabId, { focus = false } = {}) {
+    const next = tabId === "view" ? "view" : "explore";
+    MR.inspectorTab = next;
+    const tExp = $("tabExplore");
+    const tView = $("tabView");
+    const pExp = $("paneExplore");
+    const pView = $("paneView");
+    if (tExp && tView && pExp && pView) {
+      const isView = next === "view";
+      tExp.setAttribute("aria-selected", String(!isView));
+      tExp.tabIndex = isView ? -1 : 0;
+      tView.setAttribute("aria-selected", String(isView));
+      tView.tabIndex = isView ? 0 : -1;
+      pExp.hidden = isView;
+      pView.hidden = !isView;
+      if (focus) (isView ? tView : tExp).focus({ preventScroll: true });
+    }
+    const scroller = MR.dom.drawer?.querySelector(".drawer-scroll");
+    if (scroller) scroller.scrollTop = 0;
+  }
+
+  function syncInspectorBadges() {
+    const expBadge = $("exploreTabBadge");
+    const viewBadge = $("viewTabBadge");
+    const viewDot = $("viewTabDot");
+    if (!MR.data) return;
+
+    if (expBadge) {
+      let text = "";
+      if (MR.isDynamicChart()) {
+        const g = MR.data.geography || {};
+        const n =
+          g.chart === "timeline"
+            ? (g.events || []).length
+            : g.chart === "genealogy"
+              ? (g.nodes || []).length
+              : (MR.lastGeom?.hits || []).length;
+        if (n > 0) text = String(n);
+      } else if (MR.routes.length > 0) {
+        text = String(MR.routes.length);
+      } else if (MR.cycles.length > 1) {
+        text = String(MR.cycles.filter((b) => b.unit !== "overview").length);
+      }
+      expBadge.textContent = text;
+      expBadge.hidden = !text;
+    }
+
+    const layersMod = Boolean($("layersBtn")?.classList.contains("is-active"));
+    const dynMod = Boolean(MR.isDynamicChart() && (MR.dynamicViewKey?.() || MR.dynamicView?.playhead != null));
+    if (viewDot) viewDot.hidden = !(layersMod || dynMod);
+    if (viewBadge) {
+      viewBadge.textContent = "";
+      viewBadge.hidden = true;
     }
   }
 
-  function togglePopover(btn, menu) {
-    const open = menu.hidden;
-    closePopovers(false);
-    if (open) updateMobilePopoverTop();
-    menu.hidden = !open;
-    btn.setAttribute("aria-expanded", String(open));
+  function sheetKindTag(w) {
+    const ck = MR.chartKeyFor(w);
+    const orbital = Boolean(w.geography?.orbits?.length || w.orbital);
+    return (
+      {
+        survey: "City",
+        stars: orbital ? "Orbits" : "Stars",
+        elevation: "Cutaway",
+        genealogy: "Tree",
+        timeline: "Timeline",
+        diagram: "Diagram",
+      }[ck] || "Map"
+    );
+  }
+
+  function showKindTag(label, kind) {
+    const low = fold(label);
+    const k = fold(kind);
+    if (!k) return false;
+    if (low.includes(k)) return false;
+    if (k === "tree" && (low.includes("genealogy") || low.includes("family") || low.includes("lineage"))) return false;
+    if (k === "cutaway" && (low.includes("elevation") || low.includes("section") || low.includes("tower"))) return false;
+    return true;
   }
 
   function setStyle(next) {
@@ -176,6 +235,7 @@
     MR.shrinkStageCanvases();
     MR.dynamicView = null;
     MR.dynamicControls = null;
+    MR.dynamicScrubOpen = false;
     MR.lastGeom = null;
     MR.lastGeomKey = "";
     if ($("dynamicBar")) $("dynamicBar").hidden = true;
@@ -324,7 +384,15 @@
     $("stage").classList.toggle("timeline", MR.data.geography.chart === "timeline");
     $("stage").classList.toggle("diagram", MR.data.geography.chart === "diagram");
     document.title = MR.data.name + " · " + MR.atlasData.title;
-    document.querySelector(".series").textContent = MR.data.title;
+    const seriesEl = document.querySelector(".series");
+    if (seriesEl) {
+      const nameLow = fold(MR.data.name);
+      const titleLow = fold(MR.data.title);
+      const alreadyNamed = Boolean(titleLow && (nameLow === titleLow || nameLow.startsWith(titleLow + " ")));
+      const showSeries = Boolean(MR.data.title && !alreadyNamed);
+      seriesEl.textContent = showSeries ? MR.data.title : "";
+      seriesEl.hidden = !showSeries;
+    }
     $("geoNote").textContent = MR.data.geography.note || "";
     $("geoNote").hidden = !MR.data.geography.note;
     $("geoLinks").innerHTML = (MR.data.geography.sources || []).map(link).join("");
@@ -344,12 +412,23 @@
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.id = id;
-      button.innerHTML = `<span class="swatch" style="background:${styleSwatch(MR.data.styles[id])}"></span>${esc(label)}`;
+      button.innerHTML = `<span class="swatch" style="background:${styleSwatch(MR.data.styles[id])}"></span><span>${esc(label)}</span>`;
       button.onclick = () => setStyle(id);
       $("styles").append(button);
     }
 
-    closePopovers(false);
+    // Inline disclosure defaults: Regions & Key start closed; Display Layers starts open on non-dynamic maps.
+    toggleDisclosure($("regionsBtn"), $("regionsMenu"), false);
+    toggleDisclosure($("layersBtn"), $("layersMenu"), !MR.isDynamicChart());
+    toggleDisclosure($("keyToggle"), $("key"), false);
+
+    // Choose the most helpful default Inspector tab for this artifact.
+    const defaultTab =
+      MR.isDynamicChart() && (window.innerWidth > 720 || MR.hasBoardBooks())
+        ? "view"
+        : "explore";
+    setInspectorTab(defaultTab);
+
     MR.activeRegion = "";
     MR.regionQuery = "";
     if ($("regionFilter")) $("regionFilter").value = "";
@@ -357,6 +436,7 @@
     syncRegionsButton();
     renderRegionsMenu();
     syncLevelsQuickPill();
+    syncInspectorBadges();
 
     // On desktop, silently idle pre-decode relief so switching to Relief is instant;
     // on mobile/touch, defer relief decoding until a relief style is actually chosen to save RAM.
@@ -435,7 +515,7 @@
           : world;
       MR.fit(MR.frame, true);
     }
-    if (close) closePopovers(false);
+    if (close) toggleDisclosure($("regionsBtn"), $("regionsMenu"), false);
   }
 
   function selectSeries(seriesName, preserveBookTitles = null) {
@@ -481,6 +561,7 @@
       const sel = btn.dataset.mapId === item.id;
       btn.setAttribute("aria-selected", String(sel));
       btn.tabIndex = sel ? 0 : -1;
+      if (sel) btn.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     }
 
     const seriesList = item.books.length ? [...new Set(item.books.map((b) => b.series))] : [];
@@ -564,13 +645,17 @@
       for (const w of MR.shelfItems) {
         const ck = MR.chartKeyFor(w);
         const sel = w.id === target.id;
+        const label = MR.shortMapLabel(w);
+        const kind = sheetKindTag(w);
+        const kindHtml = showKindTag(label, kind) ? `<span class="sheet-kind">${esc(kind)}</span>` : "";
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.mapId = w.id;
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", String(sel));
         btn.tabIndex = sel ? 0 : -1;
-        btn.innerHTML = `<span class="chart-dot ${esc(ck)}" aria-hidden="true"></span><span>${esc(MR.shortMapLabel(w))}</span>`;
+        btn.title = `${label} (${kind})`;
+        btn.innerHTML = `<span class="chart-dot ${esc(ck)}" aria-hidden="true"></span><span class="sheet-name">${esc(label)}</span>${kindHtml}`;
         btn.onclick = () => {
           if (MR.data?.id === w.id) return;
           selectCompanion(w);
@@ -903,6 +988,7 @@
     $("layersBtn")?.classList.toggle("is-active", customized);
 
     syncLevelsQuickPill();
+    syncInspectorBadges();
 
     const presetEl = $("displayPresets");
     if (presetEl) {
@@ -1026,11 +1112,13 @@
     $("back").onclick = library;
     if ($("shareLink")) $("shareLink").onclick = () => MR.copyShareLink($("shareLink"));
 
-    $("regionsBtn").onclick = (e) => {
-      e.stopPropagation();
-      const willOpen = $("regionsMenu").hidden;
-      togglePopover($("regionsBtn"), $("regionsMenu"));
-      if (willOpen) {
+    $("tabExplore").onclick = () => setInspectorTab("explore");
+    $("tabView").onclick = () => setInspectorTab("view");
+    wireTablistKeyboard($("inspectorTabs"));
+
+    $("regionsBtn").onclick = () => {
+      const opened = toggleDisclosure($("regionsBtn"), $("regionsMenu"));
+      if (opened) {
         MR.regionQuery = "";
         if ($("regionFilter")) $("regionFilter").value = "";
         renderRegionsMenu();
@@ -1057,17 +1145,8 @@
       setRegion(btn.dataset.region, { fitView: true, close: true });
     };
 
-    $("layersBtn").onclick = (e) => {
-      e.stopPropagation();
-      togglePopover($("layersBtn"), $("layersMenu"));
-    };
-    $("keyToggle").onclick = (e) => {
-      e.stopPropagation();
-      togglePopover($("keyToggle"), $("key"));
-    };
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".popover-anchor")) closePopovers(false);
-    });
+    $("layersBtn").onclick = () => toggleDisclosure($("layersBtn"), $("layersMenu"));
+    $("keyToggle").onclick = () => toggleDisclosure($("keyToggle"), $("key"));
 
     $("displayPresets").onclick = (e) => {
       const btn = e.target.closest("button[data-preset]");
@@ -1127,7 +1206,9 @@
 
   MR.hasOpenPopover = hasOpenPopover;
   MR.closePopovers = closePopovers;
-  MR.togglePopover = togglePopover;
+  MR.togglePopover = toggleDisclosure;
+  MR.setInspectorTab = setInspectorTab;
+  MR.syncInspectorBadges = syncInspectorBadges;
   MR.setStyle = setStyle;
   MR.library = library;
   MR.selectWorld = selectWorld;

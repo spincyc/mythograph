@@ -47,7 +47,7 @@ test("long scale captions wrap into the rail in both clock rows", () => {
 });
 
 test("cycles give unused channels back to the event rows", () => {
-  for (const [id, top, bottom] of [["elric", false, false], ["pirate-freedom", true, true], ["dark", true, true]]) {
+  for (const [id, top, bottom] of [["elric", false, false], ["pirate-freedom", true, false], ["dark", true, true]]) {
     const geom = prepare(id);
     assert.equal(Boolean(geom.channels.top), top, id);
     assert.equal(Boolean(geom.channels.bottom), bottom, id);

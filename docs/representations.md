@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,808 events and 1650 links each have a locator and at least one source. The 82 genealogies have 2918 cards and 703 named forms with context. Each card identifies a scene or passage and cites its evidence. The 269 analytical diagrams use 15 forms with 290 zoomable zones and 5622 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,790 events and 1652 links each have a locator and at least one source. The 82 genealogies have 2926 cards and 696 named forms with context. Each card identifies a scene or passage and cites its evidence. The 269 analytical diagrams use 15 forms with 290 zoomable zones and 5609 indexed stops.
 
 <!-- /guide -->
 
@@ -104,7 +104,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | The Count of Monte Cristo | [chronicle · 39](../data/monte-cristo-timeline/geography.json) | [29 / 8 / 11](../data/monte-cristo-genealogy/geography.json) | [faction-board · The 1815 Conspiracy & 1838 Reckoning](../data/monte-cristo-board/map.json) | — |
 | Dracula | [chronicle · 35](../data/dracula-timeline/geography.json) | — | [testimony · Shorthand, Phonograph Wax & Mina’s Composite Typescript](../data/dracula-testimony/map.json) | — |
 | The Name of the Rose | [clock · 42](../data/name-of-the-rose-timeline/geography.json) | — | [testimony · Poisoned Codex & Witness Access](../data/name-of-the-rose-testimony/map.json) | — |
-| Pirate Freedom | [cycle · 55](../data/pirate-freedom-timeline/geography.json) | [38 / 4 / 34](../data/pirate-freedom-genealogy/geography.json) | [board · Ships, Masks & Seams](../data/pirate-freedom-board/map.json) | **Möbius Timelike Curve & Bootstrap Paradox Diagram** · **Caribbean Vessel, Crew & Prize Chronology** |
+| Pirate Freedom | [cycle · 37](../data/pirate-freedom-timeline/geography.json) | [46 / 2 / 62](../data/pirate-freedom-genealogy/geography.json) | [board · Confession, Ships & Clues](../data/pirate-freedom-board/map.json) | **Möbius Timelike Curve & Bootstrap Paradox Diagram** · **Caribbean Vessel, Crew & Prize Chronology** |
 | Blood Meridian | [chronicle · 38](../data/blood-meridian-timeline/geography.json) | — | [flow · Glanton Attrition Flow](../data/blood-meridian-flow/map.json) | **Judge Holden's Philosophical Agon & Ledger of Erased Objects** |
 | The Border Trilogy | [warp · narrative · 48](../data/border-trilogy-timeline/geography.json) | — | [itinerary · Cross-Border Journeys & Convergent Dates](../data/border-trilogy-itinerary/map.json) | **Interpolated Parables & Border-Witness Discourse Index** · **Anachronic Publication vs. Chronological Convergence Braid** · **Surrogate Kinship & Vanishing Range Network** |
 | Suttree | [chronicle · 38](../data/suttree-timeline/geography.json) | — | [concordance · River, kin and the dead double · Scene index](../data/suttree-concordance/map.json) | **Knoxville Riverfront & McAnally Flats Social-Circle Web** · **Knoxville Civic-Ecological Cross-Section (Heights to Sewers)** |

@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,808 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,790 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1650 connections, including 275 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1652 connections, including 274 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -56,7 +56,7 @@ The reader’s **Links** view lets you inspect 1650 connections, including 275 j
 | [The Count of Monte Cristo](#monte-cristo) | chronicle | 3 parts | 39 | 8 |
 | [Dracula](#dracula) | chronicle | 3 parts | 35 | 11 |
 | [The Name of the Rose](#name-of-the-rose) | clock | 3 parts | 42 | 12 |
-| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 55 | 13 |
+| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 37 | 15 |
 | [Blood Meridian](#blood-meridian) | chronicle | 1 book | 38 | 5 |
 | [The Border Trilogy](#border-trilogy) | warp · narrative | 3 books | 48 | 5 |
 | [Suttree](#suttree) | chronicle | 1 book | 38 | 3 |

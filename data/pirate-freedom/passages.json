@@ -1,129 +1,1049 @@
 [
   {
-    "from": "New Jersey",
+    "from": "Northern Approach (NJ & Parishes)",
     "to": "Havana",
-    "directed": true,
-    "break": "Modern move from New Jersey enters the larger Caribbean panel at Havana."
+    "mode": "sea",
+    "via": [
+      [
+        686,
+        105
+      ],
+      [
+        648,
+        175
+      ]
+    ]
   },
-  { "from": "Havana", "to": "Our Lady of Bethlehem", "directed": true, "via": [[421.9,334.3]], "mode": "land" },
-  { "from": "Our Lady of Bethlehem", "to": "Havana", "directed": true, "via": [[421.5,333.4]], "mode": "portal" },
-  { "from": "Havana", "to": "Veracruz", "via": [[351.2,338.4], [243.4,352.4], [166,387.6]], "mode": "sea" },
+  {
+    "from": "Northern Approach (NJ & Parishes)",
+    "to": "Miami",
+    "mode": "sea",
+    "via": [
+      [
+        692,
+        82
+      ]
+    ]
+  },
+  {
+    "from": "Havana",
+    "to": "Our Lady of Bethlehem",
+    "mode": "land",
+    "via": [
+      [
+        586,
+        240
+      ]
+    ]
+  },
   {
     "from": "Havana",
     "to": "Veracruz",
     "directed": true,
-    "names": ["Brother Ignacio"],
-    "break": "After losing sight of young Chris in colonial Havana, Brother Ignacio takes work and sails to Veracruz; his intervening itinerary stays off-stage."
+    "names": [
+      "Brother Ignacio"
+    ],
+    "break": "How Brother Ignacio crosses from colonial Havana to Veracruz goes unnarrated; no intervening itinerary appears."
+  },
+  {
+    "from": "Havana",
+    "to": "Veracruz",
+    "mode": "sea",
+    "via": [
+      [
+        462,
+        276
+      ],
+      [
+        286,
+        310
+      ],
+      [
+        166,
+        355
+      ]
+    ]
   },
   {
     "from": "Veracruz",
-    "to": "Coruña",
-    "directed": true,
-    "break": "Eastbound convoy with Santa Lucía continues across the Atlantic in the right panel."
+    "to": "Atlantic Passage (to Coruña)",
+    "mode": "sea",
+    "via": [
+      [
+        260,
+        290
+      ],
+      [
+        492,
+        240
+      ],
+      [
+        662,
+        186
+      ],
+      [
+        960,
+        200
+      ],
+      [
+        1200,
+        232
+      ]
+    ]
   },
-  { "from": "Coruña", "to": "Mid-Atlantic Capture", "via": [[1280.2,205.2], [1226.7,236.7]], "mode": "sea" },
   {
-    "from": "Mid-Atlantic Capture",
+    "from": "Atlantic Passage (to Coruña)",
+    "to": "Caribbean Sea Lanes (Capture)",
+    "mode": "sea",
+    "via": [
+      [
+        1160,
+        230
+      ],
+      [
+        835,
+        224
+      ],
+      [
+        610,
+        212
+      ],
+      [
+        500,
+        250
+      ]
+    ]
+  },
+  {
+    "from": "Veracruz",
+    "to": "Caribbean Sea Lanes (Capture)",
+    "mode": "sea",
+    "via": [
+      [
+        220,
+        326
+      ],
+      [
+        358,
+        296
+      ]
+    ]
+  },
+  {
+    "from": "Caribbean Sea Lanes (Capture)",
     "to": "Port Royal",
-    "directed": true,
-    "break": "Capt. Burt brings captured Santa Charita (Weald) and prize New Ark into Port Royal in the left panel."
+    "mode": "sea",
+    "via": [
+      [
+        516,
+        356
+      ],
+      [
+        662,
+        422
+      ]
+    ]
   },
   {
-    "from": "Veracruz",
-    "to": "Mid-Atlantic Capture",
-    "directed": true,
-    "break": "Capt. Burt sails Macérer out of the Gulf into the Atlantic capture lane in the right panel."
-  },
-  { "from": "Port Royal", "to": "Hispaniola Buccaneer Coast", "via": [[570.2,428.7], [594.1,406.1]], "mode": "sea" },
-  { "from": "Hispaniola Buccaneer Coast", "to": "Parlay Clearing", "via": [[641.2,401.4]], "mode": "land" },
-  { "from": "Parlay Clearing", "to": "Valentin’s Cave", "via": [[644.5,406.1]], "mode": "land" },
-  { "from": "Hispaniola Buccaneer Coast", "to": "Valentin’s Cave", "via": [[633.2,404.9]], "mode": "land" },
-  { "from": "Valentin’s Cave", "to": "Santo Domingo", "via": [[658.5,418.5]], "mode": "sea" },
-  { "from": "Parlay Clearing", "to": "Santo Domingo", "via": [[666.6,414.8]], "mode": "land" },
-  { "from": "Santo Domingo", "to": "Tortuga", "via": [[697.2,409.7], [663.3,392]], "mode": "sea" },
-  { "from": "Hispaniola Buccaneer Coast", "to": "Tortuga", "via": [[620.5,397.4]], "mode": "sea" },
-  { "from": "Tortuga", "to": "Virgin Gorda", "via": [[671.5,391.6], [740.2,404.6]], "mode": "sea" },
-  { "from": "Virgin Gorda", "to": "Vanderhorst’s Plantation", "via": [[785.2,419.3]], "mode": "land" },
-  { "from": "Vanderhorst’s Plantation", "to": "Spanish Town (Virgin Gorda)", "via": [[785,419.8]], "mode": "land" },
-  { "from": "Spanish Town (Virgin Gorda)", "to": "Virgin Gorda", "via": [[784.4,419.6]], "mode": "land" },
-  { "from": "Port Royal", "to": "Vanderhorst’s Plantation", "via": [[619,457.4], [737,446.4]], "mode": "sea" },
-  { "from": "Virgin Gorda", "to": "Rosa Capture Grounds", "via": [[745.2,445.8]], "mode": "sea" },
-  { "from": "Rosa Capture Grounds", "to": "Santa Lucía Grounds", "via": [[663.8,479.2]], "mode": "sea" },
-  { "from": "Santa Lucía Grounds", "to": "Guzman Galley Grounds", "via": [[585.3,506.6]], "mode": "sea" },
-  { "from": "Guzman Galley Grounds", "to": "Big Cayemite", "via": [[563.3,472.5], [578.9,441.5]], "mode": "sea" },
-  { "from": "Big Cayemite", "to": "Western Cuba", "via": [[503.5,391.1], [411.7,356.6]], "mode": "sea" },
-  { "from": "Western Cuba", "to": "Île à Vache", "via": [[438.1,396], [532.9,421]], "mode": "sea" },
-  { "from": "Île à Vache", "to": "Tortuga", "via": [[570.2,428.7], [581.7,402.2]], "mode": "sea" },
-  { "from": "Guzman Galley Grounds", "to": "Tortuga", "via": [[563.1,468.1], [582,410.9]], "mode": "sea" },
-  { "from": "Guzman Galley Grounds", "to": "Gulf of Saint Blaise", "via": [[515.1,578.2]], "mode": "sea" },
-  { "from": "Tortuga", "to": "Long Bay", "via": [[569.8,415.6], [541.5,438.2]], "mode": "sea" },
-  { "from": "Long Bay", "to": "Gulf of Saint Blaise", "via": [[501.5,526.1]], "mode": "sea" },
-  { "from": "Tortuga", "to": "Gulf of Saint Blaise", "via": [[557.7,498.8], [519.4,578.1]], "mode": "sea" },
-  { "from": "Gulf of Saint Blaise", "to": "Portobello", "via": [[480.6,627.6]], "mode": "land" },
-  { "from": "Portobello", "to": "Santa Maria", "via": [[487,639.8], [495.8,649.6]], "mode": "land" },
-  { "from": "Santa Maria", "to": "Curaçao", "via": [[517.9,613.1], [602.3,567]], "mode": "sea" },
-  { "from": "Curaçao", "to": "Maracaibo", "via": [[670.6,566.1], [650.1,584.6]], "mode": "sea" },
-  { "from": "Santa Maria", "to": "Maracaibo", "via": [[545.8,608.1], [608.7,566.8], [645.6,580.4]], "mode": "sea" },
-  { "from": "Maracaibo", "to": "Port Royal", "via": [[633.1,539.5], [572,485.3]], "mode": "sea" },
-  { "from": "Port Royal", "to": "Pearl Islands", "via": [[467.6,500.4], [417.1,539.7]], "mode": "sea" },
-  {
-    "from": "Pearl Islands",
-    "to": "Strait of Magellan",
-    "directed": true,
-    "break": "Seven-ship fleet sails south round South America in the right panel."
-  },
-  {
-    "from": "Strait of Magellan",
-    "to": "Saddle Islands",
-    "via": [[983.5,758.6], [978.2,657.9], [954.2,544.8]],
-    "mode": "sea"
-  },
-  { "from": "Saddle Islands", "to": "Off Callao", "via": [[948.8,489.4]], "mode": "sea" },
-  { "from": "Off Callao", "to": "Pacific Battle", "via": [[963.8,475.6]], "mode": "sea" },
-  { "from": "Pacific Battle", "to": "Rio Hato (Pacific)", "via": [[969.1,407.7]], "mode": "sea" },
-  {
-    "from": "Rio Hato (Pacific)",
-    "to": "Rio Hato",
-    "directed": true,
-    "break": "Overland flight from Rio Hato continues at larger scale in the left panel."
-  },
-  { "from": "Rio Hato", "to": "Puntarenas", "via": [[403.6,646.6]], "mode": "land" },
-  { "from": "Puntarenas", "to": "Managua", "via": [[346.2,593.3]], "mode": "land" },
-  { "from": "Managua", "to": "Mexico City", "via": [[281.9,528.4], [195.7,480.9], [121,441.3]], "mode": "land" },
-  { "from": "Mexico City", "to": "Veracruz", "via": [[101.1,402.6]], "mode": "land" },
-  { "from": "Veracruz", "to": "Hurricane Wreck", "via": [[176.7,379.5]], "mode": "sea", "directed": true },
-  { "from": "Hurricane Wreck", "to": "Veracruz", "directed": true, "via": [[171.7,394.5]], "mode": "portal" },
-  {
-    "from": "Veracruz",
-    "to": "Saint Teresa’s",
-    "directed": true,
-    "break": "After Mexican rescue into the 21st century, Chris crosses north to U.S. seminary and Saint Teresa’s in the right panel."
-  },
-  { "from": "Saint Teresa’s", "to": "Holy Family", "via": [[995.8,190.4]], "mode": "land" },
-  { "from": "Holy Family", "to": "Miami (Flight)", "via": [[978.7,235.4]], "mode": "air" },
-  {
-    "from": "Miami (Flight)",
-    "to": "Miami",
-    "directed": true,
-    "break": "Final flight to Miami enters the Caribbean panel before the Havana connection."
-  },
-  {
-    "from": "Coruña",
-    "to": "Santo Domingo",
-    "directed": true,
-    "break": "Disguised as a sailor boy, Sabina crosses the Atlantic aboard Spanish warship Magdelena."
-  },
-  {
-    "from": "Coruña",
-    "to": "Guzman Galley Grounds",
-    "directed": true,
-    "break": "Castillo Blanco crosses the Atlantic from Coruña into the Caribbean panel."
+    "from": "Port Royal",
+    "to": "Tortuga",
+    "mode": "sea",
+    "via": [
+      [
+        854,
+        412
+      ],
+      [
+        902,
+        368
+      ]
+    ]
   },
   {
     "from": "Tortuga",
-    "to": "Rio Hato",
+    "to": "Hispaniola Buccaneer Coast",
+    "mode": "sea",
+    "via": [
+      [
+        938,
+        367
+      ]
+    ]
+  },
+  {
+    "from": "Hispaniola Buccaneer Coast",
+    "to": "Valentin’s Cave",
+    "mode": "land",
+    "via": [
+      [
+        941,
+        380
+      ]
+    ]
+  },
+  {
+    "from": "Hispaniola Buccaneer Coast",
+    "to": "Parlay Clearing",
+    "mode": "land",
+    "via": [
+      [
+        958,
+        385
+      ]
+    ]
+  },
+  {
+    "from": "Parlay Clearing",
+    "to": "San Domingo",
+    "mode": "sea",
+    "via": [
+      [
+        1036,
+        398
+      ],
+      [
+        1062,
+        412
+      ]
+    ]
+  },
+  {
+    "from": "Atlantic Passage (to Coruña)",
+    "to": "San Domingo",
+    "mode": "sea",
+    "via": [
+      [
+        1264,
+        322
+      ],
+      [
+        1142,
+        386
+      ]
+    ]
+  },
+  {
+    "from": "San Domingo",
+    "to": "Fat Virgin Island",
+    "mode": "sea",
+    "via": [
+      [
+        1145,
+        434
+      ],
+      [
+        1214,
+        428
+      ]
+    ]
+  },
+  {
+    "from": "Vanderhorst’s Plantation",
+    "to": "Spanish Town (Virgin Gorda)",
+    "mode": "land",
+    "via": [
+      [
+        1262,
+        435
+      ]
+    ]
+  },
+  {
+    "from": "Spanish Town (Virgin Gorda)",
+    "to": "Fat Virgin Island",
+    "mode": "sea",
+    "via": [
+      [
+        1254,
+        429
+      ]
+    ]
+  },
+  {
+    "from": "Port Royal",
+    "to": "Vanderhorst’s Plantation",
     "directed": true,
-    "names": ["Lesage"],
-    "break": "Lesage misses Portobello and turns up unannounced aboard Bretagne at Rio Hato; his intervening passage goes unseen."
+    "names": [
+      "Azuka"
+    ],
+    "break": "Chris explicitly wonders how Azuka passed from Lesage on Windward to Vanderhorst’s Virgin Gorda kitchen; the novel never explains it."
+  },
+  {
+    "from": "Fat Virgin Island",
+    "to": "Rosa Capture Grounds",
+    "mode": "sea",
+    "via": [
+      [
+        1180,
+        466
+      ],
+      [
+        1100,
+        480
+      ]
+    ]
+  },
+  {
+    "from": "Rosa Capture Grounds",
+    "to": "Castillo Blanco Grounds",
+    "mode": "sea",
+    "via": [
+      [
+        944,
+        514
+      ]
+    ]
+  },
+  {
+    "from": "Atlantic Passage (to Coruña)",
+    "to": "Castillo Blanco Grounds",
+    "mode": "sea",
+    "via": [
+      [
+        1220,
+        395
+      ],
+      [
+        1050,
+        488
+      ],
+      [
+        938,
+        526
+      ]
+    ]
+  },
+  {
+    "from": "Castillo Blanco Grounds",
+    "to": "Port Royal",
+    "mode": "sea",
+    "via": [
+      [
+        818,
+        496
+      ]
+    ]
+  },
+  {
+    "from": "Port Royal",
+    "to": "Big Cayemite",
+    "mode": "sea",
+    "via": [
+      [
+        856,
+        432
+      ],
+      [
+        890,
+        420
+      ]
+    ]
+  },
+  {
+    "from": "Big Cayemite",
+    "to": "Tortuga",
+    "mode": "sea",
+    "via": [
+      [
+        922,
+        392
+      ],
+      [
+        932,
+        370
+      ]
+    ]
+  },
+  {
+    "from": "Tortuga",
+    "to": "Valentin’s Cave",
+    "mode": "land",
+    "via": [
+      [
+        948,
+        372
+      ]
+    ]
+  },
+  {
+    "from": "Valentin’s Cave",
+    "to": "Cow Island",
+    "mode": "sea",
+    "via": [
+      [
+        905,
+        392
+      ],
+      [
+        888,
+        424
+      ],
+      [
+        904,
+        436
+      ]
+    ]
+  },
+  {
+    "from": "Tortuga",
+    "to": "Cow Island",
+    "mode": "sea",
+    "via": [
+      [
+        900,
+        384
+      ],
+      [
+        888,
+        424
+      ],
+      [
+        906,
+        436
+      ]
+    ]
+  },
+  {
+    "from": "Castillo Blanco Grounds",
+    "to": "Cow Island",
+    "mode": "sea",
+    "via": [
+      [
+        882,
+        490
+      ]
+    ]
+  },
+  {
+    "from": "Port Royal",
+    "to": "Cow Island",
+    "mode": "sea",
+    "via": [
+      [
+        860,
+        450
+      ]
+    ]
+  },
+  {
+    "from": "Cow Island",
+    "to": "Long Bay",
+    "mode": "sea",
+    "via": [
+      [
+        868,
+        444
+      ]
+    ]
+  },
+  {
+    "from": "Long Bay",
+    "to": "Pearl Islands",
+    "mode": "sea",
+    "via": [
+      [
+        732,
+        516
+      ],
+      [
+        642,
+        594
+      ]
+    ]
+  },
+  {
+    "from": "Port Royal",
+    "to": "Pearl Islands",
+    "mode": "sea",
+    "via": [
+      [
+        724,
+        520
+      ],
+      [
+        636,
+        596
+      ]
+    ]
+  },
+  {
+    "from": "Pearl Islands",
+    "to": "Gulf of Saint Blaise",
+    "mode": "sea",
+    "via": [
+      [
+        614,
+        712
+      ],
+      [
+        680,
+        746
+      ]
+    ]
+  },
+  {
+    "from": "Gulf of Saint Blaise",
+    "to": "Portobelo",
+    "mode": "land",
+    "via": [
+      [
+        708,
+        782
+      ]
+    ]
+  },
+  {
+    "from": "Portobelo",
+    "to": "Santa Maria",
+    "mode": "land",
+    "via": [
+      [
+        718,
+        796
+      ],
+      [
+        744,
+        816
+      ]
+    ]
+  },
+  {
+    "from": "Santa Maria",
+    "to": "Long Bay",
+    "mode": "sea",
+    "via": [
+      [
+        746,
+        756
+      ],
+      [
+        776,
+        608
+      ],
+      [
+        806,
+        494
+      ]
+    ]
+  },
+  {
+    "from": "Long Bay",
+    "to": "Curaçao",
+    "mode": "sea",
+    "via": [
+      [
+        922,
+        512
+      ],
+      [
+        1020,
+        600
+      ]
+    ]
+  },
+  {
+    "from": "Curaçao",
+    "to": "Pigeon Island Fort",
+    "mode": "sea",
+    "via": [
+      [
+        1046,
+        682
+      ],
+      [
+        1006,
+        696
+      ]
+    ]
+  },
+  {
+    "from": "Pigeon Island Fort",
+    "to": "Maracaibo",
+    "mode": "sea",
+    "via": [
+      [
+        991,
+        727
+      ]
+    ]
+  },
+  {
+    "from": "Maracaibo",
+    "to": "Gibraltar",
+    "mode": "sea",
+    "via": [
+      [
+        998,
+        764
+      ]
+    ]
+  },
+  {
+    "from": "Gibraltar",
+    "to": "Port Royal",
+    "mode": "sea",
+    "via": [
+      [
+        994,
+        716
+      ],
+      [
+        966,
+        646
+      ],
+      [
+        892,
+        540
+      ]
+    ]
+  },
+  {
+    "from": "Maracaibo",
+    "to": "Port Royal",
+    "mode": "sea",
+    "via": [
+      [
+        990,
+        704
+      ],
+      [
+        954,
+        632
+      ],
+      [
+        882,
+        530
+      ]
+    ]
+  },
+  {
+    "from": "Pearl Islands",
+    "to": "South Atlantic Exit (Magellan)",
+    "mode": "sea",
+    "via": [
+      [
+        710,
+        650
+      ],
+      [
+        920,
+        622
+      ],
+      [
+        1140,
+        648
+      ],
+      [
+        1280,
+        688
+      ]
+    ]
+  },
+  {
+    "from": "South Atlantic Exit (Magellan)",
+    "to": "Pacific Approach (Saddle Islands & Callao)",
+    "directed": true,
+    "break": "Seven ships round the Strait of Magellan off-map, spend two weeks curing scurvy on the Saddle Islands, and fight three treasure ships off Callao."
+  },
+  {
+    "from": "Pacific Approach (Saddle Islands & Callao)",
+    "to": "Río Hato",
+    "mode": "sea",
+    "via": [
+      [
+        706,
+        876
+      ]
+    ]
+  },
+  {
+    "from": "Tortuga",
+    "to": "Río Hato",
+    "directed": true,
+    "names": [
+      "Captain Lesage"
+    ],
+    "break": "Lesage claims he missed Portobello after an unshipped rudder yet arrives on the Pacific coast at Río Hato with four ships; his intervening route is an intentional narrative hole."
+  },
+  {
+    "from": "Río Hato",
+    "to": "Puntarenas",
+    "mode": "land",
+    "via": [
+      [
+        622,
+        822
+      ],
+      [
+        558,
+        796
+      ]
+    ]
+  },
+  {
+    "from": "Puntarenas",
+    "to": "Managua",
+    "mode": "land",
+    "via": [
+      [
+        476,
+        720
+      ]
+    ]
+  },
+  {
+    "from": "Managua",
+    "to": "Veracruz",
+    "mode": "land",
+    "via": [
+      [
+        398,
+        636
+      ],
+      [
+        304,
+        578
+      ],
+      [
+        190,
+        502
+      ],
+      [
+        116,
+        444
+      ]
+    ]
+  },
+  {
+    "from": "Veracruz",
+    "to": "Bay of Campeche (Shipwreck)",
+    "mode": "sea",
+    "via": [
+      [
+        134,
+        372
+      ]
+    ]
+  },
+  {
+    "from": "Veracruz",
+    "to": "Northern Approach (NJ & Parishes)",
+    "directed": true,
+    "names": [
+      "Chris"
+    ],
+    "break": "Rescued by Mexican fishermen with a weather radio, Chris works Mexican boats, crosses into the United States, enters seminary, and serves Saint Teresa’s and Holy Family parishes."
+  },
+  {
+    "from": "Port Royal",
+    "to": "Hispaniola Buccaneer Coast",
+    "mode": "sea",
+    "via": [
+      [
+        868,
+        408
+      ],
+      [
+        908,
+        384
+      ]
+    ]
+  },
+  {
+    "from": "Valentin’s Cave",
+    "to": "Parlay Clearing",
+    "mode": "land",
+    "via": [
+      [
+        970,
+        391
+      ]
+    ]
+  },
+  {
+    "from": "Spanish Town (Virgin Gorda)",
+    "to": "Rosa Capture Grounds",
+    "mode": "sea",
+    "via": [
+      [
+        1178,
+        472
+      ],
+      [
+        1096,
+        482
+      ]
+    ]
+  },
+  {
+    "from": "Big Cayemite",
+    "to": "Cow Island",
+    "mode": "sea",
+    "via": [
+      [
+        894,
+        424
+      ],
+      [
+        904,
+        434
+      ]
+    ]
+  },
+  {
+    "from": "Cow Island",
+    "to": "Pearl Islands",
+    "mode": "sea",
+    "via": [
+      [
+        800,
+        534
+      ],
+      [
+        678,
+        608
+      ]
+    ]
+  },
+  {
+    "from": "Pearl Islands",
+    "to": "Portobelo",
+    "mode": "sea",
+    "via": [
+      [
+        610,
+        722
+      ],
+      [
+        662,
+        756
+      ]
+    ]
+  },
+  {
+    "from": "Long Bay",
+    "to": "Maracaibo",
+    "mode": "sea",
+    "via": [
+      [
+        912,
+        540
+      ],
+      [
+        968,
+        646
+      ]
+    ]
+  },
+  {
+    "from": "Hispaniola Buccaneer Coast",
+    "to": "Rosa Capture Grounds",
+    "mode": "sea",
+    "via": [
+      [
+        1020,
+        400
+      ],
+      [
+        1072,
+        444
+      ]
+    ]
+  },
+  {
+    "from": "Rosa Capture Grounds",
+    "to": "Long Bay",
+    "mode": "sea",
+    "via": [
+      [
+        926,
+        466
+      ],
+      [
+        858,
+        446
+      ]
+    ]
+  },
+  {
+    "from": "Curaçao",
+    "to": "Maracaibo",
+    "mode": "sea",
+    "via": [
+      [
+        1040,
+        686
+      ],
+      [
+        998,
+        706
+      ]
+    ]
+  },
+  {
+    "from": "Portobelo",
+    "to": "Maracaibo",
+    "mode": "sea",
+    "via": [
+      [
+        786,
+        726
+      ],
+      [
+        898,
+        678
+      ],
+      [
+        978,
+        696
+      ]
+    ]
+  },
+  {
+    "from": "Long Bay",
+    "to": "Portobelo",
+    "mode": "sea",
+    "via": [
+      [
+        772,
+        566
+      ],
+      [
+        730,
+        686
+      ]
+    ]
+  },
+  {
+    "from": "Castillo Blanco Grounds",
+    "to": "Portobelo",
+    "mode": "sea",
+    "via": [
+      [
+        790,
+        648
+      ],
+      [
+        736,
+        724
+      ]
+    ]
+  },
+  {
+    "from": "Castillo Blanco Grounds",
+    "to": "Big Cayemite",
+    "mode": "sea",
+    "via": [
+      [
+        878,
+        482
+      ]
+    ]
+  },
+  {
+    "from": "Cow Island",
+    "to": "Portobelo",
+    "mode": "sea",
+    "via": [
+      [
+        834,
+        578
+      ],
+      [
+        758,
+        692
+      ]
+    ]
+  },
+  {
+    "from": "Cow Island",
+    "to": "Santa Maria",
+    "mode": "sea",
+    "via": [
+      [
+        852,
+        594
+      ],
+      [
+        790,
+        720
+      ]
+    ]
+  },
+  {
+    "from": "Cow Island",
+    "to": "Maracaibo",
+    "mode": "sea",
+    "via": [
+      [
+        948,
+        562
+      ],
+      [
+        978,
+        660
+      ]
+    ]
+  },
+  {
+    "from": "Pigeon Island Fort",
+    "to": "Gibraltar",
+    "mode": "sea",
+    "via": [
+      [
+        998,
+        755
+      ]
+    ]
+  },
+  {
+    "from": "Santa Maria",
+    "to": "Curaçao",
+    "mode": "sea",
+    "via": [
+      [
+        834,
+        710
+      ],
+      [
+        964,
+        650
+      ]
+    ]
+  },
+  {
+    "from": "Gulf of Saint Blaise",
+    "to": "Santa Maria",
+    "mode": "land",
+    "via": [
+      [
+        744,
+        806
+      ]
+    ]
+  },
+  {
+    "from": "Maracaibo",
+    "to": "Pacific Approach (Saddle Islands & Callao)",
+    "directed": true,
+    "break": "After refitting at Port Royal and mustering at Nicaragua’s Pearls, the seven-ship squadron rounds the Strait of Magellan off-map to reach the Saddle Islands and Callao."
+  },
+  {
+    "from": "Port Royal",
+    "to": "Pacific Approach (Saddle Islands & Callao)",
+    "directed": true,
+    "break": "Sailing via Nicaragua’s Pearls and the Strait of Magellan off-map, Sabina reaches the Saddle Islands and Callao."
+  },
+  {
+    "from": "Maracaibo",
+    "to": "Río Hato",
+    "directed": true,
+    "break": "After Port Royal, Nicaragua’s Pearls, Magellan, and the Callao fight, Magdelena reaches Río Hato where Lesage’s planted men seize her."
+  },
+  {
+    "from": "Santa Maria",
+    "to": "Río Hato",
+    "directed": true,
+    "break": "Continuing through Maracaibo, Port Royal, Magellan, and Callao aboard Sabina, Mahu and Big Ned reach Río Hato before Lesage’s midnight ambush."
   }
 ]

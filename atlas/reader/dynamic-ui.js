@@ -394,6 +394,25 @@
     return null;
   }
 
+  function hasDynamicScrubber() {
+    if (!MR.isDynamicChart() || !MR.dynamicControls) return false;
+    const ch = MR.data?.geography?.chart;
+    if (ch === "timeline") return true;
+    if (ch === "genealogy") return (MR.dynamicControls.eras?.length || 0) >= 2;
+    if (ch === "diagram") return Boolean(MR.dynamicControls.scrubber);
+    return false;
+  }
+
+  function isDynamicScrubberActive() {
+    if (!hasDynamicScrubber() || !MR.dynamicView) return false;
+    const ch = MR.data?.geography?.chart;
+    const dv = MR.dynamicView;
+    if (MR.dynamicScrubOpen || MR.dynamicPlay?.playing || dv.playhead != null) return true;
+    if (ch === "genealogy" && dv.mode === "era") return true;
+    if (ch === "diagram" && dv.step != null) return true;
+    return false;
+  }
+
   function hasActiveDynamicOverlay() {
     if (!MR.isDynamicChart() || !MR.dynamicView) return false;
     return MR.dynamicView.playhead != null || Boolean(MR.dynamicPlay?.playing);
@@ -599,9 +618,11 @@
 
   function syncResetVisibility() {
     const btn = $("dynReset");
-    if (!btn) return;
-    const dirty = Boolean(MR.dynamicViewKey?.() || MR.dynamicView?.playhead != null);
-    btn.hidden = !dirty;
+    if (btn) {
+      const dirty = Boolean(MR.dynamicViewKey?.() || MR.dynamicView?.playhead != null);
+      btn.hidden = !dirty;
+    }
+    MR.syncInspectorBadges?.();
   }
 
   function isPresetActive(preset, ch, dv) {
@@ -673,9 +694,11 @@
 
     // Keep authored presets alongside tours, without the automatic suggestions.
     if (ctrl.presets?.length && (!MR.hasFamilyTours() || MR.data.geography.dynamic?.presets)) {
-      parts.push(`<div class="dyn-group">
-        <div class="dyn-group-head"><h3>Curated Views</h3></div>
-        <div class="dyn-presets">${ctrl.presets
+      parts.push(`<details class="dyn-group dyn-presets-box" open>
+        <summary class="dyn-group-head">
+          <h3>Curated Views <span class="sec-count">${ctrl.presets.length}</span></h3>
+        </summary>
+        <div class="dyn-presets${ctrl.presets.length > 4 ? " scrollable" : ""}">${ctrl.presets
           .map((p, idx) => {
             const active = isPresetActive(p, ch, dv);
             return `<button type="button" class="dyn-preset-btn" data-dyn-preset="${idx}" aria-pressed="${active}">
@@ -683,7 +706,7 @@
             </button>`;
           })
           .join("")}</div>
-      </div>`);
+      </details>`);
     }
 
     // 2. Chart-native controls
@@ -894,7 +917,7 @@
       }
 
       if (!parts.length && !MR.hasBoardBooks()) {
-        parts.push(`<div class="dyn-hint">Use the bottom stage bar to switch modes or click any plate element to inspect.</div>`);
+        parts.push(`<div class="dyn-hint">Click any plate element to inspect canonical notes, or open the Explore tab to filter the index.</div>`);
       }
     }
 
@@ -904,9 +927,11 @@
 
   function renderDynamicBar() {
     const bar = $("dynamicBar");
-    if (!bar) return;
+    const modeSec = $("dynModeSec");
+    if (!bar && !modeSec) return;
     if (!MR.isDynamicChart() || !MR.dynamicView || !MR.dynamicControls) {
-      bar.hidden = true;
+      if (bar) bar.hidden = true;
+      if (modeSec) modeSec.hidden = true;
       return;
     }
     // Mutually exclusive with geographic #dock
@@ -917,7 +942,11 @@
     const dv = MR.dynamicView;
     const ctrl = MR.dynamicControls;
 
-    // 1. Left: #dynModes
+    // 1. Unified View tab: #dynModes (Projections / Modes)
+    const modeHeading = $("dynModeHeading");
+    if (modeHeading) {
+      modeHeading.textContent = ch === "timeline" ? "Projection" : "View mode";
+    }
     const modesEl = $("dynModes");
     let modeButtons = [];
     if (ch === "timeline") {
@@ -949,19 +978,56 @@
     }
     if (modesEl) {
       modesEl.hidden = modeButtons.length <= 1;
+      modesEl.classList.toggle("cols-2", modeButtons.length === 4);
       modesEl.innerHTML = modeButtons
         .map((b) => `<button type="button" ${b.attr} aria-pressed="${b.active}">${esc(b.label)}</button>`)
         .join("");
     }
 
-    // 2. Center: #dynScrubWrap
+    // 2. Unified View tab: #dynScope (only non-duplicated scope options)
+    const scopeEl = $("dynScope");
+    let scopeHtml = "";
+    if (ch === "timeline") {
+      const fit = dv.fitAxes !== false;
+      scopeHtml =
+        `<span class="dyn-scope-lbl">Axes</span>` +
+        `<div class="dyn-scope-btns">` +
+        `<button type="button" data-dyn-fit="1" aria-pressed="${fit}" title="Fit axes to active selection">Fit selection</button>` +
+        `<button type="button" data-dyn-fit="0" aria-pressed="${!fit}" title="Show full timeline span">Full span</button>` +
+        `</div>`;
+    }
+    if (scopeEl) {
+      scopeEl.innerHTML = scopeHtml;
+      scopeEl.hidden = !scopeHtml;
+    }
+
+    // 3. Unified View tab: Scrubber launcher + Contextual bottom #dynamicBar
+    const canScrub = hasDynamicScrubber();
+    const scrubActive = isDynamicScrubberActive();
+    const hasEraModeBtn = ch === "genealogy" && modeButtons.some((b) => b.attr.includes('data-dyn-gmode="era"'));
+    const scrubBtn = $("dynScrubToggle");
+    if (scrubBtn) {
+      scrubBtn.hidden = !canScrub || hasEraModeBtn;
+      if (canScrub && !hasEraModeBtn) {
+        const lbl =
+          ch === "timeline"
+            ? `${ctrl.playheadLabel || "Timeline"} scrubber`
+            : ch === "genealogy"
+              ? `Era scrubber (${ctrl.eras.length} eras)`
+              : `${ctrl.scrubber?.label || "Stage"} scrubber`;
+        if ($("dynScrubToggleLabel")) $("dynScrubToggleLabel").textContent = lbl;
+        if ($("dynScrubToggleState")) $("dynScrubToggleState").textContent = scrubActive ? "Active" : "Open";
+        scrubBtn.setAttribute("aria-pressed", String(scrubActive));
+      }
+    }
+
+    if (modeSec) {
+      modeSec.hidden = (modesEl ? modesEl.hidden : true) && !scopeHtml && !canScrub;
+    }
+
     const scrubWrap = $("dynScrubWrap");
-    const hasScrubber =
-      ch === "timeline" ||
-      (ch === "genealogy" && (ctrl.eras?.length || 0) >= 2) ||
-      (ch === "diagram" && Boolean(ctrl.scrubber));
-    if (scrubWrap) scrubWrap.hidden = !hasScrubber;
-    if (hasScrubber) {
+    if (scrubWrap) scrubWrap.hidden = !canScrub;
+    if (canScrub) {
       const range = $("dynScrub");
       if (range) {
         const ariaLbl =
@@ -977,42 +1043,8 @@
       updateDynamicReadout();
     }
 
-    // 3. Right: #dynScope + #dynReset
-    const scopeEl = $("dynScope");
-    if (scopeEl) {
-      let scopeHtml = "";
-      if (ch === "timeline") {
-        const fit = dv.fitAxes !== false;
-        scopeHtml =
-          `<button type="button" data-dyn-fit="1" aria-pressed="${fit}" title="Fit axes to active selection">Fit</button>` +
-          `<button type="button" data-dyn-fit="0" aria-pressed="${!fit}" title="Show full timeline span">Full</button>`;
-      } else if (ch === "genealogy") {
-        if (dv.mode === "cone") {
-          scopeHtml = [1, 2, 3, 4]
-            .map((d) => `<button type="button" data-dyn-depth="${d}" aria-pressed="${(dv.depth || 2) === d}" title="Cone depth ±${d}">${d}</button>`)
-            .join("");
-        } else if (ctrl.lenses?.length > 1) {
-          const curLens = dv.edgeLens || "all";
-          const curObj = ctrl.lenses.find((l) => l.id === curLens) || ctrl.lenses[0];
-          scopeHtml = `<button type="button" data-dyn-cycle-lens="1" aria-pressed="${curLens !== "all"}" title="Cycle relationship lens">Lens: ${esc(curObj.label)}</button>`;
-        }
-      } else if (ch === "diagram") {
-        if (ctrl.archetype === "faction-board" && dv.focusId) {
-          scopeHtml =
-            `<button type="button" data-dyn-hops="1" aria-pressed="${(dv.hops || 1) === 1}">1-hop</button>` +
-            `<button type="button" data-dyn-hops="2" aria-pressed="${dv.hops === 2}">2-hop</button>`;
-        } else if (ctrl.lenses?.length > 1) {
-          const curLens = dv.lens || "all";
-          const curObj = ctrl.lenses.find((l) => l.id === curLens);
-          scopeHtml = `<button type="button" data-dyn-cycle-dlens="1" aria-pressed="${Boolean(dv.lens)}" title="Cycle diagram lens">${curObj ? esc(curObj.label) : "All Lenses"}</button>`;
-        }
-      }
-      scopeEl.innerHTML = scopeHtml;
-    }
     syncResetVisibility();
-
-    const anyContent = !modesEl?.hidden || hasScrubber || Boolean(scopeEl?.innerHTML) || !$("dynReset")?.hidden;
-    bar.hidden = !anyContent;
+    if (bar) bar.hidden = !scrubActive;
   }
 
   function renderDynamicUI() {
@@ -1022,6 +1054,7 @@
 
   function initDynamicView(worldObj = MR.data) {
     stopDynamicPlay();
+    MR.dynamicScrubOpen = false;
     MR.lastGeom = null;
     MR.lastGeomKey = "";
     if (!MR.isDynamicChart(worldObj)) {
@@ -1031,7 +1064,9 @@
         $("dynamicPanel").hidden = true;
         $("dynamicPanel").innerHTML = "";
       }
+      if ($("dynModeSec")) $("dynModeSec").hidden = true;
       if ($("dynamicBar")) $("dynamicBar").hidden = true;
+      if ($("dynReset")) $("dynReset").hidden = true;
       return null;
     }
     MR.dynamicView = defaultDynamicViewFor(worldObj);
@@ -1055,6 +1090,17 @@
     // Tier 2: 60fps playhead/dial/crosshair overlay ONLY — zero plateCache invalidation!
     if (tier2Only) {
       MR.dynamicView.playhead = patch.playhead ?? null;
+      if (MR.dynamicView.playhead == null && !MR.dynamicPlay?.playing) {
+        // Keep scrubber bar visible only if user explicitly toggled it open
+      }
+      const bar = $("dynamicBar");
+      const active = isDynamicScrubberActive();
+      if (bar) bar.hidden = !active;
+      const scrubBtn = $("dynScrubToggle");
+      if (scrubBtn && !scrubBtn.hidden) {
+        scrubBtn.setAttribute("aria-pressed", String(active));
+        if ($("dynScrubToggleState")) $("dynScrubToggleState").textContent = active ? "Active" : "Open";
+      }
       syncScrubberValue();
       updateDynamicReadout();
       syncResetVisibility();
@@ -1145,6 +1191,7 @@
   function stepDynamic(dir = 1) {
     if (!MR.isDynamicChart() || !MR.dynamicView) return;
     stopDynamicPlay();
+    MR.dynamicScrubOpen = true;
     const ch = MR.data.geography.chart;
     const dv = MR.dynamicView;
     const ctrl = MR.dynamicControls;
@@ -1221,9 +1268,12 @@
     if (ch === "genealogy" && !(ctrl?.eras?.length >= 2)) return;
     if (ch === "diagram" && !ctrl?.scrubber) return;
 
+    MR.dynamicScrubOpen = true;
     MR.dynamicPlay.playing = true;
     MR.dynamicPlay.lastTs = performance.now();
     syncPlayButtonIcon();
+    const bar = $("dynamicBar");
+    if (bar) bar.hidden = false;
 
     if (continuous) {
       let curNorm = MR.dynamicView.playhead?.norm ?? 0;
@@ -1361,6 +1411,7 @@
   function resetDynamicView({ refit = true, fromHash = false } = {}) {
     if (!MR.isDynamicChart()) return;
     stopDynamicPlay();
+    MR.dynamicScrubOpen = false;
     const ch = MR.data.geography.chart;
     if ((ch === "timeline" || MR.hasBoardBooks()) && MR.selectedBooks?.length) {
       MR.setBooks?.([], { fromPreset: true });
@@ -1605,11 +1656,57 @@
         return true;
       }
     }
+    if (MR.dynamicScrubOpen) {
+      closeDynamicScrubber();
+      return true;
+    }
     if (MR.dynamicViewKey()) {
       resetDynamicView({ refit: true });
       return true;
     }
     return false;
+  }
+
+  function closeDynamicScrubber() {
+    if (!MR.isDynamicChart() || !MR.dynamicView) return;
+    stopDynamicPlay();
+    MR.dynamicScrubOpen = false;
+    const ch = MR.data.geography.chart;
+    if (ch === "genealogy" && MR.dynamicView.mode === "era") {
+      updateDynamicView({ mode: "atlas", eraIndex: null }, { tier: 1, refit: true });
+    } else if (ch === "diagram" && MR.dynamicView.step != null) {
+      updateDynamicView({ step: null, playhead: null }, { tier: 1 });
+    } else if (MR.dynamicView.playhead != null) {
+      updateDynamicView({ playhead: null }, { tier: 2 });
+    } else {
+      renderDynamicBar();
+    }
+  }
+
+  function toggleDynamicScrubber() {
+    if (!hasDynamicScrubber() || !MR.dynamicView) return;
+    if (isDynamicScrubberActive()) {
+      closeDynamicScrubber();
+      return;
+    }
+    MR.dynamicScrubOpen = true;
+    const ch = MR.data.geography.chart;
+    if (ch === "timeline") {
+      if (MR.dynamicView.playhead == null) {
+        updateDynamicView({ playhead: { norm: 0 } }, { tier: 2 });
+      } else {
+        renderDynamicBar();
+      }
+    } else if (ch === "genealogy") {
+      updateDynamicView({ mode: "era", eraIndex: MR.dynamicView.eraIndex ?? 0 }, { tier: 1 });
+    } else if (ch === "diagram") {
+      const sc = MR.dynamicControls?.scrubber;
+      if (isContinuousScrubber()) {
+        updateDynamicView({ playhead: { norm: 0, angle: 0 } }, { tier: 2 });
+      } else {
+        updateDynamicView({ step: sc?.min ?? 0 }, { tier: 1 });
+      }
+    }
   }
 
   function getDynamicSummary() {
@@ -1668,6 +1765,7 @@
 
   function bindDynamicEvents() {
     const bar = $("dynamicBar");
+    const modeSec = $("dynModeSec");
     const panel = $("dynamicPanel");
 
     if ($("dynPlay")) $("dynPlay").onclick = toggleDynamicPlay;
@@ -1675,6 +1773,8 @@
     if ($("dynNext")) $("dynNext").onclick = () => stepDynamic(1);
     if ($("dynLink")) $("dynLink").onclick = copyDynamicLink;
     if ($("dynReset")) $("dynReset").onclick = () => resetDynamicView({ refit: true });
+    if ($("dynClose")) $("dynClose").onclick = closeDynamicScrubber;
+    if ($("dynScrubToggle")) $("dynScrubToggle").onclick = toggleDynamicScrubber;
     if ($("navBackPill")) $("navBackPill").onclick = () => navigateBack();
 
     const range = $("dynScrub");
@@ -1704,52 +1804,64 @@
       };
     }
 
-    if (bar) {
-      bar.onclick = (e) => {
-        const btn = e.target.closest("button");
-        if (!btn || !MR.isDynamicChart()) return;
-        const d = btn.dataset;
-        if (d.dynProj !== undefined) {
-          const defProj = MR.dynamicControls?.defaultProjection || "default";
-          const nextProj = d.dynProj === defProj ? "default" : d.dynProj;
-          return updateDynamicView({ projection: nextProj, playhead: null }, { tier: 1, refit: true });
+    const handleModeClick = (e) => {
+      const btn = e.target.closest("button");
+      if (!btn || !MR.isDynamicChart()) return;
+      const d = btn.dataset;
+      if (d.dynProj !== undefined) {
+        const defProj = MR.dynamicControls?.defaultProjection || "default";
+        const nextProj = d.dynProj === defProj ? "default" : d.dynProj;
+        return updateDynamicView({ projection: nextProj, playhead: null }, { tier: 1, refit: true });
+      }
+      if (d.dynGmode !== undefined) {
+        const m = d.dynGmode;
+        if (m === "atlas") {
+          MR.dynamicScrubOpen = false;
+          return updateDynamicView({ mode: "atlas", panelId: null, focusId: null, eraIndex: null }, { tier: 1, refit: true });
         }
-        if (d.dynGmode !== undefined) {
-          const m = d.dynGmode;
-          if (m === "atlas") return updateDynamicView({ mode: "atlas", panelId: null, focusId: null, eraIndex: null }, { tier: 1, refit: true });
-          if (m === "panel") return updateDynamicView({ mode: "panel" }, { tier: 1, refit: true });
-          if (m === "cone") return updateDynamicView({ mode: "cone" }, { tier: 1, refit: true });
-          if (m === "era") return updateDynamicView({ mode: "era", eraIndex: MR.dynamicView.eraIndex ?? 0 }, { tier: 1 });
+        if (m === "panel") {
+          MR.dynamicScrubOpen = false;
+          return updateDynamicView({ mode: "panel" }, { tier: 1, refit: true });
         }
-        if (d.dynDmode !== undefined) {
-          const defMode = MR.dynamicControls?.defaultMode || "all";
-          return updateDynamicView({ mode: d.dynDmode === defMode ? null : d.dynDmode, hypothesis: null }, { tier: 1, refit: true });
+        if (m === "cone") {
+          MR.dynamicScrubOpen = false;
+          return updateDynamicView({ mode: "cone" }, { tier: 1, refit: true });
         }
-        if (d.dynFit !== undefined) {
-          return updateDynamicView({ fitAxes: d.dynFit === "1" }, { tier: 1, refit: true });
+        if (m === "era") {
+          MR.dynamicScrubOpen = true;
+          return updateDynamicView({ mode: "era", eraIndex: MR.dynamicView.eraIndex ?? 0 }, { tier: 1 });
         }
-        if (d.dynDepth !== undefined) {
-          return updateDynamicView({ depth: clamp(+d.dynDepth || 2, 1, 4) }, { tier: 1, refit: true });
-        }
-        if (d.dynHops !== undefined) {
-          return updateDynamicView({ hops: d.dynHops === "2" ? 2 : 1 }, { tier: 1 });
-        }
-        if (d.dynCycleLens) {
-          const lenses = MR.dynamicControls?.lenses || [];
-          if (!lenses.length) return;
-          const curIdx = lenses.findIndex((l) => l.id === (MR.dynamicView.edgeLens || "all"));
-          const next = lenses[(curIdx + 1) % lenses.length];
-          return updateDynamicView({ edgeLens: next.id }, { tier: 1 });
-        }
-        if (d.dynCycleDlens) {
-          const lenses = MR.dynamicControls?.lenses || [];
-          if (!lenses.length) return;
-          const curIdx = lenses.findIndex((l) => l.id === MR.dynamicView.lens);
-          const next = curIdx + 1 >= lenses.length ? null : lenses[curIdx + 1].id;
-          return updateDynamicView({ lens: next }, { tier: 1 });
-        }
-      };
-    }
+      }
+      if (d.dynDmode !== undefined) {
+        const defMode = MR.dynamicControls?.defaultMode || "all";
+        return updateDynamicView({ mode: d.dynDmode === defMode ? null : d.dynDmode, hypothesis: null }, { tier: 1, refit: true });
+      }
+      if (d.dynFit !== undefined) {
+        return updateDynamicView({ fitAxes: d.dynFit === "1" }, { tier: 1, refit: true });
+      }
+      if (d.dynDepth !== undefined) {
+        return updateDynamicView({ depth: clamp(+d.dynDepth || 2, 1, 4) }, { tier: 1, refit: true });
+      }
+      if (d.dynHops !== undefined) {
+        return updateDynamicView({ hops: d.dynHops === "2" ? 2 : 1 }, { tier: 1 });
+      }
+      if (d.dynCycleLens) {
+        const lenses = MR.dynamicControls?.lenses || [];
+        if (!lenses.length) return;
+        const curIdx = lenses.findIndex((l) => l.id === (MR.dynamicView.edgeLens || "all"));
+        const next = lenses[(curIdx + 1) % lenses.length];
+        return updateDynamicView({ edgeLens: next.id }, { tier: 1 });
+      }
+      if (d.dynCycleDlens) {
+        const lenses = MR.dynamicControls?.lenses || [];
+        if (!lenses.length) return;
+        const curIdx = lenses.findIndex((l) => l.id === MR.dynamicView.lens);
+        const next = curIdx + 1 >= lenses.length ? null : lenses[curIdx + 1].id;
+        return updateDynamicView({ lens: next }, { tier: 1 });
+      }
+    };
+    if (bar) bar.onclick = handleModeClick;
+    if (modeSec) modeSec.onclick = handleModeClick;
 
     if (panel) {
       panel.onclick = (e) => {
@@ -2146,6 +2258,9 @@
       force: true,
       skipUrlSync: Boolean(opts.fromHash),
     });
+    if (params.preset && typeof window !== "undefined" && window.innerWidth > 720) {
+      MR.setInspectorTab?.("view");
+    }
     return true;
   }
 
@@ -2721,7 +2836,11 @@
   MR.renderDynamicUI = renderDynamicUI;
   MR.updateDynamicView = updateDynamicView;
   MR.updateDynamicReadout = updateDynamicReadout;
+  MR.hasDynamicScrubber = hasDynamicScrubber;
+  MR.isDynamicScrubberActive = isDynamicScrubberActive;
   MR.hasActiveDynamicOverlay = hasActiveDynamicOverlay;
+  MR.toggleDynamicScrubber = toggleDynamicScrubber;
+  MR.closeDynamicScrubber = closeDynamicScrubber;
   MR.toggleDynamicPlay = toggleDynamicPlay;
   MR.stopDynamicPlay = stopDynamicPlay;
   MR.stepDynamic = stepDynamic;

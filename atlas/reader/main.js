@@ -100,7 +100,7 @@
       }
       if (e.key === " ") {
         if (MR.isDynamicChart?.()) {
-          if (!$("dynScrubWrap")?.hidden) {
+          if (MR.hasDynamicScrubber?.()) {
             e.preventDefault();
             MR.toggleDynamicPlay?.();
           }
@@ -113,7 +113,7 @@
       }
       if (e.key === "[") {
         if (MR.isDynamicChart?.()) {
-          if (!$("dynScrubWrap")?.hidden) {
+          if (MR.hasDynamicScrubber?.()) {
             e.preventDefault();
             MR.stepDynamic?.(-1);
           }
@@ -126,7 +126,7 @@
       }
       if (e.key === "]") {
         if (MR.isDynamicChart?.()) {
-          if (!$("dynScrubWrap")?.hidden) {
+          if (MR.hasDynamicScrubber?.()) {
             e.preventDefault();
             MR.stepDynamic?.(1);
           }

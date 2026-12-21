@@ -552,6 +552,7 @@
     $("record").hidden = isDyn || !MR.routes.length;
     renderNotes();
     MR.renderDisplayMenu();
+    MR.syncInspectorBadges?.();
     progress();
     if (isDyn) {
       MR.renderDynamicUI?.();
@@ -812,7 +813,9 @@
     const ch = el.offsetHeight || 150;
     const minLeft = MR.drawerInsetLeft() + 12;
     const maxLeft = Math.max(minLeft, MR.viewW - cw - 12);
-    const maxTop = Math.max(12, MR.viewH - ch - 12);
+    const barEl = !$("dock")?.hidden ? $("dock") : !$("dynamicBar")?.hidden ? $("dynamicBar") : null;
+    const bottomReserve = barEl ? (barEl.offsetHeight || 56) + 22 : 12;
+    const maxTop = Math.max(12, MR.viewH - ch - bottomReserve);
     el.style.left = clamp(sx + 16, minLeft, maxLeft) + "px";
     el.style.top = clamp(sy - 24, 12, maxTop) + "px";
   }
@@ -843,9 +846,10 @@
     const index = $("diagramIndex");
     index.hidden = !entries?.length;
     // Keep the volume picker in reach on phones when the board has a long index.
-    if (!keepDrawer) index.open = !index.hidden && !MR.hasBoardBooks() && (window.innerWidth <= 720 || (diagram && !(MR.data.books || []).length));
+    if (!keepDrawer) index.open = !index.hidden && !MR.hasBoardBooks() && (window.innerWidth <= 720 || (diagram && !(MR.data.books || []).length) || timeline || g.chart === "genealogy");
     if (!keepDrawer && index.open && window.innerWidth <= 720) {
       setDrawerCollapsed(false);
+      MR.setInspectorTab?.("explore");
       MR.dom.drawer.querySelector(".drawer-scroll").scrollTop = 0;
     }
     $("indexItems").replaceChildren();
@@ -940,6 +944,7 @@
     }
     input.oninput = filterIndex;
     filterIndex();
+    MR.syncInspectorBadges?.();
   }
 
   function confidence(item) {
@@ -1379,7 +1384,9 @@
     const ch = el.offsetHeight || 180;
     const minLeft = MR.drawerInsetLeft() + 12;
     const maxLeft = Math.max(minLeft, MR.viewW - cw - 12);
-    const maxTop = Math.max(12, MR.viewH - ch - 12);
+    const barEl = !$("dock")?.hidden ? $("dock") : !$("dynamicBar")?.hidden ? $("dynamicBar") : null;
+    const bottomReserve = barEl ? (barEl.offsetHeight || 56) + 22 : 12;
+    const maxTop = Math.max(12, MR.viewH - ch - bottomReserve);
     const rect = hit.node?._rect || (hit.item && !["circle", "line"].includes(hit.item.shape) ? hit.item : null);
     const rad = hit.item?.shape === "circle" ? hit.item.r : 0;
     const margin = rect ? (rect.h * MR.scale) / 2 + 12 : rad ? rad * MR.scale + 12 : 28;

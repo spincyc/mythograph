@@ -108,7 +108,7 @@
     start.hidden = !route;
     if (!route) return;
     start.href = MR.formatHashRoute(world.id, { visit: route.visits[0].id });
-    start.textContent = route.note || route.name;
+    start.innerHTML = `<span class="opening-kicker">Guided reading</span><span class="opening-body">${esc(route.note || route.name)}</span><span class="opening-cta">Follow route →</span>`;
     start.title = "Follow " + route.name;
   }
 

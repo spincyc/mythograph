@@ -110,83 +110,37 @@
   </div>
 </div>
 
-<header hidden>
-  <div class="hdr-left">
-    <button id="back" type="button" title="Return to the /* TITLE */ library" aria-label="Return to the /* TITLE */ library">
-      <svg class="brand" aria-hidden="true"><use href="#compass"/></svg>
-      <span>/* TITLE */</span>
-    </button>
-    <div class="hdr-title">
-      <h1 id="realm"></h1>
-      <div class="series"></div>
-    </div>
-  </div>
-  <div class="hdr-center">
-    <div id="companions" role="group" aria-label="Companion views" hidden></div>
-    <div id="styles" role="group" aria-label="Map style"></div>
-  </div>
-  <div class="hdr-right">
-    <div id="regions" class="popover-anchor" hidden>
-      <button id="regionsBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="regionsMenu" aria-haspopup="dialog" aria-label="Jump to region" title="Jump to region">
-        <svg aria-hidden="true"><use href="#pin"/></svg><span id="regionsLabel" class="btn-label">Regions</span><span id="regionsDot" class="btn-dot" hidden></span>
+<header hidden class="reader-hdr">
+  <div class="hdr-bar">
+    <div class="hdr-left">
+      <button id="back" type="button" title="Return to the /* TITLE */ library" aria-label="Return to the /* TITLE */ library">
+        <svg class="brand" aria-hidden="true"><use href="#compass"/></svg>
+        <span>/* TITLE */</span>
       </button>
-      <div id="regionsMenu" class="popover regions-popover" hidden role="dialog" aria-label="Regions">
-        <div class="pop-head">
-          <h4><span id="regionsHeading">Regions</span> <span id="regionsCount" class="pop-count"></span></h4>
-          <button id="regionsAll" class="quiet" type="button">All regions</button>
-        </div>
-        <div id="regionFilterWrap" class="filter-wrap pop-filter" hidden>
-          <svg aria-hidden="true"><use href="#search"/></svg>
-          <input id="regionFilter" type="search" autocomplete="off" placeholder="Find a region…" aria-label="Filter regions">
-        </div>
-        <div id="regionsList" class="regions-list" role="listbox" aria-label="Regions"></div>
+      <div class="hdr-title">
+        <span class="series" hidden></span>
+        <h1 id="realm"></h1>
       </div>
     </div>
-    <div class="popover-anchor">
-      <button id="layersBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="layersMenu" aria-haspopup="dialog" aria-label="Configure display layers" title="Configure display layers">
-        <svg aria-hidden="true"><use href="#layers"/></svg><span class="btn-label">Display</span><span id="layersBadge" class="btn-badge" hidden></span><span id="layersDot" class="btn-dot" hidden></span>
+    <div class="hdr-right">
+      <button id="searchWorld" class="icon-btn" type="button" aria-label="Search this collection" title="Search (Ctrl+K or /)">
+        <svg aria-hidden="true"><use href="#search"/></svg><span class="btn-label">Search</span>
       </button>
-      <div id="layersMenu" class="popover display-popover" hidden role="dialog" aria-label="Display layers">
-        <div class="pop-head">
-          <h4>Display</h4>
-          <button id="displayReset" class="quiet" type="button" hidden>Reset</button>
-        </div>
-        <div id="displayPresets" class="preset-strip" role="group" aria-label="Display presets"></div>
-        <div id="displayGroups" class="display-groups"></div>
-      </div>
-    </div>
-    <div class="popover-anchor">
-      <button id="keyToggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="key" aria-haspopup="dialog" aria-label="Map key" title="Map key">
-        <svg aria-hidden="true"><use href="#info-icon"/></svg><span class="btn-label">Key</span>
+      <button id="shareLink" class="icon-btn" type="button" aria-label="Copy link to this view" title="Copy short shareable link to this exact view">
+        <svg aria-hidden="true"><use href="#link"/></svg><span class="btn-label">Share</span>
       </button>
-      <div id="key" class="popover key-popover" hidden role="dialog" aria-label="Map key">
-        <div class="pop-head">
-          <h4>Map key</h4>
-        </div>
-        <div class="key-row"><span class="keep">♜</span><span id="major">Major stronghold</span></div>
-        <div class="key-row"><span class="dot"></span><span id="minor">Settlement or landmark</span></div>
-        <div id="journeyKey">
-          <div class="key-row"><span class="pin-origin"></span><span>Journey origin</span></div>
-          <div class="key-row"><span class="pin-dest"></span><span>Journey end</span></div>
-          <div class="key-row"><span class="est">A</span><span>Approximate stop</span></div>
-          <div class="key-row"><span class="dash"></span><span id="keyLandPath">Land path (arrows show direction)</span></div>
-          <div class="key-row"><span class="dash-sea"></span><span id="keyArcPath">Sea / river / starship arc</span></div>
-        </div>
-      </div>
+      <button id="guide" class="icon-btn" type="button" aria-label="Atlas notes" title="Atlas notes & shortcuts">
+        <svg aria-hidden="true"><use href="#book"/></svg><span class="btn-label">Notes</span>
+      </button>
+      <button id="export" class="accent-btn" type="button" aria-label="Export map" title="Export map as SVG or PNG">
+        <svg aria-hidden="true"><use href="#download"/></svg><span class="btn-label">Export</span>
+      </button>
     </div>
-    <button id="searchWorld" class="icon-btn" type="button" aria-label="Search this collection" title="Search (Ctrl+K or /)">
-      <svg aria-hidden="true"><use href="#search"/></svg><span class="btn-label">Search</span>
-    </button>
-    <button id="shareLink" class="icon-btn" type="button" aria-label="Copy link to this view" title="Copy short shareable link to this exact view">
-      <svg aria-hidden="true"><use href="#link"/></svg><span class="btn-label">Share</span>
-    </button>
-    <button id="guide" class="icon-btn" type="button" aria-label="Atlas notes" title="Atlas notes & shortcuts">
-      <svg aria-hidden="true"><use href="#book"/></svg><span class="btn-label">Notes</span>
-    </button>
-    <button id="export" class="accent-btn" type="button" aria-label="Export map" title="Export map as SVG or PNG">
-      <svg aria-hidden="true"><use href="#download"/></svg><span class="btn-label">Export</span>
-    </button>
   </div>
+  <nav id="mapSwitch" class="sheet-bar" hidden aria-label="Collection artifacts">
+    <span class="sheet-bar-label">Sheets <span id="mapCount" class="sheet-count"></span></span>
+    <div id="mapTabs" class="sheet-strip" role="tablist" aria-label="Collection artifacts"></div>
+  </nav>
 </header>
 
 <main hidden>
@@ -199,107 +153,207 @@
       <canvas id="hoverCanvas"></canvas>
     </div>
 
-    <aside id="drawer" aria-label="Atlas explorer">
+    <aside id="drawer" aria-label="Workspace controls">
       <div class="drawer-head">
-        <span class="drawer-label">Explorer</span>
+        <div id="inspectorTabs" class="drawer-tabs" role="tablist" aria-label="Inspector sections">
+          <button id="tabExplore" type="button" role="tab" aria-selected="true" aria-controls="paneExplore">
+            <span>Explore</span><span id="exploreTabBadge" class="tab-badge" hidden></span>
+          </button>
+          <button id="tabView" type="button" role="tab" aria-selected="false" aria-controls="paneView" tabindex="-1">
+            <span>View</span><span id="viewTabBadge" class="tab-badge" hidden></span><span id="viewTabDot" class="tab-dot" hidden></span>
+          </button>
+        </div>
         <div class="drawer-head-actions">
-          <button id="drawerClose" class="mini-icon" type="button" title="Collapse explorer (B)" aria-label="Collapse explorer">
+          <button id="drawerClose" class="mini-icon" type="button" title="Collapse controls (B)" aria-label="Collapse controls">
             <svg><use href="#panel"/></svg>
           </button>
         </div>
       </div>
       <div class="drawer-scroll">
-        <section id="mapSwitch" class="drawer-sec" hidden aria-label="Atlas sheets">
-          <div class="sec-head">
-            <h2>Sheets <span id="mapCount" class="sec-count"></span></h2>
-          </div>
-          <div id="mapTabs" class="seg-tabs" role="tablist"></div>
-        </section>
-        <section id="seriesSwitch" class="drawer-sec" hidden aria-label="Series">
-          <div class="sec-head">
-            <h2>Series <span id="seriesMeta" class="sec-count"></span></h2>
-          </div>
-          <div id="seriesTabs" class="series-pills" role="tablist"></div>
-        </section>
-        <section id="levelsQuick" class="drawer-sec levels-sec" hidden aria-label="Elevation levels">
-          <button id="allLevelsBtn" class="levels-quick-pill" type="button" aria-pressed="false">
-            <span class="levels-pill-dot" aria-hidden="true"></span>
-            <span id="allLevelsLabel">All levels</span>
-            <small id="allLevelsState">Off</small>
-          </button>
-        </section>
-        <section id="dynamicPanel" class="drawer-sec dyn-panel" hidden aria-label="Dynamic view controls"></section>
-        <details id="diagramIndex" hidden>
-          <summary id="indexTitle"></summary>
-          <div id="indexModes" role="group" aria-label="Index order and links" hidden></div>
-          <div class="filter-wrap">
-            <svg aria-hidden="true"><use href="#search"/></svg>
-            <input id="indexFilter" type="search" autocomplete="off" aria-label="Filter diagram index" placeholder="Filter by name or date…">
-          </div>
-          <div id="indexItems"></div>
-          <details id="indexGuide" hidden>
-            <summary>How to read this timeline</summary>
-            <div id="indexChronology"></div>
-          </details>
-        </details>
-        <a id="visitOpening" class="scene-link" hidden></a>
-        <section id="travel" class="drawer-sec">
-          <div class="vol-sec">
+        <div id="paneExplore" class="drawer-pane" role="tabpanel" aria-labelledby="tabExplore">
+          <a id="visitOpening" class="scene-link opening-card" hidden></a>
+
+          <section id="regions" class="drawer-sec inline-disclosure" hidden aria-label="Regions">
+            <button id="regionsBtn" class="disclosure-btn" type="button" aria-expanded="false" aria-controls="regionsMenu" aria-label="Jump to region" title="Jump to region">
+              <span class="disc-lead">
+                <svg aria-hidden="true"><use href="#pin"/></svg>
+                <span id="regionsLabel">Regions</span>
+                <span id="regionsCount" class="sec-count"></span>
+              </span>
+              <span class="disc-tail">
+                <span id="regionsDot" class="inline-dot" hidden></span>
+                <span class="disc-chevron" aria-hidden="true">▾</span>
+              </span>
+            </button>
+            <div id="regionsMenu" class="inline-panel regions-inline" hidden role="region" aria-label="Regions">
+              <div class="inline-panel-head">
+                <span id="regionsHeading" class="inline-sub">Regions</span>
+                <button id="regionsAll" class="quiet" type="button">All regions</button>
+              </div>
+              <div id="regionFilterWrap" class="filter-wrap pop-filter" hidden>
+                <svg aria-hidden="true"><use href="#search"/></svg>
+                <input id="regionFilter" type="search" autocomplete="off" placeholder="Find a region…" aria-label="Filter regions">
+              </div>
+              <div id="regionsList" class="regions-list" role="listbox" aria-label="Regions"></div>
+            </div>
+          </section>
+
+          <section id="seriesSwitch" class="drawer-sec" hidden aria-label="Series">
             <div class="sec-head">
-              <h2><span id="unitLabel">Volumes</span> <span id="bookCount" class="sec-count"></span></h2>
-              <div class="sec-actions">
-                <button id="booksAll" class="quiet" type="button" hidden title="Select all parts or volumes">All</button>
-                <button id="clear" class="quiet" type="button" hidden title="Clear selection">Clear</button>
-                <button id="booksCollapse" class="quiet" type="button" hidden aria-expanded="true">Hide</button>
-              </div>
+              <h2>Series <span id="seriesMeta" class="sec-count"></span></h2>
             </div>
-            <div id="booksSummary" class="vol-summary" hidden></div>
-            <div id="booksPanel" class="vol-panel">
-              <div id="bookFilterWrap" class="filter-wrap vol-filter" hidden>
-                <svg aria-hidden="true"><use href="#search"/></svg>
-                <input id="bookFilter" type="search" autocomplete="off" placeholder="Filter titles…" aria-label="Filter titles">
-              </div>
-              <div id="books" class="vol-list" role="list" aria-multiselectable="true" aria-label="Volumes"></div>
-              <div id="volHint" class="vol-hint" hidden></div>
-            </div>
-          </div>
-          <p id="warning">Select a title to follow a route or compare up to eight at once. This atlas contains spoilers for the entire series.</p>
+            <div id="seriesTabs" class="series-pills" role="tablist"></div>
+          </section>
 
-          <div id="picker" hidden>
-            <div id="activeTray" hidden>
+          <details id="diagramIndex" hidden>
+            <summary id="indexTitle"></summary>
+            <div id="indexModes" role="group" aria-label="Index order and links" hidden></div>
+            <div class="filter-wrap">
+              <svg aria-hidden="true"><use href="#search"/></svg>
+              <input id="indexFilter" type="search" autocomplete="off" aria-label="Filter diagram index" placeholder="Filter by name or date…">
+            </div>
+            <div id="indexItems"></div>
+            <details id="indexGuide" hidden>
+              <summary>How to read this timeline</summary>
+              <div id="indexChronology"></div>
+            </details>
+          </details>
+
+          <section id="travel" class="drawer-sec">
+            <div class="vol-sec">
               <div class="sec-head">
-                <h2><span id="activeHeading">Active routes</span> <span id="activeCount" class="sec-count"></span></h2>
-                <button id="clearRoutes" class="quiet" type="button">Clear</button>
+                <h2><span id="unitLabel">Volumes</span> <span id="bookCount" class="sec-count"></span></h2>
+                <div class="sec-actions">
+                  <button id="booksAll" class="quiet" type="button" hidden title="Select all parts or volumes">All</button>
+                  <button id="clear" class="quiet" type="button" hidden title="Clear selection">Clear</button>
+                  <button id="booksCollapse" class="quiet" type="button" hidden aria-expanded="true">Hide</button>
+                </div>
               </div>
-              <div id="routeChips"></div>
+              <div id="booksSummary" class="vol-summary" hidden></div>
+              <div id="booksPanel" class="vol-panel">
+                <div id="bookFilterWrap" class="filter-wrap vol-filter" hidden>
+                  <svg aria-hidden="true"><use href="#search"/></svg>
+                  <input id="bookFilter" type="search" autocomplete="off" placeholder="Filter titles…" aria-label="Filter titles">
+                </div>
+                <div id="books" class="vol-list" role="list" aria-multiselectable="true" aria-label="Volumes"></div>
+                <div id="volHint" class="vol-hint" hidden></div>
+              </div>
             </div>
+            <p id="warning">Select a title to follow a route or compare up to eight at once. This atlas contains spoilers for the entire series.</p>
 
-            <div class="roster-box">
-              <div class="sec-head">
-                <label id="rosterLabel" for="rosterFilter">Travelers &amp; groups</label>
-                <span id="rosterCount" class="muted-meta"></span>
+            <div id="picker" hidden>
+              <div id="activeTray" hidden>
+                <div class="sec-head">
+                  <h2><span id="activeHeading">Active routes</span> <span id="activeCount" class="sec-count"></span></h2>
+                  <button id="clearRoutes" class="quiet" type="button">Clear</button>
+                </div>
+                <div id="routeChips"></div>
               </div>
-              <div class="types" id="types">
-                <button type="button" data-kind="all" aria-pressed="true">All</button>
-                <button type="button" data-kind="people" aria-pressed="false">Individuals</button>
-                <button type="button" data-kind="groups" aria-pressed="false">Groups</button>
+
+              <div class="roster-box">
+                <div class="sec-head">
+                  <label id="rosterLabel" for="rosterFilter">Travelers &amp; groups</label>
+                  <span id="rosterCount" class="muted-meta"></span>
+                </div>
+                <div class="types" id="types">
+                  <button type="button" data-kind="all" aria-pressed="true">All</button>
+                  <button type="button" data-kind="people" aria-pressed="false">Individuals</button>
+                  <button type="button" data-kind="groups" aria-pressed="false">Groups</button>
+                </div>
+                <div class="filter-wrap">
+                  <svg aria-hidden="true"><use href="#search"/></svg>
+                  <input id="rosterFilter" type="search" autocomplete="off" placeholder="Filter by name…">
+                </div>
+                <div id="roster" role="list" aria-label="Travelers and groups"></div>
               </div>
-              <div class="filter-wrap">
-                <svg aria-hidden="true"><use href="#search"/></svg>
-                <input id="rosterFilter" type="search" autocomplete="off" placeholder="Filter by name…">
-              </div>
-              <div id="roster" role="list" aria-label="Travelers and groups"></div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <div id="follow" hidden></div>
-        <section id="record" hidden></section>
+          <div id="follow" hidden></div>
+          <section id="record" hidden></section>
+        </div>
+
+        <div id="paneView" class="drawer-pane" role="tabpanel" aria-labelledby="tabView" hidden>
+          <section id="styleSec" class="drawer-sec" aria-label="Plate style">
+            <div class="sec-head">
+              <h2>Style</h2>
+              <button id="dynReset" class="quiet reset-pill" type="button" hidden title="Reset dynamic view (Esc)">Reset view</button>
+            </div>
+            <div id="styles" class="inspector-styles" role="group" aria-label="Map style"></div>
+          </section>
+
+          <section id="dynModeSec" class="drawer-sec" hidden aria-label="View projection and playback">
+            <div class="sec-head">
+              <h2 id="dynModeHeading">View mode</h2>
+            </div>
+            <div id="dynModes" class="dyn-modes" role="group" aria-label="View projection"></div>
+            <div id="dynScope" class="dyn-scope" role="group" aria-label="Scope"></div>
+            <button id="dynScrubToggle" class="dyn-scrub-launch" type="button" hidden aria-pressed="false">
+              <span class="scrub-launch-lead"><svg aria-hidden="true"><use href="#play"/></svg><span id="dynScrubToggleLabel">Scrubber</span></span>
+              <small id="dynScrubToggleState">Off</small>
+            </button>
+          </section>
+
+          <section id="dynamicPanel" class="drawer-sec dyn-panel" hidden aria-label="Dynamic view controls"></section>
+
+          <section id="levelsQuick" class="drawer-sec levels-sec" hidden aria-label="Elevation levels">
+            <button id="allLevelsBtn" class="levels-quick-pill" type="button" aria-pressed="false">
+              <span class="levels-pill-dot" aria-hidden="true"></span>
+              <span id="allLevelsLabel">All levels</span>
+              <small id="allLevelsState">Off</small>
+            </button>
+          </section>
+
+          <section id="layersSec" class="drawer-sec inline-disclosure" aria-label="Display layers">
+            <button id="layersBtn" class="disclosure-btn" type="button" aria-expanded="true" aria-controls="layersMenu" aria-label="Configure display layers" title="Configure display layers">
+              <span class="disc-lead">
+                <svg aria-hidden="true"><use href="#layers"/></svg>
+                <span>Display layers</span>
+                <span id="layersBadge" class="sec-count active" hidden></span>
+              </span>
+              <span class="disc-tail">
+                <span id="layersDot" class="inline-dot" hidden></span>
+                <span class="disc-chevron" aria-hidden="true">▾</span>
+              </span>
+            </button>
+            <div id="layersMenu" class="inline-panel display-inline" role="region" aria-label="Display layers">
+              <div class="inline-panel-head">
+                <span class="inline-sub">Presets</span>
+                <button id="displayReset" class="quiet" type="button" hidden>Reset</button>
+              </div>
+              <div id="displayPresets" class="preset-strip" role="group" aria-label="Display presets"></div>
+              <div id="displayGroups" class="display-groups"></div>
+            </div>
+          </section>
+
+          <section id="keySec" class="drawer-sec inline-disclosure" aria-label="Map key">
+            <button id="keyToggle" class="disclosure-btn" type="button" aria-expanded="false" aria-controls="key" aria-label="Map key" title="Map key">
+              <span class="disc-lead">
+                <svg aria-hidden="true"><use href="#info-icon"/></svg>
+                <span>Key &amp; legend</span>
+              </span>
+              <span class="disc-tail">
+                <span class="disc-chevron" aria-hidden="true">▾</span>
+              </span>
+            </button>
+            <div id="key" class="inline-panel key-inline" hidden role="region" aria-label="Map key">
+              <div class="key-row"><span class="keep">♜</span><span id="major">Major stronghold</span></div>
+              <div class="key-row"><span class="dot"></span><span id="minor">Settlement or landmark</span></div>
+              <div id="journeyKey">
+                <div class="key-row"><span class="pin-origin"></span><span>Journey origin</span></div>
+                <div class="key-row"><span class="pin-dest"></span><span>Journey end</span></div>
+                <div class="key-row"><span class="est">A</span><span>Approximate stop</span></div>
+                <div class="key-row"><span class="dash"></span><span id="keyLandPath">Land path (arrows show direction)</span></div>
+                <div class="key-row"><span class="dash-sea"></span><span id="keyArcPath">Sea / river / starship arc</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </aside>
 
-    <button id="drawerToggle" class="float-btn" type="button" hidden title="Open explorer (B)" aria-label="Open explorer">
-      <svg aria-hidden="true"><use href="#panel"/></svg><span>Explorer</span>
+    <button id="drawerToggle" class="float-btn" type="button" hidden title="Open controls (B)" aria-label="Open controls">
+      <svg aria-hidden="true"><use href="#panel"/></svg><span>Controls</span>
     </button>
 
     <button id="navBackPill" class="nav-back-pill" type="button" hidden title="Return to previous sheet (Alt+Left)" aria-label="Return to previous sheet">
@@ -341,19 +395,14 @@
       </div>
     </div>
 
-    <div id="dynamicBar" hidden role="region" aria-label="Dynamic chart controls">
-      <div id="dynModes" class="dyn-modes" role="group" aria-label="View projection"></div>
-      <div id="dynScrubWrap" class="dyn-scrub" hidden>
+    <div id="dynamicBar" hidden role="region" aria-label="Playback scrubber">
+      <div id="dynScrubWrap" class="dyn-scrub">
         <button id="dynPlay" class="play-btn dyn-play" type="button" aria-label="Play" title="Play / Pause (Space)"><svg aria-hidden="true"><use href="#play"/></svg></button>
         <button id="dynPrev" class="step-btn dyn-step" type="button" aria-label="Previous step" title="Previous ([)">‹</button>
         <input id="dynScrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Playhead position">
         <button id="dynNext" class="step-btn dyn-step" type="button" aria-label="Next step" title="Next (])">›</button>
         <output id="dynReadout" class="dyn-readout" aria-live="off"></output>
-      </div>
-      <div class="dyn-right">
-        <div id="dynScope" class="dyn-scope" role="group" aria-label="Scope"></div>
-        <button id="dynLink" class="dyn-link" type="button" title="Copy deep link to this view" aria-label="Copy deep link to this view">Link</button>
-        <button id="dynReset" class="dyn-reset" type="button" hidden title="Reset dynamic view (Esc)">Reset</button>
+        <button id="dynClose" class="dyn-close" type="button" aria-label="Hide scrubber" title="Hide scrubber (Esc)"><svg aria-hidden="true"><use href="#cross"/></svg></button>
       </div>
     </div>
 

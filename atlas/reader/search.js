@@ -8,6 +8,7 @@
   let displayedShelf;
   MR.renderCompanions = function renderCompanions() {
     const group = $("companions");
+    if (!group) return;
     const shelf = MR.shelfItems;
     group.hidden = shelf.length < 2;
     if (group.hidden) return;
@@ -725,6 +726,7 @@
         MR.routes = [];
         MR.previousName = r?.name || "";
         MR.setBook(b);
+        MR.setInspectorTab?.("explore");
         $("books").querySelector(".vol-row.selected")?.scrollIntoView({ block: "nearest" });
         if (MR.dom.drawer.classList.contains("collapsed")) $("drawerToggle").click();
       }
