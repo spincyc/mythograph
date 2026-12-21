@@ -97,11 +97,17 @@ def tour(page, cards, html):
                 )
                 page.click("#guide")
                 page.click("#infoDialog .close")
+                if page.locator("#tabExplore").is_visible():
+                    page.click("#tabExplore")
                 if page.locator("#regions").is_visible():
                     page.click("#regionsBtn")
                     page.locator("#regionsList .region-opt").first.click()
+                if page.locator("#tabView").is_visible():
+                    page.click("#tabView")
                 for style in reversed(page.locator("#styles button").all()):
                     style.click()
+                if page.locator("#tabExplore").is_visible():
+                    page.click("#tabExplore")
                 print(saga, flush=True)
                 if saga == "The Banished Lands":
                     download(page, str(page.evaluate("atlasData.sizes.at(-1)")), "region")

@@ -3,8 +3,26 @@
 Stage 2 transforms the isolated atomic unit files (`u01`..`uNN`) into a single reconciled **cross-chapter relational graph** before a single pixel or Mythograph JSON line is authored.
 
 Deliverables in the private corpus repository:
+- `$CORPUS_DIR/extractions/<group>/cold-room/aliases.json` *(Stage 1.5 canonical entity alias map)*
 - `$CORPUS_DIR/extractions/<group>/cold-room/cross-index.json`
 - `$CORPUS_DIR/extractions/<group>/cold-room/cross-index.md`
+
+---
+
+## Stage 1.5 Prerequisite — Canonical Entity Alias Map (`aliases.json`)
+
+Parallel Stage 1 sub-agents inevitably emit minor surface variants (e.g., `"Portobelo"` vs. `"Portobello"`, `"San Vincente"` vs. `"Vincente"`). Before synthesizing Matrices 1–5:
+1. Run `python3 "$CORPUS_DIR/tools/build_cross_index.py" --chapters-dir <dir>/chapters --out <dir>/cross-index-raw.json` and review `alias_candidates`.
+2. Create `$CORPUS_DIR/extractions/<group>/cold-room/aliases.json` with three flat maps (`variant -> Canonical Name`):
+   ```json
+   {
+     "places": { "Portobello": "Portobelo" },
+     "characters": { "Willy": "Mzwilili (Willy)" },
+     "objects_vessels": { "Vincente": "San Vincente de Zaragozza" }
+   }
+   ```
+3. Re-run `build_cross_index.py` (which auto-loads `aliases.json` and folds `places`, `movements`, `characters`, `relationships`, and `objects_vessels_custody` deterministically).
+4. **Epistemic boundary:** Only fold genuine spelling/short-name variants of the *same* entity. **Never** alias two separate people who swap disguises, or an unverified counterpart/time-loop candidate.
 
 ---
 

@@ -94,10 +94,11 @@ def check(browser, source, width):
         if width <= 720:
             page.wait_for_function("""() => {
                 const note = document.querySelector("#callout").getBoundingClientRect();
-                const bar = document.querySelector("#dynamicBar").getBoundingClientRect();
+                const barEl = document.querySelector("#dynamicBar");
+                const limitBottom = barEl && !barEl.hidden ? barEl.getBoundingClientRect().top : window.innerHeight;
                 const event = _MR.selectedDiagHit.event;
                 const top = document.querySelector("#viewport").getBoundingClientRect().top;
-                return top + _MR.y + event.at[1] * _MR.scale < note.top && note.bottom <= bar.top;
+                return top + _MR.y + event.at[1] * _MR.scale < note.top && note.bottom <= limitBottom;
             }""")
         page.go_back()
         selected("event", "pir-part4-fragments", "Scraps")

@@ -26,11 +26,14 @@ def check(reader, folder):
     expect(reader.locator("#regions")).to_be_hidden()
     expect(reader.locator("#travel")).to_be_hidden()
     styles = {name.split("/")[1] for name in hashes if name.startswith("island/")}
+    reader.click("#tabView")
     expect(reader.locator("#styles button")).to_have_count(len(styles))
     reader.click("#styles button[data-id=indigo]")
     reader.click("#back")
     reader.locator("#shelves a").last.click()
+    reader.click("#tabView")
     expect(reader.locator("#styles button[aria-pressed=true]")).to_have_text("Indigo")
+    reader.click("#tabExplore")
     reader.click("#export")
     assert reader.locator("#format option").evaluate_all("o=>o.map(x=>x.value)") == ["svg", "1600", "1024"]
     with reader.expect_download() as result:

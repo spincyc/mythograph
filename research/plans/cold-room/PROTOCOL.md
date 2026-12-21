@@ -50,6 +50,11 @@ Measured on *Pirate Freedom* (`efe1daf4` → `b6e860ab`):
 - Automated validation gate before Stage 2:
   - 100% of units present, valid JSON, zero missing required keys, every `p` and `page` verified within the unit's true bounds in `paragraphs.jsonl`.
 
+### Stage 1.5 — Canonical Entity Alias Map (`aliases.json`)
+- Run `$CORPUS_DIR/tools/build_cross_index.py` once over `chapters/` to inspect its auto-generated `alias_candidates` report.
+- Author a lightweight `$CORPUS_DIR/extractions/<group>/cold-room/aliases.json` (`places`, `characters`, `objects_vessels`) reconciling parallel Stage 1 spelling/surface variants into one canonical key per entity (never merging distinct people who share a disguise, or unverified counterparts).
+- Re-run `build_cross_index.py` (which auto-detects `aliases.json`) so canonical folding happens deterministically before Stage 2 synthesis.
+
 ### Stage 2 — Master Sequencing & Cross-Chapter Index
 - Follow [`templates/02-cross-chapter-index.md`](templates/02-cross-chapter-index.md).
 - Run deterministic aggregation + analytical synthesis across all `uNN-*.json` files to produce:
@@ -74,7 +79,7 @@ Measured on *Pirate Freedom* (`efe1daf4` → `b6e860ab`):
   - Plain, concrete, present-tense English (`< 45` words per item/visit/event note, curly quotes, zero meta-jargon, zero exclamation marks).
   - Real `STAGE` file (`live`) in every new/rebuilt sheet directory (`data/<sheet>/STAGE`).
   - Zero duplicate visit notes (`0%` duplication on timelines), zero card piercings or edge crossings at 1x on genealogies, zero unvisited settlement pins on maps, zero mechanical polygon filler.
-- Run **multi-round real PNG visual QA** (headless Chromium rendering full plates + 4 quadrant crops + desktop `1360x900` and mobile `390x844` interactive reader views) and inspect every PNG directly before proceeding to Stage 5.
+- Run **multi-round real PNG visual QA** (headless Chromium rendering full plates + 4 quadrant crops + desktop `1360x900` and mobile `390x844` interactive reader views; use `tools/world.py` `ChromiumCDP` rather than `--virtual-time-budget` for Canvas2D land maps so async plate draws settle) and inspect every PNG directly before proceeding to Stage 5. Follow the Engine & Visual Micro-Checklist in [`templates/03-cold-room-blueprint.md`](templates/03-cold-room-blueprint.md).
 
 ### Stage 5 — Post-Draft Reconciliation, Leakage Gate & Quality Evaluation
 1. **Legacy Diff & Regression Check:** Compare the finished cold-room sheets against prior `HEAD` artifacts:
@@ -82,7 +87,7 @@ Measured on *Pirate Freedom* (`efe1daf4` → `b6e860ab`):
    - Check `data/collection.json` aliases, `data/comparisons.json`, `data/tours.json`, `data/taxonomy.json`, `data/works/<subject>.json`, `data/plates/<subject>.json`, `docs/briefs/<subject>.md`, `docs/readings/<subject>.md` for broken hash links or stale summaries; update them cleanly.
    - Reconcile `tests/` pins: preserve genuine canon/epistemic invariants (e.g., never merging separate disguised people, never closing an open ending, never fabricating unverified itineraries) and cleanly update obsolete pre-crawl count/index pins with clear factual comments.
 2. **Leakage Gate (Mandatory for copyrighted works):**
-   Run `python3 "$CORPUS_DIR/tools/check_leakage.py"` against all modified public files in this repository to confirm **0 verbatim spans >= 12 words**, 0 private repo URLs/names, and 0 local paths.
+   Run `python3 "$CORPUS_DIR/tools/check_leakage.py"` against all modified public files in this repository (including `research/plans/cold-room/` docs) to confirm **0 verbatim spans >= 12 words**, **0 private repo names/URLs or local paths**, and **`indexed > 0 n-grams`** (the script fails loudly if 0 corpus texts or 0 targets are scanned).
 3. **Full Mythograph Verification Gate:**
    - `node tools/check.js --spec data/<sheet>/map.json` (for every sheet in group)
    - `node tools/review.js --spec data/<sheet>/map.json --json` (`0 must`, `0 severe look`)

@@ -53,3 +53,24 @@ Before writing a single line of generator code, prove that **every single unit (
 - **>= 95% of narrative units** (target: **100%**) have at least one dedicated, primary-cited artifact target.
 - Every major cross-chapter thread in Matrix 5 (Epistemic & Mystery Cross-Index) has an explicit visual home.
 - Zero legacy `data/<sheet>/` files or pre-crawl dossiers are cited as design inputs.
+
+---
+
+## 4. Engine & Visual Micro-Checklist (Before Authoring Stage 4)
+
+Check these Mythograph engine and gate constraints upfront to avoid avoidable compile/review loops:
+
+- **Earth map coordinates (`land`):** Inspect Natural Earth coastline bounds (`land-base.json`) and mathematically project real lat/lon onto the plate before writing `places.json` — never eyeball island or port positions.
+- **Title tuples (`places.titles`):** Tuple order is `[x, y, angle, size, kind]` (angle precedes size).
+- **Undirected passages (`passages.json`):** Keep one entry per undirected pair (`A -> B`); duplicate reverse pairs trigger ambiguous-passage validation errors.
+- **Analytical boards (`diagram:board` v2):**
+  - Keep card `title` and `name` concise (`<= 7` words) to pass `review.js`'s `Long caption` rule.
+  - Keep `cartouche` cleanly inside the plate frame (`y >= 92` with `>= 6px` parchment clearance above the top band).
+  - Conditional styling field `when` must be an object (e.g., `{ hypothesis: "closed-loop", ... }`), not an array.
+- **Hardened Wave 0 `review.js` gates (all sheets must return `[]`):**
+  - Zero zoom-1 genealogy orphan nodes and zero `Hidden genealogy edges` warnings.
+  - Zero `Link through timeline label` vertical riser collisions; check all presets (including reading-order projection) for crossing leader elbows.
+  - Zero exterior perimeter detours, card piercings, or cartouche-on-roof collisions.
+- **Cross-sheet deep links:** Every `#sheet?event=...`, `#sheet?node=...`, `#sheet?item=...`, or `#sheet?visit=...` link must pass `node tools/lint-canon.js` with `0 errors`.
+- **Interactive reader screenshots:** Capture Canvas2D land maps via `tools/world.py` (`ChromiumCDP`) rather than `--virtual-time-budget` so async Canvas2D plate rendering settles before screenshotting.
+- **Public-repo hygiene:** Keep all public files (`research/plans/cold-room/`, `docs/`, `data/`, `tools/`) free of private corpus repo names and local paths (use `$CORPUS_DIR` in docs).
