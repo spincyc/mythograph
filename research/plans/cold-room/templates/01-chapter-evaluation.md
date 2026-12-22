@@ -11,10 +11,10 @@ Write two sibling files per unit in the private corpus repository:
 ## Cold-Room Rules for Chapter Evaluators
 
 1. **Read zero legacy Mythograph files.** Do not open `spincyc/mythograph/data/**`, `research/**`, or prior crawl outputs. Read only the unit's primary text from `books/<group>/<work_id>/paragraphs.jsonl` and `chapters/`.
-2. **Read every single paragraph.** Dump the unit from `paragraphs.jsonl` annotated with `[p=<p>, pp.<page>]` and evaluate from paragraph 1 through the final paragraph.
-3. **Preserve exact text spellings.** Record place, ship, and character names exactly as spelled in the primary text (including author idiosyncrasies such as *Magdelena*, *Duquesa de Corruna*, *San Vincente de Zaragozza*, *San Felipo*).
-4. **Separate fact from narrator spin.** When a first-person or limited narrator rationalizes, contradicts a prior memory, omits an interval, or reveals an anachronism unintentionally, record both `what_chris_says` (narrator's surface framing) and `what_text_signals` (underlying textual clue).
-5. **No verbatim bloat.** Summarize in crisp original prose (`< 10` consecutive source words); quote only exact 1–4 word proper nouns, ship names, foreign terms, or key slang clues.
+2. **Read every single paragraph (respecting word budgets).** Dump the unit from `paragraphs.jsonl` annotated with `[p=<p>, pp.<page>]` (or `[p=<p>]` for unpaginated EPUBs — leave `page` as `null`, never fabricate print page numbers) and evaluate from paragraph 1 through the final paragraph. Every evaluator lane MUST stay `<= 22,000` words AND `<= 6` units; mega-chapters `> 22,000` words get a standalone lane, and units `> 30,000` words (or single-unit novellas) are read in sequential `<= 16,000`-word scene-break paragraph windows merged into one validated `uNN-<unit>.json`.
+3. **Preserve exact text spellings & Dramatis Personae provenance.** Record place, ship, warren, faction, and character names exactly as spelled in the primary text. Tag authorial *Dramatis Personae*, *Proper Names*, and *Glossary* units with `"unit_source": "dp_glossary"` (vs. `"narrative_unit"`) so Stage 2 catches DP omissions, misdirections, and post-story spoilers.
+4. **Separate fact from narrator spin.** When a first-person or limited narrator rationalizes, contradicts a prior memory, omits an interval, or reveals an anachronism unintentionally, record both `what_narrator_says` (surface framing) and `what_text_signals` (underlying textual clue).
+5. **No verbatim bloat & strict field names.** Summarize in crisp original prose (`< 10` consecutive source words); quote only exact 1–4 word proper nouns, ship names, foreign terms, or key slang clues. Use the exact schema keys below (`item` — never `name` — inside `objects_vessels_custody`; `{ "callbacks_to_earlier": [...], "forward_hooks": [...] }` object — never a flat array — for `cross_chapter_hooks`; strict enums `"present" | "mentioned"`, `"visited" | "mentioned"`, `"canonical" | "inferred" | "disputed" | "false-belief"`).
 
 ---
 
@@ -177,8 +177,8 @@ Write two sibling files per unit in the private corpus repository:
 
 ## Automated Completion Gate (Stage 1)
 
-Before moving to Stage 2, run a Python validator over `chapters/uNN-*.json` asserting:
-- Count of unit JSON files equals `meta.json` unit count (100%).
-- Every JSON parses cleanly and contains all 11 top-level keys.
-- Every `p`, `p_start`, `p_end`, `first_p` and `page`, `page_start`, `page_end`, `first_page` lies inside that unit's exact bounds in `paragraphs.jsonl`.
-- Every narrative chapter has `>= 2` scenes (unless a short framing preface/epilogue).
+Before moving to Stage 1.5 / Stage 2 (and after **each** book in a multi-book series), run `python3 "$CORPUS_DIR/tools/validate_cold_room.py" --strict-enums --book-dir ... --chapters-dir ...` asserting:
+- Count of unit JSON files equals non-empty `paragraphs.jsonl` unit count (100%).
+- Every JSON parses cleanly, contains all 17 required top-level keys, and uses strict enum values (`presence`, `visited_or_mentioned`, epistemic tiers).
+- Every `p`, `p_start`, `p_end`, `first_p` and non-null `page`, `page_start`, `page_end`, `first_page` lies inside that unit's exact bounds in `paragraphs.jsonl`.
+- Every narrative chapter has `>= 2` scenes (unless a short epigraph, preface, glossary, or epilogue); mega-chapters (`> 22,000` words) log their internal paragraph-window coverage cleanly.

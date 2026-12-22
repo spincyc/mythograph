@@ -9,6 +9,26 @@ Deliverables in the private corpus repository:
 
 ---
 
+## Multi-Book Scaling Tiers & Hierarchical Rollups
+
+For single volumes and duologies, run one unified Stage 1.5 + Stage 2 pass. For longer series (`3` to `30+` books), flat single-file alias maps and monolithic cross-indexes degrade — scale deterministically across four rollup tiers:
+
+| Series Scale | Rollup Architecture | Required Artifacts under `$CORPUS_DIR/extractions/<group>/cold-room/` |
+| --- | --- | --- |
+| **1–2 Books** *(Pilot / Duology)* | Single-tier | `aliases.json`, `cross-index.{json,md}` |
+| **3–5 Books** *(e.g. Coldfire)* | **2-Tier:** Unit -> Book Checkpoint -> Series Master | `<book>/book-aliases.json` + `<book>/book-cross-index.{json,md}` -> `series-aliases.json` + `master-cross-index.{json,md}` |
+| **6–15 Books** *(e.g. Solar Cycle)* | **3-Tier:** Unit -> Book -> Sub-Series Arc -> Series Master + Typed Entity Registry | Per-book rollups -> per-arc rollups (`new-sun`, `long-sun`, `short-sun`) -> `entities.json` (typed `forms`, `memory-transfer`, `possession`, `time-loop`, `disputed` edges) -> `master-cross-index.{json,md}` |
+| **15+ Books / >2M Words** *(e.g. Malazan)* | **4-Tier Sharded:** Unit -> Book -> Sub-Series (6) -> Domain-Sharded Master Registry | Per-book rollups -> 6 sub-series rollups -> `entities/{characters,places,formations_factions,power_systems,artifacts,chronology}.json` + `dp-vs-narrative-audit.json` + `calendar-seams.md` + `master-cross-index.md` |
+
+### Canonical Entity Registry Contract (`entities.json` — Mandatory for 6+ Books)
+Every recurring entity receives one stable immutable ID (`char_id`, `place_id`, `formation_id`, `power_id`, `artifact_id`) plus explicit typed cross-book linkage:
+- **`surface_aliases`:** Genuine spelling/short-name variants folded automatically (e.g., `"Portobello" -> "Portobelo"`).
+- **`sequential_forms`:** One person's verified names, titles, disguises, or ascensions across books (mapped onto `forms[]` on one genealogy card, never erasing the shift).
+- **`transmission_or_composite_edges`:** Separate beings linked by `memory-transfer`, `possession`, `reincarnation`, `composite`, `creation`, `time-loop`, or `soletaken/d'ivers` — **never folded into `surface_aliases`**.
+- **`dp_vs_narrative_status`:** Flags whether an entity appears in a book's *Dramatis Personae* / *Glossary*, in narrative text only (unlisted/hidden POVs), or in DP/Glossary only (omitted or offstage actors).
+
+---
+
 ## Stage 1.5 Prerequisite — Canonical Entity Alias Map (`aliases.json`)
 
 Parallel Stage 1 sub-agents inevitably emit minor surface variants (e.g., `"Portobelo"` vs. `"Portobello"`, `"San Vincente"` vs. `"Vincente"`). Before synthesizing Matrices 1–5:
@@ -85,4 +105,4 @@ Explicit directed edge list linking units across the entire book:
 - `from_locator` (`p`, `page`) → `to_locator` (`p`, `page`)
 - `summary` (concise plain English)
 
-**Stage 2 Gate:** Every single narrative unit (`u01..uNN`) must participate in at least one Matrix 1 sequence entry AND at least one cross-chapter link (unless truly isolated front/back matter). Zero unresolved contradictions between atomic chapter files may survive into Stage 3.
+**Stage 2 Gate:** Every single narrative unit (`u01..uNN`, across all volumes in scope) must participate in at least one Matrix 1 sequence entry AND at least one cross-chapter or cross-book link (unless truly isolated front/back matter). Zero unresolved contradictions between atomic chapter files may survive into Stage 3; genuine authorial timeline contradictions (such as Burn's Sleep calendar seams or frame-narrator date slips) MUST be preserved explicitly in Matrix 5 / `calendar-seams.md` rather than silently harmonized.

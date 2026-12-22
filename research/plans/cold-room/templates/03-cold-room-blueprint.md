@@ -67,14 +67,16 @@ Check these Mythograph engine and gate constraints upfront to avoid avoidable co
 - **Title tuples (`places.titles`):** Tuple order is `[x, y, angle, size, kind]` (angle precedes size).
 - **Undirected passages (`passages.json`):** Keep one entry per undirected pair (`A -> B`); duplicate reverse pairs trigger ambiguous-passage validation errors.
 - **Analytical boards (`diagram:board` v2):**
-  - Keep card `title` and `name` concise (`<= 7` words) to pass `review.js`'s `Long caption` rule.
-  - Keep `cartouche` cleanly inside the plate frame (`y >= 92` with `>= 6px` parchment clearance above the top band).
+  - Build on open parchment (`0` nested rectangular `band` enclosures) using subtle `rule` dividers, Roman numeral headings, sculpted `shape` silhouettes (pure uppercase `M/L/H/V/Q/C/Z` paths), and `3–5` curated `books[].routes` tours (`0%` duplicate/templated visits).
+  - Avoid combining `shape: "round"` with `line: "dashed"` (the renderer draws rectangular dashed corners past pill ends — use dashed `box` or solid `round` instead).
+  - Keep card `title` and `name` concise (`<= 7` words) and avoid `review.js` jargon terms (`ledger`, `dossier`, `epistemic`, `analytical`, `provenance`, etc.) in visible copy.
+  - Keep `cartouche` cleanly inside the plate frame (`y >= 92` with `>= 6px` parchment clearance above the top divider).
   - Conditional styling field `when` must be an object (e.g., `{ hypothesis: "closed-loop", ... }`), not an array.
-- **Hardened Wave 0 `review.js` gates (all sheets must return `[]`):**
-  - Zero zoom-1 genealogy orphan nodes and zero `Hidden genealogy edges` warnings.
-  - Zero `Link through timeline label` vertical riser collisions; check all presets (including reading-order projection) for crossing leader elbows.
-  - Zero exterior perimeter detours, card piercings, or cartouche-on-roof collisions.
-- **Cross-sheet deep links:** Every `#sheet?event=...`, `#sheet?node=...`, `#sheet?item=...`, or `#sheet?visit=...` link must pass `node tools/lint-canon.js` with `0 errors`.
-- **Side-by-side PNG benchmark gate:** Render and inspect every finished plate next to the strongest sibling model sheet of its form (`beowulf`/`yggdrasil`/`xibalba` for cutaways, `treasure-island`/`solar-blue-green` for maps, `dune-genealogy` for trees, `examples/board/` for boards). Reject and redraw any clipart elevation, generic box-slide board, zoom-1 severed genealogy quadrant, or fragmented protagonist route before proceeding to Stage 5.
+- **Hardened Wave 0 `review.js` & single-sheet `depth.js` staging gates (EVERY sheet must clear `0 must` AND `0 look` before Stage 5):**
+  - Zero zoom-1 genealogy orphan nodes, `0` hidden primary edges (`target: 0` hidden edges total), `0` crossings, `0` card/annotation piercings, and `0` exterior perimeter wire detours.
+  - Zero `Link through timeline label` vertical riser collisions; check all presets (including reading-order projection) for crossing leader elbows and balanced piecewise segment weights.
+  - Zero cartouche-on-roof collisions, zero `Crossing board links`, zero `Long caption` / `Capitals in a heading` / `Jargon` findings, and `status: "pass"` / `depthScore: 1` in `tools/depth.js`.
+  - Verify core vs. companion `map.json` registration (`brief`, `companion`, `STAGE=live`) and remember that adding a brand-new `book-NN.json` to a previously `books: []` sheet updates local-book counts by `+1` in `tests/{evidence,guide,inventory}.test.js`.
+- **Side-by-side PNG benchmark gate (Parchment + Obsidian `relief` + Ink + 4× 2× quadrant crops):** Render and inspect every finished plate next to the strongest sibling model sheet of its form (`beowulf`/`yggdrasil`/`xibalba` for cutaways, `treasure-island`/`solar-blue-green` for maps, `dune-genealogy`/`sorcerers-house-genealogy`/`pirate-freedom-genealogy` for trees, `sorcerers-house-letters`/`wizard-knight-oaths`/`pirate-freedom-board` for boards). Reject and redraw any clipart elevation, generic box-slide board, zoom-1 severed genealogy quadrant, or fragmented protagonist route before proceeding to Stage 5.
 - **Interactive reader screenshots:** Capture Canvas2D land maps via `tools/world.py` (`ChromiumCDP`) rather than `--virtual-time-budget` so async Canvas2D plate rendering settles before screenshotting.
 - **Public-repo hygiene:** Keep all public files (`research/plans/cold-room/`, `docs/`, `data/`, `tools/`) free of private corpus repo names and local paths (use `$CORPUS_DIR` in docs).
