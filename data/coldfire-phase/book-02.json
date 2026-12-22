@@ -1,38 +1,90 @@
 {
   "title": "Dominion",
-  "series": "The Coldfire Trilogy",
   "unit": "book",
+  "series": "The Coldfire Trilogy",
+  "limits": "Covers Gerald Tarrant’s Year 613 entry into the Forbidden Forest, Amoril’s restoration from wolf flesh, and Faith’s encounter in Dominion (in Nightborn: Coldfire Rising, DAW Books, 2023).",
   "sources": [
-    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Prologue, pp. 11–19",
-    "C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), pp. 246–294"
+    "C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), Year 613",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Prologue"
   ],
   "routes": [
     {
-      "name": "Price of Dominion",
-      "stops": ["Merentha Pact", "Forest Dominion"],
+      "name": "The Hunter’s Forest Dominion",
+      "major": true,
+      "tint": "#623878",
+      "time": "Year 613 A.S.",
+      "note": "Shows how Gerald Tarrant binds Amoril, rides out the Forest’s raw earth-fae storm, shifts from bloodthirst to fear-feeding, and challenges the Church.",
+      "refs": [
+        0,
+        1
+      ],
+      "stops": [
+        "Merentha sacrifice pact",
+        "Earth fae",
+        "Dark fae",
+        "Dominion forest canopy"
+      ],
       "visits": [
         {
-          "id": "b2-price-of-dominion/merentha-pact-1",
-          "place": "Merentha Pact",
-          "label": "Merentha pact",
-          "locator": "Black Sun Rising, Prologue, p. 17; Dominion, p. 246",
-          "note": "Centuries after his Merentha slaughter, Tarrant still endures homeless hunger under the Unnamed.",
-          "refs": [0, 1]
+          "id": "dom-for/pact",
+          "place": "Merentha sacrifice pact",
+          "label": "Three centuries after Merentha’s altar",
+          "locator": "Dominion (Year 613); Black Sun Rising Prologue",
+          "note": "Still dependent on compelled farmhouse tankards of human blood, the exiled Prophet crosses Serpent Straits seeking stronger prey inside the Forbidden Forest.",
+          "refs": [
+            0,
+            1
+          ],
+          "links": [
+            {
+              "label": "Timeline · Merentha sacrifice",
+              "hash": "#coldfire-timeline?event=cf-merentha-sacrifice"
+            }
+          ]
         },
         {
-          "id": "b2-price-of-dominion/forest-dominion-2",
-          "place": "Forest Dominion",
-          "label": "Forest Dominion",
-          "locator": "Dominion, pp. 247, 263, 293",
-          "note": "Mastering Jahanna’s whirlpool lets him bind Amoril, transcend physical blood, and feed on terror.",
-          "refs": [1]
+          "id": "dom-for/earth",
+          "place": "Earth fae",
+          "label": "Aurora-bright surges and Amoril’s blade",
+          "locator": "Dominion (Year 613)",
+          "note": "Tarrant channels earth-fae stored in his coldfire sword to twist a dying mutant white wolf back into pale sorcerer Amoril under lifelong oath.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Timeline · Amoril bound",
+              "hash": "#coldfire-timeline?event=cf-dominion-amoril"
+            }
+          ]
+        },
+        {
+          "id": "dom-for/dark",
+          "place": "Dark fae",
+          "label": "Taming the Forest’s reactive maelstrom",
+          "locator": "Dominion (Year 613)",
+          "note": "Drawn by wounded knight Faith’s bright terror, Tarrant raises a reflexive barrier that snaps the Forest’s howling dark currents under his will.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Timeline · Faith spared",
+              "hash": "#coldfire-timeline?event=cf-dominion-faith"
+            }
+          ]
+        },
+        {
+          "id": "dom-for/canopy",
+          "place": "Dominion forest canopy",
+          "label": "Twilight canopy and a coming war",
+          "locator": "Dominion (Year 613)",
+          "note": "Shedding crude bloodlust for pure fear-feeding, the Hunter resolves to weave a perpetual twilight canopy and sends Faith south to summon a Church crusade.",
+          "refs": [
+            0
+          ]
         }
-      ],
-      "refs": [0, 1],
-      "major": true,
-      "tint": "#7c2f3b",
-      "time": "c. 345 & 613 A.S.",
-      "note": "First published in 2012 and revised in 2023 as Year 613; Tarrant turns his Merentha compact into Forest Dominion."
+      ]
     }
   ]
 }

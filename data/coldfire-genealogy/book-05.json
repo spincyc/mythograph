@@ -1,121 +1,353 @@
 {
   "title": "Crown of Shadows",
   "series": "The Coldfire Trilogy",
-  "unit": "book",
+  "limits": "Covers Crown of Shadows (DAW Books, 1995), from the ~1242 Eighth Purge through Mount Shaitan, River Lethe, and the 1248 epilogues; Riven Forrest and the Black Ridge stranger stay open.",
   "sources": [
-    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Prologue & Ch. 5, pp. 14–78",
-    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 19 & 36–39, pp. 194–442",
-    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 40–45, pp. 443–496"
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Prologue",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 9",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 40",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 43",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 5",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 20",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 30",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 7",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 39",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 12",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 34",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 26",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 36",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 42",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 38",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 18",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 44",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 45",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 19",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 27",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 17",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 21",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 33",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 14"
   ],
   "routes": [
     {
-      "name": "Merentha Heirs & Silversmith Bond",
-      "stops": ["Reginal Tarrant", "Samiel Tarrant", "Gresham Alder", "Andrys Tarrant", "Narilka Lessing"],
+      "name": "Merentha purge, Shaitan and Lethe",
+      "time": "~1242 & 1248 A.S.",
+      "major": true,
+      "note": "Follows House Tarrant’s Eighth Purge and Andrys’s marriage beside Tarrant’s Shaitan sacrifice, Patriarch Jaxom’s Lethe seal, Riven Forrest, and Black Ridge Pass.",
+      "stops": [
+        "Samiel Tarrant",
+        "Andrys Tarrant",
+        "Gresham Alder",
+        "Narilka Lessing",
+        "Amoril",
+        "Damien Vryce",
+        "Gerald Tarrant",
+        "Patriarch Jaxom IV",
+        "Riven Forrest",
+        "Unnamed Stranger"
+      ],
       "visits": [
         {
-          "id": "b5-merentha-heirs-silversmith-bond/reginal-tarrant-1",
-          "place": "Reginal Tarrant",
-          "label": "Reginal Tarrant",
-          "locator": "Crown of Shadows, Prologue, p. 14",
-          "note": "Slain with six children when Samiel claims the forbidden Neocount’s coronet.",
-          "refs": [0]
-        },
-        {
-          "id": "b5-merentha-heirs-silversmith-bond/samiel-tarrant-2",
+          "id": "cos-arc/samiel-tarrant",
           "place": "Samiel Tarrant",
-          "label": "Samiel Tarrant",
-          "locator": "Crown of Shadows, Prologue, p. 14",
-          "note": "Eldest son whose ambition triggers Gerald’s eighth family purge.",
-          "refs": [0]
+          "label": "Eighth Tarrant purge",
+          "locator": "B3 Prologue, pp. 14–19",
+          "note": "Claiming Merentha’s forbidden coronet brings the immortal founder home to cut down Samiel and the whole household.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Merentha eighth purge",
+              "hash": "#coldfire-timeline?event=cf-merentha-massacre"
+            }
+          ]
         },
         {
-          "id": "b5-merentha-heirs-silversmith-bond/gresham-alder-3",
-          "place": "Gresham Alder",
-          "label": "Gresham Alder",
-          "locator": "Crown of Shadows, Ch. 5, p. 69",
-          "note": "Jaggonath armorer who crafts Andrys’s coronet and trains Narilka Lessing.",
-          "refs": [0]
-        },
-        {
-          "id": "b5-merentha-heirs-silversmith-bond/andrys-tarrant-4",
+          "id": "cos-arc/andrys-tarrant",
           "place": "Andrys Tarrant",
-          "label": "Andrys Tarrant",
-          "locator": "Crown of Shadows, Ch. 40 & 43, pp. 443, 473",
-          "note": "Confronts Gerald in the library, accepts his staged death, and restores Merentha.",
-          "refs": [2]
+          "label": "Eighth Survivor’s crusade",
+          "locator": "B3 Prologue, Ch. 9, 40, 43",
+          "note": "Coerced by Calesta into leading the Forest strike in replica armor, Andrys claims the Hunter’s execution and weds in peace.",
+          "refs": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "links": [
+            {
+              "label": "Jaggonath riots and Andrys",
+              "hash": "#coldfire-timeline?event=cf-cos-andrys-riots"
+            },
+            {
+              "label": "Merentha wedding",
+              "hash": "#coldfire-timeline?event=cf-cos-merentha-wedding"
+            }
+          ]
         },
         {
-          "id": "b5-merentha-heirs-silversmith-bond/narilka-lessing-5",
+          "id": "cos-arc/gresham-alder",
+          "place": "Gresham Alder",
+          "label": "Replica sun regalia",
+          "locator": "B3 Ch. 5, 20, 30",
+          "note": "Master smith Gresham finishes Andrys’s Revivalist breastplate and blesses Narilka when she rides north after him.",
+          "refs": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "cos-arc/narilka-lessing",
           "place": "Narilka Lessing",
-          "label": "Narilka Lessing",
-          "locator": "Crown of Shadows, Ch. 39 & 43, pp. 440, 473",
-          "note": "Helps slay Amoril atop Black Keep and weds Andrys at Merentha.",
-          "refs": [1, 2]
+          "label": "Slays Amoril and weds",
+          "locator": "B3 Ch. 7, 39, 43",
+          "note": "Braving the collapsing Forest to save Andrys, Narilka flips mutated Amoril to his death and enters Merentha as bride.",
+          "refs": [
+            7,
+            8,
+            3
+          ]
+        },
+        {
+          "id": "cos-arc/amoril",
+          "place": "Amoril",
+          "label": "Trace-blood betrayal at keep",
+          "locator": "B3 Ch. 12, 34, 39",
+          "note": "Surrendering Tarrant’s blood to The Unnamed buys Amoril a freezing remaking before his fatal parapet plunge.",
+          "refs": [
+            9,
+            10,
+            8
+          ]
+        },
+        {
+          "id": "cos-arc/damien-vryce",
+          "place": "Damien Vryce",
+          "label": "Resigns priesthood for Shaitan",
+          "locator": "B3 Ch. 26, 36, 42",
+          "note": "Laying down his vows to escort Tarrant up Mount Shaitan, Damien survives to hold the dying Patriarch upright in River Lethe.",
+          "refs": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "id": "cos-arc/gerald-tarrant",
+          "place": "Gerald Tarrant",
+          "label": "Supreme Shaitan self-sacrifice",
+          "locator": "B3 Ch. 36, 38, 40",
+          "note": "Voluntarily surrendering his own life in Shaitan’s crater destroys Calesta, ends his compact, and fractures the old sorcery.",
+          "refs": [
+            12,
+            14,
+            2
+          ],
+          "links": [
+            {
+              "label": "Mount Shaitan binding",
+              "hash": "#coldfire-timeline?event=cf-mount-shaitan"
+            },
+            {
+              "label": "Shaitan self-sacrifice",
+              "hash": "#coldfire-phase?item=work-shaitan-binding"
+            },
+            {
+              "label": "Phase III self-sacrifice",
+              "hash": "#coldfire-phase?item=phase-3-self-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "cos-arc/patriarch-jaxom",
+          "place": "Patriarch Jaxom IV",
+          "label": "River Lethe arterial seal",
+          "locator": "B3 Ch. 18, 42",
+          "note": "Awakened by Tarrant’s cobalt crystal, the seventy-two-year-old Patriarch sheds his blood in River Lethe to lock the new Pattern.",
+          "refs": [
+            15,
+            13
+          ],
+          "links": [
+            {
+              "label": "River Lethe arterial seal",
+              "hash": "#coldfire-timeline?event=cf-cos-lethe-seal"
+            },
+            {
+              "label": "Lethe arterial working",
+              "hash": "#coldfire-phase?item=work-lethe-seal"
+            }
+          ]
+        },
+        {
+          "id": "cos-arc/riven-forrest",
+          "place": "Riven Forrest",
+          "label": "Toast at Hunt Shoppe",
+          "locator": "B3 Ch. 44",
+          "note": "Raising warmed blood to the Hunter’s office portrait as “Dad,” extralegal tracker Riven leaves his lineage unanswered.",
+          "refs": [
+            16
+          ],
+          "links": [
+            {
+              "label": "Riven Forrest epilogue",
+              "hash": "#coldfire-timeline?event=cf-riven-born"
+            }
+          ]
+        },
+        {
+          "id": "cos-arc/black-ridge-stranger",
+          "place": "Unnamed Stranger",
+          "label": "Identity-suicide loophole",
+          "locator": "B3 Ch. 45",
+          "note": "Watching the Forest burn at Black Ridge Pass, a dark-eyed marksman explains how renouncing one’s self might endure.",
+          "refs": [
+            17
+          ],
+          "links": [
+            {
+              "label": "Black Ridge dawn",
+              "hash": "#coldfire-timeline?event=cf-cos-black-ridge-dawn"
+            },
+            {
+              "label": "Identity-suicide loophole",
+              "hash": "#coldfire-phase?item=work-identity-loophole"
+            }
+          ]
         }
       ],
-      "refs": [0, 1, 2],
-      "tint": "#9a2d22",
-      "time": "1248–1249 A.S.",
-      "note": "After the eighth Merentha purge, Andrys unites with silversmith’s apprentice Narilka Lessing to end Amoril and rebuild House Tarrant."
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
     },
     {
-      "name": "Iezu Brood & Pattern Rebirth",
-      "stops": ["Karril", "Saris", "Mother of the Iezu", "Riven Forrest", "Damien Vryce", "Patriarch Jaxom IV"],
+      "name": "The Unnamed and Shaitan’s Iezu brood",
+      "time": "1248 A.S.",
+      "note": "Separates planetary Dark-Fae entity The Unnamed from the stranded alien Mother on Mount Shaitan and traces Karril, Calesta, and Saris.",
+      "stops": [
+        "The Unnamed",
+        "Mother of the Iezu",
+        "Karril",
+        "Calesta",
+        "Saris"
+      ],
       "visits": [
         {
-          "id": "b5-iezu-brood-pattern-rebirth/karril-1",
-          "place": "Karril",
-          "label": "Karril",
-          "locator": "Crown of Shadows, Ch. 19, p. 195",
-          "note": "Guides Damien into Hell to secure a one-longmonth reprieve from the Unnamed.",
-          "refs": [1]
+          "id": "cos-powers/the-unnamed",
+          "place": "The Unnamed",
+          "label": "Planetary dark-fae patron",
+          "locator": "B3 Ch. 12, 19, 34",
+          "note": "Independent of Shaitan’s nest, the malice-born collective grants Tarrant a one-month reprieve from Hell before losing its claim.",
+          "refs": [
+            9,
+            18,
+            10
+          ],
+          "links": [
+            {
+              "label": "Tarrant’s Hell reprieve",
+              "hash": "#coldfire-timeline?event=cf-cos-tarrant-hell"
+            },
+            {
+              "label": "Dark Fae current",
+              "hash": "#coldfire-phase?item=fae-dark"
+            }
+          ]
         },
         {
-          "id": "b5-iezu-brood-pattern-rebirth/saris-2",
-          "place": "Saris",
-          "label": "Saris",
-          "locator": "Crown of Shadows, Ch. 43, p. 475",
-          "note": "Stands with Karril at Andrys’s wedding after Erna’s Pattern transforms.",
-          "refs": [2]
-        },
-        {
-          "id": "b5-iezu-brood-pattern-rebirth/mother-of-the-iezu-3",
+          "id": "cos-powers/mother-iezu",
           "place": "Mother of the Iezu",
-          "label": "Mother of the Iezu",
-          "locator": "Crown of Shadows, Ch. 38, p. 407",
-          "note": "Resurrects Tarrant mortal on Shaitan and draws a spark from his dying Hunter self.",
-          "refs": [1]
+          "label": "Alien starship on Shaitan",
+          "locator": "B3 Ch. 27, 36, 38",
+          "note": "Nesting inside the volcano, the stranded living vessel reveals how she blended human soul-strands to create her children.",
+          "refs": [
+            19,
+            12,
+            14
+          ],
+          "links": [
+            {
+              "label": "Iezu origin seam",
+              "hash": "#coldfire-phase?item=seam-iezu-origin"
+            }
+          ]
         },
         {
-          "id": "b5-iezu-brood-pattern-rebirth/riven-forrest-4",
-          "place": "Riven Forrest",
-          "label": "Riven Forrest",
-          "locator": "Crown of Shadows, Ch. 44, p. 480",
-          "note": "Emerges as the new Iezu spawned from the Hunter’s discarded spark.",
-          "refs": [2]
+          "id": "cos-powers/karril",
+          "place": "Karril",
+          "label": "Karril breaks Iezu law",
+          "locator": "B3 Ch. 17–21, 33, 36",
+          "note": "Escorting Damien into Hell and shielding Tarrant on Shaitan’s flank, Karril risks his Mother’s judgment to block Calesta.",
+          "refs": [
+            20,
+            21,
+            22,
+            12
+          ]
         },
         {
-          "id": "b5-iezu-brood-pattern-rebirth/damien-vryce-5",
-          "place": "Damien Vryce",
-          "label": "Damien Vryce",
-          "locator": "Crown of Shadows, Ch. 38 & 45, pp. 422, 488",
-          "note": "Heals Tarrant’s human heart and bids his nameless friend farewell at Black Ridge.",
-          "refs": [1, 2]
+          "id": "cos-powers/calesta",
+          "place": "Calesta",
+          "label": "Symbiote predator defeated",
+          "locator": "B3 Ch. 9, 36, 38",
+          "note": "Bound indivisibly to Tarrant’s flesh and soul at Shaitan’s rim, sadistic brother Calesta is consumed by the Binding.",
+          "refs": [
+            1,
+            12,
+            14
+          ],
+          "links": [
+            {
+              "label": "Mount Shaitan binding",
+              "hash": "#coldfire-timeline?event=cf-mount-shaitan"
+            }
+          ]
         },
         {
-          "id": "b5-iezu-brood-pattern-rebirth/patriarch-jaxom-iv-6",
-          "place": "Patriarch Jaxom IV",
-          "label": "Patriarch Jaxom IV",
-          "locator": "Crown of Shadows, Ch. 42, p. 460",
-          "note": "Yields his own life in the River Lethe to seal Self-Sacrifice across Erna.",
-          "refs": [2]
+          "id": "cos-powers/saris",
+          "place": "Saris",
+          "label": "Saris at the Merentha wedding",
+          "locator": "B3 Ch. 14, 43",
+          "note": "Having warded Narilka against Calesta’s lures, Saris masks the wedding storm and weighs Karril’s proposal of Iezu parenthood.",
+          "refs": [
+            23,
+            3
+          ]
         }
       ],
-      "refs": [1, 2],
-      "major": true,
-      "tint": "#5c3d75",
-      "time": "1249 A.S.",
-      "note": "Karril, Saris, Damien, and the Mother of the Iezu witness Calesta’s death, Tarrant’s mortal rebirth, Riven’s birth, and Jaxom’s offering."
+      "refs": [
+        9,
+        18,
+        10,
+        19,
+        12,
+        14,
+        20,
+        21,
+        22,
+        1,
+        23,
+        3
+      ]
     }
   ]
 }

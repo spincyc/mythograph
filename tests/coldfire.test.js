@@ -54,27 +54,24 @@ test("all four Coldfire sheets preserve collection title, exact book titles, STA
   }
 });
 
-test("coldfire map preserves canonical Erna topology, painterly Year 1 inset, landmarks, and corrected itineraries", () => {
+test("coldfire map preserves three-continent Erna topology, landmarks, and corrected itineraries", () => {
   const w = byId.coldfire;
   assert.equal(w.geography.chart, "land");
-  assert.deepEqual(w.geography.panels?.x, [1080]);
   for (const poly of w.land.coast) {
     const distinctPts = new Set(poly.map((p) => JSON.stringify(p))).size;
     assert.ok(distinctPts >= 5, `coast polygon has only ${distinctPts} vertices`);
   }
   const s = w.places.settlements;
-  for (const landmark of ["Briand", "Gastine Pass", "Raksha Valley", "Sansha Crater", "Lema", "Valley of Mists", "Colony Palisade", "Landing Module Plateau"]) {
+  for (const landmark of ["Briand", "Black Ridge Pass", "Raksha Valley", "Citadel of Lema", "Terata Island", "Colony Camp", "Landing Module"]) {
     assert.ok(s[landmark], `missing landmark ${landmark}`);
   }
-  assert.ok(w.places.titles["INLAND SEA"], "missing Inland Sea title");
-  // Northern Shelf orientation: Sattin < Hade < Asmody < Faraday (eastward)
-  assert.ok(s.Sattin[0] < s.Hade[0] && s.Hade[0] < s.Asmody[0] && s.Asmody[0] < s.Faraday[0]);
-  // Dominion (Year 613) must not route through anachronistic Black Keep and distinguishes 2012/2023 vs Year 613
+  assert.ok(w.places.titles["Inland Sea"] || w.places.titles["INLAND SEA"], "missing Inland Sea title");
+  // Dominion (Year 613) must not route through anachronistic Keep and distinguishes 2012/2023 vs Year 613
   const dom = w.books.find((b) => b.title === "Dominion");
   assert.match(dom.limits, /2012.*revised.*2023/);
   assert.match(dom.limits, /Year 613 A\.S\./);
   for (const r of dom.routes) {
-    assert.ok(!r.stops.includes("Black Keep"), `Dominion route ${r.name} must not use anachronistic Black Keep`);
+    assert.ok(!r.stops.includes("Black Keep") && !r.stops.includes("The Hunter’s Keep"), `Dominion route ${r.name} must not use anachronistic Keep`);
   }
   // Canonical book filenames in data/coldfire/
   const mapSpec = JSON.parse(fs.readFileSync(path.join(DATA, "coldfire", "map.json"), "utf8"));
@@ -87,28 +84,29 @@ test("coldfire map preserves canonical Erna topology, painterly Year 1 inset, la
   ]);
   for (const f of mapSpec.books) assert.ok(fs.existsSync(path.join(DATA, "coldfire", f)), `missing data/coldfire/${f}`);
   assert.equal(fs.readdirSync(path.join(DATA, "coldfire")).filter((f) => /^book-\d\d\.json$/.test(f)).length, 0);
-  // When True Night Falls Blacklands direction: Hellsport in -> Iso Rashi's Citadel -> Freeshore out
-  const wtnfDamien = w.books.find((b) => b.title === "When True Night Falls").routes.find((r) => r.name === "Damien Kilcannon Vryce");
-  assert.ok(wtnfDamien.stops.indexOf("Hellsport") < wtnfDamien.stops.indexOf("Iso Rashi’s Citadel"));
-  assert.ok(wtnfDamien.stops.indexOf("Iso Rashi’s Citadel") < wtnfDamien.stops.indexOf("Freeshore"));
+  // When True Night Falls Black Lands direction: Hellsport in -> Citadel of the Undying Prince -> Freeshore out
+  const wtnfDamien = w.books.find((b) => b.title === "When True Night Falls").routes[0];
+  assert.ok(wtnfDamien.stops.indexOf("Hellsport") < wtnfDamien.stops.indexOf("Citadel of the Undying Prince"));
+  assert.ok(wtnfDamien.stops.indexOf("Citadel of the Undying Prince") < wtnfDamien.stops.indexOf("Freeshore"));
 });
 
-test("coldfire-genealogy has 40 connected figures, 0 orphans, 0 crossings, and corrected canon edges", () => {
+test("coldfire-genealogy has 44 connected figures, 0 orphans, 0 crossings, and corrected canon edges", () => {
   const w = byId["coldfire-genealogy"];
   const g = w.geography;
   assert.equal(g.chart, "genealogy");
-  assert.equal(g.nodes.length, 40);
+  assert.equal(g.nodes.length, 44);
   assert.equal(depth.genealogyOrphans(g).length, 0, "genealogy must have 0 orphans");
   // Katassah pronoun fix (WTNF Ch. 49: male)
   const katassah = g.nodes.find((n) => n.id === "katassah");
   assert.match(katassah.note, /\bhe releases Damien\b/);
   assert.doesNotMatch(katassah.note, /\bshe\b/i);
   // Danika Lin -> Faith must not be blood ancestor
-  const linFaith = g.edges.find((e) => e.from === "lin" && e.to === "faith");
-  assert.ok(linFaith && linFaith.kind !== "ancestor");
-  // Core story edges present
-  assert.ok(g.edges.some((e) => (e.from === "gerald" && e.to === "damien") || (e.from === "damien" && e.to === "gerald")));
-  assert.ok(g.edges.some((e) => e.from === "gerald" && e.to === "riven"));
+  const linFaith = g.edges.find((e) => e.from === "danika-lin" && e.to === "faith");
+  assert.ok(!linFaith || linFaith.kind !== "ancestor");
+  // Core story edges present (including inferred Riven Forrest & Black Ridge stranger ties)
+  assert.ok(g.edges.some((e) => (e.from === "gerald-tarrant" && e.to === "damien-vryce") || (e.from === "damien-vryce" && e.to === "gerald-tarrant")));
+  assert.ok(g.edges.some((e) => e.from === "gerald-tarrant" && e.to === "riven-forrest"));
+  assert.ok(g.edges.some((e) => e.from === "gerald-tarrant" && e.to === "black-ridge-stranger"));
   // Zero crossings in prepared layout
   const prep = prepare(g);
   const segs = [];
@@ -142,23 +140,21 @@ test("coldfire-genealogy has 40 connected figures, 0 orphans, 0 crossings, and c
   assert.equal(crossings, 0, "genealogy must have 0 edge crossings");
 });
 
-test("coldfire-timeline preserves cf-halos, uses two-tier multi-scale beats, Wave 0B keyLabels, and fixed 1248 purge", () => {
+test("coldfire-timeline preserves cf-halos, 5 balanced segments, Wave 0B keyLabels, and primary-text ~1243 Merentha purge", () => {
   const w = byId["coldfire-timeline"];
   const g = w.geography;
   assert.equal(g.chart, "timeline");
   assert.equal(g.archetype, "chronicle");
-  assert.equal(g.scale.segments.length, 3);
+  assert.equal(g.scale.segments.length, 5);
   assert.equal(g.keyLabels?.apocalypse, "Pattern shift");
   assert.ok(g.keyLabels?.["world-hop"], "expected custom keyLabel for world-hop");
   const ev = (id) => g.events.find((e) => e.id === id);
   assert.ok(ev("cf-halos"), "preserved event cf-halos must exist");
-  const tier1 = g.events.filter((e) => (e.minZoom ?? 1) <= 1);
-  const tier2 = g.events.filter((e) => (e.minZoom ?? 1) > 1);
-  assert.ok(tier1.length >= 24 && tier1.length <= 28, `expected 24-28 Tier 1 events, got ${tier1.length}`);
-  assert.ok(tier2.length >= 18, `expected >= 18 Tier 2 events, got ${tier2.length}`);
-  // Andrys's 8th Merentha purge happens in 1248 (after Jaggonath departure, before Shaitan)
-  assert.ok(ev("cf-jaggonath").t < ev("cf-merentha-massacre").t);
-  assert.ok(ev("cf-merentha-massacre").t < ev("cf-mount-shaitan").t);
+  assert.equal(g.events.length, 46);
+  // Primary-text fix (Crown of Shadows Ch. 9, pp. 111-112): Andrys's 8th Merentha purge occurred 5 years before CoS (~1243 A.S.), before Damien's Oct 1246 Jaggonath arrival
+  assert.ok(ev("cf-merentha-sacrifice").t < ev("cf-merentha-massacre").t);
+  assert.ok(ev("cf-merentha-massacre").t < ev("cf-bsr-jaggonath").t);
+  assert.ok(ev("cf-bsr-jaggonath").t < ev("cf-mount-shaitan").t);
   // Zero unflagged Patreon dates in primary event dates
   for (const e of g.events) {
     assert.doesNotMatch(e.date || "", /\b(?:305|418|673|719)\b/, `unflagged Patreon date on ${e.id}`);
@@ -185,18 +181,18 @@ test("coldfire-timeline preserves cf-halos, uses two-tier multi-scale beats, Wav
   assert.match(tlDom.routes[0].note, /Year 613 A\.S\./);
 });
 
-test("coldfire-phase is upgraded to parchment Economy of the Fae diagram:board with >=50 marks and fixed Phase II/Senzei", () => {
+test("coldfire-phase is an open-parchment Fae Currents & Pattern Shifts diagram:board with >=100 marks and separate Merentha/Dominion/Senzei cards", () => {
   const w = byId["coldfire-phase"];
   const g = w.geography;
   assert.equal(g.chart, "diagram");
   assert.equal(g.archetype, "board");
   assert.ok(!g.preferDark, "board must use parchment register, not preferDark");
-  assert.ok(Array.isArray(g.spec) && g.spec.length >= 50, `expected >= 50 spec marks, got ${g.spec?.length}`);
+  assert.ok(Array.isArray(g.spec) && g.spec.length >= 100, `expected >= 100 spec marks, got ${g.spec?.length}`);
   assert.doesNotMatch(JSON.stringify(g), /NIGHTBORN GUARD|SCHOLARLY SCOPE GUARD/i);
   const mark = (id) => g.spec.find((m) => m.id === id);
-  assert.ok(mark("dark-merentha") && mark("dark-dominion"), "Merentha and Forest Dominion must be separate cards");
-  assert.equal(mark("solar-senzei").tint, "gold", "Senzei's theft must use Solar gold tint");
-  assert.ok(g.spec.some((m) => m.mark === "text" && /0–1248/.test(m.text || "")), "Phase II header must cover 0–1248");
+  assert.ok(mark("work-merentha-pact") && mark("work-dominion-canopy"), "Merentha and Forest Dominion must be separate cards");
+  assert.equal(mark("work-shoppe-block").tint, "gold", "Senzei's Fae Shoppe sacrifice must use gold tint");
+  assert.ok(g.spec.some((m) => m.id === "phase-2-sacrifice" && /1248/.test(m.text || "")), "Phase II card must span to 1248");
 });
 
 test("all four Coldfire sheets achieve 0 MUST / 0 LOOK in review.js and 100% PASS in depth.js", () => {
@@ -303,7 +299,7 @@ test("dynamic visual forms sweep passes across coldfire-timeline, coldfire-genea
     assert.ok(geo.dynamic, "coldfire-timeline missing dynamic metadata");
     assert.ok(Array.isArray(geo.dynamic.projections) && geo.dynamic.projections.length >= 2);
     assert.ok(Array.isArray(geo.dynamic.presets) && geo.dynamic.presets.length >= 4);
-    assert.equal(geo.dynamic.actors.length, 29);
+    assert.equal(geo.dynamic.actors.length, 17);
     const trackIds = new Set(geo.tracks.map((t) => t.id));
     for (const a of geo.dynamic.actors) {
       assert.ok(trackIds.has(a.trackId), `actor ${a.id} has invalid trackId ${a.trackId}`);

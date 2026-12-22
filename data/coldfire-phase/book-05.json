@@ -1,46 +1,204 @@
 {
   "title": "Crown of Shadows",
-  "series": "The Coldfire Trilogy",
   "unit": "book",
+  "series": "The Coldfire Trilogy",
+  "limits": "Covers Tarrant’s self-sacrifice on Mount Shaitan, the alien starship-mother, Patriarch Jaxom IV’s River Lethe seal, Riven Forrest, and Black Ridge’s dawn in Crown of Shadows (DAW Books, 1995).",
   "sources": [
-    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 36–40, pp. 361–457",
-    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 41–42, pp. 458–471"
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 25",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 36",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 38",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 42",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 45",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 43",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 44",
+    "C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 1"
   ],
   "routes": [
     {
-      "name": "The New Pattern",
-      "stops": ["Shaitan Binding & Identity Death", "Noon Ruin of Black Keep", "Jaxom IV’s River Lethe Offering"],
+      "name": "Mount Shaitan, River Lethe & Dawn",
+      "major": true,
+      "tint": "#6a4e08",
+      "time": "Year 1248 A.S.",
+      "note": "Traces the closing shift from Phase II predation to Phase III self-sacrifice across Mount Shaitan’s sulfur summit, River Lethe, and Black Ridge Pass.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "Phase II · Sacrifice pattern",
+        "Mount Shaitan binding",
+        "River Lethe arterial seal",
+        "Phase III · Self-sacrifice dawn",
+        "Identity-suicide loophole"
+      ],
       "visits": [
         {
-          "id": "b5-the-new-pattern/shaitan-binding-identity-death-1",
-          "place": "Shaitan Binding & Identity Death",
-          "label": "Shaitan binding & identity death",
-          "locator": "Crown of Shadows, Ch. 36–40, pp. 361–452",
-          "note": "Tarrant kills Calesta through self-sacrifice, wakes mortal, and surrenders his Hunter name.",
-          "refs": [0]
+          "id": "cos-dawn/scrapbook",
+          "place": "Phase II · Sacrifice pattern",
+          "label": "Senzei’s scrapbook points to altruism",
+          "locator": "Crown of Shadows Ch. 25",
+          "note": "Unearthing Senzei’s attic notes during his final reprieve from Hell, Tarrant verifies that fatal altruistic surges outlive their casters—identifying sadism’s counter-law.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Timeline · Tarrant’s Hell",
+              "hash": "#coldfire-timeline?event=cf-cos-tarrant-hell"
+            }
+          ]
         },
         {
-          "id": "b5-the-new-pattern/noon-ruin-of-black-keep-2",
-          "place": "Noon Ruin of Black Keep",
-          "label": "Noon ruin of Black keep",
-          "locator": "Crown of Shadows, Ch. 41, p. 458",
-          "note": "Solar noon light and prayer purge the obsidian fortress down to its vaults.",
-          "refs": [1]
+          "id": "cos-dawn/shaitan",
+          "place": "Mount Shaitan binding",
+          "label": "Self-sacrifice binds Calesta on Shaitan",
+          "locator": "Crown of Shadows Ch. 36, 38",
+          "note": "Above volcanic clouds, Gerald Tarrant offers his immortal life freely to trap Calesta, extinguishing ordinary sorcery while Damien heals his mortal heart.",
+          "refs": [
+            1,
+            2
+          ],
+          "links": [
+            {
+              "label": "Timeline · Mount Shaitan summit",
+              "hash": "#coldfire-timeline?event=cf-mount-shaitan"
+            }
+          ]
         },
         {
-          "id": "b5-the-new-pattern/jaxom-ivs-river-lethe-offering-3",
-          "place": "Jaxom IV’s River Lethe Offering",
-          "label": "Jaxom IV’s river Lethe offering",
-          "locator": "Crown of Shadows, Ch. 42, p. 460",
-          "note": "The Holy Father yields his life in sunlit water to make the new Pattern permanent.",
-          "refs": [1]
+          "id": "cos-dawn/lethe",
+          "place": "River Lethe arterial seal",
+          "label": "Patriarch Jaxom IV seals River Lethe",
+          "locator": "Crown of Shadows Ch. 42",
+          "note": "Concealing a deep forearm cut beneath a symbolic palm slice, the dying Patriarch locks Phase III into Erna’s rivers with Damien steadying his shoulders.",
+          "refs": [
+            3
+          ],
+          "links": [
+            {
+              "label": "Timeline · River Lethe seal",
+              "hash": "#coldfire-timeline?event=cf-cos-lethe-seal"
+            }
+          ]
+        },
+        {
+          "id": "cos-dawn/phase3",
+          "place": "Phase III · Self-sacrifice dawn",
+          "label": "Forest flames and returning gunpowder",
+          "locator": "Crown of Shadows Ch. 45",
+          "note": "Two weeks of perimeter wildfire shrink the Forbidden Forest beneath ash thunderheads as reliable pistols, inns, and quiet skies replace casual spells.",
+          "refs": [
+            4
+          ],
+          "links": [
+            {
+              "label": "Timeline · Black Ridge dawn",
+              "hash": "#coldfire-timeline?event=cf-cos-black-ridge-dawn"
+            }
+          ]
+        },
+        {
+          "id": "cos-dawn/loophole",
+          "place": "Identity-suicide loophole",
+          "label": "Twice-failed ash flick without a name",
+          "locator": "Crown of Shadows Ch. 45",
+          "note": "An olive-skinned marksman explains surviving Phase III by killing one’s former legend completely, then twice flicks ash off silk with Tarrant’s old reflex.",
+          "refs": [
+            4
+          ]
         }
+      ]
+    },
+    {
+      "name": "Alien Mother & Open Heirs",
+      "tint": "#8e3156",
+      "time": "Year 1248 A.S.",
+      "note": "Follows mortal Tarrant under harmless sunlight, the stranded living starship on Shaitan, Riven Forrest’s quiet toast, and Rozca’s dual ship names.",
+      "refs": [
+        7,
+        2,
+        5,
+        6,
+        4
       ],
-      "refs": [0, 1],
-      "major": true,
-      "tint": "#623878",
-      "time": "1249 A.S.",
-      "note": "Self-sacrifice on Mount Shaitan, noon sunlight in Black Keep, and Jaxom IV’s Lethe offering silence coercive sorcery."
+      "stops": [
+        "Solar fae",
+        "Mount Shaitan binding",
+        "Alien Mother and open heirs",
+        "Colony count and distance"
+      ],
+      "visits": [
+        {
+          "id": "cos-heir/sunlight",
+          "place": "Solar fae",
+          "label": "Direct morning sunlight spares mortal Tarrant",
+          "locator": "Crown of Shadows Ch. 38",
+          "note": "Descending Shaitan’s cooled lava dome after the binding, Damien watches bare daylight warm Tarrant’s flushed face harmlessly for the first time in nine centuries.",
+          "refs": [
+            2
+          ],
+          "links": [
+            {
+              "label": "Timeline · Faraday return",
+              "hash": "#coldfire-timeline?event=cf-cos-faraday-return"
+            }
+          ]
+        },
+        {
+          "id": "cos-heir/seed",
+          "place": "Mount Shaitan binding",
+          "label": "Mother claims a replacement seed",
+          "locator": "Crown of Shadows Ch. 38",
+          "note": "Restarting Tarrant’s mortal heart after Calesta’s fall, Mount Shaitan’s alien creator takes a mysterious human facet to replace her slain child.",
+          "refs": [
+            2
+          ],
+          "links": [
+            {
+              "label": "Timeline · Andrys riots",
+              "hash": "#coldfire-timeline?event=cf-cos-andrys-riots"
+            }
+          ]
+        },
+        {
+          "id": "cos-heir/riven",
+          "place": "Alien Mother and open heirs",
+          "label": "Living starship and Riven’s ‘Dad’ toast",
+          "locator": "Crown of Shadows Ch. 38, 43–44",
+          "note": "Revealed as a stranded living vessel breeding hybrid Iezu under a non-murder law, Shaitan’s Mother leaves Riven Forrest’s blood toast to the Hunter unresolved.",
+          "refs": [
+            2,
+            5,
+            6
+          ],
+          "links": [
+            {
+              "label": "Timeline · Riven Forrest",
+              "hash": "#coldfire-timeline?event=cf-riven-born"
+            }
+          ]
+        },
+        {
+          "id": "cos-heir/ship-seam",
+          "place": "Colony count and distance",
+          "label": "God’s Mercy shifts to God’s Glory",
+          "locator": "Crown of Shadows Ch. 1, 42",
+          "note": "Preserves Crown of Shadows’ own textual seams: Rozca’s return ship changes name inside Chapter 1 while Chapter 42 recalls the 3,000-colonist landing count.",
+          "refs": [
+            7,
+            3
+          ],
+          "links": [
+            {
+              "label": "Timeline · Black Ridge dawn",
+              "hash": "#coldfire-timeline?event=cf-cos-black-ridge-dawn"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

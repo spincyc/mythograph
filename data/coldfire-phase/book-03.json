@@ -1,66 +1,214 @@
 {
   "title": "Black Sun Rising",
-  "series": "The Coldfire Trilogy",
   "unit": "book",
+  "series": "The Coldfire Trilogy",
+  "limits": "Covers Merentha’s compact, Senzei Reese’s sacrificial shop blast, Church Fire tactics, tectonic earth-fae exhaustion, and Calesta’s unmasking in Black Sun Rising (DAW Books, 1991).",
   "sources": [
-    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 12, pp. 103–120",
-    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 28–34, pp. 279–431",
-    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 44–45, pp. 543–574"
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Prologue",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 8",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 10",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 11",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 22",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 45",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 30",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 34",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Epilogue",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 1",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 21",
+    "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 24"
   ],
   "routes": [
     {
-      "name": "Fire & Quake Bargains",
+      "name": "Sacrificial Shields & Solar Fire",
+      "major": true,
+      "tint": "#874009",
+      "time": "~347 & 1246–1247 A.S.",
+      "note": "Follows how proportional loss, bottled daylight Fire, and fault-line currents govern the quest from Jaggonath’s ruins to the Citadel of Lema.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5
+      ],
       "stops": [
-        "Great War Fire Binding", "Canopy & Achron Quakes", "Senzei’s Theft of Fire", "Coldfire & Quake Wards",
-        "Tarrant’s Dawn Walk"
+        "Merentha sacrifice pact",
+        "Fae Shoppe block",
+        "Solar fae",
+        "Earth fae",
+        "Phase II · Sacrifice pattern"
       ],
       "visits": [
         {
-          "id": "b3-fire-quake-bargains/great-war-fire-binding-1",
-          "place": "Great War Fire Binding",
-          "label": "Great War fire binding",
-          "locator": "Black Sun Rising, Ch. 12, p. 112",
-          "note": "One surviving vial of bound Solar Fire embodies the Church’s lost crusade.",
-          "refs": [0]
+          "id": "bsr-fire/merentha",
+          "place": "Merentha sacrifice pact",
+          "label": "Almea summoned to the subterranean slab",
+          "locator": "Black Sun Rising Prologue",
+          "note": "Condemned by Church doctrine and facing fatal heart failure, Merentha’s Neocount trades his wife and younger children to seal a nine-century pact.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Timeline · Merentha pact",
+              "hash": "#coldfire-timeline?event=cf-merentha-sacrifice"
+            }
+          ]
         },
         {
-          "id": "b3-fire-quake-bargains/canopy-achron-quakes-2",
-          "place": "Canopy & Achron Quakes",
-          "label": "Canopy & Achron quakes",
-          "locator": "Black Sun Rising, Ch. 28–30, pp. 292–316",
-          "note": "Collective rakh dread and crustal tremors exact an immediate toll entering the peninsula.",
-          "refs": [1]
+          "id": "bsr-fire/shoppe",
+          "place": "Fae Shoppe block",
+          "label": "Senzei detonates the Fae Shoppe",
+          "locator": "Black Sun Rising Ch. 8, 10–11",
+          "note": "Without adept Sight, clerk Senzei Reese destroys his beloved shop to shelter hollowed Ciani, forging a boiled-down barrier the Hunter cannot breach.",
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "links": [
+            {
+              "label": "Timeline · Fae Shoppe blast",
+              "hash": "#coldfire-timeline?event=cf-bsr-shoppe"
+            }
+          ]
         },
         {
-          "id": "b3-fire-quake-bargains/senzeis-theft-of-fire-3",
-          "place": "Senzei’s Theft of Fire",
-          "label": "Senzei’s theft of fire",
-          "locator": "Black Sun Rising, Ch. 34, p. 386",
-          "note": "Taking Solar Fire without adept mastery burns Senzei from the inside out.",
-          "refs": [1]
+          "id": "bsr-fire/solar",
+          "place": "Solar fae",
+          "label": "Fire-tipped bolts and Lema’s sunlit crater",
+          "locator": "Black Sun Rising Ch. 22, 45",
+          "note": "Damien drips Church Fire into crossbow shafts aboard the Mordreth ferry, and Tarrant blasts Lema’s roof open so morning sun destroys pursuing demons.",
+          "refs": [
+            4,
+            5
+          ],
+          "links": [
+            {
+              "label": "Timeline · Hunter’s Keep",
+              "hash": "#coldfire-timeline?event=cf-bsr-forest-keep"
+            }
+          ]
         },
         {
-          "id": "b3-fire-quake-bargains/coldfire-quake-wards-4",
-          "place": "Coldfire & Quake Wards",
-          "label": "Coldfire & Quake wards",
-          "locator": "Black Sun Rising, Ch. 44, p. 543",
-          "note": "Releasing suppressed plate stresses brings the Citadel of Storms crashing down.",
-          "refs": [2]
+          "id": "bsr-fire/earth",
+          "place": "Earth fae",
+          "label": "Drained rakhland web and triple fault",
+          "locator": "Black Sun Rising Ch. 30, 34",
+          "note": "Unrolling an ancient landing survey along the Achron canyon, Tarrant traces Lema’s drained earth-fae directly to a citadel built over three colliding plates.",
+          "refs": [
+            6,
+            7
+          ],
+          "links": [
+            {
+              "label": "Timeline · Achron camp",
+              "hash": "#coldfire-timeline?event=cf-bsr-achron-camp"
+            }
+          ]
         },
         {
-          "id": "b3-fire-quake-bargains/tarrants-dawn-walk-5",
-          "place": "Tarrant’s Dawn Walk",
-          "label": "Tarrant’s dawn walk",
-          "locator": "Black Sun Rising, Ch. 45, p. 560",
-          "note": "Braving sunlight buys Damien’s life and Ciani’s mind at the cost of Tarrant’s flesh.",
-          "refs": [2]
+          "id": "bsr-fire/law",
+          "place": "Phase II · Sacrifice pattern",
+          "label": "Calesta unmasked after Lema’s collapse",
+          "locator": "Black Sun Rising Ch. 45, Epilogue",
+          "note": "When Lema’s quake-wards shatter and the Keeper dies, the Hunter wakes in dark-fae sleep to confront Calesta—a demon gaming Erna’s sacrifice law.",
+          "refs": [
+            5,
+            8
+          ],
+          "links": [
+            {
+              "label": "Timeline · Citadel of Lema falls",
+              "hash": "#coldfire-timeline?event=cf-bsr-lema-fall"
+            }
+          ]
         }
+      ]
+    },
+    {
+      "name": "Dark Fae & Rakhland Tides",
+      "tint": "#1b5f5c",
+      "time": "Oct 1246–Mar 1247 A.S.",
+      "note": "Tracks Jaggonath’s three-minute True Night, Morgot’s tidal ambush, the Forest’s permanent shade, and Tarrant’s oath before sailing east.",
+      "refs": [
+        9,
+        1,
+        10,
+        11,
+        7,
+        8
       ],
-      "refs": [0, 1, 2],
-      "major": true,
-      "tint": "#235480",
-      "time": "1246–1247 A.S.",
-      "note": "Bound Fire consumes Senzei while Tarrant crosses the Canopy, breaks Lema’s quake wards, and walks into sunrise."
+      "stops": [
+        "Dark fae",
+        "Tidal fae",
+        "Dominion forest canopy",
+        "Alien Mother and open heirs"
+      ],
+      "visits": [
+        {
+          "id": "bsr-dark/jaggonath",
+          "place": "Dark fae",
+          "label": "Three minutes of True Night in town",
+          "locator": "Black Sun Rising Ch. 1, 8",
+          "note": "Damien wakes at 3:05 a.m. as Casca sets behind eastern hills, watching violent violet currents prowl Jaggonath’s streets minutes before the shop blast.",
+          "refs": [
+            9,
+            1
+          ],
+          "links": [
+            {
+              "label": "Timeline · Damien in Jaggonath",
+              "hash": "#coldfire-timeline?event=cf-bsr-jaggonath"
+            }
+          ]
+        },
+        {
+          "id": "bsr-dark/morgot",
+          "place": "Tidal fae",
+          "label": "Rainbow tidal web on Morgot’s ridge",
+          "locator": "Black Sun Rising Ch. 21, 34",
+          "note": "A wrapped plainswoman unleashes raw tidal sorcery during Morgot’s ambush—a chaotic surge no human adept controls—leaving Tarrant’s bloodlust briefly unbound.",
+          "refs": [
+            10,
+            7
+          ],
+          "links": [
+            {
+              "label": "Timeline · Senzei falls",
+              "hash": "#coldfire-timeline?event=cf-senzei"
+            }
+          ]
+        },
+        {
+          "id": "bsr-dark/forest",
+          "place": "Dominion forest canopy",
+          "label": "Daylight blocked beneath tangled branches",
+          "locator": "Black Sun Rising Ch. 24",
+          "note": "Riding beneath interlocked boughs, Damien realizes blocked sun keeps dark fae awake continuously so the Hunter never had to halt for noon.",
+          "refs": [
+            11
+          ]
+        },
+        {
+          "id": "bsr-dark/vow",
+          "place": "Alien Mother and open heirs",
+          "label": "Calesta’s bait and Tarrant’s kept oath",
+          "locator": "Black Sun Rising Epilogue",
+          "note": "Testing Tarrant with a bound woman he once vowed never to harm, faceted demon Calesta reveals a cunning far removed from mindless night horrors.",
+          "refs": [
+            8
+          ],
+          "links": [
+            {
+              "label": "Timeline · Golden Glory sails",
+              "hash": "#coldfire-timeline?event=cf-bsr-faraday-sail"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

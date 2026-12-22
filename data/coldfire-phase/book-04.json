@@ -1,65 +1,133 @@
 {
   "title": "When True Night Falls",
-  "series": "The Coldfire Trilogy",
   "unit": "book",
+  "series": "The Coldfire Trilogy",
+  "limits": "Covers the colony census contrast, Novatlantis’s deep-ocean fae void, Jenseny Kierstaad’s soft-tide binding of Iso Rashi, and Tarrant’s broken compact in When True Night Falls (DAW Books, 1993).",
   "sources": [
-    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 46–47, pp. 593–614",
-    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 49, pp. 628–641"
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Prologue",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 1",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 2",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 13",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 22",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 47",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 48",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 49",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Epilogue"
   ],
   "routes": [
     {
-      "name": "Tidal & Broken Pacts",
+      "name": "Ocean Dead-Zone to Soft-Tide Binding",
+      "major": true,
+      "tint": "#1b5f5c",
+      "time": "Year 1 & 1247 A.S.",
+      "note": "Follows five midmonths across earth-fae-empty ocean to Mercia, Jenseny’s tidal defeat of the Undying Prince, and the Unnamed’s reckoning.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
       "stops": [
-        "Rakh Tidal Navigation", "Matrias’ Secret Blood", "Iso Rashi’s Body-Theft", "Jenseny’s Tidal Sacrifice",
-        "Tarrant’s Mercian Divining"
+        "Colony count and distance",
+        "Earth fae",
+        "Tidal fae",
+        "Soft-tide Prince binding",
+        "Dark fae"
       ],
       "visits": [
         {
-          "id": "b4-tidal-broken-pacts/rakh-tidal-navigation-1",
-          "place": "Rakh Tidal Navigation",
-          "label": "Rakh tidal navigation",
-          "locator": "When True Night Falls, Ch. 46, p. 593",
-          "note": "Hesseth’s lunar webs reveal an entire fae stratum beyond normal human adepts.",
-          "refs": [0]
+          "id": "wtnf-tide/prologue",
+          "place": "Colony count and distance",
+          "label": "Four thousand sleepers in early memory",
+          "locator": "When True Night Falls Prologue",
+          "note": "Recalling Case’s trench ambush of Ian Casca, the prologue cites four thousand colonists forty thousand light-years from Earth—an enduring cross-book seam.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Timeline · Casca’s sacrifice",
+              "hash": "#coldfire-timeline?event=cf-casca-sacrifice"
+            }
+          ]
         },
         {
-          "id": "b4-tidal-broken-pacts/matrias-secret-blood-2",
-          "place": "Matrias’ Secret Blood",
-          "label": "Matrias’ secret blood",
-          "locator": "When True Night Falls, Ch. 49, p. 631",
-          "note": "Mercia’s concealed rakhene lineage collapses in fire once the Prince falls.",
-          "refs": [1]
+          "id": "wtnf-tide/ocean",
+          "place": "Earth fae",
+          "label": "Farseers die over deep Novatlantis water",
+          "locator": "When True Night Falls Ch. 1–2",
+          "note": "Five midmonths from Faraday aboard Golden Glory, deep ocean extinguishes earth-fae—forcing Tarrant to drain his coldfire sword and navigate by Old Science glass.",
+          "refs": [
+            1,
+            2
+          ],
+          "links": [
+            {
+              "label": "Timeline · Mercia arrival",
+              "hash": "#coldfire-timeline?event=cf-wtnf-mercia"
+            }
+          ]
         },
         {
-          "id": "b4-tidal-broken-pacts/iso-rashis-body-theft-3",
-          "place": "Iso Rashi’s Body-Theft",
-          "label": "Iso Rashi’s body-theft",
-          "locator": "When True Night Falls, Ch. 47, p. 607",
-          "note": "Five centuries of parasitic survival push the Prince to seize Katassah and hunt Jenseny.",
-          "refs": [0]
+          "id": "wtnf-tide/jenseny",
+          "place": "Tidal fae",
+          "label": "Jenseny’s roaring light and tidal Sight",
+          "locator": "When True Night Falls Ch. 13, 22",
+          "note": "Rescued from Terata Island after her father’s murder, Jenseny Kierstaad bears rare untrained synesthesia that perceives soft-tide currents other adepts miss.",
+          "refs": [
+            3,
+            4
+          ],
+          "links": [
+            {
+              "label": "Timeline · Terata Island",
+              "hash": "#coldfire-timeline?event=cf-wtnf-terata"
+            }
+          ]
         },
         {
-          "id": "b4-tidal-broken-pacts/jensenys-tidal-sacrifice-4",
-          "place": "Jenseny’s Tidal Sacrifice",
-          "label": "Jenseny’s tidal sacrifice",
-          "locator": "When True Night Falls, Ch. 47, p. 607",
-          "note": "Voluntary tidal self-sacrifice destroys Iso Rashi and proves love can outmatch coercion.",
-          "refs": [0]
+          "id": "wtnf-tide/binding",
+          "place": "Soft-tide Prince binding",
+          "label": "Tidal cocoon traps the Undying Prince",
+          "locator": "When True Night Falls Ch. 47–48",
+          "note": "After Hesseth falls in the Wasting, Jenseny traps body-hopping Iso Rashi in a luminous tidal web, exposes his buried fungal vat, and ends his reign.",
+          "refs": [
+            5,
+            6
+          ],
+          "links": [
+            {
+              "label": "Timeline · Hesseth dies",
+              "hash": "#coldfire-timeline?event=cf-hesseth"
+            },
+            {
+              "label": "Timeline · Undying Prince bound",
+              "hash": "#coldfire-timeline?event=cf-wtnf-prince-bound"
+            }
+          ]
         },
         {
-          "id": "b4-tidal-broken-pacts/tarrants-mercian-divining-5",
-          "place": "Tarrant’s Mercian Divining",
-          "label": "Tarrant’s Mercian Divining",
-          "locator": "When True Night Falls, Ch. 49, p. 631",
-          "note": "Choosing mercy over his bargain shatters Tarrant’s nine-century shield.",
-          "refs": [1]
+          "id": "wtnf-tide/compact",
+          "place": "Dark fae",
+          "label": "Tarrant breaks his pact; Unnamed wakes",
+          "locator": "When True Night Falls Ch. 49, Epilogue",
+          "note": "Shattering Patriarch Toshida’s pogroms through shared Divining voids Tarrant’s nine-century compact, drawing the Unnamed’s cold gaze while mocking Calesta’s pride.",
+          "refs": [
+            7,
+            8
+          ],
+          "links": [
+            {
+              "label": "Timeline · compact broken",
+              "hash": "#coldfire-timeline?event=cf-wtnf-toshida-compact"
+            }
+          ]
         }
-      ],
-      "refs": [0, 1],
-      "major": true,
-      "tint": "#1b5f5c",
-      "time": "1247–1248 A.S.",
-      "note": "Hidden tidal bloodlines and five centuries of body-theft yield to Jenseny’s self-sacrifice and Tarrant’s Divining."
+      ]
     }
   ]
 }

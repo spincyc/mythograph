@@ -141,12 +141,11 @@ const redrawn = {
   "gormenghast-genealogy": { nodes: 38 },
   "coldfire-phase": {
     projections: [
-      { id: "pattern-shift", key: "l=sacrifice-arc", hotspots: 35, active: true },
-      { id: "dark-pacts", key: "l=dark", hotspots: 35, active: true },
-      { id: "tidal-fire", key: "l=tidal", hotspots: 35, active: true },
-      { id: "solar-purge", key: "l=solar", hotspots: 35, active: true },
-      { id: "earth-crust", key: "l=earth", hotspots: 35, active: true },
-      { id: "focus-shaitan", key: "f=dark-shaitan", hotspots: 35, active: true },
+      { id: "four-currents", key: "y=pattern-view;l=currents", hotspots: 23, active: true },
+      { id: "three-phases", key: "y=pattern-view;l=phases", hotspots: 23, active: true },
+      { id: "sacrificial-costs", key: "y=sacrificial-cost;l=workings", hotspots: 26, active: true },
+      { id: "iezu-seams", key: "y=iezu-dark;l=seams", hotspots: 26, active: true },
+      { id: "shaitan-pivot", key: "y=pattern-view;f=work-shaitan-binding", hotspots: 23, active: true },
     ],
   },
   "black-company-genealogy": {
@@ -412,7 +411,7 @@ const destinations = {
   "selves/5": { eventLocator: "House of Chains, Prologue" },
   "siege/7": { state: { lens: "secondary" } },
   "patronage/8": { state: { focusId: "buckkeep-crown", hops: 1 } },
-  "flight/0": { date: "Orbit · 90 yrs", eventLocator: "Nightborn, Ch. 1–2, pp. 16, 23" },
+  "flight/0": { date: "Year 0 · Orbit", eventLocator: "Nightborn · Ch. 1; When True Night Falls · Prologue" },
   "flight/3": { date: "Galaxy year 409", eventLocator: "Death’s End · Part VI, Our Star" },
   "calendar/9": { step: 930 },
   "houses/4": { state: { lens: "departures" } },
@@ -763,7 +762,8 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
     "new-01.json#/routes/4/stops/0": "new-01.json#/routes/5/stops/2",
     // Sir Able stops at Bluestone Island (stop 3) before Irringsmouth & Celidon (stop 4).
     "books/wk-01.json#/routes/0/stops/3": "books/wk-01.json#/routes/0/stops/4",
-    // Gerald Tarrant departs Merentha Castle (stop 0) before meeting Damien at Jaggonath (stop 1).
+    // Damien Vryce arrives at Jaggonath from Ganji-on-the-Cliffs (stop 1); Gerald Tarrant departs Merentha (stop 0) to Jaggonath (stop 1).
+    "coldfire-01.json#/routes/0/stops/2": "coldfire-01.json#/routes/0/stops/1",
     "coldfire-01.json#/routes/1/stops/0": "coldfire-01.json#/routes/1/stops/1",
   };
   const places = rules.filter(r => r.kind === "must_be_co_located" && r.register === "places.json");

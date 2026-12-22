@@ -81,7 +81,7 @@ const examples = {
   epistemic: ["ent-mother", /Mother\. Gives “Duny”.*pp\. 7–8.*stated/],
   "faction-board": ["joffrey", /King Joffrey.*Lord Tywin Lannister.*reported.*invoked by Cersei/],
   "phase-space": ["daniel-bruks", /Daniel Brüks\. Horizontal band Baseline human\. Vertical band Full Baseline\. HOST\./],
-  board: ["band-solar", /Solar Fae Stratum\. Light of sun, Core, and moons.*Black Sun Rising, Ch\. 12 & 45/],
+  board: ["fae-solar", /Solar fae\. Daylight & Church Fire; burns dark fae.*Black Sun Rising Ch\. 21–22, 35, 45/],
   mandala: ["bridge_br-loophole", /Adam’s World.*to Eva’s World.*both directions.*Jun 27, 2020/],
   "cast-hierarchy": ["brenin", /Rank 1\. KING BRENIN.*Murdered King.*p\. ix/],
   itinerary: ["s1-troy", /Aeneas.*Troy & Antandros\. departure\. Aeneas’s Tale.*step 0\. Evidence primary\. Books II–III/],

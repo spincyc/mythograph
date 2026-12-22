@@ -1,46 +1,74 @@
 {
   "title": "Dominion",
   "series": "The Coldfire Trilogy",
-  "unit": "book",
+  "limits": "Covers the Year 613 A.S. novella Dominion (in Nightborn: Coldfire Rising, DAW Books, 2023), bridging Gerald Tarrant’s Merentha fall to his five-century rule over the Forbidden Forest.",
   "sources": [
-    "C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), pp. 246–262",
-    "C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), pp. 263–294"
+    "C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), Year 613"
   ],
   "routes": [
     {
-      "name": "Forest Dominion & Retainer",
-      "stops": ["Gerald Tarrant", "Amoril", "Faith"],
+      "name": "Forbidden Forest oath and knight",
+      "time": "Year 613 A.S.",
+      "major": true,
+      "note": "Traces Gerald Tarrant’s entry into the Forbidden Forest, his blood-marked restoration of wolf-bound Amoril, and his calculated release of Fae-immune knight Faith.",
+      "stops": [
+        "Gerald Tarrant",
+        "Amoril",
+        "Faith"
+      ],
       "visits": [
         {
-          "id": "b2-forest-dominion-retainer/gerald-tarrant-1",
+          "id": "dom-forest/gerald-tarrant",
           "place": "Gerald Tarrant",
-          "label": "Gerald Tarrant",
-          "locator": "Dominion, p. 247",
-          "note": "Masters the Forbidden Forest’s chaotic fae whirlpool after centuries adrift.",
-          "refs": [0]
+          "label": "Subduing the Forest maelstrom",
+          "locator": "DOM Year 613, pp. 246–283",
+          "note": "Nearly three centuries into undeath, Tarrant tames the chaotic woods, shifts from blood to fear, and conceives his twilight canopy.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Forest canopy symbiosis",
+              "hash": "#coldfire-phase?item=work-dominion-canopy"
+            }
+          ]
         },
         {
-          "id": "b2-forest-dominion-retainer/amoril-2",
+          "id": "dom-forest/amoril",
           "place": "Amoril",
-          "label": "Amoril",
-          "locator": "Dominion, p. 263",
-          "note": "Restored from albino wolf shape and bound as Tarrant’s sworn servant.",
-          "refs": [1]
+          "label": "Restored under blood oath",
+          "locator": "DOM Year 613, pp. 264–279",
+          "note": "Freed from white-wolf shape by Tarrant’s coldfire blade, vain albino sorcerer Amoril ingests his master’s blood in permanent fealty.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Amoril’s Year 613 oath",
+              "hash": "#coldfire-timeline?event=cf-dominion-amoril"
+            }
+          ]
         },
         {
-          "id": "b2-forest-dominion-retainer/faith-3",
+          "id": "dom-forest/faith",
           "place": "Faith",
-          "label": "Faith",
-          "locator": "Dominion, p. 293",
-          "note": "Fae-immune Church hunter spared to warn her masters that the Forest is claimed.",
-          "refs": [1]
+          "label": "Fae-immune knight released",
+          "locator": "DOM Year 613, pp. 251–295",
+          "note": "Snared in forest vines yet untouched by sorcery, Church huntress Faith walks south bearing Tarrant’s challenge to her order.",
+          "refs": [
+            0
+          ],
+          "links": [
+            {
+              "label": "Faith freed southward",
+              "hash": "#coldfire-timeline?event=cf-dominion-faith"
+            }
+          ]
         }
       ],
-      "refs": [0, 1],
-      "major": true,
-      "tint": "#7c2f3b",
-      "time": "613 A.S.",
-      "note": "Tarrant binds the feral sorcerer Amoril into lifelong service and spares Church knight Faith."
+      "refs": [
+        0
+      ]
     }
   ]
 }
