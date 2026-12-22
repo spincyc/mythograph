@@ -26,7 +26,7 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.ok(next.readme.includes(`${count("sheet")} on atlas sheets, ${count("figure")} in individual figures and ${count("bible")} in the Bible reader. The other ${count(null)} `));
   assert.equal(count("study"), 0);
   assert.doesNotMatch(next.readme, /\b0 in studies/);
-  assert.match(next.readme, /675 distinct selections.*1548 local records/);
+  assert.match(next.readme, /675 distinct selections.*1549 local records/);
   assert.match(next.readme, /14 guided tours.*132 stops.*40 comparisons.*402 entries/);
   const spatial = model.worlds.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart));
   const spatialRoutes = spatial.flatMap(w => w.books.flatMap(b => b.routes));

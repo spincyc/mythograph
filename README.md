@@ -65,9 +65,9 @@ The text includes every numbered verse. The name index, kinship proposals and ma
 
 <!-- guide collection -->
 
-The **307 literary and screen collections** contain **771 sheets** with 2,482 named regions and zones. Explore the 257 geographical sheets below, the [163 timelines](docs/chronology.md), or the [82 genealogies and 269 analytical diagrams](docs/representations.md).
+The **307 literary and screen collections** contain **771 sheets** with 2,483 named regions and zones. Explore the 257 geographical sheets below, the [163 timelines](docs/chronology.md), or the [82 genealogies and 269 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **675 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1548 local records, including 679 geographical selections, 460 timeline selections, 127 genealogy guides and 282 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **675 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1549 local records, including 679 geographical selections, 460 timeline selections, 127 genealogy guides and 283 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -105,7 +105,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [Mrs Dalloway · London (1923)](data/mrs-dalloway/map.json) | Urban Survey (1923) | 4 | 9 | 52 | 12 | 16 | 186 |
 | [Outer Dark · Appalachian Hollows & Roads](data/outer-dark/map.json) | Elevation | 1 | 8 | 14 | 1 | 3 | 69 |
 | [Piranesi](data/piranesi/map.json) | Elevation | 1 | 11 | 18 | 3 | 2 | 90 |
-| [Pirate Freedom](data/pirate-freedom/map.json) | Land (Caribbean) | 1 | 7 | 22 | 0 | 0 | 90 |
+| [Pirate Freedom](data/pirate-freedom/map.json) | Land (Caribbean) | 1 | 7 | 29 | 0 | 0 | 111 |
 | [Red Rising · The Solar System](data/red-rising/map.json) | Orbital | 6 | 11 | 210 | 29 | 11 | 666 |
 | [Red Rising · Mars & The Institute](data/red-rising-mars/map.json) | Land (Planetary) | 6 | 7 | 135 | 25 | 18 | 429 |
 | [Red Rising · Mercury (Helios)](data/red-rising-mercury/map.json) | Land (Planetary) | 3 | 6 | 46 | 13 | 7 | 159 |
@@ -328,7 +328,7 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [Winesburg, Ohio · Light on the snow](data/winesburg-land/map.json) | Urban Survey | 1 | 0 | 13 | 0 | 0 | 42 |
 | [Written on the Dark · Ice in Orane](data/written-on-the-dark/map.json) | Elevation | 1 | 11 | 11 | 0 | 0 | 69 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 4 | 16 | 0 | 0 | 63 |
-| **Total** |  | **679** | **1,669** | **9,593** | **1,373** | **1,095** | **34,557** |
+| **Total** |  | **679** | **1,669** | **9,600** | **1,373** | **1,095** | **34,578** |
 
 <!-- /guide -->
 

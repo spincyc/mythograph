@@ -226,18 +226,21 @@ function buildLandMap() {
     { from: "Cow Island", to: "Portobelo", mode: "sea", via: [[834, 578], [758, 692]] },
     { from: "Cow Island", to: "Santa Maria", mode: "sea", via: [[852, 594], [790, 720]] },
     { from: "Cow Island", to: "Maracaibo", mode: "sea", via: [[948, 562], [978, 660]] },
+    { from: "Cow Island", to: "Gulf of Saint Blaise", mode: "sea", via: [[846, 578], [768, 696]] },
+    { from: "Gulf of Saint Blaise", to: "Maracaibo", mode: "sea", via: [[810, 718], [912, 676], [984, 696]] },
+    { from: "Portobelo", to: "Curaçao", mode: "sea", via: [[818, 704], [964, 650]] },
+    { from: "Santa Maria", to: "Maracaibo", mode: "sea", via: [[828, 720], [932, 676], [988, 696]] },
     { from: "Pigeon Island Fort", to: "Gibraltar", mode: "sea", via: [[998, 755]] },
     { from: "Santa Maria", to: "Curaçao", mode: "sea", via: [[834, 710], [964, 650]] },
     { from: "Gulf of Saint Blaise", to: "Santa Maria", mode: "land", via: [[744, 806]] },
     // Compressed Magellan transit breaks for secondary routes that summarize the Port Royal -> Pearl -> Magellan leg
     { from: "Maracaibo", to: "Pacific Approach (Saddle Islands & Callao)", directed: true, break: "After refitting at Port Royal and mustering at Nicaragua’s Pearls, the seven-ship squadron rounds the Strait of Magellan off-map to reach the Saddle Islands and Callao." },
-    { from: "Port Royal", to: "Pacific Approach (Saddle Islands & Callao)", directed: true, break: "Sailing via Nicaragua’s Pearls and the Strait of Magellan off-map, Sabina reaches the Saddle Islands and Callao." },
-    { from: "Maracaibo", to: "Río Hato", directed: true, break: "After Port Royal, Nicaragua’s Pearls, Magellan, and the Callao fight, Magdelena reaches Río Hato where Lesage’s planted men seize her." },
-    { from: "Santa Maria", to: "Río Hato", directed: true, break: "Continuing through Maracaibo, Port Royal, Magellan, and Callao aboard Sabina, Mahu and Big Ned reach Río Hato before Lesage’s midnight ambush." },
+    { from: "Port Royal", to: "Pacific Approach (Saddle Islands & Callao)", directed: true, break: "Sailing via Nicaragua’s Pearls and the Strait of Magellan off-map, the squadron reaches the Saddle Islands and Callao." },
+    { from: "Maracaibo", to: "Río Hato", directed: true, break: "After Port Royal, Nicaragua’s Pearls, Magellan, and the Callao fight, the surviving fleet reaches Río Hato before Lesage’s midnight ambush." },
   ];
 
   const st = sourceTable();
-  const makeRoute = (name, time, note, visits) => {
+  const makeRoute = (name, time, note, visits, extra = {}) => {
     const outVisits = visits.map((v) => ({
       id: v.id,
       place: curly(v.place),
@@ -250,6 +253,7 @@ function buildLandMap() {
     const refs = [...new Set(outVisits.flatMap((v) => v.refs))];
     return {
       name: curly(name),
+      ...(extra.major ? { major: true } : {}),
       time: curly(time),
       note: curly(note),
       stops: outVisits.map((v) => v.place),
@@ -308,7 +312,8 @@ function buildLandMap() {
         { id: "chris/modern-veracruz", place: "Veracruz", label: "Modern Mexico return", locator: "Ch. 34, p. 312", note: "Brought ashore in modern Mexico, Chris works fishing boats, crosses north into the United States, and realizes he returned centuries before his boyhood.", sources: [CITE.CH34] },
         { id: "chris/us-priesthood", place: "Northern Approach (NJ & Parishes)", label: "Saint Teresa’s and Holy Family", locator: "Preface, pp. 13–15; Ch. 14, p. 139; Ch. 20–22; Ch. 30, p. 285; Ch. 32, p. 298", note: "Ordained at twenty-six under Bishop Scully, Father Chris serves Saint Teresa’s (Fr. Houdek, Fr. Phil, Youth Center) and Holy Family (Fr. Wahl) while writing his confession.", sources: [CITE.PREFACE, CITE.CH14, CITE.CH20, CITE.CH21, CITE.CH22, CITE.CH30, CITE.CH32] },
         { id: "chris/miami-flight", place: "Miami", label: "Miami flight and open plan", locator: "Ch. 34, p. 312", note: "Finishing aboard the plane to Miami for a Havana connection, Chris rationalizes his chastity vow and plans to become Brother Ignacio; touchdown stays unnarrated.", sources: [CITE.CH34], links: [{ label: "The plan to return", hash: "#pirate-freedom-timeline?event=pf-ignacio-plan" }] },
-      ]
+      ],
+      { major: true }
     ),
 
     makeRoute(
@@ -460,47 +465,96 @@ function buildLandMap() {
     ),
 
     makeRoute(
-      "Mahu & Big Ned",
+      "Mahu",
       "Late 17th century",
-      "Secretly unchained by Chris on New Ark as a loyal voting bloc; rejoin Chris as trusted flagship crew (Mahu as cook), and Mahu escapes Río Hato to Puntarenas.",
+      "French-speaking African captive freed by Chris on New Ark who becomes ship’s cook, escapes Lesage’s Río Hato massacre, and serves Chris and Sabina as ‘Manuel’ into Veracruz.",
       [
-        { id: "mahu/new-ark", place: "Caribbean Sea Lanes (Capture)", label: "Secretly freed on New Ark", locator: "Ch. 6, pp. 68–69", note: "Chris secretly unchains Mahu and Big Ned on Duquesa de Corruna, arms them with cutlasses, and gains two fiercely loyal starboard hands.", sources: [CITE.CH06] },
-        { id: "mahu/port-royal", place: "Port Royal", label: "Full shares and mast climbing", locator: "Ch. 7, pp. 74–77", note: "Paid full shares at Port Royal while Mahu conquers his fear of climbing masts, both sail aboard Chris’s sloop Windward.", sources: [CITE.CH07] },
-        { id: "mahu/tortuga", place: "Tortuga", label: "Separated at Tortuga", locator: "Ch. 7, pp. 78–79", note: "Waiting in the jolly boat off Tortuga when Burt arrests Chris, Mahu and Big Ned are separated from him.", sources: [CITE.CH07] },
-        { id: "mahu/port-royal-2", place: "Port Royal", label: "Rejoining Chris", locator: "Ch. 19–20, pp. 185–191", note: "Reuniting with Chris’s crew, both vow vengeance for murdered Ben Benson; Mahu’s small frame rules him out as the strangler.", sources: [CITE.CH19, CITE.CH20] },
-        { id: "mahu/cow-island", place: "Cow Island", label: "Cook on Vincente", locator: "Ch. 22–23, pp. 207–215", note: "Appointed cook (praising hippo meat and boiling lobsters), Mahu stays below in the galley with Big Ned while Jaime kills on deck.", sources: [CITE.CH22, CITE.CH23] },
-        { id: "mahu/santa-maria", place: "Santa Maria", label: "Loyal column from Darien", locator: "Ch. 26, p. 253; Ch. 28, p. 266", note: "Both stay among Chris’s innermost trusted crew on Sabina across Darien and Maracaibo.", sources: [CITE.CH26, CITE.CH28] },
-        { id: "mahu/rio-hato", place: "Río Hato", label: "Vanishing in midnight ambush", locator: "Ch. 33, p. 302", note: "During Lesage’s midnight slaughter at Río Hato, Mahu disappears suddenly into the dark.", sources: [CITE.CH33] },
-        { id: "mahu/puntarenas", place: "Puntarenas", label: "Reunion in Puntarenas", locator: "Ch. 34, pp. 307–308", note: "Mahu turns up alive in Puntarenas and rejoins Chris and pregnant Sabina on their overland flight.", sources: [CITE.CH34] },
+        { id: "mahu/new-ark", place: "Caribbean Sea Lanes (Capture)", label: "Freed on Duquesa de Corruna", locator: "Ch. 6, pp. 68–69; Glossary, p. 317", note: "Secretly unchained by Chris on New Ark, Mahu kneels to swear loyalty in French, takes a cutlass, and interprets for Big Ned on starboard watch.", sources: [CITE.CH06, CITE.GLOSSARY] },
+        { id: "mahu/port-royal", place: "Port Royal", label: "Mast climbing and full share", locator: "Ch. 7, pp. 72–77", note: "Overcoming his fear of climbing aloft, Mahu collects a full prize share at Port Royal and signs aboard Chris’s sloop Windward.", sources: [CITE.CH07] },
+        { id: "mahu/tortuga", place: "Tortuga", label: "Parted off Tortuga", locator: "Ch. 7, pp. 78–79", note: "Left with Windward’s company when Burt seizes the sloop and chains Chris below Weald’s decks, Mahu loses sight of his captain for twelve chapters.", sources: [CITE.CH07] },
+        { id: "mahu/port-royal-2", place: "Port Royal", label: "Small-framed reunion", locator: "Ch. 20, pp. 190–192", note: "Brought aboard Castillo Blanco by Red Jack, talkative Mahu vows vengeance for murdered Ben Benson, though his slight frame clears him of strangling Ben.", sources: [CITE.CH20] },
+        { id: "mahu/cow-island", place: "Cow Island", label: "Ship’s cook praising hippo", locator: "Ch. 22, p. 208", note: "Appointed cook on the cruise toward Cow Island, Mahu boils rock lobsters and green turtle, praises hippo meat, and works below during Jaime’s night murder.", sources: [CITE.CH22] },
+        { id: "mahu/santa-maria", place: "Santa Maria", label: "Burt’s sixty-man return", locator: "Ch. 26, p. 253", note: "Rejecting Dobkin’s Panama mutiny at Santa Maria, Mahu sticks beside Chris and Burt on the exhausting overland march back to Portobello.", sources: [CITE.CH26] },
+        { id: "mahu/maracaibo", place: "Maracaibo", label: "Selecting a Cimaroon hand", locator: "Ch. 28, p. 266; Ch. 29, p. 273", note: "Teaming with Big Ned and Azuka to pick and police Sabina’s tenth Cimaroon recruit before Maracaibo, chatterbox Mahu contrasts starkly with taciturn Hoodahs.", sources: [CITE.CH28, CITE.CH29] },
+        { id: "mahu/rio-hato", place: "Río Hato", label: "Missing in midnight ambush", locator: "Ch. 33, pp. 301–302", note: "Standing unarmed beside Chris in the twenty-man blocking line above Río Hato, Mahu vanishes mysteriously just before Lesage’s midnight slaughter erupts.", sources: [CITE.CH33] },
+        { id: "mahu/puntarenas", place: "Puntarenas", label: "Armed reunion as ‘Manuel’", locator: "Ch. 34, p. 308", note: "Overtaking Chris and pregnant Sabina past Puntarenas with a short musket and ornate machete, Mahu joins them alive as paid free servant Manuel.", sources: [CITE.CH34] },
+        { id: "mahu/managua", place: "Managua", label: "Mutating rescue tales", locator: "Ch. 34, pp. 308–309", note: "Escorting Don Crisóforo and Señora de Vega overland through Managua, Mahu indulges his talking habit in weak Spanish with constantly shifting escape stories.", sources: [CITE.CH34] },
+        { id: "mahu/veracruz", place: "Veracruz", label: "Guarding Sabina in Veracruz", locator: "Ch. 34, pp. 309–311", note: "Retained in Veracruz at double a sailor’s pay, Mahu stays behind alongside newly hired Brother Ignacio to protect Sabina before childbirth.", sources: [CITE.CH34] },
       ]
     ),
 
     makeRoute(
-      "Bouton & Boucher",
+      "Big Ned",
       "Late 17th century",
-      "Two distinct French officers (1st and 2nd mates of Castillo Blanco and Sabina, proven separate in Ch. 32) who serve Chris from the galley unmasking to Callao.",
+      "Huge, booming-voiced African sailor emancipated on New Ark who recruits stockade captives at Portobello and dances with Azuka in the Pacific; never attested at Puntarenas.",
       [
-        { id: "bouton/castillo", place: "Castillo Blanco Grounds", label: "Unmasking aboard galley", locator: "Ch. 17–18, pp. 166–178", note: "Promoted first mate, Bouton hoists the black flag and steps between Novia and Estrellita while Boucher holds the quarterdeck.", sources: [CITE.CH17, CITE.CH18] },
-        { id: "bouton/big-cayemite", place: "Big Cayemite", label: "Hearing the Voice of God", locator: "Ch. 20, pp. 191–194", note: "On deck Bouton mistakes God’s cabin voice for Magdelena’s larboard battery before the fight with Santa Lucía.", sources: [CITE.CH20] },
-        { id: "bouton/tortuga", place: "Tortuga", label: "Enlisting buccaneers", locator: "Ch. 21, p. 203", note: "Bouton recruits three buccaneers at Tortuga and sails Castillo Blanco out while Chris grieves Valentin.", sources: [CITE.CH21] },
-        { id: "bouton/cow-island", place: "Cow Island", label: "Boarding Vincente", locator: "Ch. 22–23, pp. 210–221", note: "Boucher holds Castillo Blanco while Bouton leads the boarding of San Vincente de Zaragozza and brings the prize to Cow Island.", sources: [CITE.CH22, CITE.CH23] },
-        { id: "bouton/portobelo", place: "Portobelo", label: "Patching Sabina’s hull", locator: "Ch. 26, p. 248", note: "Bouton remains with damaged Sabina off Portobello to heel and patch her hull after Novia’s harbor run.", sources: [CITE.CH26] },
-        { id: "bouton/maracaibo", place: "Maracaibo", label: "Sabina’s officers", locator: "Ch. 28–30, pp. 266–284", note: "Listed as Sabina’s first and second mates, Bouton and Boucher supervise new Cimaroon recruits during Maracaibo.", sources: [CITE.CH28, CITE.CH30] },
-        { id: "bouton/pacific", place: "Pacific Approach (Saddle Islands & Callao)", label: "Two decks off Callao", locator: "Ch. 32, pp. 295–296; Glossary, p. 313", note: "Off Callao, Boucher directs Sabina’s lower gun deck while Bouton stands beside Chris on deck—proving them two distinct officers.", sources: [CITE.CH32, CITE.GLOSSARY] },
+        { id: "bigneed/new-ark", place: "Caribbean Sea Lanes (Capture)", label: "Emancipated on New Ark", locator: "Ch. 6, pp. 68–69; Glossary, p. 314", note: "Unchained beside Mahu on Duquesa de Corruna, towering Big Ned swears obedience through Mahu, hiding warm humor behind a fierce scowl and booming laugh.", sources: [CITE.CH06, CITE.GLOSSARY] },
+        { id: "bigneed/port-royal", place: "Port Royal", label: "Oarsman on Windward", locator: "Ch. 7, pp. 74–77", note: "Drawing his full share at Port Royal, taciturn Big Ned signs onto Windward as a powerful oarsman and unwavering loyalist.", sources: [CITE.CH07] },
+        { id: "bigneed/tortuga", place: "Tortuga", label: "Waiting in the jolly boat", locator: "Ch. 7, pp. 78–79", note: "Rowing Chris across Tortuga’s roadstead to Burt’s Weald, Big Ned is left stranded in the jolly boat when Burt claps Chris in irons.", sources: [CITE.CH07] },
+        { id: "bigneed/port-royal-2", place: "Port Royal", label: "Quiet vow over Ben", locator: "Ch. 20, pp. 190–192", note: "Fetched back at Port Royal by Red Jack, Big Ned rejoins Castillo Blanco and quietly swears vengeance after bosun Ben Benson is strangled.", sources: [CITE.CH20] },
+        { id: "bigneed/cow-island", place: "Cow Island", label: "Galley watch off Cuba", locator: "Ch. 22, p. 208", note: "Taking naturally to galley work beside Mahu before Cow Island, Big Ned remains below decks cooking during the second stowaway killing.", sources: [CITE.CH22] },
+        { id: "bigneed/portobelo", place: "Portobelo", label: "Recruiting stockade captives", locator: "Ch. 26, p. 244", note: "Wearing a head rag over a battle cut with cutlass, belt pistols, and coin bag, Big Ned speaks the shared African tongue of three freed stockade prisoners to enlist them.", sources: [CITE.CH26] },
+        { id: "bigneed/santa-maria", place: "Santa Maria", label: "Remaining loyal crew", locator: "Ch. 26, pp. 250–254", note: "Holding fast to Sabina’s inner company through the brutal Darien march, Big Ned stays with Chris’s crew after Dobkin’s column splits for Panama.", sources: [CITE.CH26] },
+        { id: "bigneed/maracaibo", place: "Maracaibo", label: "Policing a Cimaroon recruit", locator: "Ch. 28, p. 266", note: "Paired with Mahu and Azuka among Chris’s most trusted Sabina veterans, Big Ned helps pick and supervise the tenth Cimaroon volunteer before Maracaibo.", sources: [CITE.CH28] },
+        { id: "bigneed/pacific", place: "Pacific Approach (Saddle Islands & Callao)", label: "Pacific reel with Azuka", locator: "Ch. 31, p. 289; Ch. 33, p. 299", note: "Entering the warm Pacific past Magellan, Big Ned swings Azuka in a wild celebratory deck reel; his fate after Callao goes unrecorded and he never reappears at Puntarenas.", sources: [CITE.CH31, CITE.CH33] },
       ]
     ),
 
     makeRoute(
-      "Red Jack & Ben Benson",
+      "Bouton",
       "Late 17th century",
-      "Veterans from New Ark and Windward who sign aboard Castillo Blanco at Port Royal; Ben is Jaime’s first victim, and Red Jack rises to captain Fancy in the Pacific.",
+      "Big, solid French first mate of Castillo Blanco and Sabina who steps between Novia and Estrellita, boards Vincente, patches Sabina at Portobello, and stands on deck beside Chris off Callao.",
       [
-        { id: "redjack/new-ark", place: "Caribbean Sea Lanes (Capture)", label: "Quartermaster on New Ark", locator: "Ch. 6–7, pp. 65–78", note: "Red Jack takes larboard watch as quartermaster on New Ark while Ben Benson serves alongside him through Port Royal and Tortuga.", sources: [CITE.CH06, CITE.CH07] },
-        { id: "redjack/port-royal", place: "Port Royal", label: "Signing on Castillo Blanco", locator: "Ch. 19, pp. 185–186", note: "Leaving Windward, Red Jack and Ben Benson sign aboard Castillo Blanco and sling hammocks in the forecastle.", sources: [CITE.CH19] },
-        { id: "redjack/big-cayemite", place: "Big Cayemite", label: "Ben Benson strangled", locator: "Ch. 20, pp. 189–193", note: "Ben Benson is strangled bare-handed outside the sail locker and buried at sea with a nine-pound shot; Red Jack vows vengeance.", sources: [CITE.CH20] },
-        { id: "redjack/cow-island", place: "Cow Island", label: "Boarding Vincente", locator: "Ch. 22, pp. 211–213", note: "Leading the larboard jolly boat onto San Vincente, Red Jack recovers Novia’s two empty brass pistols.", sources: [CITE.CH22] },
-        { id: "redjack/maracaibo", place: "Maracaibo", label: "Sabina quartermaster", locator: "Ch. 28–30, pp. 266–285", note: "Serving as Sabina’s quartermaster at Maracaibo, Red Jack wins promotion to command his own ship.", sources: [CITE.CH28, CITE.CH30] },
-        { id: "redjack/pacific", place: "Pacific Approach (Saddle Islands & Callao)", label: "Captain of Fancy", locator: "Ch. 31–32, pp. 290–298", note: "Captaining Fancy in Burt’s seven-ship Pacific squadron, Red Jack rounds Magellan to fight off Callao.", sources: [CITE.CH31, CITE.CH32] },
+        { id: "bouton/castillo", place: "Castillo Blanco Grounds", label: "Black flag and secret wall", locator: "Ch. 17, pp. 165–172; Ch. 18, pp. 174–178", note: "Promoted first mate of Castillo Blanco, agile Frenchman Bouton hoists the black flag, steps physically between Novia and flushed Estrellita, and swears silence.", sources: [CITE.CH17, CITE.CH18] },
+        { id: "bouton/big-cayemite", place: "Big Cayemite", label: "Mistaking God’s voice for cannon", locator: "Ch. 20, pp. 193–194", note: "Practical seaman Bouton hears the boom from Chris’s cabin under clear skies and takes it for Magdelena’s larboard broadside before Santa Lucía closes in.", sources: [CITE.CH20] },
+        { id: "bouton/tortuga", place: "Tortuga", label: "Recruiting three buccaneers", locator: "Ch. 21, p. 205", note: "Proudly enlisting three buccaneers at Tortuga while Chris searches inland for Valentin, Bouton helps sail Castillo Blanco out during Chris’s grief.", sources: [CITE.CH21] },
+        { id: "bouton/cow-island", place: "Cow Island", label: "Boarding Vincente and vault theory", locator: "Ch. 22, pp. 209–214; Ch. 23, pp. 217–222", note: "Leading the Tortuga piragua onto San Vincente as prize captain, Bouton later sits under mizzen lantern light with Chris deducing Don José’s keel vault.", sources: [CITE.CH22, CITE.CH23] },
+        { id: "bouton/portobelo", place: "Portobelo", label: "Key-keeper and hull repair", locator: "Ch. 25, p. 235; Ch. 26, p. 250", note: "Holding the key to Novia’s ankle chain until day three of the Darien march, Bouton stays off Portobello to heel leaking Sabina and plug her waterline hole.", sources: [CITE.CH25, CITE.CH26] },
+        { id: "bouton/maracaibo", place: "Maracaibo", label: "First mate and log-keeper", locator: "Ch. 27, p. 259; Ch. 28, p. 266; Ch. 30, p. 277", note: "Keeping literate entries in Sabina’s logbook, first mate Bouton picks a Cimaroon recruit to police and backs Novia’s shipboard discipline during Maracaibo.", sources: [CITE.CH27, CITE.CH28, CITE.CH30] },
+        { id: "bouton/pacific", place: "Pacific Approach (Saddle Islands & Callao)", label: "Upper deck off Callao", locator: "Ch. 32, pp. 295–296; Glossary, p. 314", note: "Standing on Sabina’s upper deck beside Chris after Zumaya loses her foremast, Bouton urges immediate boarding—proving him distinct from Boucher aiming below.", sources: [CITE.CH32, CITE.GLOSSARY] },
+      ]
+    ),
+
+    makeRoute(
+      "Boucher",
+      "Late 17th century",
+      "Distinct French second mate of Castillo Blanco and Sabina who holds the galley during Vincente’s boarding, marches into Darien, stands Saddle Islands watch, and directs lower-deck guns off Callao.",
+      [
+        { id: "boucher/castillo", place: "Castillo Blanco Grounds", label: "Quarterdeck watch officer", locator: "Ch. 17, p. 169; Ch. 18, p. 180", note: "Holding Castillo Blanco’s quarterdeck watch while Bouton answers Chris’s summons, skeptical Boucher later blames a lookout’s stowaway sighting on his own shadow.", sources: [CITE.CH17, CITE.CH18] },
+        { id: "boucher/cow-island", place: "Cow Island", label: "Holding Castillo Blanco shorthanded", locator: "Ch. 22, p. 211", note: "Entrusted with Castillo Blanco’s skeleton crew on the approach to Cow Island, Boucher safeguards the galley while Chris, Bouton, and Red Jack storm San Vincente.", sources: [CITE.CH22] },
+        { id: "boucher/saint-blaise", place: "Gulf of Saint Blaise", label: "Ashore in Darien company", locator: "Ch. 25, p. 240", note: "Marching ashore from the Gulf of Saint Blaise while Bouton stays aboard Sabina, Boucher receives Chris’s word to leave Rombeau commanding during Chris’s night scout.", sources: [CITE.CH25] },
+        { id: "boucher/maracaibo", place: "Maracaibo", label: "Missed piraguas and deck slap", locator: "Ch. 27, p. 255; Ch. 28, p. 265", note: "Sabina’s literate second mate misses three stealth Cimaroon piraguas on night watch before Maracaibo, takes Chris’s sharp slap, and polices one enlisted Cimaroon.", sources: [CITE.CH27, CITE.CH28] },
+        { id: "boucher/pacific", place: "Pacific Approach (Saddle Islands & Callao)", label: "Lower gun deck off Callao", locator: "Ch. 31, p. 291; Ch. 32, p. 295; Glossary, p. 314", note: "Yawning alone on full-moon deck watch at the Saddle Islands, Boucher later checks Sabina’s lower-deck gun aim against Zumaya while Bouton stands above on deck.", sources: [CITE.CH31, CITE.CH32, CITE.GLOSSARY] },
+      ]
+    ),
+
+    makeRoute(
+      "Red Jack",
+      "Late 17th century",
+      "English warship veteran and quartermaster on New Ark, Windward, Castillo Blanco, and Sabina who delivers the Cow Island round robin and rises to captain Fancy in the Pacific.",
+      [
+        { id: "redjack/new-ark", place: "Caribbean Sea Lanes (Capture)", label: "Quartermaster on New Ark", locator: "Ch. 6, pp. 67–69; Glossary, p. 318", note: "Invoking the Custom of the Coast aboard Duquesa de Corruna, husky English sailor Red Jack earns recognition as quartermaster over the larboard watch.", sources: [CITE.CH06, CITE.GLOSSARY] },
+        { id: "redjack/port-royal", place: "Port Royal", label: "Seven shares and J-I-B sail", locator: "Ch. 7, pp. 74–77", note: "Receiving seven shares at Port Royal, Red Jack signs aboard Chris’s sloop Windward and enthusiastically backs testing Chris’s triangular J-I-B sail.", sources: [CITE.CH07] },
+        { id: "redjack/tortuga", place: "Tortuga", label: "Separated off Tortuga", locator: "Ch. 7, pp. 77–79", note: "Sailing Windward into Tortuga under Chris’s command, Red Jack loses his captain when Burt confiscates the sloop after Chris refuses articles.", sources: [CITE.CH07] },
+        { id: "redjack/port-royal-2", place: "Port Royal", label: "Signing on Castillo Blanco", locator: "Ch. 19, p. 186; Ch. 20, p. 190", note: "Quitting Windward at Port Royal alongside Ben Benson, Red Jack slings his hammock in Castillo Blanco’s forecastle and fetches Big Ned and Mahu.", sources: [CITE.CH19, CITE.CH20] },
+        { id: "redjack/big-cayemite", place: "Big Cayemite", label: "Vowing vengeance for Ben", locator: "Ch. 20, pp. 190–193", note: "Closer to Ben Benson than any hand aboard, former warship sailor Red Jack vows to kill whoever strangled his messmate outside the sail locker.", sources: [CITE.CH20] },
+        { id: "redjack/cow-island", place: "Cow Island", label: "Jolly-boat assault and round robin", locator: "Ch. 22, pp. 208–213; Ch. 23, p. 217", note: "Refusing fish yet leading the larboard jolly boat onto San Vincente to recover Novia’s empty pistols, Red Jack later delivers the crew’s round robin to abandon Castillo Blanco.", sources: [CITE.CH22, CITE.CH23] },
+        { id: "redjack/maracaibo", place: "Maracaibo", label: "Sabina’s quartermaster", locator: "Ch. 28, p. 266; Ch. 30, p. 277", note: "Supervising a Cimaroon volunteer and approving Novia’s discipline through the Lake Maracaibo raid, quartermaster Red Jack proves ready for independent command.", sources: [CITE.CH28, CITE.CH30] },
+        { id: "redjack/port-royal-3", place: "Port Royal", label: "Promoted to captain Fancy", locator: "Ch. 31, p. 287", note: "During the Port Royal refit, Red Jack steps up from Sabina’s quartermaster berth (passing it to Red Knife) to captain the refitted Spanish prize Fancy.", sources: [CITE.CH31] },
+        { id: "redjack/pacific", place: "Pacific Approach (Saddle Islands & Callao)", label: "Fancy’s duel off Callao", locator: "Ch. 31, pp. 287–291; Ch. 32, pp. 295–296; Glossary, p. 318", note: "Careening Fancy on Ecuador’s Saddle Islands, Captain Red Jack maneuvers to rake San Felipo off Callao and sails south with Burt’s four-ship division.", sources: [CITE.CH31, CITE.CH32, CITE.GLOSSARY] },
+      ]
+    ),
+
+    makeRoute(
+      "Ben Benson",
+      "Late 17th century",
+      "Husky English helmsman from New Ark and Windward who becomes Castillo Blanco’s well-liked bosun before stowaway Jaime strangles him bare-handed off western Hispaniola.",
+      [
+        { id: "benbenson/new-ark", place: "Caribbean Sea Lanes (Capture)", label: "Helmsman on New Ark", locator: "Ch. 6, p. 67; Glossary, p. 314", note: "Practical English seaman on Duquesa de Corruna’s prize crew, Ben Benson advises furling fore and main in heavy seas and takes the wheel.", sources: [CITE.CH06, CITE.GLOSSARY] },
+        { id: "benbenson/port-royal", place: "Port Royal", label: "Windward helm watch", locator: "Ch. 7, pp. 74–77", note: "Collecting his Port Royal prize payout, trusted helmsman Ben Benson signs straight back aboard Chris’s sloop Windward.", sources: [CITE.CH07] },
+        { id: "benbenson/tortuga", place: "Tortuga", label: "Windward seized at Tortuga", locator: "Ch. 7, pp. 77–79", note: "Bringing Windward into Tortuga under Chris, Ben stays with the sloop after Burt confiscates her and maroons his former skipper.", sources: [CITE.CH07] },
+        { id: "benbenson/port-royal-2", place: "Port Royal", label: "Rejoining in Port Royal", locator: "Ch. 19, p. 186", note: "Leaving Windward with Red Jack at Port Royal, English-only veteran Ben shakes Chris’s hand warmly and slings his hammock aboard Castillo Blanco.", sources: [CITE.CH19] },
+        { id: "benbenson/big-cayemite", place: "Big Cayemite", label: "Strangled outside sail locker", locator: "Ch. 20, pp. 192–193", note: "Appointed bosun and liked by every watch, Ben Benson is strangled bare-handed by hidden Jaime outside the sail locker and buried at sea with a nine-pound shot.", sources: [CITE.CH20] },
       ]
     ),
 
@@ -517,28 +571,57 @@ function buildLandMap() {
     ),
 
     makeRoute(
-      "Hal Harker & Captain Gosling",
+      "Hal Harker",
       "Late 17th century",
-      "Burt’s loyal inner captains commanding Princess and Snow Lady (ex-Nuestra Señora de las Nieves) through Portobello, Maracaibo covert extraction, and the Pacific.",
+      "Energetic captain of Burt’s nimble sloop Princess who waits a month for Lesage, misses Santa Maria, runs Chris’s fortnight Maracaibo extraction, and scouts inshore off Callao.",
       [
-        { id: "harker/long-bay", place: "Long Bay", label: "Waiting for Lesage", locator: "Ch. 24, pp. 226–228; Ch. 27, p. 258", note: "Harker waits at Long Bay for absent Lesage (who declines his help) while Gosling initially backs Portobello over Maracaibo.", sources: [CITE.CH24, CITE.CH27] },
-        { id: "harker/santa-maria", place: "Santa Maria", label: "Gosling stays loyal", locator: "Ch. 26–27, pp. 250–258", note: "Gosling reports intercepted letters and marches back with Burt’s sixty survivors from Santa Maria, winning a place in Burt’s inner four.", sources: [CITE.CH26, CITE.CH27] },
-        { id: "harker/curacao", place: "Curaçao", label: "Snow Lady and Princess", locator: "Ch. 28, pp. 263–267", note: "Gosling’s Spanish prize Nuestra Señora de las Nieves sails as Snow Lady while Harker’s Princess slips Chris into the Gulf of Venezuela.", sources: [CITE.CH28] },
-        { id: "harker/pigeon", place: "Pigeon Island Fort", label: "Day-14 extraction", locator: "Ch. 29, pp. 274–275", note: "On schedule on day fourteen, Hal Harker extracts Chris and newly freed Hoodahs cleanly off Pigeon Island.", sources: [CITE.CH29] },
-        { id: "harker/maracaibo", place: "Maracaibo", label: "Maracaibo assault", locator: "Ch. 30, pp. 277–285", note: "Both Princess and Snow Lady fight in the sack of Lake Maracaibo and sail back to Port Royal.", sources: [CITE.CH30] },
-        { id: "harker/pacific", place: "Pacific Approach (Saddle Islands & Callao)", label: "Pacific squadron", locator: "Ch. 31–32, pp. 288–298", note: "Harker (Princess) and Gosling (Snow Lady) round Magellan in Burt’s seven-ship fleet to battle off Callao.", sources: [CITE.CH31, CITE.CH32] },
+        { id: "harker/long-bay", place: "Long Bay", label: "Burt’s courier waiting for Lesage", locator: "Ch. 24, pp. 226–228; Glossary, p. 316", note: "Authenticating Burt’s dispatch with his brass scallop inkstand at Long Bay, Harker reports Dobkin backed Maracaibo and stays behind a month awaiting Lesage.", sources: [CITE.CH24, CITE.GLOSSARY] },
+        { id: "harker/portobelo", place: "Portobelo", label: "False Spanish alarm and silent council", locator: "Ch. 27, pp. 255–259", note: "Abandoned by Lesage’s rudder excuse, Harker panics Portobello under Spanish colors, questions trusting Novia in Burt’s cabin, and stays silent when Burt reverses Dobkin’s vote.", sources: [CITE.CH27] },
+        { id: "harker/curacao", place: "Curaçao", label: "Covert insertion staging", locator: "Ch. 28, pp. 266–267", note: "Confirmed in Burt’s innermost circle, Harker sails Princess ahead toward Dutch Curaçao and volunteers to slip disguised Chris silently into the Gulf of Venezuela.", sources: [CITE.CH28] },
+        { id: "harker/pigeon", place: "Pigeon Island Fort", label: "Punctual day-14 extraction", locator: "Ch. 28, pp. 266–268; Ch. 29, pp. 274–275", note: "Dropping Chris ankle-deep in coastal mud under a fourteen-day schedule, Harker returns on day fourteen to extract Chris, Hoodahs, and their boat cleanly.", sources: [CITE.CH28, CITE.CH29] },
+        { id: "harker/maracaibo", place: "Maracaibo", label: "Sacking Lake Maracaibo", locator: "Ch. 30, pp. 277–285", note: "Bringing swift sloop Princess through Pigeon Island’s channel, Harker fights alongside Burt’s four consorts in the rich sack of Lake Maracaibo.", sources: [CITE.CH30] },
+        { id: "harker/pacific", place: "Pacific Approach (Saddle Islands & Callao)", label: "Inshore scout and noon dispatch", locator: "Ch. 31, p. 290; Ch. 32, pp. 296–297", note: "Watching close inshore off Callao in the seven-ship squadron’s smallest craft, Harker sprints south at noon on day twelve to summon Burt’s division.", sources: [CITE.CH31, CITE.CH32] },
       ]
     ),
 
     makeRoute(
-      "Dobkin, Cox, Isham & Ogg",
+      "Captain Gosling",
       "Late 17th century",
-      "The breakaway captains (with Emilia and Paul Jarden) who outvote Burt at Long Bay and split off at Santa Maria to march on Panama.",
+      "Spanish-literate ex-prisoner who seizes Nuestra Señora de las Nieves (renamed Snow Lady), stays loyal to Burt at Santa Maria, recruits in Jamaica, and sails to Callao.",
       [
-        { id: "dobkin/long-bay", place: "Long Bay", label: "Council vote reversal", locator: "Ch. 24, p. 228; Ch. 27, p. 259", note: "Harker says Dobkin backed Burt for Maracaibo while Cox, Isham, and Ogg forced Portobello; Burt later contradicts this unchallenged.", sources: [CITE.CH24, CITE.CH27] },
-        { id: "dobkin/pearl-1", place: "Pearl Islands", label: "Delayed arrival at Pearls", locator: "Ch. 24–25, pp. 228–234", note: "Isham’s Emilia joins the Pearl Islands muster two days late before the eight-ship fleet crosses to Darien.", sources: [CITE.CH24, CITE.CH25] },
-        { id: "dobkin/saint-blaise", place: "Gulf of Saint Blaise", label: "Cox brokers Kuna guides", locator: "Ch. 25, pp. 234–238", note: "Capt. Cox translates for the Kuna king’s son to secure jungle guides for the landward Portobello raid.", sources: [CITE.CH25] },
-        { id: "dobkin/santa-maria", place: "Santa Maria", label: "Breakaway toward Panama", locator: "Ch. 26, pp. 252–254", note: "Rejecting Burt’s retreat at Santa Maria, Dobkin leads Cox, Isham, Ogg, and Jarden toward Panama while Kuna allies massacre the town behind them.", sources: [CITE.CH26] },
+        { id: "gosling/long-bay", place: "Long Bay", label: "Intercepted Maracaibo letters", locator: "Ch. 24, pp. 227–228; Glossary, p. 315", note: "Literate in Spanish after three years in prison, Gosling captures Nuestra Señora de las Nieves, reads warnings about Maracaibo, and votes for Portobello.", sources: [CITE.CH24, CITE.GLOSSARY] },
+        { id: "gosling/pearl-1", place: "Pearl Islands", label: "Nicaragua Pearls muster", locator: "Ch. 24–25, pp. 228–233", note: "Joining Burt’s eight-ship confederacy off eastern Nicaragua’s Pearl Islands, Gosling prepares his company for the overland crossing into Darien.", sources: [CITE.CH24, CITE.CH25] },
+        { id: "gosling/portobelo", place: "Portobelo", label: "Darien march on Portobello", locator: "Ch. 25–26, pp. 235–249", note: "Marching behind Kuna scouts into Darien with Burt’s confederate captains, Gosling joins the landward capture of Portobello and the pursuit south.", sources: [CITE.CH25, CITE.CH26] },
+        { id: "gosling/santa-maria", place: "Santa Maria", label: "Loyal retreat from Santa Maria", locator: "Ch. 26, p. 253; Ch. 27, p. 260", note: "Reversing expectations despite his anti-Maracaibo vote, Gosling refuses Dobkin’s Panama gamble and marches back with Burt’s sixty survivors, winning Burt’s lasting trust.", sources: [CITE.CH26, CITE.CH27] },
+        { id: "gosling/port-royal", place: "Port Royal", label: "Snow Lady recruits in Jamaica", locator: "Ch. 28, pp. 265–266", note: "Now commanding his Spanish prize renamed Snow Lady, Gosling escorts a captured cacao-and-silver merchantman to Jamaica to raise fresh crew.", sources: [CITE.CH28] },
+        { id: "gosling/curacao", place: "Curaçao", label: "Rendezvous at Dutch Curaçao", locator: "Ch. 28, pp. 265–266", note: "Rejoining Burt’s fleet at Dutch Curaçao in Snow Lady, Gosling stands among Burt’s four trusted captains ahead of the Gulf of Venezuela strike.", sources: [CITE.CH28] },
+        { id: "gosling/maracaibo", place: "Maracaibo", label: "Snow Lady in Lake Maracaibo", locator: "Ch. 30, pp. 277–285", note: "Sailing Snow Lady into Lake Maracaibo beside Weald, Sabina, Magdelena, and Princess, Gosling shares the cacao, silver, and prize haul.", sources: [CITE.CH30] },
+        { id: "gosling/pacific", place: "Pacific Approach (Saddle Islands & Callao)", label: "Pacific duel off Callao", locator: "Ch. 31, p. 290; Ch. 32, pp. 295–296", note: "Leading Snow Lady through Magellan in Burt’s seven-ship fleet, Gosling fences for San Felipo’s stern off Callao before following Burt south.", sources: [CITE.CH31, CITE.CH32] },
+      ]
+    ),
+
+    makeRoute(
+      "Captain Dobkin",
+      "Late 17th century",
+      "Subordinate captain flying a rumored severed hand from Mansvelt’s days whose Long Bay vote Burt later rewrites after Dobkin leads the Santa Maria breakaway toward Panama.",
+      [
+        { id: "dobkin/long-bay", place: "Long Bay", label: "Vote reversal at Long Bay", locator: "Ch. 24, p. 228; Ch. 27, p. 259; Glossary, p. 315", note: "Harker reports Dobkin stood with Burt for Maracaibo at Long Bay before losing the vote; once Dobkin mutinies, Burt claims Dobkin opposed it all along.", sources: [CITE.CH24, CITE.CH27, CITE.GLOSSARY] },
+        { id: "dobkin/pearl-1", place: "Pearl Islands", label: "Muster at the Pearls", locator: "Ch. 24–25, pp. 228–233", note: "Outvoted into the Isthmus plan, Dobkin assembles off eastern Nicaragua’s Pearl Islands while the eight ships await Captain Isham’s Emilia.", sources: [CITE.CH24, CITE.CH25] },
+        { id: "dobkin/portobelo", place: "Portobelo", label: "Dried-hand standard in Darien", locator: "Ch. 25, p. 236; Ch. 26, pp. 241–249", note: "Marching behind Portobello beneath a flagpole hung with a dried hand—rumored to be his own lost under Mansvelt—Dobkin fights through the town’s capture.", sources: [CITE.CH25, CITE.CH26] },
+        { id: "dobkin/santa-maria", place: "Santa Maria", label: "Breakaway command toward Panama", locator: "Ch. 26, pp. 252–254; Ch. 27, p. 255", note: "Splitting from Burt at Santa Maria to command roughly 590 pirates—with Cox, Isham, Ogg, and Jarden—toward rebuilt Panama, Dobkin draws Burt’s ten-to-one bet against survival.", sources: [CITE.CH26, CITE.CH27] },
+      ]
+    ),
+
+    makeRoute(
+      "Captain Cox",
+      "Late 17th century",
+      "Burt’s subordinate captain fluent in Kuna lore who translates at the Gulf of Saint Blaise, leads the smallest Darien contingent under a Turk’s-head knot, and follows Dobkin toward Panama.",
+      [
+        { id: "cox/long-bay", place: "Long Bay", label: "Backing the Portobello plan", locator: "Ch. 24, p. 228; Ch. 27, p. 259; Glossary, p. 315", note: "Counting on coastal Darien allies to bypass Portobello’s harbor guns, Captain Cox helps outvote Burt’s Maracaibo proposal at Long Bay.", sources: [CITE.CH24, CITE.CH27, CITE.GLOSSARY] },
+        { id: "cox/pearl-1", place: "Pearl Islands", label: "Confederate muster at Pearls", locator: "Ch. 24–25, pp. 228–233", note: "Sailing with Burt’s eight-ship fleet from Nicaragua’s Pearl Islands, Cox guides the confederacy across the Caribbean toward Darien’s coast.", sources: [CITE.CH24, CITE.CH25] },
+        { id: "cox/saint-blaise", place: "Gulf of Saint Blaise", label: "Brokering Kuna guides", locator: "Ch. 25, pp. 233–238", note: "Best versed in Kuna speech and custom, Cox translates between the Kuna king’s son and Burt to secure 190 guides for the inland march.", sources: [CITE.CH25] },
+        { id: "cox/portobelo", place: "Portobelo", label: "Turk’s-head flag vanguard", locator: "Ch. 25, p. 236; Ch. 26, pp. 241–249", note: "Leading fewer than forty men directly behind the Kuna scouts under a Turk’s-head rope knot, Cox helps carry Portobello before pressing south.", sources: [CITE.CH25, CITE.CH26] },
+        { id: "cox/santa-maria", place: "Santa Maria", label: "Marching with Dobkin", locator: "Ch. 26, pp. 252–254; Ch. 27, p. 255", note: "Siding against Burt’s retreat at Santa Maria, Cox joins Dobkin’s breakaway pursuit toward Panama while Kuna allies massacre the spared town behind them.", sources: [CITE.CH26, CITE.CH27] },
       ]
     ),
 
@@ -554,25 +637,49 @@ function buildLandMap() {
     ),
 
     makeRoute(
-      "Don José de Santiago & Pilar",
+      "Don José de Santiago",
       "Late 17th century",
-      "Castillo Blanco’s owner and his candid companion Pilar, who refutes Don José’s lies before Jaime strangles Don José at Cow Island and Bowen repatriates Pilar.",
+      "Aristocratic colonial smuggler and owner of Castillo Blanco who duels Chris, lies about Jaime’s suicide, writes three ransom letters, and is strangled by Jaime at Cow Island.",
       [
-        { id: "jose/spain", place: "Atlantic Passage (to Coruña)", label: "Voyage from Coruña", locator: "Ch. 15–16, pp. 149–161", note: "Sailing Castillo Blanco from Coruña with Estrellita and Jaime’s gold, Don José bars Pilar from viewing dead sailors’ bodies.", sources: [CITE.CH15, CITE.CH16] },
-        { id: "jose/castillo", place: "Castillo Blanco Grounds", label: "Duel and Pilar’s testimony", locator: "Ch. 16, pp. 154–162", note: "Sliced across the hand in a deck duel with Chris, Don José lies about Jaime’s ruin until Pilar reveals Jaime was wealthy and sailors vanished.", sources: [CITE.CH16] },
-        { id: "jose/port-royal", place: "Port Royal", label: "Three ransom letters", locator: "Ch. 19, pp. 183–186", note: "Held aboard Magdelena while Estrellita goes free, Don José writes three vetted ransom letters to family in Spain.", sources: [CITE.CH19] },
-        { id: "jose/cow-island", place: "Cow Island", label: "Strangled in the hold", locator: "Ch. 23–24, pp. 216–225", note: "Tied overnight in Castillo Blanco’s hold at Cow Island, Don José is strangled by hiding Jaime; Chris transfers Pilar to John Bowen for Spain.", sources: [CITE.CH23, CITE.CH24] },
+        { id: "jose/spain", place: "Atlantic Passage (to Coruña)", label: "Smuggling vault out of Coruña", locator: "Ch. 15–16, pp. 149–161; Ch. 23, pp. 219–222; Glossary, p. 319", note: "Owner of Castillo Blanco sailing from Coruña with Estrellita and Jaime’s gold, Don José hides a keel smuggling vault even from Capt. Ojeda and bars Pilar from viewing dead sailors.", sources: [CITE.CH15, CITE.CH16, CITE.CH23, CITE.GLOSSARY] },
+        { id: "jose/castillo", place: "Castillo Blanco Grounds", label: "Deck duel and fabricated suicide", locator: "Ch. 16, pp. 153–162", note: "Bowing gracefully in chains before losing a cutlass duel with a sliced hand, Don José claims ruined Jaime jumped overboard until Pilar exposes his scheme.", sources: [CITE.CH16] },
+        { id: "jose/port-royal", place: "Port Royal", label: "Three vetted ransom letters", locator: "Ch. 19, pp. 182–186; Ch. 21, p. 202", note: "Held aboard Magdelena through Port Royal and Tortuga, Don José writes three vetted ransom letters routed through an honest ship chandler while Chris suspects him of murder.", sources: [CITE.CH19, CITE.CH21] },
+        { id: "jose/cow-island", place: "Cow Island", label: "Strangled in Castillo Blanco’s hold", locator: "Ch. 23, pp. 215–222; Ch. 24, p. 224", note: "Tied overnight in Castillo Blanco’s hold at Cow Island while stoically denying any second compartment, Don José is strangled by stowaway Jaime before dawn.", sources: [CITE.CH23, CITE.CH24] },
       ]
     ),
 
     makeRoute(
-      "Estrellita & Captain Ojeda",
+      "Pilar",
       "Late 17th century",
-      "Sabina’s Spanish-only Coruña maid posing as Señora Guzmán behind Castillo Blanco’s shallow cabinets, unmasked by her soft hands and freed to Capt. Ojeda.",
+      "Don José de Santiago’s wealthy older wife whose tearful deck testimony shatters his lies about Jaime Guzmán before she is widowed at Cow Island and repatriated via John Bowen.",
       [
-        { id: "estrellita/spain", place: "Atlantic Passage (to Coruña)", label: "Maid in Coruña", locator: "Ch. 4, pp. 44–50", note: "Young maid courted by Chris with a borrowed guitar in Coruña; later boards Castillo Blanco carrying on an affair with Don José.", sources: [CITE.CH04, CITE.CH18] },
-        { id: "estrellita/castillo", place: "Castillo Blanco Grounds", label: "Twin cabinets and soft hands", locator: "Ch. 15–18, pp. 149–180", note: "Flushed from the secret wall by Chris’s bilingual pistol trap, Estrellita cries out to Señora Sabina and is unmasked by her uncalloused hands.", sources: [CITE.CH15, CITE.CH17, CITE.CH18] },
-        { id: "estrellita/port-royal", place: "Port Royal", label: "Freed with two doubloons", locator: "Ch. 19, pp. 183–185", note: "Unchained from Magdelena at Port Royal, Estrellita walks off happily holding freed Capt. Carlos Ojeda’s hand with two doubloons for passage.", sources: [CITE.CH19] },
+        { id: "pilar/spain", place: "Atlantic Passage (to Coruña)", label: "Forbidden to view corpses", locator: "Ch. 16, pp. 157–161; Glossary, p. 319", note: "Sailing from Coruña aboard Castillo Blanco with her smooth, domineering husband Don José, superstitious Pilar is forbidden to look at sailors dying under the ship’s ‘curse.’", sources: [CITE.CH16, CITE.GLOSSARY] },
+        { id: "pilar/castillo", place: "Castillo Blanco Grounds", label: "Refuting Don José’s suicide lie", locator: "Ch. 16, pp. 153–162", note: "Comforted on deck with wine by Novia, tearful Pilar discloses Jaime Guzmán’s wealth, strength, and missing crewmen, wrecking Don José’s cover story.", sources: [CITE.CH16] },
+        { id: "pilar/port-royal", place: "Port Royal", label: "Held aboard Magdelena", locator: "Ch. 19, p. 183; Ch. 21, p. 202", note: "Kept captive aboard Rombeau’s Magdelena at Port Royal and Tortuga while Chris refuses to reunite Don José with Estrellita lest he arrange an accident for Pilar.", sources: [CITE.CH19, CITE.CH21] },
+        { id: "pilar/cow-island", place: "Cow Island", label: "Widowed at Cow Island", locator: "Ch. 23, pp. 215–221", note: "Remaining aboard Magdelena while Don José is transferred to Castillo Blanco and strangled by Jaime, Pilar survives the blaze as a ransomed widow.", sources: [CITE.CH23] },
+        { id: "pilar/long-bay", place: "Long Bay", label: "Repatriated via John Bowen", locator: "Ch. 24, pp. 224–228", note: "Handed over to merchant John Bowen for honest ransom passage to Spain before the fleet clears Jamaica via Long Bay; Chris and Novia clear her of leaking Maracaibo.", sources: [CITE.CH24] },
+      ]
+    ),
+
+    makeRoute(
+      "Estrellita",
+      "Late 17th century",
+      "Sabina’s spirited Coruña housemaid courted by Chris with a guitar, elevated to Jaime’s mistress and Don José’s paramour, unmasked by her soft hands, and freed at Port Royal.",
+      [
+        { id: "estrellita/spain", place: "Atlantic Passage (to Coruña)", label: "Guitar courtship in Coruña", locator: "Ch. 4, pp. 45–50; Ch. 18, p. 176; Glossary, p. 315", note: "Courted behind iron grilles by Chris with a borrowed guitar in Coruña, housemaid Estrellita later rises to Jaime’s mistress with two maids of her own before sailing with Don José.", sources: [CITE.CH04, CITE.CH18, CITE.GLOSSARY] },
+        { id: "estrellita/castillo", place: "Castillo Blanco Grounds", label: "Twin cabinets and soft hands", locator: "Ch. 17, pp. 170–172; Ch. 18, pp. 173–180", note: "Flushed from back-to-back shallow cabinets by Chris’s bilingual pistol trap, Spanish-only Estrellita cries to Señora Sabina, takes a knife cut, and exposes the swap with uncalloused hands.", sources: [CITE.CH17, CITE.CH18] },
+        { id: "estrellita/port-royal", place: "Port Royal", label: "Freed with two doubloons", locator: "Ch. 19, pp. 183–185; Ch. 24, p. 232", note: "Unchained disheveled and red-eyed from Magdelena with two doubloons for passage, Estrellita warms quickly to Capt. Ojeda and walks off holding his hand—leaving Novia suspecting she overheard Maracaibo.", sources: [CITE.CH19, CITE.CH24] },
+      ]
+    ),
+
+    makeRoute(
+      "Captain Carlos Ojeda",
+      "Late 17th century",
+      "Upright Spanish master of Castillo Blanco kept ignorant of Don José’s keel smuggling vault, forced to navigate for Rombeau, and freed in Port Royal to escort Estrellita.",
+      [
+        { id: "ojeda/spain", place: "Atlantic Passage (to Coruña)", label: "Master of Castillo Blanco", locator: "Ch. 15, p. 150; Ch. 23, p. 222; Glossary, p. 318", note: "Neatly bearded Spanish commander who sails Castillo Blanco from Coruña while owner Don José conceals the secret keel compartment from his own captain.", sources: [CITE.CH15, CITE.CH23, CITE.GLOSSARY] },
+        { id: "ojeda/castillo", place: "Castillo Blanco Grounds", label: "Interrogation and duel witness", locator: "Ch. 15, p. 150; Ch. 16, pp. 155–158", note: "Forced to navigate for Rombeau after capture, Carlos Ojeda omits the hidden female passenger during questioning and stands silent witness to Don José’s duel and suicide tale.", sources: [CITE.CH15, CITE.CH16] },
+        { id: "ojeda/port-royal", place: "Port Royal", label: "Lodging with Alvarez and Estrellita", locator: "Ch. 19, pp. 182–185", note: "Freed at Port Royal with his crew and pocket money to share lodging with lieutenant Alvarez, Ojeda accepts two doubloons and gladly takes charge of Estrellita.", sources: [CITE.CH19] },
       ]
     ),
 

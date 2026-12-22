@@ -1,6 +1,6 @@
 # P2 Cold-Room Remediation Plan — *Pirate Freedom*
 
-- **Group:** `pirate-freedom` (`4` live sheets) · **Priority:** **P2 (Third)**
+- **Group:** `pirate-freedom` (`4` live sheets) · **Priority:** **P2 (Third)** · **Status:** **COMPLETE (2026-12-21)**
 - **Master Plan:** [`README.md`](README.md) · **Baseline Commit:** `8db66415` · **Evaluation:** [`../evaluations/pirate-freedom.md`](../evaluations/pirate-freedom.md)
 - **Primary Corpus Proof:** All `36` units (`Preface`, `Ch. 1–34`, `Glossary`) remain verified in `$CORPUS_DIR/extractions/pirate-freedom/cold-room/`; no re-extraction is required.
 
@@ -45,7 +45,7 @@
 
 ## 3. Verification & Visual Sign-Off Checklist
 
-- [ ] Side-by-side Chromium PNG sign-off confirming `pirate-freedom-genealogy` has `0` visually severed bands at 1x zoom and `pirate-freedom-board` no longer reads as a slide of boxes and arrows.
-- [ ] Preserve all Wave 14/21 invariants (`bootstrap/6`, `Brother Ignacio` 3-stop exclusion off Hispaniola, `Magdelena`, eastern Pearl Islands, `Sabina != Estrellita`, `36/36` unit coverage).
-- [ ] Pass `review.js` (`[]`), `depth.js` (`1.000`, `0` weak), `cite-check.js --group pirate-freedom` (`0/0`), `lint-canon.js` (`0` errors), full-corpus `check_leakage.py` (`0` spans `>= 12` words), byte-idempotence, and full `node --test`.
-- [ ] Update `evaluations/pirate-freedom.md` with post-remediation scores.
+- [x] Side-by-side Chromium PNG sign-off confirming `pirate-freedom-genealogy` (`53.6 / 96.0 KiB` SVG, `5` full-width horizontal bands, `62/62` zoom-1 edges, `0` hidden, `0` crossings, `0` piercings, `0` orphans, `6` solid anchors, `2` engraved masthead vignettes, `2` annotations across 3 redraw rounds vs. `sorcerers-house-genealogy`) has `0` visually severed bands at 1x zoom, `pirate-freedom-board` (`54.2 / 224.0 KiB` SVG, `168` marks, `100` sculpted shapes, `0` rectangular band enclosures, 9 bespoke sailing-vessel vignettes, 6-emblem astrolabe time-seam spine, Pearl Islands & open-flight crests, `4` curated tours / `26` unique visits across 3 rounds vs. `sorcerers-house-letters` & `wizard-knight-oaths`) no longer reads as a slide of boxes and arrows, `pirate-freedom` (`land`) unbundles all 7 diverging companion bundles into `29` solo/joint routes (`231` unique visits, `0%` dup), and `pirate-freedom-timeline` opens mid-Caribbean segment 3 (`2.25 -> 2.90`) cleanly across Parchment, Ink, desktop, and phone views.
+- [x] Preserved all Wave 14/21 invariants (`bootstrap/6`, `Brother Ignacio` 3-stop exclusion off Hispaniola, `Magdelena`, eastern Pearl Islands, `Sabina != Estrellita`, `36/36` unit coverage, all `24` canonical board IDs, `closed-loop` default `false`, `closedLoop: false`, `closed: false`, `37` events, `8` timeline routes with `0%` dup notes).
+- [x] Passed `check.js`, `review.js --all` (`0/0` on all 4 sheets), `depth.js --check` (`1.000`, `0` weak on all 4), `cite-check.js --group pirate-freedom` (`0/0`), `lint-canon.js` (`771 sheets, 0 errors`), `guide.js --check`, full-corpus `check_leakage.py` (`0` spans `>= 12` words), byte-idempotence, and full `node --test tests/*.test.js`.
+- [x] Updated `evaluations/pirate-freedom.md` with post-remediation scores (`38 / 40 = 4.75 / 5`, `GO`).
