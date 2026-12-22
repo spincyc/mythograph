@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "sheet_id": "pirate-freedom-board",
+  "group": "pirate-freedom",
+  "title": "Pirate Freedom",
+  "name": "Confession, Ships & Clues",
+  "subtitle": "Ships, contradictions and time-seam clues",
+  "kicker": "Gene Wolfe",
+  "author": "Gene Wolfe",
+  "category": "Literary & historical",
+  "companion": "pirate-freedom",
+  "brief": "docs/briefs/memory.md#pirate-freedom",
+  "reader_question": "Which ships changed names and hands, and where do cross-chapter clues undercut or complete Father Chris’s unreliable confession?",
+  "recommended_form": "diagram:board",
+  "note": "Pairs Pirate Freedom’s vessel custody and renaming streams (Santa Charita to Weald, Duquesa de Corruna to New Ark, Windward’s triangular J-I-B sail, Magdelena and Rosa, Castillo Blanco’s fire, San Vincente to Santa Sabina de Roma, and Burt’s Pacific fleet) with twelve cross-chapter confession contradictions and time-seam clues flanking an engraved time-seam spine. Toggle the hypothesis to test a closed-loop reading while keeping the printed open ending distinct.",
+  "limits": "Traces all ship custody chains, narrator contradictions, and time-seam clues across the thirty-six units of Gene Wolfe, Pirate Freedom (Tor Books, 2007), keeping the Miami return open.",
+  "sources": [
+    "pf-ch02",
+    "pf-ch03",
+    "pf-ch05",
+    "pf-ch31",
+    "pf-glossary",
+    "pf-ch06",
+    "pf-ch07",
+    "pf-ch19",
+    "pf-ch09",
+    "pf-ch11",
+    "pf-ch12",
+    "pf-ch13",
+    "pf-ch15",
+    "pf-ch17",
+    "pf-ch18",
+    "pf-ch23",
+    "pf-ch22",
+    "pf-ch24",
+    "pf-ch28",
+    "pf-ch30",
+    "pf-ch32",
+    "pf-ch33",
+    "pf-ch34",
+    "pf-preface",
+    "pf-ch04",
+    "pf-ch10",
+    "pf-ch20",
+    "pf-ch16",
+    "pf-ch26",
+    "pf-ch27",
+    "pf-ch01",
+    "pf-ch21",
+    "sec-contastorie",
+    "pf-ch08",
+    "sec-urth-5248",
+    "sec-goodbye-old-buddy",
+    "pf-ch29",
+    "pf-ch14"
+  ],
+  "default_mode": "all",
+  "click_action": "trace",
+  "headings_copy": [
+    {
+      "id": "hd-key",
+      "text": "Board key · vessels, claims & clues"
+    },
+    {
+      "id": "hd-readings",
+      "text": "Two readings in View"
+    },
+    {
+      "id": "cap-readings",
+      "text": "Switch hypotheses in View; return stays open"
+    },
+    {
+      "id": "hd-sec1",
+      "text": "I · Ship custody & fleet streams"
+    },
+    {
+      "id": "cap-sec1",
+      "text": "Chris’s command (above)  ·  Sabina & rivals (below)",
+      "lenses": [
+        "all",
+        "ships"
+      ]
+    },
+    {
+      "id": "hd-sec2",
+      "text": "II · Confession claims vs. time-seam spine"
+    },
+    {
+      "id": "cap-sec2-left",
+      "text": "Father Chris’s framing vs. chapter text",
+      "lenses": [
+        "all",
+        "confession"
+      ]
+    },
+    {
+      "id": "cap-sec2-mid",
+      "text": "Time-seam spine · 1665–1692 / 21st c."
+    },
+    {
+      "id": "cap-sec2-right",
+      "text": "Time-seam clues, slips & anachronisms",
+      "lenses": [
+        "all",
+        "clues"
+      ]
+    },
+    {
+      "id": "hd-sec3",
+      "text": "III · Open return & quiet arcs"
+    }
+  ],
+  "key_entries": [
+    {
+      "id": "key-1",
+      "text": "Chris’s command"
+    },
+    {
+      "id": "key-2",
+      "text": "Rival fleet"
+    },
+    {
+      "id": "key-3",
+      "text": "Flagship / prize"
+    },
+    {
+      "id": "key-4",
+      "text": "Fire or wreck"
+    },
+    {
+      "id": "key-5",
+      "text": "Confession page"
+    },
+    {
+      "id": "key-6",
+      "text": "Time-seam clue"
+    },
+    {
+      "id": "key-7",
+      "text": "Custody handoff"
+    },
+    {
+      "id": "key-8",
+      "text": "Disputed loop"
+    }
+  ],
+  "region_labels": [
+    {
+      "id": "bd-reg-ships",
+      "label": "Ship custody & fleet streams"
+    },
+    {
+      "id": "bd-reg-confession",
+      "label": "Confession claims vs. time-seam spine"
+    },
+    {
+      "id": "bd-reg-footer",
+      "label": "Open return & quiet arcs"
+    }
+  ],
+  "scope": {
+    "custody_chain_ids": [
+      "cust-santa-charita",
+      "cust-new-ark",
+      "cust-windward",
+      "cust-magdelena-rosa",
+      "cust-castillo-blanco",
+      "cust-sabina",
+      "cust-snow-lady-squadron",
+      "cust-pacific-seven",
+      "cust-bretagne-sloop",
+      "cust-valentin-musket",
+      "cust-azuka-manumission",
+      "cust-burt-pearl-maps",
+      "cust-jose-ransom-letters",
+      "cust-quilligan-cross",
+      "cust-havana-chicken-debt",
+      "cust-maracaibo-wax-seal"
+    ],
+    "epistemic_thread_ids": [
+      "th-preface-michet",
+      "th-ignacio-chicken-loop",
+      "th-parish-name-slip",
+      "th-sabina-estrellita-swap",
+      "th-lesage-anachronism-hole",
+      "th-valentin-cave-forensics",
+      "th-jaime-stowaway-fire",
+      "th-ship-renamings",
+      "th-mahu-ned-arc",
+      "th-azuka-arc",
+      "th-dobkin-vote-contradiction",
+      "th-hoodahs-crusoe-slip",
+      "th-anachronism-brackets",
+      "th-burt-pearls-hoard",
+      "th-wiseguy-priest-casuistry"
+    ],
+    "hypothesis_ids": [
+      "closed-loop"
+    ],
+    "system_ids": [
+      "motif-brig-santa-charita",
+      "motif-merchant-new-ark",
+      "motif-cutter-windward-jib",
+      "motif-frigate-magdelena",
+      "motif-burning-castillo",
+      "motif-flagship-sabina",
+      "motif-squadron-snow-lady",
+      "motif-callao-broadside",
+      "motif-bretagne-wreck",
+      "motif-vanished-watch",
+      "motif-twin-cabinets",
+      "motif-compass-rose",
+      "motif-cave-musket",
+      "motif-bearing-north",
+      "motif-open-loop",
+      "motif-flight-crest",
+      "motif-pearl-scallop"
+    ],
+    "item_ids": [
+      "sh-santa-charita",
+      "sh-new-ark",
+      "sh-windward",
+      "sh-magdelena",
+      "sh-castillo",
+      "sh-vincente-sabina",
+      "sh-snow-lady",
+      "sh-pacific-seven",
+      "sh-solo-sloop",
+      "cl-preface-michet",
+      "cl-sabina-swap",
+      "cl-jaime-stowaway",
+      "cl-dobkin-vote",
+      "cl-azuka-papers",
+      "cl-capo-casuistry",
+      "cl-chicken-loop",
+      "cl-parish-name-slip",
+      "cl-lesage-hole",
+      "cl-valentin-musket",
+      "cl-hoodahs-slip",
+      "cl-anachronisms",
+      "hyp-banner-open",
+      "hyp-banner-closed",
+      "cl-burt-pearls"
+    ],
+    "preset_ids": [
+      "full-ledger",
+      "ship-custody",
+      "unreliable-confession",
+      "time-anomalies",
+      "suppose-closed"
+    ]
+  }
+}

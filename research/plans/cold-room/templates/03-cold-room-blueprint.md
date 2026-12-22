@@ -1,8 +1,10 @@
 # Template 03 — Cold-Room Artifact Blueprint & Chapter-Coverage Contract
 
-Execute Stage 3 **strictly from `cross-index.json` and `cross-index.md`**, with zero reference to any pre-existing Mythograph sheets, legacy generators, or pre-crawl web summaries.
+Execute Stage 3 **strictly from `cross-index.json`, `cross-index.md`, and the Stage 2.5 non-visual domain files in `sources/<group>/`**, with zero reference to any pre-existing Mythograph sheets, legacy generators, or pre-crawl web summaries.
 
-Deliverable: `$CORPUS_DIR/extractions/<group>/cold-room/blueprint.md`
+Deliverables:
+- `$CORPUS_DIR/extractions/<group>/cold-room/blueprint.md`
+- `sources/<group>/sheets/<sheet-id>.json` (one completely non-visual view spec per planned sheet, updating `sources/<group>/manifest.json` `sheets[]`)
 
 ---
 
@@ -53,15 +55,18 @@ Before writing a single line of generator code, prove that **every single unit (
 | --- | --- | --- | --- | --- | --- | --- |
 
 **Hard Exit Gate for Stage 3:**
-- **>= 95% of narrative units** (target: **100%**) have at least one dedicated, primary-cited artifact target.
+- **>= 95% of narrative units** (target: **100%**) have at least one dedicated, primary-cited artifact target recorded in `sources/<group>/citations.json` `unit_coverage`.
+- Every planned sheet has its non-visual view spec at `sources/<group>/sheets/<sheet-id>.json` selecting semantic IDs/filters via `scope` (`reader_question`, `recommended_form`, `sources[]`, zero visual keys — see [`docs/sources.md`](../../../../docs/sources.md)).
 - Every major cross-chapter thread in Matrix 5 (Epistemic & Mystery Cross-Index) has an explicit visual home.
 - Zero legacy `data/<sheet>/` files or pre-crawl dossiers are cited as design inputs.
 
 ---
 
-## 4. Engine & Visual Micro-Checklist (Before Authoring Stage 4)
+## 4. Pure Renderer Contract & Engine Micro-Checklist (Before Authoring Stage 4)
 
-Check these Mythograph engine and gate constraints upfront to avoid avoidable compile/review loops:
+Check these Mythograph pure-renderer, engine, and gate constraints upfront to avoid avoidable compile/review loops:
+
+- **Pure visual renderer contract (`tools/kit/source.js`):** Stage 4 generators (`tools/generators/<group>/*.js`) load ALL literary facts strictly from `sources/<group>/` via `loadSourceGroup` / `loadSheetSource` and index Track B citations via `buildSourceIndex`. Keep only coordinates, geometry, SVG strokes/shapes, palettes, and zoom rules inside the renderer. If visual QA uncovers a missing literary fact, enrich `sources/<group>/` from primary text and log the gap in [`EXTRACTION-GAPS.md`](../EXTRACTION-GAPS.md) instead of hardcoding facts into the generator.
 
 - **Earth map coordinates (`land`):** Inspect Natural Earth coastline bounds (`land-base.json`) and mathematically project real lat/lon onto the plate before writing `places.json` — never eyeball island or port positions.
 - **Title tuples (`places.titles`):** Tuple order is `[x, y, angle, size, kind]` (angle precedes size).

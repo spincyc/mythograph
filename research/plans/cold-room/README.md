@@ -2,14 +2,16 @@
 
 Canonical directory for the per-book cold-room full-text protocol, reusable templates, book plans, and post-rewrite quality evaluations.
 
-## Core Protocol
-- [`PROTOCOL.md`](PROTOCOL.md) — 6-stage zero-anchoring pipeline (Intake -> Atomic Chapter Evaluation -> Triple Sequencing & Cross-Chapter Index -> Clean-Slate Blueprint -> Ground-Up Authoring & Visual QA -> Reconciliation, Anti-Leakage & Quality Scorecard).
+## Core Protocol & Source Separation
+- [`PROTOCOL.md`](PROTOCOL.md) — 6-stage zero-anchoring pipeline with Stage 2.5 Non-Visual Source Emission (`sources/<group>/`), Over-Extraction Law, Orthogonal Pure Visual Rendering, and the Source-Revisit Feedback Loop.
+- [`docs/sources.md`](../../../docs/sources.md) — Canonical specification for the `sources/<group>/` non-visual JSON source layer, forbidden visual keys, `tools/kit/source.js`, and `tools/check-sources.js`.
+- [`EXTRACTION-GAPS.md`](EXTRACTION-GAPS.md) — Append-only source-revisit log tracking missing literary detail classes discovered during visual craft passes and promoted upstream into Template 01 and `docs/sources.md`.
 
 ## Guidance Templates
-1. [`templates/01-chapter-evaluation.md`](templates/01-chapter-evaluation.md) — Atomic per-chapter extraction schema (`uNN-<unit>.json` + `.md`).
-2. [`templates/02-cross-chapter-index.md`](templates/02-cross-chapter-index.md) — Triple sequence + five cross-chapter matrices + chapter-to-chapter edge table.
-3. [`templates/03-cold-room-blueprint.md`](templates/03-cold-room-blueprint.md) — Clean-slate sheet architecture and 100% chapter-coverage contract.
-4. [`templates/04-quality-evaluation.md`](templates/04-quality-evaluation.md) — Quantitative anti-anchoring audit and 8-axis quality rubric.
+1. [`templates/01-chapter-evaluation.md`](templates/01-chapter-evaluation.md) — Atomic per-chapter extraction schema (`uNN-<unit>.json` + `.md`) with over-extraction fields (`spatial_topology`, `material_culture_and_motifs`, `world_systems_and_rules`).
+2. [`templates/02-cross-chapter-index.md`](templates/02-cross-chapter-index.md) — Triple sequence + five cross-chapter matrices + Stage 2.5 canonical `sources/<group>/` non-visual JSON emission.
+3. [`templates/03-cold-room-blueprint.md`](templates/03-cold-room-blueprint.md) — Clean-slate sheet architecture, non-visual `sources/<group>/sheets/<sheet-id>.json` specs, pure-renderer Stage 4 contract, and 100% chapter-coverage contract.
+4. [`templates/04-quality-evaluation.md`](templates/04-quality-evaluation.md) — Quantitative anti-anchoring audit, source-separation & revisit-log audit, and 8-axis quality rubric.
 
 ## Book & Multi-Book Series Plans, Evaluations & Remediation Queue
 | Book / Series Group | Scale | Plan | Status | Evaluation | Remediation Plan |

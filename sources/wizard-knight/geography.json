@@ -1,0 +1,3823 @@
+{
+  "version": 1,
+  "theaters": [
+    {
+      "id": "seven-worlds",
+      "name": "The Seven Stacked Worlds & Outer Thresholds",
+      "climate": "vertical-cosmological",
+      "scale_clues": "Vertical geometric diminution from infinite Elysion down through Kleos (1/100th), Skai (1/10,000th), Mythgarthr, Aelfrice, Muspel, and Niflheim, flanked outside by freezing Old Night and unplaced America and fourth-level Dream; clocks speed upward (20 Skai years < 2 Mythgarthr months) and slow downward (Glas days = 3 years, Muspel = 1 exact year, Niflheim half-day = spring to high summer).",
+      "elevation_layers": [
+        {
+          "id": "world-1-elysion",
+          "rank": 1,
+          "axis_label": "1 · ELYSION",
+          "name": "Elysion",
+          "relative_position": "zenith",
+          "time_rate": "infinite",
+          "description": "Unreachable highest golden vault of the Most High God."
+        },
+        {
+          "id": "world-2-kleos",
+          "rank": 2,
+          "axis_label": "2 · KLEOS",
+          "name": "Kleos",
+          "relative_position": "upper-high",
+          "time_rate": "faster-than-skai",
+          "description": "World of Fair Report at one hundredth of Elysion, home of Sir Michael’s domed sanctuary and Parka’s classical fate-loom peristyle."
+        },
+        {
+          "id": "world-3-skai",
+          "rank": 3,
+          "axis_label": "3 · SKAI",
+          "name": "Skai",
+          "relative_position": "upper",
+          "time_rate": "fast (~20y < 2m)",
+          "description": "Starlit twilight sky-realm holding Folkvangr, Valfather’s floating six-sided stone citadel, the forged-steel Bridge of Swords, and mirror spring Mimir, flanked west by sunless Old Night."
+        },
+        {
+          "id": "world-4-mythgarthr",
+          "rank": 4,
+          "axis_label": "4 · MYTHGARTHR",
+          "name": "Mythgarthr",
+          "relative_position": "middle",
+          "time_rate": "baseline (1x)",
+          "description": "Mortal middle world of Celidon, the Western Sea, Bluestone cliff, Grotto of the Griffin, Michael’s Pool, Greenflood, Thortower, and the Mountain of Fire, touched by America and Dream Meadow."
+        },
+        {
+          "id": "world-5-aelfrice",
+          "rank": 5,
+          "axis_label": "5 · AELFRICE",
+          "name": "Aelfrice",
+          "relative_position": "lower",
+          "time_rate": "slow (days = years)",
+          "description": "Subterranean moss-forest, Sapphire Sea, colossal fire-opal Tower of Glas, freezing Kulili’s Abyss, Setr’s vaulted armory, and marble coastal cliffs lit from overhead by Mythgarthr’s mortals."
+        },
+        {
+          "id": "world-6-muspel",
+          "rank": 6,
+          "axis_label": "6 · MUSPEL",
+          "name": "Muspel",
+          "relative_position": "deep",
+          "time_rate": "very-slow (1 trip = 1 yr exact)",
+          "description": "Volcanic Circle of Fire of obsidian buttresses, molten magma pools, and giant coiled fire-dragons reached via the Mountain of Fire flue or the Sulfurous Crevice."
+        },
+        {
+          "id": "world-7-niflheim",
+          "rank": 7,
+          "axis_label": "7 · NIFLHEIM",
+          "name": "Niflheim",
+          "relative_position": "nadir",
+          "time_rate": "slowest (half-day = spring to summer)",
+          "description": "Lowest freezing cavern of hanging crystalline ice curtains, glacial boulders, and color-draining white light housing the Most Low God’s ice throne."
+        }
+      ],
+      "lighting_and_atmosphere": "Progresses vertically from luminous celestial gold and dawn rose in Elysion and Kleos through starlit indigo twilight in Skai and crisp northern daylight in Mythgarthr into vaulted emerald moss-light, sapphire abyssal gloom, molten ember glare in Muspel, and color-draining frost-blue whiteness in Niflheim.",
+      "architectural_and_natural_motifs": "Classical marble arcades and golden domes in Kleos; curved-shingle Norse timber mead-hall with gilded roof diamonds at Folkvangr; floating faceted hexagonal sky-keep for Valfather; upright-blade Bridge of Swords; gnarled ash shading mirror pool Mimir; carved stone griffin-head grotto; twelve-plus buried brick-and-stone dungeon stairs under Thortower; faceted translucent fire-opal spire of Glas; layered marble coastal sea-cliffs; basalt volcanic flue; and organ-pipe glacial ice draperies.",
+      "note": "An illuminated vertical cutaway of Gene Wolfe’s seven worlds, drawn from Able’s letter and glossaries. Elysion stands unreachable at the zenith above Kleos (one hundredth its infinite measure) and Skai (one ten-thousandth), while outer Old Night borders Skai’s cold flank and America and fourth-level Dream touch Mythgarthr. Time runs faster above and slower below: twenty Skai years equal under two Mythgarthr months, whereas Aelfrice, Muspel, and Niflheim swallow seasons or years. Physical portals—Parka’s Cave, the Tower and Isle of Glas, the Griffin’s well, Michael’s Pool, Thortower’s buried stairs, and the Mountain of Fire crater—join the stack directly; distances and horizontal spacing are schematic.",
+      "locator": "The Knight · Glossary, Ch. 1–69; The Wizard · Glossary, Ch. 3–40",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k01",
+        "wk-k02",
+        "wk-k09",
+        "wk-k21",
+        "wk-k22",
+        "wk-k23",
+        "wk-k24",
+        "wk-k27",
+        "wk-k28",
+        "wk-k30",
+        "wk-k31",
+        "wk-k44",
+        "wk-k67",
+        "wk-k68",
+        "wk-k69",
+        "wk-w-gloss",
+        "wk-w03",
+        "wk-w05",
+        "wk-w22",
+        "wk-w24",
+        "wk-w26",
+        "wk-w33",
+        "wk-w34",
+        "wk-w35",
+        "wk-w36",
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "mythgarthr",
+      "name": "Mythgarthr & the Western Sea",
+      "climate": "north",
+      "scale_clues": "Peninsular western seaboard of Celidon curving around a southern volcanic headland; Bluestone Island a quarter-mile off Irringsmouth; River Road east up the Irring past Griffin and Wulfkil to Glennidam; six weeks up the War Way from Sheerwall through the Mountains of the Mice into Jotunland; Goldenlawn 1.5 leagues north of Redhall; two weeks plus three days south from Thortower into arid desert to Burning Mountain; east-to-west Greenflood bridged in six days; Sandhill two days south of Greenflood.",
+      "elevation_layers": [
+        {
+          "id": "western-sea",
+          "name": "Western Sea & Bay of Forcetti",
+          "relative_position": "sea-level",
+          "description": "Cold merchant sea lanes, Bluestone strait, and offshore mirage of Glas."
+        },
+        {
+          "id": "celidon-lowlands",
+          "name": "Northern Timber & Central Celidon",
+          "relative_position": "lowland",
+          "description": "Primeval northern forests around the Irring, Griffin, and Wulfkil giving way south to Sheerwall, Goldenlawn, Redhall, and unwalled Kingsdoom."
+        },
+        {
+          "id": "northern-mountains",
+          "name": "Mountains of the Mice & Jotunland",
+          "relative_position": "highland",
+          "description": "Snowbound border passes opening north onto rolling yellow-brown hills, Bymir’s Farm, moated Utgard, and hidden Jotunhome."
+        },
+        {
+          "id": "eastern-mountains",
+          "name": "Mountains of the Sun & Osterland",
+          "relative_position": "highland",
+          "description": "Eastern frontier range dividing Celidon from Khazneh and the eastern kingdoms of the Caans."
+        },
+        {
+          "id": "southern-wastes",
+          "name": "Greenflood Wastes & Mountain of Fire",
+          "relative_position": "volcanic-arid",
+          "description": "Wind-carved southern desert plains split east-to-west by the Greenflood and anchored on the cape by the smoking Mountain of Fire."
+        }
+      ],
+      "lighting_and_atmosphere": "Sweeping northern sea gales, damp primeval autumn woods, snowbound winter mountain passes, sudden artificial thaw snapping into blinding winter fog, and scorching high-summer desert haze under crimson volcanic smoke.",
+      "architectural_and_natural_motifs": "Ruined blue-stone island keep, burned timber harbor piers, hilltop stone fortress Sheerwall, colonnaded moated manor Goldenlawn, unwalled royal quay city Kingsdoom around towering Thortower, giant-scale timber-and-stone moated Utgard, volcanic Round Tower, and arid desert fords.",
+      "note": "Mythgarthr’s geography is invented and every position here is estimated from compass bearings, sailings, and overland marches across both volumes. Eastern Osterlings round Celidon’s southward peninsula to raid Irringsmouth; Bluestone Island lies a quarter-mile offshore; the Griffin and Wulfkil feed the Irring; and the War Way climbs through the Mountains of the Mice into Jotunland. East of Celidon stand the Mountains of the Sun and Osterland; southward lie Thortower, the desert river Greenflood, Sandhill, and the volcanic Mountain of Fire. Broken legs mark crossings into Aelfrice, Muspel, Skai, and Niflheim.",
+      "locator": "The Knight · Glossary, Ch. 1–69; The Wizard · Glossary, Ch. 1–40",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k01",
+        "wk-k02",
+        "wk-k04",
+        "wk-k16",
+        "wk-k22",
+        "wk-k28",
+        "wk-k31",
+        "wk-k43",
+        "wk-k49",
+        "wk-k56",
+        "wk-k62",
+        "wk-k68",
+        "wk-w-gloss",
+        "wk-w16",
+        "wk-w26",
+        "wk-w27",
+        "wk-w35",
+        "wk-w37",
+        "wk-w38",
+        "wk-w39",
+        "wk-w40"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "bluestone-island",
+      "name": "Bluestone Island",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "ruin",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Lies a quarter-mile offshore opposite burned Irringsmouth, with steep western cliffs facing the Western Sea.",
+      "material_and_architectural_description": "Ruined blue-stone castle courtyard overgrown with weeds above coastal rocks and Parka’s lower cliff cavern.",
+      "note": "Site of boy-Able’s spring arrival, spiny-orange seed planting, and the Dragon Knight apparition.",
+      "locator": "The Knight · Ch. 1–2",
+      "refs": [
+        "wk-k01",
+        "wk-k02"
+      ]
+    },
+    {
+      "id": "irringsmouth",
+      "name": "Irringsmouth",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "port",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Northern Celidon river port at the mouth of the Irring facing Bluestone Island across a narrow strait.",
+      "material_and_architectural_description": "Burned timber quays, fisherman huts, Master Mori’s smithy, and deep anchorage for three-masted coastal traders.",
+      "note": "First mainland port Able enters; departure berth of Western Trader and later muster town after Osterling raids.",
+      "locator": "The Knight · Ch. 2, 15–18; The Wizard · Ch. 37",
+      "refs": [
+        "wk-k02",
+        "wk-k15",
+        "wk-k16",
+        "wk-w37"
+      ]
+    },
+    {
+      "id": "bold-bertholds-hut",
+      "name": "Bold Berthold’s Hut",
+      "aliases": [
+        "Bold Berthold's Hut"
+      ],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "camp",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Hidden forest clearing east of Irringsmouth beside the Griffin tributary and overgrown Griffinsford.",
+      "material_and_architectural_description": "Low timber-and-turf outlaw hut ringed by wild violets and evergreen spiny-orange trees, later burned to ashes.",
+      "note": "Forest refuge where Bold Berthold shelters boy-Able and where Able returns from Aelfrice to find smoked ashes.",
+      "locator": "The Knight · Ch. 2–3, 7–10",
+      "refs": [
+        "wk-k02",
+        "wk-k03",
+        "wk-k09",
+        "wk-k10"
+      ]
+    },
+    {
+      "id": "glennidam",
+      "name": "Glennidam",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "city",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Northern woodland village east of Wulfkil creek along the River Road inside primeval forest.",
+      "material_and_architectural_description": "Clustered timber cottages, barley fields, hearth yards, and forest lanes bordering outlaw country.",
+      "note": "Home village of Old Man Toug, Ulfa, young Toug, Seaxneat, and Disira; later reached by Cloud’s winter night flight.",
+      "locator": "The Knight · Ch. 4–6, 8, 12, 14; The Wizard · Ch. 18",
+      "refs": [
+        "wk-k04",
+        "wk-k06",
+        "wk-k08",
+        "wk-k12",
+        "wk-w18"
+      ]
+    },
+    {
+      "id": "outlaws-cave",
+      "name": "Outlaws’ Cave",
+      "aliases": [
+        "Outlaws' Cave"
+      ],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Wooded hill ridge east of Glennidam along the upper River Road.",
+      "material_and_architectural_description": "Rock-cut forest cavern holding stolen weapons, provisions, and Sir Ravd’s broken sword Battlemaid.",
+      "note": "Stronghold of Jer’s Free Company raided by Able, Old Man Toug, Ulfa, and Gylf.",
+      "locator": "The Knight · Ch. 13–14",
+      "refs": [
+        "wk-k13",
+        "wk-k14"
+      ]
+    },
+    {
+      "id": "forcetti",
+      "name": "Forcetti",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "port",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Harbor city on the Bay of Forcetti south of Irringsmouth and downhill from fortress Sheerwall.",
+      "material_and_architectural_description": "Busy stone-and-timber port streets, The Dollop and Scallop tavern, and the Hammer and Tongs forge uphill.",
+      "note": "Landing port after Muspel where Able unhorses Sir Nytir, commissions plain green armor, and later ambushes Osterlings.",
+      "locator": "The Knight · Ch. 31, 36–37; The Wizard · Ch. 37",
+      "refs": [
+        "wk-k31",
+        "wk-k36",
+        "wk-k37",
+        "wk-w37"
+      ]
+    },
+    {
+      "id": "sheerwall",
+      "name": "Sheerwall",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Hilltop ducal castle overlooking Forcetti Bay and commanding the southern head of the War Way.",
+      "material_and_architectural_description": "Steep curtain walls, deep moat, jousting lists, Great Hall, and the Marshal’s Tower housing wounded knights.",
+      "note": "Duke Marder’s stronghold where Baki heals Able in blood, Able swears fealty, and Master Caspar is shamed.",
+      "locator": "The Knight · Ch. 32–35, 41–43; The Wizard · Ch. 13",
+      "refs": [
+        "wk-k32",
+        "wk-k33",
+        "wk-k34",
+        "wk-k42",
+        "wk-k43",
+        "wk-w13"
+      ]
+    },
+    {
+      "id": "nukaras-farm",
+      "name": "Nukara’s Farm",
+      "aliases": [
+        "Nukara's Farm"
+      ],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Roadside homestead on the patrolled track descending from Sheerwall toward Forcetti.",
+      "material_and_architectural_description": "Whitewashed timber kitchen, cider cellar, barley fields, barn, and dripping border woodland.",
+      "note": "Homestead of Nukara, Duns, and Uns where broken-chained Gylf rejoins Able and Uns gifts cellar ogre Org.",
+      "locator": "The Knight · Ch. 35, 38–41",
+      "refs": [
+        "wk-k35",
+        "wk-k38",
+        "wk-k39",
+        "wk-k40",
+        "wk-k41"
+      ]
+    },
+    {
+      "id": "michaels-pool",
+      "name": "Michael’s Pool",
+      "aliases": [
+        "Michael's Pool"
+      ],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr",
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Sunlit forest basin off the War Way north of Sheerwall, opening directly downward into Aelfrice.",
+      "material_and_architectural_description": "Clear deep woodland pool reflecting sunken Setr’s armory below, ringed by tall northern timber and a stone altar.",
+      "note": "Threshold glade where Kleos knight Sir Michael compels Valfather to kneel and later descends to retrieve Art’s letter.",
+      "locator": "The Knight · Ch. 44–45; The Wizard · Ch. 40",
+      "refs": [
+        "wk-k44",
+        "wk-k45",
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "hulds-cottage",
+      "name": "Huld’s Cottage",
+      "aliases": [
+        "Huld's Cottage"
+      ],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "ruin",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Isolated woodland clearing just west of the northern War Way below the Mountains of the Mice.",
+      "material_and_architectural_description": "Weather-beaten stone ruin beneath rain-drenched pines where talking black tomcat Mani dwells.",
+      "note": "Haunt of walking dead witch Huld and meeting point near where Master Crol recruits Able for Lord Beel’s embassy.",
+      "locator": "The Knight · Ch. 45–48",
+      "refs": [
+        "wk-k45",
+        "wk-k46",
+        "wk-k47",
+        "wk-k48"
+      ]
+    },
+    {
+      "id": "high-pass",
+      "name": "High Pass",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "pass",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Snowy mountain defile cutting through the Mountains of the Mice between northern Celidon and Jotunland.",
+      "material_and_architectural_description": "Narrow rocky clefts, sheer target cliffs, cold mountain rills, and windswept snowdrifts.",
+      "note": "Frontier pass where Able battles Mice, splits rock with Parka’s bowstring, holds off Three Knights, and honors Garvaon’s cairn.",
+      "locator": "The Knight · Ch. 49–61; The Wizard · Ch. 7–14, 27",
+      "refs": [
+        "wk-k49",
+        "wk-k51",
+        "wk-k56",
+        "wk-w09",
+        "wk-w11",
+        "wk-w13",
+        "wk-w27"
+      ]
+    },
+    {
+      "id": "plain-of-jotunland",
+      "name": "Plain of Jotunland",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Wide rolling uplands of yellow-brown grass stretching north from the Mountains of the Mice toward Utgard.",
+      "material_and_architectural_description": "Treeless wind-swept brown hills, shallow northern streams, millet fields, and muddy winter tracks under fog.",
+      "note": "Open giant country crossed by Beel’s embassy, giant-form Gylf’s night raid, Toug’s duel with Svon, and the fog-split retreat.",
+      "locator": "The Knight · Ch. 57–63; The Wizard · Ch. 1–2, 14–25",
+      "refs": [
+        "wk-k59",
+        "wk-k62",
+        "wk-k63",
+        "wk-w01",
+        "wk-w14",
+        "wk-w24",
+        "wk-w25"
+      ]
+    },
+    {
+      "id": "bymirs-farm",
+      "name": "Bymir’s Farm",
+      "aliases": [
+        "Bymir's Farm"
+      ],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "camp",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Giant-scale farmstead in southern Jotunland beside millet fields and a shallow northern ford.",
+      "material_and_architectural_description": "Massive timber barn, dark loft, storm-lit giant kitchen, hedged yard, and hilltop pine across the stream.",
+      "note": "Site where Able frees Gerda and blinded Bold Berthold, slays Bymir, drops back from Skai, and guides Toug’s blood-healing of Baki.",
+      "locator": "The Knight · Ch. 64–67; The Wizard · Ch. 3–5",
+      "refs": [
+        "wk-k64",
+        "wk-k65",
+        "wk-k67",
+        "wk-w03",
+        "wk-w04",
+        "wk-w05"
+      ]
+    },
+    {
+      "id": "grotto-of-the-griffin",
+      "name": "Grotto of the Griffin",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr",
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "High mountain gorge at the headwaters of the Griffin river in the western Mountains of the Mice, opening vertically to Aelfrice.",
+      "material_and_architectural_description": "Monumental stone cliff carved like a hooked-beak griffin head sheltering a vaulted altar chamber and freezing well shaft.",
+      "note": "Sanctuary where Able dives six times for Eterne, frees Princess Morcaine, kills Grengarm aloft, and ascends to Skai.",
+      "locator": "The Knight · Ch. 68–69; The Wizard · Ch. 1, 3",
+      "refs": [
+        "wk-k68",
+        "wk-k69",
+        "wk-w01",
+        "wk-w03"
+      ]
+    },
+    {
+      "id": "utgard",
+      "name": "Utgard",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Northern giant capital standing at the far end of the War Way across Jotunland’s frozen plains.",
+      "material_and_architectural_description": "Colossal moated timber-and-stone fortress with fiery moat, ivy-draped towers, huge mead hall, snowy market, Logi’s forge, and Thiazi’s Room of Lost Love.",
+      "note": "Seat of King Gilling and King Schildstarr where Idnn weds Gilling, Toug slays Logi, Gilling dies, and Marder breaks the blockade.",
+      "locator": "The Knight · Ch. 62–63; The Wizard · Ch. 6–23",
+      "refs": [
+        "wk-k63",
+        "wk-w06",
+        "wk-w12",
+        "wk-w17",
+        "wk-w20",
+        "wk-w23"
+      ]
+    },
+    {
+      "id": "goldenlawn",
+      "name": "Goldenlawn",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Inland Celidon estate standing one and a half leagues north of Redhall along the royal road.",
+      "material_and_architectural_description": "Oak-colonnaded manor house encircled by a marigold-lined moat and sheltered garden grotto.",
+      "note": "Ancestral seat of Lord Leifr, Lady Lis, Lady Lynnet, and Etela; visited first in Dream/Lost Love and rebuilt by Vil and Lynnet.",
+      "locator": "The Knight · Ch. 47–48; The Wizard · Ch. 22, 27, 35",
+      "refs": [
+        "wk-k47",
+        "wk-w22",
+        "wk-w27",
+        "wk-w35"
+      ]
+    },
+    {
+      "id": "redhall",
+      "name": "Redhall",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Manor fortress one and a half leagues south of Goldenlawn on the highway toward Kingsdoom.",
+      "material_and_architectural_description": "Intact red-stone hall, courtyard gatehouse, and three broad white winter meadows.",
+      "note": "Sir Ravd’s former estate granted to Able by Duke Marder; site of Setr’s Old Helm, Disiri’s farewell, and the summer snow-squall siege relief.",
+      "locator": "The Knight · Ch. 48; The Wizard · Ch. 27–28, 36",
+      "refs": [
+        "wk-k48",
+        "wk-w27",
+        "wk-w28",
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "kingsdoom",
+      "name": "Kingsdoom",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "capital",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Unwalled royal port capital on Celidon’s western seaboard south of Yens and Forcetti, surrounding citadel Thortower.",
+      "material_and_architectural_description": "Broad thoroughfares, harbor quays, inns, Yeartide tourney lists, and broken lands hiding a cliff tunnel to the east.",
+      "note": "Royal capital sacked and burned by the Black Caan during Able’s half-day descent to Niflheim.",
+      "locator": "The Knight · Ch. 31, 48; The Wizard · Ch. 28–36",
+      "refs": [
+        "wk-k31",
+        "wk-k48",
+        "wk-w28",
+        "wk-w30",
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "thortower",
+      "name": "Thortower",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": "Kingsdoom",
+      "major": true,
+      "spatial_clues": "Multi-tiered royal fortress standing within Kingsdoom, with fifteen+ buried stone dungeon levels dropping straight into Aelfrice.",
+      "material_and_architectural_description": "High curtain walls, drum towers, Rooks’ Tower, burned moat drawbridge, Red Room, and uncounted subterranean stone stairs.",
+      "note": "Seat of King Arnthor and Queen Gaynor; site of Trial by Arms against Sir Loth, Uri’s sword theft, and Able’s Niflheim descent.",
+      "locator": "The Wizard · Ch. 29–37",
+      "refs": [
+        "wk-w29",
+        "wk-w32",
+        "wk-w33",
+        "wk-w34",
+        "wk-w35",
+        "wk-w37"
+      ]
+    },
+    {
+      "id": "mountain-of-fire",
+      "name": "Mountain of Fire",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Volcanic coastal massif at Celidon’s southern cape, two weeks and three days south of Thortower into arid desert.",
+      "material_and_architectural_description": "Steep smoking basalt cone with a fingernail Osterling terrace above a magma flue plunging directly into World 6 Muspel.",
+      "note": "Volcanic stronghold scaled with Thunrolf to rescue Pouk from Muspel, later retaken in fierce fighting by King Arnthor.",
+      "locator": "The Knight · Ch. 28–31; The Wizard · Ch. 37",
+      "refs": [
+        "wk-k28",
+        "wk-k30",
+        "wk-k31",
+        "wk-w37"
+      ]
+    },
+    {
+      "id": "burning-mountain-camp",
+      "name": "Burning Mountain Camp",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "camp",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Southern desert encampment east of the Mountain of Fire near the bridged lower reaches of Greenflood.",
+      "material_and_architectural_description": "Royal pavilions bathed in crimson volcanic glow, Morcaine’s curtained tent, and timber river-bridging works.",
+      "note": "Encampment where Able refuses Morcaine’s crown offer and buys food, troops, and Cloud from fire-crowned Lothur.",
+      "locator": "The Wizard · Ch. 37–38",
+      "refs": [
+        "wk-w37",
+        "wk-w38"
+      ]
+    },
+    {
+      "id": "coastal-cliff-road",
+      "name": "Coastal Cliff Road",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "pass",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Exposed sea-cliff track running ten days’ march east and south along Celidon’s arid southern coast.",
+      "material_and_architectural_description": "Sheer seaside precipices dropping to pounding surf above narrow barren marching ledges.",
+      "note": "Site where Ironmouth hurls Able off the cliff onto massive white Cloud and Able kidnaps Dragon Prince He-who-smiles aloft.",
+      "locator": "The Wizard · Ch. 38",
+      "refs": [
+        "wk-w38"
+      ]
+    },
+    {
+      "id": "sandhill",
+      "name": "Sandhill",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Far southern desert frontier fortress situated two days’ ride south of upper Greenflood.",
+      "material_and_architectural_description": "Sun-baked stone desert stronghold held by Sir Leort’s father against Osterling pressure.",
+      "note": "Southern garrison from which Sir Leort rides out to reinforce King Arnthor’s recovering host.",
+      "locator": "The Wizard · Ch. 38",
+      "refs": [
+        "wk-w38"
+      ]
+    },
+    {
+      "id": "greenflood",
+      "name": "Greenflood",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "battlefield",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Major southern desert river flowing east-to-west across arid plains from eastern headwaters to the Western Sea.",
+      "material_and_architectural_description": "Wide shallow desert stream crossed by West Ford and East Ford, flanked by royal tents and dawn campfires.",
+      "note": "Climax battlefield where Arnthor slays Black Caan and dies, Able calls 2,000 Aelf, Setr’s helm unveils Ben, and Art embodies Disiri.",
+      "locator": "The Wizard · Ch. 37, 39–40",
+      "refs": [
+        "wk-w37",
+        "wk-w39",
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "isle-of-glas",
+      "name": "Isle of Glas",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Mirage-like offshore island in the Western Sea glimpsed through Kerl’s spyglass as crimson sands — actually the summit roof of Aelfrice’s Tower of Glas.",
+      "material_and_architectural_description": "Walled sunlit orchard, lime tree sheltering Mag’s bones and green glass scroll, and shaded valley water-gate.",
+      "note": "Double-world landmark visited atop Setr’s tower in Volume 1, through the Room of Lost Love, and during the sea-dragon evacuation.",
+      "locator": "The Knight · Ch. 24–27, 31; The Wizard · Ch. 22, 26",
+      "refs": [
+        "wk-k24",
+        "wk-k26",
+        "wk-k27",
+        "wk-k31",
+        "wk-w22",
+        "wk-w26"
+      ]
+    },
+    {
+      "id": "western-sea-battle",
+      "name": "Western Sea Battle",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "battlefield",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Open Western Sea three days’ sail south from Irringsmouth along Celidon’s peninsular merchant lane.",
+      "material_and_architectural_description": "Pitching timber deck, hemp boarding nets, dark cable tier, and crescent-lit open sea.",
+      "note": "Site where Able shatters an Osterling pirate’s blade, slays the mutinous skipper, and leaps overboard with Sea Aelf.",
+      "locator": "The Knight · Ch. 19–21",
+      "refs": [
+        "wk-k19",
+        "wk-k20",
+        "wk-k21"
+      ]
+    },
+    {
+      "id": "open-sea-return",
+      "name": "Open Sea Return",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "port",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Southern Western Sea off Needam two days’ sail north of the Mountain of Fire.",
+      "material_and_architectural_description": "Sunlit coastal swell where weathered Western Trader rides after seven weeks of hull repair.",
+      "note": "Position where Able surfaces from Kulili’s abyss to learn three full Mythgarthr years have passed.",
+      "locator": "The Knight · Ch. 28",
+      "refs": [
+        "wk-k28"
+      ]
+    },
+    {
+      "id": "jotunhome-vollerland",
+      "name": "Jotunhome (Vollerland)",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Hidden far-northern country beyond Utgard’s marches; never entered directly by Able.",
+      "material_and_architectural_description": "Secluded snowbound fastness of the wise women and armed Daughters of Angr.",
+      "note": "Secret giantess realm whose sovereignty passes to Queen Idnn upon marrying King Gilling.",
+      "locator": "The Wizard · Glossary; Ch. 16, 24",
+      "refs": [
+        "wk-w-gloss",
+        "wk-w16",
+        "wk-w24"
+      ]
+    },
+    {
+      "id": "osterland-khazneh",
+      "name": "Osterland & Khazneh",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Eastern continent beyond the Mountains of the Sun; off-stage theater of King Arnthor’s eastern wars.",
+      "material_and_architectural_description": "Wealthy looted city of Khazneh, canal-crossed Battlefield of Five Fates, and eastern forested passes.",
+      "note": "Homeland of the Caans and Dragon Soldiers where Arnthor loses and regains Eterne before the Forest Fight.",
+      "locator": "The Knight · Glossary; The Wizard · Ch. 11, 35, 38–39",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w11",
+        "wk-w35",
+        "wk-w38",
+        "wk-w39"
+      ]
+    },
+    {
+      "id": "parkas-cave",
+      "name": "Parka’s Cave",
+      "aliases": [
+        "Parka's Cave"
+      ],
+      "theater": "seven-worlds",
+      "theaters": [
+        "mythgarthr",
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Tidal sea-cliff cavern beneath Bluestone Island connecting Aelfrice’s rear passage to Mythgarthr’s spring coast.",
+      "material_and_architectural_description": "Vaulted stone grotto echoing with breakers where razor-toothed Parka spins living fate-threads.",
+      "note": "Threshold cavern where Parka renames boy-Able and gives him three seeds and her fate-thread bowstring; revisited in Lost Love.",
+      "locator": "The Knight · Ch. 1; The Wizard · Ch. 22",
+      "refs": [
+        "wk-k01",
+        "wk-w22"
+      ]
+    },
+    {
+      "id": "griffinsford",
+      "name": "Griffinsford",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "ruin",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Overgrown village ford along the Griffin river south of the Griffin’s headwaters and near Bold Berthold’s Hut.",
+      "material_and_architectural_description": "Ruined hearths, former barley fields, evergreen spiny-orange trees, and Able’s cut white-barked stump.",
+      "note": "Destroyed hometown of Bold Berthold and lost Able raided earlier by Angrborn chieftain Schildstarr.",
+      "locator": "The Knight · Ch. 2–3",
+      "refs": [
+        "wk-k02",
+        "wk-k03"
+      ]
+    },
+    {
+      "id": "wulfkil",
+      "name": "Wulfkil",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Forest creek tributary flowing west from Glennidam woods into the Griffin.",
+      "material_and_architectural_description": "Shaded woodland stream crossing along the River Road.",
+      "note": "Ford where boy-Able disarms proud Squire Svon while guiding Sir Ravd toward Glennidam.",
+      "locator": "The Knight · Ch. 4",
+      "refs": [
+        "wk-k04"
+      ]
+    },
+    {
+      "id": "disiris-cave",
+      "name": "Disiri’s Cave",
+      "aliases": [
+        "Disiri's Cave"
+      ],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Secluded cliffside hollow across the Griffin north of Bold Berthold’s Hut.",
+      "material_and_architectural_description": "Moss-softened stone shelter lit by summer storm lightning beside rushing river water.",
+      "note": "Threshold hollow where Moss-Aelf Queen Disiri takes a drop of Able’s blood and releases his manhood overnight.",
+      "locator": "The Knight · Ch. 7",
+      "refs": [
+        "wk-k07"
+      ]
+    },
+    {
+      "id": "dollop-and-scallop",
+      "name": "The Dollop and Scallop",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": "Forcetti",
+      "major": false,
+      "spatial_clues": "Harbor-side tavern inside Forcetti three streets downhill from the Hammer and Tongs armory.",
+      "material_and_architectural_description": "Busy waterfront inn hung with a painted bottle-and-seashell signboard.",
+      "note": "Forcetti lodging where Able and Pouk stay and where Able unhorses boasting Sir Nytir in the street.",
+      "locator": "The Knight · Ch. 33, 36",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k33",
+        "wk-k36"
+      ]
+    },
+    {
+      "id": "yens",
+      "name": "Yens",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "port",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Coastal Celidon port standing between Forcetti and Kingsdoom along the Western Sea.",
+      "material_and_architectural_description": "Fortified harbor anchorage five to ten days’ sail down-coast from Irringsmouth.",
+      "note": "Port passed by Kerl’s ship and earlier named as the mutinous captain’s planned destination.",
+      "locator": "The Knight · Glossary; Ch. 20, 31",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k20",
+        "wk-k31"
+      ]
+    },
+    {
+      "id": "seagirt",
+      "name": "Seagirt",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fort",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Coastal barony castle south of Kingsdoom along Celidon’s western headland.",
+      "material_and_architectural_description": "Sea-washed stone barony stronghold belonging to Lord Thunrolf.",
+      "note": "Seat of Lord Thunrolf to which Aud and Thunrolf return after emerging from Muspel.",
+      "locator": "The Knight · Glossary; Ch. 31",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k31"
+      ]
+    },
+    {
+      "id": "needam",
+      "name": "Needam",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "port",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Southern coastal realm and port lying south of Celidon near the approach to Burning Mountain.",
+      "material_and_architectural_description": "Timber careening yards and southern roadstead where stove hulls undergo seven-week repairs.",
+      "note": "Port off which Western Trader repairs during Able’s three lost years in Aelfrice.",
+      "locator": "The Knight · Glossary; Ch. 28",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k28"
+      ]
+    },
+    {
+      "id": "finefield",
+      "name": "Finefield",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "town",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Inland Celidon manor estate lying between Redhall and the central roads.",
+      "material_and_architectural_description": "Country knightly seat invoked as Sir Garvaon’s battle-cry.",
+      "note": "Home estate of widowed knight Sir Garvaon.",
+      "locator": "The Knight · Glossary; Ch. 49, 51, 57; The Wizard · Ch. 27",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k49",
+        "wk-k57",
+        "wk-w27"
+      ]
+    },
+    {
+      "id": "round-tower",
+      "name": "Round Tower",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "mythgarthr",
+        "seven-worlds"
+      ],
+      "kind": "fort",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Stone garrison tower perched on the western shoulder of the Mountain of Fire below the volcanic crater rim.",
+      "material_and_architectural_description": "Cylindrical stone watchtower with guard hall, upper supper table, and steep rocky trail climbing to the rim.",
+      "note": "Garrison of Lord Thunrolf where Pouk is trapped at supper and later encampment waypoint beneath Burning Mountain.",
+      "locator": "The Knight · Ch. 28–31; The Wizard · Ch. 37–39",
+      "refs": [
+        "wk-k28",
+        "wk-k29",
+        "wk-k30",
+        "wk-k31",
+        "wk-w37",
+        "wk-w39"
+      ]
+    },
+    {
+      "id": "secret-cliff-tunnel",
+      "name": "Secret Cliff Tunnel",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "pass",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Hidden rocky tunnel cutting through broken eastern cliffs outside Kingsdoom into Thortower.",
+      "material_and_architectural_description": "Concealed iron-bound cliff door and narrow dark masonry corridor known to Earl Marshal Escan.",
+      "note": "Covert entry Escan opens after the high-summer sack of Kingsdoom so Able can retrieve Uri’s stolen sword.",
+      "locator": "The Wizard · Ch. 36",
+      "refs": [
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "forest-fight",
+      "name": "Forest Fight",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "battlefield",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Wooded eastern pass in the Mountains of the Sun separating Celidon from Osterland.",
+      "material_and_architectural_description": "Burned timber clearings along the high eastern mountain road.",
+      "note": "Site where King Arnthor burns the Black Caan’s camp and recovers Eterne.",
+      "locator": "The Wizard · Ch. 39",
+      "refs": [
+        "wk-w39"
+      ]
+    },
+    {
+      "id": "west-ford",
+      "name": "West Ford",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "bridge",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": "Greenflood",
+      "major": false,
+      "spatial_clues": "Western shallow river crossing along the arid desert bed of the Greenflood.",
+      "material_and_architectural_description": "Wide gravel-and-sand river shallows flanked by royal battle lines.",
+      "note": "Crossing where King Arnthor turns Osterling Muspel dragons and slays the Black Caan.",
+      "locator": "The Wizard · Ch. 40",
+      "refs": [
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "east-ford",
+      "name": "East Ford",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "bridge",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": "Greenflood",
+      "major": false,
+      "spatial_clues": "Eastern river crossing upstream of West Ford on the Greenflood desert front.",
+      "material_and_architectural_description": "Sun-glaring shallow ford backed by arid gravel banks and drifting smoke.",
+      "note": "Crossing waded by Able with Eterne to summon two thousand Aelf onto the Osterling flank.",
+      "locator": "The Wizard · Ch. 40",
+      "refs": [
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "kleos-threshold",
+      "name": "Kleos Threshold",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "temple",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "World 2 sanctuary standing above Skai’s twilight clouds at one hundredth the infinite measure of Elysion.",
+      "material_and_architectural_description": "Domed classical marble sanctuary lit by dawn-rose skies, twin golden standards, and Parka’s peristyle fate-loom.",
+      "note": "Home realm of Sir Michael and Parka, outranking Skai’s Valfather and summoning Arthur Ormsby at the letter’s close.",
+      "locator": "The Knight · Glossary; Ch. 1, 44; The Wizard · Ch. 35, 40",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k01",
+        "wk-k44",
+        "wk-w35",
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "folkvangr",
+      "name": "Folkvangr",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "temple",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Wildflower sky-meadow hall within World 3 Skai west of Valfather’s six-sided stronghold.",
+      "material_and_architectural_description": "Curved-shingle Norse timber mead-hall hung with painted shields, ringed by wildflower meadows, golden beehives, and four hearth cats.",
+      "note": "Realm of Valfather’s youngest daughter, the Lady of Folkvangr, where Drakoritter laid his sword in homage.",
+      "locator": "The Knight · Glossary; The Wizard · Glossary; Ch. 3",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss",
+        "wk-w03"
+      ]
+    },
+    {
+      "id": "valfathers-castle",
+      "name": "Valfather’s Castle",
+      "aliases": [
+        "Valfather's Castle"
+      ],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "fortress",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Floating six-sided sky-citadel suspended above twilight clouds in World 3 Skai, reached by gravity-inverting ascent above Mythgarthr.",
+      "material_and_architectural_description": "Faceted hexagonal stone keep with crystal-cobbled yards, corner watchtowers, crimson pennants, and glowing pointed lancets.",
+      "note": "Sovereign hall of one-eyed Valfather where Able serves twenty Skai years as Drakoritter before swearing his restraint compact.",
+      "locator": "The Knight · Ch. 1, 3, 69; The Wizard · Ch. 3, 5, 24",
+      "refs": [
+        "wk-k01",
+        "wk-k03",
+        "wk-k69",
+        "wk-w03",
+        "wk-w05",
+        "wk-w24"
+      ]
+    },
+    {
+      "id": "bridge-of-swords",
+      "name": "Bridge of Swords",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "pass",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "High-arched forged-steel sky crossing in eastern Skai linking Valfather’s domains toward spring Mimir.",
+      "material_and_architectural_description": "Soaring Gothic stone-and-steel arch lined with gleaming upright sword blades along its parapet.",
+      "note": "Razor-edged sky span guarded by barefoot skull-faced giantess Modgud, crossed by Able riding beside Thunor.",
+      "locator": "The Wizard · Ch. 24",
+      "refs": [
+        "wk-w24"
+      ]
+    },
+    {
+      "id": "spring-mimir",
+      "name": "Spring Mimir",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Sacred mirror spring resting upon an eastern Skai twilight crag beneath a gnarled ash tree.",
+      "material_and_architectural_description": "Still reflective water basin shaded by ancient ash boughs, restoring memory washed away by Valfather’s mead.",
+      "note": "Pool where Drakoritter regains memory of Disiri and projects himself backward onto Bluestone Island as the Dragon Knight.",
+      "locator": "The Wizard · Ch. 5",
+      "refs": [
+        "wk-w05"
+      ]
+    },
+    {
+      "id": "bluestone-ruin",
+      "name": "Bluestone Ruin",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "ruin",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Mythgarthr coastal cliff summit directly above Parka’s Cave overlooking the Western Sea.",
+      "material_and_architectural_description": "Ruined blue-stone watchtower and weed-grown yard facing offshore shipping lanes.",
+      "note": "Threshold perch linking Parka’s Cave, the Dragon Knight Mimir projection, and Western Trader’s departure.",
+      "locator": "The Knight · Ch. 1–2, 16; The Wizard · Ch. 5",
+      "refs": [
+        "wk-k01",
+        "wk-k02",
+        "wk-k16",
+        "wk-w05"
+      ]
+    },
+    {
+      "id": "isle-of-glas-roof",
+      "name": "Isle of Glas Roof",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Mythgarthr-level summit garden crowning the top of Aelfrice’s colossal fire-opal Tower of Glas.",
+      "material_and_architectural_description": "Starlit sunlit orchard skerry with pine and lime trees, sheltered valley pool, and Mag’s burial glade.",
+      "note": "Upper threshold where morning sun restores Uri and Baki, unmasks Setr, and reveals Mag’s sealed testament.",
+      "locator": "The Knight · Ch. 24–26; The Wizard · Ch. 22",
+      "refs": [
+        "wk-k24",
+        "wk-k25",
+        "wk-k26",
+        "wk-w22"
+      ]
+    },
+    {
+      "id": "greenflood-fords",
+      "name": "Greenflood Fords",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "battlefield",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Mythgarthr river crossing opening directly into slow-time Aelfrice at dawn after the River Battle.",
+      "material_and_architectural_description": "Shallow desert river crossing lit by dawn campfires where two thousand Aelf answer Eterne.",
+      "note": "Vertical hinge where Art embodies Disiri in blood, casts Setr’s helm into the river, and steps down into Aelfrice.",
+      "locator": "The Wizard · Ch. 40",
+      "refs": [
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "thortower-upper-hall",
+      "name": "Thortower Upper Hall",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "fortress",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Surface royal court of Thortower in Kingsdoom capping fifteen+ buried subterranean stone tiers.",
+      "material_and_architectural_description": "Faceted medieval stone keep with crenellated drum towers, glowing hall arch, and royal lists.",
+      "note": "Upper court where Able defeats undead Sir Loth and later re-emerges from Niflheim into high summer.",
+      "locator": "The Wizard · Ch. 32, 35–36",
+      "refs": [
+        "wk-w32",
+        "wk-w35",
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "thortower-level-12",
+      "name": "Thortower Level 12",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "fortress",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Deep subterranean twelfth dungeon floor wide as Forcetti beneath Thortower, opening onto railingless stairs down to Aelfrice.",
+      "material_and_architectural_description": "Vast dark brick-and-stone vault with welded iron gyves, silent prowling Org, and descending stairways past level fifteen.",
+      "note": "Buried vault where Uri smuggles the Sixth Fate sword and freed Able begins driving Escan downward to World 7.",
+      "locator": "The Wizard · Ch. 33–36",
+      "refs": [
+        "wk-w33",
+        "wk-w34",
+        "wk-w35",
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "mountain-of-fire-rim",
+      "name": "Mountain of Fire Rim",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "pass",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "High smoking caldera terrace crowning the Mountain of Fire above a vertical volcanic flue into Muspel.",
+      "material_and_architectural_description": "Jagged obsidian crater lip with glowing magma cracks and Osterling fingernail ledge overlooking lowland darkness.",
+      "note": "Threshold rim from which Thunrolf hurls Pouk into Muspel and where they re-emerge one exact year later.",
+      "locator": "The Knight · Ch. 30–31",
+      "refs": [
+        "wk-k30",
+        "wk-k31"
+      ]
+    },
+    {
+      "id": "aelfrice-forest",
+      "name": "Aelfrice Forest",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "camp",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Slow-time subterranean woodland beneath Mythgarthr, lit overhead by mortal light and linked to Celidon and America.",
+      "material_and_architectural_description": "Vaulted emerald cavern of gigantic moss-draped trees, towering ferns, and Queen Disiri’s woodland pavilion.",
+      "note": "Home of the Moss Aelf where boy-Able played, Disiri dubs him knight, Toug waits unaged, and Art writes his letter to Ben.",
+      "locator": "The Knight · Ch. 1, 7, 9, 67; The Wizard · Ch. 26, 35, 40",
+      "refs": [
+        "wk-k01",
+        "wk-k07",
+        "wk-k09",
+        "wk-k67",
+        "wk-w26",
+        "wk-w35",
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "tower-of-glas",
+      "name": "Tower of Glas",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "fortress",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Colossal fire-opal crystal spire rising unbroken out of Aelfrice’s Sapphire Sea up to its Mythgarthr roof orchard.",
+      "material_and_architectural_description": "Faceted rose-and-amber crystal tower wound with thousands of slick exterior opal steps, a waterfall cascade, and Setr’s throne chamber.",
+      "note": "Stronghold of Setr/Garsecg climbed in Volume 1 and evacuated by phantom longships under seven wheeling dragons in Volume 2.",
+      "locator": "The Knight · Ch. 23–26; The Wizard · Ch. 26",
+      "refs": [
+        "wk-k23",
+        "wk-k24",
+        "wk-k26",
+        "wk-w26"
+      ]
+    },
+    {
+      "id": "aelfrice-sea",
+      "name": "Aelfrice Sea",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "port",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Deep vaulted subterranean ocean inside World 5 Aelfrice linked to Mythgarthr’s Western Sea and the Griffin well.",
+      "material_and_architectural_description": "Sapphire cavern waves beneath vaulted twilight stone sailed by kelpies and Sir Hunbalt’s embroidered spectral longships.",
+      "note": "Water realm where Garsecg heals Able, Able dives six times down the Griffin well, and Eterne summons phantom ships.",
+      "locator": "The Knight · Ch. 21–22, 28, 68; The Wizard · Ch. 26",
+      "refs": [
+        "wk-k21",
+        "wk-k22",
+        "wk-k28",
+        "wk-k68",
+        "wk-w26"
+      ]
+    },
+    {
+      "id": "kulilis-abyss",
+      "name": "Kulili’s Abyss",
+      "aliases": [
+        "Kulili's Abyss"
+      ],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Pitch-black freezing seafloor trench beneath Aelfrice’s Sapphire Sea reached through Glas’s valley water-gate.",
+      "material_and_architectural_description": "Lightless indigo deeps illuminated only by glowing fish and pale coiled root-mother Kulili’s pearly shimmer.",
+      "note": "Primordial sanctuary where Kulili explains the creation of the Aelf and later reveals an unspoken seabed vision.",
+      "locator": "The Knight · Ch. 27; The Wizard · Ch. 26",
+      "refs": [
+        "wk-k27",
+        "wk-w26"
+      ]
+    },
+    {
+      "id": "aelfrice-shore",
+      "name": "Aelfrice Shore",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "port",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Shingle cove beneath layered coastal marble sea-cliffs in eastern Aelfrice linking Thortower’s stairs to Muspel’s crevice.",
+      "material_and_architectural_description": "Quiet pebble beach backed by stepped white marble cliffs under starry green Mythgarthr overhead.",
+      "note": "Shore where blind Vil strangles Setr, Alvit lifts Garvaon, Escan leaves his rapturous seated double, and Art plays beside kelpies.",
+      "locator": "The Wizard · Ch. 26, 35, 40",
+      "refs": [
+        "wk-w26",
+        "wk-w35",
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "sulfurous-crevice",
+      "name": "Sulfurous Crevice",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "pass",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Jagged choking marble-cliff fissure plunging from Aelfrice’s shore through scorching Muspel toward frozen Niflheim.",
+      "material_and_architectural_description": "Narrow dark basalt rift reeking of brimstone with bent rocky walls and lunging fire-drakes.",
+      "note": "Subterranean passage traversed hauling Pouk upward and later descending with Escan past a blinded fire-dragon.",
+      "locator": "The Knight · Ch. 30–31; The Wizard · Ch. 35",
+      "refs": [
+        "wk-k30",
+        "wk-k31",
+        "wk-w35"
+      ]
+    },
+    {
+      "id": "muspel-fire-floor",
+      "name": "Muspel Fire Floor",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "World 6 Circle of Fire lying directly beneath Aelfrice and linked upward through the Mountain of Fire magma flue.",
+      "material_and_architectural_description": "Vaulted volcanic cathedral of obsidian rock buttresses, molten lava pools, fire fissures, and huge coiled fire-dragons.",
+      "note": "Realm where Able confronts Garsecg’s dragon jaws for Pouk and later escapes Niflheim through pouring fire.",
+      "locator": "The Knight · Ch. 30; The Wizard · Ch. 35",
+      "refs": [
+        "wk-k30",
+        "wk-w35"
+      ]
+    },
+    {
+      "id": "niflheim-ice-throne",
+      "name": "Niflheim Ice Throne",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "temple",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "World 7 lowest cavern beneath Muspel’s basalt crust where time slows slowest of all seven worlds.",
+      "material_and_architectural_description": "Freezing indigo ice cathedral hung with crystalline organ-pipe curtains, ox-sized glacial boulders, and a faceted ice throne.",
+      "note": "Seat of the horned toad-and-dragon Most Low God routed in seismic fire when claiming to be Elysion.",
+      "locator": "The Wizard · Glossary; Ch. 35",
+      "refs": [
+        "wk-w-gloss",
+        "wk-w35"
+      ]
+    },
+    {
+      "id": "elysion-zenith",
+      "name": "Elysion Zenith",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "temple",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Unreachable World 1 pinnacle arching above Kleos and all lower worlds.",
+      "material_and_architectural_description": "Infinite golden celestial vault filled with delicate filigree light rays beyond mortal measurement.",
+      "note": "Home of the Most High God left unnamed in Volume 1’s glossary and named explicitly in Volume 2.",
+      "locator": "The Knight · Ch. 11; The Wizard · Glossary; Ch. 35",
+      "refs": [
+        "wk-k11",
+        "wk-w-gloss",
+        "wk-w35"
+      ]
+    },
+    {
+      "id": "old-night-void",
+      "name": "Old Night Void",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Sunless freezing outer void flanking World 3 Skai outside the seven-world stack.",
+      "material_and_architectural_description": "Storm-wrapped glacial crags hiding the five-fingered Winter Giant’s glove.",
+      "note": "Outer wilderness raided by Drakoritter alongside hammer-wielding Thunor during his twenty Skai years.",
+      "locator": "The Wizard · Ch. 3, 24",
+      "refs": [
+        "wk-w03",
+        "wk-w24"
+      ]
+    },
+    {
+      "id": "america-cabin",
+      "name": "America (Cabin)",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "camp",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Unplaced outer mortal world bordering Aelfrice’s autumn slope across grassy misty downs.",
+      "material_and_architectural_description": "Simple timber lakeside fishing cabin ringed by autumn woods and white-barked spiny-orange saplings.",
+      "note": "Starting point of Art’s crossing after Ben leaves him alone to fish, and destination of his two-volume letter.",
+      "locator": "The Knight · Glossary; Ch. 1",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k01"
+      ]
+    },
+    {
+      "id": "dream-meadow",
+      "name": "Dream Meadow",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Fourth-level spiritual borderland touching Mythgarthr, accessible to Cloud and Thiazi’s Room of Lost Love.",
+      "material_and_architectural_description": "Luminous mist-ringed sunlit pastoral hills where Cloud and Laemphalt graze beside marigolds.",
+      "note": "Threshold meadow where Able arms Sir Toug with the white-griffin shield and crosses into Goldenlawn’s vanished past.",
+      "locator": "The Wizard · Ch. 5, 21–22",
+      "refs": [
+        "wk-w05",
+        "wk-w21",
+        "wk-w22"
+      ]
+    },
+    {
+      "id": "detail-cabin-spiny-orange",
+      "name": "Cabin & Spiny Orange",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": "America (Cabin)",
+      "major": false,
+      "spatial_clues": "Autumn wood edge above the lakeside American cabin.",
+      "material_and_architectural_description": "Timber cabin beside a white-barked spiny-orange tree cut for Able’s future bow.",
+      "note": "Place where boy-Able cuts his spiny-orange branch before chasing the flying six-sided castle.",
+      "locator": "The Knight · Ch. 1",
+      "refs": [
+        "wk-k01"
+      ]
+    },
+    {
+      "id": "detail-winter-giants-glove",
+      "name": "Winter Giant’s Glove",
+      "aliases": [
+        "Winter Giant's Glove"
+      ],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": "Old Night Void",
+      "major": false,
+      "spatial_clues": "Sheltered ice ridge inside sunless Old Night.",
+      "material_and_architectural_description": "Colossal five-branched dark shelter mistaken by Skai raiders for a cavern hall.",
+      "note": "Shelter where Able and Thunor’s band sleep during a winter raid into Old Night.",
+      "locator": "The Wizard · Ch. 3, 24",
+      "refs": [
+        "wk-w03",
+        "wk-w24"
+      ]
+    },
+    {
+      "id": "detail-sunlit-dream-hills",
+      "name": "Sunlit Dream Hills",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": "Dream Meadow",
+      "major": false,
+      "spatial_clues": "Pastoral crest inside fourth-level Dream.",
+      "material_and_architectural_description": "Bright mist-circled upland slope framed by twin pines.",
+      "note": "Hilltop where Able counsels Toug and honors the Valfather compact.",
+      "locator": "The Wizard · Ch. 5",
+      "refs": [
+        "wk-w05"
+      ]
+    },
+    {
+      "id": "detail-parkas-loom",
+      "name": "Parka’s Loom",
+      "aliases": [
+        "Parka's Loom"
+      ],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": "Kleos Threshold",
+      "major": false,
+      "spatial_clues": "Western classical peristyle terrace in Kleos linked by descending fate-threads to Parka’s Cave.",
+      "material_and_architectural_description": "Pedimented marble arcade where Parka spins living threads under circling white seabirds.",
+      "note": "Upper Kleos weaving seat from which Parka’s living cord descends into Mythgarthr.",
+      "locator": "The Knight · Ch. 1; The Wizard · Ch. 26",
+      "refs": [
+        "wk-k01",
+        "wk-w26"
+      ]
+    },
+    {
+      "id": "detail-setrs-armory",
+      "name": "Setr’s Armory",
+      "aliases": [
+        "Setr's Armory"
+      ],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "ruin",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": "Aelfrice Forest",
+      "major": false,
+      "spatial_clues": "Vaulted rock hall visible beneath the clear waters of Michael’s Pool inside Aelfrice.",
+      "material_and_architectural_description": "Arched subterranean chamber lit by brass sconces holding racks of gleaming blades and a serpent crest.",
+      "note": "Underwater armory glimpsed through Michael’s Pool before Sir Michael compels Valfather to kneel.",
+      "locator": "The Knight · Ch. 44",
+      "refs": [
+        "wk-k44"
+      ]
+    },
+    {
+      "id": "detail-escans-seated-double",
+      "name": "Escan’s Seated Double",
+      "aliases": [
+        "Escan's Seated Double"
+      ],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": "Aelfrice Shore",
+      "major": false,
+      "spatial_clues": "Shingle cove table beside Aelfrice’s quiet surf below Thortower’s buried stairs.",
+      "material_and_architectural_description": "Low feast table laid with Aelf apples where Earl Marshal Escan’s rapturous twin remains seated.",
+      "note": "Eerie spiritual split witnessed by Able as shaken living Escan climbs back toward Mythgarthr.",
+      "locator": "The Wizard · Ch. 35",
+      "refs": [
+        "wk-w35"
+      ]
+    },
+    {
+      "id": "detail-western-trader",
+      "name": "Western Trader",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "port",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Sailing across Mythgarthr’s Western Sea between Bluestone Island and the southern cape.",
+      "material_and_architectural_description": "High-prowed three-masted merchantman under billowing canvas and crimson pennant.",
+      "note": "Vessel aboard which Pouk ages three years while Able lingers in Aelfrice.",
+      "locator": "The Knight · Ch. 16–21, 28",
+      "refs": [
+        "wk-k16",
+        "wk-k21",
+        "wk-k28"
+      ]
+    },
+    {
+      "id": "detail-grengarm-duel",
+      "name": "Grengarm Duel",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "battlefield",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": "Grotto of the Griffin",
+      "major": false,
+      "spatial_clues": "High cloud-level airspace directly above the Griffin peak linking Mythgarthr to Skai.",
+      "material_and_architectural_description": "Night storm clouds lit by flame breath as the feathered White Griffin grapples winged shadow-dragon Grengarm.",
+      "note": "Aerial combat where Able slays Grengarm with Eterne and falls inverted into Alvit’s saddle.",
+      "locator": "The Knight · Ch. 69",
+      "refs": [
+        "wk-k69"
+      ]
+    },
+    {
+      "id": "detail-fire-opal-stair",
+      "name": "Fire-Opal Stair",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "pass",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": "Tower of Glas",
+      "major": false,
+      "spatial_clues": "Exterior spiral flight winding thousands of steps up the flank of the Tower of Glas.",
+      "material_and_architectural_description": "Slick translucent fire-opal steps gleaming amber and rose above Aelfrice’s Sapphire Sea.",
+      "note": "Perilous climb where Able captures winged Khimairae Uri and Baki.",
+      "locator": "The Knight · Ch. 23",
+      "refs": [
+        "wk-k23"
+      ]
+    },
+    {
+      "id": "detail-valley-water-gate",
+      "name": "Valley Water-Gate",
+      "aliases": [],
+      "theater": "seven-worlds",
+      "theaters": [
+        "seven-worlds"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": "Isle of Glas Roof",
+      "major": false,
+      "spatial_clues": "Shaded valley pool set in the roof garden of Glas plunging straight into Kulili’s Abyss.",
+      "material_and_architectural_description": "Translucent waterfall cascade and dark recessed pool descending past the fire-opal tower.",
+      "note": "Water portal through which Able dives unarmed to parley with primordial root-mother Kulili.",
+      "locator": "The Knight · Ch. 27",
+      "refs": [
+        "wk-k27"
+      ]
+    },
+    {
+      "id": "sevengates",
+      "name": "Sevengates",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Ancestral castle of Lord Escan standing five days’ direct ride east of Kingsdoom near wooded hills.",
+      "material_and_architectural_description": "Seven-gated noble fortress overlooking border forests where Wiliga once sheltered.",
+      "note": "Lord Escan’s hereditary seat bequeathed to his newly legitimized son Baron Payn.",
+      "locator": "The Wizard · Ch. 36",
+      "refs": [
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "ringwood",
+      "name": "Ringwood",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Wooded Celidon duchy lying southeast of Redhall within central Celidon.",
+      "material_and_architectural_description": "Circular forested estate and ducal seat held by dragon-blooded Princess Morcaine.",
+      "note": "Duchy of Princess Morcaine (“Duchess of Ringwood”) from which she rides to summon Able.",
+      "locator": "The Wizard · Ch. 28, 33",
+      "refs": [
+        "wk-w28",
+        "wk-w33"
+      ]
+    },
+    {
+      "id": "east-hall",
+      "name": "East Hall",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Inland Celidon estate within Duke Marder’s northern sphere.",
+      "material_and_architectural_description": "Knightly manor hall home to Sheerwall champion Sir Woddet.",
+      "note": "Home seat of Sir Woddet, Knight of the Golden Sun.",
+      "locator": "The Knight · Glossary; Ch. 34",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k34"
+      ]
+    },
+    {
+      "id": "hammer-and-tongs",
+      "name": "Sign of the Hammer and Tongs",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": "Forcetti",
+      "major": false,
+      "spatial_clues": "Located three streets uphill and four west from Forcetti’s waterfront tavern.",
+      "material_and_architectural_description": "Hot urban armorer’s forge and workshop tempering plain green knightly plate.",
+      "note": "Forcetti smithy where Able commissions his green armor and questions Baki on Fire Aelf metalwork.",
+      "locator": "The Knight · Ch. 37–38",
+      "refs": [
+        "wk-k37",
+        "wk-k38"
+      ]
+    },
+    {
+      "id": "narrowhouse",
+      "name": "Narrowhouse",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "fortress",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Provincial Celidon estate associated with deceased champion Sir Loth.",
+      "material_and_architectural_description": "Slender stone manor name borne by Morcaine’s reanimated judicial champion.",
+      "note": "Former house of undead Sir Loth of Narrowhouse.",
+      "locator": "The Wizard · Ch. 32",
+      "refs": [
+        "wk-w32"
+      ]
+    },
+    {
+      "id": "battlefield-of-five-fates",
+      "name": "Battlefield of Five Fates",
+      "aliases": [],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "battlefield",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Canal-crossed battleground in Osterland beyond the Mountains of the Sun.",
+      "material_and_architectural_description": "Sharp wedge between converging eastern canals where royal forces trapped five Caans.",
+      "note": "Earlier royal victory recalled by Marder and Woddet that set up the Sixth Fate prophecy.",
+      "locator": "The Wizard · Ch. 11, 37",
+      "refs": [
+        "wk-w11",
+        "wk-w37"
+      ]
+    },
+    {
+      "id": "aegris-isle",
+      "name": "Aegri’s Isle",
+      "aliases": [
+        "Aegri's Isle"
+      ],
+      "theater": "mythgarthr",
+      "theaters": [
+        "mythgarthr"
+      ],
+      "kind": "landmark",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Northern coastal or lake island once carried by Angrborn earthworks.",
+      "material_and_architectural_description": "Island fortress breached by giant-heaped stone and soil causeways.",
+      "note": "Historical precedent cited in Utgard for giant smith Logi’s earthmoving tools.",
+      "locator": "The Wizard · Ch. 17",
+      "refs": [
+        "wk-w17"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "myth-conn-01",
+      "theater": "mythgarthr",
+      "from": "Bluestone Island",
+      "to": "Irringsmouth",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "sea",
+      "note": "Mythgarthr sea passage linking Bluestone Island and Irringsmouth."
+    },
+    {
+      "id": "myth-conn-02",
+      "theater": "mythgarthr",
+      "from": "Irringsmouth",
+      "to": "Bold Berthold’s Hut",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Irringsmouth and Bold Berthold’s Hut."
+    },
+    {
+      "id": "myth-conn-03",
+      "theater": "mythgarthr",
+      "from": "Bold Berthold’s Hut",
+      "to": "Glennidam",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Bold Berthold’s Hut and Glennidam."
+    },
+    {
+      "id": "myth-conn-04",
+      "theater": "mythgarthr",
+      "from": "Glennidam",
+      "to": "Outlaws’ Cave",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Glennidam and Outlaws’ Cave."
+    },
+    {
+      "id": "myth-conn-05",
+      "theater": "mythgarthr",
+      "from": "Outlaws’ Cave",
+      "to": "Irringsmouth",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Outlaws’ Cave and Irringsmouth."
+    },
+    {
+      "id": "myth-conn-06",
+      "theater": "mythgarthr",
+      "from": "Irringsmouth",
+      "to": "Western Sea Battle",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "sea",
+      "note": "Mythgarthr sea passage linking Irringsmouth and Western Sea Battle."
+    },
+    {
+      "id": "myth-conn-07",
+      "theater": "mythgarthr",
+      "from": "Western Sea Battle",
+      "to": "Isle of Glas",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Able leaps overboard with three Kelpies into Aelfrice, swimming with Garsecg to the fire-opal stair of Setr’s Tower of Glas.",
+      "note": "Able leaps overboard with three Kelpies into Aelfrice, swimming with Garsecg to the fire-opal stair of Setr’s Tower of Glas."
+    },
+    {
+      "id": "myth-conn-08",
+      "theater": "mythgarthr",
+      "from": "Isle of Glas",
+      "to": "Open Sea Return",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Diving Glas’s hidden valley pool into Kulili’s abyss, Able resurfaces in Mythgarthr’s sea three years later beside weathered Western Trader.",
+      "note": "Diving Glas’s hidden valley pool into Kulili’s abyss, Able resurfaces in Mythgarthr’s sea three years later beside weathered Western Trader."
+    },
+    {
+      "id": "myth-conn-09",
+      "theater": "mythgarthr",
+      "from": "Western Sea Battle",
+      "to": "Open Sea Return",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Three years elapse aboard Western Trader off Needam while Able lingers in Aelfrice and Pouk sails as topman under Captain Kerl.",
+      "note": "Three years elapse aboard Western Trader off Needam while Able lingers in Aelfrice and Pouk sails as topman under Captain Kerl."
+    },
+    {
+      "id": "myth-conn-10",
+      "theater": "mythgarthr",
+      "from": "Western Sea Battle",
+      "to": "Nukara’s Farm",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Leaping overboard into Aelfrice, Gylf endures Garsecg’s iron tether across four Mythgarthr years before snapping the chain and bursting out near Nukara’s Farm.",
+      "note": "Leaping overboard into Aelfrice, Gylf endures Garsecg’s iron tether across four Mythgarthr years before snapping the chain and bursting out near Nukara’s Farm."
+    },
+    {
+      "id": "myth-conn-11",
+      "theater": "mythgarthr",
+      "from": "Bold Berthold’s Hut",
+      "to": "Grotto of the Griffin",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Kept unaged and mute inside Aelfrice by Queen Disiri across four Mythgarthr years, young Toug rides double with Able through mountain gorges to the Griffin’s headwaters.",
+      "note": "Kept unaged and mute inside Aelfrice by Queen Disiri across four Mythgarthr years, young Toug rides double with Able through mountain gorges to the Griffin’s headwaters."
+    },
+    {
+      "id": "myth-conn-12",
+      "theater": "mythgarthr",
+      "from": "Bold Berthold’s Hut",
+      "to": "Plain of Jotunland",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Vanishing when frost giant Bymir enters Celidon’s autumn woods, Bold Berthold is carried north into Jotunland slavery and blinded across four offstage years.",
+      "note": "Vanishing when frost giant Bymir enters Celidon’s autumn woods, Bold Berthold is carried north into Jotunland slavery and blinded across four offstage years."
+    },
+    {
+      "id": "myth-conn-13",
+      "theater": "mythgarthr",
+      "from": "Open Sea Return",
+      "to": "Mountain of Fire",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "sea",
+      "note": "Mythgarthr sea passage linking Open Sea Return and Mountain of Fire."
+    },
+    {
+      "id": "myth-conn-14",
+      "theater": "mythgarthr",
+      "from": "Mountain of Fire",
+      "to": "Forcetti",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "sea",
+      "note": "Mythgarthr sea passage linking Mountain of Fire and Forcetti."
+    },
+    {
+      "id": "myth-conn-15",
+      "theater": "mythgarthr",
+      "from": "Forcetti",
+      "to": "Sheerwall",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Forcetti and Sheerwall."
+    },
+    {
+      "id": "myth-conn-16",
+      "theater": "mythgarthr",
+      "from": "Sheerwall",
+      "to": "Nukara’s Farm",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Sheerwall and Nukara’s Farm."
+    },
+    {
+      "id": "myth-conn-17",
+      "theater": "mythgarthr",
+      "from": "Nukara’s Farm",
+      "to": "Forcetti",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Nukara’s Farm and Forcetti."
+    },
+    {
+      "id": "myth-conn-18",
+      "theater": "mythgarthr",
+      "from": "Sheerwall",
+      "to": "Michael’s Pool",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Sheerwall and Michael’s Pool."
+    },
+    {
+      "id": "myth-conn-19",
+      "theater": "mythgarthr",
+      "from": "Michael’s Pool",
+      "to": "Huld’s Cottage",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Michael’s Pool and Huld’s Cottage."
+    },
+    {
+      "id": "myth-conn-20",
+      "theater": "mythgarthr",
+      "from": "Huld’s Cottage",
+      "to": "High Pass",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Huld’s Cottage and High Pass."
+    },
+    {
+      "id": "myth-conn-21",
+      "theater": "mythgarthr",
+      "from": "High Pass",
+      "to": "Plain of Jotunland",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking High Pass and Plain of Jotunland."
+    },
+    {
+      "id": "myth-conn-22",
+      "theater": "mythgarthr",
+      "from": "Plain of Jotunland",
+      "to": "Bymir’s Farm",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Plain of Jotunland and Bymir’s Farm."
+    },
+    {
+      "id": "myth-conn-23",
+      "theater": "mythgarthr",
+      "from": "Bymir’s Farm",
+      "to": "Grotto of the Griffin",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Able slips from Bymir’s woods into Aelfrice, finds unaged mute Toug, and rides double through mountain gorges to the Griffin’s headwaters.",
+      "note": "Able slips from Bymir’s woods into Aelfrice, finds unaged mute Toug, and rides double through mountain gorges to the Griffin’s headwaters."
+    },
+    {
+      "id": "myth-conn-24",
+      "theater": "mythgarthr",
+      "from": "Grotto of the Griffin",
+      "to": "Bymir’s Farm",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Alvit lifts Able from dying Grengarm to Skai, where twenty years pass in under two Mythgarthr months before he drops back at Bymir’s Farm.",
+      "note": "Alvit lifts Able from dying Grengarm to Skai, where twenty years pass in under two Mythgarthr months before he drops back at Bymir’s Farm."
+    },
+    {
+      "id": "myth-conn-25",
+      "theater": "mythgarthr",
+      "from": "Kingsdoom",
+      "to": "Redhall",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Kingsdoom and Redhall."
+    },
+    {
+      "id": "myth-conn-26",
+      "theater": "mythgarthr",
+      "from": "Redhall",
+      "to": "Goldenlawn",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Redhall and Goldenlawn."
+    },
+    {
+      "id": "myth-conn-27",
+      "theater": "mythgarthr",
+      "from": "Goldenlawn",
+      "to": "Huld’s Cottage",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Goldenlawn and Huld’s Cottage."
+    },
+    {
+      "id": "myth-conn-28",
+      "theater": "mythgarthr",
+      "from": "Sheerwall",
+      "to": "High Pass",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Sheerwall and High Pass."
+    },
+    {
+      "id": "myth-conn-29",
+      "theater": "mythgarthr",
+      "from": "High Pass",
+      "to": "Utgard",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking High Pass and Utgard."
+    },
+    {
+      "id": "myth-conn-30",
+      "theater": "mythgarthr",
+      "from": "Utgard",
+      "to": "Bymir’s Farm",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Utgard and Bymir’s Farm."
+    },
+    {
+      "id": "myth-conn-31",
+      "theater": "mythgarthr",
+      "from": "Bymir’s Farm",
+      "to": "High Pass",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Bymir’s Farm and High Pass."
+    },
+    {
+      "id": "myth-conn-32",
+      "theater": "mythgarthr",
+      "from": "Plain of Jotunland",
+      "to": "Utgard",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Plain of Jotunland and Utgard."
+    },
+    {
+      "id": "myth-conn-33",
+      "theater": "mythgarthr",
+      "from": "Utgard",
+      "to": "Glennidam",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "air",
+      "note": "Mythgarthr air passage linking Utgard and Glennidam."
+    },
+    {
+      "id": "myth-conn-34",
+      "theater": "mythgarthr",
+      "from": "Glennidam",
+      "to": "Plain of Jotunland",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "air",
+      "note": "Mythgarthr air passage linking Glennidam and Plain of Jotunland."
+    },
+    {
+      "id": "myth-conn-35",
+      "theater": "mythgarthr",
+      "from": "Plain of Jotunland",
+      "to": "Isle of Glas",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Freezing fog splits the retreating column; Toug’s party is carried to Aelfrice’s shore while Able follows Gylf’s baying down wooded cliffs facing the Tower of Glas.",
+      "note": "Freezing fog splits the retreating column; Toug’s party is carried to Aelfrice’s shore while Able follows Gylf’s baying down wooded cliffs facing the Tower of Glas."
+    },
+    {
+      "id": "myth-conn-36",
+      "theater": "mythgarthr",
+      "from": "Isle of Glas",
+      "to": "High Pass",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "After Setr falls on Aelfrice’s shingle beach, Uri guides Able, Svon, Toug, Etela, Lynnet, and Vil back onto Mythgarthr’s War Way.",
+      "note": "After Setr falls on Aelfrice’s shingle beach, Uri guides Able, Svon, Toug, Etela, Lynnet, and Vil back onto Mythgarthr’s War Way."
+    },
+    {
+      "id": "myth-conn-37",
+      "theater": "mythgarthr",
+      "from": "High Pass",
+      "to": "Goldenlawn",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "air",
+      "note": "Mythgarthr air passage linking High Pass and Goldenlawn."
+    },
+    {
+      "id": "myth-conn-38",
+      "theater": "mythgarthr",
+      "from": "Kingsdoom",
+      "to": "Thortower",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Kingsdoom and Thortower."
+    },
+    {
+      "id": "myth-conn-39",
+      "theater": "mythgarthr",
+      "from": "Thortower",
+      "to": "Kingsdoom",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Driving Escan down Thortower’s twelfth dungeon floor through lower worlds (Aelfrice, Muspel, and Niflheim) vaults half a day from spring shoots into high-summer sacked Kingsdoom.",
+      "note": "Driving Escan down Thortower’s twelfth dungeon floor through lower worlds (Aelfrice, Muspel, and Niflheim) vaults half a day from spring shoots into high-summer sacked Kingsdoom."
+    },
+    {
+      "id": "myth-conn-40",
+      "theater": "mythgarthr",
+      "from": "Redhall",
+      "to": "Irringsmouth",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Redhall and Irringsmouth."
+    },
+    {
+      "id": "myth-conn-41",
+      "theater": "mythgarthr",
+      "from": "Irringsmouth",
+      "to": "Forcetti",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Irringsmouth and Forcetti."
+    },
+    {
+      "id": "myth-conn-42",
+      "theater": "mythgarthr",
+      "from": "Forcetti",
+      "to": "Thortower",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Forcetti and Thortower."
+    },
+    {
+      "id": "myth-conn-43",
+      "theater": "mythgarthr",
+      "from": "Thortower",
+      "to": "Mountain of Fire",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Thortower and Mountain of Fire."
+    },
+    {
+      "id": "myth-conn-44",
+      "theater": "mythgarthr",
+      "from": "Mountain of Fire",
+      "to": "Burning Mountain Camp",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Mountain of Fire and Burning Mountain Camp."
+    },
+    {
+      "id": "myth-conn-45",
+      "theater": "mythgarthr",
+      "from": "Burning Mountain Camp",
+      "to": "Coastal Cliff Road",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Burning Mountain Camp and Coastal Cliff Road."
+    },
+    {
+      "id": "myth-conn-46",
+      "theater": "mythgarthr",
+      "from": "Coastal Cliff Road",
+      "to": "Greenflood",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Coastal Cliff Road and Greenflood."
+    },
+    {
+      "id": "myth-conn-47",
+      "theater": "mythgarthr",
+      "from": "Grotto of the Griffin",
+      "to": "Plain of Jotunland",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Grotto of the Griffin and Plain of Jotunland."
+    },
+    {
+      "id": "myth-conn-48",
+      "theater": "mythgarthr",
+      "from": "Redhall",
+      "to": "Greenflood",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Redhall and Greenflood."
+    },
+    {
+      "id": "myth-conn-49",
+      "theater": "mythgarthr",
+      "from": "Plain of Jotunland",
+      "to": "Jotunhome (Vollerland)",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Daughters of Angr rally out of hidden Jotunhome to Queen Idnn’s standard; Able never sets foot inside Vollerland itself.",
+      "note": "Daughters of Angr rally out of hidden Jotunhome to Queen Idnn’s standard; Able never sets foot inside Vollerland itself."
+    },
+    {
+      "id": "myth-conn-50",
+      "theater": "mythgarthr",
+      "from": "Jotunhome (Vollerland)",
+      "to": "Utgard",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "Queen Idnn’s Daughters of Angr rally across the frozen northern marches to converge with her assault on Utgard’s Great Gate.",
+      "note": "Queen Idnn’s Daughters of Angr rally across the frozen northern marches to converge with her assault on Utgard’s Great Gate."
+    },
+    {
+      "id": "myth-conn-51",
+      "theater": "mythgarthr",
+      "from": "High Pass",
+      "to": "Redhall",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking High Pass and Redhall."
+    },
+    {
+      "id": "myth-conn-52",
+      "theater": "mythgarthr",
+      "from": "Redhall",
+      "to": "Mountain of Fire",
+      "directed": true,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "break": "After marching south from Jotunland, Duke Marder fights beside King Arnthor through the eastern disaster before storming Burning Mountain.",
+      "note": "After marching south from Jotunland, Duke Marder fights beside King Arnthor through the eastern disaster before storming Burning Mountain."
+    },
+    {
+      "id": "myth-conn-53",
+      "theater": "mythgarthr",
+      "from": "Mountain of Fire",
+      "to": "Greenflood",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Mountain of Fire and Greenflood."
+    },
+    {
+      "id": "myth-conn-54",
+      "theater": "mythgarthr",
+      "from": "Thortower",
+      "to": "Osterland & Khazneh",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Thortower and Osterland & Khazneh."
+    },
+    {
+      "id": "myth-conn-55",
+      "theater": "mythgarthr",
+      "from": "Coastal Cliff Road",
+      "to": "Sandhill",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Coastal Cliff Road and Sandhill."
+    },
+    {
+      "id": "myth-conn-56",
+      "theater": "mythgarthr",
+      "from": "Sandhill",
+      "to": "Greenflood",
+      "directed": false,
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "mode": "land",
+      "note": "Mythgarthr land passage linking Sandhill and Greenflood."
+    },
+    {
+      "id": "worlds-conn-01",
+      "theater": "seven-worlds",
+      "from": "America (Cabin)",
+      "to": "Aelfrice Forest",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between America (Cabin) and Aelfrice Forest.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-02",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Forest",
+      "to": "Parka’s Cave",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Aelfrice Forest and Parka’s Cave.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-03",
+      "theater": "seven-worlds",
+      "from": "Parka’s Cave",
+      "to": "Bluestone Ruin",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Parka’s Cave and Bluestone Ruin.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-04",
+      "theater": "seven-worlds",
+      "from": "Bluestone Ruin",
+      "to": "Aelfrice Forest",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Bluestone Ruin and Aelfrice Forest.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-05",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Forest",
+      "to": "Grotto of the Griffin",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Aelfrice Forest and Grotto of the Griffin.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-06",
+      "theater": "seven-worlds",
+      "from": "Grotto of the Griffin",
+      "to": "Bluestone Ruin",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Grotto of the Griffin and Bluestone Ruin.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-07",
+      "theater": "seven-worlds",
+      "from": "Bluestone Ruin",
+      "to": "Aelfrice Sea",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Bluestone Ruin and Aelfrice Sea.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-08",
+      "theater": "seven-worlds",
+      "from": "Bluestone Ruin",
+      "to": "Round Tower",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Bluestone Ruin and Round Tower.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-09",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Sea",
+      "to": "Tower of Glas",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Aelfrice Sea and Tower of Glas.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-10",
+      "theater": "seven-worlds",
+      "from": "Tower of Glas",
+      "to": "Isle of Glas Roof",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Tower of Glas and Isle of Glas Roof.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-11",
+      "theater": "seven-worlds",
+      "from": "Isle of Glas Roof",
+      "to": "Kulili’s Abyss",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Isle of Glas Roof and Kulili’s Abyss.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-12",
+      "theater": "seven-worlds",
+      "from": "Isle of Glas Roof",
+      "to": "Round Tower",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Isle of Glas Roof and Round Tower.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-13",
+      "theater": "seven-worlds",
+      "from": "Kulili’s Abyss",
+      "to": "Aelfrice Sea",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Kulili’s Abyss and Aelfrice Sea.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-14",
+      "theater": "seven-worlds",
+      "from": "Kulili’s Abyss",
+      "to": "Muspel Fire Floor",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Kulili’s Abyss and Muspel Fire Floor.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-15",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Sea",
+      "to": "Round Tower",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Aelfrice Sea and Round Tower.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-16",
+      "theater": "seven-worlds",
+      "from": "Round Tower",
+      "to": "Mountain of Fire Rim",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Round Tower and Mountain of Fire Rim.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-17",
+      "theater": "seven-worlds",
+      "from": "Mountain of Fire Rim",
+      "to": "Muspel Fire Floor",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Mountain of Fire Rim and Muspel Fire Floor.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-18",
+      "theater": "seven-worlds",
+      "from": "Muspel Fire Floor",
+      "to": "Sulfurous Crevice",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Muspel Fire Floor and Sulfurous Crevice.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-19",
+      "theater": "seven-worlds",
+      "from": "Sulfurous Crevice",
+      "to": "Mountain of Fire Rim",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Sulfurous Crevice and Mountain of Fire Rim.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-20",
+      "theater": "seven-worlds",
+      "from": "Round Tower",
+      "to": "Michael’s Pool",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Round Tower and Michael’s Pool.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-21",
+      "theater": "seven-worlds",
+      "from": "Grotto of the Griffin",
+      "to": "Michael’s Pool",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Grotto of the Griffin and Michael’s Pool.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-22",
+      "theater": "seven-worlds",
+      "from": "Michael’s Pool",
+      "to": "Aelfrice Forest",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Michael’s Pool and Aelfrice Forest.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-23",
+      "theater": "seven-worlds",
+      "from": "Grotto of the Griffin",
+      "to": "Aelfrice Sea",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Grotto of the Griffin and Aelfrice Sea.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-24",
+      "theater": "seven-worlds",
+      "from": "Grotto of the Griffin",
+      "to": "Valfather’s Castle",
+      "mode": "air",
+      "directed": false,
+      "note": "Vertical air connection between Grotto of the Griffin and Valfather’s Castle.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-25",
+      "theater": "seven-worlds",
+      "from": "Kleos Threshold",
+      "to": "Parka’s Cave",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Kleos Threshold and Parka’s Cave.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-26",
+      "theater": "seven-worlds",
+      "from": "Kleos Threshold",
+      "to": "Aelfrice Forest",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Kleos Threshold and Aelfrice Forest.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-27",
+      "theater": "seven-worlds",
+      "from": "Valfather’s Castle",
+      "to": "Old Night Void",
+      "mode": "air",
+      "directed": false,
+      "note": "Vertical air connection between Valfather’s Castle and Old Night Void.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-28",
+      "theater": "seven-worlds",
+      "from": "Old Night Void",
+      "to": "Folkvangr",
+      "mode": "air",
+      "directed": false,
+      "note": "Vertical air connection between Old Night Void and Folkvangr.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-29",
+      "theater": "seven-worlds",
+      "from": "Folkvangr",
+      "to": "Bridge of Swords",
+      "mode": "air",
+      "directed": false,
+      "note": "Vertical air connection between Folkvangr and Bridge of Swords.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-30",
+      "theater": "seven-worlds",
+      "from": "Bridge of Swords",
+      "to": "Spring Mimir",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Bridge of Swords and Spring Mimir.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-31",
+      "theater": "seven-worlds",
+      "from": "Spring Mimir",
+      "to": "Bluestone Ruin",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Spring Mimir and Bluestone Ruin.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-32",
+      "theater": "seven-worlds",
+      "from": "Bluestone Ruin",
+      "to": "Valfather’s Castle",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Bluestone Ruin and Valfather’s Castle.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-33",
+      "theater": "seven-worlds",
+      "from": "Grotto of the Griffin",
+      "to": "Dream Meadow",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Grotto of the Griffin and Dream Meadow.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-34",
+      "theater": "seven-worlds",
+      "from": "Dream Meadow",
+      "to": "Parka’s Cave",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Dream Meadow and Parka’s Cave.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-35",
+      "theater": "seven-worlds",
+      "from": "Dream Meadow",
+      "to": "Tower of Glas",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Dream Meadow and Tower of Glas.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-36",
+      "theater": "seven-worlds",
+      "from": "Parka’s Cave",
+      "to": "Isle of Glas Roof",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Parka’s Cave and Isle of Glas Roof.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-37",
+      "theater": "seven-worlds",
+      "from": "Isle of Glas Roof",
+      "to": "Aelfrice Forest",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Isle of Glas Roof and Aelfrice Forest.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-38",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Forest",
+      "to": "Aelfrice Shore",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Aelfrice Forest and Aelfrice Shore.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-39",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Forest",
+      "to": "Thortower Level 12",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Aelfrice Forest and Thortower Level 12.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-40",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Shore",
+      "to": "Aelfrice Sea",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Aelfrice Shore and Aelfrice Sea.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-41",
+      "theater": "seven-worlds",
+      "from": "Kulili’s Abyss",
+      "to": "Tower of Glas",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Kulili’s Abyss and Tower of Glas.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-42",
+      "theater": "seven-worlds",
+      "from": "Tower of Glas",
+      "to": "Aelfrice Shore",
+      "mode": "sea",
+      "directed": false,
+      "note": "Vertical sea connection between Tower of Glas and Aelfrice Shore.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-43",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Shore",
+      "to": "Thortower Upper Hall",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Aelfrice Shore and Thortower Upper Hall.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-44",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Shore",
+      "to": "Greenflood Fords",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Aelfrice Shore and Greenflood Fords.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-45",
+      "theater": "seven-worlds",
+      "from": "Thortower Upper Hall",
+      "to": "Thortower Level 12",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Thortower Upper Hall and Thortower Level 12.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-46",
+      "theater": "seven-worlds",
+      "from": "Thortower Level 12",
+      "to": "Aelfrice Shore",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Thortower Level 12 and Aelfrice Shore.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-47",
+      "theater": "seven-worlds",
+      "from": "Thortower Level 12",
+      "to": "Round Tower",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Thortower Level 12 and Round Tower.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-48",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Shore",
+      "to": "Sulfurous Crevice",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Aelfrice Shore and Sulfurous Crevice.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-49",
+      "theater": "seven-worlds",
+      "from": "Sulfurous Crevice",
+      "to": "Niflheim Ice Throne",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Sulfurous Crevice and Niflheim Ice Throne.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-50",
+      "theater": "seven-worlds",
+      "from": "Niflheim Ice Throne",
+      "to": "Muspel Fire Floor",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Niflheim Ice Throne and Muspel Fire Floor.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-51",
+      "theater": "seven-worlds",
+      "from": "Muspel Fire Floor",
+      "to": "Aelfrice Shore",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Muspel Fire Floor and Aelfrice Shore.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-52",
+      "theater": "seven-worlds",
+      "from": "Thortower Upper Hall",
+      "to": "Round Tower",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Thortower Upper Hall and Round Tower.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-53",
+      "theater": "seven-worlds",
+      "from": "Round Tower",
+      "to": "Greenflood Fords",
+      "mode": "land",
+      "directed": false,
+      "note": "Vertical land connection between Round Tower and Greenflood Fords.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-54",
+      "theater": "seven-worlds",
+      "from": "Greenflood Fords",
+      "to": "Aelfrice Forest",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Greenflood Fords and Aelfrice Forest.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-55",
+      "theater": "seven-worlds",
+      "from": "Aelfrice Shore",
+      "to": "Michael’s Pool",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Aelfrice Shore and Michael’s Pool.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "worlds-conn-56",
+      "theater": "seven-worlds",
+      "from": "Michael’s Pool",
+      "to": "Kleos Threshold",
+      "mode": "portal",
+      "directed": false,
+      "note": "Vertical portal connection between Michael’s Pool and Kleos Threshold.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    }
+  ],
+  "regions_of_interest": [
+    {
+      "id": "reg-myth-north-celidon",
+      "name": "Northern Celidon & Irring",
+      "theater": "mythgarthr",
+      "place_ids": [
+        "bluestone-island",
+        "irringsmouth",
+        "bold-bertholds-hut",
+        "glennidam",
+        "outlaws-cave"
+      ],
+      "description": "Bluestone Island, burned Irringsmouth, Bold Berthold’s woodland clearing, Glennidam, and the outlaw ridge along the Irring.",
+      "locator": "The Knight · Ch. 1–18",
+      "refs": [
+        "wk-k01",
+        "wk-k02",
+        "wk-k04",
+        "wk-k14",
+        "wk-k16"
+      ]
+    },
+    {
+      "id": "reg-myth-forcetti-warway",
+      "name": "Forcetti, Sheerwall & War Way",
+      "theater": "mythgarthr",
+      "place_ids": [
+        "forcetti",
+        "sheerwall",
+        "nukaras-farm",
+        "michaels-pool",
+        "hulds-cottage"
+      ],
+      "description": "Bay of Forcetti, Sheerwall Castle, Nukara’s Farm, Michael’s Pool, and Huld’s forest ruin ascending the War Way.",
+      "locator": "The Knight · Ch. 31–47",
+      "refs": [
+        "wk-k31",
+        "wk-k34",
+        "wk-k41",
+        "wk-k44",
+        "wk-k46"
+      ]
+    },
+    {
+      "id": "reg-myth-mice-pass",
+      "name": "Mountains of the Mice & Pass",
+      "theater": "mythgarthr",
+      "place_ids": [
+        "grotto-of-the-griffin",
+        "high-pass",
+        "plain-of-jotunland",
+        "bymirs-farm"
+      ],
+      "description": "Frontier mountain spine separating Celidon from Jotunland, spanning the Grotto of the Griffin and High Pass.",
+      "locator": "The Knight · Ch. 49–69; The Wizard · Ch. 7–14",
+      "refs": [
+        "wk-k49",
+        "wk-k56",
+        "wk-k68",
+        "wk-w09",
+        "wk-w13"
+      ]
+    },
+    {
+      "id": "reg-myth-jotunland-utgard",
+      "name": "Jotunland & Utgard",
+      "theater": "mythgarthr",
+      "place_ids": [
+        "plain-of-jotunland",
+        "bymirs-farm",
+        "utgard",
+        "jotunhome-vollerland"
+      ],
+      "description": "Rolling brown giant hills, Bymir’s Farm, moated giant capital Utgard, and hidden Vollerland to the northeast.",
+      "locator": "The Knight · Ch. 59–67; The Wizard · Ch. 1–25",
+      "refs": [
+        "wk-k63",
+        "wk-k65",
+        "wk-w06",
+        "wk-w16",
+        "wk-w23"
+      ]
+    },
+    {
+      "id": "reg-myth-kingsdoom-redhall",
+      "name": "Kingsdoom, Redhall & Thortower",
+      "theater": "mythgarthr",
+      "place_ids": [
+        "goldenlawn",
+        "redhall",
+        "kingsdoom",
+        "thortower"
+      ],
+      "description": "Central royal heartland linking Goldenlawn, Redhall, unwalled harbor capital Kingsdoom, and fortress Thortower.",
+      "locator": "The Wizard · Ch. 27–37",
+      "refs": [
+        "wk-w27",
+        "wk-w28",
+        "wk-w32",
+        "wk-w35",
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "reg-myth-fire-greenflood",
+      "name": "Mountain of Fire & Greenflood",
+      "theater": "mythgarthr",
+      "place_ids": [
+        "mountain-of-fire",
+        "burning-mountain-camp",
+        "coastal-cliff-road",
+        "sandhill",
+        "greenflood"
+      ],
+      "description": "Southern arid wastes, volcanic Mountain of Fire cape, Coastal Cliff Road, Sandhill, and the Greenflood river battleground.",
+      "locator": "The Knight · Ch. 28–31; The Wizard · Ch. 37–40",
+      "refs": [
+        "wk-k30",
+        "wk-k31",
+        "wk-w37",
+        "wk-w38",
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "reg-worlds-upper",
+      "name": "Elysion, Kleos & Skai",
+      "theater": "seven-worlds",
+      "place_ids": [
+        "elysion-zenith",
+        "kleos-threshold",
+        "old-night-void",
+        "folkvangr",
+        "valfathers-castle",
+        "bridge-of-swords",
+        "spring-mimir"
+      ],
+      "description": "Upper three fast-time worlds and outer Old Night arching above Mythgarthr.",
+      "locator": "The Knight · Ch. 69; The Wizard · Ch. 3, 5, 24",
+      "refs": [
+        "wk-k69",
+        "wk-w03",
+        "wk-w05",
+        "wk-w24"
+      ]
+    },
+    {
+      "id": "reg-worlds-glas",
+      "name": "Tower & Isle of Glas",
+      "theater": "seven-worlds",
+      "place_ids": [
+        "america-cabin",
+        "parkas-cave",
+        "bluestone-ruin",
+        "isle-of-glas-roof",
+        "aelfrice-forest",
+        "tower-of-glas",
+        "aelfrice-sea",
+        "kulilis-abyss"
+      ],
+      "description": "Western portal corridor linking America, Parka’s Cave, Aelfrice’s mossy forest, the fire-opal Tower of Glas, and Kulili’s Abyss.",
+      "locator": "The Knight · Ch. 1–28; The Wizard · Ch. 22, 26",
+      "refs": [
+        "wk-k01",
+        "wk-k23",
+        "wk-k27",
+        "wk-w22",
+        "wk-w26"
+      ]
+    },
+    {
+      "id": "reg-worlds-grotto-pool",
+      "name": "Grotto, Pool & Aelfrice",
+      "theater": "seven-worlds",
+      "place_ids": [
+        "dream-meadow",
+        "grotto-of-the-griffin",
+        "michaels-pool",
+        "greenflood-fords",
+        "aelfrice-sea"
+      ],
+      "description": "Central Mythgarthr vertical shafts plunging through the Griffin well and Michael’s Pool into Aelfrice.",
+      "locator": "The Knight · Ch. 44, 68–69; The Wizard · Ch. 5, 40",
+      "refs": [
+        "wk-k44",
+        "wk-k68",
+        "wk-w05",
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "reg-worlds-fire-muspel",
+      "name": "Mountain of Fire & Muspel",
+      "theater": "seven-worlds",
+      "place_ids": [
+        "round-tower",
+        "mountain-of-fire-rim",
+        "sulfurous-crevice",
+        "muspel-fire-floor"
+      ],
+      "description": "Volcanic conduit joining the Round Tower and Mountain of Fire rim directly to World 6 Muspel.",
+      "locator": "The Knight · Ch. 29–31; The Wizard · Ch. 35",
+      "refs": [
+        "wk-k29",
+        "wk-k30",
+        "wk-k31",
+        "wk-w35"
+      ]
+    },
+    {
+      "id": "reg-worlds-thortower-niflheim",
+      "name": "Thortower to Niflheim",
+      "theater": "seven-worlds",
+      "place_ids": [
+        "thortower-upper-hall",
+        "thortower-level-12",
+        "aelfrice-shore",
+        "sulfurous-crevice",
+        "muspel-fire-floor",
+        "niflheim-ice-throne"
+      ],
+      "description": "Full four-world vertical plunge from Thortower’s buried stairs past Aelfrice’s marble shore and Muspel to Niflheim’s Ice Throne.",
+      "locator": "The Wizard · Ch. 32–36",
+      "refs": [
+        "wk-w32",
+        "wk-w35",
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "reg-worlds-full-stack",
+      "name": "Seven-World Stack",
+      "theater": "seven-worlds",
+      "place_ids": [
+        "elysion-zenith",
+        "kleos-threshold",
+        "valfathers-castle",
+        "grotto-of-the-griffin",
+        "tower-of-glas",
+        "muspel-fire-floor",
+        "niflheim-ice-throne"
+      ],
+      "description": "Complete seven-tier vertical cosmology from Elysion at the zenith down to freezing Niflheim.",
+      "locator": "The Knight · Glossary; The Wizard · Glossary",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ]
+    }
+  ]
+}

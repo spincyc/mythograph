@@ -92,7 +92,7 @@ dist/plates-%.tar.zst: $(BUILD)/worlds/%.json $(RASTER) $(RENDER) tools/package.
 	  -I "zstd -10 -T1 -q" -cf $@ -C .scratch/plates -- $*
 	zstd -tq $@
 
-.PHONY: status check check-sheets check-register test browser-checks verify tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
+.PHONY: status check check-sheets check-register check-sources test browser-checks verify tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
 status:
 	@$(NODE) tools/status.js
 # The suites load the whole corpus or start Chromium; under -j they must not
@@ -100,9 +100,12 @@ status:
 check: check-sheets check-register
 	@$(MAKE) --no-print-directory test
 check-sheets: $(CHECKS)
+check-sources:
+	$(NODE) tools/check-sources.js
 check-register: $(WORLDS)
 	$(EMIT) register
 	$(NODE) tools/lint-canon.js
+	$(NODE) tools/check-sources.js
 	$(NODE) tools/check.js --spec examples/collection.json --engine examples/custom-engine
 test:
 	$(NODE) --test --test-concurrency=$(TEST_JOBS) tests/*.test.js

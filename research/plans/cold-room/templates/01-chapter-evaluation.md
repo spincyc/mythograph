@@ -15,6 +15,7 @@ Write two sibling files per unit in the private corpus repository:
 3. **Preserve exact text spellings & Dramatis Personae provenance.** Record place, ship, warren, faction, and character names exactly as spelled in the primary text. Tag authorial *Dramatis Personae*, *Proper Names*, and *Glossary* units with `"unit_source": "dp_glossary"` (vs. `"narrative_unit"`) so Stage 2 catches DP omissions, misdirections, and post-story spoilers.
 4. **Separate fact from narrator spin.** When a first-person or limited narrator rationalizes, contradicts a prior memory, omits an interval, or reveals an anachronism unintentionally, record both `what_narrator_says` (surface framing) and `what_text_signals` (underlying textual clue).
 5. **No verbatim bloat & strict field names.** Summarize in crisp original prose (`< 10` consecutive source words); quote only exact 1–4 word proper nouns, ship names, foreign terms, or key slang clues. Use the exact schema keys below (`item` — never `name` — inside `objects_vessels_custody`; `{ "callbacks_to_earlier": [...], "forward_hooks": [...] }` object — never a flat array — for `cross_chapter_hooks`; strict enums `"present" | "mentioned"`, `"visited" | "mentioned"`, `"canonical" | "inferred" | "disputed" | "false-belief"`).
+6. **Over-Extraction Default (Non-Visual Richness):** Err on the side of extracting too much structured literary detail rather than too little so Stage 4 visual craft iterations never have to reopen primary texts (see [`docs/sources.md`](../../../../docs/sources.md) and [`EXTRACTION-GAPS.md`](../EXTRACTION-GAPS.md)). Record minor named characters, solo companion movements, intra-building short legs (stairs, doors, courtyards, portals), relative vertical/containment topology (`spatial_topology`), material-culture/architecture/lighting/emblem prose (`material_culture_and_motifs`), and explicit world mechanics (`world_systems_and_rules`) in plain non-visual prose — never pixel coordinates, hex colors, or SVG paths.
 
 ---
 
@@ -158,9 +159,44 @@ Write two sibling files per unit in the private corpus repository:
         "page": 17
       }
     ]
-  }
+  },
+  "spatial_topology": [
+    {
+      "place": "Room, citadel, realm, or landmark",
+      "relation": "above | below | inside | adjacent | portal_to | stair_to | road_to | across_water_from",
+      "target_place": "Connected or containing place",
+      "vertical_or_containment_note": "Relative elevation, floor level, containment, or threshold/dilation cue",
+      "traversal_mode": "foot | stair | door | boat | portal | climb | unverified_break",
+      "p": 1,
+      "page": 17
+    }
+  ],
+  "material_culture_and_motifs": [
+    {
+      "subject": "Building, landscape, vessel, emblem, creature, garment, or document",
+      "category": "architecture | natural_terrain | lighting_atmosphere | clothing_gear | vessel_craft | heraldry_emblem | fauna_flora",
+      "description": "Concrete textual details (stone, timber, roof pitch, masonry, rigging, wax seal, foliage, anatomy) in plain prose — zero pixel/SVG guesses",
+      "lighting_and_atmosphere": "Light source, weather, time of day, shadow/glow cues if stated, else null",
+      "heraldry_or_emblem": "Named badge, crest, seal, or recurring physical motif if stated, else null",
+      "p": 1,
+      "page": 17
+    }
+  ],
+  "world_systems_and_rules": [
+    {
+      "system": "Magic system, Fae/Warren rules, time-dilation law, oath/boon logic, memory-transfer, or epistolary/institutional rule",
+      "mechanic_or_rule": "How the text shows this rule operating in this unit",
+      "cost_or_constraint": "Explicit limit, price, vulnerability, or prerequisite",
+      "exceptions_or_seams": "Contradictions, edge cases, or narrator uncertainty if any, else null",
+      "p": 1,
+      "page": 17
+    }
+  ]
 }
 ```
+
+> [!NOTE]
+> **Backward-Compatible Additive Fields:** `spatial_topology`, `material_culture_and_motifs`, and `world_systems_and_rules` are **additive** top-level fields. Existing validated 17-key Stage 1 unit JSONs remain valid under `validate_cold_room.py`, while **all new Stage 1 extractions MUST emit all three additive arrays** (using `[]` only when a short preface/glossary genuinely introduces none) so Stage 2.5 populates `sources/<group>/` completely on the first pass.
 
 ---
 
@@ -172,6 +208,7 @@ Write two sibling files per unit in the private corpus repository:
 4. **Cast & Relationships:** Every present/mentioned named figure, status change, physical/speech clue, and relationship shift.
 5. **Vessels, Objects & Custody:** Every ship renaming/capture, weapon, money/hoard, document, or clue object handoff.
 6. **Epistemic Audit & Cross-Chapter Hooks:** Narrator blindspots, lies, anachronisms, callbacks, and forward hooks.
+7. **Topology, Material Culture & World Systems (Over-Extraction):** Relative vertical/containment links, intra-building paths, architectural/lighting/emblem prose, and world-system mechanics feeding `sources/<group>/`.
 
 ---
 
@@ -179,6 +216,6 @@ Write two sibling files per unit in the private corpus repository:
 
 Before moving to Stage 1.5 / Stage 2 (and after **each** book in a multi-book series), run `python3 "$CORPUS_DIR/tools/validate_cold_room.py" --strict-enums --book-dir ... --chapters-dir ...` asserting:
 - Count of unit JSON files equals non-empty `paragraphs.jsonl` unit count (100%).
-- Every JSON parses cleanly, contains all 17 required top-level keys, and uses strict enum values (`presence`, `visited_or_mentioned`, epistemic tiers).
+- Every JSON parses cleanly, contains all 17 core required top-level keys (plus the 3 additive over-extraction keys `spatial_topology`, `material_culture_and_motifs`, `world_systems_and_rules` on all new extractions), and uses strict enum values (`presence`, `visited_or_mentioned`, epistemic tiers).
 - Every `p`, `p_start`, `p_end`, `first_p` and non-null `page`, `page_start`, `page_end`, `first_page` lies inside that unit's exact bounds in `paragraphs.jsonl`.
 - Every narrative chapter has `>= 2` scenes (unless a short epigraph, preface, glossary, or epilogue); mega-chapters (`> 22,000` words) log their internal paragraph-window coverage cleanly.

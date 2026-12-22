@@ -96,6 +96,9 @@ Before any detail, place the big shapes from the brief’s composition on the 14
 
 Write a reusable generator script under `tools/generators/<id>.js` (committed alongside the sheet so redraws and regressions stay reproducible; keep throwaway experiments and working notes in `.scratch/<brief>/`). Start from the example in `examples/kit/` nearest to your form. Use the parts in [the drawing kit](../kit.md) for coasts, arrows, people, ships, houses and trees. Calling `finish()` writes to `.scratch/kit/<id>/` by default, or straight to a sheet folder passed as an argument (`node tools/generators/<id>.js data/<id>`). You will redraw at least four times, and a script makes each time cheap.
 
+> [!NOTE]
+> **Cold-room separated groups (`sources/registry.json`):** For cold-room groups governed by the non-visual source layer, keep all literary facts strictly in `sources/<group>/` and load them via `tools/kit/source.js` so the generator remains a pure visual renderer — see [docs/sources.md](../sources.md).
+
 ### 5. Draw everything
 
 Work from large to small: ground and masses, then the main places or people, then lines and journeys, then labels, then small things that reward a closer look. Keep the brief’s contents list open and tick items off.

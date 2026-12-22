@@ -1,0 +1,5296 @@
+{
+  "version": 1,
+  "calendar_title": "Able’s time and the time of his companions",
+  "time_unit_label": "Mythgarthr years vs. letter reading order",
+  "axis_label": "Multi-world clock",
+  "calendar_basis": "Anchored to Mythgarthr’s six-year calendar: Duke Marder’s four-year interval combines three Aelfrice years and one exact Muspel year, followed by a twenty-year Skai excursion lasting under two Mythgarthr months and a spring-to-high-summer Niflheim skip.",
+  "uncertainty_note": "Able admits no fixed ratio governs Aelfrice time, and brief contradictions appear during his knighting, Utgard’s battle dawn, and the freezing fog. Both glossaries and all third-person chapters are reconstructed afterward from Aelfrice.",
+  "refs": [
+    "wk-k-gloss",
+    "wk-k03",
+    "wk-k09",
+    "wk-k26",
+    "wk-k28",
+    "wk-k31",
+    "wk-k34",
+    "wk-w-gloss",
+    "wk-w03",
+    "wk-w23",
+    "wk-w25",
+    "wk-w27",
+    "wk-w31",
+    "wk-w35",
+    "wk-w36",
+    "wk-w40"
+  ],
+  "calendar_seams": [
+    {
+      "id": "seam-lost-winter",
+      "title": "Earth autumn to Mythgarthr spring",
+      "description": "Leaving an American autumn woods through Aelfrice and Parka’s Cave lands Able in Mythgarthr’s spring, erasing an entire winter.",
+      "certainty": "canonical",
+      "locator": "The Knight · Ch. 1–3",
+      "refs": [
+        "wk-k01",
+        "wk-k02",
+        "wk-k03"
+      ]
+    },
+    {
+      "id": "seam-accolade-paradox",
+      "title": "Bidirectional Aelfrice clock slip during accolade",
+      "description": "Disiri wonders whether the previous morning lay a full year behind, yet Able briefly perceives a mortal farmer’s whole day passing in one blink before returning days later.",
+      "certainty": "canonical",
+      "locator": "The Knight · Ch. 9–10",
+      "refs": [
+        "wk-k09",
+        "wk-k10"
+      ]
+    },
+    {
+      "id": "seam-glas-three-years",
+      "title": "Brief days at Glas become three mortal years",
+      "description": "Subjective days climbing Setr’s fire-opal tower and parleying with Kulili consume three full Mythgarthr years aboard Western Trader.",
+      "certainty": "canonical",
+      "locator": "The Knight · Ch. 21, 26, 28",
+      "refs": [
+        "wk-k21",
+        "wk-k26",
+        "wk-k28"
+      ]
+    },
+    {
+      "id": "seam-muspel-one-year",
+      "title": "Muspel descent takes one exact year to the day",
+      "description": "Aud confirms one exact Mythgarthr year elapsed during the volcanic rescue of Pouk, matching Duke Marder’s four-year reckoning since Sir Ravd’s death.",
+      "certainty": "canonical",
+      "locator": "The Knight · Ch. 30–31, 34",
+      "refs": [
+        "wk-k30",
+        "wk-k31",
+        "wk-k34"
+      ]
+    },
+    {
+      "id": "seam-midsummer-antlerless-elk",
+      "title": "Midsummer date versus antlerless bull elk",
+      "description": "Able places his departure along the War Way in June or July yet sacrifices an antlerless bull elk at the woodland altar.",
+      "certainty": "canonical",
+      "locator": "The Knight · Ch. 44–45",
+      "refs": [
+        "wk-k44",
+        "wk-k45"
+      ]
+    },
+    {
+      "id": "seam-skai-twenty-years",
+      "title": "Twenty years in Skai compress under two Mythgarthr months",
+      "description": "Able fights Giants of Winter for two subjective decades in fast-time Skai while fewer than two autumn months pass down in Mythgarthr.",
+      "certainty": "canonical",
+      "locator": "The Knight · Ch. 69; The Wizard · Ch. 3, 18, 27",
+      "refs": [
+        "wk-k69",
+        "wk-w03",
+        "wk-w18",
+        "wk-w27"
+      ]
+    },
+    {
+      "id": "seam-utgard-dawn-slip",
+      "title": "Noon versus morning slip at the Battle of Utgard",
+      "description": "The Battle of Utgard narrative shifts abruptly from midday light to early morning within the same closing sequence.",
+      "certainty": "canonical",
+      "locator": "The Wizard · Ch. 23",
+      "refs": [
+        "wk-w23"
+      ]
+    },
+    {
+      "id": "seam-freezing-fog-slip",
+      "title": "Night versus morning slip in the freezing fog",
+      "description": "During the blinding winter fog south of Utgard, the time of day lurches between nightfall and morning as the column slips toward Aelfrice.",
+      "certainty": "canonical",
+      "locator": "The Wizard · Ch. 25",
+      "refs": [
+        "wk-w25"
+      ]
+    },
+    {
+      "id": "seam-niflheim-summer-skip",
+      "title": "Half a day below leaps spring shoots into high summer",
+      "description": "Chasing Lord Escan down Thortower’s stairs through Aelfrice, Muspel, and World 7 Niflheim takes half a subjective day while spring vaults straight into high-summer sacked Kingsdoom.",
+      "certainty": "canonical",
+      "locator": "The Wizard · Ch. 35–36",
+      "refs": [
+        "wk-w35",
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "seam-retrospective-glossaries",
+      "title": "Post-plot glossaries compiled in slow-time Aelfrice",
+      "description": "Both volumes’ glossaries reveal late-war truths upfront, defining Nerthis before Able meets her name in Chapter 3 and admitting Disiri’s changeling swap.",
+      "certainty": "canonical",
+      "locator": "The Knight · Glossary; The Wizard · Glossary, Ch. 3",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss",
+        "wk-w03"
+      ]
+    }
+  ],
+  "eras": [
+    {
+      "id": "era-crossing",
+      "label": "Crossing & sea",
+      "short_label": "Crossing",
+      "dates": "Year 1 · spring–fall",
+      "t0": 0,
+      "t1": 100,
+      "kind": "era"
+    },
+    {
+      "id": "era-dilation",
+      "label": "Glas, Muspel & Sheerwall",
+      "short_label": "Glas & Muspel",
+      "dates": "Years 1–5 (+4y)",
+      "t0": 110,
+      "t1": 210,
+      "kind": "dilation"
+    },
+    {
+      "id": "era-embassy",
+      "label": "Embassy & Skai ascent",
+      "short_label": "Jotunland",
+      "dates": "Year 5 / +20y Skai",
+      "t0": 220,
+      "t1": 310,
+      "kind": "era"
+    },
+    {
+      "id": "era-utgard",
+      "label": "Three Knights & Utgard",
+      "short_label": "Utgard",
+      "dates": "Year 5–6 · winter",
+      "t0": 320,
+      "t1": 430,
+      "kind": "era"
+    },
+    {
+      "id": "era-greenflood",
+      "label": "Niflheim, Greenflood & letter",
+      "short_label": "Greenflood",
+      "dates": "Year 6 · spring–summer",
+      "t0": 440,
+      "t1": 550,
+      "kind": "dilation"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "skai",
+      "label": "Skai & Kleos",
+      "sublabel": "Fast time · 20y ≈ <2m",
+      "kind": "realm"
+    },
+    {
+      "id": "mythgarthr",
+      "label": "Mythgarthr",
+      "sublabel": "Middle World · Years 1–6",
+      "kind": "world"
+    },
+    {
+      "id": "lower",
+      "label": "Aelfrice, Muspel & Niflheim",
+      "sublabel": "Slow time · days ≈ 1–3+ yrs",
+      "kind": "realm"
+    },
+    {
+      "id": "frame",
+      "label": "Earth & letter frame",
+      "sublabel": "America & Aelfrice present",
+      "kind": "personal"
+    }
+  ],
+  "spans": [
+    {
+      "id": "span-lost-winter",
+      "label": "Lost winter",
+      "track": "lower",
+      "era": "era-crossing",
+      "t0": 30,
+      "t1": 52,
+      "kind": "dilation",
+      "books": [
+        "The Knight"
+      ],
+      "note": "Autumn departure from America through Aelfrice and Parka’s sea cave drops Able into Mythgarthr’s next spring, erasing a full winter.",
+      "locator": "The Knight · Ch. 1–3",
+      "refs": [
+        "wk-k01",
+        "wk-k02",
+        "wk-k03"
+      ]
+    },
+    {
+      "id": "span-glas-3yr",
+      "label": "3-yr Glas dilation",
+      "track": "lower",
+      "era": "era-dilation",
+      "t0": 114,
+      "t1": 146,
+      "kind": "dilation",
+      "books": [
+        "The Knight"
+      ],
+      "note": "Subjective days climbing Setr’s Tower of Glas and diving into Kulili’s abyss consume three full years aboard the Western Trader.",
+      "locator": "The Knight · Ch. 21–28",
+      "refs": [
+        "wk-k21",
+        "wk-k23",
+        "wk-k27",
+        "wk-k28"
+      ]
+    },
+    {
+      "id": "span-muspel-1yr",
+      "label": "1-yr Muspel",
+      "track": "lower",
+      "era": "era-dilation",
+      "t0": 152,
+      "t1": 174,
+      "kind": "dilation",
+      "books": [
+        "The Knight"
+      ],
+      "note": "Descending the Mountain of Fire crater into Muspel for Pouk takes one exact Mythgarthr year to the day.",
+      "locator": "The Knight · Ch. 29–31",
+      "refs": [
+        "wk-k29",
+        "wk-k30",
+        "wk-k31"
+      ]
+    },
+    {
+      "id": "span-skai-20yr",
+      "label": "20y Skai (<2m)",
+      "track": "skai",
+      "era": "era-embassy",
+      "t0": 280,
+      "t1": 308,
+      "kind": "dilation",
+      "books": [
+        "The Knight",
+        "The Wizard"
+      ],
+      "note": "Twenty years fighting Giants of Winter in Skai pass in fewer than two autumn months down in Mythgarthr.",
+      "locator": "The Knight · Ch. 69; The Wizard · Ch. 3, 27",
+      "refs": [
+        "wk-k69",
+        "wk-w03",
+        "wk-w27"
+      ]
+    },
+    {
+      "id": "span-pass-utgard",
+      "label": "Pass stand vs. Utgard siege",
+      "track": "mythgarthr",
+      "era": "era-utgard",
+      "t0": 344,
+      "t1": 394,
+      "kind": "war",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Able holds the snowy pass against Celidon’s Three Knights while Toug, Svon, and Idnn endure winter captivity in Utgard.",
+      "locator": "The Wizard · Ch. 6–23",
+      "refs": [
+        "wk-w06",
+        "wk-w11",
+        "wk-w13",
+        "wk-w23"
+      ]
+    },
+    {
+      "id": "span-niflheim-skip",
+      "label": "Niflheim skip",
+      "track": "lower",
+      "era": "era-greenflood",
+      "t0": 466,
+      "t1": 488,
+      "kind": "dilation",
+      "books": [
+        "The Wizard"
+      ],
+      "note": "Half a day chasing Lord Escan down through Aelfrice, Muspel, and Niflheim vaults spring straight into high summer.",
+      "locator": "The Wizard · Ch. 35–36",
+      "refs": [
+        "wk-w35",
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "span-aelfrice-letter",
+      "label": "Aelfrice letter",
+      "track": "frame",
+      "era": "era-greenflood",
+      "t0": 510,
+      "t1": 546,
+      "kind": "exile",
+      "books": [
+        "The Knight",
+        "The Wizard"
+      ],
+      "note": "Art composes both volumes and both glossaries for Ben from slow-time Aelfrice while awaiting Michael’s summons with Disiri.",
+      "locator": "The Knight · Glossary, Ch. 1; The Wizard · Glossary, Ch. 40",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k01",
+        "wk-w-gloss",
+        "wk-w40"
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "id": "able",
+      "entity_id": "able_art",
+      "label": "Sir Able (Art)",
+      "kind": "character"
+    },
+    {
+      "id": "disiri",
+      "entity_id": "disiri",
+      "label": "Queen Disiri",
+      "kind": "character"
+    },
+    {
+      "id": "old-toug",
+      "entity_id": "old_man_toug",
+      "label": "Old Man Toug",
+      "kind": "character"
+    },
+    {
+      "id": "toug",
+      "entity_id": "toug",
+      "label": "Sir Toug",
+      "kind": "character"
+    },
+    {
+      "id": "gylf",
+      "entity_id": "gylf",
+      "label": "Gylf (Skai hound)",
+      "kind": "character"
+    },
+    {
+      "id": "pouk",
+      "entity_id": "pouk",
+      "label": "Pouk Badeye",
+      "kind": "character"
+    },
+    {
+      "id": "setr",
+      "entity_id": "setr_garsecg",
+      "label": "Setr / Garsecg",
+      "kind": "character"
+    },
+    {
+      "id": "baki",
+      "entity_id": "baki",
+      "label": "Baki & Uri",
+      "kind": "character"
+    },
+    {
+      "id": "marder",
+      "entity_id": "marder",
+      "label": "Duke Marder",
+      "kind": "character"
+    },
+    {
+      "id": "idnn",
+      "entity_id": "idnn",
+      "label": "Queen Idnn",
+      "kind": "character"
+    },
+    {
+      "id": "svon",
+      "entity_id": "svon",
+      "label": "Prince Svon",
+      "kind": "character"
+    },
+    {
+      "id": "arnthor",
+      "entity_id": "arnthor",
+      "label": "King Arnthor",
+      "kind": "character"
+    },
+    {
+      "id": "morcaine",
+      "entity_id": "morcaine",
+      "label": "Princess Morcaine",
+      "kind": "character"
+    },
+    {
+      "id": "escan",
+      "entity_id": "escan",
+      "label": "Lord Escan",
+      "kind": "character"
+    },
+    {
+      "id": "valfather",
+      "entity_id": "valfather",
+      "label": "Valfather & Skai",
+      "kind": "character"
+    }
+  ],
+  "events": [
+    {
+      "id": "wk-k-glossary",
+      "name": "Vol. 1 glossary",
+      "reading_order": 1,
+      "story_order": 60,
+      "calendar_date": "Post-war frame",
+      "t": 6,
+      "era": "era-crossing",
+      "track": "frame",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "disiri"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Writing later from slow-time Aelfrice, Able prefixes Dunsany’s verses and 158 names defining Worlds 2 through 6 while leaving Elysion and Niflheim unnamed.",
+      "locator": "The Knight · Epigraph & Glossary",
+      "refs": [
+        "wk-k-epi",
+        "wk-k-gloss"
+      ]
+    },
+    {
+      "id": "wk-k-crossing",
+      "name": "Parka’s Cave",
+      "reading_order": 2,
+      "story_order": 1,
+      "calendar_date": "Earth fall",
+      "t": 22,
+      "era": "era-crossing",
+      "track": "frame",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": true,
+      "note": "Hoping to write to Ben, an American boy cuts spiny orange, follows a flying six-sided castle into Aelfrice, and receives bowstring, name, and seeds from Parka.",
+      "locator": "The Knight · Ch. 1",
+      "refs": [
+        "wk-k01"
+      ]
+    },
+    {
+      "id": "wk-k-bluestone",
+      "name": "Bluestone dragon knight",
+      "reading_order": 3,
+      "story_order": 2,
+      "calendar_date": "Yr 1 · spring",
+      "t": 24,
+      "era": "era-crossing",
+      "track": "mythgarthr",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Waking on Bluestone Island in Mythgarthr’s spring, boy-Able drinks rainwater before a silent dragon knight, reaches Irringsmouth, and joins Bold Berthold’s woodland hut.",
+      "locator": "The Knight · Ch. 2",
+      "refs": [
+        "wk-k02"
+      ]
+    },
+    {
+      "id": "wk-k-berthold",
+      "name": "Berthold & Griffinsford",
+      "reading_order": 4,
+      "story_order": 3,
+      "calendar_date": "Yr 1 · spring",
+      "t": 36,
+      "era": "era-crossing",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Bold Berthold mistakes boy-Able for his vanished brother; at ruined Griffinsford, Able finds his cut spiny-orange stump and notes his lost winter.",
+      "locator": "The Knight · Ch. 3",
+      "refs": [
+        "wk-k03"
+      ]
+    },
+    {
+      "id": "wk-k-ravd-glennidam",
+      "name": "Sir Ravd & Glennidam",
+      "reading_order": 5,
+      "story_order": 4,
+      "calendar_date": "Yr 1 · spring",
+      "t": 48,
+      "era": "era-crossing",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "svon"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Hired as guide by Sir Ravd of Redhall, boy-Able disarms squire Svon beside Wulfkil creek, studies knightly honor, and sees Seaxneat exposed as outlaw spy.",
+      "locator": "The Knight · Ch. 4–6",
+      "refs": [
+        "wk-k04",
+        "wk-k05",
+        "wk-k06"
+      ]
+    },
+    {
+      "id": "wk-k-disiri-manhood",
+      "name": "Disiri releases manhood",
+      "reading_order": 6,
+      "story_order": 5,
+      "calendar_date": "Yr 1 · summer",
+      "t": 42,
+      "era": "era-crossing",
+      "track": "lower",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "disiri",
+        "toug"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Wading the Griffin, Able spends a storm-lit night in Disiri’s cave; she undoes his holding back, leaving him full-grown as he hunts beside Toug and Ulfa.",
+      "locator": "The Knight · Ch. 7–8",
+      "refs": [
+        "wk-k07",
+        "wk-k08"
+      ]
+    },
+    {
+      "id": "wk-k-accolade",
+      "name": "Aelfrice accolade",
+      "reading_order": 7,
+      "story_order": 6,
+      "calendar_date": "Yr 1 · late sum.",
+      "t": 68,
+      "era": "era-crossing",
+      "track": "lower",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "disiri",
+        "toug"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Entering Aelfrice with young Toug, Able kneels as Moss-Aelf Queen Disiri dubs him Sir Able and claims Toug while Mythgarthr days slip past above.",
+      "locator": "The Knight · Ch. 9",
+      "refs": [
+        "wk-k09"
+      ]
+    },
+    {
+      "id": "wk-k-disira-frost",
+      "name": "Disira slain & frost",
+      "reading_order": 8,
+      "story_order": 7,
+      "calendar_date": "Yr 1 · fall",
+      "t": 62,
+      "era": "era-crossing",
+      "track": "mythgarthr",
+      "kind": "death",
+      "certainty": "canonical",
+      "actors": [
+        "able"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Returning to autumn woods, Able finds mortal Disira murdered by pigeon-toed Seaxneat, sights the frost giant Bymir, and discovers Bold Berthold has disappeared.",
+      "locator": "The Knight · Ch. 10",
+      "refs": [
+        "wk-k10"
+      ]
+    },
+    {
+      "id": "wk-k-gylf-trade",
+      "name": "Bodachan trade Gylf",
+      "reading_order": 9,
+      "story_order": 8,
+      "calendar_date": "Yr 1 · fall",
+      "t": 70,
+      "era": "era-crossing",
+      "track": "skai",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "gylf",
+        "old-toug"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Able trades infant Ossar to wandering Bodachan for storm-found Gylf, a Skai hound of Valfather, then warns Old Man Toug of Aelfrice’s twenty-year hazard.",
+      "locator": "The Knight · Ch. 11–12",
+      "refs": [
+        "wk-k11",
+        "wk-k12"
+      ]
+    },
+    {
+      "id": "wk-k-caesura-cave",
+      "name": "Caesura & cave",
+      "reading_order": 10,
+      "story_order": 9,
+      "calendar_date": "Yr 1 · fall",
+      "t": 88,
+      "era": "era-crossing",
+      "track": "frame",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "old-toug"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Pausing his letter to preview Garvaon, Garsecg, and the River Battle, Able aids Old Man Toug and Ulfa at the outlaw cave and recalls erased Aelfrice childhood.",
+      "locator": "The Knight · Ch. 13–14",
+      "refs": [
+        "wk-k13",
+        "wk-k14"
+      ]
+    },
+    {
+      "id": "wk-k-pouk-trader",
+      "name": "Pouk & Western Trader",
+      "reading_order": 11,
+      "story_order": 10,
+      "calendar_date": "Yr 1 · fall",
+      "t": 76,
+      "era": "era-crossing",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "pouk",
+        "gylf"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "At Irringsmouth, Able hires one-eyed sailor Pouk, buys Mori’s Lothuring mace, and takes passage south aboard the merchantman Western Trader with Gylf stowed aboard.",
+      "locator": "The Knight · Ch. 15–18",
+      "refs": [
+        "wk-k15",
+        "wk-k16",
+        "wk-k17",
+        "wk-k18"
+      ]
+    },
+    {
+      "id": "wk-k-pirate-mace",
+      "name": "Osterling raid & mace",
+      "reading_order": 12,
+      "story_order": 11,
+      "calendar_date": "Yr 1 · late fall",
+      "t": 89,
+      "era": "era-crossing",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "pouk"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Stabbed repelling Osterling raiders, fevered Able wakes in the cable tier, shatters the treacherous captain’s blade with Sword Breaker, and makes Kerl master.",
+      "locator": "The Knight · Ch. 19–20",
+      "refs": [
+        "wk-k19",
+        "wk-k20"
+      ]
+    },
+    {
+      "id": "wk-k-leap-aelfrice",
+      "name": "Sea leap to Aelfrice",
+      "reading_order": 13,
+      "story_order": 12,
+      "calendar_date": "Yr 1 · late fall",
+      "t": 95,
+      "era": "era-crossing",
+      "track": "lower",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "setr"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": true,
+      "note": "Sending the watch below beneath a crescent moon, wounded Able sights the aerial Moonrider and leaps overboard with Sea Aelf straight into Aelfrice’s chill ocean.",
+      "locator": "The Knight · Ch. 21",
+      "refs": [
+        "wk-k21"
+      ]
+    },
+    {
+      "id": "wk-k-glas-stair",
+      "name": "Glas stair",
+      "reading_order": 14,
+      "story_order": 13,
+      "calendar_date": "Glas days",
+      "t": 114,
+      "era": "era-dilation",
+      "track": "lower",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "setr",
+        "baki"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Healed by Garsecg, Able climbs the fire-opal stair, binds Khimairae Uri and Baki, and finds human bones beside an unread Celidon scroll on Glas’s roof.",
+      "locator": "The Knight · Ch. 22–24",
+      "refs": [
+        "wk-k22",
+        "wk-k23",
+        "wk-k24"
+      ]
+    },
+    {
+      "id": "wk-k-setr-sun",
+      "name": "Setr unmasked in sun",
+      "reading_order": 15,
+      "story_order": 14,
+      "calendar_date": "Glas summit",
+      "t": 128,
+      "era": "era-dilation",
+      "track": "lower",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "setr",
+        "baki"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Dappled summit sunlight strips Garsecg’s translucent Aelf disguise to reveal the dragon Setr while Baki explains Mythgarthr’s faster flow of passing years.",
+      "locator": "The Knight · Ch. 25–26",
+      "refs": [
+        "wk-k25",
+        "wk-k26"
+      ]
+    },
+    {
+      "id": "wk-k-kulili-abyss",
+      "name": "Kulili’s abyss",
+      "reading_order": 16,
+      "story_order": 15,
+      "calendar_date": "Abyss",
+      "t": 142,
+      "era": "era-dilation",
+      "track": "lower",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Diving through Glas’s valley water-gate into pitch-black cold, Able meets root-mother Kulili, learns how she shaped the Aelf after humans, and strikes a truce.",
+      "locator": "The Knight · Ch. 27",
+      "refs": [
+        "wk-k27"
+      ]
+    },
+    {
+      "id": "wk-k-three-years",
+      "name": "Three years gone",
+      "reading_order": 17,
+      "story_order": 16,
+      "calendar_date": "Yr 4 (+3y)",
+      "t": 146,
+      "era": "era-dilation",
+      "track": "mythgarthr",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "pouk"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": true,
+      "note": "Surfacing into Mythgarthr waves beside the Western Trader, Able learns from bearded Pouk and Captain Kerl that three full years have vanished.",
+      "locator": "The Knight · Ch. 28",
+      "refs": [
+        "wk-k28"
+      ]
+    },
+    {
+      "id": "wk-k-muspel",
+      "name": "Muspel crater",
+      "reading_order": 18,
+      "story_order": 17,
+      "calendar_date": "Muspel days",
+      "t": 154,
+      "era": "era-dilation",
+      "track": "lower",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "pouk",
+        "setr"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Chained to Lord Thunrolf from the Round Tower, Able descends the Mountain of Fire crater into Muspel to rescue Pouk from dragon-form Setr.",
+      "locator": "The Knight · Ch. 29–30",
+      "refs": [
+        "wk-k29",
+        "wk-k30"
+      ]
+    },
+    {
+      "id": "wk-k-one-year",
+      "name": "One year to the day",
+      "reading_order": 19,
+      "story_order": 18,
+      "calendar_date": "Yr 5 (+1y)",
+      "t": 168,
+      "era": "era-dilation",
+      "track": "mythgarthr",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "pouk"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": true,
+      "note": "Climbing out of Muspel’s bent rim with Pouk, Able hears Aud confirm one exact year elapsed, then sails north past Kingsdoom to Forcetti.",
+      "locator": "The Knight · Ch. 31",
+      "refs": [
+        "wk-k31"
+      ]
+    },
+    {
+      "id": "wk-k-sheerwall-blood",
+      "name": "Baki’s blood",
+      "reading_order": 20,
+      "story_order": 19,
+      "calendar_date": "Yr 5 · late win.",
+      "t": 198,
+      "era": "era-dilation",
+      "track": "lower",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "baki"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Broken in Sheerwall’s lists and shut in the Marshal’s Tower, Able drinks Fire-Aelf Baki’s blood at midnight and heals completely before morning.",
+      "locator": "The Knight · Ch. 32–33",
+      "refs": [
+        "wk-k32",
+        "wk-k33"
+      ]
+    },
+    {
+      "id": "wk-k-marder-fealty",
+      "name": "Marder fealty & voice",
+      "reading_order": 21,
+      "story_order": 20,
+      "calendar_date": "Yr 5 · spring",
+      "t": 180,
+      "era": "era-dilation",
+      "track": "frame",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "marder"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Swearing fealty to Duke Marder confirms four years since Ravd’s death; Able’s letter abruptly drops boyhood slang for formal knightly diction.",
+      "locator": "The Knight · Ch. 34–35",
+      "refs": [
+        "wk-k34",
+        "wk-k35"
+      ]
+    },
+    {
+      "id": "wk-k-nytir-green",
+      "name": "Green arms & Sir Nytir",
+      "reading_order": 22,
+      "story_order": 21,
+      "calendar_date": "Yr 5 · spring",
+      "t": 182,
+      "era": "era-dilation",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "gylf"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Able defeats Sir Nytir at the Dollop and Scallop, adopts plain green heraldry, and reunites at Nukara’s farm with Gylf wearing broken links.",
+      "locator": "The Knight · Ch. 36–39",
+      "refs": [
+        "wk-k36",
+        "wk-k37",
+        "wk-k38",
+        "wk-k39"
+      ]
+    },
+    {
+      "id": "wk-k-org-uns",
+      "name": "Org won & Caspar fall",
+      "reading_order": 23,
+      "story_order": 22,
+      "calendar_date": "Yr 5 · late spr.",
+      "t": 190,
+      "era": "era-dilation",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "marder"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Crippled farmboy Uns gifts cellar ogre Org to Able; back at Sheerwall, Able defeats Hob and shames envious Master Caspar in the Great Hall.",
+      "locator": "The Knight · Ch. 40–42",
+      "refs": [
+        "wk-k40",
+        "wk-k41",
+        "wk-k42"
+      ]
+    },
+    {
+      "id": "wk-k-war-way",
+      "name": "War Way & Svon split",
+      "reading_order": 24,
+      "story_order": 23,
+      "calendar_date": "Yr 5 · June",
+      "t": 197,
+      "era": "era-dilation",
+      "track": "mythgarthr",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "svon",
+        "marder"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Sent north by Marder to hold the mountain pass until harbor ice forms, Able confesses lying about his estate and parts quietly from squire Svon.",
+      "locator": "The Knight · Ch. 43",
+      "refs": [
+        "wk-k43"
+      ]
+    },
+    {
+      "id": "wk-k-michael-pool",
+      "name": "Michael kneels Valfather",
+      "reading_order": 25,
+      "story_order": 24,
+      "calendar_date": "Yr 5 · midsum.",
+      "t": 200,
+      "era": "era-dilation",
+      "track": "skai",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "valfather",
+        "gylf"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "At Gylf’s forest pool, Kleos knight Sir Michael forces Skai’s Valfather to kneel, hints at Able’s Bluestone self-summoning, and sinks into Aelfrice.",
+      "locator": "The Knight · Ch. 44",
+      "refs": [
+        "wk-k44"
+      ]
+    },
+    {
+      "id": "wk-k-mani",
+      "name": "Dead witch & cat Mani",
+      "reading_order": 26,
+      "story_order": 25,
+      "calendar_date": "Yr 5 · midsum.",
+      "t": 206,
+      "era": "era-dilation",
+      "track": "mythgarthr",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "actors": [
+        "able"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "After sacrificing a bull elk to Kleos and fleeing the Wild Hunt, Able escapes dead witch Huld’s cottage and wins talking tomcat Mani’s friendship.",
+      "locator": "The Knight · Ch. 45–46",
+      "refs": [
+        "wk-k45",
+        "wk-k46"
+      ]
+    },
+    {
+      "id": "wk-k-beel-mice",
+      "name": "Lord Beel & the Mice",
+      "reading_order": 27,
+      "story_order": 26,
+      "calendar_date": "Yr 5 · late sum.",
+      "t": 226,
+      "era": "era-embassy",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "idnn"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Able joins Baron Beel’s royal embassy with Lady Idnn and Sir Garvaon, fighting half-giant Mice on a moonlit ledge in the northern mountains.",
+      "locator": "The Knight · Ch. 47–50",
+      "refs": [
+        "wk-k47",
+        "wk-k48",
+        "wk-k49",
+        "wk-k50"
+      ]
+    },
+    {
+      "id": "wk-k-archery-cliff",
+      "name": "Parka’s bowstring shot",
+      "reading_order": 28,
+      "story_order": 27,
+      "calendar_date": "Yr 5 · late sum.",
+      "t": 236,
+      "era": "era-embassy",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "idnn"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Strung with Parka’s whispering fate-thread bowstring, Able’s spiny-orange bow splits a stone target and brings a rockface crashing down to awe the embassy.",
+      "locator": "The Knight · Ch. 51–52",
+      "refs": [
+        "wk-k51",
+        "wk-k52"
+      ]
+    },
+    {
+      "id": "wk-k-idnn-boon",
+      "name": "Idnn & Garvaon’s boon",
+      "reading_order": 29,
+      "story_order": 28,
+      "calendar_date": "Yr 5 · late sum.",
+      "t": 244,
+      "era": "era-embassy",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "idnn"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Idnn reveals she goes as bride-tribute to giant King Gilling; Sir Garvaon claims a sworn boon barring Able from courting her across the high pass.",
+      "locator": "The Knight · Ch. 53–58",
+      "refs": [
+        "wk-k53",
+        "wk-k54",
+        "wk-k55",
+        "wk-k56",
+        "wk-k57",
+        "wk-k58"
+      ]
+    },
+    {
+      "id": "wk-k-pass-raid",
+      "name": "Pass raid & scrying",
+      "reading_order": 30,
+      "story_order": 29,
+      "calendar_date": "Yr 5 · late sum.",
+      "t": 252,
+      "era": "era-embassy",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "idnn"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Uns rejoins near Pouk’s pass ashes; Angrborn raiders strike Beel’s valley camp during a silver-bowl scrying night, laming Laemphalt and scattering pack mules.",
+      "locator": "The Knight · Ch. 59–61",
+      "refs": [
+        "wk-k59",
+        "wk-k60",
+        "wk-k61"
+      ]
+    },
+    {
+      "id": "wk-k-jotunland-chase",
+      "name": "Giant Gylf in Jotunland",
+      "reading_order": 31,
+      "story_order": 30,
+      "calendar_date": "Yr 5 · late sum.",
+      "t": 258,
+      "era": "era-embassy",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "gylf"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Riding ahead through a night storm, Able mounts colossal black-hound Gylf to stampede Angrborn camp mules across the dark plain of Jotunland.",
+      "locator": "The Knight · Ch. 62–63",
+      "refs": [
+        "wk-k62",
+        "wk-k63"
+      ]
+    },
+    {
+      "id": "wk-k-gerda-berthold",
+      "name": "Blind Berthold & Gerda",
+      "reading_order": 32,
+      "story_order": 31,
+      "calendar_date": "Yr 5 · early fall",
+      "t": 270,
+      "era": "era-embassy",
+      "track": "mythgarthr",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "At frost giant Bymir’s farm, Able finds blinded Bold Berthold and enslaved Gerda, stirring doubt over Garsecg’s blue-glass form and Berthold’s lost brother.",
+      "locator": "The Knight · Ch. 64–66",
+      "refs": [
+        "wk-k64",
+        "wk-k65",
+        "wk-k66"
+      ]
+    },
+    {
+      "id": "wk-k-eterne-grotto",
+      "name": "Toug & Eterne in Grotto",
+      "reading_order": 33,
+      "story_order": 32,
+      "calendar_date": "Aelfrice / gorge",
+      "t": 276,
+      "era": "era-embassy",
+      "track": "lower",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "toug"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Slaying Bymir, Able steps into Aelfrice to find mute, unaged Toug, then dives the Grotto of the Griffin well to haul out gold mail and Eterne.",
+      "locator": "The Knight · Ch. 67–68",
+      "refs": [
+        "wk-k67",
+        "wk-k68"
+      ]
+    },
+    {
+      "id": "wk-k-grengarm-skai",
+      "name": "Grengarm slain & Skai",
+      "reading_order": 34,
+      "story_order": 33,
+      "calendar_date": "Yr 5 · fall",
+      "t": 282,
+      "era": "era-embassy",
+      "track": "skai",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "toug",
+        "morcaine",
+        "valfather"
+      ],
+      "books": [
+        "The Knight"
+      ],
+      "major": false,
+      "note": "Freeing Princess Morcaine from Grengarm’s altar and gifting Sword Breaker to Toug, Able slays the dragon aloft and rolls inverted into Valfather’s castle.",
+      "locator": "The Knight · Ch. 69",
+      "refs": [
+        "wk-k69"
+      ]
+    },
+    {
+      "id": "wk-w-20yr-skai",
+      "name": "Twenty years in Skai",
+      "reading_order": 38,
+      "story_order": 34,
+      "calendar_date": "+20y Skai / <2m",
+      "t": 303,
+      "era": "era-embassy",
+      "track": "skai",
+      "kind": "paradox",
+      "certainty": "inferred",
+      "actors": [
+        "able",
+        "valfather"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": true,
+      "note": "Off-stage between volumes, Drakoritter fights twenty Skai years for Valfather and Folkvangr, drinks at Mimir to summon boy-Able, wins Cloud, and swears restraint.",
+      "locator": "The Wizard · Ch. 3, 5, 18, 24",
+      "refs": [
+        "wk-w03",
+        "wk-w05",
+        "wk-w18",
+        "wk-w24"
+      ]
+    },
+    {
+      "id": "wk-w-glossary",
+      "name": "Vol. 2 glossary",
+      "reading_order": 35,
+      "story_order": 61,
+      "calendar_date": "Post-war frame",
+      "t": 325,
+      "era": "era-utgard",
+      "track": "frame",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "disiri"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "In Volume 2’s retrospective preface, Able names Elysion and Niflheim, glosses Nerthis before meeting her in story order, and admits Disiri’s changeling swap.",
+      "locator": "The Wizard · Epigraph & Glossary",
+      "refs": [
+        "wk-w-epi",
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "wk-w-toug-svon",
+      "name": "Toug’s 3rd-person debut",
+      "reading_order": 36,
+      "story_order": 35,
+      "calendar_date": "Yr 5 · late fall",
+      "t": 342,
+      "era": "era-utgard",
+      "track": "frame",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "toug",
+        "svon",
+        "idnn"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Opening in reconstructed third person for Ben, Able recounts young Toug claiming knighthood before Idnn and bloodying Svon’s nose with Sword Breaker.",
+      "locator": "The Wizard · Ch. 1–2",
+      "refs": [
+        "wk-w01",
+        "wk-w02"
+      ]
+    },
+    {
+      "id": "wk-w-able-returns",
+      "name": "Drakoritter drops home",
+      "reading_order": 37,
+      "story_order": 36,
+      "calendar_date": "Yr 5 · late fall",
+      "t": 344,
+      "era": "era-utgard",
+      "track": "skai",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "toug",
+        "idnn"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Less than two Mythgarthr months after Grengarm’s fall, Able descends from Skai in green-and-gold armor on Cloud while Mani whispers he is dead.",
+      "locator": "The Wizard · Ch. 3",
+      "refs": [
+        "wk-w03"
+      ]
+    },
+    {
+      "id": "wk-w-toug-miracle",
+      "name": "Toug heals Fire-Aelf Baki",
+      "reading_order": 39,
+      "story_order": 37,
+      "calendar_date": "Yr 5 · late fall",
+      "t": 349,
+      "era": "era-utgard",
+      "track": "lower",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "toug",
+        "baki"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Inside Bymir’s dark barn, Able guides Toug to cup his own human blood for wounded Baki, reversing the Fire-Aelf covenant forged at Sheerwall.",
+      "locator": "The Wizard · Ch. 4",
+      "refs": [
+        "wk-w04"
+      ]
+    },
+    {
+      "id": "wk-w-utgard-split",
+      "name": "Dream & Utgard split",
+      "reading_order": 40,
+      "story_order": 38,
+      "calendar_date": "Yr 5 · first snow",
+      "t": 332,
+      "era": "era-utgard",
+      "track": "mythgarthr",
+      "kind": "divergence",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "toug",
+        "svon",
+        "idnn"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "After entering Dream and dubbing Sir Svon with Eterne, Able rides south to guard the pass while Beel, Idnn, Svon, and Toug enter Utgard.",
+      "locator": "The Wizard · Ch. 5–6",
+      "refs": [
+        "wk-w05",
+        "wk-w06"
+      ]
+    },
+    {
+      "id": "wk-w-leort-woddet",
+      "name": "Leort & Woddet",
+      "reading_order": 41,
+      "story_order": 39,
+      "calendar_date": "Yr 5 · early win.",
+      "t": 338,
+      "era": "era-utgard",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Aided by half-giant Mice Hela and Heimir, Able jousts Sir Leort and golden-sun Sir Woddet in the snowy pass, sacrificing his steed to heal Woddet.",
+      "locator": "The Wizard · Ch. 7, 9, 11",
+      "refs": [
+        "wk-w07",
+        "wk-w09",
+        "wk-w11"
+      ]
+    },
+    {
+      "id": "wk-w-utgard-combat",
+      "name": "Utgard keep melee",
+      "reading_order": 42,
+      "story_order": 40,
+      "calendar_date": "Yr 5 · early win.",
+      "t": 352,
+      "era": "era-utgard",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "toug",
+        "svon",
+        "baki",
+        "idnn"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Inside Utgard, Baki weaves a Skai oath with Toug and Ulfa; King Gilling slays Crol, falls stabbed in a dark melee, and Baki doses Svon’s wine.",
+      "locator": "The Wizard · Ch. 8, 10, 12",
+      "refs": [
+        "wk-w08",
+        "wk-w10",
+        "wk-w12"
+      ]
+    },
+    {
+      "id": "wk-w-marder-pass",
+      "name": "Marder frees oath",
+      "reading_order": 43,
+      "story_order": 41,
+      "calendar_date": "Yr 5 · midwinter",
+      "t": 362,
+      "era": "era-utgard",
+      "track": "mythgarthr",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "marder",
+        "idnn"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Duke Marder rides disguised as the Third Knight to test Able, then releases his pass-oath so Able can ride north after Idnn flees Utgard.",
+      "locator": "The Wizard · Ch. 13–14",
+      "refs": [
+        "wk-w13",
+        "wk-w14"
+      ]
+    },
+    {
+      "id": "wk-w-jotunhome-logi",
+      "name": "Jotunhome & Logi slain",
+      "reading_order": 44,
+      "story_order": 42,
+      "calendar_date": "Yr 5 · midwinter",
+      "t": 376,
+      "era": "era-utgard",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "toug",
+        "idnn",
+        "marder"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Idnn reveals sovereignty over hidden Jotunhome while Toug rescues slave girl Etela and kills giant smith Logi; Able’s slip betrays sole authorship.",
+      "locator": "The Wizard · Ch. 15–17",
+      "refs": [
+        "wk-w15",
+        "wk-w16",
+        "wk-w17"
+      ]
+    },
+    {
+      "id": "wk-w-glennidam-flight",
+      "name": "Cloud’s night sky-flight",
+      "reading_order": 45,
+      "story_order": 43,
+      "calendar_date": "Yr 5 · winter/fall",
+      "t": 388,
+      "era": "era-utgard",
+      "track": "skai",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "disiri"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Cloud bears Able and Ulfa high over winter Jotunland into stormy autumn Glennidam, where Disiri greets Able briefly before he returns to Utgard’s forge.",
+      "locator": "The Wizard · Ch. 18",
+      "refs": [
+        "wk-w18"
+      ]
+    },
+    {
+      "id": "wk-w-tougs-boon",
+      "name": "Toug’s slave boon",
+      "reading_order": 46,
+      "story_order": 44,
+      "calendar_date": "Yr 5 · midwinter",
+      "t": 386,
+      "era": "era-utgard",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "toug"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Toug bargains with minister Thiazi for alternating custody of Utgard’s slaves, freeing blind smith Vil and mad Lady Lynnet alongside Etela.",
+      "locator": "The Wizard · Ch. 19",
+      "refs": [
+        "wk-w19"
+      ]
+    },
+    {
+      "id": "wk-w-gilling-dies",
+      "name": "Gilling dies",
+      "reading_order": 47,
+      "story_order": 45,
+      "calendar_date": "Yr 5 · midwinter",
+      "t": 394,
+      "era": "era-utgard",
+      "track": "mythgarthr",
+      "kind": "death",
+      "certainty": "inferred",
+      "actors": [
+        "able",
+        "toug",
+        "svon"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "King Gilling dies at noon from double knife wounds after Laemphalt falls in market fighting; Thiazi offers Able the Room of Lost Love in bargain.",
+      "locator": "The Wizard · Ch. 20–21",
+      "refs": [
+        "wk-w20",
+        "wk-w21"
+      ]
+    },
+    {
+      "id": "wk-w-lost-love",
+      "name": "Lost Love & Mag’s scroll",
+      "reading_order": 48,
+      "story_order": 46,
+      "calendar_date": "Timeless Glas",
+      "t": 404,
+      "era": "era-utgard",
+      "track": "lower",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "disiri"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": true,
+      "note": "Through Thiazi’s Room of Lost Love, Able visits Goldenlawn, Parka’s shore, and Glas, reading Mag’s poison scroll and recovering his erased childhood.",
+      "locator": "The Wizard · Ch. 22",
+      "refs": [
+        "wk-w22"
+      ]
+    },
+    {
+      "id": "wk-w-battle-utgard",
+      "name": "Utgard & fog",
+      "reading_order": 49,
+      "story_order": 47,
+      "calendar_date": "Yr 6 · winter",
+      "t": 412,
+      "era": "era-utgard",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "marder",
+        "idnn",
+        "svon",
+        "toug"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Duke Marder’s column breaks King Schildstarr outside Utgard; an artificial winter thaw yields to blinding freezing fog that splits Able from his army.",
+      "locator": "The Wizard · Ch. 23–25",
+      "refs": [
+        "wk-w23",
+        "wk-w24",
+        "wk-w25"
+      ]
+    },
+    {
+      "id": "wk-w-sea-dragons",
+      "name": "Setr slain at Glas",
+      "reading_order": 50,
+      "story_order": 48,
+      "calendar_date": "Aelfrice shore",
+      "t": 418,
+      "era": "era-utgard",
+      "track": "lower",
+      "kind": "death",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "toug",
+        "svon",
+        "setr"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "In Aelfrice, Eterne’s phantom longships rescue Toug’s captives from Glas; Vil and Etela strangle dragon Setr with Parka’s bowstring as Alvit lifts dying Garvaon.",
+      "locator": "The Wizard · Ch. 26",
+      "refs": [
+        "wk-w26"
+      ]
+    },
+    {
+      "id": "wk-w-redhall-helm",
+      "name": "Redhall & helm",
+      "reading_order": 51,
+      "story_order": 49,
+      "calendar_date": "Yr 6 · winter",
+      "t": 425,
+      "era": "era-utgard",
+      "track": "mythgarthr",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "disiri",
+        "morcaine"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Claiming Redhall south of Goldenlawn, Able receives Setr’s true-sight helm from Borda, parts from Disiri, and faces necromancer Princess Morcaine.",
+      "locator": "The Wizard · Ch. 27–28",
+      "refs": [
+        "wk-w27",
+        "wk-w28"
+      ]
+    },
+    {
+      "id": "wk-w-escan-morcaine",
+      "name": "Escan & lists",
+      "reading_order": 52,
+      "story_order": 50,
+      "calendar_date": "Yr 6 · Yeartide",
+      "t": 444,
+      "era": "era-greenflood",
+      "track": "mythgarthr",
+      "kind": "milestone",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "escan",
+        "morcaine",
+        "baki",
+        "gylf"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "At Kingsdoom’s Yeartide lists, Able parleys with Earl Marshal Escan; Setr’s old helm reveals Uri as flame-offal, Org as swarming vermin, and Gylf as golden hound.",
+      "locator": "The Wizard · Ch. 29–31",
+      "refs": [
+        "wk-w29",
+        "wk-w30",
+        "wk-w31"
+      ]
+    },
+    {
+      "id": "wk-w-trial-arms",
+      "name": "Trial vs. undead Loth",
+      "reading_order": 53,
+      "story_order": 51,
+      "calendar_date": "Yr 6 · winter",
+      "t": 456,
+      "era": "era-greenflood",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "arnthor",
+        "morcaine",
+        "disiri"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Wearing Queen Gaynor’s favor, Able beats Morcaine’s dead champion Sir Loth, delivers Disiri’s message to dragon-eyed King Arnthor, and is jailed under Thortower.",
+      "locator": "The Wizard · Ch. 32–33",
+      "refs": [
+        "wk-w32",
+        "wk-w33"
+      ]
+    },
+    {
+      "id": "wk-w-dungeon-sword",
+      "name": "Uri’s Ice-Aelf blade",
+      "reading_order": 54,
+      "story_order": 52,
+      "calendar_date": "Thortower cell",
+      "t": 452,
+      "era": "era-greenflood",
+      "track": "lower",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "baki"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Fire-Aelf Uri steals a blood-thirsting sword from a seven-chained Ice-Aelf chest in Aelfrice and smuggles it into Able’s Thortower dungeon.",
+      "locator": "The Wizard · Ch. 34",
+      "refs": [
+        "wk-w34"
+      ]
+    },
+    {
+      "id": "wk-w-down-niflheim",
+      "name": "World 7 Niflheim",
+      "reading_order": 55,
+      "story_order": 53,
+      "calendar_date": "Yr 6 · spring",
+      "t": 484,
+      "era": "era-greenflood",
+      "track": "lower",
+      "kind": "jump",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "escan",
+        "arnthor"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": true,
+      "note": "Freed by Arnthor, Able drives Escan down Thortower’s twelfth stair through Aelfrice and Muspel into Niflheim, routing the Most Low God while Escan splits in two.",
+      "locator": "The Wizard · Ch. 35",
+      "refs": [
+        "wk-w35"
+      ]
+    },
+    {
+      "id": "wk-w-redhall-gate",
+      "name": "Redhall siege",
+      "reading_order": 56,
+      "story_order": 54,
+      "calendar_date": "Yr 6 · summer",
+      "t": 486,
+      "era": "era-greenflood",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "idnn",
+        "svon",
+        "toug",
+        "escan"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Emerging into high summer, Able breaks Valfather’s weather oath to save Queen Idnn, Prince Svon, and Sir Toug at Redhall as Escan names Payn heir.",
+      "locator": "The Wizard · Ch. 36",
+      "refs": [
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "wk-w-five-fates",
+      "name": "Six Fates & Lothur",
+      "reading_order": 57,
+      "story_order": 55,
+      "calendar_date": "Yr 6 · summer",
+      "t": 504,
+      "era": "era-greenflood",
+      "track": "skai",
+      "kind": "revelation",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "arnthor",
+        "marder",
+        "morcaine",
+        "valfather"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Marching south to Arnthor at Burning Mountain, Able hears Marder’s Six Fates prophecy and receives three wishes from Skai Overcyn Lothur behind Morcaine’s curtain.",
+      "locator": "The Wizard · Ch. 37",
+      "refs": [
+        "wk-w37"
+      ]
+    },
+    {
+      "id": "wk-w-dragon-soldiers",
+      "name": "Smiler & dragon soldiers",
+      "reading_order": 58,
+      "story_order": 56,
+      "calendar_date": "Yr 6 · summer",
+      "t": 504,
+      "era": "era-greenflood",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "arnthor"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Able captures Osterling dragon prince He-who-smiles on the coastal road, learns Lynnet still bears Mag’s presence, and dreams of a racing Earth ambulance.",
+      "locator": "The Wizard · Ch. 38",
+      "refs": [
+        "wk-w38"
+      ]
+    },
+    {
+      "id": "wk-w-sword-swap",
+      "name": "Sword swap",
+      "reading_order": 59,
+      "story_order": 57,
+      "calendar_date": "Yr 6 · summer",
+      "t": 520,
+      "era": "era-greenflood",
+      "track": "mythgarthr",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "arnthor",
+        "gylf",
+        "valfather"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "After elephants wound Gylf and Valfather rides past by night, Arnthor restores Eterne to Able in exchange for Uri’s thirsting Sixth Fate sword.",
+      "locator": "The Wizard · Ch. 39",
+      "refs": [
+        "wk-w39"
+      ]
+    },
+    {
+      "id": "wk-w-river-battle",
+      "name": "River Battle",
+      "reading_order": 60,
+      "story_order": 58,
+      "calendar_date": "Yr 6 · high sum.",
+      "t": 540,
+      "era": "era-greenflood",
+      "track": "mythgarthr",
+      "kind": "battle",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "arnthor",
+        "marder",
+        "toug",
+        "disiri",
+        "valfather"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": true,
+      "note": "Arnthor kills the Black Caan and dies; Able summons two thousand Aelf, sees Ben and bright-shadow Valfather under Setr’s helm, and embodies Disiri with blood.",
+      "locator": "The Wizard · Ch. 40",
+      "refs": [
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "wk-letter",
+      "name": "The Letter to Ben",
+      "reading_order": 61,
+      "story_order": 59,
+      "calendar_date": "Frame of the story",
+      "t": 544,
+      "era": "era-greenflood",
+      "track": "frame",
+      "kind": "convergence",
+      "certainty": "canonical",
+      "actors": [
+        "able",
+        "disiri"
+      ],
+      "books": [
+        "The Wizard"
+      ],
+      "major": false,
+      "note": "Dropping Setr’s helm into Greenflood, Art enters Aelfrice with embodied Disiri and puppy Farvan, awaiting Michael to carry this signed letter home to Ben.",
+      "locator": "The Wizard · Ch. 40 (framing letter; The Knight, Ch. 1)",
+      "refs": [
+        "wk-w40",
+        "wk-k01"
+      ]
+    }
+  ],
+  "frame_interruptions": [
+    {
+      "id": "fi-k-epi",
+      "unit": "K:unit01",
+      "locator": "The Knight · Epigraph",
+      "writing_venue": "Paratextual preface",
+      "summary": "Lord Dunsany’s verse frames the letter around visionary misreading and immediate self-correction at twilight.",
+      "interrupts_event_id": "wk-k-glossary",
+      "refs": [
+        "wk-k-epi"
+      ]
+    },
+    {
+      "id": "fi-k-gloss",
+      "unit": "K:glossary",
+      "locator": "The Knight · Glossary",
+      "writing_venue": "Slow-time Aelfrice",
+      "summary": "Able compiles 158 Significant Names after drafting Volume 1, naming Worlds 2 through 6 while leaving Elysion and Niflheim unnamed.",
+      "interrupts_event_id": "wk-k-glossary",
+      "refs": [
+        "wk-k-gloss"
+      ]
+    },
+    {
+      "id": "fi-k-ch01",
+      "unit": "K:ch01",
+      "locator": "The Knight · Ch. 1",
+      "writing_venue": "Unnamed present vantage (Aelfrice)",
+      "summary": "Art addresses Ben directly, explaining he writes because he glimpsed Ben beside a battlefield campfire and expects a courier.",
+      "interrupts_event_id": "wk-k-crossing",
+      "refs": [
+        "wk-k01"
+      ]
+    },
+    {
+      "id": "fi-k-ch03",
+      "unit": "K:ch03",
+      "locator": "The Knight · Ch. 3",
+      "writing_venue": "Slow-time Aelfrice",
+      "summary": "Able openly reveals that he writes from slow-time Aelfrice, where spiny orange is native and Disiri is frequently away.",
+      "interrupts_event_id": "wk-k-berthold",
+      "refs": [
+        "wk-k03"
+      ]
+    },
+    {
+      "id": "fi-k-ch13",
+      "unit": "K:ch13",
+      "locator": "The Knight · Ch. 13",
+      "writing_venue": "Slow-time Aelfrice",
+      "summary": "Pausing linear chronology in Caesura, Able previews Garvaon, Garsecg, Jotunland, and the River Battle before raiding Jer’s cave.",
+      "interrupts_event_id": "wk-k-caesura-cave",
+      "refs": [
+        "wk-k13"
+      ]
+    },
+    {
+      "id": "fi-k-ch19",
+      "unit": "K:ch19",
+      "locator": "The Knight · Ch. 19",
+      "writing_venue": "Slow-time Aelfrice",
+      "summary": "Able deliberately elides the bloodiest minutes of the Osterling pirate boarding before resuming in the dark cable tier.",
+      "interrupts_event_id": "wk-k-pirate-mace",
+      "refs": [
+        "wk-k19"
+      ]
+    },
+    {
+      "id": "fi-k-ch34",
+      "unit": "K:ch34",
+      "locator": "The Knight · Ch. 34",
+      "writing_venue": "Slow-time Aelfrice",
+      "summary": "Upon swearing knightly fealty to Duke Marder, Able’s epistolary prose drops boyhood American slang for formal chivalric gravity.",
+      "interrupts_event_id": "wk-k-marder-fealty",
+      "refs": [
+        "wk-k34"
+      ]
+    },
+    {
+      "id": "fi-w-gloss",
+      "unit": "W:glossary",
+      "locator": "The Wizard · Glossary",
+      "writing_venue": "Slow-time Aelfrice",
+      "summary": "Art prefixes 120 Volume 2 names, openly naming Elysion and Niflheim, defining Nerthis prematurely, and admitting Disiri’s changeling swap.",
+      "interrupts_event_id": "wk-w-glossary",
+      "refs": [
+        "wk-w-gloss"
+      ]
+    },
+    {
+      "id": "fi-w-ch01",
+      "unit": "W:ch01",
+      "locator": "The Wizard · Ch. 1–2",
+      "writing_venue": "Slow-time Aelfrice",
+      "summary": "Telling Ben he reconstructed Toug and Svon’s northern deeds from others’ reports, Able shifts into composite third-person focalization.",
+      "interrupts_event_id": "wk-w-toug-svon",
+      "refs": [
+        "wk-w01",
+        "wk-w02"
+      ]
+    },
+    {
+      "id": "fi-w-ch16",
+      "unit": "W:ch16",
+      "locator": "The Wizard · Ch. 16, 20",
+      "writing_venue": "Slow-time Aelfrice",
+      "summary": "First-person slips inside Toug’s and Utgard’s third-person scenes betray Able’s sole authorship of every page.",
+      "interrupts_event_id": "wk-w-jotunhome-logi",
+      "refs": [
+        "wk-w16",
+        "wk-w20"
+      ]
+    },
+    {
+      "id": "fi-w-ch40",
+      "unit": "W:ch40",
+      "locator": "The Wizard · Ch. 40",
+      "writing_venue": "Slow-time Aelfrice",
+      "summary": "Art closes the two-volume letter beside embodied Disiri and puppy Farvan, signing Arthur Ormsby as Sir Michael prepares delivery to Ben.",
+      "interrupts_event_id": "wk-letter",
+      "refs": [
+        "wk-w40"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "tl-lnk-01-wk-k-crossing-to-wk-k-bluestone",
+      "from": "wk-k-crossing",
+      "to": "wk-k-bluestone",
+      "kind": "world-hop",
+      "label": "Lost winter crossing",
+      "certainty": "canonical",
+      "books": [
+        "The Knight"
+      ],
+      "locator": "The Knight · Ch. 1–3",
+      "note": "Crossing from an American autumn through Parka’s sea cave drops Able into Mythgarthr’s next spring, erasing an entire winter.",
+      "refs": [
+        "wk-k01",
+        "wk-k02",
+        "wk-k03"
+      ]
+    },
+    {
+      "id": "tl-lnk-02-wk-k-leap-aelfrice-to-wk-k-three-years",
+      "from": "wk-k-leap-aelfrice",
+      "to": "wk-k-three-years",
+      "kind": "time-jump",
+      "label": "Days become three years",
+      "certainty": "canonical",
+      "books": [
+        "The Knight"
+      ],
+      "locator": "The Knight · Ch. 21, 26, 28",
+      "note": "Brief subjective days climbing Setr’s tower and diving to Kulili consume three Mythgarthr years aboard the Western Trader.",
+      "refs": [
+        "wk-k21",
+        "wk-k26",
+        "wk-k28"
+      ]
+    },
+    {
+      "id": "tl-lnk-03-wk-k-muspel-to-wk-k-one-year",
+      "from": "wk-k-muspel",
+      "to": "wk-k-one-year",
+      "kind": "time-jump",
+      "label": "One year to the day",
+      "certainty": "canonical",
+      "books": [
+        "The Knight"
+      ],
+      "locator": "The Knight · Ch. 30–31, 34",
+      "note": "Entering Muspel’s volcano after Pouk consumes one exact year above ground, completing Duke Marder’s four-year interval.",
+      "refs": [
+        "wk-k30",
+        "wk-k31",
+        "wk-k34"
+      ]
+    },
+    {
+      "id": "tl-lnk-04-wk-k-grengarm-skai-to-wk-w-20yr-skai",
+      "from": "wk-k-grengarm-skai",
+      "to": "wk-w-20yr-skai",
+      "kind": "world-hop",
+      "label": "Ascent into Skai",
+      "certainty": "canonical",
+      "books": [
+        "The Knight",
+        "The Wizard"
+      ],
+      "locator": "The Knight · Ch. 69; The Wizard · Ch. 3",
+      "note": "Valkyrie Alvit catches Able rolling inverted from Grengarm’s fall straight into Valfather’s six-sided sky castle.",
+      "refs": [
+        "wk-k69",
+        "wk-w03"
+      ]
+    },
+    {
+      "id": "tl-lnk-05-wk-w-20yr-skai-to-wk-w-able-returns",
+      "from": "wk-w-20yr-skai",
+      "to": "wk-w-able-returns",
+      "kind": "time-jump",
+      "label": "Twenty Skai years < 2 months",
+      "certainty": "canonical",
+      "books": [
+        "The Wizard"
+      ],
+      "locator": "The Wizard · Ch. 3, 18, 27",
+      "note": "Twenty years fighting Giants of Winter in Skai compress into fewer than two autumn months back in Mythgarthr.",
+      "refs": [
+        "wk-w03",
+        "wk-w18",
+        "wk-w27"
+      ]
+    },
+    {
+      "id": "tl-lnk-06-wk-w-20yr-skai-to-wk-k-bluestone",
+      "from": "wk-w-20yr-skai",
+      "to": "wk-k-bluestone",
+      "kind": "retrograde",
+      "label": "Mimir self-summoning loop",
+      "certainty": "canonical",
+      "books": [
+        "The Knight",
+        "The Wizard"
+      ],
+      "locator": "The Knight · Ch. 2, 44; The Wizard · Ch. 5",
+      "note": "Drinking from Skai’s spring Mimir sends Drakoritter backward to watch his own boy-self drink rainwater on Bluestone Island.",
+      "refs": [
+        "wk-k02",
+        "wk-k44",
+        "wk-w05"
+      ]
+    },
+    {
+      "id": "tl-lnk-07-wk-k-glas-stair-to-wk-w-lost-love",
+      "from": "wk-k-glas-stair",
+      "to": "wk-w-lost-love",
+      "kind": "foreshadow",
+      "label": "Mag’s unread scroll decoded",
+      "certainty": "canonical",
+      "books": [
+        "The Knight",
+        "The Wizard"
+      ],
+      "locator": "The Knight · Ch. 24, 26; The Wizard · Ch. 22",
+      "note": "The unread Celidon scroll beside bones under Glas’s lime tree returns fifty-eight chapters later as Mag’s poison testament.",
+      "refs": [
+        "wk-k24",
+        "wk-k26",
+        "wk-w22"
+      ]
+    },
+    {
+      "id": "tl-lnk-08-wk-k-accolade-to-wk-w-toug-miracle",
+      "from": "wk-k-accolade",
+      "to": "wk-w-toug-miracle",
+      "kind": "causal",
+      "label": "Unaged Toug returns",
+      "certainty": "canonical",
+      "books": [
+        "The Knight",
+        "The Wizard"
+      ],
+      "locator": "The Knight · Ch. 9, 67; The Wizard · Ch. 4",
+      "note": "Taken by Disiri in Year 1, young Toug reappears unaged in Aelfrice and reverses Fire-Aelf Baki’s Sheerwall blood covenant.",
+      "refs": [
+        "wk-k09",
+        "wk-k67",
+        "wk-w04"
+      ]
+    },
+    {
+      "id": "tl-lnk-09-wk-w-dungeon-sword-to-wk-w-sword-swap",
+      "from": "wk-w-dungeon-sword",
+      "to": "wk-w-sword-swap",
+      "kind": "causal",
+      "label": "Sixth Fate sword chain",
+      "certainty": "canonical",
+      "books": [
+        "The Wizard"
+      ],
+      "locator": "The Wizard · Ch. 34, 37, 39",
+      "note": "Uri’s stolen seven-chained Ice-Aelf sword passes through Able and Escan to King Arnthor in direct trade for Eterne.",
+      "refs": [
+        "wk-w34",
+        "wk-w37",
+        "wk-w39"
+      ]
+    },
+    {
+      "id": "tl-lnk-10-wk-w-sword-swap-to-wk-w-river-battle",
+      "from": "wk-w-sword-swap",
+      "to": "wk-w-river-battle",
+      "kind": "causal",
+      "label": "Blade slays Black Caan",
+      "certainty": "canonical",
+      "books": [
+        "The Wizard"
+      ],
+      "locator": "The Wizard · Ch. 39–40",
+      "note": "Blazing gray light in King Arnthor’s hand, the thirsting Sixth Fate sword kills the Black Caan at Greenflood’s water edge.",
+      "refs": [
+        "wk-w39",
+        "wk-w40"
+      ]
+    },
+    {
+      "id": "tl-lnk-11-wk-w-down-niflheim-to-wk-w-redhall-gate",
+      "from": "wk-w-down-niflheim",
+      "to": "wk-w-redhall-gate",
+      "kind": "time-jump",
+      "label": "Spring skips to high summer",
+      "certainty": "canonical",
+      "books": [
+        "The Wizard"
+      ],
+      "locator": "The Wizard · Ch. 35–36",
+      "note": "Half a day pursuing Escan through Aelfrice, Muspel, and Niflheim skips Mythgarthr’s spring straight into high summer.",
+      "refs": [
+        "wk-w35",
+        "wk-w36"
+      ]
+    },
+    {
+      "id": "tl-lnk-12-wk-w-river-battle-to-wk-k-crossing",
+      "from": "wk-w-river-battle",
+      "to": "wk-k-crossing",
+      "kind": "time-loop",
+      "label": "Ben campfire frame loop",
+      "certainty": "canonical",
+      "books": [
+        "The Knight",
+        "The Wizard"
+      ],
+      "locator": "The Knight · Ch. 1; The Wizard · Ch. 40",
+      "note": "Seeing Ben beside Greenflood’s campfire under Setr’s helm closes the circle back to the letter’s opening words.",
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "wk-reading-order",
+      "label": "Letter reading order",
+      "note": "Projects all sixty-one milestones in the sequence Ben reads them, moving both glossaries and the twenty-year Skai disclosure to their textual positions.",
+      "fit_axes": false,
+      "projection": "reading"
+    },
+    {
+      "id": "wk-dilation-clocks",
+      "label": "Upper & lower clocks",
+      "note": "Isolates fast-time Skai and Kleos against slow-time Aelfrice, Muspel, and Niflheim across every time-dilation jump.",
+      "fit_axes": true,
+      "track_ids": [
+        "skai",
+        "lower"
+      ]
+    },
+    {
+      "id": "wk-mythgarthr-war",
+      "label": "Mythgarthr campaigns",
+      "note": "Focuses on the middle-world track from Bluestone and Sheerwall through Utgard, Redhall, and the River Battle on Greenflood.",
+      "fit_axes": true,
+      "track_ids": [
+        "mythgarthr"
+      ]
+    },
+    {
+      "id": "wk-letter-frame",
+      "label": "Letter frame & glossaries",
+      "note": "Pairs Art’s Earth and Aelfrice writing frame with Mythgarthr’s events, highlighting both glossaries, the caesura, third-person slips, and campfire loop.",
+      "fit_axes": true,
+      "track_ids": [
+        "frame",
+        "mythgarthr"
+      ]
+    },
+    {
+      "id": "wk-final-year",
+      "label": "Thortower, Niflheim & Greenflood",
+      "note": "Zooms onto Year 6 from Kingsdoom’s Yeartide lists and World 7 Niflheim to the sword swap, Greenflood battle, and signed Aelfrice letter.",
+      "fit_axes": true,
+      "time_domain": [
+        440,
+        550
+      ]
+    }
+  ],
+  "book_limits": {
+    "the-knight": "Covers all 71 units of The Knight from Earth’s autumn crossing through four dilated Mythgarthr years to Able’s inverted ascent into Skai.",
+    "the-wizard": "Covers all 42 units of The Wizard from the off-stage twenty-year Skai hinge through parallel winter theaters, World 7 Niflheim, Greenflood, and Art’s signature."
+  },
+  "tours": [
+    {
+      "id": "tl-tour-the-knight-the-knight-complete-chronology",
+      "volume": "the-knight",
+      "book_title": "The Knight",
+      "name": "The Knight — Complete Chronology",
+      "major": true,
+      "time": "The Knight · Epigraph–Ch. 69",
+      "note": "Steps through all thirty-four Volume 1 milestones in reading sequence across Earth, Mythgarthr, Aelfrice, Muspel, and Skai.",
+      "refs": [
+        "wk-k-epi",
+        "wk-k01",
+        "wk-k28",
+        "wk-k31",
+        "wk-k69"
+      ],
+      "visits": [
+        {
+          "id": "seq-k/wk-k-glossary",
+          "event_id": "wk-k-glossary",
+          "place": "Vol. 1 glossary",
+          "label": "Vol. 1 glossary",
+          "locator": "The Knight · Epigraph & Glossary",
+          "note": "Dunsany’s opening verse and 158 glossed names signal that the letter is compiled retrospectively after all seven worlds have been crossed.",
+          "refs": [
+            "wk-k-epi",
+            "wk-k-gloss"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-crossing",
+          "event_id": "wk-k-crossing",
+          "place": "Parka’s Cave",
+          "label": "Parka’s Cave",
+          "locator": "The Knight · Ch. 1",
+          "note": "Leaving Ben’s American cabin for a spiny-orange stave begins Able’s vertical crossing into Parka’s sea cave.",
+          "refs": [
+            "wk-k01"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-bluestone",
+          "event_id": "wk-k-bluestone",
+          "place": "Bluestone dragon knight",
+          "label": "Bluestone dragon knight",
+          "locator": "The Knight · Ch. 2",
+          "note": "Mythgarthr’s spring opens on Bluestone Island beneath the silent stare of a green-shielded dragon knight.",
+          "refs": [
+            "wk-k02"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-berthold",
+          "event_id": "wk-k-berthold",
+          "place": "Berthold & Griffinsford",
+          "label": "Berthold & Griffinsford",
+          "locator": "The Knight · Ch. 3",
+          "note": "Settling beside Bold Berthold at ruined Griffinsford proves a whole mortal winter vanished inside Parka’s cave.",
+          "refs": [
+            "wk-k03"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-ravd-glennidam",
+          "event_id": "wk-k-ravd-glennidam",
+          "place": "Sir Ravd & Glennidam",
+          "label": "Sir Ravd & Glennidam",
+          "locator": "The Knight · Ch. 4–6",
+          "note": "Serving red-armored Sir Ravd across Glennidam introduces Battlemaid, young Squire Svon, and Celidon’s code of honor.",
+          "refs": [
+            "wk-k04",
+            "wk-k05",
+            "wk-k06"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-disiri-manhood",
+          "event_id": "wk-k-disiri-manhood",
+          "place": "Disiri releases manhood",
+          "label": "Disiri releases manhood",
+          "locator": "The Knight · Ch. 7–8",
+          "note": "Meeting Moss-Aelf Queen Disiri across the Griffin ends Able’s held-back boyhood in a single stormy night.",
+          "refs": [
+            "wk-k07",
+            "wk-k08"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-accolade",
+          "event_id": "wk-k-accolade",
+          "place": "Aelfrice accolade",
+          "label": "Aelfrice accolade",
+          "locator": "The Knight · Ch. 9",
+          "note": "Kneeling in Aelfrice wins Able knighthood while Disiri claims young Toug out of mortal seasons.",
+          "refs": [
+            "wk-k09"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-disira-frost",
+          "event_id": "wk-k-disira-frost",
+          "place": "Disira slain & frost",
+          "label": "Disira slain & frost",
+          "locator": "The Knight · Ch. 10",
+          "note": "Returning to frosted woods exposes Seaxneat’s murder of mortal Disira, Bymir’s cold trail, and Berthold’s disappearance.",
+          "refs": [
+            "wk-k10"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-gylf-trade",
+          "event_id": "wk-k-gylf-trade",
+          "place": "Bodachan trade Gylf",
+          "label": "Bodachan trade Gylf",
+          "locator": "The Knight · Ch. 11–12",
+          "note": "Trading with Bodachan brings Skai hound Gylf into Able’s company beside grieving Old Man Toug.",
+          "refs": [
+            "wk-k11",
+            "wk-k12"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-caesura-cave",
+          "event_id": "wk-k-caesura-cave",
+          "place": "Caesura & cave",
+          "label": "Caesura & cave",
+          "locator": "The Knight · Ch. 13–14",
+          "note": "A direct editorial pause previews late-war foes before Able, Old Man Toug, and Ulfa raid Jer’s outlaw cave.",
+          "refs": [
+            "wk-k13",
+            "wk-k14"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-pouk-trader",
+          "event_id": "wk-k-pouk-trader",
+          "place": "Pouk & Western Trader",
+          "label": "Pouk & Western Trader",
+          "locator": "The Knight · Ch. 15–18",
+          "note": "Irringsmouth’s harbor supplies Pouk Badeye, Mori’s steel mace, and passage aboard the merchantman Western Trader.",
+          "refs": [
+            "wk-k15",
+            "wk-k16",
+            "wk-k17",
+            "wk-k18"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-pirate-mace",
+          "event_id": "wk-k-pirate-mace",
+          "place": "Osterling raid & mace",
+          "label": "Osterling raid & mace",
+          "locator": "The Knight · Ch. 19–20",
+          "note": "Repelling Osterling boarders and crushing the mutinous skipper’s sword secures Sword Breaker and Captain Kerl’s command.",
+          "refs": [
+            "wk-k19",
+            "wk-k20"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-leap-aelfrice",
+          "event_id": "wk-k-leap-aelfrice",
+          "place": "Sea leap to Aelfrice",
+          "label": "Sea leap to Aelfrice",
+          "locator": "The Knight · Ch. 21",
+          "note": "Diving overboard beneath a crescent moon with blue Sea Aelf detaches Able completely from Mythgarthr’s shipboard clock.",
+          "refs": [
+            "wk-k21"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-glas-stair",
+          "event_id": "wk-k-glas-stair",
+          "place": "Glas stair",
+          "label": "Glas stair",
+          "locator": "The Knight · Ch. 22–24",
+          "note": "Scaling Setr’s fire-opal stair binds Fire Aelf Uri and Baki and uncovers bones beside an unread scroll.",
+          "refs": [
+            "wk-k22",
+            "wk-k23",
+            "wk-k24"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-setr-sun",
+          "event_id": "wk-k-setr-sun",
+          "place": "Setr unmasked in sun",
+          "label": "Setr unmasked in sun",
+          "locator": "The Knight · Ch. 25–26",
+          "note": "Summit sunshine strips away Garsecg’s pale water-form to disclose dragon Setr as Baki explains upper-world time speed.",
+          "refs": [
+            "wk-k25",
+            "wk-k26"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-kulili-abyss",
+          "event_id": "wk-k-kulili-abyss",
+          "place": "Kulili’s abyss",
+          "label": "Kulili’s abyss",
+          "locator": "The Knight · Ch. 27",
+          "note": "Diving under Glas’s dark pool opens parley with root-mother Kulili over how the Aelf were shaped.",
+          "refs": [
+            "wk-k27"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-three-years",
+          "event_id": "wk-k-three-years",
+          "place": "Three years gone",
+          "label": "Three years gone",
+          "locator": "The Knight · Ch. 28",
+          "note": "Rejoining weathered Western Trader off Needam proves brief days around Glas cost three full mortal years.",
+          "refs": [
+            "wk-k28"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-muspel",
+          "event_id": "wk-k-muspel",
+          "place": "Muspel crater",
+          "label": "Muspel crater",
+          "locator": "The Knight · Ch. 29–30",
+          "note": "Lowering chained beside Lord Thunrolf down Burning Mountain’s throat confronts Setr inside World 6’s volcanic floor.",
+          "refs": [
+            "wk-k29",
+            "wk-k30"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-one-year",
+          "event_id": "wk-k-one-year",
+          "place": "One year to the day",
+          "label": "One year to the day",
+          "locator": "The Knight · Ch. 31",
+          "note": "Emerging from Muspel with freed Pouk adds one exact year to Able’s count before sailing north to Forcetti.",
+          "refs": [
+            "wk-k31"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-sheerwall-blood",
+          "event_id": "wk-k-sheerwall-blood",
+          "place": "Baki’s blood",
+          "label": "Baki’s blood",
+          "locator": "The Knight · Ch. 32–33",
+          "note": "Shut broken inside Sheerwall’s Marshal’s Tower, Able drinks Fire-Aelf Baki’s midnight blood for his first blood covenant.",
+          "refs": [
+            "wk-k32",
+            "wk-k33"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-marder-fealty",
+          "event_id": "wk-k-marder-fealty",
+          "place": "Marder fealty & voice",
+          "label": "Marder fealty & voice",
+          "locator": "The Knight · Ch. 34–35",
+          "note": "Duke Marder’s four-year reckoning confirms both time skips as Able’s epistolary prose pivots into knightly formality.",
+          "refs": [
+            "wk-k34",
+            "wk-k35"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-nytir-green",
+          "event_id": "wk-k-nytir-green",
+          "place": "Green arms & Sir Nytir",
+          "label": "Green arms & Sir Nytir",
+          "locator": "The Knight · Ch. 36–39",
+          "note": "Besting Sir Nytir wins plain green heraldry shortly before chained hound Gylf tracks Able to Nukara’s hearth.",
+          "refs": [
+            "wk-k36",
+            "wk-k37",
+            "wk-k38",
+            "wk-k39"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-org-uns",
+          "event_id": "wk-k-org-uns",
+          "place": "Org won & Caspar fall",
+          "label": "Org won & Caspar fall",
+          "locator": "The Knight · Ch. 40–42",
+          "note": "Farmboy Uns transfers cellar ogre Org to Able, turning Sheerwall’s hall contest decisively against Master Caspar.",
+          "refs": [
+            "wk-k40",
+            "wk-k41",
+            "wk-k42"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-war-way",
+          "event_id": "wk-k-war-way",
+          "place": "War Way & Svon split",
+          "label": "War Way & Svon split",
+          "locator": "The Knight · Ch. 43",
+          "note": "Charged to hold the northern pass until harbor ice forms, Able separates from Svon along the mountain highway.",
+          "refs": [
+            "wk-k43"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-michael-pool",
+          "event_id": "wk-k-michael-pool",
+          "place": "Michael kneels Valfather",
+          "label": "Michael kneels Valfather",
+          "locator": "The Knight · Ch. 44",
+          "note": "Kleos champion Sir Michael bends Skai’s Valfather to one knee beside Gylf’s forest water before sinking downward.",
+          "refs": [
+            "wk-k44"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-mani",
+          "event_id": "wk-k-mani",
+          "place": "Dead witch & cat Mani",
+          "label": "Dead witch & cat Mani",
+          "locator": "The Knight · Ch. 45–46",
+          "note": "Surviving dead witch Huld’s wooded cabin brings clever talking tomcat Mani into Able’s northward march.",
+          "refs": [
+            "wk-k45",
+            "wk-k46"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-beel-mice",
+          "event_id": "wk-k-beel-mice",
+          "place": "Lord Beel & the Mice",
+          "label": "Lord Beel & the Mice",
+          "locator": "The Knight · Ch. 47–50",
+          "note": "Joining Baron Beel’s royal embassy throws Able’s green lance against half-giant Mice upon a mountain cliff.",
+          "refs": [
+            "wk-k47",
+            "wk-k48",
+            "wk-k49",
+            "wk-k50"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-archery-cliff",
+          "event_id": "wk-k-archery-cliff",
+          "place": "Parka’s bowstring shot",
+          "label": "Parka’s bowstring shot",
+          "locator": "The Knight · Ch. 51–52",
+          "note": "Parka’s whispering bowstring splits target rock and drops a cliff face, sealing Able’s reputation as a wizard knight.",
+          "refs": [
+            "wk-k51",
+            "wk-k52"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-idnn-boon",
+          "event_id": "wk-k-idnn-boon",
+          "place": "Idnn & Garvaon’s boon",
+          "label": "Idnn & Garvaon’s boon",
+          "locator": "The Knight · Ch. 53–58",
+          "note": "Learning Idnn rides as bride-tribute to King Gilling clashes directly with Sir Garvaon’s sworn forbidding boon.",
+          "refs": [
+            "wk-k53",
+            "wk-k54",
+            "wk-k55",
+            "wk-k56",
+            "wk-k57",
+            "wk-k58"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-pass-raid",
+          "event_id": "wk-k-pass-raid",
+          "place": "Pass raid & scrying",
+          "label": "Pass raid & scrying",
+          "locator": "The Knight · Ch. 59–61",
+          "note": "Angrborn raiders ambush Beel’s northern camp while Beel scries in silver water, laming Laemphalt and scattering mules.",
+          "refs": [
+            "wk-k59",
+            "wk-k60",
+            "wk-k61"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-jotunland-chase",
+          "event_id": "wk-k-jotunland-chase",
+          "place": "Giant Gylf in Jotunland",
+          "label": "Giant Gylf in Jotunland",
+          "locator": "The Knight · Ch. 62–63",
+          "note": "Swollen to monstrous night size, Gylf bears Able across Jotunland’s plain to stampede stolen embassy stock.",
+          "refs": [
+            "wk-k62",
+            "wk-k63"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-gerda-berthold",
+          "event_id": "wk-k-gerda-berthold",
+          "place": "Blind Berthold & Gerda",
+          "label": "Blind Berthold & Gerda",
+          "locator": "The Knight · Ch. 64–66",
+          "note": "Finding blinded Bold Berthold and Gerda enslaved at Bymir’s farm knits northern Jotunland back to Celidon’s woods.",
+          "refs": [
+            "wk-k64",
+            "wk-k65",
+            "wk-k66"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-eterne-grotto",
+          "event_id": "wk-k-eterne-grotto",
+          "place": "Toug & Eterne in Grotto",
+          "label": "Toug & Eterne in Grotto",
+          "locator": "The Knight · Ch. 67–68",
+          "note": "Slaying Bymir unlocks Aelfrice’s unaged Toug before Able hauls golden harness and Eterne from the Griffin’s well.",
+          "refs": [
+            "wk-k67",
+            "wk-k68"
+          ]
+        },
+        {
+          "id": "seq-k/wk-k-grengarm-skai",
+          "event_id": "wk-k-grengarm-skai",
+          "place": "Grengarm slain & Skai",
+          "label": "Grengarm slain & Skai",
+          "locator": "The Knight · Ch. 69",
+          "note": "Freeing Morcaine and killing Grengarm on griffin-back vaults Able upside-down from Celidon’s clouds into Valfather’s sky.",
+          "refs": [
+            "wk-k69"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-knight-sir-able-of-the-high-heart",
+      "volume": "the-knight",
+      "book_title": "The Knight",
+      "name": "Sir Able of the High Heart",
+      "major": true,
+      "time": "The Knight · Epigraph–Ch. 69",
+      "note": "Follows Able’s unbroken Volume 1 clock across Earth’s lost winter, Glas’s three years, Muspel’s year, Sheerwall’s fealty, and Skai’s ascent.",
+      "refs": [
+        "wk-k01",
+        "wk-k09",
+        "wk-k28",
+        "wk-k31",
+        "wk-k34",
+        "wk-k69"
+      ],
+      "visits": [
+        {
+          "id": "able-k/glossary",
+          "event_id": "wk-k-glossary",
+          "place": "Vol. 1 glossary",
+          "label": "Aelfrice preface to Ben",
+          "locator": "The Knight · Epigraph & Glossary",
+          "note": "Before starting the narrative, Able compiles 158 names in slow Aelfrice, already knowing Arnthor’s kinship while withholding Elysion and Niflheim.",
+          "refs": [
+            "wk-k-epi",
+            "wk-k-gloss"
+          ],
+          "cross_links": [
+            {
+              "label": "Signed Aelfrice epilogue",
+              "hash": "#wizard-knight-timeline?event=wk-letter"
+            },
+            {
+              "label": "Glossary compilation clues",
+              "hash": "#wizard-knight-oaths?item=claim-glossaries"
+            }
+          ]
+        },
+        {
+          "id": "able-k/crossing",
+          "event_id": "wk-k-crossing",
+          "place": "Parka’s Cave",
+          "label": "Autumn hike into Aelfrice",
+          "locator": "The Knight · Ch. 1",
+          "note": "Leaving the American cabin for a spiny-orange stave, the boy tumbles past a flying castle to Parka, losing his memories and a full winter.",
+          "refs": [
+            "wk-k01"
+          ],
+          "cross_links": [
+            {
+              "label": "Campfire Ben payoff",
+              "hash": "#wizard-knight-timeline?event=wk-w-river-battle"
+            },
+            {
+              "label": "Parka’s fate bowstring",
+              "hash": "#wizard-knight-oaths?item=relic-bowstring"
+            }
+          ]
+        },
+        {
+          "id": "able-k/bluestone",
+          "event_id": "wk-k-bluestone",
+          "place": "Bluestone dragon knight",
+          "label": "Spring waking on Bluestone",
+          "locator": "The Knight · Ch. 2",
+          "note": "Shivering in spring rain beside ruined walls, Able drinks Mythgarthr water before a silent apparition whose green shield masks his own future Skai self.",
+          "refs": [
+            "wk-k02"
+          ],
+          "cross_links": [
+            {
+              "label": "Mimir self-summoning source",
+              "hash": "#wizard-knight-timeline?event=wk-w-20yr-skai"
+            },
+            {
+              "label": "Spiny-orange bow & seeds",
+              "hash": "#wizard-knight-oaths?item=relic-bow"
+            }
+          ]
+        },
+        {
+          "id": "able-k/berthold",
+          "event_id": "wk-k-berthold",
+          "place": "Berthold & Griffinsford",
+          "label": "Mistaken for lost brother",
+          "locator": "The Knight · Ch. 3",
+          "note": "Living in Berthold’s violet-rimmed hut, the boy learns the six-sided castle belongs to Skai and counts the vanished winter beside his own cut stump.",
+          "refs": [
+            "wk-k03"
+          ],
+          "cross_links": [
+            {
+              "label": "Mag’s scroll on Glas",
+              "hash": "#wizard-knight-timeline?event=wk-w-lost-love"
+            },
+            {
+              "label": "Changeling swap inquiry",
+              "hash": "#wizard-knight-oaths?item=hyp-changeling"
+            }
+          ]
+        },
+        {
+          "id": "able-k/ravd",
+          "event_id": "wk-k-ravd-glennidam",
+          "place": "Sir Ravd & Glennidam",
+          "label": "Guiding Ravd toward honor",
+          "locator": "The Knight · Ch. 4–6",
+          "note": "Though still unable to read Battlemaid’s stamped lettering, Able bests Svon at Wulfkil and absorbs Ravd’s sharp lessons on knightly duty.",
+          "refs": [
+            "wk-k04",
+            "wk-k05",
+            "wk-k06"
+          ],
+          "cross_links": [
+            {
+              "label": "Battlemaid custody",
+              "hash": "#wizard-knight-oaths?item=relic-battlemaid"
+            }
+          ]
+        },
+        {
+          "id": "able-k/disiri",
+          "event_id": "wk-k-disiri-manhood",
+          "place": "Disiri releases manhood",
+          "label": "Overnight growth to manhood",
+          "locator": "The Knight · Ch. 7–8",
+          "note": "A single storm night with Moss-Aelf Queen Disiri releases Able’s held-back years, leaving a tall bearded youth beside Glennidam’s creek by morning.",
+          "refs": [
+            "wk-k07",
+            "wk-k08"
+          ],
+          "cross_links": [
+            {
+              "label": "Disiri’s blood drop",
+              "hash": "#wizard-knight-oaths?item=oath-disiri"
+            },
+            {
+              "label": "Disiri under Setr’s helm",
+              "hash": "#wizard-knight-oaths?item=helm-disiri"
+            }
+          ]
+        },
+        {
+          "id": "able-k/accolade",
+          "event_id": "wk-k-accolade",
+          "place": "Aelfrice accolade",
+          "label": "Knighted in Aelfrice hours",
+          "locator": "The Knight · Ch. 9",
+          "note": "Minutes kneeling for Disiri’s knightly touch cost several Mythgarthr days above while young Toug stays behind in Aelfrice’s timeless greenery.",
+          "refs": [
+            "wk-k09"
+          ],
+          "cross_links": [
+            {
+              "label": "Unaged Toug reappears",
+              "hash": "#wizard-knight-timeline?event=wk-k-eterne-grotto"
+            },
+            {
+              "label": "Accolade bond",
+              "hash": "#wizard-knight-oaths?item=oath-disiri"
+            }
+          ]
+        },
+        {
+          "id": "able-k/caesura",
+          "event_id": "wk-k-caesura-cave",
+          "place": "Caesura & cave",
+          "label": "Breaking narrative at cave",
+          "locator": "The Knight · Ch. 13–14",
+          "note": "Interrupting his own story to name later foes, Able raids Jer’s outlaw cave, recovers Ravd’s broken blade, and glimpses erased childhood gardens.",
+          "refs": [
+            "wk-k13",
+            "wk-k14"
+          ],
+          "cross_links": [
+            {
+              "label": "Broken Battlemaid",
+              "hash": "#wizard-knight-oaths?item=relic-battlemaid"
+            }
+          ]
+        },
+        {
+          "id": "able-k/pirate",
+          "event_id": "wk-k-pirate-mace",
+          "place": "Osterling raid & mace",
+          "label": "Fevered duel on deck",
+          "locator": "The Knight · Ch. 19–20",
+          "note": "Eliding the bloodiest boarding minutes from Ben, wounded Able snaps the mutinous captain’s sword with Mori’s steel mace and elevates honest Kerl.",
+          "refs": [
+            "wk-k19",
+            "wk-k20"
+          ],
+          "cross_links": [
+            {
+              "label": "Sword Breaker mace",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "able-k/leap",
+          "event_id": "wk-k-leap-aelfrice",
+          "place": "Sea leap to Aelfrice",
+          "label": "Plunging from Mythgarthr sea",
+          "locator": "The Knight · Ch. 21",
+          "note": "Clearing Kerl’s watch below decks, bleeding Able dives with blue Sea Aelf into Aelfrice’s cold surf, stepping clean off Mythgarthr’s calendar.",
+          "refs": [
+            "wk-k21"
+          ],
+          "cross_links": [
+            {
+              "label": "Three-year sea return",
+              "hash": "#wizard-knight-timeline?event=wk-k-three-years"
+            },
+            {
+              "label": "Sea-Aelf summons",
+              "hash": "#wizard-knight-oaths?item=oath-kulili"
+            }
+          ]
+        },
+        {
+          "id": "able-k/glas",
+          "event_id": "wk-k-glas-stair",
+          "place": "Glas stair",
+          "label": "Climbing fire-opal steps",
+          "locator": "The Knight · Ch. 22–24",
+          "note": "Two-plus days scaling Setr’s sky-piercing tower win two bound Fire Aelf and expose a dead Celidon woman’s unread glass-sealed scroll under lime leaves.",
+          "refs": [
+            "wk-k22",
+            "wk-k23",
+            "wk-k24"
+          ],
+          "cross_links": [
+            {
+              "label": "Mag’s scroll decoded",
+              "hash": "#wizard-knight-timeline?event=wk-w-lost-love"
+            },
+            {
+              "label": "Garsecg/Setr duality",
+              "hash": "#wizard-knight-oaths?item=hyp-garsecg-setr"
+            }
+          ]
+        },
+        {
+          "id": "able-k/kulili",
+          "event_id": "wk-k-kulili-abyss",
+          "place": "Kulili’s abyss",
+          "label": "Parley in freezing blackness",
+          "locator": "The Knight · Ch. 27",
+          "note": "Floating beneath Glas’s valley water-gate, Able bargains with root-mother Kulili, learning mortal spirits aloft serve as the Aelf’s highest gods.",
+          "refs": [
+            "wk-k27"
+          ],
+          "cross_links": [
+            {
+              "label": "Kulili’s uneasy truce",
+              "hash": "#wizard-knight-oaths?item=oath-kulili"
+            }
+          ]
+        },
+        {
+          "id": "able-k/three-years",
+          "event_id": "wk-k-three-years",
+          "place": "Three years gone",
+          "label": "Three vanished sea years",
+          "locator": "The Knight · Ch. 28",
+          "note": "Pulled wet back onto Kerl’s deck, Able faces gray-bearded Pouk and realizes a handful of Aelfrice days devoured three years of mortal life.",
+          "refs": [
+            "wk-k28"
+          ],
+          "cross_links": [
+            {
+              "label": "Cedar-kept mace returned",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "able-k/muspel",
+          "event_id": "wk-k-muspel",
+          "place": "Muspel crater",
+          "label": "Chained descent into fire",
+          "locator": "The Knight · Ch. 29–30",
+          "note": "Tethered by iron chain to Lord Thunrolf, Able drops through the volcanic throat into Muspel to confront Setr and retrieve captive Pouk.",
+          "refs": [
+            "wk-k29",
+            "wk-k30"
+          ],
+          "cross_links": [
+            {
+              "label": "One exact year elapsed",
+              "hash": "#wizard-knight-timeline?event=wk-k-one-year"
+            },
+            {
+              "label": "Setr in Muspel",
+              "hash": "#wizard-knight-oaths?item=hyp-garsecg-setr"
+            }
+          ]
+        },
+        {
+          "id": "able-k/one-year",
+          "event_id": "wk-k-one-year",
+          "place": "One year to the day",
+          "label": "One exact year elapsed",
+          "locator": "The Knight · Ch. 31",
+          "note": "Emerging across Muspel’s warped rim, Able hears Aud mark one full year to the day before Kerl’s ship carries him north toward Forcetti.",
+          "refs": [
+            "wk-k31"
+          ],
+          "cross_links": [
+            {
+              "label": "Four-year Marder count",
+              "hash": "#wizard-knight-timeline?event=wk-k-marder-fealty"
+            }
+          ]
+        },
+        {
+          "id": "able-k/sheerwall-blood",
+          "event_id": "wk-k-sheerwall-blood",
+          "place": "Baki’s blood",
+          "label": "Drinking Fire-Aelf blood in tower",
+          "locator": "The Knight · Ch. 32–33",
+          "note": "Battered from Sheerwall’s lists and confined in the Marshal’s Tower, Able drinks Baki’s midnight blood and wakes whole before dawn.",
+          "refs": [
+            "wk-k32",
+            "wk-k33"
+          ],
+          "cross_links": [
+            {
+              "label": "First blood covenant",
+              "hash": "#wizard-knight-oaths?item=blood-baki-able"
+            }
+          ]
+        },
+        {
+          "id": "able-k/marder-fealty",
+          "event_id": "wk-k-marder-fealty",
+          "place": "Marder fealty & voice",
+          "label": "Homage & knightly voice at Sheerwall",
+          "locator": "The Knight · Ch. 34–35",
+          "note": "Pledging fealty to Duke Marder confirms four Mythgarthr years elapsed since Ravd’s fall as Able’s letter abandons boyhood diction.",
+          "refs": [
+            "wk-k34",
+            "wk-k35"
+          ],
+          "cross_links": [
+            {
+              "label": "Marder’s pass oath",
+              "hash": "#wizard-knight-oaths?item=oath-marder"
+            }
+          ]
+        },
+        {
+          "id": "able-k/michael",
+          "event_id": "wk-k-michael-pool",
+          "place": "Michael kneels Valfather",
+          "label": "Kleos over Skai at pool",
+          "locator": "The Knight · Ch. 44",
+          "note": "By Gylf’s forest water, exiled Kleos knight Michael bows Valfather’s knee and tells Able his mother never knew him before sinking downward.",
+          "refs": [
+            "wk-k44"
+          ],
+          "cross_links": [
+            {
+              "label": "Valfather as bright shadow",
+              "hash": "#wizard-knight-oaths?item=helm-valfather"
+            }
+          ]
+        },
+        {
+          "id": "able-k/grotto",
+          "event_id": "wk-k-eterne-grotto",
+          "place": "Toug & Eterne in Grotto",
+          "label": "Drawing Eterne from water",
+          "locator": "The Knight · Ch. 67–68",
+          "note": "Stepping briefly into Aelfrice yields unaged Toug; diving the Griffin gorge’s deep well brings up gold-ringed armor and the mother of swords.",
+          "refs": [
+            "wk-k67",
+            "wk-k68"
+          ],
+          "cross_links": [
+            {
+              "label": "Eterne sword custody",
+              "hash": "#wizard-knight-oaths?item=relic-eterne"
+            }
+          ]
+        },
+        {
+          "id": "able-k/grengarm",
+          "event_id": "wk-k-grengarm-skai",
+          "place": "Grengarm slain & Skai",
+          "label": "Inverted fall into Skai",
+          "locator": "The Knight · Ch. 69",
+          "note": "Handing Sword Breaker to Toug, Able rides a white griffin to slay dragon Grengarm in cloud-height combat and tumbles upward into Skai.",
+          "refs": [
+            "wk-k69"
+          ],
+          "cross_links": [
+            {
+              "label": "Twenty Skai years",
+              "hash": "#wizard-knight-timeline?event=wk-w-20yr-skai"
+            },
+            {
+              "label": "Alvit’s battle oath",
+              "hash": "#wizard-knight-oaths?item=oath-alvit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-knight-gylf",
+      "volume": "the-knight",
+      "book_title": "The Knight",
+      "name": "Gylf",
+      "major": true,
+      "time": "The Knight · Ch. 11–66",
+      "note": "Traces Valfather’s strayed Skai hound from the Bodachan trade and Irringsmouth swim through Garsecg’s broken chain to Jotunland.",
+      "refs": [
+        "wk-k11",
+        "wk-k16",
+        "wk-k39",
+        "wk-k44",
+        "wk-k63"
+      ],
+      "visits": [
+        {
+          "id": "gylf-k/trade",
+          "event_id": "wk-k-gylf-trade",
+          "place": "Bodachan trade Gylf",
+          "label": "Skai hound traded by Bodachan",
+          "locator": "The Knight · Ch. 11–12",
+          "note": "Fostered by wandering Bodachan after straying down from Skai’s storm, speaking hound Gylf enters Able’s service until Valfather whistles him home.",
+          "refs": [
+            "wk-k11",
+            "wk-k12"
+          ],
+          "cross_links": [
+            {
+              "label": "Gylf under Setr’s helm",
+              "hash": "#wizard-knight-oaths?item=helm-gylf"
+            }
+          ]
+        },
+        {
+          "id": "gylf-k/stowaway",
+          "event_id": "wk-k-pouk-trader",
+          "place": "Pouk & Western Trader",
+          "label": "Swimming out to Western Trader",
+          "locator": "The Knight · Ch. 15–18",
+          "note": "Slipping silently through Irringsmouth’s evening surf, Gylf climbs aboard the anchored merchantman and keeps hidden below decks from suspicious officers.",
+          "refs": [
+            "wk-k15",
+            "wk-k16",
+            "wk-k17",
+            "wk-k18"
+          ],
+          "cross_links": [
+            {
+              "label": "Skai pack hound",
+              "hash": "#wizard-knight-oaths?item=helm-gylf"
+            }
+          ]
+        },
+        {
+          "id": "gylf-k/broken-chain",
+          "event_id": "wk-k-nytir-green",
+          "place": "Green arms & Sir Nytir",
+          "label": "Snapped iron links at Nukara’s farm",
+          "locator": "The Knight · Ch. 36–39",
+          "note": "After snapping Garsecg’s heavy Aelfrice tether across four mortal years, Gylf bounds through stormy woods to rejoin Able beside Nukara’s hearth.",
+          "refs": [
+            "wk-k36",
+            "wk-k37",
+            "wk-k38",
+            "wk-k39"
+          ],
+          "cross_links": [
+            {
+              "label": "Golden Skai hound",
+              "hash": "#wizard-knight-oaths?item=helm-gylf"
+            }
+          ]
+        },
+        {
+          "id": "gylf-k/pool",
+          "event_id": "wk-k-michael-pool",
+          "place": "Michael kneels Valfather",
+          "label": "Leading Able to Valfather’s pool",
+          "locator": "The Knight · Ch. 44",
+          "note": "Guiding Able to a dark woodland pool, Gylf shrinks back in awe while exiled Kleos champion Michael forces his Skai master Valfather to kneel.",
+          "refs": [
+            "wk-k44"
+          ],
+          "cross_links": [
+            {
+              "label": "Valfather’s true aspect",
+              "hash": "#wizard-knight-oaths?item=helm-valfather"
+            }
+          ]
+        },
+        {
+          "id": "gylf-k/jotunland",
+          "event_id": "wk-k-jotunland-chase",
+          "place": "Giant Gylf in Jotunland",
+          "label": "Swelling into Skai giant-hound",
+          "locator": "The Knight · Ch. 62–63",
+          "note": "Towering horse-high as a black Skai beast under Jotunland stars, Gylf bears Able across the plain to stampede Angrborn camp mules before dawn.",
+          "refs": [
+            "wk-k62",
+            "wk-k63"
+          ],
+          "cross_links": [
+            {
+              "label": "Gylf’s true stature",
+              "hash": "#wizard-knight-oaths?item=helm-gylf"
+            }
+          ]
+        },
+        {
+          "id": "gylf-k/ford-scout",
+          "event_id": "wk-k-gerda-berthold",
+          "place": "Blind Berthold & Gerda",
+          "label": "Pinning Gerda & scouting Bymir’s ford",
+          "locator": "The Knight · Ch. 64–66",
+          "note": "Holding fugitive Gerda gently in a moonlit hedge, Gylf ranges ahead across the shallow ford to blinded Berthold and watches Bymir’s barn.",
+          "refs": [
+            "wk-k64",
+            "wk-k65",
+            "wk-k66"
+          ],
+          "cross_links": [
+            {
+              "label": "Berthold / Ben helm echo",
+              "hash": "#wizard-knight-oaths?item=helm-berthold-ben"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-knight-pouk-badeye",
+      "volume": "the-knight",
+      "book_title": "The Knight",
+      "name": "Pouk Badeye",
+      "major": false,
+      "time": "The Knight · Ch. 15–56",
+      "note": "Follows Irringsmouth sailor Pouk through three real years aboard Western Trader, Muspel’s volcano pit, Forcetti, and the High Pass.",
+      "refs": [
+        "wk-k15",
+        "wk-k20",
+        "wk-k28",
+        "wk-k30",
+        "wk-k56"
+      ],
+      "visits": [
+        {
+          "id": "pouk-k/irringsmouth",
+          "event_id": "wk-k-pouk-trader",
+          "place": "Pouk & Western Trader",
+          "label": "Hired at Irringsmouth quay",
+          "locator": "The Knight · Ch. 15–18",
+          "note": "One-eyed dockhand Pouk Badeye takes Able’s silver, brokers Mori’s Lothuring mace, and signs aboard Western Trader as topman and servant.",
+          "refs": [
+            "wk-k15",
+            "wk-k16",
+            "wk-k17",
+            "wk-k18"
+          ],
+          "cross_links": [
+            {
+              "label": "Mori’s steel mace",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "pouk-k/cable-tier",
+          "event_id": "wk-k-pirate-mace",
+          "place": "Osterling raid & mace",
+          "label": "Guarding fevered Able below decks",
+          "locator": "The Knight · Ch. 19–20",
+          "note": "Through fevered days in the dark cable tier, Pouk brings water in a wooden cannikin and witnesses Kerl assume command after the skipper’s death.",
+          "refs": [
+            "wk-k19",
+            "wk-k20"
+          ],
+          "cross_links": [
+            {
+              "label": "Captain’s blade shattered",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "pouk-k/three-years",
+          "event_id": "wk-k-three-years",
+          "place": "Three years gone",
+          "label": "Three mortal years aboard ship",
+          "locator": "The Knight · Ch. 28",
+          "note": "Aging three steady years through Needam refits and coastal voyages under Captain Kerl, bearded Pouk keeps Sword Breaker oiled in cedarwood until Able surfaces.",
+          "refs": [
+            "wk-k28"
+          ],
+          "cross_links": [
+            {
+              "label": "Cedar-kept Sword Breaker",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "pouk-k/muspel-pit",
+          "event_id": "wk-k-muspel",
+          "place": "Muspel crater",
+          "label": "Hurled chained into Muspel’s volcano",
+          "locator": "The Knight · Ch. 29–30",
+          "note": "Framed as a thief at the Round Tower, Pouk is cast chained over the smoking rim into Muspel’s heat until Able and Thunrolf haul him upward.",
+          "refs": [
+            "wk-k29",
+            "wk-k30"
+          ],
+          "cross_links": [
+            {
+              "label": "One exact year elapsed",
+              "hash": "#wizard-knight-timeline?event=wk-k-one-year"
+            }
+          ]
+        },
+        {
+          "id": "pouk-k/one-year",
+          "event_id": "wk-k-one-year",
+          "place": "One year to the day",
+          "label": "Surfacing after a vanished year",
+          "locator": "The Knight · Ch. 31",
+          "note": "Free of Muspel with a mended leg after one full Mythgarthr year slipped past above, Pouk sails north with Kerl toward Forcetti harbor.",
+          "refs": [
+            "wk-k31"
+          ],
+          "cross_links": [
+            {
+              "label": "Four-year Sheerwall count",
+              "hash": "#wizard-knight-timeline?event=wk-k-marder-fealty"
+            }
+          ]
+        },
+        {
+          "id": "pouk-k/forcetti",
+          "event_id": "wk-k-nytir-green",
+          "place": "Green arms & Sir Nytir",
+          "label": "Seconding the green knight in Forcetti",
+          "locator": "The Knight · Ch. 36–39",
+          "note": "Lodging at the Dollop and Scallop, Pouk stands second during Able’s street clash with Sir Nytir before sheltering at Nukara’s rainy farm.",
+          "refs": [
+            "wk-k36",
+            "wk-k37",
+            "wk-k38",
+            "wk-k39"
+          ],
+          "cross_links": [
+            {
+              "label": "Green knight’s squire",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "pouk-k/pass-ashes",
+          "event_id": "wk-k-idnn-boon",
+          "place": "Idnn & Garvaon’s boon",
+          "label": "Cold hearths left in the High Pass",
+          "locator": "The Knight · Ch. 52, 56",
+          "note": "Sent two days ahead down the War Way toward northern hills, Pouk leaves two cold fire rings in the High Pass before vanishing into Jotunland.",
+          "refs": [
+            "wk-k52",
+            "wk-k56"
+          ],
+          "cross_links": [
+            {
+              "label": "Embassy finds Pouk’s trail",
+              "hash": "#wizard-knight-timeline?event=wk-k-pass-raid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-knight-queen-disiri",
+      "volume": "the-knight",
+      "book_title": "The Knight",
+      "name": "Queen Disiri",
+      "major": false,
+      "time": "The Knight · Glossary & Ch. 7–68",
+      "note": "Tracks Moss-Aelf Queen Disiri’s slow-time crossings from Able’s cave transformation and Aelfrice accolade to unaged Toug’s release.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k07",
+        "wk-k09",
+        "wk-k14",
+        "wk-k67"
+      ],
+      "visits": [
+        {
+          "id": "disiri-k/glossary",
+          "event_id": "wk-k-glossary",
+          "place": "Vol. 1 glossary",
+          "label": "Glossed as Moss-Aelf sovereign",
+          "locator": "The Knight · Glossary",
+          "note": "Named in Volume 1’s retrospective glossary as a sovereign Aelf maiden of slow-time Aelfrice long before her changeling exchange is confessed.",
+          "refs": [
+            "wk-k-gloss"
+          ],
+          "cross_links": [
+            {
+              "label": "Disiri’s blood & knighthood",
+              "hash": "#wizard-knight-oaths?item=oath-disiri"
+            }
+          ]
+        },
+        {
+          "id": "disiri-k/cave-night",
+          "event_id": "wk-k-disiri-manhood",
+          "place": "Disiri releases manhood",
+          "label": "Releasing her playmate’s manhood",
+          "locator": "The Knight · Ch. 7–8",
+          "note": "Meeting the boy she once sheltered in Aelfrice inside a river cave, Queen Disiri takes a drop of blood and strips away his delayed growth overnight.",
+          "refs": [
+            "wk-k07",
+            "wk-k08"
+          ],
+          "cross_links": [
+            {
+              "label": "Disiri’s cave covenant",
+              "hash": "#wizard-knight-oaths?item=oath-disiri"
+            }
+          ]
+        },
+        {
+          "id": "disiri-k/accolade",
+          "event_id": "wk-k-accolade",
+          "place": "Aelfrice accolade",
+          "label": "Dubbing Sir Able & claiming Toug",
+          "locator": "The Knight · Ch. 9",
+          "note": "Wondering whether yesterday morning lay a full year behind, Disiri dubs Able knight inside Aelfrice and draws young Toug into timeless shelter.",
+          "refs": [
+            "wk-k09"
+          ],
+          "cross_links": [
+            {
+              "label": "Toug’s Vol. 2 miracle",
+              "hash": "#wizard-knight-timeline?event=wk-w-toug-miracle"
+            }
+          ]
+        },
+        {
+          "id": "disiri-k/garden-echo",
+          "event_id": "wk-k-caesura-cave",
+          "place": "Caesura & cave",
+          "label": "Erased tree-tower garden recalled",
+          "locator": "The Knight · Ch. 14",
+          "note": "Following the outlaw raid beside Glennidam, Able’s first broken memories of playing with girl-Disiri beneath Aelfrice’s tall trees begin to resurface.",
+          "refs": [
+            "wk-k14"
+          ],
+          "cross_links": [
+            {
+              "label": "Childhood restored on Glas",
+              "hash": "#wizard-knight-timeline?event=wk-w-lost-love"
+            }
+          ]
+        },
+        {
+          "id": "disiri-k/toug-return",
+          "event_id": "wk-k-eterne-grotto",
+          "place": "Toug & Eterne in Grotto",
+          "label": "Releasing unaged Toug from Aelfrice",
+          "locator": "The Knight · Ch. 67–68",
+          "note": "Opening Aelfrice’s twilight edge near Bymir’s farm, Disiri’s realm yields mute young Toug without a single season’s aging since Year 1.",
+          "refs": [
+            "wk-k67",
+            "wk-k68"
+          ],
+          "cross_links": [
+            {
+              "label": "Eterne pulled from well",
+              "hash": "#wizard-knight-oaths?item=relic-eterne"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-knight-lord-beel",
+      "volume": "the-knight",
+      "book_title": "The Knight",
+      "name": "Lord Beel",
+      "major": false,
+      "time": "The Knight · Ch. 47–63",
+      "note": "Follows Baron Beel’s royal peace embassy from the Mountains of Mice and cliff bowshot across the High Pass into Jotunland.",
+      "refs": [
+        "wk-k48",
+        "wk-k51",
+        "wk-k54",
+        "wk-k60",
+        "wk-k63"
+      ],
+      "visits": [
+        {
+          "id": "beel-k/mice-ledge",
+          "event_id": "wk-k-beel-mice",
+          "place": "Lord Beel & the Mice",
+          "label": "Royal envoy ambushed by the Mice",
+          "locator": "The Knight · Ch. 47–50",
+          "note": "Former Exchequer Baron Beel welcomes green-armored Able into his northern embassy shortly before half-giant Mice strike their mountain ledge.",
+          "refs": [
+            "wk-k47",
+            "wk-k48",
+            "wk-k49",
+            "wk-k50"
+          ],
+          "cross_links": [
+            {
+              "label": "Green knight’s spiny bow",
+              "hash": "#wizard-knight-oaths?item=relic-bow"
+            }
+          ]
+        },
+        {
+          "id": "beel-k/cliff-shot",
+          "event_id": "wk-k-archery-cliff",
+          "place": "Parka’s bowstring shot",
+          "label": "Witnessing the cliff-splitting bowshot",
+          "locator": "The Knight · Ch. 51–52",
+          "note": "Watching Able’s fate-strung arrow shatter stone and collapse a mountainside, shrewd adept Beel recognizes far deeper magic riding in his train.",
+          "refs": [
+            "wk-k51",
+            "wk-k52"
+          ],
+          "cross_links": [
+            {
+              "label": "Parka’s bowstring",
+              "hash": "#wizard-knight-oaths?item=relic-bowstring"
+            }
+          ]
+        },
+        {
+          "id": "beel-k/tribute",
+          "event_id": "wk-k-idnn-boon",
+          "place": "Idnn & Garvaon’s boon",
+          "label": "Escorting Idnn as royal bride-tribute",
+          "locator": "The Knight · Ch. 53–58",
+          "note": "Guarding his widowed house’s last gamble, Lord Beel leads daughter Idnn across the High Pass to marry giant King Gilling while Garvaon claims his boon.",
+          "refs": [
+            "wk-k53",
+            "wk-k54",
+            "wk-k55",
+            "wk-k56",
+            "wk-k57",
+            "wk-k58"
+          ],
+          "cross_links": [
+            {
+              "label": "Garvaon’s boon",
+              "hash": "#wizard-knight-oaths?item=oath-garvaon"
+            }
+          ]
+        },
+        {
+          "id": "beel-k/scrying",
+          "event_id": "wk-k-pass-raid",
+          "place": "Pass raid & scrying",
+          "label": "Silver-bowl scrying during camp raid",
+          "locator": "The Knight · Ch. 59–61",
+          "note": "While Beel studies distant omens in a silver water-bowl above camp, Angrborn raiders tear through his valley picket, laming Laemphalt and taking mules.",
+          "refs": [
+            "wk-k59",
+            "wk-k60",
+            "wk-k61"
+          ],
+          "cross_links": [
+            {
+              "label": "Garvaon’s later motive",
+              "hash": "#wizard-knight-oaths?item=hyp-gilling-murder"
+            }
+          ]
+        },
+        {
+          "id": "beel-k/recovery",
+          "event_id": "wk-k-jotunland-chase",
+          "place": "Giant Gylf in Jotunland",
+          "label": "Holding camp as embassy mules return",
+          "locator": "The Knight · Ch. 62–63",
+          "note": "Pressing his battered embassy down onto Jotunland’s plain, Beel regains stolen transport only after Able and giant-form Gylf stampede Angrborn pickets.",
+          "refs": [
+            "wk-k62",
+            "wk-k63"
+          ],
+          "cross_links": [
+            {
+              "label": "Embassy enters Utgard",
+              "hash": "#wizard-knight-timeline?event=wk-w-utgard-split"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-wizard-the-wizard-complete-chronology",
+      "volume": "the-wizard",
+      "book_title": "The Wizard",
+      "name": "The Wizard — Complete Chronology",
+      "major": true,
+      "time": "The Wizard · Epigraph–Ch. 40",
+      "note": "Steps through all twenty-seven Volume 2 milestones in reading sequence from Skai’s twenty-year hinge to Art’s signed Aelfrice letter.",
+      "refs": [
+        "wk-w-epi",
+        "wk-w01",
+        "wk-w22",
+        "wk-w35",
+        "wk-w40"
+      ],
+      "visits": [
+        {
+          "id": "seq-w/wk-w-glossary",
+          "event_id": "wk-w-glossary",
+          "place": "Vol. 2 glossary",
+          "label": "Vol. 2 glossary",
+          "locator": "The Wizard · Epigraph & Glossary",
+          "note": "Volume 2’s 120-entry glossary openly names Elysion and Niflheim and acknowledges Disiri’s changeling exchange before the plot resumes.",
+          "refs": [
+            "wk-w-epi",
+            "wk-w-gloss"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-toug-svon",
+          "event_id": "wk-w-toug-svon",
+          "place": "Toug’s 3rd-person debut",
+          "label": "Toug’s 3rd-person debut",
+          "locator": "The Wizard · Ch. 1–2",
+          "note": "Reconstructed third-person opening chapters follow cured Toug claiming knighthood and bruising proud Squire Svon with Sword Breaker.",
+          "refs": [
+            "wk-w01",
+            "wk-w02"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-able-returns",
+          "event_id": "wk-w-able-returns",
+          "place": "Drakoritter drops home",
+          "label": "Drakoritter drops home",
+          "locator": "The Wizard · Ch. 3",
+          "note": "Barely weeks after Grengarm’s fall in Mythgarthr time, green-armored Drakoritter drops home astride winged white Cloud.",
+          "refs": [
+            "wk-w03"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-20yr-skai",
+          "event_id": "wk-w-20yr-skai",
+          "place": "Twenty years in Skai",
+          "label": "Twenty years in Skai",
+          "locator": "The Wizard · Ch. 3, 5, 18, 24",
+          "note": "Retrospective hints reveal twenty Skai years of winter war, Mimir’s spring vision, Cloud’s gift, and Valfather’s restraint oath.",
+          "refs": [
+            "wk-w03",
+            "wk-w05",
+            "wk-w18",
+            "wk-w24"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-toug-miracle",
+          "event_id": "wk-w-toug-miracle",
+          "place": "Toug heals Fire-Aelf Baki",
+          "label": "Toug heals Fire-Aelf Baki",
+          "locator": "The Wizard · Ch. 4",
+          "note": "Guiding Toug to feed human blood to stricken Baki in Bymir’s barn establishes the second blood covenant.",
+          "refs": [
+            "wk-w04"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-utgard-split",
+          "event_id": "wk-w-utgard-split",
+          "place": "Dream & Utgard split",
+          "label": "Dream & Utgard split",
+          "locator": "The Wizard · Ch. 5–6",
+          "note": "Dream’s hillside warning and Svon’s knighting divide Able’s pass watch from Beel’s embassy entering Utgard.",
+          "refs": [
+            "wk-w05",
+            "wk-w06"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-leort-woddet",
+          "event_id": "wk-w-leort-woddet",
+          "place": "Leort & Woddet",
+          "label": "Leort & Woddet",
+          "locator": "The Wizard · Ch. 7, 9, 11",
+          "note": "Assisted by half-giant Mice Hela and Heimir, Able holds the snowy pass against Sir Leort and golden-sun Sir Woddet.",
+          "refs": [
+            "wk-w07",
+            "wk-w09",
+            "wk-w11"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-utgard-combat",
+          "event_id": "wk-w-utgard-combat",
+          "place": "Utgard keep melee",
+          "label": "Utgard keep melee",
+          "locator": "The Wizard · Ch. 8, 10, 12",
+          "note": "Inside Utgard’s dark halls, Baki seals a Skai oath, Gilling is wounded in darkness, and Svon receives blood-laced wine.",
+          "refs": [
+            "wk-w08",
+            "wk-w10",
+            "wk-w12"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-marder-pass",
+          "event_id": "wk-w-marder-pass",
+          "place": "Marder frees oath",
+          "label": "Marder frees oath",
+          "locator": "The Wizard · Ch. 13–14",
+          "note": "Duke Marder’s winter test as the Black Knight discharges Able’s pass-until-ice vow as Queen Idnn flees south.",
+          "refs": [
+            "wk-w13",
+            "wk-w14"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-jotunhome-logi",
+          "event_id": "wk-w-jotunhome-logi",
+          "place": "Jotunhome & Logi slain",
+          "label": "Jotunhome & Logi slain",
+          "locator": "The Wizard · Ch. 15–17",
+          "note": "Idnn’s hidden sovereignty over Jotunhome runs beside Toug’s forge duel with Logi and Able’s betraying first-person slip.",
+          "refs": [
+            "wk-w15",
+            "wk-w16",
+            "wk-w17"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-glennidam-flight",
+          "event_id": "wk-w-glennidam-flight",
+          "place": "Cloud’s night sky-flight",
+          "label": "Cloud’s night sky-flight",
+          "locator": "The Wizard · Ch. 18",
+          "note": "Cloud bridges midwinter Jotunland and autumn Glennidam in one night, allowing a brief meeting with Disiri.",
+          "refs": [
+            "wk-w18"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-tougs-boon",
+          "event_id": "wk-w-tougs-boon",
+          "place": "Toug’s slave boon",
+          "label": "Toug’s slave boon",
+          "locator": "The Wizard · Ch. 19",
+          "note": "Toug leverages giant law to extract Lord Thiazi’s alternating boon freeing Etela, blind smith Vil, and Lady Lynnet.",
+          "refs": [
+            "wk-w19"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-gilling-dies",
+          "event_id": "wk-w-gilling-dies",
+          "place": "Gilling dies",
+          "label": "Gilling dies",
+          "locator": "The Wizard · Ch. 20–21",
+          "note": "King Gilling succumbs at noon from two separate wounds while Thiazi bargains access to the Room of Lost Love.",
+          "refs": [
+            "wk-w20",
+            "wk-w21"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-lost-love",
+          "event_id": "wk-w-lost-love",
+          "place": "Lost Love & Mag’s scroll",
+          "label": "Lost Love & Mag’s scroll",
+          "locator": "The Wizard · Ch. 22",
+          "note": "Passing through Thiazi’s chamber onto Glas lets Able bury Mag’s bones, decode her scroll, and regain childhood memories.",
+          "refs": [
+            "wk-w22"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-battle-utgard",
+          "event_id": "wk-w-battle-utgard",
+          "place": "Utgard & fog",
+          "label": "Utgard & fog",
+          "locator": "The Wizard · Ch. 23–25",
+          "note": "Marder’s relief breaks Schildstarr’s blockade outside Utgard before a sudden freezing fog splits the retreating southern column.",
+          "refs": [
+            "wk-w23",
+            "wk-w24",
+            "wk-w25"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-sea-dragons",
+          "event_id": "wk-w-sea-dragons",
+          "place": "Setr slain at Glas",
+          "label": "Setr slain at Glas",
+          "locator": "The Wizard · Ch. 26",
+          "note": "Phantom longships called by Eterne clear Glas’s shore while Vil strangles Setr with Parka’s cord and Garvaon ascends.",
+          "refs": [
+            "wk-w26"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-redhall-helm",
+          "event_id": "wk-w-redhall-helm",
+          "place": "Redhall & helm",
+          "label": "Redhall & helm",
+          "locator": "The Wizard · Ch. 27–28",
+          "note": "Taking Sir Ravd’s Redhall equips Able with Setr’s truth-revealing helm just before Princess Morcaine demands his presence.",
+          "refs": [
+            "wk-w27",
+            "wk-w28"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-escan-morcaine",
+          "event_id": "wk-w-escan-morcaine",
+          "place": "Escan & lists",
+          "label": "Escan & lists",
+          "locator": "The Wizard · Ch. 29–31",
+          "note": "Kingsdoom’s Yeartide jousts pit Able against Earl Marshal Escan while Setr’s helm exposes Uri, Org, and golden Gylf.",
+          "refs": [
+            "wk-w29",
+            "wk-w30",
+            "wk-w31"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-trial-arms",
+          "event_id": "wk-w-trial-arms",
+          "place": "Trial vs. undead Loth",
+          "label": "Trial vs. undead Loth",
+          "locator": "The Wizard · Ch. 32–33",
+          "note": "Defeating Morcaine’s undead champion for Queen Gaynor ends with dragon-eyed King Arnthor seizing Eterne and jailing Able.",
+          "refs": [
+            "wk-w32",
+            "wk-w33"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-dungeon-sword",
+          "event_id": "wk-w-dungeon-sword",
+          "place": "Uri’s Ice-Aelf blade",
+          "label": "Uri’s Ice-Aelf blade",
+          "locator": "The Wizard · Ch. 34",
+          "note": "Fire-Aelf Uri raids a seven-chained Ice-Aelf chest to smuggle the blood-thirsting Sixth Fate blade into Thortower’s cellar.",
+          "refs": [
+            "wk-w34"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-down-niflheim",
+          "event_id": "wk-w-down-niflheim",
+          "place": "World 7 Niflheim",
+          "label": "World 7 Niflheim",
+          "locator": "The Wizard · Ch. 35",
+          "note": "Freed by Arnthor’s magic, Able drives Escan past Aelfrice and Muspel to defy Niflheim’s Most Low God.",
+          "refs": [
+            "wk-w35"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-redhall-gate",
+          "event_id": "wk-w-redhall-gate",
+          "place": "Redhall siege",
+          "label": "Redhall siege",
+          "locator": "The Wizard · Ch. 36",
+          "note": "Vaulting half a day into high summer, Able breaks Valfather’s weather vow to lift the Osterling siege of Redhall.",
+          "refs": [
+            "wk-w36"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-five-fates",
+          "event_id": "wk-w-five-fates",
+          "place": "Six Fates & Lothur",
+          "label": "Six Fates & Lothur",
+          "locator": "The Wizard · Ch. 37",
+          "note": "At Burning Mountain, Marder recites the Six Fates legend while disguised Skai Overcyn Lothur grants Able three wishes.",
+          "refs": [
+            "wk-w37"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-dragon-soldiers",
+          "event_id": "wk-w-dragon-soldiers",
+          "place": "Smiler & dragon soldiers",
+          "label": "Smiler & dragon soldiers",
+          "locator": "The Wizard · Ch. 38",
+          "note": "Snatching Prince He-who-smiles aloft along the sea cliffs converts five hundred Osterling Dragon Soldiers into Celidon’s allies.",
+          "refs": [
+            "wk-w38"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-sword-swap",
+          "event_id": "wk-w-sword-swap",
+          "place": "Sword swap",
+          "label": "Sword swap",
+          "locator": "The Wizard · Ch. 39",
+          "note": "Beside Greenflood’s desert banks, Arnthor returns Eterne and takes Uri’s gray-flaming Sixth Fate blade for the coming clash.",
+          "refs": [
+            "wk-w39"
+          ]
+        },
+        {
+          "id": "seq-w/wk-w-river-battle",
+          "event_id": "wk-w-river-battle",
+          "place": "River Battle",
+          "label": "River Battle",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Two thousand summoned Aelf, Arnthor’s fatal triumph over the Black Caan, and helm visions culminate in Disiri’s blood embodiment.",
+          "refs": [
+            "wk-w40"
+          ]
+        },
+        {
+          "id": "seq-w/wk-letter",
+          "event_id": "wk-letter",
+          "place": "The Letter to Ben",
+          "label": "The Letter to Ben",
+          "locator": "The Wizard · Ch. 40 (framing letter; The Knight, Ch. 1)",
+          "note": "Casting Setr’s helm into dawn-lit Greenflood, Arthur Ormsby enters slow-time Aelfrice with Disiri to finish and sign his letter.",
+          "refs": [
+            "wk-w40",
+            "wk-k01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-wizard-sir-able-of-the-high-heart",
+      "volume": "the-wizard",
+      "book_title": "The Wizard",
+      "name": "Sir Able of the High Heart",
+      "major": true,
+      "time": "The Wizard · Ch. 3–40",
+      "note": "Follows Able’s continuous Volume 2 clock from twenty Skai years through the snowy pass, Lost Love, Niflheim, Greenflood, and his signed letter.",
+      "refs": [
+        "wk-w03",
+        "wk-w13",
+        "wk-w22",
+        "wk-w35",
+        "wk-w40"
+      ],
+      "visits": [
+        {
+          "id": "able-w/skai-20yr",
+          "event_id": "wk-w-20yr-skai",
+          "place": "Twenty years in Skai",
+          "label": "Two decades fighting in Skai",
+          "locator": "The Wizard · Ch. 3, 5, 18, 24",
+          "note": "Serving Valfather and Folkvangr for twenty Skai years ages Able’s hairline, opens Mimir’s backward vision of Bluestone, and wins Cloud before his restraint vow.",
+          "refs": [
+            "wk-w03",
+            "wk-w05",
+            "wk-w18",
+            "wk-w24"
+          ],
+          "cross_links": [
+            {
+              "label": "Bluestone Mimir echo",
+              "hash": "#wizard-knight-timeline?event=wk-k-bluestone"
+            },
+            {
+              "label": "Valfather’s restraint oath",
+              "hash": "#wizard-knight-oaths?item=oath-valfather"
+            }
+          ]
+        },
+        {
+          "id": "able-w/returns",
+          "event_id": "wk-w-able-returns",
+          "place": "Drakoritter drops home",
+          "label": "Dropping back under two months",
+          "locator": "The Wizard · Ch. 3",
+          "note": "Returning on winged Cloud barely weeks after Grengarm fell, Able insists he lives even as Mani and Huld whisper he comes back from death.",
+          "refs": [
+            "wk-w03"
+          ],
+          "cross_links": [
+            {
+              "label": "Cloud of Skai",
+              "hash": "#wizard-knight-oaths?item=relic-cloud"
+            },
+            {
+              "label": "Living or dead Drakoritter",
+              "hash": "#wizard-knight-oaths?item=hyp-dead-drakoritter"
+            }
+          ]
+        },
+        {
+          "id": "able-w/toug-miracle",
+          "event_id": "wk-w-toug-miracle",
+          "place": "Toug heals Fire-Aelf Baki",
+          "label": "Guiding Toug’s blood-healing of Baki",
+          "locator": "The Wizard · Ch. 4",
+          "note": "Kneeling beside stricken Baki in Bymir’s barn loft, Able directs Toug to reverse Sheerwall’s blood covenant with a cup of human blood.",
+          "refs": [
+            "wk-w04"
+          ],
+          "cross_links": [
+            {
+              "label": "Second blood covenant",
+              "hash": "#wizard-knight-oaths?item=blood-toug-baki"
+            }
+          ]
+        },
+        {
+          "id": "able-w/utgard-split",
+          "event_id": "wk-w-utgard-split",
+          "place": "Dream & Utgard split",
+          "label": "Entering Dream & dubbing Sir Svon",
+          "locator": "The Wizard · Ch. 5–6",
+          "note": "After counseling in Dream and knighting Svon with Eterne, Able parts from the Utgard embassy to honor Marder’s pass watch.",
+          "refs": [
+            "wk-w05",
+            "wk-w06"
+          ],
+          "cross_links": [
+            {
+              "label": "Pass-until-ice vow",
+              "hash": "#wizard-knight-oaths?item=oath-marder"
+            }
+          ]
+        },
+        {
+          "id": "able-w/pass-two",
+          "event_id": "wk-w-leort-woddet",
+          "place": "Leort & Woddet",
+          "label": "Holding pass vs. first two",
+          "locator": "The Wizard · Ch. 7, 9, 11",
+          "note": "Warming himself with Mice Hela and Heimir, Able cuts an aerial lance, unhorses Sir Leort, and yields a mount to mend beaten Sir Woddet.",
+          "refs": [
+            "wk-w07",
+            "wk-w09",
+            "wk-w11"
+          ],
+          "cross_links": [
+            {
+              "label": "Pass stand obligation",
+              "hash": "#wizard-knight-oaths?item=oath-marder"
+            }
+          ]
+        },
+        {
+          "id": "able-w/marder-pass",
+          "event_id": "wk-w-marder-pass",
+          "place": "Marder frees oath",
+          "label": "Released from pass-until-ice",
+          "locator": "The Wizard · Ch. 13–14",
+          "note": "Meeting black-armored Duke Marder in winter snow, Able wins formal release from his Sheerwall pass-oath and rides north toward Utgard.",
+          "refs": [
+            "wk-w13",
+            "wk-w14"
+          ],
+          "cross_links": [
+            {
+              "label": "Pass oath discharged",
+              "hash": "#wizard-knight-oaths?item=oath-marder"
+            }
+          ]
+        },
+        {
+          "id": "able-w/glennidam",
+          "event_id": "wk-w-glennidam-flight",
+          "place": "Cloud’s night sky-flight",
+          "label": "Winter night into autumn storm",
+          "locator": "The Wizard · Ch. 18",
+          "note": "Flying Ulfa home on Cloud from midwinter Jotunland into autumn rain at Glennidam, Able snatches one fleeting embrace with Disiri before returning north.",
+          "refs": [
+            "wk-w18"
+          ],
+          "cross_links": [
+            {
+              "label": "Cloud’s nocturnal flight",
+              "hash": "#wizard-knight-oaths?item=relic-cloud"
+            }
+          ]
+        },
+        {
+          "id": "able-w/lost-love",
+          "event_id": "wk-w-lost-love",
+          "place": "Lost Love & Mag’s scroll",
+          "label": "Burying Mag on Isle of Glas",
+          "locator": "The Wizard · Ch. 22",
+          "note": "Entering Thiazi’s impossible chamber, Able crosses Goldenlawn and Parka’s shore to decode Mag’s testament, bury her bones, and reclaim childhood memories.",
+          "refs": [
+            "wk-w22"
+          ],
+          "cross_links": [
+            {
+              "label": "Unread scroll planted",
+              "hash": "#wizard-knight-timeline?event=wk-k-glas-stair"
+            },
+            {
+              "label": "Mag’s two Ables",
+              "hash": "#wizard-knight-oaths?item=hyp-changeling"
+            }
+          ]
+        },
+        {
+          "id": "able-w/utgard-battle",
+          "event_id": "wk-w-battle-utgard",
+          "place": "Utgard & fog",
+          "label": "Rear guard into blinding fog",
+          "locator": "The Wizard · Ch. 23–25",
+          "note": "After Marder’s column routs Schildstarr outside Utgard, unnatural winter thaw snaps into freezing fog where Able loses track of his own companions.",
+          "refs": [
+            "wk-w23",
+            "wk-w24",
+            "wk-w25"
+          ],
+          "cross_links": [
+            {
+              "label": "Aelfrice shore after fog",
+              "hash": "#wizard-knight-timeline?event=wk-w-sea-dragons"
+            }
+          ]
+        },
+        {
+          "id": "able-w/glas-dragons",
+          "event_id": "wk-w-sea-dragons",
+          "place": "Setr slain at Glas",
+          "label": "Phantom ships off Glas",
+          "locator": "The Wizard · Ch. 26",
+          "note": "Eterne summons ghostly longships across Aelfrice’s sea; Able grants blind Vil Parka’s bowstring to strangle Setr while Alvit bears fallen Garvaon aloft.",
+          "refs": [
+            "wk-w26"
+          ],
+          "cross_links": [
+            {
+              "label": "Bowstring strangles Setr",
+              "hash": "#wizard-knight-oaths?item=relic-bowstring"
+            },
+            {
+              "label": "Setr’s final aspect",
+              "hash": "#wizard-knight-oaths?item=hyp-garsecg-setr"
+            }
+          ]
+        },
+        {
+          "id": "able-w/redhall",
+          "event_id": "wk-w-redhall-helm",
+          "place": "Redhall & helm",
+          "label": "Taking Redhall & Setr’s helm",
+          "locator": "The Wizard · Ch. 27–28",
+          "note": "Installed at Ravd’s old manor south of Goldenlawn, Able straps on Borda’s iron helm, bids tearful farewell to Disiri, and confronts Morcaine.",
+          "refs": [
+            "wk-w27",
+            "wk-w28"
+          ],
+          "cross_links": [
+            {
+              "label": "Setr’s true-sight helm",
+              "hash": "#wizard-knight-oaths?item=relic-helm"
+            }
+          ]
+        },
+        {
+          "id": "able-w/escan-lists",
+          "event_id": "wk-w-escan-morcaine",
+          "place": "Escan & lists",
+          "label": "Helm exposes hidden natures",
+          "locator": "The Wizard · Ch. 29–31",
+          "note": "During Kingsdoom’s Yeartide jousts and tense talks with Earl Marshal Escan, Setr’s helm strips illusions off Uri, cellar ogre Org, and golden Gylf.",
+          "refs": [
+            "wk-w29",
+            "wk-w30",
+            "wk-w31"
+          ],
+          "cross_links": [
+            {
+              "label": "Org under the helm",
+              "hash": "#wizard-knight-oaths?item=helm-org"
+            },
+            {
+              "label": "Uri & Baki unmasked",
+              "hash": "#wizard-knight-oaths?item=helm-uri-baki"
+            }
+          ]
+        },
+        {
+          "id": "able-w/trial",
+          "event_id": "wk-w-trial-arms",
+          "place": "Trial vs. undead Loth",
+          "label": "Beating Morcaine’s dead knight",
+          "locator": "The Wizard · Ch. 32–33",
+          "note": "Championing virgin Queen Gaynor in the bailey, Able destroys undead Sir Loth before Arnthor locks him twelve floors under Thortower.",
+          "refs": [
+            "wk-w32",
+            "wk-w33"
+          ],
+          "cross_links": [
+            {
+              "label": "Eterne seized at court",
+              "hash": "#wizard-knight-oaths?item=relic-eterne"
+            }
+          ]
+        },
+        {
+          "id": "able-w/niflheim",
+          "event_id": "wk-w-down-niflheim",
+          "place": "World 7 Niflheim",
+          "label": "Chasing Escan to World 7",
+          "locator": "The Wizard · Ch. 35",
+          "note": "Freed by Arnthor’s sorcery, Able drives Escan past Aelfrice and Muspel into color-drained Niflheim, where cosmic fire silences the Most Low God.",
+          "refs": [
+            "wk-w35"
+          ],
+          "cross_links": [
+            {
+              "label": "High-summer emergence",
+              "hash": "#wizard-knight-timeline?event=wk-w-redhall-gate"
+            },
+            {
+              "label": "Escan’s Aelfrice double",
+              "hash": "#wizard-knight-oaths?item=claim-escan-double"
+            }
+          ]
+        },
+        {
+          "id": "able-w/gate-sally",
+          "event_id": "wk-w-redhall-gate",
+          "place": "Redhall siege",
+          "label": "Breaking Valfather’s weather vow",
+          "locator": "The Wizard · Ch. 36",
+          "note": "Surfacing straight into high summer, Able summons storm wind at Redhall’s gate to rescue Idnn, Svon, and Toug despite forfeiting Skai’s favor.",
+          "refs": [
+            "wk-w36"
+          ],
+          "cross_links": [
+            {
+              "label": "Weather oath broken",
+              "hash": "#wizard-knight-oaths?item=oath-valfather"
+            }
+          ]
+        },
+        {
+          "id": "able-w/three-wishes",
+          "event_id": "wk-w-five-fates",
+          "place": "Six Fates & Lothur",
+          "label": "Bargaining with Skai Fox",
+          "locator": "The Wizard · Ch. 37",
+          "note": "South at Burning Mountain, Able hears the Six Fates legend and extracts three wishes from hidden Skai Overcyn Lothur behind Morcaine’s hanging.",
+          "refs": [
+            "wk-w37"
+          ],
+          "cross_links": [
+            {
+              "label": "Six Fates sword prophecy",
+              "hash": "#wizard-knight-oaths?item=relic-sixth-fate"
+            }
+          ]
+        },
+        {
+          "id": "able-w/swap",
+          "event_id": "wk-w-sword-swap",
+          "place": "Sword swap",
+          "label": "Reclaiming Eterne for final day",
+          "locator": "The Wizard · Ch. 39",
+          "note": "Beside Greenflood’s desert banks, Able trades Uri’s gray-glowing stolen blade for Eterne, arming himself to call Aelf hosts while Arnthor meets fate.",
+          "refs": [
+            "wk-w39"
+          ],
+          "cross_links": [
+            {
+              "label": "Eterne restored",
+              "hash": "#wizard-knight-oaths?item=relic-eterne"
+            },
+            {
+              "label": "Sixth Fate swap",
+              "hash": "#wizard-knight-oaths?item=relic-sixth-fate"
+            }
+          ]
+        },
+        {
+          "id": "able-w/greenflood",
+          "event_id": "wk-w-river-battle",
+          "place": "River Battle",
+          "label": "Blood covenant by the ford",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Calling two thousand Aelf at Greenflood, Able views Ben and bright-shadow Valfather under Setr’s helm, then feeds Disiri blood until she stays human.",
+          "refs": [
+            "wk-w40"
+          ],
+          "cross_links": [
+            {
+              "label": "Art’s blood covenant",
+              "hash": "#wizard-knight-oaths?item=blood-art-disiri"
+            },
+            {
+              "label": "Disiri under the helm",
+              "hash": "#wizard-knight-oaths?item=helm-disiri"
+            }
+          ]
+        },
+        {
+          "id": "able-w/letter",
+          "event_id": "wk-letter",
+          "place": "The Letter to Ben",
+          "label": "Stepping into Aelfrice to sign letter",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Letting Setr’s iron helm sink in dawn water, Art walks into slow-time Aelfrice with embodied Disiri to finish and sign his letter to Ben.",
+          "refs": [
+            "wk-w40",
+            "wk-k01"
+          ],
+          "cross_links": [
+            {
+              "label": "Unresolved post-war fates",
+              "hash": "#wizard-knight-oaths?item=claim-open-endings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-wizard-sir-toug",
+      "volume": "the-wizard",
+      "book_title": "The Wizard",
+      "name": "Sir Toug",
+      "major": true,
+      "time": "The Wizard · Ch. 1–40",
+      "note": "Traces young Toug from breaking Svon’s nose and healing Baki through Utgard’s smithy, Thiazi’s slave boon, Redhall’s accolade, and Greenflood.",
+      "refs": [
+        "wk-w01",
+        "wk-w04",
+        "wk-w17",
+        "wk-w19",
+        "wk-w36",
+        "wk-w40"
+      ],
+      "visits": [
+        {
+          "id": "toug-w/debut",
+          "event_id": "wk-w-toug-svon",
+          "place": "Toug’s 3rd-person debut",
+          "label": "Breaking proud Svon’s nose",
+          "locator": "The Wizard · Ch. 1–2",
+          "note": "Armed with Able’s gift Sword Breaker and claiming knighthood before Idnn, mute-cured Toug humiliates Svon along the autumn War Way.",
+          "refs": [
+            "wk-w01",
+            "wk-w02"
+          ],
+          "cross_links": [
+            {
+              "label": "Toug’s Sword Breaker",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "toug-w/miracle",
+          "event_id": "wk-w-toug-miracle",
+          "place": "Toug heals Fire-Aelf Baki",
+          "label": "Human blood heals Fire Aelf",
+          "locator": "The Wizard · Ch. 4",
+          "note": "Following Able’s whisper in Bymir’s dark barn, Toug pours his own blood into a cup to revive dying Baki, tying her oath to his.",
+          "refs": [
+            "wk-w04"
+          ],
+          "cross_links": [
+            {
+              "label": "Toug heals Baki",
+              "hash": "#wizard-knight-oaths?item=blood-toug-baki"
+            }
+          ]
+        },
+        {
+          "id": "toug-w/utgard-entry",
+          "event_id": "wk-w-utgard-split",
+          "place": "Dream & Utgard split",
+          "label": "Riding into Utgard as squire",
+          "locator": "The Wizard · Ch. 5–6",
+          "note": "Accepting service as newly knighted Svon’s squire, young Toug crosses Utgard’s fiery moat beside Beel and Idnn carrying Able’s Lothuring mace.",
+          "refs": [
+            "wk-w05",
+            "wk-w06"
+          ],
+          "cross_links": [
+            {
+              "label": "Mace borne into Utgard",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "toug-w/ivy-climb",
+          "event_id": "wk-w-utgard-combat",
+          "place": "Utgard keep melee",
+          "label": "Ivy climb & Skai oath with Baki",
+          "locator": "The Wizard · Ch. 8, 10, 12",
+          "note": "Scaling Utgard’s icy tower wall with devoted Baki, Toug seals a Skai oath alongside Ulfa and holds firm through the keep’s dark banquet melee.",
+          "refs": [
+            "wk-w08",
+            "wk-w10",
+            "wk-w12"
+          ],
+          "cross_links": [
+            {
+              "label": "Baki’s Skai oath",
+              "hash": "#wizard-knight-oaths?item=oath-baki-skai"
+            }
+          ]
+        },
+        {
+          "id": "toug-w/logi",
+          "event_id": "wk-w-jotunhome-logi",
+          "place": "Jotunhome & Logi slain",
+          "label": "Slaying Logi in winter forge",
+          "locator": "The Wizard · Ch. 15–17",
+          "note": "Alone inside Utgard’s freezing smithy while Idnn flees south, Toug shields captive child Etela and kills giant smith Logi in close combat.",
+          "refs": [
+            "wk-w15",
+            "wk-w16",
+            "wk-w17"
+          ],
+          "cross_links": [
+            {
+              "label": "Able’s sword-belt slip",
+              "hash": "#wizard-knight-oaths?item=claim-pov-slips"
+            }
+          ]
+        },
+        {
+          "id": "toug-w/boon",
+          "event_id": "wk-w-tougs-boon",
+          "place": "Toug’s slave boon",
+          "label": "Winning alternating slave boon",
+          "locator": "The Wizard · Ch. 19",
+          "note": "Turning giant court law to mercy, Toug extracts Lord Thiazi’s boon to free blind smith Vil, Lynnet, and Etela from Utgard’s benches.",
+          "refs": [
+            "wk-w19"
+          ],
+          "cross_links": [
+            {
+              "label": "Thiazi’s slave boon",
+              "hash": "#wizard-knight-oaths?item=oath-thiazi"
+            }
+          ]
+        },
+        {
+          "id": "toug-w/laemphalt",
+          "event_id": "wk-w-gilling-dies",
+          "place": "Gilling dies",
+          "label": "Losing Laemphalt in market clash",
+          "locator": "The Wizard · Ch. 20–21",
+          "note": "Defending freed slaves in Utgard’s snowy market, Toug mourns white stallion Laemphalt on the very noon King Gilling dies of two knife wounds.",
+          "refs": [
+            "wk-w20",
+            "wk-w21"
+          ],
+          "cross_links": [
+            {
+              "label": "Gilling’s double stabbing",
+              "hash": "#wizard-knight-oaths?item=hyp-gilling-murder"
+            }
+          ]
+        },
+        {
+          "id": "toug-w/glas-rescue",
+          "event_id": "wk-w-sea-dragons",
+          "place": "Setr slain at Glas",
+          "label": "Guarding Etela off Glas’s shingle",
+          "locator": "The Wizard · Ch. 26",
+          "note": "Swept into Aelfrice during the winter fog, Toug protects young woman Etela on Glas’s dark beach as Eterne’s ghost ships strike and Vil strangles Setr.",
+          "refs": [
+            "wk-w26"
+          ],
+          "cross_links": [
+            {
+              "label": "Parka’s cord kills Setr",
+              "hash": "#wizard-knight-oaths?item=relic-bowstring"
+            }
+          ]
+        },
+        {
+          "id": "toug-w/white-griffin",
+          "event_id": "wk-w-redhall-gate",
+          "place": "Redhall siege",
+          "label": "Dubbed white-griffin Sir Toug",
+          "locator": "The Wizard · Ch. 36",
+          "note": "Knighted by Prince Svon under a white griffin shield before the siege peaks, Sir Toug rides out through Redhall’s gate beside Idnn’s shieldmaidens.",
+          "refs": [
+            "wk-w36"
+          ],
+          "cross_links": [
+            {
+              "label": "Storm breaks Redhall siege",
+              "hash": "#wizard-knight-oaths?item=oath-valfather"
+            }
+          ]
+        },
+        {
+          "id": "toug-w/greenflood",
+          "event_id": "wk-w-river-battle",
+          "place": "River Battle",
+          "label": "Charging Osterlings at Greenflood",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Leading white-griffin spears onto Greenflood’s desert bank, Sir Toug helps smash the Osterling rear before returning north to wed Etela.",
+          "refs": [
+            "wk-w40"
+          ],
+          "cross_links": [
+            {
+              "label": "Toug & Etela betrothal",
+              "hash": "#wizard-knight-oaths?item=claim-open-endings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-wizard-prince-svon",
+      "volume": "the-wizard",
+      "book_title": "The Wizard",
+      "name": "Prince Svon",
+      "major": false,
+      "time": "The Wizard · Ch. 1–36",
+      "note": "Follows Svon from his humbling on Jotunland’s plain and knighting by Eterne through Baki’s blood-wine, Glas’s shore, and wedding Queen Idnn.",
+      "refs": [
+        "wk-w02",
+        "wk-w05",
+        "wk-w12",
+        "wk-w26",
+        "wk-w36"
+      ],
+      "visits": [
+        {
+          "id": "svon-w/humbled",
+          "event_id": "wk-w-toug-svon",
+          "place": "Toug’s 3rd-person debut",
+          "label": "Unhorsed on Jotunland’s brown grass",
+          "locator": "The Wizard · Ch. 1–2",
+          "note": "Proud Squire Svon challenges Toug’s claim to knighthood on the War Way and suffers a bloodied nose from Sword Breaker before Idnn’s train.",
+          "refs": [
+            "wk-w01",
+            "wk-w02"
+          ],
+          "cross_links": [
+            {
+              "label": "Toug’s mace blow",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "svon-w/dubbed",
+          "event_id": "wk-w-utgard-split",
+          "place": "Dream & Utgard split",
+          "label": "Knighted by Eterne before Utgard",
+          "locator": "The Wizard · Ch. 5–6",
+          "note": "Receiving Eterne’s accolade from Able outside Bymir’s ruin, Sir Svon takes Toug as squire and escorts Beel and Idnn across Utgard’s fire moat.",
+          "refs": [
+            "wk-w05",
+            "wk-w06"
+          ],
+          "cross_links": [
+            {
+              "label": "Svon dubbed by Eterne",
+              "hash": "#wizard-knight-oaths?item=relic-eterne"
+            }
+          ]
+        },
+        {
+          "id": "svon-w/blood-wine",
+          "event_id": "wk-w-utgard-combat",
+          "place": "Utgard keep melee",
+          "label": "Drinking Baki’s blood-laced wine",
+          "locator": "The Wizard · Ch. 12",
+          "note": "Bruised during Utgard’s dark banquet brawl where Gilling is stabbed, Sir Svon unknowingly drinks Fire-Aelf Baki’s blood mixed into his cup by Toug.",
+          "refs": [
+            "wk-w12"
+          ],
+          "cross_links": [
+            {
+              "label": "Third blood covenant",
+              "hash": "#wizard-knight-oaths?item=blood-baki-svon"
+            }
+          ]
+        },
+        {
+          "id": "svon-w/noon-death",
+          "event_id": "wk-w-gilling-dies",
+          "place": "Gilling dies",
+          "label": "Holding embassy ranks as Gilling falls",
+          "locator": "The Wizard · Ch. 20–21",
+          "note": "Steadying Celidon’s trapped retainers through Utgard’s market tumult, Sir Svon watches King Gilling expire at noon and Schildstarr seize power.",
+          "refs": [
+            "wk-w20",
+            "wk-w21"
+          ],
+          "cross_links": [
+            {
+              "label": "Utgard royal succession",
+              "hash": "#wizard-knight-oaths?item=hyp-gilling-murder"
+            }
+          ]
+        },
+        {
+          "id": "svon-w/fog-march",
+          "event_id": "wk-w-battle-utgard",
+          "place": "Utgard & fog",
+          "label": "Wounded retreat into freezing fog",
+          "locator": "The Wizard · Ch. 23–25",
+          "note": "Fighting out of Utgard’s defile beside Duke Marder, wounded Sir Svon rides south through sudden thaw and blinding frost-fog that severs the host.",
+          "refs": [
+            "wk-w23",
+            "wk-w24",
+            "wk-w25"
+          ],
+          "cross_links": [
+            {
+              "label": "Reunion off Glas",
+              "hash": "#wizard-knight-timeline?event=wk-w-sea-dragons"
+            }
+          ]
+        },
+        {
+          "id": "svon-w/glas-shore",
+          "event_id": "wk-w-sea-dragons",
+          "place": "Setr slain at Glas",
+          "label": "Rejoining rescued slaves on Glas",
+          "locator": "The Wizard · Ch. 26",
+          "note": "Riding down onto Aelfrice’s shingle beach beside Able, Sir Svon meets Toug’s boatload off Glas as Vil kills Setr and Alvit lifts Garvaon.",
+          "refs": [
+            "wk-w26"
+          ],
+          "cross_links": [
+            {
+              "label": "Garvaon lifted to Skai",
+              "hash": "#wizard-knight-oaths?item=oath-alvit"
+            }
+          ]
+        },
+        {
+          "id": "svon-w/prince",
+          "event_id": "wk-w-redhall-gate",
+          "place": "Redhall siege",
+          "label": "Wed to Idnn & holding Redhall",
+          "locator": "The Wizard · Ch. 36",
+          "note": "Elevated to Prince Svon through marriage with Queen Idnn during Able’s spring absence, he dubs Sir Toug and defends Redhall’s gate.",
+          "refs": [
+            "wk-w36"
+          ],
+          "cross_links": [
+            {
+              "label": "Summer snow breaks siege",
+              "hash": "#wizard-knight-oaths?item=oath-valfather"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-wizard-king-arnthor",
+      "volume": "the-wizard",
+      "book_title": "The Wizard",
+      "name": "King Arnthor",
+      "major": false,
+      "time": "The Wizard · Ch. 32–40",
+      "note": "Traces Celidon’s dragon-blooded king from seizing Eterne at Thortower through Burning Mountain’s rally to his fatal duel on Greenflood.",
+      "refs": [
+        "wk-w33",
+        "wk-w35",
+        "wk-w37",
+        "wk-w39",
+        "wk-w40"
+      ],
+      "visits": [
+        {
+          "id": "arnthor-w/thortower",
+          "event_id": "wk-w-trial-arms",
+          "place": "Trial vs. undead Loth",
+          "label": "Storm-eyed king seizes Eterne",
+          "locator": "The Wizard · Ch. 32–33",
+          "note": "Unable to draw Eterne himself after Able slays undead Sir Loth, dragon-eyed King Arnthor claims the sword and jails Able beneath Thortower.",
+          "refs": [
+            "wk-w32",
+            "wk-w33"
+          ],
+          "cross_links": [
+            {
+              "label": "Eterne held at Thortower",
+              "hash": "#wizard-knight-oaths?item=relic-eterne"
+            }
+          ]
+        },
+        {
+          "id": "arnthor-w/summons",
+          "event_id": "wk-w-down-niflheim",
+          "place": "World 7 Niflheim",
+          "label": "Sorcerous release beneath Thortower",
+          "locator": "The Wizard · Ch. 35",
+          "note": "Before riding east against invading Osterlings, King Arnthor opens Able’s twelfth-level cell by dragon magic, inadvertently launching Escan’s Niflheim chase.",
+          "refs": [
+            "wk-w35"
+          ],
+          "cross_links": [
+            {
+              "label": "Escan’s Niflheim flight",
+              "hash": "#wizard-knight-oaths?item=claim-escan-double"
+            }
+          ]
+        },
+        {
+          "id": "arnthor-w/burning-mtn",
+          "event_id": "wk-w-five-fates",
+          "place": "Six Fates & Lothur",
+          "label": "Wounded king rallies southern host",
+          "locator": "The Wizard · Ch. 37",
+          "note": "Holding camp beneath Burning Mountain despite battle wounds, Arnthor empowers Duke Marder as deputy while Marder relates the Six Fates legend.",
+          "refs": [
+            "wk-w37"
+          ],
+          "cross_links": [
+            {
+              "label": "Six Fates sword prophecy",
+              "hash": "#wizard-knight-oaths?item=relic-sixth-fate"
+            }
+          ]
+        },
+        {
+          "id": "arnthor-w/cliff-road",
+          "event_id": "wk-w-dragon-soldiers",
+          "place": "Smiler & dragon soldiers",
+          "label": "Dragon wrath checks eastern advance",
+          "locator": "The Wizard · Ch. 38",
+          "note": "Marching toward Greenflood’s desert flank as Able captures Prince He-who-smiles, Arnthor’s flashing sorcerous command holds Celidon’s bruised line together.",
+          "refs": [
+            "wk-w38"
+          ],
+          "cross_links": [
+            {
+              "label": "Smiler’s open fate",
+              "hash": "#wizard-knight-oaths?item=claim-open-endings"
+            }
+          ]
+        },
+        {
+          "id": "arnthor-w/sword-swap",
+          "event_id": "wk-w-sword-swap",
+          "place": "Sword swap",
+          "label": "Confessing Muspel blood & sword trade",
+          "locator": "The Wizard · Ch. 39",
+          "note": "Admitting his Muspel water-dragon mother beside Greenflood’s tents, Arnthor restores Eterne to Able and accepts Uri’s gray-flaming Sixth Fate blade.",
+          "refs": [
+            "wk-w39"
+          ],
+          "cross_links": [
+            {
+              "label": "Thirsting sixth-fate blade",
+              "hash": "#wizard-knight-oaths?item=relic-sixth-fate"
+            }
+          ]
+        },
+        {
+          "id": "arnthor-w/caan-falls",
+          "event_id": "wk-w-river-battle",
+          "place": "River Battle",
+          "label": "Slaying the Black Caan & cremation",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Turning Osterling dragons at Greenflood, King Arnthor cuts down the Black Caan with the Sixth Fate blade and dies, leaving Celidon’s crown vacant.",
+          "refs": [
+            "wk-w40"
+          ],
+          "cross_links": [
+            {
+              "label": "Vacant Celidon throne",
+              "hash": "#wizard-knight-oaths?item=claim-open-endings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-wizard-queen-disiri",
+      "volume": "the-wizard",
+      "book_title": "The Wizard",
+      "name": "Queen Disiri",
+      "major": false,
+      "time": "The Wizard · Glossary & Ch. 18–40",
+      "note": "Follows Moss-Aelf Queen Disiri from the glossary’s changeling admission and Redhall’s snow farewell to blood-embodied permanence in Aelfrice.",
+      "refs": [
+        "wk-w-gloss",
+        "wk-w18",
+        "wk-w22",
+        "wk-w28",
+        "wk-w40"
+      ],
+      "visits": [
+        {
+          "id": "disiri-w/glossary",
+          "event_id": "wk-w-glossary",
+          "place": "Vol. 2 glossary",
+          "label": "Changeling exchange openly confessed",
+          "locator": "The Wizard · Glossary",
+          "note": "Volume 2’s retrospective glossary explicitly confirms Queen Disiri swapped Bold Berthold’s infant brother for Art before raising him in Aelfrice.",
+          "refs": [
+            "wk-w-gloss"
+          ],
+          "cross_links": [
+            {
+              "label": "Two-Able changeling knot",
+              "hash": "#wizard-knight-oaths?item=hyp-changeling"
+            }
+          ]
+        },
+        {
+          "id": "disiri-w/glennidam",
+          "event_id": "wk-w-glennidam-flight",
+          "place": "Cloud’s night sky-flight",
+          "label": "Autumn embrace beside reaped barley",
+          "locator": "The Wizard · Ch. 18",
+          "note": "Stepping from mossy woods beneath autumn rain when Cloud lands at Glennidam, Disiri holds Able briefly before his return to winter Utgard.",
+          "refs": [
+            "wk-w18"
+          ],
+          "cross_links": [
+            {
+              "label": "Cloud’s night flight",
+              "hash": "#wizard-knight-oaths?item=relic-cloud"
+            }
+          ]
+        },
+        {
+          "id": "disiri-w/garden",
+          "event_id": "wk-w-lost-love",
+          "place": "Lost Love & Mag’s scroll",
+          "label": "Childhood garden restored on Glas",
+          "locator": "The Wizard · Ch. 22",
+          "note": "Mag’s sealed paper in the Room of Lost Love restores Able’s memory of Disiri’s tree-towered garden, showing why she watched him from boyhood.",
+          "refs": [
+            "wk-w22"
+          ],
+          "cross_links": [
+            {
+              "label": "Mag’s testament on Glas",
+              "hash": "#wizard-knight-oaths?item=hyp-changeling"
+            }
+          ]
+        },
+        {
+          "id": "disiri-w/redhall",
+          "event_id": "wk-w-redhall-helm",
+          "place": "Redhall & helm",
+          "label": "Tearful parting across snowy meadows",
+          "locator": "The Wizard · Ch. 27–28",
+          "note": "Visiting Able at Sir Ravd’s old manor of Redhall, Queen Disiri parts from him in tears across three white meadows before Morcaine summons him.",
+          "refs": [
+            "wk-w27",
+            "wk-w28"
+          ],
+          "cross_links": [
+            {
+              "label": "Setr’s true-sight helm",
+              "hash": "#wizard-knight-oaths?item=relic-helm"
+            }
+          ]
+        },
+        {
+          "id": "disiri-w/message",
+          "event_id": "wk-w-trial-arms",
+          "place": "Trial vs. undead Loth",
+          "label": "Message delivered to King Arnthor",
+          "locator": "The Wizard · Ch. 32–33",
+          "note": "Even while absent from Kingsdoom’s lists, Disiri’s warning reaches dragon-eyed King Arnthor through Able right before Thortower’s iron gate shuts.",
+          "refs": [
+            "wk-w32",
+            "wk-w33"
+          ],
+          "cross_links": [
+            {
+              "label": "Aelfrice queen’s envoy",
+              "hash": "#wizard-knight-oaths?item=oath-disiri"
+            }
+          ]
+        },
+        {
+          "id": "disiri-w/blood",
+          "event_id": "wk-w-river-battle",
+          "place": "River Battle",
+          "label": "Embodied by Art’s blood at Greenflood",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Drinking from Art’s cut arm beside Greenflood after the battle, Disiri anchors herself so firmly she stays human even through Setr’s helm.",
+          "refs": [
+            "wk-w40"
+          ],
+          "cross_links": [
+            {
+              "label": "Fourth blood covenant",
+              "hash": "#wizard-knight-oaths?item=blood-art-disiri"
+            },
+            {
+              "label": "Disiri under Setr’s helm",
+              "hash": "#wizard-knight-oaths?item=helm-disiri"
+            }
+          ]
+        },
+        {
+          "id": "disiri-w/aelfrice-home",
+          "event_id": "wk-letter",
+          "place": "The Letter to Ben",
+          "label": "Slow-time life in Aelfrice with Art",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Walking down into Aelfrice alongside Art and puppy Farvan, embodied Disiri shares the quiet writing present while they wait for Sir Michael.",
+          "refs": [
+            "wk-w40"
+          ],
+          "cross_links": [
+            {
+              "label": "Life in slow-time Aelfrice",
+              "hash": "#wizard-knight-oaths?item=claim-open-endings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-the-wizard-arts-letter-hidden-frame",
+      "volume": "the-wizard",
+      "book_title": "The Wizard",
+      "name": "Art’s Letter & Hidden Frame",
+      "major": false,
+      "time": "The Wizard · Glossary & Ch. 1–40",
+      "note": "Maps the retrospective Aelfrice writing present, composite third-person slips, Mag’s scroll, and the Greenflood campfire loop.",
+      "refs": [
+        "wk-w-gloss",
+        "wk-w01",
+        "wk-w16",
+        "wk-w22",
+        "wk-w40"
+      ],
+      "visits": [
+        {
+          "id": "frame-w/w-gloss",
+          "event_id": "wk-w-glossary",
+          "place": "Vol. 2 glossary",
+          "label": "Retrospective Vol. 2 glossary",
+          "locator": "The Wizard · Epigraph & Glossary",
+          "note": "Compiling 120 names in Aelfrice after the war, Art defines Nerthis before meeting her in sequence and openly admits Disiri’s changeling swap.",
+          "refs": [
+            "wk-w-epi",
+            "wk-w-gloss"
+          ],
+          "cross_links": [
+            {
+              "label": "Post-plot glossary proof",
+              "hash": "#wizard-knight-oaths?item=claim-glossaries"
+            }
+          ]
+        },
+        {
+          "id": "frame-w/skai-gap",
+          "event_id": "wk-w-20yr-skai",
+          "place": "Twenty years in Skai",
+          "label": "Unshown twenty-year hinge",
+          "locator": "The Wizard · Ch. 3, 5, 18, 24",
+          "note": "Able skips two full Skai decades between volumes, leaking fragments of Folkvangr, Modgud’s bridge, and spring Mimir only in late conversations.",
+          "refs": [
+            "wk-w03",
+            "wk-w05",
+            "wk-w18",
+            "wk-w24"
+          ],
+          "cross_links": [
+            {
+              "label": "Skai return ambiguity",
+              "hash": "#wizard-knight-oaths?item=hyp-dead-drakoritter"
+            }
+          ]
+        },
+        {
+          "id": "frame-w/pov-shift",
+          "event_id": "wk-w-toug-svon",
+          "place": "Toug’s 3rd-person debut",
+          "label": "Composite third-person mask",
+          "locator": "The Wizard · Ch. 1–2",
+          "note": "Promising Ben he assembled Toug’s doings from others’ talk, Able launches ten chapters of third-person focalization across northern Jotunland.",
+          "refs": [
+            "wk-w01",
+            "wk-w02"
+          ],
+          "cross_links": [
+            {
+              "label": "Composite narration frame",
+              "hash": "#wizard-knight-oaths?item=claim-pov-slips"
+            }
+          ]
+        },
+        {
+          "id": "frame-w/pov-slip",
+          "event_id": "wk-w-jotunhome-logi",
+          "place": "Jotunhome & Logi slain",
+          "label": "First-person belt slip",
+          "locator": "The Wizard · Ch. 15–17",
+          "note": "Inside Toug’s solitary Utgard thoughts, the sudden phrase “my old sword belt” betrays Able writing every third-person page himself.",
+          "refs": [
+            "wk-w15",
+            "wk-w16",
+            "wk-w17"
+          ],
+          "cross_links": [
+            {
+              "label": "Smoking-gun POV slip",
+              "hash": "#wizard-knight-oaths?item=claim-pov-slips"
+            }
+          ]
+        },
+        {
+          "id": "frame-w/mag-memory",
+          "event_id": "wk-w-lost-love",
+          "place": "Lost Love & Mag’s scroll",
+          "label": "Erased childhood restored",
+          "locator": "The Wizard · Ch. 22",
+          "note": "Reading Mag’s sealed Celidon paper on Glas restores the Aelfrice garden Parka stole in Chapter 1, reframing Bold Berthold’s vanished brother.",
+          "refs": [
+            "wk-w22"
+          ],
+          "cross_links": [
+            {
+              "label": "Two-Able changeling knot",
+              "hash": "#wizard-knight-oaths?item=hyp-changeling"
+            }
+          ]
+        },
+        {
+          "id": "frame-w/helm-lens",
+          "event_id": "wk-w-redhall-helm",
+          "place": "Redhall & helm",
+          "label": "True-sight mirror enters letter",
+          "locator": "The Wizard · Ch. 27–28",
+          "note": "Putting on Setr’s battered iron helm at Redhall gives Able the optical test that will expose every world’s hidden nature by Greenflood.",
+          "refs": [
+            "wk-w27",
+            "wk-w28"
+          ],
+          "cross_links": [
+            {
+              "label": "Setr’s Old Helm",
+              "hash": "#wizard-knight-oaths?item=relic-helm"
+            }
+          ]
+        },
+        {
+          "id": "frame-w/campfire-ben",
+          "event_id": "wk-w-river-battle",
+          "place": "River Battle",
+          "label": "Ben seen beside fire",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Through Setr’s helm at Greenflood, rejuvenated Berthold beside young Gerda becomes Ben by a campfire, triggering Volume 1’s opening salutation.",
+          "refs": [
+            "wk-w40"
+          ],
+          "cross_links": [
+            {
+              "label": "Opening address to Ben",
+              "hash": "#wizard-knight-timeline?event=wk-k-crossing"
+            },
+            {
+              "label": "Berthold / Ben helm vision",
+              "hash": "#wizard-knight-oaths?item=helm-berthold-ben"
+            }
+          ]
+        },
+        {
+          "id": "frame-w/art-signs",
+          "event_id": "wk-letter",
+          "place": "The Letter to Ben",
+          "label": "Arthur Ormsby closes letter",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Sinking the helm in Greenflood, Art steps into Aelfrice with blood-embodied Disiri and puppy Farvan, signing his true name before Michael’s departure.",
+          "refs": [
+            "wk-w40"
+          ],
+          "cross_links": [
+            {
+              "label": "Valfather’s bright shadow",
+              "hash": "#wizard-knight-oaths?item=helm-valfather"
+            },
+            {
+              "label": "Unresolved post-war fates",
+              "hash": "#wizard-knight-oaths?item=claim-open-endings"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -74,11 +74,14 @@ Because *The Solar Cycle* links 12 volumes across millennia via reincarnation, m
 3. **Triple Sequence & Cross-World Epoch Order:** Explicitly verify **Whorl departure (Typhon’s reign on Urth) -> Severian’s New Sun & Ushas Flood -> Long Sun Exodus -> Blue & Green settlement**, keeping the **Stone Town paradox** (Severian visits ruined Stone Town before living there earlier in time as Apu-Punchau) and *Tzadkiel* ship relativistic/retrograde leaps cleanly indexed without fabricated year multipliers.
 4. **Three-Theater Spatial Matrix:** Maintain separate canonical place & movement sub-tables for (a) **Urth / Commonwealth & Ushas** (Nessus Citadel -> Saltus -> House Absolute -> Thrax -> Mountains -> Ascian North -> Stone Town -> *Tzadkiel*), (b) **The Whorl** (cylinder geometry, Sun Street, Viron, Trivigaunte, Limna, Lake Limna, Mainframe tunnels, Airships & Landers), and (c) **Blue & Green** (New Viron, Gaon, Blanko, Dorp, Pajarocu, Soldo, Red River, Green’s cities & Inhumi flights).
 
+### Stage 2.5 — Canonical Non-Visual Source Emission (`sources/solar-cycle/`)
+Before authoring any Stage 4 renderer, emit the leakage-free, completely non-visual public source layer under `sources/solar-cycle/` (`manifest.json`, `citations.json`, `entities.json`, `geography.json`, `itineraries.json`, `chronology.json`, `structures.json`, plus `sheets/{urth,solar-whorl,solar-blue-green,solar-cycle-genealogy,solar-cycle-timeline,solar-cycle-epistemic}.json`) conforming strictly to [`docs/sources.md`](../../../../docs/sources.md) — carrying zero pixel coordinates, SVG paths, colors, or styling, and including rich architectural/lighting/cylinder/flora/fauna motif prose from Stage 1 over-extraction (`spatial_topology`, `material_culture_and_motifs`, `world_systems_and_rules`).
+
 ---
 
-## 4. Stage 3 & Stage 4 — Clean-Slate Blueprint & Benchmark Craft Execution
+## 4. Stage 3 & Stage 4 — Clean-Slate Blueprint, Pure Visual Renderers & Benchmark Craft Execution
 
-Author `$CORPUS_DIR/extractions/solar-cycle/cold-room/blueprint.md` guaranteeing **`>= 98%` (target `100%`, `327/327` units)** coverage across a modular generator suite (`tools/generators/solar-cycle.js` + `tools/generators/solar-cycle/{common,urth,whorl,blue-green,genealogy,timeline,epistemic}.js`, zero legacy reads).
+Author `$CORPUS_DIR/extractions/solar-cycle/cold-room/blueprint.md` and emit `sources/solar-cycle/sheets/<sheet-id>.json` guaranteeing **`>= 98%` (target `100%`, `327/327` units)** coverage across a modular pure-renderer suite (`tools/generators/solar-cycle.js` + `tools/generators/solar-cycle/{common,urth,whorl,blue-green,genealogy,timeline,epistemic}.js`) loading 100% of literary facts strictly from `sources/solar-cycle/` via `tools/kit/source.js` (zero legacy reads, zero hardcoded literary facts). Any missing literary detail found during visual craft QA MUST enrich `sources/solar-cycle/` and be logged in [`../EXTRACTION-GAPS.md`](../EXTRACTION-GAPS.md).
 
 ### Staged Stage 4 Craft Contract (Strictly 1 Spatial Map per Dedicated Worker!)
 - **Spatial Map 1 — `urth` (`land`, 5 books — dedicated worker):** Continuous unbroken `Severian` route per volume (`routes[0]`, `major: true`) + solo companion routes (`Dorcas`, `Agia`, `Dr. Talos`, `Baldanders`, `Jolenta`, `Jonas`, `Master Palaemon`, `Thecla`, `Hethor`, `Valeria`, `Tzadkiel`), progressive `minZoom` tiers for Nessus & the Citadel, preserving the Stone Town chronological order.
@@ -99,7 +102,8 @@ ONLY after Stage 4 passes visual QA, reconcile against `HEAD`:
    - `archive`: `#solar-cycle-timeline?event=sc-necropolis`, `#solar-cycle-timeline?event=sc-autarch-memoir`, `#solar-cycle-epistemic?preset=narrator-mask-veil`
    - `selves`: `#solar-cycle-genealogy?preset=blue-green-silkhorn-panel`
    - All `6` live sheet IDs (`urth`, `solar-whorl`, `solar-blue-green`, `solar-cycle-genealogy`, `solar-cycle-timeline`, `solar-cycle-epistemic`), all `12` work entries in `data/works/memory.json`, and canon checks in `tests/solar-cycle.test.js` (Stone Town ruin before Apu-Punchau, Citadel zoom persistence, male Caldé Tussah, Whorl prior to Ushas, reading contracts `#171–#182`).
-2. **Corpus & Anti-Leakage Gates:**
+2. **Corpus, Source-Separation & Anti-Leakage Gates:**
+   - Register `solar-cycle` with `"status": "separated"` in `sources/registry.json` and pass `node tools/check-sources.js --group solar-cycle` (`0` visual leaks, `100%` rendered traceability, pure-renderer `kit/source` check).
    - Track B Tor Books citations (`(unit, p)` + print pages where present in source EPUB); `node tools/cite-check.js --group solar-cycle` (`0/0`).
    - Full-corpus `check_leakage.py` (`0` verbatim `>= 12`-word spans, `0` forbidden paths).
    - `node tools/guide.js --check`, `node tools/depth.js --write research/depth-audit.json && node tools/depth.js --check`, `node tools/lint-canon.js`, byte-idempotence, and full `node --test tests/*.test.js` (reconciling local-book counters in `tests/{evidence,guide,inventory}.test.js` if `solar-cycle-epistemic` adds a brand-new `book-01.json`).

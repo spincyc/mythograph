@@ -106,3 +106,24 @@ Explicit directed edge list linking units across the entire book:
 - `summary` (concise plain English)
 
 **Stage 2 Gate:** Every single narrative unit (`u01..uNN`, across all volumes in scope) must participate in at least one Matrix 1 sequence entry AND at least one cross-chapter or cross-book link (unless truly isolated front/back matter). Zero unresolved contradictions between atomic chapter files may survive into Stage 3; genuine authorial timeline contradictions (such as Burn's Sleep calendar seams or frame-narrator date slips) MUST be preserved explicitly in Matrix 5 / `calendar-seams.md` rather than silently harmonized.
+
+---
+
+## Stage 2.5 — Canonical Non-Visual Source Emission (`sources/<group>/`)
+
+Immediately after Stage 2 passes its gate (and before authoring any visual sheet or layout coordinates), compile the private Cross-Index into the canonical public non-visual source directory specified in [`docs/sources.md`](../../../../docs/sources.md):
+
+| Public Source File | Fed Directly From Stage 2 Matrices & Over-Extraction Fields |
+| --- | --- |
+| `sources/<group>/manifest.json` | Stage 0 edition manifest (`provenance: "cold-room-primary"`), volume inventory, initial revision entry, and (after Stage 3) sheet roster |
+| `sources/<group>/citations.json` | Symbolic Track B `cite_id -> citation` catalog + `unit_coverage` ledger proving `>= 95%` (target `100%`) primary unit coverage (`structure_ids`, `place_ids`, `visit_ids`, `entity_ids`, `event_ids`) |
+| `sources/<group>/entities.json` | Matrix 2 + `entities.json` registry: houses, full real-cast entities (`forms[]`, `physical_and_visual_motifs`, `dp_vs_narrative`), unions, typed relationships, and optional genealogy tours |
+| `sources/<group>/geography.json` | Matrix 4 + `spatial_topology` + `material_culture_and_motifs`: theaters (`elevation_layers`, `lighting_and_atmosphere`, `architectural_and_natural_motifs`), places (Earth-only `real_geo: { lat, lon }`, `within`, `material_and_architectural_description`), topological `connections`, and `regions_of_interest` |
+| `sources/<group>/itineraries.json` | Matrix 4 ordered per-volume protagonist + solo companion routes and scene-level visits (`<route>/<visit>` IDs, original `< 45`-word prose, symbolic `refs[]`, semantic `cross_links[]`) |
+| `sources/<group>/chronology.json` | Matrix 1 Triple Sequence (`reading_order`, `story_order`, `calendar_date`), explicit `calendar_seams`, eras, tracks, spans, `frame_interruptions`, temporal links, and timeline tours |
+| `sources/<group>/structures.json` | Matrix 3 + Matrix 5 + `world_systems_and_rules` + `material_culture_and_motifs`: `custody_chains`, `epistemic_threads`, `hypotheses`, `systems_and_motifs` (including non-visual emblem prose), clickable `items`, `links`, `presets`, and curated board tours |
+
+**Stage 2.5 Hard Exit Gate:**
+- Zero forbidden visual keys (`at`, `box`, `x`, `y`, `via`, `coast`, `color`, `tint`, `minZoom`, `shape`, `d`, inline SVG paths, hex colors) verified by `tools/kit/source.js` (`validateNonVisualTree`).
+- Zero private corpus repo names, local filesystem paths, raw ebook filenames, internal SHA-256 hashes, or `>= 12`-word verbatim spans.
+- Every citation reference inside `sources/<group>/` uses a symbolic `cite_id` defined in `citations.json` (zero raw numeric indices).

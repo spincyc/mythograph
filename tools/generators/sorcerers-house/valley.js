@@ -1,34 +1,143 @@
-// Sheet 2: sorcerers-house-medicine-man (Medicine Man & the River Valley)
-// Cold-room Stage 4 land sheet derived strictly from the 46-unit primary-text extraction.
+// Sheet 2: sorcerers-house-medicine-man (Pure Visual River-Valley Land Renderer)
+// Loads all valley settlements, estimates, details, regions, topological road & break passages,
+// 9 single-character routes, 85 visits, headings, and Track B citations strictly from
+// sources/sorcerers-house/ via tools/kit/source.js.
+// Holds ONLY hydrology, Brompton Lake, organic multi-lobed woodlands/marshes, roads, blocks,
+// landmark drawings, coordinates, zoom thresholds, and passage bends.
 "use strict";
 
-const path = require("path");
+const path = require("node:path");
 const { round, smooth, group, shape, line } = require("../../kit/shapes");
 const { house, bridge } = require("../../kit/buildings");
 const { faults, weigh, tidy } = require("../../kit/write");
-const {
-  BRIEF,
-  TITLE,
-  AUTHOR,
-  CATEGORY,
-  CITE,
-  IDS,
-  writeJSON,
-  writeStage,
-  curly,
-  sourceTable,
-  resolveSheetDir,
-} = require("./common");
+const { loadSheetSource, buildSourceIndex, resolveCitations, scopeFilter } = require("../../kit/source");
+const { GROUP_ID, writeJSON, writeStage, resolveSheetDir } = require("./common");
 
-const SHEET_ID = IDS.sheets.valley;
-const SHEET_NAME = "Medicine Man & the River Valley";
-const TL = (id) => {
-  if (!IDS.events.includes(id)) throw new Error(`Unknown timeline event ID: ${id}`);
-  return `#${IDS.sheets.timeline}?event=${id}`;
+const SHEET_ID = "sorcerers-house-medicine-man";
+
+const PLACE_LAYOUT = {
+  // Medicine Man town core (12 settlements)
+  "mm-trelawny-office":   { at: [252, 294], offset: [11, -9] },
+  "mm-police-hq":         { at: [332, 314], offset: [9, -4],  minZoom: 1.35 },
+  "mm-library-courthouse": { at: [286, 336], offset: [9, 5],  minZoom: 1.45 },
+  "mm-broad-street":      { at: [196, 344], offset: [10, -7] },
+  "mm-country-hill":      { at: [236, 378], offset: [-10, 6], minZoom: 1.45 },
+  "mm-hilton":            { at: [328, 372], offset: [9, 6],   minZoom: 1.35 },
+  "mm-diner":             { at: [158, 386], offset: [-10, 5], minZoom: 1.45 },
+  "mm-garden-happiness":  { at: [274, 418], offset: [9, 5],   minZoom: 1.45 },
+  "mm-hospital":          { at: [364, 436], offset: [9, 5] },
+  "mm-finn-house":        { at: [226, 466], offset: [9, 5] },
+  "mm-aaaa-autos":        { at: [132, 496], offset: [9, 5],   minZoom: 1.35 },
+  "mm-airport":           { at: [114, 598], offset: [10, 4] },
+  // South-bank Riverpath Road, Inland & North-bank hubs (9 settlements)
+  "mm-riverman-inn":       { at: [432, 382], offset: [0, -14] },
+  "mm-black-house":        { at: [514, 398], offset: [12, 4] },
+  "mm-mrs-nabers":         { at: [548, 444], offset: [10, 6] },
+  "mm-two-miles-downriver": { at: [664, 456], offset: [10, 6] },
+  "mm-martha-star":        { at: [666, 682], offset: [10, 4] },
+  "mm-gun-range":          { at: [878, 728], offset: [10, 4] },
+  "mm-port-saint-jude":    { at: [1168, 502], offset: [-12, 16] },
+  "mm-lakeshore-inn":      { at: [392, 742], offset: [12, -6] },
+  "mm-skotos-strip":       { at: [818, 372], offset: [10, -9] },
+  // 5 estimates
+  "mm-building-19":       { at: [62, 434] },
+  "mm-kiki-woods":        { at: [242, 654] },
+  "mm-ruined-church":     { at: [194, 838] },
+  "mm-wolf-pack-road":    { at: [518, 842] },
+  "mm-george-millie-home": { at: [1146, 224] },
+  // 10 zoom-gated minor details
+  "mm-det-all-sports":    { at: [176, 428], offset: [-8, 5],  minZoom: 1.7 },
+  "mm-det-walmart":       { at: [148, 542], offset: [8, 4],   minZoom: 1.7 },
+  "mm-det-high-school":   { at: [302, 476], offset: [8, 4],   minZoom: 1.8 },
+  "mm-det-post-office":   { at: [222, 314], offset: [-8, -5], minZoom: 1.8 },
+  "mm-det-greenwood-road": { at: [688, 286], offset: [-8, -6], minZoom: 1.5 },
+  "mm-det-old-willow":    { at: [936, 312], offset: [8, -6],  minZoom: 1.5 },
+  "mm-det-psj-bridge":    { at: [1162, 468], offset: [10, -8], minZoom: 1.5 },
+  "mm-det-riverscene":    { at: [776, 318], offset: [8, -5],  minZoom: 1.6 },
+  "mm-det-big-woods":     { at: [548, 122], offset: [8, 4],   minZoom: 1.5 },
+  "mm-det-little-wood":   { at: [524, 356], offset: [8, -4],  minZoom: 1.6 },
 };
-const LT = (id) => {
-  if (!IDS.letterItems.includes(id)) throw new Error(`Unknown letter board item ID: ${id}`);
-  return `#${IDS.sheets.letters}?item=${id}`;
+
+const HEADING_LAYOUT = {
+  "mm-title-1": [636, 336, 10, 14],
+  "mm-title-2": [356, 804, -5, 15],
+  "mm-title-3": [804, 266, 6,  11],
+  "mm-title-4": [918, 456, 8,  12],
+  "mm-title-5": [182, 232, 0,  15.5],
+  "mm-title-6": [1214, 438, 0, 14],
+  "mm-title-7": [1038, 306, 16, 11],
+};
+
+const REGION_BOX = {
+  "reg-mm-town-core":       [92,   224, 324, 326],
+  "reg-mm-riverpath":       [396,  304, 356, 232],
+  "reg-mm-skotos-strip":    [644,  214, 376, 226],
+  "reg-mm-port-saint-jude": [1036, 366, 310, 240],
+  "reg-mm-brompton-lake":   [134,  566, 496, 344],
+};
+
+const ROUTE_TINT = {
+  "sorcerers-house-valley-rt-01": "#9e3b2e",
+  "sorcerers-house-valley-rt-02": "#2e6b72",
+  "sorcerers-house-valley-rt-03": "#48598a",
+  "sorcerers-house-valley-rt-04": "#7a5328",
+  "sorcerers-house-valley-rt-05": "#6d3b66",
+  "sorcerers-house-valley-rt-06": "#3e7850",
+  "sorcerers-house-valley-rt-07": "#2e7b7e",
+  "sorcerers-house-valley-rt-08": "#946b2d",
+  "sorcerers-house-valley-rt-09": "#584b6e",
+};
+
+const PASSAGE_VIA = {
+  "conn-mm-08": [[472, 390]],
+  "conn-mm-09": [[532, 422]],
+  "conn-mm-10": [[438, 404], [308, 372]],
+  "conn-mm-11": [[348, 488], [526, 588]],
+  "conn-mm-12": [[544, 718], [462, 738]],
+  "conn-mm-13": [[418, 636], [468, 504]],
+  "conn-mm-14": [[494, 486], [568, 612]],
+  "conn-mm-15": [[404, 386], [312, 378]],
+  "conn-mm-16": [[442, 412], [682, 466], [964, 522]],
+  "conn-mm-17": [[1162, 468], [1124, 376], [968, 318], [866, 304]],
+  "conn-mm-18": [[948, 316], [1142, 394], [1162, 468], [948, 524], [662, 464]],
+  "conn-mm-19": [[386, 428], [248, 476]],
+  "conn-mm-20": [[154, 408], [202, 336]],
+  "conn-mm-21": [[262, 424], [306, 536], [268, 594]],
+  "conn-mm-22": [[294, 712]],
+  "conn-mm-23": [[296, 738], [228, 768]],
+  "conn-mm-24": [[304, 882], [418, 878]],
+  "conn-mm-25": [[482, 728], [386, 588], [286, 502]],
+  "conn-mm-26": [[252, 444]],
+  "conn-mm-27": [[396, 404]],
+  "conn-mm-28": [[414, 376], [344, 352]],
+  "conn-mm-29": [[398, 386], [486, 422]],
+  "conn-mm-30": [[558, 542], [612, 624]],
+  "conn-mm-31": [[774, 714]],
+  "conn-mm-32": [[644, 654], [438, 514], [268, 434]],
+  "conn-mm-33": [[448, 404], [786, 496], [1162, 468], [1084, 352], [924, 306]],
+  "conn-mm-34": [[274, 488], [362, 616]],
+  "conn-mm-35": [[376, 614], [348, 486]],
+  "conn-mm-36": [[516, 428], [848, 516]],
+  "conn-mm-37": [[946, 316], [1162, 468], [864, 518], [464, 398], [336, 336]],
+  "conn-mm-38": [[462, 796]],
+  "conn-mm-39": [[446, 668], [358, 526]],
+  "conn-mm-40": [[438, 422]],
+  "conn-mm-41": [[302, 408]],
+  "conn-mm-42": [[422, 386]],
+  "conn-mm-43": [[398, 354], [312, 318]],
+  "conn-mm-44": [[294, 304]],
+  "conn-mm-45": [[330, 344]],
+  "conn-mm-46": [[434, 362]],
+  "conn-mm-47": [[558, 536], [712, 684]],
+  "conn-mm-48": [[1022, 644], [1162, 468], [1062, 346], [916, 306]],
+  "conn-mm-49": [[528, 594], [552, 728]],
+  "conn-mm-50": [[756, 718], [1024, 622], [1162, 468], [1056, 344], [912, 306]],
+  "conn-mm-51": [[306, 398], [268, 444]],
+  "conn-mm-52": [[192, 428]],
+  "conn-mm-53": [[292, 394], [418, 392]],
+  "conn-mm-54": [[246, 474], [344, 594]],
+  "conn-mm-55": [[176, 514], [264, 434]],
+  "conn-mm-56": [[588, 448]],
 };
 
 // Build an organic multi-lobed polygon from explicit control lobes/indentations
@@ -748,1216 +857,118 @@ function buildValley(outBase) {
     )
   );
 
-  // ---- 8. PLACES: 21 Settlements, 5 Estimates, 10 Details, 7 Titles, 5 Regions ----
-  // Town core addresses are thoughtfully spaced and tiered with minZoom so zoom-1 reads cleanly with zero collisions.
-  const settlements = {
-    // Medicine Man town core
-    "Urban Trelawny (271 Wilson)": { at: [252, 294], offset: [11, -9], kind: "landmark" },
-    "Police HQ & Jail": { at: [332, 314], offset: [9, -4], minZoom: 1.35, kind: "landmark" },
-    "Public Library & Courthouse": { at: [286, 336], offset: [9, 5], minZoom: 1.45, kind: "landmark" },
-    "Broad Street (Pawnshop & Jewelers)": { at: [196, 344], offset: [10, -7], kind: "city" },
-    "Country Hill Real Estate": { at: [236, 378], offset: [-10, 6], minZoom: 1.45, kind: "landmark" },
-    "Medicine Man Hilton": { at: [328, 372], offset: [9, 6], minZoom: 1.35, kind: "city" },
-    "Medicine Man Diner": { at: [158, 386], offset: [-10, 5], minZoom: 1.45, kind: "landmark" },
-    "Garden of Happiness": { at: [274, 418], offset: [9, 5], minZoom: 1.45, kind: "landmark" },
-    "Hospital Parking Lot": { at: [364, 436], offset: [9, 5], kind: "landmark" },
-    "Eight Eleven Walnut (Finn House)": { at: [226, 466], offset: [9, 5], kind: "landmark" },
-    "AAAA Autos of the World": { at: [132, 496], offset: [9, 5], minZoom: 1.35, kind: "landmark" },
-    "Medicine Man Airport": { at: [114, 598], offset: [10, 4], kind: "landmark" },
+  // ---- 8. SEMANTIC PLACES, TITLES & REGIONS FROM sources/sorcerers-house/ ----
+  const { group: srcGroup, sheet } = loadSheetSource(GROUP_ID, SHEET_ID);
+  const settlements = {};
+  const estimates = {};
+  const details = {};
 
-    // South-bank Riverpath Road, Inland & North-bank hubs
-    "Riverman Inn (15 Riverpath)": { at: [432, 382], offset: [0, -14], kind: "illustrated" },
-    "The Black House (1300 Riverpath)": { at: [514, 398], offset: [12, 4], major: true, kind: "illustrated" },
-    "Old Mrs. Naber’s": { at: [548, 444], offset: [10, 6], kind: "landmark" },
-    "House Two Miles Downriver": { at: [664, 456], offset: [10, 6], kind: "landmark" },
-    "Martha Murrey’s & Star Paxton’s": { at: [666, 682], offset: [10, 4], kind: "landmark" },
-    "Gun Range Outside Town": { at: [878, 728], offset: [10, 4], kind: "battlefield" },
-    "Port Saint Jude (116 Main)": { at: [1168, 502], offset: [-12, 16], major: true, kind: "port" },
-    "Lakeshore Inn (Brompton Lake)": { at: [392, 742], offset: [12, -6], major: true, kind: "illustrated" },
-    "Skotos Strip Riverbank": { at: [818, 372], offset: [10, -9], major: true, kind: "battlefield" },
-  };
+  for (const p of scopeFilter(srcGroup.geography.places, sheet.scope.place_ids)) {
+    const lay = PLACE_LAYOUT[p.id];
+    if (!lay) throw new Error(`Missing PLACE_LAYOUT for ${p.id}`);
+    if (p.place_role === "settlement") {
+      settlements[p.name] = {
+        at: lay.at,
+        offset: lay.offset,
+        ...(lay.minZoom ? { minZoom: lay.minZoom } : {}),
+        ...(p.major ? { major: true } : {}),
+        kind: p.kind,
+      };
+    } else if (p.place_role === "estimate") {
+      estimates[p.name] = lay.at;
+    } else if (p.place_role === "detail") {
+      details[p.name] = {
+        at: lay.at,
+        offset: lay.offset,
+        minZoom: lay.minZoom,
+        kind: p.kind,
+      };
+    }
+  }
 
-  // Warped-road, approximate, and off-sheet approach stops (all visited by routes)
-  const estimates = {
-    "Building 19 (Prison Approach)": [62, 434],
-    "Narrowing Woods & Kiki’s Path": [242, 654],
-    "Ruinous Church & Cemetery": [194, 838],
-    "Wolf-Pack Road": [518, 842],
-    "George & Millie’s City & Lake Home": [1146, 224],
-  };
+  const titles = {};
+  for (const h of sheet.headings) {
+    titles[h.text] = [...HEADING_LAYOUT[h.id], h.kind];
+  }
 
-  // Zoom-gated minor landmarks (progressive disclosure at zoom >= 1.5)
-  const details = {
-    "All Sports": { at: [176, 428], offset: [-8, 5], minZoom: 1.7, kind: "landmark" },
-    "Wal-Mart": { at: [148, 542], offset: [8, 4], minZoom: 1.7, kind: "landmark" },
-    "Medicine Man High School": { at: [302, 476], offset: [8, 4], minZoom: 1.8, kind: "landmark" },
-    "Post Office": { at: [222, 314], offset: [-8, -5], minZoom: 1.8, kind: "station" },
-    "Greenwood Road": { at: [688, 286], offset: [-8, -6], minZoom: 1.5, kind: "pass" },
-    "Old Willow": { at: [936, 312], offset: [8, -6], minZoom: 1.5, kind: "village" },
-    "Port Saint Jude Bridge": { at: [1162, 468], offset: [10, -8], minZoom: 1.5, kind: "bridge" },
-    "Riverscene (Future Suburb)": { at: [776, 318], offset: [8, -5], minZoom: 1.6, kind: "town" },
-    "The Big Woods (Duel Site)": { at: [548, 122], offset: [8, 4], minZoom: 1.5, kind: "battlefield" },
-    "Little Wood & 50-ft Slope": { at: [524, 356], offset: [8, -4], minZoom: 1.6, kind: "landmark" },
-  };
-
-  // Topographic & political headings: tuple [x, y, angle, size, kind]
-  const titles = {
-    "The River": [636, 336, 10, 14, "river"],
-    "Brompton Lake": [356, 804, -5, 15, "sea"],
-    "Skotos Strip Oak Woods": [804, 266, 6, 11, "forest"],
-    "South-Bank Floodplain": [918, 456, 8, 12, "marsh"],
-    "Medicine Man": [182, 232, 0, 15.5, "polity"],
-    "Port Saint Jude": [1214, 438, 0, 14, "polity"],
-    "Route 37 · North Bank": [1038, 306, 16, 11, "plain"],
-  };
-
-  const regions = {
-    "Medicine Man Town Core": [92, 224, 324, 326],
-    "Riverpath Road & Black House": [396, 304, 356, 232],
-    "The Skotos Strip (Riverscene)": [644, 214, 376, 226],
-    "Port Saint Jude Crossing": [1036, 366, 310, 240],
-    "Brompton Lake & Warped Road": [134, 566, 496, 344],
-  };
+  const regions = {};
+  for (const reg of scopeFilter(srcGroup.geography.regions_of_interest, sheet.scope.region_ids)) {
+    regions[reg.name] = REGION_BOX[reg.id];
+  }
 
   // ---- 9. GEOGRAPHY METADATA ----
-  const geoSources = [
-    CITE.L01, CITE.L02, CITE.L04, CITE.L05, CITE.L08, CITE.L11,
-    CITE.L14, CITE.L18, CITE.L20, CITE.L22, CITE.L23, CITE.L25,
-    CITE.L26, CITE.L28, CITE.L31, CITE.L34, CITE.L35, CITE.L37,
-    CITE.L38, CITE.L41, CITE.L42, CITE.L44, CITE.COMPILER,
-  ];
-
+  const geoSources = resolveCitations(srcGroup, sheet.sources);
   const geography = {
     chart: "land",
-    brief: BRIEF,
+    brief: sheet.brief,
     allEstimated: true,
     climate: "north",
     symbolScale: 0.72,
     compass: [1292, 118],
     cartouche: [184, 78],
-    scale: { label: "3 mi", units: "mi", width: 170 },
+    scale: { label: sheet.scale_label, units: sheet.scale_units, width: 170 },
     structures: scene.structures,
     lines: scene.lines,
-    note: curly(
-      "Maps the Midwestern river valley of The Sorcerer’s House using pinned textual distances: fifteen miles from Medicine Man downriver to Port Saint Jude, half a mile from Riverman Inn to the Black House, roughly seven miles to Martha Murrey’s, and the three-by-half-mile Skotos Strip along Route 37 on the rural north bank. Warped country tracks near Brompton Lake and off-sheet approaches appear as estimates, while dashed breaks mark unexplained or supernatural crossings."
-    ),
+    note: sheet.note,
     sources: geoSources,
   };
 
-  // ---- 10. PASSAGES (one undirected record per physical pair + directed breaks for jumps) ----
-  const passages = [
-    // Directed breaks for unnarrated / supernatural / off-map leaps
-    {
-      from: "Building 19 (Prison Approach)",
-      to: "Riverman Inn (15 Riverpath)",
-      directed: true,
-      break: curly("Bax’s parole transit from Building 19 to Room 12 at the Riverman Inn goes unnarrated before Letter 1."),
-    },
-    {
-      from: "Skotos Strip Riverbank",
-      to: "George & Millie’s City & Lake Home",
-      directed: true,
-      names: ["Baxter Dunn"],
-      break: curly("Between Letter 41 and Letter 44, Bax reportedly vanishes into faerie after an unnarrated non-duel while the Fox Sword later disappears from the lake home."),
-    },
-    {
-      from: "George & Millie’s City & Lake Home",
-      to: "The Black House (1300 Riverpath)",
-      directed: true,
-      names: ["George J. Dunn"],
-      break: curly("George flies in from home off-map to confront Bax and arrives at the Black House, where Old Nick redirects him to Trelawny’s office."),
-    },
-    {
-      from: "Public Library & Courthouse",
-      to: "George & Millie’s City & Lake Home",
-      directed: true,
-      names: ["George J. Dunn"],
-      break: curly("After thirty days reading in the library and resigning his corporate post, the Letter 44 writer returns home before vanishing two years prior to the Compiler’s Note."),
-    },
-    {
-      from: "The Black House (1300 Riverpath)",
-      to: "Skotos Strip Riverbank",
-      directed: true,
-      names: ["Zwart Black (Skotos / Old Nick)"],
-      break: curly("Minutes after helping lock Nicholas into the limousine trunk at the Black House, Old Nick walks onto the Skotos Strip riverbank miles away with no narrated travel."),
-    },
-    {
-      from: "Martha Murrey’s & Star Paxton’s",
-      to: "The Black House (1300 Riverpath)",
-      directed: true,
-      names: ["Lupine (Hound of Horror)"],
-      break: curly("After tearing off Star Paxton’s leg next door to Martha’s house seven miles away, Lupine deposits the limb on Bax’s porch by unnarrated transit."),
-    },
-    {
-      from: "Hospital Parking Lot",
-      to: "The Black House (1300 Riverpath)",
-      directed: true,
-      names: ["Lupine (Hound of Horror)"],
-      break: curly("Following the hospital parking-lot killing, a severed woman’s head appears beside the Black House electrical box without any witnessed crossing."),
-    },
+  // ---- 10. PASSAGES (topological records from geography.connections + visual bends) ----
+  const passages = scopeFilter(srcGroup.geography.connections, sheet.scope.connection_ids).map((c) => {
+    if (c.break) {
+      return {
+        from: c.from,
+        to: c.to,
+        directed: true,
+        ...(c.traveler_names ? { names: c.traveler_names } : {}),
+        break: c.break,
+      };
+    }
+    return {
+      from: c.from,
+      to: c.to,
+      mode: c.mode || "land",
+      via: PASSAGE_VIA[c.id],
+    };
+  });
 
-    // Undirected physical road & country passages (strictly one per unique unordered pair)
-    { from: "Riverman Inn (15 Riverpath)", to: "The Black House (1300 Riverpath)", mode: "land", via: [[472, 390]] },
-    { from: "The Black House (1300 Riverpath)", to: "Old Mrs. Naber’s", mode: "land", via: [[532, 422]] },
-    { from: "Old Mrs. Naber’s", to: "Broad Street (Pawnshop & Jewelers)", mode: "land", via: [[438, 404], [308, 372]] },
-    { from: "Broad Street (Pawnshop & Jewelers)", to: "Martha Murrey’s & Star Paxton’s", mode: "land", via: [[348, 488], [526, 588]] },
-    { from: "Martha Murrey’s & Star Paxton’s", to: "Lakeshore Inn (Brompton Lake)", mode: "land", via: [[544, 718], [462, 738]] },
-    { from: "Lakeshore Inn (Brompton Lake)", to: "The Black House (1300 Riverpath)", mode: "land", via: [[418, 636], [468, 504]] },
-    { from: "The Black House (1300 Riverpath)", to: "Martha Murrey’s & Star Paxton’s", mode: "land", via: [[494, 486], [568, 612]] },
-    { from: "The Black House (1300 Riverpath)", to: "Country Hill Real Estate", mode: "land", via: [[404, 386], [312, 378]] },
-    { from: "Country Hill Real Estate", to: "Port Saint Jude (116 Main)", mode: "land", via: [[442, 412], [682, 466], [964, 522]] },
-    { from: "Port Saint Jude (116 Main)", to: "Skotos Strip Riverbank", mode: "land", via: [[1162, 468], [1124, 376], [968, 318], [866, 304]] },
-    { from: "Skotos Strip Riverbank", to: "The Black House (1300 Riverpath)", mode: "land", via: [[948, 316], [1142, 394], [1162, 468], [948, 524], [662, 464]] },
-    { from: "The Black House (1300 Riverpath)", to: "AAAA Autos of the World", mode: "land", via: [[386, 428], [248, 476]] },
-    { from: "AAAA Autos of the World", to: "Urban Trelawny (271 Wilson)", mode: "land", via: [[154, 408], [202, 336]] },
-    { from: "Urban Trelawny (271 Wilson)", to: "Narrowing Woods & Kiki’s Path", mode: "land", via: [[262, 424], [306, 536], [268, 594]] },
-    { from: "Narrowing Woods & Kiki’s Path", to: "Lakeshore Inn (Brompton Lake)", mode: "land", via: [[294, 712]] },
-    { from: "Lakeshore Inn (Brompton Lake)", to: "Ruinous Church & Cemetery", mode: "land", via: [[296, 738], [228, 768]] },
-    { from: "Ruinous Church & Cemetery", to: "Wolf-Pack Road", mode: "land", via: [[304, 882], [418, 878]] },
-    { from: "Wolf-Pack Road", to: "Eight Eleven Walnut (Finn House)", mode: "land", via: [[482, 728], [386, 588], [286, 502]] },
-    { from: "Eight Eleven Walnut (Finn House)", to: "Garden of Happiness", mode: "land", via: [[252, 444]] },
-    { from: "Garden of Happiness", to: "The Black House (1300 Riverpath)", mode: "land", via: [[396, 404]] },
-    { from: "The Black House (1300 Riverpath)", to: "Public Library & Courthouse", mode: "land", via: [[414, 376], [344, 352]] },
-    { from: "Public Library & Courthouse", to: "Old Mrs. Naber’s", mode: "land", via: [[398, 386], [486, 422]] },
-    { from: "Old Mrs. Naber’s", to: "Martha Murrey’s & Star Paxton’s", mode: "land", via: [[558, 542], [612, 624]] },
-    { from: "Martha Murrey’s & Star Paxton’s", to: "Gun Range Outside Town", mode: "land", via: [[774, 714]] },
-    { from: "Gun Range Outside Town", to: "Medicine Man Diner", mode: "land", via: [[644, 654], [438, 514], [268, 434]] },
-    { from: "Medicine Man Diner", to: "Skotos Strip Riverbank", mode: "land", via: [[448, 404], [786, 496], [1162, 468], [1084, 352], [924, 306]] },
+  // ---- 11. NINE SINGLE-CHARACTER ROUTES FROM itineraries.json ----
+  const bookSrc = srcGroup.itineraries.books.find((b) => b.id === sheet.scope.book_ids[0]);
+  if (!bookSrc) throw new Error(`Missing itinerary book ${sheet.scope.book_ids[0]}`);
+  const validEvents = new Set(srcGroup.chronology.events.map((e) => e.id));
+  const validItems = new Set(srcGroup.structures.items.map((i) => i.id));
+  const st = buildSourceIndex(srcGroup);
 
-    // Doris Rose Griffin additional road legs
-    { from: "Country Hill Real Estate", to: "Lakeshore Inn (Brompton Lake)", mode: "land", via: [[274, 488], [362, 616]] },
-    { from: "Lakeshore Inn (Brompton Lake)", to: "Medicine Man Hilton", mode: "land", via: [[376, 614], [348, 486]] },
-    { from: "Medicine Man Hilton", to: "Port Saint Jude (116 Main)", mode: "land", via: [[516, 428], [848, 516]] },
-    { from: "Skotos Strip Riverbank", to: "Urban Trelawny (271 Wilson)", mode: "land", via: [[946, 316], [1162, 468], [864, 518], [464, 398], [336, 336]] },
-    { from: "Lakeshore Inn (Brompton Lake)", to: "Wolf-Pack Road", mode: "land", via: [[462, 796]] },
-    { from: "Wolf-Pack Road", to: "Garden of Happiness", mode: "land", via: [[446, 668], [358, 526]] },
-    { from: "The Black House (1300 Riverpath)", to: "Hospital Parking Lot", mode: "land", via: [[438, 422]] },
-    { from: "Hospital Parking Lot", to: "Country Hill Real Estate", mode: "land", via: [[302, 408]] },
-    { from: "Country Hill Real Estate", to: "Medicine Man Hilton", mode: "land", via: [[284, 374]] },
-    { from: "Medicine Man Hilton", to: "The Black House (1300 Riverpath)", mode: "land", via: [[422, 386]] },
-
-    // George J. Dunn additional legs
-    { from: "The Black House (1300 Riverpath)", to: "Urban Trelawny (271 Wilson)", mode: "land", via: [[398, 354], [312, 318]] },
-    { from: "Urban Trelawny (271 Wilson)", to: "Police HQ & Jail", mode: "land", via: [[294, 304]] },
-    { from: "Police HQ & Jail", to: "Medicine Man Hilton", mode: "land", via: [[330, 344]] },
-    { from: "The Black House (1300 Riverpath)", to: "Police HQ & Jail", mode: "land", via: [[434, 362]] },
-    { from: "Police HQ & Jail", to: "Public Library & Courthouse", mode: "land", via: [[310, 326]] },
-
-    // Zwart Black additional legs
-    { from: "The Black House (1300 Riverpath)", to: "Gun Range Outside Town", mode: "land", via: [[558, 536], [712, 684]] },
-    { from: "Gun Range Outside Town", to: "Skotos Strip Riverbank", mode: "land", via: [[1022, 644], [1162, 468], [1062, 346], [916, 306]] },
-
-    // Lupine additional legs
-    { from: "The Black House (1300 Riverpath)", to: "Wolf-Pack Road", mode: "land", via: [[528, 594], [552, 728]] },
-    { from: "Wolf-Pack Road", to: "Skotos Strip Riverbank", mode: "land", via: [[756, 718], [1024, 622], [1162, 468], [1056, 344], [912, 306]] },
-
-    // Kate Finn & Cathy Ruth additional legs
-    { from: "Police HQ & Jail", to: "Eight Eleven Walnut (Finn House)", mode: "land", via: [[306, 398], [268, 444]] },
-    { from: "Eight Eleven Walnut (Finn House)", to: "Medicine Man Diner", mode: "land", via: [[192, 428]] },
-    { from: "Medicine Man Diner", to: "The Black House (1300 Riverpath)", mode: "land", via: [[292, 394], [418, 392]] },
-    { from: "Broad Street (Pawnshop & Jewelers)", to: "Lakeshore Inn (Brompton Lake)", mode: "land", via: [[246, 474], [344, 594]] },
-
-    // Orizia Pogach & Nicholas additional legs
-    { from: "Medicine Man Airport", to: "Medicine Man Hilton", mode: "land", via: [[176, 514], [264, 434]] },
-    { from: "House Two Miles Downriver", to: "The Black House (1300 Riverpath)", mode: "land", via: [[588, 448]] },
-  ];
-
-  // ---- 11. SEVEN MULTI-CHAPTER ROUTES WITH ORIGINAL AUTHORED VISIT NOTES ----
-  const st = sourceTable();
-  const makeRoute = ({ name, major, time, tint, note, visits }) => {
-    const outVisits = visits.map((v) => ({
-      id: v.id,
-      place: curly(v.place),
-      label: curly(v.label),
-      locator: curly(v.locator),
-      note: curly(v.note),
-      refs: st.refs(v.sources),
-      ...(v.links ? { links: v.links.map((lk) => ({ label: curly(lk.label), hash: lk.hash })) } : {}),
-    }));
+  const routes = bookSrc.routes.map((rt) => {
+    const outVisits = rt.visits.map((v) => {
+      for (const lk of v.cross_links || []) {
+        const ev = String(lk.hash || "").match(/^#sorcerers-house-timeline\?event=(.+)$/);
+        const it = String(lk.hash || "").match(/^#sorcerers-house-letters\?item=(.+)$/);
+        if (ev && !validEvents.has(ev[1])) throw new Error(`Unknown timeline event ID: ${ev[1]}`);
+        if (it && !validItems.has(it[1])) throw new Error(`Unknown letters item ID: ${it[1]}`);
+      }
+      return {
+        id: v.id,
+        place: v.place,
+        label: v.label,
+        locator: v.locator,
+        note: v.note,
+        refs: st.refs(v.refs),
+        ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+      };
+    });
     const refs = [...new Set(outVisits.flatMap((v) => v.refs))];
     return {
-      name: curly(name),
-      ...(major ? { major: true } : {}),
-      time: curly(time),
-      ...(tint ? { tint } : {}),
-      note: curly(note),
+      name: rt.name,
+      ...(rt.major ? { major: true } : {}),
+      time: rt.time,
+      ...(ROUTE_TINT[rt.id] ? { tint: ROUTE_TINT[rt.id] } : {}),
+      note: rt.note,
       refs,
       stops: outVisits.map((v) => v.place),
       visits: outVisits,
     };
-  };
-
-  const routes = [
-    // Route 1: Baxter Dunn (major, 25 stops across the entire novel)
-    makeRoute({
-      name: "Baxter Dunn",
-      major: true,
-      time: "January through summer · Letters 1–44",
-      tint: "#9e3b2e",
-      note: "Traces Bax from Building 19 parole to Room 12 at the Riverman Inn, his takeover of the Black House, town errands, warped Brompton Lake excursions, the north-bank Skotos Strip battle, and his contested Letter 44 disappearance.",
-      visits: [
-        {
-          id: "bax/prison",
-          place: "Building 19 (Prison Approach)",
-          label: "Release · prison fraud term",
-          locator: "Letters 1 & 23 · Post-prison arrival",
-          note: "Having served over three years for fraud alongside cellmate Sheldon Hawes, Bax heads west-to-east toward his adopted hometown with a scholar’s double persona.",
-          sources: [CITE.L01, CITE.L23],
-          links: [
-            { label: "Timeline · prison term", hash: TL("sh-bax-prison") },
-            { label: "Letter 1 · old cellmate", hash: LT("l01") },
-          ],
-        },
-        {
-          id: "bax/riverman",
-          place: "Riverman Inn (15 Riverpath)",
-          label: "Lodging · room twelve",
-          locator: "Letters 1 & 2 · Fifteen Riverpath Road",
-          note: "Bax checks into Room 12 under desk clerk Mutazz, shops at Wal-Mart, and scouts the vacant Black place half a mile down Riverpath Road.",
-          sources: [CITE.L01, CITE.L02],
-          links: [
-            { label: "Timeline · Riverman arrival", hash: TL("sh-riverman-arrival") },
-            { label: "Letter 1 · ex-con voice", hash: LT("l01") },
-          ],
-        },
-        {
-          id: "bax/squat",
-          place: "The Black House (1300 Riverpath)",
-          label: "Squatting · expanding rooms",
-          locator: "Letters 2–5 · Taking possession",
-          note: "Bax breaks in through the side door, recovers a dropped triannulus, pulls an opal ring from a river catfish, and frees the talking fox Winkle from an attic cage.",
-          sources: [CITE.L02, CITE.L03, CITE.L04, CITE.L05],
-          links: [
-            { label: "Timeline · squatting & deed", hash: TL("sh-squat-deed") },
-            { label: "Timeline · triannulus & fish", hash: TL("sh-triannulus-fish") },
-          ],
-        },
-        {
-          id: "bax/naber-mower",
-          place: "Old Mrs. Naber’s",
-          label: "Neighbor · mower & wheelbarrow",
-          locator: "Letters 2 & 5 · Next door on Riverpath",
-          note: "Bax borrows a lawn mower and later a wheelbarrow from his nearly ninety-year-old neighbor, unaware she is Martha Murrey’s mortal twin sister.",
-          sources: [CITE.L02, CITE.L05],
-          links: [{ label: "Letter 2 · brother’s reply", hash: LT("l02") }],
-        },
-        {
-          id: "bax/broad-street",
-          place: "Broad Street (Pawnshop & Jewelers)",
-          label: "Appraisal · shifting opal & coin",
-          locator: "Letters 4, 5, 7 & 9 · Downtown errands",
-          note: "Bax pawns his laptop, watches a jeweler see brass then fire opal in the catfish ring, resists pawning Ted’s wedding band, and pawns a Corinthian gold coin.",
-          sources: [CITE.L04, CITE.L05, CITE.L07, CITE.L09],
-          links: [
-            { label: "Split testimony · laptop lie", hash: LT("split-laptop") },
-            { label: "Timeline · helical stair & coins", hash: TL("sh-helical-coins") },
-          ],
-        },
-        {
-          id: "bax/martha-deed",
-          place: "Martha Murrey’s & Star Paxton’s",
-          label: "Deed · breakfast & Star’s death",
-          locator: "Letters 2, 8 & 11 · Seven miles inland",
-          note: "Martha hands Bax the Black House deed, treats his bruises after Ieuan’s beating, and hosts dinner the night Lupine kills neighbor Star Paxton outside.",
-          sources: [CITE.L02, CITE.L08, CITE.L11],
-          links: [
-            { label: "Timeline · Star Paxton killing", hash: TL("sh-star-paxton") },
-            { label: "Letter 11 · various women", hash: LT("l11") },
-          ],
-        },
-        {
-          id: "bax/lakeshore-lunch",
-          place: "Lakeshore Inn (Brompton Lake)",
-          label: "Lunch · Ted’s ring & GEAS",
-          locator: "Letter 5 · First country drive",
-          note: "Doris drives Bax south to Brompton Lake, identifies GEAS Inc. on the deed, and slips her late husband Ted’s wedding ring onto Bax’s finger.",
-          sources: [CITE.L05],
-          links: [
-            { label: "Timeline · Lakeshore lunch", hash: TL("sh-lakeshore-winkle") },
-            { label: "Letter 5 · shades of black", hash: LT("l05") },
-          ],
-        },
-        {
-          id: "bax/porch-garage",
-          place: "The Black House (1300 Riverpath)",
-          label: "Porch · leg, lover & garage",
-          locator: "Letters 11–14 · Escalating wonders",
-          note: "Bax dumps Star’s severed leg down the wooded river slope, hosts his shapeshifting lover over a cash-stuffed mattress, and watches Les torch open the three-bay garage.",
-          sources: [CITE.L11, CITE.L12, CITE.L14],
-          links: [
-            { label: "Timeline · garage & limousine", hash: TL("sh-garage-limousine") },
-            { label: "Letter 14 · ghost legend", hash: LT("l14") },
-          ],
-        },
-        {
-          id: "bax/country-hill",
-          place: "Country Hill Real Estate",
-          label: "Heir · Skotos tract disclosed",
-          locator: "Letters 12 & 14 · Agency meetings",
-          note: "Doris and broker Jim Hardaway reveal that Alexander Skotos left his three-by-half-mile river tract and cased antique pistols to a missing heir named Baxter Dunn.",
-          sources: [CITE.L12, CITE.L14],
-          links: [
-            { label: "Timeline · Cathy & Hardaway", hash: TL("sh-cathy-hardaway") },
-            { label: "Letter 12 · deal in prospect", hash: LT("l12") },
-          ],
-        },
-        {
-          id: "bax/port-saint-jude",
-          place: "Port Saint Jude (116 Main)",
-          label: "Coin shop · eleven miles downriver",
-          locator: "Letter 18 · South-bank drive",
-          note: "After paying Old Nick to sink a severed head, Bax rides eleven to twelve miles downriver with Doris to 116 Main, where the dealer rejects an uncanny gold coin.",
-          sources: [CITE.L18],
-          links: [{ label: "Letter 18 · Lupine", hash: LT("l18") }],
-        },
-        {
-          id: "bax/strip-dilation",
-          place: "Skotos Strip Riverbank",
-          label: "North bank · dilated descent",
-          locator: "Letter 18 · Route 37 pull-off",
-          note: "Crossing the bridge upriver onto Route 37, Bax descends the half-mile oak slope through hours of stretched time, glimpsing Ted’s apparition and Lupine by the clear water.",
-          sources: [CITE.L18],
-          links: [
-            { label: "Timeline · Strip & Lupine", hash: TL("sh-strip-lupine") },
-            { label: "Letter 18 · faerie dilation", hash: LT("l18") },
-          ],
-        },
-        {
-          id: "bax/forest-window",
-          place: "The Black House (1300 Riverpath)",
-          label: "Portal · bedroom window forest",
-          locator: "Letters 17 & 20 · Nick & Winker",
-          note: "After evicting limping tramp Nick and finding Quorn chained upstairs, Bax wakes to Nick’s cooking and steps through his bedroom window into a primeval forest with Winker.",
-          sources: [CITE.L17, CITE.L20],
-          links: [
-            { label: "Timeline · evicting Nick", hash: TL("sh-evict-nick") },
-            { label: "Timeline · primeval forest portal", hash: TL("sh-forest-portal") },
-          ],
-        },
-        {
-          id: "bax/aaaa-autos",
-          place: "AAAA Autos of the World",
-          label: "Limousine · ten-mile lesson",
-          locator: "Letter 20 · Restored AQ1313",
-          note: "Mechanic Joe finishes restoring Zwart’s six-wheeled antique limousine under plate AQ1313 and coaches Bax through a ten-mile practice loop while its locked rear trunk rattles.",
-          sources: [CITE.L20],
-          links: [{ label: "Letter 20 · strange house", hash: LT("l20") }],
-        },
-        {
-          id: "bax/trelawny",
-          place: "Urban Trelawny (271 Wilson)",
-          label: "Will reading · three proofs",
-          locator: "Letters 21–23 · Wilson & Railway",
-          note: "Bax drives AQ1313 solo to prove two doctorates and ambidexterity; George bursts in at the instant of Proof Three, strikes Kate Finn, and lands in jail.",
-          sources: [CITE.L21, CITE.L22, CITE.L23],
-          links: [
-            { label: "Timeline · will & arrest", hash: TL("sh-will-arrest") },
-            { label: "Split testimony · arrest accounts", hash: LT("split-arrest") },
-          ],
-        },
-        {
-          id: "bax/kiki-woods",
-          place: "Narrowing Woods & Kiki’s Path",
-          label: "Detour · horse, Kiki & double",
-          locator: "Letter 23 · Signless country road",
-          note: "Driving south from Trelawny’s with cased pistols, Bax encounters a white horse across warped distance, Kiki’s warning of t’other, and an armed roadside double of himself and Doris.",
-          sources: [CITE.L23],
-          links: [
-            { label: "Timeline · warped Lakeshore drive", hash: TL("sh-warped-lakeshore") },
-            { label: "Letter 23 · silver bullets", hash: LT("l23") },
-          ],
-        },
-        {
-          id: "bax/lakeshore-silver",
-          place: "Lakeshore Inn (Brompton Lake)",
-          label: "Booth · silver bullets & Quist",
-          locator: "Letter 23 · Ten o’clock dinner",
-          note: "Cathy Ruth extracts an exclusive and has jeweler Dick Quist confirm coin-silver bullets; Quist flees at Skotos’s name while Bax loads both flintlocks in the booth.",
-          sources: [CITE.L23],
-          links: [{ label: "Split testimony · Lakeshore night", hash: LT("split-lakeshore") }],
-        },
-        {
-          id: "bax/ruined-church",
-          place: "Ruinous Church & Cemetery",
-          label: "Return one · Mary King",
-          locator: "Letter 25 · Account to Orizia",
-          note: "Writing exclusively to Madame Orizia, Bax claims the return road stalled opposite a ruinous church and graveyard where hitchhiker Mary King vanished into the weeds.",
-          sources: [CITE.L25],
-          links: [
-            { label: "Timeline · split return accounts", hash: TL("sh-return-splits") },
-            { label: "Letter 25 · hitchhiker tale", hash: LT("l25") },
-          ],
-        },
-        {
-          id: "bax/wolf-pack",
-          place: "Wolf-Pack Road",
-          label: "Return two · giant wolves",
-          locator: "Letters 26, 27 & 36 · Account to Millie",
-          note: "Writing to Millie and later George, Bax reports six giant wolves besieging AQ1313 on a narrow rutted track until a silver shot reverts one beast into a naked man.",
-          sources: [CITE.L26, CITE.L27, CITE.L36],
-          links: [
-            { label: "Split testimony · four versions", hash: LT("split-lakeshore") },
-            { label: "Letter 26 · Bax investigates", hash: LT("l26") },
-          ],
-        },
-        {
-          id: "bax/finn-lunch",
-          place: "Eight Eleven Walnut (Finn House)",
-          label: "Lunch · black powder clue",
-          locator: "Letter 26 · Finn bungalow",
-          note: "Over noon lunch with Kate and Biddy Finn, Bax learns Biddy once spotted Mr. Black buying black powder at All Sports alongside a stylish brunette.",
-          sources: [CITE.L26],
-          links: [{ label: "Letter 26 · Finn lunch", hash: LT("l26") }],
-        },
-        {
-          id: "bax/garden-happiness",
-          place: "Garden of Happiness",
-          label: "Dinner · Zwart & Skotos linked",
-          locator: "Letter 28 · With Doris & Jake",
-          note: "Veteran realtor Jake Jacobs matches Zwart Black’s build, hair, and V-topped stick to Skotos’s closed-casket funeral before Toby and Winker phone with news of missing guests.",
-          sources: [CITE.L28],
-          links: [
-            { label: "Timeline · Garden of Happiness", hash: TL("sh-garden-zwart") },
-            { label: "Letter 28 · mourner inquiry", hash: LT("l28") },
-          ],
-        },
-        {
-          id: "bax/cellar-sword",
-          place: "The Black House (1300 Riverpath)",
-          label: "Cellar · Quorn & Fox Sword",
-          locator: "Letter 31 · Midnight cavern rescue",
-          note: "Bax descends through the laundry cavern, banishes dwarf Quorn by house-ownership command, receives Winker’s Fox Sword, and nearly draws it as George frees Nicholas outside.",
-          sources: [CITE.L31],
-          links: [
-            { label: "Timeline · cellar & Nicholas", hash: TL("sh-cellar-nicholas") },
-            { label: "Letter 31 · cellar escape", hash: LT("l31") },
-          ],
-        },
-        {
-          id: "bax/library-geas",
-          place: "Public Library & Courthouse",
-          label: "Records · GEAS officers",
-          locator: "Letter 34 · Morning inquiry",
-          note: "Before Millie’s delayed reply even arrives, Bax searches library databases and finds Martha Murrey, Z. Black, and Alexander Skotos listed as officers of GEAS Inc.",
-          sources: [CITE.L34],
-          links: [
-            { label: "Timeline · GEAS & motherhood", hash: TL("sh-geas-motherhood") },
-            { label: "Letter 34 · fox and wolf", hash: LT("l34") },
-          ],
-        },
-        {
-          id: "bax/naber-twin",
-          place: "Old Mrs. Naber’s",
-          label: "Kinship · Thelma Murray Naber",
-          locator: "Letter 34 · Aged twin revealed",
-          note: "Visiting Mrs. Naber by taxi, Bax learns her maiden name was Murray and that her identical twin sister Martha eloped decades ago without growing old.",
-          sources: [CITE.L34],
-          links: [{ label: "Timeline · Murray twins", hash: TL("sh-murray-twins") }],
-        },
-        {
-          id: "bax/martha-mother",
-          place: "Martha Murrey’s & Star Paxton’s",
-          label: "Confession · biological mother",
-          locator: "Letter 34 · Confrontation at agency",
-          note: "Martha admits forging Mr. Black’s instructions, confirms Zwart Black was Skotos, and reveals she left infant twins Bax and George at an orphanage before bearing Emlyn and Ieuan.",
-          sources: [CITE.L34],
-          links: [
-            { label: "Timeline · orphanage twins", hash: TL("sh-orphanage-twins") },
-            { label: "Letter 34 · Martha’s confession", hash: LT("l34") },
-          ],
-        },
-        {
-          id: "bax/gun-range",
-          place: "Gun Range Outside Town",
-          label: "Practice · flintlock drills",
-          locator: "Letters 35 & 39 · Preparing to duel",
-          note: "Clearing clogged touchholes after shooting river bottles, Bax schedules practice at the rural firing range and asks Shell for close-quarters flintlock combat rules.",
-          sources: [CITE.L35, CITE.L39],
-          links: [
-            { label: "Timeline · duel preparation", hash: TL("sh-duel-prep") },
-            { label: "Letter 35 · pistol practice", hash: LT("l35") },
-          ],
-        },
-        {
-          id: "bax/diner-kate",
-          place: "Medicine Man Diner",
-          label: "Oracle · hiring Kate Finn",
-          locator: "Letter 38 · After Moonless Japan",
-          note: "Emerging near noon from Manjushri’s oracle behind the dragon screen, Bax hires off-duty Officer Kate Finn at the diner to join forces against George’s duel threat.",
-          sources: [CITE.L38],
-          links: [
-            { label: "Timeline · Manjushri & Spire", hash: TL("sh-manjushri-spire") },
-            { label: "Letter 38 · Manjushri", hash: LT("l38") },
-          ],
-        },
-        {
-          id: "bax/strip-battle",
-          place: "Skotos Strip Riverbank",
-          label: "Battle · Rivermen & unmasking",
-          locator: "Letter 41 · North-bank showdown",
-          note: "Driving Martha, Winkle, and Toby to the riverbank, Bax blazes the Fox Sword to summon three giant Rivermen against Lupine’s pack before Old Nick unmasks as Zwart Black.",
-          sources: [CITE.L41],
-          links: [
-            { label: "Timeline · Riverman battle", hash: TL("sh-riverman-battle") },
-            { label: "Letter 41 · the Riverman", hash: LT("l41") },
-          ],
-        },
-        {
-          id: "bax/vanished",
-          place: "George & Millie’s City & Lake Home",
-          label: "Vanished · contested Letter 44",
-          locator: "Letters 44 & Compiler’s Note · Decade aftermath",
-          note: "Letter 44 claims Bax remained in faerie, leaving him legally dead seven years later, yet the Fox Sword later vanishes from the locked lake-home cabinet alongside contested swap clues.",
-          sources: [CITE.L44, CITE.COMPILER],
-          links: [
-            { label: "Timeline · Bax declared dead", hash: TL("sh-bax-dead") },
-            { label: "Board · locker clue", hash: LT("swap-locker") },
-          ],
-        },
-      ],
-    }),
-
-    // Route 2: Doris Rose Griffin (major, 13 stops)
-    makeRoute({
-      name: "Doris Rose Griffin",
-      major: true,
-      time: "Spring through summer · Letters 5–42",
-      tint: "#2e6b72",
-      note: "Follows real-estate broker and widow Doris Rose Griffin from Country Hill through Lakeshore Inn, the Skotos Strip, the warped road, her Minneapolis breakup, and her return after Ted’s apparition.",
-      visits: [
-        {
-          id: "doris/country-hill",
-          place: "Country Hill Real Estate",
-          label: "Prospect · lunch note & tract",
-          locator: "Letters 5 & 12 · Real-estate office",
-          note: "Doris invites Bax to lunch to pry into the Black House deed, later uncovering his status as Alexander Skotos’s missing heir to the river tract.",
-          sources: [CITE.L05, CITE.L12],
-          links: [{ label: "Letter 5 · shades of black", hash: LT("l05") }],
-        },
-        {
-          id: "doris/lakeshore-first",
-          place: "Lakeshore Inn (Brompton Lake)",
-          label: "Ring · giving Ted’s band",
-          locator: "Letter 5 · First lake lunch",
-          note: "Over a Lakeshore Hat Trick sandwich, Doris sees a cat’s-eye opal in Bax’s catfish ring and lends him her late husband Ted’s wedding ring.",
-          sources: [CITE.L05],
-          links: [{ label: "Timeline · Lakeshore & Winkle", hash: TL("sh-lakeshore-winkle") }],
-        },
-        {
-          id: "doris/hilton-steak",
-          place: "Medicine Man Hilton",
-          label: "Dinner · nurse killing & legend",
-          locator: "Letter 14 · Steak dinner with Bax",
-          note: "After Hardaway briefs Bax on the Skotos Strip, Doris dines at the Hilton, where talk turns to the hospital nurse’s murder and Nicholas the Butler’s Halloween legend.",
-          sources: [CITE.L14],
-          links: [{ label: "Timeline · garage & limousine", hash: TL("sh-garage-limousine") }],
-        },
-        {
-          id: "doris/port-saint-jude",
-          place: "Port Saint Jude (116 Main)",
-          label: "Drive · coin shop rejection",
-          locator: "Letter 18 · Downriver errand",
-          note: "Doris drives Bax along the marshy south bank to Port Saint Jude’s coin shop before crossing the river bridge onto Route 37.",
-          sources: [CITE.L18],
-          links: [{ label: "Letter 18 · Lupine", hash: LT("l18") }],
-        },
-        {
-          id: "doris/strip-pulloff",
-          place: "Skotos Strip Riverbank",
-          label: "Impostor · Lupine takes her seat",
-          locator: "Letter 18 · Route 37 pull-off",
-          note: "Waiting in her parked car along Route 37, Doris is impersonated by shapeshifted Lupine before the real Doris later confirms Ted’s photo matches Bax’s apparition.",
-          sources: [CITE.L18],
-          links: [{ label: "Timeline · Strip & Lupine", hash: TL("sh-strip-lupine") }],
-        },
-        {
-          id: "doris/trelawny-will",
-          place: "Urban Trelawny (271 Wilson)",
-          label: "Witness · George’s arrest",
-          locator: "Letters 22 & 23 · Third-floor office",
-          note: "Doris accompanies Bax at Trelawny’s office, fetches ice for bruised Kate Finn after George’s arrest, and sits in for the will reading.",
-          sources: [CITE.L22, CITE.L23],
-          links: [{ label: "Timeline · will & arrest", hash: TL("sh-will-arrest") }],
-        },
-        {
-          id: "doris/kiki-road",
-          place: "Narrowing Woods & Kiki’s Path",
-          label: "Double · silent dread on road",
-          locator: "Letter 23 · Narrowing track",
-          note: "Riding in AQ1313 down the signless woods road, Doris stays frozen beside Bax as Kiki warns them and an armed double stares back from the trees.",
-          sources: [CITE.L23],
-          links: [{ label: "Timeline · warped Lakeshore", hash: TL("sh-warped-lakeshore") }],
-        },
-        {
-          id: "doris/lakeshore-night",
-          place: "Lakeshore Inn (Brompton Lake)",
-          label: "Booth · Quist’s silver test",
-          locator: "Letter 23 · Late supper",
-          note: "At Lakeshore Inn, Doris watches Dick Quist bolt at Skotos’s name and silently disapproves when Bax offers to protect the arresting officers against George.",
-          sources: [CITE.L23],
-          links: [{ label: "Letter 23 · silver bullets", hash: LT("l23") }],
-        },
-        {
-          id: "doris/wolf-road",
-          place: "Wolf-Pack Road",
-          label: "Ambush · wolves in headlights",
-          locator: "Letter 26 · Rutted return",
-          note: "On the dark return from Brompton Lake, Doris shares the antique cab as six huge wolves block the track and Bax fires a coin-silver load.",
-          sources: [CITE.L26],
-          links: [{ label: "Split testimony · Lakeshore night", hash: LT("split-lakeshore") }],
-        },
-        {
-          id: "doris/garden",
-          place: "Garden of Happiness",
-          label: "Clue · folded mourner name",
-          locator: "Letters 28 & 34 · Dinner with Jake",
-          note: "Dining with Bax and Jake Jacobs, Doris receives Bax’s folded guess of Skotos’s female mourner and confirms Martha Murrey’s presence the next morning.",
-          sources: [CITE.L28, CITE.L34],
-          links: [{ label: "Timeline · Garden of Happiness", hash: TL("sh-garden-zwart") }],
-        },
-        {
-          id: "doris/black-house-rescue",
-          place: "The Black House (1300 Riverpath)",
-          label: "Lawn · rushing Cathy out",
-          locator: "Letter 31 · Post-cellar flight",
-          note: "Arriving after the cellar ordeal, Doris drives injured Cathy Ruth straight across the dark front lawn while George unstraps the limousine trunk.",
-          sources: [CITE.L31],
-          links: [{ label: "Timeline · cellar & Nicholas", hash: TL("sh-cellar-nicholas") }],
-        },
-        {
-          id: "doris/hospital-er",
-          place: "Hospital Parking Lot",
-          label: "Emergency · delivering Cathy",
-          locator: "Letter 31 · Late-night ward",
-          note: "Doris delivers Cathy Ruth to the hospital emergency room after Quorn’s assault, leaving Bax alone on the driveway with his brother.",
-          sources: [CITE.L31],
-          links: [{ label: "Letter 31 · cellar escape", hash: LT("l31") }],
-        },
-        {
-          id: "doris/country-hill-quit",
-          place: "Country Hill Real Estate",
-          label: "Breakup · Minneapolis plan",
-          locator: "Letters 40 & 42 · Dear John reversed",
-          note: "Doris quits Country Hill to move to Minneapolis in a blunt breakup letter, then reverses course when Ted’s weeping apparition leaves a damp monogrammed handkerchief.",
-          sources: [CITE.L40, CITE.L42],
-          links: [{ label: "Letter 40 · breakup note", hash: LT("l40") }],
-        },
-        {
-          id: "doris/black-house-hunt",
-          place: "The Black House (1300 Riverpath)",
-          label: "Hunt · trapping Nicholas",
-          locator: "Letters 41 & 42 · Simultaneous capture",
-          note: "Armed by the butler, Doris joins George and Orizia to corner Nicholas indoors and lends Nicholas her phone to call Bax during the riverbank battle.",
-          sources: [CITE.L41, CITE.L42],
-          links: [
-            { label: "Timeline · Nicholas capture", hash: TL("sh-nicholas-capture") },
-            { label: "Split testimony · vampire hunt", hash: LT("split-vampire") },
-          ],
-        },
-        {
-          id: "doris/hilton-supper",
-          place: "Medicine Man Hilton",
-          label: "Postscript · hotel dinner",
-          locator: "Letter 42 · Evening with Orizia",
-          note: "After the trunk is locked shut, Doris dines with Orizia at the Hilton and adds the postscript proving Orizia did not subdue Nicholas alone.",
-          sources: [CITE.L42],
-          links: [{ label: "Letter 42 · terrible mistake", hash: LT("l42") }],
-        },
-      ],
-    }),
-
-    // Route 3: George J. Dunn (major, 10 stops)
-    makeRoute({
-      name: "George J. Dunn",
-      major: true,
-      time: "Summer through decade aftermath · Letters 16–45",
-      tint: "#48598a",
-      note: "Charts twin brother George from shredding Bax’s letters at home to his arrest at 271 Wilson, releasing Nicholas, challenging Bax to a duel, helping trap the vampire, and the disputed Letter 44 return.",
-      visits: [
-        {
-          id: "george/home-shred",
-          place: "George & Millie’s City & Lake Home",
-          label: "Departure · shredded letters",
-          locator: "Letters 16 & 22 · Planned intervention",
-          note: "After shredding Bax’s letters into garbage that Millie secretly tapes together, George flies to Medicine Man intending to commit or jail his twin.",
-          sources: [CITE.L16, CITE.L22],
-          links: [
-            { label: "Timeline · Millie’s taped letters", hash: TL("sh-millie-tapes") },
-            { label: "Board · Millie donor archive", hash: LT("donor-millie") },
-          ],
-        },
-        {
-          id: "george/black-house-nick",
-          place: "The Black House (1300 Riverpath)",
-          label: "Redirect · Old Nick’s timing",
-          locator: "Letter 22 · Engineered arrival",
-          note: "Reaching 1300 Riverpath Road while Bax is out, George is deliberately sent to Trelawny’s office by Old Nick at the exact instant of Proof Three.",
-          sources: [CITE.L22],
-          links: [{ label: "Letter 22 · will standoff", hash: LT("l22") }],
-        },
-        {
-          id: "george/trelawny-arrest",
-          place: "Urban Trelawny (271 Wilson)",
-          label: "Assault · striking Officer Finn",
-          locator: "Letters 21 & 22 · Proof Three",
-          note: "Bursting into Trelawny’s office as identical-twin proof, George is bluffed with a flintless pistol, strikes Officer Kate Finn, and is arrested on the spot.",
-          sources: [CITE.L21, CITE.L22],
-          links: [
-            { label: "Timeline · will & arrest", hash: TL("sh-will-arrest") },
-            { label: "Split testimony · arrest clash", hash: LT("split-arrest") },
-          ],
-        },
-        {
-          id: "george/jail-first",
-          place: "Police HQ & Jail",
-          label: "Custody · local lockup",
-          locator: "Letters 22, 23 & 30 · First incarceration",
-          note: "Booked for assaulting an officer, George sits in the Medicine Man jail until Millie arranges bail confining him to town limits.",
-          sources: [CITE.L22, CITE.L23, CITE.L30],
-          links: [{ label: "Letter 30 · Freedom", hash: LT("l30") }],
-        },
-        {
-          id: "george/hilton-bail",
-          place: "Medicine Man Hilton",
-          label: "Bail · mistaken in lobby",
-          locator: "Letters 30 & 33 · Town confinement",
-          note: "Confined on bail at the Hilton, angry George is mistaken for Bax in the lobby by Orizia Pogach before he slips out toward Riverpath Road.",
-          sources: [CITE.L30, CITE.L33],
-          links: [
-            { label: "Timeline · Millie’s photo & call", hash: TL("sh-millie-photo") },
-            { label: "Letter 33 · home front", hash: LT("l33") },
-          ],
-        },
-        {
-          id: "george/trunk-release",
-          place: "The Black House (1300 Riverpath)",
-          label: "Trunk · freeing Nicholas & duel",
-          locator: "Letters 31, 36 & 37 · Vanishing indoors",
-          note: "George unstraps AQ1313’s trunk, chases freed skeletal Nicholas inside, visits an ageless gold realm with an unnamed girl, and leaves a mutual-will duel challenge.",
-          sources: [CITE.L31, CITE.L36, CITE.L37],
-          links: [
-            { label: "Timeline · cellar & Nicholas", hash: TL("sh-cellar-nicholas") },
-            { label: "Timeline · George’s challenge", hash: TL("sh-george-challenge") },
-          ],
-        },
-        {
-          id: "george/jail-rearrest",
-          place: "Police HQ & Jail",
-          label: "Bail jump · street rearrest",
-          locator: "Letter 38 · Sergeant Eastman",
-          note: "After Kate Finn verifies that George skipped Tuesday bail, Sergeant Eastman arrests him on a town street and returns him to jail.",
-          sources: [CITE.L38],
-          links: [{ label: "Timeline · Manjushri & Spire", hash: TL("sh-manjushri-spire") }],
-        },
-        {
-          id: "george/trap-nicholas",
-          place: "The Black House (1300 Riverpath)",
-          label: "Capture · strapping the trunk",
-          locator: "Letters 41 & 42 · Vampire hunt",
-          note: "Released again, George helps Zwart, Doris, and Orizia corner Nicholas inside the Black House and straps the trunk shut while Bax battles Lupine miles away.",
-          sources: [CITE.L41, CITE.L42],
-          links: [
-            { label: "Timeline · Nicholas capture", hash: TL("sh-nicholas-capture") },
-            { label: "Split testimony · vampire hunt", hash: LT("split-vampire") },
-          ],
-        },
-        {
-          id: "george/courthouse-library",
-          place: "Public Library & Courthouse",
-          label: "Plea · thirty days reading",
-          locator: "Letter 44 · Contested scholar voice",
-          note: "Pleading guilty with Officer Finn’s mercy plea, the Letter 44 writer spends thirty days reading Dickens, Grimm, and Mopsa while holding Bax’s power of attorney.",
-          sources: [CITE.L44],
-          links: [
-            { label: "Timeline · Letter 44 home", hash: TL("sh-letter44-home") },
-            { label: "Board · literary voice clue", hash: LT("swap-voice") },
-          ],
-        },
-        {
-          id: "george/lake-vanish",
-          place: "George & Millie’s City & Lake Home",
-          label: "Aftermath · vanished two years prior",
-          locator: "Letters 44 & Compiler’s Note · Empty locker",
-          note: "Resigning his corporate post, the writer keeps Winkle and the Fox Sword at the summer lake home before vanishing two years prior to the Compiler’s Note.",
-          sources: [CITE.L44, CITE.COMPILER],
-          links: [
-            { label: "Timeline · George vanished", hash: TL("sh-george-vanished") },
-            { label: "Board · resignation clue", hash: LT("swap-resign") },
-          ],
-        },
-      ],
-    }),
-
-    // Route 4: Zwart Black (Skotos / Old Nick) (major, 5 stops)
-    makeRoute({
-      name: "Zwart Black (Skotos / Old Nick)",
-      major: true,
-      time: "Fifteen years prior through Letter 41",
-      tint: "#7a5328",
-      note: "Unifies the master sorcerer’s three Valley masks: Zwart Black of the Black House, Alexander Skotos assembling the north-bank Strip, and limping butler Old Nick unmasked beside the river.",
-      visits: [
-        {
-          id: "zwart/black-house-origin",
-          place: "The Black House (1300 Riverpath)",
-          label: "Builder · house & homunculus",
-          locator: "Letters 28, 34 & 36 · Older than town",
-          note: "Zwart Black occupies the growing house older than Medicine Man, elopes to faerie with Martha Murrey, and grows the butler homunculus Nicholas in his trough.",
-          sources: [CITE.L28, CITE.L34, CITE.L36],
-          links: [
-            { label: "Timeline · Martha elopes", hash: TL("sh-martha-elopes") },
-            { label: "Timeline · GEAS officers", hash: TL("sh-geas-motherhood") },
-          ],
-        },
-        {
-          id: "zwart/gun-range",
-          place: "Gun Range Outside Town",
-          label: "Skotos · meeting Jim Hardaway",
-          locator: "Letters 14 & 28 · Fifteen years prior",
-          note: "Using the alias Alexander Skotos with a V-topped shooting stick, Zwart befriends broker Jim Hardaway at the rural range and buys black powder at All Sports.",
-          sources: [CITE.L14, CITE.L26, CITE.L28],
-          links: [{ label: "Timeline · Skotos Strip assembled", hash: TL("sh-skotos-strip-assembled") }],
-        },
-        {
-          id: "zwart/strip-assemble",
-          place: "Skotos Strip Riverbank",
-          label: "Estate · nine hundred sixty acres",
-          locator: "Letters 14, 28 & 36 · Ten-year disguise",
-          note: "Living over a decade in town as Skotos, Zwart assembles the three-by-half-mile oak tract, stages a closed-casket death overseas, and attends his own funeral as Zwart Black.",
-          sources: [CITE.L14, CITE.L28, CITE.L36],
-          links: [{ label: "Timeline · Skotos funeral", hash: TL("sh-skotos-funeral") }],
-        },
-        {
-          id: "zwart/old-nick-infiltrate",
-          place: "The Black House (1300 Riverpath)",
-          label: "Old Nick · crutch & false cover",
-          locator: "Letters 17, 18, 20, 36 & 42 · Limping butler",
-          note: "Disguised on a rag-padded crutch, Zwart refurnishes the house, tells Bax a false trough-origin cover story, engineers Proof Three, and locks Nicholas back into the trunk.",
-          sources: [CITE.L17, CITE.L18, CITE.L20, CITE.L36, CITE.L42],
-          links: [
-            { label: "Timeline · evicting Nick", hash: TL("sh-evict-nick") },
-            { label: "Timeline · Nicholas capture", hash: TL("sh-nicholas-capture") },
-          ],
-        },
-        {
-          id: "zwart/strip-unmasked",
-          place: "Skotos Strip Riverbank",
-          label: "Unmasked · gold-headed staff",
-          locator: "Letter 41 · Reunion with Martha",
-          note: "Striding up without a limp beside his gold-headed staff, Old Nick drops his disguise as Zwart Black, reunites with Martha, and urges Bax to remain in town awhile.",
-          sources: [CITE.L41],
-          links: [
-            { label: "Timeline · Riverman battle", hash: TL("sh-riverman-battle") },
-            { label: "Board · Martha’s plea", hash: LT("swap-martha") },
-          ],
-        },
-      ],
-    }),
-
-    // Route 5: Lupine (Hound of Horror) (8 stops)
-    makeRoute({
-      name: "Lupine (Hound of Horror)",
-      time: "Summer killings through riverbank defeat · Letters 11–41",
-      tint: "#6d3b66",
-      note: "Maps the female werewolf accidentally summoned by Emlyn’s triannulus across her killings at Star Paxton’s and the hospital, her disguise on Route 37, the Brompton pack raid, and her defeat.",
-      visits: [
-        {
-          id: "lupine/star-paxton",
-          place: "Martha Murrey’s & Star Paxton’s",
-          label: "First kill · Star Paxton’s lawn",
-          locator: "Letters 11 & 12 · Next door to Martha",
-          note: "Summoned when Emlyn mistakes wolf for fox on the triannulus, the werewolf tears Star Paxton’s leg off next door while Bax dines inside Martha’s house.",
-          sources: [CITE.L11, CITE.L12, CITE.L22],
-          links: [{ label: "Timeline · Star Paxton killing", hash: TL("sh-star-paxton") }],
-        },
-        {
-          id: "lupine/porch-leg",
-          place: "The Black House (1300 Riverpath)",
-          label: "Trophy · severed leg on porch",
-          locator: "Letter 11 · Midnight delivery",
-          note: "Seconds after Officer Finn drops Bax off, Star Paxton’s severed leg lies on the front porch, forcing Bax to haul it down the whispering slope into the river.",
-          sources: [CITE.L11],
-          links: [{ label: "Letter 11 · various women", hash: LT("l11") }],
-        },
-        {
-          id: "lupine/hospital-lot",
-          place: "Hospital Parking Lot",
-          label: "Second kill · hospital nurse",
-          locator: "Letter 14 · Hound of Horror",
-          note: "Local papers report the Hound of Horror’s second victim, a nurse killed in the hospital parking lot before the third victim’s head reaches Riverpath Road.",
-          sources: [CITE.L14, CITE.L18],
-          links: [{ label: "Letter 14 · ghost legend", hash: LT("l14") }],
-        },
-        {
-          id: "lupine/edison-box",
-          place: "The Black House (1300 Riverpath)",
-          label: "Trophy · head by power box",
-          locator: "Letter 18 · Broken Conjoined Edison lock",
-          note: "A severed woman’s head is found near the broken rear electrical box, which Bax pays Old Nick forty dollars to weight and sink in the river.",
-          sources: [CITE.L18],
-          links: [{ label: "Letter 18 · Lupine", hash: LT("l18") }],
-        },
-        {
-          id: "lupine/strip-disguise",
-          place: "Skotos Strip Riverbank",
-          label: "Glamour · riding as Doris",
-          locator: "Letter 18 · North-bank ambush",
-          note: "Bax finds Lupine beside a crawling leg on the riverbank; she then masquerades as Doris inside the parked car on Route 37 before vanishing on the highway.",
-          sources: [CITE.L18],
-          links: [{ label: "Timeline · Strip & Lupine", hash: TL("sh-strip-lupine") }],
-        },
-        {
-          id: "lupine/black-house-visit",
-          place: "The Black House (1300 Riverpath)",
-          label: "Parley · brought by Emlyn",
-          locator: "Letter 26 · Morning living room",
-          note: "The morning after the Brompton Lake wolf attack, Emlyn leads Lupine indoors to introduce her, though Bax later downplays her as a mere psychotic to Millie.",
-          sources: [CITE.L26],
-          links: [{ label: "Letter 26 · Bax investigates", hash: LT("l26") }],
-        },
-        {
-          id: "lupine/wolf-pack-raid",
-          place: "Wolf-Pack Road",
-          label: "Pack · surrounding AQ1313",
-          locator: "Letters 26 & 36 · Six giant wolves",
-          note: "Lupine’s pack blocks the narrow rutted road south of Brompton Lake, losing one beast that reverts to a writhing naked man when shot with coin silver.",
-          sources: [CITE.L26, CITE.L36],
-          links: [{ label: "Timeline · split return accounts", hash: TL("sh-return-splits") }],
-        },
-        {
-          id: "lupine/strip-defeat",
-          place: "Skotos Strip Riverbank",
-          label: "Defeat · burned wolf-skin",
-          locator: "Letter 41 · Soul-quest pledge",
-          note: "Ambushed by the Rivermen and judo-thrown by Winker, Lupine loses her burned wolf-skin with a broken arm, prompting Emlyn and Ieuan to seek her pledged soul.",
-          sources: [CITE.L41],
-          links: [{ label: "Timeline · Riverman battle", hash: TL("sh-riverman-battle") }],
-        },
-      ],
-    }),
-
-    // Route 6: Officer Kate Finn (7 stops)
-    makeRoute({
-      name: "Officer Kate Finn",
-      time: "Summer patrol & off-duty alliance · Letters 11–38",
-      tint: "#3e7850",
-      note: "Follows twenty-four-year-old Medicine Man police officer Kate Finn from Star Paxton’s homicide and George’s arrest at 271 Wilson to Biddy’s testimony and her off-duty attic tour.",
-      visits: [
-        {
-          id: "kate/star-scene",
-          place: "Martha Murrey’s & Star Paxton’s",
-          label: "Patrol · Star Paxton homicide",
-          locator: "Letter 11 · First encounter",
-          note: "Responding to the mangled murder scene next door to Martha’s house, Officer Kate Finn questions Bax and offers him a cruiser ride home.",
-          sources: [CITE.L11],
-          links: [{ label: "Timeline · Star Paxton killing", hash: TL("sh-star-paxton") }],
-        },
-        {
-          id: "kate/black-house-dropoff",
-          place: "The Black House (1300 Riverpath)",
-          label: "Drop-off · lights snap dark",
-          locator: "Letter 11 · Driveway arrival",
-          note: "As Kate pulls up to 1300 Riverpath Road, the house lights blink out simultaneously, seconds before Bax finds Star’s leg on his porch.",
-          sources: [CITE.L11],
-          links: [{ label: "Letter 11 · various women", hash: LT("l11") }],
-        },
-        {
-          id: "kate/trelawny-struck",
-          place: "Urban Trelawny (271 Wilson)",
-          label: "Arrest · struck by George",
-          locator: "Letter 22 · With Dominick Perrotta",
-          note: "Dispatched to 271 Wilson with partner Dominick Perrotta, Kate takes a blow from George Dunn and arrests him while spotting a days-old bruise on his cheek.",
-          sources: [CITE.L22],
-          links: [{ label: "Timeline · will & arrest", hash: TL("sh-will-arrest") }],
-        },
-        {
-          id: "kate/police-hq",
-          place: "Police HQ & Jail",
-          label: "Booking · bail jump logged",
-          locator: "Letters 22 & 38 · Precinct desk",
-          note: "Kate books George at police headquarters and weeks later checks the warrant roster to find he jumped Tuesday bail, triggering his rearrest.",
-          sources: [CITE.L22, CITE.L38],
-          links: [{ label: "Letter 22 · will standoff", hash: LT("l22") }],
-        },
-        {
-          id: "kate/eight-eleven-walnut",
-          place: "Eight Eleven Walnut (Finn House)",
-          label: "Home · Biddy’s testimony",
-          locator: "Letter 26 · Noon lunch",
-          note: "Kate hosts Bax at her mother Biddy’s bungalow, where Biddy recalls Mr. Black buying black powder at All Sports with a well-dressed brunette.",
-          sources: [CITE.L26],
-          links: [{ label: "Letter 26 · Bax investigates", hash: LT("l26") }],
-        },
-        {
-          id: "kate/diner-alliance",
-          place: "Medicine Man Diner",
-          label: "Alliance · hired off-duty",
-          locator: "Letter 38 · Two-hundred-dollar fee",
-          note: "Sought out by Bax on Manjushri’s counsel, Kate accepts two hundred dollars off-duty to guard him and checks George’s jumped-bail warrant.",
-          sources: [CITE.L38],
-          links: [{ label: "Timeline · Manjushri & Spire", hash: TL("sh-manjushri-spire") }],
-        },
-        {
-          id: "kate/black-house-tour",
-          place: "The Black House (1300 Riverpath)",
-          label: "Attic tour · Goldwurm’s Spire",
-          locator: "Letter 38 · Forty impossible rooms",
-          note: "Walking through forty sunlit interior chambers that should not fit the footprint, Kate peers through the attic dormer and spots distant Goldwurm’s Spire.",
-          sources: [CITE.L38],
-          links: [{ label: "Letter 38 · Manjushri", hash: LT("l38") }],
-        },
-      ],
-    }),
-
-    // Route 7: Cathy Ruth (4 stops)
-    makeRoute({
-      name: "Cathy Ruth (Sentinel)",
-      time: "Press beat to cellar rescue · Letters 12–31",
-      tint: "#2e7b7e",
-      note: "Traces Medicine Man Sentinel reporter Cathy Ruth from Bax’s downtown coercion through her Lakeshore extortion, Dick Quist’s silver-bullet test, and Quorn’s candlelit cellar.",
-      visits: [
-        {
-          id: "cathy/broad-street-beat",
-          place: "Broad Street (Pawnshop & Jewelers)",
-          label: "Press beat · coerced story",
-          locator: "Letter 12 · Sentinel interview",
-          note: "Cornering Bax about the Star Paxton leg rumors, Sentinel reporter Cathy Ruth is intimidated into printing Bax’s crafted version before regrouping for a scoop.",
-          sources: [CITE.L12],
-          links: [{ label: "Letter 12 · big deal in prospect", hash: LT("l12") }],
-        },
-        {
-          id: "cathy/lakeshore-note",
-          place: "Lakeshore Inn (Brompton Lake)",
-          label: "Scoop · unsigned Skotos note",
-          locator: "Letter 23 · Dining-room extortion",
-          note: "Cathy confronts Bax at Lakeshore Inn for an exclusive, pulls an unsigned note from the pistol case, and brings Dick Quist to confirm the coin-silver bullets.",
-          sources: [CITE.L23],
-          links: [{ label: "Timeline · warped Lakeshore", hash: TL("sh-warped-lakeshore") }],
-        },
-        {
-          id: "cathy/black-house-cellar",
-          place: "The Black House (1300 Riverpath)",
-          label: "Cellar · assaulted by Quorn",
-          locator: "Letters 26, 28 & 31 · Midnight tour",
-          note: "Returning Skotos’s note for a midnight tour of 1300 Riverpath, Cathy vanishes downstairs and suffers an assault by Quorn before Bax expels the dwarf.",
-          sources: [CITE.L26, CITE.L28, CITE.L31],
-          links: [{ label: "Timeline · cellar & Nicholas", hash: TL("sh-cellar-nicholas") }],
-        },
-        {
-          id: "cathy/hospital-ward",
-          place: "Hospital Parking Lot",
-          label: "Treatment · emergency ward",
-          locator: "Letter 31 · Driven by Doris",
-          note: "Shaken and battered after the candlelit cavern rescue, Cathy is driven across the front lawn by Doris straight to the Medicine Man emergency room.",
-          sources: [CITE.L31],
-          links: [{ label: "Letter 31 · cellar escape", hash: LT("l31") }],
-        },
-      ],
-    }),
-
-    // Route 8: Madame Orizia Pogach (6 stops)
-    makeRoute({
-      name: "Madame Orizia Pogach",
-      time: "Late summer consultancy · Letters 19–43",
-      tint: "#946b2d",
-      note: "Traces psychic Mrs. O. Pogach’s paid visit from over a hundred miles away, mixing genuine trance sight with Quorn’s cellar terror and a padded $4,387.76 solo-credit bill.",
-      visits: [
-        {
-          id: "orizia/airport",
-          place: "Medicine Man Airport",
-          label: "Flight · over one hundred miles",
-          locator: "Letters 19 & 29 · Arriving in town",
-          note: "After diagnosing the Black House as an occult node and visiting Bax astrally in the primeval forest, Mrs. O. Pogach flies in for a hefty travel fee.",
-          sources: [CITE.L19, CITE.L20, CITE.L29],
-          links: [{ label: "Letter 29 · help on the way", hash: LT("l29") }],
-        },
-        {
-          id: "orizia/hilton-lobby",
-          place: "Medicine Man Hilton",
-          label: "Lobby · twin sighting",
-          locator: "Letters 29 & 33 · Genuine trance sight",
-          note: "Checked into the Hilton, Orizia encounters angry George in the lobby and mistakes him for Bax, corroborating her genuine sight despite her padded fees.",
-          sources: [CITE.L29, CITE.L33],
-          links: [
-            { label: "Timeline · Millie’s photo & call", hash: TL("sh-millie-photo") },
-            { label: "Board · Orizia donor archive", hash: LT("donor-orizia") },
-          ],
-        },
-        {
-          id: "orizia/black-house-cellar",
-          place: "The Black House (1300 Riverpath)",
-          label: "Cavern · rescued from Quorn",
-          locator: "Letter 31 · Midnight descent",
-          note: "Venturing into the subterranean cavern alongside Cathy Ruth, Orizia is rescued when Bax invokes house ownership to banish Quorn.",
-          sources: [CITE.L31],
-          links: [{ label: "Timeline · cellar & Nicholas", hash: TL("sh-cellar-nicholas") }],
-        },
-        {
-          id: "orizia/hilton-warning",
-          place: "Medicine Man Hilton",
-          label: "Call · urging Bax to flee",
-          locator: "Letter 33 · Midday phone report",
-          note: "Back in her hotel room, Orizia phones Millie to describe the hostile twin in the lobby and begs her to warn Bax away from the house.",
-          sources: [CITE.L33],
-          links: [{ label: "Letter 33 · home front", hash: LT("l33") }],
-        },
-        {
-          id: "orizia/black-house-capture",
-          place: "The Black House (1300 Riverpath)",
-          label: "Joint hunt · vampire re-locked",
-          locator: "Letters 42 & 43 · Refuted boast",
-          note: "Alongside Nick, George, and Doris, Orizia helps corner Nicholas back inside the trunk, yet later bills Bax claiming solo credit and denying all house magic.",
-          sources: [CITE.L42, CITE.L43],
-          links: [{ label: "Split testimony · vampire hunt", hash: LT("split-vampire") }],
-        },
-        {
-          id: "orizia/hilton-bill",
-          place: "Medicine Man Hilton",
-          label: "Departure · four-thousand-dollar bill",
-          locator: "Letters 42 & 43 · Final report",
-          note: "After dining with Doris at the hotel, Orizia flies home advising a museum shipment for the creature and sending a bill for 4,387.76 dollars.",
-          sources: [CITE.L42, CITE.L43],
-          links: [{ label: "Letter 43 · final report", hash: LT("l43") }],
-        },
-      ],
-    }),
-
-    // Route 9: Nicholas the Butler (3 stops)
-    makeRoute({
-      name: "Nicholas the Butler",
-      time: "Freed from trunk & recaptured · Letters 31–42",
-      tint: "#584b6e",
-      note: "Keeps the trough-grown vampire homunculus strictly separate from Zwart Black (Old Nick), tracking his escape from the limousine trunk, downriver raid, and recapture.",
-      visits: [
-        {
-          id: "nicholas/trunk-escape",
-          place: "The Black House (1300 Riverpath)",
-          label: "Escape · unstrapped by George",
-          locator: "Letter 31 · Driveway limousine",
-          note: "Freed when angry George unstraps the scratching rear luggage trunk on the antique limousine, skeletal Nicholas bolts indoors and eludes pursuit.",
-          sources: [CITE.L31],
-          links: [{ label: "Letter 31 · got out", hash: LT("l31") }],
-        },
-        {
-          id: "nicholas/downriver-raid",
-          place: "House Two Miles Downriver",
-          label: "Raid · two poor families",
-          locator: "Letter 41 · Sentinel report",
-          note: "Distinct from Old Nick, the freed butler homunculus raids two poor families living two miles downriver along the marshy south-bank corridor.",
-          sources: [CITE.L41],
-          links: [{ label: "Letter 41 · the Riverman", hash: LT("l41") }],
-        },
-        {
-          id: "nicholas/black-house-trunk",
-          place: "The Black House (1300 Riverpath)",
-          label: "Recaptured · mid-battle call",
-          locator: "Letters 41–42 · Locked again",
-          note: "Cornered by Zwart, George, Doris, and Orizia, Nicholas surrenders for a cell phone and dials Bax from the strapped trunk during the riverbank battle.",
-          sources: [CITE.L41, CITE.L42],
-          links: [{ label: "Timeline · Nicholas capture", hash: TL("sh-nicholas-capture") }],
-        },
-      ],
-    }),
-  ];
+  });
 
   // ---- 12. PASSAGE AUDIT: filter strictly to active legs & assert 100% leg coverage ----
   const usedLegs = new Set();
@@ -1992,11 +1003,9 @@ function buildValley(outBase) {
 
   // ---- 13. BOOK, PLACES, MAP MANIFEST & WRITE ----
   const book = {
-    title: TITLE,
-    series: TITLE,
-    limits: curly(
-      "Follows all regional itineraries across the forty-four letters and Compiler’s Note. Textual distances anchor Medicine Man, the Black House, Martha Murrey’s, Port Saint Jude, and the north-bank Skotos Strip; warped Brompton tracks and off-map approaches appear as estimates, with breaks marking unexplained crossings."
-    ),
+    title: bookSrc.title,
+    series: bookSrc.series,
+    limits: bookSrc.limits,
     sources: st.list,
     routes,
   };
@@ -2012,7 +1021,7 @@ function buildValley(outBase) {
 
   const wrong = faults({
     id: SHEET_ID,
-    name: SHEET_NAME,
+    name: sheet.name,
     note: geography.note,
     sources: geography.sources,
     geography,
@@ -2025,11 +1034,11 @@ function buildValley(outBase) {
   const map = {
     version: 1,
     id: SHEET_ID,
-    name: SHEET_NAME,
-    title: TITLE,
-    author: AUTHOR,
-    category: CATEGORY,
-    companion: "sorcerers-house",
+    name: sheet.name,
+    title: sheet.title,
+    author: sheet.author,
+    category: sheet.category,
+    companion: sheet.companion,
     layout: "dense",
     preview: [75, 195, 1245, 710],
     geography: "geography.json",

@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "sheet_id": "sorcerers-house-genealogy",
+  "group": "sorcerers-house",
+  "title": "The Sorcerer’s House",
+  "name": "Bloodlines, Masks, Homunculi & Mortal Circle",
+  "subtitle": "Gene Wolfe · The Sorcerer’s House (Letters 1–44)",
+  "author": "Gene Wolfe",
+  "category": "Fantasy",
+  "companion": "sorcerers-house",
+  "brief": "docs/briefs/memory.md#sorcerers-house",
+  "reader_question": "How do the Murray twins, triple-masked Zwart Black, his four sons, trough-grown vampire Nicholas, unified Winkle and Winker, Toby, Lupine, and the mortal circle connect?",
+  "recommended_form": "genealogy",
+  "note": "Forty-two named figures from Gene Wolfe’s The Sorcerer’s House arranged across five horizontal generational and realm bands and four reading eras. Zwart Black holds his four names—Zwart Black, Mr. Black, Alexander Skotos, and Old Nick—on one card while trough-grown vampire Nicholas stands apart. Winkle and Winker Inari unite as one shapeshifting kitsune, and Letter 44’s possible twin swap stays openly contested.",
+  "book_limits": "Covers all forty-two named figures across Letters 1–44, the Compiler’s Note, and Significant Names in Gene Wolfe’s The Sorcerer’s House (Tor Books, 2010). Zwart Black’s four names stay unified while vampire Nicholas remains distinct, Winkle and Winker share one kitsune card, and Letter 44’s swap remains openly contested.",
+  "key_labels": {
+    "substitution": "Twin swap?"
+  },
+  "sources": [
+    "sh-l17",
+    "sh-l20",
+    "sh-l28",
+    "sh-l41",
+    "sh-l34",
+    "sh-names",
+    "sh-l02",
+    "sh-l26",
+    "sh-l14",
+    "sh-l24",
+    "sh-l36",
+    "sh-l01",
+    "sh-compiler",
+    "sh-l21",
+    "sh-l18",
+    "sh-l11",
+    "sh-l05",
+    "sh-l08",
+    "sh-l09",
+    "sh-l44",
+    "sh-l31",
+    "sh-l38",
+    "sh-l04",
+    "sh-l42",
+    "sh-l43",
+    "sh-l12",
+    "sh-l22",
+    "sh-l23",
+    "sh-l07",
+    "sh-l16",
+    "sh-l30",
+    "sh-l33",
+    "sh-l37",
+    "sh-l40",
+    "sh-l19",
+    "sh-l25",
+    "sh-l29",
+    "sh-l06",
+    "sh-l13",
+    "sh-l32",
+    "sh-l39",
+    "sh-l15"
+  ],
+  "generational_tiers": [
+    {
+      "id": "elders",
+      "label": "Elder roots and rival sorcerers",
+      "kind": "generation"
+    },
+    {
+      "id": "parents",
+      "label": "Sorcerer marriage and Skotos estate",
+      "kind": "generation"
+    },
+    {
+      "id": "twins",
+      "label": "Black and Dunn twins · lovers and law",
+      "kind": "generation"
+    },
+    {
+      "id": "circle",
+      "label": "Faerie powers, donors and circle",
+      "kind": "realm"
+    },
+    {
+      "id": "outer",
+      "label": "Shrine, night road, press and trades",
+      "kind": "realm"
+    }
+  ],
+  "reading_eras": [
+    {
+      "id": "e1",
+      "order": 1,
+      "label": "Arrival and growing house",
+      "dates": "L1–15",
+      "note": "Bax moves from the Riverman Inn to Riverpath Road, frees Winkle, meets Martha, Doris, Emlyn, Ieuan, Hardaway, and Cathy, and opens the garage."
+    },
+    {
+      "id": "e2",
+      "order": 2,
+      "label": "Millie, Nick and cellar",
+      "dates": "L16–33",
+      "note": "Millie tapes shredded mail, Old Nick moves in, Orizia enters the forest portal, George is jailed, Quorn is expelled, and Nicholas escapes the trunk."
+    },
+    {
+      "id": "e3",
+      "order": 3,
+      "label": "Bloodline, shrine and battle",
+      "dates": "L34–41",
+      "note": "GEAS links Martha and Zwart, George sends a duel challenge, Manjushri speaks in moonless Japan, Rivermen crush the wolves, and Old Nick unmasks."
+    },
+    {
+      "id": "e4",
+      "order": 4,
+      "label": "Aftermath and Letter 44",
+      "dates": "L42–46",
+      "note": "Nicholas returns to the trunk, Orizia claims false credit, Letter 44 raises the contested twin swap, and the Compiler publishes the undated letters."
+    }
+  ],
+  "edge_lenses": [
+    "all",
+    "blood",
+    "political",
+    "ontological"
+  ],
+  "presets": [
+    {
+      "id": "blood",
+      "label": "Bloodlines and adoptive family",
+      "mode": "atlas",
+      "edge_lens": "blood",
+      "note": "Isolates the Murray twin sisters, Martha and Zwart’s four sons, Mama’s adoption, and the Finn and Griffin marriages."
+    },
+    {
+      "id": "masks",
+      "label": "Zwart’s masks and homunculus",
+      "mode": "atlas",
+      "edge_lens": "ontological",
+      "show_forms": true,
+      "note": "Displays Zwart Black’s four names alongside Winkle and Winker’s shapeshifting forms while keeping trough-grown Nicholas separate."
+    },
+    {
+      "id": "bax-cone",
+      "label": "Baxter Dunn’s lineage cone",
+      "mode": "cone",
+      "edge_lens": "all",
+      "show_forms": true,
+      "focus_id": "bax_dunn",
+      "direction": "both",
+      "depth": 2,
+      "note": "Centers on Baxter Dunn across bloodline parents, twin brother George, faerie familiars, and Medicine Man ties."
+    },
+    {
+      "id": "era-reveals",
+      "label": "Bloodline and riverbank reveals",
+      "mode": "era",
+      "edge_lens": "all",
+      "show_forms": true,
+      "era": "e3",
+      "era_mode": "cumulative",
+      "note": "Highlights the cast active through Letter 41 as Martha’s parentage, Manjushri’s shrine, and Zwart’s unmasking converge."
+    },
+    {
+      "id": "twins-panel",
+      "label": "Black and Dunn twins",
+      "mode": "panel",
+      "show_forms": true,
+      "tier_id": "twins",
+      "note": "Expands the principal generation of George, Baxter, Emlyn, Ieuan, Millicent, Mama, Doris, Ted, and Officer Kate Finn."
+    },
+    {
+      "id": "circle-panel",
+      "label": "Faerie powers and mortal circle",
+      "mode": "panel",
+      "show_forms": true,
+      "tier_id": "circle",
+      "note": "Focuses on Lupine, Quorn, Winkle and Winker, the Rivermen, the Compiler’s letter donors, Shell, Mutazz, Kiki, and Les Nilsen."
+    }
+  ],
+  "annotations": [
+    {
+      "id": "ann-four-names",
+      "kind": "note",
+      "title": "Four names, one sorcerer",
+      "text": "Zwart Black, Mr. Black, Alexander Skotos, and Old Nick share one card. Vampire Nicholas stays distinct as Zwart’s trough-grown creation."
+    },
+    {
+      "id": "ann-letter44-swap",
+      "kind": "paradox",
+      "title": "Letter 44 twin swap",
+      "text": "Letter 44 carries George’s signature, yet its literary voice, Winkle, and the vanished Fox Sword leave a twin swap openly unsettled."
+    }
+  ],
+  "emblems": [
+    {
+      "id": "emb-three-masks",
+      "motif_id": "motif-triannulus-three-masks",
+      "name": "Three masks and separate homunculus",
+      "note": "Zwart Black, Mr. Black, Alexander Skotos, and Old Nick are one sorcerer shown as four names; vampire butler Nicholas stands apart as a trough-grown creation.",
+      "locator": "Letters 34, 36 & 41; Significant Names",
+      "refs": [
+        "sh-l34",
+        "sh-l36",
+        "sh-l41",
+        "sh-names"
+      ],
+      "heading": "Three Masks & Triannulus",
+      "subheading": "Zwart, Skotos & Old Nick unified · Nicholas apart"
+    },
+    {
+      "id": "emb-twin-mirror",
+      "motif_id": "motif-twin-mirror",
+      "name": "Twin mirror and Fox Sword",
+      "note": "Emblem of the identical Dunn twins and Winkle’s blazing Fox Sword across the contested Letter 44 boundary, where Baxter’s voice echoes under George’s name.",
+      "locator": "Letters 31, 41 & 44; Compiler’s Note",
+      "refs": [
+        "sh-l31",
+        "sh-l41",
+        "sh-l44",
+        "sh-compiler"
+      ],
+      "heading": "Twin Mirror & Fox Sword",
+      "subheading": "Forty-two cast · Letter 44 swap contested"
+    }
+  ],
+  "scope": {
+    "house_ids": [
+      "bloodline",
+      "faerie",
+      "archive",
+      "town"
+    ],
+    "entity_ids": [
+      "murray_parents",
+      "toby",
+      "ambrosius",
+      "goldwurm",
+      "ray_finn",
+      "biddy_finn",
+      "thelma_naber",
+      "martha_murrey",
+      "zwart_black",
+      "nicholas_butler",
+      "jake_jacobs",
+      "jim_hardaway",
+      "urban_trelawny",
+      "emlyn_black",
+      "ieuan_black",
+      "millie_dunn",
+      "george_dunn",
+      "mama",
+      "bax_dunn",
+      "doris_griffin",
+      "ted_griffin",
+      "kate_finn",
+      "lupine",
+      "quorn",
+      "orizia_pogach",
+      "compiler",
+      "tina_kojac",
+      "sheldon_hawes",
+      "mutazz",
+      "kiki",
+      "winkle_winker",
+      "rivermen",
+      "les_nilsen",
+      "star_paxton",
+      "cathy_ruth",
+      "dick_quist",
+      "ben_ramsey",
+      "mary_king",
+      "manjushri",
+      "musashi",
+      "joe_mechanic",
+      "dominick_perrotta"
+    ],
+    "union_ids": [
+      "martha_zwart",
+      "george_millie",
+      "ted_doris",
+      "ray_biddy"
+    ],
+    "relationship_ids": [
+      "rel-murray-thelma",
+      "rel-murray-martha",
+      "rel-thelma-martha",
+      "rel-zwart-toby",
+      "rel-zwart-nicholas-creation",
+      "rel-zwart-nicholas-cover",
+      "rel-goldwurm-ambrosius",
+      "rel-ambrosius-zwart",
+      "rel-ambrosius-bax-ring",
+      "rel-trelawny-zwart",
+      "rel-hardaway-jake",
+      "rel-hardaway-trelawny",
+      "rel-george-nicholas",
+      "rel-emlyn-ieuan",
+      "rel-george-bax-twins",
+      "rel-bax-george-swap",
+      "rel-mama-george",
+      "rel-mama-bax",
+      "rel-hardaway-doris",
+      "rel-trelawny-kate",
+      "rel-bax-doris",
+      "rel-ted-bax",
+      "rel-bax-kate",
+      "rel-emlyn-lupine",
+      "rel-ieuan-quorn",
+      "rel-millie-orizia",
+      "rel-compiler-millie",
+      "rel-compiler-orizia",
+      "rel-compiler-tina",
+      "rel-shell-tina",
+      "rel-bax-shell",
+      "rel-bax-mutazz",
+      "rel-bax-kiki",
+      "rel-bax-winkle",
+      "rel-bax-rivermen",
+      "rel-bax-les",
+      "rel-lupine-star",
+      "rel-orizia-cathy",
+      "rel-cathy-quist",
+      "rel-shell-ramsey",
+      "rel-bax-mary-king",
+      "rel-kiki-mary-king",
+      "rel-winkle-manjushri",
+      "rel-musashi-manjushri",
+      "rel-les-joe",
+      "rel-kate-dominick"
+    ],
+    "tour_names": [
+      "Murray, Black & Dunn bloodlines",
+      "Zwart’s masks & homunculus Nicholas",
+      "Winkle, shrine & faerie powers",
+      "Medicine Man: Doris, police & press",
+      "Prison ties, night road & letter archive"
+    ]
+  }
+}

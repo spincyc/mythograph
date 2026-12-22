@@ -21,6 +21,8 @@ Compare the cold-room output against the pre-rewrite baseline (`HEAD` before rew
 | Cross-chapter clues & custody chains modeled | | | | All Matrix 5 threads | |
 | **Non-coastline JSON line change ratio vs. baseline** | `17.2%` *(prior crawl)* | `X%` | | **`> 65%` genuine structural rewrite** | |
 | Legacy `readJSON(oldData)` / pre-crawl dossier reads | `> 0` | `0` | | **`0` (hard law)** | |
+| Non-visual source separation (`node tools/check-sources.js --group <group>`) | `—` | `PASS` (`0` visual leaks, `100%` traceability, pure renderer) | | **`PASS` (hard law)** | |
+| Source revisits logged during Stage 4 (`EXTRACTION-GAPS.md`) | `—` | `N` revisits (`M` promoted upstream) | | **Every revisit logged + promoted** | |
 | Verbatim leakage spans (`>= 12` words, `check_leakage.py`) | | `0` | | **`0` (hard law)** | |
 
 ---
@@ -35,7 +37,7 @@ Compare the cold-room output against the pre-rewrite baseline (`HEAD` before rew
 | **4. Clean-Slate Independence (Zero Anchoring)** | | Built strictly from Stage 1–3; legacy defects & stale scaffolding discarded rather than patched | |
 | **5. Epistemic Rigor (4-Tier Separation)** | | `canonical` / `inferred` / `disputed` / `false-belief` cleanly separated; narrator spin never stated as fact | |
 | **6. Visual Craft & 5-Second Clarity (Benchmark PNG QA)** | | Side-by-side PNG craft against form benchmarks (`beowulf`/`yggdrasil`/`xibalba`, `treasure-island`, `dune-genealogy`, `examples/board/`); world-native board silhouette; connected zoom-1 tree bands; desktop & mobile legibility | |
-| **7. Mechanical Gates & Test Integrity** | | `check.js`, `review.js`, `depth.js`, `cite-check.js`, `lint-canon.js`, `check_leakage.py`, `node --test`, idempotence | |
+| **7. Mechanical Gates, Source Separation & Test Integrity** | | `check-sources.js` (`status: "separated"`, zero visual leaks, 100% traceability, `kit/source` import), `check.js`, `review.js`, `depth.js`, `cite-check.js`, `lint-canon.js`, `check_leakage.py`, `node --test`, idempotence | |
 | **8. Reader Navigation, Route Continuity & Cohesion** | | Single-character unbroken protagonist route per volume + solo companion routes (no chapter-chunk splitting or grab-bag bundles); curated board tours (`routes.length >= 3`); working cross-sheet deep links | |
 
 ### Automatic Score Caps (Anti-Rubber-Stamp Rules)
@@ -68,10 +70,11 @@ Record every legacy test pin, oracle, comparison, tour, brief, plate, or reading
 
 ---
 
-## 5. Candid Critique & Protocol Tuning Recommendations
+## 5. Source-Revisit Audit & Protocol Tuning Recommendations
 
 Before scaling this protocol to the next book in the corpus:
-1. **What worked conspicuously well** in Stages 0–5?
-2. **What was too heavy, slow, noisy, or under-specified** in the templates?
-3. **What exact edits should be made to `PROTOCOL.md` or `templates/01..04`** before running Book #2?
-4. **Go / Refine / Redesign verdict** for scaling across the remaining corpus.
+1. **Source-Revisit Log Audit (`EXTRACTION-GAPS.md`):** List every Stage 4 revisit to primary text, verify that each enriched `sources/<group>/` (zero facts hardcoded in renderers), confirm `sources/<group>/manifest.json` `revisions[]` is updated, and verify recurring gap classes were promoted into `templates/01-chapter-evaluation.md` and `docs/sources.md`.
+2. **What worked conspicuously well** in Stages 0–5?
+3. **What was too heavy, slow, noisy, or under-specified** in the templates or `docs/sources.md`?
+4. **What exact edits should be made to `PROTOCOL.md`, `docs/sources.md`, or `templates/01..04`** before running the next book?
+5. **Go / Refine / Redesign verdict** for scaling across the remaining corpus.

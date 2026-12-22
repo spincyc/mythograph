@@ -18,20 +18,22 @@ Measured on *Pirate Freedom* (`efe1daf4` → `b6e860ab`):
 
 ---
 
-## Six Non-Negotiable Laws
+## Seven Non-Negotiable Laws
 
 1. **Zero-Anchoring Cold-Room Isolation (Stages 0–4):**
-   Agents executing Stages 0–4 MUST NOT read existing `data/<sheet>/*.json`, legacy `tools/generators/<group>.js`, `docs/briefs/*`, `docs/readings/*`, or pre-crawl `research/companions-v3/` dossiers. Input is strictly the complete primary text in `$CORPUS_DIR/books/<group>/<work_id>/` plus Mythograph's rendering engine/schema docs (`docs/maps.md`, `docs/kit.md`, `atlas/render/*.js`).
-2. **Atomic One-Unit-Per-File Chapter Evaluation (Stage 1):**
-   Never collapse multiple chapters into one reading window. Every structural unit (`Preface`, `Ch. 1`..`Ch. N`, `Epilogue`, `Appendix`, `Glossary`) produces its own standalone structured JSON + Markdown evaluation file with exact `(unit, p, page)` locators.
-3. **Triple Sequencing & Cross-Chapter Indexing (Stage 2):**
-   Before designing any visual sheet, synthesize all atomic chapter evaluations into a unified **Cross-Chapter Index** linking every unit across five matrices: (a) Reading × Story × Calendar triple sequence, (b) Character & Guise lifecycle, (c) Vessel / Object / Document / Money custody, (d) Spatial voyages & unexplained breaks, and (e) Epistemic / contradiction / mystery payoffs.
-4. **Clean-Slate Artifact Architecture, Route Continuity & 100% Chapter Coverage (Stage 3):**
-   Select the sheet suite (Map / Cutaway / Genealogy / Timeline / Board / Analytical Diagram) strictly from the book's structural engine as revealed by Stage 2. Every narrative unit MUST map to at least one concrete, clickable, source-cited element across the suite (**target: 100% unit coverage; hard floor: >= 95%**). Spatial sheets (`land`, `elevation`) MUST lead every volume with **one unbroken protagonist route** (`routes[0]`) plus solo routes for major companions (never chapter-chunk protagonist sub-routes or grab-bag multi-character bundles); boards MUST use world-native visual motifs and curated `books[].routes`; genealogies MUST keep every quadrant visibly connected at 1× zoom.
-5. **Ground-Up Deterministic Authoring & Benchmark-Compared Real-Pixel Visual QA (Stage 4):**
-   Generators MUST emit every sheet cleanly from cold-room structured tables — **zero `readJSON` calls against existing `data/<sheet>/` outputs or pre-crawl web-summary dossiers**. Every rendered sheet MUST undergo multi-round real PNG visual inspection (full plate + 4 quadrant crops + desktop/mobile interactive reader) compared **side by side** against the repository's strongest reference plates of its form (`beowulf`/`yggdrasil`/`xibalba` for cutaways, `treasure-island`/`solar-blue-green` for maps, `dune-genealogy` for trees, `examples/board/` for boards). Clean `review.js` and `depth.js` scores never excuse flat clipart elevations, repeated box-slide boards, or zoom-1 severed trees.
-6. **Post-Draft Reconciliation, Anti-Leakage & Scorecard Audit (Stage 5):**
-   ONLY after Stage 4 sheets compile and pass visual inspection may the author inspect legacy artifacts and tests to: (a) verify zero true regressions or broken URL hashes/aliases, (b) preserve legitimate canon invariants while updating obsolete pre-crawl count/index pins, (c) pass the anti-leakage gate (`$CORPUS_DIR/tools/check_leakage.py`) with **0 verbatim spans >= 12 words**, (d) pass all Mythograph quality gates (`depth.js`, `cite-check.js`, `review.js`, `lint-canon.js`, `check.js`, `node --test`), and (e) complete the candid **Cold-Room Quality Evaluation Scorecard**.
+   Agents executing Stages 0–4 MUST NOT read existing `data/<sheet>/*.json`, legacy `tools/generators/<group>.js`, `docs/briefs/*`, `docs/readings/*`, or pre-crawl `research/companions-v3/` dossiers. Input is strictly the complete primary text in `$CORPUS_DIR/books/<group>/<work_id>/` plus Mythograph's rendering engine/schema docs (`docs/sources.md`, `docs/maps.md`, `docs/kit.md`, `atlas/render/*.js`).
+2. **Atomic One-Unit-Per-File Chapter Evaluation & Over-Extraction Default (Stage 1):**
+   Never collapse multiple chapters into one reading window. Every structural unit (`Preface`, `Ch. 1`..`Ch. N`, `Epilogue`, `Appendix`, `Glossary`) produces its own standalone structured JSON + Markdown evaluation file with exact `(unit, p, page)` locators. **Over-Extraction Law:** Err on the side of extracting too much rather than too little — capture full minor-character rosters, solo companion legs, intra-building short legs, vertical/containment topology (`spatial_topology`), architectural/lighting/emblem prose (`material_culture_and_motifs`), and world mechanics (`world_systems_and_rules`) so visual craft iterations rarely need to reopen primary texts.
+3. **Triple Sequencing, Cross-Chapter Indexing & Canonical Non-Visual Source Emission (Stage 2 + Stage 2.5):**
+   Before designing any visual sheet, synthesize all atomic chapter evaluations into a unified **Cross-Chapter Index** linking every unit across five matrices: (a) Reading × Story × Calendar triple sequence, (b) Character & Guise lifecycle, (c) Vessel / Object / Document / Money custody, (d) Spatial voyages & unexplained breaks, and (e) Epistemic / contradiction / mystery payoffs. Then, in **Stage 2.5**, compile the leakage-free canonical non-visual JSON source layer under `sources/<group>/` (`manifest.json`, `citations.json`, `entities.json`, `geography.json`, `itineraries.json`, `chronology.json`, `structures.json`) conforming strictly to [`docs/sources.md`](../../../docs/sources.md) — with **zero** pixel coordinates, SVG paths, colors, layout boxes, or styling.
+4. **Clean-Slate Artifact Architecture, Per-Sheet Source Specs, Route Continuity & 100% Chapter Coverage (Stage 3):**
+   Select the sheet suite (Map / Cutaway / Genealogy / Timeline / Board / Analytical Diagram) strictly from the book's structural engine as revealed by Stage 2, and emit one completely non-visual view spec per sheet at `sources/<group>/sheets/<sheet-id>.json` selecting semantic IDs and filters from `sources/<group>/`. Every narrative unit MUST map to at least one concrete, clickable, source-cited element across the suite (**target: 100% unit coverage; hard floor: >= 95%**). Spatial sheets (`land`, `elevation`) MUST lead every volume with **one unbroken protagonist route** (`routes[0]`) plus solo routes for major companions (never chapter-chunk protagonist sub-routes or grab-bag multi-character bundles); boards MUST use world-native visual motifs and curated `books[].routes`; genealogies MUST keep every quadrant visibly connected at 1× zoom.
+5. **Orthogonal Pure Visual Rendering & Benchmark-Compared Real-Pixel Visual QA (Stage 4):**
+   Generators (`tools/generators/<group>/*.js`) MUST be **pure visual renderers** reading ALL literary facts exclusively from `sources/<group>/` via `tools/kit/source.js` — **zero hardcoded literary facts and zero `readJSON` calls against existing `data/<sheet>/` outputs or pre-crawl web-summary dossiers**. Visual craft improvements stay completely orthogonal to source investigation. Every rendered sheet MUST undergo multi-round real PNG visual inspection (full plate + 4 quadrant crops + desktop/mobile interactive reader) compared **side by side** against the repository's strongest reference plates of its form (`beowulf`/`yggdrasil`/`xibalba` for cutaways, `treasure-island`/`solar-blue-green` for maps, `dune-genealogy` for trees, `examples/board/` for boards). Clean `review.js` and `depth.js` scores never excuse flat clipart elevations, repeated box-slide boards, or zoom-1 severed trees.
+6. **Source-Revisit Feedback Loop (Whenever Visual Craft Surfaces a Missing Fact):**
+   If a visual craft iteration requires returning to primary text in `$CORPUS_DIR` for a missing detail (e.g., roof material, emblem imagery, room adjacency, or companion stop): (a) enrich the canonical domain JSON under `sources/<group>/` and log the revision in `sources/<group>/manifest.json` (never hardcode the fact inside a renderer), (b) append the gap class to [`EXTRACTION-GAPS.md`](EXTRACTION-GAPS.md), and (c) promote recurring gap classes into [`templates/01-chapter-evaluation.md`](templates/01-chapter-evaluation.md) and [`docs/sources.md`](../../../docs/sources.md) so future extractions capture them automatically.
+7. **Post-Draft Reconciliation, Source-Separation Verification, Anti-Leakage & Scorecard Audit (Stage 5):**
+   ONLY after Stage 4 sheets compile and pass visual inspection may the author inspect legacy artifacts and tests to: (a) mark the group `"status": "separated"` in `sources/registry.json` and pass `node tools/check-sources.js --group <group>` (zero visual keys, 100% rendered traceability, pure-renderer import check), (b) verify zero true regressions or broken URL hashes/aliases, (c) preserve legitimate canon invariants while updating obsolete pre-crawl count/index pins, (d) pass the anti-leakage gate (`$CORPUS_DIR/tools/check_leakage.py`) across `sources/<group>/`, `data/`, `tools/`, and `research/` with **0 verbatim spans >= 12 words**, (e) pass all Mythograph quality gates (`depth.js`, `cite-check.js`, `review.js`, `lint-canon.js`, `check-sources.js`, `check.js`, `node --test`), and (f) complete the candid **Cold-Room Quality Evaluation Scorecard** (including a revisit-log audit of `EXTRACTION-GAPS.md`).
 
 ---
 
@@ -60,17 +62,30 @@ Measured on *Pirate Freedom* (`efe1daf4` → `b6e860ab`):
 - **Epistemic boundary law:** Only fold genuine spelling/short-name variants of the same entity in `aliases.json`. Never collapse distinct people sharing a disguise, soul-composites, possessed hosts, or contested counterparts into one alias.
 - Every entry in every cross-index carries exact `(volume, unit, p, page)` provenance.
 
-### Stage 3 — Cold-Room Artifact Blueprint & Chapter-Coverage Contract
+### Stage 2.5 — Canonical Non-Visual Source Emission (`sources/<group>/`)
+- Follow [`docs/sources.md`](../../../docs/sources.md) and [`templates/02-cross-chapter-index.md`](templates/02-cross-chapter-index.md).
+- Compile the private Stage 2 Cross-Index into the seven canonical, leakage-free, completely non-visual public JSON files under `sources/<group>/`:
+  - `manifest.json` (`version: 1`, `provenance: "cold-room-primary"`, volumes, sheet roster, revision log)
+  - `citations.json` (`sources` map of symbolic `cite_id -> Track B citation string`, `unit_coverage` proving `>= 95%` / target `100%` primary units)
+  - `entities.json` (houses, entities with `physical_and_visual_motifs` & `dp_vs_narrative`, unions, relationships, optional tours)
+  - `geography.json` (theaters with `elevation_layers` / `lighting_and_atmosphere` / `architectural_and_natural_motifs`, places with optional Earth-only `real_geo: { lat, lon }` & `material_and_architectural_description`, topological `connections`, `regions_of_interest`)
+  - `itineraries.json` (per-volume ordered solo routes & scene-level visits with cross-links)
+  - `chronology.json` (triple-axis events `reading_order`/`story_order`/`calendar_date`, `calendar_seams`, eras, tracks, spans, `frame_interruptions`, links, tours)
+  - `structures.json` (custody chains, epistemic threads, hypotheses, `systems_and_motifs` with emblem prose, clickable items, links, presets, tours)
+- **Hard Stage 2.5 Gate:** Zero forbidden visual keys (`at`, `box`, `x`, `y`, `via`, `coast`, `color`, `tint`, `minZoom`, `shape`, `d`, inline SVG paths, etc.), zero private paths/hashes, and `< 12` consecutive verbatim words from any copyrighted primary text.
+
+### Stage 3 — Cold-Room Artifact Blueprint, Per-Sheet Source Specs & Chapter-Coverage Contract
 - Follow [`templates/03-cold-room-blueprint.md`](templates/03-cold-room-blueprint.md).
 - Working **blind to legacy Mythograph sheets**, design the exact suite of sheets for this work:
   - What is the book's **structural engine** (what a reader cannot see without a visual map/tree/timeline/board)?
   - Which exact sheets earn their keep, and what **distinct question** does each sheet answer (zero redundant duplication across sibling sheets)?
   - **Chapter Coverage Table:** Map every single unit `u01..uNN` to the specific places, visits, nodes, events, links, and board marks that represent it.
   - **Cast & Custody Roster:** Separate real named figures (with chapter spans) from disguises/roles (handled via `forms` / `capsules` / explicit disguise nodes, never drowning real cast in abstract meta-boxes).
-- Write `$CORPUS_DIR/extractions/<group>/cold-room/blueprint.md`.
+- Write `$CORPUS_DIR/extractions/<group>/cold-room/blueprint.md` AND emit one completely non-visual per-sheet view spec at `sources/<group>/sheets/<sheet-id>.json` (selecting semantic IDs/filters via `scope` — zero visual fields).
 
-### Stage 4 — Ground-Up Deterministic Authoring & Visual QA
-- Build clean, modular, deterministic generators (`tools/generators/<group>.js` + `tools/generators/<group>/*.js` sharing a canonical ID/citation registry `common.js`) that derive **100% of sheet JSON** from clean-room data (with Natural Earth coastline geometry permitted ONLY as raw geographic cartography input — never reading legacy places, passages, routes, events, or genealogy nodes/edges from prior `data/<sheet>/` files or `research/companions-v3/`). Respect AGENTS.md scope discipline: author at most **one** spatial `land` or `elevation` plate per dedicated worker, and enforce **zoom first, split last** (never re-create redundant regional continent duplicates).
+### Stage 4 — Orthogonal Pure Visual Rendering & Visual QA
+- Build clean, modular, deterministic **pure visual renderers** (`tools/generators/<group>.js` + `tools/generators/<group>/*.js`) that read **100% of literary facts exclusively from `sources/<group>/`** through `tools/kit/source.js` (`loadSourceGroup`, `loadSheetSource`, `buildSourceIndex`) — holding ONLY visual layout, geometry, SVG strokes/shapes, palettes, and zoom rules. Natural Earth coastline geometry is permitted ONLY as raw geographic cartography input; never hardcode literary facts in a renderer and never read legacy `data/<sheet>/` outputs or pre-crawl `research/companions-v3/` dossiers. Respect AGENTS.md scope discipline: author at most **one** spatial `land` or `elevation` plate per dedicated worker, and enforce **zoom first, split last** (never re-create redundant regional continent duplicates).
+- If visual craft inspection discovers any missing literary fact (material texture, emblem detail, room adjacency, companion stop), execute the **Source-Revisit Feedback Loop**: enrich `sources/<group>/` from primary text, log the gap class in [`EXTRACTION-GAPS.md`](EXTRACTION-GAPS.md), and promote recurring gap classes into `templates/01-chapter-evaluation.md` and `docs/sources.md`.
 - Enforce Track B primary edition citations (`Author, Title (Publisher, Year), Ch. X, “Title”`) for every plot fact; restrict secondary scholarship strictly to explicitly tagged `disputed` critical hypotheses.
 - Enforce Mythograph craft standards from Day 1 (no post-hoc remediation debt):
   - Plain, concrete, present-tense English (`< 45` words per item/visit/event note, `<= 7` words per caption/title, curly quotes, zero meta-jargon such as `"ledger"` / `"dossier"` / `"epistemic"`, zero exclamation marks).
@@ -91,25 +106,28 @@ Measured on *Pirate Freedom* (`efe1daf4` → `b6e860ab`):
 2. **Leakage Gate (Mandatory for copyrighted works):**
    Run `python3 "$CORPUS_DIR/tools/check_leakage.py"` against all modified public files in this repository (including `research/plans/cold-room/` docs) to confirm **0 verbatim spans >= 12 words**, **0 private repo names/URLs or local paths**, and **`indexed > 0 n-grams`** (the script fails loudly if 0 corpus texts or 0 targets are scanned).
 3. **Full Mythograph Verification Gate:**
+   - Set `"status": "separated"` in `sources/registry.json` and run `node tools/check-sources.js --group <group>` (0 visual leaks, 100% rendered traceability, pure-renderer `kit/source` check)
    - `node tools/check.js --spec data/<sheet>/map.json` (for every sheet in group)
    - `node tools/review.js --spec data/<sheet>/map.json --json` (`0 must`, `0 severe look`)
    - `node tools/cite-check.js --group <group>` (`0 errors, 0 warnings`)
    - `node tools/depth.js --write research/depth-audit.json && node tools/depth.js --check` (every sheet in group `status: "pass"`)
    - `node tools/lint-canon.js` (`0 errors`)
    - `node tools/guide.js` and `node tools/briefs.js`
-   - `node --test tests/<group>.test.js` plus impacted corpus suites (`platform`, `canon-oracles`, `review`, `unlinked-sources`, `briefs`, `works`, `inventory`, `guide`, `stage-discovery`, etc.)
+   - `node --test tests/<group>.test.js` plus `tests/sources.test.js` and impacted corpus suites (`platform`, `canon-oracles`, `review`, `unlinked-sources`, `briefs`, `works`, `inventory`, `guide`, `stage-discovery`, etc.)
    - Generator byte-idempotence check (`node tools/generators/<group>.js` twice -> zero diff).
-4. **Cold-Room Quality Evaluation Scorecard:**
-   - Complete [`templates/04-quality-evaluation.md`](templates/04-quality-evaluation.md) candidly in `$CORPUS_DIR/extractions/<group>/cold-room/evaluation.md` (and summarize publicly in `research/plans/cold-room/evaluations/<group>.md` without leaking verbatim text or private paths).
-   - Record concrete refinements to feed back into `PROTOCOL.md` and `templates/*` before scaling to the next book!
+4. **Cold-Room Quality Evaluation Scorecard & Revisit-Log Audit:**
+   - Complete [`templates/04-quality-evaluation.md`](templates/04-quality-evaluation.md) candidly in `$CORPUS_DIR/extractions/<group>/cold-room/evaluation.md` (and summarize publicly in `research/plans/cold-room/evaluations/<group>.md` without leaking verbatim text or private paths), auditing every revisit logged in [`EXTRACTION-GAPS.md`](EXTRACTION-GAPS.md).
+   - Record concrete refinements to feed back into `PROTOCOL.md`, `docs/sources.md`, and `templates/*` before scaling to the next book!
 
 ---
 
 ## Companion Templates
 
-| Stage | Template | Purpose |
+| Stage | Template / Spec | Purpose |
 | --- | --- | --- |
-| Stage 1 | [`templates/01-chapter-evaluation.md`](templates/01-chapter-evaluation.md) | Atomic per-chapter extraction schema and reading checklist |
-| Stage 2 | [`templates/02-cross-chapter-index.md`](templates/02-cross-chapter-index.md) | Multi-axis sequencing and five cross-chapter matrices |
-| Stage 3 | [`templates/03-cold-room-blueprint.md`](templates/03-cold-room-blueprint.md) | Clean-slate sheet selection and 100% chapter-coverage contract |
-| Stage 5 | [`templates/04-quality-evaluation.md`](templates/04-quality-evaluation.md) | Post-draft rewrite audit, anchoring check, and rubric scorecard |
+| Stage 1 | [`templates/01-chapter-evaluation.md`](templates/01-chapter-evaluation.md) | Atomic per-chapter extraction schema, over-extraction rules, and reading checklist |
+| Stage 2 | [`templates/02-cross-chapter-index.md`](templates/02-cross-chapter-index.md) | Multi-axis sequencing, five cross-chapter matrices, and Stage 2.5 `sources/<group>/` emission |
+| Stage 2.5 | [`docs/sources.md`](../../../docs/sources.md) | Canonical non-visual JSON schemas, forbidden visual keys, `kit/source.js`, and revisit loop |
+| Stage 3 | [`templates/03-cold-room-blueprint.md`](templates/03-cold-room-blueprint.md) | Clean-slate sheet selection, per-sheet `sheets/<sheet-id>.json`, pure-renderer Stage 4 contract, and 100% coverage |
+| Stage 4–5 | [`EXTRACTION-GAPS.md`](EXTRACTION-GAPS.md) | Append-only source-revisit gap log for upstream protocol promotion |
+| Stage 5 | [`templates/04-quality-evaluation.md`](templates/04-quality-evaluation.md) | Post-draft rewrite audit, source-separation & revisit audit, anchoring check, and rubric scorecard |

@@ -120,11 +120,14 @@ A single JSON file cannot hold 6.14M words of extracted entities cleanly. Stage 
 | `entities/chronology_seams.json` | `evt:` | Triple Sequence (Publication × Story × Burn’s Sleep) plus **`calendar-seams.md`** documenting every genuine authorial timeline contradiction (Imperial Proclamation Year 70, Silver Lake heading vs. Pale’s fall, Two-Harllo Capustan-to-Darujhistan interval, *Midnight Tides* flashback alignment) **as explicit textual seams — never silently harmonized or invented**. |
 | `dp-vs-narrative-audit.json` | — | Automated cross-check of all `dp_glossary` units vs. `narrative_unit` appearances across 30 books (surfacing uncredited POVs, hidden identities, and Erikson/Esslemont name drift). |
 
+### Stage 2.5 — Canonical Non-Visual Source Emission (`sources/malazan/`)
+Before authoring any Stage 4 renderer, compile the sharded Stage 2 registry into the canonical, leakage-free, completely non-visual public source layer under `sources/malazan/` (`manifest.json` marking the 2 absent titles `missing_primary_text: true`, `citations.json`, `entities.json`, `geography.json`, `itineraries.json`, `chronology.json`, `structures.json`, plus one `sources/malazan/sheets/<sheet-id>.json` per planned sheet) conforming strictly to [`docs/sources.md`](../../../../docs/sources.md) — carrying zero pixel coordinates, SVG paths, colors, or styling, and preserving architectural, siege, Warren/Deck emblem, and vertical cutaway motifs from Stage 1 over-extraction.
+
 ---
 
-## 4. Stage 3 & Stage 4 — Staged Clean-Slate Blueprint & Craft-First Suite Execution
+## 4. Stage 3 & Stage 4 — Staged Clean-Slate Blueprint, Pure Visual Renderers & Craft-First Suite Execution
 
-Author `$CORPUS_DIR/extractions/malazan/cold-room/blueprint.md` guaranteeing **`>= 98%` (target `100%`, `763/763` corpus units)** coverage across modular generators (`tools/generators/malazan*.js`, `tools/generators/kharkanas*.js`, `tools/generators/necromancers.js`, zero legacy reads).
+Author `$CORPUS_DIR/extractions/malazan/cold-room/blueprint.md` and emit `sources/malazan/sheets/<sheet-id>.json` guaranteeing **`>= 98%` (target `100%`, `763/763` corpus units)** coverage across modular pure renderers (`tools/generators/malazan*.js`, `tools/generators/kharkanas*.js`, `tools/generators/necromancers.js`) loading 100% of literary facts strictly from `sources/malazan/` via `tools/kit/source.js` (zero legacy reads, zero hardcoded literary facts). Any missing literary detail found during visual craft QA MUST enrich `sources/malazan/` and be logged in [`../EXTRACTION-GAPS.md`](../EXTRACTION-GAPS.md).
 
 ### Staged Execution Waves (Strictly Respecting AGENTS.md Scope & Zoom-First Laws)
 Never re-introduce the four retired continent duplicates (`malazan-genabackis`, `malazan-seven-cities`, `malazan-quon-tali`, `malazan-lether-kolanse` MUST stay retired via `data/collection.json` region aliases into `malazan`!). Author **at most ONE spatial `land` or `elevation` plate per dedicated Stage 4 worker**:
@@ -150,7 +153,8 @@ ONLY after all 4 Stage 4 waves pass visual QA, reconcile against `HEAD`:
    - Retired continent aliases in `data/collection.json`: `malazan-genabackis`, `malazan-seven-cities`, `malazan-quon-tali`, `malazan-lether-kolanse` -> zoomed `malazan/r:...` regions.
    - Preserve verified canon locks across `tests/malazan.test.js`, `tests/malazan-revision.test.js`, `tests/chronology-malazan-review.test.js`, and `tests/kharkanas-necromancers.test.js` (Duiker getting refugees into Aren before the Seventh falls, Anibar on Seven Cities, Kalam at Deadhouse, Imperial Year 70 proclamation, Silver Lake & Two-Harllo uncertainty locks, Stonewielder Blues route, Kharkanas bearings & Grizzin Farl, Necromancers story order & Tale 7 boundary).
    - Keep the **2 missing-text works** (`the-god-is-not-willing`, `upon-a-dark-of-evil-overlords`) transparently tagged in `data/works/malazan.json` / `docs/briefs/malazan.md` with zero fabricated primary-text claims.
-2. **Corpus & Anti-Leakage Gates:**
+2. **Corpus, Source-Separation & Anti-Leakage Gates:**
+   - Register `malazan` with `"status": "separated"` in `sources/registry.json` and pass `node tools/check-sources.js --group malazan` (`0` visual leaks, `100%` rendered traceability, pure-renderer `kit/source` check).
    - Track B Tor / Tom Doherty Associates citations (`Author, Title (Edition), Ch. X`); `node tools/cite-check.js --group malazan` (`0/0`).
    - Full-corpus `check_leakage.py` (`0` verbatim `>= 12`-word spans, `0` forbidden paths across all 6.14M+ words).
    - `node tools/guide.js --check`, `node tools/depth.js --write research/depth-audit.json && node tools/depth.js --check`, `node tools/lint-canon.js`, byte-idempotence, and full `node --test tests/*.test.js` (syncing local-book counts in `tests/{evidence,guide,inventory}.test.js` if any board adds a new `book-01.json`).
