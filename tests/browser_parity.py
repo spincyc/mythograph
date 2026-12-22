@@ -465,7 +465,8 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         open_collection("The Solar Cycle")
         cdp.pump(0.6)
         opened_gen = eval_js(cdp, sid, """(() => {
-            const b = [...document.querySelectorAll('#mapTabs button')].find(el => el.textContent.toLowerCase().includes('genealogy'));
+            const b = document.querySelector('#mapTabs button[data-map-id="solar-cycle-genealogy"]')
+                || [...document.querySelectorAll('#mapTabs button')].find(el => /\\b(genealogy|tree)\\b/i.test(el.textContent));
             if (b) b.click();
             return !!b;
         })()""")
@@ -479,7 +480,8 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         })()""")
         cdp.pump(0.3)
         opened_tl = eval_js(cdp, sid, """(() => {
-            const b = [...document.querySelectorAll('#mapTabs button')].find(el => el.textContent.toLowerCase().includes('timeline'));
+            const b = document.querySelector('#mapTabs button[data-map-id="solar-cycle-timeline"]')
+                || [...document.querySelectorAll('#mapTabs button')].find(el => el.textContent.toLowerCase().includes('timeline'));
             if (b) b.click();
             return !!b;
         })()""")
