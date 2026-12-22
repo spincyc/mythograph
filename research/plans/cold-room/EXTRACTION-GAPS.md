@@ -41,3 +41,16 @@ Copy and append below whenever a visual craft pass requires enriching `sources/<
 - **Source Enrichment Applied:** <Files updated under `sources/<group>/` + `manifest.json` revision date>
 - **Upstream Protocol Promotion:** <Exact updates made to `templates/01-chapter-evaluation.md` and `docs/sources.md`, or "One-off book-specific detail; already covered by existing field `<field>`">
 ```
+
+---
+
+### GAP-007 — Stage 2.5 Source Prose-Hygiene, Cross-Theater ID Uniqueness & Indirect Transmission Audit (*The Solar Cycle*, 2026-12-22)
+
+- **Trigger:** First full end-to-end execution of the orthogonal `Stage 2.5 sources/<group>/ -> Stage 4 pure visual renderers` pipeline across 12 volumes (`327/327` units, `6` sheets) surfaced four recurring upstream source-compiler edge cases during Stage 4 `review.js` and Stage 5 reconciliation without ever violating pure-renderer isolation:
+  1. **Proper-noun vs. lowercase common-noun collision in `review.js`:** Using lowercase `"silk"` (`"scarlet silk gown"`, `"silk-folded"`) or lowercase `"general"` / `"door"` in narrative notes caused `review.js`'s case heuristic to classify capitalized proper names (`"Silk"`, `"General Mint"`, `"Corpse Door"`) as common words in sentence-case headings.
+  2. **Editorial lint words & caption length in Stage 2.5 outputs:** Visible titles/subtitles exceeding 7 words, Title-Case non-proper words, or `review.js` jargon words (`"audit"`, `"nexus"`, `"tapestry"`, `"apparatus"`) appeared in `sources/solar-cycle/*.json` and required upstream polish before renderers could hit `0 LOOK AT`.
+  3. **Cross-theater ID collisions & stationary 1-stop companion routes:** Merging 3 theater slices produced one duplicate connection ID (`conn-endroad-bloods-villa`) and three stationary 1-stop companion routes (`Valeria` in NS1, `Dr. Talos` in NS3, `Chenille` in LS1).
+  4. **Indirect transmission hops (`Sinew -> Jahlee -> Krait`):** Stage 2.5 initially shortcut inhumi blood-imprinting directly from `sinew` to `krait`; Stage 5 reconciliation against primary extraction `ss3-ch15` restored the exact two-step chain (`sinew -> jahlee` `blood-imprint`, `jahlee -> krait` `parent`).
+  5. **Reader sidebar hypothesis pill length & volume-matched board book metadata:** Long sentence-length hypothesis labels overflowed the 2-column `VIEW MODE` buttons in desktop reader QA, and non-companion `diagram:board` books must carry volume-matched `{ title, series, unit }` metadata plus 1-to-1 `events[].books` <-> volume tour parity for corpus inventory registration.
+- **Source Fix Applied:** Polished `sources/solar-cycle/{geography,itineraries,entities,chronology,structures}.json` and `sources/solar-cycle/sheets/*.json` strictly at source level (zero literary workarounds in JS renderers).
+- **Guidance & Checklist Upgrade:** Future Stage 2.5 source compilers MUST run an automated prose-hygiene & graph-parity preflight before Stage 4 (enforcing unique cross-theater IDs, `>= 2` stops per companion route unless intentionally anchored, `<= 7`-word captions/subtitles, `<= 3`-word hypothesis pill labels, sentence-case headings free of lowercase proper-noun collisions, `review.js` jargon sweep, `events[].books` <-> volume tour parity, matching `series`/`unit` metadata across spatial/board/timeline books, and multi-hop transmission verification).

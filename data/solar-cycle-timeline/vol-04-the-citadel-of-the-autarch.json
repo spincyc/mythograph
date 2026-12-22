@@ -1,87 +1,148 @@
 {
   "title": "The Citadel of the Autarch",
+  "unit": "book",
   "series": "The Book of the New Sun",
+  "limits": "Chapter 1 through Chapter 38 and the Arms & Starships Appendix.",
   "sources": [
-    "Gene Wolfe, The Citadel of the Autarch (Tor, 1983), chs. 1–38",
-    "Gene Wolfe, Sword & Citadel (Tor Orb, 1994), Books 3–4 of The Book of the New Sun",
-    "Michael Andre-Driussi, Lexicon Urthus: A Dictionary for the Urth Cycle (Sirius Fiction, 1994; 2nd ed., 2008)"
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 2: the living soldier, pp. 253–257",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 6: miles, foila, melito, and hallvard, pp. 274–281",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 17: ragnarok—, pp. 344–350",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 18: foila’s request, pp. 351–356",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 22: battle, pp. 378–387",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 25: the mercy of agia, pp. 402–410",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 29: autarch of the common-wealth, pp. 426–431",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 38: resurrection, pp. 491–494",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 31: the sand garden, pp. 437–444",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 32: the *samru*, pp. 445–451",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 24: the flier, pp. 394–401",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 35: father inire’s letter, pp. 468–474"
   ],
   "routes": [
     {
-      "name": "The Citadel of the Autarch",
-      "stops": [
-        "Lazaret",
-        "Ash’s hut",
-        "Ascian war",
-        "Green Man",
-        "Citadel return",
-        "The Autarch Writes"
-      ],
-      "note": "Through the Pelerines’ hospital, Master Ash’s stair-climbing Last House, the Ascian war, and the Green Man’s return back to the Phoenix Throne.",
+      "name": "Volume 4 Chronological Tour",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "Midsummer through autumn and ten-year reign",
+      "note": "Charts Severian’s lazaret recovery, Master Ash’s glacial observatory, the Orithyia battle, his ascension, and his memoir’s dawn finish.",
       "refs": [
         0,
+        2,
+        6,
+        7,
         1,
-        2
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "stops": [
+        "Pelerines’ Lazaret and Master Ash",
+        "Orithyia Battle and Autarch’s Death",
+        "Triskele Revived and Valeria’s Atrium",
+        "Autarch Completes New Sun Memoir"
       ],
       "visits": [
         {
-          "id": "vol-04-the-citadel-of-the-autarch/sc-lazaret",
-          "place": "Lazaret",
-          "label": "Lazaret",
-          "locator": "Citadel chs. 1–7",
-          "note": "Embedded tales told by wounded soldiers turn the hospital chapters into a mirror of the wider Commonwealth.",
+          "id": "b04-chrono/lazaret",
+          "place": "Pelerines’ Lazaret and Master Ash",
+          "label": "Lazaret tales and glacial Last House",
+          "locator": "NS4 Ch. 1–18",
+          "note": "After reviving dead Miles and listening to ward stories, Severian climbs to Master Ash’s time-stacked house and returns to a cratered camp.",
           "refs": [
-            0
+            0,
+            1,
+            2,
+            3
           ]
         },
         {
-          "id": "vol-04-the-citadel-of-the-autarch/sc-lazaret-ash",
-          "place": "Ash’s hut",
-          "label": "Ash’s hut",
-          "locator": "Citadel chs. 14–17",
-          "note": "Ascending the anchorite’s staircase turns architectural height into a glimpse of an alternative icy Urth.",
+          "id": "b04-chrono/orithyia",
+          "place": "Orithyia Battle and Autarch’s Death",
+          "label": "Orithyia charge and alzabo succession",
+          "locator": "NS4 Ch. 19–30",
+          "note": "Fighting beside Guasacht and Daria, Severian is rescued by the Autarch, shot down, and inherits Legion inside the Ascian camp.",
           "refs": [
-            0
+            4,
+            5,
+            6
           ]
         },
         {
-          "id": "vol-04-the-citadel-of-the-autarch/sc-ascian-war",
-          "place": "Ascian war",
-          "label": "Ascian war",
-          "locator": "Citadel chs. 24–30",
-          "note": "Battlefield chaos hands Severian the collective memory of the Commonwealth’s rulers.",
+          "id": "b04-chrono/triskele-proof",
+          "place": "Triskele Revived and Valeria’s Atrium",
+          "label": "Proof the power preceded the Claw",
+          "locator": "NS4 Ch. 18, Ch. 38",
+          "note": "Recalling Triskele waking two years before he ever touched the sapphire gem, Severian grasps that the miracle rose from himself.",
           "refs": [
-            0
+            3,
+            7
           ]
         },
         {
-          "id": "vol-04-the-citadel-of-the-autarch/sc-green-return",
-          "place": "Green Man",
-          "label": "Green Man",
-          "locator": "Citadel ch. 31",
-          "note": "A captive aided two volumes earlier repays his debt from the far side of Urth’s renewal.",
+          "id": "b04-chrono/homecoming",
+          "place": "Autarch Completes New Sun Memoir",
+          "label": "Samru homecoming and clerestory dawn",
+          "locator": "NS4 Ch. 31–38",
+          "note": "Told of the coming starship trial by aquastor Malrubius, Severian returns up Gyoll, finds Valeria, and closes his memoir before embarkation.",
           "refs": [
-            0
+            8,
+            9,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Miles & Old Autarch Lifeline",
+      "tint": "#6e4a3a",
+      "time": "Orithyia front to Ascian camp",
+      "note": "Follows Jonas’s return inside resurrected Miles and the Old Autarch’s final passage of Legion to Severian.",
+      "refs": [
+        0,
+        1,
+        10,
+        6,
+        9,
+        11
+      ],
+      "stops": [
+        "Pelerines’ Lazaret and Master Ash",
+        "Orithyia Battle and Autarch’s Death",
+        "Autarch Completes New Sun Memoir"
+      ],
+      "visits": [
+        {
+          "id": "b04-mo/miles",
+          "place": "Pelerines’ Lazaret and Master Ash",
+          "label": "Jonas’s memories surface in Miles",
+          "locator": "NS4 Ch. 2–6",
+          "note": "Raised by a prick of the hidden thorn, country soldier Miles recalls endless mirrors and Jolenta before walking off into the war.",
+          "refs": [
+            0,
+            1
           ]
         },
         {
-          "id": "vol-04-the-citadel-of-the-autarch/sc-severian-autarch",
-          "place": "Citadel return",
-          "label": "Citadel return",
-          "locator": "Citadel chs. 34–38",
-          "note": "Coming home to Nessus lets Severian confirm Ouen’s face and step onto the throne.",
+          "id": "b04-mo/old-autarch",
+          "place": "Orithyia Battle and Autarch’s Death",
+          "label": "Old Autarch passes Legion in captivity",
+          "locator": "NS4 Ch. 23–29",
+          "note": "Crushed beneath his downed flier, the maimed Autarch waits in Vodalus’s shadow until Severian ingests his mind and becomes sovereign.",
           "refs": [
-            0
+            10,
+            6
           ]
         },
         {
-          "id": "vol-04-the-citadel-of-the-autarch/sc-autarch-memoir",
-          "place": "The Autarch Writes",
-          "label": "The Autarch Writes",
-          "locator": "Citadel ch. 38; Urth ch. 1",
-          "note": "The fourth novel closes as Autarch Severian completes his brown-book memoir in House Absolute before departing for Yesod.",
+          "id": "b04-mo/legion-reign",
+          "place": "Autarch Completes New Sun Memoir",
+          "label": "Legion guides the new Autarch home",
+          "locator": "NS4 Ch. 31–35",
+          "note": "Hundreds of predecessor minds counsel Severian up Gyoll, unlock lost Citadel chambers by voice, and prepare him for Yesod’s test.",
           "refs": [
-            0
+            9,
+            11
           ]
         }
       ]

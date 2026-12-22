@@ -1,76 +1,115 @@
 {
   "title": "Lake of the Long Sun",
+  "unit": "book",
   "series": "The Book of the Long Sun",
+  "limits": "Cast Roster through Chapter 13 (Scylsday through Tarsday night).",
   "sources": [
-    "Gene Wolfe, Lake of the Long Sun (Tor, 1994), chs. 1–13",
-    "Gene Wolfe, Litany of the Long Sun (Tor Orb, 1994), Books 1–2 of The Book of the Long Sun",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 2: LADY KYPRIS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 6: LAKE LIMNA",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 8: FOOD FOR THE GODS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 9: IN DREAMS LIKE DEATH",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 11: SOME SUMMATIONS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 12: LEMUR",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 13: THE CALDÉ SURRENDERS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 10: ON THE BELLY OF THE WHORL"
   ],
   "routes": [
     {
-      "name": "Lake of the Long Sun",
-      "stops": [
-        "Limna shrine",
-        "Typhon as Pas",
-        "Mamelta",
-        "Airlock stars",
-        "Lemur slain"
-      ],
-      "note": "Along the Pilgrim’s Way to Scylla’s Shrine, down into the Coldsleep Vaults with Mamelta, and out to the star-lit Exterior Airlock while Blood plots above.",
+      "name": "Volume 7 Chronological Tour",
+      "major": true,
+      "tint": "#9c6a22",
+      "time": "Three days (Scylsday, Molpsday, Tarsday)",
+      "note": "Traces Silk’s descent beneath Lake Limna, the revelation of the Whorl’s 300-year voyage, Rose’s passing, and Lemur’s sunken capital.",
       "refs": [
         0,
+        3,
+        4,
+        6,
         1,
-        2
+        2,
+        5
+      ],
+      "stops": [
+        "Lake Limna and Mainframe Tunnels",
+        "Whorl Launched Under Typhon",
+        "Maytera Rose’s Death and Submarine Escape"
       ],
       "visits": [
         {
-          "id": "vol-07-lake-of-the-long-sun/sc-lake-limna",
-          "place": "Limna shrine",
-          "label": "Limna shrine",
-          "locator": "Lake chs. 6–8",
-          "note": "Following Oreb’s riddle on foot turns a shoreline pilgrimage to Scylla’s Shrine into an underground breakthrough.",
+          "id": "b07-chrono/tunnels",
+          "place": "Lake Limna and Mainframe Tunnels",
+          "label": "Orpine’s funeral to shiprock tunnels",
+          "locator": "LS2 Ch. 2, Ch. 6–10",
+          "note": "Following Kypris’s funeral manifestation in Chenille, Silk enters Scylla’s cliff door above Lake Limna and meets chem Corporal Hammerstone below.",
           "refs": [
-            0
+            0,
+            1,
+            2,
+            3
           ]
         },
         {
-          "id": "vol-07-lake-of-the-long-sun/sc-typhon-whorl",
-          "place": "Typhon as Pas",
-          "label": "Typhon as Pas",
-          "locator": "Lake ch. 9; Exodus ch. 11",
-          "note": "Mainframe’s origin links Viron’s gods directly back to the tyrant Severian met on Mount Typhon.",
+          "id": "b07-chrono/whorl-past",
+          "place": "Whorl Launched Under Typhon",
+          "label": "Mamelta recalls the Loganstone launch",
+          "locator": "LS2 Ch. 9, Ch. 11",
+          "note": "Three-century sleeper Mamelta recalls forced boarding onto the lifter ship Loganstone from the Short Sun, and Scylla names Pas as Typhon.",
           "refs": [
-            0
+            3,
+            4
           ]
         },
         {
-          "id": "vol-07-lake-of-the-long-sun/sc-tunnels-mamelta",
-          "place": "Mamelta",
-          "label": "Mamelta",
-          "locator": "Lake chs. 8–9",
-          "note": "Awakening an original colonist proves Viron’s generations are far shorter than the ship’s real history.",
+          "id": "b07-chrono/submarine",
+          "place": "Maytera Rose’s Death and Submarine Escape",
+          "label": "Rose’s parts swapped and Lemur killed",
+          "locator": "LS2 Ch. 11–13",
+          "note": "Marble salvages dead Rose’s chem organs on Sun Street while Silk and Crane escape Ayuntamiento councillor Lemur’s submarine into Lake Limna.",
           "refs": [
-            0
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Auk, Chenille & Marble Lifeline",
+      "tint": "#785a30",
+      "time": "Scylsday through Tarsday morning",
+      "note": "Follows Auk and Chenille’s lakeside search for Silk alongside Maytera Marble’s overheating crisis at the Sun Street cenoby.",
+      "refs": [
+        0,
+        2,
+        7,
+        4,
+        3
+      ],
+      "stops": [
+        "Lake Limna and Mainframe Tunnels",
+        "Maytera Rose’s Death and Submarine Escape"
+      ],
+      "visits": [
+        {
+          "id": "b07-acm/limna-search",
+          "place": "Lake Limna and Mainframe Tunnels",
+          "label": "Auk tracks amnesiac Chenille at Limna",
+          "locator": "LS2 Ch. 8–10",
+          "note": "After Kypris leaves Chenille dazed in Limna’s taverns, Auk carries Oreb up the Pilgrims’ Way and inspects Scylla’s cliffside shrine.",
+          "refs": [
+            2,
+            3,
+            7
           ]
         },
         {
-          "id": "vol-07-lake-of-the-long-sun/sc-airlock-stars",
-          "place": "Airlock stars",
-          "label": "Airlock stars",
-          "locator": "Lake ch. 10",
-          "note": "One look past the outer hull transforms Viron’s closed sky into an interstellar vessel.",
+          "id": "b07-acm/scylla-dive",
+          "place": "Maytera Rose’s Death and Submarine Escape",
+          "label": "Scylla dives off the cliff; Marble heals",
+          "locator": "LS2 Ch. 11",
+          "note": "Possessed Chenille leaps into Lake Limna to seize a fishing boat as Marble swaps dead Maytera Rose’s working eyes and limbs into herself.",
           "refs": [
-            0
-          ]
-        },
-        {
-          "id": "vol-07-lake-of-the-long-sun/sc-lemur",
-          "place": "Lemur slain",
-          "label": "Lemur slain",
-          "locator": "Lake chs. 12–13",
-          "note": "Political sabotage shakes the council chambers while Blood still holds his estate intact.",
-          "refs": [
-            0
+            4
           ]
         }
       ]

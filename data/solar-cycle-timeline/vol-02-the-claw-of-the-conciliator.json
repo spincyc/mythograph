@@ -1,65 +1,139 @@
 {
   "title": "The Claw of the Conciliator",
+  "unit": "book",
   "series": "The Book of the New Sun",
+  "limits": "Epigraph through Chapter 31 and G.W.’s Glossary Appendix.",
   "sources": [
-    "Gene Wolfe, The Claw of the Conciliator (Tor, 1981), chs. 1–31",
-    "Gene Wolfe, Shadow & Claw (Tor Orb, 1994), Books 1–2 of The Book of the New Sun",
-    "Michael Andre-Driussi, Lexicon Urthus: A Dictionary for the Urth Cycle (Sirius Fiction, 1994; 2nd ed., 2008)"
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 3: the showman’s tent, pp. 278–284",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 6: blue light, pp. 301–307",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 11: thecla, pp. 337–344",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 14: the antechamber, pp. 357–362",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 18: mirrors, pp. 392–399",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 24: dr. talos’s play: eschatology and genesis, pp. 434–454",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 25: the attack on the hierodules, pp. 455–460",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 29: the herdsmen, pp. 483–489",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 30: the badger again, pp. 490–496",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 31: the cleansing, pp. 497–510",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 1: the village of saltus, pp. 265–271",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 8: the cultellarii, pp. 316–322",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 16: jonas, pp. 370–377",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 26: parting, pp. 461–469"
   ],
   "routes": [
     {
-      "name": "The Claw of the Conciliator",
-      "stops": [
-        "Whetstone",
-        "Alzabo camp",
-        "House Absolute",
-        "Stone Town"
-      ],
-      "note": "From the Saltus tent whetstone and Vodalus’s forest alzabo meal to House Absolute’s mirrors and the Cumaean’s Stone Town summons.",
+      "name": "Volume 2 Chronological Tour",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "Spring from Saltus to Stone Town",
+      "note": "Tracks Severian from Saltus Fair and Vodalus’s woodland camp through subterranean House Absolute to the Cumaean’s hilltop séance.",
       "refs": [
+        10,
+        2,
+        5,
+        9,
         0,
         1,
-        2
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "stops": [
+        "Saltus Fair and Alzabo Feast",
+        "House Absolute and Talos’s Play",
+        "Stone Town Ruin and Cumaean’s Séance"
       ],
       "visits": [
         {
-          "id": "vol-02-the-claw-of-the-conciliator/sc-green-man",
-          "place": "Whetstone",
-          "label": "Whetstone",
-          "locator": "Claw ch. 3",
-          "note": "This tent scene sets up a long-delayed debt across time without Dorcas present beside Severian.",
+          "id": "b02-chrono/saltus",
+          "place": "Saltus Fair and Alzabo Feast",
+          "label": "Fairground green man and cave fight",
+          "locator": "NS2 Ch. 1–11",
+          "note": "Severian frees a photosynthetic traveler from the future, fights blind man-apes beneath Saltus, and consumes Thecla’s memories at Vodalus’s camp.",
           "refs": [
-            0
+            0,
+            1,
+            2
           ]
         },
         {
-          "id": "vol-02-the-claw-of-the-conciliator/sc-saltus-alzabo",
-          "place": "Alzabo camp",
-          "label": "Alzabo camp",
-          "locator": "Claw ch. 11",
-          "note": "In the forest rebel camp, Severian’s single consciousness becomes plural for the first time.",
+          "id": "b02-chrono/absolute",
+          "place": "House Absolute and Talos’s Play",
+          "label": "Antechamber escape and Hierodule play",
+          "locator": "NS2 Ch. 14–26",
+          "note": "Arrested as Vodalus’s courier, Severian watches Jonas step into Father Inire’s mirrors and plays Meschia before unmasked Hierodules.",
           "refs": [
-            0
+            3,
+            4,
+            5,
+            6
           ]
         },
         {
-          "id": "vol-02-the-claw-of-the-conciliator/sc-house-absolute",
-          "place": "House Absolute",
-          "label": "House Absolute",
-          "locator": "Claw chs. 16–24",
-          "note": "The palace sequence pairs Severian’s newfound noble recall with Jonas’s quiet exit into Inire’s mirrors.",
+          "id": "b02-chrono/stonetown",
+          "place": "Stone Town Ruin and Cumaean’s Séance",
+          "label": "Time reversed on the ruined roof",
+          "locator": "NS2 Ch. 29–31",
+          "note": "Reaching the space-bending ruins on the pampas, Severian sees the Cumaean fold back the ages and summon ancient Apu-Punchau.",
           "refs": [
-            0
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Jonas & Jolenta Lifeline",
+      "tint": "#6e4a3a",
+      "time": "Spring road from Saltus to Stone Town",
+      "note": "Follows cyborg sailor Jonas’s search for wholeness and waitress Jolenta’s tragic collapse under Talos’s surgical glamour.",
+      "refs": [
+        11,
+        12,
+        4,
+        9,
+        13,
+        7
+      ],
+      "stops": [
+        "Saltus Fair and Alzabo Feast",
+        "House Absolute and Talos’s Play",
+        "Stone Town Ruin and Cumaean’s Séance"
+      ],
+      "visits": [
+        {
+          "id": "b02-jj/jonas-saltus",
+          "place": "Saltus Fair and Alzabo Feast",
+          "label": "Jonas reveals his steel beneath flesh",
+          "locator": "NS2 Ch. 8, Ch. 16",
+          "note": "Wounded beside Severian, former starship sailor Jonas raves of zero gravity and exposes the shining metal chassis patching his body.",
+          "refs": [
+            11,
+            12
           ]
         },
         {
-          "id": "vol-02-the-claw-of-the-conciliator/sc-stone-town",
-          "place": "Stone Town",
-          "label": "Stone Town",
-          "locator": "Claw chs. 29–31",
-          "note": "Volume 2 ends with a seemingly arcane seance whose true meaning waits until the coda volume.",
+          "id": "b02-jj/jonas-mirrors",
+          "place": "House Absolute and Talos’s Play",
+          "label": "Jonas steps through Inire’s mirrors",
+          "locator": "NS2 Ch. 18",
+          "note": "Whispering a command word in House Absolute’s hidden hall, Jonas vanishes into a ring of alien mirrors seeking repair for Jolenta.",
           "refs": [
-            0
+            4
+          ]
+        },
+        {
+          "id": "b02-jj/jolenta-fades",
+          "place": "Stone Town Ruin and Cumaean’s Séance",
+          "label": "Jolenta’s glamour fails in the ruins",
+          "locator": "NS2 Ch. 26–31",
+          "note": "Struck by a blood-bat and abandoned by Talos, Jolenta shrivels as her artificial beauty unravels, dying beside the ancient stones.",
+          "refs": [
+            13,
+            7,
+            9
           ]
         }
       ]

@@ -1,729 +1,676 @@
 {
   "title": "In Green’s Jungles",
+  "unit": "book",
   "series": "The Book of the Short Sun",
+  "limits": "All 26 primary units from Proper Names and Inclito’s Dispatch through Chapter 25.",
   "sources": [
-    "Gene Wolfe, In Green’s Jungles (Tor, 2000), chs. 1–25",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 1: A NEW BEGINNING",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 4: MY OWN STORY: THE MAN WITH THE BLACK SWORD",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 5: IN GREEN’S JUNGLE",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 6: THE GUESSING GAME",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 8: MY SECOND STORY: THE MAN WHO RETURNED",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 2: STORIES BEFORE DINNER",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 3: THE MOTHER’S REMINISCENCE: FROM THE GRAVE",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 7: SECOND STORIES",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 10: UNTAMED TALENTS",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 9: FAVA’S SECOND STORY: THE GIRL ON GREEN",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 11: IN THE FIELD",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 12: AN EXCHANGE OF PRISONERS",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 13: ESCAPE TO GREEN",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 14: DUKO RIGOGLIO",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 15: BEFORE THE BATTLE",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 16: A YOUNG MAN FROM THE SOUTH",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 17: THE BATTLE OF BLANKO",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 18: THE END AND AFTERWARD",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 19: SAY FATHER",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 20: BACK AT THE BATTLEFIELD",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 21: THE RED SUN",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 22: THE BARBICAN AND THE BEAR TOWER",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 23: WHY ARE THE INHUMI LIKE US?",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 25: THE GOD OF BLUE",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 24: SINEW’S VILLAGE",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), PROPER NAMES IN THE TEXT",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 13: BROTHERS",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 16: NORTHWEST"
   ],
-  "limits": "Horn’s time on Green is told afterwards, at a supper table near Blanko, and the story leaves out much. Journeys in sleep are shown apart from journeys of the body.",
   "routes": [
     {
-      "name": "Silkhorn",
+      "name": "SilkHorn",
+      "major": true,
+      "tint": "#25557c",
+      "time": "Recalled ordeal on Green through Blanko’s war, Nessus dream-journey, and Qarya",
+      "note": "Continuous chronological trace from Horn’s ordeal and spirit-transfer on Green (told in dinner tales) through Incanto’s defense of Blanko, astral crossing to Nessus, and ride to Dorp’s road.",
+      "refs": [25, 0, 4, 16, 20, 24, 23],
       "stops": [
-        "Brother and Sister’s Hut",
-        "Blanko",
-        "Inclito’s Farm",
-        "Fava’s Hill",
-        "Blanko",
-        "The Cornfields",
-        "The Stone Table",
-        "The Farmhouse",
-        "The Road from Blanko",
-        "The Last Inn"
-      ],
-      "visits": [
-        {
-          "id": "incanto/forest",
-          "place": "Brother and Sister’s Hut",
-          "label": "Out of the forest",
-          "locator": "Chapter 1",
-          "note": "He has walked for days when the woodcutter Cugino cuts him a staff and sends him on.",
-          "refs": [
-            0,
-            1
-          ]
-        },
-        {
-          "id": "incanto/blanko",
-          "place": "Blanko",
-          "label": "A walled town",
-          "locator": "Chapter 1",
-          "note": "He sleeps in a stationer’s shop, meets Inclito by the river and is called Incanto. Blanko lies about a week on foot north of Gaon.",
-          "refs": [
-            0,
-            1
-          ]
-        },
-        {
-          "id": "incanto/supper",
-          "place": "Inclito’s Farm",
-          "label": "Stories at supper",
-          "locator": "The first evenings at the farm",
-          "note": "The company tells tales in turn. He tells of Green, and sees that the houseguest Fava is an inhuma.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "incanto/hill",
-          "place": "Fava’s Hill",
-          "label": "The hillside",
-          "locator": "The march toward Soldo",
-          "note": "He meets the Duko’s hired soldiers in the hills, buys Inclito’s freedom with his own and is tied to Fava for the night. In their sleep they stand on Green and in Soldo. He wakes to snow and finds her dead.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "incanto/horde",
-          "place": "Blanko",
-          "label": "The Horde of Blanko",
-          "locator": "Before the battle",
-          "note": "The town will not pay the soldiers fairly, so he drills old men, women and children.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "incanto/battle",
-          "place": "The Cornfields",
-          "label": "The battle",
-          "locator": "The battle before Blanko",
-          "note": "Soldo’s horsemen come down among ropes and ditches under the snow. The Duko is taken.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "incanto/table",
-          "place": "The Stone Table",
-          "label": "The stone table",
-          "locator": "After the battle",
-          "note": "Alone at an altar of the Vanished People, he shares bread and wine with an unseen god. Its place is inferred.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "incanto/sickbed",
-          "place": "The Farmhouse",
-          "label": "The farmhouse",
-          "locator": "After the battle",
-          "note": "He falls ill. From his bed he takes the prisoners, Mora and Jahlee in sleep to an old city under a red sun, where the Duko dies.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "incanto/road",
-          "place": "The Road from Blanko",
-          "label": "The road to New Viron",
-          "locator": "The last chapters",
-          "note": "With Hide, and then Jahlee, he sets out through rain and snow. On the way they visit Sinew in their sleep.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "incanto/inn",
-          "place": "The Last Inn",
-          "label": "The last inn",
-          "locator": "The end of the book",
-          "note": "The innkeeper says there is no other for ten leagues. A lady in furs turns out to be Jahlee, and he calls her his daughter.",
-          "refs": [
-            0
-          ]
-        }
-      ],
-      "note": "Under the name Incanto he helps Blanko against Soldo, and between alarms he tells what happened to Horn on Green.",
-      "refs": [
-        0,
-        1
-      ]
-    },
-    {
-      "name": "Horn",
-      "stops": [
-        "The Landing",
+        "Inhumi Prison Pit on Green",
         "City of the Inhumi",
-        "Great Sewer",
-        "The Small Settlement",
-        "City of the Inhumi",
-        "Where Krait Dies",
-        "Breeding Swamps",
-        "The Broken Lander"
-      ],
-      "visits": [
-        {
-          "id": "green/taken",
-          "place": "The Landing",
-          "label": "Taken again",
-          "locator": "Chapter 1",
-          "note": "The inhumi are waiting. The lander comes down within reach of the City. The exact spot is not told.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "green/sewer",
-          "place": "City of the Inhumi",
-          "label": "The great sewer",
-          "locator": "Chapter 1 and the stories after it",
-          "note": "A Neighbour opens the cellar and asks him to clear the sewer. It is choked with the dead. He kills a blind man who lives on them, and the flood carries him out to the river.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "horn/great-sewer",
-          "place": "Great Sewer",
-          "label": "Great Sewer",
-          "locator": "Green · chs. 4–5",
-          "note": "Escapes the inhumi towers through the vast Neighbor-built Great Sewer beneath the city with the black sword.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "green/settlement",
-          "place": "The Small Settlement",
-          "label": "Not welcome",
-          "locator": "Pages 120 and 121",
-          "note": "He comes back for the others, and about a hundred fight their way out. After a long march they reach a small settlement that drives them off. Sixty-nine are left.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "green/gone",
-          "place": "City of the Inhumi",
-          "label": "The lander is gone",
-          "locator": "Pages 121 to 123",
-          "note": "They go back for the ship and do not find it. Twenty-seven get away.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "green/krait",
-          "place": "Where Krait Dies",
-          "label": "Krait’s secret",
-          "locator": "Page 123",
-          "note": "Krait dies of his wounds, and tells Horn first what the inhumi are.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "horn/breeding-swamps",
-          "place": "Breeding Swamps",
-          "label": "Breeding Swamps",
-          "locator": "Green · ch. 10; Return ch. 19",
-          "note": "Crosses Green’s stagnant Breeding Swamps where inhumi raise flower-trimmed mating huts before reaching the Broken Lander.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "green/death",
-          "place": "The Broken Lander",
-          "label": "Horn dies",
-          "locator": "Page 125 to the end of the story",
-          "note": "Far from the City, Horn tries to mend a ruined lander with raided parts. Sinew leaves for a local woman, the last two men desert, and a Neighbour sends Horn’s spirit into dying Silk on the Whorl.",
-          "refs": [
-            0,
-            1
-          ]
-        }
-      ],
-      "note": "Horn’s remembered ordeal on Green, told aloud at Inclito’s table in Blanko: from The Landing through the City of the Inhumi, the Great Sewer, Breeding Swamps, and Krait’s death to Horn’s fatal wound at the Broken Lander.",
-      "refs": [
-        0
-      ]
-    },
-    {
-      "name": "Oreb",
-      "stops": [
+        "Green’s Jungle River",
+        "Inhumi Clearing",
+        "Ruined Lander on Green",
+        "Cugino’s Forest & Village",
         "Blanko",
-        "Inclito’s Farm",
-        "The Road from Blanko",
+        "Inclito’s Farmhouse",
+        "Mora’s Palaestra",
+        "Stagnant Jungle Pool",
+        "High Hills Forward Camp",
+        "Snowy Hills Mercenary Camp",
+        "Inhumi Prison Pit on Green",
+        "Soldo",
+        "Blanko",
+        "Blanko Battlefield",
+        "Neighbors’ Hilltop Altar",
+        "Fava’s Grave",
+        "Blanko Battlefield",
+        "Red Sun Dream-Shore (Urth)",
+        "Frozen Marsh & Cliffside Cave",
         "Qarya (Sinew’s Village)",
-        "The Road from Blanko"
-      ],
-      "note": "The bird stays near his master and goes with him in sleep to Sinew’s village.",
-      "refs": [
-        0
-      ]
-    },
-    {
-      "name": "Krait",
-      "stops": [
-        "The Landing",
-        "City of the Inhumi",
-        "Where Krait Dies"
-      ],
-      "note": "He visits the prisoners, then joins Horn’s band against his own kind. His wounds kill him after the second escape.",
-      "refs": [
-        0
-      ]
-    },
-    {
-      "name": "Jahlee",
-      "stops": [
-        "The Farmhouse",
-        "The Road from Blanko",
-        "Qarya (Sinew’s Village)",
-        "The Road from Blanko",
-        "The Last Inn"
-      ],
-      "note": "She nurses the narrator and follows him along the road. In sleep she has a woman’s body. He drives her off, and takes her back.",
-      "refs": [
-        1,
-        0
+        "Roadside Inn near Dorp"
       ],
       "visits": [
         {
-          "id": "s2-jahlee/farmhouse",
-          "place": "The Farmhouse",
-          "label": "At the sickbed",
-          "locator": "In Green’s Jungles · ch. 17",
-          "note": "The inhuma nurses the fevered narrator and enters the dream of the red sun.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "silkhorn-ss2/green-prison-freed",
+          "place": "Inhumi Prison Pit on Green",
+          "label": "Freed by Neighbor recognizing Seawrack’s ring",
+          "locator": "Ch. 1",
+          "note": "In recalled Green captivity, a semi-transparent Neighbor recognizes Seawrack’s silver ring, unlocks the underground prison chamber while Sinew sleeps, and arms Horn with a black curved sword.",
+          "refs": [0]
         },
         {
-          "id": "s2-jahlee/road-1",
-          "place": "The Road from Blanko",
-          "label": "Shadowing the road",
-          "locator": "In Green’s Jungles · ch. 19",
-          "note": "Driven off once, she trails Silkhorn and Hide northward.",
-          "refs": [
-            0
-          ]
+          "id": "silkhorn-ss2/inhumi-city-sewer",
+          "place": "City of the Inhumi",
+          "label": "Clears corpse dam in obsidian sewer",
+          "locator": "Ch. 4",
+          "note": "Walking saw-grass avenues past empty night towers, Horn descends past the Goddess of Purity’s altar, meets a blind cannibal, and hacks open the ceiling-high corpse dam.",
+          "refs": [1]
         },
         {
-          "id": "s2-jahlee/sinew",
+          "id": "silkhorn-ss2/green-river-sword",
+          "place": "Green’s Jungle River",
+          "label": "Recovers black sword and buoyant light",
+          "locator": "Ch. 4–6",
+          "note": "Washed far downstream by the boiling sewer surge, Horn hides from giant jungle beasts on a mud bend, then wades back upstream to retrieve his heavy black blade.",
+          "refs": [1, 2, 3]
+        },
+        {
+          "id": "silkhorn-ss2/inhumi-clearing-krait",
+          "place": "Inhumi Clearing",
+          "label": "Holds dying Krait beneath vaulted roots",
+          "locator": "Ch. 5, 8",
+          "note": "After leading forty-six raiders back into the City of the Inhumi only to find their lander gone, wounded Horn stays beside dying Krait and learns the inhumi’s dreaded secret.",
+          "refs": [2, 4]
+        },
+        {
+          "id": "silkhorn-ss2/ruined-lander-transfer",
+          "place": "Ruined Lander on Green",
+          "label": "Accepts Neighbor’s transfer into Silk",
+          "locator": "Ch. 8",
+          "note": "Left dying in a canted wreck after Sinew defects and deserters steal sword and light, Horn looks through Seawrack’s ring and consents to cross into dying Silk’s body.",
+          "refs": [4]
+        },
+        {
+          "id": "silkhorn-ss2/cugino-staff",
+          "place": "Cugino’s Forest & Village",
+          "label": "Cuts liana staff with woodcutter Cugino",
+          "locator": "Ch. 1–2",
+          "note": "Walking north out of Gaon’s woods onto Blue’s Blanko road, SilkHorn eats soup with Cugino’s family and strips a flexible forest vine into his glass-smooth walking staff.",
+          "refs": [0, 5]
+        },
+        {
+          "id": "silkhorn-ss2/blanko-atteno",
+          "place": "Blanko",
+          "label": "Meets Inclito and lodges at Atteno’s",
+          "locator": "Ch. 1–2, 5",
+          "note": "Washing his mended robe in Blanko’s fast dark river, SilkHorn meets General Inclito, sleeps in Atteno’s alley barrel, and counsels anxious Mora on Fava.",
+          "refs": [0, 5, 2]
+        },
+        {
+          "id": "silkhorn-ss2/inclito-stories",
+          "place": "Inclito’s Farmhouse",
+          "label": "Named Incanto and trades evening stories",
+          "locator": "Ch. 1–4, 7–8, 10",
+          "note": "Christened Incanto in Inclito’s carriage, SilkHorn trades tales with Salica, Mora, and Fava by the roasting hearth, reveals his former title Rajan, and sends Oreb seaward.",
+          "refs": [0, 5, 6, 1, 7, 4, 8]
+        },
+        {
+          "id": "silkhorn-ss2/palaestra-coach",
+          "place": "Mora’s Palaestra",
+          "label": "Leaves note and rides open coach",
+          "locator": "Ch. 5–6",
+          "note": "Walking to Blanko’s girls’ academy after dawn letters arrive, Incanto gives Inclito’s coachman a deferral note and later plays riddles with Mora and Fava in the open carriage.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "silkhorn-ss2/stagnant-pool-dream",
+          "place": "Stagnant Jungle Pool",
+          "label": "Slips with Fava into Green’s mirror pool",
+          "locator": "Ch. 9",
+          "note": "Unmasking Fava and bluffing spy Torda at Inclito’s estate, SilkHorn is pulled involuntarily with Fava, Mora, and Oreb to Green’s dripping black pool where Mucor appears.",
+          "refs": [9]
+        },
+        {
+          "id": "silkhorn-ss2/high-hills-parley",
+          "place": "High Hills Forward Camp",
+          "label": "Climbs twin-peak cleft to parley alone",
+          "locator": "Ch. 11",
+          "note": "Handed army command when Inclito rides after Mora, SilkHorn climbs the rocky saddle under rising Green, reunites with Oreb, and negotiates overnight inside Soldo’s forward camp.",
+          "refs": [10]
+        },
+        {
+          "id": "silkhorn-ss2/snowy-camp-exchange",
+          "place": "Snowy Hills Mercenary Camp",
+          "label": "Trades himself to free General Inclito",
+          "locator": "Ch. 12",
+          "note": "Entering the snow-swept boulder circle with his hidden azoth, SilkHorn swaps places to release Inclito while Fava impersonates Mora under Kupus’s mercenary guards.",
+          "refs": [11]
+        },
+        {
+          "id": "silkhorn-ss2/green-pit-escape",
+          "place": "Inhumi Prison Pit on Green",
+          "label": "Draws sleeping mercenaries into Green’s pit",
+          "locator": "Ch. 13–14",
+          "note": "Shivering under thornbushes beside cold Fava, SilkHorn shifts the mercenary company onto Green’s hot cellar floor, slays a feeding inhumu lord, and lifts the obsidian sewer hatch.",
+          "refs": [12, 13]
+        },
+        {
+          "id": "silkhorn-ss2/soldo-palace-raid",
+          "place": "Soldo",
+          "label": "Dream-raids Rigoglio’s throne room from sewer",
+          "locator": "Ch. 14",
+          "note": "Guided by Fava’s memory out of Green’s sewer, SilkHorn, Valico, and child-sized Oreb confront Duko Rigoglio in his bedchamber and hear his tale of Nessus before snapping back.",
+          "refs": [13]
+        },
+        {
+          "id": "silkhorn-ss2/blanko-payroll-sfido",
+          "place": "Blanko",
+          "label": "Smashes Ugolo’s plot and hires Sfido",
+          "locator": "Ch. 14–16",
+          "note": "Back in Blanko after burying Fava, SilkHorn breaks the rich men’s bullion conclave, arms auxiliaries from the armory, and hires starved Colonel Sfido over Volanta’s bean soup.",
+          "refs": [13, 14, 15]
+        },
+        {
+          "id": "silkhorn-ss2/blanko-battlefield-win",
+          "place": "Blanko Battlefield",
+          "label": "Shatters Soldo’s cavalry and three waves",
+          "locator": "Ch. 16–18",
+          "note": "Fortifying ditches with boars, trip-ropes, and Atteno’s fireworks, SilkHorn pays his mercenaries in silver, walks truce lines under Seawrack’s song, and breaks Soldo’s army and midnight ford raid.",
+          "refs": [15, 16, 17]
+        },
+        {
+          "id": "silkhorn-ss2/hilltop-altar-outsider",
+          "place": "Neighbors’ Hilltop Altar",
+          "label": "Offers bread and wine atop cold mesa",
+          "locator": "Ch. 19",
+          "note": "Detouring north from the prisoner escort road at Oreb’s cry, SilkHorn climbs sheer winter rock to offer bread and wine, perceiving the Outsider and a truer co-present whorl.",
+          "refs": [18]
+        },
+        {
+          "id": "silkhorn-ss2/favas-grave-hide",
+          "place": "Fava’s Grave",
+          "label": "Learns trooper Cuoio is son Hide",
+          "locator": "Ch. 19–20",
+          "note": "Climbing the split thorny slope past a stalking baletiger to Fava’s fire-blackened slab, SilkHorn hears young trooper Cuoio reveal himself as Horn’s younger twin Hide.",
+          "refs": [18, 19]
+        },
+        {
+          "id": "silkhorn-ss2/battlefield-fever",
+          "place": "Blanko Battlefield",
+          "label": "Convalesces and sees Mora and Jahlee",
+          "locator": "Ch. 20",
+          "note": "Stricken with fever inside the old battlefield farmhouse, SilkHorn welcomes escaped Mora and Eco and watches disguised servant Jahlee shift shape before fixing his mind on Green.",
+          "refs": [19]
+        },
+        {
+          "id": "silkhorn-ss2/urth-nessus-barbican",
+          "place": "Red Sun Dream-Shore (Urth)",
+          "label": "Walks ruined Nessus to Citadel Barbican",
+          "locator": "Ch. 21–23",
+          "note": "Pulled off course to Urth beneath daytime stars, SilkHorn saves Rigoglio in a ruined solaria, marches upriver with Oreb to the Barbican, and lodges in Bear Tower.",
+          "refs": [20, 21, 22]
+        },
+        {
+          "id": "silkhorn-ss2/frozen-marsh-neighbors",
+          "place": "Frozen Marsh & Cliffside Cave",
+          "label": "Meets Jahlee and two Neighbors by marsh",
+          "locator": "Ch. 22–23, 25",
+          "note": "Riding northwest from Blanko with Hide, SilkHorn halts beside thin marsh ice where Jahlee flies in, two shadowy Neighbors speak of Pas, and a rock cave shelters them from snow.",
+          "refs": [21, 22, 23]
+        },
+        {
+          "id": "silkhorn-ss2/qarya-dream-visit",
           "place": "Qarya (Sinew’s Village)",
-          "label": "In sleep on Green",
-          "locator": "In Green’s Jungles · ch. 20",
-          "note": "She wears a woman’s body during the dream visit to Sinew’s village.",
-          "refs": [
-            0
-          ]
+          "label": "Visits Sinew’s home and meets Maliki",
+          "locator": "Ch. 24",
+          "note": "Dream-traveling from Blue’s marsh across flooded rice paddies into palisaded Qarya, SilkHorn greets Bala and Sinew’s children before Trivigaunti spy Maliki recognizes him as Caldé Silk.",
+          "refs": [24]
         },
         {
-          "id": "s2-jahlee/road-2",
-          "place": "The Road from Blanko",
-          "label": "Rejoining the march",
-          "locator": "In Green’s Jungles · ch. 20",
-          "note": "She stays close to the party after they wake on Blue.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "s2-jahlee/inn",
-          "place": "The Last Inn",
-          "label": "Lady in furs",
-          "locator": "In Green’s Jungles · ch. 21",
-          "note": "At the last inn she appears in furs, and Silkhorn acknowledges her as his daughter.",
-          "refs": [
-            0
-          ]
+          "id": "silkhorn-ss2/roadside-inn-arrival",
+          "place": "Roadside Inn near Dorp",
+          "label": "Escorts fur-hooded Jahlee to winter inn",
+          "locator": "Ch. 25",
+          "note": "Riding out along an ice-crusted highway seeking grain for lean horses, SilkHorn and Hide reach an isolated sunset inn posing as servants to disguised Jahlee.",
+          "refs": [23]
         }
       ]
     },
     {
-      "name": "Sinew",
+      "name": "Fava",
+      "tint": "#a64a6a",
+      "time": "Green hatching through Blanko espionage, Soldo palace raid, and hilltop burial",
+      "note": "Young inhuma posing as Mora’s schoolfriend who spies for Soldo, escapes prison bars, guides SilkHorn’s dream-travel across Green, and dies beside his camp.",
+      "refs": [5, 2, 3, 9, 12, 13, 14, 15],
       "stops": [
-        "The Landing",
+        "Green’s Jungle River",
+        "Mora’s Palaestra",
+        "Inclito’s Farmhouse",
+        "Soldo",
+        "Stagnant Jungle Pool",
+        "Snowy Hills Mercenary Camp",
+        "Inhumi Prison Pit on Green",
         "City of the Inhumi",
-        "The Small Settlement",
-        "City of the Inhumi",
-        "The Broken Lander",
-        "Qarya (Sinew’s Village)"
-      ],
-      "note": "He fights beside his father, then goes over to a settlement and a wife. Years later his own walled village holds the country near the broken lander.",
-      "refs": [
-        1,
-        0
+        "Fava’s Grave"
       ],
       "visits": [
         {
-          "id": "s2-sinew/landing",
-          "place": "The Landing",
-          "label": "Captured on Green",
-          "locator": "In Green’s Jungles · ch. 1",
-          "note": "He falls into inhumi hands beside Horn as soon as the lander touches down.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "fava-ss2/green-hatching",
+          "place": "Green’s Jungle River",
+          "label": "Hatches among reeds and mimics Horn",
+          "locator": "Ch. 9",
+          "note": "Clawing out of a reed-nest egg into Green’s sunlit river, young Fava watches Horn kill a bull colorcat and learns upright speech by shadowing him.",
+          "refs": [9]
         },
         {
-          "id": "s2-sinew/city-1",
+          "id": "fava-ss2/palaestra-companion",
+          "place": "Mora’s Palaestra",
+          "label": "Learns letters beside Mora in Blanko",
+          "locator": "Ch. 2, 5–6, 9",
+          "note": "Studying arithmetic and writing at Blanko’s girls’ school, Fava rides home daily in Inclito’s open coach alongside Mora and answers Incanto’s riddles.",
+          "refs": [5, 2, 3, 9]
+        },
+        {
+          "id": "fava-ss2/inclito-unmasked",
+          "place": "Inclito’s Farmhouse",
+          "label": "Tells Bricco tale and stands unmasked",
+          "locator": "Ch. 2–3, 5, 9",
+          "note": "Trading seats toward the roaring hearth to hide her chill, Fava recites Salica’s memories as her own until SilkHorn confronts her privately in his bedroom.",
+          "refs": [5, 6, 2, 9]
+        },
+        {
+          "id": "fava-ss2/soldo-wing-flights",
+          "place": "Soldo",
+          "label": "Flies overnight reports and escapes cell",
+          "locator": "Ch. 9, 13",
+          "note": "Widening her arms inside loose cotton sleeves, Fava flies nightly to Duko Rigoglio’s palace; jailed for bringing SilkHorn’s decoy, she squeezes boneless through iron window bars.",
+          "refs": [9, 12]
+        },
+        {
+          "id": "fava-ss2/stagnant-pool-reflection",
+          "place": "Stagnant Jungle Pool",
+          "label": "Studies aging face beside Mucor’s ghost",
+          "locator": "Ch. 9",
+          "note": "Refusing to murder Inclito, Fava draws the bedroom sleepers into Green’s misty forest clearing where she weeps over her wavering reflection beside Mucor’s ghost.",
+          "refs": [9]
+        },
+        {
+          "id": "fava-ss2/snowy-camp-impersonation",
+          "place": "Snowy Hills Mercenary Camp",
+          "label": "Poses as Mora in snowy stone circle",
+          "locator": "Ch. 12–13",
+          "note": "Joining SilkHorn at Kupus’s stone circle after slipping Rigoglio’s prison, freezing Fava lies beside him beneath leafless thornbushes and launches their astral escape to Green.",
+          "refs": [11, 12]
+        },
+        {
+          "id": "fava-ss2/green-pit-to-soldo",
+          "place": "Inhumi Prison Pit on Green",
+          "label": "Runs on human legs and guides raid",
+          "locator": "Ch. 13–14",
+          "note": "Exhilarated by running on true human legs inside Green’s prison cellar, Fava lifts the obsidian sewer flagstone and shifts the company briefly into Soldo’s throne hall.",
+          "refs": [12, 13]
+        },
+        {
+          "id": "fava-ss2/inhumi-city-council",
           "place": "City of the Inhumi",
-          "label": "First breakout",
-          "locator": "In Green’s Jungles · ch. 6",
-          "note": "He fights out of the City cellars with Horn and a hundred captives.",
-          "refs": [
-            0
-          ]
+          "label": "Joins dawn assault outside sewer exit",
+          "locator": "Ch. 16",
+          "note": "Emerging past river beasts into Green’s jungle camp, Fava denies being an inhuma as Kupus’s cheering mercenaries prepare to strike the ruined towers at daybreak.",
+          "refs": [15]
         },
         {
-          "id": "s2-sinew/settle",
-          "place": "The Small Settlement",
-          "label": "Driven off",
-          "locator": "In Green’s Jungles · pp. 120–121",
-          "note": "The band marches through jungle to a settlement that turns them away.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "s2-sinew/city-2",
-          "place": "City of the Inhumi",
-          "label": "Second escape",
-          "locator": "In Green’s Jungles · pp. 121–123",
-          "note": "Returning for the lander, they find it gone and break out with twenty-seven survivors.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "s2-sinew/lander",
-          "place": "The Broken Lander",
-          "label": "Parting from Horn",
-          "locator": "In Green’s Jungles · p. 125",
-          "note": "He abandons the ruined ship to marry a woman of Green.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "s2-sinew/village",
-          "place": "Qarya (Sinew’s Village)",
-          "label": "Walled frontier fort",
-          "locator": "In Green’s Jungles · ch. 19–20",
-          "note": "Years later his fortified village holds the hills near the broken lander, with Auk and Chenille locked beneath.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "fava-ss2/hilltop-burial",
+          "place": "Fava’s Grave",
+          "label": "Buried under slate slab on hill",
+          "locator": "Ch. 15, 19",
+          "note": "Dead after the snowy dream-crossing, Fava lies on the cold split hill beneath a fire-blackened slate slab scratched by SilkHorn with her name and sign of addition.",
+          "refs": [14, 18]
         }
       ]
     },
     {
-      "name": "Inclito",
+      "name": "General Inclito",
+      "tint": "#4e6e48",
+      "time": "Blanko river meeting through captivity and victory north of town",
+      "note": "Military leader of Blanko who adopts Incanto as councilor, rides north after Mora, is ransomed for SilkHorn, and breaks Soldo’s retreat.",
+      "refs": [25, 0, 7, 10, 11, 15, 17],
       "stops": [
-        "Inclito’s Farm",
-        "Blanko",
-        "Fava’s Hill",
-        "Blanko",
-        "The Cornfields"
-      ],
-      "note": "Blanko’s leading man is caught by Soldo’s soldiers while he looks for his daughter, and is set free for the battle.",
-      "refs": [
-        0,
-        1
+        "Blanko", "Inclito’s Farmhouse", "Snowy Hills Mercenary Camp", "High Hills Forward Camp",
+        "Blanko Battlefield"
       ],
       "visits": [
         {
-          "id": "s2-inclito/farm",
-          "place": "Inclito’s Farm",
-          "label": "Host at supper",
-          "locator": "In Green’s Jungles · ch. 2",
-          "note": "Blanko’s leading man welcomes Incanto and hosts the evenings of stories.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "s2-inclito/blanko-1",
+          "id": "inclito-ss2/blanko-river-welcome",
           "place": "Blanko",
-          "label": "Town council",
-          "locator": "In Green’s Jungles · ch. 5",
-          "note": "He rallies Blanko’s burghers as Soldo’s war threat closes in.",
-          "refs": [
-            0,
-            1
-          ]
+          "label": "Fetches wanderer past Blanko’s barred gate",
+          "locator": "Ch. 1, 7",
+          "note": "Finding SilkHorn beside Blanko’s dark river, Inclito drives him publicly in an open carriage past saluting guards to quiet witchcraft gossip and later interviews mercenaries in town.",
+          "refs": [0, 7]
         },
         {
-          "id": "s2-inclito/hill",
-          "place": "Fava’s Hill",
-          "label": "Ransomed in the hills",
-          "locator": "In Green’s Jungles · ch. 11",
-          "note": "Seized by Soldo’s troopers while searching for Mora, he is freed when Incanto trades himself.",
-          "refs": [
-            0
-          ]
+          "id": "inclito-ss2/farmhouse-hearth",
+          "place": "Inclito’s Farmhouse",
+          "label": "Hosts story-games and transfers command",
+          "locator": "Ch. 1–3, 10–11",
+          "note": "Presiding over roaring hearth dinners at his whitewashed Neighbor-stone estate, Inclito transfers Blanko’s army to SilkHorn at dawn and rides out pursuing runaway Mora.",
+          "refs": [0, 6, 8, 10]
         },
         {
-          "id": "s2-inclito/blanko-2",
-          "place": "Blanko",
-          "label": "Arming the Horde",
-          "locator": "In Green’s Jungles · ch. 14",
-          "note": "Returning home, he backs Incanto’s levy of townsfolk.",
-          "refs": [
-            0
-          ]
+          "id": "inclito-ss2/snowy-camp-ransom",
+          "place": "Snowy Hills Mercenary Camp",
+          "label": "Freed by mercenaries in prisoner swap",
+          "locator": "Ch. 12",
+          "note": "Captured by Soldo’s mercenaries while searching for Mora, Inclito is led out to the snowy boulder circle and released on horseback in direct exchange for SilkHorn.",
+          "refs": [11]
         },
         {
-          "id": "s2-inclito/corn",
-          "place": "The Cornfields",
-          "label": "Victory before Blanko",
-          "locator": "In Green’s Jungles · ch. 15",
-          "note": "He fights in the snow-covered ditches where Soldo’s cavalry breaks.",
-          "refs": [
-            0
-          ]
+          "id": "inclito-ss2/high-hills-rearguard",
+          "place": "High Hills Forward Camp",
+          "label": "Sends Olmo dispatch and holds passes",
+          "locator": "Proper Names, Ch. 16",
+          "note": "Writing from the northern front after Olmo falls on the twenty-seventh day of mobilization, Inclito dispatches Rimando’s mules to Blanko and conducts a fighting withdrawal through the hills.",
+          "refs": [25, 15]
+        },
+        {
+          "id": "inclito-ss2/battlefield-pursuit",
+          "place": "Blanko Battlefield",
+          "label": "Pursues routed Soldese into winter hills",
+          "locator": "Ch. 16–18",
+          "note": "Reaching Blanko’s northern earthworks just ahead of Soldo’s horde, Inclito steadies the wall defense and leads his mounted reserve into the barren hills to capture Rigoglio.",
+          "refs": [15, 17]
         }
       ]
     },
     {
       "name": "Mora",
+      "tint": "#b37e2c",
+      "time": "Blanko schoolgirl through Soldo imprisonment, marriage, and Nessus dream",
+      "note": "Inclito’s tall spirited daughter who confides her fear of Fava, rides north into Soldo’s prison, marries mercenary Eco, and walks ruined Nessus.",
+      "refs": [5, 2, 3, 9, 8, 19, 20, 21],
       "stops": [
-        "Inclito’s Farm",
-        "The Farmhouse"
-      ],
-      "note": "Inclito’s daughter takes a horse and rides off with one of his messages to the towns behind Soldo. After the battle she goes with the narrator in sleep.",
-      "refs": [
-        1,
-        0
-      ]
-    },
-    {
-      "name": "Fava",
-      "stops": [
-        "Inclito’s Farm",
-        "Fava’s Hill"
-      ],
-      "note": "Mora’s friend and houseguest is an inhuma. The narrator sends her away, and meets her again in the hills. She dies of cold while her mind is elsewhere.",
-      "refs": [
-        1,
-        0
+        "Blanko", "Mora’s Palaestra", "Inclito’s Farmhouse", "Stagnant Jungle Pool", "Soldo", "Blanko Battlefield",
+        "Red Sun Dream-Shore (Urth)"
       ],
       "visits": [
         {
-          "id": "s2-fava/farm",
-          "place": "Inclito’s Farm",
-          "label": "Unmasked at supper",
-          "locator": "In Green’s Jungles · ch. 4",
-          "note": "Recognized as an inhuma at Inclito’s table, Mora’s companion is sent away.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "mora-ss2/blanko-barrel",
+          "place": "Blanko",
+          "label": "Confesses terror over Fava at barrel",
+          "locator": "Ch. 5",
+          "note": "Stopping beside Incanto’s alley barrel in her blue gown before classes, Mora begs him to save Fava from being burned as an inhuma.",
+          "refs": [2]
         },
         {
-          "id": "s2-fava/hill",
-          "place": "Fava’s Hill",
-          "label": "Frozen in the snow",
-          "locator": "In Green’s Jungles · ch. 11–12",
-          "note": "Bound to Incanto overnight in the hills, she dies of cold while dreaming on Green and in Soldo.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "mora-ss2/palaestra-lessons",
+          "place": "Mora’s Palaestra",
+          "label": "Studies and rides home with Fava",
+          "locator": "Ch. 5–6",
+          "note": "Racing on Blanko’s academy grounds beside Fava, Mora shares the leather coach seat facing Incanto past autumn stubble fields and flame-red maples.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "mora-ss2/inclito-flight",
+          "place": "Inclito’s Farmhouse",
+          "label": "Visits stable and rides north armed",
+          "locator": "Ch. 2, 10",
+          "note": "Alerted by Rimando’s questions in the barn, Mora enters SilkHorn’s room in riding boots carrying a quirt, blows kisses, and gallops off toward Novella Citta by night.",
+          "refs": [5, 8]
+        },
+        {
+          "id": "mora-ss2/stagnant-pool-vision",
+          "place": "Stagnant Jungle Pool",
+          "label": "Carried in dream to Green’s pool",
+          "locator": "Ch. 9",
+          "note": "Standing in her nightdress inside SilkHorn’s bedroom when Fava refuses murder, Mora wakes briefly beneath Green’s dripping canopy before Decina opens the door.",
+          "refs": [9]
+        },
+        {
+          "id": "mora-ss2/soldo-prison-escape",
+          "place": "Soldo",
+          "label": "Imprisoned in Soldo and escapes with Eco",
+          "locator": "Ch. 20, 23",
+          "note": "Marched captive to Soldo after her stolen horse is shot, Mora scrubs jail floors by day until breaking out with Eco and fleeing to Novella Citta’s peel house to wed.",
+          "refs": [19, 22]
+        },
+        {
+          "id": "mora-ss2/battlefield-reunion",
+          "place": "Blanko Battlefield",
+          "label": "Arrives at old farmhouse with husband Eco",
+          "locator": "Ch. 20",
+          "note": "Riding into the battlefield camp on horseback after Blanko’s victory, newly wed Mora clears SilkHorn’s cramped sickroom to tell her story and stay beside him overnight.",
+          "refs": [19]
+        },
+        {
+          "id": "mora-ss2/urth-nessus-march",
+          "place": "Red Sun Dream-Shore (Urth)",
+          "label": "Follows Oreb up Nessus riverbank road",
+          "locator": "Ch. 21–22",
+          "note": "Swept with Eco into crumbling Nessus under daytime stars, Mora hustles along the dark-stone river highway past the hillside cemetery gate to the Citadel’s Barbican.",
+          "refs": [20, 21]
         }
       ]
     },
     {
       "name": "Duko Rigoglio",
+      "tint": "#7c2946",
+      "time": "Ancient Urth origin through Soldo’s defeat and spiritual ruin in Nessus",
+      "note": "Urth-born autocrat of Soldo whose capture after Blanko’s battle leads to his fatal dream-return to his ruined ancestral house in Nessus.",
+      "refs": [25, 13, 17, 18, 19, 20, 21],
       "stops": [
-        "Soldo",
-        "The Cornfields",
-        "The Farmhouse"
-      ],
-      "note": "The ruler of Soldo is taken with his officers. He came long ago from the world of the red sun, and dies there in sleep.",
-      "refs": [
-        0,
-        1
-      ]
-    },
-    {
-      "name": "Hide",
-      "stops": [
-        "The Cornfields",
-        "The Farmhouse",
-        "The Road from Blanko",
-        "Qarya (Sinew’s Village)",
-        "The Road from Blanko",
-        "The Last Inn"
-      ],
-      "note": "He has been looking for his father under the name Cuoio. He empties the cellar at Sinew’s village of its prisoners.",
-      "refs": [
-        0
+        "Red Sun Dream-Shore (Urth)", "Soldo", "Blanko Battlefield", "Fava’s Grave", "Blanko Battlefield",
+        "Red Sun Dream-Shore (Urth)"
       ],
       "visits": [
         {
-          "id": "s2-hide/corn",
-          "place": "The Cornfields",
-          "label": "Cuoio in the ranks",
-          "locator": "In Green’s Jungles · ch. 15",
-          "note": "Searching for his father under the name Cuoio, he fights beside Incanto at Blanko.",
-          "refs": [
-            0
-          ]
+          "id": "rigoglio-ss2/urth-birthplace",
+          "place": "Red Sun Dream-Shore (Urth)",
+          "label": "Remembers birth in riverside Nessus",
+          "locator": "Ch. 14",
+          "note": "Born near the polluted river south of Nessus’s Necropolis on Urth, Rigoglio recalls viewing Ocean and continents from the Loganstone before arriving in the Whorl.",
+          "refs": [13]
         },
         {
-          "id": "s2-hide/farmhouse",
-          "place": "The Farmhouse",
-          "label": "At the sickbed",
-          "locator": "In Green’s Jungles · ch. 17",
-          "note": "He attends the feverish narrator after the battle.",
-          "refs": [
-            0
-          ]
+          "id": "rigoglio-ss2/soldo-throne-raid",
+          "place": "Soldo",
+          "label": "Confronted by dream-raiders in palace bedroom",
+          "locator": "Ch. 14",
+          "note": "Ruling Grandecitta’s largest Blue town behind purple-and-maroon dragoons, Rigoglio meets dream-arriving SilkHorn, Fava, and enlarged Oreb in his palace bedchamber.",
+          "refs": [13]
         },
         {
-          "id": "s2-hide/road-1",
-          "place": "The Road from Blanko",
-          "label": "North in rain and snow",
-          "locator": "In Green’s Jungles · ch. 19",
-          "note": "He marches north with Silkhorn toward New Viron.",
-          "refs": [
-            0
-          ]
+          "id": "rigoglio-ss2/battlefield-captured",
+          "place": "Blanko Battlefield",
+          "label": "Captured in northern hill rout",
+          "locator": "Ch. 18",
+          "note": "After Blanko’s ditches and boars shatter his dragoons and infantry waves, Rigoglio is taken captive in the hills alongside General Morello and Colonel Terzo.",
+          "refs": [17]
         },
         {
-          "id": "s2-hide/sinew",
-          "place": "Qarya (Sinew’s Village)",
-          "label": "Freeing the cellar",
-          "locator": "In Green’s Jungles · ch. 20",
-          "note": "In shared sleep on Green, he unlocks the cellar holding Auk and Chenille.",
-          "refs": [
-            0
-          ]
+          "id": "rigoglio-ss2/favas-grave-escort",
+          "place": "Fava’s Grave",
+          "label": "Marched captive past thorny escort slope",
+          "locator": "Ch. 19–20",
+          "note": "Advancing slowly under Sfido’s escort below Fava’s hillside grave, Rigoglio admits that Terzo and his guards watch SilkHorn walk calmly past a stalking baletiger.",
+          "refs": [18, 19]
         },
         {
-          "id": "s2-hide/road-2",
-          "place": "The Road from Blanko",
-          "label": "Waking on the road",
-          "locator": "In Green’s Jungles · ch. 20",
-          "note": "He wakes back on Blue beside his companions.",
-          "refs": [
-            0
-          ]
+          "id": "rigoglio-ss2/battlefield-farmhouse",
+          "place": "Blanko Battlefield",
+          "label": "Held captive inside battlefield farmhouse",
+          "locator": "Ch. 20–21",
+          "note": "Lodged at the old farmhouse while SilkHorn lies feverish, Rigoglio’s brooding pull on his native world twists SilkHorn’s sleep-projection straight toward Urth.",
+          "refs": [19, 20]
         },
         {
-          "id": "s2-hide/inn",
-          "place": "The Last Inn",
-          "label": "The last inn",
-          "locator": "In Green’s Jungles · ch. 21",
-          "note": "He halts with Silkhorn and Jahlee at the final inn before ten empty leagues.",
-          "refs": [
-            0
-          ]
+          "id": "rigoglio-ss2/urth-nessus-collapse",
+          "place": "Red Sun Dream-Shore (Urth)",
+          "label": "Collapses outside Nessus Barbican guardroom",
+          "locator": "Ch. 21–22",
+          "note": "Ambushed inside his collapsed ancestral solaria and hauled upriver by wagon past the cemetery gate, Rigoglio weakens and loses his spirit in ruined Nessus.",
+          "refs": [20, 21]
         }
       ]
     },
     {
-      "name": "Sfido",
+      "name": "Hide",
+      "tint": "#347888",
+      "time": "Search south from Lizard Island through Blanko’s war to Qarya and Dorp road",
+      "note": "Horn’s younger twin who marches south disguised as Cuoio, reveals himself at Fava’s grave, and accompanies SilkHorn across Urth, Blue, and Green.",
+      "refs": [15, 18, 19, 20, 21, 22, 24, 23],
       "stops": [
-        "Blanko",
-        "The Cornfields"
-      ],
-      "note": "A man of Soldo who wants his lands back. He helps to drill the Horde.",
-      "refs": [
-        0
-      ]
-    },
-    {
-      "name": "Green Survival Party",
-      "stops": [
-        "City of the Inhumi",
-        "The Small Settlement",
-        "City of the Inhumi",
-        "Where Krait Dies",
-        "The Broken Lander"
-      ],
-      "note": "A hundred men, then sixty-nine, then twenty-seven, then two.",
-      "refs": [
-        0
-      ],
-      "members": [
-        "Horn",
-        "Sinew",
-        "Krait"
-      ]
-    },
-    {
-      "name": "Blanko Campaigners",
-      "stops": [
-        "Blanko",
-        "The Cornfields"
-      ],
-      "note": "Wounded troopers, old men, women and children hold the fields before the town.",
-      "refs": [
-        0
-      ],
-      "members": [
-        "Silkhorn",
-        "Inclito",
-        "Sfido"
-      ]
-    },
-    {
-      "name": "The Journeys in Sleep",
-      "stops": [
-        "Fava’s Hill",
-        "City of the Inhumi",
-        "Soldo",
-        "Fava’s Hill",
-        "The Farmhouse",
-        "The Road from Blanko",
-        "Qarya (Sinew’s Village)",
-        "The Road from Blanko"
-      ],
-      "note": "From Blanko and Dorp under the Red Sun Whorl, Silkhorn’s spirit crosses between Blue and Green in sleep (visiting the inhumi ruins and Qarya) while his waking body remains pinned on Blue; no lander ever launches from Blanko.",
-      "refs": [
-        0
-      ],
-      "members": [
-        "Silkhorn",
-        "Fava",
-        "Jahlee",
-        "Hide",
-        "Oreb",
-        "Mora",
-        "Duko Rigoglio"
-      ]
-    },
-    {
-      "name": "Auk & Chenille",
-      "stops": [
-        "The Landing",
-        "Auk’s Colony",
-        "Qarya (Sinew’s Village)"
-      ],
-      "note": "Settled on Green from the Whorl at the close of Exodus ch. 16, Auk and Chenille found a jungle colony and cross paths with Sinew’s palisaded town of Qarya.",
-      "refs": [
-        0
+        "Lizard Island", "Blanko", "Blanko Battlefield", "Fava’s Grave", "Red Sun Dream-Shore (Urth)",
+        "Frozen Marsh & Cliffside Cave", "Qarya (Sinew’s Village)", "Roadside Inn near Dorp"
       ],
       "visits": [
         {
-          "id": "auk-chenille/the-landing",
-          "place": "The Landing",
-          "label": "The Landing",
-          "locator": "Exodus · ch. 16",
-          "note": "Exodus descent craft lands Auk, Chenille, and Viron’s thieves on Green’s northern shore.",
-          "refs": [
-            0
-          ]
+          "id": "hide-ss2/lizard-departure",
+          "place": "Lizard Island",
+          "label": "Sent south by Nettle seeking Horn",
+          "locator": "Ch. 19, 23",
+          "note": "While Hoof searches northern lands, Nettle sends Hide south; trading home items to pole across Blue’s great marsh, he is renamed Cuoio by a village shoemaker.",
+          "refs": [18, 22]
         },
         {
-          "id": "auk-chenille/auks-colony",
-          "place": "Auk’s Colony",
-          "label": "Auk’s Colony",
-          "locator": "Green · ch. 24",
-          "note": "Auk and Chenille establish a fortified human outpost amid Green’s carnivorous jungle.",
-          "refs": [
-            0
-          ]
+          "id": "hide-ss2/blanko-enlistment",
+          "place": "Blanko",
+          "label": "Enlists in Blanko’s wartime levies",
+          "locator": "Ch. 16, 19",
+          "note": "Reaching Blanko before Soldo’s invasion, young Cuoio joins the town’s defense under Inclito and marches out with the southern reinforcements.",
+          "refs": [15, 18]
         },
         {
-          "id": "auk-chenille/qarya",
+          "id": "hide-ss2/battlefield-ranks",
+          "place": "Blanko Battlefield",
+          "label": "Fights on right flank and ice-fishes",
+          "locator": "Ch. 16–18, 20",
+          "note": "Serving in Blanko’s winning line and riding with Inclito’s hill pursuit, Hide later cuts fishing holes through the frozen river beside the battlefield farmhouse.",
+          "refs": [15, 17, 19]
+        },
+        {
+          "id": "hide-ss2/favas-grave-unmask",
+          "place": "Fava’s Grave",
+          "label": "Unmasks himself as Horn’s younger twin",
+          "locator": "Ch. 19–20",
+          "note": "Sent by Inclito to join Sfido’s escort, Cuoio climbs the thorny slope with SilkHorn, faces a baletiger, and reveals himself as Hide beside Fava’s grave.",
+          "refs": [18, 19]
+        },
+        {
+          "id": "hide-ss2/urth-nessus-cemetery",
+          "place": "Red Sun Dream-Shore (Urth)",
+          "label": "Guards father through Nessus to Barbican",
+          "locator": "Ch. 21–22",
+          "note": "Drawn into SilkHorn’s sleep-projection under Urth’s red sun, Hide escorts weakening Rigoglio past the fog-draped hillside cemetery into the Bear Tower.",
+          "refs": [20, 21]
+        },
+        {
+          "id": "hide-ss2/frozen-marsh-detour",
+          "place": "Frozen Marsh & Cliffside Cave",
+          "label": "Guides horses around thin marsh ice",
+          "locator": "Ch. 22–23, 25",
+          "note": "Finding the marsh ice too thin to bear horses, Hide builds a pine-bough camp, debates Jahlee over human violence, and plays stone draughts inside a storm cave.",
+          "refs": [21, 22, 23]
+        },
+        {
+          "id": "hide-ss2/qarya-captives",
           "place": "Qarya (Sinew’s Village)",
-          "label": "Qarya (Sinew’s Village)",
-          "locator": "Green · chs. 24–25",
-          "note": "Silkhorn’s sleep visit finds Auk and Chenille inside Colonel Abanja’s palisaded town of Qarya alongside Sinew and Bala.",
-          "refs": [
-            0
-          ]
+          "label": "Tends Sinew’s chained cellar captives",
+          "locator": "Ch. 24",
+          "note": "Arriving first on Green with Jahlee and Oreb, Hide enters brother Sinew’s tall log house in Qarya and washes five chained prisoners beneath Bala’s sword.",
+          "refs": [24]
+        },
+        {
+          "id": "hide-ss2/roadside-inn-groom",
+          "place": "Roadside Inn near Dorp",
+          "label": "Rides icy road posing as groom",
+          "locator": "Ch. 25",
+          "note": "Riding out of the storm cave on a bitter sunny morning, Hide escorts fur-hooded Jahlee on her white mule to an isolated roadside inn at sunset.",
+          "refs": [23]
+        }
+      ]
+    },
+    {
+      "name": "Jahlee",
+      "tint": "#723254",
+      "time": "Exhumation in Gaon through Nessus dream, Qarya, and Dorp road disguise",
+      "note": "Elderly inhuma exhumed by SilkHorn in Gaon who trails him to Blanko’s battlefield, feeds in Nessus, and guides dream-travel to Qarya.",
+      "refs": [26, 27, 19, 20, 21, 22, 24, 23],
+      "stops": [
+        "Gaon", "Nadi River", "Blanko Battlefield", "Red Sun Dream-Shore (Urth)", "Frozen Marsh & Cliffside Cave",
+        "Qarya (Sinew’s Village)", "Roadside Inn near Dorp"
+      ],
+      "visits": [
+        {
+          "id": "jahlee-ss2/gaon-exhumed",
+          "place": "Gaon",
+          "label": "Exhumed from square and freed in rain",
+          "locator": "SS1 Ch. 13",
+          "note": "Dug from beneath Gaon’s flagstones in pouring rain and revived on an old cow’s blood, Jahlee receives her name and slips out in Evensong’s red gown.",
+          "refs": [26]
+        },
+        {
+          "id": "jahlee-ss2/nadi-airspace",
+          "place": "Nadi River",
+          "label": "Circles flowered river isle with twenty kin",
+          "locator": "SS1 Ch. 16",
+          "note": "Soaring over the lower Nadi against Green’s shining disk with twenty circling inhumi, Jahlee’s band veers abruptly away as SilkHorn’s unseen caller summons him ashore.",
+          "refs": [27]
+        },
+        {
+          "id": "jahlee-ss2/battlefield-shapeshift",
+          "place": "Blanko Battlefield",
+          "label": "Drops disguise beside fevered SilkHorn",
+          "locator": "Ch. 20",
+          "note": "Infiltrating Blanko’s battlefield camp in human guise, Jahlee reveals her shifting shape inside the old farmhouse bedroom before joining SilkHorn’s sleep-crossing.",
+          "refs": [19]
+        },
+        {
+          "id": "jahlee-ss2/urth-nessus-badour",
+          "place": "Red Sun Dream-Shore (Urth)",
+          "label": "Claims guard Badour at Citadel Barbican",
+          "locator": "Ch. 21–22, 24",
+          "note": "Walking upriver through Nessus beside a stranger, Jahlee claims guard Badour inside the Barbican guardroom and feeds secretly upon his neck before returning to Blue.",
+          "refs": [20, 21, 24]
+        },
+        {
+          "id": "jahlee-ss2/marsh-thirty-leagues",
+          "place": "Frozen Marsh & Cliffside Cave",
+          "label": "Flies thirty leagues to marsh campfire",
+          "locator": "Ch. 23, 25",
+          "note": "Startling SilkHorn and Hide’s horses out of dark skies, Jahlee steps into marsh firelight, debates Hide on human wars, and spreads wide wings into the night.",
+          "refs": [22, 23]
+        },
+        {
+          "id": "jahlee-ss2/qarya-judastree",
+          "place": "Qarya (Sinew’s Village)",
+          "label": "Renamed Judastree inside Qarya’s palisade",
+          "locator": "Ch. 24",
+          "note": "Appearing splendidly gowned on Green after failing to seduce Hide, Jahlee endures Maliki’s interrogation at Qarya’s gate under the improvised Vironese name Judastree.",
+          "refs": [24]
+        },
+        {
+          "id": "jahlee-ss2/roadside-inn-lady",
+          "place": "Roadside Inn near Dorp",
+          "label": "Rides white mule as hooded lady",
+          "locator": "Ch. 25",
+          "note": "Mounted sidesaddle atop a nervous white mule down the ice-glazed winter highway, Jahlee laughs easily at the sunset inn while posing as SilkHorn and Hide’s noble lady.",
+          "refs": [23]
         }
       ]
     }

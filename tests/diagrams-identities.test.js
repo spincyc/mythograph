@@ -45,12 +45,12 @@ test("Dark distinguishes the two clockmakers and corrects the Doppler and Tiedem
 });
 
 test("In Viron a borrowed name, a memory transfer and an adoption have different consequences", () => {
-  assert.equal(edge(solar, "moly", "maytera_marble").kind, "substitution");
-  assert.equal(edge(solar, "maytera_rose", "maytera_marble").kind, "composite");
-  assert.deepEqual(forms(solar, "maytera_marble"), ["Magnesia", "Maytera Marble", "Rose-Marble", "Molybdenum"]);
+  assert.equal(edge(solar, "maytera-marble", "maytera-rose").kind, "substitution");
+  assert.equal(edge(solar, "maytera-rose", "maytera-marble").kind, "memory-transfer");
+  assert.deepEqual(forms(solar, "maytera-marble"), ["Magnesia", "Maytera Marble", "Rose-Marble", "Molybdenum"]);
   assert.equal(edge(solar, "blood", "mucor").kind, "adoptive");
-  assert.equal(edge(solar, "tussah", "patera_silk").kind, "adoptive");
-  assert.equal(edge(solar, "tussah", "chenille").kind, "parent");
+  assert.equal(edge(solar, "calde-tussah", "patera-silk").kind, "adoptive");
+  assert.equal(edge(solar, "calde-tussah", "chenille").kind, "biological");
 });
 
 test("Short Sun retains the narrator’s local names and the family Jahlee describes on Lizard", () => {

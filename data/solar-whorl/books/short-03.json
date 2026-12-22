@@ -1,166 +1,439 @@
 {
   "title": "Return to the Whorl",
+  "unit": "book",
   "series": "The Book of the Short Sun · Whorl Arc",
+  "limits": "Whorl-setting chapters (Ch. 1 opening, Ch. 2, 4, 6, 8, 10, 12, 14, 16, 18), proper-names glossary, and Afterword.",
   "sources": [
-    "Gene Wolfe, Return to the Whorl (Tor, 2001), chs. 1–20 & Afterword",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 1: THE BLOODSTAINED MEN",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 2: GREAT PAS’S GODLING",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 4: HE IS SILK",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 6: DARK EMPTY ROOMS",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 8: SAD EXPERIENCE TEACHER ME",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 10: THROUGH QUADRIFONS’ DOOR",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 12: PALACES",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 14: LUNCHEON AT THE CALDÉ’S PALACE",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 16: HARI MAU",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 18: HOW HE CAME TO BLUE",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), PROPER NAMES IN THE TEXT",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Afterword"
   ],
   "routes": [
     {
-      "name": "Silkhorn",
+      "name": "SilkHorn",
+      "major": true,
+      "tint": "#a82924",
+      "time": "Return to the darkening Whorl from Endroad wheatfields to West Pole orbital launch",
+      "aliases": ["Horn", "Caldé Silk", "The Rajan"],
+      "note": "Unbroken return odyssey from bleeding awakening in Endroad through Blood’s ruined villa, Viron’s palaces, Grand Manteion sermon, and West Pole surgery.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
       "stops": [
-        "Mountains That Look at Mountains",
-        "Viron Gate",
+        "Endroad",
+        "Endroad",
         "Blood’s Villa",
-        "Sun Street Manteion",
+        "Blood’s Villa",
+        "Viron",
+        "Gold Street",
+        "Sun Street Cenoby",
+        "Sun Street",
         "Caldé’s Palace",
-        "Viron Tunnels",
+        "Ermine’s",
+        "The Juzgado",
+        "Caldé’s Palace",
+        "Prolocutor’s Palace",
+        "Grand Manteion",
         "West Pole",
-        "Exit Windows"
-      ],
-      "note": "Descending from the East Pole Mountains That Look at Mountains to ruined Old Viron with blind Pig, Hound, and Oreb (chs. 4–14), Silkhorn meets Bison and Olivine, flies in Hari Mau’s lander to the West Pole eye clinic (ch. 18), and returns to Blue.",
-      "refs": [
-        0,
-        1
+        "Outer Space & Blue Approach"
       ],
       "visits": [
         {
-          "id": "silkhorn/mountains-that-look-at-mountains-1",
-          "place": "Mountains That Look at Mountains",
-          "label": "Mountains That Look at Mountains",
-          "locator": "Return · ch. 4",
-          "note": "Confirms the Mountains That Look at Mountains ring Mainframe around the East Pole as he descends with blind Pig toward Viron.",
-          "refs": [
-            0
-          ]
+          "id": "silkhorn/ss3-endroad-field",
+          "place": "Endroad",
+          "label": "Wakes bleeding in dark wheatfield",
+          "locator": "SS3 Ch. 1–2",
+          "note": "Bandaging slashed wrists after a fractured lander-coffin vision, SilkHorn washes in a farmhouse kitchen, spots a burning skyland city, and meets blind Pig.",
+          "refs": [0, 1]
         },
         {
-          "id": "silkhorn/viron-gate-2",
-          "place": "Viron Gate",
-          "label": "Viron Gate",
-          "locator": "Return · ch. 6",
-          "note": "Enters darkened Old Viron past Viron Gate alongside Pig, Hound, and Oreb.",
-          "refs": [
-            0
-          ]
+          "id": "silkhorn/ss3-endroad-hound",
+          "place": "Endroad",
+          "label": "Crawls beneath godling to Hound’s shop",
+          "locator": "SS3 Ch. 2, 4",
+          "note": "Slipping under a stone bridge below Great Pas’s godling with Oreb and Pig, SilkHorn forces entry at Hound and Tansy’s hardware house.",
+          "refs": [1, 2]
         },
         {
-          "id": "silkhorn/blood-s-villa-3",
+          "id": "silkhorn/ss3-bloods-villa-godling",
           "place": "Blood’s Villa",
-          "label": "Blood’s Villa",
-          "locator": "Return · ch. 8",
-          "note": "Stumbles dripping into Blood’s ruined reception hall in abandoned Viron.",
-          "refs": [
-            0
-          ]
+          "label": "Climbs to Mucor’s room and meets godling",
+          "locator": "SS3 Ch. 6",
+          "note": "Riding donkeys into Blood’s ruined courtyard, SilkHorn climbs off Pig’s shoulders onto the conservatory roof before a giant godling lifts him.",
+          "refs": [3]
         },
         {
-          "id": "silkhorn/sun-street-manteion-4",
-          "place": "Sun Street Manteion",
-          "label": "Sun Street Manteion",
-          "locator": "Return · ch. 10",
-          "note": "Walks silent Sun Street with Pig as buried memories of Silk’s youth surface.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "silkhorn/ss3-bloods-villa-suite",
+          "place": "Blood’s Villa",
+          "label": "Confronts Pig in Hyacinth’s dark suite",
+          "locator": "SS3 Ch. 8",
+          "note": "Soaking wet back inside the reception hall, SilkHorn follows Mucor’s pale silhouette upstairs into Hyacinth’s low-doored rooms to hear Silk’s voice.",
+          "refs": [4]
         },
         {
-          "id": "silkhorn/cald-s-palace-5",
+          "id": "silkhorn/ss3-viron-outer",
+          "place": "Viron",
+          "label": "Hears Pig’s confession in ruined temple",
+          "locator": "SS3 Ch. 10",
+          "note": "Passing an old pink shiprock house into Viron’s desolate outer quarter, SilkHorn enters an abandoned manteion to shrive troubled Pig.",
+          "refs": [5]
+        },
+        {
+          "id": "silkhorn/ss3-gold-street-walk",
+          "place": "Gold Street",
+          "label": "Parts from Pig through burned streets",
+          "locator": "SS3 Ch. 10",
+          "note": "Walking past burned cellar pits along Gold, String, and Silver Streets telling Patera Ray’s tale, SilkHorn breaks ahead toward Sun Street.",
+          "refs": [5]
+        },
+        {
+          "id": "silkhorn/ss3-cenoby-ruins",
+          "place": "Sun Street Cenoby",
+          "label": "Sits amid fire-blackened cenoby walls",
+          "locator": "SS3 Ch. 10",
+          "note": "Splattering mud with his knobbed staff, SilkHorn reaches the roofless charred shell of the Sun Street Cenoby and meets a young sibyl.",
+          "refs": [5]
+        },
+        {
+          "id": "silkhorn/ss3-sun-street-smoothbone",
+          "place": "Sun Street",
+          "label": "Shares drink at Smoothbone’s tent tavern",
+          "locator": "SS3 Ch. 12",
+          "note": "Recalling an earlier walk down ruined Sun Street, SilkHorn drinks with Smoothbone in a tent tavern and finds a black notebook.",
+          "refs": [6]
+        },
+        {
+          "id": "silkhorn/ss3-palace-quadrifons",
           "place": "Caldé’s Palace",
-          "label": "Caldé’s Palace",
-          "locator": "Return · chs. 12–14",
-          "note": "Visits Olivine and Caldé Bison (with Mint) at the palace, learning Hari Mau’s party guards a lander.",
-          "refs": [
-            0,
-            1
-          ]
+          "label": "Enters Quadrifons’ door to Olivine’s loft",
+          "locator": "SS3 Ch. 10, 12",
+          "note": "Ducking through the voice-keyed garden door behind stooped Olivine, SilkHorn climbs five floors to consult scripture and receive Marble’s spare eye.",
+          "refs": [5, 6]
         },
         {
-          "id": "silkhorn/viron-tunnels-6",
-          "place": "Viron Tunnels",
-          "label": "Viron Tunnels",
-          "locator": "Return · ch. 16",
-          "note": "Parleys with Hari Mau above the tunnels and insists on flying to the West Pole before returning to Blue.",
-          "refs": [
-            0
-          ]
+          "id": "silkhorn/ss3-ermines-glasshouse",
+          "place": "Ermine’s",
+          "label": "Sees Silk and Hyacinth in pond",
+          "locator": "SS3 Ch. 12",
+          "note": "Waking from a fire nightmare in his guest suite, SilkHorn slips down into Ermine’s ruined glasshouse and beholds lovers by Thelx’s pond.",
+          "refs": [6]
         },
         {
-          "id": "silkhorn/west-pole-7",
+          "id": "silkhorn/ss3-juzgado-bison",
+          "place": "The Juzgado",
+          "label": "Petitions Caldé Bison for New Viron",
+          "locator": "SS3 Ch. 14",
+          "note": "Warning tall Pig to duck beneath the office lintel, SilkHorn delivers New Viron’s formal petition before boarding Bison’s domed floater.",
+          "refs": [7]
+        },
+        {
+          "id": "silkhorn/ss3-palace-luncheon",
+          "place": "Caldé’s Palace",
+          "label": "Dines with Bison and wheelchair-bound Mint",
+          "locator": "SS3 Ch. 14",
+          "note": "At luncheon in the grand dining hall, SilkHorn speaks of Darkdays and tunnels while Pig wheels aged General Mint toward the kitchen.",
+          "refs": [7]
+        },
+        {
+          "id": "silkhorn/ss3-prolocutor-azoth",
+          "place": "Prolocutor’s Palace",
+          "label": "Receives gem-hilted azoth from Mint",
+          "locator": "SS3 Ch. 16",
+          "note": "After an audience with His Cognizance, SilkHorn meets Mint privately in a plush chamber and hides her returned azoth beneath his robe.",
+          "refs": [8]
+        },
+        {
+          "id": "silkhorn/ss3-grand-manteion-sermon",
+          "place": "Grand Manteion",
+          "label": "Preaches sacrifice and bargains with Mau",
+          "locator": "SS3 Ch. 16",
+          "note": "Shaving in the sacristy before preaching from the onyx ambion over a stallion sacrifice, SilkHorn seals a lander bargain with Hari Mau.",
+          "refs": [8]
+        },
+        {
+          "id": "silkhorn/ss3-west-pole-reactor",
           "place": "West Pole",
-          "label": "West Pole",
-          "locator": "Return · ch. 18",
-          "note": "Flies in Hari Mau’s damaged lander to the West Pole clinic where blind Pig receives a new blue eye.",
-          "refs": [
-            0
-          ]
+          "label": "Crawls polar gale to fix cable",
+          "locator": "SS3 Ch. 16, 18",
+          "note": "Kicking out the Remote Viewing Room hatch into pitch-black darkday sandstorms, SilkHorn repairs a cut cable, sees Crane’s ghost, and hears Silk in Pig.",
+          "refs": [8, 9]
         },
         {
-          "id": "silkhorn/exit-windows-8",
-          "place": "Exit Windows",
-          "label": "Exit Windows",
-          "locator": "Return · ch. 18",
-          "note": "Casts off from the Whorl toward Blue as the Short Sun blazes to the left.",
-          "refs": [
-            0
-          ]
+          "id": "silkhorn/ss3-outer-space-gaon",
+          "place": "Outer Space & Blue Approach",
+          "label": "Launches to Blue in patched lander",
+          "locator": "SS3 Ch. 18",
+          "note": "Leaving sighted Pig behind under a failing Monitor screen, SilkHorn and Hari Mau watch Blue swell beneath the darkened star canopy.",
+          "refs": [9]
+        }
+      ]
+    },
+    {
+      "name": "Pig",
+      "tint": "#8c4d28",
+      "time": "East Pole mountains through Endroad, Viron, West Pole surgery, and return to Old Viron",
+      "aliases": ["Blind Giant Pig"],
+      "note": "Towering blind swordsman who walks west from the East Pole, guides SilkHorn in darkness, regains sight, and visits Silk’s manse.",
+      "refs": [1, 2, 3, 4, 5, 7, 8, 9, 11],
+      "stops": [
+        "Mountains That Look at Mountains", "Endroad", "Blood’s Villa", "Viron", "Ermine’s", "Caldé’s Palace",
+        "Grand Manteion", "West Pole", "Sun Street Manse"
+      ],
+      "visits": [
+        {
+          "id": "pig/ss3-mountains-start",
+          "place": "Mountains That Look at Mountains",
+          "label": "Walks west from East Pole slopes",
+          "locator": "SS3 Ch. 4",
+          "note": "Blinded before meeting SilkHorn, towering Pig sets out on foot westward from the concentric East Pole mountains hunting replacement eyes.",
+          "refs": [2]
+        },
+        {
+          "id": "pig/ss3-endroad-bridge",
+          "place": "Endroad",
+          "label": "Scents godling and kicks Hound’s door",
+          "locator": "SS3 Ch. 2, 4",
+          "note": "Tapping his brass-tipped scabbard along the rutted Viron road, Pig steers SilkHorn beneath the godling’s bridge and wakes Hound at Endroad.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "pig/ss3-bloods-villa-dark",
+          "place": "Blood’s Villa",
+          "label": "Hoists SilkHorn and confronts Mucor",
+          "locator": "SS3 Ch. 6, 8",
+          "note": "Navigating the unlit mansion effortlessly, Pig boosts SilkHorn onto the conservatory roof and later kneels to crawl out Hyacinth’s low door.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "pig/ss3-viron-confession",
+          "place": "Viron",
+          "label": "Confesses in outer-quarter manteion",
+          "locator": "SS3 Ch. 10",
+          "note": "Walking alongside Hound’s donkeys into Viron’s quiet outskirts, Pig pauses inside an abandoned temple to confess his grief and blindness.",
+          "refs": [5]
+        },
+        {
+          "id": "pig/ss3-ermines-tap",
+          "place": "Ermine’s",
+          "label": "Taps uphill via market to inn",
+          "locator": "SS3 Ch. 10",
+          "note": "Asking directions past Viron Market with Oreb perched high on his shoulder, blind Pig reaches Ermine’s Palatine doors.",
+          "refs": [5]
+        },
+        {
+          "id": "pig/ss3-palace-wheelchair",
+          "place": "Caldé’s Palace",
+          "label": "Wheels Maytera Mint toward kitchen",
+          "locator": "SS3 Ch. 14",
+          "note": "Sharing the wide rear floater bench with Caldé Bison, Pig pushes Mint’s heavy wheelchair from luncheon into the palace kitchen.",
+          "refs": [7]
+        },
+        {
+          "id": "pig/ss3-grand-manteion-tears",
+          "place": "Grand Manteion",
+          "label": "Weeps in sacristy during Mau’s pact",
+          "locator": "SS3 Ch. 16",
+          "note": "Escorted into the sacristy after the great stallion sacrifice, Pig weeps openly as Hari Mau agrees to carry him west.",
+          "refs": [8]
+        },
+        {
+          "id": "pig/ss3-west-pole-eye",
+          "place": "West Pole",
+          "label": "Receives blue eye and speaks as Silk",
+          "locator": "SS3 Ch. 16, 18",
+          "note": "Shaved bare in the sterile Crew recovery room, Pig removes his bandages with one grafted blue eye and answers in Silk’s voice.",
+          "refs": [8, 9]
+        },
+        {
+          "id": "pig/ss3-manse-afterword",
+          "place": "Sun Street Manse",
+          "label": "Returns sighted to Silk’s old manse",
+          "locator": "SS3 Afterword",
+          "note": "After Hari Mau fulfills his promise at the West Pole, restored Pig reportedly travels back to Silk and Hyacinth’s old Sun Street dwelling.",
+          "refs": [11]
         }
       ]
     },
     {
       "name": "Oreb",
+      "tint": "#2d4c6e",
+      "time": "Endroad gravel stream through Viron’s ruins and orbital departure from West Pole",
+      "aliases": ["Night Chough", "Good Bird"],
+      "note": "Loyal scarlet-marked corvid guiding SilkHorn and blind Pig through darkday ruins, palace halls, and the Gaonese lander launch.",
+      "refs": [1, 2, 3, 4, 5, 7, 8, 9],
       "stops": [
-        "Mountains That Look at Mountains",
-        "Viron Gate",
-        "Blood’s Villa",
-        "Sun Street Manteion",
-        "West Pole",
-        "Exit Windows"
+        "Endroad", "Blood’s Villa", "Viron Market", "Caldé’s Palace", "Grand Manteion",
+        "Outer Space & Blue Approach"
       ],
-      "note": "The aged night chough flies beside Silkhorn from the East Pole Mountains into Old Viron, to the West Pole clinic, and back down toward Blue.",
-      "refs": [
-        0
+      "visits": [
+        {
+          "id": "oreb/ss3-endroad-reunion",
+          "place": "Endroad",
+          "label": "Rejoins SilkHorn at woodland stream",
+          "locator": "SS3 Ch. 2, 4",
+          "note": "Flapping down into the dark trees north of Viron, Oreb guides them past the godling’s bridge and wakes sleeping Pig at Hound’s shop.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "oreb/ss3-bloods-scout",
+          "place": "Blood’s Villa",
+          "label": "Scouts giant godling in dark yard",
+          "locator": "SS3 Ch. 6, 8",
+          "note": "Calling through pitch blackness to steer SilkHorn onto the conservatory roof, Oreb locates the towering godling frightening the donkeys out back.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "oreb/ss3-viron-ruins",
+          "place": "Viron Market",
+          "label": "Gleams scarlet over ash-gray ruins",
+          "locator": "SS3 Ch. 10",
+          "note": "Riding pack-donkeys and towering Pig’s shoulder across ash-blackened streets and market stalls, Oreb supplies the only bright color in sight.",
+          "refs": [5]
+        },
+        {
+          "id": "oreb/ss3-palace-lunch",
+          "place": "Caldé’s Palace",
+          "label": "Rides Bison’s floater to luncheon",
+          "locator": "SS3 Ch. 14",
+          "note": "Entering Bison’s office and gliding up to the grand dining room, Oreb watches closely over SilkHorn during the tense state meal.",
+          "refs": [7]
+        },
+        {
+          "id": "oreb/ss3-grand-manteion-perch",
+          "place": "Grand Manteion",
+          "label": "Accompanies SilkHorn to onyx ambion",
+          "locator": "SS3 Ch. 16",
+          "note": "Attending SilkHorn from the Prolocutor’s chamber into the sacristy and immense nave, Oreb departs with him aboard Mau’s lander.",
+          "refs": [8]
+        },
+        {
+          "id": "oreb/ss3-west-pole-launch",
+          "place": "Outer Space & Blue Approach",
+          "label": "Boards Gaonese lander to Blue",
+          "locator": "SS3 Ch. 16, 18",
+          "note": "Surviving the darkday West Pole gale beside SilkHorn, Oreb rides the patched Gaonese spacecraft down out of orbit toward Gaon.",
+          "refs": [8, 9]
+        }
       ]
     },
     {
-      "name": "Pig & Hound",
-      "stops": [
-        "Mountains That Look at Mountains",
-        "Viron Gate",
-        "Blood’s Villa",
-        "Caldé’s Palace",
-        "West Pole"
-      ],
-      "note": "Massive blind Pig (ridden by divine Silk in ch. 18) and Endroad shopkeeper Hound guide Silkhorn from East Pole into Old Viron until Pig gains sight at the West Pole clinic.",
-      "refs": [
-        0,
-        1
+      "name": "Hound",
+      "tint": "#a64c24",
+      "time": "Endroad hardware shop through Blood’s villa, old Viron streets, and Bison’s luncheon",
+      "aliases": ["Hardware Merchant Hound"],
+      "note": "Endroad shopkeeper and donkey driver who guides SilkHorn and Pig back to Viron and quietly deduces SilkHorn’s identity.",
+      "refs": [2, 3, 4, 5, 6, 7],
+      "stops": ["Endroad", "Blood’s Villa", "Gold Street", "Ermine’s", "Caldé’s Palace"],
+      "visits": [
+        {
+          "id": "hound/ss3-endroad-shop",
+          "place": "Endroad",
+          "label": "Serves soup and opens hardware shop",
+          "locator": "SS3 Ch. 4",
+          "note": "Unbarring his door to blind Pig’s kicks, Hound shares backyard soup under a tree and walks SilkHorn to his square-front shop.",
+          "refs": [2]
+        },
+        {
+          "id": "hound/ss3-bloods-hearth",
+          "place": "Blood’s Villa",
+          "label": "Tends donkeys and hearth fire",
+          "locator": "SS3 Ch. 6, 8",
+          "note": "Driving donkeys down the Viron road into Blood’s courtyard, Hound keeps the sellaria hearth burning and hides when the godling nears.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "hound/ss3-gold-street-home",
+          "place": "Gold Street",
+          "label": "Passes former house into Viron",
+          "locator": "SS3 Ch. 10",
+          "note": "Riding lead donkey past his and Tansy’s old neighborhood dwelling, Hound brings the group up onto Gold Street.",
+          "refs": [5]
+        },
+        {
+          "id": "hound/ss3-ermines-stay",
+          "place": "Ermine’s",
+          "label": "Lodges with Pig in Palatine suite",
+          "locator": "SS3 Ch. 10, 12",
+          "note": "Checking into Ermine’s upstairs guest suite with Pig and Oreb, Hound welcomes SilkHorn back after his visit with Olivine.",
+          "refs": [5, 6]
+        },
+        {
+          "id": "hound/ss3-palace-deduction",
+          "place": "Caldé’s Palace",
+          "label": "Rides jump seat to Bison’s meal",
+          "locator": "SS3 Ch. 14",
+          "note": "Sharing the floater jump seat from Bison’s office, Hound sits through the palace luncheon keeping ethical silence over what he deduces.",
+          "refs": [7]
+        }
       ]
     },
     {
-      "name": "Hammerstone",
-      "stops": [
-        "Viron Tunnels",
-        "Viron Gate",
-        "Mainframe"
-      ],
-      "note": "Remaining aboard the aging Whorl beside Olivine’s memory, Hammerstone keeps watch across the mechanical decks.",
-      "refs": [
-        0,
-        1
+      "name": "Maytera Mint",
+      "tint": "#2a6b3e",
+      "time": "Aging postwar general at Caldé Bison’s luncheon and Prolocutor’s Palace farewell",
+      "aliases": ["General Mint"],
+      "note": "Now wheelchair-bound elder heroine of Viron who recognizes SilkHorn and secretly restores Silk’s gem-hilted azoth.",
+      "refs": [7, 8],
+      "stops": ["Caldé’s Palace", "Prolocutor’s Palace"],
+      "visits": [
+        {
+          "id": "mint/ss3-palace-lunch",
+          "place": "Caldé’s Palace",
+          "label": "Confronts SilkHorn from wheelchair",
+          "locator": "SS3 Ch. 14",
+          "note": "Wheeled away from Bison’s grand dining table toward the kitchen by Pig, aged Mint sees past SilkHorn’s mask.",
+          "refs": [7]
+        },
+        {
+          "id": "mint/ss3-prolocutor-gift",
+          "place": "Prolocutor’s Palace",
+          "label": "Bestows gem-hilted azoth in secret",
+          "locator": "SS3 Ch. 16",
+          "note": "Waiting in a richly appointed side room after His Cognizance’s audience, Mint quietly places Silk’s old azoth into SilkHorn’s hand.",
+          "refs": [8]
+        }
       ]
     },
     {
-      "name": "Mucor (Astral Warning)",
-      "stops": [
-        "Blood’s Villa",
-        "Sun Street Manteion"
-      ],
-      "note": "From Mucor’s Rock on Blue, Mucor projects her spirit back into Blood’s ruined estate and the Sun Street chapterhouse.",
-      "refs": [
-        0,
-        1
+      "name": "Hari Mau",
+      "tint": "#b27c24",
+      "time": "Grand Manteion bargain through West Pole storm rescue and lander flight to Gaon",
+      "aliases": ["Gaon Envoy"],
+      "note": "Sapphire-browed Gaonese warrior who trades Pig’s eye surgery at the West Pole for SilkHorn’s return to rule Gaon.",
+      "refs": [8, 9],
+      "stops": ["Grand Manteion", "West Pole", "Outer Space & Blue Approach"],
+      "visits": [
+        {
+          "id": "mau/ss3-manteion-bargain",
+          "place": "Grand Manteion",
+          "label": "Strikes lander pact in sacristy",
+          "locator": "SS3 Ch. 16",
+          "note": "Wearing white head-cloth and forehead sapphire in the sacristy, Hari Mau promises Pig West Pole surgery if SilkHorn sails to Gaon.",
+          "refs": [8]
+        },
+        {
+          "id": "mau/ss3-west-pole-gale",
+          "place": "West Pole",
+          "label": "Rescues SilkHorn on Reactor slope",
+          "locator": "SS3 Ch. 16, 18",
+          "note": "Flying his scavenged lander to the western terminus, Hari Mau braves the darkday polar sandstorm and sees Pig healed.",
+          "refs": [8, 9]
+        },
+        {
+          "id": "mau/ss3-outer-space-voyage",
+          "place": "Outer Space & Blue Approach",
+          "label": "Shares star canopy bound for Gaon",
+          "locator": "SS3 Ch. 18",
+          "note": "Strapping beside SilkHorn in the lander’s darkened forward canopy, Hari Mau converses above Blue before arriving in Gaon.",
+          "refs": [9]
+        }
       ]
     }
   ]

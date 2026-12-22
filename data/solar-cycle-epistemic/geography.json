@@ -1,1423 +1,3348 @@
 {
   "chart": "diagram",
-  "archetype": "epistemic",
-  "brief": "docs/briefs/memory.md#solar-cycle",
-  "preferDark": false,
-  "kicker": "MYTHOGRAPH · EPISTEMIC ARCHITECTURE · GENE WOLFE",
-  "subtitle": "Alzabo gestalts, Mainframe riding & scribe chains",
-  "edition": "URTH · WHORL · BLUE & GREEN",
+  "archetype": "board",
+  "kicker": "Gene Wolfe",
+  "subtitle": "Three chronicles, five transfers, memory’s traps",
+  "cartouche": [
+    700,
+    94
+  ],
+  "note": "Maps three nested manuscript chains, five mind-crossing mechanisms, and the physical relics and slips that test Severian, Horn, and SilkHorn.",
   "sources": [
-    "Gene Wolfe, The Shadow of the Torturer (Tor, 1980), chs. 1–35",
-    "Gene Wolfe, The Claw of the Conciliator (Tor, 1981), chs. 1–31",
-    "Gene Wolfe, The Sword of the Lictor (Tor, 1982), chs. 1–38",
-    "Gene Wolfe, The Citadel of the Autarch (Tor, 1983), chs. 1–38",
-    "Gene Wolfe, The Urth of the New Sun (Tor, 1987), chs. 1–51",
-    "Gene Wolfe, Nightside the Long Sun (Tor, 1993), chs. 1–13",
-    "Gene Wolfe, Lake of the Long Sun (Tor, 1994), chs. 1–13",
-    "Gene Wolfe, Caldé of the Long Sun (Tor, 1994), chs. 1–10 & Epilogue",
-    "Gene Wolfe, Exodus from the Long Sun (Tor, 1996), chs. 1–16 & Afterward",
-    "Gene Wolfe, On Blue’s Waters (Tor, 1999), chs. 1–16",
-    "Gene Wolfe, In Green’s Jungles (Tor, 2000), chs. 1–25",
-    "Gene Wolfe, Return to the Whorl (Tor, 2001), chs. 1–20 & Afterword",
-    "Michael Andre-Driussi, Lexicon Urthus: A Dictionary for the Urth Cycle (Sirius Fiction, 1994; 2nd ed., 2008)",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 38: resurrection, pp. 491–494",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 1: The Mainmast",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 2: The Fifth Sailor",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 38: the claw, pp. 236–240",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 31: the sand garden, pp. 437–444",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 2: THE SACRIFICE",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 15: THE LAST SHEETS",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 4: NIGHTSIDE",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 2: LADY KYPRIS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 3: THE FIRST THEOPHANY ON THELXDAY",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 6: IN SPIDER’S WEB",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 20: father inire’s mirrors, pp. 150–157",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), appendix: the arms of the autarch and the ships of the hierodules, pp. 495–497",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 3: The Cabin",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 4: The Citizens of the Sails",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 6: the master of the curators, pp. 43–53",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 10: thea, pp. 329–336",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 11: thecla, pp. 337–344",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 25: the mercy of agia, pp. 402–410",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 29: autarch of the common-wealth, pp. 426–431",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 34: the key to the universe, pp. 459–467",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 35: father inire’s letter, pp. 468–474",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 35: hethor, pp. 249–260",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), MY DEFENSE",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 1: HORN’S BOOK",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 2: BECALMED",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Afterword",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 40: The Brook Beyond Briah",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 51: The Urth of the New Sun",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 10: SEAWRACK’S RING",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 11: THE LAND OF FIRES",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 1: A NEW BEGINNING",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 8: MY SECOND STORY: THE MAN WHO RETURNED",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 17: HE TOOK ME WITH HIM",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 25: typhon and piaton, pp. 161–166",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 26: the eyes of the world, pp. 167–172",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 1: THE MANTEION ON SUN STREET",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 10: A LIFE FOR PAS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 15: TO MAINFRAME!",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 16: EXODUS FROM THE LONG SUN",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 14: terminus est, pp. 105–111",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 37: terminus est, pp. 232–235",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), appendix: a note on provincial administration, pp. 241–243",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Appendix: The Miracle of Apu-Punchau",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 13: the lictor of thrax, pp. 98–104",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 6: the library of the citadel, pp. 38–43",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 18: foila’s request, pp. 351–356",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), AFTERWARD",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 9: KRAIT",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 22: THE BARBICAN AND THE BEAR TOWER",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 1: THE BLOODSTAINED MEN",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 15: HOME",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 19: THE LAST TIME",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 20: THE WEDDING",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 2: the living soldier, pp. 253–257",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 30: the corridors of time, pp. 432–436",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 49: Apu-Punchau",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 50: Darkness in the House of Day",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 18: mirrors, pp. 392–399",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 1: the dead soldier, pp. 247–252",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 4: fever, pp. 263–268",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 6: miles, foila, melito, and hallvard, pp. 274–281",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 11: SOME SUMMATIONS",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 4: THE PLAN OF PAS",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 10: CALDÉ SILK",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 3: THE SIBYL AND THE SORCERESS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 1: BACK FROM DEATH",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 14: THE BEST THIEVES IN THE WHORL",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 19: SAY FATHER",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 4: HE IS SILK",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 9: FAVA’S SECOND STORY: THE GIRL ON GREEN",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 20: BACK AT THE BATTLEFIELD",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 23: WHY ARE THE INHUMI LIKE US?",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 1: resurrection and death, pp. 5–12",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 3: the autarch’s face, pp. 20–27",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 34: morning, pp. 244–248",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 3: through dust, pp. 258–262",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 48: Old Lands and New",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 22: dorcas, pp. 165–170",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 23: hildegrin, pp. 171–177",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 26: sennet, pp. 193–198",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 37: across the river again, pp. 481–490",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 20: The Coiled Room",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 39: The Claw of the Conciliator Again",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 1: THE SLAVES OF SCYLLA",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 6: THE BLIND GOD",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), GODS, PERSONS, AND ANIMALS MENTIONED IN THE TEXT",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 8: THE BOARDER ON THE LARDER",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 3: A TESSERA FOR THE TUNNEL",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 16: HARI MAU",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 5: the picture-cleaner and others, pp. 36–42",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 9: IN DREAMS LIKE DEATH",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 10: ON THE BELLY OF THE WHORL",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 25: THE GOD OF BLUE",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 16: NORTHWEST",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 5: IN GREEN’S JUNGLE",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 2: severian, pp. 13–19",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 31: the cleansing, pp. 497–510"
   ],
-  "note": "Maps cognitive containment and manuscript transmission (“Who Holds the Pen”) across Urth (Severian’s alzabo gestalt, ingesting Thecla at Vodalus’s forest camp in Claw ch. 11; drafted in House Absolute and Ushas, copied aboard Tzadkiel’s ship into a lead coffer, and translated by G. W.), The Whorl (Typhon/Pas Mainframe pantheon riding distinct mortal vessels—human Maytera Mint, Chenille, and separate human Maytera Rose whose living organs pass into chem Maytera Marble in Caldé ch. 2—with Blood killed at Caldé’s Palace in Caldé ch. 10, and Horn & Nettle authoring the Book of Silk), and Blue & Green (Silkhorn’s Neighbor-mediated fusion, divine Silk riding Pig in Return ch. 18, and Inhumi blood-imprinting, penned with Oreb’s quills and bound on Lizard by Hoof, Daisy, Hide, and Vadsig after Silkhorn and Nettle sail away), indexed to a three-tier confidence register where Blue’s Mother = Scylla and Horn’s Island Pit death remain contested readings.",
-  "stops": [
+  "hypotheses": [
     {
-      "name": "Severian (Alzabo Gestalt)",
-      "at": [
-        227,
-        308
-      ],
-      "major": true,
-      "note": "Biological outer hull containing Thecla (ingested at Vodalus’s forest camp, Claw ch. 11) and the Old Autarch’s hive of ~1,000 prior Autarchs; composes Vols. 1–4 at House Absolute (copied on Tzadkiel’s ship into a lead coffer for translator G. W.) and Vol. 5 on Ushas."
+      "id": "narrator-veil",
+      "label": "Narrator masks",
+      "default": true,
+      "locator": "NS1 Ch. 1–NS5 App.; LS4 My Defense; SS1–SS3",
+      "note": "Highlights where Severian, Horn, and SilkHorn soften guilt, miss plain clues, or edit events to shield their self-image.",
+      "refs": [
+        73,
+        0,
+        23,
+        26
+      ]
     },
     {
-      "name": "Thecla",
-      "at": [
-        146,
-        350
-      ],
-      "major": true,
-      "note": "Exultant Chatelaine ingested via the alzabo analeptic meal at Vodalus’s forest camp (Claw ch. 11); emotionally dominant interior voice inside Severian."
+      "id": "silkhorn-convergence",
+      "label": "SilkHorn transfer",
+      "default": false,
+      "locator": "SS1 Ch. 8–10; SS2 Ch. 8, Ch. 19; SS3 Ch. 1, Ch. 4, Ch. 20",
+      "note": "Tests the Neighbor bargain sending dying Horn’s spirit into Silk’s slashed body beside Hyacinth’s coffin against dissociative grief and imitation.",
+      "refs": [
+        48,
+        32,
+        68,
+        50,
+        69,
+        53
+      ]
     },
     {
-      "name": "The Old Autarch & Ymar Legion",
-      "at": [
-        303,
-        355
-      ],
-      "major": true,
-      "note": "Concentric alzabo hive of ~1,000 prior Autarchs founded by Ymar after Typhon’s fall, ingested beside the dying Old Autarch in Citadel chs. 24–30."
-    },
-    {
-      "name": "Apu-Punchau",
-      "at": [
-        116,
-        484
-      ],
-      "note": "Past-era temporal eidolon of Severian (“Head of Day”) summoned at Stone Town before Severian lives those years (Urth chs. 49–50)."
-    },
-    {
-      "name": "The New Sun",
-      "at": [
-        227,
-        484
-      ],
-      "note": "Post-Yesod resurrection of Severian returning via Tzadkiel’s ship to flood Urth and birth Ushas (Urth chs. 46–51)."
-    },
-    {
-      "name": "Dorcas & Ouen",
-      "at": [
-        341,
-        484
-      ],
-      "note": "Severian’s hidden paternal grandmother (raised as amnesiac lover in the Botanic Gardens) and father (waiter at the Inn of Lost Loves, Citadel ch. 37)."
-    },
-    {
-      "name": "Typhon / Pas Mainframe",
-      "at": [
-        603,
-        292
-      ],
-      "major": true,
-      "note": "Two-headed Monarch of Urth digitized into Mainframe as Pas, Patriarch of The Nine; restored from fragments including one inside Patera Jerboa (Exodus ch. 9)."
-    },
-    {
-      "name": "Echidna",
-      "at": [
-        483,
-        328
-      ],
-      "note": "Uploaded matriarch of The Nine who led the Mainframe coup and rides human sibyl Maytera Mint as General Mint (separate from human Maytera Rose, whose living parts graft into chem Maytera Marble in Caldé ch. 2)."
-    },
-    {
-      "name": "Scylla",
-      "at": [
-        603,
-        352
-      ],
-      "note": "Patron goddess of Viron (Cilinia), rides Chenille and Oreb; whether her fragmented upload became Blue’s oceanic Mother remains contested."
-    },
-    {
-      "name": "Kypris",
-      "at": [
-        722,
-        328
-      ],
-      "note": "Goddess of love allied with Pas; rides Chenille and is strongly inferred as an earthly conduit through Hyacinth."
-    },
-    {
-      "name": "Patera Silk",
-      "at": [
-        735,
-        480
-      ],
-      "major": true,
-      "note": "Augur and Caldé of Viron who kills Blood at Caldé’s Palace in Caldé ch. 10; strongly inferred cold-storage embryo clone of Typhon/Pas ordered by male Caldé Tussah; briefly rides blind Pig in Return ch. 18."
-    },
-    {
-      "name": "Silkhorn (Patera Silk’s Body)",
-      "at": [
-        286,
-        709
-      ],
-      "major": true,
-      "note": "Writes with Oreb’s molted quills in Gaon, Blanko, and Dorp while inhabiting Silk’s scarred body; after he and Nettle sail away, Hoof (chs. 17, 19), Patera Remora (ch. 20), Daisy (coda), Hide, and Vadsig bind the Lizard Island edition."
-    },
-    {
-      "name": "Horn’s Soul & Voice",
-      "at": [
-        286,
-        746
-      ],
-      "major": true,
-      "note": "Co-author of the Book of Silk with Nettle (against Scleroderma’s rival memoir); Krait pulls Horn alive from Blue’s pit (only Seawrack’s claim he died there is disputed) before his mortal wound on Green."
-    },
-    {
-      "name": "Krait (Inhumu)",
-      "at": [
-        621,
-        662
-      ],
-      "note": "Krait rescues Horn at the pit on Blue (ch. 9) and dies defending him on Green; Jahlee traces her son’s human traits to the blood she took from infant Sinew (Return ch. 15)."
-    },
-    {
-      "name": "Jahlee (Inhuma)",
-      "at": [
-        621,
-        729
-      ],
-      "note": "Arriving on Lizard Island via Mucor’s Rock, Jahlee tells Nettle how feeding on infant Sinew shaped Krait (Return ch. 15) before dying after attacking Nettle."
-    },
-    {
-      "name": "Babbie (Hus)",
-      "at": [
-        621,
-        797
-      ],
-      "note": "Loyal tusked hus of Blue bound empathetically to Silkhorn across Neighbor astral dream-walks."
-    }
-  ],
-  "spec": {
-    "title": "The Solar Cycle · Epistemic & Consciousness Map",
-    "fieldTitle": "CONSCIOUSNESS CONTAINMENT & MINDS WITHIN MINDS",
-    "fieldSubtitle": "Who lives inside whom & who holds the pen across Urth, The Whorl & Blue/Green",
-    "ledgerTitle": "WOLFEAN CONFIDENCE REGISTER",
-    "footerLeft": "Sources: Gene Wolfe, New Sun (1980–83), Urth (1987), Long Sun (1993–96), Short Sun (1999–2001); Andre-Driussi, Lexicon Urthus & Gate of Horn.",
-    "footerRight": "MYTHOGRAPH · SOLAR CYCLE · PLATE I",
-    "zones": [
-      {
-        "id": "z-urth",
-        "label": "I · URTH",
-        "sublabel": "Alzabo Gestalt · Coffer to G. W.",
-        "x": 0.106,
-        "y": 0.01,
-        "w": 0.39,
-        "h": 0.526,
-        "tint": "#9c2f24"
-      },
-      {
-        "id": "z-whorl",
-        "label": "II · THE WHORL",
-        "sublabel": "Mainframe Pantheon · Book of Silk",
-        "x": 0.508,
-        "y": 0.01,
-        "w": 0.484,
-        "h": 0.526,
-        "tint": "#8e5f14"
-      },
-      {
-        "id": "z-bg",
-        "label": "III · BLUE & GREEN",
-        "sublabel": "Silkhorn & Inhumi",
-        "x": 0.106,
-        "y": 0.562,
-        "w": 0.886,
-        "h": 0.428,
-        "tint": "#1e6357"
-      }
-    ],
-    "containers": [
-      {
-        "id": "severian-hull",
-        "label": "SEVERIAN",
-        "sublabel": "Outer Biological Hull · Selective Recall",
-        "shape": "ellipse",
-        "cx": 0.336,
-        "cy": 0.244,
-        "rx": 0.15,
-        "ry": 0.162,
-        "depth": 0,
-        "tint": "#9c2f24",
-        "strokeStyle": "double",
-        "labelPos": "top",
-        "badge": "URTH",
-        "ref": 1,
-        "locator": "Shadow ch. 1 – Urth ch. 51",
-        "refs": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          12
-        ],
-        "note": "Torturer apprentice, Autarch, and Bringer of the New Sun. Drafts Vols. 1–4 in House Absolute (one copy for Ultan’s Library, a second copied on Tzadkiel’s ship into a lead coffer cast backward to translator G. W.) and Vol. 5 on Ushas.",
-        "relatedIds": [
-          "claim-1",
-          "claim-5",
-          "claim-8"
-        ]
-      },
-      {
-        "id": "thecla-hull",
-        "label": "THECLA",
-        "sublabel": "Exultant Chatelaine",
-        "shape": "ellipse",
-        "cx": 0.268,
-        "cy": 0.28,
-        "rx": 0.064,
-        "ry": 0.086,
-        "depth": 1,
-        "tint": "#b83b2c",
-        "strokeStyle": "solid",
-        "labelPos": "top",
-        "badge": "ALZABO",
-        "locator": "Shadow chs. 6–13; Claw ch. 11",
-        "refs": [
-          0,
-          1
-        ],
-        "note": "Consumed via the alzabo analeptic meal at Vodalus’s forest camp (Claw ch. 11); persists as an emotionally dominant interior consciousness inside Severian.",
-        "relatedIds": [
-          "claim-1",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "old-autarch-hull",
-        "label": "OLD AUTARCH",
-        "sublabel": "Ymar & ~1,000 Prior",
-        "shape": "ellipse",
-        "cx": 0.402,
-        "cy": 0.28,
-        "rx": 0.066,
-        "ry": 0.088,
-        "depth": 1,
-        "tint": "#7c2a1e",
-        "strokeStyle": "solid",
-        "halos": 1,
-        "labelPos": "top",
-        "badge": "ALZABO HIVE",
-        "locator": "Citadel chs. 24–30",
-        "refs": [
-          3,
-          12
-        ],
-        "note": "Consumed beside the dying flier in the northern war (Citadel chs. 24–30); transfers the concentric alzabo hive of ~1,000 preceding Autarchs founded by Ymar after Typhon’s fall.",
-        "relatedIds": [
-          "claim-1",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "mainframe-hull",
-        "label": "TYPHON / MAINFRAME",
-        "sublabel": "Uploaded Pantheon · The Nine",
-        "shape": "octagon",
-        "cx": 0.75,
-        "cy": 0.222,
-        "rx": 0.214,
-        "ry": 0.165,
-        "depth": 0,
-        "tint": "#8e5f14",
-        "strokeStyle": "double",
-        "labelPos": "top",
-        "badge": "THE WHORL",
-        "ref": 3,
-        "locator": "Sword chs. 25–26; Lake ch. 9; Exodus chs. 8–12",
-        "refs": [
-          2,
-          6,
-          8,
-          13
-        ],
-        "note": "Two-headed Monarch Typhon of Urth digitized himself and his imperial family into the Whorl’s Mainframe computer, ruling colonists via sacred screens and psychic riding; chronicled on Blue by Horn and Nettle in the Book of Silk.",
-        "relatedIds": [
-          "claim-3",
-          "claim-4",
-          "claim-6",
-          "claim-7"
-        ]
-      },
-      {
-        "id": "pas-core",
-        "label": "PAS",
-        "sublabel": "Mainframe Core",
-        "shape": "octagon",
-        "cx": 0.75,
-        "cy": 0.218,
-        "rx": 0.074,
-        "ry": 0.048,
-        "depth": 1,
-        "tint": "#b57d18",
-        "strokeStyle": "solid",
-        "labelPos": "inner",
-        "badge": "CORE",
-        "locator": "Exodus chs. 8–12",
-        "refs": [
-          8,
-          13
-        ],
-        "note": "Patriarch of The Nine and Typhon’s digital upload; deleted in Echidna’s coup until restored from fragments (including one inside Patera Jerboa, Exodus ch. 9) to complete the Exodus.",
-        "relatedIds": [
-          "claim-3",
-          "claim-4",
-          "ent-silk-whorl"
-        ]
-      },
-      {
-        "id": "silk-body-hull",
-        "label": "PATERA SILK’S BODY",
-        "sublabel": "Caldé of Viron · Mask: “Rajan of Gaon”",
-        "shape": "capsule",
-        "cx": 0.376,
-        "cy": 0.79,
-        "rx": 0.256,
-        "ry": 0.168,
-        "depth": 0,
-        "tint": "#1e6357",
-        "strokeStyle": "double",
-        "labelPos": "top",
-        "badge": "COMPOSITE HULL",
-        "ref": 2,
-        "locator": "On Blue’s Waters ch. 1 – Return ch. 20",
-        "refs": [
-          9,
-          10,
-          11,
-          13
-        ],
-        "note": "Silk’s tall, scarred physical body mourning Hyacinth, writing with Oreb’s molted quills in Gaon, Blanko, and Dorp until recognized as Silk by Patera Remora (Return ch. 20); divine Silk also rides blind Pig (Return ch. 18).",
-        "relatedIds": [
-          "claim-2",
-          "claim-9",
-          "ent-silk-whorl"
-        ]
-      },
-      {
-        "id": "neighbor-membrane",
-        "label": "NEIGHBOR DREAM-ESSENCE",
-        "sublabel": "Vanished People Astral Membrane",
-        "shape": "capsule",
-        "cx": 0.376,
-        "cy": 0.812,
-        "rx": 0.214,
-        "ry": 0.114,
-        "depth": 1,
-        "tint": "#1f5a7a",
-        "strokeStyle": "dashed",
-        "labelPos": "top",
-        "badge": "ASTRAL",
-        "locator": "In Green’s Jungles chs. 21–22; Return chs. 17, 19",
-        "refs": [
-          10,
-          11
-        ],
-        "note": "A Neighbor offers to carry mortally wounded Horn from Green to Silk on the Whorl; Silkhorn and Hoof also travel in sleep without a lander to Green and Severian’s Red Sun Whorl (Green chs. 21–22; Return chs. 17, 19).",
-        "relatedIds": [
-          "claim-2",
-          "claim-9",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "horn-soul-core",
-        "label": "HORN’S SOUL & VOICE",
-        "sublabel": "Horn’s voice or Silk’s?",
-        "shape": "capsule",
-        "cx": 0.376,
-        "cy": 0.848,
-        "rx": 0.152,
-        "ry": 0.056,
-        "depth": 2,
-        "tint": "#2b6144",
-        "strokeStyle": "dotted",
-        "labelPos": "inner",
-        "badge": "CORE VOICE",
-        "ref": 9,
-        "locator": "On Blue’s Waters ch. 9; Return ch. 1",
-        "refs": [
-          9,
-          11,
-          13
-        ],
-        "note": "Horn’s fall into Blue’s pit (Blue ch. 9) precedes his fatal wound on Green (Return ch. 1); only Seawrack’s belief he died in the pit is contested. Critics divide between Neighbor-mediated fusion and Silk’s dissociative grief.",
-        "relatedIds": [
-          "claim-2",
-          "claim-9",
-          "ent-krait"
-        ]
-      },
-      {
-        "id": "inhumi-pods-hull",
-        "label": "IMPRINTED VESSELS",
-        "sublabel": "Non-Union · Blood & Bond",
-        "shape": "capsule",
-        "cx": 0.85,
-        "cy": 0.808,
-        "rx": 0.126,
-        "ry": 0.152,
-        "depth": 0,
-        "tint": "#6a3a7a",
-        "strokeStyle": "dashed",
-        "labelPos": "top",
-        "badge": "INHUMI & HUS",
-        "locator": "On Blue’s Waters chs. 9, 13; Return ch. 15",
-        "refs": [
-          9,
-          10,
-          11
-        ],
-        "note": "Separate creatures shaped by blood-feeding mimicry (inhumi) or empathic bonding (hus)—never merged into Silkhorn’s body.",
-        "relatedIds": [
-          "claim-3",
-          "ent-krait",
-          "ent-jahlee",
-          "ent-babbie"
-        ]
-      }
-    ],
-    "entities": [
-      {
-        "id": "ent-thecla",
-        "label": "Thecla Voice",
-        "sublabel": "Vodalus’s camp · Claw",
-        "kind": "memory",
-        "x": 0.268,
-        "y": 0.308,
-        "tier": "I",
-        "size": "sm",
-        "locator": "Claw ch. 11",
-        "refs": [
-          1
-        ],
-        "note": "Thecla’s aristocratic voice and memories—absorbed at Vodalus’s forest camp (Claw ch. 11)—resurface involuntarily whenever Severian faces grief or nobility.",
-        "relatedIds": [
-          "claim-1",
-          "thecla-hull"
-        ]
-      },
-      {
-        "id": "ent-ymar",
-        "label": "Autarch Hive",
-        "sublabel": "Founded post-Typhon",
-        "kind": "composite",
-        "x": 0.402,
-        "y": 0.31,
-        "tier": "I",
-        "size": "sm",
-        "locator": "Citadel chs. 30, 37",
-        "refs": [
-          3
-        ],
-        "note": "Collective consciousness of ~1,000 prior Autarchs preserved across centuries by imperial alzabo succession.",
-        "relatedIds": [
-          "claim-1",
-          "old-autarch-hull"
-        ]
-      },
-      {
-        "id": "ent-gyoll",
-        "label": "First Severian?",
-        "sublabel": "Gyoll seam · prior loop",
-        "kind": "memory",
-        "x": 0.146,
-        "y": 0.098,
-        "tier": "III",
-        "ref": 8,
-        "size": "sm",
-        "labelAlign": "below",
-        "labelWidth": 72,
-        "locator": "Shadow ch. 1; Citadel ch. 37; Urth ch. 42",
-        "refs": [
-          0,
-          3,
-          4,
-          12
-        ],
-        "note": "Memory fracture: did young Severian survive the River Gyoll via undine rescue, and how does the prior-loop “First Severian” relate to our Severian’s altered Stone Town loop?",
-        "relatedIds": [
-          "claim-8",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-twin",
-        "label": "Twin sister?",
-        "sublabel": "Merryn / Severa?",
-        "kind": "persona",
-        "x": 0.146,
-        "y": 0.354,
-        "tier": "III",
-        "ref": 8,
-        "size": "sm",
-        "labelAlign": "below",
-        "labelWidth": 68,
-        "locator": "Claw ch. 25; Citadel ch. 34",
-        "refs": [
-          1,
-          3,
-          12
-        ],
-        "note": "Guild custom hands female twins to the Witches; Severian never names a sister, leaving Merryn and Jolenta debated.",
-        "relatedIds": [
-          "claim-8",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-apu-punchau",
-        "label": "Apu-Punchau",
-        "sublabel": "Past eidolon · Stone Town",
-        "kind": "persona",
-        "x": 0.218,
-        "y": 0.472,
-        "tier": "I",
-        "size": "md",
-        "labelWidth": 94,
-        "locator": "Claw ch. 29; Urth chs. 49–50",
-        "refs": [
-          1,
-          4
-        ],
-        "note": "Temporal incarnation of Severian (“Head of Day”) stranded in Urth’s deep past and summoned at the Stone Town (Urth chs. 49–50).",
-        "relatedIds": [
-          "claim-1",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-new-sun",
-        "label": "The New Sun",
-        "sublabel": "Post-Yesod · Ushas",
-        "kind": "composite",
-        "x": 0.336,
-        "y": 0.472,
-        "tier": "I",
-        "size": "md",
-        "labelWidth": 94,
-        "locator": "Urth chs. 46–51",
-        "refs": [
-          4
-        ],
-        "note": "Resurrected post-Yesod Severian passing Tzadkiel’s test to flood Urth and bring the New Sun to Ushas (Urth chs. 46–51).",
-        "relatedIds": [
-          "claim-1",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-dorcas",
-        "label": "Dorcas & Ouen",
-        "sublabel": "Hidden kin · grandmother",
-        "kind": "person",
-        "x": 0.446,
-        "y": 0.472,
-        "tier": "II",
-        "ref": 5,
-        "size": "md",
-        "labelWidth": 94,
-        "locator": "Shadow chs. 23–26; Citadel ch. 37",
-        "refs": [
-          0,
-          3,
-          12
-        ],
-        "note": "Waiter Ouen is Severian’s father; Dorcas (“Cas”) is his paternal grandmother unwittingly resurrected and taken as lover (Citadel ch. 37).",
-        "relatedIds": [
-          "claim-5",
-          "severian-hull"
-        ]
-      },
-      {
-        "id": "ent-echidna",
-        "label": "Echidna",
-        "sublabel": "Matriarch · Coup",
-        "kind": "god",
-        "x": 0.594,
-        "y": 0.272,
-        "tier": "I",
-        "size": "sm",
-        "labelAlign": "above",
-        "labelWidth": 96,
-        "locator": "Caldé chs. 4–10; Exodus ch. 10",
-        "refs": [
-          7,
-          8,
-          13
-        ],
-        "note": "Pas’s uploaded wife; led the Mainframe coup and psychically rides human bio sibyl Maytera Mint as General Mint (separate from Maytera Rose and chem Maytera Marble).",
-        "relatedIds": [
-          "claim-3",
-          "ent-maytera"
-        ]
-      },
-      {
-        "id": "ent-scylla",
-        "label": "Scylla",
-        "sublabel": "Viron · Mother? (contested)",
-        "kind": "god",
-        "x": 0.744,
-        "y": 0.32,
-        "tier": "III",
-        "ref": 7,
-        "size": "sm",
-        "labelAlign": "left",
-        "labelWidth": 112,
-        "locator": "Lake ch. 12; Return ch. 19",
-        "refs": [
-          6,
-          11,
-          13
-        ],
-        "note": "Eldest daughter of Pas & Echidna (Cilinia); rides Chenille and Oreb. Whether her fragmented upload became Blue’s oceanic Mother remains contested and unsettled in the text.",
-        "relatedIds": [
-          "claim-3",
-          "claim-7",
-          "ent-chenille"
-        ]
-      },
-      {
-        "id": "ent-kypris",
-        "label": "Kypris",
-        "sublabel": "Love · Pas ally",
-        "kind": "god",
-        "x": 0.904,
-        "y": 0.272,
-        "tier": "I",
-        "size": "sm",
-        "labelAlign": "above",
-        "labelWidth": 96,
-        "locator": "Nightside ch. 11; Exodus ch. 12",
-        "refs": [
-          5,
-          8,
-          13
-        ],
-        "note": "Goddess of love allied with Pas’s Exodus plan; rides Chenille and is strongly inferred to channel through Hyacinth.",
-        "relatedIds": [
-          "claim-3",
-          "claim-6",
-          "ent-chenille",
-          "ent-hyacinth"
-        ]
-      },
-      {
-        "id": "ent-maytera",
-        "label": "Maytera Mint",
-        "sublabel": "Human sibyl · General",
-        "kind": "person",
-        "x": 0.562,
-        "y": 0.474,
-        "tier": "I",
-        "size": "sm",
-        "labelWidth": 90,
-        "locator": "Nightside ch. 3; Caldé chs. 4–10",
-        "refs": [
-          5,
-          7
-        ],
-        "note": "Human bio sibyl ridden by Echidna as General Mint—strictly distinct from human Maytera Rose (whose living parts graft into chem Maytera Marble in Caldé ch. 2).",
-        "relatedIds": [
-          "claim-3",
-          "ent-echidna"
-        ]
-      },
-      {
-        "id": "ent-chenille",
-        "label": "Chenille",
-        "sublabel": "Dual ridden vessel",
-        "kind": "person",
-        "x": 0.668,
-        "y": 0.474,
-        "tier": "I",
-        "size": "sm",
-        "labelWidth": 88,
-        "locator": "Nightside ch. 11; Exodus ch. 13",
-        "refs": [
-          5,
-          8
-        ],
-        "note": "Caldé Tussah’s natural daughter at Orchid’s House, repeatedly ridden by both Scylla and Kypris (as well as psychic Mucor).",
-        "relatedIds": [
-          "claim-3",
-          "ent-scylla",
-          "ent-kypris"
-        ]
-      },
-      {
-        "id": "ent-hyacinth",
-        "label": "Hyacinth",
-        "sublabel": "Kypris conduit?",
-        "kind": "person",
-        "x": 0.774,
-        "y": 0.474,
-        "tier": "II",
-        "ref": 6,
-        "size": "sm",
-        "labelWidth": 84,
-        "locator": "Nightside ch. 6; Exodus ch. 16",
-        "refs": [
-          5,
-          8,
-          13
-        ],
-        "note": "Silk’s wife; strongly inferred earthly conduit/mirror of Kypris whose refusal to descend binds Silk to the Whorl.",
-        "relatedIds": [
-          "claim-3",
-          "claim-6",
-          "ent-kypris"
-        ]
-      },
-      {
-        "id": "ent-silk-whorl",
-        "label": "Patera Silk",
-        "sublabel": "Embryo clone · rides Pig",
-        "kind": "person",
-        "x": 0.946,
-        "y": 0.484,
-        "tier": "II",
-        "ref": 4,
-        "size": "md",
-        "labelAlign": "left",
-        "labelWidth": 92,
-        "locator": "Caldé ch. 10; Exodus ch. 13; Return ch. 18",
-        "refs": [
-          7,
-          8,
-          11,
-          13
-        ],
-        "note": "Caldé of Viron gestated from a cold-storage embryo ordered by male Caldé Tussah (Exodus ch. 13); strongly inferred genetic clone of Typhon/Pas. Slays Blood at Caldé’s Palace in Caldé ch. 10 and briefly rides blind Pig in Return ch. 18.",
-        "relatedIds": [
-          "claim-4",
-          "claim-2",
-          "silk-body-hull"
-        ]
-      },
-      {
-        "id": "ent-krait",
-        "label": "Krait",
-        "sublabel": "Inhumu · Jahlee’s son",
-        "kind": "composite",
-        "x": 0.764,
-        "y": 0.742,
-        "tier": "I",
-        "size": "sm",
-        "labelAlign": "right",
-        "labelWidth": 112,
-        "locator": "On Blue’s Waters ch. 9; Return ch. 15",
-        "refs": [
-          9,
-          11
-        ],
-        "note": "Horn treats Krait as a son after his rescue at Blue’s pit (Blue ch. 9). Jahlee attributes Krait’s human mind to the blood she took from infant Sinew (Return ch. 15).",
-        "relatedIds": [
-          "claim-3",
-          "horn-soul-core"
-        ]
-      },
-      {
-        "id": "ent-jahlee",
-        "label": "Jahlee",
-        "sublabel": "Inhuma · Krait’s mother",
-        "kind": "composite",
-        "x": 0.764,
-        "y": 0.824,
-        "tier": "I",
-        "size": "sm",
-        "labelAlign": "right",
-        "labelWidth": 112,
-        "locator": "On Blue’s Waters ch. 13; Return ch. 15",
-        "refs": [
-          9,
-          11
-        ],
-        "note": "On Lizard Island (Return ch. 15) Jahlee admits feeding on infant Sinew to shape Krait’s mind. She dies there after attacking Nettle.",
-        "relatedIds": [
-          "claim-3",
-          "silk-body-hull"
-        ]
-      },
-      {
-        "id": "ent-babbie",
-        "label": "Babbie",
-        "sublabel": "Hus · empathic bond",
-        "kind": "memory",
-        "x": 0.764,
-        "y": 0.908,
-        "tier": "I",
-        "size": "sm",
-        "labelAlign": "right",
-        "labelWidth": 112,
-        "locator": "On Blue’s Waters ch. 4; Return ch. 13",
-        "refs": [
-          9,
-          11
-        ],
-        "note": "Loyal tusked hus of Blue who accompanies Silkhorn empathetically during Neighbor astral dream-walks.",
-        "relatedIds": [
-          "claim-2",
-          "neighbor-membrane"
-        ]
-      }
-    ],
-    "transfers": [
-      {
-        "from": "severian-hull",
-        "to": "ent-apu-punchau",
-        "kind": "merge",
-        "strokeStyle": "double",
-        "curve": 0.06,
-        "color": "#9c3324",
-        "label": "Past self",
-        "labelT": 0.62,
-        "labelOffset": [
-          22,
-          10
-        ]
-      },
-      {
-        "from": "severian-hull",
-        "to": "ent-new-sun",
-        "kind": "merge",
-        "strokeStyle": "double",
-        "curve": 0,
-        "color": "#9c3324",
-        "label": "Rebirth",
-        "labelT": 0.5,
-        "labelOffset": [
-          0,
-          4
-        ]
-      },
-      {
-        "from": "severian-hull",
-        "to": "ent-dorcas",
-        "kind": "transfer",
-        "strokeStyle": "dashed",
-        "curve": -0.1,
-        "color": "#9c2f24",
-        "label": "Recursive kin",
-        "labelT": 0.54,
-        "labelOffset": [
-          20,
-          4
-        ]
-      },
-      {
-        "from": "ent-echidna",
-        "to": "ent-maytera",
-        "kind": "riding",
-        "strokeStyle": "dashed",
-        "curve": 0.12,
-        "color": "#6a3a7a",
-        "label": "Riding",
-        "labelT": 0.64,
-        "labelOffset": [
-          -16,
-          0
-        ]
-      },
-      {
-        "from": "ent-scylla",
-        "to": "ent-chenille",
-        "kind": "riding",
-        "strokeStyle": "dashed",
-        "curve": -0.1,
-        "color": "#6a3a7a"
-      },
-      {
-        "from": "ent-kypris",
-        "to": "ent-chenille",
-        "kind": "riding",
-        "strokeStyle": "dashed",
-        "via": [
-          0.806,
-          0.402
-        ],
-        "color": "#6a3a7a",
-        "label": "Riding",
-        "labelT": 0.54,
-        "labelOffset": [
-          -10,
-          -10
-        ]
-      },
-      {
-        "from": "ent-kypris",
-        "to": "ent-hyacinth",
-        "kind": "riding",
-        "strokeStyle": "dotted",
-        "curve": -0.08,
-        "color": "#6a3a7a",
-        "label": "Inferred",
-        "labelT": 0.54,
-        "labelOffset": [
-          22,
-          0
-        ]
-      },
-      {
-        "from": "mainframe-hull",
-        "to": "ent-silk-whorl",
-        "kind": "transfer",
-        "strokeStyle": "dashed",
-        "via": [
-          0.986,
-          0.39
-        ],
-        "color": "#9c6012",
-        "label": "Vault?",
-        "labelT": 0.5,
-        "labelOffset": [
-          -22,
-          -4
-        ]
-      },
-      {
-        "from": "ent-silk-whorl",
-        "to": "silk-body-hull",
-        "kind": "merge",
-        "strokeStyle": "double",
-        "via": [
-          0.78,
-          0.616
-        ],
-        "color": "#1e6357",
-        "label": "Same body",
-        "labelT": 0.68,
-        "labelOffset": [
-          -4,
-          16
-        ]
-      },
-      {
-        "from": "ent-jahlee",
-        "to": "ent-krait",
-        "kind": "imprint",
-        "strokeStyle": "dashed",
-        "curve": -0.12,
-        "color": "#8c2b40",
-        "label": "Sinew’s blood",
-        "labelT": 0.5,
-        "labelOffset": [
-          0,
-          -10
-        ]
-      },
-      {
-        "from": "neighbor-membrane",
-        "to": "severian-hull",
-        "kind": "transfer",
-        "strokeStyle": "dashed",
-        "via": [
-          0,
-          0.62
-        ],
-        "color": "#1f5a7a",
-        "label": "Astral dream-walk",
-        "labelT": 0.54,
-        "labelOffset": [
-          64,
-          -14
-        ]
-      }
-    ],
-    "tiers": [
-      {
-        "id": "I",
-        "numeral": "I",
-        "label": "TEXTUALLY STATED",
-        "sublabel": "Explicitly Proven in Canon",
-        "certainty": "stated",
-        "tint": "#245b43",
-        "items": [
-          {
-            "id": "claim-1",
-            "ref": 1,
-            "realm": "URTH",
-            "title": "Severian’s alzabo gestalt & coffer to G. W.",
-            "locator": "Claw ch. 11; Citadel ch. 30; Urth ch. 1",
-            "refs": [
-              0,
-              1,
-              3,
-              4
-            ],
-            "evidence": "Ingests Thecla at Vodalus’s camp (Claw ch. 11, never House Absolute) & ~1,000 Autarchs (Citadel ch. 30); copies memoir on Tzadkiel’s ship into a lead coffer translated by G. W.",
-            "distortion": "Mask: Brown Book boasts “perfect recall” while editing grief, cruelty & self-doubt.",
-            "relatedIds": [
-              "severian-hull",
-              "thecla-hull",
-              "old-autarch-hull",
-              "ent-apu-punchau",
-              "ent-new-sun"
-            ]
-          },
-          {
-            "id": "claim-2",
-            "ref": 2,
-            "realm": "BLUE & GREEN",
-            "title": "Silkhorn’s quills & Lizard Island scribe chain",
-            "locator": "Exodus Afterward; Return chs. 17–20 & Afterword",
-            "refs": [
-              8,
-              9,
-              10,
-              11
-            ],
-            "evidence": "Horn & Nettle draft the Book of Silk; Silk’s body writes with Oreb’s quills before Hoof (chs. 17, 19), Remora (ch. 20), Daisy (coda), Hide & Vadsig bind the edition after Nettle sails with Silk.",
-            "distortion": "Mask: layered manuscripts hide Silk’s voice until Short Sun’s “I” cracks.",
-            "relatedIds": [
-              "silk-body-hull",
-              "neighbor-membrane",
-              "horn-soul-core",
-              "ent-silk-whorl"
-            ]
-          },
-          {
-            "id": "claim-3",
-            "ref": 3,
-            "realm": "WHORL · BLUE",
-            "title": "Mainframe riding, Rose→Marble graft & imprinting",
-            "locator": "Caldé chs. 2, 10; Return chs. 15, 18",
-            "refs": [
-              5,
-              6,
-              7,
-              11,
-              13
-            ],
-            "evidence": "Echidna rides human Maytera Mint; Rose’s organs pass to chem Marble (Caldé ch. 2); Blood dies in Caldé ch. 10; Silk rides Pig (Return ch. 18); Sinew→Jahlee→Krait (Return ch. 15).",
-            "distortion": "Mask: mortals worship uploaded tyrants as gods and mistake mimics for kin.",
-            "relatedIds": [
-              "mainframe-hull",
-              "ent-echidna",
-              "ent-maytera",
-              "ent-scylla",
-              "ent-kypris",
-              "inhumi-pods-hull",
-              "ent-krait",
-              "ent-jahlee"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "II",
-        "numeral": "II",
-        "label": "STRONGLY IMPLIED",
-        "sublabel": "Consensus Subtextual Deduction",
-        "certainty": "implied",
-        "tint": "#9c6012",
-        "items": [
-          {
-            "id": "claim-4",
-            "ref": 4,
-            "realm": "THE WHORL",
-            "title": "Patera Silk = Typhon / Pas embryo clone",
-            "locator": "Sword ch. 25; Exodus ch. 13",
-            "refs": [
-              2,
-              8,
-              13
-            ],
-            "evidence": "Male Caldé Tussah (Chenille’s father) ordered Pas’s cold-storage embryo (Exodus ch. 13); Silk shares Typhon’s stature, wins Pas’s favor & matches Auk’s vision.",
-            "distortion": "Subtext: presented as a humble Sun Street orphan born to a gardener’s wife.",
-            "relatedIds": [
-              "ent-silk-whorl",
-              "mainframe-hull",
-              "pas-core"
-            ]
-          },
-          {
-            "id": "claim-5",
-            "ref": 5,
-            "realm": "URTH",
-            "title": "Severian’s Hidden Family (Ouen & Dorcas)",
-            "locator": "Shadow chs. 23–26; Citadel ch. 37",
-            "refs": [
-              0,
-              3,
-              12
-            ],
-            "evidence": "Waiter Ouen resembles Severian and recognizes Dorcas; boatman’s lost “Cas” confirms Dorcas is paternal grandmother (Citadel ch. 37).",
-            "distortion": "Subtext: Severian unknowingly resurrects and takes his own grandmother as lover.",
-            "relatedIds": [
-              "ent-dorcas",
-              "severian-hull"
-            ]
-          },
-          {
-            "id": "claim-6",
-            "ref": 6,
-            "realm": "THE WHORL",
-            "title": "Hyacinth as Kypris’s earthly conduit",
-            "locator": "Nightside ch. 11; Exodus chs. 12, 16",
-            "refs": [
-              5,
-              8,
-              13
-            ],
-            "evidence": "Silk’s love for Hyacinth mirrors Kypris’s sudden favor and riding of Chenille, binding Silk to the darkening Whorl.",
-            "distortion": "Subtext: Book of Silk reports Lamp Street from outside, never confirming divine channeling.",
-            "relatedIds": [
-              "ent-hyacinth",
-              "ent-kypris",
-              "mainframe-hull"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "III",
-        "numeral": "III",
-        "label": "UNRELIABLE / CONTESTED",
-        "sublabel": "Disputed Readings & Narrator Blind-Spots",
-        "certainty": "unreliable",
-        "tint": "#8c2b40",
-        "items": [
-          {
-            "id": "claim-7",
-            "ref": 7,
-            "realm": "WHORL · BLUE",
-            "title": "DISPUTED · Blue’s Mother = Fragmented Scylla?",
-            "locator": "On Blue’s Waters ch. 6; Return ch. 19",
-            "refs": [
-              6,
-              9,
-              11,
-              13
-            ],
-            "evidence": "Never settled in the text: proponents link Mainframe Scylla to Blue’s sea-being via Seawrack; skeptics cite the Mother’s pelagic antiquity & Cilinia’s Urth grave (Return ch. 19).",
-            "distortion": "Contested reading: no physical link between Mainframe and Blue’s sea is stated.",
-            "relatedIds": [
-              "ent-scylla",
-              "mainframe-hull"
-            ]
-          },
-          {
-            "id": "claim-8",
-            "ref": 8,
-            "realm": "URTH",
-            "title": "First Severian, Gyoll Drowning & Unnamed Twin",
-            "locator": "Shadow ch. 1; Citadel ch. 37; Urth ch. 42",
-            "refs": [
-              0,
-              3,
-              4,
-              12
-            ],
-            "evidence": "Prior-loop “First Severian” and eidolon mechanics contest whether Juturna saved him; Guild custom also hints at an unnamed twin (Merryn/Severa).",
-            "distortion": "Blind-spot: four volumes of memoir never acknowledge a sister or unbroken first loop.",
-            "relatedIds": [
-              "ent-gyoll",
-              "ent-twin",
-              "severian-hull"
-            ]
-          },
-          {
-            "id": "claim-9",
-            "ref": 9,
-            "realm": "BLUE & GREEN",
-            "title": "DISPUTED · Silkhorn Fusion & Island Pit Death?",
-            "locator": "On Blue’s Waters ch. 9; Return chs. 1, 20",
-            "refs": [
-              9,
-              10,
-              11,
-              13
-            ],
-            "evidence": "Blue’s pit rescue is attested (Blue ch. 9; only Seawrack’s claim Horn died there is contested); whether Neighbors merged Horn into Silk or grieving Silk dissociated stays open.",
-            "distortion": "Blind-spot: layered Blanko Scroll & Lizard Island editing leave both metaphysical seams unresolved.",
-            "relatedIds": [
-              "horn-soul-core",
-              "neighbor-membrane",
-              "silk-body-hull"
-            ]
-          }
-        ]
-      }
-    ],
-    "key": {
-      "boundaryTitle": "BOUNDARIES",
-      "boundaries": [
-        {
-          "style": "solid",
-          "label": "Stated / Settled",
-          "color": "#245b43"
-        },
-        {
-          "style": "dashed",
-          "label": "Implied / Permeable",
-          "color": "#9c6012"
-        },
-        {
-          "style": "dotted",
-          "label": "Unreliable / Contested",
-          "color": "#8c2b40"
-        }
-      ],
-      "vectorLabel": "Riding · Bridge · Astral",
-      "seals": [
-        {
-          "kind": "person",
-          "label": "Person",
-          "color": "#1f5a7a"
-        },
-        {
-          "kind": "composite",
-          "label": "Composite",
-          "color": "#1e6357"
-        },
-        {
-          "kind": "memory",
-          "label": "Memory",
-          "color": "#9c2f24"
-        },
-        {
-          "kind": "god",
-          "label": "Mainframe God",
-          "color": "#8e5f14"
-        },
-        {
-          "kind": "persona",
-          "label": "Persona",
-          "color": "#6a3a7a"
-        }
+      "id": "first-severian-loop",
+      "label": "Stone Town loop",
+      "default": false,
+      "locator": "NS1 Ch. 2; NS2 Ch. 31; NS4 Ch. 38; NS5 Ch. 39, Ch. 50",
+      "note": "Traces the Claw-less first timeline that won the throne and opened time against the edited New Sun cycle and bootstrap thorn.",
+      "refs": [
+        96,
+        97,
+        0,
+        83,
+        57
       ]
     }
-  },
+  ],
   "dynamic": {
-    "defaultMode": "all",
-    "modes": [
-      {
-        "id": "all",
-        "label": "All Layers"
-      },
-      {
-        "id": "narrator-mask",
-        "label": "Narrator Mask"
-      },
-      {
-        "id": "tier-1",
-        "label": "Stated (I)"
-      },
-      {
-        "id": "gaps-2-3",
-        "label": "Gaps (II–III)"
-      }
-    ],
-    "scrubber": {
-      "kind": "stage",
-      "label": "Epistemic Accretion",
-      "min": 0,
-      "max": 8,
-      "step": 1,
-      "playable": true,
-      "nullable": true,
-      "nullLabel": "All 9 Claims",
-      "stops": [
-        {
-          "value": 0,
-          "id": "claim-1",
-          "label": "#1 · Severian’s Alzabo Gestalt & Coffer",
-          "detail": "Tier I · Urth · Thecla (Vodalus’s camp) & ~1,000 Autarchs; lead coffer to G. W."
-        },
-        {
-          "value": 1,
-          "id": "claim-2",
-          "label": "#2 · Silkhorn & Lizard Island Scribe Chain",
-          "detail": "Tier I · Blue & Green · Oreb’s quills; Hoof, Remora, Daisy, Hide & Vadsig bind edition"
-        },
-        {
-          "value": 2,
-          "id": "claim-3",
-          "label": "#3 · Mainframe Riding, Rose→Marble & Pig",
-          "detail": "Tier I · Whorl & Blue · Echidna/Mint, Rose→Marble, Blood dies Caldé ch. 10, Sinew→Jahlee→Krait"
-        },
-        {
-          "value": 3,
-          "id": "claim-4",
-          "label": "#4 · Patera Silk = Typhon Clone",
-          "detail": "Tier II · Whorl · Male Caldé Tussah’s cold-storage embryo lineage"
-        },
-        {
-          "value": 4,
-          "id": "claim-5",
-          "label": "#5 · Severian’s Hidden Family",
-          "detail": "Tier II · Urth · Waiter Ouen and resurrected grandmother Dorcas"
-        },
-        {
-          "value": 5,
-          "id": "claim-6",
-          "label": "#6 · Hyacinth as Kypris Conduit",
-          "detail": "Tier II · Whorl · Inferred earthly mirror of Kypris binding Silk to the Whorl"
-        },
-        {
-          "value": 6,
-          "id": "claim-7",
-          "label": "#7 · DISPUTED: Blue’s Mother = Scylla?",
-          "detail": "Tier III · Whorl & Blue · Unsettled critical hypothesis linking Mainframe Scylla to Blue’s sea"
-        },
-        {
-          "value": 7,
-          "id": "claim-8",
-          "label": "#8 · First Severian & Gyoll Seam",
-          "detail": "Tier III · Urth · Prior-loop Autarch, Gyoll drowning seam & unnamed twin sister"
-        },
-        {
-          "value": 8,
-          "id": "claim-9",
-          "label": "#9 · DISPUTED: Silkhorn & Pit Death?",
-          "detail": "Tier III · Blue & Green · Seawrack’s disputed pit-death claim & Neighbor merge vs. trauma"
-        }
-      ]
-    },
     "lenses": [
       {
-        "id": "z-urth",
-        "label": "I · Urth (New Sun)",
-        "group": "Solar Realms"
+        "id": "lens-scribe-chains",
+        "label": "Scribe chains",
+        "note": "Follows every manuscript from vermilion clerestory pages and Lizard Island paper to G.W.’s notes and Remora’s seal."
       },
       {
-        "id": "z-whorl",
-        "label": "II · The Whorl (Long Sun)",
-        "group": "Solar Realms"
+        "id": "lens-mind-transfers",
+        "label": "Mind transfers",
+        "note": "Tracks alzabo draughts, Mainframe scans, salvaged chem parts, Neighbor spirit-crossings, and inhumi blood-imprints."
       },
       {
-        "id": "z-bg",
-        "label": "III · Blue & Green (Short Sun)",
-        "group": "Solar Realms"
+        "id": "lens-memory-traps",
+        "label": "Memory traps",
+        "note": "Isolates direct narrator slips, unspoken kin ties, suppressed oaths, and moments when bystanders see past the disguise."
+      },
+      {
+        "id": "lens-relic-mechanics",
+        "label": "Relic mechanics",
+        "note": "Unwraps hidden starship engines, mirror-sails, avionics money cards, and bootstrap thorns beneath liturgical custom."
       }
     ],
-    "narratorMask": {
-      "concealedContainers": [
-        "horn-soul-core",
-        "neighbor-membrane",
-        "inhumi-pods-hull"
-      ],
-      "concealedEntities": [
-        "ent-gyoll",
-        "ent-twin",
-        "ent-dorcas",
-        "ent-silk-whorl"
-      ],
-      "concealedTransfers": [
-        "riding",
-        "imprint"
-      ],
-      "surfaceLabel": "Severian & Silkhorn’s Surface Self-Account",
-      "maskNote": "Elevates Severian’s boast of eidetic recall and Silkhorn’s insistence “I am Horn” while veiling buried parentage, Gyoll seams, and Neighbor containment."
-    },
-    "clickAction": "isolate",
     "presets": [
       {
         "id": "narrator-mask-veil",
-        "label": "Narrator Mask (Surface Self-Account)",
-        "note": "Veils buried hulls and unreliable seams while promoting Severian’s and Silkhorn’s self-justifying claims above settled evidence.",
-        "mode": "narrator-mask"
+        "label": "Narrator mask veil",
+        "lens": "lens-memory-traps",
+        "hypothesis": "narrator-veil",
+        "focusId": "ms-house-absolute",
+        "note": "Exposes slips, quiet omissions, and masked identities across Severian’s memoir, Horn’s defense, and SilkHorn’s journals."
       },
       {
-        "id": "tier-1-stated-canon",
-        "label": "Tier I · Textually Stated Canon",
-        "note": "Strips inferred and contested layers to expand the three stated pillars: Alzabo gestalt (Vodalus’s camp), Silkhorn & Lizard Island scribe chain, and Mainframe riding with Rose→Marble graft.",
-        "mode": "tier-1"
+        "id": "three-scribes-chain",
+        "label": "Three nested chronicles",
+        "lens": "lens-scribe-chains",
+        "hypothesis": "narrator-veil",
+        "focusId": "ms-house-absolute",
+        "note": "Traces every volume’s physical paper, cast-away coffer, co-author handoff, and editorial veil across all twelve books."
       },
       {
-        "id": "wolfe-open-seams",
-        "label": "Tiers II–III · implied & contested seams",
-        "note": "Exposes Wolfe’s critical puzzles: Silk as Typhon clone, Dorcas as grandmother, disputed Blue’s Mother = Scylla, First Severian & Gyoll drowning, and Silkhorn’s pit/fusion seams.",
-        "mode": "gaps-2-3"
+        "id": "five-mind-transfers",
+        "label": "Five mind transfers",
+        "lens": "lens-mind-transfers",
+        "hypothesis": "silkhorn-convergence",
+        "focusId": "cm-alzabo-thecla",
+        "note": "Compares alzabo ingestion, digitized tyrants, chem transplants, Neighbor spirit transfer, and inhumi blood-imprinting side by side."
       },
       {
-        "id": "silkhorn-nested-hull",
-        "label": "Claim #9 · Silkhorn Triple-Nested Hull",
-        "note": "Focuses Blue & Green’s concentric puzzle—Silk’s body, Neighbor dream-essence, and Horn’s voice—leaving pit death and transplant vs. trauma unresolved.",
-        "lens": "z-bg",
-        "focusId": "claim-9"
+        "id": "silkhorn-identity-test",
+        "label": "The SilkHorn riddle",
+        "lens": "lens-memory-traps",
+        "hypothesis": "silkhorn-convergence",
+        "focusId": "ms-book-of-silk",
+        "note": "Weighs Horn’s death in Green’s lander against Silk’s tall frame, Oreb’s recognition, and the wild-hyacinth verse."
       },
       {
-        "id": "whorl-mainframe-pantheon",
-        "label": "The Whorl · Mainframe pantheon & clone",
-        "note": "Isolates Typhon’s digitized Pas core, Echidna/Scylla/Kypris riding vessels, and the cold-storage embryo lineage of Patera Silk.",
-        "lens": "z-whorl",
-        "focusId": "claim-4"
+        "id": "new-sun-time-loop",
+        "label": "Stone town & bootstrap claw",
+        "lens": "lens-relic-mechanics",
+        "hypothesis": "first-severian-loop",
+        "focusId": "cm-three-severians",
+        "note": "Connects First Severian, three physical bodies, the blood-thorn gifted to Typhon’s Chiliarch, and Urth’s bridge to the Whorl."
       }
     ]
-  }
+  },
+  "spec": [
+    {
+      "mark": "rule",
+      "points": [
+        [
+          204,
+          52
+        ],
+        [
+          496,
+          52
+        ]
+      ],
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 1.05
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          904,
+          52
+        ],
+        [
+          1188,
+          52
+        ]
+      ],
+      "tint": "rose",
+      "line": "solid",
+      "weight": 1.05
+    },
+    {
+      "mark": "shape",
+      "path": "M204 48.4 L207.6 52 L204 55.6 L200.4 52 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M496 48.4 L499.6 52 L496 55.6 L492.4 52 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M904 48.4 L907.6 52 L904 55.6 L900.4 52 Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M1188 48.4 L1191.6 52 L1188 55.6 L1184.4 52 Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          78,
+          193
+        ],
+        [
+          1340,
+          193
+        ]
+      ],
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.05
+    },
+    {
+      "mark": "shape",
+      "path": "M78 189.4 L81.6 193 L78 196.6 L74.4 193 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M578 189.4 L581.6 193 L578 196.6 L574.4 193 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M1094 189.4 L1097.6 193 L1094 196.6 L1090.4 193 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M1340 189.4 L1343.6 193 L1340 196.6 L1336.4 193 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          78,
+          481
+        ],
+        [
+          690,
+          481
+        ]
+      ],
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.05
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          728,
+          481
+        ],
+        [
+          944,
+          481
+        ]
+      ],
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.05
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          982,
+          481
+        ],
+        [
+          1340,
+          481
+        ]
+      ],
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.05
+    },
+    {
+      "mark": "shape",
+      "path": "M78 477.4 L81.6 481 L78 484.6 L74.4 481 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M690 477.4 L693.6 481 L690 484.6 L686.4 481 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M728 477.4 L731.6 481 L728 484.6 L724.4 481 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M944 477.4 L947.6 481 L944 484.6 L940.4 481 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M982 477.4 L985.6 481 L982 484.6 L978.4 481 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M1340 477.4 L1343.6 481 L1340 484.6 L1336.4 481 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          78,
+          759
+        ],
+        [
+          426,
+          759
+        ]
+      ],
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M78 755.4 L81.6 759 L78 762.6 L74.4 759 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M426 755.4 L429.6 759 L426 762.6 L422.4 759 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M108 52C142.2 52 170 69 170 90C170 111 142.2 128 108 128C73.8 128 46 111 46 90C46 69 73.8 52 108 52Z",
+      "tint": "violet",
+      "line": "dotted",
+      "weight": 0.9,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M62.6 79.1 L66.4 74.6 L71.6 70.6 L77.8 67.1 L85 64.4 L92.9 62.4 L101.2 61.3 L109.7 61 L118.2 61.6 L126.4 63.1 L134 65.4 L140.8 68.4 L146.6 72.1 L151.3 76.4 L154.6 81 M153.4 100.9 L149.6 105.4 L144.4 109.4 L138.2 112.9 L131 115.6 L123.1 117.6 L114.8 118.7 L106.3 119 L97.8 118.4 L89.6 116.9 L82 114.6 L75.2 111.6 L69.4 107.9 L64.7 103.6 L61.4 99 M83.3 75.9 L87.9 73.6 L93.2 71.9 L98.9 70.7 L104.9 70.1 L111.1 70.1 L117.1 70.7 L122.8 71.9 L128.1 73.6 L132.7 75.9 L136.7 78.5",
+      "tint": "violet",
+      "line": "dashed",
+      "weight": 0.9,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 50 L174 130 M42 68 L158 140 M62 44 L180 112",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54 54.6 L55.3 58.7 L59.4 60 L55.3 61.3 L54 65.4 L52.7 61.3 L48.6 60 L52.7 58.7 Z M164 51 L165.2 54.8 L169 56 L165.2 57.2 L164 61 L162.8 57.2 L159 56 L162.8 54.8 Z M56 123.6 L57.1 126.9 L60.4 128 L57.1 129.1 L56 132.4 L54.9 129.1 L51.6 128 L54.9 126.9 Z M172 95.8 L173 99 L176.2 100 L173 101 L172 104.2 L171 101 L167.8 100 L171 99 Z M104 44.2 L104.9 47.1 L107.8 48 L104.9 48.9 L104 51.8 L103.1 48.9 L100.2 48 L103.1 47.1 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M108 88 L124 74 V104 L108 118 Z",
+      "fill": "orange",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M58 88 L74 74 L124 74 L108 88 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-lead-coffer",
+      "name": "Welded Lead Coffer of the New Sun",
+      "locator": "NS4 Ch. 38; NS5 Ch. 1–2",
+      "note": "Severian’s cabin copy escapes Urth’s Flood only by being fused airtight in lead and thrown past the fuligin vortex between universes.",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "path": "M58 88 H108 V118 H58 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M111 91 V115 M115 87 V111 M119 83 V107 M58 95 Q70 92.5 83 95.5 Q96 97.5 108 95 M108 95 L124 81 M76 74 L68 88 V118 M106 74 L98 88 V118 M79 88 H87 V101 H79 Z M83 92 V98 M62 113 H64 M102 113 H104",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M56 104 Q78 108 108 104 M83 107 L77 122 M83 107 L90 121",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M134 90 L145 76 L151 96 L139 114 Z M161 82 L174 96 L169 117 L157 106 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M139 92 L145 76 L145 103 M167 94 L161 82 M167 94 L169 117 M132 120 L140 116 L138 125 Z M164 121 L172 118 L168 127 Z",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M142 126 Q144 106 154 85 Q161 73 166 68 Q162 88 158 108 Q156 121 161 127 Q152 129 142 126Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M147 124 Q149 105 159 80 M151 125 Q153 108 160 88 M155 125 Q155 113 159 98",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M164 62.8 L165.3 68.7 L171.1 66.9 L166.6 71 L171.1 75.1 L165.3 73.3 L164 79.2 L162.7 73.3 L156.9 75.1 L161.4 71 L156.9 66.9 L162.7 68.7 Z",
+      "fill": "red",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1232.4 98.8 L1236.3 93.7 L1241.4 89.1 L1247.5 85 L1254.4 81.5 L1262.2 78.7 L1270.5 76.7 L1279.1 75.4 L1288 75 L1296.9 75.4 L1305.5 76.7 L1313.8 78.7 L1321.6 81.5 L1328.5 85 L1334.6 89.1 L1339.7 93.7 L1343.6 98.8",
+      "tint": "teal",
+      "line": "dotted",
+      "weight": 0.95,
+      "lens": [
+        "lens-memory-traps",
+        "lens-scribe-chains"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1320 56 H1352 L1348 59.5 H1324 Z M1324 59.5 H1348 V65.5 H1324 Z M1320 69 H1352 L1348 65.5 H1324 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1327 62.5 H1345 M1315 62.5 H1321 M1351 62.5 H1357",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1254 95C1267.3 95 1278 105.7 1278 119C1278 132.3 1267.3 143 1254 143C1240.7 143 1230 132.3 1230 119C1230 105.7 1240.7 95 1254 95Z",
+      "fill": "blue",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.4,
+      "lens": [
+        "lens-memory-traps",
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1234 111 Q1246 107 1256 111 Q1266 115 1274 111 M1232 120 Q1244 116 1256 120 Q1266 124 1276 120 M1236 129 Q1248 126 1260 129 Q1268 132 1272 129 M1245 136 Q1254 134 1263 136",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "lens-memory-traps",
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1241 107 L1249 102 L1258 106 L1250 109 Z M1258 123 L1267 121 L1264 127 Z M1239 123 L1247 122 L1245 127 Z",
+      "fill": "gold",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-memory-traps",
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1322 95C1335.3 95 1346 105.7 1346 119C1346 132.3 1335.3 143 1322 143C1308.7 143 1298 132.3 1298 119C1298 105.7 1308.7 95 1322 95Z",
+      "fill": "paper",
+      "tint": "green",
+      "line": "solid",
+      "weight": 1.4,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1301 123 Q1306 109 1316 113 Q1322 102 1331 110 Q1340 108 1343 122 Q1339 134 1322 137 Q1305 134 1301 123 Z",
+      "fill": "green",
+      "tint": "green",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1305 121 Q1315 115 1324 121 Q1333 126 1339 120 M1309 129 Q1322 124 1335 129 M1317 107 Q1320 121 1316 134 M1328 109 Q1331 121 1327 134",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1262 92 Q1288 88 1314 92",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1282 86 L1279 91 M1274 92 L1279 91 L1284 92 M1291 86 L1293 91 M1288 92 L1293 91 L1298 92",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-chough-thorn",
+      "name": "Chough & Thorn Emblem",
+      "locator": "NS3 Ch. 38; NS4 Ch. 31; LS1 Ch. 2; SS1 Ch. 15",
+      "note": "Two compact living tokens break every false mask: Oreb’s persistent two-word speech unmasks Silk, while the bare hooked thorn proves miracles flow from Severian.",
+      "refs": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "path": "M1268 62 C1272 51 1287 52 1291 62 C1301 65 1315 74 1326 87 L1312 86 L1318 92 L1299 87 C1286 89 1271 86 1267 74 C1265 69 1265 65 1268 62Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.65,
+      "lens": [
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1273 60 Q1282 58 1288 65 M1275 67 Q1290 68 1308 79 M1278 72 Q1294 74 1315 84 M1280 77 Q1296 78 1311 86 M1275 80 Q1289 82 1305 87 M1300 82 L1321 86 M1299 85 L1315 90",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1268 60 Q1256 60 1248 67 Q1259 66 1268 66 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1268 68 L1262 72 L1269 74 L1264 78 L1273 79 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1274 57.7C1275.3 57.7 1276.3 58.7 1276.3 60C1276.3 61.3 1275.3 62.3 1274 62.3C1272.7 62.3 1271.7 61.3 1271.7 60C1271.7 58.7 1272.7 57.7 1274 57.7Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M943 220 Q965 205 1001 215",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 1,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M953 210.8C954.2 210.8 955.2 211.8 955.2 213C955.2 214.2 954.2 215.2 953 215.2C951.8 215.2 950.8 214.2 950.8 213C950.8 211.8 951.8 210.8 953 210.8Z M962 209.1C963.3 209.1 964.4 210.2 964.4 211.5C964.4 212.8 963.3 213.9 962 213.9C960.7 213.9 959.6 212.8 959.6 211.5C959.6 210.2 960.7 209.1 962 209.1Z M971 209.3C972.2 209.3 973.2 210.3 973.2 211.5C973.2 212.7 972.2 213.7 971 213.7C969.8 213.7 968.8 212.7 968.8 211.5C968.8 210.3 969.8 209.3 971 209.3Z M980 210.3C981.2 210.3 982.2 211.3 982.2 212.5C982.2 213.7 981.2 214.7 980 214.7C978.8 214.7 977.8 213.7 977.8 212.5C977.8 211.3 978.8 210.3 980 210.3Z M989 212C990.1 212 991 212.9 991 214C991 215.1 990.1 216 989 216C987.9 216 987 215.1 987 214C987 212.9 987.9 212 989 212Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M890 253 Q885 242 891 232 Q886 223 892 215 M948 253 Q953 242 947 232 Q952 223 946 215",
+      "tint": "violet",
+      "line": "dotted",
+      "weight": 1,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-sacred-window",
+      "name": "Sacred Window & Voided Cross",
+      "locator": "LS1 Ch. 2, Ch. 4; LS2 Ch. 2; LS4 Ch. 3, Ch. 6",
+      "note": "Decaying starship telecommunications terminals double as altars broadcasting targeted theophanies, maintained by augurs using Pas’s cross as an electrical wrench.",
+      "refs": [
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "path": "M899 254 V224 Q899 207 919 202 Q939 207 939 224 V254 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M905 250 V226 Q905 213 919 209 Q933 213 933 226 V250 Z",
+      "fill": "paper",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M907 230 Q919 221 931 230 M907 239 Q919 232 931 239 M919 212 V248 M910 220 L928 244 M928 220 L910 244",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M919 222.8C921.3 222.8 923.2 224.7 923.2 227C923.2 229.3 921.3 231.2 919 231.2C916.7 231.2 914.8 229.3 914.8 227C914.8 224.7 916.7 222.8 919 222.8Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M895 254 V222 M943 254 V222 M892 254 H946 M888 260 H950 M892 254 L888 260 M946 254 L950 260",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1003 211 L1007 211 V216 H1015 V211 L1019 211 V227 H1035 L1035 231 H1030 V239 H1035 L1035 243 H1019 V259 L1015 259 V254 H1007 V259 L1003 259 V243 H987 L987 239 H992 V231 H987 L987 227 H1003 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1007.5 221 H1014.5 V231.5 H1025 V238.5 H1014.5 V249 H1007.5 V238.5 H997 V231.5 H1007.5 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1011 222.5C1011.8 222.5 1012.5 223.2 1012.5 224C1012.5 224.8 1011.8 225.5 1011 225.5C1010.2 225.5 1009.5 224.8 1009.5 224C1009.5 223.2 1010.2 222.5 1011 222.5Z M1022 233.5C1022.8 233.5 1023.5 234.2 1023.5 235C1023.5 235.8 1022.8 236.5 1022 236.5C1021.2 236.5 1020.5 235.8 1020.5 235C1020.5 234.2 1021.2 233.5 1022 233.5Z M1011 244.5C1011.8 244.5 1012.5 245.2 1012.5 246C1012.5 246.8 1011.8 247.5 1011 247.5C1010.2 247.5 1009.5 246.8 1009.5 246C1009.5 245.2 1010.2 244.5 1011 244.5Z M1000 233.5C1000.8 233.5 1001.5 234.2 1001.5 235C1001.5 235.8 1000.8 236.5 1000 236.5C999.2 236.5 998.5 235.8 998.5 235C998.5 234.2 999.2 233.5 1000 233.5Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M174 414 H207 M172 406 L211 396 M172 422 L211 432",
+      "tint": "blue",
+      "line": "dashed",
+      "weight": 1,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-astral-mirror-prism",
+      "name": "Astral Mirror Prism & Silver Sails",
+      "locator": "NS1 Ch. 20; NS4 App.; NS5 Ch. 1, Ch. 3–4",
+      "note": "Coherent light bouncing between angled mirrors bends distance, summons distant beings, and scales up into interstellar light-pressure propulsion.",
+      "refs": [
+        11,
+        12,
+        1,
+        13,
+        14
+      ],
+      "path": "M171.8 425.1 L156.1 440.8 L133.9 440.8 L118.2 425.1 L118.2 402.9 L133.9 387.2 L156.1 387.2 L171.8 402.9 Z",
+      "fill": "paper",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M163.5 421.7 L152.7 432.5 L137.3 432.5 L126.5 421.7 L126.5 406.3 L137.3 395.5 L152.7 395.5 L163.5 406.3 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M154.2 417.8 L148.8 423.2 L141.2 423.2 L135.8 417.8 L135.8 410.2 L141.2 404.8 L148.8 404.8 L154.2 410.2 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M154.2 417.8 L171.8 425.1 M148.8 423.2 L156.1 440.8 M141.2 423.2 L133.9 440.8 M135.8 417.8 L118.2 425.1 M135.8 410.2 L118.2 402.9 M141.2 404.8 L133.9 387.2 M148.8 404.8 L156.1 387.2 M154.2 410.2 L171.8 402.9",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M145 406.5 L146 411.6 L150.3 408.7 L147.4 413 L152.5 414 L147.4 415 L150.3 419.3 L146 416.4 L145 421.5 L144 416.4 L139.7 419.3 L142.6 415 L137.5 414 L142.6 413 L139.7 408.7 L144 411.6 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M215 384 Q231 414 215 444 Q205 414 215 384 Z M236 388 Q252 414 236 440 Q227 414 236 388 Z M256 394 Q270 414 256 434 Q249 414 256 394 Z",
+      "fill": "paper",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M215 384 L275 414 L215 444 M236 388 V440 M256 394 V434",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.9,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M203 411 L269 412 L279 414 L269 416 L203 417 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M427 412 Q447 404 470 412",
+      "tint": "orange",
+      "line": "dotted",
+      "weight": 1.05,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M437 406.7C438.3 406.7 439.3 407.7 439.3 409C439.3 410.3 438.3 411.3 437 411.3C435.7 411.3 434.7 410.3 434.7 409C434.7 407.7 435.7 406.7 437 406.7Z M447 405.3C448.5 405.3 449.7 406.5 449.7 408C449.7 409.5 448.5 410.7 447 410.7C445.5 410.7 444.3 409.5 444.3 408C444.3 406.5 445.5 405.3 447 405.3Z M457 406.7C458.3 406.7 459.3 407.7 459.3 409C459.3 410.3 458.3 411.3 457 411.3C455.7 411.3 454.7 410.3 454.7 409C454.7 407.7 455.7 406.7 457 406.7Z",
+      "fill": "orange",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M405 421 V441 M390 442 Q405 438 420 442 Z M400 429 L405 426 L410 429 L405 432 Z M399 388 Q395 381 401 377 M411 388 Q415 381 409 377",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M386 390 H424 C423 409 416 420 405 421 C394 420 387 409 386 390Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.4,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M390 402 Q405 398 420 402 C417 413 412 418 405 419 C398 418 393 413 390 402 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M461 383 Q489 406 517 383",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 1.25,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-alzabo-phial",
+      "name": "Alzabo Goblet & Neck-Chain Phial",
+      "locator": "NS1 Ch. 6; NS2 Ch. 10–11; NS4 Ch. 25, Ch. 29, Ch. 34–35",
+      "note": "Holographic biological memory compounds transfer whole dead lives into a living host’s brain without copying the donor’s flesh or glands.",
+      "refs": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "path": "M484 398 H494 V407 C504 412 506 428 499 437 Q489 444 479 437 C472 428 474 412 484 407Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M489 412 C496 420 497 429 489 435 C481 429 482 420 489 412 Z",
+      "fill": "orange",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M481 398 H497 M485 393 H493 V398 H485 Z M480 419 Q489 416 498 419",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1163 399 L1167 396 V432 L1203 437 L1239 432 V396 L1243 399 V436 L1203 441 L1163 436 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "lens-scribe-chains"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-nested-codices",
+      "name": "Three Nested Codices & Scribe Scrolls",
+      "locator": "NS1 Ch. 35 App.; LS4 My Defense; SS1 Ch. 1–2; SS3 Afterword",
+      "note": "Each arc arrives through nested material papers, copyists, and framing editors who alter titles, suppress confessions, and introduce subtle slips.",
+      "refs": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "path": "M1167 396 L1203 401 L1239 396 V432 L1203 437 L1167 432 Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "lens-scribe-chains"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1203 401 V437 M1174 405 L1196 408 M1174 413 L1196 416 M1174 421 L1196 424 M1210 408 L1232 405 M1210 424 L1232 421",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-scribe-chains"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1215 412.6C1216.3 412.6 1217.4 413.7 1217.4 415C1217.4 416.3 1216.3 417.4 1215 417.4C1213.7 417.4 1212.6 416.3 1212.6 415C1212.6 413.7 1213.7 412.6 1215 412.6Z M1222 411.6C1223.3 411.6 1224.4 412.7 1224.4 414C1224.4 415.3 1223.3 416.4 1222 416.4C1220.7 416.4 1219.6 415.3 1219.6 414C1219.6 412.7 1220.7 411.6 1222 411.6Z M1229 410.6C1230.3 410.6 1231.4 411.7 1231.4 413C1231.4 414.3 1230.3 415.4 1229 415.4C1227.7 415.4 1226.6 414.3 1226.6 413C1226.6 411.7 1227.7 410.6 1229 410.6Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "lens-scribe-chains"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1258 422 H1280 L1283 438 H1255 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "lens-scribe-chains"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1267 424 Q1273 404 1291 386 Q1293 400 1284 412 L1278 410 L1282 416 Q1275 423 1267 424Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "lens-scribe-chains"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1265 428 Q1275 407 1290 387",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "lens-scribe-chains"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1203 522 Q1219 513 1235 522 Q1249 530 1256 524 M1205 530 Q1221 522 1237 530 Q1251 538 1255 533",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1215 512C1216.1 512 1217 512.9 1217 514C1217 515.1 1216.1 516 1215 516C1213.9 516 1213 515.1 1213 514C1213 512.9 1213.9 512 1215 512Z M1233 534C1234.1 534 1235 534.9 1235 536C1235 537.1 1234.1 538 1233 538C1231.9 538 1231 537.1 1231 536C1231 534.9 1231.9 534 1233 534Z M1245 516.2C1246 516.2 1246.8 517 1246.8 518C1246.8 519 1246 519.8 1245 519.8C1244 519.8 1243.2 519 1243.2 518C1243.2 517 1244 516.2 1245 516.2Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.8,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-neighbor-ring-corridors",
+      "name": "White-Gold Neighbor Ring & Time Brook",
+      "locator": "NS5 Ch. 40, Ch. 51; SS1 Ch. 10–11; SS2 Ch. 1, Ch. 8; SS3 Ch. 17",
+      "note": "Thresholds across space and eras open through optical apertures and energy streams—Neighbor rings reveal hidden watchers while Brook Madregot bridges Yesod and Briah.",
+      "refs": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "path": "M1177 496C1189.7 496 1200 506.3 1200 519C1200 531.7 1189.7 542 1177 542C1164.3 542 1154 531.7 1154 519C1154 506.3 1164.3 496 1177 496Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1177 504.5C1185 504.5 1191.5 511 1191.5 519C1191.5 527 1185 533.5 1177 533.5C1169 533.5 1162.5 527 1162.5 519C1162.5 511 1169 504.5 1177 504.5Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1177 508 C1180.5 508 1181.5 514 1179.5 518 L1184 529 H1170 L1174.5 518 C1172.5 514 1173.5 508 1177 508Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "dotted",
+      "weight": 0.95,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1168 491 H1186 L1183.5 502 H1170.5 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1172 494 H1182 L1180.5 500 H1173.5 Z",
+      "fill": "teal",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.8,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1255 539 L1264 494 L1296 499 L1287 541 Z",
+      "fill": "paper",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1265 537 L1271 507 Q1279 499 1286 509 L1280 538",
+      "tint": "violet",
+      "line": "dashed",
+      "weight": 1.05,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1263 530 L1281 532 M1262 536 L1281 538",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M170 678 H206 M172 686 H206",
+      "tint": "blue",
+      "line": "dashed",
+      "weight": 1.05,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M109 709 L120 693 H170 L181 709 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M116 701 H174 M131 693 L127 709 M159 693 L163 709",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-two-headed-typhon-pas",
+      "name": "Two-Headed Monarch & Mainframe Core",
+      "locator": "NS3 Ch. 25–26; LS1 Ch. 1; LS4 Ch. 3, Ch. 10, Ch. 15–16",
+      "note": "A surgically grafted two-headed tyrant from dying Urth becomes a digitized Mainframe deity whose split heads echo throughout Whorl iconography.",
+      "refs": [
+        34,
+        35,
+        36,
+        9,
+        37,
+        38,
+        39
+      ],
+      "path": "M127 693 L128 684 L123 681 L127 677 L123 672 L128 668 Q130 660 140 660 C148 660 150 672 148 693Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M149 693 C149 678 153 667 160 667 L166 672 L163 676 L167 680 L162 684 L163 693Z",
+      "fill": "paper",
+      "tint": "rose",
+      "line": "dashed",
+      "weight": 1.1,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M127 663 L131 654 L136 660 L141 653 L147 662 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M209 661 H225 V709 H209 Z M230 655 H246 V709 H230 Z M251 663 H267 V709 H251 Z",
+      "fill": "paper",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "lens-relic-mechanics",
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M213 670 H221 M213 680 H221 M213 690 H221 M213 700 H221 M234 664 H242 M234 674 H242 M234 684 H242 M234 694 H242 M238 660 V704 M255 672 H263 M255 682 H263 M255 692 H263 M255 702 H263",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "lens-relic-mechanics",
+        "lens-mind-transfers"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M985 907 Q1005 903 1025 907 Q1045 911 1065 907 M995 913 Q1025 909 1057 913",
+      "tint": "teal",
+      "line": "dotted",
+      "weight": 1,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M869 879.4C873.2 879.4 876.6 882.8 876.6 887C876.6 891.2 873.2 894.6 869 894.6C864.8 894.6 861.4 891.2 861.4 887C861.4 882.8 864.8 879.4 869 879.4Z",
+      "fill": "orange",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M869 882.6 L870.1 885.9 L873.4 887 L870.1 888.1 L869 891.4 L867.9 888.1 L864.6 887 L867.9 885.9 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.8,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M877 882.2 H921 V891.8 H877 Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.4,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M885 882.2 L890 891.8 M894 882.2 L899 891.8 M903 882.2 L908 891.8 M912 882.2 L917 891.8",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M917 864 Q923 867 928 864 L926 878 V896 L928 910 Q923 907 917 910 L919 896 V878 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-terminus-est-hilt",
+      "name": "Square-Tipped Blade & Onyx Hilt",
+      "locator": "NS1 Ch. 14; NS3 Ch. 37–38; NS4 Ch. 34",
+      "note": "An executioner’s two-edged sword balanced by flowing internal mercury marks Severian’s Guild past until its shattering clears his path to the throne.",
+      "refs": [
+        40,
+        41,
+        3,
+        20
+      ],
+      "path": "M926 878 H981 L972 886 L983 896 H926 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M928 881.5 H975 M928 892.5 H977",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M995 878 H1063 V896 H997 L986 886 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "dashed",
+      "weight": 1.25,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M929 887 H971",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 2,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M981 900.6C982.3 900.6 983.4 901.7 983.4 903C983.4 904.3 982.3 905.4 981 905.4C979.7 905.4 978.6 904.3 978.6 903C978.6 901.7 979.7 900.6 981 900.6Z M988 907.1C989 907.1 989.9 908 989.9 909C989.9 910 989 910.9 988 910.9C987 910.9 986.1 910 986.1 909C986.1 908 987 907.1 988 907.1Z M974 906.3C974.9 906.3 975.7 907.1 975.7 908C975.7 908.9 974.9 909.7 974 909.7C973.1 909.7 972.3 908.9 972.3 908C972.3 907.1 973.1 906.3 974 906.3Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M980 868 L985 876 M992 868 L988 876 M986 866 V874 M999 887 H1058",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "lens-relic-mechanics"
+      ]
+    },
+    {
+      "mark": "card",
+      "box": [
+        904,
+        58,
+        284,
+        30
+      ],
+      "title": "Narrator masks",
+      "shape": "box",
+      "align": "left",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.5,
+      "size": 11,
+      "when": {
+        "hypothesis": "narrator-veil",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "card",
+      "box": [
+        904,
+        94,
+        284,
+        30
+      ],
+      "title": "SilkHorn transfer",
+      "shape": "box",
+      "align": "left",
+      "tint": "teal",
+      "line": "dashed",
+      "weight": 1.25,
+      "size": 11,
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "card",
+      "box": [
+        904,
+        130,
+        284,
+        30
+      ],
+      "title": "Stone Town loop",
+      "shape": "box",
+      "align": "left",
+      "tint": "gold",
+      "line": "dashed",
+      "weight": 1.25,
+      "size": 11,
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "card",
+      "id": "ms-house-absolute",
+      "name": "House Absolute Memoir",
+      "box": [
+        332,
+        204,
+        230,
+        50
+      ],
+      "title": "Severian’s clerestory memoir",
+      "text": "Vermilion ink sent to Ultan’s doomed library",
+      "shape": "page",
+      "align": "left",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "weight": 2
+      },
+      "locator": "NS1 Ch. 35; NS4 Ch. 38; NS5 Ch. 1",
+      "note": "Severian writes his original memoir in vermilion ink at House Absolute and consigns it to Ultan’s flood-doomed library.",
+      "refs": [
+        22,
+        0,
+        1
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-lead-coffer",
+      "name": "Welded Lead Coffer",
+      "box": [
+        332,
+        290,
+        230,
+        50
+      ],
+      "title": "The welded lead coffer",
+      "text": "Cabin copy flung past Briah’s vortex",
+      "shape": "page",
+      "align": "left",
+      "tint": "gold",
+      "line": "double",
+      "weight": 1.55,
+      "size": 11,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "tint": "orange",
+        "weight": 2.2
+      },
+      "locator": "NS4 Ch. 38; NS5 Ch. 1–2",
+      "note": "Recopied from memory aboard Tzadkiel’s ship, fused airtight by beam pistol, and hurled beyond Briah; recoil saves Severian.",
+      "refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-gw-translator",
+      "name": "Translator G.W.",
+      "box": [
+        78,
+        290,
+        230,
+        50
+      ],
+      "title": "Translator G.W.’s editorial veil",
+      "text": "Archaic English terms & star-season slip",
+      "shape": "page",
+      "align": "left",
+      "tint": "gold",
+      "line": "dashed",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "tint": "red",
+        "weight": 2.1
+      },
+      "locator": "NS1 Ch. 35 App.; NS3–NS5 Appendices",
+      "note": "Translates unborn speech over seven years using medieval weapon labels, hints at the starship eclipse, and misquotes summer stars.",
+      "refs": [
+        22,
+        42,
+        12,
+        43
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-brown-book",
+      "name": "Ultan’s Brown Book",
+      "box": [
+        78,
+        204,
+        230,
+        50
+      ],
+      "title": "Master Ultan’s brown book",
+      "text": "Stolen myth book carrying lazaret drafts",
+      "shape": "page",
+      "align": "left",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.25,
+      "size": 11,
+      "lens": [
+        "lens-scribe-chains"
+      ],
+      "locator": "NS1 Ch. 13; NS3 Ch. 6; NS4 Ch. 18, Ch. 34",
+      "note": "Taken from Thecla’s cell, lied over to Cyriaca, and used on blank rear leaves to draft the lazaret stories.",
+      "refs": [
+        44,
+        45,
+        46,
+        20
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-book-of-silk",
+      "name": "Book of Silk",
+      "box": [
+        594,
+        204,
+        230,
+        50
+      ],
+      "title": "Horn & Nettle’s Book of Silk",
+      "text": "Lizard paper gospel sparking Silk’s cult",
+      "shape": "page",
+      "align": "left",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.3,
+      "size": 11,
+      "lens": [
+        "lens-scribe-chains"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "weight": 2
+      },
+      "locator": "LS4 Ch. 15–16, Afterward; SS1 Ch. 1–2",
+      "note": "Planned on Saba’s airship roof and fair-copied by Nettle on handmade paper, circulating across Blue to elevate Silk.",
+      "refs": [
+        38,
+        39,
+        47,
+        24,
+        25
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-my-defense",
+      "name": "Horn’s My Defense",
+      "box": [
+        594,
+        290,
+        230,
+        50
+      ],
+      "title": "Horn’s candid Defense & slips",
+      "text": "Secondhand sources & Marble-Mint swap",
+      "shape": "page",
+      "align": "left",
+      "tint": "blue",
+      "line": "dashed",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "tint": "red",
+        "weight": 2.1
+      },
+      "locator": "LS4 My Defense",
+      "note": "Horn admits never meeting Blood or Crane, confesses rancor toward Auk and Hyacinth, and writes “Maytera Mint” for Marble.",
+      "refs": [
+        23
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-gaonese-notebooks",
+      "name": "SilkHorn’s Notebooks",
+      "box": [
+        848,
+        290,
+        230,
+        50
+      ],
+      "title": "SilkHorn’s three traveling notebooks",
+      "text": "Oreb’s quills, three-whorl breaks, bandit bales",
+      "shape": "page",
+      "align": "left",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-scribe-chains"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "weight": 2.1
+      },
+      "locator": "SS1 Ch. 1, Ch. 9; SS2 Ch. 22; SS3 Ch. 1, Ch. 15",
+      "note": "Drafted with Horn’s father’s burned-shop pen case on Gaon rice paper and looted bandit bales until stopping on Lizard.",
+      "refs": [
+        24,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-lizard-coeditors",
+      "name": "Lizard Island Editors",
+      "box": [
+        1110,
+        204,
+        230,
+        50
+      ],
+      "title": "Hoof, Hide, Daisy & Vadsig",
+      "text": "Invented titles & oral Whorl chapters",
+      "shape": "page",
+      "align": "left",
+      "tint": "teal",
+      "line": "dashed",
+      "weight": 1.3,
+      "size": 11,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "weight": 2
+      },
+      "locator": "SS3 Ch. 15, Ch. 17, Ch. 19, Afterword",
+      "note": "Four co-editors invent chapter titles, patch unwritten Old Viron and West Pole visits from talk, and call themselves three.",
+      "refs": [
+        51,
+        33,
+        52,
+        26
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "ms-remora-afterword",
+      "name": "Remora & Daisy’s Coda",
+      "box": [
+        1110,
+        290,
+        230,
+        50
+      ],
+      "title": "Remora’s seal & Daisy’s farewell",
+      "text": "Shriving withheld; Seanettle sails at dusk",
+      "shape": "page",
+      "align": "left",
+      "tint": "teal",
+      "line": "double",
+      "weight": 1.5,
+      "size": 11,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "tint": "red",
+        "weight": 2.1
+      },
+      "locator": "SS3 Ch. 20, Afterword",
+      "note": "Remora relays Silk’s garden recognition while keeping his shriving sealed; Daisy logs the Seanettle departing toward the dimming Whorl.",
+      "refs": [
+        53,
+        26
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "cm-alzabo-thecla",
+      "name": "Alzabo Feast & Thecla",
+      "box": [
+        78,
+        492,
+        230,
+        50
+      ],
+      "title": "Vodalus’s alzabo feast & Thecla",
+      "text": "Thecla’s living voice inside Severian",
+      "shape": "box",
+      "align": "left",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.3,
+      "size": 11,
+      "lens": [
+        "lens-mind-transfers"
+      ],
+      "locator": "NS2 Ch. 11; NS4 Ch. 2, Ch. 25; NS5 Ch. 3",
+      "note": "Drinking cranial-gland extract with Thecla’s flesh leaves her distinct persona shouting “I died” and claiming childhood with Thea.",
+      "refs": [
+        17,
+        54,
+        18,
+        13
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "cm-autarch-phial",
+      "name": "Old Autarch’s Phial",
+      "box": [
+        78,
+        578,
+        230,
+        50
+      ],
+      "title": "The old Autarch’s succession phial",
+      "text": "Generations of sovereigns in one mind",
+      "shape": "box",
+      "align": "left",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-mind-transfers"
+      ],
+      "locator": "NS4 Ch. 25, Ch. 29–31, Ch. 34",
+      "note": "Swallowing suspended living-cell fluid beside the crashed flier implants prior Autarchs, leaking kitchen-boy memories into Severian’s narration.",
+      "refs": [
+        18,
+        19,
+        55,
+        20
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "cm-three-severians",
+      "name": "Three-Body Severian",
+      "box": [
+        332,
+        578,
+        230,
+        50
+      ],
+      "title": "Three bodies, one Verse-Anima",
+      "text": "Ship corpse, Apu-Punchau, Ushas Sleeper",
+      "shape": "box",
+      "align": "left",
+      "tint": "orange",
+      "line": "double",
+      "weight": 1.55,
+      "size": 11,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "tint": "red",
+        "weight": 2.2
+      },
+      "locator": "NS5 Ch. 49–51",
+      "note": "Mother-born Severian falls in the ship shaft; Tzadkiel’s eidolon dies as Apu-Punchau; the Ushas narrator is a third eidolon.",
+      "refs": [
+        56,
+        57,
+        28
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "cm-jonas-in-miles",
+      "name": "Jonas Inside Miles",
+      "box": [
+        332,
+        492,
+        230,
+        50
+      ],
+      "title": "Jonas awakening inside Miles",
+      "text": "Cyborg sailor inside revived soldier",
+      "shape": "box",
+      "align": "left",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.3,
+      "size": 11,
+      "lens": [
+        "lens-mind-transfers"
+      ],
+      "locator": "NS2 Ch. 18; NS4 Ch. 1–4, Ch. 6",
+      "note": "Revived dead soldier Miles recalls dark mirror flights and steel-face animal jokes, going empty upon learning Jolenta died.",
+      "refs": [
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "cm-typhon-to-pas",
+      "name": "Typhon Into Pas",
+      "box": [
+        594,
+        578,
+        230,
+        50
+      ],
+      "title": "Typhon scanned into Mainframe Pas",
+      "text": "Two-headed monarch digitized into nine gods",
+      "shape": "box",
+      "align": "left",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.4,
+      "size": 11,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "tint": "gold",
+        "weight": 2.1
+      },
+      "locator": "NS3 Ch. 25–26; LS2 Ch. 11; LS4 Ch. 3, Ch. 10",
+      "note": "Urth’s grafted sovereign lives digitized inside Mainframe, deleted by Echidna before clawing back over Sergeant Sand’s sacrifice.",
+      "refs": [
+        34,
+        35,
+        62,
+        9,
+        37
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "cm-rose-in-marble",
+      "name": "Rose Inside Marble",
+      "box": [
+        594,
+        492,
+        230,
+        50
+      ],
+      "title": "Maytera Rose inside chem Marble",
+      "text": "Transplanted parts awaken a second voice",
+      "shape": "box",
+      "align": "left",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.3,
+      "size": 11,
+      "lens": [
+        "lens-mind-transfers"
+      ],
+      "locator": "LS1 Ch. 1; LS2 Ch. 11; LS3 Ch. 4, Ch. 10; SS1 Ch. 3",
+      "note": "Installing dead Rose’s hand, ears, and memory-cards makes Rose speak through Marble, calling Blood her son on Blue and Viron.",
+      "refs": [
+        36,
+        62,
+        63,
+        64,
+        65
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "cm-chem-proxies",
+      "name": "Ayuntamiento Proxies",
+      "box": [
+        848,
+        578,
+        230,
+        50
+      ],
+      "title": "Bedridden councillors & chem proxies",
+      "text": "Remote bodies outliving dead human hosts",
+      "shape": "box",
+      "align": "left",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.3,
+      "size": 11,
+      "lens": [
+        "lens-mind-transfers"
+      ],
+      "locator": "LS3 Ch. 10; LS4 Ch. 1, Ch. 14",
+      "note": "Councillors lie fed by tubes piloting chem doubles; Lemur’s proxy stays autonomous years after biological Lemur died.",
+      "refs": [
+        64,
+        66,
+        67
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "cm-silkhorn-bargain",
+      "name": "Neighbor SilkHorn Transfer",
+      "box": [
+        1110,
+        578,
+        230,
+        50
+      ],
+      "title": "Neighbor bargain & SilkHorn awakening",
+      "text": "Horn’s spirit enters Silk’s slashed body",
+      "shape": "box",
+      "align": "left",
+      "tint": "teal",
+      "line": "double",
+      "weight": 1.55,
+      "size": 11,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "tint": "red",
+        "weight": 2.3
+      },
+      "locator": "SS2 Ch. 8, Ch. 19; SS3 Ch. 1, Ch. 4",
+      "note": "Dying Horn peers through Seawrack’s ring in Green’s lander, accepts a Neighbor’s bargain, and wakes bleeding beside Hyacinth’s coffin.",
+      "refs": [
+        32,
+        68,
+        50,
+        69
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "cm-inhumi-imprint",
+      "name": "Inhumi Blood-Imprints",
+      "box": [
+        848,
+        492,
+        230,
+        50
+      ],
+      "title": "Inhumi blood-imprint and dream-travel",
+      "text": "Human blood shapes inhumi minds and souls",
+      "shape": "box",
+      "align": "left",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-mind-transfers"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "tint": "rose",
+        "weight": 2.1
+      },
+      "locator": "SS1 Ch. 9; SS2 Ch. 9, Ch. 20, Ch. 23; SS3 Ch. 15",
+      "note": "Krait’s secret proves inhumi spawn gain intellect solely from human blood, absorbing memories like Salica’s while mirroring human ethics.",
+      "refs": [
+        48,
+        70,
+        71,
+        72,
+        51
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "rp-memory-slips",
+      "name": "Severian’s Recall Slips",
+      "box": [
+        78,
+        866,
+        230,
+        50
+      ],
+      "title": "Pikes, coin & unspoken road talk",
+      "text": "Concrete fractures in total-recall boasts",
+      "shape": "box",
+      "align": "left",
+      "tint": "red",
+      "line": "dashed",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.1
+      },
+      "locator": "NS1 Ch. 1, Ch. 3, Ch. 34; NS4 Ch. 3–4; NS5 Ch. 48",
+      "note": "Swaps Roche for Drotte, forgets Vodalus’s coin, misses Jolenta, delivers Miles an unheard lecture, and forgets demonic Flood lines.",
+      "refs": [
+        73,
+        74,
+        75,
+        76,
+        60,
+        77
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "rp-dorcas-ouen",
+      "name": "Cloisonné Locket of Cas",
+      "box": [
+        332,
+        866,
+        230,
+        50
+      ],
+      "title": "The cloisonné locket of Cas",
+      "text": "Silent proof of Severian’s hidden lineage",
+      "shape": "box",
+      "align": "left",
+      "tint": "rose",
+      "line": "dashed",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.1
+      },
+      "locator": "NS1 Ch. 22–23, Ch. 26; NS4 Ch. 37",
+      "note": "Ouen’s concealed enamel locket, shared profile, and keen memory reveal Dorcas is Severian’s grandmother and Ouen his unspoken father.",
+      "refs": [
+        78,
+        79,
+        80,
+        81
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "rp-claw-bootstrap",
+      "name": "Bootstrap Thorn Loop",
+      "box": [
+        332,
+        770,
+        230,
+        50
+      ],
+      "title": "The Claw’s bootstrap thorn loop",
+      "text": "Future rose thorn becomes the ancient Claw",
+      "shape": "box",
+      "align": "left",
+      "tint": "gold",
+      "line": "double",
+      "weight": 1.55,
+      "size": 11,
+      "lens": [
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "tint": "red",
+        "weight": 2.3
+      },
+      "locator": "NS3 Ch. 38; NS4 Ch. 31, Ch. 38; NS5 Ch. 20, Ch. 39",
+      "note": "Broken sapphire bares a black thorn; Severian’s later blood-soaked dune thorn gifted on Mount Typhon launches the ancient relic.",
+      "refs": [
+        3,
+        4,
+        0,
+        82,
+        83
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "rp-terminus-est",
+      "name": "Terminus Est’s Hilt",
+      "box": [
+        594,
+        866,
+        230,
+        50
+      ],
+      "title": "Terminus Est’s sunken blade",
+      "text": "Mercury spine broken at Baldanders’s castle",
+      "shape": "box",
+      "align": "left",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.3,
+      "size": 11,
+      "lens": [
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "weight": 2
+      },
+      "locator": "NS1 Ch. 14; NS3 Ch. 37–38; NS4 Ch. 34",
+      "note": "Shattered parrying Baldanders’s singing mace; its blade sinks in Lake Diuturna while Master Palaemon’s hilt returns as a relic.",
+      "refs": [
+        40,
+        41,
+        3,
+        20
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "rp-inire-mirrors",
+      "name": "Inire’s Mirrors & Sails",
+      "box": [
+        78,
+        770,
+        230,
+        50
+      ],
+      "title": "Inire’s mirrors & silver sails",
+      "text": "Optics folding gardens, beasts, and stars",
+      "shape": "box",
+      "align": "left",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.3,
+      "size": 11,
+      "lens": [
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "weight": 2.1
+      },
+      "locator": "NS1 Ch. 20; NS4 Ch. 35, App.; NS5 Ch. 4",
+      "note": "Coherent-light octagonal specula bend space inside House Absolute, arm Hethor’s beast-calling mirrors, and scale into Tzadkiel’s mirror-sails.",
+      "refs": [
+        11,
+        21,
+        12,
+        14
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "rp-quetzal-mask",
+      "name": "Quetzal’s Inhumu Mask",
+      "box": [
+        848,
+        770,
+        230,
+        50
+      ],
+      "title": "Quetzal’s powdered inhumu mask",
+      "text": "Lander sickbay unmasking diverts Viron’s flight",
+      "shape": "box",
+      "align": "left",
+      "tint": "red",
+      "line": "dashed",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.1
+      },
+      "locator": "LS3 Ch. 1, Ch. 6; LS4 Glossary, My Defense",
+      "note": "Daily face-molding, bloodless Mattak, and wingbeats climax when Quetzal dies choosing Green and the monitor diverts colonists to Blue.",
+      "refs": [
+        84,
+        85,
+        86,
+        23
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "rp-azoth-voided-cross",
+      "name": "Azoth & Pas’s Wrench",
+      "box": [
+        1110,
+        770,
+        230,
+        50
+      ],
+      "title": "Hyacinth’s azoth & Pas’s wrench",
+      "text": "Space-splitting blade & Sacred Window tool",
+      "shape": "box",
+      "align": "left",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "weight": 2.1
+      },
+      "locator": "LS1 Ch. 4, Ch. 8; LS3 Ch. 3; SS3 Ch. 16, Ch. 20",
+      "note": "Hyacinth’s crimson-gemmed azoth travels across three worlds to SilkHorn, while Pas’s detachable voided cross tests failing temple cables.",
+      "refs": [
+        7,
+        87,
+        88,
+        89,
+        53
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "rp-oreb-hyacinth-proof",
+      "name": "Oreb & Wild-Hyacinth Verse",
+      "box": [
+        1110,
+        866,
+        230,
+        50
+      ],
+      "title": "Oreb’s cry & wild-hyacinth verse",
+      "text": "Physical clues that break Horn’s mask",
+      "shape": "box",
+      "align": "left",
+      "tint": "rose",
+      "line": "dashed",
+      "weight": 1.4,
+      "size": 11,
+      "lens": [
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.2
+      },
+      "locator": "SS1 Ch. 15; SS2 Ch. 19; SS3 Ch. 15, Ch. 20",
+      "note": "Tall frame, full white hair, Oreb’s “Good Silk,” and Remora’s scorched scripture shatter Horn’s cover until Silk finally nods.",
+      "refs": [
+        6,
+        68,
+        51,
+        53
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "rp-exodus-hardware",
+      "name": "Cards & Hollow-Asteroid Whorl",
+      "box": [
+        594,
+        770,
+        230,
+        50
+      ],
+      "title": "Lander cards & hollow-asteroid Whorl",
+      "text": "Starship hardware hidden inside Vironese liturgy",
+      "shape": "box",
+      "align": "left",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.35,
+      "size": 11,
+      "lens": [
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "weight": 2
+      },
+      "locator": "NS1 Ch. 3, Ch. 5; LS2 Ch. 9–10; LS4 Ch. 16; SS2 Ch. 25",
+      "note": "Gold money cards slot into lander avionics racks, Pas’s seal breaks as cargo dust, and Neighbors name the Whorl a starcrosser.",
+      "refs": [
+        74,
+        90,
+        91,
+        92,
+        39,
+        93
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-memoir-coffer",
+      "name": "Recopied in cabin",
+      "from": "ms-house-absolute",
+      "to": "ms-lead-coffer",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps",
+        "lens-relic-mechanics"
+      ],
+      "locator": "The Citadel of the Autarch, Chapter 38; The Urth of the New Sun, Chapter 1",
+      "note": "Severian transcribes his House Absolute memoir from memory aboard Tzadkiel’s ship and welds it in lead.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-coffer-gw",
+      "name": "Cast past Briah",
+      "from": "ms-lead-coffer",
+      "to": "ms-gw-translator",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics",
+        "lens-memory-traps"
+      ],
+      "locator": "The Urth of the New Sun, Chapter 2; The Shadow of the Torturer, Chapter 35",
+      "note": "Flung past the fuligin vortex, the sealed coffer reaches translator G.W. across space and time.",
+      "refs": [
+        2,
+        22
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-brown-memoir",
+      "name": "Lazaret draft leaves",
+      "from": "ms-brown-book",
+      "to": "ms-house-absolute",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "locator": "The Citadel of the Autarch, Chapter 18; The Citadel of the Autarch, Chapter 34",
+      "note": "Severian drafts the lazaret stories onto the brown book’s blank rear pages before copying them into his memoir.",
+      "refs": [
+        46,
+        20
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-gw-slips",
+      "name": "Spring-vs.-summer slip",
+      "from": "ms-gw-translator",
+      "to": "rp-memory-slips",
+      "via": [
+        [
+          32,
+          315
+        ],
+        [
+          32,
+          891
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "red",
+      "line": "dashed",
+      "weight": 1.5,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.1
+      },
+      "locator": "The Urth of the New Sun, Chapter 49; The Urth of the New Sun, Appendix",
+      "note": "Even skeptical editor G.W. slips on Stone Town’s summer constellations, mirroring Severian’s own recall fractures.",
+      "refs": [
+        56,
+        43
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-slips-dorcas",
+      "name": "Unspoken blood tie",
+      "from": "rp-memory-slips",
+      "to": "rp-dorcas-ouen",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "rose",
+      "line": "dashed",
+      "weight": 1.45,
+      "lens": [
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2
+      },
+      "locator": "The Shadow of the Torturer, Chapter 22; The Citadel of the Autarch, Chapter 37",
+      "note": "Pretending to skim the burial scroll lets Severian miss Cas’s name until Ouen’s locket exposes his grandmother.",
+      "refs": [
+        78,
+        81
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-thecla-autarch",
+      "name": "One mind to legion",
+      "from": "cm-alzabo-thecla",
+      "to": "cm-autarch-phial",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "lens-mind-transfers"
+      ],
+      "locator": "The Claw of the Conciliator, Chapter 11; The Citadel of the Autarch, Chapter 29",
+      "note": "Vodalus’s Thecla banquet prepares Severian for the Old Autarch’s stronger phial holding generations of past rulers.",
+      "refs": [
+        17,
+        19
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-autarch-severians",
+      "name": "Shared verse-anima",
+      "from": "cm-autarch-phial",
+      "to": "cm-three-severians",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ],
+      "locator": "The Citadel of the Autarch, Chapter 34; The Urth of the New Sun, Chapter 50",
+      "note": "Every absorbed life rides Severian’s verse-like anima across two physical deaths and three reconstituted bodies.",
+      "refs": [
+        20,
+        57
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-severians-claw",
+      "name": "Thorn gifted in past",
+      "from": "cm-three-severians",
+      "to": "rp-claw-bootstrap",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.55,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "tint": "red",
+        "weight": 2.2
+      },
+      "locator": "The Urth of the New Sun, Chapter 39; The Urth of the New Sun, Chapter 50",
+      "note": "Returning in deep time, Tzadkiel’s eidolon gifts his future blood-thorn to Typhon’s guards, creating the Claw.",
+      "refs": [
+        83,
+        57
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-claw-miles",
+      "name": "Revives highway dead",
+      "from": "rp-claw-bootstrap",
+      "to": "cm-jonas-in-miles",
+      "via": [
+        [
+          516,
+          676
+        ],
+        [
+          578,
+          676
+        ],
+        [
+          578,
+          517
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-relic-mechanics",
+        "lens-mind-transfers"
+      ],
+      "locator": "The Citadel of the Autarch, Chapter 2; The Citadel of the Autarch, Chapter 6",
+      "note": "Pressing the bare thorn to a dead infantryman’s brow awakens cyborg sailor Jonas inside Miles’s revived body.",
+      "refs": [
+        54,
+        61
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-terminus-claw",
+      "name": "Shattered at Diuturna",
+      "from": "rp-terminus-est",
+      "to": "rp-claw-bootstrap",
+      "via": [
+        [
+          709,
+          843
+        ],
+        [
+          447,
+          843
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-relic-mechanics"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "tint": "orange",
+        "weight": 2.1
+      },
+      "locator": "The Sword of the Lictor, Chapter 37; The Sword of the Lictor, Chapter 38",
+      "note": "One lake shore holds both losses: Terminus Est breaks on Baldanders’s mace as the sapphire shatters off the Claw.",
+      "refs": [
+        41,
+        3
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-mirrors-coffer",
+      "name": "Starship mirror-sails",
+      "from": "rp-inire-mirrors",
+      "to": "ms-lead-coffer",
+      "via": [
+        [
+          56,
+          795
+        ],
+        [
+          56,
+          358
+        ],
+        [
+          447,
+          358
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-relic-mechanics",
+        "lens-scribe-chains"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "tint": "gold",
+        "weight": 2.1
+      },
+      "locator": "The Shadow of the Torturer, Chapter 20; The Urth of the New Sun, Chapter 1; The Urth of the New Sun, Chapter 4",
+      "note": "Father Inire’s mirror physics scales up into Tzadkiel’s silver sails, carrying Severian and his lead coffer beyond Briah.",
+      "refs": [
+        11,
+        1,
+        14
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-claw-typhon",
+      "name": "Mount Typhon link",
+      "from": "rp-claw-bootstrap",
+      "to": "cm-typhon-to-pas",
+      "via": [
+        [
+          540,
+          706
+        ],
+        [
+          640,
+          706
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "dashed",
+      "weight": 1.5,
+      "lens": [
+        "lens-relic-mechanics",
+        "lens-mind-transfers"
+      ],
+      "when": {
+        "hypothesis": "first-severian-loop",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.1
+      },
+      "locator": "The Sword of the Lictor, Chapter 26; The Urth of the New Sun, Chapter 39; Lake of the Long Sun, Chapter 11",
+      "note": "On Mount Typhon, Severian both slays the waking tyrant and earlier seeds the Claw before Typhon’s scan sails off as Pas.",
+      "refs": [
+        35,
+        83,
+        62
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-typhon-hardware",
+      "name": "Starcrosser & cards",
+      "from": "cm-typhon-to-pas",
+      "to": "rp-exodus-hardware",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ],
+      "locator": "Lake of the Long Sun, Chapter 9; Lake of the Long Sun, Chapter 10; In Green’s Jungles, Chapter 25",
+      "note": "Typhon’s scanned persona builds the hollow-asteroid Whorl, stamps cargo seals, and embeds lander avionics inside gold cards.",
+      "refs": [
+        91,
+        92,
+        93
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-book-silk-defense",
+      "name": "Secondhand sources",
+      "from": "ms-book-of-silk",
+      "to": "ms-my-defense",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "locator": "Exodus from the Long Sun, Chapter 16; Exodus from the Long Sun, MY DEFENSE",
+      "note": "Horn’s postscript breaks the Long Sun’s third-person facade by exposing his informants, grudges, and omissions.",
+      "refs": [
+        39,
+        23
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-rose-defense",
+      "name": "Marble misnamed Mint",
+      "from": "cm-rose-in-marble",
+      "to": "ms-my-defense",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "violet",
+      "line": "dashed",
+      "weight": 1.45,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "tint": "red",
+        "weight": 2
+      },
+      "locator": "Exodus from the Long Sun, MY DEFENSE; On Blue’s Waters, Chapter 3",
+      "note": "Right as Rose’s transplanted ears speak through Marble in the tunnel, Horn’s text slips and prints “Maytera Mint.”",
+      "refs": [
+        23,
+        65
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-proxies-quetzal",
+      "name": "Metal vs. blood mask",
+      "from": "cm-chem-proxies",
+      "to": "rp-quetzal-mask",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "red",
+      "line": "dashed",
+      "weight": 1.45,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "narrator-veil",
+        "line": "solid",
+        "weight": 2
+      },
+      "locator": "Exodus from the Long Sun, Chapter 1; Caldé of the Long Sun, Chapter 1; Exodus from the Long Sun, MY DEFENSE",
+      "note": "While oligarchs rule behind metal chem shells, Prolocutor Quetzal hides an alien predator behind daily rouge and powder.",
+      "refs": [
+        66,
+        84,
+        23
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-quetzal-inhumi",
+      "name": "Green blood mimicry",
+      "from": "rp-quetzal-mask",
+      "to": "cm-inhumi-imprint",
+      "via": [
+        [
+          1044,
+          688
+        ],
+        [
+          1094,
+          688
+        ],
+        [
+          1094,
+          517
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-memory-traps",
+        "lens-mind-transfers"
+      ],
+      "locator": "Exodus from the Long Sun, MY DEFENSE; In Green’s Jungles, Chapter 23; Return to the Whorl, Chapter 15",
+      "note": "Quetzal’s decades as Viron’s prelate foreshadow Krait’s secret that inhumi build human minds from human blood.",
+      "refs": [
+        23,
+        72,
+        51
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-azoth-silkhorn",
+      "name": "Hyacinth’s blade kept",
+      "from": "rp-azoth-voided-cross",
+      "to": "cm-silkhorn-bargain",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "lens-relic-mechanics",
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "weight": 2.2
+      },
+      "locator": "On Blue’s Waters, Chapter 1; Return to the Whorl, Chapter 1; Return to the Whorl, Chapter 16",
+      "note": "Secret possession of Hyacinth’s crimson-gemmed azoth anchors Silk’s past inside the amnesiac traveler claiming to be Horn.",
+      "refs": [
+        24,
+        50,
+        89
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-silkhorn-proof",
+      "name": "Oreb & wild hyacinth",
+      "from": "cm-silkhorn-bargain",
+      "to": "rp-oreb-hyacinth-proof",
+      "via": [
+        [
+          1360,
+          603
+        ],
+        [
+          1360,
+          891
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "rose",
+      "line": "dashed",
+      "weight": 1.5,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "tint": "red",
+        "line": "solid",
+        "weight": 2.2
+      },
+      "locator": "In Green’s Jungles, Chapter 8; Return to the Whorl, Chapter 4; Return to the Whorl, Chapter 20",
+      "note": "Though Horn’s spirit entered Silk’s body in Endroad, Oreb’s cries and Remora’s scorched book compel Silk’s recognition.",
+      "refs": [
+        32,
+        69,
+        53
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-notebooks-coeditors",
+      "name": "Patched oral chapters",
+      "from": "ms-gaonese-notebooks",
+      "to": "ms-lizard-coeditors",
+      "via": [
+        [
+          1094,
+          315
+        ],
+        [
+          1094,
+          229
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "locator": "Return to the Whorl, Chapter 15; Return to the Whorl, Afterword",
+      "note": "When SilkHorn stops writing on Lizard Island, his sons and their wives patch unwritten Whorl travels from speech.",
+      "refs": [
+        51,
+        26
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-coeditors-remora",
+      "name": "Shriving withheld",
+      "from": "ms-lizard-coeditors",
+      "to": "ms-remora-afterword",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "locator": "Return to the Whorl, Chapter 20; Return to the Whorl, Afterword",
+      "note": "Patera Remora gives the co-editors his final garden meeting yet leaves the protagonist’s private confession permanently sealed.",
+      "refs": [
+        53,
+        26
+      ]
+    },
+    {
+      "mark": "link",
+      "id": "lnk-inhumi-notebooks",
+      "name": "Oath hides secret",
+      "from": "cm-inhumi-imprint",
+      "to": "ms-gaonese-notebooks",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "violet",
+      "line": "dashed",
+      "weight": 1.45,
+      "lens": [
+        "lens-mind-transfers",
+        "lens-scribe-chains"
+      ],
+      "when": {
+        "hypothesis": "silkhorn-convergence",
+        "tint": "rose",
+        "line": "solid",
+        "weight": 2
+      },
+      "locator": "On Blue’s Waters, Chapter 16; In Green’s Jungles, Chapter 5; Return to the Whorl, Chapter 15",
+      "note": "Bound by Silk’s airship oath to dying Krait, SilkHorn withholds the inhumi blood secret across three hundred pages.",
+      "refs": [
+        94,
+        95,
+        51
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        204,
+        44
+      ],
+      "text": "BOARD KEY",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "key",
+      "at": [
+        204,
+        62
+      ],
+      "columns": 2,
+      "width": 146,
+      "size": 11,
+      "items": [
+        {
+          "text": "New Sun",
+          "tint": "gold"
+        },
+        {
+          "text": "Long Sun",
+          "tint": "blue"
+        },
+        {
+          "text": "Short Sun",
+          "tint": "teal"
+        },
+        {
+          "text": "Mind transfer",
+          "tint": "orange"
+        },
+        {
+          "text": "Hybrid / host",
+          "tint": "violet"
+        },
+        {
+          "text": "Slip / mask",
+          "tint": "red"
+        },
+        {
+          "text": "Chain link",
+          "line": "solid",
+          "arrow": true,
+          "tint": "gold"
+        },
+        {
+          "text": "Veil / test",
+          "line": "dashed",
+          "arrow": true,
+          "tint": "rose"
+        }
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        904,
+        44
+      ],
+      "text": "READINGS",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "rose",
+      "size": 11
+    },
+    {
+      "mark": "text",
+      "at": [
+        78,
+        186
+      ],
+      "text": "I. THREE NESTED MANUSCRIPTS",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 12
+    },
+    {
+      "mark": "text",
+      "at": [
+        78,
+        474
+      ],
+      "text": "II. FIVE TRANSFERS OF MIND",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "orange",
+      "size": 12
+    },
+    {
+      "mark": "text",
+      "at": [
+        78,
+        752
+      ],
+      "text": "III. RELICS, PROOFS & CONTRADICTIONS",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "red",
+      "size": 12
+    }
+  ]
 }

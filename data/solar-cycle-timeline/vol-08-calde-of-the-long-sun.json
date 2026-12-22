@@ -1,54 +1,107 @@
 {
   "title": "Caldé of the Long Sun",
+  "unit": "book",
   "series": "The Book of the Long Sun",
+  "limits": "Chapter 1 through Chapter 10, Epilogue, and Cast Roster.",
   "sources": [
-    "Gene Wolfe, Caldé of the Long Sun (Tor, 1994), chs. 1–10 & Epilogue",
-    "Gene Wolfe, Epiphany of the Long Sun (Tor Orb, 1997), Books 3–4 of The Book of the Long Sun",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 1: THE SLAVES OF SCYLLA",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 2: SILK’S BACK!",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 5: MAIL",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 8: PEACE",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 9: VICTORY",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 10: CALDÉ SILK",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), EPILOGUE",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 3: A TESSERA FOR THE TUNNEL",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 6: THE BLIND GOD"
   ],
   "routes": [
     {
-      "name": "Caldé of the Long Sun",
-      "stops": [
-        "Silk as Caldé",
-        "Mint’s march",
-        "Airship"
-      ],
-      "note": "From the Lake Limna cavern quay to Silk’s acclamation, Blood’s fatal duel at Caldé’s Palace (ch. 10), General Mint’s underground march, and Saba’s dirigible.",
+      "name": "Volume 8 Chronological Tour",
+      "major": true,
+      "tint": "#9c6a22",
+      "time": "Hieraxday (30th Nemesis 332) through Phaesday and the Alameda vigil",
+      "note": "Follows Viron’s revolution from the storm that breaks the drought through Mint’s Cage Street charge, Trivigaunte’s bombs, and Blood’s death.",
       "refs": [
         0,
+        2,
+        3,
+        5,
+        6,
         1,
-        2
+        4
+      ],
+      "stops": [
+        "General Mint and Cage Street Uprising",
+        "Trivigaunte Airships and Caldé Silk"
       ],
       "visits": [
         {
-          "id": "vol-08-calde-of-the-long-sun/sc-calde-silk",
-          "place": "Silk as Caldé",
-          "label": "Silk as Caldé",
-          "locator": "Caldé chs. 1–10",
-          "note": "Silk’s rise to ruler and Blood’s fatal clash at the palace in ch. 10 form the dramatic fulcrum of Volume 8.",
+          "id": "b08-chrono/revolt",
+          "place": "General Mint and Cage Street Uprising",
+          "label": "Storm breaks drought; Mint leads revolt",
+          "locator": "LS3 Ch. 1–6",
+          "note": "On 30th Nemesis 332, Echidna drives timid Mint to charge Civil Guard floaters on Cage Street while wounded Silk rallies the quarters.",
           "refs": [
-            0
+            0,
+            1,
+            2
           ]
         },
         {
-          "id": "vol-08-calde-of-the-long-sun/sc-mint",
-          "place": "Mint’s march",
-          "label": "Mint’s march",
-          "locator": "Caldé chs. 4–10",
-          "note": "Quiet sibyl Mint steps into history as a reluctant rebel commander beneath Viron’s streets.",
+          "id": "b08-chrono/airships",
+          "place": "Trivigaunte Airships and Caldé Silk",
+          "label": "Alambrera bombed and Blood’s villa falls",
+          "locator": "LS3 Ch. 7–10, Epilogue",
+          "note": "Trivigaunte airships bomb Viron; Silk floats overhead granting amnesty, Blood dies confronting mother Marble, and Caldé Silk awaits Siyuf under a dimming sun.",
           "refs": [
-            0
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Auk & Mint Parallel War Lifeline",
+      "tint": "#785a30",
+      "time": "Hieraxday morning through Thelxday afternoon",
+      "note": "Synchronizes Auk’s blind subterranean trek with Chenille and Hammerstone against General Mint’s street battles above Viron.",
+      "refs": [
+        1,
+        7,
+        8,
+        3,
+        4,
+        2
+      ],
+      "stops": [
+        "General Mint and Cage Street Uprising",
+        "Trivigaunte Airships and Caldé Silk"
+      ],
+      "visits": [
+        {
+          "id": "b08-am/tunnel-march",
+          "place": "General Mint and Cage Street Uprising",
+          "label": "Concussed Auk wanders tunnels; Mint charges",
+          "locator": "LS3 Ch. 2–6",
+          "note": "As Mint shatters armored floaters on Cage Street, concussed Auk loses Chenille and Hammerstone in shiprock tunnels until blind Tartaros clasps his hand.",
+          "refs": [
+            1,
+            7,
+            2,
+            8
           ]
         },
         {
-          "id": "vol-08-calde-of-the-long-sun/sc-mint-airship",
-          "place": "Airship",
-          "label": "Airship",
-          "locator": "Caldé ch. 10 & Epilogue",
-          "note": "Capture aboard the hovering foreign dirigible lifts the action off Viron’s hillside into the central sky.",
+          "id": "b08-am/alambrera",
+          "place": "Trivigaunte Airships and Caldé Silk",
+          "label": "Auk breaches Alambrera as Mint holds Viron",
+          "locator": "LS3 Ch. 8–9",
+          "note": "Auk breaks into the Alambrera convict pit beneath falling airship bombs while Mint rides her white stallion against landing Trivigaunti troopers.",
           "refs": [
-            0
+            3,
+            4
           ]
         }
       ]

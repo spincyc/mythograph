@@ -1,65 +1,169 @@
 {
   "title": "Exodus from the Long Sun",
+  "unit": "book",
   "series": "The Book of the Long Sun",
+  "limits": "Cast Roster through Chapter 16, My Defense, and Afterward.",
   "sources": [
-    "Gene Wolfe, Exodus from the Long Sun (Tor, 1996), chs. 1–16 & Afterward",
-    "Gene Wolfe, Epiphany of the Long Sun (Tor Orb, 1997), Books 3–4 of The Book of the Long Sun",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 4: SWORDS OF SPHIGX",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 5: THE MAN FROM MAINFRAME",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 10: A LIFE FOR PAS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 11: LOVERS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 12: I’M AUK",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 14: THE BEST THIEVES IN THE WHORL",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 15: TO MAINFRAME!",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 16: EXODUS FROM THE LONG SUN",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), MY DEFENSE",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), AFTERWARD",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 2: HIS NAME IS HOSSAAN",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 13: MAKING PEACE"
   ],
   "routes": [
     {
-      "name": "Exodus from the Long Sun",
-      "stops": [
-        "Gondola",
-        "Plan of Pas",
-        "Silk stays",
-        "Quetzal’s advice"
-      ],
-      "note": "Ascent to Mainframe, Pas’s Exodus plan, Silk’s choice to remain with Hyacinth, and Quetzal’s parting counsel separating Blue from Green (ch. 16).",
+      "name": "Volume 9 Chronological Tour",
+      "major": true,
+      "tint": "#9c6a22",
+      "time": "Early winter occupation through Landing Day and fifteen years on Blue",
+      "note": "Charts Siyuf’s entry, Sand’s restoration of Pas, the hijacked airship flight to Mainframe, Viron’s tunnel exodus, and Horn’s defense on Lizard.",
       "refs": [
         0,
+        2,
+        6,
+        7,
+        8,
+        9,
         1,
-        2
+        3,
+        4,
+        5
+      ],
+      "stops": [
+        "Siyuf’s Entry and Captured Fliers",
+        "Sand’s Sacrifice Resurrects Pas",
+        "Airship Flight to Mainframe",
+        "Viron Tunnel Exodus and Landing Day",
+        "Horn Completes Book of Silk"
       ],
       "visits": [
         {
-          "id": "vol-09-exodus-from-the-long-sun/sc-gondola",
-          "place": "Gondola",
-          "label": "Gondola",
-          "locator": "Exodus chs. 1–5",
-          "note": "Volume 9 begins high inside the cylinder as the revolt turns into a race to evacuate.",
+          "id": "b09-chrono/siyuf",
+          "place": "Siyuf’s Entry and Captured Fliers",
+          "label": "Trivigaunte parade and Sciathan ambushed",
+          "locator": "LS4 Ch. 1–5",
+          "note": "Generalissimo Siyuf claims the center seat beside Caldé Silk on the Alameda while her cavalry ambush Mainframe Flier Sciathan outside Viron.",
           "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "b09-chrono/pas",
+          "place": "Sand’s Sacrifice Resurrects Pas",
+          "label": "Oratorium Abolitus and double wedding",
+          "locator": "LS4 Ch. 8–12",
+          "note": "Beneath Viron, Sergeant Sand sacrifices himself so twice-headed Pas speaks again; above, Silk weds Hyacinth and Auk weds Chenille in the Grand Manteion.",
+          "refs": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "b09-chrono/mainframe",
+          "place": "Airship Flight to Mainframe",
+          "label": "Saba’s airship hijacked to Mainframe",
+          "locator": "LS4 Ch. 13–16",
+          "note": "Captured after Siyuf raids the palace, Silk, Hyacinth, Horn, Nettle, and Sciathan seize Saba’s airship and watch Auk’s lander depart Mainframe.",
+          "refs": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "b09-chrono/exodus",
+          "place": "Viron Tunnel Exodus and Landing Day",
+          "label": "Snowstorm crater descent and Blue landfall",
+          "locator": "LS4 Ch. 16; My Defense",
+          "note": "In burning snowbound Viron, Silk resigns to Mint and vanishes while Quetzal leads refugees to the landers, dying as the ship turns toward Blue.",
+          "refs": [
+            7,
+            8
+          ]
+        },
+        {
+          "id": "b09-chrono/defense",
+          "place": "Horn Completes Book of Silk",
+          "label": "Horn signs My Defense on Lizard",
+          "locator": "LS4 My Defense; Afterward",
+          "note": "Roughly fifteen years past Landing Day, Horn corks his homemade ink on Lizard Island and spots a swift winged silhouette before rising Green.",
+          "refs": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Horn & Nettle Lifeline",
+      "tint": "#785a30",
+      "time": "Winter palace errands through Lizard Island maturity",
+      "note": "Follows young messenger Horn and sweetheart Nettle from renting parade stools through Mainframe’s roof to writing The Book of Silk.",
+      "refs": [
+        10,
+        0,
+        11,
+        7,
+        8,
+        9
+      ],
+      "stops": [
+        "Siyuf’s Entry and Captured Fliers",
+        "Airship Flight to Mainframe",
+        "Viron Tunnel Exodus and Landing Day",
+        "Horn Completes Book of Silk"
+      ],
+      "visits": [
+        {
+          "id": "b09-hn/parade",
+          "place": "Siyuf’s Entry and Captured Fliers",
+          "label": "Palace messenger and rented parade stools",
+          "locator": "LS4 Ch. 2, Ch. 4",
+          "note": "Former palaestra boy Horn runs dispatches for Caldé Silk while Nettle rents folding stools to Silk and Quetzal on the windy Alameda.",
+          "refs": [
+            10,
             0
           ]
         },
         {
-          "id": "vol-09-exodus-from-the-long-sun/sc-mainframe-pas",
-          "place": "Plan of Pas",
-          "label": "Plan of Pas",
-          "locator": "Exodus chs. 8–12",
-          "note": "Confronting the shattered digital pantheon lays bare why the Whorl was built in the first place.",
+          "id": "b09-hn/roof",
+          "place": "Airship Flight to Mainframe",
+          "label": "Horn interviews Silk over Mainframe",
+          "locator": "LS4 Ch. 13–16",
+          "note": "After bursting into Silk’s parley to warn of Trivigaunti soldiers, Horn and Nettle float tethered outside the airship interviewing Silk for their chronicle.",
           "refs": [
-            0
+            11,
+            7
           ]
         },
         {
-          "id": "vol-09-exodus-from-the-long-sun/sc-silk-stays",
-          "place": "Silk stays",
-          "label": "Silk stays",
-          "locator": "Exodus chs. 15–16",
-          "note": "Silk’s devotion to Hyacinth keeps him aboard the emptying ship even as his people descend.",
+          "id": "b09-hn/tunnel-birth",
+          "place": "Viron Tunnel Exodus and Landing Day",
+          "label": "Tunnel march with Quetzal to Blue",
+          "locator": "LS4 My Defense",
+          "note": "Delivering Silk’s parting word to Quetzal, Horn and Nettle survive the tunnel skirmish and cross the abyss to settle Blue.",
           "refs": [
-            0
+            8
           ]
         },
         {
-          "id": "vol-09-exodus-from-the-long-sun/sc-whorl-exodus",
-          "place": "Quetzal’s advice",
-          "label": "Quetzal’s advice",
-          "locator": "Exodus ch. 16 & Afterward",
-          "note": "Horn’s closing record highlights how rejecting Quetzal’s counsel sent Viron’s landers to Blue instead of Green.",
+          "id": "b09-hn/lizard-mill",
+          "place": "Horn Completes Book of Silk",
+          "label": "Nettle edits and Sinew hunts offshore",
+          "locator": "LS4 My Defense; Afterward",
+          "note": "With Sinew grown old enough to paddle a coracle solo, Horn and Nettle finish copying their chronicle as Green nears conjunction.",
           "refs": [
-            0
+            8,
+            9
           ]
         }
       ]

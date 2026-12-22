@@ -1,76 +1,159 @@
 {
   "title": "The Sword of the Lictor",
+  "unit": "book",
   "series": "The Book of the New Sun",
+  "limits": "Epigraph through Chapter 38 and Provincial Administration Appendix.",
   "sources": [
-    "Gene Wolfe, The Sword of the Lictor (Tor, 1982), chs. 1–38",
-    "Gene Wolfe, Sword & Citadel (Tor Orb, 1994), Books 3–4 of The Book of the New Sun",
-    "Michael Andre-Driussi, Lexicon Urthus: A Dictionary for the Urth Cycle (Sirius Fiction, 1994; 2nd ed., 2008)"
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 1: master of the house of chains, pp. 5–11",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 9: the salamander, pp. 54–58",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 12: following the flood, pp. 71–76",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 16: the alzabo, pp. 98–104",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 17: the sword of the lictor, pp. 105–110",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 21: the duel of magic, pp. 134–140",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 25: typhon and piaton, pp. 161–166",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 24: the corpse, pp. 154–160",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 26: the eyes of the world, pp. 167–172",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 33: ossipago, barbatus, and famulimus, pp. 209–214",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 37: terminus est, pp. 232–235",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 38: the claw, pp. 236–240",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 34: masks, pp. 215–220",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 31: the people of the lake, pp. 197–202"
   ],
   "routes": [
     {
-      "name": "The Sword of the Lictor",
-      "stops": [
-        "Thrax",
-        "Casdoe’s house",
-        "Little Severian",
-        "Mt. Typhon",
-        "Lake Diuturna"
-      ],
-      "note": "Lictor Severian’s flight from Thrax across Casdoe’s house and mountain cairn to Mount Typhon and Baldanders’s castle at Lake Diuturna.",
+      "name": "Volume 3 Chronological Tour",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "Early to late summer",
+      "note": "Follows Severian’s brief tenure in Thrax, his flight through the northern peaks, Mount Typhon’s confrontation, and Baldanders’s fall.",
       "refs": [
         0,
+        3,
+        6,
+        10,
         1,
-        2
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11
+      ],
+      "stops": [
+        "Lictor of Thrax and Mountain Flight",
+        "Mountain Alzabo and Little Severian",
+        "Typhon’s Empire and Mount Typhon",
+        "Mount Typhon Awakened and Slain",
+        "Baldanders’s Castle and Claw Shattered"
       ],
       "visits": [
         {
-          "id": "vol-03-the-sword-of-the-lictor/sc-thrax-cyriaca",
-          "place": "Thrax",
-          "label": "Thrax",
-          "locator": "Sword chs. 1–10",
-          "note": "Compassionate disobedience repeats Severian’s Nessus exile, driving him out of Thrax into the high passes.",
+          "id": "b03-chrono/thrax",
+          "place": "Lictor of Thrax and Mountain Flight",
+          "label": "Mercy in Thrax and mountain flight",
+          "locator": "NS3 Ch. 1–13",
+          "note": "Refusing to execute Cyriaca inside the Vincula, Severian leaves Dorcas behind after Hethor’s salamander burns the inn and flees north.",
           "refs": [
-            0
+            0,
+            1,
+            2
           ]
         },
         {
-          "id": "vol-03-the-sword-of-the-lictor/sc-alzabo",
-          "place": "Casdoe’s house",
-          "label": "Casdoe’s house",
-          "locator": "Sword chs. 14–17",
-          "note": "Two back-to-back mountain chapters keep the domestic voice-mimicry horror separate from the morning road ambush.",
+          "id": "b03-chrono/cabin",
+          "place": "Mountain Alzabo and Little Severian",
+          "label": "Alzabo siege and orphaned boy",
+          "locator": "NS3 Ch. 14–21",
+          "note": "After slaying the composite alzabo that kills widow Casdoe, Severian takes Little Severian northward through a duel of mountain sorcerers.",
           "refs": [
-            0
+            3,
+            4,
+            5
           ]
         },
         {
-          "id": "vol-03-the-sword-of-the-lictor/sc-little-severian",
-          "place": "Little Severian",
-          "label": "Little Severian",
-          "locator": "Sword chs. 18–23",
-          "note": "The orphan who survived the cairn meets a sudden end only after reaching the colossal carved rock.",
+          "id": "b03-chrono/typhon-lore",
+          "place": "Typhon’s Empire and Mount Typhon",
+          "label": "Typhon remembers solar collapse",
+          "locator": "NS3 Ch. 25",
+          "note": "Revived in his silver dome, ancient Typhon recalls ruling many stars until Urth’s sun cooled abruptly and his captains fled.",
           "refs": [
-            0
+            6
           ]
         },
         {
-          "id": "vol-03-the-sword-of-the-lictor/sc-typhon-awakes",
-          "place": "Mt. Typhon",
-          "label": "Mt. Typhon",
-          "locator": "Sword chs. 25–26",
-          "note": "Here New Sun quietly introduces the ancient ruler whose starship dominates the four Long Sun books.",
+          "id": "b03-chrono/typhon-death",
+          "place": "Mount Typhon Awakened and Slain",
+          "label": "Temptation in the carved mountain eye",
+          "locator": "NS3 Ch. 24–26",
+          "note": "Grieving Little Severian’s incineration by the statue’s ring, Severian rejects Typhon’s vassal oath and strikes grafted host Piaton down.",
           "refs": [
-            0
+            7,
+            8
           ]
         },
         {
-          "id": "vol-03-the-sword-of-the-lictor/sc-lake-diuturna",
-          "place": "Lake Diuturna",
-          "label": "Lake Diuturna",
-          "locator": "Sword chs. 27–38",
-          "note": "The third volume ends with the Claw broken and the Hierodules’ counter-directional timeline hinting at Yesod.",
+          "id": "b03-chrono/castle",
+          "place": "Baldanders’s Castle and Claw Shattered",
+          "label": "Hierodules and duel on Diuturna",
+          "locator": "NS3 Ch. 31–38",
+          "note": "At Baldanders’s lakeside castle, backward-moving Hierodules salute Severian; combat snaps Terminus Est and cracks the Claw’s sapphire shell.",
           "refs": [
-            0
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Typhon & Baldanders Lifeline",
+      "tint": "#6e4a3a",
+      "time": "Ancient monarchy to Lake Diuturna",
+      "note": "Contrasts two titans seeking immortality on Urth: surgical monarch Typhon and ever-growing savant Baldanders.",
+      "refs": [
+        6,
+        8,
+        13,
+        10,
+        12
+      ],
+      "stops": [
+        "Typhon’s Empire and Mount Typhon",
+        "Mount Typhon Awakened and Slain",
+        "Baldanders’s Castle and Claw Shattered"
+      ],
+      "visits": [
+        {
+          "id": "b03-titans/typhon-graft",
+          "place": "Typhon’s Empire and Mount Typhon",
+          "label": "Typhon’s head grafted onto Piaton",
+          "locator": "NS3 Ch. 25",
+          "note": "Centuries before the Autarchy, dying Typhon seizes a strong slave’s body and lies desiccated in automated suspension awaiting renewal.",
+          "refs": [
+            6
+          ]
+        },
+        {
+          "id": "b03-titans/typhon-end",
+          "place": "Mount Typhon Awakened and Slain",
+          "label": "Cataphracts salute the Claw, not Typhon",
+          "locator": "NS3 Ch. 26",
+          "note": "When Typhon shields only his own face, Severian kills Piaton’s heart, ending the ancient emperor before his own metal automata.",
+          "refs": [
+            8
+          ]
+        },
+        {
+          "id": "b03-titans/baldanders",
+          "place": "Baldanders’s Castle and Claw Shattered",
+          "label": "Baldanders plunges into Lake Diuturna",
+          "locator": "NS3 Ch. 34–37",
+          "note": "Still growing to escape death, Baldanders battles Severian with a singing mace before dropping into the lake to join ocean powers.",
+          "refs": [
+            12,
+            10
           ]
         }
       ]

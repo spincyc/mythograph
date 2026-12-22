@@ -32,10 +32,10 @@ test("Dark has separate outcomes at the apocalypse and the 1971 bridge", () => {
 
 test("Wolfe’s two journeys distinguish calendar reversal from a projected second crossing", () => {
   const g = load("solar-cycle");
-  assert.ok(event(g, "sc-conciliator").t < event(g, "sc-yesod-trial").t);
-  assert.equal(link(g, "sc-yesod-trial", "sc-conciliator").kind, "time-jump");
-  assert.equal(link(g, "sc-dorp", "sc-silkhorn-visit").kind, "world-hop");
-  assert.ok(event(g, "sc-cilinia").t > event(g, "sc-dorp").t);
+  assert.ok(event(g, "sc-conciliator-gyoll").t < event(g, "sc-yesod-trial").t);
+  assert.equal(link(g, "sc-dis-tender-jump", "sc-conciliator-gyoll").kind, "retrograde");
+  assert.equal(link(g, "sc-west-pole-gaon", "sc-rajan-gaon").kind, "world-hop");
+  assert.ok(event(g, "sc-severian-cilinia").t > event(g, "sc-dorp-trial").t);
   const p = load("pirate-freedom");
   assert.equal(link(p, "pf-ignacio-guards", "pf-gulf-return").kind, "time-jump");
   assert.equal(link(p, "pf-ignacio-plan", "pf-ignacio-guards").certainty, "inferred");

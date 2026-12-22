@@ -1,181 +1,245 @@
 {
+  "chart": "land",
   "allEstimated": true,
-  "symbolScale": 0.84,
-  "boundaries": [
-    [
-      [
-        750,
-        574
-      ],
-      [
-        786,
-        576
-      ],
-      [
-        790,
-        578
-      ],
-      [
-        826,
-        608
-      ],
-      [
-        829,
-        612
-      ],
-      [
-        854,
-        654
-      ],
-      [
-        855,
-        658
-      ],
-      [
-        848,
-        712
-      ],
-      [
-        846,
-        716
-      ],
-      [
-        834,
-        774
-      ],
-      [
-        831,
-        778
-      ],
-      [
-        792,
-        816
-      ],
-      [
-        788,
-        818
-      ],
-      [
-        734,
-        834
-      ],
-      [
-        730,
-        834
-      ],
-      [
-        678,
-        822
-      ],
-      [
-        674,
-        819
-      ],
-      [
-        648,
-        774
-      ],
-      [
-        646,
-        770
-      ],
-      [
-        622,
-        716
-      ],
-      [
-        621,
-        712
-      ],
-      [
-        624,
-        652
-      ],
-      [
-        627,
-        648
-      ],
-      [
-        662,
-        606
-      ],
-      [
-        666,
-        603
-      ],
-      [
-        714,
-        576
-      ],
-      [
-        718,
-        575
-      ],
-      [
-        750,
-        574
-      ]
-    ],
-    [
-      [
-        654,
-        22
-      ],
-      [
-        754,
-        19
-      ],
-      [
-        872,
-        21
-      ],
-      [
-        1002,
-        23
-      ],
-      [
-        1142,
-        21
-      ],
-      [
-        1282,
-        24
-      ],
-      [
-        1378,
-        24
-      ]
-    ]
-  ],
-  "compass": [
-    150,
-    452
-  ],
-  "cartouche": [
-    259,
-    760
-  ],
-  "ships": [
-    [
-      253,
-      632,
-      0.65
-    ],
-    [
-      115,
-      167,
-      0.56
-    ]
-  ],
-  "note": "Severian’s southern-hemisphere Commonwealth stretches along the western cordillera from polar Ice Isles and Glacies in the south through Nessus and the River Gyoll to Saltus, Thrax, Mount Typhon, Orithyia, and the hot equatorial jungles bordering Ascia and the River Uroboros. Inside Nessus, the Botanic Gardens enclose the Sand Garden, Jungle Garden, and Lake of Birds before opening onto Abban’s Inn of Lost Loves and the Sanguinary Field. Master Ash’s Last House shifts across futures, Brook Madregot bridges Typhon’s age to Severian’s Cenotaph, and Juturna’s underwater passage between House Absolute and the drowned Citadel stays untraced.",
-  "sources": [
-    "Gene Wolfe, The Shadow of the Torturer (Tor, 1980), chs. 1–35",
-    "Gene Wolfe, The Claw of the Conciliator (Tor, 1981), chs. 1–31",
-    "Gene Wolfe, The Sword of the Lictor (Tor, 1982), chs. 1–38",
-    "Gene Wolfe, The Citadel of the Autarch (Tor, 1983), chs. 1–38",
-    "Gene Wolfe, The Urth of the New Sun (Tor, 1987), chs. 1–51",
-    "Michael Andre-Driussi, Lexicon Urthus: A Dictionary for the Urth Cycle (Sirius Fiction, 1994; 2nd ed., 2008)"
-  ],
   "climate": "south",
-  "brief": "docs/briefs/memory.md#solar-cycle"
+  "symbolScale": 0.94,
+  "compass": [284, 862],
+  "cartouche": [204, 86],
+  "scale": { "label": "100 leagues", "units": "leagues", "width": 108 },
+  "ships": [[386,746,0.84], [1216,756,0.8]],
+  "boundaries": [
+    [[392,226], [412,312], [404,412], [414,514], [394,614], [338,696], [242,768]]
+  ],
+  "structures": [
+    { "points": [[264,384], [283,401], [278,427], [264,417]], "kind": "glass", "tint": "#dde3ec" },
+    { "points": [[264,384], [245,401], [250,427], [264,417]], "kind": "glass", "tint": "#c6d0de" },
+    { "points": [[264,398], [274,408], [271,422], [257,422], [254,408]], "kind": "glass", "tint": "#edf1f7" },
+    { "points": [[259,416], [269,416], [267.5,434], [260.5,434]], "kind": "metal", "tint": "#8591a2" },
+    {
+      "points": [
+        [124.5,268], [123.4,272.3], [120.3,275.4], [116,276.5], [111.8,275.4], [108.6,272.3], [107.5,268],
+        [108.6,263.8], [111.8,260.6], [116,259.5], [120.3,260.6], [123.4,263.8]
+      ],
+      "kind": "interior",
+      "tint": "#6fa37e"
+    },
+    {
+      "points": [
+        [317.5,262], [316.4,265.2], [313.7,267.2], [310.3,267.2], [307.6,265.2], [306.5,262], [307.6,258.8],
+        [310.3,256.8], [313.7,256.8], [316.4,258.8]
+      ],
+      "kind": "metal",
+      "tint": "#96a3b5"
+    }
+  ],
+  "lines": [
+    { "points": [[264,380], [264,438]], "kind": "shaft", "weight": 1.2 },
+    { "points": [[243,401], [285,401]], "kind": "cable", "weight": 0.9 },
+    { "points": [[249,427], [264,384], [279,427]], "kind": "cable", "weight": 0.8 },
+    { "points": [[64,294], [116,268], [182,256], [248,254], [312,262], [364,280]], "kind": "guide", "weight": 0.9 },
+    { "points": [[298,265], [312,262], [326,259]], "kind": "guide", "weight": 0.9 }
+  ],
+  "note": "Follows Severian’s unbroken routes across all five books from the Citadel of Nessus through Saltus, House Absolute, canyon-walled Thrax, Mount Typhon, Lake Diuturna, the Orithyia front, Tzadkiel’s starship, Yesod, and flooded Ushas. Relative positions reflect southern-hemisphere geography, river courses, and travel times; unmapped stretches and temporal jumps through Brook Madregot carry explicit break notes.",
+  "sources": [
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), the shadow of the torturer, p. 3",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 1: resurrection and death, pp. 5–12",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 2: severian, pp. 13–19",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 3: the autarch’s face, pp. 20–27",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 4: triskele, pp. 28–35",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 5: the picture-cleaner and others, pp. 36–42",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 6: the master of the curators, pp. 43–53",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 7: the traitress, pp. 54–63",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 8: the conversationalist, pp. 64–70",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 9: the house azure, pp. 71–77",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 10: the last year, pp. 78–84",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 11: the feast, pp. 85–90",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 12: the traitor, pp. 91–97",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 13: the lictor of thrax, pp. 98–104",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 14: terminus est, pp. 105–111",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 15: baldanders, pp. 112–120",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 16: the rag shop, pp. 121–127",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 17: the challenge, pp. 128–133",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 18: the destruction of the altar, pp. 134–141",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 19: the botanic gardens, pp. 142–149",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 20: father inire’s mirrors, pp. 150–157",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 21: the hut in the jungle, pp. 158–164",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 22: dorcas, pp. 165–170",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 23: hildegrin, pp. 171–177",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 24: the flower of dissolution, pp. 178–184",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 25: the inn of lost loves, pp. 185–192",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 26: sennet, pp. 193–198",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 27: is he dead?, pp. 199–204",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 28: carnifex, pp. 205–211",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 29: agilus, pp. 212–217",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 30: night, pp. 218–223",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 31: the shadow of the torturer, pp. 224–229",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 32: the play, pp. 230–237",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 33: five legs, pp. 238–243",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 34: morning, pp. 244–248",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 35: hethor, pp. 249–260",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), the claw of the conciliator, p. 263",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 1: the village of saltus, pp. 265–271",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 2: the man in the dark, pp. 272–277",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 3: the showman’s tent, pp. 278–284",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 4: the bouquet, pp. 285–293",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 5: the bourne, pp. 294–300",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 6: blue light, pp. 301–307",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 7: the assassins, pp. 308–315",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 8: the cultellarii, pp. 316–322",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 9: the liege of leaves, pp. 323–328",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 10: thea, pp. 329–336",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 11: thecla, pp. 337–344",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 12: the notules, pp. 345–350",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 13: the claw of the conciliator, pp. 351–356",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 14: the antechamber, pp. 357–362",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 15: fool’s fire, pp. 363–369",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 16: jonas, pp. 370–377",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 17: the tale of the student and his son, pp. 378–391",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 18: mirrors, pp. 392–399",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 19: closets, pp. 400–405",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 20: pictures, pp. 406–412",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 21: hydromancy, pp. 413–419",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 22: personifications, pp. 420–427",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 23: jolenta, pp. 428–433",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 24: dr. talos’s play: eschatology and genesis, pp. 434–454",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 25: the attack on the hierodules, pp. 455–460",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 26: parting, pp. 461–469",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 27: toward thrax, pp. 470–475",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 28: the odalisque of abaia, pp. 476–482",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 29: the herdsmen, pp. 483–489",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 30: the badger again, pp. 490–496",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 31: the cleansing, pp. 497–510",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), the sword of the lictor, p. 3",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 1: master of the house of chains, pp. 5–11",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 2: upon the cataract, pp. 12–17",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 3: outside the jacal, pp. 18–24",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 4: in the bartizan of the vincula, pp. 25–31",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 5: cyriaca, pp. 32–37",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 6: the library of the citadel, pp. 38–43",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 7: attractions, pp. 44–48",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 8: upon the cliff, pp. 49–53",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 9: the salamander, pp. 54–58",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 10: lead, pp. 59–62",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 11: the hand of the past, pp. 63–70",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 12: following the flood, pp. 71–76",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 13: into the mountains, pp. 77–83",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 14: the widow’s house, pp. 84–90",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 15: he is ahead of you!, pp. 91–97",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 16: the alzabo, pp. 98–104",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 17: the sword of the lictor, pp. 105–110",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 18: severian and severian, pp. 111–117",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 19: the tale of the boy called frog, pp. 118–126",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 20: the circle of the sorcerers, pp. 127–133",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 21: the duel of magic, pp. 134–140",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 22: the skirts of the mountain, pp. 141–147",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 23: the cursed town, pp. 148–153",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 24: the corpse, pp. 154–160",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 25: typhon and piaton, pp. 161–166",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 26: the eyes of the world, pp. 167–172",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 27: on high paths, pp. 173–179",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 28: the hetman’s dinner, pp. 180–186",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 29: the hetman’s boat, pp. 187–191",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 30: natrium, pp. 192–196",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 31: the people of the lake, pp. 197–202",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 32: to the castle, pp. 203–208",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 33: ossipago, barbatus, and famulimus, pp. 209–214",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 34: masks, pp. 215–220",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 35: the signal, pp. 221–226",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 36: the fight in the bailey, pp. 227–231",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 37: terminus est, pp. 232–235",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 38: the claw, pp. 236–240",
+    "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), appendix: a note on provincial administration, pp. 241–243",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 1: the dead soldier, pp. 247–252",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 2: the living soldier, pp. 253–257",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 3: through dust, pp. 258–262",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 4: fever, pp. 263–268",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 5: the lazaret, pp. 269–273",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 6: miles, foila, melito, and hallvard, pp. 274–281",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 7: hallvard’s story—, pp. 282–286",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 8: the pelerine, pp. 287–292",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 9: melito’s story—, pp. 293–298",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 10: ava, pp. 299–305",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 11: loyal to the group of seventeen’s story—, pp. 306–311",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 12: winnoc, pp. 312–319",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 13: foila’s story—, pp. 320–327",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 14: mannea, pp. 328–333",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 15: the last house, pp. 334–338",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 16: the anchorite, pp. 339–343",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 17: ragnarok—, pp. 344–350",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 18: foila’s request, pp. 351–356",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 19: guasacht, pp. 357–364",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 20: patrol, pp. 365–372",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 21: deployment, pp. 373–377",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 22: battle, pp. 378–387",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 23: the pelagic argosy sights land, pp. 388–393",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 24: the flier, pp. 394–401",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 25: the mercy of agia, pp. 402–410",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 26: above the jungle, pp. 411–416",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 27: before vodalus, pp. 417–420",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 28: on the march, pp. 421–425",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 29: autarch of the common-wealth, pp. 426–431",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 30: the corridors of time, pp. 432–436",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 31: the sand garden, pp. 437–444",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 32: the *samru*, pp. 445–451",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 33: the citadel of the autarch, pp. 452–458",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 34: the key to the universe, pp. 459–467",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 35: father inire’s letter, pp. 468–474",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 36: of bad gold and burning, pp. 475–480",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 37: across the river again, pp. 481–490",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 38: resurrection, pp. 491–494",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), appendix: the arms of the autarch and the ships of the hierodules, pp. 495–497",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Epigraph",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 1: The Mainmast",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 2: The Fifth Sailor",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 3: The Cabin",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 4: The Citizens of the Sails",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 5: The Hero and the Hierodules",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 6: A Death and the Dark",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 7: A Death in the Light",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 8: The Empty Sleeve",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 9: The Empty Air",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 10: Interlude",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 11: Skirmish",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 12: The Semblance",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 13: The Battles",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 14: The End of the Universe",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 15: Yesod",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 16: The Epitome",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 17: The Isle",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 18: The Examination",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 19: Silence",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 20: The Coiled Room",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 21: Tzadkiel",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 22: Descent",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 23: The Ship",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 24: The Captain",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 25: Passion and the Passageway",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 26: Gunnie and Burgundofara",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 27: The Return to Urth",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 28: The Village Beside the Stream",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 29: Among the Villagers",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 30: Ceryx",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 31: Zama",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 32: To the Alcyone",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 33: Aboard the Alcyone",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 34: Saltus Again",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 35: Nessus Again",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 36: The Citadel Again",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 37",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 38: To the Tomb of the Monarch",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 39: The Claw of the Conciliator Again",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 40: The Brook Beyond Briah",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 41: Severian from His Cenotaph",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 42: Ding, Dong, Ding!",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 43: The Evening Tide",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 44: The Morning Tide",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 45: The Boat",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 46: The Runaway",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 47: The Sunken City",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 48: Old Lands and New",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 49: Apu-Punchau",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 50: Darkness in the House of Day",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 51: The Urth of the New Sun",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Appendix: The Miracle of Apu-Punchau"
+  ]
 }

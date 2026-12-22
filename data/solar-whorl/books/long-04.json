@@ -1,247 +1,731 @@
 {
   "title": "Exodus from the Long Sun",
+  "unit": "book",
   "series": "The Book of the Long Sun",
+  "limits": "Cast glossary, all 16 chapters, My Defense, and Afterward through the flight to Mainframe and exodus to Blue.",
   "sources": [
-    "Gene Wolfe, Exodus from the Long Sun (Tor, 1996), chs. 1–16 & Afterward",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 1: BACK FROM DEATH",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 2: HIS NAME IS HOSSAAN",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 4: SWORDS OF SPHIGX",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 7: THE BROWN MECHANICS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 5: THE MAN FROM MAINFRAME",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 9: A PIECE OF PAS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 10: A LIFE FOR PAS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 11: LOVERS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 12: I’M AUK",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 13: MAKING PEACE",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 14: THE BEST THIEVES IN THE WHORL",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 15: TO MAINFRAME!",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 16: EXODUS FROM THE LONG SUN",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), GODS, PERSONS, AND ANIMALS MENTIONED IN THE TEXT",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), MY DEFENSE",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), AFTERWARD",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 6: IN SPIDER’S WEB",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 8: TO SAVE YOUR LIFE",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 3: THE FIRST THEOPHANY ON THELXDAY"
   ],
   "routes": [
     {
       "name": "Patera Silk",
+      "major": true,
+      "tint": "#a82924",
+      "time": "Winter caldéship through airship mutiny, Mainframe summit, and snowbound vanishing",
+      "aliases": ["Caldé Silk", "Silk"],
+      "note": "Unbroken culminating arc from Orchid’s parley and Palatine governance to airship hijacking, weightless Mainframe, and snowbound disappearance.",
+      "refs": [13, 0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10, 11, 12],
       "stops": [
-        "Trivigaunte Airship",
-        "Mainframe",
-        "Lander Bays",
-        "Mainframe"
-      ],
-      "note": "Ascends aboard Saba’s airship to Mainframe at the East Pole, restores Pas with Auk’s recovered fragment, oversees the Exodus at the Lander Bays, and stays behind aboard the Whorl with Hyacinth.",
-      "refs": [
-        0,
-        1
+        "Orchid’s Yellow House",
+        "Sun Street Manteion",
+        "Caldé’s Palace",
+        "The Alameda",
+        "Viron Talus Foundry",
+        "Caldé’s Palace",
+        "Gold Street",
+        "Blood’s Villa",
+        "Grand Manteion",
+        "Ermine’s",
+        "The Juzgado",
+        "Caldé’s Palace",
+        "Trivigaunti Camp",
+        "General Saba’s Airship",
+        "Eastern Rocky Desert",
+        "Mainframe & The Pylon",
+        "Mountains That Look at Mountains",
+        "Viron",
+        "Burned Quarter"
       ],
       "visits": [
         {
-          "id": "patera-silk/trivigaunte-airship-1",
-          "place": "Trivigaunte Airship",
-          "label": "Trivigaunte Airship",
-          "locator": "Exodus · chs. 1–4",
-          "note": "Rides General Saba’s airship upward through the interior sky with Hyacinth and Oreb.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls4-orchids-parley",
+          "place": "Orchid’s Yellow House",
+          "label": "Parleys with Orchid and Chenille",
+          "locator": "LS4 Ch. 1–2",
+          "note": "Rushing through winter wind in the caldé’s curtained litter down Music Street, Silk enters Orchid’s former manteion to confer upstairs.",
+          "refs": [0, 1]
         },
         {
-          "id": "patera-silk/mainframe-2",
-          "place": "Mainframe",
-          "label": "Mainframe",
-          "locator": "Exodus · chs. 5–11",
-          "note": "Enters Mainframe’s crystal core and uncovers Pas’s long-planned Exodus to Blue and Green.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "silk/ls4-manteion-arbor",
+          "place": "Sun Street Manteion",
+          "label": "Finds Marble’s severed hand and Hossaan",
+          "locator": "LS4 Ch. 2",
+          "note": "Slipping through the narrow gap between manteion and cenoby in wintry air, Silk inspects Marble’s sheared arm inside Hossaan’s floater.",
+          "refs": [1]
         },
         {
-          "id": "patera-silk/lander-bays-3",
-          "place": "Lander Bays",
-          "label": "Lander Bays",
-          "locator": "Exodus · chs. 12–15",
-          "note": "Guides Viron’s evacuees toward the East Pole Lander Bays while Quetzal is unmasked.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls4-palace-reopening",
+          "place": "Caldé’s Palace",
+          "label": "Reopens palace for Saba’s coffee",
+          "locator": "LS4 Ch. 2",
+          "note": "Arriving on the Palatine less than an hour after reopening, Silk hosts General Saba while Mucor speaks unexpectedly from an ornate mirror.",
+          "refs": [1]
         },
         {
-          "id": "patera-silk/mainframe-4",
-          "place": "Mainframe",
-          "label": "Mainframe",
-          "locator": "Exodus · ch. 16 & Afterward",
-          "note": "Remains aboard the darkening Whorl with Hyacinth as the landers cast off.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls4-alameda-review",
+          "place": "The Alameda",
+          "label": "Reviews Siyuf’s Trivigaunti columns",
+          "locator": "LS4 Ch. 4",
+          "note": "Robed at the Juzgado in the Cloak of Lawful Governance, Silk shivers on the reviewing stand as Siyuf claims the center.",
+          "refs": [2]
+        },
+        {
+          "id": "silk/ls4-foundry-visit",
+          "place": "Viron Talus Foundry",
+          "label": "Orders four war taluses in rain",
+          "locator": "LS4 Ch. 7",
+          "note": "Limping under borrowed umbrellas through Director Swallow’s muddy yard, Silk inspects a tunnel talus corpse and orders new machines.",
+          "refs": [3]
+        },
+        {
+          "id": "silk/ls4-palace-dinner",
+          "place": "Caldé’s Palace",
+          "label": "Issues demobilization at tense dinner",
+          "locator": "LS4 Ch. 5, 9–10",
+          "note": "Reviewing tunnel playback in the monitor room, Silk announces demobilization at a fourteen-place dinner until Mucor alerts him to Hyacinth.",
+          "refs": [4, 5, 6]
+        },
+        {
+          "id": "silk/ls4-gold-street-reunion",
+          "place": "Gold Street",
+          "label": "Intercepts Hyacinth amid night crowds",
+          "locator": "LS4 Ch. 11",
+          "note": "Swerving Hossaan’s roaring floater past gilded litters, Silk stops on Gold Street to reunite with Hyacinth and retrieve runaway Tick.",
+          "refs": [7]
+        },
+        {
+          "id": "silk/ls4-bloods-hossaan",
+          "place": "Blood’s Villa",
+          "label": "Confronts spy Hossaan in dark hall",
+          "locator": "LS4 Ch. 11",
+          "note": "Flying out to recover Hyacinth’s belongings from the wrecked estate, Silk exposes Hossaan’s treachery outside her shadowed second-floor suite.",
+          "refs": [7]
+        },
+        {
+          "id": "silk/ls4-grand-manteion-wedding",
+          "place": "Grand Manteion",
+          "label": "Marries Hyacinth as Marble heals",
+          "locator": "LS4 Ch. 11",
+          "note": "Bearing Quetzal’s dispensation, Silk brings Hyacinth and Xiphias to Viron’s cathedral while Incus welds Marble’s severed right hand nearby.",
+          "refs": [7]
+        },
+        {
+          "id": "silk/ls4-ermines-astral",
+          "place": "Ermine’s",
+          "label": "Surveys Viron in astral night flight",
+          "locator": "LS4 Ch. 12",
+          "note": "Slipping quietly from Hyacinth’s bed to bathe, Silk drifts out of body above Ermine’s, the palace, enemy tents, and the Grand Manteion.",
+          "refs": [8]
+        },
+        {
+          "id": "silk/ls4-juzgado-rescue",
+          "place": "The Juzgado",
+          "label": "Extracts Auk and Sciathan by floater",
+          "locator": "LS4 Ch. 12",
+          "note": "Spotting Auk’s red undershirt waved from a cell window, Silk swoops his black floater along Cage Street to scoop up the escapees.",
+          "refs": [8]
+        },
+        {
+          "id": "silk/ls4-palace-surrender",
+          "place": "Caldé’s Palace",
+          "label": "Surrenders to buy allies’ escape",
+          "locator": "LS4 Ch. 13",
+          "note": "Facing Loris’s chem proxy and an approaching Trivigaunti raid, Silk lets Auk’s companions slip out the side door before yielding.",
+          "refs": [9]
+        },
+        {
+          "id": "silk/ls4-camp-hoist",
+          "place": "Trivigaunti Camp",
+          "label": "Hoisted aloft in wire boarding cage",
+          "locator": "LS4 Ch. 14",
+          "note": "Packed tightly with seven fellow captives inside the swinging wire basket, airsickness strikes Silk as cables haul them upward.",
+          "refs": [10]
+        },
+        {
+          "id": "silk/ls4-airship-sabotage",
+          "place": "General Saba’s Airship",
+          "label": "Climbs cable and cripples half engines",
+          "locator": "LS4 Ch. 14",
+          "note": "Stepping barefoot onto the gondola roof over fog-hidden Lake Limna, Silk climbs a suspension cable into the hull to stall four engines.",
+          "refs": [10]
+        },
+        {
+          "id": "silk/ls4-desert-takeover",
+          "place": "Eastern Rocky Desert",
+          "label": "Seizes helm after gun-deck shot",
+          "locator": "LS4 Ch. 14–15",
+          "note": "When Auk’s rear-deck shot sparks liftoff eight cubits above desert sand, Hyacinth blinds the pilot and Silk grabs the cockpit controls.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "silk/ls4-mainframe-summit",
+          "place": "Mainframe & The Pylon",
+          "label": "Watches Auk’s lander depart Whorl",
+          "locator": "LS4 Ch. 15–16",
+          "note": "Crossing eastern forests and a Pas-shaped city, Silk drifts weightless inside Mainframe’s slabs and watches Auk’s lander leave for Blue.",
+          "refs": [11, 12]
+        },
+        {
+          "id": "silk/ls4-mountains-gravity",
+          "place": "Mountains That Look at Mountains",
+          "label": "Regains weight over lamprey peaks",
+          "locator": "LS4 Ch. 16",
+          "note": "Tethered atop the forward gondola roof deck with Horn and Nettle, Silk feels gravity return above the concentric mountain rings.",
+          "refs": [12]
+        },
+        {
+          "id": "silk/ls4-viron-fisc",
+          "place": "Viron",
+          "label": "Empties treasury for exodus landers",
+          "locator": "LS4 Ch. 16",
+          "note": "Landed honorably under Saba’s sworn oath, Silk drains Viron’s fisc vaults of circuit-bearing money cards to repair the waiting landers.",
+          "refs": [12]
+        },
+        {
+          "id": "silk/ls4-burned-quarter-vanish",
+          "place": "Burned Quarter",
+          "label": "Sends Horn below and enters blizzard",
+          "locator": "LS4 Ch. 16",
+          "note": "Riding double with Hyacinth to the bomb-blasted tunnel rim, Silk orders Horn underground and vanishes into snow searching for her.",
+          "refs": [12]
         }
       ]
     },
     {
-      "name": "Horn & Nettle (Blue Exodus)",
+      "name": "Horn",
+      "tint": "#b86b1e",
+      "time": "Palace messenger through airship voyage, tunnel exodus, and lander crossing to Blue",
+      "aliases": ["Chronicler Horn"],
+      "note": "Young scribe who flies east to Mainframe, marches with dying Quetzal beneath Viron, and overrides course to settle Blue.",
+      "refs": [13, 4, 9, 10, 11, 12, 14, 15],
       "stops": [
-        "Viron Gate",
-        "Lander Bays",
-        "Exit Windows"
-      ],
-      "note": "Quetzal’s Last Advice: dying inhumu Quetzal urges the settlers toward Green, but Horn, Nettle, Remora, Maytera Marble, and Mucor reject Green and their lander’s monitor carries them down to Blue.",
-      "refs": [
-        0,
-        1
+        "Master Xiphias’s House",
+        "Caldé’s Palace",
+        "Trivigaunti Camp",
+        "General Saba’s Airship",
+        "Eastern Rocky Desert",
+        "Mainframe & The Pylon",
+        "Mountains That Look at Mountains",
+        "Burned Quarter",
+        "Mainframe Tunnels",
+        "Lander Bays & Berthed Lander",
+        "Outer Space & Blue Approach"
       ],
       "visits": [
         {
-          "id": "horn-nettle-blue-exodus/viron-gate-1",
-          "place": "Viron Gate",
-          "label": "Viron Gate",
-          "locator": "Exodus · ch. 12",
-          "note": "Horn, Nettle, and Viron’s refugees march east from Viron Gate toward the launch cradles.",
-          "refs": [
-            0
-          ]
+          "id": "horn/ls4-xiphias-errand",
+          "place": "Master Xiphias’s House",
+          "label": "Carries Silk’s dinner invitation",
+          "locator": "LS4 Ch. 5",
+          "note": "Dispatched from the Palatine by Silk, young Horn runs across Viron to summon one-legged fencing master Xiphias to palace dinner.",
+          "refs": [4]
         },
         {
-          "id": "horn-nettle-blue-exodus/lander-bays-2",
-          "place": "Lander Bays",
-          "label": "Lander Bays",
-          "locator": "Exodus · ch. 15",
-          "note": "Board an Exodus lander alongside Remora, Marble, and Mucor.",
-          "refs": [
-            0
-          ]
+          "id": "horn/ls4-palace-alarm",
+          "place": "Caldé’s Palace",
+          "label": "Reports two hundred arriving troopers",
+          "locator": "LS4 Ch. 13",
+          "note": "Bursting into Silk’s conference room from the foyer, Horn warns the council that mounted Trivigaunti soldiers are closing in.",
+          "refs": [9]
         },
         {
-          "id": "horn-nettle-blue-exodus/exit-windows-3",
-          "place": "Exit Windows",
-          "label": "Exit Windows",
-          "locator": "Exodus · ch. 16 & Afterward",
-          "note": "Quetzal’s Last Advice rejected: Horn’s lander exits through the windows bound for Blue, not Green.",
-          "refs": [
-            0
-          ]
+          "id": "horn/ls4-camp-capture",
+          "place": "Trivigaunti Camp",
+          "label": "Crowded into wire airship basket",
+          "locator": "LS4 Ch. 14",
+          "note": "Marched out from the freezing prison tent into the wet meadow, Horn climbs beside Nettle into the swinging boarding cage.",
+          "refs": [10]
+        },
+        {
+          "id": "horn/ls4-airship-prow",
+          "place": "General Saba’s Airship",
+          "label": "Learns Whorl geography on roof deck",
+          "locator": "LS4 Ch. 14–15",
+          "note": "Climbing out the chartroom hatch onto the varnished prow deck, Horn vows to write Silk’s book while Mucor briefly seizes him.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "horn/ls4-desert-hover",
+          "place": "Eastern Rocky Desert",
+          "label": "Endures sudden desert ascent",
+          "locator": "LS4 Ch. 15",
+          "note": "Pinned inside the forward gondola as upward gusts rip the sabotaged dirigible off the desert floor, Horn steadies Nettle.",
+          "refs": [11]
+        },
+        {
+          "id": "horn/ls4-mainframe-drift",
+          "place": "Mainframe & The Pylon",
+          "label": "Drifts weightless past Pylon bridge",
+          "locator": "LS4 Ch. 16",
+          "note": "Floating beside Remora’s propulsion pack inside Mainframe’s penumbra, Horn later draws Silk onto the roof deck away from Hyacinth.",
+          "refs": [12]
+        },
+        {
+          "id": "horn/ls4-mountains-tether",
+          "place": "Mountains That Look at Mountains",
+          "label": "Clings tethered as weight returns",
+          "locator": "LS4 Ch. 16",
+          "note": "Pulled backward toward the rear gondola by returning thrust, Horn watches concentric toothed peaks mirrored on the overhead skylands.",
+          "refs": [12]
+        },
+        {
+          "id": "horn/ls4-burned-crater",
+          "place": "Burned Quarter",
+          "label": "Descends bomb crater with Nettle",
+          "locator": "LS4 Ch. 16",
+          "note": "Waiting twenty heartbeats after Silk runs into the blizzard, Horn takes Saba’s needler from Nettle and climbs down the shell crater.",
+          "refs": [12]
+        },
+        {
+          "id": "horn/ls4-tunnels-quetzal",
+          "place": "Mainframe Tunnels",
+          "label": "Marches refugees past dying Quetzal",
+          "locator": "LS4 My Defense",
+          "note": "Delivering Silk’s last message underground, Horn joins four hundred refugees along green-lit shiprock corridors and meets Marble carrying wounded Quetzal.",
+          "refs": [14]
+        },
+        {
+          "id": "horn/ls4-lander-bays-override",
+          "place": "Lander Bays & Berthed Lander",
+          "label": "Overrides Quetzal’s Green course",
+          "locator": "LS4 My Defense",
+          "note": "Bearing the dying inhumu forward to the cockpit past Trivigaunti trenches, Horn helps Remora redirect the packed lander away from Green.",
+          "refs": [14]
+        },
+        {
+          "id": "horn/ls4-outer-space-blue",
+          "place": "Outer Space & Blue Approach",
+          "label": "Crosses abyss to settle Blue",
+          "locator": "LS4 My Defense; Afterward",
+          "note": "Crossing the star-swept gulf aboard Viron’s two refugee landers, Horn reaches Blue, where he completes this chronicle on Lizard Island.",
+          "refs": [14, 15]
         }
-      ]
-    },
-    {
-      "name": "Auk & Chenille (Green Exodus)",
-      "stops": [
-        "Viron Tunnels",
-        "Coldsleep Vaults",
-        "Lander Bays",
-        "Exit Windows"
-      ],
-      "note": "After helping recover Pas’s fragment from Patera Jerboa (ch. 9), Auk and Chenille lead thieves and awakened Sleepers to the Lander Bays and depart directly for Green’s jungles.",
-      "refs": [
-        0,
-        1
-      ],
-      "visits": [
-        {
-          "id": "auk-chenille-green-exodus/viron-tunnels-1",
-          "place": "Viron Tunnels",
-          "label": "Viron Tunnels",
-          "locator": "Exodus · ch. 9",
-          "note": "Auk and Chenille guide thieves and survivors through the subterranean galleries.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "auk-chenille-green-exodus/coldsleep-vaults-2",
-          "place": "Coldsleep Vaults",
-          "label": "Coldsleep Vaults",
-          "locator": "Exodus · ch. 11",
-          "note": "Gather awakened Sleepers from the Coldsleep Vaults beneath the hull.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "auk-chenille-green-exodus/lander-bays-3",
-          "place": "Lander Bays",
-          "label": "Lander Bays",
-          "locator": "Exodus · ch. 15",
-          "note": "Reach the East Pole Lander Bays and board a descent craft.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "auk-chenille-green-exodus/exit-windows-4",
-          "place": "Exit Windows",
-          "label": "Exit Windows",
-          "locator": "Exodus · ch. 16",
-          "note": "Depart through the Exit Windows bound for Green’s jungles.",
-          "refs": [
-            0
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Oreb",
-      "stops": [
-        "Trivigaunte Airship",
-        "Mainframe",
-        "Lander Bays",
-        "Exit Windows"
-      ],
-      "note": "Accompanies Silk to Mainframe and slips out with the Exodus landers toward Blue.",
-      "refs": [
-        0
-      ]
-    },
-    {
-      "name": "Hyacinth",
-      "stops": [
-        "Trivigaunte Airship",
-        "Mainframe",
-        "Lander Bays",
-        "Mainframe"
-      ],
-      "note": "Rides the airship to Mainframe with Silk and refuses to board the descent landers, binding both of them to the Whorl.",
-      "refs": [
-        0
       ]
     },
     {
       "name": "Maytera Mint",
+      "tint": "#2a6b3e",
+      "time": "Blood’s truce capture through tunnel burial wager, chapel ascent, and snowy battle line",
+      "aliases": ["General Mint"],
+      "note": "Seized under white flag at Blood’s villa, strikes an amnesty pact with Spider underground, climbs into the palace, and stays to defend Viron.",
+      "refs": [0, 1, 16, 17, 5, 6, 7, 8, 12],
       "stops": [
-        "Blood’s Villa",
-        "Viron Tunnels",
-        "Caldé’s Palace",
-        "Grand Manteion"
+        "Blood’s Villa", "Mainframe Tunnels", "Prolocutor’s Palace", "Grand Manteion", "Caldé’s Palace",
+        "Burned Quarter", "Viron"
       ],
-      "note": "Escaping capture beneath Blood’s ruined villa, General Mint returns to the palace and remains aboard the Whorl as Silk’s successor Caldé.",
-      "refs": [
-        0,
-        1
+      "visits": [
+        {
+          "id": "mint/ls4-bloods-truce",
+          "place": "Blood’s Villa",
+          "label": "Captured under white truce flag",
+          "locator": "LS4 Ch. 1–2",
+          "note": "Walking past iced Scylla’s fountain unarmed, Mint discovers Potto’s chem body, bolts past a boiling kettle, and is marched cellarward by Spider.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "mint/ls4-tunnels-wager",
+          "place": "Mainframe Tunnels",
+          "label": "Strikes amnesty wager and buries dead",
+          "locator": "LS4 Ch. 6, 8–9",
+          "note": "Swearing on Remora’s gammadion beside Paca’s body, Mint takes Spider prisoner, buries slain spy-catchers, and judges captured Urus.",
+          "refs": [16, 17, 5]
+        },
+        {
+          "id": "mint/ls4-prolocutor-chute",
+          "place": "Prolocutor’s Palace",
+          "label": "Climbs ash chute to sealed chapel",
+          "locator": "LS4 Ch. 10",
+          "note": "Ascending a vertical altar chute into the oratorium abolitus, Mint bathes in the sibyls’ cubiculum and sees Pas and Echidna’s theophany.",
+          "refs": [6]
+        },
+        {
+          "id": "mint/ls4-grand-manteion-vigil",
+          "place": "Grand Manteion",
+          "label": "Keeps shadeup vigil with Marble",
+          "locator": "LS4 Ch. 11–12",
+          "note": "Reuniting with Marble on Manteion Street, Mint holds quiet shadeup vigil in the third pew before Auk convinces her to step down.",
+          "refs": [7, 8]
+        },
+        {
+          "id": "mint/ls4-palace-conference",
+          "place": "Caldé’s Palace",
+          "label": "Blasts west wall during raid",
+          "locator": "LS4 Ch. 12–13",
+          "note": "Walking across the Palatine expecting Silk, Mint later fires Silk’s azoth through the conference wall as Hossaan’s raid erupts.",
+          "refs": [8, 9]
+        },
+        {
+          "id": "mint/ls4-burned-quarter-fire",
+          "place": "Burned Quarter",
+          "label": "Rallies snowbound refugees near Orilla",
+          "locator": "LS4 Ch. 16",
+          "note": "Kneeling in blizzard rapture amid burned houses, Mint warms refugees beside the crater before mounting a brown pony for Bison’s battle line.",
+          "refs": [12]
+        },
+        {
+          "id": "mint/ls4-viron-battle-line",
+          "place": "Viron",
+          "label": "Rides toward booming old boathouse",
+          "locator": "LS4 Ch. 16",
+          "note": "Choosing to stay behind with Viron’s defenders as Silk vanishes, General Mint rides through twilight snow toward the fighting.",
+          "refs": [12]
+        }
       ]
     },
     {
-      "name": "Patera Remora & Maytera Marble",
+      "name": "Auk",
+      "tint": "#9a5926",
+      "time": "Market food march through Pas’s theophany, Juzgado jailbreak, and first lander launch",
+      "aliases": ["Auk the Prophet"],
+      "note": "Preaches exodus under Tartaros’s voice, breaks out of the Juzgado, sparks the desert airship mutiny, and launches the first lander.",
+      "refs": [1, 18, 16, 5, 8, 9, 10, 11, 12],
       "stops": [
-        "Viron Tunnels",
+        "Viron Market",
+        "The Orilla",
+        "Sun Street Manteion",
+        "The Palatine",
+        "Brick Street Manteion",
         "Grand Manteion",
-        "Viron Gate",
-        "Lander Bays",
-        "Exit Windows"
+        "The Juzgado",
+        "The Cock Tavern",
+        "Eastern Rocky Desert",
+        "General Saba’s Airship",
+        "Mainframe & The Pylon",
+        "Outer Space & Blue Approach"
       ],
-      "note": "Emerge from the tunnels with Mucor and Patera Incus to guide Viron’s surviving clergy east to the Lander Bays and down to Blue, leaving Hammerstone and Olivine aboard the Whorl.",
-      "refs": [
-        0,
-        1
+      "visits": [
+        {
+          "id": "auk/ls4-market-sacks",
+          "place": "Viron Market",
+          "label": "Gathers produce from Marrow’s stall",
+          "locator": "LS4 Ch. 3",
+          "note": "Preaching departure alongside invisible Tartaros, Auk shoulders sacks of apples and cabbages at Marrow’s stall trailed by a hundred followers.",
+          "refs": [1, 18]
+        },
+        {
+          "id": "auk/ls4-orilla-crowds",
+          "place": "The Orilla",
+          "label": "Collects captive Hyacinth at shop",
+          "locator": "LS4 Ch. 3",
+          "note": "Pushing through hungry crowds outside his boarded Orilla hideout, Auk leads Hammerstone and shivering Hyacinth toward Sun Street.",
+          "refs": [18]
+        },
+        {
+          "id": "auk/ls4-manteion-pas",
+          "place": "Sun Street Manteion",
+          "label": "Kneels before two-faced Pas’s window",
+          "locator": "LS4 Ch. 3",
+          "note": "Releasing Hyacinth at Tartaros’s last word, Auk assists Incus on the altar steps as two-faced Pas erupts across the glass.",
+          "refs": [18]
+        },
+        {
+          "id": "auk/ls4-palatine-patrol",
+          "place": "The Palatine",
+          "label": "Halted uphill by rebel patrol",
+          "locator": "LS4 Ch. 6",
+          "note": "Climbing gray-stone Palatine avenues toward the Prolocutor’s doors, Auk talks his knot past Sergeant Linsang’s watchful rebel sentries.",
+          "refs": [16]
+        },
+        {
+          "id": "auk/ls4-brick-street-kypris",
+          "place": "Brick Street Manteion",
+          "label": "Hears Kypris warn of Core War",
+          "locator": "LS4 Ch. 9",
+          "note": "Tracking down aged Patera Jerboa near the crooked bridge, Auk listens as Kypris manifests during the sermon over warring Mainframe.",
+          "refs": [5]
+        },
+        {
+          "id": "auk/ls4-grand-manteion-sand",
+          "place": "Grand Manteion",
+          "label": "Lays dead Jerboa on Hierax’s altar",
+          "locator": "LS4 Ch. 12",
+          "note": "Walking barefoot through the ambulatory after Jerboa’s killing, Auk revives Sergeant Sand and climbs the high choir amid sniper fire.",
+          "refs": [8]
+        },
+        {
+          "id": "auk/ls4-juzgado-breakout",
+          "place": "The Juzgado",
+          "label": "Signals Silk with red undershirt",
+          "locator": "LS4 Ch. 12",
+          "note": "Locked inside a freezing shiprock cell with Sciathan, Auk waves his undershirt out the bars and walks past Trivigaunti guards.",
+          "refs": [8]
+        },
+        {
+          "id": "auk/ls4-cock-ambush",
+          "place": "The Cock Tavern",
+          "label": "Seized by raiders at old haunt",
+          "locator": "LS4 Ch. 13–14",
+          "note": "Fleeing the palace side door to his cellar tavern after Remora’s warning, Auk is betrayed by Willet and captured by Trivigauntis.",
+          "refs": [9, 10]
+        },
+        {
+          "id": "auk/ls4-desert-mutiny",
+          "place": "Eastern Rocky Desert",
+          "label": "Fires gun-deck mutiny shot",
+          "locator": "LS4 Ch. 14–15",
+          "note": "Warned by swooping Oreb at the rear gondola port above desert sand, Auk fires the shot that triggers sudden liftoff.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "auk/ls4-airship-engines",
+          "place": "General Saba’s Airship",
+          "label": "Repairs boom Engine Seven aloft",
+          "locator": "LS4 Ch. 15",
+          "note": "Hauling engine booms high above eastern plains, Auk restores power to Engine Seven before joining Saba in the chartroom.",
+          "refs": [11]
+        },
+        {
+          "id": "auk/ls4-mainframe-lander",
+          "place": "Mainframe & The Pylon",
+          "label": "Boards first exodus lander at Pole",
+          "locator": "LS4 Ch. 16",
+          "note": "Reaching Mainframe’s weightless hub with Chenille, Auk takes charge of an outward-bound lander ahead of Viron’s main exodus.",
+          "refs": [12]
+        },
+        {
+          "id": "auk/ls4-outer-space-launch",
+          "place": "Outer Space & Blue Approach",
+          "label": "Arcs away from spool-shaped Whorl",
+          "locator": "LS4 Ch. 16",
+          "note": "Seen from Mainframe’s virtual void, Auk’s brightly blazing lander leaves the black starship behind toward Blue or Green.",
+          "refs": [12]
+        }
       ]
     },
     {
-      "name": "Hammerstone",
+      "name": "Patera Remora",
+      "tint": "#5a4a7e",
+      "time": "Blood’s cellar through tunnel escape, Mainframe propulsion drift, and Quetzal’s succession",
+      "aliases": ["His Eminence", "Prolocutor Remora"],
+      "note": "Cautious coadjutor transformed by underground survival into Viron’s new Prolocutor steering the refugees safely to Blue.",
+      "refs": [0, 1, 17, 6, 7, 9, 10, 11, 12, 14],
       "stops": [
-        "Viron Tunnels",
-        "Viron Gate",
-        "Mainframe"
+        "Blood’s Villa", "Mainframe Tunnels", "Prolocutor’s Palace", "Sun Street Manteion", "Caldé’s Palace",
+        "Mainframe & The Pylon", "Mainframe Tunnels", "Outer Space & Blue Approach"
       ],
-      "note": "After wedding Maytera Marble and co-creating Olivine (ch. 14), the chem soldier remains aboard the Whorl’s mechanical levels as the Exodus departs.",
-      "refs": [
-        0,
-        1
+      "visits": [
+        {
+          "id": "remora/ls4-bloods-potto",
+          "place": "Blood’s Villa",
+          "label": "Finds Potto’s chem body and cellar",
+          "locator": "LS4 Ch. 1–2",
+          "note": "Crossing the frozen lawn beside Mint, Remora discovers Potto’s blond mechanical proxy before Spider marches them down cellar stairs.",
+          "refs": [0, 1]
+        },
+        {
+          "id": "remora/ls4-tunnels-guardroom",
+          "place": "Mainframe Tunnels",
+          "label": "Searches slain spy-catchers’ quarters",
+          "locator": "LS4 Ch. 8",
+          "note": "Stepping past dead Hyrax into the underground guardroom, Remora checks the latrine and storeroom while Mucor momentarily speaks through him.",
+          "refs": [17]
+        },
+        {
+          "id": "remora/ls4-prolocutor-escape",
+          "place": "Prolocutor’s Palace",
+          "label": "Lifted up ash chute into chapel",
+          "locator": "LS4 Ch. 10–11",
+          "note": "Hoisted by Slate into the oratorium abolitus, Remora guides Mint into the sacristy and leads their emergence onto Manteion Street.",
+          "refs": [6, 7]
+        },
+        {
+          "id": "remora/ls4-manteion-move",
+          "place": "Sun Street Manteion",
+          "label": "Takes residence on Sun Street",
+          "locator": "LS4 Ch. 13",
+          "note": "Moving into Silk’s vacant poor-quarter parish before the palace parley, Remora anchors Chapter authority among lower-city congregations.",
+          "refs": [9]
+        },
+        {
+          "id": "remora/ls4-palace-trance",
+          "place": "Caldé’s Palace",
+          "label": "Delivers trance warning to escape",
+          "locator": "LS4 Ch. 13",
+          "note": "During tense peace parleys, Remora falls into a sudden warning trance that sends Auk’s party rushing out the side door.",
+          "refs": [9]
+        },
+        {
+          "id": "remora/ls4-airship-mainframe",
+          "place": "Mainframe & The Pylon",
+          "label": "Pilots zero-G propulsion pack",
+          "locator": "LS4 Ch. 14–16",
+          "note": "Hoisted from Trivigaunti camp aboard Saba’s dirigible, Remora leads the weightless drift inside Mainframe using a back-mounted thruster module.",
+          "refs": [10, 11, 12]
+        },
+        {
+          "id": "remora/ls4-tunnels-succession",
+          "place": "Mainframe Tunnels",
+          "label": "Receives Quetzal’s dying gammadion",
+          "locator": "LS4 My Defense",
+          "note": "Returning underground from Viron with four hundred refugees, Remora shrives wounded Quetzal and inherits the Prolocutor’s badge of office.",
+          "refs": [14]
+        },
+        {
+          "id": "remora/ls4-lander-blue",
+          "place": "Outer Space & Blue Approach",
+          "label": "Upholds peace aboard refugee lander",
+          "locator": "LS4 My Defense",
+          "note": "Struggling under high launch thrust after Quetzal expires in the cockpit, Prolocutor Remora backs Horn’s landing upon Blue.",
+          "refs": [14]
+        }
       ]
     },
     {
-      "name": "Patera Quetzal",
+      "name": "General Saba",
+      "tint": "#6d7327",
+      "time": "Palace coffee parley through airship hijacking, sworn oath, and return to Viron",
+      "aliases": ["Saba"],
+      "note": "Trivigaunti airship commander whose flagship is hijacked east to Mainframe and who honors her sword oath to land Silk’s friends.",
+      "refs": [13, 1, 5, 10, 11, 12],
       "stops": [
-        "Viron Tunnels",
-        "Viron Gate",
-        "Trivigaunte Airship"
+        "Caldé’s Palace", "Trivigaunti Camp", "Eastern Rocky Desert", "General Saba’s Airship",
+        "Mainframe & The Pylon", "Viron"
       ],
-      "note": "Unmasked at last as a winged blood-drinking inhumu from Green (chs. 11–13), the former Prolocutor is slain after offering his parting counsel in My Defense.",
-      "refs": [
-        0
+      "visits": [
+        {
+          "id": "saba/ls4-palace-coffee",
+          "place": "Caldé’s Palace",
+          "label": "Parleys over coffee and dinner",
+          "locator": "LS4 Ch. 2, 9–10",
+          "note": "Visiting Silk’s newly opened parlor under overcast skies, Saba later finds her own voice hijacked by Mucor during Silk’s state dinner.",
+          "refs": [1, 5, 6]
+        },
+        {
+          "id": "saba/ls4-camp-embark",
+          "place": "Trivigaunti Camp",
+          "label": "Lectures prisoners beside boarding cage",
+          "locator": "LS4 Ch. 14",
+          "note": "Dismounting in the winter-wet meadow to ban Oreb and lecture her eight captives, Saba steps aside for private words with Silk.",
+          "refs": [10]
+        },
+        {
+          "id": "saba/ls4-desert-crisis",
+          "place": "Eastern Rocky Desert",
+          "label": "Diverts east with failing engines",
+          "locator": "LS4 Ch. 14–15",
+          "note": "Turning off her Lake Limna course while briefly possessed, Saba loses four engines over stony desert and becomes Silk’s cubicle prisoner.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "saba/ls4-airship-oath",
+          "place": "General Saba’s Airship",
+          "label": "Swears command oath on saber",
+          "locator": "LS4 Ch. 15",
+          "note": "Receiving Silk’s blessing in her green-curtained cubicle, Saba pledges safe passage on her jeweled saber and calls Trivigaunte’s palace glass.",
+          "refs": [11]
+        },
+        {
+          "id": "saba/ls4-mainframe-return",
+          "place": "Mainframe & The Pylon",
+          "label": "Steers flagship out from Pylon",
+          "locator": "LS4 Ch. 16",
+          "note": "Holding steady in Mainframe’s zero-gravity penumbra until Silk finishes council, Saba accelerates west over the concentric mountain rings.",
+          "refs": [12]
+        },
+        {
+          "id": "saba/ls4-viron-disembark",
+          "place": "Viron",
+          "label": "Lands Silk’s friends under truce",
+          "locator": "LS4 Ch. 16",
+          "note": "Honoring her solemn saber oath, Saba sets Silk, Horn, Nettle, Marble, and Remora down in besieged Viron before resuming combat patrols.",
+          "refs": [12]
+        }
+      ]
+    },
+    {
+      "name": "Mucor",
+      "tint": "#287c8c",
+      "time": "Sun Street cenoby through foundry astral scouting, snowbound crater, and refugee lander",
+      "aliases": ["Blood’s Adopted Daughter"],
+      "note": "Frail psychic prodigy who scouts Trivigaunti captives astrally, guides refugees underground past ambushes, and escapes to Blue.",
+      "refs": [1, 4, 3, 12, 14],
+      "stops": [
+        "Sun Street Cenoby", "Caldé’s Palace", "Viron Talus Foundry", "Trivigaunti Camp", "Burned Quarter",
+        "Mainframe Tunnels", "Lander Bays & Berthed Lander", "Outer Space & Blue Approach"
+      ],
+      "visits": [
+        {
+          "id": "mucor/ls4-cenoby-kitchen",
+          "place": "Sun Street Cenoby",
+          "label": "Waits quietly in sibyls’ kitchen",
+          "locator": "LS4 Ch. 2",
+          "note": "Sheltered inside the warm cenoby kitchen, pale Mucor greets arriving Chenille before riding Hossaan’s floater up to the Palatine.",
+          "refs": [1]
+        },
+        {
+          "id": "mucor/ls4-palace-library",
+          "place": "Caldé’s Palace",
+          "label": "Enters trance inside palace library",
+          "locator": "LS4 Ch. 2, 5",
+          "note": "Descending from upper chambers to Silk’s library, Mucor slips into silent trances to track missing friends and enemy officers.",
+          "refs": [1, 4]
+        },
+        {
+          "id": "mucor/ls4-foundry-trance",
+          "place": "Viron Talus Foundry",
+          "label": "Projects astrally from welding shop",
+          "locator": "LS4 Ch. 7",
+          "note": "Answering Silk’s questions about winter rain beside the canvas screen, Mucor leaves her body vacant to spy across Viron.",
+          "refs": [3]
+        },
+        {
+          "id": "mucor/ls4-camp-spy",
+          "place": "Trivigaunti Camp",
+          "label": "Watches women question captured Flier",
+          "locator": "LS4 Ch. 7",
+          "note": "Appearing unseen inside the distant enemy camp, Mucor observes Trivigaunti officers interrogating a captured winged Flier.",
+          "refs": [3]
+        },
+        {
+          "id": "mucor/ls4-burned-snowdrift",
+          "place": "Burned Quarter",
+          "label": "Warmed in Marble’s habit by fire",
+          "locator": "LS4 Ch. 16",
+          "note": "Shivering inside a blizzard snowdrift near the Orilla, Mucor wraps in Marble’s shed black habit before descending the bomb crater.",
+          "refs": [12]
+        },
+        {
+          "id": "mucor/ls4-tunnels-scouting",
+          "place": "Mainframe Tunnels",
+          "label": "Scouts ahead for wounded Quetzal",
+          "locator": "LS4 My Defense",
+          "note": "Projecting down the dark shiprock corridors ahead of the refugee sleeping camp, Mucor leads Horn and Nettle straight to wounded Quetzal.",
+          "refs": [14]
+        },
+        {
+          "id": "mucor/ls4-lander-exodus",
+          "place": "Lander Bays & Berthed Lander",
+          "label": "Boards exodus craft with Marble",
+          "locator": "LS4 My Defense",
+          "note": "Carried along the final rush past enemy tunnel pickets, Mucor boards Viron’s refugee lander beside loyal chem Maytera Marble.",
+          "refs": [14]
+        },
+        {
+          "id": "mucor/ls4-space-blue",
+          "place": "Outer Space & Blue Approach",
+          "label": "Crosses space toward rocky isle",
+          "locator": "LS4 My Defense",
+          "note": "Surviving the three-day thrust across the dark gulf alongside Marble, Mucor reaches Blue where they will settle an offshore rock.",
+          "refs": [14]
+        }
       ]
     }
   ]

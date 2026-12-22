@@ -1,76 +1,181 @@
 {
   "title": "The Shadow of the Torturer",
+  "unit": "book",
   "series": "The Book of the New Sun",
+  "limits": "Epigraph through Chapter 35 and G.W.’s Appendix.",
   "sources": [
-    "Gene Wolfe, The Shadow of the Torturer (Tor, 1980), chs. 1–35",
-    "Gene Wolfe, Shadow & Claw (Tor Orb, 1994), Books 1–2 of The Book of the New Sun",
-    "Michael Andre-Driussi, Lexicon Urthus: A Dictionary for the Urth Cycle (Sirius Fiction, 1994; 2nd ed., 2008)"
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 1: resurrection and death, pp. 5–12",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 3: the autarch’s face, pp. 20–27",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 4: triskele, pp. 28–35",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 5: the picture-cleaner and others, pp. 36–42",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 7: the traitress, pp. 54–63",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 12: the traitor, pp. 91–97",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 14: terminus est, pp. 105–111",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 18: the destruction of the altar, pp. 134–141",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 20: father inire’s mirrors, pp. 150–157",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 22: dorcas, pp. 165–170",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 27: is he dead?, pp. 199–204",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 31: the shadow of the torturer, pp. 224–229",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 35: hethor, pp. 249–260",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 10: the last year, pp. 78–84",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 23: hildegrin, pp. 171–177",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 24: the flower of dissolution, pp. 178–184",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 34: morning, pp. 244–248"
   ],
   "routes": [
     {
-      "name": "The Shadow of the Torturer",
-      "stops": [
-        "Vodalus in the Necropolis",
-        "Valeria",
-        "Exile",
-        "Dorcas",
-        "Great Gate"
-      ],
-      "note": "Severian’s boyhood exile from the Matachin Tower through Nessus’s Botanic Gardens, Abban’s common-room inn, and the blade-leaved avern duel to the Piteous Gate.",
+      "name": "Volume 1 Chronological Tour",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "Late autumn through early spring",
+      "note": "Follows Severian’s final apprentice year in Matachin Tower, Thecla’s tragedy, and his first days of exile across Nessus.",
       "refs": [
         0,
+        5,
+        9,
+        12,
         1,
-        2
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11
+      ],
+      "stops": [
+        "Necropolis Rescue of Vodalus",
+        "Triskele Revived and Valeria’s Atrium",
+        "Ancient Starflight and Forested Lune",
+        "Thecla’s Suicide and Exile to Thrax",
+        "Botanic Gardens and Dorcas Revived",
+        "Agilus Executed and Nessus Wall Crossed"
       ],
       "visits": [
         {
-          "id": "vol-01-the-shadow-of-the-torturer/sc-necropolis",
-          "place": "Vodalus in the Necropolis",
-          "label": "Vodalus in the Necropolis",
-          "locator": "Shadow chs. 1–3",
-          "note": "Volume 1 opens here as apprentice Severian breaks guild law to aid Vodalus in the dark burial grounds.",
+          "id": "b01-chrono/necropolis",
+          "place": "Necropolis Rescue of Vodalus",
+          "label": "Locked gate and grave skirmish",
+          "locator": "NS1 Ch. 1–3",
+          "note": "Locked beyond the necropolis wall, Severian saves rebel Vodalus from armed citizens and hides the smooth gold chrisos inside a tomb.",
           "refs": [
-            0
+            0,
+            1
           ]
         },
         {
-          "id": "vol-01-the-shadow-of-the-torturer/sc-valeria",
-          "place": "Valeria",
-          "label": "Valeria",
-          "locator": "Shadow ch. 10",
-          "note": "A quiet boyhood detour into the Atrium of Time introduces Valeria long before she ascends the throne beside him.",
+          "id": "b01-chrono/triskele",
+          "place": "Triskele Revived and Valeria’s Atrium",
+          "label": "Three-legged hound and snow court",
+          "locator": "NS1 Ch. 4",
+          "note": "Severian amputates and tends the pit hound Triskele, follows him through forgotten passages, and meets secluded Valeria beneath faceted sundials.",
           "refs": [
-            0
+            2
           ]
         },
         {
-          "id": "vol-01-the-shadow-of-the-torturer/sc-thecla-exile",
-          "place": "Exile",
-          "label": "Exile",
-          "locator": "Shadow chs. 12–15",
-          "note": "Mercy toward a condemned exultant ends Severian’s life inside the Citadel and sends him north with Terminus Est.",
+          "id": "b01-chrono/picture",
+          "place": "Ancient Starflight and Forested Lune",
+          "label": "Apollo painting in the pinakotheken",
+          "locator": "NS1 Ch. 5",
+          "note": "Picture-cleaner Rudesind shows Severian a gold-visored warrior on an arid gray moon, exposing Urth’s forgotten spacefaring antiquity.",
           "refs": [
-            0
+            3
           ]
         },
         {
-          "id": "vol-01-the-shadow-of-the-torturer/sc-dorcas",
-          "place": "Dorcas",
-          "label": "Dorcas",
-          "locator": "Shadow chs. 19–22",
-          "note": "Readers first meet Dorcas inside the enclosed garden lake before the travelers step outside to the inn.",
+          "id": "b01-chrono/thecla",
+          "place": "Thecla’s Suicide and Exile to Thrax",
+          "label": "Knife smuggled into the oubliette",
+          "locator": "NS1 Ch. 7–14",
+          "note": "Moved by doomed Chatelaine Thecla’s terror of the Revolutionary, Severian grants her a blade and accepts banishment to Thrax.",
           "refs": [
-            0
+            4,
+            5,
+            6
           ]
         },
         {
-          "id": "vol-01-the-shadow-of-the-torturer/sc-nessus-gate",
-          "place": "Great Gate",
-          "label": "Great Gate",
-          "locator": "Shadow chs. 27–35",
-          "note": "The opening volume closes in the crush at the city wall after surviving Agilus’s rigged avern duel.",
+          "id": "b01-chrono/gardens",
+          "place": "Botanic Gardens and Dorcas Revived",
+          "label": "Mirrors and drowned woman raised",
+          "locator": "NS1 Ch. 18–22",
+          "note": "After fleeing the ruined Pelerine altar, Severian walks through Father Inire’s glass domes and raises Dorcas from the peat-dark fen.",
           "refs": [
-            0
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "b01-chrono/wall",
+          "place": "Agilus Executed and Nessus Wall Crossed",
+          "label": "Avern duel and passage north",
+          "locator": "NS1 Ch. 27–35",
+          "note": "Severian survives Agia’s poisoned plant, executes her twin brother on the scaffold, joins Talos’s troupe, and crosses the black Wall.",
+          "refs": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thecla & Dorcas Lifeline",
+      "tint": "#6e4a3a",
+      "time": "Winter captivity to spring awakening",
+      "note": "Traces the two women whose fates anchor Severian’s guilt and his unsuspected miraculous power in Nessus.",
+      "refs": [
+        4,
+        5,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "stops": [
+        "Thecla’s Suicide and Exile to Thrax",
+        "Botanic Gardens and Dorcas Revived",
+        "Agilus Executed and Nessus Wall Crossed"
+      ],
+      "visits": [
+        {
+          "id": "b01-women/captive",
+          "place": "Thecla’s Suicide and Exile to Thrax",
+          "label": "Thecla’s winter captivity and death",
+          "locator": "NS1 Ch. 7–12",
+          "note": "Confined below Matachin Tower as hostage for her half-sister Thea, Chatelaine Thecla reads aloud to Severian before ending her own life.",
+          "refs": [
+            4,
+            13,
+            5
+          ]
+        },
+        {
+          "id": "b01-women/fen",
+          "place": "Botanic Gardens and Dorcas Revived",
+          "label": "Dorcas pulled from endless sleep",
+          "locator": "NS1 Ch. 22–24",
+          "note": "Decades after drowning in the Garden of Endless Sleep, Dorcas wakes dazed beside Severian without knowing he is her grandson.",
+          "refs": [
+            9,
+            14,
+            15
+          ]
+        },
+        {
+          "id": "b01-women/gate",
+          "place": "Agilus Executed and Nessus Wall Crossed",
+          "label": "Dorcas leaves Nessus with Severian",
+          "locator": "NS1 Ch. 34–35",
+          "note": "Still shaken by half-remembered Nessus lanes, Dorcas follows Severian through the Wall’s outer gate alongside Jonas and Dr. Talos.",
+          "refs": [
+            16,
+            12
           ]
         }
       ]

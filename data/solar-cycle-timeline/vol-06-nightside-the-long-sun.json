@@ -1,65 +1,133 @@
 {
   "title": "Nightside the Long Sun",
+  "unit": "book",
   "series": "The Book of the Long Sun",
+  "limits": "Chapter 1 through Chapter 13 (Phaesday noon through Sphigxday night).",
   "sources": [
-    "Gene Wolfe, Nightside the Long Sun (Tor, 1993), chs. 1–13",
-    "Gene Wolfe, Litany of the Long Sun (Tor Orb, 1994), Books 1–2 of The Book of the Long Sun",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 1: THE MANTEION ON SUN STREET",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 2: THE SACRIFICE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 3: TWILIGHT",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 4: NIGHTSIDE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 5: THE WHITE-HEADED ONE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 7: THE BARGAIN",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 10: THE CAT WITH THE RED-HOT TAIL",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 11: SUMMONED",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 12: DINNER ON AUK",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 13: SILK FOR CALDÉ",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 9: OREB AND OTHERS"
   ],
   "routes": [
     {
-      "name": "Nightside the Long Sun",
-      "stops": [
-        "Ball court",
-        "Blood’s Villa",
-        "Oreb alive",
-        "Orchid’s"
-      ],
-      "note": "One fateful day and night in Viron: Palaestra enlightenment, Blood’s hilltop skylight, Oreb’s recovery at Sun Street, and Orpine’s murder on Lamp Street.",
+      "name": "Volume 6 Chronological Tour",
+      "major": true,
+      "tint": "#9c6a22",
+      "time": "Two consecutive days (Phaesday and Sphigxday)",
+      "note": "Follows Patera Silk from his noon ball-court vision through his night burglary of Blood’s villa to Kypris’s theophany and Xiphias’s foil.",
       "refs": [
         0,
+        4,
+        6,
+        9,
         1,
-        2
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "stops": [
+        "Silk’s Outsider Vision on Sun Street",
+        "Nightside Burglary at Blood’s Villa",
+        "Orchid’s House and Kypris’s Theophany"
       ],
       "visits": [
         {
-          "id": "vol-06-nightside-the-long-sun/sc-silk-enlighten",
-          "place": "Ball court",
-          "label": "Ball court",
-          "locator": "Nightside ch. 1",
-          "note": "Long Sun opens not with a torturer’s memoir but with a sudden illumination on a sunny Viron ball court.",
+          "id": "b06-chrono/vision",
+          "place": "Silk’s Outsider Vision on Sun Street",
+          "label": "Ball-court enlightenment and Oreb bought",
+          "locator": "LS1 Ch. 1–3",
+          "note": "Struck by the Outsider’s vision while playing Horn at ball, Silk buys talking chough Oreb and learns Blood bought Sun Street’s manteion.",
+          "refs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "b06-chrono/villa",
+          "place": "Nightside Burglary at Blood’s Villa",
+          "label": "Roof fall, Mucor, and Blood’s bargain",
+          "locator": "LS1 Ch. 4–8",
+          "note": "Scaling Blood’s estate with Auk’s help, Silk meets astral Mucor, breaks his ankle leaping from Hyacinth’s room, and becomes Blood’s reluctant factor.",
+          "refs": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "b06-chrono/yellow-house",
+          "place": "Orchid’s House and Kypris’s Theophany",
+          "label": "Orpine’s death, Kypris, and Xiphias",
+          "locator": "LS1 Ch. 10–13",
+          "note": "Summoned to exorcise Orchid’s house, Silk hears Chenille confess to killing Orpine, sees Kypris in the monitor, and trains with Master Xiphias.",
+          "refs": [
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Blood & Mucor Lifeline",
+      "tint": "#785a30",
+      "time": "Phaesday afternoon through Sphigxday",
+      "note": "Tracks crime lord Blood’s foreclosure scheme and his captive adopted daughter Mucor’s astral intrusions across Viron.",
+      "refs": [
+        0,
+        4,
+        10,
+        6,
+        5
+      ],
+      "stops": [
+        "Silk’s Outsider Vision on Sun Street",
+        "Nightside Burglary at Blood’s Villa",
+        "Orchid’s House and Kypris’s Theophany"
+      ],
+      "visits": [
+        {
+          "id": "b06-bm/sale",
+          "place": "Silk’s Outsider Vision on Sun Street",
+          "label": "Blood forecloses on Sun Street",
+          "locator": "LS1 Ch. 1",
+          "note": "Arriving in a black floater with rough cant and a cryptic greeting for Maytera Rose, Blood informs Marble he already owns the manteion.",
           "refs": [
             0
           ]
         },
         {
-          "id": "vol-06-nightside-the-long-sun/sc-blood-villa",
-          "place": "Blood’s Villa",
-          "label": "Blood’s Villa",
-          "locator": "Nightside chs. 5–7",
-          "note": "A priest’s clumsy night burglary exposes the whole web of Lamp Street, Blood, and cellar-bound Mucor.",
+          "id": "b06-bm/attic",
+          "place": "Nightside Burglary at Blood’s Villa",
+          "label": "Astral Mucor speaks from an empty room",
+          "locator": "LS1 Ch. 5, Ch. 7",
+          "note": "Locked naked beneath the villa roof, emaciated Mucor appears like smoke to Silk while Blood and Musk torture Silk into service.",
           "refs": [
-            0
+            4,
+            5
           ]
         },
         {
-          "id": "vol-06-nightside-the-long-sun/sc-oreb-found",
-          "place": "Oreb alive",
-          "label": "Oreb alive",
-          "locator": "Nightside chs. 8–9",
-          "note": "Finding the chough alive between the villa and Lamp Street anchors Oreb’s survival across the rest of the cycle.",
+          "id": "b06-bm/brothel",
+          "place": "Orchid’s House and Kypris’s Theophany",
+          "label": "Blood bullies Orchid while Mucor watches",
+          "locator": "LS1 Ch. 9–10",
+          "note": "After Mucor hijacks Marten on a stairwell to warn Silk, Blood storms Orchid’s courtyard to cover up Orpine’s killing.",
           "refs": [
-            0
-          ]
-        },
-        {
-          "id": "vol-06-nightside-the-long-sun/sc-orchid-house",
-          "place": "Orchid’s",
-          "label": "Orchid’s",
-          "locator": "Nightside chs. 10–12",
-          "note": "Volume 6 closes amid murder and divine possession on Lamp Street.",
-          "refs": [
-            0
+            10,
+            6
           ]
         }
       ]

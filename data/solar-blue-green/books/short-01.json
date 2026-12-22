@@ -1,604 +1,568 @@
 {
   "title": "On Blue’s Waters",
+  "unit": "book",
   "series": "The Book of the Short Sun",
+  "limits": "All 18 primary units from Proper Names and To Every Town through Chapter 16.",
   "sources": [
-    "Gene Wolfe, On Blue’s Waters (Tor, 1999), chs. 1–16",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), To Every Town",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 1: HORN’S BOOK",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 2: BECALMED",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 3: THE SIBYL AND THE SORCERESS",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 4: THE TALE OF THE PAJAROCU",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 5: THE THING ON THE GREEN PLAIN",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 6: SEAWRACK",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 7: THE ISLAND",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 8: THE END",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 9: KRAIT",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 10: SEAWRACK’S RING",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 11: THE LAND OF FIRES",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 12: WAR",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 13: BROTHERS",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 14: PAJAROCU!",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 16: NORTHWEST",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 15: THE LAST SHEETS",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), PROPER NAMES IN THE TEXT"
   ],
-  "limits": "The ruler of Gaon remembers Horn’s voyage and writes down his own days between the chapters. The voyage stops at the lander. The book says little of what follows on Green.",
   "routes": [
     {
-      "name": "Horn",
+      "name": "Horn / SilkHorn",
+      "major": true,
+      "tint": "#25557c",
+      "time": "Emissary voyage across Blue, Green landing hinge, and Rajan’s flight from Gaon",
+      "note": "Unbroken quest from Lizard Island across Blue’s ocean to Pajarocu and Green, continuing past the unshown Green-to-Whorl hinge into the composite Rajan’s reign and flight from Gaon.",
+      "refs": [17, 0, 1, 14, 15],
       "stops": [
-        "Lizard",
+        "Lizard Island",
+        "Horn’s Paper Mill",
+        "Becalmed Sea off Main",
         "New Viron",
         "Mucor’s Rock",
-        "Where Seawrack Comes Aboard",
-        "The Weed Island",
-        "The Pit",
-        "Land of Fires",
-        "He-pen-sheep’s Camp",
-        "The River Mouth",
+        "New Viron",
+        "Floating Green Plain",
+        "Open Sea off Blue",
+        "The Island",
+        "The Pit on the Island",
+        "The Island",
+        "The Land of Fires",
         "Wichote",
+        "Great River of Shadelow",
         "Pajarocu",
-        "The Landing"
+        "City of the Inhumi",
+        "Gaon",
+        "Gaon Front Line",
+        "Nadi River",
+        "Orphans’ Forest Hovel"
       ],
       "visits": [
         {
-          "id": "horn/leave",
-          "place": "Lizard",
-          "label": "Horn leaves home",
-          "locator": "Chapter 1 · Horn’s Book",
-          "note": "He takes the sloop down the coast by night. Sinew throws a hunting knife after him.",
-          "refs": [
-            0
-          ]
+          "id": "horn-ss1/lizard-oath",
+          "place": "Lizard Island",
+          "label": "Swears New Viron’s emissary oath",
+          "locator": "Ch. 1",
+          "note": "New Viron’s council arrives aboard Gyrfalcon’s twelve-sailed vessel; at the bare tip of the Tail, Horn swears on Remora’s scripture to seek Patera Silk.",
+          "refs": [0, 1]
         },
         {
-          "id": "horn/map",
+          "id": "horn-ss1/mill-needler",
+          "place": "Horn’s Paper Mill",
+          "label": "Fetches needler and launches midnight sloop",
+          "locator": "Ch. 1",
+          "note": "Horn retrieves his concealed needler from the water-driven mill, passes it to Sinew at the spit, and sails his sloop covertly into midnight darkness.",
+          "refs": [1]
+        },
+        {
+          "id": "horn-ss1/becalmed-leatherskin",
+          "place": "Becalmed Sea off Main",
+          "label": "Harpoons six-legged leatherskin in calm",
+          "locator": "Ch. 2",
+          "note": "Becalmed a league off Main’s white cliffs under rising Green, Horn tumbles overboard evading a giant three-jawed leatherskin before his harpoon tows the listing sloop.",
+          "refs": [2]
+        },
+        {
+          "id": "horn-ss1/new-viron-marrow",
           "place": "New Viron",
-          "label": "Wijzer’s map",
-          "locator": "The evening at Marrow’s house, pp. 110 to 113",
-          "note": "Robbed in the harbour, he is fitted out again by the merchant Marrow. A trader from Dorp tells him the way and draws it.",
-          "refs": [
-            1,
-            0
-          ]
+          "label": "Fights harbor thief and visits Marrow",
+          "locator": "Ch. 3",
+          "note": "After spotting iron chains on Marrow’s clerk and losing his gear to a harbor robber, Horn borrows supplies and hears dark dreams of Ermine’s.",
+          "refs": [3]
         },
         {
-          "id": "horn/rock",
+          "id": "horn-ss1/mucors-rock-marble",
           "place": "Mucor’s Rock",
-          "label": "Mucor’s Rock",
-          "locator": "Pages 77 to 108",
-          "note": "Blind Maytera Marble asks for a new eye. Mucor finds Silk in trance and says he refuses to be found. Her hus Babbie leaps into Horn’s wake. The rock lies a full day’s sail off an unstated bearing.",
-          "refs": [
-            0,
-            1
-          ]
+          "label": "Gifts Silk’s Book to blind Marble",
+          "locator": "Ch. 3–4",
+          "note": "Sailing south to the sheer black crag, Horn climbs to the driftwood hut, hears Maytera Rose speak inside chem Marble, and catches leaping young Babbie at sea.",
+          "refs": [3, 4]
         },
         {
-          "id": "horn/seawrack",
-          "place": "Where Seawrack Comes Aboard",
-          "label": "Seawrack",
-          "locator": "The voyage north along Main",
-          "note": "A girl climbs over the side at night and Babbie takes off her arm. Later the sea-goddess she calls Mother sends her back to him. The place is a guess.",
-          "refs": [
-            0
-          ]
+          "id": "horn-ss1/new-viron-wijzer",
+          "place": "New Viron",
+          "label": "Consults Wijzer on Shadelow’s river",
+          "locator": "Ch. 4–5",
+          "note": "Back at Marrow’s table, Captain Wijzer warns of shifting Pajarocu up Shadelow’s double forks; Horn seals Wijzer’s map in wax and sails north with Babbie.",
+          "refs": [4, 5]
         },
         {
-          "id": "horn/weed",
-          "place": "The Weed Island",
-          "label": "The green plain",
-          "locator": "Page 161",
-          "note": "Far from land they walk on floating weed with a pool in the middle. That night the storm tears it apart under them. The place is a guess.",
-          "refs": [
-            0
-          ]
+          "id": "horn-ss1/floating-green-plain",
+          "place": "Floating Green Plain",
+          "label": "Slays flatfish and meets Seawrack",
+          "locator": "Ch. 5–6",
+          "note": "Chased offshore by pirates into drifting weed plains, Horn discovers a saltwater tarn, kills a monstrous flatfish, and welcomes one-armed Seawrack aboard from the sea.",
+          "refs": [5, 6]
         },
         {
-          "id": "horn/pit",
-          "place": "The Pit",
-          "label": "The pit",
-          "locator": "Chapters 7 to 9",
-          "note": "Hunting in a ring of old ruins, he falls. Seawrack thinks him dead and goes. The inhumu Krait helps him out, and Horn swears never to betray what he is. Readers dispute whether Horn really died here.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "horn-ss1/open-sea-strik-krait",
+          "place": "Open Sea off Blue",
+          "label": "Meets Strik and endures Krait’s raid",
+          "locator": "Ch. 6–7",
+          "note": "Driven southwest by a gale, Horn shares liquor aboard Captain Strik’s two-master for a watering bearing before a night-flying inhumu wounds Babbie on deck.",
+          "refs": [6, 7]
         },
         {
-          "id": "horn/land-of-fires",
-          "place": "Land of Fires",
-          "label": "Land of Fires",
-          "locator": "Blue · ch. 10",
-          "note": "Reaches the cold volcanic shore of Shadelow’s Land of Fires before trekking south toward He-pen-sheep’s Camp and Pajarocu.",
-          "refs": [
-            0
-          ]
+          "id": "horn-ss1/the-island-valley",
+          "place": "The Island",
+          "label": "Climbs past dry cave to ruins",
+          "locator": "Ch. 7–8",
+          "note": "Anchoring in Northern Bay, Horn leads Seawrack and Babbie past a dry mountain cave over a treeless ridge into a circular valley of ancient walls.",
+          "refs": [7, 8]
         },
         {
-          "id": "horn/neighbours",
-          "place": "He-pen-sheep’s Camp",
-          "label": "The Neighbours",
-          "locator": "Chapter 11",
-          "note": "Lights lead them to a hunter’s family on the shore of Shadelow. In the forest the Vanished People ask him, as a man speaking for all men, whether they may visit Blue again.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "horn-ss1/the-pit-oath",
+          "place": "The Pit on the Island",
+          "label": "Falls into shaft and swears oath",
+          "locator": "Ch. 8–9",
+          "note": "Plunging twelve cubits while chasing a greenbuck, Horn dreams of Nettle’s kitchen at a Neighbor’s touch and gives his house key so Krait hauls him free.",
+          "refs": [8, 9]
         },
         {
-          "id": "horn/sinew",
-          "place": "The River Mouth",
-          "label": "Sinew overtakes them",
-          "locator": "Before the river to Pajarocu",
-          "note": "His son has crossed the sea alone to go with him, and is shocked to find Seawrack aboard.",
-          "refs": [
-            0
-          ]
+          "id": "horn-ss1/the-island-fog",
+          "place": "The Island",
+          "label": "Pilots fogbound sloop to Seawrack’s rock",
+          "locator": "Ch. 9–10",
+          "note": "Reconciling with Babbie beside a fallen flintwood, Horn lets Krait steer out of freezing white fog to retrieve singing Seawrack from a horn-shaped sea rock.",
+          "refs": [9, 10]
         },
         {
-          "id": "horn/wichote",
+          "id": "horn-ss1/land-of-fires",
+          "place": "The Land of Fires",
+          "label": "Shares Neighbor campfire and hunts breakbull",
+          "locator": "Ch. 11",
+          "note": "Hauling his sloop up Shadelow’s dunes, Horn trots beside a tall Neighbor to a vanished fire, wins He-pen-sheep’s respect, and hauls breakbull meat aboard.",
+          "refs": [11]
+        },
+        {
+          "id": "horn-ss1/wichote-stop",
           "place": "Wichote",
-          "label": "Up the river",
-          "locator": "The river to Pajarocu",
-          "note": "A village on the river. Its place between the sea and Pajarocu is inferred.",
-          "refs": [
-            1
-          ]
+          "label": "Provisions sloop on Shadelow’s river",
+          "locator": "Ch. 12",
+          "note": "Rounding the northern spit into Shadelow’s muddy estuary, Horn trades three days upriver at south-bank Wichote while Krait scouts ahead by wing.",
+          "refs": [12]
         },
         {
-          "id": "horn/pajarocu",
+          "id": "horn-ss1/great-river-sinew",
+          "place": "Great River of Shadelow",
+          "label": "Survives night swimmers and finds Sinew",
+          "locator": "Ch. 13",
+          "note": "Crawling upriver by sweeps between windless wooded banks, Horn fights off nocturnal swimmers and meets Sinew paddling a hollowed-log dugout canoe past the first fork.",
+          "refs": [13]
+        },
+        {
+          "id": "horn-ss1/pajarocu-launch",
           "place": "Pajarocu",
-          "label": "The lander",
-          "locator": "Chapter 14, p. 348, to the end",
-          "note": "The town moves when its river rises or its streets grow foul. Its lander is a trap set by the inhumi, and he boards it knowing that.",
-          "refs": [
-            1,
-            0
-          ]
+          "label": "Boards Auk’s hijacked lander in disguise",
+          "locator": "Ch. 14, 16",
+          "note": "Finding a shifting forest camp beside a towering spacecraft, Horn conceals two broad knives, leaves Seawrack downstream by ruse, and lifts off aboard Auk’s lander.",
+          "refs": [14, 15]
         },
         {
-          "id": "horn/landing",
-          "place": "The Landing",
-          "label": "Down on Green",
-          "locator": "Told later, in In Green’s Jungles, chapter 1",
-          "note": "The passengers take the ship, and the inhumi take them again when it lands.",
-          "refs": [
-            0
-          ]
-        }
-      ],
-      "note": "Paper-maker of Lizard who builds a sloop to fetch Silk from the Whorl; sails via New Viron and Mucor’s Rock, falls into the Pit where Krait rescues him, crosses Shadelow’s cold Land of Fires, and boards the diverted lander at Pajarocu.",
-      "refs": [
-        0,
-        1
-      ]
-    },
-    {
-      "name": "Silkhorn",
-      "stops": [
-        "Gaon",
-        "The Front against Han",
-        "Gaon",
-        "The Nadi Landing",
-        "Brother and Sister’s Hut"
-      ],
-      "note": "Writing as Horn while Gaon hails him as Silk, the Rajan cuts a canal round the cataracts, takes a wound fighting Han, slips downriver by night, and heads northwest toward New Viron.",
-      "refs": [
-        1,
-        0
-      ],
-      "visits": [
+          "id": "horn-ss1/green-hinge-assault",
+          "place": "City of the Inhumi",
+          "label": "Storms lander nose descending onto Green",
+          "locator": "Ch. 14, 16",
+          "note": "Warned by weeping Krait in Freight Bay One, Horn slashes past deluded passengers into the barricaded nose too late as the lander settles among Green’s ruined towers.",
+          "refs": [14, 15]
+        },
         {
-          "id": "s1-silkhorn/gaon-1",
+          "id": "horn-ss1/gaon-rajan-frame",
           "place": "Gaon",
-          "label": "The Rajan’s court",
-          "locator": "On Blue’s Waters · ch. 2–6",
-          "note": "Returned from the Whorl in Silk’s body, he rules Gaon, judges disputes, and digs a channel round the Lesser Cataracts.",
-          "refs": [
-            1,
-            0
-          ]
+          "label": "Rules Gaon and writes his book",
+          "locator": "Ch. 1–6, 9–11, 13–14",
+          "note": "Past the unshown Green-to-Whorl hinge, the composite Rajan reforms Gaon’s courts, hunts wallowers, exhumes Jahlee from the market square, welcomes Oreb, and writes by night.",
+          "refs": [1, 6, 10, 11, 13, 14]
         },
         {
-          "id": "s1-silkhorn/front",
-          "place": "The Front against Han",
-          "label": "War with Han",
-          "locator": "On Blue’s Waters · ch. 10–12",
-          "note": "He leads Gaon’s troops and allied inhumi against Han and takes a grave wound in the field.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "horn-ss1/gaon-front-elephant",
+          "place": "Gaon Front Line",
+          "label": "Breaks Han’s lancers from war elephant",
+          "locator": "Ch. 12",
+          "note": "Wounded early against Han, the Rajan returns astride his elephant beside Evensong, springs powder kegs, and slips through the marshy forest to rout Hannese cavalry.",
+          "refs": [12]
         },
         {
-          "id": "s1-silkhorn/gaon-2",
-          "place": "Gaon",
-          "label": "Return to Gaon",
-          "locator": "On Blue’s Waters · ch. 13",
-          "note": "Recovered from the campaign, he realizes he cannot govern forever and plots flight with Evensong.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "horn-ss1/nadi-flight",
+          "place": "Nadi River",
+          "label": "Flees Gaon past twenty circling inhumi",
+          "locator": "Ch. 15–16",
+          "note": "Slipping downriver before dawn with Evensong and Oreb, SilkHorn camps on a flowered isle under twenty inhumi before wading barefoot into dark woods answering “Babbie.”",
+          "refs": [16, 15]
         },
         {
-          "id": "s1-silkhorn/nadi",
-          "place": "The Nadi Landing",
-          "label": "Night escape downriver",
-          "locator": "On Blue’s Waters · ch. 14",
-          "note": "He slips off the royal barge on the Nadi under cover of darkness, leaving Evensong with the boat.",
-          "refs": [
-            1,
-            0
-          ]
-        },
-        {
-          "id": "s1-silkhorn/hut",
-          "place": "Brother and Sister’s Hut",
-          "label": "Into the northern woods",
-          "locator": "On Blue’s Waters · ch. 14–15",
-          "note": "Striking northwest through deep forest, he reaches a woodcutter’s hut and reunites with Oreb.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "horn-ss1/orphans-hovel",
+          "place": "Orphans’ Forest Hovel",
+          "label": "Feeds forest orphans and marches northwest",
+          "locator": "Ch. 16",
+          "note": "Fasting past a hollow-rooted giant tree, SilkHorn spears fish and snares game for Brother and Sister beside their mother’s grave before walking on to shield them.",
+          "refs": [15]
         }
-      ]
-    },
-    {
-      "name": "Sloop to Pajarocu",
-      "stops": [
-        "Lizard",
-        "New Viron",
-        "Mucor’s Rock",
-        "Where Seawrack Comes Aboard",
-        "The Weed Island",
-        "The Pit",
-        "He-pen-sheep’s Camp",
-        "The River Mouth",
-        "Wichote",
-        "Pajarocu"
-      ],
-      "note": "Horn’s own boat, built by his own hands. Those named here sail in her for part of the way.",
-      "refs": [
-        0,
-        1
-      ],
-      "members": [
-        "Horn",
-        "Babbie",
-        "Seawrack",
-        "Krait"
       ]
     },
     {
       "name": "Sinew",
+      "tint": "#9c432e",
+      "time": "Pursuit from Lizard Island across Blue to Auk’s lander",
+      "note": "Resentful elder son who launches Horn’s leaky old boat after him, reunites on Shadelow’s river, strands Seawrack, and flies to Green.",
+      "refs": [1, 5, 6, 12, 13, 14, 15],
       "stops": [
-        "Lizard",
-        "The River Mouth",
-        "Pajarocu",
-        "The Landing"
-      ],
-      "note": "The eldest son quarrels with his father at parting and then sails after him alone. He stands beside him on the lander.",
-      "refs": [
-        0
+        "Lizard Island", "Open Sea off Blue", "Wichote", "Great River of Shadelow", "Pajarocu",
+        "City of the Inhumi"
       ],
       "visits": [
         {
-          "id": "s1-sinew/lizard",
-          "place": "Lizard",
-          "label": "Knife at parting",
-          "locator": "On Blue’s Waters · ch. 1",
-          "note": "Bitter at his father’s departure, Sinew hurls a hunting knife into the dark after Horn’s sloop.",
-          "refs": [
-            0
-          ]
+          "id": "sinew-ss1/lizard-tail",
+          "place": "Lizard Island",
+          "label": "Leaps floating logs to claim needler",
+          "locator": "Ch. 1",
+          "note": "After a sharp beach standoff with his father, Sinew fetches the Dorp telescope, bounds across Tail Bay’s log pond, and receives Horn’s needler at the spit.",
+          "refs": [1]
         },
         {
-          "id": "s1-sinew/mouth",
-          "place": "The River Mouth",
-          "label": "Overtaking Horn",
-          "locator": "On Blue’s Waters · ch. 13",
-          "note": "Having sailed west alone across open ocean, he catches Horn’s sloop and bristles at Seawrack aboard.",
-          "refs": [
-            0
-          ]
+          "id": "sinew-ss1/open-sea-crossing",
+          "place": "Open Sea off Blue",
+          "label": "Sails leaky boat questioning Dorp crews",
+          "locator": "Ch. 5–6",
+          "note": "Sighting Horn’s sloop offshore from Lizard, Sinew patches their old flat boat, sails north into open swells, and questions Dorp traders for word of his father.",
+          "refs": [5, 6]
         },
         {
-          "id": "s1-sinew/pajarocu",
+          "id": "sinew-ss1/wichote-rescue",
+          "place": "Wichote",
+          "label": "Rescued at sea and trades for canoe",
+          "locator": "Ch. 12–13",
+          "note": "Pulled from his swamped craft by a passing voyager, Sinew travels upriver past Wichote and exchanges the ruinous hull for a narrow hollowed-log dugout.",
+          "refs": [12, 13]
+        },
+        {
+          "id": "sinew-ss1/great-river-reunion",
+          "place": "Great River of Shadelow",
+          "label": "Reunites with Horn above first fork",
+          "locator": "Ch. 13",
+          "note": "Hugging shallow river edges against strong upper currents, Sinew intercepts Horn’s sloop after dusk and lashes his dugout astern for midstream anchorage.",
+          "refs": [13]
+        },
+        {
+          "id": "sinew-ss1/pajarocu-ruse",
           "place": "Pajarocu",
-          "label": "Boarding the lander",
-          "locator": "On Blue’s Waters · ch. 14",
-          "note": "He stands at Horn’s side when the passengers board the rigged Pajarocu lander.",
-          "refs": [
-            0
-          ]
+          "label": "Strands Seawrack and boards Auk’s lander",
+          "locator": "Ch. 14",
+          "note": "Having inspected Pajarocu a week earlier, Sinew sails Seawrack downriver for berries, slashes the sloop’s halyards, paddles back alone, and climbs aboard last.",
+          "refs": [14]
         },
         {
-          "id": "s1-sinew/landing",
-          "place": "The Landing",
-          "label": "Fall to Green",
-          "locator": "In Green’s Jungles · ch. 1",
-          "note": "He comes down on Green beside his father and is taken captive by the inhumi.",
-          "refs": [
-            0
-          ]
+          "id": "sinew-ss1/green-lander-fight",
+          "place": "City of the Inhumi",
+          "label": "Stabs inhumu and lands on Green",
+          "locator": "Ch. 14, 16",
+          "note": "When a conspirator slashes Horn’s cheek inside the ascending craft, Sinew drives his hunting knife home and fights beside his father into Green’s ruined city.",
+          "refs": [14, 15]
         }
       ]
     },
     {
-      "name": "Babbie",
-      "stops": [
-        "Mucor’s Rock",
-        "Where Seawrack Comes Aboard",
-        "The Weed Island",
-        "The Pit",
-        "He-pen-sheep’s Camp",
-        "Pajarocu"
-      ],
-      "note": "Mucor’s hus, a tusked beast, goes as Horn’s watchman. Left behind near Pajarocu, he finds his way back to her.",
-      "refs": [
-        0,
-        1
-      ]
-    },
-    {
       "name": "Seawrack",
-      "stops": [
-        "Where Seawrack Comes Aboard",
-        "The Weed Island",
-        "The Pit",
-        "He-pen-sheep’s Camp",
-        "The River Mouth",
-        "Pajarocu"
-      ],
-      "note": "The one-armed girl from the sea becomes Horn’s lover and gives him the ring that the Neighbours know. She is left on Shadelow when the lander goes.",
-      "refs": [
-        1,
-        0
-      ],
+      "tint": "#2c7b68",
+      "time": "Mid-ocean shoal across The Island and Shadelow to Pajarocu",
+      "note": "One-armed siren sent up from the Mother’s shoal who sails west with Horn until Sinew strands her on the disabled sloop.",
+      "refs": [6, 7, 8, 10, 11, 12, 13, 14],
+      "stops": ["Floating Green Plain", "Open Sea off Blue", "The Island", "The Land of Fires", "Wichote", "Pajarocu"],
       "visits": [
         {
-          "id": "s1-seawrack/board",
-          "place": "Where Seawrack Comes Aboard",
-          "label": "Out of the sea",
-          "locator": "On Blue’s Waters · ch. 5",
-          "note": "She climbs aboard at night, loses an arm to Babbie, and is sent back to Horn by the Mother.",
-          "refs": [
-            0
-          ]
+          "id": "seawrack-ss1/green-plain-board",
+          "place": "Floating Green Plain",
+          "label": "Climbs aboard from Mother’s submarine shoal",
+          "locator": "Ch. 6",
+          "note": "After diving off Horn’s gunwale into the marine weed roots only to be pushed gently back by the Mother, Seawrack fries fish and sails west with Horn.",
+          "refs": [6]
         },
         {
-          "id": "s1-seawrack/weed",
-          "place": "The Weed Island",
-          "label": "Storm on the weed",
-          "locator": "On Blue’s Waters · ch. 6",
-          "note": "She walks the floating green mat with Horn before a gale rips it apart beneath them.",
-          "refs": [
-            0
-          ]
+          "id": "seawrack-ss1/open-sea-strik",
+          "place": "Open Sea off Blue",
+          "label": "Weathers gale and tends wounded Babbie",
+          "locator": "Ch. 6–7",
+          "note": "Catching rain in lowered canvas after the storm, Seawrack visits Strik’s trading deck and helps Horn drag blood-weakened Babbie beneath the foredeck after Krait’s bite.",
+          "refs": [6, 7]
         },
         {
-          "id": "s1-seawrack/pit",
-          "place": "The Pit",
-          "label": "Ring of ruins",
-          "locator": "On Blue’s Waters · ch. 7–8",
-          "note": "Believing Horn dead in the ruin pit, she flees back toward the coast.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "seawrack-ss1/the-island-rock",
+          "place": "The Island",
+          "label": "Flees ruined valley to horn-shaped sea rock",
+          "locator": "Ch. 7–8, 10",
+          "note": "Recognizing underwater stonework in the island’s valley, Seawrack flees after Horn’s fall and sings atop an offshore crag until swimming out through fog to rejoin him.",
+          "refs": [7, 8, 10]
         },
         {
-          "id": "s1-seawrack/camp",
-          "place": "He-pen-sheep’s Camp",
-          "label": "Ring of the Neighbours",
-          "locator": "On Blue’s Waters · ch. 11",
-          "note": "Reunited with Horn on Shadelow, she gives him the ring the Vanished People recognize.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "seawrack-ss1/land-of-fires-smoke",
+          "place": "The Land of Fires",
+          "label": "Wades cold creek and smokes breakbull meat",
+          "locator": "Ch. 11",
+          "note": "Hiking inland with Horn and Babbie to He-pen-sheep’s shelter, Seawrack packs meat loads down to the dunes and dries strips over drift-wood embers off the spit.",
+          "refs": [11]
         },
         {
-          "id": "s1-seawrack/mouth",
-          "place": "The River Mouth",
-          "label": "Facing Sinew",
-          "locator": "On Blue’s Waters · ch. 13",
-          "note": "She endures Sinew’s hostility when Horn’s eldest son overtakes their sloop.",
-          "refs": [
-            0
-          ]
+          "id": "seawrack-ss1/wichote-river",
+          "place": "Wichote",
+          "label": "Sails past south-bank timber landing",
+          "locator": "Ch. 12–13",
+          "note": "Accompanying Horn past Wichote and into the windless upper forks of Shadelow’s river, Seawrack grows wary of both Krait and newly arrived Sinew.",
+          "refs": [12, 13]
         },
         {
-          "id": "s1-seawrack/pajarocu",
+          "id": "seawrack-ss1/pajarocu-stranded",
           "place": "Pajarocu",
-          "label": "Left on Shadelow",
-          "locator": "On Blue’s Waters · ch. 14",
-          "note": "She stays behind on Blue when Horn, Sinew, and Krait lift off on the lander.",
-          "refs": [
-            1,
-            0
-          ]
+          "label": "Tours clearings before being stranded downriver",
+          "locator": "Ch. 14",
+          "note": "After bathing communally at Pajarocu and warning of night hunters, Seawrack is lured downstream to pick berries while Sinew cuts the halyards and abandons her.",
+          "refs": [14]
         }
       ]
     },
     {
       "name": "Krait",
+      "tint": "#5c2838",
+      "time": "Midnight sloop raid across Blue to Auk’s lander",
+      "note": "Young inhumu who tracks Horn across ocean and island, binds him by oath in the pit, pilots through fog, and warns him inside the lander.",
+      "refs": [7, 9, 10, 11, 12, 13, 14, 15],
       "stops": [
-        "The Pit",
-        "He-pen-sheep’s Camp",
-        "The River Mouth",
-        "Pajarocu",
-        "The Landing"
-      ],
-      "note": "An inhumu in the shape of a boy. He holds Horn to his promise and comes to call him father.",
-      "refs": [
-        1,
-        0
+        "Open Sea off Blue", "New Viron", "Lizard Island", "The Pit on the Island", "The Island",
+        "The Land of Fires", "Wichote", "Pajarocu", "City of the Inhumi"
       ],
       "visits": [
         {
-          "id": "s1-krait/pit",
-          "place": "The Pit",
-          "label": "Bargain in the pit",
-          "locator": "On Blue’s Waters · ch. 8–9",
-          "note": "The young inhumu hauls Horn from the pit in exchange for a vow never to expose his kind.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "krait-ss1/open-sea-raid",
+          "place": "Open Sea off Blue",
+          "label": "Drains Babbie and questions Strik’s crew",
+          "locator": "Ch. 7, 9",
+          "note": "Dropping silently onto Horn’s becalmed foredeck at midnight, Krait bites Babbie, retreats to the masthead, and visits Captain Strik’s boat in human guise for Horn’s name.",
+          "refs": [7, 9]
         },
         {
-          "id": "s1-krait/camp",
-          "place": "He-pen-sheep’s Camp",
-          "label": "Shadelow shore",
-          "locator": "On Blue’s Waters · ch. 11",
-          "note": "Traveling as Horn’s adopted son, he watches silently while the Neighbours parley in the woods.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "krait-ss1/new-viron-lizard-spy",
+          "place": "New Viron",
+          "label": "Inquires in town and spies on Lizard",
+          "locator": "Ch. 9",
+          "note": "Flying swiftly east from mid-ocean, Krait gathers word of Horn’s family in New Viron before circling silently over Lizard Island to observe Nettle.",
+          "refs": [9]
         },
         {
-          "id": "s1-krait/mouth",
-          "place": "The River Mouth",
-          "label": "Up the river mouth",
-          "locator": "On Blue’s Waters · ch. 13",
-          "note": "He stays aboard the sloop when Sinew arrives and enters the Pajarocu estuary.",
-          "refs": [
-            0
-          ]
+          "id": "krait-ss1/lizard-overflight",
+          "place": "Lizard Island",
+          "label": "Scouts Nettle’s homestead from night sky",
+          "locator": "Ch. 9",
+          "note": "Watching Nettle and Horn’s house from above, Krait stores leverage that later forces weeping Horn to toss up his house key from the pit.",
+          "refs": [9]
         },
         {
-          "id": "s1-krait/pajarocu",
+          "id": "krait-ss1/pit-rescue-oath",
+          "place": "The Pit on the Island",
+          "label": "Trades spring water for passage oath",
+          "locator": "Ch. 9",
+          "note": "Wearing Horn’s rolled trousers, Krait drops into the twelve-cubit shaft, claims Horn’s slug gun and house key, swears not to feed on his crew, and hauls him free.",
+          "refs": [9]
+        },
+        {
+          "id": "krait-ss1/island-fog-pilot",
+          "place": "The Island",
+          "label": "Escapes Babbie and steers through white fog",
+          "locator": "Ch. 9–10",
+          "note": "Morphing arms into silent wings when Babbie charges beside a fallen flintwood, Krait later slides down the sloop’s backstay and steers effortlessly beneath his black star-sky.",
+          "refs": [9, 10]
+        },
+        {
+          "id": "krait-ss1/land-of-fires-hunt",
+          "place": "The Land of Fires",
+          "label": "Hunts inland and hides high-altitude flight",
+          "locator": "Ch. 10–11",
+          "note": "Leaving the anchorage off Shadelow to feed inland, Krait later deserts night watch to soar above the spit, swimming back ashore to conceal his wings from Seawrack.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "krait-ss1/wichote-pajarocu-scout",
+          "place": "Wichote",
+          "label": "Flies nightly upriver to locate Pajarocu",
+          "locator": "Ch. 12–13",
+          "note": "From Wichote and the windless river banks, Krait vaults off the bowsprit at dusk to fly ahead, find Pajarocu’s half-empty lander, and feed along the forks.",
+          "refs": [12, 13]
+        },
+        {
+          "id": "krait-ss1/pajarocu-lander-warning",
           "place": "Pajarocu",
-          "label": "The rigged lander",
-          "locator": "On Blue’s Waters · ch. 14",
-          "note": "He boards the Pajarocu lander with Horn and Sinew, bound for his homeworld Green.",
-          "refs": [
-            1,
-            0
-          ]
+          "label": "Boards lander and warns Horn in bay",
+          "locator": "Ch. 14, 16",
+          "note": "Exposed when passengers pry his jaws open in space, Krait retreats to the barricaded nose yet creeps back weeping green tears to bend enemy needles and warn Horn.",
+          "refs": [14, 15]
         },
         {
-          "id": "s1-krait/landing",
-          "place": "The Landing",
-          "label": "Return to Green",
-          "locator": "In Green’s Jungles · ch. 1",
-          "note": "Once the lander touches down on Green, he slips free among his fellow inhumi.",
-          "refs": [
-            0
-          ]
+          "id": "krait-ss1/green-arrival",
+          "place": "City of the Inhumi",
+          "label": "Descends onto Green inside hijacked nose",
+          "locator": "Ch. 14, 16",
+          "note": "Unable to divert the lander’s course toward the Whorl, Krait rides Auk’s craft down into the ruined towers of Green alongside Horn and Sinew.",
+          "refs": [14, 15]
         }
       ]
     },
     {
-      "name": "Evensong",
+      "name": "Babbie",
+      "tint": "#8b5e34",
+      "time": "Mucor’s Rock across Blue’s ocean to Pajarocu",
+      "note": "Loyal eight-legged tusked hus who leaps off Mucor’s cliff into the sea to follow Horn across ocean shoals, ruins, and rivers.",
+      "refs": [4, 5, 6, 7, 8, 9, 11, 14],
       "stops": [
-        "Han",
-        "Gaon",
-        "The Nadi Landing"
-      ],
-      "note": "Han gives her to the Rajan as a wife. She plans the escape with him and is left behind with the boat.",
-      "refs": [
-        1,
-        0
+        "Mucor’s Rock", "New Viron", "Floating Green Plain", "Open Sea off Blue", "The Pit on the Island",
+        "The Land of Fires", "Pajarocu"
       ],
       "visits": [
         {
-          "id": "s1-evensong/han",
-          "place": "Han",
-          "label": "Hostage bride from Han",
-          "locator": "On Blue’s Waters · ch. 6",
-          "note": "Han grants her to the Rajan as a diplomatic wife.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "babbie-ss1/mucor-leap",
+          "place": "Mucor’s Rock",
+          "label": "Leaps sea cliff onto Horn’s sloop",
+          "locator": "Ch. 4",
+          "note": "Summoned by Mucor’s sharp whistle, the young hus springs straight from the sheer black summit into coastal swells and scrambles aboard past Horn’s rudder.",
+          "refs": [4]
         },
         {
-          "id": "s1-evensong/gaon",
-          "place": "Gaon",
-          "label": "Plotting flight",
-          "locator": "On Blue’s Waters · ch. 13",
-          "note": "She helps the Rajan plan his escape from Gaon’s court.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "babbie-ss1/new-viron-guard",
+          "place": "New Viron",
+          "label": "Guards moored sloop at harbor pier",
+          "locator": "Ch. 4–5",
+          "note": "Waiting alone aboard Horn’s tied sloop while Horn buys a desertwood box and sealing wax ashore, Babbie embarks north past Lizard Island.",
+          "refs": [4, 5]
         },
         {
-          "id": "s1-evensong/nadi",
-          "place": "The Nadi Landing",
-          "label": "Left with the barge",
-          "locator": "On Blue’s Waters · ch. 14",
-          "note": "After seeing him ashore on the Nadi at night, she remains with the river boat.",
-          "refs": [
-            0
-          ]
+          "id": "babbie-ss1/green-plain-swim",
+          "place": "Floating Green Plain",
+          "label": "Swims weed swells and fights flatfish",
+          "locator": "Ch. 5–6",
+          "note": "Leaving a faint green luminous wake while fetching drifting weed roots, Babbie later stands beside Horn atop the floating ridge to dispatch a monstrous flatfish.",
+          "refs": [5, 6]
+        },
+        {
+          "id": "babbie-ss1/open-sea-bitten",
+          "place": "Open Sea off Blue",
+          "label": "Wounded by Krait on midnight deck",
+          "locator": "Ch. 7",
+          "note": "Bitten during Krait’s nocturnal raid in calm waters near Strik’s track, blood-weakened Babbie is dragged beneath the foredeck by Horn and Seawrack to recover.",
+          "refs": [7]
+        },
+        {
+          "id": "babbie-ss1/island-pit-rim",
+          "place": "The Pit on the Island",
+          "label": "Peers over rim and charges Krait",
+          "locator": "Ch. 8–9",
+          "note": "Flushing the wounded greenbuck that draws Horn into the shaft, Babbie watches anxiously over the rim and later charges Krait beside a fallen flintwood before embracing Horn.",
+          "refs": [8, 9]
+        },
+        {
+          "id": "babbie-ss1/land-of-fires-haul",
+          "place": "The Land of Fires",
+          "label": "Shoulders sloop ashore and hunts breakbull",
+          "locator": "Ch. 10–11",
+          "note": "Foraging ashore along Shadelow’s bare coast, Babbie lends his broad shoulders to haul Horn’s sloop up the high dune and helps pack breakbull meat down to launch.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "babbie-ss1/pajarocu-left",
+          "place": "Pajarocu",
+          "label": "Sailed downriver and stranded with Seawrack",
+          "locator": "Ch. 12–14",
+          "note": "After traveling past Wichote up Shadelow’s river to Pajarocu’s moorings, loyal Babbie is carried downriver with Seawrack when Sinew cuts the sloop’s rigging.",
+          "refs": [12, 14]
         }
       ]
     },
     {
-      "name": "Hari Mau",
-      "stops": [
-        "Gaon",
-        "The Front against Han",
-        "Gaon"
-      ],
-      "note": "He fetched the Rajan from the Whorl, believing him to be Silk, and leads Gaon’s army against Han.",
-      "refs": [
-        1,
-        0
-      ]
-    },
-    {
-      "name": "Jahlee",
-      "stops": [
-        "Gaon",
-        "The Front against Han"
-      ],
-      "note": "An inhuma buried alive under a stone in Gaon. The Rajan digs her out, and she and others of her kind fight for him against Han.",
-      "refs": [
-        1,
-        0
+      "name": "Nettle",
+      "tint": "#6c5385",
+      "time": "Exodus from Viron to Lizard Island and dream-visit in kitchen",
+      "note": "Co-author of the Book of Silk who builds the Lizard homestead with Horn and faces his terrifying ghostly apparition by her millstream.",
+      "refs": [1, 9],
+      "stops": ["Old Viron (Long Sun Whorl)", "New Viron", "Lizard Island", "Horn’s Paper Mill"],
+      "visits": [
+        {
+          "id": "nettle-ss1/whorl-exodus",
+          "place": "Old Viron (Long Sun Whorl)",
+          "label": "Leaves Old Viron aboard colony lander",
+          "locator": "Ch. 1",
+          "note": "Following the Long Sun exodus, Nettle descends from Old Viron beside young Horn aboard the Vironese lander, spotting Lizard’s green-and-black outline from above.",
+          "refs": [1]
+        },
+        {
+          "id": "nettle-ss1/new-viron-main",
+          "place": "New Viron",
+          "label": "Abandons failed mainland farm for island",
+          "locator": "Ch. 1",
+          "note": "After failed farming on Main near New Viron while Sinew is still a toddler, Nettle sails across the channel in Horn’s boxy leeboard boat to settle Lizard Island.",
+          "refs": [1]
+        },
+        {
+          "id": "nettle-ss1/lizard-tail-oath",
+          "place": "Lizard Island",
+          "label": "Attends Tail conference as Horn departs",
+          "locator": "Ch. 1",
+          "note": "Joining the private conference at the bare southern tip of Tail Bay, Nettle sees Horn bound by oath to New Viron’s council before his midnight launch.",
+          "refs": [1]
+        },
+        {
+          "id": "nettle-ss1/mill-kitchen-dream",
+          "place": "Horn’s Paper Mill",
+          "label": "Offers millstream water to ghostly Horn",
+          "locator": "Ch. 9",
+          "note": "Cooking meat soup beside the millstream, Nettle embraces dream-traveling Horn and fetches cool water he cannot swallow, screaming in terror when he pulls her toward his pit.",
+          "refs": [9]
+        }
       ]
     },
     {
       "name": "Oreb",
-      "stops": [
-        "Gaon",
-        "Brother and Sister’s Hut"
-      ],
-      "note": "Silk’s night chough flies off from Gaon for most of a year and finds his master again in the forest.",
-      "refs": [
-        1,
-        0
-      ],
+      "tint": "#3d4a54",
+      "time": "Reunion in Gaon through Nadi river flight into northwest woods",
+      "note": "Talking black night chough who flies across Blue to rejoin SilkHorn in Gaon and guides his barefoot retreat northwest.",
+      "refs": [9, 14, 16, 15],
+      "stops": ["Gaon", "Nadi River", "Orphans’ Forest Hovel"],
       "visits": [
         {
-          "id": "s1-oreb/gaon",
+          "id": "oreb-ss1/gaon-window-return",
           "place": "Gaon",
-          "label": "Flight from Gaon",
-          "locator": "On Blue’s Waters · ch. 4",
-          "note": "Silk’s night chough flies off from Gaon and vanishes for most of a year.",
-          "refs": [
-            1,
-            0
-          ]
+          "label": "Flies through palace shutters greeting Silk",
+          "locator": "Ch. 14",
+          "note": "Having flown across the entire whorl seeking god, Oreb drops through the Rajan’s open rain-wet shutters onto his shoulder and cries out greeting him as Silk.",
+          "refs": [14]
         },
         {
-          "id": "s1-oreb/hut",
-          "place": "Brother and Sister’s Hut",
-          "label": "Found in the woods",
-          "locator": "On Blue’s Waters · ch. 15",
-          "note": "The chough finds Silkhorn again in the northern forest beyond the Nadi.",
-          "refs": [
-            1,
-            0
-          ]
+          "id": "oreb-ss1/nadi-boat-flight",
+          "place": "Nadi River",
+          "label": "Rides shoulders down Nadi to isle",
+          "locator": "Ch. 15–16",
+          "note": "Flitting freely between Evensong’s and SilkHorn’s shoulders down the gentle Nadi, Oreb keeps watch on the flowered river isle until twenty inhumi close overhead.",
+          "refs": [16, 15]
+        },
+        {
+          "id": "oreb-ss1/orphans-forest",
+          "place": "Orphans’ Forest Hovel",
+          "label": "Wins over orphans in northwest woods",
+          "locator": "Ch. 16",
+          "note": "Urging barefoot SilkHorn northwest past a giant hollow-rooted tree, Oreb charms Brother and Sister at their woodland hut before guiding his master onward.",
+          "refs": [15]
         }
-      ]
-    },
-    {
-      "name": "Pajarocu Lander to Green",
-      "stops": [
-        "Pajarocu",
-        "The Landing"
-      ],
-      "note": "Travellers from many towns have come for the voyage to the Whorl. They are meant for the inhumi of Green.",
-      "refs": [
-        1,
-        0
-      ],
-      "members": [
-        "Horn",
-        "Sinew",
-        "Krait"
       ]
     }
   ]

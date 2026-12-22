@@ -1,63 +1,193 @@
 {
   "title": "On Blue’s Waters",
+  "unit": "book",
   "series": "The Book of the Short Sun",
+  "limits": "Proper Names, Pajarocu Circular, and Chapters 1 through 16.",
   "sources": [
-    "Gene Wolfe, On Blue’s Waters (Tor, 1999), chs. 1–16",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 1: HORN’S BOOK",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 12: WAR",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 15: THE LAST SHEETS",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), To Every Town",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 2: BECALMED",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 3: THE SIBYL AND THE SORCERESS",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 4: THE TALE OF THE PAJAROCU",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 5: THE THING ON THE GREEN PLAIN",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 6: SEAWRACK",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 8: THE END",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 9: KRAIT",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 11: THE LAND OF FIRES",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 13: BROTHERS",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 14: PAJAROCU!",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 16: NORTHWEST"
   ],
   "routes": [
     {
-      "name": "On Blue’s Waters",
-      "stops": [
-        "Gaon",
-        "Horn sails",
-        "Island pit",
-        "Pajarocu"
-      ],
-      "note": "Horn’s sloop voyage from Lizard across the Island Pit and Pajarocu’s diverted lander, braided with the Rajan’s retrospective pages written in Gaon.",
+      "name": "Volume 10 Chronological Tour",
+      "major": true,
+      "tint": "#2a7556",
+      "time": "Reading braid: present-tense Gaon framing Horn’s two-year-earlier sea quest",
+      "note": "Follows Book 10’s interleaved chapters as the Rajan writes from Gaon while reconstructing Horn’s sail from Lizard Island to Pajarocu.",
       "refs": [
+        3,
         0,
-        1
+        6,
+        10,
+        13,
+        14,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12
+      ],
+      "stops": [
+        "Rajan of Gaon, Han War and Flight",
+        "Council of Five and Lizard Departure",
+        "New Viron and Mucor’s Rock",
+        "Seawrack, Island Pit and Krait’s Oath",
+        "Shadelow River and Pajarocu Lander Launch",
+        "Horn Dies on Green, SilkHorn Wakes"
       ],
       "visits": [
         {
-          "id": "vol-10-on-blues-waters/sc-rajan-gaon",
-          "place": "Gaon",
-          "label": "Gaon",
-          "locator": "On Blue’s Waters chs. 1–16",
-          "note": "Short Sun opens mid-composition in Gaon, immediately inviting readers to notice whose voice holds the pen.",
+          "id": "b10-chrono/gaon-open",
+          "place": "Rajan of Gaon, Han War and Flight",
+          "label": "Rajan opens Horn’s Book in Gaon",
+          "locator": "SS1 Ch. 1, Ch. 12–16",
+          "note": "Writing with Oreb’s black quill at an inlaid Gaon table, the Rajan reforms courts, fights Han, exhumes Jahlee, and flees down the Nadi.",
           "refs": [
-            0
+            0,
+            1,
+            2
           ]
         },
         {
-          "id": "vol-10-on-blues-waters/sc-horn-departs",
-          "place": "Horn sails",
-          "label": "Horn sails",
-          "locator": "On Blue’s Waters chs. 1–4",
-          "note": "Flashback chapters trace Horn’s hopeful launch from Lizard’s mill in search of his old teacher.",
+          "id": "b10-chrono/lizard",
+          "place": "Council of Five and Lizard Departure",
+          "label": "New Viron’s five leaders visit Lizard",
+          "locator": "SS1 Epigraph; Ch. 1–2",
+          "note": "Twenty years after Landing Day, Gyrfalcon, Marrow, and Remora show Horn Pajarocu’s lander letter; Horn swears to fetch Silk and sails away.",
           "refs": [
-            0
+            3,
+            0,
+            4
           ]
         },
         {
-          "id": "vol-10-on-blues-waters/sc-horn-pit",
-          "place": "Island pit",
-          "label": "Island pit",
-          "locator": "On Blue’s Waters ch. 9",
-          "note": "Krait’s rescue on the island turns enemy into adopted son while leaving Seawrack’s death claim open to debate.",
+          "id": "b10-chrono/mucor",
+          "place": "New Viron and Mucor’s Rock",
+          "label": "Blind Marble and Wijzer’s coastal chart",
+          "locator": "SS1 Ch. 3–5",
+          "note": "After sailing south to leave Nettle’s fair copy with Marble and Mucor, Horn boards loyal hus Babbie and seals Wijzer’s map.",
           "refs": [
-            0
+            5,
+            6,
+            7
           ]
         },
         {
-          "id": "vol-10-on-blues-waters/sc-pajarocu",
-          "place": "Pajarocu",
-          "label": "Pajarocu",
-          "locator": "On Blue’s Waters chs. 14–16",
-          "note": "Missed navigation at Pajarocu strands the search party on the wrong sister world.",
+          "id": "b10-chrono/seawrack",
+          "place": "Seawrack, Island Pit and Krait’s Oath",
+          "label": "Floating green plain and twelve-cubit pit",
+          "locator": "SS1 Ch. 6–9",
+          "note": "Storms carry Horn to one-armed Seawrack and the sea Mother; days later he breaks his legs in a Neighbor pit until Krait rescues him.",
           "refs": [
-            0
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "id": "b10-chrono/pajarocu",
+          "place": "Shadelow River and Pajarocu Lander Launch",
+          "label": "Land of Fires and Pajarocu lander",
+          "locator": "SS1 Ch. 10–14",
+          "note": "Beaching on western Shadelow, Horn rows past Wichote with Seawrack and Krait, finds Sinew at Pajarocu, and boards Auk’s space lander.",
+          "refs": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "id": "b10-chrono/green-hint",
+          "place": "Horn Dies on Green, SilkHorn Wakes",
+          "label": "Krait’s warning in Freight Bay One",
+          "locator": "SS1 Ch. 16",
+          "note": "Lost in Blue’s northwest woods after fleeing Gaon, the narrator remembers Krait’s weeping warning aboard the lander about blood and Green.",
+          "refs": [
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Horn’s Past Voyage Lifeline",
+      "tint": "#4d6e5c",
+      "time": "Continuous past-tense voyage from Lizard Island to space launch",
+      "note": "Extracts Horn’s unbroken physical sea journey out of Book 10’s interleaved Gaon writing frame.",
+      "refs": [
+        0,
+        5,
+        8,
+        10,
+        13,
+        4,
+        6,
+        9
+      ],
+      "stops": [
+        "Council of Five and Lizard Departure",
+        "New Viron and Mucor’s Rock",
+        "Seawrack, Island Pit and Krait’s Oath",
+        "Shadelow River and Pajarocu Lander Launch"
+      ],
+      "visits": [
+        {
+          "id": "b10-horn/tail-bay",
+          "place": "Council of Five and Lizard Departure",
+          "label": "Midnight departure from Tail Bay",
+          "locator": "SS1 Ch. 1–2",
+          "note": "Parting tensely from Nettle and hostile son Sinew, Horn slips out of Tail Bay in his sloop and survives a leatherskin raid.",
+          "refs": [
+            0,
+            4
+          ]
+        },
+        {
+          "id": "b10-horn/rock",
+          "place": "New Viron and Mucor’s Rock",
+          "label": "Mucor confirms Silk lives elsewhere",
+          "locator": "SS1 Ch. 3–4",
+          "note": "On Mucor’s barren island rock, Mucor reports Silk still lives with Hyacinth while declining to reveal where or lead New Viron.",
+          "refs": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "b10-horn/island-pit",
+          "place": "Seawrack, Island Pit and Krait’s Oath",
+          "label": "Neighbor dream-visit and Krait’s rope",
+          "locator": "SS1 Ch. 8–9",
+          "note": "Licking dew inside the island ruin pit, Horn senses a tall Neighbor dreaming toward Nettle before Krait lowers rope in exchange for oaths.",
+          "refs": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "b10-horn/lander",
+          "place": "Shadelow River and Pajarocu Lander Launch",
+          "label": "Smuggled knives aboard Auk’s lander",
+          "locator": "SS1 Ch. 14",
+          "note": "Leaving weeping Seawrack behind at Pajarocu’s ceremonial shadow town, Horn boards the refitted lander with Sinew, Krait, and hidden blades.",
+          "refs": [
+            13
           ]
         }
       ]

@@ -1,1180 +1,834 @@
+// Pure visual genealogy renderer for `solar-cycle-genealogy` (4 world/epoch bands across all 12 books).
+// Reads 100% of houses, eras, entities, forms, unions, relationships, presets, annotations,
+// vignette captions/notes, tours, and citations strictly from `sources/solar-cycle/` via `common.js`.
+// Holds ONLY visual house palettes, 4 full-width horizontal band boxes, node (x, y) coordinates,
+// focal anchor styling, edge routing corridors, annotation boxes, and engraved SVG masthead marks.
 "use strict";
-const fs = require("fs");
-const path = require("path");
-const { PRINT, ALL_14 } = require("./citations");
 
-function writeJSON(p, obj) {
-  fs.writeFileSync(p, JSON.stringify(obj, null, 2) + "\n", "utf8");
+const path = require("node:path");
+const { round } = require("../../kit/shapes");
+const { weigh } = require("../../kit/write");
+const {
+  ROOT,
+  getGroup,
+  getSheet,
+  resolveSheetDir,
+  scopeFilter,
+  writeCompactJSON,
+  writeStage,
+} = require("./common");
+
+const SHEET_ID = "solar-cycle-genealogy";
+
+// ── Visual Palettes, 4 Full-Width Horizontal Epoch/World Bands & Focal Hierarchy ──
+
+const HOUSE_COLOR = {
+  "urth-typhon": "#8f352e",
+  "severian-commonwealth": "#4b3e72",
+  "whorl-mainframe": "#9c6816",
+  "blue-green-silkhorn": "#246e68",
+};
+
+const BAND_GEOM = {
+  "urth-typhon": { left: 20, right: 1380, top: 66, bottom: 146, kind: "world" },
+  "severian-commonwealth": { left: 20, right: 1380, top: 152, bottom: 400, kind: "world" },
+  "whorl-mainframe": { left: 20, right: 1380, top: 406, bottom: 696, kind: "world" },
+  "blue-green-silkhorn": { left: 20, right: 1380, top: 702, bottom: 900, kind: "world" },
+};
+
+const BAND_ORDER = [
+  "urth-typhon",
+  "severian-commonwealth",
+  "whorl-mainframe",
+  "blue-green-silkhorn",
+];
+
+// Schema kind mappings (non-visual source kinds -> genealogy chart schema enums)
+const NODE_KIND_MAP = {
+  person: "person",
+  deity: "god",
+  angel: "god",
+  alien: "person",
+  construct: "ai",
+  cyborg: "composite",
+  animal: "animal",
+};
+
+const NODE_KIND_OVERRIDE = {
+  silkhorn: "composite",
+  "apu-punchau": "clone",
+  "first-severian": "paradox",
+  "dr-talos": "clone",
+};
+
+const FORM_KIND_MAP = {
+  name: "name",
+  alias: "alias",
+  title: "title",
+  office: "title",
+  disguise: "disguise",
+  mask: "disguise",
+  transformation: "transformation",
+  state: "transformation",
+  "true-form": "transformation",
+  incarnation: "incarnation",
+  aspect: "incarnation",
+  monument: "alias",
+  identity: "identity",
+};
+
+// Pure typographic heading formatter: keeps sentence case while preserving proper tokens
+// automatically extracted from the loaded source group (zero hardcoded literary strings).
+function collectProperTokens(group) {
+  const tokens = new Set();
+  const addWords = (s) => {
+    for (const m of String(s || "").matchAll(/[A-ZÀ-Ý][A-Za-zÀ-ÿ’'-]*/g)) {
+      const base = m[0].replace(/’s$/i, "").replace(/'s$/i, "");
+      if (base.length > 1) tokens.add(base);
+    }
+  };
+  for (const e of group.entities.entities || []) addWords(e.name);
+  for (const t of (group.geography && group.geography.theaters) || []) addWords(t.name);
+  // Also preserve multi-word proper house names' non-generic proper roots (world/faction terms)
+  for (const h of group.entities.houses || []) {
+    for (const m of String(h.name || "").matchAll(/[A-ZÀ-Ý][A-Za-zÀ-ÿ’'-]*/g)) {
+      if (m[0].length >= 8) tokens.add(m[0]);
+    }
+  }
+  for (const stop of ["The", "Of", "And", "In", "On", "To", "From", "A", "An"]) {
+    tokens.delete(stop);
+  }
+  return tokens;
 }
 
-function buildGenealogy(repo) {
-  const dir = path.join(repo, "data/solar-cycle-genealogy");
+function sentenceCaseHeading(text, properTokens) {
+  const parts = String(text || "").split(/(\s+)/);
+  let seenWord = false;
+  return parts
+    .map((part) => {
+      if (!part || /^\s+$/.test(part)) return part;
+      const isFirst = !seenWord;
+      seenWord = true;
+      if (isFirst || part === "&") return part;
+      const m = part.match(/^([A-ZÀ-Ý][A-Za-zÀ-ÿ’'-]*)(.*)$/);
+      if (!m) return part;
+      const core = m[1].replace(/’s$/i, "").replace(/'s$/i, "");
+      if (properTokens.has(core) || properTokens.has(m[1])) return part;
+      return m[1].charAt(0).toLowerCase() + m[1].slice(1) + m[2];
+    })
+    .join("");
+}
+// Pure typographic card-caption fitter: enforces the 7-word display budget on card sublines
+// without adding or rewriting any prose (full source prose stays in node.note).
+function cardEpithet(text) {
+  const s = String(text || "").trim();
+  if (!s || s.split(/\s+/).length <= 7) return s;
+  const cut = s.lastIndexOf(" and ");
+  if (cut > 0) {
+    const head = s.slice(0, cut).replace(/,\s*$/, "").trim();
+    if (head.split(/\s+/).length <= 7) return head;
+  }
+  return s;
+}
 
-  // 100% Track B verified primary print editions (all 12 Tor volumes + Lexicon Urthus + Gate of Horn)
-  // Indices:
-  //   0: Shadow (1-35)   1: Claw (1-31)      2: Sword (1-38)       3: Citadel (1-38)
-  //   4: Urth (1-51)     5: Nightside (1-13) 6: Lake (1-13)        7: Calde (1-10 & Epil.)
-  //   8: Exodus (1-16)   9: Blue (1-16)     10: Green (1-25)      11: Return (1-20 & Aft.)
-  //  12: Lexicon Urthus 13: Gate of Horn
-  const sources = [...ALL_14];
+// 58 core entities across 4 full-width horizontal world/epoch bands:
+//   Band 0 (urth-typhon):           1 row  (cy=110)
+//   Band 1 (severian-commonwealth): 3 rows (cy=198, 282, 368)
+//   Band 2 (whorl-mainframe):       4 clean tiers (cy=450, 526, 598, 666)
+//   Band 3 (blue-green-silkhorn):   2 rows (cy=750, 832)
+const NODE_LAYOUT = {
+  // ── Band 0: Urth, Typhon & the Hierodules (8 nodes) ───────────────────────
+  baldanders: { at: [98, 109], generation: 0 },
+  "dr-talos": { at: [268, 109], generation: 0 },
+  "father-inire": { at: [426, 109], generation: 0 },
+  tzadkiel: { at: [740, 109], generation: 0 },
+  "the-cumaean": { at: [880, 109], generation: 0 },
+  piaton: { at: [1032, 109], generation: 0 },
+  typhon: { at: [1184, 109], generation: 0, solid: true, size: 14 },
+  cilinia: { at: [1312, 109], generation: 0 },
 
-  // Clean 3-band layout (1400 x 960):
-  //   Urth:       left=22,  right=480
-  //   The Whorl:  left=496, right=952
-  //   Blue&Green: left=968, right=1378
-  const bands = [
-    {
-      id: "urth",
-      label: "Urth · Severian’s hidden family & alzabo succession",
-      left: 22,
-      right: 480,
-      top: 72,
-      bottom: 922,
-      kind: "world",
-      tint: "#9c3543",
-    },
-    {
-      id: "whorl",
-      label: "The Whorl · Typhon/Pas pantheon, clones & riding",
-      left: 496,
-      right: 952,
-      top: 72,
-      bottom: 922,
-      kind: "world",
-      tint: "#286d8a",
-    },
-    {
-      id: "blue-green",
-      label: "Blue & Green · Horn, Silkhorn & inhumi blood-imprinting",
-      left: 968,
-      right: 1378,
-      top: 72,
-      bottom: 922,
-      kind: "world",
-      tint: "#2b7a57",
-    },
+  // ── Band 1: Severian & the Commonwealth (18 nodes) ────────────────────────
+  // Sub-row 1a (cy=198)
+  jolenta: { at: [146, 198], generation: 1 },
+  jonas: { at: [304, 198], generation: 1 },
+  "old-autarch": { at: [462, 198], generation: 1 },
+  dorcas: { at: [630, 198], generation: 1 },
+  ouen: { at: [802, 198], generation: 1 },
+  catherine: { at: [980, 198], generation: 1 },
+  "apu-punchau": { at: [1152, 198], generation: 1 },
+  // Sub-row 1b (cy=282)
+  miles: { at: [370, 282], generation: 1 },
+  "first-severian": { at: [552, 282], generation: 1 },
+  severian: { at: [734, 282], generation: 1, solid: true, size: 15 },
+  valeria: { at: [918, 282], generation: 1 },
+  "the-conciliator": { at: [1150, 282], generation: 1 },
+  // Sub-row 1c (cy=366)
+  thecla: { at: [232, 366], generation: 1 },
+  thea: { at: [396, 366], generation: 1 },
+  vodalus: { at: [544, 366], generation: 1 },
+  "little-severian": { at: [738, 366], generation: 1 },
+  gunnie: { at: [920, 366], generation: 1 },
+  burgundofara: { at: [1106, 366], generation: 1 },
+
+  // ── Band 2: The Whorl & Mainframe Gods (18 nodes) ─────────────────────────
+  // Tier 2a (cy=456)
+  "the-outsider": { at: [114, 456], generation: 2 },
+  "maytera-mint": { at: [314, 456], generation: 2 },
+  kypris: { at: [478, 456], generation: 2 },
+  pas: { at: [684, 456], generation: 2, solid: true, size: 14 },
+  echidna: { at: [884, 456], generation: 2 },
+  // Tier 2b (cy=522)
+  hyacinth: { at: [478, 522], generation: 2 },
+  "patera-silk": { at: [646, 522], generation: 2, solid: true, size: 15 },
+  tartaros: { at: [1048, 522], generation: 2 },
+  scylla: { at: [1252, 522], generation: 2 },
+  // Tier 2c-upper (cy=610 left, cy=594 right)
+  blood: { at: [528, 610], generation: 2 },
+  "maytera-rose": { at: [712, 610], generation: 2 },
+  auk: { at: [1062, 594], generation: 2 },
+  chenille: { at: [1234, 594], generation: 2 },
+  // Tier 2c-lower (cy=670)
+  "prolocutor-quetzal": { at: [348, 670], generation: 2 },
+  mucor: { at: [544, 670], generation: 2 },
+  "maytera-marble": { at: [738, 670], generation: 2 },
+  "corporal-hammerstone": { at: [924, 670], generation: 2 },
+  "calde-tussah": { at: [1142, 670], generation: 2 },
+
+  // ── Band 3: Blue, Green & SilkHorn (14 nodes) ─────────────────────────────
+  // Sub-row 3a (cy=774)
+  silkhorn: { at: [142, 774], generation: 3, solid: true, size: 15 },
+  pig: { at: [314, 774], generation: 3 },
+  krait: { at: [456, 774], generation: 3 },
+  babbie: { at: [596, 774], generation: 3 },
+  horn: { at: [734, 774], generation: 3, solid: true, size: 14 },
+  nettle: { at: [866, 774], generation: 3 },
+  oreb: { at: [1274, 774], generation: 3 },
+  // Sub-row 3b (cy=844)
+  fava: { at: [112, 844], generation: 3 },
+  jahlee: { at: [316, 844], generation: 3 },
+  sinew: { at: [490, 844], generation: 3 },
+  hide: { at: [656, 844], generation: 3 },
+  hoof: { at: [824, 844], generation: 3 },
+  seawrack: { at: [1016, 844], generation: 3 },
+  "the-mother": { at: [1182, 844], generation: 3 },
+};
+
+// Kuratowski-minimal zoom-gated secondary overlay edges (3 of 80 = 3.75%; 100% of structural
+// edges, 100% of unions, and 20/21 cross-band edges remain visible at resting 1x zoom).
+const OVERLAY_MIN_ZOOM = {
+  "rel-scylla-mother-counterpart": 1.5,
+  "rel-echidna-marble-possess": 1.5,
+  "rel-kypris-chenille-possess": 1.5,
+};
+
+const UNION_LAYOUT = {
+  "union-ouen-catherine": { y: 198, busY: 232 },
+  "union-severian-valeria": { y: 282 },
+  "union-vodalus-thea": { y: 366 },
+  "union-pas-echidna": { y: 456, busY: 492 },
+  "union-pas-kypris": { y: 456 },
+  "union-silk-hyacinth": { y: 522 },
+  "union-auk-chenille": { y: 594 },
+  "union-marble-hammerstone": { y: 670 },
+  "union-horn-nettle": { y: 774, busY: 812 },
+};
+
+// Explicit planar routing corridors (0 crossings, 0 card/annotation piercings, 0 exterior detours)
+const EDGE_VIA = {
+  // ── Band 0 intra-band polish ───────────────────────────────────────────────
+  "rel-typhon-piaton-composite": [[1116, 109]],
+
+  // ── Band 0 -> Band 1 bridges (kept clear of "SEVERIAN & THE COMMONWEALTH" header)
+  "rel-talos-jolenta-creation": [[268, 140], [220, 140], [220, 184], [198, 184]],
+  "rel-inire-jonas-split": [[404, 140], [304, 140]],
+  "rel-inire-old-autarch-patron": [[426, 140], [462, 140]],
+  "rel-inire-severian-patron": [[444, 140], [542, 140], [542, 232], [704, 232], [704, 260]],
+  "rel-tzadkiel-severian-divine": [[732, 149], [1068, 149], [1068, 243], [774, 243]],
+  "rel-tzadkiel-apu-punchau-reclone": [[750, 142], [1138, 142]],
+  "rel-cumaean-apu-punchau-loop": [[880, 134], [1158, 134]],
+  "rel-typhon-conciliator-counterpart": [[1174, 140], [1246, 140], [1246, 282]],
+
+  // ── Band 0 -> Band 2 long bridges (internal right corridor, x=1278 & x=1354) ─
+  "rel-typhon-pas-reclone": [[1198, 140], [1278, 140], [1278, 403], [696, 403]],
+  "rel-cilinia-scylla-reclone": [[1354, 109], [1354, 522]],
+
+  // ── Band 1 intra-band edges ────────────────────────────────────────────────
+  "rel-dorcas-severian-ancestor": [[616, 232], [712, 232], [712, 258]],
+  "rel-dorcas-severian-liaison": [[636, 224], [722, 224], [722, 258]],
+  "rel-severian-old-autarch-sub": [[694, 260], [694, 239], [468, 239], [468, 216]],
+  "rel-old-autarch-severian-memory": [[452, 216], [452, 246], [682, 246], [682, 260]],
+  "rel-jonas-miles-composite": [[306, 240], [370, 240]],
+  "rel-severian-miles-reinc": [[674, 318], [370, 318]],
+  "rel-thecla-severian-memory": [[232, 326], [684, 326]],
+  "rel-severian-vodalus-oath": [[694, 333], [544, 333]],
+  "rel-severian-little-severian": [[738, 332]],
+  "rel-severian-gunnie-liaison": [[762, 332], [920, 332]],
+  "rel-severian-burgundofara-liaison": [[776, 326], [1106, 326]],
+  "rel-gunnie-burgundofara-loop": [[1016, 366]],
+  "rel-valeria-severian-sub": [[918, 258], [798, 258]],
+  "rel-severian-apu-punchau-loop": [[788, 251], [1076, 251], [1076, 224], [1152, 224]],
+  "rel-severian-conciliator-loop": [[796, 316], [1150, 316]],
+
+  // ── Band 3 -> Band 1 long time-loop bridge (x=27, clear of band header text) ─
+  "rel-silkhorn-severian-loop": [[27, 774], [27, 342], [134, 342], [134, 389], [626, 389], [626, 341], [704, 341]],
+
+  // ── Band 2 intra-band edges (strictly clear of "THE WHORL & MAINFRAME GODS" header) ─
+  "rel-outsider-pas-divine": [[216, 448], [216, 395], [674, 395]],
+  "rel-outsider-kypris-patron": [[224, 456], [224, 401], [478, 401]],
+  "rel-mint-silk-sub": [[314, 550], [588, 550]],
+  "rel-outsider-silk-divine": [[140, 558], [598, 558]],
+  "rel-pas-silk-eugenics": [[668, 492], [668, 500]],
+  "rel-quetzal-silk-patron": [[348, 580], [628, 580]],
+  "rel-blood-silk-patron": [[528, 588], [638, 588]],
+  "rel-marble-rose-sub": [[712, 642]],
+  "rel-rose-marble-memory": [[728, 642]],
+  "rel-marble-mucor-kin": [[738, 696], [630, 696]],
+  "rel-blood-mucor-adoptive": [[536, 642]],
+  "rel-silk-auk-oath": [[714, 550], [978, 550], [978, 594]],
+  "rel-silk-chenille-kin": [[706, 557], [964, 557], [964, 620], [1214, 620]],
+  "rel-tussah-silk-adoptive": [[1132, 627], [948, 627], [948, 564], [698, 564]],
+  "rel-silk-tussah-sub": [[690, 571], [932, 571], [932, 634], [1114, 634]],
+  "rel-tussah-chenille-bio": [[1158, 628], [1234, 628]],
+  "rel-tartaros-auk-possess": [[1054, 558]],
+  "rel-scylla-chenille-possess": [[1244, 558]],
+  // Zoom-gated secondary overlay corridors (100% card-clearance across all zooms)
+  "rel-kypris-chenille-possess": [[508, 488], [1152, 488], [1152, 594]],
+  "rel-scylla-mother-counterpart": [[1318, 558], [1318, 724], [1182, 724]],
+
+  // ── Band 2 -> Band 3 bridges (clear of "BLUE, GREEN & SILKHORN" header) ────
+  "rel-outsider-silkhorn-divine": [[116, 692], [198, 692], [198, 738], [174, 738]],
+  "rel-silk-silkhorn-composite": [[608, 565], [212, 565], [212, 744], [192, 744]],
+  "rel-silk-pig-possess": [[618, 572], [250, 572], [250, 736], [314, 736]],
+  "rel-quetzal-krait-counterpart": [[348, 736], [456, 736]],
+  "rel-mucor-babbie-patron": [[588, 736], [596, 736]],
+  "rel-mucor-horn-possess": [[608, 736], [712, 736]],
+  "rel-silk-oreb-bond": [[682, 578], [828, 578], [828, 638], [1038, 638], [1038, 691], [1262, 691]],
+  "rel-silk-horn-patron": [[674, 585], [818, 585], [818, 645], [1026, 645], [1026, 697], [730, 697]],
+  "rel-scylla-oreb-possess": [[1346, 522], [1346, 774]],
+
+  // ── Band 3 intra-band edges ────────────────────────────────────────────────
+  "rel-horn-krait-adoptive": [[712, 801], [472, 801]],
+  "rel-sinew-jahlee-imprint": [[432, 844], [386, 844]],
+  "rel-jahlee-krait-parent": [[328, 812], [438, 812]],
+  "rel-silkhorn-jahlee-adoptive": [[224, 796], [224, 812], [302, 812]],
+  "rel-silkhorn-fava-oath": [[112, 810]],
+  "rel-horn-seawrack-liaison": [[754, 732], [1016, 732]],
+  "rel-horn-silkhorn-composite": [[766, 740], [924, 740], [924, 880], [206, 880], [206, 796]],
+  "rel-silkhorn-hide-foster": [[218, 796], [218, 868], [656, 868]],
+  "rel-silkhorn-hoof-foster": [[212, 796], [212, 874], [824, 874]],
+  "rel-silkhorn-seawrack-bond": [[200, 796], [200, 886], [1016, 886]],
+  "rel-silkhorn-oreb-bond": [[194, 796], [194, 893], [1274, 893]],
+};
+
+const ANNOTATION_LAYOUT = {
+  "ann-non-collapse": { at: [48, 244], width: 226 },
+  "ann-tussah-blood-lineage": { at: [974, 428], width: 274 },
+};
+
+const PRESET_MODE = {
+  "all-solar-cycle": { mode: "atlas" },
+  "blue-green-silkhorn-panel": { mode: "panel", panelId: "blue-green-silkhorn" },
+  "severian-identity-web": { mode: "panel", panelId: "severian-commonwealth" },
+  "typhon-pas-mainframe": { mode: "panel", panelId: "whorl-mainframe" },
+};
+
+// Engraved SVG masthead vignettes flanking the center cartouche [700, 38].
+function buildVignetteMarks(slot, titleText, subtitleText) {
+  if (slot === "left") {
+    return [
+      { path: "M30 18 L24 22 L24 52 L30 56", stroke: "trim", weight: 0.85 },
+      { path: "M128 18 L134 22 L134 52 L128 56", stroke: "trim", weight: 0.85 },
+      { path: "M58 17 L58 22 M58 52 L58 57 M38 37 L43 37 M73 37 L78 37", stroke: "#9c6816", weight: 1.15 },
+      { path: "M44 23 L47.5 26.5 M68.5 47.5 L72 51 M72 23 L68.5 26.5 M47.5 47.5 L44 51", stroke: "#8f352e", weight: 0.95 },
+      { path: "M46 37 C46 30.4 51.4 25 58 25 C64.6 25 70 30.4 70 37 C70 43.6 64.6 49 58 49 C51.4 49 46 43.6 46 37 Z", fill: "#9c6816", stroke: "pen", weight: 1.0 },
+      { path: "M50.5 37 C50.5 32.9 53.9 29.5 58 29.5 C62.1 29.5 65.5 32.9 65.5 37 C65.5 41.1 62.1 44.5 58 44.5 C53.9 44.5 50.5 41.1 50.5 37 Z", fill: "paper", stroke: "pen", weight: 0.95 },
+      { path: "M55.5 37 C55.5 35.6 56.6 34.5 58 34.5 C59.4 34.5 60.5 35.6 60.5 37 C60.5 38.4 59.4 39.5 58 39.5 C56.6 39.5 55.5 38.4 55.5 37 Z", fill: "pen", stroke: "pen", weight: 0.4 },
+      { path: "M84 21 L84 53", stroke: "trim", weight: 0.7, dash: [2, 2] },
+      { path: "M102 19 L110 19 L109 42 L103 42 Z", fill: "paper", stroke: "pen", weight: 1.05 },
+      { path: "M106 21 L106 41", stroke: "#4b3e72", weight: 1.15 },
+      { path: "M94 42 L118 42 L116 44.6 L96 44.6 Z", fill: "#4b3e72", stroke: "pen", weight: 0.85 },
+      { path: "M104.2 44.6 L107.8 44.6 L107.4 52 L104.6 52 Z", fill: "#8f352e", stroke: "pen", weight: 0.75 },
+      { path: "M103.5 53.5 C103.5 52.1 104.6 51 106 51 C107.4 51 108.5 52.1 108.5 53.5 C108.5 54.9 107.4 56 106 56 C104.6 56 103.5 54.9 103.5 53.5 Z", fill: "#9c6816", stroke: "pen", weight: 0.75 },
+      { text: titleText, at: [298, 33], size: 13, fill: "pen", spacing: 0.45 },
+      { text: subtitleText, at: [298, 50], size: 11, italic: true, fill: "trim" },
+    ];
+  }
+  return [
+    { path: "M1270 18 L1264 22 L1264 52 L1270 56", stroke: "trim", weight: 0.85 },
+    { path: "M1368 18 L1374 22 L1374 52 L1368 56", stroke: "trim", weight: 0.85 },
+    { path: "M1278 46 Q1319 14 1360 46", stroke: "trim", weight: 0.75, dash: [2.5, 2] },
+    { path: "M1298 22 L1340 22 C1343 22 1345 25 1345 28 C1345 31 1343 34 1340 34 L1298 34 C1295 34 1293 31 1293 28 C1293 25 1295 22 1298 22 Z", fill: "paper", stroke: "pen", weight: 1.0 },
+    { path: "M1298 22 C1301 22 1303 25 1303 28 C1303 31 1301 34 1298 34", stroke: "trim", weight: 0.8 },
+    { path: "M1302 28 L1342 28", stroke: "#9c6816", weight: 1.55 },
+    { path: "M1310 22.5 L1310 33.5 M1322 22.5 L1322 33.5 M1334 22.5 L1334 33.5", stroke: "trim", weight: 0.55 },
+    { path: "M1284 46 C1284 41.3 1287.8 37.5 1292.5 37.5 C1297.2 37.5 1301 41.3 1301 46 C1301 50.7 1297.2 54.5 1292.5 54.5 C1287.8 54.5 1284 50.7 1284 46 Z", fill: "#246e68", stroke: "pen", weight: 0.95 },
+    { path: "M1286 46 Q1292.5 43 1299 46", stroke: "paper", weight: 0.75 },
+    { path: "M1337 46 C1337 41.3 1340.8 37.5 1345.5 37.5 C1350.2 37.5 1354 41.3 1354 46 C1354 50.7 1350.2 54.5 1345.5 54.5 C1340.8 54.5 1337 50.7 1337 46 Z", fill: "#2c7250", stroke: "pen", weight: 0.95 },
+    { path: "M1339 45 Q1345.5 49 1352 45", stroke: "paper", weight: 0.75 },
+    { path: "M1303 46 L1335 46", stroke: "pen", weight: 0.85, dash: [2, 2] },
+    { text: titleText, at: [1102, 33], size: 13, fill: "pen", spacing: 0.45 },
+    { text: subtitleText, at: [1102, 50], size: 11, italic: true, fill: "trim" },
   ];
+}
 
-  const houses = [
-    { id: "urth", name: "Urth · Commonwealth & Autarchs", color: "#9c3543" },
-    { id: "whorl", name: "The Whorl · Pantheon & Viron", color: "#286d8a" },
-    { id: "blue-green", name: "Blue & Green · Short Sun & Inhumi", color: "#2b7a57" },
-  ];
+function generate(outBase) {
+  const group = getGroup();
+  const loaded = getSheet(SHEET_ID);
+  const sheet = loaded.sheet;
+  const st = loaded.buildSourceIndex([]);
+  const dir = resolveSheetDir(SHEET_ID, outBase);
+  const genealogy = require(path.join(ROOT, "atlas/render/genealogy.js"));
+  const { cardRect } = genealogy;
+  const properTokens = collectProperTokens(group);
+  const manifestSheet = (group.manifest.sheets || []).find((s) => s.sheet_id === SHEET_ID);
 
-  const nodes = [
-    // ==================== BAND 1: URTH ====================
-    {
-      id: "dorcas",
-      name: "Dorcas",
-      at: [84, 140],
-      house: "urth",
-      kind: "person",
-      major: true,
-      status: "canonical",
-      eraOrder: 1,
-      epithet: "Restored at Lake of Birds",
-      locator: "Shadow chs. 21–35; Citadel ch. 37",
-      note: "Rises from the Lake of Birds inside the Botanic Gardens, becomes Severian’s lover, and leaves him at Thrax upon recalling her earlier life as Ouen’s mother.",
-      refs: [0, 3, 12],
-    },
-    {
-      id: "old_boatman",
-      name: "Old Boatman",
-      at: [198, 140],
-      house: "urth",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 1,
-      epithet: "Gyoll Ferryman",
-      locator: "Shadow ch. 19; Citadel ch. 37",
-      note: "The aging boatman of the Gyoll who mourns his lost wife Cas; inferred as Dorcas’s husband and Severian’s grandfather.",
-      refs: [0, 3, 12],
-      forms: [
-        {
-          kind: "alias",
-          name: "Charonus",
-          context: "A name used by Andre-Driussi for the anonymous boatman in his family reconstruction.",
-          certainty: "inferred",
-          eraOrder: 1,
-        },
-      ],
-    },
-    {
-      id: "ymar",
-      name: "Ymar",
-      at: [324, 140],
-      house: "urth",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 0,
-      epithet: "First Autarch (Boy Reechy)",
-      locator: "Citadel ch. 37; Urth ch. 38",
-      note: "Boy raised in Typhon’s Citadel and blessed by the Conciliator, who later founded the Commonwealth’s alzabo succession of Autarchs.",
-      refs: [3, 4, 12],
-      forms: [
-        {
-          kind: "title",
-          name: "First Autarch",
-          context: "The boy encountered in Typhon’s time stands at the beginning of the succession.",
-          eraOrder: 0,
-        },
-      ],
-    },
-    {
-      id: "first_severian",
-      name: "First Severian",
-      at: [426, 140], w: 94,
-      house: "urth",
-      kind: "person",
-      status: "inferred",
-      eraOrder: 0,
-      epithet: "Prior-Loop Autarch",
-      locator: "Citadel ch. 37; Urth chs. 24, 42",
-      note: "The earlier Severian from a prior iteration of the cycle who ruled as Autarch without bringing the New Sun and whose tomb stands in the ancient past.",
-      refs: [3, 4, 12],
-    },
-    {
-      id: "ouen",
-      name: "Ouen",
-      at: [130, 330],
-      house: "urth",
-      kind: "person",
-      status: "inferred",
-      eraOrder: 1,
-      epithet: "Waiter at Inn of Lost Loves",
-      locator: "Shadow ch. 26; Citadel ch. 37",
-      note: "Dorcas’s son, employed at Abban’s common-room Inn of Lost Loves; his strong physical likeness to Severian anchors the inferred paternity.",
-      refs: [0, 3, 12],
-    },
-    {
-      id: "catherine",
-      name: "Catherine",
-      at: [232, 330],
-      house: "urth",
-      kind: "person",
-      status: "inferred",
-      eraOrder: 1,
-      epithet: "Torturers’ Prisoner",
-      locator: "Shadow ch. 1; Citadel ch. 37",
-      note: "The former monial whose annual re-enactment of execution haunted the Matachin Tower; inferred as Ouen’s lover and Severian’s mother.",
-      refs: [0, 3, 12],
-    },
-    {
-      id: "old_autarch",
-      name: "The Old Autarch",
-      at: [326, 330], w: 94,
-      house: "urth",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 1,
-      epithet: "Autarch of the Commonwealth",
-      locator: "Citadel chs. 26–30",
-      note: "Mortally wounded in the northern war against the Ascians, he passes the collective memories of past Autarchs to Severian via the alzabo drug.",
-      refs: [3, 12],
-      forms: [
-        {
-          kind: "alias",
-          name: "Appian",
-          context: "Andre-Driussi proposes the ruler named in The Cat as a candidate for the unnamed predecessor.",
-          certainty: "disputed",
-          eraOrder: 1,
-        },
-      ],
-    },
-    {
-      id: "thecla",
-      name: "Thecla",
-      at: [424, 330], w: 90,
-      house: "urth",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 1,
-      epithet: "Exultant & Alzabo Memory",
-      locator: "Shadow chs. 6–13; Claw ch. 11",
-      note: "Exultant prisoner loved by Severian in the Matachin Tower; her memories are absorbed by Severian through the alzabo meal at Vodalus’s forest camp (Claw ch. 11).",
-      refs: [0, 1, 12],
-    },
-    {
-      id: "merryn_severa",
-      name: "Merryn",
-      at: [238, 514],
-      house: "urth",
-      kind: "person",
-      status: "disputed",
-      eraOrder: 1,
-      epithet: "Cumaean Witch (Proposed Twin)",
-      locator: "Claw ch. 25; Citadel ch. 34",
-      note: "Young witch of the Cumaean’s circle; proposed in secondary scholarship as Severian’s twin sister Severa, left marked disputed.",
-      refs: [1, 3, 12],
-    },
-    {
-      id: "severian",
-      name: "Severian",
-      at: [144, 660],
-      house: "urth",
-      kind: "person",
-      major: true,
-      status: "canonical",
-      eraOrder: 1,
-      epithet: "Journeyman, Lictor, Autarch",
-      locator: "Shadow ch. 1 – Urth ch. 51",
-      note: "Exiled torturer who carries Thecla’s and the Autarchs’ memories via the alzabo drug, ascends the throne, passes judgment on Yesod, and brings the New Sun.",
-      refs: [0, 1, 2, 3, 4, 12],
-      forms: [
-        { kind: "title", name: "Lictor of Thrax", context: "The journey out of Nessus takes Severian to this post.", eraOrder: 1 },
-        { kind: "title", name: "Autarch", context: "He inherits the minds of the rulers before him.", eraOrder: 1 },
-        { kind: "title", name: "The Conciliator", context: "After Yesod he returns to an earlier Urth and becomes the figure of his own tradition.", eraOrder: 0 },
-        { kind: "title", name: "The New Sun", context: "The bearer of the New Sun returns to Valeria before the flood.", eraOrder: 2 },
-        { kind: "incarnation", name: "Apu-Punchau", context: "After the flood he travels back to live among an ancient people.", eraOrder: 0 },
-      ],
-    },
-    {
-      id: "valeria",
-      name: "Valeria",
-      at: [278, 660],
-      house: "urth",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 2,
-      epithet: "Autarchia of the Commonwealth",
-      locator: "Shadow ch. 10; Citadel ch. 38; Urth ch. 46",
-      note: "Met in the Atrium of Time during Severian’s boyhood, wed to him upon his accession, and ruling House Absolute when the flood strikes.",
-      refs: [0, 3, 4],
-      forms: [
-        { kind: "title", name: "Autarchia", context: "Severian finds Valeria on the throne on his return to the Citadel.", eraOrder: 2 },
-      ],
-    },
-    {
-      id: "severian_apu_punchau",
-      name: "Apu-Punchau",
-      at: [90, 796],
-      house: "urth",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 0,
-      epithet: "Head of Day (Stone Town)",
-      locator: "Claw ch. 29; Urth chs. 49–50",
-      note: "Severian himself after crossing back into the deep past to dwell among the builders of Stone Town until summoned as a shade.",
-      refs: [1, 4],
-      forms: [
-        {
-          kind: "identity",
-          name: "Severian",
-          context: "The tomb scene discloses the relation between the ancient ruler and the traveler.",
-          eraOrder: 0,
-        },
-      ],
-    },
-    {
-      id: "severian_flood",
-      name: "The New Sun",
-      at: [212, 796],
-      house: "urth",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 2,
-      epithet: "Post-Yesod Bearer",
-      locator: "Urth chs. 42–51",
-      note: "Severian returning from Yesod through the corridors of time to Valeria’s court at House Absolute as the flood transforms Urth into Ushas.",
-      refs: [4],
-      forms: [
-        {
-          kind: "identity",
-          name: "Severian",
-          context: "The traveler standing before Valeria is her husband returned from Yesod.",
-          eraOrder: 2,
-        },
-      ],
-    },
+  const scopedHouses = scopeFilter(group.entities.houses, sheet.scope.house_ids);
+  const houses = scopedHouses.map((h) => ({
+    id: h.id,
+    name: sentenceCaseHeading(h.name, properTokens),
+    color: HOUSE_COLOR[h.id],
+    note: h.note,
+  }));
 
-    // ==================== BAND 2: THE WHORL ====================
-    {
-      id: "piaton",
-      name: "Piaton",
-      at: [556, 140], w: 94,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 0,
-      epithet: "Grafted Second Head",
-      locator: "Sword chs. 25–26",
-      note: "The slave whose living body was grafted to Typhon’s head on Mount Typhon, leaving Piaton’s own head as a subordinate second face.",
-      refs: [2, 12],
-    },
-    {
-      id: "typhon",
-      name: "Typhon",
-      at: [684, 140], w: 102,
-      house: "whorl",
-      kind: "person",
-      major: true,
-      status: "canonical",
-      eraOrder: 0,
-      epithet: "Monarch of Urth",
-      locator: "Sword chs. 25–26; Exodus ch. 11",
-      note: "Pre-Commonwealth tyrant who built and launched the Whorl, uploaded his family into Mainframe as gods, and left cloned embryos aboard the ship.",
-      refs: [2, 8, 13],
-      forms: [
-        { kind: "title", name: "Monarch of Urth", context: "The two-headed ruler claims dominion over the world in the mountain encounter.", eraOrder: 0 },
-      ],
-    },
-    {
-      id: "echidna",
-      name: "Echidna",
-      at: [556, 234], w: 94,
-      house: "whorl",
-      kind: "god",
-      status: "canonical",
-      eraOrder: 3,
-      epithet: "Mainframe Goddess (Wife of Pas)",
-      locator: "Caldé chs. 4–10; Exodus ch. 10",
-      note: "Digitized consort of Pas in Mainframe who led the coup against Pas and rides human bio sibyl Maytera Mint as General Mint during the revolt of Viron.",
-      refs: [6, 7, 8, 13],
-    },
-    {
-      id: "pas",
-      name: "Pas",
-      at: [684, 234], w: 102,
-      house: "whorl",
-      kind: "god",
-      major: true,
-      status: "canonical",
-      eraOrder: 3,
-      epithet: "Mainframe God (Typhon Scan)",
-      locator: "Lake ch. 9; Exodus chs. 8–12",
-      note: "Digital ruler of Mainframe derived from Typhon’s scan; restored from fragments including one inside Patera Jerboa, and widely inferred as Patera Silk’s genetic source.",
-      refs: [6, 8, 13],
-      forms: [
-        { kind: "incarnation", name: "Typhon in Mainframe", context: "Pas derives from a scan of the ruler. He has his own history aboard the ship.", eraOrder: 3 },
-      ],
-    },
-    {
-      id: "kypris",
-      name: "Kypris",
-      at: [816, 234], w: 98,
-      house: "whorl",
-      kind: "god",
-      status: "canonical",
-      eraOrder: 3,
-      epithet: "Mainframe Goddess of Love",
-      locator: "Nightside ch. 11; Exodus ch. 12",
-      note: "Mainframe goddess and lover of Pas who rides Chenille at Orchid’s House and is strongly inferred as an earthly conduit through Hyacinth.",
-      refs: [5, 8, 13],
-    },
-    {
-      id: "sphigx",
-      name: "Sphigx",
-      at: [556, 330], w: 84,
-      house: "whorl",
-      kind: "god",
-      status: "canonical",
-      eraOrder: 3,
-      epithet: "Trivigaunte Patroness",
-      locator: "Caldé ch. 9; Exodus ch. 15",
-      note: "Youngest daughter of Pas and Echidna in Mainframe, revered as patroness of Trivigaunte’s female armies and airship commanders.",
-      refs: [7, 8, 13],
-    },
-    {
-      id: "tartaros",
-      name: "Tartaros",
-      at: [648, 330], w: 80,
-      house: "whorl",
-      kind: "god",
-      status: "canonical",
-      eraOrder: 3,
-      epithet: "Mainframe Son",
-      locator: "Exodus chs. 10–12",
-      note: "Mainframe son of Pas and Echidna in the Whorl’s digital pantheon.",
-      refs: [8, 13],
-    },
-    {
-      id: "scylla",
-      name: "Scylla",
-      at: [740, 330], w: 88,
-      house: "whorl",
-      kind: "god",
-      status: "canonical",
-      eraOrder: 3,
-      epithet: "Patroness (Cilinia)",
-      locator: "Lake ch. 12; Return ch. 19",
-      note: "Digital daughter of Pas and Echidna patterned on Typhon’s human daughter Cilinia; rides Chenille and leaves a fragment in Oreb. (Blue’s Mother = Scylla remains disputed.)",
-      refs: [6, 11, 13],
-      forms: [
-        { kind: "name", name: "Cilinia", context: "The human daughter of Typhon supplied the pattern for the goddess.", eraOrder: 3 },
-        { kind: "incarnation", name: "Scylla of Viron", context: "The digital daughter of Pas remembers her human original and returns to her grave.", eraOrder: 4 },
-      ],
-    },
-    {
-      id: "hyacinth",
-      name: "Hyacinth",
-      at: [890, 330], w: 92,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Wife of Silk",
-      locator: "Nightside ch. 6; Exodus ch. 16",
-      note: "Courtesan of Orchid’s House who marries Silk during Viron’s uprising and stays aboard the Whorl with him after the Exodus.",
-      refs: [5, 8],
-    },
-    {
-      id: "oreb",
-      name: "Oreb",
-      at: [558, 446], w: 82,
-      house: "whorl",
-      kind: "animal",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Night Chough",
-      locator: "Nightside ch. 2 – Return ch. 20",
-      note: "Silk’s talking night chough, rescued at Sun Street, crossing Lake Limna, ridden by a fragment of Scylla, and supplying molted quills for Silkhorn’s chronicle.",
-      refs: [5, 8, 11],
-    },
-    {
-      id: "chenille",
-      name: "Chenille",
-      at: [664, 452], w: 102,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Ridden Vessel · Tussah’s Child",
-      locator: "Nightside ch. 11; Exodus ch. 13",
-      note: "Biological daughter of Caldé Tussah at Orchid’s House; ridden successively by Scylla, Kypris, and astral Mucor before sailing with Auk to Green.",
-      refs: [5, 8, 10, 13],
-    },
-    {
-      id: "tussah",
-      name: "Caldé Tussah",
-      at: [766, 402], w: 94,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Assassinated Caldé of Viron",
-      locator: "Caldé App.; Exodus ch. 13",
-      note: "Assassinated predecessor of Silk as Caldé of Viron; biological father of Chenille who ordered the cold-storage embryo for Patera Silk and married Silk’s mother to his gardener.",
-      refs: [7, 8, 13],
-    },
-    {
-      id: "patera_silk",
-      name: "Patera Silk",
-      at: [890, 464], w: 94,
-      house: "whorl",
-      kind: "person",
-      major: true,
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Augur & Caldé of Viron",
-      locator: "Nightside ch. 1 – Exodus ch. 16",
-      note: "Sun Street augur enlightened by the Outsider, acclaimed Caldé of Viron, and inferred embryo clone of Typhon/Pas ordered by Caldé Tussah.",
-      refs: [5, 6, 7, 8, 13],
-      forms: [
-        { kind: "title", name: "Patera Silk", context: "Sun Street’s augur takes on the task of saving the manteion.", eraOrder: 4 },
-        { kind: "title", name: "Caldé Silk", context: "Viron’s citizens acclaim him as their ruler.", eraOrder: 4 },
-      ],
-    },
-    {
-      id: "maytera_mint",
-      name: "Maytera Mint",
-      at: [544, 566], w: 78,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Human sibyl · Gen.",
-      locator: "Nightside ch. 3; Caldé chs. 4–10; Exodus ch. 16",
-      note: "Distinct human bio sibyl of Sun Street (never merged with Rose or Marble); ridden by Echidna as General Mint and succeeding Silk as Caldé of Viron.",
-      refs: [5, 7, 8, 13],
-      forms: [
-        { kind: "title", name: "General Mint", context: "Commands Viron’s tunnel rebels when ridden by Echidna.", eraOrder: 4 },
-        { kind: "title", name: "Caldé Mint", context: "Remains aboard the Whorl to govern Viron after Silk.", eraOrder: 4 },
-      ],
-    },
-    {
-      id: "patera_pike",
-      name: "Patera Pike",
-      at: [676, 566], w: 86,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Late Sun St. augur",
-      locator: "Nightside ch. 2; Lake ch. 1",
-      note: "Silk’s predecessor at Sun Street Manteion; secretly fathered Blood with human bio sibyl Maytera Rose.",
-      refs: [5, 6, 13],
-    },
-    {
-      id: "maytera_rose",
-      name: "Maytera Rose",
-      at: [798, 566], w: 96,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Human sibyl · Blood’s mother",
-      locator: "Nightside ch. 3; Caldé ch. 2",
-      note: "Aged human bio sibyl of Sun Street (separate from Mint and Marble), secret mother of Blood; upon her death her living organs and parts pass into chem Maytera Marble.",
-      refs: [5, 6, 7, 13],
-    },
-    {
-      id: "moly",
-      name: "Molybdenum",
-      at: [900, 566], w: 92,
-      house: "whorl",
-      kind: "ai",
-      status: "canonical",
-      eraOrder: 3,
-      epithet: "Hammerstone’s love",
-      locator: "Caldé ch. 8; Exodus ch. 14",
-      note: "Chem sweetheart of Hammerstone whose name Maytera Marble claims in order to marry him underground.",
-      refs: [7, 8, 13],
-    },
-    {
-      id: "blood",
-      name: "Blood",
-      at: [676, 696], w: 88,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Crime boss · slain Caldé 10",
-      locator: "Nightside ch. 3; Caldé ch. 10",
-      note: "Secret son of Maytera Rose and Patera Pike, adoptive guardian of Mucor; confronts Silk at Caldé’s Palace in Caldé ch. 10 and is killed there.",
-      refs: [5, 7, 13],
-    },
-    {
-      id: "maytera_marble",
-      name: "Maytera Marble",
-      at: [790, 696], w: 96,
-      house: "whorl",
-      kind: "ai",
-      major: true,
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Chem sibyl (Magnesia)",
-      locator: "Nightside ch. 3 – Return ch. 20",
-      note: "Ancient chem sibyl originally named Magnesia (separate from human bios Rose and Mint); inherits Rose’s living parts and memories, claims Molybdenum’s name to wed Hammerstone, builds Olivine, and settles on Blue’s Mucor’s Rock.",
-      refs: [5, 7, 8, 11, 13],
-      forms: [
-        { kind: "name", name: "Magnesia", context: "Maggie is the earlier name the chem finally acknowledges.", eraOrder: 3 },
-        { kind: "title", name: "Maytera Marble", context: "As a sibyl she serves with Rose and Mint at Sun Street.", eraOrder: 4 },
-        { kind: "transformation", name: "Rose-Marble", context: "Rose’s transplanted components carry memories and a second voice.", eraOrder: 4 },
-        { kind: "disguise", name: "Molybdenum", context: "Marble claims Hammerstone’s former sweetheart’s name to marry him.", eraOrder: 4 },
-      ],
-    },
-    {
-      id: "hammerstone",
-      name: "Hammerstone",
-      at: [900, 696], w: 92,
-      house: "whorl",
-      kind: "ai",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Armored Chem Soldier",
-      locator: "Lake ch. 8; Exodus ch. 14",
-      note: "Dormant chem soldier repaired by Patera Incus in the Viron Tunnels; weds Maytera Marble, co-builds Olivine, and remains aboard the Whorl.",
-      refs: [6, 8, 13],
-    },
-    {
-      id: "auk",
-      name: "Auk",
-      at: [544, 796], w: 82,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Orilla thief · Green",
-      locator: "Nightside ch. 4; Exodus ch. 16; Green ch. 24",
-      note: "Thief who guides Silk to Blood’s Villa, recovers Pas’s fragment from Jerboa, leads an Exodus lander to Green, and settles a colony with Chenille.",
-      refs: [5, 8, 10],
-    },
-    {
-      id: "mucor",
-      name: "Mucor",
-      at: [676, 796], w: 88,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Astral traveler",
-      locator: "Nightside ch. 6 – Return ch. 15",
-      note: "Embryo child adopted by Blood (per Dr. Crane) and tended as granddaughter by Rose-Marble; wakes Mamelta, projects into Chenille, and dwells on Blue’s Mucor’s Rock.",
-      refs: [5, 6, 8, 11],
-    },
-    {
-      id: "olivine",
-      name: "Olivine",
-      at: [790, 796], w: 96,
-      house: "whorl",
-      kind: "ai",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Marble’s chem child",
-      locator: "Exodus ch. 14; Return ch. 12",
-      note: "Half-finished chem daughter constructed by Maytera Marble and Hammerstone and left behind at Caldé’s Palace on the Whorl.",
-      refs: [8, 11, 13],
-    },
-    {
-      id: "quetzal",
-      name: "Patera Quetzal",
-      at: [898, 796], w: 94,
-      house: "whorl",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Inhumu · Prolocutor",
-      locator: "Lake ch. 3 – Exodus ch. 13",
-      note: "Winged blood-drinking inhumu from Green who infiltrated Viron’s clergy as Prolocutor for thirty-three years before being unmasked during the Exodus.",
-      refs: [6, 8, 13],
-    },
+  const bandSpecs = BAND_ORDER.map((hid) => {
+    const h = group.byId.houses.get(hid);
+    return {
+      id: h.id,
+      label: sentenceCaseHeading(h.name, properTokens),
+      ...BAND_GEOM[hid],
+    };
+  });
 
-    // ==================== BAND 3: BLUE & GREEN ====================
-    {
-      id: "smoothbone",
-      name: "Smoothbone",
-      at: [1032, 118], w: 96,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 4,
-      epithet: "Viron Paper-Maker",
-      locator: "On Blue’s Waters ch. 1",
-      note: "Vironese ink and paper seller whose son Horn inherits his craft, emigrates to Lizard Island on Blue, and chronicles Silk’s deeds.",
-      refs: [9, 13],
-    },
-    {
-      id: "the_mother",
-      name: "The Mother",
-      at: [1310, 180], w: 94,
-      house: "blue-green",
-      kind: "god",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Sea Being of Blue",
-      locator: "On Blue’s Waters ch. 6",
-      note: "Immense pelagic intelligence of Blue’s ocean who fosters Seawrack; critical claims equating her with Scylla remain explicitly disputed.",
-      refs: [9, 13],
-    },
-    {
-      id: "horn",
-      name: "Horn",
-      at: [1032, 212], w: 98,
-      house: "blue-green",
-      kind: "person",
-      major: true,
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Papermaker & Chronicler",
-      locator: "Exodus Afterward; Blue ch. 1; Return ch. 1",
-      note: "Smoothbone’s son and co-author of The Book of Silk with Nettle; sails from Lizard to fetch Silk, adopts Krait on Blue, and dies of wounds on Green.",
-      refs: [8, 9, 10, 11],
-    },
-    {
-      id: "nettle",
-      name: "Nettle",
-      at: [1166, 212], w: 96,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Co-Author · Sails with Silk",
-      locator: "Exodus Afterward; Blue ch. 1; Return ch. 20",
-      note: "Horn’s wife and co-writer of The Book of Silk; receives Jahlee’s confession on Lizard beach and sails away with Silkhorn, Seawrack, Marble, and Oreb (leaving the twins and their wives to bind the Short Sun scroll).",
-      refs: [8, 9, 11],
-    },
-    {
-      id: "seawrack",
-      name: "Seawrack",
-      at: [1310, 260], w: 94,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "One-Armed Siren of Blue",
-      locator: "On Blue’s Waters chs. 6–16; Return ch. 20",
-      note: "Raised under Blue’s sea by the Mother; becomes Horn’s lover, believes he died in the Island Pit (disputed), and sails away beside Silk and Nettle.",
-      refs: [9, 11],
-    },
-    {
-      id: "hide",
-      name: "Hide",
-      at: [1024, 348], w: 84,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Twin · weds Vadsig",
-      locator: "In Green’s Jungles ch. 22; Return ch. 20 & Afterword",
-      note: "Horn and Nettle’s twin son (known as Cuoio in Blanko) who weds Vadsig of Dorp and co-edits the Lizard Island Short Sun trilogy with Hoof, Daisy, and Vadsig.",
-      refs: [10, 11],
-    },
-    {
-      id: "hoof",
-      name: "Hoof",
-      at: [1122, 348], w: 84,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Twin · weds Daisy",
-      locator: "On Blue’s Waters ch. 1; Return chs. 17, 19 & Afterword",
-      note: "Hide’s twin brother who drafts Return chs. 17 and 19 directly and edits the Lizard Island trilogy with his wife Daisy (author of the coda), Hide, and Vadsig.",
-      refs: [9, 11],
-    },
-    {
-      id: "sinew",
-      name: "Sinew",
-      at: [1226, 348], w: 80,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Eldest son (Qarya)",
-      locator: "On Blue’s Waters ch. 4; Green ch. 24; Return ch. 15",
-      note: "Follows Horn to Green and settles in Qarya with Bala; as an infant on Lizard, Jahlee fed on his blood and imprinted his mind onto her son Krait.",
-      refs: [9, 10, 11],
-    },
-    {
-      id: "bala",
-      name: "Bala",
-      at: [1322, 348], w: 78,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Wife of Sinew",
-      locator: "In Green’s Jungles ch. 24",
-      note: "Woman of palisaded Qarya on Green who marries Sinew and bears their sons Shauk and Karn.",
-      refs: [10],
-    },
-    {
-      id: "silkhorn",
-      name: "Silkhorn",
-      at: [1040, 486], w: 102,
-      house: "blue-green",
-      kind: "person",
-      major: true,
-      status: "disputed",
-      eraOrder: 5,
-      epithet: "Rajan of Gaon / Incanto",
-      locator: "On Blue’s Waters ch. 1 – Return ch. 20",
-      note: "Narrator of the Short Sun: Silk’s living body carrying Horn’s memories after Horn’s death on Green, ruling as Rajan of Gaon, fighting as Incanto in Blanko, and recognized as Silk by Patera Remora in Return ch. 20.",
-      refs: [9, 10, 11, 13],
-      forms: [
-        { kind: "name", name: "Horn", context: "The narrator uses Horn’s name when describing the mission to find Silk.", eraOrder: 5 },
-        { kind: "title", name: "Rajan of Gaon", context: "The opening chapters are written under this title on Blue.", eraOrder: 5 },
-        { kind: "alias", name: "Incanto", context: "In Blanko the writer takes this name during the campaign.", eraOrder: 5 },
-        { kind: "identity", name: "Silk", context: "Remora leads him to acknowledge Silk’s identity at the end of Return.", eraOrder: 5 },
-        { kind: "alias", name: "Silkhorn", context: "Readers use this name for an uncertain combination of personalities.", certainty: "disputed", eraOrder: 5 },
-      ],
-    },
-    {
-      id: "shauk_karn",
-      name: "Shauk & Karn",
-      at: [1310, 486], w: 96,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Sinew’s Sons (Qarya)",
-      locator: "In Green’s Jungles ch. 24",
-      note: "Young sons of Sinew and Bala raised in Colonel Abanja’s palisaded town of Qarya on Green.",
-      refs: [10],
-    },
-    {
-      id: "pig",
-      name: "Pig",
-      at: [1034, 634], w: 86,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Blind Giant (Ridden)",
-      locator: "Return chs. 4–18",
-      note: "Massive blind guide through ruined Old Viron who receives a new blue eye at the West Pole clinic and is briefly ridden by divine Silk in Return ch. 18.",
-      refs: [11, 13],
-    },
-    {
-      id: "jahlee",
-      name: "Jahlee",
-      at: [1182, 634], w: 98,
-      house: "blue-green",
-      kind: "person",
-      major: true,
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Inhuma Mother of Krait",
-      locator: "On Blue’s Waters ch. 13 – Return ch. 15",
-      note: "Inhuma rescued in Gaon who travels as Silkhorn’s adoptive daughter to Lizard beach, where she confesses feeding on infant Sinew to imprint her biological son Krait’s mind before dying.",
-      refs: [9, 11],
-    },
-    {
-      id: "fava",
-      name: "Fava",
-      at: [1040, 766], w: 96,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Young Inhuma in Blanko",
-      locator: "In Green’s Jungles chs. 2–16",
-      note: "Mora’s friend and houseguest in Blanko who feeds on Silkhorn’s blood on Fava’s Hill, taking on his gentle habits before dying of cold and hunger.",
-      refs: [10],
-    },
-    {
-      id: "krait",
-      name: "Krait",
-      at: [1302, 766], w: 98,
-      house: "blue-green",
-      kind: "person",
-      status: "canonical",
-      eraOrder: 5,
-      epithet: "Inhumu Son of Jahlee",
-      locator: "On Blue’s Waters ch. 9; Green ch. 10; Return ch. 15",
-      note: "Biological son of Jahlee shaped cognitively by Jahlee’s blood-imprinting on infant Sinew (no shared human ancestry); rescues Horn from the Pit, calls him father, and dies fighting for him on Green.",
-      refs: [9, 10, 11],
-    },
-  ];
+  const scopedEras = scopeFilter(group.entities.eras, sheet.scope.era_ids);
+  const eraOrderById = new Map(scopedEras.map((er, idx) => [er.id, idx]));
+  const eraLabelById = new Map(scopedEras.map((er) => [er.id, er.label]));
 
-  const unions = [
-    {
-      id: "u-boatman-dorcas",
-      partners: ["dorcas", "old_boatman"],
-      at: [141, 140],
-      kind: "marriage",
-      children: ["ouen"],
-      label: "Marriage before Dorcas’s death",
-      busY: 230,
-      certainty: "inferred",
-    },
-    {
-      id: "u-ouen-catherine",
-      partners: ["ouen", "catherine"],
-      at: [181, 330],
-      kind: "liaison",
-      certainty: "inferred",
-      children: ["merryn_severa", "severian"],
-      label: "Proposed family of Severian",
-      busY: 428,
-    },
-    {
-      id: "u-severian-valeria",
-      partners: ["severian", "valeria"],
-      at: [211, 660],
-      kind: "marriage",
-      label: "Marriage before Yesod",
-    },
-    {
-      id: "u-echidna-pas",
-      partners: ["echidna", "pas"],
-      at: [620, 234],
-      kind: "marriage",
-      children: ["sphigx", "tartaros", "scylla"],
-      label: "Mainframe pantheon",
-      busY: 282,
-    },
-    {
-      id: "u-silk-hyacinth",
-      partners: ["patera_silk", "hyacinth"],
-      at: [890, 396],
-      kind: "marriage",
-      label: "Marriage in Viron",
-    },
-    {
-      id: "u-rose-pike",
-      partners: ["patera_pike", "maytera_rose"],
-      at: [736, 566],
-      kind: "secret",
-      children: ["blood"],
-      label: "Secret parentage of Blood",
-      busY: 636,
-    },
-    {
-      id: "u-marble-hammerstone",
-      partners: ["maytera_marble", "hammerstone"],
-      at: [845, 696],
-      kind: "marriage",
-      label: "Chem marriage aboard the Whorl",
-      children: ["olivine"],
-      busY: 746,
-    },
-    {
-      id: "u-horn-nettle",
-      partners: ["horn", "nettle"],
-      at: [1099, 212],
-      kind: "marriage",
-      children: ["hide", "hoof", "sinew"],
-      label: "Lizard household",
-      busY: 280,
-    },
-    {
-      id: "u-sinew-bala",
-      partners: ["sinew", "bala"],
-      at: [1274, 348],
-      kind: "marriage",
-      children: ["shauk_karn"],
-      label: "Household in Qarya (Green)",
-      busY: 416,
-    },
-  ];
+  const entitySet = new Set(sheet.scope.entity_ids);
+  const scopedEntities = scopeFilter(group.entities.entities, sheet.scope.entity_ids);
+  const rawNodes = scopedEntities.map((e) => {
+    const lay = NODE_LAYOUT[e.id];
+    if (!lay) throw new Error(`Missing NODE_LAYOUT for entity "${e.id}"`);
+    const nodeKind = NODE_KIND_OVERRIDE[e.id] || NODE_KIND_MAP[e.kind] || "person";
+    return {
+      id: e.id,
+      name: e.name,
+      epithet: cardEpithet(e.epithet),
+      kind: nodeKind,
+      ...(e.status && e.status !== "canonical" ? { status: e.status } : {}),
+      house: e.house,
+      world: e.world,
+      major: Boolean(e.major),
+      ...(lay.solid ? { solid: true } : {}),
+      ...(lay.size ? { size: lay.size } : {}),
+      ...(lay.w ? { w: lay.w } : {}),
+      ...(e.aliases && e.aliases.length ? { aliases: e.aliases } : {}),
+      ...(e.route_names && e.route_names.length ? { routeNames: e.route_names } : {}),
+      ...(e.forms && e.forms.length
+        ? {
+            forms: e.forms.map((f) => ({
+              name: f.name,
+              kind: FORM_KIND_MAP[f.kind] || "alias",
+              certainty: f.certainty || "canonical",
+              ...(f.era ? { era: eraLabelById.get(f.era) || f.era } : {}),
+              ...(f.era && eraOrderById.has(f.era) ? { eraOrder: eraOrderById.get(f.era) } : {}),
+              refs: st.refs(f.refs),
+              context: f.context,
+            })),
+          }
+        : {}),
+      era: eraLabelById.get(e.era) || e.era,
+      eraOrder: eraOrderById.get(e.era),
+      generation: lay.generation,
+      locator: e.locator,
+      note: e.note,
+      refs: st.refs(e.refs),
+      at: lay.at,
+    };
+  });
+  const nodeById = new Map(rawNodes.map((n) => [n.id, n]));
 
-  const edges = [
-    // Urth
-    { from: "ymar", to: "old_autarch", kind: "composite", certainty: "inferred", label: "Autarchic succession", locator: "Citadel ch. 37", refs: [3, 4] },
-    { from: "old_autarch", to: "severian", kind: "memory-transfer", certainty: "canonical", crossRow: true, via: [[326, 576], [160, 576]], label: "Alzabo succession", locator: "Citadel ch. 30", refs: [3] },
-    { from: "thecla", to: "severian", kind: "memory-transfer", certainty: "canonical", crossRow: true, via: [[424, 594], [176, 594]], label: "Alzabo meal (Vodalus’s camp)", locator: "Claw ch. 11", refs: [1] },
-    { from: "first_severian", to: "severian", kind: "identity", certainty: "inferred", crossRow: true, via: [[474, 190], [474, 612], [192, 612]], label: "Prior-loop self", locator: "Urth ch. 42", refs: [4, 12] },
-    { from: "severian_apu_punchau", to: "severian", kind: "identity", certainty: "canonical", crossRow: true, label: "Time-traveled past self", locator: "Urth ch. 49", refs: [4] },
-    { from: "severian", to: "severian_flood", kind: "identity", certainty: "canonical", crossRow: true, label: "Post-Yesod New Sun", locator: "Urth ch. 46", refs: [4] },
-    { from: "severian", to: "dorcas", kind: "recursive-liaison", certainty: "canonical", crossRow: true, via: [[42, 660], [42, 190]], label: "Lovers before discovery", locator: "Shadow ch. 25", refs: [0, 3] },
-
-    // The Whorl (unbundled vertical lanes at x=504, x=594, x=612; clear gap around Pike-Rose secret union at x=724)
-    { from: "piaton", to: "typhon", kind: "composite", certainty: "canonical", label: "Grafted living body", locator: "Sword ch. 25", refs: [2] },
-    { from: "typhon", to: "pas", kind: "creation", certainty: "canonical", label: "Uploaded into Mainframe", locator: "Exodus ch. 11", refs: [2, 8] },
-    { from: "pas", to: "patera_silk", kind: "clone", certainty: "inferred", crossRow: true, via: [[738, 186], [944, 186], [944, 398]], label: "Embryo clone of Typhon/Pas", locator: "Exodus ch. 13", refs: [8, 13] },
-    { from: "pas", to: "kypris", kind: "liaison", certainty: "canonical", label: "Mainframe lovers", locator: "Exodus ch. 12", refs: [8] },
-    { from: "echidna", to: "maytera_mint", kind: "possession", certainty: "canonical", crossRow: true, via: [[504, 282], [504, 514]], label: "Riding General Mint", locator: "Caldé ch. 4", refs: [7, 8] },
-    { from: "scylla", to: "chenille", kind: "possession", certainty: "canonical", label: "Mainframe riding", locator: "Nightside ch. 11", refs: [5, 13] },
-    { from: "scylla", to: "oreb", kind: "possession", certainty: "canonical", label: "Carries a fragment", locator: "Exodus ch. 16", refs: [8, 11] },
-    { from: "kypris", to: "chenille", kind: "possession", certainty: "canonical", crossRow: true, via: [[812, 376], [700, 376]], label: "Mainframe riding", locator: "Nightside ch. 11", refs: [5, 13] },
-    { from: "kypris", to: "hyacinth", kind: "possession", certainty: "disputed", label: "Possible riding", locator: "Exodus ch. 12", refs: [8, 13] },
-    { from: "mucor", to: "chenille", kind: "possession", certainty: "canonical", crossRow: true, via: [[624, 720], [624, 530]], label: "Astral entry", locator: "Nightside ch. 11", refs: [5, 13] },
-    { from: "tussah", to: "patera_silk", kind: "adoptive", certainty: "canonical", label: "Ordered embryo; adopted heir", locator: "Exodus ch. 13", refs: [8, 13] },
-    { from: "tussah", to: "chenille", kind: "parent", certainty: "canonical", label: "Biological daughter", locator: "Exodus ch. 13", refs: [8, 13] },
-    { from: "blood", to: "mucor", kind: "adoptive", certainty: "canonical", label: "Adoption reported by Crane", locator: "Nightside ch. 9", refs: [5, 13] },
-    { from: "maytera_rose", to: "maytera_marble", kind: "composite", certainty: "canonical", label: "Transplanted parts & memory", locator: "Caldé ch. 2", refs: [7, 13] },
-    { from: "maytera_marble", to: "mucor", kind: "kin", certainty: "inferred", label: "Grandmother via Rose’s memories", locator: "Exodus ch. 15", refs: [8, 13] },
-    { from: "moly", to: "maytera_marble", kind: "substitution", certainty: "canonical", label: "Name claimed by Marble", locator: "Caldé ch. 8", refs: [7, 8] },
-    { from: "moly", to: "hammerstone", kind: "liaison", certainty: "canonical", label: "Former sweethearts", locator: "Exodus ch. 14", refs: [8, 13] },
-    { from: "auk", to: "chenille", kind: "liaison", certainty: "canonical", crossRow: true, via: [[600, 738], [600, 496]], label: "Partners to Green", locator: "Exodus ch. 16", refs: [8, 10] },
-
-    // Blue & Green (Sinew -blood-imprint-> Jahlee + Jahlee -parent-> Krait NEVER skips Jahlee!)
-    { from: "smoothbone", to: "horn", kind: "parent", certainty: "canonical", label: "Viron father & son", locator: "On Blue’s Waters ch. 1", refs: [9] },
-    { from: "the_mother", to: "seawrack", kind: "foster", certainty: "canonical", label: "Raised under Blue’s sea", locator: "On Blue’s Waters ch. 6", refs: [9] },
-    { from: "horn", to: "silkhorn", kind: "composite", certainty: "inferred", crossRow: true, via: [[978, 256], [978, 434]], label: "Horn’s memories", locator: "In Green’s Jungles ch. 12; Return ch. 1", refs: [10, 11] },
-    { from: "patera_silk", to: "silkhorn", kind: "composite", certainty: "canonical", label: "Silk’s living body", locator: "Return ch. 20", refs: [11, 13] },
-    { from: "silkhorn", to: "pig", kind: "possession", certainty: "canonical", label: "Divine Silk rides Pig", locator: "Return ch. 18", refs: [11] },
-    { from: "sinew", to: "jahlee", kind: "blood-imprint", certainty: "canonical", crossRow: true, label: "Infant blood shapes Krait", locator: "Return ch. 15", refs: [11] },
-    { from: "jahlee", to: "krait", kind: "parent", certainty: "canonical", label: "Biological mother & son", locator: "Return ch. 15", refs: [11] },
-    { from: "jahlee", to: "fava", kind: "parent", certainty: "inferred", label: "Young inhuma daughter", locator: "In Green’s Jungles ch. 15", refs: [10, 11] },
-    { from: "silkhorn", to: "fava", kind: "blood-imprint", certainty: "canonical", crossRow: true, via: [[980, 526], [980, 720]], label: "Blood-imprinted in Blanko", locator: "In Green’s Jungles ch. 15", refs: [10] },
-    { from: "horn", to: "krait", kind: "adoptive", certainty: "canonical", crossRow: true, via: [[1096, 166], [1160, 166], [1160, 144], [1370, 144], [1370, 766]], label: "Horn regards Krait as son", locator: "On Blue’s Waters ch. 9", refs: [9, 10] },
-    { from: "silkhorn", to: "jahlee", kind: "adoptive", certainty: "canonical", label: "Travels as his daughter", locator: "Return ch. 4", refs: [11] },
-    { from: "quetzal", to: "jahlee", kind: "kin", certainty: "inferred", crossRow: true, via: [[966, 826], [1182, 826]], label: "Fellow inhumi of Green", locator: "Exodus ch. 13; Return ch. 15", refs: [8, 11] },
-  ];
-
-  // Signed-path rank check on downward biological/clone links
-  const byId = new Map(nodes.map(n => [n.id, n]));
-  for (const e of edges) {
-    if (e.kind === "parent" || e.kind === "clone") {
-      const a = byId.get(e.from), b = byId.get(e.to);
-      if (a.at[1] >= b.at[1]) {
-        throw new Error(`solar-cycle-genealogy rank violation: ${e.from} (${a.at[1]}) -> ${e.to} (${b.at[1]})`);
+  const layoutErrors = [];
+  for (const n of rawNodes) {
+    const r = cardRect(n);
+    const b = bandSpecs[n.generation];
+    if (r.x < b.left + 4 || r.x + r.w > b.right - 4 || r.y < b.top + 20 || r.y + r.h > b.bottom - 4) {
+      layoutErrors.push(
+        `Card ${n.id} [${round(r.x)}..${round(r.x + r.w)}, ${round(r.y)}..${round(r.y + r.h)}] overflows band ${b.id} [${b.left}..${b.right}, ${b.top}..${b.bottom}]`,
+      );
+    }
+  }
+  for (let i = 0; i < rawNodes.length; i++) {
+    const a = cardRect(rawNodes[i]);
+    for (let j = i + 1; j < rawNodes.length; j++) {
+      const b = cardRect(rawNodes[j]);
+      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ox > -8 && oy > -8) {
+        layoutErrors.push(
+          `Card overlap/graze: ${rawNodes[i].id} & ${rawNodes[j].id} (ox=${ox.toFixed(1)}, oy=${oy.toFixed(1)})`,
+        );
       }
     }
   }
 
-  const cleanEdges = edges.map(({ locator, refs, note, ...rest }) => ({
-    ...rest,
-    ...(note || locator ? { note: note && locator ? `${note} (${locator})` : (note || locator) } : {}),
+  const midX = (idA, idB) => {
+    const a = cardRect(nodeById.get(idA));
+    const b = cardRect(nodeById.get(idB));
+    const left = a.x < b.x ? a : b;
+    const right = a.x < b.x ? b : a;
+    return round((left.x + left.w + right.x) / 2);
+  };
+
+  const unions = scopeFilter(group.entities.unions, sheet.scope.union_ids).map((u) => {
+    const lay = UNION_LAYOUT[u.id];
+    if (!lay) throw new Error(`Missing UNION_LAYOUT for union "${u.id}"`);
+    const kids = (u.children || []).filter((cid) => entitySet.has(cid));
+    return {
+      id: u.id,
+      kind: u.kind,
+      certainty: u.certainty || "canonical",
+      partners: u.partners,
+      ...(kids.length ? { children: kids } : {}),
+      at: [midX(u.partners[0], u.partners[1]), lay.y],
+      ...(lay.busY !== undefined ? { busY: lay.busY } : {}),
+      note: u.note,
+    };
+  });
+
+  const scopedRels = scopeFilter(group.entities.relationships, sheet.scope.relationship_ids);
+  const edges = scopedRels.map((r) => {
+    const nFrom = nodeById.get(r.from);
+    const nTo = nodeById.get(r.to);
+    if (!nFrom || !nTo) throw new Error(`Unknown edge endpoint: ${r.from} -> ${r.to}`);
+    const route = EDGE_VIA[r.id];
+    const via = Array.isArray(route) ? route : route && route.via;
+    const curve = route && !Array.isArray(route) ? route.curve : undefined;
+    const minZoom = OVERLAY_MIN_ZOOM[r.id];
+    return {
+      from: r.from,
+      to: r.to,
+      kind: r.kind,
+      certainty: r.certainty || "canonical",
+      layer: r.layer === "structural" ? "structural" : "overlay",
+      ...(minZoom ? { minZoom } : {}),
+      ...(via ? { via } : {}),
+      ...(curve !== undefined ? { curve } : {}),
+      label: r.label,
+      note: r.note,
+    };
+  });
+
+  const dynEras = scopedEras.map((er, idx) => ({
+    id: er.id,
+    order: idx,
+    label: er.label,
+    dates: er.dates,
+    note: er.note,
   }));
-  const annotations = [
-    {
-      at: [34, 862],
-      title: "Alzabo & time-loop succession",
-      text: "Severian absorbs Thecla’s memories at Vodalus’s forest camp (Claw ch. 11) and later meets his own past, flood, and prior-loop selves.",
+
+  const scopedPresets = scopeFilter(group.entities.presets, sheet.scope.preset_ids);
+  const dynPresets = scopedPresets.map((p) => {
+    const pm = PRESET_MODE[p.id] || { mode: "atlas" };
+    return {
+      id: p.id,
+      label: p.label,
+      mode: pm.mode,
+      ...(pm.panelId ? { panelId: pm.panelId } : {}),
+      note: p.summary,
+    };
+  });
+
+  const scopedAnnotations = scopeFilter(group.entities.annotations, sheet.scope.annotation_ids);
+  const annotations = scopedAnnotations.map((a) => {
+    const lay = ANNOTATION_LAYOUT[a.id];
+    if (!lay) throw new Error(`Missing ANNOTATION_LAYOUT for "${a.id}"`);
+    return {
+      at: lay.at,
+      width: lay.width,
       kind: "note",
-      width: 434,
+      title: sentenceCaseHeading(a.title, properTokens),
+      text: a.note,
+    };
+  });
+
+  const leftEra = scopedEras[1];
+  const rightEra = scopedEras[3];
+  const vignettes = [
+    {
+      name: leftEra.label,
+      note: leftEra.note,
+      locator: leftEra.locator,
+      refs: st.refs(leftEra.refs),
+      marks: buildVignetteMarks("left", leftEra.label, leftEra.dates),
     },
     {
-      at: [510, 862],
-      title: "Clones, riding & chem minds",
-      text: "Caldé Tussah orders Pas’s embryo (Silk) and fathers Chenille; Echidna rides Mint; Rose’s organs live on in chem Marble; Auk & Quetzal join the Exodus.",
-      kind: "note",
-      width: 428,
-    },
-    {
-      at: [982, 862],
-      title: "Inhumi blood-imprinting & Qarya",
-      text: "Sinew’s infant blood imprints Jahlee, who bears Krait; Silkhorn imprints Fava and rides Pig; Sinew & Bala raise Shauk and Karn in Qarya.",
-      kind: "note",
-      width: 382,
+      name: rightEra.label,
+      note: rightEra.note,
+      locator: rightEra.locator,
+      refs: st.refs(rightEra.refs),
+      marks: buildVignetteMarks("right", rightEra.label, rightEra.dates),
     },
   ];
 
   const geography = {
     chart: "genealogy",
-    brief: "docs/briefs/memory.md#solar-cycle",
-    keyLabels: { possession: "riding" },
-    cartouche: [1260, 46],
-    sources,
-    note:
-      "Lineage and identity map across all twelve Solar Cycle books, separating six Wolfean transmission mechanisms: biological descent (including male Caldé Tussah fathering Chenille, Smoothbone fathering Horn, and Sinew with Bala raising Shauk and Karn in Qarya), Typhon/Pas embryo cloning (Silk), alzabo memory-transfer (Thecla at Vodalus’s camp and the Autarchic succession), Mainframe and divine riding (Echidna in Mint, Scylla in Chenille and Oreb, Kypris, Silk in Pig), chem/personality composites (Rose-Marble, Piaton-Typhon, Silkhorn), and inhumi blood-imprinting (Sinew through Jahlee to Krait).",
+    subtitle: (manifestSheet && manifestSheet.name) || sheet.name,
+    cartouche: [700, 38],
+    note: sheet.note,
+    sources: st.list,
     houses,
-    bands,
-    nodes,
+    bands: bandSpecs,
+    nodes: rawNodes,
     unions,
-    edges: cleanEdges,
+    edges,
     annotations,
+    keyLabels: group.entities.key_labels,
+    vignettes,
     dynamic: {
-      eras: [
-        { id: "ancient-urth-typhon", label: "Ancient Urth & Typhon", shortLabel: "Ancient Urth", order: 0, dates: "Pre-Commonwealth", note: "Apu-Punchau, First Severian, two-headed Typhon/Piaton, and Ymar the first Autarch." },
-        { id: "late-commonwealth", label: "Late Commonwealth", shortLabel: "New Sun", order: 1, dates: "Book of the New Sun", note: "Severian’s exile, inferred family through Dorcas and Ouen, and alzabo memory-transfer at Vodalus’s camp." },
-        { id: "flood-of-ushas", label: "Flood of Ushas", shortLabel: "Ushas Flood", order: 2, dates: "Urth of the New Sun", note: "Severian returns from Yesod as bearer of the New Sun to Valeria’s court before the flood." },
-        { id: "voyage-of-whorl", label: "Voyage of the Whorl", shortLabel: "Whorl", order: 3, dates: "Mainframe Pantheon", note: "Typhon’s digitized family (Pas, Echidna, Kypris, Sphigx, Tartaros, Scylla) and the ship’s chems." },
-        { id: "exodus-long-sun", label: "Long Sun & Viron Exodus", shortLabel: "Long Sun", order: 4, dates: "Book of the Long Sun", note: "Male Caldé Tussah fathers Chenille and orders Silk’s embryo; Echidna rides Mint; Quetzal infiltrates the clergy." },
-        { id: "short-sun-worlds", label: "Blue, Green & Short Sun", shortLabel: "Short Sun", order: 5, dates: "Book of the Short Sun", note: "Smoothbone’s son Horn on Lizard, Silkhorn’s contested fusion, Pig, Bala and Shauk & Karn in Qarya, Seawrack, Jahlee, Fava, and Krait." },
-      ],
-      lenses: ["all", "blood", "political", "ontological"],
-      presets: [
-        {
-          id: "severian-commonwealth-cone",
-          label: "Severian & Commonwealth Cone",
-          note: "Traces Severian’s inferred family (Dorcas, Ouen, Catherine), alzabo memory-transfers, First Severian, and Yesod incarnations.",
-          mode: "cone",
-          focusId: "severian",
-          direction: "both",
-          depth: 2,
-          edgeLens: "all",
-          showForms: true,
-        },
-        {
-          id: "whorl-silkhorn-ontological",
-          label: "Clones, riding, alzabo & blood-imprinting",
-          note: "Isolates every non-biological Wolfean identity link: cloning, alzabo memory-transfer, Mainframe riding, Silk riding Pig, chem transplants, Silkhorn, and inhumi blood-imprinting.",
-          mode: "atlas",
-          edgeLens: "ontological",
-          showForms: true,
-        },
-        {
-          id: "typhon-autarchs-urth",
-          label: "Urth · Autarchs & Hidden Family",
-          note: "Expands Urth from Ymar and First Severian through Dorcas, Ouen, and Thecla to Valeria and Severian’s stages.",
-          mode: "panel",
-          panelId: "urth",
-          edgeLens: "all",
-          showForms: true,
-        },
-        {
-          id: "typhon-whorl-pantheon",
-          label: "Typhon, Pas & Whorl Pantheon",
-          note: "Expands Piaton/Typhon’s upload into Pas, Sphigx and Scylla, Caldé Tussah’s lineage, Silk’s inferred cloning, Echidna riding Mint, Quetzal’s disguise, and Marble’s chem family.",
-          mode: "panel",
-          panelId: "whorl",
-          edgeLens: "all",
-          showForms: true,
-        },
-        {
-          id: "blue-green-silkhorn-panel",
-          label: "Blue & Green · Horn, Silkhorn & Inhumi",
-          note: "Expands Smoothbone and Horn’s family on Lizard and Qarya, Silkhorn’s contested identity and riding of Pig, Seawrack, and Jahlee’s distinct blood-imprinting and motherhood of Krait and Fava.",
-          mode: "panel",
-          panelId: "blue-green",
-          edgeLens: "all",
-          showForms: true,
-        },
-      ],
+      eras: dynEras,
+      presets: dynPresets,
     },
   };
 
-  // Strict check: zero ellipsis character (tests/speculative-fidelity.test.js)
-  const serializedGeo = JSON.stringify(geography, null, 2) + "\n";
-  if (serializedGeo.includes("…")) {
-    throw new Error("solar-cycle-genealogy/geography.json must not contain ellipsis character");
-  }
-  fs.writeFileSync(path.join(dir, "geography.json"), serializedGeo, "utf8");
+  // ── Exact Rendered-Geometry Invariant Suite (zoom-1 planar check) ──────────
+  const geom = genealogy.prepare(geography);
+  const segCross = (a, b, c, d) => {
+    const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1];
+    const den = rx * sy - ry * sx;
+    if (Math.abs(den) < 1e-6) return null;
+    const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den;
+    const u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
+    return t > 0.001 && t < 0.999 && u > 0.001 && u < 0.999 ? [a[0] + t * rx, a[1] + t * ry] : null;
+  };
+  const passage = (pts, [x0, y0, x1, y1]) => {
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], dx = pts[i][0] - ax, dy = pts[i][1] - ay;
+      let t0 = 0, t1 = 1;
+      for (const [p, q] of [[-dx, ax - x0], [dx, x1 - ax], [-dy, ay - y0], [dy, y1 - ay]]) {
+        if (Math.abs(p) < 1e-9) { if (q < 0) t1 = -1; }
+        else if (p < 0) t0 = Math.max(t0, q / p);
+        else t1 = Math.min(t1, q / p);
+      }
+      if (t1 > t0) total += (t1 - t0) * Math.hypot(dx, dy);
+    }
+    return total;
+  };
 
-  // Sync places.json to all 52 node coordinates
-  const settlements = {};
-  for (const n of nodes) {
-    settlements[n.name] = [n.at[0], n.at[1], 0, 0];
+  const z1Edges = geom.edges.filter((e) => (e.minZoom ?? 1) <= 1);
+  const hiddenEdges = geom.edges.filter((e) => (e.minZoom ?? 1) > 1);
+
+  const piercingIssues = [];
+  for (const e of geom.edges) {
+    for (const n of geom.nodes) {
+      if (n.id === e.from || n.id === e.to) continue;
+      const r = n._rect;
+      if (passage(e.pts, [r.x - 1, r.y - 1, r.x + r.w + 1, r.y + r.h + 1]) >= 0.5) {
+        piercingIssues.push(`Card piercing: ${e.from}->${e.to} pierces ${n.id}`);
+      }
+    }
+    if ((e.minZoom ?? 1) <= 1) {
+      for (const a of geom.annotations) {
+        if (passage(e.pts, [a.at[0] - 2, a.at[1] - 2, a.at[0] + a.width + 2, a.at[1] + a.h + 2]) >= 1) {
+          piercingIssues.push(`Annotation piercing: ${e.from}->${e.to} hits "${a.title}"`);
+        }
+      }
+    }
   }
+  for (const u of geom.unions) {
+    const own = new Set([...u.partnerNodes, ...u.childNodes].map((n) => n.id));
+    for (const seg of [...u.partnerSegs, ...u.childSegs]) {
+      for (const n of geom.nodes) {
+        if (own.has(n.id)) continue;
+        const r = n._rect;
+        if (passage(seg.pts, [r.x + 3, r.y + 3, r.x + r.w - 3, r.y + r.h - 3]) >= 1) {
+          piercingIssues.push(`Union piercing: union:${u.id} pierces ${n.id}`);
+        }
+      }
+    }
+  }
+
+  const allLines = [
+    ...geom.unions.map((u) => ({ name: `union:${u.id}`, parts: [...u.partnerSegs, ...u.childSegs].map((s) => s.pts) })),
+    ...z1Edges.map((e) => ({ name: `${e.from}->${e.to}`, parts: [e.pts] })),
+  ];
+  const foundX = [];
+  for (let i = 0; i < allLines.length; i++) {
+    for (let j = i + 1; j < allLines.length; j++) {
+      const a = allLines[i], b = allLines[j];
+      const hits = [];
+      for (const p of a.parts) {
+        for (const q of b.parts) {
+          for (let k = 1; k < p.length; k++) {
+            for (let m = 1; m < q.length; m++) {
+              const x = segCross(p[k - 1], p[k], q[m - 1], q[m]);
+              if (x && !hits.some((o) => Math.hypot(o[0] - x[0], o[1] - x[1]) < 6)) hits.push(x);
+            }
+          }
+        }
+      }
+      for (const x of hits) foundX.push(`${a.name} X ${b.name} @ (${Math.round(x[0])},${Math.round(x[1])})`);
+    }
+  }
+
+  const adj = new Map(geom.nodes.map((n) => [n.id, new Set()]));
+  for (const e of z1Edges) {
+    if (e.from !== e.to) {
+      adj.get(e.from).add(e.to);
+      adj.get(e.to).add(e.from);
+    }
+  }
+  for (const u of geom.unions) {
+    const members = [...u.partnerNodes, ...u.childNodes].map((n) => n.id);
+    for (let i = 1; i < members.length; i++) {
+      adj.get(members[0]).add(members[i]);
+      adj.get(members[i]).add(members[0]);
+    }
+  }
+  const orphans = geom.nodes.filter((n) => adj.get(n.id).size === 0).map((n) => n.id);
+  const visited = new Set();
+  let components = 0;
+  for (const n of geom.nodes) {
+    if (visited.has(n.id)) continue;
+    components++;
+    const stack = [n.id];
+    visited.add(n.id);
+    while (stack.length) {
+      for (const nxt of adj.get(stack.pop())) {
+        if (!visited.has(nxt)) {
+          visited.add(nxt);
+          stack.push(nxt);
+        }
+      }
+    }
+  }
+
+  const x0 = Math.min(...geom.nodes.map((n) => n._rect.x));
+  const y0 = Math.min(...geom.nodes.map((n) => n._rect.y));
+  const x1 = Math.max(...geom.nodes.map((n) => n._rect.x + n._rect.w));
+  const y1 = Math.max(...geom.nodes.map((n) => n._rect.y + n._rect.h));
+  const detours = [];
+  for (const e of z1Edges) {
+    let len = 0, maxOut = 0;
+    for (let i = 1; i < e.pts.length; i++) len += Math.hypot(e.pts[i][0] - e.pts[i - 1][0], e.pts[i][1] - e.pts[i - 1][1]);
+    for (const [px, py] of e.pts) maxOut = Math.max(maxOut, x0 - px, px - x1, y0 - py, py - y1);
+    if ((len > 800 && maxOut > 45) || maxOut > 60) {
+      detours.push(`${e.from}->${e.to} (len=${Math.round(len)}, maxOut=${Math.round(maxOut)})`);
+    }
+  }
+
+  if (process.env.SOLAR_GENE_DIAG) {
+    console.log(`DIAG layoutErrors=${layoutErrors.length}, piercings=${piercingIssues.length}, crossings=${foundX.length}, orphans=${orphans.length}, comps=${components}, detours=${detours.length}`);
+    for (const s of layoutErrors) console.log("  LAY:", s);
+    for (const s of piercingIssues) console.log("  PRC:", s);
+    for (const s of foundX) console.log("  X  :", s);
+    for (const s of detours) console.log("  DET:", s);
+  } else {
+    if (layoutErrors.length) throw new Error(`Layout errors (${layoutErrors.length}):\n  ${layoutErrors.join("\n  ")}`);
+    if (piercingIssues.length) throw new Error(`Piercing regressions (${piercingIssues.length}):\n  ${piercingIssues.join("\n  ")}`);
+    if (foundX.length) throw new Error(`Crossing regressions (${foundX.length}):\n  ${foundX.join("\n  ")}`);
+    if (orphans.length) throw new Error(`Orphan nodes: ${orphans.join(", ")}`);
+    if (components !== 1) throw new Error(`Expected 1 connected web, found ${components} components`);
+    if (detours.length) throw new Error(`Perimeter wire detours:\n  ${detours.join("\n  ")}`);
+  }
+
   const places = {
-    settlements,
-    regions: {
-      "Urth · Severian’s Hidden Family": [22, 72, 458, 850],
-      "The Whorl · Typhon/Pas Pantheon": [496, 72, 456, 850],
-      "Blue & Green · Horn, Silkhorn & Inhumi": [968, 72, 410, 850],
-    },
-    details: {},
+    settlements: {},
+    titles: {},
+    regions: Object.fromEntries(
+      bandSpecs.map((b) => [b.label, [b.left, b.top, b.right - b.left, b.bottom - b.top]]),
+    ),
   };
-  writeJSON(path.join(dir, "places.json"), places);
 
-  // Rewrite lineages.json with 100% Track B print citations, rich per-stop visits, and zero ellipsis characters
-  const lineages = {
-    title: "Solar Cycle Lineages & Identity Chains",
-    sources: [...ALL_14],
-    routes: [
-      {
-        name: "Severian’s Hidden Family & Alzabo Line",
-        stops: ["Old Boatman", "Dorcas", "Ouen", "Catherine", "Severian", "The New Sun", "Apu-Punchau"],
-        note: "Traces Severian’s inferred bloodline through Dorcas and Ouen alongside his alzabo absorption of Thecla at Vodalus’s camp and the Old Autarch, then across Yesod to Ushas and Stone Town.",
-        refs: [0, 1, 3, 4, 12],
-        visits: [
-          { id: "severian-line/old-boatman", place: "Old Boatman", label: "Old Boatman", locator: "Shadow ch. 19; Citadel ch. 37", note: "Gyoll ferryman mourning his lost wife Cas, inferred as Dorcas’s husband and Severian’s grandfather.", refs: [0, 3, 12] },
-          { id: "severian-line/dorcas", place: "Dorcas", label: "Dorcas", locator: "Shadow ch. 21; Citadel ch. 37", note: "Restored at the Lake of Birds inside the Botanic Gardens and later revealed as Ouen’s mother.", refs: [0, 3] },
-          { id: "severian-line/ouen", place: "Ouen", label: "Ouen", locator: "Shadow ch. 26; Citadel ch. 37", note: "Waiter at the Inn of Lost Loves whose face mirrors Severian’s own.", refs: [0, 3] },
-          { id: "severian-line/catherine", place: "Catherine", label: "Catherine", locator: "Shadow ch. 1; Citadel ch. 37", note: "Imprisoned former monial inferred as Severian’s mother.", refs: [0, 3, 12] },
-          { id: "severian-line/severian", place: "Severian", label: "Severian", locator: "Claw ch. 11; Citadel ch. 30", note: "Absorbs Thecla at Vodalus’s camp and the Old Autarch’s hive of rulers via alzabo.", refs: [1, 3] },
-          { id: "severian-line/new-sun", place: "The New Sun", label: "The New Sun", locator: "Urth chs. 42–48", note: "Returns from Yesod to Valeria’s court to bring the White Fountain flood.", refs: [4] },
-          { id: "severian-line/apu-punchau", place: "Apu-Punchau", label: "Apu-Punchau", locator: "Claw ch. 29; Urth chs. 49–50", note: "Steps backward into Stone Town’s deep past to fulfill his own ancient myth.", refs: [1, 4] },
-        ],
-      },
-      {
-        name: "Typhon, Pas & the Embryo Clone Silk",
-        stops: ["Piaton", "Typhon", "Pas", "Caldé Tussah", "Patera Silk", "Silkhorn", "Pig"],
-        note: "Follows two-headed Typhon’s upload into Mainframe as Pas, male Caldé Tussah’s cold-storage embryo order for Patera Silk, Silk’s living body carried into Silkhorn, and divine Silk riding blind Pig.",
-        refs: [2, 7, 8, 11, 13],
-        visits: [
-          { id: "typhon-line/piaton", place: "Piaton", label: "Piaton", locator: "Sword chs. 25–26", note: "Slave whose living shoulders were grafted beneath Typhon’s head.", refs: [2] },
-          { id: "typhon-line/typhon", place: "Typhon", label: "Typhon", locator: "Sword chs. 25–26; Exodus ch. 11", note: "Monarch of Urth who launched the Whorl and scanned his family into Mainframe.", refs: [2, 8] },
-          { id: "typhon-line/pas", place: "Pas", label: "Pas", locator: "Lake ch. 9; Exodus chs. 8–12", note: "Two-headed Mainframe god restored from fragments to compel the Exodus.", refs: [6, 8] },
-          { id: "typhon-line/tussah", place: "Caldé Tussah", label: "Caldé Tussah", locator: "Caldé App.; Exodus ch. 13", note: "Assassinated Caldé who fathered Chenille and bought Pas’s frozen embryo for Silk.", refs: [7, 8] },
-          { id: "typhon-line/silk", place: "Patera Silk", label: "Patera Silk", locator: "Nightside ch. 1; Exodus ch. 16", note: "Sun Street augur acclaimed Caldé of Viron and inferred clone of Typhon/Pas.", refs: [5, 8] },
-          { id: "typhon-line/silkhorn", place: "Silkhorn", label: "Silkhorn", locator: "Return chs. 1, 20", note: "Silk’s living body bearing Horn’s voice until Patera Remora names him Silk.", refs: [11] },
-          { id: "typhon-line/pig", place: "Pig", label: "Pig", locator: "Return ch. 18", note: "Blind giant of Old Viron briefly ridden by divine Silk before gaining a new eye at West Pole.", refs: [11] },
-        ],
-      },
-      {
-        name: "Sun Street Sibyls & Chem Continuity",
-        stops: ["Maytera Rose", "Maytera Marble", "Hammerstone", "Olivine"],
-        note: "Keeps the three Sun Street sibyls distinct (human Rose, human General Mint, and chem Marble) while tracing Rose’s transplanted organs into Marble and Marble’s chem family with Hammerstone and Olivine.",
-        refs: [5, 7, 8, 11, 13],
-        visits: [
-          { id: "sibyl-line/rose", place: "Maytera Rose", label: "Maytera Rose", locator: "Nightside ch. 3; Caldé ch. 2", note: "Aged human bio sibyl of Sun Street and secret biological mother of Blood.", refs: [5, 7] },
-          { id: "sibyl-line/marble", place: "Maytera Marble", label: "Maytera Marble", locator: "Caldé ch. 2; Exodus ch. 14", note: "Chem Magnesia receives Rose’s living parts and takes Molybdenum’s name to wed Hammerstone.", refs: [7, 8] },
-          { id: "sibyl-line/hammerstone", place: "Hammerstone", label: "Hammerstone", locator: "Lake ch. 8; Exodus ch. 14", note: "Repaired armored chem soldier who weds Marble and remains aboard the Whorl.", refs: [6, 8] },
-          { id: "sibyl-line/olivine", place: "Olivine", label: "Olivine", locator: "Exodus ch. 14; Return ch. 12", note: "Chem daughter built by Marble and Hammerstone, still dwelling in Old Viron’s palace.", refs: [8, 11] },
-        ],
-      },
-      {
-        name: "Inhumi Blood-Imprinting vs. Motherhood",
-        stops: ["Smoothbone", "Horn", "Sinew", "Jahlee", "Krait", "Fava"],
-        note: "Traces Smoothbone’s Viron line through Horn and Sinew while separating Jahlee’s feeding on infant Sinew (blood-imprinting) from her biological motherhood of Krait and Fava.",
-        refs: [9, 10, 11, 13],
-        visits: [
-          { id: "inhumi-line/smoothbone", place: "Smoothbone", label: "Smoothbone", locator: "On Blue’s Waters ch. 1", note: "Viron paper-maker whose craft Horn carries to Lizard Island.", refs: [9] },
-          { id: "inhumi-line/horn", place: "Horn", label: "Horn", locator: "On Blue’s Waters ch. 9; Return ch. 1", note: "Rescued by Krait at Blue’s pit, adopts him as a son, and dies on Green.", refs: [9, 11] },
-          { id: "inhumi-line/sinew", place: "Sinew", label: "Sinew", locator: "Green ch. 24; Return ch. 15", note: "Horn’s eldest son who settles in Qarya with Bala and unknowingly supplied Krait’s imprinted mind.", refs: [10, 11] },
-          { id: "inhumi-line/jahlee", place: "Jahlee", label: "Jahlee", locator: "On Blue’s Waters ch. 13; Return ch. 15", note: "Confesses on Lizard beach that drinking infant Sinew’s blood shaped her son Krait.", refs: [9, 11] },
-          { id: "inhumi-line/krait", place: "Krait", label: "Krait", locator: "On Blue’s Waters ch. 9; Return ch. 15", note: "Jahlee’s biological son imprinted via Sinew’s blood who saves Horn and dies on Green.", refs: [9, 11] },
-          { id: "inhumi-line/fava", place: "Fava", label: "Fava", locator: "In Green’s Jungles chs. 2–16", note: "Young inhuma in Blanko who feeds on Silkhorn’s blood before dying of cold and hunger.", refs: [10] },
-        ],
-      },
-    ],
+  // Curated companion lineage tours from sources/solar-cycle/entities.json
+  const bookSt = loaded.buildSourceIndex([]);
+  const scopedTours = scopeFilter(group.entities.tours, sheet.scope.tour_ids);
+  const TOUR_TINT = {
+    "tour-arc1-severian": "#4b3e72",
+    "tour-arc2-whorl": "#9c6816",
+    "tour-arc3-short-sun": "#246e68",
+    "tour-cross-cycle-bridge": "#8f352e",
   };
-  const serializedLin = JSON.stringify(lineages, null, 2) + "\n";
-  if (serializedLin.includes("…")) {
-    throw new Error("solar-cycle-genealogy/lineages.json must not contain ellipsis character");
-  }
-  fs.writeFileSync(path.join(dir, "lineages.json"), serializedLin, "utf8");
+  const routes = scopedTours.map((t, idx) => {
+    const visits = t.steps.map((step) => {
+      const node = nodeById.get(step.target_id);
+      if (!node) throw new Error(`Unknown tour stop target_id: ${step.target_id}`);
+      return {
+        id: `${t.id}/${step.id}`,
+        place: node.name,
+        label: step.label,
+        locator: step.locator,
+        note: step.note,
+        refs: bookSt.refs(step.refs),
+      };
+    });
+    const allRefs = [...new Set(t.steps.flatMap((step) => step.refs || []))];
+    return {
+      name: t.title,
+      major: idx === 0 || idx === 3,
+      tint: TOUR_TINT[t.id],
+      note: t.summary,
+      stops: visits.map((v) => v.place),
+      visits,
+      refs: bookSt.refs(allRefs),
+    };
+  });
 
-  // Keep map.json collection title intact
-  const mapPath = path.join(dir, "map.json");
-  const mapDoc = JSON.parse(fs.readFileSync(mapPath, "utf8"));
-  mapDoc.title = "The Solar Cycle";
-  writeJSON(mapPath, mapDoc);
+  const book01 = {
+    title: sheet.title,
+    series: sheet.title,
+    limits: sheet.note,
+    sources: bookSt.list,
+    routes,
+  };
+
+  const mapDoc = {
+    version: 1,
+    id: sheet.sheet_id,
+    name: sheet.name,
+    title: sheet.title,
+    author: sheet.author,
+    category: sheet.category,
+    layout: "dense",
+    preview: [14, 14, 1372, 932],
+    geography: "geography.json",
+    places: "places.json",
+    books: ["lineages.json"],
+  };
+
+  writeCompactJSON(path.join(dir, "map.json"), mapDoc);
+  writeCompactJSON(path.join(dir, "geography.json"), geography);
+  writeCompactJSON(path.join(dir, "places.json"), places);
+  writeCompactJSON(path.join(dir, "lineages.json"), book01);
+  writeStage(dir, "live");
+
+  const stats = weigh(path.join(dir, "map.json"));
+  return {
+    ...stats,
+    dir,
+    spec: path.join(dir, "map.json"),
+    nodes: geom.nodes.length,
+    unions: geom.unions.length,
+    edges: geom.edges.length,
+    zoom1Edges: z1Edges.length,
+    hiddenEdges: hiddenEdges.length,
+    crossings: foundX.length,
+    piercings: piercingIssues.length,
+    orphans: orphans.length,
+    components,
+    detours: detours.length,
+    books: 1,
+  };
 }
 
-module.exports = { buildGenealogy };
+if (require.main === module) {
+  const outBase = process.argv[2] || undefined;
+  const res = generate(outBase);
+  console.log(
+    `${SHEET_ID} built: ${res.nodes} nodes, ${res.unions} unions, ${res.zoom1Edges}/${res.edges} zoom-1 edges (${res.hiddenEdges} overlay), ` +
+      `${res.crossings} crossings, ${res.piercings} piercings, ${res.orphans} orphans, ${res.components} component(s), ` +
+      `${res.detours} detours, ${(res.bytes / 1024).toFixed(1)} / ${(res.limit / 1024).toFixed(0)} KiB`,
+  );
+}
+
+module.exports = { generate, buildGenealogy: generate };

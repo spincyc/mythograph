@@ -1,85 +1,273 @@
 {
   "title": "Return to the Whorl",
+  "unit": "book",
   "series": "The Book of the Short Sun",
+  "limits": "Chapters 1 through 20, Jahlee’s Letter, Glossary, and Co-Editors’ Afterword.",
   "sources": [
-    "Gene Wolfe, Return to the Whorl (Tor, 2001), chs. 1–20 & Afterword",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 1: THE BLOODSTAINED MEN",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 7: DRINKING COMPANIONS",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 9: BEFORE MY TRIAL",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 11: MY TRIAL",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 2: GREAT PAS’S GODLING",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 4: HE IS SILK",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 6: DARK EMPTY ROOMS",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 8: SAD EXPERIENCE TEACHER ME",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 10: THROUGH QUADRIFONS’ DOOR",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 14: LUNCHEON AT THE CALDÉ’S PALACE",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 16: HARI MAU",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 13: THE YAWL",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 15: HOME",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 17: HE TOOK ME WITH HIM",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 19: THE LAST TIME",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 18: HOW HE CAME TO BLUE",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 20: THE WEDDING",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), To My Hosts,",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Afterword",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 12: PALACES"
   ],
   "routes": [
     {
-      "name": "Return to the Whorl",
-      "stops": [
-        "Dorp",
-        "Dream visit",
-        "Old Viron & Pig",
-        "Lizard",
-        "Cilinia",
-        "Wedding"
-      ],
-      "note": "Dorp’s trial and cross-world dream of apprentice Severian, Silkhorn’s descent from East Pole into Old Viron and flight to West Pole, Jahlee’s Lizard confession, Cilinia’s grave, and the Lizard Island edition by Hoof, Daisy, Hide, and Vadsig.",
+      "name": "Volume 12 Chronological Tour",
+      "major": true,
+      "tint": "#2a7556",
+      "time": "Reading braid: Dorp-to-New Viron homecoming interleaved with earlier Whorl return",
+      "note": "Tracks Book 12’s alternating chapters from Dorp’s winter trial and earlier darkday Viron through young Severian’s tower to the Afterword.",
       "refs": [
         0,
-        1
+        4,
+        8,
+        12,
+        15,
+        14,
+        16,
+        18,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        17
+      ],
+      "stops": [
+        "Dorp Trial and Corrupt Judges Ousted",
+        "Darkday Return, Pig and Pas’s Godling",
+        "Quadrifons’ Door, Mint and Grand Manteion",
+        "Lizard Homecoming and Jahlee’s Death",
+        "Dream-Travel to Severian and Cilinia’s Crypt",
+        "West Pole Surgery and Lander to Gaon",
+        "Wedding Ambush and Silk Recognized",
+        "Co-Editors’ Afterword and Receding Whorl"
       ],
       "visits": [
         {
-          "id": "vol-12-return-to-the-whorl/sc-dorp",
-          "place": "Dorp",
-          "label": "Dorp",
-          "locator": "Return chs. 1–13",
-          "note": "Volume 12 opens in winter snow and courtroom jeopardy as Silkhorn struggles toward Lizard.",
+          "id": "b12-chrono/dorp",
+          "place": "Dorp Trial and Corrupt Judges Ousted",
+          "label": "Bandit paper, Dorp arrest, and trial",
+          "locator": "SS3 Ch. 1, Ch. 3, Ch. 5, Ch. 7, Ch. 9, Ch. 11",
+          "note": "Detained near Dorp over merchant Nat’s complaint, SilkHorn engineers his own trial before Judge Hamer until Hoof’s ruse and outraged citizens topple the bench.",
           "refs": [
-            0
+            0,
+            1,
+            2,
+            3
           ]
         },
         {
-          "id": "vol-12-return-to-the-whorl/sc-silkhorn-visit",
-          "place": "Dream visit",
-          "label": "Dream visit",
-          "locator": "Return chs. 17, 19",
-          "note": "A fleeting dream glimpse across worlds sets Short Sun beside apprentice Severian’s youth.",
+          "id": "b12-chrono/darkday",
+          "place": "Darkday Return, Pig and Pas’s Godling",
+          "label": "Earlier darkday landing and Pas’s godling",
+          "locator": "SS3 Ch. 2, Ch. 4, Ch. 6, Ch. 8",
+          "note": "Alternating third-person chapters flash back before Gaon to SilkHorn waking on the dark Whorl, meeting blind Pig and Hound, and defying Pas’s godling.",
           "refs": [
-            0
+            4,
+            5,
+            6,
+            7
           ]
         },
         {
-          "id": "vol-12-return-to-the-whorl/sc-whorl-return",
-          "place": "Old Viron & Pig",
-          "label": "Old Viron & Pig",
-          "locator": "Return chs. 4–18",
-          "note": "Silkhorn’s long-withheld trek from East Pole through silent Old Viron to the West Pole clinic fills the missing gap before Gaon.",
+          "id": "b12-chrono/viron-palace",
+          "place": "Quadrifons’ Door, Mint and Grand Manteion",
+          "label": "Quadrifons’ Door and Mint’s azoth",
+          "locator": "SS3 Ch. 10, Ch. 12, Ch. 14, Ch. 16",
+          "note": "Walking through Quadrifons’ Door into depopulated Viron, SilkHorn dines with Caldé Bison and General Mint, receives Hyacinth’s azoth, and preaches at the Grand Manteion.",
           "refs": [
-            0
+            8,
+            9,
+            10
           ]
         },
         {
-          "id": "vol-12-return-to-the-whorl/sc-nettle",
-          "place": "Lizard",
-          "label": "Lizard",
-          "locator": "Return ch. 15",
-          "note": "On Lizard’s shore, Jahlee’s confession separates blood-imprinting from kinship just as the pen changes hands.",
+          "id": "b12-chrono/lizard",
+          "place": "Lizard Homecoming and Jahlee’s Death",
+          "label": "Marble off the Rock and Jahlee slain",
+          "locator": "SS3 Ch. 13, Ch. 15",
+          "note": "Returning to Blue’s New Viron in Marrow’s bequeathed yawl Seanettle, SilkHorn rescues frightened Marble from Mucor’s Rock and kills attacking Jahlee on Lizard.",
           "refs": [
-            0
+            11,
+            12
           ]
         },
         {
-          "id": "vol-12-return-to-the-whorl/sc-cilinia",
-          "place": "Cilinia",
-          "label": "Cilinia",
-          "locator": "Return chs. 17, 19",
-          "note": "Visiting Typhon’s daughter’s grave closes the emotional arc of Scylla and the Whorl’s pantheon.",
+          "id": "b12-chrono/severian",
+          "place": "Dream-Travel to Severian and Cilinia’s Crypt",
+          "label": "Samru voyage and Cilinia’s lead casket",
+          "locator": "SS3 Ch. 13, Ch. 17, Ch. 19",
+          "note": "Guided by Hoof’s chronicle, SilkHorn bargains with Greater Scylla off Gyoll, opens Cilinia’s crypt with young Severian, and visits wounded hound Triskele.",
           "refs": [
-            0
+            11,
+            13,
+            14
           ]
         },
         {
-          "id": "vol-12-return-to-the-whorl/sc-hide-wedding",
-          "place": "Wedding",
-          "label": "Wedding",
-          "locator": "Return ch. 20 & Afterword",
-          "note": "Assembled on Lizard by Hoof, Daisy, Hide, and Vadsig, the twelve-book cycle closes under open sail after Nettle sails with Silk.",
+          "id": "b12-chrono/west-pole",
+          "place": "West Pole Surgery and Lander to Gaon",
+          "label": "Pig’s new sight and lander to Gaon",
+          "locator": "SS3 Ch. 16, Ch. 18",
+          "note": "Closing the pre-Gaon Whorl strand, SilkHorn removes Pig’s eye bandages at the West Pole before Hari Mau flies him down to Gaon.",
           "refs": [
-            0
+            10,
+            15
+          ]
+        },
+        {
+          "id": "b12-chrono/wedding",
+          "place": "Wedding Ambush and Silk Recognized",
+          "label": "Waterhorse augury, raid, and Silk’s nod",
+          "locator": "SS3 Ch. 20; To My Hosts",
+          "note": "Inhumi storm Hide and Vadsig’s wedding; afterward in New Viron’s garden, Remora opens the scorched Writings and Silk finally acknowledges himself.",
+          "refs": [
+            16,
+            17
+          ]
+        },
+        {
+          "id": "b12-chrono/afterword",
+          "place": "Co-Editors’ Afterword and Receding Whorl",
+          "label": "Seanettle departure and fading Whorl",
+          "locator": "SS3 Afterword",
+          "note": "Daisy recounts Silk sailing off with Babbie on the Seanettle, closes the four-editor manuscript in Blazingstar’s second year, and views the receding Whorl.",
+          "refs": [
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pre-Gaon Whorl Return Lifeline",
+      "tint": "#4d6e5c",
+      "time": "Unbroken story-order return to the Whorl prior to Gaon",
+      "note": "Reassembles Book 12’s even-numbered third-person chapters in strict story order between Horn’s death on Green and SilkHorn’s entry into Gaon.",
+      "refs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        19
+      ],
+      "stops": [
+        "Darkday Return, Pig and Pas’s Godling",
+        "Quadrifons’ Door, Mint and Grand Manteion",
+        "West Pole Surgery and Lander to Gaon"
+      ],
+      "visits": [
+        {
+          "id": "b12-whorl/endroad",
+          "place": "Darkday Return, Pig and Pas’s Godling",
+          "label": "Endroad farmhouse, Pig, and Blood’s ruin",
+          "locator": "SS3 Ch. 2, Ch. 4, Ch. 6, Ch. 8",
+          "note": "Waking cut and confused on the darkened Whorl, SilkHorn joins blind Pig and Hound at Endroad and camps in Blood’s villa until sunlight returns.",
+          "refs": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "b12-whorl/viron",
+          "place": "Quadrifons’ Door, Mint and Grand Manteion",
+          "label": "Olivine, Bison, Mint, and stallion rite",
+          "locator": "SS3 Ch. 10, Ch. 12, Ch. 14, Ch. 16",
+          "note": "In quiet Viron, SilkHorn learns Silk stepped down years earlier, accepts Mint’s hidden azoth, and delivers a stallion sermon before Hari Mau interrupts.",
+          "refs": [
+            8,
+            19,
+            9,
+            10
+          ]
+        },
+        {
+          "id": "b12-whorl/gaon-launch",
+          "place": "West Pole Surgery and Lander to Gaon",
+          "label": "West Pole hospital to Gaon tonga",
+          "locator": "SS3 Ch. 18",
+          "note": "Watching healed Pig read Silk’s own voice back to him, SilkHorn straps into Hari Mau’s patched lander and rides a tonga into Gaon.",
+          "refs": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoof & Daisy Editorial Lifeline",
+      "tint": "#2a7556",
+      "time": "Dorp courtroom through Blazingstar’s second year",
+      "note": "Tracks twin brother Hoof and co-editor Daisy as they step into the action and assemble the Short Sun trilogy.",
+      "refs": [
+        1,
+        13,
+        14,
+        16,
+        18,
+        3
+      ],
+      "stops": [
+        "Dorp Trial and Corrupt Judges Ousted",
+        "Dream-Travel to Severian and Cilinia’s Crypt",
+        "Co-Editors’ Afterword and Receding Whorl"
+      ],
+      "visits": [
+        {
+          "id": "b12-hd/twin-ruse",
+          "place": "Dorp Trial and Corrupt Judges Ousted",
+          "label": "Hide and Hoof swap names in Dorp",
+          "locator": "SS3 Ch. 7, Ch. 11",
+          "note": "Arriving in Dorp with Vadsig, twin brothers Hide and Hoof confuse Judge Hamer’s court and help carry the manuscript toward New Viron.",
+          "refs": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "b12-hd/hoof-urth",
+          "place": "Dream-Travel to Severian and Cilinia’s Crypt",
+          "label": "Hoof chronicles sea dream-jumps to Urth",
+          "locator": "SS3 Ch. 17, Ch. 19",
+          "note": "Taking up the quill at sea, Hoof records Greater Scylla’s pact, Cilinia’s grave, and young Severian’s injured hound before returning to Capsicum’s house.",
+          "refs": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": "b12-hd/daisy-dock",
+          "place": "Co-Editors’ Afterword and Receding Whorl",
+          "label": "Daisy bids farewell at New Viron dock",
+          "locator": "SS3 Afterword",
+          "note": "Days after the wedding ambush, Daisy meets the white-haired traveler provisioning the Seanettle before helping edit the notebooks in Blazingstar’s second year.",
+          "refs": [
+            18
           ]
         }
       ]

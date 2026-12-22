@@ -1,285 +1,432 @@
 {
   "title": "Nightside the Long Sun",
+  "unit": "book",
   "series": "The Book of the Long Sun",
+  "limits": "All 13 chapters from Silk’s midday enlightenment on Sun Street through Master Xiphias’s fencing hall.",
   "sources": [
-    "Gene Wolfe, Nightside the Long Sun (Tor, 1993), chs. 1–13",
-    "Gene Wolfe, Litany of the Long Sun (Tor Orb, 1994), Books 1–2 of The Book of the Long Sun",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 1: THE MANTEION ON SUN STREET",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 2: THE SACRIFICE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 3: TWILIGHT",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 4: NIGHTSIDE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 5: THE WHITE-HEADED ONE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 6: NEW WEAPONS",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 7: THE BARGAIN",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 8: THE BOARDER ON THE LARDER",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 9: OREB AND OTHERS",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 10: THE CAT WITH THE RED-HOT TAIL",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 11: SUMMONED",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 12: DINNER ON AUK",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 13: SILK FOR CALDÉ"
   ],
   "routes": [
     {
       "name": "Patera Silk",
+      "major": true,
+      "tint": "#a82924",
+      "time": "Midday enlightenment through the first three days in Viron",
+      "aliases": ["Augur Silk", "Silk"],
+      "note": "Unbroken arc from Sun Street’s ball court through Blood’s villa burglary, Orchid’s exorcism, and Xiphias’s fencing hall.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "stops": [
-        "Palaestra",
+        "Sun Street Palaestra",
+        "Viron Market",
+        "Sun Street Manse",
         "Sun Street Manteion",
-        "Orilla",
+        "The Orilla",
+        "The Cock Tavern",
+        "Auk’s Bolthole",
         "Blood’s Villa",
+        "Orchid’s Yellow House",
+        "Sun Street Manse",
+        "Sun Street",
+        "Orchid’s Yellow House",
         "Sun Street Manteion",
-        "Orchid’s House",
-        "Sun Street Manteion"
-      ],
-      "note": "Enlightened on the ball court, Silk buys Oreb, breaks into Blood’s hilltop villa with Auk’s aid, returns to Sun Street to find Oreb alive (tended by Dr. Crane), and answers Chenille’s cry at Orchid’s House.",
-      "refs": [
-        0,
-        1
+        "Sun Street",
+        "Master Xiphias’s House",
+        "Sun Street Manse"
       ],
       "visits": [
         {
-          "id": "patera-silk/palaestra-1",
-          "place": "Palaestra",
-          "label": "Palaestra",
-          "locator": "Nightside · ch. 1",
-          "note": "On the Palaestra ball court, Silk receives the Outsider’s sudden enlightenment before young Horn and his schoolboys.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls1-ball-court",
+          "place": "Sun Street Palaestra",
+          "label": "Enlightenment on the ball court",
+          "locator": "LS1 Ch. 1",
+          "note": "Silk receives a sudden vision from the Outsider during ball play, delivers younger boys to Maytera Marble, and encounters Blood.",
+          "refs": [0]
         },
         {
-          "id": "patera-silk/sun-street-manteion-2",
+          "id": "silk/ls1-viron-market",
+          "place": "Viron Market",
+          "label": "Buys speaking night chough",
+          "locator": "LS1 Ch. 2",
+          "note": "Silk crosses the crowded market aisles, ignores a talking catachrest’s warning, and buys the glossy black night chough Oreb.",
+          "refs": [1]
+        },
+        {
+          "id": "silk/ls1-manse-prep",
+          "place": "Sun Street Manse",
+          "label": "Hides Oreb before altar rites",
+          "locator": "LS1 Ch. 2",
+          "note": "Silk locks the struggling marsh bird inside his small kitchen before putting on heavy leather sacrificial gauntlets.",
+          "refs": [1]
+        },
+        {
+          "id": "silk/ls1-manteion-sacrifice",
           "place": "Sun Street Manteion",
-          "label": "Sun Street Manteion",
-          "locator": "Nightside · chs. 2–3",
-          "note": "Silk chooses Oreb the night chough at market (ch. 2) and learns from chem Maytera Marble and human sibyls Maytera Rose and Maytera Mint that Blood has bought the manteion.",
-          "refs": [
-            0,
-            2
-          ]
+          "label": "Spares Oreb and hears Marble",
+          "locator": "LS1 Ch. 2–3",
+          "note": "Oreb begs for life and plays dead on the altar; afterward Marble reveals in the rain-wet arbor that Blood now owns the compound.",
+          "refs": [1, 2]
         },
         {
-          "id": "patera-silk/orilla-3",
-          "place": "Orilla",
-          "label": "Orilla",
-          "locator": "Nightside · ch. 4",
-          "note": "In lower Orilla, Auk the thief agrees to guide Silk up the slope toward Blood’s walled estate.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls1-orilla-walk",
+          "place": "The Orilla",
+          "label": "Walks east as shade falls",
+          "locator": "LS1 Ch. 3",
+          "note": "Disguised in secular trousers with a hatchet tucked at his waist, Silk walks eight streets east into the darkening quay slums.",
+          "refs": [2]
         },
         {
-          "id": "patera-silk/blood-s-villa-4",
+          "id": "silk/ls1-cock-tavern",
+          "place": "The Cock Tavern",
+          "label": "Recruits burglar Auk underground",
+          "locator": "LS1 Ch. 3",
+          "note": "Down chalk-marked cellar steps beneath a warehouse ruin, Silk finds the tough burglar Auk and persuades him to guide an infiltration.",
+          "refs": [2]
+        },
+        {
+          "id": "silk/ls1-auks-bolthole",
+          "place": "Auk’s Bolthole",
+          "label": "Equips climbing gear in hideout",
+          "locator": "LS1 Ch. 3–4",
+          "note": "Inside a boarded coiffeur shop with a talking cosmetic glass, Silk gathers rope and grapple before setting off with Auk.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "silk/ls1-bloods-villa-burglary",
           "place": "Blood’s Villa",
-          "label": "Blood’s Villa",
-          "locator": "Nightside · chs. 5–7",
-          "note": "Silk scales Blood’s Villa by night, enters through the skylight, startles Hyacinth, glimpses cellar-bound Mucor, and flees believing Oreb dead.",
-          "refs": [
-            0
-          ]
+          "label": "Scales walls and breaks ankle",
+          "locator": "LS1 Ch. 4–7",
+          "note": "Silk climbs onto the conservatory roof, speaks with Mucor, steals Hyacinth’s azoth, dives from her window, and strikes Blood’s bargain.",
+          "refs": [3, 4, 5, 6]
         },
         {
-          "id": "patera-silk/sun-street-manteion-5",
+          "id": "silk/ls1-orchids-glimpse",
+          "place": "Orchid’s Yellow House",
+          "label": "Driver bolts from Lamp Street",
+          "locator": "LS1 Ch. 8",
+          "note": "Riding back as Blood’s reluctant agent, Silk hears a scream and shattering glass outside Orchid’s before his panicked driver bolts.",
+          "refs": [7]
+        },
+        {
+          "id": "silk/ls1-manse-recovery",
+          "place": "Sun Street Manse",
+          "label": "Cooks and tends Teasel’s call",
+          "locator": "LS1 Ch. 8–9",
+          "note": "Silk hobbles upstairs on Blood’s lioness-headed stick, finds Oreb perched above the larder, and hosts Doctor Crane’s ankle inspection.",
+          "refs": [7, 8]
+        },
+        {
+          "id": "silk/ls1-sun-street-teasel",
+          "place": "Sun Street",
+          "label": "Encounters Mucor on tenement stair",
+          "locator": "LS1 Ch. 9",
+          "note": "Visiting bruised Teasel in a four-story tenement off Sun Street, Silk confronts disembodied Mucor speaking through her frightened brother Marten.",
+          "refs": [8]
+        },
+        {
+          "id": "silk/ls1-orchids-exorcism",
+          "place": "Orchid’s Yellow House",
+          "label": "Shrives Chenille and expels spirit",
+          "locator": "LS1 Ch. 10–12",
+          "note": "Silk pardons dead Orpine, hears Chenille’s confession, beholds Kypris in Orchid’s glass, and leads three solemn exorcism circuits around Music Street.",
+          "refs": [9, 10, 11]
+        },
+        {
+          "id": "silk/ls1-manteion-orpine",
           "place": "Sun Street Manteion",
-          "label": "Sun Street Manteion",
-          "locator": "Nightside · chs. 8–9",
-          "note": "Back at Sun Street Manteion, Silk and Dr. Crane discover Oreb still alive; Crane splints the chough’s injured wing.",
-          "refs": [
-            0,
-            2
-          ]
+          "label": "Brings Orpine’s bier for rites",
+          "locator": "LS1 Ch. 12",
+          "note": "Riding Loach’s wagon beside Orpine’s shrouded corpse, Silk sets her body inside his temple and sends Marble for funeral ice.",
+          "refs": [11]
         },
         {
-          "id": "patera-silk/orchid-s-house-6",
-          "place": "Orchid’s House",
-          "label": "Orchid’s House",
-          "locator": "Nightside · chs. 10–12",
-          "note": "Summoned to Orchid’s House on Lamp Street for an exorcism, Silk hears Chenille’s cry and discovers Orpine murdered.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "silk/ls1-sun-street-dinner",
+          "place": "Sun Street",
+          "label": "Dines with Auk on needlers",
+          "locator": "LS1 Ch. 12–13",
+          "note": "Inside a shiprock booth at the Sun Street eating house, Silk learns electromagnetic needler mechanics from Auk over a late supper.",
+          "refs": [11, 12]
         },
         {
-          "id": "patera-silk/sun-street-manteion-7",
-          "place": "Sun Street Manteion",
-          "label": "Sun Street Manteion",
-          "locator": "Nightside · ch. 13",
-          "note": "As night ends over Viron, Silk confronts the crisis around his manteion while Dr. Crane returns to his infirmary.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls1-xiphias-house",
+          "place": "Master Xiphias’s House",
+          "label": "Accepts fencing lessons by litter",
+          "locator": "LS1 Ch. 13",
+          "note": "Carried up String Street by hired litter, Silk meets one-legged Master Xiphias in his upstairs salle before limping home past chalk slogans.",
+          "refs": [12]
+        },
+        {
+          "id": "silk/ls1-manse-return",
+          "place": "Sun Street Manse",
+          "label": "Overhears Horn imitating him",
+          "locator": "LS1 Ch. 13",
+          "note": "Returning late along String and Sun Streets, Silk pauses outside his triangular manse door under quiet nightside light.",
+          "refs": [12]
         }
       ]
     },
     {
-      "name": "Dr. Crane",
-      "stops": [
-        "Blood’s Villa",
-        "Sun Street Manteion",
-        "Orchid’s House"
-      ],
-      "note": "Trivigaunti spy and physician attending Blood’s household (Blood, Musk, and Mucor); he visits Sun Street to tend Oreb’s injured wing alongside Silk before checking Lamp Street.",
-      "refs": [
-        0,
-        1
-      ],
+      "name": "Oreb",
+      "tint": "#2d4c6e",
+      "time": "Purchase in Viron Market through kitchen roosting",
+      "aliases": ["Night Chough", "Good Bird"],
+      "note": "From animal cage in the market to surviving sacrifice and guarding Silk’s kitchen larder.",
+      "refs": [1, 7, 8],
+      "stops": ["Viron Market", "Sun Street Manteion", "Sun Street Manse"],
       "visits": [
         {
-          "id": "dr-crane/blood-s-villa-1",
-          "place": "Blood’s Villa",
-          "label": "Blood’s Villa",
-          "locator": "Nightside · ch. 6",
-          "note": "Attends Blood’s hillside compound while Musk hunts the skylight intruder.",
-          "refs": [
-            0
-          ]
+          "id": "oreb/ls1-market-cage",
+          "place": "Viron Market",
+          "label": "Sold from live-animal stall",
+          "locator": "LS1 Ch. 2",
+          "note": "Pecking fiercely at Silk’s hands from his wicker cage, the scarlet-billed marsh chough changes owners for gold cards.",
+          "refs": [1]
         },
         {
-          "id": "dr-crane/sun-street-manteion-2",
+          "id": "oreb/ls1-manteion-altar",
           "place": "Sun Street Manteion",
-          "label": "Sun Street Manteion",
-          "locator": "Nightside · chs. 8–9",
-          "note": "Helps Silk discover Oreb alive at Sun Street Manteion and tends the chough’s broken wing.",
-          "refs": [
-            0
-          ]
+          "label": "Feigns death beneath the knife",
+          "locator": "LS1 Ch. 2",
+          "note": "Carried down the nave under Silk’s gauntleted arm, Oreb cries for mercy and goes limp until Silk spares his throat.",
+          "refs": [1]
         },
         {
-          "id": "dr-crane/orchid-s-house-3",
-          "place": "Orchid’s House",
-          "label": "Orchid’s House",
-          "locator": "Nightside · chs. 11–13",
-          "note": "Checks Orchid’s House before returning to lock his infirmary door as intrigue thickens across Viron.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "oreb/ls1-manse-larder",
+          "place": "Sun Street Manse",
+          "label": "Roosts high on kitchen larder",
+          "locator": "LS1 Ch. 8–9",
+          "note": "Freed inside Silk’s manse, Oreb perches safely atop the larder rafters and drops only when Crane coaxes him down.",
+          "refs": [7, 8]
         }
       ]
     },
     {
       "name": "Auk",
+      "tint": "#9a5926",
+      "time": "Nightside tavern pact through Master Xiphias’s hall",
+      "aliases": ["Auk from the Cock"],
+      "note": "Underworld thief who outfits Silk’s burglary, retrieves donkeys, aids the exorcism, and introduces Xiphias.",
+      "refs": [2, 3, 7, 11, 12],
       "stops": [
-        "Orilla",
-        "Blood’s Villa",
-        "Sun Street Manteion"
-      ],
-      "note": "Orilla burglar who leads Silk up to Blood’s wall and waits at Sun Street for Silk’s return.",
-      "refs": [
-        0
+        "The Cock Tavern", "Auk’s Bolthole", "Blood’s Villa", "Viron", "Sun Street Manteion",
+        "Master Xiphias’s House"
       ],
       "visits": [
         {
-          "id": "auk/orilla-1",
-          "place": "Orilla",
-          "label": "Orilla",
-          "locator": "Nightside · ch. 4",
-          "note": "Recruited in Orilla to show Silk the back approaches up the slope.",
-          "refs": [
-            0
-          ]
+          "id": "auk/ls1-cock-meeting",
+          "place": "The Cock Tavern",
+          "label": "Agrees to guide Silk’s burglary",
+          "locator": "LS1 Ch. 3",
+          "note": "Drinking beneath the Orilla warehouse, Auk sizes up the disguised augur and decides to assist his raid on Blood.",
+          "refs": [2]
         },
         {
-          "id": "auk/blood-s-villa-2",
+          "id": "auk/ls1-bolthole-gear",
+          "place": "Auk’s Bolthole",
+          "label": "Opens hidden Orilla shop cache",
+          "locator": "LS1 Ch. 3–4",
+          "note": "Auk leads Silk through dark alleys into his boarded former coiffeur shop to fetch climbing cord and burglary tools.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "auk/ls1-bloods-hilltop",
           "place": "Blood’s Villa",
-          "label": "Blood’s Villa",
-          "locator": "Nightside · ch. 5",
-          "note": "Guides Silk to Blood’s garden wall before Silk climbs inside alone.",
-          "refs": [
-            0
-          ]
+          "label": "Briefs Silk on forest hilltop",
+          "locator": "LS1 Ch. 4",
+          "note": "After riding out along Palustria Road on rented donkeys, Auk points out Blood’s spiked stone walls from the flint ridge.",
+          "refs": [3]
         },
         {
-          "id": "auk/sun-street-manteion-3",
+          "id": "auk/ls1-viron-donkeys",
+          "place": "Viron",
+          "label": "Returns rented donkeys before dawn",
+          "locator": "LS1 Ch. 4, 8",
+          "note": "Leading Silk’s black mount behind his gray donkey, Auk rides back to Viron’s stable and later meets Silk’s floater in traffic.",
+          "refs": [3, 7]
+        },
+        {
+          "id": "auk/ls1-manteion-wagon",
           "place": "Sun Street Manteion",
-          "label": "Sun Street Manteion",
-          "locator": "Nightside · ch. 8",
-          "note": "Waits at Sun Street Manteion as Silk returns bruised from the villa.",
-          "refs": [
-            0
-          ]
+          "label": "Carries Orpine’s bier inside",
+          "locator": "LS1 Ch. 12",
+          "note": "Helping Loach haul Orpine’s shrouded body from Orchid’s house, Auk delivers the dead girl into Silk’s sanctuary.",
+          "refs": [11]
+        },
+        {
+          "id": "auk/ls1-xiphias-intro",
+          "place": "Master Xiphias’s House",
+          "label": "Walks beside Silk’s hired litter",
+          "locator": "LS1 Ch. 13",
+          "note": "After teaching Silk needler craft down Sun Street, Auk escorts his litter to Xiphias’s hall and reheats Crane’s ankle bandage.",
+          "refs": [12]
         }
       ]
     },
     {
-      "name": "Mucor",
-      "stops": [
-        "Blood’s Villa",
-        "Orchid’s House",
-        "Blood’s Villa"
-      ],
-      "note": "Held in a dim cellar beneath Blood’s Villa, the psychic girl projects her mind into Chenille at Orchid’s House while her body remains locked underground.",
-      "refs": [
-        0,
-        1
-      ],
+      "name": "Maytera Marble",
+      "tint": "#2d6f62",
+      "time": "Schoolroom morning through funeral supply errands",
+      "aliases": ["Magnesia", "Molybdenum"],
+      "note": "Aged mechanical sibyl tending Sun Street’s schoolroom, garden confidences, and Orpine’s funeral arrangements.",
+      "refs": [0, 2, 8, 11],
+      "stops": ["Sun Street Palaestra", "Sun Street Manteion", "Sun Street Cenoby", "Sun Street", "Viron Market"],
       "visits": [
         {
-          "id": "mucor/blood-s-villa-1",
-          "place": "Blood’s Villa",
-          "label": "Blood’s Villa",
-          "locator": "Nightside · ch. 6",
-          "note": "Silk glimpses Mucor trapped in the cellar beneath Blood’s compound.",
-          "refs": [
-            0
-          ]
+          "id": "marble/ls1-palaestra-class",
+          "place": "Sun Street Palaestra",
+          "label": "Greets Blood at school door",
+          "locator": "LS1 Ch. 1",
+          "note": "Rising stiffly on a sluggish leg actuator, Marble watches Blood inspect the compound and learns he has already purchased it.",
+          "refs": [0]
         },
         {
-          "id": "mucor/orchid-s-house-2",
-          "place": "Orchid’s House",
-          "label": "Orchid’s House",
-          "locator": "Nightside · ch. 11",
-          "note": "Projects her spirit into Chenille on Lamp Street during the exorcism crisis.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "marble/ls1-manteion-arbor",
+          "place": "Sun Street Manteion",
+          "label": "Breaks news of compound sale",
+          "locator": "LS1 Ch. 3",
+          "note": "Beneath the rain-soaked grapevine arbor, Marble warns Silk that the Chapter sold their parish and suggests seeking Auk.",
+          "refs": [2]
         },
         {
-          "id": "mucor/blood-s-villa-3",
-          "place": "Blood’s Villa",
-          "label": "Blood’s Villa",
-          "locator": "Nightside · ch. 12",
-          "note": "Withdraws back to her cellar beneath Blood’s Villa.",
-          "refs": [
-            0
-          ]
+          "id": "marble/ls1-cenoby-watch",
+          "place": "Sun Street Cenoby",
+          "label": "Consults Mint across the garden",
+          "locator": "LS1 Ch. 3",
+          "note": "Watched silently by aging Maytera Rose from an upper window, Marble crosses to the cenoby to question Mint about Auk.",
+          "refs": [2]
+        },
+        {
+          "id": "marble/ls1-sun-street-litter",
+          "place": "Sun Street",
+          "label": "Rides Crane’s litter to Teasel",
+          "locator": "LS1 Ch. 9",
+          "note": "Trotting round from Silver Street to summon bearers, Marble rides beside Doctor Crane down Sun Street to tend injured Teasel.",
+          "refs": [8]
+        },
+        {
+          "id": "marble/ls1-market-errands",
+          "place": "Viron Market",
+          "label": "Buys ice and funeral flowers",
+          "locator": "LS1 Ch. 12",
+          "note": "Carrying Orchid’s hundred-card draft from the manteion, Marble taps rapidly toward Viron’s icemongers and florists.",
+          "refs": [11]
         }
       ]
     },
     {
-      "name": "Hyacinth",
-      "stops": [
-        "Orchid’s House",
-        "Blood’s Villa"
-      ],
-      "note": "Summoned from Lamp Street to Blood’s Villa, Hyacinth surprises Silk during his break-in; he hurts her wrist in the dark and nurses her remorsefully afterward.",
-      "refs": [
-        0,
-        1
+      "name": "Doctor Crane",
+      "tint": "#6b3b75",
+      "time": "Surgical pinning at Blood’s villa through secret spy dispatch",
+      "aliases": ["Doc Crane", "Crane"],
+      "note": "Trivigaunti intelligence agent posing as Blood’s physician while treating Silk’s broken ankle and shadowing Orchid’s house.",
+      "refs": [6, 8, 9, 10, 11, 12],
+      "stops": ["Blood’s Villa", "Sun Street Manse", "Orchid’s Yellow House", "Blood’s Villa"],
+      "visits": [
+        {
+          "id": "crane/ls1-bloods-clinic",
+          "place": "Blood’s Villa",
+          "label": "Pins Silk’s shattered ankle bone",
+          "locator": "LS1 Ch. 7",
+          "note": "Inside his cluttered north-wing clinic, Crane pins Silk’s fracture and wraps it in a kinetic thermal Short-Sun bandage.",
+          "refs": [6]
+        },
+        {
+          "id": "crane/ls1-manse-call",
+          "place": "Sun Street Manse",
+          "label": "Coaxes Oreb down from larder",
+          "locator": "LS1 Ch. 9",
+          "note": "Checking Silk’s mending ankle in the sellaria, Crane steps into the kitchen and calmly coaxes the terrified night chough down.",
+          "refs": [8]
+        },
+        {
+          "id": "crane/ls1-orchids-certify",
+          "place": "Orchid’s Yellow House",
+          "label": "Certifies Orpine’s death and marches",
+          "locator": "LS1 Ch. 10–12",
+          "note": "Summoned to Lamp Street, Crane inspects dead Orpine, checks Silk’s hot ankle, and endures broken window glass during the exorcism.",
+          "refs": [9, 10, 11]
+        },
+        {
+          "id": "crane/ls1-bloods-dispatch",
+          "place": "Blood’s Villa",
+          "label": "Transmits Trivigaunti spy report",
+          "locator": "LS1 Ch. 13",
+          "note": "Bolting both doors of his infirmary and inner bedroom, Crane taps his hidden monitor to send intelligence south to Trivigaunte.",
+          "refs": [12]
+        }
       ]
     },
     {
       "name": "Blood",
-      "stops": [
-        "Sun Street Manteion",
-        "Blood’s Villa"
-      ],
-      "note": "Viron’s crime boss purchases Sun Street Manteion, inspects the chapterhouse before Silk’s sibyls, and returns to his walled hillside estate.",
-      "refs": [
-        0
+      "tint": "#7b242c",
+      "time": "Sun Street inspection through Orchid’s expulsion rite",
+      "aliases": ["Jefe", "Bloody"],
+      "note": "Wealthy underworld buyer of the Sun Street compound who coerces Silk into serving as his spiritual factor.",
+      "refs": [0, 6, 9, 10, 11],
+      "stops": ["Sun Street Manteion", "Blood’s Villa", "Orchid’s Yellow House"],
+      "visits": [
+        {
+          "id": "blood/ls1-sun-street-inspection",
+          "place": "Sun Street Manteion",
+          "label": "Arrives by floater to inspect purchase",
+          "locator": "LS1 Ch. 1",
+          "note": "Scattering pedestrians in his roaring black floater, Blood inspects the locked garden buildings and conceals the sale from Silk.",
+          "refs": [0]
+        },
+        {
+          "id": "blood/ls1-villa-bargain",
+          "place": "Blood’s Villa",
+          "label": "Tortures Silk and proposes terms",
+          "locator": "LS1 Ch. 7",
+          "note": "After Musk strikes the lame burglar in Blood’s parlor, Blood spares Silk’s life in exchange for services at Orchid’s house.",
+          "refs": [6]
+        },
+        {
+          "id": "blood/ls1-orchids-procession",
+          "place": "Orchid’s Yellow House",
+          "label": "Herds courtesans into rear theater",
+          "locator": "LS1 Ch. 10–12",
+          "note": "Striding late into the brick courtyard with Musk, Blood orders the women into the converted manteion for Silk’s exorcism.",
+          "refs": [9, 10, 11]
+        }
       ]
     },
     {
-      "name": "Patera Quetzal",
-      "stops": [
-        "Grand Manteion",
-        "Sun Street Manteion"
-      ],
-      "note": "Viron’s gaunt Prolocutor—secretly a disguised inhumu from Green—leaves Coadjutor Remora at the Grand Manteion and watches Silk’s rising unrest at Sun Street.",
-      "refs": [
-        0,
-        2
-      ]
-    },
-    {
-      "name": "Horn",
-      "stops": [
-        "Palaestra",
-        "Sun Street Manteion"
-      ],
-      "note": "Silk’s former schoolboy watches the ball-court enlightenment and follows his teacher’s cause at Sun Street—the chronicler who will write The Book of Silk with Nettle.",
-      "refs": [
-        0,
-        2
+      "name": "Chenille",
+      "tint": "#b5375c",
+      "time": "Orchid’s upstairs corridor through the exorcism circuits",
+      "aliases": ["Pretty Chenille", "Chen"],
+      "note": "Crimson-haired courtesan who confesses to Silk in her cramped chamber and marches behind his cross around Lamp Street.",
+      "refs": [9, 10, 11, 6],
+      "stops": ["Orchid’s Yellow House", "Sun Street Manteion"],
+      "visits": [
+        {
+          "id": "chenille/ls1-orchids-confession",
+          "place": "Orchid’s Yellow House",
+          "label": "Confesses to Silk before exorcism",
+          "locator": "LS1 Ch. 10–12",
+          "note": "Leading lame Silk down the musty gallery to her room, Chenille receives shriving and follows his triple circuit out Music Street.",
+          "refs": [9, 10, 11]
+        },
+        {
+          "id": "chenille/ls1-manteion",
+          "place": "Sun Street Manteion",
+          "label": "Seeks Silk at Sun Street",
+          "locator": "Ch. 7",
+          "note": "Chenille brings her plea to Silk’s manteion, drawing the young augur deeper into Viron’s troubles.",
+          "refs": [6]
+        }
       ]
     }
   ]

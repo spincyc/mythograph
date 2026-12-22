@@ -1,52 +1,170 @@
 {
   "title": "In Green’s Jungles",
+  "unit": "book",
   "series": "The Book of the Short Sun",
+  "limits": "Proper Names, Inclito’s Olmo Dispatch, and Chapters 1 through 25.",
   "sources": [
-    "Gene Wolfe, In Green’s Jungles (Tor, 2000), chs. 1–25",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), PROPER NAMES IN THE TEXT",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 1: A NEW BEGINNING",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 17: THE BATTLE OF BLANKO",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 19: SAY FATHER",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 4: MY OWN STORY: THE MAN WITH THE BLACK SWORD",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 5: IN GREEN’S JUNGLE",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 8: MY SECOND STORY: THE MAN WHO RETURNED",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 21: THE RED SUN",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 22: THE BARBICAN AND THE BEAR TOWER",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 24: SINEW’S VILLAGE",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 25: THE GOD OF BLUE",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 6: THE GUESSING GAME",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 14: DUKO RIGOGLIO",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 18: THE END AND AFTERWARD"
   ],
   "routes": [
     {
-      "name": "In Green’s Jungles",
-      "stops": [
-        "Blanko",
-        "Sleep trips",
-        "Horn dies"
-      ],
-      "note": "Incanto’s defense of Blanko, the astral sleep journeys to Green and Qarya under the Red Sun Whorl, and Horn’s remembered final stand on Green.",
+      "name": "Volume 11 Chronological Tour",
+      "major": true,
+      "tint": "#2a7556",
+      "time": "Reading braid: Blanko autumn-winter war interwoven with Green’s jungles and Red Sun dream-travel",
+      "note": "Traces SilkHorn’s arrival in Blanko, his oral tales of Green’s horrors, the Battle of Blanko, and his dream-jump to ruined Nessus.",
       "refs": [
         0,
-        1
+        1,
+        6,
+        2,
+        7,
+        9,
+        3,
+        4,
+        5,
+        8,
+        10
+      ],
+      "stops": [
+        "Blanko War and Reunion With Hide",
+        "Horn Dies on Green, SilkHorn Wakes",
+        "Dream-Travel to Nessus and Qarya"
       ],
       "visits": [
         {
-          "id": "vol-11-in-greens-jungles/sc-blanko-war",
-          "place": "Blanko",
-          "label": "Blanko",
-          "locator": "In Green’s Jungles chs. 1–20",
-          "note": "Volume 11 balances Incanto’s provincial war leadership against firelit stories of Green.",
+          "id": "b11-chrono/blanko",
+          "place": "Blanko War and Reunion With Hide",
+          "label": "Incanto in Atteno’s shop and Blanko war",
+          "locator": "SS2 Epigraph; Ch. 1–3, Ch. 11–19",
+          "note": "Hired by Inclito during Soldo’s invasion, Incanto wins mercenaries, defeats Duko Rigoglio in winter snow, and recognizes Private Cuoio as son Hide.",
           "refs": [
-            0
+            0,
+            1,
+            2,
+            3
           ]
         },
         {
-          "id": "vol-11-in-greens-jungles/sc-dream",
-          "place": "Sleep trips",
-          "label": "Sleep trips",
-          "locator": "In Green’s Jungles chs. 21–25",
-          "note": "Astral expeditions cross space while every sleeper’s body stays safely on Blue.",
+          "id": "b11-chrono/green-pit",
+          "place": "Horn Dies on Green, SilkHorn Wakes",
+          "label": "City of the Inhumi and ruined lander",
+          "locator": "SS2 Ch. 4–8",
+          "note": "Over Inclito’s dinner table and in manuscript asides, SilkHorn reveals Horn’s sewer raid, Krait’s death, Horn’s death on Green, and his own awakening.",
           "refs": [
-            0
+            4,
+            5,
+            6
           ]
         },
         {
-          "id": "vol-11-in-greens-jungles/sc-horn-green",
-          "place": "Horn dies",
-          "label": "Horn dies",
-          "locator": "In Green’s Jungles ch. 12; Return ch. 1",
-          "note": "Telling of Horn’s fatal wound on Green explains how two lives merged into one narrator.",
+          "id": "b11-chrono/red-sun",
+          "place": "Dream-Travel to Nessus and Qarya",
+          "label": "Nessus under Red Sun and Sinew’s village",
+          "locator": "SS2 Ch. 21–25",
+          "note": "Using captive sleeper Rigoglio as anchor, SilkHorn, Hide, and Jahlee dream-travel to Nessus’s Citadel before visiting Sinew’s Trivigaunti village Qarya.",
           "refs": [
-            0
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Horn & Krait on Green Lifeline",
+      "tint": "#4d6e5c",
+      "time": "Earlier Green campaign reconstructed in Blanko stories",
+      "note": "Separates the chronological tragedy on Green—from City of the Inhumi through Horn’s death—out of Book 11’s Blanko frame.",
+      "refs": [
+        1,
+        4,
+        5,
+        11,
+        6
+      ],
+      "stops": [
+        "Horn Dies on Green, SilkHorn Wakes",
+        "Horn Dies on Green, SilkHorn Wakes"
+      ],
+      "visits": [
+        {
+          "id": "b11-green/sewer",
+          "place": "Horn Dies on Green, SilkHorn Wakes",
+          "label": "Black sword clearing the obsidian sewer",
+          "locator": "SS2 Ch. 1, Ch. 4, Ch. 6",
+          "note": "Freed from inhumi prison by a Neighbor honoring Seawrack’s ring, the swordsman hacks through corpses in Green’s sewer and recovers his blade.",
+          "refs": [
+            1,
+            4,
+            11
+          ]
+        },
+        {
+          "id": "b11-green/krait-secret",
+          "place": "Horn Dies on Green, SilkHorn Wakes",
+          "label": "Krait’s death and Neighbor’s bargain",
+          "locator": "SS2 Ch. 5, Ch. 8",
+          "note": "Dying beneath giant roots, Krait reveals humane blood shapes inhumi; days later mortally wounded Horn consents to a Neighbor’s bargain inside a ruined lander.",
+          "refs": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hide & Rigoglio Lifeline",
+      "tint": "#2a7556",
+      "time": "Winter hills of Blanko to Nessus and the marsh",
+      "note": "Follows Hide’s reunion with SilkHorn and sleeper Duko Rigoglio’s fateful return to his native Urth.",
+      "refs": [
+        12,
+        13,
+        3,
+        7,
+        8
+      ],
+      "stops": [
+        "Blanko War and Reunion With Hide",
+        "Dream-Travel to Nessus and Qarya"
+      ],
+      "visits": [
+        {
+          "id": "b11-hr/capture",
+          "place": "Blanko War and Reunion With Hide",
+          "label": "Duko Rigoglio captured and Hide unmasked",
+          "locator": "SS2 Ch. 14, Ch. 18–19",
+          "note": "After dream-raiding Soldo’s palace, SilkHorn captures wounded Rigoglio in the hills and questions young cavalry courier Cuoio until Hide emerges.",
+          "refs": [
+            12,
+            13,
+            3
+          ]
+        },
+        {
+          "id": "b11-hr/nessus-death",
+          "place": "Dream-Travel to Nessus and Qarya",
+          "label": "Rigoglio stabbed in ancestral Nessus",
+          "locator": "SS2 Ch. 21–22",
+          "note": "Drawn back to his native Red Sun city in dream, Rigoglio is stabbed by an omophagist and left for guild burial near Bear Tower.",
+          "refs": [
+            7,
+            8
           ]
         }
       ]

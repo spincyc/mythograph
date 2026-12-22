@@ -99,21 +99,21 @@ test("Cugel encounters Pharesm between Magnatz and the pilgrims", () => {
 
 test("Krait encounters Horn on Blue before the lander leaves for Green", () => {
   const places = data("solar-blue-green", "places.json");
-  const [x, y] = places.settlements["The Pit"].at;
-  const [left, top, width, height] = places.regions.Blue;
+  const [x, y] = places.settlements["The Pit on the Island"].at;
+  const [left, top, width, height] = places.regions["Southern Sea & Floating Green Plain"];
   assert.ok(x > left && y > top && x < left + width && y < top + height);
-  for (const name of ["Krait", "Horn"]) {
-    ordered(route(book("solar-blue-green"), name).stops, "The Pit", "Pajarocu", "The Landing");
+  for (const name of ["Krait", "Horn / SilkHorn"]) {
+    ordered(route(book("solar-blue-green"), name).stops, "The Pit on the Island", "Pajarocu", "City of the Inhumi");
   }
-  const pit = event("solar-cycle", "sc-horn-pit");
-  const death = event("solar-cycle", "sc-horn-green");
-  assert.ok(pit.t < death.t && death.t < event("solar-cycle", "sc-whorl-return").t);
+  const pit = event("solar-cycle", "sc-seawrack-pit");
+  const death = event("solar-cycle", "sc-green-pit-silkhorn");
+  assert.ok(pit.t < death.t && death.t < event("solar-cycle", "sc-whorl-darkday").t);
   assert.match(pit.note, /disputed/);
   assert.equal(death.kind, "death");
   cited(data("solar-cycle-timeline"), pit, /On Blue’s Waters/);
-  assert.ok(data("solar-cycle-timeline").links.some(l => l.from === "sc-silk-stays" && l.to === death.id));
-  const blanko = event("solar-cycle", "sc-blanko-war");
-  const dorp = event("solar-cycle", "sc-dorp");
+  assert.ok(data("solar-cycle-timeline").links.some(l => l.from === death.id && l.to === "sc-whorl-darkday"));
+  const blanko = event("solar-cycle", "sc-blanko-battle");
+  const dorp = event("solar-cycle", "sc-dorp-trial");
   assert.ok(blanko.t < dorp.t);
   assert.doesNotMatch(blanko.note, /Dorp/);
   assert.deepEqual(dorp.books, ["Return to the Whorl"]);
@@ -122,7 +122,7 @@ test("Krait encounters Horn on Blue before the lander leaves for Green", () => {
 test("Severian’s liaison stays separate from his parental line", () => {
   const prepared = prepare(data("solar-cycle-genealogy"));
   const edge = prepared.edges.find(e => e.kind === "recursive-liaison");
-  const family = prepared.unions.find(u => u.id === "u-ouen-catherine");
+  const family = prepared.unions.find(u => u.id === "union-ouen-catherine");
   const [x, y] = family.childSegs.find(s => s.node.id === "severian").pts.at(-1);
   for (const [px, py] of edge.pts) {
     if (py >= family.busY && py <= y) assert.ok(Math.abs(px - x) > 5);

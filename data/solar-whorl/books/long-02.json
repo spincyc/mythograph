@@ -1,295 +1,445 @@
 {
   "title": "Lake of the Long Sun",
+  "unit": "book",
   "series": "The Book of the Long Sun",
+  "limits": "Front-matter cast note and all 13 chapters from Orpine’s funeral through Lake Limna’s submarine escape.",
   "sources": [
-    "Gene Wolfe, Lake of the Long Sun (Tor, 1994), chs. 1–13",
-    "Gene Wolfe, Litany of the Long Sun (Tor Orb, 1994), Books 1–2 of The Book of the Long Sun",
-    "Michael Andre-Driussi, Gate of Horn, Book of Silk: A Guide to Gene Wolfe’s The Book of the Long Sun and The Book of the Short Sun (Sirius Fiction, 2012)"
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 1: THEY HAD SCIENTISTS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 2: LADY KYPRIS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 3: COMPANY",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 4: THE PROCHEIN AMI",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 5: THE SLAVE OF SPHIGX",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 6: LAKE LIMNA",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 7: THE ARMS OF SCYLLA",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 8: FOOD FOR THE GODS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 9: IN DREAMS LIKE DEATH",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 10: ON THE BELLY OF THE WHORL",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 11: SOME SUMMATIONS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 12: LEMUR",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 13: THE CALDÉ SURRENDERS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), GODS, PERSONS, AND ANIMALS MENTIONED IN THE TEXT"
   ],
   "routes": [
     {
       "name": "Patera Silk",
+      "major": true,
+      "tint": "#a82924",
+      "time": "Orpine’s funeral through subterranean vaults and Lake Limna escape",
+      "aliases": ["Augur Silk", "Silk"],
+      "note": "Unbroken descent from Sun Street to Limna, Scylla’s cliff trap, buried chem armies, a berthed lander, and Lemur’s submarine.",
+      "refs": [13, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "stops": [
+        "Sun Street Manse",
         "Sun Street Manteion",
-        "Orchid’s House",
-        "Ayuntamiento",
-        "Viron Gate",
+        "Old Cemetery",
+        "Sun Street Manse",
         "Limna",
-        "Scylla’s Shrine",
-        "Viron Tunnels",
-        "Coldsleep Vaults",
-        "Exterior Airlock",
-        "Limna",
-        "Lake Limna"
-      ],
-      "note": "Silk walks from Limna to Scylla’s Shrine (chs. 6–8), where the opening floor drops him into the sub-hull tunnels and Coldsleep Vaults; there he rescues awakened Sleeper Mamelta and sees stars through the Exterior Airlock.",
-      "refs": [
-        0,
-        1
+        "Pilgrims’ Way",
+        "Shrine of Scylla",
+        "Mainframe Tunnels",
+        "Division Headquarters & Bio Stasis Hall",
+        "Lander Bays & Berthed Lander",
+        "Mainframe Tunnels",
+        "Ayuntamiento Submarine",
+        "Lake Limna",
+        "The Rusty Lantern",
+        "Limna"
       ],
       "visits": [
         {
-          "id": "patera-silk/sun-street-manteion-1",
+          "id": "silk/ls2-manse-horn",
+          "place": "Sun Street Manse",
+          "label": "Meets Horn in musty sellaria",
+          "locator": "LS2 Ch. 1",
+          "note": "Limping home past Horn’s mimicry, Silk discusses Short-Sun science and ascends stairs with a loaded needler when Pike’s old room creaks.",
+          "refs": [0]
+        },
+        {
+          "id": "silk/ls2-manteion-kypris",
           "place": "Sun Street Manteion",
-          "label": "Sun Street Manteion",
-          "locator": "Lake · ch. 1",
-          "note": "Leaves Sun Street Manteion where Maytera Rose nears death before her living parts pass to chem Maytera Marble.",
-          "refs": [
-            0
-          ]
+          "label": "Performs Orpine’s funeral rites",
+          "locator": "LS2 Ch. 2",
+          "note": "Amid cedar smoke and mourning cries, Silk offers Auk’s gray ram and hears Lady Kypris speak privately through the Sacred Window.",
+          "refs": [1]
         },
         {
-          "id": "patera-silk/orchid-s-house-2",
-          "place": "Orchid’s House",
-          "label": "Orchid’s House",
-          "locator": "Lake · ch. 2",
-          "note": "Confers on Lamp Street as Trivigaunti espionage intensifies.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls2-old-cemetery",
+          "place": "Old Cemetery",
+          "label": "Walks behind Orpine’s deadcoach",
+          "locator": "LS2 Ch. 3",
+          "note": "Reading prayers along the dusty country road to the burial ground, Silk seals Orpine’s grave before accepting a ride home.",
+          "refs": [2]
         },
         {
-          "id": "patera-silk/ayuntamiento-3",
-          "place": "Ayuntamiento",
-          "label": "Ayuntamiento",
-          "locator": "Lake · ch. 3",
-          "note": "Faces Viron’s oligarchs at the Ayuntamiento before slipping beyond the walls.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls2-manse-remora",
+          "place": "Sun Street Manse",
+          "label": "Admits Patera Remora at midnight",
+          "locator": "LS2 Ch. 3–5",
+          "note": "Silk finds Chenille hiding indoors, unbars the street door for Coadjutor Remora, receives acolyte Gulo, and plans the trip south.",
+          "refs": [2, 3, 4]
         },
         {
-          "id": "patera-silk/viron-gate-4",
-          "place": "Viron Gate",
-          "label": "Viron Gate",
-          "locator": "Lake · ch. 4",
-          "note": "Exits Viron Gate along the retreating bed of Lake Limna.",
-          "refs": [
-            0
-          ]
-        },
-        {
-          "id": "patera-silk/limna-5",
+          "id": "silk/ls2-limna-arrival",
           "place": "Limna",
-          "label": "Limna",
-          "locator": "Lake · ch. 5",
-          "note": "Reaches Limna on the Pilgrim’s Way, where Oreb points out a figure vanishing along the shore.",
-          "refs": [
-            0
-          ]
+          "label": "Rides holobit wagon to lakeshore",
+          "locator": "LS2 Ch. 6",
+          "note": "Watching Aquila down a winged Flier en route, Silk disembarks on Water Street, inspects Dock Street jetties, and visits Limna’s Juzgado.",
+          "refs": [5]
         },
         {
-          "id": "patera-silk/scylla-s-shrine-6",
-          "place": "Scylla’s Shrine",
-          "label": "Scylla’s Shrine",
-          "locator": "Lake · chs. 6–8",
-          "note": "Reaches lacustral Scylla’s Shrine on foot before the vaults: Scylla’s stony lips open in the floor to drop him into the sub-hull tunnels.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls2-pilgrims-way",
+          "place": "Pilgrims’ Way",
+          "label": "Limps past white marker stones",
+          "locator": "LS2 Ch. 6",
+          "note": "After praying at the carved Scylla boulder, Silk climbs the stony coastal footpath with Oreb toward the southern headland.",
+          "refs": [5]
         },
         {
-          "id": "patera-silk/viron-tunnels-7",
-          "place": "Viron Tunnels",
-          "label": "Viron Tunnels",
-          "locator": "Lake · ch. 8",
-          "note": "Descends through the dark sub-hull galleries beneath Viron where inactive chem Hammerstone lies waiting.",
-          "refs": [
-            0
-          ]
+          "id": "silk/ls2-shrine-trap",
+          "place": "Shrine of Scylla",
+          "label": "Snared by mechanical temple pillars",
+          "locator": "LS2 Ch. 7",
+          "note": "Stepping onto the bronze floor beneath the chalcedony dome, Silk triggers a detaching pillar that drops him into a hidden anteroom.",
+          "refs": [6]
         },
         {
-          "id": "patera-silk/coldsleep-vaults-8",
-          "place": "Coldsleep Vaults",
-          "label": "Coldsleep Vaults",
-          "locator": "Lake · ch. 9",
-          "note": "Finds the ancient colonist Mamelta revived from stasis by Mucor inside the Coldsleep Vaults.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "silk/ls2-tunnels-flood-ash",
+          "place": "Mainframe Tunnels",
+          "label": "Wades flood and climbs ash chute",
+          "locator": "LS2 Ch. 7–8",
+          "note": "Tossed through an irising blue doorway by Blood’s exiled talus, Silk dodges a tunnel crawler and ascends knee-deep ash into chem custody.",
+          "refs": [6, 7]
         },
         {
-          "id": "patera-silk/exterior-airlock-9",
-          "place": "Exterior Airlock",
-          "label": "Exterior Airlock",
-          "locator": "Lake · ch. 10",
-          "note": "Peers through the Exterior Airlock viewport and sees real stars beyond the Whorl’s hull.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "silk/ls2-division-hq",
+          "place": "Division Headquarters & Bio Stasis Hall",
+          "label": "Tours dormant chems and frees Mamelta",
+          "locator": "LS2 Ch. 9",
+          "note": "Hammerstone walks Silk past twenty-tier steel racks of sleeping chems before Silk breaks Pas’s seal, exorcises Mucor, and releases Mamelta.",
+          "refs": [8]
         },
         {
-          "id": "patera-silk/limna-10",
-          "place": "Limna",
-          "label": "Limna",
-          "locator": "Lake · ch. 11",
-          "note": "Leads Mamelta back out toward Limna’s shore as Echidna’s purge of Pas is uncovered.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "silk/ls2-berthed-lander",
+          "place": "Lander Bays & Berthed Lander",
+          "label": "Descends to star-facing crystal nose",
+          "locator": "LS2 Ch. 10",
+          "note": "Carried down by the rose-doored transit pod, Silk climbs fifty cubits into a berthed lander’s nose bubble and beholds outer space.",
+          "refs": [9]
         },
         {
-          "id": "patera-silk/lake-limna-11",
+          "id": "silk/ls2-tunnels-recapture",
+          "place": "Mainframe Tunnels",
+          "label": "Struck down by Councillor Potto",
+          "locator": "LS2 Ch. 11",
+          "note": "Recaptured underground after leaving the lander, Silk faces Ayuntamiento interrogation until Potto knocks him senseless for transfer.",
+          "refs": [10]
+        },
+        {
+          "id": "silk/ls2-submarine-escape",
+          "place": "Ayuntamiento Submarine",
+          "label": "Fights Lemur and blows moon-pool",
+          "locator": "LS2 Ch. 11–12",
+          "note": "Diving seventy cubits deep, Silk confronts Lemur’s ancient biological body, blasts the proxy with Crane, and floods the keel escape lock.",
+          "refs": [10, 11]
+        },
+        {
+          "id": "silk/ls2-lake-limna-rescue",
           "place": "Lake Limna",
-          "label": "Lake Limna",
-          "locator": "Lake · chs. 12–13",
-          "note": "Crosses Lake Limna’s waters as crisis and Trivigaunti fliers close in on Viron.",
-          "refs": [
-            0
-          ]
+          "label": "Surfaces to brown-sailed fishing boat",
+          "locator": "LS2 Ch. 13",
+          "note": "Kicking upward from the submerged keel hatch into dark water, Silk and Crane are hauled aboard a passing sailboat bound for harbor.",
+          "refs": [12]
+        },
+        {
+          "id": "silk/ls2-rusty-lantern",
+          "place": "The Rusty Lantern",
+          "label": "Hides in Dock Street guestroom",
+          "locator": "LS2 Ch. 13",
+          "note": "Changing into fresh clothes inside a quiet alley, Silk and Crane take a third-floor waterfront room before departing at shadeup on donkeys.",
+          "refs": [12]
+        },
+        {
+          "id": "silk/ls2-limna-surrender",
+          "place": "Limna",
+          "label": "Surrenders after Crane falls dead",
+          "locator": "LS2 Ch. 13",
+          "note": "Ambushed among low sandy hills on the Viron road out of Limna, Silk rises beside Crane’s corpse and yields to Civil Guard troopers.",
+          "refs": [12]
         }
       ]
     },
     {
       "name": "Oreb",
-      "stops": [
-        "Sun Street Manteion",
-        "Viron Gate",
-        "Limna",
-        "Scylla’s Shrine",
-        "Viron Tunnels",
-        "Coldsleep Vaults",
-        "Limna",
-        "Lake Limna"
-      ],
-      "note": "Flies out with Silk past Viron Gate along the Pilgrim’s Way, posing the sighting riddle at Scylla’s Shrine before darting through the subterranean vaults and out over Lake Limna.",
-      "refs": [
-        0
-      ]
-    },
-    {
-      "name": "Mamelta",
-      "stops": [
-        "Coldsleep Vaults",
-        "Exterior Airlock",
-        "Limna",
-        "Lake Limna"
-      ],
-      "note": "Ancient Sleeper revived from stasis by Mucor; Silk guides her past the Exterior Airlock to Limna and across the lake.",
-      "refs": [
-        0,
-        1
-      ]
-    },
-    {
-      "name": "Auk",
-      "stops": [
-        "Orilla",
-        "Viron Tunnels",
-        "Viron Gate",
-        "Lake Limna",
-        "Limna"
-      ],
-      "note": "Guided through the sub-hull tunnels, Auk emerges beyond Viron Gate and follows Chenille along the retreating shoreline of Lake Limna.",
-      "refs": [
-        0
+      "tint": "#2d4c6e",
+      "time": "Sun Street departure through Limna’s lakeside pursuit",
+      "aliases": ["Night Chough"],
+      "note": "Follows Silk to Limna, survives Scylla’s cliff trap with a splinted wing, and rides Auk’s shoulder onto the lake.",
+      "refs": [4, 5, 6, 9, 10],
+      "stops": ["Sun Street Manteion", "Limna", "Shrine of Scylla", "Pilgrims’ Way", "Lake Limna"],
+      "visits": [
+        {
+          "id": "oreb/ls2-manteion-start",
+          "place": "Sun Street Manteion",
+          "label": "Joins Silk and Chenille south",
+          "locator": "LS2 Ch. 5",
+          "note": "Perching near the garden arbor after morning prayers, Oreb sets out with Silk and Chenille toward the Lake Street wagon.",
+          "refs": [4]
+        },
+        {
+          "id": "oreb/ls2-limna-fish",
+          "place": "Limna",
+          "label": "Feasts on fish scraps at jetty",
+          "locator": "LS2 Ch. 6",
+          "note": "Hopping along Dock Street beside the fish market, Oreb devours tossed fish heads while Silk scans the recruiting broadside.",
+          "refs": [5]
+        },
+        {
+          "id": "oreb/ls2-shrine-escape",
+          "place": "Shrine of Scylla",
+          "label": "Flees trap and glides down cliff",
+          "locator": "LS2 Ch. 7, 10",
+          "note": "Escaping onto a naked rock spur when Silk falls underground, Oreb is later pitched off the balustrade by Auk to scout.",
+          "refs": [6, 9]
+        },
+        {
+          "id": "oreb/ls2-pilgrims-return",
+          "place": "Pilgrims’ Way",
+          "label": "Rides Auk’s shoulder past spinney",
+          "locator": "LS2 Ch. 11",
+          "note": "Rejoining shaken Auk along the white-stoned night path, Oreb clutches his shoulder as they descend toward Limna’s waterfront.",
+          "refs": [10]
+        },
+        {
+          "id": "oreb/ls2-lake-sail",
+          "place": "Lake Limna",
+          "label": "Sails into night with possessed Scylla",
+          "locator": "LS2 Ch. 11",
+          "note": "Aboard the commandeered harbor fishing boat, Oreb rides out across dark waters under Scylla’s sudden command.",
+          "refs": [10]
+        }
       ]
     },
     {
       "name": "Chenille",
-      "stops": [
-        "Orchid’s House",
-        "Trivigaunte Embassy",
-        "Viron Tunnels",
-        "Viron Gate",
-        "Lake Limna",
-        "Limna"
-      ],
-      "note": "Reports to Trivigaunti handlers before descending into the tunnels, emerging beyond Viron Gate and skirting Lake Limna with Auk.",
-      "refs": [
-        0
+      "tint": "#b5375c",
+      "time": "Sun Street shelter through Scylla’s cliff dive",
+      "aliases": ["Lady Scylla (possessed)"],
+      "note": "Shelters in the cenoby, blacks out in Limna, and becomes Scylla’s physical vessel leaping off the cliff promontory.",
+      "refs": [2, 3, 4, 5, 7, 10],
+      "stops": ["Sun Street Manse", "Sun Street Cenoby", "Limna", "Shrine of Scylla", "Lake Limna"],
+      "visits": [
+        {
+          "id": "chenille/ls2-manse-cenoby",
+          "place": "Sun Street Manse",
+          "label": "Surprises Silk and Remora",
+          "locator": "LS2 Ch. 3–4",
+          "note": "Slipping from the manteion into Silk’s sellaria, Chenille demonstrates her throwing knife before Marble escorts her to the cenoby.",
+          "refs": [2, 3]
+        },
+        {
+          "id": "chenille/ls2-cenoby-stay",
+          "place": "Sun Street Cenoby",
+          "label": "Spends night among the sibyls",
+          "locator": "LS2 Ch. 4–5",
+          "note": "Led down the garden walk by Marble, Chenille stays overnight with the sibyls before joining Silk at the arbor.",
+          "refs": [3, 4]
+        },
+        {
+          "id": "chenille/ls2-limna-full-sail",
+          "place": "Limna",
+          "label": "Wanders drunkenly to Full Sail",
+          "locator": "LS2 Ch. 6, 8",
+          "note": "Splitting from Silk at Water Street to scout low taverns, amnesiac Chenille leans on Auk inside the Full Sail tavern.",
+          "refs": [5, 7]
+        },
+        {
+          "id": "chenille/ls2-shrine-dive",
+          "place": "Shrine of Scylla",
+          "label": "Strips and plunges off headland",
+          "locator": "LS2 Ch. 10–11",
+          "note": "Possessed suddenly by Lacustral Scylla atop the cliff shrine, Chenille sheds her clothes and dives headlong into dark lake waves.",
+          "refs": [9, 10]
+        },
+        {
+          "id": "chenille/ls2-lake-boat",
+          "place": "Lake Limna",
+          "label": "Commands seized boat onto lake",
+          "locator": "LS2 Ch. 11",
+          "note": "Marching naked past Limna’s shocked diners to a moored boat, Scylla-in-Chenille forces Incus and the fisherman out onto the lake.",
+          "refs": [10]
+        }
       ]
     },
     {
-      "name": "Mucor",
-      "stops": [
-        "Blood’s Villa",
-        "Coldsleep Vaults",
-        "Viron Tunnels",
-        "Sun Street Manteion"
-      ],
-      "note": "Slips free of Blood’s cellar, wakes Mamelta in the Coldsleep Vaults, and flees through the tunnels toward Sun Street.",
-      "refs": [
-        0,
-        1
-      ]
-    },
-    {
-      "name": "Blood",
-      "stops": [
-        "Blood’s Villa",
-        "Ayuntamiento",
-        "Blood’s Villa"
-      ],
-      "note": "Still alive and dangerous throughout Lake of the Long Sun, Blood maneuvers with Viron’s councilors and hunts Mucor; Blood’s fatal clash with Silk occurs later in Caldé ch. 10.",
-      "refs": [
-        0,
-        2
+      "name": "Auk",
+      "tint": "#9a5926",
+      "time": "Palatine burglaries through Lake Limna night embarkation",
+      "aliases": ["Auk"],
+      "note": "Arrives sleepless from Palatine rooftops, tracks Chenille through Limna, climbs Scylla’s cliff, and boards the seized boat.",
+      "refs": [4, 7, 8, 9, 10],
+      "stops": ["The Palatine", "Sun Street Manteion", "Limna", "Shrine of Scylla", "Lake Limna"],
+      "visits": [
+        {
+          "id": "auk/ls2-palatine-spree",
+          "place": "The Palatine",
+          "label": "Finishes all-night hilltop burglaries",
+          "locator": "LS2 Ch. 5",
+          "note": "Descending from a sleepless night robbing wealthy mansions atop the Palatine, Auk heads straight for Silk’s garden gate.",
+          "refs": [4]
+        },
+        {
+          "id": "auk/ls2-manteion-join",
+          "place": "Sun Street Manteion",
+          "label": "Meets Silk in grapevine arbor",
+          "locator": "LS2 Ch. 5",
+          "note": "Joining Silk, Chenille, and Oreb in the hot morning garden, Auk vows to catch brief sleep before following them south.",
+          "refs": [4]
+        },
+        {
+          "id": "auk/ls2-limna-search",
+          "place": "Limna",
+          "label": "Questions dazed Chenille in tavern",
+          "locator": "LS2 Ch. 8–9",
+          "note": "Buying supper inside the Full Sail and hearing of a talking black bird, Auk marches Chenille out to the first white boulder.",
+          "refs": [7, 8]
+        },
+        {
+          "id": "auk/ls2-shrine-search",
+          "place": "Shrine of Scylla",
+          "label": "Climbs cliff hunting missing Silk",
+          "locator": "LS2 Ch. 10",
+          "note": "Scrambling partway down the jagged headland without finding Silk, Auk returns to discover a hidden brass glass and wake Chenille.",
+          "refs": [9]
+        },
+        {
+          "id": "auk/ls2-lake-pursuit",
+          "place": "Lake Limna",
+          "label": "Boards boat under Scylla’s command",
+          "locator": "LS2 Ch. 11",
+          "note": "Trailing naked possessed Chenille back along the Pilgrims’ Way into Limna’s alleys, Auk leaps aboard the departing fishing boat.",
+          "refs": [10]
+        }
       ]
     },
     {
       "name": "Maytera Marble",
-      "stops": [
-        "Sun Street Manteion",
-        "Blood’s Villa",
-        "Sun Street Manteion"
-      ],
-      "note": "After human sibyl Maytera Rose dies, chem Maytera Marble receives Rose’s hand and living parts, carrying unsettling echoes of Rose’s memories.",
-      "refs": [
-        0,
-        2
+      "tint": "#2d6f62",
+      "time": "Orpine’s burial through Rose’s death and Sun Street riot",
+      "aliases": ["Magnesia"],
+      "note": "Maintains parish order, suffers severe overheating while salvaging dying Rose’s parts, and withstands the manteion riot.",
+      "refs": [2, 4, 10, 12],
+      "stops": ["Old Cemetery", "Sun Street Palaestra", "Sun Street Cenoby", "Sun Street Manteion"],
+      "visits": [
+        {
+          "id": "marble/ls2-cemetery-walk",
+          "place": "Old Cemetery",
+          "label": "Walks back from Orpine’s grave",
+          "locator": "LS2 Ch. 3",
+          "note": "Returning on foot from the rural graveyard with fried chops for the sibyls, Marble pauses by Silk’s kitchen door.",
+          "refs": [2]
+        },
+        {
+          "id": "marble/ls2-palaestra-lessons",
+          "place": "Sun Street Palaestra",
+          "label": "Unlocks schoolroom before morning class",
+          "locator": "LS2 Ch. 5",
+          "note": "Leaving Silk and Chenille in the garden after prayers, Marble hurries across to unlock the schoolhouse before children arrive.",
+          "refs": [4]
+        },
+        {
+          "id": "marble/ls2-cenoby-overheat",
+          "place": "Sun Street Cenoby",
+          "label": "Overheats and tends dying Rose",
+          "locator": "LS2 Ch. 11",
+          "note": "Disoriented by failing thermal regulators in the herb garden, Marble climbs upstairs to Rose’s corner chamber to salvage mechanical parts.",
+          "refs": [10]
+        },
+        {
+          "id": "marble/ls2-manteion-riot",
+          "place": "Sun Street Manteion",
+          "label": "Retreats inside under hurled stones",
+          "locator": "LS2 Ch. 13",
+          "note": "When Civil Guard troopers fire into the angry Sun Street mob, Marble pulls back behind the doors as the Sacred Window blazes.",
+          "refs": [12]
+        }
       ]
     },
     {
-      "name": "Maytera Mint",
-      "stops": [
-        "Sun Street Manteion",
-        "Grand Manteion"
-      ],
-      "note": "Roused by the gathering storm in Viron, the shy human bio sibyl climbs to the Grand Manteion as unrest spreads across the city.",
-      "refs": [
-        0,
-        2
+      "name": "Doctor Crane",
+      "tint": "#6b3b75",
+      "time": "Blood’s wine subcellar through submarine breakout and fatal ambush",
+      "aliases": ["Crane"],
+      "note": "Hunts the hidden tunnel beneath Blood’s estate, gets captured underground, aids Silk’s escape, and dies on the Viron road.",
+      "refs": [5, 11, 12],
+      "stops": ["Blood’s Villa", "Ayuntamiento Submarine", "Lake Limna", "The Rusty Lantern", "Limna"],
+      "visits": [
+        {
+          "id": "crane/ls2-bloods-cellar",
+          "place": "Blood’s Villa",
+          "label": "Picks vaulted wine subcellar lock",
+          "locator": "LS2 Ch. 6",
+          "note": "Slipping past Blood’s floater shed into the deep pantry, Crane pries open the wine subcellar hunting a tunnel entrance.",
+          "refs": [5]
+        },
+        {
+          "id": "crane/ls2-submarine-battle",
+          "place": "Ayuntamiento Submarine",
+          "label": "Blasts Lemur’s guards with azoth",
+          "locator": "LS2 Ch. 12",
+          "note": "Captured underground and held alongside Silk, Crane destroys Lemur’s chem proxy and shoots pursuing guards to reach the keel hatch.",
+          "refs": [11]
+        },
+        {
+          "id": "crane/ls2-lake-swim",
+          "place": "Lake Limna",
+          "label": "Swims up to brown-sailed skiff",
+          "locator": "LS2 Ch. 12–13",
+          "note": "Ejected through the pressurized moon-pool seventy cubits underwater, Crane breaks surface beside Silk and climbs onto a fishing skiff.",
+          "refs": [11, 12]
+        },
+        {
+          "id": "crane/ls2-rusty-lantern-dispatch",
+          "place": "The Rusty Lantern",
+          "label": "Sends final spy report from Limna",
+          "locator": "LS2 Ch. 13",
+          "note": "After buying dry clothes and razors in Limna, Crane slips down Dock Street from the inn to dispatch news to Trivigaunte.",
+          "refs": [12]
+        },
+        {
+          "id": "crane/ls2-limna-road-death",
+          "place": "Limna",
+          "label": "Shot dead on Viron highway",
+          "locator": "LS2 Ch. 13",
+          "note": "Riding out from Limna on rented donkeys at shadeup, Crane falls mortally struck in a rainy ditch during the trooper ambush.",
+          "refs": [12]
+        }
       ]
     },
     {
-      "name": "Patera Incus",
-      "stops": [
-        "Grand Manteion",
-        "Viron Tunnels"
-      ],
-      "note": "Sympathetic priest who descends beneath Viron and repairs the dormant chem soldier Hammerstone inside his subterranean vault.",
-      "refs": [
-        0,
-        2
-      ]
-    },
-    {
-      "name": "Patera Quetzal",
-      "stops": [
-        "Grand Manteion",
-        "Ayuntamiento",
-        "Viron Gate"
-      ],
-      "note": "The concealed inhumu Prolocutor intrigues among Viron’s oligarchs as Coadjutor Remora struggles to hold civic order.",
-      "refs": [
-        0,
-        2
-      ]
-    },
-    {
-      "name": "Dr. Crane",
-      "stops": [
-        "Blood’s Villa",
-        "Trivigaunte Embassy"
-      ],
-      "note": "Coordinates foreign espionage between Blood’s estate and the Trivigaunte Embassy while Lemur is destroyed in the intrigue.",
-      "refs": [
-        0,
-        2
+      "name": "Corporal Hammerstone",
+      "tint": "#3b6285",
+      "time": "Limna ash-chute arrest through Division Headquarters tour",
+      "aliases": ["Hammerstone"],
+      "note": "Steel-framed chem soldier who rescues Silk in the ash drifts and opens his eyes to Pas’s dormant underground legions.",
+      "refs": [7, 8],
+      "stops": ["Mainframe Tunnels", "Division Headquarters & Bio Stasis Hall"],
+      "visits": [
+        {
+          "id": "hammerstone/ls2-ash-rescue",
+          "place": "Mainframe Tunnels",
+          "label": "Rescues Silk in Limna ash drift",
+          "locator": "LS2 Ch. 8",
+          "note": "Emerging with his patrol beneath the Limna manteion ash chute, Hammerstone saves Silk from scavengers and supports him uphill.",
+          "refs": [7]
+        },
+        {
+          "id": "hammerstone/ls2-division-tour",
+          "place": "Division Headquarters & Bio Stasis Hall",
+          "label": "Shows Silk dormant chem racks",
+          "locator": "LS2 Ch. 9",
+          "note": "Guiding Silk down aisles of twenty-tier steel storage racks, Hammerstone charges into the Bio Stasis Hall after an unseen intruder.",
+          "refs": [8]
+        }
       ]
     }
   ]

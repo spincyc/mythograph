@@ -1,0 +1,3080 @@
+{
+  "version": 1,
+  "custody_chains": [
+    {
+      "id": "cust-terminus-est",
+      "item_name": "Terminus Est",
+      "category": "weapon",
+      "origin_locator": "NS1 Ch. 14, pp. 105–106",
+      "transitions": [
+        {
+          "from_holder": "Master Palaemon",
+          "to_holder": "Severian",
+          "event": "bestowed",
+          "locator": "NS1 Ch. 14, pp. 105–106",
+          "note": "Presented in a narrow black case with sable manskin sheath, liquid-mercury spine, and double-edged squared blade.",
+          "refs": [
+            "ns1-ch14"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Tall Pelerine Mother -> Severian",
+          "event": "recovered",
+          "locator": "NS1 Ch. 18, pp. 138–139",
+          "note": "Flung from the wrecked fiacre into the shattered Pelerine altar and returned sheathed to Severian.",
+          "refs": [
+            "ns1-ch18"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Mirror-armored praetorians -> Severian",
+          "event": "confiscated_and_recovered",
+          "locator": "NS2 Ch. 14, p. 358; Ch. 20, p. 406",
+          "note": "Seized upon Severian’s arrest at House Absolute and reclaimed from a broken twin closet in the palace.",
+          "refs": [
+            "ns2-ch14",
+            "ns2-ch20"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Hetman -> Lake islanders -> Severian",
+          "event": "seized_and_restored",
+          "locator": "NS3 Ch. 29–31, pp. 188–202",
+          "note": "Taken after the Lake Diuturna ambush and restored to Severian once islanders capture the hetman.",
+          "refs": [
+            "ns3-ch29",
+            "ns3-ch31"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Lake Diuturna & Torturers’ Guild",
+          "event": "shattered",
+          "locator": "NS3 Ch. 37–38, pp. 233–237; NS4 Ch. 34, p. 459",
+          "note": "Shatters parrying Baldanders’s glowing mace; Severian sinks the broken blade, burns the sheath, and returns the hilt.",
+          "refs": [
+            "ns3-ch37",
+            "ns3-ch38",
+            "ns4-ch34"
+          ]
+        }
+      ],
+      "final_state": "Broken blade sunk in Lake Diuturna; silver-and-onyx hilt preserved as a Guild relic.",
+      "refs": [
+        "ns1-ch14",
+        "ns1-ch18",
+        "ns2-ch14",
+        "ns2-ch20",
+        "ns3-ch31",
+        "ns3-ch37",
+        "ns3-ch38",
+        "ns4-ch34"
+      ]
+    },
+    {
+      "id": "cust-claw-conciliator",
+      "item_name": "Claw of the Conciliator",
+      "category": "relic",
+      "origin_locator": "NS1 Ch. 18, p. 140",
+      "transitions": [
+        {
+          "from_holder": "Cathedral of the Pelerines",
+          "to_holder": "Severian’s sabretache",
+          "event": "vanished_and_planted",
+          "locator": "NS1 Ch. 18, p. 140; Ch. 31, p. 228",
+          "note": "Disappears when the fiacre wrecks the Pelerine altar, slipped covertly by Agia into Severian’s uninspected bag.",
+          "refs": [
+            "ns1-ch18",
+            "ns1-ch31"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Baldanders -> Lake Diuturna rocks -> Severian",
+          "event": "cast_and_shattered",
+          "locator": "NS3 Ch. 35, p. 225; Ch. 38, p. 239",
+          "note": "Flung over the castle battlement; its blue sapphire reliquary shatters on rock, freeing the star-bright black thorn.",
+          "refs": [
+            "ns3-ch35",
+            "ns3-ch38"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Pelerine lazaret -> Severian",
+          "event": "surrendered_and_returned",
+          "locator": "NS4 Ch. 8, pp. 288–291",
+          "note": "Handed to the senior Pelerine, who returns it dark as a counterfeit before it sparks alive again.",
+          "refs": [
+            "ns4-ch08"
+          ]
+        },
+        {
+          "from_holder": "Wild coastal rose dune",
+          "to_holder": "Dorcas’s leather pouch -> Severian",
+          "event": "replaced_with_rose_thorn",
+          "locator": "NS4 Ch. 31, p. 441; NS5 Ch. 6, Ch. 20",
+          "note": "A wild dune thorn drinks Severian’s blood, blazes across Tzadkiel’s ship, and proves his blood powers it.",
+          "refs": [
+            "ns4-ch31",
+            "ns5-ch06",
+            "ns5-ch20"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Chiliarch & defecting Praetorians",
+          "event": "gifted_in_antiquity",
+          "locator": "NS5 Ch. 39",
+          "note": "Severian gives the blood-soaked thorn in Dorcas’s manskin pouch to Typhon’s guards, seeding the ancient relic.",
+          "refs": [
+            "ns5-ch39"
+          ]
+        }
+      ],
+      "final_state": "Blood-soaked coastal thorn gifted on Mount Typhon closes the ancient relic’s own origin loop.",
+      "refs": [
+        "ns1-ch18",
+        "ns1-ch31",
+        "ns3-ch35",
+        "ns3-ch38",
+        "ns4-ch08",
+        "ns4-ch31",
+        "ns5-ch06",
+        "ns5-ch20",
+        "ns5-ch39"
+      ]
+    },
+    {
+      "id": "cust-brown-book",
+      "item_name": "The Brown Book",
+      "category": "document",
+      "origin_locator": "NS1 Ch. 6–7, pp. 52–56",
+      "transitions": [
+        {
+          "from_holder": "Master Ultan’s library",
+          "to_holder": "Chatelaine Thecla",
+          "event": "borrowed",
+          "locator": "NS1 Ch. 6–7, pp. 52–56",
+          "note": "Fetched from the dark Citadel stacks among four volumes sent to Thecla’s cell in Matachin Tower.",
+          "refs": [
+            "ns1-ch06",
+            "ns1-ch07"
+          ]
+        },
+        {
+          "from_holder": "Chatelaine Thecla",
+          "to_holder": "Severian",
+          "event": "taken_on_exile",
+          "locator": "NS1 Ch. 13, p. 103",
+          "note": "Pocketed from Thecla’s scrubbed cell into Severian’s sabretache just before his banishment upriver to Thrax.",
+          "refs": [
+            "ns1-ch13"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Severian (roadside readings & lazaret draft)",
+          "event": "carried_and_annotated",
+          "locator": "NS2 Ch. 16, p. 375; NS3 Ch. 6, p. 41; NS4 Ch. 18, p. 352",
+          "note": "Read to Jonas, misrepresented to Cyriaca, shared with Little Severian, and filled on rear pages with lazaret tales.",
+          "refs": [
+            "ns2-ch16",
+            "ns3-ch06",
+            "ns3-ch18",
+            "ns4-ch18"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "House Absolute -> Flooded Citadel",
+          "event": "memorized_and_lost",
+          "locator": "NS4 Ch. 34, p. 461; NS5 Ch. 38, Ch. 47",
+          "note": "Sole Matachin possession carried openly to the throne; memorized wholly before presumed drowned with Ultan’s library.",
+          "refs": [
+            "ns4-ch34",
+            "ns5-ch38",
+            "ns5-ch47"
+          ]
+        }
+      ],
+      "final_state": "Retained to the Autarchy and memorized intact; physical book presumed lost in the Flood.",
+      "refs": [
+        "ns1-ch06",
+        "ns1-ch07",
+        "ns1-ch13",
+        "ns2-ch16",
+        "ns3-ch06",
+        "ns3-ch18",
+        "ns4-ch18",
+        "ns4-ch34",
+        "ns5-ch38",
+        "ns5-ch47"
+      ]
+    },
+    {
+      "id": "cust-lead-coffer",
+      "item_name": "Lead Coffer of the New Sun",
+      "category": "document",
+      "origin_locator": "NS4 Ch. 38, p. 491",
+      "transitions": [
+        {
+          "from_holder": "Severian",
+          "to_holder": "Master Ultan",
+          "event": "archived_original",
+          "locator": "NS4 Ch. 38, p. 491; NS5 Ch. 1",
+          "note": "Original House Absolute clerestory manuscript sent to Ultan’s stacks, lasting only until the Deluge swallows Urth.",
+          "refs": [
+            "ns4-ch38",
+            "ns5-ch01"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Welded lead coffer",
+          "event": "recopied_and_sealed",
+          "locator": "NS5 Ch. 1",
+          "note": "Recopied from memory in Severian’s starship cabin, locked in lead, and fused seamless with a dialed-down pistol.",
+          "refs": [
+            "ns5-ch01"
+          ]
+        },
+        {
+          "from_holder": "Severian",
+          "to_holder": "Space-time beyond Briah",
+          "event": "cast_adrift",
+          "locator": "NS5 Ch. 2",
+          "note": "Hurled from the starship rigging past the spinning fuligin vortex; its recoil thrusts Severian back to the bowsprit.",
+          "refs": [
+            "ns5-ch02"
+          ]
+        },
+        {
+          "from_holder": "Space-time drift",
+          "to_holder": "Translator G.W.",
+          "event": "recovered_and_translated",
+          "locator": "NS1 Ch. 35 App.; NS4 App.; NS5 App.",
+          "note": "Recovered across ages and translated from an unborn future tongue into English over seven years by G.W.",
+          "refs": [
+            "ns1-ch35",
+            "ns4-appendix",
+            "ns5-unit53"
+          ]
+        }
+      ],
+      "final_state": "Cast beyond Briah and translated by G.W., forming the outer frame of Severian’s chronicle.",
+      "refs": [
+        "ns4-ch38",
+        "ns5-ch01",
+        "ns5-ch02",
+        "ns1-ch35",
+        "ns4-appendix",
+        "ns5-unit53"
+      ]
+    },
+    {
+      "id": "cust-alzabo-pharmacon",
+      "item_name": "Alzabo Pharmacon",
+      "category": "pharmacon",
+      "origin_locator": "NS2 Ch. 10–11, pp. 333–342",
+      "transitions": [
+        {
+          "from_holder": "Vodalus’s banquet server",
+          "to_holder": "Severian & Vodalarii circle",
+          "event": "ingested_with_thecla",
+          "locator": "NS2 Ch. 10–11, pp. 333–342",
+          "note": "Cranial-gland extract served in a crystal goblet with Thecla’s sculpted flesh transfers her memories into Severian.",
+          "refs": [
+            "ns2-ch10",
+            "ns2-ch11"
+          ]
+        },
+        {
+          "from_holder": "Mountain alzabo beast",
+          "to_holder": "Casdoe’s cabin",
+          "event": "hunted_and_slain",
+          "locator": "NS3 Ch. 16–17, pp. 99–109",
+          "note": "Living predator speaks in devoured Becan’s and Severa’s voices outside the stone cabin before Severian kills it.",
+          "refs": [
+            "ns3-ch16",
+            "ns3-ch17"
+          ]
+        },
+        {
+          "from_holder": "Old Autarch’s neck-chain phial",
+          "to_holder": "Severian",
+          "event": "succession_transfer",
+          "locator": "NS4 Ch. 25, p. 408; Ch. 29, p. 429; Ch. 34, p. 464",
+          "note": "Stronger suspended living-cell fluid swallowed beside the ruined flier pours generations of past Autarchs into Severian.",
+          "refs": [
+            "ns4-ch25",
+            "ns4-ch29",
+            "ns4-ch31",
+            "ns4-ch34"
+          ]
+        }
+      ],
+      "final_state": "Empty succession phial hung on Severian’s neck while Thecla and past Autarchs persist inside his mind.",
+      "refs": [
+        "ns2-ch10",
+        "ns2-ch11",
+        "ns3-ch16",
+        "ns3-ch17",
+        "ns4-ch25",
+        "ns4-ch29",
+        "ns4-ch31",
+        "ns4-ch34"
+      ]
+    },
+    {
+      "id": "cust-inire-mirrors-sails",
+      "item_name": "Father Inire’s Mirrors & Silver Sails",
+      "category": "optics",
+      "origin_locator": "NS1 Ch. 20, pp. 152–156",
+      "transitions": [
+        {
+          "from_holder": "Father Inire",
+          "to_holder": "House Absolute & Botanic Gardens",
+          "event": "constructed",
+          "locator": "NS1 Ch. 20, pp. 152–156; NS2 Ch. 18, p. 395",
+          "note": "Octagonal labyrinth specula under coherent light demonstrate wave reinforcement, summon the Fish, and fold distant gardens.",
+          "refs": [
+            "ns1-ch20",
+            "ns2-ch18"
+          ]
+        },
+        {
+          "from_holder": "Starship voyages",
+          "to_holder": "Hethor -> Agia’s Vodalarii",
+          "event": "summoned_beasts",
+          "locator": "NS1 Ch. 35, p. 250; NS4 Ch. 4, p. 266; Ch. 30, Ch. 35",
+          "note": "Ex-sailor Hethor’s calling mirrors drag off-world monsters onto Urth and later prop up Agia’s managed insurgency.",
+          "refs": [
+            "ns1-ch35",
+            "ns4-ch04",
+            "ns4-ch30",
+            "ns4-ch35"
+          ]
+        },
+        {
+          "from_holder": "Hierodules",
+          "to_holder": "Tzadkiel’s starship",
+          "event": "interstellar_propulsion",
+          "locator": "NS4 App., p. 497; NS5 Ch. 1, Ch. 4",
+          "note": "Curved silver metal-foil sails form immense parallel mirrors propelled by starlight that conjure apports into the holds.",
+          "refs": [
+            "ns4-appendix",
+            "ns5-ch01",
+            "ns5-ch04"
+          ]
+        }
+      ],
+      "final_state": "Mirror-sail physics powers Tzadkiel’s starship across Briah while earthly mirrors anchor imperial statecraft.",
+      "refs": [
+        "ns1-ch20",
+        "ns1-ch35",
+        "ns2-ch18",
+        "ns4-ch04",
+        "ns4-ch30",
+        "ns4-ch35",
+        "ns4-appendix",
+        "ns5-ch01",
+        "ns5-ch04"
+      ]
+    },
+    {
+      "id": "cust-silk-azoth-cross",
+      "item_name": "Patera Silk’s Azoth & Voided Cross",
+      "category": "weapon",
+      "origin_locator": "LS1 Ch. 2, Ch. 4, Ch. 6",
+      "transitions": [
+        {
+          "from_holder": "Villa guest -> Hyacinth",
+          "to_holder": "Doctor Crane -> Patera Silk",
+          "event": "smuggled",
+          "locator": "LS1 Ch. 6–8, Ch. 11",
+          "note": "Crimson-gemmed cutting weapon tucked behind Silk’s waistband by Crane, locked in his cash box, and used at Orchid’s.",
+          "refs": [
+            "ls1-ch06",
+            "ls1-ch07",
+            "ls1-ch08",
+            "ls1-ch11"
+          ]
+        },
+        {
+          "from_holder": "Patera Silk",
+          "to_holder": "Maytera Mint -> SilkHorn",
+          "event": "tossed_in_uprising_and_returned",
+          "locator": "LS3 Ch. 3–4; SS3 Ch. 16–17, Ch. 20",
+          "note": "Tossed atop a rearing horse to arm General Mint, then returned decades later to bisect Juganu in New Viron.",
+          "refs": [
+            "ls3-ch03",
+            "ls3-ch04",
+            "ss3-ch16",
+            "ss3-ch17",
+            "ss3-ch20"
+          ]
+        },
+        {
+          "from_holder": "Sun Street manteion",
+          "to_holder": "Patera Silk & Coadjutor Remora",
+          "event": "used_as_tool",
+          "locator": "LS1 Ch. 2, Ch. 4, Ch. 9; LS4 Ch. 6, Ch. 14",
+          "note": "Pas’s detachable-arm voided cross tests Sacred Window circuits, etches bricks, signals through cell doors, and aids airship escapes.",
+          "refs": [
+            "ls1-ch02",
+            "ls1-ch04",
+            "ls1-ch09",
+            "ls4-ch06",
+            "ls4-ch14"
+          ]
+        }
+      ],
+      "final_state": "Azoth defends New Viron across three worlds; voided cross stands exposed as a founding-era electrical tool.",
+      "refs": [
+        "ls1-ch02",
+        "ls1-ch04",
+        "ls1-ch06",
+        "ls1-ch07",
+        "ls1-ch08",
+        "ls1-ch11",
+        "ls3-ch03",
+        "ls4-ch06",
+        "ls4-ch14",
+        "ss3-ch16",
+        "ss3-ch20"
+      ]
+    },
+    {
+      "id": "cust-sacred-windows",
+      "item_name": "Sacred Windows & Mainframe Links",
+      "category": "hardware",
+      "origin_locator": "LS1 Ch. 2",
+      "transitions": [
+        {
+          "from_holder": "Sun Street manteion",
+          "to_holder": "Orchid’s sellaria",
+          "event": "spliced_and_reactivated",
+          "locator": "LS1 Ch. 2, Ch. 11–12; LS2 Ch. 2",
+          "note": "Silk splices loose rear theater cables at Orchid’s, waking her dusty viewing glass for Kypris’s targeted theophany.",
+          "refs": [
+            "ls1-ch02",
+            "ls1-ch11",
+            "ls1-ch12",
+            "ls2-ch02"
+          ]
+        },
+        {
+          "from_holder": "Lake Limna cavern & cenoby",
+          "to_holder": "Sun Street crowd",
+          "event": "monitored_and_hauled_outdoors",
+          "locator": "LS3 Ch. 1–4",
+          "note": "Scylla’s hidden quay screen and Rose’s secret cenoby glass track the uprising while citizens drag Silk’s Window outside.",
+          "refs": [
+            "ls3-ch01",
+            "ls3-ch02",
+            "ls3-ch04"
+          ]
+        },
+        {
+          "from_holder": "Oratorium abolitus",
+          "to_holder": "Mainframe core",
+          "event": "resurrection_and_deletion",
+          "locator": "LS2 Ch. 11; LS4 Ch. 3, Ch. 9–10, Ch. 15",
+          "note": "Deleted Pas resurrects over Echidna’s agonized purging after Sergeant Sand’s sacrifice and offers to scan Silk at Mainframe.",
+          "refs": [
+            "ls2-ch11",
+            "ls4-ch03",
+            "ls4-ch09",
+            "ls4-ch10",
+            "ls4-ch15"
+          ]
+        },
+        {
+          "from_holder": "Departing Whorl",
+          "to_holder": "New Viron manteion",
+          "event": "rebuilt_without_link",
+          "locator": "SS3 Ch. 16, Ch. 20",
+          "note": "Severed polar fibers leave Mainframe rumored as Great Passilk; Remora builds a Blue Window awaiting future contact.",
+          "refs": [
+            "ss3-ch16",
+            "ss3-ch20"
+          ]
+        }
+      ],
+      "final_state": "Mainframe departs aboard the repaired Whorl while New Viron’s unfinished Window stays dark on Blue.",
+      "refs": [
+        "ls1-ch02",
+        "ls1-ch11",
+        "ls1-ch12",
+        "ls2-ch02",
+        "ls2-ch11",
+        "ls3-ch01",
+        "ls3-ch02",
+        "ls4-ch03",
+        "ls4-ch09",
+        "ls4-ch10",
+        "ls4-ch15",
+        "ss3-ch16",
+        "ss3-ch20"
+      ]
+    },
+    {
+      "id": "cust-exodus-airships-landers",
+      "item_name": "Exodus Airships & Landers",
+      "category": "vessel",
+      "origin_locator": "LS2 Ch. 10; LS4 Ch. 2",
+      "transitions": [
+        {
+          "from_holder": "General Saba",
+          "to_holder": "Vironese mutineers -> General Saba",
+          "event": "sabotaged_and_flown_to_mainframe",
+          "locator": "LS4 Ch. 14–16",
+          "note": "Silk clamps an oil hose and steers Saba east via Mucor to reach Mainframe before returning Saba’s command.",
+          "refs": [
+            "ls4-ch14",
+            "ls4-ch15",
+            "ls4-ch16"
+          ]
+        },
+        {
+          "from_holder": "Mainframe & Whorl hull bays",
+          "to_holder": "Blue & Green colonists",
+          "event": "repaired_with_cards_and_launched",
+          "locator": "LS2 Ch. 10; LS4 Ch. 16, My Defense",
+          "note": "Gold-circuit money cards power landers; Auk departs Mainframe while Quetzal’s lander quietly diverts from Green to Blue.",
+          "refs": [
+            "ls2-ch10",
+            "ls4-ch16",
+            "ls4-my-defense"
+          ]
+        },
+        {
+          "from_holder": "Pajarocu & Gaon",
+          "to_holder": "Green, West Pole & Return to Whorl",
+          "event": "stripped_and_flown",
+          "locator": "SS1 Ch. 4, Ch. 14; SS2 Ch. 8; SS3 Ch. 16, Ch. 18, Afterword",
+          "note": "Stripped hulls strand Blue towns; Pajarocu’s craft strands Horn on Green; Hari Mau’s battered lander fetches SilkHorn from the Whorl.",
+          "refs": [
+            "ss1-ch04",
+            "ss1-ch14",
+            "ss2-ch08",
+            "ss3-ch16",
+            "ss3-ch18",
+            "ss3-afterword"
+          ]
+        }
+      ],
+      "final_state": "Most Blue landers gutted for scrap; voyagers sail for Pajarocu’s last craft as the Whorl dims into space.",
+      "refs": [
+        "ls2-ch10",
+        "ls4-ch14",
+        "ls4-ch15",
+        "ls4-ch16",
+        "ls4-my-defense",
+        "ss1-ch04",
+        "ss1-ch14",
+        "ss2-ch08",
+        "ss3-ch16",
+        "ss3-ch18",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "cust-seawrack-ring-notebooks",
+      "item_name": "Seawrack’s Ring & Horn’s Notebooks",
+      "category": "document",
+      "origin_locator": "SS1 Ch. 1, Ch. 10",
+      "transitions": [
+        {
+          "from_holder": "Seawrack",
+          "to_holder": "Horn -> Green’s ruined lander",
+          "event": "gifted_and_invoked",
+          "locator": "SS1 Ch. 10–11; SS2 Ch. 1, Ch. 8",
+          "note": "White-gold Neighbor ring marks Horn as a friend and summons the female Neighbor at his dying Green lander.",
+          "refs": [
+            "ss1-ch10",
+            "ss1-ch11",
+            "ss2-ch01",
+            "ss2-ch08"
+          ]
+        },
+        {
+          "from_holder": "Horn’s father’s burned shop",
+          "to_holder": "SilkHorn (Gaon, Blanko & Dorp)",
+          "event": "drafted_in_three_volumes",
+          "locator": "SS1 Ch. 1, Ch. 8, Ch. 15–16; SS2 Ch. 22, Ch. 25; SS3 Ch. 1, Ch. 11–12",
+          "note": "Scuffed pen case, Oreb’s quills, rice paper, and looted bandit paper preserve three notebooks marked with three-whorl breaks.",
+          "refs": [
+            "ss1-ch01",
+            "ss1-ch08",
+            "ss1-ch15",
+            "ss1-ch16",
+            "ss2-ch22",
+            "ss2-ch25",
+            "ss3-ch01",
+            "ss3-ch12"
+          ]
+        },
+        {
+          "from_holder": "SilkHorn",
+          "to_holder": "Hoof, Hide, Daisy, Vadsig & Remora",
+          "event": "edited_and_appended",
+          "locator": "SS3 Ch. 13, Ch. 15, Ch. 17, Ch. 19–20, Afterword",
+          "note": "Autograph ends at Lizard Island; co-editors add Hoof’s dreams, oral Whorl visits, Remora’s garden meeting, and Daisy’s farewell.",
+          "refs": [
+            "ss3-ch13",
+            "ss3-ch15",
+            "ss3-ch17",
+            "ss3-ch19",
+            "ss3-ch20",
+            "ss3-afterword"
+          ]
+        }
+      ],
+      "final_state": "Edited trilogy endures on Lizard Island; Seawrack’s ring stays SilkHorn’s token, promised to Hoof upon death.",
+      "refs": [
+        "ss1-ch01",
+        "ss1-ch08",
+        "ss1-ch10",
+        "ss2-ch08",
+        "ss2-ch22",
+        "ss3-ch01",
+        "ss3-ch15",
+        "ss3-ch17",
+        "ss3-ch19",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "cust-oreb-chrasmologic",
+      "item_name": "Oreb & The Chrasmologic Writings",
+      "category": "companion",
+      "origin_locator": "LS1 Ch. 2",
+      "transitions": [
+        {
+          "from_holder": "Viron market animal seller",
+          "to_holder": "Patera Silk -> Auk & Chenille -> SilkHorn",
+          "event": "spared_and_reunited",
+          "locator": "LS1 Ch. 2, Ch. 8–9; LS3 Ch. 4; SS1 Ch. 14–15",
+          "note": "Spared from sacrifice, Oreb escapes the waste bin and tracks Silk across worlds, calling “Good Silk” to unmask SilkHorn.",
+          "refs": [
+            "ls1-ch02",
+            "ls1-ch08",
+            "ls1-ch09",
+            "ls3-ch04",
+            "ss1-ch14",
+            "ss1-ch15"
+          ]
+        },
+        {
+          "from_holder": "Sun Street manteion",
+          "to_holder": "Patera Remora -> Silk",
+          "event": "rescued_and_opened",
+          "locator": "LS3 Ch. 2; SS3 Ch. 16, Ch. 20",
+          "note": "Remora’s fire-scorched Sun Street scripture opens to the wild-hyacinth verse in New Viron’s garden, ending Silk’s self-blindness.",
+          "refs": [
+            "ls3-ch02",
+            "ss3-ch16",
+            "ss3-ch20"
+          ]
+        },
+        {
+          "from_holder": "New Viron",
+          "to_holder": "Red Sun Whorl dreams -> Seanettle",
+          "event": "carried_scylla_and_sailed",
+          "locator": "SS3 Ch. 17, Ch. 19, Afterword",
+          "note": "Bears Scylla-Cilinia’s imprint to Typhon’s daughter’s crypt on Urth, then boards the Seanettle crying “Bird say.”",
+          "refs": [
+            "ss3-ch17",
+            "ss3-ch19",
+            "ss3-afterword"
+          ]
+        }
+      ],
+      "final_state": "Oreb sails out aboard the Seanettle with Silk; the scorched Sun Street scripture stays in New Viron.",
+      "refs": [
+        "ls1-ch02",
+        "ls1-ch08",
+        "ls3-ch02",
+        "ss1-ch15",
+        "ss3-ch17",
+        "ss3-ch19",
+        "ss3-ch20",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "cust-rose-marble-frame",
+      "item_name": "Maytera Rose’s Salvaged Parts & Marble’s Frame",
+      "category": "hardware",
+      "origin_locator": "LS1 Ch. 2; LS2 Ch. 11",
+      "transitions": [
+        {
+          "from_holder": "Maytera Rose",
+          "to_holder": "Chem Maytera Marble",
+          "event": "salvaged_and_merged",
+          "locator": "LS2 Ch. 11; LS3 Ch. 4, Ch. 10; LS4 Ch. 11",
+          "note": "Centuries-old chem Marble installs deceased Rose’s mechanical hand, ears, and memory-cards, awakening Rose’s voice inside her.",
+          "refs": [
+            "ls2-ch11",
+            "ls3-ch04",
+            "ls3-ch10",
+            "ls4-ch11"
+          ]
+        },
+        {
+          "from_holder": "Blood’s villa",
+          "to_holder": "Viron snow -> Mucor’s Rock",
+          "event": "maimed_and_exiled",
+          "locator": "LS3 Ch. 10; LS4 Ch. 16; SS1 Ch. 3–4",
+          "note": "Blood’s azoth severs Rose’s hand; Marble confesses her birth name Magnesia in the snow and lives blind on Blue.",
+          "refs": [
+            "ls3-ch10",
+            "ls4-ch16",
+            "ss1-ch03",
+            "ss1-ch04"
+          ]
+        },
+        {
+          "from_holder": "Chem Olivine",
+          "to_holder": "SilkHorn -> Maytera Marble",
+          "event": "eye_restored",
+          "locator": "SS3 Ch. 10, Ch. 15, Afterword",
+          "note": "Olivine’s modular mechanical eye restores Marble’s sight on Mucor’s Rock before an iron-faced sibyl boards the Seanettle.",
+          "refs": [
+            "ss3-ch10",
+            "ss3-ch15",
+            "ss3-afterword"
+          ]
+        }
+      ],
+      "final_state": "Sight restored via Olivine’s eye; an iron-faced old sibyl sails with Silk toward Pajarocu and Viron.",
+      "refs": [
+        "ls2-ch11",
+        "ls3-ch04",
+        "ls3-ch10",
+        "ls4-ch11",
+        "ls4-ch16",
+        "ss1-ch03",
+        "ss3-ch10",
+        "ss3-ch15",
+        "ss3-afterword"
+      ]
+    }
+  ],
+  "epistemic_threads": [
+    {
+      "id": "ep-severian-early-slips",
+      "title": "Severian’s Opening Recall Boasts vs. Early Slips",
+      "kind": "memory_slip",
+      "tier": "canonical",
+      "planted_locator": "NS1 Ch. 1, pp. 5–6",
+      "payoff_locator": "NS1 Ch. 1, Ch. 3, Ch. 9",
+      "surface_claim": "Severian asserts he forgets nothing and preserves every impression unchanged.",
+      "textual_evidence": "On the same page he swaps Drotte for Roche on the pikes, soon forgets Vodalus’s coin, invents a shovel unheard in the dark, and blanks out choosing false Thecla at House Azure.",
+      "refs": [
+        "ns1-ch01",
+        "ns1-ch03",
+        "ns1-ch09"
+      ]
+    },
+    {
+      "id": "ep-severian-late-slips",
+      "title": "Unrecognized Jolenta, Road Talk & Forgotten Demons",
+      "kind": "memory_slip",
+      "tier": "canonical",
+      "planted_locator": "NS1 Ch. 32–35",
+      "payoff_locator": "NS2 Ch. 31; NS4 Ch. 3–4; NS5 Ch. 48",
+      "surface_claim": "Severian boasts his permanent recall reproduces faces and long speeches intact.",
+      "textual_evidence": "He fails to recognize altered Nessus waitress Jolenta until she dies, records a sixteen-paragraph moonlight lecture Miles insists stayed unspoken, and admits forgetting demons delivered the Flood prophecy.",
+      "refs": [
+        "ns1-ch32",
+        "ns1-ch34",
+        "ns1-ch35",
+        "ns2-ch31",
+        "ns4-ch03",
+        "ns4-ch04",
+        "ns5-ch48"
+      ]
+    },
+    {
+      "id": "ep-severian-hidden-kinship",
+      "title": "Dorcas & Ouen: Severian’s Unspoken Lineage",
+      "kind": "hidden_kinship",
+      "tier": "canonical",
+      "planted_locator": "NS1 Ch. 22–23, Ch. 26",
+      "payoff_locator": "NS3 Ch. 10–11; NS4 Ch. 37",
+      "surface_claim": "Severian never names his parents aloud and departs without entering Dorcas’s room.",
+      "textual_evidence": "Waiter Ouen shares Severian’s facial profile and keen memory, wears Cas’s cloisonné locket depicting Dorcas, and lost his lover Catherine to the law—establishing Dorcas as grandmother and Ouen as father.",
+      "refs": [
+        "ns1-ch22",
+        "ns1-ch23",
+        "ns1-ch26",
+        "ns3-ch10",
+        "ns3-ch11",
+        "ns4-ch37"
+      ]
+    },
+    {
+      "id": "ep-three-body-severian",
+      "title": "Three-Body Severian: Mortal, Apu-Punchau & Sleeper",
+      "kind": "ontology",
+      "tier": "canonical",
+      "planted_locator": "NS5 Ch. 1–2, Ch. 48–49",
+      "payoff_locator": "NS5 Ch. 50–51",
+      "surface_claim": "Severian narrates as one unbroken physical body from Matachin Tower to Ushas.",
+      "textual_evidence": "Famulimus and Barbatus reveal mother-born Severian died in the ship shaft, Tzadkiel’s eidolon was strangled as Apu-Punchau, and the Ushas narrator is a third Hierodule eidolon carrying one verse-like anima.",
+      "refs": [
+        "ns5-ch02",
+        "ns5-ch48",
+        "ns5-ch49",
+        "ns5-ch50",
+        "ns5-ch51"
+      ]
+    },
+    {
+      "id": "ep-first-severian-loop",
+      "title": "First Severian & the Stone Town Loop",
+      "kind": "ontology",
+      "tier": "inferred",
+      "planted_locator": "NS1 Ch. 2; NS2 Ch. 31",
+      "payoff_locator": "NS4 Ch. 38; NS5 Ch. 39, Ch. 50",
+      "surface_claim": "Severian guesses a Claw-less First Severian won the throne and opened time’s corridors.",
+      "textual_evidence": "He revives Triskele two years before carrying the Claw, admits First Severian could not have drowned, gifts his future blood-thorn to Typhon’s Chiliarch, and recognizes the carved mausoleum as his own tomb.",
+      "refs": [
+        "ns1-ch02",
+        "ns2-ch31",
+        "ns4-ch38",
+        "ns5-ch39",
+        "ns5-ch50"
+      ]
+    },
+    {
+      "id": "ep-gw-translator-veil",
+      "title": "G.W.’s Editorial Veil & Spring-vs.-Summer Star Slip",
+      "kind": "frame_leak",
+      "tier": "disputed",
+      "planted_locator": "NS1 Ch. 35 Appendix",
+      "payoff_locator": "NS3 App.; NS4 App.; NS5 App.",
+      "surface_claim": "Translator G.W. renders future speech neutrally and critiques Severian’s delayed dawn scientifically.",
+      "textual_evidence": "G.W. chooses medieval weapon labels like “athame” for energy arms, nudges readers toward Tzadkiel’s starship as the eclipsing mass, yet misreads Chapter 49’s summer stars as “spring stars.”",
+      "refs": [
+        "ns1-ch35",
+        "ns3-appendix",
+        "ns4-appendix",
+        "ns5-ch49",
+        "ns5-unit53"
+      ]
+    },
+    {
+      "id": "ep-thecla-autarch-bleed",
+      "title": "Thecla & Old Autarch Voice Intrusions",
+      "kind": "composite_mind",
+      "tier": "canonical",
+      "planted_locator": "NS2 Ch. 11, Ch. 13",
+      "payoff_locator": "NS3 Ch. 2; NS4 Ch. 2, Ch. 25, Ch. 30; NS5 Ch. 3",
+      "surface_claim": "Severian presents himself as one sovereign who merely recalls absorbed dead lives.",
+      "textual_evidence": "Thecla interrupts parenthetically, cries “I died,” and claims childhood with Thea, while Severian casually cites the Old Autarch’s boyhood in House Absolute’s kitchens as his own.",
+      "refs": [
+        "ns2-ch11",
+        "ns2-ch13",
+        "ns3-ch02",
+        "ns4-ch02",
+        "ns4-ch25",
+        "ns4-ch30",
+        "ns5-ch03"
+      ]
+    },
+    {
+      "id": "ep-jonas-miles-seam",
+      "title": "Jonas Awakening Inside Resurrected Soldier Miles",
+      "kind": "composite_mind",
+      "tier": "inferred",
+      "planted_locator": "NS2 Ch. 18",
+      "payoff_locator": "NS4 Ch. 1–4, Ch. 6",
+      "surface_claim": "Severian revives a fever-stricken dead infantryman beside the highway with the bare Claw.",
+      "textual_evidence": "Miles recalls flying through dark mirrors, a red-gold woman, and animal sayings coined to ease fear of a steel-and-glass face, going hollow upon hearing Jolenta died.",
+      "refs": [
+        "ns2-ch18",
+        "ns4-ch01",
+        "ns4-ch02",
+        "ns4-ch03",
+        "ns4-ch04",
+        "ns4-ch06"
+      ]
+    },
+    {
+      "id": "ep-typhon-to-pas",
+      "title": "Typhon on Urth Scanned Into Two-Headed Pas",
+      "kind": "hidden_identity",
+      "tier": "canonical",
+      "planted_locator": "NS3 Ch. 25–26; LS1 Ch. 1",
+      "payoff_locator": "LS2 Ch. 11; LS4 Ch. 3, Ch. 10; SS3 Glossary",
+      "surface_claim": "Viron reveres Pas as the eternal solar creator who fathered the Nine Great Gods.",
+      "textual_evidence": "Scylla reveals Pas was Typhon the First deleted thirty years prior; Sacred Windows flash his dominant and gasping grafted faces, and Return to the Whorl confirms Cilinia was Typhon’s scanned daughter.",
+      "refs": [
+        "ns3-ch25",
+        "ns3-ch26",
+        "ls2-ch11",
+        "ls4-gods-persons-and-animals-mentioned-in-the-text",
+        "ls4-ch03",
+        "ls4-ch10",
+        "ss3-proper-names-in-the-text"
+      ]
+    },
+    {
+      "id": "ep-rose-inside-marble",
+      "title": "Maytera Rose Resurfacing Inside Chem Maytera Marble",
+      "kind": "composite_mind",
+      "tier": "canonical",
+      "planted_locator": "LS1 Ch. 1",
+      "payoff_locator": "LS2 Ch. 11; LS3 Ch. 4, Ch. 10; LS4 Ch. 11, My Defense; SS1 Ch. 3–4",
+      "surface_claim": "Opening narration casually glosses mechanical sibyl Marble as “also Maytera Rose.”",
+      "textual_evidence": "After salvaging dead Rose’s mechanical hand, ears, and memory-cards, Marble slips into Rose’s voice—calling Blood her boy, recalling events “after I died,” and scolding Marble over Rose’s eyes.",
+      "refs": [
+        "ls1-ch01",
+        "ls2-ch11",
+        "ls3-ch04",
+        "ls3-ch10",
+        "ls4-ch11",
+        "ls4-my-defense",
+        "ss1-ch03",
+        "ss1-ch04"
+      ]
+    },
+    {
+      "id": "ep-ayuntamiento-chem-proxies",
+      "title": "Bedridden Councillors Teleoperating Autonomous Chems",
+      "kind": "hidden_identity",
+      "tier": "canonical",
+      "planted_locator": "LS2 Ch. 12",
+      "payoff_locator": "LS3 Ch. 10; LS4 Ch. 1, Ch. 14",
+      "surface_claim": "Ayuntamiento councillors Lemur, Loris, and Potto govern Viron in person from the Juzgado.",
+      "textual_evidence": "Potto admits lying fed by tubes while piloting chem bodies, Loris crushes marble bare-handed, and biological Lemur died years before his autonomous chem double knew its host was gone.",
+      "refs": [
+        "ls2-ch12",
+        "ls3-ch10",
+        "ls4-ch01",
+        "ls4-ch14"
+      ]
+    },
+    {
+      "id": "ep-quetzal-unmasked-inhumu",
+      "title": "Prolocutor Quetzal’s Concealed Inhumu Nature",
+      "kind": "hidden_identity",
+      "tier": "canonical",
+      "planted_locator": "LS3 Ch. 1, Ch. 6, Ch. 8–9",
+      "payoff_locator": "LS4 Glossary, Ch. 13, My Defense; SS1 Ch. 10",
+      "surface_claim": "Viron’s Chapter reveres frail, powdered Prolocutor Quetzal as an aging human prelate.",
+      "textual_evidence": "He molds his face daily, drains Cornet Mattak bloodless, vanishes silently in corridors, and dies aboard the exodus lander picking Green—prompting the sickbay monitor to divert colonists to Blue.",
+      "refs": [
+        "ls3-ch01",
+        "ls3-ch06",
+        "ls3-ch08",
+        "ls3-ch09",
+        "ls4-gods-persons-and-animals-mentioned-in-the-text",
+        "ls4-ch13",
+        "ls4-my-defense",
+        "ss1-ch10"
+      ]
+    },
+    {
+      "id": "ep-horn-gospel-bias",
+      "title": "Horn’s Book of Silk & My Defense",
+      "kind": "narrator_bias",
+      "tier": "canonical",
+      "planted_locator": "LS1 Ch. 1; LS4 Ch. 15–16",
+      "payoff_locator": "LS4 My Defense, Afterward; SS1 Ch. 1",
+      "surface_claim": "The Long Sun reads like an omniscient third-person history of Caldé Silk’s revolution.",
+      "textual_evidence": "In My Defense, Horn concedes he and Nettle stitched oral reports without meeting Blood or Crane, confesses rancor toward Auk and Hyacinth, and accidentally writes “Maytera Mint” for tearless Marble.",
+      "refs": [
+        "ls1-ch01",
+        "ls4-ch14",
+        "ls4-ch15",
+        "ls4-ch16",
+        "ls4-my-defense",
+        "ls4-afterward"
+      ]
+    },
+    {
+      "id": "ep-silkhorn-convergence",
+      "title": "SilkHorn Convergence After Horn’s Death on Green",
+      "kind": "ontology",
+      "tier": "canonical",
+      "planted_locator": "SS1 Ch. 1, Ch. 3, Ch. 8–10",
+      "payoff_locator": "SS2 Ch. 8–9, Ch. 19; SS3 Ch. 1, Ch. 4, Ch. 15, Ch. 18, Ch. 20",
+      "surface_claim": "The Gaon and Blanko diarist insists “My name is Horn” and denies being Patera Silk.",
+      "textual_evidence": "Shorter, nearly bald Horn dies in Green’s ruined lander after a Neighbor sends his spirit into Silk’s tall, full-haired, wrist-slashed body beside Hyacinth’s coffin; Oreb cries “Good Silk,” and Remora’s verse ends Silk’s amnesia.",
+      "refs": [
+        "ss1-ch01",
+        "ss1-ch03",
+        "ss1-ch09",
+        "ss1-ch10",
+        "ss2-ch08",
+        "ss2-ch09",
+        "ss2-ch19",
+        "ss3-ch01",
+        "ss3-ch04",
+        "ss3-ch15",
+        "ss3-ch18",
+        "ss3-ch20"
+      ]
+    },
+    {
+      "id": "ep-inhumi-blood-imprint",
+      "title": "Inhumi Blood-Imprint Ethics: Krait, Fava & Jahlee",
+      "kind": "blood_imprint",
+      "tier": "canonical",
+      "planted_locator": "SS1 Ch. 9–11, Ch. 16",
+      "payoff_locator": "SS2 Ch. 5, Ch. 9, Ch. 15, Ch. 20, Ch. 23; SS3 Ch. 15, To My Hosts",
+      "surface_claim": "Blue townsfolk treat inhumi as mindless blood-beasts or unkillable demons.",
+      "textual_evidence": "Dying Jahlee unveils Krait’s dreaded secret: spawn gain human minds solely by drinking human blood—so Krait mirrors Sinew, Fava inherits Salica’s memories, and inhumi reflect whatever mercy or cruelty humans show.",
+      "refs": [
+        "ss1-ch09",
+        "ss1-ch10",
+        "ss1-ch16",
+        "ss2-ch05",
+        "ss2-ch09",
+        "ss2-ch15",
+        "ss2-ch20",
+        "ss2-ch23",
+        "ss3-ch15",
+        "ss3-to-my-hosts"
+      ]
+    },
+    {
+      "id": "ep-short-sun-scribe-handoff",
+      "title": "Hoof, Hide, Daisy & Remora’s Scribe Handoffs",
+      "kind": "scribe_handoff",
+      "tier": "canonical",
+      "planted_locator": "SS3 Ch. 15, Ch. 17, Ch. 19",
+      "payoff_locator": "SS3 Ch. 20, To My Hosts, Afterword",
+      "surface_claim": "The Short Sun trilogy reads as one unbroken notebook finished by its protagonist.",
+      "textual_evidence": "SilkHorn’s own hand stops at Lizard Island; Hoof adds dream-travel, four editors invent all titles and reconstruct unwritten Whorl visits orally (slipping into “We three”), Remora seals the shriving, and Daisy logs the farewell.",
+      "refs": [
+        "ss3-ch15",
+        "ss3-ch17",
+        "ss3-ch19",
+        "ss3-ch20",
+        "ss3-to-my-hosts",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "ep-starship-archaic-veil",
+      "title": "Archaic Liturgical Veil Over Deep-Future Hardware",
+      "kind": "archaic_veil",
+      "tier": "canonical",
+      "planted_locator": "NS1 Ch. 3, Ch. 5; LS1 Ch. 2, Ch. 4",
+      "payoff_locator": "LS2 Ch. 9–10; LS4 Ch. 3; SS2 Ch. 25; SS3 Ch. 19",
+      "surface_claim": "Narrators describe Citadel keeps, gold cards, Pas’s seal, and voided crosses as sacred medieval relics.",
+      "textual_evidence": "Matachin Tower holds starship couches, an Apollo Moon portrait hangs unrecognized in the Citadel, money cards slot into lander avionics racks, Pas’s seal is industrial cargo dust, and the Whorl is a hollow asteroid.",
+      "refs": [
+        "ns1-ch03",
+        "ns1-ch05",
+        "ls1-ch02",
+        "ls1-ch04",
+        "ls2-ch09",
+        "ls2-ch10",
+        "ls4-ch03",
+        "ss2-ch25",
+        "ss3-ch19"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "narrator-veil",
+      "label": "Narrator masks",
+      "default": true,
+      "note": "Highlights where Severian, Horn, and SilkHorn soften guilt, miss plain clues, or edit events to shield their self-image.",
+      "locator": "NS1 Ch. 1–NS5 App.; LS4 My Defense; SS1–SS3",
+      "refs": [
+        "ns1-ch01",
+        "ns4-ch38",
+        "ls4-my-defense",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "silkhorn-convergence",
+      "label": "SilkHorn transfer",
+      "default": false,
+      "note": "Tests the Neighbor bargain sending dying Horn’s spirit into Silk’s slashed body beside Hyacinth’s coffin against dissociative grief and imitation.",
+      "locator": "SS1 Ch. 8–10; SS2 Ch. 8, Ch. 19; SS3 Ch. 1, Ch. 4, Ch. 20",
+      "refs": [
+        "ss1-ch09",
+        "ss2-ch08",
+        "ss2-ch19",
+        "ss3-ch01",
+        "ss3-ch04",
+        "ss3-ch20"
+      ]
+    },
+    {
+      "id": "first-severian-loop",
+      "label": "Stone Town loop",
+      "default": false,
+      "note": "Traces the Claw-less first timeline that won the throne and opened time against the edited New Sun cycle and bootstrap thorn.",
+      "locator": "NS1 Ch. 2; NS2 Ch. 31; NS4 Ch. 38; NS5 Ch. 39, Ch. 50",
+      "refs": [
+        "ns1-ch02",
+        "ns2-ch31",
+        "ns4-ch38",
+        "ns5-ch39",
+        "ns5-ch50"
+      ]
+    }
+  ],
+  "systems_and_motifs": [
+    {
+      "id": "motif-nested-codices",
+      "name": "Three Nested Codices & Scribe Scrolls",
+      "category": "editorial_frame",
+      "textual_mechanics": "Each arc arrives through nested material papers, copyists, and framing editors who alter titles, suppress confessions, and introduce subtle slips.",
+      "material_and_emblem_description": "A vermilion-inked House Absolute manuscript beside G.W.’s notes, sewn runnerwood-bound Lizard Island signatures, and three-whorl-marked notebooks paired with Oreb’s black wingfeather quill and Horn’s scuffed black leather-over-pressboard student pen case.",
+      "locator": "NS1 Ch. 35 App.; LS4 My Defense; SS1 Ch. 1–2; SS3 Afterword",
+      "refs": [
+        "ns1-ch35",
+        "ls4-my-defense",
+        "ss1-ch01",
+        "ss1-ch02",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "motif-lead-coffer",
+      "name": "Welded Lead Coffer of the New Sun",
+      "category": "relic_emblem",
+      "textual_mechanics": "Severian’s cabin copy escapes Urth’s Flood only by being fused airtight in lead and thrown past the fuligin vortex between universes.",
+      "material_and_emblem_description": "A narrow close-lidded rectangular lead chest whose seam is melted solid into one block, bundled inside a knotted wool cloak beside immense starship rigging cables and a spinning dark whirlpool ringed by bright colored stars.",
+      "locator": "NS4 Ch. 38; NS5 Ch. 1–2",
+      "refs": [
+        "ns4-ch38",
+        "ns5-ch01",
+        "ns5-ch02"
+      ]
+    },
+    {
+      "id": "motif-sacred-window",
+      "name": "Sacred Window & Voided Cross",
+      "category": "hardware_emblem",
+      "textual_mechanics": "Decaying starship telecommunications terminals double as altars broadcasting targeted theophanies, maintained by augurs using Pas’s cross as an electrical wrench.",
+      "material_and_emblem_description": "A tall shimmering gray sanctuary screen framed behind a cedar-smoking stone altar erupting in swirling pastel hues, paired with an open-centered steel four-gammadion cross suspended from ten-decade prayer beads with detachable tool arms.",
+      "locator": "LS1 Ch. 2, Ch. 4; LS2 Ch. 2; LS4 Ch. 3, Ch. 6",
+      "refs": [
+        "ls1-ch02",
+        "ls1-ch04",
+        "ls2-ch02",
+        "ls4-ch03",
+        "ls4-ch06"
+      ]
+    },
+    {
+      "id": "motif-chough-thorn",
+      "name": "Chough & Thorn Emblem",
+      "category": "composite_emblem",
+      "textual_mechanics": "Two compact living tokens break every false mask: Oreb’s persistent two-word speech unmasks Silk, while the bare hooked thorn proves miracles flow from Severian.",
+      "material_and_emblem_description": "A glossy black marsh corvid with vivid crimson beak, red throat tuft, and bright scarlet legs perched beside a cruelly hooked, needle-pointed black rose thorn freed from shattered sapphire shards and tucked in Dorcas’s sewn leather pouch.",
+      "locator": "NS3 Ch. 38; NS4 Ch. 31; LS1 Ch. 2; SS1 Ch. 15",
+      "refs": [
+        "ns3-ch38",
+        "ns4-ch31",
+        "ls1-ch02",
+        "ss1-ch15"
+      ]
+    },
+    {
+      "id": "motif-twin-orbs",
+      "name": "Twin Orbs of Blue & Green",
+      "category": "cosmology_emblem",
+      "textual_mechanics": "Spherical water-and-jungle worlds shatter Whorl-born flat-cylinder habits, hosting periodic inhumi crossings at conjunction while upright landers shuttle colonists.",
+      "material_and_emblem_description": "Two contrasting planetary spheres—ocean-rimmed Blue with coastal cliffs and island coves facing vine-choked Green beneath dense tree canopies—linked to a distant dimming spool-shaped generation starship and tall vertical metallic landers.",
+      "locator": "LS4 Ch. 16; SS1 Ch. 1–2; SS2 Ch. 1, Ch. 25; SS3 Afterword",
+      "refs": [
+        "ls4-ch16",
+        "ss1-ch01",
+        "ss1-ch02",
+        "ss2-ch01",
+        "ss2-ch25",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "motif-astral-mirror-prism",
+      "name": "Astral Mirror Prism & Silver Sails",
+      "category": "optics_emblem",
+      "textual_mechanics": "Coherent light bouncing between angled mirrors bends distance, summons distant beings, and scales up into interstellar light-pressure propulsion.",
+      "material_and_emblem_description": "Father Inire’s octagonal chamber of eight labyrinth-painted floor-to-ceiling mirrors beneath a blinding blue-white lamp alongside a seven-sided interstellar hull rigged with towering tiers of curved silver-and-fuligin foil sails.",
+      "locator": "NS1 Ch. 20; NS4 App.; NS5 Ch. 1, Ch. 3–4",
+      "refs": [
+        "ns1-ch20",
+        "ns4-appendix",
+        "ns5-ch01",
+        "ns5-ch03",
+        "ns5-ch04"
+      ]
+    },
+    {
+      "id": "motif-terminus-est-hilt",
+      "name": "Square-Tipped Blade & Onyx Hilt",
+      "category": "relic_emblem",
+      "textual_mechanics": "An executioner’s two-edged sword balanced by flowing internal mercury marks Severian’s Guild past until its shattering clears his path to the throne.",
+      "material_and_emblem_description": "An ell-long straight blade with a blunt square tip and hollow hydrargyrum channel, double-headed silver crossguard, two-span silver-banded onyx grip, and glowing opal pommel—broken to a leaking stub beside its intact hilt.",
+      "locator": "NS1 Ch. 14; NS3 Ch. 37–38; NS4 Ch. 34",
+      "refs": [
+        "ns1-ch14",
+        "ns3-ch37",
+        "ns3-ch38",
+        "ns4-ch34"
+      ]
+    },
+    {
+      "id": "motif-alzabo-phial",
+      "name": "Alzabo Goblet & Neck-Chain Phial",
+      "category": "consciousness_emblem",
+      "textual_mechanics": "Holographic biological memory compounds transfer whole dead lives into a living host’s brain without copying the donor’s flesh or glands.",
+      "material_and_emblem_description": "A ten-dose crystal goblet of bitter cranial-gland extract paired with a small neck-chained glass phial holding suspended living-cell fluid, recalling both Vodalus’s midnight feast and the dying Autarch’s roadside transfer.",
+      "locator": "NS1 Ch. 6; NS2 Ch. 10–11; NS4 Ch. 25, Ch. 29, Ch. 34–35",
+      "refs": [
+        "ns1-ch06",
+        "ns2-ch10",
+        "ns2-ch11",
+        "ns4-ch25",
+        "ns4-ch29",
+        "ns4-ch34",
+        "ns4-ch35"
+      ]
+    },
+    {
+      "id": "motif-two-headed-typhon-pas",
+      "name": "Two-Headed Monarch & Mainframe Core",
+      "category": "composite_emblem",
+      "textual_mechanics": "A surgically grafted two-headed tyrant from dying Urth becomes a digitized Mainframe deity whose split heads echo throughout Whorl iconography.",
+      "material_and_emblem_description": "A monumental smooth white stone temple figure and colossal mountain-carved monarch paired with towering black Mainframe circuit slabs, showing one commanding regal head beside Piaton’s silent gasping face.",
+      "locator": "NS3 Ch. 25–26; LS1 Ch. 1; LS4 Ch. 3, Ch. 10, Ch. 15–16",
+      "refs": [
+        "ns3-ch25",
+        "ns3-ch26",
+        "ls1-ch01",
+        "ls4-ch03",
+        "ls4-ch10",
+        "ls4-ch15",
+        "ls4-ch16"
+      ]
+    },
+    {
+      "id": "motif-chem-faceplate-eye",
+      "name": "Removable Chem Faceplate & Optical Lens",
+      "category": "consciousness_emblem",
+      "textual_mechanics": "Antique mechanical citizens preserve modular eyes and card-based memory software that allow deceased personas to resurface inside repaired frames.",
+      "material_and_emblem_description": "A smooth dust-polished oval aluminum faceplate detached to reveal metal skullwork, paired with a crystalline violet-sparking replaceable eye assembly and steel-knuckled fingers emerging from wide black bombazine sibyl sleeves.",
+      "locator": "LS1 Ch. 1–3; LS3 Ch. 2, Ch. 10; SS1 Ch. 3; SS3 Ch. 15",
+      "refs": [
+        "ls1-ch01",
+        "ls1-ch02",
+        "ls3-ch02",
+        "ls3-ch10",
+        "ss1-ch03",
+        "ss3-ch15"
+      ]
+    },
+    {
+      "id": "motif-inhumi-fang-mask",
+      "name": "Powdered Mask & Retractable Palate Fangs",
+      "category": "biology_emblem",
+      "textual_mechanics": "Winged blood-feeders from Green sculpt malleable facial tissue, wear wigs and sunshades, and absorb human speech and souls from the blood they drink.",
+      "material_and_emblem_description": "A hand-shaped powdered face beneath a wide straw hat or parasol concealing hinged anticoagulant fangs folded inside the upper palate, alongside slender arms that unfold into silent night-soaring webbed wings.",
+      "locator": "LS3 Ch. 1; SS1 Ch. 9–10; SS2 Ch. 9, Ch. 23; SS3 Ch. 15",
+      "refs": [
+        "ls3-ch01",
+        "ss1-ch09",
+        "ss1-ch10",
+        "ss2-ch09",
+        "ss2-ch23",
+        "ss3-ch15"
+      ]
+    },
+    {
+      "id": "motif-neighbor-ring-corridors",
+      "name": "White-Gold Neighbor Ring & Time Brook",
+      "category": "threshold_emblem",
+      "textual_mechanics": "Thresholds across space and eras open through optical apertures and energy streams—Neighbor rings reveal hidden watchers while Brook Madregot bridges Yesod and Briah.",
+      "material_and_emblem_description": "A tarnish-resistant white-gold band set with a dull scratched white stone whose open center reveals semi-transparent long-nosed Neighbors, paired with a flower-banked rushing stream and a tilted stone door bearing reversed letters.",
+      "locator": "NS5 Ch. 40, Ch. 51; SS1 Ch. 10–11; SS2 Ch. 1, Ch. 8; SS3 Ch. 17",
+      "refs": [
+        "ns5-ch40",
+        "ns5-ch51",
+        "ss1-ch10",
+        "ss1-ch11",
+        "ss2-ch01",
+        "ss2-ch08",
+        "ss3-ch17"
+      ]
+    }
+  ],
+  "lenses": [
+    {
+      "id": "lens-scribe-chains",
+      "label": "Scribe chains",
+      "note": "Follows every manuscript from vermilion clerestory pages and Lizard Island paper to G.W.’s notes and Remora’s seal.",
+      "refs": [
+        "ns4-ch38",
+        "ns1-ch35",
+        "ls4-my-defense",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "lens-mind-transfers",
+      "label": "Mind transfers",
+      "note": "Tracks alzabo draughts, Mainframe scans, salvaged chem parts, Neighbor spirit-crossings, and inhumi blood-imprints.",
+      "refs": [
+        "ns2-ch11",
+        "ns4-ch29",
+        "ls2-ch11",
+        "ss2-ch08",
+        "ss3-ch15"
+      ]
+    },
+    {
+      "id": "lens-memory-traps",
+      "label": "Memory traps",
+      "note": "Isolates direct narrator slips, unspoken kin ties, suppressed oaths, and moments when bystanders see past the disguise.",
+      "refs": [
+        "ns1-ch01",
+        "ns4-ch37",
+        "ls3-ch01",
+        "ss3-ch20"
+      ]
+    },
+    {
+      "id": "lens-relic-mechanics",
+      "label": "Relic mechanics",
+      "note": "Unwraps hidden starship engines, mirror-sails, avionics money cards, and bootstrap thorns beneath liturgical custom.",
+      "refs": [
+        "ns1-ch20",
+        "ns5-ch39",
+        "ls1-ch04",
+        "ls2-ch10"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "ms-house-absolute",
+      "name": "House Absolute Memoir",
+      "title": "Severian’s clerestory memoir",
+      "text": "Vermilion ink sent to Ultan’s doomed library",
+      "column": "manuscripts-and-scribes",
+      "category": "manuscript",
+      "arc": "new-sun",
+      "books": [
+        "shadow-of-the-torturer",
+        "citadel-of-the-autarch",
+        "urth-of-the-new-sun"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "custody_chain_ids": [
+        "cust-lead-coffer"
+      ],
+      "thread_ids": [
+        "ep-severian-early-slips"
+      ],
+      "note": "Severian writes his original memoir in vermilion ink at House Absolute and consigns it to Ultan’s flood-doomed library.",
+      "locator": "NS1 Ch. 35; NS4 Ch. 38; NS5 Ch. 1",
+      "refs": [
+        "ns1-ch35",
+        "ns4-ch38",
+        "ns5-ch01"
+      ]
+    },
+    {
+      "id": "ms-lead-coffer",
+      "name": "Welded Lead Coffer",
+      "title": "The welded lead coffer",
+      "text": "Cabin copy flung past Briah’s vortex",
+      "column": "manuscripts-and-scribes",
+      "category": "transmission",
+      "arc": "new-sun",
+      "books": [
+        "citadel-of-the-autarch",
+        "urth-of-the-new-sun"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil",
+        "first-severian-loop"
+      ],
+      "lens_ids": [
+        "lens-scribe-chains",
+        "lens-relic-mechanics"
+      ],
+      "custody_chain_ids": [
+        "cust-lead-coffer"
+      ],
+      "thread_ids": [
+        "ep-gw-translator-veil"
+      ],
+      "note": "Recopied from memory aboard Tzadkiel’s ship, fused airtight by beam pistol, and hurled beyond Briah; recoil saves Severian.",
+      "locator": "NS4 Ch. 38; NS5 Ch. 1–2",
+      "refs": [
+        "ns4-ch38",
+        "ns5-ch01",
+        "ns5-ch02"
+      ]
+    },
+    {
+      "id": "ms-gw-translator",
+      "name": "Translator G.W.",
+      "title": "Translator G.W.’s editorial veil",
+      "text": "Archaic English terms & star-season slip",
+      "column": "manuscripts-and-scribes",
+      "category": "frame",
+      "arc": "new-sun",
+      "books": [
+        "shadow-of-the-torturer",
+        "sword-of-the-lictor",
+        "citadel-of-the-autarch",
+        "urth-of-the-new-sun"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "custody_chain_ids": [
+        "cust-lead-coffer"
+      ],
+      "thread_ids": [
+        "ep-gw-translator-veil"
+      ],
+      "note": "Translates unborn speech over seven years using medieval weapon labels, hints at the starship eclipse, and misquotes summer stars.",
+      "locator": "NS1 Ch. 35 App.; NS3–NS5 Appendices",
+      "refs": [
+        "ns1-ch35",
+        "ns3-appendix",
+        "ns4-appendix",
+        "ns5-unit53"
+      ]
+    },
+    {
+      "id": "ms-brown-book",
+      "name": "Ultan’s Brown Book",
+      "title": "Master Ultan’s brown book",
+      "text": "Stolen myth book carrying lazaret drafts",
+      "column": "manuscripts-and-scribes",
+      "category": "manuscript",
+      "arc": "new-sun",
+      "books": [
+        "shadow-of-the-torturer",
+        "claw-of-the-conciliator",
+        "sword-of-the-lictor",
+        "citadel-of-the-autarch"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-scribe-chains"
+      ],
+      "custody_chain_ids": [
+        "cust-brown-book"
+      ],
+      "thread_ids": [
+        "ep-severian-early-slips"
+      ],
+      "note": "Taken from Thecla’s cell, lied over to Cyriaca, and used on blank rear leaves to draft the lazaret stories.",
+      "locator": "NS1 Ch. 13; NS3 Ch. 6; NS4 Ch. 18, Ch. 34",
+      "refs": [
+        "ns1-ch13",
+        "ns3-ch06",
+        "ns4-ch18",
+        "ns4-ch34"
+      ]
+    },
+    {
+      "id": "ms-book-of-silk",
+      "name": "Book of Silk",
+      "title": "Horn & Nettle’s Book of Silk",
+      "text": "Lizard paper gospel sparking Silk’s cult",
+      "column": "manuscripts-and-scribes",
+      "category": "manuscript",
+      "arc": "long-sun",
+      "books": [
+        "exodus-from-the-long-sun",
+        "on-blues-waters",
+        "in-greens-jungles"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil",
+        "silkhorn-convergence"
+      ],
+      "lens_ids": [
+        "lens-scribe-chains"
+      ],
+      "custody_chain_ids": [
+        "cust-seawrack-ring-notebooks"
+      ],
+      "thread_ids": [
+        "ep-horn-gospel-bias"
+      ],
+      "note": "Planned on Saba’s airship roof and fair-copied by Nettle on handmade paper, circulating across Blue to elevate Silk.",
+      "locator": "LS4 Ch. 15–16, Afterward; SS1 Ch. 1–2",
+      "refs": [
+        "ls4-ch15",
+        "ls4-ch16",
+        "ls4-afterward",
+        "ss1-ch01",
+        "ss1-ch02"
+      ]
+    },
+    {
+      "id": "ms-my-defense",
+      "name": "Horn’s My Defense",
+      "title": "Horn’s candid Defense & slips",
+      "text": "Secondhand sources & Marble-Mint swap",
+      "column": "manuscripts-and-scribes",
+      "category": "frame",
+      "arc": "long-sun",
+      "books": [
+        "exodus-from-the-long-sun"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "custody_chain_ids": [
+        "cust-seawrack-ring-notebooks"
+      ],
+      "thread_ids": [
+        "ep-horn-gospel-bias",
+        "ep-rose-inside-marble"
+      ],
+      "note": "Horn admits never meeting Blood or Crane, confesses rancor toward Auk and Hyacinth, and writes “Maytera Mint” for Marble.",
+      "locator": "LS4 My Defense",
+      "refs": [
+        "ls4-my-defense"
+      ]
+    },
+    {
+      "id": "ms-gaonese-notebooks",
+      "name": "SilkHorn’s Notebooks",
+      "title": "SilkHorn’s three traveling notebooks",
+      "text": "Oreb’s quills, three-whorl breaks, bandit bales",
+      "column": "manuscripts-and-scribes",
+      "category": "manuscript",
+      "arc": "short-sun",
+      "books": [
+        "on-blues-waters",
+        "in-greens-jungles",
+        "return-to-the-whorl"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil",
+        "silkhorn-convergence"
+      ],
+      "lens_ids": [
+        "lens-scribe-chains"
+      ],
+      "custody_chain_ids": [
+        "cust-seawrack-ring-notebooks"
+      ],
+      "thread_ids": [
+        "ep-short-sun-scribe-handoff"
+      ],
+      "note": "Drafted with Horn’s father’s burned-shop pen case on Gaon rice paper and looted bandit bales until stopping on Lizard.",
+      "locator": "SS1 Ch. 1, Ch. 9; SS2 Ch. 22; SS3 Ch. 1, Ch. 15",
+      "refs": [
+        "ss1-ch01",
+        "ss1-ch09",
+        "ss2-ch22",
+        "ss3-ch01",
+        "ss3-ch15"
+      ]
+    },
+    {
+      "id": "ms-lizard-coeditors",
+      "name": "Lizard Island Editors",
+      "title": "Hoof, Hide, Daisy & Vadsig",
+      "text": "Invented titles & oral Whorl chapters",
+      "column": "manuscripts-and-scribes",
+      "category": "scribe",
+      "arc": "short-sun",
+      "books": [
+        "return-to-the-whorl"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil",
+        "silkhorn-convergence"
+      ],
+      "lens_ids": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "custody_chain_ids": [
+        "cust-seawrack-ring-notebooks"
+      ],
+      "thread_ids": [
+        "ep-short-sun-scribe-handoff"
+      ],
+      "note": "Four co-editors invent chapter titles, patch unwritten Old Viron and West Pole visits from talk, and call themselves three.",
+      "locator": "SS3 Ch. 15, Ch. 17, Ch. 19, Afterword",
+      "refs": [
+        "ss3-ch15",
+        "ss3-ch17",
+        "ss3-ch19",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "ms-remora-afterword",
+      "name": "Remora & Daisy’s Coda",
+      "title": "Remora’s seal & Daisy’s farewell",
+      "text": "Shriving withheld; Seanettle sails at dusk",
+      "column": "manuscripts-and-scribes",
+      "category": "frame",
+      "arc": "short-sun",
+      "books": [
+        "return-to-the-whorl"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil",
+        "silkhorn-convergence"
+      ],
+      "lens_ids": [
+        "lens-scribe-chains",
+        "lens-memory-traps"
+      ],
+      "custody_chain_ids": [
+        "cust-seawrack-ring-notebooks",
+        "cust-oreb-chrasmologic"
+      ],
+      "thread_ids": [
+        "ep-short-sun-scribe-handoff"
+      ],
+      "note": "Remora relays Silk’s garden recognition while keeping his shriving sealed; Daisy logs the Seanettle departing toward the dimming Whorl.",
+      "locator": "SS3 Ch. 20, Afterword",
+      "refs": [
+        "ss3-ch20",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "cm-alzabo-thecla",
+      "name": "Alzabo Feast & Thecla",
+      "title": "Vodalus’s alzabo feast & Thecla",
+      "text": "Thecla’s living voice inside Severian",
+      "column": "consciousness-and-memory",
+      "category": "transfer",
+      "arc": "new-sun",
+      "books": [
+        "claw-of-the-conciliator",
+        "citadel-of-the-autarch",
+        "urth-of-the-new-sun"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-mind-transfers"
+      ],
+      "custody_chain_ids": [
+        "cust-alzabo-pharmacon"
+      ],
+      "thread_ids": [
+        "ep-thecla-autarch-bleed"
+      ],
+      "note": "Drinking cranial-gland extract with Thecla’s flesh leaves her distinct persona shouting “I died” and claiming childhood with Thea.",
+      "locator": "NS2 Ch. 11; NS4 Ch. 2, Ch. 25; NS5 Ch. 3",
+      "refs": [
+        "ns2-ch11",
+        "ns4-ch02",
+        "ns4-ch25",
+        "ns5-ch03"
+      ]
+    },
+    {
+      "id": "cm-autarch-phial",
+      "name": "Old Autarch’s Phial",
+      "title": "The old Autarch’s succession phial",
+      "text": "Generations of sovereigns in one mind",
+      "column": "consciousness-and-memory",
+      "category": "transfer",
+      "arc": "new-sun",
+      "books": [
+        "citadel-of-the-autarch"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-mind-transfers"
+      ],
+      "custody_chain_ids": [
+        "cust-alzabo-pharmacon"
+      ],
+      "thread_ids": [
+        "ep-thecla-autarch-bleed"
+      ],
+      "note": "Swallowing suspended living-cell fluid beside the crashed flier implants prior Autarchs, leaking kitchen-boy memories into Severian’s narration.",
+      "locator": "NS4 Ch. 25, Ch. 29–31, Ch. 34",
+      "refs": [
+        "ns4-ch25",
+        "ns4-ch29",
+        "ns4-ch30",
+        "ns4-ch34"
+      ]
+    },
+    {
+      "id": "cm-three-severians",
+      "name": "Three-Body Severian",
+      "title": "Three bodies, one Verse-Anima",
+      "text": "Ship corpse, Apu-Punchau, Ushas Sleeper",
+      "column": "consciousness-and-memory",
+      "category": "ontology",
+      "arc": "new-sun",
+      "books": [
+        "urth-of-the-new-sun"
+      ],
+      "hypothesis_ids": [
+        "first-severian-loop"
+      ],
+      "lens_ids": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ],
+      "custody_chain_ids": [
+        "cust-claw-conciliator"
+      ],
+      "thread_ids": [
+        "ep-three-body-severian",
+        "ep-first-severian-loop"
+      ],
+      "note": "Mother-born Severian falls in the ship shaft; Tzadkiel’s eidolon dies as Apu-Punchau; the Ushas narrator is a third eidolon.",
+      "locator": "NS5 Ch. 49–51",
+      "refs": [
+        "ns5-ch49",
+        "ns5-ch50",
+        "ns5-ch51"
+      ]
+    },
+    {
+      "id": "cm-jonas-in-miles",
+      "name": "Jonas Inside Miles",
+      "title": "Jonas awakening inside Miles",
+      "text": "Cyborg sailor inside revived soldier",
+      "column": "consciousness-and-memory",
+      "category": "transfer",
+      "arc": "new-sun",
+      "books": [
+        "claw-of-the-conciliator",
+        "citadel-of-the-autarch"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-mind-transfers"
+      ],
+      "custody_chain_ids": [
+        "cust-claw-conciliator"
+      ],
+      "thread_ids": [
+        "ep-jonas-miles-seam"
+      ],
+      "note": "Revived dead soldier Miles recalls dark mirror flights and steel-face animal jokes, going empty upon learning Jolenta died.",
+      "locator": "NS2 Ch. 18; NS4 Ch. 1–4, Ch. 6",
+      "refs": [
+        "ns2-ch18",
+        "ns4-ch01",
+        "ns4-ch04",
+        "ns4-ch06"
+      ]
+    },
+    {
+      "id": "cm-typhon-to-pas",
+      "name": "Typhon Into Pas",
+      "title": "Typhon scanned into Mainframe Pas",
+      "text": "Two-headed monarch digitized into nine gods",
+      "column": "consciousness-and-memory",
+      "category": "transfer",
+      "arc": "long-sun",
+      "books": [
+        "sword-of-the-lictor",
+        "lake-of-the-long-sun",
+        "exodus-from-the-long-sun",
+        "return-to-the-whorl"
+      ],
+      "hypothesis_ids": [
+        "first-severian-loop"
+      ],
+      "lens_ids": [
+        "lens-mind-transfers",
+        "lens-relic-mechanics"
+      ],
+      "custody_chain_ids": [
+        "cust-sacred-windows"
+      ],
+      "thread_ids": [
+        "ep-typhon-to-pas"
+      ],
+      "note": "Urth’s grafted sovereign lives digitized inside Mainframe, deleted by Echidna before clawing back over Sergeant Sand’s sacrifice.",
+      "locator": "NS3 Ch. 25–26; LS2 Ch. 11; LS4 Ch. 3, Ch. 10",
+      "refs": [
+        "ns3-ch25",
+        "ns3-ch26",
+        "ls2-ch11",
+        "ls4-ch03",
+        "ls4-ch10"
+      ]
+    },
+    {
+      "id": "cm-rose-in-marble",
+      "name": "Rose Inside Marble",
+      "title": "Maytera Rose inside chem Marble",
+      "text": "Transplanted parts awaken a second voice",
+      "column": "consciousness-and-memory",
+      "category": "transfer",
+      "arc": "long-sun",
+      "books": [
+        "nightside-the-long-sun",
+        "lake-of-the-long-sun",
+        "calde-of-the-long-sun",
+        "on-blues-waters"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-mind-transfers"
+      ],
+      "custody_chain_ids": [
+        "cust-rose-marble-frame"
+      ],
+      "thread_ids": [
+        "ep-rose-inside-marble"
+      ],
+      "note": "Installing dead Rose’s hand, ears, and memory-cards makes Rose speak through Marble, calling Blood her son on Blue and Viron.",
+      "locator": "LS1 Ch. 1; LS2 Ch. 11; LS3 Ch. 4, Ch. 10; SS1 Ch. 3",
+      "refs": [
+        "ls1-ch01",
+        "ls2-ch11",
+        "ls3-ch04",
+        "ls3-ch10",
+        "ss1-ch03"
+      ]
+    },
+    {
+      "id": "cm-chem-proxies",
+      "name": "Ayuntamiento Proxies",
+      "title": "Bedridden councillors & chem proxies",
+      "text": "Remote bodies outliving dead human hosts",
+      "column": "consciousness-and-memory",
+      "category": "transfer",
+      "arc": "long-sun",
+      "books": [
+        "calde-of-the-long-sun",
+        "exodus-from-the-long-sun"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-mind-transfers"
+      ],
+      "custody_chain_ids": [
+        "cust-rose-marble-frame"
+      ],
+      "thread_ids": [
+        "ep-ayuntamiento-chem-proxies"
+      ],
+      "note": "Councillors lie fed by tubes piloting chem doubles; Lemur’s proxy stays autonomous years after biological Lemur died.",
+      "locator": "LS3 Ch. 10; LS4 Ch. 1, Ch. 14",
+      "refs": [
+        "ls3-ch10",
+        "ls4-ch01",
+        "ls4-ch14"
+      ]
+    },
+    {
+      "id": "cm-silkhorn-bargain",
+      "name": "Neighbor SilkHorn Transfer",
+      "title": "Neighbor bargain & SilkHorn awakening",
+      "text": "Horn’s spirit enters Silk’s slashed body",
+      "column": "consciousness-and-memory",
+      "category": "ontology",
+      "arc": "short-sun",
+      "books": [
+        "on-blues-waters",
+        "in-greens-jungles",
+        "return-to-the-whorl"
+      ],
+      "hypothesis_ids": [
+        "silkhorn-convergence"
+      ],
+      "lens_ids": [
+        "lens-mind-transfers",
+        "lens-memory-traps"
+      ],
+      "custody_chain_ids": [
+        "cust-seawrack-ring-notebooks"
+      ],
+      "thread_ids": [
+        "ep-silkhorn-convergence"
+      ],
+      "note": "Dying Horn peers through Seawrack’s ring in Green’s lander, accepts a Neighbor’s bargain, and wakes bleeding beside Hyacinth’s coffin.",
+      "locator": "SS2 Ch. 8, Ch. 19; SS3 Ch. 1, Ch. 4",
+      "refs": [
+        "ss2-ch08",
+        "ss2-ch19",
+        "ss3-ch01",
+        "ss3-ch04"
+      ]
+    },
+    {
+      "id": "cm-inhumi-imprint",
+      "name": "Inhumi Blood-Imprints",
+      "title": "Inhumi blood-imprint and dream-travel",
+      "text": "Human blood shapes inhumi minds and souls",
+      "column": "consciousness-and-memory",
+      "category": "transfer",
+      "arc": "short-sun",
+      "books": [
+        "on-blues-waters",
+        "in-greens-jungles",
+        "return-to-the-whorl"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil",
+        "silkhorn-convergence"
+      ],
+      "lens_ids": [
+        "lens-mind-transfers"
+      ],
+      "custody_chain_ids": [
+        "cust-seawrack-ring-notebooks"
+      ],
+      "thread_ids": [
+        "ep-inhumi-blood-imprint"
+      ],
+      "note": "Krait’s secret proves inhumi spawn gain intellect solely from human blood, absorbing memories like Salica’s while mirroring human ethics.",
+      "locator": "SS1 Ch. 9; SS2 Ch. 9, Ch. 20, Ch. 23; SS3 Ch. 15",
+      "refs": [
+        "ss1-ch09",
+        "ss2-ch09",
+        "ss2-ch20",
+        "ss2-ch23",
+        "ss3-ch15"
+      ]
+    },
+    {
+      "id": "rp-memory-slips",
+      "name": "Severian’s Recall Slips",
+      "title": "Pikes, coin & unspoken road talk",
+      "text": "Concrete fractures in total-recall boasts",
+      "column": "relics-and-proofs",
+      "category": "contradiction",
+      "arc": "new-sun",
+      "books": [
+        "shadow-of-the-torturer",
+        "claw-of-the-conciliator",
+        "citadel-of-the-autarch",
+        "urth-of-the-new-sun"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-memory-traps"
+      ],
+      "thread_ids": [
+        "ep-severian-early-slips",
+        "ep-severian-late-slips"
+      ],
+      "note": "Swaps Roche for Drotte, forgets Vodalus’s coin, misses Jolenta, delivers Miles an unheard lecture, and forgets demonic Flood lines.",
+      "locator": "NS1 Ch. 1, Ch. 3, Ch. 34; NS4 Ch. 3–4; NS5 Ch. 48",
+      "refs": [
+        "ns1-ch01",
+        "ns1-ch03",
+        "ns1-ch34",
+        "ns4-ch03",
+        "ns4-ch04",
+        "ns5-ch48"
+      ]
+    },
+    {
+      "id": "rp-dorcas-ouen",
+      "name": "Cloisonné Locket of Cas",
+      "title": "The cloisonné locket of Cas",
+      "text": "Silent proof of Severian’s hidden lineage",
+      "column": "relics-and-proofs",
+      "category": "kinship",
+      "arc": "new-sun",
+      "books": [
+        "shadow-of-the-torturer",
+        "sword-of-the-lictor",
+        "citadel-of-the-autarch"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-memory-traps"
+      ],
+      "thread_ids": [
+        "ep-severian-hidden-kinship"
+      ],
+      "note": "Ouen’s concealed enamel locket, shared profile, and keen memory reveal Dorcas is Severian’s grandmother and Ouen his unspoken father.",
+      "locator": "NS1 Ch. 22–23, Ch. 26; NS4 Ch. 37",
+      "refs": [
+        "ns1-ch22",
+        "ns1-ch23",
+        "ns1-ch26",
+        "ns4-ch37"
+      ]
+    },
+    {
+      "id": "rp-claw-bootstrap",
+      "name": "Bootstrap Thorn Loop",
+      "title": "The Claw’s bootstrap thorn loop",
+      "text": "Future rose thorn becomes the ancient Claw",
+      "column": "relics-and-proofs",
+      "category": "relic",
+      "arc": "new-sun",
+      "books": [
+        "sword-of-the-lictor",
+        "citadel-of-the-autarch",
+        "urth-of-the-new-sun"
+      ],
+      "hypothesis_ids": [
+        "first-severian-loop"
+      ],
+      "lens_ids": [
+        "lens-relic-mechanics"
+      ],
+      "custody_chain_ids": [
+        "cust-claw-conciliator"
+      ],
+      "thread_ids": [
+        "ep-first-severian-loop"
+      ],
+      "note": "Broken sapphire bares a black thorn; Severian’s later blood-soaked dune thorn gifted on Mount Typhon launches the ancient relic.",
+      "locator": "NS3 Ch. 38; NS4 Ch. 31, Ch. 38; NS5 Ch. 20, Ch. 39",
+      "refs": [
+        "ns3-ch38",
+        "ns4-ch31",
+        "ns4-ch38",
+        "ns5-ch20",
+        "ns5-ch39"
+      ]
+    },
+    {
+      "id": "rp-terminus-est",
+      "name": "Terminus Est’s Hilt",
+      "title": "Terminus Est’s sunken blade",
+      "text": "Mercury spine broken at Baldanders’s castle",
+      "column": "relics-and-proofs",
+      "category": "relic",
+      "arc": "new-sun",
+      "books": [
+        "shadow-of-the-torturer",
+        "sword-of-the-lictor",
+        "citadel-of-the-autarch"
+      ],
+      "hypothesis_ids": [
+        "first-severian-loop"
+      ],
+      "lens_ids": [
+        "lens-relic-mechanics"
+      ],
+      "custody_chain_ids": [
+        "cust-terminus-est"
+      ],
+      "note": "Shattered parrying Baldanders’s singing mace; its blade sinks in Lake Diuturna while Master Palaemon’s hilt returns as a relic.",
+      "locator": "NS1 Ch. 14; NS3 Ch. 37–38; NS4 Ch. 34",
+      "refs": [
+        "ns1-ch14",
+        "ns3-ch37",
+        "ns3-ch38",
+        "ns4-ch34"
+      ]
+    },
+    {
+      "id": "rp-inire-mirrors",
+      "name": "Inire’s Mirrors & Sails",
+      "title": "Inire’s mirrors & silver sails",
+      "text": "Optics folding gardens, beasts, and stars",
+      "column": "relics-and-proofs",
+      "category": "relic",
+      "arc": "new-sun",
+      "books": [
+        "shadow-of-the-torturer",
+        "citadel-of-the-autarch",
+        "urth-of-the-new-sun"
+      ],
+      "hypothesis_ids": [
+        "first-severian-loop"
+      ],
+      "lens_ids": [
+        "lens-relic-mechanics"
+      ],
+      "custody_chain_ids": [
+        "cust-inire-mirrors-sails"
+      ],
+      "thread_ids": [
+        "ep-starship-archaic-veil"
+      ],
+      "note": "Coherent-light octagonal specula bend space inside House Absolute, arm Hethor’s beast-calling mirrors, and scale into Tzadkiel’s mirror-sails.",
+      "locator": "NS1 Ch. 20; NS4 Ch. 35, App.; NS5 Ch. 4",
+      "refs": [
+        "ns1-ch20",
+        "ns4-ch35",
+        "ns4-appendix",
+        "ns5-ch04"
+      ]
+    },
+    {
+      "id": "rp-quetzal-mask",
+      "name": "Quetzal’s Inhumu Mask",
+      "title": "Quetzal’s powdered inhumu mask",
+      "text": "Lander sickbay unmasking diverts Viron’s flight",
+      "column": "relics-and-proofs",
+      "category": "contradiction",
+      "arc": "long-sun",
+      "books": [
+        "calde-of-the-long-sun",
+        "exodus-from-the-long-sun"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil"
+      ],
+      "lens_ids": [
+        "lens-memory-traps"
+      ],
+      "custody_chain_ids": [
+        "cust-exodus-airships-landers"
+      ],
+      "thread_ids": [
+        "ep-quetzal-unmasked-inhumu"
+      ],
+      "note": "Daily face-molding, bloodless Mattak, and wingbeats climax when Quetzal dies choosing Green and the monitor diverts colonists to Blue.",
+      "locator": "LS3 Ch. 1, Ch. 6; LS4 Glossary, My Defense",
+      "refs": [
+        "ls3-ch01",
+        "ls3-ch06",
+        "ls4-gods-persons-and-animals-mentioned-in-the-text",
+        "ls4-my-defense"
+      ]
+    },
+    {
+      "id": "rp-azoth-voided-cross",
+      "name": "Azoth & Pas’s Wrench",
+      "title": "Hyacinth’s azoth & Pas’s wrench",
+      "text": "Space-splitting blade & Sacred Window tool",
+      "column": "relics-and-proofs",
+      "category": "relic",
+      "arc": "long-sun",
+      "books": [
+        "nightside-the-long-sun",
+        "calde-of-the-long-sun",
+        "exodus-from-the-long-sun",
+        "return-to-the-whorl"
+      ],
+      "hypothesis_ids": [
+        "silkhorn-convergence"
+      ],
+      "lens_ids": [
+        "lens-relic-mechanics"
+      ],
+      "custody_chain_ids": [
+        "cust-silk-azoth-cross"
+      ],
+      "thread_ids": [
+        "ep-starship-archaic-veil"
+      ],
+      "note": "Hyacinth’s crimson-gemmed azoth travels across three worlds to SilkHorn, while Pas’s detachable voided cross tests failing temple cables.",
+      "locator": "LS1 Ch. 4, Ch. 8; LS3 Ch. 3; SS3 Ch. 16, Ch. 20",
+      "refs": [
+        "ls1-ch04",
+        "ls1-ch08",
+        "ls3-ch03",
+        "ss3-ch16",
+        "ss3-ch20"
+      ]
+    },
+    {
+      "id": "rp-oreb-hyacinth-proof",
+      "name": "Oreb & Wild-Hyacinth Verse",
+      "title": "Oreb’s cry & wild-hyacinth verse",
+      "text": "Physical clues that break Horn’s mask",
+      "column": "relics-and-proofs",
+      "category": "contradiction",
+      "arc": "short-sun",
+      "books": [
+        "on-blues-waters",
+        "in-greens-jungles",
+        "return-to-the-whorl"
+      ],
+      "hypothesis_ids": [
+        "narrator-veil",
+        "silkhorn-convergence"
+      ],
+      "lens_ids": [
+        "lens-memory-traps"
+      ],
+      "custody_chain_ids": [
+        "cust-oreb-chrasmologic"
+      ],
+      "thread_ids": [
+        "ep-silkhorn-convergence"
+      ],
+      "note": "Tall frame, full white hair, Oreb’s “Good Silk,” and Remora’s scorched scripture shatter Horn’s cover until Silk finally nods.",
+      "locator": "SS1 Ch. 15; SS2 Ch. 19; SS3 Ch. 15, Ch. 20",
+      "refs": [
+        "ss1-ch15",
+        "ss2-ch19",
+        "ss3-ch15",
+        "ss3-ch20"
+      ]
+    },
+    {
+      "id": "rp-exodus-hardware",
+      "name": "Cards & Hollow-Asteroid Whorl",
+      "title": "Lander cards & hollow-asteroid Whorl",
+      "text": "Starship hardware hidden inside Vironese liturgy",
+      "column": "relics-and-proofs",
+      "category": "relic",
+      "arc": "short-sun",
+      "books": [
+        "shadow-of-the-torturer",
+        "lake-of-the-long-sun",
+        "exodus-from-the-long-sun",
+        "in-greens-jungles"
+      ],
+      "hypothesis_ids": [
+        "first-severian-loop"
+      ],
+      "lens_ids": [
+        "lens-relic-mechanics"
+      ],
+      "custody_chain_ids": [
+        "cust-exodus-airships-landers",
+        "cust-sacred-windows"
+      ],
+      "thread_ids": [
+        "ep-starship-archaic-veil"
+      ],
+      "note": "Gold money cards slot into lander avionics racks, Pas’s seal breaks as cargo dust, and Neighbors name the Whorl a starcrosser.",
+      "locator": "NS1 Ch. 3, Ch. 5; LS2 Ch. 9–10; LS4 Ch. 16; SS2 Ch. 25",
+      "refs": [
+        "ns1-ch03",
+        "ns1-ch05",
+        "ls2-ch09",
+        "ls2-ch10",
+        "ls4-ch16",
+        "ss2-ch25"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "lnk-memoir-coffer",
+      "from": "ms-house-absolute",
+      "to": "ms-lead-coffer",
+      "kind": "transcribes",
+      "label": "recopied in cabin",
+      "note": "Severian transcribes his House Absolute memoir from memory aboard Tzadkiel’s ship and welds it in lead.",
+      "refs": [
+        "ns4-ch38",
+        "ns5-ch01"
+      ],
+      "locator": "Chapter 38: resurrection, pp. 491–494; Chapter 1: The Mainmast"
+    },
+    {
+      "id": "lnk-coffer-gw",
+      "from": "ms-lead-coffer",
+      "to": "ms-gw-translator",
+      "kind": "transmits",
+      "label": "cast past Briah",
+      "note": "Flung past the fuligin vortex, the sealed coffer reaches translator G.W. across space and time.",
+      "refs": [
+        "ns5-ch02",
+        "ns1-ch35"
+      ],
+      "locator": "Chapter 2: The Fifth Sailor; Chapter 35: hethor, pp. 249–260"
+    },
+    {
+      "id": "lnk-brown-memoir",
+      "from": "ms-brown-book",
+      "to": "ms-house-absolute",
+      "kind": "feeds",
+      "label": "lazaret draft leaves",
+      "note": "Severian drafts the lazaret stories onto the brown book’s blank rear pages before copying them into his memoir.",
+      "refs": [
+        "ns4-ch18",
+        "ns4-ch34"
+      ],
+      "locator": "Chapter 18: foila’s request, pp. 351–356; Chapter 34: the key to the universe, pp. 459–467"
+    },
+    {
+      "id": "lnk-gw-slips",
+      "from": "ms-gw-translator",
+      "to": "rp-memory-slips",
+      "kind": "parallels",
+      "label": "spring-vs.-summer slip",
+      "note": "Even skeptical editor G.W. slips on Stone Town’s summer constellations, mirroring Severian’s own recall fractures.",
+      "refs": [
+        "ns5-ch49",
+        "ns5-unit53"
+      ],
+      "locator": "Chapter 49: Apu-Punchau; Appendix: The Miracle of Apu-Punchau"
+    },
+    {
+      "id": "lnk-slips-dorcas",
+      "from": "rp-memory-slips",
+      "to": "rp-dorcas-ouen",
+      "kind": "conceals",
+      "label": "unspoken blood tie",
+      "note": "Pretending to skim the burial scroll lets Severian miss Cas’s name until Ouen’s locket exposes his grandmother.",
+      "refs": [
+        "ns1-ch22",
+        "ns4-ch37"
+      ],
+      "locator": "Chapter 22: dorcas, pp. 165–170; Chapter 37: across the river again, pp. 481–490"
+    },
+    {
+      "id": "lnk-thecla-autarch",
+      "from": "cm-alzabo-thecla",
+      "to": "cm-autarch-phial",
+      "kind": "escalates",
+      "label": "one mind to legion",
+      "note": "Vodalus’s Thecla banquet prepares Severian for the Old Autarch’s stronger phial holding generations of past rulers.",
+      "refs": [
+        "ns2-ch11",
+        "ns4-ch29"
+      ],
+      "locator": "Chapter 11: thecla, pp. 337–344; Chapter 29: autarch of the common-wealth, pp. 426–431"
+    },
+    {
+      "id": "lnk-autarch-severians",
+      "from": "cm-autarch-phial",
+      "to": "cm-three-severians",
+      "kind": "carries",
+      "label": "shared verse-anima",
+      "note": "Every absorbed life rides Severian’s verse-like anima across two physical deaths and three reconstituted bodies.",
+      "refs": [
+        "ns4-ch34",
+        "ns5-ch50"
+      ],
+      "locator": "Chapter 34: the key to the universe, pp. 459–467; Chapter 50: Darkness in the House of Day"
+    },
+    {
+      "id": "lnk-severians-claw",
+      "from": "cm-three-severians",
+      "to": "rp-claw-bootstrap",
+      "kind": "closes_loop",
+      "label": "thorn gifted in past",
+      "note": "Returning in deep time, Tzadkiel’s eidolon gifts his future blood-thorn to Typhon’s guards, creating the Claw.",
+      "refs": [
+        "ns5-ch39",
+        "ns5-ch50"
+      ],
+      "locator": "Chapter 39: The Claw of the Conciliator Again; Chapter 50: Darkness in the House of Day"
+    },
+    {
+      "id": "lnk-claw-miles",
+      "from": "rp-claw-bootstrap",
+      "to": "cm-jonas-in-miles",
+      "kind": "triggers",
+      "label": "revives highway dead",
+      "note": "Pressing the bare thorn to a dead infantryman’s brow awakens cyborg sailor Jonas inside Miles’s revived body.",
+      "refs": [
+        "ns4-ch02",
+        "ns4-ch06"
+      ],
+      "locator": "Chapter 2: the living soldier, pp. 253–257; Chapter 6: miles, foila, melito, and hallvard, pp. 274–281"
+    },
+    {
+      "id": "lnk-terminus-claw",
+      "from": "rp-terminus-est",
+      "to": "rp-claw-bootstrap",
+      "kind": "coincides",
+      "label": "shattered at Diuturna",
+      "note": "One lake shore holds both losses: Terminus Est breaks on Baldanders’s mace as the sapphire shatters off the Claw.",
+      "refs": [
+        "ns3-ch37",
+        "ns3-ch38"
+      ],
+      "locator": "Chapter 37: terminus est, pp. 232–235; Chapter 38: the claw, pp. 236–240"
+    },
+    {
+      "id": "lnk-mirrors-coffer",
+      "from": "rp-inire-mirrors",
+      "to": "ms-lead-coffer",
+      "kind": "carries",
+      "label": "starship mirror-sails",
+      "note": "Father Inire’s mirror physics scales up into Tzadkiel’s silver sails, carrying Severian and his lead coffer beyond Briah.",
+      "refs": [
+        "ns1-ch20",
+        "ns5-ch01",
+        "ns5-ch04"
+      ],
+      "locator": "Chapter 20: father inire’s mirrors, pp. 150–157; Chapter 1: The Mainmast"
+    },
+    {
+      "id": "lnk-claw-typhon",
+      "from": "rp-claw-bootstrap",
+      "to": "cm-typhon-to-pas",
+      "kind": "bridges_arcs",
+      "label": "Mount Typhon link",
+      "note": "On Mount Typhon, Severian both slays the waking tyrant and earlier seeds the Claw before Typhon’s scan sails off as Pas.",
+      "refs": [
+        "ns3-ch26",
+        "ns5-ch39",
+        "ls2-ch11"
+      ],
+      "locator": "Chapter 26: the eyes of the world, pp. 167–172; Chapter 39: The Claw of the Conciliator Again"
+    },
+    {
+      "id": "lnk-typhon-hardware",
+      "from": "cm-typhon-to-pas",
+      "to": "rp-exodus-hardware",
+      "kind": "built",
+      "label": "starcrosser & cards",
+      "note": "Typhon’s scanned persona builds the hollow-asteroid Whorl, stamps cargo seals, and embeds lander avionics inside gold cards.",
+      "refs": [
+        "ls2-ch09",
+        "ls2-ch10",
+        "ss2-ch25"
+      ],
+      "locator": "Chapter 9: IN DREAMS LIKE DEATH; Chapter 10: ON THE BELLY OF THE WHORL"
+    },
+    {
+      "id": "lnk-book-silk-defense",
+      "from": "ms-book-of-silk",
+      "to": "ms-my-defense",
+      "kind": "corrects",
+      "label": "secondhand sources",
+      "note": "Horn’s postscript breaks the Long Sun’s third-person facade by exposing his informants, grudges, and omissions.",
+      "refs": [
+        "ls4-ch16",
+        "ls4-my-defense"
+      ],
+      "locator": "Chapter 16: EXODUS FROM THE LONG SUN; MY DEFENSE"
+    },
+    {
+      "id": "lnk-rose-defense",
+      "from": "cm-rose-in-marble",
+      "to": "ms-my-defense",
+      "kind": "leaks_into",
+      "label": "Marble misnamed Mint",
+      "note": "Right as Rose’s transplanted ears speak through Marble in the tunnel, Horn’s text slips and prints “Maytera Mint.”",
+      "refs": [
+        "ls4-my-defense",
+        "ss1-ch03"
+      ],
+      "locator": "MY DEFENSE; Chapter 3: THE SIBYL AND THE SORCERESS"
+    },
+    {
+      "id": "lnk-proxies-quetzal",
+      "from": "cm-chem-proxies",
+      "to": "rp-quetzal-mask",
+      "kind": "contrasts",
+      "label": "metal vs. blood mask",
+      "note": "While oligarchs rule behind metal chem shells, Prolocutor Quetzal hides an alien predator behind daily rouge and powder.",
+      "refs": [
+        "ls4-ch01",
+        "ls3-ch01",
+        "ls4-my-defense"
+      ],
+      "locator": "Chapter 1: BACK FROM DEATH; Chapter 1: THE SLAVES OF SCYLLA"
+    },
+    {
+      "id": "lnk-quetzal-inhumi",
+      "from": "rp-quetzal-mask",
+      "to": "cm-inhumi-imprint",
+      "kind": "unmasks",
+      "label": "Green blood mimicry",
+      "note": "Quetzal’s decades as Viron’s prelate foreshadow Krait’s secret that inhumi build human minds from human blood.",
+      "refs": [
+        "ls4-my-defense",
+        "ss2-ch23",
+        "ss3-ch15"
+      ],
+      "locator": "MY DEFENSE; Chapter 23: WHY ARE THE INHUMI LIKE US?"
+    },
+    {
+      "id": "lnk-azoth-silkhorn",
+      "from": "rp-azoth-voided-cross",
+      "to": "cm-silkhorn-bargain",
+      "kind": "follows",
+      "label": "Hyacinth’s blade kept",
+      "note": "Secret possession of Hyacinth’s crimson-gemmed azoth anchors Silk’s past inside the amnesiac traveler claiming to be Horn.",
+      "refs": [
+        "ss1-ch01",
+        "ss3-ch01",
+        "ss3-ch16"
+      ],
+      "locator": "Chapter 1: HORN’S BOOK; Chapter 1: THE BLOODSTAINED MEN"
+    },
+    {
+      "id": "lnk-silkhorn-proof",
+      "from": "cm-silkhorn-bargain",
+      "to": "rp-oreb-hyacinth-proof",
+      "kind": "exposes",
+      "label": "Oreb & wild hyacinth",
+      "note": "Though Horn’s spirit entered Silk’s body in Endroad, Oreb’s cries and Remora’s scorched book compel Silk’s recognition.",
+      "refs": [
+        "ss2-ch08",
+        "ss3-ch04",
+        "ss3-ch20"
+      ],
+      "locator": "Chapter 8: MY SECOND STORY: THE MAN WHO RETURNED; Chapter 4: HE IS SILK"
+    },
+    {
+      "id": "lnk-notebooks-coeditors",
+      "from": "ms-gaonese-notebooks",
+      "to": "ms-lizard-coeditors",
+      "kind": "handed_off",
+      "label": "patched oral chapters",
+      "note": "When SilkHorn stops writing on Lizard Island, his sons and their wives patch unwritten Whorl travels from speech.",
+      "refs": [
+        "ss3-ch15",
+        "ss3-afterword"
+      ],
+      "locator": "Chapter 15: HOME; Afterword"
+    },
+    {
+      "id": "lnk-coeditors-remora",
+      "from": "ms-lizard-coeditors",
+      "to": "ms-remora-afterword",
+      "kind": "sealed_by",
+      "label": "shriving withheld",
+      "note": "Patera Remora gives the co-editors his final garden meeting yet leaves the protagonist’s private confession permanently sealed.",
+      "refs": [
+        "ss3-ch20",
+        "ss3-afterword"
+      ],
+      "locator": "Chapter 20: THE WEDDING; Afterword"
+    },
+    {
+      "id": "lnk-inhumi-notebooks",
+      "from": "cm-inhumi-imprint",
+      "to": "ms-gaonese-notebooks",
+      "kind": "haunts",
+      "label": "oath hides secret",
+      "note": "Bound by Silk’s airship oath to dying Krait, SilkHorn withholds the inhumi blood secret across three hundred pages.",
+      "refs": [
+        "ss1-ch16",
+        "ss2-ch05",
+        "ss3-ch15"
+      ],
+      "locator": "Chapter 16: NORTHWEST; Chapter 5: IN GREEN’S JUNGLE"
+    }
+  ],
+  "presets": [
+    {
+      "id": "narrator-mask-veil",
+      "label": "Narrator mask veil",
+      "lens_id": "lens-memory-traps",
+      "hypotheses": {
+        "narrator-veil": true,
+        "silkhorn-convergence": false,
+        "first-severian-loop": false
+      },
+      "item_ids": [
+        "ms-house-absolute",
+        "ms-gw-translator",
+        "rp-memory-slips",
+        "rp-dorcas-ouen",
+        "ms-my-defense",
+        "rp-quetzal-mask",
+        "rp-oreb-hyacinth-proof",
+        "ms-remora-afterword"
+      ],
+      "note": "Exposes slips, quiet omissions, and masked identities across Severian’s memoir, Horn’s defense, and SilkHorn’s journals.",
+      "refs": [
+        "ns1-ch01",
+        "ns4-ch37",
+        "ls4-my-defense",
+        "ss3-ch20"
+      ]
+    },
+    {
+      "id": "three-scribes-chain",
+      "label": "Three nested chronicles",
+      "lens_id": "lens-scribe-chains",
+      "hypotheses": {
+        "narrator-veil": true,
+        "silkhorn-convergence": false,
+        "first-severian-loop": false
+      },
+      "item_ids": [
+        "ms-house-absolute",
+        "ms-lead-coffer",
+        "ms-gw-translator",
+        "ms-brown-book",
+        "ms-book-of-silk",
+        "ms-my-defense",
+        "ms-gaonese-notebooks",
+        "ms-lizard-coeditors",
+        "ms-remora-afterword"
+      ],
+      "note": "Traces every volume’s physical paper, cast-away coffer, co-author handoff, and editorial veil across all twelve books.",
+      "refs": [
+        "ns4-ch38",
+        "ns5-ch02",
+        "ls4-my-defense",
+        "ss3-afterword"
+      ]
+    },
+    {
+      "id": "five-mind-transfers",
+      "label": "Five mind transfers",
+      "lens_id": "lens-mind-transfers",
+      "hypotheses": {
+        "narrator-veil": true,
+        "silkhorn-convergence": true,
+        "first-severian-loop": false
+      },
+      "item_ids": [
+        "cm-alzabo-thecla",
+        "cm-autarch-phial",
+        "cm-jonas-in-miles",
+        "cm-typhon-to-pas",
+        "cm-rose-in-marble",
+        "cm-chem-proxies",
+        "cm-silkhorn-bargain",
+        "cm-inhumi-imprint"
+      ],
+      "note": "Compares alzabo ingestion, digitized tyrants, chem transplants, Neighbor spirit transfer, and inhumi blood-imprinting side by side.",
+      "refs": [
+        "ns2-ch11",
+        "ns4-ch29",
+        "ls2-ch11",
+        "ss2-ch08",
+        "ss3-ch15"
+      ]
+    },
+    {
+      "id": "silkhorn-identity-test",
+      "label": "The SilkHorn riddle",
+      "lens_id": "lens-memory-traps",
+      "hypotheses": {
+        "narrator-veil": true,
+        "silkhorn-convergence": true,
+        "first-severian-loop": false
+      },
+      "item_ids": [
+        "ms-book-of-silk",
+        "ms-gaonese-notebooks",
+        "cm-silkhorn-bargain",
+        "cm-inhumi-imprint",
+        "rp-azoth-voided-cross",
+        "rp-oreb-hyacinth-proof",
+        "ms-lizard-coeditors",
+        "ms-remora-afterword"
+      ],
+      "note": "Weighs Horn’s death in Green’s lander against Silk’s tall frame, Oreb’s recognition, and the wild-hyacinth verse.",
+      "refs": [
+        "ss1-ch09",
+        "ss2-ch08",
+        "ss2-ch19",
+        "ss3-ch01",
+        "ss3-ch20"
+      ]
+    },
+    {
+      "id": "new-sun-time-loop",
+      "label": "Stone town & bootstrap claw",
+      "lens_id": "lens-relic-mechanics",
+      "hypotheses": {
+        "narrator-veil": true,
+        "silkhorn-convergence": false,
+        "first-severian-loop": true
+      },
+      "item_ids": [
+        "cm-three-severians",
+        "rp-claw-bootstrap",
+        "rp-terminus-est",
+        "rp-inire-mirrors",
+        "ms-lead-coffer",
+        "cm-typhon-to-pas",
+        "rp-exodus-hardware"
+      ],
+      "note": "Connects First Severian, three physical bodies, the blood-thorn gifted to Typhon’s Chiliarch, and Urth’s bridge to the Whorl.",
+      "refs": [
+        "ns4-ch38",
+        "ns5-ch39",
+        "ns5-ch50",
+        "ls2-ch11"
+      ]
+    }
+  ],
+  "tours": [
+    {
+      "id": "tour-traps-of-memory",
+      "title": "Traps of Perfect Memory",
+      "note": "Seven cracks where narrators’ confident masks slip against concrete objects, dates, and bystander testimony.",
+      "visits": [
+        {
+          "id": "traps/pikes-and-coin",
+          "item_id": "rp-memory-slips",
+          "label": "Roche’s pikes and Vodalus’s coin",
+          "locator": "NS1 Ch. 1, p. 6; Ch. 3, p. 22",
+          "note": "Moments after boasting he loses nothing, Severian credits Drotte for Roche’s remark and soon admits forgetting Vodalus’s gold coin.",
+          "refs": [
+            "ns1-ch01",
+            "ns1-ch03"
+          ]
+        },
+        {
+          "id": "traps/house-azure-jolenta",
+          "item_id": "rp-memory-slips",
+          "label": "House Azure blanks and altered Jolenta",
+          "locator": "NS1 Ch. 9, p. 74; Ch. 34, p. 246; NS2 Ch. 31, p. 504",
+          "note": "Severian cannot recall choosing false Thecla in the blue hall and fails to recognize transformed waitress Jolenta until lightning strikes her corpse.",
+          "refs": [
+            "ns1-ch09",
+            "ns1-ch34",
+            "ns2-ch31"
+          ]
+        },
+        {
+          "id": "traps/locket-of-cas",
+          "item_id": "rp-dorcas-ouen",
+          "label": "Waiter Ouen’s cloisonné locket",
+          "locator": "NS1 Ch. 22, p. 166; NS4 Ch. 37, pp. 487–490",
+          "note": "Having only pretended to read Cas’s burial scroll, Severian later sees Dorcas inside Ouen’s locket and flees without speaking their kinship.",
+          "refs": [
+            "ns1-ch22",
+            "ns4-ch37"
+          ]
+        },
+        {
+          "id": "traps/unspoken-road-demons",
+          "item_id": "ms-gw-translator",
+          "label": "Miles’s silence, demons, and spring stars",
+          "locator": "NS4 Ch. 3–4; NS5 Ch. 48, App.",
+          "note": "Miles insists Severian never talked on the moonlit highway, Severian forgets demons spoke the Flood prophecy, and G.W. misstates Stone Town’s season.",
+          "refs": [
+            "ns4-ch03",
+            "ns4-ch04",
+            "ns5-ch48",
+            "ns5-unit53"
+          ]
+        },
+        {
+          "id": "traps/horn-secondhand-defense",
+          "item_id": "ms-my-defense",
+          "label": "Horn’s secondhand portraits and Mint slip",
+          "locator": "LS4 My Defense",
+          "note": "Defending his Silk chronicle, Horn admits never speaking with Blood or seeing Crane, then accidentally names tearless chem Marble as Mint.",
+          "refs": [
+            "ls4-my-defense"
+          ]
+        },
+        {
+          "id": "traps/quetzal-powder-override",
+          "item_id": "rp-quetzal-mask",
+          "label": "Powdered cheeks and sickbay override",
+          "locator": "LS3 Ch. 1; LS4 My Defense",
+          "note": "Patera Quetzal masks alien bone with daily rouge until his unveiled corpse in the lander sickbay makes the monitor overrule Green for Blue.",
+          "refs": [
+            "ls3-ch01",
+            "ls4-my-defense"
+          ]
+        },
+        {
+          "id": "traps/bald-joke-wild-hyacinth",
+          "item_id": "rp-oreb-hyacinth-proof",
+          "label": "Thick hair and wild-hyacinth verse",
+          "locator": "SS3 Ch. 15, Ch. 20",
+          "note": "SilkHorn jokes he is bald until Vadsig points to his long hair, and Remora’s scorched Sun Street scripture finally restores Silk’s name.",
+          "refs": [
+            "ss3-ch15",
+            "ss3-ch20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-five-mind-transfers",
+      "title": "Five Ways a Mind Crosses",
+      "note": "Compares every biological, digital, mechanical, psychic, and blood-borne mind transfer across twelve volumes.",
+      "visits": [
+        {
+          "id": "transfers/thecla-feast",
+          "item_id": "cm-alzabo-thecla",
+          "label": "Crystal goblet at Vodalus’s feast",
+          "locator": "NS2 Ch. 11, p. 342; NS4 Ch. 25, p. 406",
+          "note": "Mixing cranial-gland extract with Thecla’s flesh leaves her autonomous ego alive inside Severian, bursting out involuntarily when wall-hanging shadows fall.",
+          "refs": [
+            "ns2-ch11",
+            "ns4-ch25"
+          ]
+        },
+        {
+          "id": "transfers/autarch-neck-phial",
+          "item_id": "cm-autarch-phial",
+          "label": "Old Autarch’s roadside succession phial",
+          "locator": "NS4 Ch. 29–30, pp. 429–435",
+          "note": "Lifting the chained vial from the dying Autarch’s neck floods Severian with past sovereigns—soon leaking House Absolute kitchen boyhood into his own voice.",
+          "refs": [
+            "ns4-ch29",
+            "ns4-ch30"
+          ]
+        },
+        {
+          "id": "transfers/jonas-miles-wellerism",
+          "item_id": "cm-jonas-in-miles",
+          "label": "Jaguar proverb on a revived tongue",
+          "locator": "NS4 Ch. 4, p. 265; Ch. 6, p. 276",
+          "note": "After the bare Claw wakes a dead soldier, Miles tells Jonas’s steel-face animal jokes and turns vacant at news of Jolenta’s death.",
+          "refs": [
+            "ns4-ch04",
+            "ns4-ch06"
+          ]
+        },
+        {
+          "id": "transfers/typhon-scanned-pas",
+          "item_id": "cm-typhon-to-pas",
+          "label": "Two-headed Pas reclaims Mainframe",
+          "locator": "NS3 Ch. 25; LS2 Ch. 11; LS4 Ch. 10",
+          "note": "Digitized tyrant Typhon returns through the Sacred Window over Sand’s sacrifice, flashing one majestic head beside Piaton’s gasping face as Echidna burns.",
+          "refs": [
+            "ns3-ch25",
+            "ls2-ch11",
+            "ls4-ch10"
+          ]
+        },
+        {
+          "id": "transfers/rose-parts-marble",
+          "item_id": "cm-rose-in-marble",
+          "label": "Maytera Rose’s salvaged hand and ears",
+          "locator": "LS3 Ch. 4, Ch. 10; SS1 Ch. 3",
+          "note": "Installing dead Rose’s hardware onto aging chem Marble lets Rose’s voice resurface on Sun Street and Mucor’s Rock to claim Blood and scold Marble.",
+          "refs": [
+            "ls3-ch04",
+            "ls3-ch10",
+            "ss1-ch03"
+          ]
+        },
+        {
+          "id": "transfers/lemur-autonomous-proxy",
+          "item_id": "cm-chem-proxies",
+          "label": "Councillor Lemur’s orphaned metal double",
+          "locator": "LS4 Ch. 1, Ch. 14",
+          "note": "Bedridden councillors teleoperate synthetic doubles so seamlessly that Lemur’s chem kept ruling Viron years after biological Lemur had quietly died.",
+          "refs": [
+            "ls4-ch01",
+            "ls4-ch14"
+          ]
+        },
+        {
+          "id": "transfers/inhumi-blood-mirrors",
+          "item_id": "cm-inhumi-imprint",
+          "label": "Salica’s memories inside dying Fava",
+          "locator": "SS2 Ch. 9, Ch. 20; SS3 Ch. 15",
+          "note": "Draining Salica’s blood gives Fava her Grandecitta youth and a human interior spirit—confirming Jahlee’s confession that inhumi minds are borrowed from blood.",
+          "refs": [
+            "ss2-ch09",
+            "ss2-ch20",
+            "ss3-ch15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-nested-manuscripts",
+      "title": "How Three Chronicles Reached Us",
+      "note": "Walks the physical handoff from stolen cell book and welded coffer to Lizard Island copyists and Remora’s silence.",
+      "visits": [
+        {
+          "id": "scribes/ultans-brown-pages",
+          "item_id": "ms-brown-book",
+          "label": "Blank rear leaves of Thecla’s book",
+          "locator": "NS1 Ch. 13, p. 103; NS4 Ch. 18, p. 352",
+          "note": "Stolen from Thecla’s oubliette cell, Ultan’s brown book doubles as Severian’s field notebook when he drafts the lazaret stories onto its final leaves.",
+          "refs": [
+            "ns1-ch13",
+            "ns4-ch18"
+          ]
+        },
+        {
+          "id": "scribes/clerestory-to-coffer",
+          "item_id": "ms-lead-coffer",
+          "label": "Drowned original vs. welded lead box",
+          "locator": "NS4 Ch. 38, p. 491; NS5 Ch. 1–2",
+          "note": "Severian sends his clerestory original to Ultan’s doomed library, then fuses a shipboard memory copy in lead and flings it beyond Briah.",
+          "refs": [
+            "ns4-ch38",
+            "ns5-ch01",
+            "ns5-ch02"
+          ]
+        },
+        {
+          "id": "scribes/gw-archaic-english",
+          "item_id": "ms-gw-translator",
+          "label": "G.W.’s seven-year archaic rendering",
+          "locator": "NS1 Ch. 35 App.; NS4 App., pp. 495–497",
+          "note": "Refusing coined words, G.W. drapes energy rifles and starships in archaic blades and hulls, leaving readers to decode three weapon tiers.",
+          "refs": [
+            "ns1-ch35",
+            "ns4-appendix"
+          ]
+        },
+        {
+          "id": "scribes/lizard-paper-gospel",
+          "item_id": "ms-book-of-silk",
+          "label": "Airship pledge and runnerwood fair copy",
+          "locator": "LS4 Ch. 15; SS1 Ch. 2, Ch. 4",
+          "note": "Vowed atop Saba’s gondola roof and neatly fair-copied by Nettle on handmade paper, Horn’s chronicle builds a colonial cult around Silk.",
+          "refs": [
+            "ls4-ch15",
+            "ss1-ch02",
+            "ss1-ch04"
+          ]
+        },
+        {
+          "id": "scribes/bandit-paper-quills",
+          "item_id": "ms-gaonese-notebooks",
+          "label": "Burned-shop case and bandit paper bale",
+          "locator": "SS1 Ch. 1, Ch. 9; SS3 Ch. 1",
+          "note": "Writing with Oreb’s shed quills and his father’s salvaged pen case, SilkHorn marks breaks with three-whorl sketches until paper runs low.",
+          "refs": [
+            "ss1-ch01",
+            "ss1-ch09",
+            "ss3-ch01"
+          ]
+        },
+        {
+          "id": "scribes/four-or-three-editors",
+          "item_id": "ms-lizard-coeditors",
+          "label": "Four Lizard Island editors say three",
+          "locator": "SS3 Ch. 15, Ch. 19, Afterword",
+          "note": "Where SilkHorn’s handwriting ends, Hoof adds Urth dream-travel and four co-editors invent all titles while reconstructing unwritten Whorl journeys orally.",
+          "refs": [
+            "ss3-ch15",
+            "ss3-ch19",
+            "ss3-afterword"
+          ]
+        },
+        {
+          "id": "scribes/sealed-shriving-seanettle",
+          "item_id": "ms-remora-afterword",
+          "label": "Remora’s secret and Daisy’s telescope",
+          "locator": "SS3 Ch. 20, Afterword",
+          "note": "Patera Remora guards the final shriving behind clerical privilege while Daisy logs the Seanettle’s departure and tracks the fading Whorl through glass.",
+          "refs": [
+            "ss3-ch20",
+            "ss3-afterword"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-loops-and-hardware",
+      "title": "Time Loops & Hidden Engines",
+      "note": "Follows bootstrap relics, multi-body loops, mirror propulsion, and starship machinery hiding under ancient ritual.",
+      "visits": [
+        {
+          "id": "loops/triskele-before-claw",
+          "item_id": "rp-claw-bootstrap",
+          "label": "Triskele revived two years before Claw",
+          "locator": "NS4 Ch. 38, p. 493; NS5 Ch. 41",
+          "note": "Severian casually recalls reviving three-legged Triskele long before touching the Claw—confirmed later when an assassin revives involuntarily without any thorn.",
+          "refs": [
+            "ns4-ch38",
+            "ns5-ch41"
+          ]
+        },
+        {
+          "id": "loops/diuturna-blade-sapphire",
+          "item_id": "rp-terminus-est",
+          "label": "Shattered sword and broken sapphire",
+          "locator": "NS3 Ch. 37–38, pp. 233–239",
+          "note": "At Baldanders’s ruined castle, Terminus Est explodes on a glowing mace while the Claw’s cracked gem drops away to expose a bare black thorn.",
+          "refs": [
+            "ns3-ch37",
+            "ns3-ch38"
+          ]
+        },
+        {
+          "id": "loops/mount-typhon-gift",
+          "item_id": "rp-claw-bootstrap",
+          "label": "Dune thorn gifted to Typhon’s guards",
+          "locator": "NS4 Ch. 31, p. 441; NS5 Ch. 20, Ch. 39",
+          "note": "Soaked in Severian’s blood and carried in Dorcas’s pouch, a plain coastal rose thorn travels back to Mount Typhon to begin the Claw’s history.",
+          "refs": [
+            "ns4-ch31",
+            "ns5-ch20",
+            "ns5-ch39"
+          ]
+        },
+        {
+          "id": "loops/three-severians-tomb",
+          "item_id": "cm-three-severians",
+          "label": "Breathing corpse inside Apu-Punchau’s house",
+          "locator": "NS5 Ch. 50–51",
+          "note": "Reconstituted after strangling, the third Severian hears his second body begin breathing under White Fountain light and flees through time to become Ushas’s Sleeper.",
+          "refs": [
+            "ns5-ch50",
+            "ns5-ch51"
+          ]
+        },
+        {
+          "id": "loops/mirrors-to-starships",
+          "item_id": "rp-inire-mirrors",
+          "label": "Specula physics scaled into silver sails",
+          "locator": "NS1 Ch. 20, p. 155; NS5 Ch. 4",
+          "note": "Father Inire’s nursery lessons on coherent waves explain Tzadkiel’s curved parallel foil sails, which both ride starlight and pull apports from afar.",
+          "refs": [
+            "ns1-ch20",
+            "ns5-ch04"
+          ]
+        },
+        {
+          "id": "loops/cards-in-lander-rack",
+          "item_id": "rp-exodus-hardware",
+          "label": "Money cards slotted into lander avionics",
+          "locator": "LS2 Ch. 9–10; LS4 Ch. 16; SS2 Ch. 25",
+          "note": "Mamelta slots Viron’s gold-labyrinth cards straight into a berthed lander rack, stripping religious awe from Pas’s cargo seals and hollow-asteroid ship.",
+          "refs": [
+            "ls2-ch09",
+            "ls2-ch10",
+            "ls4-ch16",
+            "ss2-ch25"
+          ]
+        },
+        {
+          "id": "loops/ring-to-endroad-coffin",
+          "item_id": "cm-silkhorn-bargain",
+          "label": "Seawrack’s ring to Hyacinth’s open coffin",
+          "locator": "SS2 Ch. 8; SS3 Ch. 1, Ch. 4",
+          "note": "Gazing through Seawrack’s ring from Green’s canted lander calls a Neighbor who transfers dying Horn into Silk’s bleeding frame beside Hyacinth’s coffin.",
+          "refs": [
+            "ss2-ch08",
+            "ss3-ch01",
+            "ss3-ch04"
+          ]
+        }
+      ]
+    }
+  ]
+}

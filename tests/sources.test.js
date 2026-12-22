@@ -927,10 +927,11 @@ test("repository sources/registry.json is valid and check-sources.js exits 0", (
   assert.deepEqual(Object.keys(reg.groups).sort(), [
     "coldfire",
     "pirate-freedom",
+    "solar-cycle",
     "sorcerers-house",
     "wizard-knight",
   ]);
-  assert.deepEqual(reg.planned_groups, ["solar-cycle", "malazan"]);
+  assert.deepEqual(reg.planned_groups, ["malazan"]);
 
   const report = checkSources();
   assert.equal(report.ok, true, report.errors.join("\n"));

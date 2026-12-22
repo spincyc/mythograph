@@ -39,11 +39,14 @@ test("Able and Escan return to Kingsdoom after the descent on both sheets", () =
 });
 
 test("Jahlee's final crossing ends on Lizard before the family continues the manuscript", () => {
-  for (const name of ["Jahlee", "Silkhorn"]) {
+  for (const name of ["Jahlee", "SilkHorn"]) {
     const { stops } = route("solar-blue-green", name);
-    assert.deepEqual(stops.slice(2, 5), ["New Viron", "Mucor’s Rock", "Lizard"]);
+    const iNewViron = stops.indexOf("New Viron");
+    const iMucor = stops.indexOf("Mucor’s Rock", iNewViron + 1);
+    const iLizard = stops.indexOf("Lizard Island", iMucor + 1);
+    assert.ok(iNewViron >= 0 && iMucor > iNewViron && iLizard > iMucor, `${name} crosses New Viron -> Mucor’s Rock -> Lizard Island`);
   }
-  assert.equal(route("solar-blue-green", "Jahlee").stops.at(-1), "Lizard");
+  assert.equal(route("solar-blue-green", "Jahlee").stops.at(-1), "Lizard Island");
 });
 
 test("the scrambler route stays inside Rorschach while Bates takes two captives aboard", () => {

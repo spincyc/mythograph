@@ -160,11 +160,21 @@ function collectTours(list, routeNames, visitIds) {
   for (const tour of list) {
     if (!tour || typeof tour !== "object") continue;
     if (typeof tour.name === "string" && tour.name) routeNames.add(tour.name);
+    if (typeof tour.title === "string" && tour.title) routeNames.add(tour.title);
     for (const alias of tour.aliases || []) {
       if (typeof alias === "string" && alias) routeNames.add(alias);
     }
     for (const visit of tour.visits || []) {
       if (visit && typeof visit.id === "string" && visit.id) visitIds.add(visit.id);
+    }
+    for (const step of tour.steps || []) {
+      if (step && typeof step.id === "string" && step.id) {
+        visitIds.add(step.id);
+        if (typeof tour.id === "string" && tour.id) visitIds.add(`${tour.id}/${step.id}`);
+      }
+    }
+    if (Array.isArray(tour.routes)) {
+      collectTours(tour.routes, routeNames, visitIds);
     }
   }
 }
@@ -490,7 +500,10 @@ function validateSeparatedGroup(groupId, regEntry, opts) {
   for (const arrKey of ["calendar_seams", "eras", "tracks", "spans", "events", "frame_interruptions", "links", "tours"]) {
     if (!Array.isArray(chronology[arrKey])) errors.push(`${chLabel}: "${arrKey}" must be an array`);
   }
-  catalogs.eras = checkUniqueIds(chronology.eras, chLabel, "eras", errors);
+  catalogs.eras = new Set([
+    ...checkUniqueIds(chronology.eras, chLabel, "eras", errors),
+    ...(Array.isArray(entities.eras) ? entities.eras.map((x) => x?.id).filter(Boolean) : []),
+  ]);
   catalogs.tracks = checkUniqueIds(chronology.tracks, chLabel, "tracks", errors);
   catalogs.spans = new Set((chronology.spans || []).map((s) => s?.id).filter(Boolean));
   catalogs.events = checkUniqueIds(chronology.events, chLabel, "events", errors);
@@ -523,7 +536,11 @@ function validateSeparatedGroup(groupId, regEntry, opts) {
   catalogs.hypotheses = checkUniqueIds(structures.hypotheses, sLabel, "hypotheses", errors);
   catalogs.systems = checkUniqueIds(structures.systems_and_motifs, sLabel, "systems_and_motifs", errors);
   catalogs.items = checkUniqueIds(structures.items, sLabel, "items", errors);
-  catalogs.presets = checkUniqueIds(structures.presets, sLabel, "presets", errors);
+  catalogs.presets = new Set([
+    ...checkUniqueIds(structures.presets, sLabel, "presets", errors),
+    ...(Array.isArray(entities.presets) ? entities.presets.map((x) => x?.id).filter(Boolean) : []),
+    ...(Array.isArray(chronology.presets) ? chronology.presets.map((x) => x?.id).filter(Boolean) : []),
+  ]);
   const structureLinkIds = new Set((structures.links || []).map((l) => l?.id).filter(Boolean));
   for (const item of structures.items || []) {
     if (!item || typeof item !== "object") continue;

@@ -45,7 +45,7 @@ test("every genealogy tour places each distinct stop beside a card, clear of all
 test("an itinerary cannot introduce family ties or reveal disabled overlays in SVG or Canvas", () => {
   const data = chart("solar-cycle-genealogy");
   const c = data.styles.parchment;
-  const routes = [{ name: "Tour", stops: ["Merryn", "Valeria"] }];
+  const routes = [{ name: "Tour", stops: ["Baldanders", "Valeria"] }];
   assert.deepEqual(trips.legs(data, routes[0]), []);
   assert.deepEqual(trips.compute(data, routes, c, 1).highlights, []);
 
