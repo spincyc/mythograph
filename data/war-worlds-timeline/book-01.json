@@ -1,602 +1,409 @@
 {
   "title": "The War of the Worlds",
-  "limits": "Numbers follow the telling. The bands separate what each brother saw, the narrator’s companions, news in circulation and the narrator’s later reconstruction. The bar marks a stay through the night and into the next afternoon.",
+  "unit": "book",
+  "series": "The War of the Worlds",
+  "limits": "Internal day count (Friday Day 1 through Primrose Hill Day ~21) aligned to unstated summer month and 1894-to-post-war bookends.",
+  "sources": [
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 1",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 2",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 5",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 12",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 15",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 14",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 16",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 17",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 4",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 8",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 10",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 6",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 10",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 13",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 5",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 6",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 7",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 9",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 11",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 2",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 3"
+  ],
   "routes": [
     {
-      "name": "Reconstruction",
-      "tint": "#634b75",
-      "note": "The narrator assembles what happened beyond his sight and returns to questions the survivors still debate. Read the early scenes at the time of the events he reconstructs.",
+      "name": "Complete 21-Day Invasion",
       "major": true,
-      "refs": [0, 2, 6, 8, 14, 17, 26, 27],
+      "tint": "#cf5b43",
+      "time": "Day -10, midnight – Six years later",
+      "note": "Track every major flare, battle, panic shift, and reversal from Ottershaw to the Epilogue.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "stops": [
-        "2 · A streak", "3 · Sand pits", "8 · Chobham Road", "11 · Another fall", "24 · Two batteries",
-        "28 · At the Pool", "51 · Others first", "53 · Three lost days", "57 · Carver’s case"
+        "Midnight vigil at Ottershaw",
+        "Cylinder #1 lands at Horsell",
+        "Heat-Ray kills deputation",
+        "Tripod felled at Shepperton",
+        "First Black Smoke barrage",
+        "Monday dawn Black Smoke alarm",
+        "HMS Thunder Child sacrifice",
+        "Death of Curate & coal cellar",
+        "Martians slain by bacteria",
+        "Open science & Venus warning"
       ],
       "visits": [
         {
-          "id": "record/missed",
-          "place": "2 · A streak",
-          "label": "Before dawn",
-          "locator": "I.2 · 312–30",
-          "note": "Two named observers supply the view missing from the study at Maybury.",
-          "refs": [0, 2]
+          "id": "tour-complete-invasion/ev-ottershaw-vigil-1",
+          "place": "Midnight vigil at Ottershaw",
+          "label": "Night sky warning",
+          "locator": "Book I, Ch. 1",
+          "note": "Begin at Ogilvy’s dome watching silent green flashes streak off the Martian disk.",
+          "refs": [
+            0
+          ]
         },
         {
-          "id": "record/find",
-          "place": "3 · Sand pits",
-          "label": "Friday dawn",
-          "locator": "I.2 · 332–40, 381–97, 422–32",
-          "note": "Their first account treats the occupants as men who need rescuing. The two searchers will themselves be lost at the pit.",
-          "refs": [0, 2]
+          "id": "tour-complete-invasion/ev-cyl1-impact-2",
+          "place": "Cylinder #1 lands at Horsell",
+          "label": "First landing",
+          "locator": "Book I, Ch. 2",
+          "note": "Dawn brings a scorched metal hull half-buried in the heather pits outside Woking.",
+          "refs": [
+            1
+          ]
         },
         {
-          "id": "record/crowd",
-          "place": "8 · Chobham Road",
-          "label": "Friday dusk",
-          "locator": "I.6 · 871–93, 920–35",
-          "note": "The crowd’s size is an estimate. The narrator asks the reader to imagine how casually the spectators had set out that evening.",
-          "refs": [0, 6]
+          "id": "tour-complete-invasion/ev-heat-ray-deputation-3",
+          "place": "Heat-Ray kills deputation",
+          "label": "Parley incinerated",
+          "locator": "Book I, Ch. 5",
+          "note": "Victorian faith in white flags evaporates in one invisible flash across Horsell Common.",
+          "refs": [
+            2
+          ]
         },
         {
-          "id": "record/second",
-          "place": "11 · Another fall",
-          "label": "After midnight",
-          "locator": "I.8 · 1137–42, 1194–97",
-          "note": "The scene widens from the dining room to the junction and the people awake outside at midnight.",
-          "refs": [0, 8]
+          "id": "tour-complete-invasion/ev-shepperton-kill-4",
+          "place": "Tripod felled at Shepperton",
+          "label": "First tripod down",
+          "locator": "Book I, Ch. 12",
+          "note": "Ambush artillery finally pierces a hood, proving the brass giants can be destroyed.",
+          "refs": [
+            3
+          ]
         },
         {
-          "id": "record/gunsight",
-          "place": "24 · Two batteries",
-          "label": "Sunday evening",
-          "locator": "I.15 · 2924–45, 2947–68",
-          "note": "He flags disagreements in the accounts of activity at Horsell. Hearing the guns gave him no view of either battery.",
-          "refs": [0, 14]
+          "id": "tour-complete-invasion/ev-halliford-smoke-5",
+          "place": "First Black Smoke barrage",
+          "label": "Black Smoke falls",
+          "locator": "Book I, Ch. 15",
+          "note": "Heavy chemical mist closes Surrey roads and pushes defeat across the Thames valley.",
+          "refs": [
+            4
+          ]
         },
         {
-          "id": "record/pool",
-          "place": "28 · At the Pool",
-          "label": "Monday",
-          "locator": "I.17 · 3732–46",
-          "note": "The brother is already north of the city. The scene of ships competing for passengers comes from a wider account of the flight.",
-          "refs": [0, 17]
+          "id": "tour-complete-invasion/ev-london-alarm-6",
+          "place": "Monday dawn Black Smoke alarm",
+          "label": "Great panic erupts",
+          "locator": "Book I, Ch. 14, 16",
+          "note": "Before Monday sunup, church bells spill six million Londoners onto every outbound lane.",
+          "refs": [
+            5,
+            6
+          ]
         },
         {
-          "id": "record/priority",
-          "place": "51 · Others first",
-          "label": "Previous night",
-          "locator": "II.9 · 6090–6104",
-          "note": "The revelation comes after the view from the hill. His account of what he saw can stand even as the claim to priority falls away.",
-          "refs": [0, 26]
+          "id": "tour-complete-invasion/ev-thunder-child-7",
+          "place": "HMS Thunder Child sacrifice",
+          "label": "Naval last stand",
+          "locator": "Book I, Ch. 17",
+          "note": "Off Foulness, one fearless torpedo ram buys open sea for the fleeing steamers.",
+          "refs": [
+            7
+          ]
         },
         {
-          "id": "record/gap",
-          "place": "53 · Three lost days",
-          "label": "After the hill",
-          "locator": "II.9 · 6090–95, 6113–22",
-          "note": "The rescuers can supply one scene from the lapse. There is no itinerary for the intervening days.",
-          "refs": [0, 26]
+          "id": "tour-complete-invasion/ev-curate-death-8",
+          "place": "Death of Curate & coal cellar",
+          "label": "Sheen turning point",
+          "locator": "Book II, Ch. 4",
+          "note": "Starvation and panic collide inside one kitchen wall until a metal probe sweeps the house.",
+          "refs": [
+            8
+          ]
         },
         {
-          "id": "record/carver",
-          "place": "57 · Carver’s case",
-          "label": "Epilogue",
-          "locator": "II.10 · 6267–82",
-          "note": "The distinction changes the force of the voice in the pit. The later examinations belong to his argument about causes.",
-          "refs": [0, 27]
+          "id": "tour-complete-invasion/ev-primrose-hill-9",
+          "place": "Martians slain by bacteria",
+          "label": "Silent deliverance",
+          "locator": "Book II, Ch. 8",
+          "note": "Microscopic Earth life succeeds where ninety-five-ton guns and fleets could not.",
+          "refs": [
+            9
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-epilogue-10",
+          "place": "Open science & Venus warning",
+          "label": "Restless peace",
+          "locator": "Book II, Ch. 10",
+          "note": "Human recovery shares a shadow with bright markings glimpsed across the evening sky.",
+          "refs": [
+            10
+          ]
         }
       ]
     },
     {
-      "name": "Reports",
-      "tint": "#396238",
-      "note": "Follow the news from Henderson’s first errand to the telegram that reaches Paris before the narrator climbs Primrose Hill.",
-      "major": true,
-      "refs": [0, 2, 6, 8, 15, 17, 26, 27],
+      "name": "Narrator’s Path",
+      "tint": "#4690a3",
+      "time": "Day -10, midnight – Days 22-28",
+      "note": "Follow the unnamed writer from calm stargazing through burial, ruin, and quiet recovery.",
+      "refs": [
+        0,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
       "stops": [
-        "4 · First wire", "10 · No reply", "20 · No more wires", "23 · The dispatch", "29 · Bread promised",
-        "52 · Paris informed", "54 · Leatherhead lost", "58 · Venus?"
+        "Midnight vigil at Ottershaw",
+        "Chobham Road stampede",
+        "Evacuation to Leatherhead",
+        "Walton meeting with Curate",
+        "Emergence into red Sheen",
+        "Man on Putney Hill",
+        "Recovery & Maybury reunion"
       ],
       "visits": [
         {
-          "id": "reports/wire",
-          "place": "4 · First wire",
-          "label": "Friday morning",
-          "locator": "I.2 · 434–48",
-          "note": "He goes to the gate for his newspaper. What the boy tells him sends him out to look for himself.",
-          "refs": [0, 2]
+          "id": "tour-narrator-lifeline/ev-ottershaw-vigil-1",
+          "place": "Midnight vigil at Ottershaw",
+          "label": "Curious observer",
+          "locator": "Book I, Ch. 1",
+          "note": "Starts out as a philosophical neighbour enjoying late-night astronomy with tea-time comfort.",
+          "refs": [
+            0
+          ]
         },
         {
-          "id": "reports/silence",
-          "place": "10 · No reply",
-          "label": "Friday night",
-          "locator": "I.6, I.8 · 882–84, 1117–20",
-          "note": "This second message concerns the opening. It travels by bicycle to the post office before the line to London enters the story.",
-          "refs": [0, 6, 8]
+          "id": "tour-narrator-lifeline/ev-chobham-stampede-2",
+          "place": "Chobham Road stampede",
+          "label": "Humbled witness",
+          "locator": "Book I, Ch. 6",
+          "note": "Narrow escape along the common strips away casual curiosity and fuels desperate flight.",
+          "refs": [
+            11
+          ]
         },
         {
-          "id": "reports/porters",
-          "place": "20 · No more wires",
-          "label": "Sunday",
-          "locator": "I.14 · 2606–21",
-          "note": "His source at the station runs dry just where the narrator’s story of the Thames battle begins.",
-          "refs": [0, 15]
+          "id": "tour-narrator-lifeline/ev-leatherhead-drive-3",
+          "place": "Evacuation to Leatherhead",
+          "label": "Painful parting",
+          "locator": "Book I, Ch. 10",
+          "note": "Duty to his wife pulls him east; duty to a borrowed horse lures him straight back.",
+          "refs": [
+            12
+          ]
         },
         {
-          "id": "reports/warning",
-          "place": "23 · The dispatch",
-          "label": "Before dawn",
-          "locator": "I.14 · 2805–13, 2871–90",
-          "note": "The order to flee reaches him in print. He has yet to come face to face with a Martian.",
-          "refs": [0, 15]
+          "id": "tour-narrator-lifeline/ev-walton-curate-4",
+          "place": "Walton meeting with Curate",
+          "label": "Burdened survivor",
+          "locator": "Book I, Ch. 13",
+          "note": "Emerging scalded from the Thames, he inherits a collapsing companion across Middlesex.",
+          "refs": [
+            13
+          ]
         },
         {
-          "id": "reports/bread",
-          "place": "29 · Bread promised",
-          "label": "Tuesday",
-          "locator": "I.17 · 3765–80",
-          "note": "The notice names a place where food is promised. The party keeps going east.",
-          "refs": [0, 17]
+          "id": "tour-narrator-lifeline/ev-sheen-escape-5",
+          "place": "Emergence into red Sheen",
+          "label": "Animal emergence",
+          "locator": "Book II, Ch. 5-6",
+          "note": "Half a month underground leaves him blinking at a reddened suburb emptied of masters.",
+          "refs": [
+            14,
+            15
+          ]
         },
         {
-          "id": "reports/paris",
-          "place": "52 · Paris informed",
-          "label": "While he hid",
-          "locator": "II.9 · 6095–6109",
-          "note": "He gives the time by reference to his night in the shelter. He learns of the celebrations later.",
-          "refs": [0, 26]
+          "id": "tour-narrator-lifeline/ev-putney-hill-6",
+          "place": "Man on Putney Hill",
+          "label": "Refuses illusion",
+          "locator": "Book II, Ch. 7",
+          "note": "Watching the Artilleryman drink breaks the spell of heroic underground daydreams.",
+          "refs": [
+            16
+          ]
         },
         {
-          "id": "reports/ruin",
-          "place": "54 · Leatherhead lost",
-          "label": "On recovery",
-          "locator": "II.9 · 6124–34",
-          "note": "This mark dates the telling. What the hosts heard about the town cannot settle the fate of the woman he left with her cousins.",
-          "refs": [0, 26]
-        },
-        {
-          "id": "reports/venus",
-          "place": "58 · Venus?",
-          "label": "Epilogue",
-          "locator": "II.10 · 6321–36",
-          "note": "A photograph of Mars and a light on Venus supply a resemblance. The landing remains a conjecture.",
-          "refs": [0, 27]
+          "id": "tour-narrator-lifeline/ev-reunion-7",
+          "place": "Recovery & Maybury reunion",
+          "label": "Unexpected grace",
+          "locator": "Book II, Ch. 9",
+          "note": "Returning to cold rubble turns grief upside down beside his open French window.",
+          "refs": [
+            17
+          ]
         }
       ]
     },
     {
-      "name": "Brother",
-      "tint": "#963924",
-      "note": "I.14–17. The medical student misses the Woking train and watches the exodus before he joins it. His brother retells his account.",
-      "major": true,
-      "refs": [0, 15, 14, 16, 17],
+      "name": "Brother’s Sea Escape",
+      "tint": "#d48236",
+      "time": "Day 3, Sat-Sun – Day 6, Wed 5 PM",
+      "note": "Trace the medical student’s brisk sprint from London skepticism to the North Sea.",
+      "refs": [
+        5,
+        6,
+        7
+      ],
       "stops": [
-        "18 · Morning papers",
-        "19 · No train",
-        "21 · Gun trucks",
-        "22 · Westminster Bridge",
-        "25 · A broken wheel",
-        "26 · The pony chaise",
-        "27 · A roadside halt",
-        "30 · Miss Elphinstone",
-        "31 · Chelmsford",
-        "32 · Thunder Child",
-        "33 · Off the coast"
+        "Brother reads London rumours",
+        "Monday dawn Black Smoke alarm",
+        "High Barnet rescue & jam",
+        "Cylinder #6 hits Wimbledon",
+        "HMS Thunder Child sacrifice"
       ],
       "visits": [
         {
-          "id": "brother/news",
-          "place": "18 · Morning papers",
-          "label": "Saturday morning",
-          "locator": "I.14 · 2519–33, 2546–51",
-          "note": "The telegram never reaches the narrator. The brother first treats a visit to the cylinder as a chance for sightseeing.",
-          "refs": [0, 15]
+          "id": "tour-brother-lifeline/ev-london-sunday-1",
+          "place": "Brother reads London rumours",
+          "label": "Paper-fed calm",
+          "locator": "Book I, Ch. 14",
+          "note": "Sunday streets still shrug at Surrey headlines until real carts pour over Westminster.",
+          "refs": [
+            5
+          ]
         },
         {
-          "id": "brother/midnight",
-          "place": "19 · No train",
-          "label": "Saturday night",
-          "locator": "I.14 · 2553–65",
-          "note": "The failure of the line keeps the brothers apart. Diversions are already under way while the station still seems remarkably calm.",
-          "refs": [0, 15]
+          "id": "tour-brother-lifeline/ev-london-alarm-2",
+          "place": "Monday dawn Black Smoke alarm",
+          "label": "Roused before dawn",
+          "locator": "Book I, Ch. 14, 16",
+          "note": "Drums from Albany Street end delay and hurl him toward packed northern tracks.",
+          "refs": [
+            5,
+            6
+          ]
         },
         {
-          "id": "brother/guns",
-          "place": "21 · Gun trucks",
-          "label": "About five",
-          "locator": "I.14 · 2652–71",
-          "note": "For once he can see the military traffic himself. The report about a heliograph comes from a man at the bridge.",
-          "refs": [0, 15]
+          "id": "tour-brother-lifeline/ev-barnet-crossing-3",
+          "place": "High Barnet rescue & jam",
+          "label": "Grit on the highway",
+          "locator": "Book I, Ch. 16",
+          "note": "Teaming up with Miss Elphinstone keeps both sisters upright inside the crushing traffic.",
+          "refs": [
+            6
+          ]
         },
         {
-          "id": "brother/bridge",
-          "place": "22 · Westminster Bridge",
-          "label": "Sunday evening",
-          "locator": "I.14–15 · 2738–56, 2921–24",
-          "note": "The cart near Trafalgar Square comes from the direction of the bridge. The opening of the next chapter tells us what the brother saw at the bridge.",
-          "refs": [0, 15, 14]
+          "id": "tour-brother-lifeline/ev-cyl6-wimbledon-4",
+          "place": "Cylinder #6 hits Wimbledon",
+          "label": "Night sky omen",
+          "locator": "Book I, Ch. 17",
+          "note": "Even miles north in quiet grass, green fire cuts eastward across the capital.",
+          "refs": [
+            7
+          ]
         },
         {
-          "id": "brother/cycle",
-          "place": "25 · A broken wheel",
-          "label": "Monday morning",
-          "locator": "I.16 · 3238–60",
-          "note": "After failing to get aboard a train at Chalk Farm he rides ahead of the crowd for as long as the bicycle lasts.",
-          "refs": [0, 16]
-        },
-        {
-          "id": "brother/chaise",
-          "place": "26 · The pony chaise",
-          "label": "Monday",
-          "locator": "I.16 · 3272–92, 3339–59",
-          "note": "They explain why they had to leave Edgware before the surgeon could catch up. Their account begins at Stanmore.",
-          "refs": [0, 16]
-        },
-        {
-          "id": "brother/barnet",
-          "place": "27 · A roadside halt",
-          "label": "Monday afternoon",
-          "locator": "I.16 · 3643–78",
-          "note": "Miss Elphinstone drives across a cab horse’s path while the brother holds it back. The stream of vehicles carries them well beyond the crossing.",
-          "refs": [0, 16]
-        },
-        {
-          "id": "brother/watch",
-          "place": "30 · Miss Elphinstone",
-          "label": "Tuesday night",
-          "locator": "I.17 · 3751–59, 3777–85",
-          "note": "The brother and Miss Elphinstone share watch duty. The sighting belongs to her.",
-          "refs": [0, 17]
-        },
-        {
-          "id": "brother/pony",
-          "place": "31 · Chelmsford",
-          "label": "Wednesday",
-          "locator": "I.17 · 3784–95",
-          "note": "The committee takes the pony outright. To claim even a share of the meat, the hungry travellers would have to stay until Thursday.",
-          "refs": [0, 17]
-        },
-        {
-          "id": "brother/battle",
-          "place": "32 · Thunder Child",
-          "label": "Off Essex",
-          "locator": "I.17 · 3815–22, 3834–49, 3933–80",
-          "note": "The brother has paid thirty-six pounds for the three passages. From the steamer he sees steam and black vapour close over the fight.",
-          "refs": [0, 17]
-        },
-        {
-          "id": "brother/sail",
-          "place": "33 · Off the coast",
-          "label": "Wednesday at sea",
-          "locator": "I.17 · 3834–49, 3982–4008",
-          "note": "At twilight the captain points to a shape rising into the sky. The brother’s last sight is of something he cannot identify.",
-          "refs": [0, 17]
+          "id": "tour-brother-lifeline/ev-thunder-child-5",
+          "place": "HMS Thunder Child sacrifice",
+          "label": "Foam & sacrifice",
+          "locator": "Book I, Ch. 17",
+          "note": "Watching the torpedo ram disappear into spray closes his share of the invasion.",
+          "refs": [
+            7
+          ]
         }
       ]
     },
     {
-      "name": "Narrator",
-      "tint": "#235972",
-      "note": "I.1–II.10. The older brother remembers the first vigil, the fighting in Surrey, his imprisonment and the walk into London. His memory fails after Primrose Hill.",
-      "major": true,
-      "refs": [0, 1, 3, 4, 5, 9, 10, 12, 13, 14, 18, 20, 21, 22, 23, 25, 26, 27],
+      "name": "Artilleryman & Curate",
+      "tint": "#c15f6d",
+      "time": "Day 3, pre-dawn – Day 20",
+      "note": "Compare two human breakdowns: religious terror in Sheen versus boastful dreaming on Putney Hill.",
+      "refs": [
+        18,
+        13,
+        19,
+        20,
+        8,
+        16
+      ],
       "stops": [
-        "1 · Mars",
-        "5 · A railing",
-        "6 · The lid",
-        "7 · White flag",
-        "12 · The dogcart",
-        "14 · In the storm",
-        "16 · Into the Thames",
-        "17 · Under the hedge",
-        "34 · Halliford again",
-        "35 · Out of hiding",
-        "36 · Richmond Bridge",
-        "37 · A second house",
-        "39 · A cave-in",
-        "42 · Coal cellar",
-        "43 · The pump",
-        "44 · A dog",
-        "45 · Red weed",
-        "48 · The cry",
-        "49 · Harrow Road",
-        "50 · The dead",
-        "55 · Free trains",
-        "59 · The hill again"
+        "Artilleryman at the window",
+        "Walton meeting with Curate",
+        "Smelter & twilight feeding",
+        "Death of Curate & coal cellar",
+        "Man on Putney Hill"
       ],
       "visits": [
         {
-          "id": "narrator/vigil",
-          "place": "1 · Mars",
-          "label": "Midnight",
-          "locator": "I.1 · 203–14, 232–45",
-          "note": "He can see a jet of gas. Only in telling the story can he put a projectile between the two planets.",
-          "refs": [0, 1]
+          "id": "tour-artillery-curate/ev-artilleryman-window-1",
+          "place": "Artilleryman at the window",
+          "label": "Sober gunner",
+          "locator": "Book I, Ch. 11",
+          "note": "Exhausted at Maybury Hill, the driver still offers clear tactical warnings about tripods.",
+          "refs": [
+            18
+          ]
         },
         {
-          "id": "narrator/pit",
-          "place": "5 · A railing",
-          "label": "Friday",
-          "locator": "I.3 · 496–508, 535–60",
-          "note": "A railing seems to promise the messenger a better view from inside the enclosure. Lord Hilton is away.",
-          "refs": [0, 3]
+          "id": "tour-artillery-curate/ev-walton-curate-2",
+          "place": "Walton meeting with Curate",
+          "label": "Apocalyptic shock",
+          "locator": "Book I, Ch. 13",
+          "note": "Weybridge’s fallen steeple convinces the clergyman resistance is hopeless sin.",
+          "refs": [
+            13
+          ]
         },
         {
-          "id": "narrator/open",
-          "place": "6 · The lid",
-          "label": "Sunset",
-          "locator": "I.4 · 598–630",
-          "note": "The narrator expects a human figure and instead describes the eyes and tentacles as they appear, one by one.",
-          "refs": [0, 4]
+          "id": "tour-artillery-curate/ev-sheen-watch-3",
+          "place": "Smelter & twilight feeding",
+          "label": "Pressure cooker",
+          "locator": "Book II, Ch. 2-3",
+          "note": "Two incompatible minds share one crack in the wall while blood-feeding happens outside.",
+          "refs": [
+            19,
+            20
+          ]
         },
         {
-          "id": "narrator/flag",
-          "place": "7 · White flag",
-          "label": "Friday dusk",
-          "locator": "I.5 · 745–56, 771–85, 823–28",
-          "note": "Only afterwards can he name Ogilvy, Stent and Henderson among the men who approached the pit.",
-          "refs": [0, 5]
+          "id": "tour-artillery-curate/ev-curate-death-4",
+          "place": "Death of Curate & coal cellar",
+          "label": "Clergyman breaks",
+          "locator": "Book II, Ch. 4",
+          "note": "Terror turns loud enough to summon the spider arm probing past the hearth.",
+          "refs": [
+            8
+          ]
         },
         {
-          "id": "narrator/cart",
-          "place": "12 · The dogcart",
-          "label": "Saturday teatime",
-          "locator": "I.9 · 1327–55, 1368–91, 1409–31",
-          "note": "His promise to take the conveyance back puts him on the road for a second time that night.",
-          "refs": [0, 9]
-        },
-        {
-          "id": "narrator/tripod",
-          "place": "14 · In the storm",
-          "label": "Midnight",
-          "locator": "I.10 · 1475–99, 1512–57, 1632–45",
-          "note": "He has come back by Ockham and Ripley. In the storm the landmarks keep their names while the shape on the hill defies recognition.",
-          "refs": [0, 10]
-        },
-        {
-          "id": "narrator/river",
-          "place": "16 · Into the Thames",
-          "label": "Sunday",
-          "locator": "I.12–13 · 2069–72, 2154–82, 2278–88, 2341–69",
-          "note": "From the water he sees shells destroy a machine’s hood. His account of the battle ends in the struggle to escape it.",
-          "refs": [0, 12, 13]
-        },
-        {
-          "id": "narrator/hedge",
-          "place": "17 · Under the hedge",
-          "label": "Sunday evening",
-          "locator": "I.13, I.15 · 2370–84, 2921–24",
-          "note": "He cannot quite recall when the curate arrived. The timing of their conversation is the firm point shared with the London account.",
-          "refs": [0, 13, 14]
-        },
-        {
-          "id": "narrator/return",
-          "place": "34 · Halliford again",
-          "label": "Sunday night",
-          "locator": "I.15, II.1 · 3131–35, 4023–30",
-          "note": "The men at the window hear the guns about eleven. The page turn gives back the Sunday night that the narrator set aside for the exodus.",
-          "refs": [0, 14, 18]
-        },
-        {
-          "id": "narrator/leave",
-          "place": "35 · Out of hiding",
-          "label": "Next afternoon",
-          "locator": "II.1 · 4053–83",
-          "note": "The same burst of steam that clears a path scalds the curate’s hand. The two leave the trapped daylight of the house behind.",
-          "refs": [0, 18]
-        },
-        {
-          "id": "narrator/cross",
-          "place": "36 · Richmond Bridge",
-          "label": "That evening",
-          "locator": "II.1 · 4102–10",
-          "note": "From this bridge the narrator sees red masses in the water. In haste he gives them a more dreadful meaning than they deserve.",
-          "refs": [0, 18]
-        },
-        {
-          "id": "narrator/impact",
-          "place": "37 · A second house",
-          "label": "Near midnight",
-          "locator": "II.1 · 4161–99, 4256–57",
-          "note": "The narrator loses consciousness. The curate alone can tell him about the interval before they begin to make sense of the fifth cylinder.",
-          "refs": [0, 18]
-        },
-        {
-          "id": "narrator/escape",
-          "place": "39 · A cave-in",
-          "label": "Day three?",
-          "locator": "II.3 · 4763–72",
-          "note": "He puts the killing on the third day with a reservation about memory. His hatchet gets him only a couple of feet into the soil.",
-          "refs": [0, 20]
-        },
-        {
-          "id": "narrator/coal",
-          "place": "42 · Coal cellar",
-          "label": "Day ten",
-          "locator": "II.4 · 4916–43, 4962–65",
-          "note": "The kitchen has become visible from the pit. He stays in the dark even when thirst makes him want to crawl out.",
-          "refs": [0, 21]
-        },
-        {
-          "id": "narrator/thirst",
-          "place": "43 · The pump",
-          "label": "Days eleven–twelve",
-          "locator": "II.5 · 4975–91",
-          "note": "The noise he fears draws no response. His two versions of the twelfth day remain together on the page.",
-          "refs": [0, 22]
-        },
-        {
-          "id": "narrator/exit",
-          "place": "44 · A dog",
-          "label": "Day fifteen",
-          "locator": "II.5 · 5004–26, 5037–46, 5054–70",
-          "note": "The sounds outside reach him again. What he had taken for deafness was the cessation of the work below.",
-          "refs": [0, 22]
-        },
-        {
-          "id": "narrator/flood",
-          "place": "45 · Red weed",
-          "label": "After Sheen",
-          "locator": "II.6 · 5120–33, 5149–69",
-          "note": "Water once carried him away from the fighting. Here its increasing depth turns him back onto a road he can piece together from ruins.",
-          "refs": [0, 23]
-        },
-        {
-          "id": "narrator/cry",
-          "place": "48 · The cry",
-          "label": "Towards dusk",
-          "locator": "II.8 · 5839–62, 5887–96, 5932–40",
-          "note": "The howling had made London seem alive. Its disappearance frightens the solitary walker more than the sound did.",
-          "refs": [0, 25]
-        },
-        {
-          "id": "narrator/hut",
-          "place": "49 · Harrow Road",
-          "label": "Before dawn",
-          "locator": "II.8 · 5948–58",
-          "note": "This time indoors matters again in the next chapter, when he learns what someone else was doing in those hours.",
-          "refs": [0, 25]
-        },
-        {
-          "id": "narrator/hill",
-          "place": "50 · The dead",
-          "label": "Dawn",
-          "locator": "II.8 · 5960–6007, 6016–27",
-          "note": "The bodies are before his eyes. His certainty about the cause will change in the last chapter.",
-          "refs": [0, 25]
-        },
-        {
-          "id": "narrator/train",
-          "place": "55 · Free trains",
-          "label": "Homeward",
-          "locator": "II.9 · 6174–85, 6203–15",
-          "note": "He retraces the ground where he met the hussars. The remains of the horse and cart recall the night he tried to return them.",
-          "refs": [0, 26]
-        },
-        {
-          "id": "narrator/again",
-          "place": "59 · The hill again",
-          "label": "Before writing",
-          "locator": "II.10 · 6381–96",
-          "note": "The last turn is back to the hand of his wife. Each has counted the other among the dead.",
-          "refs": [0, 27]
-        }
-      ]
-    },
-    {
-      "name": "Companions",
-      "tint": "#8c521b",
-      "note": "The narrator leaves his wife, loses the artilleryman and shelters with the curate. He meets two of them again. The gaps between encounters stay open.",
-      "major": true,
-      "refs": [0, 7, 10, 11, 19, 21, 24, 26],
-      "stops": [
-        "9 · Reassurance", "13 · Leatherhead", "15 · The gunner", "38 · One peephole", "40 · Rations",
-        "41 · The blow", "46 · Recognition", "47 · Underground", "56 · The window"
-      ],
-      "visits": [
-        {
-          "id": "company/gravity",
-          "place": "9 · Reassurance",
-          "label": "Friday evening",
-          "locator": "I.7 · 1023–57",
-          "note": "The explanation reaches the breakfast papers next morning. The narrator remembers sharing their confidence.",
-          "refs": [0, 7]
-        },
-        {
-          "id": "company/part",
-          "place": "13 · Leatherhead",
-          "label": "Saturday night",
-          "locator": "I.10 · 1440–70",
-          "note": "He remembers her standing in the doorway as he departs. The account leaves her movements open until the reunion at Maybury.",
-          "refs": [0, 10]
-        },
-        {
-          "id": "company/guest",
-          "place": "15 · The gunner",
-          "label": "Before dawn",
-          "locator": "I.11 · 1754–91, 1822–39",
-          "note": "The narrator lets him indoors and listens. The gun position and the escape through Woking come from the driver’s broken account.",
-          "refs": [0, 11]
-        },
-        {
-          "id": "company/slit",
-          "place": "38 · One peephole",
-          "label": "Sheen",
-          "locator": "II.2 · 4326–53, 4591–4605",
-          "note": "A single line of sight produces two incomplete accounts. The observer who gives up his place also loses part of the assembly process.",
-          "refs": [0, 19]
-        },
-        {
-          "id": "company/rations",
-          "place": "40 · Rations",
-          "label": "Day six",
-          "locator": "II.4 · 4800–19",
-          "note": "The calculation measures how long the food might last. It cannot tell either man how long the Martians will stay.",
-          "refs": [0, 21]
-        },
-        {
-          "id": "company/loss",
-          "place": "41 · The blow",
-          "label": "The outcry",
-          "locator": "II.4 · 4835–57, 4864–93, 4906–14",
-          "note": "He hears a body dragged and sees the Martian inspecting the curate’s head. He cannot tell us the precise instant of death.",
-          "refs": [0, 21]
-        },
-        {
-          "id": "company/gunner",
-          "place": "46 · Recognition",
-          "label": "Next morning",
-          "locator": "II.7 · 5268–84, 5319–42",
-          "note": "The gunner fills in part of the gap since Weybridge. He says he crawled up a drain and got away across the fields towards Walton.",
-          "refs": [0, 24]
-        },
-        {
-          "id": "company/plan",
-          "place": "47 · Underground",
-          "label": "Putney Hill",
-          "locator": "II.7 · 5577–96, 5641–50, 5738–54",
-          "note": "He has a cellar and a start on a burrow. The network of tunnels and the community that would inhabit them exist in his proposal.",
-          "refs": [0, 24]
-        },
-        {
-          "id": "company/wife",
-          "place": "56 · The window",
-          "label": "At Maybury",
-          "locator": "II.9 · 6230–59",
-          "note": "Her return answers his fear after the news from Leatherhead. The text leaves the way she escaped untold.",
-          "refs": [0, 26]
+          "id": "tour-artillery-curate/ev-putney-hill-5",
+          "place": "Man on Putney Hill",
+          "label": "Gunner drifts",
+          "locator": "Book II, Ch. 7",
+          "note": "A week of boastful planning yields only shallow mud beside cellar burgundy.",
+          "refs": [
+            16
+          ]
         }
       ]
     }
-  ],
-  "sources": [
-    "https://www.gutenberg.org/cache/epub/36/pg36.txt",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap01",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap02",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap03",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap04",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap05",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap06",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap07",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap08",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap09",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap10",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap11",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap12",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap13",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap15",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap14",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap16",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap17",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap18",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap19",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap20",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap21",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap22",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap23",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap24",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap25",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap26",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap27"
   ]
 }

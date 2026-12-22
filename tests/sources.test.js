@@ -926,10 +926,13 @@ test("repository sources/registry.json is valid and check-sources.js exits 0", (
   assert.equal(reg.version, 1);
   assert.deepEqual(Object.keys(reg.groups).sort(), [
     "coldfire",
+    "dracula",
     "pirate-freedom",
     "solar-cycle",
     "sorcerers-house",
+    "war-worlds",
     "wizard-knight",
+    "wuthering-heights",
   ]);
   assert.deepEqual(reg.planned_groups, ["malazan"]);
 

@@ -1831,7 +1831,7 @@
               ctx.beginPath();
               for (let i = 0; i < 8; i++) {
                 const ang = (i * Math.PI) / 4;
-                const rad = i % 2 === 0 ? 4.8 : 2.3;
+                const rad = i % 2 === 0 ? 4.8 : 2.5;
                 if (i === 0) ctx.moveTo(ix + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
                 else ctx.lineTo(ix + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
               }
@@ -1841,6 +1841,10 @@
               ctx.strokeStyle = c.paper;
               ctx.lineWidth = 0.7;
               ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(ix, cy, 1.65, 0, Math.PI * 2);
+              ctx.fillStyle = c.paper;
+              ctx.fill();
             } else if (it.kind === "diamond") {
               ctx.beginPath();
               ctx.moveTo(ix, cy - 4.5);

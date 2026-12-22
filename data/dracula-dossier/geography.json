@@ -1,0 +1,6961 @@
+{
+  "chart": "diagram",
+  "archetype": "board",
+  "kicker": "Bram Stoker",
+  "subtitle": "Saved copies, fifty crates, four donors",
+  "cartouche": [
+    218,
+    92
+  ],
+  "note": "Three linked boards track the seven recording media, the fifty earth boxes from Castle Dracula to the pass, and the blood-and-trance bond.",
+  "sources": [
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 14",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 17",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 26",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 1",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 4",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 9",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 5",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 21",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 8",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 19",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 22",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 23",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 25",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 27",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 10",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 11",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 12",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 16",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 6",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 7",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 13",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 20",
+    "Bram Stoker, Dracula (Constable, 1897), Closing Note",
+    "Leslie S. Klinger, ed., The New Annotated Dracula (Norton, 2008)",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 24",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 15",
+    "Elizabeth Miller, Dracula: Sense and Nonsense (Desert Island Books, 2000)"
+  ],
+  "hypotheses": [
+    {
+      "id": "cal-1893",
+      "label": "1893 Calendar",
+      "default": true,
+      "locator": "Ch. 14",
+      "note": "Weekday alignments, Charcot’s death, and Westminster Gazette clues fit 1893.",
+      "refs": [
+        0,
+        26
+      ]
+    },
+    {
+      "id": "cal-1890",
+      "label": "1890 Note",
+      "default": false,
+      "locator": "Closing Note",
+      "note": "The 1897 Closing Note counting ‘seven years ago’ points back to 1890 instead.",
+      "refs": [
+        22,
+        23
+      ]
+    },
+    {
+      "id": "archive-copy",
+      "label": "Archive Integrity",
+      "default": false,
+      "locator": "Ch. 21, Closing Note",
+      "note": "Original diaries and wax cylinders burn in Ch. XXI; only typed copies remain seven years later.",
+      "refs": [
+        7,
+        22
+      ]
+    }
+  ],
+  "dynamic": {
+    "lenses": [
+      {
+        "id": "archive",
+        "label": "Papers & fire",
+        "note": "Six recording media bound into Mina’s three manifold copies and spared inside the safe."
+      },
+      {
+        "id": "boxes",
+        "label": "Fifty earth boxes",
+        "note": "Fifty crates shipped from Castle Dracula, split across four London lairs, and tracked to Borgo Pass."
+      },
+      {
+        "id": "blood",
+        "label": "Blood & trance",
+        "note": "Four labeled transfusions for Lucy beside Renfield’s invitation and Mina’s blood-and-trance bond, united by the Sacred Wafer."
+      }
+    ],
+    "presets": [
+      {
+        "id": "preset-all",
+        "label": "All three strands",
+        "focusId": "doc-shorthand"
+      },
+      {
+        "id": "preset-archive",
+        "label": "Papers & fire",
+        "lens": "archive",
+        "focusId": "doc-shorthand"
+      },
+      {
+        "id": "preset-boxes",
+        "label": "Fifty earth boxes",
+        "lens": "boxes",
+        "focusId": "box-castle-load"
+      },
+      {
+        "id": "preset-blood",
+        "label": "Blood & trance",
+        "lens": "blood",
+        "focusId": "bld-donor-arthur"
+      }
+    ]
+  },
+  "spec": [
+    {
+      "mark": "rule",
+      "points": [
+        [
+          932,
+          52
+        ],
+        [
+          1366,
+          52
+        ]
+      ],
+      "tint": "rose",
+      "line": "solid",
+      "weight": 1.05
+    },
+    {
+      "mark": "shape",
+      "path": "M932 49 L935 52 L932 55 L929 52 Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M1366 49 L1369 52 L1366 55 L1363 52 Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          44,
+          188
+        ],
+        [
+          1346,
+          188
+        ]
+      ],
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 185 L47 188 L44 191 L41 188 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M554 185 L557 188 L554 191 L551 188 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1104 185 L1107 188 L1104 191 L1101 188 Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1346 185 L1349 188 L1346 191 L1343 188 Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          44,
+          424
+        ],
+        [
+          854,
+          424
+        ]
+      ],
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          898,
+          424
+        ],
+        [
+          1346,
+          424
+        ]
+      ],
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 421 L47 424 L44 427 L41 424 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M854 421 L857 424 L854 427 L851 424 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M898 421 L901 424 L898 427 L895 424 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1346 421 L1349 424 L1346 427 L1343 424 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          44,
+          680
+        ],
+        [
+          578,
+          680
+        ]
+      ],
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          596,
+          680
+        ],
+        [
+          776,
+          680
+        ]
+      ],
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          794,
+          680
+        ],
+        [
+          1050,
+          680
+        ]
+      ],
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          1094,
+          680
+        ],
+        [
+          1346,
+          680
+        ]
+      ],
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 677 L47 680 L44 683 L41 680 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M578 677 L581 680 L578 683 L575 680 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M596 677 L599 680 L596 683 L593 680 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M776 677 L779 680 L776 683 L773 680 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M794 677 L797 680 L794 683 L791 680 Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1050 677 L1053 680 L1050 683 L1047 680 Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1094 677 L1097 680 L1094 683 L1091 680 Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1346 677 L1349 680 L1346 683 L1343 680 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M586.5 264 H592 V316 H586.5 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M589.2 267.6C590 267.6 590.7 268.2 590.7 269C590.7 269.8 590 270.5 589.2 270.5C588.4 270.5 587.8 269.8 587.8 269C587.8 268.2 588.4 267.6 589.2 267.6Z M589.2 277.6C590 277.6 590.7 278.2 590.7 279C590.7 279.8 590 280.5 589.2 280.5C588.4 280.5 587.8 279.8 587.8 279C587.8 278.2 588.4 277.6 589.2 277.6Z M589.2 287.6C590 287.6 590.7 288.2 590.7 289C590.7 289.8 590 290.5 589.2 290.5C588.4 290.5 587.8 289.8 587.8 289C587.8 288.2 588.4 287.6 589.2 287.6Z M589.2 297.6C590 297.6 590.7 298.2 590.7 299C590.7 299.8 590 300.5 589.2 300.5C588.4 300.5 587.8 299.8 587.8 299C587.8 298.2 588.4 297.6 589.2 297.6Z M589.2 307.6C590 307.6 590.7 308.2 590.7 309C590.7 309.8 590 310.5 589.2 310.5C588.4 310.5 587.8 309.8 587.8 309C587.8 308.2 588.4 307.6 589.2 307.6Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          584,
+          700
+        ],
+        [
+          584,
+          788
+        ]
+      ],
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          584,
+          816
+        ],
+        [
+          584,
+          898
+        ]
+      ],
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          788,
+          700
+        ],
+        [
+          788,
+          782
+        ]
+      ],
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          788,
+          822
+        ],
+        [
+          788,
+          898
+        ]
+      ],
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          876,
+          858
+        ],
+        [
+          1346,
+          858
+        ]
+      ],
+      "tint": "red",
+      "line": "dotted",
+      "weight": 0.95,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M876 855 L879 858 L876 861 L873 858 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1346 855 L1349 858 L1346 861 L1343 858 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        414,
+        44
+      ],
+      "text": "BOARD KEY · HUES, BORDERS & CONNECTORS",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          414,
+          52
+        ],
+        [
+          902,
+          52
+        ]
+      ],
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "path": "M414 49 L417 52 L414 55 L411 52 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M902 49 L905 52 L902 55 L899 52 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M414 64 H436 V76 H414 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none"
+    },
+    {
+      "mark": "shape",
+      "path": "M415.8 66.2 H434.2 M417.8 69 H434.2 M415.8 71.8 H434.2 M417.8 74.6 H434.2",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65
+    },
+    {
+      "mark": "shape",
+      "path": "M414 64 H436 V76 H414 Z",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1
+    },
+    {
+      "mark": "text",
+      "at": [
+        443,
+        73.5
+      ],
+      "text": "Archive & paper",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M414 86 H436 V98 H414 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "none"
+    },
+    {
+      "mark": "shape",
+      "path": "M418.5 87 V97 M424 87 V97 M429.5 87 V97 M415.2 89.2 H434.8 M415.2 93.4 H434.8",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.7
+    },
+    {
+      "mark": "shape",
+      "path": "M414 86 H436 V98 H414 Z",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1
+    },
+    {
+      "mark": "text",
+      "at": [
+        443,
+        95.5
+      ],
+      "text": "Earth cargo (50)",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M414 108 H436 V120 H414 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "none"
+    },
+    {
+      "mark": "shape",
+      "path": "M415.5 110.1 H434.5 M415.5 112.7 H434.5 M415.5 115.3 H434.5 M415.5 117.9 H434.5",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.75
+    },
+    {
+      "mark": "shape",
+      "path": "M414 108 H436 V120 H414 Z",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1
+    },
+    {
+      "mark": "text",
+      "at": [
+        443,
+        117.5
+      ],
+      "text": "Cleansed lair (49)",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M414 130 H436 V142 H414 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "none"
+    },
+    {
+      "mark": "shape",
+      "path": "M414.9 135.9 L419.9 130.9 M414.9 140.9 L424.9 130.9 M419.7 141.1 L429.9 130.9 M424.7 141.1 L434.9 130.9 M429.7 141.1 L435.1 135.7",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.95
+    },
+    {
+      "mark": "shape",
+      "path": "M414 130 H436 V142 H414 Z",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1
+    },
+    {
+      "mark": "text",
+      "at": [
+        443,
+        139.5
+      ],
+      "text": "Escape / breach",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M562 64 H584 V76 H562 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none"
+    },
+    {
+      "mark": "shape",
+      "path": "M565 64.8 V75.2 M571 64.8 V75.2 M577 64.8 V75.2",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55
+    },
+    {
+      "mark": "shape",
+      "path": "M562 64 H584 V76 H562 Z",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1
+    },
+    {
+      "mark": "text",
+      "at": [
+        591,
+        73.5
+      ],
+      "text": "Blood, fire & rite",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M562 86 H584 V98 H562 Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "none"
+    },
+    {
+      "mark": "shape",
+      "path": "M563.2 88.4 Q565.5 86.8 567.8 88.4 Q570.1 90 572.4 88.4 Q574.7 86.8 577 88.4 Q579.3 90 581.6 88.4 M563.2 92 Q565.5 90.4 567.8 92 Q570.1 93.6 572.4 92 Q574.7 90.4 577 92 Q579.3 93.6 581.6 92 M563.2 95.6 Q565.5 94 567.8 95.6 Q570.1 97.2 572.4 95.6 Q574.7 94 577 95.6 Q579.3 97.2 581.6 95.6",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 0.95
+    },
+    {
+      "mark": "shape",
+      "path": "M562 86 H584 V98 H562 Z",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1
+    },
+    {
+      "mark": "text",
+      "at": [
+        591,
+        95.5
+      ],
+      "text": "Psychic trance",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M562 108 H584 V120 H562 Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "none"
+    },
+    {
+      "mark": "shape",
+      "path": "M563.4 110.1 H566.6 M569.4 110.1 H572.6 M575.4 110.1 H578.6 M581.4 110.1 H582.6 M566.4 112.9 H569.6 M572.4 112.9 H575.6 M578.4 112.9 H581.6 M563.4 115.7 H566.6 M569.4 115.7 H572.6 M575.4 115.7 H578.6 M581.4 115.7 H582.6 M566.4 118.5 H569.6 M572.4 118.5 H575.6 M578.4 118.5 H581.6",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M562 108 H584 V120 H562 Z",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 1
+    },
+    {
+      "mark": "text",
+      "at": [
+        591,
+        117.5
+      ],
+      "text": "1890 & loss seam",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M562 130 H584 V142 H562 Z",
+      "fill": "green",
+      "tint": "green",
+      "line": "none"
+    },
+    {
+      "mark": "shape",
+      "path": "M562.9 136.9 L567.1 141.1 M562.9 132.7 L571.3 141.1 M565.3 130.9 L575.5 141.1 M569.5 130.9 L579.7 141.1 M573.7 130.9 L583.1 140.3 M577.9 130.9 L583.1 136.1 M582.1 130.9 L583.1 131.9",
+      "tint": "green",
+      "line": "solid",
+      "weight": 0.7
+    },
+    {
+      "mark": "shape",
+      "path": "M562 130 H584 V142 H562 Z",
+      "tint": "green",
+      "line": "solid",
+      "weight": 1
+    },
+    {
+      "mark": "text",
+      "at": [
+        591,
+        139.5
+      ],
+      "text": "1893 date anchor",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M716 64 H738 V76 H716 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.25
+    },
+    {
+      "mark": "text",
+      "at": [
+        745,
+        73.5
+      ],
+      "text": "Confirmed record",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M716 86 H738 V98 H716 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "dashed",
+      "weight": 1.25
+    },
+    {
+      "mark": "text",
+      "at": [
+        745,
+        95.5
+      ],
+      "text": "Disputed, cover, flight",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "shape",
+      "path": "M716 108 H738 V120 H716 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "double",
+      "weight": 1.25
+    },
+    {
+      "mark": "text",
+      "at": [
+        745,
+        117.5
+      ],
+      "text": "Key milestone / pivot",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "link",
+      "from": [
+        414,
+        156
+      ],
+      "to": [
+        448,
+        156
+      ],
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35
+    },
+    {
+      "mark": "text",
+      "at": [
+        454,
+        159.5
+      ],
+      "text": "Sequence / flow",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "link",
+      "from": [
+        538,
+        156
+      ],
+      "to": [
+        572,
+        156
+      ],
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "orange",
+      "line": "dashed",
+      "weight": 1.35
+    },
+    {
+      "mark": "text",
+      "at": [
+        578,
+        159.5
+      ],
+      "text": "Cover, flight, raid",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "link",
+      "from": [
+        676,
+        156
+      ],
+      "to": [
+        714,
+        156
+      ],
+      "bend": "straight",
+      "arrow": "both",
+      "tint": "violet",
+      "line": "dotted",
+      "weight": 1.35
+    },
+    {
+      "mark": "text",
+      "at": [
+        720,
+        159.5
+      ],
+      "text": "Sea-hold trance",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "link",
+      "from": [
+        806,
+        156
+      ],
+      "to": [
+        844,
+        156
+      ],
+      "bend": "straight",
+      "arrow": "both",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.35
+    },
+    {
+      "mark": "text",
+      "at": [
+        850,
+        159.5
+      ],
+      "text": "2-way trance",
+      "style": "label",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          706,
+          62
+        ],
+        [
+          706,
+          128
+        ]
+      ],
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.85
+    },
+    {
+      "mark": "text",
+      "at": [
+        304,
+        571
+      ],
+      "text": "50-BOX TALLY · 29 + 8 + 6 + 6 = 49 CLEANSED + 1 ESCAPED",
+      "style": "heading",
+      "anchor": "middle",
+      "tint": "teal",
+      "size": 11,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M43 577 H565 V607 H43 Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 578 H345.6 V606 H44 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M45.5 580.1 H344.1 M45.5 582.7 H344.1 M45.5 585.3 H344.1 M45.5 587.9 H344.1 M45.5 590.5 H344.1 M45.5 593.1 H344.1 M45.5 595.7 H344.1 M45.5 598.3 H344.1 M45.5 600.9 H344.1 M45.5 603.5 H344.1",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        194.8,
+        622
+      ],
+      "text": "Carfax 29",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "blue",
+      "size": 11,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M345.6 578 H428.8 V606 H345.6 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M347.1 580.1 H427.3 M347.1 582.7 H427.3 M347.1 585.3 H427.3 M347.1 587.9 H427.3 M347.1 590.5 H427.3 M347.1 593.1 H427.3 M347.1 595.7 H427.3 M347.1 598.3 H427.3 M347.1 600.9 H427.3 M347.1 603.5 H427.3",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M345.6 575 V610",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.6,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        387.2,
+        622
+      ],
+      "text": "Pic. 8",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "blue",
+      "size": 11,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M428.8 578 H491.2 V606 H428.8 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M430.3 580.1 H489.7 M430.3 582.7 H489.7 M430.3 585.3 H489.7 M430.3 587.9 H489.7 M430.3 590.5 H489.7 M430.3 593.1 H489.7 M430.3 595.7 H489.7 M430.3 598.3 H489.7 M430.3 600.9 H489.7 M430.3 603.5 H489.7",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M428.8 575 V610",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.6,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        460,
+        622
+      ],
+      "text": "M.E. 6",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "blue",
+      "size": 11,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M491.2 578 H553.6 V606 H491.2 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M492.7 580.1 H552.1 M492.7 582.7 H552.1 M492.7 585.3 H552.1 M492.7 587.9 H552.1 M492.7 590.5 H552.1 M492.7 593.1 H552.1 M492.7 595.7 H552.1 M492.7 598.3 H552.1 M492.7 600.9 H552.1 M492.7 603.5 H552.1",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M491.2 575 V610",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.6,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        522.4,
+        622
+      ],
+      "text": "Berm. 6",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "blue",
+      "size": 11,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M553.6 578 H564 V606 H553.6 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M554.5 583.9 L559.5 578.9 M554.5 588.9 L563.1 580.3 M554.5 593.9 L563.1 585.3 M554.5 598.9 L563.1 590.3 M554.5 603.9 L563.1 595.3 M558.3 605.1 L563.1 600.3",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M553.6 575 V610",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.6,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        565,
+        622
+      ],
+      "text": "#50",
+      "style": "caption",
+      "anchor": "end",
+      "tint": "orange",
+      "size": 11,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54.4 578 V585 M54.4 599 V606 M64.8 578 V585 M64.8 599 V606 M75.2 578 V585 M75.2 599 V606 M85.6 578 V585 M85.6 599 V606 M96 578 V585 M96 599 V606 M106.4 578 V585 M106.4 599 V606 M116.8 578 V585 M116.8 599 V606 M127.2 578 V585 M127.2 599 V606 M137.6 578 V585 M137.6 599 V606 M148 578 V585 M148 599 V606 M158.4 578 V585 M158.4 599 V606 M168.8 578 V585 M168.8 599 V606 M179.2 578 V585 M179.2 599 V606 M189.6 578 V585 M189.6 599 V606 M200 578 V585 M200 599 V606 M210.4 578 V585 M210.4 599 V606 M220.8 578 V585 M220.8 599 V606 M231.2 578 V585 M231.2 599 V606 M241.6 578 V585 M241.6 599 V606 M252 578 V585 M252 599 V606 M262.4 578 V585 M262.4 599 V606 M272.8 578 V585 M272.8 599 V606 M283.2 578 V585 M283.2 599 V606 M293.6 578 V585 M293.6 599 V606 M304 578 V585 M304 599 V606 M314.4 578 V585 M314.4 599 V606 M324.8 578 V585 M324.8 599 V606 M335.2 578 V585 M335.2 599 V606 M356 578 V585 M356 599 V606 M366.4 578 V585 M366.4 599 V606 M376.8 578 V585 M376.8 599 V606 M387.2 578 V585 M387.2 599 V606 M397.6 578 V585 M397.6 599 V606 M408 578 V585 M408 599 V606 M418.4 578 V585 M418.4 599 V606 M439.2 578 V585 M439.2 599 V606 M449.6 578 V585 M449.6 599 V606 M460 578 V585 M460 599 V606 M470.4 578 V585 M470.4 599 V606 M480.8 578 V585 M480.8 599 V606 M501.6 578 V585 M501.6 599 V606 M512 578 V585 M512 599 V606 M522.4 578 V585 M522.4 599 V606 M532.8 578 V585 M532.8 599 V606 M543.2 578 V585 M543.2 599 V606",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.7,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          44,
+          646
+        ],
+        [
+          852,
+          646
+        ]
+      ],
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          44,
+          639
+        ],
+        [
+          44,
+          646
+        ]
+      ],
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          553.6,
+          639
+        ],
+        [
+          553.6,
+          646
+        ]
+      ],
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          564,
+          639
+        ],
+        [
+          564,
+          646
+        ]
+      ],
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          618,
+          639
+        ],
+        [
+          618,
+          646
+        ]
+      ],
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "rule",
+      "points": [
+        [
+          852,
+          639
+        ],
+        [
+          852,
+          646
+        ]
+      ],
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M591 643 L594 646 L591 649 L588 646 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M932 66 H1068 V122 H932 Z",
+      "fill": "paper",
+      "tint": "green",
+      "line": "none",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M933.2 67.2 H1066.8 V74.2 H933.2 Z",
+      "fill": "green",
+      "tint": "green",
+      "line": "none",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M934.1 69.1 L938.3 73.3 M937.3 68.1 L942.5 73.3 M941.5 68.1 L946.7 73.3 M945.7 68.1 L950.9 73.3 M949.9 68.1 L955.1 73.3 M954.1 68.1 L959.3 73.3 M958.3 68.1 L963.5 73.3 M962.5 68.1 L967.7 73.3 M966.7 68.1 L971.9 73.3 M970.9 68.1 L976.1 73.3 M975.1 68.1 L980.3 73.3 M979.3 68.1 L984.5 73.3 M983.5 68.1 L988.7 73.3 M987.7 68.1 L992.9 73.3 M991.9 68.1 L997.1 73.3 M996.1 68.1 L1001.3 73.3 M1000.3 68.1 L1005.5 73.3 M1004.5 68.1 L1009.7 73.3 M1008.7 68.1 L1013.9 73.3 M1012.9 68.1 L1018.1 73.3 M1017.1 68.1 L1022.3 73.3 M1021.3 68.1 L1026.5 73.3 M1025.5 68.1 L1030.7 73.3 M1029.7 68.1 L1034.9 73.3 M1033.9 68.1 L1039.1 73.3 M1038.1 68.1 L1043.3 73.3 M1042.3 68.1 L1047.5 73.3 M1046.5 68.1 L1051.7 73.3 M1050.7 68.1 L1055.9 73.3 M1054.9 68.1 L1060.1 73.3 M1059.1 68.1 L1064.3 73.3 M1063.3 68.1 L1065.9 70.7",
+      "tint": "green",
+      "line": "solid",
+      "weight": 0.7,
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M933.2 74.2 H1066.8",
+      "tint": "green",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M932 66 H1068 V122 H932 Z",
+      "tint": "green",
+      "line": "solid",
+      "weight": 1.55,
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1081 66 H1217 V122 H1081 Z",
+      "fill": "paper",
+      "tint": "rose",
+      "line": "none",
+      "when": {
+        "hypothesis": "cal-1890",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1082.2 67.2 H1215.8 V74.2 H1082.2 Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "none",
+      "when": {
+        "hypothesis": "cal-1890",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1083.6 69.3 H1086.8 M1089.6 69.3 H1092.8 M1095.6 69.3 H1098.8 M1101.6 69.3 H1104.8 M1107.6 69.3 H1110.8 M1113.6 69.3 H1116.8 M1119.6 69.3 H1122.8 M1125.6 69.3 H1128.8 M1131.6 69.3 H1134.8 M1137.6 69.3 H1140.8 M1143.6 69.3 H1146.8 M1149.6 69.3 H1152.8 M1155.6 69.3 H1158.8 M1161.6 69.3 H1164.8 M1167.6 69.3 H1170.8 M1173.6 69.3 H1176.8 M1179.6 69.3 H1182.8 M1185.6 69.3 H1188.8 M1191.6 69.3 H1194.8 M1197.6 69.3 H1200.8 M1203.6 69.3 H1206.8 M1209.6 69.3 H1212.8 M1086.6 72.1 H1089.8 M1092.6 72.1 H1095.8 M1098.6 72.1 H1101.8 M1104.6 72.1 H1107.8 M1110.6 72.1 H1113.8 M1116.6 72.1 H1119.8 M1122.6 72.1 H1125.8 M1128.6 72.1 H1131.8 M1134.6 72.1 H1137.8 M1140.6 72.1 H1143.8 M1146.6 72.1 H1149.8 M1152.6 72.1 H1155.8 M1158.6 72.1 H1161.8 M1164.6 72.1 H1167.8 M1170.6 72.1 H1173.8 M1176.6 72.1 H1179.8 M1182.6 72.1 H1185.8 M1188.6 72.1 H1191.8 M1194.6 72.1 H1197.8 M1200.6 72.1 H1203.8 M1206.6 72.1 H1209.8 M1212.6 72.1 H1214.4",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85,
+      "when": {
+        "hypothesis": "cal-1890",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1082.2 74.2 H1215.8",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M1081 66 H1217 V122 H1081 Z",
+      "tint": "rose",
+      "line": "dashed",
+      "weight": 1.35,
+      "when": {
+        "hypothesis": "cal-1890",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1230 66 H1366 V122 H1230 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "none",
+      "when": {
+        "hypothesis": "archive-copy",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1231.2 67.2 H1364.8 V74.2 H1231.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "when": {
+        "hypothesis": "archive-copy",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1233 69.4 H1363 M1235 72.2 H1363",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "when": {
+        "hypothesis": "archive-copy",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1231.2 74.2 H1364.8",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85
+    },
+    {
+      "mark": "shape",
+      "path": "M1230 66 H1366 V122 H1230 Z",
+      "tint": "gold",
+      "line": "dashed",
+      "weight": 1.35,
+      "when": {
+        "hypothesis": "archive-copy",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M310 202 H519 L530 213 V248 H310 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M311.2 203.2 H519 V210.2 H311.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M313 205.4 H517.2 M315 208.2 H517.2",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M311.2 210.2 H519",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M310 202 H519 L530 213 V248 H310 Z",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M519 202 V213 H530",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 202 H239 L250 213 V248 H44 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M45.2 203.2 H239 V210.2 H45.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M47 205.4 H237.2 M49 208.2 H237.2",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M45.2 210.2 H239",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 202 H239 L250 213 V248 H44 Z",
+      "tint": "gold",
+      "line": "dashed",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M239 202 V213 H250",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 262 H239 L250 273 V308 H44 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M45.2 263.2 H239 V270.2 H45.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M47 265.4 H237.2 M49 268.2 H237.2",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M45.2 270.2 H239",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 262 H239 L250 273 V308 H44 Z",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M239 262 V273 H250",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M310 262 H519 L530 273 V308 H310 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M311.2 263.2 H519 V270.2 H311.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M313 265.4 H517.2 M315 268.2 H517.2",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M311.2 270.2 H519",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M310 262 H519 L530 273 V308 H310 Z",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M519 262 V273 H530",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 322 H239 L250 333 V368 H44 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M45.2 323.2 H239 V330.2 H45.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M47 325.4 H237.2 M49 328.2 H237.2",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M45.2 323.2 H67.2 V330.2 H45.2 Z",
+      "fill": "green",
+      "tint": "green",
+      "line": "none",
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M46.1 325.1 L50.3 329.3 M49.3 324.1 L54.5 329.3 M53.5 324.1 L58.7 329.3 M57.7 324.1 L62.9 329.3 M61.9 324.1 L66.3 328.5",
+      "tint": "green",
+      "line": "solid",
+      "weight": 0.7,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M67.2 323.2 V330.2",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M45.2 330.2 H239",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 322 H239 L250 333 V368 H44 Z",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M239 322 V333 H250",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M310 322 H519 L530 333 V368 H310 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M311.2 323.2 H519 V330.2 H311.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M313 325.4 H517.2 M315 328.2 H517.2",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M311.2 323.2 H333.2 V330.2 H311.2 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "none",
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M315.7 324.2 V329.2 M321.2 324.2 V329.2 M326.7 324.2 V329.2 M312.4 326.4 H332",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.7,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M333.2 323.2 V330.2",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M311.2 330.2 H519",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M310 322 H519 L530 333 V368 H310 Z",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M519 322 V333 H530",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M594 248 H808 V310 H594 Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M590 252 H804 V314 H590 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M586 256 H800 V318 H586 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M587.2 257.2 H798.8 V264.2 H587.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M589 259.4 H797 M591 262.2 H797",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M587.2 264.2 H798.8",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M586 256 H800 V318 H586 Z",
+      "tint": "gold",
+      "line": "double",
+      "weight": 1.5,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M848 306 H1082 V354 H848 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M849.2 307.2 H1080.8 V314.2 H849.2 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M852.2 308 V313.4 M858.2 308 V313.4 M864.2 308 V313.4 M870.2 308 V313.4 M876.2 308 V313.4 M882.2 308 V313.4 M888.2 308 V313.4 M894.2 308 V313.4 M900.2 308 V313.4 M906.2 308 V313.4 M912.2 308 V313.4 M918.2 308 V313.4 M924.2 308 V313.4 M930.2 308 V313.4 M936.2 308 V313.4 M942.2 308 V313.4 M948.2 308 V313.4 M954.2 308 V313.4 M960.2 308 V313.4 M966.2 308 V313.4 M972.2 308 V313.4 M978.2 308 V313.4 M984.2 308 V313.4 M990.2 308 V313.4 M996.2 308 V313.4 M1002.2 308 V313.4 M1008.2 308 V313.4 M1014.2 308 V313.4 M1020.2 308 V313.4 M1026.2 308 V313.4 M1032.2 308 V313.4 M1038.2 308 V313.4 M1044.2 308 V313.4 M1050.2 308 V313.4 M1056.2 308 V313.4 M1062.2 308 V313.4 M1068.2 308 V313.4 M1074.2 308 V313.4",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M849.2 314.2 H1080.8",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M848 306 H1082 V354 H848 Z",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.55,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M848 202 H1071 L1082 213 V250 H848 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M849.2 203.2 H1071 V210.2 H849.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M851 205.4 H1069.2 M853 208.2 H1069.2",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M849.2 210.2 H1071",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M848 202 H1071 L1082 213 V250 H848 Z",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1071 202 V213 H1082",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1124 202 H1335 L1346 213 V250 H1124 Z",
+      "fill": "paper",
+      "tint": "rose",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1890",
+        "tint": "rose",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1125.2 203.2 H1335 V210.2 H1125.2 Z",
+      "fill": "rose",
+      "tint": "rose",
+      "line": "none",
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1890",
+        "tint": "rose",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1126.6 205.3 H1129.8 M1132.6 205.3 H1135.8 M1138.6 205.3 H1141.8 M1144.6 205.3 H1147.8 M1150.6 205.3 H1153.8 M1156.6 205.3 H1159.8 M1162.6 205.3 H1165.8 M1168.6 205.3 H1171.8 M1174.6 205.3 H1177.8 M1180.6 205.3 H1183.8 M1186.6 205.3 H1189.8 M1192.6 205.3 H1195.8 M1198.6 205.3 H1201.8 M1204.6 205.3 H1207.8 M1210.6 205.3 H1213.8 M1216.6 205.3 H1219.8 M1222.6 205.3 H1225.8 M1228.6 205.3 H1231.8 M1234.6 205.3 H1237.8 M1240.6 205.3 H1243.8 M1246.6 205.3 H1249.8 M1252.6 205.3 H1255.8 M1258.6 205.3 H1261.8 M1264.6 205.3 H1267.8 M1270.6 205.3 H1273.8 M1276.6 205.3 H1279.8 M1282.6 205.3 H1285.8 M1288.6 205.3 H1291.8 M1294.6 205.3 H1297.8 M1300.6 205.3 H1303.8 M1306.6 205.3 H1309.8 M1312.6 205.3 H1315.8 M1318.6 205.3 H1321.8 M1324.6 205.3 H1327.8 M1330.6 205.3 H1333.6 M1129.6 208.1 H1132.8 M1135.6 208.1 H1138.8 M1141.6 208.1 H1144.8 M1147.6 208.1 H1150.8 M1153.6 208.1 H1156.8 M1159.6 208.1 H1162.8 M1165.6 208.1 H1168.8 M1171.6 208.1 H1174.8 M1177.6 208.1 H1180.8 M1183.6 208.1 H1186.8 M1189.6 208.1 H1192.8 M1195.6 208.1 H1198.8 M1201.6 208.1 H1204.8 M1207.6 208.1 H1210.8 M1213.6 208.1 H1216.8 M1219.6 208.1 H1222.8 M1225.6 208.1 H1228.8 M1231.6 208.1 H1234.8 M1237.6 208.1 H1240.8 M1243.6 208.1 H1246.8 M1249.6 208.1 H1252.8 M1255.6 208.1 H1258.8 M1261.6 208.1 H1264.8 M1267.6 208.1 H1270.8 M1273.6 208.1 H1276.8 M1279.6 208.1 H1282.8 M1285.6 208.1 H1288.8 M1291.6 208.1 H1294.8 M1297.6 208.1 H1300.8 M1303.6 208.1 H1306.8 M1309.6 208.1 H1312.8 M1315.6 208.1 H1318.8 M1321.6 208.1 H1324.8 M1327.6 208.1 H1330.8",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1890",
+        "tint": "rose",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1125.2 210.2 H1335",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1124 202 H1335 L1346 213 V250 H1124 Z",
+      "tint": "rose",
+      "line": "dashed",
+      "weight": 1.45,
+      "lens": [
+        "archive"
+      ],
+      "when": {
+        "hypothesis": "cal-1890",
+        "tint": "rose",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1335 202 V213 H1346",
+      "tint": "rose",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 496 H210 V544 H44 Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M45.2 497.2 H208.8 V504.2 H45.2 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M49.7 498.2 V503.2 M55.2 498.2 V503.2 M60.7 498.2 V503.2 M66.2 498.2 V503.2 M71.7 498.2 V503.2 M77.2 498.2 V503.2 M82.7 498.2 V503.2 M88.2 498.2 V503.2 M93.7 498.2 V503.2 M99.2 498.2 V503.2 M104.7 498.2 V503.2 M110.2 498.2 V503.2 M115.7 498.2 V503.2 M121.2 498.2 V503.2 M126.7 498.2 V503.2 M132.2 498.2 V503.2 M137.7 498.2 V503.2 M143.2 498.2 V503.2 M148.7 498.2 V503.2 M154.2 498.2 V503.2 M159.7 498.2 V503.2 M165.2 498.2 V503.2 M170.7 498.2 V503.2 M176.2 498.2 V503.2 M181.7 498.2 V503.2 M187.2 498.2 V503.2 M192.7 498.2 V503.2 M198.2 498.2 V503.2 M203.7 498.2 V503.2 M46.4 500.4 H207.6",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.7,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M45.2 504.2 H208.8",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M44 496 H210 V544 H44 Z",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M226 496 H392 V544 H226 Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M227.2 497.2 H390.8 V504.2 H227.2 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M231.7 498.2 V503.2 M237.2 498.2 V503.2 M242.7 498.2 V503.2 M248.2 498.2 V503.2 M253.7 498.2 V503.2 M259.2 498.2 V503.2 M264.7 498.2 V503.2 M270.2 498.2 V503.2 M275.7 498.2 V503.2 M281.2 498.2 V503.2 M286.7 498.2 V503.2 M292.2 498.2 V503.2 M297.7 498.2 V503.2 M303.2 498.2 V503.2 M308.7 498.2 V503.2 M314.2 498.2 V503.2 M319.7 498.2 V503.2 M325.2 498.2 V503.2 M330.7 498.2 V503.2 M336.2 498.2 V503.2 M341.7 498.2 V503.2 M347.2 498.2 V503.2 M352.7 498.2 V503.2 M358.2 498.2 V503.2 M363.7 498.2 V503.2 M369.2 498.2 V503.2 M374.7 498.2 V503.2 M380.2 498.2 V503.2 M385.7 498.2 V503.2 M228.4 500.4 H389.6",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.7,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M227.2 504.2 H390.8",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M226 496 H392 V544 H226 Z",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M408 496 H574 V544 H408 Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M409.2 497.2 H572.8 V504.2 H409.2 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M413.7 498.2 V503.2 M419.2 498.2 V503.2 M424.7 498.2 V503.2 M430.2 498.2 V503.2 M435.7 498.2 V503.2 M441.2 498.2 V503.2 M446.7 498.2 V503.2 M452.2 498.2 V503.2 M457.7 498.2 V503.2 M463.2 498.2 V503.2 M468.7 498.2 V503.2 M474.2 498.2 V503.2 M479.7 498.2 V503.2 M485.2 498.2 V503.2 M490.7 498.2 V503.2 M496.2 498.2 V503.2 M501.7 498.2 V503.2 M507.2 498.2 V503.2 M512.7 498.2 V503.2 M518.2 498.2 V503.2 M523.7 498.2 V503.2 M529.2 498.2 V503.2 M534.7 498.2 V503.2 M540.2 498.2 V503.2 M545.7 498.2 V503.2 M551.2 498.2 V503.2 M556.7 498.2 V503.2 M562.2 498.2 V503.2 M567.7 498.2 V503.2 M410.4 500.4 H571.6",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.7,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M409.2 504.2 H572.8",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M408 496 H574 V544 H408 Z",
+      "tint": "teal",
+      "line": "double",
+      "weight": 1.45,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M618 444 H852 V486 H618 Z",
+      "fill": "paper",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M619.2 445.2 H850.8 V452.2 H619.2 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M620.7 447.3 H849.3 M620.7 449.9 H849.3",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M619.2 452.2 H850.8",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M618 444 H852 V486 H618 Z",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M618 494 H852 V536 H618 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M619.2 495.2 H850.8 V502.2 H619.2 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M620.1 501.1 L625.1 496.1 M624.9 501.3 L630.1 496.1 M629.9 501.3 L635.1 496.1 M634.9 501.3 L640.1 496.1 M639.9 501.3 L645.1 496.1 M644.9 501.3 L650.1 496.1 M649.9 501.3 L655.1 496.1 M654.9 501.3 L660.1 496.1 M659.9 501.3 L665.1 496.1 M664.9 501.3 L670.1 496.1 M669.9 501.3 L675.1 496.1 M674.9 501.3 L680.1 496.1 M679.9 501.3 L685.1 496.1 M684.9 501.3 L690.1 496.1 M689.9 501.3 L695.1 496.1 M694.9 501.3 L700.1 496.1 M699.9 501.3 L705.1 496.1 M704.9 501.3 L710.1 496.1 M709.9 501.3 L715.1 496.1 M714.9 501.3 L720.1 496.1 M719.9 501.3 L725.1 496.1 M724.9 501.3 L730.1 496.1 M729.9 501.3 L735.1 496.1 M734.9 501.3 L740.1 496.1 M739.9 501.3 L745.1 496.1 M744.9 501.3 L750.1 496.1 M749.9 501.3 L755.1 496.1 M754.9 501.3 L760.1 496.1 M759.9 501.3 L765.1 496.1 M764.9 501.3 L770.1 496.1 M769.9 501.3 L775.1 496.1 M774.9 501.3 L780.1 496.1 M779.9 501.3 L785.1 496.1 M784.9 501.3 L790.1 496.1 M789.9 501.3 L795.1 496.1 M794.9 501.3 L800.1 496.1 M799.9 501.3 L805.1 496.1 M804.9 501.3 L810.1 496.1 M809.9 501.3 L815.1 496.1 M814.9 501.3 L820.1 496.1 M819.9 501.3 L825.1 496.1 M824.9 501.3 L830.1 496.1 M829.9 501.3 L835.1 496.1 M834.9 501.3 L840.1 496.1 M839.9 501.3 L845.1 496.1 M844.9 501.3 L849.9 496.3",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M619.2 502.2 H850.8",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M618 494 H852 V536 H618 Z",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M618 544 H852 V586 H618 Z",
+      "fill": "paper",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M619.2 545.2 H850.8 V552.2 H619.2 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M620.7 547.3 H849.3 M620.7 549.9 H849.3",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M619.2 552.2 H850.8",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M618 544 H852 V586 H618 Z",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M618 594 H852 V636 H618 Z",
+      "fill": "paper",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M619.2 595.2 H850.8 V602.2 H619.2 Z",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M620.7 597.3 H849.3 M620.7 599.9 H849.3",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M619.2 602.2 H850.8",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M618 594 H852 V636 H618 Z",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M898 490 H1108 V538 H898 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M899.2 491.2 H1106.8 V498.2 H899.2 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M900.1 497.1 L905.1 492.1 M904.9 497.3 L910.1 492.1 M909.9 497.3 L915.1 492.1 M914.9 497.3 L920.1 492.1 M919.9 497.3 L925.1 492.1 M924.9 497.3 L930.1 492.1 M929.9 497.3 L935.1 492.1 M934.9 497.3 L940.1 492.1 M939.9 497.3 L945.1 492.1 M944.9 497.3 L950.1 492.1 M949.9 497.3 L955.1 492.1 M954.9 497.3 L960.1 492.1 M959.9 497.3 L965.1 492.1 M964.9 497.3 L970.1 492.1 M969.9 497.3 L975.1 492.1 M974.9 497.3 L980.1 492.1 M979.9 497.3 L985.1 492.1 M984.9 497.3 L990.1 492.1 M989.9 497.3 L995.1 492.1 M994.9 497.3 L1000.1 492.1 M999.9 497.3 L1005.1 492.1 M1004.9 497.3 L1010.1 492.1 M1009.9 497.3 L1015.1 492.1 M1014.9 497.3 L1020.1 492.1 M1019.9 497.3 L1025.1 492.1 M1024.9 497.3 L1030.1 492.1 M1029.9 497.3 L1035.1 492.1 M1034.9 497.3 L1040.1 492.1 M1039.9 497.3 L1045.1 492.1 M1044.9 497.3 L1050.1 492.1 M1049.9 497.3 L1055.1 492.1 M1054.9 497.3 L1060.1 492.1 M1059.9 497.3 L1065.1 492.1 M1064.9 497.3 L1070.1 492.1 M1069.9 497.3 L1075.1 492.1 M1074.9 497.3 L1080.1 492.1 M1079.9 497.3 L1085.1 492.1 M1084.9 497.3 L1090.1 492.1 M1089.9 497.3 L1095.1 492.1 M1094.9 497.3 L1100.1 492.1 M1099.9 497.3 L1105.1 492.1 M1104.9 497.3 L1105.9 496.3",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M899.2 498.2 H1106.8",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M898 490 H1108 V538 H898 Z",
+      "tint": "orange",
+      "line": "dashed",
+      "weight": 1.5,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1136 490 H1346 V538 H1136 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1137.2 491.2 H1344.8 V498.2 H1137.2 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1140.2 492 V497.4 M1146.2 492 V497.4 M1152.2 492 V497.4 M1158.2 492 V497.4 M1164.2 492 V497.4 M1170.2 492 V497.4 M1176.2 492 V497.4 M1182.2 492 V497.4 M1188.2 492 V497.4 M1194.2 492 V497.4 M1200.2 492 V497.4 M1206.2 492 V497.4 M1212.2 492 V497.4 M1218.2 492 V497.4 M1224.2 492 V497.4 M1230.2 492 V497.4 M1236.2 492 V497.4 M1242.2 492 V497.4 M1248.2 492 V497.4 M1254.2 492 V497.4 M1260.2 492 V497.4 M1266.2 492 V497.4 M1272.2 492 V497.4 M1278.2 492 V497.4 M1284.2 492 V497.4 M1290.2 492 V497.4 M1296.2 492 V497.4 M1302.2 492 V497.4 M1308.2 492 V497.4 M1314.2 492 V497.4 M1320.2 492 V497.4 M1326.2 492 V497.4 M1332.2 492 V497.4 M1338.2 492 V497.4",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1137.2 498.2 H1344.8",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1136 490 H1346 V538 H1136 Z",
+      "tint": "red",
+      "line": "double",
+      "weight": 1.55,
+      "lens": [
+        "boxes"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M82 698 H306 V742 H82 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M83.2 699.2 H304.8 V706.2 H83.2 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M86.2 700 V705.4 M92.2 700 V705.4 M98.2 700 V705.4 M104.2 700 V705.4 M110.2 700 V705.4 M116.2 700 V705.4 M122.2 700 V705.4 M128.2 700 V705.4 M134.2 700 V705.4 M140.2 700 V705.4 M146.2 700 V705.4 M152.2 700 V705.4 M158.2 700 V705.4 M164.2 700 V705.4 M170.2 700 V705.4 M176.2 700 V705.4 M182.2 700 V705.4 M188.2 700 V705.4 M194.2 700 V705.4 M200.2 700 V705.4 M206.2 700 V705.4 M212.2 700 V705.4 M218.2 700 V705.4 M224.2 700 V705.4 M230.2 700 V705.4 M236.2 700 V705.4 M242.2 700 V705.4 M248.2 700 V705.4 M254.2 700 V705.4 M260.2 700 V705.4 M266.2 700 V705.4 M272.2 700 V705.4 M278.2 700 V705.4 M284.2 700 V705.4 M290.2 700 V705.4 M296.2 700 V705.4",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M83.2 706.2 H304.8",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M82 698 H306 V742 H82 Z",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M82 751 H306 V795 H82 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M83.2 752.2 H304.8 V759.2 H83.2 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M86.2 753 V758.4 M92.2 753 V758.4 M98.2 753 V758.4 M104.2 753 V758.4 M110.2 753 V758.4 M116.2 753 V758.4 M122.2 753 V758.4 M128.2 753 V758.4 M134.2 753 V758.4 M140.2 753 V758.4 M146.2 753 V758.4 M152.2 753 V758.4 M158.2 753 V758.4 M164.2 753 V758.4 M170.2 753 V758.4 M176.2 753 V758.4 M182.2 753 V758.4 M188.2 753 V758.4 M194.2 753 V758.4 M200.2 753 V758.4 M206.2 753 V758.4 M212.2 753 V758.4 M218.2 753 V758.4 M224.2 753 V758.4 M230.2 753 V758.4 M236.2 753 V758.4 M242.2 753 V758.4 M248.2 753 V758.4 M254.2 753 V758.4 M260.2 753 V758.4 M266.2 753 V758.4 M272.2 753 V758.4 M278.2 753 V758.4 M284.2 753 V758.4 M290.2 753 V758.4 M296.2 753 V758.4",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M83.2 759.2 H304.8",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M82 751 H306 V795 H82 Z",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M82 804 H306 V848 H82 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M83.2 805.2 H304.8 V812.2 H83.2 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M86.2 806 V811.4 M92.2 806 V811.4 M98.2 806 V811.4 M104.2 806 V811.4 M110.2 806 V811.4 M116.2 806 V811.4 M122.2 806 V811.4 M128.2 806 V811.4 M134.2 806 V811.4 M140.2 806 V811.4 M146.2 806 V811.4 M152.2 806 V811.4 M158.2 806 V811.4 M164.2 806 V811.4 M170.2 806 V811.4 M176.2 806 V811.4 M182.2 806 V811.4 M188.2 806 V811.4 M194.2 806 V811.4 M200.2 806 V811.4 M206.2 806 V811.4 M212.2 806 V811.4 M218.2 806 V811.4 M224.2 806 V811.4 M230.2 806 V811.4 M236.2 806 V811.4 M242.2 806 V811.4 M248.2 806 V811.4 M254.2 806 V811.4 M260.2 806 V811.4 M266.2 806 V811.4 M272.2 806 V811.4 M278.2 806 V811.4 M284.2 806 V811.4 M290.2 806 V811.4 M296.2 806 V811.4",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M83.2 812.2 H304.8",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M82 804 H306 V848 H82 Z",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M82 857 H306 V901 H82 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M83.2 858.2 H304.8 V865.2 H83.2 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M86.2 859 V864.4 M92.2 859 V864.4 M98.2 859 V864.4 M104.2 859 V864.4 M110.2 859 V864.4 M116.2 859 V864.4 M122.2 859 V864.4 M128.2 859 V864.4 M134.2 859 V864.4 M140.2 859 V864.4 M146.2 859 V864.4 M152.2 859 V864.4 M158.2 859 V864.4 M164.2 859 V864.4 M170.2 859 V864.4 M176.2 859 V864.4 M182.2 859 V864.4 M188.2 859 V864.4 M194.2 859 V864.4 M200.2 859 V864.4 M206.2 859 V864.4 M212.2 859 V864.4 M218.2 859 V864.4 M224.2 859 V864.4 M230.2 859 V864.4 M236.2 859 V864.4 M242.2 859 V864.4 M248.2 859 V864.4 M254.2 859 V864.4 M260.2 859 V864.4 M266.2 859 V864.4 M272.2 859 V864.4 M278.2 859 V864.4 M284.2 859 V864.4 M290.2 859 V864.4 M296.2 859 V864.4",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M83.2 865.2 H304.8",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M82 857 H306 V901 H82 Z",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M364 766 H570 V838 H364 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M365.2 767.2 H568.8 V774.2 H365.2 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M368.2 768 V773.4 M374.2 768 V773.4 M380.2 768 V773.4 M386.2 768 V773.4 M392.2 768 V773.4 M398.2 768 V773.4 M404.2 768 V773.4 M410.2 768 V773.4 M416.2 768 V773.4 M422.2 768 V773.4 M428.2 768 V773.4 M434.2 768 V773.4 M440.2 768 V773.4 M446.2 768 V773.4 M452.2 768 V773.4 M458.2 768 V773.4 M464.2 768 V773.4 M470.2 768 V773.4 M476.2 768 V773.4 M482.2 768 V773.4 M488.2 768 V773.4 M494.2 768 V773.4 M500.2 768 V773.4 M506.2 768 V773.4 M512.2 768 V773.4 M518.2 768 V773.4 M524.2 768 V773.4 M530.2 768 V773.4 M536.2 768 V773.4 M542.2 768 V773.4 M548.2 768 V773.4 M554.2 768 V773.4 M560.2 768 V773.4",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M365.2 774.2 H568.8",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M364 766 H570 V838 H364 Z",
+      "tint": "red",
+      "line": "double",
+      "weight": 1.5,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1152 778 H1346 V830 H1152 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1153.2 779.2 H1344.8 V786.2 H1153.2 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1154.1 785.1 L1159.1 780.1 M1158.9 785.3 L1164.1 780.1 M1163.9 785.3 L1169.1 780.1 M1168.9 785.3 L1174.1 780.1 M1173.9 785.3 L1179.1 780.1 M1178.9 785.3 L1184.1 780.1 M1183.9 785.3 L1189.1 780.1 M1188.9 785.3 L1194.1 780.1 M1193.9 785.3 L1199.1 780.1 M1198.9 785.3 L1204.1 780.1 M1203.9 785.3 L1209.1 780.1 M1208.9 785.3 L1214.1 780.1 M1213.9 785.3 L1219.1 780.1 M1218.9 785.3 L1224.1 780.1 M1223.9 785.3 L1229.1 780.1 M1228.9 785.3 L1234.1 780.1 M1233.9 785.3 L1239.1 780.1 M1238.9 785.3 L1244.1 780.1 M1243.9 785.3 L1249.1 780.1 M1248.9 785.3 L1254.1 780.1 M1253.9 785.3 L1259.1 780.1 M1258.9 785.3 L1264.1 780.1 M1263.9 785.3 L1269.1 780.1 M1268.9 785.3 L1274.1 780.1 M1273.9 785.3 L1279.1 780.1 M1278.9 785.3 L1284.1 780.1 M1283.9 785.3 L1289.1 780.1 M1288.9 785.3 L1294.1 780.1 M1293.9 785.3 L1299.1 780.1 M1298.9 785.3 L1304.1 780.1 M1303.9 785.3 L1309.1 780.1 M1308.9 785.3 L1314.1 780.1 M1313.9 785.3 L1319.1 780.1 M1318.9 785.3 L1324.1 780.1 M1323.9 785.3 L1329.1 780.1 M1328.9 785.3 L1334.1 780.1 M1333.9 785.3 L1339.1 780.1 M1338.9 785.3 L1343.9 780.3",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M1153.2 786.2 H1344.8",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1152 778 H1346 V830 H1152 Z",
+      "tint": "orange",
+      "line": "dashed",
+      "weight": 1.45,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M876 778 H1116 V830 H876 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M877.2 779.2 H1114.8 V786.2 H877.2 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M880.2 780 V785.4 M886.2 780 V785.4 M892.2 780 V785.4 M898.2 780 V785.4 M904.2 780 V785.4 M910.2 780 V785.4 M916.2 780 V785.4 M922.2 780 V785.4 M928.2 780 V785.4 M934.2 780 V785.4 M940.2 780 V785.4 M946.2 780 V785.4 M952.2 780 V785.4 M958.2 780 V785.4 M964.2 780 V785.4 M970.2 780 V785.4 M976.2 780 V785.4 M982.2 780 V785.4 M988.2 780 V785.4 M994.2 780 V785.4 M1000.2 780 V785.4 M1006.2 780 V785.4 M1012.2 780 V785.4 M1018.2 780 V785.4 M1024.2 780 V785.4 M1030.2 780 V785.4 M1036.2 780 V785.4 M1042.2 780 V785.4 M1048.2 780 V785.4 M1054.2 780 V785.4 M1060.2 780 V785.4 M1066.2 780 V785.4 M1072.2 780 V785.4 M1078.2 780 V785.4 M1084.2 780 V785.4 M1090.2 780 V785.4 M1096.2 780 V785.4 M1102.2 780 V785.4 M1108.2 780 V785.4",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M877.2 786.2 H1114.8",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M876 778 H1116 V830 H876 Z",
+      "tint": "red",
+      "line": "double",
+      "weight": 1.55,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M596 774 H776 V830 H596 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M597.2 775.2 H774.8 V782.2 H597.2 Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M600.2 776 V781.4 M606.2 776 V781.4 M612.2 776 V781.4 M618.2 776 V781.4 M624.2 776 V781.4 M630.2 776 V781.4 M636.2 776 V781.4 M642.2 776 V781.4 M648.2 776 V781.4 M654.2 776 V781.4 M660.2 776 V781.4 M666.2 776 V781.4 M672.2 776 V781.4 M678.2 776 V781.4 M684.2 776 V781.4 M690.2 776 V781.4 M696.2 776 V781.4 M702.2 776 V781.4 M708.2 776 V781.4 M714.2 776 V781.4 M720.2 776 V781.4 M726.2 776 V781.4 M732.2 776 V781.4 M738.2 776 V781.4 M744.2 776 V781.4 M750.2 776 V781.4 M756.2 776 V781.4 M762.2 776 V781.4 M768.2 776 V781.4",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.55,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M597.2 775.2 H619.2 V782.2 H597.2 Z",
+      "fill": "gold",
+      "tint": "gold",
+      "line": "none",
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M599 777.4 H617.4 M601 780.2 H617.4",
+      "tint": "gold",
+      "line": "dotted",
+      "weight": 0.65,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M619.2 775.2 V782.2",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M597.2 782.2 H774.8",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M596 774 H776 V830 H596 Z",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M876 698 H1116 V750 H876 Z",
+      "fill": "paper",
+      "tint": "violet",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M877.2 699.2 H1114.8 V706.2 H877.2 Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "none",
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M878.4 701.6 Q880.7 700.5 883 701.6 Q885.3 702.7 887.6 701.6 Q889.9 700.5 892.2 701.6 Q894.5 702.7 896.8 701.6 Q899.1 700.5 901.4 701.6 Q903.7 702.7 906 701.6 Q908.3 700.5 910.6 701.6 Q912.9 702.7 915.2 701.6 Q917.5 700.5 919.8 701.6 Q922.1 702.7 924.4 701.6 Q926.7 700.5 929 701.6 Q931.3 702.7 933.6 701.6 Q935.9 700.5 938.2 701.6 Q940.5 702.7 942.8 701.6 Q945.1 700.5 947.4 701.6 Q949.7 702.7 952 701.6 Q954.3 700.5 956.6 701.6 Q958.9 702.7 961.2 701.6 Q963.5 700.5 965.8 701.6 Q968.1 702.7 970.4 701.6 Q972.7 700.5 975 701.6 Q977.3 702.7 979.6 701.6 Q981.9 700.5 984.2 701.6 Q986.5 702.7 988.8 701.6 Q991.1 700.5 993.4 701.6 Q995.7 702.7 998 701.6 Q1000.3 700.5 1002.6 701.6 Q1004.9 702.7 1007.2 701.6 Q1009.5 700.5 1011.8 701.6 Q1014.1 702.7 1016.4 701.6 Q1018.7 700.5 1021 701.6 Q1023.3 702.7 1025.6 701.6 Q1027.9 700.5 1030.2 701.6 Q1032.5 702.7 1034.8 701.6 Q1037.1 700.5 1039.4 701.6 Q1041.7 702.7 1044 701.6 Q1046.3 700.5 1048.6 701.6 Q1050.9 702.7 1053.2 701.6 Q1055.5 700.5 1057.8 701.6 Q1060.1 702.7 1062.4 701.6 Q1064.7 700.5 1067 701.6 Q1069.3 702.7 1071.6 701.6 Q1073.9 700.5 1076.2 701.6 Q1078.5 702.7 1080.8 701.6 Q1083.1 700.5 1085.4 701.6 Q1087.7 702.7 1090 701.6 Q1092.3 700.5 1094.6 701.6 Q1096.9 702.7 1099.2 701.6 Q1101.5 700.5 1103.8 701.6 Q1106.1 702.7 1108.4 701.6 Q1110.7 700.5 1113 701.6",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M877.2 706.2 H1114.8",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M876 698 H1116 V750 H876 Z",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "blood"
+      ],
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      }
+    },
+    {
+      "mark": "shape",
+      "path": "M675 194 H711 V216 H675 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M680 200 H704 M680 204 H706 M680 208 H701",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M662 214.5 H668 V218.5 H662 Z M718 214.5 H724 V218.5 H718 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M668 213 H718 V220 H668 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-typewriter",
+      "name": "Typewriter key & manifold sheet",
+      "locator": "Ch. 14, Ch. 17, Ch. 26",
+      "note": "Binds seven disparate media into three synchronized copies, both in Purfleet and at Galatz.",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "path": "M669 220 H717 L723 238 H663 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.4,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M675 222 H711 L714 227 H672 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M674.5 224.9C675.2 224.9 675.9 225.5 675.9 226.2C675.9 226.9 675.2 227.6 674.5 227.6C673.8 227.6 673.2 226.9 673.2 226.2C673.2 225.5 673.8 224.9 674.5 224.9Z M681.9 224.9C682.6 224.9 683.3 225.5 683.3 226.2C683.3 226.9 682.6 227.6 681.9 227.6C681.2 227.6 680.6 226.9 680.6 226.2C680.6 225.5 681.2 224.9 681.9 224.9Z M689.3 224.9C690 224.9 690.7 225.5 690.7 226.2C690.7 226.9 690 227.6 689.3 227.6C688.6 227.6 687.9 226.9 687.9 226.2C687.9 225.5 688.6 224.9 689.3 224.9Z M696.7 224.9C697.4 224.9 698.1 225.5 698.1 226.2C698.1 226.9 697.4 227.6 696.7 227.6C696 227.6 695.4 226.9 695.4 226.2C695.4 225.5 696 224.9 696.7 224.9Z M704.1 224.9C704.8 224.9 705.5 225.5 705.5 226.2C705.5 226.9 704.8 227.6 704.1 227.6C703.4 227.6 702.8 226.9 702.8 226.2C702.8 225.5 703.4 224.9 704.1 224.9Z M711.5 224.9C712.2 224.9 712.9 225.5 712.9 226.2C712.9 226.9 712.2 227.6 711.5 227.6C710.8 227.6 710.2 226.9 710.2 226.2C710.2 225.5 710.8 224.9 711.5 224.9Z M678.2 229.1C678.9 229.1 679.6 229.7 679.6 230.4C679.6 231.1 678.9 231.8 678.2 231.8C677.5 231.8 676.9 231.1 676.9 230.4C676.9 229.7 677.5 229.1 678.2 229.1Z M685.6 229.1C686.3 229.1 687 229.7 687 230.4C687 231.1 686.3 231.8 685.6 231.8C684.9 231.8 684.3 231.1 684.3 230.4C684.3 229.7 684.9 229.1 685.6 229.1Z M693 229.1C693.7 229.1 694.4 229.7 694.4 230.4C694.4 231.1 693.7 231.8 693 231.8C692.3 231.8 691.7 231.1 691.7 230.4C691.7 229.7 692.3 229.1 693 229.1Z M700.4 229.1C701.1 229.1 701.8 229.7 701.8 230.4C701.8 231.1 701.1 231.8 700.4 231.8C699.7 231.8 699.1 231.1 699.1 230.4C699.1 229.7 699.7 229.1 700.4 229.1Z M707.8 229.1C708.5 229.1 709.2 229.7 709.2 230.4C709.2 231.1 708.5 231.8 707.8 231.8C707.1 231.8 706.5 231.1 706.5 230.4C706.5 229.7 707.1 229.1 707.8 229.1Z M681.9 233.3C682.6 233.3 683.3 233.9 683.3 234.6C683.3 235.3 682.6 236 681.9 236C681.2 236 680.6 235.3 680.6 234.6C680.6 233.9 681.2 233.3 681.9 233.3Z M689.3 233.3C690 233.3 690.7 233.9 690.7 234.6C690.7 235.3 690 236 689.3 236C688.6 236 687.9 235.3 687.9 234.6C687.9 233.9 688.6 233.3 689.3 233.3Z M696.7 233.3C697.4 233.3 698.1 233.9 698.1 234.6C698.1 235.3 697.4 236 696.7 236C696 236 695.3 235.3 695.3 234.6C695.3 233.9 696 233.3 696.7 233.3Z M704.1 233.3C704.8 233.3 705.5 233.9 705.5 234.6C705.5 235.3 704.8 236 704.1 236C703.4 236 702.8 235.3 702.8 234.6C702.8 233.9 703.4 233.3 704.1 233.3Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M680 239.2 H706",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.8,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M617 337 H665 V367 H617 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-shorthand",
+      "name": "Shorthand pocket notebook",
+      "locator": "Ch. 1, Ch. 4, Ch. 9",
+      "note": "Pitman shorthand baffles Dracula into burning Jonathan’s letter while leaving the diary unread in his coat.",
+      "refs": [
+        3,
+        4,
+        5
+      ],
+      "path": "M620 340 L641 342 V365 L620 363 Z M641 342 L662 340 V363 L641 365 Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M641 342 V370 L638 367.5 L641 365.5 L644 367.5 L641 370",
+      "fill": "blue",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M624 347 Q629 343 635 348 M623 354 Q628 350 633 355 Q636 357 638 352 M624 360 L631 358 Q634 362 637 359 M645 347 Q650 350 654 346 L658 348 M646 354 Q652 349 658 354 M646 360 L653 361 Q656 357 659 360",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M629 349C629.6 349 630 349.4 630 350C630 350.6 629.6 351 629 351C628.4 351 628 350.6 628 350C628 349.4 628.4 349 629 349Z M650 343C650.6 343 651 343.4 651 344C651 344.6 650.6 345 650 345C649.4 345 649 344.6 649 344C649 343.4 649.4 343 650 343Z M653 356C653.6 356 654 356.4 654 357C654 357.6 653.6 358 653 358C652.4 358 652 357.6 652 357C652 356.4 652.4 356 653 356Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M719 357 H723 M756 357 H761",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-cylinder",
+      "name": "Wax phonograph cylinder",
+      "locator": "Ch. 5, Ch. 17, Ch. 21",
+      "note": "Stores Seward’s voice without an index until Mina transcribes it; melts inside the Ch. XXI fire.",
+      "refs": [
+        6,
+        1,
+        7
+      ],
+      "path": "M725 349 H753 C757 349 757 365 753 365 H725 C721 365 721 349 725 349Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M730 349.5 C732.5 353 732.5 361 730 364.5 M735.5 349.5 C738 353 738 361 735.5 364.5 M741 349.5 C743.5 353 743.5 361 741 364.5 M746.5 349.5 C749 353 749 361 746.5 364.5",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M725 349C726.9 349 728.4 352.6 728.4 357C728.4 361.4 726.9 365 725 365C723.1 365 721.6 361.4 721.6 357C721.6 352.6 723.1 349 725 349Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M725 353.4C725.8 353.4 726.4 355 726.4 357C726.4 359 725.8 360.6 725 360.6C724.2 360.6 723.6 359 723.6 357C723.6 355 724.2 353.4 725 353.4Z",
+      "fill": "orange",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.8,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M739 349 V343.5 H746 V349",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M743 343.5 Q754 337 770 336 L773 354 Q755 347 744 345.5Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M771.5 336C773.6 336 775.3 340 775.3 345C775.3 350 773.6 354 771.5 354C769.4 354 767.7 350 767.7 345C767.7 340 769.4 336 771.5 336Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1180 284 Q1177 279 1181 275 M1189 284 Q1193 279 1189 274 M1197 285 Q1200 280 1196 277",
+      "tint": "orange",
+      "line": "dotted",
+      "weight": 1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1161 292 H1213 V334 H1161 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1156 287 H1218 V292 H1156 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1169 334 V312 Q1169 299 1187 299 Q1205 299 1205 312 V334 Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1176 330 Q1173 317 1182 312 Q1180 305 1187 301 Q1193 308 1191 315 Q1198 312 1198 330Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1182 330 Q1181 321 1187 312 Q1193 321 1192 330Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1173 331 H1201",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.8,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1157 334 H1217 V338.5 H1157 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1224 314 H1246 M1241 309 L1246 314 L1241 319",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1262 334 H1269 V338.5 H1262 Z M1297 334 H1304 V338.5 H1297 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1259 291 H1307 V334 H1259 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1265 297 H1301 V328 H1265 Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1268.5 300.5 H1297.5 V324.5 H1268.5 Z",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1297.5 305 H1300.8 M1297.5 320 H1300.8",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1262.8 302 H1266 V309 H1262.8 Z M1262.8 316.5 H1266 V323.5 H1262.8 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1284.5 303.8C1287.9 303.8 1290.7 306.6 1290.7 310C1290.7 313.4 1287.9 316.2 1284.5 316.2C1281.1 316.2 1278.3 313.4 1278.3 310C1278.3 306.6 1281.1 303.8 1284.5 303.8Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1284.5 310 L1290.7 310 M1284.5 310 L1284.5 316.2 M1284.5 310 L1279.1 306.9 M1284.5 310 L1289.9 306.9",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1284.5 308.1C1285.5 308.1 1286.4 309 1286.4 310C1286.4 311 1285.5 311.9 1284.5 311.9C1283.5 311.9 1282.6 311 1282.6 310C1282.6 309 1283.5 308.1 1284.5 308.1Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1272.5 317.5 H1294.5 V322.3 H1272.5 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1284.5 318.9 V321.2",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1262 293.1C1262.5 293.1 1262.9 293.5 1262.9 294C1262.9 294.5 1262.5 294.9 1262 294.9C1261.5 294.9 1261.1 294.5 1261.1 294C1261.1 293.5 1261.5 293.1 1262 293.1Z M1304 293.1C1304.5 293.1 1304.9 293.5 1304.9 294C1304.9 294.5 1304.5 294.9 1304 294.9C1303.5 294.9 1303.1 294.5 1303.1 294C1303.1 293.5 1303.5 293.1 1304 293.1Z M1262 330.1C1262.5 330.1 1262.9 330.5 1262.9 331C1262.9 331.5 1262.5 331.9 1262 331.9C1261.5 331.9 1261.1 331.5 1261.1 331C1261.1 330.5 1261.5 330.1 1262 330.1Z M1304 330.1C1304.5 330.1 1304.9 330.5 1304.9 331C1304.9 331.5 1304.5 331.9 1304 331.9C1303.5 331.9 1303.1 331.5 1303.1 331C1303.1 330.5 1303.5 330.1 1304 330.1Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "none",
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M120.1 459.2 L128.9 452.1 V468.8 L120.1 475.9 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M84.9 459.2 L93.7 452.1 H128.9 L120.1 459.2 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-earth-box",
+      "name": "Rope-handled earth box",
+      "locator": "Ch. 4, Ch. 8, Ch. 19, Ch. 22",
+      "note": "Fifty perforated wooden boxes carry native Transylvanian soil; sacred wafers strip each one of sanctuary.",
+      "refs": [
+        4,
+        8,
+        9,
+        10
+      ],
+      "path": "M84.9 459.2 H120.1 V475.9 H84.9 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.4,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M84.9 465 H120.1 M84.9 470.4 H120.1 M120.1 465 L128.9 457.8 M120.1 470.4 L128.9 463.3",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M88.4 459.2 V475.9 M116.6 459.2 V475.9",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M84.9 465.4 Q80 467.8 84.9 470.2",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        133.9,
+        469.3
+      ],
+      "text": "50 boxes",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "teal",
+      "size": 11,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M301 443 Q311 450 301 461 L291 459 Q297 450 301 443Z M317 447 Q327 453 317 462 L310 460 Q314 453 317 447Z M317 447 L339 460 L325 462 Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M301 466 V441 M317 466 V445",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M283 466 H331 L341 460 L327 476 H287 Z",
+      "fill": "teal",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M267 477 Q281 472 295 477 Q309 482 323 477 Q337 472 351 477",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M447 478 V460 Q447 444 471 444 H511 Q535 444 535 460 V478",
+      "tint": "teal",
+      "line": "dotted",
+      "weight": 1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M509 442C510.7 442 512 443.3 512 445C512 446.7 510.7 448 509 448C507.3 448 506 446.7 506 445C506 443.3 507.3 442 509 442Z M502 438.2C504.1 438.2 505.8 439.9 505.8 442C505.8 444.1 504.1 445.8 502 445.8C499.9 445.8 498.2 444.1 498.2 442C498.2 439.9 499.9 438.2 502 438.2Z M493 436.8C494.8 436.8 496.2 438.2 496.2 440C496.2 441.8 494.8 443.2 493 443.2C491.2 443.2 489.8 441.8 489.8 440C489.8 438.2 491.2 436.8 493 436.8Z",
+      "fill": "paper",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M459 462 H481 V473 H459 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M481 470 H484",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.6,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M484 453 H498 V473 H484 Z",
+      "fill": "teal",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M498 458 H520 V473 H498 Z",
+      "fill": "teal",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M512 458 V449 H518 V458",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M520 473 L526 477 H520 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M465 471.3C466.8 471.3 468.2 472.7 468.2 474.5C468.2 476.3 466.8 477.7 465 477.7C463.2 477.7 461.8 476.3 461.8 474.5C461.8 472.7 463.2 471.3 465 471.3Z M476 471.3C477.8 471.3 479.2 472.7 479.2 474.5C479.2 476.3 477.8 477.7 476 477.7C474.2 477.7 472.8 476.3 472.8 474.5C472.8 472.7 474.2 471.3 476 471.3Z M491 470.9C493 470.9 494.6 472.5 494.6 474.5C494.6 476.5 493 478.1 491 478.1C489 478.1 487.4 476.5 487.4 474.5C487.4 472.5 489 470.9 491 470.9Z M504 470.9C506 470.9 507.6 472.5 507.6 474.5C507.6 476.5 506 478.1 504 478.1C502 478.1 500.4 476.5 500.4 474.5C500.4 472.5 502 470.9 504 470.9Z M515 471.7C516.5 471.7 517.8 473 517.8 474.5C517.8 476 516.5 477.3 515 477.3C513.5 477.3 512.2 476 512.2 474.5C512.2 473 513.5 471.7 515 471.7Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M445 478 H537",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.4,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M451 478 V481 M467 478 V481 M483 478 V481 M499 478 V481 M515 478 V481 M531 478 V481",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M957 565 Q946 561 936 564",
+      "tint": "orange",
+      "line": "dotted",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M954 580 V568 H963 V580",
+      "fill": "red",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M942 580 H968 V588 H942 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M928 588 H986 L996 583 L982 597 H932 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M918 598 Q936 594 954 598 Q972 602 994 598",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1241 549 V554 M1219 559 L1223 563 M1263 559 L1259 563",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1218 578 L1218.6 572.9 L1220.3 568 L1223 563.7 L1226.7 560 L1231 557.3 L1235.9 555.6 L1241 555 L1246.1 555.6 L1251 557.3 L1255.3 560 L1259 563.7 L1261.7 568 L1263.4 572.9 L1264 578 L1218 578 Z",
+      "fill": "orange",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1169 622 L1199 586 L1223 602 L1245 576 L1275 598 L1299 584 L1317 622 Z",
+      "fill": "teal",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1253.5 609.1 L1260.7 603.3 V616.9 L1253.5 622.7 Z",
+      "fill": "orange",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1224.7 609.1 L1231.9 603.3 H1260.7 L1253.5 609.1 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1224.7 609.1 H1253.5 V622.7 H1224.7 Z",
+      "fill": "red",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.4,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1224.7 613.8 H1253.5 M1224.7 618.2 H1253.5 M1253.5 613.8 L1260.7 607.9 M1253.5 618.2 L1260.7 612.4",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1227.6 609.1 V622.7 M1250.6 609.1 V622.7",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1224.7 614.2 Q1220.8 616.1 1224.7 618.1",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1209 590 L1259 556 L1273 555 L1265 567 L1216 596 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1219 589 L1261 562",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1205 585 L1219 600 M1212 592 L1197 602",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 2.2,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-blades",
+      "name": "Kukri & bowie blades",
+      "locator": "Ch. 23, Ch. 25, Ch. 27",
+      "note": "Two frontier blades cooperate at sunset: Jonathan shears the throat while Quincey pierces the heart.",
+      "refs": [
+        11,
+        12,
+        13
+      ],
+      "path": "M1213 556 Q1233 558 1247 573 Q1260 584 1275 589 L1270 595 Q1253 592 1239 578 Q1227 567 1213 556Z",
+      "fill": "paper",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.4,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1223 562 Q1243 574 1267 590",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1272 592 L1287 601 L1283 606 L1268 597 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        48,
+        724
+      ],
+      "text": "I",
+      "style": "caption",
+      "anchor": "end",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M60 703 Q66 700.9 70.9 704.3",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54.5 703 H65.5 V706.5 H54.5 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-blood-vial",
+      "name": "Direct transfusion glass",
+      "locator": "Ch. 10-12, Ch. 21",
+      "note": "Four men pour strength into Lucy before Dracula forces Mina to drink straight from his chest vein.",
+      "refs": [
+        14,
+        15,
+        16,
+        7
+      ],
+      "path": "M55.8 706.5 H64.2 V711.5 L67.8 715.5 V731 Q67.8 735.5 60 735.5 Q52.2 735.5 52.2 731 V715.5 L55.8 711.5Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M53.7 715.8 Q60 714.2 66.3 715.8 V730.5 Q66.3 734.2 60 734.2 Q53.7 734.2 53.7 730.5Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54.8 718.1 H65.2 M54.8 720.8 H65.2 M54.8 723.5 H65.2 M54.8 726.2 H65.2 M54.8 728.9 H65.2 M54.8 731.6 H65.2",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M62.2 714.5 H66.5 M63 718 H66.5 M63 721.5 H66.5",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        48,
+        777
+      ],
+      "text": "II",
+      "style": "caption",
+      "anchor": "end",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M60 756 Q67 752.5 71.8 758",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54.5 756 H65.5 V759.5 H54.5 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M55.8 759.5 H64.2 V764.5 L67.8 768.5 V784 Q67.8 788.5 60 788.5 Q52.2 788.5 52.2 784 V768.5 L55.8 764.5Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M53.7 771.9 Q60 770.3 66.3 771.9 V783.5 Q66.3 787.2 60 787.2 Q53.7 787.2 53.7 783.5Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54.8 774.2 H65.2 M54.8 776.9 H65.2 M54.8 779.6 H65.2 M54.8 782.3 H65.2 M54.8 785 H65.2",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M62.2 767.5 H66.5 M63 771 H66.5 M63 774.5 H66.5",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        48,
+        830
+      ],
+      "text": "III",
+      "style": "caption",
+      "anchor": "end",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M60 809 Q68 806.9 72.7 811.7",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54.5 809 H65.5 V812.5 H54.5 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M55.8 812.5 H64.2 V817.5 L67.8 821.5 V837 Q67.8 841.5 60 841.5 Q52.2 841.5 52.2 837 V821.5 L55.8 817.5Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M53.7 828 Q60 826.4 66.3 828 V836.5 Q66.3 840.2 60 840.2 Q53.7 840.2 53.7 836.5Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54.8 830.3 H65.2 M54.8 833 H65.2 M54.8 835.7 H65.2 M54.8 838.4 H65.2",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M62.2 820.5 H66.5 M63 824 H66.5 M63 827.5 H66.5",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        48,
+        883
+      ],
+      "text": "IV",
+      "style": "caption",
+      "anchor": "end",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M60 862 Q69 858.5 73.6 865.4",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54.5 862 H65.5 V865.5 H54.5 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M55.8 865.5 H64.2 V870.5 L67.8 874.5 V890 Q67.8 894.5 60 894.5 Q52.2 894.5 52.2 890 V874.5 L55.8 870.5Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M53.7 884.1 Q60 882.5 66.3 884.1 V889.5 Q66.3 893.2 60 893.2 Q53.7 893.2 53.7 889.5Z",
+      "fill": "red",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M54.8 886.4 H65.2 M54.8 889.1 H65.2",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M62.2 873.5 H66.5 M63 877 H66.5 M63 880.5 H66.5",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.85,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M467 703 V694 M462.5 698.2 H471.5",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M435 720 H499 V749 H435 Z",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M429 720 L467 703 L505 720 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M435 730 H454 M480 730 H499 M435 739 H454 M480 739 H499",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M454 749 V730 Q454 722 467 722 Q480 722 480 730 V749 Z",
+      "fill": "rose",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M463.4 725 H470.6 L469.2 738 L467 747 L464.8 738 Z",
+      "fill": "gold",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.25,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M463.4 725 L465.5 722.8 H468.5 L470.6 725",
+      "fill": "paper",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.9,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M467 725 V746.5",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M480.2 730.7 V745.5",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.8,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M474.5 724.5 H486 V730.7 H474.5 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.15,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M444 741.5C445.4 741.5 446.5 742.6 446.5 744C446.5 745.4 445.4 746.5 444 746.5C442.6 746.5 441.5 745.4 441.5 744C441.5 742.6 442.6 741.5 444 741.5Z M490 741.5C491.4 741.5 492.5 742.6 492.5 744C492.5 745.4 491.4 746.5 490 746.5C488.6 746.5 487.5 745.4 487.5 744C487.5 742.6 488.6 741.5 490 741.5Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 0.95,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M429 749 H505 V753.5 H429 Z",
+      "fill": "gold",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M708 730 L716 730 M706.3 738.4 L710 739.9 M701.6 745.6 L707.2 751.2 M694.4 750.3 L695.9 754 M686 752 L686 760 M677.6 750.3 L676.1 754 M670.4 745.6 L664.8 751.2 M665.7 738.4 L662 739.9 M664 730 L656 730 M665.7 721.6 L662 720.1 M670.4 714.4 L664.8 708.8 M677.6 709.7 L676.1 706 M686 708 L686 700 M694.4 709.7 L695.9 706 M701.6 714.4 L707.2 708.8 M706.3 721.6 L710 720.1",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "id": "motif-wafer",
+      "name": "Sacred Wafer & Host seal",
+      "locator": "Ch. 16, Ch. 22, Ch. 27",
+      "note": "Seals Lucy’s tomb, sterilizes forty-nine boxes, sears Mina’s brow, and rings the Carpathian camp.",
+      "refs": [
+        17,
+        10,
+        13
+      ],
+      "path": "M686 710.5C696.8 710.5 705.5 719.2 705.5 730C705.5 740.8 696.8 749.5 686 749.5C675.2 749.5 666.5 740.8 666.5 730C666.5 719.2 675.2 710.5 686 710.5Z",
+      "fill": "paper",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M686 715C694.3 715 701 721.7 701 730C701 738.3 694.3 745 686 745C677.7 745 671 738.3 671 730C671 721.7 677.7 715 686 715Z",
+      "tint": "red",
+      "line": "dotted",
+      "weight": 1,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M683.6 719.5 H688.4 V727.6 H696.5 V732.4 H688.4 V740.5 H683.6 V732.4 H675.5 V727.6 H683.6 Z",
+      "fill": "red",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1196 717 V711 M1184 722 L1179 717 M1208 722 L1213 717 M1178 731 L1172 729 M1214 731 L1220 729",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.05,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1181 737 L1181.4 733.7 L1182.5 730.5 L1184.3 727.6 L1186.6 725.3 L1189.5 723.5 L1192.7 722.4 L1196 722 L1199.3 722.4 L1202.5 723.5 L1205.4 725.3 L1207.7 727.6 L1209.5 730.5 L1210.6 733.7 L1211 737 L1181 737 Z",
+      "fill": "orange",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1287 710 C1273 712 1273 731 1287 733 C1280 728 1280 715 1287 710Z",
+      "fill": "violet",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1168 737 H1312",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.2,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1214 737 Q1228 716 1240 733 Q1252 748 1266 727",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.6,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1266 742 Q1246 752 1230 743 Q1218 738 1208 746",
+      "tint": "red",
+      "line": "dashed",
+      "weight": 1.3,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "shape",
+      "path": "M1228 724C1229.1 724 1230 724.9 1230 726C1230 727.1 1229.1 728 1228 728C1226.9 728 1226 727.1 1226 726C1226 724.9 1226.9 724 1228 724Z M1252 738.1C1253 738.1 1253.9 739 1253.9 740C1253.9 741 1253 741.9 1252 741.9C1251 741.9 1250.1 741 1250.1 740C1250.1 739 1251 738.1 1252 738.1Z",
+      "fill": "violet",
+      "tint": "red",
+      "line": "solid",
+      "weight": 0.75,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "card",
+      "box": [
+        936,
+        75,
+        128,
+        45
+      ],
+      "title": "1893 Calendar",
+      "text": "Ch. 14 · Weekdays",
+      "shape": "plain",
+      "align": "middle",
+      "size": 11,
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "card",
+      "box": [
+        1085,
+        75,
+        128,
+        45
+      ],
+      "title": "1890 Note",
+      "text": "1897 − 7 yrs → 1890?",
+      "shape": "plain",
+      "align": "middle",
+      "size": 11,
+      "when": {
+        "hypothesis": "cal-1890",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "card",
+      "box": [
+        1234,
+        75,
+        128,
+        45
+      ],
+      "title": "Archive Integrity",
+      "text": "Ch. 21 · Safe copy",
+      "shape": "plain",
+      "align": "middle",
+      "size": 11,
+      "when": {
+        "hypothesis": "archive-copy",
+        "line": "solid",
+        "weight": 2.2
+      }
+    },
+    {
+      "mark": "card",
+      "id": "doc-shorthand",
+      "name": "Shorthand journal",
+      "box": [
+        310,
+        211,
+        220,
+        35
+      ],
+      "title": "Jonathan Harker’s diary (Ch. 1)",
+      "text": "Pitman shorthand · unread by Count",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Ch. 1, Ch. 4, Ch. 9",
+      "note": "Jonathan keeps his Castle Dracula entries in Pitman shorthand; Dracula cannot decode the curves and leaves the book in Jonathan’s pocket.",
+      "refs": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "doc-postdated",
+      "name": "Coerced June letters",
+      "box": [
+        44,
+        211,
+        206,
+        35
+      ],
+      "title": "Jonathan Harker’s notes (Ch. 4)",
+      "text": "Post-dated 12, 19 & 29 Jun · 1893",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Ch. 4, Ch. 6",
+      "note": "Forced from Jonathan on 18 May to hide his imprisonment while his own shorthand letters to Mina go into Dracula’s lamp flame.",
+      "refs": [
+        4,
+        18
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "doc-demeter-log",
+      "name": "Demeter log & cuttings",
+      "box": [
+        44,
+        271,
+        206,
+        35
+      ],
+      "title": "Demeter log & press (Ch. 7)",
+      "text": "Dailygraph · Whitby, 8–9 Aug",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Ch. 7",
+      "note": "Translated from the dead captain’s pocket and pasted alongside Whitby news dispatches detailing thirty-three fatal nights at sea.",
+      "refs": [
+        19
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "doc-seward-cylinders",
+      "name": "Wax phonograph cylinders",
+      "box": [
+        310,
+        271,
+        220,
+        35
+      ],
+      "title": "Dr. John Seward’s wax tubes (Ch. 5)",
+      "text": "Spoken diary · typed by Mina",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Ch. 5, Ch. 17",
+      "note": "Metal-core dark wax cylinders capture raw emotion yet resist date lookup until Mina transcribes six, then all remaining tubes.",
+      "refs": [
+        6,
+        1
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "doc-press-clippings",
+      "name": "Evening press cuttings",
+      "box": [
+        44,
+        331,
+        206,
+        35
+      ],
+      "title": "Pall Mall & Westminster",
+      "text": "Ch. 11–14 · Wolf & Bloofer (1893)",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Ch. 11, Ch. 13-14",
+      "note": "An 18 September zoo interview and 25 September child-bite reports connect Bersicker’s breakout and Un-Dead Lucy to the plot.",
+      "refs": [
+        15,
+        20,
+        0
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "doc-waybills",
+      "name": "Invoices & Smollet book",
+      "box": [
+        310,
+        331,
+        220,
+        35
+      ],
+      "title": "Freight & sale bills (Ch. 8–20)",
+      "text": "Smollet · Billington · Mitchell",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Ch. 8, Ch. 17, Ch. 20",
+      "note": "Carfax freight invoices, Smollet’s thick pencil notebook, and Mitchell’s cash-sale letter (dated 1 Oct despite a 2 Oct visit) expose every box.",
+      "refs": [
+        8,
+        1,
+        21
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "doc-mina-manifold",
+      "name": "Typewriter & 3 copies",
+      "box": [
+        586,
+        265,
+        214,
+        51
+      ],
+      "title": "Mina Harker’s 3-copy set (Ch. 17)",
+      "text": "Typed carbons · all 6 voices",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Ch. 14, Ch. 17",
+      "note": "Mina types shorthand, cylinders, letters, and cuttings simultaneously onto three carbon-backed stacks so the hunters read one shared record.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "doc-fire-ch21",
+      "name": "Study fire & safe copy",
+      "box": [
+        848,
+        315,
+        234,
+        37
+      ],
+      "title": "Study arson (Ch. 21 · 2–3 Oct)",
+      "text": "Originals & wax tubes burned",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Ch. 21-22",
+      "note": "In Ch. XXI Dracula feeds Seward’s wax cylinders and the loose original sheets to the study fireplace; only Mina’s safe duplicate saves the case.",
+      "refs": [
+        7,
+        10
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "doc-vanhelsing-memo",
+      "name": "Galatz typing & longhand",
+      "box": [
+        848,
+        211,
+        234,
+        37
+      ],
+      "title": "Field papers · Galatz (Ch. 26–27)",
+      "text": "Mina’s Traveller’s typewriter",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "gold",
+        "line": "solid",
+        "weight": 2.15
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Ch. 26-27",
+      "note": "Quincey’s portable typewriter collates Galatz transcripts before Van Helsing switches to longhand notes when snow halts Mina’s pen.",
+      "refs": [
+        2,
+        13
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "doc-closing-note",
+      "name": "Closing Note paradox",
+      "box": [
+        1124,
+        211,
+        222,
+        37
+      ],
+      "title": "Closing Note (1890 vs. 1897)",
+      "text": "“Hardly one authentic” · 7 yrs on",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1890",
+        "tint": "rose",
+        "line": "solid",
+        "weight": 2.2
+      },
+      "size": 11,
+      "lens": [
+        "archive"
+      ],
+      "locator": "Closing Note",
+      "note": "Jonathan concedes no objective original stands behind the mass of typewriting, asking readers to accept love and witness over proof.",
+      "refs": [
+        22,
+        23
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "box-castle-load",
+      "name": "Castle load (50)",
+      "box": [
+        44,
+        505,
+        166,
+        37
+      ],
+      "title": "50 loaded · Castle (Ch. 4)",
+      "text": "17–30 Jun · Slovak wagons",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "boxes"
+      ],
+      "locator": "Ch. 4",
+      "note": "Two eight-horse leiter-wagons drop empty rope-handled crates; Szgany fill all fifty with chapel earth and haul Dracula inside one.",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "box-demeter-whitby",
+      "name": "Demeter to Whitby (50)",
+      "box": [
+        226,
+        505,
+        166,
+        37
+      ],
+      "title": "Demeter → Whitby (Ch. 7)",
+      "text": "Varna 6 Jul → Pier 8 Aug",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "boxes"
+      ],
+      "locator": "Ch. 7",
+      "note": "Invoiced as common clay atop silver sand, all fifty cases reach Tate Hill Pier and are claimed by solicitor S. F. Billington.",
+      "refs": [
+        19
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "box-rail-carfax",
+      "name": "Rail to Carfax (50)",
+      "box": [
+        408,
+        505,
+        166,
+        37
+      ],
+      "title": "King’s Cross → Carfax",
+      "text": "17–21 Aug · £8 2s. 3d. (Ch. 8)",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "boxes"
+      ],
+      "locator": "Ch. 8, Ch. 17",
+      "note": "Great Northern freight carries the cases overnight from Whitby; Carter Paterson teams place all fifty inside Carfax’s ruined chapel.",
+      "refs": [
+        8,
+        1
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "box-carfax-29",
+      "name": "Carfax chapel (29)",
+      "box": [
+        618,
+        453,
+        234,
+        31
+      ],
+      "title": "Carfax chapel (29 · Ch. 19, 22)",
+      "text": "All 29 wafer-sealed · 1–3 Oct",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "boxes"
+      ],
+      "locator": "Ch. 19, Ch. 22",
+      "note": "Counting the dusty chapel on 1 October exposes twenty-one missing crates; hunters place Sacred Wafer crumbs in all twenty-nine.",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "box-piccadilly-9",
+      "name": "347 Piccadilly (9 → 8)",
+      "box": [
+        618,
+        503,
+        234,
+        31
+      ],
+      "title": "347 Piccadilly (9 · Ch. 20, 23)",
+      "text": "Bloxam 5+4 · 8 sealed, 1 fled",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "boxes"
+      ],
+      "locator": "Ch. 20, Ch. 22",
+      "note": "Bought in banknotes by Count de Ville; eight boxes sit in the back dining room and receive wafers, while box #50 has vanished.",
+      "refs": [
+        21,
+        10
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "box-mile-end-6",
+      "name": "Mile End depot (6)",
+      "box": [
+        618,
+        553,
+        234,
+        31
+      ],
+      "title": "Mile End · 197 Chicksand (6)",
+      "text": "Arthur & Quincey · keys, Ch. 23",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "boxes"
+      ],
+      "locator": "Ch. 20, Ch. 23",
+      "note": "Smollet’s north-east cartload; Lord Godalming and Quincey Morris enter with Dracula’s own bunch of keys and sanctify all six.",
+      "refs": [
+        21,
+        11
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "box-bermondsey-6",
+      "name": "Bermondsey depot (6)",
+      "box": [
+        618,
+        603,
+        234,
+        31
+      ],
+      "title": "Bermondsey · Jamaica Ln (6)",
+      "text": "South shore · 3 Oct, Ch. 23",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "boxes"
+      ],
+      "locator": "Ch. 20, Ch. 23",
+      "note": "Smollet’s south-bank cartload; cleansed just ahead of Dracula’s slack-tide Thames crossing on midday 3 October.",
+      "refs": [
+        21,
+        11
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "box-czarina-1",
+      "name": "Final box #50 at sea",
+      "box": [
+        898,
+        499,
+        210,
+        37
+      ],
+      "title": "Czarina Catherine (#50)",
+      "text": "Doolittle’s → Galatz · Ch. 24–26",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "boxes"
+      ],
+      "locator": "Ch. 24-26",
+      "note": "Consigned to Ristics at Varna yet labeled Galatz via Varna, the lone box clears Doolittle’s Wharf on 4 October and lands 29 October.",
+      "refs": [
+        24,
+        12,
+        2
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "box-borgo-sunset",
+      "name": "Bistritza & wagon (#50)",
+      "box": [
+        1136,
+        499,
+        210,
+        37
+      ],
+      "title": "Borgo Pass sunset (6 Nov)",
+      "text": "Jonathan Kukri · Quincey Bowie",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "boxes"
+      ],
+      "locator": "Ch. 26-27",
+      "note": "Slovak oarsmen sprint box #50 upriver before Szgany cart it uphill toward the castle; pried open at sunset, Dracula crumbles to dust.",
+      "refs": [
+        2,
+        13
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "bld-donor-arthur",
+      "name": "Donor #1: Arthur",
+      "box": [
+        82,
+        707,
+        224,
+        33
+      ],
+      "title": "#1 Arthur Holmwood (7 Sept)",
+      "text": "Fiancé · Hillingham · Ch. 10",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "blood"
+      ],
+      "locator": "Ch. 10, Ch. 13",
+      "note": "Stalwart young donor chosen first; afterward Arthur feels his blood bound Lucy to him like a true marriage.",
+      "refs": [
+        14,
+        20
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "bld-donor-seward",
+      "name": "Donor #2: Seward",
+      "box": [
+        82,
+        760,
+        224,
+        33
+      ],
+      "title": "#2 Dr. John Seward (10 Sept)",
+      "text": "Hidden from Arthur · Ch. 10",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "blood"
+      ],
+      "locator": "Ch. 10",
+      "note": "Performed under morphia after Lucy relapses; Van Helsing forbids telling Arthur to avoid jealous fear.",
+      "refs": [
+        14
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "bld-donor-vanhelsing",
+      "name": "Donor #3: Van Helsing",
+      "box": [
+        82,
+        813,
+        224,
+        33
+      ],
+      "title": "#3 Prof. Van Helsing (13 Sept)",
+      "text": "After garlic cleared · Ch. 11",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "blood"
+      ],
+      "locator": "Ch. 11",
+      "note": "When Mrs. Westenra removes the Haarlem blossoms, exhausted Seward operates while the Professor gives his own blood.",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "bld-donor-quincey",
+      "name": "Donor #4: Quincey",
+      "box": [
+        82,
+        866,
+        224,
+        33
+      ],
+      "title": "#4 Quincey Morris (18 Sept)",
+      "text": "Vampire-bat clue · Ch. 12",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "blood"
+      ],
+      "locator": "Ch. 12",
+      "note": "Following Bersicker’s window smash, Quincey supplies the final blood gift and demands to know what emptied four strong men.",
+      "refs": [
+        16
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "bld-lucy-staking",
+      "name": "Lucy & Kingstead",
+      "box": [
+        364,
+        775,
+        206,
+        61
+      ],
+      "title": "Lucy Westenra staked",
+      "text": "29 Sept · Bloofer Lady · Ch. 16",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "blood"
+      ],
+      "locator": "Ch. 12, Ch. 15-16",
+      "note": "Nine days after dying on 20 September, Lucy stalks children until Arthur stakes her heart inside the Host-sealed marble tomb.",
+      "refs": [
+        16,
+        25,
+        17
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "bld-renfield-invite",
+      "name": "Renfield’s invitation",
+      "box": [
+        1152,
+        787,
+        194,
+        41
+      ],
+      "title": "R. M. Renfield opens sash",
+      "text": "Ch. 21 · moths & rats invite",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "blood"
+      ],
+      "locator": "Ch. 21-22",
+      "note": "Confessing after emergency trephining, Renfield admits letting Dracula inside Seward’s walls before fighting to shield Mina.",
+      "refs": [
+        7,
+        10
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "bld-mina-baptism",
+      "name": "Mina’s blood bond",
+      "box": [
+        876,
+        787,
+        240,
+        41
+      ],
+      "title": "Mina Harker forced drink",
+      "text": "Dracula’s chest · 2–3 Oct, Ch. 21",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "blood"
+      ],
+      "locator": "Ch. 21",
+      "note": "Dracula drinks from Mina’s throat while Jonathan lies stuporous, then presses her lips to his open chest to bind her will.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "bld-wafer-scar",
+      "name": "Sacred Wafer brand",
+      "box": [
+        596,
+        783,
+        180,
+        45
+      ],
+      "title": "Sacred Wafer & blood rule",
+      "text": "Seals vault, 49 boxes & scar",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "archive-copy",
+        "tint": "orange",
+        "line": "solid",
+        "weight": 2.1
+      },
+      "size": 11,
+      "lens": [
+        "blood"
+      ],
+      "locator": "Ch. 22, Ch. 27",
+      "note": "A touch of the Host sears Mina’s forehead on 3 October; crumbled wafers later bar her and the sisters alike until Dracula turns to dust.",
+      "refs": [
+        10,
+        13
+      ]
+    },
+    {
+      "mark": "card",
+      "id": "bld-telepathy-link",
+      "name": "Sunrise-sunset link",
+      "box": [
+        876,
+        707,
+        240,
+        41
+      ],
+      "title": "Mina Harker’s Trance (Ch. 23)",
+      "text": "Dawn/dusk · hears ship hold",
+      "shape": "plain",
+      "align": "middle",
+      "when": {
+        "hypothesis": "cal-1893",
+        "weight": 2
+      },
+      "size": 11,
+      "lens": [
+        "blood"
+      ],
+      "locator": "Ch. 23, Ch. 25-26",
+      "note": "At dawn and dusk Mina hears ship sounds in Dracula’s box, yet on 25 October he spies the Varna ambush back through her mind.",
+      "refs": [
+        11,
+        12,
+        2
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "doc-shorthand",
+      "to": "doc-mina-manifold",
+      "via": [
+        [
+          562,
+          225
+        ],
+        [
+          562,
+          269
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "doc-shorthand",
+      "to": "doc-postdated",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "dashed",
+      "weight": 1.3,
+      "lens": [
+        "archive"
+      ],
+      "label": "post-dated",
+      "labelAt": 0.5,
+      "side": "above",
+      "size": 11
+    },
+    {
+      "mark": "link",
+      "from": "doc-demeter-log",
+      "to": "doc-mina-manifold",
+      "via": [
+        [
+          280,
+          276
+        ],
+        [
+          280,
+          255
+        ],
+        [
+          544,
+          255
+        ],
+        [
+          544,
+          279
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "doc-seward-cylinders",
+      "to": "doc-mina-manifold",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "doc-press-clippings",
+      "to": "doc-mina-manifold",
+      "via": [
+        [
+          280,
+          336
+        ],
+        [
+          280,
+          315
+        ],
+        [
+          544,
+          315
+        ],
+        [
+          544,
+          299
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.3,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "doc-waybills",
+      "to": "doc-mina-manifold",
+      "via": [
+        [
+          562,
+          345
+        ],
+        [
+          562,
+          309
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "doc-mina-manifold",
+      "to": "doc-fire-ch21",
+      "via": [
+        [
+          824,
+          302
+        ],
+        [
+          824,
+          330
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.55,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "doc-fire-ch21",
+      "to": "doc-vanhelsing-memo",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "archive"
+      ],
+      "label": "safe copy lives",
+      "labelAt": 0.5,
+      "side": "right"
+    },
+    {
+      "mark": "link",
+      "from": "doc-vanhelsing-memo",
+      "to": "doc-closing-note",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "rose",
+      "line": "dashed",
+      "weight": 1.4,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "box-castle-load",
+      "to": "box-demeter-whitby",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "box-demeter-whitby",
+      "to": "box-rail-carfax",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "teal",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "box-rail-carfax",
+      "to": "box-carfax-29",
+      "via": [
+        [
+          586,
+          508
+        ],
+        [
+          586,
+          465
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "box-rail-carfax",
+      "to": "box-piccadilly-9",
+      "via": [
+        [
+          596,
+          518
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "orange",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "box-rail-carfax",
+      "to": "box-mile-end-6",
+      "via": [
+        [
+          602,
+          528
+        ],
+        [
+          602,
+          565
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "box-rail-carfax",
+      "to": "box-bermondsey-6",
+      "via": [
+        [
+          586,
+          537
+        ],
+        [
+          586,
+          615
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "blue",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "box-piccadilly-9",
+      "to": "box-czarina-1",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "orange",
+      "line": "dashed",
+      "weight": 1.55,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "box-czarina-1",
+      "to": "box-borgo-sunset",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.55,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "bld-donor-arthur",
+      "to": "bld-lucy-staking",
+      "via": [
+        [
+          340,
+          720
+        ],
+        [
+          340,
+          780
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "bld-donor-seward",
+      "to": "bld-lucy-staking",
+      "via": [
+        [
+          326,
+          773
+        ],
+        [
+          326,
+          796
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "bld-donor-vanhelsing",
+      "to": "bld-lucy-staking",
+      "via": [
+        [
+          326,
+          826
+        ],
+        [
+          326,
+          814
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "bld-donor-quincey",
+      "to": "bld-lucy-staking",
+      "via": [
+        [
+          340,
+          879
+        ],
+        [
+          340,
+          830
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "red",
+      "line": "solid",
+      "weight": 1.35,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "bld-renfield-invite",
+      "to": "bld-mina-baptism",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "orange",
+      "line": "dashed",
+      "weight": 1.45,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "bld-mina-baptism",
+      "to": "bld-wafer-scar",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "blood"
+      ],
+      "label": "taint & scar",
+      "labelAt": 0.5,
+      "side": "above"
+    },
+    {
+      "mark": "link",
+      "from": "bld-mina-baptism",
+      "to": "bld-telepathy-link",
+      "bend": "straight",
+      "arrow": "both",
+      "tint": "violet",
+      "line": "solid",
+      "weight": 1.55,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "doc-waybills",
+      "to": "box-piccadilly-9",
+      "via": [
+        [
+          414,
+          396
+        ],
+        [
+          876,
+          396
+        ],
+        [
+          876,
+          504
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "orange",
+      "line": "dashed",
+      "weight": 1.55,
+      "lens": [
+        "archive",
+        "boxes"
+      ],
+      "label": "names 347 Piccadilly",
+      "labelAt": 0.42,
+      "side": "below"
+    },
+    {
+      "mark": "link",
+      "from": "bld-telepathy-link",
+      "to": "box-czarina-1",
+      "via": [
+        [
+          1072,
+          560
+        ],
+        [
+          1072,
+          678
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "both",
+      "tint": "violet",
+      "line": "dotted",
+      "weight": 1.65,
+      "lens": [
+        "blood",
+        "boxes"
+      ],
+      "label": "hears sea hold",
+      "labelAt": 0.46,
+      "side": "right"
+    },
+    {
+      "mark": "link",
+      "from": "bld-renfield-invite",
+      "to": "doc-fire-ch21",
+      "via": [
+        [
+          1362,
+          806
+        ],
+        [
+          1362,
+          384
+        ],
+        [
+          990,
+          384
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "red",
+      "line": "dashed",
+      "weight": 1.55,
+      "lens": [
+        "blood",
+        "archive"
+      ],
+      "label": "2–3 Oct · arson raid",
+      "labelAt": 0.8,
+      "side": "below",
+      "size": 11
+    },
+    {
+      "mark": "link",
+      "from": "doc-mina-manifold",
+      "to": "doc-vanhelsing-memo",
+      "via": [
+        [
+          824,
+          275
+        ],
+        [
+          824,
+          226
+        ]
+      ],
+      "bend": "elbow",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.45,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "link",
+      "from": "bld-lucy-staking",
+      "to": "bld-wafer-scar",
+      "bend": "straight",
+      "arrow": "end",
+      "tint": "gold",
+      "line": "solid",
+      "weight": 1.5,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        932,
+        44
+      ],
+      "text": "THREE READINGS",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "rose",
+      "size": 11
+    },
+    {
+      "mark": "text",
+      "at": [
+        1149,
+        142
+      ],
+      "text": "Switch readings in View · 1893, 1890 & Ch. 21",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "rose",
+      "size": 11
+    },
+    {
+      "mark": "text",
+      "at": [
+        44,
+        180
+      ],
+      "text": "I. MINA’S COMPILED ARCHIVE · HOW FIRE SPARED THE COPIES",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "gold",
+      "size": 11.5,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        1235,
+        360
+      ],
+      "text": "Hearth fire (Ch. 21) → safe copy lasts",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        690,
+        380
+      ],
+      "text": "Pitman curves & wax voice",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "gold",
+      "size": 11,
+      "lens": [
+        "archive"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        44,
+        416
+      ],
+      "text": "II. FIFTY EARTH BOXES · TRANSYLVANIA TO BORGO PASS SUNSET",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "teal",
+      "size": 11.5,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        960,
+        622
+      ],
+      "text": "Black Sea steamer → launch & cart",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "orange",
+      "size": 11,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        1241,
+        638
+      ],
+      "text": "Box #50 · sunset dust (6 Nov)",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "boxes"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        44,
+        672
+      ],
+      "text": "III-A. LUCY WESTENRA’S FOUR TRANSFUSIONS",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "red",
+      "size": 11.2,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        686,
+        672
+      ],
+      "text": "HOST RULE",
+      "style": "heading",
+      "anchor": "middle",
+      "tint": "gold",
+      "size": 11.2,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        794,
+        672
+      ],
+      "text": "III-B. MINA’S BOND & TRANCE",
+      "style": "heading",
+      "anchor": "start",
+      "tint": "violet",
+      "size": 11.2,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        467,
+        860
+      ],
+      "text": "Four donors · staked by Arthur",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        686,
+        860
+      ],
+      "text": "Van Helsing’s shared rule",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "gold",
+      "size": 11,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        686,
+        876
+      ],
+      "text": "Clears 6 Nov sunset (Ch. 22, 27)",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "gold",
+      "size": 11,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        1240,
+        766
+      ],
+      "text": "Dawn/dusk · ship ↔ Varna",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "violet",
+      "size": 11,
+      "lens": [
+        "blood"
+      ]
+    },
+    {
+      "mark": "text",
+      "at": [
+        1110,
+        878
+      ],
+      "text": "2–3 Oct: Renfield opens sash → Mina’s drink → study originals burn",
+      "style": "caption",
+      "anchor": "middle",
+      "tint": "red",
+      "size": 11,
+      "lens": [
+        "blood"
+      ]
+    }
+  ]
+}

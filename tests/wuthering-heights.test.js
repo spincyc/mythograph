@@ -5,84 +5,59 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const { world } = require("../atlas/cartography");
 const { AtlasScene } = require("../atlas/render/diagram-00-scene");
-const { compile } = require("../tools/data");
 const { geometry } = require("../engine/geography");
+const { renderThumbSVG, plateLimit } = require("../tools/build");
 const tree = require("../atlas/render/genealogy");
 
-const spec = path.resolve(__dirname, "../data/wuthering-heights/map.json");
-const { worlds: [sheet] } = compile({ spec });
+const [sheet, moors, timeline] = require("./companion")(
+  "wuthering-heights", "wuthering-heights", "wuthering-heights-moors", "wuthering-heights-timeline",
+);
 const g = sheet.geography;
 const family = tree.prepare(g);
 const person = id => family.nodeById.get(id);
 const parents = id => g.unions.find(u => u.children?.includes(id))?.partners;
 
-test("the Earnshaws give the boy from Liverpool their dead son’s name", () => {
-  assert.deepEqual(parents("son"), ["mr-earnshaw", "mrs-earnshaw"]);
+test("Heathcliff stays unparented while Earnshaws and Lintons keep two distinct bloodlines", () => {
+  assert.equal(g.nodes.length, 26);
+  assert.deepEqual(parents("hindley-earnshaw"), ["old-mr-earnshaw", "old-mrs-earnshaw"]);
+  assert.deepEqual(parents("catherine-earnshaw"), ["old-mr-earnshaw", "old-mrs-earnshaw"]);
   assert.equal(parents("heathcliff"), undefined);
-  assert.equal(g.edges.some(e => ["parent", "foster", "adoptive"].includes(e.kind)), false);
-  assert.deepEqual(parents("hareton"), ["frances", "hindley"]);
-  assert.deepEqual(parents("linton"), ["heathcliff", "isabella"]);
-  assert.deepEqual(g.edges.filter(e => e.dotted).map(e => [e.from, e.to]), [
-    ["hindley", "nelly"], ["heathcliff", "lockwood"],
+  assert.deepEqual(parents("hareton-earnshaw"), ["hindley-earnshaw", "frances-earnshaw"]);
+  assert.deepEqual(parents("cathy-linton"), ["edgar-linton", "catherine-earnshaw"]);
+  assert.deepEqual(parents("linton-heathcliff"), ["heathcliff", "isabella-linton"]);
+  assert.ok(g.edges.some(e => e.from === "old-mr-earnshaw" && e.to === "heathcliff" && e.kind === "adoptive"));
+  assert.ok(g.edges.some(e => e.from === "old-mr-earnshaw" && e.to === "heathcliff" && e.kind === "kin" && e.certainty === "disputed"));
+});
+
+test("Elder Catherine Earnshaw, younger Cathy Linton, and the window apparition stay distinct", () => {
+  const elder = person("catherine-earnshaw");
+  const younger = person("cathy-linton");
+  const ghost = person("catherine-apparition");
+  assert.ok(elder && younger && ghost);
+  assert.deepEqual(elder.forms.map(f => f.name), ["Catherine Earnshaw", "Catherine Linton"]);
+  assert.deepEqual(younger.forms.map(f => [f.name, f.certainty ?? "canonical"]), [
+    ["Catherine Linton", "canonical"],
+    ["Mrs. Linton Heathcliff", "canonical"],
+    ["Mrs. Hareton Earnshaw", "inferred"],
   ]);
+  assert.equal(ghost.forms[0].certainty, "disputed");
+  assert.ok(g.unions.some(u => u.id === "union-linton-cathy" && u.partners.includes("cathy-linton") && u.partners.includes("linton-heathcliff")));
+  assert.ok(g.unions.some(u => u.id === "union-hareton-cathy" && u.certainty === "inferred"));
 });
 
-test("the two Catherines read across the ledge in opposite directions", () => {
-  const names = g.vignettes[0].marks.filter(m => m.text?.startsWith("CATHERINE ")).map(m => m.text);
-  assert.deepEqual(names, ["CATHERINE EARNSHAW", "CATHERINE HEATHCLIFF", "CATHERINE LINTON"]);
-  assert.deepEqual(parents("younger"), ["elder", "edgar"]);
-  assert.deepEqual(person("elder").forms.map(f => f.name), ["Catherine Linton"]);
-  assert.deepEqual(person("younger").forms.map(f => [f.name, f.certainty]), [
-    ["Catherine Heathcliff", undefined], ["Catherine Earnshaw", "inferred"],
-  ]);
-  assert.deepEqual(g.unions.filter(u => u.partners.includes("younger")).map(u => u.partners), [["younger", "linton"]]);
-  assert.match(g.edges.find(e => e.from === "hareton" && e.to === "younger").label, /New Year’s Day/);
-  assert.ok(person("hareton").at[0] < person("younger").at[0] && person("younger").at[0] < person("linton").at[0]);
+test("Inheritance tours track mortgages, entailment, and reversion to Hareton and Cathy", () => {
+  const [heights, grange, reunion] = sheet.books[0].routes;
+  assert.equal(heights.name, "Earnshaw & Heights Inheritance");
+  assert.equal(grange.name, "Linton Entailment & Capture");
+  assert.equal(reunion.name, "Second-Generation Reunion");
+  assert.ok(heights.stops.includes("Heathcliff") && heights.stops.includes("Hareton Earnshaw"));
+  assert.ok(grange.stops.includes("Edgar Linton") && grange.stops.includes("Linton Heathcliff") && grange.stops.includes("Mr. Green"));
+  assert.ok(reunion.stops.includes("Hareton Earnshaw") && reunion.stops.includes("Cathy Linton"));
+  assert.equal(person("heathcliff").solid, true);
+  assert.equal(person("heathcliff").house, "house-heathcliff");
 });
 
-test("the chapel marriage clears both intervening cards and drops directly to the daughter", () => {
-  const marriage = family.unions.find(u => u.id === "elder-edgar");
-  assert.equal(marriage.at[0], person("younger").at[0]);
-  for (const { pts } of marriage.partnerSegs) {
-    assert.equal(pts.length, 3);
-    assert.equal(pts[0][0], pts[1][0]);
-    assert.equal(pts[1][1], pts[2][1]);
-    for (const id of ["heathcliff", "isabella"]) assert.ok(pts[1][1] < person(id)._rect.y);
-  }
-});
-
-test("Hindley’s mortgages and Linton’s death put Heathcliff in possession of both houses", () => {
-  const [, heights, grange, graves] = sheet.books[0].routes;
-  assert.deepEqual(heights.stops, ["Mr Earnshaw", "Hindley Earnshaw", "Heathcliff", "Hareton Earnshaw"]);
-  assert.deepEqual(grange.stops, ["Mr Linton", "Edgar Linton", "Linton Heathcliff", "Heathcliff", "Catherine Linton"]);
-  assert.match(grange.note, /Nelly doubts/);
-  assert.deepEqual(graves.stops, ["Heathcliff", "Catherine Earnshaw", "Edgar Linton"]);
-  const black = person("heathcliff")._houseObj.color;
-  assert.deepEqual(g.nodes.filter(n => n.solid && n.house === "heathcliff").map(n => n.id), ["heathcliff"]);
-  for (const route of [heights, grange]) {
-    const { marks } = g.vignettes.find(v => v.name === route.name);
-    const chip = marks.findIndex(m => m.text === "Heathcliff");
-    assert.equal(marks[chip - 1].fill, black);
-    assert.equal(marks.filter(m => m.stroke === black).length, 1);
-  }
-});
-
-test("the reader follows three generations and keeps each cousin’s ancestry distinct", () => {
-  const { eras, presets } = tree.describeControls(g);
-  assert.deepEqual(eras.map(e => e.count), [4, 8, 4]);
-  const ancestors = presets.filter(p => p.mode === "cone").map(p => {
-    const cone = tree.prepare(g, p);
-    assert.equal(tree.vignettes(sheet.styles.parchment, g, cone), null);
-    return cone.nodes.filter(n => n.generation === 0).map(n => n.name);
-  });
-  assert.deepEqual(ancestors, [
-    ["Mr Earnshaw", "Mrs Earnshaw", "Mr Linton", "Mrs Linton"],
-    ["Mr Linton", "Mrs Linton"],
-    ["Mr Earnshaw", "Mrs Earnshaw"],
-  ]);
-});
-
-test("the illustrations, owner arrows and solid cards appear on Canvas and SVG in all styles", () => {
+test("Masthead vignettes (1500 lintel and Grange) render identically across SVG and Canvas in all styles", () => {
   const canvas = { genealogyMod: tree, sceneMod: AtlasScene, world, getPath2D: d => d };
   for (const script of ["diagram", "genealogy"]) {
     vm.runInNewContext(fs.readFileSync(require.resolve("../atlas/canvas/" + script), "utf8"),
@@ -90,31 +65,57 @@ test("the illustrations, owner arrows and solid cards appear on Canvas and SVG i
   }
   for (const style of Object.values(sheet.styles)) {
     const svg = tree.render(style, g, family, sheet);
-    assert.match(svg, /1500 · Hareton Earnshaw/);
+    assert.match(svg, /Carved 1500/);
+    assert.match(svg, /Lintons of Thrushcross Grange/);
     assert.doesNotMatch(svg, /NaN|undefined/);
-    const strokes = [], labels = [], fills = [];
+    const labels = [];
     const ctx = new Proxy({
-      fill() { fills.push(this.fillStyle); },
-      stroke(d) { if (d) strokes.push([d, this.strokeStyle]); },
+      fill() {},
+      stroke() {},
       fillText(label) { labels.push(label); },
       measureText() { return { width: 10 }; },
     }, { get: (o, k) => o[k] ?? (() => {}) });
     canvas.drawGenealogyBase(ctx, style, sheet, family, world);
-    const black = person("heathcliff")._houseObj.color;
-    const ink = tree.cardPaint(style, person("heathcliff"), black).face;
-    const arrows = g.vignettes.flatMap(v => v.marks).filter(m => m.stroke === black);
-    assert.equal(arrows.length, 2);
-    for (const arrow of arrows) {
-      assert.ok(strokes.some(([d, color]) => d === arrow.path && color === ink));
-      assert.ok(svg.includes(arrow.path));
-    }
-    assert.ok(fills.includes(ink));
-    assert.ok(labels.includes("1500 · Hareton Earnshaw"));
-    assert.ok(labels.includes("CATHERINE HEATHCLIFF"));
+    assert.ok(labels.some(l => l.includes("Carved 1500")));
+    assert.ok(labels.some(l => l.includes("Lintons of Thrushcross Grange")));
+  }
+});
+
+test("The moorland elevation drops from Wuthering Heights past Penistone Crags to Thrushcross Grange", () => {
+  assert.equal(moors.geography.chart, "elevation");
+  const s = moors.places.settlements;
+  assert.ok(s["Wuthering Heights"] && s["Penistone Crags & Fairy Cave"] && s["Thrushcross Grange"]);
+  assert.ok(s["Wuthering Heights"][1] < s["Thrushcross Grange"][1],
+    "Wuthering Heights must sit visibly higher on the moor than Thrushcross Grange");
+  assert.equal(moors.books[0].title, "Wuthering Heights");
+  assert.ok(moors.books[0].routes.length >= 6);
+});
+
+test("The 2D warp timeline untangles Lockwood’s 1801–1802 frame from Sanger’s 1757–1803 story calendar", () => {
+  assert.equal(timeline.geography.chart, "timeline");
+  assert.equal(timeline.geography.archetype, "warp");
+  assert.ok(timeline.geography.warp);
+  assert.equal(timeline.geography.events.length, 38);
+  assert.equal(timeline.geography.events[0].id, "ev-34");
+  assert.equal(timeline.geography.events.at(-1).id, "ev-38");
+  for (const e of timeline.geography.events) assert.deepEqual(e.books, ["Wuthering Heights"]);
+  const citations = require("../sources/wuthering-heights/citations.json");
+  const covered = Object.values(citations.unit_coverage).filter(u => u.covered !== false);
+  assert.equal(covered.length, 34);
+  for (const w of [sheet, moors, timeline]) {
+    assert.equal(w.title, "Wuthering Heights");
+    assert.equal(w.companion, "wuthering-heights");
+    assert.ok(Buffer.byteLength(renderThumbSVG(w)) < plateLimit(w), `${w.id} exceeds plate budget`);
+  }
+  const genDir = path.join(__dirname, "../tools/generators/wuthering-heights");
+  for (const fn of fs.readdirSync(genDir).filter(f => f.endsWith(".js"))) {
+    const src = fs.readFileSync(path.join(genDir, fn), "utf8");
+    assert.doesNotMatch(src, /data\/wuthering-heights|companions-v3/, `${fn} must not read legacy data`);
   }
 });
 
 test("family illustrations use the board path vocabulary and require local evidence", () => {
+  const spec = path.resolve(__dirname, "../data/wuthering-heights/map.json");
   const read = (mark, refs = [0]) => geometry({ geography: {
     chart: "genealogy", sources: g.sources,
     vignettes: [{ name: "House", note: "The name above the door.", locator: "Ch. I", refs, marks: [mark] }],

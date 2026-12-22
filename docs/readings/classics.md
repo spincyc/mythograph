@@ -122,7 +122,7 @@ The map sails Dantès straight from Genoa to Marseille. It skips his return to M
 <a id="reading-249"></a>
 ## Dracula
 
-[Record](../../data/dracula-timeline/dracula-tl-01.json#L27) · [View](../../data/dracula-timeline/geography.json) · [Wave 41](../../research/verification-v6/classics.md#dracula) · [Wave 42](../../research/verification-v7/classics.md#dracula)
+[Record](../../data/dracula-timeline/book-01.json) · [View](../../data/dracula-timeline/geography.json) · [Wave 41](../../research/verification-v6/classics.md#dracula) · [Wave 42](../../research/verification-v7/classics.md#dracula)
 
 Checks [1](../../research/verification-v6/classics.md#dracula-1), [2 correct · passage](../../research/verification-v7/classics.md#dracula-2), [3 correct · passage](../../research/verification-v7/classics.md#dracula-3), [4 correct · passage](../../research/verification-v7/classics.md#dracula-4), [5](../../research/verification-v6/classics.md#dracula-5), [6 correct · passage](../../research/verification-v7/classics.md#dracula-6)
 

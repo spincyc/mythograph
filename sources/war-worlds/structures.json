@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "custody_chains": [
+    {
+      "id": "cust-ten-cylinders",
+      "item_name": "Ten Martian Cylinders",
+      "category": "spacecraft",
+      "origin_locator": "Book I, Ch. 1",
+      "transitions": [
+        {
+          "from_holder": "Martian launch gun",
+          "to_holder": "Surrey, London & Sheen craters (#1-#7)",
+          "event": "ten nightly launches",
+          "locator": "Book I, Ch. 2-17; Book II, Ch. 1",
+          "note": "Seven witnessed landings seed fighting-machines, red weed, and the Primrose Hill camp; three remain offstage.",
+          "refs": [
+            "ww-b1-ch02",
+            "ww-b1-ch17",
+            "ww-b2-ch01"
+          ]
+        },
+        {
+          "from_holder": "Martian occupants",
+          "to_holder": "British sappers & public museums",
+          "event": "abandoned after Day 21",
+          "locator": "Book II, Ch. 9-10",
+          "note": "Sappers hoist a Union Jack over Cylinder #6 at Wimbledon after the invaders die.",
+          "refs": [
+            "ww-b2-ch09"
+          ]
+        }
+      ],
+      "final_state": "Empty craters reclaimed as post-war ruins and study sites.",
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "cust-dog-cart",
+      "item_name": "Spotted Dog Horse & Dog Cart",
+      "category": "vehicle",
+      "origin_locator": "Book I, Ch. 9",
+      "transitions": [
+        {
+          "from_holder": "Landlord of the Spotted Dog",
+          "to_holder": "The Narrator",
+          "event": "hired for two pounds",
+          "locator": "Book I, Ch. 9",
+          "note": "Borrowed Saturday evening under a promise to return before midnight.",
+          "refs": [
+            "ww-b1-ch09"
+          ]
+        },
+        {
+          "from_holder": "The Narrator",
+          "to_holder": "Wrecked on Maybury Hill",
+          "event": "smashed by tripod",
+          "locator": "Book I, Ch. 10; Book II, Ch. 9",
+          "note": "Overturned beside a shattered pine tree; the bones still lie beside warped wheels weeks later.",
+          "refs": [
+            "ww-b1-ch10",
+            "ww-b2-ch09"
+          ]
+        }
+      ],
+      "final_state": "Shattered timber frame and clean-picked horse bones along Maybury lane.",
+      "refs": [
+        "ww-b1-ch09",
+        "ww-b1-ch10",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "cust-sheen-pantry",
+      "item_name": "White House Pantry & Burgundy",
+      "category": "provisions",
+      "origin_locator": "Book II, Ch. 1",
+      "transitions": [
+        {
+          "from_holder": "Evacuated householders",
+          "to_holder": "Narrator & Curate",
+          "event": "rationed for ten days",
+          "locator": "Book II, Ch. 1, 4",
+          "note": "Two loaves, ham, biscuits, soups, and wine trigger violent struggles indoors.",
+          "refs": [
+            "ww-b2-ch01",
+            "ww-b2-ch04"
+          ]
+        },
+        {
+          "from_holder": "Narrator & Curate",
+          "to_holder": "Martian handling-machine",
+          "event": "swept bare after Day 9",
+          "locator": "Book II, Ch. 4-5",
+          "note": "A tentacle rattles every tin and removes the remaining food after the curate is dragged out.",
+          "refs": [
+            "ww-b2-ch04",
+            "ww-b2-ch05"
+          ]
+        }
+      ],
+      "final_state": "Shattered glass, empty tins, and bare wooden shelves.",
+      "refs": [
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "cust-thunder-child",
+      "item_name": "HMS Thunder Child",
+      "category": "vessel",
+      "origin_locator": "Book I, Ch. 17",
+      "transitions": [
+        {
+          "from_holder": "Royal Navy Channel command",
+          "to_holder": "Coastal action off Foulness",
+          "event": "ramming charge",
+          "locator": "Book I, Ch. 17",
+          "note": "Steams full speed into three tripods, destroying one and smashing another before burning.",
+          "refs": [
+            "ww-b1-ch17",
+            "ww-res-polyphemus"
+          ]
+        }
+      ],
+      "final_state": "Sunk in steaming spray off Foulness while the refugee fleet clears open sea.",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "cust-martian-specimen",
+      "item_name": "Preserved Martian Specimen",
+      "category": "artifact",
+      "origin_locator": "Book II, Ch. 10",
+      "transitions": [
+        {
+          "from_holder": "Fallen invasion sites",
+          "to_holder": "Natural History Museum, South Kensington",
+          "event": "preserved in spirits",
+          "locator": "Book II, Ch. 10",
+          "note": "Displayed for public inspection and anatomical examination alongside post-war studies.",
+          "refs": [
+            "ww-b2-ch10"
+          ]
+        }
+      ],
+      "final_state": "Permanent glass-jar exhibit anchoring the Epilogue's science.",
+      "refs": [
+        "ww-b2-ch10"
+      ]
+    }
+  ],
+  "epistemic_threads": [
+    {
+      "id": "ep-heat-ray",
+      "title": "How the Heat-Ray projects energy",
+      "kind": "open_mechanism",
+      "tier": "disputed",
+      "planted_locator": "Book I, Ch. 5-6",
+      "payoff_locator": "Book II, Ch. 10",
+      "surface_claim": "Observers suggest a non-conductive furnace chamber aimed by a polished parabolic mirror.",
+      "textual_evidence": "Ealing and South Kensington lab accidents stopped testing before anyone confirmed how the beam works.",
+      "refs": [
+        "ww-b1-ch06",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "ep-black-smoke",
+      "title": "Unknown element in Black Smoke",
+      "kind": "open_chemistry",
+      "tier": "disputed",
+      "planted_locator": "Book I, Ch. 15",
+      "payoff_locator": "Book II, Ch. 10",
+      "surface_claim": "Spectral lines hint at an unknown gas bonding with argon to poison blood.",
+      "textual_evidence": "Post-war analysts warn these three green lines remain speculative rather than solved chemistry.",
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "ep-gravity-error",
+      "title": "Ogilvy's three-times gravity trap",
+      "kind": "false_reassurance",
+      "tier": "refuted",
+      "planted_locator": "Book I, Ch. 7, 14",
+      "payoff_locator": "Book I, Ch. 9-12",
+      "surface_claim": "Early press reports assure citizens that heavy Earth gravity pins invaders inside their pits.",
+      "textual_evidence": "Higher oxygen and nimble tripod machines demolish this comfort within twenty-four hours.",
+      "refs": [
+        "ww-b1-ch07",
+        "ww-b1-ch14"
+      ]
+    },
+    {
+      "id": "ep-carver-bacteria",
+      "title": "Carver's bacterial collapse theory",
+      "kind": "scientific_inference",
+      "tier": "inferred",
+      "planted_locator": "Book II, Ch. 8",
+      "payoff_locator": "Book II, Ch. 10",
+      "surface_claim": "Earth microbes slew Martians whose clean world lacked evolved immunity.",
+      "textual_evidence": "Only known terrestrial bacteria turn up at autopsy, leaving the claim near-certain yet unverified.",
+      "refs": [
+        "ww-b2-ch08",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "ep-sewer-delusion",
+      "title": "Artilleryman's underground empire",
+      "kind": "character_delusion",
+      "tier": "refuted",
+      "planted_locator": "Book II, Ch. 7",
+      "payoff_locator": "Book II, Ch. 7",
+      "surface_claim": "Claims chosen survivors will master London drains, rescue science, and seize tripods.",
+      "textual_evidence": "A week of talk yields ten yards of cellar dirt alongside champagne, cigars, and card games.",
+      "refs": [
+        "ww-b2-ch07"
+      ]
+    },
+    {
+      "id": "ep-venus-markings",
+      "title": "Lessing's Venus landing claim",
+      "kind": "open_ending",
+      "tier": "inferred",
+      "planted_locator": "Book II, Ch. 10",
+      "payoff_locator": "Book II, Ch. 10",
+      "surface_claim": "Dark curving markings on Venus during alignment suggest a second Martian colony.",
+      "textual_evidence": "No direct proof confirms survival, leaving Earth's future explicitly open to doubt.",
+      "refs": [
+        "ww-b2-ch10"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "bacteria-hypothesis",
+      "label": "Germ collapse",
+      "default": true,
+      "note": "Unimmunized Martian biology succumbed rapidly to everyday terrestrial bacteria.",
+      "locator": "Book II, Ch. 8, 10",
+      "refs": [
+        "ww-b2-ch08",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "venus-outpost",
+      "label": "Venus landing",
+      "default": false,
+      "note": "Martians may have secured a refuge on Venus seven months before the Epilogue.",
+      "locator": "Book II, Ch. 10",
+      "refs": [
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "open-reprieve",
+      "label": "Brief reprieve",
+      "default": false,
+      "note": "Future Mars oppositions could bring renewed bombardment without global vigilance.",
+      "locator": "Book II, Ch. 10",
+      "refs": [
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "heat-ray-mirror",
+      "label": "Parabolic beam",
+      "default": false,
+      "note": "Heat generated inside a shielded chamber may focus outward off a spinning mirror.",
+      "locator": "Book I, Ch. 6",
+      "refs": [
+        "ww-b1-ch06"
+      ]
+    }
+  ],
+  "systems_and_motifs": [
+    {
+      "id": "sys-heat-ray",
+      "name": "The Heat-Ray",
+      "category": "weapon",
+      "textual_mechanics": "Silent, invisible directed beam igniting wood, melting iron, boiling water, and killing across straight sightlines unless blocked by terrain.",
+      "material_and_emblem_description": "Humped black projector hood, spinning mirror-disk mast, flashes of green smoke, charred turf, and scorched brick arcs.",
+      "locator": "Book I, Ch. 5-6, 12; Book II, Ch. 10",
+      "refs": [
+        "ww-b1-ch05",
+        "ww-b1-ch06",
+        "ww-b1-ch12"
+      ]
+    },
+    {
+      "id": "sys-black-smoke",
+      "name": "The Black Smoke",
+      "category": "weapon",
+      "textual_mechanics": "Heavy rocket-fired vapour that sinks into river valleys, suffocating crowds until cleared by steam jets; leaves harmless water once skimmed.",
+      "material_and_emblem_description": "Thick black rocket tubes, ink-like rolling mist, powdery brown river scum, and soot-caked avenues.",
+      "locator": "Book I, Ch. 15; Book II, Ch. 1, 10",
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b2-ch01",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "sys-red-weed",
+      "name": "The Red Weed",
+      "category": "ecology",
+      "textual_mechanics": "Fast-growing alien creeper choking the Wey and Thames until terrestrial bacteria rot and bleach it dry within days.",
+      "material_and_emblem_description": "Fleshy cactus-like crimson fronds, scaly tree creepers, blood-red filtered daylight, and whitening rotting stalks at Putney Bridge.",
+      "locator": "Book II, Ch. 1-2, 5-6, 8",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch05",
+        "ww-b2-ch06",
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "sys-tripod",
+      "name": "Tripod Fighting-Machine",
+      "category": "vehicle",
+      "textual_mechanics": "Hundred-foot articulated walker steered by a seated Martian inside its rotating hood, carrying a rear wicker-like metal cage for live captives.",
+      "material_and_emblem_description": "Three flexing stilts, brass boiler cowl, trailing steel tentacles, glowing hood eyes, and green smoke joints; utterly wheel-less.",
+      "locator": "Book I, Ch. 10-12, 17; Book II, Ch. 1-2",
+      "refs": [
+        "ww-b1-ch10",
+        "ww-b1-ch12",
+        "ww-b2-ch02"
+      ]
+    },
+    {
+      "id": "sys-handling-machine",
+      "name": "Handling-Machine & Smelter",
+      "category": "machinery",
+      "textual_mechanics": "Crablike five-legged spider driven by electric-disk muscles; extracts cylinder rods, builds replicas, smelts pale aluminium bars, and probes houses.",
+      "material_and_emblem_description": "Curved driver window, long flexible gripping arms, milk-can furnace with oscillating hopper, and rising mound of blue-green clinker dust.",
+      "locator": "Book II, Ch. 2-4",
+      "refs": [
+        "ww-b2-ch02",
+        "ww-b2-ch03",
+        "ww-b2-ch04"
+      ]
+    },
+    {
+      "id": "sys-thunder-child",
+      "name": "HMS Thunder Child (Torpedo Ram)",
+      "category": "vessel",
+      "textual_mechanics": "Charges flat-out into three wading tripods without firing early, smashing one by ramming and shelling a second at close range.",
+      "material_and_emblem_description": "Low armoured iron deck inspired by HMS Polyphemus, twin pouring funnels, heavy naval guns, and boiling wall of coastal spray.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17",
+        "ww-res-polyphemus"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "itm-kepler-lens",
+      "name": "Kepler's question",
+      "title": "Cosmic perspective",
+      "text": "Challenges human arrogance",
+      "category": "motif",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "hypothesis_ids": [
+        "open-reprieve"
+      ],
+      "note": "Frames the invasion as a reversal of imperial habits practiced on Earth.",
+      "locator": "Epigraph; Book I, Ch. 1",
+      "refs": [
+        "ww-epigraph",
+        "ww-b1-ch01"
+      ]
+    },
+    {
+      "id": "itm-cyl1-screw",
+      "name": "Cylinder #1 lid",
+      "title": "Unscrewing hatch",
+      "text": "First physical contact",
+      "category": "evidence",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "hypothesis_ids": [
+        "heat-ray-mirror"
+      ],
+      "note": "Ash flakes off bright metal threads as Ogilvy taps the hot shell.",
+      "locator": "Book I, Ch. 2-4",
+      "refs": [
+        "ww-b1-ch02",
+        "ww-b1-ch04"
+      ]
+    },
+    {
+      "id": "itm-white-flag",
+      "name": "White parley flag",
+      "title": "Failed signal",
+      "text": "Meets silent Heat-Ray",
+      "category": "evidence",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "hypothesis_ids": [
+        "heat-ray-mirror"
+      ],
+      "note": "Proves terrestrial truce customs mean nothing to the invaders.",
+      "locator": "Book I, Ch. 5-6",
+      "refs": [
+        "ww-b1-ch05",
+        "ww-b1-ch06"
+      ]
+    },
+    {
+      "id": "itm-pink-papers",
+      "name": "Pink special editions",
+      "title": "Delayed London news",
+      "text": "Optimism trails battle",
+      "category": "document",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "hypothesis_ids": [
+        "bacteria-hypothesis"
+      ],
+      "note": "Reassures capital crowds hours before Black Smoke forces mass panic.",
+      "locator": "Book I, Ch. 8-9, 14",
+      "refs": [
+        "ww-b1-ch08",
+        "ww-b1-ch14"
+      ]
+    },
+    {
+      "id": "itm-brass-cowl",
+      "name": "Tripod hood",
+      "title": "Piloted war machine",
+      "text": "Not an automaton",
+      "category": "evidence",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "hypothesis_ids": [
+        "heat-ray-mirror"
+      ],
+      "note": "Shepperton's lucky shell exposes living Martians guiding each machine.",
+      "locator": "Book I, Ch. 10-12",
+      "refs": [
+        "ww-b1-ch10",
+        "ww-b1-ch12"
+      ]
+    },
+    {
+      "id": "itm-aluminium-bars",
+      "name": "Untarnished bars",
+      "title": "Crater smelting",
+      "text": "Extracted from clay",
+      "category": "artifact",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "hypothesis_ids": [
+        "heat-ray-mirror"
+      ],
+      "note": "Over a hundred pale ingots remain stacked beside blue-green ash on Day 15.",
+      "locator": "Book II, Ch. 3, 5",
+      "refs": [
+        "ww-b2-ch03",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "itm-meat-chopper",
+      "name": "Blunt meat-chopper",
+      "title": "Kitchen breaking point",
+      "text": "Silences the curate",
+      "category": "artifact",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "hypothesis_ids": [
+        "bacteria-hypothesis"
+      ],
+      "note": "Turned blunt-side forward in one last reflex of mercy before the probe strikes.",
+      "locator": "Book II, Ch. 4",
+      "refs": [
+        "ww-b2-ch04"
+      ]
+    },
+    {
+      "id": "itm-venus-sketch",
+      "name": "Venus streak map",
+      "title": "Possible refuge",
+      "text": "Seven months prior",
+      "category": "evidence",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "hypothesis_ids": [
+        "venus-outpost",
+        "open-reprieve"
+      ],
+      "note": "Lessing's sighting keeps humanity alert for another planetary launch.",
+      "locator": "Book II, Ch. 10",
+      "refs": [
+        "ww-b2-ch10"
+      ]
+    }
+  ],
+  "links": [],
+  "presets": [
+    {
+      "id": "preset-all-routes",
+      "label": "All routes",
+      "note": "Display every mapped Surrey, London, and Essex journey together."
+    },
+    {
+      "id": "preset-narrator-arc",
+      "label": "Narrator only",
+      "note": "Trace the unnamed writer from Ottershaw to Maybury Hill reunion."
+    },
+    {
+      "id": "preset-brother-exodus",
+      "label": "Brother & sea",
+      "note": "Follow Regent's Park through Barnet and Chelmsford to Blackwater."
+    },
+    {
+      "id": "preset-sheen-interior",
+      "label": "Sheen siege",
+      "note": "Isolate the narrator, curate, and spider probe across the ruined house."
+    }
+  ],
+  "tours": []
+}

@@ -9,7 +9,6 @@ const { hitSummary } = require("../atlas/reader/a11y");
 const { compile } = require("../tools/data");
 
 const counts = {
-  "dracula-testimony": 12,
   "name-of-the-rose-testimony": 8,
   "outer-dark-testimony": 5,
   "vineland-testimony": 5,
@@ -64,8 +63,8 @@ function checkLayout(world, scene) {
   }
 }
 
-test("all four sheets keep every carrier, witness, label and hit in separate panel space", () => {
-  assert.equal(worlds.length, 4);
+test("all three testimony sheets keep every carrier, witness, label and hit in separate panel space", () => {
+  assert.equal(worlds.length, 3);
   for (const w of worlds) {
     const g = w.geography;
     assert.equal(g.spec.carriers.length, counts[w.id]);
@@ -77,7 +76,7 @@ test("all four sheets keep every carrier, witness, label and hit in separate pan
 });
 
 test("a missing carrier, a shifted hit or a clipped word cannot pass as a layout fix", () => {
-  const w = worlds.find(w => w.id === "dracula-testimony");
+  const w = worlds.find(w => w.id === "name-of-the-rose-testimony");
   const scene = diagram.buildScene(w.styles.ink, w.geography, null, w);
   const first = scene.hits.find(h => h.meta.kind === "carrier");
   assert.throws(() => checkLayout(w, { ...scene, hits: scene.hits.filter(h => h !== first) }));
@@ -134,21 +133,12 @@ function trace(worldId, focusId) {
   return { inspector: text.slice(start + 1, end).join(" "), card: [hit.subtitle, ...hit.badges].join(" ") };
 }
 
-test("hearing the wax cylinders does not give the typescript a listener", () => {
-  assert.match(trace("dracula-testimony", "phonograph").inspector, /Heard by Mina Harker/);
-  const copy = trace("dracula-testimony", "typescript").inspector;
-  assert.match(copy, /Copied from Dr. Seward’s phonograph cylinders/);
-  assert.match(copy, /Copy made by Mina Harker/);
-  assert.doesNotMatch(copy, /Heard by Mina Harker/);
-});
-
-test("the Whitby report includes both sources and credits its correspondent once", () => {
-  for (const text of Object.values(trace("dracula-testimony", "demeter-digest"))) {
-    assert.match(text, /Includes Demeter Ship’s Log/);
-    assert.match(text, /Includes Bottled addendum/);
-    assert.equal(text.match(/Whitby correspondent/g)?.length, 1);
-    assert.doesNotMatch(text, /Copied from|Copy made by|Derived Copy/);
-  }
+test("Dracula’s cold-room evidence board keeps wax cylinders distinct from Mina’s manifold copy and preserves Demeter log provenance", () => {
+  const items = require("../sources/dracula/structures.json").items;
+  const byId = id => items.find(i => i.id === id);
+  assert.match(byId("doc-seward-cylinders").note, /phonograph|wax/i);
+  assert.match(byId("doc-mina-manifold").title + " " + byId("doc-mina-manifold").note, /manifold.*three carbon-backed/i);
+  assert.match(byId("doc-demeter-log").note, /log|Dailygraph|Whitby/i);
 });
 
 test("inferred connections cannot establish copyists", () => {

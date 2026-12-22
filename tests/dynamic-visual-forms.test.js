@@ -24,7 +24,7 @@ const core = sheets.filter(m => !m.companion).map(m => m.id);
 const TIMELINE_IDS = sheets.map(m => m.id).filter(id => id.endsWith("-timeline")).sort();
 const GENEALOGY_IDS = core.filter(id => id.endsWith("-genealogy")).sort();
 const DIAGRAM_IDS = core
-  .filter((id) => /-(matrix|flow|cosmology|epistemic|board|phase|mandala|hierarchy|itinerary|ledger|testimony|forks|score|concordance)$/.test(id))
+  .filter((id) => /-(matrix|flow|cosmology|epistemic|board|dossier|phase|mandala|hierarchy|itinerary|ledger|testimony|forks|score|concordance)$/.test(id))
   .sort();
 
 function createCanvasHarness() {

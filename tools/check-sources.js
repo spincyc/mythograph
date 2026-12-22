@@ -173,6 +173,26 @@ function collectTours(list, routeNames, visitIds) {
         if (typeof tour.id === "string" && tour.id) visitIds.add(`${tour.id}/${step.id}`);
       }
     }
+    for (const key of ["stops", "item_ids", "event_ids", "entity_ids", "place_ids"]) {
+      const entries = tour[key];
+      if (!Array.isArray(entries)) continue;
+      for (let i = 0; i < entries.length; i++) {
+        const stop = entries[i];
+        const sid =
+          typeof stop === "string"
+            ? stop
+            : stop && typeof stop === "object"
+              ? stop.id || stop.event_id || stop.item_id || stop.entity_id || stop.place_id
+              : null;
+        if (typeof sid === "string" && sid) {
+          visitIds.add(sid);
+          if (typeof tour.id === "string" && tour.id) {
+            visitIds.add(`${tour.id}/${sid}`);
+            visitIds.add(`${tour.id}/${sid}-${i + 1}`);
+          }
+        }
+      }
+    }
     if (Array.isArray(tour.routes)) {
       collectTours(tour.routes, routeNames, visitIds);
     }

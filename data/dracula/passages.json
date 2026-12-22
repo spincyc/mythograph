@@ -1,334 +1,135 @@
 [
+  { "from": "Amsterdam", "to": "Hillingham", "via": [[564.8,272], [534.3,276.3], [505,278.8], [486,283.5]] },
+  { "from": "Bermondsey", "to": "London (Piccadilly)", "via": [[476.8,290.9]] },
+  { "from": "Bermondsey", "to": "Mile End", "via": [[483.3,290]] },
+  { "from": "Seward’s Asylum", "to": "Bermondsey", "via": [[487.1,289.7]] },
   {
-    "from": "Varna",
-    "to": "Bosphorus",
+    "from": "Bermondsey",
+    "to": "Varna",
     "via": [
-      [
-        1201.7,
-        622.7
-      ]
-    ],
-    "mode": "sea"
+      [510.6,316.9], [517.7,388.5], [635.7,407.5], [726.6,424.1], [837.5,416.7], [901.1,435.3], [995.1,491.7],
+      [1084.9,514.3]
+    ]
   },
+  { "from": "Bistritz", "to": "Borgo Pass", "via": [[1033.6,423.2]] },
+  { "from": "Klausenburgh", "to": "Bistritz", "via": [[1015,432.1]] },
+  { "from": "Borgo Pass", "to": "Castle Dracula", "via": [[1040.2,418.8]] },
+  { "from": "Fundu", "to": "Borgo Pass", "via": [[1057.4,423.7], [1073,429.8]] },
+  { "from": "Galatz", "to": "Borgo Pass", "via": [[1052.5,423.2], [1066.5,427.6], [1087.4,437.5], [1105.9,455.5]] },
+  { "from": "Sereth & Bistritza Rivers", "to": "Borgo Pass", "via": [[1048.6,421.8], [1059.2,424.4]] },
+  { "from": "Veresti", "to": "Borgo Pass", "via": [[1063.1,407.8], [1051.9,414.2]] },
+  { "from": "Dardanelles", "to": "Bosphorus", "mode": "sea", "via": [[1162,619.8], [1141.9,632.8]] },
   {
     "from": "Bosphorus",
     "to": "Galatz",
-    "via": [
-      [
-        1223.3,
-        659.5
-      ],
-      [
-        1228.8,
-        570.8
-      ],
-      [
-        1242.3,
-        495.1
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Bosphorus",
-    "to": "Dardanelles",
-    "via": [
-      [
-        1189.7,
-        685.4
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Dardanelles",
-    "to": "Cape Matapan",
-    "via": [
-      [
-        1105.6,
-        769.7
-      ],
-      [
-        1063.5,
-        847.6
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Cape Matapan",
-    "to": "Gibraltar",
-    "via": [
-      [
-        859.2,
-        895.1
-      ],
-      [
-        691,
-        856.2
-      ],
-      [
-        483.7,
-        830.3
-      ],
-      [
-        303.4,
-        873.5
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Gibraltar",
-    "to": "Bay of Biscay",
-    "via": [
-      [
-        69.1,
-        869.2
-      ],
-      [
-        48.1,
-        739.5
-      ],
-      [
-        54.1,
-        579.5
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Bay of Biscay",
-    "to": "Straits of Dover",
-    "via": [
-      [
-        186.3,
-        345.9
-      ],
-      [
-        273.4,
-        276.8
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Straits of Dover",
-    "to": "Whitby",
-    "via": [
-      [
-        414.6,
-        190.3
-      ],
-      [
-        390.6,
-        125.4
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Doolittle's Wharf",
-    "to": "Straits of Dover",
-    "via": [
-      [
-        377,
-        221.4
-      ],
-      [
-        395.1,
-        229.2
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Hull",
-    "to": "Hamburg",
-    "via": [
-      [
-        414.6,
-        118.9
-      ],
-      [
-        534.8,
-        112.4
-      ],
-      [
-        609.9,
-        116.8
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Amsterdam",
-    "to": "Hillingham",
-    "via": [
-      [
-        438.6,
-        194.6
-      ],
-      [
-        378.5,
-        218.4
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Charing Cross",
-    "to": "Paris",
-    "via": [
-      [
-        387.6,
-        237.8
-      ],
-      [
-        402.6,
-        250.8
-      ]
-    ],
-    "mode": "sea"
-  },
-  {
-    "from": "Galatz",
-    "to": "Fundu",
-    "via": [
-      [
-        1186.7,
-        483.5
-      ]
-    ],
-    "directed": true,
-    "mode": "river"
-  },
-  {
-    "from": "Fundu",
-    "to": "Bistritza River",
-    "via": [
-      [
-        1165.7,
-        451.9
-      ],
-      [
-        1156.7,
-        434.6
-      ]
-    ],
-    "directed": true,
-    "mode": "river"
-  },
-  {
-    "from": "Paris",
-    "to": "Varna",
-    "via": [
-      [
-        694,
-        363.2
-      ],
-      [
-        841.2,
-        363.2
-      ],
-      [
-        919.3,
-        393.5
-      ],
-      [
-        1123.6,
-        523.2
-      ]
-    ],
-    "directed": true,
-    "mode": "land"
-  },
-  {
-    "from": "Castle Dracula",
-    "to": "Varna",
-    "via": [
-      [
-        1135.6,
-        436.8
-      ],
-      [
-        1159.7,
-        510.3
-      ]
-    ],
-    "directed": true,
-    "mode": "land"
-  },
-  {
-    "from": "Hamburg",
-    "to": "Buda-Pesth",
-    "via": [
-      [
-        715,
-        198.9
-      ],
-      [
-        805.2,
-        294.1
-      ]
-    ],
-    "directed": true,
-    "mode": "land"
+    "mode": "sea",
+    "via": [[1190.1,564], [1190,521.2], [1182.7,487.3], [1165.3,468.1], [1143,469.2]]
   },
   {
     "from": "Buda-Pesth",
     "to": "Exeter",
+    "via": [[835.4,413.7], [725,421], [637,404.8], [514.5,386.7], [470.3,288.9], [428.2,297.2]]
+  },
+  { "from": "Hamburg", "to": "Buda-Pesth", "via": [[835.4,413.7], [787.3,351.7], [761.5,267.9], [702.1,255.7]] },
+  { "from": "Buda-Pesth", "to": "Klausenburgh", "via": [[944.6,443], [980.3,442.5]] },
+  { "from": "Vienna", "to": "Buda-Pesth", "via": [[876.5,423.8], [853.6,415.4]] },
+  { "from": "Carfax (Purfleet)", "to": "Hillingham", "via": [[478,283.1]] },
+  { "from": "Kingstead (Hampstead)", "to": "Carfax (Purfleet)", "via": [[473.3,289.2]] },
+  { "from": "Carfax (Purfleet)", "to": "London (Piccadilly)", "via": [[482.3,287.7]] },
+  { "from": "Carfax (Purfleet)", "to": "Mile End", "via": [[488.8,286.8]] },
+  { "from": "Seward’s Asylum", "to": "Carfax (Purfleet)", "via": [[493.5,289.9]] },
+  { "from": "Whitby", "to": "Carfax (Purfleet)", "via": [[464.9,203.2], [470.6,252.4]] },
+  { "from": "Castle Dracula", "to": "Klausenburgh", "break": "Unseen flight to station" },
+  { "from": "Castle Dracula", "to": "Varna", "via": [[1064.7,430.4], [1092,469], [1115.3,508.3]] },
+  { "from": "Veresti", "to": "Castle Dracula", "via": [[1051.8,407.1]] },
+  {
+    "from": "Strait of Gibraltar",
+    "to": "Dardanelles",
+    "mode": "sea",
     "via": [
-      [
-        769.1,
-        363.2
-      ],
-      [
-        498.7,
-        328.6
-      ],
-      [
-        387.6,
-        237.8
-      ],
-      [
-        312.4,
-        229.2
-      ]
-    ],
-    "directed": true,
-    "mode": "land"
+      [286.9,810.4], [440.7,792.8], [581.6,773.2], [730.6,797.1], [834.6,860], [957.3,849.5], [1069.1,823.4],
+      [1101.5,732.4]
+    ]
   },
   {
-    "from": "Galatz",
-    "to": "Veresti",
+    "from": "Doolittle’s Wharf",
+    "to": "Strait of Gibraltar",
+    "mode": "sea",
     "via": [
-      [
-        1168.7,
-        445.4
-      ],
-      [
-        1153.6,
-        410.8
-      ]
-    ],
-    "directed": true,
-    "mode": "land"
+      [493.5,292.9], [510.1,301.1], [502,314.2], [446.3,340.3], [363.4,345.8], [270.1,418.2], [170,525],
+      [131.9,655], [136.5,744.8], [184.7,785.5]
+    ]
+  },
+  { "from": "London (Piccadilly)", "to": "Doolittle’s Wharf", "via": [[476.7,290.6]] },
+  { "from": "Doolittle’s Wharf", "to": "Paris", "via": [[486.3,298.3], [506.6,312.9], [512.6,350.3]] },
+  {
+    "from": "Doolittle’s Wharf",
+    "to": "Varna",
+    "via": [
+      [512,313.5], [520.3,385.2], [638.2,402.1], [727.7,418.2], [838.2,411.1], [901.7,429.6], [996.5,484.9],
+      [1085.2,509.3]
+    ]
+  },
+  { "from": "Hillingham", "to": "Exeter", "via": [[451.6,288], [426.8,291.7]] },
+  { "from": "Exeter", "to": "Kingstead (Hampstead)", "via": [[428.2,290.1], [452.9,286.1]] },
+  { "from": "Exeter", "to": "London (Piccadilly)", "via": [[420,293], [449.2,289.1]] },
+  {
+    "from": "Exeter",
+    "to": "Munich",
+    "via": [[428.2,297.2], [476.6,297.1], [514.5,386.7], [608.3,404.6], [672.4,413.7]]
+  },
+  { "from": "Exeter", "to": "Seward’s Asylum", "via": [[424.4,293], [461.8,293.3]] },
+  { "from": "Galatz", "to": "Fundu", "via": [[1098.5,452.8], [1109.6,464.6]] },
+  { "from": "Fundu", "to": "Sereth & Bistritza Rivers", "via": [[1081.4,431.6]] },
+  { "from": "Galatz", "to": "Sereth & Bistritza Rivers", "via": [[1104.4,455.1], [1089.5,439.2]] },
+  { "from": "Varna", "to": "Galatz", "via": [[1102.2,488.1], [1083.2,512.1], [1098.7,526]] },
+  { "from": "Galatz", "to": "Veresti", "via": [[1103.4,447.2], [1086.2,423.6]] },
+  {
+    "from": "Varna",
+    "to": "Strait of Gibraltar",
+    "via": [
+      [1170.1,574.1], [1181.4,607.1], [1154.3,627.6], [1119.6,653.7], [1096.9,722.6], [1064,810], [963.8,831],
+      [839.2,842.1], [736,786.6], [587.6,763], [441.9,782.3], [285.4,803]
+    ]
   },
   {
-    "from": "Galatz",
-    "to": "Wagon Approach below Castle Dracula",
+    "from": "Strait of Gibraltar",
+    "to": "Whitby",
+    "mode": "sea",
     "via": [
-      [
-        1162.7,
-        454.1
-      ],
-      [
-        1132.6,
-        423.8
-      ]
-    ],
-    "directed": true,
-    "mode": "land"
-  }
+      [156.4,769.7], [137.8,718], [161.7,616.2], [193,516.8], [288.5,401.1], [383,338.9], [459,329.8],
+      [506.8,311.2], [525.2,260.7], [515.7,212.2], [493.8,188.4]
+    ]
+  },
+  {
+    "from": "Hull",
+    "to": "Hamburg",
+    "mode": "sea",
+    "via": [[663.9,221.1], [632.2,214.1], [558.1,212.9], [496.4,217]]
+  },
+  { "from": "Hillingham", "to": "Kingstead (Hampstead)", "via": [[460,278.9]] },
+  { "from": "Hillingham", "to": "London (Piccadilly)", "via": [[464.2,287.2]] },
+  { "from": "Ring", "to": "Hillingham", "via": [[446.8,298.2]] },
+  { "from": "Seward’s Asylum", "to": "Hillingham", "via": [[478.3,280]] },
+  { "from": "Whitby", "to": "Hull", "via": [[480.2,197.3]] },
+  { "from": "Kingstead (Hampstead)", "to": "Whitby", "via": [[465.9,248.2], [461.7,200.7]] },
+  { "from": "Mile End", "to": "London (Piccadilly)", "via": [[475.3,284.7]] },
+  { "from": "London (Piccadilly)", "to": "Seward’s Asylum", "via": [[483,291.7]] },
+  {
+    "from": "London (Piccadilly)",
+    "to": "Varna",
+    "via": [
+      [509.7,315], [514.5,386.7], [631.2,404.6], [725,421], [835.4,413.7], [899.4,432.7], [992.2,488.7],
+      [1083.2,512.1]
+    ]
+  },
+  { "from": "London (Piccadilly)", "to": "Whitby", "via": [[467.7,250.2], [462.4,201.5]] },
+  { "from": "Munich", "to": "Vienna", "via": [[759.2,427.8], [799.2,415.7]] },
+  { "from": "Seward’s Asylum", "to": "Paris", "via": [[513.7,350.4], [508.8,313.2], [490.4,300.6]] },
+  {
+    "from": "Paris",
+    "to": "Varna",
+    "via": [[615.2,403.2], [725,421], [835.4,413.7], [899.4,432.7], [981.8,485], [1083.2,512.1]]
+  },
+  { "from": "Whitby", "to": "Seward’s Asylum", "via": [[465.4,204], [471.3,252.5]] }
 ]

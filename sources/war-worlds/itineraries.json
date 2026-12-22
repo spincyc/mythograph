@@ -1,0 +1,1198 @@
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "war-worlds-invasion",
+      "work_id": "the-war-of-the-worlds",
+      "title": "The War of the Worlds",
+      "unit": "book",
+      "series": "The War of the Worlds",
+      "limits": "All 28 units spanning Surrey, London, and the Blackwater coast.",
+      "sheet_ids": [
+        "war-worlds"
+      ],
+      "routes": [
+        {
+          "name": "Narrator",
+          "traveler_id": "narrator",
+          "role": "protagonist",
+          "major": true,
+          "aliases": [
+            "Philosophical writer"
+          ],
+          "members": [],
+          "time": "Pre-landing vigil through Day 21+ return",
+          "note": "Unbroken arc from Ottershaw across Surrey, Sheen, and Dead London back to Maybury Hill.",
+          "refs": [
+            "ww-b1-ch01",
+            "ww-b1-ch12",
+            "ww-b2-ch01",
+            "ww-b2-ch09"
+          ],
+          "visits": [
+            {
+              "id": "narrator/ottershaw-vigil",
+              "place": "Ottershaw",
+              "label": "Midnight Mars watch",
+              "locator": "Book I, Ch. 1",
+              "note": "Ogilvy summons the narrator to watch a luminous green jet flare from Mars at midnight.",
+              "refs": [
+                "ww-b1-ch01"
+              ],
+              "cross_links": [
+                {
+                  "label": "Ten-night launch watch",
+                  "hash": "#war-worlds-timeline?event=ev-ottershaw-vigil"
+                }
+              ]
+            },
+            {
+              "id": "narrator/horsell-landing",
+              "place": "Horsell Common",
+              "label": "Pit, emergence & ray",
+              "locator": "Book I, Ch. 3-5",
+              "note": "He inspects the hot cylinder, sees two tentacled Martians emerge at dusk, and survives the Heat-Ray sweeping the parley.",
+              "refs": [
+                "ww-b1-ch03",
+                "ww-b1-ch04",
+                "ww-b1-ch05"
+              ],
+              "cross_links": [
+                {
+                  "label": "White-flag massacre",
+                  "hash": "#war-worlds-timeline?event=ev-heat-ray-deputation"
+                }
+              ]
+            },
+            {
+              "id": "narrator/woking-errand",
+              "place": "Woking",
+              "label": "Station errand",
+              "locator": "Book I, Ch. 3",
+              "note": "Sending word to Lord Hilton pulls him up to Woking station ahead of the six o'clock train.",
+              "refs": [
+                "ww-b1-ch03"
+              ]
+            },
+            {
+              "id": "narrator/maybury-day2",
+              "place": "Maybury Hill",
+              "label": "Shock & bombardment",
+              "locator": "Book I, Ch. 7, 9",
+              "note": "He stumbles home past the canal bridge, then flees Saturday evening when fire shatters Oriental College.",
+              "refs": [
+                "ww-b1-ch07",
+                "ww-b1-ch09"
+              ]
+            },
+            {
+              "id": "narrator/leatherhead-wife",
+              "place": "Leatherhead",
+              "label": "Leaves wife with cousins",
+              "locator": "Book I, Ch. 10",
+              "note": "After a twelve-mile cart drive, he entrusts his worried wife to relatives and turns back by night.",
+              "refs": [
+                "ww-b1-ch10"
+              ],
+              "cross_links": [
+                {
+                  "label": "Evacuation to Leatherhead",
+                  "hash": "#war-worlds-timeline?event=ev-leatherhead-drive"
+                }
+              ]
+            },
+            {
+              "id": "narrator/pyrford-star",
+              "place": "Pyrford",
+              "label": "Third falling star",
+              "locator": "Book I, Ch. 10",
+              "note": "Midnight chimes as a green bolt drops nearby and two towering tripods stride across the lightning-lit hill.",
+              "refs": [
+                "ww-b1-ch10"
+              ]
+            },
+            {
+              "id": "narrator/maybury-artilleryman",
+              "place": "Maybury Hill",
+              "label": "Shelters Artilleryman",
+              "locator": "Book I, Ch. 11",
+              "note": "Crawling past his smashed cart and dead innkeeper, he brings a fleeing gunner into his dark dining room.",
+              "refs": [
+                "ww-b1-ch11"
+              ]
+            },
+            {
+              "id": "narrator/byfleet-cordon",
+              "place": "Byfleet",
+              "label": "Twelve-pounder line",
+              "locator": "Book I, Ch. 12",
+              "note": "An 8th Hussars patrol passes them into Byfleet amid masked batteries and frantic ditch digging.",
+              "refs": [
+                "ww-b1-ch12"
+              ]
+            },
+            {
+              "id": "narrator/weybridge-tumult",
+              "place": "Weybridge",
+              "label": "Evacuation crush",
+              "locator": "Book I, Ch. 12",
+              "note": "Families cram carriages down Weybridge streets while artillery officers clear lanes toward the Thames.",
+              "refs": [
+                "ww-b1-ch12"
+              ]
+            },
+            {
+              "id": "narrator/shepperton-battle",
+              "place": "Shepperton",
+              "label": "First tripod killed",
+              "locator": "Book I, Ch. 12",
+              "note": "Six hidden guns topple one tripod onto the church spire; Heat-Ray retaliation scalds the lock water.",
+              "refs": [
+                "ww-b1-ch12"
+              ],
+              "cross_links": [
+                {
+                  "label": "Shepperton Lock battle",
+                  "hash": "#war-worlds-timeline?event=ev-shepperton-kill"
+                }
+              ]
+            },
+            {
+              "id": "narrator/walton-curate",
+              "place": "Walton",
+              "label": "Meets the Curate",
+              "locator": "Book I, Ch. 13",
+              "note": "Paddling an oarless skiff downstream, he lands near Walton and argues with a shaken clergyman behind a hedge.",
+              "refs": [
+                "ww-b1-ch13"
+              ]
+            },
+            {
+              "id": "narrator/halliford-smoke",
+              "place": "Halliford",
+              "label": "First Black Smoke",
+              "locator": "Book I, Ch. 15; Book II, Ch. 1",
+              "note": "Trapped in a roadside ditch and empty house, they wait out pooling black vapour until Monday steam clears it.",
+              "refs": [
+                "ww-b1-ch15",
+                "ww-b2-ch01"
+              ],
+              "cross_links": [
+                {
+                  "label": "First Black Smoke barrage",
+                  "hash": "#war-worlds-timeline?event=ev-halliford-smoke"
+                }
+              ]
+            },
+            {
+              "id": "narrator/sunbury-dust",
+              "place": "Sunbury",
+              "label": "Ash-covered lanes",
+              "locator": "Book II, Ch. 1",
+              "note": "They cross Sunbury through thick soot-black powder, silence, and fallen bodies along the road edge.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "narrator/hampton-oasis",
+              "place": "Hampton Court",
+              "label": "Brief green pause",
+              "locator": "Book II, Ch. 1",
+              "note": "An unburned belt of green parkland offers eerie calm beside Bushey Park before Twickenham panic.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "narrator/richmond-bridge",
+              "place": "Richmond",
+              "label": "Red Thames dusk",
+              "locator": "Book II, Ch. 1",
+              "note": "They cross Richmond Bridge past dark crimson clumps drifting slowly downstream beneath twilight.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "narrator/kew-capture",
+              "place": "Kew",
+              "label": "Live captives caged",
+              "locator": "Book II, Ch. 1",
+              "note": "Hiding in a garden shed, he realizes tripods now catch fleeing Londoners alive inside rear baskets.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "narrator/sheen-siege",
+              "place": "East Sheen",
+              "label": "Fifteen-day burial",
+              "locator": "Book II, Ch. 1-5",
+              "note": "Cylinder five crushes their suburban refuge, trapping both men for fifteen days beside the smelter pit.",
+              "refs": [
+                "ww-b2-ch01",
+                "ww-b2-ch05"
+              ],
+              "cross_links": [
+                {
+                  "label": "Open Sheen cutaway",
+                  "hash": "#war-worlds-sheen"
+                }
+              ]
+            },
+            {
+              "id": "narrator/wimbledon-reunion",
+              "place": "Wimbledon Common",
+              "label": "Artilleryman ambush",
+              "locator": "Book II, Ch. 7",
+              "note": "Wading crimson floods onto the common, he meets the cutlass-armed gunner preaching a cellar civilization.",
+              "refs": [
+                "ww-b2-ch07"
+              ]
+            },
+            {
+              "id": "narrator/putney-burrow",
+              "place": "Putney Hill",
+              "label": "Ten-yard illusion",
+              "locator": "Book II, Ch. 7",
+              "note": "Finding only a ten-yard burrow beside cigars and champagne, he leaves the dreamer at midnight.",
+              "refs": [
+                "ww-b2-ch07"
+              ]
+            },
+            {
+              "id": "narrator/fulham-corpses",
+              "place": "Fulham",
+              "label": "Black-powder road",
+              "locator": "Book II, Ch. 8",
+              "note": "Over Putney Bridge through dying red weed, he walks past soot-caked corpses and glowing Walham fires.",
+              "refs": [
+                "ww-b2-ch08"
+              ]
+            },
+            {
+              "id": "narrator/kensington-wail",
+              "place": "South Kensington",
+              "label": "Distant howling wail",
+              "locator": "Book II, Ch. 8",
+              "note": "Clean empty museum avenues carry a haunting two-note cry echoing down Exhibition Road.",
+              "refs": [
+                "ww-b2-ch08"
+              ]
+            },
+            {
+              "id": "narrator/hyde-park-crossing",
+              "place": "Hyde Park",
+              "label": "Silent park",
+              "locator": "Book II, Ch. 8",
+              "note": "Past an overturned omnibus and picked horse bones, he crosses toward Oxford Street and Baker Street.",
+              "refs": [
+                "ww-b2-ch08"
+              ]
+            },
+            {
+              "id": "narrator/regents-park-cry",
+              "place": "Regent’s Park",
+              "label": "Last crying tripod",
+              "locator": "Book II, Ch. 8",
+              "note": "A motionless hood bellows across the dark park while wild dogs tear at carrion below.",
+              "refs": [
+                "ww-b2-ch08"
+              ]
+            },
+            {
+              "id": "narrator/primrose-hill-victory",
+              "place": "Primrose Hill",
+              "label": "Fifty dead Martians",
+              "locator": "Book II, Ch. 8",
+              "note": "Wading a burst water main at dawn, he climbs the rampart and finds bacteria killed the invaders.",
+              "refs": [
+                "ww-b2-ch08"
+              ],
+              "cross_links": [
+                {
+                  "label": "Martians fall to bacteria",
+                  "hash": "#war-worlds-timeline?event=ev-primrose-hill"
+                }
+              ]
+            },
+            {
+              "id": "narrator/stjohns-recovery",
+              "place": "St. John’s Wood",
+              "label": "Three-day delirium",
+              "locator": "Book II, Ch. 9",
+              "note": "Kind strangers nurse him back from amnesia while telling him Leatherhead was wiped clean.",
+              "refs": [
+                "ww-b2-ch09"
+              ]
+            },
+            {
+              "id": "narrator/waterloo-relief",
+              "place": "Waterloo Station",
+              "label": "Free relief train",
+              "locator": "Book II, Ch. 9",
+              "note": "Buying a resumed newspaper with a blackened shilling, he boards a free train out of recovering London.",
+              "refs": [
+                "ww-b2-ch09"
+              ]
+            },
+            {
+              "id": "narrator/byfleet-return",
+              "place": "Byfleet",
+              "label": "Wrecked cart trail",
+              "locator": "Book II, Ch. 9",
+              "note": "He steps down onto quiet rails and walks past his smashed dog cart and horse bones.",
+              "refs": [
+                "ww-b2-ch09"
+              ]
+            },
+            {
+              "id": "narrator/maybury-reunion",
+              "place": "Maybury Hill",
+              "label": "French window reunion",
+              "locator": "Book II, Ch. 9",
+              "note": "Beside his stalled manuscript, his wife and cousin appear outside the glass alive after mutual despair.",
+              "refs": [
+                "ww-b2-ch09"
+              ],
+              "cross_links": [
+                {
+                  "label": "Maybury Hill reunion",
+                  "hash": "#war-worlds-timeline?event=ev-reunion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Narrator’s Brother",
+          "traveler_id": "narrator-brother",
+          "role": "co-lead",
+          "major": true,
+          "aliases": [
+            "Medical student"
+          ],
+          "members": [],
+          "time": "Saturday London rumors through Day 5 sea escape",
+          "note": "Flights north out of Regent's Park, rescuing the Elphinstones and boarding at Blackwater.",
+          "refs": [
+            "ww-b1-ch14",
+            "ww-b1-ch16",
+            "ww-b1-ch17"
+          ],
+          "visits": [
+            {
+              "id": "brother/waterloo-rumors",
+              "place": "Waterloo Station",
+              "label": "Troop trains & rumor",
+              "locator": "Book I, Ch. 14",
+              "note": "His Saturday wire fails; Sunday troop specials bring fragmented news from West Surrey.",
+              "refs": [
+                "ww-b1-ch14"
+              ]
+            },
+            {
+              "id": "brother/fleet-street-press",
+              "place": "Fleet Street",
+              "label": "Wet pink specials",
+              "locator": "Book I, Ch. 14",
+              "note": "Damp afternoon sheets boast of one tripod killed while dismissing danger with confident headlines.",
+              "refs": [
+                "ww-b1-ch14"
+              ]
+            },
+            {
+              "id": "brother/regents-alarm",
+              "place": "Regent’s Park",
+              "label": "Monday pre-dawn panic",
+              "locator": "Book I, Ch. 14",
+              "note": "Police knockings, barracks drums, and church bells shatter sleep with cries of Black Smoke.",
+              "refs": [
+                "ww-b1-ch14"
+              ],
+              "cross_links": [
+                {
+                  "label": "Monday panic alarm",
+                  "hash": "#war-worlds-timeline?event=ev-london-alarm"
+                }
+              ]
+            },
+            {
+              "id": "brother/chalk-farm-bike",
+              "place": "Chalk Farm",
+              "label": "Loots flat bicycle",
+              "locator": "Book I, Ch. 16",
+              "note": "Shut out of packed trains, he takes a punctured bicycle and pushes north through surging crowds.",
+              "refs": [
+                "ww-b1-ch16"
+              ]
+            },
+            {
+              "id": "brother/edgware-foot",
+              "place": "Edgware",
+              "label": "Ditches failed bicycle",
+              "locator": "Book I, Ch. 16",
+              "note": "A mile short of Edgware the bent rim fails; he walks east into the side lanes.",
+              "refs": [
+                "ww-b1-ch16"
+              ]
+            },
+            {
+              "id": "brother/high-barnet-rescue",
+              "place": "High Barnet",
+              "label": "Saves Elphinstones",
+              "locator": "Book I, Ch. 16",
+              "note": "Hearing screams in a grass lane, he fights three robbers until Miss Elphinstone fires her revolver.",
+              "refs": [
+                "ww-b1-ch16"
+              ]
+            },
+            {
+              "id": "brother/chipping-barnet-crush",
+              "place": "Chipping Barnet",
+              "label": "Breaks Great North jam",
+              "locator": "Book I, Ch. 16",
+              "note": "He grips a cab bridle while Miss Elphinstone forces their chaise through the human flood.",
+              "refs": [
+                "ww-b1-ch16"
+              ]
+            },
+            {
+              "id": "brother/east-barnet-star",
+              "place": "East Barnet",
+              "label": "Sixth star over London",
+              "locator": "Book I, Ch. 16-17",
+              "note": "Resting beside runaway northern trains, he watches the sixth green bolt arc toward Wimbledon.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            },
+            {
+              "id": "brother/chipping-ongar-placard",
+              "place": "Chipping Ongar",
+              "label": "Empty bread notice",
+              "locator": "Book I, Ch. 17",
+              "note": "Armed farmers guard wheat fields beneath a promise of official bread that never arrives.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            },
+            {
+              "id": "brother/chelmsford-pony",
+              "place": "Chelmsford",
+              "label": "Pony confiscated",
+              "locator": "Book I, Ch. 17",
+              "note": "Supply officials seize the pony-chaise, leaving all three to finish the coast march on foot.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            },
+            {
+              "id": "brother/tillingham-marsh",
+              "place": "Tillingham",
+              "label": "Coastal marsh trek",
+              "locator": "Book I, Ch. 17",
+              "note": "Furtive plunderers haunt the flat parish road as they drop down toward tidal shingle.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            },
+            {
+              "id": "brother/blackwater-steamer",
+              "place": "Blackwater Estuary",
+              "label": "Boards Ostend steamer",
+              "locator": "Book I, Ch. 17",
+              "note": "Thirty-six pounds buys deck room aboard an overflowing paddle-steamer as gunfire erupts seaward.",
+              "refs": [
+                "ww-b1-ch17"
+              ],
+              "cross_links": [
+                {
+                  "label": "HMS Thunder Child action",
+                  "hash": "#war-worlds-timeline?event=ev-thunder-child"
+                }
+              ]
+            },
+            {
+              "id": "brother/ostend-escape",
+              "place": "Ostend",
+              "label": "Seaward break",
+              "locator": "Book I, Ch. 17",
+              "note": "Watching HMS Thunder Child sink two tripods off Foulness, they steam northeast into North Sea haze.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Artilleryman",
+          "traveler_id": "artilleryman",
+          "role": "companion",
+          "major": true,
+          "aliases": [
+            "Gun driver"
+          ],
+          "members": [],
+          "time": "Day 2 night through Day 16+ Putney Hill",
+          "note": "Runs from Horsell Common to Shepperton, reappearing on Wimbledon Common with a cellar fantasy.",
+          "refs": [
+            "ww-b1-ch11",
+            "ww-b1-ch12",
+            "ww-b2-ch07"
+          ],
+          "visits": [
+            {
+              "id": "artilleryman/horsell-wipeout",
+              "place": "Horsell Common",
+              "label": "Battery wiped out",
+              "locator": "Book I, Ch. 11",
+              "note": "The Heat-Ray explodes his limber and slays every comrade; he crawls away beneath a dead horse.",
+              "refs": [
+                "ww-b1-ch11"
+              ]
+            },
+            {
+              "id": "artilleryman/maybury-shelter",
+              "place": "Maybury Hill",
+              "label": "Whisky & dawn watch",
+              "locator": "Book I, Ch. 11",
+              "note": "Sobbing over lost gunners, he shares mutton and dark shelter before eyeing three tripods at dawn.",
+              "refs": [
+                "ww-b1-ch11"
+              ]
+            },
+            {
+              "id": "artilleryman/byfleet-report",
+              "place": "Byfleet",
+              "label": "Briefs hussar scout",
+              "locator": "Book I, Ch. 12",
+              "note": "He gives eyewitness testimony to the 8th Hussars lieutenant beside masked twelve-pounders.",
+              "refs": [
+                "ww-b1-ch12"
+              ]
+            },
+            {
+              "id": "artilleryman/weybridge-crowd",
+              "place": "Weybridge",
+              "label": "Pushes past fugitives",
+              "locator": "Book I, Ch. 12",
+              "note": "Warns his companion that field guns stand no better chance than bows against lightning.",
+              "refs": [
+                "ww-b1-ch12"
+              ]
+            },
+            {
+              "id": "artilleryman/shepperton-split",
+              "place": "Shepperton",
+              "label": "Lost in steam & smoke",
+              "locator": "Book I, Ch. 12",
+              "note": "Separated when Heat-Ray fire strikes the lock; offstage retreat winds back toward south London.",
+              "refs": [
+                "ww-b1-ch12"
+              ]
+            },
+            {
+              "id": "artilleryman/wimbledon-vision",
+              "place": "Wimbledon Common",
+              "label": "Grand sewer speech",
+              "locator": "Book II, Ch. 7",
+              "note": "Filth-caked with a cutlass, he calls beaten humans livestock and outlines a disciplined underground city.",
+              "refs": [
+                "ww-b2-ch07"
+              ],
+              "cross_links": [
+                {
+                  "label": "Putney Hill meeting",
+                  "hash": "#war-worlds-timeline?event=ev-putney-hill"
+                }
+              ]
+            },
+            {
+              "id": "artilleryman/putney-cellar",
+              "place": "Putney Hill",
+              "label": "Ten-yard burrow",
+              "locator": "Book II, Ch. 7",
+              "note": "A week of digging stops at ten yards while he turns eagerly to cigars, poker, and wine.",
+              "refs": [
+                "ww-b2-ch07"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "The Curate",
+          "traveler_id": "curate",
+          "role": "companion",
+          "major": true,
+          "aliases": [
+            "Weybridge curate"
+          ],
+          "members": [],
+          "time": "Day 3 Walton meeting through Day 9 Sheen capture",
+          "note": "Refuses calm survival from Weybridge to Sheen, collapsing inside the crater ruin.",
+          "refs": [
+            "ww-b1-ch13",
+            "ww-b1-ch15",
+            "ww-b2-ch01",
+            "ww-b2-ch04"
+          ],
+          "visits": [
+            {
+              "id": "curate/weybridge-ruin",
+              "place": "Weybridge",
+              "label": "Flees broken church",
+              "locator": "Book I, Ch. 13",
+              "note": "Shellfire wrecks his newly rebuilt parish church, sending him stumbling east in despair.",
+              "refs": [
+                "ww-b1-ch13"
+              ]
+            },
+            {
+              "id": "curate/walton-hedge",
+              "place": "Walton",
+              "label": "Meets narrator",
+              "locator": "Book I, Ch. 13",
+              "note": "Beside a meadow hedge he calls the invaders divine judgment while the narrator demands resolve.",
+              "refs": [
+                "ww-b1-ch13"
+              ]
+            },
+            {
+              "id": "curate/halliford-ditch",
+              "place": "Halliford",
+              "label": "Smoke blockade",
+              "locator": "Book I, Ch. 15; Book II, Ch. 1",
+              "note": "Cowers in nettles during the silent barrage; scalded hand compounds his terror indoors.",
+              "refs": [
+                "ww-b1-ch15",
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "curate/sunbury-ashes",
+              "place": "Sunbury",
+              "label": "Black dust walk",
+              "locator": "Book II, Ch. 1",
+              "note": "Complains bitterly of thirst and exhaustion across soot-carpeted riverside streets.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "curate/hampton-pass",
+              "place": "Hampton Court",
+              "label": "Green oasis pass",
+              "locator": "Book II, Ch. 1",
+              "note": "Shuffles north beside untouched gardens before panic rises again in Twickenham.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "curate/richmond-dusk",
+              "place": "Richmond",
+              "label": "Red river crossing",
+              "locator": "Book II, Ch. 1",
+              "note": "Crosses Richmond Bridge in deepening dread as floating red clumps pass below.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "curate/kew-shed",
+              "place": "Kew",
+              "label": "Garden shed hideout",
+              "locator": "Book II, Ch. 1",
+              "note": "Freezes beside the narrator while a tripod scoops fleeing locals into its back basket.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "curate/sheen-death",
+              "place": "East Sheen",
+              "label": "Captured on Day 9",
+              "locator": "Book II, Ch. 1-4",
+              "note": "Driven mad by confinement and hunger, he shouts prophecies until felled and hauled from the ruins.",
+              "refs": [
+                "ww-b2-ch04"
+              ],
+              "cross_links": [
+                {
+                  "label": "Open Sheen cutaway",
+                  "hash": "#war-worlds-sheen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mrs. & Miss Elphinstone",
+          "traveler_id": "mrs-elphinstone",
+          "role": "companions",
+          "major": false,
+          "aliases": [
+            "Stanmore sisters-in-law"
+          ],
+          "members": [
+            "mrs-elphinstone",
+            "miss-elphinstone"
+          ],
+          "time": "Monday High Barnet rescue through Blackwater escape",
+          "note": "Cross Barnet and rural Essex in a pony-chaise and on foot to the Ostend steamer.",
+          "refs": [
+            "ww-b1-ch16",
+            "ww-b1-ch17"
+          ],
+          "visits": [
+            {
+              "id": "elphinstone/high-barnet",
+              "place": "High Barnet",
+              "label": "Lane ambush",
+              "locator": "Book I, Ch. 16",
+              "note": "Three robbers rush their pony-chaise; Miss Elphinstone fires and teams up with the brother.",
+              "refs": [
+                "ww-b1-ch16"
+              ]
+            },
+            {
+              "id": "elphinstone/chipping-barnet",
+              "place": "Chipping Barnet",
+              "label": "Drives through crush",
+              "locator": "Book I, Ch. 16",
+              "note": "Miss Elphinstone steers straight past a cab horse, splintering the dashboard to reach open road.",
+              "refs": [
+                "ww-b1-ch16"
+              ]
+            },
+            {
+              "id": "elphinstone/east-barnet",
+              "place": "East Barnet",
+              "label": "Meadow rest",
+              "locator": "Book I, Ch. 16-17",
+              "note": "Mrs. Elphinstone watches behind for George while runaway northern trains rattle past.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            },
+            {
+              "id": "elphinstone/chipping-ongar",
+              "place": "Chipping Ongar",
+              "label": "Essex trek",
+              "locator": "Book I, Ch. 17",
+              "note": "They pass armed farmers and an empty bread notice heading deeper into rural Essex.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            },
+            {
+              "id": "elphinstone/chelmsford",
+              "place": "Chelmsford",
+              "label": "Loses pony-chaise",
+              "locator": "Book I, Ch. 17",
+              "note": "Officials commandeer their pony, forcing both women onto the dusty march east.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            },
+            {
+              "id": "elphinstone/tillingham",
+              "place": "Tillingham",
+              "label": "Saltmarsh edge",
+              "locator": "Book I, Ch. 17",
+              "note": "Exhausted and silent, they trail past furtive looters toward the coastal flats.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            },
+            {
+              "id": "elphinstone/blackwater",
+              "place": "Blackwater Estuary",
+              "label": "Crowded deck",
+              "locator": "Book I, Ch. 17",
+              "note": "Pooling gold with the brother, they scramble onto the Ostend steamer as shells echo south.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            },
+            {
+              "id": "elphinstone/ostend",
+              "place": "Ostend",
+              "label": "Sails for Ostend",
+              "locator": "Book I, Ch. 17",
+              "note": "Sail clear of the Foulness shallows while HMS Thunder Child covers the fleeing fleet.",
+              "refs": [
+                "ww-b1-ch17"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "war-worlds-sheen-siege",
+      "work_id": "the-war-of-the-worlds",
+      "title": "Ruined House at Sheen",
+      "unit": "episode",
+      "series": "The War of the Worlds",
+      "limits": "Book II, Chapters 1-6 interior cutaway across fifteen days.",
+      "sheet_ids": [
+        "war-worlds-sheen"
+      ],
+      "routes": [
+        {
+          "name": "Narrator in the Ruined House",
+          "traveler_id": "narrator",
+          "role": "protagonist",
+          "major": true,
+          "aliases": [
+            "Sheen fugitive"
+          ],
+          "members": [],
+          "time": "Day 4 midnight through Day 19 emergence",
+          "note": "Moves between peep-hole, utility rooms, coal cellar, and rubble crest inside the crater ruin.",
+          "refs": [
+            "ww-b2-ch01",
+            "ww-b2-ch02",
+            "ww-b2-ch04",
+            "ww-b2-ch05"
+          ],
+          "visits": [
+            {
+              "id": "sheen-narrator/road-bend",
+              "place": "Mortlake Road Bend",
+              "label": "Enters silent Sheen",
+              "locator": "Book II, Ch. 1",
+              "note": "Creeps off the Kew lane past unburned brick walls near eleven at night.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "sheen-narrator/first-villa",
+              "place": "Shattered First Villa",
+              "label": "Forages hatchet",
+              "locator": "Book II, Ch. 1",
+              "note": "Finds only water, mouldy cheese, and a hatchet before crossing to the white house.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "sheen-narrator/garden-entry",
+              "place": "Walled Garden & Red Weed",
+              "label": "White house yard",
+              "locator": "Book II, Ch. 1",
+              "note": "Enters through the brick enclosure searching for solid food and water.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "sheen-narrator/kitchen-crash",
+              "place": "Wash-up Kitchen",
+              "label": "Cylinder five hits",
+              "locator": "Book II, Ch. 1",
+              "note": "Sharing ham and beer, green glare hurls him against the oven handle until dawn.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "sheen-narrator/scullery-dawn",
+              "place": "Scullery & Pump",
+              "label": "Buried at dawn",
+              "locator": "Book II, Ch. 1",
+              "note": "Retreats behind the fallen inner walls as heavy metallic hammering shakes the floor.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "sheen-narrator/peep-discovery",
+              "place": "Triangular Peep-Hole Slit",
+              "label": "Watches smelter pit",
+              "locator": "Book II, Ch. 2-3",
+              "note": "Widens the plaster wedge to watch spiders build replicas, smelt bars, and feed on captives.",
+              "refs": [
+                "ww-b2-ch02",
+                "ww-b2-ch03"
+              ],
+              "cross_links": [
+                {
+                  "label": "Day 1-8 pit watch",
+                  "hash": "#war-worlds-timeline?event=ev-sheen-watch"
+                }
+              ]
+            },
+            {
+              "id": "sheen-narrator/scullery-tunnel",
+              "place": "Scullery & Pump",
+              "label": "Failed two-foot dig",
+              "locator": "Book II, Ch. 3",
+              "note": "Unhinges the door and cuts two feet with the hatchet before loose earth crashes.",
+              "refs": [
+                "ww-b2-ch03"
+              ]
+            },
+            {
+              "id": "sheen-narrator/pantry-rations",
+              "place": "Rear Pantry",
+              "label": "Ten-day rationing",
+              "locator": "Book II, Ch. 4",
+              "note": "Guards bread, soup tins, and burgundy bottles against the desperate clergyman.",
+              "refs": [
+                "ww-b2-ch04"
+              ]
+            },
+            {
+              "id": "sheen-narrator/kitchen-blow",
+              "place": "Wash-up Kitchen",
+              "label": "Meat-chopper strike",
+              "locator": "Book II, Ch. 4",
+              "note": "Turns the blunt butt against the shouting curate halfway across the littered floor.",
+              "refs": [
+                "ww-b2-ch04"
+              ],
+              "cross_links": [
+                {
+                  "label": "Death of the Curate",
+                  "hash": "#war-worlds-timeline?event=ev-curate-death"
+                }
+              ]
+            },
+            {
+              "id": "sheen-narrator/cellar-hide",
+              "place": "Coal Cellar",
+              "label": "Boot heel brushed",
+              "locator": "Book II, Ch. 4",
+              "note": "Buries himself in coal while the metallic tentacle works the latch and grabs a sample lump.",
+              "refs": [
+                "ww-b2-ch04"
+              ]
+            },
+            {
+              "id": "sheen-narrator/peep-day15",
+              "place": "Triangular Peep-Hole Slit",
+              "label": "Empty pit on Day 15",
+              "locator": "Book II, Ch. 5",
+              "note": "A dog sniffs through crimson fronds; crows fight over skeletons inside an abandoned crater.",
+              "refs": [
+                "ww-b2-ch05"
+              ]
+            },
+            {
+              "id": "sheen-narrator/rubble-crest",
+              "place": "Collapsed Gable & Rubble Slope",
+              "label": "Climbs ruin summit",
+              "locator": "Book II, Ch. 5",
+              "note": "Scans silent shattered brickwork across all horizons and sees zero tripods remaining.",
+              "refs": [
+                "ww-b2-ch05"
+              ]
+            },
+            {
+              "id": "sheen-narrator/garden-escape",
+              "place": "Walled Garden & Red Weed",
+              "label": "Wades out to Kew",
+              "locator": "Book II, Ch. 6",
+              "note": "Scales the six-foot brick wall via rockwork and limps through crimson avenues.",
+              "refs": [
+                "ww-b2-ch06"
+              ],
+              "cross_links": [
+                {
+                  "label": "Emergence from Sheen",
+                  "hash": "#war-worlds-timeline?event=ev-sheen-escape"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "The Curate in the Ruined House",
+          "traveler_id": "curate",
+          "role": "companion",
+          "major": true,
+          "aliases": [
+            "Trapped curate"
+          ],
+          "members": [],
+          "time": "Day 4 midnight through Day 9 capture",
+          "note": "Paces between pantry wine, peep-hole panic, and the copper boiler until the final strike.",
+          "refs": [
+            "ww-b2-ch01",
+            "ww-b2-ch02",
+            "ww-b2-ch04"
+          ],
+          "visits": [
+            {
+              "id": "sheen-curate/road-bend",
+              "place": "Mortlake Road Bend",
+              "label": "Faints with thirst",
+              "locator": "Book II, Ch. 1",
+              "note": "Complains sharply of hunger and parched throat along the dark quiet street.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "sheen-curate/first-villa",
+              "place": "Shattered First Villa",
+              "label": "Waits at window",
+              "locator": "Book II, Ch. 1",
+              "note": "Lingers helplessly while his companion secures a hatchet and mouldy cheese.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "sheen-curate/kitchen-cut",
+              "place": "Wash-up Kitchen",
+              "label": "Brow cut in blast",
+              "locator": "Book II, Ch. 1",
+              "note": "Slices his forehead in the midnight collapse and panics at every metallic clank.",
+              "refs": [
+                "ww-b2-ch01"
+              ]
+            },
+            {
+              "id": "sheen-curate/peep-panic",
+              "place": "Triangular Peep-Hole Slit",
+              "label": "Monopolizes slit",
+              "locator": "Book II, Ch. 2-3",
+              "note": "Shoves away his companion for turns, then reels back speechless from the twilight feeding.",
+              "refs": [
+                "ww-b2-ch02",
+                "ww-b2-ch03"
+              ]
+            },
+            {
+              "id": "sheen-curate/pantry-burgundy",
+              "place": "Rear Pantry",
+              "label": "Steals wine secretly",
+              "locator": "Book II, Ch. 4",
+              "note": "Slips back into darkness to drink burgundy and fight furiously over rations.",
+              "refs": [
+                "ww-b2-ch04"
+              ]
+            },
+            {
+              "id": "sheen-curate/scullery-copper",
+              "place": "Scullery & Pump",
+              "label": "Mutters prophecies",
+              "locator": "Book II, Ch. 4",
+              "note": "Sits by the copper boiler raving of judgment and threatening to yell into the pit.",
+              "refs": [
+                "ww-b2-ch04"
+              ]
+            },
+            {
+              "id": "sheen-curate/kitchen-taken",
+              "place": "Wash-up Kitchen",
+              "label": "Dragged into crater",
+              "locator": "Book II, Ch. 4",
+              "note": "Charges forward to witness, falls stunned halfway across, and vanishes through the wall slit.",
+              "refs": [
+                "ww-b2-ch04"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Martian Handling-Machine Pit & Probe",
+          "traveler_id": "martians",
+          "role": "antagonist",
+          "major": true,
+          "aliases": [
+            "Briareus spider"
+          ],
+          "members": [],
+          "time": "Day 5 dawn through Day 10 pantry raid",
+          "note": "Works the smelter pit below, then reaches through the wedge to search every room.",
+          "refs": [
+            "ww-b2-ch02",
+            "ww-b2-ch03",
+            "ww-b2-ch04"
+          ],
+          "visits": [
+            {
+              "id": "sheen-martian/crater-smelter",
+              "place": "Crater Floor & Smelter Pit",
+              "label": "Smelts aluminium bars",
+              "locator": "Book II, Ch. 2-3",
+              "note": "Five-legged spider unloads rods, assembles a twin machine, and pours pale bars beside green flame.",
+              "refs": [
+                "ww-b2-ch02",
+                "ww-b2-ch03"
+              ]
+            },
+            {
+              "id": "sheen-martian/rim-guard",
+              "place": "Pit Rim Shrubbery",
+              "label": "Tripod stands guard",
+              "locator": "Book II, Ch. 2",
+              "note": "An unmanned fighting-machine towers above broken laurel bushes overlooking the crater rim.",
+              "refs": [
+                "ww-b2-ch02"
+              ]
+            },
+            {
+              "id": "sheen-martian/peep-glass",
+              "place": "Triangular Peep-Hole Slit",
+              "label": "Eyes peer indoors",
+              "locator": "Book II, Ch. 4",
+              "note": "Drawn by shouts, the handling-machine blocks the wedge and glares inward through curved glass.",
+              "refs": [
+                "ww-b2-ch04"
+              ]
+            },
+            {
+              "id": "sheen-martian/kitchen-probe",
+              "place": "Wash-up Kitchen",
+              "label": "Extracts Curate body",
+              "locator": "Book II, Ch. 4",
+              "note": "Metallic tentacle feels over beams, studies the head wound, and pulls the clergyman outside.",
+              "refs": [
+                "ww-b2-ch04"
+              ]
+            },
+            {
+              "id": "sheen-martian/scullery-reach",
+              "place": "Scullery & Pump",
+              "label": "Probes back rooms",
+              "locator": "Book II, Ch. 4",
+              "note": "Sensing another human, the arm stretches past the copper boiler testing every door.",
+              "refs": [
+                "ww-b2-ch04"
+              ]
+            },
+            {
+              "id": "sheen-martian/cellar-latch",
+              "place": "Coal Cellar",
+              "label": "Tests catch & coal",
+              "locator": "Book II, Ch. 4",
+              "note": "Works the latch open, grazes a hidden boot heel, carries out one coal lump, and slams the door.",
+              "refs": [
+                "ww-b2-ch04"
+              ]
+            },
+            {
+              "id": "sheen-martian/pantry-raid",
+              "place": "Rear Pantry",
+              "label": "Clears food store",
+              "locator": "Book II, Ch. 4-5",
+              "note": "Rattles biscuit tins, breaks a bottle, and empties every edible scrap before departing.",
+              "refs": [
+                "ww-b2-ch04",
+                "ww-b2-ch05"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

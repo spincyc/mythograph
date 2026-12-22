@@ -1,163 +1,183 @@
 {
   "chart": "timeline",
-  "archetype": "chronicle",
+  "archetype": "braid",
   "cartouche": [
-    290,
+    700,
     36
   ],
-  "calendar": "May 3 – Nov 6 (1893 by convention) · Note 7 Years Later",
-  "sources": [
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap01",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap02",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap03",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap04",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap05",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap06",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap07",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap08",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap09",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap10",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap11",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap12",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap13",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap14",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap15",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap16",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap17",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap18",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap19",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap20",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap21",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap22",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap23",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap24",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap25",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap26",
-    "https://www.gutenberg.org/files/345/345-h/345-h.htm#chap27"
-  ],
-  "note": "Distinguishes Document/Event Date (primary horizontal axis) from Stoker’s Epistolary Print Order (Reading Order projection) and Witness Receipt / Compilation Dates (tAlt toggle), with a dedicated time break isolating Jonathan Harker’s seven-years-later Final Note.",
-  "chronology": {
-    "basis": "Bram Stoker dates 27 chapters by month and day (3 May through 6 November, conventionally mapped to 1893 though the text omits the year) followed by a closing Note set seven years later. Document/Event Date governs the canonical story axis; Reading Order restores Stoker’s epistolary disclosure sequence; and Variant Dates shift delayed texts to witness receipt or publication.",
-    "uncertainty": "The final Note comes seven years later. Dracula coerces three June postdates on 19 May. The Dailygraph cutting dated 8 August includes a 9 August follow-up with the Demeter’s 18 July retrospective account of the 6 July cargo. Mina seals the shorthand on 24 August, reads it on 23 September, plans to type it on the 24th and hands over a copy on the 25th. Chapter 22 alternates Bermondsey and Walworth for one southern cache.",
-    "travel": "The Demeter sails from Varna on 6 July and wrecks at Whitby on 8 August. The 5 October meeting reports the Czarina Catherine already at sea. The hunters leave Charing Cross on 12 October. News of the Galatz arrival reaches Varna on 28 October.",
-    "refs": [
-      0,
-      3,
-      6,
-      7,
-      8,
-      12,
-      13,
-      16,
-      21,
-      23,
-      24,
-      25,
-      26
-    ]
+  "calendar": "Dracula · Four braided threads, May to November 1893",
+  "keyLabels": {
+    "apocalypse": "Date clash",
+    "convergence": "Split / Merge",
+    "discovery": "Discovery / Record",
+    "death": "Death / Staking"
   },
   "scale": {
-    "unit": "era",
-    "xLeft": 160,
+    "unit": "day",
+    "xLeft": 168,
     "xRight": 1368,
     "breakGap": 18,
     "segments": [
       {
-        "id": "seg-transylvania",
-        "t0": 0,
-        "t1": 63,
-        "weight": 2.35,
+        "id": "castle-early",
+        "t0": 120,
+        "t1": 129,
+        "weight": 0.85,
         "mode": "linear"
       },
       {
-        "id": "seg-whitby",
-        "t0": 63,
-        "t1": 123,
-        "weight": 2.3,
+        "id": "castle-mid",
+        "t0": 129,
+        "t1": 146,
+        "weight": 1.14,
         "mode": "linear"
       },
       {
-        "id": "seg-london",
-        "t0": 123,
-        "t1": 157,
-        "weight": 3.1,
+        "id": "castle-june",
+        "t0": 146,
+        "t1": 182,
+        "weight": 0.72,
         "mode": "linear"
       },
       {
-        "id": "seg-pursuit",
-        "t0": 157,
-        "t1": 194,
-        "weight": 2.35,
+        "id": "whitby-july",
+        "t0": 182,
+        "t1": 221.4,
+        "weight": 0.9,
+        "mode": "linear"
+      },
+      {
+        "id": "whitby-cliff",
+        "t0": 221.4,
+        "t1": 223.6,
+        "weight": 0.62,
+        "mode": "linear"
+      },
+      {
+        "id": "whitby-aug2",
+        "t0": 223.6,
+        "t1": 243.5,
+        "weight": 0.86,
+        "mode": "linear"
+      },
+      {
+        "id": "siege-blood",
+        "t0": 243.5,
+        "t1": 262,
+        "weight": 1.62,
+        "mode": "linear"
+      },
+      {
+        "id": "siege-late",
+        "t0": 262,
+        "t1": 275.5,
+        "weight": 0.74,
+        "mode": "linear"
+      },
+      {
+        "id": "oct-escape",
+        "t0": 275.5,
+        "t1": 277.8,
+        "weight": 0.62,
+        "mode": "linear"
+      },
+      {
+        "id": "oct-varna",
+        "t0": 277.8,
+        "t1": 299.5,
+        "weight": 0.77,
+        "mode": "linear"
+      },
+      {
+        "id": "pincer-chase",
+        "t0": 299.5,
+        "t1": 312,
+        "weight": 2.08,
         "mode": "linear",
         "breakAfter": true
       },
       {
-        "id": "seg-note",
-        "t0": 205,
-        "t1": 230,
-        "weight": 0.9,
+        "id": "epilogue-note",
+        "t0": 320,
+        "t1": 330,
+        "weight": 0.72,
         "mode": "linear"
       }
     ]
   },
   "axis": {
-    "y": 132,
-    "xLeft": 160,
-    "xRight": 1368,
-    "label": "DOCUMENT DATE",
+    "label": "1893 Calendar (1890? · * Date slip)",
     "ticks": [
       {
-        "t": 3,
-        "segment": "seg-transylvania",
-        "label": "May 3",
+        "t": 121,
+        "segment": "castle-early",
+        "label": "1 May",
         "major": true
       },
       {
-        "t": 32,
-        "segment": "seg-transylvania",
-        "label": "June 1",
-        "major": false
-      },
-      {
-        "t": 67,
-        "segment": "seg-whitby",
-        "label": "July 6",
+        "t": 135,
+        "segment": "castle-mid",
+        "label": "15 May",
         "major": true
       },
       {
-        "t": 93,
-        "segment": "seg-whitby",
-        "label": "Aug 1",
-        "major": false
-      },
-      {
-        "t": 124,
-        "segment": "seg-london",
-        "label": "Sept 1",
+        "t": 152,
+        "segment": "castle-june",
+        "label": "1 June",
         "major": true
       },
       {
-        "t": 154,
-        "segment": "seg-london",
-        "label": "Oct 1",
+        "t": 182,
+        "segment": "castle-june",
+        "label": "1 July",
         "major": true
       },
       {
-        "t": 168,
-        "segment": "seg-pursuit",
-        "label": "Oct 15",
+        "t": 213,
+        "segment": "whitby-july",
+        "label": "1 Aug",
         "major": true
       },
       {
-        "t": 185,
-        "segment": "seg-pursuit",
-        "label": "Nov 1",
-        "major": false
+        "t": 227,
+        "segment": "whitby-aug2",
+        "label": "15 Aug",
+        "major": true
       },
       {
-        "t": 217,
-        "segment": "seg-note",
-        "label": "+7 Years",
+        "t": 244,
+        "segment": "siege-blood",
+        "label": "1 Sept",
+        "major": true
+      },
+      {
+        "t": 258,
+        "segment": "siege-blood",
+        "label": "15 Sept",
+        "major": true
+      },
+      {
+        "t": 274,
+        "segment": "siege-late",
+        "label": "1 Oct",
+        "major": true
+      },
+      {
+        "t": 288,
+        "segment": "oct-varna",
+        "label": "15 Oct",
+        "major": true
+      },
+      {
+        "t": 305,
+        "segment": "pincer-chase",
+        "label": "1 Nov",
+        "major": true
+      },
+      {
+        "t": 327,
+        "segment": "epilogue-note",
+        "label": "+7 yrs",
         "major": true
       }
     ]
@@ -165,1558 +185,2160 @@
   "eras": [
     {
       "id": "era-transylvania",
-      "label": "Transylvania & Early Letters",
-      "dates": "May 3 – June 30",
-      "xLeft": 160,
-      "xRight": 414.2,
-      "yTop": 72,
-      "yBottom": 922,
-      "t0": 0,
-      "t1": 63,
-      "segment": "seg-transylvania",
+      "label": "Castle & Suitors",
+      "shortLabel": "Castle & Suitors",
+      "dates": "1 May – 30 June 1893",
+      "t0": 120,
+      "t1": 182,
       "kind": "era"
     },
     {
       "id": "era-whitby",
-      "label": "Demeter, Whitby & Buda-Pesth",
-      "dates": "July 6 – Aug 24",
-      "xLeft": 414.2,
-      "xRight": 663,
-      "yTop": 72,
-      "yBottom": 922,
-      "t0": 63,
-      "t1": 123,
-      "segment": "seg-whitby",
+      "label": "Sea Voyage & Whitby",
+      "shortLabel": "Sea Voyage & Whitby",
+      "dates": "1 July – 31 Aug 1893",
+      "t0": 182,
+      "t1": 243.5,
       "kind": "era"
     },
     {
-      "id": "era-london",
-      "label": "Lucy, Collation & London Lairs",
-      "dates": "Sept 2 – Oct 3",
-      "xLeft": 663,
-      "xRight": 998.4,
-      "yTop": 72,
-      "yBottom": 922,
-      "t0": 123,
-      "t1": 157,
-      "segment": "seg-london",
-      "kind": "apocalypse"
+      "id": "era-siege",
+      "label": "Hillingham & Vault",
+      "shortLabel": "Hillingham & Vault",
+      "dates": "1 – 30 Sept 1893",
+      "t0": 243.5,
+      "t1": 273.5,
+      "kind": "era"
     },
     {
       "id": "era-pursuit",
-      "label": "Varna, Galatz & Borgo Pass",
-      "dates": "Oct 5 – Nov 6",
-      "xLeft": 998.4,
-      "xRight": 1252.6,
-      "yTop": 72,
-      "yBottom": 922,
-      "t0": 157,
-      "t1": 194,
-      "segment": "seg-pursuit",
-      "kind": "epoch"
+      "label": "Boxes & Pincer Chase",
+      "shortLabel": "Boxes & Pincer Chase",
+      "dates": "1 Oct – 6 Nov 1893",
+      "t0": 273.5,
+      "t1": 312,
+      "kind": "era"
     },
     {
       "id": "era-note",
-      "label": "Final Note",
-      "dates": "7 Years Later",
-      "xLeft": 1270.6,
-      "xRight": 1368,
-      "yTop": 72,
-      "yBottom": 922,
-      "t0": 205,
-      "t1": 230,
-      "segment": "seg-note",
-      "kind": "contested"
+      "label": "Seven Years Later",
+      "shortLabel": "Closing Note",
+      "dates": "Closing Note · 1890?",
+      "t0": 320,
+      "t1": 330,
+      "kind": "epoch"
     }
   ],
-  "tracks": [
+  "regions": [
     {
-      "id": "tr-transylvania",
-      "label": "Transylvania & Pursuit",
-      "sublabel": "Harker · Castle · Carpathians",
-      "xLeft": 160,
-      "xRight": 1368,
-      "yTop": 156,
-      "yBottom": 341.2,
-      "kind": "world",
-      "tint": "#9c2f24"
-    },
-    {
-      "id": "tr-maritime",
-      "label": "Ships, cargo & wires",
-      "sublabel": "Demeter · 50 Boxes · Czarina",
-      "xLeft": 160,
-      "xRight": 1368,
-      "yTop": 348.2,
-      "yBottom": 542.4,
-      "kind": "thread",
-      "tint": "#1f5a7a"
-    },
-    {
-      "id": "tr-london",
-      "label": "Whitby & London",
-      "sublabel": "Lucy · Seward · Van Helsing",
-      "xLeft": 160,
-      "xRight": 1368,
-      "yTop": 549.4,
-      "yBottom": 750.2,
+      "id": "harker-east",
+      "label": "Jonathan & Launch",
+      "sublabel": "Castle · Steam launch",
       "kind": "realm",
-      "tint": "#2b6144"
+      "weight": 1.18,
+      "tint": "#4b8cd6"
     },
     {
-      "id": "tr-archive",
-      "label": "Mina’s Archive",
-      "sublabel": "Shorthand · Wax · Typescript",
-      "xLeft": 160,
-      "xRight": 1368,
-      "yTop": 757.2,
-      "yBottom": 922,
-      "kind": "personal",
-      "tint": "#7c4d1a"
+      "id": "whitby-london-women",
+      "label": "Mina, Lucy & Carriage",
+      "sublabel": "Whitby · Veresti dash",
+      "kind": "thread",
+      "weight": 1.18,
+      "tint": "#d46c9b"
+    },
+    {
+      "id": "seward-vanhelsing",
+      "label": "Van Helsing & Crew",
+      "sublabel": "Seward · Arthur · Quincey",
+      "kind": "thread",
+      "weight": 1.15,
+      "tint": "#35a292"
+    },
+    {
+      "id": "dracula-cargo",
+      "label": "Dracula & earth boxes",
+      "sublabel": "50 Transylvanian boxes",
+      "kind": "realm",
+      "weight": 1.18,
+      "tint": "#de5a50"
+    }
+  ],
+  "ribbons": [
+    {
+      "id": "rb-harker",
+      "label": "Jonathan",
+      "color": "#4b8cd6",
+      "region": "harker-east",
+      "tStart": 120.1,
+      "tEnd": 327,
+      "note": "Jonathan learns Dracula’s secrets while confined inside Castle Dracula."
+    },
+    {
+      "id": "rb-women",
+      "label": "Mina & Lucy",
+      "color": "#d46c9b",
+      "region": "whitby-london-women",
+      "tStart": 141,
+      "tEnd": 310,
+      "note": "Mina and Lucy lodge on the Crescent amid graveyard folklore and storm."
+    },
+    {
+      "id": "rb-doctors",
+      "label": "Doctors & peers",
+      "color": "#35a292",
+      "region": "seward-vanhelsing",
+      "tStart": 141,
+      "tEnd": 310,
+      "note": "Thirteen days awaiting Rufus Smith’s Lloyd’s telegrams at Hotel Odessus."
+    },
+    {
+      "id": "rb-dracula",
+      "label": "Dracula",
+      "color": "#de5a50",
+      "region": "dracula-cargo",
+      "tStart": 162,
+      "tEnd": 310,
+      "note": "Thirty-three-day schooner sail from Varna to Whitby with fifty boxes."
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess-ev-munich-depart",
+      "name": "Leaves Munich eastbound",
+      "t0": 120.9,
+      "t1": 121.1,
+      "segment": "castle-early",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-munich-depart",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-borgo-caleche",
+      "name": "Bistritz & Borgo",
+      "t0": 123.9,
+      "t1": 124.1,
+      "segment": "castle-early",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-borgo-caleche",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-shave-mirror",
+      "name": "No reflection in mirror",
+      "t0": 127.9,
+      "t1": 128.1,
+      "segment": "castle-early",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-shave-mirror",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-three-sisters",
+      "name": "Three sisters in south wing",
+      "t0": 134.9,
+      "t1": 135.1,
+      "segment": "castle-mid",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-three-sisters",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-postdated-letters",
+      "name": "Coerced June letters",
+      "t0": 138.9,
+      "t1": 139.1,
+      "segment": "castle-mid",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-postdated-letters",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-three-proposals",
+      "name": "Three proposals to Lucy",
+      "t0": 143.9,
+      "t1": 144.1,
+      "segment": "castle-mid",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-three-proposals",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-seward-renfield",
+      "name": "Seward records Renfield",
+      "t0": 144.9,
+      "t1": 145.1,
+      "segment": "castle-mid",
+      "region": "seward-vanhelsing",
+      "members": [
+        "rb-doctors"
+      ],
+      "eventId": "ev-seward-renfield",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-boxes-arrive-castle",
+      "name": "50 empty boxes for earth",
+      "t0": 167.9,
+      "t1": 168.1,
+      "segment": "castle-june",
+      "region": "dracula-cargo",
+      "members": [
+        "rb-dracula"
+      ],
+      "eventId": "ev-boxes-arrive-castle",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-shovel-escape",
+      "name": "Shovel blow & departure",
+      "t0": 180.9,
+      "t1": 181.1,
+      "segment": "castle-june",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-shovel-escape",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-demeter-sails",
+      "name": "Demeter clears Varna",
+      "t0": 186.9,
+      "t1": 187.1,
+      "segment": "whitby-july",
+      "region": "dracula-cargo",
+      "members": [
+        "rb-dracula"
+      ],
+      "eventId": "ev-demeter-sails",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-mina-whitby",
+      "name": "Mina joins Lucy at Whitby",
+      "t0": 204.9,
+      "t1": 205.1,
+      "segment": "whitby-july",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-mina-whitby",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-demeter-wreck",
+      "name": "Storm wrecks Demeter",
+      "t0": 218.9,
+      "t1": 219.1,
+      "segment": "whitby-july",
+      "region": "dracula-cargo",
+      "members": [
+        "rb-dracula"
+      ],
+      "eventId": "ev-demeter-wreck",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-swales-dead",
+      "name": "Swales found dead",
+      "t0": 221.9,
+      "t1": 222.1,
+      "segment": "whitby-cliff",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-swales-dead",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-lucy-cliff",
+      "name": "East Cliff attack",
+      "t0": 222.9,
+      "t1": 223.1,
+      "segment": "whitby-cliff",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-lucy-cliff",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-boxes-rail-london",
+      "name": "Fifty boxes leave Whitby",
+      "t0": 228.9,
+      "t1": 229.1,
+      "segment": "whitby-aug2",
+      "region": "dracula-cargo",
+      "members": [
+        "rb-dracula"
+      ],
+      "eventId": "ev-boxes-rail-london",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-renfield-carfax",
+      "name": "Renfield cries Master is near",
+      "t0": 229.9,
+      "t1": 230.1,
+      "segment": "whitby-aug2",
+      "region": "seward-vanhelsing",
+      "members": [
+        "rb-doctors"
+      ],
+      "eventId": "ev-renfield-carfax",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-harker-wedding",
+      "name": "Buda-Pesth sickbed marriage",
+      "t0": 235.9,
+      "t1": 236.1,
+      "segment": "whitby-aug2",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-harker-wedding",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-whitby-letter-seam",
+      "name": "Lucy’s Aug 30 Whitby clash",
+      "t0": 241.9,
+      "t1": 242.1,
+      "segment": "whitby-aug2",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-whitby-letter-seam",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-transfusion-1",
+      "name": "Blood #1: Arthur",
+      "t0": 249.9,
+      "t1": 250.1,
+      "segment": "siege-blood",
+      "region": "seward-vanhelsing",
+      "members": [
+        "rb-doctors"
+      ],
+      "eventId": "ev-transfusion-1",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-transfusion-2",
+      "name": "#2: Seward",
+      "t0": 252.9,
+      "t1": 253.1,
+      "segment": "siege-blood",
+      "region": "seward-vanhelsing",
+      "members": [
+        "rb-doctors"
+      ],
+      "eventId": "ev-transfusion-2",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-transfusion-3",
+      "name": "#3: Van Helsing",
+      "t0": 255.9,
+      "t1": 256.1,
+      "segment": "siege-blood",
+      "region": "seward-vanhelsing",
+      "members": [
+        "rb-doctors"
+      ],
+      "eventId": "ev-transfusion-3",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-wolf-mrs-westenra",
+      "name": "Bersicker attack; Mrs. Westenra dies",
+      "t0": 259.9,
+      "t1": 260.1,
+      "segment": "siege-blood",
+      "region": "dracula-cargo",
+      "members": [
+        "rb-dracula"
+      ],
+      "eventId": "ev-wolf-mrs-westenra",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-transfusion-4",
+      "name": "#4: Quincey",
+      "t0": 260.9,
+      "t1": 261.1,
+      "segment": "siege-blood",
+      "region": "seward-vanhelsing",
+      "members": [
+        "rb-doctors"
+      ],
+      "eventId": "ev-transfusion-4",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-lucy-dies",
+      "name": "Lucy dies (Hawkins: 18 Sept)",
+      "t0": 262.9,
+      "t1": 263.1,
+      "segment": "siege-late",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-lucy-dies",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-piccadilly-sighting",
+      "name": "Piccadilly sighting",
+      "t0": 264.9,
+      "t1": 265.1,
+      "segment": "siege-late",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-piccadilly-sighting",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-exeter-verify",
+      "name": "Diary confirmed in Exeter",
+      "t0": 267.9,
+      "t1": 268.1,
+      "segment": "siege-late",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-exeter-verify",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-lucy-staked",
+      "name": "Lucy staked in Kingstead",
+      "t0": 271.9,
+      "t1": 272.1,
+      "segment": "siege-late",
+      "region": "seward-vanhelsing",
+      "members": [
+        "rb-doctors"
+      ],
+      "eventId": "ev-lucy-staked",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-manifold-reunion",
+      "name": "Six unite; manifold copies",
+      "t0": 272.9,
+      "t1": 273.1,
+      "segment": "siege-late",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-manifold-reunion",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-carfax-29",
+      "name": "Carfax holds only 29 boxes",
+      "t0": 273.9,
+      "t1": 274.1,
+      "segment": "siege-late",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-carfax-29",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-fire-and-blood",
+      "name": "Mina blood-bond; Renfield & fire",
+      "t0": 275.9,
+      "t1": 276.1,
+      "segment": "oct-escape",
+      "region": "dracula-cargo",
+      "members": [
+        "rb-dracula"
+      ],
+      "eventId": "ev-fire-and-blood",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-sweep-49",
+      "name": "49 boxes cleansed; ambush fails",
+      "t0": 276.3,
+      "t1": 276.5,
+      "segment": "oct-escape",
+      "region": "seward-vanhelsing",
+      "members": [
+        "rb-doctors"
+      ],
+      "eventId": "ev-sweep-49",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-czarina-escape",
+      "name": "Dawn trance & steamer escape",
+      "t0": 276.9,
+      "t1": 277.1,
+      "segment": "oct-escape",
+      "region": "dracula-cargo",
+      "members": [
+        "rb-dracula"
+      ],
+      "eventId": "ev-czarina-escape",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-gap-oct-6-11",
+      "name": "Unrecorded 5-day gap",
+      "t0": 280.9,
+      "t1": 281.1,
+      "segment": "oct-varna",
+      "region": "seward-vanhelsing",
+      "members": [
+        "rb-doctors"
+      ],
+      "eventId": "ev-gap-oct-6-11",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-orient-varna",
+      "name": "Orient Express to Varna",
+      "t0": 284.9,
+      "t1": 285.1,
+      "segment": "oct-varna",
+      "region": "whitby-london-women",
+      "members": [
+        "rb-women"
+      ],
+      "eventId": "ev-orient-varna",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-galatz-bypass",
+      "name": "Ship bypasses Varna to Galatz",
+      "t0": 300.9,
+      "t1": 301.1,
+      "segment": "pincer-chase",
+      "region": "dracula-cargo",
+      "members": [
+        "rb-dracula"
+      ],
+      "eventId": "ev-galatz-bypass",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-three-prongs",
+      "name": "Galatz 3-prong launch",
+      "t0": 302.9,
+      "t1": 303.1,
+      "segment": "pincer-chase",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-three-prongs",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-borgo-sunset",
+      "name": "Borgo sunset: Dracula & Quincey die",
+      "t0": 309.9,
+      "t1": 310.1,
+      "segment": "pincer-chase",
+      "region": "harker-east",
+      "members": [
+        "rb-harker",
+        "rb-women",
+        "rb-doctors",
+        "rb-dracula"
+      ],
+      "eventId": "ev-borgo-sunset",
+      "books": [
+        "Dracula"
+      ]
+    },
+    {
+      "id": "sess-ev-closing-note",
+      "name": "7 yrs later: safe copies only",
+      "t0": 326.9,
+      "t1": 327.1,
+      "segment": "epilogue-note",
+      "region": "harker-east",
+      "members": [
+        "rb-harker"
+      ],
+      "eventId": "ev-closing-note",
+      "books": [
+        "Dracula"
+      ]
     }
   ],
   "spans": [
     {
-      "id": "sp-captivity",
-      "label": "Harker’s Captivity at Castle Dracula",
-      "track": "tr-transylvania",
-      "t0": 5,
-      "t1": 61,
-      "segment": "seg-transylvania",
-      "kind": "exile",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "note": "Eight weeks inside Castle Dracula from arrival on 5 May to Harker’s desperate descent of the outer wall on 30 June.",
-      "actors": [
-        "jonathan",
-        "dracula"
-      ],
-      "readingRange": [
-        2,
-        5
-      ]
-    },
-    {
-      "id": "sp-demeter",
-      "label": "Voyage of the Demeter (Varna → Whitby)",
-      "track": "tr-maritime",
-      "t0": 67,
-      "t1": 100,
-      "segment": "seg-whitby",
-      "kind": "voyage",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "note": "From cargo loading at Varna (6 July) through Bosphorus, Dardanelles, Cape Matapan, Biscay, and Dover to wreck at Whitby (8 Aug).",
-      "actors": [
-        "dracula"
-      ],
-      "readingRange": [
-        10,
-        11
-      ]
-    },
-    {
-      "id": "sp-sealed",
-      "label": "Shorthand diary sealed & unread",
-      "track": "tr-archive",
-      "t0": 116,
-      "t1": 146,
-      "kind": "hibernation",
-      "books": [
-        "Part II: Whitby, Carfax & London"
-      ],
-      "note": "Mina seals the notebook at Buda-Pesth on 24 August and opens it after the Piccadilly sighting, reading it on 23 September.",
-      "actors": [
-        "mina",
-        "jonathan"
-      ],
-      "readingRange": [
-        15,
-        21
-      ]
-    },
-    {
-      "id": "sp-lucy",
-      "label": "Lucy’s Illness & Transfusions",
-      "track": "tr-london",
-      "t0": 127,
-      "t1": 143,
-      "segment": "seg-london",
-      "kind": "quest",
-      "books": [
-        "Part II: Whitby, Carfax & London"
-      ],
-      "note": "Four blood transfusions at Hillingham between Van Helsing’s arrival (2–7 Sept) and Lucy’s death (20 Sept).",
-      "actors": [
-        "lucy",
-        "van-helsing",
-        "seward",
-        "arthur",
-        "quincey"
-      ],
-      "readingRange": [
-        17,
-        19
-      ]
-    },
-    {
-      "id": "sp-czarina",
-      "label": "Czarina Catherine (London → Galatz)",
-      "track": "tr-maritime",
-      "t0": 158,
+      "id": "span-castle-prison",
+      "label": "Castle captivity",
+      "track": "harker-east",
+      "t0": 125,
       "t1": 181,
-      "segment": "seg-pursuit",
-      "kind": "voyage",
+      "kind": "exile",
+      "tint": "#4b8cd6",
       "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
+        "Dracula"
       ],
-      "note": "The first bound marks the 5 October report of a sailing ship already at sea. Cleared for Varna, the Czarina Catherine reaches Galatz on 28 October.",
-      "actors": [
-        "dracula"
-      ],
-      "readingRange": [
-        29,
-        31
-      ]
+      "note": "Jonathan learns Dracula’s secrets while confined inside Castle Dracula."
     },
     {
-      "id": "sp-pursuit",
-      "label": "Varna wait & Carpathian convergence",
-      "track": "tr-transylvania",
-      "t0": 168.5,
-      "t1": 190.5,
-      "segment": "seg-pursuit",
-      "kind": "quest",
+      "id": "span-demeter-sail",
+      "label": "Demeter voyage",
+      "track": "dracula-cargo",
+      "t0": 187,
+      "t1": 219,
+      "segment": "whitby-july",
+      "kind": "voyage",
+      "tint": "#de5a50",
       "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
+        "Dracula"
       ],
-      "note": "The hunters receive the Galatz wire on 28 October at Varna. Seward writes on the train on 29 October and records the Galatz inquiry on 30 October. Three parties converge below Castle Dracula by 6 November.",
-      "actors": [
-        "mina",
-        "jonathan",
-        "van-helsing",
-        "seward",
-        "arthur",
-        "quincey"
+      "note": "Thirty-three-day schooner sail from Varna to Whitby with fifty boxes."
+    },
+    {
+      "id": "span-whitby-holiday",
+      "label": "Whitby summer",
+      "track": "whitby-london-women",
+      "t0": 205,
+      "t1": 232,
+      "kind": "location",
+      "tint": "#d46c9b",
+      "books": [
+        "Dracula"
       ],
-      "readingRange": [
-        30,
-        34
-      ]
+      "note": "Mina and Lucy lodge on the Crescent amid graveyard folklore and storm."
+    },
+    {
+      "id": "span-czarina-sail",
+      "label": "Czarina Catherine",
+      "track": "dracula-cargo",
+      "t0": 277,
+      "t1": 301,
+      "kind": "voyage",
+      "tint": "#de5a50",
+      "books": [
+        "Dracula"
+      ],
+      "note": "Fast fog-cloaked sea flight from Doolittle’s Wharf past Varna to Galatz."
+    },
+    {
+      "id": "span-varna-wait",
+      "label": "Waiting at Varna",
+      "track": "seward-vanhelsing",
+      "t0": 288,
+      "t1": 301,
+      "kind": "era",
+      "tint": "#35a292",
+      "books": [
+        "Dracula"
+      ],
+      "note": "Thirteen days awaiting Rufus Smith’s Lloyd’s telegrams at Hotel Odessus."
+    },
+    {
+      "id": "span-launch-river",
+      "label": "Steam launch ascent",
+      "track": "harker-east",
+      "t0": 303,
+      "t1": 308,
+      "segment": "pincer-chase",
+      "kind": "war",
+      "tint": "#4b8cd6",
+      "books": [
+        "Dracula"
+      ],
+      "note": "Jonathan and Godalming steam upriver past Fundu until rapids break the launch."
+    },
+    {
+      "id": "span-carriage-dash",
+      "label": "Veresti carriage dash",
+      "track": "whitby-london-women",
+      "t0": 304,
+      "t1": 309,
+      "segment": "pincer-chase",
+      "kind": "war",
+      "tint": "#d46c9b",
+      "books": [
+        "Dracula"
+      ],
+      "note": "Mina and Van Helsing race seventy-plus miles to the Borgo Pass and castle ridge."
     }
   ],
   "events": [
     {
-      "id": "dr-rail",
-      "name": "Harker’s Rail Journey",
-      "t": 3,
-      "tAlt": 116,
-      "altDate": "Sealed 24 Aug · Buda-Pesth",
-      "segment": "seg-transylvania",
-      "date": "1–3 May",
+      "id": "ev-munich-depart",
+      "name": "Leaves Munich eastbound",
+      "t": 121,
+      "readingOrder": 1,
+      "segment": "castle-early",
       "era": "era-transylvania",
-      "track": "tr-transylvania",
+      "track": "harker-east",
+      "date": "1 May",
       "kind": "milestone",
       "books": [
-        "Part I: Transylvania & the Demeter"
+        "Dracula"
+      ],
+      "actors": [
+        "rb-harker"
       ],
       "major": true,
-      "note": "Jonathan Harker keeps a shorthand diary as he travels from Munich through Vienna, Buda-Pesth and Klausenburgh to Bistritz. Mina seals the notebook on 24 August and reads it on 23 September.",
-      "locator": "Chapter 1 · 3 May, Bistritz (Jonathan Harker’s Journal)",
+      "offset": [
+        26,
+        -24
+      ],
+      "locator": "Ch. 1",
+      "note": "Jonathan opens his shorthand journal departing Munich for Vienna and Buda-Pesth.",
       "refs": [
-        0,
-        8,
-        13
-      ],
-      "readingOrder": 1,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "3 May",
-      "actors": [
-        "jonathan"
-      ],
-      "narrativeRole": "main"
+        0
+      ]
     },
     {
-      "id": "dr-borgo",
-      "name": "Borgo Pass & Castle",
-      "t": 5,
-      "segment": "seg-transylvania",
-      "date": "4–5 May",
+      "id": "ev-borgo-caleche",
+      "name": "Bistritz & Borgo",
+      "t": 124,
+      "readingOrder": 3,
+      "segment": "castle-early",
       "era": "era-transylvania",
-      "track": "tr-transylvania",
-      "kind": "milestone",
+      "track": "harker-east",
+      "date": "3–5 May",
+      "kind": "convergence",
       "books": [
-        "Part I: Transylvania & the Demeter"
+        "Dracula"
       ],
-      "note": "A midnight calèche takes Harker from the coach at Borgo Pass to Castle Dracula, where the Count reviews the Carfax purchase and locks the castle exits.",
-      "locator": "Chapters 1–2 · 4–8 May, Borgo Pass & Castle Dracula",
-      "refs": [
+      "actors": [
+        "rb-harker"
+      ],
+      "major": true,
+      "offset": [
         0,
-        1
+        24
       ],
-      "readingOrder": 2,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "4–5 May",
-      "actors": [
-        "jonathan",
-        "dracula"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-mina-practice",
-      "name": "Mina’s Shorthand",
-      "t": 9,
-      "segment": "seg-transylvania",
-      "date": "9 May",
-      "era": "era-transylvania",
-      "track": "tr-archive",
-      "kind": "milestone",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "note": "Mina Murray writes to Lucy describing her shorthand and typewriting practice; Stoker prints this 9 May letter only in Chapter 5, after Harker’s entire Transylvania sequence.",
-      "locator": "Chapter 5 · 9 May, Letter from Mina Murray to Lucy Westenra",
+      "locator": "Ch. 1",
+      "note": "After St. George’s Eve warnings, a black calèche carries Jonathan through blue flames to Castle Dracula.",
       "refs": [
-        4
-      ],
-      "readingOrder": 6,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "9 May",
-      "actors": [
-        "mina",
-        "lucy"
-      ],
-      "narrativeRole": "main"
+        0
+      ]
     },
     {
-      "id": "dr-sisters",
-      "name": "Three Sisters Intervened",
-      "t": 16,
-      "tAlt": 148,
-      "altDate": "Read by Van Helsing · 25 Sept",
-      "segment": "seg-transylvania",
-      "date": "15–16 May",
+      "id": "ev-shave-mirror",
+      "name": "No reflection in mirror",
+      "t": 128,
+      "readingOrder": 4,
+      "segment": "castle-early",
       "era": "era-transylvania",
-      "track": "tr-transylvania",
+      "track": "harker-east",
+      "date": "8 May",
       "kind": "revelation",
       "books": [
-        "Part I: Transylvania & the Demeter"
+        "Dracula"
       ],
-      "note": "Three women approach Harker in a forbidden chamber of Castle Dracula before the Count intervenes and claims Harker as his own; Van Helsing learns of this episode only on 25 September.",
-      "locator": "Chapter 3 · 15–16 May, Castle Dracula",
-      "refs": [
-        2,
-        13
-      ],
-      "readingOrder": 3,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "16 May",
       "actors": [
-        "jonathan",
-        "dracula"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-postdated",
-      "name": "Coerced Post-Dated Letters",
-      "t": 19,
-      "tAlt": 50,
-      "altDate": "19 June representative · also 12 & 29 June",
-      "segment": "seg-transylvania",
-      "date": "19 May",
-      "era": "era-transylvania",
-      "track": "tr-archive",
-      "kind": "paradox",
-      "certainty": "disputed",
-      "books": [
-        "Part I: Transylvania & the Demeter"
+        "rb-harker"
       ],
       "major": true,
-      "note": "Under duress on 19 May, Dracula forces Harker to write three future-dated letters (12, 19, and 29 June) reporting an orderly departure from Transylvania so England will suspect nothing.",
-      "locator": "Chapter 4 · 19 May entry, Castle Dracula",
+      "offset": [
+        4,
+        -24
+      ],
+      "locator": "Ch. 2",
+      "note": "Jonathan watches the Count behind him cast no glass image; his crucifix halts Dracula’s lunge at the cut chin.",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "ev-three-sisters",
+      "name": "Three sisters in south wing",
+      "t": 135,
+      "readingOrder": 5,
+      "segment": "castle-mid",
+      "era": "era-transylvania",
+      "track": "harker-east",
+      "date": "15-16 May",
+      "kind": "battle",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-harker"
+      ],
+      "locator": "Ch. 3",
+      "note": "Three shadowless women close upon Jonathan before Dracula intervenes with a wailing bag.",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "ev-postdated-letters",
+      "name": "Coerced June letters",
+      "t": 139,
+      "readingOrder": 6,
+      "segment": "castle-mid",
+      "era": "era-transylvania",
+      "track": "harker-east",
+      "date": "19 May",
+      "kind": "divergence",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-harker"
+      ],
+      "locator": "Ch. 4",
+      "note": "Dracula compels Jonathan to draft three post-dated letters for 12, 19, and 29 June; shorthand appeals burn on 28 May.",
       "refs": [
         3
-      ],
-      "readingOrder": 4,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "19 May",
-      "actors": [
-        "jonathan",
-        "dracula"
-      ],
-      "narrativeRole": "main"
+      ]
     },
     {
-      "id": "dr-proposals",
-      "name": "Lucy’s Three Proposals",
-      "t": 24,
-      "segment": "seg-transylvania",
-      "date": "24 May",
+      "id": "ev-three-proposals",
+      "name": "Three proposals to Lucy",
+      "t": 144,
+      "readingOrder": 7,
+      "segment": "castle-mid",
       "era": "era-transylvania",
-      "track": "tr-london",
-      "kind": "milestone",
+      "track": "whitby-london-women",
+      "date": "24 May",
+      "kind": "convergence",
       "books": [
-        "Part I: Transylvania & the Demeter"
+        "Dracula"
       ],
-      "note": "Lucy Westenra writes to Mina reporting proposals from Dr. Seward, Quincey Morris, and Arthur Holmwood, accepting Arthur; printed in Chapter 5 out of strict calendar order.",
-      "locator": "Chapter 5 · 24 May, Letter from Lucy Westenra to Mina Murray",
+      "actors": [
+        "rb-women"
+      ],
+      "major": true,
+      "offset": [
+        0,
+        -24
+      ],
+      "locator": "Ch. 5",
+      "note": "Seward, Quincey Morris, and Arthur Holmwood all propose on one day; Lucy accepts Arthur.",
       "refs": [
         4
-      ],
-      "readingOrder": 7,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "24 May",
-      "actors": [
-        "lucy",
-        "arthur",
-        "seward",
-        "quincey"
-      ],
-      "narrativeRole": "main"
+      ]
     },
     {
-      "id": "dr-renfield-june",
-      "name": "Renfield’s June Notes",
-      "t": 36,
-      "segment": "seg-transylvania",
-      "date": "5 June",
-      "era": "era-transylvania",
-      "track": "tr-london",
-      "kind": "discovery",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "note": "In Chapter 6, Dr. Seward traces R. M. Renfield’s escalating zoophagous chain (flies to spiders to sparrows) back to 5 June, overlapping Harker’s final weeks at the castle.",
-      "locator": "Chapter 6 · 5 June retrospective note, Seward’s Asylum",
-      "refs": [
-        5
-      ],
-      "readingOrder": 9,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "5 June",
-      "actors": [
-        "seward",
-        "renfield"
-      ],
-      "narrativeRole": "flashback"
-    },
-    {
-      "id": "dr-fifty-boxes",
-      "name": "50 Boxes in Chapel",
-      "t": 56,
-      "tAlt": 148,
-      "altDate": "Typescript delivered · 25 Sept",
-      "segment": "seg-transylvania",
-      "date": "25–30 June",
-      "era": "era-transylvania",
-      "track": "tr-maritime",
-      "kind": "discovery",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "major": true,
-      "note": "Descending to the castle chapel, Harker finds Dracula lying gorged inside one of fifty earth-filled wooden boxes packed by Szgany workmen for shipment to England before Harker flees on 30 June.",
-      "locator": "Chapter 4 · 25–30 June, Castle Dracula chapel",
-      "refs": [
-        3,
-        13
-      ],
-      "readingOrder": 5,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "25–30 June",
-      "actors": [
-        "jonathan",
-        "dracula"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-demeter-load",
-      "name": "Demeter Loads",
-      "t": 67,
-      "tAlt": 101,
-      "altDate": "9 Aug · Whitby follow-up",
-      "segment": "seg-whitby",
-      "date": "6 July",
-      "era": "era-whitby",
-      "track": "tr-maritime",
-      "kind": "milestone",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "major": true,
-      "note": "The Demeter loads and sails from Varna on 6 July. The captain’s 18 July account puts the Bosphorus on 11 July and the Dardanelles on 12 July. The correspondence in Chapter 8 counts fifty boxes.",
-      "locator": "Chapters 7–8 · 18 July log in the 9 August follow-up to the 8 August cutting, then cargo letters",
-      "refs": [
-        6,
-        7
-      ],
-      "readingOrder": 11,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "6 July",
-      "actors": [
-        "dracula"
-      ],
-      "narrativeRole": "flashback"
-    },
-    {
-      "id": "dr-whitby-arrive",
-      "name": "Mina at Whitby",
-      "t": 85,
-      "segment": "seg-whitby",
-      "date": "24 July",
-      "era": "era-whitby",
-      "track": "tr-london",
-      "kind": "milestone",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "note": "Mina arrives in Whitby to stay with Lucy and Mrs. Westenra, conversing with old Mr. Swales in the East Cliff churchyard while anxiously awaiting word from Jonathan.",
-      "locator": "Chapter 6 · 24 July, Mina Murray’s Journal, Whitby",
-      "refs": [
-        5
-      ],
+      "id": "ev-seward-renfield",
+      "name": "Seward records Renfield",
+      "t": 145,
       "readingOrder": 8,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "24 July",
-      "actors": [
-        "mina",
-        "lucy"
+      "segment": "castle-mid",
+      "era": "era-transylvania",
+      "track": "seward-vanhelsing",
+      "date": "25 May",
+      "kind": "discovery",
+      "books": [
+        "Dracula"
       ],
-      "narrativeRole": "main"
+      "actors": [
+        "rb-doctors"
+      ],
+      "locator": "Ch. 5",
+      "note": "Seward turns from heartbreak to record patient Renfield’s fly-and-spider obsession on wax cylinders.",
+      "refs": [
+        4
+      ]
     },
     {
-      "id": "dr-demeter-wreck",
-      "name": "Demeter Wrecks (Whitby)",
-      "t": 100,
-      "segment": "seg-whitby",
-      "date": "8 August",
-      "era": "era-whitby",
-      "track": "tr-maritime",
-      "kind": "apocalypse",
+      "id": "ev-boxes-arrive-castle",
+      "name": "50 empty boxes for earth",
+      "t": 168,
+      "readingOrder": 9,
+      "segment": "castle-june",
+      "era": "era-transylvania",
+      "track": "dracula-cargo",
+      "date": "17 June",
+      "kind": "milestone",
       "books": [
-        "Part I: Transylvania & the Demeter"
+        "Dracula"
+      ],
+      "actors": [
+        "rb-dracula"
       ],
       "major": true,
-      "note": "Steered through a sudden tempest by a dead captain lashed to the wheel, the Demeter strands at Tate Hill Pier as an immense black dog leaps ashore and climbs the East Cliff steps.",
-      "locator": "Chapter 7 · 8 August, Cutting from The Dailygraph, Whitby",
+      "offset": [
+        -10,
+        -24
+      ],
+      "locator": "Ch. 4",
+      "note": "Two eight-horse Slovak wagons deliver fifty great wooden boxes to the castle courtyard.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "id": "ev-shovel-escape",
+      "name": "Shovel blow & departure",
+      "t": 181,
+      "readingOrder": 10,
+      "segment": "castle-june",
+      "era": "era-transylvania",
+      "track": "harker-east",
+      "date": "30 June",
+      "kind": "battle",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-harker"
+      ],
+      "major": true,
+      "offset": [
+        0,
+        -24
+      ],
+      "locator": "Ch. 4",
+      "note": "Jonathan gashes Dracula’s brow in the vault before Slovaks haul away the fifty earth-filled boxes.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "id": "ev-demeter-sails",
+      "name": "Demeter clears Varna",
+      "t": 187,
+      "readingOrder": 11,
+      "segment": "whitby-july",
+      "era": "era-whitby",
+      "track": "dracula-cargo",
+      "date": "6 July",
+      "kind": "milestone",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-dracula"
+      ],
+      "major": true,
+      "offset": [
+        26,
+        24
+      ],
+      "locator": "Ch. 7",
+      "note": "Russian schooner sails west with silver sand and fifty invoiced earth boxes.",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "ev-mina-whitby",
+      "name": "Mina joins Lucy at Whitby",
+      "t": 205,
+      "readingOrder": 12,
+      "segment": "whitby-july",
+      "era": "era-whitby",
+      "track": "whitby-london-women",
+      "date": "24 July",
+      "kind": "milestone",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-women"
+      ],
+      "locator": "Ch. 6",
+      "note": "Mina finds Lucy rosy yet restless on the Crescent, meeting nearly centenarian Mr. Swales.",
       "refs": [
         6
-      ],
-      "readingOrder": 10,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "8 Aug",
-      "actors": [
-        "dracula"
-      ],
-      "narrativeRole": "main"
+      ]
     },
     {
-      "id": "dr-east-cliff",
-      "name": "East Cliff Bench",
-      "t": 103,
-      "segment": "seg-whitby",
-      "date": "11 August",
-      "era": "era-whitby",
-      "track": "tr-london",
-      "kind": "revelation",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "note": "Searching for sleepwalking Lucy after midnight, Mina sees a tall dark figure bending over her on the East Cliff bench and finds two small red puncture marks on Lucy’s throat.",
-      "locator": "Chapter 8 · 11 August entry, East Cliff churchyard, Whitby",
-      "refs": [
-        7
-      ],
-      "readingOrder": 12,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "11 Aug",
-      "actors": [
-        "mina",
-        "lucy",
-        "dracula"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-carfax-order",
-      "name": "50 Boxes → Carfax",
-      "t": 109,
-      "segment": "seg-whitby",
-      "date": "17 August",
-      "era": "era-whitby",
-      "track": "tr-maritime",
-      "kind": "milestone",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "note": "Billington & Son instruct Carter, Paterson & Co. to forward fifty boxes to Carfax. The carrier confirms delivery on 21 August without fixing its hour.",
-      "locator": "Chapter 8 · 17 and 21 August, Whitby and Carfax correspondence",
-      "refs": [
-        7
-      ],
+      "id": "ev-demeter-wreck",
+      "name": "Storm wrecks Demeter",
+      "t": 219,
       "readingOrder": 13,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "17 Aug",
-      "actors": [
-        "dracula"
-      ],
-      "narrativeRole": "main",
-      "tAlt": 113,
-      "altDate": "21 Aug · Carrier confirms delivery"
-    },
-    {
-      "id": "dr-sister-agatha",
-      "name": "Sister Agatha’s Letter",
-      "t": 104,
-      "segment": "seg-whitby",
-      "date": "12 August",
+      "segment": "whitby-july",
       "era": "era-whitby",
-      "track": "tr-archive",
-      "kind": "milestone",
+      "track": "dracula-cargo",
+      "date": "7-8 Aug",
+      "kind": "battle",
       "books": [
-        "Part I: Transylvania & the Demeter"
+        "Dracula"
       ],
-      "note": "Sister Agatha writes from Buda-Pesth that Jonathan is recovering from brain fever. Mina learns on 19 August and plans to leave the following morning.",
-      "locator": "Chapters 8–9 · 12 August hospital letter and Mina’s news on 19 August",
-      "refs": [
-        7,
-        8
-      ],
-      "readingOrder": 14,
-      "readingSegment": "Part I · Ch. 1–8",
-      "axisLabel": "12 Aug",
       "actors": [
-        "mina",
-        "jonathan"
-      ],
-      "narrativeRole": "main",
-      "tAlt": 111,
-      "altDate": "19 Aug · Mina learns"
-    },
-    {
-      "id": "dr-renfield-chapel",
-      "name": "Renfield at Carfax",
-      "t": 115,
-      "segment": "seg-whitby",
-      "date": "23 August",
-      "era": "era-whitby",
-      "track": "tr-london",
-      "kind": "milestone",
-      "books": [
-        "Part II: Whitby, Carfax & London"
-      ],
-      "note": "Seward follows Renfield to the Carfax chapel door on his second escape. The address to his Master belongs to the earlier account in Chapter 8.",
-      "locator": "Chapters 8–9 · Seward’s earlier account and 23 August diary",
-      "refs": [
-        7,
-        8
-      ],
-      "readingOrder": 16,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "23 Aug",
-      "actors": [
-        "seward",
-        "renfield"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-buda-wedding",
-      "name": "Buda-Pesth Wedding",
-      "t": 116,
-      "segment": "seg-whitby",
-      "date": "24 August",
-      "era": "era-whitby",
-      "track": "tr-archive",
-      "kind": "milestone",
-      "books": [
-        "Part II: Whitby, Carfax & London"
+        "rb-dracula"
       ],
       "major": true,
-      "note": "Mina marries Jonathan at Buda-Pesth; Jonathan hands her his Transylvania shorthand diary, and Mina binds it in white paper sealed with wax as a pledge of trust, keeping its warning unread for another month.",
-      "locator": "Chapter 9 · 24 August letter, Mina Harker to Lucy Westenra, Buda-Pesth",
+      "offset": [
+        -4,
+        -24
+      ],
+      "locator": "Ch. 7",
+      "note": "A dead captain lashed to the wheel brings the schooner onto Tate Hill Pier as a black hound leaps ashore.",
       "refs": [
-        8
-      ],
-      "readingOrder": 15,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "24 Aug",
-      "actors": [
-        "mina",
-        "jonathan"
-      ],
-      "narrativeRole": "main"
+        5
+      ]
     },
     {
-      "id": "dr-van-helsing",
-      "name": "Van Helsing Called",
-      "t": 127,
-      "segment": "seg-london",
-      "date": "2–7 Sept",
-      "era": "era-london",
-      "track": "tr-london",
+      "id": "ev-swales-dead",
+      "name": "Swales found dead",
+      "t": 222,
+      "readingOrder": 14,
+      "segment": "whitby-cliff",
+      "era": "era-whitby",
+      "track": "whitby-london-women",
+      "date": "10 Aug",
+      "kind": "death",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-women"
+      ],
+      "offset": [
+        6,
+        24
+      ],
+      "locator": "Ch. 8",
+      "note": "While townsfolk bury the captain, Mr. Swales lies neck-broken on his churchyard bench.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "ev-lucy-cliff",
+      "name": "East Cliff attack",
+      "t": 223,
+      "readingOrder": 15,
+      "segment": "whitby-cliff",
+      "era": "era-whitby",
+      "track": "whitby-london-women",
+      "date": "11 Aug",
+      "kind": "battle",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-women"
+      ],
+      "major": true,
+      "offset": [
+        8,
+        -24
+      ],
+      "locator": "Ch. 8",
+      "note": "Mina spots gleaming red eyes bending over sleepwalking Lucy and blames two throat dots on her shawl pin.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "ev-boxes-rail-london",
+      "name": "Fifty boxes leave Whitby",
+      "t": 229,
+      "readingOrder": 16,
+      "segment": "whitby-aug2",
+      "era": "era-whitby",
+      "track": "dracula-cargo",
+      "date": "17-21 Aug",
       "kind": "milestone",
       "books": [
-        "Part II: Whitby, Carfax & London"
+        "Dracula"
       ],
-      "note": "Alarmed by Lucy’s inexplicable blood loss at Hillingham, Seward wires his old master Professor Abraham Van Helsing in Amsterdam, who oversees Arthur Holmwood’s first transfusion on 7 September.",
-      "locator": "Chapters 9–10 · 2–7 September, Amsterdam & Hillingham",
+      "actors": [
+        "rb-dracula"
+      ],
+      "major": true,
+      "offset": [
+        -14,
+        -24
+      ],
+      "locator": "Ch. 8",
+      "note": "Billington ships all fifty cases by Great Northern goods train and Carter Paterson carts to Carfax chapel.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "ev-renfield-carfax",
+      "name": "Renfield cries Master is near",
+      "t": 230,
+      "readingOrder": 17,
+      "segment": "whitby-aug2",
+      "era": "era-whitby",
+      "track": "seward-vanhelsing",
+      "date": "18 Aug",
+      "kind": "discovery",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-doctors"
+      ],
+      "locator": "Ch. 8",
+      "note": "Matching the boxes’ London arrival, Renfield breaks out and presses against Carfax chapel door.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "ev-harker-wedding",
+      "name": "Buda-Pesth sickbed marriage",
+      "t": 236,
+      "readingOrder": 18,
+      "segment": "whitby-aug2",
+      "era": "era-whitby",
+      "track": "whitby-london-women",
+      "date": "24 Aug",
+      "kind": "convergence",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-women"
+      ],
+      "major": true,
+      "offset": [
+        0,
+        24
+      ],
+      "locator": "Ch. 9",
+      "note": "Mina marries recovering Jonathan and seals his unread shorthand notebook with wax and blue ribbon.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "ev-whitby-letter-seam",
+      "name": "Lucy’s Aug 30 Whitby clash",
+      "t": 242,
+      "readingOrder": 19,
+      "segment": "whitby-aug2",
+      "era": "era-whitby",
+      "track": "whitby-london-women",
+      "date": "30 Aug*",
+      "kind": "apocalypse",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-women"
+      ],
+      "certainty": "disputed",
+      "locator": "Ch. 9",
+      "note": "Letter headed Whitby 30 August clashes with Lucy’s Hillingham diary reporting attacks on 24-25 August.",
       "refs": [
         8,
         9
-      ],
-      "readingOrder": 17,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "2–7 Sept",
-      "actors": [
-        "seward",
-        "van-helsing",
-        "lucy",
-        "arthur"
-      ],
-      "narrativeRole": "main"
+      ]
     },
     {
-      "id": "dr-wolf-window",
-      "name": "Wolf & Mrs Westenra",
-      "t": 140,
-      "segment": "seg-london",
-      "date": "17–18 Sept",
-      "era": "era-london",
-      "track": "tr-london",
-      "kind": "death",
+      "id": "ev-transfusion-1",
+      "name": "Blood #1: Arthur",
+      "t": 250,
+      "readingOrder": 20,
+      "segment": "siege-blood",
+      "era": "era-siege",
+      "track": "seward-vanhelsing",
+      "date": "7 Sept",
+      "kind": "milestone",
       "books": [
-        "Part II: Whitby, Carfax & London"
+        "Dracula"
       ],
-      "note": "On 13 September Mrs Westenra reports clearing the flowers from Lucy’s room overnight. In Lucy’s later memorandum, Bersicker breaks the window before her mother clutches the fresh wreath and tears it from Lucy’s neck. Mrs Westenra dies that night. Lucy survives until 20 September.",
-      "locator": "Chapters 11–12 · 13 and 17–20 September, Hillingham",
+      "actors": [
+        "rb-doctors"
+      ],
+      "offset": [
+        -4,
+        -24
+      ],
+      "locator": "Ch. 10",
+      "note": "Van Helsing leads the first direct blood transfusion at Hillingham.",
       "refs": [
-        10,
-        11
-      ],
-      "readingOrder": 18,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "17–18 Sept",
-      "actors": [
-        "lucy",
-        "dracula"
-      ],
-      "narrativeRole": "main"
+        10
+      ]
     },
     {
-      "id": "dr-lucy-death",
-      "name": "Lucy’s Death",
-      "t": 143,
-      "segment": "seg-london",
-      "date": "20 Sept",
-      "era": "era-london",
-      "track": "tr-london",
+      "id": "ev-transfusion-2",
+      "name": "#2: Seward",
+      "t": 253,
+      "readingOrder": 21,
+      "segment": "siege-blood",
+      "era": "era-siege",
+      "track": "seward-vanhelsing",
+      "date": "10 Sept",
+      "kind": "milestone",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-doctors"
+      ],
+      "locator": "Ch. 10",
+      "note": "Seward donates silently; Van Helsing orders him never to tell Arthur and wires Haarlem for garlic.",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "ev-transfusion-3",
+      "name": "#3: Van Helsing",
+      "t": 256,
+      "readingOrder": 22,
+      "segment": "siege-blood",
+      "era": "era-siege",
+      "track": "seward-vanhelsing",
+      "date": "13 Sept",
+      "kind": "milestone",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-doctors"
+      ],
+      "locator": "Ch. 11",
+      "note": "After Mrs. Westenra clears out the garlic flowers, the Professor donates his own blood.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "ev-wolf-mrs-westenra",
+      "name": "Bersicker attack; Mrs. Westenra dies",
+      "t": 260,
+      "readingOrder": 23,
+      "segment": "siege-blood",
+      "era": "era-siege",
+      "track": "dracula-cargo",
+      "date": "17 Sept",
       "kind": "death",
       "books": [
-        "Part II: Whitby, Carfax & London"
+        "Dracula"
+      ],
+      "actors": [
+        "rb-dracula"
       ],
       "major": true,
-      "note": "Despite four blood transfusions from Arthur, Seward, Van Helsing, and Quincey Morris, Lucy dies at Hillingham on 20 September and is interred in the Westenra vault near Hampstead.",
-      "locator": "Chapter 12 · 20 September, Dr. Seward’s Diary, Hillingham",
+      "offset": [
+        -4,
+        24
+      ],
+      "locator": "Ch. 11",
+      "note": "A misrouted Sussex telegram keeps Seward away while the Zoo wolf shatters Lucy’s window and shocks Mrs. Westenra dead.",
       "refs": [
         11
-      ],
-      "readingOrder": 19,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "20 Sept",
-      "actors": [
-        "lucy",
-        "arthur",
-        "seward",
-        "van-helsing"
-      ],
-      "narrativeRole": "main"
+      ]
     },
     {
-      "id": "dr-piccadilly-sight",
-      "name": "Piccadilly Sighting",
-      "t": 145,
-      "segment": "seg-london",
-      "date": "22 Sept",
-      "era": "era-london",
-      "track": "tr-transylvania",
-      "kind": "revelation",
+      "id": "ev-transfusion-4",
+      "name": "#4: Quincey",
+      "t": 261,
+      "readingOrder": 24,
+      "segment": "siege-blood",
+      "era": "era-siege",
+      "track": "seward-vanhelsing",
+      "date": "18 Sept",
+      "kind": "milestone",
       "books": [
-        "Part II: Whitby, Carfax & London"
+        "Dracula"
       ],
-      "note": "Returning from Peter Hawkins’s funeral in London, Jonathan freezes near Hyde Park Corner and Piccadilly believing he recognizes a visibly younger Count Dracula, triggering Mina’s decision to open his sealed diary.",
-      "locator": "Chapter 13 · 22 September, Mina Harker’s Journal, Piccadilly",
+      "actors": [
+        "rb-doctors"
+      ],
+      "locator": "Ch. 12",
+      "note": "Quincey gives the fourth transfusion and points to a Pampas vampire-bat parallel.",
       "refs": [
         12
-      ],
-      "readingOrder": 20,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "22 Sept",
-      "actors": [
-        "jonathan",
-        "mina",
-        "dracula"
-      ],
-      "narrativeRole": "main"
+      ]
     },
     {
-      "id": "dr-mina-reads",
-      "name": "Mina Reads the Journal",
-      "t": 146,
-      "segment": "seg-london",
-      "date": "23 Sept",
-      "era": "era-london",
-      "track": "tr-archive",
+      "id": "ev-lucy-dies",
+      "name": "Lucy dies (Hawkins: 18 Sept)",
+      "t": 263,
+      "readingOrder": 25,
+      "segment": "siege-late",
+      "era": "era-siege",
+      "track": "whitby-london-women",
+      "date": "20 Sept",
+      "kind": "death",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-women"
+      ],
+      "major": true,
+      "offset": [
+        -6,
+        -24
+      ],
+      "locator": "Ch. 12",
+      "note": "Van Helsing blocks Arthur’s fatal kiss as Lucy dies; Peter Hawkins has already died two days earlier.",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "id": "ev-piccadilly-sighting",
+      "name": "Piccadilly sighting",
+      "t": 265,
+      "readingOrder": 26,
+      "segment": "siege-late",
+      "era": "era-siege",
+      "track": "harker-east",
+      "date": "22 Sept",
       "kind": "revelation",
       "books": [
-        "Part II: Whitby, Carfax & London"
+        "Dracula"
       ],
-      "note": "Mina opens and reads Jonathan’s shorthand account of his captivity.",
-      "locator": "Chapter 14 · 23 September, Mina Harker’s journal",
+      "actors": [
+        "rb-harker"
+      ],
+      "major": true,
+      "locator": "Ch. 13",
+      "note": "As Lucy is buried at Hampstead, Jonathan spots a younger Dracula in Piccadilly and collapses in shock.",
       "refs": [
         13
-      ],
-      "readingOrder": 21,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "23 Sept",
-      "actors": [
-        "mina"
-      ],
-      "narrativeRole": "main"
+      ]
     },
     {
-      "id": "dr-mina-types",
-      "name": "Mina Plans to Type",
-      "t": 147,
-      "segment": "seg-london",
-      "date": "24 Sept",
-      "era": "era-london",
-      "track": "tr-archive",
-      "kind": "revelation",
-      "books": [
-        "Part II: Whitby, Carfax & London"
-      ],
-      "note": "Mina declares her intention to transcribe Jonathan’s journal. The typescript is ready by the next day.",
-      "locator": "Chapter 14 · 24 September, Mina Harker’s journal",
-      "refs": [
-        13
-      ],
-      "readingOrder": 22,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "24 Sept",
-      "actors": [
-        "mina"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-shorthand-read",
-      "name": "Typescript to Van Helsing",
-      "t": 148,
-      "segment": "seg-london",
+      "id": "ev-exeter-verify",
+      "name": "Diary confirmed in Exeter",
+      "t": 268,
+      "readingOrder": 27,
+      "segment": "siege-late",
+      "era": "era-siege",
+      "track": "whitby-london-women",
       "date": "25 Sept",
-      "era": "era-london",
-      "track": "tr-archive",
-      "kind": "revelation",
+      "kind": "discovery",
       "books": [
-        "Part II: Whitby, Carfax & London"
+        "Dracula"
+      ],
+      "actors": [
+        "rb-women"
       ],
       "major": true,
-      "note": "Mina hands Van Helsing the typed journal in Exeter. By 6 p.m. he confirms that he has read it.",
-      "locator": "Chapter 14 · 25 September, Exeter (Mina Harker & Van Helsing)",
+      "offset": [
+        0,
+        24
+      ],
+      "locator": "Ch. 14",
+      "note": "Van Helsing validates Jonathan’s typed Transylvanian journal and discovers the Bloofer Lady clippings.",
       "refs": [
-        13
-      ],
-      "readingOrder": 23,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "25 Sept",
-      "actors": [
-        "mina",
-        "van-helsing",
-        "jonathan"
-      ],
-      "narrativeRole": "main"
+        14
+      ]
     },
     {
-      "id": "dr-lucy-rite",
-      "name": "Westenra Tomb Rite",
-      "t": 151.5,
-      "segment": "seg-london",
+      "id": "ev-lucy-staked",
+      "name": "Lucy staked in Kingstead",
+      "t": 272,
+      "readingOrder": 28,
+      "segment": "siege-late",
+      "era": "era-siege",
+      "track": "seward-vanhelsing",
       "date": "29 Sept",
-      "era": "era-london",
-      "track": "tr-london",
-      "kind": "battle",
+      "kind": "death",
       "books": [
-        "Part II: Whitby, Carfax & London"
+        "Dracula"
+      ],
+      "actors": [
+        "rb-doctors"
       ],
       "major": true,
-      "note": "After Hampstead newspapers report the Bloofer Lady luring children and Seward witnesses an empty coffin, Arthur Holmwood (now Lord Godalming) drives the stake through Un-Dead Lucy in the Westenra tomb.",
-      "locator": "Chapters 15–16 · 29 September, Westenra Tomb, Hampstead",
+      "offset": [
+        12,
+        -26
+      ],
+      "locator": "Ch. 16",
+      "note": "Arthur drives the oak stake through Un-Dead Lucy’s heart; the four swear to hunt the master vampire.",
       "refs": [
-        14,
         15
-      ],
-      "readingOrder": 24,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "29 Sept",
-      "actors": [
-        "arthur",
-        "seward",
-        "van-helsing",
-        "quincey",
-        "lucy"
-      ],
-      "narrativeRole": "main"
+      ]
     },
     {
-      "id": "dr-collate",
-      "name": "Wax → Typescript",
-      "t": 153,
-      "segment": "seg-london",
-      "date": "29–30 Sept",
-      "era": "era-london",
-      "track": "tr-archive",
+      "id": "ev-manifold-reunion",
+      "name": "Six unite; manifold copies",
+      "t": 273,
+      "readingOrder": 29,
+      "segment": "siege-late",
+      "era": "era-siege",
+      "track": "whitby-london-women",
+      "date": "30 Sept",
       "kind": "convergence",
       "books": [
-        "Part II: Whitby, Carfax & London"
+        "Dracula"
+      ],
+      "actors": [
+        "rb-women"
       ],
       "major": true,
-      "note": "At Seward’s asylum, Mina listens to Seward’s wax phonograph cylinders (hearing the grief no page can preserve) and types a chronological manifold archive linking every journal, letter, and clipping before the 30 September council.",
-      "locator": "Chapters 17–18 · 29–30 September, Seward’s Asylum",
+      "offset": [
+        0,
+        -24
+      ],
+      "locator": "Ch. 17-18",
+      "note": "Mina merges wax cylinders, journals, and waybills into three typed copies as all six hunters swear their pact.",
       "refs": [
         16,
         17
-      ],
-      "readingOrder": 25,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "29–30 Sept",
-      "actors": [
-        "mina",
-        "seward",
-        "van-helsing"
-      ],
-      "narrativeRole": "main"
+      ]
     },
     {
-      "id": "dr-carfax-count",
-      "name": "Carfax: 29 Boxes",
-      "t": 154.5,
-      "segment": "seg-london",
-      "date": "1–2 Oct",
-      "era": "era-london",
-      "track": "tr-maritime",
+      "id": "ev-carfax-29",
+      "name": "Carfax holds only 29 boxes",
+      "t": 274,
+      "readingOrder": 30,
+      "segment": "siege-late",
+      "era": "era-pursuit",
+      "track": "harker-east",
+      "date": "1 Oct",
       "kind": "discovery",
       "books": [
-        "Part II: Whitby, Carfax & London"
+        "Dracula"
       ],
-      "note": "The search leaves 29 of the 50 boxes at Carfax. In Walworth, Smollet’s notebook accounts for six at Mile End New Town and six at Jamaica Lane in Bermondsey. Bloxam separately reports two journeys carrying nine to Piccadilly. Chapter 22 calls the southern cache Walworth. The count leaves no additional consignment.",
-      "locator": "Chapters 19–20 and 22 · PG 345, lines 10619–10648, 10716–10731, 12006 and 12035",
+      "actors": [
+        "rb-harker"
+      ],
+      "major": true,
+      "offset": [
+        -6,
+        -24
+      ],
+      "locator": "Ch. 19-20",
+      "note": "Pre-dawn raid reveals 21 missing boxes; Jonathan tracks Smollet while Dracula visits Mina as mist.",
       "refs": [
         18,
-        19,
-        21
-      ],
-      "readingOrder": 26,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "1–2 Oct",
-      "actors": [
-        "jonathan",
-        "van-helsing",
-        "seward"
-      ],
-      "narrativeRole": "main"
+        19
+      ]
     },
     {
-      "id": "dr-mina-coercion",
-      "name": "Renfield & Mina Coerced",
-      "t": 156.5,
-      "segment": "seg-london",
-      "date": "3 Oct AM",
-      "era": "era-london",
-      "track": "tr-london",
-      "kind": "battle",
-      "books": [
-        "Part II: Whitby, Carfax & London"
-      ],
-      "major": true,
-      "note": "Mina attended the council but was left out of further plans. The doctors find Renfield injured. He describes inviting Dracula in and later resisting him for Mina’s sake. The men find Jonathan in a stupor beside Mina during the attack. Renfield’s broken neck is reported after his death. The moment of injury is uncertain.",
-      "locator": "Chapters 18–19, 21–22 · Council and Seward’s asylum",
-      "refs": [
-        17,
-        18,
-        20,
-        21
-      ],
-      "readingOrder": 27,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "3 Oct AM",
-      "actors": [
-        "mina",
-        "dracula",
-        "jonathan",
-        "seward",
-        "renfield"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-piccadilly-eight",
-      "name": "347 Piccadilly: 8/9",
-      "t": 156.75,
-      "segment": "seg-london",
-      "date": "3 Oct PM",
-      "era": "era-london",
-      "track": "tr-maritime",
-      "kind": "battle",
-      "books": [
-        "Part II: Whitby, Carfax & London"
-      ],
-      "major": true,
-      "note": "Sterilizing 347 Piccadilly on 3 October, the hunters find only 8 of the 9 boxes delivered by carriers—leaving 1 box unaccounted for—before Dracula leaps out the window from their ambush and flees London.",
-      "locator": "Chapters 22–23 · 3 October, 347 Piccadilly",
-      "refs": [
-        21,
-        22
-      ],
-      "readingOrder": 28,
-      "readingSegment": "Part II · Ch. 9–23",
-      "axisLabel": "3 Oct PM",
-      "actors": [
-        "jonathan",
-        "dracula",
-        "van-helsing",
-        "seward",
-        "arthur",
-        "quincey"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-czarina-sails",
-      "name": "Czarina → Varna",
-      "t": 158,
-      "segment": "seg-pursuit",
-      "date": "5 Oct · report",
+      "id": "ev-fire-and-blood",
+      "name": "Mina blood-bond; Renfield & fire",
+      "t": 276,
+      "readingOrder": 31,
+      "segment": "oct-escape",
       "era": "era-pursuit",
-      "track": "tr-maritime",
-      "kind": "divergence",
+      "track": "dracula-cargo",
+      "date": "2-3 Oct",
+      "kind": "death",
       "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
+        "Dracula"
+      ],
+      "actors": [
+        "rb-dracula"
       ],
       "major": true,
-      "note": "At the 5 October meeting Van Helsing reports the Czarina Catherine already under sail. The ship cleared for Varna carrying a box from Doolittle’s Wharf.",
-      "locator": "Chapter 24 · 5 October meeting and Lloyd’s inquiry",
-      "refs": [
-        23
-      ],
-      "readingOrder": 29,
-      "readingSegment": "Part III · Ch. 24–27",
-      "axisLabel": "5 Oct",
-      "actors": [
-        "dracula",
-        "van-helsing"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-varna-wait",
-      "name": "Pursuers at Varna",
-      "t": 168.5,
-      "segment": "seg-pursuit",
-      "date": "15 Oct",
-      "era": "era-pursuit",
-      "track": "tr-transylvania",
-      "kind": "milestone",
-      "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
-      ],
-      "note": "Leaving Charing Cross on 12 October, the hunters travel via Paris to Varna ahead of the sailing ship and wait nearly two weeks on the docks while Mina’s dawn-and-dusk hypnotic trances report lapping water and dark planking.",
-      "locator": "Chapter 25 · 15 October entry, Varna",
-      "refs": [
+      "offset": [
+        -14,
         24
       ],
-      "readingOrder": 30,
-      "readingSegment": "Part III · Ch. 24–27",
-      "axisLabel": "15 Oct",
-      "actors": [
-        "mina",
-        "jonathan",
-        "van-helsing",
-        "seward",
-        "arthur",
-        "quincey"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-galatz-redirect",
-      "name": "Galatz wire at Varna",
-      "t": 181,
-      "segment": "seg-pursuit",
-      "date": "28 Oct",
-      "era": "era-pursuit",
-      "track": "tr-maritime",
-      "kind": "revelation",
-      "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
-      ],
-      "major": true,
-      "note": "On 28 October Rufus Smith wires Lord Godalming at Varna that the ship entered Galatz at one. Seward records their response that day. The receipt hour and its relation to the box handoff remain open. He writes on the train on 29 October and investigates at Galatz on the 30th.",
-      "locator": "Chapters 25–26 · 28 October wire, 29 October train and 30 October inquiry",
+      "locator": "Ch. 21",
+      "note": "Dracula kills Renfield, forces Mina to drink his blood, burns papers and wax cylinders; safe duplicate survives.",
       "refs": [
-        24,
-        25
-      ],
-      "readingOrder": 31,
-      "readingSegment": "Part III · Ch. 24–27",
-      "axisLabel": "28 Oct",
-      "actors": [
-        "arthur",
-        "seward",
-        "mina",
-        "van-helsing"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-river-road",
-      "name": "Sereth & Veresti Split",
-      "t": 184.5,
-      "segment": "seg-pursuit",
-      "date": "30–31 Oct",
-      "era": "era-pursuit",
-      "track": "tr-transylvania",
-      "kind": "divergence",
-      "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
-      ],
-      "note": "Analyzing maps at Galatz, Mina eliminates the Pruth in favor of the Sereth and Bistritza: Jonathan and Arthur ascend by steam launch, Seward and Quincey ride horseback along the bank, and Van Helsing escorts Mina by rail to Veresti and carriage toward Borgo Pass.",
-      "locator": "Chapters 26–27 · 30–31 October, Galatz, Sereth, Bistritza & Veresti",
-      "refs": [
-        25,
-        26
-      ],
-      "readingOrder": 32,
-      "readingSegment": "Part III · Ch. 24–27",
-      "axisLabel": "30–31 Oct",
-      "actors": [
-        "jonathan",
-        "arthur",
-        "seward",
-        "quincey",
-        "mina",
-        "van-helsing"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-chapel-cleanse",
-      "name": "Chapel Cleansed",
-      "t": 188.5,
-      "segment": "seg-pursuit",
-      "date": "5–6 Nov",
-      "era": "era-pursuit",
-      "track": "tr-transylvania",
-      "kind": "battle",
-      "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
-      ],
-      "note": "Van Helsing protects Mina on the approach to the castle. At daybreak he enters Castle Dracula, destroys the three vampire women and cleanses the chapel.",
-      "locator": "Chapter 27 · 5–6 November, Borgo Pass & Castle Dracula chapel",
-      "refs": [
-        26
-      ],
-      "readingOrder": 33,
-      "readingSegment": "Part III · Ch. 24–27",
-      "axisLabel": "5–6 Nov",
-      "actors": [
-        "van-helsing",
-        "mina"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-borgo-climax",
-      "name": "Nov 6 Sunset Climax",
-      "t": 190.5,
-      "segment": "seg-pursuit",
-      "date": "6 November",
-      "era": "era-pursuit",
-      "track": "tr-transylvania",
-      "kind": "convergence",
-      "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
-      ],
-      "major": true,
-      "note": "All three pursuit parties converge on the Szgany cart on the wagon approach below Castle Dracula moments before sunset: Jonathan’s Kukri shears Dracula’s throat and Quincey Morris’s Bowie knife pierces his heart as Morris falls mortally wounded and Mina’s scar vanishes.",
-      "locator": "Chapter 27 · 6 November, Wagon approach below Castle Dracula",
-      "refs": [
-        26
-      ],
-      "readingOrder": 34,
-      "readingSegment": "Part III · Ch. 24–27",
-      "axisLabel": "6 Nov",
-      "actors": [
-        "dracula",
-        "jonathan",
-        "quincey",
-        "mina",
-        "seward",
-        "arthur",
-        "van-helsing"
-      ],
-      "narrativeRole": "main"
-    },
-    {
-      "id": "dr-final-note",
-      "name": "Final Note (+7 Yr)",
-      "t": 217,
-      "segment": "seg-note",
-      "date": "Note · 7 Years Later",
-      "era": "era-note",
-      "track": "tr-archive",
-      "kind": "revelation",
-      "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
-      ],
-      "major": true,
-      "note": "Seven years later Jonathan recalls a summer return to Transylvania without listing every traveller. Back home, he retrieves the papers from the safe. The later notebooks and Van Helsing’s memorandum are exceptions to the typescript. Van Helsing speaks with their son Quincey on his knee.",
-      "locator": "Note after chapter 27 · Transylvania recalled at home",
-      "refs": [
-        26
-      ],
-      "readingOrder": 35,
-      "readingSegment": "Epilogue · Note",
-      "axisLabel": "+7 Years",
-      "actors": [
-        "jonathan",
-        "mina"
-      ],
-      "narrativeRole": "epilogue"
-    }
-  ],
-  "links": [
-    {
-      "from": "dr-rail",
-      "to": "dr-buda-wedding",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Shorthand sealed unread",
-      "shortLabel": "Sealed unread",
-      "books": [
-        "Part I: Transylvania & the Demeter",
-        "Part II: Whitby, Carfax & London"
-      ],
-      "note": "Harker’s May–June shorthand notebook travels out of Transylvania and is sealed unread by Mina at Buda-Pesth on 24 August.",
-      "locator": "Chapter 1 → Chapter 9",
-      "refs": [
-        0,
-        8
-      ]
-    },
-    {
-      "from": "dr-buda-wedding",
-      "to": "dr-mina-reads",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Wax seal broken",
-      "shortLabel": "Seal broken",
-      "books": [
-        "Part II: Whitby, Carfax & London"
-      ],
-      "note": "After the 22 September sighting, Mina opens the notebook and reads it on 23 September.",
-      "locator": "Chapter 9 → Chapter 14",
-      "refs": [
-        8,
-        13
-      ]
-    },
-    {
-      "from": "dr-postdated",
-      "to": "dr-fifty-boxes",
-      "kind": "foreshadow",
-      "certainty": "canonical",
-      "label": "Post-dated cover",
-      "shortLabel": "Post-dated",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "note": "Letters coerced on 19 May bear June dates to mask Dracula’s fifty-box shipping timetable.",
-      "locator": "Chapter 4 · 19 May → 25–30 June",
-      "refs": [
-        3
-      ]
-    },
-    {
-      "from": "dr-demeter-wreck",
-      "to": "dr-demeter-load",
-      "kind": "retrograde",
-      "certainty": "canonical",
-      "label": "9 Aug follow-up embeds voyage log",
-      "shortLabel": "Embedded log",
-      "books": [
-        "Part I: Transylvania & the Demeter"
-      ],
-      "note": "The 8 August Dailygraph cutting includes a 9 August follow-up. The log dated 18 July looks back to loading on 6 July.",
-      "locator": "Chapter 7 · 9 August → 18 July → 6 July",
-      "refs": [
-        6
-      ]
-    },
-    {
-      "from": "dr-carfax-order",
-      "to": "dr-carfax-count",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "50 boxes → 29 remaining",
-      "shortLabel": "50 → 29 boxes",
-      "books": [
-        "Part I: Transylvania & the Demeter",
-        "Part II: Whitby, Carfax & London"
-      ],
-      "note": "Billington orders delivery of fifty boxes on 17 August, confirmed on the 21st. On 1 October the hunters count 29 at Carfax.",
-      "locator": "Chapter 8 → Chapter 19",
-      "refs": [
-        7,
-        18
-      ]
-    },
-    {
-      "from": "dr-shorthand-read",
-      "to": "dr-collate",
-      "kind": "convergence",
-      "certainty": "canonical",
-      "label": "Unified manifold archive",
-      "shortLabel": "Collation",
-      "books": [
-        "Part II: Whitby, Carfax & London"
-      ],
-      "note": "Mina merges Jonathan’s typed shorthand with Seward’s transcribed wax cylinders, Lucy’s papers, and Whitby clippings on 29–30 September.",
-      "locator": "Chapter 14 → Chapter 17",
-      "refs": [
-        13,
-        16
-      ]
-    },
-    {
-      "from": "dr-collate",
-      "to": "dr-mina-coercion",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Excluded from council",
-      "shortLabel": "Excluded",
-      "books": [
-        "Part II: Whitby, Carfax & London"
-      ],
-      "note": "Right after Mina builds the unified archive, the men exclude her from operations to spare her distress—exposing her to Dracula’s 3 October attack.",
-      "locator": "Chapter 18 → Chapter 21",
-      "refs": [
-        17,
         20
       ]
     },
     {
-      "from": "dr-piccadilly-eight",
-      "to": "dr-czarina-sails",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "50th box unaccounted",
-      "shortLabel": "Missing box",
+      "id": "ev-sweep-49",
+      "name": "49 boxes cleansed; ambush fails",
+      "t": 276.4,
+      "readingOrder": 32,
+      "segment": "oct-escape",
+      "era": "era-pursuit",
+      "track": "seward-vanhelsing",
+      "date": "3 Oct",
+      "kind": "battle",
       "books": [
-        "Part II: Whitby, Carfax & London",
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
+        "Dracula"
       ],
-      "note": "Eight observed boxes out of nine at 347 Piccadilly leave one box unaccounted for—shipped at Doolittle’s Wharf aboard the Czarina Catherine.",
-      "locator": "Chapter 22 → Chapter 24",
+      "actors": [
+        "rb-doctors"
+      ],
+      "major": true,
+      "offset": [
+        16,
+        24
+      ],
+      "locator": "Ch. 22-23",
+      "note": "Wafer sears Mina’s forehead; hunters sterilize Carfax (29), Piccadilly (8), Mile End (6), Bermondsey (6), missing box #50.",
       "refs": [
         21,
+        22
+      ]
+    },
+    {
+      "id": "ev-czarina-escape",
+      "name": "Dawn trance & steamer escape",
+      "t": 277,
+      "readingOrder": 33,
+      "segment": "oct-escape",
+      "era": "era-pursuit",
+      "track": "dracula-cargo",
+      "date": "4 Oct",
+      "kind": "convergence",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-dracula"
+      ],
+      "major": true,
+      "offset": [
+        18,
+        24
+      ],
+      "locator": "Ch. 23-24",
+      "note": "Mina hears lapping water at sunrise; dockmen confirm Dracula carried his last box onto the Czarina Catherine.",
+      "refs": [
+        22,
         23
       ]
     },
     {
-      "from": "dr-czarina-sails",
-      "to": "dr-galatz-redirect",
-      "kind": "divergence",
-      "certainty": "canonical",
-      "label": "Declared Varna · landed Galatz",
-      "shortLabel": "Varna → Galatz",
+      "id": "ev-gap-oct-6-11",
+      "name": "Unrecorded 5-day gap",
+      "t": 281,
+      "readingOrder": 34,
+      "segment": "oct-varna",
+      "era": "era-pursuit",
+      "track": "seward-vanhelsing",
+      "date": "6-11 Oct*",
+      "kind": "apocalypse",
       "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
+        "Dracula"
       ],
-      "note": "The Galatz arrival and the committee’s receipt of the news at Varna both fall on 28 October.",
-      "locator": "Chapter 24 → Chapter 25",
+      "actors": [
+        "rb-doctors"
+      ],
+      "certainty": "disputed",
+      "locator": "Ch. 24-25",
+      "note": "Ch. XXIV plans departure ‘in the morning’ of 7 Oct, yet Ch. XXV resumes on 11 Oct still planning tomorrow’s start.",
       "refs": [
         23,
         24
       ]
     },
     {
-      "from": "dr-galatz-redirect",
-      "to": "dr-river-road",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Mina deduces Sereth",
-      "shortLabel": "Sereth deduction",
+      "id": "ev-orient-varna",
+      "name": "Orient Express to Varna",
+      "t": 285,
+      "readingOrder": 35,
+      "segment": "oct-varna",
+      "era": "era-pursuit",
+      "track": "whitby-london-women",
+      "date": "12-15 Oct",
+      "kind": "milestone",
       "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
+        "Dracula"
       ],
-      "note": "Tracing Hildesheim’s receipt and Skinsky’s handoff, Mina eliminates the Pruth and splits the hunters across river launch, horseback, and Veresti road.",
-      "locator": "Chapter 26 · Galatz → Sereth & Veresti",
+      "actors": [
+        "rb-women"
+      ],
+      "major": true,
+      "offset": [
+        0,
+        24
+      ],
+      "locator": "Ch. 25",
+      "note": "All six hunters race across Europe from Charing Cross to Varna in three and a half days.",
+      "refs": [
+        24
+      ]
+    },
+    {
+      "id": "ev-galatz-bypass",
+      "name": "Ship bypasses Varna to Galatz",
+      "t": 301,
+      "readingOrder": 36,
+      "segment": "pincer-chase",
+      "era": "era-pursuit",
+      "track": "dracula-cargo",
+      "date": "28 Oct",
+      "kind": "revelation",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-dracula"
+      ],
+      "major": true,
+      "offset": [
+        -12,
+        24
+      ],
+      "locator": "Ch. 25-26",
+      "note": "Dracula read Mina’s mind on 25 Oct and slipped through fog straight past Varna to unload in Galatz.",
+      "refs": [
+        24,
+        25
+      ]
+    },
+    {
+      "id": "ev-three-prongs",
+      "name": "Galatz 3-prong launch",
+      "t": 303,
+      "readingOrder": 37,
+      "segment": "pincer-chase",
+      "era": "era-pursuit",
+      "track": "harker-east",
+      "date": "30 Oct",
+      "kind": "convergence",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-harker"
+      ],
+      "major": true,
+      "offset": [
+        -10,
+        -24
+      ],
+      "locator": "Ch. 26",
+      "note": "Launch ascends Sereth, horsemen ride the bank, and Mina with Van Helsing board the 11:40 p.m. train to Veresti.",
       "refs": [
         25
       ]
     },
     {
-      "from": "dr-borgo-climax",
-      "to": "dr-final-note",
-      "kind": "causal",
-      "certainty": "canonical",
-      "label": "Seven-year archive audit",
-      "shortLabel": "+7 yr audit",
+      "id": "ev-borgo-sunset",
+      "name": "Borgo sunset: Dracula & Quincey die",
+      "t": 310,
+      "readingOrder": 38,
+      "segment": "pincer-chase",
+      "era": "era-pursuit",
+      "track": "harker-east",
+      "date": "6 Nov",
+      "kind": "death",
       "books": [
-        "Part III: Varna, Galatz & Borgo Pass Pursuit"
+        "Dracula"
       ],
-      "note": "Seven years after the 6 November sunset climax, Jonathan revisits Transylvania and questions the evidentiary weight of a purely typewritten archive.",
-      "locator": "Chapter 27 · 6 November → Note, seven years later",
+      "actors": [
+        "rb-harker",
+        "rb-women",
+        "rb-doctors",
+        "rb-dracula"
+      ],
+      "major": true,
+      "offset": [
+        0,
+        38
+      ],
+      "locator": "Ch. 27",
+      "note": "After Van Helsing stakes the three sisters (5 Nov), Jonathan and Quincey destroy Dracula at sunset; Quincey dies smiling.",
       "refs": [
         26
       ]
+    },
+    {
+      "id": "ev-closing-note",
+      "name": "7 yrs later: safe copies only",
+      "t": 327,
+      "readingOrder": 38,
+      "segment": "epilogue-note",
+      "era": "era-note",
+      "track": "harker-east",
+      "date": "+7 yrs (1890?)",
+      "kind": "apocalypse",
+      "books": [
+        "Dracula"
+      ],
+      "actors": [
+        "rb-harker"
+      ],
+      "major": true,
+      "offset": [
+        -6,
+        -24
+      ],
+      "locator": "Closing Note",
+      "note": "Back from summer in Transylvania with young Quincey, Jonathan admits hardly one authentic original remains.",
+      "refs": [
+        27,
+        28
+      ]
     }
   ],
+  "links": [
+    {
+      "from": "ev-shovel-escape",
+      "to": "ev-borgo-sunset",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Forehead mark",
+      "shortLabel": "Forehead mark",
+      "curve": -185,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 4, Ch. 27",
+      "note": "The scar from Jonathan’s shovel stays open on Dracula’s brow until sunset in Transylvania.",
+      "refs": [
+        3,
+        26
+      ]
+    },
+    {
+      "from": "ev-demeter-sails",
+      "to": "ev-demeter-wreck",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "33-day sail",
+      "shortLabel": "33-day sail",
+      "curve": 32,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 7",
+      "note": "Fifty earth boxes sail from Varna to Tate Hill Pier.",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "from": "ev-boxes-rail-london",
+      "to": "ev-renfield-carfax",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Same evening",
+      "shortLabel": "Same evening",
+      "curve": 72,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 8",
+      "note": "Renfield announces the Master’s arrival right as the boxes reach King’s Cross and Carfax.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "from": "ev-postdated-letters",
+      "to": "ev-mina-whitby",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Delayed lie",
+      "shortLabel": "Delayed lie",
+      "curve": -145,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 4, Ch. 6",
+      "note": "One coerced June note reaches Mina in late July through Hawkins, hiding Jonathan’s captivity.",
+      "refs": [
+        3,
+        6
+      ]
+    },
+    {
+      "from": "ev-transfusion-1",
+      "to": "ev-transfusion-4",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "4 donors / 11 days",
+      "shortLabel": "4 donors / 11 days",
+      "curve": -58,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 10-12",
+      "note": "Escalating blood loss pushes Quincey toward the vampire-bat clue.",
+      "refs": [
+        10,
+        12
+      ]
+    },
+    {
+      "from": "ev-lucy-dies",
+      "to": "ev-lucy-staked",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "True death",
+      "shortLabel": "True death",
+      "curve": 68,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 12, Ch. 16",
+      "note": "Nine days after bodily death, staking frees Lucy from undead predation.",
+      "refs": [
+        12,
+        15
+      ]
+    },
+    {
+      "from": "ev-exeter-verify",
+      "to": "ev-manifold-reunion",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Shared truth",
+      "shortLabel": "Shared truth",
+      "curve": -36,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 14, Ch. 17",
+      "note": "Verifying Jonathan’s shorthand unites Exeter’s papers with Seward’s cylinders.",
+      "refs": [
+        14,
+        16
+      ]
+    },
+    {
+      "from": "ev-fire-and-blood",
+      "to": "ev-closing-note",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Copies only",
+      "shortLabel": "Copies only",
+      "curve": 305,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 21, Closing Note",
+      "note": "Burning the originals leaves the surviving text dependent on Mina’s safe duplicate.",
+      "refs": [
+        20,
+        27
+      ]
+    },
+    {
+      "from": "ev-sweep-49",
+      "to": "ev-czarina-escape",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "Single box left",
+      "shortLabel": "Single box left",
+      "curve": -132,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 22-24",
+      "note": "Sterilizing forty-nine boxes forces Dracula out of London aboard ship with box #50.",
+      "refs": [
+        21,
+        23
+      ]
+    },
+    {
+      "from": "ev-orient-varna",
+      "to": "ev-galatz-bypass",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "Varna leak",
+      "shortLabel": "Varna leak",
+      "curve": -95,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 25",
+      "note": "Dracula reads the Varna trap from Mina’s sleeping mind on 25 October and redirects to Galatz.",
+      "refs": [
+        24
+      ]
+    },
+    {
+      "from": "ev-galatz-bypass",
+      "to": "ev-three-prongs",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "3-way split",
+      "shortLabel": "3-way split",
+      "curve": 0,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Ch. 26",
+      "note": "Bypassing Varna triggers the urgent launch, bank-ride, and Veresti carriage split.",
+      "refs": [
+        25
+      ]
+    },
+    {
+      "from": "ev-munich-depart",
+      "to": "ev-closing-note",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "Editorial loop",
+      "shortLabel": "Editorial loop",
+      "curve": -172,
+      "books": [
+        "Dracula"
+      ],
+      "locator": "Prefatory Note, Ch. 1, Closing Note",
+      "note": "Jonathan’s opening shorthand entry closes seven years later with his caveat on missing originals.",
+      "refs": [
+        29,
+        0,
+        27
+      ]
+    }
+  ],
+  "chronology": {
+    "basis": "Day-of-year axis (121 = 1 May to 310 = 6 November in non-leap year 1893), followed by an explicit time break to 327 for the seven-years-later Closing Note.",
+    "uncertainty": "Stoker never prints a calendar year; topical clues and weekday checks favor 1893, while the Closing Note seven years before 1897 implies 1890. Preserved contradictions remain explicitly flagged rather than smoothed over. (8 clashes: Ch. 9, 14, 18–20, 24–26, Note).",
+    "travel": "Read down the four parallel tracks to see Jonathan’s journal, Mina’s Whitby diary, Seward’s cylinders, and Dracula’s cargo converge at Carfax and again at Galatz. (12 frame shifts: Pref., Ch. 4, 7–9, 14, 17, 21, 25–27, Note).",
+    "refs": [
+      29,
+      0,
+      5,
+      8,
+      23,
+      26,
+      27,
+      9,
+      28,
+      14,
+      19,
+      24,
+      25,
+      17,
+      18,
+      3,
+      7,
+      16,
+      20,
+      1,
+      2,
+      6
+    ]
+  },
   "dynamic": {
     "defaultProjection": "story",
     "projections": [
       "story",
       "reading"
     ],
-    "timeUnit": "Document Date (May 3 – Nov 6) ⇄ Epistolary Print & Receipt Order",
-    "playheadLabel": "Date",
+    "timeUnit": "Calendar day",
+    "playheadLabel": "Day of year",
     "bookOrder": [
-      "Part I: Transylvania & the Demeter",
-      "Part II: Whitby, Carfax & London",
-      "Part III: Varna, Galatz & Borgo Pass Pursuit"
+      "Dracula"
     ],
     "actors": [
       {
-        "id": "jonathan",
-        "label": "Jonathan Harker",
-        "color": "#9c2f24",
-        "trackId": "tr-transylvania",
-        "kind": "character"
+        "id": "rb-harker",
+        "label": "Jonathan",
+        "color": "#4b8cd6"
       },
       {
-        "id": "dracula",
-        "label": "Count Dracula",
-        "color": "#4a1e2e",
-        "trackId": "tr-maritime",
-        "kind": "character"
+        "id": "rb-women",
+        "label": "Mina & Lucy",
+        "color": "#d46c9b"
       },
       {
-        "id": "mina",
-        "label": "Mina Murray / Harker",
-        "color": "#7c4d1a",
-        "trackId": "tr-archive",
-        "kind": "character"
+        "id": "rb-doctors",
+        "label": "Doctors & peers",
+        "color": "#35a292"
       },
       {
-        "id": "lucy",
-        "label": "Lucy Westenra",
-        "color": "#2b6144",
-        "trackId": "tr-london",
-        "kind": "character"
-      },
-      {
-        "id": "van-helsing",
-        "label": "Abraham Van Helsing",
-        "color": "#1f5a7a",
-        "trackId": "tr-london",
-        "kind": "character"
-      },
-      {
-        "id": "seward",
-        "label": "Dr. John Seward",
-        "color": "#3a5f6b",
-        "trackId": "tr-london",
-        "kind": "character"
-      },
-      {
-        "id": "arthur",
-        "label": "Arthur Holmwood",
-        "color": "#6a3a7a",
-        "trackId": "tr-london",
-        "kind": "character"
-      },
-      {
-        "id": "quincey",
-        "label": "Quincey Morris",
-        "color": "#8e5f14",
-        "trackId": "tr-transylvania",
-        "kind": "character"
-      },
-      {
-        "id": "renfield",
-        "label": "R. M. Renfield",
-        "color": "#5e4838",
-        "trackId": "tr-london",
-        "kind": "character"
+        "id": "rb-dracula",
+        "label": "Dracula",
+        "color": "#de5a50"
       }
     ],
     "presets": [
       {
-        "id": "dr-epistolary-print-order",
-        "label": "Epistolary Print Order (Ch. 1–27)",
-        "note": "Re-projects the calendar into Stoker’s printed disclosure sequence, revealing how May letters, Renfield’s June notes, the 18 July retrospective log, and the 23 August escape appear out of date order.",
-        "projection": "reading",
+        "id": "preset-all-tracks",
+        "label": "All four tracks",
+        "note": "Read down the four parallel tracks to see Jonathan’s journal, Mina’s Whitby diary, Seward’s cylinders, and Dracula’s cargo converge at Carfax and again at Galatz.",
+        "projection": "story",
         "fitAxes": false
       },
       {
-        "id": "dr-receipt-dates",
-        "label": "Witness receipt & compilation dates",
-        "note": "Compare writing with later access, including the 9 August Whitby follow-up, Mina’s news on 19 August and the carrier’s confirmation on 21 August. The Galatz dispatch and receipt share 28 October.",
-        "projection": "story",
-        "variantDate": true,
-        "fitAxes": true
-      },
-      {
-        "id": "dr-london-collation",
-        "label": "London crisis & typescript collation",
-        "note": "Focuses on Part II (23 Aug – 3 Oct): Lucy’s transfusions and staking, Mina unsealing Harker’s shorthand and typing Seward’s wax cylinders, the Carfax 29-box inventory, and 347 Piccadilly.",
-        "projection": "story",
-        "books": [
-          "Part II: Whitby, Carfax & London"
-        ],
-        "fitAxes": true
-      },
-      {
-        "id": "dr-cargo-shipping",
-        "label": "Fifty boxes, ships & archive lag",
-        "note": "Isolates the Maritime Cargo and Archive swimlanes to compare cargo movements (Demeter, Carfax 29/50, Piccadilly 8/9, Czarina Catherine) against letters, clippings and shipping telegrams.",
+        "id": "preset-castle-east",
+        "label": "Captivity & Escape",
+        "note": "Follow Jonathan’s May-June ordeal from Munich into Castle Dracula and the vault strike.",
         "projection": "story",
         "trackIds": [
-          "tr-maritime",
-          "tr-archive"
+          "harker-east",
+          "dracula-cargo"
+        ],
+        "domain": [
+          120,
+          182
         ],
         "fitAxes": true
       },
       {
-        "id": "dr-black-sea-pursuit",
-        "label": "Varna Wait to Borgo Pass Climax",
-        "note": "Zooms tightly onto October 5 – November 6 (compressing out the 7-year epilogue): Czarina Catherine’s diversion from Varna to Galatz, the Sereth/Bistritza launch, Veresti road, and the sunset finale.",
+        "id": "preset-demeter-whitby",
+        "label": "Demeter & Whitby",
+        "note": "Watch the fifty boxes sail from Varna while Lucy’s sleepwalking begins beneath East Cliff.",
         "projection": "story",
-        "books": [
-          "Part III: Varna, Galatz & Borgo Pass Pursuit"
+        "trackIds": [
+          "dracula-cargo",
+          "whitby-london-women",
+          "seward-vanhelsing"
         ],
         "domain": [
-          158,
-          194
+          185,
+          243.5
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "preset-transfusions",
+        "label": "Four Transfusions",
+        "note": "Trace every blood transfer from Arthur through Quincey down to the Kingstead vault staking.",
+        "projection": "story",
+        "trackIds": [
+          "seward-vanhelsing",
+          "whitby-london-women",
+          "dracula-cargo"
+        ],
+        "domain": [
+          244,
+          273.5
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "preset-pincer-chase",
+        "label": "Race to Sunset",
+        "note": "Follow the final October-November dash from Doolittle’s Wharf across Europe to the Borgo Pass.",
+        "projection": "story",
+        "trackIds": [
+          "harker-east",
+          "whitby-london-women",
+          "seward-vanhelsing",
+          "dracula-cargo"
+        ],
+        "domain": [
+          273.5,
+          312
         ],
         "fitAxes": true
       }
     ]
-  }
+  },
+  "note": "Day-of-year spacing tracks 1 May through 6 November, breaking cleanly to the seven-years-later Closing Note while preserving every date clash.",
+  "sources": [
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 1",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 2",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 3",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 4",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 5",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 7",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 6",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 8",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 9",
+    "Elizabeth Miller, Dracula: Sense and Nonsense (Desert Island Books, 2000)",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 10",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 11",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 12",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 13",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 14",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 16",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 17",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 18",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 19",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 20",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 21",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 22",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 23",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 24",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 25",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 26",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 27",
+    "Bram Stoker, Dracula (Constable, 1897), Closing Note",
+    "Leslie S. Klinger, ed., The New Annotated Dracula (Norton, 2008)",
+    "Bram Stoker, Dracula (Constable, 1897), Prefatory Note"
+  ]
 }

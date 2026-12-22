@@ -1,0 +1,297 @@
+{
+  "title": "The War of the Worlds",
+  "unit": "book",
+  "series": "The War of the Worlds",
+  "limits": "Book II, Chapters 1-6 interior cutaway across fifteen days.",
+  "sources": [
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 1",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 2",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 3",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 4",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 5",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 6"
+  ],
+  "routes": [
+    {
+      "name": "Narrator in the Ruined House",
+      "major": true,
+      "tint": "#b52332",
+      "time": "Day 4 midnight through Day 19 emergence",
+      "aliases": ["Sheen fugitive"],
+      "note": "Moves between peep-hole, utility rooms, coal cellar, and rubble crest inside the crater ruin.",
+      "refs": [0, 1, 3, 4],
+      "stops": [
+        "Mortlake Road Bend",
+        "Shattered First Villa",
+        "Walled Garden & Red Weed",
+        "Wash-up Kitchen",
+        "Scullery & Pump",
+        "Triangular Peep-Hole Slit",
+        "Scullery & Pump",
+        "Rear Pantry",
+        "Wash-up Kitchen",
+        "Coal Cellar",
+        "Triangular Peep-Hole Slit",
+        "Collapsed Gable & Rubble Slope",
+        "Walled Garden & Red Weed"
+      ],
+      "visits": [
+        {
+          "id": "sheen-narrator/road-bend",
+          "place": "Mortlake Road Bend",
+          "label": "Enters silent Sheen",
+          "locator": "Book II, Ch. 1",
+          "note": "Creeps off the Kew lane past unburned brick walls near eleven at night.",
+          "refs": [0]
+        },
+        {
+          "id": "sheen-narrator/first-villa",
+          "place": "Shattered First Villa",
+          "label": "Forages hatchet",
+          "locator": "Book II, Ch. 1",
+          "note": "Finds only water, mouldy cheese, and a hatchet before crossing to the white house.",
+          "refs": [0]
+        },
+        {
+          "id": "sheen-narrator/garden-entry",
+          "place": "Walled Garden & Red Weed",
+          "label": "White house yard",
+          "locator": "Book II, Ch. 1",
+          "note": "Enters through the brick enclosure searching for solid food and water.",
+          "refs": [0]
+        },
+        {
+          "id": "sheen-narrator/kitchen-crash",
+          "place": "Wash-up Kitchen",
+          "label": "Cylinder five hits",
+          "locator": "Book II, Ch. 1",
+          "note": "Sharing ham and beer, green glare hurls him against the oven handle until dawn.",
+          "refs": [0]
+        },
+        {
+          "id": "sheen-narrator/scullery-dawn",
+          "place": "Scullery & Pump",
+          "label": "Buried at dawn",
+          "locator": "Book II, Ch. 1",
+          "note": "Retreats behind the fallen inner walls as heavy metallic hammering shakes the floor.",
+          "refs": [0]
+        },
+        {
+          "id": "sheen-narrator/peep-discovery",
+          "place": "Triangular Peep-Hole Slit",
+          "label": "Watches smelter pit",
+          "locator": "Book II, Ch. 2-3",
+          "note": "Widens the plaster wedge to watch spiders build replicas, smelt bars, and feed on captives.",
+          "refs": [1, 2],
+          "links": [
+            { "label": "Day 1-8 pit watch", "hash": "#war-worlds-timeline?event=ev-sheen-watch" }
+          ]
+        },
+        {
+          "id": "sheen-narrator/scullery-tunnel",
+          "place": "Scullery & Pump",
+          "label": "Failed two-foot dig",
+          "locator": "Book II, Ch. 3",
+          "note": "Unhinges the door and cuts two feet with the hatchet before loose earth crashes.",
+          "refs": [2]
+        },
+        {
+          "id": "sheen-narrator/pantry-rations",
+          "place": "Rear Pantry",
+          "label": "Ten-day rationing",
+          "locator": "Book II, Ch. 4",
+          "note": "Guards bread, soup tins, and burgundy bottles against the desperate clergyman.",
+          "refs": [3]
+        },
+        {
+          "id": "sheen-narrator/kitchen-blow",
+          "place": "Wash-up Kitchen",
+          "label": "Meat-chopper strike",
+          "locator": "Book II, Ch. 4",
+          "note": "Turns the blunt butt against the shouting curate halfway across the littered floor.",
+          "refs": [3],
+          "links": [
+            { "label": "Death of the Curate", "hash": "#war-worlds-timeline?event=ev-curate-death" }
+          ]
+        },
+        {
+          "id": "sheen-narrator/cellar-hide",
+          "place": "Coal Cellar",
+          "label": "Boot heel brushed",
+          "locator": "Book II, Ch. 4",
+          "note": "Buries himself in coal while the metallic tentacle works the latch and grabs a sample lump.",
+          "refs": [3]
+        },
+        {
+          "id": "sheen-narrator/peep-day15",
+          "place": "Triangular Peep-Hole Slit",
+          "label": "Empty pit on Day 15",
+          "locator": "Book II, Ch. 5",
+          "note": "A dog sniffs through crimson fronds; crows fight over skeletons inside an abandoned crater.",
+          "refs": [4]
+        },
+        {
+          "id": "sheen-narrator/rubble-crest",
+          "place": "Collapsed Gable & Rubble Slope",
+          "label": "Climbs ruin summit",
+          "locator": "Book II, Ch. 5",
+          "note": "Scans silent shattered brickwork across all horizons and sees zero tripods remaining.",
+          "refs": [4]
+        },
+        {
+          "id": "sheen-narrator/garden-escape",
+          "place": "Walled Garden & Red Weed",
+          "label": "Wades out to Kew",
+          "locator": "Book II, Ch. 6",
+          "note": "Scales the six-foot brick wall via rockwork and limps through crimson avenues.",
+          "refs": [5],
+          "links": [
+            { "label": "Emergence from Sheen", "hash": "#war-worlds-timeline?event=ev-sheen-escape" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Curate in the Ruined House",
+      "major": true,
+      "tint": "#5b3a8c",
+      "time": "Day 4 midnight through Day 9 capture",
+      "aliases": ["Trapped curate"],
+      "note": "Paces between pantry wine, peep-hole panic, and the copper boiler until the final strike.",
+      "refs": [0, 1, 3],
+      "stops": [
+        "Mortlake Road Bend", "Shattered First Villa", "Wash-up Kitchen", "Triangular Peep-Hole Slit",
+        "Rear Pantry", "Scullery & Pump", "Wash-up Kitchen"
+      ],
+      "visits": [
+        {
+          "id": "sheen-curate/road-bend",
+          "place": "Mortlake Road Bend",
+          "label": "Faints with thirst",
+          "locator": "Book II, Ch. 1",
+          "note": "Complains sharply of hunger and parched throat along the dark quiet street.",
+          "refs": [0]
+        },
+        {
+          "id": "sheen-curate/first-villa",
+          "place": "Shattered First Villa",
+          "label": "Waits at window",
+          "locator": "Book II, Ch. 1",
+          "note": "Lingers helplessly while his companion secures a hatchet and mouldy cheese.",
+          "refs": [0]
+        },
+        {
+          "id": "sheen-curate/kitchen-cut",
+          "place": "Wash-up Kitchen",
+          "label": "Brow cut in blast",
+          "locator": "Book II, Ch. 1",
+          "note": "Slices his forehead in the midnight collapse and panics at every metallic clank.",
+          "refs": [0]
+        },
+        {
+          "id": "sheen-curate/peep-panic",
+          "place": "Triangular Peep-Hole Slit",
+          "label": "Monopolizes slit",
+          "locator": "Book II, Ch. 2-3",
+          "note": "Shoves away his companion for turns, then reels back speechless from the twilight feeding.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "sheen-curate/pantry-burgundy",
+          "place": "Rear Pantry",
+          "label": "Steals wine secretly",
+          "locator": "Book II, Ch. 4",
+          "note": "Slips back into darkness to drink burgundy and fight furiously over rations.",
+          "refs": [3]
+        },
+        {
+          "id": "sheen-curate/scullery-copper",
+          "place": "Scullery & Pump",
+          "label": "Mutters prophecies",
+          "locator": "Book II, Ch. 4",
+          "note": "Sits by the copper boiler raving of judgment and threatening to yell into the pit.",
+          "refs": [3]
+        },
+        {
+          "id": "sheen-curate/kitchen-taken",
+          "place": "Wash-up Kitchen",
+          "label": "Dragged into crater",
+          "locator": "Book II, Ch. 4",
+          "note": "Charges forward to witness, falls stunned halfway across, and vanishes through the wall slit.",
+          "refs": [3]
+        }
+      ]
+    },
+    {
+      "name": "Martian Handling-Machine Pit & Probe",
+      "major": true,
+      "tint": "#0d7c5c",
+      "time": "Day 5 dawn through Day 10 pantry raid",
+      "aliases": ["Briareus spider"],
+      "note": "Works the smelter pit below, then reaches through the wedge to search every room.",
+      "refs": [1, 2, 3],
+      "stops": [
+        "Crater Floor & Smelter Pit", "Pit Rim Shrubbery", "Triangular Peep-Hole Slit", "Wash-up Kitchen",
+        "Scullery & Pump", "Coal Cellar", "Rear Pantry"
+      ],
+      "visits": [
+        {
+          "id": "sheen-martian/crater-smelter",
+          "place": "Crater Floor & Smelter Pit",
+          "label": "Smelts aluminium bars",
+          "locator": "Book II, Ch. 2-3",
+          "note": "Five-legged spider unloads rods, assembles a twin machine, and pours pale bars beside green flame.",
+          "refs": [1, 2]
+        },
+        {
+          "id": "sheen-martian/rim-guard",
+          "place": "Pit Rim Shrubbery",
+          "label": "Tripod stands guard",
+          "locator": "Book II, Ch. 2",
+          "note": "An unmanned fighting-machine towers above broken laurel bushes overlooking the crater rim.",
+          "refs": [1]
+        },
+        {
+          "id": "sheen-martian/peep-glass",
+          "place": "Triangular Peep-Hole Slit",
+          "label": "Eyes peer indoors",
+          "locator": "Book II, Ch. 4",
+          "note": "Drawn by shouts, the handling-machine blocks the wedge and glares inward through curved glass.",
+          "refs": [3]
+        },
+        {
+          "id": "sheen-martian/kitchen-probe",
+          "place": "Wash-up Kitchen",
+          "label": "Extracts Curate body",
+          "locator": "Book II, Ch. 4",
+          "note": "Metallic tentacle feels over beams, studies the head wound, and pulls the clergyman outside.",
+          "refs": [3]
+        },
+        {
+          "id": "sheen-martian/scullery-reach",
+          "place": "Scullery & Pump",
+          "label": "Probes back rooms",
+          "locator": "Book II, Ch. 4",
+          "note": "Sensing another human, the arm stretches past the copper boiler testing every door.",
+          "refs": [3]
+        },
+        {
+          "id": "sheen-martian/cellar-latch",
+          "place": "Coal Cellar",
+          "label": "Tests catch & coal",
+          "locator": "Book II, Ch. 4",
+          "note": "Works the latch open, grazes a hidden boot heel, carries out one coal lump, and slams the door.",
+          "refs": [3]
+        },
+        {
+          "id": "sheen-martian/pantry-raid",
+          "place": "Rear Pantry",
+          "label": "Clears food store",
+          "locator": "Book II, Ch. 4-5",
+          "note": "Rattles biscuit tins, breaks a bottle, and empties every edible scrap before departing.",
+          "refs": [3, 4]
+        }
+      ]
+    }
+  ]
+}

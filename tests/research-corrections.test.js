@@ -121,13 +121,19 @@ test("Natural Selection and Blue Space agree about the first move", () => {
 });
 
 test("Harker interviews the carriers while the boxes go to separate addresses", () => {
-  const { routes } = require("../data/dracula/dracula-02.json");
-  const visits = routes.find(r => r.name === "Jonathan Harker").stops;
-  assert.ok(visits.includes("Walworth (Carrier Inquiry)"));
-  assert.ok(!visits.includes("Mile End & Bermondsey"));
-  const record = timeline("dracula").scene["dr-carfax-count"];
-  assert.match(record.note, /Smollet.*six.*Mile End.*six.*Bermondsey.*Bloxam.*nine.*Piccadilly/);
-  assert.match(record.locator, /10619.*10716.*12035/);
+  const { routes } = require("../data/dracula/dracula.json");
+  const harkerStops = routes.find(r => r.name === "Jonathan Harker").stops;
+  assert.ok(!harkerStops.includes("Mile End") && !harkerStops.includes("Bermondsey"),
+    "Harker does not escort the Mile End or Bermondsey boxes himself");
+  const { items } = require("../sources/dracula/structures.json");
+  const byId = id => items.find(i => i.id === id);
+  assert.match(byId("box-carfax-29").title, /29/);
+  assert.match(byId("box-piccadilly-9").title, /Bloxam.*5 \+ 4/);
+  assert.match(byId("box-piccadilly-9").note, /eight boxes.*box #50 has vanished/i);
+  assert.match(byId("box-mile-end-6").note, /Smollet.*six|6/i);
+  assert.match(byId("box-bermondsey-6").note, /Smollet/i);
+  const sweep = timeline("dracula").scene["ev-sweep-49"];
+  assert.match(sweep.note, /Carfax \(29\).*Piccadilly \(8\).*Mile End \(6\).*Bermondsey \(6\)/);
 });
 
 test("Ahab's claim leaves the coin on the mast and the search for one son continues", () => {

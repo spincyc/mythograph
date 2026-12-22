@@ -15,6 +15,7 @@ Follow this authority order — one owner per concern:
 
 | Topic | Canonical Document | Use For |
 | --- | --- | --- |
+| End-to-end iterative algorithm | [docs/algorithm.md](docs/algorithm.md) | Unified 10-stage corpus-to-visual pipeline (ingestion, extraction, research join, visual fitness, specs, pure rendering, isolated cold visual review, model/effort routing, single-volume & series scaling) |
 | Craft & workflow | [docs/briefs/README.md](docs/briefs/README.md) | End-to-end authoring steps, 8 visual standards, sourcing policy, 4-quadrant visual critique, registration |
 | Form selection & sizing | [docs/briefs/forms.md](docs/briefs/forms.md) | Choosing among the 7 forms, composition rules, sizes, JSON examples, failure modes |
 | Procedural drawing API | [docs/kit.md](docs/kit.md) | `tools/kit/*` shapes/figures/buildings/map/tree/board helpers, genealogy cookbook, plate limits & traps |

@@ -1,0 +1,1348 @@
+{
+  "version": 1,
+  "calendar_basis": "Internal age and interval chronology (1757-1803) reconstructed by C. P. Sanger around the five printed years 1500, 1777, 1778, 1801, and 1802.",
+  "uncertainty_note": "Dates outside those five printed numbers carry derived labels; planned New Year’s Day 1803 marriage stays unperformed at the close.",
+  "travel_note": "Compare reading order against true story order to untangle nested diaries, letters, and frame pauses.",
+  "refs": [
+    "wh-ch01",
+    "wh-ch07",
+    "wh-ch08",
+    "wh-ch32",
+    "wh-ch34",
+    "wh-res-sanger"
+  ],
+  "calendar_seams": [
+    {
+      "id": "seam-printed-years",
+      "title": "Only five years printed explicitly",
+      "description": "Printed year digits are solely 1500 (lintel), 1777/1778 (Ch. 7-8), 1801 (Ch. 1), and 1802 (Ch. 32); every other date relies on age and interval math.",
+      "certainty": "canonical",
+      "locator": "Ch. 1, 7-8, 32",
+      "refs": [
+        "wh-ch01",
+        "wh-ch07",
+        "wh-ch08",
+        "wh-ch32",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "seam-twenty-vs-twentyfive",
+      "title": "Ghost twenty vs diary twenty-five",
+      "description": "The window waif says she wandered twenty years, while Catherine’s Testament diary dates back a quarter century.",
+      "certainty": "canonical",
+      "locator": "Ch. 3, pp. 7, 37",
+      "refs": [
+        "wh-ch03"
+      ]
+    },
+    {
+      "id": "seam-parlour-vs-stairs",
+      "title": "Parlour floor vs stairs seam",
+      "description": "Catherine’s Grange recovery room sits level with the parlour in Ch. 13, yet characters climb stairs to reach her in Ch. 15.",
+      "certainty": "canonical",
+      "locator": "Ch. 13 p. 7; Ch. 15 pp. 4, 34, 43",
+      "refs": [
+        "wh-ch13",
+        "wh-ch15"
+      ]
+    },
+    {
+      "id": "seam-hareton-two-years",
+      "title": "Hareton’s compressed two years",
+      "description": "Nelly claims Hareton gained two years between July at age thirteen and March at age sixteen—about two years eight months.",
+      "certainty": "canonical",
+      "locator": "Ch. 21, p. 20",
+      "refs": [
+        "wh-ch21"
+      ]
+    },
+    {
+      "id": "seam-zillah-fortnight",
+      "title": "Zillah’s fortnight vs month",
+      "description": "Zillah remembers Cathy staying upstairs a fortnight while Cathy herself cries she suffered over a month.",
+      "certainty": "canonical",
+      "locator": "Ch. 30, p. 19",
+      "refs": [
+        "wh-ch30"
+      ]
+    }
+  ],
+  "eras": [
+    {
+      "id": "era-earnshaw-youth",
+      "label": "Foundling & Youth",
+      "dates": "1757-1776",
+      "kind": "era",
+      "t0": 1757,
+      "t1": 1777
+    },
+    {
+      "id": "era-fracture",
+      "label": "Exile & Betrayal",
+      "dates": "1777-1783",
+      "kind": "era",
+      "t0": 1777,
+      "t1": 1783
+    },
+    {
+      "id": "era-climax",
+      "label": "Return & Mortgage",
+      "dates": "1783-1785",
+      "kind": "era",
+      "t0": 1783,
+      "t1": 1785
+    },
+    {
+      "id": "era-second-gen",
+      "label": "Second Generation",
+      "dates": "1785-1801",
+      "kind": "era",
+      "t0": 1785,
+      "t1": 1801.7
+    },
+    {
+      "id": "era-frame-reckoning",
+      "label": "Frame & Reckoning",
+      "dates": "1801-1803",
+      "kind": "era",
+      "t0": 1801.7,
+      "t1": 1803.2
+    }
+  ],
+  "tracks": [
+    {
+      "id": "lockwood-frame",
+      "label": "Lockwood Frame",
+      "kind": "frame"
+    },
+    {
+      "id": "nelly-history",
+      "label": "Nelly’s History",
+      "kind": "narration"
+    },
+    {
+      "id": "embedded-letters",
+      "label": "Diaries & Letters",
+      "kind": "document"
+    },
+    {
+      "id": "earnshaw-heights",
+      "label": "Heights Estate",
+      "kind": "estate"
+    },
+    {
+      "id": "linton-grange",
+      "label": "Grange Estate",
+      "kind": "estate"
+    }
+  ],
+  "spans": [
+    {
+      "id": "span-heathcliff-exile",
+      "label": "Heathcliff’s 3-year absence",
+      "track": "earnshaw-heights",
+      "t0": 1780.6,
+      "t1": 1783.7,
+      "kind": "absence",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Unrecorded years during which Heathcliff gains fortune and gentleman’s bearing.",
+      "locator": "Ch. 9-10",
+      "refs": [
+        "wh-ch09",
+        "wh-ch10"
+      ]
+    },
+    {
+      "id": "span-nelly-grange",
+      "label": "Nelly’s 18 years at Grange",
+      "track": "nelly-history",
+      "t0": 1783.3,
+      "t1": 1802.1,
+      "kind": "service",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Spans Edgar’s marriage, Cathy’s youth, and recall to the Heights in early 1802.",
+      "locator": "Ch. 4, 9, 32",
+      "refs": [
+        "wh-ch04",
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "span-cathy-shelter",
+      "label": "Cathy’s 12 sheltered years",
+      "track": "linton-grange",
+      "t0": 1784.2,
+      "t1": 1797.5,
+      "kind": "childhood",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Edgar keeps young Cathy inside the two-mile walled park without visiting the Heights.",
+      "locator": "Ch. 18",
+      "refs": [
+        "wh-ch18"
+      ]
+    },
+    {
+      "id": "span-lockwood-lease",
+      "label": "Lockwood’s Grange tenancy",
+      "track": "lockwood-frame",
+      "t0": 1801.85,
+      "t1": 1802.75,
+      "kind": "frame",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Covers autumn storm, winter illness, spring departure, and September 1802 epilogue.",
+      "locator": "Ch. 1-34",
+      "refs": [
+        "wh-ch01",
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "span-planned-reunion",
+      "label": "Planned 1803 marriage",
+      "track": "earnshaw-heights",
+      "t0": 1802.72,
+      "t1": 1803.05,
+      "kind": "future",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Scheduled New Year’s Day 1803 union restoring both estates to Hareton and Cathy.",
+      "locator": "Ch. 34",
+      "refs": [
+        "wh-ch34",
+        "wh-res-sanger"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-34",
+      "name": "Lockwood rents Grange",
+      "reading_order": 1,
+      "story_order": 34,
+      "calendar_date": "Nov 1801 (printed)",
+      "t": 1801.85,
+      "era": "era-frame-reckoning",
+      "track": "lockwood-frame",
+      "kind": "frame",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Lockwood rides up to the 1500 carved door and meets Heathcliff and the dogs.",
+      "locator": "Ch. 1",
+      "refs": [
+        "wh-ch01"
+      ]
+    },
+    {
+      "id": "ev-35",
+      "name": "Blizzard & ghost window",
+      "reading_order": 2,
+      "story_order": 35,
+      "calendar_date": "Nov 1801 (printed)",
+      "t": 1801.88,
+      "era": "era-frame-reckoning",
+      "track": "lockwood-frame",
+      "kind": "supernatural",
+      "certainty": "disputed",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Snowbound overnight, Lockwood dreams of Jabez Branderham and grips a weeping child’s wrist.",
+      "locator": "Ch. 2-3",
+      "refs": [
+        "wh-ch02",
+        "wh-ch03"
+      ]
+    },
+    {
+      "id": "ev-07",
+      "name": "Testament marginalia",
+      "reading_order": 3,
+      "story_order": 7,
+      "calendar_date": "Nov 1777 (derived)",
+      "t": 1777.88,
+      "era": "era-fracture",
+      "track": "embedded-letters",
+      "kind": "document",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Locked inside Catherine’s old book roughly twenty-five years before 1801, recounting Joseph’s rainy garret sermon.",
+      "locator": "Ch. 3",
+      "refs": [
+        "wh-ch03",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-01",
+      "name": "Hindley Earnshaw born",
+      "reading_order": 4,
+      "story_order": 1,
+      "calendar_date": "1757 (derived)",
+      "t": 1757.4,
+      "era": "era-earnshaw-youth",
+      "track": "earnshaw-heights",
+      "kind": "birth",
+      "certainty": "inferred",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Earliest generation-two anchor derived from Hindley dying aged twenty-seven in 1784.",
+      "locator": "Ch. 4, 17",
+      "refs": [
+        "wh-ch04",
+        "wh-ch17",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-02",
+      "name": "Edgar Linton born",
+      "reading_order": 5,
+      "story_order": 2,
+      "calendar_date": "1762 (derived)",
+      "t": 1762.4,
+      "era": "era-earnshaw-youth",
+      "track": "linton-grange",
+      "kind": "birth",
+      "certainty": "inferred",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Derived from Nelly’s statement that Edgar could still live to sixty twenty years past 1800.",
+      "locator": "Ch. 22",
+      "refs": [
+        "wh-ch22",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-03",
+      "name": "Catherine Earnshaw born",
+      "reading_order": 6,
+      "story_order": 3,
+      "calendar_date": "c. 1765 (derived)",
+      "t": 1765.4,
+      "era": "era-earnshaw-youth",
+      "track": "earnshaw-heights",
+      "kind": "birth",
+      "certainty": "inferred",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Calculated backward from age twelve in late 1777 and nineteen at death in March 1784.",
+      "locator": "Ch. 4, 6",
+      "refs": [
+        "wh-ch04",
+        "wh-ch06",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-04",
+      "name": "Heathcliff brought from Liverpool",
+      "reading_order": 7,
+      "story_order": 4,
+      "calendar_date": "1771 (derived)",
+      "t": 1771.6,
+      "era": "era-earnshaw-youth",
+      "track": "earnshaw-heights",
+      "kind": "arrival",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Old Mr. Earnshaw walks sixty miles each way and brings home a starving unnamed child.",
+      "locator": "Ch. 4",
+      "refs": [
+        "wh-ch04",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-05",
+      "name": "Mrs. Earnshaw dies; college",
+      "reading_order": 8,
+      "story_order": 5,
+      "calendar_date": "1774 (derived)",
+      "t": 1774.5,
+      "era": "era-earnshaw-youth",
+      "track": "earnshaw-heights",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Hindley is sent away after his mother’s death while Heathcliff dominates Earnshaw’s affection.",
+      "locator": "Ch. 4-5",
+      "refs": [
+        "wh-ch04",
+        "wh-ch05"
+      ]
+    },
+    {
+      "id": "ev-06",
+      "name": "Old Earnshaw dies",
+      "reading_order": 9,
+      "story_order": 6,
+      "calendar_date": "Oct 1777 (printed anchor)",
+      "t": 1777.8,
+      "era": "era-fracture",
+      "track": "earnshaw-heights",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Hindley returns with secret bride Frances and demotes Heathcliff to farm labour.",
+      "locator": "Ch. 5-6",
+      "refs": [
+        "wh-ch05",
+        "wh-ch06"
+      ]
+    },
+    {
+      "id": "ev-08",
+      "name": "Grange window raid",
+      "reading_order": 10,
+      "story_order": 8,
+      "calendar_date": "Nov 1777 (derived)",
+      "t": 1777.91,
+      "era": "era-fracture",
+      "track": "linton-grange",
+      "kind": "turning-point",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Bulldog Skulker bites Catherine beneath the crimson parlour; she stays five weeks inside.",
+      "locator": "Ch. 6-7",
+      "refs": [
+        "wh-ch06",
+        "wh-ch07"
+      ]
+    },
+    {
+      "id": "ev-09",
+      "name": "Christmas flogging & vow",
+      "reading_order": 11,
+      "story_order": 9,
+      "calendar_date": "Dec 1777 (derived)",
+      "t": 1777.97,
+      "era": "era-fracture",
+      "track": "nelly-history",
+      "kind": "conflict",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Clean Heathcliff is locked in the garret and vows to settle scores with Hindley.",
+      "locator": "Ch. 7",
+      "refs": [
+        "wh-ch07"
+      ]
+    },
+    {
+      "id": "ev-10",
+      "name": "Hareton Earnshaw born",
+      "reading_order": 12,
+      "story_order": 10,
+      "calendar_date": "June 1778 (printed)",
+      "t": 1778.45,
+      "era": "era-fracture",
+      "track": "earnshaw-heights",
+      "kind": "birth",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Explicit 1777-1778 text hinge marks the arrival of the rightful yeoman heir.",
+      "locator": "Ch. 8",
+      "refs": [
+        "wh-ch08"
+      ]
+    },
+    {
+      "id": "ev-11",
+      "name": "Frances dies; Hindley falls",
+      "reading_order": 13,
+      "story_order": 11,
+      "calendar_date": "Late 1778 (derived)",
+      "t": 1778.85,
+      "era": "era-fracture",
+      "track": "earnshaw-heights",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Hindley rejects Kenneth’s warning until consumption kills Frances, plunging him into drink.",
+      "locator": "Ch. 8",
+      "refs": [
+        "wh-ch08"
+      ]
+    },
+    {
+      "id": "ev-12",
+      "name": "Kitchen eavesdrop & flight",
+      "reading_order": 14,
+      "story_order": 12,
+      "calendar_date": "1780 (derived)",
+      "t": 1780.6,
+      "era": "era-fracture",
+      "track": "nelly-history",
+      "kind": "betrayal",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Heathcliff overhears only half Catherine’s confession while Nelly stays silent; he vanishes three years.",
+      "locator": "Ch. 9",
+      "refs": [
+        "wh-ch09"
+      ]
+    },
+    {
+      "id": "ev-13",
+      "name": "Old Lintons die of fever",
+      "reading_order": 15,
+      "story_order": 13,
+      "calendar_date": "1780 (derived)",
+      "t": 1780.85,
+      "era": "era-fracture",
+      "track": "linton-grange",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Mary and old Mr. Linton catch Catherine’s delirium fever, leaving Edgar master of the Grange.",
+      "locator": "Ch. 9",
+      "refs": [
+        "wh-ch09"
+      ]
+    },
+    {
+      "id": "ev-14",
+      "name": "Catherine marries Edgar",
+      "reading_order": 16,
+      "story_order": 14,
+      "calendar_date": "Apr 1783 (derived)",
+      "t": 1783.28,
+      "era": "era-climax",
+      "track": "linton-grange",
+      "kind": "marriage",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Held at Gimmerton Chapel; Nelly relocates to Thrushcross Grange as housekeeper.",
+      "locator": "Ch. 9",
+      "refs": [
+        "wh-ch09",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-15",
+      "name": "Heathcliff returns transformed",
+      "reading_order": 17,
+      "story_order": 15,
+      "calendar_date": "Sept 1783 (derived)",
+      "t": 1783.7,
+      "era": "era-climax",
+      "track": "nelly-history",
+      "kind": "arrival",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Arrives polished and monied at dusk, lodging at the Heights to play Hindley at cards.",
+      "locator": "Ch. 10",
+      "refs": [
+        "wh-ch10"
+      ]
+    },
+    {
+      "id": "ev-16",
+      "name": "Library ambush & Isabella",
+      "reading_order": 18,
+      "story_order": 16,
+      "calendar_date": "Oct 1783 (derived)",
+      "t": 1783.82,
+      "era": "era-climax",
+      "track": "linton-grange",
+      "kind": "conflict",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Catherine mocks Isabella’s infatuation; Heathcliff quizzes Nelly on Grange inheritance.",
+      "locator": "Ch. 10-11",
+      "refs": [
+        "wh-ch10",
+        "wh-ch11"
+      ]
+    },
+    {
+      "id": "ev-17",
+      "name": "Fever & Isabella elopes",
+      "reading_order": 19,
+      "story_order": 17,
+      "calendar_date": "Jan 1784 (derived)",
+      "t": 1784.06,
+      "era": "era-climax",
+      "track": "linton-grange",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "After Edgar bans Heathcliff, Catherine enters winter delirium while Isabella slips away by night.",
+      "locator": "Ch. 11-12",
+      "refs": [
+        "wh-ch11",
+        "wh-ch12"
+      ]
+    },
+    {
+      "id": "ev-18",
+      "name": "Isabella’s nested letter",
+      "reading_order": 20,
+      "story_order": 18,
+      "calendar_date": "Feb 1784 (derived)",
+      "t": 1784.14,
+      "era": "era-climax",
+      "track": "embedded-letters",
+      "kind": "document",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "First-person account exposing Hindley’s knife-pistol hatred and Heathcliff’s cold brutality.",
+      "locator": "Ch. 13",
+      "refs": [
+        "wh-ch13"
+      ]
+    },
+    {
+      "id": "ev-19",
+      "name": "Nelly visits Heights",
+      "reading_order": 21,
+      "story_order": 19,
+      "calendar_date": "Mar 1784 (derived)",
+      "t": 1784.18,
+      "era": "era-climax",
+      "track": "nelly-history",
+      "kind": "mission",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Finds squalid Isabella trapped and takes Heathcliff’s short letter for Catherine.",
+      "locator": "Ch. 14",
+      "refs": [
+        "wh-ch14"
+      ]
+    },
+    {
+      "id": "ev-20",
+      "name": "Final Grange embrace",
+      "reading_order": 22,
+      "story_order": 20,
+      "calendar_date": "Mar 16, 1784 (derived)",
+      "t": 1784.21,
+      "era": "era-climax",
+      "track": "nelly-history",
+      "kind": "climax",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Sunday parting between Heathcliff and failing Catherine while the kirk empties.",
+      "locator": "Ch. 15",
+      "refs": [
+        "wh-ch15",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-21",
+      "name": "Cathy born; Catherine dies",
+      "reading_order": 23,
+      "story_order": 21,
+      "calendar_date": "Mar 20, 1784 (derived)",
+      "t": 1784.22,
+      "era": "era-climax",
+      "track": "linton-grange",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Midnight birth of young Cathy precedes Catherine’s death and moor-edge burial.",
+      "locator": "Ch. 16",
+      "refs": [
+        "wh-ch16",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-22",
+      "name": "Isabella flees south",
+      "reading_order": 24,
+      "story_order": 22,
+      "calendar_date": "Mar 23, 1784 (derived)",
+      "t": 1784.23,
+      "era": "era-climax",
+      "track": "linton-grange",
+      "kind": "escape",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "After a knife struggle over breakfast, Isabella smashes her ring and departs for the South.",
+      "locator": "Ch. 17",
+      "refs": [
+        "wh-ch17"
+      ]
+    },
+    {
+      "id": "ev-23",
+      "name": "Hindley dies; mortgage closes",
+      "reading_order": 25,
+      "story_order": 23,
+      "calendar_date": "Sept 1784 (derived)",
+      "t": 1784.72,
+      "era": "era-climax",
+      "track": "earnshaw-heights",
+      "kind": "transfer",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Died aged twenty-seven; Heathcliff holds Wuthering Heights as mortgagee in possession.",
+      "locator": "Ch. 17",
+      "refs": [
+        "wh-ch17",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-24",
+      "name": "Linton Heathcliff born",
+      "reading_order": 26,
+      "story_order": 24,
+      "calendar_date": "Sept 1784 (derived)",
+      "t": 1784.74,
+      "era": "era-climax",
+      "track": "linton-grange",
+      "kind": "birth",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Born in southern England, carrying Old Mr. Linton’s tail-male settlement claim.",
+      "locator": "Ch. 17",
+      "refs": [
+        "wh-ch17",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-25",
+      "name": "Isabella dies; crags trespass",
+      "reading_order": 27,
+      "story_order": 25,
+      "calendar_date": "July 1797 (derived)",
+      "t": 1797.52,
+      "era": "era-second-gen",
+      "track": "earnshaw-heights",
+      "kind": "turning-point",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Age thirteen, Cathy rides toward Penistone Crags while Edgar collects her cousin.",
+      "locator": "Ch. 18",
+      "refs": [
+        "wh-ch18",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-26",
+      "name": "Linton delivered to Heights",
+      "reading_order": 28,
+      "story_order": 26,
+      "calendar_date": "Sept 1797 (derived)",
+      "t": 1797.7,
+      "era": "era-second-gen",
+      "track": "earnshaw-heights",
+      "kind": "arrival",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Heathcliff demands his boy from Edgar’s carriage, sending Nelly across with pony Minny.",
+      "locator": "Ch. 19-20",
+      "refs": [
+        "wh-ch19",
+        "wh-ch20"
+      ]
+    },
+    {
+      "id": "ev-27",
+      "name": "Cathy’s 16th birthday ride",
+      "reading_order": 29,
+      "story_order": 27,
+      "calendar_date": "Mar 20, 1800 (derived)",
+      "t": 1800.22,
+      "era": "era-second-gen",
+      "track": "earnshaw-heights",
+      "kind": "meeting",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Poaching on Heathcliff’s ridge reveals his marriage plot and Nelly’s Hareton age slip.",
+      "locator": "Ch. 21",
+      "refs": [
+        "wh-ch21"
+      ]
+    },
+    {
+      "id": "ev-28",
+      "name": "Secret winter visits tale",
+      "reading_order": 30,
+      "story_order": 28,
+      "calendar_date": "Oct-Dec 1800 (derived)",
+      "t": 1800.88,
+      "era": "era-second-gen",
+      "track": "embedded-letters",
+      "kind": "document",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Cathy narrates her moonlight rides, Hareton’s carved-name humiliation, and book burning.",
+      "locator": "Ch. 22-24",
+      "refs": [
+        "wh-ch22",
+        "wh-ch24"
+      ]
+    },
+    {
+      "id": "ev-29",
+      "name": "Edgar allows moor rides",
+      "reading_order": 31,
+      "story_order": 29,
+      "calendar_date": "June 1801 (derived)",
+      "t": 1801.46,
+      "era": "era-second-gen",
+      "track": "linton-grange",
+      "kind": "turning-point",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Failing Edgar approves weekly summer meetings beside the guide-stone.",
+      "locator": "Ch. 25-26",
+      "refs": [
+        "wh-ch25",
+        "wh-ch26"
+      ]
+    },
+    {
+      "id": "ev-30",
+      "name": "Ambush & forced marriage",
+      "reading_order": 32,
+      "story_order": 30,
+      "calendar_date": "Aug 1801 (derived)",
+      "t": 1801.62,
+      "era": "era-second-gen",
+      "track": "earnshaw-heights",
+      "kind": "transfer",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Cathy and Nelly are locked up five days while Cathy is forced to wed dying Linton.",
+      "locator": "Ch. 27",
+      "refs": [
+        "wh-ch27",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-31",
+      "name": "Edgar dies; Green stalls",
+      "reading_order": 33,
+      "story_order": 31,
+      "calendar_date": "Aug/Sept 1801 (derived)",
+      "t": 1801.68,
+      "era": "era-second-gen",
+      "track": "linton-grange",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Bribed solicitor Mr. Green waits until Edgar dies before arriving, sealing the Grange entail.",
+      "locator": "Ch. 28-29",
+      "refs": [
+        "wh-ch28",
+        "wh-ch29",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-32",
+      "name": "Catherine’s grave opened",
+      "reading_order": 34,
+      "story_order": 32,
+      "calendar_date": "Sept 1801 (derived)",
+      "t": 1801.7,
+      "era": "era-second-gen",
+      "track": "earnshaw-heights",
+      "kind": "supernatural",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Heathcliff pays the sexton to reveal Catherine’s face and promise removable coffin sides.",
+      "locator": "Ch. 29",
+      "refs": [
+        "wh-ch29"
+      ]
+    },
+    {
+      "id": "ev-33",
+      "name": "Linton dies; Zillah’s report",
+      "reading_order": 35,
+      "story_order": 33,
+      "calendar_date": "Oct 1801 (derived)",
+      "t": 1801.78,
+      "era": "era-second-gen",
+      "track": "embedded-letters",
+      "kind": "document",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Linton wills personalty to Heathcliff; Zillah gives a sharp account of Cathy’s bitter widowhood.",
+      "locator": "Ch. 30",
+      "refs": [
+        "wh-ch30",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-36",
+      "name": "Lockwood gives notice",
+      "reading_order": 36,
+      "story_order": 36,
+      "calendar_date": "Jan 1802 (printed)",
+      "t": 1802.04,
+      "era": "era-frame-reckoning",
+      "track": "lockwood-frame",
+      "kind": "frame",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": false,
+      "note": "Returns to the Heights to warn Heathcliff he leaves for London and quits Thrushcross Grange.",
+      "locator": "Ch. 31",
+      "refs": [
+        "wh-ch31"
+      ]
+    },
+    {
+      "id": "ev-37",
+      "name": "Heathcliff dies intestate",
+      "reading_order": 37,
+      "story_order": 37,
+      "calendar_date": "May 1802 (printed)",
+      "t": 1802.38,
+      "era": "era-frame-reckoning",
+      "track": "earnshaw-heights",
+      "kind": "death",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Found dead in Catherine’s rain-soaked box-bed without altering his will, clearing the estate path.",
+      "locator": "Ch. 34",
+      "refs": [
+        "wh-ch34",
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "ev-38",
+      "name": "Return & three headstones",
+      "reading_order": 38,
+      "story_order": 38,
+      "calendar_date": "Sept 1802 (printed)",
+      "t": 1802.72,
+      "era": "era-frame-reckoning",
+      "track": "lockwood-frame",
+      "kind": "frame",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "major": true,
+      "note": "Lockwood finds Cathy teaching Hareton, hears of their New Year’s Day 1803 wedding, and visits the three graves.",
+      "locator": "Ch. 32-34",
+      "refs": [
+        "wh-ch32",
+        "wh-ch34"
+      ]
+    }
+  ],
+  "frame_interruptions": [
+    {
+      "id": "fi-ch01-seacoast",
+      "unit": "u0002",
+      "locator": "Ch. 1, p. 15",
+      "writing_venue": "Wuthering Heights hall",
+      "summary": "Lockwood breaks off his first call to recall last summer’s sea-coast flirtation.",
+      "interrupts_event_id": "ev-34",
+      "refs": [
+        "wh-ch01"
+      ]
+    },
+    {
+      "id": "fi-ch03-dream-gap",
+      "unit": "u0004",
+      "locator": "Ch. 3, pp. 16-31",
+      "writing_venue": "Oak box-bed closet",
+      "summary": "Manuscript gap marks transition from Catherine’s diary to Branderham’s sermon and ghost window.",
+      "interrupts_event_id": "ev-07",
+      "refs": [
+        "wh-ch03"
+      ]
+    },
+    {
+      "id": "fi-ch04-handoff",
+      "unit": "u0005",
+      "locator": "Ch. 4, pp. 17-34",
+      "writing_venue": "Thrushcross Grange sickroom",
+      "summary": "Lockwood realizes living Mrs. Heathcliff is not the ghost before handing narration to Nelly.",
+      "interrupts_event_id": "ev-35",
+      "refs": [
+        "wh-ch04"
+      ]
+    },
+    {
+      "id": "fi-ch07-gruel",
+      "unit": "u0008",
+      "locator": "Ch. 7, pp. 47-61",
+      "writing_venue": "Thrushcross Grange sickroom",
+      "summary": "Nelly apologizes over cold gruel; Lockwood demands full detail before pivoting to 1778.",
+      "interrupts_event_id": "ev-10",
+      "refs": [
+        "wh-ch07"
+      ]
+    },
+    {
+      "id": "fi-ch08-portrait",
+      "unit": "u0009",
+      "locator": "Ch. 8, pp. 16-19",
+      "writing_venue": "Thrushcross Grange hearth",
+      "summary": "Nelly lifts the candle to Edgar’s chimney portrait while noting Catherine’s was moved.",
+      "interrupts_event_id": "ev-11",
+      "refs": [
+        "wh-ch08"
+      ]
+    },
+    {
+      "id": "fi-ch09-clock",
+      "unit": "u0010",
+      "locator": "Ch. 9, pp. 128-129",
+      "writing_venue": "Thrushcross Grange hearth",
+      "summary": "Chimney clock strikes half-past one in the morning, suspending Nelly’s first sitting.",
+      "interrupts_event_id": "ev-14",
+      "refs": [
+        "wh-ch09"
+      ]
+    },
+    {
+      "id": "fi-ch10-illness",
+      "unit": "u0011",
+      "locator": "Ch. 10, pp. 1-11",
+      "writing_venue": "Thrushcross Grange sickroom",
+      "summary": "Four weeks of illness intervene as Heathcliff sends grouse and pays a polite bedside visit.",
+      "interrupts_event_id": "ev-15",
+      "refs": [
+        "wh-ch10"
+      ]
+    },
+    {
+      "id": "fi-ch15-condensed",
+      "unit": "u0016",
+      "locator": "Ch. 15, pp. 2-10",
+      "writing_venue": "Thrushcross Grange sickroom",
+      "summary": "After a week-long pause, Lockwood resumes Nelly’s chronicle in slightly tighter summary.",
+      "interrupts_event_id": "ev-20",
+      "refs": [
+        "wh-ch15"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "cl-01",
+      "from": "ev-35",
+      "to": "ev-07",
+      "kind": "triggers",
+      "label": "diary precedes dream",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Reading Catherine’s old Testament margin primes Lockwood’s nightmare names.",
+      "locator": "Ch. 3",
+      "refs": [
+        "wh-ch03"
+      ]
+    },
+    {
+      "id": "cl-02",
+      "from": "ev-35",
+      "to": "ev-21",
+      "kind": "echo",
+      "label": "ghost echoes 1784 death",
+      "certainty": "inferred",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "The window waif bears Catherine’s married name twenty years after her decline.",
+      "locator": "Ch. 3, 16",
+      "refs": [
+        "wh-ch03",
+        "wh-ch16"
+      ]
+    },
+    {
+      "id": "cl-03",
+      "from": "ev-07",
+      "to": "ev-06",
+      "kind": "records",
+      "label": "after Earnshaw burial",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Written on a rainy Sunday shortly after Old Earnshaw’s funeral.",
+      "locator": "Ch. 3, 5",
+      "refs": [
+        "wh-ch03",
+        "wh-ch05"
+      ]
+    },
+    {
+      "id": "cl-04",
+      "from": "ev-12",
+      "to": "ev-15",
+      "kind": "causes",
+      "label": "exile fuels return",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Half-hearing the kitchen confession drives Heathcliff’s three-year disappearance.",
+      "locator": "Ch. 9-10",
+      "refs": [
+        "wh-ch09",
+        "wh-ch10"
+      ]
+    },
+    {
+      "id": "cl-05",
+      "from": "ev-18",
+      "to": "ev-22",
+      "kind": "foreshadow",
+      "label": "letter predicts flight",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Isabella describes the knife-pistol weapon days before her bloody escape.",
+      "locator": "Ch. 13, 17",
+      "refs": [
+        "wh-ch13",
+        "wh-ch17"
+      ]
+    },
+    {
+      "id": "cl-06",
+      "from": "ev-23",
+      "to": "ev-30",
+      "kind": "parallel",
+      "label": "first estate, then second",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Heathcliff moves from foreclosing Wuthering Heights to forcing the Grange marriage.",
+      "locator": "Ch. 17, 27",
+      "refs": [
+        "wh-ch17",
+        "wh-ch27"
+      ]
+    },
+    {
+      "id": "cl-07",
+      "from": "ev-31",
+      "to": "ev-33",
+      "kind": "causes",
+      "label": "entail passes to son",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Edgar’s death lets Linton hold Thrushcross Grange just long enough to will personalty.",
+      "locator": "Ch. 28, 30",
+      "refs": [
+        "wh-ch28",
+        "wh-ch30"
+      ]
+    },
+    {
+      "id": "cl-08",
+      "from": "ev-32",
+      "to": "ev-37",
+      "kind": "foreshadow",
+      "label": "grave pact precedes end",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Opening Catherine’s grave prepares Heathcliff’s quiet refusal to eat or resist death.",
+      "locator": "Ch. 29, 34",
+      "refs": [
+        "wh-ch29",
+        "wh-ch34"
+      ]
+    },
+    {
+      "id": "cl-09",
+      "from": "ev-28",
+      "to": "ev-38",
+      "kind": "callback",
+      "label": "mocked name redeemed",
+      "certainty": "canonical",
+      "books": [
+        "Wuthering Heights"
+      ],
+      "note": "Cathy later repairs the literacy insult from her moonlight winter visit.",
+      "locator": "Ch. 24, 32",
+      "refs": [
+        "wh-ch24",
+        "wh-ch32"
+      ]
+    }
+  ],
+  "tours": [
+    {
+      "id": "tour-frame-vs-history",
+      "title": "Frame vs. True Sequence",
+      "stops": [
+        "ev-34",
+        "ev-35",
+        "ev-07",
+        "ev-04",
+        "ev-38"
+      ],
+      "note": "See how the first three chapters jump straight into 1801 before rewinding forty-four years to Hindley’s birth and Heathcliff’s arrival."
+    },
+    {
+      "id": "tour-two-deaths-1784",
+      "title": "Spring of 1784",
+      "stops": [
+        "ev-17",
+        "ev-18",
+        "ev-20",
+        "ev-21",
+        "ev-23"
+      ],
+      "note": "Follow eight blistering months from Isabella’s elopement and letter through Catherine’s death to Hindley’s mortgage collapse."
+    },
+    {
+      "id": "tour-property-capture",
+      "title": "How Both Estates Fell",
+      "stops": [
+        "ev-23",
+        "ev-24",
+        "ev-30",
+        "ev-31",
+        "ev-33"
+      ],
+      "note": "Connect mortgage foreclosure, tail-male entailment, a paid solicitor, and a dying minor’s will in one unbroken chain."
+    },
+    {
+      "id": "tour-calendar-seams",
+      "title": "Where the Calendar Slips",
+      "stops": [
+        "ev-06",
+        "ev-10",
+        "ev-27",
+        "ev-33",
+        "ev-37"
+      ],
+      "note": "Compare explicit printed year anchors against Nelly’s compressed interval arithmetic and Zillah’s shortened count."
+    }
+  ]
+}

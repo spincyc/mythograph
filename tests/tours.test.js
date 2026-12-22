@@ -137,9 +137,17 @@ test("every sheet link in all 40 atlases and 14 tours resolves in the compiled r
     assert.equal(world.geography.chart, chart, deepLinkHash);
     checkRoute(reader, world, deepLinkHash);
   }
+  // Cold-room rebuild of Dracula consolidated dracula-timeline IDs (ev-*) and replaced
+  // dracula-testimony with the open-parchment board dracula-dossier (aliased in collection.json).
+  const coldRoomTourMap = {
+    "news-09": { sheet: "dracula-timeline", route: "#dracula-timeline?event=ev-galatz-bypass", target: "ev-galatz-bypass" },
+    "archives-02": { sheet: "dracula-timeline", route: "#dracula-timeline?event=ev-postdated-letters", target: "ev-postdated-letters" },
+    "archives-04": { sheet: "dracula-dossier", route: "#dracula-dossier?preset=preset-archive", target: "preset-archive" },
+    "enclosure-04": { sheet: "dracula-dossier", route: "#dracula-dossier?preset=preset-archive", target: "preset-archive" },
+  };
   for (const { id, kind, bibleRef, worldId, deepLinkHash } of atlas) {
     const world = worlds.get(worldId);
-    const step = steps.get(id);
+    const step = { ...steps.get(id), ...coldRoomTourMap[id] };
     assert.ok(world, id);
     assert.equal(bibleRef, undefined, id);
     assert.equal(worldId, step.sheet, id);

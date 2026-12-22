@@ -86,7 +86,7 @@ const examples = {
   "cast-hierarchy": ["brenin", /Rank 1\. KING BRENIN.*Murdered King.*p\. ix/],
   itinerary: ["s1-troy", /Aeneas.*Troy & Antandros\. departure\. Aeneas’s Tale.*step 0\. Evidence primary\. Books II–III/],
   ledger: ["e1-burglary-offer", /Manse Burglary Commission\. offer\. Fianosther and Cugel.*Unpaid instigation.*Evidence primary/],
-  testimony: ["act-harker-compose", /Jonathan Harker\. compose\. Jonathan’s shorthand journal.*earth-boxes in shorthand\. Evidence primary/],
+  testimony: ["act-tablet", /Adso\. transcribe\. Venantius’s Cipher\. Copies only the signs revealed by heat onto his tablet\. Evidence primary\. Day 2 · Compline/],
   forks: ["tr-kraft-ms", /to Bruno Tried in Rome.*reported\. Condition Unfinished.*Witness Fellowes Kraft MS\. Evidence primary/],
   score: ["bb-1000", /Big Ben & Street Cues\. Line 4\. Big Ben.*Marking f\. Evidence inferred.*pp\. 4–5/],
   concordance: ["cell:doubloon:ch-36", /Quarter-Deck\. doubloon\. Matches 0\. Tokens 2846\. Evidence primary/],
@@ -106,7 +106,7 @@ test("all live sheet and diagram descriptions are deterministic plain text", () 
       assert.equal(text, hitSummary(g, { item }));
       assert.doesNotMatch(text, /\[object Object\]|\b(?:undefined|null|NaN)\b|<\/?\w+[^>]*>/, item.id);
     }
-    if (fixtures.some(f => f.sheet === w.id) || w.id === "firefall-phase") {
+    if (fixtures.some(f => f.sheet === w.id) || w.id === "firefall-phase" || w.id === "name-of-the-rose-testimony") {
       const [id, expected] = examples[g.archetype];
       const item = geom.hitById.get(id);
       assert.ok(item, id);

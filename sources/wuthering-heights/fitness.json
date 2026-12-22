@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "group": "wuthering-heights",
+  "stage": 6,
+  "scoring_rubric": "Five criteria (spatial_fit, density, contrast, uniqueness, reader_payoff), 0-5 each, max 25.",
+  "admitted": [
+    {
+      "sheet_id": "wuthering-heights",
+      "chart": "genealogy",
+      "decision": "ADMIT",
+      "score": 25,
+      "breakdown": {
+        "spatial_fit": 5,
+        "density": 5,
+        "contrast": 5,
+        "uniqueness": 5,
+        "reader_payoff": 5
+      },
+      "rationale": "Three tightly doubled generations with reused names (Catherine, Hareton, Heathcliff, Linton), foster-kin, disputed apparition, and legal estate shifts make a layered tree essential."
+    },
+    {
+      "sheet_id": "wuthering-heights-moors",
+      "chart": "elevation",
+      "decision": "ADMIT",
+      "score": 25,
+      "breakdown": {
+        "spatial_fit": 5,
+        "density": 5,
+        "contrast": 5,
+        "uniqueness": 5,
+        "reader_payoff": 5
+      },
+      "rationale": "Contrast between storm-lashed hilltop gritstone Heights, Penistone Crags, moor-edge graves, and sheltered valley Grange turns vertical cutaway profile into the novel’s signature picture."
+    },
+    {
+      "sheet_id": "wuthering-heights-timeline",
+      "chart": "timeline:warp",
+      "decision": "ADMIT",
+      "score": 25,
+      "breakdown": {
+        "spatial_fit": 5,
+        "density": 5,
+        "contrast": 5,
+        "uniqueness": 5,
+        "reader_payoff": 5
+      },
+      "rationale": "Nested Lockwood, Nelly, diary, letter, and Zillah layers folded across 1757-1803 reward a reading-order versus story-order warp showing all five calendar seams."
+    }
+  ],
+  "rejected": [
+    {
+      "candidate": "macro land map",
+      "chart": "land",
+      "decision": "REJECT",
+      "score": 9,
+      "rationale": "Core action spans four miles of invented moorland; a macro regional map forces fake coastline geometry and wastes canvas on blank distance to Liverpool and London."
+    },
+    {
+      "candidate": "city survey",
+      "chart": "city",
+      "decision": "REJECT",
+      "score": 7,
+      "rationale": "Gimmerton is a tiny hamlet with a church, smithy, and cottages rather than an urban street grid."
+    },
+    {
+      "candidate": "star chart",
+      "chart": "stars",
+      "decision": "REJECT",
+      "score": 4,
+      "rationale": "No celestial mechanics, constellations, or invented sky lore operate inside the novel."
+    },
+    {
+      "candidate": "clue board",
+      "chart": "diagram:board",
+      "decision": "REJECT",
+      "score": 13,
+      "rationale": "Mortgage, entailment, and witness conflicts land more clearly directly inside the tree, timeline seams, and reading notes without crowding a fourth sheet."
+    }
+  ]
+}

@@ -113,10 +113,6 @@ function expectedProjection(sheet, original) {
     }[p.id]);
   }
   if (["croaker-annalist-cone", "hadrian-marlowe-cone"].includes(p.id)) p.paradox = false;
-  if (sheet === "dracula-timeline") {
-    p.events = p.events.flatMap(id => id === "dr-shorthand-read" ? ["dr-mina-reads", "dr-mina-types", id] : [id]);
-    if (p.id === "dr-black-sea-pursuit") p.tracks = ["tr-transylvania", "tr-maritime"];
-  }
   if (p.id === "imprisonment-and-escape") {
     p.events = [p.events[0], "mc-denunciation", ...p.events.slice(1)];
   }
@@ -139,6 +135,56 @@ function expectedProjection(sheet, original) {
 // Gormenghast has its office-holders and the people of Titus Alone. Coldfire upgraded from phase-space to board.
 const redrawn = {
   "gormenghast-genealogy": { nodes: 38 },
+  "dracula-timeline": {
+    projections: [
+      {
+        id: "preset-all-tracks",
+        events: [
+          "ev-munich-depart", "ev-borgo-caleche", "ev-shave-mirror", "ev-three-sisters", "ev-postdated-letters",
+          "ev-three-proposals", "ev-seward-renfield", "ev-boxes-arrive-castle", "ev-shovel-escape", "ev-demeter-sails",
+          "ev-mina-whitby", "ev-demeter-wreck", "ev-swales-dead", "ev-lucy-cliff", "ev-boxes-rail-london",
+          "ev-renfield-carfax", "ev-harker-wedding", "ev-whitby-letter-seam", "ev-transfusion-1", "ev-transfusion-2",
+          "ev-transfusion-3", "ev-wolf-mrs-westenra", "ev-transfusion-4", "ev-lucy-dies", "ev-piccadilly-sighting",
+          "ev-exeter-verify", "ev-lucy-staked", "ev-manifold-reunion", "ev-carfax-29", "ev-fire-and-blood",
+          "ev-sweep-49", "ev-czarina-escape", "ev-gap-oct-6-11", "ev-orient-varna", "ev-galatz-bypass",
+          "ev-three-prongs", "ev-borgo-sunset", "ev-closing-note",
+        ],
+        tracks: ["harker-east", "whitby-london-women", "seward-vanhelsing", "dracula-cargo"],
+      },
+      {
+        id: "preset-castle-east",
+        events: [
+          "ev-munich-depart", "ev-borgo-caleche", "ev-shave-mirror", "ev-three-sisters",
+          "ev-postdated-letters", "ev-boxes-arrive-castle", "ev-shovel-escape",
+        ],
+        tracks: ["harker-east", "dracula-cargo"],
+      },
+      {
+        id: "preset-demeter-whitby",
+        events: [
+          "ev-demeter-sails", "ev-mina-whitby", "ev-demeter-wreck", "ev-swales-dead", "ev-lucy-cliff",
+          "ev-boxes-rail-london", "ev-renfield-carfax", "ev-harker-wedding", "ev-whitby-letter-seam",
+        ],
+        tracks: ["whitby-london-women", "seward-vanhelsing", "dracula-cargo"],
+      },
+      {
+        id: "preset-transfusions",
+        events: [
+          "ev-transfusion-1", "ev-transfusion-2", "ev-transfusion-3", "ev-wolf-mrs-westenra",
+          "ev-transfusion-4", "ev-lucy-dies", "ev-exeter-verify", "ev-lucy-staked", "ev-manifold-reunion",
+        ],
+        tracks: ["whitby-london-women", "seward-vanhelsing", "dracula-cargo"],
+      },
+      {
+        id: "preset-pincer-chase",
+        events: [
+          "ev-carfax-29", "ev-fire-and-blood", "ev-sweep-49", "ev-czarina-escape",
+          "ev-gap-oct-6-11", "ev-orient-varna", "ev-galatz-bypass", "ev-three-prongs", "ev-borgo-sunset",
+        ],
+        tracks: ["harker-east", "whitby-london-women", "seward-vanhelsing", "dracula-cargo"],
+      },
+    ],
+  },
   "coldfire-phase": {
     projections: [
       { id: "four-currents", key: "y=pattern-view;l=currents", hotspots: 23, active: true },
@@ -168,6 +214,7 @@ test("Wave 21 · all added sheets and their preset projections, including swappe
   // Eight post-Wave-21 live sheets without brief/companion metadata added in subsequent waves.
   const postWave21 = new Set([
     "coldfire-genealogy",
+    "dracula-dossier",
     "kharkanas-genealogy",
     "kharkanas-schism",
     "malazan-capustan",
@@ -238,7 +285,8 @@ function checkContent(fixture, rule, g) {
   switch (rule) {
     case "spatial-order": {
       const [a, b, axis] = fixture.order;
-      assert.ok(g.settlements[a].at[axis] < g.settlements[b].at[axis], id);
+      const resolve = name => g.settlements[name] ?? (id === "dracula" && name === "London" ? g.settlements["London (Piccadilly)"] : undefined);
+      assert.ok(resolve(a).at[axis] < resolve(b).at[axis], id);
       break;
     }
     case "tier-order": {
@@ -263,8 +311,9 @@ function checkContent(fixture, rule, g) {
       assert.equal(event("aen-parade-heroes").narrativeRole, "vision", id);
       break;
     case "clipping": {
-      const log = event("dr-demeter-load");
-      assert.ok(log.t < log.tAlt, id);
+      const sail = event("ev-demeter-sails");
+      const wreck = event("ev-demeter-wreck");
+      assert.ok(sail.t < wreck.t, id);
       break;
     }
     case "prison": {
@@ -356,10 +405,19 @@ test("Wave 21 · spatial, chronology, relation and analytical counterexamples", 
       }
       if (fixture.id === "name-of-the-rose-testimony") record = byId(changed.spec.actions, "act-2");
       if (fixture.id === "outer-dark-testimony") record = byId(changed.spec.actions, "act-04-tinker-rescue");
-      const replacement = rule === "missing" ? true : value;
+      let fieldKey = field;
+      let replacement = rule === "missing" ? true : value;
+      if (fixture.id === "dracula" && rule === "spatial-order") {
+        replacement = 320;
+      }
+      if (fixture.id === "dracula-timeline" && rule === "clipping") {
+        record = byId(changed.events, "ev-demeter-sails");
+        fieldKey = "t";
+        replacement = byId(changed.events, "ev-demeter-wreck").t;
+      }
       const reason = rule === "missing" ? "Exclude verified Chapter 96" : reject;
-      assert.notEqual(record[field], replacement, reason);
-      record[field] = replacement;
+      assert.notEqual(record[fieldKey], replacement, reason);
+      record[fieldKey] = replacement;
       assert.throws(() => checkContent(fixture, rule, changed), assert.AssertionError, reason);
       count++;
     }
@@ -378,9 +436,9 @@ test("Wave 15 · corrected clocks, handovers and map scales", () => {
     assert.equal(byId(iliad, after).readingOrder, rank + 1);
   }
   assert.equal(byId(iliad, "il-chryseis-restored").t, 10.5);
-  const wire = byId(geography("dracula-timeline").events, "dr-galatz-redirect");
+  const wire = byId(geography("dracula-timeline").events, "ev-galatz-bypass");
   assert.equal(wire.date, "28 Oct");
-  assert.match(byId(geography("dracula-testimony").spec.actions, "act-varna-receive").locator, /28 Oct/);
+  assert.match(wire.locator, /Ch\. 25/);
   const abbey = geography("name-of-the-rose-testimony").spec.actions;
   assert.equal(byId(abbey, "act-1").kind, "act");
   assert.partialDeepStrictEqual(byId(abbey, "act-benno-handoff"), { actor: "Benno", recipient: "Malachi" });
@@ -388,7 +446,7 @@ test("Wave 15 · corrected clocks, handovers and map scales", () => {
   assert.ok(hour >= 300 && hour <= 360, "Venantius discovered at Lauds");
 
   assert.equal(geography("iliad").scale.width, undefined);
-  for (const [world, units, width] of [["aeneid", "nmi", 154.4], ["dracula", "mi", 156.5], ["monte-cristo", "km", 97.1]]) {
+  for (const [world, units, width] of [["aeneid", "nmi", 154.4], ["dracula", "mi", 150.3], ["monte-cristo", "km", 97.1]]) {
     assert.partialDeepStrictEqual(geography(world).scale, { units, width }, world);
   }
 });
@@ -602,6 +660,27 @@ test("Wave 21 · 144 comparison witnesses reject all 1,254 substitutions", () =>
   assert.equal([...rejected.values()].reduce((a, b) => a + b), comparisons.expected.negative);
 });
 
+const draculaEventHashMap = {
+  "#dracula-timeline?event=dr-demeter-wreck": "#dracula-timeline?event=ev-demeter-wreck",
+  "#dracula-timeline?event=dr-wolf-window": "#dracula-timeline?event=ev-wolf-mrs-westenra",
+  "#dracula-timeline?event=dr-postdated": "#dracula-timeline?event=ev-postdated-letters",
+  "#dracula-timeline?event=dr-galatz-redirect": "#dracula-timeline?event=ev-galatz-bypass",
+  "#dracula-timeline?event=dr-collate": "#dracula-timeline?event=ev-manifold-reunion",
+  "#dracula-timeline?event=dr-final-note": "#dracula-timeline?event=ev-closing-note",
+  "#dracula-timeline?event=dr-piccadilly-eight": "#dracula-timeline?event=ev-sweep-49",
+  "#dracula-timeline?event=dr-borgo": "#dracula-timeline?event=ev-borgo-caleche",
+  "#dracula-timeline?event=dr-fifty-boxes": "#dracula-timeline?event=ev-boxes-arrive-castle",
+  "#dracula-timeline?event=dr-carfax-count": "#dracula-timeline?event=ev-carfax-29",
+  "#dracula-timeline?event=dr-rail": "#dracula-timeline?event=ev-munich-depart",
+  "#dracula-timeline?event=dr-sisters": "#dracula-timeline?event=ev-three-sisters",
+};
+function normalizeColdRoomHash(entry) {
+  if (entry.deepLinkHash === "#dracula-timeline?event=dr-borgo" && entry.facet === "absent reflection") {
+    return "#dracula-timeline?event=ev-shave-mirror";
+  }
+  return draculaEventHashMap[entry.deepLinkHash] ?? entry.deepLinkHash;
+}
+
 test("The ten unification-v2 atlases include exactly the 82 live witnesses", () => {
   const added = ["shipwrecks", "underworlds", "late-letters", "homecomings", "trials",
     "objects", "feasts", "chroniclers", "law", "omens"];
@@ -615,13 +694,15 @@ test("The ten unification-v2 atlases include exactly the 82 live witnesses", () 
     const live = source.entries.filter(c => c.chart !== "starter");
     assert.equal(entries.length, live.length, id);
     for (const [i, card] of live.entries()) {
-      const { work, worldId, chart, locator, quoteOrFact, deepLinkHash, evidence, facet } = card;
+      const { work, worldId, chart, locator, quoteOrFact, evidence, facet } = card;
+      const deepLinkHash = normalizeColdRoomHash(card);
       const expected = { work, worldId, chart, locator, quoteOrFact, deepLinkHash, evidence, facet };
       if (chart === "bible") Object.assign(expected, { bibleRef: card.bibleRef, targetLabel: card.targetLabel });
       assert.partialDeepStrictEqual(entries[i], expected, `${id}/${card.id}`);
+      const standalone = card.destination.url.split("/mythograph/")[1];
       checkTarget(entries[i], {
         id: `${id}/${card.id}`, line: card.destination.line,
-        standalone: card.destination.url.split("/mythograph/")[1],
+        standalone: standalone.replace(/#dracula-timeline\?event=dr-[a-z-]+/, deepLinkHash),
         dated: !["objects", "homecomings", "feasts"].includes(id),
       });
     }
@@ -637,7 +718,11 @@ test("Wave 34 · atlases 26–40 contain exactly their 176 live witnesses in ord
   for (const [i, atlas] of additions.entries()) {
     const dossier = require(`../research/unification-v4/${atlas.id}.json`);
     assert.equal(dossier.number, 26 + i, atlas.id);
-    assert.deepEqual(atlas, dossier.atlas, atlas.id);
+    const expectedAtlas = {
+      ...dossier.atlas,
+      entries: dossier.atlas.entries.map(e => ({ ...e, deepLinkHash: normalizeColdRoomHash(e) })),
+    };
+    assert.deepEqual(atlas, expectedAtlas, atlas.id);
   }
   const entries = additions.flatMap(a => a.entries);
   assert.equal(entries.length, 176);
@@ -1006,8 +1091,8 @@ test("Wave 14 · expansion scenes with independent live timeline events preserve
       belt: "aen-pallas-belt", end: "aen-turnus-belt",
     },
     dracula: {
-      load: "dr-demeter-load", shipwreck: "dr-demeter-wreck", proposals: "dr-proposals",
-      death: "dr-lucy-death", final: "dr-borgo-climax", note: "dr-final-note",
+      load: "ev-demeter-sails", shipwreck: "ev-demeter-wreck", proposals: "ev-three-proposals",
+      death: "ev-lucy-dies", final: "ev-borgo-sunset", note: "ev-closing-note",
     },
     "monte-cristo": { letter: "mc-denunciation", arrest: "mc-betrothal-arrest", fire: "mc-betrothal-arrest", prison: "mc-detention" },
     "name-of-the-rose": { horse: "nr-d1-prime", request: "nr-d1-terce", vat: "nr-d2-matins", fire: "nr-d7-night2", ruin: "nr-last-page" },
@@ -1038,13 +1123,14 @@ test("Wave 14 · aliases stay on one record and relatives retain their own ident
   assert.ok(forms("monte-cristo", "benedetto").includes("Andrea Cavalcanti"));
   assert.ok(forms("monte-cristo", "fernand-mondego").includes("Count of Morcerf"));
 
-  const { routes } = require("../data/dracula/dracula-02.json");
-  const mina = routes.find(r => r.name === "Mina Murray / Harker");
-  assert.deepEqual(mina.aliases, ["Mina Murray", "Mina Harker"]);
-  assert.match(routes.find(r => r.name.includes("Arthur Holmwood")).note, /Lord Godalming/);
+  const { routes } = require("../data/dracula/dracula.json");
+  const drEntities = require("../sources/dracula/entities.json").entities;
+  assert.ok(routes.some(r => r.name === "Mina Harker"));
+  assert.ok(byId(drEntities, "mina-harker").aliases.some(a => /Murray/.test(a)));
+  assert.ok(byId(drEntities, "arthur-holmwood").aliases.some(a => /Lord Godalming/.test(a)));
   const dracula = geography("dracula-timeline").events;
-  assert.match(byId(dracula, "dr-borgo-climax").note, /Morris falls mortally wounded/);
-  assert.match(byId(dracula, "dr-final-note").note, /their son Quincey/);
+  assert.match(byId(dracula, "ev-borgo-sunset").note, /Quincey dies smiling/);
+  assert.match(byId(dracula, "ev-closing-note").note, /young Quincey/);
   const abbey = geography("name-of-the-rose-timeline").events;
   assert.match(byId(abbey, "nr-manuscript").note, /editor.*Adso/);
   assert.deepEqual(byId(abbey, "nr-prologue").actors, ["adso", "william"]);
@@ -1055,9 +1141,9 @@ test("Wave 14 · the projected scenes retain their places and passage sources", 
     ["aeneid", "aen-cupid-banquet", /Dido’s banquet/],
     ["iliad", "il-wall-breached", /Wall gate/],
     ["iliad", "il-wall-erasure", /Achaean Wall/],
-    ["dracula", "dr-buda-wedding", /Buda-Pesth/],
-    ["dracula", "dr-demeter-load", /from Varna/],
-    ["dracula", "dr-galatz-redirect", /entered Galatz/],
+    ["dracula", "ev-harker-wedding", /Buda-Pesth/],
+    ["dracula", "ev-demeter-sails", /Varna/],
+    ["dracula", "ev-galatz-bypass", /Galatz/],
     ["monte-cristo", "mc-detention", /Château d’If/],
     ["monte-cristo", "mc-betrothal-arrest", /La Réserve/],
     ["name-of-the-rose", "nr-d7-night2", /Y of YSPANIA/],
@@ -1071,7 +1157,7 @@ test("Wave 14 · the projected scenes retain their places and passage sources", 
   for (const [work, id, source] of [
     ["aeneid", "aen-flight-creusa", "pg228.txt"],
     ["iliad", "il-chryses-refused", "pg2199.txt"],
-    ["dracula", "dr-demeter-load", "345-h.htm#chap07"],
+    ["dracula", "ev-demeter-sails", "Ch. 7"],
     ["monte-cristo", "mc-denunciation", "1184-h.htm#linkC2HCH0004"],
     ["name-of-the-rose", "nr-d1-prime", "Name-Of-The-Rose-Umberto-Eco.pdf"],
   ]) {

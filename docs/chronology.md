@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,765 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,783 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1663 connections, including 274 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1677 connections, including 274 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -54,7 +54,7 @@ The reader’s **Links** view lets you inspect 1663 connections, including 274 j
 | [Mrs Dalloway](#mrs-dalloway) | clock | 1 overview, 3 parts | 35 | 11 |
 | [The Cemetery of Forgotten Books](#zafon) | warp · narrative | 4 books | 47 | 13 |
 | [The Count of Monte Cristo](#monte-cristo) | chronicle | 3 parts | 39 | 8 |
-| [Dracula](#dracula) | chronicle | 3 parts | 35 | 11 |
+| [Dracula](#dracula) | braid | 1 book | 38 | 12 |
 | [The Name of the Rose](#name-of-the-rose) | clock | 3 parts | 42 | 12 |
 | [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 37 | 15 |
 | [Blood Meridian](#blood-meridian) | chronicle | 1 book | 38 | 5 |
@@ -166,10 +166,11 @@ The reader’s **Links** view lets you inspect 1663 connections, including 274 j
 | [City of Last Chances](#tyrant-philosophers) | chronicle | 1 book | 58 | 8 |
 | [Lives of Bitter Rain](#tyrant-philosophers-window) | chronicle | 1 book | 55 | 6 |
 | [Under Heaven](#under-heaven) | chronicle | 1 book | 72 | 14 |
-| [The War of the Worlds](#war-worlds) | braid | 1 book | 59 | 8 |
+| [The War of the Worlds](#war-worlds) | braid | 1 book | 36 | 12 |
 | [Water Margin](#water-margin) | chronicle | 1 book | 72 | 12 |
 | [Winesburg, Ohio](#winesburg) | warp · narrative | 1 book | 97 | 10 |
 | [Written on the Dark](#written-on-the-dark) | braid | 1 book | 69 | 11 |
+| [Wuthering Heights](#wuthering-heights) | warp · narrative | 1 book | 38 | 9 |
 | [Ysabel](#ysabel) | chronicle | 1 book | 111 | 19 |
 
 <!-- /guide -->
@@ -1733,13 +1734,13 @@ A slot is a scene or a recollection. Width does not measure duration. The northe
 <a id="war-worlds"></a>
 ## [The War of the Worlds](../data/war-worlds-timeline/geography.json)
 
-The numbers follow I.1–17 and II.1–10. Each band arranges scenes by their local sequence. I.15, lines 2921–24 of Gutenberg 36, explicitly pairs the conversation in the meadow and the sight of refugees on Westminster Bridge.
+Internal day count (Friday Day 1 through Primrose Hill Day ~21) aligned to unstated summer month and 1894-to-post-war bookends.
 
-Trace the return from the steamer on Wednesday to the Halliford window on Sunday night. The narrator’s days in Sheen count from the impact. He cannot reconstruct a path through the three days lost after Primrose Hill.
+Book I shifts to the narrator’s brother in London for Chapter 14, loops back to Sunday night in Chapter 15, then finishes the coastal flight through Chapter 17.
 
-Spacing carries no duration. Weekdays on the axis belong to the flight. The day count at Sheen runs independently. Reports appear when received or sent, reconstructions at the scenes recalled. The red diamonds mark explicit coincidences in I.15 and II.9.
+No exact calendar year or month is printed in Book I, Ch. 1-5; Day 1 starts on a Friday morning, with Sheen spanning fifteen days inside Book II. Key seams: unstated year and month, Ch. 14–17 jump-back, six-year frame.
 
-[Source 1](<https://www.gutenberg.org/cache/epub/36/pg36.txt>) · [Source 14](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap13>) · [Source 15](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap15>) · [Source 18](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap17>) · [Source 19](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap18>) · [Source 27](<https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap26>)
+[Source 2](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 1>) · [Source 15](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 14>) · [Source 16](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 15>) · [Source 23](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 5>) · [Source 29](<David Y. Hughes and Harry M. Geduld, A Critical Edition of The War of the Worlds (Indiana University Press, 1993)>) · [Source 5](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 4>) · [Source 10](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 9>) · [Source 14](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 13>) · [Source 17](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 16>) · [Source 19](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 17>) · [Source 28](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 10>) · [Source 3](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 2>) · [Source 4](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 3>) · [Source 6](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 5>) · [Source 20](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 2>) · [Source 24](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 6>) · [Source 13](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 12>) · [Source 18](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 1>) · [Source 26](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 8>) · [Source 27](<H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 9>)
 
 <a id="water-margin"></a>
 ## [Water Margin](../data/water-margin-timeline/geography.json)
@@ -1769,6 +1770,17 @@ Reading order returns to the third bells and leaps ahead to the fall of Sarantiu
 The bells give no clock hour. Thierry plans to go but stays on p. 114. De Vaux renews his warning on p. 118. Neither passage dates his departure. Page 125 confirms the flight reported by Publishers Weekly.
 
 [Source 1](<https://www.penguinrandomhouseretail.com/book/?isbn=9780593954034>) · [Source 3](<https://www.everand.com/book/861423409/Written-on-the-Dark>) · [Source 18](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA114&vq=leave>) · [Source 19](<https://books.google.com/books?id=ULZDEQAAQBAJ&pg=PA114&vq=left+Orane>) · [Source 26](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA118&vq=leave>) · [Source 69](<https://www2.publishersweekly.com/978-0-593-95398-3>) · [Source 28](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA125&vq=de+Thunier>) · [Source 45](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA197&vq=Peire>) · [Source 27](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA131&vq=Marina>) · [Source 57](<https://books.google.com/books?id=ShKyEQAAQBAJ&pg=PA297&vq=Sarantium>) · [Source 65](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=years+before>) · [Source 66](<https://books.google.com/books?id=eSIdEQAAQBAJ&pg=PA299&vq=Colle+remained>)
+
+<a id="wuthering-heights"></a>
+## [Wuthering Heights](../data/wuthering-heights-timeline/geography.json)
+
+Internal age and interval chronology (1757-1803) reconstructed by C. P. Sanger around the five printed years 1500, 1777, 1778, 1801, and 1802.
+
+Compare reading order against true story order to untangle nested diaries, letters, and frame pauses. 8 frame pauses mark Ch. 1, Ch. 3, Ch. 4, Ch. 7, Ch. 8, Ch. 9, Ch. 10, Ch. 15.
+
+Dates outside those five printed numbers carry derived labels; planned New Year’s Day 1803 marriage stays unperformed at the close. Seams: Only five years printed explicitly; Ghost twenty vs diary twenty-five; Parlour floor vs stairs seam; Hareton’s compressed two years; Zillah’s fortnight vs month.
+
+[Source 1](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 1>) · [Source 10](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 7>) · [Source 11](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 8>) · [Source 33](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 32>) · [Source 32](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 34>) · [Source 4](<C. P. Sanger, The Structure of Wuthering Heights (Hogarth Press, 1926)>) · [Source 3](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 3>) · [Source 16](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 13>) · [Source 18](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 15>) · [Source 23](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 21>) · [Source 30](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 30>) · [Source 5](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 4>) · [Source 12](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 9>) · [Source 13](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 10>) · [Source 20](<Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 18>)
 
 <a id="ysabel"></a>
 ## [Ysabel](../data/ysabel-timeline/geography.json)

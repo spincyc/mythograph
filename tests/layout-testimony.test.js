@@ -5,7 +5,7 @@ const { normalizeSpec } = require("../atlas/render/diagram-11-testimony");
 const { compile } = require("../tools/data");
 const { marks } = require("../tools/review");
 
-const ids = ["dracula", "name-of-the-rose", "outer-dark", "vineland"].map(id => id + "-testimony");
+const ids = ["name-of-the-rose", "outer-dark", "vineland"].map(id => id + "-testimony");
 const { worlds } = compile({ ids });
 
 // Sample the reviewer's flattened curves at one-unit intervals. The small
@@ -49,7 +49,7 @@ test("transmission lines clear the cards and each edge selects the right step on
 });
 
 test("tracing a carrier and filtering firsthand access dim different steps without moving their hits", () => {
-  const w = worlds.find(w => w.id === "dracula-testimony");
+  const w = worlds.find(w => w.id === "name-of-the-rose-testimony");
   const draw = dynamicView => diagram.buildScene(w.styles.parchment, w.geography, null, w, { dynamicView });
   const base = draw(null);
   const edges = scene => scene.hits.filter(h => h.meta.kind === "edge");
@@ -58,14 +58,15 @@ test("tracing a carrier and filtering firsthand access dim different steps witho
     const card = scene.cmds.find(c => c.op === "rect" && c.x === h.x && c.y === h.y);
     return (card.opacity ?? 1) === 1;
   };
-  for (const [view, writing, coercion] of [
-    [{ focusId: "postdated-letters" }, false, true],
+  for (const [view, cipherCopy, warningHeard] of [
+    [{ focusId: "cipher" }, true, false],
     [{ mode: "firsthand-only" }, true, false],
-    [{ focusId: "postdated-letters", mode: "firsthand-only" }, false, false],
+    [{ focusId: "alinardo-warning" }, false, true],
+    [{ focusId: "alinardo-warning", mode: "firsthand-only" }, false, false],
   ]) {
     const scene = draw(view);
-    assert.equal(active(scene, "act-harker-compose"), writing);
-    assert.equal(active(scene, "act-forged-letters"), coercion);
+    assert.equal(active(scene, "act-tablet"), cipherCopy);
+    assert.equal(active(scene, "act-4"), warningHeard);
     assert.deepEqual(edges(scene), edges(base));
   }
 });

@@ -1,5 +1,8 @@
 # Mythograph Full-Text Cold-Room Artifact Creation Protocol
 
+> [!IMPORTANT]
+> **Unified Iterative Algorithm (v2.0):** For the complete 10-stage agent-agnostic pipeline — incorporating corpus ingestion, post-distillation deep internet & multi-source research enrichment, the recursive Volume-Intimate + Series-Spanning Visual Fitness Sequence, model/effort tier routing, and context-isolated Cold Visual Review — see [`docs/algorithm.md`](../../../docs/algorithm.md). This document remains the detailed Stage 0–5 primary-text cold-room reference and template index.
+
 This protocol governs creating or completely rewriting Mythograph artifacts for any book whose **complete primary text** is available in the paired private primary-text workspace (`$CORPUS_DIR`).
 
 It replaces patch-on-legacy "diff crawls" — which empirically left **83%–89% of artifact data identical** to pre-crawl web-summary stubs even after ingesting the full novel — with a strict, six-stage, chapter-by-chapter cold-room pipeline.

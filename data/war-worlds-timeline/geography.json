@@ -1,1791 +1,2194 @@
 {
   "chart": "timeline",
-  "note": "The numbers follow the chapters. Read across a band for the order of its scenes. The brothers share a Sunday evening in I.15. At the end of Book I the younger man has taken ship. Book II finds the older one still indoors on Sunday night.",
-  "sources": [
-    "https://www.gutenberg.org/cache/epub/36/pg36.txt",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap01",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap02",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap03",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap04",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap05",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap06",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap07",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap08",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap09",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap10",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap11",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap12",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap13",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap15",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap14",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap16",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap17",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap18",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap19",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap20",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap21",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap22",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap23",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap24",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap25",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap26",
-    "https://www.gutenberg.org/cache/epub/36/pg36-images.html#chap27"
-  ],
   "archetype": "braid",
-  "calendar": "Two brothers and the news of the invasion",
-  "cartouche": [320, 36],
-  "regions": [
-    { "id": "record", "label": "Reconstruction", "sublabel": "Looking back", "tint": "#634b75" },
-    { "id": "reports", "label": "Reports", "sublabel": "Wires and hearsay", "tint": "#396238" },
-    { "id": "brother", "label": "Brother", "sublabel": "London to Essex", "tint": "#963924" },
-    { "id": "narrator", "label": "Narrator", "sublabel": "What he recalls", "tint": "#235972" },
-    { "id": "company", "label": "Companions", "sublabel": "In Surrey and London", "tint": "#8c521b" }
+  "cartouche": [
+    700,
+    36
   ],
-  "ribbons": [
-    {
-      "id": "voice-record",
-      "region": "record",
-      "label": "Reconstruction",
-      "color": "#634b75",
-      "note": "The narrator assembles what happened beyond his sight and returns to questions the survivors still debate. Read the early scenes at the time of the events he reconstructs."
-    },
-    {
-      "id": "voice-reports",
-      "region": "reports",
-      "label": "Reports",
-      "color": "#396238",
-      "note": "Follow the news from Henderson’s first errand to the telegram that reaches Paris before the narrator climbs Primrose Hill."
-    },
-    {
-      "id": "voice-brother",
-      "region": "brother",
-      "label": "Brother",
-      "color": "#963924",
-      "note": "I.14–17. The medical student misses the Woking train and watches the exodus before he joins it. His brother retells his account."
-    },
-    {
-      "id": "voice-narrator",
-      "region": "narrator",
-      "label": "Narrator",
-      "color": "#235972",
-      "note": "I.1–II.10. The older brother remembers the first vigil, the fighting in Surrey, his imprisonment and the walk into London. His memory fails after Primrose Hill."
-    },
-    {
-      "id": "voice-company",
-      "region": "company",
-      "label": "Companions",
-      "color": "#8c521b",
-      "note": "The narrator leaves his wife, loses the artilleryman and shelters with the curate. He meets two of them again. The gaps between encounters stay open."
-    }
-  ],
-  "events": [
-    {
-      "id": "vigil",
-      "name": "1 · Mars",
-      "track": "narrator",
-      "t": 2,
-      "date": "Midnight",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.1 · 203–14, 232–45",
-      "note": "Ogilvy lends the narrator the telescope. He catches a flash at the rim of Mars and hands the eyepiece back to the astronomer.",
-      "refs": [0, 1],
-      "readingOrder": 1,
-      "major": false
-    },
-    {
-      "id": "missed",
-      "name": "2 · A streak",
-      "track": "record",
-      "t": 4,
-      "date": "Before dawn",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.2 · 312–30",
-      "note": "Albin describes a green trail. Denning estimates its height. The narrator, writing at an uncovered window, neither hears nor sees the fall.",
-      "refs": [0, 2],
-      "readingOrder": 2,
-      "major": false
-    },
-    {
-      "id": "find",
-      "name": "3 · Sand pits",
-      "track": "record",
-      "t": 6,
-      "date": "Friday dawn",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.2 · 332–40, 381–97, 422–32",
-      "note": "Ogilvy sets out to find a meteorite and sees metal turning in the pit. He brings Henderson back. The men knock on the casing and get no answer.",
-      "refs": [0, 2],
-      "readingOrder": 3,
-      "major": false
-    },
-    {
-      "id": "wire",
-      "name": "4 · First wire",
-      "track": "reports",
-      "t": 7,
-      "date": "Friday morning",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.2 · 434–48",
-      "note": "Henderson hurries to the railway station to telegraph London. By the time the newspaper boy reaches Maybury the local story already has dead men inside the cylinder.",
-      "refs": [0, 2],
-      "readingOrder": 4,
-      "major": false
-    },
-    {
-      "id": "pit",
-      "name": "5 · A railing",
-      "track": "narrator",
-      "t": 8,
-      "date": "Friday",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.3 · 496–508, 535–60",
-      "note": "Back at the excavation, the narrator gets an errand from Ogilvy. Find Lord Hilton and ask him for a barrier to keep the crowd clear of the diggers.",
-      "refs": [0, 3],
-      "readingOrder": 5,
-      "major": false
-    },
-    {
-      "id": "open",
-      "name": "6 · The lid",
-      "track": "narrator",
-      "t": 11,
-      "date": "Sunset",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.4 · 598–630",
-      "note": "Pressure from the crowd has pushed a shopman into the pit. The lid drops and something reaches out of the opening. Now the crowd recoils.",
-      "refs": [0, 4],
-      "readingOrder": 6,
-      "major": false
-    },
-    {
-      "id": "flag",
-      "name": "7 · White flag",
-      "track": "narrator",
-      "t": 14,
-      "date": "Friday dusk",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.5 · 745–56, 771–85, 823–28",
-      "note": "He sees the white flag from too far away to make out individual faces. Flame passes through the deputation before he understands what he is watching.",
-      "refs": [0, 5],
-      "readingOrder": 7,
-      "major": true
-    },
-    {
-      "id": "crowd",
-      "name": "8 · Chobham Road",
-      "track": "record",
-      "t": 14.5,
-      "date": "Friday dusk",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.6 · 871–93, 920–35",
-      "note": "Reconstructing the crowd’s flight, he follows it towards Woking. People jam between the high banks where the road narrows. He puts the toll there at three or more.",
-      "refs": [0, 6],
-      "readingOrder": 8,
-      "major": false
-    },
-    {
-      "id": "gravity",
-      "name": "9 · Reassurance",
-      "track": "company",
-      "t": 15,
-      "date": "Friday evening",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.7 · 1023–57",
-      "note": "His wife believes the story of the attack. Trying to calm them both, he repeats Ogilvy’s argument about what Earth’s gravity will do to Martian bodies.",
-      "refs": [0, 7],
-      "readingOrder": 9,
-      "major": false
-    },
-    {
-      "id": "silence",
-      "name": "10 · No reply",
-      "track": "reports",
-      "t": 16,
-      "date": "Friday night",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.6, I.8 · 882–84, 1117–20",
-      "note": "The London editor doubts Henderson’s news about the lid. His paper wires for confirmation. Henderson is dead and the special edition never appears.",
-      "refs": [0, 6, 8],
-      "readingOrder": 10,
-      "major": false
-    },
-    {
-      "id": "second",
-      "name": "11 · Another fall",
-      "track": "record",
-      "t": 17,
-      "date": "After midnight",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.8 · 1137–42, 1194–97",
-      "note": "Trains keep calling at Woking. In the Chertsey road a crowd sees the green light of a second cylinder descending towards the woods.",
-      "refs": [0, 8],
-      "readingOrder": 11,
-      "major": false
-    },
-    {
-      "id": "cart",
-      "name": "12 · The dogcart",
-      "track": "narrator",
-      "t": 19,
-      "date": "Saturday teatime",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.9 · 1327–55, 1368–91, 1409–31",
-      "note": "Part of a chimney falls into the garden. The narrator hires the landlord’s horse and cart at the Spotted Dog and drives his household away through Old Woking.",
-      "refs": [0, 9],
-      "readingOrder": 12,
-      "major": false
-    },
-    {
-      "id": "part",
-      "name": "13 · Leatherhead",
-      "track": "company",
-      "t": 21,
-      "date": "Saturday night",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.10 · 1440–70",
-      "note": "They reach the cousins about nine. His wife stays with them. After an hour’s rest for the horse the narrator drives back alone.",
-      "refs": [0, 10],
-      "readingOrder": 13,
-      "major": false
-    },
-    {
-      "id": "tripod",
-      "name": "14 · In the storm",
-      "track": "narrator",
-      "t": 23,
-      "date": "Midnight",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.10 · 1475–99, 1512–57, 1632–45",
-      "note": "Pyrford Church strikes midnight. Lightning picks out a moving shape on Maybury Hill. The driver overturns the cart and later finds its owner dead.",
-      "refs": [0, 10],
-      "readingOrder": 14,
-      "major": false
-    },
-    {
-      "id": "guest",
-      "name": "15 · The gunner",
-      "track": "company",
-      "t": 24,
-      "date": "Before dawn",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.11 · 1754–91, 1822–39",
-      "note": "A man comes into the garden and breaks down at the dining table. The artillery driver tells how his horse fell near Horsell as the ammunition exploded.",
-      "refs": [0, 11],
-      "readingOrder": 15,
-      "major": false
-    },
-    {
-      "id": "river",
-      "name": "16 · Into the Thames",
-      "track": "narrator",
-      "t": 26,
-      "date": "Sunday",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.12–13 · 2069–72, 2154–82, 2278–88, 2341–69",
-      "note": "At the meeting of the Wey and Thames the narrator takes refuge in the water. He escapes downstream in a boat and lands on the Middlesex bank.",
-      "refs": [0, 12, 13],
-      "readingOrder": 16,
-      "major": false
-    },
-    {
-      "id": "hedge",
-      "name": "17 · Under the hedge",
-      "track": "narrator",
-      "t": 29,
-      "date": "Sunday evening",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.13, I.15 · 2370–84, 2921–24",
-      "note": "He asks for water. The curate says he has been asking for an hour. In I.15 the narrator tells us what his brother was watching while they spoke.",
-      "refs": [0, 13, 14],
-      "readingOrder": 17,
-      "major": true
-    },
-    {
-      "id": "news",
-      "name": "18 · Morning papers",
-      "track": "brother",
-      "t": 18,
-      "date": "Saturday morning",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.14 · 2519–33, 2546–51",
-      "note": "The London papers give the younger brother his first news of the landing. The distance from the narrator’s house reassures him. He sends a telegram about a visit.",
-      "refs": [0, 15],
-      "readingOrder": 18,
-      "major": false
-    },
-    {
-      "id": "midnight",
-      "name": "19 · No train",
-      "track": "brother",
-      "t": 22,
-      "date": "Saturday night",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.14 · 2553–65",
-      "note": "At Waterloo he waits for the midnight service and learns that trains cannot reach Woking. Even the officials cannot explain the accident.",
-      "refs": [0, 15],
-      "readingOrder": 19,
-      "major": false
-    },
-    {
-      "id": "porters",
-      "name": "20 · No more wires",
-      "track": "reports",
-      "t": 25,
-      "date": "Sunday",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.14 · 2606–21",
-      "note": "On his second trip to Waterloo the brother asks the porters for news. Telegrams from Byfleet and Chertsey have stopped. They can tell him little beyond fighting near Weybridge.",
-      "refs": [0, 15],
-      "readingOrder": 20,
-      "major": false
-    },
-    {
-      "id": "guns",
-      "name": "21 · Gun trucks",
-      "track": "brother",
-      "t": 26.8,
-      "date": "About five",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.14 · 2652–71",
-      "note": "An almost unused connection between two stations opens for guns and soldiers. Police clear the platforms and the brother heads out into the evening streets.",
-      "refs": [0, 15],
-      "readingOrder": 21,
-      "major": false
-    },
-    {
-      "id": "bridge",
-      "name": "22 · Westminster Bridge",
-      "track": "brother",
-      "t": 29,
-      "date": "Sunday evening",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.14–15 · 2738–56, 2921–24",
-      "note": "The younger brother watches people stream over Westminster Bridge. Wells gives the crossing to the refugees and leaves the watcher’s exact position open.",
-      "refs": [0, 15, 14],
-      "readingOrder": 22,
-      "major": true
-    },
-    {
-      "id": "warning",
-      "name": "23 · The dispatch",
-      "track": "reports",
-      "t": 32,
-      "date": "Before dawn",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.14 · 2805–13, 2871–90",
-      "note": "Noise wakes the student. He buys a paper in the street. A dispatch from the Commander-in-Chief urges immediate flight from the poisonous vapour.",
-      "refs": [0, 15],
-      "readingOrder": 23,
-      "major": false
-    },
-    {
-      "id": "gunsight",
-      "name": "24 · Two batteries",
-      "track": "record",
-      "t": 30,
-      "date": "Sunday evening",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.15 · 2924–45, 2947–68",
-      "note": "He identifies the firing heard near Halliford with the action at Ripley and St. George’s Hill. Scouts report a pause after the destruction of the hill battery.",
-      "refs": [0, 14],
-      "readingOrder": 24,
-      "major": false
-    },
-    {
-      "id": "cycle",
-      "name": "25 · A broken wheel",
-      "track": "brother",
-      "t": 33,
-      "date": "Monday morning",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.16 · 3238–60",
-      "note": "The tyre is punctured before he can ride away. Near Edgware even the rim gives out and he has to walk.",
-      "refs": [0, 16],
-      "readingOrder": 25,
-      "major": false
-    },
-    {
-      "id": "chaise",
-      "name": "26 · The pony chaise",
-      "track": "brother",
-      "t": 35,
-      "date": "Monday",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.16 · 3272–92, 3339–59",
-      "note": "The brother intervenes in a struggle on a lane towards High Barnet. The two women in the chaise become his travelling companions.",
-      "refs": [0, 16],
-      "readingOrder": 26,
-      "major": false
-    },
-    {
-      "id": "barnet",
-      "name": "27 · A roadside halt",
-      "track": "brother",
-      "t": 37,
-      "date": "Monday afternoon",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.16 · 3643–78",
-      "note": "Crowds force all three through Chipping Barnet. After seeing two trains go north near East Barnet they stop for the afternoon.",
-      "refs": [0, 16],
-      "readingOrder": 27,
-      "major": false
-    },
-    {
-      "id": "pool",
-      "name": "28 · At the Pool",
-      "track": "record",
-      "t": 36,
-      "date": "Monday",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.17 · 3732–46",
-      "note": "The chapter pulls back to the Pool of London. Boats jam at Tower Bridge after vapour appears under Blackfriars. The story of swimmers driven off is explicitly hearsay.",
-      "refs": [0, 17],
-      "readingOrder": 28,
-      "major": false
-    },
-    {
-      "id": "bread",
-      "name": "29 · Bread promised",
-      "track": "reports",
-      "t": 42,
-      "date": "Tuesday",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.17 · 3765–80",
-      "note": "The brother hears of trains from St. Albans. At Chipping Ongar a notice promises bread within a day. The travellers hear nothing more about the distribution.",
-      "refs": [0, 17],
-      "readingOrder": 29,
-      "major": false
-    },
-    {
-      "id": "watch",
-      "name": "30 · Miss Elphinstone",
-      "track": "brother",
-      "t": 43,
-      "date": "Tuesday night",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.17 · 3751–59, 3777–85",
-      "note": "The party presses east. Miss Elphinstone takes a turn keeping watch. She sees the seventh falling star.",
-      "refs": [0, 17],
-      "readingOrder": 30,
-      "major": false
-    },
-    {
-      "id": "pony",
-      "name": "31 · Chelmsford",
-      "track": "brother",
-      "t": 45,
-      "date": "Wednesday",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.17 · 3784–95",
-      "note": "At Chelmsford a committee takes the pony for food. In exchange it offers a share the next day. The three travellers press on hungry.",
-      "refs": [0, 17],
-      "readingOrder": 31,
-      "major": false
-    },
-    {
-      "id": "battle",
-      "name": "32 · Thunder Child",
-      "track": "brother",
-      "t": 47,
-      "date": "Off Essex",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.17 · 3815–22, 3834–49, 3933–80",
-      "note": "The passengers see one attacker fall. The ironclad explodes as she bears down on another. Her wreckage carries on and strikes the second.",
-      "refs": [0, 17],
-      "readingOrder": 32,
-      "major": false
-    },
-    {
-      "id": "sail",
-      "name": "33 · Off the coast",
-      "track": "brother",
-      "t": 49,
-      "date": "Wednesday at sea",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.17 · 3834–49, 3982–4008",
-      "note": "The three board a paddle steamer. The men who send a boat for them name Ostend as their destination. The chapter ends at sea.",
-      "refs": [0, 17],
-      "readingOrder": 33,
-      "major": true
-    },
-    {
-      "id": "return",
-      "name": "34 · Halliford again",
-      "track": "narrator",
-      "t": 31,
-      "date": "Sunday night",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "I.15, II.1 · 3131–35, 4023–30",
-      "note": "Book II resumes on Sunday night. The narrator and curate hide from Black Smoke until the next afternoon.",
-      "refs": [0, 14, 18],
-      "readingOrder": 34,
-      "major": true
-    },
-    {
-      "id": "leave",
-      "name": "35 · Out of hiding",
-      "track": "narrator",
-      "t": 38,
-      "date": "Next afternoon",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.1 · 4053–83",
-      "note": "Steam clears the Black Smoke. The narrator puts their departure for Sunbury at about five. The curate comes too.",
-      "refs": [0, 18],
-      "readingOrder": 35,
-      "major": false
-    },
-    {
-      "id": "cross",
-      "name": "36 · Richmond Bridge",
-      "track": "narrator",
-      "t": 40,
-      "date": "That evening",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.1 · 4102–10",
-      "note": "He and the curate hurry across at about half past eight. The younger brother’s account gave a different bridge to other travellers.",
-      "refs": [0, 18],
-      "readingOrder": 36,
-      "major": false
-    },
-    {
-      "id": "impact",
-      "name": "37 · A second house",
-      "track": "narrator",
-      "t": 41.5,
-      "date": "Near midnight",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.1 · 4161–99, 4256–57",
-      "note": "The two men eat in the dark in Sheen. A green glare fills the kitchen and masonry falls about them. Their confinement here has its own count of days.",
-      "refs": [0, 18],
-      "readingOrder": 37,
-      "major": true
-    },
-    {
-      "id": "slit",
-      "name": "38 · One peephole",
-      "track": "company",
-      "t": 43.5,
-      "date": "Sheen",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.2 · 4326–53, 4591–4605",
-      "note": "The kitchen overlooks a pit. The curate tugs the narrator’s arm for his turn at the opening. By the time they change places again a new machine is taking shape.",
-      "refs": [0, 19],
-      "readingOrder": 38,
-      "major": false
-    },
-    {
-      "id": "escape",
-      "name": "39 · A cave-in",
-      "track": "narrator",
-      "t": 46,
-      "date": "Day three?",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.3 · 4763–72",
-      "note": "After seeing a prisoner killed, he tries digging his way out from the scullery. Loose soil falls noisily into the hole and he abandons the attempt.",
-      "refs": [0, 20],
-      "readingOrder": 39,
-      "major": false
-    },
-    {
-      "id": "rations",
-      "name": "40 · Rations",
-      "track": "company",
-      "t": 49.5,
-      "date": "Day six",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.4 · 4800–19",
-      "note": "He catches the curate drinking. He divides the provisions into ten days’ supply. The two wrestle and keep each other from sleeping.",
-      "refs": [0, 21],
-      "readingOrder": 40,
-      "major": false
-    },
-    {
-      "id": "loss",
-      "name": "41 · The blow",
-      "track": "company",
-      "t": 52,
-      "date": "The outcry",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.4 · 4835–57, 4864–93, 4906–14",
-      "note": "The curate shouts that he must testify. Afraid the Martians will hear, the narrator strikes him with the back of a chopper. A machine reaches inside.",
-      "refs": [0, 21],
-      "readingOrder": 41,
-      "major": true
-    },
-    {
-      "id": "coal",
-      "name": "42 · Coal cellar",
-      "track": "narrator",
-      "t": 53,
-      "date": "Day ten",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.4 · 4916–43, 4962–65",
-      "note": "He buries himself in fuel. A feeler takes a piece of coal away for examination. He lies under cover for the whole tenth day.",
-      "refs": [0, 21],
-      "readingOrder": 42,
-      "major": false
-    },
-    {
-      "id": "thirst",
-      "name": "43 · The pump",
-      "track": "narrator",
-      "t": 55,
-      "date": "Days eleven–twelve",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.5 · 4975–91",
-      "note": "The narrator first says he had neither food nor drink on days eleven and twelve. Two paragraphs later he remembers pumping two glasses of dirty rainwater on the twelfth day.",
-      "refs": [0, 22],
-      "readingOrder": 43,
-      "major": false
-    },
-    {
-      "id": "exit",
-      "name": "44 · A dog",
-      "track": "narrator",
-      "t": 57,
-      "date": "Day fifteen",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.5 · 5004–26, 5037–46, 5054–70",
-      "note": "A dog pokes its nose through the weed. When the narrator risks a look at the pit, the machinery has gone. He climbs out alone.",
-      "refs": [0, 22],
-      "readingOrder": 44,
-      "major": false
-    },
-    {
-      "id": "flood",
-      "name": "45 · Red weed",
-      "track": "narrator",
-      "t": 59,
-      "date": "After Sheen",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.6 · 5120–33, 5149–69",
-      "note": "His feet catch as he wades. He doubles back to Mortlake and takes higher ground towards Roehampton. On Putney Common the weed grows thinner.",
-      "refs": [0, 23],
-      "readingOrder": 45,
-      "major": false
-    },
-    {
-      "id": "gunner",
-      "name": "46 · Recognition",
-      "track": "company",
-      "t": 60,
-      "date": "Next morning",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.7 · 5268–84, 5319–42",
-      "note": "Near Wimbledon Common a stranger recognises the man from Woking. The narrator recognises the artilleryman who came into his garden.",
-      "refs": [0, 24],
-      "readingOrder": 46,
-      "major": false
-    },
-    {
-      "id": "plan",
-      "name": "47 · Underground",
-      "track": "company",
-      "t": 62,
-      "date": "Putney Hill",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.7 · 5577–96, 5641–50, 5738–54",
-      "note": "The artilleryman sketches a disciplined society in the drains. His week’s digging has made a tunnel barely ten yards long. The two men end up playing cards.",
-      "refs": [0, 24],
-      "readingOrder": 47,
-      "major": false
-    },
-    {
-      "id": "cry",
-      "name": "48 · The cry",
-      "track": "narrator",
-      "t": 63,
-      "date": "Towards dusk",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.8 · 5839–62, 5887–96, 5932–40",
-      "note": "Near South Kensington the narrator hears two notes repeating. From Baker Street he sees a motionless machine over the trees. The voice abruptly stops.",
-      "refs": [0, 25],
-      "readingOrder": 48,
-      "major": false
-    },
-    {
-      "id": "hut",
-      "name": "49 · Harrow Road",
-      "track": "narrator",
-      "t": 65,
-      "date": "Before dawn",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.8 · 5948–58",
-      "note": "He spends part of the night in a cabmen’s shelter. Before sunrise he sets off for Regent’s Park again and loses his way.",
-      "refs": [0, 25],
-      "readingOrder": 49,
-      "major": false
-    },
-    {
-      "id": "hill",
-      "name": "50 · The dead",
-      "track": "narrator",
-      "t": 67,
-      "date": "Dawn",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.8 · 5960–6007, 6016–27",
-      "note": "Birds circle above the motionless machine on Primrose Hill. From the rim of the redoubt he sees the bodies of the Martians and attributes their deaths to bacteria.",
-      "refs": [0, 25],
-      "readingOrder": 50,
-      "major": true
-    },
-    {
-      "id": "priority",
-      "name": "51 · Others first",
-      "track": "record",
-      "t": 64,
-      "date": "Previous night",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.9 · 6090–6104",
-      "note": "Only now does he disclose that other wanderers had discovered the overthrow the night before he climbed Primrose Hill.",
-      "refs": [0, 26],
-      "readingOrder": 51,
-      "major": false
-    },
-    {
-      "id": "paris",
-      "name": "52 · Paris informed",
-      "track": "reports",
-      "t": 65,
-      "date": "While he hid",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.9 · 6095–6109",
-      "note": "The first of the discoverers gets a telegram through to Paris from St. Martin’s-le-Grand. By the time the narrator reaches the pit the news has returned to cities in Britain.",
-      "refs": [0, 26],
-      "readingOrder": 52,
-      "major": false
-    },
-    {
-      "id": "gap",
-      "name": "53 · Three lost days",
-      "track": "record",
-      "t": 68,
-      "date": "After the hill",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.9 · 6090–95, 6113–22",
-      "note": "His memory ends at the summit. The people who take him in say they found him roaming St. John’s Wood on the third day, singing about being the last survivor.",
-      "refs": [0, 26],
-      "readingOrder": 53,
-      "major": false
-    },
-    {
-      "id": "ruin",
-      "name": "54 · Leatherhead lost",
-      "track": "reports",
-      "t": 69,
-      "date": "On recovery",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.9 · 6124–34",
-      "note": "His hosts tell him Leatherhead was destroyed two days into his imprisonment. He stays with them four days after his recovery.",
-      "refs": [0, 26],
-      "readingOrder": 54,
-      "major": false
-    },
-    {
-      "id": "train",
-      "name": "55 · Free trains",
-      "track": "narrator",
-      "t": 71,
-      "date": "Homeward",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.9 · 6174–85, 6203–15",
-      "note": "A train carries him out of Waterloo over patches of temporary track. Repairs near Woking force him to get off at Byfleet. On the walk he finds the wreck of the dogcart.",
-      "refs": [0, 26],
-      "readingOrder": 55,
-      "major": false
-    },
-    {
-      "id": "wife",
-      "name": "56 · The window",
-      "track": "company",
-      "t": 72,
-      "date": "At Maybury",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.9 · 6230–59",
-      "note": "At his desk a sentence about human progress breaks off. Downstairs he hears a voice, turns to the French window and finds his cousin and his wife.",
-      "refs": [0, 26],
-      "readingOrder": 56,
-      "major": true
-    },
-    {
-      "id": "carver",
-      "name": "57 · Carver’s case",
-      "track": "record",
-      "t": 73,
-      "date": "Epilogue",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.10 · 6267–82",
-      "note": "The writer acknowledges that he treated Carver’s explanation as certain in the narrative. He still finds it probable and says it remains unproved.",
-      "refs": [0, 27],
-      "readingOrder": 57,
-      "major": false
-    },
-    {
-      "id": "venus",
-      "name": "58 · Venus?",
-      "track": "reports",
-      "t": 74,
-      "date": "Epilogue",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.10 · 6321–36",
-      "note": "Lessing suggests a landing on Venus. The narrator describes similar marks observed on two planets and entertains the possibility of another settlement.",
-      "refs": [0, 27],
-      "readingOrder": 58,
-      "major": false
-    },
-    {
-      "id": "again",
-      "name": "59 · The hill again",
-      "track": "narrator",
-      "t": 76,
-      "date": "Before writing",
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "milestone",
-      "locator": "II.10 · 6381–96",
-      "note": "A day before writing his last chapter he revisits Primrose Hill. Children play and visitors gather round the machine. The memory of dawn returns.",
-      "refs": [0, 27],
-      "readingOrder": 59,
-      "major": true
-    }
-  ],
-  "sessions": [
-    {
-      "id": "at-vigil",
-      "eventId": "vigil",
-      "name": "1 · Mars",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 2,
-      "t1": 2,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-missed",
-      "eventId": "missed",
-      "name": "2 · A streak",
-      "region": "record",
-      "members": ["voice-record"],
-      "segment": "invasion",
-      "t0": 4,
-      "t1": 4,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-find",
-      "eventId": "find",
-      "name": "3 · Sand pits",
-      "region": "record",
-      "members": ["voice-record"],
-      "segment": "invasion",
-      "t0": 6,
-      "t1": 6,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-wire",
-      "eventId": "wire",
-      "name": "4 · First wire",
-      "region": "reports",
-      "members": ["voice-reports"],
-      "segment": "invasion",
-      "t0": 7,
-      "t1": 7,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-pit",
-      "eventId": "pit",
-      "name": "5 · A railing",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 8,
-      "t1": 8,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-open",
-      "eventId": "open",
-      "name": "6 · The lid",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 11,
-      "t1": 11,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-flag",
-      "eventId": "flag",
-      "name": "7 · White flag",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 14,
-      "t1": 14,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-crowd",
-      "eventId": "crowd",
-      "name": "8 · Chobham Road",
-      "region": "record",
-      "members": ["voice-record"],
-      "segment": "invasion",
-      "t0": 14.5,
-      "t1": 14.5,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-gravity",
-      "eventId": "gravity",
-      "name": "9 · Reassurance",
-      "region": "company",
-      "members": ["voice-company"],
-      "segment": "invasion",
-      "t0": 15,
-      "t1": 15,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-silence",
-      "eventId": "silence",
-      "name": "10 · No reply",
-      "region": "reports",
-      "members": ["voice-reports"],
-      "segment": "invasion",
-      "t0": 16,
-      "t1": 16,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-second",
-      "eventId": "second",
-      "name": "11 · Another fall",
-      "region": "record",
-      "members": ["voice-record"],
-      "segment": "invasion",
-      "t0": 17,
-      "t1": 17,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-cart",
-      "eventId": "cart",
-      "name": "12 · The dogcart",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 19,
-      "t1": 19,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-part",
-      "eventId": "part",
-      "name": "13 · Leatherhead",
-      "region": "company",
-      "members": ["voice-company"],
-      "segment": "invasion",
-      "t0": 21,
-      "t1": 21,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-tripod",
-      "eventId": "tripod",
-      "name": "14 · In the storm",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 23,
-      "t1": 23,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-guest",
-      "eventId": "guest",
-      "name": "15 · The gunner",
-      "region": "company",
-      "members": ["voice-company"],
-      "segment": "invasion",
-      "t0": 24,
-      "t1": 24,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-river",
-      "eventId": "river",
-      "name": "16 · Into the Thames",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 26,
-      "t1": 26,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-hedge",
-      "eventId": "hedge",
-      "name": "17 · Under the hedge",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 29,
-      "t1": 29,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-news",
-      "eventId": "news",
-      "name": "18 · Morning papers",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 18,
-      "t1": 18,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-midnight",
-      "eventId": "midnight",
-      "name": "19 · No train",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 22,
-      "t1": 22,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-porters",
-      "eventId": "porters",
-      "name": "20 · No more wires",
-      "region": "reports",
-      "members": ["voice-reports"],
-      "segment": "invasion",
-      "t0": 25,
-      "t1": 25,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-guns",
-      "eventId": "guns",
-      "name": "21 · Gun trucks",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 26.8,
-      "t1": 26.8,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-bridge",
-      "eventId": "bridge",
-      "name": "22 · Westminster Bridge",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 29,
-      "t1": 29,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-warning",
-      "eventId": "warning",
-      "name": "23 · The dispatch",
-      "region": "reports",
-      "members": ["voice-reports"],
-      "segment": "invasion",
-      "t0": 32,
-      "t1": 32,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-gunsight",
-      "eventId": "gunsight",
-      "name": "24 · Two batteries",
-      "region": "record",
-      "members": ["voice-record"],
-      "segment": "invasion",
-      "t0": 30,
-      "t1": 30,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-cycle",
-      "eventId": "cycle",
-      "name": "25 · A broken wheel",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 33,
-      "t1": 33,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-chaise",
-      "eventId": "chaise",
-      "name": "26 · The pony chaise",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 35,
-      "t1": 35,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-barnet",
-      "eventId": "barnet",
-      "name": "27 · A roadside halt",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 37,
-      "t1": 37,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-pool",
-      "eventId": "pool",
-      "name": "28 · At the Pool",
-      "region": "record",
-      "members": ["voice-record"],
-      "segment": "invasion",
-      "t0": 36,
-      "t1": 36,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-bread",
-      "eventId": "bread",
-      "name": "29 · Bread promised",
-      "region": "reports",
-      "members": ["voice-reports"],
-      "segment": "invasion",
-      "t0": 42,
-      "t1": 42,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-watch",
-      "eventId": "watch",
-      "name": "30 · Miss Elphinstone",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 43,
-      "t1": 43,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-pony",
-      "eventId": "pony",
-      "name": "31 · Chelmsford",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 45,
-      "t1": 45,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-battle",
-      "eventId": "battle",
-      "name": "32 · Thunder Child",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 47,
-      "t1": 47,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-sail",
-      "eventId": "sail",
-      "name": "33 · Off the coast",
-      "region": "brother",
-      "members": ["voice-brother"],
-      "segment": "invasion",
-      "t0": 49,
-      "t1": 49,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-return",
-      "eventId": "return",
-      "name": "34 · Halliford again",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 31,
-      "t1": 31,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-leave",
-      "eventId": "leave",
-      "name": "35 · Out of hiding",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 38,
-      "t1": 38,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-cross",
-      "eventId": "cross",
-      "name": "36 · Richmond Bridge",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 40,
-      "t1": 40,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-impact",
-      "eventId": "impact",
-      "name": "37 · A second house",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 41.5,
-      "t1": 41.5,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-slit",
-      "eventId": "slit",
-      "name": "38 · One peephole",
-      "region": "company",
-      "members": ["voice-company"],
-      "segment": "invasion",
-      "t0": 43.5,
-      "t1": 43.5,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-escape",
-      "eventId": "escape",
-      "name": "39 · A cave-in",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 46,
-      "t1": 46,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-rations",
-      "eventId": "rations",
-      "name": "40 · Rations",
-      "region": "company",
-      "members": ["voice-company"],
-      "segment": "invasion",
-      "t0": 49.5,
-      "t1": 49.5,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-loss",
-      "eventId": "loss",
-      "name": "41 · The blow",
-      "region": "company",
-      "members": ["voice-company"],
-      "segment": "invasion",
-      "t0": 52,
-      "t1": 52,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-coal",
-      "eventId": "coal",
-      "name": "42 · Coal cellar",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 53,
-      "t1": 53,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-thirst",
-      "eventId": "thirst",
-      "name": "43 · The pump",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 55,
-      "t1": 55,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-exit",
-      "eventId": "exit",
-      "name": "44 · A dog",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 57,
-      "t1": 57,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-flood",
-      "eventId": "flood",
-      "name": "45 · Red weed",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 59,
-      "t1": 59,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-gunner",
-      "eventId": "gunner",
-      "name": "46 · Recognition",
-      "region": "company",
-      "members": ["voice-company"],
-      "segment": "invasion",
-      "t0": 60,
-      "t1": 60,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-plan",
-      "eventId": "plan",
-      "name": "47 · Underground",
-      "region": "company",
-      "members": ["voice-company"],
-      "segment": "invasion",
-      "t0": 62,
-      "t1": 62,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-cry",
-      "eventId": "cry",
-      "name": "48 · The cry",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 63,
-      "t1": 63,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-hut",
-      "eventId": "hut",
-      "name": "49 · Harrow Road",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 65,
-      "t1": 65,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-hill",
-      "eventId": "hill",
-      "name": "50 · The dead",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 67,
-      "t1": 67,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-priority",
-      "eventId": "priority",
-      "name": "51 · Others first",
-      "region": "record",
-      "members": ["voice-record"],
-      "segment": "invasion",
-      "t0": 64,
-      "t1": 64,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-paris",
-      "eventId": "paris",
-      "name": "52 · Paris informed",
-      "region": "reports",
-      "members": ["voice-reports"],
-      "segment": "invasion",
-      "t0": 65,
-      "t1": 65,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-gap",
-      "eventId": "gap",
-      "name": "53 · Three lost days",
-      "region": "record",
-      "members": ["voice-record"],
-      "segment": "invasion",
-      "t0": 68,
-      "t1": 68,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-ruin",
-      "eventId": "ruin",
-      "name": "54 · Leatherhead lost",
-      "region": "reports",
-      "members": ["voice-reports"],
-      "segment": "invasion",
-      "t0": 69,
-      "t1": 69,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-train",
-      "eventId": "train",
-      "name": "55 · Free trains",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 71,
-      "t1": 71,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-wife",
-      "eventId": "wife",
-      "name": "56 · The window",
-      "region": "company",
-      "members": ["voice-company"],
-      "segment": "invasion",
-      "t0": 72,
-      "t1": 72,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-carver",
-      "eventId": "carver",
-      "name": "57 · Carver’s case",
-      "region": "record",
-      "members": ["voice-record"],
-      "segment": "invasion",
-      "t0": 73,
-      "t1": 73,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-venus",
-      "eventId": "venus",
-      "name": "58 · Venus?",
-      "region": "reports",
-      "members": ["voice-reports"],
-      "segment": "invasion",
-      "t0": 74,
-      "t1": 74,
-      "books": ["The War of the Worlds"]
-    },
-    {
-      "id": "at-again",
-      "eventId": "again",
-      "name": "59 · The hill again",
-      "region": "narrator",
-      "members": ["voice-narrator"],
-      "segment": "invasion",
-      "t0": 76,
-      "t1": 76,
-      "books": ["The War of the Worlds"]
-    }
-  ],
-  "links": [
-    {
-      "from": "find",
-      "to": "wire",
-      "kind": "causal",
-      "label": "Getting help",
-      "books": ["The War of the Worlds"],
-      "locator": "I.2 · 422–41",
-      "note": "The two men cannot rouse the supposed occupants. Henderson heads for the station to telegraph London.",
-      "refs": [0, 2]
-    },
-    {
-      "from": "warning",
-      "to": "cycle",
-      "kind": "causal",
-      "label": "The flight begins",
-      "books": ["The War of the Worlds"],
-      "locator": "I.14, I.16 · 2882–97, 3238–48",
-      "note": "The order to get out reaches the student. Unable to find a place on a train, he takes to the road.",
-      "refs": [0, 15, 16]
-    },
-    {
-      "from": "hedge",
-      "to": "bridge",
-      "kind": "convergence",
-      "label": "At the same hour",
-      "books": ["The War of the Worlds"],
-      "locator": "I.15 · 2921–24",
-      "note": "One sentence brings the two views together. The brothers remain miles apart.",
-      "refs": [0, 14]
-    },
-    {
-      "from": "sail",
-      "to": "return",
-      "kind": "retrograde",
-      "label": "Back to Sunday",
-      "books": ["The War of the Worlds"],
-      "locator": "I.17, II.1 · 3784–95, 3834–49, 4023–30",
-      "note": "The next page leaves the steamer off Essex. The narrator picks up the Sunday night he put aside while telling his brother’s story.",
-      "refs": [0, 17, 18]
-    },
-    {
-      "from": "impact",
-      "to": "slit",
-      "kind": "causal",
-      "label": "The breach",
-      "books": ["The War of the Worlds"],
-      "locator": "II.1–2 · 4188–99, 4326–40",
-      "note": "The collapse leaves the kitchen at the edge of the excavation. A gap gives the two survivors a view into the pit.",
-      "refs": [0, 18, 19]
-    },
-    {
-      "from": "loss",
-      "to": "coal",
-      "kind": "causal",
-      "label": "A search indoors",
-      "books": ["The War of the Worlds"],
-      "locator": "II.4 · 4882–4905, 4916–20",
-      "note": "As the machine probes the kitchen after the blow, the narrator retreats into the coal cellar.",
-      "refs": [0, 21]
-    },
-    {
-      "from": "hut",
-      "to": "paris",
-      "kind": "convergence",
-      "label": "While he shelters",
-      "books": ["The War of the Worlds"],
-      "locator": "II.8–9 · 5950–53, 6095–6104",
-      "note": "The night in the cabmen’s shelter gives the time of the telegram to Paris. The narrator learns of the message only later.",
-      "refs": [0, 25, 26]
-    },
-    {
-      "from": "priority",
-      "to": "paris",
-      "kind": "causal",
-      "label": "The first messenger",
-      "books": ["The War of the Worlds"],
-      "locator": "II.9 · 6095–6104",
-      "note": "The first man to find the dead sends the news to Paris. The message travels faster than the walker in London.",
-      "refs": [0, 26]
-    }
-  ],
-  "spans": [
-    {
-      "id": "shelter",
-      "label": "Indoors at Halliford",
-      "track": "narrator",
-      "t0": 31,
-      "t1": 38,
-      "segment": "invasion",
-      "books": ["The War of the Worlds"],
-      "kind": "location",
-      "tint": "#235972",
-      "note": "II.1 · 4023–30, 4078–82. The narrator and the curate stay through Sunday night and leave the next afternoon."
-    }
-  ],
+  "calendar": "Four braided threads from Ottershaw to Dead London",
   "scale": {
-    "unit": "scene",
-    "xLeft": 162,
-    "xRight": 1360,
+    "unit": "day",
+    "xLeft": 168,
+    "xRight": 1368,
+    "breakGap": 18,
     "segments": [
-      { "id": "invasion", "t0": 0, "t1": 79, "mode": "linear" }
+      {
+        "id": "prelude-epi",
+        "t0": -10.8,
+        "t1": -9.2,
+        "weight": 0.76,
+        "mode": "linear"
+      },
+      {
+        "id": "prelude-1894",
+        "t0": -9.2,
+        "t1": -7.8,
+        "weight": 0.76,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "prelude-watch",
+        "t0": -7.8,
+        "t1": 0.5,
+        "weight": 1.54,
+        "mode": "linear"
+      },
+      {
+        "id": "surrey-day12",
+        "t0": 0.5,
+        "t1": 2.15,
+        "weight": 2.65,
+        "mode": "linear"
+      },
+      {
+        "id": "surrey-day23",
+        "t0": 2.15,
+        "t1": 4,
+        "weight": 1.75,
+        "mode": "linear"
+      },
+      {
+        "id": "exodus-days",
+        "t0": 4,
+        "t1": 7.2,
+        "weight": 2.95,
+        "mode": "linear"
+      },
+      {
+        "id": "sheen-days",
+        "t0": 7.2,
+        "t1": 19,
+        "weight": 1.95,
+        "mode": "linear"
+      },
+      {
+        "id": "aftermath-climax",
+        "t0": 19,
+        "t1": 21.8,
+        "weight": 1.72,
+        "mode": "linear"
+      },
+      {
+        "id": "aftermath-recovery",
+        "t0": 21.8,
+        "t1": 27.2,
+        "weight": 1.12,
+        "mode": "linear",
+        "breakAfter": true
+      },
+      {
+        "id": "epilogue-frame",
+        "t0": 27.2,
+        "t1": 30.4,
+        "weight": 1.08,
+        "mode": "linear"
+      }
     ]
   },
   "axis": {
     "ticks": [
-      { "t": 2, "label": "Vigil", "segment": "invasion", "major": true },
-      { "t": 7, "label": "Friday", "segment": "invasion", "major": true },
-      { "t": 18, "label": "Saturday", "segment": "invasion", "major": true },
-      { "t": 26, "label": "Sunday", "segment": "invasion", "major": true },
-      { "t": 29, "label": "Evening", "segment": "invasion", "major": true },
-      { "t": 33, "label": "Monday", "segment": "invasion", "major": true },
-      { "t": 42, "label": "Tuesday", "segment": "invasion", "major": true },
-      { "t": 46, "label": "Wednesday", "segment": "invasion", "major": true },
-      { "t": 53, "label": "Day 10", "segment": "invasion", "major": true },
-      { "t": 57, "label": "Day 15", "segment": "invasion", "major": true },
-      { "t": 63, "label": "London", "segment": "invasion", "major": true },
-      { "t": 67, "label": "Dawn", "segment": "invasion", "major": true },
-      { "t": 71, "label": "Home", "segment": "invasion", "major": true },
-      { "t": 76, "label": "Epilogue", "segment": "invasion", "major": true }
+      {
+        "t": -8.5,
+        "segment": "prelude-1894",
+        "label": "1894",
+        "major": true
+      },
+      {
+        "t": -6,
+        "segment": "prelude-watch",
+        "label": "Day −10",
+        "major": true
+      },
+      {
+        "t": 0.5,
+        "segment": "surrey-day12",
+        "label": "Day 1",
+        "major": true
+      },
+      {
+        "t": 2,
+        "segment": "surrey-day12",
+        "label": "Day 2",
+        "major": true
+      },
+      {
+        "t": 3.3,
+        "segment": "surrey-day23",
+        "label": "Day 3",
+        "major": true
+      },
+      {
+        "t": 4,
+        "segment": "exodus-days",
+        "label": "Day 4",
+        "major": true
+      },
+      {
+        "t": 5,
+        "segment": "exodus-days",
+        "label": "Day 5",
+        "major": true
+      },
+      {
+        "t": 6.65,
+        "segment": "exodus-days",
+        "label": "Day 6",
+        "major": true
+      },
+      {
+        "t": 13,
+        "segment": "sheen-days",
+        "label": "Day 13",
+        "major": true
+      },
+      {
+        "t": 19,
+        "segment": "aftermath-climax",
+        "label": "Day 19",
+        "major": true
+      },
+      {
+        "t": 21.2,
+        "segment": "aftermath-climax",
+        "label": "Day 21",
+        "major": true
+      },
+      {
+        "t": 25.5,
+        "segment": "aftermath-recovery",
+        "label": "Day 25",
+        "major": true
+      },
+      {
+        "t": 29.6,
+        "segment": "epilogue-frame",
+        "label": "+6 yrs",
+        "major": true
+      }
     ]
   },
-  "chronology": {
-    "basis": "The numbers follow I.1–17 and II.1–10. Each band arranges scenes by their local sequence. I.15, lines 2921–24 of Gutenberg 36, explicitly pairs the conversation in the meadow and the sight of refugees on Westminster Bridge.",
-    "travel": "Trace the return from the steamer on Wednesday to the Halliford window on Sunday night. The narrator’s days in Sheen count from the impact. He cannot reconstruct a path through the three days lost after Primrose Hill.",
-    "uncertainty": "Spacing carries no duration. Weekdays on the axis belong to the flight. The day count at Sheen runs independently. Reports appear when received or sent, reconstructions at the scenes recalled. The red diamonds mark explicit coincidences in I.15 and II.9.",
-    "refs": [0, 13, 14, 17, 18, 26]
-  },
-  "annotations": [
+  "eras": [
     {
-      "at": [830, 167],
-      "width": 254,
-      "title": "An earlier discovery · II.9",
-      "text": "A man wires Paris while the narrator shelters in Harrow Road."
+      "id": "prelude-1894",
+      "label": "1894 Prelude",
+      "shortLabel": "1894",
+      "dates": "Frame & 1894",
+      "t0": -10.8,
+      "t1": -7.8,
+      "kind": "prologue"
     },
     {
-      "at": [200, 464],
-      "width": 190,
-      "title": "His first news · I.14",
-      "text": "Only on Saturday do the papers tell the student what happened on Friday."
+      "id": "astronomical-prelude",
+      "label": "Astronomical prelude",
+      "shortLabel": "Astronomical prelude",
+      "dates": "Days −10 to −1",
+      "t0": -7.8,
+      "t1": 0.5,
+      "segment": "prelude-watch",
+      "kind": "era"
     },
     {
-      "at": [940, 460],
-      "width": 164,
-      "title": "The last crossing · I.17",
-      "text": "The crew names Ostend. Our last view of the travellers is at sea."
+      "id": "surrey-outbreak",
+      "label": "Surrey outbreak",
+      "shortLabel": "Surrey outbreak",
+      "dates": "Days 1–3",
+      "t0": 0.5,
+      "t1": 4,
+      "kind": "era"
     },
     {
-      "at": [211, 707],
-      "width": 260,
-      "title": "The shared hour · I.15",
-      "text": "While the curate talks near Halliford, the brother watches refugees cross Westminster Bridge."
+      "id": "sheen-and-exodus",
+      "label": "Exodus & Sheen siege",
+      "shortLabel": "Exodus & Sheen siege",
+      "dates": "Days 4–18",
+      "t0": 4,
+      "t1": 19,
+      "kind": "era"
     },
     {
-      "at": [1105, 714],
-      "width": 220,
-      "title": "The reunion · II.9–10",
-      "text": "Husband and wife have each counted the other among the dead."
+      "id": "dead-london-aftermath",
+      "label": "Dead London & recovery",
+      "shortLabel": "Dead London & recovery",
+      "dates": "Days 19–28",
+      "t0": 19,
+      "t1": 27.2,
+      "kind": "epoch"
+    },
+    {
+      "id": "epilogue-frame",
+      "label": "Epilogue",
+      "shortLabel": "Epilogue",
+      "dates": "+6 years",
+      "t0": 27.2,
+      "t1": 30.4,
+      "segment": "epilogue-frame",
+      "kind": "epoch"
     }
   ],
-  "dynamic": {
-    "projections": ["story", "reading"],
-    "defaultProjection": "story",
-    "timeUnit": "scene",
-    "actors": [
-      { "id": "voice-record", "label": "Reconstruction", "color": "#634b75", "kind": "group" },
-      { "id": "voice-reports", "label": "Reports", "color": "#396238", "kind": "group" },
-      { "id": "voice-brother", "label": "Brother", "color": "#963924", "kind": "character" },
-      { "id": "voice-narrator", "label": "Narrator", "color": "#235972", "kind": "character" },
-      { "id": "voice-company", "label": "Companions", "color": "#8c521b", "kind": "group" }
+  "regions": [
+    {
+      "id": "martian-advance",
+      "label": "Martian landings & campaign",
+      "sublabel": "Cylinders #1–#7",
+      "kind": "realm",
+      "weight": 1.15,
+      "tint": "#cf5b43"
+    },
+    {
+      "id": "narrator-surrey",
+      "label": "Narrator in Surrey & London",
+      "sublabel": "Woking · Thames",
+      "kind": "realm",
+      "weight": 1.6,
+      "tint": "#4690a3"
+    },
+    {
+      "id": "sheen-captivity",
+      "label": "Ruined house at Sheen",
+      "sublabel": "Days 5–19 siege",
+      "kind": "thread",
+      "weight": 0.92,
+      "tint": "#c15f6d"
+    },
+    {
+      "id": "brother-exodus",
+      "label": "Brother & Essex coast",
+      "sublabel": "London · Foulness",
+      "kind": "thread",
+      "weight": 0.85,
+      "tint": "#d48236"
+    }
+  ],
+  "ribbons": [
+    {
+      "id": "rb-martians",
+      "label": "Martians",
+      "color": "#cf5b43",
+      "region": "martian-advance",
+      "tStart": -10.75,
+      "tEnd": 29.6,
+      "note": "Chokes Thames tributaries within days before bacterial blight bleaches and clears the stems."
+    },
+    {
+      "id": "rb-narrator",
+      "label": "Narrator",
+      "color": "#4690a3",
+      "region": "narrator-surrey",
+      "tStart": -7.5,
+      "tEnd": 25.5,
+      "note": "Narrator shifts from witness to fugitive across Woking, Leatherhead, Shepperton, and Halliford."
+    },
+    {
+      "id": "rb-sheen",
+      "label": "Sheen",
+      "color": "#c15f6d",
+      "region": "sheen-captivity",
+      "tStart": 4.9,
+      "tEnd": 19.1,
+      "note": "Long compressed imprisonment bridging the gap between Tuesday’s sea battle and Dead London."
+    },
+    {
+      "id": "rb-brother",
+      "label": "Brother",
+      "color": "#d48236",
+      "region": "brother-exodus",
+      "tStart": 3.1,
+      "tEnd": 6.65,
+      "note": "Runs parallel to Surrey events from Waterloo rumours to the Blackwater embarkation."
+    }
+  ],
+  "sessions": [
+    {
+      "id": "sess-ev-epigraph",
+      "name": "Kepler epigraph & frame",
+      "t0": -10,
+      "t1": -10,
+      "segment": "prelude-epi",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-epigraph",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-1894-flashes",
+      "name": "1894 Lick & Nice flares",
+      "t0": -8.5,
+      "t1": -8.5,
+      "segment": "prelude-1894",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-1894-flashes",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-ottershaw-vigil",
+      "name": "Midnight vigil at Ottershaw",
+      "t0": -6,
+      "t1": -6,
+      "segment": "prelude-watch",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-ottershaw-vigil",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-press-complacency",
+      "name": "Ten nights of green flashes",
+      "t0": -2.5,
+      "t1": -2.5,
+      "segment": "prelude-watch",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-press-complacency",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-cyl1-impact",
+      "name": "Cylinder #1 lands at Horsell",
+      "t0": 0.7,
+      "t1": 0.7,
+      "segment": "surrey-day12",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-cyl1-impact",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-horsell-crowd",
+      "name": "Afternoon crowd & Stent dig",
+      "t0": 1.1,
+      "t1": 1.1,
+      "segment": "surrey-day12",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-horsell-crowd",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-cylinder-opens",
+      "name": "Martians emerge at sunset",
+      "t0": 1.35,
+      "t1": 1.35,
+      "segment": "surrey-day12",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-cylinder-opens",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-heat-ray-deputation",
+      "name": "Heat-Ray kills deputation",
+      "t0": 1.5,
+      "t1": 1.5,
+      "segment": "surrey-day12",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-heat-ray-deputation",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-chobham-stampede",
+      "name": "Chobham Road stampede",
+      "t0": 1.65,
+      "t1": 1.65,
+      "segment": "surrey-day12",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-chobham-stampede",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-home-dinner",
+      "name": "Cold dinner & gravity error",
+      "t0": 1.8,
+      "t1": 1.8,
+      "segment": "surrey-day12",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-home-dinner",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-cyl2-impact",
+      "name": "Cylinder #2 hits Byfleet links",
+      "t0": 2,
+      "t1": 2,
+      "segment": "surrey-day12",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-cyl2-impact",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-oriental-college",
+      "name": "Oriental College shelled",
+      "t0": 2.45,
+      "t1": 2.45,
+      "segment": "surrey-day23",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-oriental-college",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-leatherhead-drive",
+      "name": "Evacuation to Leatherhead",
+      "t0": 2.6,
+      "t1": 2.6,
+      "segment": "surrey-day23",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-leatherhead-drive",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-cyl3-tripods",
+      "name": "Cylinder #3 & tripod ambush",
+      "t0": 2.85,
+      "t1": 2.85,
+      "segment": "surrey-day23",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-cyl3-tripods",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-artilleryman-window",
+      "name": "Artilleryman at the window",
+      "t0": 3.05,
+      "t1": 3.05,
+      "segment": "surrey-day23",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-artilleryman-window",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-shepperton-kill",
+      "name": "Tripod felled at Shepperton",
+      "t0": 3.3,
+      "t1": 3.3,
+      "segment": "surrey-day23",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-shepperton-kill",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-walton-curate",
+      "name": "Walton meeting with Curate",
+      "t0": 3.6,
+      "t1": 3.6,
+      "segment": "surrey-day23",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-walton-curate",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-london-sunday",
+      "name": "Brother reads London rumours",
+      "t0": 3.45,
+      "t1": 3.45,
+      "segment": "surrey-day23",
+      "region": "brother-exodus",
+      "members": [
+        "rb-brother"
+      ],
+      "eventId": "ev-london-sunday",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-halliford-smoke",
+      "name": "First Black Smoke barrage",
+      "t0": 4.15,
+      "t1": 4.15,
+      "segment": "exodus-days",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-halliford-smoke",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-cyl4-bushey",
+      "name": "Cylinder #4 hits Bushey Park",
+      "t0": 4.35,
+      "t1": 4.35,
+      "segment": "exodus-days",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-cyl4-bushey",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-london-alarm",
+      "name": "Monday dawn Black Smoke alarm",
+      "t0": 4.5,
+      "t1": 4.5,
+      "segment": "exodus-days",
+      "region": "brother-exodus",
+      "members": [
+        "rb-brother"
+      ],
+      "eventId": "ev-london-alarm",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-barnet-crossing",
+      "name": "High Barnet rescue & jam",
+      "t0": 4.8,
+      "t1": 4.8,
+      "segment": "exodus-days",
+      "region": "brother-exodus",
+      "members": [
+        "rb-brother"
+      ],
+      "eventId": "ev-barnet-crossing",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-cyl5-sheen",
+      "name": "Cylinder #5 buries Sheen",
+      "t0": 5.2,
+      "t1": 5.2,
+      "segment": "exodus-days",
+      "region": "sheen-captivity",
+      "members": [
+        "rb-sheen"
+      ],
+      "eventId": "ev-cyl5-sheen",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-cyl6-wimbledon",
+      "name": "Cylinder #6 hits Wimbledon",
+      "t0": 5.05,
+      "t1": 5.05,
+      "segment": "exodus-days",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-cyl6-wimbledon",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-cyl7-primrose",
+      "name": "Cylinder #7 hits Primrose Hill",
+      "t0": 6.1,
+      "t1": 6.1,
+      "segment": "exodus-days",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-cyl7-primrose",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-thunder-child",
+      "name": "HMS Thunder Child sacrifice",
+      "t0": 6.65,
+      "t1": 6.65,
+      "segment": "exodus-days",
+      "region": "brother-exodus",
+      "members": [
+        "rb-brother"
+      ],
+      "eventId": "ev-thunder-child",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-sheen-watch",
+      "name": "Smelter & twilight feeding",
+      "t0": 7.8,
+      "t1": 7.8,
+      "segment": "sheen-days",
+      "region": "sheen-captivity",
+      "members": [
+        "rb-sheen"
+      ],
+      "eventId": "ev-sheen-watch",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-sheen-gunfire",
+      "name": "Twelve distant heavy shots",
+      "t0": 9,
+      "t1": 9,
+      "segment": "sheen-days",
+      "region": "sheen-captivity",
+      "members": [
+        "rb-sheen"
+      ],
+      "eventId": "ev-sheen-gunfire",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-curate-death",
+      "name": "Death of Curate & coal cellar",
+      "t0": 13,
+      "t1": 13,
+      "segment": "sheen-days",
+      "region": "sheen-captivity",
+      "members": [
+        "rb-sheen"
+      ],
+      "eventId": "ev-curate-death",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-sheen-stillness",
+      "name": "Silence & red-choked slit",
+      "t0": 16.5,
+      "t1": 16.5,
+      "segment": "sheen-days",
+      "region": "sheen-captivity",
+      "members": [
+        "rb-sheen"
+      ],
+      "eventId": "ev-sheen-stillness",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-sheen-escape",
+      "name": "Emergence into red Sheen",
+      "t0": 19.1,
+      "t1": 19.1,
+      "segment": "aftermath-climax",
+      "region": "sheen-captivity",
+      "members": [
+        "rb-sheen"
+      ],
+      "eventId": "ev-sheen-escape",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-putney-hill",
+      "name": "Man on Putney Hill",
+      "t0": 20.1,
+      "t1": 20.1,
+      "segment": "aftermath-climax",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-putney-hill",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-dead-london",
+      "name": "Wailing cry in Dead London",
+      "t0": 20.7,
+      "t1": 20.7,
+      "segment": "aftermath-climax",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-dead-london",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-primrose-hill",
+      "name": "Martians slain by bacteria",
+      "t0": 21.2,
+      "t1": 21.2,
+      "segment": "aftermath-climax",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-primrose-hill",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-reunion",
+      "name": "Recovery & Maybury reunion",
+      "t0": 25.5,
+      "t1": 25.5,
+      "segment": "aftermath-recovery",
+      "region": "narrator-surrey",
+      "members": [
+        "rb-narrator"
+      ],
+      "eventId": "ev-reunion",
+      "books": [
+        "The War of the Worlds"
+      ]
+    },
+    {
+      "id": "sess-ev-epilogue",
+      "name": "Open science & Venus warning",
+      "t0": 29.6,
+      "t1": 29.6,
+      "segment": "epilogue-frame",
+      "region": "martian-advance",
+      "members": [
+        "rb-martians"
+      ],
+      "eventId": "ev-epilogue",
+      "books": [
+        "The War of the Worlds"
+      ]
+    }
+  ],
+  "spans": [
+    {
+      "id": "span-launches",
+      "label": "Ten nightly cylinder launches",
+      "track": "martian-advance",
+      "t0": -6,
+      "t1": 6.2,
+      "kind": "era",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "note": "Ten projectiles fire at twenty-four-hour intervals; seven sites are witnessed across Surrey, London, and Sheen."
+    },
+    {
+      "id": "span-surrey-flight",
+      "label": "Surrey retreat & Thames",
+      "track": "narrator-surrey",
+      "t0": 0.7,
+      "t1": 4.2,
+      "kind": "voyage",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "note": "Narrator shifts from witness to fugitive across Woking, Leatherhead, Shepperton, and Halliford."
+    },
+    {
+      "id": "span-brother-exodus",
+      "label": "Brother’s London-Essex flight",
+      "track": "brother-exodus",
+      "t0": 3.2,
+      "t1": 6.9,
+      "kind": "voyage",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "note": "Runs parallel to Surrey events from Waterloo rumours to the Blackwater embarkation."
+    },
+    {
+      "id": "span-sheen-fifteen",
+      "label": "Fifteen days inside Sheen",
+      "track": "sheen-captivity",
+      "t0": 5.2,
+      "t1": 19.1,
+      "kind": "exile",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "note": "Long compressed imprisonment bridging the gap between Tuesday’s sea battle and Dead London."
+    },
+    {
+      "id": "span-red-weed-surge",
+      "label": "Red weed overgrowth & rot",
+      "track": "martian-advance",
+      "t0": 5,
+      "t1": 22.2,
+      "kind": "era",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "note": "Chokes Thames tributaries within days before bacterial blight bleaches and clears the stems."
+    },
+    {
+      "id": "span-recovery-week",
+      "label": "Recovery & rail return",
+      "track": "narrator-surrey",
+      "t0": 21.2,
+      "t1": 26.5,
+      "kind": "location",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "note": "Delirium in St. John’s Wood followed by free trains and the walk back up Maybury Hill."
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-epigraph",
+      "name": "Kepler epigraph & frame",
+      "t": -10,
+      "readingOrder": 1,
+      "segment": "prelude-epi",
+      "era": "astronomical-prelude",
+      "track": "martian-advance",
+      "date": "Retrospective frame",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "locator": "Epigraph",
+      "note": "Opens with Kepler’s challenge to human supremacy before the narrator writes six years later.",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "id": "ev-1894-flashes",
+      "name": "1894 Lick & Nice flares",
+      "t": -8.5,
+      "readingOrder": 2,
+      "segment": "prelude-1894",
+      "era": "astronomical-prelude",
+      "track": "martian-advance",
+      "date": "1894 opposition",
+      "kind": "discovery",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "certainty": "inferred",
+      "locator": "Book I, Ch. 1",
+      "note": "Retrospectively tied to casting the great Martian gun on the cooling planet.",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "ev-ottershaw-vigil",
+      "name": "Midnight vigil at Ottershaw",
+      "t": -6,
+      "readingOrder": 3,
+      "segment": "prelude-watch",
+      "era": "astronomical-prelude",
+      "track": "narrator-surrey",
+      "date": "Day -10, midnight",
+      "kind": "discovery",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 1",
+      "note": "Ogilvy and the narrator observe the green hydrogen jet while ten nightly launches begin.",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "ev-press-complacency",
+      "name": "Ten nights of green flashes",
+      "t": -2.5,
+      "readingOrder": 4,
+      "segment": "prelude-watch",
+      "era": "astronomical-prelude",
+      "track": "narrator-surrey",
+      "date": "Days -9 to -1",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "locator": "Book I, Ch. 1",
+      "note": "Newspapers mock Martian rumours as volcanic jets while the narrator strolls under the stars.",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "id": "ev-cyl1-impact",
+      "name": "Cylinder #1 lands at Horsell",
+      "t": 0.7,
+      "readingOrder": 5,
+      "segment": "surrey-day12",
+      "era": "surrey-outbreak",
+      "track": "martian-advance",
+      "date": "Day 1, early dawn",
+      "kind": "apocalypse",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 2",
+      "note": "A thirty-yard projectile drops over Winchester into Horsell Common sand-pits; Ogilvy wakes Henderson.",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "id": "ev-horsell-crowd",
+      "name": "Afternoon crowd & Stent dig",
+      "t": 1.1,
+      "readingOrder": 6,
+      "segment": "surrey-day12",
+      "era": "surrey-outbreak",
+      "track": "narrator-surrey",
+      "date": "Day 1, 9 AM - 5 PM",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "locator": "Book I, Ch. 3",
+      "note": "Sweet-stalls and curious locals gather until Ogilvy sends the narrator to Woking station.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "id": "ev-cylinder-opens",
+      "name": "Martians emerge at sunset",
+      "t": 1.35,
+      "readingOrder": 7,
+      "segment": "surrey-day12",
+      "era": "surrey-outbreak",
+      "track": "martian-advance",
+      "date": "Day 1, ~6 PM",
+      "kind": "revelation",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 4",
+      "note": "The lid unscrews; two glistening tentacled Martians drag themselves heavily onto the rim.",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "id": "ev-heat-ray-deputation",
+      "name": "Heat-Ray kills deputation",
+      "t": 1.5,
+      "readingOrder": 8,
+      "segment": "surrey-day12",
+      "era": "surrey-outbreak",
+      "track": "narrator-surrey",
+      "date": "Day 1, dusk",
+      "kind": "death",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 5",
+      "note": "Invisible directed heat incinerates Ogilvy, Stent, Henderson, and their white-flag parley.",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "id": "ev-chobham-stampede",
+      "name": "Chobham Road stampede",
+      "t": 1.65,
+      "readingOrder": 9,
+      "segment": "surrey-day12",
+      "era": "surrey-outbreak",
+      "track": "narrator-surrey",
+      "date": "Day 1, 8:30 PM",
+      "kind": "divergence",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "locator": "Book I, Ch. 6",
+      "note": "A sandy hummock saves three hundred spectators as the beam ignites treetops overhead.",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "id": "ev-home-dinner",
+      "name": "Cold dinner & gravity error",
+      "t": 1.8,
+      "readingOrder": 10,
+      "segment": "surrey-day12",
+      "era": "surrey-outbreak",
+      "track": "narrator-surrey",
+      "date": "Day 1, late night",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "locator": "Book I, Ch. 7",
+      "note": "Trembling at Maybury Hill, the narrator reassures his wife with Ogilvy’s flawed gravity theory.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "id": "ev-cyl2-impact",
+      "name": "Cylinder #2 hits Byfleet links",
+      "t": 2,
+      "readingOrder": 11,
+      "segment": "surrey-day12",
+      "era": "surrey-outbreak",
+      "track": "martian-advance",
+      "date": "Day 2, ~midnight",
+      "kind": "apocalypse",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 8",
+      "note": "Soldiers cordon the common while a second green flash hits pine woods near Addlestone.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "id": "ev-oriental-college",
+      "name": "Oriental College shelled",
+      "t": 2.45,
+      "readingOrder": 12,
+      "segment": "surrey-day23",
+      "era": "surrey-outbreak",
+      "track": "narrator-surrey",
+      "date": "Day 2, 6 PM",
+      "kind": "death",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 9",
+      "note": "Sappers fall back as a hooded tripod destroys Oriental College and drives Maybury Hill residents out.",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "id": "ev-leatherhead-drive",
+      "name": "Evacuation to Leatherhead",
+      "t": 2.6,
+      "readingOrder": 13,
+      "segment": "surrey-day23",
+      "era": "surrey-outbreak",
+      "track": "narrator-surrey",
+      "date": "Day 2, 6-11 PM",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "locator": "Book I, Ch. 10",
+      "note": "Carting his wife twelve miles east, he leaves her with cousins and drives back toward Woking.",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "ev-cyl3-tripods",
+      "name": "Cylinder #3 & tripod ambush",
+      "t": 2.85,
+      "readingOrder": 14,
+      "segment": "surrey-day23",
+      "era": "surrey-outbreak",
+      "track": "narrator-surrey",
+      "date": "Day 2/3, midnight",
+      "kind": "apocalypse",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 10",
+      "note": "Lightning reveals two striding tripods down Maybury Hill; his hired horse dies and cart shatters.",
+      "refs": [
+        10
+      ]
+    },
+    {
+      "id": "ev-artilleryman-window",
+      "name": "Artilleryman at the window",
+      "t": 3.05,
+      "readingOrder": 15,
+      "segment": "surrey-day23",
+      "era": "surrey-outbreak",
+      "track": "narrator-surrey",
+      "date": "Day 3, pre-dawn",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "locator": "Book I, Ch. 11",
+      "note": "A wounded gunner driver shelters at Maybury Hill and recalls his battery’s destruction on the common.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "id": "ev-shepperton-kill",
+      "name": "Tripod felled at Shepperton",
+      "t": 3.3,
+      "readingOrder": 16,
+      "segment": "surrey-day23",
+      "era": "surrey-outbreak",
+      "track": "martian-advance",
+      "date": "Day 3, midday",
+      "kind": "death",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 12",
+      "note": "Six masked guns shatter a Martian hood at the lock; boiling Thames water separates the companions.",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "id": "ev-walton-curate",
+      "name": "Walton meeting with Curate",
+      "t": 3.6,
+      "readingOrder": 17,
+      "segment": "surrey-day23",
+      "era": "surrey-outbreak",
+      "track": "narrator-surrey",
+      "date": "Day 3, sunset",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "locator": "Book I, Ch. 13",
+      "note": "Scalded and half-clothed, the narrator paddles to Walton and clashes with a distraught clergyman.",
+      "refs": [
+        13
+      ]
+    },
+    {
+      "id": "ev-london-sunday",
+      "name": "Brother reads London rumours",
+      "t": 3.45,
+      "readingOrder": 18,
+      "segment": "surrey-day23",
+      "era": "surrey-outbreak",
+      "track": "brother-exodus",
+      "date": "Day 3, Sat-Sun",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-brother"
+      ],
+      "locator": "Book I, Ch. 14",
+      "note": "Unreachable Saturday wires and upbeat Sunday pink specials hide the collapse along the Thames.",
+      "refs": [
+        14
+      ]
+    },
+    {
+      "id": "ev-halliford-smoke",
+      "name": "First Black Smoke barrage",
+      "t": 4.15,
+      "readingOrder": 19,
+      "segment": "exodus-days",
+      "era": "sheen-and-exodus",
+      "track": "martian-advance",
+      "date": "Day 3/4, Sun night",
+      "kind": "death",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 15",
+      "note": "Heavy toxic vapour sweeps Halliford, Ripley, and Esher as Kingston and Richmond batteries fall silent.",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "id": "ev-cyl4-bushey",
+      "name": "Cylinder #4 hits Bushey Park",
+      "t": 4.35,
+      "readingOrder": 20,
+      "segment": "exodus-days",
+      "era": "sheen-and-exodus",
+      "track": "martian-advance",
+      "date": "Day 4, ~11:15 PM",
+      "kind": "apocalypse",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "locator": "Book I, Ch. 15",
+      "note": "Watched from Upper Halliford, the fourth green meteor streaks into royal parkland north of Hampton.",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "id": "ev-london-alarm",
+      "name": "Monday dawn Black Smoke alarm",
+      "t": 4.5,
+      "readingOrder": 21,
+      "segment": "exodus-days",
+      "era": "sheen-and-exodus",
+      "track": "brother-exodus",
+      "date": "Day 4, pre-dawn Mon",
+      "kind": "divergence",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-brother"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 14, 16",
+      "note": "Police hammering and church bells wake Regent’s Park; six million Londoners burst outward.",
+      "refs": [
+        14,
+        16
+      ]
+    },
+    {
+      "id": "ev-barnet-crossing",
+      "name": "High Barnet rescue & jam",
+      "t": 4.8,
+      "readingOrder": 22,
+      "segment": "exodus-days",
+      "era": "sheen-and-exodus",
+      "track": "brother-exodus",
+      "date": "Day 4, Mon morning",
+      "kind": "divergence",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-brother"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 16",
+      "note": "Brother fights robbers, partners with Miss Elphinstone, and forces the roaring Great North Road.",
+      "refs": [
+        16
+      ]
+    },
+    {
+      "id": "ev-cyl5-sheen",
+      "name": "Cylinder #5 buries Sheen",
+      "t": 5.2,
+      "readingOrder": 23,
+      "segment": "exodus-days",
+      "era": "sheen-and-exodus",
+      "track": "sheen-captivity",
+      "date": "Day 4/5, ~midnight",
+      "kind": "apocalypse",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-sheen"
+      ],
+      "major": true,
+      "locator": "Book II, Ch. 1",
+      "note": "Impact pulverizes the first villa and seals narrator and curate inside the damaged rear rooms.",
+      "refs": [
+        17
+      ]
+    },
+    {
+      "id": "ev-cyl6-wimbledon",
+      "name": "Cylinder #6 hits Wimbledon",
+      "t": 5.05,
+      "readingOrder": 24,
+      "segment": "exodus-days",
+      "era": "sheen-and-exodus",
+      "track": "martian-advance",
+      "date": "Day 4/5, Mon night",
+      "kind": "apocalypse",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "locator": "Book I, Ch. 17",
+      "note": "Watched from East Barnet meadows while fleeing trains run north without orders.",
+      "refs": [
+        18
+      ]
+    },
+    {
+      "id": "ev-cyl7-primrose",
+      "name": "Cylinder #7 hits Primrose Hill",
+      "t": 6.1,
+      "readingOrder": 25,
+      "segment": "exodus-days",
+      "era": "sheen-and-exodus",
+      "track": "martian-advance",
+      "date": "Day 5/6, Tue night",
+      "kind": "apocalypse",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "locator": "Book I, Ch. 17",
+      "note": "Establishes the invaders’ final stronghold earthwork overlooking central London.",
+      "refs": [
+        18
+      ]
+    },
+    {
+      "id": "ev-thunder-child",
+      "name": "HMS Thunder Child sacrifice",
+      "t": 6.65,
+      "readingOrder": 26,
+      "segment": "exodus-days",
+      "era": "sheen-and-exodus",
+      "track": "brother-exodus",
+      "date": "Day 6, Wed 5 PM",
+      "kind": "death",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-brother"
+      ],
+      "major": true,
+      "locator": "Book I, Ch. 17",
+      "note": "The low-slung torpedo ram charges three wading tripods off Foulness to cover the Ostend steamer.",
+      "refs": [
+        18
+      ]
+    },
+    {
+      "id": "ev-sheen-watch",
+      "name": "Smelter & twilight feeding",
+      "t": 7.8,
+      "readingOrder": 27,
+      "segment": "sheen-days",
+      "era": "sheen-and-exodus",
+      "track": "sheen-captivity",
+      "date": "Days 5-8 in Sheen",
+      "kind": "discovery",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-sheen"
+      ],
+      "major": true,
+      "locator": "Book II, Ch. 2-3",
+      "note": "Through the wedge slit, captives watch five-legged spiders smelt aluminium and feed Martians with human blood.",
+      "refs": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "ev-sheen-gunfire",
+      "name": "Twelve distant heavy shots",
+      "t": 9,
+      "readingOrder": 28,
+      "segment": "sheen-days",
+      "era": "sheen-and-exodus",
+      "track": "sheen-captivity",
+      "date": "Day 8/9 night",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-sheen"
+      ],
+      "locator": "Book II, Ch. 3",
+      "note": "Two salvos of six booms echo across London, signaling humanity’s final artillery stands.",
+      "refs": [
+        20
+      ]
+    },
+    {
+      "id": "ev-curate-death",
+      "name": "Death of Curate & coal cellar",
+      "t": 13,
+      "readingOrder": 29,
+      "segment": "sheen-days",
+      "era": "sheen-and-exodus",
+      "track": "sheen-captivity",
+      "date": "Day 13 (Sheen Day 9)",
+      "kind": "death",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-sheen"
+      ],
+      "major": true,
+      "locator": "Book II, Ch. 4",
+      "note": "Narrator halts the shouting curate with the blunt chopper; a probing arm drags the body away.",
+      "refs": [
+        21
+      ]
+    },
+    {
+      "id": "ev-sheen-stillness",
+      "name": "Silence & red-choked slit",
+      "t": 16.5,
+      "readingOrder": 30,
+      "segment": "sheen-days",
+      "era": "sheen-and-exodus",
+      "track": "sheen-captivity",
+      "date": "Days 15-18",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-sheen"
+      ],
+      "locator": "Book II, Ch. 5",
+      "note": "With food empty and pump creaking unanswered, thick crimson weed shuts out the daylight.",
+      "refs": [
+        22
+      ]
+    },
+    {
+      "id": "ev-sheen-escape",
+      "name": "Emergence into red Sheen",
+      "t": 19.1,
+      "readingOrder": 31,
+      "segment": "aftermath-climax",
+      "era": "dead-london-aftermath",
+      "track": "sheen-captivity",
+      "date": "Day 19 (Sheen Day 15)",
+      "kind": "divergence",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-sheen"
+      ],
+      "major": true,
+      "locator": "Book II, Ch. 5-6",
+      "note": "Dog paws and crows betray an empty crater; he climbs the rubble crest and wades toward Kew.",
+      "refs": [
+        22,
+        23
+      ]
+    },
+    {
+      "id": "ev-putney-hill",
+      "name": "Man on Putney Hill",
+      "t": 20.1,
+      "readingOrder": 32,
+      "segment": "aftermath-climax",
+      "era": "dead-london-aftermath",
+      "track": "narrator-surrey",
+      "date": "Day 20",
+      "kind": "discovery",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "major": true,
+      "locator": "Book II, Ch. 7",
+      "note": "Reuniting with the Artilleryman, he rejects the ten-yard cellar burrow and leaves for London.",
+      "refs": [
+        24
+      ]
+    },
+    {
+      "id": "ev-dead-london",
+      "name": "Wailing cry in Dead London",
+      "t": 20.7,
+      "readingOrder": 33,
+      "segment": "aftermath-climax",
+      "era": "dead-london-aftermath",
+      "track": "narrator-surrey",
+      "date": "Day 20 night",
+      "kind": "milestone",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "locator": "Book II, Ch. 8",
+      "note": "Walks silent soot-caked boulevards to Regent’s Park where a lonely howl stops at dusk.",
+      "refs": [
+        25
+      ]
+    },
+    {
+      "id": "ev-primrose-hill",
+      "name": "Martians slain by bacteria",
+      "t": 21.2,
+      "readingOrder": 34,
+      "segment": "aftermath-climax",
+      "era": "dead-london-aftermath",
+      "track": "martian-advance",
+      "date": "Day 21 dawn",
+      "kind": "death",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "major": true,
+      "locator": "Book II, Ch. 8",
+      "note": "Scales Primrose Hill redoubt to find fifty dead Martians rotting beneath circling black birds.",
+      "refs": [
+        25
+      ]
+    },
+    {
+      "id": "ev-reunion",
+      "name": "Recovery & Maybury reunion",
+      "t": 25.5,
+      "readingOrder": 35,
+      "segment": "aftermath-recovery",
+      "era": "dead-london-aftermath",
+      "track": "narrator-surrey",
+      "date": "Days 22-28",
+      "kind": "revelation",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-narrator"
+      ],
+      "major": true,
+      "locator": "Book II, Ch. 9",
+      "note": "Nursed in St. John’s Wood, he rides a relief train home and meets his wife outside the glass.",
+      "refs": [
+        26
+      ]
+    },
+    {
+      "id": "ev-epilogue",
+      "name": "Open science & Venus warning",
+      "t": 29.6,
+      "readingOrder": 36,
+      "segment": "epilogue-frame",
+      "era": "dead-london-aftermath",
+      "track": "martian-advance",
+      "date": "Six years later",
+      "kind": "discovery",
+      "books": [
+        "The War of the Worlds"
+      ],
+      "actors": [
+        "rb-martians"
+      ],
+      "major": true,
+      "certainty": "inferred",
+      "locator": "Book II, Ch. 10",
+      "note": "Carver’s germ theory stays probable while Lessing’s Venus markings leave future peace uncertain.",
+      "refs": [
+        27
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "ev-1894-flashes",
+      "to": "ev-cyl1-impact",
+      "kind": "causal",
+      "certainty": "inferred",
+      "label": "prepares launch",
+      "shortLabel": "prepares launch",
+      "via": [
+        [
+          262.5,
+          254
+        ],
+        [
+          442.8,
+          254
+        ]
+      ],
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book I, Ch. 1-2",
+      "note": "Retrospective inference ties the 1894 flares to casting the gun that fires Cylinder #1.",
+      "refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "from": "ev-ottershaw-vigil",
+      "to": "ev-cyl2-impact",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "watched firing",
+      "shortLabel": "watched firing",
+      "via": [
+        [
+          335.4,
+          162
+        ],
+        [
+          589.7,
+          162
+        ]
+      ],
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book I, Ch. 1, 8",
+      "note": "The second green jet watched at Ottershaw drops onto Byfleet woods on Day 2.",
+      "refs": [
+        1,
+        8
+      ]
+    },
+    {
+      "from": "ev-heat-ray-deputation",
+      "to": "ev-chobham-stampede",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "same sweep",
+      "shortLabel": "same sweep",
+      "curve": -24,
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book I, Ch. 5-6",
+      "note": "The same sweeping beam that kills the parley triggers the panic along Chobham Road.",
+      "refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "from": "ev-leatherhead-drive",
+      "to": "ev-reunion",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "parting & return",
+      "shortLabel": "parting & return",
+      "curve": 54,
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book I, Ch. 10; Book II, Ch. 9",
+      "note": "Saturday’s farewell at Leatherhead resolves weeks later at the Maybury Hill window.",
+      "refs": [
+        10,
+        26
+      ]
+    },
+    {
+      "from": "ev-shepperton-kill",
+      "to": "ev-walton-curate",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "sets pair adrift",
+      "shortLabel": "sets pair adrift",
+      "curve": 26,
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book I, Ch. 12-13",
+      "note": "Boiling Thames water strands the narrator downstream beside the fleeing curate.",
+      "refs": [
+        12,
+        13
+      ]
+    },
+    {
+      "from": "ev-london-sunday",
+      "to": "ev-shepperton-kill",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "same Sunday",
+      "shortLabel": "same Sunday",
+      "via": [
+        [
+          745,
+          818
+        ],
+        [
+          745,
+          640
+        ],
+        [
+          700,
+          560
+        ]
+      ],
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book I, Ch. 12, 14",
+      "note": "While pink London sheets celebrate one tripod kill, the Weybridge line collapses.",
+      "refs": [
+        12,
+        14
+      ]
+    },
+    {
+      "from": "ev-halliford-smoke",
+      "to": "ev-london-alarm",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "sparks great panic",
+      "shortLabel": "sparks great panic",
+      "via": [
+        [
+          739.7,
+          250
+        ],
+        [
+          686,
+          250
+        ],
+        [
+          686,
+          306
+        ],
+        [
+          783,
+          306
+        ],
+        [
+          783,
+          756
+        ],
+        [
+          762.1,
+          756
+        ]
+      ],
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book I, Ch. 14-15",
+      "note": "Collapse of the western batteries forces the pre-dawn evacuation order in London.",
+      "refs": [
+        14,
+        15
+      ]
+    },
+    {
+      "from": "ev-cyl5-sheen",
+      "to": "ev-sheen-watch",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "seals lookout",
+      "shortLabel": "seals lookout",
+      "via": [
+        [
+          807.5,
+          667
+        ],
+        [
+          876,
+          667
+        ],
+        [
+          876,
+          710.2
+        ]
+      ],
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book II, Ch. 1-2",
+      "note": "The fifth cylinder crash opens the triangular wedge overlooking the smelter pit.",
+      "refs": [
+        17,
+        19
+      ]
+    },
+    {
+      "from": "ev-cyl7-primrose",
+      "to": "ev-primrose-hill",
+      "kind": "foreshadow",
+      "certainty": "canonical",
+      "label": "final redoubt",
+      "shortLabel": "final redoubt",
+      "via": [
+        [
+          865.9,
+          230
+        ],
+        [
+          1169.4,
+          230
+        ]
+      ],
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book I, Ch. 17; Book II, Ch. 8",
+      "note": "Tuesday’s seventh flare lands at the hill where the last invaders die of infection.",
+      "refs": [
+        18,
+        25
+      ]
+    },
+    {
+      "from": "ev-thunder-child",
+      "to": "ev-sheen-watch",
+      "kind": "foreshadow",
+      "certainty": "inferred",
+      "label": "coastal peak",
+      "shortLabel": "coastal peak",
+      "via": [
+        [
+          932,
+          843
+        ],
+        [
+          932,
+          728
+        ],
+        [
+          947.2,
+          728
+        ]
+      ],
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book I, Ch. 17; Book II, Ch. 2",
+      "note": "HMS Thunder Child fights off Foulness while the narrator crouches blinded inside Sheen.",
+      "refs": [
+        18,
+        19
+      ]
+    },
+    {
+      "from": "ev-curate-death",
+      "to": "ev-sheen-stillness",
+      "kind": "causal",
+      "certainty": "canonical",
+      "label": "strips pantry",
+      "shortLabel": "strips pantry",
+      "curve": -18,
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book II, Ch. 4-5",
+      "note": "The probe triggered by shouting clears the pantry, forcing days of silent fasting.",
+      "refs": [
+        21,
+        22
+      ]
+    },
+    {
+      "from": "ev-primrose-hill",
+      "to": "ev-epilogue",
+      "kind": "causal",
+      "certainty": "inferred",
+      "label": "sparks germ thesis",
+      "shortLabel": "sparks germ thesis",
+      "curve": 36,
+      "books": [
+        "The War of the Worlds"
+      ],
+      "locator": "Book II, Ch. 8, 10",
+      "note": "Fifty unmarred corpses lead post-war biologists to suspect lethal terrestrial bacteria.",
+      "refs": [
+        25,
+        27
+      ]
+    }
+  ],
+  "keyLabels": {
+    "apocalypse": "Cylinder impact",
+    "divergence": "Panic / Escape",
+    "discovery": "Sighting / Reveal",
+    "death": "Death / Collapse"
+  },
+  "chronology": {
+    "basis": "Internal day count (Friday Day 1 through Primrose Hill Day ~21) aligned to unstated summer month and 1894-to-post-war bookends.",
+    "uncertainty": "No exact calendar year or month is printed in Book I, Ch. 1-5; Day 1 starts on a Friday morning, with Sheen spanning fifteen days inside Book II. Key seams: unstated year and month, Ch. 14–17 jump-back, six-year frame.",
+    "travel": "Book I shifts to the narrator’s brother in London for Chapter 14, loops back to Sunday night in Chapter 15, then finishes the coastal flight through Chapter 17.",
+    "refs": [
+      1,
+      14,
+      15,
+      22,
+      28,
+      4,
+      9,
+      13,
+      16,
+      18,
+      27,
+      2,
+      3,
+      5,
+      19,
+      23,
+      12,
+      17,
+      25,
+      26
     ]
-  }
+  },
+  "dynamic": {
+    "defaultProjection": "story",
+    "projections": [
+      "story",
+      "reading"
+    ],
+    "timeUnit": "Invasion day",
+    "playheadLabel": "Timeline day",
+    "bookOrder": [
+      "The War of the Worlds"
+    ],
+    "actors": [
+      {
+        "id": "rb-martians",
+        "label": "Martians",
+        "color": "#cf5b43"
+      },
+      {
+        "id": "rb-narrator",
+        "label": "Narrator",
+        "color": "#4690a3"
+      },
+      {
+        "id": "rb-sheen",
+        "label": "Sheen",
+        "color": "#c15f6d"
+      },
+      {
+        "id": "rb-brother",
+        "label": "Brother",
+        "color": "#d48236"
+      }
+    ],
+    "presets": [
+      {
+        "id": "preset-all-routes",
+        "label": "All routes",
+        "note": "Display every mapped Surrey, London, and Essex journey together.",
+        "projection": "story",
+        "fitAxes": false
+      },
+      {
+        "id": "preset-narrator-arc",
+        "label": "Narrator only",
+        "note": "Trace the unnamed writer from Ottershaw to Maybury Hill reunion.",
+        "projection": "story",
+        "trackIds": [
+          "narrator-surrey",
+          "sheen-captivity"
+        ],
+        "fitAxes": false
+      },
+      {
+        "id": "preset-brother-exodus",
+        "label": "Brother & sea",
+        "note": "Follow Regent’s Park through Barnet and Chelmsford to Blackwater.",
+        "projection": "story",
+        "trackIds": [
+          "brother-exodus",
+          "martian-advance"
+        ],
+        "domain": [
+          3,
+          7.2
+        ],
+        "fitAxes": true
+      },
+      {
+        "id": "preset-sheen-interior",
+        "label": "Sheen siege",
+        "note": "Isolate the narrator, curate, and spider probe across the ruined house.",
+        "projection": "story",
+        "trackIds": [
+          "sheen-captivity",
+          "martian-advance"
+        ],
+        "domain": [
+          4.8,
+          19.6
+        ],
+        "fitAxes": true
+      }
+    ]
+  },
+  "note": "Maps thirty-six beats across four parallel tracks, marking Book I’s Sunday jump-back and unstated dates openly.",
+  "sources": [
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Epigraph & Book I heading",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 1",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 2",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 3",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 4",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 5",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 6",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 7",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 8",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 9",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 10",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 11",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 12",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 13",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 14",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 15",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 16",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 1",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 17",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 2",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 3",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 4",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 5",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 6",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 7",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 8",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 9",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 10",
+    "David Y. Hughes and Harry M. Geduld, A Critical Edition of The War of the Worlds (Indiana University Press, 1993)"
+  ]
 }

@@ -1,0 +1,2349 @@
+{
+  "version": 1,
+  "theaters": [
+    {
+      "id": "surrey-london-essex",
+      "name": "Surrey, London & Essex Coast",
+      "climate": "temperate-summer",
+      "scale_clues": "Roughly 100 km west-to-east from Chobham and Woking across London to the Blackwater Estuary and Foulness mudflats.",
+      "elevation_layers": [
+        {
+          "id": "thames-floodplain",
+          "name": "River valleys & estuaries",
+          "relative_position": "low",
+          "description": "Wey, lower Thames crossings, flooded Sheen meadows, and tidal Essex mudflats."
+        },
+        {
+          "id": "surrey-london-heaths",
+          "name": "Commons, hills & suburban streets",
+          "relative_position": "surface",
+          "description": "Horsell Common pine sand-pits, Maybury and Primrose hills, and dense late-Victorian railway corridors."
+        }
+      ],
+      "lighting_and_atmosphere": "Scorching July-like glare, pale heather smoke, electric thunderstorm lightning, dense ink-black valley vapour, crimson weed shadows, and clearing dawn sunlight.",
+      "architectural_and_natural_motifs": "Heathland pines and furze, red-brick commuter villas, iron railway bridges, Georgian London squares, parish spires, canal towpaths, tidal saltings, and steam-era piers.",
+      "note": "Genuine Earth geography of southern England spanning Wells's Woking home lanes, the Thames corridor, North London flight roads, and the Essex coast.",
+      "locator": "Book I, Ch. 1-17; Book II, Ch. 1-10",
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b1-ch12",
+        "ww-b1-ch17",
+        "ww-b2-ch08",
+        "ww-res-wells-auto"
+      ]
+    },
+    {
+      "id": "sheen-ruined-house",
+      "name": "Ruined White House & Fifth Crater",
+      "climate": "sheltered-ruin",
+      "scale_clues": "Cross-section across roughly 45 meters from the wrecked first villa and deep circular crater floor to the perched kitchen, utility rooms, coal cellar, and walled garden.",
+      "elevation_layers": [
+        {
+          "id": "crater-base",
+          "name": "Crater floor & smelter pit",
+          "relative_position": "lowest",
+          "description": "Deep circular sand pit beneath the cracked wall holding the open fifth cylinder, furnace crucible, blue-green dust mound, aluminium bars, and scavenged bones."
+        },
+        {
+          "id": "subterranean-cellar",
+          "name": "Coal cellar recess",
+          "relative_position": "lower-interior",
+          "description": "Pitch-dark latched alcove off the scullery stacked with coal and firewood where the narrator hides for thirty-six hours."
+        },
+        {
+          "id": "ground-utility-rooms",
+          "name": "Scullery, pantry & wash-up kitchen",
+          "relative_position": "mid-interior",
+          "description": "Shaded rear service rooms hung over the crater rim, containing the creaking pump, washing copper, food shelves, oven handle, and triangular wall slit."
+        },
+        {
+          "id": "upper-rubble-and-rim",
+          "name": "Pit rim, gable slope & garden wall",
+          "relative_position": "upper-surface",
+          "description": "Collapsed brick gable ridge, shattered shrubbery where a tripod stands guard, and six-foot brick garden wall smothered in crimson weed."
+        }
+      ],
+      "lighting_and_atmosphere": "Pitch-black interior chiaroscuro slashed by one bright triangle of sunlight at the peep-hole, flickering green smelter glow at dusk, and blood-red weed filter by Day 13.",
+      "architectural_and_natural_motifs": "White stucco brick, pale-green stained dresser with copper pots, iron rain-water pump, smashed crockery, splintered rafters, tubular red fronds, glowing cylinder iron, and skeletal timber shadows.",
+      "note": "Non-geolocated architectural cutaway depicting the fifteen-day siege in Book II, Chapters 1 through 5.",
+      "locator": "Book II, Ch. 1-5",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch02",
+        "ww-b2-ch03",
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "ottershaw",
+      "name": "Ottershaw",
+      "aliases": [
+        "Ogilvy's Observatory"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "village",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3636,
+        "lon": -0.5317,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Hilltop observatory above Chertsey meadows where Ogilvy watches Mars fire.",
+      "material_and_architectural_description": "Small Surrey hilltop village with clockwork dome and lane leading to Horsell.",
+      "note": "Hilltop observatory above Chertsey meadows where Ogilvy watches Mars fire.",
+      "locator": "Book I, Ch. 1-2",
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b1-ch02"
+      ]
+    },
+    {
+      "id": "horsell-common",
+      "name": "Horsell Common",
+      "aliases": [
+        "Horsell sand-pits",
+        "Woking sand-pits"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "heath",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3333,
+        "lon": -0.5489,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Landing pit for Cylinder #1, white-flag deputation massacre, and Martian staging ground.",
+      "material_and_architectural_description": "Open sandy heath of heather, furze bushes, young pines, and cratered gravel pits.",
+      "note": "Landing pit for Cylinder #1, white-flag deputation massacre, and Martian staging ground.",
+      "locator": "Book I, Ch. 2-6, 8, 11-13",
+      "refs": [
+        "ww-b1-ch02",
+        "ww-b1-ch05",
+        "ww-b1-ch13"
+      ]
+    },
+    {
+      "id": "chobham",
+      "name": "Chobham",
+      "aliases": [
+        "Chobham Road"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "village",
+      "estimated": false,
+      "visited_in_text": false,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3489,
+        "lon": -0.601,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Northwest approach beside the common where Friday crowds choke the banked lane.",
+      "material_and_architectural_description": "High-banked country road lined with beeches and quiet village cottages.",
+      "note": "Northwest approach beside the common where Friday crowds choke the banked lane.",
+      "locator": "Book I, Ch. 3, 6, 8-9",
+      "refs": [
+        "ww-b1-ch06",
+        "ww-b1-ch08"
+      ]
+    },
+    {
+      "id": "woking",
+      "name": "Woking",
+      "aliases": [
+        "Woking Junction",
+        "Woking Station"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3162,
+        "lon": -0.56,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Railway town linking Waterloo; Henderson wires London before flames ring the tracks.",
+      "material_and_architectural_description": "Busy commuter rail junction, gasworks canal bridge, and brick villas.",
+      "note": "Railway town linking Waterloo; Henderson wires London before flames ring the tracks.",
+      "locator": "Book I, Ch. 2-4, 7-11",
+      "refs": [
+        "ww-b1-ch02",
+        "ww-b1-ch03",
+        "ww-b1-ch08"
+      ]
+    },
+    {
+      "id": "maybury-hill",
+      "name": "Maybury Hill",
+      "aliases": [
+        "Narrator's Home",
+        "Oriental College"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "hill",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3208,
+        "lon": -0.5378,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Site of the narrator's house, Saturday bombardment of Oriental College, tripod ambush, and final reunion.",
+      "material_and_architectural_description": "Pine-clad hillside villas overlooking the rail cutting, Spotted Dog inn, and study window.",
+      "note": "Site of the narrator's house, Saturday bombardment of Oriental College, tripod ambush, and final reunion.",
+      "locator": "Book I, Ch. 3, 7, 9-12; Book II, Ch. 9",
+      "refs": [
+        "ww-b1-ch07",
+        "ww-b1-ch09",
+        "ww-b1-ch10",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "pyrford",
+      "name": "Pyrford",
+      "aliases": [
+        "Pyrford Church"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "village",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3282,
+        "lon": -0.5067,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Cylinder #3 strikes the fields beside Pyrford while the narrator returns from Leatherhead.",
+      "material_and_architectural_description": "Winding lane dropping into the Wey valley below a small hillside parish church.",
+      "note": "Cylinder #3 strikes the fields beside Pyrford while the narrator returns from Leatherhead.",
+      "locator": "Book I, Ch. 9-10, 13, 15",
+      "refs": [
+        "ww-b1-ch10",
+        "ww-b1-ch13"
+      ]
+    },
+    {
+      "id": "ripley",
+      "name": "Ripley",
+      "aliases": [
+        "Ripley Street"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "village",
+      "estimated": false,
+      "visited_in_text": false,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.2989,
+        "lon": -0.491,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Volunteer gunners fire wildly and scatter during Sunday evening's Martian breakout.",
+      "material_and_architectural_description": "Quiet Surrey street of roadside inns and open meadows along the Portsmouth road.",
+      "note": "Volunteer gunners fire wildly and scatter during Sunday evening's Martian breakout.",
+      "locator": "Book I, Ch. 10, 15",
+      "refs": [
+        "ww-b1-ch10",
+        "ww-b1-ch15"
+      ]
+    },
+    {
+      "id": "leatherhead",
+      "name": "Leatherhead",
+      "aliases": [
+        "Cousins' house"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.2965,
+        "lon": -0.3338,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Refuge where the narrator leaves his wife on Saturday evening; later reported destroyed.",
+      "material_and_architectural_description": "Market town twelve miles east across hay meadows and chalk hills.",
+      "note": "Refuge where the narrator leaves his wife on Saturday evening; later reported destroyed.",
+      "locator": "Book I, Ch. 9-10; Book II, Ch. 9",
+      "refs": [
+        "ww-b1-ch10",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "addlestone",
+      "name": "Addlestone",
+      "aliases": [
+        "Addlestone Golf Links"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": false,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.37,
+        "lon": -0.49,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Alternate naming for Cylinder #2 impact links alongside Byfleet.",
+      "material_and_architectural_description": "Flat sandy links fringed by pine woods west of Weybridge.",
+      "note": "Alternate naming for Cylinder #2 impact links alongside Byfleet.",
+      "locator": "Book I, Ch. 8-9, 13",
+      "refs": [
+        "ww-b1-ch08",
+        "ww-b1-ch13"
+      ]
+    },
+    {
+      "id": "chertsey",
+      "name": "Chertsey",
+      "aliases": [
+        "Chertsey Meadows"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": false,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3867,
+        "lon": -0.5067,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Low meadows across which five Martians stride toward Shepperton Lock.",
+      "material_and_architectural_description": "Old Thames river town surrounded by flat pastures and drainage ditches.",
+      "note": "Low meadows across which five Martians stride toward Shepperton Lock.",
+      "locator": "Book I, Ch. 3, 12",
+      "refs": [
+        "ww-b1-ch03",
+        "ww-b1-ch12"
+      ]
+    },
+    {
+      "id": "byfleet",
+      "name": "Byfleet",
+      "aliases": [
+        "Byfleet Golf Links",
+        "Byfleet Station"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "village",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3414,
+        "lon": -0.4737,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Cylinder #2 pine woods, masked twelve-pounder cordon, and return rail stop after the war.",
+      "material_and_architectural_description": "Canal-side village and railway halt ringed by pine plantations.",
+      "note": "Cylinder #2 pine woods, masked twelve-pounder cordon, and return rail stop after the war.",
+      "locator": "Book I, Ch. 9, 12, 15; Book II, Ch. 9",
+      "refs": [
+        "ww-b1-ch09",
+        "ww-b1-ch12",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "weybridge",
+      "name": "Weybridge",
+      "aliases": [
+        "Wey-Thames junction"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3724,
+        "lon": -0.4591,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Evacuation bottleneck on Sunday and former parish of the traumatized curate.",
+      "material_and_architectural_description": "Prosperous villa town sloping down to the Wey and Thames rivers.",
+      "note": "Evacuation bottleneck on Sunday and former parish of the traumatized curate.",
+      "locator": "Book I, Ch. 12-14",
+      "refs": [
+        "ww-b1-ch12",
+        "ww-b1-ch13",
+        "ww-b1-ch14"
+      ]
+    },
+    {
+      "id": "shepperton",
+      "name": "Shepperton",
+      "aliases": [
+        "Shepperton Lock",
+        "Shepperton Church"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "village",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3955,
+        "lon": -0.4489,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "First fighting-machine killed by masked guns; falling hull crushes church spire and boils river.",
+      "material_and_architectural_description": "Gravelly river spit, wooden lock gates, riverside inn, and low parish steeple.",
+      "note": "First fighting-machine killed by masked guns; falling hull crushes church spire and boils river.",
+      "locator": "Book I, Ch. 12-13",
+      "refs": [
+        "ww-b1-ch12",
+        "ww-b1-ch13"
+      ]
+    },
+    {
+      "id": "walton",
+      "name": "Walton",
+      "aliases": [
+        "Walton-on-Thames"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3868,
+        "lon": -0.4133,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Middlesex meadow bank where the scalded narrator lands his oarless boat and meets the curate.",
+      "material_and_architectural_description": "River bend lined with hedges, ferry approaches, and low gravel banks.",
+      "note": "Middlesex meadow bank where the scalded narrator lands his oarless boat and meets the curate.",
+      "locator": "Book I, Ch. 13, 15; Book II, Ch. 9",
+      "refs": [
+        "ww-b1-ch13",
+        "ww-b1-ch15",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "halliford",
+      "name": "Halliford",
+      "aliases": [
+        "Upper Halliford"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "village",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4022,
+        "lon": -0.431,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Roadside ditch ambush during the first Black Smoke barrage and overnight refuge.",
+      "material_and_architectural_description": "Riverside lane cottages and sunken hedges flooded in heavy ink-black vapour.",
+      "note": "Roadside ditch ambush during the first Black Smoke barrage and overnight refuge.",
+      "locator": "Book I, Ch. 13, 15; Book II, Ch. 1",
+      "refs": [
+        "ww-b1-ch13",
+        "ww-b1-ch15",
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "sunbury",
+      "name": "Sunbury",
+      "aliases": [
+        "Sunbury-on-Thames"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4046,
+        "lon": -0.415,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Walked on Monday afternoon through cindery black dust and fallen bodies.",
+      "material_and_architectural_description": "Flat Thames-side suburb coated in soot-like powder and red shoreline weed.",
+      "note": "Walked on Monday afternoon through cindery black dust and fallen bodies.",
+      "locator": "Book I, Ch. 15; Book II, Ch. 1",
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "esher",
+      "name": "Esher",
+      "aliases": [
+        "Esher batteries"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": false,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.3688,
+        "lon": -0.3652,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Artillery hospital line wiped out silently beneath Sunday night's Black Smoke.",
+      "material_and_architectural_description": "Wooded Surrey rise hosting army ambulances and masked field guns.",
+      "note": "Artillery hospital line wiped out silently beneath Sunday night's Black Smoke.",
+      "locator": "Book I, Ch. 15",
+      "refs": [
+        "ww-b1-ch15"
+      ]
+    },
+    {
+      "id": "hampton-court",
+      "name": "Hampton Court",
+      "aliases": [
+        "Hampton meadows"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "landmark",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4036,
+        "lon": -0.3378,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Brief untouched green oasis passed beside Bushey Park on Monday evening.",
+      "material_and_architectural_description": "Formal brick palace gardens and riverside meadows below the park wall.",
+      "note": "Brief untouched green oasis passed beside Bushey Park on Monday evening.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "bushey-park",
+      "name": "Bushey Park",
+      "aliases": [
+        "Bushy Park"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "park",
+      "estimated": false,
+      "visited_in_text": false,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4148,
+        "lon": -0.3416,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Cylinder #4 strikes in a flash of green flame late Sunday night.",
+      "material_and_architectural_description": "Wide royal deer park of chestnut avenues north of Hampton Court.",
+      "note": "Cylinder #4 strikes in a flash of green flame late Sunday night.",
+      "locator": "Book I, Ch. 15; Book II, Ch. 1",
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "richmond",
+      "name": "Richmond",
+      "aliases": [
+        "Richmond Hill",
+        "Richmond Bridge"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4613,
+        "lon": -0.3037,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Siege-gun ridge that collapses Sunday night; narrator crosses the bridge past red weed.",
+      "material_and_architectural_description": "Stone arched Thames bridge below wooded hills and searchlight terraces.",
+      "note": "Siege-gun ridge that collapses Sunday night; narrator crosses the bridge past red weed.",
+      "locator": "Book I, Ch. 15; Book II, Ch. 1",
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "kew",
+      "name": "Kew",
+      "aliases": [
+        "Kew Lodge"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "suburb",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4787,
+        "lon": -0.2956,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Site where the narrator first watches a tripod scoop live fugitives into its rear cage.",
+      "material_and_architectural_description": "Suburban villa lanes and walled garden sheds approaching a scarlet tree avenue.",
+      "note": "Site where the narrator first watches a tripod scoop live fugitives into its rear cage.",
+      "locator": "Book II, Ch. 1, 6",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch06"
+      ]
+    },
+    {
+      "id": "east-sheen",
+      "name": "East Sheen",
+      "aliases": [
+        "Sheen",
+        "Mortlake turn"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "suburb",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4614,
+        "lon": -0.2686,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Cylinder #5 demolishes a villa and buries narrator and curate for fifteen days.",
+      "material_and_architectural_description": "Quiet white and red suburban street sloping toward Mortlake and the Thames flood.",
+      "note": "Cylinder #5 demolishes a villa and buries narrator and curate for fifteen days.",
+      "locator": "Book II, Ch. 1-6",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch05",
+        "ww-b2-ch06"
+      ]
+    },
+    {
+      "id": "barnes",
+      "name": "Barnes",
+      "aliases": [
+        "Barnes Flats"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "suburb",
+      "estimated": false,
+      "visited_in_text": false,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.473,
+        "lon": -0.244,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Martians reach Barnes Monday morning, sealing London's western railway approach.",
+      "material_and_architectural_description": "Low-lying bend of the Thames linking Richmond lanes with southwest London.",
+      "note": "Martians reach Barnes Monday morning, sealing London's western railway approach.",
+      "locator": "Book I, Ch. 16",
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "wimbledon",
+      "name": "Wimbledon",
+      "aliases": [
+        "Sixth cylinder nursery"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "suburb",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4214,
+        "lon": -0.2064,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Cylinder #6 lands Monday night across scarred nursery ground north of the village.",
+      "material_and_architectural_description": "Suburban hill and market nursery plots later topped by a sappers' Union Jack.",
+      "note": "Cylinder #6 lands Monday night across scarred nursery ground north of the village.",
+      "locator": "Book I, Ch. 17; Book II, Ch. 9",
+      "refs": [
+        "ww-b1-ch17",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "wimbledon-common",
+      "name": "Wimbledon Common",
+      "aliases": [
+        "Artilleryman's bushes"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "heath",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.43,
+        "lon": -0.238,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Swampy heath where the cutlass-armed Artilleryman ambushes the narrator and pitches his underground city.",
+      "material_and_architectural_description": "Scrub-covered sandy ridge and frog-filled pools bordering West Hill.",
+      "note": "Swampy heath where the cutlass-armed Artilleryman ambushes the narrator and pitches his underground city.",
+      "locator": "Book II, Ch. 7",
+      "refs": [
+        "ww-b2-ch07"
+      ]
+    },
+    {
+      "id": "putney-hill",
+      "name": "Putney Hill",
+      "aliases": [
+        "Artilleryman's cellar",
+        "Putney Hill inn"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "hill",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4406,
+        "lon": -0.2334,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Vantage overlooking blackened Putney and site of the ten-yard cellar burrow.",
+      "material_and_architectural_description": "Brick villas climbing steeply above Putney High Street with broad London rooftops.",
+      "note": "Vantage overlooking blackened Putney and site of the ten-yard cellar burrow.",
+      "locator": "Book II, Ch. 6-8",
+      "refs": [
+        "ww-b2-ch06",
+        "ww-b2-ch07",
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "fulham",
+      "name": "Fulham",
+      "aliases": [
+        "Putney Bridge",
+        "Walham Green"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "suburb",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4749,
+        "lon": -0.201,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Crossed after midnight amid whitening red weed, black-dust corpses, and glowing fires.",
+      "material_and_architectural_description": "Dense row-house streets north of a weed-choked iron river crossing.",
+      "note": "Crossed after midnight amid whitening red weed, black-dust corpses, and glowing fires.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "south-kensington",
+      "name": "South Kensington",
+      "aliases": [
+        "Natural History Museum",
+        "Exhibition Road"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "district",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.4941,
+        "lon": -0.1738,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Clean deserted avenues echoing with the distant howling cry; later houses the Martian specimen.",
+      "material_and_architectural_description": "Grand museum towers, broad exhibition boulevard, and empty stucco terraces.",
+      "note": "Clean deserted avenues echoing with the distant howling cry; later houses the Martian specimen.",
+      "locator": "Book II, Ch. 8, 10",
+      "refs": [
+        "ww-b2-ch08",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "hyde-park",
+      "name": "Hyde Park",
+      "aliases": [
+        "Serpentine Bridge",
+        "Marble Arch"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "park",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.5073,
+        "lon": -0.1657,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Crossed in haunted silence past an overturned omnibus and clean-picked horse bones.",
+      "material_and_architectural_description": "Wide central parkland leading northeast to Oxford Street.",
+      "note": "Crossed in haunted silence past an overturned omnibus and clean-picked horse bones.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "waterloo-station",
+      "name": "Waterloo Station",
+      "aliases": [
+        "Waterloo Bridge"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "station",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.5031,
+        "lon": -0.1132,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Terminal of rumor and troop trains for the brother; later departs the free post-war relief train.",
+      "material_and_architectural_description": "Broad Victorian rail sheds and iron bridge spanning the Thames.",
+      "note": "Terminal of rumor and troop trains for the brother; later departs the free post-war relief train.",
+      "locator": "Book I, Ch. 3, 14; Book II, Ch. 9",
+      "refs": [
+        "ww-b1-ch03",
+        "ww-b1-ch14",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "fleet-street",
+      "name": "Fleet Street",
+      "aliases": [
+        "Strand"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "district",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.5142,
+        "lon": -0.1072,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Press corridor issuing pink Sunday specials and haunting the narrator's post-war walks.",
+      "material_and_architectural_description": "Bustling newspaper thoroughfare packed with print shops and telegraph offices.",
+      "note": "Press corridor issuing pink Sunday specials and haunting the narrator's post-war walks.",
+      "locator": "Book I, Ch. 14; Book II, Ch. 10",
+      "refs": [
+        "ww-b1-ch14",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "regents-park",
+      "name": "Regent’s Park",
+      "aliases": [
+        "Zoological Gardens",
+        "Brother's attic"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "park",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.5313,
+        "lon": -0.157,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Brother's home before Monday's alarm; later echoes with a dying Martian's howling call.",
+      "material_and_architectural_description": "Circular royal park flanked by pale stucco terraces and canal locks.",
+      "note": "Brother's home before Monday's alarm; later echoes with a dying Martian's howling call.",
+      "locator": "Book I, Ch. 14; Book II, Ch. 8",
+      "refs": [
+        "ww-b1-ch14",
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "primrose-hill",
+      "name": "Primrose Hill",
+      "aliases": [
+        "Great Redoubt",
+        "Seventh cylinder"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "hill",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.5393,
+        "lon": -0.161,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Cylinder #7 earthen stronghold where fifty Martians lie dead of bacteria beneath the sunrise.",
+      "material_and_architectural_description": "Steep earthen rampart overlooking central London, later planted as a sightseeing park.",
+      "note": "Cylinder #7 earthen stronghold where fifty Martians lie dead of bacteria beneath the sunrise.",
+      "locator": "Book I, Ch. 17; Book II, Ch. 8, 10",
+      "refs": [
+        "ww-b1-ch17",
+        "ww-b2-ch08",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "st-johns-wood",
+      "name": "St. John’s Wood",
+      "aliases": [
+        "Kindly rescuers' house"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "suburb",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.5347,
+        "lon": -0.174,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Smashed handling-machine site and kindly home where the narrator recovers from three days of delirium.",
+      "material_and_architectural_description": "Tree-lined villa avenues beside the weed-choked Regent's Canal.",
+      "note": "Smashed handling-machine site and kindly home where the narrator recovers from three days of delirium.",
+      "locator": "Book II, Ch. 8-9",
+      "refs": [
+        "ww-b2-ch08",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "chalk-farm",
+      "name": "Chalk Farm",
+      "aliases": [
+        "Chalk Farm Station"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "station",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.5441,
+        "lon": -0.1538,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Crowd-choked northern rail bottle-neck where the brother grabs a punctured bicycle.",
+      "material_and_architectural_description": "Steep north London junction packed with desperate foot passengers.",
+      "note": "Crowd-choked northern rail bottle-neck where the brother grabs a punctured bicycle.",
+      "locator": "Book I, Ch. 14, 16",
+      "refs": [
+        "ww-b1-ch14",
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "edgware",
+      "name": "Edgware",
+      "aliases": [
+        "Edgware Road"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.6136,
+        "lon": -0.275,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Suburban checkpoint reached on foot after the brother's looted bicycle fails.",
+      "material_and_architectural_description": "Outer northwest road bordered by fields and retreating London carts.",
+      "note": "Suburban checkpoint reached on foot after the brother's looted bicycle fails.",
+      "locator": "Book I, Ch. 16",
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "high-barnet",
+      "name": "High Barnet",
+      "aliases": [
+        "Barnet grass lane"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.6534,
+        "lon": -0.2073,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Country lane where the brother rescues Mrs. and Miss Elphinstone from highway robbers.",
+      "material_and_architectural_description": "Hilly northern lane climbing toward the Great North Road bottleneck.",
+      "note": "Country lane where the brother rescues Mrs. and Miss Elphinstone from highway robbers.",
+      "locator": "Book I, Ch. 16",
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "chipping-barnet",
+      "name": "Chipping Barnet",
+      "aliases": [
+        "Barnet crossroads"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.6558,
+        "lon": -0.1999,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Boiling stream of London refugees crossed by force with the pony-chaise.",
+      "material_and_architectural_description": "Market high street choked wall to wall with cabs, drays, and handcarts.",
+      "note": "Boiling stream of London refugees crossed by force with the pony-chaise.",
+      "locator": "Book I, Ch. 16",
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "east-barnet",
+      "name": "East Barnet",
+      "aliases": [
+        "East Barnet meadow"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "suburb",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.648,
+        "lon": -0.165,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Monday night camp beside crowded runaway trains; sixth cylinder flares south over Wimbledon.",
+      "material_and_architectural_description": "Open valley meadows beside the Great Northern Railway embankment.",
+      "note": "Monday night camp beside crowded runaway trains; sixth cylinder flares south over Wimbledon.",
+      "locator": "Book I, Ch. 16-17",
+      "refs": [
+        "ww-b1-ch16",
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "chipping-ongar",
+      "name": "Chipping Ongar",
+      "aliases": [
+        "Essex lanes"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.7037,
+        "lon": 0.2448,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Tuesday passage past armed farmers and unfulfilled bread-relief notices.",
+      "material_and_architectural_description": "Rural Essex market road between wheat fields and hedges.",
+      "note": "Tuesday passage past armed farmers and unfulfilled bread-relief notices.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "chelmsford",
+      "name": "Chelmsford",
+      "aliases": [
+        "Supply committee"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "town",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.7356,
+        "lon": 0.4685,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Committee confiscates the pony-chaise; party walks east toward the coast.",
+      "material_and_architectural_description": "County town hub on the road toward the eastern marshes.",
+      "note": "Committee confiscates the pony-chaise; party walks east toward the coast.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "tillingham",
+      "name": "Tillingham",
+      "aliases": [
+        "Essex marsh road"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "village",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.6952,
+        "lon": 0.8794,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Flat marsh village crossed amid furtive plunderers toward the shingle shore.",
+      "material_and_architectural_description": "Low coastal ridge and saltmarsh ditches facing the Blackwater.",
+      "note": "Flat marsh village crossed amid furtive plunderers toward the shingle shore.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "blackwater-estuary",
+      "name": "Blackwater Estuary",
+      "aliases": [
+        "Refugee beach"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "estuary",
+      "estimated": false,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.733,
+        "lon": 0.935,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Departure beach for the Ostend paddle-steamer under the cover of HMS Thunder Child.",
+      "material_and_architectural_description": "Wide mudflat bay crammed with yachts, colliers, smacks, and liners.",
+      "note": "Departure beach for the Ostend paddle-steamer under the cover of HMS Thunder Child.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17",
+        "ww-res-hughes"
+      ]
+    },
+    {
+      "id": "foulness",
+      "name": "Foulness",
+      "aliases": [
+        "Crouch mudflats"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "island",
+      "estimated": false,
+      "visited_in_text": false,
+      "within": null,
+      "major": true,
+      "real_geo": {
+        "lat": 51.6,
+        "lon": 0.9167,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Tidal shallows where three Martian tripods wade out to intercept the escaping fleet.",
+      "material_and_architectural_description": "Flat coastal silt flats south of Blackwater Estuary swept by steam spray.",
+      "note": "Tidal shallows where three Martian tripods wade out to intercept the escaping fleet.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17",
+        "ww-res-polyphemus"
+      ]
+    },
+    {
+      "id": "ostend",
+      "name": "Ostend",
+      "aliases": [
+        "Belgian channel crossing"
+      ],
+      "theater": "surrey-london-essex",
+      "kind": "port",
+      "estimated": false,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "real_geo": {
+        "lat": 51.2154,
+        "lon": 2.9287,
+        "basis": "Real southern England / Channel location"
+      },
+      "spatial_clues": "Continental destination of the refugee steamer sailing northeast past the estuary smoke.",
+      "material_and_architectural_description": "North Sea port beyond the horizon of the final Book One sea engagement.",
+      "note": "Continental destination of the refugee steamer sailing northeast past the estuary smoke.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "sheen-mortlake-road",
+      "name": "Mortlake Road Bend",
+      "aliases": [
+        "Mortlake approach"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "street",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Exterior surface edge east of Kew.",
+      "material_and_architectural_description": "Shaded brick boundary walls curving between garden villas toward Mortlake.",
+      "note": "Quiet suburban corner where the narrator and curate enter unburned Sheen near midnight.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "sheen-first-villa",
+      "name": "Shattered First Villa",
+      "aliases": [
+        "Pulverized villa"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "building",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Immediately west of the white house across the cylinder pit.",
+      "material_and_architectural_description": "Smashed brickwork and dispersed plaster replaced by a sheer crater lip.",
+      "note": "Semi-detached villa raided for hatchet and cheese, then vaporized by the fifth cylinder.",
+      "locator": "Book II, Ch. 1-2",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch02"
+      ]
+    },
+    {
+      "id": "sheen-crater-floor",
+      "name": "Crater Floor & Smelter Pit",
+      "aliases": [
+        "Fifth cylinder pit"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "crater",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Deepest level directly beneath the ruined rear wall.",
+      "material_and_architectural_description": "Raw yellow sand streaked with green smelter soot, glowing metal plates, and stacked pale bars.",
+      "note": "Deep sandy pit holding the open cylinder, smelting crucible, blue-green dust mound, aluminium bars, and bones.",
+      "locator": "Book II, Ch. 2-5",
+      "refs": [
+        "ww-b2-ch02",
+        "ww-b2-ch03",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "sheen-pit-rim",
+      "name": "Pit Rim Shrubbery",
+      "aliases": [
+        "Sentinel perch"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "ledge",
+      "estimated": true,
+      "visited_in_text": false,
+      "within": null,
+      "major": false,
+      "spatial_clues": "Upper rim opposite the ruined kitchen slit.",
+      "material_and_architectural_description": "Crushed laurel bushes, splattered clay mud, and leaning tripod legs above the crater edge.",
+      "note": "Broken hedges overlooking the sand pit where a deserted fighting-machine stands tall.",
+      "locator": "Book II, Ch. 2-3",
+      "refs": [
+        "ww-b2-ch02",
+        "ww-b2-ch03"
+      ]
+    },
+    {
+      "id": "sheen-walled-garden",
+      "name": "Walled Garden & Red Weed",
+      "aliases": [
+        "Six-foot garden wall"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "garden",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "East side outside the ruined white house.",
+      "material_and_architectural_description": "Six-foot red brick wall scaled via corner rockwork beside tubular crimson stalks.",
+      "note": "Unburied rear yard smothered knee-deep in crimson creeper, crossed during final escape.",
+      "locator": "Book II, Ch. 1, 5-6",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch05",
+        "ww-b2-ch06"
+      ]
+    },
+    {
+      "id": "sheen-rubble-slope",
+      "name": "Collapsed Gable & Rubble Slope",
+      "aliases": [
+        "Summit of the ruins"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "ruin",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Highest vantage above the kitchen and scullery.",
+      "material_and_architectural_description": "Tumbled masonry, cracked slate, and leaning chimney stack choked in red tendrils.",
+      "note": "Practicable brick slope rising to the jagged crest above Sheen and the empty crater.",
+      "locator": "Book II, Ch. 5-6",
+      "refs": [
+        "ww-b2-ch05",
+        "ww-b2-ch06"
+      ]
+    },
+    {
+      "id": "sheen-peep-hole",
+      "name": "Triangular Peep-Hole Slit",
+      "aliases": [
+        "Vertical slit aperture"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "aperture",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Mid-height west wall of the wash-up kitchen.",
+      "material_and_architectural_description": "Wedge-shaped masonry break across a timber beam admitting one bright beam of sunlight.",
+      "note": "Single-person crack between fallen beams framing the pit; later choked with red weed.",
+      "locator": "Book II, Ch. 1-5",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch02",
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "sheen-wash-up-kitchen",
+      "name": "Wash-up Kitchen",
+      "aliases": [
+        "Ruined white-house kitchen"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Main interior floor perched on the east crater lip.",
+      "material_and_architectural_description": "Iron oven handle, pale-green stained dresser with copper pots, shattered crockery, and wall hook.",
+      "note": "Impact buries the hearth with garden mould; site of peep-hole fights, meat-chopper blow, and tentacle extraction.",
+      "locator": "Book II, Ch. 1-4",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch02",
+        "ww-b2-ch04"
+      ]
+    },
+    {
+      "id": "sheen-scullery-pump",
+      "name": "Scullery & Pump",
+      "aliases": [
+        "Washing copper room"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Interior ground room linking kitchen, pantry, and cellar.",
+      "material_and_architectural_description": "Flagstone floor, brick copper, iron hand pump over cistern, and unhinged wooden door.",
+      "note": "Back room with creaking rain-water pump, sink, copper boiler, and failed two-foot escape tunnel.",
+      "locator": "Book II, Ch. 1-5",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch03",
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "sheen-rear-pantry",
+      "name": "Rear Pantry",
+      "aliases": [
+        "Larder shelves"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Enclosed rear store opening off the scullery.",
+      "material_and_architectural_description": "Timber shelving, bread pan, shattered bottle glass, and dented biscuit tins.",
+      "note": "Shelved storehouse holding bread, ham, biscuits, and burgundy bottles before the Martian raid.",
+      "locator": "Book II, Ch. 1, 4-5",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "sheen-coal-cellar",
+      "name": "Coal Cellar",
+      "aliases": [
+        "Coal & firewood alcove"
+      ],
+      "theater": "sheen-ruined-house",
+      "kind": "room",
+      "estimated": true,
+      "visited_in_text": true,
+      "within": null,
+      "major": true,
+      "spatial_clues": "Lowest enclosed recess off the back scullery.",
+      "material_and_architectural_description": "Rough brick walls, iron catch latch, loose coal heap, and stacked kindling.",
+      "note": "Pitch-dark latched cupboard where the narrator buries himself under coal while a tentacle touches his boot.",
+      "locator": "Book II, Ch. 4-5",
+      "refs": [
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn-ottershaw-horsell",
+      "from": "Ottershaw",
+      "to": "Horsell Common",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Short country walk",
+      "note": "Ogilvy walks south from the observatory to find the landing crater.",
+      "locator": "Book I, Ch. 2",
+      "refs": [
+        "ww-b1-ch02"
+      ]
+    },
+    {
+      "id": "conn-horsell-woking",
+      "from": "Horsell Common",
+      "to": "Woking",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Under 2 km",
+      "note": "Ogilvy and Henderson run back and forth across Horsell Bridge.",
+      "locator": "Book I, Ch. 2-3",
+      "refs": [
+        "ww-b1-ch02",
+        "ww-b1-ch03"
+      ]
+    },
+    {
+      "id": "conn-woking-maybury",
+      "from": "Woking",
+      "to": "Maybury Hill",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "2 km uphill",
+      "note": "Canal bridge and railway arch join Woking to Maybury Hill.",
+      "locator": "Book I, Ch. 7, 9",
+      "refs": [
+        "ww-b1-ch07",
+        "ww-b1-ch09"
+      ]
+    },
+    {
+      "id": "conn-maybury-leatherhead",
+      "from": "Maybury Hill",
+      "to": "Leatherhead",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "12 miles by cart",
+      "note": "Saturday evening evacuation drive through Old Woking and Send.",
+      "locator": "Book I, Ch. 9-10",
+      "refs": [
+        "ww-b1-ch09",
+        "ww-b1-ch10"
+      ]
+    },
+    {
+      "id": "conn-leatherhead-pyrford",
+      "from": "Leatherhead",
+      "to": "Pyrford",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Night drive via Ripley",
+      "note": "Narrator turns back in darkness through Ockham and Ripley Street.",
+      "locator": "Book I, Ch. 10",
+      "refs": [
+        "ww-b1-ch10"
+      ]
+    },
+    {
+      "id": "conn-pyrford-maybury",
+      "from": "Pyrford",
+      "to": "Maybury Hill",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Steep pine climb",
+      "note": "Third cylinder strikes leftward while two tripods block the hill.",
+      "locator": "Book I, Ch. 10",
+      "refs": [
+        "ww-b1-ch10"
+      ]
+    },
+    {
+      "id": "conn-maybury-byfleet",
+      "from": "Maybury Hill",
+      "to": "Byfleet",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Dawn woodland path",
+      "note": "Narrator and Artilleryman cross woods past an 8th Hussars patrol.",
+      "locator": "Book I, Ch. 12",
+      "refs": [
+        "ww-b1-ch12"
+      ]
+    },
+    {
+      "id": "conn-byfleet-weybridge",
+      "from": "Byfleet",
+      "to": "Weybridge",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Masked battery road",
+      "note": "Road passes twelve-pounders and frantic villa evacuations.",
+      "locator": "Book I, Ch. 12",
+      "refs": [
+        "ww-b1-ch12"
+      ]
+    },
+    {
+      "id": "conn-weybridge-shepperton",
+      "from": "Weybridge",
+      "to": "Shepperton",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "River towpath",
+      "note": "Short trek down to Shepperton Lock and the Thames crossing.",
+      "locator": "Book I, Ch. 12",
+      "refs": [
+        "ww-b1-ch12"
+      ]
+    },
+    {
+      "id": "conn-shepperton-walton",
+      "from": "Shepperton",
+      "to": "Walton",
+      "mode": "water",
+      "directed": true,
+      "duration_or_distance": "Oarless boat drift",
+      "note": "Scalded narrator paddles downstream past burning Halliford to Walton.",
+      "locator": "Book I, Ch. 13",
+      "refs": [
+        "ww-b1-ch13"
+      ]
+    },
+    {
+      "id": "conn-walton-halliford",
+      "from": "Walton",
+      "to": "Halliford",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Meadow path",
+      "note": "Narrator and curate walk north into Sunday evening's Black Smoke.",
+      "locator": "Book I, Ch. 13, 15",
+      "refs": [
+        "ww-b1-ch13",
+        "ww-b1-ch15"
+      ]
+    },
+    {
+      "id": "conn-halliford-sunbury",
+      "from": "Halliford",
+      "to": "Sunbury",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Dust-choked road",
+      "note": "Monday afternoon march out of the cleared smoke zone.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "conn-sunbury-hampton",
+      "from": "Sunbury",
+      "to": "Hampton Court",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Riverside lane",
+      "note": "Route skirts untouched green parkland beside Bushey Park.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "conn-hampton-richmond",
+      "from": "Hampton Court",
+      "to": "Richmond",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Via Twickenham",
+      "note": "Pair cross Richmond Bridge at dusk over red-clogged water.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "conn-richmond-kew",
+      "from": "Richmond",
+      "to": "Kew",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Meadow footpath",
+      "note": "Tripod scoops live fugitives near Kew Lodge beside a garden shed.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "conn-kew-sheen",
+      "from": "Kew",
+      "to": "East Sheen",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Short lane",
+      "note": "Slip past wrecked guns into silent suburban Sheen.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "conn-sheen-wimbledon-common",
+      "from": "East Sheen",
+      "to": "Wimbledon Common",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Red flood & hills",
+      "note": "Wades flooded meadows, climbs Roehampton, sleeps at Putney Hill inn.",
+      "locator": "Book II, Ch. 6-7",
+      "refs": [
+        "ww-b2-ch06",
+        "ww-b2-ch07"
+      ]
+    },
+    {
+      "id": "conn-wimbledon-common-putney",
+      "from": "Wimbledon Common",
+      "to": "Putney Hill",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "West Hill lane",
+      "note": "Walk back together to inspect the ten-yard cellar burrow.",
+      "locator": "Book II, Ch. 7",
+      "refs": [
+        "ww-b2-ch07"
+      ]
+    },
+    {
+      "id": "conn-putney-fulham",
+      "from": "Putney Hill",
+      "to": "Fulham",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Putney Bridge",
+      "note": "Night descent through whitening weed into blackened Fulham Road.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "conn-fulham-kensington",
+      "from": "Fulham",
+      "to": "South Kensington",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Brompton Road",
+      "note": "Corpse-lined avenue opens onto clean silent museum streets.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "conn-kensington-hyde",
+      "from": "South Kensington",
+      "to": "Hyde Park",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Exhibition Road",
+      "note": "Eerie two-note howl rings north across empty parkland.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "conn-hyde-regents",
+      "from": "Hyde Park",
+      "to": "Regent’s Park",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Baker Street",
+      "note": "Walk past Marble Arch and Oxford Street toward the howling tripod.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "conn-regents-primrose",
+      "from": "Regent’s Park",
+      "to": "Primrose Hill",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Canal & torrent",
+      "note": "Crosses Regent's Canal and breast-high water onto the redoubt.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "conn-primrose-stjohns",
+      "from": "Primrose Hill",
+      "to": "St. John’s Wood",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Amnesiac wander",
+      "note": "Found raving and nursed back over seven days by kind strangers.",
+      "locator": "Book II, Ch. 9",
+      "refs": [
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "conn-stjohns-waterloo",
+      "from": "St. John’s Wood",
+      "to": "Waterloo Station",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Wellington Street",
+      "note": "Crosses bustling bridge buying the resumed newspaper.",
+      "locator": "Book II, Ch. 9",
+      "refs": [
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "conn-waterloo-byfleet-rail",
+      "from": "Waterloo Station",
+      "to": "Byfleet",
+      "mode": "rail",
+      "directed": true,
+      "duration_or_distance": "Free relief train",
+      "note": "Temporary rails pass scarred Wimbledon and intact Walton pines.",
+      "locator": "Book II, Ch. 9",
+      "refs": [
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "conn-waterloo-fleet",
+      "from": "Waterloo Station",
+      "to": "Fleet Street",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Short walk",
+      "note": "Brother picks up still-wet pink war specials across the Strand.",
+      "locator": "Book I, Ch. 14",
+      "refs": [
+        "ww-b1-ch14"
+      ]
+    },
+    {
+      "id": "conn-fleet-regents",
+      "from": "Fleet Street",
+      "to": "Regent’s Park",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Central London walk",
+      "note": "Brother climbs past West Surrey refugees toward his attic.",
+      "locator": "Book I, Ch. 14",
+      "refs": [
+        "ww-b1-ch14"
+      ]
+    },
+    {
+      "id": "conn-regents-chalkfarm",
+      "from": "Regent’s Park",
+      "to": "Chalk Farm",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Monday dawn rush",
+      "note": "Panicked crowd pours north to jammed railway platforms.",
+      "locator": "Book I, Ch. 14, 16",
+      "refs": [
+        "ww-b1-ch14",
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "conn-chalkfarm-edgware",
+      "from": "Chalk Farm",
+      "to": "Edgware",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Punctured bicycle",
+      "note": "Brother rides northwest until the flat tire forces him to walk.",
+      "locator": "Book I, Ch. 16",
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "conn-edgware-highbarnet",
+      "from": "Edgware",
+      "to": "High Barnet",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Grass footpath",
+      "note": "Joins the Elphinstone ladies after fighting three highway robbers.",
+      "locator": "Book I, Ch. 16",
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "conn-highbarnet-chippingbarnet",
+      "from": "High Barnet",
+      "to": "Chipping Barnet",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Pony-chaise lane",
+      "note": "Forces the carriage into the roaring Great North Road torrent.",
+      "locator": "Book I, Ch. 16",
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "conn-chippingbarnet-eastbarnet",
+      "from": "Chipping Barnet",
+      "to": "East Barnet",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Hadley ridge",
+      "note": "Camp beside packed runaway Great Northern trains.",
+      "locator": "Book I, Ch. 16",
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "conn-eastbarnet-ongar",
+      "from": "East Barnet",
+      "to": "Chipping Ongar",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Essex lanes",
+      "note": "Tuesday trek past armed farmers watching their wheat fields.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "conn-ongar-chelmsford",
+      "from": "Chipping Ongar",
+      "to": "Chelmsford",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Country road",
+      "note": "Party reaches county town where officials take the pony.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "conn-chelmsford-tillingham",
+      "from": "Chelmsford",
+      "to": "Tillingham",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Foot march east",
+      "note": "Exhausted walk across flat farm country to the tidal marshes.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "conn-tillingham-blackwater",
+      "from": "Tillingham",
+      "to": "Blackwater Estuary",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Shingle track",
+      "note": "Reaches crowded refugee beach beside waiting steam vessels.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "conn-blackwater-ostend",
+      "from": "Blackwater Estuary",
+      "to": "Ostend",
+      "mode": "water",
+      "directed": true,
+      "duration_or_distance": "Ostend steamer",
+      "note": "Crosses northeast while HMS Thunder Child engages tripods off Foulness.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "conn-sh-road-villa",
+      "from": "Mortlake Road Bend",
+      "to": "Shattered First Villa",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Suburban curb",
+      "note": "Forage first dark house for hatchet, cheese, and water.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "conn-sh-villa-garden",
+      "from": "Shattered First Villa",
+      "to": "Walled Garden & Red Weed",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Across the street",
+      "note": "Slip through the brick wall into the quiet white house.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ]
+    },
+    {
+      "id": "conn-sh-garden-kitchen",
+      "from": "Walled Garden & Red Weed",
+      "to": "Wash-up Kitchen",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Rear door",
+      "note": "Enter to eat ham and bread before the midnight crash.",
+      "locator": "Book II, Ch. 1, 5",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "conn-sh-kitchen-scullery",
+      "from": "Wash-up Kitchen",
+      "to": "Scullery & Pump",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Connecting door",
+      "note": "Interior passage latched on Day 11 after the Martian probe.",
+      "locator": "Book II, Ch. 1-5",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "conn-sh-scullery-pantry",
+      "from": "Scullery & Pump",
+      "to": "Rear Pantry",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Short step",
+      "note": "Food ration shelf raided by both the curate and the probe.",
+      "locator": "Book II, Ch. 1, 4-5",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "conn-sh-scullery-cellar",
+      "from": "Scullery & Pump",
+      "to": "Coal Cellar",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Latched door",
+      "note": "Tight hiding alcove where the narrator freezes under coal.",
+      "locator": "Book II, Ch. 4-5",
+      "refs": [
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "conn-sh-kitchen-peep",
+      "from": "Wash-up Kitchen",
+      "to": "Triangular Peep-Hole Slit",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Climb rubble",
+      "note": "Narrow wedge looking west straight into the fifth cylinder pit.",
+      "locator": "Book II, Ch. 2-5",
+      "refs": [
+        "ww-b2-ch02",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "conn-sh-peep-crater",
+      "from": "Triangular Peep-Hole Slit",
+      "to": "Crater Floor & Smelter Pit",
+      "mode": "sight",
+      "directed": false,
+      "duration_or_distance": "Sheer drop",
+      "note": "Unobstructed sightline into smelter fire, plus Day 9 probe entry.",
+      "locator": "Book II, Ch. 2-4",
+      "refs": [
+        "ww-b2-ch02",
+        "ww-b2-ch04"
+      ]
+    },
+    {
+      "id": "conn-sh-crater-rim",
+      "from": "Crater Floor & Smelter Pit",
+      "to": "Pit Rim Shrubbery",
+      "mode": "land",
+      "directed": false,
+      "duration_or_distance": "Pit bank",
+      "note": "Martian machines climb the sand bank beside smashed hedges.",
+      "locator": "Book II, Ch. 2-3",
+      "refs": [
+        "ww-b2-ch02",
+        "ww-b2-ch03"
+      ]
+    },
+    {
+      "id": "conn-sh-peep-rubble",
+      "from": "Triangular Peep-Hole Slit",
+      "to": "Collapsed Gable & Rubble Slope",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Day 15 climb",
+      "note": "Narrator crawls through crimson weed onto the summit ridge.",
+      "locator": "Book II, Ch. 5",
+      "refs": [
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "conn-sh-rubble-garden",
+      "from": "Collapsed Gable & Rubble Slope",
+      "to": "Walled Garden & Red Weed",
+      "mode": "land",
+      "directed": true,
+      "duration_or_distance": "Outer slope",
+      "note": "Descends from the summit ridge into the red-choked yard.",
+      "locator": "Book II, Ch. 5-6",
+      "refs": [
+        "ww-b2-ch05",
+        "ww-b2-ch06"
+      ]
+    }
+  ],
+  "regions_of_interest": [
+    {
+      "id": "reg-woking-horsell",
+      "name": "Woking & Horsell Common",
+      "theater": "surrey-london-essex",
+      "place_ids": [
+        "ottershaw",
+        "horsell-common",
+        "chobham",
+        "woking",
+        "maybury-hill",
+        "pyrford",
+        "ripley"
+      ],
+      "description": "Opening landing crater, Heat-Ray massacre, Maybury Hill evacuation, and night tripod encounter.",
+      "locator": "Book I, Ch. 1-11",
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b1-ch05",
+        "ww-b1-ch10"
+      ]
+    },
+    {
+      "id": "reg-weybridge-thames",
+      "name": "Weybridge & Thames Valley",
+      "theater": "surrey-london-essex",
+      "place_ids": [
+        "addlestone",
+        "chertsey",
+        "byfleet",
+        "weybridge",
+        "shepperton",
+        "walton",
+        "halliford",
+        "sunbury",
+        "esher",
+        "hampton-court",
+        "bushey-park"
+      ],
+      "description": "Masked artillery kill at Shepperton Lock, boat drift, curate meeting, and first Black Smoke line.",
+      "locator": "Book I, Ch. 12-15; Book II, Ch. 1",
+      "refs": [
+        "ww-b1-ch12",
+        "ww-b1-ch13",
+        "ww-b1-ch15"
+      ]
+    },
+    {
+      "id": "reg-sheen-putney",
+      "name": "Sheen, Richmond & Putney",
+      "theater": "surrey-london-essex",
+      "place_ids": [
+        "richmond",
+        "kew",
+        "east-sheen",
+        "barnes",
+        "wimbledon",
+        "wimbledon-common",
+        "putney-hill"
+      ],
+      "description": "Fifteen-day crater siege at Sheen, choked river meadows, and the Artilleryman's cellar dream.",
+      "locator": "Book II, Ch. 1-7",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch06",
+        "ww-b2-ch07"
+      ]
+    },
+    {
+      "id": "reg-dead-london",
+      "name": "Dead London & Primrose Hill",
+      "theater": "surrey-london-essex",
+      "place_ids": [
+        "fulham",
+        "south-kensington",
+        "hyde-park",
+        "waterloo-station",
+        "fleet-street",
+        "regents-park",
+        "primrose-hill",
+        "st-johns-wood"
+      ],
+      "description": "Silent boulevard march, howling tripod, fifty dead Martians on the hill, and post-war relief.",
+      "locator": "Book I, Ch. 14; Book II, Ch. 8-10",
+      "refs": [
+        "ww-b1-ch14",
+        "ww-b2-ch08",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "reg-barnet-chelmsford",
+      "name": "Barnet to Chelmsford Exodus",
+      "theater": "surrey-london-essex",
+      "place_ids": [
+        "chalk-farm",
+        "edgware",
+        "high-barnet",
+        "chipping-barnet",
+        "east-barnet",
+        "chipping-ongar",
+        "chelmsford"
+      ],
+      "description": "Six-million-strong breakout north past robbers, the Barnet traffic jam, and Essex wheat lanes.",
+      "locator": "Book I, Ch. 16-17",
+      "refs": [
+        "ww-b1-ch16",
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "reg-blackwater-naval",
+      "name": "Blackwater & HMS Thunder Child",
+      "theater": "surrey-london-essex",
+      "place_ids": [
+        "tillingham",
+        "blackwater-estuary",
+        "foulness",
+        "ostend"
+      ],
+      "description": "Tidal embarkation beach and HMS Thunder Child's rear-guard charge off Foulness.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17",
+        "ww-res-polyphemus"
+      ]
+    },
+    {
+      "id": "reg-sheen-crater",
+      "name": "Crater Floor & Smelter Pit",
+      "theater": "sheen-ruined-house",
+      "place_ids": [
+        "sheen-first-villa",
+        "sheen-crater-floor",
+        "sheen-pit-rim"
+      ],
+      "description": "Deep impact zone holding the fifth cylinder, green furnace flame, dust mound, and tripod sentinel.",
+      "locator": "Book II, Ch. 2-3",
+      "refs": [
+        "ww-b2-ch02",
+        "ww-b2-ch03"
+      ]
+    },
+    {
+      "id": "reg-sheen-kitchen-line",
+      "name": "Peep-Hole & Ruined Kitchen",
+      "theater": "sheen-ruined-house",
+      "place_ids": [
+        "sheen-peep-hole",
+        "sheen-wash-up-kitchen"
+      ],
+      "description": "Contested observation wedge, fallen hearth plaster, meat-chopper blow, and Day 9 probe.",
+      "locator": "Book II, Ch. 1-4",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch02",
+        "ww-b2-ch04"
+      ]
+    },
+    {
+      "id": "reg-sheen-lower-refuge",
+      "name": "Scullery, Pantry & Cellar",
+      "theater": "sheen-ruined-house",
+      "place_ids": [
+        "sheen-scullery-pump",
+        "sheen-rear-pantry",
+        "sheen-coal-cellar"
+      ],
+      "description": "Utility shelter with rain-water pump, ten-day rations, and blind coal-heap sanctuary.",
+      "locator": "Book II, Ch. 3-5",
+      "refs": [
+        "ww-b2-ch03",
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "reg-sheen-escape-crest",
+      "name": "Gable Crest & Red Garden",
+      "theater": "sheen-ruined-house",
+      "place_ids": [
+        "sheen-rubble-slope",
+        "sheen-walled-garden",
+        "sheen-mortlake-road"
+      ],
+      "description": "Arrival lane, rubble climb on Day 15, and six-foot wall exit toward Kew.",
+      "locator": "Book II, Ch. 1, 5-6",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch05",
+        "ww-b2-ch06"
+      ]
+    }
+  ]
+}

@@ -1165,10 +1165,10 @@ const AtlasTimeline = ((base, layout) => {
             let d = "";
             for (let i = 0; i < 8; i++) {
               const ang = (i * Math.PI) / 4;
-              const rad = i % 2 === 0 ? 4.8 : 2.3;
+              const rad = i % 2 === 0 ? 4.8 : 2.5;
               d += (i === 0 ? "M" : "L") + `${round(ix + Math.cos(ang) * rad)},${round(cy + Math.sin(ang) * rad)}`;
             }
-            pills += path(d + "Z", `fill="${it.color}" stroke="${c.paper}" stroke-width=".7"`);
+            pills += path(d + "Z", `fill="${it.color}" stroke="${c.paper}" stroke-width=".7"`) + circle(ix, cy, 1.65, `fill="${c.paper}"`);
           } else if (it.kind === "diamond") {
             pills +=
               path(`M${ix},${cy - 4.5}L${ix + 4.5},${cy}L${ix},${cy + 4.5}L${ix - 4.5},${cy}Z`, `fill="${c.paper}" stroke="${it.color}" stroke-width="1.3"`) +
