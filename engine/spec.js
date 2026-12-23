@@ -195,6 +195,7 @@ function compileMap(input, at, owner, engine, options = {}) {
     "layout",
     "lead",
     "companion",
+    "standard",
     "geography",
     "anchors",
     "land",
@@ -218,11 +219,15 @@ function compileMap(input, at, owner, engine, options = {}) {
   // of the reviewed collections.
   const companion = input.companion === undefined ? undefined : string(input.companion, at + ".companion");
   expect(companion === undefined || idPattern.test(companion), at + ".companion", "invalid research group");
+  // A sheet drawn to a numbered standard opts in to stricter drawing and review.
+  // Renderers read it as geography.standard.
+  expect(input.standard === undefined || input.standard === 3, at + ".standard", "the only numbered standard is 3");
   const preview = box(input.preview ?? [0, 0, WORLD_W, WORLD_H], at + ".preview");
   const shape = geometry(input, owner, at, {
     allLevels: options.allLevels,
     defaultAllLevels: Boolean(engine.elevation?.allLevels),
   });
+  if (input.standard) shape.geography.standard = input.standard;
   const books = list(input.books ?? [], at + ".books").map((value, i) => {
     const [b, loc] = document(owner, value, at + ".books[" + i + "]");
     return book(b, loc, title, shape.places, shape.geography.chart, companion);
