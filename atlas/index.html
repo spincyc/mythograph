@@ -45,7 +45,7 @@
       </div>
       <div class="banner-meta">
         <p id="corpusStats" class="corpus-stats"></p>
-        <p class="spoilers"><svg aria-hidden="true"><use href="#info-icon"/></svg>Readings contain spoilers for entire works.</p>
+        <p class="spoilers"><svg aria-hidden="true"><use href="#info-icon"/></svg>Readings cover entire works. In a series, set how far you have read and the rest stays hidden.</p>
       </div>
     </section>
 
@@ -164,10 +164,21 @@
           </button>
         </div>
         <div class="drawer-head-actions">
+          <button id="drawerSize" class="mini-icon" type="button" aria-pressed="false" title="Taller" aria-label="Fill the screen with these controls">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 8 5.5l4 4"/></svg>
+          </button>
           <button id="drawerClose" class="mini-icon" type="button" title="Collapse controls (B)" aria-label="Collapse controls">
             <svg><use href="#panel"/></svg>
           </button>
         </div>
+      </div>
+      <div id="readThrough" class="read-through" hidden>
+        <h2 id="readTitle">I have read up to…</h2>
+        <details id="readMenu">
+          <summary id="readVolume" aria-describedby="readTitle readNote"></summary>
+          <div id="readChoices" role="radiogroup" aria-labelledby="readTitle"></div>
+        </details>
+        <p><span id="readNote"></span> <button id="readAll" class="quiet" type="button" hidden>Show everything</button></p>
       </div>
       <div class="drawer-scroll">
         <div id="paneExplore" class="drawer-pane" role="tabpanel" aria-labelledby="tabExplore">
@@ -196,13 +207,6 @@
               </div>
               <div id="regionsList" class="regions-list" role="listbox" aria-label="Regions"></div>
             </div>
-          </section>
-
-          <section id="seriesSwitch" class="drawer-sec" hidden aria-label="Series">
-            <div class="sec-head">
-              <h2>Series <span id="seriesMeta" class="sec-count"></span></h2>
-            </div>
-            <div id="seriesTabs" class="series-pills" role="tablist"></div>
           </section>
 
           <details id="diagramIndex" hidden>
@@ -235,11 +239,15 @@
                   <svg aria-hidden="true"><use href="#search"/></svg>
                   <input id="bookFilter" type="search" autocomplete="off" placeholder="Filter titles…" aria-label="Filter titles">
                 </div>
+                <div id="volumeOrder" class="vol-order" role="group" aria-label="Order of volumes" hidden>
+                  <button type="button" data-order="reading" aria-pressed="true">Reading order</button>
+                  <button type="button" data-order="story" aria-pressed="false">Story order</button>
+                </div>
                 <div id="books" class="vol-list" role="list" aria-multiselectable="true" aria-label="Volumes"></div>
                 <div id="volHint" class="vol-hint" hidden></div>
               </div>
             </div>
-            <p id="warning">Select a title to follow a route or compare up to eight at once. This atlas contains spoilers for the entire series.</p>
+            <p id="warning">Select a title to follow a route or compare up to eight at once.</p>
 
             <div id="picker" hidden>
               <div id="activeTray" hidden>
@@ -271,6 +279,14 @@
 
           <div id="follow" hidden></div>
           <section id="record" hidden></section>
+          <details id="places" class="place-index" hidden>
+            <summary>Places <span id="placesCount" class="sec-count"></span></summary>
+            <div class="filter-wrap">
+              <svg aria-hidden="true"><use href="#search"/></svg>
+              <input id="placeFilter" type="search" autocomplete="off" placeholder="Find a place…" aria-label="Find a place">
+            </div>
+            <div id="placeList"></div>
+          </details>
         </div>
 
         <div id="paneView" class="drawer-pane" role="tabpanel" aria-labelledby="tabView" hidden>
@@ -353,7 +369,7 @@
     </aside>
 
     <button id="drawerToggle" class="float-btn" type="button" hidden title="Open controls (B)" aria-label="Open controls">
-      <svg aria-hidden="true"><use href="#panel"/></svg><span>Controls</span>
+      <svg aria-hidden="true"><use href="#panel"/></svg><span>Contents</span><span id="readPill" class="read-pill" hidden></span>
     </button>
 
     <button id="navBackPill" class="nav-back-pill" type="button" hidden title="Return to previous sheet (Alt+Left)" aria-label="Return to previous sheet">
@@ -369,10 +385,19 @@
       <div id="visits"></div>
     </div>
 
+    <div id="closedSheet" role="note" hidden>
+      <div>
+        <h2>This sheet can wait</h2>
+        <p id="closedNote"></p>
+        <button id="closedAll" class="quiet-btn" type="button">Show everything</button>
+      </div>
+    </div>
+
     <div id="dock" hidden>
       <div class="dock-top">
         <div id="legend"></div>
         <div class="dock-toggles">
+          <button id="openStop" class="dock-pill" type="button" hidden title="Open this stop's card (Enter)">Stop card</button>
           <button id="syncAll" class="dock-pill" type="button" aria-pressed="false" hidden title="Step all overlaid routes together">Sync all</button>
           <button id="followCam" class="dock-pill" type="button" aria-pressed="true" title="Smoothly pan to each stop">Follow</button>
           <button id="whole" class="dock-pill" type="button" aria-pressed="true">Full route</button>
@@ -393,6 +418,7 @@
         </div>
         <button id="next" class="step-btn" type="button" aria-label="Next stop" title="Next stop (])">›</button>
       </div>
+      <div id="dockAlso" class="dock-also" hidden></div>
     </div>
 
     <div id="dynamicBar" hidden role="region" aria-label="Playback scrubber">
@@ -456,10 +482,10 @@
     <button id="copyBibtex" class="quiet-btn" type="button">Copy BibTeX</button>
     <button id="copyCsl" class="quiet-btn" type="button">Copy CSL-JSON</button>
   </div>
-  <p>Drag to pan and scroll or pinch to zoom. Keyboard: arrows pan, <kbd>+</kbd>/<kbd>−</kbd> zoom, <kbd>Home</kbd> fits, <kbd>B</kbd> toggles explorer, <kbd>/</kbd> searches, <kbd>Space</kbd> plays/pauses, <kbd>[</kbd>/<kbd>]</kbd> steps stops, <kbd>Alt</kbd>+<kbd>←</kbd> returns to prior sheet.</p>
+  <p>Drag to pan and scroll or pinch to zoom. Keyboard: arrows pan, <kbd>+</kbd>/<kbd>−</kbd> zoom, <kbd>Home</kbd> fits, <kbd>B</kbd> toggles explorer, <kbd>/</kbd> searches, <kbd>Space</kbd> plays/pauses, <kbd>[</kbd>/<kbd>]</kbd> steps stops, <kbd>Enter</kbd> opens the current stop's card, <kbd>Alt</kbd>+<kbd>←</kbd> returns to prior sheet.</p>
   <div id="journeyNotes">
     <h4>Reading &amp; comparing journeys</h4>
-    <p>Choose one title or combine routes in the order listed. Compare up to eight at once. Parallel lanes separate shared roads and return trips. Arrows show direction, hollow rings mark origins, and ringed dots mark destinations.</p>
+    <p>Choose one title, or any run of volumes, and their journeys join up. Compare up to eight at once. Parallel lanes separate shared roads and return trips. Arrows show direction, hollow rings mark origins, and ringed dots mark destinations.</p>
     <p>Click <strong>Expand</strong> on a group to view its shared trunk alongside converging and diverging member branches. Solid badges mark mapped landmarks; dashed badges mark estimated locations.</p>
   </div>
   <div id="geographyNotes">

@@ -7232,8 +7232,1535 @@ const AtlasTimelineLayout = ((base) => {
     });
   }
 
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ── STANDARD 3: THE ENGRAVED CHART ──
+  // ═══════════════════════════════════════════════════════════════════════════
+  // A sheet with geography.standard === 3 is laid out here instead of above.
+  // Each era is a column, each track a band that exists only where it has
+  // something to say, and each event has its own line with its words beside its
+  // mark. A word can therefore never drift into another era, and a link can
+  // leave by the empty side of its mark. The layout writes a list of paths and
+  // words in named inks; the SVG and the canvas painters both read that list.
+  const REST_TYPE = 11;
+  const MAJOR_TYPE = 13;
+  const PAGE = { left: 26, right: 1374, rule: 80, foot: 940 };
+  const LINK_PITCH = 4.6;
+
+  function engraver() {
+    const items = [];
+    return {
+      items,
+      line: (layer, d, ink, width, more) => items.push({ layer, d, stroke: ink, width, ...more }),
+      fill: (layer, d, ink, more) => items.push({ layer, d, fill: ink, ...more }),
+      text: (layer, text, x, y, size, more) => items.push({ layer, text, x: round(x), y: round(y), size, ...more }),
+    };
+  }
+
+  const discPath = (x, y, r) => `M${round(x - r)} ${round(y)}a${r} ${r} 0 1 0 ${round(r * 2)} 0a${r} ${r} 0 1 0 ${round(-r * 2)} 0Z`;
+  const polyPath = (pts, close = true) => "M" + pts.map((p) => `${round(p[0])} ${round(p[1])}`).join("L") + (close ? "Z" : "");
+  const starPath = (x, y, n, outer, inner) =>
+    polyPath(Array.from({ length: n * 2 }, (_, i) => {
+      const a = -Math.PI / 2 + (i * Math.PI) / n, r = i % 2 ? inner : outer;
+      return [x + Math.cos(a) * r, y + Math.sin(a) * r];
+    }));
+
+  // One sign for each kind of event, so the key can name every one of them.
+  // Returns [{ d, fill?, stroke?, width? }] with "ink" for the mark's own colour.
+  function markSign(kind, x, y, r) {
+    const line = (d, width = 1.3) => ({ d, stroke: "ink", width });
+    const solid = (d) => ({ d, fill: "ink" });
+    const open = (d, width = 1.3) => ({ d, fill: "paper", stroke: "ink", width });
+    const p = (dx, dy) => [x + dx * r, y + dy * r];
+    if (kind === "birth") return [open(discPath(x, y, r)), solid(discPath(x, y, round(r * 0.38)))];
+    if (kind === "death") return [line(polyPath([p(0, -1.25), p(0, 1.35)], false) + polyPath([p(-0.8, -0.45), p(0.8, -0.45)], false), 1.7)];
+    if (kind === "battle")
+      return [line(polyPath([p(-1, -1), p(1, 1)], false) + polyPath([p(1, -1), p(-1, 1)], false), 1.5),
+        line(polyPath([p(-1.05, 0.35), p(-0.35, 1.05)], false) + polyPath([p(1.05, 0.35), p(0.35, 1.05)], false), 1.1)];
+    if (kind === "apocalypse") return [solid(starPath(x, y, 8, r * 1.4, r * 0.62))];
+    if (kind === "discovery") return [solid(starPath(x, y, 4, r * 1.45, r * 0.5))];
+    if (kind === "revelation") return [open(starPath(x, y, 4, r * 1.45, r * 0.6), 1.1)];
+    if (kind === "jump") return [open(polyPath([p(0, -1.2), p(1.2, 0), p(0, 1.2), p(-1.2, 0)]))];
+    if (kind === "paradox") return [open(polyPath([p(-0.95, -1.15), p(0.95, -1.15), p(-0.95, 1.15), p(0.95, 1.15)]))];
+    if (kind === "divergence") return [line(polyPath([p(-1.2, 0), p(0, 0), p(1.1, -1.05)], false) + polyPath([p(0, 0), p(1.1, 1.05)], false), 1.5), solid(discPath(x, y, round(r * 0.45)))];
+    if (kind === "convergence") return [line(polyPath([p(1.2, 0), p(0, 0), p(-1.1, -1.05)], false) + polyPath([p(0, 0), p(-1.1, 1.05)], false), 1.5), solid(discPath(x, y, round(r * 0.45)))];
+    return [solid(discPath(x, y, round(r * 0.85)))];
+  }
+  const EVENT_NAMES = {
+    milestone: "Event", apocalypse: "Cataclysm", birth: "Birth", death: "Death", jump: "Leap in time", convergence: "Paths meet",
+    divergence: "Paths part", battle: "Battle", discovery: "Discovery", revelation: "Revelation", paradox: "Paradox",
+  };
+  const eventInk = (kind) =>
+    kind === "apocalypse" || kind === "paradox" ? "loop" : kind === "jump" ? "jump" : kind === "divergence" || kind === "convergence" ? "worldHop"
+      : kind === "battle" || kind === "death" ? "accent" : "pen";
+  const LINK_LOOK = {
+    causal: { name: "Leads to", ink: "trim", width: 1 },
+    foreshadow: { name: "Foretells or echoes", ink: "trim", width: 1, dash: [1.5, 3.5] },
+    "time-jump": { name: "Leap in time", ink: "jump", width: 1.3, dash: [7, 3] },
+    hibernation: { name: "Sleep through time", ink: "jump", width: 1.3, dash: [2, 3] },
+    "world-hop": { name: "Crossing between worlds", ink: "worldHop", width: 1.3, dash: [5, 3] },
+    "time-loop": { name: "Loop in time", ink: "loop", width: 1.5, dash: [9, 2.5] },
+    bootstrap: { name: "Loop with no beginning", ink: "loop", width: 1.5 },
+    retrograde: { name: "Back in time", ink: "retrograde", width: 1.3, dash: [7, 2.5, 1.5, 2.5] },
+    divergence: { name: "Paths part", ink: "worldHop", width: 1.2 },
+    convergence: { name: "Paths meet", ink: "worldHop", width: 1.2, dash: [3, 2] },
+  };
+
+  // Set widths of the two Cartographer faces, in hundredths of an em, from the
+  // space to the tilde. The engraved plate packs its words closely, so it
+  // measures them truly; an accent takes the width of its letter.
+  const FACE = [
+    "23 26 30 53 42 57 72 15 31 31 45 40 22 32 21 35 48 33 40 39 46 41 46 43 49 46 21 23 41 47 41 34 73 72 60 68 70 55 52 73 76 34 34 66 54 86 74 77 55 77 70 52 64 70 66 91 65 62 60 27 35 27 39 40 21 42 52 42 51 42 30 45 51 26 26 49 27 78 53 49 51 50 38 34 34 50 44 68 44 43 40 29 17 28 44",
+    "23 22 33 44 39 53 76 14 29 29 45 40 23 30 20 30 44 29 37 35 43 37 42 39 44 42 20 22 41 47 41 30 73 60 55 59 63 52 48 63 67 33 30 62 50 74 65 65 52 65 63 47 55 62 60 83 58 53 55 25 30 25 35 36 17 44 44 35 45 35 27 38 45 25 25 41 24 68 47 40 41 42 35 31 30 47 44 62 43 45 34 26 15 26 44",
+  ].map((row) => row.split(" ").map(Number));
+  const OTHER_WIDTHS = { "–": 52, "—": 83, "’": 19, "‘": 19, "“": 36, "”": 36, "·": 21, "…": 68, "æ": 59, "œ": 72, "Æ": 89, "Œ": 89, "½": 61, "°": 33, "×": 40, "†": 50, "ß": 50, "ø": 49, "Ø": 77, "ð": 49, "þ": 51, "ł": 28 };
+  function typeW(str, size, { italic = false, tracking = 0 } = {}) {
+    const face = FACE[italic ? 1 : 0], chars = [...String(str ?? "").normalize("NFC")];
+    let w = 0;
+    for (const ch of chars) w += face[ch.charCodeAt(0) - 32] ?? OTHER_WIDTHS[ch] ?? face[ch.normalize("NFD").charCodeAt(0) - 32] ?? 60;
+    return (w * size) / 100 * 1.01 + chars.length * tracking;
+  }
+  const widest = (lines, size, o) => Math.max(0, ...lines.map((l) => typeW(l, size, o)));
+
+  function setLines(str, maxW, size, o) {
+    const lines = [];
+    for (const word of String(str).trim().split(/\s+/)) {
+      if (lines.length && typeW(lines.at(-1) + " " + word, size, o) <= maxW) lines[lines.length - 1] += " " + word;
+      else lines.push(word);
+    }
+    return lines;
+  }
+
+  // Break words into as few lines as fit maxW, and as even as they can be.
+  function fitWords(str, maxW, size, o = {}, most = 3) {
+    if (typeW(str, size, o) <= maxW) return [str];
+    const words = String(str).trim().split(/\s+/);
+    for (let n = 2; n <= Math.min(most, words.length); n++) {
+      const whole = typeW(str, size, o);
+      for (let w = Math.max(whole / n, widest(words, size, o)); w <= maxW + 0.5; w += 4) {
+        const lines = setLines(str, w, size, o);
+        if (lines.length <= n && widest(lines, size, o) <= maxW) return lines;
+      }
+    }
+    return null;
+  }
+
+  // ── Columns: one for each era, holding its own events ──
+  function engravedColumns(geo) {
+    const segs = geo.scale?.segments || [];
+    const ts = (geo.events || []).map((e) => e.t).filter(Number.isFinite);
+    const source = geo.eras?.length ? geo.eras
+      : segs.length ? segs.map((s) => ({ id: s.id, segment: s.id, label: "", t0: s.t0, t1: s.t1 }))
+        : [{ id: "all", label: "", t0: Math.min(...ts), t1: Math.max(...ts) }];
+    return source.map((era, i) => {
+      const seg = segs.find((s) => s.id && s.id === (era.segment || era.id));
+      const next = source[i + 1];
+      return {
+        era, i, id: era.segment || era.id || String(i),
+        t0: era.t0, t1: era.t1,
+        mode: seg?.mode, logKnee: seg?.logKnee,
+        gapAfter: Boolean(next && (seg?.breakAfter || next.t0 - era.t1 > Math.abs(era.t1 - era.t0) * 1e-6)),
+        items: [],
+      };
+    });
+  }
+
+  // An event belongs to the era it names. One dated outside that era is a
+  // mistake in the facts, and drawing it anywhere would be a false statement.
+  function columnOf(columns, ev) {
+    const named = columns.find((c) => (ev.segment && (c.id === ev.segment || c.era.id === ev.segment)) || (!ev.segment && ev.era && c.era.id === ev.era));
+    const holds = (c) => ev.t >= Math.min(c.t0, c.t1) - 1e-6 && ev.t <= Math.max(c.t0, c.t1) + 1e-6;
+    const col = named || columns.find(holds);
+    if (!col || !holds(col))
+      throw Error(`timeline: "${ev.name}" (${ev.id}) is dated t=${ev.t}, outside ${col ? `its era "${col.era.label}" (${col.t0} to ${col.t1})` : "every era"}`);
+    return col;
+  }
+
+  function columnX(col, t) {
+    const span = col.t1 - col.t0 || 1;
+    let u = clamp((t - col.t0) / span, 0, 1);
+    if (col.mode === "log") {
+      const knee = col.logKnee > 0 ? col.logKnee : Math.max(1, Math.abs(span) * 0.08);
+      u = Math.log(1 + Math.abs(t - col.t0) / knee) / Math.log(1 + Math.abs(span) / knee);
+    }
+    return round(col.x0 + 8 + u * (col.x1 - col.x0 - 16));
+  }
+
+  // The words of one event beside its mark: right if they fit there, else left.
+  function eventLabel(ev, col) {
+    const size = ev.major ? 13.5 : 12;
+    const written = [ev.date, ev.altDate && `or ${ev.altDate}`].filter(Boolean).join(" ");
+    // A very crowded era keeps its dates for a closer view, the lesser ones first.
+    const later = written && (col.close >= 3 || (col.close === 2 && !ev.major && !ev.altDate));
+    const date = later ? "" : written;
+    const x = columnX(col, ev.t);
+    const alt = ev.tAlt !== undefined && ev.tAlt >= Math.min(col.t0, col.t1) && ev.tAlt <= Math.max(col.t0, col.t1) ? columnX(col, ev.tAlt) : null;
+    const lo = Math.min(x, alt ?? x), hi = Math.max(x, alt ?? x);
+    const gap = ev.cluster ? 13 : ev.major ? 12 : 9;
+    const room = { right: col.x1 - hi - gap, left: lo - gap - col.x0, under: col.x1 - col.x0 };
+    let best = null;
+    for (const side of ["right", "left", "under"]) {
+      const w = Math.min(room[side], 230);
+      if (w < 40) continue;
+      const lines = fitWords(ev.name, w, size, { bold: true });
+      const dates = date ? fitWords(date, w, REST_TYPE, { italic: true }) : [];
+      if (!lines || !dates) continue;
+      // In a crowded era the date may follow the name on the same line.
+      const beside = col.close && date && lines.length === 1 && typeW(ev.name, size, { bold: true }) + 7 + typeW(date, REST_TYPE, { italic: true }) <= room[side];
+      const cost = lines.length + (beside ? 0 : dates.length) + { right: 0, left: 0.5, under: 1.6 }[side];
+      if (!best || cost < best.cost) best = { side, lines, dates, cost, beside };
+    }
+    if (!best) return null;
+    const lineH = size + 1.5, dateH = REST_TYPE + 1.5;
+    const nameW = widest(best.lines, size, { bold: true }), dateW = widest(best.dates, REST_TYPE, { italic: true });
+    const w = best.beside ? nameW + 7 + dateW : Math.max(nameW, dateW);
+    const drop = best.side === "under" ? (ev.major ? 15 : 12) : 0;
+    const h = best.lines.length * lineH + (best.beside ? 0 : best.dates.length * dateH) + drop;
+    const x0 = best.side === "right" ? hi + gap : best.side === "left" ? lo - gap - w : clamp(x - 8, col.x0, col.x1 - w);
+    return { ...best, later: later ? written : null, size, lineH, dateH, nameW, dateW, w, h, x, alt, lo, hi, drop, x0, x1: x0 + w };
+  }
+
+  // The narrowest column in which this event still has a side to be named on.
+  function eventNeedsWidth(ev, col) {
+    const size = ev.major ? 13.5 : 12;
+    let w = Math.max(54, typeW(ev.name, size, { bold: true }) / 3);
+    while (w < 260 && !(fitWords(ev.name, w, size, { bold: true }) && (!ev.date || fitWords(ev.date + (ev.altDate ? ` or ${ev.altDate}` : ""), w, REST_TYPE, { italic: true })))) w += 6;
+    const u = clamp((ev.t - col.t0) / (col.t1 - col.t0 || 1), 0, 1);
+    return (w + 12) / Math.max(u, 1 - u) + 16;
+  }
+
+  // A link may leave by the side the words do not use.
+  const emptySide = (label, col) => (label.side === "right" ? "left" : label.side === "left" ? "right" : label.x < (col.x0 + col.x1) / 2 ? "left" : "right");
+
+  // Fill a cell: every item takes the first line of the band where its whole
+  // extent is clear. A linked event also keeps clear the way to the gutter.
+  function packCell(cell, col) {
+    const lanes = [];
+    const place = (it) => {
+      let lane = lanes.find((l) => l.kind === it.kind && l.items.every((o) => it.a > o.b + 9 || it.b < o.a - 9));
+      if (!lane) lanes.push((lane = { kind: it.kind, items: [], h: 0 }));
+      lane.items.push(it);
+      lane.h = Math.max(lane.h, it.h);
+      it.lane = lane;
+    };
+    if (cell.name) {
+      const w = widest(cell.name, MAJOR_TYPE, { bold: true, tracking: 0.6 });
+      lanes.push({ kind: "name", items: [{ kind: "name", a: col.x0, b: col.x0 + w }], h: cell.name.length * 15 + 2 });
+    }
+    for (const it of cell.spans) place(it);
+    for (const it of cell.marks) place(it);
+    // A short name lets the first line of events begin beside it.
+    const [first, second] = lanes;
+    if (cell.name && second && second.items.every((o) => o.a > first.items[0].b + 14) && first.h < 20) {
+      second.items.push(first.items[0]);
+      second.nameHere = true;
+      lanes.shift();
+    }
+    cell.lanes = lanes;
+    cell.need = lanes.reduce((s, l) => s + l.h + 5, 0) + 9;
+  }
+
+  // Gather a crowded run of lesser events under one numbered mark. The number
+  // leads to a line at the foot of the plate that names every one of them. A
+  // run never reaches across a major event, so its two dates stay honest.
+  function collapseRun(col, clusters) {
+    let best = null;
+    for (const cell of col.cells) {
+      const order = cell.events.filter((e) => !e._cluster).sort((a, b) => a.t - b.t);
+      for (let i = 0; i < order.length; i++) {
+        for (let n = 2; n <= 6 && i + n <= order.length && !order.slice(i, i + n).some((e) => e.major); n++) {
+          const slice = order.slice(i, i + n), spread = Math.abs(slice.at(-1).t - slice[0].t) / Math.abs(col.t1 - col.t0 || 1);
+          const score = n + slice.filter((e) => (e.minZoom ?? 1) > 1).length - slice.filter((e) => e._linked).length * 2 - spread * 5;
+          if (!best || score > best.score) best = { score, slice, cell };
+        }
+      }
+    }
+    if (!best) return false;
+    const cluster = { events: best.slice, track: best.cell.track.id, col };
+    for (const e of best.slice) e._cluster = cluster;
+    clusters.push(cluster);
+    return true;
+  }
+
+  function clusterItem(cluster, col) {
+    const [first, last] = [cluster.events[0], cluster.events.at(-1)];
+    const words = `${["", "", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"][cluster.events.length] || cluster.events.length} events`;
+    const dates = [...new Set([first.date, last.date].filter(Boolean))].join(" to ");
+    const x = columnX(col, (first.t + last.t) / 2);
+    const fake = { cluster: true, name: words, date: dates, t: (first.t + last.t) / 2 };
+    let label = eventLabel(fake, col);
+    if (!label) label = eventLabel({ ...fake, date: "" }, col);
+    const free = emptySide(label, col), linked = cluster.events.some((e) => e._linked);
+    return { kind: "mark", cluster, label, free, x, h: Math.max(20, label.h), a: linked && free === "left" ? col.x0 - 1 : Math.min(label.x0, x - 9), b: linked && free === "right" ? col.x1 + 1 : Math.max(label.x1, x + 9) };
+  }
+
+  // ── Small geometry shared by the two engraved forms ──
+  function lineHitsBox(pts, box) {
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i], dx = bx - ax, dy = by - ay;
+      if ((ax < box[0] && bx < box[0]) || (ax > box[2] && bx > box[2])) continue;
+      let t0 = 0, t1 = 1, clear = false;
+      for (const [p, q] of [[-dx, ax - box[0]], [dx, box[2] - ax], [-dy, ay - box[1]], [dy, box[3] - ay]]) {
+        if (p === 0) clear ||= q < 0;
+        else if (p < 0) t0 = Math.max(t0, q / p);
+        else t1 = Math.min(t1, q / p);
+      }
+      if (!clear && t0 < t1) return true;
+    }
+    return false;
+  }
+  const boxesMeet = (a, b, pad = 0) => a[0] < b[2] + pad && a[2] > b[0] - pad && a[1] < b[3] + pad && a[3] > b[1] - pad;
+
+  // A pen that keeps the drawn curve and the points it passes through together.
+  function penFrom(x, y) {
+    let d = `M${round(x)} ${round(y)}`;
+    const pts = [[round(x), round(y)]];
+    const at = () => pts.at(-1);
+    const pen = {
+      to(px, py) {
+        if (Math.hypot(px - at()[0], py - at()[1]) > 0.05) {
+          d += `L${round(px)} ${round(py)}`;
+          pts.push([round(px), round(py)]);
+        }
+        return pen;
+      },
+      curve(c1, c2, p) {
+        d += `C${[c1, c2, p].map((q) => `${round(q[0])} ${round(q[1])}`).join(" ")}`;
+        pts.push(...sampleCubic(at(), c1, c2, p, 10).slice(1).map((q) => [round(q[0]), round(q[1])]));
+        return pen;
+      },
+      // A quarter turn that starts along one axis and ends along the other.
+      turn(px, py, upright) {
+        const [ax, ay] = at(), k = 0.55;
+        return upright ? pen.curve([ax, ay + (py - ay) * k], [px - (px - ax) * k, py], [px, py]) : pen.curve([ax + (px - ax) * k, ay], [px, py - (py - ay) * k], [px, py]);
+      },
+      done: () => ({ d, pts }),
+    };
+    return pen;
+  }
+
+  function wordsBox(x0, y0, w, h) {
+    return [round(x0), round(y0), round(x0 + w), round(y0 + h)];
+  }
+
+  // The key at the foot names every sign the plate uses, and no other.
+  function keyRows(entries) {
+    const size = REST_TYPE + 0.5;
+    const width = (e) => e.wide + 7 + typeW(e.label, size), gap = 22, room = PAGE.right - PAGE.left;
+    const set = (limit) => {
+      const rows = [[]];
+      let used = 0;
+      for (const e of entries) {
+        if (rows.at(-1).length && used + width(e) > limit) { rows.push([]); used = 0; }
+        rows.at(-1).push(e);
+        used += width(e) + gap;
+      }
+      return rows;
+    };
+    // As few rows as will do, and those of even length.
+    let rows = set(room);
+    for (let limit = room - 20; limit > 300; limit -= 20) {
+      const next = set(limit);
+      if (next.length > rows.length) break;
+      rows = next;
+    }
+    return rows.map((row) => ({ row, width, gap, size, total: row.reduce((s, e) => s + width(e) + gap, -gap) }));
+  }
+  function layKey(ink, rows, y) {
+    rows.forEach(({ row, width, gap, size, total }, r) => {
+      let x = 700 - total / 2;
+      const cy = y + r * 17;
+      for (const e of row) {
+        for (const s of e.draw(x, cy)) ink.items.push({ layer: "frame", ...s });
+        ink.text("frame", e.label, x + e.wide + 7, cy + 4, size, { anchor: "start", ink: "pen" });
+        e.box = wordsBox(x, cy - 8, width(e), 16);
+        x += width(e) + gap;
+      }
+    });
+  }
+  const inked = (signs, ink) => signs.map((s) => ({ ...s, ...(s.fill === "ink" ? { fill: ink } : {}), ...(s.stroke === "ink" ? { stroke: ink } : {}) }));
+
+  function keyEntries(geo, { events, links, spans, clusters }) {
+    const names = geo.keyLabels || {}, out = [];
+    const mark = (kind) => ({ id: "event:" + kind, kinds: ["event:" + kind], label: names[kind] || EVENT_NAMES[kind], wide: 13, draw: (x, y) => inked(markSign(kind, x + 6.5, y, 4.6), eventInk(kind)) });
+    const line = (kind) => {
+      const look = LINK_LOOK[kind];
+      return { id: "link:" + kind, kinds: ["link:" + kind], label: names[kind] || look.name, wide: 28, draw: (x, y) => [{ d: `M${round(x)} ${y}H${round(x + 23)}`, stroke: look.ink, width: look.width + 0.2, dash: look.dash }, { d: arrowHead([x + 28, y], 0), fill: look.ink }] };
+    };
+    for (const kind of Object.keys(EVENT_NAMES)) if (events.some((e) => (e.kind || "milestone") === kind && !e._cluster)) out.push(mark(kind));
+    if (events.some((e) => e.tAlt !== undefined)) out.push({ id: "event:contested", kinds: ["event:contested"], label: "Another date given", wide: 10, draw: (x, y) => [{ d: discPath(x + 5, y, 3.6), fill: "paper", stroke: "pen", width: 0.9, dash: [1.5, 1.5] }] });
+    if (clusters.length) out.push({ id: "cluster", kinds: ["cluster"], label: "Several events, named above", wide: 16, draw: (x, y) => [{ d: discPath(x + 8, y, 8), fill: "paper", stroke: "pen", width: 1 }, { text: "1", x: round(x + 8), y: y + 3.8, size: REST_TYPE, ink: "accent" }] });
+    if (spans.length) out.push({ id: "span", kinds: ["span"], label: names.span || "How long it lasts", wide: 24, draw: (x, y) => [{ d: `M${round(x)} ${y}H${round(x + 24)}`, stroke: "trim", width: 2.6 }, { d: `M${round(x)} ${y - 4}V${y + 4}M${round(x + 24)} ${y - 4}V${y + 4}`, stroke: "trim", width: 0.8 }] });
+    for (const kind of Object.keys(LINK_LOOK)) {
+      if (!links.some((l) => l.kind === kind)) continue;
+      const entry = line(kind), same = out.find((e) => e.label === entry.label);
+      if (!same) { out.push(entry); continue; }
+      // The mark and the line mean one thing, so they share one entry.
+      const { draw, wide } = same;
+      Object.assign(same, { kinds: [...same.kinds, ...entry.kinds], wide: wide + 32, draw: (x, y) => [...draw(x, y), ...entry.draw(x + wide + 4, y)] });
+    }
+    if (links.some((l) => l.certainty === "disputed")) out.push({ id: "link:disputed", kinds: ["link:disputed"], label: "Faint: disputed", wide: 24, draw: (x, y) => [{ d: `M${round(x)} ${y}H${round(x + 24)}`, stroke: "trim", width: 1.2, op: 0.45 }] });
+    return out;
+  }
+  function arrowHead([x, y], angle, size = 6) {
+    const at = (back, off) => [x - Math.cos(angle) * back - Math.sin(angle) * off, y - Math.sin(angle) * back + Math.cos(angle) * off];
+    return polyPath([[x, y], at(size, size * 0.4), at(size * 0.72, 0), at(size, -size * 0.4)]);
+  }
+
+  // The names of the eras, each no wider than its own column.
+  function setEraNames(columns, over = 12) {
+    for (const c of columns) {
+      const w = c.x1 - c.x0 + over;
+      c.head = null;
+      for (const [size, tracking] of [[MAJOR_TYPE + 0.5, 0.9], [MAJOR_TYPE + 0.5, 0.3], [12, 0.2], [REST_TYPE, 0]]) {
+        c.head = c.era.label && fitWords(c.era.label.toUpperCase(), w, size, { bold: true, tracking }, 3);
+        c.headSize = size;
+        c.headTracking = tracking;
+        if (c.head) break;
+      }
+      c.head ||= c.era.label ? setLines(c.era.label.toUpperCase(), w, REST_TYPE, { bold: true }) : [];
+      c.dates = c.era.dates ? fitWords(c.era.dates, w, 12, { italic: true }) || setLines(c.era.dates, w, 12, { italic: true }) : [];
+      c.numeral ||= "";
+    }
+    return Math.max(...columns.map((c) => (c.numeral ? 27 : 0) + c.head.length * 15 + c.dates.length * 14));
+  }
+
+  // Those names, then a ruler with a stroke for every event.
+  function drawEras(ink, columns, head, ticksOf) {
+    const y = head.axis, foremost = Math.max(...columns.map((c) => c.head.length));
+    columns.forEach((c, i) => {
+      const cx = round((c.x0 + c.x1) / 2), high = c.numeral ? 27 : 0;
+      const top = c.numeral ? head.top : head.top + (head.h - c.head.length * 15 - c.dates.length * 14) / 2;
+      const names = top + high + (high ? (foremost - c.head.length) * 7.5 : 0);
+      if (c.numeral) ink.text("eras", c.numeral, cx, top + 20, 21, { ink: "accent", tracking: 1 });
+      c.head.forEach((ln, k) => ink.text("eras", ln, cx, names + 13 + k * 15, c.headSize, { ink: "pen", tracking: c.headTracking }));
+      const dated = high ? top + high + foremost * 15 : names + c.head.length * 15;
+      c.dates.forEach((ln, k) => ink.text("eras", ln, cx, dated + 12 + k * 14, 12, { ink: "date", italic: true }));
+      c.headBox = wordsBox(c.x0, top, c.x1 - c.x0, head.h);
+      ink.line("axis", `M${c.x0} ${y}H${c.x1}`, "axis", 1.1);
+      ink.line("axis", `M${c.x0} ${y + 2.4}H${c.x1}`, "axis", 0.4);
+      const rug = (list, len) => list.map((e) => `M${columnX(c, e.t)} ${round(y)}V${round(y - len)}`).join("");
+      const major = c.items.filter((e) => e.major), minor = c.items.filter((e) => !e.major);
+      if (minor.length) ink.line("axis", rug(minor, 4), "axis", 0.6);
+      if (major.length) ink.line("axis", rug(major, 8), "axis", 1);
+      if (i < columns.length - 1) {
+        const gx = (c.x1 + columns[i + 1].x0) / 2;
+        if (c.gapAfter) ink.line("axis", `M${round(gx - 5)} ${y + 6}L${round(gx - 1)} ${y - 5}M${round(gx + 1)} ${y + 6}L${round(gx + 5)} ${y - 5}`, "axis", 0.9);
+        else {
+          ink.line("axis", `M${c.x1} ${y}H${columns[i + 1].x0}M${c.x1} ${y + 2.4}H${columns[i + 1].x0}`, "axis", 0.5);
+          ink.line("grid", `M${round(gx)} ${head.top + 4}V${round(y - 10)}`, "grid", 0.5, { op: 0.7 });
+        }
+      }
+      if (!ticksOf) return;
+      let last = -Infinity;
+      for (const t of ticksOf(c).sort((p, q) => p.t - q.t)) {
+        const w = typeW(t.label, REST_TYPE, { bold: true }), x = clamp(columnX(c, t.t), c.x0 + w / 2, c.x1 - w / 2);
+        ink.line("axis", `M${columnX(c, t.t)} ${y + 2.4}V${y + 6}`, "axis", 0.7);
+        if (x - w / 2 < last + 8) continue;
+        last = x + w / 2;
+        ink.text("axis", t.label, x, y + 15.5, REST_TYPE, { ink: "pen", op: 0.85 });
+      }
+    });
+  }
+
+  // Lines at the foot that say what each numbered mark stands for. They run on,
+  // one after another, as an index is set in a book.
+  // list: [{ n, events, of }] gives rows of [{ words, x, n, entry }].
+  function layIndex(list) {
+    const rows = [[]], limit = PAGE.right - PAGE.left - 8;
+    let x = 0;
+    for (const entry of list) {
+      const { n, events } = entry;
+      events.forEach((e, k) => {
+        const last = k === events.length - 1, lead = k ? 0 : 20;
+        const words = e.name + (e.date && e.date.length < 14 ? `, ${e.date}` : "") + (last ? "" : " ·"), w = lead + typeW(words, REST_TYPE, { italic: true });
+        if (x + w > limit) { rows.push([]); x = 0; }
+        rows.at(-1).push({ words, x: x + lead, n: k ? null : n, entry });
+        x += w + (last ? 14 : 5);
+      });
+    }
+    return rows;
+  }
+  function drawFoot(ink, foot) {
+    let y = PAGE.foot - foot.h + 4;
+    ink.line("frame", `M${PAGE.left} ${round(y - 6)}H${PAGE.right}`, "axis", 0.5);
+    for (const row of foot.index) {
+      y += 14;
+      for (const it of row) {
+        if (it.n) ink.text("events", String(it.n), PAGE.left + it.x - 2, y - 3, REST_TYPE + 1.5, { ink: "accent", anchor: "end" });
+        ink.text("events", it.words, PAGE.left + it.x + 3, y - 3, REST_TYPE, { anchor: "start", italic: true, ink: "pen", of: it.entry.of });
+      }
+    }
+    if (foot.index.length) y += 4;
+    layKey(ink, foot.rows, y + 11);
+  }
+  const footOf = (entries, index) => {
+    const rows = keyRows(entries);
+    return { entries, rows, index, h: rows.length * 17 + (index.length ? index.length * 14 + 6 : 0) + 6 };
+  };
+
+  // ── Chronicle and cycle: bands of time ──
+  function prepareEngravedBands(geo, view) {
+    const ink = engraver();
+    const columns = engravedColumns(geo);
+    const tracks = geo.tracks?.length ? geo.tracks.map((t, i) => ({ ...t, _idx: i })) : [{ id: "__all__", label: "", _idx: 0 }];
+    const trackOf = (item) => tracks.find((t) => t.id === (item.track ?? item.region)) || tracks[0];
+    // An event held back for a closer view is not a major one on this plate.
+    const events = (geo.events || []).map((e, i) => ({ ...e, _origIdx: e._origIdx ?? i, major: Boolean(e.major && !((e.minZoom ?? 1) > 1)) }));
+    for (const ev of events) {
+      if (ev.t === undefined) throw Error(`timeline: "${ev.name}" (${ev.id}) needs a time t to be drawn to standard 3`);
+      ev._col = columnOf(columns, ev);
+      ev._trackObj = trackOf(ev);
+      ev._col.items.push(ev);
+    }
+    const eventById = new Map(events.map((e) => [e.id, e]));
+    const links = (geo.links || []).map((l, i) => ({ ...l, _idx: l._idx ?? i, fromEv: eventById.get(l.from), toEv: eventById.get(l.to) })).filter((l) => l.fromEv && l.toEv);
+    for (const l of links) if (!((l.minZoom ?? 1) > 1)) l.fromEv._linked = l.toEv._linked = true;
+    const spans = (geo.spans || []).map((s, i) => ({ ...s, _idx: s._idx ?? i, _trackObj: trackOf(s) }));
+
+    // The head: names of the eras, then a ruler with a stroke for every event.
+    const clusters = [];
+    const gutters = Array(columns.length + 1).fill(24);
+    const ticksOf = (col) => (geo.axis?.ticks || []).filter((t) => t.t !== undefined && t.label !== col.era.dates && (t.segment ? t.segment === col.id : t.t >= col.t0 && t.t <= col.t1));
+    const anyTicks = columns.some((c) => ticksOf(c).length > 1);
+    const arcs = links.filter((l) => !((l.minZoom ?? 1) > 1));
+    let head, zone, foot, H, need;
+
+    const spanPieces = (col) => spans.filter((s) => !((s.minZoom ?? 1) > 1) && s.t0 < col.t1 && s.t1 > col.t0 || (s.t0 === s.t1 && s.t0 >= col.t0 && s.t0 <= col.t1));
+    function setCells(col) {
+      col.cells = tracks.map((track) => {
+        const evs = col.items.filter((e) => e._trackObj === track);
+        const sps = spanPieces(col).filter((s) => s._trackObj === track);
+        return evs.length || sps.length ? { track, col, events: evs, pieces: sps } : null;
+      }).filter(Boolean);
+    }
+    columns.forEach(setCells);
+
+    // A band is named where it begins, and again when it has run on for two eras.
+    const namedHere = (col, cell) => {
+      let back = 0;
+      for (let i = col.i - 1; i >= 0 && columns[i].cells.some((c) => c.track === cell.track); i--) back++;
+      return back % 3 === 0 && (cell.events.length > 0 || !back);
+    };
+
+    function layColumn(col) {
+      col.cells.forEach((cell) => {
+        cell.tight = false;
+        cell.name = cell.track.label && namedHere(col, cell)
+          ? fitWords(cell.track.label.toUpperCase(), Math.min(250, col.x1 - col.x0 - 6), MAJOR_TYPE, { bold: true, tracking: 0.6 }) || setLines(cell.track.label.toUpperCase(), col.x1 - col.x0, MAJOR_TYPE, { bold: true, tracking: 0.6 })
+          : null;
+        cell.spans = cell.pieces.map((s) => {
+          const a = s.t0 < col.t0 ? col.x0 : columnX(col, s.t0), b = s.t1 > col.t1 ? col.x1 : Math.max(columnX(col, s.t1), a + 8);
+          const before = s.t0 < col.t0 - 1e-9, after = s.t1 > col.t1 + 1e-9;
+          const homes = columns.filter((c) => spanPieces(c).includes(s));
+          const home = homes.reduce((m, c) => (Math.min(c.t1, s.t1) - Math.max(c.t0, s.t0)) / (c.t1 - c.t0) * (c.x1 - c.x0) > (Math.min(m.t1, s.t1) - Math.max(m.t0, s.t0)) / (m.t1 - m.t0) * (m.x1 - m.x0) + 1 ? c : m);
+          const lines = home === col ? fitWords(s.label, Math.min(col.x1 - col.x0 - 6, 240), REST_TYPE + 0.5, { italic: true }) || [s.label] : [];
+          const w = widest(lines, REST_TYPE + 0.5, { italic: true });
+          const lx = round(clamp(a, col.x0, Math.max(col.x0, col.x1 - w)));
+          return { kind: "span", span: s, lines, w, lx, x0: a, x1: b, before, after, a: Math.min(a, lx), b: Math.max(b, lx + w), h: lines.length * 13 + 10 };
+        });
+        cell.marks = [];
+        for (const ev of [...cell.events].sort((p, q) => p.t - q.t || p._origIdx - q._origIdx)) {
+          if (ev._cluster) continue;
+          const label = eventLabel(ev, col);
+          if (!label) { cell.tight = true; continue; }
+          const free = emptySide(label, col);
+          cell.marks.push({
+            kind: "mark", ev, label, free, x: label.x, h: label.h,
+            a: ev._linked && free === "left" ? col.x0 - 1 : Math.min(label.x0, label.lo - 8),
+            b: ev._linked && free === "right" ? col.x1 + 1 : Math.max(label.x1, label.hi + 8),
+          });
+        }
+        for (const cl of clusters) if (cl.col === col && cl.track === cell.track.id) cell.marks.push(clusterItem(cl, col));
+        cell.marks.sort((p, q) => p.x - q.x);
+        packCell(cell, col);
+      });
+      col.need = col.cells.reduce((s, c) => s + c.need, 0) + Math.max(0, col.cells.length - 1) * 7;
+    }
+    const least = columns.map((c) => Math.max(120, ...c.items.map((e) => (e._cluster ? 90 : eventNeedsWidth(e, c)))));
+    let widths = null;
+    function setWidths() {
+      const room = PAGE.right - PAGE.left - gutters.reduce((a, b) => a + b, 0);
+      if (!widths) {
+        const want = columns.map((c, i) => Math.max(least[i], 60 + c.items.length * 14 + (c.items.length ? 40 : 0)));
+        const sum = want.reduce((a, b) => a + b, 0);
+        widths = want.map((w) => (w * room) / sum);
+      }
+      const sum = widths.reduce((a, b) => a + b, 0);
+      widths = widths.map((w) => (w * room) / sum);
+      let x = PAGE.left + gutters[0];
+      columns.forEach((c, i) => {
+        c.x0 = round(x);
+        c.x1 = round(x + widths[i]);
+        x += widths[i] + gutters[i + 1];
+      });
+    }
+    function balance() {
+      setWidths();
+      columns.forEach(layColumn);
+      for (let k = 0; k < 60; k++) {
+        const order = [...columns].sort((a, b) => b.need - a.need || a.i - b.i);
+        const taker = order[0];
+        const giver = order.filter((c) => widths[c.i] - 8 >= least[c.i]).at(-1);
+        if (!giver || giver === taker || taker.need - giver.need < 24) break;
+        const before = taker.need;
+        const saved = [...widths];
+        widths[giver.i] -= 8;
+        widths[taker.i] += 8;
+        setWidths();
+        [giver, taker].forEach(layColumn);
+        if (Math.max(giver.need, taker.need) > before) {
+          widths = saved;
+          setWidths();
+          [giver, taker].forEach(layColumn);
+          break;
+        }
+        columns.forEach(layColumn);
+      }
+      need = Math.max(...columns.map((c) => c.need));
+    }
+
+    const crowdOfMajors = (c) => c.items.length > 3 && c.items.filter((e) => e.major).length > c.items.length / 2;
+    // When everything in an era is called major, nothing is. The ones no lead
+    // link holds up step back, and may then be gathered with the rest.
+    function lessen(col) {
+      const plain = col.items.filter((e) => e.major && !arcs.some((l) => l.major && (l.fromEv === e || l.toEv === e)));
+      for (const e of plain) e.major = false;
+      return plain.length > 0;
+    }
+
+    // Which gutter each end of a link uses, and whether it must cross the plate.
+    function sortLinks() {
+      const itemOf = new Map(columns.flatMap((c) => c.cells.flatMap((cell) => cell.marks.flatMap((m) => (m.ev ? [m.ev] : m.cluster.events).map((e) => [e.id, m])))));
+      const load = gutters.map(() => 0);
+      for (const l of arcs) {
+        l._ends = [l.fromEv, l.toEv].map((ev) => {
+          const m = itemOf.get(ev.id);
+          return { ev, item: m, gutter: ev._col.i + (m?.free === "right" ? 1 : 0) };
+        });
+        l._local = l._ends[0].gutter === l._ends[1].gutter;
+        load[l._ends[0].gutter]++;
+        if (!l._local) load[l._ends[1].gutter]++;
+      }
+      return load.map((n, i) => (n ? 14 + n * LINK_PITCH : i === 0 || i === gutters.length - 1 ? 4 : 20) + (n && i && i < gutters.length - 1 ? 6 : 0));
+    }
+
+    for (let round_ = 0; ; round_++) {
+      for (let k = 0; k < 4; k++) {
+        balance();
+        const next = sortLinks();
+        const same = next.every((g, i) => Math.abs(g - gutters[i]) < 1);
+        next.forEach((g, i) => (gutters[i] = g));
+        if (same) break;
+      }
+      const cross = arcs.filter((l) => !l._local);
+      head = { top: PAGE.rule + 8, h: setEraNames(columns) };
+      head.axis = head.top + head.h + 14;
+      const levels = arcLevels(cross);
+      zone = { top: head.axis + (anyTicks ? 18 : 7), h: levels ? levels * 15.5 + 14 : 5 };
+      const entries = keyEntries(geo, { events, links: arcs, spans, clusters });
+      clusters.forEach((c, k) => (c.n = k + 1));
+      const index = clusters.length ? layIndex(clusters.map((c) => ({ n: c.n, events: c.events, of: ["cluster", c] }))) : [];
+      foot = footOf(entries, index);
+      H = PAGE.foot - foot.h - zone.top - zone.h - 6;
+      const over = columns.filter((c) => c.need > H || c.cells.some((cell) => cell.tight)).sort((a, b) => b.need - a.need);
+      if (!over.length) break;
+      const roomy = over.filter((c) => (c.close || 0) < 2);
+      if (roomy.length) { roomy.forEach((c) => (c.close = (c.close || 0) + 1)); continue; }
+      if (round_ < 80 && over.some((c) => (crowdOfMajors(c) && lessen(c)) || collapseRun(c, clusters) || (c.close === 2 && (c.close = 3)) || lessen(c))) { /* try again */ }
+      else {
+        throw Error(`timeline: "${over[0].era.label || "the plate"}" needs ${Math.round(over[0].need)} units of height and has ${Math.round(H)}. Choose fewer events, or give some of them to another sheet.`);
+      }
+      clusters.sort((a, b) => a.col.i - b.col.i || a.events[0].t - b.events[0].t);
+    }
+    // ── Heights: share out what is left, then set every line of every band ──
+    const plotTop = zone.top + zone.h, plotBottom = plotTop + H;
+    for (const col of columns) {
+      const slack = H - col.need, total = col.cells.reduce((s, c) => s + c.need, 0) || 1;
+      let y = plotTop;
+      for (const cell of col.cells) {
+        const h = cell.need + (slack * cell.need) / total;
+        cell.y0 = round(y);
+        cell.y1 = round(y + h);
+        const spare = h - cell.need, step = Math.min(spare / (cell.lanes.length + 0.5), Math.max(18, Math.min(46, spare / (cell.lanes.length + 2))));
+        let ly = y + 6 + (spare - step * (cell.lanes.length - 1)) * (cell.lanes[0]?.kind === "name" || cell.lanes[0]?.nameHere ? 0.3 : 0.5);
+        for (const lane of cell.lanes) {
+          lane.y = round(ly);
+          ly += lane.h + 5 + step;
+        }
+        y += h + 7;
+      }
+    }
+
+    drawEras(ink, columns, head, anyTicks ? ticksOf : null);
+    drawBands();
+    const spanGeoms = drawSpans();
+    drawMarks();
+    drawLinks();
+    drawFoot(ink, foot);
+
+    // ── Drawing ──
+    function drawBands() {
+      for (const track of tracks) {
+        const tint = track.tint || "trim";
+        const cells = columns.map((c) => c.cells.find((k) => k.track === track));
+        for (let i = 0; i < cells.length; i++) {
+          if (!cells[i]) continue;
+          let j = i;
+          while (cells[j + 1]) j++;
+          const run = cells.slice(i, j + 1);
+          // One edge of the band, from the first era of the run to the last.
+          const edge = (key, list) => list.map((c, k) => {
+            const back = list.length > 1 && list[0].col.i > list.at(-1).col.i;
+            const [a, b] = back ? [c.col.x1, c.col.x0] : [c.col.x0, c.col.x1];
+            const next = list[k + 1];
+            if (!next) return `L${a} ${c[key]}L${b} ${c[key]}`;
+            const n = back ? next.col.x1 : next.col.x0, mid = round((b + n) / 2);
+            return `L${a} ${c[key]}L${b} ${c[key]}C${mid} ${c[key]} ${mid} ${next[key]} ${n} ${next[key]}`;
+          }).join("");
+          const top = "M" + edge("y0", run).slice(1), rev = [...run].reverse();
+          const under = run.length > 1 ? edge("y1", rev) : `L${run[0].col.x1} ${run[0].y1}L${run[0].col.x0} ${run[0].y1}`;
+          ink.fill("tracks", top + under + "Z", tint, { op: 0.1, of: ["track", track] });
+          ink.line("tracks", top + "M" + under.slice(1), tint, 0.8, { op: 0.75, of: ["track", track] });
+          i = j;
+        }
+        for (const cell of cells) {
+          if (!cell?.name) continue;
+          const lane = cell.lanes[0], y = lane.kind === "name" ? lane.y : cell.y0 + 5;
+          cell.name.forEach((ln, k) => ink.text("tracks", ln, cell.col.x0 + 5, y + 11 + k * 15, MAJOR_TYPE, { anchor: "start", ink: tint, tracking: 0.6, of: ["track", track] }));
+          cell.nameBox = wordsBox(cell.col.x0 + 5, y, widest(cell.name, MAJOR_TYPE, { bold: true, tracking: 0.6 }), cell.name.length * 15);
+        }
+      }
+    }
+
+    function drawSpans() {
+      for (const s of spans) {
+        const parts = columns.map((c) => c.cells.flatMap((cell) => cell.spans).find((p) => p.span === s)).filter(Boolean);
+        if (!parts.length) continue;
+        const tint = s.tint || s._trackObj.tint || "trim";
+        const of = ["span", s];
+        let pen = null;
+        parts.forEach((p, k) => {
+          const y = round(p.lane.y + p.lane.h - 4.5);
+          p.y = y;
+          if (!pen) pen = penFrom(p.x0, y);
+          else {
+            const from = parts[k - 1], mid = (from.x1 + p.x0) / 2;
+            pen.curve([mid, from.y], [mid, y], [p.x0, y]);
+          }
+          pen.to(p.x1, y);
+          p.lines.forEach((ln, i) => ink.text("spans", ln, p.lx, y - 6.5 - (p.lines.length - 1 - i) * 13, REST_TYPE + 0.5, { anchor: "start", italic: true, ink: "pen", of }));
+          if (p.lines.length) s._labelBox = wordsBox(p.lx, y - 5 - p.lines.length * 13, p.w, p.lines.length * 13);
+        });
+        const { d, pts } = pen.done(), a = parts[0], b = parts.at(-1);
+        ink.line("spans", d, tint, 2.8, { op: 0.72, dash: s.kind === "hibernation" ? [6, 2.5] : null, of });
+        const open = (range, x) => Array.isArray(range) && range[1] > range[0] ? x : null;
+        const cap = (x, y, fuzzy) => ink.line("spans", fuzzy ? `M${round(x - 9)} ${y - 3.5}V${y + 3.5}M${round(x + 9)} ${y - 3.5}V${y + 3.5}` : `M${x} ${y - 4.5}V${y + 4.5}`, tint, fuzzy ? 0.7 : 1.1, { of });
+        cap(a.x0, a.y, open(s.t0Range, a.x0) !== null);
+        cap(b.x1, b.y, open(s.t1Range, b.x1) !== null);
+        const wide = parts.reduce((m, p) => (p.lines.length ? p : m), a);
+        Object.assign(s, { x0: a.x0, x1: b.x1, y: wide.y, h: 7, pts, _labelLines: wide.lines, _labelSize: REST_TYPE + 0.5, _labelMode: "above", _labelX: round(wide.lx + wide.w / 2),
+          _box: [Math.min(a.x0, wide.lx), Math.min(...parts.map((p) => p.y)) - 6 - wide.lines.length * 13, Math.max(b.x1, wide.lx + wide.w), Math.max(...parts.map((p) => p.y)) + 5] });
+      }
+      return spans.filter((s) => s.x0 !== undefined);
+    }
+
+    function drawMarks() {
+      for (const item of columns.flatMap((c) => c.cells.flatMap((cell) => cell.marks))) {
+        const { label, x } = item, ev = item.ev;
+        const y = round(item.lane.y + label.size * 0.62);
+        item.y = y;
+        const right = label.side !== "left", lx = round(right ? label.x0 : label.x1), anchor = right ? "start" : "end";
+        const base = y + label.size * 0.33 + label.drop;
+        const box = wordsBox(label.x0, base - label.size * 0.95, label.w, label.h - label.drop);
+        const write = (more) => {
+          label.lines.forEach((ln, k) => ink.text("events", ln, lx, base + k * label.lineH, label.size, { anchor, ink: "pen", halo: true, ...more }));
+          if (label.later) ink.text("events", label.later, lx, base + (label.lines.length - 1) * label.lineH + 7.2, 6.6, { anchor, italic: true, ink: "date", ...more, minZoom: 1.7 });
+          if (label.beside) return ink.text("events", label.dates[0], right ? lx + label.nameW + 7 : lx - label.nameW - 7, base, REST_TYPE, { anchor, italic: true, ink: "date", halo: true, ...more });
+          label.dates.forEach((ln, k) => ink.text("events", ln, lx, base + (label.lines.length - 1) * label.lineH + (k + 1) * label.dateH, REST_TYPE, { anchor, italic: true, ink: "date", halo: true, ...more }));
+        };
+        if (item.cluster) {
+          drawCluster(item, y, box, write);
+          continue;
+        }
+        const r = ev.major ? 6 : 4.4, tone = eventInk(ev.kind), of = ["event", ev];
+        if (label.alt !== null) {
+          ink.line("events", `M${x} ${y}H${label.alt}`, tone, 0.8, { dash: [1.5, 2.5], of });
+          ink.items.push({ layer: "events", d: discPath(label.alt, y, 3.6), fill: "paper", stroke: tone, width: 0.9, dash: [1.5, 1.5], of });
+          ev._ghostX = label.alt;
+        }
+        for (const s of inked(markSign(ev.kind, x, y, r), tone)) ink.items.push({ layer: "events", ...s, of });
+        if (ev.major && ev.kind === "milestone") ink.items.push({ layer: "events", d: discPath(x, y, round(r + 2.2)), stroke: tone, width: 0.8, of });
+        write({ of });
+        Object.assign(ev, { at: [x, y], _lines: label.lines, _lx: lx, _ly: round(base), _align: anchor, _fontSize: label.size, _lineH: label.lineH, _dateSize: REST_TYPE,
+          _labelBox: box, _stem: null, _effMinZoom: 1, _free: item.free, _r: r });
+      }
+    }
+
+    // At rest a cluster is one numbered ring. Closer in it opens into its names.
+    function drawCluster(item, y, box, write) {
+      const { cluster, x, label } = item, n = cluster.events.length;
+      const right = label.side !== "left", mx = right ? label.x0 + 2 : label.x1 - 2;
+      const wordsOf = (ev) => ev.name + (ev.date && ev.date.length < 14 ? `, ${ev.date}` : "");
+      // The names must open inside their own era, however long they are.
+      const room = right ? cluster.col.x1 - mx - 5 : mx - 5 - cluster.col.x0;
+      const pitch = Math.max(4.2, Math.min(9, item.lane.h / n)), size = round(Math.min(pitch * 0.86, room / widest(cluster.events.map(wordsOf), 1, { bold: true })) - 0.05), near = round(Math.min(6, REST_TYPE / size) * 0.72);
+      const of = ["cluster", cluster];
+      Object.assign(cluster, { at: [x, y], labelBox: box, minZoom: near });
+      ink.items.push({ layer: "events", d: discPath(x, y, 8), fill: "paper", stroke: "pen", width: 1.1, of });
+      ink.text("events", String(cluster.n), x, y + 3.9, REST_TYPE + 1, { ink: "accent", of });
+      write({ of, maxZoom: near });
+      cluster.events.forEach((ev, k) => {
+        const ey = round(item.lane.y + pitch * (k + 0.5)), lx = round(right ? mx + 4 : mx - 4);
+        for (const s of inked(markSign(ev.kind, mx, ey, size * 0.36), eventInk(ev.kind))) ink.items.push({ layer: "events", ...s, ...(s.width ? { width: s.width * 0.3 } : {}), minZoom: near, of: ["event", ev] });
+        const words = wordsOf(ev);
+        ink.text("events", words, lx, ey + size * 0.33, size, { anchor: right ? "start" : "end", ink: "pen", minZoom: near, of: ["event", ev] });
+        const w = typeW(words, size, { bold: true });
+        Object.assign(ev, { at: [round(mx), ey], _lines: [ev.name], _lx: lx, _ly: round(ey + size * 0.33), _align: right ? "start" : "end", _fontSize: size, _lineH: size, _dateSize: size, date: ev.date,
+          _labelBox: wordsBox(right ? lx : lx - w, ey - size / 2, w, size), _stem: null, _effMinZoom: near, _clusterNo: cluster.n });
+      });
+    }
+
+    // Links leave a mark by its empty side, climb in the gutter between eras
+    // and cross the plate above the bands, so they never run through a word.
+    function drawLinks() {
+      const base = plotTop - 1;
+      const risers = gutters.map(() => []);
+      const byEvent = new Map();
+      for (const l of arcs) {
+        if (l._ends.some((e) => !e.item) || l._ends[0].item === l._ends[1].item) { l._hidden = true; continue; }
+        for (const e of l._ends) byEvent.set(e.item, [...(byEvent.get(e.item) || []), e]);
+        const depth = (e) => e.item.y;
+        if (l._local) {
+          const [a, b] = l._ends, mixed = a.item.free !== b.item.free;
+          risers[a.gutter].push({ l, ends: [a, b], side: mixed ? "both" : a.item.free, deep: Math.abs(depth(a) - depth(b)) - 1e4 });
+        } else for (const e of l._ends) risers[e.gutter].push({ l, ends: [e], side: e.item.free, deep: depth(e) });
+      }
+      // Two links on one mark leave it side by side, the higher one going up first.
+      for (const list of byEvent.values()) {
+        const other = (e) => arcs.find((l) => l._ends.includes(e))._ends.find((o) => o !== e).item?.y ?? 0;
+        list.sort((a, b) => other(a) - other(b));
+        list.forEach((e, k) => (e.y = round(e.item.y + (k - (list.length - 1) / 2) * 3.6)));
+      }
+      risers.forEach((list, g) => {
+        const left = g ? columns[g - 1].x1 : PAGE.left, right = g < columns.length ? columns[g].x0 : PAGE.right;
+        const rank = (r) => (r.side === "right" ? 0 : r.side === "both" ? 1 : 2);
+        list.sort((p, q) => rank(p) - rank(q) || (p.side === "right" ? p.deep - q.deep : q.deep - p.deep) || p.l._idx - q.l._idx);
+        const pitch = Math.min(LINK_PITCH, (right - left - 8) / Math.max(1, list.length));
+        list.forEach((r, k) => {
+          const x = round((left + right) / 2 + (k - (list.length - 1) / 2) * pitch);
+          for (const e of r.ends) e.x = x;
+        });
+      });
+      const cross = arcs.filter((l) => !l._local && !l._hidden);
+      placeArcs(cross, base);
+      for (const l of arcs) {
+        if (l._hidden) continue;
+        const [a, b] = l._ends, look = LINK_LOOK[l.kind] || LINK_LOOK.causal, of = ["link", l];
+        const reach = (e, more) => round(e.item.x + (e.item.free === "left" ? -1 : 1) * ((e.item.cluster ? 10 : e.ev.major ? 9.5 : 6.5) + more));
+        const pen = penFrom(reach(a, 0), a.y);
+        const corner = (e) => Math.min(8, Math.abs(reach(e, 0) - e.x) * 0.8);
+        const outward = (e) => (e.item.free === "left" ? -1 : 1);
+        if (l._local) {
+          const dir = Math.sign(b.y - a.y) || 1, r = Math.min(corner(a), corner(b), Math.abs(b.y - a.y) / 2);
+          pen.to(a.x - outward(a) * r, a.y).turn(a.x, a.y + dir * r, false).to(a.x, b.y - dir * r).turn(b.x - outward(b) * r, b.y, true).to(reach(b, 1), b.y);
+          l.mid = [a.x, round((a.y + b.y) / 2)];
+        } else {
+          const ra = corner(a), rb = corner(b), way = Math.sign(b.x - a.x), y = l._arc.y, rx = l._arc.rx;
+          pen.to(a.x - outward(a) * ra, a.y).turn(a.x, a.y - ra, false).to(a.x, base).turn(a.x + way * rx, y, true).to(b.x - way * rx, y).turn(b.x, base, false).to(b.x, b.y - rb).turn(b.x - outward(b) * rb, b.y, true).to(reach(b, 1), b.y);
+          l.mid = [round((a.x + b.x) / 2), y];
+        }
+        const { d, pts } = pen.done(), tip = [reach(b, 0), b.y], angle = b.item.free === "left" ? 0 : Math.PI;
+        const heavy = l.major ? 1.9 : 1, op = l.certainty === "disputed" ? 0.5 : l.major ? 0.95 : 0.8;
+        if (l.major) ink.line("links", d, look.ink, look.width * heavy + 2.4, { op: 0.12, of });
+        ink.line("links", d, look.ink, look.width * heavy, { dash: look.dash, op, of });
+        ink.fill("links", arrowHead(tip, angle, l.major ? 8 : 6), look.ink, { op, of });
+        Object.assign(l, { d, pts, end: tip, angle, _width: look.width * heavy });
+      }
+      labelArcs(cross);
+    }
+
+    // Nest the arcs: a short one lies under a long one, and two share a level
+    // only when they do not meet.
+    function arcLevels(list) {
+      const levels = [];
+      const centre = (g) => (g ? columns[g - 1].x1 : PAGE.left) / 2 + (g < columns.length ? columns[g].x0 : PAGE.right) / 2;
+      const span = (l) => l._ends.map((e) => e.x ?? centre(e.gutter)).sort((p, q) => p - q);
+      for (const l of [...list].sort((p, q) => span(p)[1] - span(p)[0] - (span(q)[1] - span(q)[0]) || p._idx - q._idx)) {
+        const [a, b] = span(l), words = l.shortLabel || l.label || "", w = typeW(words, l.major ? MAJOR_TYPE : REST_TYPE, { italic: true }) + 30;
+        const lo = Math.min(a, (a + b - w) / 2), hi = Math.max(b, (a + b + w) / 2);
+        let k = l._raise || 0;
+        while (levels[k]?.some((o) => lo < o[1] + 6 && hi > o[0] - 6)) k++;
+        (levels[k] ||= []).push([lo, hi]);
+        for (let q = 0; q < k; q++) levels[q] ||= [];
+        l._level = k;
+      }
+      return levels.length;
+    }
+    function placeArcs(list, base) {
+      const levels = arcLevels(list) || 1, pitch = (zone.h - 14) / levels;
+      for (const l of list) {
+        const len = Math.abs(l._ends[0].x - l._ends[1].x);
+        l._arc = { y: round(base - 9 - l._level * pitch), rx: Math.min(46, len * 0.3) };
+      }
+    }
+    function labelArcs(list) {
+      const taken = [];
+      for (const l of [...list].sort((p, q) => Number(q.major || 0) - Number(p.major || 0) || p._level - q._level)) {
+        const words = l.shortLabel || l.label;
+        if (!words) continue;
+        const size = l.major ? MAJOR_TYPE : REST_TYPE, w = typeW(words, size, { italic: true });
+        const [a, b] = l._ends.map((e) => e.x).sort((p, q) => p - q), lo = a + l._arc.rx * 0.8 + w / 2, hi = b - l._arc.rx * 0.8 - w / 2;
+        const middle = (a + b) / 2, spots = [middle];
+        for (let off = 8; off < 700; off += 8) spots.push(middle - off, middle + off);
+        const at = spots.filter((x) => lo > hi ? x === middle : x >= lo && x <= hi).find((x) => {
+          const box = [x - w / 2 - 3, l._arc.y - size + 1, x + w / 2 + 3, l._arc.y - 1.6];
+          return x - w / 2 > PAGE.left && x + w / 2 < PAGE.right && !taken.some((t) => boxesMeet(box, t)) && !list.some((o) => o !== l && lineHitsBox(o.pts, box));
+        });
+        if (at === undefined) { l._unlabelled = true; continue; }
+        const box = [round(at - w / 2), round(l._arc.y - size + 1), round(at + w / 2), round(l._arc.y - 2)];
+        taken.push(box);
+        l._labelBox = box;
+        l.mid = [round(at), l._arc.y];
+        ink.text("links", words, at, l._arc.y - 3.4, size, { italic: true, ink: (LINK_LOOK[l.kind] || LINK_LOOK.causal).ink, halo: true, of: ["link", l] });
+      }
+    }
+
+    const breaks = columns.slice(0, -1).filter((c) => c.gapAfter).map((c) => ({ x: round((c.x1 + columns[c.i + 1].x0) / 2), x0: c.x1, x1: columns[c.i + 1].x0, afterId: c.id }));
+    return engravedGeom(geo, view, {
+      ink, columns, tracks: tracks.map((t) => {
+        const cells = columns.flatMap((c) => c.cells.filter((k) => k.track === t));
+        return { ...t, yTop: Math.min(...cells.map((c) => c.y0)), yBottom: Math.max(...cells.map((c) => c.y1)), xLeft: cells[0]?.col.x0, xRight: cells.at(-1)?.col.x1,
+          _cells: cells.map((c) => ({ era: c.col.i, box: [c.col.x0, c.y0, c.col.x1, c.y1] })) };
+      }).filter((t) => t._cells.length),
+      spans: spanGeoms, events, eventById, links: links.map((l) => (l.d ? l : Object.assign(l, { _hidden: true, pts: [], d: "", mid: l.toEv.at, end: l.toEv.at, angle: 0 }))),
+      clusters: clusters.map((c) => ({ n: c.n, eventIds: c.events.map((e) => e.id), at: c.at, labelBox: c.labelBox, minZoom: c.minZoom, words: foot.index.flat().filter((l) => l.n === c.n || l.entry.of[1] === c).map((l) => l.words).join(" ") })),
+      key: foot.entries.map(({ id, kinds, label, box }) => ({ id, kinds, label, box })), breaks,
+      axis: { y: head.axis, xLeft: columns[0].x0, xRight: columns.at(-1).x1, label: geo.axis?.label || "", ticks: [] }, plotTop, plotBottom,
+    });
+  }
+
+  // The fields the reader, the hit test and the review expect of any timeline.
+  function engravedGeom(geo, view, p) {
+    const adjById = new Map(p.events.map((e) => [e.id, { links: [], out: [], in: [] }]));
+    for (const l of p.links) {
+      adjById.get(l.from).links.push(l);
+      adjById.get(l.from).out.push(l);
+      if (l.to !== l.from) adjById.get(l.to).links.push(l);
+      adjById.get(l.to).in.push(l);
+    }
+    const eras = p.columns.map((c) => ({ ...c.era, _idx: c.i, xLeft: c.x0, xRight: c.x1, yTop: head0(c), yBottom: p.plotBottom, _hdr: { lines: c.head || [], fontSize: c.headSize || MAJOR_TYPE, tracking: c.headTracking || 0 } }));
+    function head0(c) { return c.headBox?.[1] ?? PAGE.rule; }
+    const scale = createScale({ unit: geo.scale?.unit, xLeft: p.columns[0].x0, xRight: p.columns.at(-1).x1, breakGap: 1,
+      segments: p.columns.map((c) => ({ id: c.id, t0: c.t0, t1: c.t1, weight: c.x1 - c.x0, mode: c.mode, logKnee: c.logKnee })) });
+    p.columns.forEach((c, i) => Object.assign(scale.segments[i], { p0: c.x0 + 8, p1: c.x1 - 8 }));
+    const trackById = new Map(p.tracks.map((t) => [t.id, t]));
+    for (const e of p.events) if (e._trackObj) e._trackObj = trackById.get(e._trackObj.id) || e._trackObj;
+    const geom = {
+      archetype: geo.archetype || "chronicle", isV2: true, railLeft: PAGE.left, railRight: PAGE.left, plotLeft: p.axis.xLeft, plotRight: p.axis.xRight,
+      cartouche: null, calendar: geo.calendar || "", axis: p.axis, secondaryAxes: [], scaleBreaks: p.breaks, eras, tracks: p.tracks, trackById,
+      spans: p.spans, events: p.events, eventById: p.eventById, links: p.links, ribbons: p.ribbons || [], sessions: p.sessions || [], synchronies: [], correspondences: [],
+      channels: null, clockMeta: null, warpMeta: null, storyCurve: [], annotations: [], diagramStops: new Set(p.events.map((e) => e.name)), adjById,
+      roadGeoms: [], laneGeoms: [], lineGeoms: [], peaks: [], trees: [],
+      clusters: p.clusters, crossings: p.crossings, key: p.key, engraving: p.ink.items, scale, trackBreaks: [],
+    };
+    return attachProjectorsAndStops(geom, geo, view?.norm || null, { scale, isDynamic: Boolean(view), dynKey: view?.dynKey || "", isRefitted: Boolean(view?.refit), actorLabels: view?.filter?.actorLabels });
+  }
+
+  // ── Convergence: many threads that meet, volume after volume ──
+  // Each era is one volume. A thread is a line that runs across the plate; at a
+  // session its members draw together into one knot, then part again round the
+  // name of what happened there. A thread that is elsewhere passes outside.
+  const KNOT_PITCH = 3.4; // clear paper between two threads tied in one knot
+  const SWING = 24; // the run in which a thread moves from one height to another
+
+  function prepareConvergence(geo, view) {
+    const ink = engraver();
+    const columns = engravedColumns(geo);
+    if (geo.spans?.length) throw Error("timeline: the braid form does not draw spans to standard 3; give each session a start and an end instead");
+    const regions = (geo.regions?.length ? geo.regions : geo.tracks || []).map((r, i) => ({ ...r, _idx: i }));
+    const regionOf = (id) => regions.find((r) => r.id === id);
+    // A plate in one ink has no colours, so there each region has its own dash.
+    const grain = (region) => [null, [11, 2.5], [4.5, 2], [1.6, 1.8], [11, 2, 2, 2], [6, 2, 2, 2]][(region?._idx ?? 0) % 6];
+    const place = (t) => {
+      const c = columns.find((k) => t <= k.t1 + 1e-9) || columns.at(-1);
+      return c.i + clamp((t - c.t0) / (c.t1 - c.t0 || 1), 0, 1);
+    };
+    const threads = (geo.ribbons || []).map((r, i) => ({
+      ...r, _idx: i, _region: regionOf(r.region), tone: r.color || regionOf(r.region)?.tint || "trim", w: round(1.9 * Math.sqrt(r.weight ?? 1)), pad: 0,
+      from: r.tStart === undefined ? -1 : place(r.tStart), to: r.tEnd === undefined ? columns.length + 1 : place(r.tEnd),
+      names: fitWords(r.label, 96, REST_TYPE + 1, { bold: true }, 2) || setLines(r.label, 110, REST_TYPE + 1, { bold: true }),
+    }));
+    const threadById = new Map(threads.map((r) => [r.id, r]));
+    const events = (geo.events || []).map((e, i) => ({ ...e, _origIdx: e._origIdx ?? i }));
+    for (const e of events) {
+      if (e.t === undefined) throw Error(`timeline: "${e.name}" (${e.id}) needs a time t to be drawn to standard 3`);
+      e._col = columnOf(columns, e);
+      e._col.items.push(e);
+    }
+    const eventById = new Map(events.map((e) => [e.id, e]));
+
+    // A session of two or more threads is a knot. Any other event is a numbered
+    // mark on its own thread, or on the ruler when it belongs to none.
+    const knots = [], notes = [], tied = new Set();
+    for (const s of geo.sessions || []) {
+      const ev = eventById.get(s.eventId), members = [...new Set(s.members)].map((id) => threadById.get(id));
+      if (members.some((m) => !m)) throw Error(`timeline: session "${s.id}" names a thread that is not in ribbons`);
+      if (members.length < 2) { if (ev && members[0]) ev._thread = members[0]; continue; }
+      const t = ev?.t ?? ((s.t0 ?? s.t1) + (s.t1 ?? s.t0)) / 2;
+      const knot = { ...s, id: s.id, name: s.name || ev?.name || s.id, t, ev, segment: ev?.segment || s.segment, members, date: ev?.date, major: !ev || ev.major !== false };
+      knot.col = columnOf(columns, knot);
+      knot.at = knot.col.i + (t - knot.col.t0) / (knot.col.t1 - knot.col.t0 || 1);
+      knot.long = clamp((Math.min(s.t1 ?? t, knot.col.t1) - Math.max(s.t0 ?? t, knot.col.t0)) / (knot.col.t1 - knot.col.t0 || 1), 0, 0.5);
+      for (const m of members) if (knot.at < m.from - knot.long - 0.002 || knot.at > m.to + knot.long + 0.002)
+        throw Error(`timeline: "${m.label}" is tied into "${knot.name}" at t=${t}, but its thread runs only from ${m.tStart ?? "the start"} to ${m.tEnd ?? "the end"}`);
+      if (ev) tied.add(ev.id);
+      knots.push(knot);
+    }
+    knots.sort((a, b) => a.at - b.at);
+    for (const e of events) {
+      if (tied.has(e.id)) continue;
+      const thread = e._thread || threadById.get((e.actors || []).find((a) => threadById.has(a))) || threadById.get(e.track);
+      const at = e._col.i + (e.t - e._col.t0) / (e._col.t1 - e._col.t0 || 1);
+      notes.push({ ev: e, thread: thread && at >= thread.from - 0.002 && at <= thread.to + 0.002 ? thread : undefined });
+    }
+
+    // ── Across: a column as wide as its knots and their words ask for ──
+    const nameW = (r) => widest(r.names, REST_TYPE + 1, { bold: true });
+    const leftNames = threads.filter((r) => r.from <= 0.001), rightNames = threads.filter((r) => r.to >= columns.length - 0.001);
+    const leftW = Math.max(0, ...leftNames.map(nameW)) + 14, rightW = Math.max(0, ...rightNames.map(nameW)) + 14;
+    const gutters = columns.map((c) => (c.gapAfter ? 16 : 0));
+    const room = PAGE.right - PAGE.left - leftW - rightW - gutters.reduce((a, b) => a + b, 0);
+    for (const k of knots) {
+      let w = widest(k.name.split(/\s+/), MAJOR_TYPE + 0.5, { bold: true }), lines;
+      while (!(lines = fitWords(k.name, w, MAJOR_TYPE + 0.5, { bold: true })) && w < 150) w += 3;
+      const dates = k.date ? fitWords(k.date, Math.max(w, 60), REST_TYPE, { italic: true }) || setLines(k.date, Math.max(w, 60), REST_TYPE, { italic: true }) : [];
+      k.lines = lines || [k.name];
+      k.dates = dates;
+      k.w = Math.max(widest(k.lines, MAJOR_TYPE + 0.5, { bold: true }), widest(dates, REST_TYPE, { italic: true }));
+      k.h = k.lines.length * 15 + dates.length * 12.5;
+    }
+    const halfOf = (k, W) => Math.max(4.5, (k.long * W) / 2);
+    const inCol = (c) => knots.filter((k) => k.col === c);
+    const leastOf = (c) => {
+      let W = 84;
+      for (let n = 0; n < 6; n++) W = Math.max(84, inCol(c).reduce((s, k) => s + halfOf(k, W) * 2 + SWING + (k.n ? 0 : k.w + SWING), 0));
+      return W;
+    };
+    let sum;
+    for (;;) {
+      columns.forEach((c) => (c.least = leastOf(c)));
+      sum = columns.reduce((s, c) => s + c.least, 0);
+      if (sum <= room) break;
+      // Too many names for the plate: a lesser knot keeps its place and gives
+      // its name to the index.
+      const lesser = knots.filter((k) => !k.n && inCol(k.col).length > 1).sort((a, b) => Number(a.major) - Number(b.major) || b.col.least - a.col.least || b.w - a.w)[0];
+      if (!lesser) throw Error(`timeline: ${knots.length} knots need ${Math.round(sum)} units across and have ${Math.round(room)}. Shorten their names, or choose fewer.`);
+      lesser.n = 1;
+    }
+    let x = PAGE.left + leftW;
+    for (const c of columns) {
+      const W = c.least + ((room - sum) * (c.least + 40)) / (sum + 40 * columns.length);
+      c.x0 = round(x);
+      c.x1 = round(x + W);
+      x += W + gutters[c.i];
+      layKnots(c);
+    }
+
+    // Choose on which side of each knot its words stand, so that every knot is
+    // as near its own date as the words allow. Words never leave their column.
+    function layKnots(c) {
+      const list = inCol(c), W = c.x1 - c.x0;
+      let best = null;
+      for (let mask = 0; mask < 2 ** Math.min(list.length, 6); mask++) {
+        const parts = list.map((k, i) => {
+          const right = k.n ? null : !(mask >> i & 1), half = halfOf(k, W), words = k.n ? 0 : k.w + SWING;
+          return { k, right, half, before: half + (right === false ? words : 0), after: half + (right ? words : 0) };
+        });
+        const need = parts.map((p, i) => (i ? parts[i - 1].after + SWING : SWING / 2) + p.before);
+        const at = parts.map((p) => columnX(c, p.k.t));
+        const lo = [], hi = [];
+        parts.forEach((p, i) => (lo[i] = (i ? lo[i - 1] : c.x0) + need[i]));
+        for (let i = parts.length - 1; i >= 0; i--) hi[i] = i === parts.length - 1 ? c.x1 - parts[i].after - SWING / 2 : hi[i + 1] - need[i + 1];
+        if (parts.some((p, i) => lo[i] > hi[i] + 1)) continue;
+        const xs = [];
+        parts.forEach((p, i) => (xs[i] = clamp(at[i], Math.max(lo[i], i ? xs[i - 1] + need[i] : lo[i]), Math.max(lo[i], hi[i]))));
+        const cost = xs.reduce((s, v, i) => s + (v - at[i]) ** 2, 0);
+        if (!best || cost < best.cost) best = { cost, parts, xs };
+      }
+      best?.parts.forEach((p, i) => {
+        p.k.x = round(best.xs[i]);
+        p.k.half = p.half;
+        p.k.right = p.right;
+        p.k.words = p.k.n ? null : p.right ? [p.k.x + p.half + SWING, p.k.x + p.half + SWING + p.k.w] : [p.k.x - p.half - SWING - p.k.w, p.k.x - p.half - SWING];
+      });
+    }
+
+    const plateX = (at) => {
+      const c = columns[clamp(Math.floor(at), 0, columns.length - 1)];
+      return at < 0 ? columns[0].x0 : at > columns.length ? columns.at(-1).x1 : columnX(c, c.t0 + (at - c.i) * (c.t1 - c.t0));
+    };
+    for (const r of threads) {
+      const mine = knots.filter((k) => k.members.includes(r));
+      r.x0 = r.from <= 0.001 ? columns[0].x0 : Math.min(plateX(r.from), ...mine.map((k) => k.x - k.half - SWING));
+      r.x1 = r.to >= columns.length - 0.001 ? columns.at(-1).x1 : Math.max(plateX(r.to), ...mine.map((k) => k.x + k.half + (r.endKind ? 5 : SWING)));
+    }
+
+    // ── The stations: places where the order and the spacing are settled ──
+    const stations = [];
+    const first = { kind: "end", x0: columns[0].x0, x1: columns[0].x0 }, last = { kind: "end", x0: columns.at(-1).x1, x1: columns.at(-1).x1 };
+    stations.push(first);
+    for (const k of knots) {
+      const knot = { kind: "knot", knot: k, x0: k.x - k.half, x1: k.x + k.half }, words = k.words && { kind: "words", knot: k, x0: k.words[0], x1: k.words[1] };
+      const parts = !words ? [knot] : k.right ? [knot, words] : [words, knot];
+      const back = stations.at(-1);
+      if (parts[0].x0 - back.x1 > SWING * 2.2) stations.push({ kind: "free", x0: round((back.x1 + parts[0].x0) / 2) - 4, x1: round((back.x1 + parts[0].x0) / 2) + 4 });
+      stations.push(...parts);
+    }
+    stations.push(last);
+    // A thread is given its place one station before it is first seen, and
+    // keeps it one station after, so that it comes and goes without a jolt.
+    stations.forEach((s, i) => {
+      const lo = stations[i + 1]?.x0 ?? s.x1, hi = stations[i - 1]?.x1 ?? s.x0;
+      s.i = i;
+      s.live = threads.filter((r) => r.x0 < lo + 0.5 && r.x1 > hi - 0.5);
+    });
+
+    // ── The order of the threads: as few crossings as can be found ──
+    const groups = stations.filter((s) => s.kind === "knot").map((s) => ({ knot: s.knot, live: threads.filter((r) => stations.some((o) => o.knot === s.knot && o.live.includes(r))) }));
+    if (!groups.length) groups.push({ knot: null, live: [...threads] });
+    const regionRank = (r) => (r._region?._idx ?? 99) * 100 + r._idx;
+    for (const g of groups) g.order = blocksOf(g, new Map(threads.map((r) => [r, regionRank(r)])));
+
+    // Threads sorted by a wished-for rank, with the knot's members kept together.
+    function blocksOf(g, rank) {
+      const inside = g.live.filter((r) => g.knot?.members.includes(r)), outside = g.live.filter((r) => !inside.includes(r));
+      const by = (a, b) => rank.get(a) - rank.get(b) || a._idx - b._idx;
+      inside.sort(by);
+      const mean = inside.reduce((s, r) => s + rank.get(r), 0) / (inside.length || 1);
+      const above = outside.filter((r) => rank.get(r) < mean).sort(by);
+      return [...above, ...inside, ...outside.filter((r) => !above.includes(r)).sort(by)];
+    }
+    const crossings = (a, b) => {
+      let n = 0;
+      const seat = [];
+      b.forEach((r, i) => (seat[r._idx] = i));
+      const both = a.map((r) => seat[r._idx]).filter((i) => i !== undefined);
+      for (let i = 0; i < both.length; i++) for (let j = i + 1; j < both.length; j++) if (both[i] > both[j]) n++;
+      return n;
+    };
+    const costAt = (i, order) => (i ? crossings(groups[i - 1].order, order) : 0) + (i < groups.length - 1 ? crossings(order, groups[i + 1].order) : 0);
+    const total = () => groups.slice(1).reduce((s, g, i) => s + crossings(groups[i].order, g.order), 0);
+    let bestOrder = groups.map((g) => g.order), bestCost = total();
+    for (let sweep = 0; sweep < 8; sweep++) {
+      const down = sweep % 2 === 0, seq = down ? groups : [...groups].reverse();
+      seq.forEach((g) => {
+        const i = groups.indexOf(g), near = [groups[i + (down ? -1 : 1)], sweep > 3 ? groups[i + (down ? 1 : -1)] : null].filter(Boolean);
+        const rank = new Map(g.live.map((r) => {
+          const seen = near.map((o) => o.order.indexOf(r) / Math.max(1, o.order.length - 1)).filter((v) => v >= 0);
+          return [r, seen.length ? seen.reduce((a, b) => a + b, 0) / seen.length : g.order.indexOf(r) / Math.max(1, g.order.length - 1)];
+        }));
+        g.order = blocksOf(g, rank);
+      });
+      polish();
+      const cost = total();
+      if (cost < bestCost) [bestCost, bestOrder] = [cost, groups.map((g) => g.order)];
+    }
+    groups.forEach((g, i) => (g.order = bestOrder[i]));
+
+    // Try each neighbouring exchange, and each move of a passing thread to the
+    // other side of the knot; keep whatever crosses less.
+    function polish() {
+      for (let again = true, n = 0; again && n < 30; n++) {
+        again = false;
+        groups.forEach((g, i) => {
+          const tied = (r) => g.knot?.members.includes(r);
+          for (let k = 0; k < g.order.length; k++) {
+            const tries = [];
+            if (k + 1 < g.order.length && tied(g.order[k]) === tied(g.order[k + 1])) tries.push([k, k + 1]);
+            if (!tied(g.order[k])) for (let to = 0; to < g.order.length; to++) tries.push([k, to]);
+            for (const [a, b] of tries) {
+              const next = [...g.order];
+              next.splice(b, 0, ...next.splice(a, 1));
+              const seats = next.map((r, q) => (tied(r) ? q : -1)).filter((q) => q >= 0);
+              if (seats.length && seats.at(-1) - seats[0] !== seats.length - 1) continue;
+              if (costAt(i, next) < costAt(i, g.order)) { g.order = next; again = true; break; }
+            }
+          }
+        });
+      }
+    }
+    stations.forEach((s, i) => {
+      const near = s.knot || stations.slice(i).find((o) => o.knot)?.knot || stations.slice(0, i).reverse().find((o) => o.knot)?.knot;
+      const g = groups.find((o) => o.knot === near) || groups[0];
+      s.order = g.order.filter((r) => s.live.includes(r));
+      // A thread alive here and gone by the next knot takes its last known place.
+      for (const r of s.live) if (!s.order.includes(r)) {
+        const other = [...groups].reverse().find((o) => o.order.includes(r)) || g, before = other.order.slice(0, other.order.indexOf(r));
+        s.order.splice(Math.max(0, ...s.order.map((o, q) => (before.includes(o) ? q + 1 : 0))), 0, r);
+      }
+      s.members = s.knot ? s.order.filter((r) => s.knot.members.includes(r)) : [];
+      s.split = s.kind === "words" ? s.order.indexOf(s.members[Math.floor(s.members.length / 2)]) : -1;
+    });
+
+    // ── The foot and the head, which settle the height of the plot ──
+    for (const c of columns) c.numeral = c.era.shortLabel && c.era.shortLabel.length <= 5 ? c.era.shortLabel : "";
+    const head = { top: PAGE.rule + 8, h: setEraNames(columns, -6) };
+    head.axis = head.top + head.h + 9;
+    const numbered = [...notes.map((n) => ({ note: n, at: n.ev._col.i + (n.ev.t - n.ev._col.t0) / (n.ev._col.t1 - n.ev._col.t0 || 1) })), ...knots.filter((k) => k.n).map((k) => ({ knot: k, at: k.at }))].sort((a, b) => a.at - b.at);
+    numbered.forEach((it, i) => ((it.note || it.knot).n = i + 1));
+    const index = numbered.length ? layIndex(numbered.map(({ note, knot }) => (note ? { n: note.n, events: [note.ev], of: ["event", note.ev] } : { n: knot.n, events: [{ name: knot.name, date: knot.date }], of: ["session", knot] }))) : [];
+    const foot = footOf(keyOf(), index);
+    const top = head.axis + 16, bottom = PAGE.foot - foot.h - 14;
+
+    function keyOf() {
+      const names = geo.keyLabels || {}, out = [];
+      const stroke = (tone, w, inkDash) => (x, y) => [{ d: `M${round(x)} ${y}H${round(x + 26)}`, stroke: tone, width: w, inkDash }];
+      for (const r of regions) if (threads.some((t) => t._region === r)) out.push({ id: "region:" + r.id, kinds: ["region:" + r.id], label: r.label, wide: 26, draw: stroke(r.tint || "trim", 2.4, grain(r)) });
+      if (threads.some((r) => (r.weight ?? 1) > 2)) out.push({ id: "weight", kinds: ["weight"], label: names.weight || "An army or a people", wide: 26, draw: stroke("trim", 4.6) });
+      const dots = (x, y) => [-4, 0, 4].map((d) => ({ d: discPath(x, y + d, 1.5), fill: "pen" }));
+      if (knots.length) out.push({ id: "knot", kinds: ["knot"], label: names.knot || "Threads meet", wide: 10, draw: (x, y) => [{ d: capsule(x + 5, y, 4.5, 8), fill: "paper", stroke: "pen", width: 1.1 }, ...dots(x + 5, y)] });
+      if (knots.some((k) => k.half > 6)) out.push({ id: "duration", kinds: ["duration"], label: names.span || "As long as it lasts", wide: 26, draw: (x, y) => [{ d: capsule(x + 13, y, 13, 6), fill: "paper", stroke: "pen", width: 1.1 }] });
+      if (numbered.length) out.push({ id: "cluster", kinds: ["cluster"], label: "Named above", wide: 14, draw: (x, y) => [{ d: discPath(x + 7, y, 7), fill: "paper", stroke: "pen", width: 0.9 }, { text: "1", x: round(x + 7), y: y + 3.7, size: REST_TYPE, ink: "accent" }] });
+      if (notes.some((n) => n.ev.tAlt !== undefined)) out.push({ id: "event:contested", kinds: ["event:contested"], label: "Another date given", wide: 14, draw: (x, y) => [{ d: discPath(x + 7, y, 7), fill: "paper", stroke: "pen", width: 0.9, dash: [2, 1.6] }, { text: "1", x: round(x + 7), y: y + 3.7, size: REST_TYPE, ink: "accent" }] });
+      if (threads.some((r) => r.to < columns.length - 0.001 && r.endKind)) out.push({ id: "end", kinds: ["end"], label: names.end || "A thread is cut", wide: 24, draw: (x, y) => [{ d: `M${round(x)} ${y}H${round(x + 20)}`, stroke: "trim", width: 2 }, { d: endBar(x + 20, y), stroke: "pen", width: 1.6 }] });
+      if (columns.some((c) => c.era.shortLabel && c.era.shortLabel.length <= 5)) out.push({ id: "order", kinds: ["order"], label: names.order || "Order of reading", wide: 16, draw: (x, y) => [{ text: columns.find((c) => c.era.shortLabel).era.shortLabel.slice(0, 2), x: round(x + 8), y: y + 5, size: 14, ink: "accent" }] });
+      return out;
+    }
+
+    // ── Down: spaces that are at least enough, and lines as level as can be ──
+    let curves, inline;
+    for (let turn = 0; ; turn++) {
+      settle();
+      placeWords();
+      curves = new Map(threads.map((r) => [r, traceThread(r)]));
+      steady();
+      const unnamed = placeNames();
+      if (!unnamed.length) break;
+      if (turn > 9) throw Error(`timeline: there is no clear place for the name "${unnamed[0].label}". Give its thread a shorter name, or draw fewer threads.`);
+      unnamed.forEach((r) => (r.pad += 9));
+    }
+
+    function gapAt(s, k) {
+      const a = s.order[k - 1], b = s.order[k], widths = (a.w + b.w) / 2, both = s.members.includes(a) && s.members.includes(b);
+      if (s.kind === "end") return Math.max(widths + 9, ((a.names.length + b.names.length) / 2) * 12.5 + 3);
+      if (s.kind === "knot" && both) return widths + KNOT_PITCH;
+      if (k === s.split) return s.knot.h + 13 + widths;
+      return (both ? 8 : s.members.includes(a) || s.members.includes(b) ? 19 : 11) + widths + (a.pad + b.pad) / 2;
+    }
+    function settle() {
+      const H = bottom - top;
+      for (const s of stations) {
+        s.gaps = s.order.map((r, k) => (k ? gapAt(s, k) : 0));
+        s.cum = [];
+        s.gaps.reduce((c, g, k) => (s.cum[k] = c + g), 0);
+        s.full = s.cum.at(-1) || 0;
+        if (s.full > H) throw Error(`timeline: ${s.order.length} threads need ${Math.round(s.full)} units of height near "${s.knot?.name || "the edge"}" and have ${Math.round(H)}. Draw fewer threads.`);
+        s.home = s.order.map((r, k) => top + s.cum[k] + ((H - s.full) * (k + 0.5)) / s.order.length);
+        s.y = [];
+        s.order.forEach((r, k) => (s.y[r._idx] = s.home[k]));
+      }
+      for (let n = 0; n < 160; n++) {
+        for (const s of n % 2 ? [...stations].reverse() : stations) {
+          const wish = s.order.map((r, k) => {
+            let sum = 0, w = 0;
+            for (const o of [stations[s.i - 1], stations[s.i + 1]]) {
+              if (o?.y[r._idx] === undefined) continue;
+              const pull = 1 / Math.max(12, o.i < s.i ? s.x0 - o.x1 : o.x0 - s.x1);
+              sum += o.y[r._idx] * pull;
+              w += pull;
+            }
+            const homely = s.kind === "end" ? 0.03 : s.members.includes(r) ? 0.001 : 0.007;
+            return (sum + s.home[k] * homely) / (w + homely);
+          });
+          const ys = spaced(wish, s.cum, top, bottom, (k) => k > 0 && s.members.includes(s.order[k]) && s.members.includes(s.order[k - 1]));
+          s.order.forEach((r, k) => (s.y[r._idx] = ys[k]));
+        }
+      }
+    }
+    // The nearest heights to those wished for that keep every space (pooled
+    // means: neighbours that would be too close move as one). Threads that are
+    // tied together always move as one, and that is what draws a knot tight.
+    function spaced(wish, cum, lo, hi, tied) {
+      const pools = [];
+      wish.forEach((v, k) => {
+        if (tied(k)) {
+          pools.at(-1).sum += v - cum[k];
+          pools.at(-1).n++;
+        } else pools.push({ sum: v - cum[k], n: 1 });
+        while (pools.length > 1 && pools.at(-2).sum / pools.at(-2).n > pools.at(-1).sum / pools.at(-1).n) {
+          const b = pools.pop();
+          pools.at(-1).sum += b.sum;
+          pools.at(-1).n += b.n;
+        }
+      });
+      const flat = pools.flatMap((p) => Array(p.n).fill(p.sum / p.n)), most = hi - (cum.at(-1) || 0);
+      return flat.map((v, k) => clamp(v, lo, most) + cum[k]);
+    }
+
+    // One thread as a smooth line, cut to its own life. It runs level where it
+    // is tied or where it must, and flows through its other stations.
+    function traceThread(r) {
+      const posts = [];
+      for (const s of stations) {
+        if (s.y[r._idx] === undefined) continue;
+        const y = round(s.y[r._idx]);
+        if ((s.kind === "knot" && s.members.includes(r)) || s.level?.has(r) || s.kind === "end") posts.push([s.x0, y, 0], ...(s.x1 > s.x0 ? [[s.x1, y, 0]] : []));
+        else posts.push([round((s.x0 + s.x1) / 2), y]);
+      }
+      const rise = posts.slice(1).map((p, i) => (p[1] - posts[i][1]) / (p[0] - posts[i][0] || 1));
+      const steps = posts.slice(1).map((p, i) => {
+        const q = posts[i], third = (p[0] - q[0]) * (q[2] === 0 && p[2] === 0 ? 0.5 : 0.4);
+        const lean = (k) => posts[k][2] ?? (k && k < rise.length && rise[k - 1] * rise[k] > 0 ? (2 * rise[k - 1] * rise[k]) / (rise[k - 1] + rise[k]) : 0);
+        return [[q[0], q[1]], [q[0] + third, q[1] + lean(i) * third], [p[0] - third, p[1] - lean(i + 1) * third], [p[0], p[1]]];
+      });
+      let pen = null;
+      const lerp = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+      const halves = (p, u) => {
+        const a = lerp(p[0], p[1], u), b = lerp(p[1], p[2], u), c = lerp(p[2], p[3], u), ab = lerp(a, b, u), bc = lerp(b, c, u), m = lerp(ab, bc, u);
+        return [[p[0], a, ab, m], [m, bc, c, p[3]]];
+      };
+      const cutAt = (p, x) => {
+        let lo = 0, hi = 1;
+        for (let k = 0; k < 24; k++) { const u = (lo + hi) / 2; if (halves(p, u)[0][3][0] < x) lo = u; else hi = u; }
+        return halves(p, (lo + hi) / 2);
+      };
+      for (let p of steps) {
+        const end = p.at(-1)[0];
+        if (end <= r.x0 || p[0][0] >= r.x1) continue;
+        if (p[0][1] === p[3][1] && p[1][1] === p[0][1] && p[2][1] === p[0][1]) {
+          const a = Math.max(p[0][0], r.x0), b = Math.min(end, r.x1);
+          pen = (pen || penFrom(a, p[0][1])).to(b, p[3][1]);
+        } else {
+          if (p[0][0] < r.x0) p = cutAt(p, r.x0)[1];
+          if (p[3][0] > r.x1) p = cutAt(p, r.x1)[0];
+          pen = (pen || penFrom(...p[0])).curve(p[1], p[2], p[3]);
+        }
+      }
+      return pen ? pen.done() : { d: "", pts: [] };
+    }
+
+    // Where a flowing line would touch words, a knot or a neighbour it should
+    // only pass, it is made to run level through that station.
+    function steady() {
+      const loose = (s, r) => !s.level?.has(r) && !(s.kind === "knot" && s.members.includes(r));
+      for (let n = 0; n < 6; n++) {
+        const moved = new Set();
+        for (const s of stations) {
+          if (!s.knot) continue;
+          const box = s.kind === "knot" ? s.knot.box : s.knot.labelBox;
+          for (const r of s.order) if (loose(s, r) && lineHitsBox(curves.get(r).pts, [box[0] - 3, box[1] - r.w / 2 - 3, box[2] + 3, box[3] + r.w / 2 + 3])) {
+            (s.level ||= new Set()).add(r);
+            moved.add(r);
+          }
+        }
+        for (const s of stations) for (let k = 1; k < s.order.length; k++) {
+          const [a, b] = [s.order[k - 1], s.order[k]], [pa, pb] = [curves.get(a).pts, curves.get(b).pts];
+          if (!pa.length || !pb.length) continue;
+          for (let x = Math.max(s.x0, pa[0][0], pb[0][0]); x <= Math.min(s.x1, pa.at(-1)[0], pb.at(-1)[0]); x += 6) {
+            if (yAt(pb, x) - yAt(pa, x) > (a.w + b.w) / 2 + 2.5) continue;
+            for (const r of [a, b]) if (loose(s, r)) { (s.level ||= new Set()).add(r); moved.add(r); }
+          }
+        }
+        if (!moved.size) return;
+        for (const r of moved) curves.set(r, traceThread(r));
+      }
+    }
+
+    function placeWords() {
+      for (const k of knots) {
+        const s = stations.find((o) => o.kind === "knot" && o.knot === k), ys = s.members.map((r) => s.y[r._idx]);
+        const ws = s.members.map((r) => r.w / 2);
+        k.y0 = Math.min(...ys.map((y, i) => y - ws[i]));
+        k.y1 = Math.max(...ys.map((y, i) => y + ws[i]));
+        k.y = round((k.y0 + k.y1) / 2);
+        k.beads = s.members.map((r) => [k.x, round(s.y[r._idx])]);
+        k.box = [round(k.x - k.half - 1), round(k.y0 - 5), round(k.x + k.half + 1), round(k.y1 + 5)];
+        const words = stations.find((o) => o.kind === "words" && o.knot === k);
+        k.labelBox = null;
+        if (!words) continue;
+        const above = words.y[words.order[words.split - 1]._idx], under = words.y[words.order[words.split]._idx];
+        const cy = (above + under) / 2, cut = s.order.indexOf(words.order[words.split]);
+        k.labelY = cy;
+        k.labelBox = wordsBox(words.x0, cy - k.h / 2, k.w, k.h);
+        // The leader runs between the same two threads that open round the words.
+        const ky = (s.y[s.order[cut - 1]._idx] + s.y[s.order[cut]._idx]) / 2;
+        const [a, b] = k.right ? [k.x + k.half, words.x0 - 3] : [k.x - k.half, words.x1 + 3], far = k.right ? words.x0 : words.x1, mid = (a + far) / 2;
+        const u = (b - a) / (far - a);
+        k.leader = { from: [a, ky], to: [b, ky + (cy - ky) * (3 * u * u - 2 * u ** 3)], mid };
+      }
+    }
+
+    // Names stand at both edges. A thread that comes late or ends early is
+    // named beside its first or its last point, or along the line itself.
+    function placeNames() {
+      inline = [];
+      const missing = [], taken = [...knots.flatMap((k) => [k.box, k.labelBox]).filter(Boolean)];
+      const size = REST_TYPE + 1;
+      for (const r of threads) {
+        const pts = curves.get(r).pts, w = nameW(r), h = r.names.length * 12.5;
+        if (!pts.length) { missing.push(r); continue; }
+        if (leftNames.includes(r)) inline.push({ r, x: pts[0][0] - 7, y: pts[0][1], anchor: "end", box: wordsBox(pts[0][0] - 7 - w, pts[0][1] - h / 2, w, h) });
+        if (rightNames.includes(r)) inline.push({ r, x: pts.at(-1)[0] + 7, y: pts.at(-1)[1], anchor: "start", box: wordsBox(pts.at(-1)[0] + 7, pts.at(-1)[1] - h / 2, w, h) });
+        if (leftNames.includes(r)) continue;
+        const tries = [];
+        const [a, b] = [pts[0], pts.at(-1)];
+        tries.push({ x: a[0] - 6, y: a[1], anchor: "end", box: [a[0] - 6 - w, a[1] - h / 2, a[0] - 6, a[1] + h / 2] });
+        if (!rightNames.includes(r)) tries.push({ x: b[0] + 8, y: b[1], anchor: "start", box: [b[0] + 8, b[1] - h / 2, b[0] + 8 + w, b[1] + h / 2] });
+        for (let x = a[0] + 2; x + w < b[0]; x += 6) {
+          const own = pts.filter((p) => p[0] >= x - 4 && p[0] <= x + w + 4).map((p) => p[1]);
+          const near = [yAt(pts, x), yAt(pts, x + w), ...own];
+          if (Math.max(...near) - Math.min(...near) > 24) continue; // Too steep: the name would hang far from its line.
+          const hi = Math.min(...near) - r.w / 2 - 3, lo = Math.max(...near) + r.w / 2 + 3;
+          tries.push({ x, y: hi - h / 2, anchor: "start", box: [x, hi - h, x + w, hi], far: x - a[0] });
+          tries.push({ x, y: lo + h / 2, anchor: "start", box: [x, lo, x + w, lo + h], far: x - a[0] });
+        }
+        const ok = tries.find((t) => t.box[0] > PAGE.left && t.box[2] < PAGE.right && t.box[1] > top - 8 && t.box[3] < bottom + 8 && !taken.some((o) => boxesMeet(t.box, o, 3))
+          && threads.every((o) => !lineHitsBox(curves.get(o).pts, [t.box[0] - 2, t.box[1] - o.w / 2 + 1, t.box[2] + 2, t.box[3] + o.w / 2 - 1])));
+        if (ok) {
+          ok.box = ok.box.map(round);
+          taken.push(ok.box);
+          inline.push({ r, ...ok });
+        } else if (!rightNames.includes(r)) missing.push(r);
+      }
+      return missing;
+    }
+    function yAt(pts, x) {
+      for (let i = 1; i < pts.length; i++) if (pts[i][0] >= x) {
+        const [a, b] = [pts[i - 1], pts[i]];
+        return b[0] === a[0] ? b[1] : a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]);
+      }
+      return pts.at(-1)[1];
+    }
+
+    // Numbered marks sit on their own thread, as near their date as is clear.
+    const marks = [];
+    function clearSpot(c, t, thread) {
+      const want = columnX(c, t), R = 7.4;
+      let best = null;
+      for (let off = 0; off < c.x1 - c.x0; off += 2) for (const x of off ? [want - off, want + off] : [want]) {
+        if (x < c.x0 + R || x > c.x1 - R || (thread && (x < thread.x0 || x > thread.x1))) continue;
+        const y = thread ? yAt(curves.get(thread).pts, x) : head.axis + 1, box = [x - R, y - R, x + R, y + R];
+        if (thread && knots.some((k) => boxesMeet(box, k.box, 1) || (k.labelBox && boxesMeet(box, k.labelBox, 1)))) continue;
+        if (marks.some((m) => boxesMeet(box, m, 1)) || (thread && inline.some((n) => boxesMeet(box, n.box, 1)))) continue;
+        const struck = thread ? threads.filter((o) => o !== thread && lineHitsBox(curves.get(o).pts, [box[0] - 0.5, box[1] - 0.5, box[2] + 0.5, box[3] + 0.5])).length : 0;
+        const cost = off + struck * 60;
+        if (!best || cost < best.cost) best = { cost, x: round(x), y: round(y), box, struck };
+      }
+      return best;
+    }
+    for (const n of notes) {
+      n.spot = clearSpot(n.ev._col, n.ev.t, n.thread);
+      if (!n.spot) throw Error(`timeline: there is no clear place on "${n.thread?.label || "the ruler"}" for "${n.ev.name}". Choose fewer events in "${n.ev._col.era.label}".`);
+      marks.push(n.spot.box);
+      const { tAlt } = n.ev, other = tAlt === undefined ? null : columns.find((c) => tAlt >= c.t0 && tAlt <= c.t1);
+      n.twin = other ? clearSpot(other, tAlt, n.thread) : null;
+      if (n.twin) marks.push(n.twin.box);
+    }
+
+    // ── Drawing ──
+    drawEras(ink, columns, head, null);
+    columns.slice(1).forEach((c, i) => ink.line("grid", `M${round((columns[i].x1 + c.x0) / 2)} ${round(head.axis + 8)}V${round(bottom + 8)}`, "grid", 0.6, { op: 0.45, dash: [1, 3] }));
+    for (const r of threads) {
+      const { d, pts } = curves.get(r), of = ["ribbon", r];
+      Object.assign(r, { d, pts, _width: r.w });
+      if (!d) continue;
+      // Paper beside each line lets the eye follow it through a crossing.
+      ink.line("spans", d, "paper", r.w + 2.6, { of });
+      ink.line("spans", d, r.tone, r.w, { op: 0.86, of, inkDash: grain(r._region) });
+      if (r.to < columns.length - 0.001) {
+        const [x, y] = pts.at(-1);
+        if (r.endKind) ink.line("spans", endBar(x, y), "pen", 1.6, { of });
+      }
+    }
+    for (const n of inline) n.r.names.forEach((ln, i) => ink.text("spans", ln, n.x, n.y + 4 + (i - (n.r.names.length - 1) / 2) * 12.5, REST_TYPE + 1, { anchor: n.anchor, ink: n.r.tone, of: ["ribbon", n.r] }));
+    for (const k of knots) {
+      const of = ["session", k];
+      ink.items.push({ layer: "events", d: capsule(k.x, (k.box[1] + k.box[3]) / 2, k.half, (k.box[3] - k.box[1]) / 2), fill: "paper", op: 0.42, of });
+      ink.items.push({ layer: "events", d: capsule(k.x, (k.box[1] + k.box[3]) / 2, k.half, (k.box[3] - k.box[1]) / 2), stroke: "pen", width: 1.2, of });
+      ink.fill("events", k.beads.map(([x, y]) => discPath(x, y, 1.6)).join(""), "pen", { of });
+      if (k.n) {
+        const y = k.box[1] - 9;
+        ink.items.push({ layer: "events", d: discPath(k.x, y, 7), fill: "paper", stroke: "pen", width: 0.9, of });
+        ink.text("events", String(k.n), k.x, y + 3.8, REST_TYPE, { ink: "accent", of });
+        continue;
+      }
+      const { from, to, mid } = k.leader;
+      ink.line("events", `M${round(from[0])} ${round(from[1])}Q${round(mid)} ${round(from[1])} ${round(to[0])} ${round(to[1])}`, "pen", 0.7, { of });
+      const anchor = k.right ? "start" : "end", lx = k.right ? k.labelBox[0] : k.labelBox[2];
+      k.lines.forEach((ln, i) => ink.text("events", ln, lx, k.labelBox[1] + 11.5 + i * 15, MAJOR_TYPE + 0.5, { anchor, ink: "pen", of }));
+      k.dates.forEach((ln, i) => ink.text("events", ln, lx, k.labelBox[1] + k.lines.length * 15 + 9.5 + i * 12.5, REST_TYPE, { anchor, italic: true, ink: "date", of }));
+    }
+    for (const n of notes) {
+      const of = ["event", n.ev];
+      for (const [spot, dash] of [[n.twin, [2, 1.6]], [n.spot, null]]) {
+        if (!spot) continue;
+        ink.items.push({ layer: "events", d: discPath(spot.x, spot.y, 7), fill: "paper", stroke: n.thread?.tone || "pen", width: 1.1, dash, of });
+        ink.text("events", String(n.n), spot.x, spot.y + 3.8, REST_TYPE, { ink: "accent", of });
+      }
+      Object.assign(n.ev, { at: [n.spot.x, n.spot.y], _labelBox: n.spot.box.map(round), _lines: [String(n.n)], _lx: n.spot.x, _ly: n.spot.y + 3.8, _align: "center", _clusterNo: n.n, _ribbon: n.thread?.id, ...(n.twin ? { _ghostX: n.twin.x, _ghostAt: [n.twin.x, n.twin.y] } : {}) });
+    }
+    for (const k of knots) if (k.ev) Object.assign(k.ev, { at: [k.x, k.y], _labelBox: k.labelBox, _lines: k.lines, _lx: k.right ? k.labelBox?.[0] : k.labelBox?.[2], _ly: (k.labelBox?.[1] ?? 0) + 11.5, _align: k.right ? "start" : "end", ...(k.n ? { _clusterNo: k.n } : {}) });
+    for (const e of events) Object.assign(e, { _stem: null, _effMinZoom: 1, _fontSize: MAJOR_TYPE + 0.5, _lineH: 15, _dateSize: REST_TYPE, _r: 7 });
+    drawFoot(ink, foot);
+
+    const links = (geo.links || []).map((l, i) => ({ ...l, _idx: l._idx ?? i, fromEv: eventById.get(l.from), toEv: eventById.get(l.to) })).filter((l) => l.fromEv && l.toEv)
+      .map((l) => Object.assign(l, { _hidden: true, pts: [], d: "", mid: l.toEv.at, end: l.toEv.at, angle: 0 }));
+    const sessions = (geo.sessions || []).map((s) => {
+      const k = knots.find((o) => o.id === s.id);
+      return { ...s, ...(k ? { x0: k.x - k.half, x1: k.x + k.half, at: [k.x, k.y], n: k.n, _box: k.box, _labelBox: k.labelBox, _beads: k.beads } : {}) };
+    });
+    return engravedGeom(geo, view, {
+      ink, columns, tracks: regions.map((r) => ({ ...r, yTop: top, yBottom: bottom, xLeft: columns[0].x0, xRight: columns.at(-1).x1, _cells: [] })),
+      spans: [], events, eventById, links, sessions, ribbons: threads.map(({ from, to, tone, pad, ...r }) => ({ ...r, names: inline.filter((n) => n.r._idx === r._idx).map((n) => n.box) })),
+      clusters: numbered.map(({ note, knot }) => ({ n: (note || knot).n, eventIds: note ? [note.ev.id] : knot.ev ? [knot.ev.id] : [], at: note ? note.ev.at : [knot.x, knot.y], words: note ? note.ev.name : knot.name })),
+      key: foot.entries.map(({ id, kinds, label, box }) => ({ id, kinds, label, box })), breaks: [], crossings: bestCost,
+      axis: { y: head.axis, xLeft: columns[0].x0, xRight: columns.at(-1).x1, label: geo.axis?.label || "", ticks: [] }, plotTop: top, plotBottom: bottom,
+    });
+  }
+  const capsule = (x, y, rx, ry) => {
+    const r = Math.min(rx, ry, 9);
+    return `M${round(x - rx)} ${round(y - ry + r)}a${r} ${r} 0 0 1 ${r} ${-r}H${round(x + rx - r)}a${r} ${r} 0 0 1 ${r} ${r}V${round(y + ry - r)}a${r} ${r} 0 0 1 ${-r} ${r}H${round(x - rx + r)}a${r} ${r} 0 0 1 ${-r} ${-r}Z`;
+  };
+  const endBar = (x, y) => `M${round(x)} ${round(y - 5.5)}V${round(y + 5.5)}M${round(x + 3.2)} ${round(y - 3.5)}V${round(y + 3.5)}`;
+
+  // Dynamic views keep the engraved form while they keep its order of time.
+  // A view that lays the plate out by reading order uses the older layouts.
+  function prepareEngraved(geo, dynamicView, context) {
+    const form = geo.archetype || "chronicle";
+    const lay = form === "braid" ? prepareConvergence : form === "chronicle" || form === "cycle" ? prepareEngravedBands : null;
+    const dynKey = dynamicView ? dynamicViewKey(geo, dynamicView) : "";
+    if (dynKey === "") {
+      if (!lay) throw Error(`timeline: the ${form} form is not drawn to standard 3; use chronicle, cycle or braid`);
+      return lay(geo, null);
+    }
+    const norm = normalizeDynamicView(geo, dynamicView, context);
+    if (!lay || norm.projection !== norm.defaultProjection) return null;
+    const raw = (geo.events || []).map((ev, i) => (norm.variantDate && ev.tAlt !== undefined ? { ...ev, _origIdx: i, t: ev.tAlt, tAlt: ev.t, segment: undefined, era: undefined, _variantActive: true } : { ...ev, _origIdx: i }));
+    const filter = computeMatchedEvents(geo, raw, norm, context);
+    if (!filter.matched.length) return null;
+    const keep = norm.fitAxes && form !== "braid" ? filter.matchedIds : null;
+    const books = norm.activeBooks.length ? new Set(norm.activeBooks) : null;
+    const kept = {
+      ...geo,
+      events: keep ? raw.filter((e) => keep.has(e.id)) : raw,
+      links: (geo.links || []).map((l, i) => ({ ...l, _idx: i })).filter((l) => linkPassesFilter(l, norm.linkFilter) && (!keep || (keep.has(l.from) && keep.has(l.to)))),
+      spans: (geo.spans || []).map((s, i) => ({ ...s, _idx: i })).filter((s) => !keep || ((!books || !s.books?.length || s.books.some((b) => books.has(b))) && (!norm.trackIds || norm.trackIds.includes(s.track)))),
+    };
+    if (keep && geo.eras?.length) kept.eras = geo.eras.filter((era) => kept.events.some((e) => (e.segment ? e.segment === (era.segment || era.id) || e.segment === era.id : e.era === era.id || (e.t >= era.t0 && e.t <= era.t1))));
+    let geom;
+    try {
+      geom = lay(kept, { norm, dynKey, refit: Boolean(keep), filter });
+    } catch {
+      return null; // A close selection that does not fit still has the older layout.
+    }
+    applySpotlightFlags(geom, geo, norm, filter);
+    return geom;
+  }
+
   // ── Master `prepare(geo, dynamicView, context)` Entry Point (All 5 Archetypes + 100% Default Parity) ──
   function prepare(geo, dynamicView = null, context = null) {
+    const engraved = geo.standard === 3 ? prepareEngraved(geo, dynamicView, context) : null;
+    if (engraved) return engraved;
     const archetype = geo.archetype || "chronicle";
     const isV2 = Boolean(geo.scale || geo.clock || geo.warp || geo.archetype);
     const RAIL_LEFT = 24;
@@ -8032,6 +9559,9 @@ const AtlasTimelineLayout = ((base) => {
 
   return {
     prepare,
+    markSign,
+    REST_TYPE,
+    MAJOR_TYPE,
     normalizeDynamicView,
     dynamicViewKey,
     describeControls,

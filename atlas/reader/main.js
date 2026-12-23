@@ -111,6 +111,7 @@
           return $("playBtn").click();
         }
       }
+      if (e.key === "Enter" && MR.openCurrentStop?.()) return e.preventDefault();
       if (e.key === "[") {
         if (MR.isDynamicChart?.()) {
           if (MR.hasDynamicScrubber?.()) {
@@ -165,6 +166,7 @@
       if (!MR.dom.main.hidden) {
         // First observation after a search can arrive after the card has opened.
         const card = !$("callout").hidden && MR.selectedDiagHit;
+        const place = !$("callout").hidden && MR.activePlace;
         const top = $("visits").scrollTop;
         MR.updateViewMetrics();
         if (MR._initialCam) {
@@ -176,6 +178,9 @@
         }
         if (card) {
           MR.openDiagramCallout(card, { announce: false });
+          $("visits").scrollTop = top;
+        } else if (place) {
+          MR.openPlace(place, { move: false });
           $("visits").scrollTop = top;
         }
       }
@@ -204,14 +209,23 @@
       if (!document.hidden && Math.abs((window.devicePixelRatio || 1) - MR.lastSeenDpr) > 1e-3) MR.onDprChange();
     });
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        if (!MR.dom.main.hidden && MR.data) {
-          MR.clearPlateCache();
-          MR.rendered.valid = false;
-          MR.schedule(true);
-        }
-      });
+    // A canvas does not ask for the faces it draws with, so ready can settle
+    // before the italic is even requested. Ask for both. The first paint never
+    // waits. A text width measured with a stand-in face is measured again.
+    const fonts = document.fonts;
+    if (fonts?.load) {
+      const repaint = () => {
+        AtlasCanvas.clearCaches?.();
+        Cartography.clearGeomCache?.();
+        MR.clearPlateCache();
+        MR.lastGeom = null;
+        MR.lastGeomKey = MR.lastLabelKey = MR.lastJourneyKey = "";
+        MR.lastLabelLayout = null;
+        MR.rendered.valid = false;
+        if (!MR.dom.main.hidden && MR.data) MR.schedule(true);
+      };
+      Promise.all(['italic 600 12px Cartographer', '700 12px Cartographer'].map(face => fonts.load(face))).then(repaint, () => {});
+      fonts.addEventListener?.("loadingdone", repaint);
     }
   }
 
@@ -398,6 +412,15 @@
       return current() && unavailable("Could not load " + target.name + ". Check your connection and retry.");
     }
     if (!current()) return false;
+    const full = target;
+    target = MR.shown(full);
+    // Say why a saved link opens nothing. Do not say what it would show.
+    const ahead = () => {
+      const all = full.geography;
+      return target !== full && Boolean((params.visit && MR.findVisit(full, params.visit)) ||
+        all.events?.some(e => e.id === params.event) || all.nodes?.some(n => n.id === params.node) || params.item || params.place);
+    };
+    const refuse = () => unavailable(ahead() ? "That belongs to a later volume than you have read." : undefined);
     const g = target.geography;
     const visit = params.visit && MR.findVisit(target, params.visit);
     const selectors = ["event", "node", "item", "visit"].filter(key => params[key]);
@@ -405,7 +428,9 @@
         (params.preset && !MR.resolvePreset(MR.describeDynamicControls(target), params.preset)) ||
         (params.event && !g.events?.some(e => e.id === params.event)) ||
         (params.node && !g.nodes?.some(n => n.id === params.node)) ||
-        (params.item && g.chart !== "diagram")) return unavailable();
+        (params.item && g.chart !== "diagram")) return refuse();
+    const place = params.place && MR.placeNamed?.(target, params.place);
+    if (params.place && !place) return refuse();
 
     const aliases = g.spec?.bookmarkAliases;
     if (aliases) {
@@ -422,7 +447,7 @@
           "cell:" + c.motifId + ":" + c.unitId === params.item && c.unavailable);
         const excerpt = g.archetype === "concordance" && g.spec.excerpts?.find(c => c.id === params.item);
         const alias = old || excerpt;
-        if (!alias || !hits.has(alias.unitId)) return unavailable();
+        if (!alias || !hits.has(alias.unitId)) return refuse();
         params.item = alias.unitId;
         params.lens = alias.motifId;
       }
@@ -432,7 +457,7 @@
     const restore = (replace || fromHash) && top?.hash === hash ? top : null;
     const opened = MR.commitReading(() => {
       const same = !MR.dom.main.hidden && MR.data?.id === worldId;
-      if (!same && !MR.dom.main.hidden && MR.shelfItems.includes(target)) {
+      if (!same && !MR.dom.main.hidden && MR.shelfItems.some(w => w.id === worldId)) {
         MR.selectCompanion(target);
       } else if (!same) {
         MR.displayShelf(target, null, { preserveReturnStack });
@@ -448,17 +473,8 @@
       else if (MR.isDynamicChart()) {
         if (hasParams) MR.applyDynamicParams(params, { fromHash: true, refit: !cam });
         else MR.resetDynamicView({ refit: !cam, fromHash: true });
-      } else if (params.booksIdx && target.books?.length) {
-        const idxs = String(params.booksIdx)
-          .split(",")
-          .map(Number)
-          .filter((i) => Number.isInteger(i) && i >= 0 && i < target.books.length);
-        if (idxs.length) {
-          const firstBook = target.books[idxs[0]];
-          if (firstBook.series && firstBook.series !== MR.activeSeries) MR.selectSeries(firstBook.series);
-          MR.setBook(firstBook);
-          for (let k = 1; k < idxs.length; k++) MR.setBook(target.books[idxs[k]], { toggle: true });
-        }
+      } else if (params.volumes || params.booksIdx || params.journey) {
+        MR.openJourneys(MR.volumesFrom(target, params), params);
       } else if (same && MR.routes[MR.activeRoute]?.visits) MR.setBook(null);
       if (params.region && Object.hasOwn(target.places?.regions || {}, params.region)) {
         MR.setRegion(params.region, { fitView: !cam, close: false });
@@ -467,14 +483,16 @@
         const found = MR.focusDiagramEntry({
           diagEvent: params.event, diagNode: params.node, diagItem: params.item,
         }, false, !!restore || Boolean(cam));
-        if (!found) return unavailable();
+        if (!found) return refuse();
         if (params.event) MR.focusTimelinePlayheadOn?.(MR.selectedDiagHit.event);
       }
+      if (place) MR.openPlace(place, { move: !cam });
       if (cam && !restore) {
         MR._initialCam = cam;
         MR.applyCameraView?.(cam);
       }
       configure?.(target);
+      if (!same && !hasParams && !restore) MR.openOnPhone?.();
       if (restore) {
         MR.navReturnStack.pop();
         MR.renderNavBackPill();

@@ -251,7 +251,7 @@ test("depth.js credits distinct Track B print citations toward sources floors an
   const padded = structuredClone(trackB);
   for (const n of padded.geography.nodes) n.locator = "Ch. 1";
   assert.equal(trackBSources(padded), 1);
-  assert.ok(evaluate(measure(padded, 32000).metrics, required).failed.some(d => d.startsWith("sources:")));
+  assert.equal(measure(padded, 32000).metrics.sources, 1);
 
   // Diagnostic metrics detect orphans & multiple components accurately.
   const splitTree = {

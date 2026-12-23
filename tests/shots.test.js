@@ -1,0 +1,94 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+
+const root = path.resolve(__dirname, "..");
+const python = process.env.PYTHON || "python3";
+const run = (args, options = {}) => spawnSync(python, ["-B", ...args], { cwd: root, encoding: "utf8", ...options });
+const ready = run(["-c", "import sys; sys.path.insert(0, 'tools'); import shots"]).status === 0;
+const browser = ready && run(["-c", "import sys; sys.path.insert(0, 'tools'); from world import find_chromium; find_chromium()"]).status === 0;
+const needsPillow = { skip: !ready && "shots.py needs Pillow" };
+const needsBrowser = { skip: !browser && "Needs Pillow and Chromium", timeout: 300000 };
+
+// Runs a few lines beside shots.py and reads the JSON they print.
+function beside(lines, dir = root) {
+  const done = run(["-c", `import sys, json\nsys.path.insert(0, 'tools')\nimport shots\nfrom pathlib import Path\nfrom PIL import Image\nout = Path(sys.argv[1])\n${lines}`, dir]);
+  assert.equal(done.status, 0, done.stderr);
+  return JSON.parse(done.stdout);
+}
+
+function scratch(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "shots-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+test("a wrong selection is answered with the ones that come nearest", needsPillow, () => {
+  const near = beside(`
+picks = [["journey=Damien Vryce", "Damien Vryce"], ["node=gerald_tarrant", "Gerald Tarrant"], ["place=kale", "Kale"]]
+print(json.dumps([shots.near(p, picks) for p in ["journey=damien", "node=Gerald Tarrant", "place=kael", "node=zzzzzz"]]))`);
+  assert.equal(near[0][0], "journey=Damien Vryce");
+  assert.equal(near[1][0], "node=gerald_tarrant");
+  assert.equal(near[2][0], "place=kale");
+  assert.deepEqual(near[3], []);
+});
+
+test("a selection must open, move its traveller and change the page", needsPillow, t => {
+  const said = beside(`
+page = Image.new("RGB", (200, 100), "white"); page.save(out / "rest.png"); page.save(out / "same.png")
+page.putpixel((5, 5), (0, 0, 0)); page.save(out / "speck.png")
+page.paste((200, 0, 0), (20, 20, 80, 60)); page.save(out / "moved.png")
+rest = {"file": "rest.png", "ok": True, "errors": []}
+def shot(file, **more): return {**rest, "file": file, "select": "journey=Chris", "opened": True, "traveller": "Chris", **more}
+print(json.dumps([shots.judge(s, rest, out) for s in [
+    rest, shot("moved.png"), shot("same.png"), shot("speck.png"), shot("moved.png", traveller=None),
+    shot("moved.png", opened=False), shot("moved.png", errors=["boom"]), {**rest, "ok": False}]]))`, scratch(t));
+  assert.deepEqual(said.slice(0, 2), [null, null]);
+  assert.match(said[2], /changed nothing/);
+  assert.match(said[3], /changed nothing/);
+  assert.match(said[4], /no traveller is on the road/);
+  assert.match(said[5], /has no journey=Chris/);
+  assert.match(said[6], /boom/);
+  assert.match(said[7], /did not open the sheet/);
+});
+
+test("a browser that has died is not waited for", needsPillow, t => {
+  const said = beside(`
+import os
+class Dead(shots.Browser):
+    patience = 0.1
+    def __init__(self):
+        self._p_read, self._keep = os.pipe(); self._buf = bytearray()
+try: Dead()._recv(); print(json.dumps("answered"))
+except TimeoutError as e: print(json.dumps(str(e)))`);
+  assert.match(said, /has said nothing/);
+});
+
+test("a contact sheet holds the whole pack", needsPillow, t => {
+  const size = beside(`
+files = []
+for i in range(5):
+    files.append(out / f"{i}.png"); Image.new("RGB", (1400, 960), "white").save(files[-1])
+print(json.dumps(list(Image.open(shots.contact(files, out / "contact.png")).size)))`, scratch(t));
+  assert.deepEqual(size, [4 * 460, 2 * (330 + 22)]);
+});
+
+test("the pack follows a journey, and fails on one the sheet does not have", needsBrowser, t => {
+  const dir = scratch(t);
+  const shoot = (...picks) => run(["tools/shots.py", "pirate-freedom", "--only", "reader", "--contact", "--out", dir, ...picks.flatMap(p => ["--select", p])]);
+  const good = shoot("journey=Chris");
+  assert.equal(good.status, 0, good.stderr);
+  const pack = JSON.parse(fs.readFileSync(path.join(dir, "pack.json")));
+  assert.deepEqual(pack.files.map(f => f.traveller), [undefined, "Chris", undefined, "Chris"]);
+  assert.deepEqual(pack.files.map(f => f.size), [[1360, 900], [1360, 900], [780, 1688], [780, 1688]]);
+  assert.ok(fs.existsSync(path.join(dir, "contact.png")));
+  const bad = shoot("journey=Capitan Burt", "nothing=here");
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /has no journey=Capitan Burt\. Near: journey=Captain Abraham Burt/);
+  assert.match(bad.stderr, /nothing=here changed nothing/);
+});

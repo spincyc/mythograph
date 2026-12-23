@@ -1,5 +1,5 @@
 const AtlasElevation = ((base, elevObjs) => {
-  const { circle, esc, group, move, path, pointsToPath, polyBox, rect, repeat, round, text, world } = base;
+  const { circle, contains, esc, group, move, path, pointsToPath, polyBox, rect, repeat, round, text, world } = base;
 
   function normVessel(v) {
     if (Array.isArray(v)) {
@@ -13,10 +13,56 @@ const AtlasElevation = ((base, elevObjs) => {
     };
   }
 
+  // A closed curve through every point. A turn sharper than CORNER stays a corner,
+  // so that one outline can hold both a cheek and the point of a blade.
+  const CORNER = Math.cos((62 * Math.PI) / 180);
+  // Each step is counted from the last rounded point, which keeps long outlines light.
+  const step = (v, from) => String(round(v - from)).replace(/^(-?)0\./, "$1.");
+  // Many rings may share one list of points, each closed on its own first point and then
+  // walked back. The way back encloses nothing, so only the rings are drawn.
+  function ringPath(pts) {
+    const keys = pts.map((p) => round(p[0]) + "," + round(p[1])), rings = [], starts = new Set();
+    // A ring too small to print closes nowhere but on the way back, around all the others.
+    const holdsRings = (i, j) => { const seen = new Map(); for (let k = i + 1; k < j; k++) { if (k - seen.get(keys[k]) > 2) return true; if (!seen.has(keys[k])) seen.set(keys[k], k); } return false; };
+    let lost = false;
+    for (let i = 0; i < pts.length; i++) {
+      const j = keys.indexOf(keys[i], i + 1);
+      // The way back runs through the starts again, and two of them may be one point.
+      if (j - i > 2 && !starts.has(keys[i]) && !holdsRings(i, j)) { starts.add(keys[i]); rings.push(pts.slice(i, j)); i = j; }
+      else if (j > 0) lost = true;
+      else if (!rings.length && !lost) return trace(pts);
+    }
+    return rings.length ? rings.map(trace).join("") : trace(pts);
+  }
+  function trace(pts) {
+    let x = round(pts[0][0]), y = round(pts[0][1]), d = `M${x},${y}l`;
+    d += pts.slice(1).map((p) => { const X = round(p[0]), Y = round(p[1]), to = step(X, x) + "," + step(Y, y); x = X; y = Y; return to; }).join(" ");
+    return d.replace(/ -/g, "-") + "z";
+  }
+  function softPath(pts) {
+    const n = pts.length, at = (i) => pts[(i + n) % n];
+    const lean = pts.map((p, i) => {
+      const a = at(i - 1), b = at(i + 1), ax = p[0] - a[0], ay = p[1] - a[1], bx = b[0] - p[0], by = b[1] - p[1];
+      const la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
+      if (!la || !lb || (ax * bx + ay * by) / (la * lb) < CORNER) return null;
+      return [(ax + bx) / (la + lb), (ay + by) / (la + lb)];
+    });
+    let d = `M${round(pts[0][0])},${round(pts[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], q = at(i + 1), k = Math.hypot(q[0] - p[0], q[1] - p[1]) / 3, s = lean[i], e = lean[(i + 1) % n], X = round(p[0]), Y = round(p[1]);
+      if (!s && !e) { d += `l${step(round(q[0]), X)},${step(round(q[1]), Y)}`; continue; }
+      const c1 = s ? [p[0] + s[0] * k, p[1] + s[1] * k] : [p[0] + (q[0] - p[0]) / 3, p[1] + (q[1] - p[1]) / 3];
+      const c2 = e ? [q[0] - e[0] * k, q[1] - e[1] * k] : [q[0] - (q[0] - p[0]) / 3, q[1] - (q[1] - p[1]) / 3];
+      d += `c${step(c1[0], X)},${step(c1[1], Y)} ${step(c2[0], X)},${step(c2[1], Y)} ${step(round(q[0]), X)},${step(round(q[1]), Y)}`;
+    }
+    return d + "Z";
+  }
+
   // Build SVG path for an elevation structure, supporting optional `curve` (upward arc sagitta on horizontal spans).
   function structurePath(s) {
     const pts = s.points || [];
     if (!pts.length) return "";
+    if (s.soft) return softPath(pts);
     const curve = Number.isFinite(s.curve) ? s.curve : 0;
     if (!curve) return pointsToPath(pts, true);
     let d = `M${round(pts[0][0])},${round(pts[0][1])}`;
@@ -44,10 +90,15 @@ const AtlasElevation = ((base, elevObjs) => {
   }
 
   function prepare(geo) {
+    // A plate drawn to standard 3 keeps the light and dark of its tints in every style.
+    const plate = geo.standard === 3;
     const structures = (geo.structures || []).map((s) => ({
       ...s,
-      d: structurePath(s),
-      box: structureBox(s),
+      ...(plate && !ENGRAVED.has(s.kind) ? { kind: (s.kind || "masonry") + "3" } : {}),
+      // The canvas traces a path itself unless the shape is curved.
+      ...(s.soft && !s.curve ? { curve: 1 } : {}),
+      d: plate && !s.soft && !s.curve ? ringPath(s.points) : structurePath(s),
+      box: s.soft ? polyBox(s.points) : structureBox(s),
     }));
     const lineGeoms = (geo.lines || []).map((l) => {
       const pts = l.points;
@@ -77,6 +128,8 @@ const AtlasElevation = ((base, elevObjs) => {
     }));
     // Attach objects non-enumerably onto lineGeoms so AtlasLabels.layout() avoids stamping room labels over engravings.
     Object.defineProperty(lineGeoms, "_objects", { value: objects });
+    // The label layout asks here for the colour of its words on a standard 3 plate.
+    if (plate) Object.defineProperty(lineGeoms, "_letter", { value: (c, box) => letterTone(c, { structures, horizon: geo.horizon ?? 860 }, box) });
     return {
       horizon: geo.horizon ?? 860,
       cartouche: geo.cartouche || null,
@@ -319,7 +372,64 @@ const AtlasElevation = ((base, elevObjs) => {
     return group('class="elev-levels"', bands + objs + labels);
   }
 
+  // ---- light and dark ----
+  const rgb = (hex) => { const h = hex.length === 4 ? hex.replace(/[0-9a-f]/gi, "$&$&") : hex; return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+  const hex = (v) => "#" + v.map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0")).join("");
+  const mix = (a, b, t) => { const p = rgb(a), q = rgb(b); return hex(p.map((n, i) => n + (q[i] - n) * t)); };
+  const luma = (h) => { const [r, g, b] = rgb(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+  // Surfaces without an outline: a plane of light or shade, a pool of lamplight, a
+  // shadow, and a stroke of the pen that swells and tapers.
+  const ENGRAVED = new Set(["facet", "glow", "shade", "pen"]);
+  // Ink prints a tint as a grey and the blueprint as a blue, equally light or dark.
+  const tones = new Map();
+  function toned(c, tint) {
+    if (!c.ink && !c.dark) return tint;
+    const key = (c.ink ? "i" : c.stone + c.cutaway) + tint;
+    if (!tones.has(key)) {
+      const l = luma(tint);
+      tones.set(key, c.ink ? hex([0, 0, 0].map(() => 92 + 163 * Math.min(1, l * 1.12))) : mix(l < 0.5 ? mix(c.fade, c.stone, l * 2) : mix(c.stone, c.cloud, (l - 0.5) * 1.15), tint, 0.2));
+    }
+    return tones.get(key);
+  }
+  function engravedStyle(c, kind, tint) {
+    const none = "rgba(0,0,0,0)", flat = (fill, fillOp = 1) => ({ fill, stroke: none, width: 0.01, fillOp });
+    if (kind === "shade") return flat(c.ink ? "#141414" : c.dark ? c.fade : "#22161c", c.ink ? 0.2 : c.dark ? 0.4 : 0.24);
+    if (kind === "glow") return flat(c.ink ? "#ffffff" : tint || (c.dark ? c.accent : "#ffe7a6"), c.ink ? 0.34 : c.dark ? 0.12 : 0.2);
+    if (kind === "pen") return flat(tint ? (c.dark && luma(tint) < 0.4 ? c.fade : toned(c, tint)) : c.pen);
+    if (kind === "facet") return flat(tint ? toned(c, tint) : c.interior);
+    const base = kind.slice(0, -1), st = structureStyle(c, base), fill = tint && st.fill !== "none" ? toned(c, tint) : st.fill;
+    // A light outline on a lit face would vanish, and one on a dark face would shout.
+    const stroke = c.dark && fill !== "none" ? mix(fill, luma(fill) > 0.55 ? c.fade : c.pen, luma(fill) > 0.55 ? 0.75 : 0.62) : c.pen;
+    return { fill, stroke, width: Math.min(1.1, st.width), fillOp: base === "glass" ? 0.8 : base === "scaffold" ? 0 : 1 };
+  }
+
+  // What lies under a box: how light it is on the average, and how uneven.
+  function groundUnder(c, geom, [x0, y0, x1, y1]) {
+    const seen = [];
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) {
+      const x = x0 + ((x1 - x0) * (i + 0.5)) / 7, y = y0 + ((y1 - y0) * (j + 0.5)) / 3;
+      let fill = c.layers.sky ? (y < geom.horizon ? mix(c.skyTop, c.skyBottom, y / geom.horizon) : c.ground) : c.paper;
+      for (const s of geom.structures) {
+        if (x < s.box[0] || x > s.box[2] || y < s.box[1] || y > s.box[3]) continue;
+        const st = structureStyle(c, s.kind, s.tint);
+        if (st.fill === "none" || !contains(s.points, x, y)) continue;
+        fill = st.fillOp < 1 ? mix(fill, st.fill, st.fillOp) : st.fill;
+      }
+      seen.push(luma(fill));
+    }
+    const mean = seen.reduce((a, b) => a + b, 0) / seen.length;
+    return { light: mean, uneven: Math.sqrt(seen.reduce((a, l) => a + (l - mean) ** 2, 0) / seen.length) };
+  }
+  // Dark words on light ground and light words on dark, with an edge just thick
+  // enough to part them from the drawing and never so thick that it reads as a label.
+  function letterTone(c, geom, box) {
+    const g = groundUnder(c, geom, box), dark = g.light < 0.5;
+    const pale = c.ink ? "#ffffff" : c.dark ? c.pen : "#fbf0d6", deep = c.ink ? c.pen : c.dark ? c.fade : "#24170f";
+    return { fill: dark ? pale : deep, halo: dark ? deep : pale, haloWidth: g.uneven > 0.09 ? 1.9 : 1.1, haloOpacity: g.uneven > 0.09 ? 0.85 : 0.5, dark, ...g };
+  }
+
   function structureStyle(c, kind, tint) {
+    if (ENGRAVED.has(kind) || kind?.endsWith("3")) return engravedStyle(c, kind, tint);
     const useTint = tint && !c.ink && !c.dark;
     switch (kind) {
       case "foundation":
@@ -538,7 +648,7 @@ const AtlasElevation = ((base, elevObjs) => {
     if (layers.structures) {
       geom.structures.forEach((s, idx) => {
         // Clip ALL water structures (including 4-vertex trapezoids!) to prevent ripple leak.
-        if (s.kind === "water") {
+        if (s.kind === "water") { // water3 has no ruled ripples to clip
           const cid = `elevWaterClip${idx}`;
           waterClipMap.set(idx, cid);
           waterClips += `<clipPath id="${cid}"><path d="${s.d}"/></clipPath>`;
@@ -549,8 +659,18 @@ const AtlasElevation = ((base, elevObjs) => {
     // 5. Crisp architectural structures & cross-section hatching
     let structLayer = "";
     if (layers.structures && geom.structures.length) {
+      // Unlined planes that follow one another in one colour share a path.
+      let run = "", paint = "";
+      const flush = () => { if (run) structLayer += path(run, paint); run = ""; };
       geom.structures.forEach((s, idx) => {
         const st = structureStyle(c, s.kind, s.tint);
+        if (ENGRAVED.has(s.kind) && !hatchPatternId(s.hatch)) {
+          const next = `fill="${st.fill}"` + (st.fillOp < 1 ? ` fill-opacity="${st.fillOp}"` : "");
+          if (next !== paint || st.fillOp < 1) { flush(); paint = next; }
+          run += s.d;
+          return;
+        }
+        flush();
         structLayer += path(
           s.d,
           `fill="${st.fill}" fill-opacity="${st.fillOp}" stroke="${st.stroke}" stroke-width="${st.width}" stroke-linejoin="miter"`,
@@ -575,6 +695,7 @@ const AtlasElevation = ((base, elevObjs) => {
           if (rip) structLayer += path(rip, `fill="none" stroke="${c.water}" stroke-width=".5" opacity=".42"${clipAttr}`);
         }
       });
+      flush();
     }
 
     return { definitions: hatchDefs(c, needWave) + waterClips, structLayer };
@@ -793,6 +914,9 @@ const AtlasElevation = ((base, elevObjs) => {
   elevation.ornament = ornament;
   elevation.cartoucheMetrics = cartoucheMetrics;
   elevation.structurePath = structurePath;
+  elevation.letterTone = letterTone;
+  elevation.groundUnder = groundUnder;
+  elevation.toned = toned;
   elevation.structureStyle = structureStyle;
   elevation.cloudCommands = cloudCommands;
   elevation.airshipCommands = airshipCommands;

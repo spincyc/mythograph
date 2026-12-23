@@ -1,5 +1,5 @@
 const AtlasLabels = ((base) => {
-  const { circle, group, round, text, use, world } = base;
+  const { circle, closestOnEdgeIndex, group, path, round, text, use, world } = base;
 
   let cachedSymbols = null;
   function getSymbols() {
@@ -166,6 +166,160 @@ const AtlasLabels = ((base) => {
     return circle(x, y, 2.2, `fill="${c.pen}" stroke="${c.paper}" stroke-width="1.1" opacity=".88"`);
   }
 
+  // ── Standard 3 ──
+  // Widths of the letters from space to tilde, in hundredths of the type size.
+  const ADVANCE = [
+    "23 26 30 53 42 57 72 15 31 31 45 40 22 32 21 35 48 33 40 39 46 41 47 43 49 47 21 23 41 47 41 34 73 72 60 68 71 55 52 73 76 34 34 66 55 86 74 77 55 77 70 52 64 70 66 91 65 62 61 27 35 27 39 40 21 42 52 43 51 42 31 45 51 26 26 49 27 78 53 49 51 50 38 34 34 51 44 69 44 43 41 29 17 28 44",
+    "23 22 33 44 39 53 76 14 29 29 45 40 23 31 20 31 45 29 37 35 43 37 42 39 44 42 20 22 41 47 41 30 73 60 55 59 63 53 48 63 67 33 31 62 50 74 65 65 52 65 63 47 55 62 60 83 58 53 55 25 31 25 35 36 17 44 45 35 45 35 27 39 45 25 25 41 24 68 47 41 41 42 35 31 30 47 44 63 43 45 34 26 15 26 44",
+  ].map((row) => row.split(" ").map(Number));
+  const letterWidth = (ch, size, italic) => ((ADVANCE[italic ? 1 : 0][ch.charCodeAt(0) - 32] ?? (ch === "’" ? 19 : 45)) * size) / 100;
+  const typeWidth = (str, size, italic = false, tracking = 0) => {
+    let w = 0;
+    for (const ch of str) w += letterWidth(ch, size, italic) + tracking;
+    return w - (str ? tracking : 0);
+  };
+  const FLOOR = 11; // No type at rest is smaller.
+
+  // A caption broken into lines of at most n letters, as even as they can be.
+  function wrapped(str, n) {
+    const most = broken(str, n), longest = Math.max(...str.split(" ").map((w) => w.length));
+    for (let k = n - 1; k > longest; k--) {
+      const lines = broken(str, k);
+      if (lines.length > most.length) return broken(str, k + 1);
+    }
+    return most;
+  }
+  function broken(str, n) {
+    const lines = [""];
+    for (const word of str.split(" ")) {
+      const last = lines[lines.length - 1];
+      if (last && last.length + word.length >= n) lines.push(word);
+      else lines[lines.length - 1] = last ? last + " " + word : word;
+    }
+    return lines;
+  }
+
+  // A title set along a curve, letter by letter. The first pass lays every halo and the
+  // second every letter, so that no halo covers its neighbour. SVG sets the whole line
+  // on a path instead: the first entry carries it and the rest are marked as its letters.
+  function setAlong(name, display, along, kind, st) {
+    const pts = along[0][0] <= along[along.length - 1][0] ? along : along.slice().reverse(), run = [0];
+    for (let i = 1; i < pts.length; i++) run.push(run[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const total = run[run.length - 1], width = typeWidth(display, st.fontSize, st.isItalic, st.tracking);
+    const letters = [];
+    let s = (total - width) / 2, i = 1;
+    for (const ch of display) {
+      const w = letterWidth(ch, st.fontSize, st.isItalic), at = s + w / 2;
+      while (i < pts.length - 1 && run[i] < at) i++;
+      const a = pts[i - 1], b = pts[i], t = (at - run[i - 1]) / (run[i] - run[i - 1] || 1);
+      const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, r = st.fontSize * 0.55;
+      if (ch !== " ") letters.push({ name, display: ch, x, y, angle: (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, kind, st, aabb: [x - r, y - r, x + r, y + r], letter: true });
+      s += w + st.tracking;
+    }
+    const plain = { ...st, haloOpacity: 0, haloWidth: 0.1 };
+    const out = [...letters, ...letters.map((l) => ({ ...l, st: plain }))];
+    out[0] = { ...out[0], letter: false, set: { display, d: base.smoothPolyPath(pts, false), long: total } };
+    return out;
+  }
+
+  // Every entry of the titles, or null for one that the view cuts.
+  function setTitle(c, name, [x, y, angle, size, kind, along, wrap], scale) {
+    const st = titleStyle(c, kind, size, scale);
+    st.fontSize = Math.max(st.fontSize, FLOOR * scale);
+    const display = st.upper ? name.toUpperCase() : name;
+    if (along) return setAlong(name, display, along, kind, st);
+    const lines = wrap ? wrapped(display, wrap) : [display], lead = st.fontSize * 1.14, rad = (angle * Math.PI) / 180;
+    return lines.map((line, i) => {
+      const off = (i - (lines.length - 1) / 2) * lead, cx = x - Math.sin(rad) * off, cy = y + Math.cos(rad) * off;
+      const w = typeWidth(line, st.fontSize, st.isItalic, st.tracking) / 2, h = st.fontSize * 0.5, cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+      const mx = cx + Math.sin(rad) * h * 0.6, my = cy - Math.cos(rad) * h * 0.6;
+      return { name, display: line, x: cx, y: cy, angle, kind, st, aabb: [mx - cos * w - sin * h, my - sin * w - cos * h, mx + cos * w + sin * h, my + sin * w + cos * h] };
+    });
+  }
+
+  // The boxes a title fills, small enough to follow it when it slants.
+  function bodyOf(entries) {
+    return entries.flatMap((t) => {
+      if (t.letter || t.set) return [t.aabb];
+      const w = t.aabb[2] - t.aabb[0], h = t.aabb[3] - t.aabb[1], rad = (t.angle * Math.PI) / 180, n = Math.abs(t.angle) < 4 ? 1 : Math.max(2, Math.ceil(Math.max(w, h) / 22));
+      if (n === 1) return [t.aabb];
+      const long = typeWidth(t.display, t.st.fontSize, t.st.isItalic, t.st.tracking), r = t.st.fontSize * 0.55, mx = (t.aabb[0] + t.aabb[2]) / 2, my = (t.aabb[1] + t.aabb[3]) / 2;
+      return Array.from({ length: n }, (_, k) => { const d = ((k + 0.5) / n - 0.5) * long; return [mx + Math.cos(rad) * d - r, my + Math.sin(rad) * d - r, mx + Math.cos(rad) * d + r, my + Math.sin(rad) * d + r]; });
+    });
+  }
+
+  // How much ink a level box of type would lie on: a shore through the letters is worst.
+  // A name that floats on open water touches none.
+  function inkUnder(ground, [x0, y0, x1, y1]) {
+    const h = y1 - y0, n = Math.max(2, Math.ceil((x1 - x0) / 7)), y = (y0 + y1) / 2, reach = h * 0.52;
+    let sum = 0;
+    for (let i = 0; i < n; i++) {
+      const x = x0 + ((i + 0.5) * (x1 - x0)) / n;
+      if (closestOnEdgeIndex(ground.shore, x, y, reach)) sum += 20;
+      if (closestOnEdgeIndex(ground.inked, x, y, reach)) sum += 11;
+      if (ground.marks && closestOnEdgeIndex(ground.marks, x, y, reach)) sum += 16;
+    }
+    return sum;
+  }
+
+  const NEAR = [[9, 4], [-9, 4], [8, -5], [-8, -5], [8, 12], [-8, 12], [0, -10], [0, 17], [14, 4], [-14, 4], [11, -11], [-11, -11], [11, 18], [-11, 18]];
+  const FAR = [24, 34, 46].flatMap((r) => Array.from({ length: 12 }, (_, k) => { const a = ((k + 0.5) * Math.PI) / 6; return [Math.round(r * Math.cos(a)), Math.round(r * Math.sin(a)) + 4]; }));
+  /**
+   * Chooses the side of its marker for every name at once. items carry x, y, offset, w, h,
+   * size and mBox; the author's side is kept unless something is under it. With far, a name
+   * that has no room beside its marker moves off and is tied to it by a dotted leader.
+   */
+  function choose(items, { scale, fits, ground, titles, blocks, markers, density, far = false, passes = 1 }) {
+    const gap = (a, b) => Math.hypot(Math.max(b[0] - a[2], a[0] - b[2], 0), Math.max(b[1] - a[3], a[1] - b[3], 0));
+    const over = (a, list, base, weight, skip) => { let sum = 0; for (const b of list) if (b !== skip) { const o = overlapArea(a, b); if (o > 0) sum += base + (o * weight) / (scale * scale); } return sum; };
+    for (const it of items) {
+      const lift = it.tall ? -7 : 0, own = it.fixed ? [it.offset[0] / scale, it.offset[1] / scale] : it.offset;
+      const spots = [own, ...NEAR.map(([x, y]) => [x + Math.sign(x) * it.grow, y < 0 ? y + lift : y]), ...(far ? FAR : [])];
+      it.spots = spots.map(([ox, oy], k) => {
+        const anchor = ox < 0 ? "end" : ox > 0 ? "start" : "middle", w = it.w * scale, x0 = it.x + ox * scale - (anchor === "end" ? w : anchor === "middle" ? w / 2 : 0), y0 = it.y + (oy - it.size * 0.7) * scale;
+        const lb = [x0, y0, x0 + w, y0 + it.h * scale], away = Math.hypot(ox, oy);
+        // Once a sheet is built its choice stands, unless the view has changed what is near.
+        let cost = k ? (far ? 10 : 34) + k * (k > NEAR.length ? 0.4 : 1.6) + (away > 20 ? 34 + away * 0.8 : 0) : 0;
+        for (const b of blocks) if (overlapArea(lb, b) && !(it.x > b[0] && it.x < b[2] && it.y > b[1] && it.y < b[3])) cost += 400;
+        if (!fits(lb)) cost += 4000;
+        cost += inkUnder(ground, lb) + over(lb, titles, 70, 1.4) + over(lb, markers, 90, 3, it.mBox) + density(lb) * 0.5;
+        // A name that stands nearer to another town reads as that town's.
+        if (it.mBox) { const mine = gap(lb, it.mBox); for (const m of markers) if (m !== it.mBox && gap(lb, m) < mine + 2 * scale) cost += 60; }
+        return { ox, oy, anchor, lb, cost };
+      });
+    }
+    for (let pass = 0; pass < passes; pass++) {
+      let moved = false;
+      for (const it of items) {
+        let best = null, low = Infinity;
+        for (const s of it.spots) {
+          if (s.cost >= low) continue;
+          let cost = s.cost;
+          for (const other of items) if (other !== it && other.pick) { const o = overlapArea(s.lb, other.pick.lb); if (o > 0) cost += 220 + (o * 4) / (scale * scale); }
+          if (cost < low) { low = cost; best = s; }
+        }
+        if (best !== it.pick) { it.pick = best; moved = true; }
+        it.cost = low;
+      }
+      if (!moved) break;
+    }
+  }
+
+  // A row of points from the marker to a name that stands away from it. Set in type, so that
+  // both painters draw it, and it shrinks and grows with the name.
+  function leader(c, it, scale) {
+    const { ox, lb } = it.pick, to = [Math.max(lb[0], Math.min(lb[2], it.x)), Math.max(lb[1] + 1, Math.min(lb[3] - 1, it.y))];
+    if (ox > 0) to[0] = Math.max(to[0], lb[0]);
+    const l = Math.hypot(to[0] - it.x, to[1] - it.y), a = 7 * scale, b = l - 2 * scale, size = FLOOR * scale, dot = letterWidth(".", size, false), n = Math.floor((b - a) / (dot * 1.35));
+    if (n < 2) return null;
+    const mid = (a + b) / 2 / l, x = it.x + (to[0] - it.x) * mid, y = it.y + (to[1] - it.y) * mid;
+    let angle = (Math.atan2(to[1] - it.y, to[0] - it.x) * 180) / Math.PI;
+    if (angle > 90) angle -= 180;
+    else if (angle < -90) angle += 180;
+    const st = { isItalic: false, upper: false, fill: c.pen, fontSize: size, tracking: dot * 0.35, haloColor: c.paper, haloOpacity: 0.7, haloWidth: 1.6 * scale };
+    return { name: it.name, display: ".".repeat(n), x, y, angle, kind: "leader", st, aabb: [Math.min(it.x, to[0]), Math.min(it.y, to[1]), Math.max(it.x, to[0]), Math.max(it.y, to[1])] };
+  }
+
   // Compute exact label layout with OBB/AABB collision avoidance and progressive zoom detail reveal.
   // Shared by SVG labels, Canvas2D live renderer, and Journeys badge collision blocker.
   function layout(c, places, box = world, scale = 1, opts = {}) {
@@ -183,6 +337,7 @@ const AtlasLabels = ((base) => {
     const showDetails = detailsOpt === true && zoomRatio >= 1.25;
     const showRoadLabels = labelsEnabled && (disp ? disp.networks !== false && disp.zoomLandmarks !== false : true);
 
+    const ground = opts.roads?._ground || null;
     const placedTitles = [];
     const titleGrid = createBoxGrid();
     const markerGrid = createBoxGrid();
@@ -190,6 +345,13 @@ const AtlasLabels = ((base) => {
 
     if (c.layers.titles && showTitles) {
       for (const [name, [x, y, angle, size, kind]] of Object.entries(places.titles || {})) {
+        if (ground) {
+          const entries = setTitle(c, name, places.titles[name], scale);
+          if (entries.some(({ aabb: b }) => b[0] < left || b[2] > right || b[1] < top || b[3] > bottom)) continue;
+          placedTitles.push(...entries);
+          for (const b of bodyOf(entries)) titleGrid.add(b);
+          continue;
+        }
         const st = titleStyle(c, kind, size, scale);
         const display = st.upper ? name.toUpperCase() : name;
         const rad = (angle * Math.PI) / 180;
@@ -305,8 +467,23 @@ const AtlasLabels = ((base) => {
       // Sort major strongholds & capitals ahead of minor settlements so capitals win clean placement.
       visibleEntries.sort((a, b) => ((b.kind === "capital" ? 2 : b.fort ? 1 : 0) - (a.kind === "capital" ? 2 : a.fort ? 1 : 0)));
 
+      if (ground && c.layers.names) {
+        for (const it of visibleEntries) {
+          it.size = Math.max(FLOOR, (it.kind === "capital" ? 15.6 : it.fort ? 14.8 : 12.2) * c.font.placeScale);
+          Object.assign(it, { w: typeWidth(it.name, it.size), h: it.size * 0.92, offset: [it.dx, it.dy], tall: it.tallIcon, grow: it.kind === "illustrated" ? 18 : it.fort || it.kind === "capital" ? 2 : 0, fixed: it.suppressMarker && scale < 1 });
+        }
+        choose(visibleEntries, { scale, fits: fitsBox, ground, titles: titleGrid.boxes, blocks: ground.blocks || [], markers: markerGrid.boxes, density: densityPenalty, far: opts.far, passes: opts.passes ?? 2 });
+      }
       for (const item of visibleEntries) {
         const { name, x, y, dx, dy, fort, kind, tallIcon, mBox, suppressMarker, bodyR } = item;
+        if (item.pick) {
+          const { ox, oy, anchor, lb } = item.pick, shown = item.cost < 3000;
+          if (shown) labelGrid.add(lb);
+          const tie = shown && Math.hypot(ox, oy) > 20 ? leader(c, item, scale) : null;
+          if (tie) placedTitles.push(tie);
+          placedSettlements.push({ name, x, y, fort, kind, cost: item.cost, ...(suppressMarker ? { suppressMarker: true, bodyR } : {}), label: shown ? { ox, oy, anchor, fontSize: item.size, lb, fits: true } : null });
+          continue;
+        }
         const fontSize = (kind === "capital" ? 15.6 : fort ? 14.8 : 12.2) * c.font.placeScale;
         const widthFactor = c.elevation
           ? fort || kind === "capital"
@@ -617,6 +794,14 @@ const AtlasLabels = ((base) => {
     }
     for (const t of placed.titles) {
       const { st } = t;
+      if (t.letter) continue;
+      if (t.set) {
+        // Titles are few and their names differ, so a name makes an id that no other mark on the page has.
+        const id = "along-" + t.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        content += path(t.set.d, `id="${id}" fill="none"`) +
+          `<text font-size="${round(st.fontSize)}" text-anchor="middle" fill="${st.fill}" paint-order="stroke" stroke="${st.haloColor}" stroke-width="${round(st.haloWidth)}" stroke-opacity="${st.haloOpacity}" letter-spacing="${round(st.tracking)}" font-style="${st.isItalic ? "italic" : "normal"}"><textPath href="#${id}" startOffset="50%">${base.esc(t.set.display)}</textPath></text>`;
+        continue;
+      }
       const halo = `paint-order="stroke" stroke="${st.haloColor}" stroke-width="${round(st.haloWidth)}" stroke-opacity="${st.haloOpacity}"`;
       const attrs =
         `transform="rotate(${t.angle} ${round(t.x)} ${round(t.y)})" fill="${st.fill}" ${halo} ` +
@@ -669,6 +854,12 @@ const AtlasLabels = ((base) => {
   lettering.marker = marker;
   lettering.detailMarker = detailMarker;
   lettering.estimateTextWidth = estimateTextWidth;
+  lettering.typeWidth = typeWidth;
+  // For the kit, which finds room for titles and captions while it builds a sheet.
+  lettering.setTitle = setTitle;
+  lettering.bodyOf = bodyOf;
+  lettering.wrapped = wrapped;
+  lettering.inkUnder = inkUnder;
   return lettering;
 })(typeof module !== "undefined" ? require("./base") : AtlasBase);
 if (typeof module !== "undefined") module.exports = AtlasLabels;

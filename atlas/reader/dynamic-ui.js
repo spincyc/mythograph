@@ -314,7 +314,24 @@
     };
   }
 
+  // Suggested views and lenses are named after what the whole work reveals.
+  // Part-way through a series only the neutral ones are offered.
   function describeDynamicControls(worldObj = MR.data) {
+    const ctrl = controlsFor(worldObj);
+    if (!ctrl || !worldObj._from) return ctrl;
+    const g = worldObj.geography;
+    const named = (list, all) => list?.filter((x) => (all || []).find((y) => y.id === x.id)?.label);
+    const kept = { ...ctrl, presets: [] };
+    if (g.chart === "genealogy") kept.panels = named(ctrl.panels, g.bands);
+    if (g.chart === "diagram") {
+      kept.modes = ctrl.modes?.slice(0, 1);
+      kept.lenses = [];
+      kept.scrubber = null;
+    }
+    return kept;
+  }
+
+  function controlsFor(worldObj) {
     if (!MR.isDynamicChart(worldObj)) return null;
     const geo = worldObj.geography;
     const ch = geo.chart;
@@ -1349,13 +1366,7 @@
       if (Array.isArray(preset.books) && preset.books.length) {
         const allMatched = (MR.data.books || []).filter((b) => preset.books.includes(b.title));
         if (allMatched.length) {
-          const targetSeries = allMatched[0].series;
-          if (targetSeries && targetSeries !== MR.activeSeries && typeof MR.selectSeries === "function") {
-            MR.selectSeries(targetSeries, preset.books);
-          } else {
-            const inCycle = MR.cycles.filter((b) => preset.books.includes(b.title));
-            MR.setBooks?.(inCycle.length ? inCycle : allMatched, { fromPreset: true });
-          }
+          MR.setBooks?.(allMatched, { fromPreset: true });
           base.activeBooks = allMatched.filter((b) => b.unit !== "overview").map((b) => b.title);
         } else {
           base.activeBooks = [...preset.books];
@@ -2122,7 +2133,8 @@
     if (ch === "diagram") {
       Object.assign(base, diagramParams(MR.data, params, ctrl));
       if (MR.hasBoardBooks()) {
-        const wanted = (params.books || "").split("|");
+        const wanted = params.volumes || params.booksIdx ? MR.volumesFrom(MR.data, params).map(b => b.title)
+          : (params.books || "").split("|");
         const matches = MR.cycles.filter(b => wanted.includes(b.title));
         MR.setBooks?.(matches, { fromPreset: true });
         base.activeBooks = matches.map(b => b.title);
@@ -2141,17 +2153,12 @@
             .split("|")
             .map((s) => s.trim())
             .filter(Boolean)
+        : params.volumes || params.booksIdx ? MR.volumesFrom(MR.data, params).map((b) => b.title)
         : presetBooks;
       if (rawBooks?.length) {
         const allMatched = (MR.data.books || []).filter((b) => rawBooks.includes(b.title));
         if (allMatched.length) {
-          const targetSeries = allMatched[0].series;
-          if (targetSeries && targetSeries !== MR.activeSeries && typeof MR.selectSeries === "function") {
-            MR.selectSeries(targetSeries, rawBooks);
-          } else {
-            const inCycle = (MR.cycles || []).filter((b) => rawBooks.includes(b.title));
-            MR.setBooks?.(inCycle.length ? inCycle : allMatched, { fromPreset: true });
-          }
+          MR.setBooks?.(allMatched, { fromPreset: true });
           base.activeBooks = allMatched.filter((b) => b.unit !== "overview").map((b) => b.title);
         } else {
           base.activeBooks = [...rawBooks];
@@ -2426,7 +2433,11 @@
     }
   }
 
-  // ─────────────────────────── TYPED CROSS-SHEET TARGET RESOLVERS ───────────────────────────
+  // ─────────────────────────── ONE PERSON OR PLACE, EVERY SHEET ───────────────────────────
+  // Sheets rebuilt from sources share entity ids. Older sheets join by name.
+  const idsOf = (x) => [x?.entity_id || []].flat();
+  const sharesId = (a, b) => idsOf(a).some((id) => idsOf(b).includes(id));
+
   function slashParts(str) {
     return String(str || "")
       .split(/\s*\/\s*/)
@@ -2442,391 +2453,231 @@
       for (const p of slashParts(s)) out.add(p);
     };
     if (!node) return out;
-    add(node.name);
-    for (const rn of node.routeNames || []) add(rn);
-    for (const fm of node.forms || []) add(fm.name);
     const person = MR.lookupPerson?.(node.name);
-    if (person && person.node?.id === node.id) {
-      for (const accNode of person.account || []) {
-        add(accNode.name);
-        for (const rn of accNode.routeNames || []) add(rn);
-        for (const fm of accNode.forms || []) add(fm.name);
-      }
+    for (const n of new Set([node, ...(person?.node?.id === node.id ? person.account || [] : [])])) {
+      add(n.name);
+      for (const rn of n.routeNames || []) add(rn);
+      for (const fm of n.forms || []) add(fm.name);
     }
     return out;
   }
 
   function timelineActorsFor(tlWorld) {
     const g = tlWorld?.geography;
-    if (!g) return [];
     const seen = new Set();
     const out = [];
-    for (const a of [...(g.dynamic?.actors || []), ...(g.ribbons || [])]) {
+    for (const a of [...(g?.dynamic?.actors || []), ...(g?.ribbons || [])]) {
       const id = String(a.id || a.label || "");
       if (!id || seen.has(id)) continue;
       seen.add(id);
-      out.push({ id, label: String(a.label || a.id || "") });
+      out.push({ id, label: String(a.label || a.id || ""), entity_id: a.entity_id });
     }
     return out;
   }
 
-  function pickEarliestEvent(events, preferredPlace = "") {
-    if (!events?.length) return null;
-    const pref = fold(preferredPlace);
-    if (pref.length >= 4) {
-      const placeHits = events.filter(
-        (e) => hasWordPhrase(fold(e.name), pref) || hasWordPhrase(fold(e.locator), pref),
-      );
-      if (placeHits.length) events = placeHits;
-    }
-    return [...events].sort((a, b) => (a.t ?? Infinity) - (b.t ?? Infinity))[0] || null;
+  // A figure is what a card stands for, whichever sheet the card is on.
+  function figureOf(source) {
+    const names = source.at && source.name && MR.data.geography.nodes ? canonicalNamesForNode(source)
+      : new Set([source.name, source.label, ...(source._names || [])].filter(Boolean).flatMap((n) => [fold(n), ...slashParts(n)]));
+    return { entity_id: idsOf(source), names, id: source.id, label: source.name || source.label || source.title };
   }
 
-  function findTimelineTargetForFigure(namesIterable, nodeId, tlWorld, preferredPlace = "") {
-    if (!tlWorld?.geography || tlWorld.geography.chart !== "timeline") return null;
-    const cands = new Set();
-    for (const n of namesIterable || []) {
-      const f = fold(n);
-      if (f) cands.add(f);
-      for (const p of slashParts(n)) cands.add(p);
-    }
-    const nid = fold(nodeId);
-    const actors = timelineActorsFor(tlWorld);
-    const events = tlWorld.geography.events || [];
+  // Shared ids decide. A name counts only where one side has no id.
+  function matches(figure, thing, thingNames) {
+    if (figure.entity_id.length && idsOf(thing).length) return sharesId(figure, thing);
+    return thingNames.some((n) => figure.names.has(fold(n)));
+  }
 
-    // 1. Verified unambiguous actor / ribbon match
-    const matchedActors = actors.filter((a) => {
-      if (nid && fold(a.id) === nid) return true;
-      const lbl = fold(a.label);
-      if (lbl && cands.has(lbl)) return true;
-      if (!/[,&]/.test(a.label)) {
-        return slashParts(a.label).some((p) => cands.has(p));
+  function journeysOf(figure, w) {
+    return (w.books || []).flatMap((book, bookIdx) => book.routes
+      .filter((r) => !r.members && matches(figure, r, [r.name]))
+      .map((route) => ({ book, bookIdx, route })));
+  }
+
+  function actorsOf(figure, tlWorld) {
+    const all = timelineActorsFor(tlWorld);
+    const byId = all.filter((a) => sharesId(figure, a));
+    if (byId.length) return byId;
+    // A shared label such as "Ada & Ben" names nobody in particular.
+    const found = all.filter((a) => !(figure.entity_id.length && idsOf(a).length) &&
+      ((figure.id && fold(a.id) === fold(figure.id)) || figure.names.has(fold(a.label)) ||
+        (!/[,&]/.test(a.label) && slashParts(a.label).some((p) => figure.names.has(p)))));
+    return found.length === 1 ? found : [];
+  }
+
+  // An event can name a person who is only remembered in it. Presence needs
+  // the person's own journey: a stop that cites the event, or a stop at its
+  // place in the same volume. Without a journey the event must name them.
+  function presentEvents(figure, tlWorld) {
+    const g = tlWorld?.geography;
+    if (!g?.events) return [];
+    const acting = new Set(actorsOf(figure, tlWorld).map((a) => fold(a.id)));
+    const listed = (e) => (e.actors || []).some((a) => acting.has(fold(a)) || (figure.id && fold(a) === fold(figure.id)));
+    const cited = new Set();
+    const walked = new Map();
+    let ownJourney = false;
+    for (const w of [MR.data, ...MR.companionsFor(MR.data)]) {
+      if (MR.isDynamicChart(w)) continue;
+      for (const { book, route } of journeysOf(figure, w)) {
+        ownJourney = true;
+        if (!walked.has(book.title)) walked.set(book.title, new Set());
+        for (const s of route.stops) walked.get(book.title).add(w.places?.ids?.[s] || fold(s));
+        for (const v of route.visits || []) for (const l of v.links || []) {
+          const to = MR.parseHashRoute(l.hash);
+          if (to.worldId === tlWorld.id && to.params.event) cited.add(to.params.event);
+        }
       }
-      return false;
-    });
-    if (matchedActors.length === 1) {
-      const act = matchedActors[0];
-      const actFold = fold(act.id);
-      const actEvs = events.filter((e) => (e.actors || []).some((ai) => fold(ai) === actFold || ai === act.id));
-      const firstEv = pickEarliestEvent(actEvs, preferredPlace);
-      return { world: tlWorld, actorId: act.id, eventId: firstEv?.id || null, label: act.label };
     }
-
-    // 2. Fallback: verified event match via ev.actors or unambiguous canonical name in ev.name
-    const longCands = [...cands].filter((c) => c.length >= 4);
-    const matchedEvs = events.filter(
-      (e) =>
-        (nid && (e.actors || []).some((ai) => fold(ai) === nid)) ||
-        longCands.some((c) => hasWordPhrase(fold(e.name), c)),
-    );
-    if (matchedEvs.length) {
-      const firstEv = pickEarliestEvent(matchedEvs, preferredPlace);
-      if (firstEv) return { world: tlWorld, actorId: null, eventId: firstEv.id, label: firstEv.name };
-    }
-    return null;
+    const spoken = [...figure.names].filter((n) => n.length >= 4);
+    const inText = (e) => spoken.some((n) => hasWordPhrase(fold(e.name), n));
+    const inVolume = (e) => !e.books?.length || !ownJourney || e.books.some((b) => walked.has(b));
+    const there = (e) => (e.place_ids || []).some((p) => (e.books || []).some((b) => walked.get(b)?.has(p)));
+    const roleOf = (e) => e.roles && Object.entries(e.roles).find(([a]) => acting.has(fold(a)))?.[1];
+    // Where the stops cite events, those are the ones the person lives through.
+    // The same place in the same volume can also hold an event long before.
+    const sure = g.events.filter((e) => roleOf(e) ? roleOf(e) === "present" : cited.size ? cited.has(e.id) : listed(e) && there(e));
+    const found = sure.length ? sure
+      : g.events.filter((e) => !roleOf(e) && inVolume(e) && (inText(e) || (listed(e) && !figure.entity_id.length)));
+    // First as the books tell it. The earliest date can lie long before birth.
+    const order = MR.readingOrder(tlWorld.title);
+    const at = (e) => Math.min(...(e.books?.length ? e.books : [""]).map((b) => order.indexOf(b) < 0 ? Infinity : order.indexOf(b)));
+    return found.sort((a, b) => (at(a) - at(b) || 0) || (a.t ?? Infinity) - (b.t ?? Infinity));
   }
 
-  function findTimelineTargetForPlace(placeName, tlWorld) {
-    if (!tlWorld?.geography || tlWorld.geography.chart !== "timeline") return null;
-    const q = fold(placeName);
-    if (q.length < 4) return null;
-    const events = tlWorld.geography.events || [];
-    const nameHits = events.filter((e) => hasWordPhrase(fold(e.name), q));
-    const hits = nameHits.length ? nameHits : events.filter((e) => hasWordPhrase(fold(e.locator), q));
-    const best = pickEarliestEvent(hits);
-    return best ? { world: tlWorld, actorId: null, eventId: best.id, label: best.name } : null;
+  function cardsOf(figure, w) {
+    const spec = w.geography?.spec;
+    return Array.isArray(spec) && figure.entity_id.length ? spec.filter((m) => m.id && sharesId(figure, m)) : [];
   }
 
-  function findGenealogyNodesForEvent(ev, tlWorld, genWorld) {
-    if (!ev || !genWorld?.geography || genWorld.geography.chart !== "genealogy") return [];
-    const nodes = genWorld.geography.nodes || [];
-    if (!nodes.length) return [];
-    const actors = timelineActorsFor(tlWorld);
-    const actorById = new Map(actors.map((a) => [fold(a.id), a]));
+  function nodeOf(figure, w) {
+    const nodes = w.geography?.nodes || [];
+    const byId = nodes.filter((n) => sharesId(figure, n));
+    if (byId.length) return byId[0];
+    const named = nodes.filter((n) => !(figure.entity_id.length && idsOf(n).length) &&
+      [n.name, ...(n.routeNames || [])].some((x) => figure.names.has(fold(x))));
+    return named.length === 1 ? named[0] : null;
+  }
 
-    const nodeTerms = (n) => {
-      const set = new Set([fold(n.id), fold(n.name)]);
-      for (const p of slashParts(n.name)) set.add(p);
-      for (const rn of n.routeNames || []) {
-        set.add(fold(rn));
-        for (const p of slashParts(rn)) set.add(p);
+  function row(w, action, data, text, detail = "") {
+    const attrs = Object.entries(data).filter(([, v]) => v).map(([k, v]) => ` data-xref-${k}="${esc(v)}"`).join("");
+    return `<button type="button" class="also-row" data-xref-action="${action}" data-xref-world="${esc(w.id)}"${attrs}>` +
+      `<span class="chart-dot ${esc(MR.chartKeyFor(w))}" aria-hidden="true"></span><span>${esc(text)}</span>${detail ? `<small>${esc(detail)}</small>` : ""}</button>`;
+  }
+
+  // Every other sheet that holds this figure, one row each.
+  function alsoOn(figure, skip = new Set()) {
+    const rows = [];
+    for (const w of MR.companionsFor(MR.data)) {
+      const chart = w.geography?.chart;
+      if (chart === "genealogy") {
+        const node = nodeOf(figure, w);
+        if (node) rows.push(row(w, "gen-cone", { node: node.id }, "Family tree", node.name === figure.label ? "" : node.name));
+      } else if (chart === "timeline") {
+        const [event] = presentEvents(figure, w);
+        const actor = actorsOf(figure, w)[0]?.id;
+        if (event && skip.has(MR.formatHashRoute(w.id, { event: event.id }))) continue;
+        if (event) rows.push(row(w, "tl-follow", { actor, event: event.id }, "Timeline", "from " + event.name));
+      } else if (chart === "diagram") {
+        const cards = cardsOf(figure, w);
+        if (cards.length) rows.push(row(w, "board-item", { item: cards[0].id }, MR.shortMapLabel(w), cards.length > 1 ? cards.length + " cards" : cards[0].name || cards[0].title || ""));
+      } else {
+        const found = journeysOf(figure, w);
+        if (!found.length) continue;
+        // One id is one joined journey. Without it, each name has its own.
+        const byName = Map.groupBy(found, (f) => sharesId(figure, f.route) ? "" : f.route.name);
+        for (const group of byName.values()) {
+          const books = [...new Set(group.map((f) => f.book))];
+          const name = group[0].route.name;
+          rows.push(row(w, "map-route", { books: MR.formatVolumes(w, books), traveler: MR.slug(name) },
+            (byName.size > 1 ? name + " · " : "") + MR.shortMapLabel(w), books.length > 1 ? books.length + " volumes" : books[0].title));
+        }
       }
-      for (const fm of n.forms || []) set.add(fold(fm.name));
-      set.delete("");
-      return set;
-    };
-    const termsByNode = new Map(nodes.map((n) => [n.id, nodeTerms(n)]));
+    }
+    return rows;
+  }
 
-    const matched = new Map();
-    for (const ai of ev.actors || []) {
-      const fAi = fold(ai);
-      const exactNode = nodes.find((n) => fold(n.id) === fAi);
-      if (exactNode) {
-        matched.set(exactNode.id, exactNode);
+  MR.eventNames = (event, place) => {
+    const q = fold(place);
+    return q.length >= 4 && (hasWordPhrase(fold(event.name), q) || hasWordPhrase(fold(event.locator), q));
+  };
+
+  // Where an event happens. When its own place has no mark, use the nearest
+  // place around it that does, and say so.
+  function mapPlacesFor(ev, maps) {
+    const out = [];
+    for (const w of maps) {
+      const names = MR.drawnPlaces?.(w.places || {}) || [];
+      if (ev.place_ids) {
+        const ids = w.places?.ids || {};
+        const all = Object.keys(ids).filter((n) => ev.place_ids.includes(ids[n]))
+          .sort((a, b) => ev.place_ids.indexOf(ids[a]) - ev.place_ids.indexOf(ids[b]));
+        const drawn = all.find((n) => names.includes(n));
+        const around = !drawn && all.map((n) => w.places.within?.[n]).find((n) => names.includes(n));
+        if (drawn || around) out.push({ world: w, name: drawn || around, near: !drawn });
         continue;
       }
-      const aObj = actorById.get(fAi);
-      const aLabel = aObj ? aObj.label : String(ai);
-      if (/[,&]/.test(aLabel)) continue; // skip composite multi-person actors unless exact node id matched
-      const aParts = new Set([fAi, fold(aLabel), ...slashParts(aLabel)].filter((s) => s.length >= 3));
-      const cands = nodes.filter((n) => {
-        const ts = termsByNode.get(n.id);
-        for (const p of aParts) if (ts.has(p)) return true;
-        return false;
-      });
-      if (cands.length === 1) matched.set(cands[0].id, cands[0]);
+      const hits = names.filter((n) => MR.eventNames(ev, n));
+      // "Minas" inside "Minas Tirith" is the same mention.
+      const longest = hits.filter((n) => !hits.some((o) => o.length > n.length && hasWordPhrase(fold(o), fold(n))));
+      if (new Set(longest.map(fold)).size === 1) out.push({ world: w, name: longest[0] });
     }
-
-    let list = [...matched.values()];
-    const evFold = fold(ev.name);
-    if (list.length > 1) {
-      const namedInTitle = list.filter((n) => {
-        const ts = [...termsByNode.get(n.id)].filter((t) => t.length >= 4);
-        return ts.some((t) => hasWordPhrase(evFold, t));
-      });
-      if (namedInTitle.length === 1) list = namedInTitle;
-    }
-
-    if (!list.length && evFold) {
-      // Unique canonical name / routeName mention in event title (rejecting any name shared by >1 node)
-      const phraseOwner = new Map();
-      for (const n of nodes) {
-        for (const raw of [n.name, ...(n.routeNames || [])]) {
-          const p = fold(raw);
-          if (p.length < 4) continue;
-          phraseOwner.set(p, phraseOwner.has(p) ? null : n);
-        }
-      }
-      const hits = new Map();
-      for (const [phrase, owner] of phraseOwner) {
-        if (owner && hasWordPhrase(evFold, phrase)) hits.set(owner.id, owner);
-      }
-      if (hits.size === 1) list = [...hits.values()];
-    }
-
-    if (list.length > 2) return [];
-    return list.map((node) => ({ world: genWorld, node }));
-  }
-
-  function findMapPlaceForEvent(ev, geoMaps) {
-    if (!ev || !geoMaps?.length) return null;
-    const evBooks = new Set(ev.books || []);
-    const hasBookOverlap = (m) => evBooks.size > 0 && (m.books || []).some((b) => evBooks.has(b.title));
-
-    // 1. Explicit ev.place field if present
-    if (ev.place) {
-      const q = fold(ev.place);
-      const exact = [];
-      for (const m of geoMaps) {
-        const allNames = [...Object.keys(m.places?.settlements || {}), ...Object.keys(m.places?.details || {})];
-        const hit = allNames.find((p) => fold(p) === q);
-        if (hit) exact.push({ world: m, placeName: hit, overlap: hasBookOverlap(m) });
-      }
-      if (exact.length === 1) return exact[0];
-      const byBook = exact.filter((x) => x.overlap);
-      if (byBook.length === 1) return byBook[0];
-    }
-
-    const scanField = (text) => {
-      const ft = fold(text);
-      if (!ft) return null;
-      const rawMatches = [];
-      for (const m of geoMaps) {
-        const settlements = Object.keys(m.places?.settlements || {});
-        for (const p of settlements) {
-          const fp = fold(p);
-          if (fp.length >= 4 && hasWordPhrase(ft, fp)) {
-            rawMatches.push({ world: m, placeName: p, fp, overlap: hasBookOverlap(m) });
-          }
-        }
-      }
-      if (!rawMatches.length) return null;
-      // Prune shorter place names subsumed by a longer matched place name (e.g. "Minas" inside "Minas Tirith")
-      const pruned = rawMatches.filter(
-        (a) => !rawMatches.some((b) => b.fp.length > a.fp.length && hasWordPhrase(b.fp, a.fp)),
-      );
-      const uniquePlaces = new Set(pruned.map((x) => x.fp));
-      if (uniquePlaces.size !== 1) return null;
-      if (pruned.length === 1) return pruned[0];
-      const byBook = pruned.filter((x) => x.overlap);
-      if (byBook.length === 1) return byBook[0];
-      return null;
-    };
-
-    return scanField(ev.name) || scanField(ev.locator);
-  }
-
-  function shortNodeLabel(name) {
-    const s = String(name || "").split(/\s*\/\s*/)[0].trim();
-    return s.length > 18 ? s.split(/\s+/)[0] : s;
+    const books = new Set(ev.books || []);
+    const inVolume = out.filter((o) => (o.world.books || []).some((b) => books.has(b.title)));
+    return inVolume.length ? inVolume : out.length === 1 ? out : [];
   }
 
   function crossSheetActionsForCallout(ctx) {
-    if (!ctx || !MR.data) return [];
-    const companions = MR.companionsFor(MR.data);
-    if (!companions.length) return [];
-    const tl = companions.find((w) => w.geography?.chart === "timeline");
-    const gen = companions.find((w) => w.geography?.chart === "genealogy");
-    const geoMaps = companions.filter((w) => !MR.isDynamicChart(w));
-    const out = [];
-
-    if (ctx.kind === "gnode" && ctx.node) {
-      const n = ctx.node;
-      if (tl) {
-        const cands = canonicalNamesForNode(n);
-        const target = findTimelineTargetForFigure(cands, n.id, tl);
-        if (target) {
-          out.push(
-            `<button type="button" class="xref-btn" data-xref-action="tl-follow" data-xref-world="${esc(tl.id)}" data-xref-actor="${esc(target.actorId || "")}" data-xref-event="${esc(target.eventId || "")}" title="Follow ${esc(n.name)} on ${esc(tl.name)}">Follow on Timeline →</button>`,
-          );
-        }
-      }
-      if (geoMaps.length) {
-        const person = MR.lookupPerson?.(n.name);
-        if (person?.node?.id === n.id) {
-          const apps = MR.findAppearances?.(n.name, person) || [];
-          const first = apps.find((m) => m.mapItem && m.mapItem.id !== MR.data.id);
-          if (first) {
-            out.push(
-              `<button type="button" class="xref-btn" data-xref-action="map-route" data-xref-world="${esc(first.mapItem.id)}" data-xref-book="${first.bookIdx}" data-xref-traveler="${esc(first.name)}" title="Follow ${esc(first.name)} in ${esc(first.book.title)} on ${esc(first.mapItem.name)}">Follow on Map →</button>`,
-            );
-          }
-        }
-      }
-      return out;
+    if (!ctx || !MR.data || !MR.companionsFor(MR.data).length) return [];
+    if (ctx.kind === "gnode" && ctx.node) return alsoOn(figureOf(ctx.node));
+    if (ctx.kind === "ditem" && ctx.item) {
+      const spec = MR.data.geography.spec;
+      const mark = Array.isArray(spec) && spec.find((m) => m.id === ctx.item.id);
+      return mark && idsOf(mark).length ? alsoOn(figureOf(mark)) : [];
     }
-
     if (ctx.kind === "tevent" && ctx.event) {
       const ev = ctx.event;
-      if (gen) {
-        const matches = findGenealogyNodesForEvent(ev, MR.data, gen);
-        if (matches.length === 1) {
-          const nd = matches[0].node;
-          out.push(
-            `<button type="button" class="xref-btn" data-xref-action="gen-cone" data-xref-world="${esc(gen.id)}" data-xref-node="${esc(nd.id)}" title="Open ${esc(nd.name)} lineage cone in ${esc(gen.name)}">Lineage Cone →</button>`,
-          );
-        } else if (matches.length === 2) {
-          for (const m of matches) {
-            out.push(
-              `<button type="button" class="xref-btn" data-xref-action="gen-cone" data-xref-world="${esc(gen.id)}" data-xref-node="${esc(m.node.id)}" title="Open ${esc(m.node.name)} lineage cone in ${esc(gen.name)}">Lineage Cone · ${esc(shortNodeLabel(m.node.name))} →</button>`,
-            );
-          }
+      const companions = MR.companionsFor(MR.data);
+      const out = mapPlacesFor(ev, companions.filter((w) => !MR.isDynamicChart(w)))
+        .map((p) => row(p.world, "map-place", { place: MR.slug(p.name) }, p.name, (p.near ? "nearest mark · " : "") + MR.shortMapLabel(p.world)));
+      const tree = companions.find((w) => w.geography?.nodes);
+      if (!tree) return out;
+      const byId = new Map(timelineActorsFor(MR.data).map((a) => [fold(a.id), a]));
+      const nodes = new Map();
+      for (const a of ev.actors || []) {
+        const actor = byId.get(fold(a)) || { id: a, label: a };
+        for (const id of idsOf(actor).length ? idsOf(actor) : [undefined]) {
+          const node = nodeOf(figureOf({ ...actor, entity_id: id }), tree);
+          if (node) nodes.set(node.id, node);
         }
       }
-      if (geoMaps.length) {
-        const placeHit = findMapPlaceForEvent(ev, geoMaps);
-        if (placeHit) {
-          out.push(
-            `<button type="button" class="xref-btn" data-xref-action="map-place" data-xref-world="${esc(placeHit.world.id)}" data-xref-place="${esc(placeHit.placeName)}" title="Locate ${esc(placeHit.placeName)} on ${esc(placeHit.world.name)}">Locate on Map →</button>`,
-          );
-        }
-      }
-      return out;
+      return [...out, ...[...nodes.values()].slice(0, 6).map((n) => row(tree, "gen-cone", { node: n.id }, n.name, "Family tree"))];
     }
-
     if (ctx.kind === "stop") {
-      const visibleRoutes = Array.isArray(ctx.visibleRoutes) ? ctx.visibleRoutes : [];
-      const activeR = MR.routes?.[MR.activeRoute];
-      let primaryRoute = null;
-      if (activeR && visibleRoutes.includes(activeR)) {
-        primaryRoute = activeR;
-      } else if (visibleRoutes.length === 1) {
-        primaryRoute = visibleRoutes[0];
-      } else if (visibleRoutes.length > 1) {
-        const accounts = new Set(visibleRoutes.map((r) => (!r.members && MR.lookupPerson?.(r.name)?.account) || r.name));
-        if (accounts.size === 1) primaryRoute = visibleRoutes[0];
-      }
-
-      const person = primaryRoute && !primaryRoute.members ? MR.lookupPerson?.(primaryRoute.name) : null;
-      if (person?.item && person.item.id !== MR.data.id && person.item.geography?.chart === "genealogy") {
-        out.push(
-          `<button type="button" class="xref-btn" data-xref-action="gen-cone" data-xref-world="${esc(person.item.id)}" data-xref-node="${esc(person.node.id)}" title="Open ${esc(person.node.name)} lineage cone in ${esc(person.item.name)}">Lineage Cone →</button>`,
-        );
-      }
-      if (tl) {
-        let tlTarget = null;
-        if (primaryRoute && !primaryRoute.members) {
-          const figNames = [primaryRoute.name, ...(person?.names || [])];
-          tlTarget = findTimelineTargetForFigure(figNames, person?.node?.id || "", tl, ctx.badge?.name || "");
-        }
-        if (!tlTarget && ctx.badge?.name) {
-          tlTarget = findTimelineTargetForPlace(ctx.badge.name, tl);
-        }
-        if (tlTarget) {
-          out.push(
-            `<button type="button" class="xref-btn" data-xref-action="tl-follow" data-xref-world="${esc(tl.id)}" data-xref-actor="${esc(tlTarget.actorId || "")}" data-xref-event="${esc(tlTarget.eventId || "")}" title="Follow on ${esc(tl.name)}">Follow on Timeline →</button>`,
-          );
-        }
-      }
-      return out;
+      const visible = Array.isArray(ctx.visibleRoutes) ? ctx.visibleRoutes : [];
+      const active = MR.routes?.[MR.activeRoute];
+      const route = visible.includes(active) ? active : visible.length === 1 ? visible[0] : null;
+      if (!route || route.members) return [];
+      // A stop that already cites an event needs no second link to it.
+      const cited = new Set((route.visits?.[MR.current]?.links || []).map((l) => l.hash));
+      return alsoOn(figureOf(route), cited);
     }
-
-    return out;
+    return [];
   }
 
   function handleCrossSheetAction(btn) {
-    if (!btn) return false;
-    const d = btn.dataset;
-    const act = d.xrefAction;
-    if (!act) return false;
-    const targetWorld =
-      MR.worldsById?.get(d.xrefWorld) ||
-      MR.companionsFor(MR.data).find((w) => w.id === d.xrefWorld) ||
-      null;
-    if (!targetWorld) return false;
-
-    if (act === "tl-follow") {
-      const actorId = d.xrefActor || "";
-      const eventId = d.xrefEvent || "";
-      navigateCrossSheet(targetWorld, null, { params: { actor: actorId, event: eventId } });
-      return true;
-    }
-
-    if (act === "gen-cone") {
-      const nodeId = d.xrefNode;
-      if (!nodeId) return false;
-      navigateCrossSheet(targetWorld, null, { params: { mode: "cone", focus: nodeId, node: nodeId } });
-      return true;
-    }
-
-    if (act === "map-route") {
-      const bookIdx = Number(d.xrefBook);
-      const trav = d.xrefTraveler || "";
-      const preBook = targetWorld.books?.[bookIdx];
-      navigateCrossSheet(
-        targetWorld,
-        (loaded) => {
-          const b = loaded.books?.[bookIdx];
-          if (!preBook && b) {
-            if (trav) MR.previousName = trav;
-            MR.selectMap(loaded, b.series, b.title);
-          }
-        },
-        preBook
-          ? { series: preBook.series, bookTitles: preBook.title, previousName: trav }
-          : { previousName: trav },
-      );
-      return true;
-    }
-
-    if (act === "map-place") {
-      const placeName = d.xrefPlace || "";
-      if (!placeName) return false;
-      navigateCrossSheet(targetWorld, () => {
-        const det = MR.data.places?.details?.[placeName];
-        const setl = MR.data.places?.settlements?.[placeName];
-        const rawPt = det ? (Array.isArray(det) ? det.slice(0, 2) : det.at) : setl ? (Array.isArray(setl) ? setl.slice(0, 2) : setl.at) : null;
-        const pt = rawPt || MR.trips?.position?.(MR.data, placeName);
-        if (pt && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) {
-          MR.frame = MR.clampBoxToWorldAndPanel([pt[0] - 110, pt[1] - 74, 220, 148], pt);
-          MR.fit?.(MR.frame, true);
-          MR.showToast(`Located ${placeName} on ${targetWorld.name || targetWorld.id}`, 2600);
-        }
-      });
-      return true;
-    }
-
-    return false;
+    const d = btn?.dataset;
+    const target = d && (MR.worldsById?.get(d.xrefWorld) || MR.companionsFor(MR.data).find((w) => w.id === d.xrefWorld));
+    if (!target) return false;
+    const params = {
+      "tl-follow": { actor: d.xrefActor, event: d.xrefEvent },
+      "gen-cone": { mode: "cone", focus: d.xrefNode, node: d.xrefNode },
+      "board-item": { item: d.xrefItem },
+      "map-route": { volumes: d.xrefBooks, journey: d.xrefTraveler },
+      "map-place": { place: d.xrefPlace },
+    }[d.xrefAction];
+    if (!params) return false;
+    navigateCrossSheet(target, null, { params });
+    return true;
   }
 
   MR.defaultDynamicViewFor = defaultDynamicViewFor;
@@ -2865,6 +2716,7 @@
   MR.navigateCrossSheet = navigateCrossSheet;
   MR.navigateBack = navigateBack;
   MR.crossSheetActionsForCallout = crossSheetActionsForCallout;
+  MR.presentEvents = (source, timeline) => presentEvents(figureOf(source), timeline);
   MR.handleCrossSheetAction = handleCrossSheetAction;
   MR.bindDynamicEvents = bindDynamicEvents;
 })(_MR);

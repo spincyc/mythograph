@@ -443,9 +443,21 @@ const AtlasBoard = ((S, registry, late) => {
   // ── Drawing ──
   const trace = (pts, closed) => "M" + pts.map(p => p.map(v => Math.round(v * 10) / 10).join(" ")).join("L") + (closed ? "Z" : "");
 
-  function painter(scene, c) {
+  // Engraved emblems need three values of one tint. At standard 3 a filled shape without a
+  // line takes them from its weight: 1 the middle, 2 the deep one, 3 the color of the pen.
+  // On dark paper the light still falls on the pale planes, so the deep ones sink into the paper.
+  function engraved(T, name, weight) {
+    const h = T.hue(name), ink = name === "ink";
+    if (weight >= 3) return h.line;
+    if (T.ink) return weight >= 2 ? "#161616" : weight >= 1 ? "#a9a9a9" : "#f4f4f4";
+    if (T.dark) return weight >= 2 ? (ink ? colorMix(T.paper, "#000000", 0.35) : colorMix(T.paper, h.line, 0.1)) : colorMix(T.panel, h.line, weight >= 1 ? 0.42 : 0.72);
+    return weight >= 2 ? (ink ? h.line : colorMix(h.line, "#1c120a", 0.25)) : weight >= 1 ? colorMix(h.wash, h.line, 0.22) : colorMix(T.panel, h.wash, 0.42);
+  }
+
+  function painter(scene, c, standard) {
     const T = palette(c), made = new Set();
-    const inked = name => T[name] || T.hue(name).line;
+    // T.ink says that the paper is ink, so at standard 3 the tint of that name goes round it.
+    const inked = name => (standard === 3 && name === "ink" ? null : T[name]) || T.hue(name).line;
     function ruling(name, fine) {
       const id = "board_" + name + (fine ? "_fine" : "");
       if (!made.has(id)) scene.pattern(id, { spacing: fine ? 3.4 : 7, width: fine ? 0.9 : 0.6, op: fine ? 0.95 : 0.34, color: "#161616", ...rulings[name], ...(fine ? { r: 0.8 } : {}) });
@@ -499,7 +511,7 @@ const AtlasBoard = ((S, registry, late) => {
       scene.arrow(...end, Math.atan2(end[1] - back[1], end[0] - back[0]), { len, halfW: 2.9 + weight * 0.9, fill: T.hue(name).line, layer });
       return cut([...pts].reverse(), len * 0.8)[1].reverse();
     }
-    return { T, area, words, stroke, spot, tip, inked };
+    return { T, area, words, stroke, spot, tip, inked, standard };
   }
 
   const draw = {
@@ -558,6 +570,7 @@ const AtlasBoard = ((S, registry, late) => {
         }
       });
       if (m.fill === "paper") scene.path(m.d, { fill: p.T.panel, layer: "nodes" });
+      else if (m.fill && p.standard === 3) scene.path(m.d, { fill: engraved(p.T, m.fill, m.line === "none" ? m.weight ?? 0 : 0), layer: "nodes" });
       else if (m.fill) p.area(st => scene.path(m.d, st), m.fill, { card: true, layer: "nodes" });
       if (m.line !== "none") p.stroke(null, { tint: m.tint, line: m.line, weight: m.weight ?? 1.3, d: m.d }, "nodes");
     },
@@ -704,7 +717,7 @@ const AtlasBoard = ((S, registry, late) => {
     const rawMarks = Array.isArray(spec) ? spec : [];
     const { marks: shown, triggers, state, explicitAll } = resolveBoardMarks(rawMarks, geo, view);
     const focus = state.focus;
-    const p = painter(scene, c), laid = layout(shown, about(geo, data));
+    const p = painter(scene, c, geo?.standard), laid = layout(shown, about(geo, data));
     const keep = focus ? lit(laid, focus) : null;
     const books = view?.activeBooks?.length ? new Set(view.activeBooks) : null;
     ground(scene, p.T);

@@ -161,9 +161,9 @@
     const hash = MR.formatHashRoute(trip?.sheet || sheet, visit && !trip ? { visit } : null);
     if (!await MR.openReading(hash, { fromHash: true })) return;
     settle(hash);
-    const volume = trip?.book || !visit && MR.data.books.find(b => b.title === book);
+    // The open sheet leaves out volumes the reader has not reached.
+    const volume = MR.data.books.find(b => b.title === (trip?.book.title ?? (visit ? null : book)));
     if (!volume) return;
-    if (volume.series && volume.series !== MR.activeSeries) MR.selectSeries(volume.series);
     if (trip) {
       MR.routes = [];
       MR.previousName = trip.label;

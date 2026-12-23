@@ -5,6 +5,7 @@ const AtlasTerrain = ((base) => {
     buildPolyMask,
     catmullRomCubics,
     closestOnEdgeIndex,
+    closestOnPoly,
     contains,
     cubicsToPath,
     group,
@@ -201,6 +202,115 @@ const AtlasTerrain = ((base) => {
     }
     out.sort((a, b) => a[1] - b[1]);
     return out;
+  }
+
+  // Standard 3. A range that keeps to its own line whichever way it runs: crests swell to
+  // the middle and step from side to side, shoulders stand between them, foothills lie
+  // outside, and no peak may hide the one behind it. taken holds the coarser tiers.
+  const PEAK_BANDS = [
+    [{ gap: 16, off: 0, wide: 6, size: [0.8, 1.5] }, { gap: 13, off: 11, wide: 7, size: [0.44, 0.78] }, { gap: 14, off: 21, wide: 10, size: [0.32, 0.56], foot: true }],
+    [{ gap: 7, off: 7, wide: 8, size: [0.4, 0.66] }, { gap: 9, off: 27, wide: 11, size: [0.3, 0.46], foot: true }],
+    [{ gap: 4.5, off: 9, wide: 18, size: [0.26, 0.44] }],
+  ];
+  function rangePeaks(ridges, scale, lod, clear, taken) {
+    const rnd = random(lod === 0 ? 70 : lod === 1 ? 701 : 702), out = [];
+    const placed = taken.map((p) => [p[0], p[1], p[2] / scale, p[3]]);
+    const lines = ridges.map((ridge) => {
+      const run = [0];
+      for (let i = 1; i < ridge.length; i++) run.push(run[i - 1] + Math.hypot(ridge[i][0] - ridge[i - 1][0], ridge[i][1] - ridge[i - 1][1]));
+      return { ridge, run, long: run[run.length - 1] };
+    });
+    for (const band of PEAK_BANDS[lod]) {
+      for (const { ridge, run, long } of lines) {
+        if (long < 1) continue;
+        let hand = rnd() < 0.5 ? 1 : -1, i = 1;
+        for (let s = (rnd() * band.gap * scale) / 2; s <= long; s += band.gap * scale * (0.75 + rnd() * 0.5)) {
+          while (i < ridge.length - 1 && run[i] < s) i++;
+          const a = ridge[i - 1], b = ridge[i], l = run[i] - run[i - 1] || 1, t = (s - run[i - 1]) / l;
+          const tx = (b[0] - a[0]) / l, ty = (b[1] - a[1]) / l, steep = Math.abs(ty);
+          const swell = 0.62 + 0.38 * Math.sin(Math.PI * Math.min(1, Math.max(0, s / long))) ** 0.6;
+          for (const side of band.off ? [hand, -hand] : [hand]) {
+            if (band.off && rnd() < 0.18) continue;
+            const across = (side * (band.off + (band.off ? 0 : 5.5 * steep)) + (rnd() - 0.5) * band.wide) * scale;
+            const x = a[0] + (b[0] - a[0]) * t - ty * across, y = a[1] + (b[1] - a[1]) * t + tx * across + (band.off ? 2 * scale : 0);
+            const size = (band.size[0] + (band.size[1] - band.size[0]) * rnd()) * (band.foot ? 1 : swell);
+            // Glyphs are far wider than they are high, so neighbours need less room up and down the page.
+            const seen = new Set(), first = Math.floor(rnd() * 6);
+            let crowded = false;
+            for (const q of placed) {
+              const dx = Math.abs(q[0] - x) / scale, dy = Math.abs(q[1] - y) / scale, r = (q[2] + size) / 2;
+              if (dx > 60 || dy > 40) continue;
+              if ((dx / (17 * r)) ** 2 + (dy / (12.5 * r)) ** 2 < 1) { crowded = true; break; }
+              if (dx < 14 * r && dy < 30 * r) seen.add(q[3]);
+            }
+            // No peak repeats one that it stands over or under.
+            const kind = (band.foot ? [6 + (first % 2), 7 - (first % 2)] : [0, 1, 2, 3, 4, 5].map((k) => (k + first) % 6)).find((k) => !seen.has(k));
+            if (crowded || kind === undefined) continue;
+            if (!clear(x, y, size * scale)) continue;
+            placed.push([x, y, size, kind]);
+            out.push([x, y, size * scale, kind, lod]);
+          }
+          hand = -hand;
+        }
+      }
+    }
+    return out.sort((a, b) => a[1] - b[1]);
+  }
+
+  // Standard 3. The points of a river with how far each lies along it, 0 to 1, and the
+  // width of its mouth beside the longest rivers on the sheet.
+  function taperOf(pts, len) {
+    let run = 0;
+    return { at: pts.map((p, i) => (i ? (run += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1])) / len : 0)), mouth: Math.min(1, 0.5 + len / 700) };
+  }
+  function sideOf(pts, at, reach) {
+    return pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = reach(at[i]);
+      return [p[0] - ((b[1] - a[1]) / l) * w, p[1] + ((b[0] - a[0]) / l) * w];
+    });
+  }
+
+  // Standard 3. Woods seen from above: the outline and the crowns that fill it, all wound
+  // one way so that they fill as one shape.
+  function canopy(polys, scale) {
+    const rnd = random(4127), out = [];
+    for (const poly of polys) {
+      let area = 0;
+      poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length]; area += p[0] * q[1] - q[0] * p[1]; });
+      const turn = area < 0 ? -1 : 1, box = polyBox(poly), step = Math.max(8.5, 10.5 * Math.sqrt(scale));
+      out.push(poly);
+      for (let y = box[1], row = 0; y <= box[3]; y += step * 0.8, row++) {
+        for (let x = box[0] + (row % 2) * step * 0.5; x <= box[2]; x += step) {
+          const cx = x + (rnd() - 0.5) * step * 0.7, cy = y + (rnd() - 0.5) * step * 0.6, r = step * (0.36 + rnd() * 0.3);
+          // Close along the edge, where crowns make the outline, and scattered within.
+          if (!contains(poly, cx, cy) || (closestOnPoly(poly, cx, cy).dist > step * 0.8 && rnd() < 0.62)) continue;
+          const crown = [];
+          for (let k = 0; k < 7; k++) {
+            const a = (turn * k * Math.PI * 2) / 7, q = r * (0.85 + rnd() * 0.35);
+            crown.push([cx + q * Math.cos(a), cy + q * 0.86 * Math.sin(a)]);
+          }
+          out.push(crown);
+        }
+      }
+    }
+    return out;
+  }
+
+  // The same smooth curve as smoothPolyPath in about half the bytes, for a coast of a thousand points.
+  function finePath(points, closed) {
+    const n = points.length;
+    if (n < 3) return pointsToPath(points, closed);
+    const ten = (v) => Math.round(v * 10), say = (v) => { const t = String(v / 10); return t.replace(/^(-?)0\./, "$1."); };
+    let x = ten(closed ? (points[n - 1][0] + points[0][0]) / 2 : points[0][0]), y = ten(closed ? (points[n - 1][1] + points[0][1]) / 2 : points[0][1]);
+    let d = `M${say(x)} ${say(y)}q`, first = true;
+    const pair = (px, py) => { const a = say(px - x), b = say(py - y); const t = (first || a[0] === "-" ? a : " " + a) + (b[0] === "-" ? b : " " + b); first = false; return t; };
+    for (let i = closed ? 0 : 1; i < (closed ? n : n - 1); i++) {
+      const p = points[i], q = points[(i + 1) % n], last = !closed && i === n - 2, ex = ten(last ? q[0] : (p[0] + q[0]) / 2), ey = ten(last ? q[1] : (p[1] + q[1]) / 2);
+      d += pair(ten(p[0]), ten(p[1])) + pair(ex, ey);
+      x = ex;
+      y = ey;
+    }
+    return closed ? d + "Z" : d;
   }
 
   function clearMaskRows(mask, box, w = 1400, h = 960) {
@@ -422,15 +532,18 @@ const AtlasTerrain = ((base) => {
   function populateLod(geom, targetLod, lakeMask, lakeEdgeIdx, forestMask, edgeOut) {
     const input = geom._lodInput;
     if (!input) return geom;
-    const { ridges, scale, survey, forestDensity } = input;
-    const cur = geom._maxLod ?? 0;
+    const { ridges, scale, survey, forestDensity, clearPeak } = input;
+    const cur = geom._maxLod ?? 0, woods = geom._woods || geom.forestPolys;
+    const peaksOf = (lod) => clearPeak
+      ? rangePeaks(ridges, scale, lod, clearPeak, geom.peaksByLod.slice(0, lod).flat())
+      : generatePeaksLod(ridges, scale, lod, geom.hasCoast, geom._landMask, lakeMask, lakeEdgeIdx, edgeOut);
 
     if (cur < 1 && targetLod >= 1) {
-      geom.peaksByLod[1] = generatePeaksLod(ridges, scale, 1, geom.hasCoast, geom._landMask, lakeMask, lakeEdgeIdx, edgeOut);
+      geom.peaksByLod[1] = peaksOf(1);
       if (!survey && geom.forestPolys.length) {
         geom.treesByLod[1] = generateTreesLod(
-          geom.forestPolys,
-          geom.forestBoxes,
+          woods,
+          woods.map(polyBox),
           scale,
           1,
           geom.hasCoast,
@@ -444,7 +557,7 @@ const AtlasTerrain = ((base) => {
       }
     }
     if (cur < 2 && targetLod >= 2) {
-      geom.peaksByLod[2] = generatePeaksLod(ridges, scale, 2, geom.hasCoast, geom._landMask, lakeMask, lakeEdgeIdx, edgeOut);
+      geom.peaksByLod[2] = peaksOf(2);
     }
 
     geom._maxLod = Math.max(cur, targetLod);
@@ -462,7 +575,7 @@ const AtlasTerrain = ((base) => {
     const lakeMask = geom.lakePolys?.length ? buildPolyMask(geom.lakePolys) : null;
     const lakeEdgeIdx = geom.lakePolys?.length ? buildEdgeIndex(geom.lakePolys, 32) : null;
     const needTrees = (geom._maxLod ?? 0) < 1 && clamped >= 1 && !geom.survey && geom.forestPolys?.length;
-    const forestMask = needTrees ? buildPolyMask(geom.forestPolys) : null;
+    const forestMask = needTrees ? buildPolyMask(geom._woods || geom.forestPolys) : null;
     const edgeOut = { d2: 0, qx: 0, qy: 0, t: 0 };
     return populateLod(geom, clamped, lakeMask, lakeEdgeIdx, forestMask, edgeOut);
   }
@@ -488,15 +601,17 @@ const AtlasTerrain = ((base) => {
     }
 
     const survey = !!geo.survey;
+    // The kit has shaped the ground of a standard 3 sheet, and its routes, names and relief agree with it.
+    const fine = geo.standard === 3 && !survey, exact = survey || fine;
     const coastTagged = hasCoast
       ? land.coast.map((p) => {
-          const raw = survey ? p : organicPoints(p, coastRand, 0.28, true, 2.7, "coast");
+          const raw = exact ? p : organicPoints(p, coastRand, 0.28, true, 2.7, "coast");
           return clipToPanel(raw, p);
         })
       : [];
     const coastPolys = coastTagged.map((c) => c.pts);
     const coastBoxes = coastPolys.map(polyBox);
-    const polyPath = (p) => (survey ? pointsToPath(p, true) : smoothPolyPath(p, true));
+    const polyPath = (p) => (survey ? pointsToPath(p, true) : fine ? finePath(p, true) : smoothPolyPath(p, true));
     const coastPath = hasCoast ? coastPolys.map(polyPath).join("") : "M-100,-100H1500V1060H-100Z";
     const panelCoastPaths = hasPanels
       ? cells.map((_, pi) => coastTagged.filter((c) => c.panel === pi).map((c) => polyPath(c.pts)).join(""))
@@ -506,7 +621,7 @@ const AtlasTerrain = ((base) => {
 
     const lakeRand = random(5113);
     const lakeTagged = land.lakes.map((p) => {
-      const raw = survey ? p : organicPoints(p, lakeRand, 0.24, true, 3.0, "lake");
+      const raw = exact ? p : organicPoints(p, lakeRand, 0.24, true, 3.0, "lake");
       return clipToPanel(raw, p);
     });
     const lakePolys = lakeTagged.map((l) => l.pts);
@@ -522,12 +637,12 @@ const AtlasTerrain = ((base) => {
     const riverGeoms = land.rivers
       .map((raw) => {
         const pi = hasPanels ? cellIndexForPts(raw, cells) : 0;
-        let pts = survey ? raw.slice() : organicPoints(raw, riverRand, 0.17, false, 3.2, "river");
+        let pts = exact ? raw.slice() : organicPoints(raw, riverRand, 0.17, false, 3.2, "river");
         if (hasPanels) {
           const clipped = clipPolylineToRect(pts, bleedRects[pi]);
           if (clipped.length >= 2) pts = clipped;
         }
-        if (!survey && pts.length >= 2 && hasCoast) {
+        if (!exact && pts.length >= 2 && hasCoast) {
           const end = pts[pts.length - 1], prev = pts[pts.length - 2];
           if (maskTest(coastMask, end[0], end[1])) {
             const snapped = snapEndpoint(end, prev, coastEdgeIdx, lakeEdgeIdx, edgeOut);
@@ -539,6 +654,11 @@ const AtlasTerrain = ((base) => {
           }
         }
         const len = polyLength(pts);
+        if (fine && len > 1) {
+          // Out, back and out again, further apart as the river grows: one pen that draws a taper.
+          const taper = taperOf(pts, len), wide = (t) => 0.62 * taper.mouth * t;
+          return { pts, len, taper, tiers: [[...sideOf(pts, taper.at, wide), ...sideOf(pts, taper.at, (t) => -wide(t)).reverse(), ...pts.slice(1)], null, null], _panel: pi };
+        }
         const tiers = splitTaper(pts);
         return { pts, len, tiers, _panel: pi };
       })
@@ -546,7 +666,7 @@ const AtlasTerrain = ((base) => {
 
     const forestRand = random(37);
     const forestTagged = land.forests.map((p) => {
-      const raw = survey ? p : organicPoints(p, forestRand, 0.34, true, 3.4, "forest");
+      const raw = exact ? p : organicPoints(p, forestRand, 0.34, true, 3.4, "forest");
       return clipToPanel(raw, p);
     });
     const forestPolys = forestTagged.map((f) => f.pts);
@@ -559,7 +679,7 @@ const AtlasTerrain = ((base) => {
 
     const desertRand = random(8819);
     const desertTagged = (land.deserts || []).map((p) => {
-      const raw = survey ? p : organicPoints(p, desertRand, 0.3, true, 4.0, "desert");
+      const raw = exact ? p : organicPoints(p, desertRand, 0.3, true, 4.0, "desert");
       return clipToPanel(raw, p);
     });
     const desertPolys = desertTagged.map((d) => d.pts);
@@ -572,7 +692,7 @@ const AtlasTerrain = ((base) => {
 
     const marshRand = random(9127);
     const marshTagged = (land.marshes || []).map((p) => {
-      const raw = survey ? p : organicPoints(p, marshRand, 0.3, true, 4.0, "marsh");
+      const raw = exact ? p : organicPoints(p, marshRand, 0.3, true, 4.0, "marsh");
       return clipToPanel(raw, p);
     });
     const marshPolys = marshTagged.map((m) => m.pts);
@@ -672,7 +792,13 @@ const AtlasTerrain = ((base) => {
     const sqrtScale = Math.sqrt(scale);
 
     // LOD 0 peaks (primary spine + flanking foothills); LOD 1/2 populated immediately if targetLod > 0 or lazily via ensureLod().
-    const peaksLod0 = generatePeaksLod(land.ridges, scale, 0, hasCoast, coastMask, lakeMask, lakeEdgeIdx, edgeOut);
+    const clearPeak = fine
+      ? (x, y, sz) =>
+          x > 20 + 20 * sz && x < 1380 - 20 * sz && y > 20 + 22 * sz && y < 940 &&
+          (!hasCoast || (maskTest(coastMask, x, y) && maskTest(coastMask, x - 9 * sz, y) && maskTest(coastMask, x + 9 * sz, y))) &&
+          !(lakeMask && (maskTest(lakeMask, x, y) || maskTest(lakeMask, x, y - 14 * sz) || closestOnEdgeIndex(lakeEdgeIdx, x, y, 10.5 * scale, edgeOut)))
+      : null;
+    const peaksLod0 = fine ? rangePeaks(land.ridges, scale, 0, clearPeak, []) : generatePeaksLod(land.ridges, scale, 0, hasCoast, coastMask, lakeMask, lakeEdgeIdx, edgeOut);
 
     // Rolling hills, downs & escarpment hummocks (non-alpine terrain feature)
     const hillRand = random(4409);
@@ -812,8 +938,16 @@ const AtlasTerrain = ((base) => {
       }
     }
 
+    if (fine) {
+      // Names keep off these. They travel with the roads, which every painter hands to the label solver.
+      const there = (pts) => [...pts, ...pts.slice(1, -1).reverse()];
+      const inked = [...riverGeoms.map((r) => there(r.pts)), ...roadGeoms.filter((r) => r.minZoom <= 1.8).map((r) => there(r.cubics.length ? sampleCubics(r.cubics, 6).map((q) => [q.x, q.y]) : r.points))];
+      Object.defineProperty(roadGeoms, "_ground", { value: { shore: buildEdgeIndex([...coastPolys, ...lakePolys], 32), inked: buildEdgeIndex(inked, 32), blocks: (geo.structures || []).filter((s) => s.kind === "facet").map((s) => [polyBox(s.points), polyArea(s.points)]).filter(([b, area]) => b[2] - b[0] > 30 && b[3] - b[1] > 30 && area > 0.35 * (b[2] - b[0]) * (b[3] - b[1])).map(([b]) => b) } });
+    }
+    const crowns = fine && forestPolys.length ? canopy(forestPolys, scale) : null;
     const geom = {
       survey,
+      fine,
       hasCoast,
       panelCells: hasPanels ? cells : null,
       panelCoastPaths,
@@ -828,9 +962,10 @@ const AtlasTerrain = ((base) => {
       lakeBoxes,
       lakePath,
       riverGeoms,
-      forestPolys,
-      forestBoxes,
+      forestPolys: crowns || forestPolys,
+      forestBoxes: crowns ? crowns.map(polyBox) : forestBoxes,
       forestPath,
+      _woods: forestPolys,
       desertPolys,
       desertBoxes,
       desertPath,
@@ -852,7 +987,7 @@ const AtlasTerrain = ((base) => {
       grass,
       _landMask: coastMask,
       _maxLod: 0,
-      _lodInput: { ridges: land.ridges, scale, survey, forestDensity },
+      _lodInput: { ridges: land.ridges, scale, survey, forestDensity, clearPeak },
     };
 
     if (targetLod > 0) {
@@ -939,7 +1074,7 @@ const AtlasTerrain = ((base) => {
           })
           .join("")
       : geom.forestPath
-        ? path(geom.forestPath, 'id="forests"')
+        ? path(geom.fine && c.modern ? geom.forestPolys.map((p) => finePath(p, true)).join("") : geom.forestPath, 'id="forests"')
         : "";
     const blockDefs = hasBlocks
       ? `<pattern id="blkDiag" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 3.25H6.5" stroke="${c.pen}" stroke-width=".46" opacity="${c.ink ? 0.24 : 0.165}"/></pattern>` +
@@ -1067,7 +1202,13 @@ const AtlasTerrain = ((base) => {
   function riversMarkup(c, riverGeoms) {
     const rw = c.weights.river;
     const tiers = ["", "", ""];
+    let tapered = "";
     for (const r of riverGeoms) {
+      if (r.taper) {
+        const wide = (t) => (rw * (0.6 + (1.54 * r.taper.mouth - 0.6) * t)) / 2;
+        tapered += finePath([...sideOf(r.pts, r.taper.at, wide), ...sideOf(r.pts, r.taper.at, (t) => -wide(t)).reverse()], true);
+        continue;
+      }
       const [p0, p1, p2] = r.tiers;
       if (p0) tiers[0] += smoothPolyPath(p0, false);
       if (p1) tiers[1] += smoothPolyPath(p1, false);
@@ -1076,6 +1217,10 @@ const AtlasTerrain = ((base) => {
     const widths = [rw * 0.62, rw * 1.0, rw * 1.54];
     const haloOp = c.modern ? ".20" : c.ink ? ".76" : ".58";
     let halo = "", ink = "";
+    if (tapered) {
+      halo += path(tapered, `stroke="${c.paper}" stroke-width="${c.modern ? 1 : 1.4}" opacity="${haloOp}"`);
+      ink += path(tapered, `fill="${c.water}"`);
+    }
     for (let i = 0; i < 3; i++) {
       if (!tiers[i]) continue;
       halo += path(tiers[i], `stroke="${c.paper}" stroke-width="${round(widths[i] + (c.modern ? 1.0 : 1.4))}" opacity="${haloOp}"`);
@@ -1361,7 +1506,7 @@ const AtlasTerrain = ((base) => {
               use(forestRef, 0, 0, 1, `fill="${c.forest}" opacity=".32"`) +
               use(forestRef, 0, 0, 1, 'fill="url(#reliefForest)" stroke="none"') +
               use(forestRef, 0, 0, 1, `fill="none" stroke="${c.forest}" stroke-width="5.2" opacity=".14" stroke-linejoin="round"`) +
-              use(forestRef, 0, 0, 1, `fill="none" stroke="${c.green}" stroke-width=".7" opacity=".34" stroke-linejoin="round"`);
+              use(forestRef, 0, 0, 1, `fill="none" stroke="${c.green}" stroke-width="${geom.fine ? 0.55 : ".7"}" opacity=".34" stroke-linejoin="round"`);
           } else {
             body +=
               use(forestRef, 0, 0, 1, `fill="${c.forest}" opacity=".36"`) +

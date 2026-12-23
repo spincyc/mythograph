@@ -560,6 +560,9 @@ var _MR = (() => {
     i: "item",
     e: "event",
     n: "node",
+    j: "journey",
+    at: "at",
+    pl: "place",
     m: "mode",
     p: "proj",
     t: "step",
@@ -684,6 +687,11 @@ var _MR = (() => {
           params.booksIdx = bMatch[1];
           continue;
         }
+        // A volume by name. Positions stay readable, but a new link never uses one.
+        if (seg.startsWith("b:")) {
+          params.volumes = safeDecode(seg.slice(2));
+          continue;
+        }
         const colon = seg.indexOf(":");
         if (colon > 0) {
           const shortKey = seg.slice(0, colon);
@@ -766,12 +774,15 @@ var _MR = (() => {
     if (visit?.id) {
       segs.push("v:" + encodeURIComponent(visit.id));
     } else if (MR.selectedBooks?.length && w.books?.length) {
-      const idxs = MR.selectedBooks
-        .map((b) => w.books.indexOf(b))
-        .filter((i) => i >= 0)
-        .sort((a, b) => a - b);
-      if (idxs.length) segs.push("b" + idxs.join(","));
+      const volumes = MR.formatVolumes(w, MR.selectedBooks);
+      if (volumes) segs.push("b:" + volumes);
+      const journey = MR.usesJourneyOverlay?.(w) !== false && MR.formatJourney();
+      if (journey) {
+        segs.push("j:" + journey.journey);
+        if (journey.at) segs.push("at:" + journey.at);
+      }
     }
+    if (MR.activePlace) segs.push("pl:" + MR.slug(MR.activePlace));
 
     // Non-default style
     const defaultStyle =
@@ -807,6 +818,123 @@ var _MR = (() => {
     const camSuffix = cam ? `@${cam.x},${cam.y},${cam.z}` : "";
 
     return "#" + segs.join("/") + camSuffix;
+  };
+
+  // ── Names that stay the same when a list is reordered ──
+
+  MR.slug = (text) => fold(text).normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+
+  // The sheet as it was published. A view for one reader can hold fewer volumes.
+  const published = (w) => w?._from || w;
+
+  // Neighbours in the published list are written as "first..last".
+  MR.formatVolumes = function formatVolumes(w, books) {
+    const all = published(w).books || [];
+    const at = [...new Set(books.map((b) => all.indexOf(b)).filter((i) => i >= 0))].sort((a, b) => a - b);
+    const runs = [];
+    for (const i of at) {
+      const run = runs.at(-1);
+      if (run && i === run[1] + 1) run[1] = i;
+      else runs.push([i, i]);
+    }
+    return runs.map(([a, b]) => b - a > 1 ? MR.slug(all[a].title) + ".." + MR.slug(all[b].title)
+      : all.slice(a, b + 1).map((x) => MR.slug(x.title)).join(",")).join(",");
+  };
+
+  // Volumes named by an address. Positions from older links count the
+  // published list, which only ever grows at its end.
+  MR.volumesFrom = function volumesFrom(w, { volumes, booksIdx } = {}) {
+    const all = published(w)?.books || [];
+    if (volumes) {
+      const at = (name) => all.findIndex((b) => MR.slug(b.title) === MR.slug(name));
+      return [...new Set(String(volumes).split(",").flatMap((part) => {
+        const [a, b = a] = part.split("..").map(at);
+        return a < 0 || b < 0 ? [] : all.slice(Math.min(a, b), Math.max(a, b) + 1);
+      }))];
+    }
+    return [...new Set(String(booksIdx || "").split(",").filter(Boolean).map((i) => all[Number(i)]).filter(Boolean))];
+  };
+
+  // The journeys on show and the current stop. A stop is named by its place,
+  // with a count only when the journey returns there.
+  MR.formatJourney = function formatJourney() {
+    const shown = (MR.routes || []).filter((r) => !r.isBranch);
+    if (!shown.length) return null;
+    const route = MR.routes[MR.activeRoute];
+    const names = [route, ...shown.filter((r) => r !== route)].filter(Boolean).map((r) => MR.slug(r.name)).join(",");
+    const stop = route?.stops[MR.current];
+    if (!stop) return { journey: names };
+    const nth = route.stops.slice(0, MR.current + 1).filter((s) => s === stop).length;
+    return { journey: names, at: MR.slug(stop) + (nth > 1 ? "~" + nth : "") };
+  };
+
+  MR.stopFrom = function stopFrom(route, at) {
+    const [slug, nth = "1"] = String(at || "").split("~");
+    let seen = 0;
+    return route ? route.stops.findIndex((s) => MR.slug(s) === slug && ++seen === Number(nth)) : -1;
+  };
+
+  // ── How far this reader has read ──
+
+  const lib = () => typeof MythographSeries !== "undefined" ? MythographSeries : null;
+  const session = new Map();
+  let reads;
+  const orders = new Map();
+  const views = new WeakMap();
+
+  const storedRead = (title) => {
+    if (session.has(title)) return session.get(title);
+    if (!lib() || typeof localStorage === "undefined") return null;
+    try {
+      reads ??= lib().store(localStorage);
+      return reads.get(title);
+    } catch {
+      return null; // Storage can be refused outright.
+    }
+  };
+
+  // Volumes of a collection in the order they are read.
+  MR.readingOrder = function readingOrder(title = MR.data?.title) {
+    if (!lib()) return [];
+    const shelf = (MR.shelves?.get(title) || []).filter((w) => Array.isArray(w.books));
+    const key = shelf.map((w) => w.id).join();
+    if (orders.get(title)?.key !== key) orders.set(title, { key, list: lib().readingOrder(shelf) });
+    return orders.get(title).list;
+  };
+
+  // null means that everything is on show.
+  MR.readThrough = function readThrough(title = MR.data?.title) {
+    const volume = storedRead(title);
+    if (!volume) return null;
+    const order = MR.readingOrder(title);
+    const index = order.indexOf(volume);
+    return index < 0 || index >= order.length - 1 ? null : { volume, index, order };
+  };
+
+  // The sheet as this reader may see it. Every form, list, search and link
+  // reads from here, so one rule covers all of them.
+  MR.shown = function shown(w) {
+    const full = published(w);
+    if (!full?.books || !full.places) return full;
+    const read = MR.readThrough(full.title);
+    if (!read) return full;
+    const key = read.volume + "|" + read.order.length;
+    if (views.get(full)?.key !== key) {
+      views.set(full, { key, view: lib().maskWorld(full, read.order, read.index) });
+    }
+    return views.get(full).view;
+  };
+
+  // Titles of the collections the reader is part-way through.
+  MR.partlyRead = function partlyRead() {
+    return [...(MR.shelves?.keys() || [])].filter(storedRead);
+  };
+
+  MR.saveReadThrough = function saveReadThrough(title, volume) {
+    session.set(title, volume || null);
+    try {
+      if (lib() && typeof localStorage !== "undefined") (reads ??= lib().store(localStorage)).set(title, volume || null);
+    } catch {} // The choice still holds for this visit.
   };
 
   MR.replaceHashRaw = function replaceHashRaw(nextHash) {

@@ -317,7 +317,138 @@ const AtlasTimeline = ((base, layout) => {
     return axSvg;
   }
 
+  // ── Standard 3: the engraved chart ──
+  // The layout lists paths and words in named inks. Both painters read that
+  // list, so the printed plate and the live reader cannot drift apart.
+  const FONT_SCALE_TITLE = 27;
+  function tone(c, name) {
+    if (!name) return "none";
+    if (name === "date") return dateColor(c);
+    if (name[0] !== "#") return c[name] || c.pen;
+    if (c.ink) return c.pen;
+    if (!c.dark) return name;
+    // A tint chosen for pale paper is lifted towards white on a dark one.
+    const n = parseInt(name.length === 4 ? name.slice(1).replace(/./g, "$&$&") : name.slice(1), 16);
+    return "#" + [16, 8, 0].map((s) => Math.round(((n >> s) & 255) * 0.6 + 102).toString(16).padStart(2, "0")).join("");
+  }
+  const LAYER_SWITCH = { eras: "boundaries", tracks: "terrain", grid: "terrain", spans: "networks", links: "networks", events: "settlements", axis: "ornaments", frame: "ornaments" };
+
+  // What to draw now, with colours and faintness settled for this style.
+  function engravedItems(c, geom, data, opts = {}) {
+    const disp = opts.displayOpts || null, zoom = opts.zoomRatio ?? 1, region = opts.timelineSlice?.region;
+    const dimOf = new Map();
+    const faint = (of) => {
+      if (!of || of[0] === "cluster") return false;
+      if (!dimOf.has(of[1])) dimOf.set(of[1], itemDimmed(of[0], of[1], opts.activeBooks || null, geom));
+      return dimOf.get(of[1]);
+    };
+    const shown = [...titleItems(data, geom), ...geom.engraving].filter((it) => {
+      if (c.layers[it.layer] === false || (disp && disp[LAYER_SWITCH[it.layer]] === false)) return false;
+      if ((it.minZoom ?? 1) > zoom || (it.maxZoom !== undefined && zoom >= it.maxZoom)) return false;
+      return !region || it.text === undefined || (it.x >= region[0] && it.x <= region[0] + region[2]);
+    });
+    return shown.map((it) => ({
+      ...it,
+      fill: it.text !== undefined ? tone(c, it.ink || "pen") : tone(c, it.fill),
+      stroke: tone(c, it.stroke),
+      dash: (c.ink && it.inkDash) || it.dash,
+      opacity: round((it.op ?? 1) * (it.layer === "tracks" && it.fill && c.dark ? 1.6 : 1) * (faint(it.of) ? 0.22 : 1) * 100) / 100,
+      weight: it.italic ? 600 : 700,
+    }));
+  }
+
+  function titleItems(data, geom) {
+    if (!data?.name) return [];
+    const name = data.name, note = geom.calendar || data.title || "";
+    let size = FONT_SCALE_TITLE;
+    while (size > 15 && layout.measureText(name, size, { bold: true, tracking: 0.6 }) > 1060) size -= 0.5;
+    const w = layout.measureText(name, size, { bold: true, tracking: 0.6 }) / 2 + 22;
+    const rule = `M${round(700 - w)} 36H${round(Math.max(60, 700 - w - 150))}M${round(700 + w)} 36H${round(Math.min(1340, 700 + w + 150))}`;
+    const stop = (x) => `M${round(x - 3.5)} 36L${round(x)} 32.5L${round(x + 3.5)} 36L${round(x)} 39.5Z`;
+    return [
+      { layer: "frame", text: name, x: 700, y: round(36 + size * 0.33), size, tracking: 0.6, ink: "pen" },
+      ...(note ? [{ layer: "frame", text: note, x: 700, y: 67, size: 13.5, italic: true, ink: "date" }] : []),
+      { layer: "frame", d: rule, stroke: "pen", width: 0.7 },
+      { layer: "frame", d: stop(700 - w) + stop(700 + w), fill: "pen" },
+      { layer: "frame", d: "M26 80H1374", stroke: "pen", width: 1.6 },
+      { layer: "frame", d: "M26 83.4H1374", stroke: "pen", width: 0.5 },
+    ];
+  }
+
+  function renderEngraved(c, geom, data, opts) {
+    let out = rect(0, 0, world[2], world[3], `fill="${c.paper}"`), layer = null, run = "";
+    const flush = () => { if (run) out += group(`data-layer="${layer}"`, run); run = ""; };
+    for (const it of engravedItems(c, geom, data, opts)) {
+      if (it.layer !== layer) { flush(); layer = it.layer; }
+      const op = it.opacity < 1 ? ` opacity="${it.opacity}"` : "";
+      if (it.text !== undefined) {
+        run += text(it.text, it.x, it.y, it.size,
+          `${it.anchor ? `text-anchor="${it.anchor}" ` : ""}fill="${it.fill}"${it.italic ? ' font-style="italic"' : ""}${it.tracking ? ` letter-spacing="${it.tracking}"` : ""}` +
+          (it.halo ? ` paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" stroke-opacity=".8"` : "") + op);
+      } else {
+        const line = it.stroke === "none" ? "" : ` stroke="${it.stroke}" stroke-width="${round(it.width)}"${it.dash ? ` stroke-dasharray="${it.dash.join(" ")}"` : ""}`;
+        run += path(it.d, `fill="${it.fill}"${line}${op}`);
+      }
+    }
+    flush();
+    if (opts.playhead) out += renderPlayheadSVG(c, geom, opts.playhead);
+    return out;
+  }
+
+  // The same list on a canvas. path2D lets the caller keep its own cache.
+  function paintEngraved(ctx, c, geom, data, opts = {}, path2D = (d) => new Path2D(d)) {
+    ctx.save();
+    ctx.fillStyle = c.paper;
+    ctx.fillRect(0, 0, world[2], world[3]);
+    ctx.lineJoin = "round";
+    ctx.textBaseline = "alphabetic";
+    const spaced = "letterSpacing" in ctx;
+    for (const it of engravedItems(c, geom, data, opts)) {
+      ctx.globalAlpha = it.opacity;
+      if (it.text !== undefined) {
+        ctx.font = `${it.italic ? "italic " : ""}${c.font.weight} ${it.size}px ${c.font.face}`;
+        ctx.textAlign = it.anchor === "start" ? "left" : it.anchor === "end" ? "right" : "center";
+        if (spaced) ctx.letterSpacing = `${it.tracking || 0}px`;
+        if (it.halo) {
+          ctx.strokeStyle = c.paper;
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([]);
+          ctx.strokeText(it.text, it.x, it.y);
+        }
+        ctx.fillStyle = it.fill;
+        ctx.fillText(it.text, it.x, it.y);
+        continue;
+      }
+      const shape = path2D(it.d);
+      if (it.fill !== "none") { ctx.fillStyle = it.fill; ctx.fill(shape); }
+      if (it.stroke !== "none") {
+        ctx.strokeStyle = it.stroke;
+        ctx.lineWidth = it.width;
+        ctx.setLineDash(it.dash || []);
+        ctx.stroke(shape);
+      }
+    }
+    if (!opts.skipOrnaments && c.layers.frame && opts.displayOpts?.ornament !== false && opts.displayOpts?.ornaments !== false) {
+      ctx.setLineDash([]);
+      for (const [at, stroke, width, alpha] of [[7, c.pen, c.modern ? 1.3 : 1.8, 1], [12, c.trim, 0.7, 0.75]]) {
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = width;
+        ctx.strokeRect(at, at, 1400 - at * 2, 960 - at * 2);
+      }
+    }
+    ctx.restore();
+  }
+
+  function grain(c, data, opts) {
+    if (!c.layers.texture || opts.displayOpts?.terrain === false || !data?.assets?.grain) return "";
+    return `<defs><pattern id="tGrain" width="256" height="256" patternUnits="userSpaceOnUse"><image href="${data.assets.grain}" width="256" height="256" opacity=".32"/></pattern>` +
+      `<radialGradient id="tFade"><stop offset="72%" stop-color="${c.fade}" stop-opacity="0"/><stop offset="100%" stop-color="${c.fade}" stop-opacity=".1"/></radialGradient></defs>` +
+      rect(0, 0, world[2], world[3], 'fill="url(#tGrain)"') + rect(0, 0, world[2], world[3], 'fill="url(#tFade)"');
+  }
+
   function render(c, geo, geom, data, opts = {}) {
+    if (geom.engraving) return renderEngraved(c, geom, data, opts) + grain(c, data, opts);
     const disp = opts.displayOpts || null;
     const crop = opts.timelineSlice?.plot;
     const region = opts.timelineSlice?.region;
@@ -1104,6 +1235,7 @@ const AtlasTimeline = ((base, layout) => {
   function ornament(c, data, opts = {}) {
     const disp = opts.displayOpts || null;
     if (disp && (disp.ornament === false || disp.ornaments === false)) return "";
+    const engraved = data.geography?.standard === 3 && (!opts.geom || opts.geom.engraving);
     let out = "";
     if (c.layers.frame) {
       out +=
@@ -1111,7 +1243,7 @@ const AtlasTimeline = ((base, layout) => {
         rect(7, 7, 1386, 946, `fill="none" stroke="${c.pen}" stroke-width="${c.modern ? "1.3" : "1.8"}"`) +
         rect(12, 12, 1376, 936, `fill="none" stroke="${c.trim}" stroke-width=".7" opacity=".75"`);
     }
-    if (c.layers.cartouche && data.geography?.cartouche) {
+    if (!engraved && c.layers.cartouche && data.geography?.cartouche) {
       const [cx, cy] = data.geography.cartouche;
       const title = data.name;
       const cal = data.geography.calendar || ((data.title && data.title !== data.name ? data.title + " · " : "") + "Timeline");
@@ -1131,7 +1263,7 @@ const AtlasTimeline = ((base, layout) => {
       );
     }
     // Compact Auto-Generated Active-Symbol Legend Strip inside bottom neatline (y = 928..942)
-    if (c.layers.frame && data.geography) {
+    if (!engraved && c.layers.frame && data.geography) {
       const items = activeLegendItems(c, data.geography);
       if (items.length) {
         let kx = 24;
@@ -1200,6 +1332,7 @@ const AtlasTimeline = ((base, layout) => {
     samplePlayhead: layout.samplePlayhead,
     ornament,
     renderPlayheadSVG,
+    paintEngraved,
     activeLegendItems,
     LINK_META,
     linkColor,

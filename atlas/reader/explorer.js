@@ -107,7 +107,7 @@
         survey: "City",
         stars: orbital ? "Orbits" : "Stars",
         elevation: "Cutaway",
-        genealogy: "Tree",
+        genealogy: "Family",
         timeline: "Timeline",
         diagram: "Diagram",
       }[ck] || "Map"
@@ -119,7 +119,7 @@
     const k = fold(kind);
     if (!k) return false;
     if (low.includes(k)) return false;
-    if (k === "tree" && (low.includes("genealogy") || low.includes("family") || low.includes("lineage"))) return false;
+    if (k === "family" && (low.includes("tree") || low.includes("genealogy") || low.includes("family") || low.includes("lineage"))) return false;
     if (k === "cutaway" && (low.includes("elevation") || low.includes("section") || low.includes("tower"))) return false;
     return true;
   }
@@ -285,25 +285,25 @@
     const rosterEl = $("roster");
 
     if (ch === "genealogy") {
-      if (warning) warning.textContent = "Select a tour to highlight relationships & loops. This atlas contains spoilers for the entire series.";
+      if (warning) warning.textContent = "Select a tour to highlight relationships & loops.";
       if (activeHeading) activeHeading.textContent = "Active tours";
       if (rosterLabel) rosterLabel.textContent = "Chains & loops";
       if (rosterFilter) rosterFilter.placeholder = "Filter chains & loops…";
       rosterEl?.setAttribute("aria-label", "Chains and loops");
     } else if (ch === "timeline") {
-      if (warning) warning.textContent = "Select one or more titles to rescale timeline axes, or use presets above. Contains spoilers for the entire series.";
+      if (warning) warning.textContent = "Select one or more titles to rescale timeline axes, or use presets above.";
       if (activeHeading) activeHeading.textContent = "Highlighted threads";
       if (rosterLabel) rosterLabel.textContent = "Actors & lifelines";
       if (rosterFilter) rosterFilter.placeholder = "Filter actors & lifelines…";
       rosterEl?.setAttribute("aria-label", "Actors and lifelines");
     } else if (ch === "diagram") {
-      if (warning) warning.textContent = "Hover or click any diagram element to inspect canonical notes. Contains spoilers for the entire work.";
+      if (warning) warning.textContent = "Hover or click any diagram element to inspect canonical notes.";
       if (activeHeading) activeHeading.textContent = "Active overlays";
       if (rosterLabel) rosterLabel.textContent = "Threads";
       if (rosterFilter) rosterFilter.placeholder = "Filter threads…";
       rosterEl?.setAttribute("aria-label", "Threads");
     } else {
-      if (warning) warning.textContent = "Select a title to follow a route or compare up to eight at once. This atlas contains spoilers for the entire series.";
+      if (warning) warning.textContent = "Select a title to follow a route or compare up to eight at once.";
       if (activeHeading) activeHeading.textContent = "Active routes";
       if (rosterLabel) rosterLabel.textContent = "Travelers & groups";
       if (rosterFilter) rosterFilter.placeholder = "Filter by name…";
@@ -329,7 +329,8 @@
     btn.setAttribute("aria-label", (on ? "Hide " : "Show ") + lbl);
   }
 
-  function selectWorld(item) {
+  function selectWorld(sheet) {
+    const item = MR.shown(sheet);
     MR.releaseCatalogueMemory();
     MR.stopPlayback();
     MR.stopDynamicPlay?.();
@@ -376,7 +377,10 @@
     MR.renderCompanions?.();
     MR.updateViewMetrics();
 
+    MR.activePlace = "";
     MR.renderOpening?.(MR.data);
+    renderReadThrough();
+    MR.renderPlaces?.();
     $("realm").textContent = MR.data.name;
     $("stage").classList.toggle("stellar", MR.data.geography.chart === "stars");
     $("stage").classList.toggle("elevation", MR.data.geography.chart === "elevation");
@@ -518,14 +522,31 @@
     if (close) toggleDisclosure($("regionsBtn"), $("regionsMenu"), false);
   }
 
+  // One list holds every volume of the sheet, so any run can be chosen even
+  // when it crosses from one part of a series into the next.
+  function listVolumes() {
+    const order = MR.volumeOrder === "story" ? [] : MR.readingOrder();
+    const at = (b) => (b.unit === "overview" ? -1 : order.indexOf(b.title) < 0 ? order.length : order.indexOf(b.title));
+    return [...MR.data.books].sort((a, b) => at(a) - at(b));
+  }
+
+  // The published list is in story order. The switch is there only when the
+  // two orders differ.
+  const twoOrders = () => {
+    const titles = MR.data.books.filter((b) => b.unit !== "overview").map((b) => b.title);
+    const order = MR.readingOrder().filter((t) => titles.includes(t));
+    return order.length === titles.length && order.some((t, i) => t !== titles[i]);
+  };
+
+  function setVolumeOrder(order) {
+    MR.volumeOrder = order === "story" ? "story" : "reading";
+    MR.cycles = listVolumes();
+    MR.setBooks(MR.selectedBooks);
+  }
+
   function selectSeries(seriesName, preserveBookTitles = null) {
     MR.activeSeries = seriesName || "";
-    for (const btn of $("seriesTabs").children) {
-      const sel = btn.dataset.series === MR.activeSeries;
-      btn.setAttribute("aria-selected", String(sel));
-      btn.tabIndex = sel ? 0 : -1;
-    }
-    MR.cycles = MR.activeSeries ? MR.data.books.filter((b) => b.series === MR.activeSeries) : [];
+    MR.cycles = listVolumes();
     const ch = MR.data.geography.chart;
     const hideTravel = !MR.cycles.length || ch === "genealogy" || (ch === "diagram" && !MR.hasBoardBooks());
     $("travel").hidden = hideTravel;
@@ -565,28 +586,6 @@
     }
 
     const seriesList = item.books.length ? [...new Set(item.books.map((b) => b.series))] : [];
-    const seriesTabs = $("seriesTabs");
-    seriesTabs.replaceChildren();
-    $("seriesSwitch").hidden = seriesList.length < 2;
-    if (seriesList.length >= 2) {
-      $("seriesMeta").textContent = String(seriesList.length);
-      for (const s of seriesList) {
-        const n = item.books.filter((b) => b.series === s).length;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.dataset.series = s;
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", "false");
-        btn.tabIndex = -1;
-        btn.innerHTML = `<span>${esc(s)}</span><span class="pill-cnt">${n}</span>`;
-        btn.onclick = () => {
-          MR.previousName = "";
-          selectSeries(s);
-        };
-        seriesTabs.append(btn);
-      }
-    }
-
     const nextSeries =
       preferredSeries && seriesList.includes(preferredSeries)
         ? preferredSeries
@@ -602,7 +601,77 @@
       const match = book._selectionId && target.books.find(b => b._selectionId === book._selectionId);
       return match || target.books.find(b => b.title === book.title);
     }).filter(Boolean);
-    return MR.commitReading(() => selectMap(target, books[0]?.series || MR.activeSeries, books.map(b => b.title)));
+    return MR.commitReading(() => {
+      if (window.innerWidth <= 720) MR.setDrawerCollapsed(true);
+      selectMap(target, books[0]?.series || MR.activeSeries, books.map(b => b.title));
+      if (!MR.routes.length) MR.openOnPhone?.();
+    });
+  }
+
+  // ── "I have read up to…" ──
+
+  function renderReadThrough() {
+    const box = $("readThrough");
+    const order = MR.readingOrder();
+    box.hidden = order.length < 2;
+    if (box.hidden) return;
+    const read = MR.readThrough();
+    const everything = `Everything (all ${order.length} volumes)`;
+    $("readVolume").textContent = read ? `${read.index + 1} · ${read.volume}` : everything;
+    // Keep the list in place while the arrow keys move through it.
+    const key = order.join("\n");
+    const list = $("readChoices");
+    if (list.dataset.order !== key) {
+      list.dataset.order = key;
+      list.innerHTML = ["", ...order.slice(0, -1)].map((t, i) =>
+        `<label><input type="radio" name="readUpTo" value="${esc(t)}"><i>${i || ""}</i><span>${esc(t || everything)}</span></label>`).join("");
+    }
+    for (const input of list.querySelectorAll("input")) input.checked = input.value === (read?.volume || "");
+    box.classList.toggle("is-on", Boolean(read));
+    $("readNote").textContent = read
+      ? `Later volumes are hidden on every sheet and in search.`
+      : "Choose a volume to hide everything after it.";
+    $("readAll").hidden = !read;
+    MR.syncReadPill?.(read);
+    const closed = $("closedSheet");
+    closed.hidden = !MR.data._closed;
+    if (MR.data._closed) {
+      const chart = MR.data.geography.chart;
+      $("closedNote").textContent = `You have read as far as ${read.volume}. ` +
+        (MR.data.books.length || ["timeline", "genealogy"].includes(chart)
+          ? "Too little of this sheet is safe to show yet."
+          : "This sheet looks back over later volumes, so it stays closed for now.");
+    }
+  }
+
+  // Redraw the open sheet for a new point in the series. The journey and
+  // volumes stay chosen when the reader has reached them.
+  function readUpTo(volume) {
+    const title = MR.data.title;
+    const before = MR.readThrough(title)?.volume || "";
+    if ((volume || "") === before) return;
+    MR.saveReadThrough(title, volume);
+    const kept = MR.selectedBooks.map((b) => b.title);
+    const sheet = MR.worldsById.get(MR.data.id);
+    const camera = MR.getCameraView?.();
+    const tab = MR.inspectorTab;
+    // A return address can name a card that has just been hidden.
+    MR.clearNavReturnStack?.();
+    renderer.clearCaches?.();
+    map.clearGeomCache?.();
+    trips.clearSegCache?.();
+    MR.lastGeom = null;
+    MR.lastGeomKey = "";
+    MR.shelfItems = MR.shelfItems.map(MR.shown);
+    MR.indexPeople(MR.shelfItems);
+    $("callout").hidden = true;
+    MR.commitReading(() => {
+      selectWorld(sheet);
+      selectSeries(MR.activeSeries, kept);
+      setInspectorTab(tab);
+      if (camera) MR.applyCameraView?.(camera);
+    });
+    MR.a11y?.announce?.(MR.readThrough() ? `Showing the series up to ${volume}` : "Showing every volume");
   }
 
   async function openShelf(target, series = null, opts = {}) {
@@ -632,8 +701,8 @@
       MR.clearNavReturnStack?.();
     }
 
-    MR.shelfItems = list;
-    MR.indexPeople(list);
+    MR.shelfItems = list.map(MR.shown);
+    MR.indexPeople(MR.shelfItems);
     MR.previousName = "";
     MR.activeSeries = "";
 
@@ -647,7 +716,8 @@
         const sel = w.id === target.id;
         const label = MR.shortMapLabel(w);
         const kind = sheetKindTag(w);
-        const kindHtml = showKindTag(label, kind) ? `<span class="sheet-kind">${esc(kind)}</span>` : "";
+        // A phone shows the kind first, so a tag that repeats the name still counts.
+        const kindHtml = `<span class="sheet-kind${showKindTag(label, kind) ? "" : " implied"}">${esc(kind)}</span>`;
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.mapId = w.id;
@@ -663,7 +733,9 @@
         mapTabs.append(btn);
       }
     }
+    if (window.innerWidth <= 720) MR.setDrawerCollapsed(true);
     selectMap(target, series);
+    MR.openOnPhone?.();
     return true;
   }
 
@@ -1201,7 +1273,17 @@
     }
 
     wireTablistKeyboard($("mapTabs"));
-    wireTablistKeyboard($("seriesTabs"));
+    $("readChoices").onchange = (e) => readUpTo(e.target.value);
+    // A pointer has made its choice. The arrow keys may still be on their way.
+    $("readChoices").onclick = (e) => {
+      if (e.target.name !== "readUpTo" || !e.detail) return;
+      $("readMenu").open = false;
+      $("readVolume").focus({ preventScroll: true });
+    };
+    $("readAll").onclick = $("closedAll").onclick = () => {
+      readUpTo("");
+      $("readVolume").focus({ preventScroll: true });
+    };
   }
 
   MR.hasOpenPopover = hasOpenPopover;
@@ -1216,6 +1298,9 @@
   MR.renderRegionsMenu = renderRegionsMenu;
   MR.setRegion = setRegion;
   MR.selectSeries = selectSeries;
+  MR.setVolumeOrder = setVolumeOrder;
+  MR.twoOrders = twoOrders;
+  MR.readUpTo = readUpTo;
   MR.selectMap = selectMap;
   MR.openShelf = openShelf;
   MR.selectCompanion = selectCompanion;

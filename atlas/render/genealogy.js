@@ -1913,6 +1913,7 @@ const AtlasGenealogy = ((base, scene) => {
 
   // ── Canonical Full-Plate Pipeline (100% Byte-Identical Backwards Compatibility!) ──
   function prepareCanonicalAtlas(geo) {
+    if (geo.standard === 3) return preparePlate(geo);
     const houses = geo.houses || [];
     const houseById = new Map(houses.map((h) => [h.id, h]));
     const bands = geo.bands || [];
@@ -4144,7 +4145,7 @@ const AtlasGenealogy = ((base, scene) => {
             r.displayName = f.name;
             r.sub = `${n.name} · ${f.kind}`;
           }
-          fitCardTypography(r, n, 7.6, 7.2);
+          if (geo.standard !== 3) fitCardTypography(r, n, 7.6, 7.2);
           n._activeForm = {
             name: f.name,
             kind: f.kind || "name",
@@ -4185,7 +4186,10 @@ const AtlasGenealogy = ((base, scene) => {
       }
       const visChildren = (u.childNodes || []).filter((cn) => !cn._hidden);
       if (eraMode === "progressive" && u.childNodes?.length) {
-        if (!visChildren.length) {
+        if (geo.standard === 3) {
+          u.childSegs = u.childSegs.filter((s) => !s.node._hidden);
+          u.childDropD = u.childSegs.map((s) => lineD(s.pts)).join("");
+        } else if (!visChildren.length) {
           u.childDropD = "";
           u.childSegs = [];
         } else if (visChildren.length < u.childNodes.length) {
@@ -4232,12 +4236,13 @@ const AtlasGenealogy = ((base, scene) => {
 
     // Build Top-Right Horizontal Era Axis Rail (verified empty header strip on all 18 plates!)
     const cartoucheRight = geo.cartouche ? geo.cartouche[0] + 260 : 516;
-    const railLeft = Math.max(544, round(cartoucheRight + 20));
-    const railRight = 1372;
+    const railLeft = geo.standard === 3 ? 60 : Math.max(544, round(cartoucheRight + 20));
+    const railRight = geo.standard === 3 ? 1340 : 1372;
     const railCy = geo.cartouche ? geo.cartouche[1] : 36;
     const railW = round(railRight - railLeft);
     const railH = 36;
-    const railY = round(railCy - railH / 2);
+    // The engraved plate keeps its title in the middle, so the rail takes the key's place.
+    const railY = geo.standard === 3 ? 902 : round(railCy - railH / 2);
 
     const telemetryText = formSwapCount > 0 ? `${activeCount} active · ${formSwapCount} forms` : `${activeCount} active`;
     const telemetryW = round(Math.max(82, estWidth(telemetryText, 7.6, 1.02) + 14));
@@ -4292,6 +4297,664 @@ const AtlasGenealogy = ((base, scene) => {
     };
 
     return baseGeom;
+  }
+
+  // ── Standard 3: the engraved plate ──────────────────────────────────────────
+  // A sheet that declares "standard": 3 is drawn as one display list, so the
+  // page, the reader's canvas and the reviewer all see the same marks. A line is
+  // solid when the book states the tie, dashed when it is inferred and dotted
+  // when it is disputed. What the tie is, is told by the sign that breaks it.
+  const PLATE = { floor: 11, name: 12.5, major: 14, signR: 8.5, left: 34, right: 1366, top: 82, bottom: 948, keyRow: 19 };
+
+  // Kinds that say the same thing to a reader share one sign and one key entry.
+  const PLATE_KIND = {
+    biological: "parent", foster: "adoptive", reclone: "clone", bootstrap: "time-loop", "recursive-liaison": "liaison",
+    doppelganger: "counterpart", breeding: "eugenics", secret: "secret-parent", crossworld: "world-split",
+  };
+  const plateKind = (kind) => PLATE_KIND[kind] || kind;
+
+  const dot = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
+  // Each sign is drawn about its own centre inside a circle of radius 6. `s` is
+  // stroked, `f` filled, `t` set as a letter. The glyph is the same sign in type,
+  // for the key a screen reader hears and for the reviewer.
+  const PLATE_SIGN = {
+    parent: { glyph: "│", label: "child of" },
+    marriage: { glyph: "=", label: "married" },
+    liaison: { glyph: "≈", label: "lovers", s: "M-5-1.8q2.5-3.4 5 0t5 0M-5 2.6q2.5-3.4 5 0t5 0" },
+    ancestor: { glyph: "⋮", label: "line of descent", f: dot(0, -4.4, 1.35) + dot(0, 0, 1.35) + dot(0, 4.4, 1.35) },
+    kin: { glyph: "∼", label: "kin", s: "M-5 .8q2.5-4.6 5 0t5 0" },
+    adoptive: { glyph: "◇", label: "adopted or fostered", s: "M0-5.4L4.6 0L0 5.4L-4.6 0Z" },
+    "secret-parent": { glyph: "?", label: "secret parent", t: "?" },
+    eugenics: { glyph: "◈", label: "bred", s: "M0-5.6L5 0L0 5.6L-5 0Z", f: "M0-2.4L2.2 0L0 2.4L-2.2 0Z" },
+    clone: { glyph: "◎", label: "copy", s: dot(0, 0, 5) + dot(0, 0, 2.1) },
+    divine: { glyph: "✶", label: "divine descent", f: "M0-6L1.3-2.2L5.2-3L2.6 0L5.2 3L1.3 2.2L0 6L-1.3 2.2L-5.2 3L-2.6 0L-5.2-3L-1.3-2.2Z" },
+    composite: { glyph: "⊕", label: "joined in one", s: dot(0, 0, 5) + "M-5 0H5M0-5V5" },
+    possession: { glyph: "✦", label: "ridden", s: "M-5.6 0Q0-6.4 5.6 0Q0 6.4-5.6 0Z", f: dot(0, 0, 1.7) },
+    reincarnation: { glyph: "↻", label: "reborn", s: "M4.6-1.6A4.9 4.9 0 1 0 4.7 1.6", f: "M6.6-3.8L4.9 1L1.9-2.6Z" },
+    identity: { glyph: "≡", label: "the same person", s: "M-4.8-3.4H4.8M-4.8 0H4.8M-4.8 3.4H4.8" },
+    substitution: { glyph: "⇄", label: "takes the place of", s: "M-5-2.2H4.6M2-4.8L4.8-2.2M5 2.2H-4.6M-2 4.8L-4.8 2.2" },
+    "time-loop": { glyph: "∞", label: "returns through time", s: "M0 0C2.2-4.4 6-3.6 6 0S2.2 4.4 0 0S-6-3.6-6 0S-2.2 4.4 0 0" },
+    "world-split": { glyph: "⑂", label: "split between worlds", s: "M0 5.4V0L-4.4-5M0 0L4.4-5" },
+    creation: { glyph: "✧", label: "made by", s: "M0-5.8Q.9-.9 5.8 0Q.9 .9 0 5.8Q-.9 .9-5.8 0Q-.9-.9 0-5.8Z" },
+    "memory-transfer": { glyph: "◐", label: "memory passed on", s: dot(0, 0, 5), f: "M0-5A5 5 0 0 0 0 5Z" },
+    "blood-imprint": { glyph: "◆", label: "blood shared", f: "M0-6Q4.4-.4 4.4 1.8A4.4 4.4 0 0 1-4.4 1.8Q-4.4-.4 0-6Z" },
+    counterpart: { glyph: "⚭", label: "double", s: dot(-2.4, 0, 3.4) + dot(2.4, 0, 3.4) },
+    oath: { glyph: "❖", label: "oath", f: "M0-6L2-4L0-2L-2-4ZM0 2L2 4L0 6L-2 4ZM-6 0L-4-2L-2 0L-4 2ZM2 0L4-2L6 0L4 2Z" },
+    patronage: { glyph: "§", label: "patron", t: "§" },
+    professed: { glyph: "†", label: "vow", t: "†" },
+    bond: { glyph: "•", label: "bond", f: dot(0, 0, 2.6) },
+    incest: { glyph: "×", label: "married within the blood", s: "M-3.6-3.6L3.6 3.6M3.6-3.6L-3.6 3.6" },
+    "false-belief": { glyph: "≠", label: "believed, but false", s: "M-4.6-1.9H4.6M-4.6 1.9H4.6M2.6-5L-2.6 5" },
+  };
+  // Marks a card can carry in its corner, and the sign each one borrows.
+  const PLATE_MARK = { composite: "composite", clone: "clone", paradox: "time-loop" };
+  const PLATE_DASH = { inferred: [6, 3.2], disputed: [1.4, 3.2], "false-belief": [6, 3.2] };
+  const restsOnPlate = (e) => (e.minZoom ?? 1) <= 1 && !e._hidden;
+
+  // Advance widths of the plate's two faces, in hundredths of the size, from
+  // space to tilde. Cards are cut to their words, so a guess is not good enough.
+  const ADVANCE = {
+    bold: "23 26 30 53 42 57 72 15 31 31 45 40 22 32 21 35 48 33 40 39 46 41 46 43 49 46 21 23 41 47 41 34 73 72 60 68 70 55 52 73 76 34 34 66 54 86 74 77 55 77 70 52 64 70 66 91 65 62 60 27 35 27 39 40 21 42 52 42 51 42 30 45 51 26 26 49 27 78 53 49 51 50 38 34 34 50 44 68 44 43 40 29 17 28 44".split(" ").map(Number),
+    italic: "23 22 33 44 39 53 76 14 29 29 45 40 23 30 20 30 44 29 37 35 43 37 42 39 44 42 20 22 41 47 41 30 73 60 55 59 63 52 48 63 67 33 30 62 50 74 65 65 52 65 63 47 55 62 60 83 58 53 55 25 30 25 35 36 17 44 44 35 45 35 27 38 45 25 25 41 24 68 47 40 41 42 35 31 30 47 44 62 43 45 34 26 15 26 44".split(" ").map(Number),
+  };
+  const WIDE = { "’": 19, "‘": 19, "“": 36, "”": 36, "–": 52, "—": 83, "·": 21, "…": 68, "æ": 59, "œ": 50, "Æ": 89, "Œ": 80 };
+  function plateWidth(str, size, { italic = false, ls = 0 } = {}) {
+    const table = italic ? ADVANCE.italic : ADVANCE.bold;
+    let u = 0, n = 0;
+    for (const ch of String(str ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")) {
+      u += WIDE[ch] ?? table[ch.charCodeAt(0) - 32] ?? 52;
+      n++;
+    }
+    return (u * size) / 100 + n * ls;
+  }
+  function plateWrap(str, maxW, size, opts) {
+    const lines = [];
+    for (const word of String(str || "").split(/\s+/).filter(Boolean)) {
+      const next = lines.length ? lines.at(-1) + " " + word : word;
+      if (lines.length && plateWidth(next, size, opts) <= maxW) lines[lines.length - 1] = next;
+      else lines.push(word);
+    }
+    return lines;
+  }
+  // The narrowest measure that still sets the words in so many lines.
+  function plateMeasure(str, count, size, opts) {
+    const words = String(str || "").split(/\s+/).filter(Boolean);
+    let lo = Math.max(0, ...words.map((w) => plateWidth(w, size, opts))), hi = Math.max(lo, plateWidth(str, size, opts));
+    while (hi - lo > 1) {
+      const mid = (lo + hi) / 2;
+      if (plateWrap(str, mid, size, opts).length <= count) hi = mid;
+      else lo = mid;
+    }
+    return hi;
+  }
+
+  const plateMark = (n) => PLATE_MARK[n.kind] || null;
+  // The card of one person: as wide and as tall as its words, never a type size
+  // below the floor. A long epithet takes a second line before the card grows.
+  function plateCard(n) {
+    const nameSize = Math.max(PLATE.name, n.size || (n.major ? PLATE.major : PLATE.name));
+    const subSize = round(Math.min(13, Math.max(PLATE.floor, nameSize * 0.82)));
+    const sub = [n.dates, n.epithet].filter(Boolean).join(" · ");
+    const side = (n.house ? 16 : 0), mark = plateMark(n) ? 15 : 0;
+    const pad = 20 + side + mark;
+    const nameW = Math.min(plateWidth(n.name, nameSize), Math.max(150, plateMeasure(n.name, 2, nameSize)));
+    const oneLine = plateWidth(sub, subSize, { italic: true });
+    const subW = !sub ? 0 : n.broad || oneLine <= Math.max(nameW * 1.12, 92) ? oneLine : Math.max(plateMeasure(sub, 2, subSize, { italic: true }), Math.min(nameW, oneLine));
+    const w = n.w ?? Math.max(66, Math.ceil(Math.max(nameW, subW) + pad));
+    const names = plateWrap(n.name, w - pad + 1.5, nameSize), subs = plateWrap(sub, w - pad + 1.5, subSize, { italic: true });
+    const h = n.h ?? Math.ceil(11 + names.length * nameSize * 0.98 + subs.length * subSize * 1.06);
+    const x = round(n.at[0] - w / 2), y = round(n.at[1] - h / 2);
+    const block = names.length * nameSize * 0.98 + subs.length * subSize * 1.06;
+    const top = y + (h - block) / 2;
+    const textX = round(x + side + (w - side - mark) / 2);
+    return {
+      x, y, w, h, cx: n.at[0], cy: n.at[1], displayName: n.name, sub, nameSize, subSize, hasBadge: mark > 0, origW: w, textX,
+      names: names.map((line, i) => [line, round(top + nameSize * (0.76 + i * 0.98))]),
+      subs: subs.map((line, i) => [line, round(top + names.length * nameSize * 0.98 + subSize * (0.78 + i * 1.06))]),
+      nameY: round(top + nameSize * 0.76), subY: round(top + names.length * nameSize * 0.98 + subSize * 0.78), _words: n.name + "\n" + sub,
+    };
+  }
+
+  const near = (a, b, d = 0.6) => Math.abs(a - b) < d;
+  function tidyLine(pts) {
+    const out = [];
+    for (const p of pts) {
+      const a = out.at(-1), b = out.at(-2);
+      if (a && near(a[0], p[0]) && near(a[1], p[1])) continue;
+      if (a && b && ((near(a[0], b[0]) && near(a[0], p[0])) || (near(a[1], b[1]) && near(a[1], p[1])))) out.pop();
+      out.push([round(p[0]), round(p[1])]);
+    }
+    return out;
+  }
+  const lineD = (pts) => "M" + pts.map((p) => p.join(" ")).join("L");
+  // The line leaves the card square to its edge, at the place the next bend asks for.
+  function platePort(r, [x, y]) {
+    if (x >= r.x + 1 && x <= r.x + r.w - 1) return [x, y < r.cy ? r.y : round(r.y + r.h)];
+    if (y >= r.y + 1 && y <= r.y + r.h - 1) return [x < r.cx ? r.x : round(r.x + r.w), y];
+    return anchorOnRect(r, x, y);
+  }
+  function plateEdge(a, b, via) {
+    if (via?.length) return tidyLine([platePort(a, via[0]), ...via, platePort(b, via.at(-1))]);
+    const lap = [Math.max(a.x, b.x) + 8, Math.min(a.x + a.w, b.x + b.w) - 8];
+    if (Math.max(a.y, b.y) < Math.min(a.y + a.h, b.y + b.h) - 4) {
+      const y = round((Math.max(a.y, b.y) + Math.min(a.y + a.h, b.y + b.h)) / 2), right = b.cx > a.cx;
+      return [[right ? round(a.x + a.w) : a.x, y], [right ? b.x : round(b.x + b.w), y]];
+    }
+    const down = b.cy > a.cy, y0 = down ? round(a.y + a.h) : a.y, y1 = down ? b.y : round(b.y + b.h);
+    if (lap[1] >= lap[0]) {
+      const x = round(Math.min(lap[1], Math.max(lap[0], b.cx)));
+      return [[x, y0], [x, y1]];
+    }
+    return tidyLine([[a.cx, y0], [a.cx, (y0 + y1) / 2], [b.cx, (y0 + y1) / 2], [b.cx, y1]]);
+  }
+
+  // A tie that waits for the reader is a light arc, so that company can never be
+  // taken for descent. It bows away from the straight way and stops at each card.
+  function plateArc(a, b, bow) {
+    const dx = b.cx - a.cx, dy = b.cy - a.cy, far = Math.hypot(dx, dy) || 1, lift = Math.min(90, 22 + far * 0.13) * 2 * bow;
+    const [mx, my] = [(a.cx + b.cx) / 2 + (-dy / far) * lift, (a.cy + b.cy) / 2 + (dx / far) * lift], pts = [];
+    const inside = ([x, y], r, d) => x > r.x - d && x < r.x + r.w + d && y > r.y - d && y < r.y + r.h + d;
+    for (let i = 0; i <= 48; i++) {
+      const t = i / 48, u = 1 - t, p = [u * u * a.cx + 2 * u * t * mx + t * t * b.cx, u * u * a.cy + 2 * u * t * my + t * t * b.cy];
+      if (!inside(p, a, 1) && !inside(p, b, 2)) pts.push([round(p[0]), round(p[1])]);
+    }
+    return pts.length > 1 ? pts : plateEdge(a, b);
+  }
+
+  const boxGap = ([x, y], r) => Math.hypot(Math.max(r.x - x, 0, x - r.x - r.w), Math.max(r.y - y, 0, y - r.y - r.h));
+  // Links of one kind from one person share a trunk, as the children of a couple do.
+  const trunkOf = (e) => [e.from, plateKind(e.kind), e.certainty || "canonical"].join("|");
+
+  // Slide each sign along its own line to the place farthest from everything else.
+  function placeSigns(geom, lines) {
+    const taken = geom.unions.filter((u) => u._sign).map((u) => u.at);
+    // A link straight across to a neighbour leaves by the side, not by the trunk.
+    const aside = (e) => e.pts.length === 2 && e.pts[0][1] === e.pts[1][1];
+    const groups = Map.groupBy(geom.edges.filter(restsOnPlate), (e, i) => trunkOf(e) + (aside(e) ? "|" + i : ""));
+    for (const group of groups.values()) {
+      const key = trunkOf(group[0]);
+      if (!group[0]._sign) continue;
+      const others = lines.filter((l) => l.key !== key);
+      // Where several links share a trunk, one sign on the trunk speaks for all.
+      const runs = (e) => e.pts.slice(1).map((p, i) => [e.pts[i], p]);
+      const on = ([x, y], [[ax, ay], [bx, by]]) => distPtToSeg(x, y, ax, ay, bx, by) < 0.7;
+      let best = null;
+      for (const own of runs(group[0]).concat(group.length > 1 ? group.slice(1).flatMap(runs) : [])) {
+        const long = Math.hypot(own[1][0] - own[0][0], own[1][1] - own[0][1]);
+        for (let s = 4; s <= long - 4; s += 4) {
+          const p = [own[0][0] + ((own[1][0] - own[0][0]) * s) / long, own[0][1] + ((own[1][1] - own[0][1]) * s) / long];
+          let clear = 16;
+          for (const n of geom.nodes) clear = Math.min(clear, boxGap(p, n._rect) + 1);
+          for (const l of others) if (clear > 0) clear = Math.min(clear, distPtToSeg(p[0], p[1], ...l.seg[0], ...l.seg[1]));
+          for (const t of taken) clear = Math.min(clear, Math.hypot(t[0] - p[0], t[1] - p[1]) - 6);
+          const shared = group.filter((e) => runs(e).some((r) => on(p, r))).length;
+          const score = Math.min(clear, 13) * 10 + shared * 14 - Math.abs(s - long / 2) / 12 - Math.max(0, 14 - Math.min(s, long - s)) * 3;
+          if (!best || score > best.score) best = { p, score, clear };
+        }
+      }
+      const at = best ? [round(best.p[0]), round(best.p[1])] : group[0].pts[0];
+      taken.push(at);
+      for (const e of group) { e.mid = at; e._clear = best?.clear ?? 0; }
+    }
+  }
+
+  // Set each band's title on its rule in the first stretch no line comes through.
+  function placeBandTitles(geom, lines) {
+    for (const b of geom.bands) {
+      const size = PLATE.floor + 0.5, words = b.label.toUpperCase(), y = b.top + 9;
+      const struck = lines.map((l) => l.seg)
+        .filter(([p, q]) => Math.max(p[1], q[1]) > y - 9 && Math.min(p[1], q[1]) < y + 9)
+        .map(([p, q]) => [Math.min(p[0], q[0]) - 9, Math.max(p[0], q[0]) + 9]);
+      // Loosely spaced capitals look best; closer ones are better than a struck title.
+      for (const [ls, air] of [[1.9, 36], [1.2, 33], [0.6, 30]]) {
+        const w = plateWidth(words, size, { ls }), from = b.left + 30, to = b.right - 30 - w;
+        let x = from;
+        while (x <= to && !struck.every(([a, z]) => z < x - air || a > x + w + air)) x += 6;
+        b._title = { x: round(x <= to ? x : from), y: round(y), w: round(w), size, ls, words, clear: x <= to };
+        if (b._title.clear) break;
+      }
+    }
+  }
+
+  function preparePlate(geo) {
+    const houses = (geo.houses || []).map((h, i) => ({ ...h, _device: i }));
+    const houseById = new Map(houses.map((h) => [h.id, h]));
+    const nodes = (geo.nodes || []).map((n) => ({ ...n, _rect: plateCard(n), _houseObj: n.house ? houseById.get(n.house) : null }));
+    const nodeById = new Map(nodes.map((n) => [n.id, n]));
+    const lines = [];
+    const trace = (key, pts) => pts.slice(1).forEach((p, i) => lines.push({ key, seg: [pts[i], p] }));
+
+    const unions = (geo.unions || []).map((u, idx) => {
+      const partnerNodes = u.partners.map((id) => nodeById.get(id)).filter(Boolean);
+      const childNodes = (u.children || []).map((id) => nodeById.get(id)).filter(Boolean);
+      const [ux, uy] = u.at, key = "union|" + idx;
+      const partnerSegs = partnerNodes.map((pn, i) => {
+        const r = pn._rect, leg = u.legs?.[i];
+        const pts = leg ? tidyLine([platePort(r, leg[0]), ...leg, u.at])
+          : uy > r.y && uy < r.y + r.h ? [[ux > r.cx ? round(r.x + r.w) : r.x, uy], [ux, uy]]
+          : tidyLine([[r.cx, uy < r.cy ? r.y : round(r.y + r.h)], [r.cx, uy], [ux, uy]]);
+        trace(key, pts);
+        return { node: pn, pts, d: lineD(pts) };
+      });
+      const busY = u.busY ?? round(uy + (Math.min(...childNodes.map((n) => n._rect.y)) - uy) * 0.6);
+      const childSegs = childNodes.map((cn, i) => {
+        const r = cn._rect, drop = u.drops?.[i] || [[ux, busY], [r.cx, busY]];
+        const pts = tidyLine([[ux, uy], ...drop, platePort(r, drop.at(-1))]), end = pts.at(-1);
+        trace(key, pts);
+        return { node: cn, pts, end, down: end[1] <= r.cy };
+      });
+      const kind = plateKind(u.kind);
+      return {
+        ...u, _idx: idx, _key: key, partnerNodes, childNodes, partnerSegs, childSegs, childDropD: childSegs.map((s) => lineD(s.pts)).join(""),
+        _sign: u.certainty === "false-belief" ? "false-belief" : kind === "marriage" ? null : kind,
+      };
+    });
+
+    // Of the two sides an arc can bow to, the one that runs behind fewer cards.
+    const clearArc = (a, b) => [1, -1].map((bow) => {
+      const pts = plateArc(a._rect, b._rect, bow);
+      return { pts, hits: nodes.filter((n) => n !== a && n !== b && pts.some((p) => boxGap(p, n._rect) < 3)).length };
+    }).sort((p, q) => p.hits - q.hits)[0].pts;
+    const edges = (geo.edges || []).map((e, idx) => {
+      const fromNode = nodeById.get(e.from), toNode = nodeById.get(e.to);
+      if (!fromNode || !toNode) return null;
+      const kind = plateKind(e.kind);
+      const pts = fromNode === toNode ? computeEdgePath(fromNode, toNode, e).pts : !e.via && (e.minZoom ?? 1) > 1 ? clearArc(fromNode, toNode) : plateEdge(fromNode._rect, toNode._rect, e.via);
+      const end = pts.at(-1), last = pts.at(-2) || pts[0];
+      const edge = {
+        ...e, _idx: idx, _overlay: isOverlayEdge(e), fromNode, toNode, pts, end, d: roundedD(pts, 4), mid: pts[pts.length >> 1],
+        angle: Math.atan2(end[1] - last[1], end[0] - last[0]), _sign: e.certainty === "false-belief" ? "false-belief" : kind === "parent" ? null : kind,
+      };
+      if (restsOnPlate(edge)) trace(trunkOf(edge), pts);
+      return edge;
+    }).filter(Boolean);
+
+    const capsules = buildCapsules(nodes);
+    const geom = {
+      standard: 3, cartouche: geo.cartouche || null, houses, houseById, bands: (geo.bands || []).map((b) => ({ ...b })), capsules, nodes, nodeById, unions, edges,
+      hasOverlays: edges.some((e) => e._overlay) || capsules.length > 0, diagramStops: new Set(nodes.map((n) => n.name)),
+      adjById: rebuildAdjacency(nodes, unions, edges, capsules),
+      annotations: (geo.annotations || []).map((a) => ({ ...a, ...plateNote(a) })),
+      _dynamic: null, axisRuler: null, eraRail: null, portals: [], activeEras: null, roadGeoms: [], laneGeoms: [], lineGeoms: [], peaks: [], trees: [],
+    };
+    placeSigns(geom, lines);
+    placeBandTitles(geom, lines);
+    return geom;
+  }
+
+  function roundedD(pts, r) {
+    if (pts.length < 3) return lineD(pts);
+    let d = `M${pts[0].join(" ")}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]];
+      const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, l2 = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1, k = Math.min(r, l1 / 2, l2 / 2);
+      d += `L${round(b[0] + ((a[0] - b[0]) * k) / l1)} ${round(b[1] + ((a[1] - b[1]) * k) / l1)}Q${b.join(" ")} ${round(b[0] + ((c[0] - b[0]) * k) / l2)} ${round(b[1] + ((c[1] - b[1]) * k) / l2)}`;
+    }
+    return d + `L${pts.at(-1).join(" ")}`;
+  }
+
+  const NOTE = { title: 11, text: 11.5, lead: 13.6 };
+  function plateNote(a) {
+    const width = a.width ?? 230;
+    const lines = plateWrap(a.text, width - 20, NOTE.text, { italic: true });
+    return { width, lines, h: Math.ceil((a.title ? 19 : 6) + lines.length * NOTE.lead + 9) };
+  }
+
+  // ── The painter ──
+  const paperGrain = (c, data) =>
+    `<defs><pattern id="gGrain" width="256" height="256" patternUnits="userSpaceOnUse"><image href="${data.assets.grain}" width="256" height="256" opacity=".32"/></pattern>` +
+    `<radialGradient id="gFade"><stop offset="72%" stop-color="${c.fade}" stop-opacity="0"/><stop offset="100%" stop-color="${c.fade}" stop-opacity=".16"/></radialGradient></defs>` +
+    rect(0, 0, world[2], world[3], 'fill="url(#gGrain)"') + rect(0, 0, world[2], world[3], 'fill="url(#gFade)"');
+  function drawSign(art, kind, [x, y], col, scale = 1) {
+    const sign = PLATE_SIGN[kind];
+    if (!sign) return;
+    if (sign.t) return art.text(sign.t, x, y + 4.6 * scale, { size: 14 * scale, fill: col, weight: 700, layer: "hud" });
+    art.place(x, y, scale, false, () => {
+      if (sign.f) art.path(sign.f, { fill: col });
+      if (sign.s) art.path(sign.s, { stroke: col, sw: 1.25, cap: "round", join: "round" });
+    });
+  }
+  // A shield for each house, told apart by its device as well as its colour.
+  const SHIELD = "M0 0H10V6.4C10 9.6 7.2 11.6 5 12.8C2.8 11.6 0 9.6 0 6.4Z";
+  const DEVICES = [
+    "", "M5 0H10V6.4C10 9.6 7.2 11.6 5 12.8Z", "M0 0H10V5H0Z", "M0 9.4L5 4.6L10 9.4V6.2L5 1.4L0 6.2Z", "M0 0H3.4L10 7.4C9.8 8.8 9.2 9.8 8.4 10.6L0 1.8Z",
+    "M3.8 0H6.2V4.2H10V6.6H6.2V12.1L5 12.8L3.8 12.1V6.6H0V4.2H3.8Z", "M0 0H5V5.6H0ZM5 5.6H10V6.4C10 9.6 7.2 11.6 5 12.8Z", "M0 4.2H10V7.4H0Z",
+  ];
+  function drawShield(art, c, house, x, y, col) {
+    art.place(x, y, 1, false, () => {
+      art.path(SHIELD, { fill: col, stroke: c.pen, sw: 0.7, join: "round" });
+      const device = DEVICES[(house?._device ?? 0) % DEVICES.length];
+      if (device) art.path(device, { fill: c.card, fillOp: 0.86 });
+    });
+  }
+  const plateTint = (c, house) => (!house?.color ? c.trim : !c.ink ? house.color : monochrome(house.color));
+  // Octagon for a god, square-cut for everyone else.
+  const cardD = (r, m, cut) => {
+    const x0 = round(r.x + m), y0 = round(r.y + m), x1 = round(r.x + r.w - m), y1 = round(r.y + r.h - m);
+    return cut ? `M${x0 + cut} ${y0}H${x1 - cut}L${x1} ${y0 + cut}V${y1 - cut}L${x1 - cut} ${y1}H${x0 + cut}L${x0} ${y1 - cut}V${y0 + cut}Z` : `M${x0} ${y0}H${x1}V${y1}H${x0}Z`;
+  };
+
+  function drawPlateCard(art, c, n) {
+    let r = n._rect;
+    const words = r.displayName + "\n" + (r.sub || "");
+    // The era lens may show another name of the same person on the same card.
+    if (words !== r._words) {
+      // The card keeps its size, so the words give way: first the kind of name, then the name.
+      const other = (name, sub) => plateCard({ ...n, name, dates: undefined, epithet: sub, w: r.w, h: r.h });
+      const fits = (o) => o.names[0][1] - o.nameSize * 0.72 > o.y + 1 && [...o.names, ...o.subs].every(([line], i) => plateWidth(line, i < o.names.length ? o.nameSize : o.subSize, { italic: i >= o.names.length }) <= o.w - 24);
+      r = [other(r.displayName, r.sub), other(r.displayName, String(r.sub || "").split(" · ")[0]), other(r.displayName, ""), other(n.name, n.epithet)].find(fits) || other(n.name, "");
+    }
+    const tint = plateTint(c, n._houseObj), paint = n.solid ? cardPaint(c, n, tint) : { face: c.card, text: c.pen, sub: !c.dark && !c.ink ? "#59391a" : c.trim };
+    const cut = n.kind === "god" ? 6 : 0;
+    const dash = n._dissolved || n.status === "erased" ? [1.4, 3.2] : PLATE_DASH[n.status];
+    const strong = n.major || n.solid;
+    art.path(cardD(r, 0, cut), { fill: paint.face, stroke: n.solid || strong ? c.pen : c.cardBorder, sw: strong ? 1.15 : 0.8, dash });
+    if (n.solid) art.path(cardD(r, 3, cut), { stroke: paint.text, sw: 0.6, strokeOp: 0.75 });
+    else if (cut) art.path(cardD(r, 2.6, cut - 1), { stroke: c.divine, sw: 0.55, strokeOp: 0.9 });
+    else if (strong) art.path(cardD(r, 2.6, 0), { stroke: c.trim, sw: 0.45, strokeOp: 0.75 });
+    if (n._houseObj) {
+      if (n.solid) drawShield(art, c, n._houseObj, r.x + 8, r.cy - 6.4, scene.colorMix(tint, paint.text, 0.18));
+      else drawShield(art, c, n._houseObj, r.x + 8, r.cy - 6.4, tint);
+    }
+    const mark = plateMark(n);
+    if (mark) drawSign(art, mark, [r.x + r.w - 12, r.cy], n.solid ? paint.text : edgeColor(c, mark), 0.92);
+    for (const [line, y] of r.names) art.text(line, r.textX, y, { size: r.nameSize, fill: paint.text, weight: 700, layer: "hud" });
+    for (const [line, y] of r.subs) art.text(line, r.textX, y, { size: r.subSize, fill: paint.sub, italic: true, layer: "hud" });
+    if (n._formPills?.length) {
+      const label = `+${n._formCount} ${n._formCount === 1 ? "name" : "names"}`;
+      art.text(label, r.x + r.w - 2, r.y + r.h + 10.5, { size: PLATE.floor, italic: true, anchor: "end", fill: c.trim, halo: c.paper, haloW: 3, layer: "hud" });
+    }
+  }
+
+  const plateInk = (c, kind) => {
+    if (c.ink) return c.pen;
+    if (kind === "marriage" || kind === "liaison" || kind === "incest") return unionColor(c, kind);
+    if (kind === "false-belief") return c.accent;
+    return edgeColor(c, kind);
+  };
+  function drawUnionLines(art, c, u, boost = 0) {
+    const kind = plateKind(u.kind), col = u.color && !c.ink ? u.color : plateInk(c, kind), dash = PLATE_DASH[u.certainty];
+    const halo = (d) => art.path(d, { stroke: c.paper, sw: 5.4 + boost, join: "round" });
+    u.partnerSegs.forEach((s) => halo(s.d));
+    u.childSegs.forEach((s) => halo(lineD(s.pts)));
+    for (const s of u.partnerSegs) {
+      if (kind === "marriage") {
+        art.path(s.d, { stroke: col, sw: 3 + boost, dash });
+        art.path(s.d, { stroke: c.paper, sw: 1.3 });
+      } else art.path(s.d, { stroke: col, sw: 1.2 + boost, dash });
+    }
+    const blood = c.ink ? c.pen : c.blood;
+    if (u.childDropD) art.path(u.childDropD, { stroke: blood, sw: 1.25 + boost, dash, join: "miter" });
+    for (const s of u.childSegs) if (!s.down) art.arrow(...s.end, -Math.PI / 2, { len: 7, halfW: 2.8, fill: blood });
+  }
+  function drawUnionSign(art, c, u) {
+    const kind = plateKind(u.kind), col = u.color && !c.ink ? u.color : plateInk(c, kind);
+    if (u._sign) {
+      art.circle(...u.at, PLATE.signR, { fill: c.paper });
+      drawSign(art, u._sign, u.at, u._sign === "false-belief" ? plateInk(c, "false-belief") : col);
+    } else if (u.childNodes.length) art.path(`M${u.at[0]} ${round(u.at[1] - 4)}l4 4l-4 4l-4-4Z`, { fill: col, stroke: c.paper, sw: 0.8 });
+  }
+  function drawEdgeLines(art, c, group, boost = 0) {
+    for (const e of group) art.path(e.d, { stroke: c.paper, sw: 5 + boost, join: "round" });
+    for (const e of group) {
+      const kind = plateKind(e.kind), col = plateInk(c, e.certainty === "false-belief" ? "false-belief" : kind), dash = PLATE_DASH[e.certainty];
+      if (kind === "marriage" || kind === "identity") {
+        art.path(e.d, { stroke: col, sw: 3 + boost, dash });
+        art.path(e.d, { stroke: c.paper, sw: 1.3 });
+      } else art.path(e.d, { stroke: col, sw: 1.25 + boost, dash });
+      // Down the page is the way descent runs; only other directions need an arrow.
+      const falls = near(e.angle, Math.PI / 2, 0.1) && VERTICAL_EDGE_KINDS.has(e.kind);
+      if (EDGE_META[e.kind]?.arrow && !falls) art.arrow(...e.end, e.angle, { len: 7.5, halfW: 2.9, fill: col });
+    }
+  }
+  function drawEdgeSign(art, c, e) {
+    if (!e._sign) return;
+    art.circle(...e.mid, PLATE.signR, { fill: c.paper });
+    drawSign(art, e._sign, e.mid, plateInk(c, e._sign));
+  }
+
+  const FLEURON = "M0-4.2L4.2 0L0 4.2L-4.2 0ZM7.4 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0ZM-9.8 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0Z";
+  function drawBandRule(art, c, b) {
+    const { x, y, w, size, ls, words } = b._title, ink = b.tint && !c.ink && !c.dark ? b.tint : c.trim;
+    const rule = (x0, x1) => {
+      if (x1 - x0 < 24) return;
+      art.path(`M${x0} ${y - 1.3}H${x1}`, { stroke: ink, sw: 0.95 });
+      art.path(`M${x0} ${y + 1.3}H${x1}`, { stroke: ink, sw: 0.4 });
+    };
+    const a = round(x - 24), z = round(x + w + 24);
+    rule(b.left, round(a - 14));
+    rule(round(z + 14), b.right);
+    for (const at of [a, z]) art.place(at, y, 1, false, () => art.path(FLEURON, { fill: ink }));
+    art.text(words, x, y + size * 0.33, { size, ls, anchor: "start", fill: c.ink ? c.pen : ink, weight: 700, layer: "hud" });
+  }
+
+  function drawPlateNote(art, c, a) {
+    const [x, y] = a.at, col = a.kind === "paradox" ? c.loop : a.kind === "warning" ? c.accent : c.trim, mid = round(x + a.width / 2);
+    // A margin note: no box, a hairline above and below.
+    art.path(`M${x} ${y}H${round(x + a.width)}M${x} ${round(y + a.h)}H${round(x + a.width)}`, { stroke: col, sw: 0.7 });
+    let ty = y + 15;
+    if (a.title) {
+      art.text(a.title.toUpperCase(), mid, ty, { size: NOTE.title, ls: 1.1, fill: col, weight: 700, layer: "hud" });
+      ty += 14.5;
+    }
+    for (const line of a.lines) {
+      art.text(line, mid, round(ty), { size: NOTE.text, italic: true, fill: c.pen, layer: "hud" });
+      ty += NOTE.lead;
+    }
+  }
+
+  const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
+  function drawPlateRail(art, c, rail) {
+    const ink = c.ink ? c.pen : c.accent;
+    art.path(`M${rail.trackX0} ${rail.trackY}H${rail.trackX1}`, { stroke: c.trim, sw: 0.9 });
+    for (const s of rail.stops) {
+      art.circle(s.x, s.y, s.active ? 5 : 3, { fill: s.active ? ink : s.past ? c.trim : c.card, stroke: s.active ? ink : c.trim, sw: 1 });
+      if (!s.active) art.text(ROMAN[s.index] || String(s.index + 1), s.x, s.y - 8, { size: PLATE.floor, fill: c.trim, layer: "hud" });
+    }
+    const on = rail.stops[rail.activeIndex];
+    if (on) art.text(on.label, Math.min(rail.trackX1, Math.max(rail.trackX0, on.x)), rail.trackY + 20, { size: 12, italic: true, fill: c.pen, layer: "hud" });
+  }
+
+  // The whole plate but its frame, title and key. Links of one trunk are laid
+  // together so that the paper edge that lifts a crossing never cuts a fork.
+  function buildPlate(c, geo, geom, opts = {}) {
+    const disp = opts.displayOpts || null, zoom = opts.zoomRatio ?? 1;
+    const art = scene.create(c);
+    const layer = (name, ...off) => c.layers[name] && (!disp || off.every((k) => disp[k] !== false));
+    const overlays = geom._dynamic?.edgeLens === "ontological" || !disp || disp.genealogyOverlays !== false;
+    art.rect(0, 0, world[2], world[3], { fill: c.paper });
+    if (layer("bands", "boundaries")) for (const b of geom.bands) {
+      // The colour of its house, no stronger than a wash of tea.
+      if (b.tint && !c.ink) art.rect(b.left, b._title.y, round(b.right - b.left), round(b.bottom - b.top - 9), { fill: b.tint, opacity: 0.055 });
+      drawBandRule(art, c, b);
+    }
+    const notes = layer("annotations", "titles");
+    if (notes) {
+      const emblems = vignettes(c, geo, geom);
+      if (emblems) art.cmds.push(...emblems.cmds);
+    }
+    const shown = !layer("edges", "networks") ? [] : geom.edges.filter((e) => !e._hidden && (e.minZoom ?? 1) <= zoom && (overlays || !e._overlay));
+    const unions = layer("unions", "networks") ? geom.unions.filter((u) => !u._hidden) : [];
+    const groups = [...Map.groupBy(shown, trunkOf).values()].sort((a, b) => (a[0]._sign ? 0 : 1) - (b[0]._sign ? 0 : 1));
+    for (const g of groups) art.withAlpha(Math.max(...g.map((e) => e._opacity ?? 1)), () => drawEdgeLines(art, c, g));
+    for (const u of unions) art.withAlpha(u._opacity ?? 1, () => drawUnionLines(art, c, u));
+    const showLabels = disp?.edgeLabels === true;
+    const caption = (text, [x, y], col) => art.text(text, x, y - 11, { size: PLATE.floor, italic: true, fill: col, halo: c.paper, haloW: 3.2, layer: "hud" });
+    for (const g of groups) art.withAlpha(Math.max(...g.map((e) => e._opacity ?? 1)), () => {
+      for (const e of new Map(g.map((e) => [String(e.mid), e])).values()) drawEdgeSign(art, c, e);
+      for (const e of g) if (e.label && (showLabels || e.pinLabel)) caption(e.label, e.mid, plateInk(c, plateKind(e.kind)));
+    });
+    for (const u of unions) art.withAlpha(u._opacity ?? 1, () => {
+      drawUnionSign(art, c, u);
+      if (u.label && (showLabels || u.pinLabel)) caption(u.label, u.at, plateInk(c, plateKind(u.kind)));
+    });
+    if (layer("nodes", "settlements")) for (const n of geom.nodes) {
+      if (!n._hidden && (n.minZoom ?? 1) <= zoom) art.withAlpha(n._opacity ?? 1, () => drawPlateCard(art, c, n));
+    }
+    if (notes) for (const a of geom.annotations) if ((a.minZoom ?? 1) <= zoom) drawPlateNote(art, c, a);
+    if (geom.eraRail) drawPlateRail(art, c, geom.eraRail);
+    return art;
+  }
+
+  // Everything that rests on the sheet and nothing else: one entry for each kind
+  // of tie, for each sort of card, and for a line that is not certain.
+  function plateLegend(c, geo, opts = {}) {
+    const disp = opts.displayOpts || null, kl = geo.keyLabels || {};
+    const overlays = geo._dynamic?.edgeLens === "ontological" || !disp || disp.genealogyOverlays !== false;
+    const edges = (geo.edges || []).filter((e) => restsOnPlate(e) && (overlays || !isOverlayEdge(e)));
+    const unions = (geo.unions || []).filter((u) => !u._hidden), nodes = (geo.nodes || []).filter((n) => !n._hidden && (n.minZoom ?? 1) <= 1);
+    const words = new Map();
+    const saw = (raw, kind = plateKind(raw)) => words.set(kind, words.get(kind) || kl[kind] || kl[raw]);
+    for (const u of unions) {
+      if (u.certainty !== "false-belief") saw(u.kind);
+      if (u.children?.length) saw("parent");
+    }
+    for (const e of edges) if (e.certainty !== "false-belief") saw(e.kind);
+    for (const n of nodes) if (plateMark(n)) saw(plateMark(n));
+    const all = [...unions, ...edges];
+    if (all.some((l) => l.certainty === "false-belief")) saw("false-belief");
+    const items = Object.keys(PLATE_SIGN).filter((k) => words.has(k)).map((kind) => ({
+      kind, glyph: PLATE_SIGN[kind].glyph, label: words.get(kind) || PLATE_SIGN[kind].label, color: plateInk(c, kind), line: kind === "marriage" || kind === "identity" ? "double" : "single",
+    }));
+    if (nodes.some((n) => n.kind === "god")) items.push({ kind: "god", glyph: "⬡", label: kl.god || "a god", color: c.divine, line: "card" });
+    for (const [certainty, label] of [["inferred", "inferred"], ["disputed", "disputed"]]) {
+      if ([...all, ...nodes.map((n) => ({ certainty: n.status }))].some((l) => l.certainty === certainty))
+        items.push({ kind: certainty, glyph: certainty === "inferred" ? "╌" : "┈", label, color: c.pen, line: "plain", dash: PLATE_DASH[certainty] });
+    }
+    return items;
+  }
+
+  // Where the key's entries stand: houses first, then signs, in as few rows as hold them.
+  const KEY = { size: 11.5, sample: 30, gap: 20 };
+  function plateKey(items, houses) {
+    const entries = [
+      ...houses.map((house) => ({ house, w: 16 + plateWidth(house.name, KEY.size) })),
+      ...items.map((item) => ({ item, w: KEY.sample + 6 + plateWidth(item.label, KEY.size) })),
+    ];
+    const rows = [], room = PLATE.right - PLATE.left - 40;
+    const wide = (list) => list.reduce((sum, e) => sum + e.w + KEY.gap, -KEY.gap);
+    for (const list of [entries.filter((e) => e.house), entries.filter((e) => e.item)]) {
+      // As few rows as will hold them, and then as even as can be.
+      let count = Math.ceil(wide(list) / room), split = null;
+      for (; list.length && !split; count++) for (let most = wide(list) / count; most <= room + 8 && !split; most += 8) {
+        const cut = [[]];
+        for (const e of list) {
+          if (cut.at(-1).length && wide([...cut.at(-1), e]) > Math.min(room, most)) cut.push([]);
+          cut.at(-1).push(e);
+        }
+        if (cut.length <= count) split = cut;
+      }
+      for (const row of split || []) rows.push({ entries: row, w: wide(row) });
+    }
+    // Two short rows read better as one.
+    if (rows.length === 2 && rows[0].w + rows[1].w + KEY.gap * 2 <= room) rows.splice(0, 2, { entries: rows.flatMap((r) => r.entries), w: rows[0].w + rows[1].w + KEY.gap });
+    return { rows, top: PLATE.bottom - 14 - rows.length * PLATE.keyRow };
+  }
+
+  function drawPlateFrame(c, data, opts = {}) {
+    const disp = opts.displayOpts || null;
+    if (disp && (disp.ornament === false || disp.ornaments === false)) return null;
+    const art = scene.create(c), geo = data.geography, geom = opts.geom || null;
+    const dyn = geom?._dynamic && !geom._dynamic.isCanonical ? geom._dynamic : null;
+    if (c.layers.frame) {
+      art.path("M0 0H1400V960H0ZM9 9V951H1391V9Z", { fill: c.paper, fillRule: "evenodd" });
+      art.rect(9, 9, 1382, 942, { stroke: c.pen, sw: 1.7 });
+      art.rect(13.5, 13.5, 1373, 933, { stroke: c.trim, sw: 0.5 });
+      // A quarter-round cut into each corner, with a stud in it.
+      for (const [x, y, sx, sy] of [[13.5, 13.5, 1, 1], [1386.5, 13.5, -1, 1], [13.5, 946.5, 1, -1], [1386.5, 946.5, -1, -1]])
+        art.place(x, y, [sx, sy], false, () => {
+          art.path("M0 13A13 13 0 0 0 13 0", { stroke: c.trim, sw: 0.7 });
+          art.path(dot(4.2, 4.2, 1.5), { fill: c.trim });
+        });
+    }
+    if (c.layers.cartouche && geo?.cartouche) {
+      const [cx, cy] = geo.cartouche, sub = dyn?.subtitleOverride || geo.subtitle || [data.title, data.author].filter(Boolean).join(" · ");
+      let size = 25;
+      while (size > 15 && plateWidth(data.name, size) > 640) size -= 0.5;
+      art.text(data.name, cx, round(cy + 1), { size, fill: c.pen, weight: 700, layer: "hud" });
+      const small = 11.5, ls = 1.7, w = plateWidth(sub.toUpperCase(), small, { ls }), y = round(cy + 20);
+      art.text(sub.toUpperCase(), cx, y, { size: small, ls, fill: c.trim, weight: 700, layer: "hud" });
+      for (const side of [-1, 1]) {
+        const x = round(cx + side * (w / 2 + 16));
+        art.path(`M${x} ${y - 4}h${side * 46}`, { stroke: c.trim, sw: 0.8 });
+        art.path(dot(x, y - 4, 1.7), { fill: c.trim });
+      }
+    }
+    if (c.layers.frame && !geom?.eraRail) {
+      const source = dyn && geom ? { ...geom, keyLabels: geo.keyLabels } : geo;
+      const houses = (geo.houses || []).map((h, i) => ({ ...h, _device: i }));
+      const { rows, top } = plateKey(plateLegend(c, source, opts), houses);
+      art.path(`M${PLATE.left} ${round(top - 6)}H${PLATE.right}`, { stroke: c.trim, sw: 0.5 });
+      rows.forEach((row, i) => {
+        let x = round(700 - row.w / 2);
+        const y = round(top + (i + 0.5) * PLATE.keyRow), base = round(y + 3.9);
+        for (const { house, item, w } of row.entries) {
+          if (house) {
+            drawShield(art, c, house, x, round(y - 6.4), plateTint(c, house));
+            art.text(house.name, x + 16, base, { size: KEY.size, anchor: "start", fill: c.pen, layer: "hud" });
+          } else {
+            const mid = x + KEY.sample / 2, d = `M${x} ${y}H${x + KEY.sample}`, sign = PLATE_SIGN[item.kind];
+            if (item.line === "card") art.path(cardD({ x: x + 5, y: y - 6, w: 20, h: 12 }, 0, 4), { fill: c.card, stroke: item.color, sw: 0.9 });
+            else {
+              art.path(d, { stroke: item.color, sw: item.line === "double" ? 3 : 1.25, dash: item.dash });
+              if (item.line === "double") art.path(d, { stroke: c.paper, sw: 1.3 });
+              if (sign?.s || sign?.f || sign?.t) {
+                art.circle(mid, y, PLATE.signR - 0.5, { fill: c.paper });
+                drawSign(art, item.kind, [mid, y], item.color);
+              }
+            }
+            art.text(item.label, x + KEY.sample + 6, base, { size: KEY.size, anchor: "start", fill: c.pen, layer: "hud" });
+          }
+          x = round(x + w + KEY.gap);
+        }
+      });
+    }
+    return art;
+  }
+
+  // The reader's spotlight: the sheet falls back and one person's ties stand
+  // out, the weak ones that do not rest on the plate among them.
+  function buildPlateFocus(c, hit, unit = 1, opts = {}) {
+    const geom = hit?.geom, art = scene.create(c), overlays = opts.displayOpts?.genealogyOverlays !== false;
+    if (!geom) return art;
+    const nodes = new Set(), edges = new Set(), unions = new Set();
+    const addUnion = (u) => { if (!u._hidden) { unions.add(u); [...u.partnerNodes, ...u.childNodes].forEach((n) => nodes.add(n)); } };
+    const addEdge = (e) => { if (!e._hidden && (overlays || !e._overlay)) { edges.add(e); nodes.add(e.fromNode).add(e.toNode); } };
+    if (hit.node) {
+      nodes.add(hit.node);
+      const adj = geom.adjById.get(hit.node.id);
+      adj?.unions.forEach(addUnion);
+      adj?.edges.forEach(addEdge);
+    } else if (hit.edge) addEdge(hit.edge);
+    else if (hit.union) addUnion(hit.union);
+    if (!nodes.size) return art;
+    const ring = c.dark ? "#ffca64" : "#b8650f";
+    art.rect(14, 14, 1372, 932, { fill: c.paper, opacity: 0.84 });
+    const groups = [...Map.groupBy(edges, trunkOf).values()];
+    for (const g of groups) drawEdgeLines(art, c, g, 0.7);
+    for (const u of unions) drawUnionLines(art, c, u, 0.7);
+    for (const g of groups) for (const e of g) drawEdgeSign(art, c, e);
+    for (const u of unions) drawUnionSign(art, c, u);
+    for (const n of nodes) if (!n._hidden) {
+      drawPlateCard(art, c, { ...n, _opacity: 1 });
+      art.path(cardD(n._rect, -3, n.kind === "god" ? 7 : 0), { stroke: ring, sw: (n === hit.node ? 2.4 : 1.2) * unit });
+    }
+    // Say in words what each tie is, clear of the cards and of one another.
+    const taken = [...nodes].map((n) => [n._rect.x - 2, n._rect.y - 2, n._rect.x + n._rect.w + 2, n._rect.y + n._rect.h + 2]);
+    const say = (words, [x, y], col) => {
+      const w = plateWidth(words, 12, { italic: true }) + 14;
+      for (const [dx, dy] of [[0, -20], [0, 20], [0, -40], [0, 40], [w / 2 + 14, 0], [-w / 2 - 14, 0], [0, -60], [0, 60]]) {
+        const cx = Math.min(1380 - w / 2, Math.max(20 + w / 2, x + dx)), cy = Math.min(934, Math.max(26, y + dy)), box = [cx - w / 2, cy - 9, cx + w / 2, cy + 9];
+        if (taken.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
+        taken.push(box);
+        art.rect(box[0], box[1], w, 18, { fill: c.card, stroke: col, sw: 0.9 });
+        art.text(words, cx, cy + 4, { size: 12, italic: true, fill: c.pen, layer: "hud" });
+        return;
+      }
+    };
+    for (const u of unions) if (u.label) say(u.label, u.at, plateInk(c, plateKind(u.kind)));
+    for (const e of edges) say([e.label || PLATE_SIGN[plateKind(e.kind)].label, e.certainty !== "canonical" && e.certainty].filter(Boolean).join(" · "), e.mid, plateInk(c, plateKind(e.kind)));
+    return art;
   }
 
   // ── Unified Prepare Entrypoint ──
@@ -4519,6 +5182,10 @@ const AtlasGenealogy = ((base, scene) => {
     const showAnns = c.layers.annotations && (!disp || disp.titles !== false);
 
     let defs = "";
+    if (geom.standard === 3) {
+      const grain = c.layers.texture && (!disp || disp.terrain !== false) && data?.assets?.grain ? paperGrain(c, data) : "";
+      return scene.toSVG(buildPlate(c, geo, geom, opts), c, null, opts) + grain;
+    }
     let out = rect(0, 0, world[2], world[3], `fill="${c.paper}"`);
 
     if (showGrid) {
@@ -4811,6 +5478,7 @@ const AtlasGenealogy = ((base, scene) => {
 
   function activeLegendItems(c, geo, opts = {}) {
     if (!geo) return [];
+    if (geo.standard === 3) return plateLegend(c, geo, opts);
     const disp = opts.displayOpts || null;
     const forceOnto = geo._dynamic?.edgeLens === "ontological";
     const showOverlays = forceOnto || !disp || disp.genealogyOverlays !== false;
@@ -4864,6 +5532,7 @@ const AtlasGenealogy = ((base, scene) => {
     const disp = opts.displayOpts || null;
     if (disp && (disp.ornament === false || disp.ornaments === false)) return "";
     const geom = opts.geom || null;
+    if (data.geography?.standard === 3 && (!geom || geom.standard === 3)) return scene.toSVG(drawPlateFrame(c, data, opts), c, null, opts);
     const dyn = geom && geom._dynamic && !geom._dynamic.isCanonical ? geom._dynamic : null;
     let out = "";
     if (c.layers.frame) {
@@ -5019,6 +5688,16 @@ const AtlasGenealogy = ((base, scene) => {
     edgeColor,
     unionColor,
     cardRect,
+    plateCard,
+    plateWidth,
+    plateNote,
+    plateKey,
+    plateKind,
+    buildPlate,
+    buildPlateFocus,
+    drawPlateFrame,
+    PLATE,
+    PLATE_SIGN,
     vignettes,
     cardPaint,
     otherNames,

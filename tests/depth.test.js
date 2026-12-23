@@ -30,7 +30,7 @@ test("high values cannot compensate for a missing layer or hide a box coastline"
   const land = { routes: 80, stops: 40, passages: 18, sources: 5, relief: 0, coastVertices: [20,4] };
   const result = evaluate(land, floors("land", land));
   assert.deepEqual(result.failed, ["relief: 0 < 6", "coastVertices: 4 < 5"]);
-  assert.equal(result.depthScore, 4.8 / 6);
+  assert.equal(result.depthScore, 3.8 / 5);
   assert.deepEqual(evaluate(land, floors("land", { survey: true })).failed, ["stops: 40 < 60", "passages: 18 < 30"]);
   assert.equal(evaluate({ ...land, relief: 6, coastVertices: [] }, floors("land", land)).depthScore, 1);
 });
@@ -51,7 +51,7 @@ test("every family floor counts, including the layers inside analytical diagrams
       assert.equal(evaluate({ ...limits, [key]: limits[key] - 1 }, limits).failed.length, 1);
   }
   const w = { id: "sample", geography: { chart: "diagram", archetype: "itinerary",
-    sources: ["A","B","C","D"], spec: { stations: [1,2,3], travelers: [1], panels: [1] } },
+    sources: ["A"], spec: { stations: [1,2,3], travelers: [1], panels: [1] } },
     books: [{ routes: [], sources: ["https://sparknotes.com/guide"] }] };
   const row = measure(w, 30000);
   assert.deepEqual(row.weak, w.books[0].sources);
@@ -59,13 +59,12 @@ test("every family floor counts, including the layers inside analytical diagrams
     ["layers.stations: 3 < 4", "layers.samples: 0 < 1"]);
 });
 
-test("a compact genealogy must match the original lower decile on every graph dimension", () => {
-  const rows = reference.sheets.filter(s => s.chart === "genealogy");
-  const graph = Object.fromEntries(["nodes", "unions", "houses", "edges"].map(k =>
-    [k, pct(rows.map(s => s.metrics[k]), 0.1)]));
-  const metrics = { dirBytes: 27000, edgeKinds: 2, ...graph };
-  assert.deepEqual(floors("genealogy", metrics), { nodes: graph.nodes, edges: graph.edges, edgeKinds: 2, sources: 6, ...graph });
-  assert.equal(floors("genealogy", { ...metrics, unions: graph.unions - 1 }).dirBytes, 28672);
+test("neither bytes nor a number of sources is asked of any form", () => {
+  for (const chart of ["land", "timeline", "genealogy", "elevation", "stars", "diagram:board", "diagram:matrix"])
+    for (const m of [{ layers: { rows: 4 } }, { layers: { rows: 4 }, brief: true }]) {
+      const asked = Object.keys(floors(chart, m));
+      assert.ok(!asked.includes("sources") && !asked.includes("dirBytes"), chart);
+    }
 });
 
 test("citation exclusions respect DNS boundaries, paths and primary author posts", () => {
@@ -84,36 +83,58 @@ test("citation exclusions respect DNS boundaries, paths and primary author posts
   assert.deepEqual(weakLinks("https://example.org/?site=reddit.com, notgradesaver.com, editor@reddit.com, reddit.com.example.io"), []);
 });
 
-test("priority combines capped structural scores, historical bands and explicit stub rules", () => {
+test("a small sheet passes with a warning, and a fault fails a large one", () => {
   const { classify } = require("../tools/depth");
-  function rank(ch, values, origin = "new", weak = []) {
-    const metrics = { dirBytes: 100000, survey: false, ...values };
-    const row = { chart: ch.split(":")[0], archetype: ch, metrics, weak };
-    return classify(row, origin, { p10: 1000, p25: 2000 }, evaluate(metrics, floors(ch, metrics)));
-  }
-  const board = { spec: 50, sources: 4 };
-  assert.equal(rank("diagram:board", board).status, "pass");
-  assert.equal(rank("diagram:board", { ...board, dirBytes: 999 }).priority, "P0");
-  assert.equal(rank("diagram:board", { ...board, dirBytes: 1000 }).priority, "P1");
-  assert.equal(rank("diagram:board", { ...board, dirBytes: 2000 }).status, "pass");
-  assert.equal(rank("diagram:board", { ...board, sources: 3 }, "orig").priority, "P2");
-  assert.equal(rank("diagram:board", { ...board, sources: 2 }, "orig").priority, "P1");
-  assert.equal(rank("diagram:board", { ...board, spec: 24 }).priority, "P0");
-  assert.equal(rank("diagram:board", board, "new", ["https://www.reddit.com/r/books"]).priority, "P2");
-  assert.equal(rank("genealogy", { routes: 0, stops: 0, nodes: 18, edges: 11, edgeKinds: 3, sources: 6 }).status, "pass");
-  assert.equal(rank("land", { routes: 2, survey: true, stops: 60, passages: 30, sources: 5 }).priority, "P0");
-  assert.equal(rank("stars", { routes: 10, stops: 45, passages: 0, sources: 0 }).priority, "P1");
-  assert.equal(rank("stars", { routes: 10, stops: 44, passages: 0, sources: 0 }).priority, "P0");
+  const rank = (ch, metrics, more = [], weak = []) => {
+    const result = evaluate(metrics, floors(ch, metrics));
+    result.failed.push(...more);
+    return classify({ chart: ch.split(":")[0], archetype: ch, metrics, weak }, "new", { p10: 1000, p25: 2000 }, result);
+  };
+  const small = rank("diagram:board", { spec: 24, sources: 1, dirBytes: 400 });
+  assert.equal(small.status, "pass");
+  assert.equal(small.band, "belowP10");
+  assert.deepEqual([small.deficits, small.warnings], [[], ["spec: 24 < 50"]]);
+  const full = { spec: 500, sources: 40, dirBytes: 900000 };
+  assert.equal(rank("diagram:board", full).status, "pass");
+  assert.deepEqual([rank("diagram:board", full, ["craft: duplicate visit notes across routes/stops (8/10, 80%)"])].map(r => [r.status, r.priority]), [["fail", "P0"]]);
+  assert.equal(rank("diagram:board", full, ["craft: 1 orphaned node (c)"]).priority, "P1");
+  assert.equal(rank("diagram:board", full, [], ["https://www.reddit.com/r/books"]).priority, "P2");
 });
 
-test("padding a floor with repeated routes, unlocated hops, sources or identical marks fails", () => {
+test("a fact with a note says where the book says it", () => {
+  const { unlocated } = require("../tools/depth");
+  const w = { geography: { nodes: [{ id: "a", name: "Ada", note: "She keeps the mill." }, { id: "b", note: "He leaves.", locator: "Ch. 2" }],
+    edges: [{ from: "a", to: "b", note: "They marry in spring (Ch. 4)." }, { from: "b", to: "a", note: "They quarrel.", refs: [0] }] }, books: [] };
+  assert.deepEqual(unlocated(w), ['locator: 1 person has a note and no locator, such as "Ada"']);
+});
+
+test("a new map with a fault is not registered, however small a sound one is", t => {
+  const { checkNewMap } = require("../tools/depth"), fs = require("node:fs"), path = require("node:path");
+  const dir = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "depth-")), file = path.join(dir, "map.json");
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const put = nodes => fs.writeFileSync(file, JSON.stringify({ version: 1, id: "mill", name: "Mill", geography: { chart: "genealogy", nodes, edges: [{ from: "a", to: "b", kind: "parent" }] } }));
+  const pair = [{ id: "a", name: "Ada", at: [300, 300] }, { id: "b", name: "Ben", at: [300, 500] }];
+  put(pair);
+  assert.doesNotThrow(() => checkNewMap(file));
+  put([...pair, { id: "c", name: "Cy", at: [900, 300] }]);
+  assert.throws(() => checkNewMap(file), /Depth check failed for mill — craft: 1 orphaned node/);
+});
+
+test("--group reads one group, and a group with no sheet fails", () => {
+  const { spawnSync } = require("node:child_process");
+  const done = spawnSync(process.execPath, ["tools/depth.js", "--group", "no-such-group"], { cwd: require("node:path").resolve(__dirname, ".."), encoding: "utf8" });
+  assert.equal(done.status, 1);
+  assert.match(done.stderr, /No sheet belongs to the group no-such-group/);
+});
+
+test("repeated routes, unlocated hops and identical marks count once", () => {
   const { integrity } = require("../tools/depth");
   const route = { stops: ["a", "b", "c"] };
   const w = { geography: { sources: ["Book one", "Book one"] },
     books: [{ routes: [route, route, { stops: ["b", "c"] }] }] };
-  const required = { sources: 2, routes: 3, stops: 8 };
+  const required = { routes: 3, stops: 8 };
   assert.deepEqual(integrity(w, required, required),
-    ["distinct sources: 1 < 2", "distinct routes: 1 < 3", "distinct stops: 3 < 8"]);
+    ["distinct routes: 1 < 3", "distinct stops: 3 < 8"]);
   w.geography.spec = Array(50).fill({ mark: "dot" });
   assert.equal(integrity(w, { spec: 50 }, { spec: 50 }).length, 2);
 });
@@ -132,28 +153,6 @@ test("repeating a journey across volumes counts only with separate evidence", ()
   assert.deepEqual(integrity(w, counts, counts), []);
 });
 
-test("a short-story reduction needs evidence for exactly one complete story below 15,000 words", () => {
-  const { storyFloors } = require("../tools/depth");
-  const proof = { work: "tale", form: "short story", words: 14999, edition: "Example edition",
-    evidence: "Word count of the complete text", minimum: { routes: 3 } };
-  const attempt = (entry, ids = ["tale"], sheets = 1) => storyFloors({ ...proof, ...entry },
-    { id: "sheet", books: [{}] }, ids.map(id => ({ id })), sheets, { routes: 8, sources: 5 });
-  assert.deepEqual(attempt({}), { routes: 3, sources: 5 });
-  for (const invalid of [{ words: 15000 }, { words: 0 }, { form: "novel" }, { evidence: "" },
-    { evidence: "https://reddit.com/r/books" }, { minimum: { sources: 1 } }])
-    assert.throws(() => attempt(invalid), /Invalid short-story/);
-  assert.throws(() => attempt({}, ["tale", "sequel"]), /Invalid short-story/);
-  assert.throws(() => attempt({}, ["tale"], 2), /Invalid short-story/);
-  const limits = { p10: 47096, p25: 74602 };
-  for (const [dirBytes, status] of [[47095, "stub"], [74601, "thin"], [74602, "pass"]]) {
-    const metrics = { routes: 3, sources: 5, dirBytes };
-    const row = { chart: "land", archetype: "land", metrics, weak: [] };
-    const ranked = require("../tools/depth").classify(row, "new", limits, evaluate(metrics, attempt({})), proof);
-    assert.equal(ranked.depthScore, 1);
-    assert.equal(ranked.status, status);
-  }
-});
-
 test("known reading gaps keep even a well-populated sample open for review", () => {
   const { coverage, classify } = require("../tools/depth");
   const table = "## Open narrative coverage\n| Sheets | Missing |\n| --- | --- |\n| `sample`, `map` | Chapter 2 onward |";
@@ -165,7 +164,7 @@ test("known reading gaps keep even a well-populated sample open for review", () 
   const row = { chart: "diagram", archetype: "diagram:board", weak: [], metrics };
   const recorded = classify(row, "new", { p10: 17006, p25: 23148 }, result);
   assert.equal(recorded.depthScore, 1);
-  assert.equal(recorded.status, "thin");
+  assert.equal(recorded.status, "fail");
   assert.deepEqual(recorded.deficits, ["reading access: Chapter 2 onward"]);
   assert.throws(() => coverage(table, new Set(["map"])), /Unknown/);
   assert.throws(() => coverage(table.replace("`map`", "`sample`"), ids), /repeated/);
@@ -187,7 +186,7 @@ test("scopeCoverage accepts a diagram:board covering all 44 letters and Compiler
   const missingNote = { ...board, geography: { ...board.geography, spec: marks.slice(0, 44) } };
   assert.deepEqual(scopeCoverage(missingNote, {}, "sorcerers-house"), ["letter coverage: missing Compiler’s Note"]);
   const missingLetters = { ...board, geography: { ...board.geography, spec: marks.slice(0, 20) } };
-  assert.ok(scopeCoverage(missingLetters, {}, "sorcerers-house").some(d => d.includes("20 < 44")));
+  assert.ok(scopeCoverage(missingLetters, {}, "sorcerers-house").some(d => d.includes("20 of 44")));
 });
 
 test("semantic craftChecks catch micro-primitives, duplicate notes, fake presets, and orphans", () => {

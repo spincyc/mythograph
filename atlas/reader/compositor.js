@@ -917,26 +917,31 @@
     const leftInset = drawerInsetLeft();
     const mobileDrawerH =
       window.innerWidth <= 720 && !MR.dom.drawer.classList.contains("collapsed") && !MR.dom.main.hidden
-        ? Math.round(window.innerHeight * 0.43) + 14
+        ? MR.dom.drawer.offsetHeight || Math.round(window.innerHeight * 0.46)
         : 0;
     const dynBar = $("dynamicBar");
     const dynBarH = dynBar && !dynBar.hidden ? Math.max(62, (dynBar.offsetHeight || 48) + 18) : 0;
     const dock = $("dock");
-    const dockGap = window.innerWidth <= 720 && !mobileDrawerH ? 56 : 14;
-    const dockHeight = dock.hidden ? 0 : (dock.offsetHeight || 82) + dockGap;
-    const bottomInset = mobileDrawerH + (dockHeight || dynBarH || 24);
-    // On phones the open drawer puts the zoom control at the top. With
-    // the drawer closed, keep route badges below the Explorer button.
+    // On a phone the dock rests on the Contents bar, or on the open drawer.
     const toggle = $("drawerToggle");
-    let topInset = mobileDrawerH ? $("percent").parentElement.offsetHeight :
-      window.innerWidth <= 720 && dockHeight && toggle && !toggle.hidden ? toggle.offsetTop + toggle.offsetHeight : 0;
+    const low = toggle && !toggle.hidden && toggle.offsetTop > MR.viewH / 2;
+    const barH = low ? toggle.offsetHeight : 0;
+    const dockGap = window.innerWidth > 720 ? 14 : low ? barH + 8 : mobileDrawerH ? 8 : 56;
+    const dockHeight = dock.hidden ? 0 : (dock.offsetHeight || 82) + dockGap;
+    const bottomInset = mobileDrawerH + (dockHeight || dynBarH + barH || barH || 24);
+    // On phones the zoom control sits at the top. A small Contents button up
+    // there also needs room above the route badges.
+    const phone = window.innerWidth <= 720;
+    const above = toggle && !toggle.hidden && !low ? toggle.offsetTop + toggle.offsetHeight : 0;
+    let topInset = mobileDrawerH || (phone && low && dockHeight) ? $("percent").parentElement?.offsetHeight || 0 :
+      phone && dockHeight ? above : 0;
     const pad = MR.viewW < 620 ? 10 : 24;
     let availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
     let availH = Math.max(120, MR.viewH - topInset - bottomInset - 2 * pad);
     MR.fitted = Math.min(availW / world[2], availH / world[3]);
     if (callout) {
       // Place the note beside or below the highlighted path, whichever leaves it larger.
-      if (toggle && !toggle.hidden) topInset = toggle.offsetTop + toggle.offsetHeight;
+      if (above) topInset = above;
       availH = MR.viewH - topInset - bottomInset - 2 * pad - (dynBarH && window.innerWidth <= 960 ? 48 : 0);
       callout.style.left = "12px";
       const w = callout.offsetWidth, h = callout.offsetHeight;
@@ -981,6 +986,25 @@
       MR.scale = tgt.scale;
     }
     schedule(!doAnimate);
+  }
+
+  // A phone opens on a full screen of picture, at a size that can be read.
+  // The whole sheet is one tap away on the fit button.
+  function openOnPhone() {
+    MR.openFrame = null;
+    if (window.innerWidth > 720 || MR.data._closed) return;
+    MR.updateViewMetrics();
+    const h = world[3];
+    const w = Math.min(world[2], h * MR.viewW / Math.max(1, MR.viewH - ($("drawerToggle").offsetHeight || 48)));
+    const g = MR.data.geography;
+    // A timeline starts at its first dates. Other sheets open on their
+    // principal figures or on the middle of what is charted.
+    const marks = g.nodes ? g.nodes.filter((n) => n.major).map((n) => n.at)
+      : g.events ? [] : Object.values(MR.data.places.settlements || {});
+    const xs = marks.map((m) => m[0]).filter(Number.isFinite).sort((a, b) => a - b);
+    const mid = g.events ? 0 : xs.length ? xs[xs.length >> 1] : world[2] / 2;
+    MR.openFrame = [clamp(mid - w / 2, 0, world[2] - w), 0, w, h];
+    fit(MR.openFrame, false);
   }
 
   function zoom(factor, u = (MR.viewW + drawerInsetLeft()) / 2, v = MR.viewH / 2) {
@@ -1287,6 +1311,8 @@
             MR.renderActiveTray();
             MR.renderFollow();
             MR.renderNotes();
+          } else if (MR.tap.hit?.kind === "settlement" || MR.tap.hit?.kind === "detail") {
+            MR.openPlace((MR.tap.hit.settlement || MR.tap.hit.detail).name, { move: false });
           }
         }
       }
@@ -1360,7 +1386,7 @@
     const cx = (u - MR.x) / MR.scale;
     const cy = (v - MR.y) / MR.scale;
     const z = MR.scale / MR.fitted;
-    const fitTgt = targetFor(MR.frame, null);
+    const fitTgt = targetFor(MR.openFrame || MR.frame, null);
     const fitCx = (u - fitTgt.x) / fitTgt.scale;
     const fitCy = (v - fitTgt.y) / fitTgt.scale;
     const fitZ = fitTgt.scale / MR.fitted;
@@ -1388,6 +1414,7 @@
   }
 
   MR.fit = fit;
+  MR.openOnPhone = openOnPhone;
   MR.zoom = zoom;
   MR.getCameraView = getCameraView;
   MR.applyCameraView = applyCameraView;

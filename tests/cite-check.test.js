@@ -63,3 +63,30 @@ test("checkCorpus reports zero citation errors on remediated sorcerers-house and
   const wk = checkCorpus({ group: "wizard-knight" });
   assert.equal(wk.errors, 0, "expected wizard-knight citation errors to be 0");
 });
+
+test("a chapter or page the volume does not have is an error", () => {
+  const { checkUnits } = require("../tools/cite-check");
+  const { makeLocatorReader } = require("../tools/check-sources");
+  const { loadSourceGroup } = require("../tools/kit/source");
+  const reader = makeLocatorReader(loadSourceGroup("coldfire"));
+  const sheet = (source, locator) => ({ id: "erna", geography: { sources: [source], nodes: [{ id: "a", locator }] }, books: [] });
+  const good = "C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 2";
+  assert.deepEqual(checkUnits(sheet(good, "Black Sun Rising Ch. 3"), "coldfire", reader), []);
+  const found = checkUnits(sheet(good.replace("Ch. 2", "Ch. 999"), "Black Sun Rising Ch. 998"), "coldfire", reader);
+  assert.deepEqual(found.map(f => [f.level, f.rule]), [["error", "no-such-unit"], ["error", "no-such-unit"]]);
+  assert.match(found[0].what, /Ch\. 999 is not in black-sun-rising/);
+});
+
+test("a check that looked at no sheet fails and says so", () => {
+  const { spawnSync } = require("node:child_process");
+  const run = (...args) => spawnSync(process.execPath, ["tools/cite-check.js", ...args], { cwd: require("node:path").resolve(__dirname, ".."), encoding: "utf8" });
+  for (const args of [["--group", "no-such-group"], ["no-such-sheet"], ["pirate-freedom", "--group", "coldfire"]]) {
+    const done = run(...args);
+    assert.equal(done.status, 1, args.join(" "));
+    assert.ok(done.stderr.trim(), args.join(" "));
+  }
+  const good = run("--group", "coldfire");
+  assert.equal(good.status, 0, good.stderr);
+  assert.match(good.stdout, /^Checked 4 sheets, 4 of them against the chapters/);
+  assert.equal(good.stderr, "");
+});
